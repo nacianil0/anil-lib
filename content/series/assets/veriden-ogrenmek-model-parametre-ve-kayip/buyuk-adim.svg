@@ -1,0 +1,30 @@
+<svg viewBox="0 0 720 378" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="ok-buyuk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="var(--text-muted)"/>
+    </marker>
+    <marker id="ok-buyuk-adim" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="var(--cool)"/>
+    </marker>
+  </defs>
+
+  <line x1="66" y1="336" x2="66" y2="44" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#ok-buyuk)"/>
+  <line x1="66" y1="336" x2="690" y2="336" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#ok-buyuk)"/>
+  <text x="78" y="40" font-size="16" text-anchor="start" fill="var(--text)">kayıp</text>
+  <text x="690" y="362" font-size="17" text-anchor="middle" fill="var(--text)">w</text>
+  <text x="54" y="341" font-size="16" text-anchor="end" fill="var(--text)">0</text>
+  <path d="M 82.7,47.9 Q 367.9,623.6 653.2,47.9" fill="none" stroke="var(--accent)" stroke-width="2.5"/>
+  <line x1="261" y1="288" x2="512" y2="254" stroke="var(--cool)" stroke-width="2" marker-end="url(#ok-buyuk-adim)"/>
+  <line x1="514" y1="251" x2="173" y2="189" stroke="var(--cool)" stroke-width="2" marker-end="url(#ok-buyuk-adim)"/>
+  <line x1="171" y1="186" x2="631" y2="75" stroke="var(--cool)" stroke-width="2" marker-end="url(#ok-buyuk-adim)"/>
+  <circle cx="252.8" cy="288.9" r="6" fill="var(--accent)"/>
+  <circle cx="521.5" cy="252.4" r="6" fill="var(--accent)"/>
+  <circle cx="163.2" cy="187.5" r="6" fill="var(--accent)"/>
+  <circle cx="640.9" cy="72.2" r="6" fill="var(--accent)"/>
+  <text x="240.8" y="306.85" font-size="16" text-anchor="end" fill="var(--text)">başlangıç: 23</text>
+  <text x="535.467" y="264.368" font-size="16" text-anchor="start" fill="var(--text)">1. adım: 40,8</text>
+  <text x="167.244" y="149.51" font-size="16" text-anchor="start" fill="var(--text)">2. adım: 72,4</text>
+  <text x="628.874" y="66.2076" font-size="16" text-anchor="end" fill="var(--text)">3. adım: 128,7</text>
+  <line x1="368" y1="335" x2="368" y2="343" stroke="var(--text-muted)" stroke-width="2"/>
+  <text x="367.943" y="362" font-size="16" text-anchor="middle" fill="var(--text)">en iyi w = 2,214</text>
+</svg>

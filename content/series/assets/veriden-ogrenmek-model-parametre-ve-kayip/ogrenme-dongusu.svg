@@ -1,29 +1,32 @@
-<svg viewBox="0 0 720 316" xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="0 0 720 370" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <marker id="ok-dongu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
       <path d="M0,0 L10,5 L0,10 z" fill="var(--text-muted)"/>
     </marker>
   </defs>
 
-  <rect x="30" y="40" width="150" height="76" rx="6" fill="var(--surface-muted)" stroke="var(--border)" stroke-width="1.5"/>
-  <text x="105" y="86" font-size="17" text-anchor="middle" fill="var(--text)">Veri</text>
-
-  <rect x="250" y="40" width="190" height="76" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
-  <text x="345" y="74" font-size="17" text-anchor="middle" fill="var(--text)">Model</text>
-  <text x="345" y="98" font-size="14" text-anchor="middle" fill="var(--text)">(tahmin)</text>
-
-  <rect x="510" y="40" width="190" height="76" rx="6" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="1.5"/>
-  <text x="605" y="74" font-size="17" text-anchor="middle" fill="var(--text)">Kayıp</text>
-  <text x="605" y="98" font-size="14" text-anchor="middle" fill="var(--text)">(karşılaştırma)</text>
-
-  <rect x="420" y="200" width="230" height="76" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
-  <text x="535" y="234" font-size="17" text-anchor="middle" fill="var(--text)">Güncelleme</text>
-  <text x="535" y="258" font-size="14" text-anchor="middle" fill="var(--text)">(gradyan inişi)</text>
-
-  <line x1="180" y1="78" x2="242" y2="78" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#ok-dongu)"/>
-  <line x1="440" y1="78" x2="502" y2="78" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#ok-dongu)"/>
-  <line x1="605" y1="116" x2="605" y2="192" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#ok-dongu)"/>
-  <path d="M 420,238 L 345,238 L 345,124" fill="none" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#ok-dongu)"/>
-
-  <text x="480" y="162" font-size="15" text-anchor="middle" fill="var(--text-muted)">öğrenme döngüsü</text>
+  <rect x="14" y="90" width="126" height="90" rx="6" fill="var(--surface-muted)" stroke="var(--border)" stroke-width="1.5"/>
+  <text x="77" y="130" font-size="18" text-anchor="middle" fill="var(--text)">Veri</text>
+  <text x="77" y="156" font-size="16" text-anchor="middle" fill="var(--text)">üç ev</text>
+  <rect x="262" y="90" width="190" height="90" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+  <text x="357" y="130" font-size="18" text-anchor="middle" fill="var(--text)">Model</text>
+  <text x="357" y="156" font-size="16" text-anchor="middle" fill="var(--text)">w = 0</text>
+  <rect x="576" y="90" width="130" height="90" rx="6" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="1.5"/>
+  <text x="641" y="130" font-size="18" text-anchor="middle" fill="var(--text)">Kayıp</text>
+  <text x="641" y="156" font-size="16" text-anchor="middle" fill="var(--text)">23</text>
+  <rect x="480" y="264" width="226" height="90" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+  <text x="593" y="304" font-size="18" text-anchor="middle" fill="var(--text)">Güncelleme</text>
+  <text x="593" y="330" font-size="16" text-anchor="middle" fill="var(--text)">gradyan inişi</text>
+  <line x1="140" y1="135" x2="254" y2="135" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#ok-dongu)"/>
+  <text x="196" y="122" font-size="16" text-anchor="middle" fill="var(--text)">büyüklük</text>
+  <text x="196" y="160" font-size="16" text-anchor="middle" fill="var(--text)">1, 2, 3</text>
+  <line x1="452" y1="135" x2="568" y2="135" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#ok-dongu)"/>
+  <text x="509" y="122" font-size="16" text-anchor="middle" fill="var(--text)">tahmin</text>
+  <text x="509" y="160" font-size="16" text-anchor="middle" fill="var(--text)">0, 0, 0</text>
+  <path d="M 77,90 L 77,44 L 641,44 L 641,82" fill="none" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#ok-dongu)"/>
+  <text x="357" y="32" font-size="16" text-anchor="middle" fill="var(--text)">gerçek fiyat: 2, 4, 7</text>
+  <line x1="641" y1="180" x2="641" y2="256" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#ok-dongu)"/>
+  <text x="628" y="226" font-size="16" text-anchor="end" fill="var(--text)">eğim −20,667</text>
+  <path d="M 480,309 L 357,309 L 357,188" fill="none" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#ok-dongu)"/>
+  <text x="344" y="250" font-size="16" text-anchor="end" fill="var(--text)">yeni w: 1,033</text>
 </svg>

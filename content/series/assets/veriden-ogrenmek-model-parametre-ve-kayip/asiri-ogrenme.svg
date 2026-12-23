@@ -1,24 +1,59 @@
-<svg viewBox="0 0 720 390" xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="0 0 720 408" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <marker id="ok-asiri" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
       <path d="M0,0 L10,5 L0,10 z" fill="var(--text-muted)"/>
     </marker>
   </defs>
 
-  <line x1="110" y1="336" x2="110" y2="48" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#ok-asiri)"/>
-  <line x1="110" y1="336" x2="668" y2="336" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#ok-asiri)"/>
-
-  <text x="96" y="60" font-size="15" text-anchor="end" fill="var(--text)">Hata</text>
-  <text x="650" y="364" font-size="15" text-anchor="end" fill="var(--text)">Model karmaşıklığı</text>
-
-  <path d="M 140,120 C 235,255 330,300 620,318" fill="none" stroke="var(--cool)" stroke-width="2.5"/>
-  <path d="M 140,86 C 235,205 290,228 360,228 C 445,228 530,190 620,128" fill="none" stroke="var(--accent)" stroke-width="2.5"/>
-
-  <text x="250" y="288" font-size="15" text-anchor="middle" fill="var(--cool)">Eğitim hatası</text>
-  <text x="600" y="112" font-size="15" text-anchor="end" fill="var(--accent)">Test hatası</text>
-  <text x="545" y="255" font-size="15" text-anchor="middle" fill="var(--text-muted)">aşırı öğrenme</text>
-
-  <line x1="360" y1="228" x2="360" y2="344" stroke="var(--text-muted)" stroke-width="1.5" stroke-dasharray="5 4"/>
-  <text x="360" y="364" font-size="15" text-anchor="middle" fill="var(--text)">en iyi denge</text>
-  <text x="704" y="30" font-size="13" text-anchor="end" fill="var(--text-faint)">eğrilerin biçimi şematiktir</text>
+  <line x1="90" y1="346" x2="90" y2="44" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#ok-asiri)"/>
+  <line x1="90" y1="346" x2="702" y2="346" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#ok-asiri)"/>
+  <text x="102" y="40" font-size="16" text-anchor="start" fill="var(--text)">hata</text>
+  <line x1="85" y1="346" x2="95" y2="346" stroke="var(--text-muted)" stroke-width="2"/>
+  <text x="80" y="351" font-size="15" text-anchor="end" fill="var(--text)">0</text>
+  <line x1="85" y1="254" x2="95" y2="254" stroke="var(--text-muted)" stroke-width="2"/>
+  <text x="80" y="258.5" font-size="15" text-anchor="end" fill="var(--text)">0,25</text>
+  <line x1="85" y1="161" x2="95" y2="161" stroke="var(--text-muted)" stroke-width="2"/>
+  <text x="80" y="166" font-size="15" text-anchor="end" fill="var(--text)">0,50</text>
+  <line x1="85" y1="68" x2="95" y2="68" stroke="var(--text-muted)" stroke-width="2"/>
+  <text x="80" y="73.5" font-size="15" text-anchor="end" fill="var(--text)">0,75</text>
+  <text x="120" y="370" font-size="15" text-anchor="middle" fill="var(--text)">0</text>
+  <text x="182" y="370" font-size="15" text-anchor="middle" fill="var(--text)">1</text>
+  <text x="244" y="370" font-size="15" text-anchor="middle" fill="var(--text)">2</text>
+  <text x="306" y="370" font-size="15" text-anchor="middle" fill="var(--text)">3</text>
+  <text x="368" y="370" font-size="15" text-anchor="middle" fill="var(--text)">4</text>
+  <text x="430" y="370" font-size="15" text-anchor="middle" fill="var(--text)">5</text>
+  <text x="492" y="370" font-size="15" text-anchor="middle" fill="var(--text)">6</text>
+  <text x="554" y="370" font-size="15" text-anchor="middle" fill="var(--text)">7</text>
+  <text x="616" y="370" font-size="15" text-anchor="middle" fill="var(--text)">8</text>
+  <text x="678" y="370" font-size="15" text-anchor="middle" fill="var(--text)">9</text>
+  <text x="399" y="396" font-size="16" text-anchor="middle" fill="var(--text)">polinom derecesi</text>
+  <line x1="95" y1="254" x2="690" y2="254" stroke="var(--text-muted)" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="690" y="273.5" font-size="15" text-anchor="end" fill="var(--text-muted)">gürültü düzeyi</text>
+  <polyline points="120,127.0 182,171.8 244,172.2 306,303.6 368,316.5 430,319.4 492,319.4 554,321.2 616,344.6 678,346.0" fill="none" stroke="var(--cool)" stroke-width="2.5"/>
+  <circle cx="120" cy="127.0" r="4.5" fill="var(--cool)"/>
+  <circle cx="182" cy="171.8" r="4.5" fill="var(--cool)"/>
+  <circle cx="244" cy="172.2" r="4.5" fill="var(--cool)"/>
+  <circle cx="306" cy="303.6" r="4.5" fill="var(--cool)"/>
+  <circle cx="368" cy="316.5" r="4.5" fill="var(--cool)"/>
+  <circle cx="430" cy="319.4" r="4.5" fill="var(--cool)"/>
+  <circle cx="492" cy="319.4" r="4.5" fill="var(--cool)"/>
+  <circle cx="554" cy="321.2" r="4.5" fill="var(--cool)"/>
+  <circle cx="616" cy="344.6" r="4.5" fill="var(--cool)"/>
+  <circle cx="678" cy="346.0" r="4.5" fill="var(--cool)"/>
+  <polyline points="120,72.2 182,140.2 244,140.4 306,244.1 368,240.1 430,243.6 492,243.4 554,242.7 616,218.4 678,217.9" fill="none" stroke="var(--accent)" stroke-width="2.5"/>
+  <circle cx="120" cy="72.2" r="4.5" fill="var(--accent)"/>
+  <circle cx="182" cy="140.2" r="4.5" fill="var(--accent)"/>
+  <circle cx="244" cy="140.4" r="4.5" fill="var(--accent)"/>
+  <circle cx="306" cy="244.1" r="4.5" fill="var(--accent)"/>
+  <circle cx="368" cy="240.1" r="4.5" fill="var(--accent)"/>
+  <circle cx="430" cy="243.6" r="4.5" fill="var(--accent)"/>
+  <circle cx="492" cy="243.4" r="4.5" fill="var(--accent)"/>
+  <circle cx="554" cy="242.7" r="4.5" fill="var(--accent)"/>
+  <circle cx="616" cy="218.4" r="4.5" fill="var(--accent)"/>
+  <circle cx="678" cy="217.9" r="4.5" fill="var(--accent)"/>
+  <text x="148" y="76.2" font-size="16" text-anchor="start" fill="var(--accent)">test hatası</text>
+  <text x="330" y="305.598" font-size="16" text-anchor="start" fill="var(--cool)">eğitim hatası</text>
+  <text x="182" y="209.767" font-size="16" text-anchor="middle" fill="var(--text)">çok katı</text>
+  <text x="690" y="183.906" font-size="16" text-anchor="end" fill="var(--text)">gürültüyü</text>
+  <text x="690" y="203.906" font-size="16" text-anchor="end" fill="var(--text)">kopyalıyor</text>
 </svg>

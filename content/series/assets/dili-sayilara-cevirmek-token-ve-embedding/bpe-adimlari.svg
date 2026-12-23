@@ -45,7 +45,7 @@
 
   <line x1="520" y1="156" x2="520" y2="186" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#ok-bpe)"/>
   <text x="616" y="166" font-size="14" text-anchor="middle" fill="var(--text)">birleştir</text>
-  <text x="616" y="184" font-size="13" text-anchor="middle" fill="var(--text-muted)">l–a, la–r, d–a</text>
+  <text x="616" y="184" font-size="13" text-anchor="middle" fill="var(--text-muted)">d–a, l–a, la–r</text>
 
   <rect x="150" y="190" width="76" height="40" rx="6" fill="var(--accent-soft)" stroke="var(--accent)"/>
   <text x="188" y="216" font-size="15" text-anchor="middle" fill="var(--text)">okul</text>

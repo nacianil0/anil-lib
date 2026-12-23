@@ -7,9 +7,9 @@
 
   <text x="96" y="32" font-size="14" text-anchor="middle" fill="var(--text)">Girdi</text>
   <text x="96" y="52" font-size="14" text-anchor="middle" fill="var(--text)">(pikseller)</text>
-  <text x="272" y="32" font-size="14" text-anchor="middle" fill="var(--text)">1. katman</text>
+  <text x="272" y="32" font-size="14" text-anchor="middle" fill="var(--text)">ilk katmanlar</text>
   <text x="272" y="52" font-size="14" text-anchor="middle" fill="var(--text)">kenarlar</text>
-  <text x="448" y="32" font-size="14" text-anchor="middle" fill="var(--text)">2. katman</text>
+  <text x="448" y="32" font-size="14" text-anchor="middle" fill="var(--text)">sonraki katmanlar</text>
   <text x="448" y="52" font-size="14" text-anchor="middle" fill="var(--text)">basit şekiller</text>
   <text x="624" y="32" font-size="14" text-anchor="middle" fill="var(--text)">Çıktı</text>
   <text x="624" y="52" font-size="14" text-anchor="middle" fill="var(--text)">kavram</text>

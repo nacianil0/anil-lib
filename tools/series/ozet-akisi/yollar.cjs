@@ -48,7 +48,7 @@ function terimler(seri, sira, katalog, ozetOku) {
     if (yazi.readingOrder >= sira) continue;
     for (const terim of [
       ...(defter[yazi.readingOrder] ?? []),
-      ...(ozetOku(yazi.slug)?.explains ?? []),
+      ...(ozetOku(yazi.slug)?.data?.explains ?? []),
     ])
       if (!dayanabilir.has(terim)) dayanabilir.set(terim, yazi.readingOrder);
   }
