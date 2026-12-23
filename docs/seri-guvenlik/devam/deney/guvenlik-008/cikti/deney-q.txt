@@ -1,0 +1,9 @@
+uzakta: 0 · a'daki kayıt: ec788df
+warning: deleting branch 'feature/fatura-pdf' that has been merged to
+         'refs/remotes/origin/feature/fatura-pdf', but not yet merged to HEAD
+Deleted branch feature/fatura-pdf (was ec788df).
+çıkış 0
+--- aynı durum, önce fetch --prune
+a'daki kayıt: yok
+error: the branch 'feature/fatura-pdf' is not fully merged
+BITTI

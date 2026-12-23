@@ -1,0 +1,867 @@
+{
+ "seri": "guvenlik",
+ "sira": 7,
+ "slug": "ayrisan-gecmisi-birlestirmek-merge-rebase-squash",
+ "fikir": "Merge, rebase ve squash aynı değişikliğin arkasında farklı bir geçmiş bırakır: dalın commit'lerinin kimliğini koruyup korumadığı ve hedefte ata olup olmadığı, hem bir sonraki birleştirmenin nereden başlayacağını hem de \"yama içeride mi\" sorusunun cevabını belirler; bu yüzden başkasının dayandığı commit yeniden yazılmaz, squash'lanan dal da kapatılır.",
+ "gecersiz_kilan": "Commit'e senden başka kimse ve hiçbir kayıt dayanmıyorsa yeniden yazmanın bedeli yoktur; dal birleşince kapanıyorsa ya da devam eden iş aynı satırlara dokunmuyorsa squash'ın kurmadığı ata bağı da çatışma üretmez.",
+ "soru": "Ayrışmış iki geçmişi birleştirme commit'i, rebase ya da squash ile bir araya getirmek arasındaki seçim, dosyaların ötesinde neyi değiştirir?",
+ "cevap": "Commit kimliklerini ve ata bağını. Birleştirme commit'i dalın commit'lerini olduğu gibi ata yapar, rebase aynı değişikliği yeni kimlikle yazar, squash onu dala bağı olmayan tek bir commit'e indirir; sonraki birleştirmenin tabanı ve \"bu commit içeride mi\" sorusunun cevabı buna göre değişir.",
+ "terimler": [
+  {
+   "terim": "birleştirme tabanı (merge base)",
+   "is": "İki ucun en yakın ortak atası; hangi tarafın neyi değiştirdiği ona bakılarak anlaşılır.",
+   "kritik": true
+  },
+  {
+   "terim": "üç yollu birleştirme (three-way merge)",
+   "is": "İki ucu ayrı ayrı tabanla karşılaştırıp iki tarafın değişikliğini tek sonuçta toplar.",
+   "kritik": true
+  },
+  {
+   "terim": "birleştirme çatışması (merge conflict)",
+   "is": "İki tarafın aynı yeri tabana göre farklı değiştirdiği, Git'in seçimi insana bıraktığı durumu adlandırır.",
+   "kritik": true
+  },
+  {
+   "terim": "birleştirme commit'i (merge commit)",
+   "is": "İki ebeveyniyle iki geçmişi de ata yapar; var olan commit'lerin kimliği değişmez.",
+   "kritik": true
+  },
+  {
+   "terim": "rebase",
+   "is": "Commit'leri yeni bir tabanın üstüne sırayla yeniden uygular; değişiklik aynı kalır, her commit yeni kimlik alır.",
+   "kritik": true
+  },
+  {
+   "terim": "squash",
+   "is": "Dalın bütün değişikliğini dala bağı olmayan, tek ebeveynli tek bir commit'e indirir.",
+   "kritik": true
+  },
+  {
+   "terim": "patch-id",
+   "is": "Commit'in kimliğini değil getirdiği farkı özetler; aynı değişikliği taşıyan iki ayrı commit'i tanımaya yarar.",
+   "kritik": false
+  },
+  {
+   "terim": "PR (pull request)",
+   "is": "Bir daldaki değişikliğin başka bir dala alınmasını önerir; bu yazıda yalnız sonundaki birleştirme düğmesi için gerekli.",
+   "kritik": false
+  },
+  {
+   "terim": "zorla push (force push)",
+   "is": "Uzak dalı ileri sarma olmadan taşır; yeniden yazılmış bir dalı aynı ada göndermek için gerekir ve oradaki commit'leri daldan düşürebilir.",
+   "kritik": true
+  },
+  {
+   "terim": "merge.conflictStyle = zdiff3",
+   "is": "Çatışma bölümüne tabanın satırını da yazar; böylece iki tarafın ne değiştirdiği okunabilir.",
+   "kritik": true
+  },
+  {
+   "terim": "git merge-tree --write-tree",
+   "is": "Birleştirmeyi çalışma ağacına ve ref'lere dokunmadan dener; 0 temiz, 1 çatışma, başka bir kod \"yapılamadı\" demektir.",
+   "kritik": false
+  },
+  {
+   "terim": "add/add çatışması",
+   "is": "Tabanda olmayan bir dosyayı iki tarafın farklı içerikle eklediğini söyler; squash'tan sonraki çatışmanın türüdür.",
+   "kritik": false
+  },
+  {
+   "terim": "git rebase --onto",
+   "is": "Yalnız verilen commit'ten sonrakileri yeni tabana taşır; squash'lanmış commit'ler geride bırakılır.",
+   "kritik": true
+  },
+  {
+   "terim": "anlamsal çatışma (semantic conflict)",
+   "is": "Metinde çatışmadan birleşen, ayrı ayrı doğru iki değişikliğin birlikte yanlış davranmasını adlandırır.",
+   "kritik": true
+  }
+ ],
+ "dayandigi_terimler": [
+  {
+   "terim": "commit kimliği, içerik özeti",
+   "nerede": "GS 5"
+  },
+  {
+   "terim": "anlık görüntü, dosya ağacı",
+   "nerede": "GS 5"
+  },
+  {
+   "terim": "ebeveyn, ata, ulaşılabilirlik, git merge-base --is-ancestor",
+   "nerede": "GS 5"
+  },
+  {
+   "terim": "dal, ref, HEAD",
+   "nerede": "GS 5"
+  },
+  {
+   "terim": "çalışma ağacı, hazırlık alanı",
+   "nerede": "GS 5"
+  },
+  {
+   "terim": "ek açıklama (org.opencontainers.image.revision)",
+   "nerede": "GS 5"
+  },
+  {
+   "terim": "sürüm kapısı",
+   "nerede": "GS 5"
+  },
+  {
+   "terim": "bare depo, uzak izleme dalı, yukarı akış dalı",
+   "nerede": "GS 6"
+  },
+  {
+   "terim": "ileri sarma, ıraksama",
+   "nerede": "GS 6"
+  },
+  {
+   "terim": "XXE, DOCTYPE, noent",
+   "nerede": "GS 4"
+  },
+  {
+   "terim": "kanarya testi",
+   "nerede": "GS 4"
+  },
+  {
+   "terim": "karar alınamadı",
+   "nerede": "GS 2"
+  },
+  {
+   "terim": "güven sınırı",
+   "nerede": "GS 1"
+  },
+  {
+   "terim": "nesne veritabanı",
+   "nerede": "acilmamis"
+  },
+  {
+   "terim": "önizleme imajı, önizleme yapısı",
+   "nerede": "acilmamis"
+  },
+  {
+   "terim": "commit imzası",
+   "nerede": "acilmamis"
+  }
+ ],
+ "gonderme_yapanlar": [
+  {
+   "yazi": "5",
+   "ne_ariyor": "Geçmişi yeniden yazan işlemlerin neden yeni kimlik ürettiği ve fatura dalının yamayı hangi yoldan, hangi bedelle alacağı.",
+   "korunacak_yer": "Rebase: aynı değişiklik, yeni commit (eacea0f ile 66098e2'nin yan yana cat-file çıktısı) ve Paylaşılmış dalı güncellemek (is-ancestor 85fdda1 sonucunun 0 olması)"
+  },
+  {
+   "yazi": "6",
+   "ne_ariyor": "Iraksayan iki main'in nasıl bir araya getirileceği; birleştirme commit'i, rebase ve squash'ın grafikte ve kimlikte neyi değiştirdiği; kartında andığı anlamsal çatışma.",
+   "korunacak_yer": "Birleştirme tabanı: üç anlık görüntü; Rebase: aynı değişiklik, yeni commit; Üç birleştirme yöntemi, tek ağaç; Kalan risk paragrafındaki anlamsal çatışma tanımı"
+  },
+  {
+   "yazi": "8",
+   "ne_ariyor": "Rebase'ten sonra hiçbir dalda kalmayan eacea0f, rebase edilmiş dalın aynı ada gönderiminin reddi, squash ile birleşen dalı Git'in ata sorgusuyla tanımaması ve deney deposunun son durumu.",
+   "korunacak_yer": "Bütün commit kimlikleri (66098e2, 3bfd1a1, ac8d84d, ec788df, b2dff87), feature/fatura-pdf ile feature/fatura-kdv-oran adları, Paylaşılmış dalı güncellemek bölümündeki ret ve Squash'tan sonra yaşayan dal bölümünün son bloğu; GS 8 bu durumu kendi kurulumunda aynen yeniden üretiyor"
+  },
+  {
+   "yazi": "9",
+   "ne_ariyor": "Birleştirme tabanı tanımı (Files changed farkı için), anlamsal çatışmanın \"iki ayrı doğru değişiklik, birlikte yanlış\" tanımı ve Update branch düğmesi.",
+   "korunacak_yer": "Birleştirme tabanı: üç anlık görüntü (tanım), Paylaşılmış dalı güncellemek (düğme), Squash'tan sonra yaşayan dal / Kalan risk (tanımın sözleri korunmalı, örneği değişebilir)"
+  },
+  {
+   "yazi": "10",
+   "ne_ariyor": "patch-id'nin mantığı: satır numaraları ve boşluklar atılmış farkın özeti; git cherry bunun üstüne kuruluyor.",
+   "korunacak_yer": "Rebase: aynı değişiklik, yeni commit bölümündeki patch-id paragrafı; bugün boşlukları anmıyor, eklenmeli"
+  },
+  {
+   "yazi": "12",
+   "ne_ariyor": "Squash ve rebase'in doğrusal geçmiş verdiği, squash'ın commit'leri tek tek tanınmaz kıldığı ve depo ayarı ile kuralın çelişmesinin birleştirmeyi engellediği.",
+   "korunacak_yer": "Üç birleştirme yöntemi, tek ağaç bölümünün üç pratik sonucu ve Kendi organizasyonunda kutusundaki kural cümlesi"
+  }
+ ],
+ "gondermeler": [
+  {
+   "hedef": "GS 6 · uzak depoyla eşitlenmek",
+   "ne_ariyor": "Iraksayan eacea0f ile 120d7b5, iki yönde reddedilen ileri sarma ve kurulum adımları",
+   "hedefte": "var",
+   "not": "\"push: uzak dal yalnızca ileri sarılarak değişir\" bölümü ve \"Sırada ne var\" iki işi açık bırakıyor; grafiğin son hâli de aynı."
+  },
+  {
+   "hedef": "GS 6 · uzak depoyla eşitlenmek",
+   "ne_ariyor": "pull.rebase ayarının anılması ve ileri sarma olmayan gönderimin reddi",
+   "hedefte": "var",
+   "not": "Ayar kartın karar maddesinde ve pull bölümünde geçiyor; ret kuralı push bölümünde."
+  },
+  {
+   "hedef": "GS 5 · Git'in zihinsel modeli",
+   "ne_ariyor": "Kimliğin cat-file metninin özeti olduğunun hash-object ile hesaplanması; tek harfin kimliği değiştirmesi",
+   "hedefte": "var",
+   "not": "\"Commit: anlık görüntü, ebeveyn ve üst veri\" bölümünün sonunda."
+  },
+  {
+   "hedef": "GS 5 · Git'in zihinsel modeli",
+   "ne_ariyor": "\"Yama yapıda mı?\" sorusunun ata ilişkisine bağlanması ve sürüm kapısının imajın kaydettiği kimliği sorması",
+   "hedefte": "var",
+   "not": "\"Değişikliğin yeri ulaşılabilirlikle kanıtlanır\" bölümü, yama_yapida_mi işlevi."
+  },
+  {
+   "hedef": "GS 5 · Git'in zihinsel modeli",
+   "ne_ariyor": "Sürüm kapısının dal uçlarını değil main'in kendi commit'lerini sorgulaması",
+   "hedefte": "yok",
+   "not": "Kapı main'i hiç kullanmıyor; yamanın kimliği ile imajın revision kimliğini alıyor. bosluklar'daki sürüm kapısı maddesine bak."
+  },
+  {
+   "hedef": "GS 5 · Git'in zihinsel modeli",
+   "ne_ariyor": "Toplantıda açık kalan soru: fatura dalı yamayı aldı mı",
+   "hedefte": "var",
+   "not": "Üçüncü cümlenin düştüğü paragraf; çözümü bu yazıya bırakıyor."
+  },
+  {
+   "hedef": "GS 4 · güvenli varsayılanlar",
+   "ne_ariyor": "DOCTYPE taşıyan belgenin 400 almasını sınayan kanarya testi",
+   "hedefte": "var",
+   "not": "\"/imports\" uç noktasını sınayan test; yalnız o girişi kapsıyor, yeni bir XML girişini kapsamaz."
+  },
+  {
+   "hedef": "GS 2 · hata yolunda güvenlik",
+   "ne_ariyor": "Üçüncü cevap: karar alınamadı",
+   "hedefte": "var",
+   "not": "\"Üç cevap: izin, ret ve karar alınamadı\" bölümü."
+  },
+  {
+   "hedef": "GS 8 · kod kaybetmeden geri almak",
+   "ne_ariyor": "eacea0f'e nasıl dönüleceği ve orada ne kadar kalacağı; silinen dalın geri gelmesi",
+   "hedefte": "var",
+   "not": "\"Reflog: ulaşılamaz commit'in kaydı\" bölümü. Süre borcunu başka oturum düzeltiyor."
+  },
+  {
+   "hedef": "GS 8 · kod kaybetmeden geri almak",
+   "ne_ariyor": "Zorla push'un başkasının işini ezmeyen biçimi; revert ile reset farkı",
+   "hedefte": "var",
+   "not": "\"Zorla push: kira ve içerme\" ve \"Geri almanın üç fiili\" bölümleri. GS 8 zorla push'a kendi dalında izin veriyor; bu yazının iki sınıflı kuralıyla uyuşturulmalı."
+  },
+  {
+   "hedef": "GS 9 · ekip akışı",
+   "ne_ariyor": "PR'ın ayrıntısı ve birleşmiş sonucu sınayan kontrolün birleştirmeden önce zorunlu kılınması",
+   "hedefte": "var",
+   "not": "\"Kontrol hangi commit'i sınar?\" ve \"Birleşimi önceden sınamak\" bölümleri."
+  },
+  {
+   "hedef": "GS 12 · kuralı platforma yazmak",
+   "ne_ariyor": "Bir yöntemi belirli bir dal için bağlayıcı kılan kural ve depo ayarıyla çelişmesi",
+   "hedefte": "var",
+   "not": "\"Tek başına yarım kalan kurallar\" bölümü: ruleset ile depo ayarının kesişimi boşsa hiçbir PR giremez."
+  }
+ ],
+ "bosluklar": [
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "yuksek",
+   "yer": "Üç birleştirme yöntemi, tek ağaç",
+   "alinti": "üç yöntem bayt bayt aynı dosyaları üretti. Fark yalnızca geçmişte ve Şekil 1 onu gösteriyor.",
+   "sorun": "Cümle bu deney için doğru; giriş de \"üretebilir\" diyerek sınırı koyuyor. Sonra sınır kayboluyor: bölüm başlığı (\"tek ağaç\"), Şekil 1'in başlığı ve alt notu, üst verideki özet ve girişteki \"kötü niyet de gerekmiyor, yanlış çözülmüş bir çatışma yetiyor\" bunu yöntemlerin genel özelliği gibi okutuyor. Okur \"yöntem dosyaları değiştirmez, yama ancak çatışmada düşer\" diye ayrılıyor; ikisi de genel olarak yanlış. Birleştirme commit'i ve squash iki ucu tabana göre bir kez karşılaştırır, yani dalın net değişimine bakar. Rebase commit'leri tek tek uygular ve hedefte eşdeğeri olanı atlar. Dal yamayı önce alıp sonra geri almışsa net değişim sıfırdır: ilk ikisi main'in yamalı hâlini korur, rebase yalnız geri alan commit'i uygular ve yamayı siler.",
+   "kanit": "Yazının kendi deposunda denendi (Git 2.55.0): ad2634c'nin üstüne `git cherry-pick 85fdda1`, sonra `git revert --no-edit HEAD`; dal main'e (66098e2) üç yöntemle alındı. Üçü de 0 ile bitti, çatışma çıkmadı. son/merge ve son/squash: ağaç 90c95de, import/xml.ts yamalı. son/rebase: ağaç bf036b6, import/xml.ts = `{ noent: true }`, rejectDoctype yok. `git merge-base --is-ancestor 85fdda1 son/rebase` yine 0. Tek iz \"skipped previously applied commit\" uyarısı. git-merge kılavuzu squash'ın etkisini birleştirmeyle aynı sayar; rebase için böyle bir söz yok. GitHub'ın \"Rebase and merge\" düğmesinde denenmedi.",
+   "oneri": "\"Bu deneyde\" sınırını koy ve genel kuralı yaz: birleştirme commit'i ile squash aynı birleştirmeyi yaptıkları için aynı ağacı verir; rebase, dalın commit'leri hedefteki değişikliklerle örtüşmüyorsa verir. Hemen altına bu karşı örneği ekle (iki komut, üç satır çıktı): yamanın çatışma olmadan düştüğünü ve ata sorgusunun yine 0 dediğini gösterir, Teşhis'i de hazırlar. Girişteki cümleyi \"yanlış çözülmüş bir çatışma ya da yeniden uygulanan bir geri alma yetiyor\" diye genişlet; başlığa, Şekil 1'in alt notuna ve özete aynı sınırı yansıt."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "yuksek",
+   "yer": "Squash'tan sonra yaşayan dal",
+   "alinti": "metinde çatışmadan birleşen iki değişikliğin birlikte yanlış davranmasıdır: ikisi ayrı ayrı doğru, birleşimleri yanlış.",
+   "sorun": "Hemen ardından gelen örnek bu tanıma uymuyor. `{ noent: true }` ile yazılmış yeni XML girişi, dal tek başınayken de XXE'ye açık; onu yanlış yapan birleşme değil. Bu yüzden \"Bunu yalnızca birleşmiş sonucu test eden bir kontrol yakalar\" cümlesi de örnek için doğru değil: dalda koşan bir arama ya da test onu birleşmeden önce bulur, var olan `/imports` kanarya testi ise birleşmiş sonuçta bile bulmaz, çünkü yeni girişi hiç çağırmaz. Okur hem kavramı hem çaresini yanlış örnekle öğreniyor.",
+   "kanit": "Denendi: 31ad836'dan açılan dala `import/efatura.ts` = `{ noent: true }` eklendi; birleşmeden önce `git grep -n \"noent: true\" <dal>` satırı buluyor, merge-tree 0, is-ancestor 0 (son ikisi yazının dediği gibi). Tanıma uyan örnek de denendi: tabanda `xmlOku()` DOCTYPE'ı içeride reddediyor; main reddi `doctypeReddet()` adıyla uç noktaya taşıyıp tek çağıranı güncelliyor; dal `xmlOku()`yu doğrudan çağıran `eFaturaAl`'ı ve testini ekliyor. `node --test` çıkışları: dal 0, main 0, merge-tree 0, birleşmiş sonuç 1 (\"e-fatura DOCTYPE reddeder\" düşüyor). Git 2.98.0'ın gitmergeconflicts kılavuzu kavramı aynı yapıda anlatır: bir taraf işlevin adını değiştirir, öbürü eski ada yeni bir çağrı ekler. GS 9'daki örnek (KDV adının değişmesi) de tanıma uyuyor.",
+   "oneri": "Örneği denenmiş olanla değiştir: main DOCTYPE reddini ortak okuma işlevinden uç noktaya taşır, fatura dalı aynı işlevi çağıran yeni bir giriş ekler; iki dalın testi de yeşil, birleşimde yeni giriş korumasız. \"Yalnızca\" cümlesini bu örneğe bağla. `noent` örneği kalacaksa ayrı bir ders olarak dursun: \"Yama, yazıldığı gün var olmayan kodu düzeltemez\"; onu dalda koşan bir kural da yakalar. Tanım cümlesinin sözleri değişmesin, GS 9 ona dayanıyor."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "yuksek",
+   "yer": "Birleştirme tabanı: üç anlık görüntü",
+   "alinti": "Hangisinin doğru olduğunu tek bir soru belirler: bu commit'lere senden başka kim sahip?",
+   "sorun": "Karar kuralı iki sınıf tanıyor: gönderilmemiş commit ve paylaşılmış geçmiş. En sık karşılaşılan durum ikisinin arasında: gönderilmiş ama yalnız senin çalıştığın PR dalı. Metin gönderilmiş olanı paylaşılmış sayıyor (girişteki ve karttaki güven sınırı) ve Pro Git'in kuralının \"tam bu sınırı\" çizdiğini söylüyor; oysa o kuralın iki koşulu var: commit deponun dışında olacak ve başkaları ona dayanmış olabilecek. Fatura dalına başka birinin iş kurduğu da hiç yazmıyor; metin yalnız genel uyarıyı ve kimliğe bağlı kayıtları (yapılar, test sonuçları, inceleme yorumları) anıyor. İkinci boşluk: soru yalnız rebase'e izin olup olmadığını söyler. `eacea0f` için birleştirme commit'i de güvenliydi; neden rebase seçildiği yazmıyor.",
+   "kanit": "Pro Git 3.6 (2026-12-23'te okundu) üç durumu ayrı ayrı sayar: hiç gönderilmemiş commit'i rebase etmek sorunsuz; gönderilmiş ama kimsenin üzerine commit kurmadığı commit'i rebase etmek de sorunsuz; gönderilmiş ve başkalarının dayanmış olabileceği commit'te sorunlu. GitHub'ın \"Update with rebase\" seçeneği de gönderilmiş PR dalını yeniden yazar. GS 8'in kartı zorla push'a kendi dalında izin veriyor. Bu yazının kartı ise \"yayımlanmış dalı rebase etmek yalnızca benim işimdir\" cümlesini koşulsuz yanlış varsayım sayıyor.",
+   "oneri": "Kuralı üç duruma çıkar: (1) gönderilmemiş: serbest; (2) gönderilmiş ama kimsenin dayanmadığı kendi dalın: yeniden yazılabilir, bedeli zorla push ve eski kimlikte kalan inceleme ile yapı kayıtları; (3) başkasının dayandığı dal: birleştirme commit'i. Fatura dalının neden üçüncü sınıfta olduğunu olayda göster (ekipten biri dalı incelemek için çekmiş; GS 8'in KDV dalı olayında bu rol zaten var). `eacea0f` için bir cümle ekle: birleştirme de doğruydu, rebase'in kazancı main'de yalnız eşitlemeyi anlatan bir commit bırakmamak. \"Yalnız benim\" varsayımının nasıl denetleneceğini GS 8'e bırak."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Birleştirme tabanı: üç anlık görüntü",
+   "alinti": "karşılaştırılan şey iki uç değil, her ucun tabandan bu yana yaptığı değişikliktir",
+   "sorun": "Yazının bütün sonuçları (squash'tan sonraki çatışma, Teşhis'teki yanlış çözüm) bu cümleye dayanıyor ama iki ucun neden yetmediği gösterilmiyor; kural kılavuza söyletiliyor. Okur tabanın adını öğrenir, neden gerekli olduğunu kuramaz.",
+   "kanit": "Cevap eldeki deneyde duruyor: VERSION `eacea0f`'te rc.1, `120d7b5`'te rc.2, tabanda (`85fdda1`) rc.1. `docs/fatura.md` yalnız `eacea0f`'te var, tabanda yok. Yalnız iki uca bakan biri bilemez: rc.1'e bilerek geri dönülmüş ya da dosya karşı tarafta silinmiş de olabilirdi.",
+   "oneri": "İki `diff`ten önce sor: yalnız iki uca baksan VERSION için hangisini seçerdin? Taban rc.1 dediği an cevap çıkar: sen dokunmadın, onlar değiştirdi, rc.2 girer. Dosya tabanda yoksa eklenmiş, varsa silinmiştir. Kuralı ve çatışmayı bunun üstüne kur; squash bölümünde aynı soruyu `fatura/pdf.ts` için bir cümleyle yinele."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Rebase: aynı değişiklik, yeni commit",
+   "alinti": "dalda olup hedefte olmayan commit'leri listeler, hedefe geçer, commit'leri sırayla yeniden uygular ve dalı en son yazılan commit'e taşır",
+   "sorun": "Kılavuzun tarifinden iki şey düşmüş. Birincisi, hedefte eşdeğeri olan commit listeye girmez; metin yalnız \"hedefte olmayan\" diyor, bu yüzden hemen ardından gelen patch-id'nin işi de havada kalıyor. İkincisi, \"yeniden uygular\"ın ne demek olduğu: her commit, tabanı kendi eski ebeveyni olan ayrı bir üç yollu birleştirmedir. Bu bilinmeyince rebase'in neden commit başına çatışabildiği, `--ours` ile `--theirs`'ın neden yer değiştirdiği ve `--onto`'nun squash sonrası çatışmayı neden çözdüğü açıklanamıyor.",
+   "kanit": "git-rebase 2.98.0: ilk adım, upstream'de eşdeğeri olmayan commit'lerin listesi; üçüncü adım cherry-pick'e benzetilir. Pro Git 3.6 eşdeğerliği patch-id ile açıklar. Yerel doğrulama: `git merge-tree --write-tree --merge-base=f8db4cb^ 66098e2 f8db4cb` ağacı 432c594, 9f65d7a'nın ağacıyla aynı; aynı yolla ad2634c 90c95de (b1ba17d), `--onto` için ec788df 427ec00 (b2dff87).",
+   "oneri": "Adımlara iki ek yap: \"hedefte aynı farkı getiren bir commit varsa atlanır\" ve \"her commit, tabanı kendi eski ebeveyni olan küçük bir üç yollu birleştirmeyle uygulanır\". patch-id paragrafını ilk ekin açıklaması yap. `--onto` bölümünde geri çağır: eski taban `3bfd1a1` olunca yalnız KDV satırının farkı taşınır."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Rebase: aynı değişiklik, yeni commit",
+   "alinti": "Komut bir commit'in getirdiği farkın, satır numaraları dışarıda bırakılarak hesaplanan özetini verir",
+   "sorun": "Eksik: varsayılan hesap boşlukları da atar. Girintinin anlam taşıdığı dosyada (Python, YAML) iki farklı değişiklik aynı patch-id'yi alır; \"Değişiklik aynı, commit başka\" sonucu yalnız patch-id eşitliğinden çıkmaz. GS 10 buraya \"satır numaraları ve boşluklar atılmış farka göre\" diye gönderme yapıyor, burada boşluk yok.",
+   "kanit": "git-patch-id 2.54.0: `--stable` ve varsayılan `--unstable` boşluğu yok sayar, yalnız `--verbatim` korur. Deney: `return False` bir commit'te if'in içinde, öbüründe dışında; ikisinin patch-id'si de 860a5908…, `--verbatim` ile 800d80c7… ve 82971993…. Sonucu da görüldü: `git rebase main` dalın commit'ini \"skipped previously applied commit\" diyerek atladı ve 0 ile bitti; aynı iki uçta `git merge-tree` çatışma bildirdi.",
+   "oneri": "\"satır numaraları ve boşluklar dışarıda bırakılarak\" yaz. Bir cümle ekle: girintiyle anlamı değişen dosyalarda eşit patch-id aynı değişiklik demek değildir."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Rebase: aynı değişiklik, yeni commit",
+   "alinti": "ayar ancak o commit'ler başka bir yere gönderilmemişken güvenlidir",
+   "sorun": "Cümle doğru ama koşulun, bir sonraki bölümün önerdiği akışta bozulduğu görünmüyor. Paylaşılmış dala main'i birleştirdin, arkadaşının yeni commit'i yüzünden gönderimin reddedildi, `pull.rebase=true` açıkken `git pull` yaptın. Dalın yukarı akışında olmayan commit'lerin içinde artık main'in commit'leri de var: birleştirme düzleşir, yama dahil hepsi dalda yeni kimlikle yazılır. İçerik durur, \"yama dalda mı\" sorusu hayır demeye başlar.",
+   "kanit": "Yazının deposunda denendi: yerelde 3bfd1a1, uzak dalda arkadaşın commit'i da97cba. `pull.rebase=true` ile pull 0 döndü; birleştirme commit'i yok, 85fdda1, 120d7b5 ve 66098e2 yerine c3fda20, 62bd84f ve ac2243b var; `--is-ancestor 85fdda1 HEAD` 0'dan 1'e geçti, import/xml.ts yamalı. `pull.rebase=merges` ile birleştirme korundu, sorgu 0 kaldı. git-config ve git-pull 2.98.0 `merges` değerini yerel birleştirme commit'lerini korumak için tanımlar.",
+   "oneri": "Ayarı `pull.rebase=merges` olarak öner ya da \"Paylaşılmış dalı güncellemek\" bölümüne uyarı koy: main'i birleştirdiğin dalı göndermeden önce düz `pull --rebase` yapma; yamanın kimliği, onunla birlikte kanıtı kaybolur."
+  },
+  {
+   "tur": "dil",
+   "onem": "orta",
+   "yer": "Üç birleştirme yöntemi, tek ağaç",
+   "alinti": "Burada dal `main`'in ucundan ayrıldığı için yerel rebase de commit'leri yeniden yazmak zorundaydı.",
+   "sorun": "\"main'in ucundan ayrıldı\" doğal okunuşuyla \"main'in ucundan açıldı\" demek. O durumda yerel rebase hiçbir şey yazmaz; paragrafın son cümlesi de bunu söylüyor. Okur iki cümleyi birbiriyle çelişiyor sanır.",
+   "kanit": "Deney: 66098e2'den açılan dalda `git rebase 66098e2` \"is up to date\" dedi, kimlik 3ea2d79 olarak kaldı. Fatura dalı ise 31ad836'dan açılmış; main o günden beri üç commit ilerledi (85fdda1, 120d7b5, 66098e2).",
+   "oneri": "\"Fatura dalı main'in şimdiki ucundan değil, üç commit gerideki `31ad836`'dan açılmıştı; yeni tabana geçerken yerel rebase de commit'leri yeniden yazdı.\""
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Üç birleştirme yöntemi, tek ağaç",
+   "alinti": "Squash ya da rebase ile birleşen dalın commit'leri `main`'den ulaşılamaz; dalın birleştiğini Git değil, PR kaydı söyler.",
+   "sorun": "İlk yarısı doğru, ikinci yarısı fazla geniş. Ata sorgusu \"hayır\" der, ama Git içeriğe de bakabilir: rebase'le giren commit'leri `git cherry` tanır; squash'ta commit'ler tek tek tanınmaz, yine de dalın yeni bir şey getirmediği görülebilir. GS 10 ve GS 12 `git cherry` denetimine dayanıyor; okur burada \"Git bilemez\" öğrenirse orada şaşırır. Aynı cümle kartın son maddesinde de var.",
+   "kanit": "Deney: `git cherry son/rebase ad2634c` iki commit'i de `-`, `git cherry son/squash ad2634c` ikisini de `+` ile işaretledi. `git merge-tree --write-tree <son> ad2634c` üç sonda da sonun kendi ağacını (90c95de) verdi, yani dalın getireceği bir şey kalmamış. git-cherry kılavuzu eşdeğerliği boşluk ve satır numarası atılmış farkla kurar.",
+   "oneri": "\"Ata sorgusu artık hayır der. Rebase'le giren commit'leri `git cherry` içeriklerinden tanır, squash'ta o da tanımaz. Dalın birleştirildiğini ve kararı kimin verdiğini PR kaydı söyler.\" Kartın kalan risk maddesini aynı ölçüde daralt."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Üç birleştirme yöntemi, tek ağaç",
+   "alinti": "Sürüm kapısının dal uçlarını değil, `main`'in kendi commit'lerini sorgulaması bu yüzden.",
+   "sorun": "GS 5'teki kapı böyle çalışmıyor: yamanın kimliği, imajın kaydettiği commit'in atası mı diye soruyor; main hiç geçmiyor. Bu yazının girişi de doğrusunu söylüyor (\"imajın kaydettiği kimliği sorguluyor\"). Örnekteki `ad2634c main` sorusu kapının sorusu değil. Asıl sonuç ise söylenmiyor: yama squash'la girdiyse kapıya hangi kimlik verilecek?",
+   "kanit": "GS 5'teki `yama_yapida_mi <yama> <imajın revision'ı>` işleviyle denendi: yama kendi dalında iki commit (ucu ff8e4da), main'e squash'la girdi (dc397d2), imaj main'in sonraki commit'inden. Kapıya dalın ucu verilince yamalı imaj için \"durdur: yama yapıda değil\", squash commit'i verilince \"geçer: yama yapıda\" çıktı.",
+   "oneri": "Cümleyi sonuçla değiştir: \"Yama kendi dalından squash'la girseydi, sürüm kapısına o dalın ucunu verdiğinde yamalı imaja 'yama yok' derdi. Kapıya yamanın main'de aldığı kimlik verilir.\""
+  },
+  {
+   "tur": "sekil_kusuru",
+   "onem": "orta",
+   "yer": "Üç birleştirme yöntemi, tek ağaç",
+   "alinti": "ağaç 90c95de, dal ucu ata mı: 0; f8db4cb ve ad2634c kendi kimlikleriyle geçmişte",
+   "sorun": "Soru biçimindeki etikete çıkış kodu cevap olarak yazılmış. Şekle tek başına bakan biri \"ata mı: 0\"ı hayır diye okur; anlamı tam tersi (0 evet, 1 hayır). Betiğin çıktısı ve \"yama dalda mı: 0\" satırı da aynı kalıpta, bu yazı kodun anlamını hiç hatırlatmıyor. İkinci kusur: f8db4cb'nin ebeveyni 31ad836 çizilmemiş, dal havada duruyor ve bir önceki bölümde kurulan birleştirme tabanı görünmüyor.",
+   "kanit": "SVG kaynağı: birinci panelde \"dal ucu ata mı: 0\", ikinci ve üçüncüde \"ata mı: 1\"; f8db4cb'den çıkan ok yok. Kodun anlamı yalnız GS 5'te açıklanıyor.",
+   "oneri": "Etiketleri \"dal ucu ata: evet (çıkış 0)\" ve \"hayır (çıkış 1)\" yap; betikteki `echo` satırlarını da böyle yazdır. Her panelin soluna 31ad836'yı taban rengiyle ekle, main ile dal ondan ayrılsın."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Paylaşılmış dalı güncellemek",
+   "alinti": "dalın önizleme yapıları ve testleri yamasız kod üzerinde koşuyor",
+   "sorun": "PR kontrolleri için doğru değil ve GS 9 ile çelişiyor. `pull_request` olayıyla koşan iş akışı varsayılan olarak dalın ucunu değil, onun base ile birleştirilmiş hâlini çeker; yama main'deyse test yamalı kodda koşar. Yamasız olan, dalın ucundan yapılan imaj, push olayıyla koşan iş akışı ve geliştiricinin kendi klonudur. Dalı güncellemenin gerekçesi bu yüzden bulanık.",
+   "kanit": "GitHub Docs, Events that trigger workflows, `pull_request` (2026-12-23): açık ve birleştirilebilir PR'da GITHUB_REF birleştirme ref'idir, testler yalnız head'e değil birleşmiş sonuca karşı koşar. 19 Şubat 2026 duyurusu: deneme birleştirmesi PR'a push gelince, birleştirme tabanı değişince ya da 12 saatten eskiyse yenilenir. GS 9'un \"Kontrol hangi commit'i sınar?\" bölümü aynı mekanizmayı anlatıyor.",
+   "oneri": "\"Dalın ucundan yapılan imajlar ve geliştiricinin kendi klonunda koştuğu testler yamasız kod üzerinde\" diye daralt. PR kontrolünün başka bir ağacı sınadığını GS 9'a bırak."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "orta",
+   "yer": "Paylaşılmış dalı güncellemek",
+   "alinti": "diyerek kendi tarafını seçiyor (`git checkout --ours import/xml.ts`)",
+   "sorun": "`--ours` yalnız birleştirmede \"benim tarafım\" demek. Aynı çatışma rebase'te çıkarsa `--ours` main'in hâlidir, kendi commit'in `--theirs` olur. Yazı merge ile rebase'i yan yana öğretiyor; komutu rebase'e taşıyan okur niyetinin tersini yapar. Ders tam olarak \"hangi tarafı seçtiğini bil\" olduğu için bu istisna gerekli.",
+   "kanit": "Deney: aynı `noblanks` commit'i `git rebase 66098e2` ile taşındı, çıkış 1. `git checkout --ours` main'in yamalı iki satırını, `--theirs` `{ noent: true, noblanks: true }` satırını verdi. git-rebase, git-checkout ve gitmergeconflicts kılavuzları (2.98.0) tarafların rebase'te yer değiştirdiğini ayrıca uyarıyor.",
+   "oneri": "Teşhis'in cevabına bir cümle ekle: \"Rebase'te yönler ters: commit'lerin main'in üstüne uygulandığı için `--ours` main'in hâli, `--theirs` senin commit'indir.\""
+  },
+  {
+   "tur": "dil",
+   "onem": "orta",
+   "yer": "Paylaşılmış dalı güncellemek",
+   "alinti": "`DOCTYPE` taşıyan belgenin 400 alması, bu çözümle kurulan yapıda kalır",
+   "sorun": "\"Kalır\" hem \"testten kalır\" hem \"yerinde kalır\" diye okunuyor, \"bu çözüm\" de hemen önce anlatılan doğru çözümü gösteriyor. Cümle bu hâliyle \"doğru çözümde 400 davranışı korunur\" diyor; kastedilen, geliştiricinin çözümünde testin başarısız olması. Kartta da \"kanarya testi kalır\" var.",
+   "kanit": "Geliştiricinin çözümünde dosya `{ noent: true, noblanks: true }`, `rejectDoctype` yok; GS 4'teki test 400 beklediği için bu yapıda başarısız olur. GS 4 aynı durum için \"kırmızı kalır\" diyor.",
+   "oneri": "\"Geliştiricinin çözümüyle kurulan yapıda kanarya testi başarısız olur: `DOCTYPE` taşıyan belge artık 400 almaz.\" Kartta \"kanarya testi başarısız olur\"."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Squash'tan sonra yaşayan dal",
+   "alinti": "bir sonraki PR'dan önce dalı rebase etmeyi önerir",
+   "sorun": "Öneri, okurun ilk deneyeceği biçimde çalışmıyor: `git rebase origin/main` squash'lanmış commit'leri de taşımaya kalkar ve ilkinde çatışır. Çalışan biçim birkaç paragraf aşağıdaki `--onto`; aralarındaki bağ kurulmamış. Ayrıca gönderilmiş, uzun yaşayan bir dalı rebase etmek yazının \"paylaşılmış geçmiş yeniden yazılmaz\" kararıyla çelişiyor; metin bunu söylemeden geçiyor.",
+   "kanit": "Deney: ec788df'de `git rebase ac8d84d` üç commit'in ilkinde (f8db4cb) add/add çatışmasıyla durdu. PR tek commit'liyse aynı komut 0 ile bitti: squash commit'i o commit'le aynı patch-id'yi taşıdığı için eskisi atlandı. GitHub'ın `gh stack` belgesi de altındaki PR birleşince rebase'in `--onto` kipine geçtiğini yazıyor. Öneri cümlesinin kaynağı: Pull request merges, uzun yaşayan dal bölümü (2026-12-23'te aynı).",
+   "oneri": "Seçeneğe koşulunu ekle: \"rebase edeceksen son PR'a giren commit'i eski taban vererek (`--onto`); bu da bir yeniden yazma, dalı başkası kullanıyorsa seçenek değil\". İstersen tek commit'li PR istisnasını bir cümleyle ver; patch-id'nin gerçek işini gösterir."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Squash'tan sonra yaşayan dal",
+   "alinti": "Sorun her yeni PR'da geri gelir ve her çözüm, Teşhis'teki gibi bir değişikliği düşürme fırsatıdır.",
+   "sorun": "Çatışmanın hangi koşulda çıktığı yazmıyor; metin ve kart onu her PR'da kesin gibi veriyor, GitHub'ın cümlesi ise \"olabilir\" diyor. Devam commit'i squash'lanan satırlara dokunmuyorsa çatışma çıkmaz. Ama eski commit'ler yine listelenir ve PR'ın farkı main'de zaten olan dosyayı yeniden eklenmiş gösterir. Çatışma görmeyen okur sorun yok sanır.",
+   "kanit": "Deney: 3bfd1a1'in üstüne yalnız `docs/kdv.md` ekleyen commit: taban yine 66098e2, listelenen 4 commit, merge-tree 0; üç noktalı fark `fatura/pdf.ts`'yi iki satırlık ekleme olarak yeniden gösteriyor, iki noktalı fark yalnız `docs/kdv.md`'yi. main dala birleştirilip çatışma bir kez çözülünce taban ac8d84d oluyor ve o PR temizleniyor; ikinci squash'tan sonra aynı satır yine çatışıyor.",
+   "oneri": "Koşulu yaz: \"Çatışma, devam eden iş squash'lanan satırlara yeniden dokunduğunda çıkar. Dokunmadığında belirti daha sessizdir: eski commit'ler yeniden listelenir, fark şişer.\" Kartın somut risk maddesine \"aynı satırlarda\" ekle."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Karar kartı",
+   "alinti": "Reddedilen ileri sarma dışı gönderimler ve zorla push'lar görünür tutulur",
+   "sorun": "İlk yarısı toplanabilir bir sinyal değil: zorlanmamış gönderimi reddeden geliştiricinin kendi Git'idir, istek sunucuya hiç gitmez. Ekip onu hiçbir kayıtta göremez. Sunucuda görünen, zorla push'lar ve sunucu kuralının reddettikleridir. GS 6'nın kartında da aynı kusur var (reddedilen push'ların görünür kalması).",
+   "kanit": "Deney: uzak depoya pre-receive günlüğü kondu; \"[rejected] (non-fast-forward)\" dönen push günlüğe düşmedi, `--force` düştü; sunucu ayarıyla engellenince ret \"[remote rejected]\" oldu. git-push 2.98.0 iki durumu aynı ayrımla açıklar: `rejected`'ta Git ref'i göndermeyi denemez, `remote rejected` karşı tarafın reddidir. GitHub'daki karşılıkları (2026-12-23): Activity görünümünde \"Force pushes\" süzgeci, push webhook'unda `forced` alanı, organizasyon denetim kaydında `protected_branch.rejected_ref_update`.",
+   "oneri": "\"Zorla push'lar ve sunucu kuralının reddettiği güncellemeler izlenir\" yaz; ilki için depo etkinliğindeki zorla push süzgecini, ikincisi için denetim kaydını ver. Yerel reddi sinyal sayma."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Kaynakça",
+   "alinti": "Fast-Forward Merge, True Merge, How Conflicts Are Presented, `--squash`",
+   "sorun": "git-merge kılavuzunda \"How Conflicts Are Presented\" bölümü artık yok; çatışma anlatımı Git 2.98.0 ile (21 Aralık 2026) yeni gitmergeconflicts kılavuzuna taşındı. Metindeki kural doğru, künye okuru boş yere gönderiyor. Öteki künyelerin sürümleri de eskidi.",
+   "kanit": "git-scm.com, 2026-12-23: git-merge, git-rebase, git-pull, git-merge-tree, git-config, gitglossary ve git-push sayfaları 2.98.0; git-merge-base 2.43.0 ve git-patch-id 2.54.0 değişmemiş. git-merge'de kalan bölümler: Pre-merge Checks, Fast-forward Merge, True Merge. git-merge-tree'nin Exit Status, git-rebase'in `--onto` ve Recovering bölümleri yerinde.",
+   "oneri": "Çatışma kuralını https://git-scm.com/docs/gitmergeconflicts sayfasına bağla; aynı sayfa anlamsal çatışma tanımının da birincil kaynağı. Sürümleri ve erişim tarihlerini yenile."
+  },
+  {
+   "tur": "kod_kusuru",
+   "onem": "dusuk",
+   "yer": "Paylaşılmış dalı güncellemek",
+   "alinti": "sed -n '1,2p'; echo \"push çıkış: ${PIPESTATUS[0]}\"",
+   "sorun": "Kurulum bloğunun başlığı macOS kabuğunu da sayıyor. macOS'un varsayılan kabuğu zsh'de `PIPESTATUS` yok; satır \"push çıkış: \" diye boş döner. Etkileşimli zsh `#` ile başlayan satırları da varsayılan olarak yorum saymaz; yorumlardaki kesme işareti ve parantezler (\"a'da\", \"(bare depo)\") yapıştırılan bloğu bozar. ARASTIRMA §29'daki bilinen borç.",
+   "kanit": "zsh belgesi (2026-12-23): Parameters bölümünde dizi `pipestatus` adıyla; Options bölümünde INTERACTIVE_COMMENTS yalnız ksh ve sh öykünmesinde varsayılan açık. Apple Destek 102360: macOS 10.15'ten beri varsayılan kabuk zsh. Git Bash'te (bash 5.3) blok yazıdaki çıktıyı verdi; zsh'de denenemedi.",
+   "oneri": "Başlığa \"macOS'ta önce `bash` yaz\" ekle ya da kodu boruya bağımlı olmadan al: `git push … > cikti 2>&1; rc=$?; sed -n '1,2p' cikti; echo \"push çıkış: $rc\"`."
+  },
+  {
+   "tur": "kod_kusuru",
+   "onem": "dusuk",
+   "yer": "Birleştirme tabanı: üç anlık görüntü",
+   "alinti": "Değişen durum: yalnızca bu klasör: origin.git (bare depo), a ve b klonları",
+   "sorun": "Blok iki ortam değişkenini de dışa aktarıyor ve üç işlev tanımlıyor; kabuk kapanana kadar yürürlükte kalırlar. Okur aynı pencerede kendi işine dönerse Git onun ad, e-posta ve kimlik yardımcısı ayarını okumaz.",
+   "kanit": "`export GIT_CONFIG_GLOBAL=\"$PWD/bos.gitconfig\" GIT_CONFIG_NOSYSTEM=1` satırı. Aynı satır GS 5, 6, 8, 9, 10 ve 12'nin kurulumunda da var; hiçbirinde kabuk oturumu uyarısı bulunamadı. Düzeltme serinin ortak kalıbına yapılmalı.",
+   "oneri": "\"Değişen durum: bu klasör ve bu kabuk oturumu\" yaz, sona \"bitince kabuğu kapat\" ekle."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "dusuk",
+   "yer": "Paylaşılmış dalı güncellemek",
+   "alinti": "Düğmeyi PR'ın dalının bulunduğu depoda yazma yetkisi olanlar kullanabilir; dal korumalıysa düğme kullanılamayabilir.",
+   "sorun": "Okurun en sık karşılaşacağı koşul eksik: çatışma varsa sayfadan güncelleme yapılamaz, iş yerelde çözülür. Teşhis'teki geliştiricinin neden komut satırında olduğu da bununla açıklanırdı.",
+   "kanit": "GitHub Docs, Keeping your pull request in sync with the base branch (2026-12-23): sayfadan güncelleme çatışma yokken ve dal geride kalmışken yapılır; çatışma varsa önce çözülmesi istenir.",
+   "oneri": "Cümleye \"çatışma yoksa\" koşulunu ekle, Teşhis'i ona bağla: \"Çatışma yüzünden düğme kapalı; geliştirici dalını yerelde birleştiriyor.\""
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Paylaşılmış dalı güncellemek",
+   "alinti": "Dalı yeniden yazmak bu kayıtları gösterdikleri commit'ten koparır.",
+   "sorun": "Olan bunun tersi: kayıt eski commit'i göstermeyi sürdürür, kopan eski commit ile daldır. Okur incelemenin nerede kaldığını yanlış canlandırır.",
+   "kanit": "Yazının kendi deneyi: `eacea0f` rebase'ten sonra nesne olarak duruyor (`git cat-file -t` commit diyor), onu içeren dal sayısı 0.",
+   "oneri": "\"Kayıtlar eski commit'i göstermeye devam eder; o commit ise artık dalda değildir.\""
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Squash'tan sonra yaşayan dal",
+   "alinti": "ata ilişkisi kurulmuş olurdu; bir önceki bölümdeki deney bunu gösterdi",
+   "sorun": "Deney bir önceki değil, iki önceki bölümde. Orada gösterilen de yalnız ata ilişkisi; \"yalnızca yeni commit karşılaştırılırdı\" sonucu hiç gösterilmiyor.",
+   "kanit": "Denendi: aynı PR birleştirme commit'iyle alınsaydı taban 3bfd1a1, listelenen tek commit ec788df, merge-tree çıkışı 0 olurdu.",
+   "oneri": "Bölümü adıyla an ve bu üç sayıyı ver. Squash'ın sayılarıyla (taban 66098e2, dört commit, çıkış 1) yan yana gelince yazının en açık karşılaştırması olur; özetteki örnek de buradan çıkar."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Squash'tan sonra yaşayan dal",
+   "alinti": "Arayüzün yanında, kendi klonundan hiçbir şeyi değiştirmeyen üç komut",
+   "sorun": "Blok önce yeni bir klon açıyor ve kendi yorum satırı merge-tree'nin nesne veritabanına ağaç yazdığını söylüyor. \"Kendi klonundan\" da belirsiz: klonda çalıştırılan mı, klondan bir şey eksiltmeyen mi?",
+   "kanit": "git-merge-tree 2.98.0: çalışma ağacına ve index'e dokunmaz, commit üretmez, ama birleştirme bitince yeni bir ağaç nesnesi yazar.",
+   "oneri": "\"Yeni açtığı bir klonda, hiçbir ref'i ve dosyayı değiştirmeyen üç komut\"."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "dusuk",
+   "yer": "Squash'tan sonra yaşayan dal",
+   "alinti": "çıktısı çatışan dosyaları ve Git'in iletisini verir",
+   "sorun": "Çıktının ilk satırındaki `56bd931…` açıklanmıyor; okur onu bir commit kimliği sanabilir.",
+   "kanit": "git-merge-tree 2.98.0, Output: ilk satır sonuç ağacının kimliğidir; çatışma varsa ağaçtaki dosyalar çatışma işaretleri taşıyabilir. Temiz birleşmede çıktı yalnız bu satırdır (denemede 793c08a…, çıkış 0).",
+   "oneri": "\"İlk satır, çatışma işaretleriyle yazılmış sonuç ağacının kimliği; ardından çatışan dosyalar ve Git'in iletisi gelir.\""
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "dusuk",
+   "yer": "Üç birleştirme yöntemi, tek ağaç",
+   "alinti": "Dalın ucundan yapılmış bir önizleme imajının `org.opencontainers.image.revision` ek açıklaması",
+   "sorun": "\"Önizleme imajı\" ve \"önizleme yapıları\" açıklanmıyor; üstelik GS 3 ve 4'te \"önizleme\" yüklenen belgenin küçük görüntüsüydü, okur onu düşünebilir. \"Nesne veritabanı\" da seride tanımlanmadan kullanılıyor. \"Commit imzası\" GS 5'te yalnız anılıyor, ne yaptığı GS 12'de geliyor.",
+   "kanit": "grep (2026-12-23): GS 3'teki bütün \"önizleme\" geçişleri belge önizlemesi; \"nesne veritabanı\" GS 6, 7 ve 8'de açıklanmadan geçiyor (GS 5 yalnız nesnelerin klonda durduğunu söylüyor, bu adı vermiyor); imzanın tanımı GS 12, \"Tek başına yarım kalan kurallar\" bölümünde.",
+   "oneri": "İlk geçişte birer yan cümle: \"dalı denemek için ucundan yapılan imaj\", \"nesne veritabanı, yani klonun bütün commit'leri ve dosya içeriklerini tuttuğu yer\", \"commit'i yazanın anahtarına bağlayan imza\"."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Squash'tan sonra yaşayan dal",
+   "alinti": "Ekim 2026 itibarıyla GitHub Docs bu ayarlar için bir plan koşulu yazmıyor",
+   "sorun": "İddia bugün de doğru, tarihi eski. ARASTIRMA §29 bu satırı tarihli iddialar arasında sayıyor.",
+   "kanit": "2026-12-23'te beş sayfa okundu: About merge methods on GitHub, Configuring commit merging, Configuring commit squashing, Configuring commit rebasing, Managing the automatic deletion of branches. Hiçbirinde plan koşulu yok. Roller sayfasında birleştirme ayarı Maintain ve Admin'de, otomatik silme sayfasında Admin'de.",
+   "oneri": "\"Aralık 2026 itibarıyla\" diye yenile."
+  }
+ ],
+ "hesaplar": [
+  {
+   "alinti": "`committer` satırındaki zaman rebase anı, 10.30; `author` satırı 10.05'teki hâliyle kaldı",
+   "yeniden": "1792566300 = 2026-10-21 10.05 (+03.00), 1792567800 = 10.30; fark 1500 saniye = 25 dakika.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Burada metnin üç satırı birden değişti.",
+   "yeniden": "eacea0f ile 66098e2'nin ilk dört satırı satır satır karşılaştırıldı: tree, parent ve committer farklı, author aynı; 3 satır.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "3ad660dc0ae8b6050a78fa3913bdea5997181726 eacea0f57b10df193187520b339919f1c0818b03 3ad660dc0ae8b6050a78fa3913bdea5997181726 66098e202e28612ef9749ba76cb8422f0e121d25 eacea0f'i içeren dal sayısı: 0",
+   "yeniden": "`git show <commit> | git patch-id` yeniden koşuldu; eacea0f ve 66098e2 aynı 3ad660dc… değerini verdi. `git branch -a --contains eacea0f` boş döndü.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "yalnızca a'da üç deneme dalı ve dört yeni commit",
+   "yeniden": "son/merge 1 (08bfade) + son/squash 1 (4f3df21) + son/rebase 2 (9f65d7a, b1ba17d) = 4.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Üç sonun ağacı da `90c95de`: üç yöntem bayt bayt aynı dosyaları üretti.",
+   "yeniden": "08bfade, 4f3df21 ve b1ba17d için `git rev-parse --short <commit>^{tree}` 90c95de; 3bfd1a1 ve ac8d84d de aynı ağaç. Yalnız bu deney için geçerli, genellemesi yanlış (ilk boşluk maddesi).",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "squash'tan sonra `git merge-base --is-ancestor ad2634c main` içerik `main`'de olduğu hâlde 1 döner",
+   "yeniden": "ac8d84d'ye karşı koşuldu: çıkış 1; ac8d84d ile 3bfd1a1 arasındaki fark boş.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "3 files changed, 4 insertions(+), 2 deletions(-)",
+   "yeniden": "VERSION +1 -1, docs/fatura.md +1 -0, import/xml.ts +2 -1; toplam +4 -2.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "`git grep -n -e noent -e rejectDoctype HEAD -- import/xml.ts` yalnızca ilk satırı buluyor",
+   "yeniden": "Teşhis senaryosu kuruldu: `--ours` ile çözülen birleştirmede is-ancestor 0, git grep yalnız `{ noent: true, noblanks: true }` satırını döndürdü; zdiff3 çatışma bölümüne 31ad836 altında `{ noent: true }` satırını ekledi.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Dalın dört commit'i `main`'den ulaşılamıyor; üçünün içeriği zaten `ac8d84d`'de.",
+   "yeniden": "`git rev-list --count ac8d84d..ec788df` = 4; `git diff ac8d84d 3bfd1a1` boş, yani ilk üç commit'in toplam içeriği squash commit'inde.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "O zaman sonraki birleştirmenin tabanı dalın son birleşen ucu olur ve yalnızca yeni commit karşılaştırılırdı.",
+   "yeniden": "PR 3bfd1a1 birleştirme commit'iyle main'e alındı, sonra ec788df denendi: taban 3bfd1a1, listelenen 1 commit, merge-tree 0.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Yeni dalın tek commit'i `b2dff87` ve tabanı squash commit'i",
+   "yeniden": "Blok koşuldu: b2dff87'nin ebeveyni ac8d84d; ağacı 427ec00, eski uç ec788df ile aynı.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "aynı adla yapılan bir sonraki gönderim de dalı uzak depoda yeniden yaratır",
+   "yeniden": "Uzak dal başka klondan silindi: yerel dal ve origin/<dal> kaydı durdu, `fetch --prune` kaydı sildi, aynı adla push \"[new branch]\" dedi.",
+   "sonuc": "dogru"
+  }
+ ],
+ "iddialar": [
+  {
+   "alinti": "iki commit arasında, üç yollu bir birleştirmede kullanılacak en iyi ortak atayı bulan komut diye tanımlar",
+   "kaynak": "https://git-scm.com/docs/git-merge-base",
+   "durum": "dogrulandi",
+   "bulgu": "Description'ın ilk cümlesi aynısını söylüyor; sayfa birden çok en iyi ortak ata olabileceğini de ekliyor. Sürüm 2.43.0, bakıldı 2026-12-23."
+  },
+  {
+   "alinti": "Git iki dal ucunun gösterdiği anlık görüntüleri ve onların ortak atasını kullanır",
+   "kaynak": "https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging",
+   "durum": "dogrulandi",
+   "bulgu": "Pro Git 3.2, Basic Merging: üç yollu birleştirme iki uç ile ortak atanın anlık görüntülerini kullanır; sonucu gösteren commit'e birleştirme commit'i denir. Bakıldı 2026-12-23."
+  },
+  {
+   "alinti": "bir tarafın değiştirip öbürünün dokunmadığı alanlar sonuca olduğu gibi girer; iki taraf aynı alanı farklı biçimde değiştirdiyse Git birini seçmez",
+   "kaynak": "https://git-scm.com/docs/gitmergeconflicts",
+   "durum": "dogrulandi",
+   "bulgu": "\"What is a merge conflict?\" bölümü: örtüşmeyen değişiklikler birleşir, örtüşenlerde Git tahmin yürütmez. Kural eskiden git-merge sayfasındaydı, 2.98.0'da buraya taşındı; künye güncellenmeli. Bakıldı 2026-12-23."
+  },
+  {
+   "alinti": "ileri sarma olmayan başarılı bir birleştirme, ebeveynleri birleştirilen dalların uçları olan yeni bir commit üretir",
+   "kaynak": "https://git-scm.com/docs/gitglossary",
+   "durum": "dogrulandi",
+   "bulgu": "merge maddesinin isim anlamı aynı. Sürüm 2.98.0, bakıldı 2026-12-23."
+  },
+  {
+   "alinti": "bir dizi commit'i başka bir başlangıç noktasının üstüne taşımak",
+   "kaynak": "https://git-scm.com/docs/git-rebase",
+   "durum": "dogrulandi",
+   "bulgu": "Description'ın açılış cümlesi aynı anlamda. Sürüm 2.98.0, bakıldı 2026-12-23."
+  },
+  {
+   "alinti": "deponun dışında var olan ve başkalarının üzerine iş kurmuş olabileceği commit'leri rebase etme",
+   "kaynak": "https://git-scm.com/book/en/v2/Git-Branching-Rebasing",
+   "durum": "dogrulandi",
+   "bulgu": "The Perils of Rebasing: kural iki koşullu. Aynı bölümün sonunda, gönderilmiş ama kimsenin üzerine commit kurmadığı commit'i rebase etmenin sorunsuz olduğu da yazıyor; yazı bu ikinci cümleyi kullanmıyor. Bakıldı 2026-12-23."
+  },
+  {
+   "alinti": "dalda olup hedefte olmayan commit'leri listeler, hedefe geçer, commit'leri sırayla yeniden uygular",
+   "kaynak": "https://git-scm.com/docs/git-rebase",
+   "durum": "yanlis",
+   "bulgu": "Eksik aktarılmış: kılavuz listeye, hedefte eşdeğeri olmayan commit'leri alır; eşdeğeri olanı atlar (`--reapply-cherry-picks` bunu kapatır). Fark, yamayı çatışmasız düşüren karşı örneğin nedeni. Sürüm 2.98.0, bakıldı 2026-12-23."
+  },
+  {
+   "alinti": "satır numaraları dışarıda bırakılarak hesaplanan özetini verir; kılavuz onu olası kopya commit'leri bulmak için önerir",
+   "kaynak": "https://git-scm.com/docs/git-patch-id",
+   "durum": "yanlis",
+   "bulgu": "İkinci yarısı doğru, ilk yarısı eksik: `--verbatim` verilmedikçe boşluklar da yok sayılır. git-cherry kılavuzu aynı eşdeğerliği boşluk ve satır numarası atılmış farkla tanımlar. Sürüm 2.54.0, bakıldı 2026-12-23."
+  },
+  {
+   "alinti": "getirmeden sonra geçerli dalı yukarı akış dalının üstüne rebase eder",
+   "kaynak": "https://git-scm.com/docs/git-pull",
+   "durum": "dogrulandi",
+   "bulgu": "`--rebase`, true değeri. Aynı listede `merges` değeri yerel birleştirme commit'lerini korur; sayfa seçeneği yayımlanmış geçmiş için tehlikeli diye niteliyor. Sürüm 2.98.0, bakıldı 2026-12-23."
+  },
+  {
+   "alinti": "bir daldaki kod değişikliklerinin başka bir dala birleştirilmesini önerir",
+   "kaynak": "https://docs.github.com/en/pull-requests/get-started/about-pull-requests",
+   "durum": "dogrulandi",
+   "bulgu": "Sayfanın ilk cümlesi; inceleme ve otomatik kontroller de sayılıyor. Bakıldı 2026-12-23."
+  },
+  {
+   "alinti": "dalın bütün commit'lerini `--no-ff` ile, yani ileri sarma mümkün olsa bile bir birleştirme commit'iyle tabana ekler",
+   "kaynak": "https://docs.github.com/en/pull-requests/reference/pull-request-merges",
+   "durum": "dogrulandi",
+   "bulgu": "Merge your commits bölümü. Squash ve rebase'in ileri sarmayla birleştirildiği de aynı sayfada; düğme adları (Create a merge commit, Squash and merge, Rebase and merge) değişmemiş. Bakıldı 2026-12-23."
+  },
+  {
+   "alinti": "dal zaten tabanın üstünde olsa bile commit'i yapan bilgisini günceller ve her zaman yeni kimlikler üretir",
+   "kaynak": "https://docs.github.com/en/pull-requests/reference/pull-request-merges",
+   "durum": "dogrulandi",
+   "bulgu": "Rebase and merge your commits bölümü: committer bilgisi hep yenilenir, yeni SHA üretilir; yerel git rebase ata commit üstünde bunu yapmaz. Yereli denendi, kimlik değişmedi. Bakıldı 2026-12-23."
+  },
+  {
+   "alinti": "çalışma ağacını ve hazırlık alanını gerçek bir birleştirme olmuş gibi hazırlar, ama commit yapmaz, HEAD'i taşımaz ve birleştirme bilgisini kaydetmez",
+   "kaynak": "https://git-scm.com/docs/git-merge",
+   "durum": "dogrulandi",
+   "bulgu": "`--squash` maddesi. Aynı madde, oluşan tek commit'in etkisinin birleştirmeyle aynı olduğunu söylüyor. Sürüm 2.98.0, bakıldı 2026-12-23."
+  },
+  {
+   "alinti": "değişikliklerin ilk ne zaman yapıldığı ve squash edilen commit'leri kimin yazdığı bilgisi kaybolur",
+   "kaynak": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/about-merge-methods-on-github",
+   "durum": "dogrulandi",
+   "bulgu": "Squashing your merge commits bölümündeki sakıncaların ilki. Bakıldı 2026-12-23."
+  },
+  {
+   "alinti": "ile tabana eklenen commit'ler ise commit imzası doğrulanmadan eklenir; GitHub bu commit'leri yeniden yazar ama yazanın imza anahtarına sahip değildir",
+   "kaynak": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/about-merge-methods-on-github",
+   "durum": "dogrulandi",
+   "bulgu": "Rebasing and merging your commits bölümü. Yığılmış PR'larda \"Rebase stack\" imzalı commit üretiyor (6 Ekim 2026 duyurusu); bu ayrı bir işlem, cümleyi değiştirmiyor. Bakıldı 2026-12-23."
+  },
+  {
+   "alinti": "taban dalı PR'ın dalına birleştirir, \"Update with rebase\" değişiklikleri tabanın son hâlinin üstüne rebase eder",
+   "kaynak": "https://docs.github.com/en/pull-requests/how-tos/create-pull-requests/keeping-your-pull-request-in-sync-with-the-base-branch",
+   "durum": "dogrulandi",
+   "bulgu": "İki seçenek ve yazma yetkisi koşulu aynı. Sayfa ayrıca güncellemenin çatışma yokken ve dal gerideyken yapılabildiğini yazıyor; yazıda yok. Bakıldı 2026-12-23."
+  },
+  {
+   "alinti": "varsayılan olarak birleştirme commit'iyle, `--rebase` verilirse rebase ederek",
+   "kaynak": "https://cli.github.com/manual/gh_pr_update-branch",
+   "durum": "dogrulandi",
+   "bulgu": "Kılavuz sayfası aynı varsayılanı ve bayrağı yazıyor. Bakıldı 2026-12-23."
+  },
+  {
+   "alinti": "başkalarının üzerine iş kurduğu bir dalı rebase etmeyi ya da başka bir biçimde yeniden yazmayı açıkça kötü bir fikir sayar",
+   "kaynak": "https://git-scm.com/docs/git-rebase",
+   "durum": "dogrulandi",
+   "bulgu": "Recovering from Upstream Rebase bölümü; aşağı akıştakilerin geçmişi elle düzeltmek zorunda kaldığı da orada. Sürüm 2.98.0, bakıldı 2026-12-23."
+  },
+  {
+   "alinti": "aynı yazarı, tarihi ve mesajı taşıyan iki commit görür ve onları yeniden birleştirebilir",
+   "kaynak": "https://git-scm.com/book/en/v2/Git-Branching-Rebasing",
+   "durum": "dogrulandi",
+   "bulgu": "The Perils of Rebasing anlatısı; karışıklık, yeniden yazılmış dal sıradan bir pull ile çekildiğinde doğuyor. Bakıldı 2026-12-23."
+  },
+  {
+   "alinti": "Varsayılan çatışma biçimi iki tarafı gösterir, tabanı göstermez",
+   "kaynak": "https://git-scm.com/docs/git-config",
+   "durum": "dogrulandi",
+   "bulgu": "merge.conflictStyle: varsayılan \"merge\" iki tarafı yazar; diff3 ve zdiff3 özgün metni ekler. zdiff3 iki tarafta ortak olan satırları bölümün dışına alır; gitmergeconflicts bu yüzden onu daha kısa ama daha belirsiz diye niteliyor. Teşhis'te ortak satır olmadığı için ikisi aynı sonucu verir. Sürüm 2.98.0, bakıldı 2026-12-23."
+  },
+  {
+   "alinti": "daha önce squash edilen commit'ler yeni PR'da yeniden listelenir ve her PR'da aynı çatışmaları tekrar tekrar çözmen gerekebilir",
+   "kaynak": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/about-merge-methods-on-github",
+   "durum": "dogrulandi",
+   "bulgu": "Squash'ın ikinci sakıncası; çatışmayı olasılık olarak yazıyor. Yazı burada \"gerekebilir\" diyor, sonraki paragrafta ve kartta kesinleştiriyor. Bakıldı 2026-12-23."
+  },
+  {
+   "alinti": "çıkış 0 temiz, 1 çatışmalı bir birleştirmedir; başka bir değer birleştirmenin hiç yapılamadığını söyler",
+   "kaynak": "https://git-scm.com/docs/git-merge-tree",
+   "durum": "dogrulandi",
+   "bulgu": "Exit Status bölümü aynı. Sayfa, boş dosya listesinin temiz birleşme sayılmamasını, çıkış koduna bakılmasını ayrıca istiyor; yazının yaklaşımı doğru. Sürüm 2.98.0, bakıldı 2026-12-23."
+  },
+  {
+   "alinti": "uzun yaşayan dallar için birleştirme commit'ini ya da bir sonraki PR'dan önce dalı rebase etmeyi önerir",
+   "kaynak": "https://docs.github.com/en/pull-requests/reference/pull-request-merges",
+   "durum": "dogrulandi",
+   "bulgu": "Squashing and merging a long-running branch bölümü. Nasıl rebase edileceğini yazmıyor; düz `git rebase origin/main` denemede ilk commit'te çatıştı. Bakıldı 2026-12-23."
+  },
+  {
+   "alinti": "PR birleşince dalı uzak depodan siler",
+   "kaynak": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-the-automatic-deletion-of-branches",
+   "durum": "dogrulandi",
+   "bulgu": "Ayar Admin yetkisi istiyor. Sayfa iki sınır daha yazıyor: dal koruması ya da depo kuralı silmeyi engelleyebilir; fork'tan gelen PR'da fork'un kendi ayarı geçerlidir. Bakıldı 2026-12-23."
+  },
+  {
+   "alinti": "her deponun hangi birleştirme yöntemlerine izin verdiğini ve dalların birleşince silinip silinmediğini listeler",
+   "kaynak": "https://cli.github.com/manual/gh_repo_list",
+   "durum": "dogrulandi",
+   "bulgu": "mergeCommitAllowed, squashMergeAllowed, rebaseMergeAllowed ve deleteBranchOnMerge alanları kılavuzda ve yerel gh 2.103.0'da var; `--limit` varsayılanı 30. Bakıldı 2026-12-23."
+  },
+  {
+   "alinti": "yöntemleri değiştirmek depoda Maintain ya da Admin, otomatik silmeyi açmak Admin rolü ister",
+   "kaynak": "https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/repository-roles-for-an-organization",
+   "durum": "dogrulandi",
+   "bulgu": "\"Configure pull request merges\" satırı Maintain ve Admin'de işaretli; otomatik silme koşulu kendi sayfasında admin izni. Bakıldı 2026-12-23."
+  },
+  {
+   "alinti": "Ekim 2026 itibarıyla GitHub Docs bu ayarlar için bir plan koşulu yazmıyor",
+   "kaynak": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/about-merge-methods-on-github",
+   "durum": "dogrulandi",
+   "bulgu": "Yöntem ayarlarının dört sayfasında ve otomatik silme sayfasında plan koşulu yok; yalnız tarih yenilenmeli. Bakıldı 2026-12-23."
+  },
+  {
+   "alinti": "depo ayarıyla çelişen bir kural birleştirmeyi engeller",
+   "kaynak": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/about-merge-methods-on-github",
+   "durum": "dogrulandi",
+   "bulgu": "Sayfa, depo ayarı ile yöntem kuralı çelişirse birleştirmenin mümkün olmadığını örnekle yazıyor; Available rules for rulesets sayfası da aynı. Bakıldı 2026-12-23."
+  },
+  {
+   "alinti": "iki commit'ten birleştirme ağacı hesaplayan yeni kipi",
+   "kaynak": "https://github.com/git/git/blob/v2.56.0/Documentation/RelNotes/2.38.0.adoc",
+   "durum": "dogrulandi",
+   "bulgu": "2.38.0 notları merge-tree'nin iki commit alıp sonuç ağacını hesaplayan yeni kipini duyuruyor; bağlantı 200 dönüyor. \"Git 2.38 ya da sonrası\" önkoşulu doğru. Bakıldı 2026-12-23."
+  },
+  {
+   "alinti": "Yama `main`'e zaten girdi, ama dalın kendisi onu içermiyor; dalın önizleme yapıları ve testleri yamasız kod üzerinde koşuyor",
+   "kaynak": "https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows",
+   "durum": "yanlis",
+   "bulgu": "PR kontrolleri için geçerli değil: `pull_request` iş akışı varsayılan olarak base ile birleştirilmiş hâli sınar. Dalın ucundan yapılan imaj ve yerel testler için doğru. Bakıldı 2026-12-23."
+  },
+  {
+   "alinti": "Reddedilen ileri sarma dışı gönderimler ve zorla push'lar görünür tutulur",
+   "kaynak": "https://git-scm.com/docs/git-push",
+   "durum": "yanlis",
+   "bulgu": "Output bölümü: `rejected` durumunda Git ref'i göndermeyi denemez, yani sunucuda iz kalmaz; `remote rejected` ayrı durumdur. Yerelde pre-receive günlüğüyle doğrulandı. Sürüm 2.98.0, bakıldı 2026-12-23."
+  },
+  {
+   "alinti": "Bunu yalnızca birleşmiş sonucu test eden bir kontrol yakalar",
+   "kaynak": "https://git-scm.com/docs/gitmergeconflicts",
+   "durum": "yanlis",
+   "bulgu": "Anlamsal çatışma için doğru, verilen `noent` örneği için yanlış: kusur dalda tek başına da var ve aramayla bulunuyor. Kılavuzun örneğinde iki taraf ayrı ayrı doğrudur. Bakıldı 2026-12-23, yerelde denendi."
+  },
+  {
+   "alinti": "(son güncelleme: Git 2.54.0) — Fast-Forward Merge, True Merge, How Conflicts Are Presented",
+   "kaynak": "https://git-scm.com/docs/git-merge",
+   "durum": "eskimis",
+   "bulgu": "Sayfa artık 2.98.0 ve bu bölüm yok; çatışmaların nasıl gösterildiği https://git-scm.com/docs/gitmergeconflicts sayfasına taşınmış. Fast-forward Merge ve True Merge yerinde. Bakıldı 2026-12-23."
+  }
+ ],
+ "kaliplar": [
+  {
+   "tur": "giris_hatirlatmasi",
+   "yer": "İki ret, iki karar",
+   "alinti": "Uzak depoyla eşitlenmeyi işlediğimiz yazı, fatura geliştiricisinin klonunda iki açık işle bitti.",
+   "karar": "kısalsın",
+   "neden": "Okura gereken önceki yazının özeti değil, bugünkü durum: yerel main ile uzak main ıraksadı, fatura dalında yama yok. İki cümle yeter. Ekipteki yaygın cevap iyi bir açılış; kalsın ve öne çıksın."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "İki ret, iki karar",
+   "alinti": "Korunacak varlık yine üretime giden kodun yamayı içermesi; buna paylaşılmış geçmişin kendisi ekleniyor",
+   "karar": "anlatının içine taşınsın",
+   "neden": "Varlık, saldırganın yeteneği, güven sınırı ve kırılan varsayım, daha hiçbir mekanizma görülmeden sırayla sayılıyor; kart zaten bunları listeliyor. Varlık yamanın dosyadan düştüğü yerde, sınır \"bu commit'e kim dayanıyor\" sorusunda anlam kazanır."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Üç birleştirme yöntemi, tek ağaç",
+   "alinti": "Yöntem seçimi bu yüzden bir görünüm tercihi değil, ekip ve depo düzeyinde verilen bir karar.",
+   "karar": "kısalsın",
+   "neden": "Girişteki kırılan varsayımın tersten yinelenmesi. Yerine okurun kullanacağı ölçüt gelsin: dal yaşamaya devam edecekse birleştirme commit'i, birleşince kapanacaksa squash."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Paylaşılmış dalı güncellemek",
+   "alinti": "Git'in zihinsel modelini kurduğumuz yazıdaki toplantıdan beri açık duran soru da kapandı",
+   "karar": "kısalsın",
+   "neden": "Toplantı sahnesini hatırlamayan okura bir şey söylemiyor. \"Fatura dalı yamayı içeriyor mu? Artık evet\" yeter; ardından gelen \"onu bir birleştirme commit'i getirdi\" cümlesi kalsın."
+  },
+  {
+   "tur": "kutu",
+   "yer": "Paylaşılmış dalı güncellemek",
+   "alinti": "Geliştirici \"son değişiklik benimki\" diyerek kendi tarafını seçiyor",
+   "karar": "anlatının içine taşınsın",
+   "neden": "Yazının en iyi düşünme anı: olay, çatışma bloğu ve \"geçmişte evet, dosyada hayır\" cevabı kalmalı. Kutu ile \"iyi cevap, zayıf cevap\" kalıbı okuru sınıyor; aynı içerik olayın devamı olarak yazılabilir."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Squash'tan sonra yaşayan dal",
+   "alinti": "Karar onun ve sırası belli: önce kanıt, sonra seçenekler, karar ve kalan risk.",
+   "karar": "çıksın",
+   "neden": "Metnin planını duyuruyor. \"Gözlem ve kanıt\", \"Seçenekler\", \"Güvenli karar\", \"Kalan risk\" etiketleri de doldurulmuş form gibi duruyor; içerik sırası iyi, etiketsiz de izlenir."
+  },
+  {
+   "tur": "kutu",
+   "yer": "Squash'tan sonra yaşayan dal",
+   "alinti": "her deponun hangi birleştirme yöntemlerine izin verdiğini ve dalların birleşince silinip silinmediğini listeler",
+   "karar": "kısalsın",
+   "neden": "Okurun hemen çalıştırabileceği salt okunur denetim; değerli, kalsın. Rol, plan, etki ve geri dönüş cümleleri tek cümleye iner; bağlayıcı kural cümlesi kuralların platforma yazılmasına ait."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Karar kartı",
+   "alinti": "Ata ilişkisi geçmişi kanıtlar, içeriği kanıtlamaz.",
+   "karar": "kısalsın",
+   "neden": "Kart gövdenin neredeyse her sonucunu yineliyor. İşte kullanılan maddeler karar, doğrulanabilir özellik ve negatif test. Varsayım girişi, kalan risk son paragrafları tekrar ediyor; üretimde sinyal maddesi düzeltilmeden kalmamalı."
+  },
+  {
+   "tur": "sirada_ne_var",
+   "yer": "Sırada ne var",
+   "alinti": "Bu yazıda iki şeyi bilerek yarım bıraktık.",
+   "karar": "kısalsın",
+   "neden": "Bağ gerçek, ama dört soruluk liste sonraki yazının içindekiler tablosu gibi. Tek soru yeter: hiçbir dalda olmayan `eacea0f`'e hâlâ dönülebilir mi?"
+  }
+ ],
+ "sekiller": [
+  {
+   "ad": "uc-son-tek-agac.svg",
+   "ogrettigi": "Aynı başlangıçtan üç yöntemin bıraktığı geçmişi yan yana koyuyor: birleştirme commit'inin dala oku var, squash ve rebase sonunun yok; dosya ağacı bu örnekte üçünde de aynı.",
+   "kusur": "\"dal ucu ata mı: 0\" evet demek ama hayır gibi okunuyor. f8db4cb'nin ebeveyni ve birleştirme tabanı 31ad836 çizilmemiş. Başlık ve alt not, aynı ağacı bütün durumlar için geçerliymiş gibi veriyor."
+  },
+  {
+   "ad": "squash-sonrasi-taban.svg",
+   "ogrettigi": "Squash commit'inin dala bağı olmadığı için birleştirme tabanının 66098e2'de kaldığını, çatışmanın buradan doğduğunu ve `--onto`'nun yalnız yeni commit'i taşıdığını gösteriyor.",
+   "kusur": "f8db4cb yine ebeveynsiz. PR birleştirme commit'iyle girseydi tabanın 3bfd1a1'e ilerleyeceği hiçbir yerde görünmüyor; nedeni en hızlı bu karşılaştırma öğretirdi."
+  }
+ ],
+ "iyi_calisan": [
+  "Adı, e-postası ve tarihi sabitlenmiş deney deposu: dokuz komut bloğu temiz bir klasörde aynı kabukta sırayla koşuldu, dokuzunun çıktısı da yazıdakiyle aynı çıktı (Git 2.55.0). Kimlikler GS 8 ile ortak; değişmesin.",
+  "`eacea0f` ile `66098e2`'nin cat-file ve patch-id çıktılarının alt alta verilmesi: \"aynı değişiklik, yeni commit\" fikri üç farklı satır ve iki aynı özetle gözle görülüyor.",
+  "Üç yöntemin aynı başlangıçtan üç deneme dalında üretilmesi, ağaç kimliği ile ata sorgusunun aynı satırda okunması. Tek eksik, sonucun sınırı.",
+  "\"Dal bir işaretçi olduğu için bunlar kopya değil, üç ayrı son için üç yer imi\" cümlesi önceki yazının fikrini işe koşuyor.",
+  "Teşhis'in çekirdeği: ata sorgusu 0 derken dosyada yamanın olmaması ve tabanın satırı görününce doğru çözümün kendiliğinden çıkması. Senaryo kuruldu, anlatılan her sonuç aynen çıktı.",
+  "merge-tree'nin üç sonucunun (0, 1, başka bir kod) \"karar alınamadı\" ile eşlenmesi; kılavuzun kendi uyarısıyla da uyuşuyor.",
+  "`rebase --onto` kurtarması: eski dala dokunmadan yalnız yeni commit'i taşıyor ve sonucu ls-remote ile gösteriyor. Yeniden yazmanın burada neden zararsız olduğunu da söylüyor.",
+  "Uzak dal silinince yerel dalın ve kaydının kalması, aynı adla gönderimin dalı yeniden yaratması: denendi, doğru; pratik bir uyarı.",
+  "\"Yama, yazıldığı gün var olmayan kodu düzeltemez\" cümlesi doğru ve akılda kalıcı; yalnız anlamsal çatışmanın örneği olarak değil, kendi dersi olarak durmalı."
+ ],
+ "ozet_notu": {
+  "cekirdek": [
+   "Git ayrışmış iki ucu birbirine değil, ikisini de ortak atalarına, yani birleştirme tabanına göre okur. Bir uçta rc.1, öbüründe rc.2 varsa kimin değiştirdiğini ancak taban söyler. Bir tarafın dokunduğu yer sonuca girer; iki taraf aynı yeri farklı değiştirdiyse çatışma çıkar.",
+   "Birleştirme commit'i iki ucu da ebeveyn yapar: kimlikler korunur, dalın commit'leri ata olur. Rebase commit'leri yeni tabanda sırayla yeniden uygular: değişiklik aynı, kimlik yeni. Squash bütün değişikliği dala bağı olmayan tek commit'e indirir.",
+   "Kimlik ve ata bağı önemlidir, çünkü başkalarının işi, incelemeler, yapılar ve \"bu yama içeride mi\" sorusu kimliğe bağlanır. Bu yüzden başkasının dayandığı commit yeniden yazılmaz, o dal birleştirme commit'iyle güncellenir; yalnız sende duran commit'te rebase serbesttir.",
+   "Squash'tan sonra taban yerinde kalır, çünkü Git'in kaydında dal main'e hiç girmemiştir. Aynı dalda sürdürülen işte eski commit'ler yeniden listelenir, aynı satıra dokunulduysa çatışır. Dal birleşince kapanır; geride kalan commit `rebase --onto` ile yeni dala taşınır.",
+   "Ata bağı geçmişi kanıtlar, içeriği değil. Çatışmada kendi tarafını seçen çözüm yamayı dosyadan siler, ata sorgusu yine \"içeride\" der. İçeriğin kanıtı birleşmiş sonuca karşı koşan testtir."
+  ],
+  "ornek": "Squash'lanan fatura dalında KDV satırını değiştiren geliştirici. Taban 66098e2'de kaldığı için iki taraf da fatura/pdf.ts'yi \"eklemiş\" görünür: dört commit listelenir, merge-tree 1 döner. Aynı PR birleştirme commit'iyle girseydi taban 3bfd1a1 olur, tek commit listelenir, çıkış 0 olurdu (denendi; karşılaştırmanın bu yarısı özete girmeden önce tam metne eklenmeli). Tabanı, ata bağını ve yöntem farkını tek olayda kuruyor; yamanın düşmesi için Teşhis'teki noent satırı bir iki cümleyle eklenir.",
+  "sinir": "Üç yöntemin aynı dosyaları vermesi genel kural değildir: yamayı alıp sonra geri alan bir dalda rebase, yamayı çatışma olmadan düşürür (denendi; önce tam metne eklenmeli). Yeniden yazma yasağı başkasının dayandığı commit içindir; gönderilmiş ama yalnız senin kullandığın dalda bedeli zorla push'tur. Squash'tan sonra çatışma ancak aynı yere yeniden dokunulursa çıkar. Çatışmasız birleşme, doğru birleşme demek değildir.",
+  "sonrakine_birak": "Hiçbir dalda kalmayan eacea0f'e nasıl ve ne kadar süre dönülebileceği, zorla push'un hangi biçiminin başkasının işini ezmediği, revert ile reset farkı ve silinen dalın geri gelmesi GS 8'in. Birleşmiş sonucu sınayan kontrolün nasıl zorunlu kılındığı GS 9'un, yöntemi bir dala bağlayan kural GS 12'nin."
+ },
+ "engeller": [
+  "GS 8'in reflog süresi (Git 2.50.0-2.56.1'de yer değiştiren iki varsayılan) ve GS 9'un \"onay bir insanın baktığını kanıtlar\" borcu başka oturumda; burada dokunulmadı. Bu yazıda süre rakamı yok, yalnız \"orada ne kadar kalacağı\" sorusu GS 8'e bırakılıyor.",
+  "GitHub üzerinde deney yapılmadı: üç birleştirme düğmesi, Update branch ve otomatik dal silme yalnız belgeden doğrulandı. \"Rebase and merge\" düğmesinin yamayla eşdeğer bir commit'i nasıl ele aldığı denenmedi; yamayı düşüren karşı örnek yerel `git rebase` sonucudur.",
+  "Deneyler Git 2.55.0 ile koşuldu; kılavuz sayfaları 2.98.0. 2.98.0 bu makinede kurulu değil.",
+  "macOS ve zsh yok: PIPESTATUS ve yorum satırı kusuru belgeden çıkarıldı, denenemedi.",
+  "İki küçük sapma: Git sürümünü sorarken depo klasörü gösterilerek bir kez `git --version` çalıştı (yalnız sürüm yazar, depoya etkisi yok); bir deney geçici klasörün dışına /tmp/k.txt yazdı, dosya silindi."
+ ]
+}

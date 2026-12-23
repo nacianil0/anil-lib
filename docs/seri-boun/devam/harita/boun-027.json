@@ -1,0 +1,1153 @@
+{
+ "seri": "boun",
+ "sira": 27,
+ "slug": "surecler-ve-is-parcaciklari",
+ "fikir": "Çalışan bir programı durdurmak için belleğini kopyalamak gerekmez: bellek yalnız ona ait olduğu için yerinde bekler, işlemcide tek takım olan yazmaçlar saklanıp geri konur ve program kesildiğini fark etmez. İş parçacıkları aynı belleği paylaşınca bu güvence biter: eksiksiz geri konan yazmaç eskimiş bir değer taşıyabilir, onu belleğe yazmak da başkasının işini siler.",
+ "gecersiz_kilan": "Bellek akışa özel olmaktan çıktığında geçmez. Ortak veriye dokunan iki akışta yazmaçları geri koymak yetmez, çünkü arada bellek değişmiş olabilir. İki işlemcide bunun için kesme de gerekmez; belleği tek komutla artıran kod bile kayıp verir. Yarış yalnız ortak ve en az biri yazan erişimlerde doğar: yalnız okunan ya da akışa özel veride kural yeniden geçerlidir.",
+ "soru": "Çekirdek çalışan bir programı istediği anda durdurup yerine başkasını koyabiliyorsa, program kaldığı yerden sürebilsin diye ne saklanır; iki akış aynı belleği kullanınca bu neden yetmez?",
+ "cevap": "Yazmaçlar saklanır. Bellek sürecin kendi adres uzayında, açık dosyaların listesi de çekirdekteki kaydında durduğu için kopyalanmaz; yalnız hangi adres uzayının kullanılacağı değişir. Aynı sürecin iş parçacıkları belleği paylaşır, yazmaçları ve yığını ayrıdır. Ortak bir sayacı artırmak okuma, ekleme ve yazmadır; araya öteki girerse eski değer geri yazılır ve 50'den başlayan iki artırma 51 verir. İstenen, bu üç adımın ötekilere tek adım gibi görünmesidir.",
+ "terimler": [
+  {
+   "terim": "süreç (process)",
+   "is": "Çalışan program: kendi belleği, yazmaçları ve açık dosyaları olan yürütme. Durdurulup sürdürülen şey budur.",
+   "kritik": true
+  },
+  {
+   "terim": "makine durumu (machine state)",
+   "is": "Programın çalışırken okuyup değiştirebildiği her şey; durdurunca neyin saklanacağını bu liste belirler.",
+   "kritik": true
+  },
+  {
+   "terim": "adres uzayı (address space)",
+   "is": "Sürecin adresleyebildiği bellek. Süreçleri birbirinden ayırır, aynı sürecin iş parçacıklarını birleştirir.",
+   "kritik": true
+  },
+  {
+   "terim": "program sayacı ve yığın işaretçisi",
+   "is": "Sıradaki komutun yeri ile yığının ucu. Geri konunca program kaldığı yerden sürer.",
+   "kritik": true
+  },
+  {
+   "terim": "çalışan, hazır, engellenmiş (running, ready, blocked)",
+   "is": "Sürecin üç durumu: işlemcide; sırasını bekliyor; bir olayı bekliyor.",
+   "kritik": true
+  },
+  {
+   "terim": "çizelgelenmek ve çizelgeden çıkarılmak (scheduled, descheduled)",
+   "is": "Hazır ile çalışan arasındaki iki geçişin adı.",
+   "kritik": false
+  },
+  {
+   "terim": "zombi",
+   "is": "Bitmiş ama dönüş kodu henüz okunmadığı için kaydı duran süreç.",
+   "kritik": false
+  },
+  {
+   "terim": "süreç listesi (process list)",
+   "is": "Çekirdeğin bütün süreç kayıtlarını tuttuğu yer. Metin onu hazır olanların listesi gibi tanımlıyor; düzeltilmeli.",
+   "kritik": false
+  },
+  {
+   "terim": "süreç denetim bloğu (PCB)",
+   "is": "Çekirdeğin tek bir süreç hakkında bildiği her şeyi tutan kayıt.",
+   "kritik": true
+  },
+  {
+   "terim": "yazmaç bağlamı",
+   "is": "Geçiş sırasında saklanan çekirdek yazmaçları. Metin önce programın yazmaçları gibi anlatıyor; düzeltilmeli.",
+   "kritik": false
+  },
+  {
+   "terim": "bağlam anahtarı (context switch)",
+   "is": "Bir akışın yazmaçlarını saklayıp ötekininkileri geri koymak; süreçler arasında adres uzayını da değiştirmek.",
+   "kritik": true
+  },
+  {
+   "terim": "iş parçacığı (thread)",
+   "is": "Aynı adres uzayında ayrı bir yürütme akışı: yazmaçları ve yığını kendinin, belleği ortak.",
+   "kritik": true
+  },
+  {
+   "terim": "iş parçacığı denetim bloğu (TCB)",
+   "is": "Bir iş parçacığının saklanan yazmaçlarının yeri; aynı süreçte birden çok olabilir.",
+   "kritik": false
+  },
+  {
+   "terim": "iş parçacığına özel depolama (thread-local storage)",
+   "is": "Yığında duran yerel değişkenler ya da her iş parçacığında ayrı kopyası olan global değişken; metin iki kullanımı ayırıyor.",
+   "kritik": false
+  },
+  {
+   "terim": "yarış koşulu (race condition)",
+   "is": "Sonucun, adımların hangi sırayla iç içe geçtiğine bağlı olması.",
+   "kritik": true
+  },
+  {
+   "terim": "belirsiz (indeterminate)",
+   "is": "Aynı girdiyle her çalıştırmada başka sonuç verebilen program.",
+   "kritik": false
+  },
+  {
+   "terim": "kritik kesim (critical section)",
+   "is": "Ortak veriye dokunan ve aynı anda iki iş parçacığının yürütmemesi gereken kod.",
+   "kritik": true
+  },
+  {
+   "terim": "karşılıklı dışlama (mutual exclusion)",
+   "is": "Biri kritik kesimdeyken ötekilerin giremeyeceği güvencesi.",
+   "kritik": true
+  },
+  {
+   "terim": "atomik (atomic)",
+   "is": "Dışarıdan bakana ya hiç yapılmamış ya da bütünüyle yapılmış görünen iş.",
+   "kritik": true
+  }
+ ],
+ "dayandigi_terimler": [
+  {
+   "terim": "çekirdek, kullanıcı kipi, çekirdek kipi",
+   "nerede": "BOUN 26, “Güçlü yalıtım ve donanım desteği”"
+  },
+  {
+   "terim": "sistem çağrısı, tuzak, tuzaktan dönüş",
+   "nerede": "BOUN 26, “Sistem çağrısı: fonksiyon çağrısı gibi görünen şey”"
+  },
+  {
+   "terim": "zamanlayıcı kesmesi",
+   "nerede": "BOUN 26, “Denetimi geri almak”"
+  },
+  {
+   "terim": "ilke ve düzenek",
+   "nerede": "BOUN 26, “Sanallaştırma ve kaynak yöneticisi”"
+  },
+  {
+   "terim": "çoklu programlama",
+   "nerede": "BOUN 26, “Evrim: toplu işten zaman paylaşımına”"
+  },
+  {
+   "terim": "monolitik çekirdek, mikroçekirdek",
+   "nerede": "BOUN 26, “Çekirdek nasıl örgütlenir”"
+  },
+  {
+   "terim": "yığın (stack) ve çağrı yığını",
+   "nerede": "BOUN 10, “Yığın ve kuyruk: arayüzü kısıtlamak”"
+  },
+  {
+   "terim": "özyineleme derinliğinin bellek maliyeti",
+   "nerede": "BOUN 9, “Bellek maliyetini atlamak” maddesi"
+  },
+  {
+   "terim": "durum makinesi, korunan değişmez",
+   "nerede": "BOUN 19, “Değişmez ilkesi”"
+  },
+  {
+   "terim": "iş, açıklık, iş yasası, açgözlü çizelgeleyici teoremi",
+   "nerede": "BOUN 24, “Paralel algoritmalar”"
+  },
+  {
+   "terim": "öncelik kuyruğu",
+   "nerede": "BOUN 13, “Arayüz: öncelik kuyruğu”"
+  },
+  {
+   "terim": "yazmaç",
+   "nerede": "acilmamis (BOUN 26 tanımlamadan kullanıyor, bu yazı da tanımlamıyor)"
+  },
+  {
+   "terim": "sayfa tablosu",
+   "nerede": "acilmamis (BOUN 26'da yalnız adı geçiyor; tanımı BOUN 32'de)"
+  },
+  {
+   "terim": "çekirdek yığını",
+   "nerede": "acilmamis (BOUN 26'nın kutusunda yalnız adı geçiyor)"
+  },
+  {
+   "terim": "tuzak çerçevesi",
+   "nerede": "acilmamis (bütün seride yalnız bu yazıda geçiyor)"
+  },
+  {
+   "terim": "çizelgeleyici",
+   "nerede": "acilmamis (BOUN 24'te paralel bir hesabın çizelgeleyicisi; işletim sistemindeki anlamı BOUN 28'de)"
+  },
+  {
+   "terim": "heap (bellek bölgesi)",
+   "nerede": "acilmamis (BOUN 13 aynı adlı veri yapısını anlatıyor; iki anlamın uyarısı ancak BOUN 38'de)"
+  },
+  {
+   "terim": "dosya tanıtıcısı",
+   "nerede": "acilmamis (ilk kez burada; açıklaması BOUN 35'te)"
+  },
+  {
+   "terim": "statik veri",
+   "nerede": "acilmamis (yeniden BOUN 38'de geçiyor)"
+  },
+  {
+   "terim": "çerçeve işaretçisi",
+   "nerede": "acilmamis (seride yalnız bu yazıda)"
+  },
+  {
+   "terim": "çevrim (işlemci çevrimi)",
+   "nerede": "acilmamis (BOUN 23'te “çevrim” grafta döngüdür; işlemci anlamı BOUN 37'de)"
+  },
+  {
+   "terim": "bellek yoğun, bellek bant genişliği",
+   "nerede": "acilmamis (BOUN 37'de)"
+  }
+ ],
+ "gonderme_yapanlar": [
+  {
+   "yazi": "BOUN 26 (İşletim Sistemi Nedir?)",
+   "ne_ariyor": "Kapanışındaki söz: çekirdek neyi kaydediyor, neyi geri yüklüyor; sürecin envanteri, durum makinesi, kayıt yapısı, iş ile açıklığın sistemdeki karşılığı ve paylaşımın bedeli.",
+   "korunacak_yer": "Bölümlerin sırası ve açılış sorusunun cevabı."
+  },
+  {
+   "yazi": "BOUN 28 (CPU Zamanlama)",
+   "ne_ariyor": "Durum makinesi ile “hazır kümesi”; bağlam anahtarının ölçülmüş 6 mikrosaniyesi ve 10 ms dilimde %0,06 ek yük; giriş/çıkış beklerken örtüşme; üç komutluk artırmanın ortasında gelen kesme.",
+   "korunacak_yer": "6 mikrosaniye ve %0,06 sayıları (yanlarına “en küçük durum” koşulu gelsin), örtüşme örneği, “hazır kümesi” sözü."
+  },
+  {
+   "yazi": "BOUN 29 (Senkronizasyon)",
+   "ne_ariyor": "Ortak sayaç örneği, üç komut ve kaybolan artırma; kritik kesim, karşılıklı dışlama ve atomik adları. Semafor bölümü aynı örneği “iki süreç aynı anda okuyup aynı değeri yazabilir” diye anıyor.",
+   "korunacak_yer": "50→51 izi ve üç adımın adları. Çok çekirdek eklenince 29'un “kesmeleri kapatmak çok işlemcide çalışmaz” dersi de zemin bulur."
+  },
+  {
+   "yazi": "BOUN 32 (Bellek Yönetimi)",
+   "ne_ariyor": "Adres uzayının parçaları (kod, heap, yığın, aradaki boşluk) ve “iş parçacıkları aynı adres uzayını paylaşır, bu yüzden aralarında geçiş yapmak sayfa tablosunu değiştirmez” bilgisi.",
+   "korunacak_yer": "Şekil 2 ve sayfa tablosu cümlesi (“aynı sürecin” koşuluyla)."
+  },
+  {
+   "yazi": "BOUN 33 (Sanal Bellek)",
+   "ne_ariyor": "Üçüncü durum olan engellenmiş; giriş/çıkışla hesabı örtüştürmenin iş parçacığı gerekçesi; heap'in serbestçe büyüyebiliyor görünmesi.",
+   "korunacak_yer": "Engellenmiş tanımı, ikinci kullanım gerekçesi, yığın ile heap'in büyüdüğü paragraf."
+  },
+  {
+   "yazi": "BOUN 35 (Koruma, Güvenlik)",
+   "ne_ariyor": "Süreç denetim bloğunun ne olduğu ve açık dosyaların o kayda bağlı tutulduğu.",
+   "korunacak_yer": "PCB tanımı ve “açık dosyalar” alanı."
+  },
+  {
+   "yazi": "BOUN 37 (Bilgisayar Organizasyonu)",
+   "ne_ariyor": "“1996'da 200 MHz'de yaklaşık 6 mikrosaniye, bugün mikrosaniyenin altı … 1.200'e karşı 1.200–1.800” ve nedenin donanım yazısına bırakıldığı; ayrıca `fork()`, `exec()`, `wait()` üçlüsünün burada ertelendiği.",
+   "korunacak_yer": "6 mikrosaniye ile 1.200 çevrim. 0,6 mikrosaniye hesabı değişirse 37'nin “Üç eski borç” bölümü aynı anda düzelsin. Erteleme cümlesi bu yazıda hiç yok, eklenmeli."
+  },
+  {
+   "yazi": "BOUN 38 (C ve Bellek)",
+   "ne_ariyor": "Adres uzayının “sürecin gördüğü bellek” diye tanımı; kodun, heap'in ve açık dosyaların ortak, yığının ayrı olduğu; belirsizlik; süreç yaratmanın ertelendiği.",
+   "korunacak_yer": "Ortak ve özel olanların listesi: açık dosyalar bugün yalnız “Mülakatta nasıl görünür”de geçiyor, o bölüm kalkarsa iş parçacığı bölümüne taşınmalı."
+  }
+ ],
+ "gondermeler": [
+  {
+   "hedef": "BOUN 26",
+   "ne_ariyor": "Kipler, zamanlayıcı kesmesi ve açık bırakılan soru",
+   "hedefte": "var",
+   "not": "BOUN 26 aynı soruyla kapanıyor: “neyi kaydediyor, neyi geri yüklüyor?”"
+  },
+  {
+   "hedef": "BOUN 26",
+   "ne_ariyor": "Tuzak sırasında kullanıcı yazmaçlarının donanımca kaydedildiği (“önceki makaledeki tuzak davranışının aynısı”)",
+   "hedefte": "var",
+   "not": "Gövdesi “yeterince kaydedilmesi” diyerek doğru; Sesli anlat kutusu ise aynı yanlışı taşıyor (“Donanım bu sırada kullanıcının yazmaçlarını … kaydeder”). İki yazı birlikte düzelsin."
+  },
+  {
+   "hedef": "BOUN 26",
+   "ne_ariyor": "İlke ile düzenek ayrımı",
+   "hedefte": "var",
+   "not": ""
+  },
+  {
+   "hedef": "BOUN 26",
+   "ne_ariyor": "Çoklu programlamanın gerekçesi",
+   "hedefte": "var",
+   "not": "Fikir var, tırnak içindeki cümle birebir değil: orada “bir program diskini beklerken işlemciyi tutması saf israftır” yazıyor."
+  },
+  {
+   "hedef": "BOUN 26",
+   "ne_ariyor": "Monolitik çekirdek ile mikroçekirdek takası",
+   "hedefte": "var",
+   "not": ""
+  },
+  {
+   "hedef": "BOUN 10",
+   "ne_ariyor": "Çağrı yığınının bir yığın olduğu",
+   "hedefte": "var",
+   "not": "“Yığın ve kuyruk: arayüzü kısıtlamak” bölümünde."
+  },
+  {
+   "hedef": "BOUN 9",
+   "ne_ariyor": "Özyineleme derinliğinin bellek maliyeti olduğu",
+   "hedefte": "var",
+   "not": "“Bellek maliyetini atlamak” maddesi."
+  },
+  {
+   "hedef": "BOUN 19",
+   "ne_ariyor": "Durum makinesi modeli ve korunan değişmez",
+   "hedefte": "var",
+   "not": "Oradaki tanım bir durum özelliği istiyor; buradaki ikinci “değişmez” bir geçiş kuralı, tanıma uymuyor."
+  },
+  {
+   "hedef": "BOUN 24",
+   "ne_ariyor": "İş, açıklık ve iş yasası",
+   "hedefte": "var",
+   "not": "T_P ≥ T₁/P yasasından “hızlanma P'yi geçemez” doğrudan çıkıyor."
+  },
+  {
+   "hedef": "BOUN 28",
+   "ne_ariyor": "Dilim, tepki süresi ve ek yük takası",
+   "hedefte": "var",
+   "not": "“Zaman dilimini küçültmenin bedeli” 6 mikrosaniyeyi buradan alıyor."
+  },
+  {
+   "hedef": "BOUN 28",
+   "ne_ariyor": "“Optimalin en fazla iki katı” kalıbının “doğrudan işe yarayacağı”",
+   "hedefte": "kismen",
+   "not": "28 tersini söylüyor: teoremin sınırı “olduğu gibi aktarılamaz”, taşınan “savunma biçimidir”."
+  },
+  {
+   "hedef": "BOUN 28",
+   "ne_ariyor": "Öncelik kuyruğunun çizelgelemenin veri yapısı olarak dönmesi",
+   "hedefte": "kismen",
+   "not": "28 arayüzü anıyor ama heap kullanmıyor: çok seviyeli kuyrukta dizi, CFS'te kırmızı-siyah ağaç var."
+  },
+  {
+   "hedef": "BOUN 29",
+   "ne_ariyor": "Kritik kesimin koşulları, kilit, semafor, monitör ve değişmez dili",
+   "hedefte": "var",
+   "not": ""
+  },
+  {
+   "hedef": "BOUN 31",
+   "ne_ariyor": "Beklenen olayın hiç gelmemesi",
+   "hedefte": "var",
+   "not": "En küçük kilitlenme iki kilitle kuruluyor; ikisi de ötekinin tuttuğunu bekliyor."
+  },
+  {
+   "hedef": "BOUN 37",
+   "ne_ariyor": "Ousterhout'un gözleminin donanım tarafı",
+   "hedefte": "var",
+   "not": "İçerik “Üç eski borç”ta. Buradaki ad (“Bellek hiyerarşisi makalesi”) katalogdaki hiçbir başlıkla tutmuyor."
+  }
+ ],
+ "bosluklar": [
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "yuksek",
+   "yer": "Süreç: makine durumunun envanteri, üç kalemin sonu",
+   "alinti": "Sürecin açık dosyalarının listesi de durumun parçasıdır.",
+   "sorun": "Envanterde bellek, yazmaçlar ve açık dosyalar var; sonraki bölümler yalnız yazmaçları kaydediyor. Belleğin ve dosya listesinin neden kaydedilmediği söylenmiyor. Açılıştaki “neyi kaydediyor?” sorusunun asıl cevabı bu; onsuz, kesilen programın bunu neden fark etmediği kurulamıyor.",
+   "kanit": "OSTEP 13. bölüm (https://pages.cs.wisc.edu/~remzi/OSTEP/vm-intro.pdf, erişim 23 Aralık 2026) belleğin tamamını diske kaydeden ilk çözümü anlatıyor: yazmaçları saklamak görece hızlı, belleği saklamak “brutally non-performant”; süreçler bu yüzden geçişte bellekte bırakılıyor. Yazıda buna karşılık gelen bir cümle arandı, yok.",
+   "oneri": "Üç kalemden sonra: “Süreç durdurulunca bu üç kalemin yalnız biri taşınır. Bellek yerinde durur: öteki süreç kendi adres uzayında çalışır, buna dokunamaz. Açık dosyaların listesi zaten çekirdekteki kayıttadır. Yazmaçlar ise işlemcide tek takımdır ve sıradaki süreç üzerlerine yazar; saklanması gereken onlardır.” Son bölüm de buraya yaslansın: iş parçacıklarında bozulan varsayım tam olarak “öteki buna dokunamaz”dır."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Süreç: makine durumunun envanteri, 1. paragraf",
+   "alinti": "Ama mülakatta bu cevap yetmez; ardından \"peki neyden oluşur?\" gelir.",
+   "sorun": "Takip sorusu soran birini varsayıyor; yüksek lisans sınavı artık yazılı. Envanterin asıl nedeni de böylece söylenmemiş oluyor.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026): “All applicants are required to take the written scientific examination.” İşletim sistemleri ileri konular arasında.",
+   "oneri": "“Bu tanım tek başına yetmez: bir programı durdurup sonra sürdürebilmek için onu oluşturan parçaları bilmek gerekir.”"
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "orta",
+   "yer": "Süreç: makine durumunun envanteri, yazmaçlar",
+   "alinti": "Pek çok komut yazmaçları açıkça okur ya da günceller.",
+   "sorun": "Yazının bütün düzeneği yazmaca dayanıyor ama yazmacın ne olduğu söylenmiyor. Tek takım olduğu ve sıradaki sürecin üzerine yazdığı bilinmeden, neden saklandığı da anlaşılmıyor.",
+   "kanit": "Seride arandı: BOUN 26 sözcüğü tanımlamadan kullanıyor, sonraki yazılar da tanım vermiyor (BOUN 37 yalnız erişim süresini söylüyor). İngilizcesi hiçbir yazının gövdesinde geçmiyor.",
+   "oneri": "“Yazmaç (register), işlemcinin içinde, komutların doğrudan okuyup yazdığı az sayıda saklama yeridir. İşlemcide hangi program çalışıyorsa hepsini o kullanır; yerine başkası gelince aynı yerlere kendi değerlerini yazar.”"
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Süreç: makine durumunun envanteri, yazmaçlar",
+   "alinti": "İçlerinden ikisi özellikle kritiktir … ile çerçeve işaretçisi ise fonksiyon parametreleri, yerel değişkenler ve dönüş adresleri için kullanılan yığını yönetir",
+   "sorun": "“İkisi” diyor, üç yazmaç sayıyor. Program sayacının cümlesi de yüklemsiz kalıyor: “hangi komutun sırada olduğunu … yönetir”. Çerçeve işaretçisinin ne olduğu söylenmiyor.",
+   "kanit": "“Çerçeve işaretçisi” seride arandı: yalnız bu cümlede ve bu yazının kaynakçasında var.",
+   "oneri": "“İkisi özellikle önemlidir. Program sayacı (program counter) sıradaki komutun adresini tutar. Yığın işaretçisi (stack pointer) yığının ucunu gösterir; parametreler, yerel değişkenler ve dönüş adresleri orada durur.” Çerçeve işaretçisi çıkabilir."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Süreç: makine durumunun envanteri, yükleme paragrafı",
+   "alinti": "Erken sistemler bunu hevesle — hepsini çalıştırmadan önce — yapardı … Sonra çalışma zamanı yığını ayırır ve",
+   "sorun": "İki cümle yanlış okunuyor. “Hepsini çalıştırmadan önce” neyin çalıştığını belirsiz bırakıyor; “çalışma zamanı yığını ayırır”da özne çalışma zamanıymış gibi duruyor, oysa yığını işletim sistemi ayırıyor.",
+   "kanit": "OSTEP 4. bölüm: “the OS allocates this memory and gives it to the process” (https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-intro.pdf).",
+   "oneri": "“Erken sistemler programın tamamını çalışma başlamadan yüklerdi (eager); bugünküler bir parçayı ancak gerekince yükler (lazy). Ardından işletim sistemi programın yığınını ayırır ve `main`in parametrelerini oraya koyar.”"
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "dusuk",
+   "yer": "Süreç: makine durumunun envanteri, yükleme paragrafı",
+   "alinti": "heap için de bir miktar yer ayırır, ki program dinamik olarak bellek isteyebilsin",
+   "sorun": "Seride heap on dört yazı önce bir ağaç yapısı olarak öğretildi. Aynı ad burada uyarısız bir bellek bölgesine geçiyor; okur ikisi arasında bağ arar.",
+   "kanit": "BOUN 13 yapıyı “heap” adıyla anlatıyor. İki anlamı ayıran ilk uyarı BOUN 38'de (arandı).",
+   "oneri": "“heap: program çalışırken istenen belleğin alındığı bölge. Öncelik kuyruğunu kuran heap ile yalnız adı ortaktır.”"
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "dusuk",
+   "yer": "Süreç: makine durumunun envanteri, yükleme paragrafının sonu",
+   "alinti": "Unix türevi sistemlerde her sürecin varsayılan olarak üç açık dosya tanıtıcısı vardır",
+   "sorun": "Dosya tanıtıcısının ne olduğu söylenmiyor; az yukarıdaki “açık dosyaların listesi” ile bağı da kurulmuyor. Aynı paragraftaki “statik veri” de açıklanmadan geçiyor.",
+   "kanit": "“Dosya tanıtıcısı” seride ilk kez burada geçiyor, açıklaması BOUN 35'te. “Statik veri” yeniden ancak BOUN 38'de görünüyor (arandı).",
+   "oneri": "“Program açık dosyalarına küçük numaralarla ulaşır; bu numaraya dosya tanıtıcısı (file descriptor) denir. Unix'te üçü baştan açıktır: girdi, çıktı ve hata.” Statik veri için parantez yeter: “(program boyunca yaşayan global değişkenler)”."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Süreç: makine durumunun envanteri, yükleme paragrafı",
+   "alinti": "Bir programın nasıl sürece dönüştüğü de aynı envanterden okunur.",
+   "sorun": "Paragraf yüklemeyi anlatıyor ama süreci kimin, hangi çağrıyla yarattığını söylemiyor; bunu sonraya bıraktığını da yazmıyor. İki yazı bu ertelemeye dayanıyor. Zombi paragrafındaki “ebeveyn”, “çocuk” ve “son bir bekleme çağrısı” sözleri de hazırlıksız geliyor.",
+   "kanit": "BOUN 37: “Süreçler makalesinde ertelediğimiz fork(), exec() ve wait() üçlüsü”; BOUN 38: “nasıl yaratıldığını ertelemiştik”. Bu yazıda üç ad da arandı, hiçbiri geçmiyor.",
+   "oneri": "Paragrafın sonuna: “Süreci başka bir süreç yaratır; yaratana ebeveyn, yaratılana çocuk denir. Unix'te bunu yapan `fork`, `exec` ve `wait` çağrılarını C ve bellek yazısına bırakıyoruz.”"
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "dusuk",
+   "yer": "Süreç bir durum makinesidir, 3. paragraf",
+   "alinti": "çalışandan hazıra dönmeye çizelgeden çıkarılmak (descheduled) denir",
+   "sorun": "Geçişin adı var, nedeni yok: çalışmayı sürdürebilecek bir süreci kim durdurur? Girişteki zamanlayıcı kesmesi tam bu oku açıklıyor ama bağ kurulmuyor.",
+   "kanit": "Bu bölümde “zamanlayıcı kesmesi” hiç geçmiyor (arandı). BOUN 26'nın “Denetimi geri almak” bölümü kesmenin denetimi çekirdeğe verdiğini anlatıyor.",
+   "oneri": "“Zamanlayıcı kesmesi geldiğinde çekirdek sırayı başkasına verebilir; çalışan süreç hiçbir şey beklemediği hâlde hazıra döner. Buna çizelgeden çıkarılmak (descheduled) denir.”"
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Süreç bir durum makinesidir, 4. paragraf",
+   "alinti": "engellenmiş bir süreç, beklediği olay gerçekleşmeden hazır kümesine geri konmaz",
+   "sorun": "“Korunan değişmez” diye sunuluyor ama bir durumun özelliği değil, bir geçişin koşulu. Üstelik her zaman doğru da değil: öldürülen süreç, beklediği olay olmadan uyandırılır.",
+   "kanit": "BOUN 19'un tanımı: “durumlar üzerinde tanımlı bir P özelliğidir”. xv6'nın kill kodu (proc.c) süreç uyuyorsa durumunu RUNNABLE yapıyor; kitabın 7.8 bölümü bu uyandırmada beklenen koşulun doğru olmayabileceğini, koşulun bu yüzden döngüde yeniden sınandığını yazıyor (https://pdos.csail.mit.edu/6.828/2024/xv6/book-riscv-rev4.pdf).",
+   "oneri": "“Tek işlemcide korunan değişmez şudur: çalışan durumdaki süreç sayısı en fazla birdir. Engellenmişten doğrudan çalışana geçiş de yoktur; uyandırılan süreç önce hazıra döner ve sırasını bekler.” Kilitlenme cümlesi kalsın: beklenen olay hiç gelmezse süreç engellenmiş kalır."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Süreç bir durum makinesidir, 5. paragraf",
+   "alinti": "Modelin faydası soyut değil, sayısaldır. … cümlesi, bu iki izin farkıdır.",
+   "sorun": "“Sayısal” deniyor ama kazancın sayısı yok, karşılaştırılan iki şey de yanlış. Giriş/çıkış yapan ve yapmayan işlerin ikisinde de işlemci hiç boş kalmıyor; aradaki fark çoklu programlamayı göstermez. Gösterecek olan, aynı işi beklerken öteki sürece geçerek ve geçmeden yapmaktır. “İzin” sözcüğü de “iz” değil “müsaade” gibi okunuyor.",
+   "kanit": "OSTEP Şekil 4.3 ve 4.4 adım adım yeniden yürütüldü: giriş/çıkışsız iş 8, giriş/çıkışlı iş 10 birim; ikisinde de işlemci %100 dolu. Aynı giriş/çıkışlı iş beklerken geçiş yapılmadan 3 + 3 + 2 + 5 = 13 birim sürüyor, işlemci 10/13 = %76,9 dolu.",
+   "oneri": "“Süreç 0 üç birim hesap yapıyor, üç birim diski bekliyor, sonra iki birim daha hesap yapıyor. Süreç 1'in beş birimlik hesabı var. Beklerken geçiş yapılmazsa iş 13 birimde biter ve işlemci üçünde boş durur. Süreç 0 engellenmiş sayılıp yerine Süreç 1 çalıştırılırsa 10 birimde biter, boş birim kalmaz.” İki satırlık bir zaman çizelgesi bunu gösterebilir."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "orta",
+   "yer": "Süreç denetim bloğu, 1. paragraf",
+   "alinti": "Süreçleri izlemek için hazır olanların bir süreç listesi (process list) — bazı sistemlerde görev listesi — ve hangisinin çalıştığı bilgisi gerekir",
+   "sorun": "Metin süreç listesini hazır süreçlerin listesi gibi tanımlıyor, Şekil 1 ise “bütün kayıtlar” diyor; ikisi çelişiyor. Önceki bölümdeki “hazır kümesi” de açıklanmadan geçiyor, sıradaki sürecin nereden seçildiği söylenmiyor.",
+   "kanit": "Cümle OSTEP 4. bölümün gövdesinden geliyor (“some kind of process list for all processes that are ready”); aynı bölümün özeti ise “A process list contains information about all processes in the system” diyor. xv6'da da tek liste bütün süreçleri tutuyor, çizelgeleyici onu tarayıp hazır olanı arıyor (proc.c, scheduler). “Hazır kuyruğu” seride yalnız BOUN 28'de, tanımsız; “ready queue” hiç yok (arandı).",
+   "oneri": "“Çekirdek bütün süreçlerin kaydını süreç listesinde (process list) tutar; engellenmiş olanlar da oradadır ki bekledikleri olay gelince doğru süreç uyandırılsın. Sıradaki süreç yalnız hazır olanlar arasından seçilir. Onları her seferinde listede aramamak için birçok sistem ayrı bir hazır kuyruğu (ready queue) tutar.”"
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "dusuk",
+   "yer": "Süreç denetim bloğu, 2. paragraf",
+   "alinti": "süreç kimliği, ebeveyn işaretçisi, uyunan kanal, öldürülme bayrağı, açık dosyalar, çalışma dizini",
+   "sorun": "On iki alan art arda sayılıyor, çoğunun neden tutulduğu söylenmiyor. “Uyunan kanal” ile “öldürülme bayrağı” hiçbir yerde açıklanmıyor. Aynı cümleye iki sürümün farkı da girdiği için paragraf iki kez okunuyor.",
+   "kanit": "İki ad seride yalnız burada geçiyor (arandı). xv6 proc.h'deki açıklamalar: uyunan kanal, süreç uyuyorsa neyi beklediği; öldürülme bayrağı, sürecin öldürülmesinin istendiği. Liste kaynakla tutuyor (OSTEP Şekil 4.5).",
+   "oneri": "“Kayıttaki alanlar üç soruyu yanıtlar. Bu hangi süreç ve ne durumda: kimliği, ebeveyni, durumu, engellenmişse neyi beklediği. Nerede kalmıştı: saklanan yazmaçları ve çekirdek yığını. Nelere ulaşabiliyor: belleği, açık dosyaları, çalışma dizini.” Tam alan listesi ve sürüm farkı Şekil 1'in altındaki tek cümleye ya da kaynakçaya insin."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "yuksek",
+   "yer": "Süreç denetim bloğu, son paragraf",
+   "alinti": "Yazmaç bağlamı, bu makalenin açılış sorusunun cevabıdır. Durmuş bir süreç için yazmaçlarının içeriğini tutar",
+   "sorun": "Bir sonraki bölümle çelişiyor: orada bu alana çekirdek yazmaçlarının konduğu, programın yazmaçlarının başka yere kaydedildiği yazıyor. Programın kaldığı yerden sürmesini sağlayan değerler, listede adı geçip hiç açıklanmayan tuzak çerçevesinde. Hangi kaydın neyi sakladığı bu yazıdan çıkarılamıyor.",
+   "kanit": "xv6 proc.h: context için “Saved registers for kernel context switches”, trapframe için “uservec in trampoline.S saves user registers in the trapframe” (https://github.com/mit-pdos/xv6-riscv). “Tuzak çerçevesi” seride yalnız bu yazıda geçiyor (arandı). Kesinlik kaybı OSTEP'in 4. bölümünden geliyor; 6. bölüm onu düzeltiyor.",
+   "oneri": "“Kayıt, saklanmış iki yazmaç takımını gösterir. Tuzak çerçevesi (trap frame), çekirdeğe girildiği andaki program yazmaçlarını tutar; programın kaldığı yerden sürmesini bu sağlar. Yazmaç bağlamı (context), çekirdeğin o süreç adına yaptığı işi nerede bıraktığını tutar. İkisine neden gerek olduğunu bağlam anahtarı gösterecek.”"
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "orta",
+   "yer": "Süreç denetim bloğu ve Bağlam anahtarı",
+   "alinti": "o sürecin çekirdek yığınına örtük olarak kaydedilir",
+   "sorun": "Envanter tek yığın sayıyor, sonra PCB'de ve geçişte “çekirdek yığını” çıkıyor. Sürecin iki yığını olduğu ve nedeni hiç söylenmiyor; “yığınları değiştirmek” adımı da bu yüzden havada kalıyor.",
+   "kanit": "Terim ilk kez BOUN 26'nın kutusunda, açıklanmadan geçiyor. xv6 kitabı 2.5: her sürecin bir kullanıcı, bir çekirdek yığını vardır; program kendi yığınını bozmuş olsa da çekirdek çalışabilsin diye ikincisi ayrı ve korumalıdır.",
+   "oneri": "“Her sürecin iki yığını vardır: programın kullandığı yığın ve çekirdeğin onun adına çalışırken kullandığı çekirdek yığını. İkincisi ayrıdır, çünkü program kendi yığınını bozmuş olabilir.”"
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Bağlam anahtarı ve gerçek maliyeti, 1. paragraf",
+   "alinti": "çekirdeğin çalışan sürecin yazmaç değerlerini kaydedip başkasınınkileri geri yüklemesidir",
+   "sorun": "Tanım adres uzayının değiştirilmesini atlıyor. Eksik adım ancak iş parçacığı bölümünde, “sayfa tablosunu değiştirmek gerekmez” denince ortaya çıkıyor; okur süreçler arasında değiştiğini o ana kadar duymamış oluyor.",
+   "kanit": "Yazının kendi cümlesi: “Süreçler arası geçişte gerekir.” Sayfa tablosu bundan önce yalnız xv6 alanlarını sayan parantezde geçiyor.",
+   "oneri": "“Bağlam anahtarı (context switch), çekirdeğin bir süreci durdurup ötekini sürdürmesidir: birinin yazmaçlarını saklar, ötekininkileri geri koyar ve öteki sürecin adres uzayına geçer.”"
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Bağlam anahtarı ve gerçek maliyeti, 1. paragraf",
+   "alinti": "Kavramsal olarak basittir; inceliği, iki ayrı kaydetme/geri yükleme çiftinin olmasıdır",
+   "sorun": "İki kaydın neden gerektiği söylenmiyor. Tek kayıt yeter gibi görünüyor; okur ikincisini ezberlemek zorunda kalıyor.",
+   "kanit": "xv6 kitabı 7.2: geçiş yordamı `swtch` yalnız çekirdek tarafındaki yazmaçları saklıyor; programın yazmaçları o ana kadar tuzak çerçevesine yazılmış oluyor.",
+   "oneri": "“Çekirdek de aynı yazmaçlarla çalışır. Kesme gelince önce programın değerlerini kenara koyar, sonra kendi işine başlar. Başka sürece geçmeye karar verdiğinde yazmaçlarda artık çekirdeğin değerleri vardır; A'ya bir daha döndüğünde bu işi bitirebilmek için onları da saklar.”"
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "yuksek",
+   "yer": "Bağlam anahtarı ve gerçek maliyeti, 2. paragraf; aynı iddia ilk Sesli anlat kutusunda ve altı hatanın üçüncüsünde",
+   "alinti": "Birincisini donanım yapar. Zamanlayıcı kesmesi geldiğinde çalışan sürecin kullanıcı yazmaçları donanım tarafından, o sürecin çekirdek yığınına örtük olarak kaydedilir.",
+   "sorun": "Yazının kendi kaynaklarında donanım yalnız birkaç yazmacı kaydediyor, gerisini çekirdeğin giriş kodu yazıyor. “Biri donanım, öteki yazılım” diye öğrenen okur yanlış öğrenir. Asıl fark neyin ve ne zaman kaydedildiğidir.",
+   "kanit": "xv6 kitabı 4.1: RISC-V işlemcisi program sayacı dışında hiçbir yazmacı saklamaz, gerisini çekirdek yazılımı yapar. xv6'nın x86 sürümünde (https://github.com/mit-pdos/xv6-public, x86.h ve trapasm.S) eip, cs, eflags, esp ve ss'yi donanım, genel amaçlı yazmaçları `pushal` komutu yazıyor. OSTEP 6. bölüm s. 4 de “program counter, flags, and a few other registers” diyor; s. 10'daki cümle bunun kısaltması. “Yığına değil, PCB'ye” ayrımı da gerçekleştirmeye bağlı: aynı x86 sürümünde ikinci kayıt da çekirdek yığınında durur, PCB yalnız adresini tutar (swtch.S, proc.h).",
+   "oneri": "“İki kayıt iki ayrı ana aittir. İlki çekirdeğe her girişte yapılır: programın yazmaçları tuzak çerçevesine yazılır. Program sayacı gibi birkaçını donanım, gerisini çekirdeğin ilk komutları kaydeder; pay mimariye göre değişir. İkincisi yalnız başka sürece geçilecekse yapılır: çekirdeğin o anda kullandığı yazmaçlar yazmaç bağlamına konur.” Özet alanındaki “kimin neyi kaydettiği” ve BOUN 26'nın kutusu da birlikte düzelsin."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Bağlam anahtarı ve gerçek maliyeti, 3. paragraf",
+   "alinti": "Çekirdek A'dan B'ye geçmeye karar verirse",
+   "sorun": "Geçiş yalnız zamanlayıcı kesmesiyle anlatılıyor. Durum makinesindeki çalışandan engellenmişe giden okta da bağlam anahtarı olur ve onu sürecin kendi sistem çağrısı başlatır. Durum makinesi ile bağlam anahtarı bu yüzden iki ayrı konu gibi kalıyor.",
+   "kanit": "xv6 kitabı 7.1 geçişin iki nedenini sayıyor: bekleten sistem çağrısı (gönüllü) ve uzun süre hesap yapan sürecin zamanlayıcıyla durdurulması (gönülsüz).",
+   "oneri": "“Geçişe iki yoldan gelinir. Süreç diski beklemek zorundaysa işlemciyi sistem çağrısının içinde kendisi bırakır ve engellenir. Hiç beklemeden hesap yapıyorsa zamanlayıcı kesmesi çekirdeğe sırayı değiştirme fırsatı verir ve süreç hazıra döner. Sonrası aynıdır.”"
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Bağlam anahtarı ve gerçek maliyeti, 3. paragraf",
+   "alinti": "Yığınları değiştirmek işin püf noktasıdır: çekirdek geçiş yordamına A'nın bağlamında girer, B'nin bağlamında döner.",
+   "sorun": "Bir yordamın başka bir süreçte dönmesinin nasıl olduğu söylenmiyor. “Püf noktası” demek adımı açıklamıyor.",
+   "kanit": "xv6 kitabı 7.2: `swtch`, geri yüklenen dönüş adresinin gösterdiği komuta, geri yüklenen yığın işaretçisinin gösterdiği yığında döner; orası yeni akışın `swtch`'i daha önce çağırdığı yerdir.",
+   "oneri": "“Geçiş yordamı yığın işaretçisini ve dönüş adresini B'nin sakladıklarıyla değiştirir. Dönüş adresi artık B'nin bu yordamı daha önce çağırdığı yeri gösterir: yordamı A çağırmıştır, ama yordam B'ye döner.”"
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Bağlam anahtarı ve gerçek maliyeti, 1. paragrafın sonu",
+   "alinti": "olmasıdır ve mülakatta bu ayrımı yapabilmek fark yaratır",
+   "sorun": "Önemi sınav sahnesine bağlıyor; ayrımın neyi çözdüğünü söylemiyor. Yüksek lisansta sözlü kalktı.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026) yalnız yazılı sınavı anlatıyor.",
+   "oneri": "Çıksın; yerine iki kaydın nedeni gelsin (çekirdek de aynı yazmaçlarla çalışır)."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "dusuk",
+   "yer": "Bağlam anahtarı ve gerçek maliyeti, 4. paragraf",
+   "alinti": "bir sistem çağrısı yaklaşık 4 mikrosaniye, bir bağlam anahtarı yaklaşık 6 mikrosaniye sürüyordu",
+   "sorun": "6, ölçümün kendi tablosunda var; 4 yok. Aynı makinede en basit sistem çağrısı 3 mikrosaniye yazıyor; 4, OSTEP'in aktardığı değer.",
+   "kanit": "McVoy ve Staelin, lmbench (1996), Linux/i686 satırı: Tablo 7'de 3, Tablo 10'da 6 mikrosaniye (https://www.usenix.org/legacy/publications/library/proceedings/sd96/full_papers/mcvoy.pdf). BOUN 26'nın kaynakçası da 4'ü aktarıyor.",
+   "oneri": "Sistem çağrısı burada bir şey öğretmiyor, çıkabilir. Kalacaksa “3–4 mikrosaniye” yazılsın ve ölçümün kendisi kaynakçaya girsin."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "orta",
+   "yer": "Bağlam anahtarı ve gerçek maliyeti, 4. paragraf ve “Pratik okuması”",
+   "alinti": "yaklaşık 6 mikrosaniye sürüyordu; modern sistemler 2–3 GHz işlemcilerle mikrosaniyenin altına iniyor",
+   "sorun": "Başlık “gerçek maliyet” diyor ama iki sayı da en küçük durumun: belleğe dokunmayan iki süreç arasındaki geçiş. Sıradaki sürecin verisini önbellekte bulamamasının bedeli ne sayıda var ne metinde; bunun sonraya bırakıldığı da yazmıyor.",
+   "kanit": "Aynı ölçümün 10. tablosu: 2 süreç ve 0 KB'de 6, 8 süreç ve 32 KB'de 101 mikrosaniye; saniyede 100 geçişte ek yük %0,06 değil %1,01 eder. Yazarları yalnız en küçük durumu vermeyi “misleading” buluyor. Yakın ölçümler: boş iki iş parçacığında 1,2–1,5 mikrosaniye (https://eli.thegreenplace.net/2018/measuring-context-switching-and-memory-overheads-for-linux-threads/), çok sayıda kapsayıcının paylaştığı bir sunucuda ortalaması 20 mikrosaniyeye kadar (https://arxiv.org/html/2508.15703).",
+   "oneri": "“6 mikrosaniye, belleğe dokunmayan iki süreç arasındaki en ucuz geçiştir. Aynı ölçümde her biri 32 KB veriyle çalışan sekiz süreçte geçiş 101 mikrosaniye sürüyor: sıradaki süreç, verisini önbellekte bulamadığı için yavaş başlıyor.” “Mikrosaniyenin altı” yerine “en ucuz durumda mikrosaniye mertebesinde” densin. 6 ve %0,06 kalsın, BOUN 28 onları kullanıyor."
+  },
+  {
+   "tur": "kaynaksiz_iddia",
+   "onem": "orta",
+   "yer": "Bağlam anahtarı ve gerçek maliyeti, çevrim paragrafı; aynı sonuç ilk kutuda",
+   "alinti": "Yani geçen otuz yılda süre yaklaşık on kat düşerken çevrim sayısı düşmedi … işlemin çevrim bedeli azalmadı.",
+   "sorun": "0,6 mikrosaniye ölçülmüş bir değer değil, kaynaktaki “neredeyse on kat” sözünün aritmetiği. Kaynak bu sözü sistem çağrısı ile bağlam anahtarı için birlikte söylüyor; makine ve ölçüm vermiyor. Okur bir varsayımın sonucunu bulgu sanıyor; BOUN 37 de onu “ölçülmüş bir gözlem” diye aktarıyor.",
+   "kanit": "OSTEP 6. bölüm: “almost an order of magnitude better, with sub-microsecond results”. Ölçülmüş bir değer sonucu daha iyi taşıyor: Li, Ding ve Shen 2007'de 2,0 GHz'de doğrudan bedeli 3,8 mikrosaniye ölçmüş, 7.600 çevrim eder (https://www.usenix.org/legacy/events/expcs07/papers/2-li.pdf). BOUN 37 aynı sonuca Ousterhout'un ölçülmüş göreli hızlarıyla da ulaşıyor.",
+   "oneri": "“1996'da 200 MHz'de 6 mikrosaniye, 1.200 çevrimdi. 2007'de 2 GHz'lik bir işlemcide 3,8 mikrosaniye ölçüldü: 7.600 çevrim. Saat on kat hızlanırken geçiş yaklaşık bir buçuk kat hızlandı.” Sistemler ve ölçüm yöntemi farklı olduğu için “kabaca” diye uyarılsın; neden bilgisayar organizasyonu yazısına kalsın. BOUN 37 buradaki 1.200–1.800 aralığını anıyor, ikisi birlikte değişsin."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "dusuk",
+   "yer": "Bağlam anahtarı ve gerçek maliyeti, çevrim paragrafının sonu",
+   "alinti": "Ousterhout'un gözlemine göre işletim sistemi işlemlerinin çoğu bellek yoğundur",
+   "sorun": "Kaynak “birçok” diyor, “çoğu” değil. “Bellek yoğun” ve “bellek bant genişliği” de açıklanmadan geçiyor.",
+   "kanit": "OSTEP 6. bölüm ve yazının kendi kaynakçası: “many OS operations are memory intensive”.",
+   "oneri": "“Birçok işletim sistemi işlemi zamanının büyük kısmını belleği okuyup yazarak geçirir; bellek işlemci kadar hızlanmadığı için onlar da o kadar hızlanmaz.”"
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Bağlam anahtarı ve gerçek maliyeti, çevrim paragrafının son cümlesi",
+   "alinti": "Bellek hiyerarşisi makalesinde bu gözlem donanım tarafından tekrar karşımıza çıkacak.",
+   "sorun": "Bu adla bir yazı yok. Yazılar birbirine adıyla gönderme yaptığı için okur bunu bulamaz.",
+   "kanit": "Katalog: 37. yazının adı “Bilgisayar Organizasyonu: OS'nin Altındaki Makine”; konu oradaki “Üç eski borç” bölümünde.",
+   "oneri": "“Nedenini bilgisayar organizasyonu yazısı ele alacak.”"
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "İki Sesli anlat kutusu",
+   "alinti": "Süreç durumlarını da anlat. Doksan saniye. … Neden ortaya çıkıyor ve ne istiyoruz? Doksan saniye.",
+   "sorun": "Süre ve “anlat” biçimi sözlü sınavdan kalma. Kutular üstlerindeki bölümü yeniden anlatıyor; ilki iki kusurlu iddiayı da yineliyor (donanımın kaydı ve azalmayan çevrim).",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026): sınav yazılı. Sözlü yalnız doktorada, yazılıyı geçene (https://cmpe.bogazici.edu.tr/graduate/phd-program/).",
+   "oneri": "İki kutu da çıksın; yerlerini son bölümde önerilen iki yazılı problem alsın."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "İş parçacığı: aynı adres uzayı, ayrı yığın, 3. paragraf",
+   "alinti": "Ama bir büyük fark vardır ve mülakatta beklenen cümle budur: adres uzayı aynı kalır.",
+   "sorun": "Bölümün ana fikrini “beklenen cümle” diye veriyor; ne işe yaradığını söylemiyor.",
+   "kanit": "Yüksek lisans sınavı yazılı (https://cmpe.bogazici.edu.tr/graduate/ms-program/, erişim 23 Aralık 2026). Beklenen bir cümle ya da örnek soru yayımlanmıyor.",
+   "oneri": "“Süreçten asıl farkı şudur: aynı sürecin iş parçacıkları tek bir adres uzayını paylaşır. Biri belleğe ne yazarsa öteki onu görür.”"
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "İş parçacığı bölümü, 3. paragraf; aynı eksik altı hatanın dördüncüsünde",
+   "alinti": "İş parçacıkları arasındaki bağlam anahtarında sayfa tablosunu değiştirmek gerekmez. … iş parçacıkları arasında değişmez.",
+   "sorun": "“Aynı sürecin” koşulu düşmüş. Bölümün başından sezilebiliyor, hata listesinde ise tamamen kayıp. Farklı süreçlerin iş parçacıkları arasında geçilirken sayfa tablosu değişir ve Linux gibi sistemlerde çizelgelenen birim zaten iş parçacığıdır.",
+   "kanit": "OSTEP 26. bölüm cümleyi tek bir sürecin iş parçacıkları için kuruyor; BOUN 32 de “aynı sürecin iki iş parçacığı” diyor. Linux'ta her iş parçacığı çekirdeğin çizelgelediği bir birime karşılık geliyor (https://man7.org/linux/man-pages/man7/pthreads.7.html).",
+   "oneri": "“Aynı sürecin iki iş parçacığı arasında geçilirken adres uzayı, dolayısıyla sayfa tablosu değişmez; farklı süreçlerin iş parçacıkları arasında değişir.”"
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "orta",
+   "yer": "İş parçacığı bölümü, 3. paragraf",
+   "alinti": "sayfa tablosunu değiştirmek gerekmez. Süreçler arası geçişte gerekir.",
+   "sorun": "Bölümün en önemli farkı, henüz açıklanmamış bir terimle söyleniyor. Değişmemesinin ne kazandırdığı da yok.",
+   "kanit": "BOUN 26'da yalnız adı geçiyor (“sayfa tablosunun adresini tutan yazmacı okuyup yazmak”). Tanımı ve kazancı BOUN 32'de (“Bağlam anahtarı TLB'yi ne yapar?”).",
+   "oneri": "İlk geçtiği yerde: “Sayfa tablosu, sürecin kullandığı adresleri fiziksel bellekteki yerlerine çevirir; her sürecin kendininki vardır.” Ardından: “Değişmemesinin geçişi neden ucuzlattığını bellek yönetimi yazısı gösterecek.”"
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "İş parçacığı bölümü, 2. paragraf",
+   "alinti": "iş parçacıkları için iş parçacığı denetim bloğu (Thread Control Block, TCB) tutulur",
+   "sorun": "İş parçacığı gelince önceki bölümlerin ne olduğu söylenmiyor. Biri çalışırken öteki diski bekleyen iki iş parçacıklı sürecin durumu nedir? PCB'deki hangi alanlar TCB'ye geçer? Metinden çıkmıyor.",
+   "kanit": "BOUN 28 çizelgelenen birimin bir süreç ya da bir iş parçacığı olabileceğini söylüyor; durum makinesi ise burada yalnız süreç için kurulu. xv6 kitabı 2.5: süreç, bir adres uzayı ile bir iş parçacığını bir araya getirir; gerçek sistemlerde birden çok iş parçacığı olabilir.",
+   "oneri": "“Çok iş parçacıklı bir süreçte üç durum iş parçacığı başınadır: biri diski beklerken öteki çalışabilir. Yazmaçlar, yığın ve durum TCB'ye geçer; adres uzayı, açık dosyalar ve süreç kimliği PCB'de, hepsi için tek kalır.”"
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "orta",
+   "yer": "İş parçacığı bölümü, 4. paragraf ve altı hatanın ikincisi",
+   "alinti": "bu yüzden iş parçacığına özel depolamada (thread-local storage) durur … açık dosyalar paylaşılır, yığın paylaşılmaz",
+   "sorun": "“Özel” ve “paylaşılmaz” sözleri koruma gibi okunuyor. Her iş parçacığı kendi yığınını kullanır ama yığınların hepsi aynı adres uzayındadır; adresini bilen öteki iş parçacığı oraya yazabilir.",
+   "kanit": "Deneme (C#, geçici klasörde): ikinci iş parçacığı birincinin yerel değişkenine adresinden 42 yazdı, birinci 7 yerine 42 okudu. C bellek modeli de yerel nesnelere başka iş parçacığının “through a pointer” erişebileceğini yazıyor (https://en.cppreference.com/c/language/memory_model).",
+   "oneri": "“Her iş parçacığı kendi yığınını kullanır, ama bunu donanım zorlamaz: bir yerel değişkenin adresi ötekine verilirse o da okuyup yazabilir. Süreçler arasında bu olmaz: öteki süreç aynı adresi kullandığında kendi belleğine gider.”"
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "İş parçacığı bölümü, 4. paragrafın sonu",
+   "alinti": "global değişkenleri anlatır. Mülakatta hangisini kastettiğini söylemek yeter.",
+   "sorun": "Terim uyarısı yararlı, son cümlesi kalkmış bir sınav biçimine bağlı.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026). C23'te `thread_local` kendi başına anahtar sözcük (https://en.cppreference.com/c/thread/thread_local).",
+   "oneri": "“İki kullanım da yaygındır; yazarken hangisini kastettiğini belirt.” Örnek ad “`_Thread_local` (C23'te `thread_local`)” olsun."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "dusuk",
+   "yer": "İş parçacığı bölümü, Şekil 2'den sonraki cümle",
+   "alinti": "Şekil 2'deki fark, iş parçacığının neden kullanıldığını da açıklıyor.",
+   "sorun": "Açıklamıyor. Şekildeki fark yığın sayısı; ardından sayılan iki neden ise paralellik ve beklerken iş yapmak. Yazı birkaç paragraf sonra ikisinin ayrı süreçlerle de yapılabileceğini söylüyor.",
+   "kanit": "Yazının kendi cümlesi: “Her iki durumda da iş parçacığı yerine ayrı süreçler kullanılabilirdi.”",
+   "oneri": "“Bir program neden birden çok akışa bölünür? İki neden var.” Paylaşımın rolü, süreçle karşılaştırılan son paragrafta kalsın."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "İş parçacığı bölümü, “İkincisi yavaş giriş/çıkış” paragrafı",
+   "alinti": "Bir iş parçacığı diski ya da ağı beklerken engellenirse, çizelgeleyici aynı sürecin çalışmaya hazır başka bir iş parçacığına geçebilir.",
+   "sorun": "Çekirdek iş parçacıklarını tek tek tanıyorsa doğru. Onları bir kütüphane kullanıcı kipinde yönetiyorsa çekirdek tek akış görür; biri engellenince bütün süreç bekler. Bu ayrım seride hiç yok, oysa kaynakça ders kitabının ilgili bölümünü kapsam diye sayıyor.",
+   "kanit": "Seride kullanıcı ve çekirdek düzeyi iş parçacığı Türkçe ve İngilizce adlarıyla arandı, sonuç yok. Kaynakçadaki 4.3 Multithreading Models, https://www.os-book.com/OS10/toc-dir/toc.pdf s. 166. Linux'ta eşleme bire bir (pthreads(7)). Çekirdeğin tanımadığı iş parçacıklarında bütün sürecin durduğu: https://en.wikipedia.org/wiki/Thread_(computing). Ders kitabının metni okunmadı.",
+   "oneri": "“Bu, çekirdek her iş parçacığını ayrı ayrı çizelgeliyorsa olur (kernel-level threads); Linux'ta böyledir. İş parçacıklarını yalnız bir kütüphane yönetiyorsa (user-level threads) çekirdek tek akış görür ve biri diski beklerken ötekiler de durur.”"
+  },
+  {
+   "tur": "kaynaksiz_iddia",
+   "onem": "dusuk",
+   "yer": "İş parçacığı bölümü, “İkincisi yavaş giriş/çıkış” paragrafının sonu",
+   "alinti": "web sunucuları ve veritabanı yönetim sistemleri bu yüzden iş parçacığı kullanır",
+   "sorun": "Genelleme fazla geniş; kaynak “birçok” diyor. Yaygın bir veritabanı tersini seçmiş.",
+   "kanit": "OSTEP 26.1: “many modern server-based applications (web servers, database management systems, and the like) make use of threads”. PostgreSQL her bağlantıya ayrı bir süreç veriyor (https://www.postgresql.org/docs/current/connect-estab.html).",
+   "oneri": "“Birçok web sunucusu ve veritabanı bu yüzden iş parçacığı kullanır; hepsi değil: PostgreSQL her bağlantıya ayrı bir süreç verir.” Örnek, hemen ardından gelen seçim sorusunu da somutlaştırır."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "dusuk",
+   "yer": "İş parçacığı bölümü, son paragraf",
+   "alinti": "süreç daha sağlam bir seçimdir, çünkü yalıtım kendiliğinden gelir",
+   "sorun": "Yalıtımın neyi önlediği söylenmediği için takasın bir kefesi boş kalıyor.",
+   "kanit": "Deneme (C#): bir iş parçacığındaki yakalanmayan hata bütün süreci bitirdi; elli satır yazacak olan öteki iş parçacığı yedincide kesildi.",
+   "oneri": "“Bir iş parçacığı yanlış bir adrese yazarsa ötekinin verisini bozabilir, çökerse bütün süreci götürür. Ayrı süreçlerde biri çökünce öteki sürer; bedeli, veriyi paylaşmak için ayrıca bir yol kurmaktır.”"
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Paylaşılan verinin bedeli, 2. paragraf",
+   "alinti": "iki iş parçacığı paylaşılan bir sayacı on milyon kez birer birer artırıyor",
+   "sorun": "Sayacın neden ortak olduğu kurulmuyor. Yazı ortak olanları “kod ve heap” diye sayıyor; sayaç ise kaynakta global bir değişken, yani ikisinde de değil. Açık dosyaların ortak olduğu da yalnız hata listesinde geçiyor. “On milyon kez” sözü ikisinin toplamı gibi okunuyor.",
+   "kanit": "OSTEP Şekil 26.6: `static volatile int counter = 0;` ve her iş parçacığı 10⁷ kez artırıyor. pthreads(7): iş parçacıkları veri ve heap bölgelerini, açık dosya tanıtıcılarını paylaşır, her birinin yığını ayrıdır (https://man7.org/linux/man-pages/man7/pthreads.7.html).",
+   "oneri": "İş parçacığı bölümüne küçük bir tablo: ortak olanlar kod, global ve statik veri, heap, açık dosyalar; iş parçacığı başına olanlar program sayacı ve öteki yazmaçlar, yığın, durum. Örnek de “`sayac` global bir değişken olsun; iki iş parçacığının her biri onu on milyon kez birer artırsın” diye başlasın."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "dusuk",
+   "yer": "Paylaşılan verinin bedeli, 3. paragraf",
+   "alinti": "Sebep, tek satırlık artırmanın tek bir komut olmamasıdır. Derleyici bunu üç komuta çevirir",
+   "sorun": "Derleyiciye ve mimariye bağlı bir şeyi kesin söylüyor. x86'da aynı satır tek komuta da çevrilebiliyor ve yarış yine var. Neden komut sayısı değil, işin belleği okumak ve belleğe yazmak diye iki ayrı adım içermesi.",
+   "kanit": "OSTEP 26.4 aynı diziyi “might look something like this (in x86)” diye veriyor. Deneme: .NET derleyicisi artırma için tek `inc dword ptr [rcx]` komutu üretti; iki işlemci çekirdeğinde yine kayıp oldu.",
+   "oneri": "“Artırma, belleği okumak ve yeni değeri belleğe yazmak diye iki ayrı bellek işi içerir. Derleyici bunu çoğu zaman üç komuta çevirir: yükle, ekle, geri yaz.”"
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "dusuk",
+   "yer": "Paylaşılan verinin bedeli, 3. paragraf",
+   "alinti": "2 iş parçacığı × 10⁷ artırma × 3 komut = 60 milyon komut yürütülür",
+   "sorun": "Hesap doğru ama neden yapıldığı söylenmiyor; sonraki cümle onu kullanmıyor.",
+   "kanit": "60 milyon metinde bir daha geçmiyor (arandı).",
+   "oneri": "Çıksın ya da işe koşulsun: “Milyonlarca turun her birinde okuma ile yazma arasında kısa bir aralık vardır; kesmenin birinin er geç oraya düşmesi beklenir.”"
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "yuksek",
+   "yer": "Paylaşılan verinin bedeli, 3. ve 7. paragraf; altı hatanın beşincisi",
+   "alinti": "Tek tek her komut bölünmezdir … Donanım bunu tek bir komut için garantiler … tek işlemcide de olur, çünkü kesme üç komutun ortasında gelebilir",
+   "sorun": "Komut yalnız kesmeye karşı bölünmez, iki işlemcide değil. Yazı yarışı hep kesmeyle anlatıyor; çok işlemciyi hata listesinde anıyor ama orada ne olduğunu söylemiyor. Okur “tek komuta sığarsa güvenli” ve “kesme gelmezse yarış olmaz” diye öğreniyor; ikisi de yanlış.",
+   "kanit": "Deneme (C#, i7-11800H, toplam 2 × 10⁷ artırma): üretilen kod tek `inc dword ptr [rcx]`; iki işlemci çekirdeğinde beş koşuda kayıp %4,4–48,5. Aynı kod tek mantıksal işlemciye sabitlenince sekiz koşuda toplam 10⁹'ar artırmada sıfır, `lock inc` ile iki işlemci çekirdeğinde de sıfır. x86 başvurusunda ADD ve INC'nin atomik yürütülmesi LOCK önekine bağlı (https://www.felixcloutier.com/x86/add). OSTEP 26.5 güvenceyi yalnız kesmeye karşı ve varsayımsal bir komut için kuruyor.",
+   "oneri": "“Kesme bir komutun ortasına giremez; tek işlemcide bölünebilen, üç komutluk dizidir. İki işlemcide ise kesme bile gerekmez: iki iş parçacığı aynı anda 50'yi okur, ikisi de 51 yazar. Belleği tek komutla artırmak da yetmez, çünkü o komut da içinde okuyup yazar. Donanımın bölünmezlik sözü verdiği komutlar özeldir; kilitler onlarla kurulacak.” Hata listesindeki madde iki yönlü yazılsın. “İki çekirdek” denmesin: bu yazıda çekirdek, işletim sisteminin çekirdeğidir."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Paylaşılan verinin bedeli, 2. ve 4. paragraf",
+   "alinti": "birincisinde 654.779 (%3,27), ikincisinde 778.959 (%3,89) artırma kaybolmuştur … Artırma iki kez çalıştı, sayaç 50'den yalnızca 51'e çıktı.",
+   "sorun": "Örnek tek artırma kaybettiriyor, gözlem yüz binlerce. Aradaki bağ kurulmadığı için okur yüz binlerce kötü kesme olduğunu sanır. Oysa durdurulan iş parçacığı elindeki eski değeri yazınca, ötekinin o arada yaptığı bütün artırmalar birden silinir.",
+   "kanit": "Deneme (C#, üç komut, tek işlemciye sabit, toplam 2 × 10⁷ artırma): 12 koşunun 10'unda sonuç tam 10.000.000. Zamanları da kaydeden ikinci 12 koşuda bu sonuç 8 kez çıktı; hepsinde bir iş parçacığı ötekinin aralığında baştan sona çalışmıştı, yani tek bir eski değer on milyon artırmayı silmişti. Tek işlemcili benzetimde 4 kesmenin yarıda gelen 2'si 4.936.837 artırma kaybettirdi.",
+   "oneri": "50→51 izinden sonra: “Kayıp bununla sınırlı değildir. İş parçacığı 2 tek artırma değil, bütün bir dilim boyunca milyonlarca artırma yapabilir. İş parçacığı 1 dönünce yine 51 yazar ve hepsini siler. Yüz binlerce kayıp için birkaç uygunsuz kesme yeter.”"
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "dusuk",
+   "yer": "Paylaşılan verinin bedeli, 5. paragraf",
+   "alinti": "Bu duruma yarış koşulu (race condition) — daha dar anlamıyla veri yarışı (data race) — denir",
+   "sorun": "“Daha dar anlamıyla” deyip farkı söylemiyor; iki ada tek tanım veriyor.",
+   "kanit": "C bellek modelinde veri yarışı, aynı bellek yerine en az biri yazan, atomik olmayan ve aralarında sıra bulunmayan iki erişimdir; davranış tanımsız kalır (https://en.cppreference.com/c/language/memory_model).",
+   "oneri": "“Sonucun zamanlamaya bağlı olmasına yarış koşulu denir. Veri yarışı daha dar bir addır: iki iş parçacığının aynı yere, en az biri yazarak ve aralarında bir düzen olmadan erişmesi. Bu sayaçta ikisi birden var.”"
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Paylaşılan verinin bedeli, 6. ve 7. paragraf; ikinci kutunun sonu",
+   "alinti": "Çözüm yönünün adı da bellidir: üç komutluk diziyi atomik (atomic) yürütmek",
+   "sorun": "Önce karşılıklı dışlama, sonra atomiklik isteniyor; ikisinin bağı kurulmuyor. Okur atomikliği “kesim sırasında kesme gelmez” diye anlayabilir, oysa kritik kesimdeki iş parçacığı da durdurulabilir.",
+   "kanit": "BOUN 29, “Dönmek mi, uyumak mı?”: kilidi tutan iş parçacığının kritik kesimin içinde kesildiği durumu tartışıyor. Bu yazının atomik tanımı yalnız “arada görünür bir durum olmamalı” diyor.",
+   "oneri": "“Karşılıklı dışlama bu görünümü sağlamanın bir yoludur. Kesimdeki iş parçacığı yine durdurulabilir; ama sayaca dokunan herkes aynı kurala uyduğu için yarım kalan işi kimse göremez. Dışarıdan bakana üç komut tek adım gibi görünür.”"
+  },
+  {
+   "tur": "kaynaksiz_iddia",
+   "onem": "dusuk",
+   "yer": "Paylaşılan verinin bedeli, son paragraf",
+   "alinti": "Bu terimlerin çoğunu Edsger Dijkstra ortaya koymuştur; Turing Ödülü'nü bu ve benzeri çalışmalarıyla almıştır",
+   "sorun": "OSTEP'in bir ara sözünü aktarıyor, iki yarısı da kuşkulu: “race condition” daha eski, ödülün gerekçesi de başka veriliyor. Cümle kavrama bir şey eklemiyor.",
+   "kanit": "Vikipedi: “race condition” 1954'te Huffman'ın tezinde geçiyor (https://en.wikipedia.org/wiki/Race_condition); 1972 ödülü yapılandırılmış programlamaya katkı için veriliyor (https://en.wikipedia.org/wiki/Edsger_W._Dijkstra). ACM'nin ödül sayfası 403 verdi, gerekçe birincil kaynaktan doğrulanamadı.",
+   "oneri": "Çıksın. Dijkstra'nın kritik kesim problemini kurduğu BOUN 29'da zaten anlatılıyor."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "yuksek",
+   "yer": "Mülakatta nasıl görünür (bölümün tamamı, başlığıyla birlikte)",
+   "alinti": "Bu makalenin soruları genellikle iki kutupludur: tanım (\"süreç nedir?\") ve ayrım",
+   "sorun": "Bölüm karşısında soru soran biri olan bir sınavı anlatıyor. Yüksek lisansta sözlü kalktı; soruların “genellikle” nasıl olduğunun da kaynağı yok. Kâğıtta çözülecek bir problem ya da gösterilecek bir adım bulunmuyor.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026): bütün adaylar yazılı sınava giriyor, 12 sorunun 6'sı çözülüyor, işletim sistemleri ileri konular arasında. Sözlü yalnız doktorada, yazılıyı geçene (https://cmpe.bogazici.edu.tr/graduate/phd-program/). Örnek soru yayımlanmıyor.",
+   "oneri": "Bölümün yaklaşık yarısı, altı hata, konu bilgisi olarak yaşar; ama listede değil, ait olduğu bölümde ve nedeniyle. Üçü taşınırken düzelsin (donanımın kaydı, “aynı sürecin” koşulu, çok işlemci). Gerisi çıksın, yerine kâğıtta çözülecek iki problem gelsin. (1) 3 hesap, 3 bekleme, 2 hesap ile 5 hesaplık iki sürecin durum çizelgesi: 10 ve 13 birim. (2) Sıfırdan başlayan ortak sayacı iki iş parçacığı ikişer kez artırıyor: mümkün sonuçlar 2, 3 ve 4. Neden 1 olamaz: yazılan her değer en az 1'dir; her iş parçacığı ikinci kez kendi ilk yazmasından sonra okur, en az 1 görür ve en az 2 yazar; son yazma da birinin ikinci yazmasıdır. Bütün sıralar kodla tarandı; daha çok artırmada da (3, 4, 5 ve 10 denendi) en küçük sonuç 2. Başlık bugünkü sınavı yanlış anlattığı için değişebilir; değişirse kayıt geçişi koşulsun."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "dusuk",
+   "yer": "Mülakatta nasıl görünür, 3. paragraf",
+   "alinti": "Mikrosaniyenin altı, ama çevrim cinsinden binlerce; zaman dilimine oranı ne kadar büyürse çizelgeleyicinin seçimi o kadar önemlidir.",
+   "sorun": "Yazının kendi hesabı 1.200–1.800 çevrim demişti, “binlerce” değil. Son cümle de neden–sonuç kurmuyor: oran büyüyünce önem kazanan, hangi sürecin seçildiği değil, dilimin uzunluğudur.",
+   "kanit": "Çevrim paragrafı; BOUN 28, “Zaman dilimini küçültmenin bedeli”: ek yük s/(q + s).",
+   "oneri": "Çıksın. Dilimle ek yük ilişkisi zaten bağlam anahtarı bölümünün son paragrafında var."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Mülakatta nasıl görünür, son paragraf",
+   "alinti": "İngilizce karşılıklar hazır olmalıdır: process, machine state, address space",
+   "sorun": "“Hazır olmalı” sözlü görüşmeye bağlı. Liste de metinde zaten verilen adları yineliyor.",
+   "kanit": "Listedeki yirmi adın on dokuzu metinde, tanıtıldığı yerde İngilizcesiyle geçiyor; yalnız zombie yok (kodla sayıldı).",
+   "oneri": "Liste çıksın. “Zombi (zombie)”, “hazır kuyruğu (ready queue)” ve “tuzak çerçevesi (trap frame)” ilk geçtikleri yerde İngilizceleriyle verilsin; program İngilizce olduğu için adların kendisi gerekli."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "dusuk",
+   "yer": "Sırada ne var, 2. paragraf",
+   "alinti": "\"optimalin en fazla iki katı\" kalıbı doğrudan işe yarayacak; ayrıca heap makalesinde kurduğumuz öncelik kuyruğu, öncelikli çizelgelemenin doğal veri yapısı olarak geri dönecek",
+   "sorun": "İlk söz yanlış: sonraki yazı teoremin sınırının “olduğu gibi aktarılamaz” olduğunu söylüyor. İkincisi yarım: öncelik kuyruğu orada arayüz olarak dönüyor ama heap olarak değil; süreçler dizide ve kırmızı-siyah ağaçta tutuluyor.",
+   "kanit": "BOUN 28, “Çok işlemcide: yakınlık, denge ve ‘en fazla iki katı’” ile “Kuyruğu kim tutuyor?”.",
+   "oneri": "“Hazır süreç birden çoksa hangisinin çalışacağı ayrı bir sorudur; onu CPU zamanlama yazısı ele alıyor. Kritik kesimin nasıl korunacağını da senkronizasyon yazısı.”"
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "dusuk",
+   "yer": "Kaynakça, Silberschatz maddesi",
+   "alinti": "Chapter 3 (Processes) ve Chapter 4 (Threads & Concurrency) bu makalenin kapsamının ders kitabı karşılığıdır",
+   "sorun": "Kapsamı olduğundan geniş gösteriyor. Sayılan alt bölümlerden 3.3 (süreç yaratma), 3.4 (süreçler arası iletişim) ve 4.3 (iş parçacığı modelleri) yazıda işlenmiyor; sınava hazırlanan okur bu konuları bitirdiğini sanır.",
+   "kanit": "Yazıda ve seride arandı. 3.3'ün konusu BOUN 38'de. 3.4'e yalnız BOUN 26 (mesajlaşma) ve BOUN 30 (boru) değiniyor. 4.3'ün kullanıcı ve çekirdek düzeyi ayrımı hiçbir yazıda yok.",
+   "oneri": "Cümle yalnız işlenenleri saysın: “3.1, 3.2 ve 4.1 bu yazının konularını karşılar; süreç yaratma (3.3) C ve bellek yazısındadır.” Kullanıcı ve çekirdek düzeyi ayrımı giriş/çıkış paragrafına eklenirse 4.3 de sayılabilir."
+  },
+  {
+   "tur": "sekil_kusuru",
+   "onem": "orta",
+   "yer": "Şekil 1, sağ panel ve sol paneldeki not",
+   "alinti": "vurgulu yazmaç bağlamı kutusunda program sayacı, yığın işaretçisi ve genel amaçlı yazmaçlar",
+   "sorun": "Programın yazmaçları vurgulu “yazmaç bağlamı” kutusundaymış gibi duruyor. Gerçekte durdukları tuzak çerçevesi en altta, soluk ve açıklamasız. Şekil, metindeki çelişkiyi sabitliyor. Soldaki “olayı gelmeden hazır olmaz” notu da bir geçiş kuralını değişmez gibi gösteriyor.",
+   "kanit": "SVG'nin yazıları okundu. xv6 proc.h'de program yazmaçları trapframe'de, çekirdeğinkiler context'te.",
+   "oneri": "İki kutu yan yana ve eşit vurguda olsun: “tuzak çerçevesi: programın yazmaçları, çekirdeğe girerken” ve “yazmaç bağlamı: çekirdeğin yazmaçları, geçerken”. Sol not “olayı gelince önce hazır olur” diye değişsin, “çizelgeden çıkar” okuna “zamanlayıcı kesmesi” eklensin. Alternatif metin birlikte güncellensin."
+  },
+  {
+   "tur": "sekil_kusuru",
+   "onem": "orta",
+   "yer": "Şekil 2",
+   "alinti": "Yan notlar: kod ve heap paylaşılır, her iş parçacığı kendi yığınını tutar.",
+   "sorun": "Sayaç örneğinin durduğu global veri bölgesi şekilde yok; okur sayacı heap'te ya da yığında arar. 0–16 KB'lık adres uzayının örnek için küçültüldüğü de söylenmiyor.",
+   "kanit": "OSTEP Şekil 26.1 de yalnız kod, heap ve yığın çiziyor; sayaç ise 26.6'da global değişken.",
+   "oneri": "Kod ile heap arasına ince bir “global ve statik veri” şeridi eklensin, yan not “kod, veri ve heap paylaşılır” olsun. Şekil altına “adresler örnek için küçültüldü” yazılsın."
+  }
+ ],
+ "hesaplar": [
+  {
+   "alinti": "paylaşılan bir sayacı on milyon kez birer birer artırıyor. Beklenen sonuç 20.000.000'dur.",
+   "yeniden": "2 × 10⁷ = 20.000.000; iki iş parçacığının her biri 10⁷ kez artırıyorsa.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "birincisinde 654.779 (%3,27), ikincisinde 778.959 (%3,89) artırma kaybolmuştur",
+   "yeniden": "20.000.000 − 19.345.221 = 654.779 (%3,2739); 20.000.000 − 19.221.041 = 778.959 (%3,8948).",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "iki çalıştırma arasındaki fark bile 124.180'dir",
+   "yeniden": "19.345.221 − 19.221.041 = 124.180.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "2 iş parçacığı × 10⁷ artırma × 3 komut = 60 milyon komut yürütülür",
+   "yeniden": "2 × 10⁷ × 3 = 6 × 10⁷. Derleyici tek komut üretirse 2 × 10⁷ olur.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Artırma iki kez çalıştı, sayaç 50'den yalnızca 51'e çıktı. Doğru sonuç 52 olmalıydı.",
+   "yeniden": "İz adım adım yürütüldü: 51. İki iş parçacığının birer artırması için bütün 20 sıralama tarandı: 18'i bir artış, 2'si iki artış veriyor.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "200 MHz'de 6 mikrosaniye 1.200 çevrim demektir",
+   "yeniden": "200 × 10⁶ × 6 × 10⁻⁶ = 1.200.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "6 mikrosaniyenin onda biri olan 0,6 mikrosaniye 2 GHz'de 1.200, 3 GHz'de 1.800 çevrim eder",
+   "yeniden": "2 × 10⁹ × 0,6 × 10⁻⁶ = 1.200; 3 × 10⁹ × 0,6 × 10⁻⁶ = 1.800. Aritmetik doğru, 0,6 ise ölçüm değil varsayım.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Yani geçen otuz yılda süre yaklaşık on kat düşerken çevrim sayısı düşmedi",
+   "yeniden": "Sonuç 0,6 varsayımına bağlı. Ölçülmüş 3,8 mikrosaniye (2007, 2,0 GHz) 7.600 çevrim eder: çevrim artmış, süre on değil 1,6 kat düşmüş. Kendi ölçümüm (i7-11800H, Windows 11, aynı sürecin iki boş iş parçacığı) çok oynak: 0,7–4,0 mikrosaniye, yaklaşık 1.800–11.000 çevrim.",
+   "sonuc": "belirsiz"
+  },
+  {
+   "alinti": "saniyede 100 anahtar, 6 mikrosaniyeden %0,06 ek yük eder",
+   "yeniden": "100 × 6 µs = 600 µs/s = %0,06. Yalnız en küçük durum: aynı ölçümün 101 mikrosaniyesiyle %1,01.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Mikrosaniyenin altı, ama çevrim cinsinden binlerce",
+   "yeniden": "Yazının kendi hesabı 1.200–1.800 çevrim; “binlerce” bunu aşıyor. Ölçülmüş değerlerle (7.600) ise doğru, ama o zaman süre mikrosaniyenin altında değil.",
+   "sonuc": "belirsiz"
+  },
+  {
+   "alinti": "Süreç 0 üç zaman biriminde çalışır, sonra engellenir",
+   "yeniden": "İz yeniden yürütüldü: 0001111100, 10 birim, işlemci hiç boş değil. Beklerken geçiş yapılmazsa 000---0011111, 13 birim, doluluk %76,9. Bu karşılaştırma metinde yok.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "P işlemcide hızlanma P'yi geçemez",
+   "yeniden": "İş yasası T_P ≥ T₁/P; öyleyse T₁/T_P ≤ P.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "2 KB'den başlayan boş alan ve 15 ile 16 KB arasında vurgulu tek yığın",
+   "yeniden": "Kod 0–1, heap 1–2, boş 2–15, yığın 15–16 KB; toplam 16 KB. Şeklin etiketleriyle tutuyor.",
+   "sonuc": "dogru"
+  }
+ ],
+ "iddialar": [
+  {
+   "alinti": "Süreç, basitçe çalışan bir programdır.",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-intro.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "Tanım ve üç kalemli makine durumu 4. bölümde aynen var."
+  },
+  {
+   "alinti": "modern sistemler tembel yapar, yani parçaları gerektikçe yükler",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-intro.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "4.3: “modern OSes perform the process lazily”."
+  },
+  {
+   "alinti": "Unix türevi sistemlerde her sürecin varsayılan olarak üç açık dosya tanıtıcısı vardır",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-intro.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "4.3'te aynı bilgi: standart girdi, çıktı ve hata."
+  },
+  {
+   "alinti": "engellenmiş bir süreç, beklediği olay gerçekleşmeden hazır kümesine geri konmaz",
+   "kaynak": "https://github.com/mit-pdos/xv6-riscv (kernel/proc.c) ve xv6 kitabı 7.8",
+   "durum": "yanlis",
+   "bulgu": "Öldürülen süreç uyuyorsa, beklediği koşul oluşmadan hazır yapılıyor. Olağan akış için kural doğru, “korunan değişmez” olarak değil."
+  },
+  {
+   "alinti": "çıkmış ama henüz temizlenmemiş olduğu bir son durum — Unix türevi sistemlerde adı zombidir",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-intro.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "4.5'te ad, neden (dönüş kodunu ebeveynin okuması) ve temizleme aynı."
+  },
+  {
+   "alinti": "Süreçleri izlemek için hazır olanların bir süreç listesi (process list)",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-intro.pdf, https://github.com/mit-pdos/xv6-riscv (kernel/proc.c)",
+   "durum": "yanlis",
+   "bulgu": "OSTEP'in gövdesi böyle diyor, aynı bölümün özeti ise listenin bütün süreçleri içerdiğini söylüyor. Yazının kendi şekli ve xv6'nın kodu da özetle aynı."
+  },
+  {
+   "alinti": "bugünkü RISC-V sürümünde bellek başlangıcının yerini kullanıcı sayfa tablosu alır; kilit, çıkış durumu ve süreç adı alanları da vardır",
+   "kaynak": "https://github.com/mit-pdos/xv6-riscv (kernel/proc.h)",
+   "durum": "dogrulandi",
+   "bulgu": "pagetable, lock, xstate ve name alanları var. Eski yapının sayılan on iki alanı da OSTEP Şekil 4.5 ile tutuyor."
+  },
+  {
+   "alinti": "kullanıcı yazmaçları donanım tarafından, o sürecin çekirdek yığınına örtük olarak kaydedilir",
+   "kaynak": "https://pdos.csail.mit.edu/6.828/2024/xv6/book-riscv-rev4.pdf (4.1), https://github.com/mit-pdos/xv6-public (x86.h, trapasm.S)",
+   "durum": "yanlis",
+   "bulgu": "RISC-V'de donanım yalnız program sayacını, x86'da birkaç yazmacı saklıyor; gerisini çekirdeğin giriş kodu yazıyor. OSTEP s. 10 cümleyi kısaltarak söylüyor, s. 4'te kendisi de “a few other registers” diyor."
+  },
+  {
+   "alinti": "çekirdek geçiş yordamına A'nın bağlamında girer, B'nin bağlamında döner",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-mechanisms.pdf, xv6 kitabı 7.2",
+   "durum": "dogrulandi",
+   "bulgu": "Doğru; nedeni (dönüş adresi ve yığın işaretçisi birlikte değişiyor) metinde yok."
+  },
+  {
+   "alinti": "bir bağlam anahtarı yaklaşık 6 mikrosaniye sürüyordu",
+   "kaynak": "https://www.usenix.org/legacy/publications/library/proceedings/sd96/full_papers/mcvoy.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "Tablo 10, Linux/i686: 2 süreç, 0 KB için 6. Aynı satırda 32 KB'de 18; sekiz süreçte 0 KB'de 7, 32 KB'de 101 mikrosaniye."
+  },
+  {
+   "alinti": "Linux 1.3.37 ile bir sistem çağrısı yaklaşık 4 mikrosaniye",
+   "kaynak": "https://www.usenix.org/legacy/publications/library/proceedings/sd96/full_papers/mcvoy.pdf",
+   "durum": "dogrulanamadi",
+   "bulgu": "OSTEP “roughly 4” diyor; ölçümün 7. tablosunda bu makine için 3 yazıyor."
+  },
+  {
+   "alinti": "modern sistemler 2–3 GHz işlemcilerle mikrosaniyenin altına iniyor",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-mechanisms.pdf",
+   "durum": "dogrulanamadi",
+   "bulgu": "OSTEP söylüyor ama ölçüm vermiyor. Bulunan ölçümler bir mikrosaniyenin iki yanında: 3,8 (2007), 1,2–1,5 (2018, i7-4771), kendi denemem 0,7–4,0."
+  },
+  {
+   "alinti": "Ousterhout'un gözlemine göre işletim sistemi işlemlerinin çoğu bellek yoğundur",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-mechanisms.pdf",
+   "durum": "yanlis",
+   "bulgu": "Kaynakta “many”, yani birçok."
+  },
+  {
+   "alinti": "İş parçacıkları arasındaki bağlam anahtarında sayfa tablosunu değiştirmek gerekmez.",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-intro.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "Aynı sürecin iş parçacıkları için doğru; cümlede bu koşul yok."
+  },
+  {
+   "alinti": "kod, heap ve açık dosyalar paylaşılır, yığın paylaşılmaz",
+   "kaynak": "https://man7.org/linux/man-pages/man7/pthreads.7.html",
+   "durum": "dogrulandi",
+   "bulgu": "Veri bölgesi de ortak, listede eksik. Yığın ayrı ama korunmuyor (deneme ve C bellek modeli)."
+  },
+  {
+   "alinti": "C ve C++ pratiğinde ise thread-local storage daha çok _Thread_local gibi",
+   "kaynak": "https://en.cppreference.com/c/thread/thread_local",
+   "durum": "dogrulandi",
+   "bulgu": "C11 adı bu; C23'te `thread_local` anahtar sözcük oldu."
+  },
+  {
+   "alinti": "web sunucuları ve veritabanı yönetim sistemleri bu yüzden iş parçacığı kullanır",
+   "kaynak": "https://www.postgresql.org/docs/current/connect-estab.html",
+   "durum": "yanlis",
+   "bulgu": "Genel hâliyle yanlış: PostgreSQL “process per user” modelini kullanıyor. OSTEP “many” diyor."
+  },
+  {
+   "alinti": "Ama iki farklı çalıştırma 19.345.221 ve 19.221.041 üretmiştir",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-intro.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "26.3'teki çıktılar aynen bunlar."
+  },
+  {
+   "alinti": "Tek tek her komut bölünmezdir",
+   "kaynak": "https://www.felixcloutier.com/x86/add ve kendi denemem",
+   "durum": "yanlis",
+   "bulgu": "Yalnız kesmeye karşı doğru. İki işlemci çekirdeğinde belleği tek komutla artıran kod kayıp verdi; LOCK önekiyle vermedi."
+  },
+  {
+   "alinti": "Bu terimlerin çoğunu Edsger Dijkstra ortaya koymuştur",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-intro.pdf, https://en.wikipedia.org/wiki/Race_condition",
+   "durum": "dogrulanamadi",
+   "bulgu": "OSTEP “Virtually all of these terms” diyor; Vikipedi “race condition” için 1954'ü gösteriyor. ACM sayfası açılmadı."
+  },
+  {
+   "alinti": "Bu makalenin soruları genellikle iki kutupludur",
+   "kaynak": "https://cmpe.bogazici.edu.tr/graduate/ms-program/",
+   "durum": "eskimis",
+   "bulgu": "Yüksek lisansta yazılı sınav var, sözlü yalnız doktorada. Örnek soru ya da soru türü yayımlanmıyor."
+  },
+  {
+   "alinti": "\"Concurrent processes, CPU scheduling, process synchronization, critical section problem.\"",
+   "kaynak": "https://cmpe.bogazici.edu.tr/courses/cmpe322/",
+   "durum": "dogrulandi",
+   "bulgu": "Katalog tanımında aynen var (erişim 23 Aralık 2026)."
+  },
+  {
+   "alinti": "4.1 Overview, 4.2 Multicore Programming, 4.3 Multithreading Models, 4.6 Threading Issues",
+   "kaynak": "https://www.os-book.com/OS10/toc-dir/toc.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "3. ve 4. bölümün sayılan başlıkları içindekilerle tutuyor. Bunların yazının kapsamı olduğu ise doğru değil: 3.3, 3.4 ve 4.3 burada işlenmiyor."
+  }
+ ],
+ "kaliplar": [
+  {
+   "tur": "giris_hatirlatmasi",
+   "yer": "Çekirdek neyi kaydediyor, 1. paragraf",
+   "alinti": "Önceki makale sınırın nasıl çizildiğini kurdu: kullanıcı kipi, çekirdek kipi ve aralarındaki geçişler.",
+   "karar": "İki cümle çıksın; yazı soruyla başlasın: “Zamanlayıcı kesmesi çalışan programı istediği anda durdurabilir. Program sonra kaldığı yerden nasıl sürer?”",
+   "neden": "Soru kendi başına anlaşılıyor ve yazının bütün bölümlerini taşıyor; hatırlatma onu geciktiriyor."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Çekirdek neyi kaydediyor, 2. paragraf",
+   "alinti": "Bu makale önce sürecin envanterini çıkarıyor, sonra onu bir durum makinesi olarak yazıyor, sonra geçişin maliyetini ölçüyor",
+   "karar": "Çıksın; sorudan doğrudan envantere geçilsin.",
+   "neden": "Bölüm başlıkları aynı sırayı gösteriyor, süreç ile iş parçacığı kendi bölümlerinde zaten tanımlanıyor. Kısa cevabı öğretici özet verecek; tam metnin girişi onu yinelememeli."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Süreç: makine durumunun envanteri, son paragraf",
+   "alinti": "Buradaki ayrım da önceki makalenin ilke/düzenek ayrımının bir uygulamasıdır",
+   "karar": "Çıksın.",
+   "neden": "Yükleme adımlarını anlamaya yardım etmiyor. Ayrım BOUN 26'da kuruldu, BOUN 28'de işe yarıyor."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Süreç: makine durumunun envanteri, yazmaçlar",
+   "alinti": "diye bıraktığımız pin, işletim sistemi tarafında burada karşılanır",
+   "karar": "Kısalsın: “Çağrı yığını burada somutlaşır: adres uzayında bir bölge ve onun ucunu gösteren bir yazmaç.”",
+   "neden": "Bağ yararlı, ama “bıraktığımız pin” okuru konuya değil serinin geçmişine götürüyor."
+  },
+  {
+   "tur": "yapay_merak",
+   "yer": "Bağlam anahtarı ve gerçek maliyeti, çevrim paragrafının başı",
+   "alinti": "Bu sayıları çevrime çevirmek öğretici bir sonuç veriyor ve aritmetiği kendim yaptım",
+   "karar": "Giriş sözü çıksın; hesabın kime ait olduğu cümlenin sonunda ya da kaynakçada kalsın.",
+   "neden": "Sonucun değerini önceden duyuruyor. Hesap sahipliği bilgisi ise gerekli."
+  },
+  {
+   "tur": "kutu",
+   "yer": "Bağlam anahtarı bölümünün sonu",
+   "alinti": "Bağlam anahtarı nedir, kim neyi kaydeder? Süreç durumlarını da anlat. Doksan saniye.",
+   "karar": "Çıksın.",
+   "neden": "Üç bölümü yeniden anlatıyor, donanım kaydı ve çevrim iddialarını da yineliyor. Yerini durum çizelgesi problemi alsın."
+  },
+  {
+   "tur": "kutu",
+   "yer": "Paylaşılan verinin bedeli bölümünün sonu",
+   "alinti": "Bir yarış koşulunu somut bir örnekle anlat. Neden ortaya çıkıyor ve ne istiyoruz? Doksan saniye.",
+   "karar": "Çıksın.",
+   "neden": "50→51 örneğini aynı sayılarla ikinci kez anlatıyor. Yerini “mümkün son değerleri bul” problemi alsın; aynı bilgiyi okura kullandırır."
+  },
+  {
+   "tur": "yapay_merak",
+   "yer": "Paylaşılan verinin bedeli, ilk cümle",
+   "alinti": "Adres uzayını paylaşmak kolaylık getirir ve beraberinde bu fazın en zor konusunu açar.",
+   "karar": "Çıksın; bölüm sayaç örneğiyle başlasın.",
+   "neden": "“En zor konu” duyurusu bir şey açıklamıyor. “Faz” sözü de yalnız serinin planını bilen okura bir şey söylüyor."
+  },
+  {
+   "tur": "yapay_merak",
+   "yer": "Paylaşılan verinin bedeli, 4. paragraf",
+   "alinti": "Şimdi kritik senaryo. Sayaç 50 olsun.",
+   "karar": "İlk cümle çıksın, “Sayaç 50 olsun” kalsın.",
+   "neden": "İz zaten kendi gerilimini kuruyor."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Paylaşılan verinin bedeli, 7. paragrafın sonu",
+   "alinti": "Burada amaç problemi doğru adlandırmaktı.",
+   "karar": "Çıksın.",
+   "neden": "Bölüm bunu zaten yaptı. “Bu makalenin konusu değildir” cümlesi de tek yönlendirmeye insin: çözüm senkronizasyon yazısında."
+  },
+  {
+   "tur": "gereksiz_tarihce",
+   "yer": "Paylaşılan verinin bedeli, son paragraf",
+   "alinti": "Bu terimlerin çoğunu Edsger Dijkstra ortaya koymuştur; Turing Ödülü'nü bu ve benzeri çalışmalarıyla almıştır",
+   "karar": "Çıksın.",
+   "neden": "Kavramı açıklamıyor, iki yarısı da doğrulanamadı. Dijkstra BOUN 29'da kendi katkısıyla anlatılıyor."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Mülakatta nasıl görünür, 2. paragraf",
+   "alinti": "Altı tipik hata var. Süreci \"program\" ile eşitlemek",
+   "karar": "Anlatının içine taşınsın: program ile süreç envantere, engellenmiş ile hazır durum makinesine, iki kayıt bağlam anahtarına, yığın ve sayfa tablosu iş parçacığına, tek işlemcide yarış son bölüme.",
+   "neden": "Her biri ait olduğu yerde nedeniyle söylenince liste gerekmiyor. Açık dosyaların ortak olduğu bilgisi yalnız burada; taşınmadan silinmesin."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Mülakatta nasıl görünür, 3. paragraf",
+   "alinti": "Bir de ölçü refleksi: \"bağlam anahtarı pahalı mı?\" sorusunun cevabı sayı ister.",
+   "karar": "Çıksın.",
+   "neden": "Sayılar bağlam anahtarı bölümünde var; buradaki özet onlarla çelişiyor."
+  },
+  {
+   "tur": "sirada_ne_var",
+   "yer": "Sırada ne var, bölümün tamamı",
+   "alinti": "Bu makale iki soruyu açık bıraktı ve ikisi de sıradaki iki makalenin konusudur.",
+   "karar": "İki cümleye insin: hangi hazır süreç seçilir (CPU zamanlama), kritik kesim nasıl korunur (senkronizasyon).",
+   "neden": "Dört eski yazıya birden gönderme yapıyor ve sonraki yazının ne yapacağını yanlış söylüyor."
+  }
+ ],
+ "sekiller": [
+  {
+   "ad": "surec-durum-makinesi.svg (Şekil 1 — Sürecin üç durumu ve çekirdeğin her süreç için tuttuğu kayıt)",
+   "ogrettigi": "Üç durumu ve dört geçişi oklarla gösteriyor; engellenmişten doğrudan çalışana ok olmadığı tek bakışta görülüyor. Sağ panel çekirdeğin bir süreç için neleri yazdığını sayıyor.",
+   "kusur": "Vurgulu “yazmaç bağlamı” kutusu programın yazmaçlarını taşıyormuş gibi; onların durduğu tuzak çerçevesi altta, soluk ve açıklamasız. “Olayı gelmeden hazır olmaz” notu geçiş kuralını değişmez gibi sunuyor. “Çizelgeden çıkar” okunun nedeni (zamanlayıcı kesmesi) yazmıyor."
+  },
+  {
+   "ad": "surec-ve-is-parcacigi-bellek.svg (Şekil 2 — Paylaşılan ve paylaşılmayan: kod ile heap ortak, yığın iş parçacığına özel)",
+   "ogrettigi": "İkinci iş parçacığının aynı adres uzayına yalnız bir yığın eklediğini, kod ve heap'in yerinde kaldığını gösteriyor. Alttaki sayfa tablosu notu doğru: tek adres uzayı çizili olduğu için koşul da görünüyor.",
+   "kusur": "Global ve statik veri bölgesi yok; sayacın nerede durduğu şekilden çıkmıyor. Adreslerin (0–16 KB) örnek için küçültüldüğü yazmıyor."
+  }
+ ],
+ "iyi_calisan": [
+  "Envanterin sorusu: “neyi okuyabilir ve neyi değiştirebilir?” Süreci sözlük tanımından değil, durdurup sürdürmek için gerekenden kuruyor. Neden yalnız yazmaçların saklandığı eklenirken bu soru merkezde kalsın.",
+  "Zombinin nedeni: ebeveyn dönüş kodunu okuyabilsin diye kaydın bir süre daha tutulması. Kısa, nedenli ve kaynakla tutuyor.",
+  "50'den 51'e giden iz: yazmaçtaki 51 ile bellekteki 50'yi ayrı tutuyor, sırası ve sayıları doğru. BOUN 28 ve 29 bu örneğe dayanıyor; değişmesin, yalnız devamı eklensin.",
+  "Kayıp sayıları ve “her seferinde farklı biçimde yanlış” gözlemi: aritmetik doğru, belirsizliği tanımından önce gösteriyor.",
+  "Yığının neden iş parçacığı başına olduğu: her akış kendi fonksiyon çağrılarını yapar. Neden, sonuçtan önce ve tek cümlede geliyor; BOUN 38 bunu kullanıyor.",
+  "Thread-local storage uyarısı: OSTEP'in kullanımı ile C ve C++'taki anlamı ayırıyor, doğru. Yalnız son cümlesi değişsin.",
+  "İkinci kullanım gerekçesi ve benzetmesi: çoklu programlamanın süreçler arasında yaptığının tek bir programın içinde yapılması.",
+  "Süreç mi, iş parçacığı mı sorusunu paylaşım ihtiyacına bağlayan paragraf. PostgreSQL örneği eklenirse daha da somutlaşır.",
+  "xv6 sürüm notu: eski `proc` yapısı ile bugünkü RISC-V sürümünün farkları kaynak kodla tutuyor.",
+  "“Program diskteki dosyadır, süreç onun çalışan hâlidir ve aynı programdan pek çok süreç yaratılabilir” ile “engellenmiş süreç işlemci verilse bile çalışamaz”: kısa ve doğru. Bölüm kalkarsa ilki envantere, ikincisi durum makinesine taşınsın.",
+  "Kaynakçadaki “kendi hesabımdır” notu: hangi sayının kaynaktan, hangisinin yazardan geldiğini ayırıyor. Yeni sayılarda da sürsün."
+ ],
+ "ozet_notu": {
+  "cekirdek": [
+   "İlk cümle fikri versin: çalışan bir program, belleği kopyalanmadan durdurulup sürdürülebilir, çünkü durumunun ötekilerce ezilecek tek parçası işlemcideki yazmaçlardır. Yazmaç burada işiyle açıklansın: işlemcinin içinde, komutların doğrudan kullandığı az sayıda saklama yeri. Önceki yazılar bunu açıklamıyor.",
+   "Süreç, çalışan programdır: kendi belleği, yazmaçları ve açık dosyaları vardır. Durdurulunca bellek yerinde durur, çünkü öteki süreç kendi adres uzayında çalışır; açık dosyaların listesi zaten çekirdektedir. Program sayacı geri konunca program kaldığı komuttan sürer ve kesildiğini fark etmez.",
+   "Üç durum: çalışan, hazır, engellenmiş. Hazır olan yalnız sırasını bekler; engellenmiş olan bir olayı bekler, işlemci verilse de ilerleyemez. İşlemci bekleyene değil hazır olana verilir.",
+   "Bağlam anahtarı: birinin yazmaçları saklanır, ötekininkiler geri konur, adres uzayı değişir. Ucuz değildir; sıradaki süreç verisini önbellekte bulamadığı için bedeli saklamaktan ibaret kalmaz. İki kaydın ayrıntısı (tuzak çerçevesi, yazmaç bağlamı) tam metinde kalsın.",
+   "İş parçacığı, aynı adres uzayında ikinci bir akıştır: yazmaçları ve yığını ayrı; kodu, global verisi, heap'i ve açık dosyaları ortak. Beklerken iş yapmak ya da işi işlemcilere bölmek için kullanılır; biri yanlış yazarsa ötekinin verisi bozulur.",
+   "Ortaklığın bedeli: sayacı artırmak okuma, ekleme ve yazmadır. Biri 51'i yazamadan durdurulur, öteki 51 yazar, ilki dönünce yine 51 yazar. Yazmaçlar kusursuz geri konmuştur; bozulan, belleğin bu arada değişmediği varsayımıdır. Sonuç zamanlamaya bağlıysa buna yarış koşulu denir.",
+   "İstenen: ortak veriye dokunan kısmı (kritik kesim) aynı anda tek iş parçacığı yürütsün (karşılıklı dışlama), böylece üç adım ötekilere tek adım gibi görünsün (atomik)."
+  ],
+  "ornek": "Sayaç: 50'den başlayan iki artırmanın 51 vermesi. Aynı örnek hem neyin saklandığını (yazmaçtaki 51) hem bunun neden yetmediğini gösterir; sınır da ondan çıkar: ilki dururken öteki bir milyon kez artırsa hepsi silinir. Yer kalırsa durum makinesi için tek cümle: 3 hesap, 3 bekleme, 2 hesaplık bir iş ile 5 hesaplık bir iş, beklerken geçiş yapılınca 13 yerine 10 birimde biter. Bir milyonluk kayıp ve 10'a 13 bugün tam metinde yok; özete girmeden önce oraya eklenmeli.",
+  "sinir": "Yazmaçları geri koymak yalnız akışa özel durum için yeter. Yarış, ortak ve en az biri yazan veride doğar; yalnız okunan veride doğmaz. “Tek komuta sığarsa güvenli” ve “kesme yoksa yarış yok” yanlıştır: iki işlemcide iki akış aynı anda okuyup yazar. Yığın ayrıdır ama korunmaz. “Biri beklerken öteki çalışır” sözü, çekirdek iş parçacıklarını ayrı ayrı çizelgeliyorsa geçerlidir.",
+  "sonrakine_birak": "Hazır olanlardan hangisinin seçileceği ve dilimin uzunluğu (BOUN 28). Kritik kesimin nasıl korunacağı: kesmeleri kapatmak, kilit, donanımın özel komutları (BOUN 29). Beklenen olayın hiç gelmemesi (BOUN 31). Sayfa tablosu ve geçişte neyin yeniden dolduğu (BOUN 32). Geçişin çevrim olarak neden ucuzlamadığı (BOUN 37). Süreç yaratan çağrılar (BOUN 38)."
+ },
+ "engeller": [
+  "ACM'nin Dijkstra sayfası (https://amturing.acm.org/award_winners/dijkstra_1053701.cfm) 403 verdi, aşılmaya çalışılmadı. Ödül gerekçesi ve “race condition”ın kökeni yalnız Vikipedi'den bakıldı.",
+  "Silberschatz, Galvin ve Gagne'nin kitabı okunmadı; yalnız yazarların sitesindeki içindekiler tablosu doğrulandı. Kullanıcı düzeyi iş parçacığı bulgusu bu yüzden pthreads(7) ve Vikipedi'ye dayanıyor.",
+  "Ousterhout'un 1990 makalesi indirilemedi; göreli hız sayıları BOUN 37'den aktarıldı.",
+  "Makinede C derleyicisi ve Linux yok. OSTEP'in t1.c programı aynen çalıştırılamadı; denemeler Windows 11'de .NET 10 ve Node 24 ile yapıldı. Kayıp yüzdeleri ve geçiş süreleri makineye özgü, yazıya sayı olarak girecekse yeniden ölçülmeli.",
+  "Bölüm yazılı sınav için örnek soru, soru dağılımı ve sınav dilini yayımlamıyor; konunun nasıl sorulacağı bilinmiyor."
+ ]
+}

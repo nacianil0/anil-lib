@@ -1,0 +1,925 @@
+{
+ "seri": "guvenlik",
+ "sira": 12,
+ "slug": "kurali-platforma-yazmak-ruleset-dal-korumasi-bypass",
+ "fikir": "Bir dal ya da etiket kuralı ancak ref'i tutan platform onu o ref'in gerçek adına uyguluyorsa ve dışına kimin, geride hangi izi bırakarak çıkabildiği yazılıysa kural sayılır; bu yüzden ayarın adına ya da 'Active' yazısına değil, gerçek dal adına dönen etkin kurallara, bypass listesine ve denenmiş bir redde bakılır.",
+ "gecersiz_kilan": "Kuralı değiştirebilen hesap (depoda Admin, organizasyonda owner) ele geçirildiğinde ya da push edenin kendisi olduğunda kural onu durdurmaz, yalnız iz bırakır; ayrıca kural ref'in hangi yoldan oynadığını denetler, giren kodun doğru ya da gerçekten incelenmiş olduğunu değil.",
+ "soru": "Yazılı bir dal kuralı dururken PR'sız push neden geçebilir ve kuralın herkese, her sürüm dalına, her etikete gerçekten uygulandığını nereden bilirsin?",
+ "cevap": "Push bir istektir, kararı ref'i tutan platform verir: hedef örüntüsü bu ref'i yakalıyor mu, denk gelen kuralların en kısıtlayıcı toplamı ne, push eden hesap o ruleset'in bypass listesinde mi? Cevabı ayar ekranından değil, gerçek dal adıyla sorulan etkin kurallardan ve listede olmayan bir yönetici hesabının aldığı retten okursun.",
+ "terimler": [
+  {
+   "terim": "ruleset",
+   "is": "Hangi ref'lerin korunduğunu (hedef örüntüsü), hangi kuralların geçerli olduğunu ve bunların dışına kimin çıkabildiğini tek ad altında tutan platform nesnesi.",
+   "kritik": true
+  },
+  {
+   "terim": "hedef örüntüsü (fnmatch; * karakterinin / işaretinde durması)",
+   "is": "Ruleset'in hangi dal ya da etiket adlarını gördüğünü belirler; yanlış yazılırsa kural Active görünür ama hiçbir ref'i korumaz.",
+   "kritik": true
+  },
+  {
+   "terim": "kuralların toplanması, en kısıtlayıcı hâl",
+   "is": "Aynı ref'e denk gelen bütün ruleset'ler ve duran klasik koruma birlikte uygulanır; aynı kuralın en sıkısı geçerli olur, aralarında öncelik yoktur.",
+   "kritik": true
+  },
+  {
+   "terim": "bypass",
+   "is": "Bir hesabın, takımın ya da uygulamanın ruleset'in tamamının dışına çıkma izni; tek bir kurala verilemediği için istisnası farklı olan kurallar ayrı ruleset'e yazılır.",
+   "kritik": true
+  },
+  {
+   "terim": "bypass modu (always, pull_request, exempt)",
+   "is": "İznin doğrudan push'u açıp açmadığını ve sonradan elde hangi kaydın kalacağını belirler; exempt'te bypass kaydı oluşmaz.",
+   "kritik": true
+  },
+  {
+   "terim": "organizasyon düzeyi ruleset",
+   "is": "Depodaki Admin'in gevşetemediği üst katman; istisnası olmayan kurallar buraya yazılır.",
+   "kritik": true
+  },
+  {
+   "terim": "kanca (hook), burada update kancası",
+   "is": "Uzak deponun güncelleyeceği her ref için bir kez çalıştırdığı betik; sıfırdan farklı çıkış ref'i yerinde bırakır, kuralları yerelde denemeyi sağlar.",
+   "kritik": false
+  },
+  {
+   "terim": "doğrusal geçmiş (linear history)",
+   "is": "Dala birleştirme commit'i girmemesi şartı; birleştirme yöntemini squash ya da rebase'e indirir.",
+   "kritik": false
+  },
+  {
+   "terim": "rule suite ve Rule Insights",
+   "is": "Bir push'un kurallara karşı değerlendirme kaydı ve bu kayıtları sıralayan sayfa; hangi kuralın aşıldığını söyler.",
+   "kritik": false
+  },
+  {
+   "terim": "Activity görünümü",
+   "is": "Dalı kimin, ne zaman, hangi işlemle oynattığını kurallardan bağımsız gösterir; kayıt bırakmayan bypass'ın boşluğunu bu görünüm doldurur.",
+   "kritik": false
+  },
+  {
+   "terim": "webhook",
+   "is": "Olay anında verdiğin adrese gelen HTTP isteği; denetim kaydı API'si olmayan planlarda kural değişikliğini duyurur.",
+   "kritik": false
+  },
+  {
+   "terim": "SLSA",
+   "is": "Yazılım tedarik zinciri için açık bir çerçeve; burada korumayı kapatıp izini örtmek için geri açan yönetici tehdidini ve etiketin taşınmaması gereksinimini veriyor.",
+   "kritik": false
+  },
+  {
+   "terim": "Evaluate durumu",
+   "is": "Kuralı engellemeden, yalnız ne reddedeceğini görmek için çalıştıran durum; REST belgesine göre yalnız Enterprise'da.",
+   "kritik": false
+  }
+ ],
+ "dayandigi_terimler": [
+  {
+   "terim": "ref (dal ve etiketin bir commit'i gösteren ad olması)",
+   "nerede": "GS 5; GS 6 ve GS 10'da sürüyor"
+  },
+  {
+   "terim": "bare depo",
+   "nerede": "GS 6"
+  },
+  {
+   "terim": "uzak izleme dalı (origin/main)",
+   "nerede": "GS 6"
+  },
+  {
+   "terim": "ileri sarma (fast-forward)",
+   "nerede": "GS 6"
+  },
+  {
+   "terim": "squash ve rebase ile birleştirme, base, PR",
+   "nerede": "GS 7"
+  },
+  {
+   "terim": "geri sarma (reset), reflog",
+   "nerede": "GS 8"
+  },
+  {
+   "terim": "kiralı zorla push (--force-with-lease)",
+   "nerede": "GS 8"
+  },
+  {
+   "terim": "dolaylı birleştirme",
+   "nerede": "GS 8, GS 9'da yineleniyor"
+  },
+  {
+   "terim": "dal koruması (branch protection), muafiyet",
+   "nerede": "GS 9"
+  },
+  {
+   "terim": "gerekli kontrol, deneme birleştirmesi",
+   "nerede": "GS 9"
+  },
+  {
+   "terim": "birleştirme kuyruğu ve merge_group",
+   "nerede": "GS 9"
+  },
+  {
+   "terim": "kod sahibi, CODEOWNERS",
+   "nerede": "GS 9"
+  },
+  {
+   "terim": "sürüm dalı (release branch)",
+   "nerede": "GS 9 (adı), GS 10 (kullanımı)"
+  },
+  {
+   "terim": "ortam ve dağıtım onayı",
+   "nerede": "GS 9; plan koşulu da orada"
+  },
+  {
+   "terim": "açıklamalı etiket, etiket nesnesi",
+   "nerede": "GS 10"
+  },
+  {
+   "terim": "geri dönüş (rollback), değişmez sürüm, git cherry",
+   "nerede": "GS 10"
+  },
+  {
+   "terim": "owner, depo rolleri (Write, Admin), etkin rol, takım",
+   "nerede": "GS 11"
+  },
+  {
+   "terim": "deploy anahtarı, denetim kaydı, bitiş koşulu",
+   "nerede": "GS 11"
+  },
+  {
+   "terim": "fail-closed ve fail-open",
+   "nerede": "GS 2"
+  },
+  {
+   "terim": "yapılandırma kayması ve kayma denetimi",
+   "nerede": "GS 4"
+  },
+  {
+   "terim": "güven sınırı",
+   "nerede": "GS 1 (adı), GS 3 (yerini bulma ölçütü)"
+  },
+  {
+   "terim": "Top 10:2025 A03, SSDF PS.1, CICD-SEC-1",
+   "nerede": "GS 1 (A03), GS 5 (PS.1), GS 9 (CICD-SEC-1)"
+  },
+  {
+   "terim": "iş akışı tetikleyicisi (trigger)",
+   "nerede": "acilmamis (GS 9 aynı şeye 'olay' diyor; girişte 'pull_request ile merge_group tetikleyicileri' bir yan cümle ister)"
+  }
+ ],
+ "gonderme_yapanlar": [
+  {
+   "yazi": "5",
+   "ne_ariyor": "Yazar alanı kimlik kanıtı değildir; imzayı zorunlu kılan kuralın burada gösterileceği sözü (GS 5, 114. satır).",
+   "korunacak_yer": "'Tek başına yarım kalan kurallar' bölümünün imza paragrafı: kuralın neyi kabul ettiği, imzanın yazar adına ne eklediği, anahtarın yazarın olmayabileceği ve imzanın neyi söylemediği"
+  },
+  {
+   "yazi": "7",
+   "ne_ariyor": "Birleştirme yöntemini belirli bir dal için bağlayıcı kılan kurallar ve depo ayarıyla çeliştiğinde birleştirmenin engellenmesi (GS 7, 330. satır).",
+   "korunacak_yer": "Aynı bölümdeki 'İki kuralın etkisi önceki yazılara uzanıyor' paragrafı: doğrusal geçmiş, yöntemin PR kuralının içinden seçilmesi, kesişim boşsa hiçbir PR'ın girememesi"
+  },
+  {
+   "yazi": "8",
+   "ne_ariyor": "Korunan dalda zorla push ve silme engelinin nasıl kurulduğu (GS 8, 297. satır).",
+   "korunacak_yer": "'Dört ruleset, iki katman' tablosunun `gecmis` satırı ve hedefin bilerek dar tutulduğunu anlatan paragraf; 'Kurallar toplanır' bölümündeki `gecmis` denemesi"
+  },
+  {
+   "yazi": "9",
+   "ne_ariyor": "Dal koruması kuralının kurulması, katmanlanması ve kimin muaf tutulacağı (206. satır); kuralı ruleset olarak yazmak ve muafiyet listesini daraltmak (311. satır).",
+   "korunacak_yer": "'Kurallar toplanır, en kısıtlayıcısı kalır' ile 'Bypass bir yetkidir, modu da izidir' bölümleri; bypass'ın muafiyetin ürün adı olduğunu söyleyen cümle"
+  },
+  {
+   "yazi": "10",
+   "ne_ariyor": "Etiketi kimin oluşturup silebileceğini sınırlayan kural (213. satır) ve `main` kuralının sürüm dallarına bir örüntüyle yazılması (262. satır).",
+   "korunacak_yer": "'Kural hangi ref'i görüyor?' bölümündeki `release/*` ile `release/**/*` karşılaştırması ve etiketin ayrı bir ref ailesi olması; politika tablosundaki `etiket-sabit` ve `etiket-ac` satırları"
+  },
+  {
+   "yazi": "11",
+   "ne_ariyor": "Kapanışındaki üç soru: hangi dalda ve etikette hangi işlem reddedilir, birkaç kural denk gelirse hangisi geçerli olur, kuralın dışına kim hangi izi bırakarak çıkar (226. satır).",
+   "korunacak_yer": "'İzin veren kaynaklar genişletir, kısıtlayan kurallar daraltır' cümlesi, bypass modları tablosu ve politika tablosu"
+  }
+ ],
+ "gondermeler": [
+  {
+   "hedef": "2 (hata yolunu incelediğimiz yazı)",
+   "ne_ariyor": "Karar alınamadığında reddetmenin fail-closed, geçirmenin fail-open olduğu ayrım",
+   "hedefte": "var",
+   "not": "Kanca çıkışına bire bir oturuyor."
+  },
+  {
+   "hedef": "4 (güvenli varsayılanlar)",
+   "ne_ariyor": "Kayma denetiminin beklenen ve şimdiki değeri karşılaştırması",
+   "hedefte": "var",
+   "not": "166. satırdan başlayan bölüm. Kapatılıp geri açılan kuralı neden göremediği burada doğru çıkarılıyor."
+  },
+  {
+   "hedef": "5 (Git'in zihinsel modeli)",
+   "ne_ariyor": "Yazar adının serbest metin olduğu",
+   "hedefte": "var",
+   "not": "114. satır; aynı cümle imza kuralını da buraya erteliyor."
+  },
+  {
+   "hedef": "8 (geri alma)",
+   "ne_ariyor": "Dalını bıraktığın commit'e reflog'dan ulaşma; kendi dalında kiralı zorla push; dolaylı birleştirme",
+   "hedefte": "var",
+   "not": "Sırasıyla 91-146, 269 ve 297, 335. satırlar. ORIG_HEAD serinin hiçbir yazısında geçmiyor."
+  },
+  {
+   "hedef": "8 (geri alma)",
+   "ne_ariyor": "Birleşmiş dalı silme",
+   "hedefte": "kismen",
+   "not": "GS 8 birleşmiş bir dalı silip geri yüklüyor (204-228) ama silmeyi önermiyor; öneri GS 7'nin kutusunda ('Automatically delete head branches'). 'önerdiğimiz' sözcüğü yalnız kiralı push'a bağlanacak biçimde cümle ayrılabilir."
+  },
+  {
+   "hedef": "9 (ekip akışı)",
+   "ne_ariyor": "main'in 22 Ekim akşamından beri yalnız PR'la ilerlemesi; muafiyet; .github/ dizininin sahibinin platform ekibi olması",
+   "hedefte": "var",
+   "not": "23, 206 ve 309, 276. satırlar."
+  },
+  {
+   "hedef": "9 (ekip akışı)",
+   "ne_ariyor": "PR'ın kendi deneme birleştirmesindeki iş akışıyla sınanması; Copilot ve Actions onayının sayılması",
+   "hedefte": "var",
+   "not": "284 ve 265. satırlar. GS 9'un kartı bu iki onayı kapatmayı şart koşuyor, GS 12'nin politikası koşmuyor (bkz. bosluklar)."
+  },
+  {
+   "hedef": "10 (sürüm ve dağıtım)",
+   "ne_ariyor": "Geri dönüşün yeni kod istememesi, hedef sürümün yine kapıdan geçmesi, veri şemasının kodla geri dönmemesi",
+   "hedefte": "var",
+   "not": "122, 124 ve 126. satırlar."
+  },
+  {
+   "hedef": "10 (sürüm ve dağıtım)",
+   "ne_ariyor": "Yayımlanmış etiketin taşınmaması ve sürüm dalına incelemeden girilmemesi kararları; bilerek taşınan v1; değişmez sürümün kilidi; git cherry denetimi",
+   "hedefte": "var",
+   "not": "270, 262, 264, 211 ve 246-258. satırlar."
+  },
+  {
+   "hedef": "11 (erişim)",
+   "ne_ariyor": "Rollerin toplanıp en yükseğinin kalması; owner'ın bütün depolarda Admin olması; yazabilen sekiz hesap ve bir anahtar; bitiş koşulu",
+   "hedefte": "var",
+   "not": "50, 44, 192-205. satırlar."
+  },
+  {
+   "hedef": "11 (erişim)",
+   "ne_ariyor": "rapor-botu ile sema-esitleme'nin main'e değil kendi dallarına push etmesi",
+   "hedefte": "kismen",
+   "not": "rapor-botu'nun `raporlar` dalı 128. satırda var. sema-esitleme için GS 11 yalnız 'depoya gönderen iş' diyor, dal adı vermiyor; bilgi ilk kez GS 12'de kuruluyor. 'Activity görünümünde ikisi de kendi dalında' gibi bir dayanak eklemek yeter."
+  },
+  {
+   "hedef": "13 (makine kimlikleri, sıradaki yazı)",
+   "ne_ariyor": "Bir token'ın neye ve ne kadar süre yetmesi gerektiği, iş akışının yetkisi, sızan sırda ilk adım",
+   "hedefte": "yok",
+   "not": "Yazı henüz yayımlanmadı; yol haritasında 13. sırada duruyor. İleri gönderme olarak doğru."
+  }
+ ],
+ "bosluklar": [
+  {
+   "tur": "mantik_boslugu",
+   "onem": "yuksek",
+   "yer": "Dört ruleset, iki katman",
+   "alinti": "bu denetim aynı iş akışına bırakılamaz: commit'in korunan bir dalda olduğuna dağıtımı onaylayan bakar",
+   "sorun": "Bakılan şey incelemeyi göstermiyor. Politika tablosunda `release/**/*` örüntüsüne uyan yeni bir dalı kimin açabileceği yazmıyor; Write'ı olan herkes açabilir ve dal açıldığı anda 'korunan dal' sayılır. İncelenmemiş commit'ini `release/1.4-acil` adıyla push eden bir hesap, onaylayanın bakacağı koşulu kendisi üretmiş olur. Yazı iki paragraf sonra oluşturmayı tablonun söylemediğini yazıyor ama iki cümleyi birleştirmiyor, oluşturma kısıtını isteğe bağlı bir ek gibi sunuyor. Okur 'commit sürüm dalında, demek ki incelendi' diye öğreniyor. Karttaki '`main` ve `release/**/*` yalnızca PR ve onayla ilerler' cümlesi de bu yüzden yalnız var olan dallar için doğru.",
+   "kanit": "Politika yazının modelinde `release/*` düzeltmesiyle çalıştırıldı: incelenmemiş commit var olan `release/1.4`'e gidince reddedildi (`push-yok`, push 1), aynı commit yeni `release/1.4-acil` dalı olarak gidince kabul edildi (push 0) ve `git branch -r --contains` bu dalı gösterdi. Model yeni ref'i zaten görmediği için bu tek başına GitHub'ı kanıtlamaz. GitHub belgesinde oluşturma ayrı bir karar: ruleset'te 'Restrict creations' kuralı (https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets), klasik korumada 'Restrict pushes that create matching branches' seçeneği (https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/managing-a-branch-protection-rule). PR kuralının yeni dal açılışında işleyip işlemediğini iki sayfa da yazmıyor. `do_not_enforce_on_create` açılırsa oluşturma sırasında `test` şartı da kalkıyor. Ayrıca ortamda zorunlu incelemeci Free, Pro ve Team'de yalnız herkese açık depolarda var (https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments); `belge-servisi` özel depo (GS 11, 165. satır), yani Team'de bu onaylayan hiç olmayabilir. 23 Aralık 2026.",
+   "oneri": "En sade düzeltme onaylayanın baktığı şeyi değiştirmek: 'commit'in korunan bir dalda olması yetmez, o dalı biri az önce açmış olabilir; onaylayan commit'i getiren PR'a ve onayına bakar.' Daha güçlüsü, `release/**/*` için oluşturma kısıtını tabloya beşinci ruleset olarak yazmak (bypass: sürüm sorumluları, `always`); o zaman bölüm başlığındaki 'Dört' de değişir. Hangisi seçilirse seçilsin 'PR kuralının yeni dal açılışındaki etkisini belge yazmıyor, test deposunda dene' notu kalsın, dağıtım onayının plan koşulu ekip akışı yazısına bir yan cümleyle bağlansın ve karttaki cümle 'var olan … dalları' diye daralsın."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "yuksek",
+   "yer": "Karar kartı",
+   "alinti": "`pull_request`, `required_status_checks`, `non_fast_forward` ve `deletion` türlerinin dördü de var (boş olmayan cevap yetmez, onu `gecmis` tek başına doldurur)",
+   "sorun": "Ölçüt kuralın türüne bakıyor, ayarına bakmıyor. `pull_request` türü sıfır onayla da listede görünür: hesap kendi PR'ını açar, kendisi birleştirir, dört tür yine yerindedir. Bu, yazının kendi tablosundaki ilk satırın ta kendisi ('PR'ın açılması yeter'). Yani CICD-SEC-1 için konan ölçüt, CICD-SEC-1'in tarif ettiği boşluğu geçiriyor. Okur kartı ertesi gün uygularsa eksik bir kurala 'doğrulandı' der.",
+   "kanit": "REST şemasında `pull_request` kuralının `required_approving_review_count` alanı 0-10 arası bir tamsayı; `require_code_owner_review`, `dismiss_stale_reviews_on_push`, `require_last_push_approval` ve gerekli kontroldeki `strict_required_status_checks_policy` ayrı alanlar (https://docs.github.com/en/rest/repos/rules). Kurallar sayfası sıfır onay isteyen ruleset'ten, PR'ı onay kapısı değil değişiklik kaydı olarak kullanan depolar için söz ediyor; yani bu ayar gerçekte kullanılıyor (available-rules-for-rulesets, kişiye bağlanmamış Copilot PR'ları bölümü). Kutudaki `rules/branches` komutu yalnız `type`, `ruleset_source_type` ve `ruleset_source` yazdırdığı için okur sıfırı göremiyor. 23 Aralık 2026.",
+   "oneri": "Ölçüte ayarları ekle: en az bir onay, kod sahibi onayı, yeni push'ta düşen onay, son push'a başkasının onayı ve base'le güncel `test`. Okuması tek komut: `gh ruleset check release/1.4 --repo <organizasyon>/<depo>` her kuralı türü, parametreleri ve geldiği ruleset'le yazar, dal adını da kendisi kodlar (kaynak kodunda böyle: cli/cli, `pkg/cmd/ruleset`). Parantez 'tür adı yetmez: sıfır onay da `pull_request` türündedir' diye bitsin; `gecmis` uyarısı yanında kalabilir."
+  },
+  {
+   "tur": "sekil_kusuru",
+   "onem": "orta",
+   "yer": "Kararı ref'i tutan taraf verir",
+   "alinti": "Kesikli push main oku sınırdan önce çarpıyla bitiyor: ret, push-yok.",
+   "sorun": "Bölümün fikri 'kararı ref'i tutan taraf verir'; metin de iki reddi uzak deponun verdiğini söylüyor. Şekilde ise çarpı, kesikli sınırın klon tarafında duruyor: istek uzak depoya hiç varmamış gibi. Okur reddi istemcinin verdiğini sanabilir; bölümün düzeltmek istediği sezgiyi şekil geri getiriyor.",
+   "kanit": "SVG kaynağı: sınır çizgisi x=452; 'push main' oku x=286'dan 428'e, çarpı x=429-443. Uzak depodaki commit kutusu sınırın ötesinde, x=476'dan başlıyor. Çıktıdaki `remote: inceleme: push-yok` ve `[remote rejected]` satırları ise reddin karşı taraftan geldiğini gösteriyor.",
+   "oneri": "Oku sınırın ötesine uzat, çarpıyı uzak depodaki `main` kutusunun hemen önüne koy (yaklaşık x=457-471), 'ret: push-yok' yazısını sağ panele taşı. Alt metinde 'sınırdan önce çarpıyla bitiyor' yerine 'sınırı geçip uzak depodaki main'in önünde çarpıyla bitiyor' yaz."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Kararı ref'i tutan taraf verir",
+   "alinti": "Modelin üç sınırı var. PR yolu yok: GitHub'da birleştirme, koşullar sağlanınca ref'i platformun kendisinin oynatmasıdır",
+   "sorun": "Dördüncü sınır yazılmamış ve politikayı doğrudan ilgilendiriyor: kanca örüntüyü `git for-each-ref` ile, yani yalnız var olan ref'lerde arıyor. Yeni açılan dal ya da etiket hiçbir satıra takılmaz. Politikadaki `etiket-ac` (oluşturma kısıtlı) bu modelde denenemez; kuralı ekleyip deneyen okur push'un geçtiğini görür ve 'kural vardı, push geçti' durumuna yeniden düşer, bu kez nedenini bilmeden.",
+   "kanit": "Kancaya bir `olusturma-yok` kuralı ve onu `refs/tags/v*` ile `refs/heads/release/*` için isteyen satırlar eklendi: yeni `v9.9.9` etiketi de yeni `release/9.9` dalı da kabul edildi (ikisi de push 0), çünkü `git for-each-ref` henüz var olmayan adı listelemiyor.",
+   "oneri": "'Üç' yerine 'dört' yaz ve cümleyi ekle: 'Kanca örüntüyü var olan ref'lerde arar; yeni açılan bir dal ya da etiket hiçbir satıra takılmaz, oluşturma kısıtı burada denenmez.' Bu cümle, son bölümdeki 'yeni `release/…` dalını kim açabilir' sorusunu da hazırlar."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Kurallar toplanır, en kısıtlayıcısı kalır",
+   "alinti": "kural Admin'in yetkisini değil, yanlış dalda kalmış terminalini ve çalınmış oturumunu karşısına alıyor",
+   "sorun": "İki tehdit aynı kefede değil. Yanlış dalda kalmış terminal kuralı değiştiremez; çalınmış yönetici oturumu ise ruleset'i düzenleyebilen yetkinin kendisi. Kart da 'kuralı değiştirebilen hesap kuralın kendisidir' diyor. Okur burada kuralın ele geçirilmiş bir yöneticiyi durdurduğunu öğreniyor.",
+   "kanit": "GitHub belgesinde depo ruleset'ini Admin oluşturur ve değiştirir (https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/creating-rulesets-for-a-repository). Araya giren tek şey sudo mode: ruleset oluşturma ve düzenleme yeniden kimlik doğrulaması isteyen işlemler listesinde, ama bir kez doğrulanan oturum iki saat açık kalıyor ve her hassas işlem süreyi yeniden başlatıyor (https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/sudo-mode). 23 Aralık 2026.",
+   "oneri": "Örneği yalnız push edebilen bir şeye çevir: 'yanlış dalda kalmış terminalini ve çalınmış SSH anahtarını'. Ardından sınırı söyle: 'Çalınmış bir yönetici oturumu kuralı da kapatabilir; GitHub ruleset düzenlerken yeniden doğrulama ister, geri kalanını organizasyon düzeyi ve değişiklik kaydı karşılar.'"
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Dört ruleset, iki katman",
+   "alinti": "Depoda Admin olan biri bu yüzden `gecmis`'i kapatamaz; `inceleme` ile `etiket-ac`'ı ise kapatabilir ve geriye yalnızca iz kalır.",
+   "sorun": "Olayın kahramanı bu cümlenin dışında kalıyor. `platform-a` yalnız depoda Admin değil, organizasyonun ikinci owner'ı; dört ruleset'i de kapatabilir. Erişim yazısını hatırlamayan okur, yazının başındaki hesaba karşı artık bir üst katman olduğunu sanıyor. Kart 'dördünü birden owner kapatabilir' diyor ama bunun kim olduğunu söylemiyor.",
+   "kanit": "GS 11, 171. satır: `platform-a` 28 Ekim'de ikinci owner oldu; 196. satırdaki erişim tablosunda `kurucu` ile `platform-a` owner, Admin. Organizasyon ruleset'ini owner düzenliyor (https://docs.github.com/en/organizations/managing-organization-settings/creating-rulesets-for-repositories-in-your-organization).",
+   "oneri": "Bir cümle ekle: '`platform-a` erişim yazısından beri owner da; bu katman onun kazasını durdurur, hesabını ele geçireni durdurmaz, onu yalnız değişiklik kaydı gösterir.' Böylece kaza ile ele geçirme ayrımı yazının kendi kişisinde görünür."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Tek başına yarım kalan kurallar",
+   "alinti": "Aşağıdaki politika bu yüzden imzayı henüz şart koşmuyor; herkesin anahtarı kurulana kadar değişikliği kimin kabul ettiğini PR ve onay kaydı söyler.",
+   "sorun": "Tek engel anahtarlarmış gibi okunuyor. Oysa politika 'squash ya da rebase' diyor ve rebase'i sürüm dalındaki `git cherry` denetimi için özellikle tutuyor. GitHub'ın 'Rebase and merge' seçeneği commit'leri yeniden yazar ve imzalayamaz; imza kuralı açılınca bu yolla üretilen commit dala giremez. Herkesin anahtarı hazır olduğu gün de bu politika imza kuralıyla birlikte çalışmaz.",
+   "kanit": "Birleştirme yöntemleri sayfası, rebase ile birleştirmede commit'lerin imza doğrulaması olmadan eklendiğini, GitHub'ın bunları imzalayamadığını ve çözümün yerelde rebase edip push etmek olduğunu yazıyor (https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/about-merge-methods-on-github); PR şartı varken o push reddedilir. İmza kuralı doğrulanamayan commit'i kabul etmiyor (available-rules-for-rulesets). Yerel deney: düzeltme ile sürüm commit'i ayrı ayrı squash edilince `git cherry` düzeltmeyi yine `-` gösterdi; ikisi tek squash'a girince `+`.",
+   "oneri": "İki engeli birlikte söyle: 'İmza kuralını açtığın gün rebase ile birleştirme de kapanır, çünkü GitHub yeniden yazdığı commit'i imzalamaz.' Çıkış yolu hazır: düzeltmeyi ve sürüm commit'ini ayrı PR'larla squash etmek `git cherry` denetimini bozmaz. Bu cümle, rebase'e neden yer bırakıldığını anlatan son bölümdeki cümleyle de bağlanmalı."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Tek başına yarım kalan kurallar",
+   "alinti": "\"bir onay\" tek başına A03'ün istediği insan gözetimini göstermez",
+   "sorun": "Yazı boşluğu söylüyor, politikası kapatmıyor. `inceleme` satırı yalnız 'bir onay' diyor; kartın Karar maddesi de Actions ve Copilot onayını anmıyor. Ekip akışı yazısının kartı ikisini kapatmayı şart koşuyordu, yani art arda okunan iki kart çelişiyor. Bu tabloyu uygulayan okur A03'ü karşılamayan bir politikayı Active yapar.",
+   "kanit": "GS 9'un Karar maddesi en az bir insan onayı istiyor ve parantezde Copilot ile Actions onayını kapatıyor; GS 12'nin tablosunda ve kartında bu iki ayar yok. İkisi de ruleset'in dışında. Actions izni `GET /repos/{owner}/{repo}/actions/permissions/workflow` cevabındaki `can_approve_pull_request_reviews` alanından okunur (https://docs.github.com/en/rest/actions/permissions); Copilot onay ayarı API'den okunamıyor, arayüzde (https://docs.github.com/en/copilot/how-tos/copilot-on-github/set-up-copilot/configure-code-review). Copilot onayı 28 Ekim 2026'da genel kullanıma çıktı (https://blog.github.com/changelog/2026-10-28-copilot-code-review-merge-with-confidence-with-max-and-approvals/); ayar artık önizleme değil.",
+   "oneri": "Politika tablosunun altına tek satır ekle: 'Ruleset'in dışında iki ayar da politikanın parçası: Actions'ın PR onaylama izni kapalı, Copilot onayı kapalı.' Karttaki Karar maddesine GS 9'daki yarım cümleyi aynen al. Kutuya Actions iznini okuyan `gh api repos/<organizasyon>/<depo>/actions/permissions/workflow --jq .can_approve_pull_request_reviews` çağrısını koy, Copilot için ayar sayfasını göster."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Dört ruleset, iki katman",
+   "alinti": "İnsana dokunan yan etki kod sahibi onayında: yazar kendi PR'ını onaylayamaz, CODEOWNERS'taki her takımda en az iki kişi gerekir.",
+   "sorun": "Her gün hissedilecek asıl yan etki yazılmamış. Tablo üç şartı birlikte istiyor: yeni push'ta onayın düşmesi, son push'a başkasının onayı, base'le güncel `test`. `main` her ilerlediğinde açık PR güncellenmek zorunda; bu güncelleme onayı düşürebilir ve onaylayan yeniden bakar. Yazı, tek kişilik takım yüzünden bypass'ın olağan yola dönüşeceğini görüyor; aynı sonucu doğuran bu ikinci nedeni görmüyor.",
+   "kanit": "Kurallar sayfası, eskiyen onayı düşürme ayarında 'Update branch' düğmesini ve hedef dala ilişkili bir PR'ın girmesini onayı düşüren örnekler arasında sayıyor; merge base yeni değişiklik getirirse yeniden onay gerektiğini de not ediyor (https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets, 23 Aralık 2026). GS 9, sıkı kontrolün her birleştirmede açık PR'ları güncellemeye zorladığını anlatıyor (232. satır) ama onayın da düştüğünü orada da söylemiyor.",
+   "oneri": "Yan etki paragrafına bir cümle ekle: 'Güncel dal şartı ile onayın düşmesi birlikte, `main` her ilerlediğinde yeniden onay isteyebilir; sık birleşen depoda bypass isteği buradan gelir. Birleştirme kuyruğu dalı güncelleme turunu kaldırır.' Kuyruğun plan koşulu için ekip akışı yazısına gönder."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Kural o gece de açık mıydı?",
+   "alinti": "Kuralı kim değiştirdi? | Denetim kaydı | Owner | Son 180 gün; açılışta yalnızca son üç ay görünür",
+   "sorun": "Bölümün başlığındaki soruyu doğrudan cevaplayan kayıt tabloda yok: ruleset'in sürüm geçmişi. Bu geçmiş, ruleset'in hangi anda hangi hâlde olduğunu ve kimin değiştirdiğini verir; okumak için owner olmak gerekmez. Tablo bu hâliyle owner olmayan bir Admin'e 'bunu sen öğrenemezsin' diyor.",
+   "kanit": "REST belgesi: `GET /repos/{owner}/{repo}/rulesets/{ruleset_id}/history` sürümleri, değiştiren hesabı ve tarihi listeler; sonuna sürüm kimliği eklenince o sürümün bütün hâli döner; token'da depo için yönetim (Administration) yazma izni istenir (https://docs.github.com/en/rest/repos/rules). Aynı geçmişin arayüzü son 180 günü gösteriyor, iki sürümü karşılaştırabiliyor; bu bölüm yalnız Enterprise Cloud belgesinde var (https://docs.github.com/en/enterprise-cloud@latest/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/managing-rulesets-for-a-repository). Uç noktanın Team'de cevap verdiği canlı denenmedi. 23 Aralık 2026.",
+   "oneri": "Tabloya beşinci satırı ekle: 'Kural o an ne hâldeydi? | ruleset geçmişi (`rulesets/<id>/history`) | depoda Admin | yalnız ruleset; arayüzü Enterprise Cloud belgesinde, kendi planında dene'. Denetim kaydı satırı kalsın. 'Aranacak olan fark değil, değişikliğin kendisi' cümlesi bu satırı zaten hazırlıyor."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Kural o gece de açık mıydı?",
+   "alinti": "Öteki planlarda kural değişikliğini `repository_ruleset` ve `branch_protection_rule` webhook'ları (olay anında adresine gelen HTTP istekleri) bildirir",
+   "sorun": "Yazının kendi vakası bu uyarıya takılmaz. 17.20'de değişen şey bypass modu; `repository_ruleset` olayının neyin değiştiğini anlatan bölümünde bypass listesi yok. 'Kural değişti' uyarısı kuran okur, `always`'ten `exempt`'e geçişi ayrıntısı boş bir değişiklik olarak görür ve geçer.",
+   "kanit": "Webhook şeması, `repository_ruleset` olayı, `edited`: `changes` altında yalnız `name`, `enforcement`, `conditions` ve `rules` var. Güncel liste olayın taşıdığı ruleset nesnesinde duruyor: `bypass_actors[]` içinde `actor_id`, `actor_type`, `bypass_mode` (https://docs.github.com/en/webhooks/webhook-events-and-payloads). Denetim kaydı ise bypass satırlarını ayrı alanlarda tutuyor. Yalnız bypass listesi değişince olayın gelip gelmediğini belge yazmıyor; denenmedi. 23 Aralık 2026.",
+   "oneri": "Cümleye alıcının ne yapacağını ekle: 'Olayın değişiklik özeti bypass listesini taşımaz; alıcı son gördüğü `bypass_actors`'ı saklayıp yenisiyle karşılaştırır.' 17.20 vakası böylece uyarı kurulumunda geri çağrılmış olur. Güvence olarak haftalık okuma listeyi REST'ten de okusun."
+  },
+  {
+   "tur": "kod_kusuru",
+   "onem": "orta",
+   "yer": "Karar kartı",
+   "alinti": "`git ls-remote origin refs/tags/v1.4.0` sürüm günündeki kimliği verir",
+   "sorun": "`v1.4.0` açıklamalı bir etiket; komut commit'in değil etiket nesnesinin kimliğini döndürür. Sürüm yazısının dağıtım kaydında duran ise commit'in kimliği. İkisini karşılaştıran okur hiç taşınmamış etikette fark görür. 'Üretimde sinyal' maddesindeki 'etiketlerin kimliğinin sürüm kaydıyla karşılaştırılması' da hangi kimlik olduğunu söylemiyor.",
+   "kanit": "Yazının deney deposunda `git ls-remote origin.git 'refs/tags/v1.4.0*'` iki satır verdi: `f761009…` (`refs/tags/v1.4.0`, etiket nesnesi) ve `38d71ef…` (`refs/tags/v1.4.0^{}`, commit). GS 10 dağıtım kaydına commit'in tam kimliğini yazıyor (`org.opencontainers.image.revision`). Zorla taşınan kopyada (`yarim.git`) etiket hafif etikete dönüştü: `refs/tags/v1.4.0` artık `956a919…`, `^{}` sorgusu ise sıfır satır döndürdü.",
+   "oneri": "Komutu `git ls-remote origin 'refs/tags/v1.4.0^{}'` yap ve sonucu adıyla söyle: 'dağıtım kaydındaki commit kimliğini verir'. Yarım cümleyle tuzağı da ekle: boş cevap da alarmdır, zorla taşınan etiket açıklamalı olmaktan çıkmış olabilir. Sinyal maddesinde 'etiketlerin gösterdiği commit'in dağıtım kaydıyla karşılaştırılması' yaz."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Dört ruleset, iki katman",
+   "alinti": "belgeye göre zorla push engeli varken bypass izni olmayan owner bile bunu yapamaz",
+   "sorun": "Belge kendi içinde çelişiyor, yazı yalnız bir sayfayı aktarıyor. İki güncel sayfa daha, organizasyon ruleset'inin hedeflediği dalda bu değişikliği organizasyon yöneticisinin yapabildiğini söylüyor. `gecmis` tam da organizasyon düzeyinde bir ruleset, yani çelişki doğrudan bu cümleye düşüyor.",
+   "kanit": "Kurallar sayfasındaki not: zorla push engelliyse owner ve Admin, bypass izni olmadan varsayılan dalı değiştiremez ya da yeniden adlandıramaz. Varsayılan dalı değiştirme sayfası: dalı organizasyon ruleset'i hedefliyorsa değişikliği organizasyon ya da kurumsal yönetici yapar (https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-branches-in-your-repository/changing-the-default-branch). Dal adlandırma sayfası: organizasyon yöneticisi bu dalları kısıtlama olmadan yeniden adlandırır (https://docs.github.com/en/organizations/managing-organization-settings/allowing-repository-admins-to-rename-branches-with-organization-rulesets). Üçü de 23 Aralık 2026'da açıldı; canlı denenmedi.",
+   "oneri": "Klasik korumadaki zorla push tutarsızlığı için yaptığını burada da yap ve çelişkiyi adıyla yaz: 'Varsayılan dalı değiştirmek de `gecmis`'e takılabilir; belgenin bir sayfası owner'ın bile yapamayacağını, iki sayfası yapabildiğini söylüyor, önce test deposunda dene.' Yer darsa cümleyi çıkar; politika ona dayanmıyor."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Kural vardı, push geçti",
+   "alinti": "gerekli kontrol `test` hiç başlamıyor. Nedeni `main`'in ucundaki commit.",
+   "sorun": "Olayın ilk 'neden'i boşlukta kalıyor. Bekleyen PR'ların kendi dalında iş akışı dosyası da tetikleyiciler de duruyor; `main`'deki tek bir commit'in hepsini nasıl durdurduğu söylenmiyor. Cevap ancak bypass bölümünde, onarım PR'ı anlatılırken dolaylı geliyor.",
+   "kanit": "Yerelde kuruldu: PR dalında tetikleyiciler duruyor, `main` onları sildi, PR `ci.yml`'ye dokunmadı. `git merge-tree --write-tree` ile kurulan deneme birleştirmesindeki dosya `on: {push: {branches: [main]}}`; PR için tetikleyici kalmamış. PR da dosyaya dokunmuşsa birleştirme çatışıyor (çıkış 1). GitHub iş akışının sürümünü olayın commit'inden alıyor (https://docs.github.com/en/actions/concepts/workflows-and-actions/workflows); PR olayında bu commit deneme birleştirmesi (GS 9, 284. satır).",
+   "oneri": "İkinci cümleden sonra ekle: 'PR'ın kontrolü, `main` ile deneme birleştirmesindeki iş akışı dosyasından okunur; `main` tetikleyicileri silince, o dosyaya dokunmayan her PR'da da silinmiş olurlar.' Bypass bölümündeki onarım paragrafı aynı ilişkiyi tersinden kullanıp kısalabilir."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "dusuk",
+   "yer": "Kural hangi ref'i görüyor?",
+   "alinti": "Kaydettikten sonra soruyu platforma sor: `rules/branches/{dal}` uç noktası, dal henüz açılmamış olsa bile ona uygulanacak etkin kuralları döndürür",
+   "sorun": "Doğrulama yolu yalnız dallar için var. Bölüm `pkg/v1.4.0` tuzağını söylüyor ama etiket örüntüsünün gerçek bir etiketi tuttuğunu nasıl göreceğini söylemiyor. Etiket ruleset'ini listeleyen komut da yalnız kuralın var olduğunu gösterir, kapsamını göstermez; bölümün uyardığı yanılgı etikette açık kalıyor.",
+   "kanit": "REST kurallar sayfasının başlıklarında dala uygulanan kuralları veren uç nokta var, etiket karşılığı yok (https://docs.github.com/en/rest/repos/rules). `gh ruleset check --help` de yalnız dal adı alıyor. Activity belgesinde etiket hiç geçmiyor. 23 Aralık 2026.",
+   "oneri": "Etiket paragrafına bir cümle ekle: 'Etiket için böyle bir uç nokta yok; örüntüyü test deposunda gerçek biçimli bir adla, açmayı ve taşımayı deneyerek sına.' Asıl depoda deneme etiketi açtırma; silme kısıtı yüzünden orada kalır."
+  },
+  {
+   "tur": "kaynaksiz_iddia",
+   "onem": "dusuk",
+   "yer": "Tek başına yarım kalan kurallar",
+   "alinti": "Etikette zorla push ve silme yok | Etiketi ileriye taşımak | Güncellemeyi de kısıtlamak",
+   "sorun": "Satır GitHub'ın davranışı gibi kesin; bunun yalnız modelin sonucu olduğu ve belgenin sustuğu iki paragraf sonra söyleniyor. Tabloyu alıp götüren okur ya da özeti yazan kişi doğrulanmamış bir davranışı kural diye taşır.",
+   "kanit": "Kurallar sayfası, zorla push engelinin etiketi ileri taşımayı durdurup durdurmadığını yazmıyor; iki web araması da sonuç vermedi (23 Aralık 2026). Model denemesi yeniden çalıştı (`+ f761009...956a919`, push 0) ama `git merge-base --is-ancestor` ile bizim yazdığımız kuralı sınıyor. GitHub'ın hazır etiket tarifi de yalnız `deletion`, `non_fast_forward` ve ad örüntüsü içeriyor, `update` yok (https://github.com/github/ruleset-recipes, `tag-rulesets/org-ruleset/tag-defaults.json`).",
+   "oneri": "Hücreyi 'Etiketi ileriye taşımak (modelimizde; GitHub belgesi yazmıyor)' yap. Hazır tarifin `update` içermediğini bir cümleyle eklemek satırın neden kolay kaçtığını da kanıtlar."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "dusuk",
+   "yer": "Kararı ref'i tutan taraf verir",
+   "alinti": "Önce `git reset --hard origin/main` deseydin commit'e yalnızca reflog'dan ulaşılırdı",
+   "sorun": "'Yalnızca' doğru değil: `git reset` eski ucu `ORIG_HEAD`'e de yazar ve panik anında en kısa yol odur. Sonuç (önce dal aç) değişmiyor.",
+   "kanit": "Deney: `git reset --hard origin/main` sonrası commit'i içeren dal sayısı 0, `git rev-parse ORIG_HEAD` ise bırakılan commit'in kimliği. Reflog `git reflog expire --expire=now --all` ile boşaltıldıktan sonra da `git log -1 ORIG_HEAD` aynı commit'i gösterdi (Git 2.55.0).",
+   "oneri": "'Commit'i hiçbir dal tutmazdı; ona ancak reflog'dan ya da bir sonraki `reset` veya `merge`'e kadar `ORIG_HEAD`'den ulaşırdın' de. Süreler geri alma yazısında kalsın."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "dusuk",
+   "yer": "Kural o gece de açık mıydı?",
+   "alinti": "ruleset'in eski durumunu (Active, Disabled) ve bypass listesinde eklenen, silinen, değişen satırları ayrı alanlarda taşır",
+   "sorun": "Yazının en sinsi hatası hedef örüntüsündeydi; örüntünün ve kuralların değişmesi de aynı kayıtta ayrı alanlarda, ama sayılmıyor. Okur `release/*`'ı `release*`'a çeviren değişikliği aramayı akıl etmez: durum Active kalır, bypass listesi boş kalır, koruma gider.",
+   "kanit": "Denetim olayları sayfasında `repository_ruleset.update` alanları arasında `ruleset_conditions_added`, `_deleted`, `_updated` ile `ruleset_rules_added`, `_deleted`, `_updated` da var (https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/audit-log-events-for-your-organization, 23 Aralık 2026).",
+   "oneri": "Listeye 'hedef örüntüsünü ve kuralları' ekle; 'örüntüsü değişen ruleset de Active görünür' yarım cümlesi `release*` vakasını yeni bir yerde geri çağırır."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Dört ruleset, iki katman",
+   "alinti": "klasik kuraldan dönüştürülen ise Active. Dönüştürmede yöneticinin varsayılan muafiyetine ne olduğu belgede yazmıyor; bypass listesini kendin oku.",
+   "sorun": "Üç eksik var. Dönüştürme ekranı neyin değişeceğini 'New behavior' bölümünde gösteriyor, yani okurun bakacağı yer belli. Aynı ekranda eski kuralı silen bir kutu da duruyor; işaretlenirse yazının 'klasik kural en son silinir' sırası bozulur. Ekim 2026'da gelen toplu içe aktarmada ise başlangıç durumu seçiliyor; 'dönüştürülen ise Active' artık yalnız tek kural için doğru.",
+   "kanit": "Dönüştürme sayfasının 6. adımı 'New behavior' bölümünü okutuyor, 7. adımı isteğe bağlı 'Delete branch protection rule once migration is done' kutusu, sonuç Active (https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/converting-branch-protections-to-rulesets). 20 Ekim 2026 duyurusu: birden çok klasik kural birlikte içe aktarılıyor, Active, Evaluate ya da Disabled seçiliyor ve ruleset'ler önceden görülüyor (https://blog.github.com/changelog/2026-10-20-bulk-migrate-branch-protections-to-rulesets-for-a-repository/).",
+   "oneri": "Cümleyi eyleme çevir: 'Tek kuralı dönüştürürsen ruleset Active başlar; önce \"New behavior\" bölümünü ve bypass listesini oku, eski kuralı silen kutuyu işaretleme. Toplu içe aktarmada durumu kendin seçersin.'"
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "dusuk",
+   "yer": "Dört ruleset, iki katman",
+   "alinti": "yeni ruleset'ler klasik kural dururken Active yapılır, sıradan bir hesapla ve Admin hesabıyla denenir, klasik kural en son silinir",
+   "sorun": "İki denemenin ağırlığı aynı değil ve yazı bunu söylemiyor. Klasik kural dururken sıradan hesabın `main`'e push'unu o da reddeder; bu ret yeni ruleset'i kanıtlamaz. Ayırt edici olan Admin denemesi, çünkü klasik kural ona uygulanmıyor. Yalnız sıradan hesapla deneyip klasik kuralı silen okur, yazının başındaki duruma döner.",
+   "kanit": "Yazının kendi cümleleri: klasik koruma toplamın içindedir ve varsayılan olarak Admin'e uygulanmaz. Klasik korumanın reddi belgedeki örnekte `GH006: Protected branch update failed` diye başlıyor (https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches). Rule suite kaydındaki `rule_evaluations[].rule_source` alanı reddin kaynağını ayırıyor; belge örneğinde kaynak türü `protected_branch` (https://docs.github.com/en/rest/repos/rule-suites).",
+   "oneri": "Bir cümle ekle: 'Kanıt sayılan deneme Admin hesabınınki; sıradan hesabı klasik kural da reddeder, reddi hangisinin verdiğini rule suite kaydındaki kaynak söyler.' Aynı cümle karttaki negatif testin neden Admin hesabıyla yazıldığını da açıklar."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "dusuk",
+   "yer": "Bypass bir yetkidir, modu da izidir",
+   "alinti": "`platform`'un yerine iki kişilik bir `acil-durum` takımı yalnızca PR modunda yazılır",
+   "sorun": "Takımın görünürlüğü söylenmiyor. Acil durum takımını gizli kurmak akla yatkın bir tercih, ama gizli takım bypass listesine yazılamıyor. Okur bunu kuralı kurarken, belki de gece yarısı öğrenir.",
+   "kanit": "Ruleset oluşturma sayfası bypass alabilecekler arasında takımları gizli takımlar hariç sayıyor (https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/creating-rulesets-for-a-repository, 23 Aralık 2026).",
+   "oneri": "'iki kişilik, görünür bir `acil-durum` takımı (gizli takım bu listeye yazılamaz)' de."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "dusuk",
+   "yer": "Bypass bir yetkidir, modu da izidir",
+   "alinti": "testin acilde de koşmasını istiyorsan `test`'i bypass listesi boş ayrı bir ruleset'e yaz",
+   "sorun": "Öneri veriliyor, politika tablosunda uygulanmıyor: `test`, `acil-durum`'un aşabildiği `inceleme`'nin içinde kalmış. Okur ekibin bunu bilerek mi bıraktığını, kendisinin ne zaman ayırması gerektiğini öğrenemiyor.",
+   "kanit": "Tablonun `inceleme` satırı onayı ve `test`'i birlikte taşıyor, bypass sütununda `acil-durum` var. REST şemasında `bypass_actors` ruleset'in alanı, tek kuralın değil (https://docs.github.com/en/rest/repos/rules); onay aşılırken `test` de aşılır.",
+   "oneri": "Kararı ver ve nedenini yaz: ya `test`'i bypass listesi boş bir ruleset'e ayırıp tabloda göster ya da 'acilde kırık bir test düzeltmeyi bekletmesin diye burada bıraktık, ertesi gün koşturuyoruz' de. Ayırmak, 'bypass listesi farklı olan kurallar ayrı ruleset'te durur' ilkesinin de en iyi örneği olur."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "dusuk",
+   "yer": "Dört ruleset, iki katman",
+   "alinti": "`gecmis`: organizasyon; varsayılan dal, `release/**/*` | Zorla push yok, silme yok | Boş",
+   "sorun": "Sürüm dalları kalıcı değil, bu satır ise ömrü biten dalı kimsenin silememesi demek. Owner kuralı kapatıp açmak zorunda kalır; bir önceki bölümün iz sürdüğü 'kapat, yap, geri aç' desenini politika kendisi üretir. Karttaki negatif test de `release/` altında silinemeyen bir deneme dalı bırakıyor.",
+   "kanit": "GS 9 sürüm dalını kısa ömürlü diye tanımlıyor (303. satır); GS 11'in erişim tablosunda `gelistirici-b`'nin bitiş koşulu '1.4 dalı kapanınca'. Son politika modelde çalıştırıldı: `release/1.4`'ü silme denemesi `silme-yok` kuralıyla reddedildi (push 1).",
+   "oneri": "Yan etki paragrafına bir cümle ekle: 'Desteği biten sürüm dalı da silinemez; ya dal kalır ya da owner silmeyi tarihi ve nedeni yazılı bir kural değişikliğiyle yapar.' Negatif testte deneme dalının ancak test deposunda açılacağını vurgula."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "dusuk",
+   "yer": "Kural hangi ref'i görüyor?",
+   "alinti": "GitHub'ın belgesi aynı davranışı `FNM_PATHNAME` bayrağıyla açıklar",
+   "sorun": "Neyin bayrağı olduğu söylenmiyor; `fnmatch` adı yalnız kaynakçada geçiyor. Örüntüyü kendi aracında denemek isteyen okur aratacağı adı metinde bulamıyor.",
+   "kanit": "Ruleset oluşturma sayfası örüntüleri `fnmatch` söz dizimi diye adlandırıyor, Ruby'nin `File.fnmatch` işlevini `File::FNM_PATHNAME` ile kullandığını ve `File::FNM_EXTGLOB`'u desteklemediğini yazıyor (creating-rulesets-for-a-repository, 23 Aralık 2026). Yazıda 'fnmatch' araması yalnız 382. satırı, kaynakçayı buluyor.",
+   "oneri": "'GitHub örüntüleri `fnmatch` kurallarıyla okur; `FNM_PATHNAME` bayrağı açık olduğu için `*`, `/`'te durur' de. Başka araçtan kopyalanan `{a,b}` biçiminin çalışmadığını bir yan cümleyle eklemek de işe yarar."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Kural o gece de açık mıydı?",
+   "alinti": "Hangi push kuralı aştı? | Rule Insights, rule suites API'si | Depoda Admin | API en çok son bir ay",
+   "sorun": "Satır yalnız depo düzeyini anlatıyor. Organizasyon düzeyindeki Rule Insights panosu Ağustos 2026'dan beri genel kullanımda ve en çok bypass edilen depoları tek yerde gösteriyor. Yazının önerdiği haftalık okuma bunsuz depo depo gezmek demek.",
+   "kanit": "25 Ağustos 2026 duyurusu: pano Team ve Enterprise Cloud'da genel kullanımda (https://blog.github.com/changelog/2026-08-25-rule-insights-dashboard-generally-available/). Organizasyon ruleset'lerini yönetme sayfası panonun yerini veriyor (https://docs.github.com/en/organizations/managing-organization-settings/managing-rulesets-for-repositories-in-your-organization); REST'te `/orgs/{org}/rulesets/rule-suites` var (https://docs.github.com/en/rest/orgs/rule-suites).",
+   "oneri": "'Kim okur' hücresini 'depoda Admin; organizasyon panosunda owner' yap ve bölümün sonundaki haftalık okumayı bu panoya bağla."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Kararı ref'i tutan taraf verir",
+   "alinti": "Şimdi 9 Kasım'daki kazanın benzeri, bu kez kuralın uygulandığı bir hesapla.",
+   "sorun": "'9 Kasım' ilk kez burada geçiyor; olay anlatılırken tarih '10 Kasım' ve 'bir akşam önce' idi. Hemen ardından gelen 11 Kasım 09.20 ise asıl depoya değil deney deposuna ait. Üç tarih ile iki depo aynı paragrafta karışıyor; onarımın 10 Kasım'da bittiğini okur ancak bypass bölümünde öğreniyor.",
+   "kanit": "Metin araması: '9 Kasım' ilk kez 126. satırda; giriş 23. satırda '10 Kasım Salı, 09.20' ve 'bir akşam önce' diyor; onarım 317. satırda.",
+   "oneri": "Girişte 'bir akşam önce, 9 Kasım'da' de. Deneye geçerken tek cümle koy: 'Asıl depo 10 Kasım'da bir PR'la düzeldi; aşağıdaki 11 Kasım, deney deposunun günü.'"
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Dört ruleset, iki katman",
+   "alinti": "Hepsi yalnızca okur; `-f` kullanılan çağrıda `-X GET` şart.",
+   "sorun": "Dört komut, her birinin yorumu ve denetim kaydı araması tek paragrafta; hangi komutun hangi soruyu cevapladığı cümle ortasında kalıyor ve kopyalanacak yer zor seçiliyor. Üstelik `exempt` vakasının istediği kaynak komutsuz: yazı 'kalan aralığı dalın kendi geçmişiyle doldur' diyor ama geçmişin nasıl okunacağını vermiyor.",
+   "kanit": "359. satır tek paragraf, içinde dört `gh api` çağrısı var; uç nokta, parametre ve alan adları REST belgesiyle karşılaştırıldı, uyuyor. Dal geçmişi için uç nokta hazır: `GET /repos/{owner}/{repo}/activity`, `ref`, `actor`, `time_period` (en çok `year`) ve `activity_type` parametreleriyle (https://docs.github.com/en/rest/repos/repos).",
+   "oneri": "Komutları 'soru | komut' tablosuna ya da kısa bir kod bloğuna al. İlk çağrının yerine `gh ruleset check release/1.4 --repo <organizasyon>/<depo>` yaz; `%2F` notuna gerek kalmaz. Yeni satır ekle: `gh api -X GET --paginate repos/<organizasyon>/<depo>/activity -f ref=main -f time_period=month --jq '.[] | [.timestamp, .actor.login, .activity_type] | @tsv'`. Bölümün yan etki paragrafı da iki parçaya ayrılırsa rahat okunur."
+  }
+ ],
+ "hesaplar": [
+  {
+   "alinti": "10 Kasım Salı, 09.20. `belge-servisi`'nde sabahtan beri açılan",
+   "yeniden": "Python takvimi: 10 Kasım 2026 Salı, 9 Kasım Pazartesi, 11 Kasım Çarşamba.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "yazabilen sekiz hesaptan birini ya da yazma izinli deploy anahtarını ele geçirmek",
+   "yeniden": "GS 11 tablosu (196-203. satırlar): kurucu, platform-a, gelistirici-a, gelistirici-e, gelistirici-c, gelistirici-d, gelistirici-b, rapor-botu = 8 hesap; ayrıca 1 anahtar.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "sayı yine yanlış. Aradaki yirmi beş dakikada olan",
+   "yeniden": "17.45 - 17.20 = 25 dakika; aradaki push 17.30 damgalı, aralığın içinde.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Beşinin tek başına açık bıraktığı yer",
+   "yeniden": "Tabloda beş satır var: PR, onay, kontrol, zorla push, etiket.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "dalda geçerli olan imza, doğrusal geçmiş ve üç onay",
+   "yeniden": "Kuralların birleşimi: {imza, 3 onay} ile {doğrusal geçmiş, 2 onay}; onayda en kısıtlayıcı max(3, 2) = 3.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "release*: 0 dal release/*: 1 dal release/**/*: 1 dal",
+   "yeniden": "Blok temiz klasörde çalıştırıldı: 0, 1, 1. Ek deneme (dallar `release/1.4`, `release-1.4`, `release/a/b`): `release*` yalnız `release-1.4`'ü, `release/*` yalnız `release/1.4`'ü, `release/**/*` ise `release/1.4` ile `release/a/b`'yi yakaladı.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Doğrulama: üç commit, bir sürüm dalı, bir etiket",
+   "yeniden": "Günlükte 191503f, 595fce9, 38d71ef; bir `release/1.4`; bir `v1.4.0`.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "595fce9..956a919 main -> main platform-a: push 0",
+   "yeniden": "Sekiz kod bloğu sırayla, temiz klasörde iki kez çalıştırıldı (Git 2.55.0.windows.5, bash 5.3): çıktıların sekizi de commit kimliklerine kadar yazıdakiyle aynı.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "+ f761009...956a919 main -> v1.4.0 (forced update)",
+   "yeniden": "`yarim.git` kopyasında aynı satır ve push 0; etiket nesnesi f761009, gösterdiği commit 38d71ef, 956a919'un atası.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "956a919..09795a0 main -> main platform-a: push 0 platform-a refs/heads/main inceleme/push-yok",
+   "yeniden": "Mod `exempt` yapıldıktan sonra push 0 ve `bypass-kaydi` yine sabahki tek satır.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "9 Kasım'ın izi aynı tabloda dört adım.",
+   "yeniden": "Sayılan adımlar: Activity, rule suite, `protected_branch.policy_override`, kuralın o saatlerde değişip değişmediği = 4.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Son 180 gün; açılışta yalnızca son üç ay görünür",
+   "yeniden": "9 Kasım 2026 + 180 gün = 8 Mayıs 2027; bugün 44. gün, olay açılış görünümünün de içinde.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Kararın iki ilkesi var. İstisnası olmayan kural organizasyon düzeyine, ekibin yönettiği kural depoya yazılır.",
+   "yeniden": "Tabloda organizasyon düzeyinde 2 (`gecmis`, `etiket-sabit`), depo düzeyinde 2 (`inceleme`, `etiket-ac`) ruleset = 4; başlıktaki 'dört ruleset, iki katman' tutuyor. İlk ikisinin bypass listesi boş, ilkeyle uyumlu.",
+   "sonuc": "dogru"
+  }
+ ],
+ "iddialar": [
+  {
+   "alinti": "klasik dal korumasının kısıtları varsayılan olarak depoda Admin olanlara uygulanmaz",
+   "kaynak": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches",
+   "durum": "dogrulandi",
+   "bulgu": "Sayfa varsayılan muafiyeti Admin'e ve 'bypass branch protections' izni verilmiş özel rollere tanıyor. Özel roller Enterprise Cloud'a özgü; cümle eksik ama bu ekip için yanlış değil. 23 Aralık 2026."
+  },
+  {
+   "alinti": "CICD-SEC-1, belirli kullanıcıların ya da dalların korumanın dışında bırakılmasını incelenmemiş kodun yolu olarak sayar",
+   "kaynak": "https://owasp.github.io/www-project-top-10-ci-cd-security-risks/CICD-SEC-01-Insufficient-Flow-Control-Mechanisms",
+   "durum": "dogrulandi",
+   "bulgu": "Madde, dal korumasından kullanıcı ya da dal hariç tutmayı riskli yapılandırma diye sayıyor; incelenmemiş kod push edebilen hesabın dağıtımı tetikleyememesini de öneriyor. 23 Aralık 2026."
+  },
+  {
+   "alinti": "hiç kimsenin tek başına, başka bir insanın gözetimi olmadan kod yazıp üretime kadar taşıyamamasını ister",
+   "kaynak": "https://top10.owasp.org/2025/A03_2025-Software_Supply_Chain_Failures/",
+   "durum": "dogrulandi",
+   "bulgu": "A03 metni görevler ayrılığını bu biçimde, 'başka bir insan' vurgusuyla istiyor. 23 Aralık 2026."
+  },
+  {
+   "alinti": "yetkisiz değişikliğin iki türünü birlikte anar: kasıtsız olanı ve kasıtlı olanı",
+   "kaynak": "https://csrc.nist.gov/pubs/sp/800/218/final",
+   "durum": "dogrulandi",
+   "bulgu": "SSDF v1.1 PS.1 metninde iki tür birlikte geçiyor. v1.1 hâlâ son hâli yayımlanmış sürüm; v1.2 yalnız taslak (17 Aralık 2025). 23 Aralık 2026."
+  },
+  {
+   "alinti": "uzak depo güncelleyeceği her ref için bu betiği bir kez çağırır, sıfırdan farklı bir çıkış o ref'i yerinde bırakır",
+   "kaynak": "https://git-scm.com/docs/githooks",
+   "durum": "dogrulandi",
+   "bulgu": "`update` bölümü her ref için bir çağrı ve sıfır dışı çıkışta güncellemenin engellenmesini anlatıyor; sayfanın son güncellemesi 2.98.0. Yazının bloklarıyla da görüldü."
+  },
+  {
+   "alinti": "kurallar toplanır, aynı kural iki yerde farklı tanımlanmışsa en kısıtlayıcı hâli uygulanır",
+   "kaynak": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets",
+   "durum": "dogrulandi",
+   "bulgu": "Katmanlanma bölümü öncelik olmadığını, kuralların toplandığını ve klasik korumanın da toplama girdiğini söylüyor; imza, üç onay ve doğrusal geçmiş örneği aynı sayfada. 23 Aralık 2026."
+  },
+  {
+   "alinti": "genel sayfa muafiyeti ayırmadan yazar, kurulum adımları bu ayarı yöneticiler dahil herkese uygulanan kurallar arasında sayar",
+   "kaynak": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/managing-a-branch-protection-rule",
+   "durum": "dogrulandi",
+   "bulgu": "İki sayfa arasındaki tutarsızlık bugün de duruyor: zorla push ayarı 'yöneticiler dahil herkese uygulanan kurallar' başlığının altında, genel sayfa ise muafiyeti ayırmıyor. 23 Aralık 2026."
+  },
+  {
+   "alinti": "`release/*` tek düzey iner, `release/**/*` ise `release/` ile başlayan bütün dalları kapsar",
+   "kaynak": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/creating-rulesets-for-a-repository",
+   "durum": "dogrulandi",
+   "bulgu": "Belge aynı ayrımı `qa/*` ve `qa/**/*` örnekleriyle anlatıyor, `qa/**` biçimini anmıyor. Yerel `git for-each-ref` denemesi üç örüntüde uyumlu. 23 Aralık 2026."
+  },
+  {
+   "alinti": "dal henüz açılmamış olsa bile ona uygulanacak etkin kuralları döndürür",
+   "kaynak": "https://docs.github.com/en/rest/repos/rules",
+   "durum": "dogrulandi",
+   "bulgu": "Uç nokta dalın var olmasını istemiyor, bütün düzeylerin etkin kurallarını döndürüyor, Evaluate ve Disabled durumundakileri döndürmüyor. 23 Aralık 2026."
+  },
+  {
+   "alinti": "Belgeye göre yeni ruleset'te silme kısıtı ile zorla push engeli önceden seçili gelir; güncelleme kısıtı için böyle bir not yok",
+   "kaynak": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets",
+   "durum": "dogrulandi",
+   "bulgu": "Silme ve zorla push bölümlerinde önceden seçili oldukları yazıyor, 'Restrict updates' bölümünde böyle bir not yok. 23 Aralık 2026."
+  },
+  {
+   "alinti": "zorla push engelinin etikette bu durumu nasıl değerlendirdiğini yazmıyor",
+   "kaynak": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets",
+   "durum": "dogrulandi",
+   "bulgu": "Belge bugün de sessiz; iki web araması cevap vermedi. GitHub'ın hazır etiket tarifi (github/ruleset-recipes) yalnız silme, zorla push ve ad örüntüsü kurallarını içeriyor. Davranışın kendisi doğrulanamadı."
+  },
+  {
+   "alinti": "Copilot incelemesinde açıldıysa 1 Eylül 2026'dan beri Copilot'un onayı da sayılıyor",
+   "kaynak": "https://blog.github.com/changelog/2026-09-01-copilot-code-review-can-now-approve-pull-requests/",
+   "durum": "dogrulandi",
+   "bulgu": "1 Eylül duyurusu önizlemeydi, 28 Ekim 2026'da genel kullanıma çıktı. Ayar sayfasında iki ayrı düğme var: Copilot'un onay vermesi ve bu onayın birleştirme şartına sayılması. 'Approving a pull request with required reviews' sayfası ise hâlâ Copilot incelemesinin sayılmadığını yazıyor; belge içi tutarsızlık. Kişiye bağlanmamış Copilot PR'ında ruleset'in varsayılan olarak bir onay fazla istemesi ayrı bir ayar, bu onayı kapatmaz. 23 Aralık 2026."
+  },
+  {
+   "alinti": "Aralık 2026'da yeni organizasyonlarda ikisi de kapalı gelir, eskilerde Actions izni açık olabilir",
+   "kaynak": "https://docs.github.com/en/organizations/managing-organization-settings/disabling-or-limiting-github-actions-for-your-organization",
+   "durum": "dogrulandi",
+   "bulgu": "Yeni organizasyonda iş akışlarının PR açması ve onaylaması varsayılan olarak kapalı; 14 Ocak 2022 duyurusunda ise açık geliyordu ve onay zorunlu onaya sayılabiliyordu. 23 Aralık 2026."
+  },
+  {
+   "alinti": "arayüzden yapılan squash birleştirmesini GitHub kendi anahtarıyla imzalar",
+   "kaynak": "https://docs.github.com/en/authentication/managing-commit-signature-verification/about-commit-signature-verification",
+   "durum": "dogrulandi",
+   "bulgu": "Web arayüzünden squash birleştirmesi GitHub'ın anahtarıyla imzalanıyor. Rebase ile birleştirme bunun dışında; bosluklar'daki imza bulgusu oradan geliyor. 23 Aralık 2026."
+  },
+  {
+   "alinti": "bot hesapları da imzalamak zorunda, PR'daki imzasız tek bir commit squash birleştirmesini bile durdurabilir",
+   "kaynak": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets",
+   "durum": "dogrulandi",
+   "bulgu": "İmza bölümü botları da sayıyor; deneme birleştirmesinin getirdiği imzasız head commit'lerinin squash'ı engelleyebildiğini yazıyor. 23 Aralık 2026."
+  },
+  {
+   "alinti": "REST belgesi bu türde kimliği boş bıraktırır",
+   "kaynak": "https://docs.github.com/en/rest/repos/rules",
+   "durum": "dogrulandi",
+   "bulgu": "`DeployKey` türünde `actor_id` null veriliyor. İznin bütün yazabilen anahtarlara açıldığı yazarın çıkarımı ve öyle işaretlenmiş. 23 Aralık 2026."
+  },
+  {
+   "alinti": "GitHub bu modu duyururken muaf hesap için kuralların sessizce atlandığını yazdı ve güvenilen, yüksek hacimli otomasyonu örnek verdi",
+   "kaynak": "https://blog.github.com/changelog/2025-09-10-github-ruleset-exemptions-and-repository-insights-updates/",
+   "durum": "dogrulandi",
+   "bulgu": "Duyuru ikisini de söylüyor; REST belgesi de exempt için kuralların çalışmadığını ve bypass kaydı oluşmadığını yazıyor. 23 Aralık 2026."
+  },
+  {
+   "alinti": "PR modundaki bypass gerekli kontrolleri de aşabilir",
+   "kaynak": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/creating-rulesets-for-a-repository",
+   "durum": "dogrulandi",
+   "bulgu": "PR modunda hesap PR açmak zorunda, sonra korumaları aşıp birleştirmeyi seçebiliyor; belge bunun PR'da ve denetim kaydında iz bıraktığını söylüyor. 23 Aralık 2026."
+  },
+  {
+   "alinti": "deponun yöneticisi korumayı kaldırır, değişikliğini push eder ve izini örtmek için korumayı geri açar",
+   "kaynak": "https://slsa.dev/spec/v1.2/threats",
+   "durum": "dogrulandi",
+   "bulgu": "v1.2'nin kaynak tehditleri arasında aynı sıra örnek olarak veriliyor; v1.2 bugün geçerli onaylı sürüm. 23 Aralık 2026."
+  },
+  {
+   "alinti": "API en çok son bir ay; `exempt` geçişi için belge sessiz",
+   "kaynak": "https://docs.github.com/en/rest/repos/rule-suites",
+   "durum": "dogrulandi",
+   "bulgu": "`time_period` değerleri hour, day, week, month; varsayılanı day. Rule Insights sayfası exempt geçişini anmıyor. 23 Aralık 2026."
+  },
+  {
+   "alinti": "Kural aşıldı mı, söylemez; belgesinde etiket geçmiyor",
+   "kaynak": "https://docs.github.com/en/repositories/viewing-activity-and-data-for-your-repository/using-the-activity-view-to-see-changes-to-a-repository",
+   "durum": "dogrulandi",
+   "bulgu": "Sayfa push, birleştirme, zorla push ve dal değişikliklerini sayıyor; 'tag' sözcüğü hiç geçmiyor. REST karşılığının etkinlik türleri de yalnız dallara ait. 23 Aralık 2026."
+  },
+  {
+   "alinti": "Aralık 2026 itibarıyla denetim kaydının API'si yalnızca Enterprise Cloud'da",
+   "kaynak": "https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/reviewing-the-audit-log-for-your-organization",
+   "durum": "dogrulandi",
+   "bulgu": "Sayfa API'yi Enterprise Cloud'a bağlıyor; 180 gün ve açılıştaki üç aylık görünüm aynı sayfada. 23 Aralık 2026."
+  },
+  {
+   "alinti": "klasik korumanın bir yönetici tarafından aşılması bu adla yazılır",
+   "kaynak": "https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/audit-log-events-for-your-organization",
+   "durum": "dogrulandi",
+   "bulgu": "`protected_branch.policy_override` tam olarak bu durumu tanımlıyor. Ruleset bypass'ı için ayrı bir olay ne bu sayfada ne Enterprise Cloud sürümünde var; yazının 'belgeler söylemiyor' cümlesi de doğru. 23 Aralık 2026."
+  },
+  {
+   "alinti": "Öteki planlarda kural değişikliğini `repository_ruleset` ve `branch_protection_rule` webhook'ları (olay anında adresine gelen HTTP istekleri) bildirir",
+   "kaynak": "https://docs.github.com/en/webhooks/webhook-events-and-payloads",
+   "durum": "dogrulandi",
+   "bulgu": "İki olay da var. Ama `repository_ruleset` düzenlemesinin değişiklik özeti bypass listesini içermiyor; ayrıntısı bosluklar'da. 23 Aralık 2026."
+  },
+  {
+   "alinti": "özel bir organizasyon rolüne de verilebilir) ve depodaki bir kural onu gevşetemez",
+   "kaynak": "https://docs.github.com/en/organizations/managing-organization-settings/creating-rulesets-for-repositories-in-your-organization",
+   "durum": "dogrulandi",
+   "bulgu": "Depo kuralları organizasyonunkini yalnız sıkılaştırabiliyor. Organizasyon ruleset'ini owner düzenliyor; Enterprise Cloud'da özel organizasyon rolüne verilebilen izin de belgede var. 23 Aralık 2026."
+  },
+  {
+   "alinti": "Aralık 2026 itibarıyla bu düzey Team ya da Enterprise planı ister (Team Haziran 2025'te eklendi, belgenin bir cümlesi hâlâ yalnızca Enterprise'ı anıyor)",
+   "kaynak": "https://blog.github.com/changelog/2025-06-16-organization-rulesets-now-available-for-github-team-plans/",
+   "durum": "dogrulandi",
+   "bulgu": "Duyuru Team'i ekliyor; 'About rulesets' sayfasının girişi Team ve Enterprise derken sonraki bir cümlesi yalnız Enterprise'ı anıyor. 23 Aralık 2026."
+  },
+  {
+   "alinti": "belgeye göre zorla push engeli varken bypass izni olmayan owner bile bunu yapamaz",
+   "kaynak": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-branches-in-your-repository/changing-the-default-branch",
+   "durum": "dogrulanamadi",
+   "bulgu": "'Available rules' sayfasındaki not yazıyı destekliyor; bu sayfa ve dal adlandırma sayfası organizasyon yöneticisinin yapabildiğini söylüyor. Hangisinin geçerli olduğu canlı denenmeden bilinemez. 23 Aralık 2026."
+  },
+  {
+   "alinti": "varsayılan olarak Disabled başlar, klasik kuraldan dönüştürülen ise Active",
+   "kaynak": "https://blog.github.com/changelog/2026-10-20-bulk-migrate-branch-protections-to-rulesets-for-a-repository/",
+   "durum": "eskimis",
+   "bulgu": "Tek kural dönüştürmede hâlâ doğru (converting-branch-protections-to-rulesets). 20 Ekim 2026'da gelen toplu içe aktarmada durum seçiliyor, yani genel cümle artık eksik."
+  },
+  {
+   "alinti": "Arayüzde kurulan ruleset varsayılan olarak Disabled başlar",
+   "kaynak": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/creating-rulesets-for-a-repository",
+   "durum": "dogrulandi",
+   "bulgu": "Oluşturma adımlarında varsayılan durum Disabled. 23 Aralık 2026."
+  },
+  {
+   "alinti": "Aralık 2026 itibarıyla REST belgesine göre yalnızca Enterprise'da",
+   "kaynak": "https://docs.github.com/en/rest/repos/rules",
+   "durum": "dogrulandi",
+   "bulgu": "`evaluate` değerinin açıklaması bunu yalnız GitHub Enterprise için veriyor. 23 Aralık 2026."
+  },
+  {
+   "alinti": "alan yalnızca ruleset'i düzenleyebilene döner, yokluğu \"kimse aşamaz\" demek değildir",
+   "kaynak": "https://docs.github.com/en/rest/repos/rules",
+   "durum": "dogrulandi",
+   "bulgu": "`bypass_actors` yalnız ruleset üzerinde yazma yetkisi olana dönüyor; yazının `has(\"bypass_actors\")` denetimi bu yüzden yerinde. 23 Aralık 2026."
+  },
+  {
+   "alinti": "SLSA v1.2 kaynak gereksinimlerinden biri, etiketlerin taşınmasının ve silinmesinin engellenmesi",
+   "kaynak": "https://slsa.dev/spec/v1.2/source-requirements",
+   "durum": "dogrulandi",
+   "bulgu": "Kaynak yönetim sisteminin etiketlerin taşınmasını ya da silinmesini engelleyecek biçimde ayarlanması zorunlu tutuluyor. 23 Aralık 2026."
+  },
+  {
+   "alinti": "CICD-SEC-10 kayıtların açılmasıyla yetinmez; tek yerde toplanmasını ve olağan dışı etkinlik için uyarı üretilmesini de ister",
+   "kaynak": "https://owasp.github.io/www-project-top-10-ci-cd-security-risks/CICD-SEC-10-Insufficient-Logging-And-Visibility",
+   "durum": "dogrulandi",
+   "bulgu": "Öneriler arasında merkezi toplama ve anormal davranış için uyarı var. 23 Aralık 2026."
+  },
+  {
+   "alinti": "varsayılan dalı silmek kural olmadan da reddedildiği için bir şey sınamaz",
+   "kaynak": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-branches-in-your-repository/changing-the-default-branch",
+   "durum": "dogrulandi",
+   "bulgu": "GitHub'da varsayılan dalı silmek için önce başka bir varsayılan seçmek gerekiyor. Yerelde kancasız bare depo da geçerli dalın silinmesini reddetti."
+  }
+ ],
+ "kaliplar": [
+  {
+   "tur": "giris_hatirlatmasi",
+   "yer": "Kural vardı, push geçti",
+   "alinti": "Bu varsayımı OWASP'ın CI/CD risk listesi ilk maddesinde hedef alır",
+   "karar": "Kısalsın: CICD-SEC-1 tek cümleyle kalsın; A03 cümlesi onay paragrafına insin, PS.1 çıksın ya da kaynakçada kalsın.",
+   "neden": "Olay ve soru kurulmuşken art arda üç standart okuru durduruyor. A03 onay paragrafında, CICD-SEC-1 acil düzeltmede ve kartta zaten iş başında anılıyor; PS.1 bir daha hiç kullanılmıyor."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Kural vardı, push geçti",
+   "alinti": "Geriye iki iş kalıyor: beklentiyi platforma yazmak ve yazıldığı gibi çalıştığını göstermek.",
+   "karar": "Çıksın.",
+   "neden": "Bir önceki paragrafın 'kırılan varsayım' cümlesi soruyu zaten bırakıyor. Bu cümle bölümleri duyuruyor, sonraki başlık aynı işi eylemle yapıyor."
+  },
+  {
+   "tur": "kutu",
+   "yer": "Kural hangi ref'i görüyor?",
+   "alinti": "Ekip sürüm dalını da korumak için `surum` ruleset'ini yazdı; durumu Active, bypass listesi boş.",
+   "karar": "Soru, blok ve cevap kalsın; 'Teşhis et' etiketi kalkıp anlatının içine girsin. 'İyi bir cevap… Zayıf cevap…' puanlaması düz iki cümleye insin.",
+   "neden": "Yazının en iyi düşünme anı bu. Ardından gelen puanlama okura sınanıyormuş hissi veriyor; içindeki iki bilgi (yarın açılacak `release/1.5`, Write'ın bu dala zaten yetmesi) puanlama olmadan da söylenebilir."
+  },
+  {
+   "tur": "kutu",
+   "yer": "Bypass bir yetkidir, modu da izidir",
+   "alinti": "Bu cümleyi bu kayıttan kurabilir mi?",
+   "karar": "Soru ve iki satırlık kayıt kalsın, etiketsiz; 'Zayıf cevap' cümlesi çıksın.",
+   "neden": "Okur sıfır kaydın sıfır push olmadığını burada kendisi buluyor. 'Kuramaz' cevabından sonra aynı sonuç iyi cevap ve zayıf cevap diye iki kez daha söyleniyor."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Kararı ref'i tutan taraf verir",
+   "alinti": "*Seçenekler.* Kuralı beş dakikalığına kapatmak, commit'i silip baştan yazmak ya da commit'e kendi dalını verip",
+   "karar": "'Gözlem ve kanıt / Seçenekler / Güvenli karar / Kalan risk' etiketleri bypass listesi vakasında kalsın; push kurtarma ve acil düzeltme düz anlatıma çevrilsin.",
+   "neden": "Sözleşme bu sırayı istiyor, etiketi üç kez basmayı istemiyor. Aynı dörtlü üçüncü kez gelince ritim şablona dönüyor; acil düzeltme, dört etiketle tek parça duran on cümlelik bir blok olmuş."
+  },
+  {
+   "tur": "gereksiz_tarihce",
+   "yer": "Dört ruleset, iki katman",
+   "alinti": "(Team Haziran 2025'te eklendi, belgenin bir cümlesi hâlâ yalnızca Enterprise'ı anıyor)",
+   "karar": "Çıksın; duyuru kaynakçada duruyor.",
+   "neden": "Okurun bugün bilmesi gereken koşul 'Team ya da Enterprise'. Ne zaman eklendiği ve belgenin eski cümlesi kararı değiştirmiyor, zaten yoğun olan paragrafı uzatıyor."
+  },
+  {
+   "tur": "giris_hatirlatmasi",
+   "yer": "Kurallar toplanır, en kısıtlayıcısı kalır",
+   "alinti": "Erişim yazısında toplam ters yöne çalışıyordu: roller birikiyor, en yükseği kalıyordu.",
+   "karar": "Kalsın.",
+   "neden": "Tek cümlelik hatırlatma iş görüyor: kuralların neden daraldığı ancak rollerin neden genişlediğinin yanında anlaşılıyor."
+  },
+  {
+   "tur": "giris_hatirlatmasi",
+   "yer": "Tek başına yarım kalan kurallar",
+   "alinti": "Git'in zihinsel modelini kurduğumuz yazıda yazar adının serbest metin olduğunu görmüştük",
+   "karar": "Kalsın.",
+   "neden": "İmzanın ne eklediği bu karşıtlıkla kuruluyor ve GS 5 bu bağlantıyı söz vermişti."
+  },
+  {
+   "tur": "kutu",
+   "yer": "Dört ruleset, iki katman",
+   "alinti": "*Salt okunur denetim:* `gh api --paginate repos/<organizasyon>/<depo>/rules/branches/release%2F1.4",
+   "karar": "'Kendi organizasyonunda' kutusu kalsın, komutlar tabloya ya da kod bloğuna taşınsın.",
+   "neden": "Okurun ertesi gün gerçekten kullanacağı yer burası; bugünkü tek paragraflık hâli komutları kopyalanamaz kılıyor."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Karar kartı",
+   "alinti": "Yanlış dalda kalmış bir yönetici terminalinin gerekli kontrolü durdurması; örüntüsü `/`'te kesilen bir ruleset'in sürüm dalını açık bırakması",
+   "karar": "Kart kalsın; 'Varsayım' ve 'Somut risk' maddeleri birer cümleye insin.",
+   "neden": "Kart seriye özgü bir araç ve okurun işine yarıyor. Bu iki madde girişteki varsayımı ve gövdedeki dört vakayı yeniden sıralıyor; asıl değer Karar, Doğrulanabilir özellik ve Negatif test'te."
+  },
+  {
+   "tur": "sirada_ne_var",
+   "yer": "Karar kartı",
+   "alinti": "Bu yazının kuralları, push edenin kim olduğunu platformun bildiğini varsaydı.",
+   "karar": "İlk iki cümle kapanış olarak kalsın; başlık kalkabilir, üç soruluk liste tek soruya insin.",
+   "neden": "Varsayımın kendisi yazının gerçek sınırı ve iyi bir kapanış. Soru listesi ise sıradaki yazının içindekiler tablosu gibi; köprü için 'sırrı ele geçiren platformun gözünde o kimliktir' cümlesi yeter."
+  }
+ ],
+ "sekiller": [
+  {
+   "ad": "yanlis-push-kurtarma.svg",
+   "ogrettigi": "Reddedilen push'tan sonra yalnız klondaki `main`'in öne geçtiğini, commit'e kendi dalı verilip `main` geri sarılınca hiçbir şeyin kaybolmadığını iki anla gösteriyor; hangi adın hangi makinede hangi commit'i tuttuğu tek bakışta okunuyor.",
+   "kusur": "Reddin çarpısı kesikli sınırın klon tarafında (çarpı x=429-443, sınır x=452); ret uzak depodan gelmiyormuş gibi görünüyor, bölümün tezine ters. Küçük bir eksik: uzak depoda bir önceki blokta açılan `deneme` dalı (595fce9) çizilmemiş; okur günlükteki `origin/deneme` ile karşılaştırınca arar."
+  },
+  {
+   "ad": "iki-ruleset-uc-deneme.svg",
+   "ogrettigi": "Bypass'ın tek kurala değil ruleset'e verildiğini gösteriyor: `platform-a` aynı dalda `inceleme`'yi aşıyor, `gecmis`'te duruyor. Üç deneme alt alta olduğu için fark okunarak değil bakılarak görülüyor.",
+   "kusur": "Kutular arka arkaya dizildiği için önce `gecmis`, sonra `inceleme` bakılıyormuş izlenimi verebilir; alt satırdaki 'aralarında öncelik yok, ikisi de geçilmeli' bunu düzeltiyor. Yeniden çizmek gerekmiyor, o satır silinmesin yeter."
+  }
+ ],
+ "iyi_calisan": [
+  "Kurallar çalışan bir `update` kancasıyla deneniyor. Sekiz kod bloğu temiz klasörde iki kez sırayla çalıştırıldı; çıktıların sekizi de commit kimliklerine kadar yazıdakiyle aynı. Blokların 'Nerede, Önkoşul, Değişen durum, Veri kaybı riski, Doğrulama' satırları okura neyi bozacağını önceden söylüyor.",
+  "Kural dosyası yokken reddetme: aynı push önce 1, dosya gelince 0 dönüyor. Fail-closed ilkesi tek satır kodla ve yeni bir bağlamda geri çağrılıyor.",
+  "'İzin veren kaynaklar genişletir, kısıtlayan kurallar daraltır' cümlesi erişim yazısının kuralını tersinden, tek satırda kuruyor. Aynen kalsın.",
+  "`gecmis` ile `inceleme`'nin ayrı yazılması ve aynı hesabın birinde geçip ötekinde durması, bypass'ın neden kurala değil ruleset'e yazıldığını anlatmadan gösteriyor.",
+  "`release*` vakası: kural doğru, liste boş, durum Active, push yine geçiyor. Kapsamı içerikten önce okumayı öğreten en güçlü an.",
+  "`always`'ten `exempt`'e geçiş vakası: 'sıfır kayıt, sıfır push demek değil' sonucu ve hemen ardından gerçekten iz bırakmayan push.",
+  "'Tek başına yarım kalan kurallar' tablosu her kuralın açık bıraktığı yeri ve tamamlayanını yan yana koyuyor.",
+  "`rapor-botu` ile deploy anahtarının listeden çıkarılma gerekçesi: izin, olmayan bir engel için istenmiş.",
+  "Acil düzeltmenin önce geri dönüşle çözülmesi; bypass'ın en sık öne sürülen gerekçesi böylece küçülüyor.",
+  "Kapatılıp geri açılan kural için verilen SLSA tehdidi ve kayma denetiminin bunu neden göremediği.",
+  "Etiket kuralının ikiye bölünmesinin (`etiket-sabit`, `etiket-ac`) bypass'ın ruleset'e yazılmasından doğrudan çıkarılması.",
+  "Belgenin sustuğu ya da kendisiyle çeliştiği yerlerin, modelin sınırının ve yazarın çıkarımının ayrı ayrı işaretlenmesi (zorla push muafiyeti, etiketi ileri taşıma, `exempt` kaydı, deploy anahtarı).",
+  "Kartın yerel negatif testi çalışıyor: dosyanın adı değişince `kurallar okunamadı`, örüntü `release/*` olunca `surum: push-yok`. Varsayılan dalı silmenin neden bir şey sınamadığı notu da doğru.",
+  "Bugün yenilenen onay paragrafı Copilot ve Actions izinlerini ruleset'in dışına, doğru yere koyuyor."
+ ],
+ "ozet_notu": {
+  "cekirdek": [
+   "Push bir istektir; ref'in oynayıp oynamayacağına onu tutan platform karar verir. Kural yazılıydı, ama klasik korumanın kısıtları yöneticiye varsayılan olarak uygulanmadığı için PR'sız push geçti.",
+   "Ruleset üç şeyi birlikte taşır: hangi ref'ler, hangi kurallar, kim dışına çıkabilir. Üçünden biri yanlışsa ekrandaki 'Active' bir şey kanıtlamaz.",
+   "Önce kapsam okunur. Örüntüdeki `*`, `/`'te durur, bu yüzden `release*` `release/1.4`'ü görmez; etiket ayrı bir ref ailesidir, dal kuralı onu korumaz. Kanıt, gerçek dal adıyla platforma sorulan etkin kurallardır.",
+   "Aynı ref'e denk gelen kurallar toplanır ve en kısıtlayıcısı kalır. Roller tersine toplanıp en yükseğinde kalıyordu; bir hesabın bir dalda ne yapabildiği iki toplamın birlikte okunmasıyla bulunur.",
+   "Dışarı çıkma izni, yani bypass, tek kurala değil ruleset'in tamamına verilir. İstisnası olmayan kural ile acil durumda aşılabilecek kural bu yüzden ayrı ruleset'lere yazılır.",
+   "Modun farkı sonra elde ne kaldığıdır: PR modu doğrudan push'u açmaz, `always` açar ama kayıt bırakır, `exempt` kayıt da bırakmaz. Sıfır bypass kaydı sıfır push demek değildir.",
+   "Tek kural yarımdır: PR zorunluluğu onay istemez, onay sonradan gelen push'u görmez, zorla push engeli dalı silip yeniden göndermeyi durdurmaz. Kural, kapattığını sandığın yolu listede olmayan bir yönetici hesabıyla deneyerek sınanır.",
+   "Bugün açık olan kural olay gecesi de açıktı demek değildir; kapatılıp geri açılmış olabilir. Bakılacak yer şimdiki değer değil, kuralın değişiklik kaydıdır.",
+   "İstisnasız kural, depodaki yöneticinin gevşetemeyeceği organizasyon düzeyine yazılır. Gece yarısı çıkan hatada ilk seçenek bypass değil, zaten sınanmış eski yapı çıktısına dönmektir; o yol kurala hiç çarpmaz."
+  ],
+  "ornek": "`surum` ruleset'i: hedef `release*`, durum Active, bypass listesi boş, kurallar eksiksiz. `gelistirici-d` `release/1.4`'e PR'sız push ediyor ve push geçiyor, çünkü `*` `/`'te durduğu için hedefte hiçbir dal yok; hedef `release/*` olunca aynı push reddediliyor. Üç satırda kurulur, okur tahmin edip yanılabilir ve kapsamın içerikten önce okunduğunu kendisi bulur. Bypass için ikinci bir örnek gerekirse 17.20'de `exempt`'e çevrilen mod ve kayıtsız geçen 17.30 push'u kullanılabilir.",
+  "sinir": "Kuralı değiştirebilen hesabı (depoda Admin, organizasyonda owner) durdurmaz, yalnız iz bırakır. Ref'in nasıl oynadığını denetler; onaylayanın insan olduğunu, iyi baktığını, etiketlenen commit'in ya da yeni açılan bir `release/…` dalındaki commit'lerin incelendiğini göstermez. Etiketi ileri taşımanın zorla push sayılmaması modelin sonucudur, GitHub belgesi bunu yazmıyor; özette GitHub davranışı gibi verilmesin. Organizasyon düzeyi Team ya da Enterprise planı ister.",
+  "sonrakine_birak": "Bir token'ın, deploy anahtarının ya da iş akışının hangi yetkiyi ne kadar süre taşıması gerektiği ve sızan bir sırda ilk adım. Özet yalnız sınırı söyler: bütün bu kurallar platformun push edenin kim olduğunu bildiğini varsayar, sırrı ele geçiren ise platform için o kimliktir."
+ },
+ "engeller": [
+  "GS 8'in reflog süresi ve GS 9'un 'onay bir insanın baktığını kanıtlar' borcu başka oturumda düzeltiliyor; burada bulgu olarak yazılmadı. GS 12'nin onay paragrafı ile kartındaki ilgili cümle aynı turda, bugün 13.47'de değişti; inceleme o hâl üzerinden yapıldı.",
+  "docs/seri-guvenlik/ARASTIRMA.md §29'da GS 12'ye düşen ayrı bir bakım satırı yok (liste 1-10 için).",
+  "Gerçek bir GitHub organizasyonunda deneme yapılmadı. Şunlar bu yüzden yalnız belgeye dayanıyor ya da belirsiz: PR kuralının eşleşen yeni dalın açılışına etkisi, zorla push engelinin etiketi ileri taşımaya etkisi, owner'ın varsayılan dalı değiştirmesi, ruleset geçmişi uç noktasının Team'de cevap vermesi, yalnız bypass listesi değişince webhook'un gelmesi, `exempt` geçişinin Rule Insights'ta görünmesi.",
+  "'Kendi organizasyonunda' kutusundaki `gh api` çağrıları ve haritada önerilen ek komutlar çalıştırılmadı (gerçek organizasyon ve yetki ister). Uç nokta, parametre ve alan adları REST belgesiyle; `gh ruleset check` çıktısı gh'nin yardım metni ve kaynak koduyla karşılaştırıldı.",
+  "Ruby kurulu olmadığı için GitHub'ın kullandığı `File.fnmatch` çalıştırılamadı; örüntüler `git for-each-ref` ile denendi ve belgedeki örneklerle karşılaştırıldı.",
+  "Belgelerin sustuğu iki yer daha var: Copilot ya da Actions onayının kod sahibi şartını karşılayıp karşılamadığı ve tek kural dönüştürmede yönetici muafiyetine ne olduğu."
+ ]
+}

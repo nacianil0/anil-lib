@@ -1,0 +1,982 @@
+{
+ "seri": "boun",
+ "sira": 18,
+ "slug": "yinelemeler-ve-master-teoremi",
+ "fikir": "Kendini çağıran bir algoritmanın maliyetini, işin özyineleme ağacında nerede biriktiği belirler: seviyelerdeki iş sabit bir oranla azalıyorsa kökte, artıyorsa yapraklarda toplanır, aynı kalıyorsa seviye sayısıyla çarpılır; Master Teoremi kökteki işi yaprak sayısıyla karşılaştırarak hangisinin olduğunu söyler.",
+ "gecersiz_kilan": "Parçalar sabit bir oranla küçülmüyorsa (n − 1), boyları farklıysa (n/5 ile 7n/10) ya da kökteki iş yaprak sayısından bir kuvvet kadar değil yalnız logaritma kadar küçükse (n/log n) teorem cevap vermez; seviyeleri elle toplar, bağıntıyı açar ya da tahmini tümevarımla ispatlarsın.",
+ "soru": "Kendini çağıran bir algoritmanın maliyetini veren bağıntıdan gerçek büyüme hızı nasıl bulunur?",
+ "cevap": "Bağıntıyı ağaç olarak çizip her seviyedeki işi toplarsın. Toplamlar sabit bir oranla azalıyorsa sonuç kökteki iş, artıyorsa yaprak sayısı, eşitse iş çarpı seviye sayısı kadardır; Master Teoremi bu karşılaştırmanın kuralıdır. Biçime uymayan bağıntıyı açarak ya da tahmin edip tümevarımla ispatlayarak çözersin.",
+ "terimler": [
+  {
+   "terim": "yineleme bağıntısı (recurrence)",
+   "is": "Bir algoritmanın n boyundaki maliyetini, daha küçük boylardaki kendi maliyetiyle yazar. Adı BOUN 4'te geçti; maliyet aracı olarak burada kuruluyor.",
+   "kritik": true
+  },
+  {
+   "terim": "yinelemeyi çözmek, kapalı ifade (closed form)",
+   "is": "Bağıntıyı, önceki terimleri hesaplamadan doğrudan n'den bulunan bir formüle ya da bir Θ sınıfına çevirmek.",
+   "kritik": true
+  },
+  {
+   "terim": "tahmin et ve tümevarımla doğrula (substitution method)",
+   "is": "İlk terimlerden ya da ağaçtan bir tahmin çıkarıp tahmini tümevarımla ispatlamak.",
+   "kritik": true
+  },
+  {
+   "terim": "üst sınır tuzağı ve hipotezi güçlendirmek",
+   "is": "Doğru bir üst sınırın tümevarımda küçük bir artık yüzünden tıkanması; hipotezden küçük bir terim çıkarınca artığın ödenmesi.",
+   "kritik": true
+  },
+  {
+   "terim": "bağıntıyı açmak",
+   "is": "Bağıntıyı kendi içine tekrar tekrar yerleştirip sayılarda değil ifadelerde desen aramak.",
+   "kritik": true
+  },
+  {
+   "terim": "özyineleme ağacında seviye işi",
+   "is": "i. seviyedeki aⁱ parçanın toplam işi, aⁱ · g(n/bⁱ). Toplam maliyet bu seviyelerin toplamıdır.",
+   "kritik": true
+  },
+  {
+   "terim": "yaprak sayısı n^(log_b a)",
+   "is": "Ağacın en altındaki parça sayısı; her birine sabit iş düştüğünde yaprakların toplam işi.",
+   "kritik": true
+  },
+  {
+   "terim": "Master Teoremi",
+   "is": "Kökteki işi yaprak sayısıyla karşılaştırıp ağacı toplamadan Θ sınıfını verir.",
+   "kritik": true
+  },
+  {
+   "terim": "polinomsal olarak küçük ya da büyük",
+   "is": "İki büyüklük arasındaki farkın n'in sabit bir kuvveti (n^ε) kadar olması; seviyeler arasındaki oranı 1'den uzakta tutan koşul.",
+   "kritik": true
+  },
+  {
+   "terim": "toplamsal ve çarpımsal küçülme",
+   "is": "Parçanın n − 1 gibi sabit bir miktarla mı, n/2 gibi sabit bir oranla mı küçüldüğü; ağacın n seviye mi log n seviye mi derin olacağını belirler.",
+   "kritik": true
+  },
+  {
+   "terim": "düzenlilik koşulu (regularity condition)",
+   "is": "Bir alt seviyenin toplam işinin kökteki işin en çok c katı (c < 1) olmasını ister; durum 3'te kökün gerçekten kazandığını güvenceye alır.",
+   "kritik": false
+  },
+  {
+   "terim": "Akra-Bazzi formülü",
+   "is": "Boyları farklı parçaları ve teoremin boşluklarını da çözen daha genel formül; burada yalnız adıyla geçiyor.",
+   "kritik": false
+  }
+ ],
+ "dayandigi_terimler": [
+  {
+   "terim": "tümevarım: taban durumu, adım, hipotez",
+   "nerede": "BOUN 4"
+  },
+  {
+   "terim": "güçlü tümevarım",
+   "nerede": "BOUN 4"
+  },
+  {
+   "terim": "Hanoi kuleleri ve T(n) = 2T(n − 1) + 1",
+   "nerede": "BOUN 4 (2ⁿ − 1 ispatıyla birlikte)"
+  },
+  {
+   "terim": "O, Ω, Θ tanımları; Θ'nın iki sabit kat arasına sıkıştırma olması",
+   "nerede": "BOUN 17 (sezgisel hâli BOUN 9)"
+  },
+  {
+   "terim": "log n = o(nᵋ), logaritmanın her kuvvetten yavaş büyümesi",
+   "nerede": "BOUN 17"
+  },
+  {
+   "terim": "yarıya bölmenin logaritma vermesi, ikili arama",
+   "nerede": "BOUN 9"
+  },
+  {
+   "terim": "birleştirmeli sıralama, iki parmakla birleştirme, böl ve yönet adı",
+   "nerede": "BOUN 15"
+  },
+  {
+   "terim": "özyineleme ağacı (yalnız adı, derinliği ve seviye başına işi)",
+   "nerede": "BOUN 15"
+  },
+  {
+   "terim": "seçmeli ve eklemeli sıralama, T(n) = T(n − 1) + Θ(n)",
+   "nerede": "BOUN 15"
+  },
+  {
+   "terim": "kök, çocuk, yaprak, derinlik",
+   "nerede": "BOUN 11 (orada derinlik düğüm için, yükseklik ağaç için tanımlı; bu yazı ağacın yüksekliğine derinlik diyor)"
+  },
+  {
+   "terim": "geometrik toplam",
+   "nerede": "acilmamis (adı seride ilk kez burada; özel hâlleri BOUN 9'da n + n/2 + n/4 + ⋯ < 2n ve BOUN 10'da 1 + 2 + 4 + ⋯ + 512 olarak hesaplanmış)"
+  },
+  {
+   "terim": "a^(log_b n) = n^(log_b a) eşitliği",
+   "nerede": "acilmamis"
+  },
+  {
+   "terim": "konveks kabuk",
+   "nerede": "acilmamis (tanımı BOUN 20'de)"
+  },
+  {
+   "terim": "medyan ve doğrusal zamanlı medyan bulma",
+   "nerede": "acilmamis (BOUN 20'de açılıyor)"
+  },
+  {
+   "terim": "⌊ ⌋ ve ⌈ ⌉ yuvarlama işaretleri",
+   "nerede": "BOUN 11–13'te kullanılmış, okunuşu hiçbirinde açıklanmamış"
+  },
+  {
+   "terim": "boş doğruluk",
+   "nerede": "BOUN 2"
+  }
+ ],
+ "gonderme_yapanlar": [
+  {
+   "yazi": "BOUN 1 (Bilimsel Mülakat)",
+   "ne_ariyor": "Faz C'nin listesinde “yinelemeler ve Master Teoremi” diye anılıyor.",
+   "korunacak_yer": "Yazının adı ve Master Teoremi bölümü."
+  },
+  {
+   "yazi": "BOUN 15 (Sıralama Algoritmaları)",
+   "ne_ariyor": "T(n) = 2T(n/2) + Θ(n) için “ileride yineleme çözme tekniklerini formalleştirdiğimizde kanonik örnek olacak” diyor.",
+   "korunacak_yer": "“Açarak çözmek” bölümündeki 2T(n/2) + n − 1 çözümü ve ağaç bölümündeki 2T(n/2) + n."
+  },
+  {
+   "yazi": "BOUN 17 (Asimptotik Analiz)",
+   "ne_ariyor": "Kapanışı üç yolu (tahmin ve tümevarım, açma, ağaç) ve ardından Master Teoremini söz veriyor; O, Ω ve Θ tanımlarının üç durumu ayıran ölçüt olacağını söylüyor.",
+   "korunacak_yer": "Üç yöntem bölümü ve teoremin O, Θ, Ω ile yazılmış üç durumu."
+  },
+  {
+   "yazi": "BOUN 19 (Döngü değişmezleri)",
+   "ne_ariyor": "Girişte özyinelemeli maliyeti buraya bağlıyor; eklemeli sıralamanın değişmezini kurarken “önceki makalede yineleme çözerken öğrendiğimiz \"hipotezi güçlendir\" refleksi”ne dönüyor.",
+   "korunacak_yer": "“Tahmin et ve tümevarımla doğrula” bölümündeki üst sınır tuzağı ve “hipotezi güçlendirmek” sözü. Aşağıdaki öneri bu sözü kaldırmıyor, önüne “iddia doğru mu?” sorusunu koyuyor."
+  },
+  {
+   "yazi": "BOUN 20 (Böl ve yönet)",
+   "ne_ariyor": "Bu yazıya en çok dayanan o: a, b, g(n) harfleri; Durum 1 ve 3 adları; “yaprak sayısından polinomsal olarak küçük” deyimi; “uygulama tablosundaki son satır”; medyan için “Master Teoreminin sustuğu yerler”; ağacın maliyet aracı olması.",
+   "korunacak_yer": "Teoremin harfleri ve durum numaraları, tablonun son satırı 3T(n/2) + Θ(n), “Teoremin uygulanmadığı yerler” bölümündeki medyan bağıntısı, yaprak sayısı formülü."
+  },
+  {
+   "yazi": "BOUN 24 (Alt sınırlar, olasılıksal algoritmalar)",
+   "ne_ariyor": "T(n) ≤ T(n/4) + T(3n/4) + 2cn bağıntısını “yinelemeler makalesindeki özyineleme ağacı diliyle” okuyor: seviye başına iş ve en uzun kol.",
+   "korunacak_yer": "Ağaç bölümündeki seviye toplamı ve derinlik. Seviye toplamının eşit olmayan parçalarda da kullanılabildiği medyan maddesinde gösterilirse bu gönderme tam karşılığını bulur."
+  },
+  {
+   "yazi": "BOUN 41 (Kapanış)",
+   "ne_ariyor": "En uzun artan alt dizide alt problemi kısıtlamayı “yinelemeler makalesinde gördüğün hipotezi güçlendirme refleksinin ta kendisi” diye anıyor.",
+   "korunacak_yer": "Aynı bölüm: daha çok bilgi taşıyan iddianın birleşmeye yetmesi."
+  }
+ ],
+ "gondermeler": [
+  {
+   "hedef": "BOUN 4 (Tümevarım makalesi)",
+   "ne_ariyor": "Hanoi kulelerinin hamle sayısı için T(n) = 2T(n − 1) + 1 bağıntısı",
+   "hedefte": "var",
+   "not": "T(1) = 1 ile kurulu; 2ⁿ − 1 çözümü de tam ispatıyla orada. Buradaki ispat onun yinelemesi."
+  },
+  {
+   "hedef": "BOUN 4 (Tümevarım makalesi)",
+   "ne_ariyor": "Taban durumu ve tümevarım adımı kalıbı",
+   "hedefte": "var",
+   "not": ""
+  },
+  {
+   "hedef": "BOUN 4 (Tümevarım makalesi)",
+   "ne_ariyor": "Güçlü tümevarım anlatılırken, daha güçlü bir iddiayı ispatlamanın daha kolay olabildiğinin görülmesi",
+   "hedefte": "yok",
+   "not": "Orada güçlü tümevarım, adım için birden çok küçük durum gerektiğinde kullanılıyor ve zayıfla “güç bakımından denk” sayılıyor. Güçlendirilmiş bir iddia örneği yok."
+  },
+  {
+   "hedef": "BOUN 15 (Sıralama makalesi)",
+   "ne_ariyor": "T(n) = 2T(n/2) + Θ(n) bağıntısı ve \"özyineleme ağacıyla görülür\" sözü",
+   "hedefte": "kismen",
+   "not": "Bağıntı, derinlik ve seviye başına iş var. Tırnak içindeki söz öyle geçmiyor; cümle “Özyineleme ağacıyla görmek en temizidir”."
+  },
+  {
+   "hedef": "BOUN 15 (Sıralama makalesi)",
+   "ne_ariyor": "Birleştirmeli sıralamanın Θ(n log n) olduğu iddiası",
+   "hedefte": "var",
+   "not": ""
+  },
+  {
+   "hedef": "BOUN 15 (seçmeli ve eklemeli sıralama)",
+   "ne_ariyor": "İkisinin de T(n) = T(n − 1) + n yüzünden karesel çıkması",
+   "hedefte": "var",
+   "not": "Orada eklemeli sıralama için yalnız en kötü durumda karesel deniyor; bu yazıda o koşul düşmüş."
+  },
+  {
+   "hedef": "BOUN 17 (önceki makale)",
+   "ne_ariyor": "O, Ω, Θ tanımları ve “Θ ile ver, O ile değil” ayrımı",
+   "hedefte": "var",
+   "not": ""
+  },
+  {
+   "hedef": "BOUN 17 (önceki makale)",
+   "ne_ariyor": "Logaritmanın her kuvvetten yavaş büyüdüğünü söyleyen “lemma”",
+   "hedefte": "kismen",
+   "not": "Sonuç var (her ε > 0 için log n = o(nᵋ)) ama “üç temel sonuç”tan biri olarak. O yazıda adı lemma olan şey, h yükseklikli ağacın en fazla 2ʰ yaprağı olmasıdır."
+  },
+  {
+   "hedef": "BOUN 2 (mantık makalesi)",
+   "ne_ariyor": "Boş doğruluk tanımı",
+   "hedefte": "var",
+   "not": "Döngüye bağlanan cümle de orada."
+  },
+  {
+   "hedef": "BOUN 19 (sıradaki makale)",
+   "ne_ariyor": "Döngü değişmezi, üç adım, eklemeli sıralama ile ikili aramanın satır satır ispatı",
+   "hedefte": "var",
+   "not": "O yazının girişi bu kapanışın cümlelerini neredeyse aynen yineliyor."
+  }
+ ],
+ "bosluklar": [
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "yuksek",
+   "yer": "Yineleme sezgisi: neyin önemli olduğu, 1. paragraf (aynı yargı kart özetinde ve Kaynakça'nın ilk maddesinde)",
+   "alinti": "**algoritmanın performansını, çağrı başına yapılan iş değil, alt problemlerin sayısı ve boyutu belirler.**",
+   "sorun": "Yazının kendi sonucuyla çelişiyor. Durum 3'te sonucu doğrudan çağrı başına iş, yani g(n) belirler. Tablonun ikinci ve üçüncü satırında a ile b aynıyken yalnız g değişiyor ve Θ(n log n) yerine Θ(n²) çıkıyor; altındaki paragraf da iyileştirmenin tamamını birleştirme adımında buluyor. Okurun aklında en kolay kalacak cümle bu ve onu pahalı bir birleştirme adımını önemsememeye götürür.",
+   "kanit": "Parça sayısı ve boyu aynı (a = b = 2) üç bağıntı çalıştırıldı, n = 1024, T(1) = 1: çağrı başına iş 1 ise toplam 2.047, n ise 11.264, n² ise 2.096.128. Kaynak olan MCS 21.5 (s. 888–889, https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf, erişim 23 Aralık 2026) kuralı “usually” kaydıyla, yaklaşık bir pratik kural olarak veriyor. Dayandığı dört bağıntının dördü de iki alt problemli (kaynak bunu kendisi de belirtiyor) ve hiçbirinde kökteki iş yaprak sayısını aşmıyor. Kalın yazılan cümlede bu kayıt düşmüş.",
+   "oneri": "Kuralı ağaçtan kur: “Önce kaç parça doğduğuna ve ne kadar küçüldüklerine bak; derinlik ile yaprak sayısı buradan çıkar. Sonra kökteki işi yaprak sayısıyla karşılaştır. Büyük olan sonucu belirler; aynı mertebedeyseler seviye sayısıyla çarparsın.” Yanına üç sayıyı koy: 2.047, 11.264, 2.096.128. Hanoi bunun bir ucudur: yapraklar öyle çoktur ki çağrı başına işi 1'den n'e çıkarmak toplamı yalnız iki katına çıkarır. Okurun öğrendiği şey değiştiği için revizyon notu gerekir; kart özetindeki “ek işten neden daha belirleyici olduğu” sözü de değişmeli."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "yuksek",
+   "yer": "Yineleme sezgisi: neyin önemli olduğu, 3. paragraf (Kaynakça'nın ilk maddesinde de)",
+   "alinti": "alt problem, girdiden **toplamsal** olarak küçükse (n − 1, n − 2 gibi) çözüm genellikle üsteldir",
+   "sorun": "Üstel büyümenin nedeni n − 1'e inmek değil, her seviyede en az iki parça doğmasıdır. Tek parça varsa ağaç bir zincirdir. Aynı yazı bir bölüm önce T(n) = T(n − 1) + n için Θ(n²) buluyor. Özyinelemeli en büyük bulma, faktöriyel, seçmeli sıralama ve hızlı sıralamanın en kötü durumu hep tek parçalıdır; bu kuralı ezberleyen okur hepsine üstel der.",
+   "kanit": "n = 64 için hesaplandı: T(n − 1) + 1 → 64, T(n − 1) + n → 2.080, 2T(n − 1) + 1 → 18.446.744.073.709.551.615. MIT 6.006'nın üçüncü uygulama notu da ayrımı aynı yerden yapıyor: tek parçayla O(n) ve O(n²), iki parçayla O(2ⁿ) (https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/1869dbf640ded6b31f1bd369d2001ef5_MIT6_006S20_r03.pdf, erişim 23 Aralık 2026). MCS 21.5 kuralı yalnız iki parçalı örneklerden çıkarıyor.",
+   "oneri": "“Her adımda sabit bir miktar küçülüyorsan ağaç n seviye derin olur. Tek çağrı varsa seviyeleri toplarsın: T(n) = T(n − 1) + n, n² mertebesinde. İki çağrı varsa parça sayısı n seviye boyunca ikiye katlanır: 2ⁿ. Yarıya bölüyorsan yalnız log₂ n seviye vardır; çağrı sayısı sabit kaldıkça parça sayısı n'in bir kuvvetini aşmaz.”"
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "yuksek",
+   "yer": "Master Teoremi, teoremin ifadesi",
+   "alinti": "biçimindeki bir yineleme için, n^(log_b a) ile g(n) karşılaştırılır",
+   "sorun": "Teoremin koşulları yok. a ile b'nin n'e bağlı olmayan sabitler olması, a ≥ 1, b > 1 ve g(n)'in büyük n için negatif olmaması gerekir. Yazı bunları ne burada ne de “Üç tipik yerde susar” listesinde söylüyor; a ≥ 1, b > 1 yalnız Kaynakça'daki iki maddede geçiyor. Okur a'sı n'e bağlı bir bağıntıya formülü uygular ve yanlış cevap bulur.",
+   "kanit": "MIT 6.046 alıştırma yaprağı (https://people.csail.mit.edu/thies/6.046-web/master.pdf, erişim 23 Aralık 2026) koşulları teoremin ilk cümlesinde sayıyor. Oradaki 22 bağıntının beşine teorem uygulanmıyor; üçünün nedeni bu koşullar (a sabit değil, a < 1, g negatif). 6.006 uygulama notu da aynı koşulları yazıyor (https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/1869dbf640ded6b31f1bd369d2001ef5_MIT6_006S20_r03.pdf). Kendi hesabım: T(n) = n · T(n/2) + n, T(1) = 1, n = 1024 için T ≈ 9,5 × 10¹⁶, yaklaşık 2⁵⁶; a yerine n koyup n^(log₂ n) yazan 2¹⁰⁰ bulur.",
+   "oneri": "İfadeye tek cümle ekle: “a ≥ 1 ve b > 1, n'e bağlı olmayan sabitlerdir; g(n) de büyük n için negatif değildir.” Nedenini ağaçtan söyle: a ya da b seviyeden seviyeye değişirse oran sabit kalmaz ve üç durumun dayandığı toplam bozulur. “Üç tipik yerde susar” listesinin ilk maddesine T(n) = n · T(n/2) + n örneğini ekle."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "yuksek",
+   "yer": "Mülakatta nasıl görünür (bölümün tamamı, başlığıyla birlikte)",
+   "alinti": "Özyinelemeli bir algoritma anlattıktan sonra gelecek doğal soru şudur: \"Maliyeti ne?\"",
+   "sorun": "Bölüm, karşısında art arda soru soran biri olan bir sınavı anlatıyor. Yüksek lisansın bilim sınavı yazılı; koşulu denetleyip denetlemediğini soracak kimse yok, yanıtın kâğıtta kendi başına durması gerekiyor. Bölüm nasıl konuşulacağını söylüyor ama baştan sona çözülmüş tek bir bağıntı göstermiyor.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026): bütün adaylar yazılı bilim sınavına giriyor, 12 sorunun 6'sı çözülüyor, veri yapıları ve algoritmalar ile ayrık yapılar ileri konular arasında. Başvuru sayfasında yüksek lisans satırında yalnız yazılı var (25 Aralık 2026, 09.00–12.00), sözlü yalnız doktora satırında (https://adaylar.bogazici.edu.tr/tr-TR/Sayfa/Basvuru/Lisansustu/Bilgisayar_Muhendisligi). Algoritma başlığının bağlandığı CMPE250 izlencesi (https://registration.bogazici.edu.tr/ais/course/1336, kaydı “taslak”) algoritma analizini, sıralamayı ve tasarım tekniklerini sayıyor; Master Teoreminin adı orada geçmiyor. Örnek soru yayımlanmıyor.",
+   "oneri": "Bölümün yaklaşık dörtte üçü beceri olarak yaşar: bağıntıyı yaz (a, b, g), hangi durumda olduğunu nedeniyle söyle, düzenliliği denetle, Θ ile bitir; ayrıca ilk üç sık hata. Takip zinciri, kâğıtta denenecek üç bağıntıya dönsün: T(n − 1) + n, 2T(n/2) + n log n, 2T(n/2) + n/log n. Eksik olan, çözülmüş bir yanıt. Örnek: T(n) = 3T(n/4) + n log n. Yaprak sayısı n^(log₄ 3), yaklaşık n^0,79; n log n bundan bir kuvvet kadar büyük (ε = 0,2 yeter). İlk seviyenin işi 3 · (n/4) · log(n/4) ≤ (3/4) · n log n, yani c = 3/4. Durum 3, Θ(n log n). g bir polinom olmadığı için düzenlilik burada gerçekten denetlenir. Başlık seri genelinde tek kararla değişsin (ör. “Kâğıtta nasıl çözülür”)."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Özyineleme ağacı: seviye seviye topla, “Asıl güç” paragrafı",
+   "alinti": "Oran 1'den küçükse toplamlar geometrik azalır ve tüm toplam kökün sabit bir katıdır",
+   "sorun": "Üç durumun dayandığı adım söylenip geçiliyor. Seviye sayısı n ile artarken toplam neden kökün sabit katında kalıyor? Bunu görmeyen okur, oran 1'e yaklaştığında (n/log n) teoremin neden sustuğunu da kuramaz. Seride geometrik toplamın yalnız özel hâlleri geçti (BOUN 9'da n + n/2 + n/4 + ⋯ < 2n, BOUN 10'da 1 + 2 + 4 + ⋯).",
+   "kanit": "Oran r ise sonsuz toplam S = 1 + r · S eşitliğini sağlar, S = 1/(1 − r). r = 1/2'de 2, r = 0,9'da 10, r = 0,99'da 100; r = 1'de sınır yok. n = 8 için 2T(n/2) + n² bağıntısının seviyeleri 64, 32, 16, 8; toplam 120, kökün iki katından az.",
+   "oneri": "Önce sayıyla göster: 64 + 32 + 16 + 8. Her seviye 128'e kalan uzaklığın yarısını kapatır; kaç seviye eklersen ekle 128 aşılmaz. Sonra genel hâli: “Her seviye bir üsttekinin r katıysa toplam, kökün en çok 1/(1 − r) katıdır. r sabit olduğu için bu çarpan n'e bağlı değildir.” Oran 1'den büyükse aynı cümle yapraktan köke doğru okunur. Bu açıklama ε koşulunu da hazırlar."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Açarak çözmek: deseni yakala, “Desen görünüyor” ile “artık ispatlı” arası",
+   "alinti": "Desen görünüyor. k adım açtıktan sonra elimizde k tane n terimi ve bir geometrik toplam var … sıralama makalesinde iddia ettiğimiz sınıf, artık ispatlı",
+   "sorun": "Dört satırdan okunan desenin her k için geçerli olduğu gösterilmiyor; dört sayıyla deneniyor ve “ispatlı” deniyor. Önceki bölüm “Tahmin ettikten sonra ispat zorunludur” demişti, BOUN 3 de yüz örneğin ispat olmadığını öğretiyor. Sonuç ayrıca yalnız ikinin kuvvetleri için kuruldu.",
+   "kanit": "Kaynakçadaki MCS 21.1.2 yöntemi üç adımla veriyor; ikinci adım, deseni bir kez daha açıp doğrulamak (s. 869, https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf, erişim 23 Aralık 2026). Adım burada şöyle: 2ᵏ · [2T(n/2ᵏ⁺¹) + n/2ᵏ − 1] + k·n − (2ᵏ − 1) = 2ᵏ⁺¹ · T(n/2ᵏ⁺¹) + (k + 1)·n − (2ᵏ⁺¹ − 1). n = 2¹, …, 2¹⁴ ve her k için kodla da tuttu.",
+   "oneri": "Formülün hemen ardına bu satırı koy: “Bir kez daha açınca aynı biçim k + 1 ile geri geliyor; bu, k üzerinde tümevarımdır.” 1 + 2 + ⋯ + 2ᵏ⁻¹ = 2ᵏ − 1 toplamını da yaz (okur bunu BOUN 10'da, büyüyen dizide gördü). Sayı denetimi kalsın, ama hesap hatası arayan bir denetim olarak. “Artık ispatlı” yerine: “n ikinin kuvvetiyken ispatlı. T artan olduğu için aradaki n'lerin değeri iki komşu kuvvetinkinin arasında kalır, sınıf değişmez.” Bölümün başındaki “bir önceki terim” de “daha küçük bir terim” olsun; burada n/2'ye iniliyor."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Tahmin et ve tümevarımla doğrula, tuzak paragrafı",
+   "alinti": "T(n) ≤ 2ⁿ − 1 ile denersen adım tıkır tıkır yürür.",
+   "sorun": "Hesap gösterilmiyor ve 1 çıkarmanın neden işe yaradığı söylenmiyor. Ardından gelen “daha güçlü bir iddiayı ispatlamak bazen daha kolaydır” cümlesi genel kalıyor; okur başka bir bağıntıda neyi, ne kadar çıkaracağını bulamaz.",
+   "kanit": "2(2ⁿ⁻¹ − 1) + 1 = 2ⁿ − 2 + 1 = 2ⁿ − 1. Aynı düzenek T(n) = 2T(n/2) + 1 için de çalışıyor: T(n) ≤ c·n denenirse +1 artar; T(n) ≤ c·n − 1 denenirse 2(c·n/2 − 1) + 1 = c·n − 1.",
+   "oneri": "“Hipotezden çıkardığın 1, iki parçada iki kez çıkar: −2. Adımın eklediği +1'i öder, geriye yine −1 kalır.” Hemen ardından T(n) = 2T(n/2) + 1 örneği gelirse yöntem Hanoi'ye özgü bir numara gibi durmaz. BOUN 19 ve 41 “hipotezi güçlendirmek” sözünü buradan alıyor, söz kalsın."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "orta",
+   "yer": "Tahmin et ve tümevarımla doğrula, son paragraf; Mülakatta nasıl görünür, dördüncü hata",
+   "alinti": "tümevarım tıkandığında ilk refleks \"hipotezi güçlendireyim mi?\" olmalıdır … hipotezi güçlendirmek çoğu zaman tek yapılması gereken şeydir",
+   "sorun": "Adım, iddia yanlış olduğu için de tıkanır; o zaman güçlendirmek işe yaramaz. Yazı iki hâli ayırmanın yolunu vermiyor. Okur T(n) = 2T(n/2) + n için T(n) ≤ c·n iddiasını güçlendirmeye uğraşır ya da c·n + n'i “hâlâ O(n)” deyip geçerli sayar. İkincisi yaygın bir ispat hatasıdır: sabit her seviyede 1 büyür, demek ki sabit değildir.",
+   "kanit": "T(1) = 1 ile T(n)/n, n = 2, 32, 1024 ve 2²⁰'de 2, 6, 11 ve 21: iddia yanlış. T(n) ≤ c·n − d denenirse adım yalnız n ≤ d iken geçer. Artan terim iddiadan yalnız logaritma kadar küçükse de iddia yanlış olabilir: 2T(n/2) + n/log₂ n için T(n)/n, n = 2¹⁰, 2²⁰ ve 2⁴⁰'ta 3,93, 4,60 ve 5,28.",
+   "oneri": "Refleksi iki soruya çevir: “Önce iddia doğru mu? Birkaç değeri hesapla ya da ağaca bak. Doğruysa artan terime bak. İddiadan bir kuvvet kadar küçükse (2ⁿ'in yanında 1, n'in yanında √n) hipotezden küçük bir terim çıkar. İddiayla aynı mertebedeyse ve c'yi büyütmek onu yutmuyorsa tahminin büyük olasılıkla yanlıştır; ağaca dön.” Sık hatalara c·n + n'i O(n) sayıp geçmek eklensin."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Tahmin et ve tümevarımla doğrula, son paragraf",
+   "alinti": "Bu, tümevarım makalesinde güçlü tümevarımı anlatırken karşılaştığımız olgunun aynısıdır",
+   "sorun": "Adı benzeyen iki ayrı şey aynı sayılıyor. Güçlü tümevarımda iddia aynı kalır, adımda daha çok önceki hâli varsayılır. Burada iddianın kendisi değişiyor. Okur o yazıya dönse daha güçlü bir iddianın daha kolay ispatlandığı bir örnek bulamaz.",
+   "kanit": "BOUN 4'te “güçlü” geçen satırların hepsi okundu: güçlü tümevarım daha çok duruma ihtiyaç duyulduğunda kullanılıyor, zayıfla “güç bakımından denk” ve fark “yalnızca kolaylık” deniyor. MCS 5.3 (s. 129) iki kavramı ancak bir ara adımla bağlıyor: hipoteze “n'ye kadar hepsi için” sözü eklenince güçlü tümevarım sıradan tümevarıma dönüşüyor.",
+   "oneri": "Göndermeyi çıkar, ayrımı söyle: “Güçlü tümevarımla karıştırma. Orada aynı iddianın daha çok önceki hâlini varsayarsın, burada iddianın kendisini sıkılaştırırsın.” BOUN 19 ile 41 bu fikri buradan alıyor; gönderme kalkınca kopan bir şey olmaz."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Özyineleme ağacı: seviye seviye topla, “Üç şey doğrudan okunur” paragrafı",
+   "alinti": "**Yaprak sayısı** a^(log_b n) = n^(log_b a)'dır.",
+   "sorun": "a ile n'in yer değiştirmesi “doğrudan okunur” denerek geçiliyor. Master Teoreminin bütün karşılaştırması n^(log_b a) üzerinden yürüyor; bu ifadenin nereden geldiğini bilmeyen okur teoremi ezberlemek zorunda kalır.",
+   "kanit": "İki yanın b tabanında logaritması aynı: log_b n · log_b a. Sayıyla: a = 3, b = 2, n = 1024 için 3¹⁰ = 59.049 ve 1024^1,585 aynı değer.",
+   "oneri": "“Parça sayısı her seviyede a katına çıkar; log_b n seviye sonra a^(log_b n) olur. Bunu n'in kuvveti olarak da yazabilirsin, çünkü iki yanın da logaritması log_b n · log_b a'dır. Üçe ayrılan ağaçta n = 1024 için 3¹⁰ = 59.049 yaprak vardır, yani n^1,585.” BOUN 20 aynı sayıyı kullanıyor."
+  },
+  {
+   "tur": "yanlis_hesap",
+   "onem": "orta",
+   "yer": "Özyineleme ağacı: seviye seviye topla, “İki örnek” paragrafı",
+   "alinti": "oran 2, toplam son seviyeye yakınsar ve n² mertebesine çıkar",
+   "sorun": "Toplam son seviyeye değil, onun iki katına yaklaşır. Bir paragraf önceki doğru cümleyle (“son seviyenin sabit bir katıdır”) çelişiyor. Okur ara seviyelerin işini önemsiz sanır; oysa toplamın yarısı oradadır.",
+   "kanit": "T(n) = 4T(n/2) + n, T(1) = 1 için seviyeler n, 2n, 4n, …, n²; toplam 2n² − n. n = 1024'te toplam 2.096.128, son seviye 1.048.576, oran 1,999.",
+   "oneri": "“oran 2; toplam 2n² − n, yani son seviyenin iki katından az” yaz. Öteki örneğin toplamı da 2n² − n çıkar: aynı sayının yarısı birinde kökte, ötekinde yapraklardadır. n = 8 için seviyeler yan yana yazılırsa (64, 32, 16, 8 ile 8, 16, 32, 64; ikisi de 120) bölümün fikri tek bakışta görülür."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Master Teoremi, ε paragrafı",
+   "alinti": "g(n)'in yaprak sayısından küçük olması yetmez; **bir kuvvet kadar** küçük olması gerekir.",
+   "sorun": "Neden yetmediği söylenmiyor, “birazdan” bir örneğe bırakılıyor; o örnek de yalnız koşulun sağlanmadığını gösteriyor. “Polinomsal olarak küçük/büyük” deyimi de daha önce tanıtılmış gibi ilk kez burada geçiyor.",
+   "kanit": "g(n) = n^(log_b a − ε) ise ardışık seviyelerin oranı b^ε, 1'den büyük bir sabit. g(n) = n/log₂ n, a = b = 2 ise i. seviyenin işi n/(log₂ n − i); ilk iki seviyenin oranı n = 2²⁰'de 20/19, n = 2¹⁰⁰'de 100/99. Oran sabit değil, n büyüdükçe kök yakınında 1'e iniyor.",
+   "oneri": "“Fark bir kuvvet kadarsa ardışık seviyelerin oranı 1'den büyük bir sabittir ve yapraklar bütün toplamı sürükler. Buna polinomsal olarak küçük denir. Fark yalnız logaritma kadarsa seviyeler neredeyse eşit kalır; toplamı ne kök ne yaprak tek başına belirler.” Paragrafın son cümlesindeki duyuru çıksın."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Master Teoremi, “Teoremi ezberlemek yerine” paragrafının sonu",
+   "alinti": "\"kökteki iş gerçekten baskın kalıyor mu, yoksa alt seviyelerde toparlanıyor mu?\" sorusunu güvenceye alır",
+   "sorun": "Koşulun neyi ölçtüğü görünmüyor. a · g(n/b), birinci seviyenin toplam işidir; eşitsizlik bir alt seviyenin kökün en çok c katı olduğunu söyler. Yazı bunu bir soru cümlesiyle geçiyor, okur eşitsizliği ezberliyor.",
+   "kanit": "a · g(n/b) ≤ c · g(n) ise i. seviyenin işi en çok cⁱ · g(n), toplam en çok g(n)/(1 − c). Kendi türetimim: eşitsizlik b'nin bütün kuvvetlerinde sağlanıyorsa g(n) ≥ (a/c) · g(n/b) zinciri g(n) ≥ g(1) · n^(log_b a + log_b(1/c)) verir; yani düzenlilik ilk koşulu da beraberinde getiriyor (c = 3/4, b = 2 için ε ≈ 0,415).",
+   "oneri": "“a · g(n/b), birinci seviyenin toplam işidir. Koşul her seviyenin bir üsttekinin en çok c katı olduğunu söyler; o zaman toplam g(n)/(1 − c)'yi aşmaz ve kök kazanır.” Bu, ağaç bölümündeki geometrik toplamın aynısı; soru cümlesine gerek kalmaz."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "orta",
+   "yer": "Master Teoremi, düzenlilik paragrafının sonu; tablonun üçüncü satırının denetimi",
+   "alinti": "ve 1'den küçük hiçbir c işe yaramaz. Teorem bu yineleme hakkında hiçbir şey söylemez.",
+   "sorun": "Teoremin harfi için doğru, okurun çıkaracağı sonuç için yanıltıcı. g(n) hep n ile 3n arasında olduğundan T de T(n/2) + n ile T(n/2) + 3n arasında kalır ve Θ(n) çıkar, yani tam Θ(g(n)). BOUN 17 aynı aralıkta salınan bir fonksiyonun Θ(n) olduğunu gösteriyor, bu yazının tablosu da g'yi Θ ile yazıyor. Örnek, koşul bozulunca sonucun gerçekten değiştiğini göstermiyor; okur düzenliliğin ne işe yaradığını göremiyor ve bağıntıyı çözülemez sanıyor. Kaynağı da verilmemiş.",
+   "kanit": "n = 2, …, 200.000 için hesaplandı: T(n)/n en az 2,00, en çok 5,54. Bağıntı MIT 6.046 alıştırma yaprağının 22. sorusu (https://people.csail.mit.edu/thies/6.046-web/master.pdf, erişim 23 Aralık 2026); orada da yalnız koşulun bozulduğu yazıyor. Koşulun gerçekten gerektiği bir örnek (kendi hesabım): T(n) = T(n/2) + g(n), T(1) = 1, n = 2ʲ; j çiftse g(n) = n², tekse g(n) = n. g(n) ≥ n olduğu için ilk koşul ε = 1 ile sağlanır. Ama g(32) = 32 iken bir alt seviyenin işi 256 ve T(32) = 315; g(2048) = 2.048 iken T(2048) = 1.121.211.",
+   "oneri": "Kosinüslü örnek kalacaksa sonuna “yine de n ile 3n arasına sıkıştığı için cevap Θ(n)'dir” eklensin, kaynağı da verilsin. Yanına ya da yerine çift ve tek kuvvetli örnek gelsin: kökte 32, hemen altında 256 birim iş var; teoremin vereceği Θ(g(n)) burada yanlış olurdu. Aynı sıkıştırma cümlesi tablonun üçüncü satırına da gerekiyor: satır Θ(n²) diyor, denetim n² ile yapılıyor."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Master Teoremi, teoremin ifadesi ve altındaki paragraf",
+   "alinti": "ise, T(n) = Θ(n^(log_b a) · logᵏ⁺¹ n) … durum 2, ikisinin dengede olmasıdır",
+   "sorun": "“Dengede” açıklaması yalnız k = 0'ı anlatıyor: her seviye eşit, çarpan log n. k ≥ 1 iken g(n) yaprak sayısından büyüktür ve seviyeler eşit değildir; log'un üssüne neden bir eklendiği söylenmiyor. Yazı bu hâli birkaç paragraf sonra n log n örneğinde kullanıyor.",
+   "kanit": "T(n) = 2T(n/2) + n log₂ n için i. seviyenin işi n(log₂ n − i): n = 1024'te n'in 10, 9, …, 1 katı. Yapraklarla toplam 56n; kodla da aynı çıktı. En büyük seviye n log n, seviye sayısı log n, toplam bunların çarpımının yaklaşık yarısı.",
+   "oneri": "n log n örneğinin yanına seviyeleri yaz: “Seviyeler n'in 10, 9, …, 1 katı diye iner. Azalma geometrik değil, birer birer olduğu için toplam yine en büyük seviye çarpı seviye sayısı mertebesindedir; log'un üssü bu yüzden bir artar.” Kuralı ezberlemeye gerek kalmaz."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Teoremin uygulanmadığı yerler, üçüncü madde",
+   "alinti": "Bu boşluğu kapatan genelleştirme **Akra-Bazzi formülüdür** ve bu yineleme için Θ(n log log n) verir.",
+   "sorun": "Cevap, açıklanmayan bir formülden hazır geliyor. Yazının girişteki iddiası, teorem susunca geriye yöntemlerin kaldığıydı; burada hiçbiri denenmiyor. Oysa ağaç bu toplamı iki satırda veriyor.",
+   "kanit": "i. seviyenin işi 2ⁱ · (n/2ⁱ)/log₂(n/2ⁱ) = n/(L − i), L = log₂ n. Toplam n(1/L + 1/(L − 1) + ⋯ + 1/2 + 1), artı yapraklar için n. Parantez içi ln L gibi büyür, sonuç n log log n. Kodla T(n)/n = 1 + (1 + 1/2 + ⋯ + 1/L) eşitliği tam tuttu; n = 2²⁰'de 4,60.",
+   "oneri": "Ağacı burada kullan: “n = 2²⁰ iken kökte n/20, altında n/19, …, yaprakların hemen üstünde n birim iş var. Toplam n(1 + 1/2 + ⋯ + 1/20). Bu toplam, terim sayısının logaritması gibi büyür; terim sayısı log₂ n olduğu için sonuç n log log n'dir.” Akra-Bazzi tek cümleyle kalabilir: boyları farklı parçaları da çözen daha genel formül."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Teoremin uygulanmadığı yerler, son paragraf",
+   "alinti": "çünkü en alttaki işin sabit bir katıyla çarpılması asimptotik sınıfı bozmaz",
+   "sorun": "Gerekçe, sorulan değişikliği açıklamıyor: T(1)'i 0'dan 1'e çıkarmak bir sayıyı sabit katıyla çarpmak değildir, yaprak başına bir birim eklemektir. Bu ekleme zararsızdır, çünkü yaprakların bir üst seviyesi zaten aynı mertebede iş yapar. Çağrı dışında hiç iş yoksa bu dayanak kalkar ve cümle yanlış olur.",
+   "kanit": "n = 1024: 4T(n/2) + n, T(1) = 0 ile 1.047.552, T(1) = 1 ile 2.096.128 (n² − n ile 2n² − n), sınıf aynı. 2T(n/2) ise 0 ile 1.024. MCS 21.4.2 (s. 884–885, https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf, erişim 23 Aralık 2026) bu istisnayı söylüyor; yazıda düşmüş.",
+   "oneri": "“T(1)'i 0'dan 1'e çıkarmak yaprak başına bir birim ekler. Yaprakların hemen üstündeki seviye zaten aynı mertebede iş yaptığı için sınıf değişmez. İstisna, hiç ek işi olmayan T(n) = 2T(n/2): T(1) = 0 ise sonuç 0, 1 ise n'dir.” Sayıyla: 2T(n/2) + n, n = 64 için T(1) = 1 ile 448, T(1) = 0 ile 384 verir; aradaki 64, yaprakların birer birimidir."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Özyinelemenin faturası, 1. paragraf",
+   "alinti": "Özyinelemeli bir algoritmanın maliyetini yazmak kolaydır.",
+   "sorun": "Kolay denen adım hiç gösterilmiyor. Bağıntıların hepsi hazır geliyor; okur koda bakıp a'yı, b'yi ve g(n)'i nasıl okuyacağını öğrenemiyor. En kolay yapılan hata da burada: aynı parçayı iki kez çağırmak ile bir kez çağırıp saklamak farklı bağıntılardır. Tanım, durma değerini de anmıyor; T(1) verilmeden bağıntı bir dizi tanımlamaz.",
+   "kanit": "Python'da sayıldı, n = 1024: “return f(n//2) + f(n//2)” 2.047 çağrı, “y = f(n//2); return y + y” 11 çağrı yapıyor. İkisi de 1.024 döndürüyor; bağıntılar 2T(n/2) + 1 ve T(n/2) + 1.",
+   "oneri": "Girişe bu iki işlevi koy ve okuma kuralını yanında söyle: a, gövdenin bir çalışmasında yapılan özyinelemeli çağrı sayısı; n/b, çağrıya verilen parçanın boyu; g(n), çağrıların dışında kalan iş; bir de durma değeri. Kod dört satırdır ve yazının “alt problem sayısı” dediği şeyi elle tutulur yapar."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "orta",
+   "yer": "Master Teoremi, “İkinci ve üçüncü satırın karşılaştırması” paragrafı",
+   "alinti": "iki yarının konveks kabuklarını birleştirirken bütün nokta çiftlerine bakan naif yöntem",
+   "sorun": "“Konveks kabuk” seride ilk kez burada geçiyor ve açıklanmıyor. Okur, iki yazı sonra öğreneceği bir problemin üzerinden karşılaştırma izliyor; BOUN 20'nin bulgusu da erkenden söyleniyor.",
+   "kanit": "1–17. yazılarda “konveks” hiç geçmiyor. BOUN 20 terimi tanımlıyor ve aynı Θ(n²) yerine Θ(n log n) karşılaştırmasını kendi örneği olarak kuruyor.",
+   "oneri": "Bilinen örneğe geç: birleştirmeli sıralamada iki sıralı yarıyı iki parmakla birleştirmek en çok n − 1 karşılaştırma ister; aynı işi eklemeli sıralamaya bırakmak en kötü durumda n²/4'ten fazla (n = 64'te 63'e karşı 1.086, kodla sayıldı). a = b = 2 aynı kalır, sonuç Θ(n log n)'den Θ(n²)'ye çıkar. “İyileştirmenin tamamı birleştirme adımındadır” sonucu ve paragrafın son cümlesi kalsın."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Yineleme sezgisi: neyin önemli olduğu, 2. paragraf",
+   "alinti": "Bağıntılar birbirine çok benziyor; sonuçlar benzemiyor.",
+   "sorun": "Fark sayıyla gösteriliyor, nedeni tamamlanmıyor. “Neredeyse hiç küçülmüyor” ile 1,8 × 10¹⁹ arasındaki bağ derinliktir: iki ağaç da her seviyede ikiye katlanır, ama birinin 64 seviyesi var, ötekinin 7.",
+   "kanit": "n = 64. Hanoi'de boylar 64, 63, …, 1: 64 seviye, 2⁶⁴ − 1 düğüm, düğüm başına 1 hamle. Birleştirmeli sıralamada boylar 64, 32, …, 1: 7 seviye, 127 düğüm. Seviye seviye en çok karşılaştırma 63 + 62 + 60 + 56 + 48 + 32 = 321.",
+   "oneri": "“İkisi de her seviyede ikiye katlanır. Hanoi bunu 63 kez yapar, birleştirmeli sıralama 6 kez.” cümlesini ekle. Karşıtlık yazının en çarpıcı yeri: girişe alınırsa hatırlatma paragrafının yerini doldurur, bu bölüm de onu açıklayarak kapanır."
+  },
+  {
+   "tur": "sekil_kusuru",
+   "onem": "orta",
+   "yer": "Şekil 2, ortadaki üçgen",
+   "alinti": "Ortadaki üçgende yukarıdan aşağıya beş yatay çizgi eşit kalınlıkta çizilmiş ve seviyelerin dengede olduğu belirtilmiş",
+   "sorun": "Altında “her seviyede eşit” yazan üçgende çizgiler aşağı indikçe uzuyor. Uzunluğu iş diye okuyan biri işin yapraklara doğru arttığını görür; eşit olan yalnız kalınlık. Sol ve sağ üçgen de oranı göstermiyor: koyu şerit var, ama öteki seviyelerin ne kadar az iş yaptığı görünmüyor.",
+   "kanit": "master-teoremi-uc-durum.svg okundu: beş çizginin uzunluğu 32,8, 67,2, 101,4, 135,8 ve 163,2 birim, hepsinin kalınlığı 3. Alt metin 162 sözcük; yazar rehberi en çok 120 istiyor.",
+   "oneri": "Üçgen yerine her seviyenin işini çubuk uzunluğuyla göster, n = 8 ve T(1) = 1 için: 4T(n/2) + n → 8, 16, 32, 64; 2T(n/2) + n → 8, 8, 8, 8; 2T(n/2) + n² → 64, 32, 16, 8. Altlarına toplamları yaz: 120, 32, 120. Birinci ile üçüncünün aynı toplama ters uçlardan vardığı şekilden okunur."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "dusuk",
+   "yer": "Özyineleme ağacı: seviye seviye topla, “Birleştirmeli sıralamada a = 2” paragrafı",
+   "alinti": "Birleştirmeli sıralamada a = 2, b = 2, g(n) = n. Seviye i'deki iş 2ⁱ · (n/2ⁱ) = n",
+   "sorun": "Bir önceki bölüm aynı algoritma için ek işi n − 1 alıp n log₂ n − n + 1 bulmuştu. Burada ek iş n oluyor, toplam da (log₂ n + 1) · n. Neden değiştiği yalnız alttaki Sesli anlat kutusunda söyleniyor; kutu çıkarsa okur aynı algoritma için iki ayrı toplamla kalır.",
+   "kanit": "n = 64 için ilk bağıntı (ek iş n − 1, T(1) = 0) 321, ikincisi (ek iş n, T(1) = 1) 448 veriyor. İkisi de Θ(n log n).",
+   "oneri": "“Burada işi kabaca sayıyoruz: n elemanı birleştirmek n birim, tek elemanlık parça 1 birim. 64 eleman için toplam 321 yerine 448 çıkar, büyüme sınıfı değişmez; karşılığında her seviye tam n olur ve toplam bir bakışta okunur.”"
+  },
+  {
+   "tur": "sekil_kusuru",
+   "onem": "dusuk",
+   "yer": "Şekil 1, yaprak satırı ve en alt satır",
+   "alinti": "Daha altta üç nokta ve en altta çok sayıda küçük kutudan oluşan bir yaprak sırası.",
+   "sorun": "Yaprak satırında yalnız “n yaprak” yazıyor, işi yazmıyor; hizasında büyük toplam duruyor. Toplamdaki “+ 1”in yaprak seviyesi olduğu görünmüyor. En alttaki “derinlik = log_b n · yaprak sayısı = …” satırında nokta ayırma işareti, üstteki satırlarda çarpma; satır derinlik çarpı yaprak sayısı diye okunuyor.",
+   "kanit": "ozyineleme-agaci.svg içindeki yazılar okundu; aynı “·” işareti “2¹ · (n/2) = n” içinde çarpma. Alt metin 166 sözcük.",
+   "oneri": "Yaprak satırının karşısına “n · T(1) = n” yaz, toplamı bir satır aşağı al. Alttaki kuralı ikiye böl: “derinlik: log_b n” ve “yaprak sayısı: a^(log_b n) = n^(log_b a)”. Kutuların her seviyede yarı genişlikte çizilmesi kalsın."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "dusuk",
+   "yer": "Açarak çözmek, son paragraf; Yineleme sezgisi, 2. paragraf",
+   "alinti": "n = 64 için toplam yalnızca 321 karşılaştırmadır … birleştirmeli sıralama 321 karşılaştırma yapar",
+   "sorun": "321 en kötü durumdur; iki cümle de her girdide bu kadar yapılıyormuş gibi. Yazı bunu yalnız ilk kutunun son cümlesinde söylüyor.",
+   "kanit": "Çalıştırıldı, n = 64: sıralı girdide 192, rastgele girdide ortalama yaklaşık 305 (300 deneme), kurulmuş en kötü girdide 321. n ≤ 8 için bütün sıralamalar denendi; 2, 4 ve 8 elemanda en büyükler 1, 5 ve 17.",
+   "oneri": "İki yerde de “en çok 321”. Bağıntı kurulurken bir kez söyle: “T(n), en kötü girdideki karşılaştırma sayısı olsun.”"
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "dusuk",
+   "yer": "Teoremin uygulanmadığı yerler, son paragraf",
+   "alinti": "çözüm **tabana yuvarlamalardan da bağımsızdır** … Bu yüzden yinelemeler yuvarlamasız yazılır; kaybedilen bir şey yoktur.",
+   "sorun": "⌈n/2⌉ tavana yuvarlamadır. Kaybolan bir şey de var: “Açarak çözmek” bölümünde övülen tam sayı. n ikinin kuvveti değilken n log₂ n − n + 1 doğru sonucu vermez.",
+   "kanit": "T(⌈n/2⌉) + T(⌊n/2⌋) + n − 1 kodla çözüldü: n = 1000 için 8.977 (formül 8.966,8), n = 1500 için 14.453 (formül 14.327,1). Tam çözüm de kısa: n⌈log₂ n⌉ − 2^⌈log₂ n⌉ + 1, n = 1, …, 20.000'in hepsinde tuttu (kendi denemem).",
+   "oneri": "“Yuvarlamalar büyüme sınıfını değiştirmez, yalnız tam sayıyı kaydırır: 1000 eleman için en çok 8.977 karşılaştırma gerekir, formül 8.967 der.” Son yan cümle çıksın."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "dusuk",
+   "yer": "Yineleme sezgisi: neyin önemli olduğu, son paragraf",
+   "alinti": "Yani a 1,99'dan 2,01'e giderken çözümün **biçimi** iki kez değişir … a = 2'deki fazladan 0,1 … n büyüdükçe yavaşça 2'ye iner",
+   "sorun": "Sınıf için doğru, maliyet için yanıltıcı: a bir parça sayısıdır, 1,99 olmaz; eldeki n'lerde üç sonuç da birbirine çok yakındır. Son cümlede özne kaymış: 2'ye inen fazladan 0,1 değil, katlama oranıdır; fazlalık 0'a iner.",
+   "kanit": "T(n)/n hesaplandı: a = 1,99, 2 ve 2,01 için n = 2²⁰'de 18,2, 19,0 ve 19,9; n = 2¹⁰⁰'de 78, 99 ve 128. Katlama oranı 2k/(k − 1): k = 20'de 2,105, k = 1000'de 2,002. a = 1, 2, 3 için verilen kapalı ifadeler ve oranlar doğru.",
+   "oneri": "Kesirli a çıksın, tam sayılı karşılaştırma kalsın: parça sayısı bir, iki, üç olunca girdiyi ikiye katlamak maliyeti yaklaşık 2, 2,1 ve 3 katına çıkarıyor. Son cümle: “Oran n büyüdükçe 2'ye yaklaşır; logaritma çarpanı katlamada yalnız bu kadar görünür.”"
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "dusuk",
+   "yer": "Mülakatta nasıl görünür, üçüncü hata",
+   "alinti": "derinlik log_b n'dir, yaprak sayısı n^(log_b a); ikisi yalnızca özel durumlarda birbirine benzer",
+   "sorun": "Böyle bir özel durum yok: derinlik logaritmadır, yaprak sayısı ya 1 ya da n'in bir kuvvetidir. Okur hangi özel durumun kastedildiğini arar.",
+   "kanit": "n = 2²⁰, b = 2 için derinlik hep 20; yaprak sayısı a = 1, 2, 3 iken 1, 1.048.576 ve 3.486.784.401.",
+   "oneri": "“n = 2²⁰ iken derinlik 20, ikili ağacın yaprağı 1.048.576'dır. İlki kaç seviye toplayacağını, ikincisi en altta kaç birim iş olduğunu söyler.”"
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "dusuk",
+   "yer": "Özyinelemenin faturası, 2. paragraf",
+   "alinti": "Bu seride iki tanesini zaten yazdık ve ikisini de çözdük … çözümünü \"özyineleme ağacıyla görülür\" diyerek elle gösterdik",
+   "sorun": "Seride yazılan bağıntı iki tane değil: sıralama yazısı T(n) = T(n − 1) + Θ(n)'i de yazıp Θ(n²) diye çözüyor. Tırnak içindeki söz de o yazıda böyle geçmiyor.",
+   "kanit": "BOUN 15'te T(n) = T(n − 1) + Θ(n) 32, 34 ve 58. satırlarda. 44. satırdaki cümle “Özyineleme ağacıyla görmek en temizidir”.",
+   "oneri": "Paragraf zaten çıkmalı (kalıplara bak). Bir gönderme kalacaksa tırnaksız ve sayısız olsun."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "dusuk",
+   "yer": "Teoremin uygulanmadığı yerler, birinci madde",
+   "alinti": "Seçmeli ve eklemeli sıralamanın karesel çıkması bu bağıntıdandır.",
+   "sorun": "Seçmeli sıralamada her girdide, eklemeli sıralamada yalnız en kötü durumda doğru. BOUN 15 bu farkı özellikle kuruyor.",
+   "kanit": "BOUN 15, 32. satır: seçmeli sıralamanın maliyeti “girdiden bağımsızdır”. 34. satır: eklemeli “en kötü durumda Θ(n²)”, “Ama burada girdi önemlidir”.",
+   "oneri": "“Seçmeli sıralama her girdide, eklemeli sıralama en kötü durumda bu bağıntıyla karesel çıkar.”"
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Teoremin uygulanmadığı yerler, üçüncü madde",
+   "alinti": "logaritma her kuvvetten yavaş büyür — önceki makaledeki lemma tam olarak burada iş görüyor",
+   "sorun": "Önceki yazıda bu sonucun adı lemma değil. Orada “sayma lemması” diye anılan şey, h yükseklikli bir ikili ağacın en fazla 2ʰ yaprağı olmasıdır; okur yanlış yere döner.",
+   "kanit": "BOUN 17, 84. satır: her ε > 0 için log n = o(nᵋ), “üç temel sonuç”tan biri. 96. satır: “Birinci parça bir sayma lemmasıdır.”",
+   "oneri": "“Önceki yazıda gördüğün log n = o(nᵋ) sonucu burada iş görüyor.”"
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "dusuk",
+   "yer": "Mülakatta nasıl görünür, 1. paragraf",
+   "alinti": "Sonucu Θ ile ver, O ile değil; önceki makaledeki ayrım burada iş görüyor.",
+   "sorun": "Koşulsuz söylenmiş. Bağıntı bir eşitlikse ve ek iş Θ ile biliniyorsa doğru. Elindeki yalnız bir üst sınırsa (T(n) ≤ …, ek iş O(n)) sonuç da O ile yazılır. Yazının medyan örneğinde tümevarım yalnız T(n) ≤ c·n'i ispatlıyor.",
+   "kanit": "Teoremde durum 2, g için Θ istiyor; g(n) = O(n) bilgisi ona yetmez. Medyanda alt sınır gösterilmiyor, oysa kök tek başına Θ(n) iş yaptığı için bir cümlede çıkar.",
+   "oneri": "“Bağıntı eşitlikse ve ek işi Θ ile biliyorsan Θ yaz; elindeki yalnız üst sınırsa O yaz.” Medyan maddesinin sonuna: “Kök tek başına Θ(n) iş yaptığı için alt sınır da hazırdır.”"
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "dusuk",
+   "yer": "Özyinelemenin faturası, 3. paragraf",
+   "alinti": "bir yinelemeyi **çözmek**, onu kapalı bir ifadeye",
+   "sorun": "“Kapalı ifade” seride ilk kez burada geçiyor ve açıklanmıyor; yazı sözü beş kez daha kullanıyor. İngilizcesi ancak yazının sonundaki listede ve eşleştirilmeden veriliyor.",
+   "kanit": "1–17. yazılarda “kapalı ifade” hiç geçmiyor. Bu yazının gövdesinde altı, kaynakçasında bir geçiş sayıldı.",
+   "oneri": "“kapalı bir ifadeye (closed form), yani önceki terimleri hesaplamadan doğrudan n'den bulunan bir formüle”."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "dusuk",
+   "yer": "Teoremin uygulanmadığı yerler, ikinci madde",
+   "alinti": "Doğrusal zamanlı medyan bulma algoritmasının maliyeti kabaca T(n) = T(n/5) + T(7n/10) + Θ(n) biçimindedir",
+   "sorun": "Medyanın ne olduğu ve n/5 ile 7n/10'un nereden geldiği söylenmiyor. Örneğin bu yazıdaki işi yalnız “iki farklı boy”; ispatı BOUN 20'de yeniden yapılıyor.",
+   "kanit": "1–17. yazılarda “medyan” geçmiyor. BOUN 20 payları beşerli gruplardan türetiyor, aynı 9/10 toplamını ve aynı T(n) ≤ c·n tahminini kuruyor.",
+   "oneri": "“Bir dizinin ortadaki değerini, yani medyanını doğrusal sürede bulan bir algoritma iki parçayla çalışır: biri n/5, öteki 7n/10 boyunda. Bu payların nereden geldiği algoritmanın kendi konusu.” c ≥ 10s ağaçtan da okunur: birinci seviyenin işi kökün 9/10'u, toplam en çok s·n/(1 − 0,9) = 10·s·n. BOUN 20 “sustuğu yerler” diye buraya dönüyor, örnek kalsın."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Master Teoremi, 1. paragraf; Kaynakça, son madde",
+   "alinti": "Bu teorem, CMPE300'ün resmî ders çıktılarında adıyla anılan araçtır … bu makalenin resmî dayanağı odur",
+   "sorun": "İlk cümle doğru, ama okurun bugünkü sorusuna, “sınavda var mı?”ya cevap gibi duruyor. Sınavın algoritma başlığı CMPE300'e değil CMPE250 izlencesine bağlı ve orada teoremin adı geçmiyor.",
+   "kanit": "https://cmpe.bogazici.edu.tr/courses/cmpe300/ (erişim 23 Aralık 2026): “Course Learning Outcomes” başlığı master theorem'i sayıyor. https://cmpe.bogazici.edu.tr/graduate/ms-program/: sınav konularında CMPE300 yok. CMPE250 (ders 1336) algoritma analizi, sıralama ve tasarım tekniklerini, CMPE220 (ders 1172) bir hafta özyinelemeyi sayıyor.",
+   "oneri": "Cümle gövdeden çıksın. Kaynakça maddesi kalırsa doğru söylesin: “Bölümün algoritma analizi dersi teoremi adıyla anıyor; sınavın bağlandığı CMPE250 izlencesi yalnız algoritma analizi diyor.”"
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Frontmatter, summary (kart özeti)",
+   "alinti": "teoremin uygulanamadığı yineleme biçimleri ve alt problem boyutunun ek işten neden daha belirleyici olduğu",
+   "sorun": "Kart özeti bölümleri sıralıyor ve düzeltilmesi gereken kuralı yineliyor.",
+   "kanit": "51 sözcük sayıldı. Standart, kısa tanıtımın bir iki cümle olmasını ve öğretmemesini istiyor.",
+   "oneri": "Soruyu tanıtan iki cümle yeter, ör. “Birbirine çok benzeyen iki bağıntı bambaşka hızlarda büyüyebilir. Kendini çağıran bir algoritmanın maliyetini, işin hangi seviyede biriktiğine bakarak bulmanın yolu.”"
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Tahmin et ve tümevarımla doğrula, son paragraf; Yineleme sezgisi, 1. paragraf",
+   "alinti": "Mülakatta tümevarım tıkandığında ilk refleks … mülakatta bir yinelemeye bakar bakmaz cevabı kestirmeyi sağlar",
+   "sorun": "İki cümle de anında cevap beklenen, karşılıklı konuşulan bir sınavı varsayıyor. Kâğıtta hızlı kestirimin işi başka: bulduğun sonucu denetlemek.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026): bütün adaylar yazılı sınava giriyor. Sözlü yalnız doktorada, yazılıyı geçene (https://cmpe.bogazici.edu.tr/graduate/phd-program/).",
+   "oneri": "“Mülakatta” sözü iki yerden de çıksın. Kestirimin yeni gerekçesi: “Çözmeden önce cevabı kestir; sonunda bulduğunla tutmuyorsa hatayı aramaya oradan başla.”"
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Özyineleme ağacı, 1. paragraf; iki Sesli anlat kutusu",
+   "alinti": "tahtada anlatmaya en uygun olanıdır … yinelemesini tahtada nasıl çözersin? Doksan saniye. … teoremi nasıl hatırlıyorsun? Doksan saniye.",
+   "sorun": "Tahta ve doksan saniye sözlü sınavın koşulları. Yazılı yanıtta ağacın üstünlüğü kolay anlatılması değil, hesabın satır satır görünmesidir.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ ve https://adaylar.bogazici.edu.tr/tr-TR/Sayfa/Basvuru/Lisansustu/Bilgisayar_Muhendisligi (erişim 23 Aralık 2026): yüksek lisansta yalnız yazılı sınav, üç saat, altı soru.",
+   "oneri": "“…ve hesabı seviye seviye kâğıda döker.” Kutular için kalıplardaki karara bak."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Master Teoremi, düzenlilik denetimi ve sürüm farkı paragraflarının ilk cümleleri",
+   "alinti": "çünkü mülakatta atlanan yer tam olarak orasıdır … mülakatçının ezberindeki teorem seninkiyle aynı olmayabilir",
+   "sorun": "Karşında bir görüşmeci yok; “atlanan yer” sözünün de kaynağı yok. Denetimin asıl nedeni sınav alışkanlığı değil, koşul tutmazsa sonucun yanlış çıkabilmesidir.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026). Koşul tutmadığında sonucun bozulduğu örnek yukarıda: g(32) = 32, T(32) = 315.",
+   "oneri": "“…denetleyelim, çünkü tutmazsa durum 3'ün cevabı yanlış olabilir” ve “Çalıştığın kitaptaki teorem bundan dar olabilir” de. Hangi biçimi kullandığını yazma öğüdü yazılı yanıtta da doğru, kalsın."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Mülakatta nasıl görünür, 3. paragraf",
+   "alinti": "Takip zinciri çoğu zaman üç halkadır: \"Bu yinelemenin çözümü ne?\" → \"Teorem burada neden uygulanıyor, hangi koşulu sağlıyorsun?\"",
+   "sorun": "Ardından soru soran kimse yok; “çoğu zaman üç halka” sözünün kaynağı da yok.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026); bölüm örnek soru yayımlamıyor.",
+   "oneri": "Üç soru yanıtın üç satırı olsun: çözüm, sağlanan koşul, bağıntı biraz değişirse ne olacağı. Üçüncü satır, bölüm için önerilen üç kısa bağıntıya dönsün."
+  }
+ ],
+ "hesaplar": [
+  {
+   "alinti": "İlk terimler 1, 3, 7, 15, 31, 63. Desen açık",
+   "yeniden": "T(1) = 1, T(n) = 2T(n − 1) + 1 kodla yürütüldü: 1, 3, 7, 15, 31, 63 = 2ⁿ − 1.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "T(n) = 2T(n − 1) + 1 = 2(2ⁿ⁻¹ − 1) + 1 = 2ⁿ − 1.",
+   "yeniden": "2ⁿ − 2 + 1 = 2ⁿ − 1.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "T(64) = 2⁶⁴ − 1 = 18.446.744.073.709.551.615, yani yaklaşık 1,8 × 10¹⁹ hamle",
+   "yeniden": "Tam sayı aritmetiğiyle aynı; 1,845 × 10¹⁹.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "T(n) = 2T(n − 1) + 1 ≤ 2 · 2ⁿ⁻¹ + 1 = 2ⁿ + 1.",
+   "yeniden": "n = 2, …, 5'te hedef 2ⁿ, çıkan 2ⁿ + 1; güçlü hipotezle 2ⁿ − 1 çıkıyor.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "her karşılaştırmadan sonra en az bir eleman çıktıya yazılır ve son eleman karşılaştırmasız yazılır",
+   "yeniden": "n ≤ 8 için bütün sıralamalar çalıştırıldı; birleştirme başına en çok n − 1 karşılaştırma.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "T(1) = 0, T(2) = 1, T(4) = 5, T(8) = 17, T(16) = 49",
+   "yeniden": "Bağıntıdan aynı. Gerçek sıralamada en kötü sayılar da 1, 5, 17 (bütün sıralamalar) ve 49 (kurulmuş en kötü girdi).",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "= 16T(n/16) + (n − 8) + (n − 4) + (n − 2) + (n − 1)",
+   "yeniden": "8 · (n/8 − 1) = n − 8; dört satırın her biri n = 16, …, 2¹⁴ için sayıyla tuttu.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "T(n) = 2ᵏ · T(n/2ᵏ) + k·n − (2ᵏ − 1).",
+   "yeniden": "n = 2¹, …, 2¹⁴ ve 0 ≤ k ≤ log₂ n için hepsi tuttu; k'dan k + 1'e cebirle de geçiyor.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "**T(n) = n · log₂ n − n + 1.**",
+   "yeniden": "n = 2⁰, …, 2¹⁰ için bağıntıyla aynı. Yalnız ikinin kuvvetlerinde tam; n = 1000'de gerçek değer 8.977, formül 8.966,8.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "n = 1024 için 10.240 − 1.024 + 1 = 9.217",
+   "yeniden": "9.217. Kurulmuş en kötü girdiyle çalıştırılan sıralama da 9.217 karşılaştırma yaptı.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "n = 64 için toplam yalnızca 321 karşılaştırmadır",
+   "yeniden": "64 · 6 − 64 + 1 = 321, ama en kötü durum. Sıralı girdide 192, rastgele girdide ortalama yaklaşık 305.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Seviye sayısı log₂ n + 1 olduğu için toplam Θ(n log n) çıkar.",
+   "yeniden": "n = 1024, T(1) = 1: 11 seviyenin her biri 1.024, toplam 11.264 = n log₂ n + n.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "ardışık iki seviyenin toplamları arasındaki oran a/bᵈ'dir ve sabittir",
+   "yeniden": "aⁱ⁺¹(n/bⁱ⁺¹)ᵈ / (aⁱ(n/bⁱ)ᵈ) = a/bᵈ.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "n²/2ⁱ; oran 1/2, toplam 2n²'nin altında kalır, sonuç Θ(n²)",
+   "yeniden": "n = 1024: 2.096.128 = 2n² − n < 2.097.152.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "oran 2, toplam son seviyeye yakınsar ve n² mertebesine çıkar",
+   "yeniden": "Toplam 2n² − n, son seviye n²; oran 2'ye yaklaşıyor (n = 1024'te 1,999). “n² mertebesi” doğru, “son seviyeye yakınsar” yanlış.",
+   "sonuc": "yanlis"
+  },
+  {
+   "alinti": "k = log₂ n, T(1) = 1 koyunca ağaçtaki toplamın aynısı, n log₂ n + n olur",
+   "yeniden": "n = 2⁰, …, 2¹⁹ için bağıntıyla aynı.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "| T(n) = 3T(n/2) + Θ(n) | n^1,585 | Θ(n) | 1 | Θ(n^log₂3) |",
+   "yeniden": "log₂ 3 = 1,58496. n = 1024, T(1) = 1 için 3¹¹ − 2¹¹ = 175.099. Öteki dört satırın üssü, durumu ve sonucu da doğru.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "2 · (n/2)² = n²/2 ve bu, c = 3/4 alınırsa c · g(n) = 3n²/4'ten küçüktür",
+   "yeniden": "1/2 < 3/4 < 1; koşul sağlanıyor.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "dolayısıyla g(n/2) = (n/2) · 3 = 3n/2 ve g(n) = n",
+   "yeniden": "cos(n/2) = −1 için doğru. Tam sayılarda g(n/2)/g(n) en çok 1,4999999997 (n = 103.993, n ≤ 200.000 arasında).",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "9c·n/10 + s·n elde edilir ve bu, c ≥ 10s seçilirse c·n'i aşmaz",
+   "yeniden": "9c/10 + s ≤ c ⇔ c ≥ 10s. Ağaçtan da aynı: s/(1 − 0,9) = 10s. s = 1 ve n < 10 için T(n) = n alınınca T(n)/n, n = 10²'den 10⁷'ye 4,08'den 9,05'e çıkıyor, 10'u aşmıyor.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "hiçbir ε > 0 için n/log n = O(n^(1−ε)) olmaz",
+   "yeniden": "Oran nᵋ/log n sınırsız büyür.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "bu yineleme için Θ(n log log n) verir",
+   "yeniden": "T(n)/n = 1 + (1 + 1/2 + ⋯ + 1/log₂ n) kodla tam tuttu: n = 2¹⁰'da 3,93, 2²⁰'de 4,60, 2⁴⁰'ta 5,28.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "T(1)'in 0 mı 1 mi olduğu sonucu değiştirmez",
+   "yeniden": "4T(n/2) + n için n = 1024'te 1.047.552 ile 2.096.128, sınıf aynı. 2T(n/2) için 0 ile 1.024. Çağrı dışında iş varsa doğru, hiç yoksa yanlış.",
+   "sonuc": "belirsiz"
+  },
+  {
+   "alinti": "1 + 2 + ⋯ + n = Θ(n²) elde edersin",
+   "yeniden": "n(n + 1)/2; n = 64 için 2.080.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "a < 2 için çözüm Θ(n), a = 2 için Θ(n log n), a > 2 için Θ(n^(log₂ a))",
+   "yeniden": "Durum 3, 2 ve 1. a = 1, 2, 3 için kapalı ifadelerle de uyumlu.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "a = 1 için 2n − log₂ n − 2, a = 2 için yukarıdaki n log₂ n − n + 1, a = 3 için (3/2) · 3^(log₂ n) − 2n + 1/2",
+   "yeniden": "T(1) = 0 ile n = 2⁰, …, 2¹¹ için üçü de bağıntıyla aynı.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "a = 2 için yaklaşık 2,1 katına (k = log₂ n iken oran yaklaşık 2k/(k − 1) = 40/19), a = 3 için 3 katına",
+   "yeniden": "n = 2²⁰'den 2²¹'e gerçek oranlar 2,00001, 2,10526 ve 3,0004; 40/19 = 2,10526.",
+   "sonuc": "dogru"
+  }
+ ],
+ "iddialar": [
+  {
+   "alinti": "21.1 Hanoi kulelerinin T(n) = 2T(n − 1) + 1 bağıntısının tahmin-ve-doğrula ile çözülmesi (Sav 21.1.1)",
+   "kaynak": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf (s. 867, erişim 23 Aralık 2026)",
+   "durum": "dogrulandi",
+   "bulgu": "Bağıntı, tahmin ve tümevarım ispatı aynı; 64 disk örneği de orada."
+  },
+  {
+   "alinti": "21.1.1 \"The Upper Bound Trap\": T(n) ≤ 2ⁿ hipotezinin tümevarımda tıkanması",
+   "kaynak": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf (21.1.1, s. 868, erişim 23 Aralık 2026)",
+   "durum": "dogrulandi",
+   "bulgu": "Aynı başarısız ispat var ve ancak daha güçlü bir hipotezle yürüdüğü söyleniyor. İddianın yanlış olabileceği hâl orada da ele alınmıyor."
+  },
+  {
+   "alinti": "21.1.2 açarak çözme yönteminin üç adımı",
+   "kaynak": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf (s. 868–870, erişim 23 Aralık 2026)",
+   "durum": "dogrulandi",
+   "bulgu": "Üç adım var: açıp desen bulmak, deseni bir kez daha açarak doğrulamak, bilinen ilk değerlere inmek. Yazı ikinci adımı atlıyor."
+  },
+  {
+   "alinti": "birleştirmeli sıralamanın en fazla n − 1 karşılaştırmayla birleştirmesi",
+   "kaynak": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf (21.2, s. 870–873, erişim 23 Aralık 2026)",
+   "durum": "dogrulandi",
+   "bulgu": "T(n) orada en çok karşılaştırma sayısı olarak tanımlı; n log n − n + 1 sonucu aynı."
+  },
+  {
+   "alinti": "durum 2, herhangi bir k ≥ 0 için logᵏ n çarpanına izin verir",
+   "kaynak": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf (Teorem 21.4.2, s. 887, erişim 23 Aralık 2026)",
+   "durum": "dogrulandi",
+   "bulgu": "Üç durum ve düzenlilik koşulu (kesin eşitsizlikle) yazıdakiyle aynı. Sabitlerin pozitif, g'nin negatif olmaması koşulu aynı bölümün başındaki genel tanımda duruyor; yazıya taşınmamış."
+  },
+  {
+   "alinti": "bu baskıda Teorem 4.1'in durum 2'si lgᵏ n çarpanına, k ≥ 0, izin verir",
+   "kaynak": "https://ajdillhoff.github.io/notes/master_theorem (CLRS 4. baskıya dayanan ders notu, erişim 23 Aralık 2026)",
+   "durum": "dogrulandi",
+   "bulgu": "Teorem 4.1 dördüncü baskıdan aktarılıyor: a > 0, b > 1 sabit, durum 2'de k ≥ 0, düzenlilik ≤ ile. Kitabın kendisi açılamadı; doğrulama dolaylı."
+  },
+  {
+   "alinti": "üçüncü baskıya göre durum 2 ile 3 arasındaki boşluğa düşer ve kitap \"teorem uygulanmaz\" der",
+   "kaynak": "https://www.cse.sc.edu/~fenner/csce750/OKane-Fall-2020/notes-recurrences.pdf ve https://ranger.uta.edu/~huang/teaching/CSE5311/CSE5311_Lecture4.pdf (erişim 23 Aralık 2026)",
+   "durum": "dogrulandi",
+   "bulgu": "İki ders notu da CLRS'in üçüncü baskısına dayanarak durum 2'yi yalnız k = 0 ile veriyor ve 2T(n/2) + n lg n için teoremin uygulanmadığını yazıyor. Doğrulama dolaylı."
+  },
+  {
+   "alinti": "\"polinom olarak sınırlı fonksiyonların çoğunun\" bunu sağladığı notu",
+   "kaynak": "https://mitpress.mit.edu/9780262033848/introduction-to-algorithms/ (erişim 23 Aralık 2026)",
+   "durum": "dogrulanamadi",
+   "bulgu": "Yayınevi sayfası 403 verdi, kitabın metnine ulaşılamadı. Not gövdede kullanılmıyor; Kaynakça'dan çıkabilir."
+  },
+  {
+   "alinti": "kitap \"teorem uygulanmaz\" der; dördüncü baskıya göre k = 1 ile durum 2'dir ve sonuç Θ(n log² n)'dir",
+   "kaynak": "https://people.csail.mit.edu/thies/6.046-web/master.pdf (soru 6) ve https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/1869dbf640ded6b31f1bd369d2001ef5_MIT6_006S20_r03.pdf (erişim 23 Aralık 2026)",
+   "durum": "dogrulandi",
+   "bulgu": "İki MIT belgesi de 2T(n/2) + n log n için n log² n sonucunu veriyor. Kendi seviye toplamım da aynı: n(1 + k(k + 1)/2), k = log₂ n."
+  },
+  {
+   "alinti": "T(n) = T(n/2) + n(2 − cos n) yinelemesinde g(n) ≥ n olduğu için polinom koşulu ε = 1 ile sağlanır",
+   "kaynak": "https://people.csail.mit.edu/thies/6.046-web/master.pdf (soru 22, erişim 23 Aralık 2026)",
+   "durum": "dogrulandi",
+   "bulgu": "Aynı bağıntı, aynı 3/2 oranı ve “uygulanmaz” cevabı var. Yazı bu kaynağı vermiyor; sonucun yine de Θ(n) olduğunu ikisi de söylemiyor."
+  },
+  {
+   "alinti": "iki yarının konveks kabuklarını birleştirirken bütün nokta çiftlerine bakan naif yöntem T(n) = 2T(n/2) + Θ(n²) verir",
+   "kaynak": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/7463c413c944ed72b46a3c3d02b49448_MIT6_046JS15_lec02.pdf (erişim 23 Aralık 2026)",
+   "durum": "dogrulandi",
+   "bulgu": "İki birleştirmenin bağıntıları ve sonuçları aynı."
+  },
+  {
+   "alinti": "Doğrusal zamanlı medyan bulma algoritmasının maliyeti kabaca T(n) = T(n/5) + T(7n/10) + Θ(n) biçimindedir",
+   "kaynak": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/7463c413c944ed72b46a3c3d02b49448_MIT6_046JS15_lec02.pdf (erişim 23 Aralık 2026)",
+   "durum": "dogrulandi",
+   "bulgu": "Kaynakta yuvarlama ve + 6 terimiyle; Master Teoreminin uygulanmadığı, n/5 + 7n/10 < n sezgisi ve T(n) ≤ c·n tümevarımı orada. “Kabaca” kaydı doğru."
+  },
+  {
+   "alinti": "n yaprak taşıması, seviye i'de 2ⁱ düğüm bulunması ve her düğümde O(n/2ⁱ) iş yapılması",
+   "kaynak": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/6d1ae5278d02bbecb5c4428928b24194_MIT6_006S20_lec3.pdf (erişim 23 Aralık 2026)",
+   "durum": "dogrulandi",
+   "bulgu": "Ağaç anlatımı aynı."
+  },
+  {
+   "alinti": "algoritmanın performansını, çağrı başına yapılan iş değil, alt problemlerin sayısı ve boyutu belirler",
+   "kaynak": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf (21.5, s. 888–889, erişim 23 Aralık 2026)",
+   "durum": "yanlis",
+   "bulgu": "Kaynak “usually” diyor ve kuralı, dördü de iki parçalı dört bağıntıdan çıkarıyor. Kayıtsız hâli teoremin üçüncü durumuyla çelişiyor."
+  },
+  {
+   "alinti": "toplamsal küçülmenin üstel ve çarpımsal küçülmenin polinomsal çözüm vermesi",
+   "kaynak": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf (21.5, s. 889, erişim 23 Aralık 2026)",
+   "durum": "yanlis",
+   "bulgu": "Kaynak iki yarıyı da “çoğunlukla” kaydıyla söylüyor ve hep iki parçalı örneklere bakıyor. Tek parçalı T(n − 1) + n karesel."
+  },
+  {
+   "alinti": "T(n) = aT(n/2) + n − 1 bağıntısının a < 2, a = 2 ve a > 2 için üç farklı biçime girmesi",
+   "kaynak": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf (21.5, s. 889, erişim 23 Aralık 2026)",
+   "durum": "dogrulandi",
+   "bulgu": "Aynı üç sonuç; 1,99'dan 2,01'e sözü de kaynaktan."
+  },
+  {
+   "alinti": "21.4.2 taban koşullarının ve tabana yuvarlamaların asimptotik çözümü değiştirmemesi",
+   "kaynak": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf (s. 884–885, erişim 23 Aralık 2026)",
+   "durum": "dogrulandi",
+   "bulgu": "Genel yargı doğru; kaynak 2T(n/2) bağıntısını istisna olarak veriyor, yazı vermiyor. Yuvarlama iki yönlü (taban ve tavan)."
+  },
+  {
+   "alinti": "Bu teorem, CMPE300'ün resmî ders çıktılarında adıyla anılan araçtır.",
+   "kaynak": "https://cmpe.bogazici.edu.tr/courses/cmpe300/ (erişim 23 Aralık 2026)",
+   "durum": "dogrulandi",
+   "bulgu": "Teoremin adı “Course Learning Outcomes” başlığı altında geçiyor. Ders, sınav konuları listesinde yok."
+  },
+  {
+   "alinti": "Özyinelemeli bir algoritma anlattıktan sonra gelecek doğal soru şudur",
+   "kaynak": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ ve https://adaylar.bogazici.edu.tr/tr-TR/Sayfa/Basvuru/Lisansustu/Bilgisayar_Muhendisligi (erişim 23 Aralık 2026)",
+   "durum": "eskimis",
+   "bulgu": "Yüksek lisansta yalnız yazılı bilim sınavı var: 12 soru, 6'sı çözülüyor. Sözlü yalnız doktorada, yazılıyı geçene."
+  }
+ ],
+ "kaliplar": [
+  {
+   "tur": "giris_hatirlatmasi",
+   "yer": "Özyinelemenin faturası, 2. paragraf",
+   "alinti": "Bu seride iki tanesini zaten yazdık ve ikisini de çözdük, ama kullandığımız yolları henüz genel bir yöntem olarak kurmadık.",
+   "karar": "Çıksın. Yerine iki bağıntının karşıtlığı gelsin: 2T(n − 1) + 1 ile 2T(n/2) + n − 1 neredeyse aynı görünür, n = 64 için biri 1,8 × 10¹⁹, öteki en çok 321 verir.",
+   "neden": "Üç eski yazıyı sayan hatırlatma okuru yazının sorusuna götürmüyor; BOUN 17'nin kapanışı aynı hatırlatmayı aynı sırayla yeni yapmış. Karşıtlık zaten “Yineleme sezgisi” bölümünde duruyor; girişte soruyu kendiliğinden doğurur, o bölümde cevabını bulur."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Özyinelemenin faturası, 4. paragraf",
+   "alinti": "Üç yöntem kuracağız, sonra bunların büyük kısmını tek hamlede yapan bir teoreme geçeceğiz.",
+   "karar": "Çıksın. Paragrafın ikinci cümlesindeki gerekçe “Teoremin uygulanmadığı yerler” bölümünün başına taşınsın.",
+   "neden": "Plan duyurusu; aynı planı BOUN 17'nin kapanışı da veriyor. Yöntemlerin neden gerektiğini asıl gösteren, teoremin sustuğu örnek."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Tahmin et ve tümevarımla doğrula, 2. ve 3. paragraf",
+   "alinti": "Taban durumu: T(1) = 1 = 2¹ − 1. Tümevarım adımı: T(n − 1) = 2ⁿ⁻¹ − 1 varsayımıyla",
+   "karar": "Kısalsın: tek satırlık adım kalsın ve hemen altındaki başarısız denemeyle yan yana gelsin.",
+   "neden": "Aynı bağıntının aynı ispatı BOUN 4'te adım adım var. Burada yeni olan ikinci deneme; ikisi alt alta durunca −1'in işi de görünür."
+  },
+  {
+   "tur": "yapay_merak",
+   "yer": "Tahmin et ve tümevarımla doğrula, tuzak paragrafının ilk cümlesi",
+   "alinti": "Şimdi bu yöntemin en öğretici tuzağına bakalım.",
+   "karar": "Çıksın; paragraf “Diyelim ki” ile başlasın.",
+   "neden": "Tuzağın öğretici olduğunu altındaki hesap gösteriyor, duyurusu gereksiz."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Master Teoremi, ε paragrafının son cümlesi",
+   "alinti": "Bu ayrıntı birazdan teoremin uygulanamadığı bir örnekte karşımıza çıkacak.",
+   "karar": "Çıksın.",
+   "neden": "Açıklamanın yerini duyuru tutuyor. Neden hemen burada söylenirse n/log n örneği hazırlıklı gelir."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Master Teoremi, Şekil 2'nin girişi",
+   "alinti": "Şekil 2 üç durumu yan yana koyuyor.",
+   "karar": "Cümle çıksın; şekil, durumları ağaçla eşleştiren paragrafın içinde anılsın.",
+   "neden": "Tek cümlelik paragraf bilgi vermiyor. Şekil, okur üç durumu ağaçta ararken işe yarar."
+  },
+  {
+   "tur": "kutu",
+   "yer": "Özyineleme ağacı, ilk Sesli anlat kutusu",
+   "alinti": "\"T(n) = 2T(n/2) + n yinelemesini tahtada nasıl çözersin? Doksan saniye.\"",
+   "karar": "Kutu çıksın, üç bilgisi taşınsın. “Alt problem sayısının ikiye katlanmasıyla boyutun yarıya inmesinin birbirini götürmesi” Şekil 1 paragrafına; işi n yerine n − 1, durma değerini 1 yerine 0 alınca toplamın n log₂ n + n'den n log₂ n − n + 1'e indiği, ağaç bölümünde g(n) = n denen yere; sayının en kötü durum olduğu, bağıntının kurulduğu yere.",
+   "neden": "Soru hemen üstte çözülmüş, okur bir şey tahmin etmiyor; cevap ağacı ve açılımı yeniden anlatıyor. Gövdede olmayan yalnız bu üçü. Bugünkü revizyon notu bu kutudaki düzeltmeyi anlatıyor; kutu kalkınca not da yenilenmeli."
+  },
+  {
+   "tur": "kutu",
+   "yer": "Master Teoremi, ikinci Sesli anlat kutusu",
+   "alinti": "\"Master Teoreminin üç durumunu ne belirler ve teoremi nasıl hatırlıyorsun? Doksan saniye.\"",
+   "karar": "Çıksın. Yalnız “g(n)'in sabit bir kesri kadar kalmalı” sözü, düzenlilik koşulunun gövdedeki açıklamasına geçsin.",
+   "neden": "Baştan sona gövdenin yinelemesi. “Üç durumu ayıran tek ölçüt” deyip ardından iki koşul daha eklediği için karıştırıyor da."
+  },
+  {
+   "tur": "gereksiz_tarihce",
+   "yer": "Master Teoremi, sürüm farkı paragrafı",
+   "alinti": "Bir de sürüm farkı var ve mülakatçının ezberindeki teorem seninkiyle aynı olmayabilir.",
+   "karar": "Kalsın, yarıya insin: “Bazı kitaplarda durum 2 yalnız k = 0 içindir ve T(n) = 2T(n/2) + n log n için teorem uygulanmaz yazar. Burada k = 1 ile Θ(n log² n) çıkar. Yanıtında hangi biçimi kullandığını yaz.”",
+   "neden": "Fark okurun işine yarıyor, baskı baskı karşılaştırma yaramıyor. Paragraf düzenliliği ≤ ile, teoremin ifadesi < ile yazıyor; ikisi de aynı kapıya çıkar, tek biçim seçilsin."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Teoremin uygulanmadığı yerler, son paragraf",
+   "alinti": "Son olarak iki rahatlatıcı gerçek. Böl-yönet yinelemelerinin asimptotik çözümü",
+   "karar": "İlk cümle çıksın.",
+   "neden": "İki gerçek kendi cümleleriyle geliyor; ilkinin bir istisnası olduğu için “rahatlatıcı” sözü yanıltıyor da."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Yineleme sezgisi, 1. paragraf",
+   "alinti": "Bütün bu hesapların ardından geriye kalan tek bir pratik kural var",
+   "karar": "Çıksın; bölüm Hanoi ile birleştirmeli sıralama karşılaştırmasıyla başlasın, düzeltilmiş kural karşılaştırmanın ardından gelsin.",
+   "neden": "Kuralı kanıtından önce duyuruyor, kural da bu hâliyle yanlış."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Mülakatta nasıl görünür, son paragraf",
+   "alinti": "İngilizce karşılıklar hazır olmalıdır: *recurrence (relation)*, *closed form*, *base case*, *substitution method*",
+   "karar": "Liste çıksın; her karşılık ilk geçtiği yere parantezle yazılsın: kapalı ifade (closed form), tahmin et ve tümevarımla doğrula (substitution method), özyineleme ağacı (recursion tree), düzenlilik koşulu (regularity condition).",
+   "neden": "Liste hiçbir terimi Türkçesiyle eşleştirmiyor; *substitution method*'un yazıdaki hangi yöntem olduğu anlaşılmıyor. Programın öğretim dili İngilizce olduğu için karşılıklar gerekli, sınavın dili ise yayımlanmıyor."
+  },
+  {
+   "tur": "sirada_ne_var",
+   "yer": "Sırada ne var",
+   "alinti": "Üç adımı vardır — başlatma, koruma ve sonuçlanma — ve mantık makalesinde tanımladığımız boş doğruluk kavramı, başlatma adımının neden çoğu zaman kendiliğinden sağlandığını açıklayacak.",
+   "karar": "Bölüm çıksın ya da tek cümleye insin: “Maliyeti biliyoruz; doğru sonucu verdiğini nereden biliyoruz?”",
+   "neden": "BOUN 19 aynı soruyla ve neredeyse aynı cümlelerle açılıyor. Burada üç adım ile başlatmanın nedeni de önceden söyleniyor; bu, sıradaki yazının cevabı."
+  }
+ ],
+ "sekiller": [
+  {
+   "ad": "ozyineleme-agaci.svg (Şekil 1 — Özyineleme ağacı: seviye başına iş, derinlik ve yaprak sayısı)",
+   "ogrettigi": "Kutu sayısı ikiye katlanırken genişliğin yarıya inmesiyle her satırın toplam genişliği aynı kalıyor; 2T(n/2) + n'de seviye işinin neden değişmediği gözle görülüyor.",
+   "kusur": "Yaprak satırının işi yazmıyor, toplamdaki “+ 1”in nereden geldiği görünmüyor. En altta ayırma noktası çarpma gibi okunuyor. Alt metin 166 sözcük."
+  },
+  {
+   "ad": "master-teoremi-uc-durum.svg (Şekil 2 — Master Teoreminin üç durumu: iş nerede birikiyor?)",
+   "ogrettigi": "Üç bağıntıyı işin biriktiği yerle eşleştiriyor: yaprak, her seviye, kök. Bağıntılar ve sonuçları doğru.",
+   "kusur": "“Her seviyede eşit” yazan üçgende çizgiler aşağıya doğru uzuyor (32,8'den 163,2 birime), yani artan iş gibi duruyor. Üç şekilde de seviyeler arasındaki oran görünmüyor. Alt metin 162 sözcük."
+  }
+ ],
+ "iyi_calisan": [
+  "Üst sınır tuzağı: doğru bir iddianın (T(n) ≤ 2ⁿ) tümevarımda takılması, hesabıyla. “İddia doğrudur ama tümevarım geçmiyor” ayrımı açık.",
+  "n − 1'in gerekçesi: her karşılaştırma bir eleman yazar, son eleman karşılaştırmasız yazılır.",
+  "Açılımın dört satırı. Terimler toplanmadan bırakıldığı için desen görünüyor; ardındaki dört sayılık denetim (5, 17, 49, 9.217) doğru.",
+  "Kapalı ifade ile büyüme sınıfı arasındaki fark: −n + 1 terimini sınıf atıyor, ifade tutuyor.",
+  "“Asıl güç, seviye toplamlarının hangi yönde gittiğine bakmakta” paragrafı: üç durum tek bir orandan, a/bᵈ'den çıkıyor. Teoremi anlaşılır yapan yer burası.",
+  "Aynı Θ(n²)'ye ters uçlardan varan iki örnek: 2T(n/2) + n² ve 4T(n/2) + n.",
+  "“Teoremi ezberlemek yerine ağaçla eşleştir” cümlesi; n^(log_b a)'yı yaprak sayısı, g(n)'i kökteki iş diye okutması.",
+  "Beş satırlık uygulama tablosu. Hepsi doğru, satırların sırası öğretici; BOUN 20 son satıra dayanıyor.",
+  "Polinom g için düzenliliğin kendiliğinden sağlandığının kısa gerekçesi: d > log_b a ise a/bᵈ < 1.",
+  "İkinci ve üçüncü satırı karşılaştırıp iyileştirmenin birleştirme adımında olduğunu gösteren paragraf. Örneği değişse de sonucu ve son cümlesi kalsın.",
+  "n/log n'in üç durumun her birine neden girmediğinin tek tek gösterilmesi.",
+  "Medyan bağıntısında Θ(n)'i s·n ile sınırlayıp c ≥ 10s'yi bulması.",
+  "Kendi hesabını “kendi hesabım” diye ayırması; a = 1, 2, 3 için kapalı ifadeler ve katlama oranları doğru.",
+  "Sık hataların ilk ikisi: teoremi biçime uymayan bağıntıya uygulamak ve polinomsal fark koşulunu atlamak."
+ ],
+ "ozet_notu": {
+  "cekirdek": [
+   "İlke ilk cümlede: kendini çağıran bir algoritmanın maliyetini, işin çağrı ağacında nerede biriktiği belirler; kökte mi, en alttaki parçalarda mı, yoksa her seviyede eşit mi.",
+   "Bağıntıyı okumak: a kaç çağrı yapıldığı, n/b çağrıya giden parçanın boyu, g(n) çağrıların dışında kalan iş, bir de durma değeri. Aynı yarıyı iki kez çağırmak ile bir kez çağırıp saklamak iki ayrı bağıntıdır.",
+   "Seviye toplamı: her seviyede parça sayısı a katına çıkar, parça b kat küçülür. Bir seviyenin işi, parça sayısı çarpı parça başına iştir; maliyet bu seviyelerin toplamıdır.",
+   "Üç sonucun nedeni: seviyeler sabit bir oranla azalıyorsa toplam, ilk terimin sabit bir katını aşmaz ve kök kazanır. Artıyorsa aynı şey en alttan okunur ve yapraklar kazanır. Eşitse seviye sayısıyla, yani logaritmayla çarparsın.",
+   "Kısayol, Master Teoremi: kökteki işi yaprak sayısıyla (n^(log_b a)) karşılaştır. Biri ötekinden büyükse fark n'in bir kuvveti kadar olmalı; ancak o zaman seviyeler arasındaki oran 1'den uzak, sabit bir sayıdır.",
+   "Teorem uymuyorsa bağıntıyı aç ve bulduğun deseni bir kez daha açarak doğrula ya da tahmin edip tümevarımla ispatla. Tümevarım tıkanırsa önce iddianın doğru olup olmadığına bak. Doğruysa hipotezden küçük bir terim çıkar: çıkardığın 1, iki parçada iki kez çıkar ve eklenen 1'i öder.",
+   "n − 1 ile n/2'nin farkı derinliktir. 2T(n − 1) + 1, 64 diskte 63 kez ikiye katlanır: 1,8 × 10¹⁹ hamle. 2T(n/2) + n − 1, 64 elemanda 6 kez katlanır: en çok 321 karşılaştırma. Tek çağrı varsa n − 1 üstel değildir; T(n − 1) + n yalnız kareseldir."
+  ],
+  "ornek": "n = 8 ve T(1) = 1 ile üç bağıntının seviyeleri: 2T(n/2) + n → 8, 8, 8, 8, toplam 32; 2T(n/2) + n² → 64, 32, 16, 8, toplam 120; 4T(n/2) + n → 8, 16, 32, 64, toplam 120. İkisi aynı toplama ters uçlardan varıyor. Üç durumu, oranın işini ve şekillerin öğrettiğini tek örnek taşıyor. Bu sayılar bugün tam metinde yok; özete girmeden önce oraya (tercihen Şekil 2'ye) eklenmeli. Açılış için 1,8 × 10¹⁹ ile 321 karşıtlığı uygun.",
+  "sinir": "Parçalar sabit bir oranla küçülmeli, boyları eşit olmalı, a ile b n'e bağlı olmamalı; kökteki iş yaprak sayısıyla ya aynı mertebede olmalı (en çok logaritma kuvveti kadar büyük) ya da ondan n'in bir kuvveti kadar ayrılmalı. T(n − 1) + n, n/5 ile 7n/10'luk iki parça ve 2T(n/2) + n/log n bu yüzden dışarıda kalır. Sonuncusunda, n = 2²⁰ iken seviyeler n/20, n/19, …, n diye gider ve toplamı elle alırsın. Kök kazanıyorsa bir alt seviyenin işinin kökünkinden sabit bir oranla küçük olduğuna da bakılır; g bir polinomsa bu kendiliğinden sağlanır. Bulunan şey büyüme sınıfıdır: n ikinin kuvveti değilken n log₂ n − n + 1 tam sayıyı vermez.",
+  "sonrakine_birak": "Doğruluğun nasıl gösterileceği, döngü değişmezi ve üç adımı (BOUN 19). Kazancın hangi iki yerden geldiği, üç çarpımla yapılan çarpma, matris çarpımı, konveks kabuk, medyandaki n/5 ile 7n/10'un kaynağı, küçük girdide tabana devretme (BOUN 20). Aynı parçanın yeniden hesaplanması (BOUN 22). Rastgele eksenli hızlı sıralama (BOUN 24). Özet, parça sayısını dörtten üçe indirmenin sınıfı değiştirdiğini söyleyebilir; bunu yapan yöntemi adlandırmasın."
+ },
+ "engeller": [
+  "CLRS'in iki baskısının yayınevi sayfaları (mitpress.mit.edu) otomatik isteğe 403 verdi, aşılmaya çalışılmadı. Baskı farkı üniversite ders notlarından dolaylı doğrulandı; kitabın kendi metni okunmadı. Üçüncü baskıdaki “polinom olarak sınırlı fonksiyonların çoğu” notu doğrulanamadı.",
+  "Sınavın bağlandığı izlenceler (registration.bogazici.edu.tr, ders 1336 ve 1172) betikle açılıyor. Kendi isteğim sayfanın yalnız iskeletini aldı, denediğim veri adresi 404 verdi; içerik, BOUN 1 okumasında aynı gün kaydedilen veriden okundu. Kayıtlar “taslak” durumunda.",
+  "Bölüm örnek soru, konu ağırlığı ve sınav dili yayımlamıyor; yineleme çözümünün sınavda nasıl sorulacağı bilinmiyor."
+ ]
+}

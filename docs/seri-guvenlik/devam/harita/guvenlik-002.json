@@ -1,0 +1,140 @@
+{
+ "seri": "guvenlik",
+ "sira": 2,
+ "slug": "hata-yolunda-guvenlik-a10-2025",
+ "fikir": "Yetki kararı gelmediğinde belgeyi koruyan şey hatanın yakalanması değil, yalnızca geçerli biçimde gelmiş açık bir iznin işlemi ilerletebilmesidir; \"ret değilse geç\" diyen bir koşul kesintiyi de adı değişmiş bir alanı da izne çevirir.",
+ "gecersiz_kilan": "İşlemi durdurmanın zararı yetkisiz yapılmasının zararından büyükse (acil serviste hasta kaydı) ya da karar gizliliği ve bütünlüğü korumuyorsa kapalı kalmak doğru varsayılan olmaktan çıkar; politika servisi yanlış \"evet\" diyorsa ya da kod yolu denetimi hiç çağırmıyorsa da bu fikir korumaz.",
+ "soru": "Yetki kararını veren servis cevap vermediğinde ya da anlaşılmaz bir cevap verdiğinde işlem yapılmalı mı ve kodunun gerçekten böyle davrandığını nasıl kanıtlarsın?",
+ "cevap": "Yapılmamalı: yalnızca geçerli biçimdeki açık izin geçer, ret 403, karar alınamadı 503 olur, paylaşım ile denetim olayı birlikte yazılır ya da hiç yazılmaz. Bunu, politika servisini bilerek bozup her durumda sıfır paylaşım bekleyen bir test kanıtlar; bedeli, politika servisi durduğunda paylaşımın da durmasıdır.",
+ "terimler": [
+  {
+   "terim": "karar alınamadı",
+   "is": "İzin ve retten ayrı üçüncü sonucu adlandırır; servisin \"hayır\" demediği, hiçbir şey diyemediği durumu kendi durum kodu ve sayacıyla izlenir kılar.",
+   "kritik": true
+  },
+  {
+   "terim": "fail-open",
+   "is": "Karar alınamadığında işlemin yapılmasına yol açan davranışı adlandırır.",
+   "kritik": true
+  },
+  {
+   "terim": "fail-closed",
+   "is": "Karar alınamadığında işlemi durduran davranışı adlandırır; bedelinin erişilebilirlik olduğunu tartışmayı mümkün kılar.",
+   "kritik": true
+  },
+  {
+   "terim": "kısmi başarısızlık (partial failure)",
+   "is": "Çok adımlı bir işin bir kısmının kalıcı olup kalanının olmamasını adlandırır; bütünüyle geri alma gereksinimini doğurur.",
+   "kritik": true
+  },
+  {
+   "terim": "giden kutusu (outbox)",
+   "is": "İş verisiyle olayı aynı veritabanı işleminde yazar, olayın başka depoya teslimini sonraya bırakır; kayıt gecikir ama sessizce eksilmez.",
+   "kritik": true
+  },
+  {
+   "terim": "hata enjeksiyonu (fault injection)",
+   "is": "Bağımlılığı testte bilerek bozar; dışarıdan ulaşılamayan hata dalını çalıştırıp ne yaptığını gösterir.",
+   "kritik": true
+  },
+  {
+   "terim": "istisnai durumların yanlış ele alınması (A10:2025)",
+   "is": "Önlememe, fark etmeme ve kötü tepki verme başarısızlıklarını tek kategoride toplar.",
+   "kritik": false
+  },
+  {
+   "terim": "CWE-636, güvenli başarısız olmamak",
+   "is": "Hatada daha az güvenli duruma düşen tasarımı bulgu raporunda kimliğiyle anmayı sağlar.",
+   "kritik": false
+  },
+  {
+   "terim": "son çare hata işleyicisi (last resort error handler)",
+   "is": "Yakalanmamış istisnayı kayda düşürür, süreci ayakta tutar ve istemciye genel bir hata döndürür.",
+   "kritik": false
+  },
+  {
+   "terim": "korelasyon kimliği (correlation id)",
+   "is": "İstemcinin gördüğü genel hatayı sunucudaki ayrıntılı kayda bağlar.",
+   "kritik": false
+  },
+  {
+   "terim": "Problem Details (RFC 9457)",
+   "is": "HTTP API'sinin hata yanıtına istemcilerin tutarlı işleyebileceği ortak bir biçim verir.",
+   "kritik": false
+  },
+  {
+   "terim": "eşgüçlü (idempotent)",
+   "is": "Aynı isteğin yinelenmesinin sunucuda bir kez yapılmasıyla aynı etkiyi bırakmasını adlandırır; yeniden denemeyi güvenli kılar.",
+   "kritik": false
+  },
+  {
+   "terim": "devre kesici (circuit breaker)",
+   "is": "Art arda hatadan sonra çağrıyı bir süre hiç yapmayıp hemen hata döndürür; arızanın bekleyen isteklerle yayılmasını önler.",
+   "kritik": false
+  },
+  {
+   "terim": "kontrollü bozulma (graceful degradation)",
+   "is": "Bağımlılık düşünce servisin, güvenliği bozmadan daha az iş yaparak sürmesini adlandırır.",
+   "kritik": false
+  }
+ ],
+ "dayandigi_terimler": [
+  {
+   "terim": "güven sınırı",
+   "nerede": "GS 1"
+  },
+  {
+   "terim": "CWE",
+   "nerede": "GS 1"
+  },
+  {
+   "terim": "ASVS ve doğrulama seviyesi (L1, L2, L3)",
+   "nerede": "GS 1"
+  },
+  {
+   "terim": "yaygınlık oranı ve test kapsamı",
+   "nerede": "GS 1"
+  },
+  {
+   "terim": "WSTG",
+   "nerede": "GS 1",
+   "not": "tablodaki \"Bir kontrol nasıl test edilir?\" satırı"
+  },
+  {
+   "terim": "çok kiracılı ürün, kiracı",
+   "nerede": "GS 1",
+   "not": "açılış örneğinde"
+  },
+  {
+   "terim": "negatif test",
+   "nerede": "acilmamis",
+   "not": "GS 1'in kartında yalnız etiket olarak geçiyor. Burada bir yan cümle yeter: olmaması gereken şeyin olmadığını gösteren test"
+  },
+  {
+   "terim": "değişmez (invariant)",
+   "nerede": "acilmamis",
+   "not": "bölüm dört \"bir güvenlik değişmezi daha var\" diyor, ama önce bir değişmez tanımlanmadı"
+  },
+  {
+   "terim": "tehdit modeli",
+   "nerede": "acilmamis",
+   "not": "GS 3'te açılıyor. Önbellek paragrafında \"yazılı bir kabul\" demek yeter"
+  },
+  {
+   "terim": "risk kabulü",
+   "nerede": "acilmamis"
+  },
+  {
+   "terim": "belirteç (token)",
+   "nerede": "acilmamis"
+  },
+  {
+   "terim": "yarış koşulu",
+   "nerede": "acilmamis",
+   "not": "yalnız OWASP'ın para transferi senaryosunda geçiyor, okur kitlesi için sorun değil"
+  }
+ ],
+ "ozet_notu": {
+  "sonrakine_birak": "Gerçek bir özellikte bütün güven sınırlarının ve hata yollarının nasıl bulunacağı: veri akış diyagramı, STRIDE ve tehdidi gereksinime bağlamak (GS 3). Özet \"burada sınırı baştan biliyorduk\" diyebilir, yöntemi söylemez. Eksik bir ayarın hangi yöne düştüğü GS 4'e, olayların nasıl uyarıya çevrileceği henüz yazılmamış güvenlik kaydı yazısına kalır."
+ }
+}

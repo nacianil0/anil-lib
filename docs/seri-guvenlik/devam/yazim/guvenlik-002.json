@@ -1,0 +1,51 @@
+{
+ "seri": "guvenlik",
+ "sira": 2,
+ "slug": "hata-yolunda-guvenlik-a10-2025",
+ "fikir": "Yetki kararı alınamadığında belgeyi koruyan, hatanın yakalanması değil, yalnızca geçerli biçimde gelmiş açık bir iznin paylaşımı ilerletebilmesidir; 'ret değilse geç' koşulu kesintiyi de adı değişmiş bir alanı da izne çevirir.",
+ "gecersiz_kilan": "Politika servisi yanlış 'evet' diyorsa ya da bir yol denetimi hiç çağırmıyorsa korumaz; durmanın zararı yetkisiz erişimin zararını aşıyorsa kapalı kalmak doğru varsayılan olmaktan çıkar.",
+ "dusen_iddialar": [
+  "Yaygınlık %2,95 ve kapsama %100 cümlesi",
+  "OWASP hata işleme rehberi eski RFC numarasını anıyor (bakım borcu 2: 181, künyesiyle kalktı)",
+  "fetch yalnızca ağ hatasında ya da iptalde reddeder",
+  "CWE-391 ve öteki numara listesi",
+  "24 CWE ve kategorinin kuruluş öyküsü"
+ ],
+ "dogrulanan_iddialar": [
+  {
+   "iddia": "16.5.1–16.5.4, 16.3.2, 16.3.4, 2.3.3, 8.3.2 metinleri",
+   "kaynak": "https://github.com/OWASP/ASVS/tree/v5.0.0_release/5.0/en"
+  },
+  {
+   "iddia": "Açık devre varsayılan değer döndürebilir",
+   "kaynak": "https://learn.microsoft.com/en-us/azure/architecture/patterns/circuit-breaker"
+  },
+  {
+   "iddia": "Değiştiren kancayı Ignore yap, son durumu doğrulayıcıyla denetle",
+   "kaynak": "https://kubernetes.io/docs/concepts/cluster-administration/admission-webhooks-good-practices/"
+  },
+  {
+   "iddia": "Denetimli aşma, insan hayatına tehdit örneği",
+   "kaynak": "https://doi.org/10.6028/NIST.SP.800-53r5"
+  },
+  {
+   "iddia": "POST yalnız ilk isteğin uygulanmadığı biliniyorsa yinelenir",
+   "kaynak": "https://www.rfc-editor.org/rfc/rfc9110"
+  }
+ ],
+ "baska_yazi": [
+  {
+   "yazi": "GS 3, 6, 9",
+   "alinti": "'kanıt, kapsadığı kadar konuşur' kuralını Top 10'u okuduğumuz yazıya bağlayan cümleler",
+   "oneri": "'Hata yolunu incelediğimiz yazı' de ya da GS 1'e Şekil 2 çevresinde aynı cümleyi ekle (GS 5 düzelmiş). Bakım listesindeki 'Metin içi' satırı bununla kapanır."
+  }
+ ],
+ "revizyon": {
+  "gerekli": true,
+  "not": "Hata matrisi politika istemcisini hiç sınamıyordu; artık politika servisini ağın öbür ucundan bozuyor. İlk koddaki ret koşulu ve 'kayıt gecikebilir ama kaybolamaz' sözünün şartı da düzeltildi.",
+  "eski_tarih": "",
+  "eski_not": ""
+ },
+ "not": "Hata matrisi ağ sınırından yeniden kuruldu ve yazıdaki kodla çalıştırıldı (17/17; bozuk istemcilerde beklenen satırlar düştü). İlk koddaki ret koşulu, giden kutusu sözü ve CWE sınıflaması düzeltildi. ASVS, RFC 9110, NIST, Kubernetes, nginx, Envoy ham metinleri okundu.",
+ "engeller": []
+}

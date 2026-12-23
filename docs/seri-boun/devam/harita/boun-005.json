@@ -1,0 +1,1170 @@
+{
+ "seri": "boun",
+ "sira": 5,
+ "slug": "kumeler-fonksiyonlar-ve-bagintilar",
+ "fikir": "Bir eşlemeyi geri çevirip çeviremeyeceğin, bir ilişkiyle nesneleri örtüşmeyen sınıflara bölüp bölemeyeceğin ya da sıraya dizip dizemeyeceğin formülden okunmaz; hangi kümeler üzerinde tanımlandığına ve hangi koşulları sağladığına bağlıdır.",
+ "gecersiz_kilan": "Kümeler söylenmemişse ya da istenen koşullardan biri eksikse sonuç düşer: x² bütün gerçel sayılarda geri çevrilemez, “farkı en çok 1” geçişli olmadığı için sınıflara bölmez, yalnız doğrudan bağımlılıkları tutan bir liste kendi başına sıra değildir.",
+ "soru": "Bir eşleme ne zaman geri çevrilebilir, bir ilişki nesneleri ne zaman sınıflara ayırır, ne zaman sıraya dizer?",
+ "cevap": "Eşleme, değer kümesindeki her elemana tam bir ok gidiyorsa geri çevrilir. İlişki yansımalı, simetrik ve geçişliyse nesneleri örtüşmeyen sınıflara böler; simetrinin yerine ters simetri gelirse sıralar, ama bazı çiftleri karşılaştırmadan bırakabilir.",
+ "terimler": [
+  {
+   "terim": "küme (set)",
+   "is": "Sıranın ve tekrarın sayılmadığı nesne topluluğu; iki kümenin aynı olup olmadığı yalnız elemanlarına bakılarak söylenir.",
+   "kritik": false
+  },
+  {
+   "terim": "eleman olmak (∈) ve alt küme olmak (⊆)",
+   "is": "Biri tek bir nesnenin içeride olduğunu, öteki bir kümenin bütün elemanlarının içeride olduğunu söyler; ispatın neyi varsaydığını bu ayrım belirler.",
+   "kritik": true
+  },
+  {
+   "terim": "güç kümesi (power set)",
+   "is": "Bir kümenin bütün alt kümelerini eleman olarak toplar; n elemandan 2ⁿ seçim çıktığını gösterir.",
+   "kritik": false
+  },
+  {
+   "terim": "kartezyen çarpım (Cartesian product)",
+   "is": "Soldan bir, sağdan bir eleman alan bütün sıralı ikilileri toplar; bağıntı bunların arasından seçilir.",
+   "kritik": false
+  },
+  {
+   "terim": "çift kapsama (double inclusion)",
+   "is": "İki kümenin eşitliğini, her birinin ötekinin içinde kaldığını ayrı ayrı göstererek ispatlar.",
+   "kritik": false
+  },
+  {
+   "terim": "fonksiyon (function)",
+   "is": "Her girdiye tam olarak bir çıktı bağlar; bir girdiyi boşta bırakan ya da ona iki çıktı veren kural fonksiyon değildir.",
+   "kritik": true
+  },
+  {
+   "terim": "tanım kümesi (domain) ve değer kümesi (codomain)",
+   "is": "Girdilerin geldiği ve çıktıların aranacağı yeri belirler; ikisi değişince aynı formülün özelliği de değişir.",
+   "kritik": true
+  },
+  {
+   "terim": "görüntü kümesi (range)",
+   "is": "Gerçekten üretilen çıktıları toplar; değer kümesine eşitse fonksiyon örtendir.",
+   "kritik": false
+  },
+  {
+   "terim": "birebir (injective)",
+   "is": "İki farklı girdinin aynı çıktıya düşmediğini söyler; çıktıya bakıp girdiyi tek olarak bulabilmenin koşuludur.",
+   "kritik": true
+  },
+  {
+   "terim": "örten (surjective)",
+   "is": "Değer kümesinde üretilmeyen eleman kalmadığını söyler; ters kuralın her elemanda tanımlı olmasının koşuludur.",
+   "kritik": true
+  },
+  {
+   "terim": "birebir örten (bijective) ve ters fonksiyon",
+   "is": "Okları geri çevirince yine bir fonksiyon çıkmasını sağlar; iki kümenin aynı boyutta olduğunu göstermenin de aracıdır.",
+   "kritik": true
+  },
+  {
+   "terim": "bileşke (composition)",
+   "is": "İki eşlemeyi art arda uygular; zincirin geri çevrilebilmesi her halkanın geri çevrilebildiğini göstermez.",
+   "kritik": false
+  },
+  {
+   "terim": "ikili bağıntı (binary relation)",
+   "is": "Hangi elemanın hangisiyle ilişkili olduğunu bir ikililer kümesi olarak tutar; sınıflama ve sıralama bu kümenin özelliklerine bakar.",
+   "kritik": true
+  },
+  {
+   "terim": "yansımalı (reflexive)",
+   "is": "Her elemanı kendisiyle ilişkilendirir; böylece hiçbir eleman sınıfsız kalmaz.",
+   "kritik": true
+  },
+  {
+   "terim": "simetrik (symmetric)",
+   "is": "İlişkiyi iki yönlü yapar; “aynı sınıfta olmak” bunu gerektirir.",
+   "kritik": true
+  },
+  {
+   "terim": "geçişli (transitive)",
+   "is": "İlişkiyi zincir boyunca taşır; iki sınıfın kısmen örtüşmesini engelleyen, sıralamada da “önce”yi zincire yayan budur.",
+   "kritik": true
+  },
+  {
+   "terim": "ters simetrik (antisymmetric)",
+   "is": "İki farklı elemanın karşılıklı ilişkili olmasını yasaklar; geçişlilikle birlikte sıralamayı döngüden korur.",
+   "kritik": true
+  },
+  {
+   "terim": "denklik bağıntısı (equivalence relation)",
+   "is": "“Bizi ilgilendiren açıdan aynı” demeyi kesinleştirir ve kümeyi sınıflara böler.",
+   "kritik": true
+  },
+  {
+   "terim": "denklik sınıfı (equivalence class)",
+   "is": "Bir elemanla ilişkili olanların hepsini toplar; parçalanışın parçaları bunlardır. Yazı kullanıyor ama tanımlamıyor.",
+   "kritik": true
+  },
+  {
+   "terim": "parçalanış (partition)",
+   "is": "Kümeyi boş olmayan, örtüşmeyen ve birlikte her şeyi kapsayan parçalara böler; her elemanın tam bir yeri olur.",
+   "kritik": true
+  },
+  {
+   "terim": "mod n denkliği",
+   "is": "Farkı n'nin katı olan tam sayıları aynı sayar; sonsuz çok sayıyı n sınıfa indirir.",
+   "kritik": false
+  },
+  {
+   "terim": "kısmi sıra (partial order)",
+   "is": "Hangi elemanın önce geldiğini söyler ama her çifti karşılaştırmak zorunda değildir.",
+   "kritik": true
+  },
+  {
+   "terim": "karşılaştırılamaz (incomparable)",
+   "is": "Aralarında hiçbir yönde ilişki bulunmayan çifti adlandırır; birden çok doğru sıralamanın nedeni budur.",
+   "kritik": true
+  },
+  {
+   "terim": "tam sıra (total order)",
+   "is": "Her çifti karşılaştırabilen sıradır; bir listeyi tek biçimde dizebilmek için bu gerekir.",
+   "kritik": false
+  },
+  {
+   "terim": "kesin kısmi sıra (strict partial order)",
+   "is": "“Önce gelir” gibi hiçbir elemanın kendisiyle ilişkili olmadığı sıraları adlandırır; dolaylı bağımlılıklar da sayılınca elde edilen budur.",
+   "kritik": false
+  },
+  {
+   "terim": "sayılabilir / sayılamaz (countable / uncountable)",
+   "is": "Bir kümenin elemanlarının tek bir listeye dizilip dizilemeyeceğini söyler; sonsuz boyutları ayıran ölçüttür.",
+   "kritik": true
+  },
+  {
+   "terim": "köşegen argümanı (diagonal argument)",
+   "is": "Verilen her listenin dışında kalan bir nesne kurar; bir kümenin listelenemeyeceğini böyle gösterir. Yazıda adı yalnız İngilizce listede geçiyor.",
+   "kritik": true
+  }
+ ],
+ "dayandigi_terimler": [
+  {
+   "terim": "“ancak ve ancak” ve iki yönün ayrı gösterilmesi",
+   "nerede": "BOUN 2 (anlamı), BOUN 3 (ispat kuralı)"
+  },
+  {
+   "terim": "“ve”, “veya”, “değil” bağlaçları, mantıksal denklik (≡), De Morgan kuralları",
+   "nerede": "BOUN 2"
+  },
+  {
+   "terim": "karşıt ters",
+   "nerede": "BOUN 2 ve BOUN 3 (burada adı anılmadan birebirlik kalıbında kullanılıyor)"
+  },
+  {
+   "terim": "boş doğruluk (vacuous truth)",
+   "nerede": "BOUN 2 (burada adı anılmadan ∅ ⊆ A ve boş bağıntıda kullanılıyor)"
+  },
+  {
+   "terim": "söylem evreni",
+   "nerede": "BOUN 2 (tümleyen için gerekiyor, burada anılmıyor)"
+  },
+  {
+   "terim": "yapıcı ispat, karşı örnek, çelişkiyle ispat",
+   "nerede": "BOUN 3"
+  },
+  {
+   "terim": "dağılma kuralı",
+   "nerede": "acilmamis (BOUN 1–4'te yok; ilk kez BOUN 8'de, kafesler bağlamında)"
+  },
+  {
+   "terim": "birleşim, kesişim, tümleyen",
+   "nerede": "acilmamis (yalnız adlarıyla ve mantık karşılıklarıyla geçiyor)"
+  },
+  {
+   "terim": "sıralı ikili",
+   "nerede": "acilmamis (BOUN 7 de tanımlamadan kullanıyor)"
+  },
+  {
+   "terim": "x R y gösterimi",
+   "nerede": "acilmamis"
+  },
+  {
+   "terim": "ön görüntü",
+   "nerede": "acilmamis"
+  },
+  {
+   "terim": "yansımasız",
+   "nerede": "acilmamis (yalnız parantez içi örnekle geçiyor)"
+  },
+  {
+   "terim": "hash fonksiyonu, kova, çakışma",
+   "nerede": "acilmamis (BOUN 1'de örnek olarak geçiyor; çakışmanın ispatı BOUN 6'da, tablo BOUN 14'te)"
+  },
+  {
+   "terim": "birincil anahtar, fonksiyonel bağımlılık",
+   "nerede": "acilmamis (BOUN 39'da; orada “işlevsel bağımlılık”)"
+  },
+  {
+   "terim": "bağımlılık grafı, topolojik sıralama",
+   "nerede": "acilmamis (graf BOUN 7'de, algoritma BOUN 16'da)"
+  },
+  {
+   "terim": "serileştirme ve geri okuma",
+   "nerede": "acilmamis"
+  },
+  {
+   "terim": "sıralama karşılaştırıcısı (comparator)",
+   "nerede": "acilmamis"
+  },
+  {
+   "terim": "karar verilemez problem, durma problemi",
+   "nerede": "acilmamis (BOUN 25'te)"
+  }
+ ],
+ "gonderme_yapanlar": [
+  {
+   "yazi": "4",
+   "ne_ariyor": "Kapanışında bu yazının üç sözünü veriyor: “Birebir ve örten fonksiyonların ispat kalıplarını, denklik bağıntılarının kümeleri nasıl parçalara ayırdığını ve kısmi sıraların hangi mühendislik problemlerinde karşına çıktığını”.",
+   "korunacak_yer": "Fonksiyonlar (iki ispat kalıbı), Denklik bağıntıları ve parçalanış (nasıl parçaladığı; ispat eklenince söz tam tutulur), Kısmi sıralar (bağımlılık örneği)"
+  },
+  {
+   "yazi": "6",
+   "ne_ariyor": "“Önceki makalede kurduğumuz fonksiyon dili”, güç kümesinin 2ⁿ sonucu ve birebir örten eşleme; güvercin yuvası ilkesi “önceki makalenin diliyle”, yani birebir fonksiyonla yazılıyor.",
+   "korunacak_yer": "Fonksiyonlar (birebir ve birebir örten tanımları), Kümeler ve iki tuzak (2ⁿ sonucu), Sayılabilirlik: küçük ama önemli bir bakış (birebir örten eşleme varsa aynı boyut)"
+  },
+  {
+   "yazi": "7",
+   "ne_ariyor": "“bir kümedeki ikili bağıntı ile yönlü graf aynı nesnenin iki adıdır” ve “Kümeler makalesinde kurduğumuz teoremi hatırla: bir denklik bağıntısı kümeyi parçalara ayırır”.",
+   "korunacak_yer": "Bağıntılar ve dört özellik (A üzerinde bağıntı tanımı; tanım genişletilse de bu özel hâl adıyla kalmalı), Denklik bağıntıları ve parçalanış (teorem)"
+  },
+  {
+   "yazi": "8",
+   "ne_ariyor": "Kısmi sıranın üç koşullu tanımı (Hasse diyagramı buradan çiziliyor) ve “kümeler makalesinde küme diline çevirdiğin” De Morgan kuralı. İkincisi burada yazılı değil.",
+   "korunacak_yer": "Kısmi sıralar (yansımalı, ters simetrik, geçişli tanımı), Kümeler ve iki tuzak (De Morgan'ın küme hâli eklenmeli)"
+  },
+  {
+   "yazi": "10",
+   "ne_ariyor": "Fonksiyon tanımı: dizi, indislerden öğelere giden bir fonksiyon olarak kuruluyor.",
+   "korunacak_yer": "Fonksiyonlar (her elemana tam olarak bir eleman)"
+  },
+  {
+   "yazi": "14",
+   "ne_ariyor": "“bir fonksiyonun birebir olmamasının ne demek olduğunu” buradan alıyor.",
+   "korunacak_yer": "Fonksiyonlar (birebir tanımı ve hash örneği)"
+  },
+  {
+   "yazi": "15",
+   "ne_ariyor": "Bağlı bileşenler ile topolojik sıralamayı “kümeler makalesinde bıraktığımız sözlerin karşılığı” sayıyor.",
+   "korunacak_yer": "Denklik bağıntıları ve parçalanış (parçalanış), Kısmi sıralar (sıraya dizme sorusu)"
+  },
+  {
+   "yazi": "16",
+   "ne_ariyor": "“kümeler makalesinde de her denklik bağıntısının kümeyi parçalara ayırdığını ispatlamıştık”: bu ispat burada yok. Ayrıca kısmi sıra tanımı, bağımlılık grafı örneği ve kısmi sıranın tam sıraya genişletilmesi.",
+   "korunacak_yer": "Denklik bağıntıları ve parçalanış (ispat eklenmeli), Kısmi sıralar (bağımlılık örneği, tam sıra tanımı, “tek bir doğru sıralama olmaması”)"
+  },
+  {
+   "yazi": "24, 25",
+   "ne_ariyor": "“kümeler makalesinde bıraktığımız sayılabilirlik pini”: programlar sayılabilir, 0/1 fonksiyonları sayılamaz. BOUN 25 köşegen argümanını adıyla anıp geçiyor, yani kurulacağı yer burası. BOUN 25 güçlü bağlı bileşenler için parçalanış teoremini de kullanıyor.",
+   "korunacak_yer": "Sayılabilirlik: küçük ama önemli bir bakış (köşegen kurulumu, program–fonksiyon karşılaştırması), Denklik bağıntıları ve parçalanış (teorem)"
+  },
+  {
+   "yazi": "34",
+   "ne_ariyor": "Dizini addan i-numarasına giden bir fonksiyon sayıyor ve “birebir olması gerekmez” diyor.",
+   "korunacak_yer": "Fonksiyonlar (birebir tanımı)"
+  },
+  {
+   "yazi": "35",
+   "ne_ariyor": "Erişim matrisini “özne–nesne–hak üçlülerinden oluşan bir küme”, yani bağıntı olarak okuyor.",
+   "korunacak_yer": "Bağıntılar ve dört özellik (tanım A × A ile sınırlı kalmamalı; üçlüler için bir cümle)"
+  },
+  {
+   "yazi": "36",
+   "ne_ariyor": "Olayı alt küme, rastgele değişkeni fonksiyon olarak kuruyor.",
+   "korunacak_yer": "Kümeler ve iki tuzak (alt küme), Fonksiyonlar (tanım)"
+  },
+  {
+   "yazi": "39",
+   "ne_ariyor": "“bir bağıntıyı kartezyen çarpımın alt kümesi olarak tanımlamıştık” ve “tanım kümesi (domain)” sözcüğünün buradaki anlamı.",
+   "korunacak_yer": "Bağıntılar ve dört özellik (kartezyen çarpımın alt kümesi), Fonksiyonlar (domain adının İngilizcesi)"
+  }
+ ],
+ "gondermeler": [
+  {
+   "hedef": "BOUN 2, 3 ve 4 (“şimdiye kadarki üç makale”)",
+   "ne_ariyor": "İddianın nasıl söyleneceği ve ispatlanacağı",
+   "hedefte": "var",
+   "not": "Üçü de orada. Cümle yalnız hatırlatma olduğu için çıkabilir; ihtiyaç duyulan yerde (karşıt ters, boş doğruluk) adıyla göndermek daha yararlı."
+  },
+  {
+   "hedef": "Mantık (BOUN 2)",
+   "ne_ariyor": "De Morgan kuralları",
+   "hedefte": "var",
+   "not": "Önerme hâli orada. Küme hâlini yazmak bu yazının işi; BOUN 8 onu buradan bekliyor."
+  },
+  {
+   "hedef": "Mantık (BOUN 2)",
+   "ne_ariyor": "Küme özdeşliği ispatında uygulanacak “denkliklerden biri”",
+   "hedefte": "kismen",
+   "not": "Koşullu önermenin açılımı, değillemesi ve De Morgan var; örnekte kullanılan dağılma kuralı yok."
+  },
+  {
+   "hedef": "İspat teknikleri (BOUN 3)",
+   "ne_ariyor": "“Ancak ve ancak” iddiasında iki yönün ayrı gösterilmesi",
+   "hedefte": "var",
+   "not": ""
+  },
+  {
+   "hedef": "İspat teknikleri (BOUN 3)",
+   "ne_ariyor": "Yapıcı ispat",
+   "hedefte": "var",
+   "not": "Örtenlik ispatı bunun iyi bir örneği; gönderme yerinde."
+  },
+  {
+   "hedef": "İspat teknikleri (BOUN 3)",
+   "ne_ariyor": "Karşı örnek disiplini",
+   "hedefte": "var",
+   "not": "Benzetme, neyin çürütüldüğü söylenmediği için havada kalıyor. “Bu liste tamdır” iddiasının karşı örneği denirse oturur."
+  },
+  {
+   "hedef": "Sayma (BOUN 6)",
+   "ne_ariyor": "Çarpma kuralı, permütasyon ve kombinasyon, binom katsayıları",
+   "hedefte": "var",
+   "not": "2ⁿ sayımı orada çarpma kuralıyla yeniden ispatlanıyor; kaba kuvvet cümlesi iki yazıda aynı."
+  },
+  {
+   "hedef": "Sayma (BOUN 6)",
+   "ne_ariyor": "Hash çakışmasının güvercin yuvası ilkesiyle ispatı",
+   "hedefte": "var",
+   "not": "İspat orada. Burada sonucu önceden söylemek o yazının sorusunu boşa çıkarıyor."
+  },
+  {
+   "hedef": "Hash tabloları (BOUN 14)",
+   "ne_ariyor": "Hash tablosunun kendisi",
+   "hedefte": "var",
+   "not": ""
+  },
+  {
+   "hedef": "Graf dolaşmaları (BOUN 16)",
+   "ne_ariyor": "Kısmi sıradan yapılabilir bir sıra üreten algoritma",
+   "hedefte": "var",
+   "not": "Orada ters bitiş sırasıyla kuruluyor ve bu yazının bağımlılık örneğine geri dönülüyor."
+  },
+  {
+   "hedef": "Hesaplamanın sınırları (BOUN 25)",
+   "ne_ariyor": "Sayılabilirlik köprüsü, durma problemi",
+   "hedefte": "var",
+   "not": "Program listesinin uzunluğa göre dizilişi orada var; 0/1 fonksiyonlarının sayılamazlığı orada da ispatlanmıyor, buraya dayanıyor."
+  }
+ ],
+ "bosluklar": [
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "yuksek",
+   "yer": "Denklik bağıntıları ve parçalanış, 3. paragraf",
+   "alinti": "bir denklik bağıntısının denklik sınıfları, kümenin bir parçalanışını (partition) oluşturur. Yani sınıflar boş değildir, ikişer ikişer ayrıktır",
+   "sorun": "Yazının taşıyıcı teoremi ispatsız duruyor ve üç koşuldan hangisinin hangi sonucu verdiği söylenmiyor. Okur “iki sınıf neden kısmen örtüşemez?” sorusunu kendisi kapatamaz. Graf dolaşmaları yazısı (BOUN 16) ise bu ispatı yapılmış sayıyor: “kümeler makalesinde de her denklik bağıntısının kümeyi parçalara ayırdığını ispatlamıştık”. BOUN 7 ve BOUN 25 de teoreme dayanıyor.",
+   "kanit": "MIT ders notu (https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf, 18 Mayıs 2015 sürümü) s. 343'te teoremi veriyor ama ispatı okura bırakıp Problem 9.46'ya gönderiyor (s. 368–369). Yani kaynağa giden okur da ispatı bulamıyor. Kaba kuvvet: 1, 2, 3 ve 4 elemanlı kümelerdeki bütün bağıntılar tarandı; bulunan 1, 2, 5 ve 15 denklik bağıntısının hepsinde sınıflar parçalanış oluşturdu. Ters yönde 5 elemana kadar bütün parçalanışların “aynı parçada olmak” bağıntısı denklik çıktı.",
+   "oneri": "Teoremin hemen ardından üç adımlık ispatı ver ve her adımda çalışan koşulu adlandır. (1) Yansımalı: a kendi sınıfındadır; boş sınıf olmaz, kimse dışarıda kalmaz. (2) İki sınıfın ortak bir x elemanı varsa a R x ve b R x; simetriyle x R b, geçişlilikle a R b. (3) a R b ise birinin sınıfındaki herkes, yine simetri ve geçişlilikle, ötekinin de sınıfındadır: iki sınıf aynıdır. Ters yönü bir cümleyle ekle: bir kümeyi nasıl parçalara bölersen böl, “aynı parçada olmak” bir denklik bağıntısıdır. Bu ekleme BOUN 16'daki “ispatlamıştık” sözünü de doğru yapar."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "yuksek",
+   "yer": "Denklik bağıntıları ve parçalanış, 3. paragraf",
+   "alinti": "tam sayılar, kalanına göre tam beş sınıfa ayrılır",
+   "sorun": "“Denklik sınıfı” teoremin öznesi ama hiçbir yerde tanımlanmıyor; bir de İngilizce listede “equivalence class” olarak geçiyor. Sınıfın neyin sınıfı olduğu (bir elemanla ilişkili olanların hepsi) bilinmeden “ikişer ikişer ayrıktır” sözünün neyi yasakladığı anlaşılmaz.",
+   "kanit": "Metin tarandı: “denklik sınıfı” ilk kez teoremin içinde, tanımsız geçiyor. MIT ders notu Tanım 9.10.3'te (https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf, s. 342) sınıfı, a ile ilişkili bütün elemanların kümesi olarak tanımlayıp ayrı bir gösterim veriyor. Hesap: −8..17 aralığında 7 ile aynı sınıfta olanlar −8, −3, 2, 7, 12, 17; 12'nin sınıfı da aynı küme.",
+   "oneri": "Teoremden önce tek cümle: “a'nın denklik sınıfı [a], a ile ilişkili olanların hepsidir.” Mod 5 ile göster: [7] = {…, −3, 2, 7, 12, …} ve [12] aynı kümedir; bir sınıfı hangi elemanıyla andığın fark etmez. Teorem de bu gösterimle kısalır: [a] ile [b] ya aynıdır ya da hiç ortak elemanı yoktur."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "yuksek",
+   "yer": "Denklik bağıntıları ve parçalanış, 4. paragraf ve Sesli anlat kutusu",
+   "alinti": "boş bağıntı, boş olmayan bir küme üzerinde simetrik ve geçişlidir ama yansımalı değildir. Üç koşulun ayrı ayrı istenmesinin sebebi tam olarak budur.",
+   "sorun": "Boş bağıntı yalnız bir şeyi gösterir: yansımalılık öteki ikisinden çıkmaz. Simetrinin ve geçişliliğin neden gerektiği hakkında hiçbir şey söylemez. Kutudaki “Üçü de gereklidir: boş bağıntı…” cümlesi aynı eksik çıkarımı örnek cevap olarak öğretiyor; yazılı bir ispatta bu, iki koşulu gösterilmemiş bırakmaktır. Yazının kendi sorusu “Üç koşuldan birini atarsan ne bozulur?” da böylece yanıtsız kalıyor.",
+   "kanit": "Üç elemanlı kümedeki 512 bağıntının hepsi sayıldı: yalnız simetrisi eksik olan 24, yalnız geçişliliği eksik olan 3, yalnız yansıması eksik olan 10 bağıntı var; hiçbir koşul öteki ikisinden çıkmıyor. “|x − y| ≤ 1” bağıntısı yansımalı ve simetrik ama geçişli değil: 0–1 ve 1–2 ilişkili, 0–2 değil. 0..4 üzerinde 1 ile ilişkili olanlar {0, 1, 2}, 2 ile ilişkili olanlar {1, 2, 3}: örtüşüyorlar ama aynı değiller.",
+   "oneri": "Paragrafı üç karşı örneğe çevir ve her birinde parçalanışın nasıl bozulduğunu söyle. Geçişlilik yoksa: “farkı en çok 1” ile 1'in ilişkili oldukları {0, 1, 2}, 2'ninkiler {1, 2, 3}; iki küme örtüşür ama aynı değildir. Simetri yoksa: ≤ ile 1, 2'yle ilişkilidir ama 2, 1'le değildir; “aynı sınıfta olmak” tek yönlü olamaz. Yansıma yoksa: hiçbir şeyle ilişkisi olmayan eleman sınıfsız kalır; boş bağıntı bunun uç hâlidir. “x R x çıkar” yanılgısının çözümü üçüncü maddede aynen kalsın."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "yuksek",
+   "yer": "Mülakatta nasıl görünür, 2. paragraf",
+   "alinti": "Bir görev planlayıcıdaki bağımlılık ilişkisi, döngü olmadığı sürece kesin kısmi sıradır.",
+   "sorun": "Yanlış. Planlayıcının tuttuğu şey doğrudan bağımlılıklardır ve bu bağıntı geçişli olmak zorunda değildir: b, a'ya; c, b'ye bağlıysa listede “c, a'ya bağlı” satırının bulunması gerekmez. Döngüsüzlüğün sağladığı tek şey, zinciri izleyince hiçbir işin kendisine dönmemesidir. Sıra olan, zincirle ulaşılan bağımlılıkların da sayıldığı bağıntıdır. Yazının girişi doğru fiili kullanıyordu: graf bir kısmi sıra “tanımlar”; buradaki “sıradır” yanlış.",
+   "kanit": "{(a, b), (b, c)} döngüsüz ama (a, c) yok; geçişli değil, (a, c) eklenince geçişli (çalıştırıldı). Üç düğümde 25 döngüsüz yönlü grafın yalnız 19'u, dört düğümde 543'ün yalnız 219'u kendi başına geçişli. MIT ders notu Teorem 9.6.8 (https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf, s. 336): kesin kısmi sıralar, tam olarak döngüsüz yönlü graflarda en az bir adımla ulaşma bağıntılarıdır; teorem kenarların kendisinden söz etmiyor. s. 329'da kenarlar doğrudan önkoşullar olarak kuruluyor. BOUN 7 de bağımlılık grafını yalnız “yansımalı olmayan ve döngüsüz bir bağıntı” diye tanıtıyor, geçişlilik istemiyor.",
+   "oneri": "Cümle şöyle olsun: “Görev planlayıcı yalnız doğrudan bağımlılıkları tutar. Zincirle ulaşılanları da sayarsan ve hiçbir iş kendisine ulaşmıyorsa elindeki, kesin bir kısmi sıradır.” Örneği Kısmi sıralar bölümündeki derleme örneğiyle birleştir; aynı şey iki yerde iki farklı biçimde söylenmesin."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "yuksek",
+   "yer": "Sayılabilirlik: küçük ama önemli bir bakış, 3. paragraf",
+   "alinti": "Doğal sayılardan {0, 1} kümesine giden fonksiyonların kümesi ise sayılamazdır.",
+   "sorun": "Bölümün sonucu (“hiçbir programın hesaplayamadığı fonksiyonlar vardır”) bütünüyle bu cümleye dayanıyor ve cümle gerekçesiz. Bir önceki paragraftaki köşegen sözü gerçel sayılar için; fonksiyonlara nasıl taşınacağı söylenmiyor. Seride başka yerde de kurulmuyor: BOUN 25 “bunların kümesi Cantor'un köşegen argümanıyla sayılamazdır” deyip geçiyor ve “kümeler makalesinde bıraktığımız sayılabilirlik pinini ödeyelim” diyerek buraya gönderiyor.",
+   "kanit": "Kurulum denendi: 3 × 3 bütün 0/1 tablolarında (512) köşegeni çevrilmiş satır tablonun hiçbir satırına eşit değil; n'inci satırdan n'inci yerde ayrılıyor. MIT ders notu (https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf): sonsuz 0/1 dizilerinin sayılamazlığı Sonuç 7.1.13'te (s. 211), köşegenin 0/1 tablosuyla çizimi 7.1.4'te (s. 214–215). Konu resmî kapsamda da var: program sayfasının ayrık yapılar için bağladığı CMPE220 izlencesinde (https://registration.bogazici.edu.tr/ais/course/1172) 8. haftanın tamamı sonsuz kümelerin kardinalitesi.",
+   "oneri": "Köşegeni doğrudan burada, 0/1 tablosuyla kur: “Bütün fonksiyonları listelediğini varsay; n'inci satırda f_n(0), f_n(1), f_n(2)… dursun. g(n) = 1 − f_n(n) de. g, listedeki her fonksiyondan en az bir yerde ayrılır: f_n'den n'de. Demek ki g listede yok.” Köşegeni işaretli 4 × 4 bir tablo yeter. Bölüm şu sırayla akabilir: aynı boyut = birebir örten eşleme; tek listeye dizilebilmek = sayılabilir; programlar dizilir; 0/1 fonksiyonları dizilemez; demek ki programı olmayan fonksiyon vardır. Gerçel sayılar bu tablodan tek cümleyle çıkar."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "yuksek",
+   "yer": "Mülakatta nasıl görünür (bölümün tamamı)",
+   "alinti": "Takip zinciri burada genellikle şöyle işler. Birinci halka tanımı yoklar: \"Denklik bağıntısı nedir?\"",
+   "sorun": "Bölüm, karşıdan art arda soru soran bir görüşmeciyi bugünün sınavı gibi anlatıyor. Yüksek lisansta sınav yazılı; takip sorusu soran kimse yok. Sözlü yalnız doktorada, yazılıyı geçene var. “Genellikle şöyle işler” ayrıca kaynaksız: bölüm örnek soru ya da takip biçimi yayımlamıyor.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (23 Aralık 2026): “All applicants are required to take the written scientific examination.” 12 sorudan 6'sı çözülüyor; ayrık yapılar, ileri konular bölümündeki dört başlıktan biri. https://cmpe.bogazici.edu.tr/graduate/phd-program/: sözlü, yazılıyı geçen doktora adayına. https://cmpe.bogazici.edu.tr/docs/ms/ hâlâ ofiste yapılan eski görüşmeyi anlatıyor; seri sözleşmesi de program sayfasını esas alıyor.",
+   "oneri": "Yaklaşık 220 sözcüklük bölümün yarısına yakını beceri olarak yaşar, ama ayrı başlığa ihtiyaç duymaz. Açıklama ve ispatlama: üç soru, okurun kâğıt üzerinde kendine soracağı sıra olarak kalır (tanımı yaz, bir koşulu at ve neyin bozulduğunu göster, kodda bir örneğini bul); ikinci sorunun yanıtı Denklik bölümündeki üç karşı örnektir. Çözme: kova, bağımlılık ve karşılaştırıcı örnekleri düzeltilerek ilgili bölümlere taşınır; karşılaştırıcı, okurun kendi başına deneyebileceği küçük bir probleme dönüşür. “Bir sağlayan ve bir sağlamayan örnek” öğüdü de ispat yazma becerisidir, dört özellik tablosunun altına yakışır. Yaşamayan: halka halka yoklama sahnesi, metni tekrarlayan hata listesi, uzun İngilizce liste. Bölüm yine de kalacaksa başlığı değişsin (ör. “Kâğıt üzerinde nasıl gösterilir”); mülakatı bugünün sınavı saydığı için olgusal olarak yanlış."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "orta",
+   "yer": "Mülakatın nesne dili, başlık ve 2. paragraf",
+   "alinti": "Mülakatın nesne dili … Bunun mülakat açısından pratik karşılığı şudur.",
+   "sorun": "Başlık ve cümle, okurun önündeki sınavı mülakat olarak adlandırıyor. Frontmatter özeti de aynı sözle açılıyor (“Mülakatın nesne dilini kurar”); o özet yeniden yazılacağı için aynı söz oraya taşınmamalı.",
+   "kanit": "Bölümün program sayfası (https://cmpe.bogazici.edu.tr/graduate/ms-program/, 23 Aralık 2026): yüksek lisansta sınav bütün adaylar için yazılı. Sayfa konu başlığı ve soru sayısı veriyor; soru biçimi, örnek soru ya da ağırlık vermiyor.",
+   "oneri": "Cümle bütünüyle çıkabilir; ardından gelen üç örnek kendi başına duruyor. Başlık da sınavı mülakat sayıyor. Giriş zaten yeniden kurulacağı için başlık, içeriği söyleyen bir başlığa dönebilir (ör. “Aynı formül, farklı davranış”); standart §11 başlığı yalnız olgusal yanlışta değiştirmeye izin veriyor, burada koşul sağlanıyor."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "orta",
+   "yer": "Mülakatın nesne dili, 2. paragraf",
+   "alinti": "birincil anahtar tartışması bir fonksiyonel bağımlılık tartışmasıdır … topolojik sıralama, o kısmi sırayı bir tam sıraya genişletmektir",
+   "sorun": "Girişteki üç örnek, yazının henüz açmadığı terimlerle kuruluyor: birebir, birincil anahtar, fonksiyonel bağımlılık, kısmi sıra, tam sıra, topolojik sıralama. Açılmamış terim açılmamış terimle açıklanınca örnek hiçbir şey göstermiyor. “Fonksiyonel bağımlılık” serinin adıyla da uyuşmuyor; BOUN 39 “işlevsel bağımlılık” diyor.",
+   "kanit": "BOUN 1–4'te birincil anahtar, bağımlılık grafı ve topolojik sıralama geçmiyor (tarandı). BOUN 39'un özeti ve yol haritasındaki terim defteri “işlevsel bağımlılık” biçimini kullanıyor.",
+   "oneri": "Örnekleri tanımlarının yanına dağıt. Kova örneği “birebir değil”in yanına, bağımlılık grafı Kısmi sıralar'a. Tablo örneğini fonksiyon tanımından sonra düz sözle yaz: “Bir tabloda iki satır aynı anahtarı taşıyamıyorsa anahtardan satıra giden kural bir fonksiyondur: tablodaki her anahtara tam bir satır düşer.” Birincil anahtar ve işlevsel bağımlılık adları BOUN 39'a kalsın. Giriş de yazının sorusuyla açılsın: x² bir yerde geri çevrilemiyor, başka yerde çevriliyor; değişen formül değilse nedir?"
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Kümeler ve iki tuzak, 2. paragraf",
+   "alinti": "A = {1, {2, 3}} kümesini düşün: burada {2, 3} ∈ A doğrudur ama 2 ∈ A yanlıştır.",
+   "sorun": "Paragraf eleman ile alt küme farkını göstereceğini söylüyor, örnekte yalnız “eleman” sınanıyor. Asıl karışan karşılaştırma, yani {2, 3} ⊆ A'nın yanlış, {{2, 3}} ⊆ A'nın doğru olması hiç yazılmıyor.",
+   "kanit": "Çalıştırıldı: {2, 3} ∈ A doğru; {2, 3} ⊆ A yanlış, çünkü 2 ve 3 A'nın elemanı değil; {{2, 3}} ⊆ A doğru; {1} ⊆ A doğru; ∅ ⊆ A doğru; ∅ ∈ A yanlış.",
+   "oneri": "Örneği aynı A üzerinde tamamla: {2, 3} ∈ A doğru, {2, 3} ⊆ A yanlış, {{2, 3}} ⊆ A doğru, {1} ⊆ A doğru. Kural tek cümle: ⊆ için soldaki kümenin içini aç ve çıkan her şeyi sağda eleman olarak ara."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "orta",
+   "yer": "Kümeler ve iki tuzak, 2. paragraf",
+   "alinti": "Mülakatta bu ayrımı karıştırmak, dikkatli dinleyen bir görüşmecinin hemen yakaladığı bir sinyaldir.",
+   "sorun": "Karşıda dinleyen bir görüşmeci varmış gibi yazılmış ve cümle konu hakkında bilgi taşımıyor. Karıştırmanın ispatta neyi bozduğu söylenmiyor.",
+   "kanit": "Bölümün program sayfası (https://cmpe.bogazici.edu.tr/graduate/ms-program/, 23 Aralık 2026): yüksek lisansta sınav bütün adaylar için yazılı. Sayfa konu başlığı ve soru sayısı veriyor; soru biçimi, örnek soru ya da ağırlık vermiyor.",
+   "oneri": "Yerine bozulanı yaz: “Karıştırırsan ispatın ilk satırı kayar. B ⊆ A'yı göstermek için B'nin herhangi bir elemanını alıp A'da olduğunu gösterirsin; B'nin kendisini A'nın elemanları arasında aramazsın.” Bu cümle bir sonraki bölümün ispat kalıbına da hazırlar."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Kümeler ve iki tuzak, 3. paragraf",
+   "alinti": "İkinci tuzak güç kümesidir (power set): A'nın bütün alt kümelerinin kümesi.",
+   "sorun": "Başlık “iki tuzak” diyor ama ikincisinin tuzağı söylenmiyor; yalnız tanım ve eleman sayısı var. Karışan şey, alt kümelerin burada eleman olmasıdır.",
+   "kanit": "A = {1, 2} için denendi: 1 ∈ A ama 1 ∉ P(A); {1} ∈ P(A) ama {1} ∉ A. P(∅) = {∅} boş değil, bir elemanlı; 2⁰ = 1 ile tutuyor.",
+   "oneri": "Tuzağı örnekle yaz: “A = {1, 2} ise güç kümesi {∅, {1}, {2}, {1, 2}}. 1 bunun elemanı değildir, {1} elemanıdır: A'nın alt kümesi olan şey, güç kümesinin elemanıdır.” Sonra 2ⁿ sayımı gelsin."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Kümeler ve iki tuzak, 3. paragraf",
+   "alinti": "Kartezyen çarpım A × B ise sıralı ikililerin kümesidir ve |A × B| = |A| · |B| sağlar.",
+   "sorun": "Hangi ikililer olduğu söylenmiyor: birinci bileşen A'dan, ikincisi B'den. “Sıralı ikili” de açılmıyor; bölümün ilk cümlesi kümenin sırasız olduğunu söylemişti, burada sıranın neden önem kazandığı atlanıyor. Bağıntının tanımı bütünüyle buna dayanıyor. Eşitlik de sonlu kümeler için; koşul yazılmamış.",
+   "kanit": "{1, 2} × {3} = {(1, 3), (2, 3)}, {3} × {1, 2} = {(3, 1), (3, 2)}: farklı kümeler. 0–4 elemanlı bütün boyutlarda |A × B| = |A| · |B| tuttu (çalıştırıldı).",
+   "oneri": "“A × B, birinci bileşeni A'dan, ikincisi B'den gelen bütün (a, b) ikililerinin kümesidir. İkilide sıra önemlidir: (1, 3) ile (3, 1) farklıdır. Sonlu kümelerde |A| · |B| ikili çıkar.” Güç kümesi paragrafında değil, bağıntı tanımının hemen önünde dursun; işe yaradığı yer orası."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Kümeler ve iki tuzak, 4. paragraf",
+   "alinti": "birleşim \"veya\", kesişim \"ve\", tümleyen ise \"değil\" ile aynı doğruluk davranışını gösterir",
+   "sorun": "Üç işlem adıyla geçiyor, hiçbiri tanımlanmıyor; ∪ ve ∩ bir sonraki bölümün iddiasında açıklamasız beliriyor. Tümleyen için konuşulan evren gerekir, söylenmiyor. De Morgan'ın “aynen geçerli” olduğu söylenip küme hâli yazılmıyor; oysa BOUN 8 “kümeler makalesinde küme diline çevirdiğin kuralla” diyerek buna dayanıyor.",
+   "kanit": "Dört elemanlı evrenin 16 alt kümesinin bütün ikililerinde (A ∪ B)′ = A′ ∩ B′ ve (A ∩ B)′ = A′ ∪ B′ tuttu. MIT ders notu tümleyeni (https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf, s. 83) bir söylem evrenine göre tanımlıyor. Söylem evreni BOUN 2'de açılmıştı, burada anılmıyor.",
+   "oneri": "Karşılığı eleman üzerinden yaz: “x ∈ A ∪ B demek, x ∈ A veya x ∈ B demektir.” Tümleyen için “konuştuğumuz evrende A'da olmayanlar” de. Ardından De Morgan'ı tek satırda çevir: x, A ∪ B'de değilse ne A'dadır ne B'de; yani (A ∪ B)′ = A′ ∩ B′. Bu satır, sonraki bölümdeki ispat kalıbının ilk örneği olur ve BOUN 8'in dayandığı cümleyi yerine koyar."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Küme eşitliğinin ispat kalıbı, Strateji",
+   "alinti": "önermeyi dağılma kuralıyla — p ∧ (q ∨ r) ≡ (p ∧ q) ∨ (p ∧ r) — dönüştür",
+   "sorun": "İspatın tek gerçek adımı bu kural ve hiçbir yerde gösterilmemiş. Yazı “mantık makalesindeki denkliklerden birini uygularsın” diyor ama dağılma o yazıda yok; geri dönen okur bulamaz. İspat, ispatlanacak şeyin mantık dilindeki kopyasına yaslanmış oluyor.",
+   "kanit": "BOUN 1–4'te “dağılma” araması boş dönüyor; BOUN 2'de koşullu önermenin açılımı, değillemesi ve De Morgan var. Kural sekiz doğruluk değerinin hepsinde tutuyor (çalıştırıldı). MIT ders notu aynı küme ispatını (https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf, Teorem 4.1.2, s. 85) daha önce verdiği mantık teoremine, 3.4.1'e bağlıyor.",
+   "oneri": "Kuralı yerinde gerekçelendir: “p yanlışsa iki taraf da yanlıştır; p doğruysa iki taraf da q ∨ r'ye iner.” Sonra uygula. “Mantık makalesindeki denkliklerden birini” yerine “bir mantıksal denkliği” yaz; ya da dağılma mantık yazısına eklenirse gönderme olduğu gibi kalabilir."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "orta",
+   "yer": "Küme eşitliğinin ispat kalıbı, Savunma",
+   "alinti": "Mülakatta \"bunu Venn şemasıyla gösterebilir misin?\" sorusu gelirse şema bir sezgi aracıdır; ispat, eleman kovalamaktır.",
+   "sorun": "Cümle, karşıdan gelecek bir soruya hazırlıyor. İçindeki ayrım değerli ama gerekçesi eksik: şemanın neden ispat sayılmadığı söylenmiyor.",
+   "kanit": "Bölümün program sayfası (https://cmpe.bogazici.edu.tr/graduate/ms-program/, 23 Aralık 2026): yüksek lisansta sınav bütün adaylar için yazılı. Sayfa konu başlığı ve soru sayısı veriyor; soru biçimi, örnek soru ya da ağırlık vermiyor.",
+   "oneri": "Ayrımı sınav sahnesi olmadan kur: “Venn şeması neyin doğru olabileceğini gösterir. İspat, çizdiğin bölgeye değil herhangi bir elemana bakar; bu yüzden her küme için geçer.” Aynı paragraftaki “İspatın tek maddesi şudur” da ne kastedildiğini söylesin: “Bu ispatın dayandığı tek fikir şu: …”"
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Fonksiyonlar, 2. paragraf",
+   "alinti": "Sınır örneği tanımın iki yarısını da yoklar: f(x) = 1 / x kuralı ℝ üzerinde bir fonksiyon değildir, çünkü x = 0'a bir değer atamaz.",
+   "sorun": "1/x yalnız “her elemana” yarısını yoklar. “Tam olarak bir” yarısı, yani bir girdiye iki çıktı düşmesi hiç sınanmıyor; cümle yapmadığı bir şeyi yaptığını söylüyor.",
+   "kanit": "1/x, 0 dışındaki her girdiye tam bir değer verir; ihlal ettiği tek koşul “her”. İki çıktılı örnek: 4'e “karesi 4 olan sayı” atanırsa hem 2 hem −2 aday olur.",
+   "oneri": "İkinci örneği ekle: “x'e, karesi x olan sayıyı ata” kuralı 4 için 2 ile −2 arasında karar vermez, bu yüzden fonksiyon değildir; “negatif olmayan karekök” dersen fonksiyon olur. Böylece x²'nin neden geri çevrilemediği de önceden görülür."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "orta",
+   "yer": "Fonksiyonlar, 2. paragraf",
+   "alinti": "Fonksiyon, formülden ibaret değildir; formül artı tanım kümesi artı değer kümesidir.",
+   "sorun": "Doğru bir uyarı yanlış bir eşitlikle bitiyor. Formülü fonksiyonun parçası sayarsan aynı eşlemeyi veren iki formül iki ayrı fonksiyon olur; değildir. Yazı bir sonraki bölümde “fonksiyon da özel bir bağıntıdır” derken formülü zaten bırakıyor. Sayılabilirlik bölümünde de gerekiyor: aynı fonksiyonu hesaplayan birçok program vardır.",
+   "kanit": "{0, 1} üzerinde x ile x² her girdide aynı çıktıyı veriyor (0 → 0, 1 → 1): iki formül, bir fonksiyon. ℝ üzerinde (x + 1)² ile x² + 2x + 1 de öyle. MIT ders notu (https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf, s. 87) fonksiyonun formül yerine tabloyla ya da bir hesaplama yordamıyla da verilebildiğini söylüyor.",
+   "oneri": "“Fonksiyonu belirleyen, hangi girdinin hangi çıktıya gittiği ile bu iki kümedir; formül, eşlemeyi yazmanın bir yoludur” de. x² örneğinin sonundaki “üçlü” de “eşleme, tanım kümesi, değer kümesi” olsun; Şekil 1'in en altındaki cümle aynı “üçlü”yü söylediği için onunla birlikte değişsin. Yazının asıl fikri (özellik formülden okunmaz) böyle daha da güçlenir."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "orta",
+   "yer": "Fonksiyonlar, üç özellik",
+   "alinti": "Üç özellik mülakatın merkezindedir. … mülakatta sorulabilecek bir karakterizasyondur",
+   "sorun": "İki cümle de üç özelliğin önemini, olmayan bir görüşmede sorulmasına bağlıyor. Neden önemli oldukları, yani geri çevirme ve sayma için ne işe yaradıkları söylenmiyor.",
+   "kanit": "Bölümün program sayfası (https://cmpe.bogazici.edu.tr/graduate/ms-program/, 23 Aralık 2026): yüksek lisansta sınav bütün adaylar için yazılı. Sayfa konu başlığı ve soru sayısı veriyor; soru biçimi, örnek soru ya da ağırlık vermiyor.",
+   "oneri": "Yerine işi yaz: “Bir eşlemeyi geri çevirip çeviremeyeceğini iki soru belirler: iki girdi aynı çıktıya düşüyor mu, üretilmeyen çıktı kalıyor mu?” Birebir ve örten bu iki sorunun adı olarak gelsin; “mülakatta sorulabilecek bir karakterizasyondur” çıksın."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Fonksiyonlar, Birebir maddesi",
+   "alinti": "farklı girdiler farklı çıktılara gider. İspat kalıbı sabittir: f(a₁) = f(a₂) varsay, a₁ = a₂ sonucuna yürü.",
+   "sorun": "Tanım “farklı girdiler farklı çıktılara gider” diyor, kalıp ise eşit çıktılardan eşit girdilere yürüyor. İkisinin aynı iddia olduğu söylenmediği için okur kalıbı ezberler, neden bu yönden gidildiğini bilmez.",
+   "kanit": "Kalıp, tanımın karşıt tersi: “a₁ ≠ a₂ ise f(a₁) ≠ f(a₂)” yerine “f(a₁) = f(a₂) ise a₁ = a₂”. Karşıt ters BOUN 2'de kuruldu, BOUN 3'te ispat tekniği olarak kullanıldı; bu yazıda adı hiç geçmiyor (tarandı).",
+   "oneri": "Kalıba bir yan cümle: “Bu, tanımın karşıt tersidir: çıktılar aynıysa girdiler de aynı olmalı. Eşitlikle başlamak işini kolaylaştırır, çünkü iki yana aynı işlemi uygulayabilirsin.” Yanına şunu da koy: bir fonksiyonun birebir ya da örten olmadığını göstermek için tek örnek yeter; x² örneği bunu yapıyor."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Fonksiyonlar, Birebir örten maddesi",
+   "alinti": "Bir fonksiyonun tersinin var olması, birebir örten olmasıyla aynı şeydir",
+   "sorun": "İki yönlü bir iddia ve hiçbir yönü gösterilmiyor. Okur neden iki koşulun da gerektiğini göremez. Ters fonksiyon da tanımlanmıyor, yalnız örnekte f⁻¹ olarak beliriyor. Serinin sözleşmesi iki yönlü iddiada iki yönün ayrı yazılmasını istiyor.",
+   "kanit": "1–4 elemanlı kümeler arasındaki 494 fonksiyonun hepsinde denetlendi: hem f'den önce hem f'den sonra uygulanınca başlangıca döndüren ters, ancak ve ancak f birebir örtense var. f yalnız birebirse ancak sonra uygulanan, yalnız örtense ancak önce uygulanan bir ters bulunuyor.",
+   "oneri": "Şekil 1'i bunun için kullan ve okları ters çevir. Birinci panelde boş daireden ok çıkmaz: ters kural bir elemanı boşta bırakır. İkinci panelde üstteki noktadan iki ok çıkar: ters kural tek sonuç vermez. Üçüncü panelde her noktadan tam bir ok çıkar. “Her elemana tam olarak bir” tanımı, tersin fonksiyon olmasını tam olarak bu iki koşula bağlar; iki yön de böylece görünür."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Fonksiyonlar, Karşı örnek",
+   "alinti": "Ama tanım ve değer kümesini [0, ∞) olarak daraltırsan aynı formül birebir örten olur.",
+   "sorun": "İki daraltma tek hamle gibi veriliyor; hangisinin hangi özelliği düzelttiği kayboluyor. Oysa özelliğin formüle değil, kümeleriyle birlikte eşlemeye ait olduğunu en iyi bu adım gösterir.",
+   "kanit": "x² için dört durum: ℝ → ℝ ne birebir ne örten; [0, ∞) → ℝ birebir, örten değil; ℝ → [0, ∞) örten, birebir değil; [0, ∞) → [0, ∞) ikisi de. Aynı dörtlü küçük tam sayı kümelerinde de çalıştırıldı. MIT ders notu Örnek 4.4.3'te (https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf, s. 92) aynı noktayı 1/x² formülüyle kuruyor.",
+   "oneri": "Tek tek daralt: girdileri [0, ∞) yapınca −2 gider, birebirlik gelir; çıktı kümesini [0, ∞) yapınca üretilmeyen negatif sayılar gider, örtenlik gelir. İkisi birlikte geri dönüşü, yani karekökü getirir. Dört durumlu küçük bir tablo, bölüm sonundaki Sesli anlat kutusunun işini de görür."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "orta",
+   "yer": "Fonksiyonlar, Karşı örnek ve Bileşke",
+   "alinti": "Buradan çıkan cümle mülakatta doğrudan işe yarar … mülakat sorusu tam buradan gelir",
+   "sorun": "İki cümle de nedenini açmadan yalnız bunun sorulacağını söylüyor. İkincisi, bölümün hiç yayımlamadığı bir soru bilgisini de ima ediyor.",
+   "kanit": "Bölümün program sayfası (https://cmpe.bogazici.edu.tr/graduate/ms-program/, 23 Aralık 2026): yüksek lisansta sınav bütün adaylar için yazılı. Sayfa konu başlığı ve soru sayısı veriyor; soru biçimi, örnek soru ya da ağırlık vermiyor.",
+   "oneri": "İlkinde yalnız iki noktadan sonrası kalsın: “Birebirlik ve örtenlik, formülden okunamaz; hangi kümeden hangi kümeye gittiğini söylemen gerekir.” İkincisinde “Ters yönde ise dikkatli olmak gerekir” yeter; ardından gelen iki kural bunu zaten gösteriyor."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Fonksiyonlar, Bileşke",
+   "alinti": "f ve g birebirse bileşkeleri de birebirdir, ikisi de örtense bileşkeleri de örtendir. … ama g birebir olmak zorunda değildir",
+   "sorun": "Doğru yön iki cümleyle ilan ediliyor, gerekçesi yok. “g birebir olmak zorunda değildir” de örneksiz; okur bunun nasıl mümkün olduğunu göremez. Örten eşi (g ∘ f örtense g örten olmak zorundadır, f değil) hiç söylenmiyor.",
+   "kanit": "1–3 elemanlı kümelerdeki 1618 (f, g) çiftinin hepsi tarandı: dört kuralın hiçbiri ihlal edilmiyor. 198 çiftte bileşke birebirken g değil, 135'inde bileşke örtenken f değil, 29'unda bileşke birebir örtenken halkalardan en az biri değil. En küçük örnek: f: {1} → {1, 2}, f(1) = 1; g(1) = g(2) = 1.",
+   "oneri": "En küçük örneği ver: f, 1'i 1'e götürsün ve 2 boşta kalsın; g hem 1'i hem 2'yi 1'e götürsün. g ∘ f birebir örtendir, ama g birebir değildir ve f örten değildir. Nedeni tek cümle: g'nin çakıştırdığı ikinci elemana f hiç uğramıyor. Doğru yönü de gerekçelendir: f girdileri ayrı tutar, g ayrı gelenleri ayrı tutmayı sürdürür."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Fonksiyonlar, Bileşke",
+   "alinti": "Bu ayrım kodda serileştirme ve geri okuma çiftlerinde doğrudan işe yarar; zincirin tersinir olması, her halkasının tersinir olduğu anlamına gelmez.",
+   "sorun": "“Doğrudan işe yarar” deniyor, nasıl yaradığı söylenmiyor. Hangisi f, hangisi g; birebir olması gereken yazma mı, okuma mı? Okur cümleden kullanılabilir bir kural çıkaramaz.",
+   "kanit": "Python 3.14.7 ile denendi. {\"a\":1} ile { \"a\" : 1 } metinleri okununca aynı nesneyi veriyor: okuma birebir değil ve bu sorun değil. {1: \"x\"} ile {\"1\": \"x\"} sözlükleri aynı metne yazılıyor: yazma birebir değil ve geri okuyunca {1: \"x\"} yerine {\"1\": \"x\"} geliyor. Python json belgesi de metin olmayan anahtarlarda geri okumanın aynı sözlüğü vermeyebileceğini yazıyor: https://docs.python.org/3/library/json.html",
+   "oneri": "Kuralı somutla: oku(yaz(x)) = x istiyorsan yaz birebir olmalıdır; iki farklı nesne aynı metne düşerse geri dönüş yoktur. oku'nun birebir olması gerekmez: yalnız boşlukları farklı iki JSON metni aynı nesneyi verir. Karşı örnek {1: \"x\"}: anahtar metne çevrildiği için sayı olan 1 geri gelmez."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Bağıntılar ve dört özellik, 1. paragraf",
+   "alinti": "A kümesi üzerindeki bir ikili bağıntı, A × A kartezyen çarpımının bir alt kümesidir. … Fonksiyon da özel bir bağıntıdır",
+   "sorun": "Tanım yalnız A × A'yı kapsıyor, iki cümle sonra fonksiyon “özel bir bağıntı” oluyor; oysa f: A → B, A × B'nin alt kümesidir. Girişteki “veri tabanı tablosu bir bağıntıdır” sözü de üç sütunlu bir tabloda bu tanıma uymuyor. Sonraki yazılar geniş tanımı bekliyor: BOUN 39 S₁ × S₂ × … × S_n, BOUN 35 özne–nesne–hak üçlüleri.",
+   "kanit": "MIT ders notu Tanım 4.4.1 (https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf, s. 89): bağıntı, A × B'nin bir alt kümesiyle verilir; iki küme aynıysa “A üzerinde” denir. BOUN 39: “Kümeler, fonksiyonlar ve bağıntılar makalesinde bir bağıntıyı kartezyen çarpımın alt kümesi olarak tanımlamıştık.”",
+   "oneri": "Tanımı genişten dara kur: “A'dan B'ye bir bağıntı, A × B'nin bir alt kümesidir: hangi a'nın hangi b ile ilişkili olduğunu yazan bir ikililer listesi. Fonksiyon, her a'nın bu listede tam bir kez geçtiği bağıntıdır. Birazdan bakacağımız dört özellik iki kümenin aynı olmasını ister; o zaman ‘A üzerinde bağıntı’ denir.” Tablolar için yarım cümle yeter: satırlar ikili yerine üçlü, beşli olabilir, fikir değişmez."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "orta",
+   "yer": "Bağıntılar ve dört özellik, 2. paragraf",
+   "alinti": "Her birinin yanına sınır örneğini de koyalım, çünkü mülakatta asıl yoklanan yer orasıdır.",
+   "sorun": "Sınır örneğinin nedeni, sorulacak olması değil: tanımın hangi durumda tutmadığını göstermesi. Gerekçe hem eskimiş hem kaynaksız.",
+   "kanit": "Bölümün program sayfası (https://cmpe.bogazici.edu.tr/graduate/ms-program/, 23 Aralık 2026): yüksek lisansta sınav bütün adaylar için yazılı. Sayfa konu başlığı ve soru sayısı veriyor; soru biçimi, örnek soru ya da ağırlık vermiyor.",
+   "oneri": "“Her birinin yanına sağlamayan bir örnek koyalım; bir özelliği anladığını, onu bozan bir örnek bulabilmen gösterir” de. Aynı söz, Mülakatta bölümünden taşınacak “bir sağlayan, bir sağlamayan örnek” öğüdüyle birleşebilir."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "orta",
+   "yer": "Denklik bağıntıları ve parçalanış, 3. paragraf",
+   "alinti": "mod 5 örneğiyle somutlaştırılır: tam sayılar, kalanına göre tam beş sınıfa ayrılır",
+   "sorun": "Okur yazılımcı; “kalan” deyince aklına % işleci gelir. Negatif sayılarda % birçok dilde sınıfı vermez: −1 ile 4 aynı sınıftadır (farkları −5) ama JavaScript'te −1 % 5 sonucu −1'dir. Kalanın 0–4 arasından seçildiği söylenmeyince kodla yapılan sınıflama beş yerine dokuz öbek verir.",
+   "kanit": "−20..20 aralığında çalıştırıldı: Node 24.22.1'de x % 5 dokuz farklı değer veriyor (−4…4), Python 3.14.7'de beş (0…4). Tanıma göre −1 ≡ 4 (mod 5), çünkü −1 − 4 = −5.",
+   "oneri": "Bir cümle ekle: “Kalanı her zaman 0 ile 4 arasından seç: −1'in sınıfı 4'ünkiyle aynıdır, çünkü farkları 5'in katı. JavaScript'te −1 % 5 sonucu −1 olduğu için kova numarasını yalnız % ile hesaplayan kod, negatif anahtarda tablonun dışına düşer.” Bu, yazının “bunu kodda nerede görürsün?” sorusuna gerçek bir yanıt da olur."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Mülakatta nasıl görünür, 2. paragraf",
+   "alinti": "anahtarları \"aynı kovaya düşenler\" diye gruplamak bir denklik bağıntısıdır ve kovalar denklik sınıflarıdır",
+   "sorun": "Gruplamak bir bağıntı değildir; bağıntı “iki anahtar aynı kovaya düşüyor”, yani h(x) = h(y)'dir. Kovalar da ancak doluysa sınıftır. Asıl kayıp şu: yazının iki yarısını, fonksiyon ile denkliği birleştiren fikir burada duruyor ama genel hâliyle söylenmiyor. Her f için f(x) = f(y) bir denklik bağıntısıdır ve her denklik bağıntısı böyle bir f'den elde edilebilir.",
+   "kanit": "h(k) = k mod 8 ve 3, 11, 19, 4 anahtarlarıyla: 2 dolu kova, 6 boş kova. Dört elemanlı kümedeki 256 fonksiyonun hepsi tarandı: f(x) = f(y) biçiminde çıkan bağıntılar tam olarak 15 denklik bağıntısı. MIT ders notu Tanım 9.10.2'de (https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf, s. 342) denkliği bu yoldan da veriyor.",
+   "oneri": "Örneği Denklik bölümüne, “bizim umursadığımız açıdan aynı” sezgisinin yanına taşı: “O açı bir fonksiyondur: f(x) = f(y) olanları aynı sayarsın.” Mod 5'te f kalan, hash'te f kova numarasıdır; dolu kovalar denklik sınıflarıdır. Üç koşul da eşitliğin kendisinden geldiği için ayrıca doğrulanması gerekmez."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Kısmi sıralar, 4. paragraf",
+   "alinti": "ilişkisi, bağımlılıklarda döngü olmadığı sürece geçişli ve yansımasızdır (hiçbir iş kendisinden önce derlenmez)",
+   "sorun": "Cümle iki özelliği de döngüsüzlüğe bağlıyor. Geçişlilik oradan gelmez: “önce gelir” sözü zinciri zaten içerir ve döngü olsa da geçişlidir. Döngüsüzlüğün sağladığı yalnız yansımasızlıktır. Okur, bağımlılık listesindeki satırların kendisini sıra sanır ve geçişliliği kimin eklediğini göremez; Mülakatta bölümündeki yanlış cümle de buradan çıkıyor.",
+   "kanit": "1–4 düğümlü bütün yönlü graflarda (dört düğümde 65.536) denetlendi: zincirle ulaşma bağıntısı döngü olsa da her zaman geçişli; yansımasız olması ise döngü bulunmamasıyla tam olarak aynı koşul.",
+   "oneri": "Doğrudan bağımlılık ile “önce”yi ayır: “Derleme dosyası yalnız doğrudan bağımlılıkları yazar: b, a'yı kullanır; c, b'yi kullanır. ‘Önce derlenmelidir’ ilişkisi bunların zincirinden çıkar, o yüzden geçişlidir: a, c'den de öncedir. Döngü yoksa hiçbir iş kendisinden önce gelmez.” Kesin kısmi sıra adı bundan sonra gelsin."
+  },
+  {
+   "tur": "sekil_kusuru",
+   "onem": "orta",
+   "yer": "Kısmi sıralar, Şekil 2",
+   "alinti": "Şekil 2 bu ayrımı özet hâlinde gösteriyor.",
+   "sorun": "Şekil ayrımı göstermiyor, metnin cümlelerini kutulara yazıyor. Üstte dört özellik kutusu var ama oklar onlardan başlamıyor: soldaki ok “yansımalı” ile “simetrik” arasındaki boşluktan, sağdaki “ters simetrik”in sağ ucundan iniyor; “geçişli” hiçbir şeye bağlı değil. Değişen tek koşulun hangisi olduğu çizimden okunmuyor. Şekli atlayan okur hiçbir şey kaybetmiyor.",
+   "kanit": "bagintidan-denklige-ve-siraya.svg kaynağı ve PNG hâli incelendi. Üst kutular x = 30–180, 208–358, 386–536, 564–714; oklar x = 190 ve x = 530'dan başlıyor. Görünüm genişliği 720 olduğundan üst sıra da ortalı değil: solda 30, sağda 6 birim boşluk var.",
+   "oneri": "Değişen koşulu göster: yansımalı ve geçişli iki sonucun ortak kutusu olsun, simetrik ile ters simetrik iki ayrı yol açsın. Sonuçları yazıyla değil çizimle ver: solda 0–9 sayılarının mod 5 ile beş öbeğe ayrılması ({0, 5}, {1, 6}, …), sağda 2'den 6'ya ve 3'ten 6'ya iki ok, 2 ile 3 arasında ok yok. Alternatif metin bu iki çizimi anlatsın; metindeki cümle de okurun neye bakacağını söylesin."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Mülakatta nasıl görünür, 2. paragraf",
+   "alinti": "sıralama algoritmaları karşılaştırıcının geçişli ve kendi içinde tutarlı bir sıra tanımladığını varsayar",
+   "sorun": "Neyin bozulduğu gösterilmiyor ve koşul eksik söyleniyor. Kısmi sıra da geçişli ve tutarlıdır ama karşılaştırıcıya yetmez: karşılaştırılamaz çifte “eşit” denince eşitlik geçişli olmaktan çıkar. Sıralama, “eşit” çıkanların denklik sınıfları kurmasını ve bu sınıfların tam sıralı olmasını ister. Yazının iki yarısı tek koşulda burada buluşuyor ve bu söylenmiyor.",
+   "kanit": "“a, c'den önce” dışında her çifte 0 döndüren karşılaştırıcıyla c, b, a listesi sıralandı: Node 24.22.1 ve Python 3.14.7 listeyi olduğu gibi bıraktı; tek kural çiğnendi, hata da verilmedi. Aynı kuralla c, a, b listesi doğru çıktı, yani sonuç girdinin sırasına bağlı. ECMAScript belirtimi (https://tc39.es/ecma262/multipage/indexed-collections.html, tutarlı karşılaştırıcı koşulları) “eşit”in yansımalı, simetrik ve geçişli, “küçük”ün geçişli olmasını istiyor ve bunun, değerleri tam sıralı denklik sınıflarına bölmeye denk olduğunu belirtiyor; koşul tutmazsa sonuç gerçeklemeye kalıyor. Java Comparator belgesi eşdeğer koşullar istiyor (https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Comparator.html). C++ taslağı istenen sıranın kısmi sıradan güçlü olduğunu açıkça yazıyor (https://eel.is/c++draft/alg.sorting.general).",
+   "oneri": "Kısmi sıralar bölümüne al ve denemeyi anlat: “Tek kural ‘a, c'den önce’ olsun; karşılaştırıcı öteki çiftlere ‘eşit’ desin. c, b, a listesinde c ile b eşit, b ile a eşit çıkar; komşulara bakan sıralama hiçbir şeyi oynatmaz ve a, c'nin arkasında kalır.” Sonuç: kısmi sıradan karşılaştırıcı yapılmaz; ya topolojik sıralama (BOUN 16) ya da her öğeye bir sayı verip sayıları karşılaştırmak gerekir. Bunun yazarın kendi denemesi olduğu metinde söylensin."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Sayılabilirlik: küçük ama önemli bir bakış, 2. paragraf",
+   "alinti": "Tam sayılar sayılabilirdir: 0, 1, −1, 2, −2 sırasıyla numaralandırılırlar. Rasyonel sayılar da sayılabilirdir.",
+   "sorun": "Tam sayılar için liste veriliyor, rasyonellerde yalnız sonuç söyleniyor. Oysa zor olan bu: iki kesrin arasında her zaman başka bir kesir var, yani büyüklük sırasıyla listelenemezler. “Şaşırtıcı sonuçlar buradan gelir” deniyor ama şaşırtan şey de yazılmıyor: doğal sayılar tam sayıların öz alt kümesi olduğu hâlde ikisi aynı boyutta; sonlu kümelerde bu olmaz.",
+   "kanit": "Pay ile paydanın toplamına göre dizip sadeleşenleri atlayınca pozitif kesirler 1, 2, 1/2, 3, 1/3, 4, 3/2, 2/3, 1/4, 5, 1/5, 6… diye sıralanıyor; tam sayı listesi −500..500 aralığını tam bir kez geçiyor (çalıştırıldı). MIT ders notu (https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf, s. 210) tam sayı listesini ve rasyoneller için Sonuç 7.1.10'u veriyor.",
+   "oneri": "İki cümle ekle: “Kesirleri büyüklüğe göre değil, pay ile paydanın toplamına göre dizersen her toplamda sonlu sayıda kesir kalır: 1, 2, 1/2, 3, 1/3…; negatifleri tam sayılardaki gibi araya koyarsın.” Ve: “Sonsuzda ‘içinde fazladan eleman var’ demek ‘daha büyük’ demek değildir.” İkinci cümle “Şaşırtıcı sonuçlar buradan gelir”in yerini tutar."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Sayılabilirlik: küçük ama önemli bir bakış, 2. paragraf",
+   "alinti": "herhangi bir numaralandırma verildiğinde, köşegen üzerinde her basamağı değiştirerek listede olmayan bir sayı inşa edilebilir",
+   "sorun": "Köşegenin hangi tablonun köşegeni olduğu söylenmiyor: hangi sayının hangi basamağı? Her basamağı değiştirmek de tek başına yetmez. Bazı sayıların iki ondalık yazılışı vardır; değiştirilmiş yazılış, listedeki bir sayıya eşit çıkabilir.",
+   "kanit": "Denendi: ilk sayı 0,5000…, köşegenin kalan basamakları 0 olsun. 5'i 4, 0'ı 9 yaparsan her basamak değişir ama çıkan 0,4999… = 0,5, yani listedeki ilk sayı. Yalnız 4 ve 5 basamakları kullanılınca bu açık kapanıyor. MIT ders notu da çift yazılışa bir dipnotla değiniyor (https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf, s. 213).",
+   "oneri": "Köşegeni 0/1 fonksiyonlarıyla kur (yukarıdaki öneri), gerçel sayıları sonra tek cümleyle bağla: “Aynı kurulum ondalık basamaklarla gerçel sayılarda da işler; yeni sayıda yalnız 4 ve 5 kullanırsan 0,4999… ile 0,5 gibi çift yazılışlara takılmazsın.”"
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Sayılabilirlik: küçük ama önemli bir bakış, 3. paragraf",
+   "alinti": "programlar sonlu alfabede sonlu dizilerdir, dolayısıyla program kümesi sayılabilirdir",
+   "sorun": "“Sonlu diziler” ile “sayılabilir” arasındaki adım eksik. Her dizi sonludur ama dizilerin sayısı sonsuzdur; hepsini tek listeye dizmenin bir yolu gösterilmeli. Sözlük sırası bunu yapmaz: a, aa, aaa… diye gider, b'ye hiç sıra gelmez.",
+   "kanit": "İki harfli alfabede 0–5 uzunlukta 1, 2, 4, 8, 16, 32 dizi var; uzunluk sırasıyla yürüyünce birikimli sayı 1, 3, 7, 15, 31, 63 oluyor, yani her diziye sonlu adımda varılıyor (çalıştırıldı). BOUN 25 bu adımı veriyor: “hepsini önce uzunluğa, sonra sözlük sırasına göre dizip numaralandırabilirsin”.",
+   "oneri": "Bir cümle ekle: “Her uzunlukta sonlu sayıda dizi vardır; önce kısaları, aynı uzunlukta olanları alfabetik dizersen her programın bir sıra numarası olur.” “Sayılabilir”i de bir yan cümleyle yeniden söyle: tek listeye dizilebilir."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Sayılabilirlik: küçük ama önemli bir bakış, 3. paragraf",
+   "alinti": "sayılabilir program kümesinden sayılamaz fonksiyon kümesine örten bir eşleme kurmuş olurduk; bu imkânsızdır",
+   "sorun": "Neden imkânsız olduğu söylenmiyor ve arada iki adım atlanıyor. Birincisi: her program böyle bir fonksiyon hesaplamaz; kimi hiç durmaz. Yazının kendi tanımı eşlemenin her programa bir değer vermesini ister. İkincisi: örten eşleme program listesini bir fonksiyon listesine çevirir; çelişki o listenin var olamamasındadır ve bu bağ kurulmuyor.",
+   "kanit": "Yazının tanımı “A'nın her elemanına” diyor, durmayan programa atanacak fonksiyon yok. MIT ders notu (https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf, s. 216) benzer boşluğu, program olmayan dizileri sabit bir varsayılan yordama göndererek kapatıyor. Tekrarları atlayarak listelemek, sayılabilir kümenin örten görüntüsünün de sayılabilir olduğunu verir.",
+   "oneri": "“Örten eşleme” yerine listeyle söyle: “Program listesini baştan sona yürü; 0/1 fonksiyonu hesaplayan her programda o fonksiyonu yaz, ötekileri ve tekrarları atla. Her fonksiyonun bir programı olsaydı elindeki, bütün fonksiyonların listesi olurdu. Az önce böyle bir listenin olamayacağını gördük.” Hem “sayılabilir” tanımına hem köşegene doğrudan bağlanır."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "orta",
+   "yer": "Sayılabilirlik: küçük ama önemli bir bakış, 3. paragraf",
+   "alinti": "Karar verilemez problemlerin var olduğunu gösteren sayma argümanı budur; durma problemi gibi somut bir örneği ise ayrı bir çelişki argümanı verir.",
+   "sorun": "“Karar verilemez” ve “durma problemi” ilk kez burada, açıklanmadan geçiyor; ikisini de BOUN 25 kuruyor. Az önce fonksiyondan söz edilirken birden “problem”e geçiliyor ve ikisinin bağı (evet/hayır sorusu = 0/1 fonksiyonu) söylenmiyor.",
+   "kanit": "BOUN 1–4'te iki söz de terim olarak geçmiyor (tarandı). BOUN 25 karar problemini, karar verilebilirliği ve durma problemini kendi başında tanımlıyor.",
+   "oneri": "Bağı kur, terimleri bırak: “0/1 fonksiyonu, her girdiye evet ya da hayır diyen bir sorudur. Demek ki hiçbir programın bütün girdilerde doğru yanıtlayamadığı evet/hayır soruları vardır. Sayma bunların var olduğunu gösterir, hangileri olduğunu söylemez.” Karar verilemezlik adı ve durma problemi BOUN 25'te kalsın; gönderme bir cümleyle dursun, çünkü o yazı buraya geri dönüyor."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "dusuk",
+   "yer": "Kümeler ve iki tuzak, 2. paragraf",
+   "alinti": "Boş küme her kümenin alt kümesidir (∅ ⊆ A her zaman), ama ∅ ∈ A yalnızca boş küme açıkça A'nın içinde listelenmişse doğrudur.",
+   "sorun": "Neden her zaman olduğu söylenmiyor; okur bunu bir kural diye ezberler.",
+   "kanit": "Tanım gereği ∅ ⊆ A'yı bozacak şey, ∅'nin A'da olmayan bir elemanıdır; öyle bir eleman yok. Gerekçe BOUN 2'de “boş doğruluk” adıyla açılmıştı, burada anılmıyor.",
+   "oneri": "Yarım cümle yeter: “çünkü bunu bozacak bir eleman gösteremezsin”. Boş bağıntının simetrik ve geçişli olması da aynı gerekçeye dayanıyor; ikinci geçişte oraya bağlanabilir."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Kümeler ve iki tuzak, 4. paragraf",
+   "alinti": "Küme işlemleriyle mantıksal bağlaçlar arasında birebir bir karşılık vardır",
+   "sorun": "“Birebir” bu yazının birazdan tanımlayacağı teknik terim (injective). Aynı sözcük burada gevşek kullanılınca terimin ilk izlenimi kayıyor.",
+   "kanit": "Metinde “birebir” bu cümle dışında hep teknik anlamda geçiyor. Seri sözleşmesi §2, aynı yazıda iki kavramın aynı sözcüğü paylaşmasını yasaklıyor.",
+   "oneri": "“Her küme işleminin mantıkta bir karşılığı vardır” yaz."
+  },
+  {
+   "tur": "kaynaksiz_iddia",
+   "onem": "dusuk",
+   "yer": "Küme eşitliğinin ispat kalıbı, 1. paragraf",
+   "alinti": "tek yönü gösterip durmak yine en sık kaybedilen puandır",
+   "sorun": "“En sık kaybedilen puan” bir ölçüm iddiası; bölüm puanlama bilgisi yayımlamıyor. “Ezber en çok sınır örneği istendiğinde çöker” cümlesi de aynı türden.",
+   "kanit": "Bölümün program sayfası (https://cmpe.bogazici.edu.tr/graduate/ms-program/, 23 Aralık 2026): yüksek lisansta sınav bütün adaylar için yazılı. Sayfa konu başlığı ve soru sayısı veriyor; soru biçimi, örnek soru ya da ağırlık vermiyor.",
+   "oneri": "Bozulanı göster: “Tek yönü gösterirsen yalnız A'nın B'nin içinde kaldığını bilirsin; {1} ⊆ {1, 2} doğrudur ama iki küme eşit değildir.”"
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Küme eşitliğinin ispat kalıbı, Strateji; Fonksiyonlar, örtenlik kalıbı ve çalışılmış örnek",
+   "alinti": "Rastgele bir eleman al, üyeliği mantıksal bir önermeye çevir",
+   "sorun": "“Rastgele” çekiliş çağrıştırıyor. İspatın istediği, hakkında ek bilgi kullanılmayan herhangi bir elemandır; rastgele seçilen bir elemanla sınamak ispat değil denemedir. Aynı sözcük örtenlik kalıbında ve 3x − 7 örneğinde de var.",
+   "kanit": "Metinde “rastgele” üç yerde bu anlamda geçiyor. BOUN 36 sözcüğü olasılık terimi olarak kullanıyor (“rastgele değişken”).",
+   "oneri": "Üç yerde de “herhangi bir” yaz ve ilkinde nedenini söyle: “Hangi eleman olduğunu bilmediğin için gösterdiğin şey hepsi için geçerli olur.”"
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "dusuk",
+   "yer": "Fonksiyonlar, 2. paragraf",
+   "alinti": "Aynı kural ℝ \\ {0} üzerinde pekâlâ bir fonksiyondur.",
+   "sorun": "Yazının kaynak gösterdiği MIT bölümü “function” sözcüğünü, her elemana değer vermeyen kuralları da kapsayacak biçimde kullanıyor; orada 1/x² ℝ üzerinde bir fonksiyondur, yalnız kısmîdir. Kaynağı açan okur çelişki görür. Ayrım BOUN 25'e hazırlık da olur: durmayan program, bazı girdilerde değeri olmayan bir fonksiyon hesaplar.",
+   "kanit": "MIT ders notu (https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf, s. 88): her elemanda tanımlı olmayana partial function, hepsinde tanımlı olana total function diyor; örneği 1/x².",
+   "oneri": "Bir parantez yeter: “Bazı İngilizce kaynaklar buradaki tanıma total function der; 0'ı boşta bırakan kurala partial function.” Türkçede “kısmi” sözcüğünü burada kullanma; bu yazıda sıraya ayrılmış."
+  },
+  {
+   "tur": "sekil_kusuru",
+   "onem": "dusuk",
+   "yer": "Fonksiyonlar, Şekil 1",
+   "alinti": "Şekil 1 üç durumu yan yana koyuyor.",
+   "sorun": "Cümle şekli yalnız duyuruyor; şeklin asıl öğrettiği (B'deki noktaya gelen ok sayısı) metinde hiç geçmiyor. “Birebir, örten değil” panelinin altında yalnız “injective” yazıyor; İngilizce karşılık panelin yarısını çeviriyor. Üçüncü panelde B noktalarının vurgu rengine dönmesi de açıklanmıyor.",
+   "kanit": "fonksiyon-turleri.svg kaynağı ve PNG hâli incelendi: alt satırlar “injective”, “surjective”, “bijective”; B daireleri ilk iki panelde soluk, üçüncüde vurgu renginde.",
+   "oneri": "Alt satırları “injective, not surjective” ve “surjective, not injective” yap, nokta renklerini üç panelde aynı tut. Metinde şekli işe koş: “B'deki her noktaya gelen okları say: birebirde en fazla bir, örtende en az bir, ikisi birdense tam bir.” Okları ters çevirme adımı da buradan açılır."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "dusuk",
+   "yer": "Fonksiyonlar, hash paragrafı",
+   "alinti": "Bu ayrımın mühendislikteki en görünür yeri hash fonksiyonlarıdır.",
+   "sorun": "“Bu ayrım” belirsiz: önceki cümle bileşkedeki ayrımı anlatıyordu, kastedilen birebir olmamak. Paragraf ayrıca sıradaki yazının ispatlayacağı sonucu (“hiçbir hash fonksiyonu birebir olamaz”) önceden veriyor ve “çakışma … sayma gerçeğidir” sözü, belirli bir tabloda çakışmanın zorunlu olduğu izlenimini bırakıyor.",
+   "kanit": "h(k) = k mod 8 bütün tam sayılarda birebir değil, ama tabloda yalnız 3, 4, 5 anahtarları varken birebir (çalıştırıldı). Zorunlu olan, çakışan iki anahtarın var olması; BOUN 6 bunu böyle yazıyor.",
+   "oneri": "Örneği “birebir değil”in yanına taşı ve soruyla bitir: “Hash fonksiyonu iki farklı anahtarı aynı kovaya götürebilir; yani birebir değildir. Daha iyi bir hash fonksiyonu bunu önleyebilir mi? Sıradaki yazı buna sayarak yanıt veriyor.”"
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Bağıntılar ve dört özellik, 1. paragraf",
+   "alinti": "bağıntı, \"hangi sıralı ikililer birbiriyle ilişkilidir?\" sorusunun cevabını bir küme olarak verir",
+   "sorun": "İlişkili olan ikililer değil, ikilinin iki bileşenidir. Cümle bu hâliyle ikilileri birbirine bağlayan bir şeyi tarif ediyor.",
+   "kanit": "≤ bağıntısında (2, 5) ikilisi kümededir; bu, 2 ile 5'in ilişkili olduğunu söyler, (2, 5) ile (3, 7)'nin değil.",
+   "oneri": "“Hangi eleman hangisiyle ilişkilidir?” yaz."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "dusuk",
+   "yer": "Bağıntılar ve dört özellik, tablo",
+   "alinti": "Yansımalı (reflexive) | her x için x R x | tam sayılarda ≤",
+   "sorun": "“x R y” yazılışı tabloda birden beliriyor. Bağıntı az önce ikililer kümesi olarak tanımlandı; x R y'nin “(x, y) bu kümede” demek olduğu söylenmiyor.",
+   "kanit": "“R” harfi metinde ilk kez bu tabloda geçiyor (tarandı). MIT ders notu gösterimi tanımın ardından ayrıca tanıtıyor (https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf, s. 89).",
+   "oneri": "Tanımın sonuna ekle: “(x, y) bağıntıdaysa x R y yazılır; 2 ≤ 5, (2, 5) ikilisinin ≤ kümesinde olduğunu söyler.”"
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "dusuk",
+   "yer": "Denklik bağıntıları ve parçalanış, 2. paragraf",
+   "alinti": "farkın işaretini değiştirmek katlığı bozmaz (simetrik), iki katın toplamı yine kattır (geçişli)",
+   "sorun": "Toplanan iki katın hangileri olduğu ve toplamın neden a − c verdiği yazılmıyor. Yazı “üç koşul da doğrudan doğrulanır” diyor; doğrulamanın tek hesabı bu satır.",
+   "kanit": "a − c = (a − b) + (b − c). mod 1–7 için yansıma, simetri ve geçişlilik −10..10 aralığında da denetlendi.",
+   "oneri": "“a − c, (a − b) ile (b − c)'nin toplamıdır; ikisi de n'nin katıysa toplam da katıdır” yaz. Üç satırlık küçük bir ispat olarak dursun; okurun kendi yazacağı ispatın modeli budur."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "dusuk",
+   "yer": "Kısmi sıralar, 3. paragraf",
+   "alinti": "Bir kümenin alt kümeleri üzerindeki kapsama bağıntısı da böyledir.",
+   "sorun": "Karşılaştırılamaz çift gösterilmiyor ve cümle her küme için doğru değil: tek elemanlı bir kümenin alt kümeleri ∅ ile kendisidir, ikisi karşılaştırılabilir.",
+   "kanit": "0–4 elemanlı kümelerde denendi: ⊆ yalnız 0 ve 1 elemanlı kümelerde tam sıra, 2 elemandan itibaren değil.",
+   "oneri": "“En az iki elemanlı bir kümede {1} ile {2} birbirini kapsamaz” de. BOUN 8'in alt küme kafesi bu örnekten devam ediyor."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "dusuk",
+   "yer": "Kısmi sıralar, 4. paragraf",
+   "alinti": "geçişli ve yansımasızdır (hiçbir iş kendisinden önce derlenmez); böyle bir bağıntıya kesin kısmi sıra (strict partial order) denir",
+   "sorun": "“Yansımasız” dört özelliğin arasında yok ve “yansımalı değil” ile kolayca karışır; fark söylenmiyor. Tanımda ters simetrinin neden anılmadığı da açıklanmıyor. Üstelik cümle dört işi birden taşıyor: örnek, ad, normal kısmi sıraya geçiş, paralel işler.",
+   "kanit": "Üç elemanlı kümedeki 512 bağıntının 64'ü yansımalı, 64'ü yansımasız, 384'ü ikisi de değil. Geçişli ve yansımasız olup ters simetrik olmayan bağıntı bulunmadı (1–3 eleman tarandı). MIT ders notu kesin kısmi sırayı yalnız bu iki koşulla tanımlıyor (https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf, Tanım 9.6.7, s. 336).",
+   "oneri": "Cümleyi böl. Yansımasızı bir kez açıkla: “hiçbir eleman kendisiyle ilişkili değil; ‘yansımalı değil’ demek için bir elemanın eksik kalması yeterdi.” Ters simetri için: “x ile y birbirinden önce gelseydi zincir x'i kendisinden önceye koyardı; yansımasızlık bunu zaten dışlıyor.” Paralel çalışabilen işler ayrı cümlede dursun."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "dusuk",
+   "yer": "Mülakatta nasıl görünür, İngilizce liste",
+   "alinti": "injective (one-to-one), surjective (onto), bijective, inverse function",
+   "sorun": "İngilizce kaynaklarda “one-to-one correspondence” birebir örten demektir, “one-to-one function” ise yalnız birebir. Liste ikinciyi veriyor, birinciyi anmıyor; soruyu ya da ders kitabını İngilizce okuyan biri ikisini karıştırır. Metinde kullanılan ama listede ya da parantezde İngilizcesi verilmeyenler de var: yansımasız, ön görüntü, tümleyen.",
+   "kanit": "Rosen'in 8. baskısı için yayıncının ek örnek dosyasında (https://highered.mheducation.com/sites/dl/free/125967651x/1106134/02_ros7651X_Extra_Examples02.pdf, Bölüm 2.5) sayılamazlık alıştırması “one-to-one correspondence” kurmayı istiyor ve bununla birebir örten eşlemeyi kastediyor. MIT ders notu tam sırayı “linear order” adıyla veriyor (https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf, Tanım 9.8.1, s. 340).",
+   "oneri": "Bijective'in yanına “one-to-one correspondence” yaz ve uyar: tek başına one-to-one yalnız birebir demektir. Total order'ın yanına “linear order” ekle. Eksik üç terimin İngilizcesini metinde ilk geçtikleri yerde ver: irreflexive, preimage, complement."
+  },
+  {
+   "tur": "kaynaksiz_iddia",
+   "onem": "dusuk",
+   "yer": "Kaynakça",
+   "alinti": "2.1–2.3 ve 2.5 bölümleri (Sets; Set Operations; Functions; Cardinality of Sets) ile 9.1, 9.5 ve 9.6 bölümleri",
+   "sorun": "Baskı yazılmadığı için bölüm numaraları hangi kitapta aranacağını söylemiyor. 8. baskıda tutuyorlar; sınav sayfasının bağladığı CMPE220 izlencesi ise kitabın 6. baskısını veriyor ve orada bağıntılar 8. bölümde, kardinalite için ayrı bir bölüm yok. MIT'teki teorem numarası da sürüme bağlı.",
+   "kanit": "8. baskı: https://highered.mheducation.com/sites/dl/free/125967651x/1106134/02_ros7651X_Extra_Examples02.pdf (2.1, 2.2, 2.3, 2.5) ve https://highered.mheducation.com/sites/dl/free/125967651x/1106134/09_ros7651X_Extra_Examples09.pdf (9.1, 9.5, 9.6). 6. baskının içindekiler sayfası: https://highered.mheducation.com/sites/0072880082/information_center_view0/table_of_contents.html (2.1–2.4; 8.1, 8.5, 8.6). İzlence: https://registration.bogazici.edu.tr/ais/course/1172, 2026/2027-1 dönemi, “taslak” durumunda. MIT notlarının 6 Haziran 2018 sürümünde aynı teoremin numarası 10.10.4 (https://courses.csail.mit.edu/6.042/spring18/mcs.pdf, s. 446).",
+   "oneri": "“8. baskı (2019)” ekle ve bir parantez aç: “6. baskıda bağıntılar 8.1, 8.5 ve 8.6'da”. Metinde “MIT'in Bahar 2015 ders notlarında Teorem 9.10.4” de. Kaynakçaya resmî izlenceyi de koy (https://registration.bogazici.edu.tr/ais/course/1172): 3–8. haftaları kümeler, bağıntılar, sıralama ve denklik, fonksiyonlar, sonlu ve sonsuz kardinalite; yani bu yazının konuları."
+  }
+ ],
+ "hesaplar": [
+  {
+   "alinti": "{1, 2, 3} ile {3, 1, 2, 2} aynı kümedir",
+   "yeniden": "Küme olarak karşılaştırıldı: eşit.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "{2, 3} ∈ A doğrudur ama 2 ∈ A yanlıştır",
+   "yeniden": "A = {1, {2, 3}} için {2, 3} ∈ A doğru, 2 ∈ A yanlış. Yazılmayan karşılaştırma: {2, 3} ⊆ A yanlış, {{2, 3}} ⊆ A doğru.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "∅ ⊆ A her zaman), ama ∅ ∈ A yalnızca boş küme açıkça A'nın içinde listelenmişse doğrudur",
+   "yeniden": "∅ ⊆ {1, {2, 3}} doğru; ∅ ∈ {1, {2, 3}} yanlış; ∅ ∈ {∅} doğru.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "n elemanlı bir kümenin güç kümesinin 2ⁿ elemanı vardır",
+   "yeniden": "n = 0..7 için tek tek sayıldı: 1, 2, 4, 8, 16, 32, 64, 128.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Kartezyen çarpım A × B ise sıralı ikililerin kümesidir ve |A × B| = |A| · |B| sağlar.",
+   "yeniden": "0–4 elemanlı bütün boyutlarda sayıldı ve tuttu. Sonlu küme koşulu metinde yok.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C)",
+   "yeniden": "Dört elemanlı evrenin 16 alt kümesinden kurulan 16³ = 4096 üçlünün hepsinde eşit.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "p ∧ (q ∨ r) ≡ (p ∧ q) ∨ (p ∧ r)",
+   "yeniden": "2³ = 8 doğruluk değerinin hepsinde iki taraf aynı.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "x = (y + 7) / 3 seçelim; bu bir gerçel sayıdır ve f(x) = 3 · (y + 7) / 3 − 7 = y verir",
+   "yeniden": "3 · (y + 7) / 3 − 7 = (y + 7) − 7 = y. Kesirlerle de denendi: f(f⁻¹(y)) = y ve f⁻¹(f(x)) = x.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Birebir değildir, çünkü g(2) = g(−2) = 4. Örten değildir, çünkü −1 sayısının ön görüntüsü yoktur.",
+   "yeniden": "2² = (−2)² = 4. x² ≥ 0 olduğundan −1 üretilmez.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "tanım ve değer kümesini [0, ∞) olarak daraltırsan aynı formül birebir örten olur",
+   "yeniden": "[0, ∞) üzerinde x² artan olduğundan birebir; her y ≥ 0 için x = √y bulunduğundan örten. Yalnız girdileri daraltmak birebirliği, yalnız çıktı kümesini daraltmak örtenliği veriyor.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "g ∘ f birebirse f birebir olmak zorundadır … ama g birebir olmak zorunda değildir",
+   "yeniden": "1–3 elemanlı kümelerde 1618 (f, g) çifti tarandı: ihlal yok; 198 çiftte bileşke birebirken g değil.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "1 ile 2 eşit değildir, 2 ile 1 eşit değildir, ama 1 ile 1 eşittir",
+   "yeniden": "x = 1, y = 2, z = 1: iki öncül doğru, sonuç yanlış; geçişlilik bozuluyor.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "2 sayısı 4'ü böler ama 4, 2'yi bölmez",
+   "yeniden": "4 = 2 · 2; 2 = 4 · k eşitliğini sağlayan tam sayı yok.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "2 ile −2 birbirini böler ve eşit değildirler",
+   "yeniden": "−2 = 2 · (−1), 2 = (−2) · (−1). Pozitif tam sayılarda böyle bir çift olmadığından bölünebilirlik orada ters simetrik; metindeki “bütün tam sayılar” koşulu yerinde.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "fark sıfırsa n'nin katıdır (yansımalı), farkın işaretini değiştirmek katlığı bozmaz (simetrik), iki katın toplamı yine kattır (geçişli)",
+   "yeniden": "a − a = 0 · n; b − a = −(a − b); a − c = (a − b) + (b − c). mod 1–7 için −10..10 aralığında da denetlendi.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "tam sayılar, kalanına göre tam beş sınıfa ayrılır",
+   "yeniden": "Farkı 5'in katı olanlar bir araya getirilince −20..20 aralığında 5 sınıf çıkıyor. Kalan yerine JavaScript'in % sonucu alınırsa 9 öbek çıkıyor.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "boş bağıntı, boş olmayan bir küme üzerinde simetrik ve geçişlidir ama yansımalı değildir",
+   "yeniden": "−6..6 üzerinde denetlendi: simetriyi ya da geçişliliği bozacak ikili yok, yansıma tutmuyor. Boş küme üzerinde yansımalı olurdu; “boş olmayan” koşulu yerinde.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "2 ile 3 arasında hiçbir yönde ilişki yoktur, ama ikisi de 6'yı böler",
+   "yeniden": "3/2 ve 2/3 tam sayı değil; 6 = 2 · 3.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "bağımlılıklarda döngü olmadığı sürece geçişli ve yansımasızdır",
+   "yeniden": "“Önce gelir” zinciriyle okununca doğru, ama geçişlilik döngüsüzlükten gelmiyor: ulaşma bağıntısı döngü olsa da geçişli (dört düğüme kadar bütün graflar). Yalnız doğrudan kenarlar için yanlış: {(a, b), (b, c)}.",
+   "sonuc": "belirsiz"
+  },
+  {
+   "alinti": "Bir görev planlayıcıdaki bağımlılık ilişkisi, döngü olmadığı sürece kesin kısmi sıradır.",
+   "yeniden": "Doğrudan bağımlılıklar geçişli olmak zorunda değil: üç düğümde 25 döngüsüz grafın 19'u, dört düğümde 543'ün 219'u geçişli.",
+   "sonuc": "yanlis"
+  },
+  {
+   "alinti": "0, 1, −1, 2, −2 sırasıyla numaralandırılırlar",
+   "yeniden": "0'dan başlayan sıra numarası n için: tekse (n + 1)/2, çiftse −n/2. İlk 1001 numara −500..500 aralığını tam bir kez geçiyor.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "köşegen üzerinde her basamağı değiştirerek listede olmayan bir sayı inşa edilebilir",
+   "yeniden": "İlk sayı 0,5000… ve köşegenin geri kalanı 0 iken 5→4, 0→9 değişimi 0,4999… = 0,5 veriyor: listedeki ilk sayı. Yalnız 4 ve 5 kullanılınca sorun kalkıyor.",
+   "sonuc": "belirsiz"
+  }
+ ],
+ "iddialar": [
+  {
+   "alinti": "MIT ders notlarında bu Teorem 9.10.4 olarak verilir ve mod 5 örneğiyle somutlaştırılır",
+   "kaynak": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf (18 Mayıs 2015 sürümü; erişim 23 Aralık 2026)",
+   "durum": "dogrulandi",
+   "bulgu": "s. 343: teorem ve ardından tam sayıların mod 5 ile beş sınıfa ayrılması. İspat verilmiyor, Problem 9.46'ya (s. 368–369) bırakılıyor. Numara sürüme bağlı: 6 Haziran 2018 sürümünde 10.10.4 (https://courses.csail.mit.edu/6.042/spring18/mcs.pdf, s. 446)."
+  },
+  {
+   "alinti": "4. bölüm (Mathematical Data Types), 7. bölüm (Infinite Sets) ve 9. bölümün kısmi sıra ile denklik bağıntısı kesitleri",
+   "kaynak": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf (18 Mayıs 2015 sürümü; erişim 23 Aralık 2026)",
+   "durum": "dogrulandi",
+   "bulgu": "İçindekiler: 4. bölüm s. 81, 7. bölüm s. 205, 9.6 (kısmi sıralar) s. 335, 9.10 (denklik bağıntıları) s. 341. Kaynakçadaki bağlantı açılıyor ve bu PDF'e götürüyor."
+  },
+  {
+   "alinti": "f: A → B fonksiyonu, A'nın her elemanına B'de tam olarak bir eleman atayan bir kuraldır",
+   "kaynak": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf (18 Mayıs 2015 sürümü; erişim 23 Aralık 2026)",
+   "durum": "dogrulandi",
+   "bulgu": "Rosen türü ders kitabı tanımı. MIT s. 88'de aynı şeye total function diyor; yalın “function” orada bazı elemanları boşta bırakabilir."
+  },
+  {
+   "alinti": "böyle bir bağıntıya kesin kısmi sıra (strict partial order) denir",
+   "kaynak": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf (18 Mayıs 2015 sürümü; erişim 23 Aralık 2026)",
+   "durum": "dogrulandi",
+   "bulgu": "Tanım 9.6.7, s. 336: geçişli ve yansımasız. Köşegen eklenince kısmi sıra çıkması da 1–4 elemanlı bütün bağıntılarda denetlendi (1, 3, 19, 219 tane, iki türde de aynı sayı)."
+  },
+  {
+   "alinti": "Yansımalı, ters simetrik ve geçişli bir bağıntıya kısmi sıra (partial order) denir.",
+   "kaynak": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf (18 Mayıs 2015 sürümü; erişim 23 Aralık 2026)",
+   "durum": "dogrulandi",
+   "bulgu": "Tanım 9.6.13, s. 338. MIT bunu “weak partial order” diye adlandırıyor; yalın “partial order” adı yaygın kullanım."
+  },
+  {
+   "alinti": "Her eleman çiftinin karşılaştırılabildiği özel duruma tam sıra (total order) denir",
+   "kaynak": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf (18 Mayıs 2015 sürümü; erişim 23 Aralık 2026)",
+   "durum": "dogrulandi",
+   "bulgu": "Tanım 9.8.1, s. 340: MIT'in adı “linear order”; total adının da kullanıldığı dipnotta söyleniyor."
+  },
+  {
+   "alinti": "Bir görev planlayıcıdaki bağımlılık ilişkisi, döngü olmadığı sürece kesin kısmi sıradır.",
+   "kaynak": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf (18 Mayıs 2015 sürümü; erişim 23 Aralık 2026)",
+   "durum": "yanlis",
+   "bulgu": "Teorem 9.6.8, s. 336: kesin kısmi sıralar, döngüsüz graflarda en az bir adımla ulaşma bağıntılarıdır. Planlayıcının tuttuğu doğrudan bağımlılıklar geçişli olmak zorunda değil; {(a, b), (b, c)} karşı örnek."
+  },
+  {
+   "alinti": "Döngüsüz bir görev bağımlılık grafı bir kısmi sıra tanımlar",
+   "kaynak": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf (18 Mayıs 2015 sürümü; erişim 23 Aralık 2026)",
+   "durum": "dogrulandi",
+   "bulgu": "Aynı teorem: graf, ulaşma bağıntısı üzerinden bir kesin kısmi sıra verir. “Tanımlar” fiili bunu karşılıyor."
+  },
+  {
+   "alinti": "Sonlu olan ya da doğal sayılarla birebir örten biçimde eşlenebilen kümelere sayılabilir (countable) denir",
+   "kaynak": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf (18 Mayıs 2015 sürümü; erişim 23 Aralık 2026)",
+   "durum": "dogrulandi",
+   "bulgu": "Tanım 7.1.8, s. 209: sayılabilir, sonlu ya da sayılabilir sonsuz demek."
+  },
+  {
+   "alinti": "Rasyonel sayılar da sayılabilirdir. Ama gerçel sayılar sayılamaz (uncountable)",
+   "kaynak": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf (18 Mayıs 2015 sürümü; erişim 23 Aralık 2026)",
+   "durum": "dogrulandi",
+   "bulgu": "Rasyoneller Sonuç 7.1.10 (s. 210), gerçel sayılar Sonuç 7.1.15 (s. 212). İki ondalık yazılış konusu s. 213 dipnotunda."
+  },
+  {
+   "alinti": "Doğal sayılardan {0, 1} kümesine giden fonksiyonların kümesi ise sayılamazdır.",
+   "kaynak": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf (18 Mayıs 2015 sürümü; erişim 23 Aralık 2026)",
+   "durum": "dogrulandi",
+   "bulgu": "Sonuç 7.1.13, s. 211: sonsuz 0/1 dizileri sayılamaz. Doğal sayılardan {0, 1}'e giden bir fonksiyon tam olarak böyle bir dizidir. Köşegenin tablolu anlatımı s. 214–215."
+  },
+  {
+   "alinti": "programlar sonlu alfabede sonlu dizilerdir, dolayısıyla program kümesi sayılabilirdir",
+   "kaynak": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf (18 Mayıs 2015 sürümü; erişim 23 Aralık 2026)",
+   "durum": "dogrulandi",
+   "bulgu": "Problem 7.2 (s. 224) sonlu ikili dizilerin sayılabilirliğini alıştırma olarak veriyor. Uzunluğa göre dizme ile ispatlanıyor; yazı bu adımı atlıyor."
+  },
+  {
+   "alinti": "örneğin geçişliliği bozmak — sıralama kütüphanelerinde gerçek hatalara yol açar",
+   "kaynak": "https://tc39.es/ecma262/multipage/indexed-collections.html ; https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Comparator.html ; https://raw.githubusercontent.com/openjdk/jdk/master/src/java.base/share/classes/java/util/TimSort.java ; https://eel.is/c++draft/alg.sorting.general (erişim 23 Aralık 2026)",
+   "durum": "dogrulandi",
+   "bulgu": "ECMAScript: tutarsız karşılaştırıcıda sıra gerçeklemeye kalıyor. Java 21: sözleşme geçişlilik ister ve eşit çıkanların üçüncü öğelere karşı aynı davranmasını şart koşar; OpenJDK'nin TimSort kaynağı ihlali yakalarsa hata fırlatıyor. C++ taslağı kısmi sıradan güçlü bir sıra istiyor. Kendi denemem: Node ve Python'da tek kural sessizce çiğnendi."
+  },
+  {
+   "alinti": "Takip zinciri burada genellikle şöyle işler. Birinci halka tanımı yoklar",
+   "kaynak": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026)",
+   "durum": "eskimis",
+   "bulgu": "Yüksek lisansta sınav bütün adaylar için yazılı: 12 sorudan 6'sı, 3'ü zorunlu programlama. Sözlü yalnız doktorada, yazılıyı geçene."
+  },
+  {
+   "alinti": "Üç özellik mülakatın merkezindedir. Birebir (injective): farklı girdiler farklı çıktılara gider.",
+   "kaynak": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026)",
+   "durum": "eskimis",
+   "bulgu": "Mülakat yüksek lisansta kalktı. Hangi konunun ne ağırlıkta sorulacağı da yayımlanmıyor; “merkezinde” dayanaksız."
+  },
+  {
+   "alinti": "tek yönü gösterip durmak yine en sık kaybedilen puandır",
+   "kaynak": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026)",
+   "durum": "dogrulanamadi",
+   "bulgu": "Bölüm puan dağılımı ya da sık yapılan hatalar hakkında bilgi yayımlamıyor; başka kaynak da gösterilmemiş."
+  },
+  {
+   "alinti": "ezber en çok sınır örneği istendiğinde çöker",
+   "kaynak": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026)",
+   "durum": "dogrulanamadi",
+   "bulgu": "Metin kaynak vermiyor; bölümün sayfasında bunu destekleyen bir bilgi yok."
+  },
+  {
+   "alinti": "2.1–2.3 ve 2.5 bölümleri (Sets; Set Operations; Functions; Cardinality of Sets) ile 9.1, 9.5 ve 9.6 bölümleri (Relations and Their Properties; Equivalence Relations; Partial Orderings)",
+   "kaynak": "https://highered.mheducation.com/sites/dl/free/125967651x/1106134/02_ros7651X_Extra_Examples02.pdf ; https://highered.mheducation.com/sites/dl/free/125967651x/1106134/09_ros7651X_Extra_Examples09.pdf ; https://highered.mheducation.com/sites/0072880082/information_center_view0/table_of_contents.html (erişim 23 Aralık 2026)",
+   "durum": "dogrulandi",
+   "bulgu": "8. baskının yayıncıdaki ek örnek dosyalarında numaralar ve adlar tutuyor (2.2'nin adı o dosyada yazmıyor; 6. baskı içindekilerinde Set Operations). 6. baskıda bağıntı bölümleri 8.1, 8.5, 8.6 ve kardinalite için ayrı bölüm yok. Kaynakçadaki ürün sayfası açılıyor ama yalnız bölüm adlarını veriyor."
+  },
+  {
+   "alinti": "Boğaziçi Üniversitesi Bilgisayar Mühendisliği Bölümü. CMPE220 — Discrete Computational Structures",
+   "kaynak": "https://cmpe.bogazici.edu.tr/courses/cmpe220/ ; https://registration.bogazici.edu.tr/ais/course/1172 (erişim 23 Aralık 2026)",
+   "durum": "dogrulandi",
+   "bulgu": "Ders sayfası kümeleri, fonksiyonları ve bağıntıları sayıyor. Sınav sayfasının ayrık yapılar için bağladığı izlencede 3. hafta kümeler, 4. bağıntılar, 5. sıralama ve denklik bağıntıları, 6. fonksiyonlar, 7. sonlu kümeler ve sayma, 8. sonsuz kümeler. İzlence “taslak” durumunda."
+  }
+ ],
+ "kaliplar": [
+  {
+   "tur": "giris_hatirlatmasi",
+   "yer": "Mülakatın nesne dili, 1. paragraf",
+   "alinti": "Şimdiye kadarki üç makale iddiaların **nasıl** söyleneceğini ve ispatlanacağını kurdu.",
+   "karar": "Çıksın.",
+   "neden": "Önceki yazıları özetliyor, yeni bir şey vermiyor. Yeri yazının sorusuna kalsın: aynı formül bir yerde geri çevrilebiliyor, başka yerde çevrilemiyor; neden?"
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Mülakatın nesne dili, 1. paragraf",
+   "alinti": "Bu makale, o iddiaların **neyin hakkında** olduğunu kuruyor.",
+   "karar": "Çıksın.",
+   "neden": "Metnin planını anlatıyor. Ardından gelen “hemen her nesne üç temel yapıdan birine indirgenir” de gerekçesiz bir genelleme; üç yapının işe yaradığı kendi bölümlerindeki örneklerden zaten görülüyor."
+  },
+  {
+   "tur": "yapay_merak",
+   "yer": "Mülakatın nesne dili, 2. paragraf",
+   "alinti": "Bu dili konuşabilmek, cevabı \"biliyorum\" düzeyinden \"tanımıyla savunuyorum\" düzeyine taşır.",
+   "karar": "Çıksın.",
+   "neden": "Okurun kazanacağı şeyi övüyor, göstermiyor."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Kümeler ve iki tuzak, 3. paragraf",
+   "alinti": "bütün alt kümeleri deneyen kaba kuvvet algoritmalarının neden en az 2ⁿ aday incelediğini de açıklar",
+   "karar": "Çıksın; 2ⁿ sonucu ve tek cümlelik gerekçesi kalsın.",
+   "neden": "BOUN 6 aynı cümleyi ispatıyla birlikte yeniden söylüyor, yeri orası. “En az” da gevşek: bütün alt kümeleri deneyen algoritma tam 2ⁿ aday inceler."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Fonksiyonlar, hash paragrafı; Kısmi sıralar ve Sayılabilirlik: küçük ama önemli bir bakış bölümlerinin son cümleleri",
+   "alinti": "Sıradaki makalede bunu güvercin yuvası ilkesiyle ispatlayacağız, hash tablolarının kendisini ise ilerleyen fazda ayrı bir makalede açacağız.",
+   "karar": "Kısalsın: her biri bir yan cümleye insin.",
+   "neden": "Yazıda sonraki yazılara bırakılan beş ayrı söz, ardından bir de kapanış bölümü var; okur neyin eksik bırakıldığını izlemek zorunda kalıyor. BOUN 15, 16 ve 25 bu sözlere geri döndüğü için bütünüyle silinmesin."
+  },
+  {
+   "tur": "kutu",
+   "yer": "Fonksiyonlar, Sesli anlat kutusu",
+   "alinti": "Birebir ile örten farkını, aynı formülün ikisini de değiştirebildiğini gösteren bir örnekle altmış saniyede anlat.",
+   "karar": "Çıksın; yerine anlatının içinde kısa bir soru gelsin: aynı 3x − 7 kuralını tam sayılardan tam sayılara düşün, hangi özellik bozulur?",
+   "neden": "Kutu, az önceki x² örneğini neredeyse aynı sözlerle tekrar ediyor. Yeni soru aynı fikri yeni bir durumda sınar: birebirlik kalır, örtenlik düşer; çıktıların hepsi 3 ile bölününce 2 kalanını verir ve 0 hiç üretilmez (−1000..1000 için çalıştırıldı)."
+  },
+  {
+   "tur": "kutu",
+   "yer": "Denklik bağıntıları ve parçalanış, Sesli anlat kutusu",
+   "alinti": "Denklik bağıntısının üç koşulunu ve üçünün de gerçekten gerekli olduğunu gösteren bir sınır örneğini doksan saniyede anlat.",
+   "karar": "Anlatının içine taşınsın: soru, üç karşı örnekli paragrafın açılışı olsun; cevabı düzelsin.",
+   "neden": "Soru iyi, cevabı yanlış kurulmuş: üç koşul için tek örnek veriyor. Metin düzelince kutu aynı paragrafın kopyası olur."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Kısmi sıralar, 1. paragraf ve Şekil 2",
+   "alinti": "denklik bağıntısı eşitliği gevşetir, kısmi sıra sıralamayı gevşetir",
+   "karar": "Metinde bir kez kalsın, şeklin altından çıksın.",
+   "neden": "Aynı cümle hem paragrafta hem şeklin alt yazısında. Şeklin altına, çizimin gösterdiği şey yazılmalı."
+  },
+  {
+   "tur": "yapay_merak",
+   "yer": "Sayılabilirlik: küçük ama önemli bir bakış, 2. paragraf",
+   "alinti": "Şaşırtıcı sonuçlar buradan gelir. Tam sayılar sayılabilirdir",
+   "karar": "İlk cümle çıksın; yerine şaşırtıcı olan söylensin.",
+   "neden": "Şaşkınlığı duyuruyor, neyin şaşırttığını yazmıyor: tam sayılar, içlerindeki doğal sayılarla aynı boyutta."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Mülakatta nasıl görünür (bölümün tamamı)",
+   "alinti": "Takip zinciri burada genellikle şöyle işler.",
+   "karar": "Bölüm dağılsın: üç örnek ve “bir sağlayan, bir sağlamayan örnek” öğüdü ilgili bölümlere taşınsın, kalanı çıksın.",
+   "neden": "Yaşayan parçaların (üç soru, üç kod örneği, öğüt) hepsinin metinde doğal bir yeri var. Kalanı ya eski sınav sahnesi ya da daha önce anlatılanın tekrarı."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Mülakatta nasıl görünür, 3. paragraf",
+   "alinti": "Bu makalenin tanımları kısa olduğu için ezberlenmeye çok müsaittir ve ezber en çok sınır örneği istendiğinde çöker.",
+   "karar": "Çıksın; yalnız son cümledeki öğüt kalsın, dört özellik tablosunun altına taşınsın.",
+   "neden": "Dört hatanın dördü de metinde kendi yerinde anlatılmıştı (∅ ∈ A, formül, zıt değil, boş bağıntı). Öğüt ise tablonun nasıl kullanılacağını söylediği için orada işe yarar."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Mülakatta nasıl görünür, İngilizce liste",
+   "alinti": "İngilizce karşılıklar hazır olmalıdır: *set*, *element*, *subset*, *power set*, *Cartesian product*",
+   "karar": "Kısalsın: karışanlar ve metinde İngilizcesi verilmeyenler kalsın.",
+   "neden": "Yirmi dokuz terimin yirmisi metinde zaten parantezle verilmiş. Dokuzunun İngilizcesi yalnız bu listede: element, subset, Cartesian product, double inclusion, inverse function, binary relation, equivalence class, incomparable, diagonal argument. Seri sözleşmesi §2 çekirdek terimin İngilizcesini ilk geçişte istediği için bunlar metindeki ilk yerlerine taşınabilir. İşe yarayan kısım karışanlar: one-to-one ile one-to-one correspondence, range ile codomain, total order ile linear order. Programın öğretim dili İngilizce, sınavın dili yayımlanmamış; gerekçe böyle söylensin."
+  },
+  {
+   "tur": "sirada_ne_var",
+   "yer": "Sırada ne var",
+   "alinti": "Oysa algoritma analizinin tamamı bir sayma işidir: kaç alt küme var, kaç karşılaştırma yapılıyor, kaç olası durum geziliyor.",
+   "karar": "Tek cümleye insin, ayrı başlık kalksın. Örneğin: “Bir kümeyi saymak zorsa onunla birebir örten eşleşen daha kolay bir kümeyi sayabilirsin; sıradaki yazı saymayı bunun üzerine kuruyor.”",
+   "neden": "“Onları saymadık” doğru değil: 2ⁿ ve |A| · |B| bu yazıda. “Tamamı” abartı: doğruluk ispatı sayma değildir. BOUN 6 da aynı cümleyle açılıyor. Konu başlıklarını sıralamak içindekiler tablosu gibi duruyor."
+  }
+ ],
+ "sekiller": [
+  {
+   "ad": "fonksiyon-turleri.svg",
+   "ogrettigi": "Birebirlik ile örtenliğin, değer kümesindeki noktalara gelen ok sayısından okunduğunu: en fazla bir, en az bir, tam bir. Okları ters çevirince tersin ne zaman fonksiyon olduğu da görülür; metin bundan yararlanmıyor.",
+   "kusur": "Alt satırdaki “injective” ve “surjective”, panelin yalnız yarısını çeviriyor. Üçüncü panelde B noktaları nedensiz olarak vurgu rengine dönüyor. En alttaki cümle metindeki “üçlü” sözünü yineliyor; metinde üçlünün ilk öğesi “eşleme” olunca burası da değişmeli. Metin şekli yalnız duyuruyor."
+  },
+  {
+   "ad": "bagintidan-denklige-ve-siraya.svg",
+   "ogrettigi": "Denklik bağıntısı ile kısmi sıranın iki koşulu paylaştığını, yalnız simetri ile ters simetrinin yer değiştirdiğini anlatmak istiyor; bunu çizimle değil kutu içindeki yazılarla yapıyor.",
+   "kusur": "Oklar özellik kutularından başlamıyor, “geçişli” hiçbir sonuca bağlı değil, değişen tek koşul görünmüyor. Üst sıra ortalı değil (solda 30, sağda 6 birim). Parçalanış ve karşılaştırılamaz çift çizilmiyor, yalnız yazılıyor. Yeniden çizilmeli."
+  }
+ ],
+ "iyi_calisan": [
+  "x² örneği: aynı formülün, kümeler değişince özellik değiştirdiğini tek hamlede gösteriyor. “Birebirlik ve örtenlik formülün değil, üçlünün … özelliğidir” yazının en kullanışlı cümlesi; yalnız üçlünün ilk öğesi “formül” değil “eşleme” olmalı.",
+  "3x − 7 örneği: örtenlik, istenen çıktıyı veren girdi inşa edilerek gösteriliyor ve inşa edilen x, ters fonksiyonun kendisi çıkıyor. Adımların hepsi doğru.",
+  "“Eşit değildir” bağıntısının geçişli olmayışı (1 ≠ 2, 2 ≠ 1, ama 1 = 1): tek satırda sezgiyi bozan karşı örnek.",
+  "Simetrik ile ters simetriğin zıt olmadığı: eşitlik ikisini birden sağlıyor, bütün tam sayılarda bölünebilirlik hiçbirini. 2 ile −2 seçimi yerinde.",
+  "Dört özellik tablosu: her tanımın yanında bir sağlayan, bir sağlamayan örnek. Sekiz hücrenin sekizi de denetlendi ve doğru.",
+  "“Simetrik ve geçişli olmak yansımalılığı gerektirmez mi?” yanılgısının çözümü: akıl yürütmenin nerede çöktüğünü gösteriyor (x hiçbir şeyle ilişkili değilse zincir başlamaz).",
+  "Denkliği “bizim umursadığımız açıdan aynı” diye açan sezgi. f(x) = f(y) ile bağlanınca yazının iki yarısını birleştirir.",
+  "“Tek bir doğru sıralama olmaması bir hata değil, kısmi sıranın doğal sonucudur”: kısa, doğru ve BOUN 16'nın dayandığı fikir.",
+  "Dağılma özdeşliğinin eleman izleyerek ispatı: strateji, iki yön ve savunma sırası açık. Zincirin neden geriye de yürüdüğü (her adım denklik) söyleniyor; “bir adım yalnız tek yönlü olsaydı ikinci yön ayrı ispat isterdi” yan cümlesi eklenebilir.",
+  "Programları ve fonksiyonları sayıp karşılaştırma fikri: hesaplanamayan fonksiyonların varlığını tek bir örnek göstermeden kuruyor. Ara adımlar tamamlanınca yazının en güçlü sonucu olur.",
+  "Sınır durumlarında titizlik: sayılabilir tanımı sonlu kümeleri de kapsıyor, boş bağıntı için “boş olmayan bir küme üzerinde” koşulu yazılmış, bölünebilirlik için kümenin hangisi olduğu her seferinde söyleniyor."
+ ],
+ "ozet_notu": {
+  "cekirdek": [
+   "Fonksiyon her girdiye tam olarak bir çıktı bağlar ve hangi kümeden hangi kümeye gittiği ona dahildir. Birebirlik (iki girdi aynı çıktıya düşmez) ile örtenlik (üretilmeyen çıktı kalmaz) bu yüzden formülden okunmaz. x² bütün gerçel sayılarda ikisini de sağlamaz; girdileri negatif olmayanlarla sınırlamak birebirliği, çıktı kümesini sınırlamak örtenliği getirir.",
+   "İkisi birden varsa oklar ters çevrilebilir. Örtenlik tersin hiçbir elemanı boşta bırakmamasını, birebirlik tek sonuç vermesini sağlar.",
+   "Bağıntı, hangi elemanın hangisiyle ilişkili olduğunu tutan bir ikililer kümesidir. Yansımalı, simetrik ve geçişliyse nesneleri örtüşmeyen sınıflara böler. Her koşulun ayrı işi var: ilki kimseyi dışarıda bırakmaz, ikincisi ilişkiyi iki yönlü yapar, üçüncüsü iki sınıfın kısmen örtüşmesini engeller.",
+   "Simetrinin yerine ters simetri gelirse (iki farklı eleman birbirinden önce olamaz) ilişki sınıflamaz, sıralar. Her çifti karşılaştırmak zorunda değildir; birden çok doğru sıralamanın bulunması bundan gelir.",
+   "Aynı eşleme fikri sonsuz kümeleri de ölçer. Programlar uzunluklarına göre tek listeye dizilebilir. Her doğal sayıya 0 ya da 1 atayan fonksiyonlar dizilemez: her listenin n'inci fonksiyonundan n'inci sayıda ayrılan yeni bir fonksiyon kurulabilir. Demek ki hiçbir programın hesaplayamadığı fonksiyonlar vardır; bu akıl yürütme hangileri olduğunu söylemez."
+  ],
+  "ornek": "Anahtarları kovalara dağıtan bir h. İki anahtarın “aynı kovaya düşmesi”, yani h(x) = h(y), üç koşulu eşitlikten alır; dolu kovalar sınıflardır ve her anahtarın tam bir yeri olur. Aynı örnek fonksiyonu (anahtardan kovaya), birebir olmamayı (iki anahtar, bir kova) ve parçalanışı tek nesnede gösterir. Yanında bozulan örnek dursun: “farkı en çok 1” ile 0–1 ve 1–2 ilişkili, 0–2 değil; 1'in ilişkili oldukları {0, 1, 2}, 2'ninkiler {1, 2, 3}, örtüşürler ama aynı değildirler.",
+  "sinir": "Hangi kümeden hangi kümeye gittiği söylenmeden birebir ya da örten denemez. Üç koşuldan biri eksikse sınıflar oluşmaz. Yalnız doğrudan bağımlılıkları tutan bir liste kısmi sıra değildir; zincirle ulaşılanlar da sayılmalı ve döngü bulunmamalıdır. Karşılaştırılamaz çifte “eşit” diyen bir karşılaştırıcı sıralamayı bozabilir. Sayma, programı olmayan fonksiyonların varlığını gösterir, örneğini vermez.",
+  "sonrakine_birak": "Hash çakışmasının neden önlenemediği, yani güvercin yuvası ilkesi ile çarpma kuralı (BOUN 6); özet yalnız “hash fonksiyonu birebir olmayabilir” desin. Kısmi sıradan yapılabilir bir sıra üreten algoritma (BOUN 16). Durma problemi ve karar verilemezlik (BOUN 25). Birincil anahtar ve işlevsel bağımlılık (BOUN 39)."
+ },
+ "engeller": [
+  "Rosen'in kitabı açık erişimde değil: bölüm numaraları ve adları yayıncının 6. baskı içindekiler sayfası ile 8. baskı ek örnek dosyalarından doğrulandı, kitabın kendi tanımları okunmadı. 8. baskı dosyasında 2.2'nin adı yazmıyor.",
+  "Sınav sayfasının ayrık yapılar için bağladığı izlence (ders 1172) JavaScript ile açılıyor; içerik, sayfanın kendi herkese açık veri adresinden okundu. Kayıt “taslak” durumunda, haftalık plan değişebilir.",
+  "Karşılaştırıcı denemesi yalnız Node 24.22.1 ve Python 3.14.7'de çalıştırıldı; Java ve C++ için belgeler ve OpenJDK kaynağı okundu, kod çalıştırılmadı."
+ ]
+}

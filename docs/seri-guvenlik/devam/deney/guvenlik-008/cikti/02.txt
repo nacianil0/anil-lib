@@ -1,0 +1,4 @@
+ M docs/fatura.md
+MM docs/fatura.md
+ M docs/fatura.md
+# Fatura

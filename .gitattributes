@@ -1,0 +1,2 @@
+# Bash, CRLF satır sonuyla çalışmaz.
+*.sh text eol=lf

@@ -1,0 +1,857 @@
+{
+ "seri": "boun",
+ "sira": 12,
+ "slug": "dengeli-arama-avlden-b-agacina",
+ "fikir": "Arama ağacına yalnız yerel bir ikinci koşul eklemek (her düğümde iki yanın yüksekliği en çok bir farklı) yüksekliği her ekleme sırasında logaritmik tutar, çünkü bu koşulu sağlayan en seyrek ağaç bile her iki seviyede düğüm sayısını en az ikiye katlar; veri diske taşınınca aynı garanti düğümü bir blok kadar büyütmeyi ister, çünkü artık karşılaştırma değil okunan blok sayılır.",
+ "gecersiz_kilan": "Her değişiklikten sonra onarım yapılmazsa garanti, düğümler yüksekliklerini (ya da eğimlerini) saklamazsa onarımın ucuzluğu düşer; B-ağacının üstünlüğü de yalnız maliyeti blok taşımanın belirlediği yerde geçerlidir, her erişimi eşit fiyatlı sayan modelde iki yapı aynı mertebededir.",
+ "soru": "Anahtarlar hangi sırayla gelirse gelsin arama ağacının yüksekliği nasıl logaritmik kalır ve veri diske taşınınca neden başka bir ağaç gerekir?",
+ "cevap": "Her düğümde iki yanın yüksekliğini en çok bir farklı tutarsan ağaç seyrekleşemez (h ≤ 2 log₂ n); bozulan denge, değişen yerden köke yürürken her atada en çok iki dönüşle, sıra bozulmadan onarılır. Diskte maliyet okunan blok sayısı olduğu için düğümü bir blok dolusu anahtarla doldurursun: dallanma ikiden yüze çıkınca bir milyar anahtarda otuz okuma beşe iner.",
+ "terimler": [
+  {
+   "terim": "denge (balance)",
+   "is": "Arama ağacının sıra koşulunun yanına konan ikinci koşul; yüksekliği ortalamada değil her girdide logaritmik tutar.",
+   "kritik": true
+  },
+  {
+   "terim": "dönüş (rotation)",
+   "is": "Üç bağı değiştirip bir düğümü ebeveyninin yerine çıkarır, ebeveynini onun altına indirir; sıralı dolaşma aynı kalır.",
+   "kritik": true
+  },
+  {
+   "terim": "AVL ağacı, yükseklik dengesi (height balance)",
+   "is": "Her düğümde sol ve sağ alt ağacın yüksekliğini en çok bir farklı tutan kural ve bu kurala uyan arama ağacı.",
+   "kritik": true
+  },
+  {
+   "terim": "eğim (skew; balance factor da denir)",
+   "is": "Sağ alt ağacın yüksekliği eksi solunki; −1, 0, 1 dışına çıktığında onarımın yerini ve yönünü söyler.",
+   "kritik": true
+  },
+  {
+   "terim": "en seyrek ağaç, F(h)",
+   "is": "Verilen yüksekliği en az düğümle tutturan dengeli ağacın düğüm sayısı; yükseklik için üst sınırı bu sayım verir.",
+   "kritik": true
+  },
+  {
+   "terim": "zikzak ve çift dönüş (double rotation)",
+   "is": "Fazla yükseklik iç taraftaki torunda kaldığında tek dönüşün işe yaramadığını, önce çocuğun döndürülmesi gerektiğini anlatır.",
+   "kritik": true
+  },
+  {
+   "terim": "kırmızı-siyah ağaç (red-black tree)",
+   "is": "Dengeyi yükseklik saklayarak değil, düğümlere verdiği renkle tutan arama ağacı; yüksekliği en çok 2 log₂ n dolayındadır.",
+   "kritik": true
+  },
+  {
+   "terim": "2-3 ağacı, 2-düğümü, 3-düğümü",
+   "is": "Düğümüne bir ya da iki anahtar koyup taşınca bölünen, yukarı doğru büyüyen ağaç; renk kurallarının ve B-ağacının kaynağını gösterir.",
+   "kritik": false
+  },
+  {
+   "terim": "sola yatık kırmızı-siyah ağaç (left-leaning red-black tree)",
+   "is": "3-düğümünü iki sıradan düğüm ve sola yatık kırmızı bir bağla yazan, 2-3 ağacının ikili ağaç biçimi.",
+   "kritik": false
+  },
+  {
+   "terim": "2-3-4 ağacı (2-4 ağacı)",
+   "is": "Dört çocuğa kadar izin veren çeşit; genel kırmızı-siyah ağacın karşılığı ve B = 2 için B-ağacının ta kendisi.",
+   "kritik": false
+  },
+  {
+   "terim": "blok (block)",
+   "is": "Diskin tek seferde taşıdığı sabit boyutlu parça; diskteki veri yapısının maliyet birimi.",
+   "kritik": true
+  },
+  {
+   "terim": "dış bellek modeli (external memory model)",
+   "is": "Maliyeti yapılan işlemle değil taşınan blokla sayan model; bloğun içindeki hesap bedava kabul edilir.",
+   "kritik": true
+  },
+  {
+   "terim": "B-ağacı (B-tree)",
+   "is": "Düğümünü bir blok kadar büyütüp dallanmayı artıran, bütün yaprakları aynı derinlikte duran arama ağacı.",
+   "kritik": true
+  },
+  {
+   "terim": "dallanma çarpanı (branching factor)",
+   "is": "Bir düğümün kaç çocuğa ayrıldığı, yani logaritmanın tabanı. Yazıda yalnız İngilizce listede duruyor, Türkçesi hiç geçmiyor; sonraki yazılar burada öğrenildiğini varsayıyor.",
+   "kritik": true
+  }
+ ],
+ "dayandigi_terimler": [
+  {
+   "terim": "ikili arama ağacı, değişmez, alt ağaç, ebeveyn, çocuk, yaprak",
+   "nerede": "BOUN 11 (ikili arama ağaçları). Yaprak orada “çocuğu olmayan düğüm” diye tanımlanıyor; kırmızı-siyah cümlesi bu tanımla çelişiyor (bosluklar)."
+  },
+  {
+   "terim": "derinlik, yükseklik (yaprağınki 0), h = n − 1 olan zincir",
+   "nerede": "BOUN 11. Boş ağacın yüksekliği orada verilmiyor."
+  },
+  {
+   "terim": "sıralı dolaşma, ardıl, iki çocuklu düğümü silme",
+   "nerede": "BOUN 11"
+  },
+  {
+   "terim": "işaretçi, düğüm, bağ; düğümlerin bellekte dağınık durması; indis aritmetiği",
+   "nerede": "BOUN 10 (diziler, bağlı listeler, yığın ve kuyruk)"
+  },
+  {
+   "terim": "RAM modeli, en kötü durum, ortalama durum, logaritma tabanının sabit çarpan olması",
+   "nerede": "BOUN 9 (karmaşıklık)"
+  },
+  {
+   "terim": "tümevarım, yineleme, Fibonacci sayıları",
+   "nerede": "BOUN 4 (tümevarım ve özyineleme)"
+  },
+  {
+   "terim": "ata düğüm",
+   "nerede": "Seride ilk kez bu yazıda geçiyor ve açıklanmıyor (bosluklar)."
+  },
+  {
+   "terim": "altın oran φ",
+   "nerede": "Seride yalnız bu yazıda geçiyor ve açıklanmıyor (bosluklar)."
+  },
+  {
+   "terim": "veritabanı indeksi",
+   "nerede": "BOUN 39'da açıklanıyor; burada hazır bilgi gibi kullanılıyor (bosluklar)."
+  },
+  {
+   "terim": "önbellek",
+   "nerede": "BOUN 9 ve 10'da işlemci önbelleği anlamında anılıyor, BOUN 37'de açıklanıyor; burada ana bellek anlamında kullanılmış (bosluklar)."
+  }
+ ],
+ "gonderme_yapanlar": [
+  {
+   "yazi": "BOUN 11 (ikili arama ağaçları)",
+   "ne_ariyor": "Kapanışında yüksekliği işlemler boyunca koruyacak ayrı mekanizmayı, değişmeze eklenecek ikinci koşulu, dönüşü ve RAM modelinden çıkılacağını haber veriyor.",
+   "korunacak_yer": "Girişteki “değişmeze ikinci bir koşul ekle ve her değişiklikten sonra o koşulu ucuza onar” cümlesi ve “Dönüş” bölümü."
+  },
+  {
+   "yazi": "BOUN 13 (heap ve öncelik kuyruğu)",
+   "ne_ariyor": "“Dengeli arama ağacında dönüşlerle satın aldığımız garantiyi burada tanım gereği alıyoruz” ve “blok tabanlı arama yapılarındaki dallanma çarpanı tartışmasının aynısıdır” diyor.",
+   "korunacak_yer": "Her girdide geçerli garanti fikri; düğüm büyüyünce yüksekliğin düşüp düğüm içi işin artması. İkinci yarı bugün yazıda yok, eklenmeli."
+  },
+  {
+   "yazi": "BOUN 14 (hashing)",
+   "ne_ariyor": "“B-ağacında bunu düğüm başına çok anahtar tutarak yapmıştık ve taban değişmişti, ama çarpan hâlâ sabitti.”",
+   "korunacak_yer": "Taban değişimi anlatımı ve dallanma çarpanı terimi."
+  },
+  {
+   "yazi": "BOUN 24 (alt sınırlar, olasılıksal ve paralel algoritmalar)",
+   "ne_ariyor": "B-ağacının blok başına dallanmayı büyütmesini, sonucu değiştirenin model olduğuna örnek gösteriyor.",
+   "korunacak_yer": "“Buradan çıkan asıl ders yapının kendisi değil, modelin seçimidir” paragrafı."
+  },
+  {
+   "yazi": "BOUN 28 (CPU zamanlama)",
+   "ne_ariyor": "Kırmızı-siyah ağacı “en kötü durumda da logaritmik yükseklik garantisi” veren yapı olarak burada anlattığımızı söylüyor ve sınırı 2·log₂(n + 1) diye kullanıyor.",
+   "korunacak_yer": "Kırmızı-siyah ağacın garantisi ve sınırı. Bu yazı 2 log₂ n diyor; ikisi de doğru, tek biçimde yazılsın."
+  },
+  {
+   "yazi": "BOUN 34 (dosya sistemleri)",
+   "ne_ariyor": "“RAM modelini bilinçli olarak terk edip dış bellek modeline geçmiştik: maliyet birimi komut değil, bloktur” ve B-ağacının disk için tasarlandığı bilgisi.",
+   "korunacak_yer": "Dış bellek modelinin tanım paragrafı."
+  },
+  {
+   "yazi": "BOUN 36 ve 40 (olasılık ve istatistik; sözlü anlatım provası)",
+   "ne_ariyor": "Dış bellek modelini adıyla, bir iddianın koşulu olarak kullanıyorlar.",
+   "korunacak_yer": "Aynı tanım paragrafı ve terimin Türkçe adı."
+  },
+  {
+   "yazi": "BOUN 37 (bilgisayar organizasyonu)",
+   "ne_ariyor": "Veri diske taşınınca modelin açıkça terk edilip blok sayılmaya başlanması.",
+   "korunacak_yer": "“kaç blok okuyorum?” sorusu."
+  },
+  {
+   "yazi": "BOUN 38 ve 39 (C ve bellek; veritabanları)",
+   "ne_ariyor": "39 bu yazıdan üç şeyi alıntılıyor: “veritabanı indeksleri neden dengeli ikili ağaç değil de B-ağacı kullanır?” sorusu, düğümün blok boyutuna eşitlenmesi ve bir milyar anahtarda otuz yerine beş okuma. İkisi de buradan “borç” kaldığını söylüyor.",
+   "korunacak_yer": "Soru cümlesi kutu kalksa da metinde yaşasın, otuz ve beş sayıları kalsın. Yazı bugün indeksin ne olduğunu açıklamadığını söylemiyor; bunu tek cümleyle söyleyip ileriye bırakırsa iki gönderme de yerine oturur."
+  },
+  {
+   "yazi": "BOUN 41 (kapanış)",
+   "ne_ariyor": "“Aynı takası dengeli arama makalesinde B-ağacında görmüştük: orada d'yi blok boyutu seçer, yükseklik düşer ve bedeli düğüm içinde yapılan iş olur.”",
+   "korunacak_yer": "Bedel tarafı bugün yazıda yok. Düğüm içindeki arama maliyeti eklenince gönderme doğru olur (bosluklar)."
+  }
+ ],
+ "gondermeler": [
+  {
+   "hedef": "BOUN 11 (önceki makale)",
+   "ne_ariyor": "İşlemlerin maliyeti yükseklikle orantılı, sıralı girdide h = n − 1, yükseklik için garanti yok, rastgele sırada ortalama logaritmik.",
+   "hedefte": "var",
+   "not": "Dördü de orada; giriş hatırlatması bu yüzden kısalabilir."
+  },
+  {
+   "hedef": "BOUN 9 (karmaşıklık)",
+   "ne_ariyor": "RAM modeli ve üç varsayımından biri olan eşit erişim maliyeti.",
+   "hedefte": "var",
+   "not": "Gerçek donanımda önbellek ve diskin farkı da orada bir cümleyle anılıyor."
+  },
+  {
+   "hedef": "BOUN 9 (karmaşıklık)",
+   "ne_ariyor": "“sabitler düşer ama yok olmaz” sözü.",
+   "hedefte": "kismen",
+   "not": "Fikir var, söz yok. Oradaki cümle: “Big-O sabitleri atar ama gerçek dünya atmaz.” Tırnak içinde alıntı gibi durmasın."
+  },
+  {
+   "hedef": "BOUN 6 (sayma)",
+   "ne_ariyor": "En kötü durumu, yani koşulu sağlayan en küçük örneği sayma refleksi.",
+   "hedefte": "yok",
+   "not": "Orada çarpma ve toplama kuralları, eşleme ve iki yoldan sayma var; en kötü durumu sayma yok. “En kötü durum” yalnız hash çakışması için bir kez geçiyor."
+  },
+  {
+   "hedef": "BOUN 10 (temel yapılar)",
+   "ne_ariyor": "İndis aritmetiği.",
+   "hedefte": "var",
+   "not": "Yalnız “Sırada ne var” içinde geçiyor; o bölüm kısalırsa gönderme de gider."
+  },
+  {
+   "hedef": "BOUN 13 (sıradaki makale)",
+   "ne_ariyor": "Heap'in zayıflatılmış değişmezi, en küçüğün sabit zamanda bulunması, dizide saklama.",
+   "hedefte": "var",
+   "not": "Standart §2 sıradaki yazının cevabını vermemeyi istiyor; burada cevap veriliyor."
+  }
+ ],
+ "bosluklar": [
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "yuksek",
+   "yer": "AVL: yükseklik dengesi, “Maliyet muhasebesi” paragrafı; eksik bilgi “Onarım nasıl yapılır?” paragrafında",
+   "alinti": "atalar zinciri en fazla h uzunluğundadır, her ata için sabit iş yapılır",
+   "sorun": "Sabit işin kaynağı söylenmiyor. Eğim, iki alt ağacın yüksekliğinden okunur; yazı her düğümün kendi yüksekliğini sakladığını ve yürüyüşte bunu yeniden yazdığını hiçbir yerde demiyor. BOUN 11'in tanımıyla yola çıkan okur, yüksekliği bulmak için alt ağacı dolaşır ve doğrusal zamanlı bir ekleme yazar. Yazının sonucu (en kötü durumda logaritmik) bu ayrıntı olmadan kurulamıyor.",
+   "kanit": "MIT 6.006 Lecture 7, s. 4 (bakıldı: 23.12.2026): yükseklik her seferinde dolaşılarak hesaplanırsa denetim Ω(n) sürer; çare, her düğüme yüksekliğini eklemek, dönüşte O(1), kök yolunda O(h) işle güncellemek. Yüksekliğin yerine yalnız eğim de saklanabilir, düğüm başına iki bit yeter (https://en.wikipedia.org/wiki/AVL_tree, aynı gün); yazı ikisini de anmıyor. Weiss'in AvlTree.java kodunda da (https://users.cs.fiu.edu/~weiss/dsaajava3/code/AvlTree.java) düğümün bir height alanı var; sınav sayfasının bağladığı izlencenin kitabı onunki. Kendi sayımım: sıralı kurulmuş 1.000 / 10.000 / 100.000 anahtarlı AVL ağacında en büyük anahtara inen yolda 10 / 14 / 17 düğüm var; bunların yükseklikleri dolaşılarak bulunursa 1.903 / 22.927 / 175.071 düğüme uğranıyor.",
+   "oneri": "“Onarım nasıl yapılır?” paragrafını şununla aç: her düğüm kendi yüksekliğini saklar (yalnız eğimi saklayan gerçekleştirmeler de vardır); köke yürürken her atada yükseklik, 1 + çocuklarınkinin büyüğü diye yeniden yazılır, eğim iki sayının farkıdır. Dönüşte yalnız iki düğümün yüksekliği değişir: önce aşağı inen x, sonra yukarı çıkan y. Kısa bir yordam ekle: y = x.sol; x.sol = y.sağ; y.sağ = x; x'in, sonra y'nin yüksekliğini yaz; y'yi döndür, x'in eski ebeveyni artık y'yi gösterir. Onarım: eğim −2 iken sol çocuğun eğimi +1 ise önce çocukta sola dönüş, ardından düğümde sağa dönüş; +2 için tersi. Bu yordamı yazıp 3.000 rastgele dizide (181.678 ekleme) sınadım; her eklemeden sonra sıra, denge ve saklanan yükseklik doğruydu (sınanan kod, geçici klasörde: tmp/boun-12/kod/oneri_kod.py). Bağlı ders izlencesinin çıktıları arasında yapıyı gerçekleme de olduğundan kod yerini hak eder."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "yuksek",
+   "yer": "Aynı fikrin başka dengeleri, 1. paragraf (2. ve 3. paragraf da buna dayanıyor)",
+   "alinti": "renk kuralları, kökten herhangi bir yaprağa giden en uzun yolun en kısa yolun iki katını geçemeyeceğini zorlar",
+   "sorun": "Kuralların kendisi hiçbir yerde yazmıyor: “renk kuralları” üç kez geçiyor, ne oldukları söylenmiyor. 2 log₂ n sınırı bu yüzden havada kalıyor, okur ağacı ne kurabilir ne denetleyebilir. Cümle ayrıca serinin kendi tanımıyla yanlış: BOUN 11'de yaprak, çocuğu olmayan düğümdür; “iki kat” ise boş bağlara kadar sayınca doğrudur.",
+   "kanit": "ODS 9.2 iki kuralı verir: kökten aşağı her yolda aynı sayıda siyah düğüm, art arda iki kırmızı yok; boş bağlar siyah düğüm sayılır. Kırmızı düğüm siyah ebeveynine katılınca bütün yaprakları aynı derinlikte bir 2-4 ağacı kalır, oradan yükseklik ≤ 2 log n çıkar (Lemma 9.2). MIT 6.046J (2005) Lecture 10 aynı ispatı 2 log(n + 1) olarak kurar. İkisine de 23.12.2026'da bakıldı. Karşı örneği kodla buldum: altı düğümlü S(S, K(S, S(·, K))) (S siyah, K kırmızı) iki kurala da uyar, çocuksuz düğümlerinin derinlikleri 1, 2 ve 3'tür, yani oran 3. Boş bağlara kadar sayınca oran denediğim hiçbir ağaçta 2'yi aşmadı.",
+   "oneri": "Kuralları iki cümleyle yaz: kırmızı düğümün çocuğu kırmızı olamaz; bir düğümden altındaki boş bağlara inen her yolda siyah düğüm sayısı aynıdır. Sınırı hemen buradan kur: kırmızıları siyah ebeveynlerine kat; geriye bütün boş bağları aynı derinlikte duran bir 2-3-4 ağacı kalır, yüksekliği en çok log₂(n + 1)'dir. Her siyahın ardından en çok bir kırmızı geldiği için gerçek yol bunun iki katını geçmez. Bu, sonraki 2-3 ağacı paragrafına doğal giriş olur. “Kökten herhangi bir yaprağa” yerine “kökten herhangi bir boş bağa” de."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "yuksek",
+   "yer": "Model değişiyor, B-ağacı tanım paragrafı",
+   "alinti": "Alt sınır ağacın seyrekleşmesini, üst sınır düğümün bloğa sığmasını garanti eder",
+   "sorun": "Cümle okunduğu hâliyle ters şey söylüyor: alt sınır seyrekleşmeyi garanti etmez, önler. Yazıda alt sınırın (en az B çocuk) tek gerekçesi bu cümle.",
+   "kanit": "Aynı paragrafın devamı logaritmik yüksekliği “en az B çocuğu olduğu için” diye çıkarıyor. Alt sınır olmasa düğümler silmelerle iki çocuğa kadar boşalabilir ve ağaç yeniden ikili ağaca benzer.",
+   "oneri": "“Alt sınır ağacın seyrekleşmesini önler, böylece yükseklik B tabanında kalır; üst sınır düğümün bir bloğa sığmasını sağlar.”"
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "orta",
+   "yer": "AVL: yükseklik dengesi; kural 1. paragrafta, kabul ancak örneğin Adımlar'ında",
+   "alinti": "Boş alt ağacın yüksekliğini −1 sayarsak",
+   "sorun": "Denge kuralı bu kabule dayanıyor, ama kabul örneğin ortasında ve “sayarsak” diye geliyor. BOUN 11 yaprağın yüksekliğini 0 diye tanımlıyor, boş ağaç için bir şey demiyor. Boşu da 0 sayan okurun kuralına göre 1, 2, 3 zinciri dengelidir; o zaman ne F(h) yinelemesi ne 3, 1, 2 örneği tutar.",
+   "kanit": "Küçük ağaçların hepsini taradım: boş = −1 iken yüksekliği 2 olan en seyrek ağaç 4 düğümlü, boş = 0 iken 3. Weiss'in AvlTree.java kodunda boş düğümün yüksekliği −1 döner (23.12.2026).",
+   "oneri": "Kuralın hemen ardına koy: “Boş alt ağacın yüksekliği −1 sayılır. Yaprağınki 0 olduğu için tek çocuklu bir düğümde fark 1'dir ve buna izin vardır; üç düğümlük bir zincirin kökünde ise fark 2 olur.” Adımlar'da kabulü yeniden söyleme."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "AVL: yükseklik dengesi, “Onarım nasıl yapılır?”",
+   "alinti": "alt ağacındaki diğer bütün düğümler dengeliyse, **bir veya iki dönüşle** dengeye getirilebilir",
+   "sorun": "Teorem adıyla veriliyor, neden doğru olduğu yok. Okur önündeki yeni ağaçta hangi dönüşü seçeceğini kuramaz. Zikzakta tek dönüşün neden yetmediği de yalnız 3, 1, 2'de denenip görülüyor; o örnekte A, B ve C'nin üçü de boş olduğu için ortadaki alt ağacın yer değiştirmesi, yani dönüşün en çok şaşırılan adımı hiç görünmüyor.",
+   "kanit": "MIT 6.006 Lecture 7, s. 3: ispat çocuğun eğimine göre üç durumdur; 0 ya da aynı yönse tek, ters yönse çift dönüş. Kodla denetledim: sağa dönüşte A bir seviye yükselir, C bir seviye iner, B'nin derinliği değişmez. Önerideki iki ağaç da kodla doğrulandı.",
+   "oneri": "Şekil 1'in ardına tek gözlem ekle: “Sağa dönüş A'yı bir kat yukarı, C'yi bir kat aşağı alır; B olduğu derinlikte kalır.” Fazla yükseklik A'daysa tek dönüş yeter, B'deyse yetmez; önce çocuk döndürülüp fazlalık A'nın yerine geçirilir. Dolu bir ağaçla göster: 50, 30, 70, 20, 40 dengeli bir ağaç kurar. 10 eklenince 50'nin eğimi −2 olur, tek sağa dönüş 30(20(10, ·), 50(40, 70)) verir ve 40 ebeveyn değiştirir. 10 yerine 45 eklenseydi aynı dönüş 30'u +2 eğimle bırakırdı; önce 30'da sola, sonra 50'de sağa dönüş 40(30(20, ·), 50(45, 70)) verir. Dört durumu (sol-sol ve sağ-sağ tek, sol-sağ ve sağ-sol çift dönüş) burada adlandır; Weiss'in kodu da aynı dört durumu numaralar."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "AVL: yükseklik dengesi, “Ekleme ile silme burada ayrışır” paragrafı",
+   "alinti": "onarılan alt ağaç eklemeden önceki yüksekliğine döner, dolayısıyla daha yukarıdaki atalar hiçbir şey fark etmez",
+   "sorun": "Neden eski yüksekliğe döndüğü söylenmiyor, oysa ekleme ile silmenin farkı tam burada.",
+   "kanit": "MIT 6.006 Lecture 7, s. 3–4: çocuğun eğimi ±1 iken onarım yüksekliği h + 3'ten h + 2'ye indirir, 0 iken h + 3'te bırakır (h, karşı taraftaki alçak alt ağacın yüksekliği); eklemede yalnız ±1 durumları çıkar. 400 rastgele ağaçta ekleme başına en çok bir onarım gördüm.",
+   "oneri": "Bir cümle yeter: “Eklemeyle uzayan alt ağacın kökü artık bir yana yatıktır (eğimi 0 değil); bu durumda onarım yüksekliği bir azaltır, yani eklemenin getirdiği bir fazlayı geri alır.” Yukarıdaki örnekte sayıyla göster: ağacın yüksekliği eklemeden önce 2, bozukken 3, onarımdan sonra yeniden 2."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "AVL: yükseklik dengesi, “Ekleme ile silme burada ayrışır” paragrafı",
+   "alinti": "Silmede onarım alt ağacın yüksekliğini bir azaltabilir ve bu azalma bir üstteki atayı bozabilir",
+   "sorun": "Köke kadar süren yürüyüş iddia olarak kalıyor. Örneği yok, yüksekliğin azalmadığı ve yürüyüşün durduğu durum da yok; okur “ne zaman durabilirim?” sorusuna cevap veremez.",
+   "kanit": "MIT 6.006 Lecture 7, s. 3–4: çocuğun eğimi 0 ise onarımdan sonra yükseklik aynı kalır, öteki iki durumda bir azalır; silmede her atada onarım gerekebilir. n ≤ 12 için bütün AVL şekillerini taradım: tek silmenin iki onarım istediği en küçük ağaç 12 düğümlü (h = 4'ün en seyrek ağacı). 400 rastgele ağaçta 57.560 silmenin 44.294'ü onarımsız, 12.106'sı bir, 1.160'ı iki ya da daha çok onarımla bitti.",
+   "oneri": "İki kısa silme koy, ikisi de kodla doğrulandı. Duran: 2(1, 4(3, 5)) ağacından 1 silinince 2'de tek sola dönüş 4(2(·, 3), 5) verir; yükseklik 2'de kalır, yürüyüş biter. Süren: 8(5(3(2(1, ·), 4), 7(6, ·)), 11(10(9, ·), 12)) ağacından 12 silinince 11'deki dönüş alt ağacı 2'den 1'e indirir, 8'in eğimi −2 olur, oradaki ikinci dönüş 5(3(2(1, ·), 4), 8(7(6, ·), 10(9, 11))) verir. Durma kuralı: alt ağacın yüksekliği değişmediyse yukarıda değişecek bir şey yoktur."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "AVL: yükseklik dengesi, “Onarım nasıl yapılır?”",
+   "alinti": "silmede yapraktan ya da tek çocuklu bir düğümden bir halka kopar",
+   "sorun": "“Halka kopar” hangi düğümün yerinden çıktığını söylemiyor. İki çocuklu bir düğüm silinirken yerinden çıkan, ardılıdır; yürüyüş de ardılın eski yerinden başlar. Bunu söylemeyen metin, okuru silinen anahtarın durduğu yerden yukarı yürümeye götürür ve aradaki bozulma kaçar.",
+   "kanit": "Kodla denendi: 4(2(1, 3), 6(5, 7(·, 8))) ağacından 4 silinince yerine ardılı 5 geçer; bozulan düğüm kök değil, 5'in eski ebeveyni 6'dır (eğimi +2). 6'da tek sola dönüş 5(2(1, 3), 7(6, 8)) verir.",
+   "oneri": "“Silmede sonunda yerinden çıkan düğüm hep bir yaprak ya da tek çocukludur; iki çocuklu bir anahtarı sildiğinde bu, yerine geçen ardıldır. Yürüyüş anahtarın değil, çıkan düğümün eski yerinden başlar.” Örnek bir cümleyle verilebilir."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "AVL: yükseklik dengesi, “Sınır daha da sıkılaştırılabilir” paragrafı",
+   "alinti": "taban değerlerle birlikte çözümü F(h) = Fib(h + 3) − 1'dir",
+   "sorun": "Çözüm gösterilmeden veriliyor, Fibonacci dizisinin nereden başladığı yazmıyor, altın oranın ne olduğu hiç söylenmiyor. Paragrafın geri kalanı (φ tabanlı logaritma, 28,7, 1,44) bu üç eksiğin üstünde duruyor.",
+   "kanit": "Fib(1) = Fib(2) = 1 alınınca eşitlik h < 60 için tuttu. Daha kısa yol da doğru: φ, φ² = φ + 1 eşitliğini sağlayan 1,618 olduğundan F(h) ≥ φ^h tümevarımla çıkar; h < 60 için sayıyla da denetledim. BOUN 4 dizinin başlangıcını F(0) = 0, F(1) = 1 diye veriyor. Altın oran seride başka yerde geçmiyor.",
+   "oneri": "Kapalı formülün yerine ya da önüne üç satırlık tümevarım koy: F(0) = 1 ≥ φ⁰, F(1) = 2 ≥ φ, sonra F(h) > φ^(h−1) + φ^(h−2) = φ^(h−2)(φ + 1) = φ^h. Buradan h ≤ log_φ n kesin olarak çıkar; “mertebesine iner” demek gerekmez. Fib(h + 3) − 1 yalnız gerçek en kötü değeri (27) bulmak için kalsın ve “Fib(1) = Fib(2) = 1” notunu taşısın. φ'yi “karesi kendisinin bir fazlası olan sayı, yaklaşık 1,618” diye açıkla."
+  },
+  {
+   "tur": "kaynaksiz_iddia",
+   "onem": "orta",
+   "yer": "Aynı fikrin başka dengeleri, 3. paragraf (karşılaştırma cümlesi ve seçim kuralı)",
+   "alinti": "AVL daha sıkı dengeler, bu yüzden aramada genellikle biraz daha hızlıdır ama ekleme ve silmede daha çok onarım yapar",
+   "sorun": "Kaynağı yok ve bir önceki bölümün “Eklemede tek bir onarım yeter” cümlesiyle çelişir görünüyor. Asıl ayrım söylenmiyor: eklemede ikisi de en çok iki dönüş yapar; silmede kırmızı-siyah sabit sayıda dönüşle biter, AVL'de onarım zincir boyunca sürebilir. “Okuma ağırlıklı mı yazma ağırlıklı mı” kuralı da ölçümlerle ancak kısmen örtüşüyor; daha belirleyici olan, anahtarların geliş sırası.",
+   "kanit": "Kendi ölçümüm, 200.000 anahtar: rastgele eklemede işlem başına dönüş AVL 0,70, kırmızı-siyah 0,58; sıralı eklemede ikisi de 1,00. Rastgele silmede 0,37 ve 0,38, ama tek silmede en çok 8'e karşı 3 dönüş. Ortalama arama yolu rastgelede 16,97 ve 17,07, sıralıda 16,69 ve 17,10; yükseklik sıralıda 17'ye karşı 32. Pfaff (2004, 20 ağaç çeşidi, üç deney): sıra çoğunlukla rastgele, ara sıra sıralıysa kırmızı-siyah; eklemeler sık sık sıralı, sonraki erişimler rastgeleyse AVL öneriliyor. MIT 6.046J Lecture 10: kırmızı-siyah eklemede en çok iki, silmede de sabit sayıda dönüş. Hepsine 23.12.2026'da bakıldı.",
+   "oneri": "Cümleyi nedeniyle ve sınırıyla yaz: “AVL ağacı daha alçak kalır. Eklemede ikisi de en çok iki dönüş yapar; silmede kırmızı-siyah birkaç dönüşle biter, AVL'nin onarımı köke kadar sürebilir. Hangisinin önde olduğu anahtarların geliş sırasına ve sonraki aramalara bağlıdır; ikisi de en kötü durumda logaritmiktir.” Okuma/yazma kuralı çıksın ya da Pfaff'a dayandırılıp koşuluyla verilsin."
+  },
+  {
+   "tur": "yanlis_hesap",
+   "onem": "orta",
+   "yer": "Model değişiyor, “Kazancı sayıya dökelim” paragrafı (kutu 2 ve Şekil 3 aynı sayıyı taşıyor)",
+   "alinti": "log₁₀₀(10⁹) = 4,5'tir, yani ağaç beş seviyedir: bir arama beş blok okur",
+   "sorun": "Beş, her düğümün gerçekten yüz çocuğu varken çıkar. Az önceki tanıma göre yüz üst sınırsa (2B = 100) düğümler yarı dolu olabilir ve en kötü durum altıdır. Yazının konusu her girdide geçen garanti olduğu için okur beşi garanti sanır. “Her düğümün en az B çocuğu olduğu için” cümlesi de kökü unutuyor.",
+   "kanit": "Hesap: dolu düğümlerle dört seviye en çok 99.999.999, beş seviye 9.999.999.999 anahtar taşır; sonuç beş. B = 50 iken altı seviyeli bir ağaç 2 · 50⁵ − 1 = 624.999.999 anahtarla kurulabilir, yani 10⁹ anahtar altı seviyeye çıkabilir (yedi için 31.249.999.999 gerekir). B = 100 alınırsa altı seviye 19.999.999.999 anahtar ister; bu durumda beş garantidir. ODS 14.2: kökte alt sınır gevşektir, çocuk sayısı 2 ile 2B arasında olabilir (23.12.2026).",
+   "oneri": "En az bozan düzeltme sayıyı değil varsayımı değiştirmek: “Blok, en dolu düğümde iki yüz çocuk alacak kadar büyük olsun; o zaman B = 100'dür ve kök dışındaki her düğümün en az yüz çocuğu vardır.” 4.096 baytlık blokta bu, anahtar ile çocuk adresine 20 bayt düşmesi demektir. Beş seviye böylece en kötü durumda da doğru olur ve BOUN 39'un kullandığı otuz yerine beş okuma sonucu ayakta kalır. Yüz üst sınır olarak kalacaksa “dolu düğümlerle beş, yarı dolu düğümlerle altı” yaz. Kökün iki çocukla yetinebildiğini bir yan cümleyle söyle."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Model değişiyor, “Kazancı sayıya dökelim” paragrafı",
+   "alinti": "ikili ağaç her adımda arama alanını ikiye, B-ağacı yüze böler",
+   "sorun": "Bir düğümün aramayı yüze nasıl böldüğü anlatılmıyor: içindeki anahtarların ne işe yaradığı, neden 99 anahtarın 100 çocuk demek olduğu yok (99 yalnız şekilde geçiyor). B-ağacında arama bu yazıdan yürütülemiyor.",
+   "kanit": "ODS 14.2 (23.12.2026): k çocuklu iç düğümde tam k − 1 anahtar durur ve her çocuktaki anahtarlar iki komşu anahtarın arasına düşer.",
+   "oneri": "İkili ağaçtan genişlet: “Bir anahtar sayı doğrusunu iki aralığa ayırır, 99 anahtar 100 aralığa; her aralığın bir çocuğu vardır. Düğümü okur, aradığın anahtarın hangi aralığa düştüğünü ikili aramayla bulur, yalnız o çocuğun bloğunu okursun.” Üç anahtarlı küçük bir düğüm (20, 40, 60; dört çocuk; 45 aranınca üçüncüye inilir) bunu bir satırda gösterir."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Model değişiyor, B-ağacı tanım paragrafı",
+   "alinti": "iki sınır arasındaki oyun payı sayesinde ekleme ve silme her seferinde yapıyı yeniden kurmak zorunda kalmaz",
+   "sorun": "Oyun payının nasıl çalıştığı yok: taşan düğüme ne olur, iki parça neden kurala uyar, ağaç nasıl uzar? Bir bölüm önce 2-3 ağacında anlatılan yukarı büyüme B-ağacının işleyişidir, ama bağ kurulmuyor; okur birbirinden habersiz iki yapı öğrendiğini sanır.",
+   "kanit": "ODS 14.2 (23.12.2026): B = 2 alınınca B-ağacı 2-4 ağacı olur; taşan düğüm ikiye bölünür, ortadaki anahtar ebeveyne çıkar; silmede eksik kalan düğüm komşusundan ödünç alır ya da onunla birleşir. B = 100 için hesap: 201 çocuklu düğüm 101 ve 100 çocuklu iki düğüme ayrılır, ikisi de 100–200 aralığındadır.",
+   "oneri": "Bir paragraf ekle: “İki yüz çocukluk düğüme iki yüz birincisi gelince düğüm ikiye bölünür ve ortadaki anahtar ebeveyne çıkar. Kalan 101 ve 100 çocuklu iki düğüm sınırların içindedir. Silmede alt sınırın altına düşen düğüm komşusundan ödünç alır ya da onunla birleşir. 2-3 ağacında gördüğün yukarı büyümenin aynısı; yalnız düğümler blok kadar büyük.” B = 2 konunca 2-3-4 ağacının çıktığını söylemek iki bölümü birbirine bağlar."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "orta",
+   "yer": "Model değişiyor, 1. paragraf",
+   "alinti": "bu varsayım yalnızca yanlış olmakla kalmaz, analizin sonucunu tersine çevirir",
+   "sorun": "Neyin tersine döndüğü gösterilmiyor. Okur logaritmik garantinin diskte geçmediğini ya da B-ağacının her yerde daha hızlı olduğunu düşünebilir. İki yapı da iki modelde logaritmiktir; yer değiştiren, sabit çarpanın belirlediği sıralamadır. Düğüm içinde yapılan iş, yani büyük düğümün bedeli de hiç anılmıyor.",
+   "kanit": "Hesap: 99 anahtarlı düğümde ikili arama en çok 7 karşılaştırma yapar, beş düğümde 35 eder; ikili ağaç 30 karşılaştırma yapar. Blok sayısı ise 5'e karşı 30'dur. ODS 14.2: B-ağacında aramanın kelime-RAM maliyeti O(log n)'dir (23.12.2026). BOUN 41 bu bedelin burada görüldüğünü söylüyor.",
+   "oneri": "Paragrafın sonuna ya da kazanç hesabının yanına iki satır koy: “Karşılaştırma sayarsan ikili ağaç 30, B-ağacı 35 kadar; blok sayarsan 30'a karşı 5.” “Tersine çevirir” yerine “hangi yapının önde olduğunu tersine çevirir” de. Böylece “modelin seçimi” sonucu kanıtını yazının içinde bulur."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Model değişiyor, 3. paragraf",
+   "alinti": "bir düğümü okumak bir blok taşımak demektir ve bloğun geri kalanı boşa gider",
+   "sorun": "Gizli bir varsayım var: arama yolundaki düğümler ayrı bloklarda duruyor. Neden öyle olsun? Bir blok yüzlerce küçük düğüm alır; komşu düğümler aynı bloğa konsa okuma sayısı otuzun çok altına inerdi. Yazı bu soruyu sormadığı için B-ağacı nereden geldiği belli olmayan hazır bir cevap gibi duruyor.",
+   "kanit": "Hesap: yedi seviyelik bir alt ağaç 127 anahtardır ve 4.096 baytlık bloğa anahtar başına 32 baytla sığar; otuz seviye o zaman 30 / 7 ≈ 4,3, yani beş blokta geçilir. BOUN 10 bağlı düğümlerin bellekte dağınık durduğunu söylüyor.",
+   "oneri": "İki cümle: “Düğümler eklendikçe diskin ayrı yerlerine yazılır; yolun her adımı yeni bir bloğa düşer. Üst üste yedi seviyeyi tek bloğa toplayabilseydin otuz okuma beşe inerdi.” Sonra B-ağacını bu toplamayı ekleme ve silme sürerken de koruyan düzen olarak getir. Okur yapıyı ezberlemek yerine kendisi bulmuş olur."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "orta",
+   "yer": "Mülakatta nasıl görünür, İngilizce liste; yeri aslında “Model değişiyor” bölümü",
+   "alinti": "*external memory model*, *branching factor*, *worst-case guarantee*",
+   "sorun": "Dallanma çarpanı yazıda yalnız bu İngilizce listede geçiyor; metinde “taban değişimi” deniyor ama kavramın adı konmuyor. BOUN 13, 14 ve 24 terimi tanımlamadan kullanıyor; 13 ve 14 burada görüldüğünü söylüyor.",
+   "kanit": "Seride arama: “dallanma çarpanı” ilk kez BOUN 13'te, tanımsız geçiyor. BOUN 14: “B-ağacında bunu düğüm başına çok anahtar tutarak yapmıştık ve taban değişmişti, ama çarpan hâlâ sabitti.”",
+   "oneri": "Kazanç hesabında yerleştir: “Bir düğümün kaç çocuğa ayrıldığına dallanma çarpanı (branching factor) denir. İkili ağaçta ikidir, burada yüz; logaritmanın tabanı budur.”"
+  },
+  {
+   "tur": "sekil_kusuru",
+   "onem": "orta",
+   "yer": "Şekil 3, b-agaci-blok.svg (üst yazı, çizim ve alt satırlar)",
+   "alinti": "Aynı veri, iki model: düğüm başına bir anahtar ile düğüm başına bir blok",
+   "sorun": "Üst yazı yanlış karşılaştırmayı adlandırıyor: şekilde iki model yok, tek modelde (blok sayan) iki yapı var. Çizimde yüz çocuktan üçü gösterilip “. . .” ortadaki çocuğun altına konmuş; eksik 97 çocuk değil, bir alt seviye varmış gibi okunuyor. “Her düğüm bir bloğa tam oturur” sözü, düğümlerin yarı dolu olabildiği tanımla çelişiyor. Kökteki 99 anahtarın 100 aralık açtığı da görünmüyor.",
+   "kanit": "SVG: üç çocuk x = 429, 547 ve 665'te “99 anahtar” yazıyor, noktalar x = 547, y = 186'da. Alt metin “kökte anahtar 1'den anahtar 99'a kadar uzanan tek bir blok, altında doksan dokuzar anahtarlı üç çocuk düğüm” diyor. ODS 14.2 kök dışındaki iç düğümde B ile 2B arası çocuğa izin veriyor (23.12.2026).",
+   "oneri": "Üst yazı: “Aynı veri, iki yapı: okunan blok sayısı”. Noktaları ikinci çocuk ile son çocuğun arasına koy, son çocuğun üstüne “100. çocuk” yaz. “Bir bloğa tam oturur” yerine “bir blokta durur”. Kökün altında iki aralığı etiketle (k₁'den küçük, k₁ ile k₂ arası). Beş seviye varsayımı değişirse (B = 100) alttaki satır da değişsin."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "orta",
+   "yer": "Mülakatta nasıl görünür (bölümün tamamı ve başlığı)",
+   "alinti": "Takip zinciri genellikle önceki makalenin bıraktığı yerden başlar … mülakatçının duymayı beklediği ama çoğu adayın söylemediği cümledir",
+   "sorun": "Bölüm, bir görüşmecinin art arda soru sorduğu sözlü sınavı bugünün kuralı gibi kuruyor. Yüksek lisansta sözlü yok; “çoğu adayın söylemediği” sözünün de dayanağı yok.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (23.12.2026): bütün başvuranlar yazılı bilimsel sınava giriyor, 12 sorudan 6'sı çözülüyor; veri yapıları ve algoritmalar seçmeli ileri konuların arasında. Sayfada mülakat geçmiyor. Bölüm 170 sözcük: zincir 23, üç cevap 62, iki hata 49, İngilizce liste 32.",
+   "oneri": "Yaklaşık üçte ikisi, yani üç cevap ve iki hata paragrafı, beceri olarak yaşar. Üç cevap paragrafı yazılı bir yanıtın iskeletine döner: önce kuralı yaz ve logaritmik yüksekliği en seyrek ağaçla ispatla; sonra bir eklemeyi çiz, eğimleri göster, işi ata başına say; veri belleğe sığmıyorsa modeli değiştirdiğini açıkça yaz. İki hata paragrafı konunun kendisidir, sözcüğü değişmeden kalabilir. Zincir cümlesi, görüşmeci ve “çoğu aday” gitsin. Bölümde eksik olan çözmedir: 50, 30, 70, 20, 40, 45 dizisini ekleyip her bozulmada eğimleri yazdıran kısa bir iz sürme burada iyi durur. Başlık yüksek lisans için artık olgusal olarak yanlış; 41 yazıda aynı olduğu için yazar tek karar versin (ör. “Kâğıtta nasıl görünür”)."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "orta",
+   "yer": "AVL: yükseklik dengesi, 4. ve 6. paragraf; Aynı fikrin başka dengeleri, 1. paragraf",
+   "alinti": "bu, mülakatta cevabı bir seviye yukarı taşıyan ayrıntıdır … bu, mülakatçının sorabileceği ikinci sorudur … mülakatta genellikle adı geçen ikinci şema",
+   "sorun": "Üç cümle de konunun önemini var olmayan bir sözlü sınava bağlıyor. Sınav sayfasında hangi ağacın sorulduğuna dair bir bilgi de yok; sayfanın bağladığı ders izlencesi yalnız AVL'yi sayıyor.",
+   "kanit": "ms-program sayfası (23.12.2026): yazılı sınav, örnek soru yok. CMPE250 izlencesi, 4. hafta: “Balanced Trees (AVL)”; kırmızı-siyah ağaç listede yok.",
+   "oneri": "Sınav yan cümlelerini at, içeriği doğrudan söyle: “Sınır daha da sıkılaştırılabilir.” “Ekleme ile silme burada ayrışır.” “AVL tek şema değildir; kütüphanelerde en sık karşına çıkanlardan biri kırmızı-siyah ağaçtır.” Son yargı için dayanak hazır: ODS 9. bölümün girişi (https://opendatastructures.org/ods-cpp/9_Red_Black_Trees.html, 23.12.2026) Java koleksiyonlarını, C++ standart kütüphane gerçeklemelerini ve Linux çekirdeğini anıyor."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "orta",
+   "yer": "Kaynakça, CMPE250 maddesi",
+   "alinti": "katalog tanımı \"Search Structures\" ve \"File organization\" başlıklarını içerir",
+   "sorun": "Alıntı doğru, ama sınavın bugün gösterdiği belge bu sayfa değil. Sınav sayfası ders izlencesine bağlanıyor; orada dosya düzeni, B-ağacı ve dış bellek yok, dengeli ağaç başlığı yalnız AVL. Okur bu maddeden B-ağacının sınav kapsamında olduğunu çıkarır.",
+   "kanit": "https://registration.bogazici.edu.tr/ais/course/1336 (23.12.2026): CMPE250, 2026/2027-1, durumu TASLAK. 4. hafta “Balanced Trees (AVL)”; 14 haftanın hiçbirinde kırmızı-siyah ağaç, B-ağacı ya da dosya düzeni yok. Kitap: Weiss, Data Structures and Algorithm Analysis in Java, 3. baskı. Katalog sayfası iki başlığı hâlâ taşıyor.",
+   "oneri": "İzlenceyi kaynakçaya ekle ve ağırlığı söyle: “Bağlı izlencede dengeli ağaç başlığı AVL'dir; kırmızı-siyah ve B-ağacı aynı fikrin yazılımda karşına çıkan uzantılarıdır.” Eklenecek yer (saklanan yükseklik, dört durum, silme örneği) AVL bölümüne gitsin."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "dusuk",
+   "yer": "AVL: yükseklik dengesi, 2. ve 3. paragraf (en seyrek ağaç ispatı)",
+   "alinti": "denge kuralı diğerinin en az h − 2 olmasını zorlar. Buradan yineleme çıkar",
+   "sorun": "İki küçük basamak atlanmış: neden h − 1 değil h − 2 seçildiği ve alt ağaçların kendilerinin de en seyrek olması gerektiği. Yinelemenin h ≥ 2 için olduğu ve tek h'de çarpanın F(1) = 2'den geldiği de yazmıyor.",
+   "kanit": "Yineleme tam sayımla uyuşuyor (h = 0, 1, 2, 3 için 1, 2, 4, 7). F(h) ≥ 2^(h/2) çift ve tek h için h < 60'a kadar tuttu; tek h'de F(h) ≥ 2^((h−1)/2) · F(1) = 2^((h+1)/2).",
+   "oneri": "“Diğer alt ağaç h − 1 ya da h − 2 yüksekliğinde olabilir; en az düğüm istediğimiz için alçak olanı seçer, ikisini de kendi yüksekliklerinin en seyrek ağacı yaparız. Böylece h ≥ 2 için …” İspatı kâğıda yazacak okur bu cümleye ihtiyaç duyar."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "dusuk",
+   "yer": "AVL: yükseklik dengesi, 1. paragraf (tanım) ve 5. paragraf (ilk kullanım)",
+   "alinti": "çocuğun eğiminin ters yönde olduğu durumdur",
+   "sorun": "“Eğim” adı hiç konmadan kullanılıyor. İlk paragraf işaretli farkı tanımlıyor ama ona ad vermiyor; ad yalnız Şekil 2'nin altındaki yazıda tanımlanmış.",
+   "kanit": "Metinde ilk “eğim” 5. paragrafta. MIT 6.006 Lecture 7, s. 2 aynı farka “skew” diyor; Vikipedi'nin AVL sayfası aynı sağ eksi sol farkını “balance factor” adıyla tanımlıyor (23.12.2026).",
+   "oneri": "1. paragrafta: “Bu işaretli farka düğümün eğimi (skew) diyelim; balance factor adıyla da geçer.” Tanım burada durunca Adımlar'daki hesap ve Şekil 2 kendiliğinden okunur."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "dusuk",
+   "yer": "AVL: yükseklik dengesi, 5. paragraf",
+   "alinti": "Dengesi bozulabilecek düğümler yalnızca bu noktanın **atalarıdır**",
+   "sorun": "“Ata” bir ağaç terimi olarak seride ilk kez burada geçiyor, açıklanmıyor. Neden yalnız ataların etkilendiği de söylenmiyor.",
+   "kanit": "Seride arama: BOUN 11 ebeveyn ve çocuğu tanımlıyor; “ata” ağaç anlamında ne 7'de ne 11'de geçiyor.",
+   "oneri": "“Yalnız bu noktadan köke çıkan yol üzerindeki düğümler (atalar) etkilenir; öteki alt ağaçların içi hiç değişmemiştir.”"
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "dusuk",
+   "yer": "Model değişiyor, “Kazancı sayıya dökelim” paragrafı",
+   "alinti": "en üstteki bir iki seviye pratikte önbellekte tutulabildiği için gerçek disk erişimi sayısı daha da azalır",
+   "sorun": "Seri önbelleği işlemcinin küçük belleği anlamında kullanıyor (BOUN 9 ve 10). Burada kastedilen, diskteki blokların ana bellekte bekletilmesi.",
+   "kanit": "BOUN 9: “Gerçek makinede önbellekte olan bir veri, ana bellekte olandan onlarca kat hızlı gelir.” Hesap: kök ve yüz çocuğu 101 blok, 4.096 baytla 413.696 bayt eder.",
+   "oneri": "“Kök ile çocukları (101 blok, yaklaşık 400 KB) ana bellekte bekletilebildiği için diske gerçekte üç kez gidilir.” Sayı, iddiayı okurun gözünde inandırıcı kılar."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "dusuk",
+   "yer": "Model değişiyor, ikinci kutu",
+   "alinti": "Veritabanı indeksleri neden dengeli ikili ağaç değil de B-ağacı kullanır?",
+   "sorun": "İndeksin ne olduğu söylenmiyor; açıklaması BOUN 39'da. BOUN 38 ve 39, bu yazının indeksi ileriye bıraktığını varsayıyor, ama burada böyle bir söz yok.",
+   "kanit": "BOUN 39: “O borcun ödenmemiş yarısı şuydu: indeksin kendisi nedir?”",
+   "oneri": "Soruyu metne taşırken bir yan cümle ekle: “veritabanının bir satırı anahtarından bulmak için tuttuğu arama ağacı, yani indeks”. İndeksin iç düzenini veritabanları yazısına bıraktığını tek cümleyle söyle."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Model değişiyor, “Buradan çıkan asıl ders” paragrafı",
+   "alinti": "Mülakatta \"hangi ağaç?\" sorusuna cevap verirken önce hangi modelde konuştuğunu söylemek",
+   "sorun": "Doğru bir alışkanlığı sözlü sınava bağlıyor.",
+   "kanit": "ms-program sayfası (23.12.2026): yüksek lisans sınavı yazılı.",
+   "oneri": "“Bir ağaç önerirken önce neyi saydığını yaz: karşılaştırmayı mı, okunan bloğu mu? ‘Peki veri belleğe sığmazsa?’ sorusunun cevabı orada durur.”"
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "AVL ve Model değişiyor bölümlerinin sonundaki iki “Sesli anlat” kutusu",
+   "alinti": "Doksan saniyede anlat. … Altmış saniyede açıkla.",
+   "sorun": "Süreler on, on beş dakikalık sözlü görüşmeye göre seçilmiş. Kutuların gövdesi de bölümlerin özeti; öğretici özet gelince üçüncü kez söylenmiş olacak.",
+   "kanit": "ms-program sayfası (23.12.2026): yazılı sınav. Kutular 160 ve 125 sözcük, yazının yaklaşık onda biri.",
+   "oneri": "Kutuları kaldır, içlerindeki iki iyi cümleyi metne al (kaliplar'da). Anlatma yoklaması kalsın isteniyorsa süre yerine iş ver: “Bu ispatı metne bakmadan kâğıda yaz.”"
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Mülakatta nasıl görünür, son paragraf",
+   "alinti": "İngilizce karşılıklar hazır olmalıdır: *balanced search tree*, *rotation*, *double rotation*",
+   "sorun": "Gerekçesi sözlü sınavda terimi hızlı söylemekti. Liste on dört terimi bağlamından kopuk sayıyor; dönüş, blok ve dış bellek modeli zaten ilk geçtikleri yerde İngilizcesiyle verilmiş.",
+   "kanit": "ms-program sayfası (23.12.2026): eğitim dili İngilizce, sınavın dili yazmıyor. İzlencenin konu adları iki dilde.",
+   "oneri": "Listeyi çıkar. Yerinde İngilizcesi olmayanları ilk geçtikleri yere yaz: çift dönüş (double rotation), yükseklik dengesi (height balance), eğim (skew), dallanma çarpanı (branching factor), en kötü durum garantisi (worst-case guarantee)."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "dusuk",
+   "yer": "AVL: yükseklik dengesi, 2. paragraf",
+   "alinti": "ispat sayma makalesindeki refleksin aynısıdır: en kötü durumu, yani",
+   "sorun": "Sayma yazısında en kötü durumu sayma diye bir refleks yok; okur gidip bulamaz.",
+   "kanit": "BOUN 6'nın metninde arama: çarpma ve toplama kuralları, eşleme, iki yoldan sayma var. “En kötü durum” yalnız hash çakışmasında bir kez geçiyor.",
+   "oneri": "Göndermeyi at, fikri doğrudan söyle: “Yüksekliğin ne kadar büyüyebileceğini görmek için tersini sor: h yüksekliğine en az kaç düğümle çıkılır?” İspatın anahtarı bu ters çeviriştir; metin en seyrek ağacı saymayı söylüyor ama neden o yönden sayıldığını açıklamıyor."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "dusuk",
+   "yer": "Dönüş, son paragraf",
+   "alinti": "Farklı dengeleme şemaları tam olarak bu kuralda ayrışır",
+   "sorun": "Yazının kendisi iki bölüm sonra dönüş kullanmayan dengeli ağaçlar gösteriyor: 2-3 ağacı ve B-ağacı dengeyi düğüm bölerek tutar.",
+   "kanit": "Aynı fikrin başka dengeleri: “yaprak taşarsa ortadaki anahtar ebeveyne yükselir”. ODS 14.2'de de ekleme bölmeyle yürür (23.12.2026).",
+   "oneri": "“Dönüş kullanan şemalar bu kuralda ayrışır” de ya da cümleyi çıkar; önceki iki cümle yeter."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "dusuk",
+   "yer": "Aynı fikrin başka dengeleri, 3. paragraf",
+   "alinti": "aralarında sola yatık kırmızı bir bağ bulunan iki 2-düğümü olarak temsil edilir",
+   "sorun": "Bir paragraf önce renk düğümdeydi, burada bağda. İkisinin aynı şey olduğu söylenmiyor.",
+   "kanit": "algs4 3.3 (23.12.2026) renkleri bağlara verir; ODS 9.2 düğümlere.",
+   "oneri": "Bir yan cümle: “kırmızı bağ, ucundaki çocuğun kırmızı olması demektir”. Küçük bir çizim de yeter: 3-düğümü [20 40] ile 40'ın solunda kırmızı 20."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Aynı fikrin başka dengeleri, 2. paragraf",
+   "alinti": "Sedgewick ve Wayne aynı sınırı yuvarlanmış hâliyle \"en fazla log₂ N\" diye verir",
+   "sorun": "Kaynağın yuvarlamasıyla hesaplaşmak anlatının ortasını kesiyor; okurun sorusu değil. Aynı paragraftaki “mükemmele yakın denge” de yapraklar aynı derinlikteyken yanlış anlaşılır: derinlik bakımından denge tamdır, değişen yalnız düğümlerin doluluğudur.",
+   "kanit": "algs4 3.3 (23.12.2026): “at most lg N nodes” gerçekten yazıyor; aynı sayfa 2-3 ağacını “perfectly balanced” diye tanımlar, “near-perfect balance” sözünü 2 lg N sınırıyla birlikte kullanır. Üç anahtarlı karşı örnek doğru: iki düğüme uğranır, log₂ 3 ≈ 1,585.",
+   "oneri": "Metinde yalnız log₂(N + 1) ve kısa ispatı kalsın, kaynakla fark Kaynakça maddesine insin. “Mükemmele yakın” yerine “bütün yaprakları aynı derinlikte tutan bu dengenin karşılığı” de."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "AVL: yükseklik dengesi, 2. paragraf",
+   "alinti": "Yüksekliği h olan en seyrek ağaçta kök, alt ağaçlarından biri h − 1 yüksekliğinde olmak zorundadır",
+   "sorun": "Cümlenin öznesi kayıyor: “kök … olmak zorundadır” diye okunuyor. İspatın kilit cümlesi bu.",
+   "kanit": "Cümle ayrıştırıldı; “kök” yüklemsiz kalıyor.",
+   "oneri": "“Yüksekliği h olan bir ağaçta kökün alt ağaçlarından birinin yüksekliği h − 1 olmak zorundadır.”"
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "AVL bölümünün kutusu",
+   "alinti": "yüksekliğin işlem sayısından bağımsız olarak logaritmik kalmasının garanti edilmesi demektir",
+   "sorun": "Yükseklik işlem sayısına bağlıdır, çünkü eklemeler n'yi büyütür. Bağımsız olan, anahtarların geliş sırasıdır.",
+   "kanit": "Yazının girişi doğrusunu söylüyor: garanti “her girdi için”.",
+   "oneri": "Kutu kalkarsa cümle de gider; dengeli ağacın tanımı girişe bu biçimde yazılsın: “anahtarlar hangi sırayla gelirse gelsin yüksekliği logaritmik kalan arama ağacı”."
+  }
+ ],
+ "hesaplar": [
+  {
+   "alinti": "Yüksekliği sıfır olan ağaç tek düğümdür, yani F(0) = 1; yüksekliği bir olan en seyrek ağaç kök ve tek çocuktan oluşur, yani F(1) = 2",
+   "yeniden": "Bütün küçük AVL şekilleri tarandı: h = 0, 1, 2, 3 için en az 1, 2, 4, 7 düğüm. Boş alt ağaç −1 sayılmak koşuluyla.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Bunu tekrar tekrar uygulamak F(h) ≥ 2^(h/2) verir",
+   "yeniden": "h < 60 için sayıyla denetlendi, tek h'de de tutuyor. h ≤ 2 log₂ n bundan doğrudan çıkıyor.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "taban değerlerle birlikte çözümü F(h) = Fib(h + 3) − 1'dir",
+   "yeniden": "Fib(1) = Fib(2) = 1 ile F = 1, 2, 4, 7, 12, 20, 33, 54 …; h < 60 için eşit.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "log_φ 2 ≈ 1,4404 olduğundan bu, kabaca 1,44 log₂ n demektir",
+   "yeniden": "1 / log₂ φ = 1,44042.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "kaba sınır 2 log₂(10⁶) ≈ 39,9 der, sıkı sınır ≈ 28,7 der, gerçek en kötü değer ise 27'dir",
+   "yeniden": "39,863; 28,710; F(27) ≤ 10⁶ < F(28), yani 27.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "F(27) = Fib(30) − 1 = 832.039 düğüm bir milyonun altında kalır, F(28) = Fib(31) − 1 = 1.346.268 ise aşar",
+   "yeniden": "Fib(30) = 832.040, Fib(31) = 1.346.269.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "2'nin eğimi 0, 1'in eğimi +1, 3'ün eğimi −2'dir",
+   "yeniden": "Kodla kuruldu: 3(1(·, 2), ·) eğimleri 0, +1, −2; 1'de sola dönüşten sonra 0, −1, −2; 3'te sağa dönüşten sonra 2(1, 3), hepsi 0.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "bu kez 1'in eğimi +2 çıkar ve bozulma yalnızca aynadaki yerine taşınmış olur",
+   "yeniden": "Doğrudan 3'te sağa dönüş 1(·, 3(2, ·)) verir; 1'in eğimi 1 − (−1) = +2.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Anahtarlar 1, 2, 3 sırasıyla gelseydi bozulma tek yönlü olurdu ve 1'de tek bir sola dönüş yeterdi",
+   "yeniden": "Kodla çalıştırıldı: bir dönüş, sonuç 2(1, 3).",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Sonuç, n düğümlü bir kırmızı-siyah ağacın yüksekliğinin 2 log₂ n'yi aşmamasıdır",
+   "yeniden": "Yükseklik kenar sayısıyla ölçülünce, izin verilen en seyrek ağaçlarda h = 40'a kadar tuttu. ODS Lemma 9.2 de aynı sınırı verir.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "N anahtarlı bir 2-3 ağacında arama ve ekleme en fazla log₂(N + 1) düğüm ziyaret eder",
+   "yeniden": "L seviyenin en azı, bütün düğümler 2-düğümüyken 2^L − 1 anahtar; buradan L ≤ log₂(N + 1).",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "ağaçta arama iki düğüm ziyaret eder, log₂ 3 ise yaklaşık 1,58'dir",
+   "yeniden": "log₂ 3 = 1,585; üç anahtar, iki seviye.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "yükseklik ⌈log₂(10⁹ + 1)⌉ − 1 = 29, yani seviye sayısı otuzdur (2³⁰ − 1 ≈ 1,07 × 10⁹)",
+   "yeniden": "⌈29,897⌉ − 1 = 29; 2³⁰ − 1 = 1.073.741.823. AVL kuralının izin verdiği en kötü ağaçta ise 42 seviye; yazı “tam dengeli” dediği için 30 doğru.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "log₁₀₀(10⁹) = 4,5'tir, yani ağaç beş seviyedir: bir arama beş blok okur",
+   "yeniden": "4,5 doğru. Beş seviye yalnız düğümler yüz çocukla doluyken ya da B = 100 iken kesin; 2B = 100 iken en kötü durum altı seviye (altı seviye 624.999.999 anahtarla kurulabilir).",
+   "sonuc": "belirsiz"
+  },
+  {
+   "alinti": "Altı kat fark, taban değişiminden gelir",
+   "yeniden": "30 / 5 = 6; tabanların oranı log₂ 100 = 6,64, aradaki fark yukarı yuvarlamadan.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "en üstteki bir iki seviye pratikte önbellekte tutulabildiği için",
+   "yeniden": "İki seviye 1 + 100 = 101 blok, 4.096 baytla 413.696 bayt; ana belleğe rahatça sığar.",
+   "sonuc": "dogru"
+  }
+ ],
+ "iddialar": [
+  {
+   "alinti": "İlk dengeleme şeması AVL ağacıdır; adını 1962'de öneren Adelson-Velsky ve Landis'ten alır",
+   "kaynak": "MIT 6.006 (Bahar 2020), Lecture 7: Binary Trees II: AVL, https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/a2c80596cf4a2b5fbc854afdd2f23dcb_MIT6_006S20_lec7.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "s. 1: ilk önerilen dengeleme şemasının AVL ağacı olduğu, Adelson-Velsky ve Landis, 1962 künyesiyle. Bakıldı: 23.12.2026."
+  },
+  {
+   "alinti": "dönüş yalnızca sabit sayıda işaretçiyi yeniden bağlar, yani sabit zamanlıdır",
+   "kaynak": "MIT 6.006 (Bahar 2020), Lecture 7: Binary Trees II: AVL, https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/a2c80596cf4a2b5fbc854afdd2f23dcb_MIT6_006S20_lec7.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "s. 1: dönüş O(1) işaretçi değiştirir ve dolaşma sırasını korur. Bakıldı: 23.12.2026."
+  },
+  {
+   "alinti": "farkı ikiye çıkmış bir düğümün alt ağacı, alt ağacındaki diğer bütün düğümler dengeliyse",
+   "kaynak": "MIT 6.006 (Bahar 2020), Lecture 7: Binary Trees II: AVL, https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/a2c80596cf4a2b5fbc854afdd2f23dcb_MIT6_006S20_lec7.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "s. 3, Local Rebalance: koşul ve “bir veya iki dönüş” aynen var; ayrıca onarımdan sonra yüksekliğin ya aynı kaldığı ya bir azaldığı yazıyor. Yazı bu son bilgiyi atlıyor. Bakıldı: 23.12.2026."
+  },
+  {
+   "alinti": "Eklemede tek bir onarım yeter",
+   "kaynak": "MIT 6.006 (Bahar 2020), Lecture 7: Binary Trees II: AVL, https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/a2c80596cf4a2b5fbc854afdd2f23dcb_MIT6_006S20_lec7.pdf; kendi denemem (400 rastgele ağaç)",
+   "durum": "dogrulandi",
+   "bulgu": "s. 4: eklemede 2. ya da 3. durum çıkar, tek onarımdan sonra bütün ağaç dengelidir. Denemede ekleme başına en çok bir onarım. Bakıldı: 23.12.2026."
+  },
+  {
+   "alinti": "yürüyüş gerekirse köke kadar sürer ve her seviyede bir veya iki dönüş yapılabilir",
+   "kaynak": "MIT 6.006 (Bahar 2020), Lecture 7: Binary Trees II: AVL, https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/a2c80596cf4a2b5fbc854afdd2f23dcb_MIT6_006S20_lec7.pdf; kendi denemem",
+   "durum": "dogrulandi",
+   "bulgu": "s. 4: silmede her atanın onarılması gerekebilir, en çok h = O(log n) tane. Yüksekliği 12 olan en seyrek ağaçta (609 düğüm) tek silmede altı onarım gördüm. Bakıldı: 23.12.2026."
+  },
+  {
+   "alinti": "kökten herhangi bir yaprağa giden en uzun yolun en kısa yolun iki katını geçemeyeceğini zorlar",
+   "kaynak": "Morin, Open Data Structures 9.2, https://opendatastructures.org/ods-cpp/9_2_Simulated_2_4_Tree.html; MIT 6.046J (Güz 2005), Lecture 10 dökümü, https://ocw.mit.edu/courses/6-046j-introduction-to-algorithms-sma-5503-fall-2005/2beffab42b00fde947a65139fe436c09_O3hI9FdxFOM.pdf",
+   "durum": "yanlis",
+   "bulgu": "Kaynaklarda yollar boş bağlara (siyah sayılan dış düğümlere) kadar sayılır ve öyle doğrudur. Serinin yaprak tanımıyla (çocuğu olmayan düğüm) altı düğümlü bir karşı örnekte oran 3. Bakıldı: 23.12.2026."
+  },
+  {
+   "alinti": "n düğümlü bir kırmızı-siyah ağacın yüksekliğinin 2 log₂ n'yi aşmamasıdır",
+   "kaynak": "Sedgewick ve Wayne, algs4 3.3 Balanced Search Trees, https://algs4.cs.princeton.edu/33balanced/; Morin, Open Data Structures 9.2, https://opendatastructures.org/ods-cpp/9_2_Simulated_2_4_Tree.html",
+   "durum": "dogrulandi",
+   "bulgu": "algs4: yükseklik en çok 2 lg N. ODS Lemma 9.2: en çok 2 log n. BOUN 28 aynı sınırı 2·log₂(n + 1) diye yazıyor. Bakıldı: 23.12.2026."
+  },
+  {
+   "alinti": "bütün yapraklar her zaman aynı derinliktedir",
+   "kaynak": "Sedgewick ve Wayne, algs4 3.3 Balanced Search Trees, https://algs4.cs.princeton.edu/33balanced/",
+   "durum": "dogrulandi",
+   "bulgu": "2-3 ağacında kökten bütün boş bağlara uzaklık aynıdır; bölünme köke ulaşınca ağaç bir seviye uzar. Bakıldı: 23.12.2026."
+  },
+  {
+   "alinti": "Sedgewick ve Wayne aynı sınırı yuvarlanmış hâliyle \"en fazla log₂ N\" diye verir",
+   "kaynak": "Sedgewick ve Wayne, algs4 3.3 Balanced Search Trees, https://algs4.cs.princeton.edu/33balanced/",
+   "durum": "dogrulandi",
+   "bulgu": "Önerme “at most lg N nodes” diyor; yazının düzeltmesi de doğru. Bakıldı: 23.12.2026."
+  },
+  {
+   "alinti": "aralarında sola yatık kırmızı bir bağ bulunan iki 2-düğümü olarak temsil edilir",
+   "kaynak": "Sedgewick ve Wayne, algs4 3.3 Balanced Search Trees, https://algs4.cs.princeton.edu/33balanced/",
+   "durum": "dogrulandi",
+   "bulgu": "3-düğümü, sola yatık tek kırmızı bağla bağlı iki 2-düğümüdür. Bakıldı: 23.12.2026."
+  },
+  {
+   "alinti": "CLRS'in genel tanımı ise siyah bir düğümün iki kırmızı çocuğuna da izin verir",
+   "kaynak": "CLRS 4. baskı, 13.1 (MIT Press sayfası 403 verdi); yerine MIT 6.046J (Güz 2005), Lecture 10 dökümü, https://ocw.mit.edu/courses/6-046j-introduction-to-algorithms-sma-5503-fall-2005/2beffab42b00fde947a65139fe436c09_O3hI9FdxFOM.pdf ve Morin, Open Data Structures 9.2, https://opendatastructures.org/ods-cpp/9_2_Simulated_2_4_Tree.html",
+   "durum": "dogrulanamadi",
+   "bulgu": "Kitabın metni görülemedi. İçerik doğru: MIT dersinde ve ODS'de iki kırmızı çocuklu siyah düğüm geçerli ve dört çocuklu düğüme karşılık geliyor. CLRS'e atıf doğrulanmadı. Bakıldı: 23.12.2026."
+  },
+  {
+   "alinti": "AVL daha sıkı dengeler, bu yüzden aramada genellikle biraz daha hızlıdır ama ekleme ve silmede daha çok onarım yapar",
+   "kaynak": "B. Pfaff, Performance Analysis of BSTs in System Software (2004), https://benpfaff.org/papers/libavl.pdf; kendi ölçümüm (200.000 anahtar)",
+   "durum": "dogrulanamadi",
+   "bulgu": "Genel kural olarak desteklenmiyor. Pfaff: rastgele kümede AVL 267, kırmızı-siyah 209 dönüş yapıyor ve kırmızı-siyah biraz önde; gerçek programlardan alınan, ardışık adresleri bol bellek haritası kümelerinde AVL yüzde 20'ye kadar hızlı. Ortalama yol uzunluğu orada yalnız yüzde 3 kadar farklı, en uzun yol yüzde 16–29. Ölçümümde rastgele silmede ortalama dönüş sayısı neredeyse eşit. Bakıldı: 23.12.2026."
+  },
+  {
+   "alinti": "seçim, iş yükünün okuma ağırlıklı mı yazma ağırlıklı mı olduğuna bakar",
+   "kaynak": "B. Pfaff, Performance Analysis of BSTs in System Software (2004), https://benpfaff.org/papers/libavl.pdf",
+   "durum": "dogrulanamadi",
+   "bulgu": "Pfaff'ın sonucu okuma/yazma oranına değil geliş sırasına ve sonraki erişim düzenine bakıyor: ara sıra sıralı parçalar içeren rastgele girdide kırmızı-siyah, sık sık sıralı eklemede ve rastgele erişimde AVL. Bakıldı: 23.12.2026."
+  },
+  {
+   "alinti": "disk veriyi tek tek baytlar hâlinde değil, sabit boyutlu **bloklar (block)** hâlinde okur",
+   "kaynak": "Morin, Open Data Structures 14, https://opendatastructures.org/ods-cpp/14_External_Memory_Searchin.html",
+   "durum": "dogrulandi",
+   "bulgu": "Örnek diskin blok boyutu 4.096 bayt; bir bayt istense de 4.096 baytlık blok geliyor. Bakıldı: 23.12.2026."
+  },
+  {
+   "alinti": "Disk erişimi ana bellek erişiminden mertebelerce pahalıdır",
+   "kaynak": "Morin, Open Data Structures 14, https://opendatastructures.org/ods-cpp/14_External_Memory_Searchin.html",
+   "durum": "dogrulandi",
+   "bulgu": "Kaynağın kendi bilgisayarında disk 19 ms, SSD 0,3 ms, ana bellek 0,000113 ms: SSD 2.500, disk 160.000 kattan fazla yavaş. Sayılar kitabın yazıldığı dönemin donanımından; metne alınırsa böyle söylensin. Bakıldı: 23.12.2026."
+  },
+  {
+   "alinti": "kök dışındaki her iç düğümün en az B, en fazla 2B çocuğu vardır",
+   "kaynak": "Morin, Open Data Structures 14.2, https://opendatastructures.org/ods-cpp/14_2_B_Trees.html",
+   "durum": "dogrulandi",
+   "bulgu": "Tanım aynı. Kaynak kökün 2 ile 2B arasında çocuğu olabileceğini de ekliyor; yazı kökü dışarıda bırakıyor ama ne kadar boş olabileceğini söylemiyor. Bakıldı: 23.12.2026."
+  },
+  {
+   "alinti": "arama, ekleme, silme B tabanında logaritmik sayıda blok taşımasıyla biter",
+   "kaynak": "Morin, Open Data Structures 14.2, https://opendatastructures.org/ods-cpp/14_2_B_Trees.html",
+   "durum": "dogrulandi",
+   "bulgu": "Teorem 14.1: dış bellek modelinde üç işlem de O(log_B n) blok taşıması. Aynı bölüm kelime-RAM maliyetini de veriyor (arama O(log n)); yazı bunu kullanmıyor. Bakıldı: 23.12.2026."
+  },
+  {
+   "alinti": "katalog tanımı \"Search Structures\" ve \"File organization\" başlıklarını içerir",
+   "kaynak": "https://cmpe.bogazici.edu.tr/courses/cmpe250/; CMPE250 izlencesi, https://registration.bogazici.edu.tr/ais/course/1336",
+   "durum": "dogrulandi",
+   "bulgu": "Katalog sayfası iki başlığı da taşıyor. Sınav sayfasının bağladığı izlencede ise ikisi de yok, dengeli ağaç başlığı “Balanced Trees (AVL)”. Bakıldı: 23.12.2026."
+  },
+  {
+   "alinti": "Takip zinciri genellikle önceki makalenin bıraktığı yerden başlar",
+   "kaynak": "Boğaziçi CmpE yüksek lisans sayfası, https://cmpe.bogazici.edu.tr/graduate/ms-program/",
+   "durum": "eskimis",
+   "bulgu": "Sayfa bütün başvuranlardan yazılı bilimsel sınav istiyor: 12 soru, 3 zorunlu ve 3 seçilen soruyla 6 yanıt. Sözlü görüşme geçmiyor. Bakıldı: 23.12.2026."
+  },
+  {
+   "alinti": "mülakatta genellikle adı geçen ikinci şema **kırmızı-siyah ağaçtır (red-black tree)**",
+   "kaynak": "Boğaziçi CmpE yüksek lisans sayfası, https://cmpe.bogazici.edu.tr/graduate/ms-program/; CMPE250 izlencesi, https://registration.bogazici.edu.tr/ais/course/1336",
+   "durum": "eskimis",
+   "bulgu": "Sözlü sınav yok, örnek soru yayımlanmıyor. İzlencenin 14 haftasında kırmızı-siyah ağaç geçmiyor. Bakıldı: 23.12.2026."
+  },
+  {
+   "alinti": "İngilizce karşılıklar hazır olmalıdır",
+   "kaynak": "Boğaziçi CmpE yüksek lisans sayfası, https://cmpe.bogazici.edu.tr/graduate/ms-program/",
+   "durum": "dogrulanamadi",
+   "bulgu": "Sayfa eğitimin yalnız İngilizce olduğunu yazıyor, sınavın dilini yazmıyor. Terimin İngilizcesini vermek bu gerekçeyle savunulabilir. Bakıldı: 23.12.2026."
+  }
+ ],
+ "kaliplar": [
+  {
+   "tur": "giris_hatirlatmasi",
+   "yer": "Yükseklik tesadüfe bırakılamaz, 1. paragraf",
+   "alinti": "Önceki makale işlemleri tek bir ölçüye bağladı: arama, ekleme, silme, en küçük, ardıl",
+   "karar": "kısalsın",
+   "neden": "Gereken tek cümle: anahtarlar sıralı gelince ağaç zincire döner ve her işlem doğrusal olur. Bunu 1, 2, 3, 4 eklenen küçük bir zincirle göstermek hatırlatmadan daha iyi başlatır."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Yükseklik tesadüfe bırakılamaz, 2. paragraf",
+   "alinti": "Bu makale eksik yarıyı tamamlıyor. Fikir tek cümleyle özetlenir",
+   "karar": "çıksın",
+   "neden": "Duyuru. Ardından gelen “değişmeze ikinci bir koşul ekle ve her değişiklikten sonra o koşulu ucuza onar” cümlesi yazının fikri, o kalsın ve öne geçsin."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Yükseklik tesadüfe bırakılamaz, 3. paragraf",
+   "alinti": "Sonra modeli de değiştireceğiz.",
+   "karar": "çıksın",
+   "neden": "Metnin planı. Aynı şeyi “Model değişiyor” bölümünün ilk paragrafı gerekçesiyle söylüyor."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "AVL, Problem'in Strateji paragrafı",
+   "alinti": "Her eklemeden sonra yeni yapraktan köke doğru eğimleri hesapla; eğimi ±2 olan en alttaki atada dur",
+   "karar": "kısalsın",
+   "neden": "“Onarım nasıl yapılır?” paragrafındaki kuralı yineliyor. Kural bir kez, örneğin içinde yürürken söylensin; açılan yer dolu alt ağaçlı ikinci örneğe kalsın. Problem ve Adımlar iyi, Savunma'daki başarısız tek dönüş denemesi mutlaka kalsın."
+  },
+  {
+   "tur": "kutu",
+   "yer": "AVL bölümünün sonu",
+   "alinti": "Dengeli arama ağacı ne demek, AVL bunu nasıl garanti ediyor ve maliyeti ne?",
+   "karar": "çıksın",
+   "neden": "160 sözcükle bölümü baştan özetliyor; bu işi artık öğretici özet yapacak. Dengeli ağacın tanımı düzeltilip girişe taşınsın."
+  },
+  {
+   "tur": "kutu",
+   "yer": "Model değişiyor bölümünün sonu",
+   "alinti": "Veritabanı indeksleri neden dengeli ikili ağaç değil de B-ağacı kullanır?",
+   "karar": "taşınsın",
+   "neden": "Kutu bölümün tekrarı, ama sorusu BOUN 39'da aynen alıntılanıyor. Soru bölümün içinde, kazanç hesabından hemen önce sorulsun; “B-ağacı ağacın dallanmasını bloğun boyutuna uydurur” cümlesi de hesabın sonucuna taşınsın. Gerisi çıksın."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Model değişiyor, Şekil 3'ten önce",
+   "alinti": "Şekil 3 iki yapıyı aynı veri üzerinde karşılaştırıyor.",
+   "karar": "taşınsın",
+   "neden": "Tek başına bir paragraf, şeklin adını söylüyor. Kazanç hesabının sonuna, neye bakılacağını söyleyen bir cümle olarak girsin: “Şekil 3'te yolun kaç kutuya uğradığını say.”"
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Mülakatta nasıl görünür, 2. paragraf",
+   "alinti": "İlk soruya cevap, bir denge koşulu adlandırıp onun logaritmik yüksekliği neden zorladığını söylemektir",
+   "karar": "kısalsın",
+   "neden": "Üç cevap da yukarıda verilmiş. Yazılı yanıtın sırası olarak (kural, ispat, çizim, iş sayımı, model) üç kısa cümleye inerse işe yarar."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Mülakatta nasıl görünür, son paragraf",
+   "alinti": "*left-leaning red-black tree*, *2-3 tree*, *2-3-4 tree*, *B-tree*, *block*",
+   "karar": "taşınsın",
+   "neden": "Çoğu metinde zaten İngilizcesiyle duruyor. Eksik olanlar ilk geçtikleri yere yazılınca listeye gerek kalmaz."
+  },
+  {
+   "tur": "sirada_ne_var",
+   "yer": "Sırada ne var",
+   "alinti": "Heap, arama ağacının değişmezini bilinçli olarak **zayıflatarak**",
+   "karar": "kısalsın",
+   "neden": "Sıradaki yazının cevabını (zayıf değişmez, sabit zamanda en küçük, dizide saklama) veriyor; standart §2 bunu istemiyor. “Şu anda en küçüğü ver, sonra tekrar en küçüğü ver” sorusu ve “bunun için tam sıralamayı korumak gerekir mi?” yeter."
+  },
+  {
+   "tur": "gereksiz_tarihce",
+   "yer": "AVL, ilk cümle",
+   "alinti": "adını 1962'de öneren Adelson-Velsky ve Landis'ten alır",
+   "karar": "kalsın",
+   "neden": "Tek yan cümle; okurun merak edeceği kısaltmayı açıyor ve kaynağıyla doğrulandı."
+  }
+ ],
+ "sekiller": [
+  {
+   "ad": "Şekil 1, donus.svg",
+   "ogrettigi": "Dönüşten önce ve sonra sıralı dolaşmanın aynı kaldığını (A, y, B, x, C) ve sağa ile sola dönüşün birbirini geri aldığını.",
+   "kusur": "Çizim doğru, ama yüksekliğe ne olduğu okunmuyor. A bir kat yukarı, C bir kat aşağı gider, B'nin derinliği değişmez; üçgenlerin yanına bu üç küçük işaret konursa zikzakta tek dönüşün neden yetmediği şekilden görülür. B'nin x'e geçen bağı da ayrı bir çizgiyle vurgulanabilir."
+  },
+  {
+   "ad": "Şekil 2, avl-zikzak.svg",
+   "ogrettigi": "Çift dönüşün sırasını, her adımda eğimlerin nasıl değiştiğini ve yalnız dış dönüşün neden yetmediğini.",
+   "kusur": "Sayılar ve yapı doğru. Alt ağaçların üçü de boş olduğundan ortadaki alt ağacın yer değiştirmesi görünmüyor; metne 50, 30, 70, 20, 40, 45 örneği eklenirse bu yeter, şekli yeniden çizmek şart değil. Eğimin tanımı metinde değil yalnız şeklin altında açık yazıyor."
+  },
+  {
+   "ad": "Şekil 3, b-agaci-blok.svg",
+   "ogrettigi": "Düğüm başına bir anahtar ile düğüm başına bir blok dolusu anahtar arasındaki farkın okuma sayısını otuzdan beşe indirdiğini.",
+   "kusur": "“İki model” sözü yanlış, tek modelde iki yapı var; “. . .” eksik 97 çocuğu değil bir alt seviyeyi gösterir gibi duruyor; “bir bloğa tam oturur” yarı dolu düğümlerle çelişiyor; beş seviye varsayımına bağlı (bosluklar'daki şekil maddesi)."
+  }
+ ],
+ "iyi_calisan": [
+  "“Aynı sıra, farklı şekil”: dönüşün iki özelliği ve dolaşmayı önce ve sonra yazdırıp gösterme. Kısa, denenebilir, Şekil 1 ile birebir.",
+  "En seyrek ağaç ispatının omurgası: verilen yüksekliği en az düğümle tuttur, F(h) = 1 + F(h − 1) + F(h − 2), kaba sınır 2^(h/2). MIT 6.006 dersindeki ispatla aynı ve kâğıda yazılabilir uzunlukta.",
+  "39,9 / 28,7 / 27 karşılaştırması: kaba sınır, sıkı sınır ve gerçek en kötü değer yan yana; üçü de doğru.",
+  "3, 1, 2 örneği ve özellikle Savunma'daki başarısız deneme: tek dönüşün bozulmayı aynadaki yerine taşıdığını okur kendi görüyor.",
+  "2-3 ağacının yukarı doğru büyümesi ve bütün yaprakların birlikte derinleşmesi; log₂(N + 1) sınırının kısa ispatı.",
+  "“kaç karşılaştırma yapıyorum?” sorusunun “kaç blok okuyorum?”a dönmesi ve dış bellek modelinin iki cümlelik tanımı. BOUN 34, 36, 37 ve 40 buna dayanıyor.",
+  "“Buradan çıkan asıl ders yapının kendisi değil, modelin seçimidir” paragrafı.",
+  "İki hata paragrafı: dengeleme aramayı hızlandırmaz, garantisini kurar; B-ağacında asıl mesele anahtar sayısı değil, düğümün bloğa eşitlenmesi.",
+  "Eklemede tek onarım, silmede köke kadar yürüyüş ayrımı. Doğru ve yerinde; yalnız nedeni ve örneği eksik."
+ ],
+ "ozet_notu": {
+  "cekirdek": [
+   "İlk cümle fikri versin: arama ağacına “her düğümde iki yanın yüksekliği en çok bir farklı olsun” kuralını eklersen, anahtarlar hangi sırayla gelirse gelsin arama kısa kalır. Karşısına zincir konur: 1, 2, 3, 4 sırayla eklenince kural olmadan ağaç bir listeye döner.",
+   "Yerel kural neden bütün ağacı kısa tutar: h yüksekliğine en az kaç düğümle çıkılır diye sor. Kök, bir yanında h − 1, öbür yanında en az h − 2 yüksekliğinde bir ağaç ister; bu yüzden düğüm sayısı her iki seviyede en az ikiye katlanır ve h ≤ 2 log₂ n olur. Daha dikkatli hesap katsayıyı 1,44'e indirir; bir milyon anahtarda en kötü yükseklik 27'dir.",
+   "Onarım aracı dönüştür: bir çocuk ebeveyninin yerine çıkar, sıra bozulmaz, birkaç bağ değişir. Dıştaki alt ağaç bir kat yükselir, ortadaki yerinde kalır; fazlalık ortadaysa önce çocuk döndürülür.",
+   "Ucuz olmasının nedeni: her düğüm kendi yüksekliğini saklar, ekleme ya da silmeden sonra yalnız köke çıkan yol denetlenir. Eklemede bir onarım yeter, silmede onarım köke kadar sürebilir; iki durumda da yol logaritmiktir.",
+   "Başka kurallar da aynı garantiyi verir: kırmızı-siyah ağaç yükseklik yerine renk tutar, biraz daha gevşektir, yüksekliği en çok 2 log₂ n dolayındadır.",
+   "Veri diske taşınınca sayılan şey değişir: disk veriyi blok blok okur ve bekleten, okunan blok sayısıdır. İkili ağaçta her adım yeni bir blok ister. B-ağacı düğümü bir blok dolusu anahtarla doldurur; yüz çocuklu düğümlerle bir milyar anahtarda otuz okuma beşe iner. Karşılaştırma sayısı azalmaz, okuma sayısı azalır."
+  ],
+  "ornek": "3, 1, 2 sırayla eklenir: 3'ün solu iki seviye uzar, sağı boştur. Yalnız 3'te sağa dönüş yapılırsa 1 kök olur ve ağaç bu kez öbür yana yatar; önce 1'de sola, sonra 3'te sağa dönüşle 2 kök olur, 1 ile 3 altına yerleşir. Sıra her adımda 1, 2, 3 kalır. Dolu bir ağaç istenirse tam metne eklenecek 50, 30, 70, 20, 40 ve ardından 45 örneği aynı şeyi ortadaki alt ağaçla gösterir.",
+  "sinir": "Garanti onarım her değişiklikte yapılırsa geçerlidir; düğümler yüksekliklerini saklamazsa onarım ucuz kalmaz. Dengeleme, rastgele sırayla kurulmuş bir ağacı ancak sabit bir kat hızlandırır; kazandırdığı şey en kötü durumdur. B-ağacının üstünlüğü maliyeti blok taşımanın belirlediği yerdedir; her erişimi eşit sayan modelde iki ağaç da logaritmiktir. Beş okuma, düğümde en az yüz çocuk varsayımına bağlıdır; tam metinde seçilen varsayımla aynı söylenmeli.",
+  "sonrakine_birak": "En küçüğü art arda isteyen işte tam sıralamanın gerekip gerekmediği (BOUN 13; heap'in cevabı söylenmesin). Veritabanı indeksinin ne olduğu ve B-ağacının yapraklarının neden birbirine bağlandığı (BOUN 39). İşlemci önbelleğinin etkisi (BOUN 37)."
+ },
+ "engeller": [
+  "MIT Press'in CLRS sayfası 403 verdi, bot duvarı aşılmadı. CLRS 13.1 ve 13.3'ün metni görülemedi; aynı kurallar MIT 6.046J Lecture 10 ve ODS 9.2'den doğrulandı, CLRS'e atfın kendisi doğrulanmadı.",
+  "Sınavın dili ve örnek soru bölüm sayfasında yayımlanmıyor; İngilizce terim ve “ne sorulur” yargıları bu yüzden doğrulanamıyor.",
+  "CMPE250 izlencesi (1336) 23.12.2026'da TASLAK durumundaydı; kapsam cümlesi yazılırken bu söylenmeli ve yayımdan önce yeniden bakılmalı.",
+  "AVL ile kırmızı-siyah karşılaştırması için deneysel kaynak olarak yalnız Pfaff (2004) ve kendi küçük ölçümüm var; güncel donanımda geniş bir karşılaştırma aranmadı."
+ ]
+}

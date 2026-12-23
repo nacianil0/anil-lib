@@ -1,0 +1,1070 @@
+{
+ "seri": "boun",
+ "sira": 17,
+ "slug": "asimptotik-analiz-tanimlar-ve-ispatli-karsilastirma",
+ "fikir": "Bir büyüme iddiası ancak sabit katı ve başlangıç eşiği girdiden önce, bir kez seçilince bilgi taşır; ispatlamak bu iki sayıyı göstermek, çürütmek ise hangi ikili verilirse verilsin onu aşan bir girdi bulmaktır.",
+ "gecersiz_kilan": "Girdi, iki maliyetin kesiştiği noktanın altında kalıyorsa (1000n ile n² için n < 1000) büyüme sınıfı hangisinin hızlı olduğunu söylemez; orada atılan sabitlere bakmak ya da ölçmek gerekir.",
+ "soru": "“Bu iş en çok n² gibi büyür” dediğimde bunu nasıl ispatlarım, yanlışsa nasıl çürütürüm ve bu cümle bana neyi söylemez?",
+ "cevap": "Bir sabit kat ve bir eşik seçer, eşikten sonraki her girdide maliyetin o katı aşmadığını gösterirsin; ikisi de girdiden önce seçilir. Çürütmek için hangi kat ve eşik verilirse verilsin onu aşan bir girdi bulursun. Cümle küçük girdide kimin hızlı olduğunu ve hangi durumdan (en kötü, ortalama) söz ettiğini söylemez.",
+ "terimler": [
+  {
+   "terim": "asimptotik (asymptotic)",
+   "is": "Yalnız “girdi yeterince büyüdükten sonra ne olur” sorusuyla ilgilenildiğini söyler; küçük girdiler bilerek dışarıda kalır.",
+   "kritik": true
+  },
+  {
+   "terim": "Big-O'nun formal tanımı, O(g(n))",
+   "is": "Bir maliyete üst sınır koyar: öyle bir c katı ve öyle bir n₀ başlangıcı vardır ki o başlangıçtan sonra maliyet g'nin c katını aşmaz.",
+   "kritik": true
+  },
+  {
+   "terim": "tanık (c ve n₀ ikilisi)",
+   "is": "İddiayı ispatlayan iki somut sayıdır; bir ikili yeter, en küçüğünü aramak gerekmez.",
+   "kritik": true
+  },
+  {
+   "terim": "eşik, n₀",
+   "is": "Eşitsizliğin hangi girdiden sonra tutması gerektiğini söyler; hiçbir sabitin kurtaramadığı baştaki girdileri dışarıda bırakır.",
+   "kritik": true
+  },
+  {
+   "terim": "Ω (büyük omega), alt sınır",
+   "is": "Maliyetin bir eşikten sonra g'nin sabit bir katının altına inmediğini söyler.",
+   "kritik": true
+  },
+  {
+   "terim": "Θ (teta), sıkı sınır",
+   "is": "Maliyeti g'nin iki sabit katı arasına alır; hem en çok hem en az o kadar büyüdüğünü söyler.",
+   "kritik": true
+  },
+  {
+   "terim": "küçük o",
+   "is": "Birinin öbüründen daha düşük mertebede büyüdüğünü söyler: hangi küçük kat verilirse verilsin bir eşikten sonra onun altında kalır.",
+   "kritik": true
+  },
+  {
+   "terim": "küçük omega, ω",
+   "is": "Küçük o'nun tersidir: maliyet g'den daha yüksek mertebede büyür.",
+   "kritik": false
+  },
+  {
+   "terim": "limit (oran) testi",
+   "is": "f(n)/g(n) oranının nereye gittiğine bakarak tanık aramadan karar verdirir; oran bir sayıya yaklaşmıyorsa susar.",
+   "kritik": true
+  },
+  {
+   "terim": "2ʰ yaprak lemması",
+   "is": "Yüksekliği h olan ikili ağacın en fazla 2ʰ yaprağı olduğunu söyler; karar ağacındaki karşılaştırma sayısını alttan bağlayan adım budur.",
+   "kritik": true
+  },
+  {
+   "terim": "kesişim noktası",
+   "is": "İki maliyetin eşitlendiği girdi boyudur; altında, büyüme sınıfına göre “kötü” olan daha az iş yapabilir.",
+   "kritik": true
+  }
+ ],
+ "dayandigi_terimler": [
+  {
+   "terim": "niceleyici (her, bazı) ve sırası",
+   "nerede": "BOUN 2"
+  },
+  {
+   "terim": "tek niceleyicinin değillemesi (“hepsi öyle değil” ile “hiçbiri öyle değil”)",
+   "nerede": "BOUN 2"
+  },
+  {
+   "terim": "iç içe niceleyicinin değillemesi (öyle bir c vardır ki her n için… cümlesinin değili)",
+   "nerede": "acilmamis (BOUN 2 ve 3 yalnız tek niceleyici için veriyor; burada da sözle geçiliyor)"
+  },
+  {
+   "terim": "tanık",
+   "nerede": "BOUN 2 (varlık iddiasını tek örnek gösterir), BOUN 3"
+  },
+  {
+   "terim": "karşıt ters",
+   "nerede": "BOUN 2 ve 3 (burada yanlış yerde kullanılıyor)"
+  },
+  {
+   "terim": "totoloji",
+   "nerede": "BOUN 2"
+  },
+  {
+   "terim": "çelişkiyle ispat",
+   "nerede": "BOUN 3"
+  },
+  {
+   "terim": "yapısal tümevarım",
+   "nerede": "BOUN 4 (tanım), BOUN 11 (ağaçta düğüm sayısı)"
+  },
+  {
+   "terim": "yineleme bağıntısı, Hanoi",
+   "nerede": "BOUN 4"
+  },
+  {
+   "terim": "n! (faktöriyel) ve permütasyon",
+   "nerede": "BOUN 6"
+  },
+  {
+   "terim": "Big-O'nun sezgisi, sabit çarpanın düşmesi, logaritma tabanının yazılmaması",
+   "nerede": "BOUN 9"
+  },
+  {
+   "terim": "en kötü, en iyi ve ortalama durum",
+   "nerede": "BOUN 9"
+  },
+  {
+   "terim": "köklü ikili ağaç, yaprak, yükseklik",
+   "nerede": "BOUN 11"
+  },
+  {
+   "terim": "karşılaştırma modeli ve karar ağacı",
+   "nerede": "BOUN 14"
+  },
+  {
+   "terim": "eklemeli, birleştirmeli ve hızlı sıralama",
+   "nerede": "BOUN 15"
+  },
+  {
+   "terim": "limit, “n sonsuza giderken”",
+   "nerede": "acilmamis"
+  },
+  {
+   "terim": "polinom",
+   "nerede": "acilmamis (1-16. yazılarda hiç geçmiyor)"
+  },
+  {
+   "terim": "tavan işareti, ⌈ ⌉",
+   "nerede": "acilmamis (BOUN 11, 12 ve 14 açıklamadan kullanıyor)"
+  }
+ ],
+ "gonderme_yapanlar": [
+  {
+   "yazi": "BOUN 2 (Önermeler ve Niceleyiciler)",
+   "ne_ariyor": "“Asimptotik analiz makalesinde göreceğin Big-O tanımı” diyor; c ile n₀'ın n'den önce seçildiğini, yoksa tanımın boşalacağını buradan bekliyor (satır 155).",
+   "korunacak_yer": "“Big-O'nun formal tanımı”: tanım cümlesi (satır 32) ve niceleyici sırası paragrafı (satır 36)."
+  },
+  {
+   "yazi": "BOUN 9 (Karmaşıklık)",
+   "ne_ariyor": "Formal tanımları, ispatları, üst, alt ve sıkı sınır ayrımını iki yerde bu yazıya bırakıyor; haritasındaki özet notu kesişim örneklerini de buraya bırakıyor.",
+   "korunacak_yer": "O, Ω ve Θ tanımları ile “Sabitler ne zaman yalan söyler” bölümü."
+  },
+  {
+   "yazi": "BOUN 16 (Graf Temsilleri, BFS ve DFS)",
+   "ne_ariyor": "Kapanışında bu yazının ne kuracağını tek tek sayıyor: O, Ω ve Θ'nın niceleyicili tanımları, tanımdan yürüyen ispatlar, limit testleri, klasik hatalar ve “en az log₂ L yükseklik” adımının kapanması (satır 143-145).",
+   "korunacak_yer": "Bu beş parçanın hepsi ve bölüm başlıkları."
+  },
+  {
+   "yazi": "BOUN 18 (Yinelemeler ve Master Teoremi)",
+   "ne_ariyor": "“Logaritma her kuvvetten yavaş büyür — önceki makaledeki lemma tam olarak burada iş görüyor” diyor (satır 144, n/log n örneği). Teoremin üç durumunu O, Θ ve Ω ile ayırıyor (satır 102-104).",
+   "korunacak_yer": "Limit testi bölümündeki üç sonuç ile Ω ve Θ tanımları. Lemma bugün gerekçesiz; nedeni eklenince 18. yazının dayanağı kurulur."
+  },
+  {
+   "yazi": "BOUN 19 (Doğruluk: Döngü Değişmezleri)",
+   "ne_ariyor": "“Niceleyici disiplini de asimptotik makalesindeki gibi geçerlidir” diyor (satır 69).",
+   "korunacak_yer": "c ve n₀'ın n'den bağımsız, baştan bir kez seçilmesi (satır 36-38)."
+  },
+  {
+   "yazi": "BOUN 20 (Böl ve Yönet)",
+   "ne_ariyor": "“Asimptotik makalesinde kurduğumuz kesişim noktası argümanı”nı n²/4 ile n log₂ n'e uyguluyor (n ≤ 15) ve “birinci kriter ama tek kriter değil” cümlesini neredeyse aynen yineliyor (satır 117-119).",
+   "korunacak_yer": "“Sabitler ne zaman yalan söyler”: kesişim fikri ve küçük dizide eklemeli sıralamaya devretme."
+  },
+  {
+   "yazi": "BOUN 23 (MST ve En Kısa Yollar)",
+   "ne_ariyor": "Kapanışında “asimptotik analiz makalesinde ödediğimiz yükseklik lemması”nı anıyor (satır 136).",
+   "korunacak_yer": "2ʰ yaprak lemması ve ispatı (satır 96)."
+  },
+  {
+   "yazi": "BOUN 24 (Alt Sınırlar)",
+   "ne_ariyor": "İki sonucu ispatlanmış sayıp kullanıyor: yüksekliği h olan ikili ağacın en fazla 2ʰ yaprağı vardır (“yapısal tümevarımla ispatlamıştık”) ve lg(n!) = Θ(n log n) (satır 31, 39, 43).",
+   "korunacak_yer": "“Bir borcu kapatalım” bölümünün iki parçası; Ω ile yetinme, Θ sonucu da kalsın (satır 96-102)."
+  },
+  {
+   "yazi": "BOUN 25 (NP-Tamlık)",
+   "ne_ariyor": "NP'nin tanımını “asimptotik analiz makalesinde kurduğumuz niceleyicili kalıpla” yazıyor (satır 53).",
+   "korunacak_yer": "Tanımın “öyle bir … vardır ki, her … için” biçimi, sözcükleriyle."
+  },
+  {
+   "yazi": "BOUN 37 (Bilgisayar Organizasyonu)",
+   "ne_ariyor": "“Kesişim noktası”nı bu yazıdan devralıyor: çevrim sabitleri girince kesişim n = 20'den 1.600'e kayıyor (satır 115 ve 133).",
+   "korunacak_yer": "Kesişim noktası terimi ve 1000n ile n² örneği."
+  },
+  {
+   "yazi": "BOUN 39 (Veritabanları)",
+   "ne_ariyor": "Bu yazıdan tırnak içinde alıntı yapıyor: “sabitler büyüyünce kesişim noktası kayar” (satır 94). Böyle bir cümle bugün metinde yok.",
+   "korunacak_yer": "1000n ile n² paragrafı (satır 112). Alıntılanan cümle oraya sözcüğü sözcüğüne eklenirse gönderme doğru olur."
+  }
+ ],
+ "gondermeler": [
+  {
+   "hedef": "BOUN 9 (karmaşıklık makalesi), sezgisel tarif",
+   "ne_ariyor": "“Yeterince büyük n'den sonra f, g'nin sabit bir katını aşmaz” tarifi ve formal tanımların buraya bırakılması",
+   "hedefte": "var",
+   "not": "Satır 90 ve 94. Tarif neredeyse formal tanımın kendisi; bu yazı iki paragraf sonra onun yerine “daha hızlı büyümez” tarifini koyup ona itiraz ediyor (bkz. boşluklar)."
+  },
+  {
+   "hedef": "BOUN 9, n = O(n²) uyarısı",
+   "ne_ariyor": "“n = O(n²) doğrudur ama n'in karesel olduğunu söylemez”",
+   "hedefte": "var",
+   "not": "Satır 92."
+  },
+  {
+   "hedef": "BOUN 9, “açtığımız hesap”",
+   "ne_ariyor": "O ile en kötü durumu karıştırma ayrımının orada açılmış olması",
+   "hedefte": "kismen",
+   "not": "Satır 102-104 durumları anlatıyor ve “varsayılan olarak en kötü durum kullanılır” diyor; “Big-O en kötü durum demek değildir” ayrımı orada açılmıyor. Ya 9. yazı bunu açar ya da buradaki “hesabın kapanışı” sözü çıkar."
+  },
+  {
+   "hedef": "BOUN 2 (mantık makalesi)",
+   "ne_ariyor": "“Her/bazı” tuzakları ve niceleyici sırası",
+   "hedefte": "var",
+   "not": "Satır 145-157."
+  },
+  {
+   "hedef": "BOUN 3 (ispat teknikleri makalesi)",
+   "ne_ariyor": "İki refleks: olumsuzlama ve çelişkiyle ispat",
+   "hedefte": "kismen",
+   "not": "Çelişki var (satır 101). Oradaki değilleme kuralı “her”inki (satır 21); burada gereken “vardır”ın değillemesi yalnız BOUN 2'de (satır 161-165). İç içe niceleyicinin değillemesi ikisinde de yok."
+  },
+  {
+   "hedef": "BOUN 6 (sayma makalesi)",
+   "ne_ariyor": "n!'in ne kadar hızlı büyüdüğü ve “bu sıralamanın somut hâli”",
+   "hedefte": "kismen",
+   "not": "“Sayma refleksi” bölümünde C(n, 2), 2ⁿ ve n! üç ayrı n ile veriliyor; sıralama yazılmıyor, nedeni de yok. Kuvvet ile logaritma hiç karşılaştırılmıyor."
+  },
+  {
+   "hedef": "BOUN 14 ve 15 (hash ve sıralama), karar ağacı",
+   "ne_ariyor": "Karar ağacı argümanı ve “en az log₂ L yükseklik” adımının sezgiye bırakılmış olması",
+   "hedefte": "var",
+   "not": "BOUN 14, satır 31-35; BOUN 15, satır 96-104. n! ≥ (n/2)^(n/2) hesabı da BOUN 15, satır 100'de zaten yazılı."
+  },
+  {
+   "hedef": "BOUN 11 (ağaçlar makalesi)",
+   "ne_ariyor": "Yapısal tümevarım",
+   "hedefte": "var",
+   "not": "Satır 69: aynı kalıpla en fazla 2^(h+1) − 1 düğüm. Yaprak sayısı orada yok, burada kuruluyor."
+  },
+  {
+   "hedef": "BOUN 15, “sıkı hâli … alt sınırlar makalesine ait”",
+   "ne_ariyor": "Tırnak içinde alıntı",
+   "hedefte": "var",
+   "not": "Satır 102. Asıl cümle “algoritma analizi fazının alt sınırlar makalesine ait”; tırnak içinde iki sözcük düşmüş."
+  },
+  {
+   "hedef": "BOUN 15, eklemeli sıralamaya devretme",
+   "ne_ariyor": "Gerçek kütüphanelerin küçük dizide eklemeli sıralamaya geçmesi",
+   "hedefte": "var",
+   "not": "Satır 34."
+  },
+  {
+   "hedef": "BOUN 4 (tümevarım makalesi)",
+   "ne_ariyor": "Hanoi'nin T(n) = 2T(n − 1) + 1 bağıntısı ve 2ⁿ − 1 çözümü",
+   "hedefte": "var",
+   "not": "Satır 121-129."
+  },
+  {
+   "hedef": "BOUN 15, birleştirmeli sıralamanın bağıntısı",
+   "ne_ariyor": "T(n) = 2T(n/2) + Θ(n) ve özyineleme ağacıyla çözümü",
+   "hedefte": "var",
+   "not": "Satır 44. Orada Θ henüz tanımsız kullanılıyor."
+  },
+  {
+   "hedef": "BOUN 18 (sıradaki makale)",
+   "ne_ariyor": "Üç çözme yolu ve Master Teoremi",
+   "hedefte": "var",
+   "not": "Hedef yazı aynı Hanoi ve birleştirmeli sıralama hatırlatmasını ikinci paragrafında yeniden yapıyor (satır 25)."
+  },
+  {
+   "hedef": "BOUN 24 (alt sınırlar makalesi)",
+   "ne_ariyor": "Karar ağacı kuramının formal hâli",
+   "hedefte": "var",
+   "not": "Satır 29-45."
+  }
+ ],
+ "bosluklar": [
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "yuksek",
+   "yer": "Beş klasik hata, “O(1)'leri toplamak” (satır 130)",
+   "alinti": "Hata, sabit sayıda O ifadesi toplanabilirken n tanesinin toplanamayacağını görmemekten çıkar.",
+   "sorun": "Kural yanlış; bunu öğrenen okur her döngü hesabından kuşkulanır. n kez dönen bir döngünün gövdesi O(1) ise toplam O(n)'dir: n tane O(1) toplanmıştır. Toplamı bozan terimlerin sayısı değil, hepsini örten tek bir sabitin olmamasıdır. Bir önceki cümle doğru yere bakıyor (“toplamdaki i sabit değildir”), ama sonuç başka bir kurala bağlanıyor. Yazının ana fikriyle bağ da burada kaçıyor: “her i için onu örten bir c vardır” doğru, “bütün i'leri örten bir c vardır” yanlış. Sahte ispat, tanımın değiştirilemez dediği sırayı değiştiriyor.",
+   "kanit": "Python: gövdesi her turda 3 ile 5 arası işlem yapan döngü n = 100.000'de 399.878 işlem yapıyor, hep 5n'in altında. 1 + 2 + ⋯ + n'de toplam bölü n ise n = 10, 100 ve 1.000 için 5,5, 50,5 ve 500,5: sınırsız. BOUN 9, “Adım saymak”: “Döngü n − 1 karşılaştırma yapar, her adımda sabit sayıda işlem vardır. Toplam maliyet n ile doğru orantılıdır.” Yazının kaynağı hatayı terim sayısına bağlamıyor: “i is not constant—it ranges over a set of values 0, 1, …, n that depends on n” (MCS, 13.7.4, s. 532, https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf, erişim 23 Aralık 2026).",
+   "oneri": "Son cümlenin yerine: “n tane O(1) toplanabilir, yeter ki hepsini aynı c örtsün: her turda en çok beş işlem yapan döngü n turda en çok 5n işlem yapar. Burada her i'nin kendi c'si var, hepsine yeten bir c yok; hangi c'yi seçersen seç, ondan büyük ilk i onu aşar. Tanımda yer değiştiremeyen iki söz, ‘bir c vardır’ ile ‘her i için’, burada yer değiştirmiş.” Maddenin adı “Ortak sabiti olmayan O(1)'leri toplamak” olsun."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "yuksek",
+   "yer": "Tanımdan yürüyen iki ispat, sayıyla denetim (satır 50)",
+   "alinti": "Yani bu c için n₀ = 10 en küçük eşiktir ve eşiğin tanımda neden bulunduğu tam olarak burada görünür.",
+   "sorun": "İlk yarısı doğru, ikinci yarısı yanlış bir neden öğretiyor: okur, eşik olmasa bu iddianın kurulamayacağını sanır. Oysa bir paragraf sonra c = 113 ile n₀ = 1 tutuyor, yani eşiğe hiç gerek kalmıyor. g hiç sıfır olmuyorsa baştaki sonlu sayıda girdi her zaman daha büyük bir c ile örtülür; orada eşik yalnız daha küçük bir c seçebilmeyi sağlar. Eşiğin vazgeçilmez olduğu yer, hiçbir c'nin kurtaramadığı girdilerdir ve yazıda böyle bir örnek yok.",
+   "kanit": "Python, 3n² + 100n + 10 ≤ c · n² için en küçük n₀: c = 14 → 10, c = 50 → 3, c = 113 ve üstü → 1. Eşiğin gerçekten gerektiği yer: n · log₂ n + 5 = O(n · log₂ n). n = 1'de sağ taraf 0, sol taraf 5, hiçbir c yetmez; n ≥ 2'de c = 3,5 yeter. Alt sınırda da n² − 1000n, n ≤ 1000 iken pozitif değil, n ≥ 2000'de ise hiçbir zaman n²/2'nin altında değil.",
+   "oneri": "Burada yalnız şunu bırak: “Bu c ile eşik 10'dur; c'yi büyütürsen eşik küçülür.” Eşiğin nedenini tanıkların tek olmadığı paragrafın sonuna koy: “Bu örnekte eşikten vazgeçebilirsin: c = 113 alınca n₀ = 1 yeter. Her zaman vazgeçemezsin. n · log₂ n + 5 = O(n · log₂ n) iddiasında n = 1 yaz: sağ taraf 0, sol taraf 5; hiçbir sabit bunu kapatmaz. Eşik, hiçbir sabitin kurtaramadığı baştaki girdiler içindir.” Satır 34'teki “küçük girdilerdeki istisnaları affeder” cümlesi bununla uyumlu, kalabilir."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "yuksek",
+   "yer": "Limit testi ve küçük harfli akrabalar, üç temel sonuç (satır 84)",
+   "alinti": "bu sıralamanın somut hâlini zaten görmüştük; burada nedeni tek satıra iniyor.",
+   "sorun": "Neden hiç verilmiyor. Üç sonuç “elde tutmaya değer” diye sıralanıyor, arkasından nedeni söylenmiş gibi bu cümle geliyor. Okur logaritmanın neden her kuvvetten yavaş, üstelin neden her polinomdan hızlı olduğunu buradan kuramaz, ezberler. Satır 114, satır 146 ve Şekil 2 bu üçlüye yaslanıyor; yinelemeler yazısı da ispatı burada var sayıp “önceki makaledeki lemma” diyor. Cümle ayrıca n!'den söz ediyor, üç sonucun hiçbirinde n! yok.",
+   "kanit": "Yazının kaynağı ikinci sonucu iki satırda ispatlıyor: log x < x eşitsizliğinde x yerine bir kuvvet koymak (MCS, Lemma 13.7.3, s. 528, https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf, erişim 23 Aralık 2026). Üçü de elle kuruluyor: nᵃ/nᵇ = 1/n^(b−a). n bir artınca aⁿ hep a katına, nᵇ ise (1 + 1/n)ᵇ katına çıkar; bu çarpan 1'e iner (b = 10 için n = 25'te 1,48). Python: 2ⁿ, n¹⁰'u n = 59'dan başlayarak hep geçiyor. n = 2ᵐ yazınca log₂ n / n^ε = m / (2^ε)ᵐ olur, yani üçüncü sonuca döner. BOUN 6'da sıralama yazmıyor, C(n, 2), 2ⁿ ve n! üç ayrı n ile veriliyor.",
+   "oneri": "Üç sonucu nedenleriyle, sırasını değiştirerek yaz. Kuvvetler: oran 1/n^(b−a), paydası sınırsız büyür. Üstel ile kuvvet: “n'yi bir artır. 2ⁿ iki katına çıkar; n¹⁰ ise (1 + 1/n)¹⁰ katına çıkar ve bu çarpan 1'e iner. Bir yerden sonra biri her adımda ikiye katlanırken öteki yüzde birkaç artar.” Logaritma ile kuvvet: “n = 2ᵐ yaz: log₂ n = m, n^ε = (2^ε)ᵐ. Soru bir öncekine döndü.” n! cümlesi ya çıksın ya da nedeniyle dördüncü satır olsun: 2ⁿ/n! oranına her adımda bir 2/n çarpanı eklenir ve n = 3'ten başlayarak bu çarpan en çok 2/3'tür."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "yuksek",
+   "yer": "Mülakatta nasıl görünür, bölümün tamamı ve başlığı (satır 140-150)",
+   "alinti": "Asimptotik gösterim doğrudan sorulmaz; her cevabın içine gömülüdür. Ama iki soru sık sık açıkça gelir",
+   "sorun": "Yüksek lisansta sözlü mülakat kalktı; sınav yazılı, karşında takip sorusu soran biri yok. Cümle kendi içinde de çelişiyor (doğrudan sorulmaz, ama sık sık açıkça gelir) ve iki yarısının da kaynağı yok: bölüm örnek soru yayımlamıyor. “Doğrudan sorulmaz”a güvenen okur kâğıtta tanıkla ispat kurmayı çalışmayabilir; oysa algoritma analizi, sınavın bağladığı izlencede ayrı bir hafta.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026): “All applicants are required to take the written scientific examination”; 12 sorudan 6'sı çözülüyor, “Data Structures and Algorithms” seçmeli başlıklardan biri. Başlığın bağladığı CMPE250 izlencesinde 2. hafta “Algorithm Analysis” (https://registration.bogazici.edu.tr/ais/course/1336, erişim 23 Aralık 2026).",
+   "oneri": "Bölümün yaklaşık yarısı konu becerisi olarak yaşar. Kalsın: 2. paragraf (iki tanık, eşitsizliğin yönü, sıra) ve 3. paragraf (önce oran, sonuç çıkmazsa tanım, sonunda kesişim). Çıksın: 1. ve 4. paragraf, “tanımı bilmediğini gösterir” yargısı ve terim listesi. Boşalan yere kâğıtta yapılacak üç iş, kısa çözümleriyle: Açıkla: O(n²) olan bir algoritma neden n² adım atmak zorunda değildir? (Üst sınır; n de O(n²)'dir.) İspatla: n² − 1000n = Θ(n²) (c₁ = 1/2, c₂ = 1, n₀ = 2000). Çürüt: 2²ⁿ = O(2ⁿ) (bölünce 2ⁿ ≤ c kalır, hiçbir sabit bunu sağlamaz). Başlık seri genelinde tek kararla değişsin."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Limit testi ve küçük harfli akrabalar, testin kendisi (satır 82)",
+   "alinti": "Limit sıfırdan farklı sonlu bir sayı ise f = Θ(g)'dir.",
+   "sorun": "Testin neden çalıştığı söylenmiyor. Okur için limit ile tanıklar arasında bağ yok; yazının iki yarısı birbirine değmiyor. “Sıfırdan farklı” koşulu da eksik: negatif limit Θ vermez, çünkü yazının Ω tanımı f(n) ≥ c · g(n) istiyor ve c pozitif.",
+   "kanit": "Oran L > 0 sayısına yaklaşıyorsa bir yerden sonra L/2 ile 2L arasında kalır; c₁ = L/2, c₂ = 2L, eşik de o yerdir. Python, 3n² + 100n + 10 için L = 3: oran n = 34'ten başlayarak hep 1,5 ile 6 arasında. Karşı örnek: f(n) = −2n, g(n) = n; limit −2, ama hiçbir c > 0 için −2n ≥ c · n olmaz.",
+   "oneri": "Testin yanına iki cümle: “Oran 3'e yaklaşıyorsa bir yerden sonra 1,5 ile 6 arasından çıkmaz. Bu iki sayı aradığın c₁ ile c₂'dir; limit, tanık aramanın kısa yoludur.” Koşulu “pozitif ve sonlu” yap. Sıfır hâli için: “Oran sıfıra iniyorsa hangi küçük katı verirsen ver, bir yerden sonra onun altında kalır.”"
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Limit testi ve küçük harfli akrabalar, küçük o ile büyük O (satır 82)",
+   "alinti": "Küçük harfli gösterimler \"kesinlikle\" iddiasını taşır: o(g), O(g)'nin içindedir ama Θ(g) ile kesişmez.",
+   "sorun": "İçinde olma da kesişmeme de gerekçesiz. Daha önemlisi, küçük o ile büyük O'nun farkı tam da yazının ana fikri olan niceleyicidir ve hiç söylenmiyor: O'da bir c yeter, o'da hangi c verilirse verilsin bir eşik bulunmalıdır. “Kesinlikle” sözcüğü bunu taşımıyor; Türkçede “kuşkusuz” diye okunur, burada kastedilen “eşitliğe yer bırakmadan” (strictly).",
+   "kanit": "CLRS yazarlarından ikisinin slaydı, küçük o: “for any constant c > 0, there is a constant n₀ > 0”; örnek 2n² = o(n³), n₀ = 2/c (Demaine ve Leiserson, 6.046J Ders 2, L2.17, https://www.cs.virginia.edu/~robins/cs6161/slides/Cormen%20et%20al%20Slides/PDF/02-Asymptotic-Notation-and-Recurrences.pdf, erişim 23 Aralık 2026). Kesişmeme tek satır: Θ, bir yerden sonra f ≥ c₁ · g ister; o ise c = c₁/2 için f ≤ (c₁/2) · g der. Python: 1000n ≤ c · n² eşiği c = 1'de 1.000, c = 0,01'de 100.000.",
+   "oneri": "“O ile o arasındaki fark tek sözcüktür. O: öyle bir c vardır ki. o: hangi c'yi verirsen ver. 1000n ile n²'de c = 1 için eşik 1.000, c = 0,01 için 100.000; c küçüldükçe eşik uzaklaşır ama hep vardır, demek ki 1000n = o(n²). 3n² için c = 2 dersen hiçbir eşik bulunmaz: 3n², O(n²)'dir ama o(n²) değildir.” “Kesinlikle yavaş” yerine “daha düşük mertebeden” yaz."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "orta",
+   "yer": "Sabitler ne zaman yalan söyler, 1. ve 2. paragraf (satır 110-112)",
+   "alinti": "Tanımdaki n₀, keyfi biçimde büyük olabilir.",
+   "sorun": "Eşik ile kesişim aynı şeymiş gibi bağlanıyor. n₀'ı ispatı yazan seçer ve c'yi büyütünce küçülür; kesişim ise iki maliyetin gerçekten eşitlendiği girdidir, seçilmez. 1000n = O(n²) için c = 1000, n₀ = 1 de tanıktır, ama n = 100'de n² yine on kat küçüktür. Bir de koşul eksik: kesişimi bulmak için sabitleri bilmek gerekir. “Biri O(n), öbürü O(n²)” bilgisinden kesişim çıkmaz; okur çıkacağını sanabilir.",
+   "kanit": "Python: 1000n ≤ c · n² için en küçük eşik c = 1 iken 1.000, c = 10 iken 100, c = 1000 iken 1. Satır 52 de eşiğin c ile değiştiğini söylüyor. BOUN 39 (satır 94) bu bölüme “sabitler büyüyünce kesişim noktası kayar” sözünü yüklüyor, metinde böyle bir cümle yok. BOUN 37 (satır 115) kesişimi 3n² = 4.800n'den, yani sabitleri bilerek hesaplıyor.",
+   "oneri": "Alıntılanan cümlenin yerine: “O(n²) yazdığında iki tanığı atarsın; sabitin 1 mi 1000 mi olduğu artık görünmez. Kimin hangi girdide kazandığını o sabitler belirler: c · n ile n², n = c'de kesişir. Sabitler büyüyünce kesişim noktası kayar.” Örnekten sonra sınırı söyle: “Kesişimi sınıflardan okuyamazsın; iki maliyetin sabitlerini bilmen ya da ölçmen gerekir.”"
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Ω ve Θ: alt sınır ve sıkı sınır, iki tanım (satır 66-68)",
+   "alinti": "Yani Θ, f'yi g'nin iki sabit katı arasına sıkıştırır; \"sabit çarpan dışında eşit\" demenin kısa yolu budur.",
+   "sorun": "Bölümde tek bir Ω ya da Θ ispatı yok. Bir önceki bölümün 3n² + 100n + 10 örneği de Θ'ya tamamlanmıyor; okurun gördüğü ilk alt sınır ispatı log₂(n!), yani en zoru. “Sabit çarpan dışında eşit” sözü fazla söylüyor: oranın iki sabit arasında kalması yeter, tek bir sayıya oturması gerekmez; sonraki bölümün n · (2 + (−1)ⁿ) örneği tam bunu gösteriyor. O ile Ω'nın eşikleri ayrı olabilir; tek n₀ yazarken büyüğünün alındığı da atlanmış.",
+   "kanit": "Python: 3n² + 100n + 10 ≥ 3n² her n ≥ 1 için, yani c₁ = 3, c₂ = 113, n₀ = 1 ile Θ(n²). n² − 1000n ≥ n²/2 ancak n = 2000'den başlayarak hep tutuyor. Kaynak aynı sözü yumuşatıyor: “can be paraphrased intuitively as ‘f and g are equal to within a constant factor’” (MCS, 13.7.3, s. 531, https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf, erişim 23 Aralık 2026).",
+   "oneri": "Tanımlardan hemen sonra aynı örneği kapat: “3n² + 100n + 10 ≥ 3n², çünkü attığımız terimler pozitif. Alttan 3, üstten 113, ikisi de n = 1'den başlıyor: Θ(n²).” Ardından zor olanı göster: “n² − 1000n'de atılan terim negatif, alt sınır bedava gelmez. n ≥ 2000 iken 1000n ≤ n²/2, geriye en az n²/2 kalır.” Kapanış: “Θ, oranın iki sabit arasında kaldığını söyler; tek bir sayıya yaklaştığını değil.” İki eşik farklıysa büyüğünü al."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Tanımdan yürüyen iki ispat, strateji ve tanıkların tek olmaması (satır 46 ve 52)",
+   "alinti": "c = 113 ve n₀ = 1 de işe yarar: n = 1'de iki taraf da 113'tür ve n büyüdükçe fark açılır.",
+   "sorun": "113'ün nereden geldiği yazmıyor; “n ≥ 10 alalım” da önce söyleniyor, sonra haklı çıkarılıyor. Okur bulunmuş bir tanığın denetlenişini görüyor, tanığın nasıl bulunduğunu görmüyor; yeni bir fonksiyonda nereden başlayacağını bilemez. “n büyüdükçe fark açılır” gözlemdir, gerekçesi yok. “Ya da tersi” de sınırsız değil: c küçüldükçe eşik büyür, c = 3'te ise hiçbir eşik yetmez.",
+   "kanit": "113 = 3 + 100 + 10: n ≥ 1 iken n ≤ n² ve 1 ≤ n². Fark 113n² − (3n² + 100n + 10) = 10(n − 1)(11n + 1), n ≥ 1'de negatif olamaz. Python ile en küçük eşikler: c = 113 → 1, 50 → 3, 14 → 10, 5 → 51, 4 → 101, 3,1 → 1.001; c = 3 → yok, çünkü geriye 100n + 10 > 0 kalır.",
+   "oneri": "Önce tarifi ver: “Her terimi en büyük kuvvete büyüt: n ≥ 1 iken 100n ≤ 100n² ve 10 ≤ 10n², toplam 113n². Daha küçük bir kat istersen küçük terimlerin ezilmesini beklersin: 100n ≤ 10n² için n ≥ 10 gerekir, toplam 14n²'ye iner.” Sonra sınırını söyle: “Katı 3'e indiremezsin; 3n²'nin üstünde hep 100n + 10 kalır.” Bu 3, bir sonraki bölümdeki limitin ta kendisi; iki bölüm böyle bağlanır."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Tanımdan yürüyen iki ispat, olumsuz ispatın değillemesi (satır 56)",
+   "alinti": "\"vardır\" ifadesinin değillemesi \"her … için değil\"dir, yani hiçbir (c, n₀) ikilisi işe yaramamalıdır.",
+   "sorun": "Türkçede “her … için değil” çoğu okura “hepsi için değil, bazıları için olabilir” der; kastedilen “hiçbiri için”. İkinci kusur daha ağır: değilleme yarıda kalıyor. İçteki “her n ≥ n₀ için” de “öyle bir n ≥ n₀ vardır ki” olmalı. İspatın yaptığı iş tam bu, verilen c ile n₀'a karşı bir n bulmak; ama bu söylenmediği için n = maks(n₀, ⌈c⌉ + 1) seçiminin amacı ancak seçildikten sonra anlaşılıyor.",
+   "kanit": "BOUN 2 (satır 161-165) iki okumayı ayırıyor: “hepsi öyle değil” ile “hiçbiri öyle değil”. İç içe niceleyicinin değillemesi ne orada ne BOUN 3'te var. Python ile üç deneme: c = 5, n₀ = 1 → n = 6'da 36 > 30; c = 100, n₀ = 3 → n = 101'de 10.201 > 10.100; c = 2,5, n₀ = 50 → n = 50'de 2.500 > 125.",
+   "oneri": "Değillemeyi sonuna kadar yaz: “İddianın değili şudur: hangi c'yi ve hangi n₀'ı verirsen ver, öyle bir n ≥ n₀ vardır ki n² > c · n.” Sonra seçimi gerekçelendir: “n'nin iki işi var: n₀'dan küçük olmamak ve c'yi aşmak. İkisini birden maks(n₀, ⌈c⌉ + 1) yapar.” Bir sayı ekle: biri sana c = 100, n₀ = 3 verirse n = 101 seçersin, 10.201 > 10.100. Çelişki yolu da doğru; ama bu doğrudan yol 4ⁿ örneğine ve öteki çürütmelere aynen taşınıyor."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Sezgiden tanıma, 3. paragraf (satır 26)",
+   "alinti": "n ile 2n arasında hangisi daha hızlı büyür? n ile n + log n? n² ile n² − 1000n?",
+   "sorun": "Üç soru yazı boyunca cevapsız kalıyor. İşleri, sezginin karar veremediği yerde tanımın karar verdiğini göstermekti; okur bunu hiç görmüyor. Karşılarına konan “daha hızlı büyümez” tarifi de serinin tarifi değil: karmaşıklık yazısı “yeterince büyük n'den sonra f, g'nin sabit bir katını aşmaz” demişti ve iki paragraf yukarıda bu alıntılanıyor. O tarif üç soruya da cevap verebiliyor. Asıl eksiği başka: sabitin n'den önce, bir kez seçildiğini söylemiyor.",
+   "kanit": "Python: 2n/n = 2; n ≤ n + log₂ n ≤ 2n her n ≥ 1 için; (n² − 1000n)/n², n = 2.000'de 0,5 ve 1'e gidiyor. Üç çift de Θ ile aynı sınıfta. BOUN 9, “Big-O gösteriminin sezgisi”, 1. paragraf (satır 90).",
+   "oneri": "Soruları yazının ipi yap: ilk ikisi Θ tanımından sonra birer satırda (c₁ = 1, c₂ = 2, n₀ = 1 ikisine de yeter), üçüncüsü Ω için çalışılmış örnek olarak çözülsün. Girişte tanımın gereğini doğru yerden kur: “Tarifimiz ‘sabit bir kat’ diyordu. Hangi sabit, ne zaman seçilmiş? Her n için yeniden seçebiliyorsan n² bile n'in ‘sabit bir katı’ olur.”"
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Bir borcu kapatalım: log₂(n!) neden Ω(n log n)?, birinci parça (satır 96)",
+   "alinti": "Karşıt tersini alırsak: L yapraklı bir ağaçta L ≤ 2ʰ, yani h ≥ log₂ L.",
+   "sorun": "Burada karşıt ters yok. L ≤ 2ʰ'den h ≥ log₂ L'ye iki tarafın logaritması alınarak geçiliyor; geçişi doğru kılan, logaritmanın artan olması. Karşıt tersi mantık yazısında p → q yerine ¬q → ¬p diye öğrenen okur terimi burada yanlış yere bağlar ve asıl nedeni görmez.",
+   "kanit": "BOUN 3, satır 21: “Karşıt tersiyle ispat p → q ≡ ¬q → ¬p denkliğini kullanır.” Bu lemmanın karşıt tersi “2ʰ'den çok yaprağı olan ağacın yüksekliği h'den büyüktür” olurdu. Alt sınırlar yazısı aynı adımı terimsiz veriyor: “L yaprak gerekiyorsa L ≤ 2^h, yani h ≥ lg L” (BOUN 24, satır 39).",
+   "oneri": "“Logaritma artan olduğu için eşitsizliğin iki tarafına uygulayabiliriz: L ≤ 2ʰ ise log₂ L ≤ h. Yani L yaprağa ihtiyacı olan ağacın yüksekliği en az log₂ L'dir.” Karşıt ters sözü çıksın."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Beş klasik hata, “Eşitlik işaretini ciddiye almak” (satır 132)",
+   "alinti": "Kural basittir: O ifadesi her zaman sağda durur.",
+   "sorun": "Genel kural diye verilmiş, ama yerleşik kullanımda O solda da durur: n² + O(n) = O(n²). Bunu bir kitapta gören okur kitabı yanlış sanır. Asıl kural taraf değil yön: eşitlik soldan sağa okunur, ters çevrilmez. Seride T(n) = 2T(n/2) + Θ(n) hem bu yazıda hem sıradakinde geçiyor; toplamın içindeki Θ(n)'in ne demek olduğu ise 1-18. yazıların hiçbirinde söylenmiyor.",
+   "kanit": "CLRS yazarlarından ikisinin slaydı: “n² + O(n) = O(n²) means for any f(n) ∈ O(n): n² + f(n) = h(n) for some h(n) ∈ O(n²)” ve “funny, ‘one-way’ equality” (6.046J Ders 2, L2.11 ve L2.5, https://www.cs.virginia.edu/~robins/cs6161/slides/Cormen%20et%20al%20Slides/PDF/02-Asymptotic-Notation-and-Recurrences.pdf, erişim 23 Aralık 2026). Yazının dayandığı söz MCS yazarlarının kendi kararı (“we will never write”, s. 532); bir sonraki sayfada toplam içinde O(1/n) kullanımına izin veriyorlar.",
+   "oneri": "“Eşitlik burada tek yönlüdür: 2n = O(n) yazılır, O(n) = 2n yazılmaz. Gösterim bir toplamın içindeyse ‘o sınıftan bir fonksiyon’ diye oku: T(n) = 2T(n/2) + Θ(n), ‘birleştirme n mertebesinde bir iş tutar’ demektir.” Sıradaki yazı bağıntılarını bu anlamla yazdığı için cümle burada gerekli. n = 2n saçmalığı örnek olarak kalsın."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Beş klasik hata, “En az O(n²)” demek (satır 126)",
+   "alinti": "Big-O yalnızca üst sınırdır; \"en az\" ile birleştirilemez.",
+   "sorun": "Yasak söyleniyor, nedeni söylenmiyor; alttaki kutu da aynı cümleyi gerekçesiz yineliyor. Eksik adım: O(n²), en çok n² gibi büyüyen bütün fonksiyonları kapsar, içinde 1 de var. “En az bunlardan biri kadar” her algoritma için doğrudur; cümle yanlış olduğu için değil, boş olduğu için kullanılmaz. Son cümledeki “en sık görülen” sözünün de kaynağı yok.",
+   "kanit": "CLRS'in yayınevince açılan çözümü (4. baskı, alıştırma 3.2-2) cümleyi şöyle açıyor: “at least a function whose rate of growth is at most n²” (https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/11599/selected-solutions.pdf, erişim 23 Aralık 2026). Demaine ve Leiserson aynı cümleye “makes no sense” diyor (L2.12), MCS “another blunder” (13.7.5, s. 533).",
+   "oneri": "“O(n²)'nin içinde n² de var, n de, 1 de. ‘En az O(n²)’ demek ‘en az bunlardan biri kadar’ demektir ve adım atan her algoritma için doğrudur; hiçbir şey söylemez. Alt sınır söylemek istiyorsan Ω(n²) yaz.” Kutudaki “bir arkadaşın en az O(n log n) diyor” sahnesi maddenin açılışı olabilir."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Bir borcu kapatalım, ikinci parça ve kapanış (satır 98-106)",
+   "alinti": "Sıralamada L ≥ n! olduğu için h ≥ log₂(n!) çıkıyordu",
+   "sorun": "Bölüm yüksekliğin neyi ölçtüğünü ve hesabın sonunda ne ispatlandığını söylemiyor. log₂(n!) = Θ(n log n) ile bitiren okur şu cümleyi kuramaz: yükseklik, en kötü girdide yapılan karşılaştırma sayısıdır; demek ki karşılaştırarak sıralayan her algoritma bazı girdilerde en az n log n mertebesinde karşılaştırma yapar. Model koşulu da sonucun yanında durmuyor; “sıralama n log n'den hızlı olamaz” diye genelleniyor.",
+   "kanit": "Eksik halka önceki yazılarda var, burada düşmüş: “en kötü durumdaki karşılaştırma sayısı en uzun kök–yaprak yolunun uzunluğudur, yani yükseklik” (BOUN 14, satır 33); “Hiçbir sıralama n log n'den hızlı olamaz” cümlesinin yanlış olduğu ve nedeni (BOUN 15, satır 104).",
+   "oneri": "Kapanışı sonuçla bitir: “Yükseklik, en çok soru sorduran girdideki karşılaştırma sayısıdır. Demek ki yalnız karşılaştırarak sıralayan hiçbir algoritma bütün girdilerde n log n mertebesinin altında kalamaz.” Model koşulu aynı cümlede dursun; sayma sıralaması karşılaştırma yapmadığı için bu sınıra girmez. Kuramın kendisi 24. yazıda kalsın."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Sezgiden tanıma (satır 26) ile Bir borcu kapatalım, ikinci parça (satır 98)",
+   "alinti": "Üstelik alt sınır ispatları — sıralama makalesindeki n log n argümanı gibi — tanım olmadan yazılamaz bile.",
+   "sorun": "O argüman tanım verilmeden yazılmıştı, hem de aynı hesapla. Bu yazı bunu anmıyor, “Sınıfa yerleştirelim” diye sıfırdan başlıyor; okur aynı iki satırı yeniden okurken yeni olanı kaçırıyor. Yeni olan şu: (n/2) · log₂(n/2)'nin neden n log n sayıldığı, yani tanık (c = 1/4, n₀ = 4), ve üst sınır.",
+   "kanit": "BOUN 15, satır 100: “n! çarpımının en büyük yarısındaki her çarpan en az n/2 olduğu için n! ≥ (n/2)^(n/2), dolayısıyla log₂(n!) ≥ (n/2)·log₂(n/2), yani Ω(n log n).”",
+   "oneri": "Girişteki cümle çıksın. İkinci parça kalan işten başlasın: “Sıralama yazısında log₂(n!) ≥ (n/2) · log₂(n/2) bulmuş ve buna Ω(n log n) demiştik. İkiye bölmeler nereye gitti? Tanık bunu gösterir.” Eşitsizliğin nedeni bir cümleyle hatırlatılsın, ispatın kalanı aynen dursun; 24. yazı Θ sonucunu buradan alıyor."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Beş klasik hata, “O ile en kötü durumu karıştırmak” (satır 134)",
+   "alinti": "Dokuz kombinasyonun hepsi anlamlıdır: hızlı sıralamanın en kötü durum maliyeti Θ(n²), ortalama durum maliyeti Θ(n log n)'dir; ikisi de sıkı sınırdır.",
+   "sorun": "Dokuzun ikisi gösteriliyor, ikisi de Θ. O ya da Ω bir durumla nasıl birleşir, görünmüyor; “dik iki eksen” iddia olarak kalıyor. Asıl neden de yok: bir algoritmanın süresi n'nin tek bir fonksiyonu değildir, aynı n'de girdiden girdiye değişir. Durum seçmek bu değerlerden bir fonksiyon yapar, sınır ancak ondan sonra yazılır.",
+   "kanit": "Python, eklemeli sıralama, n = 1.000: sıralı girdide 999, ters sıralı girdide 499.500 karşılaştırma. BOUN 15 (satır 34) aynı farkı sözle anlatıyor. Hızlı sıralamanın iki sınıfı doğru: algs4 “~N²/2 compares in the worst case” ve “~2 N ln N compares … on the average” (https://algs4.cs.princeton.edu/23quicksort/, erişim 23 Aralık 2026).",
+   "oneri": "Örneği eklemeli sıralamayla kur: “Bin eleman sıralı gelirse 999, ters gelirse 499.500 karşılaştırma. En iyi durumu Θ(n), en kötü durumu Θ(n²): iki ayrı fonksiyon, iki ayrı cümle. Durumu söylemeden bütün girdiler için ancak ‘en çok n², en az n mertebesinde’ diyebilirsin: O(n²) ve Ω(n).” Hızlı sıralama ikinci örnek olarak kalabilir; “dokuz” sayısı çıksın."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Sabitler ne zaman yalan söyler, logaritma ile küçük kuvvet (satır 114)",
+   "alinti": "Ancak n = 10²⁰ dolayında sıralama tersine döner: 66,4'e karşı 100.",
+   "sorun": "İki cümle önce kesişim 10¹⁷,⁷ diye veriliyor; sıralama orada döner, ondan iki yüz kat ilerideki 10²⁰'de değil. Okur iki sayıdan hangisinin kesişim olduğunu bilemez. Değerler doğru, yer yanlış.",
+   "kanit": "Python: log₂ n = n^0,1 çözümleri n = 2,11 ve n = 4,92 × 10¹⁷ (10 üzeri 17,69). n = 10¹⁸'de 59,8'e karşı 63,1, yani sıralama çoktan dönmüş; n = 10²⁰'de 66,4'e karşı 100. Oran 4,92 × 10¹⁷'ye göre 203 kat.",
+   "oneri": "“Sıralama ancak n ≈ 5 × 10¹⁷'de döner; 10²⁰'ye gelindiğinde fark açılmıştır: 66,4'e karşı 100.” Kesişimi metinde ve şekilde ondalık üs yerine 5 × 10¹⁷ diye yaz; aynı paragraf zaten o sayıyı kullanıyor."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "orta",
+   "yer": "Kaynakça, CMPE300 maddesi (satır 163)",
+   "alinti": "başlıklarını içerir; bu makalenin resmî dayanağı odur",
+   "sorun": "Sınavın bugünkü konu listesi CMPE300'e bağlanmıyor. Veri yapıları ve algoritmalar başlığının gösterdiği ders CMPE250; okurun sınav için bakacağı izlence o. CMPE300'ü “resmî dayanak” saymak okuru yanlış sayfaya gönderir.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ konu listesinde “Data Structures and Algorithms” bağlantısı https://registration.bogazici.edu.tr/ais/course/1336 adresine gidiyor (CMPE250): 2. hafta “Algorithm Analysis”, çıktılar arasında “To evaluate data structures and algorithms with respect to time and memory usage”, ders kitabı Weiss, Data Structures and Algorithm Analysis in Java, 3. baskı. Erişim 23 Aralık 2026. CMPE300 sayfasındaki alıntılar yerinde duruyor.",
+   "oneri": "Kaynakçaya CMPE250 izlencesini ekle, dayanağı ona bağla; CMPE300 “konunun derinleştiği lisans dersi” olarak kalsın. İzlence dönem dönem değişebildiği için erişim tarihini yaz."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "dusuk",
+   "yer": "Bir borcu kapatalım, sayısal denetim (satır 104)",
+   "alinti": "oran n büyüdükçe 1'e yaklaşıyor, yani üst sınır asimptotik olarak sıkı",
+   "sorun": "Üç sayı bir limiti göstermez; bir bölüm sonra yazı da küçük n'nin asimptotik hakkında konuşmadığını anlatıyor. Sıkılık zaten alt sınırdan geldi (Θ). Oranın 1'e gitmesi bundan daha güçlü bir söz ve nedeni verilmiyor. Oran üstelik çok yavaş ilerliyor; bir milyonda 0,928'i gören okur 1'i yakında sanabilir.",
+   "kanit": "log₂(n!) = n · log₂ n − 1,4427n + küçük terimler; Python ile n = 10⁶'da kalan, öğe başına 0,00001. Yani oran yaklaşık 1 − 1,44/log₂ n: 0,95'i n ≈ 4,9 × 10⁸'de, 0,99'u ancak n ≈ 2,7 × 10⁴³'te geçiyor. Açılım Stirling formülünden geliyor (MCS, Teorem 13.5.1, s. 523).",
+   "oneri": "“Sayılar tanıklarla uyuşuyor” de ve nedeni ekle: “log₂(n!), n · log₂ n'den öğe başına yaklaşık 1,44 eksiktir. Eksik n ile, çarpım n · log₂ n ile büyüdüğü için oran 1'e gider, ama çok yavaş.” Tanığın kendisini de sayıya dök: n = 10⁶'da (n/4) · log₂ n = 4.982.892."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "dusuk",
+   "yer": "Bir borcu kapatalım, alt sınır (satır 100)",
+   "alinti": "Alt sınır için n! çarpımının en büyük yarısına bakmak yeter",
+   "sorun": "Neden yarısı, neden büyük olanlar, söylenmiyor. Okur adımları izler ama hileyi başka bir çarpıma ya da toplama taşıyamaz.",
+   "kanit": "Yarı yerine en büyük dörtte üç de alınsa sınıf değişmiyor: her çarpan en az n/4, logaritma (3n/4)(log₂ n − 2). Aynı hile toplamda da çalışıyor (Python): 1 + 2 + ⋯ + n'in büyük yarısı en az (n/2) · (n/2) = n²/4; n = 100'de 2.500 ≤ 5.050.",
+   "oneri": "Bir cümle: “Yarıyı almak iki şeyi birden korur: çarpan sayısı da her çarpanın büyüklüğü de n ile orantılı kalır; logaritma ikinci kaybı yalnız −1'e indirir.” Aynı hileyi “O(1)'leri toplamak” maddesinde bir kez daha kullan: toplamın büyük yarısı n²/4'ten az değildir, demek ki toplam O(n) olamaz."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "dusuk",
+   "yer": "Big-O'nun formal tanımı, niceleyici sırası (satır 36); aynı söz kutuda (satır 90)",
+   "alinti": "verilen her n için c = f(n)/g(n) seçebilirsin ve iddia hiçbir bilgi taşımadan doğru çıkar",
+   "sorun": "Yalnız g(n) > 0 iken doğru. Tanım g'nin 0 olmasına izin veriyor; orada bölme yok ve f(n) sıfır değilse iddia yanlış kalır. f(n) = 0 iken de c = 0 çıkar, tanım c > 0 istiyor. Kutudaki “her fonksiyon çifti için doğru olur” bu yüzden fazla. Ayrıca soyut kaldığı için neyin bozulduğu görünmüyor.",
+   "kanit": "g(n) = n · log₂ n, n = 1'de 0; f = 5 ise hiçbir c yetmez. Ters sırayla c = n seçilirse n² ≤ c · n her n'de doğru çıkar ve n² de O(n) sayılırdı.",
+   "oneri": "Önce örnek: “Sabiti her n için yeniden seçebilseydin c = n alırdın, n² ≤ c · n hep doğru çıkardı ve n² de O(n) sayılırdı.” Sonra genel söz, koşuluyla: “g(n) pozitif olduğu sürece her fonksiyon çifti için böyle olurdu.”"
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "dusuk",
+   "yer": "Big-O'nun formal tanımı, c sabitinin işi (satır 34)",
+   "alinti": "100n² ile n²/2 aynı sınıfa düşer, çünkü aradaki fark bir c seçimiyle kapanır.",
+   "sorun": "Kapanan fark değil, oran. Fark 99,5n² ve n büyüdükçe sınırsız açılıyor; sabit kalan, birinin öbürünün 200 katı olması. “Aynı sınıf” için iki yön de gerekir, burada yalnız O tanımlı. Sabitin neden bilerek bırakıldığı da söylenmiyor.",
+   "kanit": "Python: fark n = 10'da 9.950, n = 100'de 995.000; oran hep 200. Nedeni BOUN 9 kuruyor: makine ya da dil değişince süre n'ye bağlı olmayan bir sayıyla çarpılır.",
+   "oneri": "“100n², n²/2'nin hep 200 katıdır; c = 200 bu katı karşılar. Sabiti bilerek bırakırız: aynı algoritma iki kat hızlı makinede de aynı sınıfta kalsın.”"
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "dusuk",
+   "yer": "Tanımdan yürüyen iki ispat, “O değildir” kalıbı (satır 60)",
+   "alinti": "sabit olması gereken bir şeyin n ile büyümek zorunda kaldığını göster, sonra o sabiti aşan bir n seç",
+   "sorun": "“Bütün ‘O değildir’ iddialarında aynıdır” fazla. Oranın sürekli büyümesi gerekmez, sınırsız olması yeter: her c'yi aşan en az bir n bulunması. Oranı inip çıkan fonksiyonda okur bu kalıpla takılır.",
+   "kanit": "f(n), çift n'de n², tek n'de 0 olsun; f = O(n) değildir ama f(n)/n her tek n'de 0'a iner. c = 100 için n = 102: 10.404 > 10.200.",
+   "oneri": "“Hangi c ve n₀ verilirse verilsin, eşikten sonra onu aşan en az bir n bulunduğunu göster.” Değilleme sonuna kadar yazılınca bu cümle zaten oradan çıkıyor; 4ⁿ = O(2ⁿ) yanlışı da aynı yolla kapanıyor."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "dusuk",
+   "yer": "Bir borcu kapatalım, yaprak lemmasının tümevarımı (satır 96)",
+   "alinti": "h > 0 ise kökün iki alt ağacının yüksekliği en fazla h − 1'dir, dolayısıyla her biri en fazla 2ʰ⁻¹ yaprak taşır",
+   "sorun": "İki küçük boşluk var. Kökün tek çocuğu olabilir; boş tarafın yaprak sayısı söylenmiyor. Alt ağaç h − 1'den de kısa olabilir; hipotezin bütün küçük yükseklikler için kurulduğu ve 2'nin kuvvetlerinin arttığı yazmıyor.",
+   "kanit": "Python: yüksekliği 0 ile 7 arasındaki bütün ikili ağaç biçimlerinde en çok yaprak 1, 2, 4, …, 128; tek çocuklu zincirde 1. Aynı boşluk ağaçlar yazısının düğüm sayımında da var (BOUN 11, satır 69).",
+   "oneri": "Bir cümle yeter: “Alt ağaçlardan biri boş olabilir, onun yaprağı yoktur; daha kısa bir alt ağaç da 2ʰ⁻¹'den fazla yaprak taşıyamaz, çünkü 2'nin kuvvetleri artar.”"
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "dusuk",
+   "yer": "Beş klasik hata, “4ⁿ = O(2ⁿ) sanmak” (satır 128)",
+   "alinti": "Sabit çarpanlar üste taşındığında sabit kalmaz; n = 20 için oran zaten 1.048.576'dır.",
+   "sorun": "Zararsız hâli yanında gösterilmiyor: üsse eklenen sabit çarpana iner (2ⁿ⁺¹ = 2 · 2ⁿ), üssü çarpan sabit ise tabanı değiştirir (2²ⁿ = 4ⁿ). Ayrım yapılmadığı için okur 2ⁿ⁺¹ = O(2ⁿ)'i de yanlış sanabilir.",
+   "kanit": "CLRS alıştırma 3.2-3 ikisini yan yana soruyor; yayımlanan çözüm: 2ⁿ⁺¹ = O(2ⁿ), c = 2 ve n₀ = 1 ile; 2²ⁿ ise değil, çünkü 2ⁿ ≤ c kalırdı (https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/11599/selected-solutions.pdf, erişim 23 Aralık 2026).",
+   "oneri": "Maddeye bir satır: “2ⁿ⁺¹ ise 2 · 2ⁿ olduğundan O(2ⁿ)'dir. Üsse eklenen sabit çarpana iner; üssü çarpan sabit tabanı değiştirir.”"
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "dusuk",
+   "yer": "Big-O'nun formal tanımı, ilk cümle (satır 30)",
+   "alinti": "f ve g fonksiyonlar olsun ve g negatif olmayan değerler alsın.",
+   "sorun": "Fonksiyonların neyden neye gittiği söylenmiyor. n'nin pozitif tam sayı, n₀'ın da tam sayı olduğu ispatlarda sessizce kullanılıyor. g'nin sıfır olabildiği yer de gösterilmiyor; oysa eşiğin gerçek nedeni orada.",
+   "kanit": "c = 1, n₀ = 2,5 verilirse n = maks(n₀, ⌈c⌉ + 1) = 2,5 çıkar; bu bir girdi boyutu değil. g(n) = n · log₂ n, n = 1'de sıfır.",
+   "oneri": "“f ve g, girdi boyutu n = 1, 2, 3, … için birer sayı veren fonksiyonlar olsun; g negatif olmasın, ama sıfır olabilir (n · log₂ n, n = 1'de sıfırdır).” n₀'ı da pozitif tam sayı diye tanıt."
+  },
+  {
+   "tur": "kaynaksiz_iddia",
+   "onem": "dusuk",
+   "yer": "Sabitler ne zaman yalan söyler, 500 petabayt (satır 114)",
+   "alinti": "tek bir algoritmaya bu boyutta girdi pratikte neredeyse hiç verilmez",
+   "sorun": "Doğru, ama dayanağı yok; okur 500 petabaytın ne kadar büyük olduğunu da kestiremez. Sayı bir karşılaştırma olmadan yalnız “çok” diyor.",
+   "kanit": "Google 2012'de 50 petabayt sıraladı ve bunu “what we believe to be the largest MapReduce job ever” diye andı (https://cloud.google.com/blog/products/gcp/history-of-massive-scale-sorting-experiments-at-google, erişim 23 Aralık 2026). Aynı yazıda anılan yarışma kuralındaki 100 baytlık kayıtla bu 5 × 10¹⁴ öğe eder; kesişimin yaklaşık bin katı altında.",
+   "oneri": "Cümleyi ölçüyle bağla ve kaynakçaya ekle: “Google'ın 2012'de sıraladığı 50 petabayt, 100 baytlık kayıtlarla 5 × 10¹⁴ öğedir; kesişim onun da bin kat ötesinde.”"
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Sabitler ne zaman yalan söyler, logaritma paragrafının son cümlesi (satır 114)",
+   "alinti": "Asimptotik olarak doğru olan bir cümle, pratikte hiçbir zaman geçerli olmayabilir.",
+   "sorun": "Cümle asimptotik iddianın bazen yanlış olduğunu düşündürüyor. log₂ n = o(n^0,1) her zaman doğru; görünmeyen, iddia ettiği sıranın elindeki girdilerde ortaya çıkması.",
+   "kanit": "BOUN 37 (satır 133) aynı ayrımı doğru kuruyor: “sıralama değişmez ama kesişim noktası kayar, ve gerçek girdiler kaymış kesişimin solunda kalabilir.”",
+   "oneri": "“Asimptotik sıralama doğru kalır, ama karşılaşacağın girdilerin hiçbirinde görünmeyebilir.”"
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "dusuk",
+   "yer": "Sezgiden tanıma, 2. paragraf (satır 24)",
+   "alinti": "İlk üç makale, önceki fazda sezgiye bırakılan her şeyi formalleştirir; bu, onların ilki.",
+   "sorun": "Yazı kendisiyle çelişiyor: satır 106 karar ağacı kuramının bu fazın alt sınırlar yazısında, yani sekizinci yazısında formalleşeceğini söylüyor. Aynı paragraftaki “her biri bir veri düzeni kurdu” da karmaşıklık ve sıralama yazılarına uymuyor.",
+   "kanit": "Sıra: 17 asimptotik analiz, 18 yinelemeler, 19 doğruluk, 24 alt sınırlar. Önceki sekiz yazıdan 9 (karmaşıklık) ve 15 (sıralama) veri yapısı kurmuyor.",
+   "oneri": "Paragraf bütünüyle çıksın (bkz. kalıplar); okura fazın planı değil ilk örnek gerekli."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "dusuk",
+   "yer": "Limit testi ve küçük harfli akrabalar, 1. ve 2. paragraf (satır 80-82)",
+   "alinti": "f(n)/g(n) oranının n sonsuza giderken limitine bakalım.",
+   "sorun": "“Limit” ve “n sonsuza giderken” seride ilk kez burada kullanılıyor, açıklanmıyor. Lise bilgisi sayılabilir, ama testin neden çalıştığı tam bu sözcüğün anlamında saklı.",
+   "kanit": "1-16. yazılarda “limit” yalnız BOUN 16'nın bu yazıyı tanıtan cümlesinde geçiyor, açıklaması yok (metin araması).",
+   "oneri": "Yan cümle yeter: “n büyüdükçe oran bir sayıya istediğin kadar yaklaşıp orada kalıyorsa o sayıya oranın limiti denir.” Testin gerekçesi de bu cümleden sonra gelsin."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "dusuk",
+   "yer": "Limit testi, üçüncü sonuç (satır 84); tavan işareti olumsuz ispatta (satır 58)",
+   "alinti": "her b için nᵇ = o(aⁿ) — yani üstel, her polinomu geçer",
+   "sorun": "“Polinom” seride ilk kez burada geçiyor ve açıklanmıyor; oysa yazının ana örneği bir polinom. Sıradaki yazı “polinomsal olarak küçük”, NP-tamlık yazısı “polinom zaman” diyecek. Tavan işareti ⌈ ⌉ de hiçbir yazıda açıklanmamış.",
+   "kanit": "Metin araması: “polinom” 1-16. yazılarda yok; ⌈ ⌉ BOUN 11, 12 ve 14'te açıklamasız kullanılıyor.",
+   "oneri": "Ana örneğe yan cümle: “3n² + 100n + 10 gibi, n'in kuvvetlerinin sabit katlarından oluşan toplamlara polinom (polynomial) denir; büyümesini en büyük kuvveti belirler.” ⌈c⌉ için: “c'den küçük olmayan en küçük tam sayı”."
+  },
+  {
+   "tur": "kaynaksiz_iddia",
+   "onem": "dusuk",
+   "yer": "Kaynakça, Sedgewick ve Wayne maddesi (satır 161)",
+   "alinti": "tilde yaklaşımının tanımı (g(N) ~ f(N), oranın 1'e yakınsaması) ve düşük dereceli terimlerin atılması",
+   "sorun": "Kaynak doğru anlatılmış, ama gövdede maddenin saydığı hiçbir şey kullanılmıyor. Okur hangi iddianın oradan geldiğini bulamaz; madde kapsamı olduğundan geniş gösteriyor.",
+   "kanit": "Sayfa okundu, içerik var (https://algs4.cs.princeton.edu/14analysis/, erişim 23 Aralık 2026). Gövdede “tilde”, “maliyet modeli”, “girdi modeli”, “rastgeleleştirme” ve “amortize” araması boş dönüyor.",
+   "oneri": "Ya tildeyi log₂(n!) oranında tek cümleyle kullan ve maddeyi ona indir ya da maddeyi çıkar. Eklemeli sıralama ile hızlı sıralama örnekleri için aynı kitabın 2.1 ve 2.3 bölümleri daha yerinde kaynak."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Bir borcu kapatalım, sayısal denetim (satır 104); aynı eksik satır 112-114'te",
+   "alinti": "n = 10⁶ için log₂(n!) = 18.488.885 ve n·log₂ n = 19.931.569; oran 0,928.",
+   "sorun": "Sayılar doğru, ama nereden geldikleri yazmıyor. Serinin kuralı kendi hesabını işaretlemek; sonraki yazılar “bu hesap kendimindir” diyor. Okur bir milyonun faktöriyelinin nasıl hesaplandığını da merak eder.",
+   "kanit": "Python: log₂ 1 + log₂ 2 + ⋯ + log₂ 10⁶ = 18.488.884,82; n! hiç kurulmadan toplanıyor. BOUN 37, satır 115: “Bu hesap da kendimindir.”",
+   "oneri": "“Kendi hesabım: n!'i kurmadan logaritmaları topladım.” Bu yarım cümle, logaritmanın çarpımı toplama çevirdiğini de hatırlatır. Kesişim sayıları için aynı not bir kez düşülsün."
+  },
+  {
+   "tur": "sekil_kusuru",
+   "onem": "dusuk",
+   "yer": "Sabitler ne zaman yalan söyler, Şekil 2'nin merdiveni (satır 118)",
+   "alinti": "yukarı çıktıkça daha hızlı büyür yazan tek bir ok",
+   "sorun": "Okun ucu yukarı değil sola bakıyor; merdivenin yönünü gösteren tek işaret yanlış yöne dönük. 2ⁿ ile n! basamaklarının sırası metinde hiç gerekçelenmiyor. Sol grafikte dikey eksenin neyi gösterdiği yazmıyor.",
+   "kanit": "SVG kaynağı (satır 3-4 ve 26): uç, yukarı bakan bir üçgen (`M 0 10 L 5 0 L 10 10 z`); `orient=\"auto\"` onu yukarı giden çizginin yönüne göre 90 derece daha çeviriyor, görüntüde uç sola bakıyor. 2ⁿ/n! = (2/1)(2/2)(2/3)⋯(2/n): n = 3'te 1,33, n = 10'da 0,00028.",
+   "oneri": "Üçgeni sağa bakan biçimde çiz (`M 0 0 L 10 5 L 0 10 z`, `refX` 9, `refY` 5) ya da `orient=\"0\"` ver; işaretçi yalnız bu çizgide kullanılıyor, başka oku bozmaz. Dikey eksene “adım sayısı” yaz. Merdivenin yanına ya da metne neden: “n artınca 2ⁿ hep 2 ile, n! ise n ile çarpılır.”"
+  },
+  {
+   "tur": "sekil_kusuru",
+   "onem": "dusuk",
+   "yer": "Şekil 2'nin son satırı ve alt metni (satır 118)",
+   "alinti": "log₂ n ile n üzeri 0,1 ise ancak n yaklaşık 10 üzeri 17,7 dolayında kesişir",
+   "sorun": "“Ancak” yanlış: iki eğri n ≈ 2,1'de de kesişiyor; logaritma aradaki bütün n'lerde üstte. Şekildeki virgüllü üst simge (10¹⁷,⁷) küçük boyda zor seçiliyor. Alt metin 128 sözcük, serinin kendi hedefi 120.",
+   "kanit": "Python: kesişimler n = 2,11 ve n = 4,92 × 10¹⁷. Sözcük sayımı betikle; hedef docs/seri-boun/ARASTIRMA.md'de yazılı (denetleyici eşiği 200).",
+   "oneri": "Şekilde ve alt metinde: “n^0,1, log₂ n'i son kez n ≈ 5 × 10¹⁷'de geçer.” Alt metinden o gösterimli koşul satırları kısaltılsın; metin onları zaten veriyor."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Big-O'nun formal tanımı, son paragraf (satır 38)",
+   "alinti": "Mülakatta Big-O tanımını sorulduğunda cevabın omurgası bu bağımsızlıktır",
+   "sorun": "Yüksek lisansta sözlü soru yok; cümle ayrıca bozuk (“tanımını sorulduğunda”). Paragrafın bilgisi sağlam ve sınavın biçimine bağlı değil: sabitin girdiden bağımsız seçilmesi.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026): bütün adaylar yazılı sınava giriyor, sözlü aşama yok.",
+   "oneri": "“Tanımı yazarken bu bağımsızlığı açıkça söyle: ‘sabit bir kat’ yetmez, sabitin n'den önce seçildiği de yazılmalıdır.”"
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Sezgiden tanıma, 3. paragraf (satır 26)",
+   "alinti": "verilen cevaplar mülakatta çöker; bir takip sorusu geldiğinde dayanacak bir tanım gerekir",
+   "sorun": "Tanımın gereği bir görüşme sahnesine bağlanıyor. Yazılıda takip sorusu gelmez; tanımın asıl işi, cevabı denetlenebilir bir eşitsizliğe çevirmek.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026): sınav yazılı.",
+   "oneri": "“Gözle bakarak verilen cevap denetlenemez. Tanım onu bir eşitsizliğe çevirir; eşitsizlik ya tutar ya tutmaz.”"
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Ω ve Θ, dil notu (satır 76)",
+   "alinti": "Bu, mülakatta en sık karıştırılan iki eksenden biridir ve birazdan ayrı bir başlıkta ele alacağız.",
+   "sorun": "Kalkmış sınav biçimi, kaynaksız bir sıklık sözü ve bir duyuru tek cümlede. “İki eksenden biri” de anlaşılmıyor: karıştırılan, iki eksenin birbiriyle.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026). Sıklık için ölçüm ya da kaynak yok.",
+   "oneri": "“Θ ‘ortalama durum’ demek değildir: Θ sınırın türünü, ortalama ise hangi girdilerden söz ettiğini söyler.” Örneği son maddede; duyuru çıksın."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Limit testi, testin sınırı (satır 86)",
+   "alinti": "Ama limit testinin bir sınırı var ve bunu bilmek iyi adayı ayırır: limit var olmak zorunda değildir.",
+   "sorun": "Bilgi yerine izlenim vaat ediyor ve sözlü görüşmedeki adayı düşünüyor. Sınırın kendisi önemli ve örneği iyi.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026): yazılı sınav; değerlendirme ölçütü yayımlanmıyor.",
+   "oneri": "“Ama testin bir sınırı var: oran bir sayıya yaklaşmak zorunda değildir.”"
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "İki “Sesli anlat” kutusu (satır 88 ve 136)",
+   "alinti": "Big-O'nun formal tanımını söyle ve bir örnekle ispatla. Doksan saniye.",
+   "sorun": "Süreli sözlü cevap çalıştırıyor; öteki kutu da “Ne dersin? Altmış saniye” diyor. Yazılı sınavda karşılığı yok.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026): sınav yazılı, 12 sorudan 6'sı çözülüyor.",
+   "oneri": "Kutular kalkınca sorun da biter (gerekçesi kalıplarda). Yoklama kalacaksa yeni bir fonksiyonla kâğıt işi olsun: “5n² + 3n = O(n²) için bir tanık yaz (c = 8, n₀ = 1), sonra n³ = O(n²) iddiasını çürüt.”"
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Sabitler ne zaman yalan söyler, son paragraf (satır 120)",
+   "alinti": "mülakatta bunu adıyla söyleyebilmek cevabı bir seviye yukarı taşır",
+   "sorun": "Sınav biçimi eskidi ve cümle bilgi vermiyor. Kütüphane örneğinin nedeni de yarım: hangi maliyetin hangi maliyetle kesiştiği söylenmiyor.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026). Örneğin kendisi doğru: OpenJDK'nin DualPivotQuicksort sınıfı `size < MAX_INSERTION_SORT_SIZE` iken eklemeli sıralamaya geçiyor, sabit 44 (https://raw.githubusercontent.com/openjdk/jdk/master/src/java.base/share/classes/java/util/DualPivotQuicksort.java, erişim 23 Aralık 2026).",
+   "oneri": "Yerine bilgi koy: “Java'nın kütüphanesi bir sayı dizisini bölerken 44 öğeden kısa kalan parçada eklemeli sıralamaya geçer: karesel ama sabiti küçük olan yöntem orada kesişimin solundadır.” Hesabı böl ve yönet yazısı yapıyor, oraya bırak."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Beş klasik hata, giriş (satır 124)",
+   "alinti": "Asimptotik gösterimle yapılan hataların çoğu birkaç kalıba iner. Beşi mülakatta doğrudan yakalanır.",
+   "sorun": "Sözlü görüşmeyi varsayıyor; “birkaç kalıp” deyip kalıpları söylemiyor. Oysa beş hata tanımın parçalarına bağlanabiliyor ve bağ kurulmadığı için liste ezber kalıyor.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026). Maddelerin kökleri: “en az O” yön; 4ⁿ ve O(1) toplamı ortak sabit; eşitlik işareti tek yönlü ilişki; sonuncusu hangi fonksiyondan söz edildiği.",
+   "oneri": "“Beş hatanın her biri tanımın bir parçasını unutmaktan çıkar: sınırın yönünü, sabitin n'den bağımsız olmasını, ilişkinin tek yönlü olduğunu ya da hangi fonksiyondan söz edildiğini.” Maddelerde o parça adıyla anılsın."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Mülakatta nasıl görünür, 3. paragrafın kapanışı (satır 146)",
+   "alinti": "\"asimptotik olarak öyle ama pratikte n şu değeri geçene kadar tersi\" — cevabı ayırt edici hâle getirir",
+   "sorun": "Kesişimi eklemenin değeri dinleyende bırakılan izlenime bağlanmış. Asıl neden bilgi: soru gerçek bir seçimse, sınıf tek başına cevap değildir.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026). Yazının kendi örneği: n < 1000 iken n², 1000n'den az iş yapıyor.",
+   "oneri": "“Soru ‘hangisini kullanayım’ ise kesişimi de yaz: 1000n ancak n 1000'i geçince kazanır.” Paragrafın ilk iki cümlesi (önce oran, sonuç çıkmazsa tanım) aynen yaşar."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Mülakatta nasıl görünür, 4. paragraf (satır 148)",
+   "alinti": "Takip zinciri genellikle şu üç halkadır: tanım → sınır durumu → trade-off.",
+   "sorun": "Karşında arka arkaya soran biri varmış gibi. “Genellikle” sözünün kaynağı yok, “trade-off” da Türkçesiz bırakılmış. Üç sorunun kendisi iyi.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026): yazılı sınav; soru örneği yayımlanmıyor.",
+   "oneri": "Üç soruyu okurun kendi cevabını yoklamasına çevir: “Yazdığın cevapta üç şey var mı: sınırın yönü, hangi durum için olduğu, küçük girdide ne değiştiği?”"
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Mülakatta nasıl görünür, son paragraf (satır 150)",
+   "alinti": "İngilizce karşılıklar hazır olmalıdır: *asymptotic notation*, *upper bound*, *lower bound*, *tight bound*",
+   "sorun": "“Hazır olmalı” sözlü görüşmeye bağlı. Listedeki on iki terimden yalnız Big-O gövdede İngilizcesiyle geçiyor; liste kalan on birini sonda topluca veriyor ve hangi adın hangi Türkçe terime karşılık geldiğini yazmıyor.",
+   "kanit": "Gövdede “alt sınır”, “sıkı sınır”, “eşik” ve “küçük omega” İngilizcesiz tanıtılıyor (satır 34, 62-68, 82). Dersin izlencesi ve kitabı İngilizce (https://registration.bogazici.edu.tr/ais/course/1336, erişim 23 Aralık 2026).",
+   "oneri": "Karşılıkları ilk geçtikleri yere dağıt: üst sınır (upper bound), eşik (threshold), alt sınır (lower bound), sıkı sınır (tight bound), küçük o (little-o), büyüme mertebesi (order of growth). Liste çıksın."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Özet alanı, summary (satır 8)",
+   "alinti": "Faz C'yi açan makale, veri yapıları fazının biriktirdiği asimptotik borcu ödüyor",
+   "sorun": "Fikri değil içindekiler listesini veriyor: 70 sözcükte on başlık. Kartta okuyan biri yazının ne savunduğunu öğrenemez. “Mülakatta en sık yapılan beş asimptotik hata” sözü de hem eski hem kaynaksız.",
+   "kanit": "Sözcük sayımı betikle. https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026): sınav yazılı.",
+   "oneri": "Bir iki cümle: “3n² + 100n neden n² gibi büyür de n² neden n gibi büyümez? Bir büyüme iddiasını iki sayıyı baştan seçerek ispatlamayı, çürütmeyi ve küçük girdide neden yanılttığını gösterir.”"
+  }
+ ],
+ "hesaplar": [
+  {
+   "alinti": "3n² + 100n + 10 ≤ 3n² + 10n² + n² = 14n²",
+   "yeniden": "n ≥ 10 iken 100n ≤ 10n² (ilk n = 10) ve 10 ≤ n² (ilk n = 4); toplam 3 + 10 + 1 = 14.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "n = 10'da sol taraf 1.310, sağ taraf 1.400",
+   "yeniden": "300 + 1.000 + 10 = 1.310; 14 · 100 = 1.400.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "n = 9'da sol taraf 1.153, sağ taraf 1.134",
+   "yeniden": "243 + 900 + 10 = 1.153; 14 · 81 = 1.134.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Yani bu c için n₀ = 10 en küçük eşiktir",
+   "yeniden": "c = 14 için n = 9 bozuyor, n = 10'dan 100.000'e kadar hepsi tutuyor (Python); genel hâli yukarıdaki ispat veriyor. Cümlenin devamındaki neden yanlış, bkz. boşluklar.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "c = 113 ve n₀ = 1 de işe yarar: n = 1'de iki taraf da 113'tür ve n büyüdükçe fark açılır",
+   "yeniden": "Fark 10(n − 1)(11n + 1): n = 1, 2, 3, 10 için 0, 230, 680, 9.990; n ≥ 1'de hiç negatif değil.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Şimdi n = maks(n₀, ⌈c⌉ + 1) seçelim.",
+   "yeniden": "⌈c⌉ + 1 > c olduğundan n > c. Denemeler: (5, 1) → 6, (100, 3) → 101, (2,5; 50) → 50; üçünde de n² > c · n.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "fonksiyonu, tek n'lerde n, çift n'lerde 3n değerini alır",
+   "yeniden": "n = 1…8 için 1, 6, 3, 12, 5, 18, 7, 24; oran 1, 3, 1, 3, … Tanıklar c₁ = 1, c₂ = 3, n₀ = 1 tutuyor.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Yüksekliği h olan bir ikili ağacın en fazla 2ʰ yaprağı vardır.",
+   "yeniden": "Yüksekliği 0-7 olan bütün ağaç biçimleri tarandı: en çok yaprak 1, 2, 4, 8, 16, 32, 64, 128.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "bunlardan en az n/2 tane vardır, dolayısıyla n! ≥ (n/2)^(n/2)",
+   "yeniden": "Çarpan sayısı n − ⌈n/2⌉ + 1 ≥ n/2, n = 1…4.999'da denendi; eşitsizlik aynı aralıkta tutuyor.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "n ≥ 4 iken log₂ n ≥ 2 olduğu için log₂ n − 1 ≥ (log₂ n)/2'dir",
+   "yeniden": "Eşitsizlik log₂ n ≥ 2 demek, yani tam n = 4'ten başlayarak doğru. c = 1/4 için sonuç n = 1, 2, 3'te de tutuyor (Python); n₀ = 4 bu ispatın istediği eşik, en küçüğü değil.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "n! ≤ nⁿ ve log₂(n!) ≤ n·log₂ n",
+   "yeniden": "n çarpanın her biri en çok n; n = 1…4.999'da denendi.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "n = 10⁶ için log₂(n!) = 18.488.885 ve n·log₂ n = 19.931.569; oran 0,928",
+   "yeniden": "Logaritmalar toplanarak 18.488.884,82; 10⁶ · 19,931569 = 19.931.568,57; oran 0,9276.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Kaba alt sınırımız (n/2)·log₂(n/2) = 9.465.784",
+   "yeniden": "500.000 · log₂ 500.000 = 500.000 · 18,931569 = 9.465.784,3.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "n = 1000 için oran 0,856, n = 10 için 0,656",
+   "yeniden": "8.529,4 / 9.965,8 = 0,8559; log₂(3.628.800) / (10 · log₂ 10) = 21,791 / 33,219 = 0,6560.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "n = 100 iken 1000n = 100.000 ve n² = 10.000, yani n² on kat küçüktür",
+   "yeniden": "100.000 / 10.000 = 10; kesişim 1000n = n² ⇒ n = 1000.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Ama kesişim n ≈ 10¹⁷,⁷ civarındadır.",
+   "yeniden": "log₂ n = n^0,1 ikiye bölmeyle çözüldü: 10 üzeri 17,6916 = 4,92 × 10¹⁷. İkinci bir çözüm daha var: n = 2,11.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "n = 10¹⁵'te log₂ n ≈ 49,8 iken n^0,1 ≈ 31,6'dır",
+   "yeniden": "15 · 3,3219 = 49,83; 10^1,5 = 31,62.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Ancak n = 10²⁰ dolayında sıralama tersine döner: 66,4'e karşı 100.",
+   "yeniden": "Değerler doğru: 20 · 3,3219 = 66,44 ve 10² = 100. Yer yanlış: sıralama 4,92 × 10¹⁷'de dönüyor; n = 10¹⁸'de zaten 59,79'a karşı 63,10.",
+   "sonuc": "yanlis"
+  },
+  {
+   "alinti": "öğe başına tek bayt saysan bile yaklaşık 500 petabayt eder",
+   "yeniden": "5 × 10¹⁷ bayt / 10¹⁵ = 500 PB; kesin kesişimle 491,5 PB.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "n = 20 için oran zaten 1.048.576'dır",
+   "yeniden": "4²⁰ / 2²⁰ = 2²⁰ = 1.048.576.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Gerçek değer n(n + 1)/2 = Θ(n²)'dir; n = 100 için 5.050.",
+   "yeniden": "100 · 101 / 2 = 5.050. Θ için: n²/2 ≤ n(n + 1)/2 ≤ n², n ≥ 1.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Hanoi kulelerinin T(n) = 2T(n − 1) + 1 bağıntısını kurup çözümünün 2ⁿ − 1 olduğunu",
+   "yeniden": "T(1) = 1; 2(2ⁿ⁻¹ − 1) + 1 = 2ⁿ − 1.",
+   "sonuc": "dogru"
+  }
+ ],
+ "iddialar": [
+  {
+   "alinti": "Asimptotik gösterim doğrudan sorulmaz; her cevabın içine gömülüdür.",
+   "kaynak": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ ve https://registration.bogazici.edu.tr/ais/course/1336 (erişim 23 Aralık 2026)",
+   "durum": "eskimis",
+   "bulgu": "Yüksek lisans sınavı yazılı: 12 sorudan 6'sı. Sözlü aşama yok. Örnek soru yayımlanmıyor; “doğrudan sorulmaz”ın dayanağı yok. Bağlı izlencede 2. hafta “Algorithm Analysis”."
+  },
+  {
+   "alinti": "Takip zinciri genellikle şu üç halkadır: tanım → sınır durumu → trade-off.",
+   "kaynak": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ ve https://cmpe.bogazici.edu.tr/graduate/phd-program/ (erişim 23 Aralık 2026)",
+   "durum": "eskimis",
+   "bulgu": "Yüksek lisans sınavı yazılı, takip sorusu yok. Sözlü yalnız doktorada: “Applicants who pass the written scientific examination take the oral scientific examination.”"
+  },
+  {
+   "alinti": "başlıklarını içerir; bu makalenin resmî dayanağı odur",
+   "kaynak": "https://registration.bogazici.edu.tr/ais/course/1336 (erişim 23 Aralık 2026)",
+   "durum": "eskimis",
+   "bulgu": "Sınav sayfasının “Data Structures and Algorithms” bağlantısı CMPE250'ye gidiyor, CMPE300'e değil. 2. hafta “Algorithm Analysis”; ders kitabı Weiss, 3. baskı. Sayfa tarayıcıda açılıyor, curl yalnız boş kabuk döndürüyor."
+  },
+  {
+   "alinti": "ders çıktıları \"the theory of complexity analysis\" ve \"lower bound theory\" başlıklarını içerir",
+   "kaynak": "https://cmpe.bogazici.edu.tr/courses/cmpe300/ (erişim 23 Aralık 2026)",
+   "durum": "dogrulandi",
+   "bulgu": "Ham HTML: “The theory of complexity analysis, basic techniques that are commonly used in analyzing the performance …” ve “lower bound theory will be covered”."
+  },
+  {
+   "alinti": "CMPE300'ün ders çıktılarında adı geçen araç tam olarak budur",
+   "kaynak": "https://cmpe.bogazici.edu.tr/courses/cmpe300/ (erişim 23 Aralık 2026)",
+   "durum": "dogrulandi",
+   "bulgu": "“mathematical tools like interpolation, master theorem, etc. will be introduced”."
+  },
+  {
+   "alinti": "öyle bir c > 0 sabiti ve öyle bir n₀ eşiği vardır ki, her n ≥ n₀ için |f(n)| ≤ c · g(n)",
+   "kaynak": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf ve https://xlinux.nist.gov/dads/HTML/bigOnotation.html (erişim 23 Aralık 2026)",
+   "durum": "dogrulandi",
+   "bulgu": "MCS Tanım 13.7.9 (s. 530) aynı biçimde, yalnız c ≥ 0 diyor; c > 0 istemek bir şey değiştirmez. NIST yazının ana fikrini açıkça söylüyor: “The values of c and k must be fixed for the function f and must not depend on n.” Kaynakçaya eklenebilir."
+  },
+  {
+   "alinti": "Lemma 13.7.3 (log x = o(xᵋ)) ve Sonuç 13.7.4 (a > 1 iken xᵇ = o(aˣ))",
+   "kaynak": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf (erişim 23 Aralık 2026)",
+   "durum": "dogrulandi",
+   "bulgu": "s. 528, numaralar ve ifadeler tutuyor; 13.7.1 ile 13.7.2 de. Kaynakta Lemma 13.7.3'ün iki satırlık ispatı var, yazıya alınmamış."
+  },
+  {
+   "alinti": "limitin var olmadığı durumların neden kapsanması gerektiği (oran 3 ile 5 arasında salınan örnek)",
+   "kaynak": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf (erişim 23 Aralık 2026)",
+   "durum": "dogrulandi",
+   "bulgu": "Tanım 13.7.5 s. 529'da, salınan oran örneği s. 530'da. Yazının 1 ile 3 arasında salınan örneği bunun somut bir hâli."
+  },
+  {
+   "alinti": "Tanım 13.7.13 Theta; Tanım 13.7.15 Omega ve Tanım 13.7.16 küçük omega",
+   "kaynak": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf (erişim 23 Aralık 2026)",
+   "durum": "dogrulandi",
+   "bulgu": "Numaralar doğru. Kaynak Θ'yı “f = O(g) and g = O(f)”, Ω'yı g = O(f) üzerinden tanımlıyor; yazıdaki iki sabitli biçim buna denk."
+  },
+  {
+   "alinti": "eşitlik yanılgısı ve \"O(f) = g yazmayacağız\" kuralı",
+   "kaynak": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf (erişim 23 Aralık 2026)",
+   "durum": "dogrulandi",
+   "bulgu": "s. 532: “we will never write ‘O(f) = g.’” Bu, kitabın kendi kararı; s. 533 toplam içindeki O(1/n) kullanımını “OK as long as you (and your reader) know what you mean” diye kabul ediyor."
+  },
+  {
+   "alinti": "Kural basittir: O ifadesi her zaman sağda durur.",
+   "kaynak": "https://www.cs.virginia.edu/~robins/cs6161/slides/Cormen%20et%20al%20Slides/PDF/02-Asymptotic-Notation-and-Recurrences.pdf (erişim 23 Aralık 2026)",
+   "durum": "yanlis",
+   "bulgu": "Demaine ve Leiserson'ın slaytları solda O kullanımını tanımlıyor: “n² + O(n) = O(n²) means for any f(n) ∈ O(n): n² + f(n) = h(n) for some h(n) ∈ O(n²)” (L2.11). Kural yönle ilgili: “funny, ‘one-way’ equality” (L2.5)."
+  },
+  {
+   "alinti": "O(g) bir fonksiyon sınıfıdır ve doğrusu f ∈ O(g)'dir",
+   "kaynak": "https://www.cs.virginia.edu/~robins/cs6161/slides/Cormen%20et%20al%20Slides/PDF/02-Asymptotic-Notation-and-Recurrences.pdf (erişim 23 Aralık 2026)",
+   "durum": "dogrulandi",
+   "bulgu": "“Set definition of O-notation”: O(g(n)) = { f(n) : there exist constants c > 0, n₀ > 0 such that … } (L2.6)."
+  },
+  {
+   "alinti": "\"en az O(n²)\" ifadesinin neden hatalı olduğu ve doğrusunun Ω olması",
+   "kaynak": "https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/11599/selected-solutions.pdf ve MCS 13.7.5 (erişim 23 Aralık 2026)",
+   "durum": "dogrulandi",
+   "bulgu": "MCS s. 533 hatayı söylüyor (“another blunder! Big Oh can only be used for upper bounds”) ama nedenini açmıyor. Neden CLRS çözümünde: cümle “at least a function whose rate of growth is at most n²” demek."
+  },
+  {
+   "alinti": "3. bölüm (Characterizing Running Times — O, Ω ve Θ gösterimlerinin formal tanımları ve asimptotik gösterimle çalışma kuralları)",
+   "kaynak": "https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/11599/transition-guide.pdf (erişim 23 Aralık 2026)",
+   "durum": "dogrulandi",
+   "bulgu": "Geçiş kılavuzu: 3. bölüm “Renamed ‘Characterizing Running Times’ and added a section giving an overview of asymptotic notation before delving into the formal definitions”. Kaynakçadaki tanıtım sayfası 403 verdi; bölüm metni görülmedi."
+  },
+  {
+   "alinti": "tilde yaklaşımının tanımı (g(N) ~ f(N), oranın 1'e yakınsaması)",
+   "kaynak": "https://algs4.cs.princeton.edu/14analysis/ (erişim 23 Aralık 2026)",
+   "durum": "dogrulandi",
+   "bulgu": "Sayfada tilde, N^b log^c N biçimi, maliyet modeli, girdi modeli ve amortize analiz var. Yazının gövdesi bunların hiçbirini kullanmıyor."
+  },
+  {
+   "alinti": "gerçek kütüphanelerin küçük dizilerde eklemeli sıralamaya devretmesinin nedeni tam olarak budur",
+   "kaynak": "https://raw.githubusercontent.com/openjdk/jdk/master/src/java.base/share/classes/java/util/DualPivotQuicksort.java ve https://algs4.cs.princeton.edu/23quicksort/ (erişim 23 Aralık 2026)",
+   "durum": "dogrulandi",
+   "bulgu": "OpenJDK, ilkel türlerin dizilerinde: “size < MAX_INSERTION_SORT_SIZE” iken eklemeli sıralama, sabit 44 (karma türü için 65). algs4: “it pays to switch to insertion sort for tiny arrays. The optimum value of the cutoff is system-dependent”."
+  },
+  {
+   "alinti": "hızlı sıralamanın en kötü durum maliyeti Θ(n²), ortalama durum maliyeti Θ(n log n)'dir",
+   "kaynak": "https://algs4.cs.princeton.edu/23quicksort/ (erişim 23 Aralık 2026)",
+   "durum": "dogrulandi",
+   "bulgu": "“Quicksort uses ~N²/2 compares in the worst case”; “~2 N ln N compares … on the average to sort an array of length N with distinct keys”. Ortalama, farklı anahtarlar ve rastgele sıra varsayıyor; yazı bunu söylemiyor."
+  },
+  {
+   "alinti": "tek bir algoritmaya bu boyutta girdi pratikte neredeyse hiç verilmez",
+   "kaynak": "https://cloud.google.com/blog/products/gcp/history-of-massive-scale-sorting-experiments-at-google (erişim 23 Aralık 2026)",
+   "durum": "dogrulandi",
+   "bulgu": "2012'deki 50 petabaytlık sıralama “what we believe to be the largest MapReduce job ever”. 100 baytlık kayıtla 5 × 10¹⁴ öğe, kesişimin yaklaşık bin katı altında. Daha büyük, yeni bir iş olup olmadığı ayrıca araştırılmadı."
+  },
+  {
+   "alinti": "dikkat etmemenin en sık görülen hâlidir",
+   "kaynak": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf (erişim 23 Aralık 2026)",
+   "durum": "dogrulanamadi",
+   "bulgu": "MCS ve ders slaytları hatayı anıyor, ne kadar sık yapıldığını söylemiyor. Sıklık için ölçüm bulunamadı; söz çıksın."
+  }
+ ],
+ "kaliplar": [
+  {
+   "tur": "giris_hatirlatmasi",
+   "yer": "Sezgiden tanıma, 1. paragraf (satır 22)",
+   "alinti": "Veri yapıları fazı boyunca bir dil kullandık ve tanımını hiç vermedik.",
+   "karar": "Kısalsın: karmaşıklık yazısındaki tarifin alıntısı kalsın, gerisi çıksın; yazı üç soruyla (n ile 2n, n ile n + log n, n² ile n² − 1000n) açılsın.",
+   "neden": "Üç örnek ve iki “borç” cümlesiyle geçmişi özetliyor. Alıntı gerekli, çünkü formal tanım onun yanına konunca ne eklediği görünüyor: sabitin n'den önce seçilmesi."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Sezgiden tanıma, 2. paragraf (satır 24)",
+   "alinti": "Faz burada karakter değiştiriyor. Önceki sekiz makale yapı anlattı",
+   "karar": "Paragraf çıksın.",
+   "neden": "Serinin iç planı, okurun sorusuna bir şey katmıyor. İki de yanlış taşıyor (bkz. boşluklar)."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Tanımdan yürüyen iki ispat, 1. paragraf (satır 42)",
+   "alinti": "Tanımı ezberlemek yetmez; onu kullanabilmek gerekir. İki yönde de birer ispat yapalım.",
+   "karar": "Çıksın; bölüm “İddia: 3n² + 100n + 10 = O(n²)” ile başlasın.",
+   "neden": "Başlık aynı şeyi söylüyor."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Ω ve Θ, Şekil 1'in duyurusu (satır 70)",
+   "alinti": "Üçünü tek bir resimde görmek en kalıcı olanıdır. Şekil 1 aynı f fonksiyonunu üç sınırla birlikte gösteriyor.",
+   "karar": "Kısalsın: “Şekil 1'de kesikli çizginin soluna bak.”",
+   "neden": "“En kalıcı” kaynaksız bir öğrenme iddiası. Şekilden sonraki paragraf okuru zaten doğru yere bakmaya çağırıyor; çağrı şekilden önce gelsin."
+  },
+  {
+   "tur": "kutu",
+   "yer": "Limit testi bölümünün sonu, “Sesli anlat” (satır 88-90)",
+   "alinti": "Örnek: 3n² + 100n + 10 = O(n²). Tanık olarak c = 14 ve n₀ = 10 veririm.",
+   "karar": "Çıksın.",
+   "neden": "Üç bölümü aynı örnek ve aynı dört sayıyla (14, 10, 113, 1) baştan yazıyor, yeni adım yok; “her fonksiyon çifti için” yanlışını da taşıyor. Yoklama isteniyorsa okurun kendi bulacağı yeni bir tanık daha çok öğretir (öneri boşluklarda)."
+  },
+  {
+   "tur": "kutu",
+   "yer": "Beş klasik hata bölümünün sonu, “Sesli anlat” (satır 136-138)",
+   "alinti": "Bir arkadaşın 'bu algoritma en az O(n log n)' diyor. Ne dersin?",
+   "karar": "Çıksın; sahne “En az O(n²)” maddesinin açılışına, “bu algoritmanın en kötü durum maliyeti Θ(n log n)'dir” cümlesi de O ile en kötü durum maddesinin sonuna taşınsın.",
+   "neden": "İki maddeyi yineliyor ve “neden birleşmez”i yine söylemiyor. Taşınacak cümle değerli: iki ekseni tek doğru cümlede birleştiriyor."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Bir borcu kapatalım, 1. paragrafın ilk cümlesi (satır 94)",
+   "alinti": "Tanımların hemen işe yaradığı bir yer var.",
+   "karar": "Çıksın; bölüm hatırlatmayla başlasın: yükseklik = en kötü girdide karşılaştırma sayısı, yapraklar = olası çıktılar.",
+   "neden": "Okura hiçbir şey söylemiyor; boşalan yer, bölümde eksik olan “yükseklik neyi ölçer” cümlesine lazım."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Bir borcu kapatalım, son paragraf (satır 106)",
+   "alinti": "O söz duruyor: burada kurulan şey, argümanın asimptotik adımıdır",
+   "karar": "Çıksın; yerine ispatlanan sonuç yazılsın.",
+   "neden": "Sonuç yerine seri planını anlatıyor. “Yalnız karşılaştırarak sıralayan her algoritma…” cümlesi ise bölümde hiç yok."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "“Borç” sözü: özet alanı, giriş ve bölüm başlığı (satır 8, 22, 92)",
+   "alinti": "formal tanımların bu makaleye bırakıldığını açıkça yazdık. Şimdi borcu ödüyoruz.",
+   "karar": "Girişteki ve özet alanındaki çıksın; bölüm başlığı “Bir borcu kapatalım” kalabilir.",
+   "neden": "Söz verme ve ödeme üç yerde duyuruluyor. Okurun sorusu borç değil, log₂ L adımının neden doğru olduğu."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Sabitler ne zaman yalan söyler, Şekil 2'nin duyurusu (satır 116)",
+   "alinti": "Şekil 2 bu iki kesişimi ve büyüme sınıflarının sıralamasını bir arada gösteriyor.",
+   "karar": "Kısalsın: neye bakılacağını söylesin (kesişimin solunda alttaki eğri n²).",
+   "neden": "Şeklin altyazısı aynı bilgiyi veriyor."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Mülakatta nasıl görünür, 3. paragraf (satır 146)",
+   "alinti": "\"üstel her polinomdan hızlı\" üçlüsü karşılaştırmaların büyük kısmını halleder",
+   "karar": "Çıksın; üçlü yalnız limit testi bölümünde, nedenleriyle dursun.",
+   "neden": "Satır 84'teki cümlenin yinelemesi. Orada olmayan neden burada da yok."
+  },
+  {
+   "tur": "sirada_ne_var",
+   "yer": "Sırada ne var, 1. ve 2. paragraf (satır 152-156)",
+   "alinti": "Artık ölçüyü tanımladık. Sıradaki soru, o ölçüyü özyinelemeli algoritmalara nasıl uygulayacağımız.",
+   "karar": "Tek cümleye insin ya da çıksın: “Kendini çağıran bir algoritmada sayacak tek bir döngü yok; T(n) kendisiyle tanımlanıyor.”",
+   "neden": "İkinci paragraf sıradaki yazının üç yöntemini ve Master Teoremini sayıyor. BOUN 18 de ikinci paragrafında aynı Hanoi ve birleştirmeli sıralama hatırlatmasını yapıyor; okur arka arkaya iki kez okuyor."
+  }
+ ],
+ "sekiller": [
+  {
+   "ad": "o-omega-theta.svg (Şekil 1 — O, Ω ve Θ)",
+   "ogrettigi": "Eşiğin sağında f'nin iki sabit kat arasında kaldığını, solunda ise üst sınırı aşabildiğini; tanımın orası için hiçbir şey söylemediğini.",
+   "kusur": ""
+  },
+  {
+   "ad": "buyume-siniflari-ve-kesisim.svg (Şekil 2 — kesişim ve büyüme sınıfları merdiveni)",
+   "ogrettigi": "1000n ile n²'nin n = 1000'de yer değiştirdiğini ve sınıfların sabitten n!'e doğru sırasını.",
+   "kusur": "Merdivenin okunun ucu yukarı değil sola bakıyor (SVG işaretçisi 90 derece fazla dönüyor). Sol grafikte dikey eksenin adı yok. “Ancak n ≈ 10¹⁷,⁷ dolayında kesişir” yanlış, n ≈ 2,1'de de kesişiyorlar; virgüllü üst simge zor okunuyor. 2ⁿ ile n! sırasının nedeni metinde yok. Alt metin 128 sözcük."
+  }
+ ],
+ "iyi_calisan": [
+  "Tanımın ters sırayla neden boşaldığı (satır 36): sabit n'den sonra seçilirse c = f(n)/g(n) her iddiayı doğru çıkarır. Yazının en güçlü cümlesi; g(n) > 0 koşulu ve bir örnek eklensin, fikir aynen kalsın.",
+  "“c ve n₀, n'den bağımsız olarak, en baştan bir kez seçilir” (satır 38). BOUN 2, 16, 19 ve 25 bu sıraya dayanıyor.",
+  "3n² + 100n + 10 örneği ve n = 9 ile n = 10'da elle denetim (1.153 > 1.134, 1.310 ≤ 1.400). Sayılar küçük, okur kâğıtta izleyebiliyor.",
+  "İkinci tanığın gösterilmesi (113 ve 1) ve “tek bir tanık bulmak yeterlidir; en iyi tanığı aramak gerekmez” cümlesi. Yeni başlayanı gereksiz bir aramadan kurtarıyor.",
+  "n² ≤ c · n'den n ≤ c'ye inen çürütme (satır 58): iki satır, eksiksiz, sayısız fonksiyona taşınabilir.",
+  "n · (2 + (−1)ⁿ) örneği (satır 86): oran 1 ile 3 arasında salınıyor, limit yok, tanıklar yine de var. Testin yeterli olup gerekli olmadığını tek örnekle gösteriyor.",
+  "log₂(n!) için c = 1/4, n₀ = 4 tanığı (satır 100). Sıralama yazısının boş bıraktığı adımı gerçekten kapatıyor; hesap doğru.",
+  "1000n ile n² örneği ve n = 100'deki sayılar (satır 112): sınıf ile gerçek iş arasındaki farkı hemen gösteriyor. BOUN 37 ve 39 buna yaslanıyor.",
+  "log₂ n ile n^0,1 karşılaştırması: 10¹⁵'te 49,8'e karşı 31,6. Asimptotik sıranın hiçbir gerçek girdide görünmeyebileceğini gösteren uç örnek; yalnız 10²⁰ cümlesi düzelsin.",
+  "Şekil 1: f'nin eşikten önce üst sınırı aşması çizimde de var, geometri tutuyor. Soldaki soluk bölge tanımın neden sustuğunu tek bakışta anlatıyor.",
+  "4ⁿ / 2ⁿ = 2ⁿ (satır 128): yanlış sezgiyi adıyla söylüyor, tek bölmeyle yıkıyor.",
+  "Eşitlik işaretiyle n = 2n saçmalığına varma (satır 132). Kural cümlesi düzelirken bu örnek kalsın.",
+  "O, Ω, Θ ile en iyi, en kötü, ortalama durumun iki ayrı soru olduğunun açıkça söylenmesi (satır 134).",
+  "MCS atıfları kesin: kaynakçadaki dokuz tanım, lemma ve sonuç numarasının hepsi, iki alt bölüm adıyla birlikte kaynakla tutuyor."
+ ],
+ "ozet_notu": {
+  "cekirdek": [
+   "İlk cümlede fikir: “bu iş en çok n² gibi büyür” sözü ancak iki sayıyı baştan verebiliyorsan bir şey söyler; n²'nin kaç katını aşmayacak ve hangi girdiden sonra.",
+   "Neden baştan: katı her girdi için yeniden seçebilseydin iddianın içi boşalırdı. n² ≤ kat · n için kat yerine n yazarsın, n² bile “n gibi büyüyor” sayılır.",
+   "İspat bu iki sayıyı göstermektir; bir ikili yeter, en iyisi aranmaz. Bulma yolu: her terimi en büyük kuvvete büyüt ve katsayıları topla.",
+   "Çürütme tersini ister: hangi kat ve başlangıç verilirse verilsin, onu aşan bir girdi bul. n² ≤ kat · n eşitsizliğini n'e bölünce n ≤ kat kalır; hem kattan hem başlangıçtan büyük bir n bunu bozar.",
+   "Yön ayrıdır: O üstten sınırlar, Ω alttan, Θ ikisi birden. “En az O(n²)” bu yüzden boş bir sözdür; en çok n² gibi büyüyenlerin içinde hiç büyümeyen de var.",
+   "Kısa yol: ilk maliyeti ikinciye böl ve orana bak. Oran pozitif bir sayıya yaklaşıyorsa ikisi aynı mertebede, sıfıra iniyorsa ilki daha düşük mertebede. İnip çıkıyorsa test susar, iki sayıya dönersin.",
+   "Aynı kural toplamlarda: n turun her biri en çok beş işlemse toplam 5n'i aşmaz. 1 + 2 + ⋯ + n'de ortak bir üst sayı yok, toplam n² gibi büyür.",
+   "Sınırın türü ile hangi girdilerden söz edildiği iki ayrı bilgidir. “En kötü durumda Θ(n²)” ikisini de söyler; yalnız “O(n²)” ikincisini söylemez."
+  ],
+  "ornek": "3n² + 100n + 10. n ≥ 1 iken 100n ≤ 100n² ve 10 ≤ 10n², toplam en çok 113n²: kat 113, başlangıç 1. Daha küçük bir kat istersen beklersin: 14 kat ancak n = 10'dan sonra yeter (n = 9'da 1.153'e karşı 1.134, n = 10'da 1.310'a karşı 1.400). Karşısına n² ile n: 100 kat dersen n = 101 onu aşar, 10.201'e karşı 10.100; hangi katı verirsen ver aynısı olur. Bu ikili ispatı, çürütmeyi ve kat küçüldükçe başlangıcın uzaklaştığını birlikte gösteriyor. 113'ün nereden geldiği bugün tam metinde yok; önce oraya eklenmeli.",
+  "sinir": "Sınıf, küçük girdide kimin hızlı olduğunu söylemez: 1000n ile n²'de n 1000'in altındayken n² daha az iş yapar (n = 100'de 10.000'e karşı 100.000). Kesişimi bulmak için atılan sabitleri bilmek ya da ölçmek gerekir. “O(n²)” tek başına hangi girdilerden (en kötü, ortalama) söz edildiğini de söylemez.",
+  "sonrakine_birak": "Kendini çağıran bir algoritmanın maliyeti nasıl bulunur: tahmin edip tümevarımla doğrulama, bağıntıyı açma, özyineleme ağacı ve Master Teoremi (18). Ayrıca döngü değişmezi (19), eklemeli ile birleştirmeli sıralamanın gerçek kesişim hesabı (20) ve karar ağacının genel kuramı ile çıktı sayısından alt sınır çıkarma yolu (24). log₂(n!) sonucu özete girecekse yalnız “karşılaştırarak sıralama en kötü girdide n log n mertebesinin altına inemez” cümlesiyle girsin."
+ },
+ "engeller": [
+  "MIT Press'in Introduction to Algorithms tanıtım sayfası (kaynakçadaki bağlantı) 403 verdi, aşılmaya çalışılmadı. Bölüm adı ve iki alıştırma çözümü yayınevinin açık dosyalarından okundu: mitp-content-server.mit.edu altında transition-guide.pdf ve selected-solutions.pdf. Kitabın 3. bölüm metni görülmedi.",
+  "6.046J (Güz 2005) slaytlarının MIT adresi 404 verdi; aynı slaytlar Virginia Üniversitesi'ndeki kopyadan okundu.",
+  "Kayıt sistemindeki CMPE250 izlencesi yalnız tarayıcıda açılıyor ve güncellenebiliyor; metne girmeden önce yeniden bakılmalı."
+ ]
+}

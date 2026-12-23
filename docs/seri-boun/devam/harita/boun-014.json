@@ -1,0 +1,934 @@
+{
+ "seri": "boun",
+ "sira": 14,
+ "slug": "hashing-sabit-zamanin-bedeli",
+ "fikir": "Karşılaştırarak arayan bir yöntem n kayıtta log₂(n + 1) sorunun altını garanti edemez; hash tablosu hücre numarasını anahtardan hesaplayarak ortalamada sabit adıma iner ve bunun bedelini çakışmayla, boş tutulan yerle ve kaybolan sırayla öder.",
+ "gecersiz_kilan": "Anahtarlar hücrelere rastgele gibi düşmüyorsa (bilinen, sabit bir fonksiyona karşı seçilmişlerse ya da m ile ortak bölenli bir adımla ilerliyorlarsa), tablo dolmaya bırakılmışsa ya da her aramada süre garantisi veya sıralı erişim isteniyorsa geçmez.",
+ "soru": "Bir anahtarı ötekilerle kıyaslamadan, kayıt sayısından bağımsız sürede bulmak mümkün mü ve karşılığında ne ödenir?",
+ "cevap": "Mümkün: anahtardan bir hücre numarası hesaplarsın. Farklı anahtarlar aynı hücreye düşebildiği için süre ancak ortalamada, tablo yeterince boş tutulduğunda ve anahtarlar rastgele gibi dağıldığında sabittir; en kötü durumda doğrusaldır ve sıralı sorular pahalıdır.",
+ "terimler": [
+  {
+   "terim": "karşılaştırma modeli",
+   "is": "Algoritmanın anahtarlar hakkında yalnız “küçük mü, eşit mi” sorularının cevabını öğrenebildiği çalışma biçimi; alt sınır yalnız bu biçimde arayanlar için geçerlidir.",
+   "kritik": true
+  },
+  {
+   "terim": "karar ağacı",
+   "is": "Bir algoritmanın sorabileceği bütün soruları ve cevapları tek ağaçta toplar; en derin yaprağı en kötü durumdaki soru sayısını verir.",
+   "kritik": true
+  },
+  {
+   "terim": "doğrudan erişim dizisi",
+   "is": "Anahtarı dizinin indisi olarak kullanır; aramayı tek adıma indirir ama olası her anahtar için bir hücre ister.",
+   "kritik": true
+  },
+  {
+   "terim": "hash fonksiyonu",
+   "is": "Geniş bir anahtar uzayını tablodaki hücre numaralarına indirir; aynı anahtara hep aynı numarayı verir.",
+   "kritik": true
+  },
+  {
+   "terim": "hash tablosu",
+   "is": "Kayıtları, anahtarlarından hesaplanan hücre numarasına göre saklayan ve arayan dizi.",
+   "kritik": true
+  },
+  {
+   "terim": "çakışma",
+   "is": "İki farklı anahtarın aynı hücre numarasını alması; tablonun bir kurala bağlamak zorunda olduğu durum.",
+   "kritik": true
+  },
+  {
+   "terim": "zincirleme",
+   "is": "Aynı hücreye düşen anahtarları o hücreye bağlı bir listede tutar; arama yalnız o listeye bakar.",
+   "kritik": true
+  },
+  {
+   "terim": "açık adresleme ve doğrusal deneme",
+   "is": "Yeri dolu olan anahtarı tablonun içinde sıradaki boş hücreye koyar; arama aynı yolu izler, boş hücrede “yok” der.",
+   "kritik": true
+  },
+  {
+   "terim": "öbeklenme",
+   "is": "Dolu hücrelerin yan yana birikmesi; doğrusal denemede aramanın doluluk arttıkça neden patladığını açıklar.",
+   "kritik": true
+  },
+  {
+   "terim": "yük faktörü",
+   "is": "Anahtar sayısının hücre sayısına oranı; ortalama arama maliyetini ve tablonun ne zaman büyütüleceğini belirler.",
+   "kritik": true
+  },
+  {
+   "terim": "düzgün hash varsayımı",
+   "is": "Her anahtarın her hücreye eşit olasılıkla ve ötekilerden bağımsız düştüğünü kabul eder; “ortalama sabit zaman” sözü buna dayanır.",
+   "kritik": true
+  },
+  {
+   "terim": "evrensel hash ailesi",
+   "is": "İçinden rastgele seçilen fonksiyonun iki farklı anahtarı en çok 1/m olasılıkla çakıştırdığı küme; beklentiyi anahtarlardan alıp senin seçimine bağlar.",
+   "kritik": true
+  },
+  {
+   "terim": "bölme yöntemi",
+   "is": "Anahtarı m'ye bölüp kalanı hücre numarası yapar; hızlıdır, anahtarların adımı m ile ortak bölen taşıyınca bozulur.",
+   "kritik": false
+  },
+  {
+   "terim": "silme işareti",
+   "is": "Boşaltılan hücrenin arama yolunu kesmemesi için bırakılan iz; metin işi anlatıyor, adını (tombstone) vermiyor.",
+   "kritik": false
+  }
+ ],
+ "dayandigi_terimler": [
+  {
+   "terim": "güvercin yuvası ilkesi ve genelleştirilmiş biçimi",
+   "nerede": "BOUN 6"
+  },
+  {
+   "terim": "birebir fonksiyon",
+   "nerede": "BOUN 5"
+  },
+  {
+   "terim": "ağaç, ikili ağaç, yaprak",
+   "nerede": "BOUN 7"
+  },
+  {
+   "terim": "tümevarım",
+   "nerede": "BOUN 4"
+  },
+  {
+   "terim": "mod aritmetiği, grup, ters eleman",
+   "nerede": "BOUN 8"
+  },
+  {
+   "terim": "ikili arama, RAM modeli, en kötü ve ortalama durum, mertebe",
+   "nerede": "BOUN 9"
+  },
+  {
+   "terim": "bağlı liste, işaretçi, dinamik dizi, amortize maliyet",
+   "nerede": "BOUN 10"
+  },
+  {
+   "terim": "ikili arama ağacı, yükseklik, ardıl, öncül, sıralı dolaşma",
+   "nerede": "BOUN 11"
+  },
+  {
+   "terim": "dengeli arama ağacı, B-ağacı, blok",
+   "nerede": "BOUN 12"
+  },
+  {
+   "terim": "heap, heapsort",
+   "nerede": "BOUN 13"
+  },
+  {
+   "terim": "dallanma çarpanı",
+   "nerede": "acilmamis (BOUN 12 ve 13'te yalnız adı geçiyor)"
+  },
+  {
+   "terim": "beklenen değer",
+   "nerede": "acilmamis (tanımı BOUN 36'da)"
+  },
+  {
+   "terim": "aralık sorgusu",
+   "nerede": "acilmamis (BOUN 1 ve 13'te yalnız adı geçiyor)"
+  },
+  {
+   "terim": "kova",
+   "nerede": "acilmamis (BOUN 1, 5, 6 ve 13'te açıklanmadan kullanılıyor)"
+  }
+ ],
+ "gonderme_yapanlar": [
+  {
+   "yazi": "6, 13",
+   "ne_ariyor": "“Çakışma olunca ne yapıyoruz ve maliyeti ne?” sorusunu aynı sözlerle kurup bu yazıya bırakıyorlar.",
+   "korunacak_yer": "“Çakışma olunca ne yapıyoruz?” başlığı ile bu soru cümlesi aynen kalsın."
+  },
+  {
+   "yazi": "5",
+   "ne_ariyor": "Hash fonksiyonunun birebir olamayacağını söylüyor ve hash tablosunu ayrı bir makaleye bırakıyor.",
+   "korunacak_yer": "“Hash fonksiyonu ve kaçınılmaz çakışma” bölümünde birebir olamama gerekçesi."
+  },
+  {
+   "yazi": "15",
+   "ne_ariyor": "Dört içeriği arıyor: karar ağacının arama için kurulması, evrensel aileyle yapılan hamle, anahtarı indis olarak kullanma, zincirleme.",
+   "korunacak_yer": "“Karşılaştırma modelinin duvarı”ndaki üç adım; “Doğrudan erişim dizisi ve alan sorunu”; zincirleme tanımı; evrensel aile paragrafı. BOUN 15 zincire sona eklemeyi şart koşuyor, metin düzelirken bununla çelişmesin."
+  },
+  {
+   "yazi": "16, 17",
+   "ne_ariyor": "BOUN 16 hash'in sırayı feda edip aramayı ucuzlattığını söylüyor; ikisi de “en az L yapraklı ağacın yüksekliği en az log₂ L'dir” adımının burada sezgiye bırakıldığını yazıyor ve ispatı BOUN 17'de veriyor.",
+   "korunacak_yer": "Sıranın kaybı gövdede kalsın. 2^h yaprak adımına burada ispat eklenmesin; “en fazla 2^h yaprak” cümlesi olduğu gibi yeter."
+  },
+  {
+   "yazi": "23, 31, 32",
+   "ne_ariyor": "Doğrudan erişim dizisini burada adı konmuş yapı olarak anıyorlar. BOUN 32 ayrıca bu yazıdan “anahtar zaten bir indise benziyorsa hash'e gerek yok” sözünü aktarıyor.",
+   "korunacak_yer": "“Doğrudan erişim dizisi ve alan sorunu” bölümündeki tanım. BOUN 32'nin aktardığı söz bugün burada yok; bölümün sonuna eklenmeli."
+  },
+  {
+   "yazi": "24",
+   "ne_ariyor": "“Dallanma çarpanını kırmak” sözünü, karar ağacının sezgisel hâlini ve evrensel ailenin “düşman yazı turayı seçemez” fikrini buraya yüklüyor.",
+   "korunacak_yer": "Dallanma paragrafı ile “Beklenti artık girdiler üzerinden değil, hash fonksiyonu seçimi üzerinden alınıyor” cümlesi. B-ağacı düzeltilirken BOUN 24'teki aynı karışıklık da ana oturuma yazılsın."
+  },
+  {
+   "yazi": "35, 36",
+   "ne_ariyor": "Ortalama durum borcunu ve beklenen zincir uzunluğunu buradan alıyorlar; BOUN 36 bir hücredeki beklenen uzunluğu α olarak hesaplıyor.",
+   "korunacak_yer": "Yük faktörü bölümünde α ile 1 + (n − 1)/m ayrımı ve düzgün hash varsayımı. BOUN 36'nın “tek varsayım” sözü yalnız sabit bir hücre için doğru; kayıtlı anahtarın zinciri anahtarların ikişer ikişer bağımsızlığını da ister (ana oturuma not)."
+  },
+  {
+   "yazi": "40",
+   "ne_ariyor": "Örnek sözlü cevap, dağılımı “düzgün ve bağımsız” diye söylüyor ve yük faktörüne, sıranın kaybına dayanıyor.",
+   "korunacak_yer": "Varsayımın tam ifadesi; sıra kaybı paragrafı."
+  }
+ ],
+ "gondermeler": [
+  {
+   "hedef": "BOUN 6 (sayma)",
+   "ne_ariyor": "“Çakışma olunca ne yapıyoruz ve maliyeti ne?” sorusunun orada söz verildiği",
+   "hedefte": "var",
+   "not": "Soru cümlesi aynı sözlerle geçiyor."
+  },
+  {
+   "hedef": "BOUN 6 (sayma)",
+   "ne_ariyor": "Daha büyük kümeden küçüğüne birebir fonksiyon olamayacağı",
+   "hedefte": "var",
+   "not": "Orada koşul da var: hangi anahtarların geleceği önceden bilinmiyor. Bu yazı o koşulu taşımamış."
+  },
+  {
+   "hedef": "BOUN 6 (sayma)",
+   "ne_ariyor": "n! sayısının ve sıralama argümanının malzemesinin hazırlandığı",
+   "hedefte": "var",
+   "not": ""
+  },
+  {
+   "hedef": "BOUN 11 (ikili arama ağaçları)",
+   "ne_ariyor": "⌈log₂(n + 1)⌉ − 1 sınırının tümevarımla kurulduğu",
+   "hedefte": "kismen",
+   "not": "Orada ispatlanan h ≥ log₂(n + 1) − 1. Tavan işareti yalnız bir milyonluk örnekte kullanılıyor; h tam sayı olduğu için fark önemsiz, bir yan cümle yeter."
+  },
+  {
+   "hedef": "BOUN 12 (dengeli arama)",
+   "ne_ariyor": "B-ağacında düğüm başına çok anahtar tutularak tabanın değiştiği",
+   "hedefte": "kismen",
+   "not": "Orada azalan, okunan blok sayısı; karşılaştırma sayısı değil. Bölümün kendisi soruyu “kaç blok” diye değiştiriyor."
+  },
+  {
+   "hedef": "BOUN 9 (karmaşıklık)",
+   "ne_ariyor": "RAM modelinde indisle erişimin sabit zamanlı sayıldığı",
+   "hedefte": "var",
+   "not": ""
+  },
+  {
+   "hedef": "BOUN 9 (karmaşıklık)",
+   "ne_ariyor": "“Ortalama durum bir dağılım varsayımıdır; varsayım sana ait değilse garanti de değildir” uyarısı",
+   "hedefte": "kismen",
+   "not": "İlk yarısı BOUN 9'da. “Girdiyi sen seçmiyorsan savunamazsın” yarısı BOUN 11'in yükseklik bölümünde; gönderme ona da yapılmalı."
+  },
+  {
+   "hedef": "BOUN 5 (kümeler)",
+   "ne_ariyor": "Birebir olmamanın ne demek olduğu",
+   "hedefte": "var",
+   "not": ""
+  },
+  {
+   "hedef": "BOUN 8 (cebirsel yapılar)",
+   "ne_ariyor": "Mod aritmetiğinin grup yapısı",
+   "hedefte": "var",
+   "not": "Var, ama k mod m'de iş görmüyor. Aynı yazıdaki ters eleman, evrensel ailede a ile çarpmanın neden anahtarları karıştırmadığını açıklar."
+  },
+  {
+   "hedef": "BOUN 10 (temel yapılar)",
+   "ne_ariyor": "Bağlı listede baştan eklemenin sabit zamanlı olduğu",
+   "hedefte": "var",
+   "not": "Maliyet tablosunda. Şekil 2 ve BOUN 15 ise sona ekliyor."
+  },
+  {
+   "hedef": "BOUN 10 (temel yapılar)",
+   "ne_ariyor": "Yeniden boyutlandırmanın amortize muhasebesi ve iki eşiğin ayrılması",
+   "hedefte": "var",
+   "not": "Muhasebe aynı, taşıma işi farklı: burada her anahtarın hücresi yeniden hesaplanır."
+  },
+  {
+   "hedef": "BOUN 1 (bilimsel mülakat)",
+   "ne_ariyor": "Hash tablosu üstünden yürüyen üç soruluk takip zinciri",
+   "hedefte": "var",
+   "not": "Üç soru aynı sözlerle orada; sözlü mülakat biçimine ait."
+  },
+  {
+   "hedef": "BOUN 13 (heap)",
+   "ne_ariyor": "Heap ve heapsort",
+   "hedefte": "var",
+   "not": ""
+  },
+  {
+   "hedef": "BOUN 15 (sıralama)",
+   "ne_ariyor": "Aynı duvarın sıralama için kurulacağı ve zincirlerin geri döneceği",
+   "hedefte": "var",
+   "not": ""
+  }
+ ],
+ "bosluklar": [
+  {
+   "tur": "yanlis_iddia",
+   "onem": "yuksek",
+   "yer": "Ortalama sabit zaman hangi varsayıma dayanır?, son paragraf",
+   "alinti": "Burada kurduğumuz zincirlemeli ve doğrusal denemeli tabloların en kötü durum garantisi yoktur; olan, girdiden bağımsız hâle getirilmiş bir beklentidir.",
+   "sorun": "Paragraf, rastgele seçilen evrensel fonksiyonun iki tabloya da sabit beklenen maliyet verdiğini söylüyor. Gösterilen tek şey, iki anahtarın çakışma olasılığının en çok 1/m olması; bu bir zincirin uzunluğunu sınırlar. Doğrusal denemede ise arama yalnız kendi hücresine düşenlere değil, yan yana dolu hücrelerin hepsine bakar. Komşu hücrelere düşenler de yolu uzatır ve iki anahtarlık çakışma sınırı bunu tutmaya yetmez.",
+   "kanit": "Pagh, Pagh ve Ružić, Teorem 1: tam bu aileyle öyle sabit bir anahtar kümesi var ki eklemelerin beklenen toplamı n log n mertebesinde, yani anahtar başına ortalama maliyet sabit kalmıyor, log n ile büyüyor; aynı makale beşli bağımsızlığın sabit maliyete yettiğini ispatlıyor (https://arxiv.org/abs/cs/0612055). Pătraşcu ve Thorup: evrensellik zincirlemede sabit beklenen süreye yeter, doğrusal denemede yetmez (https://arxiv.org/abs/1302.5127). Kendi denemem, yarı dolu tabloda iki anahtar aralığı: n ≈ 250 için 1,56, n ≈ 10⁶ için 1,90 deneme; tam rastgele yerleşimde 1,50. Fark küçük, ölçüm gürültülü; dayanak teoremdir.",
+   "oneri": "Sonucu zincirlemeye bağla: “Zincirlemede, düşman anahtarları seçse bile hangi h'yi seçtiğini bilmediği sürece beklenen maliyet sabittir. Doğrusal denemede bu aile tek başına yetmez; orada yolunu komşu hücrelere düşenler de uzatır, daha güçlü bir rastgelelik gerekir.” Son cümle de şöyle ayrılsın: iki tablonun da en kötü durum garantisi yok, girdiden bağımsız sabit beklenti zincirlemeye ait. Pagh ve arkadaşları Kaynakça'ya girsin."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "yuksek",
+   "yer": "Hash fonksiyonu ve kaçınılmaz çakışma, 2. paragraf; Sesli anlat kutusu da yineliyor",
+   "alinti": "Yani h(a) = h(b) olan a ≠ b anahtarları her zaman vardır. … bu bir sayma gerçeğidir ve kaçınılmazdır.",
+   "sorun": "Güvercin yuvası, olası anahtarların tamamı hakkında konuşur: o uzayda aynı hücreye giden iki anahtar vardır. Tablodaki n anahtarı ise, n ≤ m iken, hiçbir şey çakışmaya zorlamaz. Metin iki yargıyı “kaçınılmaz” sözünde birleştiriyor, kutu da “yani çakışma kaçınılmazdır” diyor. Okur “7 hücreye 6 anahtar koyarsam çakışma zorunlu” diye öğrenir. Pratikte çakışmayı beklemenin iki asıl nedeni ise yazıda yok: hangi anahtarların geleceğini bilmiyorsun ve rastgele düşen anahtarlar sandığından çok erken çakışır.",
+   "kanit": "10, 22, 4, 28, 5, 6 anahtarları k mod 7 ile altı ayrı hücreye gider: 3, 1, 4, 0, 5, 6. Sıklık ayrı bir hesap: 6 rastgele anahtar 7 hücrede 7·6·5·4·3·2/7⁶ = 0,043 olasılıkla çakışmaz; 1.000 hücrede 38 anahtarla, yani tablo %96 boşken, çakışma olasılığı yarıyı geçer (BOUN 6 ve 36'nın √(2d) kuralı 45 anahtar verir, o da yaklaşık %63 eşiğidir; çelişmezler). Anahtarlar baştan belliyse en kötü durumda bile sabit zamanda arayan tablo kurulabiliyor (MIT 6.046J, Lecture 8, “Perfect Hashing”: https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/5e4c05ec33ad4e733c1e6a247f21d1de_MIT6_046JS15_lec08.pdf). BOUN 6 doğru koşulu söylüyor (“Güvercin yuvası ilkesi” bölümü): tabloya hangi anahtarların gireceğini önceden bilmediğimiz için çakışmayı dışlayamayız.",
+   "oneri": "İki cümle ekle: “Bu, olası bütün anahtarlar için geçerli; tabloya koyduğun altı anahtar yedi hücreye çakışmadan da sığabilir. Ama hangi anahtarların geleceğini bilmiyorsan buna güvenemezsin, üstelik çakışma erken gelir: anahtarlar rastgele düşüyorsa, 1.000 hücrede daha 38 anahtar varken en az bir çakışma ihtimali yarıyı geçer.” Doğum günü ilkesine sayma makalesiyle tek sözle bağlan, hesap orada kalsın. “Kaçınılmaz” sözcüğü bu koşulla dursun; BOUN 13 ve 36 onu anıyor."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "yuksek",
+   "yer": "Karşılaştırma modelinin duvarı, sonuç paragrafı",
+   "alinti": "karşılaştırma modelinde hiçbir arama algoritması en kötü durumda logaritmadan hızlı olamaz.",
+   "sorun": "İspatlanan, en kötü durumun sınırı. Hash tablosunun en kötü durumu ise doğrusal, yani bu ölçüde ağacın gerisinde; üstünlüğü ortalamada. Yazı ortalamada da karşılaştırmayla sabite inilemeyeceğini söylemediği için iki farklı ölçü yan yana geliyor ve “duvarı aştık” sonucu kurulamıyor. “Ağacın en kötüsü log n, hash tablosununki n; duvarı aşan hangisi?” diye soran okur cevabı bulamaz.",
+   "kanit": "Aynı karar ağacı ortalamayı da sınırlar. d soruyla en çok 2^d yaprağa varılır, bu yüzden yaprakların çoğu derindedir: n anahtar eşit olasılıkla aranıyorsa ortalama derinlik log₂ n'nin altına inmez. Bir milyon anahtar için ulaşılabilecek en küçük ortalama 19 + 2·(10⁶ − 2¹⁹)/10⁶ = 19,95 karşılaştırma. Hash tablosu n = m iken ortalama 1–2 öğeye, en kötü durumda bir milyon öğeye bakar.",
+   "oneri": "Sonucun ardına: “Ortalamaya sığınmak da kurtarmaz. Dört soruyla en çok on altı yere varabilirsin; bir milyon anahtarın çoğu yirmi soru derinde kalır. Her biri eşit sıklıkta aranıyorsa ortalama da 19,9'un altına inmez.” Varsayım bölümünün sonunda karşılaştırma açık yazılsın: doğrudan erişim dizisi duvarı en kötü durumda da aşar; hash tablosu ortalamada aşar, en kötü durumda ağacın gerisine düşer."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "yuksek",
+   "yer": "Karşılaştırma modelinin duvarı, dallanma paragrafı",
+   "alinti": "B-ağacında bunu düğüm başına çok anahtar tutarak yapmıştık ve taban değişmişti, ama çarpan hâlâ sabitti.",
+   "sorun": "Bu paragrafta dallanma, tek bir karşılaştırmanın kaç sonuca ayrıldığıdır. B-ağacı bunu değiştirmez; düğümün içinde yine “k < x mi?” diye sorar. Değiştirdiği, bir blok okuyunca kaç yöne ayrılabildiğidir. Cümle okura B-ağacının karşılaştırma sınırını alçalttığını söylüyor; oysa iki yazı önce sorunun “kaç karşılaştırma” değil “kaç blok” olduğu özellikle ayrılmıştı.",
+   "kanit": "Bir milyar anahtarda log₂(10⁹) = 29,9, yani 30 karşılaştırma. Yüz çocuklu düğümde 99 anahtar arasında yer bulmak 7 karşılaştırma ister; beş seviye en çok 35 eder. Okunan blok 30'dan 5'e iner, karşılaştırma inmez. BOUN 12, “Model değişiyor”: dış bellek modelinde maliyet taşınan blok sayısıyla ölçülüyor.",
+   "oneri": "Cümleyi ayrımı kuracak biçimde değiştir: “B-ağacı bu duvarı aşmamıştı. Bir blok okuyunca yüz yöne ayrılıyordu ama bloğun içinde yine karşılaştırıyordu; azalan, okunan blok sayısıydı.” Aynı karışıklık BOUN 24'te de var (“B-ağacının blok başına dallanmayı büyütmesi de … aynı takasın başka yüzleridir”); ana oturuma not."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Yük faktörü: maliyeti belirleyen tek sayı, açık adresleme paragrafı ve tablo",
+   "alinti": "Doğrusal denemede ortalama deneme sayısı için bilinen yaklaşık değerler şunlardır",
+   "sorun": "Yazının en çarpıcı tablosu gerekçesiz geliyor. Paydadaki karenin nereden çıktığı, olmayan bir anahtarı aramanın neden bu kadar pahalı olduğu ve formüllerin burada ispatlanmadığı söylenmiyor. Okur %90'daki 50'yi ezberler, patlamanın nedenini anlatamaz.",
+   "kanit": "Her deneme rastgele bir hücreye gitseydi boş hücre ortalama 1/(1 − α) denemede bulunurdu: yüzde 90 dolulukta 10, yüzde 99'da 100. Doğrusal denemede 50 ve 5.000 çıkmasının nedeni dolu hücrelerin yan yana birikmesi: rastgele düşen anahtar uzun öbeğe daha sık rastlar ve onu bir hücre daha uzatır. İsabetli sütun ayrı bir olgu değil: bir anahtarı aramak, onu eklerken attığın adımları yineler ve o sırada tablo daha boştu. Ekleme formülünün 0'dan α'ya ortalaması tam ½(1 + 1/(1 − α)) ediyor; integralini aldım. Princeton ders notu sonucu Knuth'a bağlıyor (https://www.cs.princeton.edu/courses/archive/fall11/cos226/lectures/34HashTables.pdf, slayt 30).",
+   "oneri": "Tablodan önce iki cümle: öbek neden kendini büyütür; bir anahtarı bulmak neden onu eklerken ödediğin kadar sürer. Tabloya “öbeklenme olmasaydı isabetsiz arama” sütunu ekle: 1,33 · 2 · 4 · 10 · 20 · 100. Formüllerin Knuth'un sonucu olduğu ve burada ispatlanmadığı yazılsın."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Yük faktörü: maliyeti belirleyen tek sayı, tablonun altındaki paragraf",
+   "alinti": "Yarıya kadar dolu bir tabloda ekleme ortalama 2,5 denemedir; yüzde 99 dolu bir tabloda beş bin.",
+   "sorun": "Formül, tablo büyüdükçe yaklaşılan değerdir. 1.000 hücrelik tabloda yüzde 99 doluluk 10 boş hücre demektir; hiçbir arama 991 denemeyi geçemez, “beş bin” orada imkânsız. Tabloyu kendi kodunda deneyen okur metni yanlış bulur.",
+   "kanit": "Knuth'un sonlu tablo toplamını hesapladım, benzetimle de sınadım. Yüzde 99'da isabetsiz arama: 1.000 hücrede 357, 10.000'de 1.741, 100.000'de 3.970, 1.000.000'da 4.859 deneme. Yüzde 90'da 1.000 hücrede 41, 10.000'de 49. Yarı dolu tabloda formül küçük tabloda da tutuyor (1.000 hücrede 2,49). algs4 Önerme M değerleri “~” işaretiyle, yani tablo büyürken geçerli diye veriyor: https://algs4.cs.princeton.edu/34hash/",
+   "oneri": "Tablo başlığına “çok büyük bir tabloda” yaz, cümleyi de değiştir: “Yüzde 99 dolulukta bu sayı 1.000 hücrelik tabloda bile 350'yi geçer, çok büyük tabloda beş bine yaklaşır.” Kutudaki “yaklaşık elli deneme” de büyük tablo koşuluyla doğru."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "İki çakışma çözümü, son paragraf; Şekil 2'nin alt satırı",
+   "alinti": "bu yüzden silinen hücrelere \"burada bir şey vardı\" işareti konur.",
+   "sorun": "Üç şey eksik. Yolun nasıl koptuğu gösterilmiyor. İşaret tek çare gibi anlatılıyor; yazının kendi kaynağındaki kod işaret koymaz, hücreyi boşaltıp öbeğin geri kalanını yeniden yerleştirir. İşaretin bedeli de söylenmiyor: işaretli hücre aramayı durdurmadığı için yük faktörü hiç değişmeden arama uzar.",
+   "kanit": "Örnek tabloda 10 silinip 3. hücre boşaltılınca 31 araması 3. hücrede “yok” der; 31 hâlâ 4. hücrede. Öbek yeniden yerleştirilirse 31 3'e, 4 de 4'e döner (çalıştırdım). 1.000 hücrede hep 500 anahtar dururken rastgele silip ekledim, 200 koşunun ortalaması: işaretle isabetsiz arama 1.000 işlemden sonra 2,5'ten 16,8 denemeye, 2.000 işlemden sonra 80'e çıktı, 5.000 işlemden sonra neredeyse boş hücre kalmadı; yeniden yerleştirmeyle 2,5'te kaldı. Kod: https://algs4.cs.princeton.edu/34hash/LinearProbingHashST.java.html (delete). Python'ın dict'i ise işaret kullanıyor: https://github.com/python/cpython/blob/main/Objects/dictobject.c",
+   "oneri": "31'in kayboluşunu aynı örnek üzerinde üç cümleyle yürüt. Ardına iki çareyi bedelleriyle yaz: işaret koymak ucuzdur ama işaretler birikir ve tablo arada bir yeniden kurulur; öbeğin kalanını yeniden yerleştirmek tabloyu temiz tutar, silmeyi pahalılaştırır. Şekil 2'deki “silme işaret ister” sözü ve alt metindeki karşılığı “silme arama yolunu koparabilir” olsun."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Ortalama sabit zaman hangi varsayıma dayanır?, 2. paragraf; kullanıldığı yer bir önceki bölüm",
+   "alinti": "hash fonksiyonu anahtarları hücrelere düzgün dağıtır.",
+   "sorun": "“Düzgün dağıtır” iki türlü okunur. Eşit paylaştırır sanan okur, n = m iken her hücreye bir anahtar düşmesini bekler ve zincirin neden 2 çıktığını anlayamaz. Kastedilen, her anahtarın her hücreye 1/m olasılıkla ve ötekilerden bağımsız olarak düşmesi. “Bağımsız” sözü de eksik: bütün anahtarları aynı rastgele hücreye gönderen fonksiyonda da her anahtar tek tek düzgündür ama hepsi çakışır. Bir önceki bölümün “maliyeti belirleyen tek büyüklük” cümlesi ancak bu varsayımla doğru; varsayım ise ondan sonra geliyor.",
+   "kanit": "1.000 anahtarı 1.000 hücreye rastgele attım (2.000 deneme): ortalama 368 hücre boş, 264 hücrede iki ya da daha çok anahtar, en uzun zincir 5,5. Aynı yük faktörüyle iki uç: 3, 10, 17, 24, 31 k mod 7'de tek zincir; 0, 1, 2, 3, 4 beş ayrı hücre. CLRS'in resmî çözümleri varsayımı “bağımsız” kaydıyla kullanıyor ve iki anahtarın çakışmasını 1/m alıyor (https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/11599/selected-solutions.pdf, s. 11-1). BOUN 40 da “düzgün ve bağımsız” diyor.",
+   "oneri": "Varsayımı Yük faktörü bölümünün başına al ve tam yaz: “Her anahtarın, ötekilerden bağımsız olarak, m hücrenin her birine eşit olasılıkla düştüğünü varsayalım (uniform hashing assumption).” Ardına: “Bu, her hücreye bir tane düşer demek değil; 1.000 anahtarı 1.000 hücreye atınca ortalama 368'i boş kalır.” Şimdiki yerinde yalnız varsayımın hangi durumda tutmadığı kalsın."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Yük faktörü: maliyeti belirleyen tek sayı, zincirleme paragrafı",
+   "alinti": "Rastgele bir hücredeki zincirin beklenen uzunluğu ise α = n/m = 1'dir.",
+   "sorun": "2 ile 1 yan yana duruyor, hangisinin hangi soruyu cevapladığı söylenmiyor. Tabloda olmayan bir anahtar rastgele bir hücreye düşer, baktığı zincir ortalama α uzunluktadır; kayıtlı bir anahtar ise uzun zincirlerde daha sık bulunur. “En fazla iki öğeye bakar” da ortalamayı değil üst sınırını veriyor: anahtar zincirin sonunda olmak zorunda değil.",
+   "kanit": "Örnek tabloda hücre başına 6/7 = 0,86 anahtar var, ama 10, 22, 31, 4, 15, 28'in kendi zincirleri 2, 2, 2, 1, 2, 1 uzunlukta; ortalaması 1,67. İsabetli aramada bakılan öğe ortalama 1 + (n − 1)/(2m): n = m = 1.000 için 1,4995, benzetimde 1,499.",
+   "oneri": "Önce örnekteki 0,86 ile 1,67'yi göster, sonra formülleri ver: “Olmayan bir anahtarı arayan ortalama α öğe görür. Kayıtlı bir anahtarın zincirinde ise en az kendisi vardır; oradan 1 + (n − 1)/m çıkar. Zinciri sonuna kadar okuman gerekmediği için ortalama bakılan öğe bundan azdır, n = m iken yaklaşık 1,5.”"
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Ortalama sabit zaman hangi varsayıma dayanır?, evrensel aile paragrafının sonu",
+   "alinti": "Buradan tablodaki bir anahtarın bulunduğu zincirin beklenen uzunluğunun 1 + (n − 1)/m ile sınırlı olduğu doğrudan çıkar.",
+   "sorun": "Atlanan iki adım var. n − 1 ayrı olasılığın toplanabilmesi, olaylar birbirine bağlıyken de geçerli olan bir kurala, beklenen değerin doğrusallığına dayanıyor; adı geçmiyor. Ailenin neden en çok 1/m verdiği de söylenmiyor. Okur iki sonucu inanarak geçer ve hemen ardından gelen “Beklenti artık girdiler üzerinden değil” cümlesi soyut kalır.",
+   "kanit": "p = 37, m = 7 için 1.332 (a, b) çiftinin hepsini saydım. 10 ile 31, k mod 7'de her zaman çakışır; burada yalnız 160 seçimde çakışıyor: 160/1.332 = 0,120 ≤ 1/7 = 0,143. k mod 7'de tek zincire düşen 3, 10, 17, 24, 31 için bir anahtarın beklenen zinciri 5'ten 1,48'e iniyor. Neden: p asal ve a sıfırdan farklı olduğu için iki farklı anahtar mod p'de ayrı kalır, çakışma yalnız son “mod m” adımında doğar. MIT notu zincir sonucunu gösterge değişkenlerinin toplamıyla ispatlıyor: https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/ce9e94705b914598ce78a00a70a1f734_MIT6_006S20_lec4.pdf, s. 4.",
+   "oneri": "10 ile 31 örneğini yazıya koy: “Fonksiyonu sabitlersen bu ikisi hep çakışır; a ile b'nin 1.332 olası seçiminin yalnız 160'ında çakışır.” Sonra zincir: 10'un zincirinde önce kendisi var, öteki her anahtar en çok 1/m olasılıkla katılır, bu katkılar toplanır. Toplamanın bağımlı olaylarda da geçerli olduğu bir yan cümleyle söylensin, ispatı olasılık makalesine kalsın."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Ortalama sabit zaman hangi varsayıma dayanır?, evrensel aile paragrafının başı",
+   "alinti": "Evrensel hash ailesi, u'dan büyük bir p asalı için h_{a,b}(k) = ((a·k + b) mod p) mod m biçimindeki fonksiyonların kümesidir",
+   "sorun": "Tanım ile örnek yer değiştirmiş. Evrensel olmak, içinden rastgele seçilen fonksiyonun iki farklı anahtarı en çok 1/m olasılıkla çakıştırması demektir; bu formül o özelliği taşıyan ailelerden biri. Okur formülü tanım diye ezberler, asıl fikri “bu ailenin bir özelliği” sanır. BOUN 15 ve 24'ün döndüğü şey formül değil, bu fikir.",
+   "kanit": "MIT 6.046J, Lecture 8, s. 2: bir aile, iki farklı anahtarın çakışma olasılığı en çok 1/m ise evrensel sayılıyor; notlar birkaç örnek aile veriyor, bu formül onlardan biri (https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/5e4c05ec33ad4e733c1e6a247f21d1de_MIT6_046JS15_lec08.pdf).",
+   "oneri": "Sırayı çevir: “İçinden rastgele seçtiğin h, iki farklı anahtarı en çok 1/m olasılıkla çakıştırıyorsa bu fonksiyon ailesine evrensel (universal) denir. Bilinen bir örneği: …”"
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Ortalama sabit zaman hangi varsayıma dayanır?, bölme yöntemi paragrafı",
+   "alinti": "mod aritmetiğinin bir grup yapısı olduğunu biliyoruz; buradaki iş de o yapının doğal kullanımıdır.",
+   "sorun": "k mod m yalnız kalan alır; grubun işlemi, birim elemanı ya da tersi hiç kullanılmıyor. Okur bölme yönteminin “grup olduğu için” iyi dağıttığını sanır. Cebirin gerçekten iş gördüğü yer birkaç paragraf aşağıdaki evrensel aile ve orada anılmıyor.",
+   "kanit": "BOUN 8 gereken aracı kuruyor: 5 asal olduğu için 2 · 3 ≡ 1 (mod 5), ama 2 · x ≡ 1 (mod 6) çözümsüz. Evrensel ailede a ile çarpmanın iki farklı anahtarı birbirine karıştırmaması buna dayanıyor. Bütün a ve b'leri sayarak denedim (m = 7, anahtarlar 0 ile 18): p = 37'de çakışma oranı %12,0, asal olmayan p = 36'da %48,6.",
+   "oneri": "Bu cümle çıksın. Göndermeyi evrensel aileye taşı: “p asal, a sıfırdan farklı; cebirsel yapılar makalesinden biliyoruz ki bu durumda a ile çarpmanın geri dönüşü var. İki farklı anahtar mod p'de aynı sayıya düşmez.”"
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Ortalama sabit zaman hangi varsayıma dayanır?, bölme yöntemi paragrafı",
+   "alinti": "m, saklanan anahtarların simetrilerine denk düşerse dağılım bozulur.",
+   "sorun": "“Simetri” kaynaktaki sözün çevirisi ve burada ne olduğu açıklanmıyor. Okur hemen ardından gelen “2'nin ve 10'un kuvvetlerinden uzak bir asal” kuralını ezberler, kendi anahtarları için hangi m'nin kötü olacağını çıkaramaz. “İyi çalışır” sözü de koşulsuz; kaynak bunu anahtarların zaten düzgün dağılmasına bağlıyor.",
+   "kanit": "Anahtarlar hep d'nin katıysa k mod m yalnız m/ebob(d, m) hücreye uğrar. 8'in katı olan 100 anahtarla çalıştırdım: m = 128'de 16 hücre dolu, en uzun zincir 7; m = 127'de 100 hücre dolu, her zincir 1. 1.000'er artan 500 sipariş numarası m = 1.000'de tek hücrede birikiyor, m = 997'de 500 ayrı hücreye gidiyor. Kaynağın kaydı: https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/ce9e94705b914598ce78a00a70a1f734_MIT6_006S20_lec4.pdf, s. 3.",
+   "oneri": "“Simetri” yerine ortak adımı anlat: “Anahtarların 8'er 8'er artıyorsa ve 128 hücren varsa yalnız 16 hücre dolar; 127 hücren varsa anahtarlar bütün hücrelere yayılır. m, anahtarların adımıyla ortak bölen taşımamalı; asal m bunu neredeyse her adım için sağlar.” 2 ve 10'un kuvvetleri de buradan açılsın: m = 2^r yalnız son r biti, m = 10^r yalnız son r basamağı okur."
+  },
+  {
+   "tur": "kaynaksiz_iddia",
+   "onem": "orta",
+   "yer": "Ortalama sabit zaman hangi varsayıma dayanır?, bölme yöntemi paragrafı",
+   "alinti": "Pratikte kullanılan en yaygın fonksiyon bölme yöntemidir: h(k) = k mod m.",
+   "sorun": "Kaynak bunu yalnız tam sayı anahtarlar için söylüyor. Bugünkü kitaplıklar ise ayrılıyor: Java'nın HashMap'i ve Python'ın dict'i hücre sayısını 2'nin kuvveti tutar, yani yazının “uzak dur” dediği sayı. Bunun bir telafisi var; yazı söylemediği için JDK kaynağını açan okur kuralın çiğnendiğini görür, nedenini bulamaz.",
+   "kanit": "OpenJDK HashMap: kapasite 2'nin kuvveti, hücre (n − 1) & hash, öncesinde üst bitler alt bitlere karıştırılıyor (https://github.com/openjdk/jdk/blob/master/src/java.base/share/classes/java/util/HashMap.java). CPython dict: son i bit alınıyor, çakışınca deneme sırasına hash'in öbür bitleri katılıyor (https://github.com/python/cpython/blob/main/Objects/dictobject.c). .NET Dictionary ise asal boyut seçiyor (https://github.com/dotnet/runtime/blob/main/src/libraries/System.Private.CoreLib/src/System/Collections/Generic/Dictionary.cs). Üçü de 23 Aralık 2026'da ana dalda okundu. algs4 “tam sayılar için” kaydını koyuyor: https://algs4.cs.princeton.edu/34hash/",
+   "oneri": "“Tam sayılar için en bilinen seçenek bölme yöntemidir” de. Ardına tek cümle: “Java ve Python hücre sayısını 2'nin kuvveti seçer, çünkü kalan almak o zaman son bitleri okumaktan ibarettir; dışarıda kalan üst bitleri ayrıca hesaba katarlar.” Böylece asal önerisi koşuluyla anlaşılır: k'yi olduğu gibi kullanıyorsan."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "İki çakışma çözümü, açık adresleme paragrafı",
+   "alinti": "Bu yaklaşımda tablo boyutu saklanan öğe sayısından büyük olmak zorundadır.",
+   "sorun": "Nedeni yok; “eşit neden yetmez?” sorusu açık kalıyor. Olmayan bir anahtarı arayan ancak boş hücrede durur, hiç boş hücre yoksa arama kendiliğinden durmaz. Son hücreden sonra 0'a geçildiği de ne metinde ne şekilde söyleniyor.",
+   "kanit": "Örnek tabloda 21 aranınca (21 mod 7 = 0) yedi hücrenin hepsi gezilir ve arama yalnız 6. hücre boş olduğu için biter; çalıştırdım. algs4 kodunda sıradaki hücre (i + 1) % m ve tablo yarıyı geçmeden büyütülüyor: https://algs4.cs.princeton.edu/34hash/LinearProbingHashST.java.html",
+   "oneri": "İki cümle: “Sona gelince 0'dan sürdürürsün: sıradaki hücre (i + 1) mod m'dir. Olmayan bir anahtarı arayan ancak boş hücrede durur, bu yüzden en az bir hücre hep boş kalmalı.” 21 araması örnek olarak yürüsün; tablonun neden dolmadan büyütüldüğünü de hazırlar."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Yük faktörü: maliyeti belirleyen tek sayı, yeniden kurma paragrafı",
+   "alinti": "n büyüdükçe m'yi büyütür, tabloyu yeni boyuta göre yeniden kurarsın. Bu, dinamik dizideki muhasebenin aynısıdır",
+   "sorun": "Muhasebe aynı, iş aynı değil. Dizide elemanlar olduğu sırayla kopyalanır; burada hücre numarası m'ye bağlı olduğu için her anahtarın yeri yeniden hesaplanır. Dinamik diziyi hatırlayan okur hücreleri kopyalamayı düşünür ve anahtarları bulunmaz hâle getirir. “Amortize sabit” de tek başına eksik: yeni anahtar eklemeden önce aranır, bu aramanın bedeli beklenen değerdir.",
+   "kanit": "10, m = 7'de 3. hücrede, m = 14'te 10. hücrede aranır; 22 için 1 ve 8. Hücreler olduğu gibi kopyalansaydı ikisi de bulunamazdı. MIT notu sonucu “beklenen ve amortize” birlikte veriyor (https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/ce9e94705b914598ce78a00a70a1f734_MIT6_006S20_lec4.pdf, s. 4); yazının Kaynakça'sı da öyle, gövdesi değil.",
+   "oneri": "“10'un yeri 7 hücrede 3'tü, 14 hücrede 10. Bu yüzden büyütmek kopyalamak değildir: her anahtarın hücresi yeni m ile yeniden hesaplanır.” Ardından: tek bir ekleme bütün tabloyu taşıyabilir, bedel öncekilere yayılır; söz verilen, işlem dizisinin beklenen toplamıdır."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "İki çakışma çözümü, son paragraf",
+   "alinti": "Zincirleme ek bellek ister (düğüm başına işaretçi) ama tablo dolulukla birlikte bozulmaz",
+   "sorun": "Zincirleme de doldukça yavaşlar; yalnız patlamaz, orantılı uzar. Cümle, hemen sonraki bölümün “α'yı sabit bir bantta tutmak zorundasın” kuralını zincirleme için gereksiz gösteriyor. Aynı cümlenin açık adresleme için verdiği “pratikte hızlıdır” yargısı da yük koşulu istiyor.",
+   "kanit": "1.000 hücrede 10.000 anahtar: isabetsiz arama ortalama 10, isabetli arama 1 + 9.999/2.000 = 6,0 öğeye bakar. Yüzde 90 dolulukta isabetsiz arama zincirlemede ortalama 0,9 öğe, doğrusal denemede büyük tabloda yaklaşık 50 hücre. Princeton ders notu zincirlemenin yumuşak bozulduğunu, doğrusal denemenin önbellekte üstün olduğunu söylüyor: https://www.cs.princeton.edu/courses/archive/fall11/cos226/lectures/34HashTables.pdf, slayt 35.",
+   "oneri": "“Zincirleme doldukça yavaş yavaş uzar, patlamaz: yükü iki katına çıkarırsan olmayan bir anahtarı aramak da iki katına çıkar.” Bitişik belleğin yararı “tablo yarıyı pek geçmiyorken” koşuluyla yazılsın."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Sesli anlat kutusu; Mülakatta nasıl görünür, 5. paragraf",
+   "alinti": "Hash tablosu karşılaştırma yapmaz, anahtardan bir indis hesaplar",
+   "sorun": "Yazının sonu tersini söylüyor: hücreye varınca anahtarın kendisi karşılaştırılır. Alt sınırdan kurtaran şey karşılaştırma yapmamak değil, indis hesabının tek adımda m yöne ayırması. Bu hâliyle “eşitlik sorduğuna göre yine karşılaştırma modelinde değil misin?” itirazı cevapsız.",
+   "kanit": "Doğrusal denemeli örnek tabloda 4 aranınca önce 4. hücredeki 31 ile, sonra 5. hücredeki 4 ile karşılaştırılır: iki eşitlik sorusu. algs4 zincirlemenin maliyetini doğrudan eşitlik karşılaştırmasıyla sayıyor (Özellik L, https://algs4.cs.princeton.edu/34hash/).",
+   "oneri": "“Hash tablosu yönünü karşılaştırarak bulmaz: hücreyi hesaplar, sonra yalnız orada bulduğu birkaç anahtarla eşitliği denetler.” Eşitlik denetimi paragrafı da ilk gerektiği yere, zincirlemenin tanımına taşınsın: aynı hash aynı anahtar demek değildir, 10 da 31 de 3 verir."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Doğrudan erişim dizisi ve alan sorunu, 1. paragraf; Mülakatta nasıl görünür, 5. paragraf",
+   "alinti": "Aramak, eklemek ve silmek tek indisleme işlemidir — en kötü durumda sabit zaman.",
+   "sorun": "İki koşul düşmüş. Anahtar, makinenin tek adımda işleyebileceği bir sayı olmalı; u hücrenin de başta boşaltılmış olması gerekir, bu da u adımlık bir iştir. Dizgilerde fark büyür: hash değerini hesaplamak her karakteri okumak demektir. Yazı dizgileri sonda anıyor ama “sabit zaman”ın anahtar uzunluğunu sabit saydığını söylemiyor.",
+   "kanit": "MIT 6.006, Lecture 4: en kötü durumda sabit zaman, anahtarın makine sözcüğüne sığması koşuluna bağlanıyor; kurulum ve yer u mertebesinde (https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/ce9e94705b914598ce78a00a70a1f734_MIT6_006S20_lec4.pdf, s. 2 ve 4). Java'da bir dizginin değeri bütün karakterlerinden hesaplanır: “Aa” için 65·31 + 97 = 2.112.",
+   "oneri": "“Anahtar tek bir makine sözcüğüne sığıyorsa” koşulunu ve u adımlık ilk kurulumu ekle. Dizgi cümlesine de: “100 karakterlik bir anahtarın hash'ini hesaplamak 100 karakter okumak demektir. Sabit süre sözü, sürenin tablodaki kayıt sayısıyla büyümediğini söyler; anahtar uzadıkça süre de uzar.”"
+  },
+  {
+   "tur": "sekil_kusuru",
+   "onem": "orta",
+   "yer": "İki çakışma çözümü, zincirleme paragrafı ve Şekil 2",
+   "alinti": "bağlı listede baştan ekleme sabit zamanlıdır; zincire eklemek de öyledir.",
+   "sorun": "Metin zincirin başına ekliyor, Şekil 2 sonuna: 22'den sonra gelen 15 ve 10'dan sonra gelen 31 zincirin arkasında duruyor. Ayrıca sabit zaman yalnız anahtarın tabloda olmadığı biliniyorsa doğru; aynı anahtarı ikinci kez koymamak için önce zincire bakılır.",
+   "kanit": "cakisma-cozumu.svg: 1. hücre 22, 15; 3. hücre 10, 31; ekleme sırası 10, 22, 31, 4, 15, 28. Başa eklense 15, 22 ve 31, 10 olurdu. BOUN 15 sayma sıralamasında zincirlere sona eklemeyi şart koşuyor ve “hash tablosundaki zincirlemenin aynısı” diyor.",
+   "oneri": "Şekil kalsın, metin değişsin: “Önce zincire bakar, anahtar yoksa ucuna bağlarsın. Bağlamak tek işaretçi değişikliğidir, asıl iş bakmaktır; zincirin içindeki sıra cevabı değiştirmez.”"
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Ortalama sabit zaman hangi varsayıma dayanır?, “Kötü haber” paragrafı",
+   "alinti": "hepsi aynı hücreye düşen n anahtarlık bir girdi kümesi vardır. Bu yine bir sayma sonucudur.",
+   "sorun": "Sayma yapılmıyor, “çok büyük”ün ne kadar olduğu da belirsiz. Okur düşmanın böyle bir kümeyi nasıl bulacağını bir örnek üzerinde göremiyor.",
+   "kanit": "Genelleştirilmiş güvercin yuvası (BOUN 6): u anahtar m hücreye dağılınca bir hücreye en az ⌈u/m⌉ anahtar düşer; n tanesi için u > (n − 1)·m yeter. 7 hücrede 5 anahtar için 29 olası anahtar yeter: 0, 7, 14, 21, 28. 32 bitlik anahtarlar 1.000 hücreye dağılınca bir hücreye en az 4.294.968 anahtar düşer. Hesapladım.",
+   "oneri": "Bir örnek ve bir sayım koy: “k mod 7 kullandığını bilen biri 3, 10, 17, 24, 31 gönderir; beşi de 3. hücrede. Başka bir sabit h için de durum aynı: 32 bitlik bütün anahtarlar 1.000 hücreye dağıtılınca en az bir hücreye 4 milyondan çok aday düşer.” Aynı beş anahtar, rastgele seçilen fonksiyonu anlatan paragrafta yeniden kullanılabilir."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "İki çakışma çözümü, yerleşim paragrafı",
+   "alinti": "Bu art arda kayma etkisine öbeklenme (clustering) denir",
+   "sorun": "Öbeklenme kaymanın kendisi değil, dolu hücrelerin yan yana uzun parçalar hâlinde birikmesidir; Şekil 2 de öyle etiketliyor. Asıl önemli yanı, öbeğin kendini büyütmesi, hiç söylenmiyor. Yük faktörü tablosundaki patlama bu yüzden açıklamasız kalıyor.",
+   "kanit": "Örnekte ilk iki anahtardan sonra 1 ve 3 doludur: yeni bir anahtar 4. hücreye 2/7 olasılıkla (hash'i 3 ya da 4 ise), 5. hücreye 1/7 olasılıkla yerleşir. Altı anahtardan sonra 0–5 tek öbektir; hangi hash gelirse gelsin yeni anahtar 6. hücreye gider. Princeton ders notu öbeği bitişik dolu parça diye tanımlıyor, yeni anahtarların büyük öbeklere rastlama eğilimini not ediyor (https://www.cs.princeton.edu/courses/archive/fall11/cos226/lectures/34HashTables.pdf, slayt 28).",
+   "oneri": "“Yan yana dolu hücreler bir öbek (cluster) oluşturur. Öbeğe düşen her anahtar onu bir hücre uzatır; öbek ne kadar uzunsa sıradaki anahtarın ona rastlaması da o kadar olasıdır.” 2/7 ile 1/7 karşılaştırması bunu hemen gösterir. 4'ün kendi yerinden olması örneği aynen kalsın. Yerleşimi anlatırken “üçüncü hücre” yerine “3 numaralı hücre” yaz; numara 0'dan başladığı için o hücre dördüncüdür."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Doğrudan erişim dizisi ve alan sorunu, son paragraf",
+   "alinti": "Sorun ölçüde: n küçük, u devasa.",
+   "sorun": "Ters durum söylenmiyor: anahtarlar zaten küçük ve sık tam sayılarsa hash'e gerek yok, doğrudan erişim dizisi daha basit ve en kötü durumda da sabit. BOUN 32 bu yazıda “anahtar zaten bir indise benziyorsa hash'e gerek yok” dendiğini yazıyor; burada öyle bir cümle yok, gönderme boşa düşüyor.",
+   "kanit": "Yazıda “gerek yok”, “benziyor” ve dengi sözler arandı, bulunamadı. Gönderme: BOUN 32, “Sayfalama: her şeyi eşit boya böl”. BOUN 23 de 0'dan |V| − 1'e numaralı düğümler için aynı yapıyı kullanıyor. Ölçek: 1–50.000 arası çalışan numarası için 8 baytlık 50.000 işaretçi 400 KB eder.",
+   "oneri": "Bölümün sonuna: “u, n'den pek büyük değilse burada durabilirsin. Çalışan numaraların 1 ile 50.000 arasındaysa 50.000 hücrelik dizi 400 kilobayt tutar; anahtar zaten bir indise benziyor, hash'e gerek yok.” Böylece hash'in hangi durumda gerektiği de açık olur."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "orta",
+   "yer": "Karşılaştırma modelinin duvarı, dallanma paragrafı; Şekil 1",
+   "alinti": "dallanma çarpanını sabit olmaktan çıkarabilirsek sınır düşer.",
+   "sorun": "Terim serinin önceki yazılarında tanımlı değil. Yazının dönüm noktası onun üstünde duruyor, Şekil 1 de iki yarısını bu sözle karşılaştırıyor.",
+   "kanit": "Önceki yazılarda “dallanma” arandı: BOUN 12'de İngilizce listede “branching factor”, BOUN 13'te bir kez “dallanma çarpanı tartışması”; ikisinde de açıklama yok. BOUN 24 bu yazıya “dallanma çarpanını kırmak” diye dönüyor.",
+   "oneri": "İlk geçişte: “Bir adımda ayrılabildiğin yön sayısına dallanma çarpanı (branching factor) diyelim: evet/hayır sorusunda 2, dizinin indisinde hücre sayısı kadar.” B-ağacı cümlesi de bu tanımla düzelir."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "orta",
+   "yer": "Ortalama sabit zaman hangi varsayıma dayanır?, sondan bir önceki paragrafın ilk cümlesi",
+   "alinti": "Farkı iyi anlamak gerekiyor, çünkü mülakatta buraya kadar gelen aday azdır.",
+   "sorun": "Yüksek lisans adayı artık sözlü mülakata değil yazılı sınava giriyor. “Aday azdır” sözünün bir dayanağı da yok; farkı açıklamıyor, okuru seçilmiş hissettiriyor.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (23 Aralık 2026): yazılı bilimsel sınav bütün adaylara zorunlu, 12 sorudan 6'sı çözülüyor, veri yapıları ve algoritmalar ileri konular arasında. Sayfada mülakat geçmiyor, adayların başarısına ilişkin bilgi de yok.",
+   "oneri": "Cümle çıksın, paragraf kalın cümleyle başlasın: “Beklenti artık girdiler üzerinden değil, hash fonksiyonu seçimi üzerinden alınıyor.” Hemen ardına 10 ile 31'in sayımı gelsin."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "orta",
+   "yer": "Mülakatta nasıl görünür, başlık ve bölümün tamamı",
+   "alinti": "Seriyi açan bilimsel mülakat makalesinde örnek olarak verilen takip zinciri tam olarak buydu ve şimdi cevaplarını verebiliyoruz.",
+   "sorun": "Bölüm, sözlü mülakatta gelecek soruları sıralıyor; yüksek lisansta o sınav kalktı. İçeriğin yarısından çoğu ise sağlam ve yazının başka yerinde yok: sıranın kaybı, dizgi anahtarlar, eşitlik denetimi. “Sorulabilecek iki ek ayrıntı”, “Sık yapılan üç hata” ve “İngilizce karşılıklar hazır olmalıdır” cümleleri de aynı kalıptan.",
+   "kanit": "Saydım: 292 sözcüğün 64'ü (giriş cümlesi ile ilk iki soru) bir önceki bölümün tekrarı. 117 sözcüklük “neden her yerde hash tablosu kullanmıyoruz” yanıtı ile 57 sözcüklük iki ayrıntı asıl konuya ait; 25 sözcüklük hata listesinin yalnız sonuncusu yeni. Sınav biçimi: https://cmpe.bogazici.edu.tr/graduate/ms-program/ (23 Aralık 2026); örnek soru ve sınavın dili yayımlanmıyor.",
+   "oneri": "Bölüm başlığıyla kalksın. Sıranın kaybı kendi başlığıyla (“Hash tablosu neyi yapamaz?”) gövdede yaşasın; dizgiler ile eşitlik denetimi hash fonksiyonu ve zincirleme bölümlerine taşınsın. Yazılı sınava uyan dört kısa iş, istenirse, onun yerini tutar: altı anahtarı iki tabloya yerleştir, 10'u sil, 31'i ara (çöz); n kayıtta en az ⌈log₂(n + 1)⌉ karşılaştırma gerektiğini göster (ispatla); kayıtlı bir anahtarın zincirinin neden ortalama 1 + (n − 1)/m olduğunu yaz (açıkla); k mod 7 için hepsi aynı hücreye düşen beş anahtar bul (karşı örnek). Tek satırlık İngilizce liste kalabilir, programın dili İngilizce; “uniform hashing assumption” ve “division method” eksik."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Ortalama sabit zaman hangi varsayıma dayanır?, evrensel aile paragrafının ilk cümlesi",
+   "alinti": "Kuramsal çıkış yolu şudur: hash fonksiyonunu sabitleme, rastgele seç.",
+   "sorun": "Seçimin ne zaman yapıldığı söylenmiyor. “Sabitleme” ile “rastgele” yan yana gelince okur, h'nin her çağrıda başka hücre verdiğini sanabilir; öyle olsaydı eklediğin anahtarı bir daha bulamazdın. Aynı anahtarın hep aynı hücreye gitmesi gerektiği yalnız Kaynakça'da geçiyor, gövdede yok.",
+   "kanit": "algs4 iyi bir hash fonksiyonunun ilk gereğini belirlenimci olmak diye sayıyor: eşit anahtarlar aynı değeri vermeli (https://algs4.cs.princeton.edu/34hash/). MIT 6.006 notunda h bir kez seçiliyor, tablo yeni boyuta göre kurulurken yenisi rastgele seçiliyor (https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/ce9e94705b914598ce78a00a70a1f734_MIT6_006S20_lec4.pdf, s. 4, “Dynamic”). Örnek: p = 37, m = 7, a = 2, b = 1 seçilirse 10 her aramada ((2·10 + 1) mod 37) mod 7 = 0. hücreye gider; a = 3, b = 0 seçilseydi 30 mod 7 = 2. hücreye giderdi.",
+   "oneri": "Cümleyi şöyle kur: “Tabloyu kurarken a ile b'yi bir kez rastgele seç, sonra hep o h'yi kullan. Aynı anahtar her zaman aynı hücreye gider; rastgele olan, o hücrenin hangisi olduğudur. Tabloyu büyütürken yenisini seçebilirsin.” Hash fonksiyonunun ilk tanımına da “aynı anahtara hep aynı sayıyı verir” eklensin."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "dusuk",
+   "yer": "Yük faktörü: maliyeti belirleyen tek sayı, zincirleme paragrafı",
+   "alinti": "tablodaki bir k anahtarının bulunduğu zincirin beklenen uzunluğu 1 + (n − 1)/m'dir",
+   "sorun": "“Beklenen” burada ilk kez teknik anlamıyla iş görüyor, tanımı ise 22 yazı sonra geliyor. Günlük dildeki “umulan” diye okunursa ortalama ile garanti arasındaki ayrım kaçar.",
+   "kanit": "BOUN 9 ve 11'de sözcük geçiyor, açıklanmıyor. BOUN 36 beklenen değeri o güne kadar hiçbir yerde tanımlamadığını kendisi yazıyor ve orada tanımlıyor.",
+   "oneri": "İlk geçişte yan cümle: “beklenen, yani aynı deney çok kez yapılsa çıkacak ortalama”. Kuralların ispatı olasılık makalesinde kalsın."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "İki çakışma çözümü, son paragrafın ilk cümlesi",
+   "alinti": "İki yöntemin farkları mülakat sorusudur. Zincirleme ek bellek ister",
+   "sorun": "Sözlü mülakatı bugünün kuralı gibi anıyor, farkın neden önemli olduğunu da söylemiyor.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (23 Aralık 2026): bütün adaylar için yazılı bilimsel sınav; sayfada mülakat geçmiyor.",
+   "oneri": "“İki yöntem bedeli farklı yerde öder” diye başla ya da cümleyi at, karşılaştırma kendi başına yeterli."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Ortalama sabit zaman hangi varsayıma dayanır?, ilk cümle",
+   "alinti": "Şimdi mülakatın asıl ayırt edici sorusuna geliyoruz.",
+   "sorun": "Yüksek lisans adayının önünde sözlü mülakat yok; cümle konuya değil sınav havasına giriş yapıyor.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (23 Aralık 2026): sınav yazılı, 12 sorudan 6'sı çözülüyor.",
+   "oneri": "Çıksın. Bölüm doğrudan “Hash tablosunda arama sabit zamanlıdır” cümlesinin neyi eksik bıraktığıyla açılsın."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Sesli anlat kutusu (Yük faktörü: maliyeti belirleyen tek sayı)",
+   "alinti": "Hash tablosunda sabit zaman hangi varsayıma dayanır, yük faktörü nedir ve en kötü durum nedir? Doksan saniyede anlat.",
+   "sorun": "Doksan saniye ölçüsü sözlü görüşmeden kalma; yüksek lisans adayının sınavı yazılı.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (23 Aralık 2026).",
+   "oneri": "Kutu kalkarsa (kaliplar) ölçü de gider. Kalırsa soru “birkaç cümleyle yaz” biçimini alsın."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "dusuk",
+   "yer": "Karşılaştırma modelinin duvarı, sonuç paragrafı",
+   "alinti": "sıralı dizide ikili arama ve dengeli arama ağacı bu sınıra zaten ulaşıyordu.",
+   "sorun": "Mertebe olarak doğru, sayı olarak değil. Yazı “k < x mi?” ile “k = x mi?”yi ayrı sorular sayıyor; bu sayımla 20'ye ulaşılamaz, dengeli ağaç da en kötü durumda daha derindir.",
+   "kanit": "h evet/hayır sorusuyla ayırt edilebilen anahtar sayısı en çok 2^(h − 1) çıkıyor (f(h) = max(1 + f(h − 1), 2·f(h − 1)), hesapladım); bir milyon anahtar için 21 soru gerekir. Bir adımda küçük, eşit, büyük diye üç sonuç sayılırsa 20 adım yeter, çünkü 2²⁰ − 1 ≥ 10⁶. BOUN 12'ye göre bir milyon anahtarlı AVL ağacı en kötü durumda 27 yüksekliğindedir, yani 28 düğüme bakılabilir.",
+   "oneri": "“…bu sınırla aynı mertebede çalışıyordu” de."
+  },
+  {
+   "tur": "sekil_kusuru",
+   "onem": "dusuk",
+   "yer": "Şekil 1, karsilastirma-duvari.svg",
+   "alinti": "on harfli isimler için bunun yaklaşık on yedi virgül altı terabayt ettiği belirtiliyor",
+   "sorun": "Şekilde “≈ 17,6 TB” koşulsuz duruyor; bu, isim başına tek bit içindir. “u hücre” yazısı yalnız vurgulu hücrenin altında olduğu için o hücrenin adı gibi okunuyor, şeritte hiç indis yok. Soldaki ağaç yalnız “k < x” soruyor: yaprak bir aralık verir, anahtarın orada olup olmadığı ancak eşitlik sorusuyla anlaşılır.",
+   "kanit": "26¹⁰ / 8 = 17,65 · 10¹² bayt; hücre başına 8 baytlık işaretçiyle 1,13 · 10¹⁵ bayt. SVG'de “u hücre” yazısı x = 534'te başlıyor, vurgulu hücre de 534–570 arasında.",
+   "oneri": "“İsim başına 1 bitle bile ≈ 17,6 TB” yaz. Şeridin altına boydan boya bir “u hücre” ölçü çizgisi, uçlara 0 ve u − 1, vurgulu hücreye k koy. Yapraklardan birinin önüne “k = x?” sorusu ekle. Alt metin aynı turda düzelsin."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "dusuk",
+   "yer": "Ortalama sabit zaman hangi varsayıma dayanır?, “teorik bir kaygı değildir” paragrafı",
+   "alinti": "aynı hash değerine sahip anahtarları toplu hâlde üretmek mümkündür ve bu, tabloyu bilerek doğrusal davranmaya zorlar.",
+   "sorun": "Saldırı, tek bir çakışan çift gösterilmeden anlatılıyor. Sonuç da bugünkü iki büyük kitaplık için eksik: Java kalabalıklaşan hücreyi ağaca çeviriyor, Python dizge hash'ini her çalıştırmada rastgele tuzluyor. Okur, bu savunmalardan birinin tam da sonraki paragrafta anlatılan fikir olduğunu kaçırır.",
+   "kanit": "Java'da “Aa” ile “BB” aynı değeri verir: 65·31 + 97 = 66·31 + 66 = 2.112. Bu iki parçadan kurduğum 10 parçalı 1.024 dizginin hepsi aynı değerde çıktı. Java 8'den beri kalabalık hücre dengeli ağaca dönüyor ve en kötü durum doğrusaldan logaritmiğe iniyor (https://openjdk.org/jeps/180). Python'da str hash'i 3.3'ten beri varsayılan olarak rastgele tuzlu (https://docs.python.org/3/reference/datamodel.html, __hash__). Saldırıyı gösteren makale: https://www.usenix.org/legacy/event/sec03/tech/full_papers/crosby/crosby_html/index.html",
+   "oneri": "“Aa” ile “BB”yi hesabıyla koy. Ardına: “Bugün Python dizge hash'ini her çalıştırmada rastgele seçtiği bir tuzla hesaplar; Java ise kalabalıklaşan hücreyi dengeli ağaca çevirip en kötü durumu logaritmaya indirir.” Birincisi bu bölümün, ikincisi dengeli arama makalesinin fikri. Böylece bir sonraki paragrafın “Kuramsal çıkış yolu” sözü de düşer: fonksiyonu çalışma anında rastgele seçmek bugün kullanılan bir yol."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "dusuk",
+   "yer": "Yük faktörü: maliyeti belirleyen tek sayı, yeniden kurma paragrafı",
+   "alinti": "α'yı sabit bir bantta tutmak zorundasın.",
+   "sorun": "Bandın nerede olduğu söylenmiyor. Okur tabloyu gördüğü hâlde “kaçta büyütmeliyim?” sorusuna sayı veremiyor.",
+   "kanit": "Kaynak kodlar, 23 Aralık 2026: Java HashMap varsayılanı 0,75 (zincirleme, https://github.com/openjdk/jdk/blob/master/src/java.base/share/classes/java/util/HashMap.java); CPython dict üçte ikide büyüyor (https://github.com/python/cpython/blob/main/Objects/dictobject.c); algs4'ün doğrusal deneme kodu tablo yarıya ulaşınca ikiye katlıyor, sekizde bire inince yarıya düşürüyor (https://algs4.cs.princeton.edu/34hash/LinearProbingHashST.java.html).",
+   "oneri": "Tablonun altına: “Bu yüzden doğrusal denemeli tablo erken büyütülür: Sedgewick ve Wayne'in kodu bunu yarı dolulukta yapar. Zincirleme daha yükseğe dayanır; Java'nın tablosu 0,75'te büyür.” Yarıda büyütüp sekizde birde küçültmek, iki eşiğin neden ayrıldığına da hazır örnek."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "dusuk",
+   "yer": "Mülakatta nasıl görünür, 4. paragraf",
+   "alinti": "ardıl ve öncül, sıralı gezinme ve aralık sorgusu hash tablosunda desteklenmez",
+   "sorun": "“Aralık sorgusu” serinin hiçbir yerinde açıklanmıyor; “sıralı gezinme” ise BOUN 11'de “sıralı dolaşma” adıyla kurulmuştu. Hash tablosunun verdiği en büyük ödün bu adların arkasında kalıyor.",
+   "kanit": "Önceki yazılarda arama: “aralık sorgu” BOUN 1 ve 13'te yalnız adıyla geçiyor; “sıralı dolaşma (in-order traversal)” BOUN 11'de tanımlı.",
+   "oneri": "Somut soruyla söyle: “fiyatı 100 ile 200 lira arasındaki ürünler” (aralık sorgusu), “bu fiyattan sonraki en ucuz ürün” (ardıl). “Sıralı gezinme” ya BOUN 11'deki adını alsın ya da “bütün anahtarları küçükten büyüğe dökmek” diye açılsın."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Çakışma olunca ne yapıyoruz?, 1. paragraf",
+   "alinti": "anahtar uzayı kova sayısından büyük olduğu sürece hiçbir hash fonksiyonu birebir olamaz",
+   "sorun": "Yazı “kova” ile açılıyor, sonra hep “hücre” diyor; iki sözcüğün aynı şey olduğu söylenmiyor. Seri de bölünmüş: BOUN 5, 6, 13 ve 40 “kova”, bu yazı ile 15 ve 36 “hücre” kullanıyor.",
+   "kanit": "“kova” bu yazıda yalnız ilk paragrafta geçiyor. BOUN 36 “m hücreli bir hash tablosuna”, BOUN 40 “anahtarların kovalara düzgün ve bağımsız dağıldığını” diyor.",
+   "oneri": "İlk geçişte “kova, yani tablonun bir hücresi (bucket)” de, sonrası “hücre” olarak kalsın."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Kısa tanıtım (frontmatter summary)",
+   "alinti": "ortalama sabit zamanın dayandığı varsayım ve evrensel hash ailesiyle en kötü durum savunması",
+   "sorun": "Kısa tanıtım bölüm başlıklarını virgülle diziyor. Son sözü de yanıltıcı: evrensel aile en kötü durumu değiştirmez, metnin kendisi “en kötü durum değişmemiştir” diyor.",
+   "kanit": "docs/seri-ortak/STANDART.md, bölüm 1: kısa tanıtım kartta yazıyı bir iki cümleyle tanıtır. Şimdiki metin sekiz başlık sayıyor.",
+   "oneri": "Öneri: “Karşılaştırarak arayan hiçbir yöntem bir milyon kayıtta 20 sorunun altını garanti edemez. Hash tablosu hücre numarasını anahtardan hesaplayarak bu sınırın dışına çıkar; bedelini çakışmayla, boş tutulan yerle ve kaybolan sırayla öder.”"
+  }
+ ],
+ "hesaplar": [
+  {
+   "alinti": "İkili arama ağaçları makalesinde tümevarımla kurduğumuz ⌈log₂(n + 1)⌉ − 1 sınırı aynı fikrin düğüm sayısıyla yazılmış hâlidir",
+   "yeniden": "h kenar sayısıysa n ≤ 2^(h+1) − 1, yani h ≥ log₂(n + 1) − 1. Karar ağacında n + 1 yaprak için h ≥ log₂(n + 1). Aradaki 1, yaprakların son düğümlerden bir kat aşağıda olmasından gelir.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Bir milyon öğe için bu en az 20 karşılaştırma demektir, çünkü 2¹⁹ = 524.288 yaprak bir milyon bir çıktıya yetmez",
+   "yeniden": "log₂(1.000.001) = 19,93, yukarı yuvarlanınca 20. 2¹⁹ = 524.288 < 1.000.001 ≤ 2²⁰ = 1.048.576.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Anahtarların on harfli isimler olduğunu düşün: 26¹⁰ = 141.167.095.653.376 olası isim var",
+   "yeniden": "26**10 = 141.167.095.653.376.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "her isim için tek bir bit ayırsan bile yaklaşık 17,6 terabayt yer gerekir",
+   "yeniden": "141.167.095.653.376 / 8 = 17.645.886.956.672 bayt = 17,65 · 10¹² bayt (16,05 TiB). Hücre başına 8 baytlık işaretçiyle 1,13 · 10¹⁵ bayt olurdu.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Hash değerleri sırasıyla 3, 1, 3, 4, 1, 0'dır: 10 ile 31 çakışıyor, 22 ile 15 çakışıyor.",
+   "yeniden": "[k % 7 for k in (10, 22, 31, 4, 15, 28)] = [3, 1, 3, 4, 1, 0].",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "10 üçüncü hücreye girer, 22 birinciye, 31 üçüncü dolu olduğu için dördüncüye kayar, 4 dördüncü dolu olduğu için beşinciye kayar",
+   "yeniden": "Doğrusal denemeyi yazıp çalıştırdım: 0–6. hücreler 28, 22, 15, 10, 31, 4, boş. Şekil 2 ile aynı.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "n = m seçersen bu 2 − 1/n, yani neredeyse tam olarak 2'dir",
+   "yeniden": "1 + (n − 1)/n = 2 − 1/n; n = 1.000 için 1,999.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "kayıtlı bir anahtarı arayan arama ortalama en fazla iki öğeye bakar",
+   "yeniden": "Zincirin ortalama yarısına bakılır: 1 + (n − 1)/(2m). n = m = 1.000 için 1,4995; 2.000 koşuluk benzetimde 1,499. “En fazla iki” gevşek bir üst sınır.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Rastgele bir hücredeki zincirin beklenen uzunluğu ise α = n/m = 1'dir.",
+   "yeniden": "n anahtarın her biri o hücreye 1/m olasılıkla düşer: n · (1/m) = 1. Örnek tabloda 6/7 = 0,86.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "| 0,25 | 1,17 | 1,39 | | 0,50 | 1,50 | 2,50 | | 0,75 | 2,50 | 8,50 |",
+   "yeniden": "½(1 + 1/(1 − α)) ve ½(1 + 1/(1 − α)²): 0,25 için 1,167 ve 1,389; 0,50 için 1,5 ve 2,5; 0,75 için 2,5 ve 8,5. 1.000 hücrede kesin isabetsiz değerler 0,50'de 2,49, 0,75'te 8,23.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "| 0,90 | 5,50 | 50,50 | | 0,95 | 10,50 | 200,50 | | 0,99 | 50,50 | 5.000,50 |",
+   "yeniden": "Aynı formüller: 0,90 için 5,5 ve 50,5; 0,95 için 10,5 ve 200,5; 0,99 için 50,5 ve 5.000,5. Kesin isabetsiz değerler 1.000 hücrede 41, 110 ve 357; 10.000 hücrede 49, 181 ve 1.741.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Yarıya kadar dolu bir tabloda ekleme ortalama 2,5 denemedir; yüzde 99 dolu bir tabloda beş bin.",
+   "yeniden": "İlk yarısı doğru: 1.000 hücrede bile 2,49. İkincisi formülün sınırı, 5.000,5; 1.000 hücrede 357, 10.000'de 1.741, 100.000'de 3.970; sonuç tablonun büyüklüğüne bağlı.",
+   "sonuc": "belirsiz"
+  },
+  {
+   "alinti": "doğrusal denemede yüzde doksan dolulukta isabetsiz arama ortalama yaklaşık elli deneme yapar",
+   "yeniden": "½(1 + 1/0,01) = 50,5. 10.000 hücrede 49,2; 1.000 hücrede 41,0. Büyük tablo için doğru.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "herhangi iki farklı anahtarın çakışma olasılığı en fazla 1/m'dir",
+   "yeniden": "p = 37, m = 7, bütün a ve b'ler: 10 ile 31 çifti 160/1.332 = 0,120 ≤ 0,143. p = 36 alınınca 0 ile 18 çifti 612/1.260 = 0,486; asal koşulu gerçekten gerekiyor.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "zincirin beklenen uzunluğunun 1 + (n − 1)/m ile sınırlı olduğu",
+   "yeniden": "Yazının altı anahtarı, p = 37, m = 7: 10'un beklenen zinciri 1,60 ≤ 1 + 5/7 = 1,714. Tek hücreye düşen 3, 10, 17, 24, 31 için 1,48 ≤ 1 + 4/7 = 1,571.",
+   "sonuc": "dogru"
+  }
+ ],
+ "iddialar": [
+  {
+   "alinti": "n öğe saklıyorsak arama işleminin en az n + 1 farklı çıktısı vardır",
+   "kaynak": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/ce9e94705b914598ce78a00a70a1f734_MIT6_006S20_lec4.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "S. 1–2: karşılaştırma modelinde karar ağacının en az n + 1 yaprağı olmalı. Kaynak yüksekliği ağacın düğüm sayısından ⌈lg(n + 1)⌉ − 1 diye sınırlıyor; yazının yaprak sayan sınırı bir fazla ve doğru. BOUN 24 bu farkı açıklıyor. Bakılan tarih 23 Aralık 2026."
+  },
+  {
+   "alinti": "m < u olduğu sürece h birebir olamaz",
+   "kaynak": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/ce9e94705b914598ce78a00a70a1f734_MIT6_006S20_lec4.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "S. 2–3: m < u iken güvercin yuvası gereği aynı değere giden iki farklı anahtar her zaman var. Kaynağın cümlesi de olası anahtarlar hakkında, tablodakiler hakkında değil. Bakılan tarih 23 Aralık 2026."
+  },
+  {
+   "alinti": "Pratikte kullanılan en yaygın fonksiyon bölme yöntemidir",
+   "kaynak": "https://algs4.cs.princeton.edu/34hash/",
+   "durum": "dogrulanamadi",
+   "bulgu": "algs4 modüler hashing'i yalnız tam sayı anahtarlar için en yaygın yöntem diye veriyor. Genel iddiayı taşıyan kaynak bulamadım; OpenJDK HashMap ile CPython dict 2'nin kuvveti boyut, .NET Dictionary asal boyut kullanıyor. Bakılan tarih 23 Aralık 2026."
+  },
+  {
+   "alinti": "Bu yüzden m genellikle 2'nin ve 10'un kuvvetlerinden uzak bir asal sayı seçilir.",
+   "kaynak": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/ce9e94705b914598ce78a00a70a1f734_MIT6_006S20_lec4.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "S. 3: 2 ve 10'un kuvvetlerinden uzak büyük asallar makul seçim diye geçiyor; aynı satırlar yöntemi sezgisel sayıyor ve Python'ın ek karıştırmayla bir türünü kullandığını not ediyor. Bakılan tarih 23 Aralık 2026."
+  },
+  {
+   "alinti": "isabetli arama için ½(1 + 1/(1 − α)), isabetsiz arama ve ekleme için ½(1 + 1/(1 − α)²)",
+   "kaynak": "https://algs4.cs.princeton.edu/34hash/",
+   "durum": "dogrulandi",
+   "bulgu": "Önerme M aynı iki ifadeyi “~” ile veriyor: tablo büyürken yaklaşılan değerler, düzgün hash varsayımı altında. Princeton ders notu (slayt 30) sonucu Knuth'a bağlıyor. Bakılan tarih 23 Aralık 2026."
+  },
+  {
+   "alinti": "bitişik bellek üzerinde çalıştığı için pratikte hızlıdır",
+   "kaynak": "https://www.cs.princeton.edu/courses/archive/fall11/cos226/lectures/34HashTables.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "Slayt 35: doğrusal deneme önbelleği daha iyi kullanır, zincirleme yük artınca daha yumuşak bozulur. Yazı ikinci yarıyı “bozulmaz” diye vermiş. Bakılan tarih 23 Aralık 2026."
+  },
+  {
+   "alinti": "bu yüzden silinen hücrelere \"burada bir şey vardı\" işareti konur",
+   "kaynak": "https://algs4.cs.princeton.edu/34hash/LinearProbingHashST.java.html",
+   "durum": "yanlis",
+   "bulgu": "algs4'ün doğrusal deneme kodu işaret kullanmıyor: delete hücreyi boşaltıyor ve öbeğin kalanını yeniden yerleştiriyor. İşaret, CPython dict'in seçtiği öteki çare; tek çare değil. Bakılan tarih 23 Aralık 2026."
+  },
+  {
+   "alinti": "sabit her hash fonksiyonu için, hepsi aynı hücreye düşen n anahtarlık bir girdi kümesi vardır",
+   "kaynak": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/ce9e94705b914598ce78a00a70a1f734_MIT6_006S20_lec4.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "S. 3: u, n'den çok büyükse her hash fonksiyonunun n uzunluk mertebesinde zincir doğuran bir girdi kümesi var. Yazıdaki güçlü biçim (hepsi tek hücrede) u > (n − 1)·m iken sayımla çıkıyor. Bakılan tarih 23 Aralık 2026."
+  },
+  {
+   "alinti": "aynı hash değerine sahip anahtarları toplu hâlde üretmek mümkündür",
+   "kaynak": "https://algs4.cs.princeton.edu/34hash/",
+   "durum": "dogrulandi",
+   "bulgu": "Java'nın bilinen dizgi fonksiyonu için aynı değeri veren çok sayıda dizgi üretmek alıştırma olarak veriliyor. 1.024 dizgiyle çalıştırdım, hepsi aynı değeri verdi. Bakılan tarih 23 Aralık 2026."
+  },
+  {
+   "alinti": "bu, tabloyu bilerek doğrusal davranmaya zorlar",
+   "kaynak": "https://openjdk.org/jeps/180",
+   "durum": "eskimis",
+   "bulgu": "Java 8'den beri HashMap kalabalık hücreyi dengeli ağaca çeviriyor, en kötü durum logaritmaya iniyor. Python da dizge hash'ini 3.3'ten beri varsayılan olarak rastgele tuzluyor (https://docs.python.org/3/reference/datamodel.html). İddia, savunması olmayan tablolar için geçerli. Bakılan tarih 23 Aralık 2026."
+  },
+  {
+   "alinti": "aileden rastgele seçilen bir h için, herhangi iki farklı anahtarın çakışma olasılığı en fazla 1/m'dir",
+   "kaynak": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/ce9e94705b914598ce78a00a70a1f734_MIT6_006S20_lec4.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "S. 4: p > u asal, a sıfırdan farklı koşuluyla aynı aile ve aynı sınır. Notlar bunu zincir uzunluğuna uyguluyor, doğrusal denemeye değil. Bakılan tarih 23 Aralık 2026."
+  },
+  {
+   "alinti": "olan, girdiden bağımsız hâle getirilmiş bir beklentidir",
+   "kaynak": "https://arxiv.org/abs/cs/0612055",
+   "durum": "yanlis",
+   "bulgu": "Zincirleme için doğru. Doğrusal deneme için değil: Teorem 1'e göre bu aileyle bazı sabit anahtar kümelerinde n eklemenin beklenen toplamı n log n mertebesinde. Beşli bağımsızlık sabit maliyete yetiyor. https://arxiv.org/abs/1302.5127 evrenselliğin zincirlemeye yettiğini, doğrusal denemeye yetmediğini söylüyor. Bakılan tarih 23 Aralık 2026."
+  },
+  {
+   "alinti": "dizgiler için standart yöntem, dizgiyi bir tabana göre büyük bir sayı gibi okuyup mod almaktır",
+   "kaynak": "https://algs4.cs.princeton.edu/34hash/",
+   "durum": "dogrulandi",
+   "bulgu": "algs4 dizgiyi R tabanında bir sayı gibi okuyup mod alan yöntemi veriyor. Java'nın tabanı 31. Python bugün anahtarlı başka bir fonksiyon kullanıyor; “standart” ders kitabı anlamında doğru. Bakılan tarih 23 Aralık 2026."
+  },
+  {
+   "alinti": "mülakatta buraya kadar gelen aday azdır",
+   "kaynak": "https://cmpe.bogazici.edu.tr/graduate/ms-program/",
+   "durum": "eskimis",
+   "bulgu": "Yüksek lisans sayfasında mülakat yok; bütün adaylara yazılı bilimsel sınav zorunlu, 12 sorudan 6'sı çözülüyor. Adayların nerede takıldığına ilişkin bilgi de yok. Bakılan tarih 23 Aralık 2026."
+  },
+  {
+   "alinti": "11. bölüm (Hash Tables — doğrudan erişim tabloları, zincirlemeli hash tabloları ve 11.2'deki analiz, hash fonksiyonları, açık adresleme)",
+   "kaynak": "https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/11599/4e_toc.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "Dördüncü baskının yayıncı içindekiler dosyasında 11. bölüm bu dört başlığı ve pratik kaygılar üzerine beşinci bir başlığı içeriyor. Kitabın metni okunmadı; Kaynakça'daki yayıncı bağlantısı 403 döndü. Bakılan tarih 23 Aralık 2026."
+  },
+  {
+   "alinti": "katalog tanımı \"Hashing\" başlığını içerir",
+   "kaynak": "https://cmpe.bogazici.edu.tr/courses/cmpe250/",
+   "durum": "dogrulandi",
+   "bulgu": "CMPE250 katalog tanımında hashing sayılıyor. Bakılan tarih 23 Aralık 2026."
+  }
+ ],
+ "kaliplar": [
+  {
+   "tur": "giris_hatirlatmasi",
+   "yer": "Çakışma olunca ne yapıyoruz?, 1. paragraf",
+   "alinti": "Sayma makalesinde güvercin yuvası ilkesini kurarken bir söz vermiştik",
+   "karar": "Kısalsın; soru cümlesi aynen kalsın.",
+   "neden": "BOUN 6 ve 13 bu soruyu aynı sözlerle anıyor. Söz verme öyküsü ise okura bir şey öğretmiyor; tek cümlelik hatırlatma yeter. “Faz boyunca” da “şimdiye kadarki arama yapıları” olsun: faz, serinin iç planı."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Çakışma olunca ne yapıyoruz?, 1. paragrafın sonu",
+   "alinti": "sorusudur. Bu makale o sözü ödüyor.",
+   "karar": "Son cümle çıksın.",
+   "neden": "Yazının işlevini duyuruyor, fikri ilerletmiyor."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Çakışma olunca ne yapıyoruz?, 2. paragraf",
+   "alinti": "o sınırı önce ispatlayacağız. Sonra sınırı aşmanın tek yolunu göreceğiz",
+   "karar": "Çıksın.",
+   "neden": "Hemen ardından gelen “anahtarın kendisinden bir adres hesaplamak” sözü yeterince güçlü; o cümle kalsın, duyurusu gitsin."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Karşılaştırma modelinin duvarı ve İki çakışma çözümü, şekillerden önce",
+   "alinti": "Şekil 1 iki dünyayı yan yana koyuyor. … Şekil 2 aynı anahtarları iki çözümde gösteriyor.",
+   "karar": "Neye bakılacağını söyleyen cümleye dönsün.",
+   "neden": "Bugün yalnız şekli duyuruyorlar. Örnek: “Solda her soru iki yöne ayrılır; sağda tek adım doğrudan k hücresine iner.” ve “4'ü iki tabloda bul: solda kendi hücresinde, sağda bir ötede.”"
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Duvar, doğrudan erişim ve yük faktörü bölümlerinin geçiş cümleleri",
+   "alinti": "Bir modeli adlandıralım. … Fikir en kaba hâliyle şudur … Sayılara dökelim … Tablodan çıkan ders tek cümledir",
+   "karar": "Çıksın ya da ardından gelen cümleyle birleşsin.",
+   "neden": "Hepsi sonraki cümleyi haber veriyor; silinince anlam kaybolmuyor."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Hash fonksiyonu ve kaçınılmaz çakışma, 3. paragraf",
+   "alinti": "Kümeler makalesinde bir fonksiyonun birebir olmamasının ne demek olduğunu, sayma makalesinde de bunun neden zorunlu olduğunu kurmuştuk.",
+   "karar": "İlk iki cümle çıksın, “tasarım kararı çakışmayı önlemek değil…” cümlesi kalsın.",
+   "neden": "Bir önceki paragrafın içeriğini iki yazıya atıfla yineliyor; asıl söz üçüncü cümlede."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Ortalama sabit zaman hangi varsayıma dayanır?, bölme yöntemi paragrafının sonu",
+   "alinti": "asal sayı seçilir. Yine de bu bir sezgisel kuraldır.",
+   "karar": "Son cümle çıksın.",
+   "neden": "Aynı paragraf iki cümle önce “Yöntem sezgiseldir … garantisi yoktur” demişti."
+  },
+  {
+   "tur": "kutu",
+   "yer": "Sesli anlat kutusu (Yük faktörü bölümünün sonu)",
+   "alinti": "Hash tablosunda sabit zaman hangi varsayıma dayanır, yük faktörü nedir ve en kötü durum nedir?",
+   "karar": "Çıksın; yerine anlatının içinde tek bir tahmin anı gelsin: “10'u silip hücresini boşalttın. Şimdi 31'i ara; ne olur?”",
+   "neden": "152 sözcüklük cevap yazıyı baştan sona yineliyor, varsayımı ve en kötü durumu da anlatıldıkları bölümden önce söylüyor. “Karşılaştırma yapmaz” ve koşulsuz “kaçınılmazdır” yanlışlarını da taşıyor. 31 sorusu ise okurun gerçekten durup düşüneceği bir yer."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Mülakatta nasıl görünür, ilk iki soru",
+   "alinti": "Sabit zaman derken hangi durumu kastediyorsun? … Anahtarları kim seçiyor? Girdiyi düşman seçiyorsa ne olur?",
+   "karar": "Çıksın.",
+   "neden": "İkisinin de cevabı bir önceki bölümde, daha ayrıntılı. Yeni bir gerekçe ya da örnek eklemiyorlar."
+  },
+  {
+   "tur": "kutu",
+   "yer": "Mülakatta nasıl görünür, üçüncü soru",
+   "alinti": "O hâlde neden her yerde hash tablosu kullanmıyoruz?",
+   "karar": "Soru kalıbından çıkıp gövdeye taşınsın, kendi başlığıyla.",
+   "neden": "Yazının üçüncü bedeli olan sıra kaybı yalnız burada anlatılıyor; sona, bir sınav sorusunun cevabına bırakılmış. İçindeki “karşılaştırma modelinde n log n” sözü BOUN 15'in sonucu; burada “ayrıca sıralaman gerekir” yeter."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Mülakatta nasıl görünür, hata listesi",
+   "alinti": "Sık yapılan üç hata: \"hash tablosu O(1)\" deyip durumu belirtmemek",
+   "karar": "Çıksın; üçüncü madde sıra kaybı paragrafında tek cümle olsun.",
+   "neden": "İlk iki madde metinde uzun uzun anlatıldı. Yalnız “sıralı sanıp aralık sorgusu vaat etmek” yeni."
+  },
+  {
+   "tur": "yapay_merak",
+   "yer": "Ortalama sabit zaman hangi varsayıma dayanır?, 4. paragraf",
+   "alinti": "Kötü haber şu: u, n'den çok büyük olduğu sürece sabit her hash fonksiyonu için",
+   "karar": "İlk üç sözcük çıksın.",
+   "neden": "Cümle onsuz da güçlü: “k mod 7 kullandığını bilen biri 3, 10, 17, 24, 31 gönderir” örneği merakı kendisi kurar."
+  },
+  {
+   "tur": "yapay_merak",
+   "yer": "Ortalama sabit zaman hangi varsayıma dayanır?, ilk cümle ve sondan önceki paragraf",
+   "alinti": "Şimdi mülakatın asıl ayırt edici sorusuna geliyoruz. … Farkı iyi anlamak gerekiyor, çünkü mülakatta buraya kadar gelen aday azdır.",
+   "karar": "Çıksın.",
+   "neden": "Önemi açıklamadan ilan ediyorlar, dayandıkları sınav biçimi de kalktı."
+  },
+  {
+   "tur": "sirada_ne_var",
+   "yer": "Sırada ne var",
+   "alinti": "n! olası çıktı olduğu için hiçbir karşılaştırmalı sıralama n log n'den hızlı olamaz",
+   "karar": "Kısalsın: tek açık soru kalsın.",
+   "neden": "128 sözcükle BOUN 15'in çerçevesini, sonucunu ve gerekçesini önceden veriyor. Öneri: “Aynı ağacı bu kez sıralama için kur: n kaydın kaç farklı dizilişi, yani kaç farklı cevabı var? Sıradaki yazı bu sayının sıralamaya nerede duvar ördüğüne bakıyor.”"
+  }
+ ],
+ "sekiller": [
+  {
+   "ad": "karsilastirma-duvari.svg",
+   "ogrettigi": "Karşılaştırma her adımda iki yönden birini seçtiği için ağaç derinleşir; indis hesabı aynı işi tek adımda, u hücreden birine inerek yapar.",
+   "kusur": "“≈ 17,6 TB”nin isim başına 1 bit için olduğu yazmıyor. “u hücre” yalnız vurgulu hücrenin altında duruyor, şeridin uçlarında 0 ve u − 1 yok. Soldaki sorular yalnız “k < x”; anahtarın bulunduğunu söyleyen eşitlik sorusu görünmüyor. “Dallanma çarpanı” metinde açıklanmadan kullanılıyor."
+  },
+  {
+   "ad": "cakisma-cozumu.svg",
+   "ogrettigi": "Aynı altı anahtar zincirlemede kendi hücresinde kalır, doğrusal denemede birbirini iter: 4 hiç çakışmadığı hâlde 4 numaralı hücreden 5'e kayar ve 0–5 arası tek öbek olur.",
+   "kusur": "Zincirler sona ekliyor, metin başa eklendiğini söylüyor. “Silme işaret ister” tek çare gibi. Son hücreden 0'a dönüş gösterilmiyor. “Tek sayı yük faktörü” sözü düzgün dağılım varsayımına bağlı."
+  }
+ ],
+ "iyi_calisan": [
+  "Karşılaştırma alt sınırının üç adımlık kuruluşu (n + 1 cevap, 2^h yaprak, en uzun yol) ve hemen ardından 2¹⁹ ile bir milyonun kıyaslanması.",
+  "“Karşılaştırma yapılmadığı için alt sınır ihlal edilmiş olmaz; model değişmiştir” cümlesi: okurun en doğal itirazını tek satırda çözüyor.",
+  "Doğrudan erişim dizisinden 17,6 terabayta, oradan “u'yu n mertebesine indir” fikrine giden sıra: hash fonksiyonu hazır tanım olarak değil, bir ihtiyacın çözümü olarak geliyor.",
+  "Aynı altı anahtarın iki yöntemde yürütülmesi ve 4'ün hiç çakışmadan yerinden olması; öbeklenmeyi en iyi kuran örnek, sayıları bozulmasın.",
+  "Doğrusal denemenin üç sonuçlu adımı (bulundu, boş hücre, başka anahtar): silme sorununu ve boş hücre gereğini anlatmak için hazır zemin.",
+  "α'nın iki yöntemde iki ayrı okunuşu: zincirlemede ortalama uzunluk, açık adreslemede doluluk oranı.",
+  "1 + (n − 1)/m'nin formülden önce sözle kurulması: anahtarın kendisi bir öğe, ötekilerin her biri 1/m olasılıkla yanında.",
+  "Yük faktörü tablosu ve “doğrusal değil, patlayarak” sonucu; “belleği tam kullanalım” içgüdüsünün tam burada kırılması.",
+  "Büyütme ile küçültme eşiklerinin neden ayrıldığını tek cümleyle hatırlatan yer.",
+  "“Beklenti artık girdiler üzerinden değil, hash fonksiyonu seçimi üzerinden alınıyor” cümlesi ve düşmanın h'yi bilmemesi koşulu.",
+  "Sıra kaybı paragrafında her işlemin iki yapıdaki maliyetinin tek tek verilmesi; “en kötü durum garantisi” ekseninin ayrıca sayılması.",
+  "Aynı hash değerinin eşitlik demek olmadığı uyarısı; yalnız yeri geç.",
+  "Şekillerin alt metinleri görmeyen okura yerleşimi hücre hücre anlatıyor; Kaynakça her kaynağın hangi iddiayı taşıdığını yazıyor."
+ ],
+ "ozet_notu": {
+  "cekirdek": [
+   "Fikir: aranan anahtarı ötekilerle kıyaslamak yerine, anahtarın kendisinden bir hücre numarası hesaplayıp doğrudan oraya gidersin.",
+   "Neden gerekir: evet/hayır sorusu kalan adayları en çok ikiye böler. Bir milyon kayıtta en kötü durumda 20 soru gerekir; kayıtlar eşit sıklıkta aranıyorsa ortalama da 19,9'un altına inmez. Dizi indisi ise tek adımda istediğin hücreye varır.",
+   "Anahtarı olduğu gibi indis yapmak yer ister: on harfli isimler için, isim başına tek bit ayırsan bile 17,6 terabayt. Anahtarlar küçük ve sık tam sayılarsa bu yol yeter, hash gerekmez; değilse numaraları küçük bir tabloya indiren bir hash fonksiyonu kullanırsın.",
+   "İndirmenin bedeli çakışmadır. Koyduğun birkaç anahtar çakışmayabilir ama hangi anahtarların geleceğini bilmediğin için buna güvenemezsin; rastgele düşen 38 anahtar 1.000 hücrede bile yarıdan fazla ihtimalle çakışır.",
+   "Çakışanları ya hücreye bağlı bir zincirde tutarsın ya da sıradaki boş hücreye koyarsın (doğrusal deneme). İki durumda da hücreye varınca anahtarın kendisini karşılaştırırsın, çünkü aynı numara aynı anahtar demek değildir.",
+   "Maliyeti doluluk belirler. Zincirler yükle orantılı uzar. Doğrusal denemede dolu hücreler birleşip büyüdüğü için arama patlar: yarı dolu tabloda yeni bir anahtara yer bulmak ortalama 2,5 deneme, büyük bir tabloda yüzde 90 dolulukta yaklaşık 50. Bu yüzden tablo dolmadan büyütülür, her anahtarın yeri yeniden hesaplanır ve bu pahalı iş aradaki eklemelere yayılır.",
+   "“Sabit zaman” bir ortalamadır ve anahtarların hücrelere rastgele gibi düşmesini ister. k mod 7 kullandığını bilen biri 3, 10, 17, 24, 31 göndererek hepsini tek hücreye yığar. Fonksiyonu tablo kurulurken rastgele seçer ve anahtarları gönderen bu seçimi bilmezse, zincirlemede ortalama artık hangi anahtarların geldiğine bağlı kalmaz; en kötü durum yine doğrusaldır.",
+   "Hash sırayı yok eder: en küçük kayıt, bir sonraki kayıt ya da bir aralık sorulduğunda bütün tabloyu taramak gerekir. Bunlar ya da her aramada süre garantisi gerekiyorsa dengeli arama ağacı seçilir."
+  ],
+  "ornek": "Yedi hücre, k mod 7 ve sırayla 10, 22, 31, 4, 15, 28. 10 ile 31'in ikisi de 3 numaralı hücreye gider. Zincirlemede aynı hücrede arka arkaya dururlar. Doğrusal denemede 31 4'e kayar; sonra gelen 4 kimseyle aynı numarayı almadığı hâlde 5'e gitmek zorunda kalır. 10'u silip hücresini boşaltırsan 31'i arayan daha ilk adımda boşluğa rastlar ve “yok” der. Tek örnek çakışmayı, öbeği ve silmenin neden dikkat istediğini birlikte gösterir.",
+  "sinir": "Söz verilen ortalama süredir; anahtarlar hücrelere rastgele gibi dağılıyorsa (ya da zincirlemede fonksiyon rastgele seçiliyorsa), tablo dolmadan büyütülüyorsa ve anahtarı işlemek sabit sürüyorsa geçerlidir. En kötü durumda arama doğrusaldır. Tek tek her aramanın süresi önemliyse ya da sıralı sorular geliyorsa dengeli ağaç, anahtarlar küçük ve sık tam sayılarsa doğrudan dizi daha doğru seçimdir.",
+  "sonrakine_birak": "Karar ağacının sıralamaya uygulanışı: n! cevap, n log n sınırı ve anahtarı indis yapan sayma ile radix (BOUN 15). Sıra kaybını anlatırken de “karşılaştırma modelinde n log n” denmesin, “ayrıca sıralaman gerekir” yeter. log₂ L yükseklik adımının ispatı BOUN 17'nin, rastgeleleştirilmiş algoritmaların genel anlatımı BOUN 24'ün, beklenen değerin tanımı ve doğum günü hesabı BOUN 36'nın."
+ },
+ "engeller": [
+  "Kaynakça'daki mitpress.mit.edu bağlantısı otomatik erişime 403 döndü, aşılmadı. CLRS dördüncü baskının bölüm adları yayıncının içindekiler PDF'inden doğrulandı; kitabın metni okunmadı.",
+  "Knuth'un özgün ispatı açılmadı. Formüller algs4 ve Princeton ders notundan, sonlu tablo değerleri kendi hesabım ve benzetimimden.",
+  "Bölümün sayfası sınavın dilini ve örnek soruları yayımlamıyor; yazılı sınava uyan soru önerileri bu yüzden kendi değerlendirmem.",
+  "Evrensel aile ile doğrusal denemenin benzetimi gürültülü ve fark küçük; o bulgu ölçüme değil, Pagh ve arkadaşlarının teoremine dayanıyor."
+ ]
+}

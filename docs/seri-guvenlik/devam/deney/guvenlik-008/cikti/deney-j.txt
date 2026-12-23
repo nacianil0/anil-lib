@@ -1,0 +1,9 @@
+taze klonda origin/feature/fatura-kdv-oran günlüğü: [0 satır]
+yerel dalın günlüğü: b2dff87 feature/fatura-kdv-oran@{0}: branch: Created from refs/remotes/origin/feature/fatura-kdv-oran
+ ! [rejected]        feature/fatura-kdv-oran -> feature/fatura-kdv-oran (remote ref updated since checkout)
+hint: Updates were rejected because the tip of the remote-tracking branch has
+ ! [rejected]        feature/fatura-kdv-oran -> feature/fatura-kdv-oran (remote ref updated since checkout)
+hint: Updates were rejected because the tip of the remote-tracking branch has
+ ! [rejected]        feature/fatura-kdv-oran -> feature/fatura-kdv-oran (remote ref updated since checkout)
+hint: Updates were rejected because the tip of the remote-tracking branch has
+BITTI

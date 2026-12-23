@@ -1,0 +1,1201 @@
+{
+ "seri": "boun",
+ "sira": 36,
+ "slug": "olasilik-ve-istatistik-mulakat-icin-cekirdek",
+ "fikir": "Bir olasılık ya da ortalama, hangi bilgiyle ve hangi dağılım altında hesaplandığı söylenmeden anlam taşımaz; ortalamayı parçaları toplayarak, bağımsızlık aramadan bulursun, sonucun ondan ne kadar uzağa düşeceğini ise ancak varyans ya da katkıların bağımsızlığı gibi ek bir bilgi söyler.",
+ "gecersiz_kilan": "Varsayılan dağılım tutmazsa beklentinin kendisi yanlış çıkar (anahtarları seçen biri hepsini aynı hücreye düşürür); dağılım doğru ama katkılar birbirine bağlıysa beklenti doğru kalır, ona yakın çıkma güveni kaybolur (tek bir atışı yüz kez saymak yine ortalama 50 verir, sonuç ise hep 0 ya da 100'dür).",
+ "soru": "Bir algoritma “ortalamada hızlı”, bir test “yüzde 99 doğru” ise bu iki sayı sana neyi söyler, neyi söylemez?",
+ "cevap": "İkisi de hangi durumun hangi olasılıkla geldiğine bağlıdır: elindeki bilgi değişince olasılık, dağılım değişince ortalama değişir. Ortalama doğru olsa bile tek bir denemenin ona ne kadar yakın çıkacağını söylemez; bunun için varyans ya da bağımsızlık gibi ikinci bir bilgi gerekir.",
+ "terimler": [
+  {
+   "terim": "dağılım",
+   "is": "Bir rastgele değişkenin alabileceği değerlerin ve her birinin olasılığının listesidir; aynı kodun ortalamasının neden değişebildiğini bu liste açıklar. Yazı adını sürekli anıyor ama tanımını vermiyor, düzeltmede burada açılmalı.",
+   "kritik": true
+  },
+  {
+   "terim": "örneklem uzayı ve sonuç (sample space, outcome)",
+   "is": "Deneyin bütün olası sonuçlarını bir kümede toplar; olasılık bu sonuçlara dağıtılır.",
+   "kritik": true
+  },
+  {
+   "terim": "olasılık uzayı (probability space)",
+   "is": "Örneklem uzayı ile sonuçlara dağıtılmış olasılıkları birlikte adlandırır; her hesap önce bu modeli kurar. Yazı adını başlıkta kullanıyor, tanımını vermiyor.",
+   "kritik": false
+  },
+  {
+   "terim": "olay (event)",
+   "is": "İlgilendiğin sonuçların alt kümesidir; olasılığı, içindeki sonuçların olasılıkları toplanarak bulunur.",
+   "kritik": true
+  },
+  {
+   "terim": "koşullu olasılık (conditional probability)",
+   "is": "Yeni bir bilgi gelince uzayı o bilgiye uyan sonuçlara daraltır ve kalan ağırlıkları toplamı 1 olacak biçimde büyütür.",
+   "kritik": true
+  },
+  {
+   "terim": "toplam olasılık yasası",
+   "is": "Bir olayı, başka bir olayın içinde ve dışında kalan iki parçaya ayırıp olasılığını toplar; Bayes kuralının paydasını verir.",
+   "kritik": false
+  },
+  {
+   "terim": "Bayes kuralı (Bayes' rule)",
+   "is": "Bildiğin yöndeki koşullu olasılıktan (hastaysa pozitif) sorulan yöne (pozitifse hasta) geçer.",
+   "kritik": true
+  },
+  {
+   "terim": "duyarlılık ve özgüllük",
+   "is": "Testin hastada pozitif, sağlıklıda negatif çıkma olasılıklarıdır; 1 − özgüllük, yanlış alarm oranıdır.",
+   "kritik": false
+  },
+  {
+   "terim": "taban oranı (base rate)",
+   "is": "Teste bakmadan önceki olasılıktır; burada hastalığın toplumdaki yaygınlığı. Yazı adını kullanıyor, tanımını vermiyor.",
+   "kritik": true
+  },
+  {
+   "terim": "bağımsızlık (independence)",
+   "is": "Bir olayı öğrenmenin ötekinin olasılığını değiştirmemesidir; olasılıkları doğrudan çarpma izni verir.",
+   "kritik": true
+  },
+  {
+   "terim": "ikişerli ve karşılıklı bağımsızlık",
+   "is": "Çiftlerin tek tek bağımsız olmasının bütün grubun bağımsız olmasına yetmediğini ayırır (aynı gün doğan üç kişi).",
+   "kritik": false
+  },
+  {
+   "terim": "rastgele değişken (random variable)",
+   "is": "Her sonuca bir sayı atar; böylece olaylar yerine sayılarla hesap yapılır.",
+   "kritik": true
+  },
+  {
+   "terim": "beklenen değer (expected value)",
+   "is": "Değerlerin olasılıklarıyla ağırlıklandırılmış ortalamasıdır; çok sayıda tekrarın ortalamasının yaklaştığı sayı.",
+   "kritik": true
+  },
+  {
+   "terim": "gösterge rastgele değişkeni (indicator)",
+   "is": "Bir olayı 0 ya da 1'e çevirir; beklentisi olayın olasılığı olduğu için saymayı toplamaya indirger.",
+   "kritik": true
+  },
+  {
+   "terim": "beklentinin doğrusallığı (linearity of expectation)",
+   "is": "Zor bir sayının beklentisini, birbirine bağlı olsalar bile küçük parçaların beklentilerini toplayarak bulur.",
+   "kritik": true
+  },
+  {
+   "terim": "geometrik dağılım",
+   "is": "Başarı olasılığı p olan bağımsız denemelerde ilk başarıya kadar kaç deneme geçtiğini anlatır; beklentisi 1/p.",
+   "kritik": false
+  },
+  {
+   "terim": "Markov eşitsizliği",
+   "is": "Negatif olmayan bir değişkenin yalnız beklentisini bilerek büyük değerlerin ne kadar sık olabileceğine tavan koyar.",
+   "kritik": false
+  },
+  {
+   "terim": "varyans ve standart sapma",
+   "is": "Değerlerin ortalamadan tipik uzaklığını ölçer; ortalamanın söylemediği yayılmayı tek sayıya indirir.",
+   "kritik": true
+  },
+  {
+   "terim": "Chebyshev eşitsizliği",
+   "is": "Beklentiyle birlikte varyans da bilinince ortalamadan uzağa düşme olasılığına tavan koyar.",
+   "kritik": false
+  },
+  {
+   "terim": "yoğunlaşma (concentration)",
+   "is": "Çok sayıda bağımsız ve küçük katkının toplamının ortalamasına yapışmasıdır; “beklenen” sözüne ne zaman güvenileceğini söyler.",
+   "kritik": true
+  },
+  {
+   "terim": "Bernoulli ve binom dağılımı",
+   "is": "Tek bir evet/hayır denemesini ve bağımsız n denemedeki başarı sayısını anlatır.",
+   "kritik": false
+  },
+  {
+   "terim": "düzgün dağılım (uniform)",
+   "is": "Bütün değerleri eşit olasılıklı sayar; söylenmeden yapılan ortalama hesaplarının çoğu bunu varsayar.",
+   "kritik": true
+  },
+  {
+   "terim": "Poisson, üstel ve normal dağılım",
+   "is": "Sabit bir aralıktaki olay sayısını, iki olay arasındaki süreyi ve çok sayıda küçük katkının toplamını modeller. Yazıda yalnız adları var.",
+   "kritik": false
+  },
+  {
+   "terim": "örneklem ve örneklem istatistiği",
+   "is": "Popülasyondan çekilen gözlemler ve onlardan hesaplanan sayı; başka gözlemler çekilse sayı da değişeceği için bir rastgele değişkendir.",
+   "kritik": false
+  },
+  {
+   "terim": "nokta ve aralık kestirimi, güven aralığı",
+   "is": "Bilinmeyen bir sayıyı örneklemden kestirir; güven düzeyi tek bir aralığın değil, aralığı üreten yöntemin ne sıklıkla tuttuğunu söyler.",
+   "kritik": true
+  },
+  {
+   "terim": "hipotez testi",
+   "is": "Fark olmadığı varsayılsaydı eldeki kadar uç bir verinin ne kadar sık çıkacağına bakar.",
+   "kritik": false
+  }
+ ],
+ "dayandigi_terimler": [
+  {
+   "terim": "küme, alt küme, kesişim, tümleyen",
+   "nerede": "BOUN 5"
+  },
+  {
+   "terim": "fonksiyon (rastgele değişkenin tanımı buna dayanıyor)",
+   "nerede": "BOUN 5"
+  },
+  {
+   "terim": "çarpma kuralı, kombinasyon C(n, k), içerme-dışarma",
+   "nerede": "BOUN 6"
+  },
+  {
+   "terim": "güvercin yuvası ilkesi",
+   "nerede": "BOUN 6"
+  },
+  {
+   "terim": "en kötü durum ile ortalama durum",
+   "nerede": "BOUN 9"
+  },
+  {
+   "terim": "RAM modeli",
+   "nerede": "BOUN 9"
+  },
+  {
+   "terim": "hash tablosu, zincirleme, yük faktörü α",
+   "nerede": "BOUN 14"
+  },
+  {
+   "terim": "düşman girdi, sabit hash fonksiyonunun zayıflığı",
+   "nerede": "BOUN 14"
+  },
+  {
+   "terim": "eksen ve ayırma (hızlı sıralama)",
+   "nerede": "BOUN 15"
+  },
+  {
+   "terim": "Θ gösterimi",
+   "nerede": "BOUN 17 (sezgisi BOUN 9)"
+  },
+  {
+   "terim": "bağıntıyı açma ve geometrik toplam",
+   "nerede": "BOUN 18"
+  },
+  {
+   "terim": "seçim problemi, medyan, rastgele eksenle tek parçaya inmek",
+   "nerede": "BOUN 20"
+  },
+  {
+   "terim": "iyi eksen, paranoyak hızlı sıralama, Monte Carlo ve Las Vegas",
+   "nerede": "BOUN 24"
+  },
+  {
+   "terim": "dağılım",
+   "nerede": "acilmamis (BOUN 2, 9, 14 ve 33 sözü kullanıyor; seride hiçbir yazı tanımlamıyor, burada tanımlanmalı)"
+  },
+  {
+   "terim": "e sayısı ve 1 + x < eˣ eşitsizliği",
+   "nerede": "acilmamis"
+  },
+  {
+   "terim": "sürekli değişken ve yoğunluk (üstel ve normal bunu ister)",
+   "nerede": "acilmamis"
+  },
+  {
+   "terim": "popülasyon ve parametre",
+   "nerede": "acilmamis"
+  }
+ ],
+ "gonderme_yapanlar": [
+  {
+   "yazi": "BOUN 9 (Karmaşıklık)",
+   "ne_ariyor": "“bir olasılık dağılımı varsaymak zorundasın” dedikten sonra “Bu aracı destekleyici temeller fazındaki olasılık makalesinde kuracağız” diye verdiği sözün karşılığını.",
+   "korunacak_yer": "Rastgele değişken ve beklenen değer. Dağılımın tanımı ve aynı aramanın iki dağılımda iki ayrı ortalaması buraya eklenmeli; bugün ikisi de yok."
+  },
+  {
+   "yazi": "BOUN 6 (Sayma)",
+   "ne_ariyor": "Olasılık araçlarının kurulmasını ve 27 kişinin neden yettiğini; haritası oradaki √(2d) hesabının çıkmasını, nedenin (çift sayısı) buraya kalmasını öneriyor.",
+   "korunacak_yer": "Üç eski borç, Doğum günü: “çakışmayı kişiler değil çiftler üretir”, n(n − 1)/(2d) ve 23 ile 27 kişinin sayıları."
+  },
+  {
+   "yazi": "BOUN 14 (Hashing)",
+   "ne_ariyor": "Bağımlı olaylarda da beklentilerin toplanabildiğinin gerekçesini ve bir hücrenin beklenen uzunluğunu.",
+   "korunacak_yer": "Rastgele değişken ve beklenen değer: doğrusallık (ispatı eklenerek) ve E[L_j] = α hesabı."
+  },
+  {
+   "yazi": "BOUN 20 (Böl ve Yönet)",
+   "ne_ariyor": "“Rastgele seçmek ortalamada iyidir” sözünün hesabını.",
+   "korunacak_yer": "Üç eski borç, Rastgeleleştirilmiş seçim: iyi eksen, 1/p, E[T(n)] ≤ E[T(3n/4)] + 2cn ve 8cn."
+  },
+  {
+   "yazi": "BOUN 24 (Alt Sınırlar, Olasılıksal ve Paralel Algoritmalar)",
+   "ne_ariyor": "Beklenen değerin biçimsel tanımını, 1/p'nin kaynağını ve “beklenti artık girdiden değil, madenî paradan gelir” ayrımını.",
+   "korunacak_yer": "Beklenen değer tanımı, geometrik dağılım ve “bu beklenti girdinin dağılımı hakkında hiçbir şey varsaymıyor” paragrafı (farklı öğe koşuluyla)."
+  },
+  {
+   "yazi": "BOUN 35 (Koruma, Güvenlik ve Linux; kapanış)",
+   "ne_ariyor": "Olasılık uzayı, Bayes, beklenen değer, doğrusallık ve sapmayı duyuruyor. Kapanışı bu yazının girişiyle neredeyse aynı cümleleri kuruyor.",
+   "korunacak_yer": "Dört konunun hepsi kalsın; girişteki yineleme iki yazıdan birinde, tercihen burada kalksın."
+  },
+  {
+   "yazi": "BOUN 37 (Bilgisayar Organizasyonu)",
+   "ne_ariyor": "Kapanışta RAM modelinin sorgulanmasını; kendi girişi aynı köprüyü zaten kuruyor.",
+   "korunacak_yer": "Bağımlılık yok; “Sırada ne var” çıkarsa BOUN 37 eksilmez."
+  },
+  {
+   "yazi": "BOUN 39 (Veritabanları)",
+   "ne_ariyor": "“Bu, olasılık makalesinin doğrudan devamıdır: F = 1/ICARD bir olasılık iddiasıdır ve bir dağılım varsayımı taşır” diyor; düzgün dağılımın bir varsayım olduğunu ve bozulunca ortalamanın yanılttığını arıyor.",
+   "korunacak_yer": "Dağılımların adını bilmek: düzgün dağılım cümlesi. Dağılım tanımı ve iki ortalama örneği bu göndermeyi güçlendirir."
+  },
+  {
+   "yazi": "BOUN 40 (Sözlü Anlatım Provası)",
+   "ne_ariyor": "“Beklenen zincir uzunluğu yük faktörüne eşittir” ve olasılık sorusunda önce örneklem uzayını yazma alışkanlığını.",
+   "korunacak_yer": "E[L_j] = α hesabı ile dört adımlı yöntem. 40 “düzgün ve bağımsız” diyor; bu yazıdaki “tek varsayım” düzeltilince ikisi uyuşur."
+  },
+  {
+   "yazi": "BOUN 41 (Kapanış)",
+   "ne_ariyor": "İki sorunun cevabını: “Güven aralığındaki yüzde 95 neyin olasılığıdır?” ve “Monte Carlo ile Las Vegas algoritması arasındaki fark nedir?”",
+   "korunacak_yer": "İstatistik bölümündeki “rastgele olan aralıktır” paragrafı ve Beklenti yetmez bölümündeki “süresi / cevabı bir rastgele değişkendir” cümleleri."
+  },
+  {
+   "yazi": "BOUN 1 (Bilimsel Mülakat)",
+   "ne_ariyor": "Olasılık ve istatistik konusunun seride tek yazıyla, burada karşılandığını varsayıyor.",
+   "korunacak_yer": "Bütün konu başlıkları; dışarıda kalanlar (regresyon, moment üreten fonksiyon, gama) açıkça söylenmeli."
+  }
+ ],
+ "gondermeler": [
+  {
+   "hedef": "BOUN 9 (Karmaşıklık)",
+   "ne_ariyor": "Tırnak içinde “ortalama durum her zaman bir dağılım varsayımı taşır” cümlesi ve varsayımın adlandırılmasının ertelendiği.",
+   "hedefte": "kismen",
+   "not": "Düşünce satır 106'da var, cümle bu sözlerle yok. Varsayım ertelenmemiş: satır 102 “her konumun eşit olasılıkla mümkün olduğunu varsayarsak” deyip beklenen (n + 1)/2'yi hesaplıyor. BOUN 9 haritası cümlenin oraya aynen eklenmesini öneriyor."
+  },
+  {
+   "hedef": "BOUN 6 (Sayma), doğum günü",
+   "ne_ariyor": "“366 kişide çakışma kesindir”, “olasılık hâli sonra gelecek” ve “kaç kişide muhtemeldir?” sözleri.",
+   "hedefte": "kismen",
+   "not": "Yalnız birincisi var (satır 139). Öteki iki söz yok; tersine 27 kişi, 0,627 ve √(2d) cevabı orada verilmiş. BOUN 6 haritası 366'nın 367 olmasını ve √(2d) hesabının çıkmasını öneriyor; iki yazı birlikte düzelmeli."
+  },
+  {
+   "hedef": "BOUN 6 (Sayma), araçlar",
+   "ne_ariyor": "Çarpma kuralı, kombinasyon, içerme-dışarma.",
+   "hedefte": "var",
+   "not": "Üçü de tanımlı. Binom olasılığını açıklarken C(100, k) için buraya yaslanılabilir."
+  },
+  {
+   "hedef": "BOUN 5 (Kümeler ve Fonksiyonlar)",
+   "ne_ariyor": "Olayın bir alt küme, rastgele değişkenin bir fonksiyon olması.",
+   "hedefte": "var",
+   "not": "“A'nın her elemanına B'de tam olarak bir eleman atayan kural” tanımı orada."
+  },
+  {
+   "hedef": "BOUN 14 (Hashing), sabit zaman",
+   "ne_ariyor": "Hash tablosunun sabit zamanının bir beklenti olduğu.",
+   "hedefte": "var",
+   "not": "Satır 79 ve 104: düzgün hash varsayımı, 1 + (n − 1)/m ve n/m."
+  },
+  {
+   "hedef": "“veri yapıları makalesi” (BOUN 14)",
+   "ne_ariyor": "Beklenen zincir uzunluğu hesabının borç bırakıldığı.",
+   "hedefte": "yok",
+   "not": "Bu adla bir yazı yok; hash yazısı kastediliyor. Orada borç da yok: aynı sonuç “diğer n − 1 anahtarın her biri de 1/m olasılıkla aynı hücreye düşer” diye kurulmuş. Eksik olan yalnız toplamanın gerekçesi."
+  },
+  {
+   "hedef": "BOUN 15 (Sıralama)",
+   "ne_ariyor": "Hızlı sıralamanın ortalama durumu.",
+   "hedefte": "var",
+   "not": "Satır 60: farklı anahtarlı dizide yaklaşık 1,39 · n log₂ n karşılaştırma. Satır 62 varsayımı da söylüyor: “ortalama durum bir dağılım varsayımıdır”."
+  },
+  {
+   "hedef": "BOUN 24, beklenti ayrımı",
+   "ne_ariyor": "“Beklenti girdiden değil madenî paradan gelir” sözü ve beklenen değerin tanımlanmadığı.",
+   "hedefte": "var",
+   "not": "Satır 82'de neredeyse aynı sözlerle; “beklenen zaman” tanımsız kullanılıyor. Haritası oraya da E = 1 + (1 − p)E satırını öneriyor; türetme iki yerde ayrı ayrı yapılmasın."
+  },
+  {
+   "hedef": "BOUN 24, paranoyak hızlı sıralama ve Monte Carlo / Las Vegas",
+   "ne_ariyor": "İyi eksen çözümlemesi ve iki algoritma türünün ayrımı.",
+   "hedefte": "var",
+   "not": "Tablo ve paranoyak çözümleme satır 63–84'te."
+  },
+  {
+   "hedef": "BOUN 20 (Böl ve Yönet)",
+   "ne_ariyor": "Rastgele eksenli seçimin “ortalamada iyi” olduğu, çözümlemesinin yapılmadığı.",
+   "hedefte": "var",
+   "not": "“Rastgele seçmek ortalamada iyidir” satır 99'da. BOUN 20 haritası da çözümlemenin buraya kalmasını istiyor."
+  },
+  {
+   "hedef": "BOUN 9, RAM modeli",
+   "ne_ariyor": "Her bellek erişiminin aynı fiyatta sayılması.",
+   "hedefte": "var",
+   "not": "RAM modeli bölümünün üçüncü varsayımı."
+  },
+  {
+   "hedef": "BOUN 32 ve 33 (işletim sistemleri fazı)",
+   "ne_ariyor": "Bellek erişimlerinin aynı fiyatta olmadığının “defalarca” görülmesi.",
+   "hedefte": "var",
+   "not": "BOUN 32: TLB ıskasında ek bellek erişimleri; BOUN 33: 100 nanosaniyeye karşı 10 milisaniye."
+  },
+  {
+   "hedef": "BOUN 37 (Bilgisayar Organizasyonu)",
+   "ne_ariyor": "Bağlam anahtarının çevrim cinsinden ucuzlamaması, TLB'nin önbellek olması, sayfa boyutunun iki yönlü takası.",
+   "hedefte": "var",
+   "not": "Üçü de oradaki “Üç eski borç” bölümünde. Köprü zaten o yazının girişinde kuruluyor."
+  }
+ ],
+ "bosluklar": [
+  {
+   "tur": "acilmamis_terim",
+   "onem": "yuksek",
+   "yer": "Ertelenen koşul, 1. paragraf (karşılığı hiçbir bölümde yok)",
+   "alinti": "\"ortalama durum\" dediğimiz her yerde sessizce bir şey daha varsaydık ve adını hiç koymadık: bir dağılım.",
+   "sorun": "Yazı “dağılım”ı baş kavram olarak ilan ediyor ama ne olduğunu hiçbir yerde söylemiyor. “Bir dağılımın adını bilmek” diye başlayan bölüm bile yalnız adları sayıyor. Dağılım değişince ortalamanın değiştiği de gösterilmiyor; okur “hangi dağılım altında?” sorusunu ezberliyor, cevabın neyi değiştirdiğini görmüyor.",
+   "kanit": "Yazıdaki bütün “dağılım” geçişlerini taradım, tanım yok; önceki yazılar da yalnız adını anıyor (BOUN 2, 9, 14, 33). MCS 2015 (https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf), Definition 18.3.1 (s. 743): dağılım, her değere o değerin olasılığını veren fonksiyondur. Kendi hesabım, 100 öğelik doğrusal arama: her konum eşit olasılıklıysa ortalama 50,5 bakış; aramaların yüzde 90'ı ilk on konuma düşüyorsa 0,9 × 5,5 + 0,1 × 55,5 = 10,5.",
+   "oneri": "Yazı bununla açılsın: “100 öğelik bir listede baştan sona arıyorsun. Aradığın her konumda eşit olasılıkla duruyorsa ortalama 50,5 öğeye bakarsın. Aramaların yüzde 90'ı ilk on öğeye geliyorsa ortalama 10,5'e iner. Kod aynı; değişen, hangi aramanın ne sıklıkta geldiği.” Tanım beklenen değerden hemen önce: “Bir rastgele değişkenin alabileceği değerlerin ve her birinin olasılığının listesine dağılımı denir. Üç atışta tura sayısı 0, 1, 2, 3 değerlerini 1/8, 3/8, 3/8, 1/8 olasılıkla alır.”"
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "yuksek",
+   "yer": "Ertelenen koşul, 3. paragraf (Kaynakça'daki CMPE343 kaydında da)",
+   "alinti": "bölümün olasılık ve istatistik dersinin katalog tanımı tam olarak bu konuları sayıyor",
+   "sorun": "“Tam olarak” doğru değil. Katalogda moment üreten fonksiyonlar, gama dağılımı, regresyon ve rastgele değişken üretmenin sayısal yönleri de var; yazıda hiçbiri yok. Sürekli değişkenler de adları dışında açılmıyor. Kapsamın tamamlandığını sanan okur, sınavdan önce eksik kalan konuları aramaz.",
+   "kanit": "https://cmpe.bogazici.edu.tr/courses/cmpe343/ (sayfa 20 Aralık 2026'da güncellenmiş, 23 Aralık 2026'da çektim): “…moment generating functions. Distributions: Bernoulli, binomial, uniform, Gaussian, exponential, Poisson, gamma… Hypothesis testing. Regression. Numerical and computational aspects of random variable generation, sampling, and estimation.” Ders çıktılarında “Concept of regression” ayrı bir madde. Yazıda “moment”, “gamma” ve “Regression” yalnız Kaynakça alıntısında geçiyor; “regresyon”, “yoğunluk” ve “kovaryans” hiç geçmiyor.",
+   "oneri": "Girişteki cümle çıksın. Kapsam, yazının sonunda dürüstçe söylensin: “Burada dersin olasılık omurgasını kurduk. Moment üreten fonksiyonlar, gama dağılımı ve regresyon dışarıda kaldı; bölümün olasılık ve istatistik dersi bunları da sayıyor.” İkinci seçenek, yazı uzayacaksa regresyonu üç noktalık küçük bir en küçük kareler hesabıyla eklemek."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "yuksek",
+   "yer": "Koşullu olasılık ve Bayes, Şekil 1'den sonraki paragraf (hata listesinde de)",
+   "alinti": "Yani cevabı belirleyen tek başına testin iyiliği değil, taban oranıdır.",
+   "sorun": "Hemen önceki iki karşılaştırma bunun tersini gösteriyor: yaygınlığı on katına çıkarmak da yanlış alarmı onda birine indirmek de cevabı yarıya getiriyor. Okur nadir hastalıkta daha iyi bir testin işe yaramadığını sanır. Doğru ilkeyi birinci kutunun son cümlesi söylüyor, gövde ile şekil söylemiyor.",
+   "kanit": "Yeniden hesap: temel durum yüzde 9,02; yaygınlık yüzde 1 olunca 50,00; özgüllük yüzde 99,9 olunca 49,77; duyarlılık yüzde 100 olunca yalnız 9,10, yüzde 90 olunca 8,26. Yanlış alarmların gerçek pozitiflere oranı 999/99 = 10,09. Yani sonucu, yaygınlığın yanlış alarm oranına bölümü belirliyor; duyarlılığın payı küçük.",
+   "oneri": "“Belirleyici olan iki sayının oranı: hastalığın yaygınlığı ve testin sağlıklılarda yanlış alarm verme oranı. Burada binde 1'e karşı yüzde 1; her gerçek pozitife yaklaşık on yanlış alarm düşüyor. Yaygınlığı on katına çıkarırsan da yanlış alarmı onda birine indirirsen de ikisi eşitlenir ve cevap yarıya gelir. Duyarlılığı yüzde 100 yapmak ise 9,02'yi ancak 9,10'a taşır.” İstenirse testin iyi olduğu yön de eklensin: negatif çıkan 98.902 kişiden yalnız biri hasta."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "yuksek",
+   "yer": "Rastgele değişken ve beklenen değer, doğrusallık paragrafı",
+   "alinti": "R₁ ile R₂ istedikleri kadar birbirine bağlı olsun; toplamın beklentisi yine beklentilerin toplamıdır.",
+   "sorun": "Yazının asıl aracı yalnız iddia ediliyor. Bağımsızlığın neden gerekmediğini görmeyen okur kuralı ezberler, çarpıma da taşıyabilir. Oysa bütün yazıda kurulabilecek en kısa ispat bu ve kâğıtta istenebilir.",
+   "kanit": "MCS 2015 (https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf), Theorem 18.5.1 (s. 762): ispat, toplamı sonuçlar üzerinden yeniden düzenleyen dört satır; hemen ardından s. 763'te yazının alıntıladığı cümle geliyor. Yazı alıntıyı almış, ispatı atlamış. Çarpımda bozulduğunu gösterdim: tek atışta X tura, Y yazı göstergesi; E[X + Y] = 1, E[XY] = 0, E[X]E[Y] = 1/4.",
+   "oneri": "“Beklentiyi sonuçlar üzerinden yaz: Σ (R₁(ω) + R₂(ω)) · P(ω). Parantezi açınca iki ayrı toplam kalır: Σ R₁(ω)P(ω) + Σ R₂(ω)P(ω). Hiçbir adımda iki değişkenin birbirine bağlı olup olmadığını sormadın.” Ardından sınırı: “Çarpımda bu olmaz. Tek bir atışta tura göstergesi ile yazı göstergesinin çarpımı hep 0'dır, beklentilerinin çarpımı ise 1/4.” E[I_A] = 1 · P(A) + 0 · (1 − P(A)) satırı da gösterge tanımının yanına yazılsın. “Olasılığın en verimli aracıdır” yargısı çıkabilir; şapka örneği bunu zaten gösteriyor."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "yuksek",
+   "yer": "Rastgele değişken ve beklenen değer, hash paragrafının son cümlesi",
+   "alinti": "\"Hash tablosu ortalamada sabit zamanlıdır\" cümlesinin arkasındaki tek varsayım budur",
+   "sorun": "“Bu”, her anahtarın tek başına düzgün dağılması. O varsayım sabit bir hücrenin beklenen uzunluğuna yeter, aramanın beklenen süresine yetmez. Arama herhangi bir hücreye değil, aradığın anahtarın hücresine gider; orada kaç anahtarın onunla çakıştığını iki anahtarın birlikte nasıl dağıldığı belirler.",
+   "kanit": "Karşı örnek: bütün anahtarları aynı rastgele hücreye atan fonksiyonda her anahtar her hücreye 1/m olasılıkla düşer ve E[L_j] = n/m aynen çıkar. Benzetim, m = n = 1.000: bu fonksiyonda sabit hücrenin ortalaması 1,005, aranan anahtarın zinciri ise her koşuda 1.000 öğe. Bağımsız ve düzgün dağılımda aynı iki sayı 1,000 ve 2,001. BOUN 14 satır 112 gereken koşulu veriyor (iki farklı anahtarın çakışma olasılığı en fazla 1/m); BOUN 40 satır 45 “düzgün ve bağımsız dağıldığını varsayar” diyor.",
+   "oneri": "“Bir hücrenin beklenen uzunluğu için her anahtarın tek başına düzgün dağılması yeter. Arama için yetmez: bütün anahtarları aynı rastgele hücreye atan bir fonksiyonda da her hücrenin beklentisi n/m'dir, ama her arama n öğelik zincirle karşılaşır. Aramanın kısa sürmesi için iki farklı anahtarın aynı hücreye düşme olasılığı da en çok 1/m olmalı; bağımsız ve düzgün dağılım bunu sağlar. Kayıtlı bir anahtarın zinciri o zaman ortalama en çok 1 + (n − 1)/m öğedir.” Sabit zamanın α sabit tutulduğu sürece geçerli olduğu da söylensin. Koşul BOUN 14'tekiyle aynı sözcüklerle yazılsın."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "yuksek",
+   "yer": "Üç eski borç, Rastgeleleştirilmiş seçim, son paragraf",
+   "alinti": "Her girdi için geçerlidir, çünkü rastgelelik algoritmanın kendi madenî parasındadır.",
+   "sorun": "Eşit öğeler çoksa kötü bölme şanssızlıktan değil girdiden gelir: iki parçaya ayıran sürüm bütün eşitleri aynı yana yığar, hiçbir eksen iyi değildir ve P(iyi) ≥ 1/2 tutmaz. Söylenmeyen ikinci koşul, girdiyi seçenin atılacak yazı turayı görememesi.",
+   "kanit": "Çalıştırdım, 2.000 eşit öğede en küçüğü aramak: iki parçaya ayırma 2.001.000 öğe inceledi (n(n + 1)/2), eksene eşitleri ayrı toplayan üç parçalı ayırma 2.000. Aynı iki parçalı kod farklı öğelerde medyan için ortalama 3,40n. 6.046J Ders 6 notu (https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/resources/lecture-6-notes/) ayırmayı L, G ve “E consisting of all elements = x” diye üç parçayla tanımlıyor, yani bu durumu baştan dışarıda bırakıyor. BOUN 24'te de aynı koşul eksik.",
+   "oneri": "“Öğeler birbirinden farklıysa ya da eksene eşit olanları ayrı bir parçada topluyorsan beklenti her girdi için geçerlidir: diziyi sana düşman bile seçse, atacağın yazı turayı göremez.” Ardından karşı örnek tek cümleyle: “2.000 eşit öğeyi iki parçaya ayırırsan eksen ne olursa olsun her turda yalnız bir öğe eksilir.” BOUN 24 ile aynı koşul, aynı sözcükler."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "yuksek",
+   "yer": "Beklenti yetmez, Şekil 2'den sonraki paragraf",
+   "alinti": "üstelik bağımsız katkıların toplamı olduğu için beklentiden uzağa düşme olasılığı da hızla küçülür.",
+   "sorun": "Okura her beklenen maliyetin yanına koyabileceği hazır bir cümle veriliyor; cümle yazının kendi iki örneğinde tutmuyor. Rastgele seçimin tur maliyetleri birbirine bağlı ve toplamın çoğu ilk birkaç turdan geliyor. Hash zincirinin uzunluğu ise gerçekten bağımsız katkıların toplamı, ama beklentisi 1 iken ortalaması kadar sapıyor. Eksik koşul: katkılar çok, bağımsız ve hiçbiri tek başına büyük olmayacak, beklenti de büyük olacak.",
+   "kanit": "Benzetim, her boyda 400.000 koşu, düz rastgele seçim: standart sapma ortalamanın üçte biri ve n büyüdükçe küçülmüyor (n = 1.000'de 0,337, n = 1.000.000'da 0,334); ortalamanın 1,5 katını aşma oranı ikisinde de yüzde 8 dolayında (8,2 ve 8,0). İlk üç tur toplam maliyetin yüzde 70'i. Hash zinciri, m = n: P(L_j ≥ 2) = 0,264, n = 1.000'de de 1.000.000'da da. Karşıtı hızlı sıralama: standart sapmanın ortalamaya oranı n = 100'de 0,083, n = 100.000'de 0,031. MCS 2015 (https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf), §19.6 ve Theorem 19.6.1 (s. 807–808) koşulu yazıyor: karşılıklı bağımsız, 0 ile 1 arasında katkılar; sınırın üssü beklentiyle orantılı.",
+   "oneri": "“Mülakatta doğru cümle” kalıbı çıksın, yerine koşul ve iki örnek gelsin: “Katkılar çok, birbirinden bağımsız ve küçükse toplam ortalamasına yapışır: 100 atışta standart sapma 5, ortalamanın yüzde 10'u; 10.000 atışta 50, yüzde 1'i. Rastgele seçim öyle değil. Maliyetin çoğu ilk turlardan geldiği için n bin de olsa bir milyon da olsa koşuların yaklaşık yüzde 8'i ortalamanın bir buçuk katını aşar.” Böylece okur beklentinin yanına neyi yazacağını kendisi bulur."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "yuksek",
+   "yer": "Dağılımların adını bilmek, 1. paragraf",
+   "alinti": "Mülakatta derinlik değil, doğru eşleştirme beklenir.",
+   "sorun": "Yüksek lisans sınavı artık yazılı ve “Olasılık ve İstatistik” sınavın iki matematik konusundan biri. Adı doğru eşleştirmek kâğıtta soru çözmez; bu cümleye güvenen okur formülleri, varyansları ve kuyruk hesabını atlar. Bölüm de buna uygun kurulmuş, tek bir olasılık formülü vermiyor. Cümlenin eskiden de kaynağı yoktu.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (sayfa 20 Aralık 2026'da güncellenmiş, 23 Aralık 2026'da çektim): “All applicants are required to take the written scientific examination”; “Fundamental Engineering Mathematics (3 Questions)” altında yalnız “Linear Algebra” ve “Probability and Statistics”. Sayfada örnek soru yok.",
+   "oneri": "Cümle çıksın, bölüm bir problem çözsün: “Bir hizmete dakikada ortalama 3 istek geliyor; istekler birbirinden bağımsız ve hız sabit. Bir dakika boyunca hiç istek gelmeme olasılığı kaç? Olay sayısı Poisson(3), sıfırın olasılığı e⁻³ ≈ 0,05. Aynı soruyu bekleme süresiyle de sorabilirsin: sonraki istek bir dakikadan geç gelecek. Üstel dağılım aynı e⁻³'ü verir.” Yanına üç sütunun dolu olduğu tablo (vaat edilen üç şeyle ilgili bulguda)."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "yuksek",
+   "yer": "Mülakatta nasıl görünür (bölümün tamamı, başlığıyla birlikte)",
+   "alinti": "Zincir şöyle kurulur: olasılık uzayı nedir → koşullu olasılık ve Bayes → beklenen değer ve doğrusallık → beklenti yetiyor mu → hangi dağılım.",
+   "sorun": "Bölüm, art arda soru soran birine hazırlıyor; yüksek lisansta sözlü sınav kalktı. Ne kadarı yaşar: yaklaşık 200 sözcüğün 108'i altı hata; hepsi konu bilgisi ve açıklama, çözme, ispatlama becerisi olarak yaşar, ama biri dışında gövdeyi yineliyor. Zincir (28 sözcük) ve 30 terimlik İngilizce liste (59 sözcük) yaşamıyor. Kâğıtta baştan sona çözülmüş bir problem ise yazıda hiç yok: başta öğretilen dört adım hastalık sorusuna bile uygulanmıyor.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/: yazılı sınav herkese zorunlu, “12 (3 compulsory + 3 others = 6 questions must be solved.)”. Sözlü yalnız doktorada, yazılıyı geçenlere: https://cmpe.bogazici.edu.tr/graduate/phd-program/ (“Applicants who pass the written scientific examination take the oral scientific examination”). İkisi de 23 Aralık 2026'da çekildi. Dört adımın sayılarını hesapladım: 0,00099 + 0,00001 + 0,00999 + 0,98901 = 1; 0,00099 / 0,01098 = 0,0902.",
+   "oneri": "Bölüm, kâğıtta bir çözümün nasıl durduğuna dönsün. Hastalık sorusu dört satırda: “Sonuçlar: hasta ya da sağlıklı, pozitif ya da negatif; dört tane. Olaylar: A hasta, B pozitif. Olasılıklar: 0,00099; 0,00001; 0,00999; 0,98901, toplam 1. Cevap: P(A | B) = 0,00099 / 0,01098 ≈ 0,09. Sağlama: yüz bin kişide 99 / 1.098.” Ardından cevabıyla iki üç kısa iş. Çöz: rastgele sıralanmış n farklı sayıda beklenen ters çift sayısı (n(n − 1)/4). İspatla: beklentinin doğrusallığı. Açıkla: “beklenen süresi doğrusal” demek tek bir koşu için ne söz verir? Başlık ve yazının adındaki “mülakat” sözü seri düzeyinde kararlaştırılsın (ör. “Kâğıtta nasıl görünür”); doktora sözlüsü en çok bir cümle."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Ertelenen koşul, 2. paragraf",
+   "alinti": "Karmaşıklık makalesinde \"ortalama durum her zaman bir dağılım varsayımı taşır\" dedik ve varsayımı adlandırmayı erteledik.",
+   "sorun": "Girişin kurduğu eksiklik önceki yazılarda yok. Varsayım adıyla söylenmişti, sayma yazısı da olasılık cevabını vermişti. Tırnak içindeki iki söz o yazılarda bu biçimde geçmiyor; geri dönüp bakan okur bulamaz.",
+   "kanit": "BOUN 9 satır 102: “her konumun eşit olasılıkla mümkün olduğunu varsayarsak beklenen karşılaştırma sayısı (n + 1) / 2 olur”; satır 106: “bir olasılık dağılımı varsaymak zorundasın”. BOUN 14 satır 104: “Bu varsayımın adı vardır — düzgün hash varsayımı”. BOUN 15 satır 62: “ortalama durum bir dağılım varsayımıdır”. BOUN 6 satır 139: 27 kişi, 0,632 ve 0,627 orada; “olasılık hâli sonra gelecek” sözü yok.",
+   "oneri": "Giriş, iki ortalamalı arama örneğine yer açsın diye bütünüyle çıksın. Gerçekten eksik olan tek şey için bir yan cümle yeter: “‘Beklenen’ sözünü birkaç yazıdır kullanıyoruz; tanımı burada.” BOUN 9 haritası alıntılanan cümlenin oraya eklenmesini öneriyor; giriş çıkarsa buna gerek kalmaz (BOUN 35'in kapanışı aynı alıntıyı yapıyor, orası da düzelmeli)."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "orta",
+   "yer": "Olasılık uzayı, 4. paragraf (aynı türden dokuz cümle ve iki kutu daha)",
+   "alinti": "Küçük bir örnek yapalım, çünkü mülakat problemleri tam bu boyuttadır.",
+   "sorun": "Yüksek lisans sınavı yazılı; bu cümleler hâlâ karşıda soru soran birini varsayıyor. Problemin boyutu, adayların nerede takıldığı ve ikinci sorunun ne olacağı üzerine söylenenlerin ayrıca kaynağı yok: bölüm örnek soru yayımlamıyor.",
+   "kanit": "Aynı türden yerler. Olasılık uzayı: “mülakatta panik anında tutunacak dal budur”. Koşullu olasılık: “mülakatta en sık atlanan yer burasıdır”, “mülakatta sayımla başlayıp formülü onun kısaltması olarak yazmak”, “Mülakatta bu bir cümleye iner”, “ikisini karıştırmak en bilinen olasılık hatasıdır”. Beklenti yetmez: “iyi bir mülakatçının ikinci sorusu hazırdır”, “Mülakatta doğru cümle şudur”. İstatistik: “Mülakatta ayırt edici tek bir incelik var”. Son bölüm: “Dördüncü halka en sık atlanandır”. İki kutu da “Sesli anlat … Doksan saniye” diye sözlü anlatım istiyor. “Mülakatta derinlik değil…” cümlesi ile son bölüm ayrı bulgularda. https://cmpe.bogazici.edu.tr/graduate/ms-program/ 23 Aralık 2026'da tarandı: konu başlıkları var, örnek soru ya da zorluk bilgisi yok. İki yönü karıştırmanın yaygın olduğu ise doğru: MIT 18.05 Ders 3 notu §7 “A common mistake is to confuse the meanings of P(A|B) and P(B|A)” diyor, “en bilinen” demiyor.",
+   "oneri": "Sınav ve sıklık yargıları çıksın, yanındaki bilgi kalsın; hepsi kâğıtta da geçerli: “Dört adımın yararı, nereden başlayacağını bilmediğin soruda da ilk satırı yazdırmasıdır.” “Önce kişileri say, formülü o sayımın kısaltması olarak yaz.” “P(pozitif | hasta) ile P(hasta | pozitif) farklı sayılardır; biri 0,99, öteki 0,09.”"
+  },
+  {
+   "tur": "kaynaksiz_iddia",
+   "onem": "orta",
+   "yer": "Olasılık uzayı, üç maçlık seri (Koşullu olasılık, 4. paragrafta sürüyor)",
+   "alinti": "Üç maçlık bir seride ilk maçı kazanma olasılığı 1/2; sonraki maçlarda takım bir önceki maçı kazandıysa 2/3, kaybettiyse 1/3 olasılıkla kazanıyor.",
+   "sorun": "Örnek, üç olasılığıyla ve 7/9 sonucuyla ders kitabından alınmış; yazı bunu söylemiyor, sonucu “kesirli aritmetikle hesapladım” diye kendi bulgusu gibi sunuyor. Kısa tanıtım da kaynaktan aktarılan sınırlar dışındaki bütün sayıların yazarın programından çıktığını söylüyor; bu örnek için doğru değil.",
+   "kanit": "MCS 2015 (https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf), §17.3 (s. 700–702): “In a best-of-three tournament, the local C-league hockey team wins the first game with probability 1/2…”, sonraki maçlarda 2/3 ve 1/3; aynı altı sonuç, aynı iki olay, aynı 7/9. Kaynakça §17.3'ü yalnız “koşullu olasılık için dört adımlı yöntem” diye anıyor.",
+   "oneri": "Örnek iyi, kalsın. Yanına “Örnek MIT'nin ders kitabından” yan cümlesi, Kaynakça'daki §17.3 kaydına “üç maçlık seri örneği” eklensin. Kısa tanıtımdaki “bütün sayılar kendi programımla üretildi” cümlesi çıksın."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Olasılık uzayı, ağaç paragrafı",
+   "alinti": "maçları sırayla oynatan bir ağaçta kökten yaprağa giden yol üzerindeki olasılıkların çarpımıdır",
+   "sorun": "Yol boyunca neden çarpıldığı söylenmiyor. Gerekçe yedi bölüm sonra, hata listesinde bir parantezin içinde geçiyor. Arada okur, bağımsızlığı “olasılıkları çarpma izni” diye öğreniyor ve ağaçtaki çarpımın da bağımsızlık istediğini sanabilir; oysa bu örnekte maçlar bağımlı.",
+   "kanit": "MCS 2015 (https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf), §17.4 “Why Tree Diagrams Work” (s. 702–703) tam bu soruyu cevaplıyor: P(E₁ ∩ E₂) = P(E₁) · P(E₂ | E₁), “the formal justification for multiplying edge probabilities”. Yazı §17.4'ü Kaynakça'da anıyor, gövdede kullanmıyor.",
+   "oneri": "Koşullu olasılık tanımının hemen ardına: “Tanımı çevirirsen P(A ∩ B) = P(B) · P(A | B) olur. Ağaçta yol boyunca çarpmanın nedeni bu: 1/2 · 2/3, ilk maçı kazanma olasılığı ile ilk maçı kazandıysan ikinciyi de kazanma olasılığının çarpımı. Dallardaki sayılar zaten koşullu olduğu için bağımsızlık gerekmez.” Hata listesindeki parantez o zaman çıkar."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "orta",
+   "yer": "Koşullu olasılık ve Bayes, 2. paragraf",
+   "alinti": "Tanım P(B) = 0 iken tanımsızdır ve bu bir ayrıntı değildir: gerçekleşmemiş bir şeyin koşulunda konuşmak anlamsızdır.",
+   "sorun": "Gerekçe yanlış. Gerçekleşmemiş olaylar üzerine her gün koşullarız (“pozitif çıksaydı”). Olasılığı 0 olmak da imkânsız olmak değildir: sürekli bir ölçümde her tek değerin olasılığı 0'dır, yine de biri çıkar.",
+   "kanit": "Yazının üç paragraf sonraki kendi açıklaması gerçek nedeni veriyor: koşullamak, B'nin içindeki ağırlıkları toplamı 1 olacak biçimde büyütmek; toplam 0 ise büyütecek bir şey yok. MCS 2015 (https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf), §17.2 (s. 698) yalnız tanımsız olduğunu söylüyor, bu gerekçeyi vermiyor. MIT 18.05 Ders 5b notu (https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_class05-prep-b.pdf, s. 5): bir kişinin boyunun tam 5'9\" olma olasılığı 0'dır, “Yet it is still possible that someone's height is exactly 5'9\"”.",
+   "oneri": "Gerekçe yeniden ölçekleme açıklamasının arkasına taşınsın: “B'nin içindeki sonuçların toplam olasılığı 0 ise onları toplamı 1 olacak biçimde büyütemezsin; bu yüzden P(B) > 0 istenir.”"
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "orta",
+   "yer": "Koşullu olasılık ve Bayes, 3. paragraf (hata listesinde de)",
+   "alinti": "Bağımsızlık bir gözlem değil, bir varsayımdır ve mülakatta en sık atlanan yer burasıdır.",
+   "sorun": "Bu yalnız model kurarken doğru. Olasılıklar bir kez yazıldıktan sonra iki olayın bağımsız olup olmadığı hesapla bulunur; yazı da doğum günü çiftlerinde bunu yapıp “ikişerli bağımsızdır ama karşılıklı bağımsız değildir” diyor. Cümleye inanan okur, kâğıtta “A ile B bağımsız mıdır?” diye sorulunca hesaplayacak bir şey olmadığını sanır.",
+   "kanit": "Kaynak kısıtlıyor: “Generally, independence is something that you assume in modeling a phenomenon” (MCS 2015 (https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf), §17.7.2, s. 715); üç sayfa sonra §17.8.2 üç olayın bağımsızlığını eşitlikleri tek tek denetleyerek çürütüyor. MIT 18.05 Ders 3 notunun hedeflerinden biri “Be able to check if two events are independent”. İki zarla saydım: “ilk zar 6” ve “toplam 7” için 1/36 = 1/6 · 1/6; “ilk zar 6” ve “toplam 8” için 1/36 ≠ 1/6 · 5/36.",
+   "oneri": "“Model kurarken bağımsızlığı varsayarsın: iki sunucunun arızası birbirini etkilemiyor, dersin. Olasılıklar yazıldıktan sonra ise denetlersin. İki zarda ‘ilk zar 6’ ile ‘toplam 7’ bağımsızdır: 1/36 = 1/6 · 1/6. ‘Toplam 8’ ile değildir, çünkü ilk zarın 6 gelmesi 8'i kolaylaştırır.” Bir tuzak da eklenebilir: birlikte olamayan iki olay bağımsız değildir, biri olunca ötekinin olasılığı 0'a iner. P(A | B) = P(A) yazımının P(B) > 0 istediği de söylensin."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Koşullu olasılık ve Bayes, hastalık örneğinin sorusu",
+   "alinti": "Testin pozitif çıktı. Hasta olma olasılığın nedir?",
+   "sorun": "Yüzde 9, toplumdan rastgele seçilip taranan birinin cevabı. Soru “sen” diye sorulunca, şikâyeti olduğu için test yaptıran okur da kendi olasılığını yüzde 9 sanır. O kişide hesaba giren başlangıç olasılığı binde bir değildir; yazının “hangi koşulda?” disiplini tam burada uygulanmıyor.",
+   "kanit": "Yeniden hesap: başlangıç olasılığı yüzde 10 olan birinde aynı test pozitif çıkınca olasılık yüzde 91,7; başlangıç binde bir iken, hatası öncekinden bağımsız ikinci bir pozitif test yüzde 90,8'e çıkarıyor. MIT 18.05 Ders 3 notu (Example 11) soruyu “Consider a routine screening test” diye kuruyor.",
+   "oneri": "Soruyu “Şikâyetin yok, taramada rastgele seçildin ve testin pozitif çıktı” diye kur. Sonuna bir cümle: “Belirtilerin olduğu için test yaptırdıysan başlangıç olasılığın binde bir değildir; yüzde 10 ise aynı pozitif sonuç seni yüzde 91,7'ye götürür.”"
+  },
+  {
+   "tur": "sekil_kusuru",
+   "onem": "orta",
+   "yer": "Şekil 1, alt iki satır ve alt metin",
+   "alinti": "yanlış pozitifler gerçek pozitiflerden çok olduğu sürece pozitif bir test hasta olmak anlamına gelmez, belirleyici olan tek başına testin iyiliği değil taban oranıdır",
+   "sorun": "Sayım ve sayılar doğru, ama şeklin son sözü hemen üstündeki kutuyla çelişiyor: kutu, özgüllüğü iyileştirmenin cevabı yüzde 49,8'e çıkardığını gösteriyor. Şekle bakıp geçen okur yanlış sonucu alır.",
+   "kanit": "Kutudaki iki karşılaştırma (yaygınlık yüzde 1 olunca yüzde 50, özgüllük yüzde 99,9 olunca yüzde 49,8) yeniden hesaplandı, doğru. İkisi de aynı oranı, yaygınlık / yanlış alarm oranını, 1/10'dan 1'e getiriyor.",
+   "oneri": "Son iki satır: “Pozitif çıkanların çoğu sağlıklı: 999'a karşı 99.” ve “Sonucu belirleyen oran: yaygınlık / yanlış alarm oranı = 1/10.” Alt metin aynı anda değişsin. Üst yazı ilk kutuya biraz daha uzak dursun (y = 22 ile kutunun üstü y = 28)."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Rastgele değişken ve beklenen değer, tanım",
+   "alinti": "Beklenen değer (expected value), bu fonksiyonun olasılıklarla ağırlıklandırılmış ortalamasıdır",
+   "sorun": "Tanımdan sonra tek bir sayı hesaplanmadan gösterge ve doğrusallığa geçiliyor. İki toplam formülünün neden aynı sonucu verdiği söylenmiyor. Beklentinin hiç gerçekleşmeyecek bir sayı olabileceği ise ancak hata listesinde, örneksiz geliyor.",
+   "kanit": "Bölümde sayıyla hesaplanan ilk beklenti şapka problemindeki 1; “iki zarın toplamı” anılıyor, beklentisi (7) gövdede yok, yalnız Kaynakça'da. Hesap: zar (1 + 2 + … + 6)/6 = 3,5; üç atışta tura sayısı değerler üzerinden 0 · 1/8 + 1 · 3/8 + 2 · 3/8 + 3 · 1/8 = 1,5, sekiz sonuç üzerinden de 12/8 = 1,5.",
+   "oneri": "“Bir zarın beklenen değeri 3,5'tir. Hiçbir atışta 3,5 gelmez; çok atarsan ortalaman ona yaklaşır.” Ardından üç atış: “Sekiz sonucu tek tek toplayabilir ya da aynı tura sayısını verenleri bir araya getirebilirsin; ikisi de 1,5 verir. İkinci formül yalnızca bu gruplamadır.” Hata listesindeki “tipik değer” maddesi böylece yerini bulur."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Üç eski borç, Doğum günü, 1. paragraf",
+   "alinti": "n(n−1)/2 çift vardır ve her çiftin aynı günde doğmuş olma olasılığı 1/d'dir",
+   "sorun": "Dağılımı söylemeyi öğreten yazı burada kendi varsayımını söylemiyor: günler eşit olasılıklı, kişiler birbirinden bağımsız seçilmiş. “İkişerli bağımsızdır” cümlesi de yalnız günler eşitken doğru. Okur, gerçek bir sınıfta sonucun ne yöne kayacağını soramıyor.",
+   "kanit": "MCS 2015 (https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf), §16.4 (s. 684) iki varsayımı açıkça yazıyor ve “These randomness assumptions are not really true, since more babies are born at certain times of year” diyor. Kendi hesabım: on günü iki kat olası yapınca 23 kişide çakışma 0,5073 yerine 0,5156; aynı kişiyi paylaşan iki çift de artık bağımsız değil (8,25 · 10⁻⁶'ya karşı 7,89 · 10⁻⁶).",
+   "oneri": "“Burada iki varsayım var: 365 günün hepsi eşit olasılıklı ve kimsenin doğum günü ötekini etkilemiyor. Gerçekte bazı günlerde daha çok doğum olur; bu, çakışmayı azaltmaz, artırır.” Hash paragrafında tek cümle: “Tabloda bu varsayımı sağlamak hash fonksiyonunun işidir.”"
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Üç eski borç, Doğum günü, 1. paragrafın sonu",
+   "alinti": "n = 23 için 253 çift ve beklenen 253/365 ≈ 0,69 çakışan çift vardır",
+   "sorun": "Bir sonraki paragrafta aynı 23 kişi için 0,5073 geliyor ve ikisi arasında bağ kurulmuyor. 0,69'u olasılık sanan okur bir çelişki görür. Oysa ikisinin farkı, yazının asıl dersinin (beklenti ile olasılık ayrı şeydir) en iyi örneği.",
+   "kanit": "Hesap: beklenen çift 0,6932, en az bir çakışma olasılığı 0,5073. Markov a = 1 için P(Y ≥ 1) ≤ E[Y] = 0,69 verir; Markov bir bölüm sonra kuruluyor ama bu örneğe hiç dönmüyor. Üstel sınır e^(−0,6932) = 0,5000; 23'ün yarı sınırına denk gelmesi buradan görülüyor.",
+   "oneri": "“0,69 bir olasılık değil, ortalama çift sayısı. Bir grupta iki üç çift birden çakışabilir ve hepsi sayılır; en az bir çakışma olasılığı bu yüzden daha küçük, 0,51.” Markov bölümünde geri dönülsün: “Çakışan çift sayısı için a = 1 al: en az bir çakışma olasılığı 0,69'u geçemez. Gerçek değer 0,51.” Bu, 50/75 = 0,667'den daha öğretici bir ilk Markov örneği olur."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Üç eski borç, Doğum günü, 2. paragraf",
+   "alinti": "Kaynak bu çarpımı 1 + x < eˣ eşitsizliğiyle e^(−n(n−1)/2d) ile üstten sınırlar",
+   "sorun": "Çarpımdan üsse nasıl geçildiği atlanmış; eşitsizliğin neden doğru olduğu ve her çarpanda neyin x olduğu yazmıyor. Beklenen çift sayısının üste neden çıktığı bu adımda gizli, okur onu bir rastlantı gibi okuyor.",
+   "kanit": "MCS 2015 (https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf), §16.4.1, (16.5) (s. 685): çarpan çarpan e^(−i/d) ile değiştiriliyor, üsler toplanıyor. Kendi denetimim: 1/365 + … + 22/365 = 253/365 = 0,6932; gerçek çarpım 0,4927, sınır 0,5000.",
+   "oneri": "“Çarpanlar 1 − 1/d, 1 − 2/d, … diye gider. e^(−x) eğrisi, sıfırdaki teğeti olan 1 − x doğrusunun hep üstündedir; x küçükken ikisi neredeyse aynıdır. Her çarpanı onunla değiştirince üsler toplanır: 1/d + 2/d + … + (n − 1)/d = n(n − 1)/(2d), yani beklenen çakışan çift sayısı.” Üst, paydası parantezli yazılsın: e^(−n(n − 1)/(2d))."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Üç eski borç, Rastgeleleştirilmiş seçim, 1. paragraf",
+   "alinti": "Sıralamada ortada duran elemanların yarısı iyi eksendir, yani P(iyi) ≥ 1/2.",
+   "sorun": "Cümle bu hâliyle “ortada duranların yarısı” diyor; kastedilen, bütün elemanların ortada duran yarısı. 3n/4 sınırından yarıya nasıl geçildiği de yazmıyor.",
+   "kanit": "n = 1'den 1.499'a kadar saydım: iki parçası da 3n/4'ten küçük kalan eksenlerin oranı hiç 1/2'nin altına inmiyor, n = 4'te tam 1/2. n = 8 için iyi sıralar 3, 4, 5 ve 6.",
+   "oneri": "“Eksenin sırası n/4 ile 3n/4 arasındaysa iki yanda da 3n/4'ten az öğe kalır. Sıraların en az yarısı bu aralıktadır: 8 öğede 3., 4., 5. ve 6. sıradakiler. Eksen rastgele seçildiği için P(iyi) ≥ 1/2.”"
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Üç eski borç, Rastgeleleştirilmiş seçim, 1. paragraf (Dağılımların adını bilmek'te de)",
+   "alinti": "İlk başarıya kadar geçen deneme sayısı geometrik dağılıma uyar ve beklentisi 1/p ≤ 2'dir.",
+   "sorun": "Bütün çözümleme bu 2'ye dayanıyor, ama 1/p'nin nereden geldiği yazıda hiçbir yerde yok; dağılımlar bölümü de yalnız formülü yineliyor. Kâğıtta istenebilecek kısa bir türetme atlanmış.",
+   "kanit": "MCS 2015 (https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf), §18.4.6 (s. 755–757): E = 1 + (1 − p)E, buradan E = 1/p. Benzetimde Geometrik(0,3) için 3,330 ölçtüm (kuram 3,333).",
+   "oneri": "“İlk denemeyi her durumda yaparsın; 1 − p olasılıkla tutmaz ve yeniden baştasındır: E = 1 + (1 − p)E. Buradan E = 1/p. p ≥ 1/2 ise E ≤ 2.” Denemelerin bağımsız ve p'nin sabit olduğu söylensin. BOUN 24 haritası aynı satırı oraya da öneriyor: türetme birinde tam, ötekinde tek cümle olsun."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Üç eski borç, Rastgeleleştirilmiş seçim, 2. paragraf",
+   "alinti": "ölçtüğüm algoritma kötü ekseni yeniden denemeyen düz rastgele seçimdir",
+   "sorun": "Çözümlenen algoritma kötü ekseni atıp yeniden deniyor, ölçülen algoritma kötü eksenle de devam ediyor. Yazı farkı dürüstçe söylüyor ama 8cn sınırının ölçülen sürüm için neden geçerli olduğunu göstermiyor; okur başka bir algoritmanın sınırını sınamış oluyor.",
+   "kanit": "İkisini de çalıştırdım, medyan arama, n = 100.000: yeniden deneyen sürüm 4,67n, düz sürüm 3,39n öğe inceliyor. Düz sürümde de sınır tutar: parça boyu 3n/4'ün altına inene kadar her turda iyi eksen gelme olasılığı en az 1/2, her tur en çok cn iş.",
+   "oneri": "Tek cümlelik köprü: “Düz sürüm kötü ekseni atmaz, onunla da ayırır. Bu işi bozmaz: kötü eksen parçayı büyütmez, parça 3n/4'ün altına inene kadar yine ortalama en çok iki tur geçer ve aynı bağıntı çıkar.” İstenirse on satırlık kod verilsin, okur 3n'i kendi makinesinde görsün; bugün ölçüm yeniden üretilemiyor."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Beklenti yetmez, 100 atış paragrafı",
+   "alinti": "beklentiler her zaman, varyanslar ise atışlar bağımsız olduğu için toplanır",
+   "sorun": "Yazının iki ana kuralı bu cümlede karşı karşıya geliyor ama neden biri bağımsızlık istiyor, öteki istemiyor, söylenmiyor. Bağımsızlık bozulunca ne olacağı da gösterilmiyor. Tek atışın varyansının neden 1/4 olduğu da yazmıyor.",
+   "kanit": "Var(X + Y) = Var X + Var Y + 2(E[XY] − E[X]E[Y]); bağımsızsa son terim 0 (MCS 2015 (https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf), Theorem 19.3.8, s. 800; ikişerli bağımsızlık yeter). Hesap: tek atışı 100 kez sayan değişkenin beklentisi 50, varyansı 2.500, P(X ≥ 75) = 1/2; bağımsız 100 atışta sırayla 50, 25 ve 2,8 · 10⁻⁷.",
+   "oneri": "Bölüm bu karşıtlıkla açılsın: “Bir parayı 100 kez at, turaları say: ortalama 50. Şimdi parayı bir kez at, sonucu 100 kez say: ortalama yine 50, ama elde ettiğin sayı hep 0 ya da 100. Beklenti ikisini ayırt edemez.” Varyans tanımından sonra geri dön: ilkinin standart sapması 5, ikincisininki 50. Tek atış: her sonuç ortalamadan tam 1/2 uzakta, karesi 1/4."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Beklenti yetmez, 100 atış paragrafı, gerçek değer",
+   "alinti": "Gerçek değer, binom olasılıklarını toplayarak bulunur: 2,8 × 10⁻⁷.",
+   "sorun": "Binom olasılığı yazının hiçbir yerinde yazılmıyor, dağılımlar bölümünde bile. Okur bu sayıyı üretemez, “en az 8 tura” gibi küçük bir soruyu da çözemez. Üç cevaptan yalnız ikisi gösterilmiş oluyor.",
+   "kanit": "Kesirli aritmetikle hesapladım: 75'ten 100'e C(100, k) toplamının 2¹⁰⁰'e bölümü 2,818 · 10⁻⁷, yaklaşık 3,5 milyonda bir. MCS 2015 (https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf), §18.3.4 (s. 749) formülü sayma ile kuruyor.",
+   "oneri": "“Tam k tura veren C(100, k) farklı dizi var ve her dizinin olasılığı 1/2¹⁰⁰. 75'ten 100'e kadar toplayınca 2,8 · 10⁻⁷ çıkar, üç buçuk milyonda bir.” Genel hâli dağılım tablosunda: C(n, k) · pᵏ · (1 − p)ⁿ⁻ᵏ. Elle denenecek küçüğü: 10 atışta en az 8 tura, (45 + 10 + 1)/1.024 ≈ 0,055."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Beklenti yetmez, Las Vegas / Monte Carlo paragrafı",
+   "alinti": "sorulacak şey hata olasılığıdır ve tekrar ederek üstel olarak düşürülür",
+   "sorun": "Koşullar eksik: koşular bağımsız olmalı ve ya hata tek yönlü olmalı ya da çoğunluğa bakılabilecek kadar küçük (yarının altında) olmalı. Her cevabında yarı yarıya yanılan bir yöntemi yüz kez çalıştırmak hiçbir şey kazandırmaz.",
+   "kanit": "Hesap: tek yönlü ve en çok 1/2 hata, bağımsız 10 koşuda 1/1.024. İki yönlü 1/3 hata, çoğunluk oyuyla 11 koşuda 0,122, 101 koşuda 0,0003. İki yönlü 1/2 hata, 101 koşuda yine 0,5. 6.046J Ders 6 notundaki örnek (matris çarpımı denetimi) tek yönlü türden.",
+   "oneri": "BOUN 24 bu ayrımı örneğiyle kurduğu için burada iki cümle yeter: “Las Vegas'ta rastgele olan süredir, cevap hep doğrudur. Monte Carlo'da rastgele olan cevaptır; bağımsız koşuları yineleyince yanılma olasılığı küçülür, yeter ki her koşu yarıdan az yanılsın ya da yalnız tek yönde yanılabilsin.” BOUN 41 bu iki tanıma dayanıyor, silinmesin."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Dağılımların adını bilmek, 1. ve 2. paragraf",
+   "alinti": "Bir dağılımın adını bilmek, ona ait üç şeyi hazır almak demektir: beklenti, varyans ve kuyruk davranışı.",
+   "sorun": "Söz tutulmuyor. Varyans yalnız Bernoulli ve binom için var; kuyruk hiçbiri için yok; düzgün, Poisson, üstel ve normal için sayı bile yok. Adı bilmenin ne kazandırdığını okur göremiyor.",
+   "kanit": "Bölüm 142 sözcük, yedi dağılım, iki varyans. Eksik değerlerin kaynakları: geometrik varyans (MCS 2015 (https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf), Lemma 19.3.3, s. 798), Poisson ortalaması λ ve standart sapması √λ (https://www.itl.nist.gov/div898/handbook/eda/section3/eda366j.htm), üstel ortalama ve standart sapma (https://www.itl.nist.gov/div898/handbook/eda/section3/eda3667.htm), normal için yüzde 68, 95 ve 99,7 (MIT 18.05 Ders 6b notu, §5.3).",
+   "oneri": "Düz yazı yerine tablo: ad, ne sayar, olasılığı, beklenti, varyans. Geometrik(p): (1 − p)ᵏ⁻¹p, 1/p, (1 − p)/p². Düzgün {1, …, n}: 1/n, (n + 1)/2, (n² − 1)/12. Poisson(λ): e^(−λ)λᵏ/k!, λ, λ. Üstel(λ): P(T > t) = e^(−λt), 1/λ, 1/λ². Normal(μ, σ²): μ, σ²; 1, 2 ve 3 standart sapma içinde yüzde 68, 95 ve 99,7. Hangisini ne zaman seçeceği tek cümleyle: “Sabit sayıda denemede başarıları sayıyorsan binom, ilk başarıyı bekliyorsan geometrik; olaylar zamana yayılmışsa bir aralıktaki sayıları için Poisson, aralarındaki süre için üstel.”"
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "orta",
+   "yer": "Dağılımların adını bilmek, 2. paragraf",
+   "alinti": "üstel dağılım iki olay arasındaki bekleme süresini",
+   "sorun": "Üstel ve normal sürekli dağılımlar; yazının kurduğu tanımlar ise (sonuçların olasılıklarını topla, Σ x · P(R = x)) yalnız sayılabilir durumda çalışır. Bekleme süresinin tam 3,43 dakika olma olasılığı 0'dır; formülü buraya uygulayan okur her şeyi 0 bulur. Sürekli değişkenin olasılığı nasıl taşıdığı hiç söylenmiyor.",
+   "kanit": "MCS 2015 (https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf), s. 686, kendi kapsamını sınırlıyor: “sticking to countable sets lets us define the probability of events using sums instead of integrals”. Sürekli hâl MIT 18.05 Ders 5b notunda (§4): olasılık, yoğunluk eğrisinin altındaki alandır. CMPE343 katalogunda üstel, Gauss ve gama var; üçü de sürekli.",
+   "oneri": "Bölümün başına üç cümle: “Süre ya da boy gibi bir ölçüm her değeri alabilir; tek bir değerin olasılığı 0'dır. Olasılığı aralıklara verirsin: bir yoğunluk eğrisi çizer, aralığın üstündeki alana bakarsın. Toplamların yerini integral alır; beklenti, varyans ve doğrusallık aynen kalır.”"
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "orta",
+   "yer": "Dağılımların adını bilmek, 2. paragrafın sonu",
+   "alinti": "çok sayıda bağımsız katkının toplamının limit biçimidir — Chebyshev'in gevşek kalmasının nedeni de budur",
+   "sorun": "Neden bu değil. Chebyshev, beklentisi ve varyansı aynı olan her değişken için söz vermek zorunda olduğu için gevşek; o değişkenlerden biri sınırı tam dolduruyor. Okur, eşitsizliğin kendisini kötü, normal dağılımı da onun düzeltmesi sanır. “Limit biçimi” de açıklanmadan geçiyor.",
+   "kanit": "Hesap: 25, 50 ve 75 değerlerini 0,02, 0,96 ve 0,02 olasılıkla alan değişkenin beklentisi 50, varyansı 25 ve 50'den en az 25 uzağa düşme olasılığı tam 0,04. Markov'da da aynısı: 2/3 olasılıkla 75, 1/3 olasılıkla 0. MCS 2015 (https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf), §19.6 (s. 807): “If all you know about a random variable is its mean and variance, then Chebyshev's Theorem is the best you can do”.",
+   "oneri": "“Chebyshev, beklentisi 50 ve varyansı 25 olan her değişken için geçerli olmak zorunda. Zamanın yüzde 96'sında 50, kalanında eşit olarak 25 ya da 75 veren bir değişken de bunlardan biri ve 0,04'ü tam dolduruyor. 100 atış uçlara çok daha az olasılık bırakır; bunu görmek için varyanstan fazlasını, atışların bağımsız olduğunu kullanırsın.” Normal için: “Bağımsız, aynı türden ve varyansı sonlu çok sayıda katkıyı toplarsan tek tek nasıl dağıldıkları önemini yitirir: toplam, kendi ortalaması ve standart sapmasıyla ölçülünce aynı çan eğrisine yaklaşır.”"
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "İstatistik: örnekten sonuca, 3. paragraf",
+   "alinti": "doğrusallık gereği beklentisi popülasyon ortalamasıdır ve varyansı n kat küçülür",
+   "sorun": "Varyansın neden n kat küçüldüğü yazmıyor. Doğrusallık bunu vermez; okur ikisini aynı kurala bağlar. İşe yarayan sonuç da eksik: belirsizlik n ile değil √n ile azalır.",
+   "kanit": "MCS 2015 (https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf), Theorem 19.3.4 (s. 798): Var(aR) = a²Var(R). Bağımsız n gözlemin toplamının varyansı nσ², n'ye bölününce nσ²/n² = σ²/n. Standart sapma σ/√n.",
+   "oneri": "“Bağımsız n gözlemin toplamının varyansı nσ²'dir. Toplamı n'ye bölünce uzaklıklar n'de bire, kareleri n²'de bire iner: geriye σ²/n kalır. Standart sapma σ/√n olduğu için belirsizliği yarıya indirmek dört kat ölçüm ister.”"
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "İstatistik: örnekten sonuca, 3. paragrafın sonu",
+   "alinti": "\"Kaç ölçüm yeter?\" sorusunun cevabı tam olarak bu hesaptan çıkar.",
+   "sorun": "Hesap yok. Bölümün okura verebileceği en kullanışlı sonuç, soru sorulup cevapsız bırakılmış. Bütün bölümde tek bir sayı da yok.",
+   "kanit": "MCS 2015 (https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf), §19.4.1 (s. 801–802) hesabı yapıyor: oranı 0,04 yanılma payı ve yüzde 95 güvenle kestirmek için n ≥ 3.125; s. 806'da nüfusun büyüklüğünün önemsiz olduğu söyleniyor. Kendi hesabım: normal yaklaşımla yaklaşık 600 gözlem yeter (p = 1/2 ve n = 600 için gerçek kapsama yüzde 95,5).",
+   "oneri": "“Bir oranı en çok 0,04 yanılmayla, yüzde 95 güvenle kestirmek istiyorsun. Tek bir evet/hayır cevabının varyansı en çok 1/4, n cevabın ortalamasınınki en çok 1/(4n). Chebyshev 1/(4n · 0,04²) ≤ 0,05 ister, yani n ≥ 3.125. Hesaba nüfusun büyüklüğü hiç girmedi. Ortalamanın normale yaklaştığını da kullanırsan yaklaşık 600 yeter: aynı veri, daha çok varsayım, daha sıkı sınır.” Son cümle Şekil 2'nin dersini de geri getirir."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "İstatistik: örnekten sonuca, 2. paragraf",
+   "alinti": "Hipotez testi, gözlenen farkın rastgelelikle açıklanıp açıklanamayacağını sorar.",
+   "sorun": "Test nasıl sorar, hangi sayıya bakar, ne zaman reddeder: hiçbiri yok. Tanım, testin “farkın rastgele olma olasılığını” verdiği yanılgısına da kapı açıyor; yazının Bayes bölümünde uyardığı yön karıştırmasının ta kendisi. Ders çıktılarında ve katalogda hipotez testi adıyla var.",
+   "kanit": "MIT 18.05 Ders 17b notu (https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_class17-prep-b.pdf, §7): p-değeri “the probability, assuming the null hypothesis, of seeing data at least as extreme as the experimental data”. Yazının elindeki örnekle hesap: adil parada 75 ya da daha çok tura 2,8 · 10⁻⁷, 60 ya da daha çok tura 0,028 (iki yönlü 0,057).",
+   "oneri": "Elindeki para örneğini kullan: “Para adil mi? Adil olduğunu varsay ve 100 atışta en az 75 tura gelme olasılığına bak: üç buçuk milyonda bir. Bu varsayımdan vazgeçersin. 60 tura gelseydi olasılık yaklaşık yüzde 3 olurdu, karar o kadar açık değil. Bu sayı P(veri | para adil)'dir; P(para adil | veri) değil. Hastalık testindeki iki yön farkının aynısı.”"
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "dusuk",
+   "yer": "Olasılık uzayı, eşit olasılıklı durum; Rastgele değişken, beklenen değer formülü",
+   "alinti": "Sonlu ve eşit olasılıklı bir uzayda dördüncü adım sayma problemine indirgenir: P(A) = |A| / |S|.",
+   "sorun": "S ve ω adlandırılmadan kullanılıyor; okur birinin örneklem uzayı, ötekinin tek bir sonuç olduğunu bağlamdan çıkarıyor. En kolay durumun, eşit olasılıklı uzayın da örneği yok: ilk örnek doğrudan eşit olasılıklı olmayan maç ağacı.",
+   "kanit": "Yazıda S yalnız bu formülde, ω yalnız E[R] = Σ R(ω) · P(ω) satırında geçiyor; ikisi de tanımsız. İki zarla saydım: 36 sonucun 6'sı toplam 7 verir, 1/6.",
+   "oneri": "Birinci adımda “örneklem uzayı (S), içindeki tek bir sonuç ω” denilsin. Eşit olasılıklı duruma tek satırlık örnek: “İki zarda 36 sonuç var, altısının toplamı 7: 6/36 = 1/6.” Aynı zarlar birkaç paragraf sonra bağımsızlığı denetlemekte yeniden işe yarar."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "dusuk",
+   "yer": "Olasılık uzayı, üç maçlık seri tablosu ve Koşullu olasılık, 4. paragraf",
+   "alinti": "Örneklem uzayı altı sonuçtan oluşur: KK, KMK, KMM, MKK, MKM, MM",
+   "sorun": "Altı sonuçtan yalnız üçünün olasılığı veriliyor; üçüncü adımın istediği “toplam 1” hiç denetlenmiyor ve “yeniden ölçekleme” sözle kalıyor. Bu örnekte P(A | B) ile P(B | A) da aynı sayı (7/9), çünkü ikisinin olasılığı da 1/2; yön farkını sınayan okur burada fark göremez.",
+   "kanit": "Kesirlerle: 1/3, 1/18, 1/9, 1/9, 1/18, 1/3; toplam 1. B = {KK, KMK, KMM} içinde 1/3, 1/18, 1/9 (toplam 1/2); ikiyle çarpınca 2/3, 1/9, 2/9 (toplam 1); A payı 2/3 + 1/9 = 7/9.",
+   "oneri": "Tabloya altı satır ve “ilk maç kazanıldıysa” sütunu eklensin: yarısı silinir, kalanlar ikiyle çarpılır, toplam yine 1 olur. Bayes'e geçerken tek cümle: “Burada iki yön aynı sayıyı verdi, çünkü ikisinin olasılığı eşit. Şimdi eşit olmayan bir örnek.”"
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "dusuk",
+   "yer": "Koşullu olasılık ve Bayes, 3. paragraf",
+   "alinti": "İki sonuç hemen çıkar. Toplam olasılık yasası, B ve tümleyeni üzerinden",
+   "sorun": "Yasa yalnız formül olarak veriliyor; neden doğru olduğu iki paragraf sonraki sayımda gizli. “Sonuç” sözcüğü de bir önceki bölümde “outcome” için tanımlandıktan sonra burada “çıkarım” anlamında kullanılıyor.",
+   "kanit": "Yasa, A'yı B'nin içinde ve dışında kalan iki parçaya ayırmaktan ibaret; hastalık örneğindeki 99 + 999 = 1.098 tam olarak bu toplam.",
+   "oneri": "“A'nın olduğu sonuçlar ya B'nin içindedir ya dışında; iki parçayı topla” cümlesi eklensin, sayımda 99 + 999'un bu iki parça olduğu gösterilsin. “İki sonuç” yerine “iki kural”."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "dusuk",
+   "yer": "Koşullu olasılık ve Bayes (taban oranı), Olasılık uzayı bölümünün başlığı, İstatistik (popülasyon)",
+   "alinti": "Sezgiye aykırı görünmesinin nedeni taban oranıdır",
+   "sorun": "Taban oranı dört yerde sonucu taşıyor ama ne olduğu söylenmiyor; okur bağlamdan yaygınlık olduğunu çıkarmak zorunda. “Popülasyon” da tanımsız. “Olasılık uzayı” bir bölümün başlığında ve son bölümün zincirinde geçiyor, ne olduğu söylenmiyor. Listedeki base rate ve probability space de Türkçeleriyle hiç yan yana gelmiyor.",
+   "kanit": "Yazıda “taban oran” geçen satırlar: 79, 81, 87, 186; hiçbirinde açıklama yok. “base rate” yalnız terim listesinde.",
+   "oneri": "İlk geçişte: “hastalığın toplumdaki yaygınlığı, yani teste bakmadan önceki olasılık (taban oranı, base rate)”. “Örneklem uzayı ile sonuçlara dağıttığın olasılıklar birlikte olasılık uzayını (probability space) oluşturur.” “Örneklem, ilgilendiğin bütün topluluktan (popülasyon) çektiğin gözlemlerdir.” Örneklem uzayı ile örneklemin iki ayrı şey olduğu da bir yan cümleyle ayrılsın."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "dusuk",
+   "yer": "Rastgele değişken ve beklenen değer, hash paragrafının ilk cümlesi; Üç eski borç başlığı",
+   "alinti": "Aynı teknik veri yapıları makalesinin bıraktığı bir borcu ödüyor.",
+   "sorun": "“Veri yapıları makalesi” diye bir yazı yok; hash yazısı kastediliyor ve o yazı bu hesabı borç bırakmamış, aynı sonucu kendisi kurmuş. “Üç eski borç” başlığının altında da iki konu var, üçüncüsü bir önceki bölümde kalmış.",
+   "kanit": "BOUN 14 satır 79: “diğer n − 1 anahtarın her biri de 1/m olasılıkla aynı hücreye düşer… Rastgele bir hücredeki zincirin beklenen uzunluğu ise α = n/m”. Başlığın altında kalın yazılmış iki konu: Doğum günü, Rastgeleleştirilmiş seçim. Bir sonraki yazıda (BOUN 37) da aynı “Üç eski borç” başlığı var.",
+   "oneri": "“Hash tablosunda zincir uzunluğunu böyle toplamıştık; toplamanın neden geçerli olduğu şimdi belli.” Başlık yaşayan bir bölümün başlığı: hash örneği de altına taşınırsa söylediği doğru olur; taşınmazsa sayı içermeyen bir ada dönsün (ör. “Beklentiyi kullanmak”). “Hücre”nin öteki yazılardaki “kova” olduğu bir kez söylensin."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "dusuk",
+   "yer": "Üç eski borç, Doğum günü, ilk cümle",
+   "alinti": "güvercin yuvası ilkesiyle \"366 kişide çakışma kesindir\" demiş, \"kaç kişide muhtemeldir?\" sorusunu ertelemiştik",
+   "sorun": "29 Şubat'la birlikte 366 olası gün var; kesinlik için 367 kişi gerekir. İkinci alıntı ise sayma yazısında yok, orada sorunun cevabı (27 kişi) verilmiş.",
+   "kanit": "Güvercin yuvası: 366 kişi 366 ayrı güne düşebilir. BOUN 6 satır 139. BOUN 6 haritası aynı düzeltmeyi ve cevabın oradan çıkmasını öneriyor.",
+   "oneri": "İki yazıda birlikte: “367 kişide çakışma kesindir. Peki kaç kişide yarı yarıya olur?” Olasılık hesabının 365 günle yapıldığı, 29 Şubat'ın dışarıda bırakıldığı söylensin. BOUN 6'dan cevap çıkmazsa buradaki “ertelemiştik” çıkmalı."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "dusuk",
+   "yer": "Üç eski borç, Rastgeleleştirilmiş seçim, 2. paragraf",
+   "alinti": "= 2cn · 4 = 8cn, yani Θ(n)",
+   "sorun": "8cn yalnız üst sınır; buradan O(n) çıkar. Θ için maliyetin n'den az olamayacağı da söylenmeli.",
+   "kanit": "Alt yan kolay: ilk ayırma bütün öğelere bakar, en az n. Ölçüm de iki yanı gösteriyor (n büyürken 3n ve 3,39n).",
+   "oneri": "“İlk ayırma zaten n öğenin hepsine baktığı için maliyet n'den az da olamaz; beklenen süre Θ(n)'dir.”"
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "dusuk",
+   "yer": "Beklenti yetmez, 100 atış paragrafı",
+   "alinti": "beklentisi 1/2 ve varyansı 1/2 · 1/2 = 1/4 olan bir Bernoulli değişkenidir",
+   "sorun": "Bernoulli burada kullanılıyor, tanımı bir sonraki bölümde. 1/2 · 1/2 çarpımının nereden geldiği (p(1 − p)) de orada açıklanmadan geçiyor.",
+   "kanit": "Yazıda “Bernoulli”nin ilk geçişi bu cümle; “tek bir evet/hayır denemesidir” tanımı Dağılımların adını bilmek bölümünde.",
+   "oneri": "İlk geçişte “tek bir evet/hayır denemesi (Bernoulli)” denip varyans hesapla verilsin: iki sonuç da 1/2'den tam 1/2 uzakta, karesi 1/4. Genel hâli p(1 − p) tabloda."
+  },
+  {
+   "tur": "sekil_kusuru",
+   "onem": "dusuk",
+   "yer": "Şekil 2, alt metin ve çizim",
+   "alinti": "Son satır: ne kadar çok varsayarsan sınır o kadar sıkı olur",
+   "sorun": "Şeklin son satırı “ama varsayımın yanlışsa sınır da yanlıştır” diye bitiyor; alt metin bu yarıyı atlıyor, gövde de hiç söylemiyor. En önemli uyarı yalnız resimde. Eksen çizgisi de işaretlerin üstünden geçiyor.",
+   "kanit": "SVG metni ile alt metni karşılaştırdım. İşaretlerin yerleri doğru: hesapla 73,2, 164,8 ve 551,3 piksel, çizimde 73, 165 ve 552.",
+   "oneri": "Alt metne ikinci yarı eklensin, gövdeye de tek cümle: “Fiyatı şu: varsayımın yanlışsa sınır da yanlıştır. Tek atışı yüz kez saydıysan binom hesabı 2,8 · 10⁻⁷ derken gerçek 1/2'dir.” Eksen çizgisi işaretlerden önce çizilsin."
+  },
+  {
+   "tur": "kaynaksiz_iddia",
+   "onem": "dusuk",
+   "yer": "Kaynakça",
+   "alinti": "toplam olasılık yasası (§17.5); Simpson paradoksu (§17.6); bağımsızlık ve karşılıklı bağımsızlık (§17.7–17.8)",
+   "sorun": "Kaynakça ile gövde uyuşmuyor. Kullanılmayan bölüm sayılıyor (Simpson paradoksu; CLRS için ayrı bir kayıt ve “gövdesi okunmadı” notu), kullanılanlar eksik (Bayes kuralı, tıbbi test, binom, ilk başarıya kadar bekleme, anket hesabı). CMPE343 alıntısının son cümlesi işaretsiz düşmüş.",
+   "kanit": "MCS 2015 (https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf): Medical Testing §17.4.2 (s. 704), Bayes' Rule Theorem 17.4.1 (s. 708), binom §18.3.4 (s. 749), Mean Time to Failure §18.4.6 (s. 755), anket §19.4.1 (s. 801). CMPE343 sayfasındaki tanım “Numerical and computational aspects of random variable generation, sampling, and estimation.” ile bitiyor. CLRS 5. ve 9. bölüm adları https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/11599/4e_toc.pdf ile doğrulandı; kaynakçadaki mitpress.mit.edu bağlantısı otomatik isteğe 403 veriyor.",
+   "oneri": "Simpson çıksın, kullanılan bölümler yazılsın, alıntı tamamlansın, erişim tarihi 23 Aralık 2026 olsun. CLRS kaydı ya çıksın ya da işe yarar hâle gelsin: resmî çözüm kitapçığında (https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/11599/selected-solutions.pdf) 5.2-5 şapka problemini, 5.2-6 ters çift sayısını göstergelerle çözüyor; okura kendini sınayacağı iki soru verir. Eklenecek yeni kaynaklar: 18.05 notları ve NIST sayfaları."
+  }
+ ],
+ "hesaplar": [
+  {
+   "alinti": "KMK : 1/2 · 1/3 · 1/3 = 1/18",
+   "yeniden": "1/2 · 1/3 · 1/3 = 1/18. Öteki sonuçlar: KK 1/3, KMM 1/9, MKK 1/9, MKM 1/18, MM 1/3; altısının toplamı 1.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Toplam 6/18 + 1/18 + 2/18 = 1/2.",
+   "yeniden": "9/18 = 1/2.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Oran (7/18) / (1/2) = 7/9 ≈ 0,778.",
+   "yeniden": "1/3 + 1/18 = 7/18; 7/18 · 2 = 7/9 = 0,7778. Ağaçtan 2/3 + 1/9 = 7/9. Bu örnekte P(B | A) da 7/9, çünkü P(A) = P(B) = 1/2.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "dört yüz bin koşuluk bir benzetimle doğruladım (0,5007 ve 0,7776)",
+   "yeniden": "Kendi 400.000 koşum 0,4997 ve 0,7778 verdi. Yazının iki sayısı da kuramdan bir standart hata içinde (0,0008 ve 0,0009).",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "P(hasta | pozitif) = 99 / 1098 = 0,0902 → yüzde 9,02",
+   "yeniden": "99/1.098 = 0,09016.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "payda 0,00099 + 0,01 × 0,999 = 0,01098 (yüz bin kişide 1098 kişi)",
+   "yeniden": "0,00099 + 0,00999 = 0,01098. Dört sonucun hepsi: 0,00099; 0,00001; 0,00999; 0,98901, toplam 1.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "yanlış pozitiflerin sayısı gerçek pozitiflerin on katıdır",
+   "yeniden": "999/99 = 10,09.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Yaygınlık binde bir yerine yüzde bir olsaydı sonuç yüzde 50'ye çıkardı; yaygınlık aynı kalıp özgüllük yüzde 99,9'a çıksaydı yüzde 49,8 olurdu.",
+   "yeniden": "0,0099/(0,0099 + 0,0099) = 0,5000; 0,00099/(0,00099 + 0,000999) = 0,4977. Ek: duyarlılık yüzde 100 olunca 0,0910, yüzde 90 olunca 0,0826.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "n tanesini topla ve sonuç tam olarak 1 çıkar",
+   "yeniden": "n · 1/n = 1. Bütün dizilişleri sayarak n = 3, 5 ve 8 için tam 1 buldum.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "n = 3, 5 ve 10 için iki yüz biner koşuda ortalama 0,999 civarında çıktı",
+   "yeniden": "Kendi koşularım 1,001; 0,998; 0,998. Kuram 1, standart hata 0,002.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "E[L_j] = n · 1/m = α",
+   "yeniden": "n tane 1/m'nin toplamı n/m. Sabit bir hücre için doğru; aranan anahtarın zinciri için değil (1 + (n − 1)/m).",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Benzetimde α = 0,5 için 0,497, α = 1 için 1,014, α = 2 için 1,972 ölçtüm.",
+   "yeniden": "Kuram 0,5; 1; 2. Sabit bir hücreyi çok sayıda koşuda izleyince 0,499; 1,000; 2,003 buldum. Neyin ölçüldüğü yazmıyor: bütün hücrelerin ortalaması alınsaydı her koşuda tam α çıkardı ve sapma hiç olmazdı.",
+   "sonuc": "belirsiz"
+  },
+  {
+   "alinti": "n = 23 için 253 çift ve beklenen 253/365 ≈ 0,69 çakışan çift vardır",
+   "yeniden": "23 · 22/2 = 253; 253/365 = 0,6932.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "n = 23'te çakışma olasılığı 0,5073, yani yarıyı geçen en küçük kişi sayısı 23'tür",
+   "yeniden": "P(23) = 0,5073; P(22) = 0,4757.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "√730 ≈ 27 ve gerçek değeri 0,6269 buldum",
+   "yeniden": "√730 = 27,02; P(27) = 0,6269. Kaynak “about 0.626” diyor, uyuşuyor.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "tam değer 1/694.527'dir",
+   "yeniden": "95 kişinin hepsinin ayrı günde doğma olasılığı 1/694.527. Üst sınır e^(−95 · 94/730) yaklaşık 1/205.000, yani 1/200.000'den küçük.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Bir milyon hücreli bir tabloda bu eşik bin dört yüz civarında anahtardır.",
+   "yeniden": "√(2 · 10⁶) = 1.414 anahtarda çakışma olasılığı 0,632. Yarı yarıya eşik daha önce, 1.178 anahtarda.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "yani P(iyi) ≥ 1/2",
+   "yeniden": "n = 1'den 1.499'a kadar saydım, en küçük oran tam 1/2. Farklı öğeler varsayılıyor; hepsi eşitse iki parçalı ayırmada iyi eksen yok.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "= 2cn · 4 = 8cn, yani Θ(n)",
+   "yeniden": "1 + 3/4 + (3/4)² + … = 1/(1 − 3/4) = 4; 2cn · 4 = 8cn. Bu üst sınır O(n) verir; Θ için ilk ayırmanın n öğeye baktığı da gerekir.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "n = 100'den 100.000'e kadar toplam incelenen öğe sayısı n'in yaklaşık 3 katı çıktı, aranan medyan olduğunda yaklaşık 3,3 katı",
+   "yeniden": "Rastgele k: n = 100, 1.000, 10.000, 100.000 için 2,78; 2,96; 3,00; 3,00. Medyan: 3,15; 3,35; 3,38; 3,39, sınırı 2 + 2 ln 2 = 3,386. “3,3” bu boyların ortalaması; büyük n için 3,4 yazmak daha doğru (BOUN 20 haritası da 3,4 diyor).",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Markov 50/75 = 0,667 diyor",
+   "yeniden": "50/75 = 0,6667.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "E[X] = 50, Var[X] = 100 · 1/4 = 25, σ = 5",
+   "yeniden": "100 · 1/2 = 50; 100 · 1/4 = 25; √25 = 5.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "sınır 25/25² = 0,04, yaklaşık on yedi kat daha iyi (0,667 / 0,04 ≈ 16,7)",
+   "yeniden": "25/625 = 0,04; 0,6667/0,04 = 16,67.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Gerçek değer, binom olasılıklarını toplayarak bulunur: 2,8 × 10⁻⁷.",
+   "yeniden": "75'ten 100'e C(100, k) toplamı / 2¹⁰⁰ = 2,818 · 10⁻⁷, yani 3.548.438'de bir.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Bernoulli(0,3) için dört yüz bin örnekte ortalama 0,2993",
+   "yeniden": "Kuram 0,3, standart hata 0,0007; ölçüm bir standart hata içinde.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Geometrik(0,3) için kuramsal 3,333'e karşı ölçülen 3,333",
+   "yeniden": "1/0,3 = 3,3333; 400.000 koşuda 3,334 ölçtüm.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Binom(20; 0,3) için kuramsal 6'ya karşı ölçülen 6,006",
+   "yeniden": "20 · 0,3 = 6; 400.000 koşuda 5,998 ölçtüm, standart hata 0,003.",
+   "sonuc": "dogru"
+  }
+ ],
+ "iddialar": [
+  {
+   "alinti": "Mülakatta nasıl görünür",
+   "kaynak": "https://cmpe.bogazici.edu.tr/graduate/ms-program/",
+   "durum": "eskimis",
+   "bulgu": "Sayfa 20 Aralık 2026'da güncellenmiş, 23 Aralık 2026'da çektim. “All applicants are required to take the written scientific examination”; 12 soru, 3'ü zorunlu olmak üzere 6'sı çözülecek; “Probability and Statistics” yazılının konu listesinde. Sözlü sınav yalnız doktorada, yazılıyı geçenlere (https://cmpe.bogazici.edu.tr/graduate/phd-program/)."
+  },
+  {
+   "alinti": "Mülakatta derinlik değil, doğru eşleştirme beklenir.",
+   "kaynak": "https://cmpe.bogazici.edu.tr/graduate/ms-program/",
+   "durum": "eskimis",
+   "bulgu": "Yazılı sınavda soru çözülüyor; sayfa ne kadar derinlik beklendiğini söylemiyor, örnek soru da yok. İddianın önceki dönemde de kaynağı yoktu. 23 Aralık 2026."
+  },
+  {
+   "alinti": "çünkü mülakat problemleri tam bu boyuttadır",
+   "kaynak": "https://cmpe.bogazici.edu.tr/graduate/ms-program/",
+   "durum": "dogrulanamadi",
+   "bulgu": "Bölüm, soru örneği ya da sorunun boyutu hakkında bir şey yayımlamıyor. 23 Aralık 2026."
+  },
+  {
+   "alinti": "bölümün olasılık ve istatistik dersinin katalog tanımı tam olarak bu konuları sayıyor",
+   "kaynak": "https://cmpe.bogazici.edu.tr/courses/cmpe343/",
+   "durum": "yanlis",
+   "bulgu": "Tanımda moment üreten fonksiyonlar, gama, regresyon ve sayısal üretim de var; yazıda yok. Çıktılar arasında “Concept of regression” ayrı madde. 23 Aralık 2026."
+  },
+  {
+   "alinti": "Introduction to probability theory. Random variables, expectation, variance and moment generating functions.",
+   "kaynak": "https://cmpe.bogazici.edu.tr/courses/cmpe343/",
+   "durum": "dogrulandi",
+   "bulgu": "Alıntı sayfadakiyle aynı, ama son cümle işaretsiz düşmüş: “Numerical and computational aspects of random variable generation, sampling, and estimation.” Erişim tarihi 23 Aralık 2026 olabilir."
+  },
+  {
+   "alinti": "Ders önkoşulu MATH101'dir.",
+   "kaynak": "https://cmpe.bogazici.edu.tr/courses/cmpe343/",
+   "durum": "dogrulandi",
+   "bulgu": "Sayfadaki “Prerequisites” alanı. 23 Aralık 2026."
+  },
+  {
+   "alinti": "Karmaşıklık makalesinde \"ortalama durum her zaman bir dağılım varsayımı taşır\" dedik",
+   "kaynak": "BOUN 9, satır 102 ve 106 (karmasiklik-big-o-ile-dusunmeye-baslamak.md)",
+   "durum": "yanlis",
+   "bulgu": "Düşünce var, tırnak içindeki cümle yok: “bir olasılık dağılımı varsaymak zorundasın”. Varsayımın adı da ertelenmemiş, satır 102 eşit olasılığı açıkça söylüyor. 23 Aralık 2026."
+  },
+  {
+   "alinti": "Bir olasılık problemini çözmenin disiplinli yolu dört adımdır",
+   "kaynak": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "§16.2, s. 668: örneklem uzayını bul, olayı tanımla, sonuç olasılıklarını belirle, olay olasılığını hesapla."
+  },
+  {
+   "alinti": "Üç maçlık bir seride ilk maçı kazanma olasılığı 1/2; sonraki maçlarda takım bir önceki maçı kazandıysa 2/3, kaybettiyse 1/3 olasılıkla kazanıyor.",
+   "kaynak": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "§17.3, s. 700–702: hokey takımı örneği, aynı üç olasılık ve aynı 7/9. Yazı örneğin buradan geldiğini söylemiyor."
+  },
+  {
+   "alinti": "Tanım P(B) = 0 iken tanımsızdır",
+   "kaynak": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "Definition 17.2.1, s. 698. “Gerçekleşmemiş bir şeyin koşulunda konuşmak anlamsızdır” gerekçesi kaynakta yok ve yanlış."
+  },
+  {
+   "alinti": "Bağımsızlık bir gözlem değil, bir varsayımdır",
+   "kaynak": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf ; https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_class03-prep.pdf",
+   "durum": "yanlis",
+   "bulgu": "Kaynak sınırlı söylüyor: “Generally, independence is something that you assume in modeling a phenomenon” (§17.7.2, s. 715). §17.8.2'de (s. 718–719) ve 18.05 Ders 3'te bağımsızlık hesapla denetleniyor. Koşulsuz hâli yanlış."
+  },
+  {
+   "alinti": "ikisini karıştırmak en bilinen olasılık hatasıdır",
+   "kaynak": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_class03-prep.pdf",
+   "durum": "dogrulanamadi",
+   "bulgu": "“A common mistake is to confuse the meanings of P(A|B) and P(B|A)”: yaygın olduğu doğrulanıyor, “en bilinen” olduğu değil."
+  },
+  {
+   "alinti": "gerçek sistemlerde bu varsayım çoğu zaman yanlıştır",
+   "kaynak": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf",
+   "durum": "dogrulanamadi",
+   "bulgu": "§17.7.2 (s. 715) yalnız “there are many examples of events where assuming independence isn't justified” diyor ve saatlik yağmur tahminini veriyor: her saat yüzde 90 kuru diye on iki saatin kuru geçme olasılığı 0,9¹² ≈ 0,28 olmaz. Sıklık iddiası yerine bu örnek konabilir."
+  },
+  {
+   "alinti": "\"The great thing about linearity of expectation is that no independence is required\"",
+   "kaynak": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "s. 763, birebir. Hemen önündeki ispat (Theorem 18.5.1, s. 762) yazıya alınmamış."
+  },
+  {
+   "alinti": "Kaynak bu çarpımı 1 + x < eˣ eşitsizliğiyle e^(−n(n−1)/2d) ile üstten sınırlar",
+   "kaynak": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "§16.4.1, (16.5), s. 685."
+  },
+  {
+   "alinti": "çakışmama olasılığı 1/200.000'den küçüktür",
+   "kaynak": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "§16.4, 95 kişi için (s. 684–685). Kaynak bir sınır veriyor; 1/694.527 yazarın hesabı, ben de aynı sayıyı buldum."
+  },
+  {
+   "alinti": "çakışma olasılığı kabaca 1 − 1/e ≈ 0,632 olur",
+   "kaynak": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "§16.4, “Birthday Principle” (s. 685–686); 365 gün için “about 0.626” diyor."
+  },
+  {
+   "alinti": "Hash tablosuyla bağlantı doğrudandır ve kaynak da bu bağı kuruyor",
+   "kaynak": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "§16.4 (s. 686): n², d'nin küçük bir kesrini aşınca çok sayıda çakışma beklenmeli."
+  },
+  {
+   "alinti": "iyi eksen olasılığının 1/2'den büyük olması",
+   "kaynak": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/resources/lecture-6-notes/",
+   "durum": "dogrulandi",
+   "bulgu": "“Paranoid Quicksort” bölümü: L ve G en çok 3n/4 olunca iyi; olasılık 1/2'den büyük, beklenen deneme en çok 2. Ayırma L, E, G diye üç parça."
+  },
+  {
+   "alinti": "sorulacak şey hata olasılığıdır ve tekrar ederek üstel olarak düşürülür",
+   "kaynak": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/resources/lecture-6-notes/",
+   "durum": "dogrulandi",
+   "bulgu": "Yalnız koşuluyla doğru: notun örneği (matris çarpımı denetimi) tek yönlü hata yapıyor ve bağımsız yineleniyor. Bu iki koşul yazıda yok."
+  },
+  {
+   "alinti": "Poisson, nadir olayların sabit bir aralıktaki sayısını modeller; üstel dağılım iki olay arasındaki bekleme süresini",
+   "kaynak": "https://www.itl.nist.gov/div898/handbook/eda/section3/eda366j.htm ; https://www.itl.nist.gov/div898/handbook/eda/section3/eda3667.htm ; https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_class05-prep-c.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "NIST: Poisson, belli bir zaman aralığındaki olay sayısını modeller; ortalaması λ, standart sapması √λ. 18.05 Ders 5c: üstel dağılım bekleme süresini modeller, P(X > x) = e^(−λx). 23 Aralık 2026."
+  },
+  {
+   "alinti": "normal (Gauss) dağılım ise çok sayıda bağımsız katkının toplamının limit biçimidir",
+   "kaynak": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_class06-prep-b.pdf ; https://www.itl.nist.gov/div898/handbook/eda/section3/eda3661.htm",
+   "durum": "dogrulandi",
+   "bulgu": "Merkezî limit teoremi: bağımsız, aynı dağılımlı ve varyansı sonlu değişkenlerin toplamı, ortalaması çıkarılıp standart sapmasına bölününce normale yaklaşır. Yazı bu koşulları ve ölçeklemeyi söylemiyor."
+  },
+  {
+   "alinti": "Hipotez testi, gözlenen farkın rastgelelikle açıklanıp açıklanamayacağını sorar.",
+   "kaynak": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_class17-prep-b.pdf ; https://www.itl.nist.gov/div898/handbook/prc/section1/prc13.htm",
+   "durum": "dogrulandi",
+   "bulgu": "Kabaca doğru, ama eksik: test, farkın olmadığı varsayımıyla eldeki kadar uç bir verinin olasılığına bakar. “Farkın rastgele olma olasılığını” vermez."
+  },
+  {
+   "alinti": "bu yöntem tekrar tekrar uygulanırsa ürettiği aralıkların yüzde 95'i gerçek parametreyi içerir",
+   "kaynak": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf ; https://www.itl.nist.gov/div898/handbook/prc/section1/prc14.htm ; https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_class22-prep.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "§19.5 (s. 806–807); NIST: “…would bracket the true population parameter in approximately 95 % of the cases”; 18.05 Ders 22: “the confidence level is never a probability that the unknown parameter is in the specific confidence interval”."
+  },
+  {
+   "alinti": "güvercin yuvası ilkesiyle \"366 kişide çakışma kesindir\" demiş",
+   "kaynak": "BOUN 6, satır 139; güvercin yuvası ilkesi",
+   "durum": "yanlis",
+   "bulgu": "29 Şubat'la 366 gün var; kesinlik 367 kişide başlar. 365 günlük yıl varsayılırsa 366 doğrudur, ama varsayım söylenmiyor. 23 Aralık 2026."
+  },
+  {
+   "alinti": "bölüm ve alt bölüm adları MIT Press'in kitap sayfasındaki resmî içindekiler belgesinden doğrulanmıştır",
+   "kaynak": "https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/11599/4e_toc.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "5, 5.1–5.4, 9 ve 9.1–9.3 adları birebir tutuyor. Kaynakçadaki mitpress.mit.edu bağlantısı ise otomatik isteğe 403 döndürüyor. 23 Aralık 2026."
+  }
+ ],
+ "kaliplar": [
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Kısa tanıtım (ön bilgi, summary)",
+   "alinti": "Bu makale o borcu ödüyor. Olasılık uzayı ve dört adımlı yöntemle başlıyor, koşullu olasılıkla devam ediyor",
+   "karar": "Bir iki cümleye insin. Örnek: “Aynı arama bir dağılımda ortalama 50, başka birinde 10 öğeye bakabilir. Ortalamanın hangi varsayıma dayandığını ve ona ne kadar güvenebileceğini hesaplamak.”",
+   "neden": "117 sözcük, bölümleri sırayla sayıyor. “Bütün sayılar kendi programımla üretildi” cümlesi maç örneği için doğru da değil."
+  },
+  {
+   "tur": "giris_hatirlatmasi",
+   "yer": "Ertelenen koşul, 1. ve 2. paragraf",
+   "alinti": "Bu serinin en çok tekrarlanan disiplini şuydu: bir iddiayı koşuluyla söyle.",
+   "karar": "Çıksın. Yazı iki ortalamalı arama örneğiyle açılsın.",
+   "neden": "Beş önceki yazıyı özetliyor, hiçbirine ihtiyaç duyulmuyor. BOUN 35'in kapanışı aynı cümleleri kuruyor; art arda okuyan aynı girişi iki kez okur."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Ertelenen koşul, 3. paragraf",
+   "alinti": "Bu makale o borçların hepsini ödüyor ve tek bir işi var",
+   "karar": "Çıksın. İçindeki soru kalsın: “ortalama ne kadar güvenilir?”",
+   "neden": "“Yoğunlaşmış” sözü tanımından beş bölüm önce geçiyor; okur ne vaat edildiğini anlayamıyor."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Olasılık uzayı, 4. paragraf",
+   "alinti": "Küçük bir örnek yapalım, çünkü mülakat problemleri tam bu boyuttadır.",
+   "karar": "Çıksın; örnek “Üç maçlık bir seri düşün” diye doğrudan başlasın.",
+   "neden": "Örneği duyuruyor, gerekçesi de kaynaksız."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Koşullu olasılık, 4. paragrafın sonu; şapka, hash ve dağılımlar bölümünde de",
+   "alinti": "İki sayıyı da kesirli aritmetikle hesapladım ve dört yüz bin koşuluk bir benzetimle doğruladım",
+   "karar": "Benzetim onayları çıksın. Yalnız rastgele seçimin ölçümü kalsın, çünkü orada benzetim kâğıttaki sınırda olmayan bir şey söylüyor (8 yerine 3).",
+   "neden": "Kâğıtta tam sonucu bulunan 1/2, 7/9, 1 ve n/m için ölçüm okura yeni bir şey öğretmiyor; beş yerde aynı kalıp."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Koşullu olasılık ve Bayes, Şekil 1'in önü",
+   "alinti": "Şekil 1 bu sayımı gösteriyor.",
+   "karar": "Okuma yönergesine dönsün: “Şekil 1'de vurgulu iki yaprağa bak: 99 ile 999. Soru, ikisinin toplamı içinde 99'un payı.”",
+   "neden": "Şeklin varlığını söylüyor, nereye bakılacağını söylemiyor."
+  },
+  {
+   "tur": "kutu",
+   "yer": "Koşullu olasılık ve Bayes, “Sesli anlat” kutusu",
+   "alinti": "Nadir bir hastalığın testi pozitif çıktı; hasta olma olasılığı nedir ve neden sezgiye aykırı? Doksan saniye.",
+   "karar": "Çıksın. Son cümlesindeki bilgi gövdeye geçsin: “Pozitif çıkmak olasılığı binde birden yüzde 9'a, yaklaşık doksan katına çıkardı. Test işe yarıyor; tek başına yetmiyor.”",
+   "neden": "Yaklaşık 170 sözcük, hemen üstündeki sayımı aynı sayılarla yineliyor. Doksan saniyelik sözlü prova bugünkü yüksek lisans sınavına uymuyor. Gövdede olmayan tek şey, testin yine de bilgi verdiği."
+  },
+  {
+   "tur": "gereksiz_tarihce",
+   "yer": "Üç eski borç, iki konunun girişi",
+   "alinti": "böl ve yönet makalesinde ise rastgele eksenli seçimin \"ortalamada iyi\" olduğunu söyleyip analizini hiç yapmamıştık. Şimdi ödeyelim.",
+   "karar": "Kısalsın: “Rastgele eksenle seçimin ortalamada iyi olduğunu söylemiştik; nedenini şimdi hesaplayabiliriz.”",
+   "neden": "Yazı boyunca borç, ödemek ve ertelemek öyküsü sürüyor. Okurun ihtiyacı neyin nerede söylendiği değil, hangi sorunun cevaplandığı. Gövdede on yedi “makale” geçiyor, çoğu bu öykünün parçası."
+  },
+  {
+   "tur": "yapay_merak",
+   "yer": "Beklenti yetmez, ilk cümle",
+   "alinti": "cümlesini söylediğinde iyi bir mülakatçının ikinci sorusu hazırdır",
+   "karar": "Soru kalsın, onu soran kişi gitsin. Bölüm iki paralı örnekle açılsın: aynı ortalama, bambaşka iki sonuç.",
+   "neden": "Soru gerçek ve bölümü taşıyor; merakı sınayan biri değil, örneğin kendisi doğursun."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Beklenti yetmez, Şekil 2'nin önü",
+   "alinti": "Şekil 2 üçünü aynı ölçekte gösteriyor.",
+   "karar": "Okuma yönergesine dönsün: “Şekil 2'de her aralık yüz kat. Chebyshev ile gerçek değer arasındaki boşluğa bak: yaklaşık yüz kırk bin kat.”",
+   "neden": "Ölçeğin logaritmik olduğu yalnız alt metinde; ona dikkat etmeyen okur farkı küçük sanır (0,04 / 2,8 · 10⁻⁷ ≈ 142.000)."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Beklenti yetmez, Şekil 2'den sonra",
+   "alinti": "Ders üç katmanlıdır. Markov yalnızca değişkenin negatif olmadığını ve beklentisini varsayar",
+   "karar": "Üç katmanı yeniden sayan cümleler çıksın; bağımsızlığın neden bu kadar fark yarattığı kalsın ve koşuluyla yazılsın.",
+   "neden": "Aynı üçlü paragrafta, şekilde, alt metinde ve kutuda dört kez geçiyor."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Beklenti yetmez, Las Vegas / Monte Carlo paragrafı",
+   "alinti": "Bu aynı zamanda rastgeleleştirilmiş algoritmalar makalesinin Monte Carlo/Las Vegas ayrımını tamamlıyor.",
+   "karar": "Kısalsın: iki cümle, birinde süre, ötekinde cevap rastgele. Giriş cümlesi çıksın.",
+   "neden": "Ayrımı BOUN 24 örnekleriyle kuruyor. BOUN 41'in sorusu buradaki süre/cevap karşıtlığına dayandığı için bütünüyle silinmesin."
+  },
+  {
+   "tur": "kutu",
+   "yer": "Beklenti yetmez, “Sesli anlat” kutusu",
+   "alinti": "Beklentinin doğrusallığı neden bu kadar güçlü ve beklentiyi bilmek neden yetmez? Doksan saniye.",
+   "karar": "Çıksın. İçindeki “aynı beklentiye sahip iki değişkenden biri hep ortalamasında durabilir, öteki uçlarda gezinebilir” fikri bölümün açılışı olsun, iki para örneğiyle.",
+   "neden": "Yaklaşık 190 sözcük, yazının iki bölümünü özetliyor. En iyi cümlesi gövdede yok, yalnız burada ve örneksiz."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Mülakatta nasıl görünür, 2. paragraf",
+   "alinti": "Altı tipik hata var.",
+   "karar": "Liste dağılsın: “ağaçta çarpmak bağımsızlık istemez” koşullu olasılık bölümüne, “hiç gerçekleşmeyecek bir sayı olabilir” beklenen değer tanımına. Kalanı gövdede zaten var, çıksın.",
+   "neden": "Altı maddeden beşi gövdenin yinelemesi. Gövdede olmayan iki bilgi (ağaçtaki çarpım ve “tipik değer” uyarısı) ise ihtiyaç duyulan yerden beş ile yedi bölüm sonra geliyor."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Mülakatta nasıl görünür, İngilizce liste",
+   "alinti": "İngilizce karşılıklar hazır olmalıdır",
+   "karar": "Çıksın. Gövdede İngilizcesi eksik olanlar ilk geçtikleri yerde ayraçla verilsin: dağılım (distribution), varyans (variance), standart sapma (standard deviation), taban oranı (base rate), güven aralığı (confidence interval), hipotez testi (hypothesis test).",
+   "neden": "Otuz terimlik düz liste okunmaz. Kaynaklar İngilizce olduğu için karşılıklar yine de işe yarar, ama açıklandıkları yerde."
+  },
+  {
+   "tur": "sirada_ne_var",
+   "yer": "Sırada ne var",
+   "alinti": "Bu makale bir maliyet iddiasını dağılımıyla savunmayı öğretti.",
+   "karar": "Başlığıyla birlikte çıksın. İstenirse son paragrafa tek cümle: “Burada her bellek erişimini aynı fiyatta saydık; gerçek makinede öyle değil.”",
+   "neden": "BOUN 37 aynı köprüyü kendi girişinde kuruyor ve üç konusunu kendisi tanıtıyor. Burada 81 sözcüklük bir duyuru."
+  },
+  {
+   "tur": "gereksiz_tarihce",
+   "yer": "Kaynakça, CLRS kaydı",
+   "alinti": "Kitabın gövdesi okunmadığı için buradaki hiçbir tanım ya da sayı bu kaynağa dayandırılmamıştır.",
+   "karar": "Kayıt çıksın ya da alıştırma kaynağına dönsün: resmî çözüm kitapçığında 5.2-5 (şapka), 5.2-6 (ters çift) ve 11.2-1 (beklenen çakışma) çözümlü.",
+   "neden": "Kullanılmayan bir kaynağın nasıl doğrulandığını anlatıyor; okura bir şey kazandırmıyor."
+  }
+ ],
+ "sekiller": [
+  {
+   "ad": "bayes-nadir-hastalik.svg",
+   "ogrettigi": "Aynı yüzde 99'un 100 hastada 99, 99.900 sağlıklıda 999 pozitif ürettiğini yan yana gösterir; “pozitif çıkan kim?” sorusunun cevabı iki vurgulu yaprağın oranından okunur.",
+   "kusur": "Bütün sayılar doğru. Alttaki iki satır sonucu yanlış bağlıyor: belirleyici olan taban oranı tek başına değil, yaygınlığın yanlış alarm oranına göre küçüklüğü. Şeklin kendi kutusundaki yüzde 49,8 de bunu söylüyor. Üst yazı ilk kutuya çok yakın."
+  },
+  {
+   "ad": "markov-chebyshev.svg",
+   "ogrettigi": "Aynı olasılık için üç cevabı (0,667; 0,04; 2,8 · 10⁻⁷) logaritmik eksende yan yana koyar ve her birinin neyi varsaydığını yazar: daha çok bilgi, daha sıkı sınır.",
+   "kusur": "İşaretlerin yerleri ve sayılar doğru. “Varsayımın yanlışsa sınır da yanlıştır” uyarısı şekilde var, alt metinde ve gövdede yok. Eksen çizgisi işaretlerin üstünden geçiyor. Eksenin sağa doğru küçüldüğü ve her aralığın yüz kat olduğu gövdede söylenmiyor."
+  }
+ ],
+ "iyi_calisan": [
+  "Yüz bin kişilik sayım: iki tane “yüzde 99”un neden 99 ve 999 kişiye dönüştüğü tek bakışta görülüyor. Bayes kuralının bu sayımın kısaltması olarak sonradan gelmesi doğru sıra; korunsun.",
+  "Üç maçlık seri: eşit olasılıklı olmayan, elle bitirilebilen bir ağaç. KMK satırının sözle okunması dört adımı somutlaştırıyor.",
+  "“Koşullamak, örneklem uzayını B'ye daraltıp olasılıkları yeniden toplamı 1 edecek biçimde ölçeklemektir” cümlesi: formüldeki bölmenin nedenini veriyor. Yalnız yanına sayılı bir satır gerekiyor.",
+  "Şapka problemi: olaylar açıkça bağımlı, hesap yine de bir satır. Doğrusallığın neden değerli olduğunu “en verimli araç” gibi bir övgüden çok daha iyi gösteriyor.",
+  "“Çakışmayı kişiler değil çiftler üretir” ve 23 kişiye karşı 253 çift: doğum günü sonucunun şaşırtıcılığını açıklayan cümle. BOUN 6 bu nedeni buraya bırakıyor.",
+  "Üst sınırdaki üssün, beklenen çakışan çift sayısının ta kendisi olduğunun fark ettirilmesi: iki ayrı hesabı birbirine bağlıyor. Üsse geçiş adımı eklenince tam oturacak.",
+  "Markov'un gerekçesi: büyük değerler beklentiye en az a · P(R ≥ a) katar, negatif olmayan geri kalanı bunu azaltamaz. İspatın kendisi bir cümlede, varsayımın nerede kullanıldığı da görünüyor.",
+  "Chebyshev'in yeni bir kural değil, uzaklığın karesine uygulanan Markov olarak kurulması.",
+  "100 atışın üç cevabı ve Şekil 2: neyi bildiğinin sınırı nasıl değiştirdiğini tek örnekte gösteriyor.",
+  "Rastgeleliğin girdide mi, algoritmada mı olduğunun ayrılması (eşit öğe koşulu eklenerek). BOUN 24 ve 41 buna yaslanıyor.",
+  "“Parametre sabittir, rastgele olan aralıktır” ve ardından gelen doğru okuma. BOUN 41'in sorusunu karşılıyor; bir örnek cümleyle daha da güçlenir: yüz ekip aynı ölçümü yapsa yaklaşık 95'inin aralığı doğru sayıyı içerir, ama kendi aralığının onlardan biri olduğunu bilemezsin.",
+  "Ölçülen algoritmanın çözümlenen algoritma olmadığının açıkça söylenmesi: dürüst ve okurun fark edemeyeceği bir şey. Yalnız ikisini bağlayan cümle eksik.",
+  "“Olasılık, dağılımı bilip sonucu tahmin etmektir. İstatistik ters yöndedir” karşıtlığı: iki alanın farkını iki cümlede veriyor."
+ ],
+ "ozet_notu": {
+  "cekirdek": [
+   "Açılış fikri versin: bir ortalama, hangi durumun ne sıklıkta geldiği söylenmeden bir şey söylemez. 100 öğelik listede her öğe eşit sıklıkta aranıyorsa ortalama 50,5 öğeye bakarsın; aramaların yüzde 90'ı ilk on öğeye geliyorsa 10,5'e. Kod aynı. Olası değerlerin ve olasılıklarının bu listesi dağılımdır.",
+   "Yeni bir bilgi olasılığı değiştirir: bilgiye uymayan sonuçları atar, kalanların payını toplam 1 olacak biçimde büyütürsün. Yönü önemlidir. Binde bir görülen bir hastalığın yüzde 99 doğru testi, taranan yüz bin kişide 99 hastayı ve 999 sağlıklıyı pozitif bulur; pozitif çıkan birinin hasta olma olasılığı yüzde 9'dur. Belirleyen, hastalığın yaygınlığının yanlış alarm oranından on kat küçük olması.",
+   "Beklenen değer, değerlerin olasılıklarıyla ağırlıklı ortalamasıdır ve hiç gerçekleşmeyen bir sayı olabilir (zarda 3,5). Zor bir sayıyı evet/hayır parçalarına böler, her parçanın olasılığını toplarsın. Parçaların birbirinden bağımsız olması gerekmez, çünkü yapılan yalnızca aynı toplamı başka sırayla toplamaktır.",
+   "Kullanımı: 23 kişide 253 çift var, her çift 365'te bir olasılıkla aynı gün doğmuş; ortalama 0,69 ortak çift. Bu bir olasılık değil, sayı; en az bir ortak günün olasılığı yarıdan biraz fazla.",
+   "Rastgelelik nerede? Girdinin rastgele geldiğine güvenen ortalamayı girdiyi seçen biri bozabilir. Algoritma yazı turayı kendisi atıyorsa beklenti, öğeler farklı olduğu sürece her girdide geçerlidir.",
+   "Ortalama, sonucun ondan ne kadar uzağa düşeceğini söylemez. Bunun için varyans gerekir: ortalamadan uzaklığın karesinin ortalaması. Çok sayıda bağımsız ve küçük katkıda sapmalar birbirini götürür; katkılar birbirine bağlıysa götürmez.",
+   "Ne kadar çok şey bilirsen tavan o kadar sıkı: 100 atışta en az 75 tura için yalnız ortalamayı bilmek 0,67, varyansı da bilmek 0,04, atışların bağımsız olduğunu bilmek üç buçuk milyonda bir verir. Varsayım yanlışsa tavan da yanlıştır.",
+   "Ölçümde de aynı hesap: bağımsız gözlemlerin ortalamasındaki belirsizliği yarıya indirmek dört kat gözlem ister. Yüzde 95 güven, eldeki aralığın değil, onu üreten yöntemin ne sıklıkla tuttuğudur."
+  ],
+  "ornek": "Bir parayı yüz kez at: ortalama 50 tura, sonuç neredeyse hep 35 ile 65 arasında (olasılığı 0,998). Parayı bir kez atıp sonucu yüz kez yaz: ortalama yine 50, ama elindeki sayı hep 0 ya da 100. Özet bu tek örnekle beklentiyi, bağımsızlığı ve sapmayı birlikte kurabilir; koşullu olasılık için 99'a karşı 999 yeter. İki para örneği önce tam metne girmeli, bugün orada yok.",
+  "sinir": "Varsayılan dağılım tutmuyorsa beklentinin kendisi yanlıştır (hangi hücreye düşeceğini bilen biri anahtarları seçerse). Dağılım doğru, katkılar birbirine bağlıysa beklenti doğru kalır ama ona yakın çıkmayı bekleyemezsin. Yüzde 9 da yalnız rastgele taranan biri için geçerli; belirtisi olan kişinin başlangıç olasılığı başkadır.",
+  "sonrakine_birak": "Buradaki bütün maliyetler her bellek erişimini aynı fiyatta sayar. Gerçek makinede fiyatın neden değiştiği, önbellek, TLB ve sayfa boyutu bir sonraki yazının (Bilgisayar Organizasyonu) işi; özet bunlara girmesin, istenirse tek cümleyle işaret etsin. Dağılım tablosu, Poisson ve hipotez testi ayrıntısı da tam metinde kalsın."
+ },
+ "engeller": [
+  "CLRS'nin yayınevi sayfası (mitpress.mit.edu) otomatik isteğe 403 verdi, aşılmaya çalışılmadı. 5. ve 9. bölüm adları MIT Press'in öteki sunucusundaki resmî içindekiler belgesinden, çözümlü alıştırmalar resmî Selected Solutions belgesinden okundu; kitabın kendi metni okunmadı.",
+  "Bölüm yazılı sınav için örnek soru, konu ayrıntısı ya da zorluk bilgisi yayımlamıyor. Kâğıda uygun soru önerileri kendi değerlendirmem.",
+  "Yazının benzetim kodu yayımlanmadığı için 0,5007, 1,014 ya da 0,2993 gibi örnek sayılar birebir üretilemedi; yalnız kuramdan beklenen dalgalanma içinde oldukları gösterildi. α ölçümünde neyin sayıldığı bilinmiyor.",
+  "Aramaların yüzde 90'ının ilk on öğeye gelmesi, belirtisi olan kişinin yüzde 10 başlangıç olasılığı ve on günün iki kat olası sayılması kendi seçtiğim örnek değerler; bir kaynağa dayanmıyor, yazıya girerse örnek olarak sunulmalı."
+ ]
+}

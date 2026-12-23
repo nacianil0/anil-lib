@@ -1,0 +1,97 @@
+{
+ "seri": "boun",
+ "sira": 1,
+ "slug": "bilimsel-mulakat-ne-bekleniyor-bu-seri-nasil-calisiyor",
+ "fikir": "Hazırlığın birimi okunmuş bir konu değil, metne bakmadan üretebildiğin ve koşuluyla gerekçelendirebildiğin bir cevaptır; bu cevabın boyunu ve hangi konulardan geleceğini de sınavın resmî biçimi belirler.",
+ "gecersiz_kilan": "Sınavın biçimi ya da konu listesi değişirse ondan türetilen cevap boyu ve kapsam da geçersizleşir; 15 Aralık 2026'da kısa görüşmelerin yerini yazılı sınav aldığında olan tam olarak budur.",
+ "soru": "Giriş sınavı benden tam olarak ne istiyor ve bir konuyu orada kullanabilecek kadar bildiğimi nasıl anlarım?",
+ "cevap": "Sınav on iki sorudan altısını yazılı çözmeni istiyor: üçü zorunlu programlama, üçü listedeki başlıklardan senin seçimin. Bir konuyu metne bakmadan tanımlayıp bir örnekte kullanabiliyor, neden doğru olduğunu ve hangi koşulda bozulduğunu yazabiliyorsan orada kullanabilirsin.",
+ "terimler": [
+  {
+   "terim": "bilimsel mülakat (scientific interview) / yazılı bilim sınavı",
+   "is": "Adayın temel bilgisini ölçen giriş basamağının adı ve biçimi; hazırlığın ölçüsünü bu biçim koyar. Yüksek lisansta bugün yazılı sınavdır, sözlü yalnız doktorada var.",
+   "kritik": true
+  },
+  {
+   "terim": "beş yetenek (anlatmak, çözmek, ispatlamak, savunmak, dayanmak)",
+   "is": "Bir kavramı bilip bilmediğini sınayan beş ayrı soru: bu nedir, örnekte kullan, neden doğru, neden bunu seçtin, ne zaman bozulur.",
+   "kritik": true
+  },
+  {
+   "terim": "takip sorusu zinciri",
+   "is": "Bir iddianın söylenmemiş koşulunu, sınır durumunu ve takasını art arda ortaya çıkaran itirazlar dizisi.",
+   "kritik": true
+  },
+  {
+   "terim": "cevap çekirdeği (sonraki yazılarda: iyi bir cevabın omurgası)",
+   "is": "İddiayı koşuluyla birkaç cümlede kuran, sorulunca genişletilebilen en küçük cevap.",
+   "kritik": true
+  },
+  {
+   "terim": "pratik test etme (practice testing)",
+   "is": "Metne yeniden bakmak yerine cevabı bellekten üretmek; hatırlama çabasının kendisi öğretir ve eksiği gösterir.",
+   "kritik": true
+  },
+  {
+   "terim": "aralıklı çalışma (distributed practice)",
+   "is": "Aynı bilgiye günler ve haftalar arayla dönmek; tek oturuma yığmaktan daha kalıcıdır.",
+   "kritik": true
+  },
+  {
+   "terim": "Scientific Preparation (bilimsel hazırlık)",
+   "is": "Kabul edilen öğrenciden, gerekli görülürse, ana programa başlamadan önce istenen üç lisans dersi: ayrık yapılar, veri yapıları, işletim sistemleri.",
+   "kritik": false
+  },
+  {
+   "terim": "Sesli anlat kutusu",
+   "is": "Okurun metne bakmadan cevap üretip ardından verilen omurgayla karşılaştırdığı alıştırma; seride 41 yazıda 78 tane var.",
+   "kritik": false
+  },
+  {
+   "terim": "learning by teaching (anlatarak öğrenme)",
+   "is": "Bir konuyu başkasına anlatmanın anlatana da öğretmesi; yazının çalışma yöntemine verdiği ikinci dayanak.",
+   "kritik": false
+  }
+ ],
+ "dayandigi_terimler": [
+  {
+   "terim": "hash tablosu",
+   "nerede": "acilmamis (kuruluşu BOUN 14'te)"
+  },
+  {
+   "terim": "hash fonksiyonu, kova, çakışma",
+   "nerede": "acilmamis (BOUN 5 ve 6'da birer cümleyle, asıl olarak BOUN 14'te)"
+  },
+  {
+   "terim": "ortalama durum / en kötü durum, O(1) gösterimi, logaritmik ve doğrusal zaman",
+   "nerede": "acilmamis (ilk açıklaması BOUN 9'da)"
+  },
+  {
+   "terim": "dengeli arama ağacı",
+   "nerede": "acilmamis (ilk açıklaması BOUN 12'de)"
+  },
+  {
+   "terim": "sıralı gezinme",
+   "nerede": "acilmamis (BOUN 11'de “sıralı dolaşma” adıyla açıklanıyor)"
+  },
+  {
+   "terim": "aralık sorgusu",
+   "nerede": "acilmamis (BOUN 13 ve 14'te de tanım verilmeden geçiyor; ne kazandırdığı en açık BOUN 39'da)"
+  },
+  {
+   "terim": "düşman girdi",
+   "nerede": "acilmamis (ilk açıklaması BOUN 14'te)"
+  },
+  {
+   "terim": "eşzamanlılık (concurrency)",
+   "nerede": "acilmamis (ilk açıklaması BOUN 26'da)"
+  },
+  {
+   "terim": "asimptotik analiz, yineleme çözümü, alt sınır",
+   "nerede": "acilmamis (ilk açıklamaları BOUN 17, 18 ve 24'te)"
+  }
+ ],
+ "ozet_notu": {
+  "sonrakine_birak": "Önermenin ne olduğu, “her” ile “bazı”nın ne söylediği ve hash cümlesinin varsayımı, evreni ve durumu adlandırılmış hâli (BOUN 2). Arama maliyetinin neden sabit olduğu ve düşman girdiye karşı işlevin neden rastgele seçildiği (BOUN 14). Cevabın iddia, koşul, mekanizma ve bozulma parçaları (BOUN 40). Zayıf noktaları tabloyla bulmak ve son hafta planı (BOUN 41)."
+ }
+}

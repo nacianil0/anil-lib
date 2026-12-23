@@ -1,0 +1,1160 @@
+{
+ "seri": "boun",
+ "sira": 26,
+ "slug": "isletim-sistemi-nedir-cekirdek-sistem-cagrisi-evrim",
+ "fikir": "Programı işlemcide doğrudan koşturup makinenin denetimini yine de elde tutmanın yolu, yetkinin yalnız çekirdeğin önceden seçtiği adreste yükselmesini sağlayan donanım kipi ile program hiçbir şey istemese de onu o adrese düşüren zamanlayıcı kesmesidir.",
+ "gecersiz_kilan": "Program zamanlayıcıyı durdurma, kesmeleri kapatma ya da tuzak tablosunu değiştirme komutlarından birini yürütebiliyorsa veya çekirdek kendisine verilen adresi denetlemiyorsa güvence çöker; kod doğrudan koşmuyor, yorumlanıyor ya da yüklenmeden önce doğrulanıyorsa kipe gerek kalmayabilir.",
+ "soru": "Bir program işlemcide doğrudan koşarken, yani işletim sistemi koşmuyorken, işletim sistemi makinenin denetimini nasıl elinde tutar?",
+ "cevap": "İşlemcinin iki kipi vardır ve korumayı kaldırabilecek komutlar yalnız çekirdek kipinde çalışır. O kipe ancak çekirdeğin açılışta bildirdiği adresten girilir: program isterse sistem çağrısıyla, istemezse zamanlayıcı kesmesiyle.",
+ "terimler": [
+  {
+   "terim": "sanallaştırma",
+   "is": "Tek bir işlemciyi, belleği ya da diski programlara kendilerininmiş gibi görünen sanal kaynaklar olarak sunar.",
+   "kritik": true
+  },
+  {
+   "terim": "kaynak yöneticisi",
+   "is": "İşletim sisteminin, paylaşılan makineyi kimin ne kadar kullanacağına karar veren yüzünü adlandırır.",
+   "kritik": false
+  },
+  {
+   "terim": "ilke ile düzenek",
+   "is": "Bir işin nasıl yapılacağını (düzenek) kime ve ne sıklıkla yapılacağından (ilke) ayırır; ilke, düzeneğe dokunmadan değişebilir.",
+   "kritik": true
+  },
+  {
+   "terim": "eşzamanlılık",
+   "is": "Aynı anda yürüyen işler ortak veriye dokununca doğru kalma sorununu adlandırır.",
+   "kritik": false
+  },
+  {
+   "terim": "kalıcılık",
+   "is": "Makine kapansa da verinin durmasını sağlama işini adlandırır.",
+   "kritik": false
+  },
+  {
+   "terim": "güçlü yalıtım",
+   "is": "Bir programın hatasının ya da kötü niyetinin öteki programlara ve işletim sistemine ulaşmamasını, kimsenin uslu olmasına güvenmeden sağlar.",
+   "kritik": true
+  },
+  {
+   "terim": "kullanıcı kipi",
+   "is": "Programı, korumayı kaldırabilecek komutların çalışmadığı bir işlemci durumunda koşturur.",
+   "kritik": true
+  },
+  {
+   "terim": "çekirdek kipi",
+   "is": "Bu komutların çalıştığı işlemci durumudur; yalnız çekirdek kodu bu durumda koşmalıdır.",
+   "kritik": true
+  },
+  {
+   "terim": "ayrıcalıklı komut",
+   "is": "Yürütebilenin başkalarına karşı korumayı kaldırabileceği komutları ayırır; bu yüzden yalnız çekirdek kipinde çalışır.",
+   "kritik": true
+  },
+  {
+   "terim": "çekirdek (kernel)",
+   "is": "Çekirdek kipinde koşan ve makinenin denetimini elinde tutan yazılımdır.",
+   "kritik": true
+  },
+  {
+   "terim": "istisna",
+   "is": "Yasak ya da yürütülemeyen bir komutta programı durdurup denetimi çekirdeğe geçirir.",
+   "kritik": true
+  },
+  {
+   "terim": "tuzak",
+   "is": "Programın çekirdekten iş istemesini sağlar: aynı anda kipi yükseltir ve çekirdeğin seçtiği adrese gider. Geniş anlamda üç girişin ortak adıdır.",
+   "kritik": true
+  },
+  {
+   "terim": "tuzaktan dönüş",
+   "is": "Kipi indirip programı kaldığı yerden sürdürür.",
+   "kritik": true
+  },
+  {
+   "terim": "sistem çağrısı",
+   "is": "Programın kendi yapamadığı bir işi çekirdekten istemesidir; bir fonksiyon çağrısının içine saklanmış tuzakla yapılır.",
+   "kritik": true
+  },
+  {
+   "terim": "sistem çağrısı numarası",
+   "is": "Programa adres seçtirmeden hangi hizmeti istediğini söyletir.",
+   "kritik": true
+  },
+  {
+   "terim": "tuzak tablosu ve tuzak işleyicisi",
+   "is": "Hangi olayda çekirdeğin hangi kodunun çalışacağını çekirdek açılışta donanıma bildirir; o kodlara işleyici denir.",
+   "kritik": true
+  },
+  {
+   "terim": "sınırlı doğrudan yürütme",
+   "is": "Programı işlemcide aracısız ve tam hızla koşturur, ama ne yapabileceğini ve ne kadar koşacağını donanımla sınırlar.",
+   "kritik": true
+  },
+  {
+   "terim": "işbirliğine dayalı yaklaşım",
+   "is": "İşlemciyi geri almak için programın kendi isteğiyle bırakmasına güvenir.",
+   "kritik": true
+  },
+  {
+   "terim": "kesme ve zamanlayıcı kesmesi",
+   "is": "Kesme, bir aygıtın çalışan programı durdurup çekirdeği çağırmasıdır; zamanlayıcı bunu belirli aralıklarla, program hiçbir şey istemese de yapar.",
+   "kritik": true
+  },
+  {
+   "terim": "toplu iş",
+   "is": "İşleri art arda dizerek, hazırlık sırasında boş geçen makine zamanını azaltır.",
+   "kritik": false
+  },
+  {
+   "terim": "çoklu programlama",
+   "is": "Bir iş aygıtı beklerken işlemciyi başka bir işe verir; işlemciyi dolu tutar.",
+   "kritik": true
+  },
+  {
+   "terim": "zaman paylaşımı",
+   "is": "Süresi dolan işi de durdurup sıradakine geçer; her kullanıcı hızlı cevap alır.",
+   "kritik": true
+  },
+  {
+   "terim": "monolitik çekirdek",
+   "is": "İşletim sisteminin bütün hizmetlerini çekirdek kipinde çalıştırır: konuşmaları ucuz, hataları ölümcüldür.",
+   "kritik": true
+  },
+  {
+   "terim": "mikroçekirdek",
+   "is": "Çekirdek kipinde en az kodu bırakır, hizmetleri ayrı süreçlere taşır: hatayı yalıtır, bedelini mesajla öder.",
+   "kritik": true
+  },
+  {
+   "terim": "sunucu (mikroçekirdekte)",
+   "is": "Dosya sistemi gibi bir hizmeti kullanıcı kipinde veren süreçtir.",
+   "kritik": false
+  }
+ ],
+ "dayandigi_terimler": [
+  {
+   "terim": "RAM modeli",
+   "nerede": "BOUN 9"
+  },
+  {
+   "terim": "asimptotik büyüme ve sabit çarpan",
+   "nerede": "BOUN 9"
+  },
+  {
+   "terim": "önbellek",
+   "nerede": "BOUN 9",
+   "not": "Adı ve etkisi geçiyor, ayrıntı BOUN 37’de."
+  },
+  {
+   "terim": "durum makinesi, geçiş, korunan değişmez",
+   "nerede": "BOUN 19"
+  },
+  {
+   "terim": "arayüz ile temsil",
+   "nerede": "BOUN 10"
+  },
+  {
+   "terim": "yığın, çağrı yığını",
+   "nerede": "BOUN 10"
+  },
+  {
+   "terim": "iş ile açıklık",
+   "nerede": "BOUN 24"
+  },
+  {
+   "terim": "Faz D",
+   "nerede": "BOUN 1"
+  },
+  {
+   "terim": "süreç",
+   "nerede": "acilmamis",
+   "not": "BOUN 10’da tanımsız geçiyor; bu yazı ancak son paragrafta “yani çalışan program” diyor, ayrıntı BOUN 27."
+  },
+  {
+   "terim": "adres uzayı",
+   "nerede": "acilmamis",
+   "not": "Seride ilk geçiş burada; BOUN 27 ve 32 açıyor."
+  },
+  {
+   "terim": "yazmaç",
+   "nerede": "acilmamis",
+   "not": "Seride ilk geçiş burada, açıklama yok."
+  },
+  {
+   "terim": "kesme",
+   "nerede": "acilmamis",
+   "not": "“Güçlü yalıtım”da kullanılıyor, iki bölüm sonra zamanlayıcı kesmesi üzerinden açılıyor."
+  },
+  {
+   "terim": "sayfa tablosu",
+   "nerede": "acilmamis",
+   "not": "BOUN 32."
+  },
+  {
+   "terim": "bağlam anahtarı",
+   "nerede": "acilmamis",
+   "not": "BOUN 27."
+  },
+  {
+   "terim": "çekirdek yığını",
+   "nerede": "acilmamis",
+   "not": "BOUN 27."
+  },
+  {
+   "terim": "assembly",
+   "nerede": "acilmamis"
+  },
+  {
+   "terim": "çağrı sözleşmesi",
+   "nerede": "acilmamis",
+   "not": "Kütüphane paragrafı ne işe yaradığını sezdiriyor, terim açılmıyor."
+  },
+  {
+   "terim": "tampon önbelleği",
+   "nerede": "acilmamis"
+  }
+ ],
+ "gonderme_yapanlar": [
+  {
+   "yazi": "25",
+   "ne_ariyor": "Kapanışında iki kipin neden donanım istediğinin ve sistem çağrısının sıradan çağrıdan nasıl ayrıldığının burada kurulacağını söylüyor.",
+   "korunacak_yer": "“Güçlü yalıtım ve donanım desteği” ve “Sistem çağrısı: fonksiyon çağrısı gibi görünen şey”. Söz verilen “neden” bugün yok; bulgudaki gerekçe eklenince söz tutulur."
+  },
+  {
+   "yazi": "27",
+   "ne_ariyor": "İki kip ve geçişler, tuzak ve tuzaktan dönüş, zamanlayıcı kesmesi, ilke–düzenek, “yavaş aygıtı beklerken işlemciyi boş tutma” gerekçesi, monolitik–mikro takası ve açık bırakılan “neyi kaydediyor” sorusu.",
+   "korunacak_yer": "“Güçlü yalıtım ve donanım desteği”, “Sistem çağrısı: fonksiyon çağrısı gibi görünen şey”, “Denetimi geri almak”, “Sanallaştırma ve kaynak yöneticisi” 4. paragraf, “Evrim: toplu işten zaman paylaşımına” 4. paragraf, “Çekirdek nasıl örgütlenir” 5. paragraf ve “Sırada ne var”daki soru. Yazmaç düzeltmesi iki yazıda birlikte yapılmalı."
+  },
+  {
+   "yazi": "28",
+   "ne_ariyor": "İlke–düzenek ayrımı, zamanlayıcı kesmesi, işbirliğine dayalı yaklaşımın sonsuz döngüde çökmesi, kesmeleri kapatma.",
+   "korunacak_yer": "“Sanallaştırma ve kaynak yöneticisi” 4. paragraf ve “Denetimi geri almak”. Sonsuz döngü örneği ile yeniden başlatma cümlesi kalmalı."
+  },
+  {
+   "yazi": "29",
+   "ne_ariyor": "Güçlü yalıtım ve “kesmeleri kapatmak seçeneğini anıp bırakmıştık”.",
+   "korunacak_yer": "“Güçlü yalıtım ve donanım desteği” 4. paragraftaki ayrıcalıklı işlem listesi ve “Denetimi geri almak”. Bugün yalnız listede geçiyor; üç yasak cümlesi eklenince gönderme tam karşılanır."
+  },
+  {
+   "yazi": "31, 33",
+   "ne_ariyor": "Tuzak kavramının geniş anlamı: geçersiz adres ve sayfa hatası da tuzak.",
+   "korunacak_yer": "“Sistem çağrısı: fonksiyon çağrısı gibi görünen şey” 1. paragraf. Bugün yalnız dar anlam var; iki anlamı ayıran cümle eklenmeli."
+  },
+  {
+   "yazi": "32",
+   "ne_ariyor": "Sanallaştırmanın iki cephesi (işlemci ve bellek), ayrıcalıklı komut ve iki kip, tuzak.",
+   "korunacak_yer": "“Sanallaştırma ve kaynak yöneticisi” 1. paragraftaki iki örnek ve “Güçlü yalıtım ve donanım desteği” 4. paragraf."
+  },
+  {
+   "yazi": "34",
+   "ne_ariyor": "İşletim sisteminin üç temel işi (sanallaştırma, eşzamanlılık, kalıcılık) ve iki kip.",
+   "korunacak_yer": "“Sanallaştırma ve kaynak yöneticisi” 2. paragraf. Üçlü burada açıkça sayılmalı."
+  },
+  {
+   "yazi": "35",
+   "ne_ariyor": "Üç iş, iki ayrıcalık düzeyi, monolitik–mikro takası ve bedeli, “bu makine kime ait” sorusu.",
+   "korunacak_yer": "“Makine artık senin değil” 2. paragraftaki soru, “Sanallaştırma ve kaynak yöneticisi” 2. paragraf, “Güçlü yalıtım ve donanım desteği”, “Çekirdek nasıl örgütlenir” 5. paragraf."
+  },
+  {
+   "yazi": "38",
+   "ne_ariyor": "Sistem çağrısı ile sıradan fonksiyon çağrısı farkı (malloc ile brk/mmap örneği için).",
+   "korunacak_yer": "“Sistem çağrısı: fonksiyon çağrısı gibi görünen şey” 1–2. paragraf ve birinci kutudan gövdeye taşınacak karşılaştırma."
+  }
+ ],
+ "gondermeler": [
+  {
+   "hedef": "9 (Karmaşıklık makalesi)",
+   "ne_ariyor": "RAM modelinin “makine programa aitti; bellek boştu, işlemci bekliyordu, kimse araya girmiyordu” varsayımı",
+   "hedefte": "kismen",
+   "not": "BOUN 9’un yazdığı varsayımlar başka: komutlar birer birer yürür, temel işlemlerin maliyeti sabittir, her hücreye erişim aynı maliyettedir. Tek program varsayımı söylenmiyor. “RAM modeli, araya kimsenin girmediği tek bir programı sayar” demek hedefi çarpıtmadan aynı işi görür."
+  },
+  {
+   "hedef": "9 ve öncesi (“buraya kadarki bütün makaleler”)",
+   "ne_ariyor": "Hepsinin tek sorusunun maliyet olması",
+   "hedefte": "yok",
+   "not": "BOUN 9 tersini yazıyor: Faz A “bu iddia doğru mu, ispatı ne?” diye sordu, maliyet sorusu orada başladı."
+  },
+  {
+   "hedef": "9 (Karmaşıklık makalesi)",
+   "ne_ariyor": "Asimptotik sayım ile sabit çarpan ayrımı",
+   "hedefte": "var",
+   "not": "BOUN 9 sabit çarpanları bilerek dışarıda bıraktığını söylüyor; burada tersine onların sayıldığı doğru aktarılıyor."
+  },
+  {
+   "hedef": "19 (Doğruluk makalesi)",
+   "ne_ariyor": "“Sonlu sayıda durum, etiketli geçişler ve geçişlerin koruduğu bir değişmez” modeli",
+   "hedefte": "kismen",
+   "not": "Durum, geçiş ve korunan değişmez var. “Sonlu” ve “etiketli” yok; oradaki örnek robotun durumları sonsuz. Değişmez orada durum özelliğidir, burada geçiş kuralı olarak yazılmış."
+  },
+  {
+   "hedef": "10 (Veri yapıları makaleleri)",
+   "ne_ariyor": "Arayüz ile temsil ayrımı ve “aynı sözü farklı fiyata tutma”",
+   "hedefte": "var",
+   "not": "Cümle BOUN 10’da aynen var. Sorun göndermede değil, ilke–düzenekle “tam olarak aynı” sayılmasında."
+  },
+  {
+   "hedef": "24 (Alt sınırlar makalesi)",
+   "ne_ariyor": "İş ile açıklık ayrımı",
+   "hedefte": "var",
+   "not": "İş T₁ ve açıklık T∞ tanımlı."
+  },
+  {
+   "hedef": "27 (sıradaki makale)",
+   "ne_ariyor": "Süreç, makine durumunun envanteri, süreç durumları, süreç denetim bloğu, iş parçacığı, yarış koşulu; neyin kaydedilip geri yüklendiği",
+   "hedefte": "var",
+   "not": "Hepsi var. BOUN 27’nin “kullanıcı yazmaçlarını donanım kaydeder” cümlesi bu yazıyla birlikte düzeltilmeli."
+  },
+  {
+   "hedef": "31 (kilitlenme)",
+   "ne_ariyor": "“Kilitlenmenin koşulları da aynı dille yazılır” (durum makinesi dili)",
+   "hedefte": "kismen",
+   "not": "BOUN 31 iki kurulumun erişilebilir durumlarını tarıyor ve azalan ölçü kullanıyor; dört koşulun kendisi durum dilinde yazılmıyor."
+  },
+  {
+   "hedef": "29–31 ve 32 (“Faz D’nin ilerleyen makaleleri”)",
+   "ne_ariyor": "Kesmeler varken çekirdeğin doğru kalması ve bellek koruması",
+   "hedefte": "var",
+   "not": "BOUN 29 çekirdek içinde kesme kapatmayı ve kilidi, BOUN 32 taban–sınır yazmaçlarını anlatıyor."
+  }
+ ],
+ "bosluklar": [
+  {
+   "tur": "yanlis_iddia",
+   "onem": "yuksek",
+   "yer": "Sistem çağrısı: fonksiyon çağrısı gibi görünen şey, birinci “Sesli anlat” kutusu; Kaynakça, 2. madde",
+   "alinti": "Donanım bu sırada kullanıcının yazmaçlarını sürece ait çekirdek yığınına kaydeder. … o da yazmaçları geri yükler, kullanıcı kipine iner ve tuzaktan sonraki komuta döner",
+   "sorun": "Yazı, programın yazmaçlarını donanımın saklayıp geri yüklediğini söylüyor ve bunu ezberlenecek cevabın içine koyuyor. Yazının kendi kaynağı xv6 tersini anlatıyor, 64 bitlik Linux da öyle çalışıyor. OSTEP bunu genel gerçek olarak değil, anlatımı sadeleştiren bir kabul olarak yazar. Bilgi yalnız kutuda durduğu için gövde de çekirdeğe girerken neyin saklandığını hiç söylemiyor.",
+   "kanit": "xv6 kitabı (RISC-V, rev4) s. 45, https://pdos.csail.mit.edu/6.828/2024/xv6/book-riscv-rev4.pdf : işlemci tuzakta çekirdeğin sayfa tablosuna da yığınına da geçmez, program sayacı dışında hiçbir yazmacı saklamaz; bunları çekirdek yazılımı yapar. s. 46: kalan yazmaçları geri yükleyen de yazılımdır (userret), dönüş komutu sret ondan sonra gelir. Linux 7.4, https://raw.githubusercontent.com/torvalds/linux/master/arch/x86/entry/entry_64.S , dosya başındaki açıklama: 64 bitlik SYSCALL yığına hiçbir şey yazmaz ve yığın işaretçisini değiştirmez; yığına geçip yazmaçları iten, hemen ardından gelen yazılım komutlarıdır. OSTEP 6. bölüm, https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-mechanisms.pdf : s. 4 x86’da donanımın program sayacını, bayrakları ve birkaç yazmacı ittiğini, başka işlemcilerin başka türlü yaptığını söyler; s. 6 hepsinin donanımca saklanmasını “varsayalım” diye kurar. Bakılan tarih 23 Aralık 2026.",
+   "oneri": "Kutudaki iki cümle gitsin, gövdeye kısa bir paragraf gelsin: “Tuzakta donanım yalnız geri dönebilmek için gerekeni saklar. Programın kalan yazmaçlarını korumak çekirdeğin giriş kodunun işidir. Donanımın bu işin ne kadarını üstlendiği işlemciden işlemciye değişir.” Tam liste sıradaki yazının cevabı olduğu için burada sayılmasın. Kaynakçadaki “donanımın yazmaçları süreç başına çekirdek yığınına kaydetmesi” ifadesine “OSTEP’in sadeleştirici kabulü” notu düşülsün. BOUN 27’nin “Birincisini donanım yapar … önceki makaledeki tuzak davranışının aynısıdır” cümlesi bu yanlışa dayanıyor; iki yazı birlikte düzeltilmeli."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "yuksek",
+   "yer": "Güçlü yalıtım ve donanım desteği, 4. paragraf; Mülakatta nasıl görünür, 2. paragrafın ikinci hatası",
+   "alinti": "Yazılım bunu tek başına yapamaz; donanım desteği şarttır. … donanım kipi olmadan yalıtım zorlanamaz",
+   "sorun": "Yazının ana iddiası bu cümlede ve gerekçesi yok: yazılım neden yapamasın? Gerekçe iki bölüm sonra, başka bir soru için geliyor (program koşarken işletim sistemi koşmuyordur). Cümle bu hâliyle yanlış da: programın kodu yorumlanıyorsa ya da yüklenmeden önce doğrulanıyorsa yalıtım kipsiz de kurulur. Okur “kip neden donanımda?” sorusuna yalnız “çünkü şart” diyebilir.",
+   "kanit": "Singularity (Microsoft Research, 2007), https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/osr2007_rethinkingsoftwarestack.pdf , 2.1. bölüm: süreçler donanımla değil, güvenli dilin derleme sırasında doğrulanması ve çalışma sırasındaki denetimlerle ayrılır; en sade kurulumda çekirdek ile bütün süreçler çekirdek kipindeki tek bir adres uzayını paylaşır. Linux eBPF, https://docs.kernel.org/bpf/verifier.html : çekirdek, programı yüklemeden önce bütün yollarını izleyerek inceler, güvenli bulmazsa almaz. WebAssembly, https://webassembly.org/docs/security/ : modül, barındıran ortamdan hata yalıtımı teknikleriyle ayrılmış bir kum havuzunda koşar. Program koşarken işletim sisteminin koşmadığı: OSTEP 6. bölüm s. 7, https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-mechanisms.pdf . Bakılan tarih 23 Aralık 2026.",
+   "oneri": "Gerekçeyi “şarttır”ın önüne al: “Program işlemcide doğrudan koşarken işletim sistemi koşmuyordur; her komuttan önce araya girip bakacak bir yazılım yoktur. Bu yüzden yasağı, komutu yürüten donanım uygulamak zorundadır.” Sınırı da tek cümleyle ekle: “Kodu yorumluyorsan ya da yüklemeden önce doğruluyorsan kip olmadan da yalıtabilirsin; bu kez denetimin bedelini yazılım öder.” “Denetimi geri almak” bölümü aynı gözlemi ikinci kez kullanır: orada soru yasak değil, işlemciyi geri almaktır. İkinci hata da şöyle olsun: “Denetlenmemiş makine kodunu doğrudan koştururken yalıtımı yazılımla kurabileceğini sanmak.”"
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "yuksek",
+   "yer": "Sistem çağrısı: fonksiyon çağrısı gibi görünen şey, 1. paragraf",
+   "alinti": "Bu komut aynı anda iki iş yapar: çekirdeğe atlar ve ayrıcalık düzeyini çekirdek kipine yükseltir.",
+   "sorun": "Sistem çağrısını fonksiyon çağrısından ayıran adım bu ve iki işin neden tek komutta olması gerektiği söylenmiyor. Yazı yalnız hedefi neden çağıranın seçemediğini açıklıyor. Okur “önce kipi yükselten, sonra atlayan iki ayrı komut neden olmaz?” sorusunu cevaplayamaz, yani düzeneği kendisi kuramaz.",
+   "kanit": "Küçük durum modeli, bütün erişilebilir durumlar tarandı (tmp/boun-26/kod/kip_modeli.py). Tek adımda yükselt ve çekirdeğin adresine git: 6 durum, kullanıcı kodu hiçbirinde çekirdek kipinde değil. Yükseltme ayrı komutsa: 8 durum ve kullanıcı kipindeki program iki adımda kendi kodunu çekirdek kipinde koşturuyor. Tek adım ama adresi çağıran seçiyorsa: 7 durum, denetimden geçmemiş iş yaptırılabiliyor. xv6 kitabı s. 45 aynı gerekçeyi verir, https://pdos.csail.mit.edu/6.828/2024/xv6/book-riscv-rev4.pdf : adres değişmeden yalnız kip yükselseydi sıradaki kullanıcı komutları yetkili kipte koşar, örneğin sayfa tablosu yazmacını değiştirip bütün belleği açardı. Bakılan tarih 23 Aralık 2026.",
+   "oneri": "Cümlenin ardına şu iki gerekçe yan yana gelsin: “Yetkiyi yükselten komut ayrı olsaydı, ondan sonraki komut hâlâ programın kendi komutu olurdu, ama çekirdek yetkisiyle çalışırdı. Adresi program seçebilseydi, çekirdeğe izin denetiminin hemen sonrasından girerdi.” Dönüş için de: “Kip inmeden programa dönülürse program çekirdek yetkisiyle devam eder; bu yüzden dönüş de tek komuttur.” Fikir tek cümlede toplanır: yetki yalnız çekirdeğin seçtiği noktada doğar."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "yuksek",
+   "yer": "Evrim: toplu işten zaman paylaşımına, 4. paragraf",
+   "alinti": "Mini bilgisayarların ucuzlamasıyla makine kaynaklarını daha iyi kullanma isteği öne çıktı: tek bir işi çalıştırmak yerine işletim sistemi belleğe birden çok iş yükler",
+   "sorun": "Neden–sonuç ters kurulmuş. İşlemciyi boş bırakmama isteği makine ucuzken değil, pahalıyken ağır basar. Tarih de öyle: çoklu programlama Atlas’ta, zaman paylaşımının ilk örneklerinden CTSS bir IBM 709’da, ikisi de mini bilgisayar döneminden önce ve pahalı makinelerde ortaya çıktı. Yazının “sonra koruma geldi, sonra çoklu programlama, zaman paylaşımı ise” zinciri de tutmuyor: Atlas’ta sistem çağrısı, koruma, çoklu programlama ve saat kesmesi aynı makinedeydi.",
+   "kanit": "OSTEP 2. bölüm s. 14, https://pages.cs.wisc.edu/~remzi/OSTEP/intro.pdf : ucuzlamayı geliştirici sayısının artmasına, çoklu programlamanın yaygınlaşmasını kaynağı iyi kullanma isteğine bağlar; yazı ikisini tek nedene indirmiş. Brinch Hansen, http://brinch-hansen.net/papers/2001b.pdf , s. 2 Tablo 1: çoklu programlama Atlas (1961), B5000 (1964); zaman paylaşımı CTSS (1962). s. 6: değişikliği getiren şey büyük bellek, rastgele erişimli ikincil bellek, veri kanalları ve donanım kesmeleridir. s. 12–13: CTSS’in ilk örneği Kasım 1961’de bir IBM 709’da gösterildi. Atlas denetleyicisi bildirisi, http://www.chilton-computing.org.uk/acl/technology/atlas/p019.htm : kullanıcı programının denetim alanlarına erişimini donanım engeller, denetleyiciye yalnız numaralı özel çağrılarla girilir, bir program bant aktarımını beklerken sıradakine geçilir, bir saat 0,1 saniyede bir kesme verir. CTSS bildirisi, http://larch-www.lcs.mit.edu:8001/~corbato/sjcc62/ : toplu iş düzeninde bir hatayı gidermek saatler, bazen bir gün sürüyordu. Bakılan tarih 23 Aralık 2026.",
+   "oneri": "Bölümü dönemlerle değil kayıplarla kur; her adım bir öncekinin bıraktığı kaybı kapatsın: “Önce programcı makineyi kendi eliyle kullanırdı ve zamanın çoğu hazırlığa giderdi. Toplu iş bunu çözdü: işler sıraya dizildi. Kesmeler ve büyüyen bellek yeni bir kaybı görünür kıldı: tek iş aygıtı beklerken işlemci boş duruyor. Çoklu programlama bunu çözdü: bekleyen işin yerine başka iş koş. Bellekte birkaç iş birden durunca birinin ötekine dokunamaması gerekti; iki kip ile bellek denetimi burada vazgeçilmez oldu. Bu kez insan bekliyordu: küçük bir hatanın sonucunu saatler sonra görüyordu. Zaman paylaşımı, süresi dolan işi de durdurarak bunu çözdü.” Mini bilgisayar cümlesi çıksın; istenirse tek yan cümle kalır: “mini bilgisayarlar ve Unix bunu her yere taşıdı”."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "yuksek",
+   "yer": "Evrim: toplu işten zaman paylaşımına, 2. paragraf",
+   "alinti": "bir kullanıcının makinenin başına oturması, saatte yüz binlerce dolara mal olan makineyi çoğu zaman boş bekletmek demekti",
+   "sorun": "Sayı yüzlerce kat büyük. Çeviri OSTEP’e sadık, ama OSTEP’in bu cümlede dayandığı kaynak başka bir sayı veriyor: ayda 146.000 dolar. Okur yanlış bir büyüklük öğreniyor, üstelik gerekçenin asıl gücü olan oranı (sürenin üçte ikisi boşa gidiyor) hiç görmüyor.",
+   "kanit": "OSTEP 2. bölüm s. 13, https://pages.cs.wisc.edu/~remzi/OSTEP/intro.pdf , sayıyı [BH00] kaynağına bağlar. O kaynak Brinch Hansen, s. 4, http://brinch-hansen.net/papers/2001b.pdf : 1954’te General Motors’un IBM 701’inde her kullanıcıya en az 15 dakika ayrılıyor, bunun yaklaşık 10 dakikası hazırlığa gidiyordu; boşa giden makine zamanının bedeli ayda 146.000 dolardı. Yeniden hesap (tmp/boun-26/kod/hesap.py): 146.000 / (30 × 24) ≈ 203 $/saat; yalnız çalışma saatleri sayılırsa (ayda 176 saat) ≈ 830 $/saat. Karşılaştırma: IBM 7090’ın 1961’deki tipik kirası ayda 63.500 $, satış fiyatı 2,9 milyon $, http://ed-thelen.org/comp-hist/BRL61-ibm7070.html . Saati 100.000 $ olsaydı 29 saatlik çalışma makineyi satın alırdı. Bakılan tarih 23 Aralık 2026.",
+   "oneri": "Doları çıkar, oranı koy: “1954’te bir IBM 701 kurulumunda programcıya 15 dakika ayrılıyordu ve bunun yaklaşık 10 dakikası makineyi hazırlamakla geçiyordu. Makine zamanının üçte ikisi boşa gidiyordu.” Kaynakçaya Brinch Hansen’ın yazısı eklensin."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "yuksek",
+   "yer": "Mülakatta nasıl görünür (bölümün tamamı ve başlığı)",
+   "alinti": "iyi bir cevap her zaman aynı üç kata dayanır: hangi problem, hangi mekanizma, hangi donanım desteği. … Beş tipik hata var.",
+   "sorun": "Bölüm sözlüde sorulacak soruları ve verilecek cevabı tarif ediyor. Yüksek lisansta sözlü yok, bütün adaylar yazılı sınava giriyor. Konu yaşıyor (işletim sistemleri seçmeli dört ileri konudan biri), biçim eskidi. “Her zaman aynı üç kat” da fazla: ilke–düzenek ayrımının ya da monolitik–mikro takasının bir donanım katı yok. Bölümün kabaca yarısı yaşayabilir: üç soru bir açıklama yöntemi olarak, beş karıştırma ikisi düzeltilince cevabı yoklama listesi olarak. Güvenlik paragrafı gövdenin tekrarı, İngilizce listesi de terimlerin yanında zaten var.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (23 Aralık 2026): bütün adaylar yazılı bilimsel sınava girer; 12 soru vardır, 6’sı çözülür, 3’ü zorunlu programlama sorusudur, kalan 3’ü mühendislik matematiği ile dört ileri konudan seçilir. Sayfada yüksek lisans için sözlü mülakat geçmiyor. Bölüm 188 sözcük: üç kat 24, beş hata 80, güvenlik 41, İngilizce listesi 39. Başlık 41 yazının 41’inde de var. Örnek hesap: 2 µs / 250 µs = 0,008 ve 1.000.000 / 250 = 4.000.",
+   "oneri": "Bölüm kâğıtta yapılacak iki işe dönsün. (1) Üç soruyu bir kez göster: “Zamanlayıcı kesmesi. Sorun: çekirdekten hiçbir şey istemeyen program işlemciyi bırakmaz. Çözüm: çekirdeğin işleyicisi belirli aralıklarla çalışır. Donanımdan istediği: kesme üreten bir saat ve onu yalnız çekirdeğin durdurabilmesi.” (2) Çözümüyle iki kısa soru: (a) kullanıcı kodunun hiçbir zaman çekirdek yetkisiyle koşmadığını bir korunan değişmezle göster (ispat, “Güçlü yalıtım” 6. paragrafındaki bulguda); (b) işleyici 2 µs sürüyor, kesme 250 µs’de bir geliyor, ek yük ne? Cevap 2/250 = %0,8, saniyede 4.000 kesme. Beş karıştırma, ikincisi ve üçüncüsü düzeltilerek kalsın; güvenlik paragrafı ile İngilizce listesi çıksın. Başlık 41 yazıda ortak, değişecekse seri için tek karar verilsin."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "orta",
+   "yer": "Makine artık senin değil, 3. paragraf",
+   "alinti": "mülakatta bu fazın soruları algoritma sorularından farklı bir refleks ister: bir mekanizmanın neden gerektiğini ve hangi donanım desteğine dayandığını savunmak",
+   "sorun": "Yüksek lisans adayına sözlü mülakat varmış gibi konuşuyor ve sınavda ne isteneceğine dair kaynaksız bir söz veriyor. Yaşayan yarısı ikinci yarısı: mekanizmayı çözdüğü sorunla ve donanımdan istediğiyle birlikte anlamak.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (23 Aralık 2026): yüksek lisansa başvuranların hepsi yazılı bilimsel sınava girer; sayfa soru biçimi ya da örnek soru vermez.",
+   "oneri": "“Bu fazda bir düzeneği anlamak iki soruya cevap vermektir: hangi sorunu çözüyor ve donanımdan ne istiyor?” Paragrafın geri kalanı (araçların değişmediği, durum makinesinin ana araç olacağı) çıksın; değişmez zaten Şekil 1’den sonra iş görecek."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Sanallaştırma ve kaynak yöneticisi, 2. paragraf",
+   "alinti": "Bu üç kaynak, alanın kanonik üçlüsünü verir: sanallaştırma, eşzamanlılık (concurrency) ve kalıcılık (persistence)",
+   "sorun": "İşlemci, bellek ve diskten bu üçlü çıkmaz. İşlemci ile bellek ikisi birden sanallaştırmaya girer, kalıcılık diskten gelir, eşzamanlılık ise bir kaynak değil, paylaşmanın doğurduğu sorundur. Üçlü “alanın” değil, tek bir ders kitabının düzenidir. “Verir” sözü okura olmayan bir türetme gösteriyor; eşzamanlılık ile kalıcılığın ne olduğu da söylenmiyor.",
+   "kanit": "OSTEP kitabın üç parçasını bu üç fikir diye tanıtır, https://pages.cs.wisc.edu/~remzi/OSTEP/dialogue-threeeasy.pdf . Silberschatz’ın içindekiler listesi başka bölünür: süreç yönetimi, süreç senkronizasyonu, bellek, depolama, dosya sistemi, güvenlik ve koruma, https://www.os-book.com/OS10/toc-dir/toc.pdf . BOUN 34 “işletim sisteminin üç temel işi olduğunu söylemiştik”, BOUN 35 “üç iş saymıştık” diye bu cümleye dönüyor, yani üçlü burada kalmalı. Bakılan tarih 23 Aralık 2026.",
+   "oneri": "“OSTEP işletim sisteminin işini üçe böler. Sanallaştırma: işlemciyi ve belleği her programa kendininmiş gibi göstermek. Eşzamanlılık: aynı anda yürüyen işler ortak veriye dokununca doğru kalmak. Kalıcılık: makine kapansa da verinin durması.” 34 ve 35. yazıların göndermesi böylece hem doğru hem anlamlı olur."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Sanallaştırma ve kaynak yöneticisi, 4. paragraf",
+   "alinti": "İkisini ayırmak, düzeneği yeniden düşünmeden ilkeyi değiştirmeye izin verir; yani bu, yazılım mühendisliğindeki modülerliğin işletim sistemi biçimidir",
+   "sorun": "Ayrım “alanın en çok işe yarayan tasarım ayrımı” diye tanıtılıyor, sonra yazı onu bir daha kullanmıyor. Verilen örnek de (bağlam anahtarı, hangi süreç) okurun henüz bilmediği iki şeye dayanıyor. Oysa yazıda hazır bir örnek var ve kullanılmamış: zamanlayıcı kesmesi ile aralığı.",
+   "kanit": "Metin taraması: bu paragraftan sonra “düzenek” yalnız “mesajlaşma düzeneği”nde, “ilke” yalnız “aynı ilkelerle” ve “güvenme ilkesi”nde geçiyor. Linux 7.4, https://raw.githubusercontent.com/torvalds/linux/master/kernel/Kconfig.hz : aynı kesme kodu 100, 250, 300 ya da 1000 Hz ile derlenir; 100 sunucular için, 1000 hızlı tepki isteyen masaüstü için önerilir, varsayılan 250’dir. Silberschatz’ın 2. bölüm slaytları da aynı örneği kullanır, https://www.os-book.com/OS10/slide-dir/PPTX-dir/ch2.pptx : zamanlayıcı düzenek, kesmenin kaç saniyede bir geleceği ilkedir. Bakılan tarih 23 Aralık 2026.",
+   "oneri": "Tanım burada kalsın (27 ve 28. yazılar bu yazıya dönerek kullanıyor, 35. yazı hazır buluyor), örnek “Denetimi geri almak”taki ek yük hesabına bağlansın: “Zamanlayıcı kesmesi düzenektir: işlemci nasıl geri alınır? Aralığın 10 ms mi 1 ms mi olacağı ilkedir: ne sıklıkla? Linux’ta kod aynı kalır, aralık bir ayardır: sunucuya saniyede 100, masaüstüne 1000 kesme önerilir.”"
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "orta",
+   "yer": "Sanallaştırma ve kaynak yöneticisi, 4. paragrafın sonu",
+   "alinti": "arayüz ile temsil ayrımı tam olarak aynı fikirdir: aynı sözü farklı fiyata tutan iki gerçekleştirim",
+   "sorun": "Benzetme ters bir beklenti kuruyor. Temsil değişince sonuç aynı kalır, yalnız maliyet değişir. İlke değişince sonuç değişir: başka süreç koşar, başka kullanıcı bekler. Ortak olan yalnız yöntem: ayrı değişebilecek iki kararı ayırmak.",
+   "kanit": "BOUN 10: “iki gerçekleştirme aynı sözü farklı fiyata tutar” (temsil için); aynı yazı zamanlama politikasını “kuyruktan hangi sırayla alacağız?” sorusunun cevabı diye tanıtıyor. OSTEP 4. bölüm s. 3, https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-intro.pdf : düzenek “nasıl”, ilke “hangisi” sorusuna cevap verir, gerekçe modülerliktir. Benzetim (tmp/boun-26/kod/gecis.py): yalnız dilim 10 ms’den 100 ms’ye çıkınca bir tuşun cevabı en çok 11 ms yerine 99,8 ms gecikiyor; ilke değişti, sonuç değişti.",
+   "oneri": "“Tam olarak aynı fikirdir” yerine: “Yöntem veri yapılarındaki arayüz–temsil ayrımıyla aynı: ayrı değişebilecek iki kararı ayırıyorsun. Fark şurada: temsili değiştirirsen sonuç aynı kalır, maliyet değişir; ilkeyi değiştirirsen kimin koştuğu değişir.”"
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "orta",
+   "yer": "Sanallaştırma ve kaynak yöneticisi, 1. paragraf (ilk geçiş); açıklama ancak Sırada ne var, 2. paragrafta",
+   "alinti": "tek fiziksel belleği her sürecin kendine ait sandığı özel adres uzaylarına bölmek bu dönüşümün iki örneğidir",
+   "sorun": "“Süreç” yazı boyunca kullanılıyor, ama ancak son paragrafta “yani çalışan program” diye açılıyor. “Adres uzayı” hiç açılmıyor; seride ilk geçtiği yer burası. İkisi olmadan sanallaştırmanın ikinci örneği de adres denetimi paragrafı da okunamaz.",
+   "kanit": "tmp/boun-26/kod/ilk.py ile 1–25. yazılar tarandı: “adres uzayı” yok; “süreç” yalnız 10. yazıda, tanımsız. Süreci ayrıntısıyla BOUN 27, adres uzayını BOUN 32 kuruyor.",
+   "oneri": "İlk geçişte birer yan cümle yeter: “süreç, yani çalışmakta olan bir program” ve “adres uzayı, yani programın görebildiği bellek adreslerinin bütünü”. Sürecin envanteri ve durumları 27. yazıda kalsın."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Güçlü yalıtım ve donanım desteği, 4. paragraf",
+   "alinti": "diske giriş/çıkış isteği başlatamaz, herhangi bir fiziksel bellek sayfasına erişemez, ağa paket gönderemez",
+   "sorun": "Türkçede cümle “hiçbir sayfaya erişemez” diye okunuyor; oysa program kendi belleğine erişir, Şekil 1 de bunu serbest sayıyor. Daha önemlisi, bellek erişimini kip yasaklamaz: sıradan yükleme ve saklama komutları ayrıcalıklı değildir. Hangi adrese izin olduğunu ayrı bir bellek denetimi söyler, kip yalnız o denetimin ayarını korur. “Kip = bellek koruması” diye öğrenen okur, bellek yazısında yeni bir donanım parçasının neden gerektiğini anlamaz.",
+   "kanit": "OSTEP 2. bölüm s. 13, https://pages.cs.wisc.edu/~remzi/OSTEP/intro.pdf : kısıt “istediği herhangi bir sayfaya erişmek” anlamında yazılı. Singularity makalesi 4.2, https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/osr2007_rethinkingsoftwarestack.pdf : donanımla yalıtım iki ayrı düzenektir; biri sürecin hangi sayfalara erişeceğini, öteki o düzeni değiştiren komutları kimin yürüteceğini belirler. IBM 7094’te de bellek sınırı ve yer değiştirme yazmaçları ile makineyi iki kipli yapan ek ayrı ayrı anlatılır, https://multicians.org/thvv/7094.html . BOUN 32: taban ve sınır yazmaçlarını değiştiren komutlar ayrıcalıklıdır, iki kip olmasa bu düzenek yaşamazdı. Bakılan tarih 23 Aralık 2026.",
+   "oneri": "“Kendisine ayrılmamış bir bellek sayfasına erişemez” de ve ekle: “Bellekte iki parça birlikte çalışır: donanım her erişimde adresi bir izin düzenine göre denetler, kip de o düzeni yalnız çekirdeğin değiştirebilmesini sağlar.” Adresin nasıl çevrildiği bellek yazısına kalsın."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "orta",
+   "yer": "Güçlü yalıtım ve donanım desteği, 4. paragrafın sonu",
+   "alinti": "kesmeleri açıp kapatmak, sayfa tablosunun adresini tutan yazmacı okuyup yazmak, giriş/çıkış başlatmak",
+   "sorun": "Ayrıcalıklı komutun üç örneğinden ikisi okurun bu noktada bilmediği şeyler: kesme iki bölüm sonra, sayfa tablosu altı yazı sonra anlatılıyor; “yazmaç” önceki yazıların hiçbirinde geçmiyor, burada da açıklanmıyor. Bir komutu ayrıcalıklı yapan ölçüt de yok, bu yüzden okur listeyi ezberler, yeni bir komut hakkında karar veremez. “Bağlam anahtarı”, “çekirdek yığını”, “assembly” ve “tampon önbelleği” de ilk kez burada ve açıklamasız.",
+   "kanit": "tmp/boun-26/kod/ilk.py: yazmaç, sayfa tablosu, kesme, istisna, bağlam anahtarı, çekirdek yığını, assembly, tampon önbelleği ve çağrı sözleşmesi 1–25. yazılarda yok, ilk kez BOUN 26’da geçiyor.",
+   "oneri": "Önce ölçütü ver: “Bir komut, onu yürütebilen program başkalarına karşı kurulan korumayı kaldırabiliyorsa ayrıcalıklıdır.” Sonra örnekleri ölçüte bağla: kesmeleri kapatan program işlemciyi bir daha bırakmaz; bellek izinlerini değiştiren program başkasının verisini okur; diske doğrudan yazan program başkasının dosyasını bozar. Yan cümleler: “yazmaç, yani işlemcinin içindeki küçük saklama gözü”; “kesme, yani bir aygıtın işlemciyi işinden alıkoyup ilgi istemesi”; “assembly, yani makine komutlarının yazılı hâli”. “Bağlam anahtarı” örneği zamanlayıcı örneğiyle, “tampon önbelleği” “diskten okunanların bellekteki ortak kopyası” sözüyle değişsin."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Güçlü yalıtım ve donanım desteği, 5. paragraf; Şekil 1’in alt satırı ve alt metninin son cümlesi",
+   "alinti": "çekirdek kipinde çalışan yazılıma çekirdek denir … Tanım bir dosya ya da bir program adı değil, bir ayrıcalık düzeyidir",
+   "sorun": "İki cümle birbirini tutmuyor: ilki çekirdeği yazılım, ikincisi ayrıcalık düzeyi diye tanımlıyor. Ayrıcalık düzeyi işlemcinin bir durumudur, çekirdek o durumda koşan koddur. Şekil 1’in alt satırı ile alt metni yanlış olanı yineliyor. İkisi karışınca yazının kendi sözleri (“çekirdek belleği”, “çekirdek çökerse”) anlamını yitiriyor.",
+   "kanit": "xv6 kitabı s. 23, https://pdos.csail.mit.edu/6.828/2024/xv6/book-riscv-rev4.pdf : çekirdek, yönetici kipinde çalışan yazılıma verilen addır; yazının kaynakçası da aynı tanımı aktarıyor. Şekil 1’in SVG’sindeki son satır: “Çekirdek bir dosya değil, bir ayrıcalık düzeyidir”. Bakılan tarih 23 Aralık 2026.",
+   "oneri": "“Bir yazılımı çekirdek yapan adı ya da dosyası değil, çekirdek kipinde çalışmasıdır.” Şekil 1’in alt satırı ve alt metninin son cümlesi de bu olsun."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Güçlü yalıtım ve donanım desteği, 6. paragraf (Şekil 1’den sonra)",
+   "alinti": "doğruluk makalesindeki modelin birebir aynısıdır: sonlu sayıda durum … Buradaki değişmez şudur: çekirdek kipine yalnızca çekirdeğin önceden belirlediği bir noktadan girilir",
+   "sorun": "BOUN 19’da durum, bütün değişkenlerin o andaki değeridir; “sonlu” sözü orada yok ve iki kutulu şekil o model değil. Daha önemlisi, verilen “değişmez” bir durum özelliği değil, geçişe konmuş bir kural. BOUN 19’a göre değişmez, her geçişte korunduğu gösterilen bir özelliktir; burada hiçbir şey gösterilmiyor. Serinin ispat yöntemi tam işe yarayacağı yerde yalnız adıyla anılıyor.",
+   "kanit": "BOUN 19: durum “bütün değişkenlerin o andaki değerleri”dir; P bir q durumunda doğruysa ve q’dan r’ye geçiş varsa P r’de de doğru olmalıdır. Önerilen değişmez bütün durumlar sayılarak denendi (tmp/boun-26/kod/degismez.py): P’nin doğru olduğu 3 durumdan çıkan 6 geçişin hiçbiri P’yi bozmuyor. Kip ayrı bir komutla yükseltilebilseydi bir geçiş bozardı: (kullanıcı kipi, sıradaki komut programın) → (çekirdek kipi, sıradaki komut programın).",
+   "oneri": "Durumu üç parça yap: kip, sıradaki komutun kimin kodunda olduğu, donanımdaki giriş adresi (ya da adresleri). Değişmez: “Giriş adresi hep çekirdeğin açılışta yazdığı adrestir; kip çekirdek kipiyken sıradaki komut çekirdeğin kodundadır.” İspat dört cümle: Açılışta doğrudur. Kullanıcı kipindeki komutlar kipi de giriş adresini de değiştiremez. Tuzak, istisna ve kesme kipi yükseltirken o adrese gider. Çekirdeğin komutları kendi kodunda kalır, tuzaktan dönüş kipi indirir. Sonuç: program hiçbir durumda çekirdek yetkisiyle koşmaz. Varsayımı da yaz: program çekirdeğin belleğine yazamıyor ve çekirdeğin kodu hatasız."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "orta",
+   "yer": "Sistem çağrısı: fonksiyon çağrısı gibi görünen şey, 1. paragraf; Mülakatta nasıl görünür, 2. paragrafın üçüncü hatası",
+   "alinti": "özel bir donanım komutu — tuzak (trap) — yürütür … Kesme ile tuzağı aynı şey saymak",
+   "sorun": "Bu yazıda tuzak yalnız programın bilerek yürüttüğü komut; kesmeyle aynı saymak “tipik hata”. Ama 31, 32 ve 33. yazılar “işletim sistemi makalesindeki tuzak” diyerek geçersiz adresi ve sayfa hatasını da tuzak sayıyor; bu yazının ayrımına göre onlar istisna. Okur aynı sözcüğü iki anlamda buluyor ve hangisinin yanlış olduğunu bilemiyor.",
+   "kanit": "xv6 s. 43, https://pdos.csail.mit.edu/6.828/2024/xv6/book-riscv-rev4.pdf : tuzak; sistem çağrısı, istisna ve aygıt kesmesinin ortak adıdır. OSTEP 6. bölüm s. 7–8, https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-mechanisms.pdf : yasak bir bellek erişimi de işletim sistemine tuzak üretir. Silberschatz 1. bölüm slaytları, https://www.os-book.com/OS10/slide-dir/PPTX-dir/ch1.pptx : tuzak ya da istisna, bir hatanın ya da kullanıcı isteğinin yazılımdan doğurduğu kesmedir. BOUN 31: “geçersiz bir adres, bir tuzağın ta kendisidir”; BOUN 33: sayfa hatası “tanımladığımız tuzağın ta kendisidir”. Bakılan tarih 23 Aralık 2026.",
+   "oneri": "Tanımın yanına: “Tuzak iki anlamda kullanılır. Dar anlamda programın bilerek yürüttüğü bu komuttur. Geniş anlamda, denetimi çekirdeğe geçiren üç olayın (sistem çağrısı, istisna, kesme) ortak adıdır. Burada dar anlamı, bellek yazılarında geniş anlamı göreceksin.” Hata maddesi de “programın istemesiyle, istemeden durdurulmasını karıştırmak” olsun. 31–33. yazıların göndermesi böylece doğru kalır."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Sistem çağrısı: fonksiyon çağrısı gibi görünen şey, 4. paragraf",
+   "alinti": "Doğrulamazsa, kullanıcı çekirdek belleğini — dolayısıyla bütün fiziksel belleği, dolayısıyla her sürecin verisini — okuyabilir.",
+   "sorun": "Üç adım eksik. Örnek bir yazma çağrısı, sonuç ise okuma; birinin ötekine nasıl dönüştüğü yok. Çekirdek belleğinden bütün belleğe geçiş, çekirdeğin adres uzayının çoğu sistemde bütün fiziksel belleği de içermesine dayanıyor; bu da söylenmiyor. Kullanıcı o adrese kendisi bakamıyorken çekirdeğe neden baktırabildiği de açık değil: kopyalamayı yapan kod çekirdek yetkisiyle koşuyor.",
+   "kanit": "OSTEP 6. bölüm s. 6’daki ipucu kutusu, https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-mechanisms.pdf : kötü adresi geri çevirmeyen yazma çağrısı çekirdek belleğini okutur; çekirdeğin adres uzayı genellikle bütün fiziksel belleği de içerdiği için bu, öteki süreçlerin belleğine kadar gider. xv6 s. 47, https://pdos.csail.mit.edu/6.828/2024/xv6/book-riscv-rev4.pdf : çekirdeğin sayfa tablosu bütün fiziksel belleği eşler; kullanıcıdan gelen adresi kopyalama kodu kullanıcının kendi sayfa tablosunda arar. Bakılan tarih 23 Aralık 2026.",
+   "oneri": "“Yazma çağrısı, verdiğin adresteki baytları dosyana kopyalar ve bu kopyalamayı çekirdek kendi yetkisiyle yapar. Çekirdeğin belleğinden bir adres verirsen ve çekirdek bakmazsa, o baytlar senin dosyana yazılır; sonra dosyanı açıp okursun. Çoğu sistemde çekirdeğin adres uzayı bütün fiziksel belleği de içerdiği için bu yolla her programın verisine ulaşılır.” “Mülakatta” bölümündeki güvenlik paragrafı bundan sonra gereksiz kalır."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Sistem çağrısı: fonksiyon çağrısı gibi görünen şey, birinci “Sesli anlat” kutusu",
+   "alinti": "Çekirdek tuzak tablosundan işleyiciyi bulur, numaranın geçerli olduğunu … doğrular, işi yapar ve tuzaktan dönüş komutunu yürütür",
+   "sorun": "İşleyiciyi bulan donanımdır; gövdenin 3. paragrafı da öyle söylüyor. Tuzak geldiğinde çekirdek zaten işleyicinin içindedir. Çekirdeğin numarayla baktığı ayrı bir tablo var, sistem çağrısı tablosu, ve yazı onu hiç anmıyor. Okur birkaç yüz çağrının tek girişten nasıl dağıtıldığını göremiyor.",
+   "kanit": "OSTEP 6. bölüm s. 5–6, https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-mechanisms.pdf : Şekil 6.2’de işleyiciye gitmek “donanım” sütunundadır; numarayı denetleyip ilgili kodu çalıştırmak işletim sisteminin işidir. xv6 s. 45 ve 47, https://pdos.csail.mit.edu/6.828/2024/xv6/book-riscv-rev4.pdf : donanım önceden yazılmış adrese gider, çekirdek numarayı bir fonksiyon işaretçileri tablosunda arar. Silberschatz 2. bölüm slaytları da numarayla dizinlenen ayrı bir tablo anlatır, https://www.os-book.com/OS10/slide-dir/PPTX-dir/ch2.pptx . Bakılan tarih 23 Aralık 2026.",
+   "oneri": "Gövdenin 4. paragrafına: “Giriş tek, dağıtım iki adımda: donanım çekirdeğin açılışta bildirdiği adrese gider; orada çalışan kod numarayı sistem çağrısı tablosunda arar. Numara tabloda yoksa çağrı hata döndürür.” Kutudaki cümle kutuyla birlikte çıksın."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Sistem çağrısı: fonksiyon çağrısı gibi görünen şey, 5. paragraf",
+   "alinti": "modern bir işletim sistemi birkaç yüz sistem çağrısı sunar; ilk Unix sistemleri yirmi kadarını açmıştı. Yani sınır dar bir kapıdır",
+   "sorun": "Sonuç sayılardan çıkmıyor. Onlardan birkaç yüze büyüyen bir sayı kapının genişlediğini gösterir, dar olduğunu değil. Kapıyı dar yapan çağrı sayısı değil, hepsinin aynı girişten geçip orada denetlenmesidir.",
+   "kanit": "Linux 7.4, https://raw.githubusercontent.com/torvalds/linux/master/arch/x86/entry/syscalls/syscall_64.tbl : 64 bitlik programa açık 386 çağrı (339 ortak, 47 yalnız 64 bit). Unix’in 1971 tarihli ilk kılavuzunda 34 çağrı var, https://minnie.tuhs.org/cgi-bin/utree.pl?file=V1/man/man2 . 386 / 34 ≈ 11 kat. Bakılan tarih 23 Aralık 2026.",
+   "oneri": "“1971’de Unix’in ilk kılavuzunda 34 sistem çağrısı vardı, bugün Linux’ta 386. Sayı on katı aştı, ama giriş aynı kaldı: hepsine aynı tuzaktan, numarayla girilir. Yine de her yeni çağrı, argümanları denetlenecek bir yer daha demektir.”"
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "orta",
+   "yer": "Sistem çağrısı: fonksiyon çağrısı gibi görünen şey, birinci “Sesli anlat” kutusu",
+   "alinti": "Bir sistem çağrısı sıradan bir fonksiyon çağrısından nasıl ayrılır? Adım adım tahtaya anlat. Doksan saniye.",
+   "sorun": "Tahta başında doksan saniyelik anlatım, yüksek lisans sınavında artık olmayan bir biçim. Kutunun cevabı gövdenin tekrarı; yazının iki yanlışı da (yazmaçları donanımın saklaması, işleyiciyi çekirdeğin bulması) burada, ezberlenecek cümlelerin içinde.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (23 Aralık 2026): yazılı sınav bütün yüksek lisans adayları için zorunlu, sözlü mülakat geçmiyor. İki yanlışın kanıtı ilgili bulgularda.",
+   "oneri": "Kutu çıksın. İyi olan son iki cümlesi gövdenin kapanışına taşınsın: “İki çağrıyı yan yana koy. Sıradan çağrıda hedefi çağıran seçer ve yetki değişmez. Sistem çağrısında hedefi çekirdek seçer ve yetki ancak orada doğar.”"
+  },
+  {
+   "tur": "sekil_kusuru",
+   "onem": "orta",
+   "yer": "Şekil 2 (sistem-cagrisi-yasam-dongusu.svg) ve alt metni",
+   "alinti": "ok çekirdeğe geçer ve yazmaçlar yığına, kip ve işleyici, numara ve argüman denetimi, işi yap, tuzaktan dönüş gelir",
+   "sorun": "Şekilde donanım yok. “3 yazmaçlar yığına” ile “4 kip ve işleyici” çekirdek sütununda; “kim yapıyor?” sorusuna şekil yanlış cevap veriyor. “9 yazmaçlar geri” kullanıcı sütununda ve dönüş okunun üstünde kalıyor, oysa yazmaçlar programa dönülmeden önce geri yüklenir. Fikrin merkezindeki tuzak komutunun numarası yok. Sağ panelde “süre doldu” ve “kesme geldi” çekirdek sütununda; o anda çekirdek koşmuyor. “10 sonraki komut” kutunun alt kenarına değecek kadar yakın.",
+   "kanit": "SVG’deki metinler ve büyütülmüş PNG okundu (23 Aralık 2026). OSTEP 6. bölüm s. 5, https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-mechanisms.pdf , Şekil 6.2 aynı akışı üç sütunla verir: işletim sistemi, donanım, program; kip değişimi ve adrese gitme donanım sütunundadır. xv6 s. 45–46, https://pdos.csail.mit.edu/6.828/2024/xv6/book-riscv-rev4.pdf : yazmaçları saklayan ve geri yükleyen çekirdek kodudur.",
+   "oneri": "Üç şerit çiz: program ve kütüphane, donanım, çekirdek. Sol panel on bir adım: 1 open() çağrısı; 2 argümanlar ve numara yerine konur; 3 tuzak komutu | donanım: 4 dönüş yerini saklar, kipi yükseltir, çekirdeğin bildirdiği adrese gider | çekirdek: 5 programın yazmaçlarını korur; 6 numarayı denetler; 7 argümanları denetler; 8 işi yapar; 9 yazmaçları geri koyar, tuzaktan dönüşü yürütür | donanım: 10 kipi indirir, saklanan yere döner | 11 program sonraki komutla sürer. Sağ panelde “süre doldu, kesme” donanım şeridinde olsun. Alt metin de baştan yazılsın."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Denetimi geri almak, 4. paragrafın sonu; 1. paragraftaki “sınırlı” açıklaması",
+   "alinti": "Zamanlayıcıyı başlatmak da, durdurmak da ayrıcalıklı işlemlerdir.",
+   "sorun": "Güvencenin dayanağı bu cümlede ve neden önemli olduğu söylenmiyor. Zamanlayıcıyı korumak da yetmez: program kesmeleri kapatabilse ya da tuzak tablosunu kendi koduna çevirebilse denetim yine dönmezdi. Bu üç yasak yazının üç ayrı yerinde “ayrıcalıklıdır” diye geçiyor ve hiç birleştirilmiyor. Güvencenin sınırı da yok: çekirdek kesmeleri kapatıp döngüde kalırsa onu geri alacak kimse yoktur.",
+   "kanit": "Durum modeli (tmp/boun-26/kod/degismez.py): üç ayrıcalığın sekiz alt kümesi denendi; yalnız hiçbiri programa açık değilken güvence kalıyor. Zamanlayıcıyı durdurmak ya da kesmeleri kapatmak açıksa denetim dönmüyor; tablo açıksa kesme programın kendi koduna gidiyor. OSTEP 6. bölüm, https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-mechanisms.pdf : s. 9 zamanlayıcıyı başlatmak ve durdurmak, s. 6 tablonun yerini bildirmek ayrıcalıklıdır; s. 2 “sınırlı” sözünü, sınır olmazsa işletim sisteminin hiçbir şeyi denetleyemeyeceği diye açıklar. BOUN 29 “kesmeleri kapatmak ayrıcalıklı bir komuttur” derken bu yazıya yaslanıyor; burada yalnız bir listede adı geçiyor. Bakılan tarih 23 Aralık 2026.",
+   "oneri": "“Güvence üç yasağa birden dayanır: program zamanlayıcıyı durduramaz, kesmeleri kapatamaz, tuzak tablosunu değiştiremez. Birini açman yeter: o komutu yürütüp sonsuz döngüye giren program işlemciyi bir daha vermez. Çekirdek bu güvencenin dışındadır; kesmeler kapalıyken takılan bir çekirdek makineyi dondurur.” Böylece “sınırlı” sözünün iki yarısı da tamamlanır: programın ne yapabileceği ve ne kadar süre koşabileceği."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Denetimi geri almak, 5. paragraf",
+   "alinti": "Kesme sırasında donanımın sorumluluğu, sistem çağrısındakiyle aynıdır: kesilen programın durumunun yeterince kaydedilmesi",
+   "sorun": "Gövde, sistem çağrısında neyin saklandığını söylemediği için “aynıdır” boşlukta kalıyor, “yeterince” de ölçüsüz. Asıl fark kayboluyor: tuzağı program bilerek yürütür; kesme ise herhangi iki komutun arasına girer ve program bunu beklemez. Bu yüzden döndüğünde her şeyi bıraktığı gibi bulmak zorundadır.",
+   "kanit": "OSTEP 6. bölüm s. 9, https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-mechanisms.pdf : iki durumu “oldukça benzer” sayar, aynı demez. xv6 s. 43, https://pdos.csail.mit.edu/6.828/2024/xv6/book-riscv-rev4.pdf : kesilen kodun durdurulduğunu fark etmemesi gerekir ve bu en çok aygıt kesmelerinde önemlidir, çünkü o kod kesmeyi beklemez. Linux, https://raw.githubusercontent.com/torvalds/linux/master/arch/x86/entry/entry_64.S : 64 bitlik SYSCALL iki yazmacın (rcx, r11) eski değerini siler; sistem çağrısında bu baştan bilinir, kesmede böyle bir kayıp programı bozar. Bakılan tarih 23 Aralık 2026.",
+   "oneri": "“Tuzakta program duracağını biliyordu, kesmede bilmiyor. İki sıradan komutun arasında durduruldu; döndüğünde bütün yazmaçlarını bıraktığı gibi bulmazsa yanlış hesap yapar.” Neyin nereye saklandığı sıradaki yazının sorusu; burada yalnız bu koşul söylensin, “donanımın sorumluluğu” yerine “donanım ile çekirdeğin birlikte sağladığı” densin."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Denetimi geri almak, 6. paragraf",
+   "alinti": "Denetimi garanti altına almanın bedeli, tepki süresi hedefine göre değişen ama her hâlde küçük bir yüzdedir",
+   "sorun": "Genelleme iki örnekten çıkarılmış. Ek yük, işleyicinin süresinin kesme aralığına oranıdır ve aralık kısaldıkça büyür; “her hâlde küçük” değildir. Okura formül değil iki sayının rahatlığı kalıyor, aralığı neyin sınırladığı da görünmüyor.",
+   "kanit": "1 µs’lik işleyiciyle (tmp/boun-26/kod/hesap.py): 10 ms → %0,01; 1 ms → %0,1; 100 µs → %1; 10 µs → %10; 5 µs → %20. Linux 7.4, https://raw.githubusercontent.com/torvalds/linux/master/kernel/Kconfig.hz : seçenekler saniyede 100–1000 kesme arasında, yani gerçekten küçük bölgede; aynı dosya çok işlemcili makinede sık kesmenin başarımı düşürebileceğini söyler. Bakılan tarih 23 Aralık 2026.",
+   "oneri": "Önce bağıntı: “ek yük = işleyicinin süresi / kesme aralığı”. Sonra üç satır: 10 ms için %0,01, 1 ms için %0,1, 10 µs için %10. Kapanış: “Bedel küçük, çünkü aralık işleyicinin binlerce katı. Aralığı kısaltırsan program işlemciyi daha kısa süre tutabilir, ama işlemci daha çok zamanını kesmelere verir.” Programın işlemciyi en çok bir aralık boyunca elinde tutabildiği de burada açıkça yazılsın."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Evrim: toplu işten zaman paylaşımına, 2. paragraf",
+   "alinti": "Etkileşimli kullanım yoktu, çünkü pahalıydı — bir kullanıcının makinenin başına oturması",
+   "sorun": "Sıra ters. Toplu işten önce programcılar makinenin başına oturup onu elle kullanıyordu; toplu iş o kullanımın israfına çare olarak geldi. Yazı, etkileşimi hiç yaşanmamış gibi anlatınca toplu işin neden icat edildiği cevapsız kalıyor. Aynı paragraf “kütüphane” ile “toplu iş”i de tek dönem sayıyor, tablo iki döneme ayırıyor.",
+   "kanit": "Brinch Hansen, http://brinch-hansen.net/papers/2001b.pdf , s. 2 ve 4: ilk evre, kullanıcıların makineyi kendi elleriyle çalıştırdığı açık atölyedir (IBM 701, 1954); toplu iş ikinci evredir. CTSS bildirisi, http://larch-www.lcs.mit.edu:8001/~corbato/sjcc62/ : 1962’de de alternatif olarak programcının hatayı doğrudan makine başında araması sayılır ve makine zamanını çok harcadığı söylenir. OSTEP 2. bölüm s. 13 bu ilk evreyi atlar, https://pages.cs.wisc.edu/~remzi/OSTEP/intro.pdf . Bakılan tarih 23 Aralık 2026.",
+   "oneri": "“İlk yıllarda programcı makinenin başına oturur, düğmeleri ve bantları kendi ayarlardı; ayrılan sürenin çoğu buna giderdi. Toplu iş, programcıyı makinenin başından kaldırıp işleri art arda dizerek bu kaybı kesti.” Kütüphane fikri bir önceki cümlede kalabilir: ortak giriş/çıkış kodu, henüz sınır yok."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Evrim: toplu işten zaman paylaşımına, 3. paragraf",
+   "alinti": "aygıtları denetlediği için sıradan uygulama kodundan farklı davranması gerektiği fark edildi",
+   "sorun": "Cümle ters okunuyor: farklı davranması gereken o kod değil, ona farklı davranılması gerekiyor. Koruma fikrini doğuran gerekçe de atlanmış: her program diskin her yerini okuyabilseydi kimsenin dosyası kendine ait kalmazdı. Yazı bu yüzden sistem çağrısının “neden icat edildiğini” söylemeden icadı duyuruyor.",
+   "kanit": "OSTEP 2. bölüm s. 13, https://pages.cs.wisc.edu/~remzi/OSTEP/intro.pdf : işletim sistemi adına çalışan koda sıradan uygulama kodundan farklı muamele edilmesi gerektiğini söyler ve gerekçesini verir: her uygulama diskin her yerini okuyabilse gizlilik kalmazdı, bu yüzden dosya sistemini kütüphane olarak yazmak anlamsızdır. Bakılan tarih 23 Aralık 2026.",
+   "oneri": "“Her program diskin istediği yerini okuyabiliyorsa kimsenin dosyası kendine ait değildir; dosya sistemini kütüphane olarak yazmak bu yüzden yetmez. Diske dokunma yetkisi programlardan alındı, onlara yerine istekte bulunma yolu verildi: sistem çağrısı.”"
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Evrim: toplu işten zaman paylaşımına, 5. paragraf; ikinci “Sesli anlat” kutusu",
+   "alinti": "Fark amaçtadır: çoklu programlamanın hedefi işlemci kullanımını yükseltmek, zaman paylaşımının hedefi her kullanıcıya makinenin tamamı ondaymış yanılsamasını vermektir",
+   "sorun": "Amaç farkı doğru, ama okur aynı geçiş düzeneğinin neden iki ayrı sonuç verdiğini göremiyor. Eksik olan, geçişin ne zaman yapıldığı: çoklu programlamada çalışan iş beklemeye girince, zaman paylaşımında süresi dolunca da. İkincisinin zamanlayıcıya bu yüzden ihtiyacı var. Kutu bunu “geçiş sıklığı çok daha yüksektir” diye yarım söylüyor.",
+   "kanit": "Benzetim (tmp/boun-26/kod/gecis.py): hiç beklemeden 60 saniye hesap yapan bir iş ve farklı anlarda basılan, cevabı 1 ms süren bir tuş (78 an). Yalnız beklemede geçilirse cevap en çok 60 s, ortalama 30 s gecikiyor; 10 ms’lik dilimle en çok 11 ms, ortalama 6 ms. Silberschatz 1. bölüm slaytları ayrımı böyle kurar, https://www.os-book.com/OS10/slide-dir/PPTX-dir/ch1.pptx : birinde iş beklemek zorunda kalınca, ötekinde kullanıcı etkileşebilsin diye çok sık geçilir. CTSS bildirisi, http://larch-www.lcs.mit.edu:8001/~corbato/sjcc62/ : her programa insanın tepki süresi içinde (yaklaşık 0,2 s) en az bir dilim verilmeli. Bakılan tarih 23 Aralık 2026.",
+   "oneri": "“Bir program 60 saniye hesap yapıyor, sen de bir tuşa basıyorsun; cevabı 1 ms’lik iş. Geçiş yalnız çalışan iş beklemeye girince yapılıyorsa cevabı 60 saniyeye kadar beklersin: işlemci hiç boş kalmıyor, boş kalan sensin. 10 ms’de bir geçiş yapılıyorsa cevabı en geç 11 ms’de görürsün.” Amaç cümlesi ve Corbató–Vyssotsky tanımı bunun ardından gelsin."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Evrim: toplu işten zaman paylaşımına, 6. paragraf",
+   "alinti": "Zaman paylaşımı, ancak zamanlayıcı kesmesi denetimi garanti ettiğinde ve sistem çağrısı sınırı yalıtımı koruduğunda mümkündür.",
+   "sorun": "Yazı kendisiyle çelişiyor: bir bölüm önce eski Macintosh ile Xerox Alto’nun zamanlayıcıya dayanmadan programları paylaştırdığını anlatıyor. Paylaşım zamanlayıcısız da mümkündür; mümkün olmayan, uslu olmayan programlarla güvenilir paylaşım. İddia ayrıca kaynaksız.",
+   "kanit": "xv6 s. 22, https://pdos.csail.mit.edu/6.828/2024/xv6/book-riscv-rev4.pdf : uygulamaların işlemciyi kendi isteğiyle bıraktığı düzeni de işbirliğine dayalı zaman paylaşımı diye adlandırır; uygulamalar birbirine güveniyor ve hatasızsa yeterli bulur. CTSS bildirisi, http://larch-www.lcs.mit.edu:8001/~corbato/sjcc62/ : birden çok kullanıcı için IBM 7090’a saat kesmesi ile bellek koruması ve giriş/çıkış komutlarını yakalama eki takıldığını yazar. Bakılan tarih 23 Aralık 2026.",
+   "oneri": "“Programlar birbirine güveniyorsa işlemciyi sırayla bırakarak da paylaşabilirler. Kullanıcılar birbirini tanımıyorsa iki güvence gerekir: zamanlayıcı kesmesi kimsenin işlemciyi alıkoymamasını, iki kip ile bellek denetimi kimsenin başkasının verisine dokunmamasını sağlar.” CTSS kaynak olarak eklensin."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Evrim: toplu işten zaman paylaşımına, dönem tablosu",
+   "alinti": "Zaman paylaşımı | Her kullanıcı çevrimiçi ve etkileşimli | Zamanlayıcı kesmesi, tepki süresi ölçütü",
+   "sorun": "Tablo her dönemin kendi mekanizmasını “doğurduğunu” söylüyor. Atlas tek başına bunu bozuyor: sistem çağrısı, koruma, çoklu programlama ve saat kesmesi aynı makinedeydi. Tablo metnin tekrarı; “Kütüphane” ile “Toplu iş” de metinde tek dönem, tabloda iki satır.",
+   "kanit": "Atlas denetleyicisi bildirisi, http://www.chilton-computing.org.uk/acl/technology/atlas/p019.htm : 0,1 saniyede bir gelen saat kesmesiyle işlerin süre sınırı denetlenir; aynı metinde çoklu programlama ve numaralı çağrılar anlatılır. Brinch Hansen, http://brinch-hansen.net/papers/2001b.pdf , s. 2 Tablo 1: Atlas çoklu programlama evresinde, CTSS ondan sonraki evrede. Bakılan tarih 23 Aralık 2026.",
+   "oneri": "Tablo çıkabilir. Kalacaksa başlıkları “Kayıp | Çare | Donanımdan istediği” olsun: programcı hazırlanırken makine boş | toplu iş | yeni bir koruma istemez; işlemci yavaş aygıtı bekliyor | çoklu programlama | aygıt kesmesi, birkaç işi alacak bellek, bellek koruması; program başkasının verisine dokunabiliyor | sistem çağrısı | iki kip ve tuzak; işlemciyi bırakmayan iş herkesi bekletiyor | zaman paylaşımı | zamanlayıcı kesmesi."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Çekirdek nasıl örgütlenir, 3. paragraf",
+   "alinti": "Çekirdek küçülür, ama her hizmet çağrısı bir mesaj turuna dönüşür.",
+   "sorun": "Takasın iki tarafı da gösterilmiyor. Mesaj turunun neden pahalı olduğu (kaç kez kip değişir, kaç kez süreç değişir) ve karşılığında ne alındığı (dosya hizmeti çökünce ne olur) yok. Okur kapanıştaki takas cümlesini ezberler, oysa 27 ve 35. yazılar ona yaslanıyor.",
+   "kanit": "Kendi sayımım (tmp/boun-26/kod/hesap.py): bir dosya okuması monolitikte 1 giriş ve 1 dönüş; mikroçekirdekte program → çekirdek → dosya sunucusu → çekirdek → program, yani 2 giriş, 2 dönüş ve 2 süreç değişimi. xv6 s. 24, https://pdos.csail.mit.edu/6.828/2024/xv6/book-riscv-rev4.pdf : monolitikte çekirdek hatasının ölümcül olduğunu, mikroçekirdekte uygulamanın dosya sunucusuyla mesajlaştığını anlatır. Silberschatz 2. bölüm slaytları kullanıcı ile çekirdek alanı arasındaki haberleşmeyi mikroçekirdeğin başarım bedeli sayar, https://www.os-book.com/OS10/slide-dir/PPTX-dir/ch2.pptx . Bakılan tarih 23 Aralık 2026.",
+   "oneri": "Aynı isteği iki düzende yürüt: “Bir dosya okuyacaksın. Monolitik çekirdekte bir kez girer, bir kez dönersin; dosya kodu çekirdeğin içindedir. Mikroçekirdekte isteğin çekirdeğe girer, dosya sunucusuna geçilir, cevap aynı yoldan döner: iki giriş, iki dönüş, iki süreç değişimi. Karşılığında dosya kodundaki bir hata yalnız o sunucuyu düşürür; çekirdek ve öteki programlar ayakta kalır.”"
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Mülakatta nasıl görünür, 2. paragrafın üçüncü hatası",
+   "alinti": "tuzağı çalışan program gönüllü olarak doğurur, kesme dışarıdan ve istem dışı gelir; ikisi de aynı tabloya bakar ama kaynakları farklıdır",
+   "sorun": "Genel olarak doğru değil. Okurun büyük olasılıkla kullandığı 64 bitlik x86’da sistem çağrısı kesme tablosuna hiç bakmaz; RISC-V’de de tablo yok, tek adres var. Ortak olan tablo değil, giriş adresini çekirdeğin önceden bildirmesi.",
+   "kanit": "Linux 7.4, https://raw.githubusercontent.com/torvalds/linux/master/arch/x86/entry/entry_64.S : 64 bitlik SYSCALL yeni komut adresini önceden yazılmış özel yazmaçlardan alır; istisnalar ve aygıt kesmeleri aynı dosyada kesme tablosu (IDT) girişleri olarak tanımlanır. xv6 s. 44–45, https://pdos.csail.mit.edu/6.828/2024/xv6/book-riscv-rev4.pdf : RISC-V’de tuzakların hepsi tek adrese (stvec) gider, neden ayrı bir yazmaçtan (scause) okunur. Bakılan tarih 23 Aralık 2026.",
+   "oneri": "“İkisinde de nereye gidileceğini çekirdek açılışta bildirmiştir; fark, kimin istediğindedir.” Tuzak tablosu tanıtılırken de bir yan cümle: “kimi işlemcide olay başına bir satır, kiminde tek bir adres”."
+  },
+  {
+   "tur": "kaynaksiz_iddia",
+   "onem": "orta",
+   "yer": "Mülakatta nasıl görünür, 1. paragraf",
+   "alinti": "Bu makalenin soruları genellikle \"neden böyle?\" biçimindedir",
+   "sorun": "Sınavın soru biçimi hakkında dayanaksız bir iddia. Serinin ilk yazısı tam da bunu yapmayacağına söz veriyor.",
+   "kanit": "BOUN 1: “Bu seride hiçbir yerde \"şu soru çıkar\" demeyeceğim, çünkü bunu söyleyebilecek bir kaynak yok.” https://cmpe.bogazici.edu.tr/graduate/ms-program/ (23 Aralık 2026): konu başlıklarını ve soru sayısını verir, soru biçimi ya da örnek soru vermez.",
+   "oneri": "Cümle çıksın. Yerine okurun kendi cevabını yoklayacağı üç soru gelsin: hangi sorunu çözüyor, nasıl çözüyor, donanımdan ne istiyor?"
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "orta",
+   "yer": "Kaynakça, CMPE322 maddesi",
+   "alinti": "CMPE322 — Operating Systems — bu makalenin resmî dayanağıdır. … Evolution of operating systems. Multiprogramming and time sharing concepts. User and program interfaces.",
+   "sorun": "Sınav sayfası artık başka bir metne bağlanıyor: kayıt sistemindeki izlenceye. Orada “işletim sistemlerinin evrimi” ile “kullanıcı ve program arayüzleri” yok; işletim sisteminin işlevleri, çoklu programlama ve zaman paylaşımı, koruma ve güvenlik, bir de sanal makineler haftası var. Yazı uzun bir bölümü (479 sözcük) evrime ayırıyor, sanal makineler ise seride hiç anlatılmıyor. Kitap da Silberschatz’ın 9. baskısı, yazı 10. baskının bölüm numaralarını veriyor.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (23 Aralık 2026): “Operating Systems” başlığı https://registration.bogazici.edu.tr/ais/course/7558 adresine gidiyor. Sayfanın verisi https://registration.bogazici.edu.tr/backend/api/dersler/syllabus/7558 : CMPE322, 2026/2027-1, durumu TASLAK; haftalar giriş, süreç yönetimi ve senkronizasyon, kilitlenme, bellek, depolama, koruma ve güvenlik, sanal makineler. Bölümün ders sayfası https://cmpe.bogazici.edu.tr/courses/cmpe322/ hâlâ yazıdaki tanımı veriyor. İçindekiler: 9. baskı https://www.os-book.com/OS9/toc-dir/toc.pdf (1.4, 1.5, 1.9, 2.1, 2.2, 2.3, 2.7; sanal makineler 16. bölüm), 10. baskı https://www.os-book.com/OS10/toc-dir/toc.pdf (1.4, 1.5, 1.6, 2.1, 2.3, 2.8; sanal makineler 18. bölüm). “Sanal makine” seride yalnız bu yazının kaynakçasında geçiyor (metin taraması).",
+   "oneri": "Kaynakçaya sınavın bağlandığı izlence eklensin (taslak olduğu ve bakılan tarihle), ders sayfası ikinci dayanak olsun, Silberschatz için iki baskının bölüm numaraları yan yana verilsin. Evrim bir neden zincirine kısalınca açılan yere “Denetimi geri almak”ın sonunda iki cümle: “Aynı düzenek bir kat yukarıda da çalışır. Sanal makine yöneticisi konuk işletim sistemini düşük yetkiyle koşturur; konuk ayrıcalıklı bir komut yürütmeye kalkınca denetim yöneticiye düşer.” Dayanak OSTEP Ek B, https://pages.cs.wisc.edu/~remzi/OSTEP/vmm-intro.pdf ; en sade kurulum olduğu belirtilsin."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "dusuk",
+   "yer": "Denetimi geri almak, 2. paragraf; Şekil 1’in “istisna” notu",
+   "alinti": "Uygulamalar yasak bir şey yaptıklarında da — sıfıra bölmek, izinsiz belleğe erişmek — denetim çekirdeğe geçer.",
+   "sorun": "Sıfıra bölmek her işlemcide istisna doğurmaz. x86’da doğurur; yazının kaynağı xv6’nın koştuğu RISC-V’de tamsayı bölmesi bir sonuç verir ve program sürer. Aynı örnek Şekil 1’de de var.",
+   "kanit": "RISC-V komut kümesi kılavuzu, M uzantısı, https://raw.githubusercontent.com/riscv/riscv-isa-manual/main/src/unpriv/m-st-ext.adoc (23 Aralık 2026): sıfıra bölmenin bölümü bütün bitleri 1 olan değerdir; istisna doğurmanın düşünüldüğü ve seçilmediği de yazılı. OSTEP 6. bölüm s. 7–8, https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-mechanisms.pdf , ile xv6 s. 43, https://pdos.csail.mit.edu/6.828/2024/xv6/book-riscv-rev4.pdf , sıfıra bölmeyi istisna örneği sayar; ilki için donanım x86, ikincisi için genel bir örnektir.",
+   "oneri": "Örneği her işlemcide geçerli ikiliyle değiştir: “izinsiz belleğe erişmek, ayrıcalıklı bir komutu yürütmeye kalkmak”. Şekil 1’de “istisna: yasak komut, izinsiz adres” yazsın."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "dusuk",
+   "yer": "Makine artık senin değil, 1. paragraf",
+   "alinti": "Buraya kadarki bütün makaleler tek bir soruyu sordu: bu program ne kadara mal oluyor?",
+   "sorun": "Serinin kendisiyle çelişiyor. Faz A (1–8) maliyeti değil, bir iddianın doğru olup olmadığını sordu; BOUN 9 sorunun orada değiştiğini açıkça yazıyor.",
+   "kanit": "BOUN 9: “Faz A boyunca sorduğumuz soru hep aynıydı: bu iddia doğru mu, ispatı ne? Bu makaleyle soru değişiyor: bu ne kadara mal oluyor?”",
+   "oneri": "“Algoritma yazıları makinenin bütünüyle o programa ait olduğunu varsaydı” yeter. BOUN 25’in kapanışı aynı sahneyi (onlarca program, hiçbiri diğerine güvenmiyor) bir sayfa önce kurduğu için giriş tek cümleyle asıl soruya geçebilir."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "dusuk",
+   "yer": "Sanallaştırma ve kaynak yöneticisi, 2. paragraf",
+   "alinti": "Faz D'nin on makalesi bu üçlüyü sırayla açar; süreçler ve zamanlama sanallaştırmanın, senkronizasyon ile kilitlenme eşzamanlılığın, dosya sistemleri kalıcılığın alanıdır",
+   "sorun": "Sıra böyle değil ve liste eksik. Sanallaştırmanın yarısı olan bellek iki yazıyla eşzamanlılıktan sonra geliyor ve listede yok; koruma ve güvenlik yazısı da anılmıyor.",
+   "kanit": "Seri kataloğu: 27 süreçler, 28 zamanlama, 29 senkronizasyon, 30 klasik problemler, 31 kilitlenme, 32 bellek, 33 sanal bellek, 34 dosya sistemleri, 35 koruma. BOUN 32: “İşletim sistemi makalesinde sanallaştırmayı tanımlarken iki cepheden söz etmiştik”.",
+   "oneri": "Cümle çıksın. Kalacaksa: “Faz D önce işlemciyi, sonra eşzamanlılığı, belleği, dosya sistemini ve korumayı ele alır.”"
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Sanallaştırma ve kaynak yöneticisi, 4. paragrafın ilk cümlesi",
+   "alinti": "Buradan alanın en çok işe yarayan tasarım ayrımı çıkar ve mülakatta adıyla anılması beklenir",
+   "sorun": "Bir cümlede üç sorun: “buradan çıkar” bir türetme vaat ediyor ama önceki paragraftan bir şey türetilmiyor; “en çok işe yarayan” ölçüsüz; “mülakatta beklenir” yüksek lisansta kalmayan bir biçime dayanıyor.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (23 Aralık 2026): yüksek lisans adaylarının hepsi yazılı sınava girer, sözlü mülakat geçmiyor.",
+   "oneri": "“Kaynağı paylaştırmak iki ayrı karar ister: işlemci nasıl el değiştirecek ve sıra kime gelecek? İlkine düzenek, ikincisine ilke denir.” Böylece ayrım gerçekten önceki paragraftaki “verimli, adil ya da başka bir ölçüt” sözünden çıkar."
+  },
+  {
+   "tur": "kaynaksiz_iddia",
+   "onem": "dusuk",
+   "yer": "Sanallaştırma ve kaynak yöneticisi, 4. paragraf; Kaynakça",
+   "alinti": "ilke ile düzeneğin ayrılması (separating policy and mechanism). Düzenek \"nasıl\" sorusunun cevabıdır",
+   "sorun": "“Nasıl / hangisi / modülerlik” anlatımı OSTEP’in 4. bölümünden alınmış, kaynakçada ise yalnız 2. ve 6. bölümler var. Okur ayrımı doğrulayacak yeri bulamıyor.",
+   "kanit": "OSTEP 4. bölüm s. 3’teki ipucu kutusu, https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-intro.pdf (23 Aralık 2026), aynı üç öğeyi ve aynı bağlam anahtarı örneğini verir. BOUN 27 bu bölümü bu ayrım için kaynak gösteriyor, BOUN 26 göstermiyor.",
+   "oneri": "Kaynakçaya OSTEP 4. bölüm (The Abstraction: The Process) eklensin."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "dusuk",
+   "yer": "Sistem çağrısı: fonksiyon çağrısı gibi görünen şey, 5. paragraf",
+   "alinti": "modern bir işletim sistemi birkaç yüz sistem çağrısı sunar; ilk Unix sistemleri yirmi kadarını açmıştı",
+   "sorun": "“Yirmi kadar” OSTEP’ten; sayılabilen iki eski sistemin ikisi de bunun üstünde. Kıyas için sayılmış bir değer varken yuvarlak bir söz kullanılıyor.",
+   "kanit": "PDP-7 Unix kaynak kodundaki çağrı tablosu 29 satır, 3’ü boş: 26 çağrı, https://raw.githubusercontent.com/DoctorWkt/pdp7-unix/master/src/sys/s1.s . 1971 tarihli Birinci Baskı kılavuzunun 2. bölümü: 34 çağrı, https://minnie.tuhs.org/cgi-bin/utree.pl?file=V1/man/man2 . OSTEP 6. bölüm s. 4 “yirmi kadar” der, https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-mechanisms.pdf . Bakılan tarih 23 Aralık 2026.",
+   "oneri": "“1971’de Unix’in ilk kılavuzunda 34 sistem çağrısı vardı” yaz, kılavuzu kaynakçaya ekle."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Sistem çağrısı: fonksiyon çağrısı gibi görünen şey, 6. paragraf (Şekil 2’den sonra)",
+   "alinti": "Şekil 2'nin sol yarısı bu on adımı zaman sırasına dizer",
+   "sorun": "Metin on adım saymadı, “bu” sözünün karşılığı yok. Şekildeki numaralar da on adımı göstermiyor, çünkü tuzak komutu numarasız. Paragrafın kalanı şeklin başlığını ve bir önceki paragrafları yineliyor.",
+   "kanit": "Şekil 2’nin SVG’sinde “1 açma çağrısı”, “2 argüman + numara”, numarasız “tuzak komutu”, sonra 3–10. Metinde adım sayısı geçen başka yer yok.",
+   "oneri": "Paragraf tek cümleye insin ve okura neye bakacağını söylesin: “Şekil 2’de iki okun başladığı şeride bak: solda oku program başlatıyor, sağda donanım.”"
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Denetimi geri almak, 1. paragraf",
+   "alinti": "Bir süreç işlemcide çalışıyorsa, tanım gereği işletim sistemi çalışmıyordur.",
+   "sorun": "Tek işlemci varsayımı söylenmiyor. Okurun makinesinde birden çok işlemci çekirdeği var; işletim sistemi kodu aynı anda bir başkasında koşabilir. Bilmece güzel, ama “öbür çekirdekteki işletim sistemi onu durdursa ya” itirazını açık bırakıyor.",
+   "kanit": "Linux 7.4, https://raw.githubusercontent.com/torvalds/linux/master/kernel/Kconfig.hz (23 Aralık 2026): zamanlayıcı kesmesi her işlemcide ayrı ayrı gelir. OSTEP 6. bölüm s. 7, https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-mechanisms.pdf , cümleyi tek CPU için kurar. BOUN 27 aynı varsayımı “(tek işlemcide)” diye yazıyor.",
+   "oneri": "“Bir süreç bir işlemcide koşuyorsa, işletim sistemi o işlemcide koşmuyordur.” Yan cümle yeter: “birden çok işlemci çekirdeği varsa her birinin kendi zamanlayıcı kesmesi vardır”."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "dusuk",
+   "yer": "Güçlü yalıtım ve donanım desteği, 5. paragraf; Denetimi geri almak, 4. paragraf",
+   "alinti": "Bir zamanlayıcı aygıtı, belirli aralıklarla kesme üretecek biçimde programlanır; kesme geldiğinde çalışan süreç durdurulur",
+   "sorun": "İki sözcük seride başka anlamda da geçiyor. “Zamanlayıcı” BOUN 10’da süreçleri sıraya koyan yazılımı anlatıyor, burada saati. “Çekirdek” 9, 24 ve 29. yazılarda işlemci çekirdeği, burada işletim sistemi çekirdeği. BOUN 10’daki “politika” da burada “ilke” oluyor.",
+   "kanit": "BOUN 10: “hazır süreçleri bekleten zamanlayıcı kuyruğu … zamanlama politikası”; BOUN 24: “binlerce çekirdeği doyurabilirken”; BOUN 29: “başka bir çekirdekte koşan iş parçacığı”. BOUN 28 süreci seçen bileşene “çizelgeleyici” diyor.",
+   "oneri": "Tanımlara birer ayraç: “zamanlayıcı, yani belirli aralıklarla haber veren bir saat (sırayı belirleyen çizelgeleyici değil)” ve “çekirdek (kernel); işlemcinin içindeki çekirdek (core) ile karıştırma”."
+  },
+  {
+   "tur": "sekil_kusuru",
+   "onem": "dusuk",
+   "yer": "Şekil 1 (kullanici-cekirdek-kipi.svg)",
+   "alinti": "Kullanıcıdan çekirdeğe giden okta tuzak, kesme ve istisna, geri dönen tek okta tuzaktan dönüş yazar",
+   "sorun": "“Tuzaktan dönüş” etiketinin ilk harfi dönüş okunun ucuna değiyor. “Kesme · istisna” etiketi iki okun tam arasında duruyor; gidiş okuna mı dönüş okuna mı ait olduğu ilk bakışta belli değil. Alt satırdaki tanım ve “sıfıra bölme” için ayrı bulgular var.",
+   "kanit": "PNG büyütülerek ve SVG’deki metin konumlarıyla bakıldı (23 Aralık 2026): gidiş oku y=85, dönüş oku y=140; “tuzak” y=76, “kesme · istisna” y=104, “tuzaktan dönüş” y=132 ve soldan okun ucuyla aynı hizada başlıyor.",
+   "oneri": "Üç giriş tek satırda, gidiş okunun üstünde dursun: “tuzak · istisna · kesme”. Dönüş etiketi dönüş okunun altına insin. Sağ panel olduğu gibi kalsın."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "dusuk",
+   "yer": "Evrim: toplu işten zaman paylaşımına, 4. paragrafın sonu",
+   "alinti": "eşzamanlılık (kesmelerin varlığında çekirdeğin doğru davranması). İkisi de Faz D'nin ilerleyen makalelerinin konusudur",
+   "sorun": "Kesmenin çekirdeği neden yanlışa düşürebileceği söylenmiyor; ayraç içindeki söz yalnız sorunun adı.",
+   "kanit": "BOUN 29: zamanlayıcı kesmesi, çekirdek kodu bir kilidi tutarken gelirse işleyici aynı kilidi bekler ve kilitlenir; konu orada açılıyor.",
+   "oneri": "Tek cümle yeter: “Çekirdek bir listeyi güncellerken kesme gelirse, kesmeyi karşılayan kod listeyi yarım hâlde görür.” Çözüm senkronizasyon yazısına kalsın."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Çekirdek nasıl örgütlenir, 5. paragraf",
+   "alinti": "Mülakatta doğru cevap bir taraf seçmek değil, takası adlandırmaktır: mikroçekirdek hata yalıtımını satın alır, bedelini mesajlaşma maliyetiyle öder",
+   "sorun": "İlk yarı sözlü sınavda nasıl konuşulacağını söylüyor. İkinci yarı bölümün en iyi cümlesi ve iki yazı daha ona yaslanıyor.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (23 Aralık 2026): yüksek lisans için sözlü mülakat yok. BOUN 27: “yalıtım satın alınır, bedeli iletişim maliyetidir”; BOUN 35: “bedeli iletişim maliyeti olarak koymuştuk”.",
+   "oneri": "“Hangisinin iyi olduğu neyi korumak istediğine bağlı: mikroçekirdek hata yalıtımını satın alır, bedelini mesajlaşma maliyetiyle öder.” İkinci yarı aynen kalsın."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Çekirdek nasıl örgütlenir, 4. paragraf",
+   "alinti": "bellek güvenliği ve başka güvenlik özellikleri için biçimsel olarak doğrulanabilecek kadar küçüktür",
+   "sorun": "Kaynak “doğrulanabilir” değil “doğrulandı” diyor. Fark önemli: bu, küçük çekirdeğin kazancını gösteren yazıdaki tek somut örnek.",
+   "kanit": "xv6 s. 24, https://pdos.csail.mit.edu/6.828/2024/xv6/book-riscv-rev4.pdf (23 Aralık 2026): seL4, bellek güvenliği ve başka güvenlik özellikleri için doğrulanmış olacak kadar küçüktür.",
+   "oneri": "“L4’ün seL4 türevi o kadar küçük ki bellek güvenliği ve başka güvenlik özellikleri biçimsel olarak doğrulandı.”"
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Çekirdek nasıl örgütlenir bölümünün sonundaki ikinci “Sesli anlat” kutusu",
+   "alinti": "Çoklu programlama ile zaman paylaşımı arasındaki fark nedir? İşletim sistemi işlemciyi geri almayı nasıl garanti eder? Altmış saniye.",
+   "sorun": "Süreli sözlü anlatım yüksek lisansta yok. Kutu yanlış bölümde de duruyor: iki sorusu “Evrim” ile “Denetimi geri almak”a ait, bulunduğu bölüm çekirdeğin örgütlenmesi. Cevabı o iki bölümü neredeyse aynı sözcüklerle yineliyor.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (23 Aralık 2026). Kutudaki işbirlikçi yaklaşım, yeniden başlatma, tuzak tablosu ve zamanlayıcı cümlelerinin hepsi “Denetimi geri almak”ın 2–4. paragraflarında var.",
+   "oneri": "Kutu çıksın. Gövdede olmayan tek fikri (geçişin ne kadar sık yapıldığı) “Evrim”deki 60 saniyelik örneğe taşınsın."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "dusuk",
+   "yer": "Çekirdek nasıl örgütlenir bölümünün sonundaki ikinci “Sesli anlat” kutusu",
+   "alinti": "ikisi de bellekte birden çok işi tutup aralarında geçiş yapar",
+   "sorun": "Zaman paylaşımının ilk örneklerinden CTSS bellekte aynı anda tek kullanıcı tutuyor, ötekileri dışarıya taşıyordu. Bellekte birden çok iş, çoklu programlamanın koşulu; zaman paylaşımınınki değil.",
+   "kanit": "CTSS bildirisi, http://larch-www.lcs.mit.edu:8001/~corbato/sjcc62/ (23 Aralık 2026): sade tutmak ve kullanıcıları birbirinden korumak için ana bellekte aynı anda yalnız bir kullanıcı tutulduğunu yazar.",
+   "oneri": "Kutu çıkarsa cümle de çıkar. Kalırsa: “ikisi de birden çok işi yarıda tutup aralarında geçer”."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "dusuk",
+   "yer": "Evrim: toplu işten zaman paylaşımına, 7. paragraf (tablodan sonra)",
+   "alinti": "Linux aynı ilkelerle sıfırdan yazıldığı için hukuki engellere takılmadı ve bugün sunucudan telefona kadar her yerde çalışıyor",
+   "sorun": "Kod sıfırdan yazıldığı hâlde Linux yıllarca dava konusu oldu. Cümlenin yazının sorusuna da katkısı yok.",
+   "kanit": "ABD 10. Daire Temyiz Mahkemesi, SCO Group – IBM, 30 Ekim 2017, https://www.govinfo.gov/content/pkg/USCOURTS-ca10-16-04040/pdf/USCOURTS-ca10-16-04040-0.pdf : 2003’te açılan davada SCO, Unix’e ait gizli malzemenin Linux’a verildiğini ileri sürdü ve Linux kullanıcılarına lisans satmaya girişti; mahkeme Linux açıklamalarına dayanan talebin reddini onadı. OSTEP 2. bölüm s. 16, https://pages.cs.wisc.edu/~remzi/OSTEP/intro.pdf , yalnız Unix’in kodunun alınmamasının hukuki sorundan kaçınmayı sağladığını söyler. Bakılan tarih 23 Aralık 2026.",
+   "oneri": "Cümle, içinde bulunduğu “Sonrası tanıdıktır” paragrafıyla birlikte çıksın."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Kısa tanıtım (summary)",
+   "alinti": "Faz D açılıyor ve soru değişiyor: bu program ne kadar hızlı değil, bu makine kime ait?",
+   "sorun": "Kısa tanıtım yazının bölüm listesine dönmüş: altı konu arka arkaya sayılıyor. “Faz D” de yazıyı listede ilk kez gören okura bir şey söylemiyor.",
+   "kanit": "STANDART.md 1. bölüm: kısa tanıtım bir iki cümledir ve öğretmez. Buradaki metin iki uzun cümlede tanımdan mikroçekirdeğe kadar bütün içeriği sıralıyor.",
+   "oneri": "“Bir program işlemcide doğrudan koşarken işletim sistemi makineyi nasıl elinde tutar? Kullanıcı kipi, sistem çağrısı ve zamanlayıcı kesmesi bu soruya verilen cevaptır.”"
+  }
+ ],
+ "hesaplar": [
+  {
+   "alinti": "Her 10 ms'de bir kesme, saniyede 100 kesme ve yaklaşık %0,01 ek yük demektir",
+   "yeniden": "1 s / 10 ms = 100 kesme; 100 × 1 µs = 100 µs/s = 0,0001 = %0,01.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "her 1 ms'de bir kesme, saniyede 1000 kesme ve %0,1 ek yük",
+   "yeniden": "1 s / 1 ms = 1000 kesme; 1000 × 1 µs = 1 ms/s = 0,001 = %0,1.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "10 ms'de bir kesme saniyede 100 kesmedir; işleyici 1 µs ise ek yük yaklaşık %0,01'dir",
+   "yeniden": "Şekil 2’nin alt metni ve çizimi: 1 µs / 10.000 µs = %0,01. Metindeki sayıyla aynı.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "tepki süresi hedefine göre değişen ama her hâlde küçük bir yüzdedir",
+   "yeniden": "Ek yük = işleyici süresi / aralık. 1 µs’lik işleyiciyle 250 µs → %0,4; 100 µs → %1; 10 µs → %10; 5 µs → %20. “Her hâlde küçük” yanlış, yalnız olağan aralıklarda (1–10 ms) doğru.",
+   "sonuc": "yanlis"
+  },
+  {
+   "alinti": "saatte yüz binlerce dolara mal olan makineyi çoğu zaman boş bekletmek demekti",
+   "yeniden": "OSTEP’in dayandığı kaynakta ayda 146.000 $: 146.000 / 720 saat ≈ 203 $/saat; ayda 176 çalışma saatiyle ≈ 830 $/saat. IBM 7090 kirası 63.500 $/ay ≈ 88 $/saat (720 saat) ya da 361 $/saat (176 saat).",
+   "sonuc": "yanlis"
+  },
+  {
+   "alinti": "modern bir işletim sistemi birkaç yüz sistem çağrısı sunar",
+   "yeniden": "Linux 7.4 syscall_64.tbl sayımı: 339 ortak + 47 yalnız 64 bit = 386 (x32’ye özgü 36 satır sayılmadı).",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "ilk Unix sistemleri yirmi kadarını açmıştı",
+   "yeniden": "PDP-7 Unix: 29 satırlık tablo − 3 boş = 26. Birinci Baskı kılavuzu, 2. bölüm: 34.",
+   "sonuc": "yanlis"
+  },
+  {
+   "alinti": "Faz D'nin on makalesi bu üçlüyü sırayla açar",
+   "yeniden": "26’dan 35’e: 35 − 26 + 1 = 10 yazı. Sayı doğru, “sırayla” doğru değil (bosluklar).",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Şekil 2'nin sol yarısı bu on adımı zaman sırasına dizer",
+   "yeniden": "Şekilde 1–10 numaralı satır var, tuzak komutu numarasız: gösterilen iş 11. Metin adım saymıyor.",
+   "sonuc": "belirsiz"
+  },
+  {
+   "alinti": "Beş tipik hata var. Sistem çağrısını kütüphane çağrısı sanmak",
+   "yeniden": "Kalın yazılmış maddeler sayıldı: 5.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "sistem çağrısı yaklaşık 4 mikrosaniye, bağlam anahtarı yaklaşık 6 mikrosaniye",
+   "yeniden": "Kaynaktaki sayılarla aynı. 200 MHz’de 4 µs = 800 çevrim, 6 µs = 1.200 çevrim.",
+   "sonuc": "dogru"
+  }
+ ],
+ "iddialar": [
+  {
+   "alinti": "mülakatta bu fazın soruları algoritma sorularından farklı bir refleks ister",
+   "kaynak": "https://cmpe.bogazici.edu.tr/graduate/ms-program/",
+   "durum": "eskimis",
+   "bulgu": "Yüksek lisansa başvuranların hepsi yazılı bilimsel sınava girer; 12 soru, 6’sı çözülür, 3’ü zorunlu programlama; işletim sistemleri dört ileri konudan biri. Sözlü mülakat geçmiyor. Bakılan tarih 23 Aralık 2026."
+  },
+  {
+   "alinti": "CMPE322 — Operating Systems — bu makalenin resmî dayanağıdır",
+   "kaynak": "https://registration.bogazici.edu.tr/backend/api/dersler/syllabus/7558",
+   "durum": "eskimis",
+   "bulgu": "Sınav sayfası bu derse kayıt sistemindeki izlenceyle bağlanıyor (https://registration.bogazici.edu.tr/ais/course/7558, 2026/2027-1, durumu TASLAK). Evrim ve “kullanıcı ve program arayüzleri” orada yok; sanal makineler haftası var; kitap Silberschatz 9. baskı; önkoşul boş. Bakılan tarih 23 Aralık 2026."
+  },
+  {
+   "alinti": "Evolution of operating systems. Multiprogramming and time sharing concepts. User and program interfaces.",
+   "kaynak": "https://cmpe.bogazici.edu.tr/courses/cmpe322/",
+   "durum": "dogrulandi",
+   "bulgu": "Bölümün ders sayfasındaki tanım bu üç cümleyle başlıyor ve Linux vaka çalışmalarıyla bitiyor; 23 Aralık 2026 tarihinde değişmemişti. Sınav sayfasının bağlandığı metin ise başka (üstteki madde)."
+  },
+  {
+   "alinti": "Ders güz döneminde okutulur, önkoşulu CMPE250'dir ve sayfada Course Learning Outcomes bölümü bulunmaz",
+   "kaynak": "https://cmpe.bogazici.edu.tr/courses/cmpe322/",
+   "durum": "dogrulandi",
+   "bulgu": "Ders sayfasında güz dönemi ve CMPE250 önkoşulu yazılı, öğrenme çıktıları bölümü yok. Kayıt sistemindeki taslak izlencede önkoşul alanı boş; iki resmî metin bu noktada ayrışıyor. Bakılan tarih 23 Aralık 2026."
+  },
+  {
+   "alinti": "Donanım bu sırada kullanıcının yazmaçlarını sürece ait çekirdek yığınına kaydeder",
+   "kaynak": "https://pdos.csail.mit.edu/6.828/2024/xv6/book-riscv-rev4.pdf",
+   "durum": "yanlis",
+   "bulgu": "s. 45: RISC-V’de işlemci tuzakta program sayacı dışında yazmaç saklamaz, yığın da değiştirmez. Linux’un x86-64 girişinde de (https://raw.githubusercontent.com/torvalds/linux/master/arch/x86/entry/entry_64.S) SYSCALL yığına bir şey yazmaz. OSTEP 6. bölüm s. 6 bunu sadeleştirici bir kabul olarak kurar. Bakılan tarih 23 Aralık 2026."
+  },
+  {
+   "alinti": "Yazılım bunu tek başına yapamaz; donanım desteği şarttır",
+   "kaynak": "https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/osr2007_rethinkingsoftwarestack.pdf",
+   "durum": "yanlis",
+   "bulgu": "Yalnız denetlenmemiş makine kodu doğrudan koşuyorsa doğru. Singularity süreçleri yazılım doğrulamasıyla ayırır ve çekirdekle aynı adres uzayında koşturabilir; eBPF (https://docs.kernel.org/bpf/verifier.html) programı yüklemeden önce inceler; WebAssembly (https://webassembly.org/docs/security/) modülü barındıran ortamdan hata yalıtımı teknikleriyle ayırır. Bakılan tarih 23 Aralık 2026."
+  },
+  {
+   "alinti": "Mini bilgisayarların ucuzlamasıyla makine kaynaklarını daha iyi kullanma isteği öne çıktı",
+   "kaynak": "http://brinch-hansen.net/papers/2001b.pdf",
+   "durum": "yanlis",
+   "bulgu": "s. 2, 6 ve 7: çoklu programlama 1960’ların başında Atlas’ta, büyük bellek ve donanım kesmeleriyle geldi. OSTEP 2. bölüm s. 14 mini bilgisayar döneminde yaygınlaştığını söyler, ucuzluğu bu isteğin nedeni yapmaz. Bakılan tarih 23 Aralık 2026."
+  },
+  {
+   "alinti": "saatte yüz binlerce dolara mal olan makineyi çoğu zaman boş bekletmek demekti",
+   "kaynak": "http://brinch-hansen.net/papers/2001b.pdf",
+   "durum": "yanlis",
+   "bulgu": "s. 4: IBM 701’de boşa giden makine zamanı ayda 146.000 $. OSTEP 2. bölüm s. 13 “saatte yüz binlerce dolar” derken bu kaynağa dayanıyor; hata OSTEP’te. IBM 7090 için ayrıca http://ed-thelen.org/comp-hist/BRL61-ibm7070.html : kira ayda 63.500 $. Bakılan tarih 23 Aralık 2026."
+  },
+  {
+   "alinti": "Etkileşimli kullanım yoktu, çünkü pahalıydı — bir kullanıcının makinenin başına oturması",
+   "kaynak": "http://brinch-hansen.net/papers/2001b.pdf",
+   "durum": "yanlis",
+   "bulgu": "s. 2 ve 4: ilk evre açık atölyedir; 1954’te IBM 701’i kullanıcılar sırayla ve kendi elleriyle çalıştırıyordu. Toplu iş bunun ardından geldi. Bakılan tarih 23 Aralık 2026."
+  },
+  {
+   "alinti": "Böylece sistem çağrısı fikri icat edildi — öncüsü Atlas sistemidir",
+   "kaynak": "http://www.chilton-computing.org.uk/acl/technology/atlas/p019.htm",
+   "durum": "dogrulandi",
+   "bulgu": "Atlas denetleyicisi bildirisi: kullanıcı programı denetleyiciye yalnız numaralı özel çağrılarla girer, denetim alanlarına doğrudan erişimini donanım engeller. OSTEP 2. bölüm s. 13 ve Brinch Hansen s. 7 de Atlas’ı ilk sayar. Bakılan tarih 23 Aralık 2026."
+  },
+  {
+   "alinti": "Tuzak tablosunun yerini bildiren komut da elbette ayrıcalıklıdır",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-mechanisms.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "6. bölüm s. 6: tablonun yerini bildirme yetkisi ayrıcalıklı bir işlemdir; kullanıcı kipinde denenirse donanım izin vermez. Bakılan tarih 23 Aralık 2026."
+  },
+  {
+   "alinti": "Bu yüzden C kütüphanesinin sistem çağrısı yapan kısımları elle assembly yazılmıştır",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-mechanisms.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "6. bölüm s. 3’teki kutu: çağrı sözleşmesine uymak ve tuzağı yürütmek için kütüphanenin bu parçaları elle assembly yazılır. Bakılan tarih 23 Aralık 2026."
+  },
+  {
+   "alinti": "kullanıcı çekirdek belleğini — dolayısıyla bütün fiziksel belleği, dolayısıyla her sürecin verisini — okuyabilir",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-mechanisms.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "6. bölüm s. 6: sonuç doğru, ama kaynak iki öncülü de yazar: çağrı bir yazma çağrısıdır ve çekirdek adres uzayı genellikle bütün fiziksel belleği içerir. Yazı ikincisini atlıyor. Bakılan tarih 23 Aralık 2026."
+  },
+  {
+   "alinti": "ilk Unix sistemleri yirmi kadarını açmıştı",
+   "kaynak": "https://minnie.tuhs.org/cgi-bin/utree.pl?file=V1/man/man2",
+   "durum": "yanlis",
+   "bulgu": "1971 tarihli Birinci Baskı kılavuzunun 2. bölümünde 34 çağrı; PDP-7 Unix’in kaynak kodunda (https://raw.githubusercontent.com/DoctorWkt/pdp7-unix/master/src/sys/s1.s) 26. OSTEP 6. bölüm s. 4 “yirmi kadar” der. Bakılan tarih 23 Aralık 2026."
+  },
+  {
+   "alinti": "modern bir işletim sistemi birkaç yüz sistem çağrısı sunar",
+   "kaynak": "https://raw.githubusercontent.com/torvalds/linux/master/arch/x86/entry/syscalls/syscall_64.tbl",
+   "durum": "dogrulandi",
+   "bulgu": "Linux 7.4’ün tablosunda 64 bitlik programa açık 386 çağrı sayıldı. Bakılan tarih 23 Aralık 2026."
+  },
+  {
+   "alinti": "bazı sistemler ayrıca hiçbir iş yapmayıp yalnızca denetimi devreden bir çağrı sunar",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-mechanisms.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "6. bölüm s. 7: yalnız denetimi bırakmaya yarayan “yield” çağrısı. Bakılan tarih 23 Aralık 2026."
+  },
+  {
+   "alinti": "sıfıra bölmek, izinsiz belleğe erişmek — denetim çekirdeğe geçer",
+   "kaynak": "https://raw.githubusercontent.com/riscv/riscv-isa-manual/main/src/unpriv/m-st-ext.adoc",
+   "durum": "yanlis",
+   "bulgu": "İzinsiz erişim için doğru. Sıfıra bölme işlemciye bağlı: RISC-V’de tamsayı bölmesi istisna doğurmaz, belirli bir sonuç verir. OSTEP 6. bölüm s. 7–8 ve xv6 s. 43 örneği genel verir. Bakılan tarih 23 Aralık 2026."
+  },
+  {
+   "alinti": "Erken Macintosh sürümleri ve Xerox Alto böyle çalışıyordu",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-mechanisms.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "6. bölüm s. 7 işbirliğine dayalı yaklaşım için aynı iki sistemi örnek verir. Bakılan tarih 23 Aralık 2026."
+  },
+  {
+   "alinti": "Bazı gömülü ve gerçek zamanlı sistemler böyle kurulur",
+   "kaynak": "https://pdos.csail.mit.edu/6.828/2024/xv6/book-riscv-rev4.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "s. 22: kütüphane yaklaşımının bazı gömülü ve gerçek zamanlı sistemlerde kullanıldığını yazar. Bakılan tarih 23 Aralık 2026."
+  },
+  {
+   "alinti": "çekirdek kipinde çalışan yazılıma çekirdek denir",
+   "kaynak": "https://pdos.csail.mit.edu/6.828/2024/xv6/book-riscv-rev4.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "s. 23: yönetici kipinde çalışan yazılımın adı çekirdektir. Yazının bir sonraki cümlesi (“bir ayrıcalık düzeyidir”) buna uymuyor. Bakılan tarih 23 Aralık 2026."
+  },
+  {
+   "alinti": "ikisi de aynı tabloya bakar ama kaynakları farklıdır",
+   "kaynak": "https://raw.githubusercontent.com/torvalds/linux/master/arch/x86/entry/entry_64.S",
+   "durum": "yanlis",
+   "bulgu": "x86-64’te SYSCALL giriş adresini özel yazmaçlardan alır, kesme ve istisnalar IDT’den; RISC-V’de tablo yerine tek adres var (xv6 s. 44–45, https://pdos.csail.mit.edu/6.828/2024/xv6/book-riscv-rev4.pdf). Bakılan tarih 23 Aralık 2026."
+  },
+  {
+   "alinti": "elbette çoklu programlamanın belirli bir biçiminden başka bir şey değildir",
+   "kaynak": "https://multicians.org/fjcc1.html",
+   "durum": "dogrulandi",
+   "bulgu": "Corbató ve Vyssotsky, 1965: zaman paylaşımının tanımı, konsol başındaki çevrimiçi kullanıcı ve “çoklu programlamanın bir biçimi” saptaması metinde var. Bakılan tarih 23 Aralık 2026."
+  },
+  {
+   "alinti": "programcıların toplu iş kurulumlarında hata ayıklarken yaşadığı sürekli engellenme duygusuydu",
+   "kaynak": "https://multicians.org/fjcc1.html",
+   "durum": "dogrulandi",
+   "bulgu": "Bildiri, isteğin kaynağını toplu iş kurulumlarında hata ayıklayan programcıların sürekli engellenmesi olarak verir. CTSS bildirisi (http://larch-www.lcs.mit.edu:8001/~corbato/sjcc62/) bir hatayı gidermenin saatler, bazen bir gün sürdüğünü ekler. Bakılan tarih 23 Aralık 2026."
+  },
+  {
+   "alinti": "Zaman paylaşımı, ancak zamanlayıcı kesmesi denetimi garanti ettiğinde ve sistem çağrısı sınırı yalıtımı koruduğunda mümkündür",
+   "kaynak": "https://pdos.csail.mit.edu/6.828/2024/xv6/book-riscv-rev4.pdf",
+   "durum": "yanlis",
+   "bulgu": "s. 22: işbirliğine dayalı zaman paylaşımı, uygulamalar güvenilir ve hatasızsa yeterlidir. Zamanlayıcı ve koruma güvenilir paylaşım için gerekir; CTSS bunları donanıma eklettirmişti (http://larch-www.lcs.mit.edu:8001/~corbato/sjcc62/). Bakılan tarih 23 Aralık 2026."
+  },
+  {
+   "alinti": "Linux aynı ilkelerle sıfırdan yazıldığı için hukuki engellere takılmadı",
+   "kaynak": "https://www.govinfo.gov/content/pkg/USCOURTS-ca10-16-04040/pdf/USCOURTS-ca10-16-04040-0.pdf",
+   "durum": "yanlis",
+   "bulgu": "10. Daire kararı (30 Ekim 2017): SCO, 2003’te açtığı davada Unix malzemesinin Linux’a verildiğini ileri sürdü. Karar Linux açıklamalarına dayanan talebin reddini onuyor, ama dava yıllarca sürdü. OSTEP 2. bölüm s. 16 yalnız kodun alınmadığını söyler. Bakılan tarih 23 Aralık 2026."
+  },
+  {
+   "alinti": "Linux monolitik bir çekirdeğe sahiptir, ancak bazı işlevler kullanıcı düzeyinde sunucu olarak çalışır",
+   "kaynak": "https://pdos.csail.mit.edu/6.828/2024/xv6/book-riscv-rev4.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "s. 24: aynı saptama, örnek olarak pencere sistemi verilir. Bakılan tarih 23 Aralık 2026."
+  },
+  {
+   "alinti": "Minix, L4 ve QNX mikroçekirdek olarak örgütlenmiştir ve gömülü ortamlarda geniş kullanım bulmuştur",
+   "kaynak": "https://pdos.csail.mit.edu/6.828/2024/xv6/book-riscv-rev4.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "s. 24: üç sistem de anılır, gömülü ortamlardaki yaygın kullanım yazılı. Bakılan tarih 23 Aralık 2026."
+  },
+  {
+   "alinti": "bellek güvenliği ve başka güvenlik özellikleri için biçimsel olarak doğrulanabilecek kadar küçüktür",
+   "kaynak": "https://pdos.csail.mit.edu/6.828/2024/xv6/book-riscv-rev4.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "s. 24: seL4 yalnız doğrulanabilir değil, bellek güvenliği ve başka özellikler için doğrulanmış. Cümle eksik söylüyor. Bakılan tarih 23 Aralık 2026."
+  },
+  {
+   "alinti": "Hangisinin daha iyi olduğu tartışmalıdır ve \"daha iyi\"nin ne demek olduğuna bağlıdır",
+   "kaynak": "https://pdos.csail.mit.edu/6.828/2024/xv6/book-riscv-rev4.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "s. 24: tartışmanın sürdüğü, kesin bir kanıt bulunmadığı ve cevabın ölçüte (hız, kod boyu, güvenilirlik) bağlı olduğu yazılı. Bakılan tarih 23 Aralık 2026."
+  },
+  {
+   "alinti": "1.1 What Operating Systems Do, 1.4 Operating-System Structure, 1.5 Resource Management, 1.6 Protection and Security",
+   "kaynak": "https://www.os-book.com/OS10/toc-dir/toc.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "10. baskının içindekiler listesiyle aynı; 2.1, 2.3 ve 2.8 de tutuyor. Sınavın bağlandığı izlence ise 9. baskıyı veriyor; orada karşılıklar 1.4, 1.5, 1.9, 2.1, 2.3 ve 2.7 (https://www.os-book.com/OS9/toc-dir/toc.pdf). Bakılan tarih 23 Aralık 2026."
+  },
+  {
+   "alinti": "1996'da 200 MHz P6 üzerinde Linux 1.3.37 ile sistem çağrısı yaklaşık 4 mikrosaniye, bağlam anahtarı yaklaşık 6 mikrosaniye",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-mechanisms.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "6. bölüm s. 13’teki kutu aynı işlemciyi, sürümü ve iki sayıyı verir. Bakılan tarih 23 Aralık 2026."
+  }
+ ],
+ "kaliplar": [
+  {
+   "tur": "giris_hatirlatmasi",
+   "yer": "Makine artık senin değil, 1–2. paragraf",
+   "alinti": "Buraya kadarki bütün makaleler tek bir soruyu sordu: bu program ne kadara mal oluyor?",
+   "karar": "Kısalsın: iki paragraf iki cümleye insin; “bu makine kime ait ve paylaşımın kuralları nasıl uygulanıyor?” sorusu kalsın.",
+   "neden": "BOUN 25’in son paragrafı aynı sahneyi kuruyor, cümle de yanlış (BOUN 9 başka soru soruyor). Soru ise korunmalı: BOUN 35 fazı kapatırken “bu makine kime ait” sorusuna dönüyor."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Makine artık senin değil, 3. paragraf",
+   "alinti": "İyi haber, elindeki araçların değişmemesi. … bu fazın ana aracı olacak",
+   "karar": "Çıksın.",
+   "neden": "Aracın kullanılacağını duyuruyor, kullanmıyor. Değişmez, Şekil 1’den sonraki ispatta gerçekten iş görünce duyuruya gerek kalmaz. BOUN 27 durum makinesini kendi yerinde kuruyor."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Sanallaştırma ve kaynak yöneticisi, 2. paragraf",
+   "alinti": "Faz D'nin on makalesi bu üçlüyü sırayla açar",
+   "karar": "Çıksın ya da tek doğru cümleye insin.",
+   "neden": "Bölüm listesi okura bir şey öğretmiyor ve sırası yanlış. Üçlünün kendisi kalmalı (34 ve 35. yazılar arıyor)."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Evrim: toplu işten zaman paylaşımına, 1. paragraf",
+   "alinti": "bugünkü mekanizmaların hangi problemi çözmek için doğduğunu anlatır ve CMPE322 katalog tanımının ilk iki cümlesi de budur",
+   "karar": "Çıksın; bölüm ilk kayıpla açılsın.",
+   "neden": "Bölümün ne yapacağını anlatıyor. Katalog gerekçesi de artık sınavın bağlandığı izlenceyi yansıtmıyor."
+  },
+  {
+   "tur": "kutu",
+   "yer": "Sistem çağrısı: fonksiyon çağrısı gibi görünen şey, birinci “Sesli anlat”",
+   "alinti": "Adım adım tahtaya anlat. Doksan saniye.",
+   "karar": "Kutu çıksın; “sıradan çağrıda hedefi çağıran, sistem çağrısında çekirdek seçer” karşılaştırması gövdenin kapanışına taşınsın.",
+   "neden": "Biçim eskidi, cevabın çoğu tekrar, iki yanlış da içinde. Karşılaştırma ise yazının en öğretici cümlelerinden ve gövdede bu açıklıkta yok."
+  },
+  {
+   "tur": "kutu",
+   "yer": "Çekirdek nasıl örgütlenir sonundaki ikinci “Sesli anlat”",
+   "alinti": "İşletim sistemi işlemciyi geri almayı nasıl garanti eder? Altmış saniye.",
+   "karar": "Kutu çıksın; “geçiş sıklığı” fikri “Evrim”deki 60 saniyelik örneğe girsin.",
+   "neden": "Bulunduğu bölümle ilgisi yok, iki ayrı bölümü aynı sözcüklerle yineliyor."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Sistem çağrısı: fonksiyon çağrısı gibi görünen şey, 6. paragraf",
+   "alinti": "sağ yarısı, birazdan göreceğimiz ikinci yolu — uygulamanın hiç istemediği hâlde denetimin çekirdeğe geçmesini — aynı biçimde okur",
+   "karar": "Tek cümleye insin: okura şekilde neye bakacağını söylesin.",
+   "neden": "Şeklin başlığı ve alt metni aynı şeyi söylüyor, 1. paragraf da “aynı anda iki iş”i zaten kurdu."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Evrim: toplu işten zaman paylaşımına, dönem tablosu",
+   "alinti": "Dönem | Ne değişti | Hangi mekanizmayı doğurdu",
+   "karar": "Çıksın ya da “Kayıp, çare, donanımdan istediği” tablosuna dönsün.",
+   "neden": "Bugünkü hâli dört paragrafın özeti ve sırayı yanlış öğretiyor. Yeni hâli ise nedenleri yan yana gösterir."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Mülakatta nasıl görünür, 3. paragraf",
+   "alinti": "Bir de sık atlanan güvenlik noktası var: sınır yalnızca var olmakla yetmez",
+   "karar": "Çıksın; “kullanıcı girdisine güvenme” bağlantısı “Sistem çağrısı” 4. paragrafının sonuna bir yan cümle olarak taşınsın.",
+   "neden": "Argüman denetimi üçüncü kez anlatılıyor (gövde, kutu, burası) ve eksik adım yine eksik."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Mülakatta nasıl görünür, 4. paragraf",
+   "alinti": "İngilizce karşılıklar hazır olmalıdır: virtualization, resource manager, policy and mechanism",
+   "karar": "Çıksın; eksik kalan karşılıklar terimin ilk geçtiği yere yazılsın (ayrıcalıklı komut: privileged instruction; sistem çağrısı numarası: system call number).",
+   "neden": "Karşılıkların çoğu metinde ayraç içinde zaten var. Sınavın dili de yayımlanmadığı için “hazır olmalıdır” gerekçesi dayanaksız."
+  },
+  {
+   "tur": "gereksiz_tarihce",
+   "yer": "Evrim: toplu işten zaman paylaşımına, 7. paragraf",
+   "alinti": "Sonrası tanıdıktır: Unix, Multics'ten ve zaman paylaşımlı öncüllerinden iyi fikirleri alıp basitleştirdi",
+   "karar": "Çıksın; istenirse “Evrim”in son cümlesinde tek yan cümle kalır.",
+   "neden": "Unix ve Linux’un yayılması “makinenin denetimi nasıl elde tutulur” sorusuna bir şey eklemiyor; hukuk cümlesi ayrıca yanlış."
+  },
+  {
+   "tur": "sirada_ne_var",
+   "yer": "Sırada ne var, 2. paragraf",
+   "alinti": "Sıradaki makale bu soruyu cevaplamak için işletim sisteminin en temel soyutlamasını tanımlıyor",
+   "karar": "Kısalsın: yalnız açık soru kalsın, sıradaki yazının içindekiler listesi çıksın. “Süreç, yani çalışan program” açıklaması yazının başına taşınsın.",
+   "neden": "Paragraf BOUN 27’nin bölümlerini sayıyor. Tek öğretici sözü olan süreç tanımı ise bütün yazı boyunca gerekiyordu."
+  },
+  {
+   "tur": "yapay_merak",
+   "yer": "Sırada ne var, 1. paragraf",
+   "alinti": "Ama bir soru kasıtlı olarak açık kaldı: çekirdek denetimi geri aldığında neyi kaydediyor, neyi geri yüklüyor?",
+   "karar": "Soru kalsın, “kasıtlı olarak açık kaldı” çıksın.",
+   "neden": "Soru gerçek ve sıradaki yazının cevabı. “Kasıtlı” sözü ise merak süsü; BOUN 27’nin girişi aynı cümleyi bir daha söylüyor."
+  }
+ ],
+ "sekiller": [
+  {
+   "ad": "kullanici-cekirdek-kipi.svg (Şekil 1 — iki kip, üç giriş, tek çıkış)",
+   "ogrettigi": "Çekirdek kipine yalnız tuzak, istisna ve kesmeyle girildiğini, tuzaktan dönüşle çıkıldığını; hangi işlemlerin yalnız çekirdek kipinde çalıştığını. Sağ paneldeki ayrıcalıklı işlem listesi zamanlayıcı ve tuzak tablosunu da içerdiği için güvence paragrafını taşıyabilir.",
+   "kusur": "Alt satır çekirdeği “ayrıcalık düzeyi” diye tanımlıyor; doğrusu o düzeyde koşan yazılım. İstisna notundaki “sıfıra bölme” her işlemcide geçerli değil. “Tuzaktan dönüş” etiketi dönüş okunun ucuna değiyor. Metin bu şekli korunan değişmezin kanıtı gibi sunuyor, oysa şekilde program sayacı ve giriş adresi yok."
+  },
+  {
+   "ad": "sistem-cagrisi-yasam-dongusu.svg (Şekil 2 — gönüllü tuzak ve zorunlu kesme)",
+   "ogrettigi": "Denetimin çekirdeğe iki yoldan geçtiğini, birini programın istediğini, ötekini istemediğini; ek yükün 10 ms aralıkla yaklaşık %0,01 olduğunu.",
+   "kusur": "Donanım şeridi yok; kip değiştirme, adrese gitme ve yazmaç işleri çekirdeğin ya da programın işi gibi görünüyor. “9 yazmaçlar geri” kullanıcı sütununda, tuzak komutu numarasız, sağ panelde “süre doldu” çekirdek sütununda. “10 sonraki komut” kutunun alt kenarına çok yakın. On bir adımlık üç şeritli düzen bosluklar’da. Alt metin de yenilenmeli."
+  }
+ ],
+ "iyi_calisan": [
+  "“İşletim sistemini bir kütüphane olarak yazmak neden yetmez?” açılışı ve “hepsinin uslu olması gerekir” cevabı: korumanın neden gerektiğini en sade düzenin çöktüğü yerden kuruyor.",
+  "İzin denetiminin hemen sonrasına atlama örneği: giriş adresini neden çekirdeğin seçtiğini tek cümlede gösteriyor.",
+  "“open() gerçekten bir fonksiyon çağrısıdır, ama içinde tuzak komutu saklıdır” düzeltmesi: okurun günlük kodunu düzeneğe bağlıyor. BOUN 38 buna dayanıyor.",
+  "“Numara bir koruma katmanıdır”: program adres veremez, yalnız numarayla hizmet ister.",
+  "“İşletim sistemi çalışmıyorsa denetimi nasıl geri alır?” bilmecesi: zamanlayıcı kesmesini bir cevap olarak getiriyor, liste maddesi olarak değil.",
+  "İşbirliğine dayalı yaklaşımın sonsuz döngüde yeniden başlatmaya düşmesi: BOUN 28 bunu olduğu gibi kullanıyor.",
+  "Ek yük hesabı: varsayımı (işleyici 1 µs) söyleniyor, iki sayı da doğru, kaynakça hesabın yazara ait olduğunu belirtiyor. Yalnız genellemesi düzeltilecek.",
+  "Zaman paylaşımının tanımını 1965 tarihli birincil kaynaktan vermesi ve onu çoklu programlamanın karşıtı değil bir biçimi olarak kurması; alıntılar kaynakla tutuyor.",
+  "“Daha iyi” sözünün neye göre olduğunu açması (hız, kod boyutu, çekirdeğin ya da bütün sistemin güvenilirliği).",
+  "“Mikroçekirdek hata yalıtımını satın alır, bedelini mesajlaşma maliyetiyle öder”: 27 ve 35. yazıların yaslandığı cümle, aynen kalmalı.",
+  "Şekil 1’in sağ paneli: iki kipte ne yapılabildiğini tek bakışta ayırıyor; güvencenin dayandığı üç ayrıcalığın üçü de (kesmeler, tuzak tablosu, zamanlayıcı) listede.",
+  "Kaynakçanın hangi sayının kaynaktan, hangisinin yazarın kendi hesabından geldiğini ayırması."
+ ],
+ "ozet_notu": {
+  "cekirdek": [
+   "Program işlemcide doğrudan koşunca hızlıdır, ama o sırada işletim sistemi koşmuyordur; her komuta bakacak bir yazılım yoktur. Yasağı bu yüzden komutu yürüten donanım uygular.",
+   "İşlemcinin iki kipi vardır. Korumayı kaldırabilecek komutlar (kesmeleri kapatmak, bellek izinlerini değiştirmek, aygıta doğrudan yazmak) yalnız çekirdek kipinde çalışır; kullanıcı kipinde denenirse program durur, denetim çekirdeğe geçer.",
+   "Program bu işleri sistem çağrısıyla ister. Tuzak komutu aynı anda kipi yükseltir ve çekirdeğin açılışta bildirdiği adrese gider. İkisi ayrılamaz: yalnız kip yükselseydi sıradaki komut programın komutu olurdu ve çekirdek yetkisiyle çalışırdı; adresi program seçseydi denetimin sonrasına atlardı.",
+   "Program adres değil numara verir; çekirdek numarayı ve argümanları denetler. Yazma çağrısında verilen adres denetlenmezse çekirdek kendi yetkisiyle başkasının verisini programın dosyasına kopyalar.",
+   "Kip belleği tek başına korumaz: hangi adrese izin olduğunu ayrı bir donanım denetimi söyler, kip o denetimin ayarını korur (tek cümle).",
+   "Hiçbir şey istemeyen program için ikinci yol gerekir: zamanlayıcı kesmesi. Güvence üç yasağa birden dayanır: program zamanlayıcıyı durduramaz, kesmeleri kapatamaz, girişin adresini değiştiremez.",
+   "Bedel = işleyicinin süresi / kesme aralığı. 1 µs’lik işleyici 10 ms aralıkta %0,01, 10 µs aralıkta %10 yer. Kesmenin kendisi düzenek, aralığın ne olacağı ilkedir.",
+   "Aynı geçiş iki amaçla kullanılır: çoklu programlama iş beklerken geçer ve işlemciyi dolu tutar; zaman paylaşımı süre dolunca da geçer ve kullanıcıyı bekletmez.",
+   "Çekirdeğe ne kadar kod koyulacağı bir takastır: monolitikte bir hata her şeyi düşürür, mikroçekirdekte hata bir sunucuda kalır ama her istek fazladan gidiş geliş ister."
+  ],
+  "ornek": "Makineyi bırakmak istemeyen tek bir program, bütün yazı boyunca aynı örnek. Diske doğrudan yazmayı dener: komut kullanıcı kipinde çalışmaz, denetim çekirdeğe geçer. Çekirdeğin izin denetiminden sonraki satırına atlamayı dener: sıradan atlama kipi yükseltmez, tuzak da ona adres seçtirmez. Yazma çağrısına çekirdeğin belleğinden bir adres verir: çekirdek adresi denetler, geri çevirir. Sonunda hiçbir şey istemeden sonsuz döngüye girer. Zamanlayıcı 10 ms’ye kuruluysa en geç 10 ms sonra çekirdek yeniden işlemcidedir; işleyici 1 µs sürüyorsa bunun bedeli işlemcinin on binde biridir. Zamanlayıcı olmasaydı tek çare makineyi yeniden başlatmaktı.",
+  "sinir": "Güvence, denetlenmemiş kod işlemcide doğrudan koşarken gereklidir; kod yorumlanıyor ya da yüklenmeden önce doğrulanıyorsa (Linux’un eBPF programları gibi) kip olmadan da yalıtılabilir. Kip varken de üç şey onu bozar: çekirdeğin bir argümanı denetlememesi, üç yasaktan birinin programa açılması, çekirdeğin kendi hatası (kesmeler kapalıyken takılan çekirdeği geri alacak kimse yoktur). “Ek yük küçüktür” sözü de yalnız aralık işleyicinin süresinden çok büyükken geçer.",
+  "sonrakine_birak": "Çekirdeğin denetimi geri aldığında tam olarak neyi kaydedip neyi geri yüklediği, bunu nerede tuttuğu ve sürecin durumları BOUN 27’nin cevabı. Özet yalnız “program bıraktığı yerden, fark etmeden sürmelidir” desin ve soruyu açık bıraksın. Sıranın hangi sürece verileceği BOUN 28’e, adresin nasıl çevrilip denetlendiği BOUN 32’ye kalsın."
+ },
+ "engeller": [
+  "Sözlü mülakatın geçmişte nasıl yapıldığı araştırılmadı; yalnız bugünkü yüksek lisans kuralı bölümün sayfasından okundu. Bölüm soru biçimini, örnek soruyu ve sınavın dilini yayımlamıyor; önerilen iki alıştırma sınav tahmini değil.",
+  "Sınav sayfasının bağlandığı CMPE322 izlencesi taslak durumunda. Yayımlanınca hafta başlıkları ve kitap baskısı yeniden bakılmalı.",
+  "nokia.com / bell-labs.com’daki eski Unix kılavuzu sayfaları 403 ve 410 verdi, aşılmaya çalışılmadı; aynı kılavuz TUHS arşivinden okundu. Temyiz mahkemesinin kendi sitesi 404 verdi; karar govinfo.gov’daki resmî kopyadan okundu.",
+  "Makinede C derleyicisi ve Linux ortamı yok; gerçek sistem çağrısı ya da zamanlayıcı kesmesi süresi ölçülmedi. Sayılar kaynaklardan, 1 µs yazının kendi varsayımından geliyor. Yazıda çalıştırılacak kod yok."
+ ]
+}

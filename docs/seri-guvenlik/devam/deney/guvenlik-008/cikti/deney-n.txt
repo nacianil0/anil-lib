@@ -1,0 +1,22 @@
+=== N1 main günlüğü
+ac8d84d main@{0}: reset: moving to HEAD~1
+8820cfa main@{1}: commit: belge: KDV notu
+ac8d84d main@{2}: commit: fatura: PDF şablonu ve KDV satırı
+66098e2 main@{3}: rebase (finish): refs/heads/main onto 120d7b5e15ba0cba3df3d4a96ee998cff81a34ce
+eacea0f main@{4}: commit: belge: fatura notu
+85fdda1 main@{5}: pull -q: Fast-forward
+31ad836 main@{6}: clone: from <geçici>/origin.git
+=== N2 HEAD günlüğü (ilk 5)
+ac8d84d HEAD@{0}: reset: moving to HEAD
+ac8d84d HEAD@{1}: reset: moving to HEAD
+ac8d84d HEAD@{2}: reset: moving to HEAD~1
+8820cfa HEAD@{3}: commit: belge: KDV notu
+ac8d84d HEAD@{4}: checkout: moving from feature/fatura-kdv-oran to main
+=== N3 yapacak iş yokken önerilen tarif
+No local changes to save
+stash çıkış 0
+reset çıkış 0
+=== N4 -S, yol vermeden
+423bf86 Revert "Merge branch 'feature/ayar'"
+d578f45 ayar: test ortamı
+BITTI

@@ -1,0 +1,1142 @@
+{
+ "seri": "boun",
+ "sira": 30,
+ "slug": "klasik-eszamanlilik-problemleri-cozumu-savunmak",
+ "fikir": "Eşzamanlı bir çözümü savunmak iki ayrı söz vermektir: program yasak bir duruma hiçbir anda girmez, bekleyen de eninde sonunda ilerler; ilki her adımın koruduğu bir değişmezle, ikincisi adil çizelgeleme varsayımı altında azalan bir ölçüyle gösterilir ve biri ötekinin yerini tutmaz.",
+ "gecersiz_kilan": "Çizelgeleyici hazır bir iş parçacığını hiç çalıştırmayabiliyor ya da semafor ve koşul değişkeni hep aynı bekleyeni atlayabiliyorsa ikinci söz verilemez; durum taraması da yalnız taradığı iş parçacığı sayısı ve tampon boyu için geçerlidir.",
+ "soru": "Her paylaşılan erişimi kilitleyen bir program yine de donabiliyorsa, eşzamanlı bir çözümün doğru olduğu nasıl gösterilir?",
+ "cevap": "İki söz ayrı ayrı gösterilir: kötü duruma girilmediği bir değişmezle, bekleyenin ilerlediği adil çizelgeleme altında azalan bir ölçüyle. Üretici-tüketicide `if` birincisini, yanlış tarafa giden bildirim ilerlemeyi bozar; okuyucu-yazarda veri hep korunurken yazar sonsuza kadar bekleyebilir; filozoflarda beş kişinin birer çatal tutup beklemesi, biri sırayı ters alınca kurulamaz.",
+ "terimler": [
+  {
+   "terim": "güvenlik özelliği (safety property)",
+   "is": "Programın yasak bir duruma hiç girmediği iddiası; tek bir sonlu izle çürütülür, her adımın koruduğu bir değişmezle gösterilir.",
+   "kritik": true
+  },
+  {
+   "terim": "canlılık özelliği (liveness property)",
+   "is": "Beklenen iyi şeyin eninde sonunda olduğu iddiası; hiç bitmeyen bir koşuyla çürütülür, adil çizelgeleme altında azalan bir ölçüyle gösterilir.",
+   "kritik": true
+  },
+  {
+   "terim": "üretici-tüketici, sınırlı tampon (bounded buffer)",
+   "is": "Sonlu bir kuyruğa koyan ve ondan alan iş parçacıklarının doluyken ve boşken birbirini beklemesi problemi.",
+   "kritik": true
+  },
+  {
+   "terim": "iki koşul değişkeniyle bildirimi yönlendirmek",
+   "is": "Üreticileri ve tüketicileri ayrı kuyruklarda bekletir; bildirim böylece hep işi yapabilecek tarafa gider.",
+   "kritik": true
+  },
+  {
+   "terim": "kapsayıcı koşul (covering condition)",
+   "is": "Bekleyenlerin her birinin koşulu farklıyken hepsini uyandırıp her birine kendi koşulunu yeniden sınatmak.",
+   "kritik": true
+  },
+  {
+   "terim": "sahte uyanma (spurious wakeup)",
+   "is": "Beklenen koşul sağlanmadan, bazen hiç bildirim yapılmadan uyanmak; koşulu `while` ile sınamanın ikinci nedeni.",
+   "kritik": false
+  },
+  {
+   "terim": "okuyucu-yazar kilidi (reader-writer lock)",
+   "is": "Aynı anda ya istenen sayıda okuyucuya ya da tek bir yazara izin verir.",
+   "kritik": true
+  },
+  {
+   "terim": "kilitlenme (deadlock, deadly embrace)",
+   "is": "Bir gruptaki her iş parçacığının, yalnız gruptakilerden birinin yapabileceği bir şeyi beklediği durum. Yazı adını veriyor, tanım cümlesi yok.",
+   "kritik": true
+  },
+  {
+   "terim": "kilitlenmesizlik ve açlıksızlık",
+   "is": "İlki herkesin birbirini beklediği duruma girilmediğini, ikincisi isteyen her birinin sonunda sırasını aldığını söyler.",
+   "kritik": true
+  },
+  {
+   "terim": "yemek yiyen filozoflar (dining philosophers)",
+   "is": "Her işin iki komşu kaynağı birden istediği küçük örnek; alma sırasının kilitlenmeyi nasıl kurduğunu gösterir.",
+   "kritik": true
+  },
+  {
+   "terim": "ters sıra (asimetrik çözüm)",
+   "is": "Filozoflardan birinin çatallarını öteki sırayla alması; beşinin birden birer çatal tutup beklemesini imkânsız kılar.",
+   "kritik": true
+  },
+  {
+   "terim": "bekleme grafı (yazıda “beklenenler grafı”)",
+   "is": "Her iş parçacığından, beklediği şeyi o anda tutana ok çizer; kapanan halka kilitlenmedir. Yazı adını en sonda kullanıyor, tanımını vermiyor.",
+   "kritik": true
+  },
+  {
+   "terim": "durum taraması (kaba kuvvet)",
+   "is": "Başlangıçtan, adımların her sırasıyla varılabilen bütün durumları sayar; hiçbirinde tıkanma yoksa o boydaki program için güvenlik gösterilmiş olur.",
+   "kritik": true
+  }
+ ],
+ "dayandigi_terimler": [
+  {
+   "terim": "kilit (kilitle, birak) ve mutex",
+   "nerede": "BOUN 29"
+  },
+  {
+   "terim": "semafor, P ve V işlemleri",
+   "nerede": "BOUN 29"
+  },
+  {
+   "terim": "ikili semafor",
+   "nerede": "BOUN 29"
+  },
+  {
+   "terim": "genel semafor",
+   "nerede": "BOUN 29: düzenek “N ile başlat” paragrafında, ad yalnız kaynakçasında; burada “kaynak sayan” diye yarım açılıyor"
+  },
+  {
+   "terim": "koşul değişkeni, bekle ve bildir",
+   "nerede": "BOUN 29"
+  },
+  {
+   "terim": "bekle çağrısının uyurken kilidi bırakması",
+   "nerede": "BOUN 29, koşul değişkeni ve monitör bölümü"
+  },
+  {
+   "terim": "Mesa semantiği",
+   "nerede": "BOUN 29"
+  },
+  {
+   "terim": "kritik kesim",
+   "nerede": "BOUN 27"
+  },
+  {
+   "terim": "karşılıklı dışlama",
+   "nerede": "BOUN 27"
+  },
+  {
+   "terim": "atomik (bölünmez) işlem",
+   "nerede": "BOUN 27"
+  },
+  {
+   "terim": "iş parçacığı, süreç, hazır durumu",
+   "nerede": "BOUN 27"
+  },
+  {
+   "terim": "program sayacı",
+   "nerede": "BOUN 27"
+  },
+  {
+   "terim": "açlık",
+   "nerede": "BOUN 28 (109. satır, zamanlama üzerinden); BOUN 29'da yalnız anılıyor"
+  },
+  {
+   "terim": "kısmi doğruluk ve sonlanma",
+   "nerede": "BOUN 19"
+  },
+  {
+   "terim": "değişmez ve azalan ölçü",
+   "nerede": "BOUN 19"
+  },
+  {
+   "terim": "kuyruk ve dairesel tampon",
+   "nerede": "BOUN 10"
+  },
+  {
+   "terim": "yönlü graf ve döngü",
+   "nerede": "BOUN 7 (graf), BOUN 16 (yönlü grafta döngü tespiti)"
+  },
+  {
+   "terim": "erişilebilir durum",
+   "nerede": "acilmamis (seride “erişilebilir” yalnız graf düğümü için, BOUN 7 ve 16'da açılıyor)"
+  },
+  {
+   "terim": "boru (pipe)",
+   "nerede": "acilmamis"
+  },
+  {
+   "terim": "semaforun sahibi olmaması",
+   "nerede": "acilmamis (kilidin sahibi BOUN 29'da; semaforla farkı ancak BOUN 41'de)"
+  }
+ ],
+ "gonderme_yapanlar": [
+  {
+   "yazi": "29",
+   "ne_ariyor": "156. satır: üç klasik problemin çözülüp savunulacağı; kısmi doğruluk ile sonlanmanın eşzamanlılık karşılığının güvenlik ve canlılık diye adlandırılacağı.",
+   "korunacak_yer": "“Neyi ispatlamaya çalışıyoruz?” (iki tanım ve kısmi doğruluk köprüsü) ile üç problem bölümünün üçü de"
+  },
+  {
+   "yazi": "31",
+   "ne_ariyor": "8 ve 23–25. satırlar: bir filozofun ters sırası, kapanmayan bekleme halkası, kaba kuvvet taraması; ayrıca bu yazının “neden yeterli olduğunu söylemediği”.",
+   "korunacak_yer": "“Yemek yiyen filozoflar: döngüyü kırmak”: ters sıra, 82 ve 70 durum. Neden burada verilince BOUN 31'in açılışı ve özet alanındaki “tek bir oku çevirerek … neden yeterli olduğunu söylememiştik” cümlesi aynı turda uyarlanmalı."
+  },
+  {
+   "yazi": "31",
+   "ne_ariyor": "128. satır: “Dördü de birer canlılık ihlalidir; hiçbiri güvenlik ihlali değildir. Bu, klasik problemler makalesinde kurduğumuz ayrımın pratikteki karşılığıdır”.",
+   "korunacak_yer": "“Neyi ispatlamaya çalışıyoruz?”: ayrım kalır, ama kilitlenmesizliğin sınıfı düzelince BOUN 31'in cümlesi de düzelmeli."
+  },
+  {
+   "yazi": "31",
+   "ne_ariyor": "70. satır: “canlılık” sözcüğünün Lamport'un özellik sınıfının adı olduğu; livelock bu yüzden çevrilmiyor. 27. satır: sıra ihlalini koşul değişkeniyle zorlamanın burada kurulduğu.",
+   "korunacak_yer": "“Neyi ispatlamaya çalışıyoruz?” (canlılık tanımı) ve “Üretici-tüketici: sınırlı tampon” (koşul değişkenli çözüm)"
+  },
+  {
+   "yazi": "34",
+   "ne_ariyor": "109. satır: kapsayıcı koşul; bekleme koşulunun “bir eşik değil bir parametre” olduğu, doğru aracın hepsini uyandırmak olduğu.",
+   "korunacak_yer": "“Birini mi uyandırmalı, hepsini mi?”: bellek ayırıcı örneği, “eşik” ve “parametre” sözcükleri"
+  },
+  {
+   "yazi": "34, 35",
+   "ne_ariyor": "34'ün 139. ve 35'in 21. satırı: “güvenlik” sözcüğünün burada safety anlamına geldiği uyarısı; 35 tanımı da alıntılıyor (“kötü bir şey asla olmaz”).",
+   "korunacak_yer": "“Neyi ispatlamaya çalışıyoruz?”, 4. paragrafın ilk cümlesi ve güvenlik özelliğinin tanımı"
+  },
+  {
+   "yazi": "35",
+   "ne_ariyor": "29. satır: “Kilitlenme ve açlık, canlılık özelliğinin ihlalleriydi”; 108. satır: kilidin bir güvenlik özelliği ve bir canlılık sözü ürettiği.",
+   "korunacak_yer": "Kilitlenen programın ilerleme sözünü tutamadığı burada açıkça yazılmalı; o zaman 35'in cümlesi ayakta kalır."
+  },
+  {
+   "yazi": "38, 39",
+   "ne_ariyor": "38'in 163., 39'un 122–124. satırı: güvenlik ile canlılık ayrımının burada kurulduğu; 39 seri hâle getirilebilirliği güvenlik özelliği diye buna bağlıyor.",
+   "korunacak_yer": "“Neyi ispatlamaya çalışıyoruz?”: iki tanım"
+  },
+  {
+   "yazi": "41",
+   "ne_ariyor": "47. satır: “Faz D'de bir güvenlik özelliği” savunmak; 55. satır: üretici-tüketicide semafor, Mesa semantiğinde uyanmanın koşulu garanti etmemesi.",
+   "korunacak_yer": "“Üretici-tüketici: sınırlı tampon”, Adım 2 ve Adım 4"
+  }
+ ],
+ "gondermeler": [
+  {
+   "hedef": "29 (Senkronizasyon)",
+   "ne_ariyor": "Üç ilkel: kilit, semafor, koşul değişkeni",
+   "hedefte": "var",
+   "not": "Bu yazının ilk cümlesi 29'un kapanışını neredeyse aynı sözlerle yineliyor."
+  },
+  {
+   "hedef": "29 (Senkronizasyon)",
+   "ne_ariyor": "Mesa semantiği ve “bildirim yalnız ipucudur”",
+   "hedefte": "var",
+   "not": "134. satır."
+  },
+  {
+   "hedef": "19 (Doğruluk)",
+   "ne_ariyor": "Kısmi doğruluk ile sonlanma ikilisi",
+   "hedefte": "var",
+   "not": "31–35. satırlar. 19 iki aracı da söylüyor (değişmez, iyi sıralama ilkesi); bu yazı araçları anmadan “teknikleri farklıdır” deyip geçiyor."
+  },
+  {
+   "hedef": "35 (Koruma, güvenlik)",
+   "ne_ariyor": "“Güvenlik” sözcüğünün öteki anlamı",
+   "hedefte": "var",
+   "not": "21. satır uyarıyı geri çağırıyor."
+  },
+  {
+   "hedef": "10 (Diziler, listeler, yığın ve kuyruk)",
+   "ne_ariyor": "“Bıraktığımız pin”: dairesel tampon, iki indis, modülo ile sarma",
+   "hedefte": "kismen",
+   "not": "Dairesel tampon 87. satırda anlatılıyor. O yazının ileriye bıraktığı söz sınırlı tampon değil, zamanlayıcının hazır kuyruğu (89. satır). Doluluk sayacı ve iki indis eşitken doğan belirsizlik yok."
+  },
+  {
+   "hedef": "9 (Karmaşıklık)",
+   "ne_ariyor": "“Önce basit çözümü ölç, sonra karmaşığa geç” refleksi",
+   "hedefte": "yok",
+   "not": "“önce basit” bütün seride yalnız bu yazıda geçiyor. 9 tersine, süre tutmanın algoritmayı ölçmediğini söyleyip ölçümü baştan dışarıda bırakıyor."
+  },
+  {
+   "hedef": "31 (Kilitlenme)",
+   "ne_ariyor": "Dört koşul, önleme, kaçınma, tespit, kurtarma",
+   "hedefte": "var",
+   "not": ""
+  },
+  {
+   "hedef": "31 (Kilitlenme)",
+   "ne_ariyor": "Ters sıra ile iki çatalı birden almanın iki ayrı koşulun adıyla anılması",
+   "hedefte": "kismen",
+   "not": "Döngüsel bekleme ile elde tutup bekleme orada var, ama filozofların bu iki yolu o koşullara bağlanmıyor; örnekler kilitler üzerinden."
+  },
+  {
+   "hedef": "31 (Kilitlenme)",
+   "ne_ariyor": "Azalan ölçü fikrinin “güvenli durum kavramına” dönüşmesi",
+   "hedefte": "kismen",
+   "not": "93. satırda azalan ölçü, bankacı denetiminin neden durduğunu açıklıyor; güvenli durumun tanımı ondan çıkmıyor. Cümle fazla söz veriyor."
+  },
+  {
+   "hedef": "23 (Graf algoritmaları)",
+   "ne_ariyor": "Döngü tespiti",
+   "hedefte": "yok",
+   "not": "Yanlış hedef: döngü tespiti 16'da (Graf Temsilleri, BFS ve DFS; 121. satır). 31'in 107. satırı aynı yanlış adı kullanıyor."
+  }
+ ],
+ "bosluklar": [
+  {
+   "tur": "mantik_boslugu",
+   "onem": "yuksek",
+   "yer": "Neyi ispatlamaya çalışıyoruz?, 2. ve son paragraf",
+   "alinti": "İkisini ispatlamanın teknikleri de birbirinden farklıdır.",
+   "sorun": "Farkın ne olduğu söylenmiyor ve yazıda hiçbir canlılık sözü ispatlanmıyor; her bölüm “kilitlenme yok” demekle bitiyor. Okur “iki soruya ayrı ayrı cevap ver” öğüdünü alıyor, ikinci sorunun nasıl cevaplanacağını görmüyor. Varsayım da eksik: çizelgeleyici hazır bir iş parçacığını hiç çalıştırmazsa hiçbir ilerleme sözü tutulamaz.",
+   "kanit": "Alpern ve Schneider 1985, s. 181 (https://www.cs.cornell.edu/fbs/publications/DefLiveness.pdf): güvenlik ispatı değişmezliğe (invariance), canlılık ispatı iyi sıralamaya (well-foundedness) dayanır. Owicki ve Lamport 1982, s. 457 (https://lamport.azurewebsites.net/pubs/liveness.pdf): güvenlik için adil çizelgeleme varsayımı fark etmez, canlılık için çoğu programda gerekir. İki araç da seride hazır; BOUN 19, 35. satır: “Kısmi doğruluk değişmezlerle, sonlanma iyi sıralama ilkesiyle gösterilir.”",
+   "oneri": "Cümle açılsın: “Güvenliği değişmezle gösterirsin: özellik başta doğrudur ve hiçbir adım onu bozmaz. Canlılığı azalan bir ölçüyle gösterirsin: bekleyenin önündeki iş her turda azalır. İkincisi bir varsayım ister: hazır olan iş parçacığı eninde sonunda çalıştırılır (adil çizelgeleme).” Ayırt etme yolu da eklensin: güvenlik ihlalini sonlu bir iz gösterir, iz kötü anda biter. Canlılık ihlalini göstermek için programın geri kalanına da bakmak gerekir: ya çıkışı olmayan bir duruma girilmiştir ya da iyi şey hiç olmadan aynı durumlara dönülür. En az bir canlılık ispatı yazıda yapılsın; en kısası okuyucu-yazar bölümünde, turnikeyle."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "yuksek",
+   "yer": "Neyi ispatlamaya çalışıyoruz?, 3. paragraf",
+   "alinti": "kilitlenmesizlik ve açlıksızlık birer canlılık özelliğidir",
+   "sorun": "Kaynaklar “kilitlenmesizlik” adını iki ayrı söz için kullanıyor, yazı ayırmıyor. Birincisi: herkesin birbirini beklediği duruma hiç girilmez. Bu, kötü bir durumun yokluğu; yazının kendi tanımına göre güvenlik. İkincisi: isteyen varsa sonunda biri girer. Bu bir ilerleme sözü, canlılık. Yazının taraması yalnız birincisini gösteriyor (erişilebilir durumların hiçbirinde tıkanma yok), ama ona canlılık diyor. Okur, taramanın ilerlemeyi de kanıtladığını sanıyor.",
+   "kanit": "Owicki ve Lamport 1982 (https://lamport.azurewebsites.net/pubs/liveness.pdf, erişim 23 Aralık 2026), s. 480: “the absence of deadlock is a safety property”; s. 456'daki güvenlik örnekleri arasında da var. Alpern ve Schneider 1985 (https://www.cs.cornell.edu/fbs/publications/DefLiveness.pdf) aynı sınıflamayı yapıyor: güvenlik örnekleri karşılıklı dışlama, kilitlenmesizlik ve kısmi doğruluk; canlılık örnekleri açlıksızlık ve sonlanma. İkinci anlam kilit kitaplarında geçiyor: Herlihy ve Shavit'in eşlik slaytlarında (https://cs.nyu.edu/wies/teaching/ppc-14/material/lecture02.pdf, “Deadlock-Free”) kilit isteyen biri takılıyorsa ötekiler kilidi alıp bırakmayı sürdürür. Yazının kaynağı Lamport 1977 de (https://lamport.azurewebsites.net/pubs/proving.pdf) “kilitlenme olmaz” sözünü ilerleme olarak ispatlıyor (s. 135), süreçlerin hepsinin aynı anda beklemediğini göstermeyi ise canlılık ispatı saymıyor (s. 142).",
+   "oneri": "İki söz ayrı yazılsın: “Karşılıklı dışlama, ‘kaybolan artırma yok’ ve ‘herkesin birbirini beklediği duruma hiç girilmez’ güvenliktir: kötü olan bir durumdur, ona hiç varılmadığı gösterilir. ‘İsteyen varsa sonunda biri girer’ ve ‘isteyen herkes sonunda girer’ canlılıktır.” İlişki de söylensin: kilitlenen program ilerleyemez, yani kilitlenme canlılığı da bozar (kitabın 10. baskısı onu bu yüzden Liveness başlığında anlatıyor); ama kilitlenmediğini göstermek ilerlediğini göstermez. Aynı ayrım filozoflar bölümünün 5. paragrafına, tabloya ve düzeltme notuna işlensin; not için: “Kilitlenmeme ile ilerleme iki ayrı söz olarak ayrıldı; ters sıranın neden yettiği ve açlığın hangi çözümde kaldığı düzeltildi.” BOUN 31'in “hiçbiri güvenlik ihlali değildir” cümlesi aynı turda uyarlanmalı."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "yuksek",
+   "yer": "Üretici-tüketici, Adım 4'ün son paragrafı (Mülakatta nasıl görünür'deki üçüncü hata da aynı)",
+   "alinti": "bekleten bir işlemi kilidi tutarken yapmak kilitlenme üretir",
+   "sorun": "Genel kural olarak yanlış; yazının bir sonraki örneği onu çürütüyor. Okuyucu-yazar kilidinde ilk okuyucu `kilit`i tutarken `yazma_kilidi`nde bekler, kilitlenme olmaz ve o bekleyiş gereklidir. Kuralı ezberleyen okur orada `kilit`i erkenden bırakır, yazarla okuyucuyu aynı anda içeri alır. Üretici-tüketicide sorun tutarak beklemek değil, bekleyeni uyandıracak olanın tam o kilide ihtiyaç duymasıdır.",
+   "kanit": "Kendi taramam. 2 okuyucu ve 1 yazar (okuyucu.py, 159 durum): 16 durumda ilk okuyucu kilidi tutarken bekliyor, kilitlenme 0. `kilit` beklemeden önce bırakılınca (erken_birak.py) okuyucu ile yazar birlikte içeride. Downey §4.3.3 (https://greenteapress.com/semaphores/LittleBookOfSemaphores.pdf) koşulu tam veriyor: tutarak beklemenin zararı, bekleyenin kendi uyandırılmasını engellemesidir. BOUN 31'in xv6 örneğinde konsol kilidini tutarken sürecin kilidi de alınıyor; sıra sabit olduğu için kilitlenme yok.",
+   "oneri": "“Beklerken, seni uyandıracak olanın ihtiyaç duyduğu şeyi tutma.” Üretici `dolu`yu artırmadan önce `mutex`i almak zorunda; onu tutarak beklersen kendi uyandırılmanı engellersin. Okuyucu-yazarda ilk okuyucuyu uyandıracak olan içerideki yazardır ve çıkarken `kilit`e dokunmaz. İki örnek birbirine bağlansın; altı hatadan üçüncüsü kalacaksa aynı cümleye uysun."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "yuksek",
+   "yer": "Yemek yiyen filozoflar: döngüyü kırmak, 4. paragraf",
+   "alinti": "Tek bir filozofun sırasını ters çevirmek, o kenarın yönünü ters çevirir; kalan dört ok aynı yönde olsa bile döngü artık kapanamaz.",
+   "sorun": "“Kimin çatalını bekliyorum” grafında ok, bekleyenden çatalı o anda tutana gider. Alma sırasını değiştirmek bir oku çevirmez; hangi okların aynı anda bulunabileceğini değiştirir. Ters sıralı kurulumda P4 hâlâ P0'ı bekleyebiliyor, yani eski yöndeki ok duruyor. P0, P1, P2 ve P3 birer çatal tutarken zincir P4→P0→P1→P2→P3 olur; eksik olan ok P3→P4'tür, çünkü P4'ün eli boştur ve 4 numaralı çatal serbesttir. Okur bu açıklamayla çözümün neden çalıştığını yeniden kuramaz.",
+   "kanit": "Kendi taramam (yazının modeli, 70 durum; tmp/boun-30/kod/filozof.py): P4→P0 oku 24 durumda, P0→P4 oku 29 durumda var. P0→P1 ile P0→P4 hiçbir durumda birlikte yok, çünkü P0 aynı anda tek çatal bekler. OSTEP 31. bölüm (https://pages.cs.wisc.edu/~remzi/OSTEP/threads-sema.pdf) nedeni doğru veriyor: artık her filozofun birer çatal kapıp ötekini beklediği bir durum kurulamaz.",
+   "oneri": "“İki komşunun tek ortak çatalı vardır, birbirlerini aynı anda bekleyemezler; bu yüzden bekleme halkası ancak masanın çevresini dolanarak, beşi de birer çatal tutarken kapanır. P4 sırasını ters çevirince P0 ile P4'ün ilk istediği çatal aynı olur: 0 numara. Biri alır, öteki eli boş bekler. Beşi birden çatal tutamadığı için halka kapanamaz; ilk dördü birer çatal tutuyorsa 4 numara boştadır, P3 onu alıp yer.” Kutudaki “bir kenarın yönü değişir” cümlesi de kalkar. BOUN 31'in kısa tanıtımındaki “döngüyü tek bir oku çevirerek kırmıştık” sözü de aynı nedenle değişmeli."
+  },
+  {
+   "tur": "sekil_kusuru",
+   "onem": "yuksek",
+   "yer": "Şekil 2 (filozoflar-dongusu.svg), sağ panel",
+   "alinti": "Kilitlenmenin çekirdeği bir döngüdür; tek bir oku çevirmek onu kapanamaz yapar",
+   "sorun": "Sağ panelde beş ok birden çizili ve P0'dan iki ok çıkıyor: P1'e ve P4'e. Bir filozof aynı anda tek çatal bekler, demek ki bu çizim programın hiçbir anının resmi değil. Alttaki “0 numaralı çatal” notu da havada: çatalların nasıl numaralandığı yazıda hiç söylenmiyor.",
+   "kanit": "filozof.py: sağ paneldeki beş ok 70 durumun hiçbirinde birlikte yok; en çok dördü bir arada, o da tek durumda. Kurulabilen en uzun bekleme zinciri dört ok (yakin.py): P4→P0→P1→P2→P3. İki durumda görülüyor: P0–P3 birer çatal tutup 4 numaralı çatal boştayken ve P3 o çatalı da alıp yerken. İkisinde de P3'ten ok çıkmıyor.",
+   "oneri": "Sol panel doğru, kalsın; BOUN 31 bekleme grafını buradan biliyor. Sağ panel yukarıdaki anı göstersin: dört ok P4→P0→P1→P2→P3, P3'ün yanında boş duran 4 numaralı çatal, not olarak “P3 boştaki çatalı alır ve yer; halkanın son oku kurulamaz”. Başlık: “Şekil 2 — Ters sırada beşi birden çatal tutamaz, bekleme halkası kapanamaz”. Metinde numara tanımlansın: Pi'nin solundaki çatal i, sağındaki i + 1, P4'ün sağındaki 0. Alt metin yeni çizimden yazılsın. Bugünkü sağ panel ancak düğümler çatal, oklar alma sırası sayılırsa doğru olur; o bakış genel kilit sırasıdır, BOUN 31'e kalsın."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "yuksek",
+   "yer": "Yemek yiyen filozoflar, Sesli anlat kutusunun son cümlesi (5. paragraftaki “ikisinde de” cümlesiyle birlikte)",
+   "alinti": "iki komşusu sırayla yiyerek bir filozofu sonsuza kadar bekletebilir",
+   "sorun": "Bu senaryo ters sıralı çözümün değil, Dijkstra'nın durum değişkenli çözümünün kusuru. Orada aç filozof elinde çatal tutmadan iki çatalın birlikte boşalmasını bekler; komşuları örtüşerek yerse o an hiç gelmez. Ters sıralı çözümde filozof aldığı ilk çatalı bırakmaz ve her çatalın tek rakibi vardır: semafor bırakılan çatalı bekleyene veriyorsa kimse aç kalmaz. Yazı kusuru yanlış çözüme yüklüyor, semafor varsayımını da hiç anmıyor.",
+   "kanit": "Kendi taramam (aclik.py). Ters sıra ve çatalı bekleyene devreden semafor, 534 durum: açlık döngüsü yok. Ters sıra ve araya girilebilen semafor: hızlı komşunun çatalı hep önce kaptığı döngü var. Dijkstra'nın çözümü, 61 durum: en güçlü adalet varsayımında bile açlık döngüsü var. Downey, The Little Book of Semaphores §4.5.4 (https://greenteapress.com/semaphores/LittleBookOfSemaphores.pdf) ters sıralı çözümde açlığın da olanaksız olduğunu gösteriyor; gerekçesi, çatalı bekleyen tek kişi olduğu için bırakılan çatalın ona geçmesi. İki komşunun birlikte birini aç bırakabileceği uyarısını Dijkstra kendi çözümü için yazıyor (EWD 310, https://www.cs.utexas.edu/~EWD/transcriptions/EWD03xx/EWD310.html).",
+   "oneri": "“Ters sıra kilitlenmeyi önler. Semafor, bırakılan çatalı bekleyene veriyorsa açlığı da önler, çünkü bir çatalı en çok bir kişi bekler. Araya girilebiliyorsa hızlı bir komşu çatalı hep önce kapabilir.” İki komşu senaryosu Dijkstra'nın çözümüne taşınsın: sağdaki kalkmadan soldaki oturur, soldaki kalkmadan sağdaki oturur; ortadaki için iki çatal hiç birlikte boşalmaz."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "yuksek",
+   "yer": "Üç problem, tek tablo, canlılık sütunu",
+   "alinti": "Karşı taraf ilerledikçe bekleyen eninde sonunda uyanır; herkesin uyuduğu durum yok",
+   "sorun": "Sütun isteneni sağlananla karıştırıyor; okur, gösterilen çözümlerin bu sözleri tuttuğunu sanır. Üçü de tutmuyor. Koşul değişkenli çözümde `bildir` bekleyenlerden birini seçer, hep aynı tüketici atlanabilir. Okuyucu-yazarda gösterilen kurulum yazarı aç bırakabilir, oysa hücrede “Yazar sonunda girer” yazıyor. Filozoflarda “Kimse sonsuza kadar beklemez” semaforun türüne bağlı. “Herkesin uyuduğu durum yok” ise bir güvenlik özelliği; yanlış sütunda.",
+   "kanit": "Kendi taramam; 1 üretici, 2 tüketici, MAX = 1, iki koşul değişkeni. Bildirimin kime gideceği serbestse bir tüketici sonsuza kadar uyuyabiliyor (aclik_kd.py). Kilit ve uyku kuyruğu sıralı olsa da aynı tüketici her turda uyanıp öğeyi ötekine kaptırabiliyor (fifo_kd.py, 55 durum): üretici koyar, öteki alır, o boş görüp uyur. POSIX (https://pubs.opengroup.org/onlinepubs/9799919799/functions/pthread_cond_signal.html) `pthread_cond_signal`ın bekleyenlerden en az birini uyandırdığını söylüyor, hangisi olduğunu çizelgeleme ilkesine bırakıyor. Java 21 (https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html) `notify`ın seçimini keyfi sayıyor.",
+   "oneri": "Sütun ikiye ayrılsın: “İstenen” ve “Gösterilen çözüm veriyor mu?”. Üretici-tüketici: öğe varken bir tüketici, yer varken bir üretici ilerler (evet); her biri sırasını alır (hayır). Okuyucu-yazar: yazar sonunda girer (bu kurulumda hayır, turnikeyle evet). Filozoflar: aç olan sonunda yer (çatal bekleyene devrediliyorsa evet). “Herkesin uyuduğu durum yok” güvenlik sütununa geçsin."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "yuksek",
+   "yer": "Üç problem, tek tablo, tablodan sonraki paragraf",
+   "alinti": "güvenliği sağlamak kolay, canlılığı sağlamak zordur. Hiç kimseyi hiçbir yere sokmayan bir çözüm bütün güvenlik özelliklerini sağlar",
+   "sorun": "Örnek yalnız şunu gösteriyor: tek başına güvenlik bedavadır. Ters yönü de doğru: bütün kilitleri ve beklemeleri silersen kimse beklemez, canlılık da bedava olur; bozulan veridir. Zor olan ikisini birlikte tutmaktır. Tablo da bunu söylemiyor; hücrelerinde zorlukla ilgili bir bilgi yok. Okur güvenliğe az bakmayı öğreniyor; oysa Adım 2'nin hatası tam orada.",
+   "kanit": "Tek sözcüklük `if` hatası boş tampondan aldırıyor: 1 üretici, 2 tüketici, MAX = 1 taramasında sayaç −1 oluyor (kosul.py). Owicki ve Lamport 1982, 4. bölümün başı (https://lamport.azurewebsites.net/pubs/liveness.pdf): bir canlılık özelliğini ispatlamak için genellikle önce güvenlik özellikleri ispatlanır. Canlılık ispatı bu yüzden daha uzun sürer; bu, güvenliğin kolay olduğu anlamına gelmez.",
+   "oneri": "“Her söz tek başına bedavadır. Kimseyi içeri almayan program veriyi hiç bozmaz; kilitleri silen program kimseyi bekletmez. İş, ikisini aynı programda tutmaktır.” İstenirse canlılık ispatının neden daha uzun sürdüğü tek cümleyle eklenir: önce güvenlik değişmezine, sonra adil çizelgeleme varsayımına yaslanır."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "yuksek",
+   "yer": "Mülakatta nasıl görünür (bölümün tamamı)",
+   "alinti": "Bu üç problemde iyi cevap çözümü yazmakla kalmaz, her satırın hangi hatayı önlediğini de söyler.",
+   "sorun": "Bölüm, karşısında cevap bekleyen birini varsayıyor; yüksek lisansta sözlü sınav kalktı. İçeriğin çoğu yineleme: ilk üç hata Adım 2, 3 ve 4'ün aynısı, üçüncüsü yanlış genel kuralı da taşıyor. Kâğıtta çözülecek bir problem yok.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026): bütün adaylar yazılı bilimsel sınava giriyor; 12 sorunun 6'sı çözülüyor, işletim sistemleri ileri konular arasında. Sözlü yalnız doktorada, yazılıyı geçene (https://cmpe.bogazici.edu.tr/graduate/phd-program/). Örnek soru yayımlanmıyor.",
+   "oneri": "Bölümün kabaca üçte biri konu bilgisi olarak yaşar, ama ait olduğu yerde: adalet uyarısı okuyucu-yazara, kilitlenme ile açlığın farkı filozoflara, “hepsini uyandıra çevirmek” uyarısı kapsayıcı koşula. “Her satır hangi hatayı önlüyor?” sorusu da yaşar: doğru kodun altına savunma olarak insin. Gerisi çıksın, yerine kâğıtta çözülecek üç kısa problem gelsin. (1) Tek hücre, bir üretici, iki tüketici, tek koşul değişkeni: üçünün de uyuduğu duruma götüren sırayı yaz; tek tüketiciyle neden olmaz? (Bekleyen varsa hep karşı taraftır; 28 durumda da yok.) (2) İlk okuyucu, `yazma_kilidi`ni beklemeden önce `kilit`i bırakırsa ne bozulur? (İkinci okuyucu sayacı 2 görüp girer, yazar da içeride olabilir.) (3) Filozoflardan ikisi ters sırayla alırsa kilitlenme olur mu? (Hayır; hepsi aynı elle başlamadıkça halka kapanamaz.) Başlık bugünkü sınavı yanlış anlattığı için değişebilir; değişirse kayıt geçişi koşulsun."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Üretici-tüketici, dört adımın girişi",
+   "alinti": "dört adımda kuralım; her adımda bir hata kırılacak",
+   "sorun": "Girişte kurulan iki soru adımlarda kullanılmıyor; yalnız Adım 3'ün sonunda “bir canlılık ihlali” geçiyor. Hangi hatanın hangi sözü bozduğu söylenmeyince ayrım tanımda kalıyor, okur yeni bir hatayı sınıflamayı öğrenmiyor.",
+   "kanit": "Taramalar ayrımı kendiliğinden veriyor: Adım 2'de kötü bir şey oluyor (sayaç −1, sonlu bir iz). Adım 3 ve 4'te veri hiç bozulmuyor, ama kimsenin adım atamadığı bir duruma giriliyor ve ondan sonra hiçbir iyi şey olamıyor.",
+   "oneri": "Her adımın sonuna yarım cümle. Adım 2: “olmayan öğe alındı; olmaması gereken oldu.” Adım 3: “hiçbir veri bozulmadı, ama bundan sonra hiçbir şey olmayacak.” Adım 4: “aynı tıkanma, bu kez uyuyan kilidi de tuttuğu için.”"
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Üretici-tüketici, Adım 1",
+   "alinti": "Ama kilit tek başına problemi çözmez: tampon doluyken üreticiye ne yapacağını söylemez. … Bu yüzden koşul değişkeni şart.",
+   "sorun": "İki iddia da olduğu gibi doğru değil. Yalnız kilitle hatasız bir çözüm var: kilidi al, doluysa bırak, yeniden dene. Bozulan doğruluk değil, işlemci zamanı: bekleyen dönüp durur. “Şart” da değil; üç adım sonra aynı problem koşul değişkeni olmadan, semaforla çözülüyor. Okur koşul değişkeninin neyi kurtardığını göremiyor.",
+   "kanit": "donerek.py: yalnız kilitle 1 üretici, 2 tüketici, MAX = 1; 2.000 öğe hatasız taşındı ama kilit 144.777 kez boşuna alınıp bırakıldı. Durum taramasında da ihlal ya da çıkmaz yok. OSTEP 30. bölüm (https://pages.cs.wisc.edu/~remzi/OSTEP/threads-cv.pdf) dönerek bekleme için aynı yargıya varıyor: çoğunlukla çalışır, ama çok verimsizdir.",
+   "oneri": "“Kilidi bırakıp yeniden denemek doğru çalışır, ama bekleyen işlemciyi boşuna yakar. İstediğimiz, beklerken kilidi bırakıp uyumak ve durum değişince uyandırılmak; koşul değişkeni bunu yapar.” Adım 4 aynı işi sayan bir semaforla yaptığında çelişki kalmaz."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Üretici-tüketici, Adım 3",
+   "alinti": "tüketici bir öğe alıp bildirim yapar; uyandırması gereken üreticidir ama aynı koşul değişkeninde uyuyan öteki tüketiciyi uyandırır",
+   "sorun": "İz ortasından başlıyor. Üretici ile ikinci tüketicinin neden aynı anda uyuduğu ve öğeyi alan tüketicinin sonra neden uyuduğu yazmıyor; “Üçü de uykudadır” cümlesindeki üçüncü kişi boşta kalıyor. Okur izi kendi başına yeniden kuramaz.",
+   "kanit": "kosul.py (1 üretici, 2 tüketici, MAX = 1, tek koşul değişkeni): 137 durumdan biri üçünün de uyuduğu durum. En kısa yol: T1 boş görür, uyur; T2 boş görür, uyur; üretici koyar, T1'i uyandırır, dolu görüp uyur; T1 alır, bildirimi T2'ye gider, T1 boş görüp uyur; T2 uyanır, boş görüp uyur. OSTEP Şekil 30.11 (https://pages.cs.wisc.edu/~remzi/OSTEP/threads-cv.pdf) aynı izi satır satır veriyor.",
+   "oneri": "İz baştan yazılsın: “İki tüketici de tamponu boş bulup uyur. Üretici bir öğe koyar, birini uyandırır; ikinci öğeye yer olmadığı için kendisi de uyur. Uyanan tüketici öğeyi alır ve bildirir, ama bildirim üretici yerine öteki tüketiciye gider. Öğeyi alan döner, boş görür, uyur; yeni uyanan da boş görür, uyur. Tampon boş, üçü de uykuda.”"
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Üretici-tüketici, koddan önceki cümle",
+   "alinti": "Böylece bir tüketici asla bir tüketiciyi uyandıramaz. … Doğru çözüm bu kadardır",
+   "sorun": "Yazının adı “Çözümü Savunmak”, doğru sürüm ise savunulmadan bırakılıyor. Hangi değişmezin korunduğu, `while`dan çıkınca neyin doğru olduğu ve bildirimin neden yanlış kişiye gidemediği bir arada söylenmiyor. Okur, girişteki iki sorunun nasıl cevaplandığını tek bir çözümde bile görmüyor.",
+   "kanit": "Kendi taramalarım (kosul.py, degismez.py): iki koşul değişkeniyle 1 üretici ve 1 tüketiciden 3 ve 3'e, MAX 1'den 3'e kadar denenen kurulumların hiçbirinde taşma, boş alma, herkesin uyuması, yer varken bütün üreticilerin ya da öğe varken bütün tüketicilerin uyuması yok.",
+   "oneri": "Kodun altına savunma: “Değişmez: 0 ≤ sayaç ≤ MAX. `while`dan çıkan iş parçacığı kilidi tutar ve koşul o anda doğrudur; `koy` yalnız yer varken, `al` yalnız öğe varken çalışır. Üretici yalnız dolu tamponda uyur; dolu tampondan yapılan ilk `al` uyuyan bir üreticiyi uyandırır. Bu yüzden yer varken bütün üreticiler uyuyor olamaz; tüketiciler için de aynısı.”"
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Üretici-tüketici, Adım 4'ün ilk paragrafı",
+   "alinti": "bos sayacı MAX ile, dolu sayacı 0 ile başlatılır",
+   "sorun": "Aynı iki ad bir üstteki kodda koşul değişkeniydi, burada semafor. İkisi farklı davranır: kimse beklemiyorken yapılan `bildir` kaybolur, `V` ise sayaçta birikir. Semaforlu sürümde `while` ve `sayac` bulunmamasının nedeni budur. Yazı farkı söylemeyince okur “burada `while` nerede?” diye takılır.",
+   "kanit": "BOUN 29: kayıp uyandırma paragrafı ve V işleminin tanımı (değeri bir artırır). EWD 123 §4.3 (https://www.cs.utexas.edu/~EWD/transcriptions/EWD01xx/EWD123.html) semaforları yaptıkları işle adlandırıyor: `number of queuing portions`, `number of empty positions`.",
+   "oneri": "Semaforların adı değişsin (`boş_yer`, `hazır_öğe`) ve bir cümle eklensin: “Semafor saydığı için V boşa gitmez: `hazır_öğe`nin değeri alınmayı bekleyen öğe sayısıdır. Ayrıca denetlenecek bir sayaç, dolayısıyla `while` kalmaz.”"
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Üretici-tüketici, koddan Adım 4'e geçiş",
+   "alinti": "Şimdi tek bir şeyi değiştirelim: kilidi en dışa alalım",
+   "sorun": "Bir üstteki doğru kod da kilidi en dışta alıyor ve içeride bekliyor; burada aynı yerleşim kilitlenme üretiyor. Okur iki çözümü yan yana koyunca birinin neden doğru, ötekinin neden yanlış olduğunu metinden çıkaramaz. Fark şu: `bekle(dolu, mutex)` uyurken kilidi bırakır, `P(dolu)` kilitten habersizdir.",
+   "kanit": "BOUN 29, koşul değişkeni bölümü: “çağıranı uyuyanlar kuyruğuna yaz, sonra kilidi bırak”. Gerçek iş parçacıklarıyla koştum (kosu.py, Python): iki koşul değişkenli sürüm 40.000 öğeyi hatasız taşıdı; semaforlu sürümde kilit içteyken 20.000 öğe taşındı, dıştayken tek öğe bile alınamadan takıldı.",
+   "oneri": "Koddan sonra sorulup hemen cevaplansın: “Yukarıda da kilit en dıştaydı, orada neden sorun çıkmadı? `bekle` uyurken kilidi bırakır, uyanınca geri alır. `P(dolu)` bunu yapmaz; uyuyan, kilidi de yanında götürür.” Semaforlu sürüm “simetriğini” diye geçilmesin, koşul değişkenli kodun yanına kod olarak yazılsın."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "orta",
+   "yer": "Üretici-tüketici, Adım 4'ün ikinci paragrafı",
+   "alinti": "üretici tüketicinin bıraktığı kilidi bekliyor: klasik bir kilitlenme",
+   "sorun": "“Kilitlenme” yazının üçüncü paragrafından beri kullanılıyor, burada “klasik” diye anılıyor, adı ise ancak filozoflarda konuyor. Tanım cümlesi hiçbir yerde yok. Okur, Adım 3'te üçünün uyumasının da kilitlenme olup olmadığını bilemiyor; açlıktan farkını da çıkaramıyor.",
+   "kanit": "BOUN 27, 28 ve 29'da tanım yok (grep); BOUN 28'deki tek “kilitlenmesi gerekir” başka anlamda. Dersin kullandığı 9. baskının slaytı (https://www.os-book.com/OS9/slide-dir/PDF-dir/ch5.pdf, 5.30): iki ya da daha çok sürecin, ancak bekleyenlerden birinin yol açabileceği bir olayı süresiz beklemesi. Adım 3'teki durum da bu tanıma giriyor.",
+   "oneri": "İlk geçtiği yerde: “Bir gruptaki her iş parçacığı, yalnız gruptakilerden birinin yapabileceği bir şeyi bekliyorsa grup kilitlenmiştir (deadlock).” Adım 3'e bağla: orada da üçü birbirinin bildirimini bekliyor; tek fark, kimsenin kilit tutmaması. BOUN 31 tanımı hatırlatarak başlayabilir."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "orta",
+   "yer": "Üretici-tüketici, kaba kuvvet paragrafı; Filozoflar, 3. paragraf",
+   "alinti": "Kilit en içteyken erişilebilir 10 durumun hiçbirinde iki iş parçacığı da bloke değil",
+   "sorun": "Yazının bütün kanıtı “erişilebilir durum” sayısına dayanıyor, ama bunun ne olduğu ve neyi kanıtladığı yazmıyor. Tarama yalnız sayılan iş parçacığı ve tampon boyu için ispattır. Filozof modelinde “düşünüyor” ile “ilk çatalını bekliyor” aynı değer olduğundan, o tarama açlığı hiç göremez.",
+   "kanit": "Seride “erişilebilir” yalnız graf düğümü için açılıyor (BOUN 7 ve 16); BOUN 29, 30 ve 31 durum için tanımsız kullanıyor. Sınırın önemi kosul.py'de görülüyor: tek koşul değişkeni hatası MAX = 2'de 2 üretici ve 2 tüketiciyle hiç çıkmıyor (591 durum), bir tüketici daha eklenince çıkıyor (3.969 durumun biri).",
+   "oneri": "İlk geçtiği yerde: “Erişilebilir durum, başlangıçtan, adımları herhangi bir sırayla atarak varılabilen durumdur. Hepsini sayıp hiçbirinde tıkanma görmemek bu boydaki program için ispattır; daha çok iş parçacığı ya da daha büyük tampon için ayrıca gerekçe gerekir.” Filozoflarda bir yan cümle: bu tarama açlığa bakmıyor. Tanım doğruluk yazısına (BOUN 19) eklenirse burada bir hatırlatma yeter."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Birini mi uyandırmalı, hepsini mi?, 3. paragraf",
+   "alinti": "çünkü bekleme koşulu bir eşik değil bir parametredir",
+   "sorun": "“Eşik” ile “parametre”nin burada ne demek olduğu açılmıyor; bölümün bütün ayrımı bu iki sözcükte. Üretici-tüketicide aynı kuyruktaki herkes aynı şeyi bekler, hangisi uyanırsa uyansın işi yapabilir. Bellek ayırıcıda her bekleyenin kendi sayısı vardır; yanlış kişi uyanınca bildirim harcanır.",
+   "kanit": "BOUN 34'ün 109. satırı bu iki sözcüğe olduğu gibi dayanıyor (“bekleme koşulu bir eşik değil bir parametre olduğu için”); ayrım burada kurulmazsa orada da havada kalıyor. Yazının iki örneği yan yana konunca fark sayıyla görülüyor: 50 bayt, 10 bekleyene yeter, 100 bekleyene yetmez.",
+   "oneri": "“Üretici-tüketicide bir kuyruktaki herkes aynı koşulu bekler; hangisi uyanırsa uyansın ilerler. Burada koşul kişiye göre değişen bir parametredir: 50 bayt, 10 isteyene yeter, 100 isteyene yetmez. Kimin ne beklediğini bilmeden tek kişi seçmek bildirimi boşa harcayabilir.” İki sözcük kalsın, BOUN 34 onları arıyor."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Birini mi uyandırmalı, hepsini mi?, 3. paragraf",
+   "alinti": "Kural şudur: bildirimi genişletmek doğruluğu satın alır",
+   "sorun": "Hangi doğruluğu aldığı yazmıyor ve bir koşul eksik. Hepsini uyandırmak, uyanması gereken kişinin uyuyakalmamasını sağlar; veriyi korumaz. Koşul `if` ile denetleniyorsa hepsini uyandırmak aynı öğeyi birden çok tüketiciye aldırmaya kalkar.",
+   "kanit": "kosul.py, 1 üretici, 2 tüketici, MAX = 1: `if` ve hepsini uyandırmayla boş tampondan alma yine oluyor; `while` ve hepsini uyandırmayla 100 durumda ne hata ne de herkesin uyuması var.",
+   "oneri": "“Hepsini uyandırmak, doğru kişinin uyuyakalmamasını sağlar; veriyi koruyan `while`dır. Bedeli boşuna uyanmalardır.” Ardından gelen uyarı (program yalnız hepsini uyandırınca çalışıyorsa hatayı ara) kalsın."
+  },
+  {
+   "tur": "kod_kusuru",
+   "onem": "orta",
+   "yer": "Okuyucu-yazar: paylaşımı gevşetmek, 3. paragraf",
+   "alinti": "eğer birinci okuyucuysa yazma_kilidi üzerinde de P yapar",
+   "sorun": "Kurulum yalnız sözle anlatılıyor ve en ince noktası eksik: ilk okuyucu `yazma_kilidi`ni beklerken `kilit`i bırakmaz. Metinden yazan okur `kilit`i sayacı artırır artırmaz bırakabilir. O zaman ikinci okuyucu sayacı 2 görür ve `yazma_kilidi`ne bakmadan, yazar içerideyken girer.",
+   "kanit": "erken_birak.py: `kilit` erken bırakılınca 2 okuyucu ve 1 yazarda 57 durumun 2'sinde, 3 okuyucu ve 1 yazarda 234 durumun 33'ünde okuyucu ile yazar birlikte. Doğru sırayla hiçbirinde. Dersin kullandığı 9. baskının resmî slaytında da `wait(rw_mutex)`, `signal(mutex)`ten önce geliyor (https://www.os-book.com/OS9/slide-dir/PDF-dir/ch5.pdf, 5.37).",
+   "oneri": "Okuyucu kodu yazılsın: “P(kilit); sayı = sayı + 1; sayı 1 ise P(yazma_kilidi); V(kilit); oku; P(kilit); sayı = sayı − 1; sayı 0 ise V(yazma_kilidi); V(kilit)”. Altına: “İlk okuyucu beklerken `kilit`i bırakmaz; yoksa ikincisi, yazar içerideyken kapıdan geçer.”"
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Okuyucu-yazar, 3. paragraf",
+   "alinti": "Bırakırken sayacı azaltır ve son okuyucuysa yazma_kilidi üzerinde V yapar.",
+   "sorun": "`yazma_kilidi`ni alan ilk okuyucu ile bırakan son okuyucu farklı iş parçacıkları olabilir. Adında kilit geçen bu araç o yüzden sıradan bir kilit (mutex) olamaz. Yazı bunu söylemiyor; okur üretici-tüketicideki `kilitle` ve `birak` ile yazmaya kalkar.",
+   "kanit": "POSIX (https://pubs.opengroup.org/onlinepubs/9799919799/functions/pthread_mutex_lock.html, “Unlock When Not Owner” sütunu): kilidi sahibi olmayan bırakırsa sonuç, kilidin türüne göre hata ya da tanımsız davranış. Seride kilidin sahibi BOUN 29'da anlatılıyor; semaforun bu bakımdan farkı ancak BOUN 41'in 55. satırında, “sahiplik” sözüyle geçiyor.",
+   "oneri": "“`yazma_kilidi` adına rağmen semafordur: onu alan okuyucu ile bırakan aynı olmayabilir. Kilidi yalnız alan bırakabilir; semaforun sahibi yoktur.” Ayrım senkronizasyon yazısına (BOUN 29) eklenirse burada bir hatırlatma yeter."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Okuyucu-yazar, 4. paragraf (tablodaki hücreyle birlikte)",
+   "alinti": "Bu çözümün güvenlik özelliği tamdır: yazar yazarken hiçbir okuyucu içeride değildir.",
+   "sorun": "“Tamdır” dedikten sonra özelliğin yarısı söyleniyor: iki yazarın birlikte içeride olmaması burada da tabloda da yok. Neden tam olduğu da gösterilmiyor.",
+   "kanit": "Bölümün kendi kuralı “aynı anda ya bir yazar vardır ya da istediğin kadar okuyucu”. Dersin kullandığı 9. baskının slaytı (https://www.os-book.com/OS9/slide-dir/PDF-dir/ch5.pdf, 5.35) ikinci kısmı ayrıca yazıyor: aynı anda yalnız bir yazar. okuyucu.py, 2 okuyucu ve 2 yazar: 445 durumun hiçbirinde iki ihlalden biri yok.",
+   "oneri": "“Güvenlik iki parçadır: yazar içerideyken ne okuyucu ne de ikinci bir yazar girer. `yazma_kilidi` her an ya boştadır, ya tek bir yazarındır, ya da içerideki okuyucu grubunundur.” Tablo hücresi: “Yazar içerideyken başka kimse yok”."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Okuyucu-yazar, 4. paragrafın sonu",
+   "alinti": "bir yazar beklemeye başladığı andan itibaren yeni okuyucuların girişini engelle — ama bu kurulum daha karmaşıktır",
+   "sorun": "Düzeltme “karmaşık” denip geçiliyor, oysa bir semafor ve dört işlem yetiyor. Yazı, tek canlılık ispatını yapabileceği yeri de böylece kaçırıyor. Öteki uç da söylenmiyor: öncelik hep yazarlara verilirse bu kez okuyucular aç kalabilir.",
+   "kanit": "Downey §4.3.5 (https://greenteapress.com/semaphores/LittleBookOfSemaphores.pdf) turnikeli çözümü veriyor. Kendi taramam (oncelik.py, oncelik2.py; sıralı semafor): yazıdaki kurulumda 2 okuyucu 1 yazarı aç bırakabiliyor. Turnikeyle 2+1, 1+2, 2+2 ve 3+1 okuyucu-yazar denemelerinde (187 ile 5.166 durum arası) ne kilitlenme ne ihlal ne açlık var. Yazar öncelikli çözümde (Downey §4.3.7) 2 yazar 1 okuyucuyu aç bırakıyor. 9. baskının slaytı (https://www.os-book.com/OS9/slide-dir/PDF-dir/ch5.pdf, 5.38) iki sürümü (okuyucu bekletilmez; yazar bir an önce yazar) sıralıyor ve ikisinin de açlığa yol açabildiğini yazıyor.",
+   "oneri": "“Girişe bir turnike koy. Yazar: P(turnike); P(yazma_kilidi); yaz; V(yazma_kilidi); V(turnike). Okuyucu, her şeyden önce: P(turnike); V(turnike). Yazar turnikeyi tutarken yeni okuyucu geçemez. Geçmiş olanlar birer birer çıkar, sayıları yalnız azalır; sıfıra inince yazar girer.” Azalan ölçü, turnikeyi geçip çıkmamış okuyucu sayısıdır; varsayım, okumanın bitmesi, çizelgeleyicinin adil olması ve semaforun bekleyeni hep atlamamasıdır. Son cümle: “Yazarlar hep öne alınırsa bu kez okuyucular aç kalabilir.”"
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Yemek yiyen filozoflar, 1. ve 3. paragraf",
+   "alinti": "yordamlarını kilitlenme olmadan, kimse aç kalmadan ve eşzamanlılığı mümkün olduğunca yüksek tutarak yazmaktır",
+   "sorun": "Üç hedef konuyor, çözümler yalnız birincisiyle karşılaştırılıyor. Üçüncü hedefe hiç dönülmüyor; “en fazla iki filozof yiyebiliyor” her çözümde aynı olan üst sınır, çözümleri ayırmıyor.",
+   "kanit": "hedef3.py: beşi de açken ve kimse yeni çatal alamazken ters sıralı çözümün 10 durumundan 4'ünde yalnız bir filozof yiyor (P0 ile P1 birer çatal tutar, P2 yer, P3 ile P4 bekler; 4 numaralı çatal boş durur). İki çatalı birden alan çözümde böyle 5 durum var, hepsinde iki filozof yiyor.",
+   "oneri": "Küçük bir karşılaştırma. Ters sıra: kilitlenme yok; çatal bekleyene devrediliyorsa açlık da yok; beşi açken bazen tek kişi yer. İki çatalı birden alma: kilitlenme yok; iki komşu birini aç bırakabilir; beşi açken hep iki kişi yer. Okur “en basit” ile “her bakımdan en iyi”nin ayrı şeyler olduğunu görür."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Yemek yiyen filozoflar, 4. paragraf",
+   "alinti": "Dijkstra'nın andığı bir başka yol, iki çatalı tek bir bölünmez işlemle almaktır",
+   "sorun": "Çözümler birbirinden ayrı numaralar gibi sıralanıyor; hepsinin kaldırdığı ortak neden söylenmiyor. Okur yeni bir çözüm önerisini nasıl yargılayacağını öğrenmiyor. Dersin saydığı en basit çare de yok: masaya aynı anda en çok dört kişi oturtmak.",
+   "kanit": "Dersin kullandığı 9. baskının slaytı (https://www.os-book.com/OS9/slide-dir/PDF-dir/ch5.pdf, 5.41) üç çare sayıyor: en çok dört kişi, iki çatalı birden almak, ters sıra. Kendi taramam (dort_kisi.py): herkes önce solunu alsa bile dört kişi sınırıyla 491 durumda 0 kilitlenme; tek ve çift numaralılar çatalları farklı sırayla alıyorsa 492 durumda 0.",
+   "oneri": "Nedeni önce yaz: “Masa ancak beşi de birer çatal tutarken donar.” Sonra üç çareyi bu cümleye bağla: dört kişi oturursa dördü de birer çatal tutsa bile beşinci çatal boştadır, komşusu onu alıp yer; iki çatal birden alınırsa kimse tek çatalla beklemez; biri ters sırada alırsa iki komşu ilk olarak aynı çatalı ister. Okur dördüncü bir öneriyi de aynı soruyla sınayabilir: beşi birden çatal tutabiliyor mu?"
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Yemek yiyen filozoflar, 4. paragrafın sonu",
+   "alinti": "O kurulumda erişilebilir durum sayısı 11'e düşüyor ve orada da kilitlenme yok.",
+   "sorun": "İki çatalı tek işlemde alma yolu kusursuzmuş gibi bırakılıyor. Dijkstra bu yolu kullanmıyor ve nedenini yazıyor: tek tek filozofların aç kalmasını kendiliğinden önleyen bir yol görmemiş.",
+   "kanit": "EWD 310 (https://www.cs.utexas.edu/~EWD/transcriptions/EWD03xx/EWD310.html), paralel P üzerine paragraf. Kendi taramam, ikili.py: P0 açken P1 ile P4'ten en az birinin hep yediği altı adımlık bir döngü var; en güçlü adalet varsayımı bile onu bozmuyor, çünkü P0'ın iki çatalı hiç birlikte boş olmuyor.",
+   "oneri": "Cümle tamamlansın: “Kilitlenme yok, ama iki komşusu dönüşümlü yerse ortadaki filozof iki çatalı birlikte boş bulamaz.” Üç hedefli karşılaştırmanın ikinci satırı olur."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Yemek yiyen filozoflar, 5. paragraf",
+   "alinti": "Dijkstra her filozofa bir durum değişkeni (düşünüyor / aç / yiyor) ve birer özel semafor verir, komşuları uygunsa aç filozofu masaya gönderen bir test yordamı",
+   "sorun": "Bu çözüm bir kaynak tartışmasının içinde, tarih notu olarak geçiyor; nasıl çalıştığı anlaşılmıyor. Oysa dersin kitabı filozofları bu yolla, monitörle çözüyor. Önceki yazının tanıttığı monitör burada hiç kullanılmıyor. Bu çözüm aynı zamanda “kilitlenme yok ama açlık var” durumunun en iyi örneği.",
+   "kanit": "CMPE322 izlencesi (https://registration.bogazici.edu.tr/backend/api/dersler/syllabus/7558, 2026/2027-1, durumu taslak) kitap olarak Silberschatz 9. baskıyı veriyor; içindekiler (https://www.os-book.com/OS9/toc-dir/toc.pdf): 5.7 Classic Problems of Synchronization, 5.8 Monitors. 9. baskının resmî slaytları (https://www.os-book.com/OS9/slide-dir/PDF-dir/ch5.pdf, 5.48–5.50) çözümü `state[5]`, `self[5]`, `pickup`, `putdown` ve `test` ile yazıyor; kilitlenme olmadığını ama açlığın mümkün olduğunu da belirtiyor.",
+   "oneri": "Paragraf çözümün kendisini anlatsın: acıkan filozof “aç” yazar; iki komşusu da yemiyorsa “yiyor” olur, yoksa çatal almadan uyur; kalkan filozof iki komşusunu sınar, uygun olanı uyandırır. Sonra iki söz: kilitlenme yok, çünkü kimse çatal tutarak beklemiyor; açlık var, çünkü iki komşu dönüşümlü yiyebilir. OSTEP'in ters sırayı Dijkstra'ya bağlaması kaynakçaya tek cümleyle insin."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Yemek yiyen filozoflar, Sesli anlat kutusu",
+   "alinti": "bunu beş filozofun bütün durumlarını tarayarak doğruladım, naif kurulumda tıkanan bir durum var, asimetrik kurulumda yok",
+   "sorun": "Örnek cevap, okurun ağzından yazarın yaptığı taramayı anlatıyor. Okur bunu yapmadı, kâğıt üstünde de gösteremez. Verdiği gerekçe (“bir kenarın yönü değişir”) yanlış olduğu için cevapta geçerli bir neden kalmıyor.",
+   "kanit": "Geçerli ispat üç cümle: P0 ile P4 ilk olarak aynı çatalı ister, beşi birden çatal tutamaz, halka kapanamaz (https://pages.cs.wisc.edu/~remzi/OSTEP/threads-sema.pdf; https://greenteapress.com/semaphores/LittleBookOfSemaphores.pdf §4.5.4).",
+   "oneri": "Kutu çıksın, ispat metne girsin. Tarama, metinde yazarın kendi denetimi olarak kalsın."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Sırada ne var, 1. paragraf",
+   "alinti": "ama bunun neden yeterli olduğunu, hangi koşullar bir araya gelirse kilitlenmenin mümkün hâle geldiğini söylemedik",
+   "sorun": "Yazı filozoflar bölümünde “Neden işe yaradığı Şekil 2'de görülüyor” diyordu; burada nedenini söylemediğini yazıyor. İkisi birden doğru olamaz. Filozoflar için neden birkaç cümlede tam verilebilir; sonraki yazıya kalması gereken, genel kuramdır.",
+   "kanit": "OSTEP 31. bölüm (https://pages.cs.wisc.edu/~remzi/OSTEP/threads-sema.pdf) ve Downey §4.5.4 (https://greenteapress.com/semaphores/LittleBookOfSemaphores.pdf) nedeni masanın kendi içinde gösteriyor: kilitlenmek için beşinin de birer çatal tutması gerekir. BOUN 31'in 25. satırı da bu yazının nedeni söylemediğini varsayıyor.",
+   "oneri": "“Burada neden masaya özgüydü: ilk istenen çatal ortak olunca beşi birden çatal tutamıyor. Kaynaklar ve sıraları değişince neye bakılacağını kilitlenme makalesi kuruyor.” İki yazı böylece işi bölüşür: masaya özgü neden burada, kilitleri numaralayan genel ispat BOUN 31'de. BOUN 31'in 23–25. satırları aynı turda buna uydurulsun."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Özet alanı (summary)",
+   "alinti": "Üç klasik problem birer bulmaca değil, birer sınavdır. Önce ispatın iki yarısı adlandırılıyor",
+   "sorun": "Alan 85 kelime; bölümleri sayıyor ve cevapları baştan veriyor.",
+   "kanit": "STANDART.md bölüm 1: kısa tanıtım bir iki cümledir, öğretmez. Yazar rehberi: yaklaşık 20–45 kelime, yazının sorusu ve neyi göstereceği.",
+   "oneri": "Örnek (30 kelime): “Her erişimi kilitleyen, hiçbir veriyi bozmayan bir program neden yine de donabilir? Klasik üç problem üzerinde, bir eşzamanlı çözümün doğru olduğunun hangi iki sözle savunulduğu ve her sözün nasıl gösterildiği.”"
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "dusuk",
+   "yer": "Üretici-tüketici, 2. paragraf",
+   "alinti": "aralarındaki boru çekirdek içindeki sınırlı bir tampondur",
+   "sorun": "“Boru” seride hiç açıklanmıyor. Kabukta `|` kullanmamış okur örnekten bir şey çıkaramaz.",
+   "kanit": "BOUN 27, 28 ve 29'da “boru” ya da “pipe” açıklaması yok (grep).",
+   "oneri": "“`|` işareti (boru, pipe) soldaki programın çıktısını sağdakine girdi yapar. Aradaki yer sınırlıdır: dolunca `grep`, boşalınca `wc` bekler.”"
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Üretici-tüketici, 3. paragraf",
+   "alinti": "veri yapıları makalesinde bıraktığımız pin burada karşılanıyor",
+   "sorun": "“Pin” okura bir şey söylemiyor. O yazının ileriye bıraktığı söz de sınırlı tampon değil, zamanlayıcının hazır kuyruğu.",
+   "kanit": "BOUN 10, 87. satır: dairesel tamponun anlatımı. 89. satır: kuyruğun işletim sistemlerinde hazır süreçlerin kuyruğu olarak döneceği.",
+   "oneri": "“Tampon, kuyruk konusunda gördüğümüz dairesel tampondur: sabit boyutlu bir dizi, bir koyma indisi, bir alma indisi; dizinin sonuna gelen indis modülo ile başa döner.”"
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "dusuk",
+   "yer": "Üretici-tüketici, 3. paragraf",
+   "alinti": "modülo aritmetiğiyle sarmalama — yani dairesel tampon. Bir de doluluk sayacı tutulur.",
+   "sorun": "Neden gerektiği yazmıyor. İki indis eşitken tampon boş da olabilir, dolu da; sayaç bu belirsizliği çözer. İki bekleme koşulu da sayaçla yazıldığı için cümle taşıyıcı.",
+   "kanit": "BOUN 10 dairesel tamponu anlatırken bu belirsizliği anmıyor (87, 112 ve 122. satırlar). MAX = 4 için: al = koy = 0, hem hiç öğe yokken hem dört öğe varken.",
+   "oneri": "“İki indis eşitken tampon boş da olabilir, dolu da; hangisi olduğunu doluluk sayacı söyler.” BOUN 10'a aynı açıklama eklenirse burada bir hatırlatma yeter."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Üretici-tüketici, adımların girişi ve Adım 2 (uzun çizgi: yazının tamamı)",
+   "alinti": "Kontrolü if ile yaparsan şu iz seni kırar: bir tüketici tampon boş olduğu için uyur",
+   "sorun": "“İz seni kırar” ve “bir hata kırılacak” İngilizceden kalma söyleyişler; okur önce cümleyi çözmek zorunda kalıyor. Yan açıklamaların çoğu da uzun çizgiyle araya sokulmuş; ortası çizgiyle bölünen cümleler var.",
+   "kanit": "Sayım (kod, tablo, görsel ve kaynakça dışında): yaklaşık 2.400 sözcükte 33 uzun çizgi.",
+   "oneri": "“Koşulu `if` ile denetlersen şu sırada bozulur:” ve “her deneme bir öncekinin kaçırdığını gösterecek”. Çizgiyle eklenen açıklama önemliyse kendi cümlesi olsun, değilse çıksın."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "dusuk",
+   "yer": "Üretici-tüketici, Adım 3",
+   "alinti": "İki tüketici ve bir üretici düşün, tampon da tek hücreli olsun",
+   "sorun": "Hatanın neden üç iş parçacığıyla gösterildiği söylenmiyor. Okur, tek üretici ve tek tüketiciyle denediği kod çalışınca tek koşul değişkeninin yettiğini sanabilir.",
+   "kanit": "kosul.py, kosul2.py: MAX = 1'de 2 iş parçacığıyla donma yok, 3 ile var. MAX = 2'de 4 ile yok, 5 ile var. MAX = 3'te 6 ile yok, 7 ile var.",
+   "oneri": "“Tek üretici ve tek tüketiciyle bu hata çıkmaz, çünkü bekleyen hep karşı taraftır. Denediğim boylarda donma, iş parçacığı sayısı tamponun iki katını geçince başladı; küçük denemede çalışan kod bu yüzden büyükte donabilir.”"
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "dusuk",
+   "yer": "Üretici-tüketici, kaba kuvvet paragrafı ve Şekil 1",
+   "alinti": "kilit en dıştayken erişilebilir 14 durumun ikisi kilitlenmedir",
+   "sorun": "Sayı, metinde yazmayan bir ayrıntıya bağlı. 14, `V(mutex)`in hâlâ `V(dolu)`dan önce geldiği sürümden çıkıyor; orada kilit başta en dışta, sonda değil. Kilidi gerçekten en dışa koyan okur 12 bulur ve yanlış yaptığını sanır. Kilitlenme sayısı iki sürümde de 2.",
+   "kanit": "İki ayrı program (sem.py ile son.js) aynı sonucu veriyor: `V(mutex)` önce 14 durum, 2 kilitlenme; `V(mutex)` en sonda 12 durum, 2 kilitlenme. `koy` ve `al` ayrı adım sayılmazsa sırayla 12 ve 10; kilit içteyken 10 yerine 8.",
+   "oneri": "En temizi, kilidi gerçekten en dışta tutan sürümün sayısını vermek: “12 durumun ikisi kilitlenmedir”. Model cümlesine “`koy` ve `al` ayrı birer adımdır” eklensin. Şekil 1'in altındaki 14 ve alt metni aynı sayıya çekilsin."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Üretici-tüketici, metin, kod ve Şekil 1",
+   "alinti": "tampon doluyken üretici mutexi tutup bosu bekler, tüketici mutexi bekler",
+   "sorun": "Aynı değişken metinde ve şekilde `boş`, `sayaç`; kodda ve Adım 4'te `bos`, `sayac` diye yazılıyor. “`bos`u” gibi ekli biçimler okunmuyor.",
+   "kanit": "Yazının 39 ve 47. satırlarında `sayaç`, `boş`; 54, 55, 57 ve 61. satırlarında `sayac`, `bos`.",
+   "oneri": "Tek yazım seçilsin; koşul değişkenlerinin adı `boş_yer_var`, `öğe_var` gibi beklenen koşulu söylerse kimin neyi beklediği koddan okunur. Şekil 1'deki adlar da uysun."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Üretici-tüketici, Adım 4'ün son paragrafı",
+   "alinti": "Altmış yıllık bu cümle, mülakatta \"neden bu sıra?\" sorusunun tam cevabıdır",
+   "sorun": "Yüksek lisansta sözlü mülakat yok. “Tam cevap” da değil: Dijkstra nedeni okura alıştırma olarak bırakmış, nedeni söyleyen yazının kendisi.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026). EWD 123 §4.1 (https://www.cs.utexas.edu/~EWD/transcriptions/EWD01xx/EWD123.html): iki cümle okura bırakılan a ve b alıştırmaları.",
+   "oneri": "“Dijkstra 1965'te aynı farkı okura alıştırma olarak bırakmıştı: üreticide V'lerin sırası önemsiz, tüketicide P'lerin sırası esastır. Nedeni, artırmanın kimseyi bekletmemesi, azaltmanın bekletebilmesidir.” Ardından yukarıda önerilen genel kural gelsin."
+  },
+  {
+   "tur": "sekil_kusuru",
+   "onem": "dusuk",
+   "yer": "Şekil 1 (sinirli-tampon.svg)",
+   "alinti": "Dört adımlı kuruluş: her adım bir hatayı kırar, sonuncusu sırayla ilgilidir",
+   "sorun": "Şekilde dört adım yok: solda tampon ve bekleme koşulları, sağda yalnız 3. ve 4. adımın izi var, onlar da kutu içinde cümle. Dördüncü adım öncekilerin üstüne gelen bir düzeltme de değil, semaforla ikinci bir kuruluş.",
+   "kanit": "SVG'nin sağ panelinde iki dikdörtgen ve yazı var; kimin ne zaman uyuduğunu gösteren hiçbir öğe yok. Sol panel doğru: MAX = 4, sayaç = 2 iken al = 0, koy = 2.",
+   "oneri": "Başlık gösterdiğini söylesin: “Şekil 1 — Sınırlı tampon ve onu donduran iki hata”. Sağ üst kutu, Adım 3 izini adım adım küçük bir tabloya çevirirse (kim, ne yaptı, sayaç, kim uyuyor) okur donmayı gözüyle izler."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "İki Sesli anlat kutusu",
+   "alinti": "iki tipik hatayı anlat. Doksan saniye. … en basit düzeltme nedir? Doksan saniye.",
+   "sorun": "Süre tutulan sözlü cevap, yüksek lisansta kalkan sınavın biçimi.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026); sözlü yalnız doktorada (https://cmpe.bogazici.edu.tr/graduate/phd-program/).",
+   "oneri": "Kutular çıksın; içlerindeki yaşayan parçalar “kaliplar” bölümünde yazılı."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Birini mi uyandırmalı, hepsini mi?, 2. paragraf",
+   "alinti": "yerin hâlâ yetmediğini görür, yeniden uyar — ve 10 bayt bekleyen sonsuza kadar uyumaya devam eder",
+   "sorun": "“Uyar” yazım hatası, “uyur” olmalı; bu hâliyle “uyanır” diye okunuyor. “Sonsuza kadar” da fazla: sonraki bir bildirim onu uyandırabilir. Asıl kayıp, yeterli yer boş dururken uyumasıdır.",
+   "kanit": "İzdeki sayılar: 50 bayt boşta, 10 bayt isteyen uyuyor. Sonraki `serbest_bırak` çağrısı yeni bir bildirim yapar.",
+   "oneri": "“Uyanan, yerin yetmediğini görür ve yeniden uyur. 10 bayt isteyen ise 50 bayt boş dururken uyumayı sürdürür; bir daha bildirim gelmezse hiç uyanmaz.”"
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "dusuk",
+   "yer": "Birini mi uyandırmalı, hepsini mi?, son paragraf",
+   "alinti": "tek bir bildirimle iki iş parçacığı birden uyanabilir. Buna sahte uyanma (spurious wakeup) denir",
+   "sorun": "Tanım dar kalıyor: hiç bildirim yapılmadan uyanmak da sahte uyanmadır. Okur, kimse bildirmediyse kimsenin uyanmayacağını sanar.",
+   "kanit": "Java 21 `Object.wait` (https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html): iş parçacığı bildirim, kesme ya da süre dolması olmadan da uyanabilir. POSIX `pthread_cond_signal` (https://pubs.opengroup.org/onlinepubs/9799919799/functions/pthread_cond_signal.html): tek bildirimle birden çok iş parçacığının uyanması aynı adla anılıyor.",
+   "oneri": "“Beklenen koşul sağlanmadan uyanmaya sahte uyanma denir. POSIX'te tek bildirim birden çok iş parçacığını uyandırabilir; Java'da iş parçacığı bildirim olmadan da uyanabilir. `while` ikisine karşı da korur.”"
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Okuyucu-yazar, 4. paragraf",
+   "alinti": "Canlılık tarafında ise açık bir kusur vardır ve mülakat sorusu da buradadır",
+   "sorun": "Sözlü sınavı bugünkü kural gibi anıyor; cümleye bir şey katmıyor.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026).",
+   "oneri": "“Canlılık tarafında ise açık bir kusur var: okuyucular yazarı aç bırakabilir.”"
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "dusuk",
+   "yer": "Okuyucu-yazar, son paragraf",
+   "alinti": "Karmaşıklık makalesinden beri tekrarladığımız refleks burada da geçerli: önce basit çözümü ölç, sonra karmaşığa geç.",
+   "sorun": "Karmaşıklık yazısı bunu söylemiyor; tersine, süre tutmanın algoritmayı ölçmediğini anlatıyor. “Daha yavaş kalabilir” sözünün nedeni de sayıya dökülmemiş.",
+   "kanit": "Serideki tek “önce basit” burada (grep). Yazının kurulumunda her okuma en az 4 semafor işlemi yapar, içeride tek başınaysa 6; sıradan kilitte 2. Öğüdün asıl yeri OSTEP 31. bölüm (https://pages.cs.wisc.edu/~remzi/OSTEP/threads-sema.pdf).",
+   "oneri": "“Her okuma dört semafor işlemi yapar, sıradan kilitte iki. Okunan iş kısaysa birlikte okumanın kazancı bu farkı karşılamayabilir; önce sıradan kilidi ölç.” Karmaşıklık göndermesi çıksın; yalnız BOUN 9'a böyle bir cümle eklenirse kalabilir."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "dusuk",
+   "yer": "Yemek yiyen filozoflar, 2. paragraf",
+   "alinti": "beş filozof da aynı anda acıkırsa her biri solundaki çatalı kapar ve grup sonsuza kadar donar",
+   "sorun": "Beşinin birden acıkması yetmez; her biri solundakini almış, daha hiçbiri sağdakine uzanmamış olmalı. Cümle hatayı kaçınılmaz gösterdiği için okur, deneyip donmadığını görünce kodunu doğru sanabilir. Oysa bu türden hataların tehlikesi seyrek görülmeleridir.",
+   "kanit": "filozof_kosu.py, gerçek iş parçacıklarıyla 20'şer koşu: naif çözüm kişi başı 10 öğünde hiç, 200 öğünde 11, 2.000 öğünde 20 koşuda kilitlendi. Ters sıralı çözüm hiçbirinde kilitlenmedi.",
+   "oneri": "“Beşi de acıkıp her biri, sağdakine uzanmadan önce solundakini kaparsa grup sonsuza kadar donar.” Ardından bir cümle: “Bu sıra seyrek denk gelir. Kişi başı 10 öğünlük 20 denememin hiçbirinde kilitlenme olmadı, 2.000 öğünde hepsinde oldu; bu yüzden savunma denemeye değil, ispata dayanır.” Taramanın neden yapıldığı da böylece anlaşılır."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Üç problem, tek tablo, ilk cümle",
+   "alinti": "Üç problemin öğrettiğini yan yana koymak, mülakatta hangi sorunun neyi ölçtüğünü de gösterir.",
+   "sorun": "Aynı eskimiş varsayım; üstelik tablonun ne yapacağını duyuruyor.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026).",
+   "oneri": "Cümle çıksın, bölüm doğrudan tabloyla açılsın."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "dusuk",
+   "yer": "Mülakatta nasıl görünür, altıncı hata",
+   "alinti": "kilitlenmede kimse ilerleyemez, açlıkta sistem ilerler ama biri hep dışarıda kalır",
+   "sorun": "Filozoflarda beşi birden kilitlendiği için doğru görünüyor. Genelde yalnız birbirini bekleyenler donar, programın kalanı çalışmayı sürdürebilir. Okur “sistem iş yapıyor, demek ki kilitlenme yok” diye düşünebilir.",
+   "kanit": "Dersin kullandığı 9. baskının slaytı (https://www.os-book.com/OS9/slide-dir/PDF-dir/ch5.pdf, 5.30) kilitlenmeyi iki ya da daha çok sürecin, ancak bekleyenlerden birinin yol açabileceği bir olayı süresiz beklemesi diye tanımlıyor; bütün programın durmasını istemiyor.",
+   "oneri": "Ayrım filozoflar bölümüne taşınırken: “Kilitlenmede birbirini bekleyenlerin hiçbiri bir daha ilerleyemez. Açlıkta bekleyenin önü açılıp durur, ama sıra her seferinde başkasına gider.”"
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Mülakatta nasıl görünür, son paragraf",
+   "alinti": "İngilizce karşılıklar hazır olmalıdır: safety property, liveness property, producer-consumer",
+   "sorun": "On yedi terimlik liste sözlü sınav hazırlığı gibi duruyor. Dokuzu yazının anlatımında hiç geçmiyor; okur onları ilk kez burada, neyin adı olduğu yazmadan görüyor.",
+   "kanit": "Kaynakça dışındaki metinde olmayanlar: producer-consumer, circular buffer, condition variable, signal / wait, broadcast, starvation, dining philosophers, wait-for cycle, lock ordering.",
+   "oneri": "Liste çıksın. Bu dokuz ad, kavram ilk geçtiğinde parantezle verilsin; öteki sekizi zaten öyle verilmiş."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "dusuk",
+   "yer": "Sırada ne var, 2. paragraf",
+   "alinti": "graf algoritmaları makalesindeki döngü tespiti ise beklenenler grafında bire bir işe yarayacak",
+   "sorun": "“Beklenenler grafı” ilk kez, tanımsız olarak burada geçiyor; filozoflar bölümünde aynı graf “kimin çatalını bekliyorum” diye anlatılmıştı. Gönderme de yanlış yazıya gidiyor.",
+   "kanit": "Döngü tespiti BOUN 23'te (MST ve en kısa yollar) yok; BOUN 16'da (BFS ve DFS) 121. satırda var.",
+   "oneri": "Ad, graf filozoflarda ilk kurulduğunda verilsin: “Her bekleyenden, beklediği şeyi tutana bir ok çiz; buna beklenenler grafı (wait-for graph) denir.” BOUN 31 adı bu yazıdan biliyor, BOUN 39 “bekleme grafı” diyor; seri tek ad seçmeli. Buradaki gönderme çıksın ya da “graf temsilleri makalesindeki döngü tespiti” olsun."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "dusuk",
+   "yer": "Kaynakça, Lamport 1977 maddesi",
+   "alinti": "üretici-tüketici programı üzerinde kilitlenmesizliğin bir canlılık özelliği olarak ispatlanması",
+   "sorun": "Kaynak “kilitlenme olmaz” diye başlıyor ama ispatladığı şeyi hemen daraltıyor: iki taraf hiç durmaz. Not yalnız ilk sözü aktardığı için, kilitlenmesizliği topluca canlılık sayan cümleye dayanak oluyor.",
+   "kanit": "https://lamport.azurewebsites.net/pubs/proving.pdf, s. 135: ispatlanan, gönderilen ve alınan ileti sayılarının istenildiği kadar büyümesi. s. 142: Owicki'nin, süreçlerin hepsinin aynı anda beklemediğini gösteren ispatı canlılık ispatı sayılmıyor.",
+   "oneri": "“…üretici ile tüketicinin hiç durmadığının (gönderilen ve alınan ileti sayısı sınırsız büyür) bir canlılık özelliği olarak ispatlanması” yazılsın. Kilitlenmesizliğin güvenlik sayıldığı yer için Owicki ve Lamport 1982 ile Alpern ve Schneider 1985 kaynakçaya eklensin."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Kaynakça, Silberschatz ve CMPE322 maddeleri",
+   "alinti": "7.1 Classic Problems of Synchronization, 7.2 Synchronization within the Kernel, 7.3 POSIX Synchronization, 7.5 Alternative Approaches",
+   "sorun": "Numaralar 10. baskının. Dersin 2026/2027 güz izlencesi 9. baskıyı veriyor; elinde o baskı olan okur 7. bölümü açınca kilitlenmeyi bulur.",
+   "kanit": "İzlence (https://registration.bogazici.edu.tr/backend/api/dersler/syllabus/7558, erişim 23 Aralık 2026, durumu taslak): kitap Silberschatz, 9. baskı. 9. baskının içindekiler tablosu (https://www.os-book.com/OS9/toc-dir/toc.pdf): 5.6 Semaphores, 5.7 Classic Problems of Synchronization, 5.8 Monitors; 7. bölüm Deadlocks. Ayrı bir Liveness başlığı yok.",
+   "oneri": "9. baskı karşılığı eklensin: 5.6–5.8. “Canlılık 10. baskıda 6.8'dedir, 9. baskının içindekiler tablosunda ayrı başlığı yoktur” notu düşülsün."
+  }
+ ],
+ "hesaplar": [
+  {
+   "alinti": "Ama kilit tek başına problemi çözmez: tampon doluyken üreticiye ne yapacağını söylemez.",
+   "yeniden": "Kilidi bırakıp yeniden deneyen sürüm (donerek.py; 1 üretici, 2 tüketici, MAX = 1) 2.000 öğeyi hatasız taşıdı; bu makinede 144.777 boş tur attı. Çözüyor, ama işlemciyi yakıyor.",
+   "sonuc": "yanlis"
+  },
+  {
+   "alinti": "araya ikinci bir tüketici girip tek öğeyi alır; ilk tüketici sonunda çalışınca boş tampondan almaya kalkar",
+   "yeniden": "kosul.py, `if`, iki koşul değişkeni, 1 üretici, 2 tüketici, MAX = 1: program aynı izi buldu, sayaç −1 oldu. Tek tüketiciyle 28 durumda hata yok.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Üçü de uykudadır ve program ilerlemez — bir canlılık ihlali",
+   "yeniden": "`while`, tek koşul değişkeni, 1 üretici, 2 tüketici, MAX = 1: 137 durumdan birinde üçü de uyuyor ve oradan çıkış yok.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Böylece bir tüketici asla bir tüketiciyi uyandıramaz.",
+   "yeniden": "Tüketicinin bildirimi yalnız üreticilerin beklediği kuyruğa gidiyor. 1 üretici, 2 tüketici, MAX = 1: 124 durumda üçünün birden uyuduğu durum yok.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Kilit en içteyken erişilebilir 10 durumun hiçbirinde iki iş parçacığı da bloke değil",
+   "yeniden": "İki ayrı program (Python sem.py, Node son.js): 1 üretici, 1 tüketici, MAX = 1, `koy` ve `al` ayrı adım. 10 durum, 0 kilitlenme.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "kilit en dıştayken erişilebilir 14 durumun ikisi kilitlenmedir",
+   "yeniden": "`V(mutex)` `V(dolu)`dan önceyse 14 durum, en sondaysa 12; ikisinde de 2 kilitlenme. Metin hangisini saydığını yazmıyor.",
+   "sonuc": "belirsiz"
+  },
+  {
+   "alinti": "tampon doluyken üretici mutexi tutup bosu bekler, tüketici mutexi bekler",
+   "yeniden": "Taramanın bulduğu iki kilitlenmede (bos, dolu, mutex) değerleri (1, 0, 0) ve (0, 1, 0). İlkinde boş tamponda tüketici, ikincisinde dolu tamponda üretici kilidi tutuyor.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "üreticideki iki V işleminin sırası önemsizdir, tüketicideki iki P işleminin sırası ise esastır",
+   "yeniden": "Kilidin içte olduğu çözümde V'lerin yeri değişince 12 durum, 0 kilitlenme. Yalnız tüketicinin P'leri yer değiştirince 1 kilitlenme.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Altmış yıllık bu cümle, mülakatta \"neden bu sıra?\" sorusunun tam cevabıdır",
+   "yeniden": "2026 − 1965 = 61 yıl; süre doğru. “Tam cevap” kısmı bulgularda.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "bekleten bir işlemi kilidi tutarken yapmak kilitlenme üretir",
+   "yeniden": "Karşı örnek yazının içinde: okuyucu-yazarda ilk okuyucu 16 durumda tam bunu yapıyor, 159 durumda kilitlenme 0.",
+   "sonuc": "yanlis"
+  },
+  {
+   "alinti": "al indisi birinci, koy indisi üçüncü hücreyi gösterir",
+   "yeniden": "al = 0 ve sayaç = 2 iken koy = (0 + 2) mod 4 = 2, yani üçüncü hücre. Dolu hücreler 0 ve 1.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Doğru cevap 10 bayt bekleyendir, ama bildirim çağrısı kimin neyi beklediğini bilmez",
+   "yeniden": "50 ≥ 10 olduğu için 10 isteyen ilerleyebilir; 50 < 100 olduğu için öteki ilerleyemez.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "10 bayt bekleyen sonsuza kadar uyumaya devam eder",
+   "yeniden": "Ancak bir daha hiç bildirim gelmezse. Sonraki bir `serbest_bırak` onu uyandırabilir.",
+   "sonuc": "belirsiz"
+  },
+  {
+   "alinti": "yazar yazarken hiçbir okuyucu içeride değildir",
+   "yeniden": "okuyucu.py: 2 okuyucu ve 1 yazarda 159, 2 ve 2'de 445, 3 ve 1'de 1.174 durum. Okuyucu ile yazar ya da iki yazar hiçbirinde birlikte değil.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Okuyucu akışı hiç kesilmezse sayaç sıfıra hiç inmez ve bekleyen yazar hiç giremez",
+   "yeniden": "oncelik.py: 2 okuyucu ve 1 yazarda, yazar beklerken okuyucuların sonsuz döndüğü bir döngü var. Tek okuyucuyla yok (1 okuyucu, 2 yazar, 73 durum).",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "sayaç bakımı ve ek semaforlar yüzünden basit bir kilitten daha yavaş kalabilir",
+   "yeniden": "İşlem sayımı: okuma başına 4 semafor işlemi, içeride tek okuyucuyken 6; sıradan kilitte 2.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "beş filozof da aynı anda acıkırsa her biri solundaki çatalı kapar ve grup sonsuza kadar donar",
+   "yeniden": "Olabilir, zorunlu değil. Gerçek iş parçacıklarıyla 20'şer koşu: kişi başı 10 öğünde 0, 200 öğünde 11, 2.000 öğünde 20 kilitlenme.",
+   "sonuc": "belirsiz"
+  },
+  {
+   "alinti": "82 erişilebilir durum var ve içlerinden biri beklenen felaket",
+   "yeniden": "Yazının modeli yeniden yazıldı (filozof.py): 82 durum, 1 kilitlenme; o da beşinin birden birer çatal tuttuğu durum.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "erişilebilir 70 durumun hiçbirinde böyle bir tıkanma yok",
+   "yeniden": "Aynı model, P4 ters sırada: 70 durum, 0 kilitlenme. 32 sol-sağ atamasının yalnız ikisinde (hepsi sol, hepsi sağ) kilitlenme var.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "İki kurulumda da aynı anda en fazla iki filozof yiyebiliyor",
+   "yeniden": "⌊5 / 2⌋ = 2. Taramada da naif, ters sıralı ve iki çatalı birden alan kurulumda en çok 2.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Tek bir filozofun sırasını ters çevirmek, o kenarın yönünü ters çevirir",
+   "yeniden": "Ters sıralı kurulumda eski yöndeki P4→P0 oku 24 durumda, P0→P4 oku 29 durumda var. Şekildeki beş ok hiçbir durumda birlikte yok.",
+   "sonuc": "yanlis"
+  },
+  {
+   "alinti": "O kurulumda erişilebilir durum sayısı 11'e düşüyor",
+   "yeniden": "1 (kimse yemiyor) + 5 (biri yiyor) + 5 (komşu olmayan iki kişi yiyor) = 11; taramada da 11, kilitlenme 0.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "bir filozof iki komşusunun iş birliğiyle açlıktan ölebilir",
+   "yeniden": "aclik.py: Dijkstra'nın çözümünde böyle bir döngü var; en güçlü adalet varsayımı da onu bozmuyor.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "açlıksızlık kilitlenmesizliği de içerir, ama kilitlenmesizliği sağlamak açlıksızlığı sağlamaz",
+   "yeniden": "İsteyen herkes sonunda giriyorsa herkesin sonsuza kadar beklediği bir duruma girilmiş olamaz. Tersine örnek: Dijkstra'nın çözümünde kilitlenme yok, açlık var.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "iki komşusu sırayla yiyerek bir filozofu sonsuza kadar bekletebilir",
+   "yeniden": "Ters sıra, çatal bekleyene devrediliyor, 534 durum: açlık döngüsü yok. Dijkstra'nın çözümü, 61 durum: var. Yani cümle Dijkstra'nınki için doğru, burada anlatılan için yanlış.",
+   "sonuc": "yanlis"
+  },
+  {
+   "alinti": "Karşı taraf ilerledikçe bekleyen eninde sonunda uyanır",
+   "yeniden": "İki koşul değişkenli doğru çözümde, 1 üretici ve 2 tüketiciyle bir tüketicinin hep uyuduğu döngü var (aclik_kd.py). Kuyruk ve kilit sıralıyken bile her uyanışında öğeyi kaptırdığı döngü var (fifo_kd.py).",
+   "sonuc": "yanlis"
+  },
+  {
+   "alinti": "Hiç kimseyi hiçbir yere sokmayan bir çözüm bütün güvenlik özelliklerini sağlar",
+   "yeniden": "Kimse içeri girmezse tablodaki üç güvenlik özelliği de bozulamaz. Ters yönü de doğru: bütün beklemeler silinirse kimse beklemez, bozulan veri olur.",
+   "sonuc": "dogru"
+  }
+ ],
+ "iddialar": [
+  {
+   "alinti": "İkisini ispatlamanın teknikleri de birbirinden farklıdır.",
+   "kaynak": "https://lamport.azurewebsites.net/pubs/proving.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "Lamport 1977, s. 125 aynı şeyi söylüyor ve iki tekniği ayrı bölümlerde anlatıyor. Hangi teknikler olduğunu Alpern ve Schneider 1985 (https://www.cs.cornell.edu/fbs/publications/DefLiveness.pdf) adıyla veriyor: güvenlikte değişmezlik, canlılıkta iyi sıralama. erişim 23 Aralık 2026."
+  },
+  {
+   "alinti": "tek süreçli bir programın kısmi doğruluğu bir güvenlik özelliğidir",
+   "kaynak": "https://lamport.azurewebsites.net/pubs/proving.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "s. 125: kısmi doğruluk güvenlik, doğru girdiyle programın sonlanması canlılık örneği. erişim 23 Aralık 2026."
+  },
+  {
+   "alinti": "kilitlenmesizlik ve açlıksızlık birer canlılık özelliğidir",
+   "kaynak": "https://lamport.azurewebsites.net/pubs/liveness.pdf",
+   "durum": "yanlis",
+   "bulgu": "s. 480 kilitlenmenin yokluğunu güvenlik, livelock'un yokluğunu canlılık sayıyor; s. 456'daki güvenlik listesinde de var. Açlıksızlık kısmı doğru. Kilit kitaplarındaki ikinci anlam (isteyen varsa sonunda biri girer, https://cs.nyu.edu/wies/teaching/ppc-14/material/lecture02.pdf) canlılıktır; yazı bu anlamı kastettiğini söylemiyor ve taraması onu göstermiyor. erişim 23 Aralık 2026."
+  },
+  {
+   "alinti": "Kabuğa grep foo dosya.txt | wc -l yazdığında iki süreç eşzamanlı koşar",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-cv.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "OSTEP 30. bölüm aynı örneği veriyor: `grep` üretici, `wc` tüketici, aradaki boru çekirdekte sınırlı tampon. erişim 23 Aralık 2026."
+  },
+  {
+   "alinti": "tampon da tek hücreli olsun (MAX = 1; kaynaktaki iz de böyledir)",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-cv.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "Şekil 30.11: tek hücreli tampon, iki tüketici, bir üretici; iz üçünün de uyumasıyla bitiyor. erişim 23 Aralık 2026."
+  },
+  {
+   "alinti": "Semafor bu problem için icat edilmişti; üç semafor yeter.",
+   "kaynak": "https://www.cs.utexas.edu/~EWD/transcriptions/EWD13xx/EWD1303.html",
+   "durum": "dogrulandi",
+   "bulgu": "Dijkstra, P ve V'yi bilgisayar ile yazıcının tek karakterlik çıkış yazmacında birbirini beklemesinden çıkardığını anlatıyor: biri yazmaç boşalsın diye, öteki dolsun diye bekler. İlk semaforlar bu yüzden ikiliydi; sayan hâlini Scholten önerdi, yazmaç da herhangi boyda tampona döndü. OSTEP 30. bölüm de genelleştirilmiş semaforu bu probleme bağlıyor. Bu kaynak yazının kaynakçasında yok, eklenebilir. erişim 23 Aralık 2026."
+  },
+  {
+   "alinti": "Dijkstra 1965'te bu çözümün sınırsız tamponlu hâlini",
+   "kaynak": "https://www.cs.utexas.edu/~EWD/transcriptions/EWD01xx/EWD123.html",
+   "durum": "dogrulandi",
+   "bulgu": "§4.1: sınırsız tampon, bir genel ve bir ikili semafor, okura bırakılan a ve b alıştırmaları. Sınırlı tampon §4.3'te, üçüncü semaforla ve yorumsuz. erişim 23 Aralık 2026."
+  },
+  {
+   "alinti": "Bu desene kapsayıcı koşul (covering condition) denir.",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-cv.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "30. bölümün “Covering Conditions” kısmı: 100 ve 10 bayt isteyen iki iş parçacığı, 50 baytlık serbest bırakma. Ad Lampson ve Redell'den. Hepsini uyandırmaya muhtaç kalmanın çoğu kez hata belirtisi olduğu uyarısı da aynı yerde. erişim 23 Aralık 2026."
+  },
+  {
+   "alinti": "Bazı iş parçacığı kütüphanelerinde tek bir bildirimle iki iş parçacığı birden uyanabilir.",
+   "kaynak": "https://pubs.opengroup.org/onlinepubs/9799919799/functions/pthread_cond_signal.html",
+   "durum": "dogrulandi",
+   "bulgu": "POSIX.1-2024 `pthread_cond_signal` bunu sahte uyanma diye anıyor. Tanım yine de dar: Java 21 `Object.wait` (https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html) bildirim olmadan uyanmaya da aynı adı veriyor. erişim 23 Aralık 2026."
+  },
+  {
+   "alinti": "mülakat sorusu da buradadır: okuyucular yazarı aç bırakabilir",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-sema.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "OSTEP 31. bölüm. Kitabın 10. baskısının resmî slaytı da (https://www.os-book.com/OS10/slide-dir/PPTX-dir/ch7.pptx, 11. slayt) bu çözümde yazarın hiç yazamayabileceğini söylüyor. erişim 23 Aralık 2026."
+  },
+  {
+   "alinti": "basit bir kilitten daha yavaş kalabilir",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-sema.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "31. bölüm: okuyucu-yazar kilitleri çoğu zaman ek yük getirir, basit ve hızlı kilitlere göre kazanç sağlamayabilir. “Önce basit olanı dene” öğüdü de orada; karmaşıklık yazısında yok. erişim 23 Aralık 2026."
+  },
+  {
+   "alinti": "Dijkstra bu duruma ölümcül kucaklaşma (deadly embrace) adını vermişti",
+   "kaynak": "https://www.cs.utexas.edu/~EWD/transcriptions/EWD03xx/EWD310.html",
+   "durum": "dogrulandi",
+   "bulgu": "EWD 310 naif çözümü bu adla reddediyor; EWD 123 de aynı adı kullanıyor. erişim 23 Aralık 2026."
+  },
+  {
+   "alinti": "Dijkstra'nın andığı bir başka yol, iki çatalı tek bir bölünmez işlemle almaktır",
+   "kaynak": "https://www.cs.utexas.edu/~EWD/transcriptions/EWD03xx/EWD310.html",
+   "durum": "dogrulandi",
+   "bulgu": "Paralel P anılıyor ama kullanılmıyor. Gerekçelerden biri, bu yolda tek tek filozofların aç kalmasını önlemenin kendiliğinden bir yolunu görememeleri. Yazı bu bedeli aktarmıyor. erişim 23 Aralık 2026."
+  },
+  {
+   "alinti": "Ders kitabı anlatımı, asimetrik sırayı \"Dijkstra'nın kendi çözümü\" olarak sunar",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-sema.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "OSTEP 31. bölüm ters sırayı Dijkstra'ya bağlıyor. EWD 310'da verilen çözüm durum değişkenli olan. erişim 23 Aralık 2026."
+  },
+  {
+   "alinti": "bu kurulum kilitlenmeden bağışıktır ama bir filozof iki komşusunun iş birliğiyle açlıktan ölebilir",
+   "kaynak": "https://www.cs.utexas.edu/~EWD/transcriptions/EWD03xx/EWD310.html",
+   "durum": "dogrulandi",
+   "bulgu": "Aynı paragrafta “çok aç” durumu eklenerek düzeltilebileceği de yazıyor. erişim 23 Aralık 2026."
+  },
+  {
+   "alinti": "Bu üç problemde iyi cevap çözümü yazmakla kalmaz",
+   "kaynak": "https://cmpe.bogazici.edu.tr/graduate/ms-program/",
+   "durum": "eskimis",
+   "bulgu": "Bölümün varsaydığı sözlü sınav yüksek lisansta yok; bütün adaylar yazılı bilimsel sınava giriyor. Doktorada sözlüye yazılıyı geçen giriyor (https://cmpe.bogazici.edu.tr/graduate/phd-program/). erişim 23 Aralık 2026."
+  },
+  {
+   "alinti": "üretici-tüketici programı üzerinde kilitlenmesizliğin bir canlılık özelliği olarak ispatlanması",
+   "kaynak": "https://lamport.azurewebsites.net/pubs/proving.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "s. 135'te böyle başlıyor, ama ispatlanan şey ilerleme: gönderilen ve alınan ileti sayıları sınırsız büyür. Not bu daraltmayı aktarmıyor. erişim 23 Aralık 2026."
+  },
+  {
+   "alinti": "Operating Systems: Three Easy Pieces, Chapter 30: Condition Variables … Arpaci-Dusseau Books, Sürüm 1.10.",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/",
+   "durum": "dogrulandi",
+   "bulgu": "Sitede bugün de sürüm 1.10 (Kasım 2023) var. erişim 23 Aralık 2026."
+  },
+  {
+   "alinti": "7.1 Classic Problems of Synchronization, 7.2 Synchronization within the Kernel",
+   "kaynak": "https://www.os-book.com/OS10/toc-dir/toc.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "10. baskının içindekiler tablosunda 7.1, 7.2, 7.3, 7.5 ve 6.8 (Liveness) yerinde. Dersin izlencesi ise 9. baskıyı veriyor; orada karşılıkları 5.6–5.8 (https://www.os-book.com/OS9/toc-dir/toc.pdf). erişim 23 Aralık 2026."
+  },
+  {
+   "alinti": "katalog tanımındaki \"process synchronization, critical section problem\" ifadesidir",
+   "kaynak": "https://cmpe.bogazici.edu.tr/courses/cmpe322/",
+   "durum": "dogrulandi",
+   "bulgu": "İfade ders sayfasında bugün de var. erişim 23 Aralık 2026."
+  }
+ ],
+ "kaliplar": [
+  {
+   "tur": "giris_hatirlatmasi",
+   "yer": "Neyi ispatlamaya çalışıyoruz?, 1. paragraf",
+   "alinti": "Önceki makale üç ilkel verdi: kilit, semafor, koşul değişkeni.",
+   "karar": "Çıksın. Yerine çözülecek bir durum: “Tek hücreli bir tampon, bir üretici, iki tüketici. Paylaşılan her şeye kilit altında dokunuluyor, veri hiç bozulmuyor. Yine de bir süre sonra üçü birden uyuyor ve program duruyor. Kilit tamamsa eksik olan ne?”",
+   "neden": "Paragraf senkronizasyon yazısının kapanışını yineliyor. Bu durum ise iki sözü kendiliğinden gerektiriyor: veri bozulmadı, birinci söz tutuldu; program durdu, ikincisi tutulmadı."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Neyi ispatlamaya çalışıyoruz?, 2. paragraf",
+   "alinti": "Ama önce ispatın neye benzediğini adlandıralım.",
+   "karar": "Çıksın.",
+   "neden": "Girişteki durumdan sonra iki tanım doğrudan gelebilir."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Neyi ispatlamaya çalışıyoruz?, 4. paragraf",
+   "alinti": "Koruma ve güvenlik konusunun kendi makalesi geldiğinde ayrımı hatırlamak gerekecek.",
+   "karar": "Çıksın; paragrafın ilk cümlesi kalsın.",
+   "neden": "İlk cümleye BOUN 34 ve 35 dayanıyor. Bu cümle okura yalnız ödev veriyor."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Üretici-tüketici, adımların girişi",
+   "alinti": "Çözümü tek hamlede yazmak yerine, dört adımda kuralım; her adımda bir hata kırılacak.",
+   "karar": "Kısalsın: “Doğru çözüme üç denemeyle varalım, sonra aynı işi semaforla yapalım.”",
+   "neden": "Yol tarifi burada işe yarıyor. Yeni hâli, dördüncü adımın önceki üçünün düzeltmesi değil ayrı bir kuruluş olduğunu da söylüyor."
+  },
+  {
+   "tur": "yapay_merak",
+   "yer": "Üretici-tüketici, Adım 4'ün son paragrafı",
+   "alinti": "İlginç olan, aynı uyarının problemi ortaya atan metinde de bulunmasıdır.",
+   "karar": "Çıksın; Dijkstra'nın iki cümlesi ve nedeni kalsın.",
+   "neden": "“İlginç olan” okura neyin önemli olduğunu söylemiyor. Önemli olan, artırmanın kimseyi bekletmemesi, azaltmanın bekletebilmesi."
+  },
+  {
+   "tur": "kutu",
+   "yer": "Üretici-tüketici bölümünün sonu",
+   "alinti": "Üretici-tüketici problemini koşul değişkeniyle çöz ve iki tipik hatayı anlat.",
+   "karar": "Çıksın. İçinden tek soru gövdeye taşınsın: kilit iki kodda da en dıştayken biri neden doğru, öteki neden kilitleniyor? Cevabı hemen ardından verilsin.",
+   "neden": "Kutu dört adımı baştan anlatıyor. Okurun gerçekten durup düşüneceği yer iki kodun farkı ve o soru yazıda hiç sorulmuyor."
+  },
+  {
+   "tur": "yapay_merak",
+   "yer": "Okuyucu-yazar, ilk cümle",
+   "alinti": "İkinci problem farklı bir şeyi sınar: karşılıklı dışlama her zaman gerekli midir?",
+   "karar": "Kalsın.",
+   "neden": "Yapay bir soru değil: cevabı (iki okuma birbirini bozmaz) hemen ardından geliyor ve bölümün nedenini kuruyor."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Yemek yiyen filozoflar, 3. paragraf",
+   "alinti": "Durumu göz kararıyla bırakmadım. Beş filozofun bütün erişilebilir durumlarını tarayan küçük bir program yazdım",
+   "karar": "İlk cümle çıksın; paragraf modelle başlasın.",
+   "neden": "Okura bilgi vermiyor. Modelin açıkça yazılması ise değerli, o kalsın."
+  },
+  {
+   "tur": "gereksiz_tarihce",
+   "yer": "Yemek yiyen filozoflar, 5. paragraf",
+   "alinti": "Burada bir kaynak farkını da açıkça söylemek gerekir.",
+   "karar": "Kısalsın: Dijkstra'nın çözümü gövdede çözüm olarak anlatılsın, ders kitabının ters sırayı ona bağlaması kaynakçaya tek cümleyle insin.",
+   "neden": "Okura gereken, iki çözümün neyi sağlayıp neyi sağlamadığı. Kimin neyi önerdiği tartışması bunu gölgeliyor."
+  },
+  {
+   "tur": "kutu",
+   "yer": "Yemek yiyen filozoflar bölümünün sonu",
+   "alinti": "Yemek yiyen filozoflar probleminde naif çözüm neden bozuk, en basit düzeltme nedir?",
+   "karar": "Çıksın. Yerine üç cümlelik ispat gövdeye girsin.",
+   "neden": "Kutudaki gerekçe de açlık cümlesi de yanlış (yüksek önemli bulgular); geri kalanı bölümün yinelemesi."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Üç problem, tek tablo, ilk cümle",
+   "alinti": "Üç problemin öğrettiğini yan yana koymak, mülakatta hangi sorunun neyi ölçtüğünü de gösterir.",
+   "karar": "Çıksın.",
+   "neden": "Bölüm adı ve tablo aynı şeyi gösteriyor; cümle eskimiş sınav varsayımını da taşıyor."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Üç problem, tek tablo, son cümle",
+   "alinti": "İyi bir çözümün savunması bu yüzden iki ayaklıdır ve ikinci ayak genellikle unutulan ayaktır.",
+   "karar": "Çıksın.",
+   "neden": "Girişteki iki soruyu slogan olarak yineliyor; “genellikle unutulan” için dayanak da verilmiyor."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Mülakatta nasıl görünür, 2. paragraf",
+   "alinti": "Altı tipik hata var. while yerine if yazmak",
+   "karar": "İlk üç hata çıksın. Dördüncüsü okuyucu-yazara, beşincisi ve altıncısı filozoflara, “hepsini uyandır” uyarısı kapsayıcı koşula taşınsın.",
+   "neden": "İlk üçü Adım 2, 3 ve 4'ün yinelemesi. Kalanlar kendi örneklerinin yanında daha iyi öğretir."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Mülakatta nasıl görünür, 3. paragraf",
+   "alinti": "Cevabın ikinci yarısı yoksa çözüm yarımdır.",
+   "karar": "Paragraf çıksın; girişteki aynı iki soru kalsın.",
+   "neden": "İki soru yazıda üçüncü kez duyuruluyor. Soruları yinelemek yerine her çözümde cevaplamak gerekiyor."
+  },
+  {
+   "tur": "sirada_ne_var",
+   "yer": "Sırada ne var",
+   "alinti": "Filozoflar problemi bir kapı açtı ve kapamadı.",
+   "karar": "Bir iki cümleye insin: “Masada neden, ilk istenen çatalın ortak olmasıydı. Kaynaklar ve alınma sıraları değişince kilitlenmenin hangi koşullarda doğabildiğini kilitlenme makalesi kuruyor.”",
+   "neden": "İlk paragraf, nedeni hem gösterdiğini hem söylemediğini yazarak kendisiyle çelişiyor; ikincisi sonraki yazının içindekilerini sayıyor."
+  }
+ ],
+ "sekiller": [
+  {
+   "ad": "sinirli-tampon.svg",
+   "ogrettigi": "Sol panel dairesel tamponda iki indisin ve sayacın birlikte neyi gösterdiğini (MAX = 4, sayaç = 2, al = 0, koy = 2) ve iki bekleme koşulunu gösterir. Sağ panel programı donduran iki hatayı cümleyle anlatır.",
+   "kusur": "Başlık dört adım vaat ediyor, şekilde iki hata var. Sağ paneldeki izler yalnız yazı; kimin ne zaman uyuduğu görünmüyor. Alttaki 14 sayısı metinde yazmayan bir V sırasına bağlı."
+  },
+  {
+   "ad": "filozoflar-dongusu.svg",
+   "ogrettigi": "Sol panel, herkes solundakini tutup sağındakini beklerken bekleme halkasının nasıl kapandığını gösterir; bu panel doğru.",
+   "kusur": "Sağ panel programın hiçbir anını göstermiyor: P0'dan iki ok çıkıyor ve beş ok 70 durumun hiçbirinde birlikte yok. Çatal numaraları tanımsız. Halkaya en yakın an çizilmeli: P0–P3 birer çatal tutuyor, P4'ün eli boş, 4 numaralı çatal boşta."
+  }
+ ],
+ "iyi_calisan": [
+  "Adım 2'deki `if` izi: kısa ve doğru, durum taraması da aynı izi buldu. Olayların sırası değişmesin.",
+  "Çözümü hatalı denemelerden geçerek kurmak. Okur her satırın hangi hatayı önlediğini kendisi görüyor; bu iskelet korunsun.",
+  "Semaforda yanlış sıranın anlatımı ve aynası: anlatılan iki durum, taramanın bulduğu iki kilitlenmenin ta kendisi.",
+  "Bellek ayırıcı örneği (100, 10 ve 50 bayt) ile “eşik” ve “parametre” sözcükleri; bellek yönetimi yazısı (BOUN 34) bunlara dayanıyor.",
+  "Okuyucu-yazarda “tek bir numara” anlatımı: ilk okuyucu kapıyı bütün okuyucular adına tutar, son okuyucu bırakır.",
+  "Sayıların kaynaktan değil kendi programından geldiğini söylemesi ve modeli yazması. 10, 82, 70 ve 11 aynı modelle yeniden çıktı.",
+  "“Güvenlik” sözcüğünün burada saldırıya karşı güvenlik anlamına gelmediği uyarısı; BOUN 34 ve 35 buna dayanıyor.",
+  "Kısmi doğruluk ile sonlanmadan güvenlik ile canlılığa kurulan köprü. Lamport'un kendisi de kuruyor ve okurun bildiği bir şeye yaslanıyor.",
+  "“Açlıksızlık kilitlenmesizliği de içerir, ama kilitlenmesizliği sağlamak açlıksızlığı sağlamaz” cümlesi doğru ve gerekli.",
+  "Dijkstra'nın 1971 çözümünün özgün metinden aktarılması: durum değişkeni, özel semafor, sınama yordamı, açlık uyarısı ve “çok aç” eki kaynakla örtüşüyor.",
+  "“Semafor bu problem için icat edilmişti” cümlesi doğru; Dijkstra'nın EWD 1303'teki anlatımı onu doğrudan destekliyor.",
+  "“Hiç kimseyi hiçbir yere sokmayan çözüm” örneği: tek sözün neden yetmediğini bir cümlede gösteriyor. Yanına kilitleri silen çözüm konunca tamamlanır.",
+  "En çok iki filozofun yiyebilmesinin nedenini sayarak söylemesi: beş çatal, yiyen başına iki.",
+  "Web sunucusunun iş kuyruğu ile `grep` ve `wc` örneği: problemin günlük karşılığını kısa yoldan gösteriyor."
+ ],
+ "ozet_notu": {
+  "cekirdek": [
+   "Eşzamanlı bir çözümü savunmak iki söz vermektir: kötü şey hiç olmaz, beklenen iyi şey sonunda olur. Her biri tek başına bedavadır: kimseyi içeri almayan program veriyi bozmaz, kilitleri silen program kimseyi bekletmez. İş, ikisini birlikte tutmaktır.",
+   "Birinci söz değişmezle gösterilir: beklemeden çıkan iş parçacığı kilidi tutar ve koşulu o anda doğru bulmuştur. Uyanmak koşulun sağlandığını göstermediği için denetim `while` ile yinelenir.",
+   "İkinci söz için bekleyenin önündeki işin azaldığı gösterilir. Bildirim, işi yapamayacak birine giderse herkes uyuyakalabilir; üreticilerle tüketiciler bu yüzden ayrı kuyrukta bekler. Her bekleyenin koşulu farklıysa hepsi uyandırılır.",
+   "Beklerken, seni uyandıracak olanın ihtiyaç duyduğu şeyi tutma. Koşul değişkeninde uyuyan kilidi bırakır, semaforda uyuyan elindekini tutmaya devam eder.",
+   "Filozoflarda biri çatalları ters sırayla alınca iki komşu ilk olarak aynı çatalı ister. Beşi birden birer çatal tutamaz, bekleme halkası kapanamaz.",
+   "Donmamak, herkese sıra gelmesini sağlamaz: okuyucu-yazar kilidi hiç donmaz, ama arkası kesilmeyen okuyucular yazarı sonsuza kadar bekletebilir."
+  ],
+  "ornek": "Tek hücreli tampon, bir üretici, iki tüketici, her erişim kilit altında. Koşul `if` ile denetlenirse uyanan tüketici, öğeyi ötekine kaptırıp boş tampondan almaya kalkar: kötü şey oldu. `while` bunu düzeltir. Ama herkes tek kuyrukta beklerse öğeyi alan tüketicinin bildirimi öteki tüketiciye gider ve üçü de uyur: veri sağlam, iyi şey bir daha olmayacak. Aynı örnek iki sözü de sınıyor.",
+  "sinir": "İkinci söz, hazır iş parçacığının eninde sonunda çalıştırıldığı ve bekleyenlerin hep atlanmadığı varsayımına dayanır; iki kuyruklu doğru çözümde bile belli bir tüketiciye sıra hiç gelmeyebilir. Bütün durumları saymak yalnız sayılan iş parçacığı sayısı ve tampon boyu için ispattır; sorunsuz biten bir deneme ise hiçbir şeyi ispatlamaz.",
+  "sonrakine_birak": "BOUN 31 (Kilitlenme): kilitlenmenin dört koşulu, genel kilit alma sırasının neden yettiği, bankacı algoritması ve güvenli durum, kaynak grafında döngü arama, kurtarma. Özet filozofların kendi nedenini söylesin, dört koşulu ve genel kuralı anmasın."
+ },
+ "engeller": [
+  "Dersin kitabının (Silberschatz, 9. baskı) metni açık değil. Yerine iki baskının içindekiler tabloları ve resmî slaytları okundu (9. baskı 5. bölüm, 10. baskı 6. ve 7. bölüm).",
+  "Courtois, Heymans ve Parnas 1971 (ACM) sayfası 403 verdi; aşılmadı. Hiçbir bulgu ona dayanmıyor.",
+  "C derleyicisi olmadığı için POSIX kodu çalıştırılmadı. Koşular Python iş parçacıklarıyla, taramalar Python ve Node ile yapıldı; koşu sayıları (boş tur, kilitlenen koşu) bu makineye özgüdür.",
+  "Bölüm yüksek lisans sınavından örnek soru yayımlamıyor; önerilen problemler sınavdan alınmış değildir.",
+  "CMPE322 izlencesi resmî sistemde taslak durumda; kitap baskısı kesinleşince değişebilir."
+ ]
+}

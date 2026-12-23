@@ -1,0 +1,1048 @@
+{
+ "seri": "boun",
+ "sira": 22,
+ "slug": "dinamik-programlama-alt-problemi-bulmak",
+ "fikir": "Dinamik programlamada asıl iş, cevabını bilsen problemi küçültecek az cevaplı bir soru bulmaktır; karardan sonra geriye kalan alt problemler az çeşitse ve tekrar ediyorsa, her birini bir kez çözüp saklamak bütün seçenekleri denemeyi tablo boyuna indirir.",
+ "gecersiz_kilan": "Parçanın en iyisi bütünün en iyisine yaramıyorsa (en uzun basit yol gibi) bağıntı yanlış cevap verir; farklı alt problem sayısı üstelse ya da hiçbir alt problem tekrar etmiyorsa saklamak kazandırmaz.",
+ "soru": "Açgözlü kuralın yanıldığı, bütün seçenekleri denemenin de çok uzun sürdüğü bir problemde hangi alt problemleri seçersem her birini bir kez çözerek doğru cevaba ulaşırım?",
+ "cevap": "Az cevaplı bir soru sor (son istek çözümde mi?), bütün cevaplarını dene ve girdiyi, karardan sonra kalan hep aynı aileden olacak biçimde sırala. Beş toplantıda bitişe göre sıralayınca altı alt problem kalır; tablo 22'yi bulur, en erken biteni seçen kural 17'de kalır.",
+ "terimler": [
+  {
+   "terim": "dinamik programlama",
+   "is": "Tekrar eden alt problemlerin her birini bir kez çözüp cevabını saklayarak bütün seçenekleri denemeyi ucuzlatır.",
+   "kritik": true
+  },
+  {
+   "terim": "örtüşme teşhisi",
+   "is": "Farklı alt problem sayısını çağrı sayısıyla karşılaştırarak saklamanın kazandırıp kazandırmayacağını söyler.",
+   "kritik": true
+  },
+  {
+   "terim": "bellekleme (memoization)",
+   "is": "Özyinelemeyi bırakıp her çağrıda önce hafızaya bakar; yalnız gereken alt problemleri çözer.",
+   "kritik": true
+  },
+  {
+   "terim": "tablolama (tabulation)",
+   "is": "Alt problemleri, bağıntının baktığı hücreler önce dolacak sırayla bir döngüde doldurur.",
+   "kritik": true
+  },
+  {
+   "terim": "alt problem bağımlılık grafı",
+   "is": "Hangi cevabın hangisini beklediğini gösterir; doldurma sırası ve paylaşım bundan okunur.",
+   "kritik": true
+  },
+  {
+   "terim": "alt problem bağıntısı ve “bir soru sor” yöntemi",
+   "is": "Az cevaplı bir sorunun bütün cevaplarını deneyerek büyük alt problemi küçüklerinden hesaplar.",
+   "kritik": true
+  },
+  {
+   "terim": "ebeveyn işaretçisi (DP tablosunda)",
+   "is": "Her hücrede hangi seçeneğin kazandığını tutar; seçilen küme geri yürüyerek bundan okunur. Metinde adı var, ne sakladığı yok.",
+   "kritik": true
+  },
+  {
+   "terim": "sözde polinom zaman",
+   "is": "Süresi girdideki sayıların değeriyle büyüyen yöntemi, girdinin uzunluğuyla büyüyenden ayırır.",
+   "kritik": true
+  },
+  {
+   "terim": "özgün problem",
+   "is": "Aranan cevabın tablonun hangi hücresinde olduğunu söyler.",
+   "kritik": false
+  },
+  {
+   "terim": "p(j)",
+   "is": "Bitiş sırasında j başlamadan biten son isteği verir; j alınınca kalan alt problemi tek sayıyla söyler.",
+   "kritik": false
+  },
+  {
+   "terim": "en uzun ortak alt dizi (LCS)",
+   "is": "İki dizgide aynı sırayla geçen en uzun harf dizisidir; iki parametreli alt problemin örneğini taşır.",
+   "kritik": false
+  },
+  {
+   "terim": "altküme toplamı (subset sum)",
+   "is": "Verilen sayılardan bir bölümünün hedefe tam ulaşıp ulaşmadığını sorar; burada erişilen durumları saymak için kullanılıyor.",
+   "kritik": false
+  }
+ ],
+ "dayandigi_terimler": [
+  {
+   "terim": "DAG (yönlü döngüsüz graf)",
+   "nerede": "BOUN 16"
+  },
+  {
+   "terim": "topolojik sıra",
+   "nerede": "BOUN 16"
+  },
+  {
+   "terim": "optimal altyapı",
+   "nerede": "BOUN 21"
+  },
+  {
+   "terim": "açgözlü seçim özelliği",
+   "nerede": "BOUN 21"
+  },
+  {
+   "terim": "kes-yapıştır argümanı",
+   "nerede": "BOUN 21"
+  },
+  {
+   "terim": "bağdaşan istekler, ağırlıklı aralık çizelgeleme",
+   "nerede": "BOUN 21"
+  },
+  {
+   "terim": "0/1 sırt çantası",
+   "nerede": "BOUN 21"
+  },
+  {
+   "terim": "naif Fibonacci ve örtüşen alt problemler",
+   "nerede": "BOUN 20"
+  },
+  {
+   "terim": "döngü değişmezi (başlatma, koruma, sonuçlanma)",
+   "nerede": "BOUN 19"
+  },
+  {
+   "terim": "özyineleme ve taban durum",
+   "nerede": "BOUN 4"
+  },
+  {
+   "terim": "çağrı yığını",
+   "nerede": "BOUN 10"
+  },
+  {
+   "terim": "RAM modeli",
+   "nerede": "BOUN 9"
+  },
+  {
+   "terim": "ikili arama",
+   "nerede": "BOUN 9"
+  },
+  {
+   "terim": "O ve Θ gösterimi",
+   "nerede": "BOUN 9 (sezgi), BOUN 17 (tanım)"
+  },
+  {
+   "terim": "sayma sıralaması ve radix sıralaması",
+   "nerede": "BOUN 15"
+  },
+  {
+   "terim": "kaba kuvvet",
+   "nerede": "BOUN 6"
+  },
+  {
+   "terim": "ebeveyn işaretçisi (graf anlamıyla)",
+   "nerede": "BOUN 16; DP tablosundaki anlamı burada da açılmamış"
+  },
+  {
+   "terim": "sözcük boyutu w",
+   "nerede": "acilmamis"
+  },
+  {
+   "terim": "giren derece",
+   "nerede": "acilmamis"
+  },
+  {
+   "terim": "sözlük (anahtarla değer saklayan yapı)",
+   "nerede": "acilmamis; BOUN 14 aynı yapıyı hash tablosu adıyla anlatıyor"
+  },
+  {
+   "terim": "son ek",
+   "nerede": "acilmamis; bağlamdan anlaşılıyor"
+  }
+ ],
+ "gonderme_yapanlar": [
+  {
+   "yazi": "23",
+   "ne_ariyor": "“DP yalnızca optimal altyapı ister, açgözlü fazladan açgözlü seçim özelliği ister” ayrımı (satır 45)",
+   "korunacak_yer": "“Ağırlıklı aralık çizelgeleme” bölümünde “Açgözlü neden çöktü?” paragrafı ve “Mülakatta nasıl görünür”deki açgözlü–DP ayrımı"
+  },
+  {
+   "yazi": "23",
+   "ne_ariyor": "“bir önceki makalenin diliyle … alt problem, bağıntı, topolojik sıra” (satır 93 ve 107)",
+   "korunacak_yer": "“Altı adımlık reçete” bölümündeki adım adları"
+  },
+  {
+   "yazi": "24",
+   "ne_ariyor": "“açtığımız sözde polinom tartışması — 0/1 sırt çantasının O(nC) çözümünün girdi boyutunda polinom olmaması” (satır 133)",
+   "korunacak_yer": "“İki klasik: LCS ve 0/1 sırt çantası” bölümünde “O(nC) polinom zaman mıdır?” paragrafı"
+  },
+  {
+   "yazi": "25",
+   "ne_ariyor": "Aynı sözde polinom uyarısı ve “bellekleme ile tablolamayı karşılaştırırken küçük bir örneğini kullandığımız altküme toplamı” (satır 102)",
+   "korunacak_yer": "O(nC) paragrafı ve “Bellekleme ile tablolama” bölümündeki altküme toplamı örneği; örnek kalkarsa 25'teki cümle de değişmeli"
+  },
+  {
+   "yazi": "25",
+   "ne_ariyor": "“bağımlılık grafının şekli deseni belirler” cümlesi (satır 140)",
+   "korunacak_yer": "“İki çöküşün tek nedeni” son paragrafı: desenleri grafın şeklinin ayırdığı düşüncesi"
+  },
+  {
+   "yazi": "33",
+   "ne_ariyor": "“dinamik programlama makalesindeki takas: sakla ya da yeniden hesapla” (satır 91)",
+   "korunacak_yer": "“Bellekleme ile tablolama”; bu takas bugün metinde açıkça yok, bellek noktası eklenirse karşılık bulur"
+  },
+  {
+   "yazi": "41",
+   "ne_ariyor": "Alt problem kalıpları (önekler, son ekler, kısmi durum) burada sayıldı, kısıtlama tekniği gösterilmedi (satır 65)",
+   "korunacak_yer": "“Altı adımlık reçete” birinci adım; en uzun artan alt dizi buraya eklenirse 41'deki “göstermemiştim” cümlesi yanlış olur"
+  },
+  {
+   "yazi": "6, 20, 21",
+   "ne_ariyor": "Üstel aramanın ve naif Fibonacci'nin çaresi olarak bu desen; 21 ayrıca iki yüzünü ve “bunu açgözlüyle çözemez miydin?” sorusunu buraya bırakıyor",
+   "korunacak_yer": "Her alt problemi bir kez çözüp saklama fikri, bellekleme ile tablolama ayrımı ve açgözlünün 17'de kaldığı tablo"
+  }
+ ],
+ "gondermeler": [
+  {
+   "hedef": "Böl ve Yönet (BOUN 20)",
+   "ne_ariyor": "naif Fibonacci özyinelemesi ve örtüşen alt problemler",
+   "hedefte": "var",
+   "not": "Satır 127: F(15) 987 kez, 2·F(n + 1) − 1, F(40) için 331.160.281 çağrı."
+  },
+  {
+   "hedef": "Açgözlü Algoritmalar (BOUN 21)",
+   "ne_ariyor": "ağırlıklı aralık çizelgelemenin çökmesi ve kapanışta verilen söz",
+   "hedefte": "var",
+   "not": "Satır 71 ve 123."
+  },
+  {
+   "hedef": "Açgözlü Algoritmalar (BOUN 21)",
+   "ne_ariyor": "“en erken biteni seç” kuralının ispatı, açgözlü seçim özelliği ile optimal altyapı ayrımı",
+   "hedefte": "var",
+   "not": "İkisi de var; kes-yapıştır da orada (satır 107). O yazının kaynakçasındaki 6.046J 2005 “lecture-notes” bağlantısı 23 Aralık 2026'da 404 veriyor."
+  },
+  {
+   "hedef": "Açgözlü Algoritmalar (BOUN 21)",
+   "ne_ariyor": "sırt çantası: kapasite 50, üç eşya, açgözlü 160, optimal 220, “çöktüğü üçüncü yer”",
+   "hedefte": "var",
+   "not": "Satır 75; para üstü ve ağırlıklı aralıkla birlikte üçüncü örnek."
+  },
+  {
+   "hedef": "“graf makalesi” (BOUN 16)",
+   "ne_ariyor": "yönlü döngüsüz graf ve topolojik sıra",
+   "hedefte": "var",
+   "not": "Ad belirsiz: Graflar ve Ağaçlar (BOUN 7) yazısında ikisi de yok. Graf Temsilleri, BFS ve DFS denmeli."
+  },
+  {
+   "hedef": "Karmaşıklık (BOUN 9)",
+   "ne_ariyor": "RAM modelinde aritmetik işlemin sabit maliyeti",
+   "hedefte": "var",
+   "not": "Satır 35. Sayıların tek sözcüğe sığması koşulu orada da söylenmiyor."
+  },
+  {
+   "hedef": "Karmaşıklık (BOUN 9)",
+   "ne_ariyor": "“n nedir?” disiplininin uzayan sayıları yakalaması",
+   "hedefte": "kismen",
+   "not": "Satır 112 girdi boyutunun ne olduğunu soruyor; üretilen sayıların uzamasını anlatmıyor."
+  },
+  {
+   "hedef": "Karmaşıklık (BOUN 9)",
+   "ne_ariyor": "“girdi boyutu sayı mı basamak mı?” sorusu",
+   "hedefte": "var",
+   "not": "Satır 112: “n sayının kendisi mi, yoksa basamak sayısı mı?” Tırnak içindeki söz birebir değil."
+  },
+  {
+   "hedef": "Doğruluk (BOUN 19)",
+   "ne_ariyor": "döngü değişmezinin üç adımı",
+   "hedefte": "var",
+   "not": "Başlatma, koruma, sonuçlanma aynı adlarla."
+  },
+  {
+   "hedef": "Doğruluk (BOUN 19)",
+   "ne_ariyor": "“uygun bir değişmezi keşfetmek ispatın zor kısmıdır”",
+   "hedefte": "var",
+   "not": "Satır 139: “doğru değişmezi keşfetmek çoğu zaman ispatın asıl zor kısmıdır”. Tırnak kaldırılsın ya da söz aynen alınsın."
+  },
+  {
+   "hedef": "Sıralama Algoritmaları (BOUN 15)",
+   "ne_ariyor": "sayma ve radix sıralamasının sözde polinom ailesinden olması",
+   "hedefte": "kismen",
+   "not": "İki yöntem de orada anlatılıyor; sözde polinom sözü yok. Satır 112 radix'in basamaklara bölerek büyük u'dan kurtulduğunu söylüyor, yani buradaki iddiaya karşı."
+  },
+  {
+   "hedef": "Heap ve Öncelik Kuyruğu (BOUN 13)",
+   "ne_ariyor": "ödenmemiş azalt_anahtar borcu",
+   "hedefte": "yok",
+   "not": "Dört işlem sayılıyor, anahtar azaltma ya da dışarıda bırakılan bir işlem anılmıyor. “decrease” ve “borç” geçmiyor; “azalt” yalnız heapsort'ta heap sınırı için var."
+  },
+  {
+   "hedef": "Graf Algoritmaları (BOUN 23)",
+   "ne_ariyor": "DAG'da en kısa yol, Bellman-Ford'un DP okuması, kapsayan ağaç ile en kısa yollar ağacı, azalt_anahtar",
+   "hedefte": "var",
+   "not": "Satır 21, 51, 93, 105–107."
+  },
+  {
+   "hedef": "NP-Tamlık (BOUN 25)",
+   "ne_ariyor": "sırt çantasının gerçek polinom zamanda çözülüp çözülemeyeceği",
+   "hedefte": "var",
+   "not": "“Sözde polinom neden kolaylık değildir” bölümü."
+  }
+ ],
+ "bosluklar": [
+  {
+   "tur": "mantik_boslugu",
+   "onem": "yuksek",
+   "yer": "Ağırlıklı aralık çizelgeleme, bağıntının “Varsa” maddesi",
+   "alinti": "Varsa: w(j) kazanılır ve j ile çakışan bütün istekler elenir, geriye OPT(p(j)) kalır.",
+   "sorun": "Yazının adı “alt problemi bulmak”, bulma adımı ise burada atlanıyor. “j'inci istek çözümde mi?” sorusunun iki cevabı var, ama bu tek başına yetmiyor. Karardan sonra kalanın her seferinde “ilk p(j) istek” olmasını sağlayan şey, istekleri bitişe göre sıralamak. Metin sıralamayı gerekçesiz bir hazırlık gibi geçiyor (“İstekleri bitiş zamanına göre sıralayalım”). Okur p(j)'den öncekilerin neden hepsinin j ile bağdaştığını, p(j) ile j arasındakilerin neden hepsinin çakıştığını ve sıralama olmasa neyin bozulacağını öğrenmiyor. Reçetedeki “o sorunun az sayıda olası cevabı olmalıdır” da koşulun yalnız yarısı: kalan alt problemler de az çeşit olmalı.",
+   "kanit": "Kendi hesabım (p(j) yazıdaki tanımla: listede j'den önce duran ve j başlamadan biten son istek): aynı beş istek ve aynı bağıntı A, C, B, D, E sırasıyla doldurulunca p = 0, 1, 1, 3, 3 ve OPT = 4, 15, 15, 20, 25 çıkıyor. 25, A + C + E demek; oysa C (12–15) ile E (13–17) çakışıyor ve gerçek en iyi 22. 120 dizilişin 112'si yanlış sonuç veriyor. 3–8 istekli rastgele 2.000 örnekte bitişe göre sıralı liste 2.000 kez doğru, sırasız liste 1.505 kez yanlış. Sıra, alt problemlerin çeşidini de belirliyor: 10 çakışan çiftten oluşan 20 istekte bitiş sırasıyla 21, kötü bir sırayla 2.047 farklı kalan küme oluşuyor. Kleinberg ve Tardos adımı yazıyor: “Jobs are in ascending order of finish time” ve j alınınca “Can't use incompatible jobs { p(j)+1, p(j)+2, ..., j−1 }” (https://www.cs.princeton.edu/~wayne/kleinberg-tardos/pdf/06DynamicProgrammingI.pdf).",
+   "oneri": "Bağıntıdan önce kısa bir deneme koy: tabloyu A, C, B, D, E sırasıyla doldurunca 25 çıkar ve seçilen küme geçersizdir. Sonra bitişe göre sırala ve nedenini iki satırda göster. i ≤ p(j) ise f(i) ≤ f(p(j)) ≤ s(j), yani i bağdaşır. p(j) < i < j ise s(j) < f(i) ≤ f(j), yani i, j sürerken bitiyor ve çakışıyor. Demek ki kalan her zaman ilk p(j) istektir; n istek için n + 1 alt problem yeter. Reçetedeki cümleyi de tamamla: sorunun cevabı az, kalanların çeşidi de az olmalı."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "yuksek",
+   "yer": "İki klasik: LCS ve 0/1 sırt çantası, sözde polinom paragrafı (aynı hata kaynakçadaki Lecture 18 maddesinde)",
+   "alinti": "Sayma sıralaması ve radix sıralaması da aynı ailedendir: karmaşıklık makalesinde",
+   "sorun": "Radix sıralaması sözde polinom değil. Sözde polinom olan yöntem, sayının değeri kadar yer ya da adım harcar; sayma sıralaması böyledir. Radix sayıyı basamaklara böler, geçiş sayısı basamak sayısıyla artar ve bu, girdinin bit uzunluğuyla sınırlıdır. Okur, yeni öğrendiği kavramı yanlış örnekten genelliyor.",
+   "kanit": "6.006 Ders 18 (https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/f62798df9d8020e1c92130bd76a26f20_MIT6_006S20_lec18.pdf) radix'i önce listeye alıyor, hemen ardından düzeltiyor: “Radix sort is actually weakly polynomial (a notion in between strongly polynomial and pseudopolynomial): bounded above by a constant-degree polynomial in the input size measured in bits”. Hesabım: 2⁶⁴'e kadar 1.000 sayı, 1.000 tabanında 7 geçişte sıralanır (64 / log₂1000 = 6,4); 1.000.000 sayıya 4 geçiş yeter. Sayma sıralaması aynı girdide 2⁶⁴ sayaç ister.",
+   "oneri": "“Aynı aileden” örneklerini sayma sıralaması ve açılıştaki Fibonacci döngüsü yap: Fibonacci'nin girdisi tek bir n sayısıdır, log₂ n bit tutar, iş ise n toplamadır. Radix'i karşı örnek olarak kullan: sayıyı basamaklara bölmek bu bedelden kurtarır. Kaynakçadaki “sayma sıralaması, radix sıralaması ve Fibonacci'nin de sözde polinom olması” sözünü de düzelt. O(nC) tartışmasının kendisi yerinde kalsın; Alt Sınırlar ve NP-Tamlık yazıları oraya gönderme yapıyor."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "yuksek",
+   "yer": "Mülakatta nasıl görünür, dördüncü paragrafın son cümlesi",
+   "alinti": "Bir problemde açgözlü çalışıyorsa DP de çalışır ama gereksiz yere pahalıdır; açgözlü çalışmıyorsa geriye DP kalır.",
+   "sorun": "İkinci yarısı yanlış. Açgözlünün çökmesi DP'nin yeteceğini göstermez: parçanın en iyisi bütüne yaramıyorsa bağıntı yanlış cevap verir, farklı alt problem sayısı üstelse tablo da üstel büyür. Yazıda DP'nin geçmediği tek bir durum yok. Okur “açgözlü olmadı, demek ki tablo” kuralıyla çıkıyor ve fikrin sınırını söyleyemiyor.",
+   "kanit": "Kendi hesabım: düğümleri sırayla q, r, t, s olan kare grafta q'dan t'ye en uzun basit yol 2 kenar (q, r, t). Parçaları en uzun değil: q'dan r'ye q, s, t, r ile 3 kenar, r'den t'ye r, q, s, t ile 3 kenar gidiliyor. İki uzun parça birleşince aynı düğümlerden iki kez geçiliyor, yani en iyi parçalar birleşmiyor. İkinci örnek yazının kendi kaynağında: 6.046J Ders 1, her istek yalnız bazı makine türlerinde çalışabiliyorsa, ağırlıkların hepsi 1 olsa bile, “Can k ≤ n requests be scheduled? This problem is NP-complete.” diyor (https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/ff2a7015ff913fc01f0381d8f5126a9a_MIT6_046JS15_lec01.pdf).",
+   "oneri": "“Açgözlü tutmuyorsa DP'yi dene, ama iki şeyi sına” diye yaz: parçanın en iyisi bütünün en iyisine yarıyor mu, farklı alt problem sayısı makul mü? Yanına en uzun basit yol karesini iki cümleyle koy. Aynı örnek özetin de sınırı olur. “Gereksiz yere pahalıdır” yerine ölçü ver: değersiz aralık seçmede sıralamadan sonra tek geçiş yeterken DP ayrıca p değerlerini ve tabloyu ister."
+  },
+  {
+   "tur": "sekil_kusuru",
+   "onem": "yuksek",
+   "yer": "İki çöküşün tek nedeni, son paragraf ve Şekil 1",
+   "alinti": "bir alt probleme birden çok yerden gelinir, yani giren derecesi 1'den büyüktür",
+   "sorun": "Bu ölçüt, dayandığı şekilde tersine çalışıyor. Şekil 1'de oklar küçükten büyüğe gidiyor: bir kez istenen F5'e iki ok geliyor, beş kez istenen F1'e hiç ok gelmiyor. Aynı yönle çizilen birleştirmeli sıralama ağacında da her iç düğüme iki ok gelir, yani ölçüt ağaçla paylaşımlı grafı ayırmıyor. Metin ok yönünü söylemiyor; Şekil 2'nin okları da Şekil 1'in ters yönünde. Ayrıca ağaç da bir DAG'dır; “ağaç ya da DAG” ayrımı asıl farkı, paylaşımı gizliyor. “Giren derece” seride başka hiçbir yazıda geçmiyor.",
+   "kanit": "Şekil 1'in oklarıyla saydım: giren ok F0 0, F1 0, F2–F5 2; çıkan ok F0 1, F1 2, F2 2, F3 2, F4 1, F5 0. 16 elemanlı birleştirmeli sıralamada aynı yönle 31 düğümün 15'ine iki ok geliyor, hiçbirinden birden çok ok çıkmıyor. Kayma kaynaktan geliyor: 6.006 Ders 15 yönü “directed edge from A → B if B calls A” diye tanımlıyor, aynı derste “DAG, in-degree > 1” diyor (https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/9eb3e9a51a7b5b60b0f67c2277f8b0ee_MIT6_006S20_lec15.pdf). Graf Temsilleri yazısındaki topolojik sıra tanımıyla (her u → v okunda u önce gelir) “artan i” yalnız küçükten büyüğe çizilen okla doğru.",
+   "oneri": "Derece sözünü bırak, söze dök: “aynı alt problemin cevabını birden çok yer ister”. Okun ne taşıdığını bir kez söyle: ok, cevabı küçük alt problemden onu kullanana götürür. O zaman paylaşılan alt problemden birden çok ok çıkar ve artan i gerçekten topolojik sıradır. Şekil 2'nin oklarını ve iki alt metni aynı yöne çevir. “Ağaç / DAG” yerine “paylaşım yok / paylaşım var” de. NP-Tamlık yazısı “bağımlılık grafının şekli deseni belirler” sözünü buraya dayandırdığı için o düşünce kalsın."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "yuksek",
+   "yer": "Mülakatta nasıl görünür (bölümün tamamı, başlığıyla birlikte)",
+   "alinti": "Dinamik programlama sorusu tahtaya gelince beklenen sıra sabittir … Takip zinciri çoğu zaman şu üç halkadır",
+   "sorun": "Bölüm, yüksek lisans adayını tahtada sözlü bir sınava hazırlıyor. O sınav artık yok; bütün adaylar yazılı sınava giriyor. “Beklenen sıra sabittir” ve “çoğu zaman şu üç halkadır” sözlerinin kaynağı da yok. Okur hazırlığını yanlış biçime göre kurar.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (23 Aralık 2026): “All applicants are required to take the written scientific examination.” 12 sorudan 6'sı çözülüyor; sayfa mülakattan söz etmiyor. Sözlü yalnız doktorada sürüyor: “Applicants who pass the written scientific examination take the oral scientific examination.” (https://cmpe.bogazici.edu.tr/graduate/phd-program/). Konu listesinde “Data Structures and Algorithms” başlığı var, alt konu yok; aynı adlı CMPE250'nin katalog tanımında dinamik programlama geçmiyor (https://cmpe.bogazici.edu.tr/courses/cmpe250/), CMPE300'ün çıktılarında geçiyor (https://cmpe.bogazici.edu.tr/courses/cmpe300/). DP'nin yazılıda sorulacağı bu sayfalardan doğrulanamıyor.",
+   "oneri": "Bölümün kabaca üçte ikisi konu becerisi olarak yaşar. Beş tipik hata kalsın; yazılı cevapta da yapılan hatalar bunlar. Açgözlü ile DP ayrımı, son cümlesi düzeltilerek kalsın. “Bunu açgözlüyle çözemez miydin?” sorusu iyi bir alıştırmaya döner: okur beş istekten birinin değerini değiştirip kuralın nerede tuttuğunu, nerede kırıldığını gösterir. Altı cümlelik sıra reçetenin tekrarı; ya çıksın ya da aralık probleminin altı satırlık tam yazılı cevabı olsun. Tahta, takip zinciri ve İngilizce liste çıksın. Başlık yüksek lisans için olgusal olarak eskidi; “Yazılı cevapta sık yapılan hatalar” gibi bir ad kalan içeriği karşılar."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "İki çöküşün tek nedeni (başlık ve üçüncü paragraf)",
+   "alinti": "Bu iki çöküş aynı çözüme bakıyor. Çözüm tek cümledir: her alt problemi bir kez çöz ve cevabı sakla",
+   "sorun": "Başlık “tek neden” diyor, metin iki ayrı neden anlatıyor: Fibonacci tekrardan, açgözlü erken verilen karardan çöküyor. Açgözlünün çöküşünden saklamaya giden adım eksik. Okur haklı olarak sorar: karar sorununu saklamak nasıl çözüyor?",
+   "kanit": "Eksik halka şu (kendi hesabım): kararı ertelemek için “al” ve “alma” seçeneklerinin ikisini de denersen çağrılar her istekte ikiye ayrılır ve tekrar orada doğar. Yazının beş isteğinde bağıntı saklamadan çalıştırılınca doğru cevabı, 22'yi, 27 çağrıyla buluyor; farklı alt problem yalnız 6. Her isteğin en son iki önceki istekle bağdaştığı 30 istekte 4.356.617 çağrıya karşı 31 alt problem var.",
+   "oneri": "Girişi bu halkayla kur: açgözlü erken seçtiği için yanılıyordu; iki seçeneği de deneyince cevap doğru çıkar ama aynı alt problemler defalarca çözülür; saklamak bu ikinci israfı siler. Başlık “İki çöküşün ortak çözümü” olursa doğru olur. Başlığa dokunulmayacaksa ilk paragraf “tek neden” sözünü bu zincire bağlamalı."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Ağırlıklı aralık çizelgeleme, “Açgözlü neden çöktü?” paragrafı",
+   "alinti": "Ama optimal altyapı duruyor — ve dinamik programlama zaten yalnızca onu ister.",
+   "sorun": "Yazı üç yerde “yalnızca optimal altyapı” diyor (bu cümle, son bölümün açgözlü–DP ayrımı, kısa tanıtım), ikinci kutuda ise “İki özellik ararım” diyor. İkisi ayrı iş görür ve metin bunu ayırmıyor: optimal altyapı bağıntının doğru cevap vermesini sağlar, örtüşme saklamanın kazandırmasını. Örtüşme yoksa tablo doğru çalışır ama bir şey kazandırmaz. Fibonacci'de ise “en iyi” diye bir şey yok; orada gereken, değerin küçük alt problemlerden hesaplanabilmesidir.",
+   "kanit": "Kendi sayımım: 16 elemanlı birleştirmeli sıralamada 31 çağrının 31'i de farklı alt problem; saklanacak tekrar yok. 6.046J 2005 Ders 15 iki özelliği ayrı sayıyor ve ikincisini “recursive solution contains … a small number of distinct subproblems repeated many times” diye tanımlıyor (https://ocw.mit.edu/courses/6-046j-introduction-to-algorithms-sma-5503-fall-2005/ae6c770414c9808ae610c582918d14c2_V5hZoJ6uK-s.pdf). 6.006 Ders 15'in dipnotu optimal altyapı için “It is a property of recursion, not just dynamic programming” diyor (https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/9eb3e9a51a7b5b60b0f67c2277f8b0ee_MIT6_006S20_lec15.pdf).",
+   "oneri": "Cümleyi daralt: DP, açgözlünün iki koşulundan açgözlü seçim özelliğini istemez. Ardından iki özelliğin işini ayır: biri doğruluk, öteki kazanç. Kısa tanıtımda da düzelt (katalogdaki kopyasıyla birlikte). Açgözlü yazısındaki “bu ikisinden yalnızca optimal altyapıyı ister” ile graf algoritmaları yazısındaki “DP yalnızca optimal altyapı ister” cümleleri açgözlüyle karşılaştırma bağlamında; bu yazıdaki açıklama onlarla çelişmemeli."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Ağırlıklı aralık çizelgeleme, “Açgözlü neden çöktü?” paragrafının sonu",
+   "alinti": "Bu ayrım, önceki makalenin ayırdığı iki iddianın tam olarak işe yaradığı yerdir.",
+   "sorun": "Optimal altyapının bu problemde durduğu söyleniyor, gösterilmiyor. Bağıntının doğruluğu buna dayanıyor; okur geriye kalan için neden OPT(p(j)) değerinin yettiğini kuramıyor. Kes-yapıştır yalnız ikinci kutuda, genel olarak ve adıyla geçiyor. Kutu kalkarsa yazıda hiç kalmaz.",
+   "kanit": "Adım iki cümle (kendi ispatım): optimal küme j'yi içeriyorsa geri kalanı ilk p(j) istekten seçilmiştir. O geri kalan, ilk p(j) isteğin en iyisi olmasaydı yerine en iyisini koyardık; hepsi j ile bağdaştığı için küme geçerli kalır, toplam artar ve bu, kümenin optimal olmasıyla çelişir. Kleinberg ve Tardos aynı adımı “Must include optimal solution to problem consisting of remaining compatible jobs 1, 2, ..., p(j)” diye veriyor (https://www.cs.princeton.edu/~wayne/kleinberg-tardos/pdf/06DynamicProgrammingI.pdf). Açgözlü yazısı kes-yapıştırı genel olarak anlatıyor, bu probleme uygulamıyor.",
+   "oneri": "Bu iki cümleyi “Varsa” maddesinin altına koy ve yazının sayılarıyla bağla: E alınınca geriye A ile B kalır, onların en iyisi 12'dir; 12'den az eden bir seçim toplamı 22'nin altına düşürür. Alıntıdaki kendini duyuran cümle çıksın."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Ağırlıklı aralık çizelgeleme, tablonun altındaki paragraf",
+   "alinti": "ebeveyn işaretçilerini geri yürüterek çözüm kümesi {A, B, E} olarak okunur",
+   "sorun": "Geri yürüyüş gösterilmiyor ve ebeveyn işaretçisinin ne sakladığı hiçbir yerde söylenmiyor. Oysa tabloda beş satırın beşinde de “al” kazanıyor; metin C için “C'yi almak hâlâ kazandırıyor” diyor. Okur C ile D'nin neden çözümde olmadığını açıklayamaz. “Alma” seçeneği hiç kazanmadığı için o dalın ne işe yaradığı da görülmüyor.",
+   "kanit": "Yeniden hesap, al ve alma sırasıyla: 4 > 0, 12 > 4, 15 > 12, 17 > 15, 22 > 17. Yürüyüş E satırında başlar; E alındığı için p(E) = B satırına, oradan p(B) = A satırına, oradan 0'a atlar. C ve D satırlarına hiç uğramaz. D'nin değeri 5 yerine 2 olsaydı D satırında al 14, alma 15 olur, tablo 4, 12, 15, 15, 22 çıkardı; sonuç yine A, B, E.",
+   "oneri": "Tablonun altına yürüyüşü yaz: E satırında al kazandı, E'yi yaz ve B satırına atla; B satırında al kazandı, B'yi yaz ve A satırına atla; A'yı yaz, 0'a gel. Yanına tek cümle koy: satır yalnız “ilk j istekle en iyi ne olur” sorusunu cevaplar, C satırında al'ın kazanması C'nin son çözümde olacağını söylemez. D = 2 çeşitlemesi “alma”nın kazandığı satırı göstermek için kullanılabilir."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Örtüşmeyi teşhis etmek, birinci paragraf",
+   "alinti": "çağrı sayısı tam olarak 2·F(n+1) − 1 olur. Bu formülü küçük bir betikle üç değerde denetledim",
+   "sorun": "“Tam olarak” denen bir eşitliğin dayanağı üç değer. Üç değer, bütün n'ler için bir eşitliği göstermez; formülün neden Fibonacci sayılarıyla çıktığı da açıklanmıyor. Döngü değişmezi ve tümevarımı yeni öğrenmiş okur burada ispat bekler.",
+   "kanit": "Ç(0) = Ç(1) = 1 ve Ç(n) = 1 + Ç(n−1) + Ç(n−2). İki yana 1 ekle: Ç(n) + 1 = (Ç(n−1) + 1) + (Ç(n−2) + 1). Yani Ç(n) + 1 Fibonacci gibi toplanır ve 2, 2 ile başlar: 2, 2, 4, 6, 10, 16, 26 … = 2·F(n+1). Kod n = 0, 1, 2, 5, 6, 10, 20 ve 30'da aynı sayıları verdi.",
+   "oneri": "Betik cümlesinin yerine bu kısa gerekçeyi koy, üç sayıyı sonucu göstermek için bırak."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "İki klasik: LCS ve 0/1 sırt çantası, LCS'in birinci maddesi",
+   "alinti": "Eşleşiyorsa, o çifti kullanan bir en uzun ortak alt dizi vardır",
+   "sorun": "LCS bağıntısının bütün yükünü taşıyan cümle gerekçesiz. Okur burada durur: ilk harfler eşleşse bile onları bırakıp geçmek daha iyi olamaz mı? Eşleşmeyince “ikisi birden içeride olamaz” da açıklanmıyor. Üstelik bu ilk cümle aslında bir açgözlü seçim iddiası; yazı, açgözlü ile DP'nin yan yana durduğu bu güzel yeri fark ettirmiyor.",
+   "kanit": "6.006 Ders 16 nedenini iki satırda veriyor: “if no LCS uses first matched pair, using it will only improve solution” ve “if an LCS uses first in A[i] and not first in B[j], matching B[j] is also optimal” (https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/28461a74f81101874a13d9679a40584d_MIT6_006S20_lec16.pdf). Eşleşmeyen durumda iki ilk harf birbirine bağlanamaz; ikisi de başka harflere bağlansa bağlar kesişir, sıra bozulur. Bağıntıyı 400 rastgele dizgi çiftinde kaba kuvvetle karşılaştırdım, hepsi tuttu.",
+   "oneri": "Değişim argümanını yaz: ilk harfleri birbirine bağlamayan bir en uzun ortak alt dizi al. İkisi de boştaysa çifti eklemek onu uzatırdı; biri kullanılmışsa bağını ilk harfe kaydırmak uzunluğu ve sırayı bozmaz. Sonra ayrımı tek cümleyle göster: eşleşince tek seçenek yeter, eşleşmeyince iki seçeneğin sonucunu da hesaplamak gerekir."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "İki klasik: LCS ve 0/1 sırt çantası, sırt çantası bağıntısı (LCS'te de aynı eksik)",
+   "alinti": "Taban durum x(n, c) = 0; topolojik sıra azalan i.",
+   "sorun": "Eşyaların 0'dan numaralandığı söylenmiyor. Önceki bölüm 1'den sayıyor, bu paragraf da sonucu “ikinci ile üçüncü” diye veriyor. Eşyaları 1, 2, 3 diye numaralayan okur x(3, c) = 0 yazınca üçüncü eşyayı hiç görmez. Cevabın hangi hücreden okunacağı da yazmıyor: ne x(0, 50) ne LCS'teki x(0, 0) geçiyor. Oysa reçetenin beşinci adımı bunu istiyor.",
+   "kanit": "Denedim: eşyalar 1'den sayılıp x(3, c) = 0 alınınca tablo 160 veriyor, yani açgözlünün yanlış cevabını; 0'dan sayınca 220. 6.006 Ders 16 cevabın yerini yazıyor: “Length of longest common subsequence of A and B is x(0, 0)” (https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/28461a74f81101874a13d9679a40584d_MIT6_006S20_lec16.pdf); Ders 18 de altküme toplamı için “Original problem given by x(0, T)” diyor (https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/f62798df9d8020e1c92130bd76a26f20_MIT6_006S20_lec18.pdf).",
+   "oneri": "“Eşyalar 0, 1, 2 diye numaralı; i = 3 artık eşya kalmadığını söyler. Cevap x(0, 50) hücresindedir” cümlesini ekle, LCS için de “cevap x(0, 0)'dadır” de. 160'ı uyarı olarak kullanmak iyi olur: taban satırı bir kayınca tablo hata vermeden yanlış sayı üretir."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Bellekleme ile tablolama, “Hangisi ne zaman?” paragrafı",
+   "alinti": "tablolama 35 hücrenin tamamını doldururken, bellekleme yalnızca erişilebilen 15 durumu çözer",
+   "sorun": "Okur bu sayımı yeniden kuramaz. Durumun ne olduğu (kaçıncı sayıdayım, hedefe ne kaldı) söylenmiyor, 35'in 5 × 7 olduğu yazılmıyor ve alt problem tanımlamak ancak bir sonraki bölümde öğretiliyor. Kaynağı açan okur 15 yerine 14 görür; metin farkı söylemiyor. Örnek etkiyi göstermek için de küçük.",
+   "kanit": "Yeniden saydım: 5 konum × 7 kalan hedef = 35. Erişilenler {6}, {3, 6}, {2, 3, 6}, {0, 2, 3, 6}, {1, 2, 3, 5, 6}, toplam 15; yani metnin kuralıyla doğru (kalan 0 taban sayılmazsa 16). 6.006 Ders 18 “Example has 35” ve “Example, only 14!” diyor, nasıl saydığını yazmıyor (https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/f62798df9d8020e1c92130bd76a26f20_MIT6_006S20_lec18.pdf). Yazının sırt çantasında fark çok daha açık: tablo 204 hücre, bellekleme 13 durum. Ağırlıkları ve kapasiteyi 1.000 katına çıkarınca tablo 200.004 hücreye çıkıyor, bellekleme yine 13 durum çözüyor.",
+   "oneri": "İki yoldan biri. (a) Durumu bir cümleyle tanımla, 5 × 7'yi yaz, kaynağın 14 dediğini belirt. (b) Karşılaştırmayı sırt çantasından sonraya taşı ve 204'e karşı 13, 200.004'e karşı 13 sayılarını kullan. (b) seçilirse altküme toplamından burada en az bir cümle kalmalı; NP-Tamlık yazısı onu “bellekleme ile tablolamayı karşılaştırırken küçük bir örneğini kullandığımız” diye anıyor."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Bellekleme ile tablolama, “Hangisi ne zaman?” paragrafı",
+   "alinti": "Hangisi ne zaman? Ayrım pratikte üç noktada belirir.",
+   "sorun": "Bellek hiç geçmiyor. Saklamanın bedeli yer tutmaktır ve tablolamanın önemli bir üstünlüğü buradadır: sırayı sen belirlediğin için işi biten satırı atabilirsin. Sanal bellek yazısı okuru “dinamik programlama makalesindeki takas: sakla ya da yeniden hesapla” diye buraya yolluyor, burada böyle bir takas yok.",
+   "kanit": "Hesabım: Fibonacci'de tablo yerine iki değişken yeter. Sırt çantasında c'yi büyükten küçüğe dolduran tek satır (51 hücre) 204 hücrelik tabloyla aynı 220'yi veriyor; küçükten büyüğe doldurulursa aynı eşya birden çok kez alınıyor ve 300 çıkıyor. LCS'te iki satır (28 hücre) 5'i buluyor. 6.006 R15: “it is often possible to remember (memoize) fewer subproblems, especially when subproblems occur in ‘rounds’” (https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/6022dc36557c5e5df2ad0a77e9463855_MIT6_006S20_r15.pdf). Bedeli var: satırlar silinince seçilen küme geri yürüyerek okunamaz.",
+   "oneri": "Dördüncü nokta olarak belleği ekle: bağıntı yalnız bir önceki satıra bakıyorsa o satır yeter; ama seçilenleri de istiyorsan hangi seçeneğin kazandığını tutman gerekir. “Sakla ya da yeniden hesapla” takasını burada bir kez kur ki Sanal Bellek yazısının göndermesi karşılık bulsun."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Altı adımlık reçete, ilk cümle",
+   "alinti": "Asıl zorluk kodda değil, alt problemi bulmakta.",
+   "sorun": "Yazının tezi bu cümle, ama yazı zorluğu hiç yaşatmıyor: üç örnekte de doğru alt problem ilk denemede geliyor. Okur, yetersiz bir alt problemi nasıl fark edeceğini ve nasıl onaracağını görmüyor. Reçetenin ilk adımı da “alt problemin ne anlama geldiğini yaz” diyerek bulunmuş kabul ediyor.",
+   "kanit": "6.006 Ders 16 bunu en uzun artan alt dizide gösteriyor: doğal alt problem yetmiyor, çözüm “Fix: add constraint to subproblems” (https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/28461a74f81101874a13d9679a40584d_MIT6_006S20_lec16.pdf). Küçük gösterim (kendi hesabım): [1, 5, 2] ile [1, 5, 4] dizilerinde en uzun artan alt dizi 2; sona 3 eklenince ilki 3 olur, ikincisi 2 kalır. Yalnız uzunluğu bilmek yetmiyor, dizinin hangi sayıyla bittiği de gerekiyor. Kapanış yazısı boşluğu kendisi söylüyor: “doğal alt problem yetmediğinde onu kısıtlama tekniğini bir örnekle göstermemiştim”.",
+   "oneri": "En ucuz yol, aralık problemindeki sıralama denemesini bu zorluğun örneği yapmak: sırasız listede tablo 25 gibi olanaksız bir toplam verir, bitişe göre sıralayınca “ilk j istek” yeter. Okura taşınabilir bir sınama ver: bir küçüğünün cevabını bilmek, bir büyüğünü hesaplamaya yetiyor mu? Yetmiyorsa soru, sıra ya da saklanan bilgi değişmeli. En uzun artan alt dizi örneği Kapanış yazısında kalabilir; buraya eklenirse oradaki “göstermemiştim” cümlesi de değişmeli."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Örtüşmeyi teşhis etmek, ikinci paragraf",
+   "alinti": "İkisi arasında büyük bir uçurum varsa örtüşme vardır ve dinamik programlama tam olarak o uçurumu kapatır.",
+   "sorun": "Teşhis yalnız Fibonacci'de uygulanıyor. Aralık, LCS ve sırt çantasında farklı alt problem sayısı veriliyor, saklamasaydık kaç çağrı olacağı hiç söylenmiyor. Çağrı saymak hazır bir özyineleme de ister; kâğıt üzerinde örtüşmenin nasıl fark edileceği yazmıyor.",
+   "kanit": "Aralık örneğinde saklamadan 27 çağrı var, farklı alt problem 6: OPT(0) 14, OPT(1) 7, OPT(2) 3 kez isteniyor. Her isteğin en son iki önceki istekle bağdaştığı 30 istekte 4.356.617 çağrıya karşı 31 alt problem. Kleinberg ve Tardos: “Number of recursive calls for family of ‘layered’ instances grows like Fibonacci sequence” (https://www.cs.princeton.edu/~wayne/kleinberg-tardos/pdf/06DynamicProgrammingI.pdf).",
+   "oneri": "Kâğıtta yapılabilen sınamayı ekle: iki farklı karar dizisi aynı parametreye varıyor mu? Yazının örneğinde “E'yi al” ile “E'yi alma, D'yi al” ikisi de ilk 2 isteğe iner. 27'ye karşı 6'yı aralık bağıntısının hemen altında ver."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Bellekleme ile tablolama, “Sesli anlat” kutusunun ilk cümlesi",
+   "alinti": "İkisi de aynı alt problem kümesini bir kez çözer, fark yalnızca ziyaret sırasındadır.",
+   "sorun": "Hemen üstündeki paragraf tersini gösterdi: tablolama 35, bellekleme 15 durum çözüyor. Kutu iki cümle sonra belleklemenin “yalnızca gerçekten erişilen alt problemleri” çözdüğünü söyleyerek kendisiyle de çelişiyor. Okurun akılda tutacağı ilk cümle yanlış olan.",
+   "kanit": "Yazının kendi örneklerinde saydım (taban hücreleriyle): altküme toplamı 35 hücreye karşı 15 durum, sırt çantası 204'e karşı 13, LCS 224'e karşı 209.",
+   "oneri": "Kutu kalkarsa sorun biter. Cümle gövdeye alınacaksa: “İkisi aynı bağıntıyı kullanır; bellekleme yalnız gerekeni, tablolama hepsini çözer.”"
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "İki çöküşün tek nedeni, dördüncü paragraf",
+   "alinti": "Adın kendisi bir kaza. Richard Bellman 1950'lerde bu yöntemi geliştirirken devlet fonu arıyordu",
+   "sorun": "Paragraf kendisiyle çelişiyor: ad önce “kaza”, sonra bilerek seçilmiş, sonra “planın güncellenmesi” diye açıklanmış, en sonunda “konuya dair hiçbir şey anlatmıyor”. Kaynaklar kazayı desteklemiyor, hikâyenin kendisi de tartışmalı. Alt problemi bulmaya katkısı yok.",
+   "kanit": "6.006 Ders 15 “needed cool name to disguise doing mathematics” diyor, yani ad bilerek seçilmiş (https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/9eb3e9a51a7b5b60b0f67c2277f8b0ee_MIT6_006S20_lec15.pdf). Bellman'ın özyaşamöyküsünden aktarılan bölüm de öyle: RAND'daki işin matematik olduğunu Savunma Bakanı Wilson'dan gizlemek (https://en.wikipedia.org/wiki/Dynamic_programming, Eye of the Hurricane s. 159). Aynı sayfa Russell ve Norvig'in itirazını veriyor: hikâye “cannot be strictly true”, çünkü terim Bellman'ın 1952 tarihli yazısında var, Wilson 1953'te bakan oldu. 1952 yazısının adı ve tarihi: “On the Theory of Dynamic Programming”, PNAS 38(8), Ağustos 1952 (https://pmc.ncbi.nlm.nih.gov/articles/PMC1063639/). Özyaşamöyküsünün kendisini açmadım.",
+   "oneri": "Tek yan cümleye indir: “programlama” burada kod yazmak değil plan yapmak, çizelge kurmak demektir. Hikâye istenirse “Bellman adı kulağa iyi gelsin diye seçtiğini anlatır” demek yeter."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "orta",
+   "yer": "Altı adımlık reçete, ilk paragrafın son cümlesi",
+   "alinti": "mülakat tahtasında bu altı satırı sırayla yazmak, cevabı yapılandırmanın en hızlı yoludur",
+   "sorun": "Yüksek lisans adayının önünde tahta yok. “En hızlı yol” iddiasının da kaynağı yok.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (23 Aralık 2026): “All applicants are required to take the written scientific examination.” 12 sorudan 6'sı çözülüyor; sayfa mülakattan söz etmiyor. 6.006 Ders 15 altı adımı “How to Solve a Problem Recursively” başlığıyla veriyor; hız ya da mülakat iddiası yok (https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/9eb3e9a51a7b5b60b0f67c2277f8b0ee_MIT6_006S20_lec15.pdf).",
+   "oneri": "“Yazılı bir cevapta bu altı satırı sırayla yazarsan okuyan hiçbir adımı tahmin etmek zorunda kalmaz” gibi bir cümle hem doğru hem bugünkü sınava uyuyor."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "orta",
+   "yer": "Bellekleme ile tablolama ve İki klasik: LCS ve 0/1 sırt çantası bölümlerinin sonundaki iki “Sesli anlat” kutusu",
+   "alinti": "hangisini ne zaman seçeceğini anlat. Altmış saniye. … hangi iki özelliği ararsın? Doksan saniye.",
+   "sorun": "Süreli sözlü anlatım, kalkan sınav biçiminin provası. İki kutu da çoğunlukla gövdeyi yineliyor.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (23 Aralık 2026): “All applicants are required to take the written scientific examination.” 12 sorudan 6'sı çözülüyor; sayfa mülakattan söz etmiyor. Sözlü yalnız doktorada, yazılıyı geçenler için var (https://cmpe.bogazici.edu.tr/graduate/phd-program/).",
+   "oneri": "Kutular kalkınca süreler de gider. İçlerindeki işe yarar iki şey gövdeye taşınsın: iki özelliğin tanımı ve kes-yapıştır. Bir yoklama bırakılacaksa süre yerine iş ver: “Beş istekten D'nin değerini 2 yap, tabloyu yeniden doldur ve hangi satırda ‘alma’nın kazandığını bul.”"
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Bellekleme ile tablolama, ilk cümle",
+   "alinti": "Aynı fikrin iki yüzü var ve mülakatta ikisinin adı da beklenir.",
+   "sorun": "Mülakat beklentisi yüksek lisans için geçersiz; cümlenin geri kalanı da iki yöntem arasında ne seçildiğini söylemiyor.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (23 Aralık 2026): “All applicants are required to take the written scientific examination.” 12 sorudan 6'sı çözülüyor; sayfa mülakattan söz etmiyor.",
+   "oneri": "“Aynı bağıntı iki yönden çalıştırılabilir: sorudan tabana inerek ya da tabandan soruya çıkarak.”"
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "İki klasik: LCS ve 0/1 sırt çantası, sözde polinom paragrafının ilk cümlesi",
+   "alinti": "Burada bir tuzak var ve mülakatta güzel bir takip sorusudur.",
+   "sorun": "Takip sorusu sözlü sınavın parçası; cümle konuya bir şey katmıyor, yalnız merak yaratmaya çalışıyor.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (23 Aralık 2026): “All applicants are required to take the written scientific examination.” 12 sorudan 6'sı çözülüyor; sayfa mülakattan söz etmiyor.",
+   "oneri": "Cümle çıksın; paragraf doğrudan “O(nC) polinom zaman mıdır?” sorusuyla başlasın. Soru yazılıda da sorulabilecek türden."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Mülakatta nasıl görünür, son paragraf",
+   "alinti": "İngilizce karşılıklar hazır olmalıdır: dynamic programming, memoization, tabulation",
+   "sorun": "Liste sözlü cevap için hazırlanmış. On iki terimin beşi (dynamic programming, memoization, tabulation, longest common subsequence, pseudopolynomial) zaten ilk geçtiği yerde İngilizcesiyle var. Kalan yedisi yalnız burada, Türkçe karşılığı söylenmeden duruyor.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (23 Aralık 2026): program “exclusively in English” yürüyor, yani İngilizce terimler gerekli; ama sayfa mülakattan söz etmiyor, sınavın dilini de söylemiyor.",
+   "oneri": "Listeyi çıkar. Yedi terimin İngilizcesini Türkçesinin ilk geçtiği yere parantezle koy: örtüşen alt problemler (overlapping subproblems), optimal altyapı (optimal substructure), alt problem (subproblem), topolojik sıra (topological order), taban durum (base case), ebeveyn işaretçisi (parent pointer), 0/1 sırt çantası (0/1 knapsack)."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Sırada ne var, ikinci paragraf",
+   "alinti": "bu fark, mülakatta savunman gerekebilecek bir karşı sezgidir",
+   "sorun": "Sınav yan cümlesi eskidi; farkın ne olduğu da söylenmiyor.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (23 Aralık 2026): “All applicants are required to take the written scientific examination.” 12 sorudan 6'sı çözülüyor; sayfa mülakattan söz etmiyor.",
+   "oneri": "Bölüm kısalırken cümle çıksın; fark graf algoritmaları yazısında somut bir grafla gösteriliyor."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Kaynakça, CMPE300 maddesi",
+   "alinti": "ifadesini içerir; bu makalenin resmî dayanağı odur",
+   "sorun": "Yazılı sınavın konu listesi CMPE300'ü anmıyor, “Data Structures and Algorithms” başlığını sayıyor. “Resmî dayanak” sözü okura konunun sınavda olduğu güvencesini veriyor; bu doğrulanamıyor.",
+   "kanit": "https://cmpe.bogazici.edu.tr/courses/cmpe300/: çıktılarda “dynamic” geçiyor. https://cmpe.bogazici.edu.tr/courses/cmpe250/ (ders adı “Data Structures and Algorithms”): “Graphs. Advanced Sorting. Hashing. Heap Structures. Search Structures. Complexity. Parallel algorithms. File organization.” https://cmpe.bogazici.edu.tr/graduate/ms-program/: konu başlıkları var, alt konu yok (23 Aralık 2026).",
+   "oneri": "“Dinamik programlama CMPE300'ün ders çıktılarında geçer. Yazılı sınavın konu listesi Veri Yapıları ve Algoritmalar başlığını verir, alt konuları saymaz (23 Aralık 2026).”"
+  },
+  {
+   "tur": "kod_kusuru",
+   "onem": "dusuk",
+   "yer": "Örtüşmeyi teşhis etmek, kodun hemen üstü",
+   "alinti": "Bellekleyen sürüm iki satır fark eder:",
+   "sorun": "Karşılaştırılacak naif kod gösterilmiyor ve “iki satır” ancak içteki F işlevine bakılırsa tutuyor. Okur tek önemli farkı (hesaplamadan önce hafızaya bak) kodun içinde kendisi aramak zorunda. Çağrı sayısının kaça indiği de yazmıyor.",
+   "kanit": "Naif sürüme göre içte 5. ve 7. satırlar eklenmiş, 6. satır değişmiş; dışta 2. satır ile sarmalayıcı işlev (1 ve 8) var. Kod olduğu gibi çalışıyor: n = 30'da 2.692.537 çağrı 59'a, toplama sayısı 29'a iniyor (Python 3.14.7).",
+   "oneri": "“Fark 5. satırda: hesaplamadan önce hafızaya bak” de ve sonuca sayı koy: n = 30'da 2.692.537 çağrı 59'a iner."
+  },
+  {
+   "tur": "yanlis_hesap",
+   "onem": "dusuk",
+   "yer": "İki klasik: LCS ve 0/1 sırt çantası, sözde polinom paragrafı",
+   "alinti": "C sayısı girdide bir sayı olarak durur ve ⌈lg C⌉ bitle yazılır",
+   "sorun": "C ikinin kuvveti olduğunda bir bit eksik çıkar ve bir sonraki cümlenin örneği tam bu durum: 2⁶⁴ sayısı 64 değil 65 bittir. Sonucu değiştirmiyor.",
+   "kanit": "Bit sayısı ⌊log₂ C⌋ + 1: C = 50 için 6, C = 64 için 7 (⌈lg 64⌉ = 6), C = 2⁶⁴ için 65 (⌈lg 2⁶⁴⌉ = 64). Python'da int.bit_length ile denetledim.",
+   "oneri": "“Yaklaşık log₂ C bitle” yeter. Kavramı daha iyi gösteren örnek: kapasitenin sonuna bir sıfır eklemek girdiyi bir basamak uzatır, tabloyu yaklaşık on katına çıkarır (50'den 500'e, 204 hücreden 2.004 hücreye)."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "dusuk",
+   "yer": "İki klasik: LCS ve 0/1 sırt çantası, LCS paragrafının sonu",
+   "alinti": "195 hücrelik bir tablo, dört farklı optimal cevap",
+   "sorun": "Taban satırı ve sütunu burada sayılmıyor, sırt çantasında (204) ve altküme toplamında (35) sayılıyor. Aynı reçeteyi izleyen okur 16 × 14 = 224 bulur ve hatayı kendinde arar.",
+   "kanit": "15 × 13 = 195; taban hücreleriyle 16 × 14 = 224. 6.006 Ders 16 “# subproblems: (|A| + 1) · (|B| + 1)” diyor (https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/28461a74f81101874a13d9679a40584d_MIT6_006S20_lec16.pdf).",
+   "oneri": "“Taban hücreleriyle 224” de ya da üç örnekte aynı sayımı kullan."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "dusuk",
+   "yer": "Bellekleme ile tablolama, “İkincisi yığın derinliği”",
+   "alinti": "çağrı yığını alt problem sayısı kadar derinleşebilir; n büyükse taşar",
+   "sorun": "Fibonacci'de ikisi aynı olduğu için karışıyor. Derinliği belirleyen, birbirini bekleyen en uzun zincirdir. Okur iki boyutlu bir problemde belleklemeden boş yere kaçınır.",
+   "kanit": "LCS örneğinde bellekleme 209 durum çözüyor, en derin çağrı zinciri 28 (uzunluklar 15 ve 13). Fibonacci'de zincir n kadar: Python'un varsayılan 1.000 sınırında n = 998 çalışıyor, n = 999 RecursionError veriyor (Python 3.14.7).",
+   "oneri": "“Yığın, birbirini bekleyen en uzun zincir kadar derinleşir: Fibonacci'de n, LCS'te en çok |A| + |B|” de."
+  },
+  {
+   "tur": "kaynaksiz_iddia",
+   "onem": "dusuk",
+   "yer": "Bellekleme ile tablolama, “Üçüncüsü sabitler”",
+   "alinti": "aynı asimptotik maliyette ölçülebilir biçimde hızlıdır",
+   "sorun": "Ölçüm sözü var, ölçüm yok; hangi problemde ve hangi dilde olduğu da belli değil.",
+   "kanit": "Kendi ölçümüm, Fibonacci, tek makine, Python 3.14.7: n = 500'de bellekleme 202,9 µs, tablo 64,1 µs (3,2 kat); n = 900'de 727,6 ve 171,6 µs (4,2 kat). Oran dile ve probleme göre değişir; az durumun çözüldüğü örnekte süre ölçmedim.",
+   "oneri": "“Ölçülebilir biçimde” sözünü at ya da ölçümü koşuluyla yaz."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Sırada ne var, birinci paragraf",
+   "alinti": "DAG'ın kendisi bir graf olduğunda, en kısa yol hesabı doğrudan bir dinamik programa dönüşür",
+   "sorun": "DAG zaten bir graftır, koşul hiçbir şey söylemiyor. Kastedilen, girdi olarak verilen grafın döngüsüz olması.",
+   "kanit": "Yazının ilk bölümü DAG'ı “yönlü döngüsüz graf” diye tanımlıyor; graf algoritmaları yazısı aynı sonucu “Graf yönlü ve döngüsüzse” diye doğru koşulla kuruyor.",
+   "oneri": "Kalacaksa “girdi olarak verilen yönlü grafta döngü yoksa” de. Bölüm kısalırken cümle çıkabilir."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "dusuk",
+   "yer": "Sırada ne var, ikinci paragraf",
+   "alinti": "İkisi aynı grafta farklı ağaçlar üretir ve bu fark",
+   "sorun": "Her grafta farklı değil. Graf zaten bir ağaçsa kapsayan tek ağaç odur, ikisi aynı çıkar.",
+   "kanit": "A–B–C zincirinde tek kapsayan ağaç var, en kısa yollar ağacı da o. Graf algoritmaları yazısı farkı tek bir örnek grafta gösteriyor.",
+   "oneri": "“Farklı ağaçlar verebilir” de ya da cümle bölümle birlikte çıksın."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "dusuk",
+   "yer": "Mülakatta nasıl görünür, dördüncü paragraf",
+   "alinti": "Ayrım tek cümledir: açgözlü seçer, DP hatırlar.",
+   "sorun": "Slogan farkı yanlış yere koyuyor. DP de seçer; ayıran, seçimin ne zaman yapıldığıdır. Açgözlü kalanı çözmeden seçer, DP kalanların sonuçlarını gördükten sonra. Hatırlamak işi ucuzlatır, cevabı değiştirmez.",
+   "kanit": "Aralık bağıntısını hiç saklamadan çalıştırınca da 22 çıkıyor, 6 yerine 27 çağrıyla. Yazının girişi doğru ayrımı zaten söylüyor: karar “ikisinin de sonuçları hesaplandıktan sonra” verilebiliyor.",
+   "oneri": "“Açgözlü önce seçer, sonra kalanı çözer; DP önce kalanları çözer, sonra seçer.”"
+  },
+  {
+   "tur": "kaynaksiz_iddia",
+   "onem": "dusuk",
+   "yer": "Ağırlıklı aralık çizelgeleme, alt problem tanımı",
+   "alinti": "p(j) = j'den önce biten ve j ile bağdaşan en son istek olsun",
+   "sorun": "Bu kuruluş (bitiş sırası, p(j), OPT(j)) kaynakçada gösterilen dersin kuruluşu değil; okur kaynağı açınca başka bir bağıntı görür. “En son” sözünün neye göre olduğu da yazmıyor.",
+   "kanit": "6.046J Ders 1 başlangıca göre gidiyor: R_x = {j ∈ R | s(j) ≥ x} ve opt(R) = max(w(i) + opt(R_f(i))) (https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/ff2a7015ff913fc01f0381d8f5126a9a_MIT6_046JS15_lec01.pdf). OPT(j) ile p(j) Kleinberg ve Tardos'un 6.1 bölümündeki biçim: “p(j) = largest index i < j such that job i is compatible with j” (https://www.cs.princeton.edu/~wayne/kleinberg-tardos/pdf/06DynamicProgrammingI.pdf).",
+   "oneri": "Kleinberg ve Tardos slaytını kaynakçaya ekle, 6.046J maddesinde kuruluşun farklı olduğunu yarım cümleyle söyle. Tanım: bitiş sırasında j'den önce gelen ve j başlamadan biten isteklerin sonuncusu."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "İki çöküşün tek nedeni, son paragraf (Bellekleme ile tablolama bölümünde de aynı söz)",
+   "alinti": "yani bir DAG'dır — graf makalesinde tanıştığımız yönlü döngüsüz graf",
+   "sorun": "Seride iki graf yazısı var. DAG ve topolojik sıra Graflar ve Ağaçlar yazısında geçmiyor, Graf Temsilleri, BFS ve DFS yazısında açılıyor. “Graf makalesindeki DAG bilgisi” sözü de aynı belirsizliği taşıyor.",
+   "kanit": "Arama: DAG ve topolojik sıra Graf Temsilleri yazısında tanımlı, Graflar ve Ağaçlar yazısında hiç yok.",
+   "oneri": "“Graf temsilleri makalesinde” de ya da göndermeyi kaldır; tanım zaten yanında."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "dusuk",
+   "yer": "Örtüşmeyi teşhis etmek, son paragraf",
+   "alinti": "sözcük boyutu w olan bir makinede her toplama O(⌈n/w⌉) sürer",
+   "sorun": "Sözcük boyutu (makinenin tek adımda topladığı bit sayısı) önceki yazılarda açılmamış. “‘n nedir?’ disiplini bunu yakalar” da tam tutmuyor: o soru girdi boyutunu sorar, burada büyüyen, üretilen sayılardır. Okur bu sınıra kendi kodunda ne zaman çarpacağını öğrenmiyor.",
+   "kanit": "İşaretsiz 64 bite sığan son Fibonacci sayısı F(93) = 12.200.160.415.121.876.738; F(94) = 19.740.274.219.868.223.167 ise 2⁶⁴'ü aşıyor. Karmaşıklık yazısının ilgili paragrafı girdi boyutunun nasıl seçileceğini anlatıyor.",
+   "oneri": "“64 bitlik makinede F(93)'e kadar her toplama tek adımdır; sonra sayılar iki sözcüğe taşar ve uzadıkça toplama pahalılaşır” de. O(n + n²/w) kalabilir."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "dusuk",
+   "yer": "Sırada ne var, son cümle",
+   "alinti": "Heap makalesinin ödenmemiş azalt_anahtar borcu da orada kapanacak: hem Prim hem Dijkstra o işlemin üzerine kuruludur.",
+   "sorun": "Heap yazısında böyle bir borç yok; anahtar azaltma orada hiç geçmiyor. Okur var olmayan bir sözü arar. “O işlemin üzerine kuruludur” da fazla: ikisi de eski kaydı kuyrukta bırakıp yenisini ekleyerek bu işlem olmadan yazılabilir.",
+   "kanit": "Heap yazısı öncelik kuyruğunun dört işlemini sayıyor, eksik bırakılan bir işlemden söz etmiyor. “decrease” ve “borç” hiç geçmiyor; “azalt” yalnız heapsort'ta, heap'in sınırını küçültmek için geçiyor. Graf algoritmaları yazısının örnek grafında anahtar azaltmayan Dijkstra'yı çalıştırdım: A 0, C 3, B 4, E 7, D 8; o yazının sonuçlarıyla aynı.",
+   "oneri": "Cümle bölümle birlikte çıksın. Graf algoritmaları yazısındaki “Heap makalesinde … bilinçli olarak dışarıda bırakmıştık” cümlesi ve “Ödenmemiş borç” başlığı da aynı olmayan söze dayanıyor."
+  },
+  {
+   "tur": "sekil_kusuru",
+   "onem": "dusuk",
+   "yer": "Ağırlıklı aralık çizelgeleme, Şekil 2 ve alt metni",
+   "alinti": "Her hücre yalnızca daha önce dolmuş iki hücreye bakar",
+   "sorun": "Şekil en öğretici iki şeyi göstermiyor: çözümün okunduğu yol (E, B, A) ve taban satırı OPT(0) = 0. 0. satır olmadığı için A'nın hangi hücreye baktığı görünmüyor. Kısa ve uzun okların anlamı şeklin içinde yazmıyor. p sütunu 0, 1, 1, 2, 2 derken metin 0, A, A, B, B diyor.",
+   "kanit": "SVG kaynağı: j sütunu 1'den 5'e gidiyor, 0. satır yok; dört kısa ok B–E satırlarından bir üste, üç uzun ok C, D ve E'den çıkıyor; ok türlerini açıklayan yazı yok. “al” ve “alma” sütunları var.",
+   "oneri": "OPT(0) = 0 satırını ekle, iki ok türünü “al” ve “alma” diye etiketle, E → B → A atlamalarını kalın çiz, p değerlerini metinle aynı gösterimle yaz. Ok yönü Şekil 1 ile aynı olsun."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "dusuk",
+   "yer": "Bellekleme ile tablolama, değişmez paragrafının son cümlesi",
+   "alinti": "Sıra yanlışsa bağıntı henüz doldurulmamış bir hücreyi okur ve değişmez daha ilk adımda kırılır.",
+   "sorun": "İlk adımda kırılması gerekmez; değişmez, boş hücrenin ilk okunduğu adımda kırılır. Okur “ilk adım geçtiyse sıra doğrudur” sonucunu çıkarabilir.",
+   "kanit": "Fibonacci tablosunu n = 5 için denedim: 5, 4, 3, 2 sırası birinci, 2, 4, 3, 5 sırası ikinci, 2, 3, 5, 4 sırası üçüncü adımda boş hücre okuyor.",
+   "oneri": "“… boş hücreyi okuduğu adımda değişmez kırılır” de."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Altı adımlık reçete, birinci adım",
+   "alinti": "birden çok girdinin çarpımı; ya da yardımcı bir değişkenle taşınan kısmi durum",
+   "sorun": "Son iki kalıp örneksiz anlaşılmıyor; “girdilerin çarpımı” sayıları çarpmak gibi okunuyor. Oysa ikisinin de örneği bu yazıda var.",
+   "kanit": "6.006 Ders 15 kalıpları “prefixes, suffixes, contiguous substrings of a sequence” ve “Often record partial state: add subproblems by incrementing some auxiliary variables” diye veriyor (https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/9eb3e9a51a7b5b60b0f67c2277f8b0ee_MIT6_006S20_lec15.pdf). LCS'te her girdiden bir indis (i, j), sırt çantasında kalan kapasite c bu iki kalıbın kendisi.",
+   "oneri": "“İki girdi varsa her birinden bir indis (LCS'teki i ile j); kararların değiştirdiği bir sayı (sırt çantasında kalan kapasite)” diye yaz."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "dusuk",
+   "yer": "İki klasik: LCS ve 0/1 sırt çantası, LCS'in taban ve sıra cümlesi",
+   "alinti": "Taban durum, dizgilerden biri bittiğinde 0'dır; topolojik sıra azalan i + j'dir",
+   "sorun": "Aralık örneği ilk j isteği alıp artan sırayla dolduruyordu; iki klasik son ekleri alıp azalan sırayla dolduruyor. Yönün serbest olduğu söylenmediği için okur, problemin son eki zorunlu kıldığını sanabilir.",
+   "kanit": "LCS'i öneklerle ve artan sırayla doldurdum: yine 5 (224 hücre). Sırt çantasını öneklerle doldurunca yine 220; 6.006 R18 de onu 1'den numaralanan öneklerle çözüyor (https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/e88f4499b351ab82ebf07c4de2859272_MIT6_006S20_r18.pdf).",
+   "oneri": "Bir cümle ekle: baştan mı sondan mı kesildiği önemli değil, bağıntının baktığı hücreler önce dolsun yeter. Ya da üç örnekte aynı yönü kullan."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Kaynakça, Lecture 15, 16 ve 18 maddeleri",
+   "alinti": "çubuk kesme probleminde birim uzunluk başına en değerli parçayı seçen açgözlü kuralın optimal olmaması",
+   "sorun": "Maddeler dersin içindekiler listesine dönmüş. Çubuk kesme, alt problem kısıtlaması, dallanma takası ve Ω(2^(n/2)) metinde hiç kullanılmıyor. Bağlantıların üçü de genel ders notları sayfasına gidiyor; okur dersi kendisi arıyor.",
+   "kanit": "Metinde arama: “çubuk” ve “kısıtlama” yalnız kaynakçada geçiyor. İddianın kendisi doğru (Ders 18: greedily take most valuable per unit length, “Nope!”, 32 yerine 33), ama burada bir şeye dayanak olmuyor.",
+   "oneri": "Her maddede yalnız metnin dayandığı iddia kalsın ve bağlantı doğrudan PDF'e gitsin: Ders 15 https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/9eb3e9a51a7b5b60b0f67c2277f8b0ee_MIT6_006S20_lec15.pdf, Ders 16 https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/28461a74f81101874a13d9679a40584d_MIT6_006S20_lec16.pdf, Ders 18 https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/f62798df9d8020e1c92130bd76a26f20_MIT6_006S20_lec18.pdf."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "frontmatter, summary alanı (katalogda kopyası var)",
+   "alinti": "Böl ve yönetin çöktüğü yer ile açgözlünün çöktüğü yer aynı çözüme bakıyor: her alt problemi bir kez çöz ve sakla.",
+   "sorun": "Kısa tanıtım cevabı ilk cümlede veriyor, sonra bölümleri sayıyor ve “neden yalnızca optimal altyapı istediği” diyerek gövdedeki belirsizliği taşıyor.",
+   "kanit": "Alan 61 sözcük, ikinci cümlesi bölüm listesi. docs/seri-ortak/STANDART.md kısa tanıtım için “Bir iki cümledir, öğretmez” diyor.",
+   "oneri": "Bir iki cümlelik soru yaz: beş toplantıdan en değerli programı seçmek neden ne en erken biteni almakla ne de hepsini denemekle çözülür, hangi soruyu sormak işi küçültür? Sayıları ve cevabı verme."
+  }
+ ],
+ "hesaplar": [
+  {
+   "alinti": "çağrı sayısı tam olarak 2·F(n+1) − 1 olur",
+   "yeniden": "Ç(n) = 1 + Ç(n−1) + Ç(n−2), Ç(0) = Ç(1) = 1; Ç(n) + 1 = 2·F(n+1). Kod n = 0, 1, 2, 5, 6, 10, 20, 30'da tuttu.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "n = 6 için 25 çağrı, n = 10 için 177 çağrı, n = 30 için 2.692.537 çağrı",
+   "yeniden": "2·13 − 1 = 25; 2·89 − 1 = 177; 2·1.346.269 − 1 = 2.692.537. Doğrudan sayım da aynı.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "n = 30 için 31 farklı alt problem, 2,7 milyon çağrı",
+   "yeniden": "F(0)…F(30) = 31; 2.692.537 ≈ 2,7 milyon.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "F(15) tek başına 987 kez hesaplanıyor",
+   "yeniden": "n = 30'da F(k) çağrısı F(n−k+1) kez yapılır: F(16) = 987; sayım 987. (6.006 Ders 15 “F(n − k) times” yazıyor, o 610 ederdi; yazının sayısı doğru olan.)",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "ağaçta F3 iki kez, F2 üç kez, F1 beş kez hesaplanıyor ve yapraklar F1 ile F0",
+   "yeniden": "F(5) ağacı: F5 1, F4 1, F3 2, F2 3, F1 5, F0 3; toplam 15 çağrı. Şekildeki düğümler de böyle.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "her toplama O(⌈n/w⌉) sürer, yani gerçek maliyet O(n + n²/w)'dir",
+   "yeniden": "n toplama × (1 + n/w) = n + n²/w. 6.006 Ders 15 aynısını veriyor.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "tablolama 35 hücrenin tamamını doldururken, bellekleme yalnızca erişilebilen 15 durumu çözer",
+   "yeniden": "5 konum × 7 kalan hedef = 35. Kalan 0 taban sayılınca 15 durum, sayılmayınca 16. Kaynak 14 yazıyor.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "1 + 2 + 3 + 4 + 5 = 15",
+   "yeniden": "{6}, {3,6}, {2,3,6}, {0,2,3,6}, {1,2,3,5,6}: 1 + 2 + 3 + 4 + 5 = 15.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Burada A, B, D seçilir ve toplam 17 eder",
+   "yeniden": "Bitiş sırası A 11, B 13, C 15, D 15, E 17. A, B alınır; C, B ile çakışır; D 13'te başlar: 4 + 8 + 5 = 17.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "En büyük değerliden başlayan kural C'yi alır, sonra yalnızca A sığar: 15",
+   "yeniden": "C 11; E ile B çakışır, D çakışır, A 11'de biter: 11 + 4 = 15.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "önce B'yi (saatte 4) alır, sonra C'yi eler; ama D ile E aynı orana (saatte 2,5) sahiptir",
+   "yeniden": "A 4/2 = 2, B 8/2 = 4, C 11/3 ≈ 3,67, D 5/2 = 2,5, E 10/4 = 2,5.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "D seçilirse A, B, D ile 17, E seçilirse şans eseri 22",
+   "yeniden": "8 + 5 + 4 = 17; 8 + 10 + 4 = 22.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "En kısa süreni seçen kural A, B, D'yi verir: 17",
+   "yeniden": "Süreler A 2, B 2, C 3, D 2, E 4; A, B, D bağdaşır: 17.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Optimal ise 22'dir ve A + B + E'dir",
+   "yeniden": "14 bağdaşan altküme arasında en iyisi A + B + E = 22, tek. Sıradakiler B + E 18, A + B + D 17, A + C 15.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "orada en erken biten D'dir, ama o alt problemin optimali E'dir (10 > 5)",
+   "yeniden": "B'den sonra başlayanlar D (13–15, 5) ve E (13–17, 10); ikisi çakışır, 10 > 5.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "p(A) = 0, p(B) = A, p(C) = A, p(D) = B, p(E) = B'dir",
+   "yeniden": "s(B) = 11 ≥ f(A) = 11; s(C) = 12: A uyar, B (13) uymaz; s(D) = s(E) = 13 ≥ f(B) = 13. Şekil 2'de 0, 1, 1, 2, 2.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "OPT(A) = max(4 + 0, 0) = 4 … OPT(B) = max(8 + OPT(A) = 12, 4) = 12 … OPT(C) = max(11 + OPT(A) = 15, 12) = 15",
+   "yeniden": "4; 8 + 4 = 12; 11 + 4 = 15. Kodla aynı.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "OPT(D) = max(5 + OPT(B) = 17, 15) = 17 … OPT(E) = max(10 + OPT(B) = 22, 17) = 22",
+   "yeniden": "5 + 12 = 17; 10 + 12 = 22. Beş satırın beşinde de “al” kazanıyor.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Naif olarak her j için geriye bakmak Θ(n²) verir",
+   "yeniden": "En kötü durumda 0 + 1 + … + (n − 1) = n(n − 1)/2 bakış.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "her p(j) ikili aramayla bulunabilir ve toplam O(n log n)'e iner",
+   "yeniden": "n ikili arama × O(log n) + sıralama O(n log n) + tablo O(n).",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "dizgilerinin en uzun ortak alt dizisi 5 uzunluğundadır ve hello, heglo, iello, ieglo",
+   "yeniden": "Tablo 5 veriyor; kaba kuvvetle 5 uzunluğunda tam dört ortak alt dizi var, 6 uzunluğunda yok.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "195 hücrelik bir tablo, dört farklı optimal cevap",
+   "yeniden": "15 × 13 = 195, taban hücreleri olmadan. Onlarla 16 × 14 = 224.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Oran sırasıyla dolduran açgözlü kural 160'ta kalıyordu, optimal 220'ydi",
+   "yeniden": "Oranlar 6, 5, 4: 60 + 100 = 160 (ağırlık 30, üçüncü sığmaz); 100 + 120 = 220 (ağırlık 50).",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Alt problem sayısı (n + 1)(C + 1) = 204, alt problem başına sabit iş",
+   "yeniden": "4 × 51 = 204.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Tabloyu doldurup 220 çıktığını ve seçilen eşyaların ikinci ile üçüncü olduğunu bağımsız olarak denetledim",
+   "yeniden": "0'dan numaralayınca x(0, 50) = 220, seçilen (20, 100) ve (30, 120). 1'den numaralayıp x(3, c) = 0 alınca 160 çıkıyor.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Girdi 2n + 1 sayıdan oluşur (n ağırlık, n değer ve C)",
+   "yeniden": "n + n + 1 = 2n + 1.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "C sayısı girdide bir sayı olarak durur ve ⌈lg C⌉ bitle yazılır",
+   "yeniden": "Doğrusu ⌊log₂ C⌋ + 1. C = 2⁶⁴ için 65 bit, formül 64 veriyor.",
+   "sonuc": "yanlis"
+  },
+  {
+   "alinti": "C = 2⁶⁴ ise tablo 2⁶⁴ sütunludur",
+   "yeniden": "C + 1 = 2⁶⁴ + 1 sütun; bir fazlası önemsiz.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "hafızayı yazıp okumayı unutan kod hâlâ üsteldir ve cevabı yine doğru verdiği için",
+   "yeniden": "5. satırdaki denetimi kaldırıp n = 30 için çalıştırdım: 2.692.537 çağrı, sonuç 832.040, doğru.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "otuz için otuz bir alt probleme karşılık iki buçuk milyondan fazla çağrı vardır",
+   "yeniden": "2.692.537 > 2.500.000.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "aynı değer milyonlarca kez yeniden hesaplanıyordu",
+   "yeniden": "n söylenmiyor. n = 30'da en çok yinelenen F(1) 832.040 kez, n = 40'ta 102.334.155 kez. Böl ve Yönet yazısı ikisini de anıyor.",
+   "sonuc": "belirsiz"
+  }
+ ],
+ "iddialar": [
+  {
+   "alinti": "6.006 dersinin bu iş için altı adımlık bir çerçevesi var",
+   "kaynak": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/9eb3e9a51a7b5b60b0f67c2277f8b0ee_MIT6_006S20_lec15.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "“How to Solve a Problem Recursively (SRT BOT)” başlığı altında altı adım: Subproblem definition, Relate, Topological order, Base cases, Original problem, Time analysis. 23 Aralık 2026."
+  },
+  {
+   "alinti": "dinamik programlamanın \"alt problem bağımlılıkları örtüşürse, yani giren derece 1'den büyükse\" tanımı",
+   "kaynak": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/9eb3e9a51a7b5b60b0f67c2277f8b0ee_MIT6_006S20_lec15.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "Kaynak böyle yazıyor: “Dynamic programming if subproblem dependencies overlap (DAG, in-degree > 1)”. Ama aynı ders ok yönünü “from A → B if B calls A” diye tanımladığı için ölçüt kendi yönüyle tutmuyor. 23 Aralık 2026."
+  },
+  {
+   "alinti": "Adın kendisi bir kaza. Richard Bellman 1950'lerde bu yöntemi geliştirirken",
+   "kaynak": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/9eb3e9a51a7b5b60b0f67c2277f8b0ee_MIT6_006S20_lec15.pdf",
+   "durum": "yanlis",
+   "bulgu": "Kaynak kaza demiyor: “Weird name coined by Richard Bellman – Wanted government funding, needed cool name to disguise doing mathematics!” Ad bilerek seçilmiş. 23 Aralık 2026."
+  },
+  {
+   "alinti": "devlet fonu arıyordu ve \"matematik yapmak\" kulağa hoş gelmediği için havalı bir ad seçti",
+   "kaynak": "https://en.wikipedia.org/wiki/Dynamic_programming",
+   "durum": "dogrulanamadi",
+   "bulgu": "6.006 Ders 15 böyle anlatıyor. Bellman'ın özyaşamöyküsünden aktarılan anlatı farklı: RAND'daki işin matematik olduğunu Savunma Bakanı Wilson'dan gizlemek. Russell ve Norvig'e göre hikâye “cannot be strictly true”: terim 1952 yazısında var, Wilson 1953'te bakan oldu. Kitabı ve Dreyfus'un 2002 yazısını açamadım. 23 Aralık 2026."
+  },
+  {
+   "alinti": "Fibonacci sayıları Θ(n) bit uzunluğundadır ve sözcük boyutu w olan bir makinede",
+   "kaynak": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/9eb3e9a51a7b5b60b0f67c2277f8b0ee_MIT6_006S20_lec15.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "“Fibonacci numbers grow to Θ(n) bits long, potentially ≫ word size w”, “Each addition costs O(⌈n/w⌉) time”, “total cost is O(n⌈n/w⌉) = O(n + n²/w)”. 23 Aralık 2026."
+  },
+  {
+   "alinti": "Alt problem uzayı büyük ama seyrek kullanılıyorsa bellekleme kazanır",
+   "kaynak": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/f62798df9d8020e1c92130bd76a26f20_MIT6_006S20_lec18.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "“Bottom up: Solve all subproblems (Example has 35)”, “Top down: Solve only reachable subproblems (Example, only 14!)”. Fikir aynı; kaynağın sayısı 14, yazının kendi sayımı 15. 23 Aralık 2026."
+  },
+  {
+   "alinti": "Eşleşiyorsa, o çifti kullanan bir en uzun ortak alt dizi vardır",
+   "kaynak": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/28461a74f81101874a13d9679a40584d_MIT6_006S20_lec16.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "Kaynak iddiayı iki satırlık değişim gerekçesiyle veriyor; yazı gerekçeyi almamış. Örnek için “hello or heglo or iello or ieglo, all length 5”. 23 Aralık 2026."
+  },
+  {
+   "alinti": "Sayma sıralaması ve radix sıralaması da aynı ailedendir: karmaşıklık makalesinde",
+   "kaynak": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/f62798df9d8020e1c92130bd76a26f20_MIT6_006S20_lec18.pdf",
+   "durum": "yanlis",
+   "bulgu": "“Radix sort is actually weakly polynomial (a notion in between strongly polynomial and pseudopolynomial)”. Sayma sıralaması için iddia doğru. 23 Aralık 2026."
+  },
+  {
+   "alinti": "sayma sıralaması, radix sıralaması ve Fibonacci'nin de sözde polinom olması",
+   "kaynak": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/f62798df9d8020e1c92130bd76a26f20_MIT6_006S20_lec18.pdf",
+   "durum": "yanlis",
+   "bulgu": "Kaynak listeyi önce böyle veriyor, bir sonraki maddede radix'i ayırıyor; kaynakça düzeltmeyi atlamış. 23 Aralık 2026."
+  },
+  {
+   "alinti": "gerçek polinom zamanda çözülüp çözülemeyeceği açık bir sorudur",
+   "kaynak": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/f62798df9d8020e1c92130bd76a26f20_MIT6_006S20_lec18.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "“Is Subset Sum solvable in polynomial time when integers are not polynomially bounded? No if P ≠ NP.” Aynı ders sırt çantasının altküme toplamını genellediğini söylüyor. 23 Aralık 2026."
+  },
+  {
+   "alinti": "çubuk kesme probleminde birim uzunluk başına en değerli parçayı seçen açgözlü kuralın optimal olmaması",
+   "kaynak": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/f62798df9d8020e1c92130bd76a26f20_MIT6_006S20_lec18.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "L = 7 örneğinde [6, 1] 32, en iyisi 2 + 2 + 3 ile 33. Yazının gövdesinde kullanılmıyor. 23 Aralık 2026."
+  },
+  {
+   "alinti": "n alt problem ve O(n²) toplam sürenin O(n log n)'e indirilebilmesi",
+   "kaynak": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/ff2a7015ff913fc01f0381d8f5126a9a_MIT6_046JS15_lec01.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "“greedy algorithm no longer works”; R_x = {j ∈ R | s(j) ≥ x}; O(n²), O(n log n) sürümü alıştırma olarak bırakılıyor (“leave this as an exercise”). Bağıntı başlangıca göre, yazınınki bitişe göre. 23 Aralık 2026."
+  },
+  {
+   "alinti": "dördüncü baskı, 14. bölüm (Dynamic Programming) — dinamik programlamanın genel çerçevesi",
+   "kaynak": "https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/11599/selected-solutions.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "Resmî Selected Solutions belgesinin içindekiler tablosu: “Chapter 14: Dynamic Programming”, “Chapter 15: Greedy Algorithms”. Bölümün içeriğine ilişkin söylenenler (iki koşulun ayrılması, iki yöntemin karşılaştırılması) kitap metni açık olmadığı için doğrulanmadı. 23 Aralık 2026."
+  },
+  {
+   "alinti": "\"basic classes of algorithms (comparison-based, recursive, divide-and-conquer, dynamic, greedy, numerical, graph)\" ifadesini içerir",
+   "kaynak": "https://cmpe.bogazici.edu.tr/courses/cmpe300/",
+   "durum": "dogrulandi",
+   "bulgu": "İfade ders çıktılarında aynen var. 23 Aralık 2026."
+  },
+  {
+   "alinti": "Dinamik programlama sorusu tahtaya gelince beklenen sıra sabittir",
+   "kaynak": "https://cmpe.bogazici.edu.tr/graduate/ms-program/",
+   "durum": "eskimis",
+   "bulgu": "“All applicants are required to take the written scientific examination.” Zorunlu 3 soru programlamaya giriş; kalan 3 soru mühendislik matematiği ya da ileri bilgisayar konularından. Sayfada mülakat yok. 23 Aralık 2026."
+  }
+ ],
+ "kaliplar": [
+  {
+   "tur": "giris_hatirlatmasi",
+   "yer": "İki çöküşün tek nedeni, ilk iki paragraf",
+   "alinti": "Son iki makale birer başarı hikâyesiyle bitmedi; ikisi de bir çöküşle bitti.",
+   "karar": "kısalsın",
+   "neden": "Okur bu iki yazıyı okumamış olabilir ve ilk paragraf yeni bir şey öğretmiyor. Yazı doğrudan beş toplantı örneğiyle açılabilir: en erken biteni seçmek 17, en değerliyi seçmek 15 veriyor, en iyisi 22. Fibonacci ikinci sırada, “iki seçeneği de deneyince tekrar başlar” gözleminin en yalın örneği olarak gelir."
+  },
+  {
+   "tur": "gereksiz_tarihce",
+   "yer": "İki çöküşün tek nedeni, dördüncü paragraf",
+   "alinti": "Adın konuya dair hiçbir şey anlatmaması, kavramın kendisinin basit olduğunu gizlemesin.",
+   "karar": "kısalsın: tek yan cümle",
+   "neden": "“Programlama”nın plan anlamına geldiğini bilmek yeter. Kalanı hem kendi içinde çelişkili hem tartışmalı bir hikâye."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "İki çöküşün tek nedeni, son paragrafın ilk cümlesi",
+   "alinti": "Formal çerçeve şudur. Özyinelemeli bir algoritmanın çağrıları bir graf oluşturur",
+   "karar": "ilk cümle çıksın",
+   "neden": "Arkasından gelen cümle zaten çerçeveyi kuruyor."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Ağırlıklı aralık çizelgeleme, ilk cümle",
+   "alinti": "Şimdi açgözlü makalesinin kapanışında verilen sözü ödeyelim.",
+   "karar": "çıksın",
+   "neden": "Okura problem hakkında bir şey söylemiyor. Bölüm problemin kendisiyle başlasın: tek salon, değeri olan istekler, çakışmayan en değerli seçim."
+  },
+  {
+   "tur": "kutu",
+   "yer": "Bellekleme ile tablolama, bölüm sonu (“Sesli anlat”, altmış saniye)",
+   "alinti": "Bellekleme ile tablolama arasındaki farkı ve hangisini ne zaman seçeceğini anlat.",
+   "karar": "çıksın",
+   "neden": "Üstündeki iki paragrafın tekrarı ve ilk cümlesi yanlış. Son cümlesi (“Alt problem uzayı seyrek kullanılıyorsa bellekleme, yoğunsa ve derinlik riskliyse tablolama seçerim”) iyi bir karar cümlesi; “Hangisi ne zaman?” paragrafının sonuna taşınsın."
+  },
+  {
+   "tur": "kutu",
+   "yer": "İki klasik: LCS ve 0/1 sırt çantası, bölüm sonu (“Sesli anlat”, doksan saniye)",
+   "alinti": "Bir problemin dinamik programlamaya uygun olduğunu nereden anlarsın — hangi iki özelliği ararsın?",
+   "karar": "anlatının içine taşınsın",
+   "neden": "İki özelliğin birlikte tanımlandığı ve kes-yapıştırın geçtiği tek yer burası; gövdede yok. Tanımlar “Örtüşmeyi teşhis etmek” ile “Ağırlıklı aralık çizelgeleme” bölümlerinde, ilk gerektikleri yerde verilsin."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Mülakatta nasıl görünür, ilk paragraf",
+   "alinti": "taban durumları ver, özgün problemi göster, maliyeti alt problem sayısı × alt problem başına iş olarak hesapla",
+   "karar": "çıksın ya da örneğe dönsün",
+   "neden": "Altı adımlık reçetenin aynısı. Yerine aralık probleminin altı satırlık tam yazılı cevabı konursa okur reçetenin dolu hâlini görür ve sınavda ne yazacağını bilir."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Mülakatta nasıl görünür, son paragraf",
+   "alinti": "optimal substructure, subproblem, topological order, base case, parent pointer",
+   "karar": "çıksın",
+   "neden": "Terim listesi açıklama taşımıyor. İngilizcesi metinde verilmemiş olanlar ilk geçtikleri yerde parantezle verilsin."
+  },
+  {
+   "tur": "yapay_merak",
+   "yer": "İki klasik: LCS ve 0/1 sırt çantası, sözde polinom paragrafının ilk cümlesi",
+   "alinti": "Burada bir tuzak var ve mülakatta güzel bir takip sorusudur.",
+   "karar": "çıksın",
+   "neden": "Hemen arkasındaki “O(nC) polinom zaman mıdır?” gerçek bir soru; duyuruya gerek yok, soru kalsın."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Mülakatta nasıl görünür, “Beş tipik hata” paragrafı",
+   "alinti": "hafızayı yazıp okumayı unutan kod hâlâ üsteldir",
+   "karar": "kalsın",
+   "neden": "Beşi de konu hatası ve yazılı cevapta da yapılır. Bellekleme denetimi ile parametresiz alt problem maddeleri yazının başka yerinde söylenmeyen bilgi taşıyor. Sözde polinom maddesi gövdedekinin tekrarı; o çıkabilir."
+  },
+  {
+   "tur": "sirada_ne_var",
+   "yer": "Sırada ne var (iki paragraf)",
+   "alinti": "alt problemi \"en fazla k kenar kullanarak s'ten v'ye en ucuz yol\" diye tanımlayan bir DP'den başka bir şey değildir",
+   "karar": "kısalsın: bir cümle",
+   "neden": "Graf algoritmaları yazısının buluşu burada önceden veriliyor, ardından olmayan bir borç duyuruluyor. Açık bırakılacak soru yeter: alt problemler zaten bir grafın düğümleriyse, o graf üzerinde en kısa yolu bulmak için ne gerekir?"
+  }
+ ],
+ "sekiller": [
+  {
+   "ad": "fibonacci-agactan-daga.svg",
+   "ogrettigi": "F(5) için 15 çağrılık ağacın, tekrar eden düğümler birleşince 6 düğüme indiğini; doldurma sırasının artan i olduğunu.",
+   "kusur": "Ok yönü metindeki “giren derece 1'den büyük” ölçütüne ters: en çok istenen F1'e ok gelmiyor, bir kez istenen F5'e iki ok geliyor. Kısa ve uzun okların farkı ve ok yönünün anlamı şekilde yazmıyor."
+  },
+  {
+   "ad": "agirlikli-aralik-dp-tablosu.svg",
+   "ogrettigi": "Beş isteğin zaman çizgisini, her satırda “al” ve “alma” değerlerini, OPT sütununun nasıl dolduğunu ve hangi satırlara bakıldığını.",
+   "kusur": "Oklar Şekil 1'in ters yönünde. OPT(0) satırı yok, çözümün okunduğu E → B → A yolu işaretli değil, iki ok türü adlandırılmamış, p sütunu sayı kullanırken metin harf kullanıyor."
+  }
+ ],
+ "iyi_calisan": [
+  "Beş toplantılı örnek ve üzerinde dört açgözlü kuralın dürüst sonucu. Saat başına değer kuralında eşitliğin 17 ya da 22 verebildiğini saklamıyor; sayıların hepsi doğru, optimal gerçekten tek.",
+  "“Açgözlü neden çöktü?” paragrafında kuralın tam kırıldığı yerin gösterilmesi: A ile B'den sonra en erken biten D, ama o alt problemin en iyisi E (10 > 5). Soyut “özellik kayboldu” sözünü somutlaştırıyor.",
+  "Tablonun elle, satır satır doldurulması ve hemen ardından D ile E'nin aynı p değerine rağmen ayrıştığının gösterilmesi.",
+  "31 farklı alt probleme karşı 2.692.537 çağrı ve F(15)'in 987 kez hesaplanması. Kaynaktaki indis kaymasını (F(n − k)) taşımadan doğru sayıyı veriyor. Böl ve Yönet yazısıyla da aynı sayı.",
+  "“Cevabını bilseydin problem küçülürdü” sorusu ve cevapların yerel olarak kaba kuvvetle denenmesi. Alt problem ararken gerçekten kullanılabilen bir araç; aralık ve sırt çantasında aynı sözlerle uygulanıyor.",
+  "Altı adımın aralık probleminde sırayla uygulanması: tanım, bağıntı, taban durum, topolojik sıranın gerekçesi (p(j) ve j − 1 kesin olarak j'den küçük), özgün problem, maliyet.",
+  "Tablolama döngüsünün değişmezle savunulması. Doğruluk yazısındaki üç adımı gerçekten kullanıyor ve doldurma sırasını bir doğruluk koşuluna bağlıyor.",
+  "Süre analizinde özyinelemeli çağrıların neden sabit sayıldığının tek cümlelik açıklaması: maliyetleri kendi satırlarında zaten sayıldı.",
+  "Fibonacci sayılarının uzaması yüzünden Θ(n) toplamanın Θ(n) adım olmaması; sınırı yerinde söylüyor.",
+  "LCS'te dört ayrı doğru cevabın gösterilmesi ve “Optimal çözüm tek değildir; DP onlardan birini bulur” sonucu.",
+  "“O(nC) polinom zaman mıdır?” sorusu ve C = 2⁶⁴ örneği; girdinin boyutu ile değerini ayırıyor.",
+  "Yazıp okumayan belleklemenin doğru cevap verdiği için fark edilmediği uyarısı. Denedim, doğru: 2.692.537 çağrı ve doğru sonuç."
+ ],
+ "ozet_notu": {
+  "cekirdek": [
+   "Açgözlü kural bu problemde erken seçtiği için yanılır. Çaresi iki seçeneği de denemek, ama bu kez aynı alt problemler tekrar tekrar çözülür: beş toplantıda 27 çağrı, yalnız 6 farklı alt problem; F(30)'da 2,7 milyon çağrı, 31 alt problem. (27 ve 6 önce tam metne girmeli.)",
+   "Her alt problemi bir kez çözüp saklamak bu israfı siler. Kazanç tekrardan gelir; tekrar yoksa saklamak bir şey değiştirmez.",
+   "Asıl iş alt problemi bulmaktır: cevabını bilsen problemi küçültecek, az cevaplı bir soru sor. Burada soru “son istek çözümde mi?”",
+   "Soru yetmez, kalanın da hep aynı aileden olması gerekir. İstekler bitişe göre sıralıysa j alındığında kalan her zaman ilk p(j) istektir; sırasızken kalanlar rastgele altkümelere dağılır ve tablo yanlış toplam bile verir.",
+   "Neden parçanın en iyisi yeter: seçtiğin istekten önceki bölüm en iyisi olmasaydı onu daha iyisiyle değiştirir, toplamı artırırdın.",
+   "Seçim, iki seçeneğin sonucu belli olduktan sonra yapılır: OPT(j) = en büyüğü { j'nin değeri + OPT(p(j)), OPT(j − 1) }. Açgözlüyle fark budur.",
+   "Doldurma sırası yalnız dolmuş hücrelere bakmayı sağlamalı. Yukarıdan inip hafızaya bakan sürüm gerekeni, aşağıdan çıkan tablo hepsini çözer.",
+   "Son hücre toplamı verir; seçilenler kazanan seçenekleri geri izleyerek okunur (E, B, A). Bir satırda C'nin kazanması C'nin son çözümde olduğunu söylemez."
+  ],
+  "ornek": "Beş toplantı: A 09–11 (4), B 11–13 (8), C 12–15 (11), D 13–15 (5), E 13–17 (10). En erken biteni seçmek 17, en değerliyi seçmek 15 verir. Bitişe göre sıralı tablo 4, 12, 15, 17, 22 diye dolar ve E, B, A geri okunur.",
+  "sinir": "Parçanın en iyisi bütüne yaramıyorsa bağıntı yanlıştır: bir karenin karşılıklı iki köşesi arasında, hiçbir köşeden iki kez geçmeyen en uzun yol, en uzun parçaların birleşimi değildir. Farklı alt problem sayısı üstelse tablo da üstel büyür. Tablo bir sayının değeriyle büyüyorsa (sırt çantasında kapasite) sayının sonuna eklenen bir sıfır işi yaklaşık on katına çıkarır.",
+  "sonrakine_birak": "DAG'da en kısa yol, Bellman-Ford'un “en fazla k kenar” alt problemi ve kapsayan ağaç ile en kısa yollar farkı graf algoritmaları yazısının cevabı. Sırt çantasının neden zor sayıldığı, P ile NP, zayıf ve güçlü NP-tamlık hesaplamanın sınırları yazısının. En uzun artan alt dizi ve alt problemi kısıtlama Kapanış yazısında."
+ },
+ "engeller": [
+  "INFORMS'taki Dreyfus (2002), “Richard Bellman on the Birth of Dynamic Programming”: bot duvarı (403), aşmaya çalışmadım. Bellman'ın özyaşamöyküsünü ikincil aktarımdan okudum.",
+  "MIT Press'in CLRS ürün sayfası 403 verdi; bölüm numarası yayıncının Selected Solutions PDF'inden doğrulandı. Kitabın 14. bölüm metni açık olmadığı için kaynakçanın içerik iddiaları doğrulanmadı.",
+  "Yazılı sınavda dinamik programlama sorulup sorulmadığı bölümün sayfalarından anlaşılamıyor; konu listesi alt konu vermiyor."
+ ]
+}

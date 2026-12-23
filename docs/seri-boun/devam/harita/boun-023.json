@@ -1,0 +1,1138 @@
+{
+ "seri": "boun",
+ "sira": 23,
+ "slug": "graf-algoritmalari-mst-ve-en-kisa-yollar",
+ "fikir": "Kenarlar ağırlık taşıyınca “en ucuz ağ” ile “kaynaktan en ucuz yollar” iki ayrı soru olur: ikisinde de en ucuz aday hemen kesinleştirilir, ama aday birinde tek bir kenarla, ötekinde kaynaktan gelen bütün yolla tartılır ve güvenceyi birinde kesit, ötekinde kalan kenarların negatif olmaması verir.",
+ "gecersiz_kilan": "Tek bir negatif kenar Dijkstra'nın kesinleştirmesinin güvencesini kaldırır; kaynaktan ulaşılan negatif bir çevrimde (yönsüz grafta tek negatif kenar bile öyledir) en kısa yol sorusunun kendisi anlamını yitirir, kapsayan ağaç da yalnız bağlı ve yönsüz grafta aranır.",
+ "soru": "Kenarların ağırlıkları farklıysa bütün düğümleri en ucuza bağlayan ağ ile bir kaynaktan her düğüme giden en ucuz yollar nasıl bulunur ve en ucuz görünen adayı hemen kesinleştirmek ne zaman güvenlidir?",
+ "cevap": "Kapsayan ağaçta her zaman güvenlidir: düğümleri ikiye ayıran bir kesitin en hafif kenarı bir minimum kapsayan ağaçtadır, Prim ve Kruskal bunu kullanır. En kısa yollarda yalnız ağırlıklar negatif değilse güvenlidir (Dijkstra). Negatif kenar varsa çevrimsiz grafta topolojik sıra yeter, çevrimlide kenar sayısını birer artıran Bellman-Ford gerekir.",
+ "terimler": [
+  {
+   "terim": "minimum kapsayan ağaç (minimum spanning tree, MST)",
+   "is": "Bağlı, yönsüz grafta bütün düğümleri bağlayan ağaçların toplamı en hafif olanı; tek tek uzaklıklar için söz vermez.",
+   "kritik": true
+  },
+  {
+   "terim": "kesit (cut) ve kesen kenar (crossing edge)",
+   "is": "Düğümleri iki parçaya ayırır ve iki parçayı bağlayan kenarları adlandırır; hangi kenarın gözü kapalı alınabileceğini söylemeyi sağlar.",
+   "kritik": true
+  },
+  {
+   "terim": "kesit teoremi (cut property)",
+   "is": "Bir kesitin en hafif kenarını almanın güvenli olduğunu söyler; Prim ile Kruskal'ın doğruluğu buna dayanır.",
+   "kritik": true
+  },
+  {
+   "terim": "Prim algoritması",
+   "is": "Büyüyen tek parçadan dışarı çıkan en hafif kenarı ekleyerek MST'yi kurar.",
+   "kritik": true
+  },
+  {
+   "terim": "Kruskal algoritması",
+   "is": "Kenarlara hafiften ağıra bakar, ayrı iki parçayı birleştireni alır, döngü yapanı atlar.",
+   "kritik": true
+  },
+  {
+   "terim": "ayrık küme (union-find)",
+   "is": "İki düğümün aynı parçada olup olmadığını söyler ve iki parçayı birleştirir; Kruskal döngüyü böyle fark eder. Yazıda yalnız adı var.",
+   "kritik": false
+  },
+  {
+   "terim": "azalt_anahtar (decrease-key)",
+   "is": "Kuyrukta bekleyen bir öğenin anahtarını küçültür; daha iyi bir aday bulununca Prim ve Dijkstra'nın ihtiyaç duyduğu işlem.",
+   "kritik": true
+  },
+  {
+   "terim": "indeksli / değiştirilebilir öncelik kuyruğu",
+   "is": "Her öğenin heap'te hangi hücrede durduğunu ayrıca tutar, böylece anahtarı aramadan bulup düşürür.",
+   "kritik": false
+  },
+  {
+   "terim": "Fibonacci heap",
+   "is": "Anahtar düşürmeyi amortize sabit maliyete indiren heap; burada yalnız kuramsal alt satır olarak geçiyor.",
+   "kritik": false
+  },
+  {
+   "terim": "tek kaynaklı en kısa yollar (SSSP) ve en kısa yollar ağacı",
+   "is": "Bir kaynaktan her düğüme en ucuz yolu ister; cevap, her düğümün bir önceki düğümünü gösteren bir ağaçta saklanır.",
+   "kritik": true
+  },
+  {
+   "terim": "üçgen eşitsizliği",
+   "is": "En kısa yolun, araya bir düğüm sokularak kurulan herhangi bir yoldan pahalı olamayacağını söyler; gevşetme bunun bozulduğu yeri arar.",
+   "kritik": false
+  },
+  {
+   "terim": "gevşetme (relaxation)",
+   "is": "Bir kenar daha ucuz bir yol gösteriyorsa düğümün tahminini düşürür; tahmin hep gerçek bir yolun ağırlığı kaldığı için fazla inmez.",
+   "kritik": true
+  },
+  {
+   "terim": "DAG gevşetmesi",
+   "is": "Çevrimsiz grafta düğümleri topolojik sırada bir kez işleyerek, negatif kenar olsa da, en kısa yolları doğrusal sürede bulur.",
+   "kritik": false
+  },
+  {
+   "terim": "Dijkstra algoritması",
+   "is": "Ağırlıklar negatif değilse en küçük tahminli düğümü kesinleştirerek ilerler; her düğümü bir kez işler.",
+   "kritik": true
+  },
+  {
+   "terim": "negatif çevrim (negative-weight cycle)",
+   "is": "Dolaştıkça toplamı düşüren çevrim; ona uğrayarak ulaşılan düğümler için en kısa yol kalmaz.",
+   "kritik": true
+  },
+  {
+   "terim": "infimum",
+   "is": "Bütün yol ağırlıklarının altında kalan en büyük sınır; en küçüğün bulunmadığı durumda −∞ yazabilmek için. Yazıda açılmıyor.",
+   "kritik": false
+  },
+  {
+   "terim": "k kenarlı uzaklık, δ_k",
+   "is": "En çok k kenar kullanan yolların en ucuzu; sıraya güvenilemeyen grafta hesaplamaya bir ilerleme ölçüsü verir.",
+   "kritik": true
+  },
+  {
+   "terim": "Bellman-Ford algoritması",
+   "is": "k'yı birer artırarak |V| − 1 turda bütün uzaklıkları bulur; negatif kenara izin verir, negatif çevrimi fark eder.",
+   "kritik": true
+  },
+  {
+   "terim": "tanık (witness)",
+   "is": "|V|. turda hâlâ düşen düğüm; kaynaktan ulaşılan bir negatif çevrim olduğunun kanıtı.",
+   "kritik": false
+  }
+ ],
+ "dayandigi_terimler": [
+  {
+   "terim": "graf, düğüm, kenar, derece, el sıkışma lemması",
+   "nerede": "BOUN 7"
+  },
+  {
+   "terim": "yönlü graf",
+   "nerede": "BOUN 7 (35. satır; bu yazıda yalnız DAG maddesinde “yönlü” geçiyor)"
+  },
+  {
+   "terim": "yürüyüş, yol, döngü ayrımı",
+   "nerede": "BOUN 7 (yolda düğüm yinelenmez, döngü en az üç düğümlüdür; bu yazı iki tanımı da genişletiyor)"
+  },
+  {
+   "terim": "ağaç, n − 1 kenar, kapsayan ağacın varlığı, döngüden kenar silince bağlılığın bozulmaması",
+   "nerede": "BOUN 7"
+  },
+  {
+   "terim": "komşuluk listesi, seyrek ve yoğun graf, listelerin toplamının 2|E| olması",
+   "nerede": "BOUN 16"
+  },
+  {
+   "terim": "BFS, uzaklık δ(s, v), ebeveyn, ağırlıksız en kısa yollar ağacı",
+   "nerede": "BOUN 16"
+  },
+  {
+   "terim": "DAG ve topolojik sıralama",
+   "nerede": "BOUN 16"
+  },
+  {
+   "terim": "öncelik kuyruğu, heap, yukarı sızdırma, heap'te aramanın doğrusal olması",
+   "nerede": "BOUN 13"
+  },
+  {
+   "terim": "doğrudan erişim dizisi",
+   "nerede": "BOUN 14"
+  },
+  {
+   "terim": "sözlük (dictionary)",
+   "nerede": "acilmamis (BOUN 14 hash tablosunu kuruyor, BOUN 22 “hafıza sözlüğü” diyor; ikisi de adı tanıtmıyor)"
+  },
+  {
+   "terim": "amortize maliyet",
+   "nerede": "BOUN 10"
+  },
+  {
+   "terim": "açgözlü seçim özelliği, optimal altyapı, değişim argümanı, kes ve yapıştır",
+   "nerede": "BOUN 21"
+  },
+  {
+   "terim": "alt problem, bağıntı, örtüşen alt problemler, bellekleme sırası",
+   "nerede": "BOUN 22"
+  },
+  {
+   "terim": "O ve Θ gösterimi",
+   "nerede": "BOUN 9 (sezgi), BOUN 17 (tanım)"
+  },
+  {
+   "terim": "tümevarımla ispat",
+   "nerede": "BOUN 4"
+  },
+  {
+   "terim": "ikili ağacın yükseklik lemması (“Sırada ne var”da)",
+   "nerede": "BOUN 17"
+  },
+  {
+   "terim": "indüklenen alt graf",
+   "nerede": "acilmamis"
+  },
+  {
+   "terim": "ayrık küme (union-find)",
+   "nerede": "acilmamis"
+  },
+  {
+   "terim": "Fibonacci heap",
+   "nerede": "acilmamis"
+  },
+  {
+   "terim": "infimum",
+   "nerede": "acilmamis"
+  }
+ ],
+ "gonderme_yapanlar": [
+  {
+   "yazi": "7 (123. satır)",
+   "ne_ariyor": "Minimum kapsayan ağaç algoritmalarının burada kurulması",
+   "korunacak_yer": "Minimum kapsayan ağaç ve kesit teoremi: kesit teoremi, Prim, Kruskal"
+  },
+  {
+   "yazi": "13 (42. satır)",
+   "ne_ariyor": "Öncelik kuyruğunun graf algoritmalarındaki kullanımı",
+   "korunacak_yer": "Ödenmemiş borç: azalt_anahtar: iki işlemin sayısı ve kuyruk temsili tablosu"
+  },
+  {
+   "yazi": "16 (73. ve 133. satır)",
+   "ne_ariyor": "Ağırlıklı en kısa yollar; ağırlık negatif değilse öncelik kuyruğu, negatifse onun da yetmemesi",
+   "korunacak_yer": "En kısa yollar: tanımlar ve gevşetme ile Dört algoritma: gevşetme, Dijkstra, Bellman-Ford"
+  },
+  {
+   "yazi": "22 (163. ve 165. satır)",
+   "ne_ariyor": "DAG üzerinde en kısa yolun ve Bellman-Ford'un dinamik program olarak okunması (“en fazla k kenar”); MST ile en kısa yollar ağacının ayrılması; ödenmemiş azalt_anahtar borcu",
+   "korunacak_yer": "Dört algoritma: DAG maddesindeki bağıntı ve δ_k; ilk bölümdeki beş düğümlü örnek; Ödenmemiş borç: azalt_anahtar"
+  },
+  {
+   "yazi": "24 (133. satır), 25 (77. satır)",
+   "ne_ariyor": "“Maliyet muhasebesi”: işlem sayısı × işlem maliyeti",
+   "korunacak_yer": "Ödenmemiş borç: azalt_anahtar: formül ve gerekçesi. Formül yerinde kalsın, yanına “en çok” gelsin; “muhasebe” sözü kalırsa gönderme daha kolay bulunur"
+  },
+  {
+   "yazi": "25 (156. satır)",
+   "ne_ariyor": "Negatif çevrimli en kısa yol sorusunun zor değil iyi tanımsız olması ve doğru cevabın çevrimi raporlamak olması",
+   "korunacak_yer": "Bugün “Mülakatta nasıl görünür” bölümünün 3. paragrafında; bölüm kalkarsa bu cümle Bellman-Ford'un sonuna taşınmalı"
+  },
+  {
+   "yazi": "28 (127. satır)",
+   "ne_ariyor": "Prim ile Dijkstra'nın tek farkının kuyruğa konan anahtar olması",
+   "korunacak_yer": "Bugün ilk “Sesli anlat” kutusunda; kutu kalkarsa düşünce Dijkstra izinden sonra aynen yaşamalı"
+  },
+  {
+   "yazi": "31 (93. satır)",
+   "ne_ariyor": "Gevşetme: elde tutulan tahminin yineleyerek iyileşmesi ve artık iyileşmeyince durması",
+   "korunacak_yer": "En kısa yollar: tanımlar ve gevşetme: gevşetme paragrafı. “İyileşmeyince dur” bugün açıkça yazılı değil; erken durma cümlesi bunu da karşılar"
+  },
+  {
+   "yazi": "30 (141. satır), 31 (107. satır)",
+   "ne_ariyor": "“Graf algoritmaları makalesindeki döngü tespiti”: beklenenler grafında (30) ve kaynak atama grafında (31) döngü aramak",
+   "korunacak_yer": "Burada yok. DFS ile döngü tespiti BOUN 16'da (121. satır); burada yalnız Kruskal'ın döngü denetimi ve negatif çevrim tespiti var. İki gönderme BOUN 16'ya çevrilmeli"
+  },
+  {
+   "yazi": "41 (63. satır)",
+   "ne_ariyor": "Dijkstra'da anahtar düşürme sayısının kenar, çıkarma sayısının düğüm sayısı kadar olması",
+   "korunacak_yer": "Ödenmemiş borç: azalt_anahtar: formül. “En çok” sözü eklenince oradaki cümle de aynı koşulu almalı"
+  }
+ ],
+ "gondermeler": [
+  {
+   "hedef": "BOUN 16 (graf temsilleri, BFS ve DFS)",
+   "ne_ariyor": "BFS'in maliyetinin Θ(|V| + |E|) olduğu",
+   "hedefte": "kismen",
+   "not": "Türetilen sınır O(|V| + |E|) (71. satır); 133. ve 135. satır Θ yazıyor."
+  },
+  {
+   "hedef": "BOUN 16 (graf temsilleri, BFS ve DFS)",
+   "ne_ariyor": "BFS'in bütün kenarların aynı maliyette olmasına bağlı olduğu uyarısı",
+   "hedefte": "var",
+   "not": "73. satır; negatif ağırlıkta öncelik kuyruğunun da yetmediği orada söylenmiş."
+  },
+  {
+   "hedef": "BOUN 7 (graflar ve ağaçlar)",
+   "ne_ariyor": "Kapsayan ağacın varlığı ve n düğümlü ağacın n − 1 kenarı",
+   "hedefte": "var",
+   "not": "Varlık yalnız bağlı graf için ispatlı (115–119. satır); bu yazı “bağlı” koşulunu söylemiyor."
+  },
+  {
+   "hedef": "BOUN 21 (açgözlü algoritmalar)",
+   "ne_ariyor": "“Tanıdık bir değişim argümanı ve tam olarak kes-yapıştır kalıbı”",
+   "hedefte": "kismen",
+   "not": "İkisi orada ayrı kalıplar (103. ve 107. satır)."
+  },
+  {
+   "hedef": "BOUN 21 ve 22 (önceki iki makale)",
+   "ne_ariyor": "Dinamik programlamanın yalnız optimal altyapı, açgözlünün ayrıca açgözlü seçim özelliği istemesi",
+   "hedefte": "var",
+   "not": "21'in 47–51. ve hata listesi satırları, 22'nin karşılaştırması."
+  },
+  {
+   "hedef": "BOUN 13 (heap ve öncelik kuyruğu)",
+   "ne_ariyor": "azalt_anahtar işleminin bilinçli olarak dışarıda bırakıldığı",
+   "hedefte": "yok",
+   "not": "Böyle bir cümle yok; BOUN 13 haritası eklenmesini öneriyor."
+  },
+  {
+   "hedef": "BOUN 13 (heap ve öncelik kuyruğu)",
+   "ne_ariyor": "Heap'te bir anahtarı aramanın doğrusal olması ve yukarı sızdırma",
+   "hedefte": "var",
+   "not": "156. ve 108. satır. İşlem adı orada en_küçüğü_al, burada en_küçüğü_çıkar."
+  },
+  {
+   "hedef": "BOUN 13 (heap ve öncelik kuyruğu)",
+   "ne_ariyor": "İki satırla değiştirilecek “heap kodu”",
+   "hedefte": "yok",
+   "not": "Orada kod yok, yordamlar düz yazıyla anlatılıyor."
+  },
+  {
+   "hedef": "BOUN 7 ve 16",
+   "ne_ariyor": "El sıkışma lemmasıyla komşuluk listelerinin toplamının 2|E| olması",
+   "hedefte": "var",
+   "not": "7'nin 43., 16'nın 37. satırı."
+  },
+  {
+   "hedef": "BOUN 16 (graf temsilleri, BFS ve DFS)",
+   "ne_ariyor": "Yoğunluğa göre seçimin “temsil kararının aynısı” olması",
+   "hedefte": "kismen",
+   "not": "Orada liste ile matris arasında seçiliyor, burada heap ile dizi arasında. Ölçüt aynı, karar aynı değil."
+  },
+  {
+   "hedef": "BOUN 22 (dinamik programlama)",
+   "ne_ariyor": "DAG gevşetmesinin alt problem, bağıntı ve topolojik sıra diliyle okunması",
+   "hedefte": "var",
+   "not": "78–87. ve 163. satır."
+  },
+  {
+   "hedef": "BOUN 17 (asimptotik analiz)",
+   "ne_ariyor": "Yükseklik lemması",
+   "hedefte": "var",
+   "not": "96. satır, “birinci parça bir sayma lemmasıdır”."
+  },
+  {
+   "hedef": "bu yazının kendisi",
+   "ne_ariyor": "“aynı algoritma, ucuzlatılmış adım” sözü",
+   "hedefte": "yok",
+   "not": "Tırnak içinde verilmiş ama yazıda başka yerde geçmiyor."
+  },
+  {
+   "hedef": "BOUN 24 (alt sınırlar, olasılıksal ve paralel algoritmalar)",
+   "ne_ariyor": "Sıradaki yazının üç sorusu",
+   "hedefte": "var",
+   "not": "Aynı üç soruyla ve aynı cümleyle açılıyor (23–25. satır)."
+  }
+ ],
+ "bosluklar": [
+  {
+   "tur": "mantik_boslugu",
+   "onem": "yuksek",
+   "yer": "Mülakatta nasıl görünür, 2. paragraf; Dört algoritma, Bellman-Ford ve maliyet tablosu",
+   "alinti": "Takip zinciri çoğu zaman aynı grafın üzerinde yürür … ikincide Bellman-Ford'a geçer ve nedenini ispatın kırılan adımıyla söylersin",
+   "sorun": "Yazının beş düğümlü grafı yönsüz. Yönsüz bir kenardan iki yönde de geçilir; ağırlığı negatifse u → v → u gidiş dönüşü tek başına negatif bir çevrimdir. Yani aynı grafta bir kenar negatif olunca ikinci halka hiç yaşanmaz, doğrudan üçüncüye düşersin: en kısa yol kalmaz, Bellman-Ford da uzaklık değil negatif çevrim verir. Yazı negatif kenarlı örneklerinde ok kullanıyor ama grafın yönlü olması gerektiğini söylemiyor. “Yönsüz” sözcüğü gövdede hiç geçmiyor; tablodaki Bellman-Ford satırı da yalnız “ağırlık serbest, çevrim tespiti dahil” diyor.",
+   "kanit": "Kendi hesabım: yürüyen grafta D–E ağırlığı 1 yerine −1 olunca Bellman-Ford tablosu durulmuyor; |V| = 5 iken δ₄(A, E) = 5, δ₅(A, E) = 3. Yalnız E → D yönü −1 olsaydı cevap sonluydu: B 4, C 3, D 6, E 7. MIT 6.006 Lecture 12 notları ilk sayfada bunu alıştırma olarak sorup dersi yönlü graflarla sınırlıyor: https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/2430d7903a5529451d80c17f89a41fe8_MIT6_006S20_lec12.pdf . Sedgewick ve Wayne 4.4 alıştırmaları da yönsüz grafın iki yönlü kenarla Bellman-Ford'a verilmesinin, grafta olmayan negatif çevrimler doğurduğunu yazıyor: https://algs4.cs.princeton.edu/44sp/ (erişim 23 Aralık 2026).",
+   "oneri": "Bellman-Ford paragrafının başına: “Negatif ağırlığı yalnız yönlü grafta konuşacağız. Yönsüz D–E kenarı −1 olsaydı E'den D'ye gidip dönmek her seferinde yolu 2 ucuzlatırdı; yönsüz grafta tek bir negatif kenar, negatif çevrim demektir.” Tablodaki Bellman-Ford satırı “yönlü graf, ağırlık serbest” olsun. Zincirin ikinci sorusu yönlü bir graf üzerinde sorulsun."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "yuksek",
+   "yer": "En kısa yollar: tanımlar ve gevşetme, üçgen eşitsizliği",
+   "alinti": "Sezgisi tek cümledir: x üzerinden gitmek, doğrudan gitmekten daha ucuz olamaz.",
+   "sorun": "“Doğrudan gitmek” okura u ile v arasındaki kenarı düşündürür ve cümle o anlamıyla yanlıştır. Yazının kendi örneğinde s → a kenarı 1, b üzerinden gitmek 0. Bir sonraki paragraftaki gevşetme de x üzerinden gitmek daha ucuz çıktığında iş görür; bu sezgiyle okuyan biri gevşetmenin nasıl iş bulduğunu anlayamaz. Eşitsizlik bir kenar ile bir yolu değil, iki en kısa yolu karşılaştırır.",
+   "kanit": "Kendi hesabım: s → a 1, s → b 2, b → a −2 grafında doğrudan kenar 1, b'den geçen yol 0. Kaynak gerekçeyi başka kuruyor: sol taraf bütün yolların en küçüğüdür, sağ taraf o yollardan yalnız birinin ağırlığıdır (Demaine, Lecture 17 dökümü: https://ocw.mit.edu/courses/6-046j-introduction-to-algorithms-sma-5503-fall-2005/73affae7f82f014bf8a85c75ed48ece1_xhG2DyCX3uA.pdf; erişim 23 Aralık 2026).",
+   "oneri": "“δ(u, v), u'dan v'ye giden bütün yolların en ucuzudur. Önce x'e, oradan v'ye giden yol da bu yollardan biridir; en ucuz olan ondan pahalı olamaz. Tek bir u → v kenarı ise x'ten geçen yoldan pahalı çıkabilir ve gevşetme bunu yakalar.” Yanına yürüyen graftan sayı konabilir: A'dan D'ye en ucuz yol 8 tutar; B'ye uğrayan 4 + 5 = 9 da bir seçenektir ve 8'den ucuz olamaz."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "yuksek",
+   "yer": "Dört algoritma, Bellman-Ford'un son paragrafı ve ikinci “Sesli anlat” kutusu",
+   "alinti": "negatif kenarlı ama negatif çevrimsiz grafta tablo k = 2'de sabitlendi … Negatif kenar varsa Bellman-Ford'a geçerim",
+   "sorun": "Bu graf çevrimsizdir. Yazının kendi tablosuna göre doğru satır DAG gevşetmesidir: altı kenara birer kez bakmak yeter. Dijkstra da burada doğru cevabı verir. Üç ve dört düğümlü karşı örnekler de çevrimsiz. Böylece Bellman-Ford'un gerçekten gerektiği durum, yani çevrimi olan ama negatif çevrimi olmayan graf hiç gösterilmiyor. Tablo da 4 yerine 2 turda durduğu için |V| − 1 turun neden gerektiği görünmüyor. Kutudaki kural, hemen üstteki “hangi satırda olduğunu tespit et” öğüdüyle çelişiyor.",
+   "kanit": "Kendi kodum: topolojik sıra s, a, c, b, d; tek geçişte a 2, b 1, c 1, d 4. Kesinleşeni atlayan Dijkstra da aynı dört sayıyı veriyor. Aşağıda önerilen graf için tablo (a, b, c): k=1: 1, 2, ∞; k=2: 0, 2, 2; k=3: 0, 2, 1; k=4 aynı. Her düğümü bir kez işleyen Dijkstra bu grafta a 1, c 2 diyor. a → b ağırlığı 1 yapılınca k=3: 0, 1, 1; k=4: −1, 1, 1.",
+   "oneri": "Ayrı bir graf kurma; az önceki dört düğümlü karşı örneğe (s→a 1, s→b 2, b→a −2, a→c 1) bir a → b 3 kenarı ekle. Artık a → b → a çevrimi var, ağırlığı 3 − 2 = 1; topolojik sıra yok ve her düğümü bir kez işleyen Dijkstra yanılıyor. Dört satırlık tabloyu göster: c ancak üçüncü turda 2'den 1'e iner, çünkü en kısa yolu s → b → a → c üç kenarlıdır, |V| − 1 = 3 turun üçü de gerekir. Sonra a → b'yi 1 yap: çevrim −1 olur, dördüncü turda a 0'dan −1'e düşer ve tanık olur. Kural da düzelsin: “Negatif kenar görünce önce çevrim ara. Yoksa topolojik sırada tek geçiş yeter; varsa Bellman-Ford.”"
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "yuksek",
+   "yer": "Dört algoritma, negatif kenar paragrafı; Mülakatta nasıl görünür; summary",
+   "alinti": "**Dijkstra'yı negatif kenarda kullanmak** — sessizce yanlış cevap verir, çökmez.",
+   "sorun": "Sonuç gerçekleştirime bağlı. Yazı iki sürüm deneyip genelliyor; ikisi de her düğümü bir kez işliyor. Python'da heapq ile en kolay yazılan üçüncü sürüm, değeri düşen düğümü kuyruğa yeniden koyar. O sürüm yazının dört düğümlü örneğinde doğru cevabı verir; bedeli, negatif kenarlarda işin üstel büyüyebilmesidir. Örneği kendi koduyla deneyen okur a 0, c 1 görür ve ya yazıyı ya ispatı yanlış sanır. Kaynakçadaki kitabın kendi sınıfı ise negatif kenarı baştan reddediyor; “çökmez” de genel değil.",
+   "kanit": "Kendi kodum, aynı dört düğüm: kesinleşeni atlayan a 1, c 2; kesinleşeni gevşeten ama kuyruğa geri koymayan a 0, c 2; yeniden kuyruğa koyan a 0, c 1. Üstel büyümeyi görmek için kurduğum negatif çevrimsiz grafta (29 düğüm, 42 kenar) üçüncü sürüm 49.150 çıkarmayla doğru, kesinleşeni atlayan 29 çıkarmayla yanlış cevap verdi; düğüm sayısı 4 artınca çıkarma dört katına çıkıyor. Sedgewick ve Wayne 4.4'ün soru-cevabında aynı ayrımı yapıyor: düğüm yeniden girebiliyorsa sonuç doğru ama süre en kötü durumda üstel, giremiyorsa süre E log V ama sonuç yanlış olabilir; kendi sınıfları negatif kenarda istisna atıyor: https://algs4.cs.princeton.edu/44sp/ (erişim 23 Aralık 2026).",
+   "oneri": "Paragrafa üçüncü sürümü ekle, sonucu üç satırlık bir tabloda göster. Kesinleşene dokunmayan: a 1, c 2, ikisi de yanlış. Kesinleşenin değerini düşüren ama onu yeniden işlemeyen: a 0, c 2, yalnız a düzeldi. Değeri düşeni yeniden kuyruğa alan: a 0, c 1, doğru; bedeli a'nın iki kez işlenmesi. Hüküm cümlesi: “Negatif kenar varsa Dijkstra'ya güvenemezsin: her düğümü bir kez işleyen sürüm yanlış cevap verebilir, düğümü yeniden kuyruğa alan sürüm doğru kalır ama süre sınırını kaybeder.” Hata listesi ile summary'deki “sessizce yanlış cevap vermesi” buna göre değişsin. “CLRS'teki gibi” sözü çıksın (iddialar'da nedeni var)."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "yuksek",
+   "yer": "Mülakatta nasıl görünür, beşinci hata; Ödenmemiş borç: azalt_anahtar, 2. paragraf",
+   "alinti": "çapraz bağlı bir sözlük olmadan heap'te öğe bulmak doğrusal zaman alır ve bütün analiz çöker",
+   "sorun": "Öğeyi hiç bulmadan da olur. Eski kaydı yerinde bırakıp yeni (tahmin, düğüm) çiftini eklersin; kuyruktan çıkan kayıt eskiyse atlarsın. Python'un heapq'sunda azalt_anahtar olmadığı için okurun yazacağı sürüm büyük olasılıkla budur. Maliyet sınırı aynı kalır: kuyrukta en çok |E| kadar kayıt birikir ve |E| < |V|² olduğundan log|E| < 2 log|V|. Yazı bu yolu yalnız kaynakçada anıyor (“Prim'in tembel ve istekli gerçekleştirimleri”), gövdede yok sayıyor.",
+   "kanit": "Kendi ölçümüm, metindeki ölçekte (10⁵ düğüm, 10⁶ kenar, rastgele ağırlık, Python): iki sürüm aynı uzaklıkları verdi; tembel sürüm 262.482 ekleme ve 162.482 eski kayıtla 2,25 sn, konum dizisi tutan sürüm 262.482 anahtar düşürmeyle 2,41 sn. Sedgewick ve Wayne tembel Prim için E log E süre ve E yer, istekli Prim için E log V süre ve V yer veriyor: https://algs4.cs.princeton.edu/43mst/ (erişim 23 Aralık 2026).",
+   "oneri": "Çapraz bağlama paragrafından sonra: “Öğeyi aramaktan kaçınmanın ikinci yolu, onu hiç aramamaktır. Yeni tahmini ayrı bir kayıt olarak ekle; bir düğüm ikinci kez çıkarsa eskidir, atla. Kuyruk |V| yerine |E| kayda kadar büyür, ama logaritma en çok iki katına çıktığı için sınır yine O(|E| log |V|)'dir. Kütüphane heap'inde anahtar düşürme yoksa böyle yazılır.” Hata maddesi de şöyle olsun: “Her düşürmede heap'i baştan sona taramak: toplam O(|E|·|V|) eder.”"
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "yuksek",
+   "yer": "Mülakatta nasıl görünür (bölümün tamamı ve başlığı)",
+   "alinti": "Beş tipik hata var. … Birinci halkada ağırlıkların işaretini sorarak Dijkstra'yı seçersin",
+   "sorun": "Bölüm, art arda soru soran bir görüşmeciyi varsayıyor; yüksek lisansın bilim sınavı yazılı. “Tipik” ve “çoğu zaman” sözlerinin de dayanağı yok, çünkü bölüm örnek soru yayımlamıyor. Ne kadarı yaşar: 182 sözcüğün 28'i İngilizce liste; hatalar (83), zincir (46) ve tanım hatası (25) konu bilgisidir ve açıklama, çözme, ispat becerisi olarak kalabilir. Ama beş hatanın dördü gövdede zaten anlatılmış, zincir de yönsüz grafta yanlış kurulmuş.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026): bütün adaylar yazılı sınava giriyor, 12 sorudan 6'sı çözülüyor; sayfada örnek soru yok. Sözlü yalnız doktorada, yazılıyı geçene: https://cmpe.bogazici.edu.tr/graduate/phd-program/ . Sınavın bağladığı CMPE250 izlencesinde 12. hafta kapsayan ağaç, 13. hafta en kısa yol algoritmaları: https://registration.bogazici.edu.tr/ais/course/1336.",
+   "oneri": "Yerine kâğıtta çözülecek üç parçalı bir soru ve cevabı gelsin. (a) Beş düğümlü grafta Kruskal'ın bakış sırasını yaz ve B–D'nin neden güvenli olduğunu bir kesitle göster: DE 1, BC 2, AC 3, AB 4 atlanır, BD 5, toplam 11; kesit {A, B, C} ile {D, E}, kesen kenarlar 5, 6, 7. (b) s→a 1, s→b 2, b→a −2, a→c 1, a→b 3 grafında her düğümü bir kez işleyen Dijkstra'yı yürüt, yanlış kesinleşen düğümü bul, Bellman-Ford tablosunu doldur. Cevap: a 1 ile yanlış kesinleşir; (a, b, c) tur tur 1, 2, ∞; 0, 2, 2; 0, 2, 1. (c) a→b'yi 1 yap: hangi turda ne olur, artık cevap nedir? Cevap: dördüncü turda a 0'dan −1'e düşer; a, b ve c için en kısa yol kalmaz, söylenecek şey a → b → a çevrimidir. Sayıların hepsi kodla denendi. Tanım hatası paragrafı Bellman-Ford'un sonuna taşınsın. Başlık bugünkü sınavı yanlış anlattığı için değişmeli (ör. “Kâğıtta çöz”)."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "orta",
+   "yer": "Dört algoritma, tablodan sonraki paragraf",
+   "alinti": "Mülakatta bir graf problemi duyduğunda ilk yapılacak şey en hızlı algoritmayı söylemek değil, hangi satırda olduğunu tespit etmektir.",
+   "sorun": "Öğüt doğru ve kullanışlı, ama kalkmış sözlü sınava bağlı. Satırın hangi sorularla bulunacağını da söylemiyor.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026): yüksek lisans sınavı yazılı.",
+   "oneri": "“Bir graf sorusunda önce şunlara bak: ağırlıklar eşit mi, negatif olan var mı, kenarlar yönlü mü, çevrim var mı? Satırı bu cevaplar seçer.” Ardından yazının kendi grafları bu sorularla eşlensin: beş düğümlü graf Dijkstra, çevrimsiz negatif örnek DAG gevşetmesi, a → b 3 eklenmiş örnek Bellman-Ford."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "orta",
+   "yer": "İki “Sesli anlat” kutusu (Ödenmemiş borç: azalt_anahtar ile Dört algoritma bölümlerinin sonu)",
+   "alinti": "İkisi de öncelik kuyruğu kullanıyor; ne değişiyor? Altmış saniye. … İspatın hangi adımı kırılıyor? Doksan saniye.",
+   "sorun": "Süreler sözlü cevabın ölçüsüdür, yazılı sınavda karşılığı yok. İki kutunun cevapları da (96 ve 123 sözcük) gövdeyi baştan anlatıyor.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026): yazılı sınav. Sözcükler sayıldı; gövde, şekil altları ve kaynakça dışında yaklaşık 2.600 sözcük.",
+   "oneri": "Kutular kalksın. İlkindeki asıl düşünce, anahtarın w(u, v) mi d(u) + w(u, v) mi olduğu, Dijkstra izinin hemen ardına alınsın: CPU zamanlama makalesi buna dayanıyor. İkincisinden taşınacak yeni bir şey yok."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "orta",
+   "yer": "Kaynakça, CMPE300 maddesi",
+   "alinti": "graf algoritmaları bu listenin son kalemidir ve bu makalenin resmî dayanağı odur",
+   "sorun": "Alıntı sayfada duruyor, ama yüksek lisans sınavının bugün gösterdiği ders bu değil. Sınav sayfasındaki “Data Structures and Algorithms” başlığı CMPE250 izlencesine bağlanıyor ve o izlence bu yazının iki konusunu hafta hafta sayıyor. Okur, konunun sınav kapsamında doğrudan yer aldığını bu kaynakçadan öğrenemiyor.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026), konu listesindeki bağlantı https://registration.bogazici.edu.tr/ais/course/1336 adresine gidiyor (CMPE250, 2026/2027-1, kayıt “taslak”): 11. hafta çizge gösterimi ve topolojik sıralama, 12. hafta kapsayan ağaç algoritmaları, 13. hafta en kısa yol algoritmaları; kitap Weiss, 3. baskı. CMPE300 sınavın konu listesinde yok.",
+   "oneri": "Dayanak olarak sınav sayfası ile CMPE250 izlencesi verilsin (12. ve 13. haftalar). CMPE300 maddesi metinde kullanılmadığı için çıkabilir. Ana oturuma not: aynı izlencenin 14. haftası ağ akışları; 41 yazının hiçbirinde geçmiyor (arandı)."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "En kısa yollar: tanımlar ve gevşetme, ilk paragraf ve negatif çevrim",
+   "alinti": "δ(s, t) ise s'ten t'ye giden yolların **en küçük** ağırlığıdır … çevrimi bir kez daha dolaşmak maliyeti hep düşürür",
+   "sorun": "Graf ve ağaç makalesi yolu “bütün düğümleri farklı olan yürüyüş” diye tanımladı. O tanımla çevrimi ikinci kez dolaşan şey yol değildir, yolların sayısı sonludur ve en küçük ağırlık her zaman vardır; −∞ hiç çıkmaz. Burada “yol” haber verilmeden yürüyüş anlamına geçiyor, sonra 43. ve 105. satırda açıklanmadan “basit yol” beliriyor. Çevrimde de aynı kayma var: orada döngü en az üç düğümlü, buradaki a → b → a iki düğümlü.",
+   "kanit": "BOUN 7, “Yürüyüş, yol, döngü, bağlılık” bölümü (73. satır). Bu yazıda “basit” yalnız 43. ve 105. satırda geçiyor, tanımı yok.",
+   "oneri": "İlk paragrafa: “Bu yazıda yol, düğümlerini yineleyebilen yürüyüşü de kapsıyor; hiçbir düğümü yinelemeyene basit yol diyeceğiz. Yönlü grafta çevrim iki düğümlü de olabilir: a → b → a.” Yalnız basit yollara izin verilseydi ne olacağı da tek cümleyle söylenebilir: en küçük her zaman bulunurdu ama gevşetme onu hesaplamazdı."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "orta",
+   "yer": "En kısa yollar: tanımlar ve gevşetme, negatif çevrim",
+   "alinti": "Tanımda minimum yerine infimum kullanılmasının nedeni budur.",
+   "sorun": "Metnin kendi tanımı infimum değil “en küçük” diyor; cümle okurun görmediği bir kaynaktaki tanımı açıklıyor. Infimum hiçbir yerde açılmıyor. Hiç yol yoksa δ(s, v) = ∞ olduğu da söylenmiyor, bu yüzden tahminlerin neden ∞ ile başladığı havada kalıyor.",
+   "kanit": "41 yazıda “infimum” arandı, yalnız burada geçiyor. MIT 6.006 Lecture 11 notları (s. 2) uzaklığı infimumla tanımlıyor ve nedenini hemen yanına yazıyor: en küçük ağırlığa hiçbir sonlu yol ulaşmayabilir; yol yoksa değer ∞. https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/aa57a9785adf925bc85c1920f53755a0_MIT6_006S20_lec11.pdf (erişim 23 Aralık 2026).",
+   "oneri": "“Negatif bir çevrimi her dolaşma toplamı biraz daha düşürür, en ucuz yol diye bir son yoktur; o zaman δ(s, v) = −∞ yazarız. s'ten v'ye hiç yol yoksa δ(s, v) = ∞'dur.” Infimum adı kalacaksa anlamı da yazılsın: bütün değerlerin altında kalan sınırların en büyüğü."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Ödenmemiş borç: azalt_anahtar, ilk paragraf",
+   "alinti": "bir işlemi bilinçli olarak dışarıda bırakmıştık: **`azalt_anahtar` (decrease-key)**",
+   "sorun": "Heap makalesinde böyle bir cümle yok. Arayüz dört işlemle kapanıyor; bir şeyin dışarıda bırakıldığı söylenmiyor. Geri dönen okur sözü edilen borcu bulamaz. Paragraf bu işleme neden ihtiyaç duyulduğunu da göstermiyor, yalnız geçmişi anlatıyor.",
+   "kanit": "BOUN 13'te “decrease” hiç geçmiyor, “dört işlemi vardır” tablosu kur, ekle, en_küçük, en_küçüğü_al (31–38. satır). BOUN 22 de aynı “ödenmemiş borç” sözünü kullanıyor (165. satır).",
+   "oneri": "Bölümü ihtiyaçla aç: “Prim'in izinde C çıkınca B'nin anahtarı 4'ten 2'ye indi. Heap makalesindeki arayüzde bunun karşılığı yok: ekleyebiliyor ve en küçüğü alabiliyoruz, içerideki bir anahtarı küçültemiyoruz. Bu işlemin adı azalt_anahtar (decrease-key).” BOUN 13 haritası oraya “bir işlemi dışarıda bırakıyorum” cümlesini öneriyor; eklenirse iki yazı birbirini tutar. Bölüm başlığı yerinde kalabilir."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Ödenmemiş borç: azalt_anahtar, maliyet formülünün gerekçesi; Dört algoritma, Dijkstra izi",
+   "alinti": "Neden Θ(|E|)? Çünkü her düğüm kuyruktan çıkarken bütün komşuları gözden geçirilir",
+   "sorun": "Gerekçe bakışları sayıyor, çağrıları değil. Komşu listelerindeki 2|E| girdinin her birine bakılır, ama azalt_anahtar yalnız anahtar düşerse çağrılır. Formüldeki |E| en kötü durumun üst sınırıdır. Yazının kendi Dijkstra izinde 14 bakışta 5 düşüş var; metin bunlardan yalnız sonuncusuna “işte azalt_anahtar” diyor, oysa bir paragraf önce düşen her tahminin bir çağrı olduğunu yazıyor.",
+   "kanit": "Kendi sayımım: yürüyen grafta Prim 7, Dijkstra 5 düşürme. 1.600 düğümlü tam grafta rastgele ağırlıkla 11.066 düşürme, |E|'nin %0,87'si; ağırlıklar kötü seçilince tam |E|. Kaynak dersler de “en çok” diyor: Lecture 16 ve 17 dökümleri, https://ocw.mit.edu/courses/6-046j-introduction-to-algorithms-sma-5503-fall-2005/1d8cc61551128f9281fb52ea5c4bff91_FPEMBWg_WlY.pdf ve https://ocw.mit.edu/courses/6-046j-introduction-to-algorithms-sma-5503-fall-2005/73affae7f82f014bf8a85c75ed48ece1_xhG2DyCX3uA.pdf (erişim 23 Aralık 2026).",
+   "oneri": "Formül yerinde kalsın (alt sınırlar, NP ve kapanış makaleleri dayanıyor), yanına “en çok” gelsin ve neden |E| olduğu söylensin: “Bir kenar en çok bir kez anahtar düşürür. İki ucundan önce çıkan, ötekinin anahtarını düşürebilir; öteki çıkarken ilki artık kuyrukta değildir.” İzde de sayı verilsin: “A çıkınca üç, B çıkınca bir, E çıkınca bir: toplam beş çağrı, yedi kenarlık sınırın altında.”"
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Dört algoritma, Dijkstra'nın ilk paragrafı",
+   "alinti": "kaynağın etrafında bir küre büyüt, hep daha yakın düğümleri önce keşfet",
+   "sorun": "En yakın görünen düğümün neden hemen kesinleştirilebildiği düz sözle hiç söylenmiyor. Okur nedeni ancak iki paragraf sonra, altı uzaklık simgesi taşıyan ispatın içinde buluyor. Yazının taşıyıcı fikri bu; iz sürülürken eldeki sayılarla görünmeli.",
+   "kanit": "Yürüyen graf: C 3 ile çıkarken kuyrukta B 4, E 7, D ∞ var. Kendi kodumla iz doğrulandı.",
+   "oneri": "İzin C adımına: “C'nin 3'ü neden artık değişmez? A'dan C'ye başka bir yoldan gelmek, önce kuyrukta bekleyen B'ye ya da E'ye uğramayı gerektirir. Oraya varmak bile en az 4 tutuyor ve kalan kenarlar negatif olmadığı için toplam bir daha inemez.” İspat bunun genel hâli olarak gelsin."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Dört algoritma, doğruluk ispatı",
+   "alinti": "(x, y) gevşetildi, dolayısıyla d(s, y) ≤ δ(s, y)'dir … Zinciri birleştirince d(s, v) = δ(s, v) çıkar.",
+   "sorun": "Üç gerekçe atlanmış. (1) d(s, y) ≤ δ(s, y) için en kısa yolun baş parçasının da en kısa olması gerekir; optimal altyapı yukarıda yazıldı ama burada kullanıldığı söylenmiyor. (2) Zincir yalnız d(s, v) ≤ δ(s, v) verir; eşitlik, tahminin hiçbir zaman gerçek uzaklığın altına inmemesinden gelir. (3) y, v'nin kendisi olabilir ve ilk çıkan düğüm s'tir; taban ve bu durum anılmıyor. Ulaşılamayan v için de “bir en kısa yol düşünelim” denemez.",
+   "kanit": "MIT 6.006 Lecture 13 notları (s. 3) aynı zinciri satır satır gerekçeyle veriyor, y = v durumunu da anıyor: https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/d819e7f4568aced8d5b59e03db6c7b67_MIT6_006S20_lec13.pdf . Demaine'in Lecture 17 anlatımında da baş parçanın en kısa olduğu ayrıca söyleniyor: https://ocw.mit.edu/courses/6-046j-introduction-to-algorithms-sma-5503-fall-2005/73affae7f82f014bf8a85c75ed48ece1_xhG2DyCX3uA.pdf (erişim 23 Aralık 2026).",
+   "oneri": "Zinciri alt alta, her adımın nedeniyle yaz: d(s, v) ≤ d(s, y), çünkü en küçük tahminli v çıktı. d(s, y) ≤ δ(s, x) + w(x, y), çünkü x kesinleşirken (x, y) gevşetildi. Bu toplam δ(s, y)'dir, çünkü en kısa yolun baş parçası da en kısadır. δ(s, y) ≤ δ(s, v), çünkü kalan parça negatif değildir. δ(s, v) ≤ d(s, v), çünkü tahmin gerçek uzaklığın altına inmez. İlk ve son terim aynı olduğundan hepsi eşittir. Önüne taban (s, 0) ve “y, v'nin kendisi olabilir” notu."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Minimum kapsayan ağaç ve kesit teoremi, kesit teoreminin ispatı",
+   "alinti": "O kenarı çıkarıp yerine (u, v)'yi koy: sonuç hâlâ bir kapsayan ağaçtır … hatta kesin olarak azalmıştır",
+   "sorun": "Yeni kenar kümesinin neden hâlâ ağaç olduğu söylenmiyor; değişim argümanının işleyen adımı budur. “Hatta kesin olarak azalmıştır” da yalnız ağırlıklar farklıysa doğru. Koşul ispatta anılmadığı için eşitlik durumunda nerede çelişki çıktığı anlaşılmıyor.",
+   "kanit": "BOUN 7'nin kapsayan ağaç ispatı (119. satır) döngüden kenar silmenin bağlılığı bozmadığını, “Üç denk karakterizasyon” bölümü de bağlı ve n − 1 kenarlı grafın ağaç olduğunu gösteriyor; ikisi birlikte eksik adımı veriyor. Teoremi farklı ağırlıklı 1.474 rastgele grafta bütün kesitlerle denedim, ihlal yok.",
+   "oneri": "“(u, v)'yi T'ye eklersen tek bir döngü oluşur ve o döngü kesiti en az iki yerden geçer. Döngüdeki öteki kesen kenarı çıkar: graf bağlı kalır, kenar sayısı yine n − 1'dir, demek ki ağaçtır. Ağırlıklar farklıysa yeni ağaç daha hafiftir ve T'nin minimum olmasıyla çelişir. Eşitlik varsa çelişki çıkmaz, ama (u, v)'yi içeren aynı ağırlıkta bir MST bulmuş oluruz.”"
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Minimum kapsayan ağaç ve kesit teoremi, teoremin ayraç içi notu",
+   "alinti": "eşit ağırlıklar varsa \"bir MST'dedir\" demek gerekir",
+   "sorun": "Her seçimin ayrı ayrı “bir MST'de” olması yetmez; Prim ile Kruskal seçtiklerinin hepsinin aynı MST'de olmasına dayanır. Eşit ağırlıkta bu ayrım gerçek bir boşluktur; ağırlıklar küçük tam sayı olunca eşitlik kolayca çıkar.",
+   "kanit": "Kendi hesabım: üç kenarı da 1 olan üçgende her kenar bir kesitin en hafifidir ve bir MST'dedir, ama üçü birlikte döngüdür. CLRS'nin resmî çözüm kitapçığı 21.1-4 aynı üçgeni veriyor: https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/11599/selected-solutions.pdf (erişim 23 Aralık 2026). Yazının kaynakçası “güvenli kenar çerçevesi”ni anıyor, gövde kullanmıyor.",
+   "oneri": "Teoremin algoritmaların kullandığı biçimi bir cümleyle eklensin: “Şimdiye kadar seçtiklerin bir MST'nin parçasıysa ve kesit bunların hiçbirini kesmiyorsa, en hafif kesen kenarı eklediğinde yine bir MST'nin parçası kalırsın.” Ya da daha kısa yol: eşit ağırlıklara bir sıra numarası verip farklıymış gibi davranmak."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Minimum kapsayan ağaç ve kesit teoremi, Kruskal",
+   "alinti": "Atlanmayan her kenar, o anda birbirinden ayrı duran iki bileşeni ayıran kesitin en hafif kesen kenarıdır",
+   "sorun": "Hangi kesit olduğu belli değil (ortada ikiden çok parça olabilir) ve kenarın neden o kesitin en hafifi olduğu söylenmiyor. Kruskal'ın doğruluğu bu cümlede, ama cümle iddiayı yineliyor. Prim'in izi verilmişken Kruskal'ın izi de yok.",
+   "kanit": "Kendi kodum, yürüyen graf: DE 1, BC 2, AC 3, AB 4 atlanır (A ile B zaten C üzerinden bağlı), BD 5; toplam 11. BD alınırken parçalar {A, B, C} ve {D, E}, kesen kenarlar 5, 6, 7.",
+   "oneri": "“(u, v)'ye sıra geldiğinde u'nun bulunduğu parçaya P diyelim; kesit, P ile geri kalan bütün düğümler. Bu kesiti daha hafif bir kenar geçseydi ona daha önce bakmış olurduk. İki ucu o gün de ayrı parçalardaydı, çünkü parçalar yalnız büyür; demek ki onu alırdık ve artık kesiti geçmezdi. O hâlde (u, v) en hafifidir.” Ardından beş kenarlık iz."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "orta",
+   "yer": "Minimum kapsayan ağaç ve kesit teoremi, Kruskal'ın maliyeti",
+   "alinti": "Döngü denetimi için **ayrık küme (union-find)** yapısı kullanılır ve maliyet, kenarları sıralamanın maliyetiyle sınırlanır",
+   "sorun": "Ayrık kümenin ne yaptığı ve neden ucuz olduğu yazılmıyor; seride başka hiçbir yazı da açmıyor. Sıralama O(|E| log |E|) iken sonucun neden log |V| ile yazıldığı da atlanmış. Okur Kruskal'ı bu paragraftan ne yazabilir ne maliyetini gösterebilir.",
+   "kanit": "41 yazıda “ayrık küme” ve “union-find” arandı, yalnız burada. Sedgewick ve Wayne maliyeti E log E, Leiserson E log V yazıyor; ikisi aynı büyüklük: https://algs4.cs.princeton.edu/43mst/, https://ocw.mit.edu/courses/6-046j-introduction-to-algorithms-sma-5503-fall-2005/1d8cc61551128f9281fb52ea5c4bff91_FPEMBWg_WlY.pdf (erişim 23 Aralık 2026).",
+   "oneri": "“Ayrık küme yapısı her düğümün hangi parçada olduğunu bilir ve iki iş yapar: iki düğüm aynı parçada mı, değilse parçaları birleştir. Birleştirirken küçük parçayı büyüğün altına bağlarsan bir düğüm her derine indiğinde parçası en az iki katına çıkar; kökü bulmak en çok log₂|V| adım sürer.” Sonra: “Basit grafta |E| < |V|² olduğu için log|E| < 2 log|V|; sıralama da O(|E| log |V|) sayılır.”"
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "İki soru, iki farklı ağaç, birinci soru",
+   "alinti": "bütün düğümleri birbirine bağlı tutan en ucuz kenar kümesi hangisidir?",
+   "sorun": "Bu soru yalnız ağırlıklar pozitifken MST'yi tanımlar. Negatif ağırlıkta en ucuz bağlayan küme döngü içerebilir, yani ağaç olmayabilir; yazı ise ileride Prim'in negatif ağırlıkla da çalıştığını söylüyor. Grafın bağlı ve yönsüz olması gerektiği de hiç yazılmıyor, yalnız kaynakçada geçiyor.",
+   "kanit": "Kendi hesabım: ağırlıkları −1, −2, −3 olan üçgende en ucuz bağlayan küme üç kenarın hepsi (−6), MST ise iki kenar (−5). Sedgewick ve Wayne “en hafif bağlayan alt graf” tanımını yalnız pozitif ağırlık için yeterli sayıyor: https://algs4.cs.princeton.edu/43mst/ (erişim 23 Aralık 2026). BOUN 7 kapsayan ağacın varlığını bağlı graf için ispatlıyor.",
+   "oneri": "“Bağlı ve yönsüz bir grafın bütün düğümlerini bağlayan ağaçların en hafifi hangisidir?” Yanına neden ağaç: “Ağırlıklar pozitifse en ucuz bağlayan küme zaten ağaçtır, çünkü bir döngü kalsaydı ondan bir kenar atmak hem bağlılığı korur hem ucuzlatırdı.”"
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Ödenmemiş borç: azalt_anahtar, ilk “Sesli anlat” kutusunun son cümlesi",
+   "alinti": "Prim negatif ağırlıklarla da çalışır, Dijkstra çalışmaz.",
+   "sorun": "Yazının en öğretici karşıtlıklarından biri, nedeni verilmeden bir kutunun sonuna bırakılmış. Okur, bütün ağırlıklara bir sabit ekleyip negatifi yok etme fikrinin birinde işe yarayıp ötekinde yaramadığını da göremiyor.",
+   "kanit": "Kendi deneyim: 1.983 bağlı rastgele grafta her kenara 10 eklemek MST'yi hiç değiştirmedi, en kısa yollar ağacını 747 grafta değiştirdi. s→a 1, s→b 2, b→a −2 grafında her kenara 2 eklenince tek kenarlı yol 3, iki kenarlı yol 4 olur; özgün grafta 1'e karşı 0'dı. Sedgewick ve Wayne iki yarıyı da alıştırma olarak veriyor: https://algs4.cs.princeton.edu/43mst/ ve https://algs4.cs.princeton.edu/44sp/ (erişim 23 Aralık 2026).",
+   "oneri": "“Kesit teoremi ağırlıkların yalnız sırasını kullanır, işaretine bakmaz. Her kenara c eklersen bütün kapsayan ağaçlar aynı miktarda, (n − 1)·c kadar ağırlaşır ve sıra bozulmaz. Yolların kenar sayısı ise farklıdır; aynı ekleme çok kenarlı yolu daha çok cezalandırır.” Ardından yukarıdaki 3'e karşı 4 örneği."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Minimum kapsayan ağaç ve kesit teoremi, optimal altyapı paragrafı",
+   "alinti": "Örtüşen alt problemler de var, yani dinamik programlama **çalışırdı**",
+   "sorun": "Doğru sonuç verirdi, ama alt problem sayısı söylenmediği için okur bunu makul bir seçenek sanabilir. Alt problemler düğüm kümesinin alt kümeleridir ve sayıları üsteldir. Bir önceki makalenin “alt problem sayısı × iş” hesabı burada yapılmıyor; oysa kesit teoreminin ne kazandırdığını en iyi o gösterir.",
+   "kanit": "Kendi sayımım: tam grafta n düğüm için 2ⁿ − 1 alt küme; n = 20'de 1.048.575. Yürüyen grafta 31 alt kümenin 27'si bağlı. Leiserson dinamik programlamanın kullanılabileceğini söylüyor, boyutunu vermiyor: https://ocw.mit.edu/courses/6-046j-introduction-to-algorithms-sma-5503-fall-2005/1d8cc61551128f9281fb52ea5c4bff91_FPEMBWg_WlY.pdf (erişim 23 Aralık 2026).",
+   "oneri": "Paragrafı iki cümleye indir: “MST'nin parçaları da kendi düğümlerinin en hafif ağacıdır, yani dinamik programlama yazılabilirdi. Ama alt problemler düğüm kümeleridir; yirmi düğümlü tam grafta bir milyondan fazla küme vardır, kesit teoremi ise sıradaki kenarı denemeden seçtirir.” Sondaki kalın “DP yalnızca optimal altyapı ister…” cümlesi iki önceki makalede var, çıksın."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Dört algoritma, negatif çevrim tespiti",
+   "alinti": "|V|. turda hâlâ düşen bir tahmin varsa, o düğüm bir **tanıktır** ve ondan erişilebilen her düğümün uzaklığı −∞'dur",
+   "sorun": "Nedeni yok, yalnız bir yön var. |V|. turdaki düşüşün neden negatif çevrim demek olduğu söylenmiyor. Tersi, yani negatif çevrim varsa mutlaka tanık çıkacağı da yok; okur düşüş görmeyince neden rahat olabileceğini bilmiyor. Kaynaktan ulaşılamayan çevrimin görünmeyeceği anılmıyor. Yazı “doğru cevap çevrimi raporlamaktır” diyor ama çevrimin nasıl bulunacağını söylemiyor.",
+   "kanit": "MIT 6.006 Lecture 12 (s. 2): kaynaktan erişilen her negatif çevrimde bir tanık vardır; tanık olmayan düğümlerin uzaklığı da −∞ olabilir: https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/2430d7903a5529451d80c17f89a41fe8_MIT6_006S20_lec12.pdf . Çevrimi ebeveynleri geriye izleyerek bulma: CLRS çözüm kitapçığı, Problem 22-3(b), https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/11599/selected-solutions.pdf (erişim 23 Aralık 2026). Kendi denemem: metindeki negatif çevrimsiz örneğe s'ten ulaşılamayan p → q −3 ve q → p 1 eklenince son turda hiçbir değer düşmedi. Önerilen a → b 1 örneğinde tanık a'dan geriye izlemek a ← b ← a çevrimini (ağırlığı −1) verdi. 6.000 rastgele yönlü grafta son turdaki düşüş ile kaynaktan ulaşılan negatif çevrim hep birlikte görüldü; izlenen 4.115 tanığın hepsi negatif bir çevrime çıktı; 177 grafta ise ulaşılamayan bir negatif çevrim görünmeden kaldı.",
+   "oneri": "“Tam |V| kenar kullanan bir yol |V| + 1 düğüme uğrar, demek ki birini yineler. Aradaki çevrimi atınca kalan yol en çok |V| − 1 kenarlıdır; uzun olan daha ucuzsa atılan çevrim negatiftir. Kaynaktan ulaşılan her negatif çevrim de en az bir düğümü |V|. turda düşürür. Çevrimi bulmak için o düğümden ebeveynleri geriye izle: bir düğüm yinelendiğinde çevrimi bulmuşsundur. s'ten ulaşılamayan bir negatif çevrim ise hiç görünmez.” Önerilen örnekte a'dan geriye: a ← b ← a."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Dört algoritma, Bellman-Ford'un dinamik programı",
+   "alinti": "k'ıncı turda bütün kenarlar bir önceki turun değerlerinden gevşetilir ve tur sonunda tablo δ_k olur",
+   "sorun": "“Bu bir dinamik programdır” deniyor ama bağıntı ve taban yazılmıyor. DAG gevşetmesinde bağıntı açıkça verilmişti, asıl gerektiği yerde yok. Bir önceki makale okura her dinamik programı alt problem, bağıntı, taban ve sırayla kurmayı öğretti. Tablo da yalnız sonuç satırıyla anlatılıyor.",
+   "kanit": "BOUN 22 (78–87. satır) altı adımlık kurulumu veriyor ve 163. satırda Bellman-Ford'u “en fazla k kenar” alt problemiyle duyuruyor. Bağıntı kodla denendi: metindeki örnekte δ₁: a 2, b 4, c 1, d 5; δ₂: a 2, b 1, c 1, d 4.",
+   "oneri": "“v'ye en çok k kenarla ya eskisi gibi, en çok k − 1 kenarla gelirsin; ya da son kenarı u → v olan bir yolla: δ_k(s, v) = min{ δ_{k−1}(s, v), en küçük δ_{k−1}(s, u) + w(u, v) }. Taban: δ₀(s, s) = 0, ötekiler ∞.” Hemen altına küçük tablo, tur tur."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "İki soru, iki farklı ağaç, ikinci soru; En kısa yollar: tanımlar ve gevşetme, gevşetme",
+   "alinti": "cevabı yine bir ağaçtır: **en kısa yollar ağacı (shortest paths tree)**",
+   "sorun": "Cevabın neden ağaç olduğu ve ağacın nasıl elde edildiği hiç yazılmıyor. Algoritmaların hepsi yalnız uzaklık tutuyor; “ebeveyn” sözcüğü gövdede geçmiyor, yalnız kaynakçada var. İz bittiğinde okurun elinde sayılar var, Şekil 1'in sağındaki ağaç yok. Negatif çevrimi bulmak için de aynı bilgi gerekiyor.",
+   "kanit": "BOUN 16 (67. satır) BFS için ebeveyni ve ağacı kuruyor; ağırlıklı hâlde güncellemenin nasıl yapıldığı yeni bilgi. Kendi kodum, yürüyen graf: Dijkstra ebeveynleri B←A, C←A, E←A, D←E; Prim ebeveynleri C←A, B←C, D←B, E←D.",
+   "oneri": "Gevşetme tanımına bir cümle: “Tahmini düşürürken kimden düştüğünü de yaz: ebeveyn[v] = u. Bitince ulaşılan her düğümün tek ebeveyni vardır; bu oklar en kısa yollar ağacıdır ve bir yolu hedeften geriye okursun: D ← E ← A.” İzde D 8'e inerken ebeveyninin B'den E'ye geçtiği gösterilsin. Prim için de aynı dizi yeter."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Ödenmemiş borç: azalt_anahtar ve Dört algoritma (yazının tamamında kod yok)",
+   "alinti": "Kod iskeleti neredeyse aynı: bir öncelik kuyruğu tut, en küçük anahtarlıyı çıkar",
+   "sorun": "Yazıda tek bir kod ya da sözde kod yok; iki algoritmanın “neredeyse aynı” olduğu yalnız söyleniyor. Fark tek satırda olduğu için bunu en kısa kod gösterir. Yazılı sınavda da algoritmayı adım adım yazmak gerekebilir.",
+   "kanit": "CMPE250 izlencesinin öğrenme çıktılarından biri algoritmaları ve veri yapılarını gerçeklemek: https://registration.bogazici.edu.tr/ais/course/1336 (erişim 23 Aralık 2026). Aşağıdaki kod yürüyen grafta çalıştırıldı: yol=False ile anahtarlar B 2, C 3, D 5, E 1 (toplam 11), yol=True ile B 4, C 3, D 8, E 7.",
+   "oneri": "Dijkstra izinden sonra tek bir iskelet, farkı taşıyan satır işaretli:\nimport heapq\ndef buyut(komsu, s, yol):\n    anahtar = {v: float(\"inf\") for v in komsu}\n    anahtar[s] = 0\n    ebeveyn, bitti, kuyruk = {}, set(), [(0, s)]\n    while kuyruk:\n        _, u = heapq.heappop(kuyruk)\n        if u in bitti:\n            continue\n        bitti.add(u)\n        for v, w in komsu[u]:\n            aday = anahtar[u] + w if yol else w   # Dijkstra ya da Prim\n            if v not in bitti and aday < anahtar[v]:\n                anahtar[v], ebeveyn[v] = aday, u\n                heapq.heappush(kuyruk, (aday, v))\n    return anahtar, ebeveyn\nKod tembel sürümü kullandığı için azalt_anahtar tartışmasını da somutlar."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Mülakatta nasıl görünür, birinci hata; İki soru, iki farklı ağaç, 4. paragraf",
+   "alinti": "biri toplamı, diğeri her düğüme olan uzaklığı en küçük yapar ve aynı grafta farklı çıkarlar",
+   "sorun": "Her grafta farklı çıkmazlar; aynı ağaç da çıkabilir. 29. satırdaki “cevapları aynı grafta bile farklıdır” da genel bir kural gibi okunuyor. Bu kuralı ezberleyen okur, iki ağacı aynı bulduğunda hesabını yanlış sanır.",
+   "kanit": "Kendi deneyim, farklı rastgele ağırlıklar: 5 düğüm ve 7 kenarlı 5.000 bağlı grafın 1.925'inde (%38,5), 8 düğüm ve 12 kenarlı 5.000 grafın 913'ünde (%18,3) iki ağaç aynı. Bütün ağırlıklar eşitse her kapsayan ağaç MST'dir, BFS ağacı da öyle.",
+   "oneri": "“Aynı grafta farklı ağaçlar çıkabilir.” Şekil 1'den sonra tek cümle: “Bazı graflarda ikisi aynı ağaç olur; bir farklı örnek, birini ötekinin yerine hesaplayamayacağını göstermeye yeter.” BOUN 22'nin 165. satırı da aynı genellemeyi yapıyor."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Dört algoritma, tablonun yorumu",
+   "alinti": "Tablonun okunuşu tek cümledir: **kısıt gevşedikçe maliyet artar.**",
+   "sorun": "DAG satırı bu kuralı bozuyor: Dijkstra'dan ucuz, ama Dijkstra'nın izin vermediği negatif ağırlığa izin veriyor. İki kısıt iç içe değil, ayrı şeyleri yasaklıyor; biri çevrimi, öteki negatif ağırlığı. Kural yalnız BFS → Dijkstra → Bellman-Ford dizisinde geçer.",
+   "kanit": "Yazının kendi tablosu: DAG gevşetmesi “graf döngüsüz, ağırlık serbest”, Θ(|V| + |E|); Dijkstra “ağırlıklar negatif değil”, O(|E| log |V|). MIT 6.006 Lecture 11 (s. 2) tablosunda da iki satır ayrı iki sütunda kısıtlanıyor: https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/aa57a9785adf925bc85c1920f53755a0_MIT6_006S20_lec11.pdf (erişim 23 Aralık 2026).",
+   "oneri": "“Her satır hızını bir bilgiden alır: BFS bütün kenarların aynı pozitif ağırlıkta olmasından, DAG gevşetmesi sıranın hazır olmasından, Dijkstra hiçbir kenarın negatif olmamasından. Elinde bu bilgilerden biri yoksa o satırı kullanamazsın; hiçbiri yoksa Bellman-Ford kalır.”"
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Dört algoritma, BFS maddesi ve tablonun ilk satırı",
+   "alinti": "Bütün ağırlıklar eşitse kuyruk yeter ve maliyet Θ(|V| + |E|)'dir.",
+   "sorun": "Eşit ama negatif ağırlıkta BFS yanlış cevap verir: en az kenarlı yol en ucuz yol değil, en pahalı yoldur. Yazı birkaç satır sonra negatif ağırlığı konuştuğu için koşulun eksikliği göze batıyor.",
+   "kanit": "Kendi hesabım: s → a, s → b, a → b, hepsi −1. BFS b için −1 verir, gerçek uzaklık −2. MIT 6.006 Lecture 11 (s. 2) koşulu pozitif ve eşit ağırlık diye yazıyor: https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/aa57a9785adf925bc85c1920f53755a0_MIT6_006S20_lec11.pdf (erişim 23 Aralık 2026).",
+   "oneri": "“Bütün ağırlıklar aynı pozitif sayıysa kuyruk yeter: en az kenarlı yol aynı zamanda en ucuz yoldur.” Tabloda “ağırlıksız (ya da hepsi eşit ve pozitif)”."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Mülakatta nasıl görünür, tanım hatası; En kısa yollar: tanımlar ve gevşetme, negatif çevrim",
+   "alinti": "negatif çevrim varlığında \"en kısa yol\" sorusunun **iyi tanımlı olmadığını** söylemek gerekir. Doğru cevap bir sayı değil",
+   "sorun": "Çevrimin varlığı bütün soruyu geçersiz kılmaz. Yalnız kaynaktan o çevrime uğrayarak ulaşılabilen düğümler için sayı yoktur; ötekilerin uzaklığı yerinde durur. 85. satırdaki “çevrimin üzerinden geçen bir düğüm için” sözü de kimin etkilendiğini söylemiyor. Yazının kendi örneği bu genellemeyi çürütüyor.",
+   "kanit": "Kendi hesabım: b → a −1 eklenmiş beş düğümlü grafta a ile b her iki turda bir 2 düşüyor, c 1 ve d 4 olarak kalıyor. MIT 6.006 Lecture 12 (s. 1) istenen çıktıyı da böyle tanımlıyor: her düğüm için δ, negatif çevrimden ulaşılanlar için −∞ ve bir çevrim: https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/2430d7903a5529451d80c17f89a41fe8_MIT6_006S20_lec12.pdf (erişim 23 Aralık 2026).",
+   "oneri": "“s'ten çıkıp çevrime uğrayarak ulaşabildiğin her düğüm için en kısa yol yoktur; onlar için cevap bir sayı değil, çevrimin kendisidir. Çevrimin ulaşamadığı düğümlerin uzaklığı değişmez: örnekte c 1, d 4.” NP-tamlık makalesi sorunun iyi tanımsız olduğuna ve cevabın çevrimi raporlamak olduğuna bu yazıyı anarak dayanıyor; iki ifade de kalsın."
+  },
+  {
+   "tur": "sekil_kusuru",
+   "onem": "orta",
+   "yer": "Şekil 1 (mst-ile-en-kisa-yollar-agaci.svg)",
+   "alinti": "Şekil 1 — Aynı graf, iki farklı soru, iki farklı ağaç",
+   "sorun": "Sayılar doğru, ama karşılaştırma tek yönlü. Sol panel yalnız toplamı (11), sağ panel hem toplamı (15) hem uzaklıkları veriyor. Ağın içinde kalarak A'dan E'ye gitmenin kaça mal olduğu hiçbir yerde yazmıyor. Okur her ağacın ötekinin ölçüsünde kaybettiğini göremiyor.",
+   "kanit": "Kendi hesabım: MST içinde A'ya uzaklıklar B 5, C 3, D 10, E 11; en kısa yollar ağacında B 4, C 3, D 8, E 7. SVG kaynağına bakıldı, bu dört sayı sol panelde yok.",
+   "oneri": "Sol panelin altına “A'ya uzaklıklar (ağ içinde): C 3, B 5, D 10, E 11” satırı eklensin; alt metin de güncellensin. 35. satırdaki “umurunda değildir” cümleleri bu sayılarla kurulsun: “MST'de A'dan E'ye 3 + 2 + 5 + 1 = 11 birim gidersin, doğrudan kenar 7'dir. En kısa yollar ağacı E'ye 7 ile gider ama toplam 15 birim kenar kullanır.”"
+  },
+  {
+   "tur": "sekil_kusuru",
+   "onem": "dusuk",
+   "yer": "Şekil 2 (dijkstra-izleme-tablosu.svg)",
+   "alinti": "kesinleşen tahmin kutuludur ve D nin tahmininin dokuzdan sekize düşmesi bir azalt anahtar çağrısıdır",
+   "sorun": "Kutunun iki anlamı var. E satırında D'nin 8'i de kutulu (kırmızı), ama D o satırda kesinleşmiyor, yalnız düşüyor. “9 → 8” yazısı da E sütununun yanında durduğu için E'nin değeri sanılabilir. Not yalnız bu düşüşü azalt_anahtar sayıyor, öteki dördünü değil.",
+   "kanit": "SVG kaynağı: E · 7 satırında x = 486'da vurgu renginde ikinci bir kutu, “9 → 8” x = 640'ta. Kendi sayımım: A çıkınca B, C, E; B çıkınca D (∞ → 9); E çıkınca D (9 → 8): beş çağrı.",
+   "oneri": "Düşen değer kutuyla değil, hücrenin içinde “9 → 8” diye gösterilsin; not “Kutu: kesinleşen. Kalın: bu adımda düşen (her biri bir azalt_anahtar)” olsun. B, C, E ve D 9 da aynı biçimde işaretlensin."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "dusuk",
+   "yer": "Dört algoritma, DAG gevşetmesi",
+   "alinti": "Maliyet Θ(|V| + |E|) ve **negatif ağırlıklar sorun değildir**.",
+   "sorun": "Neden sorun olmadığı söylenmiyor; Dijkstra'nın dayanağını yitirdiği yerle bağ burada kurulabilirdi. Bağıntıdaki min'in neyin üzerinden alındığı da yazılmamış.",
+   "kanit": "Metindeki ispat ağırlığın işaretini hiç kullanmıyor. MIT 6.006 Lecture 11 (s. 4) en küçüğü v'ye gelen kenarlar üzerinden alıyor: https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/aa57a9785adf925bc85c1920f53755a0_MIT6_006S20_lec11.pdf (erişim 23 Aralık 2026).",
+   "oneri": "“İspat ağırlığın işaretine hiç bakmadı; yalnız u'nun v'den önce işlendiğini kullandı. Sırayı ağırlıklar değil oklar belirlediği için negatif kenar onu bozamaz. Çevrim olmadığından negatif çevrim de olamaz.” Bağıntı: “v'ye gelen bütün u → v kenarları üzerinden en küçük.”"
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "dusuk",
+   "yer": "En kısa yollar: tanımlar ve gevşetme, gevşetme paragrafı",
+   "alinti": "Algoritmalar yalnızca **kenarları hangi sırada gevşetecekleri** konusunda ayrışır.",
+   "sorun": "Kaç kez gevşettikleri de ayrışır: BFS, DAG gevşetmesi ve Dijkstra her düğümün çıkan kenarlarına bir kez bakar, Bellman-Ford |V| − 1 kez. Maliyet farkının kaynağı budur. Aynı paragraftaki “gerçek uzaklığın üstünde kalan” sözü de kesinleşmiş düğümlerde yanlış; tahmin orada gerçek uzaklığa eşittir.",
+   "kanit": "Yazının kendi maliyet tablosu: Bellman-Ford O(|V| · |E|), DAG Θ(|V| + |E|).",
+   "oneri": "“Algoritmaları ayıran, kenarları hangi sırada ve kaç kez gevşettikleridir.” Tahmin için “gerçek uzaklığın altına inmeyen”."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "dusuk",
+   "yer": "Dört algoritma, yerinde güncelleyen Bellman-Ford",
+   "alinti": "onun k turdan sonraki tahmini δ_k'nin altına da inebilir",
+   "sorun": "Altına inmenin neden zarar vermediği açık değil; okur bunu bir hata sanabilir. Pratikte işe yarayan erken durma da anılmıyor.",
+   "kanit": "Kendi deneyim: negatif çevrimsiz 2.891 rastgele grafta her turda δ ≤ tahmin ≤ δ_k ilişkisi bozulmadı. Erken durma: CLRS çözüm kitapçığı 22.1-3, https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/11599/selected-solutions.pdf (erişim 23 Aralık 2026).",
+   "oneri": "“Tahmin iki sınır arasında kalır: gevşetme güvenli olduğu için δ'nın altına, k turdan sonra da δ_k'nin üstüne çıkamaz. |V| − 1. turda iki sınır aynıdır.” Bir cümle daha: “Bir turda hiçbir değer düşmediyse durabilirsin.”"
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "dusuk",
+   "yer": "Ödenmemiş borç: azalt_anahtar, kuyruk temsili tablosu",
+   "alinti": "| İkili heap | O(log \\|V\\|) | O(log \\|V\\|) | O(\\|E\\| log \\|V\\|) |",
+   "sorun": "Satırdaki iki işlem toplanınca O((|V| + |E|) log |V|) çıkar. |V| teriminin düşmesi için düğüm sayısının kenar sayısını belirgin biçimde aşmaması gerekir; metin bunu söylemiyor. Ulaşılamayan çok düğüm varsa Dijkstra için toplam böyle yazılamaz.",
+   "kanit": "MIT 6.006 Lecture 13 (s. 4) bu yüzden yalnız kaynaktan ulaşılan düğümleri sayıyor: https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/d819e7f4568aced8d5b59e03db6c7b67_MIT6_006S20_lec13.pdf (erişim 23 Aralık 2026). Bağlı grafta |E| ≥ |V| − 1 (BOUN 7, 121. satır).",
+   "oneri": "Tablonun altına: “Son sütun, graf bağlıyken |V|'nin |E|'yi en çok 1 aşmasını kullanıyor; o yüzden |V| log |V| terimi görünmüyor.”"
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "dusuk",
+   "yer": "Minimum kapsayan ağaç ve kesit teoremi, optimal altyapı; Ödenmemiş borç: azalt_anahtar, tablo",
+   "alinti": "her alt ağaç, kendi düğümlerinin indüklediği alt grafın MST'sidir",
+   "sorun": "“İndüklenen alt graf” seride hiç açılmadı ve cümlenin bütün anlamı ona bağlı. Fibonacci heap de tabloda ve yorumda adıyla geçiyor, ne olduğu söylenmiyor.",
+   "kanit": "İki terim de 41 yazıda yalnız burada geçiyor (arandı).",
+   "oneri": "“…kendi düğümlerini ve bu düğümler arasındaki bütün kenarları alan alt grafın MST'sidir.” Fibonacci heap için yarım cümle: “düzeltme işini erteleyip anahtar düşürmenin amortize maliyetini sabite indiren, daha karmaşık bir heap”."
+  },
+  {
+   "tur": "kaynaksiz_iddia",
+   "onem": "dusuk",
+   "yer": "İki soru, iki farklı ağaç; Dört algoritma, negatif kenar ve Bellman-Ford paragrafları",
+   "alinti": "ayrıca Dijkstra'nın çıktısıyla karşılaştırarak doğruladım. … İki gerçekleştirimi de bu dört düğümlü örnekte kendi kodumla çalıştırdım",
+   "sorun": "Yazarın yaptığı denetimi anlatmak okura bir şey öğretmiyor. Kod ortada olmadığı için okur da yineleyemiyor. Aynı söz Bellman-Ford örneğinde üçüncü kez geliyor (“bunu iki kez çalıştırdım”).",
+   "kanit": "Yazıda hiç kod bloğu yok. Anlatılan sonuçların hepsi yeniden hesaplandı, doğru çıktı.",
+   "oneri": "Denetim cümleleri çıksın, sayılar kalsın. Kruskal'ın izi, iskelet kod ve tur tur tablo eklenince okur sonucu kendi görür."
+  },
+  {
+   "tur": "kaynaksiz_iddia",
+   "onem": "dusuk",
+   "yer": "Kaynakça, iki 6.046J maddesi ve algs4 maddesi",
+   "alinti": "Kruskal'ın ayrık küme yapısıyla O(E lg V) maliyeti. MIT OpenCourseWare, Güz 2005. [Bağlantı](https://ocw.mit.edu/courses/6-046j-introduction-to-algorithms-sma-5503-fall-2005/pages/lecture-notes/)",
+   "sorun": "Bağlantı ölü; iki madde de aynı adresi veriyor. algs4 maddesi 4.3 ve 4.4'ü anıyor ama yalnız 4.3'e bağlanıyor; Dijkstra ile negatif ağırlık tartışması 4.4'te.",
+   "kanit": "23 Aralık 2026'da adres 404 döndü (BOUN 21'in kaynakçasında da aynı adres var). Çalışan sayfalar: https://ocw.mit.edu/courses/6-046j-introduction-to-algorithms-sma-5503-fall-2005/resources/lecture-16-greedy-algorithms-minimum-spanning-trees/ ve https://ocw.mit.edu/courses/6-046j-introduction-to-algorithms-sma-5503-fall-2005/resources/lecture-17-shortest-paths-i-properties-dijkstras-algorithm-breadth-first-search/ . 4.4 sayfası: https://algs4.cs.princeton.edu/44sp/ .",
+   "oneri": "İki ders kendi sayfasına, 4.4 kendi sayfasına bağlansın. Maddeler de kısalsın: bugün her biri ders özetinin tamamını sayıyor; metinde kullanılan iki üç şeyi söylemek yeter."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "dusuk",
+   "yer": "Ödenmemiş borç: azalt_anahtar, çapraz bağlama paragrafı",
+   "alinti": "bu, heap kodunun iki satırlık bir değişikliğidir",
+   "sorun": "Heap makalesinde kod yok, okurun değiştireceği bir “heap kodu” da yok. Yer değiştirmeye eklenen iki atama doğru, ama eşlemenin baştan doldurulması, çıkan düğümün işaretlenmesi ve azalt_anahtar'ın kendisi de yazılmalı.",
+   "kanit": "BOUN 13'te kod bloğu yok (arandı). Kendi gerçekleştirimimde yer değiştirmeye iki satır, ayrıca ilk doldurma, çıkan öğe için bir işaret ve iki satırlık azaltma işlemi girdi.",
+   "oneri": "“İki öğe yer değiştirdiğinde eşlemede ikisinin de yeni indisini yaz; öğe kuyruktan çıkınca kaydını sil.”"
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Ödenmemiş borç: azalt_anahtar, formül ve tablo",
+   "alinti": "muhasebe ikisinde de birebir aynıdır: **Maliyet = Θ(|V|) × T(en_küçüğü_çıkar) + Θ(|E|) × T(azalt_anahtar)**",
+   "sorun": "Heap makalesi bu işleme en_küçüğü_al() diyor. Aynı işlem burada başka adla geçiyor; okur yeni bir işlem sanabilir.",
+   "kanit": "BOUN 13, arayüz tablosu (31–38. satır). “en_küçüğü_çıkar” seride yalnız bu yazıda.",
+   "oneri": "Formülde ve tabloda en_küçüğü_al kullanılsın."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "dusuk",
+   "yer": "Sırada ne var",
+   "alinti": "bu makaledeki \"aynı algoritma, ucuzlatılmış adım\" muhasebesinin paralel karşılığıdır",
+   "sorun": "Tırnak içindeki söz bu makalede geçmiyor. İş ile derinlik ayrımı da burada yapılan sayımla aynı şey değil: burada bir işlemin fiyatı değişiyor, orada işlemlerin hangilerinin aynı anda yapılabildiği.",
+   "kanit": "Yazıda “ucuzlatılmış” yalnız bu cümlede (arandı).",
+   "oneri": "Cümle çıksın. Bir köprü gerekiyorsa: “Buraya kadar hep daha hızlısını aradık; sıradaki soru, daha hızlısının olup olamayacağı.”"
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Ödenmemiş borç: azalt_anahtar, yoğunluk paragrafı",
+   "alinti": "|V|² = 10¹⁰ — heap altı yüz kat kazanır … bu kez **sırasız dizi** kazanır",
+   "sorun": "Karşılaştırılan şey saniye değil, en kötü durum adım sayısı. “Kazanır” ölçülmüş bir hız gibi okunuyor. Yoğun örnekte heap'in 6,6 × 10⁸ adımı da ancak her kenar bir anahtar düşürürse gerçekleşir.",
+   "kanit": "Kendi hesabım: 10¹⁰ / (10⁶ · log₂ 10⁵) = 602; sayılar doğru. Rastgele ağırlıklı tam grafta (1.600 düğüm) düşürme sayısı |E|'nin %0,87'sinde kaldı.",
+   "oneri": "“En kötü durumda heap yaklaşık altı yüz kat az adım atar.” Yoğun örnekte: “Bu kez sırasız dizinin garantisi daha iyi: 10⁸ adıma karşı 6,6 × 10⁸.”"
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Minimum kapsayan ağaç ve kesit teoremi, ispatın ilk cümlesi",
+   "alinti": "açgözlü makalesinden tanıdık bir **değişim argümanıdır** ve tam olarak kes-yapıştır kalıbıdır",
+   "sorun": "Açgözlü makalesi bu ikisini ayrı kalıplar olarak öğretti: değişim argümanı açgözlü seçimi, kes ve yapıştır optimal altyapıyı gösterir. Burada ikisi aynı şey sayılıyor. Bu ispat birincisidir; bir sonraki paragraftaki ikincisi.",
+   "kanit": "BOUN 21, “Üç ispat kalıbı” (103. ve 107. satır). MIT dersinde iki yerde de “kes-yapıştır” deniyor; karışıklık oradan geliyor (https://ocw.mit.edu/courses/6-046j-introduction-to-algorithms-sma-5503-fall-2005/1d8cc61551128f9281fb52ea5c4bff91_FPEMBWg_WlY.pdf).",
+   "oneri": "“İspat bir değişim argümanıdır: en iyi çözümü al, açgözlü seçimi içerecek biçimde değiştir.” Kes ve yapıştır adı optimal altyapı paragrafında kalsın."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Minimum kapsayan ağaç ve kesit teoremi, Prim; En kısa yollar: tanımlar ve gevşetme",
+   "alinti": "Bir A kümesi tut (başta tek bir düğüm) … Yukarıdaki grafta A'dan başlayan izleme şöyle",
+   "sorun": "A hem büyüyen kümenin hem başlangıç düğümünün adı; “A ile V − A arasındaki kesit” cümlesini okuyan biri A düğümünü anlar. “Üç tanım gerekiyor” sözünün ardından gelenlerin de ikisi tanım değil özellik.",
+   "kanit": "Aynı paragrafta A iki anlamda kullanılıyor (47. satır). Optimal altyapı ve üçgen eşitsizliği birer iddiadır, ikisi de gerekçeyle geliyor.",
+   "oneri": "Kümeye S denebilir ya da izleme “A düğümünden başlayalım, küme = {A}” diye açılabilir. “Üç tanım gerekiyor” cümlesi çıksın."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "dusuk",
+   "yer": "İki soru, iki farklı ağaç, ilk cümle; Dört algoritma, BFS",
+   "alinti": "BFS'in ağırlıksız graflarda en kısa yolları verdiğini ve maliyetinin Θ(|V| + |E|) olduğunu görmüştük",
+   "sorun": "Graf makalesinin türettiği sınır O(|V| + |E|). Θ genel olarak doğru da değil: kaynaktan ulaşılamayan kısımdaki kenarlara hiç bakılmaz.",
+   "kanit": "BOUN 16, 71. ve 95. satır: O(|V| + |E|). Aynı yazı 133. ve 135. satırda Θ'ya kayıyor, karışıklık oradan geliyor.",
+   "oneri": "İki yerde ve tabloda BFS için O yazılsın. DAG satırındaki Θ kalabilir, çünkü topolojik sıra bütün grafı gezer."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Frontmatter, summary",
+   "alinti": "heap makalesinden kalan azalt_anahtar borcunun kapanması; gevşetmenin güvenliği",
+   "sorun": "Kısa tanıtım yaklaşık 60 sözcük ve bölümleri sayıyor. “Borcun kapanması” ile “sessizce yanlış cevap vermesi” gövdede düzeltilecek iki iddiayı taşıyor.",
+   "kanit": "Sözcükler sayıldı. Yazar rehberi 20–45 sözcük istiyor.",
+   "oneri": "“Beş noktayı en ucuza birbirine bağlamak ile bir noktadan ötekilere en ucuza gitmek aynı şey mi? Aynı graf üzerinde iki sorunun neden farklı ağaçlar verebildiğini, en ucuz adayı hemen kesinleştirmenin ne zaman güvenli olduğunu ve negatif kenarın bunu nasıl bozduğunu izliyoruz.”"
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "İki soru, iki farklı ağaç, 4. paragraf; Mülakatta nasıl görünür, son paragraf",
+   "alinti": "İki soru kulağa benzer geliyor ve mülakatta sık karıştırılıyor. … İngilizce karşılıklar hazır olmalıdır: *minimum spanning tree*",
+   "sorun": "İlk cümledeki sıklık iddiasının kaynağı yok, sahnesi de kalkmış. İngilizce liste terimleri ikinci kez ve bağlamından kopuk sayıyor.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026): eğitim dili İngilizce, sınavın dili yazmıyor. Listedeki 12 terimin 8'i gövdede ilk geçtiği yerde İngilizcesiyle verilmiş; verilmeyenler cut property, triangle inequality, negative-weight cycle ve witness.",
+   "oneri": "İlk cümle: “İki soru birbirine benziyor, ama aynı grafta başka kenarlar seçebilirler.” Eksik dört İngilizce karşılık terimin ilk geçtiği yere yazılsın, liste çıksın."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Yazının geneli",
+   "alinti": "MST algoritmalarının hepsi tek bir teoremin farklı yüzleridir. … **`azalt_anahtar`ı sihir sanmak**",
+   "sorun": "Slogan ve abartı birkaç yerde açıklamanın yerini alıyor: “İki farklı amaç fonksiyonu, iki farklı optimal nesne”, “umurunda değildir”, “— işte azalt_anahtar”. “Hepsi” de fazla: burada iki algoritma var; ağır kenarları silerek ilerleyen algoritmanın dayanağı kesit değil, döngüdür.",
+   "kanit": "Sedgewick ve Wayne kesit özelliğini yalnız ele aldıkları algoritmaların temeli sayıyor: https://algs4.cs.princeton.edu/43mst/ (erişim 23 Aralık 2026). Yazar rehberi “sihir” ve “işte” kalıplarını istemiyor.",
+   "oneri": "“Prim ile Kruskal aynı teoreme dayanır, yalnız kesiti başka yerden seçer.” Öteki sloganların yerine 11'e karşı 7 gibi eldeki sayılar gelsin."
+  }
+ ],
+ "hesaplar": [
+  {
+   "alinti": "MST'nin kenarları A–C 3, B–C 2, B–D 5, D–E 1'dir ve toplam ağırlığı **11**'dir",
+   "yeniden": "24 kapsayan ağacın hepsi sayıldı: 3 + 2 + 5 + 1 = 11 en küçük ve tek; ikinci en hafif 12.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "A–B 4, A–C 3, A–E 7, E–D 1'dir; kenar ağırlıkları toplamı **15**'tir",
+   "yeniden": "4 + 3 + 7 + 1 = 15. Floyd–Warshall ile uzaklıklar B 4, C 3, D 8, E 7; en kısa yollar ağacı tek.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Toplam 3 + 2 + 5 + 1 = 11",
+   "yeniden": "Prim izi adım adım yürütüldü: C 3, B 2, D 5, E 1. Ara anahtarlar da metindeki gibi (B 4 → 2, E 7 → 6 → 1). Anahtar düşürme sayısı 7.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Sonuç: A 0, C 3, B 4, E 7, D 8.",
+   "yeniden": "Dijkstra izi yürütüldü: çıkış sırası A, C, B, E, D; D ∞ → 9 → 8. Anahtar düşürme 5, komşu bakışı 14 = 2 · 7.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "|E| log |V| ≈ 1,7 × 10⁷, |V|² = 10¹⁰ — heap altı yüz kat kazanır",
+   "yeniden": "10⁶ · log₂ 10⁵ = 1,661 · 10⁷; 10¹⁰ / 1,661 · 10⁷ = 602. En kötü durum adım sayısı olarak doğru, ölçülmüş hız değil.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "|E| ≈ 5 × 10⁷ ve |E| log |V| ≈ 6,6 × 10⁸ iken |V|² = 10⁸",
+   "yeniden": "10⁴ · 9.999 / 2 = 49.995.000; çarpı log₂ 10⁴ = 6,643 · 10⁸. Oran 6,6.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "muhasebe ikisinde de birebir aynıdır: **Maliyet = Θ(|V|) × T(en_küçüğü_çıkar) + Θ(|E|) × T(azalt_anahtar)**",
+   "yeniden": "Çıkarma sayısı tam |V|. Düşürme sayısı en çok |E|: beş düğümlü grafta 5 (Dijkstra) ve 7 (Prim), rastgele ağırlıklı 1.600 düğümlü tam grafta |E|'nin %0,87'si, kötü seçilmiş ağırlıklarla tam |E|. Üst sınır olarak doğru, gerçek sayı olarak değil.",
+   "sonuc": "belirsiz"
+  },
+  {
+   "alinti": "el sıkışma lemmasına göre komşuluk listelerinin toplam uzunluğu 2|E|'dir",
+   "yeniden": "Yürüyen grafta 14 = 2 · 7. Yönsüz graf için doğru; yönlü grafta çıkan komşu listelerinin toplamı |E|'dir.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "| Sırasız dizi | O(\\|V\\|) | O(1) | O(\\|V\\|²) | … | İkili heap | O(log \\|V\\|) | O(log \\|V\\|) | O(\\|E\\| log \\|V\\|) |",
+   "yeniden": "Formüle konunca: dizi |V|·|V| + |E|·1, basit grafta |E| < |V|² olduğu için O(|V|²). Heap (|V| + |E|)·log|V|; O(|E| log |V|) yazmak için |V|'nin |E|'yi en çok sabit kat aşması gerekir, bağlı grafta öyledir. Fibonacci heap |V| log|V| + |E|.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "En küçük karşı örnek üç düğümlüdür",
+   "yeniden": "İki düğümlü, negatif çevrimsiz 35 yönlü grafta (ağırlıklar −3 ile 3 arası) Dijkstra hiç yanılmadı; üç düğümlü örnekte a için 1 diyor, doğrusu 0.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "kesinleşeni atlayan sürüm a için 1, c için 2; kesinleşeni de gevşeten sürüm a için 0 ama c için yine 2 veriyor",
+   "yeniden": "İki sürüm de yazıldı, aynı sonuçlar çıktı. Doğru uzaklıklar a 0, b 2, c 1. Yeniden kuyruğa alan üçüncü sürüm doğru cevabı veriyor; metinde yok.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "iki çıkarma sırasını da denedim ve iki sürümün sonucu da sıradan bağımsız",
+   "yeniden": "b önce ve c önce çıkacak biçimde ikisi de çalıştırıldı; sonuç değişmedi.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "tek turda d(s, c) = 3 olur, oysa δ₁(s, c) = ∞",
+   "yeniden": "s → a → b → c, ağırlıklar 1: yerinde güncelleme bir turda 3 veriyor, bir önceki turun değerleriyle δ₁(c) = ∞. Kenarlar ters sırada verilirse 3 tur gerekiyor.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "tablo k = 2'de sabitlendi (δ₂: a 2, b 1, c 1, d 4) ve δ₄ = δ₅ çıktı",
+   "yeniden": "Tablo yeniden kuruldu: k=1: a 2, b 4, c 1, d 5; k=2: a 2, b 1, c 1, d 4; sonrası aynı. Sayılar doğru, ama graf çevrimsiz: tek geçişlik DAG gevşetmesi de aynı sonucu veriyor.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "δ₅(s, a) = −2 < δ₄(s, a) = 0",
+   "yeniden": "b → a −1 ile: k=3: a 0, b 1; k=4: a 0, b −1; k=5: a −2, b −1. Beşinci turda düşen tek düğüm a; c 1 ve d 4 olarak kalıyor.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "negatif çevrim yoksa |V| − 1 turdan sonra yine δ(s, v)'ye eşittir",
+   "yeniden": "2.891 rastgele negatif çevrimsiz grafta, kenar sırası karıştırılarak: her turda δ ≤ tahmin ≤ δ_k; |V| − 1. turda eşitlik.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "O kesiti kesen kenarların **en hafifi** minimum kapsayan ağaçtadır",
+   "yeniden": "Farklı ağırlıklı, 6 düğümlü 1.474 bağlı grafta bütün kesitler denendi; ihlal yok.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "her alt ağaç, kendi düğümlerinin indüklediği alt grafın MST'sidir",
+   "yeniden": "Aynı 1.474 grafta her MST kenarı çıkarılıp iki parça ayrı ayrı denetlendi; ihlal yok.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "x üzerinden gitmek, doğrudan gitmekten daha ucuz olamaz",
+   "yeniden": "s → a kenarı 1, s → b → a yolu 2 + (−2) = 0. Tek kenar anlamında yanlış.",
+   "sonuc": "yanlis"
+  },
+  {
+   "alinti": "Bütün ağırlıklar eşitse kuyruk yeter ve maliyet Θ(|V| + |E|)'dir.",
+   "yeniden": "s → a, s → b, a → b hepsi −1: BFS b için −1, doğrusu −2. Pozitif koşulu eksik.",
+   "sonuc": "yanlis"
+  },
+  {
+   "alinti": "biri toplamı, diğeri her düğüme olan uzaklığı en küçük yapar ve aynı grafta farklı çıkarlar",
+   "yeniden": "5 düğümlü, 7 kenarlı 5.000 rastgele bağlı grafın 1.925'inde (%38,5) iki ağaç aynı.",
+   "sonuc": "yanlis"
+  },
+  {
+   "alinti": "çapraz bağlı bir sözlük olmadan heap'te öğe bulmak doğrusal zaman alır ve bütün analiz çöker",
+   "yeniden": "10⁵ düğüm, 10⁶ kenar, Python: eski kaydı atlayan sürüm 2,25 sn, konum dizili sürüm 2,41 sn, uzaklıklar aynı. Analiz çökmüyor.",
+   "sonuc": "yanlis"
+  }
+ ],
+ "iddialar": [
+  {
+   "alinti": "(Ağırlıkların tümü farklıysa MST tektir ve iddia bu hâliyle geçerlidir",
+   "kaynak": "https://algs4.cs.princeton.edu/43mst/ ; https://ocw.mit.edu/courses/6-046j-introduction-to-algorithms-sma-5503-fall-2005/1d8cc61551128f9281fb52ea5c4bff91_FPEMBWg_WlY.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "Sedgewick ve Wayne kesit özelliğini farklı ağırlık koşuluyla yazıyor, tekliği alıştırmada ispatlıyor. Leiserson da dersin başında farklı ağırlık varsayıyor ve kitabın bu varsayımı yapmadığını söylüyor. Bakıldı: 23 Aralık 2026."
+  },
+  {
+   "alinti": "MST algoritmalarının hepsi tek bir teoremin farklı yüzleridir.",
+   "kaynak": "https://algs4.cs.princeton.edu/43mst/",
+   "durum": "dogrulanamadi",
+   "bulgu": "Kaynak kesit özelliğini yalnız kendi ele aldığı algoritmaların temeli sayıyor; “hepsi” orada yok. Ağır kenarları silerek ilerleyen algoritma doğrudan döngü özelliğine dayanır (kendi bilgim). Bakıldı: 23 Aralık 2026."
+  },
+  {
+   "alinti": "Örtüşen alt problemler de var, yani dinamik programlama **çalışırdı**",
+   "kaynak": "https://ocw.mit.edu/courses/6-046j-introduction-to-algorithms-sma-5503-fall-2005/1d8cc61551128f9281fb52ea5c4bff91_FPEMBWg_WlY.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "Leiserson dinamik programlamanın kullanılabileceğini, açgözlü seçim özelliğinin daha iyisini verdiğini anlatıyor. Alt problem sayısını söylemiyor; üstel olduğu kendi hesabım. Bakıldı: 23 Aralık 2026."
+  },
+  {
+   "alinti": "maliyet, kenarları sıralamanın maliyetiyle sınırlanır: O(|E| log |V|)",
+   "kaynak": "https://algs4.cs.princeton.edu/43mst/ ; https://ocw.mit.edu/courses/6-046j-introduction-to-algorithms-sma-5503-fall-2005/1d8cc61551128f9281fb52ea5c4bff91_FPEMBWg_WlY.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "algs4 E log E, Leiserson ayrık kümeyle E log V yazıyor. Basit grafta aynı büyüklük, çünkü log|E| < 2 log|V|. Bakıldı: 23 Aralık 2026."
+  },
+  {
+   "alinti": "İngilizcesi *indexed priority queue* ya da *changeable priority queue*'dur",
+   "kaynak": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/d819e7f4568aced8d5b59e03db6c7b67_MIT6_006S20_lec13.pdf ; https://algs4.cs.princeton.edu/43mst/",
+   "durum": "dogrulandi",
+   "bulgu": "6.006 notları s. 2 değiştirilebilir kuyruğu, bir öncelik kuyruğu ile kimlikleri indise eşleyen bir sözlüğün çapraz bağlanması diye tanımlıyor. algs4 istekli Prim'de indeksli kuyruk kullanıyor. Bakıldı: 23 Aralık 2026."
+  },
+  {
+   "alinti": "Bu iki işlemin sayısı, hem Prim'in hem Dijkstra'nın maliyetini belirler ve muhasebe ikisinde de birebir aynıdır",
+   "kaynak": "https://ocw.mit.edu/courses/6-046j-introduction-to-algorithms-sma-5503-fall-2005/73affae7f82f014bf8a85c75ed48ece1_xhG2DyCX3uA.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "Demaine, Dijkstra'nın süresinin Prim'inkiyle aynı olduğunu söylüyor; ama anahtar düşürme için “en çok” E diyor ve yönlü grafta 2 çarpanının olmadığını ayrıca belirtiyor. Bakıldı: 23 Aralık 2026."
+  },
+  {
+   "alinti": "Fibonacci heap kuramda her durumda iyidir ama sabitleri büyüktür ve pratikte pek kullanılmaz.",
+   "kaynak": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/d819e7f4568aced8d5b59e03db6c7b67_MIT6_006S20_lec13.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "s. 4: kuramda her durumda iyi, pratikte pek kullanılmıyor. “Sabitleri büyüktür” gerekçesi notlarda yok; yaygın bilgi. Bakıldı: 23 Aralık 2026."
+  },
+  {
+   "alinti": "Her u, v, x için δ(u, v) ≤ δ(u, x) + δ(x, v).",
+   "kaynak": "https://ocw.mit.edu/courses/6-046j-introduction-to-algorithms-sma-5503-fall-2005/73affae7f82f014bf8a85c75ed48ece1_xhG2DyCX3uA.pdf ; https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/aa57a9785adf925bc85c1920f53755a0_MIT6_006S20_lec11.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "Eşitsizlik doğru. Ardından gelen sezgi cümlesi doğru değil: kaynak sağ tarafı bütün yollardan yalnız birinin ağırlığı diye açıklıyor. Bakıldı: 23 Aralık 2026."
+  },
+  {
+   "alinti": "Tanımda minimum yerine infimum kullanılmasının nedeni budur.",
+   "kaynak": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/aa57a9785adf925bc85c1920f53755a0_MIT6_006S20_lec11.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "s. 2 infimumu ve nedenini veriyor; yol yoksa ∞ kuralı da orada. Yazının kendi tanımı infimum kullanmıyor. Bakıldı: 23 Aralık 2026."
+  },
+  {
+   "alinti": "Gevşetme **güvenlidir**: d(s, v) her zaman s'ten v'ye giden gerçek bir yolun ağırlığıdır (ya da ∞)",
+   "kaynak": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/aa57a9785adf925bc85c1920f53755a0_MIT6_006S20_lec11.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "s. 3: aynı iddia ve u üzerinden geçen yolla aynı gerekçe. Bakıldı: 23 Aralık 2026."
+  },
+  {
+   "alinti": "Bütün ağırlıklar eşitse kuyruk yeter ve maliyet Θ(|V| + |E|)'dir.",
+   "kaynak": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/aa57a9785adf925bc85c1920f53755a0_MIT6_006S20_lec11.pdf",
+   "durum": "yanlis",
+   "bulgu": "s. 2: koşul, ağırlıkların pozitif ve hepsinin aynı olması. Yazı “pozitif”i düşürmüş. Bakıldı: 23 Aralık 2026."
+  },
+  {
+   "alinti": "Maliyet Θ(|V| + |E|) ve **negatif ağırlıklar sorun değildir**.",
+   "kaynak": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/aa57a9785adf925bc85c1920f53755a0_MIT6_006S20_lec11.pdf ; https://algs4.cs.princeton.edu/44sp/",
+   "durum": "dogrulandi",
+   "bulgu": "6.006 tablosunda DAG satırında ağırlık serbest ve süre doğrusal; algs4 de negatif ağırlığı kaldırdığını yazıyor. Bakıldı: 23 Aralık 2026."
+  },
+  {
+   "alinti": "Doğruluğun ispatı tümevarımdır ve **negatif olmama varsayımının tam olarak nerede kullanıldığını** görmek gerekir.",
+   "kaynak": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/d819e7f4568aced8d5b59e03db6c7b67_MIT6_006S20_lec13.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "s. 3: negatif olmama yalnız δ(s, y) ≤ δ(s, v) adımında kullanılıyor. Notlar öteki adımların nedenini de yazıyor; yazı üçünü düşürmüş. Bakıldı: 23 Aralık 2026."
+  },
+  {
+   "alinti": "**Dijkstra'yı negatif kenarda kullanmak** — sessizce yanlış cevap verir, çökmez.",
+   "kaynak": "https://algs4.cs.princeton.edu/44sp/",
+   "durum": "yanlis",
+   "bulgu": "Soru-cevap bölümü iki sürümü ayırıyor: yeniden kuyruğa alan sürüm negatif çevrim yoksa doğru ama en kötü durumda üstel, düğümü bir kez alan sürüm hızlı ama yanlış olabilir. Kitabın sınıfı negatif kenarda istisna atıyor. Bakıldı: 23 Aralık 2026."
+  },
+  {
+   "alinti": "CLRS'teki gibi kesinleşmiş düğümlere de gevşetme uygulayan bir gerçekleştirim",
+   "kaynak": "https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/11599/selected-solutions.pdf",
+   "durum": "dogrulanamadi",
+   "bulgu": "Kitabın metnine ulaşılamadı. Resmî çözüm kitapçığı 22.3-7, dördüncü baskının sözde kodunda başarılı gevşetmeden sonra kuyruktaki anahtarın ayrıca güncellendiğini gösteriyor. Kesinleşmiş düğüm kuyrukta olmadığı için bu çağrının ne yapacağı belirsiz; “CLRS'teki gibi” demek için kitabı görmek gerekir. Bakıldı: 23 Aralık 2026."
+  },
+  {
+   "alinti": "CLRS'teki geleneksel sürüm ise düğüm başına tek değer tutup yerinde günceller",
+   "kaynak": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/2430d7903a5529451d80c17f89a41fe8_MIT6_006S20_lec12.pdf ; https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/11599/selected-solutions.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "6.006 Lecture 12 s. 4 geleneksel sürümün tek değer tuttuğunu ve tahminlerin δ_k ile örtüşmediğini söylüyor; çözüm kitapçığı 22.1-3'teki sözde kod da öyle. Bakıldı: 23 Aralık 2026."
+  },
+  {
+   "alinti": "o düğüm bir **tanıktır** ve ondan erişilebilen her düğümün uzaklığı −∞'dur",
+   "kaynak": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/2430d7903a5529451d80c17f89a41fe8_MIT6_006S20_lec12.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "s. 2: tanık tanımı ve −∞ sonucu aynı. Notlar ayrıca kaynaktan erişilen her negatif çevrimin tanık içerdiğini ispatlıyor; yazıda yok. Bakıldı: 23 Aralık 2026."
+  },
+  {
+   "alinti": "**açgözlünün nişanesi**: \"A locally optimal choice is globally optimal\"",
+   "kaynak": "https://ocw.mit.edu/courses/6-046j-introduction-to-algorithms-sma-5503-fall-2005/1d8cc61551128f9281fb52ea5c4bff91_FPEMBWg_WlY.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "Slaytlar sitede bulunamadı; ders dökümünde aynı anlamda, neredeyse aynı sözlerle geçiyor. Bakıldı: 23 Aralık 2026."
+  },
+  {
+   "alinti": "Bölüm adları ve numaraları, MIT Press'in yayımladığı resmî *Selected Solutions* belgesinin içindekiler tablosundan doğrulandı.",
+   "kaynak": "https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/11599/selected-solutions.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "21. bölüm Minimum Spanning Trees, 22. bölüm Single-Source Shortest Paths. Maddenin verdiği yayınevi sayfası otomatik isteğe 403 dönüyor. Bakıldı: 23 Aralık 2026."
+  },
+  {
+   "alinti": "öncelik kuyruğunun yerini FIFO kuyruğun alması, yani BFS. MIT OpenCourseWare, Güz 2005. [Bağlantı](https://ocw.mit.edu/courses/6-046j-introduction-to-algorithms-sma-5503-fall-2005/pages/lecture-notes/)",
+   "kaynak": "https://ocw.mit.edu/courses/6-046j-introduction-to-algorithms-sma-5503-fall-2005/pages/lecture-notes/",
+   "durum": "eskimis",
+   "bulgu": "Sayfa 404 dönüyor. Ders 16 ve 17'nin kendi sayfaları ile dökümleri açılıyor. Bakıldı: 23 Aralık 2026."
+  },
+  {
+   "alinti": "graf algoritmaları bu listenin son kalemidir ve bu makalenin resmî dayanağı odur",
+   "kaynak": "https://cmpe.bogazici.edu.tr/courses/cmpe300/ ; https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026) ; https://registration.bogazici.edu.tr/ais/course/1336",
+   "durum": "eskimis",
+   "bulgu": "CMPE300 alıntısı sayfada duruyor. Sınavın konu listesi ise CMPE250 izlencesine bağlanıyor; orada 12. hafta kapsayan ağaç, 13. hafta en kısa yol algoritmaları. İzlence “taslak” durumunda."
+  },
+  {
+   "alinti": "Takip zinciri çoğu zaman aynı grafın üzerinde yürür",
+   "kaynak": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026) ; https://cmpe.bogazici.edu.tr/graduate/phd-program/",
+   "durum": "eskimis",
+   "bulgu": "Yüksek lisansta bütün adaylar yazılı sınava giriyor; sözlü yalnız doktorada, yazılıyı geçene. Bölüm örnek soru yayımlamıyor, sıklık sözünün dayanağı yok."
+  },
+  {
+   "alinti": "İki soru kulağa benzer geliyor ve mülakatta sık karıştırılıyor.",
+   "kaynak": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026)",
+   "durum": "dogrulanamadi",
+   "bulgu": "Metinde kaynak yok, bölümün sayfası da böyle bir bilgi vermiyor. Bakıldı: 23 Aralık 2026."
+  }
+ ],
+ "kaliplar": [
+  {
+   "tur": "giris_hatirlatmasi",
+   "yer": "İki soru, iki farklı ağaç, 1. paragraf",
+   "alinti": "Orada bir uyarı bırakmıştık: BFS'in doğru cevap vermesi, **bütün kenarların aynı maliyette** olmasına bağlıdır.",
+   "karar": "Kısalsın. Yazı beş düğümlü grafla ve iki soruyla başlasın; BFS uyarısı BFS maddesine insin.",
+   "neden": "Şu an somut graf dördüncü paragrafta geliyor. Hatırlatma, orada zaten yinelenen bir koşulu önden söylüyor."
+  },
+  {
+   "tur": "giris_hatirlatmasi",
+   "yer": "Ödenmemiş borç: azalt_anahtar, 1. paragraf",
+   "alinti": "Heap makalesinde öncelik kuyruğu arayüzünü kurmuş, ama bir işlemi bilinçli olarak dışarıda bırakmıştık",
+   "karar": "Çıksın, yerine Prim izindeki 4 → 2 düşüşü gelsin.",
+   "neden": "Hatırlatma doğru değil (heap makalesinde yok) ve işlemin neden gerektiğini göstermiyor. Başlık kalabilir: okurun kayıtlı yeri ona bağlı, heap makalesine önerilen cümle eklenirse söz de doğru olur."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Minimum kapsayan ağaç ve kesit teoremi, optimal altyapı paragrafının sonu",
+   "alinti": "**DP yalnızca optimal altyapı ister, açgözlü fazladan açgözlü seçim özelliği ister ve karşılığında daha ucuza çalışır.**",
+   "karar": "Çıksın.",
+   "neden": "İki önceki makale bu ayrımı kurdu. Burada yeni bilgi alt problem sayısının üstel olmasıdır, o da yazılmamış."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "İki soru, iki farklı ağaç, son paragraf",
+   "alinti": "İki farklı amaç fonksiyonu, iki farklı optimal nesne.",
+   "karar": "Çıksın; yerine E'nin iki ağaçtaki uzaklığı (11 ve 7) yazılsın.",
+   "neden": "Bir önceki iki cümlenin sloganı. Aynı karşıtlık metinde dört kez söyleniyor: burada, ilk kutuda, hata listesinde ve Şekil 1'in notunda."
+  },
+  {
+   "tur": "kutu",
+   "yer": "Ödenmemiş borç: azalt_anahtar, “Prim ile Dijkstra arasındaki farkı anlat”",
+   "alinti": "Fark **anahtarın ne olduğudur**. Prim'de bir düğümün anahtarı, onu ağaca bağlayan **tek bir kenarın ağırlığıdır**",
+   "karar": "Anlatının içine taşınsın: Dijkstra izinden sonra, iki satır ve iskelet kodla. Kutunun geri kalanı çıksın.",
+   "neden": "Yazının en iyi düşüncelerinden biri yalnız burada açıkça söyleniyor ve CPU zamanlama makalesi ona dayanıyor. Dijkstra henüz anlatılmadan geldiği için yeri de yanlış."
+  },
+  {
+   "tur": "kutu",
+   "yer": "Dört algoritma, “Dijkstra'yı negatif ağırlıklı bir grafta neden kullanamazsın?”",
+   "alinti": "Üç düğümlük bir karşı örnek yeter: s'ten a'ya bir, s'ten b'ye iki, b'den a'ya eksi iki.",
+   "karar": "Çıksın.",
+   "neden": "İspatı, karşı örneği ve Bellman-Ford'u bir sayfa yukarıdaki sırayla yineliyor (123 sözcük). Tek yeni cümlesi, negatif kenar görünce Bellman-Ford'a geçmek, çevrimsiz graf için yanlış satır."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "En kısa yollar: tanımlar ve gevşetme ve Dört algoritma",
+   "alinti": "Üç tanım gerekiyor. … Tablonun okunuşu tek cümledir",
+   "karar": "İki duyuru da çıksın.",
+   "neden": "Arkasından gelen cümleler kendini taşıyor; ikincisinin duyurduğu kural zaten yanlış."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Mülakatta nasıl görünür, beş hata",
+   "alinti": "**MST ile en kısa yollar ağacını karıştırmak** — biri toplamı, diğeri her düğüme olan uzaklığı en küçük yapar",
+   "karar": "Liste çıksın; beşinci maddenin doğru hâli azalt_anahtar bölümüne girsin.",
+   "neden": "İlk dört madde gövdedeki cümlelerin kısası. Yerine çözülecek bir soru koymak okura daha çok şey yaptırır."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Mülakatta nasıl görünür, son paragraf",
+   "alinti": "*decrease-key*, *indexed priority queue*, *single-source shortest paths*, *witness*",
+   "karar": "Liste çıksın, eksik dört karşılık ilk geçtiği yere yazılsın.",
+   "neden": "On iki terimin sekizi gövdede parantez içinde var."
+  },
+  {
+   "tur": "sirada_ne_var",
+   "yer": "Sırada ne var",
+   "alinti": "Bu makaleye kadar hep aynı soruyu sorduk: bu problemi **ne kadar hızlı** çözebilirim?",
+   "karar": "Çıksın ya da tek cümleye insin.",
+   "neden": "Bir sonraki makale aynı cümleyle ve aynı üç soruyla açılıyor. Bu paragraf birinci sorunun cevabını da (n log n sınırı ve hangi lemmayla ispatlandığı) önden veriyor."
+  }
+ ],
+ "sekiller": [
+  {
+   "ad": "mst-ile-en-kisa-yollar-agaci.svg (Şekil 1 — Aynı graf, iki farklı soru, iki farklı ağaç)",
+   "ogrettigi": "Aynı beş düğüm ve yedi kenardan iki farklı ağaç seçildiğini tek bakışta gösteriyor. Kenar ağırlıkları, iki toplam (11 ve 15) ve sağdaki uzaklıklar doğru.",
+   "kusur": "Sol panelde ağın içindeki uzaklıklar yok (B 5, C 3, D 10, E 11). Bu yüzden MST'nin uzaklıkta ne kaybettiği görünmüyor; tek satır eklemek yeter."
+  },
+  {
+   "ad": "dijkstra-izleme-tablosu.svg (Şekil 2 — Dijkstra'nın öncelik kuyruğu adımları: D'nin tahmini iki kez düşüyor)",
+   "ogrettigi": "Tahminlerin satır satır nasıl düştüğünü ve her satırda en küçüğün kesinleştiğini gösteriyor. Bütün değerler doğru; izin metniyle birebir tutuyor.",
+   "kusur": "E satırında D'nin 8'i de kutulu, oysa not kutunun “kesinleşen” demek olduğunu söylüyor. “9 → 8” E sütununun yanında duruyor. Beş düşüşten yalnız biri azalt_anahtar diye adlandırılmış."
+  }
+ ],
+ "iyi_calisan": [
+  "Beş düğümlü tek grafın iki soruyu, iki ağacı, Prim izini, Dijkstra izini ve iki şekli birlikte taşıması. Bütün sayılar doğru; ağırlıklar değiştirilmesin, yeni örnekler mümkünse bu graftan çıksın.",
+  "Metindeki sayısal hesapların hepsi yeniden yapıldı ve doğru çıktı. Kusurlar sayılarda değil, genellemelerde ve atlanan nedenlerde; düzeltirken sayılar korunmalı.",
+  "Kesit teoreminin ifadesi ve eşit ağırlık için konan ayraç içi not. Çoğu anlatımın sakladığı koşul baştan söyleniyor.",
+  "Prim ile Dijkstra'nın farkını anahtarın ne olduğuna indirmek: w(u, v) ya da d(u) + w(u, v). Yeri değişmeli, düşüncesi kalmalı.",
+  "azalt_anahtar bölümünün sırası: heap öğenin yerini bilmez, kimlikten indise eşleme tutulur, anahtar yalnız azaldığı için yukarı sızdırmak yeter. Üç adım da gerekçeli.",
+  "Seyrek ve yoğun iki sayısal örnekle kuyruk temsilinin değişmesi. Soyut tabloyu karara çeviriyor.",
+  "Gevşetmenin güvenli olduğunun gerekçesi: tahmin hep gerçek bir yolun ağırlığıdır. Kısa ve doğru; ispatın son adımında buna yeniden başvurmak yeter.",
+  "Dört düğümlü karşı örnekle “doğru sayıyı basmak” ile “doğru çalışmak” arasındaki farkı göstermek. a düzelse bile c'nin yanlış kalması iyi seçilmiş; üçüncü sürüm eklenirken bu kurgu bozulmasın.",
+  "DAG gevşetmesinin doğrudan dinamik program olarak okunması ve bağıntının yazılması; bir önceki makaleyle bağ kendiliğinden kuruluyor.",
+  "Çevrim atma gerekçesi: çevrimin ağırlığı negatif değilse onu atmak yolu uzatmaz, bu yüzden en çok |V| − 1 kenar yeter. Sıfır ağırlıklı çevrim notu da yerinde.",
+  "δ_k tablosu ile yerinde güncelleyen sürümün ayrılması ve bunu üç kenarlı zincirle göstermek. Son revizyonda düzeltilmiş, doğru.",
+  "Dört algoritmayı koşul ve maliyetle yan yana koyan tablo. Satır seçme alışkanlığı yazının en kullanışlı ürünü; koşul sütunu tamamlanınca daha da işe yarar."
+ ],
+ "ozet_notu": {
+  "cekirdek": [
+   "İki soru: bütün noktaları en ucuza birbirine bağlamak ile bir noktadan her yere en ucuza gitmek. Beş düğümlü grafta en hafif ağ 11 tutar ama A'dan E'ye ağın içinde 11 birim gidersin; A'dan en kısa yollar E'ye 7 ile gider ama toplam 15 birim kenar kullanır. İkisi ayrı şeyleri küçültür, bazı graflarda aynı ağaç çıkması rastlantıdır.",
+   "En hafif ağ neden aç gözle bulunur: düğümleri iki yakaya ayır. Ağ iki yakayı en az bir köprüyle bağlamak zorunda. En hafif köprüyü kullanmayan bir ağaca onu eklersen bir döngü oluşur; döngüde aynı iki yakayı bağlayan daha ağır bir köprü vardır, onu çıkarırsın, ağ bağlı kalır ve hafifler. Prim hep büyüyen parçanın dışına çıkan, Kruskal ayrı iki parça arasındaki en hafif kenarı alır.",
+   "En kısa yollarda tartılan şey değişir: aday, tek kenarın ağırlığı değil kaynaktan gelen yolun toplamıdır. Her düğüm için bilinen en iyi uzaklığı tut; bir kenar daha iyisini gösteriyorsa düşür ve kimden geldiğini yaz (gevşetme). Tahmin hep gerçek bir yolun ağırlığı olduğu için gerçek uzaklığın altına inmez.",
+   "Dijkstra her adımda en küçük tahmini kesinleştirir. Güvenli olmasının nedeni: o düğüme başka yoldan gelmek, en az o kadar uzakta bekleyen bir düğüme uğramayı gerektirir ve kalan kenarlar negatif değilse toplam bir daha inemez.",
+   "Negatif kenar bu nedeni kaldırır: s → a 1, s → b 2, b → a −2 grafında a 1 ile kesinleşir, doğrusu 0'dır. Çevrim yoksa düğümleri okların sırasıyla bir kez işlemek yeter. Çevrim varsa Bellman-Ford kenar sayısını birer artırır: en çok k kenarlı yol, en çok k − 1 kenarlı bir yola bir kenar eklenerek bulunur.",
+   "Neden |V| − 1 tur: daha uzun bir yol bir düğümü yineler ve aradaki çevrim negatif değilse atılabilir. |V|. turda hâlâ düşen bir değer varsa atılan çevrim negatiftir; ona uğrayarak ulaşılan düğümler için en kısa yol yoktur, cevap çevrimin kendisidir."
+  ],
+  "ornek": "Beş düğümlü yürüyen graf: A–B 4, A–C 3, A–E 7, B–C 2, B–D 5, C–E 6, D–E 1. En hafif ağ AC, BC, BD, DE (11); A'dan en kısa yollar AB, AC, AE, ED (uzaklıklar 4, 3, 7, 8). Kesinleştirme C ile gösterilir: C 3 iken başka her yol önce B'ye (4) ya da E'ye (7) uğrar. Sınır için aynı kurgunun üç kenarlı küçüğü yeter: s → a 1, s → b 2, b → a −2. MST içindeki uzaklıklar (E 11) bugün tam metinde yok; özete girmeden önce oraya eklenmeli.",
+  "sinir": "Dijkstra tek bir negatif kenarda güvencesini yitirir: her düğümü bir kez işleyen sürüm yanılabilir, yeniden işleyen sürüm doğru kalır ama süresi üstel büyüyebilir. Yönsüz grafta tek negatif kenar, gidip dönünce negatif çevrim olur; kaynak o kenara ulaşabiliyorsa aynı parçadaki hiçbir düğüm için en kısa yol kalmaz. Kapsayan ağaçta negatif ağırlık sorun değildir, ama graf bağlı ve yönsüz olmalıdır. Her kenara sabit eklemek en hafif ağı değiştirmez, en kısa yolları değiştirebilir.",
+  "sonrakine_birak": "Karşılaştırmayla sıralamanın n log n'in altına inemeyeceği ve bunun karar ağacıyla ispatı, rastgele seçimin ne kazandırdığı, çok işlemcide iş ile derinlik ayrımı (BOUN 24). Bir problemin “zor” olması ile “iyi tanımsız” olmasının farkı (BOUN 25). Dal sayısı ikiden büyük heap'lerin Dijkstra'ya etkisi (BOUN 41)."
+ },
+ "engeller": [
+  "CLRS'nin yayınevi sayfası (mitpress.mit.edu) otomatik isteğe 403 verdi, aşılmaya çalışılmadı. Bölüm adları, 21.1-4, 22.1-3, 22.3-7 ve 22-3 MIT Press'in herkese açık resmî çözüm kitapçığından okundu; kitabın kendi metni görülmedi. “CLRS'teki gibi” diye anlatılan Dijkstra davranışı bu yüzden doğrulanamadı.",
+  "MIT 6.046J (2005) ders notları sayfası 404; Lecture 16 ve 17 slaytları sitede bulunamadı. O maddeler derslerin resmî dökümlerinden denetlendi, slayttaki sözcükler birebir karşılaştırılamadı.",
+  "CMPE250 izlencesi (ders 1336) JavaScript ile açılıyor; içerik sayfanın kendi herkese açık veri adresinden okundu. Kayıt “taslak”, haftalık plan değişebilir.",
+  "Bölüm yazılı sınav için örnek soru, soru dağılımı ve sınav dilini yayımlamıyor; bu konunun nasıl sorulacağı bilinmiyor."
+ ]
+}

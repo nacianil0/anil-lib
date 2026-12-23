@@ -1,0 +1,969 @@
+{
+ "seri": "boun",
+ "sira": 3,
+ "slug": "ispat-teknikleri-dogrudan-celiskiyle-karsi-ornekle",
+ "fikir": "Doğrudan, karşıt tersiyle ve çelişkiyle ispat aynı iddiaya farklı başlangıçlardan yürür; hangisini seçeceğini, hangi cümlenin tanımını açınca eline üstünde işlem yapabileceğin bir eşitlik ya da nesne geçtiği belirler.",
+ "gecersiz_kilan": "Yola çıktığın cümle iddiaya denk değilse (karşıtını ispatlamak gibi) ya da ara adımlardan biri ispatsız kaldıysa, vardığın sonuç da bulduğun çelişki de iddia hakkında bir şey söylemez.",
+ "soru": "Sonsuz sayıda durumu kapsayan bir iddianın doğru olduğunu hepsini denemeden nasıl gösterirsin ve hangi yoldan başlayacağını nasıl seçersin?",
+ "cevap": "Rastgele bir eleman alır, onun yalnız tanımını kullanırsın; başka bir özelliğine dayanmadığın için sonuç hepsine geçer. p'nin tanımı bir eşitlik veriyorsa doğrudan, ¬q'nunki veriyorsa karşıt tersinden, iddia “değildir” ya da “yoktur” diyorsa değillemesinden başlarsın; iddiadan kuşkuluysan önce onu bozacak tek örneği ararsın.",
+ "terimler": [
+  {
+   "terim": "ispat (proof)",
+   "is": "Kabul edilmiş tanım ve sonuçlardan başlayıp her adımı gerekçesiyle yürüyerek iddianın bütün durumlarda doğru olduğunu gösterir; örnek saymanın veremediği kesinliği verir.",
+   "kritik": true
+  },
+  {
+   "terim": "doğrudan ispat (direct proof)",
+   "is": "p'nin doğru olduğu durumu alır, tanımını açar ve q'nun tanımına varır; p eline bir eşitlik verdiğinde en kısa yoldur.",
+   "kritik": true
+  },
+  {
+   "terim": "karşıt tersiyle ispat (proof by contrapositive)",
+   "is": "Aynı iddiayı ¬q'dan başlayıp ¬p'ye vararak gösterir; p'den işe yarar bir şey çıkmayıp ¬q'dan çıktığında kullanılır.",
+   "kritik": true
+  },
+  {
+   "terim": "durum ayrımıyla ispat (proof by cases)",
+   "is": "Evreni birlikte her şeyi kapsayan durumlara böler ve her birinde aynı sonuca varır; her durum elindekine yeni bir bilgi (n = 2k gibi) ekler.",
+   "kritik": true
+  },
+  {
+   "terim": "çelişkiyle ispat (proof by contradiction)",
+   "is": "İddianın değillemesini varsayıp imkânsız bir sonuca varır; “yoktur” ve “değildir” diyen iddialarda tutunacak bir nesne kazandırır.",
+   "kritik": true
+  },
+  {
+   "terim": "karşı örnek (counterexample)",
+   "is": "“Her” diyen bir iddiayı tek bir örnekle düşürür; ispata girişmeden önceki en ucuz sınamadır.",
+   "kritik": true
+  },
+  {
+   "terim": "lemma",
+   "is": "Başka bir ispatın dayandığı ara iddiadır; ayrıca ispatlanır, sonra adıyla kullanılır (√2'de “n² çiftse n çifttir”).",
+   "kritik": true
+  },
+  {
+   "terim": "tek sayı (n = 2k + 1)",
+   "is": "Tekliği üstünde işlem yapılabilecek bir eşitliğe çevirir; yazıdaki bütün teklik ve çiftlik ispatları buradan başlar.",
+   "kritik": true
+  },
+  {
+   "terim": "sadeleştirilmiş kesir",
+   "is": "Pay ile paydanın 1'den büyük ortak böleni kalmamış hâlidir; √2 ispatında çelişkinin çarptığı bilgidir.",
+   "kritik": true
+  },
+  {
+   "terim": "yapıcı ispat (constructive proof)",
+   "is": "“Vardır” iddiasını, isteneni sağlayan nesneyi göstererek ispatlar; çoğu zaman o nesneyi bulan yöntemi de verir.",
+   "kritik": true
+  },
+  {
+   "terim": "yapıcı olmayan ispat (nonconstructive proof)",
+   "is": "Aranan nesnenin var olduğunu gösterir, hangisi olduğunu söylemez.",
+   "kritik": true
+  },
+  {
+   "terim": "varsayım / sanı (conjecture)",
+   "is": "Doğru olduğu düşünülen ama ne ispatı ne karşı örneği bulunmuş iddiadır; ispatta gerekçe olarak kullanılamaz. Yazının geri kalanındaki “varsayım” (assumption) ile çakışıyor.",
+   "kritik": false
+  },
+  {
+   "terim": "teorem (theorem)",
+   "is": "İspatlanmış ve kendi başına önem taşıyan iddianın adıdır; sonraki ispatlarda gerekçe olarak gösterilebilir.",
+   "kritik": false
+  },
+  {
+   "terim": "sonuç (corollary)",
+   "is": "Bir teoremden neredeyse ek iş istemeden çıkan iddiadır; p → q'daki “sonuç” ile aynı sözcüktür, işi farklıdır.",
+   "kritik": false
+  }
+ ],
+ "dayandigi_terimler": [
+  {
+   "terim": "koşullu önerme (p → q), hipotez, sonuç",
+   "nerede": "BOUN 2 (Bağlaçlar ve doğruluk tabloları)"
+  },
+  {
+   "terim": "karşıt (converse) ve karşıt ters (contrapositive)",
+   "nerede": "BOUN 2 (Koşullunun dört akrabası)"
+  },
+  {
+   "terim": "mantıksal denklik (≡) ve doğruluk tablosu",
+   "nerede": "BOUN 2 (Denklik, totoloji ve iki yararlı kural)"
+  },
+  {
+   "terim": "değilleme ve ¬(p → q) ≡ p ∧ ¬q",
+   "nerede": "BOUN 2; bu yazıda yalnız Şekil 1'in çelişki kutusunda, adı konmadan geçiyor"
+  },
+  {
+   "terim": "çelişki (contradiction): her satırda yanlış olan önerme",
+   "nerede": "BOUN 2 (Denklik, totoloji ve iki yararlı kural)"
+  },
+  {
+   "terim": "çift koşullu (p ↔ q, ancak ve ancak)",
+   "nerede": "BOUN 2 (tanımı ve tablosu var; iki koşulluya ayrıldığı orada yazılı değil)"
+  },
+  {
+   "terim": "evrensel ve varlıksal niceleyici, evren, tanık",
+   "nerede": "BOUN 2 (Yüklemler, evren ve niceleyiciler)"
+  },
+  {
+   "terim": "¬∀x P(x) ≡ ∃x ¬P(x)",
+   "nerede": "BOUN 2 (Sıra her şeyi değiştirir)"
+  },
+  {
+   "terim": "çıkarım kuralı ve modus tollens",
+   "nerede": "BOUN 2 (Çıkarım kuralları); çelişkinin neden varsayımı düşürdüğünün gerekçesi, yazıda anılmıyor"
+  },
+  {
+   "terim": "boş doğruluk (p yanlışken p → q doğrudur)",
+   "nerede": "BOUN 2; doğrudan ispatta yalnız p'nin doğru olduğu duruma bakmanın gerekçesi, yazıda anılmıyor"
+  },
+  {
+   "terim": "çift sayı (n = 2k)",
+   "nerede": "acilmamis (tanım olarak yazılmıyor, ilk kez durum ayrımının hesabında beliriyor)"
+  },
+  {
+   "terim": "aksiyom",
+   "nerede": "acilmamis (seride ilk kez BOUN 8'de kullanılıyor)"
+  },
+  {
+   "terim": "rasyonel ve irrasyonel sayı",
+   "nerede": "acilmamis (√2 ispatında tanım hesabın içinde geçiyor, “irrasyonel” tanımsız)"
+  },
+  {
+   "terim": "asal sayı",
+   "nerede": "acilmamis"
+  },
+  {
+   "terim": "ortak bölen, kesri sadeleştirmek",
+   "nerede": "acilmamis"
+  },
+  {
+   "terim": "gerek koşul, yeter koşul",
+   "nerede": "acilmamis"
+  },
+  {
+   "terim": "sayma argümanı",
+   "nerede": "acilmamis (BOUN 5, Sayılabilirlik bölümünde kuruluyor; burada ileri gönderme)"
+  },
+  {
+   "terim": "çözülemeyen problem",
+   "nerede": "acilmamis (BOUN 5'te değiniliyor, BOUN 25'te açılıyor; burada ileri gönderme)"
+  }
+ ],
+ "gonderme_yapanlar": [
+  {
+   "yazi": "BOUN 1 (Bilimsel Mülakat)",
+   "ne_ariyor": "Faz haritasında “Faz C … Faz A'nın ispat tekniklerine” dayanır diyor.",
+   "korunacak_yer": "Yazının dört tekniği ve karşı örneği kurmayı sürdürmesi yeterli; belirli bir cümle aramıyor."
+  },
+  {
+   "yazi": "BOUN 2 (Önermeler ve Niceleyiciler)",
+   "ne_ariyor": "“Bu, bir sonraki makalenin de temelidir: karşıt tersi ispatlamak, orijinali ispatlamakla aynı şeydir” diyor; niceleyici değillemesini bu yazıya “devrettiği en önemli araç” diye anıyor; “her ispat tekniği, aslında bir mantıksal denkliğin kullanımıdır” diye kapanıyor.",
+   "korunacak_yer": "Karşıt tersiyle ispat bölümündeki lemma ve Savunma; girişteki ¬∀x P(x) ≡ ∃x ¬P(x) cümlesi. “Her ispat tekniği aslında bir mantıksal denkliğin kullanımıdır” cümlesi burada yumuşarsa BOUN 2'nin son paragrafı da aynı turda yumuşamalı."
+  },
+  {
+   "yazi": "BOUN 4 (Tümevarım ve Özyineleme)",
+   "ne_ariyor": "Üç şey: “Kontrol ispatın parçası değil, yalnızca hata avıdır — bu ayrımı önceki makaleden hatırla”; “Aralarındaki fark yalnızca kolaylıktır, tıpkı önceki makaledeki üç ispat tekniği gibi”; açılışta “Önceki makalede öğrendiğin teknikler tek seferde biten argümanlardı: hipotezi aç, tanımı kullan, sonuca yürü”.",
+   "korunacak_yer": "Doğrudan ispat bölümündeki n = 7 kontrolü ve “hata avı” sözü; Strateji seçimi bölümündeki “fark yalnızca kolaylıktır” fikri. Açılıştaki “sonsuz aile” ayrımı ise yanlış sezgi taşıyor (bkz. Sırada ne var bulgusu), iki yazı birlikte düzelmeli."
+  },
+  {
+   "yazi": "BOUN 5 (Kümeler, Fonksiyonlar ve Bağıntılar)",
+   "ne_ariyor": "Dört şey: çift kapsamayı “ancak ve ancak” kuralının “küme dilindeki hâli” diye buraya bağlıyor; “tek yönü gösterip durmak yine en sık kaybedilen puandır” diyerek kaynaksız cümleyi yineliyor; örtenlik ispatını “yapıcı ispatın tipik bir örneği” sayıyor; köşegen kurmayı “karşı örnek disiplininin sonsuz kümelerdeki hâli” diye anıyor.",
+   "korunacak_yer": "Strateji seçimi bölümündeki iki yönü ayrı ispatlama kuralı; Varlık ispatları bölümündeki yapıcı ispat tanımı; Karşı örnek disiplini başlığı. “En sık kaybedilen puan” iki yazıda birden çıkmalı."
+  },
+  {
+   "yazi": "BOUN 16 (Graf Temsilleri, BFS ve DFS)",
+   "ne_ariyor": "Topolojik sıralamada “çelişkiyle ispatın bir satırlık hâli” ve “durum ayrımıyla ispat, ispat teknikleri makalesinde kurduğumuz kalıptır” diyor.",
+   "korunacak_yer": "Çelişkiyle ispat bölümündeki kalıp (değillemeyi varsay, imkânsıza var) ve Durum ayrımıyla ispat bölümündeki kalıp (her durumda aynı sonuca var)."
+  },
+  {
+   "yazi": "BOUN 17 (Asimptotik Analiz)",
+   "ne_ariyor": "“n² = O(n) değildir” ispatında “ispat teknikleri makalesindeki iki refleks”i arıyor: önce olumsuzlama (“vardır”ın değillemesi “her … için değil”), sonra çelişkiyle ispat.",
+   "korunacak_yer": "Girişteki değilleme cümlesi ve Çelişkiyle ispat. Dikkat: burada yazılı olan ¬∀ kuralı; BOUN 17'nin kullandığı ¬∃ ≡ ∀¬ yalnız BOUN 2'de var. Giriş kısalırsa değilleme refleksi bütünüyle silinmesin."
+  },
+  {
+   "yazi": "BOUN 19 (Döngü Değişmezleri)",
+   "ne_ariyor": "“Karşı örnek disiplinini kurduğumuz makalede” dediği cümleyi: tek bir karşı örnek iddiayı yıkar, bin örnek onu ispatlamaz.",
+   "korunacak_yer": "Karşı örnek disiplini bölümündeki “Bir örnek ispat değildir, ama bir karşı örnek çürütmedir” kuralı; aynı şeyi yineleyen öbür yerler kalksa da bu kalsın."
+  },
+  {
+   "yazi": "BOUN 20 ve BOUN 21 (Böl ve Yönet; Açgözlü Algoritmalar)",
+   "ne_ariyor": "“İspat teknikleri makalesindeki karşı örnek disiplini”. BOUN 21 bunu “üç dört adımlık küçük bir girdiyle kırmayı denemek” diye tarif ediyor.",
+   "korunacak_yer": "Karşı örnek disiplini bölümü. Küçük girdi önerisi bugün bu yazıda yok; “Karşı örnek ararken sınırlara git” kuralı için önerilen düzeltme (önce küçük ve sınır değer) göndermeyi doğru kılar."
+  },
+  {
+   "yazi": "BOUN 25 (NP-Tamlık)",
+   "ne_ariyor": "Durma problemi için “çelişkiyle ispat kalıbı”; sayma argümanı ile durma probleminin farkının “ispat teknikleri makalesinde bıraktığımız pini” kapattığını söylüyor.",
+   "korunacak_yer": "Varlık ispatları bölümünün son paragrafındaki ileri gönderme: var olduğunu göstermek ile hangisi olduğunu göstermek arasındaki fark ve bu farka hesaplamanın sınırları yazısında dönüleceği sözü."
+  }
+ ],
+ "gondermeler": [
+  {
+   "hedef": "BOUN 2 (“Önceki makalede”)",
+   "ne_ariyor": "Hipotez, sonuç, evren ve niceleyici ile bir iddiayı kesin söylemek.",
+   "hedefte": "var",
+   "not": "Dördü de tanımlı."
+  },
+  {
+   "hedef": "BOUN 2 (“Orada kurduğumuz denkliklerin hepsi”)",
+   "ne_ariyor": "Bu yazıda işe yarayacak denklikler.",
+   "hedefte": "kismen",
+   "not": "Karşıt ters, ¬(p → q) ≡ p ∧ ¬q, De Morgan, p → q ≡ ¬p ∨ q, ¬∀ ve ¬∃ kuralları orada var; bu yazı De Morgan'ı, ¬p ∨ q açılımını ve ¬∃ kuralını hiç kullanmıyor. “Hepsi” doğru değil."
+  },
+  {
+   "hedef": "BOUN 2 (“Mantık makalesindeki denklik”)",
+   "ne_ariyor": "p → q ≡ ¬q → ¬p.",
+   "hedefte": "var",
+   "not": "“Koşullunun dört akrabası” bölümünde, doğruluk tablosuyla."
+  },
+  {
+   "hedef": "BOUN 2 (gönderme adıyla değil, bilgi olarak)",
+   "ne_ariyor": "p ↔ q'nun (p → q) ∧ (q → p) ile denk olması.",
+   "hedefte": "kismen",
+   "not": "Çift koşullunun tanımı ve tablosu var, bu denklik yazılı değil; cümle burada gerekçesiz “denk olduğundan” diye geçiyor. Dört satırlık tabloyla doğrulandı."
+  },
+  {
+   "hedef": "BOUN 2 (“asimetri doğrudan niceleyicilerden gelir”)",
+   "ne_ariyor": "Evrensel iddianın değillemesinin varlıksal olması.",
+   "hedefte": "var",
+   "not": "“Sıra her şeyi değiştirir” bölümünün sonunda."
+  },
+  {
+   "hedef": "BOUN 25 (“Hesaplamanın sınırlarını konuştuğumuz makale”)",
+   "ne_ariyor": "Sayma argümanının yapıcı olmadığı ve somut örneğin ayrı bir argümanla geldiği.",
+   "hedefte": "var",
+   "not": "“Karar problemleri ve hiç çözülemeyenler” bölümü bu pini adıyla kapatıyor. BOUN 5'in Sayılabilirlik bölümü de aynı köprüyü kuruyor."
+  },
+  {
+   "hedef": "BOUN 4 (“Sıradaki makale”)",
+   "ne_ariyor": "Tümevarım, özyinelemenin aynı fikrin öbür yüzü olması ve özyinelemeli fonksiyonun doğruluğu.",
+   "hedefte": "var",
+   "not": "Üçü de var. Yalnız buradaki gerekçe (“Böyle bir aileyi tek tek ispatlayamayız”) yanlış bir ayrım kuruyor."
+  },
+  {
+   "hedef": "BOUN 1 (“Takip sorusu zinciri burada da tanıdık bir biçim alır”)",
+   "ne_ariyor": "Takip sorusu zincirinin daha önce tanıtılmış olması.",
+   "hedefte": "var",
+   "not": "Hash örneğiyle var, ama BOUN 1 sözlü mülakatın kalkmasıyla değişecek; bu cümle zaten çıkmalı."
+  }
+ ],
+ "bosluklar": [
+  {
+   "tur": "yanlis_iddia",
+   "onem": "yuksek",
+   "yer": "Çelişkiyle ispat, İspat'ın ilk paragrafı",
+   "alinti": "(Her rasyonel sayı sadeleştirilmiş biçimde yazılabilir; bu, varsayımın parçasıdır.)",
+   "sorun": "Ayraç iki ayrı şeyi karıştırıyor. “Her kesir sadeleşir”, √2'den bağımsız ve önceden bilinen bir olgudur; varsayım yalnız “√2 rasyoneldir” cümlesidir. Sadelik varsayımın parçası olsaydı sondaki çelişki “√2 rasyoneldir ve kesir sadedir” birleşimini düşürürdü; okur haklı olarak “o hâlde sade olmayan bir kesir seçelim” derdi ve ispat çökerdi. Aynı karışıklık üç yerde daha var: Strateji satırı (“\"sadeleştirilmiş\" varsayımını çürüt”), çelişki cümlesi (“\"a ile b'nin ortak böleni yok\" varsayımıyla çelişir”) ve ikinci kutunun sonu (“Çelişki varsayımı düşürür”; hangisini, söylenmiyor).",
+   "kanit": "Sadelik bilgisi kaldırılınca çelişki kalmıyor: pay ile paydanın ikisinin de çift olması tek başına sorun değildir (4/2 bir kesirdir, ebob(4, 2) = 2). Her kesrin sadeleştiği ayrı bir olgu: 1 ≤ a, b < 200 için payı ve paydayı ebob'a bölünce geriye hep ebob 1 kaldı. MIT ders kitabı (https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/, §2.1, s. 27–28, erişim 23 Aralık 2026) tam bu √2 ispatına geri dönüyor, sadeleşmenin sessizce kullanıldığını söylüyor ve onu ayrıca ispatlıyor.",
+   "oneri": "Ayracı kaldır, yerine şunu yaz: “Rasyonel olmak, iki tam sayının oranı olarak yazılabilmek demektir. Her kesir, payı ve paydası en büyük ortak bölenlerine bölünerek sadeleşir; bu √2 hakkında bir varsayım değil, bütün kesirler için bildiğimiz bir şey. O yüzden a/b'yi baştan sade seçebiliriz.” Sonda hangi cümlenin düştüğünü söyle: “Her kesir sadeleştiği için suçlu sadelik olamaz. Zincirde dayanağı olmayan tek cümle, √2'nin bir kesir olduğuydu; düşen odur.” Strateji satırı “… sade seçtiğin kesrin payı da paydası da çift çıksın” olsun. Sadeleşmenin ispatına burada girme: iyi sıralamayı BOUN 4 kuruyor."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "yuksek",
+   "yer": "Karşıt tersiyle ispat, “Doğrudan denemek” paragrafı",
+   "alinti": "n² = 2m bilgisinden yola çıkınca elimize yalnızca n = ±√(2m) geçer ve bu ifade n'nin çift olup olmadığı hakkında hiçbir şey söylemez",
+   "sorun": "Doğrudan ispat var ve iki satır; üstelik yazının bir sonraki bölümde ispatladığı “n² + n çifttir” sonucunu kullanıyor. Cümlenin devamı (“bunu söyleyecek olan, tam da ispatlamak istediğimiz önermedir”) doğrudan yolun döngüye girmek zorunda olduğunu öne sürüyor; bu yanlış. Okur buradan “bazı iddialar doğrudan ispatlanamaz” dersini çıkarır. Bu, yazının “aralarındaki fark yalnızca kolaylıktır” teziyle çelişir ve son bölümdeki “doğrudan olmuyor mu?” sorusuna yanlış cevap verdirir.",
+   "kanit": "n² = 2m ve n² + n = 2j ise n = (n² + n) − n² = 2(j − m), yani n çifttir. −2000 ile 2000 arasında karesi çift olan bütün n'lerde eşitlik denendi, tuttu. Döngü yok: n² + n'nin çift oluşu yalnız n = 2k → 2(2k² + k) ve n = 2k + 1 → 2(2k² + 3k + 1) hesaplarından çıkıyor, lemmayı kullanmıyor.",
+   "oneri": "Zorluğu doğru yere koy: “n² = 2m yazınca n'ye dönmek için kök alman gerekir ve n = ±√(2m) çiftlik hakkında bir şey söylemez. Doğrudan bir yol da vardır, ama fikir bulmayı ister; karşıt ters yalnız tanımı açmayı ister.” Döngü iddiasını çıkar. Durum ayrımındaki n² + n ispatının ardına iki cümle ekle: “Bu sonuç, çiftlik lemmasının doğrudan ispatını da verir. n² çiftse n = (n² + n) − n² iki çift sayının farkıdır, yani çifttir.” Böylece lemmaya geri dönen okur, iki yolun aynı yere çıktığını kendi gözüyle görür."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "yuksek",
+   "yer": "Strateji seçimi, 2. paragraf",
+   "alinti": "Hangisinin kolay olacağını önceden bilmenin yolu yok; bu yüzden sıra vardır.",
+   "sorun": "Yazı girişte “ne yapacağına karar verme” becerisini vaat ediyor, karar anında ise “bilmenin yolu yok” diyor. Geriye yalnız bir deneme sırası kalıyor; sıranın neden bu olduğu da söylenmiyor. Oysa yazının kendi örnekleri okunabilir bir işaret taşıyor ve yazı onu adlandırmıyor. Şekil 1'in soruları (“yürüyebiliyor musun?”, “daha kolay mı?”) da cevabı okurdan istiyor.",
+   "kanit": "Yazının dört örneği aynı soruyla ayrılıyor: hangi cümlenin tanımını açınca ele, üstünde işlem yapılabilen bir eşitlik geçiyor? “n tekse n² tek”: p veriyor (n = 2k + 1), doğrudan. “n² çiftse n çift”: p yalnız n² = 2m veriyor, ¬q ise n = 2k + 1; karşıt ters. “√2 rasyonel değildir”: iddiada açılacak bir şey yok, değillemesi √2 = a/b veriyor; çelişki. “Her n için n² + n çift”: n hakkında hiç bilgi yok, bölmek n = 2k ya da n = 2k + 1 kazandırıyor; durum ayrımı. Önerideki tablonun denklikleri doğruluk tablosuyla denendi, hepsi tutuyor. MIT §1.8 (https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/, s. 16, erişim 23 Aralık 2026) dolaylı ispatların dolambaçlı olabildiğini, doğrudan ispat varsa onun yeğlendiğini söylüyor.",
+   "oneri": "Cümleyi ölçütle değiştir: “Hangisinin kolay olacağını çoğu zaman tanımlar ele verir. p'yi, ¬q'yu ve iddianın değillemesini birer satır aç; hangisi eline, sorulan değişkenin kendisi hakkında, üstünde işlem yapabileceğin bir eşitlik ya da nesne veriyorsa oradan başla.” Nedeni de bir cümleyle söylenebilir: bu tanımlar “öyle bir … vardır” diye başlar, varsaydığında eline bir tanık geçer (n = 2k + 1'deki k, √2 = a/b'deki a ile b). n² = 2m de bir tanık verir ama n'nin değil n²'nin tanığını; lemmada bu yüzden tıkanılır. Altına küçük bir tablo koy (teknik | elinde ne var | nereye varmalısın | neden geçerli): doğrudan | p | q | koşullu yalnız p doğru, q yanlışken bozulur; karşıt ters | ¬q | ¬p | p → q ≡ ¬q → ¬p; durum ayrımı | p₁, sonra p₂ | ikisinde de q | (p₁ ∨ p₂) → q ≡ (p₁ → q) ∧ (p₂ → q); çelişki | p ve ¬q birlikte | herhangi bir çelişki | ¬(p → q) ≡ p ∧ ¬q. Sıranın nedenini de söyle: ilk ikisinde varacağın yer bellidir; çelişkide elinde en çok bilgi vardır ama nereye varacağını önceden bilmezsin ve yanlış bir varsayımdan çıkan ara satırları başka yerde kullanamazsın. “Fark kolaylıktır” sözü kalsın, BOUN 4 ona gönderme yapıyor."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "yuksek",
+   "yer": "Sırada ne var",
+   "alinti": "Böyle bir aileyi tek tek ispatlayamayız. Sıradaki makalede bunun aracını kuruyoruz: tümevarım.",
+   "sorun": "Okur şunu öğreniyor: sonsuz bir aile hakkındaki iddia bu yazının teknikleriyle ispatlanmaz, tümevarım ister. Oysa yazı bunu üç kez yaptı: “n tekse n² tektir”, “n² çiftse n çifttir” ve “her n için n² + n çifttir” sonsuz sayıda n hakkındadır ve tümevarımsız bitti. Kendi Savunma cümlesi de bunu söylüyor: “dolayısıyla iddia bütün tek tam sayılar için geçerlidir”. Kapanış, yazının en önemli fikrini (rastgele bir n almak hepsini birden kapsar) geri alıyor.",
+   "kanit": "Yazının kendi problemi: “Her n tam sayısı için n² + n ifadesinin çift olduğunu göster”; iki durumla çözülüyor. Rosen'in yayıncı slaytları (https://www.cs.unm.edu/~saia/classes/261-s19/lec/lec-Chapter1p3.pdf, Section 1.7, erişim 23 Aralık 2026) “her x için” iddialarını evrenden rastgele bir eleman alarak ispatlamayı bu tekniklerin ortak başlangıcı olarak veriyor. Aynı ayrım BOUN 4'ün ilk iki paragrafında da kurulmuş: öğrendiğin teknikler “tek seferde biten argümanlardı”, sonsuz aileyi “tek tek ispatlayamazsın”.",
+   "oneri": "Bölüm kalacaksa iki üç cümleye insin: “Buradaki ispatlarda rastgele bir n almak yetti, çünkü n'nin tanımından başka bir şeye ihtiyacımız olmadı. Bazı iddialarda ise n'inci durum bir öncekine dayanır: 1'den n'ye kadar olan toplam, n − 1'e kadar olan toplamın üstüne kurulur. Sırada böyle iddiaların ispatı var.” Taban ve adım söylenmesin; o cevap BOUN 4'ün. BOUN 4'ün açılışı aynı turda düzelsin, yoksa okur yanlış ayrımı bir sonraki yazıda yeniden öğrenir."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "yuksek",
+   "yer": "Mülakatta nasıl görünür (bölümün tamamı ve başlığı)",
+   "alinti": "Takip sorusu zinciri burada da tanıdık bir biçim alır. Birinci halka tekniği yoklar",
+   "sorun": "Bölüm, karşında soru soran bir görüşmeci varmış gibi kurulmuş. Yüksek lisans sınavı yazılı olduğu için takip sorusu gelmiyor; başlık da bugünkü durumu yanlış söylüyor.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (son değişiklik 20 Aralık 2026, erişim 23 Aralık 2026): “All applicants are required to take the written scientific examination.” 12 sorudan 6'sı çözülüyor, ayrık yapılar ileri konular arasında sayılıyor, sayfada görüşme aşaması yok. Doktorada yazılıyı geçen sözlüye giriyor (https://cmpe.bogazici.edu.tr/graduate/phd-program/). Aynı sitedeki tarihsiz https://cmpe.bogazici.edu.tr/docs/ms/ sayfası eski görüşmeyi hâlâ anlatıyor; seri sözleşmesi tarih taşıyan sayfayı esas alıyor.",
+   "oneri": "Bölümün konuyu taşıyan kısmı, yani üç soru ile √4 çözümlemesi (sözcüklerin yaklaşık beşte üçü), yazılı ispat becerisi olarak bütünüyle yaşar; kalan iki paragrafın biri çıkar, biri kısalır. Üç soru, ispatı bitiren okurun kâğıttaki metne sorduğu sorular olsun: bu tekniği neden seçtim; ara adımı nereden biliyorum; 2'nin yerine başka sayı koyunca ispat hangi satırda durur? √4 paragrafı en iyi yerini “Çelişkiyle ispat” bölümünün sonunda bulur; lemma orada henüz tazedir. Çıkanlar: “takip sorusu zinciri” ve “halka … yoklar” sözleri ile sık hataları ikinci kez sayan paragraf. İngilizce karşılıklar ilk geçtikleri yere taşınır. Başlık 41 yazının hepsinde aynı; adının değişmesine ya da bölümün kalkmasına ana oturum seri için bir kez karar versin."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "orta",
+   "yer": "Mantıktan ispata, 2. paragraf",
+   "alinti": "Mülakatta \"bunu ispatlayabilir misin?\" sorusu geldiğinde kaybedilen ilk otuz saniye, hangi tekniğin denenmesi gerektiğine karar verilemediği saniyelerdir.",
+   "sorun": "İki kusur birden: sözlü mülakat bugünün sınavı gibi anlatılıyor; “ilk otuz saniye” ölçülmüş bir şey gibi duruyor, dayanağı yok.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (son değişiklik 20 Aralık 2026, erişim 23 Aralık 2026): bütün adaylar yazılı bilimsel sınava giriyor, 12 sorudan 6'sı çözülüyor; sayfada görüşme aşaması yok. “Otuz saniye” için yazıda da kaynakçada da bir veri yok.",
+   "oneri": "Cümle ve önündeki “Bu makalenin amacı …” cümlesi çıksın. Yazı karar anını yaşatarak açılsın: “n² çiftse n'nin de çift olduğunu göstermen gerekiyor. n² = 2m yazıyor, kök alıyor ve duruyorsun. Aynı iddiaya öbür ucundan, n'nin tek olduğu durumdan başlasaydın iki satırda biterdi. Nereden başlayacağını baştan nasıl görürsün?”"
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "orta",
+   "yer": "Ön bilgi (summary alanı)",
+   "alinti": "karşı örnek disiplinini ve sık yapılan ispat hatalarını mülakatta savunulabilir bir strateji seçimine bağlar.",
+   "sorun": "Bu cümle sayfanın açıklama etiketine gidiyor (src/app/boun/[slug]/page.tsx, description); yazıyı sözlü mülakat hazırlığı diye tanıtıyor ve fikir yerine bölümleri sayıyor.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (son değişiklik 20 Aralık 2026, erişim 23 Aralık 2026): bütün adaylar yazılı bilimsel sınava giriyor, 12 sorudan 6'sı çözülüyor; sayfada görüşme aşaması yok. Aynı metin content/series-boun/catalog.json içindeki 3. kayıtta da duruyor.",
+   "oneri": "Örnek: “Bir iddianın sonsuz sayıda durumda doğru olduğunu hepsini denemeden nasıl gösterirsin? Hangi cümlenin tanımı eline bir eşitlik veriyorsa oradan başlarsın: doğrudan, karşıt tersinden, durumlara bölerek ya da çelişkiyle. Kuşkuluysan önce tek bir karşı örnek ararsın.” Yazı ile katalog birlikte güncellensin."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "orta",
+   "yer": "Sık yapılan dört hata, “Sesli anlat” kutusu",
+   "alinti": "\"√2'nin irrasyonel olduğunu tahtada ispatla\" isteğini doksan saniyede karşıla. Adımları sırayla söyle ve hangi adımda lemma kullandığını açıkça belirt.",
+   "sorun": "Tahta, doksan saniye ve “söyle” sözlü sınava ait. Kutu ayrıca √2 ispatını dördüncü kez veriyor (Strateji satırı, Şekil 2, İspat, kutu); okur yeni bir şey yapmıyor.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (son değişiklik 20 Aralık 2026, erişim 23 Aralık 2026): bütün adaylar yazılı bilimsel sınava giriyor, 12 sorudan 6'sı çözülüyor; sayfada görüşme aşaması yok. Önerideki √3 aktarımı denendi: (3k + 1)² = 3(3k² + 2k) + 1 ve (3k + 2)² = 3(3k² + 4k + 1) + 1 her k için tutuyor; “a² 3'ün katıysa a da 3'ün katıdır” −2000 ile 2000 arasında hiç bozulmadı. MIT kitabının 1.12 numaralı problemi de √2 ispatını √3'e taşımayı soruyor.",
+   "oneri": "Kutu çıksın. Yerine becerinin aktarımı girsin: “Aynı zinciri √3 için kur. Çiftlik lemmasının yerine ne koyman gerekir?” Cevap: “a² 3'ün katıysa a da 3'ün katıdır.” Karşıt tersi iki durum ister (a = 3k + 1 ve a = 3k + 2; yukarıdaki iki hesap, ikisinin de karesi 3'e bölününce 1 kalır). Sonra a = 3k koyunca b² = 3k² çıkar ve zincir aynen yürür. Tek örnek karşıt tersi, durum ayrımını ve çelişkiyi birlikte çalıştırır. “Lemmayı nerede kullandığını yaz” öğüdü √2'nin Savunma'sında yaşasın."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "orta",
+   "yer": "Durum ayrımıyla ispat, son paragraf",
+   "alinti": "Aynı iddianın iki ispatı olması sık görülür; mülakatta ikinci ispat, birincisindeki bir adım sorgulandığında elindeki yedek yoldur.",
+   "sorun": "Sözlü mülakat varsayımının yanında öğüdün kendisi de yanlış: bir adım sorgulanıyorsa o adımı gerekçelendirirsin, başka bir ispata geçmek açığı kapatmaz. Bu örnekte kaçış zaten işe yaramaz; ikinci ispat da aynı olguya, her tam sayının ya çift ya tek olmasına dayanıyor.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (son değişiklik 20 Aralık 2026, erişim 23 Aralık 2026): bütün adaylar yazılı bilimsel sınava giriyor, 12 sorudan 6'sı çözülüyor; sayfada görüşme aşaması yok. “Ardışık iki tam sayıdan biri çifttir” cümlesinin gerekçesi: n = 2k ise n çifttir; n = 2k + 1 ise n + 1 = 2(k + 1) çifttir. İlk ispatın iki durumu.",
+   "oneri": "“Aynı iddianın iki ispatı olabilir ve ikincisi çoğu zaman sonucun neden doğru olduğunu daha iyi gösterir: burada işi yapan, art arda gelen iki sayıdan birinin çift olması.” Ardına lemmanın iki satırlık doğrudan ispatı gelirse (“n² = 2m bilgisinden yola çıkınca” bulgusu) “iki ispat” sözü ikinci bir örnek de kazanır."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "orta",
+   "yer": "Çelişkiyle ispat, Savunma",
+   "alinti": "Mülakatta bu ispat istendiğinde en sık atlanan yer de burasıdır: lemmayı gerekçesiz kullanmak, ispatı yarım bırakmak demektir.",
+   "sorun": "Sözlü mülakat sahnesi ve dayanaksız bir sıklık iddiası (“en sık atlanan yer”) bir arada. Cümlenin ikinci yarısındaki öğüt doğru ve kalmalı.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (son değişiklik 20 Aralık 2026, erişim 23 Aralık 2026): bütün adaylar yazılı bilimsel sınava giriyor, 12 sorudan 6'sı çözülüyor; sayfada görüşme aşaması yok. Bölüm, sınav kâğıtlarındaki hatalara ilişkin bir veri yayımlamıyor.",
+   "oneri": "“Lemmayı gerekçesiz kullanırsan ispat yarım kalır. Kâğıda ya iki satırlık ispatını ya da ‘karşıt tersi: tek sayının karesi tektir’ notunu ekle.”"
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Çelişkiyle ispat, 1. paragraf",
+   "alinti": "Çelişki, varsayımın yanlış olduğunu gösterir; dolayısıyla iddia doğrudur.",
+   "sorun": "Yazının en çok açıklama isteyen adımı tek cümleyle geçiliyor: neden gösterir? Giriş de tekniği kendisiyle tanımlıyor (“bir önermenin değillemesinin çelişkiye götürmesini kullanır”). Karşıt ters için denklik yazılmış, çelişki için yazılmamış. Şu soru da açıkta kalıyor: çelişki neden başka bir adımı değil de varsayımı suçluyor?",
+   "kanit": "Y her zaman yanlış bir cümle olsun: p ≡ (¬p → Y) iki satırda da tutuyor. Yayıncı slaytı (https://www.cs.unm.edu/~saia/classes/261-s19/lec/lec-Chapter1p3.pdf, Section 1.7) gerekçeyi aynı biçimde kuruyor: ¬p'den yanlış bir şey çıkıyorsa karşıt tersi gereği p doğrudur. Bu çıkarım BOUN 2'deki modus tollens'tir.",
+   "oneri": "“Attığın her adım geçerliyse gösterdiğin şey şudur: iddia yanlışsa imkânsız bir şey doğru olur. İmkânsız bir şey doğru olamayacağına göre iddia yanlış olamaz.” Ardından koşulu ekle: “Bunun için zincirde değillemeden başka dayanaksız halka kalmamalı; kalırsa çelişkinin suçlusu o da olabilir.” √2'de lemmanın ve sadeleşmenin neden önceden sağlam olması gerektiği böylece kendiliğinden çıkar; “varsayımın parçasıdır” ayracı için önerilen düzeltme de bu cümleye dayanıyor."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Doğrudan ispat, 1. paragraf",
+   "alinti": "p → q iddiası için p'nin doğru olduğunu varsayarsın ve tanımları kullanarak q'ya yürürsün.",
+   "sorun": "p'nin yanlış olduğu durumlara ne olduğu söylenmiyor. Okur “p'yi varsaymak, ispatlamam gereken şeyi varsaymak değil mi?” diye takılabilir; yazı ileride tam da bunu, döngüsel akıl yürütmeyi, hata sayıyor.",
+   "kanit": "BOUN 2'nin tablosu: p yanlışken p → q iki satırda da doğru (orada adı boş doğruluk). Koşullu yalnız p doğru, q yanlışken bozuluyor.",
+   "oneri": "Bir iki cümle ekle: “p yanlışsa koşullu zaten doğrudur. Onu bozabilecek tek durum p'nin doğru, q'nun yanlış olmasıdır; bu yüzden yalnız p'nin doğru olduğu duruma bakıp orada q'nun da doğru çıktığını göstermek yeter. p'nin gerçekten doğru olduğunu söylemiş olmazsın.”"
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Karşıt tersiyle ispat, “Karşıt ters” satırı",
+   "alinti": "n çift değilse, n² de çift değildir. Yani: n tekse n² tektir.",
+   "sorun": "“Yani” sözcüğü bir olguyu saklıyor: çift olmayan her tam sayı tektir ve hiçbir tam sayı ikisi birden değildir. Karşıt tersin burada neden işe yaradığı da tam bu adımda: “çift değil” eline bir şey vermez, “tek” ise n = 2k + 1 eşitliğini verir. Olgu ancak bir bölüm sonra geçiyor (“Her tam sayı ya çifttir ya tektir”); çift sayının tanımı ise hiç yazılmıyor, ilk kez hesabın içinde beliriyor. Yazı “Gizli varsayım”ı hata sayarken kendisi bir tane bırakıyor.",
+   "kanit": "Yayıncı slaytı (https://www.cs.unm.edu/~saia/classes/261-s19/lec/lec-Chapter1p3.pdf, Section 1.7) çift ve tek tanımlarının yanına, her tam sayının bu ikisinden tam olarak biri olduğunu not düşüyor. 2a = 2b + 1 eşitliğinin tam sayı çözümü yok; sol taraf 2'ye kalansız bölünür, sağ taraf bölünmez.",
+   "oneri": "Doğrudan ispattan önce iki tanımı ve olguyu ver: “n = 2k diye yazılabilen tam sayı çift, n = 2k + 1 diye yazılabilen tektir. 2'ye bölünce kalan 0 ya da 1 olduğu için her tam sayı bu ikisinden tam olarak biridir.” Karşıt terste onu kullan: “Çift olmamak, tek olmaktır; bu da eline n = 2k + 1 eşitliğini verir.”"
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "orta",
+   "yer": "İspat nedir, ne değildir, “Sınır örneği” paragrafı",
+   "alinti": "bir iddianın yüz örnekte doğrulanması ispat değildir. Yüz örnek yalnızca iddianın yüz örnekte doğru olduğunu gösterir.",
+   "sorun": "“Sınır örneği” diye verilen cümle sınırı eksik çiziyor. Evren sonluysa ve hepsi denendiyse bu bir ispattır. Yazının kendi dayanağı da böyle: “p → q ile ¬q → ¬p bütün doğruluk değerlerinde aynı sütunu üretir” cümlesi dört satırın hepsi denenerek ispatlanıyor. “Denemek hiçbir zaman ispat değildir” diye öğrenen okur, doğruluk tablosunu da küçük bir durum kümesini baştan sona tarayan programı da geçersiz sayar.",
+   "kanit": "Yazının polinomuyla: n = 0, …, 39 için 40 değerin 40'ı da asal çıktı. Aynı kırk hesap “0 ≤ n ≤ 39 için n² + n + 41 asaldır” iddiasının eksiksiz ispatıdır; “her n için” iddiasının ispatı değildir. MIT §1.1 (https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/, s. 5–6) uyarıyı sonsuz kümeler için yapıyor.",
+   "oneri": "“Yüz örnek, evrende başka eleman yoksa ispattır; doğruluk tablosu dört satırın hepsini denediği için ispatlar. Evren sonsuzsa her zaman denenmemiş bir eleman kalır.” Karşı örnek bölümünde aynı kırk hesabı iki iddiayla yan yana koy: hesap aynı, evren farklı, sonuç farklı."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Durum ayrımıyla ispat, 1. paragraf ve Savunma",
+   "alinti": "evreni birbirini dışlayan ve hepsini kapsayan parçalara bölüp her parçada ayrı yürümektir. … Bu iki koşul durum ayrımının bütün yüküdür",
+   "sorun": "Durumların birbirini dışlaması gerekmez, yalnız birlikte her şeyi kapsamaları gerekir. Yazı örtüşmenin ispatı bozmadığını bir yan cümlede söylüyor (“durumlar örtüşürse ispat gereksiz uzar”), ama tanımda ve “Bu iki koşul durum ayrımının bütün yüküdür” cümlesinde ayrıklığı şart sayıyor. Okur, a ≥ b ve b ≥ a gibi en doğal bölmeyi “a = b ikisine de düşüyor” diye geçersiz sanır. “En çok kullanılan varyantı” da kaynaksız bir ölçü.",
+   "kanit": "(p₁ ∨ p₂) → q ≡ (p₁ → q) ∧ (p₂ → q) sekiz satırın hepsinde tutuyor; p₁ ile p₂'nin aynı anda doğru olduğu satırlar da bunların içinde. MIT §1.7, dipnot 6 (https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/, s. 15) yalnız bütün durumların kapsandığını göstermeyi istiyor. Örtüşen örnek: maks(a, b) + min(a, b) = a + b eşitliği a ≥ b ve b ≥ a durumlarıyla ispatlanır; a = b ikisine birden düşer, sorun çıkmaz.",
+   "oneri": "Tanım “evreni birlikte kapsayan durumlara bölüp her birinde aynı sonuca varmak” olsun. Savunma'ya: “Şart yalnız kapsamaktır; iki duruma birden düşen bir n, iki kez ispatlanmış olur. Bir n dışarıda kalırsa ispat eksiktir.” Dayandığı denkliği de bir kez yaz: (p₁ ∨ p₂) → q ≡ (p₁ → q) ∧ (p₂ → q). “En çok kullanılan varyantı” yerine “doğrudan ispatın bir biçimi”."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "orta",
+   "yer": "Mülakatta nasıl görünür, √4 paragrafı",
+   "alinti": "ispatın taşıyıcı adımını adlandırabilmek, o adımın hangi sayılarda çöktüğünü de söylemeni sağlar.",
+   "sorun": "√4 tek başına yanlış bir kural öğretiyor: lemma çöküyorsa kök rasyoneldir. Lemma 8 için de çöker, ama √8 irrasyoneldir. Bozulan ispat ile yanlış iddia aynı şey değil; yazı bu ayrımı hiçbir yerde kurmuyor.",
+   "kanit": "a = 4 için a² = 16 sekize bölünür, 4 bölünmez; 40'tan küçük bozan değerler 4, 12, 20, 28, 36. √8 = 2√2 ise irrasyoneldir: a² = 8b² eşitliğinin b ≤ 100000 için tam sayı çözümü yok. İspat çiftlik lemmasıyla kurtulur: a = 2k koyunca k² = 2b² kalır, bu da √2 zinciridir. MIT Problem 1.15 (https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/, s. 25) genel hâlini veriyor: tam kare olmayan her k için √k irrasyoneldir. 2'den 50'ye tarayınca lemmanın tuttuğu sayılar tam olarak kare çarpanı olmayanlar çıktı; 6 ve 10 gibi asal olmayanlar da içinde.",
+   "oneri": "√4'ün ardına ekle: “Şimdi 8'i dene. Lemma yine çöker: 4² = 16 sekizin katıdır, 4 değildir. Ama √8 = 2√2 irrasyoneldir. Çöken bir ispat iddiayı çürütmez, yalnız o yolun kapalı olduğunu söyler. √4'ün rasyonel olduğunu gösteren şey lemmanın çökmesi değil, √4 = 2 olmasıdır.” Karşı örnek bölümüyle bağı da kurulabilir: karşı örnek iddiayı düşürür, bozuk adım yalnız ispatı."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Karşı örnek disiplini, ikinci kural",
+   "alinti": "Karşı örnek ararken sınırlara git. Sıfır, boş küme, tek elemanlı küme, negatif değerler, eşitlik hâlleri.",
+   "sorun": "Kural ile altındaki örnek birbirini desteklemiyor. n² + n + 41 bu sınırların hiçbirinde bozulmuyor; karşı örnek n = 40'ta, ifadenin yapısından çıkıyor. İki ayrı arama yolu tek kural gibi sunulmuş ve ilkinin örneği yok.",
+   "kanit": "n = 0 ve n = −1 için değer 41, n = 1 için 43; üçü de asal, ilk bozulan n = 40. Sınır kuralının gerçekten çalıştığı iddialar: “her doğal sayı için n² > n” yalnız 0 ve 1'de, “2ⁿ > n²” yalnız 2, 3 ve 4'te, “her dizinin en büyük elemanı vardır” boş dizide bozuluyor. Yapı yolu başka polinomda da çalışıyor: n² − n + 17 ilk 17 değerde asal, n = 17'de 289 = 17². MIT Problem 1.17 (https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/, s. 26) sabit terim fikrini bütün polinomlara taşıyor.",
+   "oneri": "İkiye ayır. Önce küçük ve sınır değerler, çünkü ucuzdur: “her doğal sayı için n² > n” iddiası n = 1'de düşer. Bozulmazsa ifadenin yapısına sor: hangi n'de çarpanlarına ayrılır? n(n + 1) + 41 örneği buraya ait. Okura bir tane bıraktır: “n² − n + 17'yi denemeden nerede bozulacağını söyle.” BOUN 21, “küçük bir girdiyle kırmayı denemek” fikrini bu yazıya dayandırıyor; ilk yarı eklenince o gönderme karşılığını bulur."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "orta",
+   "yer": "İspat nedir, ne değildir, son paragraf (ve Karşı örnek disiplini, son kural)",
+   "alinti": "Varsayım (conjecture) ise henüz ispatlanmamış, doğru olduğu düşünülen iddiadır.",
+   "sorun": "“Varsayım” yazıda 15 kez geçiyor; ikisi conjecture, on üçü “doğru sayıp yola çıktığımız cümle” (assumption). İkisi ters işler yapıyor: biri ispatlanmak istenen, öbürü ispatın içinde kullanılan cümle. “Gizli varsayım” ya da “başlangıçtaki varsayım” görüp yukarıdaki tanıma dönen okur yanlış anlar. Seri sözleşmesi (docs/seri-boun/SOZLESME.md §2) aynı yazıda iki kavramın aynı sözcüğü paylaşmasını yasaklıyor. “Sonuç” da hem corollary hem p → q'daki q.",
+   "kanit": "Sayım: conjecture anlamı yalnız “Varsayım (conjecture)” ve “iddian hâlâ varsayımdır” cümlelerinde. Türkçede “sanı” yerleşik bir karşılık: https://tr.wikipedia.org/wiki/Goldbach_hipotezi maddesi “hipotez” ve “sanı” adlarını birlikte veriyor (erişim 23 Aralık 2026). “Varsayım” da bu anlamda kullanılıyor; sorun sözcüğün yanlış olması değil, bu yazıdaki çakışma.",
+   "oneri": "“Sanı (conjecture), doğru olduğu düşünülen ama ne ispatı ne karşı örneği bulunmuş iddiadır; bazı kitaplar buna varsayım ya da hipotez de der.” Karşı örnek bölümündeki cümle “elindeki hâlâ bir sanıdır” olsun. “Varsayım” yalnız ispatta doğru sayılan cümleye kalsın. Corollary'nin yanına “(p → q'daki sonuç değil)” notu yeter. Terim defterindeki (YOL-HARITASI) “varsayım | conjecture | 3” satırını ana oturum güncellesin."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Çelişkiyle ispat, son paragraf",
+   "alinti": "Test basittir: çelişkiye giderken ¬q varsayımını gerçekten kullandın mı? Kullanmadıysan, çelişki kılığı gereksizdir.",
+   "sorun": "Test yarım. p'yi hiç kullanmadan ¬q'dan ¬p'ye varan ispat testi geçer, ama o da kılık değiştirmiş bir ispattır: karşıt tersi. En yakın örnek yazının kendi lemması: “n² çift olsun, n de tek olsun. n = 2k + 1 ise n² tektir; çelişki.” ¬q kullanıldı, test sorun görmüyor.",
+   "kanit": "Bu ispatta “n² çift” bilgisi hiçbir hesaba girmiyor, yalnız son satırda çelişkiyi ilan etmeye yarıyor; n² = 2(2k² + 2k) + 1 hesabı ¬q'dan ¬p'ye tek başına varıyor. Yani iki bölüm önceki karşıt ters ispatının aynısı.",
+   "oneri": "Testi iki yönlü yap: “Çelişkiye giderken p'yi de ¬q'yu da kullandın mı? ¬q'yu kullanmadıysan elindeki doğrudan ispattır; p'yi kullanmadıysan karşıt tersiyle ispattır. İkisini de sade hâliyle yaz.” Lemma örneğini tek cümleyle ekle; iki kılık yan yana görününce kural anlaşılır."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Mantıktan ispata, 1. paragraf",
+   "alinti": "Orada kurduğumuz denkliklerin hepsi burada işe yarayacak, çünkü her ispat tekniği aslında bir mantıksal denkliğin kullanımıdır.",
+   "sorun": "İki abartı var. İlk öğretilen teknik olan doğrudan ispat bir denklik kullanmıyor, koşullunun tanımına dayanıyor; tanık göstererek yapılan varlık ispatı da denklik değil. Buna karşılık gerçekten denkliğe dayanan iki tekniğin, durum ayrımı ile çelişkinin denkliği yazılmamış. “Hepsi” de tutmuyor. BOUN 2 aynı cümleyle kapanıyor.",
+   "kanit": "BOUN 2'nin denklikleri bu yazının metninde arandı: yalnız karşıt ters ile ¬∀x P(x) ≡ ∃x ¬P(x) yazılı, bir de çift koşullunun iki koşulluya ayrılması. De Morgan, p → q ≡ ¬p ∨ q ve ¬∃ kuralı hiç geçmiyor; ¬(p → q) ≡ p ∧ ¬q yalnız Şekil 1'in çelişki kutusunda, adı konmadan duruyor.",
+   "oneri": "“Buradaki tekniklerin çoğu, aynı iddiayı başka biçimde söyleyen bir denkliğe dayanır” de; hangisinin neye dayandığını, Strateji seçimi için önerilen tablo göstersin. BOUN 2'nin son cümlesi de aynı ölçüde yumuşasın. ¬∀x P(x) ≡ ∃x ¬P(x) burada kalsın; BOUN 17 değilleme refleksini bu yazıya dayandırıyor."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Mülakatta nasıl görünür, 1. paragraf",
+   "alinti": "\"Neden çelişkiyle ispatladın, doğrudan olmuyor mu?\"",
+   "sorun": "Soru soruluyor, cevabı yazının hiçbir yerinde yok. İkinci sorunun cevabı lemma, üçüncününki √4 paragrafı; birincisi boşta. Oysa sorulan şey yazının ana konusu: bu tekniği neden seçtin?",
+   "kanit": "İddia “√2 rasyonel değildir”. “Rasyonel değil” sözü açılınca bir eşitlik çıkmıyor; “rasyonel” açılınca √2 = a/b çıkıyor. BOUN 17'deki “n² = O(n) değildir” ispatı da aynı nedenle çelişkiyle başlıyor: değilleme eline c ve n₀ veriyor.",
+   "oneri": "Cevabı √2 ispatının başına koy: “İddia bir şeyin olmadığını söylüyor: hiçbir a/b kesri √2'ye eşit değil. Olmayan bir kesirle işlem yapamazsın. Değillemesi ise sana bir kesir verir: √2 = a/b. Tutunacak tek şey bu olduğu için oradan başlıyoruz.” Bu, teknik seçme ölçütünün üçüncü örneği olur; “yoktur” ve “değildir” diyen iddialarda okurun arayacağı işaret budur."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "orta",
+   "yer": "Strateji seçimi, 3. paragrafın son cümlesi",
+   "alinti": "Aynı şey \"gerek ve yeter koşul\" ifadesi için de geçerlidir; o da bir çift koşullunun başka türlü söylenişidir.",
+   "sorun": "Hangisinin hangi yön olduğu söylenmiyor. “Gerek ama yeter değil” diyen bir soruda okur hangi oku ispatlayacağını bu cümleden çıkaramaz. Terim BOUN 1 ve 2'de de açılmamış.",
+   "kanit": "4'e bölünmek çift olmak için yeterdir: −400 ile 400 arasında 4'e bölünen her sayı çift. Gerek değildir: 6 çifttir, 4'e bölünmez. BOUN 2 aynı örneği karşıt için kullanıyor (“6 bunu bozar”), ama gerek ve yeter adlarını vermiyor.",
+   "oneri": "“p, q için yeter koşulsa p → q; gerek koşulsa q → p doğrudur. 4'e bölünmek çift olmak için yeter ama gerek değildir: 6 çifttir, 4'e bölünmez.” Örnek BOUN 2'den tanıdık olduğu için iki cümle yetiyor; “iki yönü ayrı ayrı göster” kuralının hemen ardına otursun."
+  },
+  {
+   "tur": "sekil_kusuru",
+   "onem": "orta",
+   "yer": "Strateji seçimi, Şekil 1",
+   "alinti": "Strateji seçimi: hangi tekniği ne zaman denemeli",
+   "sorun": "Şekil “ne zaman” sorusunu cevaplamıyor: iki karar kutusu (“doğrudan yürüyebiliyor musun?”, “¬q'dan ¬p'ye yürümek daha kolay mı?”) okurun bilmediği şeyi okura soruyor. “Önce tek bir karşı örnek ara” uyarısı akışın dışında, en altta; ilk yapılacak iş en son okunuyor ve gövde onu anmıyor. Çelişki yalnız p → q için çizilmiş (“p ∧ ¬q varsay”); yazının tek çelişki örneği olan √2 koşullu bir iddia değil, akışta yeri yok. Durum ayrımı da yok.",
+   "kanit": "assets/ispat-teknikleri-dogrudan-celiskiyle-karsi-ornekle/ispat-strateji-akisi.svg: iki karar kutusu, üç sonuç kutusu ve oklara bağlı olmayan bir alt not (y = 380). PNG'de taşan ya da okunmayan yazı yok.",
+   "oneri": "Yeni akış: “Küçük ve sınır değerlerde dene” → bozulduysa “Karşı örnek: iddia yanlış”; bozulmadıysa “p'yi aç: eline bir eşitlik geçti mi?” evet → doğrudan; hayır → “¬q'yu aç: eşitlik geçti mi?” evet → karşıt tersi; hayır → “İddianın değillemesini varsay (p → q için p ve ¬q birlikte)” → çelişki. Kutuların altına yazının örnekleri küçük yazıyla girebilir (n tek; n² çift; √2). Alt metin ve şekli tanıtan paragraf (“Akış tek bir soruyla başlar …”) yeni akışa göre değişsin."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "dusuk",
+   "yer": "Çelişkiyle ispat, İspat",
+   "alinti": "b sıfırdan farklı ve a ile b ortak böleni olmayan tam sayılar vardır. … yani ikisinin de 2 ortak böleni var.",
+   "sorun": "1 her iki tam sayıyı da böler; “ortak böleni olmayan” iki tam sayı yoktur. Çelişkinin çarptığı cümle bu olduğu için kâğıda kesin yazılmalı. İkinci parça da iki türlü okunuyor: “2 ortak böleni var”, iki tane ortak bölen var gibi duruyor.",
+   "kanit": "3/2 en sade biçimdedir ve 1 ortak böleni yine vardır: ebob(3, 2) = 1.",
+   "oneri": "“… 1'den büyük ortak böleni olmayan a ve b tam sayıları vardır” ve “yani 2 ikisini de böler” yaz. Çelişki cümlesi ile Şekil 2'nin ilk kutusu (“ortak bölenleri yok”) aynı düzeltmeyi istiyor."
+  },
+  {
+   "tur": "sekil_kusuru",
+   "onem": "dusuk",
+   "yer": "Çelişkiyle ispat, Şekil 2",
+   "alinti": "Şekil 2 ispatın iskeletini adım adım gösteriyor; metni okurken şekildeki kutuları takip et.",
+   "sorun": "Altı kutu, hemen altındaki ispatın satırlarını aynı sırayla yineliyor. Çelişkiyle ispatın zor yanını, çelişkinin neden başka bir adımı değil de varsayımı düşürdüğünü göstermiyor. İlk kutu varsayım ile sadeliği birleştirdiği için “varsayımın parçasıdır” ayracındaki yanlışı da pekiştiriyor.",
+   "kanit": "assets/ispat-teknikleri-dogrudan-celiskiyle-karsi-ornekle/kok-iki-celiski-zinciri.svg: ilk kutu “Varsay: √2 = a / b, ortak bölenleri yok”; son ok yalnız “Sonuç” kutusuna gidiyor, varsayıma dönen bir bağ yok.",
+   "oneri": "Kutuları iki türe ayır: düşebilecek tek cümle (√2 = a/b) bir renkte; önceden bilinenler (her kesir sadeleşir; n² çiftse n çift) başka renkte ve zincire yandan bağlı. Çelişkiden varsayıma dönen bir ok çiz: “dayanaksız tek cümle bu”. “Kutuları takip et” cümlesi çıksın. Kök işareti PNG'de komşu yazıdan ince görünüyor; yazı tipini denetle."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "İspat nedir, ne değildir, son paragraf",
+   "alinti": "Sözlüğü de netleştirelim, çünkü mülakatta bu kelimeler ayrım gözetilerek kullanılır.",
+   "sorun": "Gerekçe sözlü mülakata dayanıyor; “ayrım gözetilerek kullanılır” iddiasının da dayanağı yok.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (son değişiklik 20 Aralık 2026, erişim 23 Aralık 2026): bütün adaylar yazılı bilimsel sınava giriyor, 12 sorudan 6'sı çözülüyor; sayfada görüşme aşaması yok. MIT §1.3 (https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/, s. 9) teorem, lemma ve corollary için aynı ayrımı veriyor, ama bu tanımların kesin olmadığını ekliyor.",
+   "oneri": "“Kitaplarda ve soru metinlerinde dört adla karşılaşırsın. Aralarındaki çizgi kesin değildir; yaptıkları iş farklıdır.” Dört tanım kalsın."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Strateji seçimi, 3. paragraf",
+   "alinti": "Mülakatta \"ancak ve ancak\" ifadesini duyduğunda ilk söylemen gereken cümle şudur: \"İki yönü de göstermem gerekiyor.\"",
+   "sorun": "Kural sağlam, sahne eski: duymak ve söylemek yerine okur soruyu okuyup kâğıda yazacak.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (son değişiklik 20 Aralık 2026, erişim 23 Aralık 2026): bütün adaylar yazılı bilimsel sınava giriyor, 12 sorudan 6'sı çözülüyor; sayfada görüşme aşaması yok.",
+   "oneri": "“Soruda ‘ancak ve ancak’ görünce kâğıda iki başlık aç: (⇒) ve (⇐).” Çift koşullunun iki koşulluya ayrıldığını söyleyen cümle ve kural kalsın; BOUN 5 çift kapsamayı buna bağlıyor."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Doğrudan ispat, son paragraf",
+   "alinti": "Mülakatta \"tek sayı\" deyip devam edersen tıkanırsın; \"n = 2k + 1 olacak biçimde bir k vardır\" dediğinde yol açılır.",
+   "sorun": "Öğüt yazılı ispat için de doğru; yalnız “mülakatta”, “deyip” ve “dediğinde” sözlü sınava ait.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (son değişiklik 20 Aralık 2026, erişim 23 Aralık 2026): bütün adaylar yazılı bilimsel sınava giriyor, 12 sorudan 6'sı çözülüyor; sayfada görüşme aşaması yok.",
+   "oneri": "“‘n tektir’ cümlesiyle işlem yapamazsın; ‘n = 2k + 1 olacak biçimde bir k tam sayısı vardır’ yazınca karesini alabilirsin.” Teknik seçme ölçütünün ilk örneği de bu cümle olur."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Durum ayrımıyla ispat, Savunma",
+   "alinti": "Mülakatta \"bütün durumları saydığından emin misin?\" sorusu tam olarak ikincisini yoklar.",
+   "sorun": "Soru değerli, soran kişi artık yok.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (son değişiklik 20 Aralık 2026, erişim 23 Aralık 2026): bütün adaylar yazılı bilimsel sınava giriyor, 12 sorudan 6'sı çözülüyor; sayfada görüşme aşaması yok.",
+   "oneri": "“İspatı bitirince kendine sor: dışarıda kalan bir n var mı?”"
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Karşı örnek disiplini, üçüncü kural",
+   "alinti": "ikisi de yoksa iddian hâlâ varsayımdır ve mülakatta öyle sunulmalıdır.",
+   "sorun": "“Mülakatta öyle sunulmalıdır” eskidi. Kuralın somut bir örneği de yok: okur, uzun süre denenip bozulmayan bir iddianın gerçekten düşebildiğini görmüyor.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (son değişiklik 20 Aralık 2026, erişim 23 Aralık 2026): bütün adaylar yazılı bilimsel sınava giriyor, 12 sorudan 6'sı çözülüyor; sayfada görüşme aşaması yok. Örnek için: a⁴ + b⁴ + c⁴ = d⁴ eşitliğinin pozitif tam sayılarda çözümü olmadığı uzun süre sanıldı. a = 95800, b = 217519, c = 414560, d = 422481 onu düşürüyor; iki tarafın eşitliği hesaplandı (31858749840007945920321). MIT §1.1 (https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/, s. 6) aynı örneği sonsuz kümeler uyarısının yanında veriyor.",
+   "oneri": "“… elindeki hâlâ bir sanıdır. İspatı tamamlayamadıysan nereye kadar gösterdiğini yaz, ‘her n için’ diye bitirme.” Dördüncü kuvvetler örneği tek cümleyle eklenebilir: karşı örneği elle denenecek sayıların çok uzağında. Kişi adı ve tarih gerekmiyor."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Sık yapılan dört hata, “Açıkça görülüyor ki”",
+   "alinti": "Bu ifade genellikle ispatın en zayıf adımını örter. Mülakatta bunu söylersen, takip sorusu tam oradan gelir.",
+   "sorun": "Takip sorusu gelmeyecek; “genellikle” de ölçülmemiş bir sıklık. Uyarının kendisi sağlam.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (son değişiklik 20 Aralık 2026, erişim 23 Aralık 2026): bütün adaylar yazılı bilimsel sınava giriyor, 12 sorudan 6'sı çözülüyor; sayfada görüşme aşaması yok. MIT §1.9 (https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/, s. 18) de iyi ispat yazma öğütleri arasında bu tür sözlerden kaçınmayı sayıyor.",
+   "oneri": "“Bu sözü yazdığın yerde dur. Gerekçe tek cümleyse onu yaz, söz gereksizleşir; gerekçeyi bulamıyorsan ispatın eksik yeri orasıdır.”"
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Sık yapılan dört hata, son paragraf",
+   "alinti": "Cevap veremediğin ilk cümle, görüşmecinin soracağı ilk cümledir.",
+   "sorun": "Görüşmeci yok. Cümlenin bağlandığı yöntem (ispatı geriye okuyup her satırın nereden çıktığını sormak) yazılı sınav için yazının en kullanışlı aracı; o korunmalı.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (son değişiklik 20 Aralık 2026, erişim 23 Aralık 2026): bütün adaylar yazılı bilimsel sınava giriyor, 12 sorudan 6'sı çözülüyor; sayfada görüşme aşaması yok.",
+   "oneri": "“Cevap veremediğin ilk cümle, ispatının eksik yeridir.”"
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Mülakatta nasıl görünür, 3. paragraf",
+   "alinti": "Sözlü bir ispatta özellikle ikisine dikkat et: gizli varsayım ve \"açıkça görülüyor ki\" ile geçiştirilen adım.",
+   "sorun": "Yüksek lisans sınavında sözlü ispat yok; paragraf ayrıca hemen yukarıdaki dört hata bölümünü özetliyor.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (son değişiklik 20 Aralık 2026, erişim 23 Aralık 2026): bütün adaylar yazılı bilimsel sınava giriyor, 12 sorudan 6'sı çözülüyor; sayfada görüşme aşaması yok.",
+   "oneri": "Paragraf bütünüyle çıksın; iki hata yerinde zaten açıklanıyor."
+  },
+  {
+   "tur": "kaynaksiz_iddia",
+   "onem": "dusuk",
+   "yer": "Strateji seçimi, 3. paragraf",
+   "alinti": "Tek yönü gösterip durmak, bu tür sorularda en sık kaybedilen puandır.",
+   "sorun": "Sınavın puanlamasına dair veri yok; cümle ölçülmüş gibi yazılmış. BOUN 5 onu “yine en sık kaybedilen puandır” diye yineliyor.",
+   "kanit": "Bölüm örnek soru ya da puan dağılımı yayımlamıyor (https://cmpe.bogazici.edu.tr/graduate/ms-program/, erişim 23 Aralık 2026).",
+   "oneri": "“Tek yönü gösterirsen iddianın yalnız yarısını ispatlamış olursun.” Yazının kendi örneğiyle bağla: “n çifttir, ancak ve ancak n² çiftse” iddiasında bir yön (2k)² = 2(2k²) hesabıdır, öbür yön çiftlik lemması; ikisi farklı teknik ister. BOUN 5'teki yankı aynı turda düzelsin."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "dusuk",
+   "yer": "Varlık ispatları, 3. paragraf",
+   "alinti": "Her iki durumda da böyle bir çift vardır — ama hangisi olduğunu bu argüman söylemez.",
+   "sorun": "Argüman iki durumda da b = √2 alıyor, yani √2'nin irrasyonel olduğunu kullanıyor; bunun iki bölüm önce ispatlandığını söylemiyor. “İrrasyonel” sözcüğü tanımsız giriyor. Yapıcı karşılığı verilmediği için okur, böyle bir çiftin elle gösterilemeyeceğini sanabilir.",
+   "kanit": "Elle gösterilen çift: a = √2, b = log₂ 9 (yaklaşık 3,17) için a^b = 3. b = m/n olsaydı 2^m = 9^n çıkardı; sol taraf çift, sağ taraf tektir. MIT Problem 1.16 (https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/, s. 25) aynı çifti, bu ispatın yapıcı olmamasına karşılık olarak veriyor.",
+   "oneri": "“√2'nin irrasyonel, yani rasyonel olmayan bir gerçel sayı olduğunu az önce gösterdik” diye bağla. Sona şunu ekle: “Aynı iddiayı yapıcı biçimde de ispatlayabilirsin: a = √2 ve b = log₂ 9 alınca a^b = 3 olur. Yapıcı olmamak iddianın değil, seçtiğin ispatın özelliğidir.”"
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "dusuk",
+   "yer": "Varlık ispatları, 4. paragraf",
+   "alinti": "yapıcı bir ispat çoğu zaman doğrudan bir algoritma verir; yapıcı olmayan ispat vermez.",
+   "sorun": "Programcı okur için bölümün en değerli cümlesi örneksiz geçiyor. Verilen yapıcı örnek (“3 ile 5'i göstermek”) bir algoritma değil, tek bir cevap.",
+   "kanit": "Önerilen örnek denendi: 2'den 20000'e kadar her n için 2, 3, 4, … diye denenip bulunan ilk bölen asal çıktı (91 için 7, 97 için 97).",
+   "oneri": "“1'den büyük her tam sayının asal bir böleni vardır” iddiasını ekle: 2'den başlayıp n'yi bölen ilk sayıyı al. Asal olmasaydı ondan küçük, 1'den büyük bir böleni olurdu; o da n'yi böleceği için daha önce bulunurdu. İspatın kendisi bir döngü: d = 2; n mod d sıfır olmadıkça d'yi artır."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "dusuk",
+   "yer": "Varlık ispatları, son cümle",
+   "alinti": "çözülemeyen problemlerin var olduğunu gösteren sayma argümanı yapıcı değildir, somut bir örneği ise ayrı bir argüman verir.",
+   "sorun": "“Ayrı bir argüman” sözü iki ispatı birbirine yabancı gösteriyor; ikisi de aynı köşegen fikrine dayanıyor. “Sayma argümanı” ve “çözülemeyen problem” bu noktada açılmamış, BOUN 5 ile 25'in işi. “Konuştuğumuz makalede … döneceğiz” zamanları da çakışıyor.",
+   "kanit": "MIT §7.1.4 ve §7.2 (https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/, s. 214–217): köşegen argümanı verilen listede olmayan elemanı açıkça kuruyor, durma probleminin ispatı aynı kalıpla yürüyor. BOUN 25 sayma argümanına “yapıcı olmayan bir ispat” diyor ve bu cümleye geri dönüyor, yani pin yerinde kalmalı.",
+   "oneri": "“Bu farka hesaplamanın sınırlarını konuşacağımız yazıda döneceğiz: orada bir ispat, hiçbir programın çözemeyeceği problemler olduğunu gösterecek ama birini bile adıyla vermeyecek; ikinci bir ispat adıyla gösterecek.” Köşegen ortaklığı BOUN 25'in konusu, burada açılmasın."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "dusuk",
+   "yer": "İspat nedir, ne değildir, “Formal tanım”",
+   "alinti": "aksiyomlardan, tanımlardan ve önceden ispatlanmış teoremlerden başlayarak, geçerli çıkarım kurallarıyla iddiaya ulaşan sonlu adım dizisi.",
+   "sorun": "Sezgisel ve formal tanım aynı cümleyi iki kez söylüyor. İkincinin kattığı tek sözcük olan “aksiyom” açıklanmıyor; seride ilk kez BOUN 8'de kullanılıyor. “Formal” etiketi de yanıltıyor: yazıdaki ispatların hiçbiri her adımın kuralını adıyla yazmıyor.",
+   "kanit": "Yayıncı slaytı (https://www.cs.unm.edu/~saia/classes/261-s19/lec/lec-Chapter1p3.pdf, Section 1.7) matematikte ve bilgisayar biliminde çoğunlukla kuralları tek tek yazmayan, kısaltılmış ispatların kullanıldığını söylüyor. MIT §1.4 (https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/, s. 9) neyi ispatsız kabul ettiğini açıkça belirtmeyi öğütlüyor.",
+   "oneri": "Tek tanıma indir ve iş gören kısmı ekle: “İspat, kabul edilmiş tanım ve sonuçlardan başlayıp her adımı öncekilerden geçerli biçimde çıkan bir akıl yürütmedir. İspatlamadan kabul ettiğin temel cümlelere aksiyom denir. Neyi ispatsız kullandığını yazarsan okuyan nerede duracağını bilir.”"
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "dusuk",
+   "yer": "Mülakatta nasıl görünür, √4 paragrafı",
+   "alinti": "2 için lemma doğrudur, çünkü 2 asaldır ve asal bir sayı bir çarpımı bölüyorsa çarpanlardan birini böler.",
+   "sorun": "Lemma, Karşıt tersiyle ispat bölümünde hiç asallık kullanmadan ispatlandı; burada daha ağır, ispatsız ve adı verilmeyen bir sonuca (Öklid lemması) dayandırılıyor. “Asal” sözcüğü de yazı boyunca tanımsız; “1681 asal değildir” adımı bu tanımı kullanıyor.",
+   "kanit": "MIT kitabı bu sonucu ancak 8. bölümde, Lemma 8.4.2 olarak ispatlıyor. Burada gereken parçayı karşıt ters zaten verdi: tek sayının karesi tektir. Asallık da gerekli değil, yalnız yeterli: 6 ve 10 için de lemma tutuyor.",
+   "oneri": "“2 için lemmayı gösterdik. Aynı şey bütün asallar için doğrudur (Öklid lemması); ispatı bu yazının dışında.” Asalı ilk geçtiği yerde tanımla: “1'den büyük, 1 ve kendisinden başka pozitif böleni olmayan tam sayı”."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "dusuk",
+   "yer": "Sık yapılan dört hata, “Döngüsel akıl yürütme”",
+   "alinti": "En sinsi hâli, iddiayı farklı kelimelerle yeniden söyleyip \"dolayısıyla\" demektir.",
+   "sorun": "Hata adlandırılıyor, örneği yok; okur kendi ispatında nasıl göründüğünü bilemez. En yakın akrabası olan, ispatlanacak cümleden başlayıp doğru bir şeye varma hatası da listede yok.",
+   "kanit": "İkinci hatanın neden hata olduğu tek satırda görülüyor: −1 = 1 cümlesinin iki tarafının karesi alınınca 1 = 1 çıkar. Doğru bir cümleye varmak başlangıcı doğru yapmaz; BOUN 2'de adı “sonucu doğrulama”.",
+   "oneri": "Örneği yazının kendisinden al: “‘n² çiftse n çifttir, çünkü n tek olsaydı n² çift olmazdı.’ İkinci yarı, iddianın karşıt tersidir; tek sayının karesinin tek olduğunu göstermediysen aynı cümleyi iki kez söylemiş olursun.” İki cümle de −1 = 1 örneğine ayrılsın. Başlık “dört hata” dediği için yeni bir madde açma, ikisi aynı maddede dursun."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Sık yapılan dört hata, “Gizli varsayım”",
+   "alinti": "Sıfıra bölmemek, kümenin boş olmadığını varsaymak, kökün gerçel olduğunu varsaymak aynı aileden.",
+   "sorun": "“Sıfıra bölmemek” hata değil, doğru davranış; cümle demek istediğinin tersini söylüyor.",
+   "kanit": "Listenin öbür iki öğesi gizli varsayımın kendisi (“… varsaymak”); ilki ondan kaçınmak.",
+   "oneri": "“Bölenin sıfır olmadığını, kümenin boş olmadığını ya da kökün gerçel olduğunu söylemeden kullanmak aynı aileden.”"
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Mantıktan ispata, 1. paragraf (ve teknik adlarının ilk geçtiği öbür yerler)",
+   "alinti": "Karşıt tersiyle ispat p → q ≡ ¬q → ¬p denkliğini kullanır. Çelişkiyle ispat, bir önermenin değillemesinin çelişkiye götürmesini kullanır.",
+   "sorun": "Yazının dört ana terimi (doğrudan ispat, karşıt tersiyle ispat, çelişkiyle ispat, karşı örnek) ilk geçtiği yerde İngilizcesi olmadan kullanılıyor; karşılıkları ancak sondaki listede görünüyor. Program İngilizce olduğu için okur kitapta bu adları arayacak.",
+   "kanit": "Sondaki listedeki 15 terimden 7'si metinde İngilizcesiyle veriliyor (proof, theorem, lemma, corollary, conjecture, proof by cases, constructive / nonconstructive), 8'i yalnız listede. Seri sözleşmesi (docs/seri-boun/SOZLESME.md §2) çekirdek terimin İngilizcesini ilk geçişte istiyor.",
+   "oneri": "İlk geçişte ver: doğrudan ispat (direct proof), karşıt tersiyle ispat (proof by contrapositive), çelişkiyle ispat (proof by contradiction), karşı örnek (counterexample). “Ancak ve ancak” (if and only if, kısaca iff) ile gerek ve yeter koşul (necessary, sufficient) da geçtikleri cümlede karşılığını alsın. Liste o zaman gereksizleşir."
+  },
+  {
+   "tur": "kaynaksiz_iddia",
+   "onem": "dusuk",
+   "yer": "Kaynakça, 1. ve 2. kayıt",
+   "alinti": "1.7 ve 1.8 bölümleri (Introduction to Proofs, Proof Methods and Strategy). McGraw Hill.",
+   "sorun": "Alt bölüm numarası baskıya bağlı, baskı yazılı değil; bağlantı alt bölümleri göstermeyen bir sayfaya gidiyor, okur numarayı orada doğrulayamıyor. MIT kaydı da yalnız “1. bölüm” diyor; sadeleşme olgusu 2.1'de.",
+   "kanit": "https://www.mheducation.com/highered/product/Discrete-Mathematics-and-Its-Applications-Rosen.html (erişim 23 Aralık 2026): sayfa “2025 Release” sürümünü gösteriyor (ISBN 9781266045479), içindekilerde yalnız bölüm adları var (1. bölümün adı: Foundations: Logic and Proofs). 7. baskı için hazırlanmış üniversite ders notları (https://user.eng.umd.edu/~danadach/Cryptography_24/Discrete_Math_Readings/DM-Ch1.pdf) 1.7'yi “Introduction to Proofs”, 1.8'i “Proof Methods and Strategy” diye adlandırıyor; yayıncının slaytlarındaki (https://www.cs.unm.edu/~saia/classes/261-s19/lec/lec-Chapter1p3.pdf) içerik de uyuşuyor. Yani numaralar 7. baskı için doğru, bağlantının gösterdiği sürüm için denetlenemiyor.",
+   "oneri": "Adı öne al, numarayı baskısına bağla: “1. bölüm, ‘Introduction to Proofs’ ve ‘Proof Methods and Strategy’ (7. baskıda 1.7 ve 1.8)”. ARASTIRMA.md ürün sayfasının baskısını bilerek yazmıyor; bu biçim o kararı bozmaz, yalnız numaranın hangi baskıya ait olduğunu söyler. MIT kaydına §1.1 (n² + n + 41) ile §1.5–1.9, sadeleşme cümlesi önerildiği gibi düzelirse §2.1 de eklensin."
+  }
+ ],
+ "hesaplar": [
+  {
+   "alinti": "n² = (2k + 1)² = 4k² + 4k + 1 = 2(2k² + 2k) + 1.",
+   "yeniden": "Her iki eşitlik −1000 ≤ k ≤ 1000 için denendi, hepsinde tuttu.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "n = 7 için k = 3, n² = 49 = 2·24 + 1.",
+   "yeniden": "2·3 + 1 = 7; 2k² + 2k = 18 + 6 = 24; 2·24 + 1 = 49 = 7².",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "n² = 2m bilgisinden yola çıkınca elimize yalnızca n = ±√(2m) geçer",
+   "yeniden": "“Yalnızca” yanlış: n² + n = 2j olduğundan n = (n² + n) − n² = 2(j − m). −2000 ile 2000 arasında karesi çift olan bütün n'lerde tuttu.",
+   "sonuc": "yanlis"
+  },
+  {
+   "alinti": "p → q ile ¬q → ¬p bütün doğruluk değerlerinde aynı sütunu üretir",
+   "yeniden": "Dört satır: ikisinin de sütunu D, Y, D, D.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "p yanlış, q doğruyken orijinal doğru, karşıt yanlıştır.",
+   "yeniden": "p = Y, q = D: p → q = D, q → p = Y. İki önerme yalnız (D, Y) ve (Y, D) satırlarında ayrılıyor.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Çift koşullu önerme (p → q) ∧ (q → p) ile denk olduğundan",
+   "yeniden": "Dört satırda da p ↔ q ile (p → q) ∧ (q → p) aynı değeri aldı.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "n² + n = 4k² + 2k = 2(2k² + k) ve parantez içi tam sayıdır",
+   "yeniden": "n = 2k için −1000 ≤ k ≤ 1000 aralığında denendi, tuttu.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "n² + n = (4k² + 4k + 1) + (2k + 1) = 4k² + 6k + 2 = 2(2k² + 3k + 1),",
+   "yeniden": "n = 2k + 1 için aynı aralıkta denendi, üç eşitlik de tuttu.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "n² + n = n(n + 1) çarpanlarına ayrılır; ardışık iki tam sayıdan biri mutlaka çifttir",
+   "yeniden": "n = 2k ise n çift; n = 2k + 1 ise n + 1 = 2(k + 1) çift.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "2 = a² / b², yani a² = 2b².",
+   "yeniden": "b ≠ 0 olduğundan iki taraf b² ile çarpılabilir.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "(2k)² = 2b², yani 4k² = 2b², yani b² = 2k².",
+   "yeniden": "4k² = 2b² iki tarafı 2'ye bölününce 2k² = b².",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Bu ifade n = 0, 1, 2, …, 39 için gerçekten asal üretir.",
+   "yeniden": "40 değerin 40'ı da asal ve birbirinden farklı: 41, 43, 47, …, 1601. İlk bozulan n = 40.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "40² + 40 + 41 = 1600 + 81 = 1681 = 41².",
+   "yeniden": "1600 + 40 + 41 = 1681; 41·41 = 1681.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "41² + 41 + 41 = 41 · (41 + 1 + 1) = 41 · 43.",
+   "yeniden": "1681 + 82 = 1763 = 41·43.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "n = 40 ya da n = 41 olduğunda n(n + 1) çarpımı 41'in katıdır",
+   "yeniden": "40·41 = 1640 = 41·40; 41·42 = 1722 = 41·42. İfade 41'in katı ve 41'den büyük, yani bileşik.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "a^b = (√2^√2)^√2 = √2^2 = 2 olur ve 2 rasyoneldir.",
+   "yeniden": "Üsler çarpılır: √2·√2 = 2, √2² = 2. Sayısal: √2^√2 ≈ 1,63253; bunun √2'nci kuvveti 2,0000000000000004.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "a = 2 için a² = 4 dörde bölünür, a bölünmez.",
+   "yeniden": "4 mod 4 = 0, 2 mod 4 = 2. 4 için lemma yanlış; 2 bunu bozan en küçük pozitif değer.",
+   "sonuc": "dogru"
+  }
+ ],
+ "iddialar": [
+  {
+   "alinti": "Takip sorusu zinciri burada da tanıdık bir biçim alır.",
+   "kaynak": "https://cmpe.bogazici.edu.tr/graduate/ms-program/",
+   "durum": "eskimis",
+   "bulgu": "Sayfa bütün adayları yazılı bilimsel sınava alıyor: 12 soru, 3'ü zorunlu programlamaya giriş, toplam 6 yanıt; ayrık yapılar ileri konular arasında. Görüşme aşaması yok. Sayfa sınavın dilini ve soru biçimini söylemiyor. Son değişiklik 20 Aralık 2026, bakılan tarih 23 Aralık 2026. Aynı sitedeki tarihsiz https://cmpe.bogazici.edu.tr/docs/ms/ sayfası eski görüşmeyi hâlâ anlatıyor."
+  },
+  {
+   "alinti": "(Her rasyonel sayı sadeleştirilmiş biçimde yazılabilir; bu, varsayımın parçasıdır.)",
+   "kaynak": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/",
+   "durum": "yanlis",
+   "bulgu": "İlk yarı doğru, ikinci yarı yanlış. §1.8'deki √2 ispatı kesri en sade hâliyle alıyor; §2.1 (s. 27–28) bunun ayrı bir olgu olduğunu söyleyip iyi sıralamayla ispatlıyor. Bakılan tarih 23 Aralık 2026."
+  },
+  {
+   "alinti": "Bu ifade n = 0, 1, 2, …, 39 için gerçekten asal üretir. Kırk ardışık doğrulama",
+   "kaynak": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/",
+   "durum": "dogrulandi",
+   "bulgu": "§1.1, s. 5–6 aynı polinomu kullanıyor: n = 39'da 1601 asal, n = 40'ta 41·41. Çıkardığı ders sonsuz kümeler için: sonlu sayıda deneme yetmez. Kendi hesabım aynı sonucu verdi. Bakılan tarih 23 Aralık 2026."
+  },
+  {
+   "alinti": "Lemma başka bir ispatta kullanılmak üzere ispatlanmış yardımcı iddiadır.",
+   "kaynak": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/",
+   "durum": "dogrulandi",
+   "bulgu": "§1.3, s. 9 teorem, lemma ve corollary'yi aynı biçimde ayırıyor; bu tanımların kesin olmadığını ve bir lemmanın teoremden önemli çıkabildiğini ekliyor. Bakılan tarih 23 Aralık 2026."
+  },
+  {
+   "alinti": "mülakatta bu kelimeler ayrım gözetilerek kullanılır.",
+   "kaynak": "https://cmpe.bogazici.edu.tr/graduate/ms-program/",
+   "durum": "dogrulanamadi",
+   "bulgu": "Bölümün sayfalarında ispat dilinin nasıl değerlendirildiğine dair bir şey yok; sözlü mülakat da kalktı."
+  },
+  {
+   "alinti": "Varsayım (conjecture) ise henüz ispatlanmamış, doğru olduğu düşünülen iddiadır.",
+   "kaynak": "https://tr.wikipedia.org/wiki/Goldbach_hipotezi",
+   "durum": "dogrulandi",
+   "bulgu": "Kavramın tanımı doğru. Türkçe Vikipedi'nin Goldbach maddesi “hipotez” ve “sanı” adlarını veriyor; “varsayım” karşılığı da başka Türkçe metinlerde kullanılıyor. Sorun yalnız bu yazıda assumption ile çakışması. Bakılan tarih 23 Aralık 2026."
+  },
+  {
+   "alinti": "kaybedilen ilk otuz saniye, hangi tekniğin denenmesi gerektiğine karar verilemediği saniyelerdir.",
+   "kaynak": "https://cmpe.bogazici.edu.tr/graduate/ms-program/",
+   "durum": "dogrulanamadi",
+   "bulgu": "Süreye ya da kaybın nedenine dair bir veri bulunmadı; yazıda da kaynak gösterilmiyor."
+  },
+  {
+   "alinti": "Tek yönü gösterip durmak, bu tür sorularda en sık kaybedilen puandır.",
+   "kaynak": "https://cmpe.bogazici.edu.tr/graduate/ms-program/",
+   "durum": "dogrulanamadi",
+   "bulgu": "Bölüm puan dağılımı, örnek soru ya da hata istatistiği yayımlamıyor."
+  },
+  {
+   "alinti": "Mülakatta bu ispat istendiğinde en sık atlanan yer de burasıdır",
+   "kaynak": "https://cmpe.bogazici.edu.tr/graduate/ms-program/",
+   "durum": "dogrulanamadi",
+   "bulgu": "Sıklık iddiasının kaynağı yok. Lemmanın ispat istediği doğru: MIT kitabı onu ayrıca sorulan bir problem yapıyor (Problem 1.10)."
+  },
+  {
+   "alinti": "evreni birbirini dışlayan ve hepsini kapsayan parçalara bölüp her parçada ayrı yürümektir.",
+   "kaynak": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/",
+   "durum": "yanlis",
+   "bulgu": "§1.7, s. 15 ve dipnot 6: durum ayrımının yükü bütün durumların kapsandığını göstermek; ayrıklık istenmiyor. Denklik sekiz satırda, örtüşen satırlarla birlikte tuttu. Bakılan tarih 23 Aralık 2026."
+  },
+  {
+   "alinti": "Bir iddiayı doğrudan ispatlayabiliyorken çelişkiye sarmak, ispatı okunması zor hâle getirir.",
+   "kaynak": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/",
+   "durum": "dogrulandi",
+   "bulgu": "§1.8, s. 16: dolaylı ispatlar dolambaçlı olabiliyor, doğrudan ispat varsa o yeğleniyor. Bakılan tarih 23 Aralık 2026."
+  },
+  {
+   "alinti": "Klasik örnek: irrasyonel a ve b sayıları için a^b'nin rasyonel olabileceğini göstermek.",
+   "kaynak": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/",
+   "durum": "dogrulandi",
+   "bulgu": "Problem 1.7 iddiayı durum ayrımıyla ispatlatıyor; Problem 1.16 (s. 25) o ispatın yapıcı olmadığını söyleyip elle gösterilen çifti (√2 ve 2·log₂ 3) veriyor. Yazıdaki argüman aynı. Bakılan tarih 23 Aralık 2026."
+  },
+  {
+   "alinti": "yapıcı bir ispat çoğu zaman doğrudan bir algoritma verir; yapıcı olmayan ispat vermez.",
+   "kaynak": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/",
+   "durum": "dogrulandi",
+   "bulgu": "s. 576: eşit toplamlı iki altkümenin var olduğunu güvercin yuvasıyla gösterip hangileri olduğunu söylemeyen ispata yapıcı olmayan ispat diyor. “Vermez” sözü argüman için doğru; sonlu bir evrende nesne yine de taranarak bulunabilir. Bakılan tarih 23 Aralık 2026."
+  },
+  {
+   "alinti": "çözülemeyen problemlerin var olduğunu gösteren sayma argümanı yapıcı değildir",
+   "kaynak": "https://www.maa.org/sites/default/files/pdf/upload_library/22/Ford/Gray819-832.pdf",
+   "durum": "dogrulanamadi",
+   "bulgu": "Bu konuda bakılmak istenen makale 403 verdi, duvar aşılmadı. MIT §7.1.4 ve §7.2 (https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/, s. 214–217) köşegen argümanının verilen listede olmayan elemanı açıkça kurduğunu ve durma problemini aynı kalıpla ispatladığını gösteriyor; “yapıcı değildir” yalnız argümanın sayma diliyle söylendiği hâli için geçerli."
+  },
+  {
+   "alinti": "2 için lemma doğrudur, çünkü 2 asaldır ve asal bir sayı bir çarpımı bölüyorsa çarpanlardan birini böler.",
+   "kaynak": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/",
+   "durum": "dogrulandi",
+   "bulgu": "Lemma 8.4.2 bu sonucu veriyor. Asallık yeter ama gerek değil: 2'den 50'ye taramada lemma kare çarpanı olmayan bütün sayılarda (6, 10, 14, 15, … dahil) tuttu, geri kalanında bozuldu. Bakılan tarih 23 Aralık 2026."
+  },
+  {
+   "alinti": "1.7 ve 1.8 bölümleri (Introduction to Proofs, Proof Methods and Strategy). McGraw Hill.",
+   "kaynak": "https://user.eng.umd.edu/~danadach/Cryptography_24/Discrete_Math_Readings/DM-Ch1.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "7. baskı için hazırlanmış ders notları 1.7 ve 1.8'i bu adlarla veriyor; yayıncının slaytlarında (https://www.cs.unm.edu/~saia/classes/261-s19/lec/lec-Chapter1p3.pdf) aynı iki bölümün içeriği yazıdaki konularla uyuşuyor. Ürün sayfası (https://www.mheducation.com/highered/product/Discrete-Mathematics-and-Its-Applications-Rosen.html) “2025 Release”i gösteriyor ve alt bölümleri listelemiyor; yazıda baskı notu yok. Bakılan tarih 23 Aralık 2026."
+  },
+  {
+   "alinti": "Mathematics for Computer Science (ders notları), 1. bölüm (What is a Proof?). MIT OpenCourseWare 6.042J.",
+   "kaynak": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/",
+   "durum": "dogrulandi",
+   "bulgu": "Bağlantı çalışıyor, 2015 sürümü açılıyor; 1. bölümün adı ve içeriği uyuşuyor. Lisans notu kitabın içinde: CC BY-NC-SA 3.0. Bakılan tarih 23 Aralık 2026."
+  },
+  {
+   "alinti": "CMPE220 — Discrete Computational Structures. Boğaziçi Üniversitesi.",
+   "kaynak": "https://cmpe.bogazici.edu.tr/courses/cmpe220/",
+   "durum": "dogrulandi",
+   "bulgu": "Dersin kataloğu önermeler mantığı ve ispatla başlıyor; aynı ad yazılı sınavın konu listesinde de var. Yazının gövdesi bu kaynağa dayanan bir cümle kurmuyor; sınavla bağı kuran tek cümleye burada yer verilebilir. Bakılan tarih 23 Aralık 2026."
+  }
+ ],
+ "kaliplar": [
+  {
+   "tur": "giris_hatirlatmasi",
+   "yer": "Mantıktan ispata, 1. paragraf",
+   "alinti": "Önceki makalede bir iddiayı kesin biçimde söylemeyi öğrendik: hipotez, sonuç, evren, niceleyici.",
+   "karar": "Kısalsın; ¬∀x P(x) ≡ ∃x ¬P(x) cümlesi kalsın ya da karşı örnek bölümüne taşınsın.",
+   "neden": "Paragraf üç tekniği daha anlatılmadan adlarıyla sayıyor; okur henüz tutunacak bir örnek görmedi. Niceleyici cümlesi karşı örneğin gerekçesi olduğu için yazıda bulunmalı (BOUN 17 ve 19 arıyor)."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Mantıktan ispata, 2. paragraf",
+   "alinti": "Bu makalenin amacı sana yeni bir matematik konusu öğretmek değil",
+   "karar": "Çıksın; yerine “n² çiftse n çift mi?” tıkanması gelsin.",
+   "neden": "Amacı anlatmak yerine karar anını yaşatmak aynı şeyi gösterir ve yazının ölçütüne (hangi cümle eşitlik veriyor?) doğrudan bağlanır."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "İspat nedir, ne değildir",
+   "alinti": "Sezgisel tanım: ispat (proof), bir iddianın doğru olduğunu, kabul edilmiş şeylerden başlayıp her adımı geçerli bir çıkarımla ilerleyerek gösteren sonlu bir argümandır.",
+   "karar": "Formal tanımla tek cümlede birleşsin.",
+   "neden": "İkisi aynı içeriği taşıyor; ikincinin tek katkısı olan “aksiyom” açıklanmıyor."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "İspat nedir / Karşı örnek disiplini (iki kez) / Sık yapılan dört hata",
+   "alinti": "Bir örnek ispat değildir, ama bir karşı örnek çürütmedir.",
+   "karar": "Tek yerde, Karşı örnek disiplini bölümünde kalsın.",
+   "neden": "Örnek ile karşı örnek arasındaki fark dört ayrı yerde duyuruluyor. BOUN 19, 20 ve 21 bu kuralı orada arıyor. “Evrensel bir iddia için” kaydı eklenmeli; “vardır” diyen iddiada tek örnek ispattır."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "“Strateji.” (3 kez) ve “Savunma.” (4 kez) etiketleri; örnek Doğrudan ispat'tan",
+   "alinti": "Tekliğin tanımını yaz, cebiri yürüt, sonucu yeniden tekliğin tanımına sok.",
+   "karar": "İlk ispatta Strateji satırı çıksın, √2'de kalsın. Savunma paragraflarının içeriği kalsın; etiket yalnız gerekliyse dursun.",
+   "neden": "Üç satırlık ispatın planı ispatın kendisi kadar uzun; √2'de ise plan, çelişkinin nereden çıkacağını önceden gösteriyor. “Savunma” adı sözlü sınavdan kalma, altındaki gerekçeler ise yazının en iyi cümleleri. Etiketler serinin başka yazılarında da varsa karar bir kez verilsin."
+  },
+  {
+   "tur": "kutu",
+   "yer": "Karşıt tersiyle ispat, “Sesli anlat”",
+   "alinti": "\"Karşıt tersiyle ispat neden meşrudur, karşıtla ispat neden değildir?\" sorusunu altmış saniyede cevapla.",
+   "karar": "Çıksın.",
+   "neden": "Hemen üstündeki Savunma aynı cevabı veriyor. Kutunun ona eklediği tek şey olan “p yanlış, q doğru” satırı da BOUN 2'de aynı tabloyla duruyor; istenirse Savunma'ya bir yan cümle olarak girer. Süre ve sesli anlatım sözlü sınava ait."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Çelişkiyle ispat, Şekil 2'nin önü",
+   "alinti": "Şekil 2 ispatın iskeletini adım adım gösteriyor; metni okurken şekildeki kutuları takip et.",
+   "karar": "Çıksın; şekil çelişkinin neyi düşürdüğünü gösterecek biçimde yenilenirse onu söyleyen tek cümle gelsin.",
+   "neden": "Okura şekle nasıl bakacağını söylüyor, ne göreceğini söylemiyor."
+  },
+  {
+   "tur": "yapay_merak",
+   "yer": "Karşı örnek disiplini ve Çelişkiyle ispat",
+   "alinti": "Evrensel bir iddiayı çürütmenin maliyeti tek bir örnektir. Bunu somutlaştıralım.",
+   "karar": "İkinci cümle çıksın; Çelişkiyle ispat'taki “Klasik örneği yürütelim.” ile birlikte.",
+   "neden": "İki cümle de yalnız sıradaki paragrafı haber veriyor. √2'nin önüne bunun yerine “neden çelişki?” cevabı gelmeli."
+  },
+  {
+   "tur": "kutu",
+   "yer": "Sık yapılan dört hata, “Sesli anlat”",
+   "alinti": "isteğini doksan saniyede karşıla. Adımları sırayla söyle ve hangi adımda lemma kullandığını açıkça belirt.",
+   "karar": "Çıksın; yerine çözümüyle birlikte kısa bir √3 aktarımı girsin.",
+   "neden": "Aynı ispatın dördüncü kez anlatımı. √3'te okur lemmayı kendisi kurmak zorunda kalır; karşıt ters, durum ayrımı ve çelişki tek örnekte birleşir."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Mülakatta nasıl görünür, 3. paragraf",
+   "alinti": "Sık hataların listesi yukarıda, dört hata bölümünde duruyor.",
+   "karar": "Paragraf çıksın.",
+   "neden": "Okura az önce okuduğu bölümü hatırlatıyor; tek eklediği sözlü ispat uyarısı da eskidi."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Mülakatta nasıl görünür, İngilizce listesi",
+   "alinti": "İngilizce karşılıklar hazır olmalıdır: proof, theorem, lemma, corollary, conjecture, direct proof",
+   "karar": "Karşılıklar ilk geçtikleri yere taşınsın, liste kalksın.",
+   "neden": "On beş terimin yedisi metinde zaten İngilizcesiyle veriliyor. Yalnız listede duran sekizin içinde yazının dört ana terimi var (doğrudan ispat, karşıt tersiyle ispat, çelişkiyle ispat, karşı örnek); okur adı kavramla birlikte görmeli, sonda topluca değil."
+  },
+  {
+   "tur": "sirada_ne_var",
+   "yer": "Sırada ne var",
+   "alinti": "Aynı fikrin ikinci yüzünün özyineleme olduğunu ve bir özyinelemeli fonksiyonun doğruluğunu ispatlamanın neden tümevarımla aynı şey olduğunu göreceksin.",
+   "karar": "Kısalsın ve düzelsin: iki üç cümle, özyineleme cümlesi çıksın.",
+   "neden": "İlk yarısı yanlış bir ayrım kuruyor (sonsuz aile = tümevarım), ikinci yarısı BOUN 4'ün vardığı sonucu önceden söylüyor. Geriye “rastgele bir n almak yetmediğinde ne yapılır?” sorusu kalmalı."
+  }
+ ],
+ "sekiller": [
+  {
+   "ad": "ispat-strateji-akisi.svg (Şekil 1 — Strateji seçimi)",
+   "ogrettigi": "Koşullu bir iddiada deneme sırasını: önce doğrudan, olmuyorsa karşıt tersi, o da kolay değilse p ∧ ¬q varsayıp çelişki.",
+   "kusur": "Karar kutuları ölçüt vermiyor, okurun bilmediğini soruyor. Karşı örnek uyarısı akışın dışında ve en altta. Durum ayrımı ile √2 gibi koşullu olmayan iddialar akışta yok. Yazı taşması ya da okunmayan etiket yok."
+  },
+  {
+   "ad": "kok-iki-celiski-zinciri.svg (Şekil 2 — Çelişkiyle ispatın iskeleti)",
+   "ogrettigi": "√2 ispatının altı adımını sırasıyla: varsayım, kare alma, lemma, yerine koyma, ortak bölen 2, sonuç.",
+   "kusur": "İspatın satırlarını yineliyor; çelişkinin hangi cümleyi düşürdüğü görünmüyor, çünkü varsayım ile “ortak bölenleri yok” bilgisi aynı kutuda. “Ortak bölenleri yok” 1'i unutuyor. Kök işareti PNG'de yanındaki yazıdan ince."
+  }
+ ],
+ "iyi_calisan": [
+  "“n tekse n² tektir” ispatı ve ardındaki cümle: “hiçbir yerde n hakkında ek bir varsayım yapılmadı; dolayısıyla iddia bütün tek tam sayılar için geçerlidir”. Tek bir n ile sonsuz sayıda duruma nasıl geçildiğini bu cümle açıklıyor; özetin de çekirdeği.",
+  "n = 7 kontrolü ve “ispatın parçası değil, yalnızca hata avıdır” ayrımı; BOUN 4 adıyla geri dönüyor.",
+  "Lemmanın karşıt tersinin az önce ispatlanan iddia çıkması: “Bu, az önce ispatladığımız iddianın ta kendisi.” Okur bir ispatın ikinci kez iş gördüğünü görüyor.",
+  "Karşıtın da doğru olduğu bir örneğin seçilmesi: “n çiftse n² çifttir” doğru, ama ayrı bir iddia. Karşıt ile karşıt tersi karıştırmanın neden fark edilmediği burada anlaşılıyor.",
+  "n² + n'nin çift olduğunun iki ispatı, özellikle n(n + 1) çarpanlaması.",
+  "√2 zincirinin cebiri ve “lemma olmadan ‘a² çift, öyleyse a çift’ adımı boşlukta kalır” vurgusu; hesaplar doğru, sıra anlaşılır.",
+  "“Gizlenmiş doğrudan ispat” fikri: varsayımı hiç kullanmadan çelişki ilan eden ispatın çelişkiye ihtiyacı olmadığı. Yalnız öbür yönü eklenmeli.",
+  "n² + n + 41 örneğinin kurgusu: kırk başarı, sonra 1681 = 41² ve ifadeyi n(n + 1) + 41 yazınca karşı örneğin aranmadan görünmesi.",
+  "√2^√2 paragrafı: iki durumun ikisinde de çift gösterip hangisinin geçerli olduğunu söyleyememek, yapıcı olmayan ispatı tek örnekte anlatıyor.",
+  "√4 sorusu: aynı ispatı başka sayıyla yürütüp hangi halkanın kırıldığını bulmak. Yazının en iyi düşünme anı; √8 ile tamamlanınca sınırı da doğru çizer.",
+  "Bitmiş ispatı geriye okuyup her cümle için “bu hangi tanımdan ya da hangi önceki adımdan çıkıyor?” diye sormak: yazılı sınavda doğrudan kullanılabilecek bir denetim."
+ ],
+ "ozet_notu": {
+  "cekirdek": [
+   "“Her” diyen bir iddiayı örnek sayarak ispatlayamazsın, çünkü sonsuz evrende hep denenmemiş bir eleman kalır. Rastgele bir n alıp yalnız tanımını kullanırsan sonuç hepsine birden geçer.",
+   "“p ise q” iddiasında yalnız p'nin doğru olduğu duruma bakmak yeter; onu bozabilecek başka durum yoktur. Doğrudan ispat p'nin tanımını açıp q'nun tanımına varır.",
+   "Aynı iddianın başka bir başlangıcı var: ¬q'dan ¬p'ye yürümek, yani karşıt tersi. Karşıtı, yani q'dan p'ye yürümek ise başka bir iddiadır.",
+   "Seçim ölçütü: hangi cümlenin tanımını açınca eline üstünde işlem yapabileceğin bir eşitlik ya da nesne geçiyorsa oradan başla (“n tek” sana n = 2k + 1 verir; “n² çift” yalnız n² hakkında konuşur). Hiçbiri vermiyorsa durumlara böl; durumların birlikte her şeyi kapsaması yeter.",
+   "İddia “değildir” ya da “yoktur” diyorsa tersini varsay: elinde bir nesne olur (√2 = a/b). Her adım geçerliyse ve başka dayanaksız cümle yoksa, imkânsız bir sonuca varmak o varsayımı düşürür.",
+   "Kuşkuluysan önce karşı örnek ara: “her” diyen iddiayı bir tek örnek düşürür. “Vardır” diyen iddiada ise bir tek örnek ispattır; örneği göstermeden var olduğunu göstermek de mümkündür."
+  ],
+  "ornek": "“n² çiftse n de çift midir?” n² = 2m yazıp kök alırsan tıkanırsın. n'nin tek olduğunu alırsan n = 2k + 1 elinde bir eşitliktir ve n² = 2(2k² + 2k) + 1 tek çıkar; iddia bitti. Aynı küçük sonuç √2 ispatını taşır: √2 bir kesir olsaydı, her kesir sadeleştiği için onu en sade hâliyle a/b diye yazabilirdin; a² = 2b² yüzünden a çift, a = 2k koyunca b de çift çıkardı ve kesir sade olmazdı. Tek örnek doğrudan ispatı, karşıt tersi ve çelişkiyi birbirine bağlıyor. Sınır için n² + n + 41 yeter: 0'dan 39'a kadar hep asal, 40'ta 41².",
+  "sinir": "Evren sonluysa hepsini denemek ispattır: aynı kırk hesap “0 ≤ n ≤ 39 için” iddiasını ispatlar, “her n için” iddiasını ispatlamaz. Karşıtı ispatlamak iddiayı ispatlamaz. Bir ispatın çökmesi iddianın yanlış olduğunu göstermez: “a² 8'in katıysa a da 8'in katıdır” yanlıştır (a = 4), ama √8 yine irrasyoneldir. Çelişki ancak öteki halkalar sağlamsa varsayımı düşürür.",
+  "sonrakine_birak": "n'inci durumun bir öncekine dayandığı iddialar nasıl ispatlanır (taban, adım, hipotezi varsaymanın neden döngü olmadığı) ve bunun özyinelemeyle ilişkisi: BOUN 4. İyi sıralama ilkesi ve en küçük karşı örnek de orada. İki kümenin eşitliğinde iki yönü ayrı göstermek: BOUN 5. Çözülemeyen problemler, sayma argümanı ve durma problemi: BOUN 5 ve 25."
+ },
+ "engeller": [
+  "https://www.maa.org/sites/default/files/pdf/upload_library/22/Ford/Gray819-832.pdf (Gray 1994, sayma argümanının yapıcılığı): 403 verdi, eski adresi de açılmadı; duvar aşılmadı. İlgili iddia “dogrulanamadi”, MIT kitabının köşegen bölümüyle sınırlandı.",
+  "TDK Güncel Türkçe Sözlük sorgusu “sanı” için sonuç vermedi; conjecture karşılığı Türkçe Vikipedi'den ve kullanım örneklerinden bakıldı.",
+  "Rosen kitabının metni açık değil; bölüm adları ve numaraları 7. baskı için hazırlanmış üniversite ders notlarından, içerik yayıncının slaytlarından doğrulandı. Bağlantının bugün gösterdiği 2025 sürümünün alt bölüm numaraları görülemedi.",
+  "Bölümün sayfası sınavın dilini, soru biçimini ve puan dağılımını yazmıyor; “en sık” diyen cümleler bu yüzden doğrulanamadı.",
+  "sympy kurulu değildi; cebir özdeşlikleri geniş tam sayı aralıklarında sayısal denendi, doğruluk tabloları eksiksiz tarandı."
+ ]
+}

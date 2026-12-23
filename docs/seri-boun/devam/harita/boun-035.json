@@ -1,0 +1,1239 @@
+{
+ "seri": "boun",
+ "sira": 35,
+ "slug": "koruma-guvenlik-ve-linux-somutlamasi",
+ "fikir": "Kimin neye dokunabileceği tek bir tablodur; sistemleri ayıran, tablonun hangi kenarını sakladıklarıdır ve Linux dosyanın yanındaki kısa listeye yalnız açılışta bakıp sonra çekirdekte tuttuğu açılış kaydına güvenerek ikisini birden kullanır, hızı da her erişimde denetlemekten vazgeçerek alır.",
+ "gecersiz_kilan": "İzin değişikliğinin açık dosyalarda da hemen geçerli olması gerekiyorsa açılıştaki tek denetim yetmez (NFS sunucusu ve SELinux sonraki erişimlerde de denetleyebilir); çekirdek ya da kimlik ele geçirilmişse tablonun hiçbir biçimi korumaz.",
+ "soru": "Bir süreç bir dosyaya dokunmak istediğinde çekirdek kime, neye bakarak ve kaç kez izin verir?",
+ "cevap": "Dosya açılırken sürecin kimliğini dosyanın yanındaki dokuz izin bitiyle karşılaştırır ve yalnız bir üçlüye bakar. İzin verirse çekirdekte bir açılış kaydı kurar; sonraki okuma ve yazmalar yalnız bu kayda baktığı için sonradan değişen izin, açık dosyaya ulaşmaz.",
+ "terimler": [
+  {
+   "terim": "koruma (protection)",
+   "is": "Sistemin içinde hangi öznenin hangi nesneye ne yapabileceğini belirleyen ve uygulayan düzenek.",
+   "kritik": true
+  },
+  {
+   "terim": "güvenlik (security)",
+   "is": "Sistemi kasten bozmaya çalışan biri varken de verilen sözlerin tutulması. Yazı burada saldırı durumunu tanımlıyor; tanım düzeltilmeli.",
+   "kritik": true
+  },
+  {
+   "terim": "tehdit modeli (threat model)",
+   "is": "Neyin korunduğunu ve saldırganın neyi deneyebildiğini söyler; yazı onu yalnız bir soru içinde anıyor.",
+   "kritik": false
+  },
+  {
+   "terim": "gizlilik, bütünlük, kullanılabilirlik",
+   "is": "Güvenliğin üç hedefi: bilgi öğrenilemesin, veri değiştirilemesin, hizmet engellenemesin.",
+   "kritik": false
+  },
+  {
+   "terim": "koruma alanı (protection domain)",
+   "is": "Bir sürecin o anda sahip olduğu hakların tümü; erişim matrisinin bir satırı.",
+   "kritik": false
+  },
+  {
+   "terim": "en az ayrıcalık (least privilege)",
+   "is": "Her özneye yalnız işini görecek kadar yetki verme ilkesi; C ve Bellek yazısı bu tanıma dayanıyor.",
+   "kritik": true
+  },
+  {
+   "terim": "tam aracılık (complete mediation)",
+   "is": "Her erişimde denetleme ilkesi; açık dosyada bilerek gevşetilen kural budur.",
+   "kritik": true
+  },
+  {
+   "terim": "güvenli varsayılan (fail-safe defaults)",
+   "is": "Yazılmamış hakkı yasak sayma ilkesi; tabloda boş hücreyi saklamamayı güvenli kılar. Yazı bu bağı kurmuyor.",
+   "kritik": false
+  },
+  {
+   "terim": "düzenek ekonomisi (economy of mechanism)",
+   "is": "Güvenilmesi gereken kısmı küçük ve basit tutma ilkesi.",
+   "kritik": false
+  },
+  {
+   "terim": "açık tasarım, ayrıcalık ayrımı, en az ortak düzenek, kabul edilebilirlik",
+   "is": "Saltzer ve Schroeder'in kalan dört ilkesi; birer yarım cümleyle geçiyor, sonra kullanılmıyor.",
+   "kritik": false
+  },
+  {
+   "terim": "setuid ve ayrıcalık yükseltme (privilege escalation)",
+   "is": "Bir programı, başlatanın değil dosya sahibinin haklarıyla çalıştıran bit ve bu işin genel adı.",
+   "kritik": false
+  },
+  {
+   "terim": "referans monitörü (reference monitor)",
+   "is": "Erişim kararını veren kod; yazıda bir kez anılıyor.",
+   "kritik": false
+  },
+  {
+   "terim": "erişim matrisi (access matrix)",
+   "is": "Kimin neye ne yapabileceğini yazan tablo; liste ve anahtarlık bunun iki parçalama biçimi.",
+   "kritik": true
+  },
+  {
+   "terim": "özne (subject) ve nesne (object)",
+   "is": "Erişmek isteyen (kullanıcı ya da süreç) ve erişilen (dosya, aygıt).",
+   "kritik": true
+  },
+  {
+   "terim": "erişim denetim listesi (access control list, ACL)",
+   "is": "Bir nesnenin yanında duran, ona kimin ne yapabileceğini yazan liste; matrisin sütunu.",
+   "kritik": true
+  },
+  {
+   "terim": "yetenek (capability) ve yetenek listesi",
+   "is": "Taşıyana belirli bir nesne için belirli bir hak veren, taklit edilemeyen kayıt; bir öznenin bütün yetenekleri matrisin satırıdır.",
+   "kritik": true
+  },
+  {
+   "terim": "iptal (revocation)",
+   "is": "Verilmiş bir hakkı geri alma; iki yapının en çok ayrıldığı yer.",
+   "kritik": true
+  },
+  {
+   "terim": "izin bitleri; sahip, grup, diğerleri",
+   "is": "Listeyi üç sınıfa ve üç hakka indiren dokuz bit; denetimde yalnız bir üçlü kullanılır, yazı bu kuralı söylemiyor.",
+   "kritik": true
+  },
+  {
+   "terim": "süper kullanıcı (superuser, root)",
+   "is": "Klasik UNIX'te izin denetiminden muaf kullanıcı.",
+   "kritik": false
+  },
+  {
+   "terim": "isteğe bağlı ve zorunlu erişim denetimi (DAC, MAC)",
+   "is": "Sütunu kimin değiştirebildiğini ayırır: nesnenin sahibi mi, sistemin otoritesi mi.",
+   "kritik": false
+  },
+  {
+   "terim": "kimlik doğrulama (authentication) ve yetkilendirme (authorization)",
+   "is": "“Bu kim?” ve “bu ne yapabilir?” soruları; ikincisinin cevabı birincisi yanlışsa anlamını yitirir.",
+   "kritik": true
+  },
+  {
+   "terim": "tuz (salt)",
+   "is": "Aynı parolanın iki kullanıcıda iki ayrı hash vermesini sağlayan rastgele sayı; bir kez yapılan emeğin herkese karşı kullanılmasını engeller.",
+   "kritik": false
+  },
+  {
+   "terim": "dosya tanıtıcısı (file descriptor)",
+   "is": "Sürecin açık dosya tablosunda bir satırı gösteren küçük sayı. Yazı adını anıyor, ne olduğunu söylemiyor; tanım burada eklenmeli.",
+   "kritik": true
+  }
+ ],
+ "dayandigi_terimler": [
+  {
+   "terim": "süreç, süreç denetim bloğu (PCB)",
+   "nerede": "BOUN 27 (satır 59–63); PCB listesinde “açık dosyalar” alanı var, kullanıcı ve grup kimliği yok"
+  },
+  {
+   "terim": "kullanıcı kipi, çekirdek kipi",
+   "nerede": "BOUN 26 (satır 45–47)"
+  },
+  {
+   "terim": "tuzak, sistem çağrısı",
+   "nerede": "BOUN 26 (satır 55–57)"
+  },
+  {
+   "terim": "ilke ile düzenek ayrımı",
+   "nerede": "BOUN 26 (satır 35)"
+  },
+  {
+   "terim": "monolitik çekirdek, mikroçekirdek",
+   "nerede": "BOUN 26 (satır 115–121)"
+  },
+  {
+   "terim": "sanallaştırma, eşzamanlılık, kalıcılık",
+   "nerede": "BOUN 26 (satır 31)"
+  },
+  {
+   "terim": "inode, dizin, yol yürüyüşü",
+   "nerede": "BOUN 34 (satır 33, 95); izinlerin inode'da durduğu yalnız “Sırada ne var”da söyleniyor (satır 137)"
+  },
+  {
+   "terim": "aygıt sürücüsü",
+   "nerede": "BOUN 34 (satır 123)"
+  },
+  {
+   "terim": "adres uzayı, sayfa tablosu, koruma bitleri, MMU",
+   "nerede": "BOUN 32 (satır 37, 59, 65)"
+  },
+  {
+   "terim": "güvenlik özelliği (safety), canlılık özelliği",
+   "nerede": "BOUN 30 (satır 25–29)"
+  },
+  {
+   "terim": "güvenli durum, açlık, kilitlenme",
+   "nerede": "BOUN 31 (satır 82, 128)"
+  },
+  {
+   "terim": "kilit, korunan değişmez",
+   "nerede": "BOUN 29 (satır 27); değişmez BOUN 19'da"
+  },
+  {
+   "terim": "bağıntı, kısmi sıra",
+   "nerede": "BOUN 5 (satır 84); yalnız ikili bağıntı"
+  },
+  {
+   "terim": "kafes",
+   "nerede": "BOUN 8 (satır 77–87)"
+  },
+  {
+   "terim": "olasılık iddiası (Monte Carlo)",
+   "nerede": "BOUN 24 (satır 60–70)"
+  },
+  {
+   "terim": "hash fonksiyonu",
+   "nerede": "BOUN 14 (satır 106); tablo hücresi seçen fonksiyon olarak"
+  },
+  {
+   "terim": "kriptografik (geri döndürülemeyen) hash",
+   "nerede": "acilmamis"
+  },
+  {
+   "terim": "sözlük, sözlük saldırısı anlamında",
+   "nerede": "acilmamis; BOUN 1 (satır 57) ve BOUN 22 (satır 43) sözcüğü veri yapısı için kullanıyor"
+  },
+  {
+   "terim": "kullanıcı grubu",
+   "nerede": "acilmamis"
+  },
+  {
+   "terim": "sekizlik gösterim ve chmod",
+   "nerede": "acilmamis; yalnız örnek veriliyor, kural yok"
+  },
+  {
+   "terim": "O_RDWR, EACCES",
+   "nerede": "acilmamis; EACCES yalnız Şekil 2'de"
+  },
+  {
+   "terim": "süreç çatallamak (fork), kabuk",
+   "nerede": "acilmamis; BOUN 38'de açılıyor"
+  },
+  {
+   "terim": "ev dizini, sayısal kullanıcı kimliği",
+   "nerede": "acilmamis"
+  }
+ ],
+ "gonderme_yapanlar": [
+  {
+   "yazi": "30 (satır 29)",
+   "ne_ariyor": "“Koruma ve güvenlik konusunun kendi makalesi geldiğinde ayrımı hatırlamak gerekecek.”",
+   "korunacak_yer": "İlk bölümdeki safety ile security ayrımı; kısalabilir, silinmemeli"
+  },
+  {
+   "yazi": "34 (satır 137–139)",
+   "ne_ariyor": "“bu dosyayı kim okuyabilir, kim yazabilir, kim çalıştırabilir?” sorusu; koruma alanı, erişim matrisi, listeler ile yetenekler ve bunların Linux karşılıkları; iki kipin koruma alanına genelleşmesi",
+   "korunacak_yer": "Koruma alanı, Erişim matrisi, İki uygulama ve Linux bölümleri. Bırakılan soru bugün girişte hiç sorulmuyor; açılış ondan başlayabilir"
+  },
+  {
+   "yazi": "38 (satır 37)",
+   "ne_ariyor": "“Koruma, güvenlik ve Linux makalesinde kurduğumuz en az ayrıcalık ilkesinin adres uzayı içindeki hâli”",
+   "korunacak_yer": "Koruma alanı bölümünde en az ayrıcalığın tanımı. 38 “izin bitleri”ni sayfa tablosu için kullanıyor, bu yazı dosya için; burada “dosyanın izin bitleri” denirse iki anlam karışmaz"
+  },
+  {
+   "yazi": "38 (satır 133)",
+   "ne_ariyor": "Açık tanıtıcıların `fork` ve `exec` boyunca açık kalması; dosya tanıtıcısının ne olduğunu açıklamadan kullanıyor",
+   "korunacak_yer": "Linux bölümü. Tanıtıcının tanımı buraya eklenirse 38 ona yaslanır; yönlendirme örneği orada kalsın"
+  },
+  {
+   "yazi": "36 (satır 20–26)",
+   "ne_ariyor": "Bu yazıdan bilgi beklemiyor; dağılım varsayımı, beklenen değer ve doğum günü borçlarını kendi girişinde baştan sayıyor",
+   "korunacak_yer": "Yok. “Sırada ne var”daki borç listesi çıkınca 36'da bir şey eksilmez"
+  }
+ ],
+ "gondermeler": [
+  {
+   "hedef": "Klasik eşzamanlılık problemleri (BOUN 30)",
+   "ne_ariyor": "güvenlik özelliğinin “kötü bir şey asla olmaz” tanımı ve sözcük uyarısı",
+   "hedefte": "var",
+   "not": "Satır 25–29. Tanım orada “kötü bir şey olmaz” diye geçiyor."
+  },
+  {
+   "hedef": "Kilitlenme (BOUN 31)",
+   "ne_ariyor": "bankacının güvenli durumu",
+   "hedefte": "var",
+   "not": "Satır 82."
+  },
+  {
+   "hedef": "Kilitlenme (BOUN 31)",
+   "ne_ariyor": "kilitlenme ve açlığın canlılık ihlali olması",
+   "hedefte": "var",
+   "not": "Satır 128: “Dördü de birer canlılık ihlalidir; hiçbiri güvenlik ihlali değildir.” Faz D sentezindeki cümle bununla çelişiyor."
+  },
+  {
+   "hedef": "Graf temsilleri (BOUN 16)",
+   "ne_ariyor": "erişilebilirlik sözcüğünün reachability anlamı",
+   "hedefte": "var",
+   "not": "Satır 81, 95. BOUN 7 (satır 77) sözcüğü daha önce kullanıyor."
+  },
+  {
+   "hedef": "İşletim sistemi (BOUN 26)",
+   "ne_ariyor": "iki ayrıcalık düzeyi: kullanıcı kipi ve çekirdek kipi",
+   "hedefte": "var",
+   "not": "Satır 45–47."
+  },
+  {
+   "hedef": "İşletim sistemi (BOUN 26)",
+   "ne_ariyor": "ilke ile düzenek ayrımı",
+   "hedefte": "var",
+   "not": "Satır 35."
+  },
+  {
+   "hedef": "İşletim sistemi (BOUN 26)",
+   "ne_ariyor": "monolitik çekirdek ile mikroçekirdek takası ve iletişim maliyeti",
+   "hedefte": "var",
+   "not": "Satır 115–121. Aynı yerde ayrıcalıklı kipteki hatanın “ölümcül” olduğu da yazıyor; buradaki ikinci bedel bütünüyle yeni değil. seL4 örneği de orada."
+  },
+  {
+   "hedef": "İşletim sistemi (BOUN 26)",
+   "ne_ariyor": "fazın başında sayılan üç iş",
+   "hedefte": "var",
+   "not": "Satır 31."
+  },
+  {
+   "hedef": "Adres çevirisi (BOUN 32)",
+   "ne_ariyor": "her sürecin kendi sayfa tablosu",
+   "hedefte": "var",
+   "not": "Satır 59."
+  },
+  {
+   "hedef": "Adres çevirisi (BOUN 32)",
+   "ne_ariyor": "sayfa tablosu girdisindeki koruma bitleri",
+   "hedefte": "var",
+   "not": "Satır 65."
+  },
+  {
+   "hedef": "Kümeler ve bağıntılar (BOUN 5)",
+   "ne_ariyor": "özne, nesne ve hak üçlülerinin bir bağıntı olması",
+   "hedefte": "kismen",
+   "not": "Satır 84 yalnız A × A üzerinde ikili bağıntı tanımlıyor. Üçlü bağıntı orada yok."
+  },
+  {
+   "hedef": "Cebirsel yapılar (BOUN 8)",
+   "ne_ariyor": "kapsama sırası ve kafes",
+   "hedefte": "var",
+   "not": "Satır 77–87, güç kümesi kafesi. Bu yazıda bir işe yaramıyor."
+  },
+  {
+   "hedef": "Rastgeleleştirilmiş algoritmalar (BOUN 24)",
+   "ne_ariyor": "doğruluğu olasılığa bağlama dili",
+   "hedefte": "var",
+   "not": "Satır 60–70 (Monte Carlo). Yazının gerçek adı “Alt Sınırlar, Olasılıksal ve Paralel Algoritmalar”; okur bu adı listede bulamaz."
+  },
+  {
+   "hedef": "Önceki makale (BOUN 34)",
+   "ne_ariyor": "Linux kodunun yüzde 70'inden fazlasının sürücü olması",
+   "hedefte": "var",
+   "not": "Satır 123. Kaynağın “kurulu bir sistemde çoğu etkin değildir” uyarısı orada da yok."
+  },
+  {
+   "hedef": "Senkronizasyon (BOUN 29)",
+   "ne_ariyor": "kilidin korunan bir değişmez sözü olması",
+   "hedefte": "var",
+   "not": "Satır 27: “Bir kilit, korunan bir değişmez sözü verir”. Yazı bunu klasik problemler makalesine bağlıyor."
+  },
+  {
+   "hedef": "Karmaşıklık (BOUN 9)",
+   "ne_ariyor": "“ortalama durum her zaman bir dağılım varsayımı taşır”",
+   "hedefte": "kismen",
+   "not": "Düşünce satır 106'da var, tırnak içindeki sözcükler yok: “bir olasılık dağılımı varsaymak zorundasın”."
+  },
+  {
+   "hedef": "Rastgeleleştirilmiş algoritmalar (BOUN 24)",
+   "ne_ariyor": "“beklenti girdiden değil madenî paradan gelir”",
+   "hedefte": "var",
+   "not": "Satır 82, küçük sözcük farkıyla."
+  },
+  {
+   "hedef": "Sayma (BOUN 6)",
+   "ne_ariyor": "doğum günü çakışması",
+   "hedefte": "var",
+   "not": "Satır 115, 139."
+  },
+  {
+   "hedef": "Hash tablosu (BOUN 14)",
+   "ne_ariyor": "ortalama durum varsayımı",
+   "hedefte": "var",
+   "not": "Satır 104–110."
+  },
+  {
+   "hedef": "Sıradaki makale (BOUN 36)",
+   "ne_ariyor": "olasılık uzayı, Bayes, beklenen değer, doğrusallık, sapma",
+   "hedefte": "var",
+   "not": "Satır 26 ve sonrası."
+  }
+ ],
+ "bosluklar": [
+  {
+   "tur": "mantik_boslugu",
+   "onem": "yuksek",
+   "yer": "Linux somutlaması, “Bir süreç open(…) çağırdığında” paragrafı",
+   "alinti": "dosyanın inode'undan izin bitlerini alır ve denetimi yapar — yani ACL yolunu izler",
+   "sorun": "“Denetimi yapar” sözü kararın verildiği adımı atlıyor. Üç üçlüden hangisine bakılır? Kural ne metinde, ne şekilde, ne kutuda var. Okur boşluğu “hangisi izin veriyorsa o” diye doldurur ve yanılır. Çekirdek yalnız bir üçlü kullanır: süreç dosyanın sahibiyse birinciyi; değilse ama dosyanın grubundaysa ikinciyi; ikisi de değilse üçüncüyü. Bu yüzden 077 kipli dosyayı sahibi okuyamaz; 604 kipli dosyayı yabancı okur, grup üyesi okuyamaz.",
+   "kanit": "path_resolution(7) (https://man7.org/linux/man-pages/man7/path_resolution.7.html): “The first group of three is used when the effective user ID of the calling process equals the owner ID of the file … When neither holds, the third group is used.” Linux 7.4, fs/namei.c, acl_permission_check (https://github.com/torvalds/linux/blob/v7.4/fs/namei.c): “Are we the owner? If so, ACL's don't matter”, ardından `mode >>= 6; return (mask & ~mode) ? -EACCES : 0;`. Kendi sayımım: dosyanın grubunda da olan bir sahip için iki okuma, 512 kipin 387'sinde farklı sonuç veriyor.",
+   "oneri": "Kuralı üç adımda yaz ve 644 ile `O_RDWR`'yi dene: okuma 4, yazma 2, istenen 6. Ayşe sahip, üçlüsü 6: açılır. Barış grupta, üçlüsü 4: yazma eksik, EACCES. Yalnız okumak isteseydi (`O_RDONLY`) açılırdı. Ardından 604'ü göster: herkes okurken grup üyesi neden okuyamaz? Sürecin kullanıcı ve grup kimliklerinin PCB'de durduğunu da söyle; Süreçler yazısındaki alan listesinde bu yok."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "yuksek",
+   "yer": "Linux somutlaması, “Kritik nokta şu” paragrafı",
+   "alinti": "taşıyanın belirli bir nesneye belirli bir kipte erişebileceğini söyleyen, çekirdeğin koruduğu ve taklit edilemeyen bir kayıt",
+   "sorun": "Yazının ana fikri bu cümleye dayanıyor, ama `open()`ın programa verdiği şeyin 3 ya da 4 gibi küçük bir tamsayı olduğu hiçbir yerde yazmıyor. Okur bunu öğrendiği anda itiraz eder: 3 sayısını her süreç yazabilir, bunun nesi taklit edilemez? Üstelik “İki uygulama” bölümü “bit dizisini herkes üretebilir” demişti. Cevap eksik: yetki o sayıda durmuyor; sayı, çağıran sürecin çekirdekteki kendi tablosunda bir satır numarası. “Dosya tanıtıcısı” seride de açılmamış. Süreçler yazısı yalnız her sürecin üç açık tanıtıcısı olduğunu söylüyor, Dosya Sistemleri yazısı terimi hiç kullanmıyor.",
+   "kanit": "open(2), man-pages 6.20 (https://man7.org/linux/man-pages/man2/open.2.html): tanıtıcı “a small, nonnegative integer that is an index to an entry in the process's table of open file descriptors”. OSTEP 39. bölüm (https://pages.cs.wisc.edu/~remzi/OSTEP/file-intro.pdf): “A file descriptor is just an integer, private per process … In this way, a file descriptor is a capability”. Git Bash'te denedim (Windows üzerinde POSIX öykünmesi, gerçek Linux çekirdeği değil): iki ayrı kabuk aynı 3 numarayla iki farklı dosyayı okudu; dosyayı açmamış üçüncü kabukta `cat <&3` “3: Bad file descriptor” verdi.",
+   "oneri": "`open()` paragrafına şu adımları ekle: `open()` programa küçük bir sayı verir, örneğin 3. Sayı yalnız o sürecin açık dosya tablosunda bir satır numarasıdır; satır, dosyayı ve açılış kipini tutan çekirdek kaydına gider. Başka bir süreç 3 yazarsa kendi tablosunun 3 numaralı satırına bakılır, orada kayıt yoksa çağrı hata döner. Taklit edilemezliğin nedeni de budur: tablo çekirdek belleğindedir ve süreç oraya yalnız sistem çağrısıyla ulaşır (İşletim Sistemi yazısındaki değişmez). Süreçler yazısı bu tabloyu PCB'nin “açık dosyalar” alanı olarak zaten saymıştı, bağ oradan kurulabilir. “Yetenek” sözünü bundan sonra kullan."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "yuksek",
+   "yer": "Linux somutlaması, “Bu tasarım” paragrafı; sonucu yalnız ikinci “Sesli anlat” kutusunun son cümlesinde",
+   "alinti": "Bu tasarım, tam aracılık ile maliyet arasındaki çatışmanın çözümüdür. … izinleri bir dosya açıkken değiştirmek, o açık tanıtıcıyı geri almaz",
+   "sorun": "Bu bir çözüm değil, ödün. Tam aracılık “her erişimde denetle” diyordu; burada denetim bir kez yapılıyor, sonra hatırlanan sonuca güveniliyor. Bedeli de var: dosya açıkken izni kaldırmak, dosyayı açık tutan süreci durdurmaz. Yazı bunu yalnız kutunun son cümlesinde söylüyor; kutuyu atlayan okur fikrin en önemli sonucunu ve sınırını öğrenmiyor. Bellek örneğiyle arasındaki fark da kayboluyor: donanım koruma bitlerine gerçekten her erişimde bakar, `read()` ise izin bitlerine bakmaz. Yazı ikisini aynı türden iki başarı gibi anlatıyor.",
+   "kanit": "Saltzer ve Schroeder, tam aracılık maddesi (https://web.mit.edu/Saltzer/www/publications/protection/Basic.html): “proposals to gain performance by remembering the result of an authority check be examined skeptically. If a change in authority occurs, such remembered results must be systematically updated.” OSTEP 53, 3. dipnot (https://pages.cs.wisc.edu/~remzi/OSTEP/security-intro.pdf): bu ilke “is often ignored in many systems, in favor of lower overhead or usability”. OSTEP 55 de “çözüm” demiyor, iki düzeneği birleştirmenin “some of the problems associated with each mechanism”den kaçındırdığını söylüyor. chmod(2) (https://man7.org/linux/man-pages/man2/chmod.2.html), izin daraltmanın açık dosyayı hemen etkilemesini NFS'e özgü bir davranış olarak yazıyor. Aynı tasarımı bu makinede Windows dosya tutamacıyla denedim: dosya açıkken okuma iznini kaldırdım, açık tutamaç okumayı sürdürdü, yeniden açma UnauthorizedAccessException verdi.",
+   "oneri": "Cümleyi “tam aracılıktan bilerek verilen bir ödün” diye yaz ve bedelini hemen ardından gövdede göster. Örnek: Barış 10.00'da `rapor`u okumak için açar. Ayşe 10.05'te `chmod 600 rapor` yapar. Barış'ın açık dosyası okumaya devam eder; kapatıp yeniden açmak isterse EACCES alır. İzni o anda kesmek isteyen, açık kaydı kapattırmak zorundadır, örneğin süreci sonlandırarak. Bölüm bu sonuçla bitsin; özetin sınırı da budur."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "yuksek",
+   "yer": "Linux somutlaması, “Bu tasarım” paragrafı",
+   "alinti": "açılışta bir kez yapılır; sıcak yolda yalnızca bir işaretçinin varlığına bakılır",
+   "sorun": "Okur, açık bir dosyada artık hiçbir şeyin denetlenmediğini sanıyor. Yalnız işaretçinin varlığına bakılsaydı, okumak için açılmış dosyaya yazılabilirdi. Yazı da bir paragraf önce kaydın “belirli bir kipte” erişim verdiğini söylemişti. Çekirdek her çağrıda iki şeye bakar: bu numarada bir kayıt var mı, kayıt bu işlem için açılmış mı? Açılışta verilen karar bu kipin içinde taşınır; kaydı “anahtar” yapan da budur. Eksik cümle kaynaktan geliyor ve Şekil 2'nin alt satırına da geçmiş.",
+   "kanit": "Linux 7.4, fs/read_write.c, vfs_read (https://github.com/torvalds/linux/blob/v7.4/fs/read_write.c): `if (!(file->f_mode & FMODE_READ)) return -EBADF;`. read(2) (https://man7.org/linux/man-pages/man2/read.2.html), EBADF: “fd is not a valid file descriptor or is not open for reading”. OSTEP 55 de aynı bölümde önce doğrusunu yazıyor: “the OS can simply consult this data structure to determine if reading and writing are allowed”; “being merely the presence or absence of a pointer” sözü bunun kısaltması. Git Bash'te denedim: yazma izni olan bir dosyayı yalnız okumak için 3 numarayla açınca `echo x >&3` “Bad file descriptor” verdi.",
+   "oneri": "“Kayıt var mı ve bu işlem için mi açılmış, ona bakılır” yaz. Yanına küçük bir deneme koy: `O_RDONLY` ile açılan dosyaya yazmak, dosyanın izin bitleri yazmaya izin verse bile reddedilir, çünkü artık bakılan yer açılış kaydıdır. Şekil 2'nin alt satırını da aynı sözle düzelt."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "yuksek",
+   "yer": "Linux somutlaması, “Tuzun ne işe yaradığını hesapladım” paragrafı",
+   "alinti": "bir milyon sözcüklük bir sözlük için bu 4,3 × 10¹⁵ işlem eder ve ön hesaplama anlamsızlaşır",
+   "sorun": "Sayı doğru, bıraktığı izlenim yanlış. Okur, tuzlu bir parolayı bulmanın 4,3 × 10¹⁵ işlem istediğini sanır. Oysa dosyayı çalan saldırgan tuzu da görür, çünkü tuz hash'in yanında durur; tek kullanıcı için en çok bir milyon hash yeter. Yazı tuzun nerede durduğunu yalnız kaynakçada söylüyor. Ön hesaplamanın neden anlamsızlaştığı da sayıdan çıkmıyor: saniyede bir milyar hash'le 50 gün sürer. Asıl neden şu: dosyadaki tuzlar elde olunca yalnız onlar için hesaplamak her zaman daha ucuzdur.",
+   "kanit": "OSTEP 54: tuz “in the password file right next to the hashed password” durur; “The attack is still feasible if you have chosen passwords badly, but it's not nearly as cheap.” Çalıştırdım (SHA-256, bir milyon sözcük, 1.000 kullanıcı): tuzsuz tablo 1,5 saniyede kuruldu, 1.000 parolanın hepsi 3 milisaniyede bulundu. Tuz eklenince aynı tablo hiçbirini bulamadı; ama tek kullanıcının parolası 339.564 denemede, 0,4 saniyede çıktı. Deneme başına 70 milisaniye süren scrypt ile bir milyon sözcük 19,6 saat ister.",
+   "oneri": "Üç satırlık karşılaştırma yaz. Tuzsuz: sözlük bir kez hash'lenir, bütün kullanıcılara yeter. Tuzlu: her kullanıcı için yeniden, 1.000 kullanıcıda bir milyar hash. Tuzlu ve yavaş hash: tek kullanıcı bile saatler. Sonucu açık söyle: tuz emeğin paylaşılmasını engeller, zayıf parolayı güçlendirmez. 2³² kalacaksa yalnız önceden tablo kurmanın bedeli olarak kalsın."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "yuksek",
+   "yer": "Mülakatta nasıl görünür (bölümün tamamı, başlığıyla birlikte)",
+   "alinti": "Zincir şöyle kurulur: … Son iki halka ayırt edicidir. … Altı tipik hata var. … İngilizce karşılıklar hazır olmalıdır",
+   "sorun": "Bölüm, sınavı bir sorunun ötekini doğurduğu sözlü bir konuşma gibi anlatıyor. Boğaziçi yüksek lisansında o sınav kalktı, bütün adaylar yazılı sınava giriyor. “Son iki halka ayırt edicidir” sözünün kaynağı da yok. Bir önceki bölümün “Faz D'yi savunabilirsin” cümlesi de aynı sözlü sınavı varsayıyor. İçerik zaten gövdenin tekrarı: altı hatanın altısı da daha önce söylenmiş, dördüncüsü iki yerde de yanlış (dokuz bit örneği, ayrı bulguda).",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (sayfa 20 Aralık 2026'da güncellenmiş, 23 Aralık 2026'da okudum): “All applicants are required to take the written scientific examination.” 12 sorudan 6'sı çözülüyor; işletim sistemleri seçmeli ileri konular arasında. Sözlü yalnız doktorada: “Applicants who pass the written scientific examination take the oral scientific examination.” (https://cmpe.bogazici.edu.tr/graduate/phd-program/). Sayfada yalnız ders adı var; koruma konusundan soru çıkıp çıkmadığı buradan bilinemiyor.",
+   "oneri": "Bölümün yaklaşık üçte biri beceri olarak yaşar. Zincir, İngilizce liste ve tekrar eden hatalar çıksın. Yerine üç parçalı, çözümlü bir yazılı soru koy. Açıkla: aynı tablodan neden iki farklı yapı çıkar? Çöz: Şekil 1'in üç sütununu izin bitlerine çevir. İspatla: sahip dışında üç ayrı hak gerekiyorsa dokuz bit yetmez. Kimlik doğrulama ile yetkilendirme ayrımı gövdede kalsın. Başlık olgusal olarak eskidi; “Yazılı cevapta koruma” gibi bir ad kalan içeriği karşılar."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "yuksek",
+   "yer": "Mülakatta nasıl görünür, dördüncü hata; aynı örnek “Dokuz bit” bölümünün üçüncü paragrafında",
+   "alinti": "yalnızca 512 durum ifade eder ve \"şu üç kişi okusun, dördüncüsü okumasın\" diyemez",
+   "sorun": "Diyebilir: üç kişiyi bir gruba koyup dosyayı 640 yapmak yeter. Yazının kendisi bir bölüm önce “ya gruba koyarsın” diyor. Okur, dokuz bitin tam da grup için yaptığı işi yapamadığını öğreniyor. Gerçek sınır başka: dosyanın tek grubu var ve sahip dışındaki herkes iki sınıftan birine düşüyor, dolayısıyla sahip dışında en çok iki ayrı hak kümesi yazılabilir. 512 de kaybın ölçüsü değil; yalnız hak örüntülerini sayıyor, “kim” bilgisini inode'daki sahip ve grup kimliği taşıyor.",
+   "kanit": "Kaba kuvvetle denedim (dört kullanıcı, sahip Ayşe, olası bütün gruplar ve kipler). “Ayşe rw, Barış ve Cem r, Deniz hiç” yazılabiliyor: grup {Barış, Cem}, 640. “Ayşe rw, Barış rw, Cem r, Deniz hiç” hiçbir grup ve kiple yazılamıyor. Okuma ve yazma haklarıyla kurulabilen 256 politikanın 160'ı yazılabiliyor. Grubu seçmenin de sınırı var; chown(2) (https://man7.org/linux/man-pages/man2/chown.2.html): dosyanın sahibi grubu “to any group of which that owner is a member” değiştirebilir.",
+   "oneri": "Örneği iki yerde de değiştir: sahip Ayşe; Barış okuyup yazsın, Cem yalnız okusun, Deniz hiç erişmesin. Nedeni güvercin yuvasıyla tek satırda ispatlanır: sahip dışında üç ayrı hak kümesi var, sınıf iki; ikisi aynı sınıfa düşer ve aynı hakkı alır. Sonra çareyi göster: genişletilmiş liste kişi adına satır ekler, `setfacl -m u:cem:r rapor` (https://man7.org/linux/man-pages/man1/setfacl.1.html). Bu ispat yazılı sınava da uygun bir alıştırma olur."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "İki farklı “güvenlik”, 2. paragraf",
+   "alinti": "Buradaki güvenlik (security) birinin kasten kötü bir şey yapmaya çalıştığı durumdur",
+   "sorun": "Cümle güvenliği değil, saldırıyı tanımlıyor. Güvenlik bir özelliktir: biri sistemi kasten bozmaya çalışırken de sistemin sözünü tutması. Okur bu tanımı sınavda yazarsa yanlış yazar. Klasik Eşzamanlılık Problemleri yazısı daha doğru bir söz kullanmıştı: “bir sistemin saldırıya dayanıklılığı”.",
+   "kanit": "Ders kitabının resmî slaytları, 16. bölüm, 4. slayt (https://www.os-book.com/OS10/slide-dir/PPTX-dir/ch16.pptx): “System secure if resources used and accessed as intended under all circumstances”. Aynı slayt saldırıyı ayrı tanımlıyor: “Attack is attempt to breach security”.",
+   "oneri": "Tanımı özelliğe çevir: “Güvenlik, sistemi kasten bozmaya çalışan biri varken de sistemin verdiği sözleri tutmasıdır.” Sözlerin ne olduğunu hemen ardından gelen üç hedef söylüyor. Kısa tanıtımdaki “birileri kasten kötü bir şey yapmaya çalışıyor” sözü de aynı kaymayı taşıyor."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "İki farklı “güvenlik”, son paragraf",
+   "alinti": "arasındaki fark, olayın kendisi değil, niyettir — ve savunma da ona göre tasarlanır",
+   "sorun": "Niyetin savunmayı neden değiştirdiği söylenmiyor; okur bu cümleden bir tasarım kararı çıkaramaz. Eksik halka şu: talihsiz çizelge ara sıra denk gelir, saldırgan ise o çizelgeyi arar ve yakalayana kadar dener. Bu yüzden “nadiren olur” bir arızaya karşı yeterli olabilir, bir saldırıya karşı yetmez.",
+   "kanit": "Kendi hesabım: milyonda bir olasılıkla kötü biten bir yarış günde bir kez denenirse bir yılda bozulma olasılığı %0,04; saldırgan saniyede bin kez denerse bir saatte %97. Aynı düşünce seride var (Alt Sınırlar, Olasılıksal ve Paralel Algoritmalar yazısı): “bir düşman girdi seçebilir ama algoritmanın atacağı yazı turayı seçemez”. Ders kitabının slaytları, 16. bölüm, 4. slayt: “Easier to protect against accidental than malicious misuse.”",
+   "oneri": "İki sayıyı cümlenin ardına koy ve sonucu yaz: güvenlikte değişmez, çoğu çizelgede değil, saldırganın seçebileceği her çizelge ve girdide tutmalı. İki örnek hazır. Hashing yazısı: hash fonksiyonu bilinen bir tabloya aynı hücreye düşen anahtarlar topluca gönderilir ve tablo kasten yavaşlatılır. Bu yazının konusundan: izin denetimi ile kullanım arasında dosya adının başka bir dosyaya çevrilmesi (OSTEP 39, “Be wary of TOCTTOU”)."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Koruma alanı, 1. paragraf; bağ “Erişim matrisi” bölümünde de kurulmuyor",
+   "alinti": "bir alan, (nesne, o nesne üzerindeki haklar) çiftlerinden oluşan bir kümedir ve her süreç bir alanda çalışır",
+   "sorun": "Bu tanım, bir bölüm sonra kurulan matrisin bir satırıdır; yazı bunu hiç söylemiyor. Matrisin satırlarına “özneler” deniyor, koruma alanı bir daha geçmiyor. İki bölüm birbirine değmeden duruyor ve setuid'in matriste ne yaptığı, yani süreci bir süreliğine başka satıra geçirdiği görünmüyor. Paragrafın sonundaki “iki elemanlı özel hâl” de yanıltıcı: iki olan, kümenin eleman sayısı değil, alanların sayısı.",
+   "kanit": "Ders kitabının slaytları, 17. bölüm (https://www.os-book.com/OS10/slide-dir/PPTX-dir/ch17.pptx): “Domain = set of access-rights” (13), “Rows represent domains” (16), “Domain switch accomplished via file system … domain bit (setuid bit)” (14).",
+   "oneri": "Matrisi kurarken bir cümle ekle: bir satırın tamamı, o öznenin koruma alanıdır. Şekil 1'de Barış'ın alanı rapor için oku, yazıcı için yaz. Setuid'i de bu resimle anlat: süreç, program bitene kadar başka satırın haklarıyla çalışır. İlk paragrafta “yalnız iki alanı olan hâli” yaz."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Koruma alanı, 3. paragraf",
+   "alinti": "ders kitabı bu genellemeye ayrı bir alt bölüm ayırır (Protection Rings)",
+   "sorun": "Cümle kavramı anlatmıyor, kitapta bir alt bölüm olduğunu haber veriyor. Halka nedir, neden ikiden çok düzey istenir, düzeyler arasında nasıl geçilir? Okur yalnız bir İngilizce ad öğreniyor.",
+   "kanit": "Ders kitabının slaytları, 17. bölüm, 7. slayt: bileşenler “ordered by amount of privilege and protected from each other”; geçiş kapılardan (“gates”), örneğin Intel'in `syscall` komutuyla; “Hypervisors introduced the need for yet another ring”. 8. slayt, içteki halkanın haklarının dıştakini kapsadığını yazıyor.",
+   "oneri": "İki cümleyle aç: halkalar ayrıcalığa göre iç içe dizilir, içteki halka dıştakinin yapabildiği her şeyi yapar ve içeri yalnız belirli kapılardan girilir. İşletim Sistemi yazısındaki tuzak bu kapılardan biridir. Üçüncü düzeyi isteyen örnek, tek makinede birden çok işletim sistemi çalıştıran hipervizör. Açılmayacaksa cümle çıksın."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Koruma alanı, 3. paragraf",
+   "alinti": "onu çalıştıran kullanıcının değil, başka bir kullanıcının ayrıcalıklarıyla koşar",
+   "sorun": "“Başka bir kullanıcı” kim ve onu kim seçiyor? Cevap olmayınca düzenek keyfî görünüyor. Süreç, program dosyasının sahibinin haklarını alır. Biti yalnız dosyanın sahibi ya da süper kullanıcı koyabildiği için kimse elinde olmayan bir hakkı dağıtamaz. İkinci sonuç da kayıp: sürecin artık iki kimliği var, onu başlatan ve haklarını kullandığı. `open()` ikincisine bakar. Yazının `open()` bölümündeki “sahibinin kim olduğunu okur” sözü setuid programında yanlış kimliği düşündürüyor.",
+   "kanit": "execve(2) (https://man7.org/linux/man-pages/man2/execve.2.html): etkin kullanıcı kimliği “is changed to that of the owner of the program file”. path_resolution(7) denetimi “the effective user ID of the calling process” üzerinden yazıyor. chmod(I), 1973: “Only the owner of a file (or the super-user) may change its mode.”",
+   "oneri": "Tek örnekle kur: parola değiştiren programın sahibi root'tur ve setuid biti açıktır. Barış çalıştırınca süreç Barış'ın başlattığı bir süreçtir, ama dosya açarken root'un haklarıyla denetlenir; program bitince biter. “Etkin kimlik (effective user ID)” terimini burada ver, `open()` bölümünde “sürecin etkin kimliğini okur” diye kullan. Tehlike de böyle görünür: programdaki bir hata, root adına çalışan bir hatadır."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Erişim matrisi, 1. paragraf; cevabı “Dokuz bit” bölümünün son paragrafında, bağı kurulmadan",
+   "alinti": "Koruma durumunu yazmanın kanonik yolu bir tablodur: satırlar özneler (subjects), sütunlar nesneler (objects), hücreler hak kümeleri.",
+   "sorun": "Tablo donmuş duruyor: hücrelerde yalnız oku ve yaz var, tabloyu kimin değiştirebildiği söylenmiyor. Oysa `chmod` tam bunu yapıyor. İsteğe bağlı ve zorunlu denetim ayrımı da bu sorunun cevabı, ama iki bölüm sonra “Bir eksen daha var” diye bağsız ekleniyor. Okur iki modelin adını ezberliyor, neyi ayırdıklarını göremiyor.",
+   "kanit": "Ders kitabının slaytları, 17. bölüm, 17. slayt: “user who creates object can define access column for that object”; özel haklar arasında sahiplik, kopyalama, denetleme ve alan değiştirme sayılıyor. chmod(2), EPERM: “The effective UID does not match the owner of the file”. CMPE322'nin konu satırı da “Access matrix and rights” diyor.",
+   "oneri": "Şekil 1'e tek bir hak ekle: Ayşe, rapor'un sahibi. Sahip olmak o sütunu değiştirme hakkıdır ve `chmod` bu hakkın kullanımıdır. Son paragraftaki ayrımı da aynı soruya bağla: sütunu kim değiştirebilir? İsteğe bağlı denetimde sahip; zorunlu denetimde sahip yalnız daha da kısabilir, otoritenin koyduğu sınırı açamaz."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "“Erişim matrisi”nden “Linux somutlaması”na kadar",
+   "alinti": "iki doğal parçalama biçimi vardır. Şekil 1 ikisini yan yana koyuyor.",
+   "sorun": "Yazı iyi bir küçük matris kuruyor (Ayşe, Barış, yedek; rapor, günlük, yazıcı) ve ona bir daha dönmüyor. Dokuz bit bölümü bin kullanıcıya, `open()` bölümü sahibi söylenmeyen bir `/tmp/foo` dosyasına geçiyor. Okur matristen izin bitine, oradan `open()` kararına giden yolu hiç yürümüyor. Yazılı sınavın isteyebileceği çözüm de bu yürüyüş.",
+   "kanit": "Kendi çevirim (sahip Ayşe): rapor sütunu grup {Barış, yedek} ile 640; günlük sütunu grup {yedek} ile 440; yazıcı sütunu grup {Barış} ile 220. Üçü de yazılabiliyor. `O_RDWR` isteyen Barış rapor'da reddedilir (üçlüsü 4, istenen 6), `O_RDONLY` isterse açılır.",
+   "oneri": "Aynı üç kişiyi ve `rapor`u sona kadar taşı: Şekil 1'deki sütun, 640, Barış'ın iki `open()` denemesi, izin değişince açık dosyaya ne olduğu. Özetin tek örneği de bu olsun. Yazılamayan politikayı bu gruba bir kişi (Deniz) ekleyerek kur."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "İki uygulama, üçüncü madde",
+   "alinti": "Yetenekte zordur, çünkü yetenek yalnızca bir bit dizisidir; kopyalanmış ve saklanmış olabilir",
+   "sorun": "Bu neden, anahtarı sürecin kendi elinde tuttuğu durum için geçerli. Hemen sonraki paragraf ikinci bir yol gösteriyor: çekirdek yetenekleri kendi belleğinde tutar, süreç bitlere dokunamaz. O durumda kopyalanacak bir şey kalmaz; yine de yazı, çekirdekte tutulan Linux tanıtıcısı için “iptal … bilinen zayıflığıdır” diyor. Okur iki sözü birleştiremez. Ortak neden söylenmemiş: hak nesnenin yanında değil, onu alan herkesin yanında durur; geri almak için hepsini bulmak gerekir.",
+   "kanit": "OSTEP 55: iptal, “which is easy enough if the OS has exclusive access to the capability (but much more difficult if it does not)”. Ders kitabının resmî slaytları, 17. bölüm, 31. slayt (https://www.os-book.com/OS10/slide-dir/PPTX-dir/ch17.pptx): “Scheme required to locate capability in the system before capability can be revoked”. unix(7) (https://man7.org/linux/man-pages/man7/unix.7.html) SCM_RIGHTS ile açık tanıtıcının başka bir sürece verilmesini anlatıyor.",
+   "oneri": "Maddeyi ortak nedenle yaz: listede hak tek yerde durur, silersin; anahtarda hak onu alan herkesin yanındadır, hepsini bulman gerekir. Süreç anahtarı kendi belleğinde tutuyorsa bu olanaksızlaşır; çekirdek tutuyorsa olanaklıdır ama bir arama düzeneği ister. ACL tarafına da koşulu ekle: listeden silmek sonraki açılışları etkiler, açık dosyayı etkilemez."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "İki uygulama, “Yeteneklerin temel sorunu” paragrafı",
+   "alinti": "ya da yetenekler kriptografik olarak korunur ve tahmin edilemeyecek kadar uzun olur",
+   "sorun": "Paragraf iki sorunla açılıyor: herkes üretebilir, herkes kopyalayabilir. Uzun ve rastgele bir anahtar yalnız birincisini çözer; ele geçen ya da başkasına gönderilen anahtar yine açar. Yazı ikisini de çözülmüş gibi kapatıyor. “Doğruluğu bir olasılık iddiasına bağlar” cümlesi de olasılığın ne kadar küçük olduğunu söylemediği için bir şey öğretmiyor.",
+   "kanit": "OSTEP 55: “the ability to copy a capability would suggest we can't take access permission away, once granted”; kriptografik yol için yalnız “cannot be guessed in a practical way” diyor. Kendi hesabım, saniyede bir milyar tahminle: 32 bitlik anahtar 4,3 saniyede tükenir; 64 bitlikte bir yılda isabet olasılığı %0,17; 128 bitlikte 9 × 10⁻²³.",
+   "oneri": "İki sorunu ayır. Çekirdekte tutmak ikisini de denetim altına alır: süreç bitlere dokunamaz, kopya da ancak çekirdeğin gördüğü bir çağrıyla çıkar. Rastgele anahtar yalnız tahmini engeller. Herkesin tanıdığı örnek “bağlantıyı bilen açabilir” paylaşımı: adres tahmin edilemez, ama iletilebilir. 128 bitin sayısını bu örneğin yanına koy, soyut olasılık cümlesini çıkar."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "orta",
+   "yer": "İki “Sesli anlat” kutusu",
+   "alinti": "Erişim matrisi nedir ve iki uygulaması hangi soruda ayrışır? Doksan saniye. … erişim denetimi ne zaman ve kaç kez yapılır? Doksan saniye.",
+   "sorun": "Kutular süreli sözlü cevap çalıştırıyor; yüksek lisans sınavı artık yazılı. İçerik olarak da hemen üstlerindeki bölümün yeniden yazılmış hâli (182 ve 176 kelime). Gövdede olmayan iki bilgi var: ikinci kutunun son cümlesindeki iptal sonucu ve birincideki, öznenin kullanıcı ya da süreç olabileceği.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (23 Aralık 2026): “All applicants are required to take the written scientific examination.” Kelime sayıları kendi sayımım.",
+   "oneri": "İkisi de çıksın. İkinci kutunun sorusu (“ne zaman ve kaç kez?”) bölümün kendi sorusu olabilir. Son cümlesi gövdeye, öznenin tanımı da matrisin kurulduğu yere taşınsın."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "orta",
+   "yer": "Erişim matrisi, 3. paragraf; aynı gerekçe birinci “Sesli anlat” kutusunda",
+   "alinti": "çünkü hem devasa hem de neredeyse boştur",
+   "sorun": "İki gerekçe de tek başına ikna etmiyor. 357,6 MB bugün bir diske rahat sığar. “Neredeyse boş” sözü ise yazının kendi örnekleriyle çelişiyor: Şekil 1'de dokuz hücrenin yedisi dolu, 644 kipli her dosyanın sütunu baştan sona dolu. Okur dolu sütunların nasıl kısaldığını öğrenmiyor. Boş hücreyi yazmamanın neden güvenli olduğu da eksik: yazılmayan hak, verilmemiş haktır.",
+   "kanit": "OSTEP 55: dosya başına tam liste “would be totally filled for some files and nearly empty for others”; dolu olanlara `ls` gibi herkesin çalıştırdığı programları örnek veriyor. Kendi hesabım: herkesin okuduğu bir dosyayı adlarla yazmak 1.000 girdi, 10 bitlik kimlikle 13.000 bit ister; dokuz bitte aynı bilgi “diğerleri”nin üç biti. Saltzer ve Schroeder, güvenli varsayılan: “Base access decisions on permission rather than exclusion.”",
+   "oneri": "Sütunları ikiye ayır: birkaç kişiye açık dosyalar ve herkese açık dosyalar. Birincisinde yalnız dolu hücreleri, ikincisinde “geri kalan herkes” diye tek satır yazmak yeter. Dokuz bit bu iki durumu ucuza yazar, böylece bölüm bir sonrakine bağlanır. Tabloyu saklamamanın nedenini de düzelt: her yeni kullanıcı bir milyon hücre ekler, aranan bilgi de dosyanın yanında durmaz ve ayrı bir okuma ister."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Dokuz bit: bilinçli bir sıkıştırma, 1. paragraf",
+   "alinti": "hesap yapıldığında dosya başına ancak dokuz bit ayrılabileceği görüldü",
+   "sorun": "Öykü kaynakta (OSTEP) böyle geçiyor, ama UNIX'in kendi belgeleri başka bir şey gösteriyor. İlk sürümde beş izin biti vardı ve grup yoktu; dokuz bitlik düzen sonradan oluştu. Okuduğum belgelerde önceden hesaplanmış bir bit bütçesi yok. Okur tasarımı doğuran nedeni yanlış öğreniyor; “mühendislik dersi” de bu nedene dayanıyor. “Bu kuramın en ünlü uygulamasıdır” sözünün de kaynağı yok.",
+   "kanit": "chmod(I), 3 Kasım 1971 (https://minnie.tuhs.org/cgi-bin/utree.pl?file=V1/man/man1/chmod.1): 01 ve 02 sahip olmayana yazma ve okuma, 04 ve 10 sahibe yazma ve okuma, 20 “executable”, 40 “set--UID”. 20 Ağustos 1973 tarihli sayfada (https://minnie.tuhs.org/cgi-bin/utree.pl?file=V4/usr/man/man1/chmod.1) üç sınıf ve dokuz bit var. Ritchie ve Thompson'ın 1974 tarihli CACM makalesi “seven protection bits” sayıyor, altısı izin, biri setuid (https://dsf.berkeley.edu/cs262/unix.pdf); sonraki sürümü “ten protection bits” (https://www.nokia.com/bell-labs/about/dennis-m-ritchie/cacm.html). OSTEP 55'in sözü: “they figured they could afford about nine bits for each file's ACL”.",
+   "oneri": "Kökeni iki cümleye indir: 1971'deki ilk UNIX'te beş izin biti vardı ve yalnız sahip ile sahip olmayanı ayırıyordu; 1973 kılavuzunda grup da var, üç sınıf ve dokuz bit. Asıl dersi tarihe bağlama: boy sabit olduğu için izinler inode'un içine sığar ve taranacak liste kalmaz. Öykü bütünüyle de çıkabilir."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "orta",
+   "yer": "Dokuz bit: bilinçli bir sıkıştırma, 1. paragraf",
+   "alinti": "özneleri üç gruba böldüler (sahip, grup, diğerleri). Sahibin kimliği ve grup kimliği zaten inode'da duruyordu",
+   "sorun": "“Grup” aynı cümlede iki şey: öznelerin bölündüğü üç sınıf ve bu sınıflardan birinin adı. UNIX'te grubun ne olduğu ise hiç söylenmiyor: adı olan, bir kez yazılan bir kullanıcı listesi. Sıkıştırmanın asıl hilesi burada. Kişi listesi kaybolmuyor, dosyadan çıkıp ortak bir yere taşınıyor; dosya yalnız listenin numarasını taşıyor. Okur bunu bilmeden “üç kişiye izin ver” işinin nasıl yapıldığını kuramaz. Sahip ve grup kimliğinin inode'da durduğu da önceki yazının gövdesinde geçmiyor.",
+   "kanit": "path_resolution(7): ikinci üçlü, dosyanın grubu sürecin etkin grubuysa ya da “is one of the supplementary group IDs of the calling process” ise kullanılır. Yani bir kullanıcı birden çok grupta olabilir, dosyanın ise tek grubu vardır. İşletim Sistemi, Süreçler ve Dosya Sistemleri yazılarında kullanıcı grubu tanımı yok (metin araması).",
+   "oneri": "“Üç sınıfa böldüler” yaz ve grubu aç: “proje” grubu {Barış, yedek} listesidir ve bir kez yazılır; bin dosya yalnız bu grubun numarasını taşır. Aynı listeye kişi eklemek bin dosyayı birden günceller. Bedel de buradan çıkar: dosyanın tek grubu olabilir."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Dokuz bit: bilinçli bir sıkıştırma, 1. paragrafın son cümlesi",
+   "alinti": "\"diğerleri\" ise ilk ikisinin tümleyeni olduğu için hiç bit istemiyordu",
+   "sorun": "Paragraf dokuz biti üç kip çarpı üç sınıf diye kuruyor; bu dokuzun üçü “diğerleri”nin. Bit istemeyen, bu sınıfın kim olduğunu yazmak; hakları değil. Okur 3 + 3 + 0 = 6 hesabında takılır.",
+   "kanit": "Yazının kendi örneği: 644 = 110 100 100, son üç bit “diğerleri”nin hakkı. OSTEP 55 (https://pages.cs.wisc.edu/~remzi/OSTEP/security-access.pdf) sözü sınıfın kimliği için söylüyor: dokuz bit haklara gidince “leaving no bits to specify who the entry pertained to” kalıyor; tümleyen olduğu için yazılmayan da bu “who” bilgisi.",
+   "oneri": "“Sahibin ve grubun kimliği inode'da zaten yazılıydı. Üçüncü sınıfın kimliğini yazmaya gerek yoktu, ilk ikisine girmeyen herkesti” de. Hakların her sınıf için üç bit tuttuğunu ayrıca söyle: 3 × 3 = 9."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Dokuz bit, “Kaybı da hesapladım” paragrafı",
+   "alinti": "333 kat daha küçük, ama karşılığında ifade gücünün neredeyse tamamı gitmiş durumda",
+   "sorun": "Kazanç, kimsenin saklamadığı bir şeye göre ölçülüyor; yazı iki bölüm önce “Kimse bu matrisi saklamaz” demişti. 333 yalnızca 3 × 1.000 / 9: kullanıcı sayısı iki katına çıkarsa o da iki katına çıkar, tasarım aynı kalır. Dokuz bitin gerçek rakibi, yalnız dolu hücreleri yazan liste. “İfade gücünün neredeyse tamamı” sözünün de bir ölçüsü verilmiyor.",
+   "kanit": "Kendi hesabım: dosya başına üç kişi adıyla yazılırsa, 10 bitlik kimlik ve 3 hak bitiyle liste 39 bit, 32 bitlik kimlikle 105 bit tutar. Dokuz bit bunların 4,3'te ve 11,7'de biri; bir milyon dosyada 4,65 ya da 12,5 MB'a karşı 1,07 MB (1 MB = 2²⁰ bayt). OSTEP 55 rakip olarak “variable-sized access control lists” seçeneğini tartışıyor ve dokuz bitin ikinci kazancını aramadan kurtulmakta buluyor.",
+   "oneri": "Karşılaştırmayı liste ile yap, girdilerini yaz. Kazancı sayılabilir biçimde göster: Dosya Sistemleri yazısındaki `/foo/bar` açılışı beş okuma; izinler ayrı bloklarda dursaydı `/`, `foo` ve `bar` için üç okuma daha gerekirdi. Kaybı oranla değil, yazılamayan politika örneğiyle anlat."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Dokuz bit, “Bitlerin sekizlik gösterimi” paragrafı",
+   "alinti": "chmod 600 rw------- verir, 644 rw-r--r--, 755 rwxr-xr-x",
+   "sorun": "Üç örnek var, kural yok. Rakamın nasıl bulunduğu (oku 4, yaz 2, çalıştır 1, toplanır) yalnız kaynakçada yarım söyleniyor. Okur 640'ı ya da 604'ü kendisi çeviremez; `open()` kararını elle yürütmek için de bu gerekiyor. Sekizlik gösterim seride daha önce geçmiyor. Bu hâliyle “doğruladım” sözü bir hesap göstermiyor, yalnız sonucu bildiriyor.",
+   "kanit": "OSTEP 39 (https://pages.cs.wisc.edu/~remzi/OSTEP/file-intro.pdf): “the readable bit (4) and writable bit (2) for the owner (OR'ing them together yields the 6 above)”. Üç örnek doğru (Python, `stat.filemode`). Şekil 2 rakamları üçlülerin altına yazıyor ama neden 6 olduğunu göstermiyor.",
+   "oneri": "Kuralı bir cümlede ver ve bir kez uygula: oku 4, yaz 2, çalıştır 1; 640 = (4 + 2), 4, 0, yani sahip okur ve yazar, grup okur, diğerleri hiçbir şey yapamaz. `rapor`un kipi 640 olduğu için örnek sonraki adımlarda da kullanılır."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Dokuz bit, “Bitlerin sekizlik gösterimi” paragrafı; sonucu “Linux somutlaması”nda yok",
+   "alinti": "dosyayı çalıştırmayı değil, dizinin içine geçmeyi sağlar",
+   "sorun": "Bu bitin `open()` için ne değiştirdiği söylenmiyor. “/tmp/foo” açılırken çekirdek önce `/` ve `tmp` dizinlerinden geçer ve her birinde geçiş iznini arar; dosyanın kendi bitlerine ancak sonra bakar. Yazı bu adımı atladığı için okur “644 olan dosyayı herkes okur” sonucuna varır. Üst dizini 700 olan bir dosyada bu yanlış.",
+   "kanit": "path_resolution(7) (https://man7.org/linux/man-pages/man7/path_resolution.7.html): “If the process does not have search permission on the current lookup directory, an EACCES error is returned”; üçüncü bit dizinlerde “search permission” sayılıyor. Dosya Sistemleri yazısı yol yürüyüşünü zaten kuruyor.",
+   "oneri": "`open()` paragrafında denetimi ikiye ayır: yoldaki her dizinde geçiş izni, son dosyada istenen kip. Örnek: Ayşe'nin dizini 700, içindeki `rapor` 644 ise Barış dosyayı açamaz. Android de aynı biti kullanır: targetSdkVersion 24 ve üstü uygulamaların ana dizini 751 yerine 700'dür, başkaları artık içinden geçemez (https://source.android.com/docs/security/app-sandbox)."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "orta",
+   "yer": "Dokuz bit, “Bitlerin sekizlik gösterimi” paragrafı",
+   "alinti": "süper kullanıcı (superuser, root) bütün bu denetimlerin dışındadır; pratiktir ama en az ayrıcalık ilkesinin açık ihlalidir",
+   "sorun": "Klasik UNIX için doğru, bugünkü Linux için eksik. Linux süper kullanıcının yetkisini parçalara böler ve bir sürece yalnız gerekeni verebilir. Zorunlu denetim açıksa root'u da bağlar. Üstelik bu parçaların Linux'taki adı “capabilities”, yani yazının “yetenek” diye çevirdiği sözcük. CMPE322'nin konu satırı “capabilities” ve “LINUX case studies” dediği için okur bu adla karşılaşacak ve iki ayrı kavramı bir sanabilir; ders kitabının slaytları da Linux'unkini yetenek başlığı altında veriyor.",
+   "kanit": "path_resolution(7): “On Linux, superuser privileges are divided into capabilities”. capabilities(7) (https://man7.org/linux/man-pages/man7/capabilities.7.html): “Starting with Linux 2.2”. Aynı kaynakta root için bile sınır var: çalıştırma izni “only when at least one of the file's three execute permission bits is set”. Android belgesi (https://source.android.com/docs/security/features/selinux): zorunlu denetim “even processes running with root/superuser privileges” için geçerli. Ders kitabının slaytları, 17. bölüm, 34. slayt: “Essentially slices up root powers into distinct areas”.",
+   "oneri": "“Klasik UNIX'te” diye sınırla, ardından Linux'un bu yetkiyi parçalara böldüğünü bir cümleyle söyle; en az ayrıcalık ilkesinin uygulaması budur. Terim notu ekle: Linux belgelerindeki “capabilities” süper kullanıcı yetkisinin parçalarıdır, bu yazıdaki yetenek (bir nesneye verilmiş anahtar) değildir."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "orta",
+   "yer": "Dokuz bit, son paragraf",
+   "alinti": "Android'in izin etiketleri bunun günlük hayattaki örneğidir: … verdiğini de kısabilir",
+   "sorun": "Bir cümle önce zorunlu denetim “sahibin gevşetemediği model” diye tanımlandı. Örnekte ise izni kullanıcı veriyor, kullanıcı kısıyor; okur bunu isteğe bağlı denetim sanır ve haklı görünür. Kaynak da izin etiketlerini zorunlu denetim sayıyor ama nedenini göstermiyor. Dokuz bitin hangi tarafta durduğu da yazılmamış: dosyanın izinlerini sahibi değiştirebildiği için isteğe bağlı.",
+   "kanit": "OSTEP 55, Android kutusu: “The user can subsequently change those permissions … Permission labels are a form of mandatory access control.” Android'in kendi belgesinde açık bir örnek var (https://source.android.com/docs/security/app-sandbox, son güncelleme 16 Aralık 2026): Android 9'dan beri targetSdkVersion 28 ve üstü ayrıcalıksız uygulamalar “must run in individual SELinux sandboxes, providing MAC on a per-app basis”. Geliştirici belgesi (https://developer.android.com/about/versions/pie/android-9.0-changes-28): bu uygulamalar “cannot share data with other apps using world-accessible Unix permissions”.",
+   "oneri": "Örneği bununla değiştir: uygulama kendi dosyasının sahibidir, izin bitlerini herkese açabilir, ama sistemin politikası öteki uygulamaları yine durdurur. Sahibin kararı ile otoritenin kararı böylece aynı dosyada görünür. Uygulama başına ayrı kullanıcı kimliği iyi bir en az ayrıcalık örneği; onu ayrıcalığı kısıtlanmış çocuk süreç maddesine taşı. Dokuz bitin isteğe bağlı denetim olduğunu da söyle."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Linux somutlaması, “Kritik nokta şu” paragrafı",
+   "alinti": "sonraki her read() ve write() çağrısında izin bitlerine bir daha bakılmaz",
+   "sorun": "Cümle koşulsuz. Yerel bir dosya sisteminde ve izin bitleri açısından doğru; iki yaygın durumda geçmiyor. Ağ dosya sisteminde (NFS) denetimi sunucu her istekte yapar, bu yüzden açık dosya sonraki okumada reddedilebilir. SELinux gibi zorunlu denetim, etiket ya da politika değişmişse açık dosyada da yeniden denetler. Fikrin sınırı bunlar, yazı hiçbirini söylemiyor.",
+   "kanit": "chmod(2): NFS'te izin daraltmak açık dosyaları hemen etkiler, “because the access control is done on the server”. open(2), NFS notu: `open()` tanıtıcı döndürse de `read(2)` istekleri “denied with EACCES” olabilir. Linux 7.4, security/selinux/hooks.c, selinux_file_permission (https://github.com/torvalds/linux/blob/v7.4/security/selinux/hooks.c): değişiklik yoksa “No change since file_open check” diyerek geçer, varsa yeniden denetler. Genel hâli ders kitabının slaytları da söylüyor: “Additional accesses need not be checked” (17. bölüm, 29. slayt).",
+   "oneri": "İddiayı koru, koşulunu ekle: “yerel bir dosya sisteminde, izin bitleri açısından”. Ardından iki istisnayı bir cümleyle ver. Özetin sınırı için biri yeter."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Linux somutlaması, “Bu tasarım” paragrafı",
+   "alinti": "Pahalı denetim — inode'u bulmak, izinleri okumak — açılışta bir kez yapılır",
+   "sorun": "Yazı bir bölüm önce izinler inode'un içinde olduğu için denetimin ek disk erişimi istemediğini söylemişti; burada aynı denetim “pahalı” oluyor. Dosya Sistemleri yazısına göre inode her blok okumasında zaten okunuyor. Öyleyse dokuz bite bir kez daha bakmak neredeyse bedava olurdu ve okur “o zaman neden bakmıyor?” diye sorar. Açılışta gerçekten pahalı olan, yol adını yürümek: her dizin için iki okuma ve bir izin denetimi. Kararın kayda bağlanmasının hızdan başka bir sonucu da var: kayıt bir çocuğa ya da başka bir sürece devredilebiliyor.",
+   "kanit": "Dosya Sistemleri yazısı: “Her blok okuması üç erişim eder (inode oku, veri oku, erişim zamanını yaz)”; `/foo/bar` açılışı beş okuma, yola eklenen her dizin iki okuma daha. Linux 7.4'te denetimin kendisi bellekteki inode üzerinde birkaç bit işlemi (fs/namei.c, acl_permission_check). open(2): `fork` ile doğan çocuk “inherits duplicates of its parent's file descriptors”.",
+   "oneri": "Cümleyi ayır. Hız: yol yürüyüşü ve yoldaki dizinlerin denetimi bir kez yapılır (`/foo/bar` için beş okuma). Tasarım: açıldıktan sonra yetki dosyanın adında ya da izninde değil, kayıttadır; bu yüzden kayıt devredilebilir ve bu yüzden izin değişikliği ona ulaşmaz. İki sonuç aynı nedenden çıkar."
+  },
+  {
+   "tur": "sekil_kusuru",
+   "onem": "orta",
+   "yer": "Şekil 2 (open-cagrisinda-koruma.svg)",
+   "alinti": "open() çağrısı kutusundan ok PCB'den sahibi oku kutusuna, oradan ok vurgulanmış inode'dan izin bitleri kutusuna gidiyor",
+   "sorun": "Üst panelde “sahip” dosyanın sahibi, alttaki kutuda (“PCB'den sahibi oku”) sürecin kullanıcısı. Bu ikisini karşılaştırmak kararın kendisi, ama şekil o adımı göstermiyor: “inode'dan izin bitleri” kutusundan doğrudan “izin var mı?”ya geçiliyor, hangi üçlünün seçildiği yok. Üst panel ile alt panel bu yüzden birbirine bağlanmıyor. `EACCES` yalnız şekilde geçiyor, metinde açılmıyor. Alt satırdaki “yalnızca bir işaretçiye bakılır” da açılış kipini atlıyor.",
+   "kanit": "SVG'nin kendi yazıları: yedi akış kutusu ve alt satır. Sınıf seçimi: path_resolution(7) (https://man7.org/linux/man-pages/man7/path_resolution.7.html). Kip denetimi: Linux 7.4 vfs_read (https://github.com/torvalds/linux/blob/v7.4/fs/read_write.c).",
+   "oneri": "Kutuları yeniden adlandır: “süreç: etkin kimlik ve gruplar”, “inode: sahip, grup, dokuz bit”, yeni kutu “hangi üçlü? yalnız biri”, sonra “istenen kip bu üçlüde var mı?”. Üst panelde örnek kullanıcının (Barış, grup) üçlüsünü işaretle. `EACCES`in “izin yok” hatası olduğunu metinde söyle. Alt satır: “Açılışta izin bitlerine, sonra açılış kaydına bakılır”."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "orta",
+   "yer": "Linux somutlaması, kimlik doğrulama paragrafı",
+   "alinti": "parola dosyasından kullanıcının sayısal kimliğini, grubunu, kabuğunu, ev dizinini ve parolanın tuzlanmış (salted) hash'ini bulur",
+   "sorun": "“Linux'ta” diye başlayan cümle eski UNIX düzenini anlatıyor. Bugün kimlik, grup, kabuk ve ev dizini herkesin okuyabildiği /etc/passwd dosyasında; hash ise yalnız süper kullanıcının okuyabildiği /etc/shadow dosyasında durur. Ayrımın nedeni bu yazının konusu: hash'ler herkese açık olursa herkes kendi bilgisayarında tahmin deneyebilir. Yazı, izin bitlerinin en iyi gerçek örneğini böylece kaçırıyor.",
+   "kanit": "passwd(5) (https://man7.org/linux/man-pages/man5/passwd.5.html): parola alanında 'x' durur, hash'ler “/etc/shadow, which is readable by the superuser only”. shadow(5) (https://man7.org/linux/man-pages/man5/shadow.5.html): dosya “must not be readable by regular users if password security is to be maintained”. OSTEP 54 de giriş adımlarında tuz ile hash'i ayrı anıyor: “permanently stored in a secure place in the system”. Ders kitabının slaytları, 16. bölüm, 47. slayt da /etc/shadow'u örnek veriyor.",
+   "oneri": "İki dosyayı ayır ve setuid örneğine bağla. `ls` numaraları kullanıcı adına çevirebilsin diye /etc/passwd herkese açıktır; hash'ler /etc/shadow'dadır ve sıradan kullanıcı orayı ne okur ne yazar. Parola değiştiren programın setuid olmasının nedeni budur. “Parola dosyası” iki bölümde de aynı dosyayı göstersin."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Linux somutlaması, kimlik doğrulama paragrafı",
+   "alinti": "eşleşirse bir süreç çatallar, kimliğini o kullanıcıya ayarlar ve kabuğu çalıştırır",
+   "sorun": "Önkoşul, dayandığı işten sonra geliyor ve ona bağlanmıyor. `open()`ın süreç denetim bloğundan okuduğu kimlik, giriş programının yazdığı kimliktir; kabuk ve kabuktan başlayan her program onu miras alır. Yazı bu halkayı söylemediği için iki paragraf ayrı iki konu gibi duruyor. Oysa bütün denetimin neye dayandığı burada görünür: kimlik bir kez yanlış yazılırsa sonraki denetimlerin hepsi doğru çalışır ve yanlış kişiye izin verir. Bölümün başlığı `open()`ı söylüyor, altında giriş, tuz ve sürücü oranı da var (şekil metni hariç 579 kelime).",
+   "kanit": "credentials(7) (https://man7.org/linux/man-pages/man7/credentials.7.html): “A child process created by fork(2) inherits copies of its parent's user and groups IDs.” OSTEP 54, giriş adımları: “Set the user and group of the forked process to the values determined earlier”.",
+   "oneri": "Sırayı çevir: önce giriş (kimlik nereden gelir, kime geçer), sonra `open()` (kimliğe nasıl bakılır). Zinciri tek cümlede kapat: giriş programı kimliği bir kez doğrular ve sürece yazar, her çocuk süreç onu miras alır, `open()` onu okur. Tuz ve yavaş hash girişin yanında kalsın. Sürücü paragrafı “Düzenek ekonomisi” ilkesinin anlatıldığı yere gitsin."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "orta",
+   "yer": "Linux somutlaması, “Tuzun ne işe yaradığını hesapladım” paragrafı",
+   "alinti": "saldırgan bir sözlüğü bir kez hash'leyip çalınmış parola dosyasıyla dizge karşılaştırması yapabilirdi",
+   "sorun": "İki sözcük bu seride başka anlama geliyor. “Sözlük” şimdiye kadar bir veri yapısıydı (serinin ilk yazısı: “Hash tablosu bir sözlük yapısıdır”); burada sık kullanılan parolaların listesi. “Hash” şimdiye kadar tablo hücresi seçen bir fonksiyondu (k mod m); burada sonucundan girdisine dönülemeyen bir fonksiyon. Yazı ikisini de açıklamıyor. Parolanın kendisi yerine neden hash'inin saklandığı da söylenmiyor.",
+   "kanit": "OSTEP 54 (https://pages.cs.wisc.edu/~remzi/OSTEP/security-authentication.pdf): kriptografik hash'ler “make it infeasible to use the hash to figure out what the password is, other than by actually passing a guess at the password through the hashing algorithm”; sözlük, “a specialized list of words, names, meaningful strings of numbers”. Hashing yazısındaki h(k) = k mod 7 ise bunun tersi: 3 veren anahtarı bulmak için 3'e yedişer eklemek yeter (3, 10, 17, 24, 31).",
+   "oneri": "Tuzdan önce iki cümle ekle: dosya çalınabileceği için içinde parola değil, sonucundan geri dönülemeyen bir fonksiyonun çıktısı durur. Saldırgana tek yol kalır: tahmin edip aynı fonksiyondan geçirmek. “Sözlük” yerine “sık kullanılan parolaların listesi” yaz ya da sözlük saldırısını (dictionary attack) tanımla."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Linux somutlaması, “Son bir bağlantı” paragrafı",
+   "alinti": "önceki makalede gördüğümüz gibi Linux çekirdek kodunun yüzde 70'inden fazlası sürücüdür",
+   "sorun": "Oran kaynak ağacını sayıyor, bir makinede çalışan çekirdeği değil. Yazı ise bu sayıdan “güvenilmesi gereken kod ne kadar büyükse” sonucuna geçiyor. Güvenilmesi gereken kod, o makinede yüklü olan koddur; kaynak tam burada uyarıyor. Önceki yazı da sayıyı bu koşul olmadan veriyor. “Bütün aygıt sürücüleri” sözü de fazla geniş: Linux'ta kullanıcı kipinde çalışan sürücüler de var.",
+   "kanit": "OSTEP 36 (https://pages.cs.wisc.edu/~remzi/OSTEP/file-devices.pdf): “over 70% of OS code is found in device drivers [C01] … for any given installation, most of that code may not be active”; [C01] 2001 tarihli. Kendi ölçümüm (Linux 7.4 etiketi, GitHub ağaç listesi, .c, .h, .S ve .rs dosyalarının bayt toplamı): `drivers/` %77. Bunun 540 MB'ı AMD ekran kartlarının başlık dosyaları; `sound/` eklenip bunlar çıkarılınca oran %69,5. VFIO belgesi (https://docs.kernel.org/driver-api/vfio.html): “non-privileged, userspace drivers”.",
+   "oneri": "Sayıyı koşuluyla ver (“kaynak ağacının”) ve sonucu orana değil ayrıcalığa dayandır: yüklenen her sürücü çekirdek ayrıcalığıyla çalışır, birindeki hata bütün denetimleri aşar. Aynı kitap bölümü sürücülerin hata yoğunluğunu da veriyor: “something like seven times more bugs than mainline kernel code”. Bu, iddiayı orandan daha iyi taşır. Karşı uç İşletim Sistemi yazısında hazır: seL4 çekirdeği, doğruluğu ispatlanabilecek kadar küçük."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Faz D sentezi, 2. paragraf",
+   "alinti": "kilit korunan bir değişmez taahhüdüdür ve o sözün bozulması bir saldırıyla tetiklenebiliyorsa kullanılabilirlik ihlaline dönüşür",
+   "sorun": "İki özellik karışıyor. Kilidin koruduğu değişmez bozulursa (yarış) veri yanlış olur; bu bir bütünlük ihlalidir, kimi zaman gizlilik. Kullanılabilirliği bozan, canlılığın bozulmasıdır: kilitlenme ve açlık. Yazı bu eşlemeyi ilk bölümde doğru kurmuştu; burada “o söz” değişmeze gidiyor ve yanlış hedefe bağlanıyor.",
+   "kanit": "Yazının kendi tanımları: bütünlük “belirli bir durumda olması gereken şey değiştirilemesin”, kullanılabilirlik “kullanıma açık olması gereken hizmet engellenemesin”. Kilitlenme yazısı canlılık ihlalleri için “hiçbiri güvenlik ihlali değildir” diyerek ikisini ayırıyor. Örnek: bakiyesi 100 olan hesaptan iki iş parçacığı kilitsiz 80'er çekerse ikisi de 100 okur, 160 ödenir, bakiye 20 görünür. Hizmet ayakta, kayıt yanlış.",
+   "oneri": "İkiye ayır: “Değişmezi bozan bir yarış bütünlüğü bozar; kilitlenme ve açlık kullanılabilirliği.” Birincisine iki çekme örneği, ikincisine kilitlenmeyi kasten doğuran bir istek yeter."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "İki farklı “güvenlik”, 4. paragraf",
+   "alinti": "burada \"kullanılabilirlik\" diyorum, çünkü \"erişilebilirlik\" bu seride graf temsilleri makalesinden beri reachability demektir",
+   "sorun": "Not doğru bir çakışmayı önlüyor ama yarım kalıyor. Başka Türkçe kaynaklar availability için “erişilebilirlik” de diyor; okur bunu bilmezse üçlüyü orada tanıyamaz.",
+   "kanit": "Türkçe Vikipedi, “Bilgi güvenliği” (https://tr.wikipedia.org/wiki/Bilgi_güvenliği, 23 Aralık 2026) üçlüyü “Gizlilik, Bütünlük ve Erişilebilirlik” diye veriyor. Graf Temsilleri yazısı sözcüğü gerçekten reachability için kullanıyor.",
+   "oneri": "Yarım cümle ekle: “başka Türkçe kaynaklarda bunu erişilebilirlik diye de görürsün”."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Koruma alanı, 2. paragraf",
+   "alinti": "Saltzer ve Schroeder'in 1975'te sıraladığı sekiz ilkeyi veriyor ve bir kısmı bu seride başka adlarla zaten karşımıza çıkmıştı",
+   "sorun": "Sekiz ad tek paragrafta, birer yarım cümleyle geçiyor; dördü (güvenli varsayılan, açık tasarım, ayrıcalık ayrımı, kabul edilebilirlik) yazıda bir daha kullanılmıyor. Okur bir liste ezberliyor. Cümlenin başındaki “Kaynak” sözü de hangi kaynağı dediğini söylemiyor; aynı kullanım kulüp benzetmesinde de var. Aşağıdaki “Üçüncü ilke ile başarım” sözü de okuru geri dönüp saymaya zorluyor.",
+   "kanit": "Liste doğru ve sırası özgün makaledeki gibi (Saltzer ve Schroeder, Basic.html, a–h).",
+   "oneri": "Yazının işlediği ilkeleri öne al: en az ayrıcalık, tam aracılık, güvenli varsayılan, düzenek ekonomisi. Güvenli varsayılan, boş hücrenin neden “yasak” sayıldığını açıklar; orada kullan. Kalan dördü tek cümlede toplansın, “üçüncü ilke” yerine adı yazılsın. En az ayrıcalığın tanımı yerinde kalsın, C ve Bellek yazısı oraya dayanıyor."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "dusuk",
+   "yer": "Koruma alanı, 3. paragraf",
+   "alinti": "Yazılım tarafında UNIX'in çözümü setuid bitidir: böyle işaretlenmiş bir program",
+   "sorun": "Üç bölüm sonra inode'daki dokuz izin bitinin dokuzu da oku, yaz ve çalıştıra dağıtılıyor. Setuid biti nerede? Okur ya dokuz biti ya setuid'i yanlış yerleştirir.",
+   "kanit": "inode(7) (https://man7.org/linux/man-pages/man7/inode.7.html): S_ISUID 04000, dokuz iznin (0777) dışında. UNIX makalesinin sonraki sürümü “ten protection bits” sayıyor, onuncusu bu. Python'un `stat.filemode` işlevi 4755 için `-rwsr-xr-x` veriyor.",
+   "oneri": "Dokuz bit anlatılırken yarım cümle ekle: kip alanında bu dokuzun yanında birkaç özel bit daha durur, setuid onlardan biridir ve `ls -l` çıktısında sahibin x'i yerine s görünür."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "dusuk",
+   "yer": "Koruma alanı, son paragraf",
+   "alinti": "Sanallaştırma bu bedeli ortadan kaldırır: sürece kendi adres uzayı verildiği için",
+   "sorun": "Bedel yok olmuyor, yer değiştiriyor. Cümlenin devamı da bunu söylüyor: denetimi donanım yapıyor. Tabloyu doğru kurmak da işletim sisteminin işi olarak kalıyor.",
+   "kanit": "OSTEP 55: sanallaştırmaya güvenmek sorunu “just pushes the problem down to protecting the virtualization functionality of the OS”; 2. dipnot: “it's not the operating system doing the runtime check here, it's the virtual memory hardware”.",
+   "oneri": "“Donanıma devreder” yaz. Bu, `open()` için iyi bir karşılaştırma da verir: bellekte denetim her erişimde yapılır, açık dosyada açılıştaki karar hatırlanır."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Koruma alanı, son paragraf",
+   "alinti": "düzenek ise onu ucuza koşturan MMU'dur. Denetimi yürüten koda genel olarak referans monitörü (reference monitor) denir.",
+   "sorun": "Terim, denetimi kodun değil donanımın yaptığını söyleyen cümlenin hemen arkasına eklenmiş ve bir daha kullanılmıyor. Okur MMU'yu referans monitörü sanabilir.",
+   "kanit": "OSTEP 55 terimi erişim kararını veren algoritma için kullanıyor: “The code that implements this algorithm is called a reference monitor”.",
+   "oneri": "Terimi `open()` bölümünde, kararı veren çekirdek kodunu anlatırken tanıt ya da çıkar."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "dusuk",
+   "yer": "Erişim matrisi, 2. paragraf",
+   "alinti": "birleşim ve kesişim tanımlı olduğu için bir kafes oluştururlar. \"Şu izin şundan zayıftır\" cümlesi, bu kısmi sıradaki bir karşılaştırmadır",
+   "sorun": "Doğru ama işe yaramıyor: kafes bir daha kullanılmıyor, {oku} ile {yaz}'ın karşılaştırılamadığı da söylenmiyor. “Kümeler ve bağıntılar makalesinin diliyle” sözü de tam tutmuyor; o yazı bağıntıyı tek bir küme üzerinde ikililer olarak tanımlıyor, üçlü bağıntı yok.",
+   "kanit": "Kümeler, Fonksiyonlar ve Bağıntılar yazısı: “A kümesi üzerindeki bir ikili bağıntı, A × A kartezyen çarpımının bir alt kümesidir.” Cebirsel Yapılar yazısında güç kümesi kafesi var, erişim haklarına değinmiyor.",
+   "oneri": "Kafes cümleleri çıksın. Bağıntı cümlesi kalacaksa işe yarasın: tablo boş hücreleri de saklar, üçlüler kümesi yalnız dolu olanları sayar; liste de anahtarlık da bu kümenin parçalarıdır."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "dusuk",
+   "yer": "Erişim matrisi, 3. paragraf",
+   "alinti": "10⁹ hücre vardır; hücre başına üç bit bile ayırsan 357,6 MB eder",
+   "sorun": "Ara adım yok, birim söylenmiyor. 3 × 10⁹ bit = 375.000.000 bayt; 1 MB 2²⁰ bayt sayılırsa 357,6, 10⁶ sayılırsa 375. Hesabı yapan okur 375 bulur ve takılır. Yazıda “hesapladım” üç, “doğruladım” bir kez geçiyor; 357,6 ile 1,07'nin işlemi yazılmıyor.",
+   "kanit": "Python: 1.000 × 1.000.000 × 3 / 8 = 375.000.000; / 2²⁰ = 357,63.",
+   "oneri": "Adımı bir satırda yaz ve MB'nin 2²⁰ bayt olduğunu söyle. “Hesapladım” duyuruları kalkabilir, işlemin kendisi yeter."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "dusuk",
+   "yer": "Erişim matrisi, 3. paragraf",
+   "alinti": "onu seyrek olduğu için parçalayıp saklar ve iki doğal parçalama biçimi vardır",
+   "sorun": "Ders kitabı aynı başlıkta dört yol sayıyor: bütün üçlüleri tutan tek tablo, nesne başına liste, özne başına yetenek listesi ve ikisinin arasında kilit ile anahtar yöntemi. “Bütün gerçek sistemler” ve “iki” sözü okura listenin tamamı gibi gelir.",
+   "kanit": "Ders kitabının slaytları, 17. bölüm, 23–27. slaytlar: “Option 1 – Global table” ile başlıyor, “Option 4 – Lock-key” ile bitiyor. Onuncu baskının içindekiler tablosunda konu ayrı bir alt bölüm: 17.6 Implementation of the Access Matrix (https://www.os-book.com/OS10/toc-dir/toc.pdf).",
+   "oneri": "Bir cümle ekle: üçlüleri tek tabloda tutmak da mümkündür, ama tablo büyür ve her erişimde aranır. Kilit ile anahtar yöntemini anmak isteğe bağlı."
+  },
+  {
+   "tur": "sekil_kusuru",
+   "onem": "dusuk",
+   "yer": "Şekil 1 ve iki şeklin alt metni",
+   "alinti": "ikisinin kesiştiği Barış-rapor hücresinde satırın rengi görünüyor",
+   "sorun": "Ortak hücre yalnız satırın rengini taşıdığı için rapor sütunu iki hücreli görünüyor; oysa o hücre iki kutuda da var ve şeklin asıl fikri bu. İki alt metin de boyayı ve ok yönlerini tek tek anlattığı için çok uzun.",
+   "kanit": "Kelime sayımı: 177 ve 169 (yazım sınırı 120). SVG'de Barış–rapor hücresi tek renk.",
+   "oneri": "Hücreye iki rengi birden ver, örneğin satır rengi dolgu ve sütun rengi çerçeve. Alt metinleri şeklin gösterdiği ilişkiyi söyleyecek kadar kısalt."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "dusuk",
+   "yer": "İki uygulama, dördüncü madde",
+   "alinti": "kimliği kısmen devretmenin doğal bir yolu yoktur. En az ayrıcalık ilkesinin bedeli burada ödenir.",
+   "sorun": "Son cümle ne dediğini açmıyor: bedeli kim, neyle ödüyor? Okur çareyi de öğrenmiyor.",
+   "kanit": "OSTEP 55: “Either you need to create a new principal with those limited privileges, change a bunch of access control lists, and set the new process's identity to that new principal”, ya da modele bir uzantı eklersin.",
+   "oneri": "Cümlenin yerine çareyi yaz: kısıtlı süreç için ayrı bir kullanıcı kimliği açmak. Android tam bunu yapar, her uygulamaya ayrı kimlik verir; örnek buraya taşınınca madde tamamlanır."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Dokuz bit, “Bitlerin sekizlik gösterimi” paragrafı",
+   "alinti": "İki incelik mülakatta sorulur. Birincisi, dizinlerde çalıştırma biti farklı anlamdadır",
+   "sorun": "Sınav yazılı ve bu iki noktanın sorulduğuna dair kaynak yok. Cümle yalnız arkadan gelecek iki bilgiyi duyuruyor.",
+   "kanit": "Yüksek lisans sayfası (23 Aralık 2026) yalnız ders adlarını sayıyor, alt konu vermiyor.",
+   "oneri": "Cümle çıksın. İki bilgi gerektiği yere gitsin: dizin biti yol yürüyüşüne, süper kullanıcı kendi paragrafına."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Linux somutlaması, 2. paragraf",
+   "alinti": "çağırdığında tuzak çekirdeğe düşer. … çekirdek bellekte bir veri yapısı kurar, ona bir dosya tanıtıcısı verir",
+   "sorun": "“Tuzak çekirdeğe düşer”, İngilizce “traps to the OS”un sözcük çevirisi; süreç tuzakla çekirdeğe girer. “Ona” da belirsiz: yapıya mı, sürece mi? `O_RDWR`'nin ne istediği de söylenmiyor.",
+   "kanit": "İşletim Sistemi yazısı tuzağı “çekirdeğe atlar ve ayrıcalık düzeyini çekirdek kipine yükseltir” diye kurmuştu.",
+   "oneri": "“Süreç `open()` çağırınca tuzak komutuyla çekirdeğe girilir … çekirdek bir açılış kaydı kurar ve sürece bu kaydı gösteren küçük bir sayı döndürür.” `O_RDWR`'nin “okumak ve yazmak için aç” demek olduğunu ilk geçtiği yerde söyle."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "dusuk",
+   "yer": "Linux somutlaması, “Kritik nokta şu” paragrafı",
+   "alinti": "Dosya kapatılınca yapı silinir ve süreç dosyaya bir daha erişebilmek için yeniden open() çağırmak",
+   "sorun": "Kayıt, onu gösteren son tanıtıcı kapanınca silinir. Çocuk süreç ebeveynin tanıtıcılarının kopyasını alır; ebeveyn kapatsa da çocuk okumayı sürdürür. Bu, anahtarın başkasına verilebilmesinin Linux'taki karşılığı.",
+   "kanit": "close(2) (https://man7.org/linux/man-pages/man2/close.2.html): kaynaklar “If fd is the last file descriptor referring to the underlying open file description” ise bırakılır. open(2): çocuk “inherits duplicates of its parent's file descriptors”. Git Bash'te denedim: alt kabuk, ebeveynin açtığı 3 numaradan okudu.",
+   "oneri": "“Son tanıtıcı kapanınca” yaz ve devri bir cümleyle söyle. `fork` ile yönlendirmenin ayrıntısı C ve Bellek yazısında kalsın."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Yazının geneli; örnek “Faz D sentezi”nin ilk paragrafından",
+   "alinti": "dördüncü bir iş değil, üçünün de içinden geçen bir kısıttır — ve fazın kapanışında bu görünür hâle geliyor",
+   "sorun": "Cümleler çoğu yerde bir hüküm, bir uzun tire ve ikinci bir hüküm diye kuruluyor. Okur hangisinin yeni bilgi, hangisinin vurgu olduğunu ayıramıyor; bu örnekte tireden sonrası bir şey söylemiyor. “… makalesinin diliyle” göndermelerinin bir kısmı da bilgi getirmeden okuru başka yazıya çeviriyor.",
+   "kanit": "Kendi sayımım (gövde, şekil metinleri ve kaynakça hariç): 31 uzun tire, 5 “tam olarak”, öteki yazılara 15 “makale” göndermesi.",
+   "oneri": "Tireden sonraki parça yeni bilgi taşımıyorsa sil, taşıyorsa ayrı cümle yap. Göndermelerden yalnız okurun o anda ihtiyaç duyduğu bilgiyi getireni bırak ve o bilgiyi cümlenin içinde söyle."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Mülakatta nasıl görünür, ikinci hata",
+   "alinti": "Erişim matrisini gerçekten saklandığı sanmak — matris seyrektir ve ya sütun ya satır olarak parçalanır",
+   "sorun": "Ek yanlış: “matrisini … saklandığı sanmak” cümlesi kurulmuyor.",
+   "kanit": "Doğrusu “erişim matrisinin gerçekten saklandığını sanmak”.",
+   "oneri": "Madde kalırsa düzelt."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Kaynakça",
+   "alinti": "sayfa 2026-09-11'de yeniden doğrulanmış ve önceki kopyayla birebir aynı çıkmıştır",
+   "sorun": "Kaynakça 775 kelime, yazının beşte birinden fazlası. Üretim notu taşıyor ve gövdede olmayan bilgi öğretiyor: rol tabanlı denetim, dağıtık sistemde ortak kimlik uzayı, tuzun hash'in yanında durması, tam aracılığın pratikte gevşetilmesi. Son ikisi gövdeye gerekli. OSTEP bağlantılarının dördü de kitabın ana sayfasına gidiyor.",
+   "kanit": "Kelime sayımı (775 / 3.650). Bölüm PDF'leri açılıyor: security-access.pdf, security-intro.pdf, security-authentication.pdf, file-intro.pdf (hepsi https://pages.cs.wisc.edu/~remzi/OSTEP/ altında). CMPE322 sayfası 20 Aralık 2026'da güncellenmiş; alıntılanan konu satırı aynen duruyor.",
+   "oneri": "Her maddeyi künye ve bir cümlelik “ne için” notuna indir, bağlantıyı bölüm PDF'ine ver, doğrulama tarihini çıkar. Tuzun yeri ve dipnottaki gevşetme gövdeye taşınsın. Yeni kaynaklar (kılavuz sayfaları, Saltzer ve Schroeder) kullanıldıkça eklensin."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Kısa tanıtım (frontmatter)",
+   "alinti": "UNIX'in dokuz izin biti bu matrisin bilinçli bir sıkıştırmasıdır ve neyi kaybettiği hesaplanıyor",
+   "sorun": "Kısa tanıtım 90 kelime. Bölümleri sırayla sayıyor ve cevabı da veriyor: sütun liste, satır yetenek, `open()` ikisini birden kullanır. “Faz D” okura bir şey söylemiyor.",
+   "kanit": "Serinin ölçüsü 20–45 kelime ve cevabı vermeyen bir tanıtım.",
+   "oneri": "Örnek: “Bir dosyayı kimin okuyabileceğini bilgisayar nerede yazar ve buna ne zaman bakar? Yazı, küçük bir izin tablosunu Linux'un dokuz bitine ve `open()` çağrısına kadar izliyor.”"
+  }
+ ],
+ "hesaplar": [
+  {
+   "alinti": "bin kullanıcılı ve bir milyon dosyalı bir sistemde 10⁹ hücre vardır",
+   "yeniden": "1.000 × 1.000.000 = 10⁹.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "hücre başına üç bit bile ayırsan 357,6 MB eder",
+   "yeniden": "3 × 10⁹ bit / 8 = 375.000.000 bayt; / 2²⁰ = 357,63. MB 10⁶ bayt sayılırsa 375. Yazı hangi MB olduğunu söylemiyor.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "hücre başına üç bitle bile üç yüz elli megabayttan fazla",
+   "yeniden": "357,6 ya da 375; ikisi de 350'nin üstünde.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "dokuz bitlik çözüm 1,07 MB tutuyor: 333 kat daha küçük",
+   "yeniden": "9 × 10⁶ bit / 8 = 1.125.000 bayt = 1,073 MB (2²⁰). Oran 3.000 / 9 = 333,3; dosya sayısına bağlı değil, yalnız kullanıcı sayısıyla büyüyor. Üç kişilik bir listeye göre oran 4,3 (10 bitlik kimlik, 39 bit) ya da 11,7 (32 bitlik kimlik, 105 bit).",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Dokuz bit yalnızca 2⁹ = 512 ayrı izin durumu ifade edebilir",
+   "yeniden": "2⁹ = 512. Sayı hak örüntülerini sayıyor; kimin hangi sınıfta olduğu inode'daki sahip ve grup kimliğinde.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "\"şu üç kişi okusun, dördüncüsü okumasın\" diyemezsin",
+   "yeniden": "Dört kullanıcı, olası bütün gruplar ve 64 kip (oku, yaz) denendi. Sahip Ayşe, grup {Barış, Cem}, 640: üçü okur, Deniz okuyamaz. Yazılamayan en küçük örnek: Ayşe rw, Barış rw, Cem r, Deniz hiç. 256 politikanın 160'ı yazılabiliyor; sahip de seçilebilirse 232'si.",
+   "sonuc": "yanlis"
+  },
+  {
+   "alinti": "chmod 600 rw------- verir, 644 rw-r--r--, 755 rwxr-xr-x",
+   "yeniden": "Python `stat.filemode`: 600 -rw-------, 644 -rw-r--r--, 755 -rwxr-xr-x. Aynı işlevle 640 -rw-r-----, 604 -rw----r--, 4755 -rwsr-xr-x.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "altlarında ise altı, dört, dört rakamları var ve sağda chmod 644 yazıyor",
+   "yeniden": "110 100 100 = 6 4 4. Şekil 2'deki kutular r w –, r – –, r – –; tutuyor.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Ayşe satırında rapor için oku ve yaz, günlük için oku, yazıcı için yaz",
+   "yeniden": "Şekil 1'in sütunları (sahip Ayşe): rapor 640, grup {Barış, yedek}; günlük 440, grup {yedek}; yazıcı 220, grup {Barış}. Üçü de dokuz bitle yazılabiliyor. Dokuz hücrenin yedisi dolu.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "dosyanın inode'undan izin bitlerini alır ve denetimi yapar",
+   "yeniden": "Hangi üçlünün kullanıldığı yazılmadığı için adım tek anlamlı değil. 644 ve O_RDWR (istenen 6): sahip 6, geçer; grup üyesi 4, yazma eksik. “Uyan herhangi bir üçlü yeter” okuması, dosyanın grubunda da olan sahip için 512 kipin 387'sinde, sahip olmayan grup üyesi için 296'sında çekirdeğin kuralından farklı sonuç veriyor.",
+   "sonuc": "belirsiz"
+  },
+  {
+   "alinti": "erişim denetimi fazladan tek bir disk erişimi bile istemez",
+   "yeniden": "/foo/bar açılışı Dosya Sistemleri yazısında 5 okuma. İzinler ayrı bir blokta dursaydı `/`, `foo` ve `bar` için birer okuma daha gerekir, toplam 8 olurdu.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "sonraki her read() ve write() çağrısında izin bitlerine bir daha bakılmaz",
+   "yeniden": "İki deneme. Windows dosya tutamacı: dosya açıkken okuma izni kaldırıldı, açık tutamaç okudu, yeniden açma UnauthorizedAccessException verdi. Git Bash: yalnız okumak için açılan 3 numaraya yazmak “Bad file descriptor” verdi, yani kip kayıtta duruyor. Linux çekirdeğinde denenmedi, kaynak koddan okundu.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "sıcak yolda yalnızca bir işaretçinin varlığına bakılır",
+   "yeniden": "Yalnız varlığa bakılsaydı yukarıdaki yazma denemesi geçerdi; reddedildi. Bakılan iki şey var: kayıt ve açılış kipi.",
+   "sonuc": "yanlis"
+  },
+  {
+   "alinti": "32 bitlik bir tuzla her sözcüğün 2³² = 4.294.967.296 ayrı hash'i gerekir",
+   "yeniden": "2³² = 4.294.967.296.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "bir milyon sözcüklük bir sözlük için bu 4,3 × 10¹⁵ işlem eder ve ön hesaplama anlamsızlaşır",
+   "yeniden": "2³² × 10⁶ = 4,295 × 10¹⁵; saniyede 10⁹ hash ile 49,7 gün, 32 baytlık çıktılarla 137 petabayt. Sayı doğru; ama dosyayı çalan için sözlükteki bir parola en çok 10⁶ hash ister. Denemem: 339.564 tahmin, 0,4 saniye.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Çizelgeleyici hatası ile saldırı arasındaki fark, olayın kendisi değil, niyettir",
+   "yeniden": "Metinde sayı yok; farkı ölçmek için hesapladım. Olasılığı 10⁻⁶ olan kötü çizelge: günde bir deneme, bir yılda 1 − (1 − 10⁻⁶)³⁶⁵ = %0,036. Saniyede 1.000 deneme, bir saatte 3,6 milyon deneme: %97,3.",
+   "sonuc": "belirsiz"
+  },
+  {
+   "alinti": "yetenekler kriptografik olarak korunur ve tahmin edilemeyecek kadar uzun olur",
+   "yeniden": "Metinde uzunluk yok. Saniyede 10⁹ tahminle: 32 bit 4,3 saniyede tükenir; 64 bitte bir yılda isabet %0,17; 128 bitte 9,3 × 10⁻²³.",
+   "sonuc": "belirsiz"
+  },
+  {
+   "alinti": "Linux çekirdek kodunun yüzde 70'inden fazlası sürücüdür",
+   "yeniden": "Linux 7.4 etiketi, .c .h .S .rs dosyaları: `drivers/` 1.155,5 MB / 1.501,1 MB = %77,0. `sound/` ile %80,5; 540 MB'lık AMD başlıkları çıkarılınca %69,5. Kaynak ağacı için tutuyor, çalışan çekirdek için bir şey söylemiyor.",
+   "sonuc": "dogru"
+  }
+ ],
+ "iddialar": [
+  {
+   "alinti": "hesap yapıldığında dosya başına ancak dokuz bit ayrılabileceği görüldü",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/security-access.pdf ; https://minnie.tuhs.org/cgi-bin/utree.pl?file=V1/man/man1/chmod.1 ; https://minnie.tuhs.org/cgi-bin/utree.pl?file=V4/usr/man/man1/chmod.1 ; https://dsf.berkeley.edu/cs262/unix.pdf",
+   "durum": "yanlis",
+   "bulgu": "Öyküyü OSTEP anlatıyor (“they figured they could afford about nine bits”). Dönem belgeleri tutmuyor: 3 Kasım 1971 kılavuzunda beş izin biti ve set-UID var, grup yok; 15 Mart 1972 sürümü aynı; 20 Ağustos 1973 kılavuzunda üç sınıf ve dokuz bit. 1974 CACM makalesi “seven protection bits” sayıyor. 23 Aralık 2026."
+  },
+  {
+   "alinti": "erişim kipini üçe indirdiler (oku, yaz, çalıştır) ve özneleri üç gruba böldüler (sahip, grup, diğerleri)",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/security-access.pdf ; https://man7.org/linux/man-pages/man7/path_resolution.7.html",
+   "durum": "dogrulandi",
+   "bulgu": "Üç hak ve üç sınıf doğru. Grup kimliği için OSTEP: “this group ID was also stored in the inode”. Dizinde üçüncü bitin adı “search permission”. 23 Aralık 2026."
+  },
+  {
+   "alinti": "\"diğerleri\" ise ilk ikisinin tümleyeni olduğu için hiç bit istemiyordu",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/security-access.pdf",
+   "durum": "yanlis",
+   "bulgu": "Kaynak bunu sınıfın kimliği için söylüyor: “everybody who wasn't the owner or a member of his group. No need to use any bits to store that, since it was just the complement of the user and group.” Haklar için bu sınıf da üç bit tutar (644'ün son 4'ü). 23 Aralık 2026."
+  },
+  {
+   "alinti": "izinler zaten okunması gereken inode'un içinde olduğu için erişim denetimi fazladan tek bir disk erişimi bile istemez",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/security-access.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "“if the ACL was embedded in the inode, there would be no extra seeks and reads to obtain it.” 23 Aralık 2026."
+  },
+  {
+   "alinti": "Modern sistemler bu kaybı geri almak için genişletilmiş ACL'ler sunar",
+   "kaynak": "https://man7.org/linux/man-pages/man5/acl.5.html ; https://man7.org/linux/man-pages/man1/setfacl.1.html",
+   "durum": "dogrulandi",
+   "bulgu": "acl(5): “ACL_USER entries denote access rights for users identified by the entry's qualifier.” setfacl(1) örneği: `setfacl -m u:lisa:r file`. 23 Aralık 2026."
+  },
+  {
+   "alinti": "sonraki her read() ve write() çağrısında izin bitlerine bir daha bakılmaz",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/security-access.pdf ; https://github.com/torvalds/linux/blob/v7.4/fs/read_write.c ; https://man7.org/linux/man-pages/man2/chmod.2.html",
+   "durum": "dogrulandi",
+   "bulgu": "OSTEP: “as long as the process keeps the file open, the ACL is not examined on subsequent reads and writes”. Linux 7.4 vfs_read yalnız `file->f_mode`a bakıp güvenlik modülüne soruyor. Koşulu eksik: NFS'te denetim sunucuda, SELinux'ta etiket ya da politika değişince yeniden yapılıyor. 23 Aralık 2026."
+  },
+  {
+   "alinti": "sıcak yolda yalnızca bir işaretçinin varlığına bakılır",
+   "kaynak": "https://github.com/torvalds/linux/blob/v7.4/fs/read_write.c ; https://man7.org/linux/man-pages/man2/read.2.html ; https://pages.cs.wisc.edu/~remzi/OSTEP/security-access.pdf",
+   "durum": "yanlis",
+   "bulgu": "OSTEP “merely the presence or absence of a pointer” diyor, ama aynı bölümde kaydın okuma ve yazma iznini gösterdiğini de yazıyor. Çekirdek: `if (!(file->f_mode & FMODE_READ)) return -EBADF;`. read(2), EBADF: “is not open for reading”. 23 Aralık 2026."
+  },
+  {
+   "alinti": "Bu tasarım, tam aracılık ile maliyet arasındaki çatışmanın çözümüdür",
+   "kaynak": "https://web.mit.edu/Saltzer/www/publications/protection/Basic.html ; https://pages.cs.wisc.edu/~remzi/OSTEP/security-intro.pdf",
+   "durum": "yanlis",
+   "bulgu": "Saltzer ve Schroeder, hatırlanan denetim sonucunu kuşkuyla karşılıyor: “If a change in authority occurs, such remembered results must be systematically updated.” OSTEP 53, 3. dipnot: ilke “is often ignored in many systems, in favor of lower overhead or usability”. Yani gevşetme. 23 Aralık 2026."
+  },
+  {
+   "alinti": "Bir sürecin açtığı dosya sayısı, erişmeye yetkili olduğu dosya sayısının yanında çok küçük olduğu için yetenek listesi de kısa kalır",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/security-access.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "“any given process typically opens only a tiny fraction of all the files it is permitted to open”. 23 Aralık 2026."
+  },
+  {
+   "alinti": "Dosya kapatılınca yapı silinir ve süreç dosyaya bir daha erişebilmek için yeniden open() çağırmak",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/security-access.pdf ; https://man7.org/linux/man-pages/man2/close.2.html",
+   "durum": "dogrulandi",
+   "bulgu": "OSTEP: “If the file is closed, this capabilitylike structure is deleted from the PCB”. close(2) koşulu ekliyor: kaynaklar, bu kaydı gösteren son tanıtıcı kapanınca bırakılır. 23 Aralık 2026."
+  },
+  {
+   "alinti": "yetenek de sonuçta bir bit dizisidir ve bit dizisini herkes üretebilir, herkes kopyalayabilir",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/security-access.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "“But, ultimately, they're just bits … anyone can create any bunch of bits they want.” Aynı bölüm, çekirdekte tutulan yeteneklerin buna açık olmadığını da söylüyor. 23 Aralık 2026."
+  },
+  {
+   "alinti": "Saltzer ve Schroeder'in 1975'te sıraladığı sekiz ilkeyi veriyor",
+   "kaynak": "https://web.mit.edu/Saltzer/www/publications/protection/Basic.html ; https://pages.cs.wisc.edu/~remzi/OSTEP/security-intro.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "Özgün makalede sekiz ilke a–h diye aynı sırayla duruyor; güvenli varsayılan: “Base access decisions on permission rather than exclusion.” 23 Aralık 2026."
+  },
+  {
+   "alinti": "onu çalıştıran kullanıcının değil, başka bir kullanıcının ayrıcalıklarıyla koşar ve ayrıcalık program bitince geri alınır",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/security-access.pdf ; https://man7.org/linux/man-pages/man2/execve.2.html",
+   "durum": "dogrulandi",
+   "bulgu": "OSTEP: “those privileges are only granted during the run of that program and are lost when the program exits”. “Başka bir kullanıcı”nın kim olduğunu execve(2) söylüyor: “the owner of the program file”. 23 Aralık 2026."
+  },
+  {
+   "alinti": "ders kitabı bu genellemeye ayrı bir alt bölüm ayırır (Protection Rings)",
+   "kaynak": "https://www.os-book.com/OS10/toc-dir/toc.pdf ; https://www.os-book.com/OS10/slide-dir/PPTX-dir/ch17.pptx",
+   "durum": "dogrulandi",
+   "bulgu": "İçindekiler: 17.3 Protection Rings. Slayt 7 halkayı “ordered by amount of privilege and protected from each other” diye tanımlıyor; yazı bu içeriği vermiyor. 23 Aralık 2026."
+  },
+  {
+   "alinti": "Denetimi yürüten koda genel olarak referans monitörü (reference monitor) denir",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/security-access.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "“The code that implements this algorithm is called a reference monitor”; söz edilen, erişim kararını veren algoritma. 23 Aralık 2026."
+  },
+  {
+   "alinti": "dosyayı çalıştırmayı değil, dizinin içine geçmeyi sağlar",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/file-intro.pdf ; https://man7.org/linux/man-pages/man7/path_resolution.7.html",
+   "durum": "dogrulandi",
+   "bulgu": "OSTEP 39: “For directories, the execute bit behaves a bit differently.” path_resolution(7): yoldaki dizinlerden birinde bu izin yoksa EACCES. 23 Aralık 2026."
+  },
+  {
+   "alinti": "süper kullanıcı (superuser, root) bütün bu denetimlerin dışındadır",
+   "kaynak": "https://man7.org/linux/man-pages/man7/path_resolution.7.html ; https://man7.org/linux/man-pages/man7/capabilities.7.html ; https://source.android.com/docs/security/features/selinux",
+   "durum": "eskimis",
+   "bulgu": "Klasik UNIX'te doğru. “On Linux, superuser privileges are divided into capabilities”; bölme Linux 2.2 ile başlamış. Çalıştırma izni, üç çalıştırma bitinden biri açık değilse root'a da verilmiyor. Zorunlu denetim root süreçlerini de bağlıyor. 23 Aralık 2026."
+  },
+  {
+   "alinti": "bir otoritenin koyduğu ve sahibin gevşetemediği modeldir",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/security-access.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "“mandated by an authority, who can override the desires of the owner of the information”; isteğe bağlı öğeler “further restriction (but not loosening)” yapabilir. 23 Aralık 2026."
+  },
+  {
+   "alinti": "Android'in izin etiketleri bunun günlük hayattaki örneğidir",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/security-access.pdf ; https://source.android.com/docs/security/app-sandbox",
+   "durum": "dogrulandi",
+   "bulgu": "OSTEP aynen böyle sınıflıyor: “Permission labels are a form of mandatory access control”. Ama izni kullanıcı verip kaldırdığı için örnek tanımı göstermiyor. Android'in kendi belgesi zorunlu denetimi SELinux yalıtımı için söylüyor (Android 9, targetSdkVersion 28 ve üstü). 23 Aralık 2026."
+  },
+  {
+   "alinti": "her uygulamaya ayrı bir kullanıcı kimliği verilir, yani en az ayrıcalık ilkesi doğrudan uygulanır",
+   "kaynak": "https://source.android.com/docs/security/app-sandbox",
+   "durum": "dogrulandi",
+   "bulgu": "“Android assigns a unique user ID (UID) to each Android app and runs it in its own process.” Sayfa 16 Aralık 2026'da güncellenmiş. 23 Aralık 2026."
+  },
+  {
+   "alinti": "parola dosyasından kullanıcının sayısal kimliğini, grubunu, kabuğunu, ev dizinini ve parolanın tuzlanmış (salted) hash'ini bulur",
+   "kaynak": "https://man7.org/linux/man-pages/man5/passwd.5.html ; https://man7.org/linux/man-pages/man5/shadow.5.html ; https://pages.cs.wisc.edu/~remzi/OSTEP/security-authentication.pdf",
+   "durum": "eskimis",
+   "bulgu": "passwd(5): parola alanında 'x' durur, hash “/etc/shadow, which is readable by the superuser only”. OSTEP 54, giriş adımlarında tuz ile hash'in yerini ayrıca “a secure place in the system” diye anıyor. 23 Aralık 2026."
+  },
+  {
+   "alinti": "32 bitlik bir tuzla her sözcüğün 2³² = 4.294.967.296 ayrı hash'i gerekir",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/security-authentication.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "“If the salt is 32 bits, that's 2³² different translations”. Aynı bölüm eksik kalan koşulu da veriyor: “The attack is still feasible if you have chosen passwords badly”. 23 Aralık 2026."
+  },
+  {
+   "alinti": "giriş başarısız olduğunda sistem kullanıcı adının mı parolanın mı yanlış olduğunu söylemez",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/security-authentication.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "“Linux and most other systems do not indicate which condition failed … This choice prevents attackers from learning the names of legitimate users”. 23 Aralık 2026."
+  },
+  {
+   "alinti": "Linux çekirdek kodunun yüzde 70'inden fazlası sürücüdür",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/file-devices.pdf ; https://github.com/torvalds/linux/tree/v7.4",
+   "durum": "dogrulandi",
+   "bulgu": "“over 70% of OS code is found in device drivers [C01]”; [C01] 2001 tarihli. Hemen ardındaki koşul: “for any given installation, most of that code may not be active”. Linux 7.4 ağacında kendi ölçümüm %77. 23 Aralık 2026."
+  },
+  {
+   "alinti": "Zincir şöyle kurulur: koruma ile güvenlik farkı → erişim matrisi → ACL ile yetenek",
+   "kaynak": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ ; https://cmpe.bogazici.edu.tr/graduate/phd-program/",
+   "durum": "eskimis",
+   "bulgu": "Yüksek lisans: “All applicants are required to take the written scientific examination.” Sözlü yalnız doktorada. Soru zinciri ve “ayırt edici” halkalar için bölüm sayfasında bir dayanak yok. 23 Aralık 2026."
+  },
+  {
+   "alinti": "\"Protection and Security: Access matrix and rights, capabilities, security issues. LINUX case studies\" ifadesidir",
+   "kaynak": "https://cmpe.bogazici.edu.tr/courses/cmpe322/",
+   "durum": "dogrulandi",
+   "bulgu": "Katalog cümlesi aynen duruyor; sayfa 20 Aralık 2026'da güncellenmiş. 23 Aralık 2026."
+  },
+  {
+   "alinti": "ilgili alt bölümler resmî içindekiler tablosundan doğrulanmıştır: 17.1 Goals of Protection, 17.2 Principles of Protection",
+   "kaynak": "https://www.os-book.com/OS10/toc-dir/toc.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "17.1–17.10 ile 16.1, 16.4, 16.5 ve 16.6 adları aynen tutuyor. 23 Aralık 2026."
+  }
+ ],
+ "kaliplar": [
+  {
+   "tur": "giris_hatirlatmasi",
+   "yer": "İki farklı “güvenlik”, 1. paragraf",
+   "alinti": "Klasik eşzamanlılık problemleri makalesinde bir uyarı bırakmıştık ve vakti geldi.",
+   "karar": "Kısalsın. Yazı somut bir soruyla açılsın, sözcük ayrımı onun ardında iki cümle olarak kalsın.",
+   "neden": "Yazı iki eski yazıyı anıp sözcük ayırarak başlıyor; okur ne öğreneceğini bilmeden terim ayıklıyor. Önceki yazı “bu dosyayı kim okuyabilir?” diye bitmişti ve bu soru burada hiç sorulmuyor. Açılış oradan gelebilir: Ayşe raporun iznini kaldırıyor, dosyayı önceden açmış olan Barış okumayı sürdürüyor. Neden? Ayrım silinmemeli, BOUN 30 onu burada bekliyor."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "İki farklı “güvenlik”, 2. paragraf",
+   "alinti": "Ayrımı bir kez daha söylemek gerekiyor, çünkü aynı Türkçe sözcük iki farklı kavramı adlandırıyor",
+   "karar": "Çıksın.",
+   "neden": "Bir önceki cümle aynı ayrımı yapıyor. Yeni olan iki İngilizce ad da tanımların yanında zaten var."
+  },
+  {
+   "tur": "giris_hatirlatmasi",
+   "yer": "Koruma alanı, 1. paragraf",
+   "alinti": "İşletim sistemi makalesinde iki ayrıcalık düzeyi tanımlamıştık: kullanıcı kipi ve çekirdek kipi.",
+   "karar": "Kalsın.",
+   "neden": "Tek cümle ve hemen genelleştirilecek tanıma bağlanıyor; okurun o anda ihtiyacı olan bilgi bu."
+  },
+  {
+   "tur": "kutu",
+   "yer": "İki uygulama, “Sesli anlat” kutusu",
+   "alinti": "Erişim matrisi nedir ve iki uygulaması hangi soruda ayrışır? Doksan saniye.",
+   "karar": "Çıksın.",
+   "neden": "182 kelimelik cevap üstündeki iki bölümün yeniden yazımı; “devasa ve neredeyse boş” gerekçesi burada da hatalı. Gövdede olmayan tek ayrıntı öznenin kullanıcı ya da süreç olabilmesi; o, matrisin tanımına geçsin."
+  },
+  {
+   "tur": "gereksiz_tarihce",
+   "yer": "Dokuz bit, 1. paragraf",
+   "alinti": "doğuş hikâyesi mühendislik dersi taşır. Bell Labs'te kalıcı depolama pahalıydı",
+   "karar": "Kısalsın ve düzelsin; öykü bütünüyle de çıkabilir.",
+   "neden": "Dönem belgeleri öyküyle tutmuyor ve ders için gerekmiyor. Sıkıştırmanın gerekçesi iki kazançtan kurulur: sabit boy inode'a sığar, taranacak liste kalmaz."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Linux somutlaması, 1. paragraf",
+   "alinti": "Şimdi somutlayalım, çünkü Linux ikisini de kullanıyor ve nerede hangisini kullandığı tam olarak yukarıdaki takasla açıklanıyor.",
+   "karar": "Çıksın.",
+   "neden": "Bölümün sonucunu gerekçesiz söylüyor. Bölüm doğrudan Barış'ın `open()` çağrısıyla başlayabilir."
+  },
+  {
+   "tur": "yapay_merak",
+   "yer": "Linux somutlaması, 3. paragraf",
+   "alinti": "Kritik nokta şu: sonraki her read() ve write() çağrısında izin bitlerine bir daha bakılmaz.",
+   "karar": "“Kritik nokta şu” çıksın, cümle koşuluyla kalsın.",
+   "neden": "Önemini duyuru değil, ardından gelecek örnek göstermeli: izin kaldırılır, açık dosya okunmaya devam eder."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Linux somutlaması, “Bu tasarım” paragrafının sonu",
+   "alinti": "Şekil 2 hem dokuz bitin yerleşimini hem de bu iki aşamalı akışı gösteriyor.",
+   "karar": "Kalsın, bir okuma yönü versin.",
+   "neden": "Şekle gönderme gerekli. “Barış'ın hangi üçlüye düştüğünü izle” gibi bir iş verirse şekil karara bağlanır."
+  },
+  {
+   "tur": "yapay_merak",
+   "yer": "Linux somutlaması ve Dokuz bit; üç ayrı paragraf başı",
+   "alinti": "Bir ayrıntı daha: giriş başarısız olduğunda sistem kullanıcı adının mı parolanın mı yanlış olduğunu söylemez",
+   "karar": "“Bir ayrıntı daha”, “Son bir bağlantı” ve “Bir eksen daha var” çıksın; içerikler ait oldukları yere yerleşsin.",
+   "neden": "Bu sözler, paragrafların birbirine bağlanmadığı yerleri örtüyor. Giriş iletisi girişin anlatıldığı yere, sürücü paragrafı düzenek ekonomisine, isteğe bağlı ve zorunlu denetim ayrımı “tabloyu kim değiştirebilir?” sorusuna ait."
+  },
+  {
+   "tur": "kutu",
+   "yer": "Linux somutlaması, “Sesli anlat” kutusu",
+   "alinti": "Linux'ta bir dosyaya erişim denetimi ne zaman ve kaç kez yapılır? Doksan saniye.",
+   "karar": "Çıksın; sorusu bölümün sorusu olsun, son cümlesi gövdeye taşınsın.",
+   "neden": "176 kelimenin tek yeni bilgisi son cümlede: izin değişikliği açık tanıtıcıyı geri almıyor. Fikrin sınırı bu olduğu için kutuda kalamaz."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Faz D sentezi, 1. paragraf",
+   "alinti": "İşletim sistemleri fazını açarken üç iş saymıştık: sanallaştırma, eşzamanlılık, kalıcılık.",
+   "karar": "Kısalsın: ikinci paragraf, düzeltilmiş hâliyle, bölümü tek başına taşısın.",
+   "neden": "Korumanın üç işin her birinde nerede durduğunu söyleyen paragraf işe yarıyor; onu duyuran paragraf yalnız hatırlatma. “Faz D” sözü okura bir şey demiyor."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Faz D sentezi, 3. paragraf",
+   "alinti": "Dört soruyu birlikte cevaplayabiliyorsan Faz D'yi savunabilirsin: bu makine kime ait",
+   "karar": "Çıksın.",
+   "neden": "Dört başlığı yeniden sayıyor, bir sonuç ya da alıştırma getirmiyor."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Mülakatta nasıl görünür, 2. paragraf",
+   "alinti": "Altı tipik hata var. Korumayla güvenliği eşitlemek — koruma iç düzenek, güvenlik dış tehdit modelidir.",
+   "karar": "Çıksın; yerine üç parçalı çözümlü soru gelsin.",
+   "neden": "Altı maddenin altısı da gövdede söylenmiş, dördüncüsü iki yerde de yanlış. Kimlik doğrulama ile yetkilendirme ayrımı gövdede zaten duruyor."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Mülakatta nasıl görünür, 3. paragraf",
+   "alinti": "İngilizce karşılıklar hazır olmalıdır: protection, security, confidentiality, integrity, availability, threat model",
+   "karar": "Çıksın; eksik karşılıklar terimin ilk geçtiği yere parantezle girsin.",
+   "neden": "24 karşılığın 20'si gövdede terimin yanında var. Gövdede olmayanlar: economy of mechanism, fail-safe defaults, threat model, permission bits."
+  },
+  {
+   "tur": "sirada_ne_var",
+   "yer": "Sırada ne var",
+   "alinti": "Faz D burada bitiyor. Dört fazdır aynı alışkanlığı kurduk: bir iddiayı koşuluyla ve modeliyle söylemek.",
+   "karar": "Çıksın ya da tek cümleye insin.",
+   "neden": "Üç paragraflık borç listesi Olasılık yazısının girişinde neredeyse aynı sözlerle yeniden geliyor ve bu yazının konusundan doğmuyor. Geçiş istenirse buradan çıkan bir soru yeter: bir parolanın ortalama kaç tahminde bulunacağını söylemek için neyi varsaymak gerekir?"
+  }
+ ],
+ "sekiller": [
+  {
+   "ad": "erisim-matrisi.svg",
+   "ogrettigi": "Aynı küçük tablonun sütununu saklayınca dosyanın yanındaki liste, satırını saklayınca kişinin anahtarlığı çıkıyor; alttaki iki satır hangi sorunun hangisinde ucuz olduğunu söylüyor.",
+   "kusur": "Ortak hücre (Barış, rapor) yalnız satırın rengini taşıyor; iki kutuda birden bulunduğu görünmüyor. Dosyaların sahibi yazmadığı için tablo dokuz bite çevrilemiyor. Alt metin 177 kelime."
+  },
+  {
+   "ad": "open-cagrisinda-koruma.svg",
+   "ogrettigi": "Dokuz bitin üç sınıfa nasıl dağıldığını ve izin bitlerine yalnız `open()` sırasında bakıldığını, okuma ve yazmanın oraya dönmediğini.",
+   "kusur": "Hangi üçlünün seçildiği ve yoldaki dizinlerin geçiş izni yok. “Sahip” üstte dosyanın sahibi, altta sürecin kullanıcısı. Alt satır açılış kipini atlıyor. Kaydın programa küçük bir sayı olarak döndüğü yazmıyor. Alt metin 169 kelime."
+  }
+ ],
+ "iyi_calisan": [
+  "Sütunu saklarsan liste, satırı saklarsan anahtarlık. Fedai ve anahtar benzetmesi iki yapıyı da tek bakışta kuruyor, Şekil 1 aynı üç kişiyle gösteriyor. Yazının omurgası bu, bozulmasın.",
+  "Dört soruluk karşılaştırma: kim erişir, neye erişir, izin nasıl geri alınır, yetkisi kısılmış çocuk nasıl yaratılır. Farkı tanımla değil yapılacak işle anlatıyor; OSTEP'in ve ders kitabının karşılaştırmasıyla tutuyor.",
+  "Koruma ile güvenliği ayıran iki soru: içeride hangi özne hangi nesneye erişebilir, dışarıda saldırgan neyi deneyebilir.",
+  "Bellek erişiminde ilke ile düzenek ayrımı: “her erişimde denetle” kuralını MMU'nun donanımda yürütmesi. `open()` ile yapılacak karşılaştırma için hazır bir zemin.",
+  "İzinlerin inode'un içinde durması ve bu yüzden ek disk erişimi gerekmemesi. Dosya Sistemleri yazısındaki sayımla doğrulanıyor.",
+  "İki aşama fikri: açılışta liste, sonra çekirdekte tutulan kayıt. Ders kitabının slaytları da aynı birleşimi anlatıyor. Kaydın yalnız açılan dosyalar için kurulması, anahtarlığın neden kısa kaldığını iyi açıklıyor.",
+  "Ayrıcalık yükseltmenin iki yüzünün aynı yerde durması: parola değiştiren program buna muhtaç, saldırgan da aynı yolu arıyor.",
+  "X, Y, Z yeteneklerinden yalnız ikisini devreden ebeveyn: en az ayrıcalığı somut yapan örnek.",
+  "Başarısız girişte hangisinin yanlış olduğunun söylenmemesi: tek cümlede bir güvenlik kararı ve gerekçesi.",
+  "Monolitik çekirdekte sürücülerin çekirdek ayrıcalığıyla çalışması gözlemi. Oran koşuluyla verilse de çıkarılsa da düşünce kalsın.",
+  "Availability için seçilen Türkçe sözcüğün gerekçesini açıkça yazan terim notu."
+ ],
+ "ozet_notu": {
+  "cekirdek": [
+   "Kimin neye ne yapabileceği bir tabloya yazılabilir: satırda kullanıcı, sütunda dosya, hücrede izin. Satır bir kişinin bütün izinleridir, sütun bir dosyaya dokunabilen herkestir. Yazılmamış hücre “izin yok” demektir.",
+   "Tablo bütün hâlinde durmaz, parçalanır. Sütunu dosyanın yanında saklayan, “buna kim erişir?” sorusunu tek yerde cevaplar ve izni tek yerden siler; bir kişinin neye eriştiğini bulmak için bütün listeleri tarar. Satırı kişiye veren, anahtar dağıtmış olur: kişinin neye eriştiği hemen görünür, ama izni geri almak dağıtılmış anahtarları bulmayı ister.",
+   "UNIX dosyanın listesini dokuz bite indirir: sahip, dosyanın tek grubu ve geri kalan herkes için ayrı ayrı oku, yaz, çalıştır. Grup, bir kez yazılıp çok dosyada kullanılan bir kişi listesidir. Birkaç kişiye ya da herkese açık dosyalar böyle ucuza yazılır ve izin, zaten okunan inode'un içine sığar.",
+   "Dosya açılırken bu üçlülerden yalnız biri kullanılır: sahipsen sahibinki, değilsen ve gruptaysan grubunki, ikisi de değilse sonuncusu. Yoldaki her dizinde de geçiş izni aranır. İstenen iş seçilen üçlüde yoksa açılış reddedilir.",
+   "İzin çıkarsa çekirdek bir kayıt kurar: hangi dosya, hangi iş için açıldı. Programa bu kaydı gösteren küçük bir sayı verir. Sayıyı bilmek başkasına yaramaz, çünkü her sürecin sayısı yalnız kendi tablosunda aranır ve tablo çekirdektedir.",
+   "Sonraki okuma ve yazmalar izin bitlerine dönmez, kayda bakar: böyle bir kayıt var mı, bu iş için mi açılmış? Böylece yol her seferinde yeniden yürünmez. Bunun bedeli, izin sonradan kaldırılsa bile açık dosyanın çalışmaya devam etmesidir. Erişimi o anda kesmek için dosyayı açık tutan süreci sonlandırmak gerekir.",
+   "Demek ki Linux iki yapıyı birlikte kullanıyor: açılışta dosyanın yanındaki liste, sonrasında sürecin elindeki anahtar. Bir izin değişikliğinin kimi ne zaman etkileyeceğini söylemek için hangisine bakıldığını sormak yeter.",
+   "Bütün bunlar sürecin kimliğine dayanır. Kimliği giriş programı bir kez yazar, sonraki süreçler miras alır. Kimlik yanlışsa denetimlerin hepsi doğru çalışır ve yanlış kişiye izin verir."
+  ],
+  "ornek": "Ayşe'nin `rapor` dosyası: kipi 640, grubu {Barış, yedek}. Barış okumak ve yazmak için açmak ister; grup üçlüsü yalnız okumaya izin verdiği için reddedilir. Yalnız okumak için açar ve 3 numarasını alır. Ayşe kipi 600 yapar. Barış 3 numarayla okumayı sürdürür; dosyayı kapatıp yeniden açmak istediğinde reddedilir. Tek örnek tabloyu, dokuz biti, tek üçlü kuralını, açılış kaydını ve bedelini birlikte taşıyor. Kişiler Şekil 1'dekilerle aynı. Özete girmeden önce tam metne eklenmeli.",
+  "sinir": "İzin kaldırıldığı anda erişimin de kesilmesi gerekiyorsa açılıştaki tek denetim yetmez. Ağ üzerindeki dosyada (NFS) sunucu her istekte yeniden denetler; SELinux, etiket ya da kural değişmişse açık dosyada da yeniden bakar. Sahip dışında ikiden çok ayrı hak gerekiyorsa dokuz bit yetmez, genel bir liste gerekir. Süper kullanıcı dokuz bite takılmaz. Kimlik çalınmışsa ya da çekirdek ele geçirilmişse tablonun hiçbir biçimi korumaz.",
+  "sonrakine_birak": "Olasılık yazısı beklenen değeri ve “ortalama” sözünün dayandığı dağılımı tanımlayacak. Özet bir parolanın “ortalama” kaç tahminde bulunacağını söylemesin, üst sınırla yetinsin (bir milyon sözcük için en çok bir milyon deneme). Açık dosyanın çocuk sürece geçmesinin çıktı yönlendirmede nasıl kullanıldığı ve bellek bölgelerinin izinleri C ve Bellek yazısının; burada yalnız kaydın devredilebildiği söylensin."
+ },
+ "engeller": [
+  "Bu makinede Linux çekirdeği yok (WSL ve docker kurulu değil). Linux davranışı kılavuz sayfalarından ve Linux 7.4 kaynak kodundan okundu; denemeler Git Bash öykünmesinde ve Windows dosya tutamacıyla yapıldı. NFS ve SELinux davranışı denenmedi.",
+  "Silberschatz kitabının 16. ve 17. bölüm metni açık değil; kitabın sitesindeki içindekiler tablosu ve resmî slaytlar okundu.",
+  "Bölümün sınav sayfaları alt konu, örnek soru ya da sınav dili vermiyor; önerilen yazılı sorular katalog cümlesine ve ders kitabının slaytlarına dayanıyor.",
+  "Dokuz bitlik düzenin tam ne zaman geldiği bulunamadı: 15 Mart 1972 kılavuzunda yok, 20 Ağustos 1973 kılavuzunda var."
+ ]
+}

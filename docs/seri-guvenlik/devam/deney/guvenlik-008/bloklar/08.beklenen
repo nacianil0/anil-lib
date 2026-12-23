@@ -1,0 +1,8 @@
+8023fd7 refs/remotes/origin/feature/fatura-kdv-oran@{0}: update by push
+a578de5 refs/remotes/origin/feature/fatura-kdv-oran@{1}: fetch -q: fast-forward
+b2dff87 refs/remotes/origin/feature/fatura-kdv-oran@{2}: update by push
+49e55e1 gelistirici-b: fatura: KDV için test
+8023fd7 gelistirici-a: fatura: KDV satırını oran bazında göster
+ac8d84d gelistirici-a: fatura: PDF şablonu ve KDV satırı
+To …/origin.git
+   8023fd7..49e55e1  feature/fatura-kdv-oran -> feature/fatura-kdv-oran

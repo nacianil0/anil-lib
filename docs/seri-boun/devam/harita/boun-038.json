@@ -1,0 +1,1341 @@
+{
+ "seri": "boun",
+ "sira": 38,
+ "slug": "c-ve-bellek-sistem-programlama-penceresi",
+ "fikir": "C'de işaretçi yalnızca bir adrestir: oraya yazılıp yazılamayacağını sayfanın izni, onu izlemenin bedelini verinin dizilişi, ne zamana kadar geçerli kalacağını belleği ayıran belirler; fork'un kopyayı ilk yazmaya kadar erteleyebilmesi de aynı izin bitine dayanır.",
+ "gecersiz_kilan": "Sayfa iznini denetleyen donanımı olmayan bir işlemcide yanlış yazma yakalanamaz ve fork böyle ucuzlatılamaz; donanım olsa bile süreç, çatallandıktan sonra belleğinin çoğuna yazıyorsa kopya yapılmış olur, yalnızca gecikmiştir.",
+ "soru": "C programının elindeki bir adresin arkasında ne var: oraya yazınca ne olur, onu izlemek kaça mal olur ve gigabaytlık bir süreç fork edilince bellek gerçekten kopyalanır mı?",
+ "cevap": "Adresin arkasında izinleri olan bir sayfa ile bir önbellek satırı vardır: izin yoksa donanım yazmayı durdurur, veri saçılmışsa her adım ana belleğe iner. fork veri sayfalarını kopyalamaz; paylaştırıp yazmaya kapatır ve yalnız yazılanı kopyalar, ama sayfa tablosunu yine kurar (1 GiB için yaklaşık 2 MiB).",
+ "terimler": [
+  {
+   "terim": "adres uzayı düzeni",
+   "is": "Sürecin kodunun, verisinin, heap'inin ve yığınının hangi adreslerde durduğunu ve hangi bölgeye ne yapılabileceğini gösterir.",
+   "kritik": true
+  },
+  {
+   "terim": "kod bölgesi (text segment)",
+   "is": "Programın komutlarını tutar; okunur ve çalıştırılır ama yazılamaz, böylece hatalı bir yazma komutları bozamaz.",
+   "kritik": true
+  },
+  {
+   "terim": "ilklenmiş veri (statik veri)",
+   "is": "Genel ve static değişkenleri program boyunca tutar; yazıda yalnız şekilde etiket olarak geçiyor, metinde açıklanmıyor.",
+   "kritik": true
+  },
+  {
+   "terim": "yığın belleği, otomatik bellek",
+   "is": "Fonksiyonun yerel değişkenlerine yer verir; fonksiyon dönünce yer kendiliğinden geri alınır.",
+   "kritik": true
+  },
+  {
+   "terim": "heap bölgesi",
+   "is": "Programın çalışırken isteyip kendi eliyle geri verdiği belleğin alındığı yerdir; aynı adlı veri yapısıyla ilgisi yoktur.",
+   "kritik": true
+  },
+  {
+   "terim": "koruma sayfası (guard page)",
+   "is": "Yığının sınırına konan erişilmez sayfadır; yığın taşınca komşu veriyi bozmak yerine sayfa hatası doğurur.",
+   "kritik": true
+  },
+  {
+   "terim": "trambolin",
+   "is": "xv6'da çekirdeğe giriş ve çıkış kodunun durduğu sayfadır; yazıda açıklanmıyor ve hiçbir adımda kullanılmıyor.",
+   "kritik": false
+  },
+  {
+   "terim": "malloc ve free",
+   "is": "Program çalışırken heap'ten yer alan ve o yeri kütüphaneye geri veren iki fonksiyondur.",
+   "kritik": true
+  },
+  {
+   "terim": "sarkan işaretçi (dangling pointer)",
+   "is": "Ömrü bitmiş bir yeri hâlâ gösteren adrestir; program bir süre doğru çalışıyor görünebildiği için tehlikelidir.",
+   "kritik": true
+  },
+  {
+   "terim": "başlık bloğu (header block)",
+   "is": "Ayrılan bloğun hemen önünde durur ve boyutunu taşır; free kaç bayt geri aldığını oradan okur.",
+   "kritik": true
+  },
+  {
+   "terim": "sihirli sayı",
+   "is": "Başlığın bozulup bozulmadığını anlamak için oraya yazılan bilinen değerdir.",
+   "kritik": false
+  },
+  {
+   "terim": "tampon taşması (buffer overflow)",
+   "is": "Ayrılan yerin dışına yazmaktır; taşan baytlar komşu veriyi ya da ayırıcının kayıtlarını bozar.",
+   "kritik": true
+  },
+  {
+   "terim": "bellek sızıntısı (memory leak)",
+   "is": "Geri verilmeyen belleğin birikmesidir; uzun süre çalışan programı belleksiz bırakır.",
+   "kritik": true
+  },
+  {
+   "terim": "iki kez serbest bırakma (double free)",
+   "is": "Aynı bloğu ikinci kez free'ye vermektir; ayırıcının kayıtlarını bozar.",
+   "kritik": false
+  },
+  {
+   "terim": "geçersiz serbest bırakma (invalid free)",
+   "is": "free'ye malloc'tan gelmeyen bir adres vermektir; kütüphane orada olmayan bir başlığı okumaya kalkar.",
+   "kritik": false
+  },
+  {
+   "terim": "brk, sbrk ve mmap",
+   "is": "malloc'un çekirdekten toptan bellek almak için kullandığı çağrılardır.",
+   "kritik": false
+  },
+  {
+   "terim": "kütüphane çağrısı",
+   "is": "Çekirdeğe girmeden sürecin kendi kodunda biten çağrıdır; malloc'u sistem çağrısından ayırır.",
+   "kritik": true
+  },
+  {
+   "terim": "fork",
+   "is": "Çağıran sürecin ayrı bellekli bir kopyasını yaratır ve iki süreçte birden döner.",
+   "kritik": true
+  },
+  {
+   "terim": "ebeveyn ve çocuk süreç",
+   "is": "fork'u çağıran süreç ile ondan doğan süreçtir; fork'un döndürdüğü değer hangisinde olduğunu söyler.",
+   "kritik": true
+  },
+  {
+   "terim": "exec",
+   "is": "Yeni süreç yaratmadan sürecin içindeki programı değiştirir; başarılı olursa eski programa dönmez.",
+   "kritik": true
+  },
+  {
+   "terim": "wait",
+   "is": "Ebeveyni çocuk bitene kadar bekletir ve çocuğun çıkış kodunu verir.",
+   "kritik": true
+  },
+  {
+   "terim": "çıktı yönlendirme",
+   "is": "Programın ekrana yazdığını, programa dokunmadan dosyaya götürür; fork ile exec'in ayrı olmasının işe yaradığı ilk yerdir.",
+   "kritik": true
+  },
+  {
+   "terim": "kopyalarken yazma (copy-on-write)",
+   "is": "Sayfaları iki sürece paylaştırıp yazmaya kapatır, kopyayı ilk yazmaya kadar erteler.",
+   "kritik": true
+  },
+  {
+   "terim": "başvuru sayısı",
+   "is": "Bir fiziksel sayfayı kaç sayfa tablosunun gösterdiğini tutar; sayı 1 ise kopyaya gerek yoktur, 0 olunca sayfa boşalır.",
+   "kritik": true
+  }
+ ],
+ "dayandigi_terimler": [
+  {
+   "terim": "adres uzayı",
+   "nerede": "BOUN 27"
+  },
+  {
+   "terim": "süreç, iş parçacığı ve yığının paylaşılmaması",
+   "nerede": "BOUN 27"
+  },
+  {
+   "terim": "zombi (yazıda anılmıyor ama wait'i açıklamak için gerekiyor)",
+   "nerede": "BOUN 27, satır 55"
+  },
+  {
+   "terim": "belirsizlik (indeterminate)",
+   "nerede": "BOUN 27, satır 117"
+  },
+  {
+   "terim": "argüman sayısı ve dizisi (argc, argv)",
+   "nerede": "BOUN 27, satır 37"
+  },
+  {
+   "terim": "çizelgeleyici",
+   "nerede": "BOUN 28; adı BOUN 27'de geçiyor"
+  },
+  {
+   "terim": "tuzak, istisna ve kullanıcı kipi",
+   "nerede": "BOUN 26"
+  },
+  {
+   "terim": "sistem çağrısı ile fonksiyon çağrısının farkı",
+   "nerede": "BOUN 26, satır 57"
+  },
+  {
+   "terim": "sayfa, sayfa çerçevesi ve sayfa tablosu",
+   "nerede": "BOUN 32"
+  },
+  {
+   "terim": "koruma bitleri",
+   "nerede": "BOUN 32"
+  },
+  {
+   "terim": "bölütleme hatası",
+   "nerede": "BOUN 32, satır 49"
+  },
+  {
+   "terim": "sayfa hatası ve talep sayfalama",
+   "nerede": "BOUN 33; sayfa hatasını yalnız yasal erişim için tanımlıyor"
+  },
+  {
+   "terim": "önbellek satırı, isabet, ıska ve çevrim",
+   "nerede": "BOUN 37"
+  },
+  {
+   "terim": "donanımın ön getirmesi",
+   "nerede": "acilmamis; BOUN 33 yalnız işletim sisteminin sayfa getirmesini anlatıyor"
+  },
+  {
+   "terim": "en az ayrıcalık ilkesi",
+   "nerede": "BOUN 35, satır 35"
+  },
+  {
+   "terim": "dosya tanıtıcısı",
+   "nerede": "BOUN 35, adı BOUN 27'de; 0, 1 ve 2 numaraları acilmamis"
+  },
+  {
+   "terim": "kabuk (shell)",
+   "nerede": "acilmamis; BOUN 35 açıklamadan kullanıyor"
+  },
+  {
+   "terim": "null işaretçi",
+   "nerede": "acilmamis; seride ilk kez burada geçiyor"
+  },
+  {
+   "terim": "hizalama",
+   "nerede": "acilmamis"
+  },
+  {
+   "terim": "tanımsız davranış",
+   "nerede": "acilmamis"
+  },
+  {
+   "terim": "işaretçi, dizi ve bağlı liste",
+   "nerede": "BOUN 10"
+  },
+  {
+   "terim": "Θ(n) ve büyük O",
+   "nerede": "BOUN 17"
+  },
+  {
+   "terim": "meta veri",
+   "nerede": "BOUN 34"
+  },
+  {
+   "terim": "günlükleme",
+   "nerede": "acilmamis; ancak bir sonraki yazıda, BOUN 39'da kuruluyor"
+  },
+  {
+   "terim": "C'nin işaretçi yazımı (int *p, &x, *p) ve sizeof",
+   "nerede": "acilmamis; seride C kodu bulunan tek yazı bu"
+  },
+  {
+   "terim": "sonlandırıcı karakter (C dizgisinin sonundaki 0 baytı)",
+   "nerede": "acilmamis"
+  },
+  {
+   "terim": "çağrı yığını",
+   "nerede": "BOUN 10, satır 83; bellekteki yeri BOUN 27, satır 33"
+  }
+ ],
+ "gonderme_yapanlar": [
+  {
+   "yazi": "40",
+   "ne_ariyor": "Yer ayıranın ve geri alanın yığında derleyici, heap'te programcı, sayfa düzeyinde çekirdek olduğu ayrımı. “İki refleks: erişim deseni ve katman” bölümü (satır 105) bunu bu yazıya dayandırıyor.",
+   "korunacak_yer": "“Mülakatta nasıl görünür” bölümündeki “kim ayırıyor, kim serbest bırakıyor” paragrafı. “Yığın mı, heap mi” bölümüne taşınabilir ama üç katman da kalmalı."
+  },
+  {
+   "yazi": "37",
+   "ne_ariyor": "Kapanışı bu yazıya beş konu bırakıyor: adres uzayının düzeni, işaretçinin maliyeti, malloc ile free, süreç yaratan çağrılar, kopyalarken yazma.",
+   "korunacak_yer": "Beş konunun beşi. Tablodaki 3 ve 240 çevrim ile 64 baytlık satır da kalmalı; iki yazı aynı sayıları kullanıyor."
+  },
+  {
+   "yazi": "1",
+   "ne_ariyor": "Seri planında Faz E'nin içinde “C ve bellek” başlığı.",
+   "korunacak_yer": "Yazının başlığı ve sırası."
+  }
+ ],
+ "gondermeler": [
+  {
+   "hedef": "37 (Bilgisayar Organizasyonu)",
+   "ne_ariyor": "“Çevrim tabloları, eşleme düzenleri, ölçülmüş kıyaslar” ve 3 ile 240 çevrim",
+   "hedefte": "var",
+   "not": "Tablo orada: üreticinin Pentium M için açıkladığı değerler (satır 49), 2007 tarihli oldukları da yazılı (satır 53), kaynağı Drepper. Bu yazıda ne tarih ne kaynak var."
+  },
+  {
+   "hedef": "27 (Süreçler ve İş Parçacıkları)",
+   "ne_ariyor": "Adres uzayının “sürecin gördüğü bellek” diye tanımlanması",
+   "hedefte": "kismen",
+   "not": "Tanım var ama sözü başka: “Sürecin adresleyebildiği belleğe adres uzayı (address space) denir”. Tırnak içindeki ifade orada geçmiyor; tırnak kalksın ya da asıl cümle alınsın."
+  },
+  {
+   "hedef": "32 (Bellek Yönetimi)",
+   "ne_ariyor": "Adres uzayının sayfa tablosuyla fiziksel belleğe bağlanması; sayfa tablosu ve izin bitleri",
+   "hedefte": "var",
+   "not": "Koruma bitleri ve bölütleme hatası da orada. Fiziksel sayfanın adı orada “sayfa çerçevesi”, burada “fiziksel sayfa”."
+  },
+  {
+   "hedef": "35 (Koruma, Güvenlik ve Linux)",
+   "ne_ariyor": "En az ayrıcalık ilkesi",
+   "hedefte": "var",
+   "not": "Satır 35. Aynı yazının 94. satırı giriş programını anlatıyor: süreç çatallar, kimliğini değiştirir, kabuğu çalıştırır. fork ile exec arasındaki boşluğun ikinci örneği olarak kullanılabilir."
+  },
+  {
+   "hedef": "13 (Heap ve Öncelik Kuyruğu)",
+   "ne_ariyor": "Heap sözcüğünün veri yapısı adı olarak yerleşmesi",
+   "hedefte": "var",
+   "not": "İki anlamı ayıran uyarı seride ilk kez bu yazıda yapılıyor, korunmalı."
+  },
+  {
+   "hedef": "27 (Süreçler ve İş Parçacıkları)",
+   "ne_ariyor": "İş parçacıklarının kodu, heap'i ve açık dosyaları paylaşması, yığını paylaşmaması",
+   "hedefte": "var",
+   "not": "Satır 133, nedeniyle birlikte."
+  },
+  {
+   "hedef": "10 (Diziler, Bağlı Listeler, Yığın ve Kuyruk)",
+   "ne_ariyor": "Dizi ile bağlı liste takası ve maliyetin adım olarak sayılması",
+   "hedefte": "var",
+   "not": "Satır 51 bir adım öteye de gidiyor: dağınık düğümlerin önbellekte kötü davrandığını söylüyor. Bu yazı o cümlenin hesabıdır; bağlanınca gönderme güçlenir."
+  },
+  {
+   "hedef": "34 (Dosya Sistemleri)",
+   "ne_ariyor": "“Meta veri muhasebesinin aynısı”",
+   "hedefte": "kismen",
+   "not": "Dosya başına ödenen meta veri anlatılıyor (satır 67). “Aynısı” fazla: orada kayıt diskte ayrı bölgede durur, burada bloğun içinde. “Benzeri” yeter."
+  },
+  {
+   "hedef": "26 (İşletim Sistemi Nedir)",
+   "ne_ariyor": "Sistem çağrısı ile sıradan fonksiyon çağrısının farkı",
+   "hedefte": "var",
+   "not": "Satır 57: open() da bir fonksiyon çağrısıdır ama içinde tuzak komutu vardır. malloc ile karşılaştırma yerinde."
+  },
+  {
+   "hedef": "27 (Süreçler ve İş Parçacıkları)",
+   "ne_ariyor": "Sürecin nasıl yaratıldığının ertelenmiş olması",
+   "hedefte": "yok",
+   "not": "27'de fork, exec ve wait hiç geçmiyor, bir erteleme sözü de yok. Satır 37 programın belleğe nasıl yüklendiğini anlatıyor. 27'nin haritası oraya bir cümle eklenmesini öneriyor; eklenmezse buradaki söz düzelmeli."
+  },
+  {
+   "hedef": "27 (Süreçler ve İş Parçacıkları)",
+   "ne_ariyor": "Belirsizlik tartışması",
+   "hedefte": "var",
+   "not": "Satır 117. Orada iş parçacıklarının ortak veriye karışması anlatılıyor; burada bellek ayrı olduğu için yalnız sıra belirsizdir, değerler değil. Bu fark söylenirse iyi olur."
+  },
+  {
+   "hedef": "33 (Sanal Bellek)",
+   "ne_ariyor": "Kopyalarken yazmanın orada hiç açılmamış olması",
+   "hedefte": "var",
+   "not": "Söz doğru: yalnız Kaynakça'da adı var."
+  },
+  {
+   "hedef": "33 (Sanal Bellek)",
+   "ne_ariyor": "Sayfa hatasının bir tuzak olması, işleyicinin işletim sisteminde durması ve talep sayfalamanın “gerekene kadar erteleme” fikri",
+   "hedefte": "var",
+   "not": "Var, ama 33 sayfa hatasını yasal bir erişim diye tanımlıyor ve “Sayfa hatasını yasadışı erişim sanmak”ı hata sayıyor. Bu yazı ise yasadışı yazmaya sayfa hatası diyor. Köprü gerekli."
+  },
+  {
+   "hedef": "34 (Dosya Sistemleri)",
+   "ne_ariyor": "“Günlükleme ve dayanıklılık” mekanizmalarının elde olması",
+   "hedefte": "kismen",
+   "not": "Dayanıklılık takası ve fsync var, günlükleme yok. Seride ilk kez BOUN 39'da kuruluyor."
+  },
+  {
+   "hedef": "12 (Dengeli Arama)",
+   "ne_ariyor": "“Bir indeks tam olarak nedir” borcu",
+   "hedefte": "kismen",
+   "not": "12'de yalnız bir kutu, veritabanı indekslerinin neden B-ağacı kullandığını soruyor. İndeksin tanımını sonraya bırakan bir söz yok."
+  },
+  {
+   "hedef": "39 (Veritabanları)",
+   "ne_ariyor": "İndeksin ne olduğu, yaprakların neden bağlı olduğu, tam tarama ile indeksin blok maliyeti",
+   "hedefte": "var",
+   "not": "Yaprakları bağlı olan yapı orada B+-ağacı diye ayrılıyor; bu yazı “B-ağacının yaprakları” diyor."
+  },
+  {
+   "hedef": "30 ve 39 (güvenlik ve canlılık)",
+   "ne_ariyor": "Güvenlik ve canlılık ayrımının yalıtım düzeyleri olarak geri gelmesi",
+   "hedefte": "var",
+   "not": "Ayrım 30'un 27. satırında, dönüşü 39'un 122–124. satırlarında."
+  }
+ ],
+ "bosluklar": [
+  {
+   "tur": "mantik_boslugu",
+   "onem": "yuksek",
+   "yer": "Kavramın programcıdaki karşılığı ve bölümler arası geçişler",
+   "alinti": "Bu makalenin işi, işletim sistemi fazında soyut olarak kurduğumuz her kavramın kodda nasıl göründüğünü tek tek eşleştirmek.",
+   "sorun": "Yazı altı konuyu yan yana diziyor: adres uzayı, işaretçinin bedeli, yığın ile heap, free, fork ile exec, kopyalarken yazma. Onları bağlayan fikir hiçbir yerde söylenmiyor; giriş yalnız “eşleştirme” vadediyor. Okur altı ayrı bilgiyle ayrılır. Özeti yazacak kişi de tek bir ilk cümle bulamaz.",
+   "kanit": "Geçişler okundu: bölümler birbirine yalnız fork ile kopyalarken yazma arasında bağlanıyor. Oysa malzeme bağlı: kod sayfasına yazmayı durduran izin biti fork'u da ucuzlatıyor; free'nin okuduğu başlık, küçük düğümün neden 32 bayt tuttuğunu da açıklıyor; düğümlerin bellekte nereye düştüğünü de malloc belirliyor.",
+   "oneri": "Giriş bağı kursun: “C'de elindeki şey çıplak bir adrestir. Adres üç şeyi söylemez: oraya yazabilir misin, onu izlemek kaça mal olur, ne zamana kadar geçerli?” Bölümlerin sırası buna zaten uyuyor: izin (adres uzayı), bedel (dizi ile liste), ömür (yığın, heap, free). Her geçişte bir cümle sıradaki soruyu açsın. fork ile kopyalarken yazma sonda üçünü birleştirsin: aynı adres iki süreçte ayrı sayfaya gidebilir ve bunu ilk bölümdeki izin biti sağlar."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "yuksek",
+   "yer": "Kopyalarken yazma, 2. paragraf",
+   "alinti": "ebeveyn ile çocuk başlangıçta bütün fiziksel sayfaları **paylaşır**, ama her ikisinin sayfa tablosunda bu sayfalar **salt okunur** işaretlenir",
+   "sorun": "“Neden salt okunur?” sorusunun cevabı yok, çünkü fork'un verdiği söz gövdede kurulmamış. Söz şu: çocuk, belleğin o anki hâlinin ayrı bir kopyasını görür; birinin yazdığını öteki görmez. Yazı bunu yalnız “Sesli anlat” kutusunda (“kopyanın kendi adres uzayı”) ve sondaki hata listesinde söylüyor. Sözü bilmeyen okur paylaşımı da yasağı da ezberler, birini ötekinden çıkaramaz.",
+   "kanit": "fork(2), https://man7.org/linux/man-pages/man2/fork.2.html: iki süreç ayrı bellek uzaylarında çalışır, birinin yazması ötekini etkilemez. xv6 kitabı (https://mit-pdos.github.io/xv6-riscv-book/pgfault.html) önce bu sözü koyuyor, sonra düz paylaşımın neden olmayacağını söylüyor: iki süreç ortak yığına ve heap'e yazıp birbirini bozardı. Kendi denemem (GCC 16.2, x86-64 Linux): fork'tan önce x = 100; çocuk x'i 101 yaptı, ebeveyn yine 100 okudu; adres ikisinde de 0x7ffd528b7b1c. Bakılan tarih 23 Aralık 2026.",
+   "oneri": "Bölümü sözle aç; örnek, fork bölümündeki boş dallı kodun yerine gelecek program olsun: “x = 100 iken fork çağrılıyor. Çocuk x'i 101 yapıyor, ebeveyn x'i okuduğunda yine 100 görüyor; üstelik ikisi de x için aynı adresi yazdırıyor. fork'un sözü budur: aynı içerik, ayrı bellek.” Sonra adım: “Kimse yazmadığı sürece gerçek bir kopya ile paylaşılan sayfa birbirinden ayırt edilemez. Söz ilk yazmada bozulur. Çekirdek o anı kaçırmamak için iki tabloda da yazma iznini kaldırır; yazmaya kalkışan süreç sayfa hatasına düşer ve o tek sayfa tam o sırada kopyalanır.”"
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "yuksek",
+   "yer": "Kopyalarken yazma, 2. paragraf (adres uzayı bölümünün 3. paragrafıyla birlikte)",
+   "alinti": "Biri yazmaya kalkıştığında donanım bir sayfa hatası üretir; çekirdeğin tuzak işleyicisi yeni bir fiziksel sayfa ayırır, eskisini oraya kopyalar",
+   "sorun": "Birkaç bölüm önce yazılamaz bir sayfaya yazmak süreci öldürüyordu (“çekirdek süreci öldürür”); burada aynı yazma kopyayla bitiyor. Donanım iki durumda da aynı hatayı verir. Çekirdeğin hangisine nasıl karar verdiği söylenmiyor. Dikkatli okur çelişki görür, dikkatsiz okur fork'tan sonra koda da yazılabildiğini sanır.",
+   "kanit": "MIT 6.1810 kopyalarken yazma ödevi (https://pdos.csail.mit.edu/6.1810/2026/labs/cow.html): baştan salt okunur olan sayfalar, örneğin kod, paylaşımdan sonra da öyle kalır ve onlara yazan süreç öldürülür; hangi girdinin bu iş için kapatıldığını işaretlemek üzere tablodaki boş bitler önerilir. Linux'ta arch/x86/mm/fault.c (access_error) bölgenin kaydına bakar: yazma izni yoksa erişim hatası verir, varsa mm/memory.c'deki do_wp_page kopyalar. Denedim: kod sayfasına yazma “Segmentation fault” ile bitti, fork'tan sonra veriye yazma sorunsuz geçti. Bakılan tarih 23 Aralık 2026.",
+   "oneri": "Adım sırasının ortasına şu eklensin: “Sayfa hatası yalnızca ‘buraya bu işlem için izin yok’ der. Nedenini çekirdek kendi kaydından okur. Kayıtta bölge yazılabilirse izin paylaşım için kaldırılmıştır: sayfa kopyalanır, komut yeniden çalışır. Kayıtta da yazma izni yoksa, örneğin yazılan yer kod bölgesiyse, süreç sonlandırılır.” Adres uzayı bölümündeki “çekirdek süreci öldürür” cümlesi de bu karara bağlansın."
+  },
+  {
+   "tur": "sekil_kusuru",
+   "onem": "yuksek",
+   "yer": "Bir sürecin adres uzayı düzeni, Şekil 1",
+   "alinti": "Şekil 1 bir sürecin kullanıcı adres uzayını klasik sırasıyla gösteriyor; izin etiketleri, tek sayfalık yığın ve trambolin bir eğitim işletim sisteminden (xv6) alınmıştır",
+   "sorun": "Şekil iki sistemi karıştırıyor ve çizilen düzen ikisinde de yok: sıra Linux'un (yığın tepede, altında boşluk), tek sayfalık yığın ile trambolin xv6'nın. Üstelik koruma sayfasının gerekçesi kayboluyor. Şekilde onun altında zaten eşlenmemiş boşluk var; koruma sayfası olmasa da taşma orada yakalanırdı. xv6'da yığının altında veri durur, koruma sayfası bu yüzden araya girer. Metin farkı bir cümleyle söylüyor ama okur çizimi hatırlayacak.",
+   "kanit": "kernel/memlayout.h (https://github.com/mit-pdos/xv6-riscv): aşağıdan yukarı kod, veri, sabit boyutlu yığın, heap, …, trapframe, trambolin. kernel/exec.c yığının altındaki ilk sayfayı “stack guard” diye erişilmez yapıyor. Linux'ta denediğim programda (x86-64) kod 0x40138b, veri 0x404088, heap 0x86ba530, yığın 0x7ffe76d2bba8. Bakılan tarih 23 Aralık 2026.",
+   "oneri": "Şekil xv6'nın gerçek düzeniyle yeniden çizilsin: 0'dan yukarı kod, veri, koruma sayfası, bir sayfalık yığın, heap, üstünde boşluk. Yanına ince bir sütun Linux için: kod, veri, heap, boşluk, aşağı büyüyen yığın. Trambolin çıksın; açıklanmıyor ve hiçbir adımda kullanılmıyor. Altyazı: “Yığının hemen altında veri durur; koruma sayfası ikisinin arasına girer.” Alt metin, sağdaki notlar ve metindeki “klasik sırasıyla … alınmıştır” cümlesi birlikte değişsin."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "yuksek",
+   "yer": "Bir sürecin adres uzayı düzeni, 4. paragraf",
+   "alinti": "**Yığın** tek sayfadır ve en üstünde komut satırı argümanlarının metinleri ile onlara işaret eden işaretçi dizisi durur",
+   "sorun": "Genel kural gibi yazılmış, ama tek sayfalık yığın xv6'nın sadeleştirmesidir. Okur 4 KB'lık yığınla çalışan programlar hayal eder. Şekil de kendisiyle çelişiyor: aynı kutuda hem “tek sayfa” hem “aşağı büyür” yazıyor. Gerçek bir sistemde sonsuz özyineleme bir sayfadan sonra değil, binlerce çağrıdan sonra durur.",
+   "kanit": "xv6 kitabı 3.6 (https://mit-pdos.github.io/xv6-riscv-book/mem.html): “The stack is a single page”; aynı bölüm gerçek sistemlerin yığın taşınca kendiliğinden bellek ekleyebileceğini söylüyor. Linux çekirdeği include/uapi/linux/resource.h: _STK_LIM 8 MB; kernel-parameters belgesi: stack_guard_gap varsayılanı 256 sayfa. Denedim: yığın sınırı 8192 KiB, her çağrısı yaklaşık 1 KB tutan özyineleme 8.057 çağrı sonra “Segmentation fault” ile bitti. Bakılan tarih 23 Aralık 2026.",
+   "oneri": "“Yığın aşağı doğru büyür. Ders sistemi xv6 ona tek bir sayfa verir; Linux'ta sınır çoğu zaman 8 MB'tır ve kullanıldıkça sayfa eklenir. Sınırın altında erişime kapalı bir koruma bölgesi durur. Sonsuz özyineleme oraya basınca sayfa hatası doğar ve süreç durur; komşu veri bozulmaz.” argv metinleri ile “main az önce çağrılmış gibi” ayrıntısı çıksın, bundan sonra hiçbir yerde kullanılmıyor."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "yuksek",
+   "yer": "Kopyalarken yazma, 1. paragraf",
+   "alinti": "`fork()` bir kopya yaratıyorsa, gigabaytlık bir sürecin çatallanması gigabaytlık bir kopyalama demek midir?",
+   "sorun": "Soru yarım cevaplanıyor. Veri sayfaları kopyalanmaz, ama çocuğun kendi sayfa tablosu olmak zorunda ve o tablo her fork'ta kurulur. Okur “fork her boyda bedava” diye ayrılır. Oysa süre süreçle birlikte uzar. Şekil 2'nin üst satırı da (“çatallama kopyalamaz”) aynı izlenimi veriyor.",
+   "kanit": "1 GiB ÷ 4 KiB = 262.144 girdi; girdi başına 8 bayttan 2.097.152 bayt = 2 MiB, yani belleğin 512'de biri. fork(2), NOTES: kopyalarken yazmada kalan bedel, ebeveynin sayfa tablolarının kopyalanması ve çocuğun görev kaydıdır. Redis belgesi (https://redis.io/docs/latest/operate/oss_and_stack/management/optimization/latency/) aynı hesabı 24 GB için yapıp 48 MB buluyor; 6,1 GB'lık süreçte ölçülen fork süresi 80 ms. Bakılan tarih 23 Aralık 2026.",
+   "oneri": "Soru hesapla kapansın: “Hayır. 1 GiB'ta 4 KiB'lık 262.144 sayfa vardır ve bunlar kopyalanmaz. Kopyalanan, sayfa tablosudur: 262.144 girdi × 8 bayt = 2 MiB. Az ama bedava değil; 24 GB kullanan bir süreçte tablo 48 MB olur ve fork gözle görülür biçimde uzar.” Şekil 2'nin birinci aşamasındaki nota “kopyalanan: sayfa tablosu” eklensin, üst satır “çatallama veri sayfalarını kopyalamaz” olsun."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "yuksek",
+   "yer": "İşaretçinin gerçek maliyeti, tablodan sonraki paragraf",
+   "alinti": "bağlı listede ise bir sonraki adresi öğrenmek için o anki düğümü okumak gerekir — kovalama, ön getirmeyi imkânsız kılar",
+   "sorun": "Suçlu yanlış gösteriliyor. Yavaşlığın kaynağı işaretçi izlemek değil, düğümlerin belleğe saçılmış olması. Düğümler art arda duruyorsa aynı liste de satırları paylaşır ve donanım sıradaki satırı getirebilir. Okur “bağlı liste her zaman on üç kat yavaştır” sonucuna varır; düğümleri tek bir blokta tutmanın neden işe yaradığını açıklayamaz.",
+   "kanit": "Drepper, 3.3.2 (https://people.freebsd.org/~lstewart/articles/cpumemory.pdf, s. 20–23) bağlı listeyi ölçüyor: düğümler sıralı dizilince ön getirme sayesinde 9 çevrim, rastgele dizilince 450 çevrim ve üstü. Yazının kendi varsayımlarıyla art arda duran 16 baytlık düğümler: 250.000 ıska, 750.000 isabet, 62.250.000 çevrim; dizinin 3,49 katı. Kendi ölçümüm (Node, bir milyon eleman, tek makine, yalnız yön için): art arda liste dizinin yaklaşık 4 katı, saçılmış liste 100 katından fazla. Bakılan tarih 23 Aralık 2026.",
+   "oneri": "Tabloya üçüncü satır gelsin: “Bağlı liste, art arda | 250.000 | 750.000 | 62.250.000”. Altındaki paragraf: “Demek ki pahalı olan işaretçi değil, düğümlerin saçılmış olması. Art arda duran düğümlerde fark 3,5 kata iner; donanım sıradaki satırı önceden getirebildiğinde daha da azalır. Drepper böyle bir listede düğüm başına 9 çevrim, saçılmış listede 450'den fazla ölçtü. Farklı zamanlarda malloc ile alınmış düğümlerin yan yana durmasını ise bekleyemezsin.” “Kovalama, ön getirmeyi imkânsız kılar” çıksın."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "yuksek",
+   "yer": "Yığın mı, heap mi, 1. paragraf",
+   "alinti": "C'de iki tür bellek vardır. **Yığın belleği** derleyici tarafından örtük olarak yönetilir",
+   "sorun": "Üçüncüsü eksik. Fonksiyonların dışında ya da static ile tanımlanan değişken ne yığındadır ne heap'te; program boyunca yaşar. Şekil 1'deki “ilklenmiş veri” bölgesi bunlar içindir ama metinde hiçbir örnek ona bağlanmıyor. Okur “bu değişken nerede durur?” sorusunda iki yanlış seçenekten birini seçer ve bozuk() fonksiyonunun en kısa düzeltmesini göremez.",
+   "kanit": "C11 taslağı N1570, 6.2.4 (https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf): “There are four storage durations: static, thread, automatic, and allocated.” C23 taslağında da aynı. OSTEP 14 “iki tür” derken programın çalışırken ayırdığı belleği sayıyor; koşul düşmüş. Denedim: `static int x = 42; return &x;` dönüşten sonra da 42 okuttu; genel değişkenin adresi (0x404088) hem heap'ten hem yığından ayrıydı. Bakılan tarih 23 Aralık 2026.",
+   "oneri": "Bölüm üç satırlık bir ömür tablosuyla açılsın: “Genel ve static değişken: program başlarken ayrılır, program bitince gider. Yerel değişken (yığın): fonksiyona girince ayrılır, dönünce gider. malloc ile alınan (heap): istediğin anda ayrılır, free dediğinde gider.” İlk satır Şekil 1'deki veri bölgesine bağlansın. Sondaki “kim ayırıyor, kim serbest bırakıyor” paragrafı da buraya taşınabilir; BOUN 40 o ayrımı arıyor."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "yuksek",
+   "yer": "Mülakatta nasıl görünür, 1. paragraf",
+   "alinti": "Takip zinciri genellikle şöyle akar: \"`fork()` ne yapar?\" → \"gigabaytlık bir süreç çatallanırken ne kopyalanır?\"",
+   "sorun": "Yüksek lisansta sözlü mülakat kalktı; karşında takip sorusu soran biri yok. Zincir ve ardından gelen “**sorulmadan** anmak, ikinci halkayı baştan kapatır” öğüdü, okuru artık yapılmayan bir sınava hazırlıyor. Soruların içeriği ise duruyor: süreç yaratma ve bellek, yazılı sınavdaki işletim sistemleri konusunun parçası.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (23 Aralık 2026): bütün adaylar yazılı bilimsel sınava girer, 12 sorudan 6'sı çözülür; işletim sistemleri ileri konular arasında. Sayfada mülakat geçmiyor.",
+   "oneri": "Zincirin yerine çözümü verilmiş bir soru: “1 GiB bellek kullanan bir süreç fork çağırıyor. Çocuk 10 sayfaya yazıp exec yapıyor. Sayfa 4 KiB, tablo girdisi 8 bayt. Kopyalarken yazma yokken ve varken kaç bayt yazılır?” Çocuğun sayfa tablosu iki durumda da kurulur: 262.144 × 8 bayt, yaklaşık 2 MiB. Veri olarak yokken 1 GiB'ın tamamı, varken yalnız 10 × 4 KiB = 40 KiB kopyalanır. Ardından iki kısa soru: ebeveyn ile çocuk aynı adreste neden farklı değer görür; kod sayfasına yazan süreç neden kopya almaz da ölür?"
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Bir sürecin adres uzayı düzeni, 3. paragraf",
+   "alinti": "Kod yazılamaz olduğu için aynı hata anında bir sayfa hatası doğurur, çekirdek süreci öldürür ve geliştirici sorunu bulur.",
+   "sorun": "BOUN 33 sayfa hatasını yasal bir erişimin ıskası diye tanımlıyor ve “Sayfa hatasını yasadışı erişim sanmak”ı tipik hata sayıyor. Burada yasadışı bir yazmaya aynı ad veriliyor ve arada köprü yok. Sırayla okuyan biri iki yazıdan birinin yanlış olduğunu düşünür.",
+   "kanit": "BOUN 33, satır 31 ve 119. xv6 kitabı (https://mit-pdos.github.io/xv6-riscv-book/pgfault.html): işlemci, adresin eşlemesi yoksa, geçerlilik biti 0 ise ya da izin bitleri o işleme izin vermiyorsa sayfa hatası doğurur. Denedim (GCC 16.2, x86-64 Linux): null'a yazma, null'dan okuma ve kod sayfasına yazma, üçü de “Segmentation fault” ile bitti. Bakılan tarih 23 Aralık 2026.",
+   "oneri": "“Sayfa hatası, işlemcinin ‘bu adresi bu işlem için çeviremedim’ demesidir. Sanal bellek makalesinde nedeni sayfanın o an bellekte olmamasıydı, burada yazma izninin olmaması. İşlemci iki durumu ayırmaz, kararı çekirdek verir: ilkinde sayfayı getirir, ikincisinde süreci durdurur. Ekranda gördüğün ‘segmentation fault’ ikincisidir.” Okurun kendisi deneyebilir: `char *s = \"abc\"; s[0] = 'X';` derlenir ama çalışınca süreç durur, çünkü dizgi sabiti yazılamayan bir sayfadadır (denedim, “Segmentation fault”). Kopyalarken yazma bölümü bu listeye üçüncü nedeni eklesin; üç yer böylece tek fikirde birleşir."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "orta",
+   "yer": "Bir sürecin adres uzayı düzeni, 3. paragraf",
+   "alinti": "Kod yazılabilir olsaydı, null işaretçiye yapılan bir yazma sıfırıncı adresteki komutları değiştirir ve program çalışmaya devam ederdi",
+   "sorun": "Gerekçe yalnız xv6'da geçer, çünkü orada kod sıfırıncı adresten başlar. Linux'ta adres uzayının en altı hiç eşlenmez; null, kod yazılamadığı için değil, orada sayfa olmadığı için yakalanır ve okumak da çöker. Yazı yalnız yazmadan söz ettiğinden okur null'dan okumayı zararsız sanabilir. “Null işaretçi” de seride ilk kez burada ve açıklamasız geçiyor.",
+   "kanit": "xv6 kitabı 3.6 ve 3.7: kod 0 adresine okuma ve çalıştırma izniyle yüklenir. Linux mm/Kconfig: DEFAULT_MMAP_MIN_ADDR varsayılanı 4096. Denedim (x86-64 Linux): kodun adresi 0x40138b; null'dan okuma da null'a yazma da “Segmentation fault”. Bakılan tarih 23 Aralık 2026.",
+   "oneri": "“Null, hiçbir yeri göstermeyen işaretçidir; değeri 0'dır. xv6'da kod tam 0 adresinden başlar: yazılabilir olsaydı null'a yazmak ilk komutları bozar, program bozuk komutlarla sürerdi. Linux daha da sakınır: adres uzayının en altını hiç eşlemez, null'dan okumak bile süreci durdurur.”"
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Bir sürecin adres uzayı düzeni, 3. paragraf",
+   "alinti": "Veri çalıştırılamaz olduğu için de program kendi verisinin ortasına atlayamaz.",
+   "sorun": "Program neden kendi verisine atlamak istesin? Hiçbir program bunu bilerek yapmaz; tehlike, girdiyi hazırlayanın bunu programa yaptırmasıdır. Yazı bunu söylemediği için izin süs gibi duruyor. Üç bölüm sonra tampon taşmasının güvenlik açığı olduğu yazıyor ama iki yer birbirine bağlanmıyor.",
+   "kanit": "xv6 kitabı 3.6 (https://mit-pdos.github.io/xv6-riscv-book/mem.html): saldırgan, hazırlanmış bir girdiyle programdaki hatayı açığa çevirebilir; izinleri dikkatli ayarlamak ve yerleşimi rastgeleleştirmek böyle saldırıları zorlaştırır. Bakılan tarih 23 Aralık 2026.",
+   "oneri": "“Program dışarıdan gelen baytları bir diziye okur. Dizi taşarsa bu baytlar yığındaki dönüş adresinin üstüne yazılabilir; fonksiyon dönünce işlemci, saldırganın koyduğu baytları komut diye çalıştırmaya gider. Veri sayfasında çalıştırma izni yoksa daha ilk komutta sayfa hatası doğar.” İznin saldırıyı zorlaştırdığı, tek başına bitirmediği de eklensin. “Yetersiz ayırmak” maddesi buraya dönsün."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Süreç yaratmanın tuhaf arayüzü, exec paragrafı (kutuda da var)",
+   "alinti": "**o anki kod bölgesinin üzerine yazar**, heap ile yığını ve bellek uzayının geri kalanını yeniden ilkler ve programı çalıştırır",
+   "sorun": "Yazı dört bölüm önce kodun yazılamadığını öğretti. “Üzerine yazar” hem bununla çatışıyor hem de başarısız bir exec'in nasıl dönebildiğini açıklanamaz bırakıyor: eski kod ezilseydi dönülecek yer kalmazdı. “Hiç dönmez” de bu yüzden ezber kalıyor.",
+   "kanit": "xv6 kitabı 3.7 ve kernel/exec.c: çekirdek boş bir sayfa tablosu kurar, programı oraya yükler, sürecin tablosunu ancak başarı kesinleşince değiştirir ve eskisini bırakır; daha önce bıraksa çağrı −1 döndüremezdi. “Overwrites” OSTEP 5'in kısaltılmış anlatımı. execve(2): başarıda dönmez, süreç kimliği aynı kalır. Denedim: olmayan bir dosyayla execv −1 döndü ve sıradaki satır çalıştı. Bakılan tarih 23 Aralık 2026.",
+   "oneri": "“exec, verilen dosyadan yeni bir adres uzayı kurar: kod ve statik veri dosyadan gelir, heap ve yığın baştan kurulur. Hazır olunca süreci oraya geçirir ve eskisini bırakır. Süreç aynı süreçtir, kimliği değişmez. Ama çağrıyı yapan kod artık bellekte değildir, yani dönülecek yer yoktur. Dosya bulunamazsa eski adres uzayı yerinde durur, exec −1 döner ve sıradaki satır çalışır.”"
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Süreç yaratmanın tuhaf arayüzü, “Sesli anlat” kutusu",
+   "alinti": "`fork` ile `exec` arasında kalan aralıkta kabuk, henüz çalışmamış programın ortamını değiştirebilir",
+   "sorun": "Bölüm başlığı arayüze “tuhaf” diyor. Tuhaflığın nedeni, yani iki ayrı çağrının neye yaradığı, yalnız kutuda ve ezberlenecek bir konuşma olarak duruyor. Gövdedeki kodun dalları boş. Kutuyu atlayan okur hem soruyu hem cevabı kaçırır.",
+   "kanit": "xv6 kitabı 1.2 (https://mit-pdos.github.io/xv6-riscv-book/unix.html): iki çağrı ayrı olduğu için kabuk, kendi giriş çıkışına dokunmadan çocuğunkini değiştirebilir. Önerideki kalıbı çalıştırdım: close(1)'den sonra open 1 döndürdü, yeni programın çıktısı dosyaya gitti, ebeveynin çıktısı ekranda kaldı, wait çocuğun çıkış kodunu verdi. Bakılan tarih 23 Aralık 2026.",
+   "oneri": "Kutu çıksın, gövdeye kod gelsin:\n```c\nif (fork() == 0) {\n    close(1);                        /* 1: standart çıktı */\n    open(\"liste.txt\", O_CREAT | O_WRONLY | O_TRUNC, 0644);\n    char *arg[] = { \"ls\", NULL };\n    execv(\"/bin/ls\", arg);\n    _exit(127);                      /* exec başarısızsa */\n}\nwait(NULL);\n```\nArdından: “Çocuk, programı çalıştırmadan önce kendi ortamını hazırladı; ls'in bundan haberi yok. Aynı iki satırı ebeveynde çalıştırsaydık kabuğun kendi çıktısı da dosyaya giderdi.” İkinci örnek BOUN 35'te hazır: giriş programı çatallar, kimliğini kullanıcınınkine çevirir, sonra kabuğu çalıştırır."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Süreç yaratmanın tuhaf arayüzü, “Sesli anlat” kutusu",
+   "alinti": "Unix boş dosya tanıtıcısını sıfırdan aramaya başladığı için yeni dosya standart çıktının numarasını alır",
+   "sorun": "Sıfırdan aramak tek başına 1'i vermez. Sonuç iki bilgiye daha bağlı: 0 dolu (standart girdi) ve 1 az önce kapatıldı. Numaraların ne anlama geldiği de seride hiçbir yerde yazmıyor; BOUN 27 yalnız üç tanıtıcının adını veriyor.",
+   "kanit": "BOUN 27, satır 37. xv6 kitabı 1.2: open boştaki en küçük numarayı alır. Denedim: close(1) sonrası open 1 döndürdü. Bakılan tarih 23 Aralık 2026.",
+   "oneri": "“Her süreç üç açık dosyayla başlar: 0 girdi, 1 çıktı, 2 hata. close(1) deyince 1 boşalır. open boştaki en küçük numarayı verir; 0 dolu olduğu için bu 1'dir. Program çıktısını yine 1'e yazar, ama 1 artık dosyadır.”"
+  },
+  {
+   "tur": "kod_kusuru",
+   "onem": "orta",
+   "yer": "Yığın mı, heap mi, koddan sonraki paragraf",
+   "alinti": "İlk fonksiyon derlenir, çoğu zaman çalışır bile — ve bu tam olarak tehlikeli olan şeydir.",
+   "sorun": "Bugünün GCC'sinde böyle olmuyor: derleyici yerel değişkenin adresi yerine NULL döndürüyor ve program ilk kullanımda çöküyor. Örneği deneyen okur yazının söylediğinin tersini görür; asıl ders, yani çalışmanın doğruluk göstermediği, kaybolur.",
+   "kanit": "Derleyip çalıştırdım (Compiler Explorer, 23 Aralık 2026). GCC 4.8.5: hemen okuyunca 42, araya bir printf girince 30881. GCC 5.1, 5.4, 9.5, 13.3 ve 16.2: NULL dönüyor, sonuç “Segmentation fault”. Clang 23: -O0 ile 42, -O2 ile anlamsız değer. MSVC /Od: önce 42, sonra 24. GCC ve Clang varsayılan ayarla uyarı veriyor.",
+   "oneri": "“Derleyici uyarır ama derler. Sonrası ona kalmıştır: GCC'nin bugünkü sürümleri NULL döndürür ve program ilk kullanımda çöker. Başka bir derleyicide ilk okuma 42 verir, araya bir çağrı girince değer bozulur. Aynı hatanın bu kadar farklı görünmesi, bir kez doğru çalışmanın neden kanıt sayılmadığını gösterir.” “Derlenmek doğruluk kanıtı değildir” cümlesi kalsın. Sessizce çalışan hatanın iyi örneği yetersiz ayırmadır (aşağıdaki bulgu)."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "orta",
+   "yer": "Yığın mı, heap mi, kod örneği",
+   "alinti": "return &x;          /* x dönüşte yok oluyor: sarkan işaretçi */",
+   "sorun": "Seride C kodu ilk kez burada ve yazı, okurun adresi görmediği bir dilden geldiğini kendisi söylüyor. Yine de int *, &x, *x ve malloc(sizeof(int)) açıklanmadan geliyor. Hangi satırın adres, hangisinin değer olduğunu ayıramayan okur sarkan işaretçiyi de göremez. “Sonlandırıcı karakter” de aynı durumda: C dizgisinin nerede bittiği hiç söylenmiyor.",
+   "kanit": "Arandı: serinin öteki kırk yazısında C kod bloğu yok; & ve * işleçleri de açıklanmıyor. Yazının ilk paragrafı: “Yüksek seviyeli bir dilde zaten olmaz; bellek ayırma da, serbest bırakma da, adresin kendisi de dilin arkasında durur.”",
+   "oneri": "Koddan önce: “&x, x'in adresidir. int *p böyle bir adresi tutan değişkendir, *p ise o adresteki değerdir. malloc(4) heap'ten dört bayt ayırıp adresini döndürür, yer yoksa NULL verir.” Yetersiz ayırma maddesine de: “C bir dizginin uzunluğunu saklamaz; sonunu 0 değerli bir baytla işaretler ve strlen o baytı saymaz.”"
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Yığın mı, heap mi, 1. paragraf",
+   "alinti": "Bir fonksiyon içinde `int x;` dediğinde derleyici çağrı sırasında yer açar ve dönüşte geri alır.",
+   "sorun": "Yerin nasıl açılıp geri alındığı yok. Okur geri almayı silmek sanır; o zaman sarkan işaretçinin bir süre doğru değer vermesi açıklanamaz. Yığında yer ayırmanın malloc'tan neden ucuz olduğu da görünmüyor.",
+   "kanit": "C11 taslağı 6.2.4: değişkenin ömrü tanımlandığı blok bitince dolar ve onu gösteren işaretçinin değeri belirsizleşir. Deney: GCC 4.8.5'te aynı adres önce 42, araya bir çağrı girince 30881 okuttu; MSVC'de 42, sonra 24. Bakılan tarih 23 Aralık 2026.",
+   "oneri": "Koddan önce: “Derleyici fonksiyonun başına yığın işaretçisini aşağı kaydıran, sonuna geri getiren komutlar koyar. Geri almak silmek değildir: 42 orada durur, sıradaki fonksiyon çağrısı aynı baytların üstüne yazana kadar. malloc ise uygun bir boş parça bulmak zorundadır; yığın bu yüzden daha ucuzdur.” Sondaki listede geçen “kapsam bitince” ile buradaki “dönüşte” de aynı sözle söylensin."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "İşaretçinin gerçek maliyeti, 2. paragraf",
+   "alinti": "Yani bağlı liste yalnızca işaretçi yüzünden dört kat yer kaplar.",
+   "sorun": "16 baytın 4'ü veri, 8'i işaretçi, 4'ü boşluk; “yalnızca işaretçi” yanlış, “hizalama” da açıklanmadan geçiyor. Gerçek fark daha büyük: düğümler malloc ile tek tek alınırsa her birine başlık eklenir. Yazı başlığı iki bölüm sonra anlatıyor ama bu hesaba dönmüyor.",
+   "kanit": "GCC 16.2, x86-64 Linux: sizeof(struct dugum) = 16, art arda alınan iki düğümün arası 32 bayt. glibc belgesi (https://sourceware.org/glibc/wiki/MallocInternals): 64 bitte parçalar 16 bayta hizalı, en küçüğü 32 bayt. 32 ÷ 4 = 8 kat. Bakılan tarih 23 Aralık 2026.",
+   "oneri": "“16 baytın 4'ü veri, 8'i işaretçi, 4'ü boşluktur: derleyici 8 baytlık işaretçiyi 8'in katı bir adrese koyar, buna hizalama denir.” Sonuç cümlesi “dört kat yer kaplar” diye kalsın, “yalnızca işaretçi yüzünden” çıksın. N artı başlık kuralının yanına da şu gelsin: “Bu düğümü malloc ile tek tek alırsan glibc her biri için 32 bayt harcar; dizinin sekiz katı.”"
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "İşaretçinin gerçek maliyeti, tablodan sonraki paragraf",
+   "alinti": "Oran 13,5. Asimptotik sınıf her iki dolaşmada da Θ(n)'dir; büyük O aynıdır, sabitler on üç kat farklıdır.",
+   "sorun": "13,5'in nereden geldiği söylenmiyor, okur onu dizi ile listenin değişmez bir özelliği sanır. Oran iki şeyden çıkar: bir ıskayı kaç elemanın paylaştığından ve ıskanın isabetten ne kadar pahalı olduğundan. Eleman büyüyünce fark kapanır; bu sınır hiç yok.",
+   "kanit": "Aynı varsayımlarla yeniden hesap: dizi eleman başına (240 + 15 × 3) ÷ 16 = 17,81 çevrim, liste 240; oran 13,47. 8 baytlık elemanda 7,36, 16 baytta 3,86, 64 baytta 1,00. Iska pahalandıkça oran 16'ya yaklaşır, onu geçmez.",
+   "oneri": "Tablonun hemen altına: “Dizide bir ıskayı on altı eleman paylaşır, saçılmış listede her eleman kendi ıskasını öder. Bu yüzden oran en çok 16 olabilir. Eleman büyüdükçe fark kapanır: 8 baytlık elemanda 7,4 kata iner, bir satırı tek başına dolduran 64 baytlık elemanda kaybolur.”"
+  },
+  {
+   "tur": "kaynaksiz_iddia",
+   "onem": "orta",
+   "yer": "İşaretçinin gerçek maliyeti, 4. paragraf",
+   "alinti": "her ıska ana belleğe iniyor, isabet 3 çevrim, ıska 240 çevrim, ön getirme yok ve listenin her düğümü ayrı bir satıra düşüyor",
+   "sorun": "3 ve 240 bir Pentium M'in değerleri. Yazı ne makineyi ne yılı ne de kaynağı söylüyor; Kaynakça'da Drepper da yok. Varsayımlar açık görünse de okur 240 çevrimi bugünkü makinesinin değeri sanır.",
+   "kanit": "Drepper, sürüm 1.0, 21 Kasım 2007, s. 16 (https://people.freebsd.org/~lstewart/articles/cpumemory.pdf): Intel'in Pentium M için verdiği değerler L1d 3, L2 14, ana bellek 240. BOUN 37 aynı tabloyu 2007 tarihli olduğunu söyleyerek kullanıyor (satır 49 ve 53). Bakılan tarih 23 Aralık 2026.",
+   "oneri": "“Çevrim sayıları önceki makaledeki tablodan, 2007 tarihli bir Pentium M'den. Kendi makinende ikisi de farklı çıkar; sonucu belirleyen, bir satırı kaç elemanın paylaştığıdır.” Drepper Kaynakça'ya eklensin. 3 ve 240 değişmesin, BOUN 37 aynı sayıları kullanıyor."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "free boyutu nereden biliyor, “Yetersiz ayırmak” maddesi",
+   "alinti": "bazen komşu bir değişkeni ezer, bazen çöker — ve tampon taşması güvenlik açıklarının başlıca kaynağıdır",
+   "sorun": "“Başlıca” kaynağın da söylemediği bir derece. Bugünkü listenin başında web ve komut enjeksiyonu açıkları var. Taşmanın neden bir güvenlik sorunu olduğu da söylenmiyor, yalnız sonucu bildiriliyor.",
+   "kanit": "OSTEP 14, s. 5: “the source of many security vulnerabilities”. 2026 CWE Top 25 (https://cwe.mitre.org/top25/archive/2026/2026_cwe_top25.html): ilk üç sıra siteler arası betik çalıştırma, işletim sistemi komutu enjeksiyonu ve SQL enjeksiyonu; sınır dışına yazma 12., heap'teki tampon taşması 16., yığındaki 19. Bakılan tarih 23 Aralık 2026.",
+   "oneri": "“C ile yazılmış programlarda tampon taşması hâlâ ciddi bir güvenlik açığıdır: taşan baytların ne olacağını girdiyi hazırlayan kişi seçer ve yığındaki bir dizide bu baytlar dönüş adresine kadar uzanabilir.” “Başlıca kaynağıdır” çıksın; cümle, veri sayfalarının neden çalıştırılamadığını anlatan yere gönderme yapsın."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "orta",
+   "yer": "free boyutu nereden biliyor, listeden önceki cümle",
+   "alinti": "Kaynak yedi yaygın hata sayar ve hepsi sorunsuz derlenir.",
+   "sorun": "Hangi kaynak, söylenmiyor. “Sorunsuz” da bugün doğru değil: derleyici bir kısmında uyarıyor. Asıl eksik, okurun bu hataları nasıl bulacağı. Yazı yedi hatayı sayıp bırakıyor.",
+   "kanit": "GCC 16.2 ile yedisini derledim: varsayılan ayar yalnız yanlış free çağrısında uyarıyor; -Wall -O2 ilk üçünde uyarıyor (kalan dördünü bu ayarla deneyemedim); -fanalyzer yetersiz ayırma dışındaki altısını buluyor. -fsanitize=address ile çalıştırınca erken serbest bırakma “heap-use-after-free” diye dosya ve satırıyla raporlandı. OSTEP 14 de purify ve valgrind öneriyor. Bakılan tarih 23 Aralık 2026.",
+   "oneri": "“Operating Systems: Three Easy Pieces yedi yaygın hata sayar. Hepsi derlenir. Derleyici bir kısmında uyarır, bu yüzden -Wall açık olsun. Kalanı program çalışırken yakalanır: -fsanitize=address ile derleyip çalıştırdığında, serbest bırakılmış bloğa dokunan satır sana numarasıyla söylenir.”"
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "free boyutu nereden biliyor, “Yetersiz ayırmak” maddesi",
+   "alinti": "sonlandırıcı karakter için gereken bir bayt eksiktir. Bu hata bazen zararsız görünür, bazen komşu bir değişkeni ezer, bazen çöker",
+   "sorun": "“Bazen” üç kez geçiyor, neyin belirlediği söylenmiyor. Cevap aynı bölümde hazır: kütüphane yeri yuvarlayarak verir ve bloğun ardında komşunun başlığı durur. Bağlanmayınca hata kadere kalmış gibi görünüyor.",
+   "kanit": "GCC 16.2, glibc, x86-64, 23 Aralık 2026: malloc(strlen(s)) ile alınan yere kopyaladım. 5 harfte kullanılabilir yer 24 bayttı; metin doğru yazıldı, iki free de geçti. 24 harfte taşan tek bayt komşu bloğun başlığına düştü; metin yine doğru yazıldı, ama free “free(): invalid pointer” deyip süreci durdurdu (Aborted).",
+   "oneri": "“5 harflik bir dizgide hiçbir şey olmaz: kütüphane 5 bayt isteyene 24 bayt verir, taşan sıfır boşluğa düşer. 24 harfte boşluk kalmaz; aynı sıfır, arkadaki bloğun boyutunu tutan başlığı bozar ve program hatanın yapıldığı yerde değil, sonraki bir free çağrısında ölür.” Başlığın neden önemli olduğunu da gösteren bu örnek listenin önüne geçsin; sayıların glibc'ye özgü olduğu söylensin."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "free boyutu nereden biliyor, son paragraf",
+   "alinti": "Kütüphane kendi içinde çekirdekten toptan yer alır — heap'in sonunu kaydıran `brk` ve `sbrk` çağrılarıyla ya da `mmap` ile",
+   "sorun": "Yalnız alış yönü var. Geri veriş söylenmediği için okur free'nin belleği işletim sistemine iade ettiğini, sürecin kullandığı belleğin hemen düşeceğini sanır. Sarkan işaretçinin neden hemen çökmediği de buradan anlaşılırdı: sayfa hâlâ sürecindir.",
+   "kanit": "glibc belgesi (https://sourceware.org/glibc/wiki/MallocInternals): free genel olarak belleği işletim sistemine vermez, parçayı uygulamanın yeniden kullanması için boş diye işaretler. Denedim: 100 baytlık 200.000 blok alınca sürecin belleği 1,6 MB'tan 25,2 MB'a çıktı, hepsi free edilince 25,2 MB'ta kaldı (en son alınan küçük bir blok hâlâ duruyordu). free(40)'tan sonraki malloc(40) aynı adresi verdi. Bakılan tarih 23 Aralık 2026.",
+   "oneri": "“free bloğu çekirdeğe değil kütüphaneye geri verir; kütüphane onu sıradaki malloc'a saklar. Bu yüzden free'den sonra sürecin kullandığı bellek çoğu zaman düşmez. Sarkan işaretçinin bir süre çalışması da bundandır: sayfa hâlâ senindir, donanım itiraz etmez. Blok başkasına verildiğinde ise onun verisini okursun.” İki katmanı anlatan paragrafın hemen ardına gelsin."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Süreç yaratmanın tuhaf arayüzü, wait paragrafı",
+   "alinti": "`wait()` ebeveyni çocuğun bitmesine kadar bekletir ve sıralamayı belirli hâle getirir.",
+   "sorun": "Tek cümlelik paragraf wait'in işinin yarısını söylüyor. wait çocuğun çıkış kodunu da alır ve kaydını sildirir; BOUN 27'deki zombinin temizlendiği yer burasıdır. Okur wait'i yalnız sıraya koyma aracı sanır, çağrılmazsa ne olacağını bilemez.",
+   "kanit": "BOUN 27, satır 55. wait(2) (https://man7.org/linux/man-pages/man2/wait.2.html): beklenmeyen çocuk zombi olarak kalır ve süreç tablosunda yer tutar. Denedim: 7 ile çıkan çocuğun kodunu wait 7 olarak verdi; çocuğu olmayan süreçte wait −1 döndü. Bakılan tarih 23 Aralık 2026.",
+   "oneri": "“wait çocuğun bitmesini bekler ve sana çıkış kodunu verir. Süreçler makalesindeki zombi burada temizlenir: çocuk bitmiştir ama kaydı, ebeveyn sonucu sorana kadar durur. wait'ten sonraki satırlar da artık kesinlikle çocuktan sonra çalışır.”"
+  },
+  {
+   "tur": "kod_kusuru",
+   "onem": "orta",
+   "yer": "Süreç yaratmanın tuhaf arayüzü, koddan sonraki paragraf",
+   "alinti": "Hangisinin önce yazdıracağı **belirsizdir**; tek işlemcili bir makinede bile çizelgeleyici karar verir.",
+   "sorun": "Üstteki kod hiçbir şey yazdırmıyor, iki dalında da yorum var. Cümle kaynaktaki programın çıktısından söz ediyor ama o program burada yok. Okur belirsizliği göremediği gibi, fork'un asıl sözünü (ayrı bellek) gösterecek yer de boş geçiyor.",
+   "kanit": "OSTEP 5'in p1.c programı iki dalda da yazdırıyor; cümle oradan gelmiş. Önerilen programı çalıştırdım (GCC 16.2, 23 Aralık 2026): çocuk x=101, ebeveyn x=100 yazdı; x'in adresi iki süreçte de aynıydı.",
+   "oneri": "Kod şununla değişsin:\n```c\nint x = 100;\nint rc = fork();\nif (rc < 0) {\n    /* fork başarısız, çocuk yok */\n} else if (rc == 0) {\n    x = x + 1;\n    printf(\"çocuk:   x=%d\\n\", x);    /* 101 */\n} else {\n    wait(NULL);\n    printf(\"ebeveyn: x=%d\\n\", x);    /* 100 */\n}\n```\nAltına: “wait satırını silersen iki satırın sırası çalıştırmadan çalıştırmaya değişebilir. Sayılar değişmez, çünkü iki x ayrı bellektedir.”"
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Kopyalarken yazma, Şekil 2'den sonraki paragraf",
+   "alinti": "yazma hatası veren sayfaya yalnızca o sürecin tablosundan başvuruluyorsa kopyalamaya gerek yoktur, izni açmak yeterlidir",
+   "sorun": "Kural örneksiz. Şekil 2 tam bu soruyu doğuruyor ve cevaplamadan duruyor: çocuk s1'e yazdıktan sonra ebeveynin s1'i hâlâ salt okunur; ebeveyn şimdi yazarsa ne olur? Okur tek başvurunun ne zaman oluştuğunu göremediği için kuralı ezberler.",
+   "kanit": "Şekil 2'nin ikinci aşamasında P1'i yalnız ebeveyn gösteriyor; başvuru sayıları P0 = 2, P1 = 1, P2 = 2, P3 = 1. xv6 kitabı (https://mit-pdos.github.io/xv6-riscv-book/pgfault.html): sayfaya yalnız o sürecin tablosundan başvuruluyorsa kopya gerekmez. Bakılan tarih 23 Aralık 2026.",
+   "oneri": "“Şekil 2'de şimdi de ebeveyn s1'e yazsın. Onun girdisi hâlâ salt okunur, yine sayfa hatası doğar. Ama P1'i artık ondan başka gösteren yok; çocuk kendi kopyasına geçti. Çekirdek sayacın 1 olduğunu görür, hiçbir şey kopyalamaz, yalnız izni açar.”"
+  },
+  {
+   "tur": "sekil_kusuru",
+   "onem": "orta",
+   "yer": "Kopyalarken yazma, Şekil 2",
+   "alinti": "Şekil 2 çatallamadan hemen sonraki durumu ve ilk yazmanın ardından oluşan tabloyu yan yana gösteriyor.",
+   "sorun": "İkinci aşamada ebeveynin s1 girdisinin hâlâ salt okunur olduğu yazmıyor; okur iznin iki tarafta da açıldığını sanabilir. Başvuru sayıları yok, sonraki paragrafın kuralı şekilden okunamıyor. Kopyalanan sayfa tablosu da görünmüyor. Aşamalar ayrıca yan yana değil alt alta duruyor.",
+   "kanit": "SVG'deki etiketler: ikinci aşamada yalnız “paylaşılan: 2”, “kopyalanan: 1” ve “çocuğun s1'i oku ve yaz” var. Alt metin de “Üst üste iki aşamalı bir şema” diye başlıyor.",
+   "oneri": "Her fiziksel sayfanın altına başvuru sayısı yazılsın: birinci aşamada 2, 2, 2; ikincide 2, 1, 2, 1. İkinci aşamaya “ebeveynin s1'i hâlâ salt okunur” notu gelsin. Metinde “yan yana” yerine “alt alta” denilsin, alt metin de birlikte güncellensin."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "orta",
+   "yer": "Kopyalarken yazma, “Kazancı asıl gösteren” paragrafı",
+   "alinti": "Kopyalarken yazma bu belleğin hiç kopyalanmamasını sağlar. Üstelik **saydamdır**: uygulamada tek satır değişmez.",
+   "sorun": "Sonuç için doğru, bedel için değil; yazı hiçbir sınır koymuyor. Kazanç, fork'tan sonra az yazılmasından gelir. Sayfaların çoğuna yazılırsa kopyaların hepsi yapılır, üstüne sayfa başına bir sayfa hatası eklenir. Bellek yetmezse çekirdek ya fork'u baştan reddeder ya da program daha sonra sıradan bir atamada durur; yazı ikisini de anmıyor.",
+   "kanit": "Redis sık sorulan sorular (https://redis.io/docs/latest/develop/get-started/faq/): çocuk yedek alırken kuramsal olarak bütün sayfalar değişebilir, bu yüzden Linux fork'u reddedebilir. Baumann ve arkadaşları, HotOS 2019 (https://www.microsoft.com/en-us/research/wp-content/uploads/2019/04/fork-hotos19.pdf): çatallanmış sayfaya sonradan yapılan yazma bellek bulamayabilir. MIT 6.1810 ödevi: bellek yoksa süreç öldürülür. Bakılan tarih 23 Aralık 2026.",
+   "oneri": "“Sonuç aynıdır, bedel değil. fork'tan sonra sayfaların çoğuna yazılıyorsa kopyaların hepsi yine yapılır, yalnızca gecikmiş olur. Redis yedeğini böyle alır: çocuk belleği diske yazarken ana süreç yeni yazmaları kabul eder ve değişen her sayfa ikinci kez yer tutar. En kötü durumda bellek iki katına çıkar. Çekirdek bunu göze alamazsa fork'u baştan reddeder; göze alır da bellek biterse program sıradan bir atama satırında durdurulabilir.”"
+  },
+  {
+   "tur": "dil",
+   "onem": "orta",
+   "yer": "Kopyalarken yazma, 2. paragraf ve bölüm başlığı",
+   "alinti": "Sanal bellek makalesinde hiç açmadığımız çözüm burada. **Kopyalarken yazma (copy-on-write)** şudur",
+   "sorun": "Ad işi ters anlatıyor: kopyalarken yazılmaz, yazınca kopyalanır. Anlamını adından çıkarmaya çalışan okur yanılır.",
+   "kanit": "Microsoft'un Türkçe belgeleri “yazma üzerine kopyalama” diyor (https://learn.microsoft.com/tr-tr/windows/win32/memory/memory-protection, 23 Aralık 2026). Seride arandı: “kopyalarken yazma” bu yazıdan başka yalnız BOUN 37'nin kapanışında geçiyor, yani düzeltmenin bedeli küçük.",
+   "oneri": "Terim “yazma üzerine kopyalama (copy-on-write)” olsun; BOUN 37'nin kapanışı, Şekil 2 ve kısa tanıtım aynı turda değişsin. Bölüm başlığını STANDART'ın 11. bölümüne göre yazar kararlaştırsın: ad işi ters söylediği için değişmesi savunulabilir. Başlık kalacaksa ilk cümle onu düzeltsin: “Adı yanıltmasın: kopyalarken yazılmaz, yazınca kopyalanır.”"
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "orta",
+   "yer": "Kavramın programcıdaki karşılığı, 3. paragraf",
+   "alinti": "Resmî dayanağın bir sınırı var. Bölümün sistem programlama dersinin katalog tanımı C dilini, işaretçileri ya da bellek düzenini **adlandırmıyor**",
+   "sorun": "Okur konunun sınavdaki yerini bir lisans dersinin tanımından çıkarıyor. Yazılı sınavda sistem programlama diye bir başlık yok; süreç yaratma ve bellek, işletim sistemleri konusuna giriyor. Paragraf ayrıca okuru konuya değil kaynağın sınırına götürüyor.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (23 Aralık 2026): programlamaya giriş; lineer cebir, olasılık ve istatistik; veri yapıları ve algoritmalar, işletim sistemleri, sayısal tasarım, ayrık yapılar. Dersin tanımı doğru aktarılmış: https://cmpe.bogazici.edu.tr/courses/cmpe230/.",
+   "oneri": "Paragraf girişten çıksın. Gerekirse sonda tek cümle kalsın: “Yazılı sınavda sistem programlama ayrı bir başlık değil; buradaki adres uzayı, sayfa izni ve fork soruları işletim sistemleri konusunun içindedir.”"
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "orta",
+   "yer": "Süreç yaratmanın tuhaf arayüzü, “Sesli anlat” kutusu",
+   "alinti": "`fork()` ne döndürür, `exec()` neden dönmez, ve kabuk ikisini neden ayrı çağırır? Doksan saniye.",
+   "sorun": "Doksan saniyelik sözlü cevap, kalkan mülakatın biçimi. Kutunun ilk yarısı hemen üstündeki üç paragrafı yineliyor; ikinci yarısı bölümün asıl cevabını taşıyor ama gövdede yok.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (23 Aralık 2026): sınav yazılı ve bütün adaylar için zorunlu. Kutudaki fork, wait ve exec cümleleri 112., 125., 127. ve 129. satırlarla aynı şeyi söylüyor; yönlendirme yalnız kutuda.",
+   "oneri": "Kutu çıksın, yönlendirme kodla gövdeye girsin (yukarıdaki bulgu). Soru yazılı hâliyle sona taşınabilir: “x = 100 programının olası bütün çıktılarını yaz. wait satırı silinirse hangisi değişir, hangisi değişmez? Nedenini söyle.”"
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Süreç yaratmanın tuhaf arayüzü, fork paragrafı",
+   "alinti": "çağıran sürecin **neredeyse birebir kopyasını** yaratır. Kopya `main`'den başlamaz; sanki kendisi `fork()` çağırmış gibi hayata gelir",
+   "sorun": "“Neredeyse” neyi dışarıda bırakıyor, söylenmiyor. Dönen değerin neden böyle seçildiği de yok: çocuğa neden 0, ebeveyne neden kimlik? Okur iki değeri ezberler.",
+   "kanit": "fork(2) (https://man7.org/linux/man-pages/man2/fork.2.html): çocuğun kendi süreç kimliği vardır ve içinde yalnız fork'u çağıran iş parçacığı bulunur. OSTEP 5, s. 3: kopya tam değildir, farklardan biri dönüş değeridir. Bakılan tarih 23 Aralık 2026.",
+   "oneri": "“Farklar az: çocuğun süreç kimliği ayrıdır ve fork ona başka bir değer döndürür. Süreçte birden çok iş parçacığı varsa çocukta yalnız fork'u çağıran bulunur.” Değerin nedeni: “Ebeveynin birçok çocuğu olabilir; yenisinin kimliğini buradan öğrenir. Çocuğun ise tek ebeveyni vardır, onu istediği an getppid ile sorar; ona ‘çocuk sensin’ diyen bir 0 yeter.”"
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Bir sürecin adres uzayı düzeni, 3. paragraf",
+   "alinti": "Bu izin seçimlerinin her biri bir hata sınıfını yakalamak içindir ve mülakatta \"neden böyle?\" sorusunun cevabı hazır olmalıdır.",
+   "sorun": "Nedeni bilmenin gerekçesi olarak kalkan mülakat gösteriliyor. Neden, konunun kendisi için gerekli.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (23 Aralık 2026): bilimsel sınav yazılı, sayfada mülakat geçmiyor.",
+   "oneri": "“Her iznin yokluğu belirli bir hatayı gizlerdi.” Ardından doğrudan null ve hazırlanmış girdi örnekleri gelsin."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Bir sürecin adres uzayı düzeni, heap paragrafı",
+   "alinti": "İki kavramın ortak yanı yalnızca İngilizce sözcüktür ve mülakatçı ikisini de aynı sözcükle söyleyecektir",
+   "sorun": "Uyarı yerinde, gerekçesi eski: mülakatçı yok. İki anlamı neyin ayırdığı da söylenmiyor, yalnız “bağlamla” deniyor.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (23 Aralık 2026): sınav yazılı, eğitim yalnız İngilizce; aynı sözcük sınav kâğıdında ve kitaplarda da karşısına çıkar.",
+   "oneri": "“İngilizce kaynaklar ikisine de heap der. Yer ayırmaktan söz ediliyorsa bellek bölgesi, en küçük ya da en büyük elemanı çekmekten söz ediliyorsa veri yapısıdır.” Uyarının kalanı dursun."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "İşaretçinin gerçek maliyeti, son paragraf",
+   "alinti": "Mülakatta bu, \"bağlı liste mi dizi mi?\" sorusunun ikinci halkasıdır. Birinci halka arayüzdür",
+   "sorun": "Dizi mi liste mi sorusunu iki adımda cevaplamak iyi bir yöntem, ama sözlü takip zincirinin halkası diye sunuluyor.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (23 Aralık 2026): yazılı sınavda veri yapıları ve algoritmalar konusu var, soru orada da gelebilir.",
+   "oneri": "“‘Dizi mi, bağlı liste mi?’ sorusunu iki adımda cevapla. Önce hangi işlemi yapacağına bak: araya ekleme mi, indisle erişim mi? Sonra veriyi ne sıklıkla baştan sona gezeceğine ve düğümlerin bellekte nasıl duracağına.”"
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "free boyutu nereden biliyor, 3. paragraf",
+   "alinti": "Buradan küçük ama mülakatta hoşa giden bir ayrıntı çıkar: kullanıcı N bayt istediğinde kütüphane N baytlık bir boş parça aramaz",
+   "sorun": "Ayrıntı mülakatta hoşa gittiği için değil, küçük bloklarda yerin çoğu başlığa ve yuvarlamaya gittiği için önemli.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (23 Aralık 2026): sınav yazılı. glibc'de 4 baytlık istek için 32 baytlık parça ayrılıyor (kendi denemem, x86-64).",
+   "oneri": "“Kullanıcı N bayt istediğinde kütüphane N artı başlık boyutu kadar bir boş parça arar.” diye başlansın; dört baytlık bir tam sayı tutan düğümün 32 bayta mal olması hemen ardından gelsin."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Kopyalarken yazma, son paragraf",
+   "alinti": "Bu mekanizma, işletim sistemi fazının üç parçasını aynı anda kullanır ve mülakatta bunu söylemek iyi bir işarettir.",
+   "sorun": "Bağlantıyı kurmak öğretici, onu jüriye verilecek bir işaret diye sunmak değil.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (23 Aralık 2026): sınav yazılı, sayfada mülakat geçmiyor.",
+   "oneri": "Paragraf iki cümleye insin: “Talep sayfalama sayfayı ancak erişilince getiriyordu, bu da ancak yazılınca kopyalıyor. İkisinde de tablodaki bir bit, işi sayfa hatasına kadar erteliyor.”"
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Mülakatta nasıl görünür, son paragraf",
+   "alinti": "İngilizce karşılıklar hazır olmalıdır: *address space layout*, *text segment*, *heap*, *stack*, *guard page*",
+   "sorun": "Yirmi iki terimlik liste sözlü sınavda söylenecek sözcükler diye sunuluyor ve hiçbirini açıklamıyor.",
+   "kanit": "Bölüm sayfası (23 Aralık 2026) eğitimin yalnız İngilizce olduğunu söylüyor, sınavın dilini söylemiyor. Terimlerin bir kısmı gövdede zaten İngilizcesiyle geçiyor (guard page, header block, double free, invalid free, copy-on-write).",
+   "oneri": "Liste çıksın. Gövdede İngilizcesi eksik olanlar ilk geçtikleri yerde ayraçla verilsin: sarkan işaretçi (dangling pointer), bellek sızıntısı (memory leak), tampon taşması (buffer overflow), bölütleme hatası (segmentation fault)."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "dusuk",
+   "yer": "Süreç yaratmanın tuhaf arayüzü, 1. paragraf",
+   "alinti": "Süreçler makalesinde süreci tanımlamış ama nasıl yaratıldığını ertelemiştik. Borç burada ödeniyor ve arayüz gerçekten tuhaftır.",
+   "sorun": "BOUN 27'de böyle bir erteleme yok; fork, exec ve wait orada hiç geçmiyor. Geri dönüp arayan okur bir şey bulamaz.",
+   "kanit": "Arandı: BOUN 27'de üç ad da yok. Satır 37 bir programın belleğe nasıl yüklendiğini anlatıyor. BOUN 37'nin kapanışı da aynı olmayan ertelemeden söz ediyor.",
+   "oneri": "“Süreçler makalesi bir programın belleğe nasıl yüklendiğini anlatmıştı. Unix'te bunu başlatan yine bir süreçtir ve işi tek çağrıyla değil iki çağrıyla yapar.” BOUN 27'ye bir bırakma cümlesi eklenirse gönderme olduğu gibi kalabilir. Kısa tanıtımdaki “devreden borcu ödüyor” her durumda çıksın."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "dusuk",
+   "yer": "Sırada ne var, 1. paragraf",
+   "alinti": "artık bütün mekanizmalar elimizde: blok, önbellek, sayfa, kilit, günlükleme ve dayanıklılık",
+   "sorun": "Günlükleme seride henüz kurulmadı; okur bir yazı atladığını sanır.",
+   "kanit": "Seride arandı: günlükleme ilk kez BOUN 39'da açıklanıyor (satır 118, önden yazmalı günlük). BOUN 34 yalnız fsync'i ve dayanıklılık takasını anlatıyor.",
+   "oneri": "“Günlükleme” listeden çıksın; kapanış kısalırsa cümle zaten gider."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "dusuk",
+   "yer": "Mülakatta nasıl görünür, tipik hatalar",
+   "alinti": "**`free`'nin boyutu parametre aldığını sanmak** — boyut, bloğun hemen önündeki başlıkta durur",
+   "sorun": "Gövde “çoğu ayırıcı” diyor, bu madde kesinleştiriyor. Yaygın bazı ayırıcılarda bloğun önünde başlık yok.",
+   "kanit": "TCMalloc tasarım belgesi (https://google.github.io/tcmalloc/design.html): boyut, sayfaları nesnelere bağlayan ayrı bir tablodan bulunur. mimalloc'un benioku dosyası (https://github.com/microsoft/mimalloc): v3'te kayıtlar bloklardan ayrı. C23 boyutu da alan free_sized'ı ekledi (N3220, 7.24.3.4). Bakılan tarih 23 Aralık 2026.",
+   "oneri": "“free boyutu senden istemez; kütüphane kendi kaydından bulur, çoğu zaman bloğun hemen önündeki başlıktan.”"
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Kavramın programcıdaki karşılığı, 2. paragraf",
+   "alinti": "serbest bırakmak senin sorumluluğundur ve hata yapınca sonucu işletim sistemi makalelerinde tanımladığımız mekanizmalarla karşılaşırsın",
+   "sorun": "Cümle bozuk: “sonucu” yükleme bağlanmıyor. Hangi mekanizmanın kastedildiği de belli değil.",
+   "kanit": "“Karşılaşmak” belirtme durumunda nesne almaz; “sonucu … karşılaşırsın” kurulmuyor.",
+   "oneri": "“Hata yaparsan en iyi ihtimalle bölütleme hatası alırsın; en kötüsünde hiçbir şey olmaz ve program yanlış sonuç üretir.” Yazının sonraki örnekleri de bu iki ucu gösteriyor."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Kopyalarken yazma, 2. ve son paragraf",
+   "alinti": "sayfa hatasının bir tuzak olması ve işleyicinin işletim sisteminde durması sanal bellek makalesinden gelir",
+   "sorun": "BOUN 26'da tuzak, programın bilerek yürüttüğü komuttur; istemeden doğan duruma istisna denir ve sayfa hatası ikincisidir. Fark burada işe yarıyor: sistem çağrısından sonra sıradaki komuta geçilir, sayfa hatasından sonra aynı komut yeniden çalışır.",
+   "kanit": "BOUN 26, satır 45–55. xv6 kitabı “trap” sözcüğünü bütün bu durumların ortak adı olarak kullandığını söylüyor; kullanım oradan taşınmış. Aynı düzeltme BOUN 33 haritasında da öneriliyor.",
+   "oneri": "Burada ve “çekirdeğin tuzak işleyicisi” sözünde “istisna” denilsin ya da BOUN 26 ve 33 ile birlikte tek kullanım seçilsin."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Kopyalarken yazma, Şekil 2'den sonraki paragraf",
+   "alinti": "Her fiziksel sayfaya kaç sayfa tablosundan başvurulduğunun sayılması gerekir, çünkü sayfanın ne zaman serbest bırakılabileceği buna bağlıdır",
+   "sorun": "BOUN 32 bunun adını koymuştu: sayfa çerçevesi. “Sayfa” hem sanal hem fiziksel olan için kullanılınca neyin paylaşıldığı bulanıklaşıyor.",
+   "kanit": "BOUN 32, satır 57: adres uzayı sayfalara, fiziksel bellek aynı boyuttaki sayfa çerçevelerine bölünür.",
+   "oneri": "İlk geçtiği yerde “fiziksel sayfa, yani çerçeve” denilsin, sonra tek ad kullanılsın: “İki sürecin ayrı sayfa tabloları aynı çerçeveleri gösterir.”"
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Bir sürecin adres uzayı düzeni, 2. paragraf",
+   "alinti": "Düzenin ayrıntıları şunlar. Kullanıcı belleği sıfırıncı sanal adresten başlar ve en büyük sanal adrese kadar uzanabilir; eğitim sisteminde bu tavan ilke olarak 256 gigabayttır.",
+   "sorun": "Sayı bir ders sisteminin tavanı; hiçbir sonuca bağlanmıyor ve gövdede bir daha kullanılmıyor. İlk cümle de yalnız sıradaki cümleyi haber veriyor.",
+   "kanit": "Sayı doğru: 2^38 bayt = 256 GiB (xv6 kitabı 3.6). Metinde 256 gigabayt bundan başka yalnız Kaynakça'da geçiyor.",
+   "oneri": "İki cümle çıksın, paragraf izinlerle başlasın: “Kod bölgesi okunur ve çalıştırılır ama yazılamaz; veri, yığın ve heap okunur ve yazılır ama çalıştırılamaz.”"
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "dusuk",
+   "yer": "Bir sürecin adres uzayı düzeni, 4. paragraf",
+   "alinti": "yığın taşarsa donanım bir sayfa hatası üretir, çünkü o sayfa kullanıcı kipinde erişilemez",
+   "sorun": "Ancak taşma o sayfaya basarsa. Tek bir koruma sayfası 4 KB'tır; içinde 8 KB'lık yerel dizi olan bir fonksiyon onu atlayıp altındaki bölgeye yazabilir. “Sessizce bozmaz” sözü koşulsuz verilmiş.",
+   "kanit": "Linux'un 2017 tarihli değişikliği (https://github.com/torvalds/linux/commit/1be7107fbe18): tek sayfa yetmiyor, tek bir kütüphane çağrısı koruma sayfasının üstünden atlayabilir; aralık bu yüzden 1 MB'a, yani 256 sayfaya çıkarıldı. Bakılan tarih 23 Aralık 2026.",
+   "oneri": "Bir cümle yeter: “Linux bu aralığı 1 MB tutar, çünkü büyük bir yerel dizi tek sayfanın üstünden atlayabilir.”"
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "dusuk",
+   "yer": "free boyutu nereden biliyor, “İlklemeyi unutmak” maddesi",
+   "alinti": "Ayrılan yeri doldurmadan okumak; heap'te ne varsa o okunur.",
+   "sorun": "Okur başka programların verisini okuyabileceğini düşünebilir. Orada kalan, aynı sürecin daha önce free ettiği veridir.",
+   "kanit": "OSTEP 23 (https://pages.cs.wisc.edu/~remzi/OSTEP/vm-complete.pdf): çekirdek yeni sayfayı sıfırlayarak verir; yoksa başka sürecin eski verisi görünürdü. mmap(2) de sıfırlanmış bellek veriyor. Bakılan tarih 23 Aralık 2026.",
+   "oneri": "“Orada ya çekirdeğin sıfırladığı yeni bir sayfa ya da kendi programının daha önce free ettiği eski veri vardır. İlk denemede 0 okuyup sonra başka bir değer görmen bundandır.”"
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "dusuk",
+   "yer": "Bir sürecin adres uzayı düzeni, son paragraf",
+   "alinti": "her iş parçacığının kendi çağrı zinciri vardır ve şekildeki tek yığın çoklanır",
+   "sorun": "“Paylaşmaz” sözü arada koruma varmış gibi okunuyor. Yığınlar aynı adres uzayındadır; bir iş parçacığı ötekinin yerel değişkenine adresiyle yazabilir. fork'la farkı tam burada.",
+   "kanit": "Denedim (GCC 16.2, 23 Aralık 2026): ana iş parçacığının yerel x değişkeninin adresini ikinciye verdim; ikinci 99 yazdı, ana iş parçacığı 99 okudu. fork ile yapılan denemede ebeveynin değeri değişmedi.",
+   "oneri": "“Yığınlar ayrıdır ama aralarında duvar yoktur: aynı adres uzayında durdukları için birinin yerel değişkenine ötekinden adresle ulaşılabilir. fork ile yaratılan süreçte ise ulaşılamaz.” Tipik hatalardaki “fork iş parçacığı yaratmaz” maddesi buraya bağlansın."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "dusuk",
+   "yer": "Kopyalarken yazma, 2. paragraf",
+   "alinti": "yazmaya çalışan sürecin sayfa tablosundaki girdiyi kopyaya yöneltir ve yazma iznini açar, sonra hatayı doğuran komutu **baştan çalıştırır**",
+   "sorun": "BOUN 32'yi okuyan sorar: işlemci çevirileri TLB'de saklıyordu; izin yalnız tabloda kalkarsa ebeveyn eski çeviriyle yazmayı sürdüremez mi? Sürdürürdü. Çekirdek bu yüzden eski çevirileri siler; yazı bunu atlıyor.",
+   "kanit": "Linux mm/mmap.c, dup_mmap: sayfalar paylaşıldıktan sonra flush_tlb_mm(oldmm) çağrılıyor (https://github.com/torvalds/linux). Bakılan tarih 23 Aralık 2026.",
+   "oneri": "fork'un bedelini anlatan cümleye eklensin: “Çekirdek ebeveynin TLB'deki eski çevirilerini de siler; yoksa izin tabloda kalksa bile ebeveyn yazmayı sürdürürdü.” Yer darsa atlanabilir, özete girmesin."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Kısa tanıtım",
+   "alinti": "Son üçte bir, süreçler makalesinden devreden borcu ödüyor: fork başarılıysa iki kez dönüyor, başarılı bir exec hiç dönmüyor",
+   "sorun": "Kısa tanıtım beş cümleyle yazının bölümlerini sırayla sayıyor, olmayan bir borcu anıyor ve hesabın sahibini bildiriyor.",
+   "kanit": "STANDART.md, 1. bölüm: kısa tanıtım bir iki cümledir ve öğretmez.",
+   "oneri": "“Bir C programındaki adresin arkasında izinleri olan bir sayfa ve ödenecek bir bedel vardır. Gigabaytlık bir sürecin neden kopyalanmadan çatallanabildiği de oradan anlaşılır.” Katalogdaki kopya aynı turda değişsin."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Kaynakça, xv6 kaydı",
+   "alinti": "RISC-V sürümü, MIT 6.1810, 2024 — 3.6 Process address space",
+   "sorun": "Kaynağın iki yeni baskısı var ve bölüm numarası kaydı: kopyalarken yazma artık 4.6'da değil 5.3'te.",
+   "kanit": "5. sürüm (PDF) 2 Eylül 2025 tarihli. 2026 güz dersinin kitabı çevrimiçi: https://mit-pdos.github.io/xv6-riscv-book/; 3.6 adres uzayı, 3.7 exec, 5. bölüm sayfa hataları. Metindeki aktarımlar yeni baskıda da aynı. Bakılan tarih 23 Aralık 2026.",
+   "oneri": "Kayıt çevrimiçi baskıya dönsün, “4.6” yerine “5. bölüm” yazılsın; exec için 3.7, yönlendirme için 1.2 eklensin."
+  },
+  {
+   "tur": "kaynaksiz_iddia",
+   "onem": "dusuk",
+   "yer": "Kaynakça, Bryant ve O'Hallaron kaydı",
+   "alinti": "kitabın gövdesi okunmadığı için buradaki hiçbir tanım ya da sayı bu kaynağa dayandırılmamıştır",
+   "sorun": "Yazıya bir şey katmadığını kendisi söyleyen bir kaynak kaydı. Başındaki “3. bölüm (Representing and Manipulating Information'ın ardından gelen …)” sözü de anlaşılmıyor.",
+   "kanit": "İçindekiler belgesinde sayılan alt bölümler var (https://csapp.cs.cmu.edu/3e/pieces/preface3e.pdf). Gövdesine bu incelemede de bakılmadı. Bakılan tarih 23 Aralık 2026.",
+   "oneri": "Kayıt çıksın ya da “daha fazlası için: Bryant ve O'Hallaron, 8. ve 9. bölüm” satırına insin. Yerine kullanılan kaynaklar gelsin: Drepper, fork(2) ve execve(2), glibc belgesi."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Sırada ne var, 2. paragraf",
+   "alinti": "neden B-ağacının yaprakları birbirine bağlanır, ve aynı sorgunun tam tarama ile indeks üzerinden maliyeti",
+   "sorun": "Yaprakları birbirine bağlı olan yapı B-ağacı değil B+-ağacıdır; sıradaki yazı ikisini açıkça ayırıyor.",
+   "kanit": "BOUN 39, satır 70: “B+-ağacında bütün anahtarlar yapraklardadır”; aynı satırda yaprakların soldan sağa bağlandığı söyleniyor.",
+   "oneri": "Kapanış kısalınca cümle çıkar; kalırsa “B+-ağacının yaprakları” denilsin."
+  }
+ ],
+ "hesaplar": [
+  {
+   "alinti": "| Dizi, baştan sona | 62.500 | 937.500 | 17.812.500 |",
+   "yeniden": "1.000.000 ÷ 16 = 62.500 ıska, kalan 937.500 isabet. 62.500 × 240 + 937.500 × 3 = 15.000.000 + 2.812.500 = 17.812.500.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "| Bağlı liste, dağınık | 1.000.000 | 0 | 240.000.000 |",
+   "yeniden": "1.000.000 × 240 = 240.000.000. Düğüm başına bir erişim sayılmış; değer ile next ayrı okunursa 1.000.000 isabet daha eklenir: 243.000.000, oran 13,64. Sonuç değişmiyor.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Oran 13,5. Asimptotik sınıf her iki dolaşmada da Θ(n)'dir",
+   "yeniden": "240.000.000 ÷ 17.812.500 = 13,47.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "aynı bir milyon tam sayı için dizi ile bağlı liste arasında, kendi aritmetiğimle, on üç kattan fazla fark çıkıyor",
+   "yeniden": "13,47 kat; gövdeyle aynı. Yalnız düğümler saçılmışsa geçerli: art arda 16 baytlık düğümlerde 250.000 × 240 + 750.000 × 3 = 62.250.000, oran 3,49. Kısa tanıtımda bu koşul yok.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Önbellek satırı 64 bayttır ve bir satıra 16 tam sayı sığar.",
+   "yeniden": "64 ÷ 4 = 16.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "her 16 elemanda **bir** satır getirir; geri kalan 15 erişim birinci düzeyden gelir",
+   "yeniden": "16 − 1 = 15. Eleman başına (240 + 15 × 3) ÷ 16 = 17,81 çevrim.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "her düğüm en az 12 bayt eder ve hizalamayla birlikte 16'ya çıkar; aynı veri dizide 4 bayttır",
+   "yeniden": "8 + 4 = 12; 8'in katına yuvarlanınca 16. GCC 16.2, x86-64: sizeof(struct dugum) = 16.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Yani bağlı liste yalnızca işaretçi yüzünden dört kat yer kaplar.",
+   "yeniden": "16 ÷ 4 = 4 doğru, neden eksik: 8 bayt işaretçi, 4 bayt hizalama boşluğu. Düğümler malloc ile tek tek alınınca glibc'de 32 ÷ 4 = 8 kat.",
+   "sonuc": "belirsiz"
+  },
+  {
+   "alinti": "64 bitlik bir makinede bir işaretçi 8 bayttır",
+   "yeniden": "64 ÷ 8 = 8; derlenen programda da işaretçi 8 bayt.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "eğitim sisteminde bu tavan ilke olarak 256 gigabayttır",
+   "yeniden": "2^38 = 274.877.906.944 bayt = 256 GiB.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "**N artı başlık boyutu** kadar bir parça arar",
+   "yeniden": "OSTEP 17 örneği: 8 baytlık başlıkla 100 bayt isteyene 108 bayt. glibc'de ölçüm: malloc(100) için art arda adresler 112 bayt arayla, kullanılabilir yer 104 bayt.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Bir dizgi için `strlen(s)` kadar yer ayırmak; sonlandırıcı karakter için gereken bir bayt eksiktir.",
+   "yeniden": "strlen(\"hello\") = 5, gereken 6. Çalıştırınca 5 harfte sorun görünmedi, 24 harfte free sırasında “free(): invalid pointer”.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Kaynak yedi yaygın hata sayar ve hepsi sorunsuz derlenir.",
+   "yeniden": "OSTEP 14'teki alt başlıklar sayıldı: ayırmayı unutmak, yetersiz ayırmak, ilklemeyi unutmak, bırakmayı unutmak, erken bırakmak, iki kez bırakmak, free'yi yanlış çağırmak. Yedi; metindeki liste de yedi madde.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Altı tipik hata var. **`fork()`'un iş parçacığı yarattığını sanmak**",
+   "yeniden": "Maddeler sayıldı: fork, exec, free, heap ile yığın, kopyalarken yazma, süreç bitince sızıntı. Altı.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "paylaşılan sayfa sayısının üç, kopyalanan sayfa sayısının sıfır olduğunu",
+   "yeniden": "fork'tan hemen sonra P0, P1 ve P2'yi iki tablo da gösteriyor: 3 paylaşılan, 0 kopya. Başvuru sayıları 2, 2, 2.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "paylaşılan sayfa sayısının iki, kopyalanan sayfa sayısının bir olduğunu",
+   "yeniden": "Çocuk s1'e yazınca P0 ve P2 paylaşılmış kalır, P3 yeni kopyadır: 2 paylaşılan, 1 kopya. Başvuru sayıları P0 = 2, P1 = 1, P2 = 2, P3 = 1.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "gigabaytlık bir sürecin çatallanması gigabaytlık bir kopyalama demek midir",
+   "yeniden": "Metinde sayı yok, öneri için hesaplandı: 1 GiB ÷ 4 KiB = 262.144 girdi × 8 bayt = 2.097.152 bayt = 2 MiB tablo. 10 sayfa yazılırsa 10 × 4 KiB = 40 KiB daha. Naif kopya 1.073.741.824 bayt, yaklaşık 500 katı.",
+   "sonuc": "belirsiz"
+  }
+ ],
+ "iddialar": [
+  {
+   "alinti": "**Kod** bölgesi oku ve çalıştır izinleriyle eşlenir, **yazma izni verilmez**",
+   "kaynak": "https://mit-pdos.github.io/xv6-riscv-book/mem.html (3.6)",
+   "durum": "dogrulandi",
+   "bulgu": "xv6 kod sayfalarını okuma ve çalıştırma, veri, yığın ve heap sayfalarını okuma ve yazma izniyle eşliyor. Linux'ta da denendi: kod sayfasını okumak oldu, yazmak “Segmentation fault” verdi. Bakılan tarih 23 Aralık 2026."
+  },
+  {
+   "alinti": "tek sayfalık yığın veri bölgesinin hemen üstünde, arada koruma sayfasıyla durur ve heap yığının üstünden yukarı büyür",
+   "kaynak": "https://github.com/mit-pdos/xv6-riscv (kernel/memlayout.h, kernel/exec.c)",
+   "durum": "dogrulandi",
+   "bulgu": "memlayout.h sırası: kod, veri ve bss, sabit boyutlu yığın, büyüyen heap, …, trapframe, trambolin. exec.c yığından önceki sayfayı erişilmez yapıyor. Metin doğru, Şekil 1 bu düzeni göstermiyor. Bakılan tarih 23 Aralık 2026."
+  },
+  {
+   "alinti": "**Yığın** tek sayfadır ve en üstünde komut satırı argümanlarının metinleri",
+   "kaynak": "https://mit-pdos.github.io/xv6-riscv-book/mem.html (3.6); Linux include/uapi/linux/resource.h",
+   "durum": "yanlis",
+   "bulgu": "xv6 için doğru (“The stack is a single page”), genel kural olarak yanlış. Linux'ta yığının varsayılan sınırı 8 MB; aynı xv6 bölümü gerçek sistemlerin yığını büyütebileceğini söylüyor. Bakılan tarih 23 Aralık 2026."
+  },
+  {
+   "alinti": "kullanıcı erişimi kapatılmış bir **koruma sayfası (guard page)** konur",
+   "kaynak": "https://mit-pdos.github.io/xv6-riscv-book/mem.html (3.6)",
+   "durum": "dogrulandi",
+   "bulgu": "xv6 yığının hemen altındaki sayfada kullanıcı bitini temizliyor; taşma sayfa hatası doğuruyor. Bakılan tarih 23 Aralık 2026."
+  },
+  {
+   "alinti": "Sonsuz özyineleme bu yüzden sessizce komşu veriyi bozmak yerine temiz bir çökmeyle biter.",
+   "kaynak": "Kendi denemem (GCC 16.2, x86-64 Linux); https://github.com/torvalds/linux/commit/1be7107fbe18",
+   "durum": "dogrulandi",
+   "bulgu": "Sınır 8192 KiB iken 8.057 çağrı sonra “Segmentation fault”. Koşulu var: tek çağrının yığın payı koruma aralığından büyükse taşma onu atlayabilir; Linux bu yüzden aralığı 1 MB'a çıkardı. Bakılan tarih 23 Aralık 2026."
+  },
+  {
+   "alinti": "null işaretçiye yapılan bir yazma sıfırıncı adresteki komutları değiştirir",
+   "kaynak": "https://mit-pdos.github.io/xv6-riscv-book/mem.html (3.6); Linux mm/Kconfig",
+   "durum": "dogrulandi",
+   "bulgu": "Yalnız xv6 için: kod orada 0 adresine yükleniyor. Linux'ta ilk 4096 bayt programın kullanımına kapalı; null'u okumak da çöktü. Bakılan tarih 23 Aralık 2026."
+  },
+  {
+   "alinti": "iş parçacıkları kodu, heap bölgesini ve açık dosyaları paylaşır, **yığını paylaşmaz**",
+   "kaynak": "BOUN 27, satır 133; kendi denemem (GCC 16.2)",
+   "durum": "dogrulandi",
+   "bulgu": "Her iş parçacığının yığını ayrı. Ayrılık koruma değil: ikinci iş parçacığı ana iş parçacığının yerel değişkenine adresiyle 99 yazabildi. Bakılan tarih 23 Aralık 2026."
+  },
+  {
+   "alinti": "isabet 3 çevrim, ıska 240 çevrim, ön getirme yok",
+   "kaynak": "https://people.freebsd.org/~lstewart/articles/cpumemory.pdf (s. 16)",
+   "durum": "eskimis",
+   "bulgu": "Drepper 1.0 (21 Kasım 2007), Intel'in Pentium M için verdiği değerler: L1d 3, L2 14, ana bellek 240. Varsayım olarak kullanılabilir, tarihi ve kaynağı söylenmeli. Bakılan tarih 23 Aralık 2026."
+  },
+  {
+   "alinti": "donanımın ön getirmesi dizinin bir sonraki satırını kod istemeden getirir",
+   "kaynak": "https://people.freebsd.org/~lstewart/articles/cpumemory.pdf (3.3.2)",
+   "durum": "dogrulandi",
+   "bulgu": "Drepper sıralı gezmede işlemcinin sıradaki satırı önceden getirdiğini ölçümle gösteriyor. Bakılan tarih 23 Aralık 2026."
+  },
+  {
+   "alinti": "o anki düğümü okumak gerekir — kovalama, ön getirmeyi imkânsız kılar",
+   "kaynak": "https://people.freebsd.org/~lstewart/articles/cpumemory.pdf (3.3.2, s. 20–23); https://gofetch.fail/",
+   "durum": "yanlis",
+   "bulgu": "Drepper'ın deneyi zaten bağlı liste geziyor: düğümler sıralıysa ön getirme çalışıyor ve erişim 9 çevrime iniyor, rastgeleyse 450 çevrimi geçiyor. Yeni bazı işlemcilerde bellekteki değeri adres sayıp önceden getiren düzenekler de var. Engel işaretçi değil, saçılmış yerleşim. Bakılan tarih 23 Aralık 2026."
+  },
+  {
+   "alinti": "C'de iki tür bellek vardır. **Yığın belleği** derleyici tarafından örtük olarak yönetilir",
+   "kaynak": "https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf (6.2.4)",
+   "durum": "yanlis",
+   "bulgu": "Standart dört saklama süresi sayıyor: static, thread, automatic, allocated. OSTEP 14'ün cümlesi çalışan programın ayırdığı bellekle sınırlı. Bakılan tarih 23 Aralık 2026."
+  },
+  {
+   "alinti": "**Yığın belleği** derleyici tarafından örtük olarak yönetilir; bu yüzden **otomatik bellek** de denir.",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-api.pdf (s. 1)",
+   "durum": "dogrulandi",
+   "bulgu": "OSTEP 14 ayırma ve geri almayı derleyicinin örtük yaptığını, bu yüzden otomatik bellek de dendiğini söylüyor. Bakılan tarih 23 Aralık 2026."
+  },
+  {
+   "alinti": "İlk fonksiyon derlenir, çoğu zaman çalışır bile",
+   "kaynak": "Kendi denemem, https://godbolt.org üzerinden GCC, Clang ve MSVC",
+   "durum": "yanlis",
+   "bulgu": "Derleniyor (GCC ve Clang uyararak). Denenen GCC sürümlerinde 5.1'den bu yana NULL dönüyor ve ilk kullanımda çöküyor; 4.8.5, Clang -O0 ve MSVC'de ilk okuma 42. Bakılan tarih 23 Aralık 2026."
+  },
+  {
+   "alinti": "Cevap, çoğu ayırıcının kullanıcıya verilen bloğun **hemen öncesine** küçük bir **başlık bloğu (header block)** koymasıdır.",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-freespace.pdf (s. 5–6)",
+   "durum": "dogrulandi",
+   "bulgu": "Kaynak da “most allocators” diyor; boyut zorunlu, sihirli sayı isteğe bağlı. glibc'de başlıkta boyut var. TCMalloc ve mimalloc başka yol izliyor. Bakılan tarih 23 Aralık 2026."
+  },
+  {
+   "alinti": "kütüphane N baytlık bir boş parça aramaz, **N artı başlık boyutu** kadar bir parça arar",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-freespace.pdf (s. 6)",
+   "durum": "dogrulandi",
+   "bulgu": "Aynı cümle kaynakta var. Bakılan tarih 23 Aralık 2026."
+  },
+  {
+   "alinti": "Kaynak yedi yaygın hata sayar ve hepsi sorunsuz derlenir.",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-api.pdf (s. 4–7); kendi denemem (GCC 16.2)",
+   "durum": "eskimis",
+   "bulgu": "Yedi hata ve “hepsi derlenir” kaynakta var. GCC 16.2 ise -Wall -O2 ile ilk üçünde, varsayılan ayarla yanlış free çağrısında uyarıyor; -fanalyzer altısını buluyor. Bakılan tarih 23 Aralık 2026."
+  },
+  {
+   "alinti": "tampon taşması güvenlik açıklarının başlıca kaynağıdır",
+   "kaynak": "https://cwe.mitre.org/top25/archive/2026/2026_cwe_top25.html",
+   "durum": "yanlis",
+   "bulgu": "OSTEP 14 “many” diyor, “başlıca” değil. 2026 listesinde sınır dışına yazma 12., heap'teki taşma 16., yığındaki 19. sırada; ilk üçü web ve komut enjeksiyonu açıkları. Bakılan tarih 23 Aralık 2026."
+  },
+  {
+   "alinti": "Çöp toplayan diller de kurtarmaz: bir başvuru duruyorsa hiçbir toplayıcı o bloğu geri almaz.",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-api.pdf (s. 6)",
+   "durum": "dogrulandi",
+   "bulgu": "Kaynakta aynı uyarı var. Bakılan tarih 23 Aralık 2026."
+  },
+  {
+   "alinti": "Blok bu arada başka bir `malloc` çağrısına verilmiş olabilir.",
+   "kaynak": "Kendi denemem (GCC 16.2, glibc)",
+   "durum": "dogrulandi",
+   "bulgu": "free(40) ardından malloc(40) aynı adresi verdi. AddressSanitizer aynı hatayı “heap-use-after-free” diye raporladı. Bakılan tarih 23 Aralık 2026."
+  },
+  {
+   "alinti": "davranış tanımsızdır, ayırıcının muhasebesi karışır ve program çoğu zaman çöker",
+   "kaynak": "https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf (7.22.3.3)",
+   "durum": "dogrulandi",
+   "bulgu": "Standart: free'ye daha önce bırakılmış ya da malloc ailesinden gelmemiş bir adres verilirse davranış tanımsızdır. Bakılan tarih 23 Aralık 2026."
+  },
+  {
+   "alinti": "Süreç öldüğünde çekirdek kod, yığın ve heap dahil bütün sayfalarını geri alır",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-api.pdf (s. 7)",
+   "durum": "dogrulandi",
+   "bulgu": "Kaynak iki yönetim katmanını aynı biçimde ayırıyor. Bakılan tarih 23 Aralık 2026."
+  },
+  {
+   "alinti": "`malloc` ve `free` birer sistem çağrısı **değildir**, kütüphane çağrısıdır.",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-api.pdf (s. 8); https://man7.org/linux/man-pages/man3/malloc.3.html",
+   "durum": "dogrulandi",
+   "bulgu": "malloc(3): heap sbrk ile büyütülür, 128 kB'tan büyük istekler mmap ile karşılanır. Bakılan tarih 23 Aralık 2026."
+  },
+  {
+   "alinti": "ebeveyne çocuğun süreç kimliğini, çocuğa sıfır",
+   "kaynak": "https://man7.org/linux/man-pages/man2/fork.2.html",
+   "durum": "dogrulandi",
+   "bulgu": "Başarıda ebeveyne çocuğun kimliği, çocuğa 0; başarısızlıkta −1 ve çocuk yok. Bakılan tarih 23 Aralık 2026."
+  },
+  {
+   "alinti": "tek işlemcili bir makinede bile çizelgeleyici karar verir",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-api.pdf (s. 3)",
+   "durum": "dogrulandi",
+   "bulgu": "Kaynak p1.c'nin çıktısının belirli olmadığını tek işlemci üzerinden anlatıyor. Bakılan tarih 23 Aralık 2026."
+  },
+  {
+   "alinti": "**o anki kod bölgesinin üzerine yazar**, heap ile yığını",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-api.pdf (s. 6); https://mit-pdos.github.io/xv6-riscv-book/mem.html (3.7)",
+   "durum": "yanlis",
+   "bulgu": "OSTEP “overwrites” diyor ama gerçekleştirim böyle değil: xv6 yeni bir sayfa tablosu kurup yüklüyor, başarı kesinleşince geçiyor ve eskisini bırakıyor. Başarısız exec bu sayede dönebiliyor. Bakılan tarih 23 Aralık 2026."
+  },
+  {
+   "alinti": "Bu yüzden başarılı bir `exec` çağrısı **hiç dönmez** — ardından yazılmış satır çalışmaz.",
+   "kaynak": "https://man7.org/linux/man-pages/man2/execve.2.html",
+   "durum": "dogrulandi",
+   "bulgu": "execve başarıda dönmüyor. Denemede olmayan dosya için −1 döndü ve sıradaki satır çalıştı. Bakılan tarih 23 Aralık 2026."
+  },
+  {
+   "alinti": "Unix boş dosya tanıtıcısını sıfırdan aramaya başladığı için",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-api.pdf (s. 7)",
+   "durum": "dogrulandi",
+   "bulgu": "Kural doğru; sonucun 1 çıkması için 0'ın dolu olması da gerekir. Denemede close(1) sonrası open 1 verdi. Bakılan tarih 23 Aralık 2026."
+  },
+  {
+   "alinti": "açık tanıtıcılar `exec` boyunca açık kaldığı için programın bütün çıktısı dosyaya gider",
+   "kaynak": "https://man7.org/linux/man-pages/man2/execve.2.html",
+   "durum": "dogrulandi",
+   "bulgu": "Varsayılan bu; close-on-exec işaretli tanıtıcılar kapanır. Denemede yeni programın çıktısı dosyaya gitti. Bakılan tarih 23 Aralık 2026."
+  },
+  {
+   "alinti": "eğitim işletim sisteminde `fork`, çocuk için fiziksel bellek ayırıp ebeveynin belleğini oraya kopyalar",
+   "kaynak": "https://mit-pdos.github.io/xv6-riscv-book/pgfault.html",
+   "durum": "dogrulandi",
+   "bulgu": "xv6'nın kendi fork'u uvmcopy ile tam kopya yapıyor; kopyalarken yazma öğrencilere ödev olarak veriliyor. Bakılan tarih 23 Aralık 2026."
+  },
+  {
+   "alinti": "yazmaya çalışan sürecin sayfa tablosundaki girdiyi kopyaya yöneltir ve yazma iznini açar",
+   "kaynak": "https://mit-pdos.github.io/xv6-riscv-book/pgfault.html; Linux mm/memory.c (do_wp_page)",
+   "durum": "dogrulandi",
+   "bulgu": "Adımlar ve sırası kaynakla aynı; komut yeniden çalıştırılıyor. Bakılan tarih 23 Aralık 2026."
+  },
+  {
+   "alinti": "`exec` ebeveynden devralınan belleğin neredeyse tamamını serbest bırakır",
+   "kaynak": "https://mit-pdos.github.io/xv6-riscv-book/pgfault.html",
+   "durum": "dogrulandi",
+   "bulgu": "Kaynak aynı kalıbı ve kazancı anlatıyor. Bakılan tarih 23 Aralık 2026."
+  },
+  {
+   "alinti": "Üstelik **saydamdır**: uygulamada tek satır değişmez.",
+   "kaynak": "https://mit-pdos.github.io/xv6-riscv-book/pgfault.html; https://redis.io/docs/latest/operate/oss_and_stack/management/optimization/latency/",
+   "durum": "dogrulandi",
+   "bulgu": "Sonuç için doğru. Bedel görünür kalıyor: Redis fork süresini ve yazma yükünde artan belleği ayrı konu olarak anlatıyor. Bakılan tarih 23 Aralık 2026."
+  },
+  {
+   "alinti": "Takip zinciri genellikle şöyle akar: \"`fork()` ne yapar?\"",
+   "kaynak": "https://cmpe.bogazici.edu.tr/graduate/ms-program/",
+   "durum": "eskimis",
+   "bulgu": "Yüksek lisansta bütün adaylar yazılı bilimsel sınava giriyor: 12 sorudan 6'sı, üçü zorunlu programlamaya giriş. İşletim sistemleri ileri konular arasında. Bakılan tarih 23 Aralık 2026."
+  },
+  {
+   "alinti": "Overview of compilers, interpreters, assemblers, linkers and loaders.",
+   "kaynak": "https://cmpe.bogazici.edu.tr/courses/cmpe230/",
+   "durum": "dogrulandi",
+   "bulgu": "Katalog tanımı ve CMPE160 önkoşulu aynı duruyor. Sistem programlama yazılı sınavın konu listesinde ayrı bir başlık değil. Bakılan tarih 23 Aralık 2026."
+  },
+  {
+   "alinti": "C ise o çağrıların görüldüğü pencere olduğu için seçilmiştir",
+   "kaynak": "https://cmpe.bogazici.edu.tr/graduate/ms-program/; https://registration.bogazici.edu.tr/ais/course/7553",
+   "durum": "dogrulanamadi",
+   "bulgu": "Zorunlu programlama sorularında hangi dilin istendiği sayfada yazmıyor, bağlı ders sayfası da içerik döndürmüyor. Yazı C'yi sınavın dili diye sunmuyor; öyle kalsın. Bakılan tarih 23 Aralık 2026."
+  },
+  {
+   "alinti": "RISC-V sürümü, MIT 6.1810, 2024 — 3.6 Process address space",
+   "kaynak": "https://mit-pdos.github.io/xv6-riscv-book/",
+   "durum": "eskimis",
+   "bulgu": "5. sürüm 2 Eylül 2025 tarihli, 2026 baskısı çevrimiçi. Kopyalarken yazma 4.6'dan 5.3'e taşındı; aktarılan içerik aynı. Bakılan tarih 23 Aralık 2026."
+  },
+  {
+   "alinti": "açık tanıtıcıların `exec()` boyunca açık kalması. Arpaci-Dusseau Books, Sürüm 1.10.",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/",
+   "durum": "dogrulandi",
+   "bulgu": "Güncel sürüm hâlâ 1.10; bölüm numaraları (5, 14, 17) aynı. Bakılan tarih 23 Aralık 2026."
+  },
+  {
+   "alinti": "Bölüm ve alt bölüm adları yayıncının resmî içindekiler belgesinden doğrulanmıştır",
+   "kaynak": "https://csapp.cs.cmu.edu/3e/pieces/preface3e.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "Sayılan alt bölümler belgede var. Kitabın gövdesi açılmadı. Bakılan tarih 23 Aralık 2026."
+  }
+ ],
+ "kaliplar": [
+  {
+   "tur": "giris_hatirlatmasi",
+   "yer": "Kavramın programcıdaki karşılığı, 1. paragraf",
+   "alinti": "Önceki makale makineyi dışarıdan gösterdi: çevrim tabloları, eşleme düzenleri, ölçülmüş kıyaslar. Programcının gördüğü hiçbir şey yoktu orada.",
+   "karar": "Kısalsın. Yazı doğrudan ikinci paragrafın fikriyle açılsın: “Yüksek seviyeli bir dilde adresi görmezsin. C'de adres bir değerdir, bellek ayırmak bir çağrı, geri vermek senin işin.”",
+   "neden": "BOUN 37 aynı sözlerle bitiyor (“çevrim tabloları, eşleme düzenleri, ölçülmüş kıyaslar”); okur onu az önce okudu."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Kavramın programcıdaki karşılığı, 2. paragraf",
+   "alinti": "Bu makalenin işi, işletim sistemi fazında soyut olarak kurduğumuz her kavramın kodda nasıl göründüğünü tek tek eşleştirmek.",
+   "karar": "Çıksın; yerine ilk bulgudaki üç soru gelsin: elindeki adrese yazabilir misin, onu izlemek kaça mal olur, ne zamana kadar geçerli?",
+   "neden": "Yapılacak işi duyuruyor, bir şey öğretmiyor. “Her kavram” sözü de tutulmuyor; kilit ve çizelgeleme yazıda yok."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Kavramın programcıdaki karşılığı, 3. paragraf",
+   "alinti": "Yani bu makalenin resmî zemini dilin kendisi değil, **sistem çağrıları** tarafıdır; C ise o çağrıların görüldüğü pencere olduğu için seçilmiştir.",
+   "karar": "Çıksın. Gerekirse sonda tek cümle kalsın: bu sorular yazılı sınavda işletim sistemleri konusunun içindedir.",
+   "neden": "Yazının kendi seçimini savunuyor; dayandığı ders tanımı artık sınavın kapsamını belirlemiyor."
+  },
+  {
+   "tur": "giris_hatirlatmasi",
+   "yer": "Bir sürecin adres uzayı düzeni, 1. paragraf",
+   "alinti": "Süreçler makalesinde adres uzayını \"sürecin gördüğü bellek\" diye tanımlamış, bellek yönetimi makalesinde de onu sayfa tablosuyla fiziksel belleğe bağlamıştık. Şimdi içine bakalım.",
+   "karar": "Kısalsın: “Adres uzayı, sürecin kullanabildiği adreslerin tümüdür. Her bölgesinin bir işi, bir de izni vardır.”",
+   "neden": "İki geri gönderme ve bir duyuru, tek bir hatırlatmanın işini görüyor. Tırnak içindeki tanım da BOUN 27'de o sözlerle geçmiyor."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Bir sürecin adres uzayı düzeni, 2. paragraf",
+   "alinti": "Düzenin ayrıntıları şunlar. Kullanıcı belleği sıfırıncı sanal adresten başlar",
+   "karar": "Çıksın.",
+   "neden": "Sıradaki cümleyi haber vermekten başka işi yok."
+  },
+  {
+   "tur": "giris_hatirlatmasi",
+   "yer": "İşaretçinin gerçek maliyeti, 1. paragraf",
+   "alinti": "Diziler ve bağlı listeler makalesinde takası kurmuştuk: dizi bitişik yerleşir ve indisle erişir, bağlı liste işaretçi taşır ve araya ekleme yapabilir.",
+   "karar": "Bir cümleye insin: “Dizi ile bağlı listeyi adım sayarak karşılaştırmıştık; adımların bedeli çevrim olarak aynı değil.”",
+   "neden": "Hatırlatma gerekli ama dört cümle fazla. Asıl bağ, o yazının “düğümler dağınık durduğu için önbellek davranışı kötüdür” cümlesi; bu bölüm onun hesabı."
+  },
+  {
+   "tur": "yapay_merak",
+   "yer": "free boyutu nereden biliyor, 3. paragraf",
+   "alinti": "Buradan küçük ama mülakatta hoşa giden bir ayrıntı çıkar",
+   "karar": "Çıksın; cümle kuralla başlasın.",
+   "neden": "Merakı kural doğurmalı, övgüsü değil. Mülakat gerekçesi de geçersiz."
+  },
+  {
+   "tur": "yapay_merak",
+   "yer": "Süreç yaratmanın tuhaf arayüzü, 1. paragraf",
+   "alinti": "Borç burada ödeniyor ve arayüz gerçekten tuhaftır.",
+   "karar": "Çıksın; yerine tuhaflığın kendisi gelsin: “Yeni bir program çalıştırmak için neden önce kendinin kopyasını yaratasın?”",
+   "neden": "Tuhaf olduğunu söylüyor ama nedenini göstermiyor; borç da yok. Soru, bölümün sonundaki yönlendirme örneğiyle cevaplanır."
+  },
+  {
+   "tur": "kutu",
+   "yer": "Süreç yaratmanın tuhaf arayüzü, “Sesli anlat”",
+   "alinti": "`fork()` ne döndürür, `exec()` neden dönmez, ve kabuk ikisini neden ayrı çağırır? Doksan saniye.",
+   "karar": "Kutu çıksın. Yönlendirme anlatısı kodla gövdeye taşınsın; soru, x = 100 programının çıktısını sorduğun yazılı bir soruya dönüşüp sona gelsin.",
+   "neden": "İlk yarısı üstündeki üç paragrafın tekrarı, ikinci yarısı bölümün başka yerde bulunmayan cevabı. Biçimi sözlü sınava ait."
+  },
+  {
+   "tur": "yapay_merak",
+   "yer": "Kopyalarken yazma, 2. paragraf",
+   "alinti": "Sanal bellek makalesinde hiç açmadığımız çözüm burada.",
+   "karar": "Çıksın.",
+   "neden": "Gigabaytlık kopya sorusu bölümü zaten açıyor. Daha önce açılmamış olması okura bir şey kazandırmıyor."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Kopyalarken yazma, son paragraf",
+   "alinti": "Sayfa tablosu ve izin bitleri bellek yönetimi makalesinden, sayfa hatasının bir tuzak olması ve işleyicinin işletim sisteminde durması sanal bellek makalesinden gelir",
+   "karar": "Kısalsın; yalnız talep sayfalama benzetmesi kalsın.",
+   "neden": "Hangi parçanın hangi yazıdan geldiği bir envanter. Benzetme ise fikri genelliyor: pahalı işi, gerekene kadar bir bit ile erteleyebilirsin."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Mülakatta nasıl görünür, 2. paragraf",
+   "alinti": "Altı tipik hata var. **`fork()`'un iş parçacığı yarattığını sanmak** — süreç yaratır ve yeni sürecin kendi adres uzayı vardır",
+   "karar": "Dağılsın. Kopyalarken yazmanın davranışı değiştirmediği fork'un sözüne, sızıntı iki katman paragrafına, heap ile yığın ömür tablosuna, fork ile iş parçacığı farkı yığın paragrafına, exec ve free maddeleri kendi paragraflarına gitsin.",
+   "neden": "Altısının da yeri gövde. Kopyalarken yazma maddesi buna karşılık gövdede hiç söylenmeyen sözü (birinin yazdığını öteki görmez) taşıyor; en sona kalmamalı."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Mülakatta nasıl görünür, bölümün tamamı",
+   "alinti": "İlk soruyu cevaplarken kopyalarken yazmayı **sorulmadan** anmak, ikinci halkayı baştan kapatır.",
+   "karar": "Bölümün yarısı konu becerisi olarak yaşar. Kalsın: bağlı liste mi dizi mi sorusunu iki adımda çözmek, kim ayırıyor ve kim geri alıyor ayrımı, tipik yanlışların kendisi. Gelsin: çözümü verilmiş 1 GiB ve 10 sayfa sorusu, x = 100 programının çıktısı, kod sayfasına yazan sürecin neden öldüğü. Çıksın: takip zinciri, sorulmadan anma öğüdü, İngilizce listesi.",
+   "neden": "Yazılı sınavda işletim sistemleri konusu var; adım adım hesap ve “neden” soruları orada işe yarar. Jüriye karşı davranış öğütleri yaramaz."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Mülakatta nasıl görünür, 3. paragraf",
+   "alinti": "bellekle ilgili her cevapta iki soru vardır — **kim ayırıyor** ve **kim serbest bırakıyor**",
+   "karar": "Kalsın, “Yığın mı, heap mi” bölümündeki ömür tablosunun altına taşınsın. “Ölçü refleksi” adı çıksın.",
+   "neden": "Üç katmanı tek soruyla ayıran iyi bir araç ve BOUN 40 buna gönderme yapıyor. Sonda durunca okur onu tabloyla birlikte kullanamıyor."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Mülakatta nasıl görünür, son paragraf",
+   "alinti": "İngilizce karşılıklar hazır olmalıdır: *address space layout*, *text segment*, *heap*",
+   "karar": "Çıksın; eksik karşılıklar terimin ilk geçtiği yere ayraçla girsin.",
+   "neden": "Yirmi iki terimlik liste hiçbirini açıklamıyor; yarısı gövdede zaten İngilizcesiyle geçiyor."
+  },
+  {
+   "tur": "sirada_ne_var",
+   "yer": "Sırada ne var",
+   "alinti": "Sıradaki makale veritabanlarına geçiyor ve dengeli arama makalesinden devreden borcu ödüyor: bir indeks tam olarak nedir",
+   "karar": "Bir iki cümleye insin ve bu yazının sonucundan çıksın: “Bağlı listenin düğümleri bellekte değil de dönen bir diskte dağılmış olsaydı her adım yüzlerce değil, on milyonlarca çevrim tutardı. Veritabanı aradığı satırı diskte nasıl az adımda bulur?” (10 ms × 3 GHz = 30 milyon çevrim.)",
+   "neden": "İki paragraf sıradaki yazının içindekiler listesi; günlüklemenin elde olduğunu da yanlış söylüyor. Tek bir soru hem bağı kurar hem cevabı ona bırakır."
+  }
+ ],
+ "sekiller": [
+  {
+   "ad": "adres-uzayi-duzeni.svg",
+   "ogrettigi": "Kodun, verinin, heap'in ve yığının adres uzayındaki yerini, her bölgenin iznini ve yığının sınırındaki erişilmez sayfayı.",
+   "kusur": "Linux'un sırası ile xv6'nın ayrıntıları tek çizimde; böyle bir düzen iki sistemde de yok. Koruma sayfasının altında zaten boşluk olduğu için gerekçesi görünmüyor. “Tek sayfa” ile “aşağı büyür” çelişiyor, trambolin açıklanmıyor, veri bölgesine kimin yerleştiği yazmıyor. “Null işaretçiye yazma, sıfırdaki komutu bozmaz” notu yalnız xv6 için geçerli."
+  },
+  {
+   "ad": "kopyalarken-yazma.svg",
+   "ogrettigi": "fork'tan sonra iki tablonun aynı üç fiziksel sayfayı gösterdiğini, çocuğun ilk yazmasının yalnız o sayfayı kopyalattığını ve çocuğun girdisinin yeni sayfaya döndüğünü.",
+   "kusur": "Ebeveynin s1 girdisinin hâlâ salt okunur olduğu yazmıyor, başvuru sayıları yok, kopyalanan sayfa tablosu görünmüyor. Üst satırdaki “çatallama kopyalamaz” fazla kesin. Metin iki aşama için “yan yana” diyor, çizim alt alta."
+  }
+ ],
+ "iyi_calisan": [
+  "Dizi ile bağlı listenin çevrim hesabı: varsayımlar baştan yazılmış, tablo iki satırda okunuyor, sayılar doğru. “Büyük O aynıdır, sabitler on üç kat farklıdır” sonucu yazının en güçlü cümlesi.",
+  "Heap sözcüğünün iki anlamı için yapılan uyarı: seride ilk kez burada ve tam gerektiği yerde.",
+  "“free boyutu nereden biliyor?” sorusu: okurun her gün gördüğü bir imzadan çıkan gerçek bir soru, cevabı da hemen geliyor.",
+  "N artı başlık boyutu kuralı: tek cümlede hem ayırıcının işini hem küçük blokların neden pahalı olduğunu açıyor.",
+  "İki bellek yönetimi katmanı: süreç bitince bellek geri alınır, ama uzun çalışan programda sızıntı yine öldürür. İki yanlış sezgiyi birlikte düzeltiyor.",
+  "Çöp toplayan dilde de sızıntı olabileceği: okurların çoğu böyle bir dilden geliyor ve bunu beklemiyor.",
+  "“Derlenmek doğruluk kanıtı değildir; bir kez çalışmak da değildir.” Kısa ve taşınabilir; örneği düzelince daha da güçlenir.",
+  "malloc'un kütüphane çağrısı olduğu ve çekirdekten toptan yer aldığı: BOUN 26'daki ayrımın yerinde bir uygulaması.",
+  "“Tek bir çağrı iki kez döner” anlatımı ve rc'nin üç dalı: okur aynı kodun iki süreçte birden sürdüğünü görüyor.",
+  "exec'in süreç yaratmadığı, süreci başka bir programa dönüştürdüğü sözü.",
+  "Kopyalarken yazmanın adım sırası, özellikle komutun baştan çalıştırılması ve bu kez sorunsuz bitmesi.",
+  "Şekil 2'de çocuğun s1 girdisinden P3'e dönen kalın yol: hangi tablonun değiştiği tek bakışta görülüyor.",
+  "Başvuru tek kaldığında kopyasız izin açma: sayacın yalnız yük değil, kazanç da getirdiğini gösteriyor.",
+  "fork'un hemen ardından exec geldiğinde kopyanın boşa gideceği: mekanizmanın neden bulunduğunu tek başına açıklıyor.",
+  "Talep sayfalama benzetmesi: orada sayfa erişilince getiriliyordu, burada yazılınca kopyalanıyor."
+ ],
+ "ozet_notu": {
+  "cekirdek": [
+   "İlk cümle fikri versin: C'de işaretçi yalnızca bir adrestir. Oraya yazılıp yazılamayacağını sayfanın izni, onu izlemenin bedelini verinin bellekteki dizilişi, ne zamana kadar geçerli olduğunu da belleği kimin ayırdığı belirler.",
+   "İzin ne işe yarar: kod yazılamaz, veri çalıştırılamaz. Yasak bir erişimde işlemci durur ve kararı çekirdeğe bırakır; buna sayfa hatası denir. Hata yapıldığı yerde görünür. İzin olmasaydı program bozuk veriyle sürer, çok sonra bambaşka bir yerde çökerdi.",
+   "Bedel dizilişten gelir: bellek 64 baytlık satırlar hâlinde taşınır. Dizide bir satırı on altı tam sayı paylaşır, belleğe saçılmış listede her düğüm kendi satırını getirtir. 2007 tarihli bir işlemcinin sayılarıyla fark 13,5 kat. Suçlu işaretçi değil saçılmadır; düğümler art arda durursa fark 3,5 kata iner.",
+   "Ömür: static değişken program boyunca, yerel değişken fonksiyon dönene kadar, malloc ile alınan yer free'ye kadar yaşar. Geri alınan yer silinmez. Yerel değişkeninin adresini döndüren bir fonksiyon bu yüzden bir süre doğru çalışıyor görünebilir.",
+   "free bloğu kütüphaneye geri verir ve boyutunu çoğu zaman bloğun hemen önündeki başlıktan okur. Bir bayt taşan yazma bu başlığı bozabilir; program o zaman hatanın yapıldığı yerde değil, sonraki bir free'de ölür.",
+   "fork'un sözü: çocuk, belleğin o anki hâlinin ayrı bir kopyasını görür. Birinin yazdığını öteki görmez, aynı adres iki süreçte farklı değer taşıyabilir.",
+   "Kopya nasıl ertelenir: kimse yazmadıkça gerçek kopya ile paylaşılan sayfa ayırt edilemez. Çekirdek sayfaları paylaştırıp yazma iznini kaldırır, ilk yazmada yalnız o sayfayı kopyalar ve komutu yeniden çalıştırır. Sayfanın baştan yazılabilir olup olmadığını kendi kaydından bilir; kod sayfasına yazan süreç yine durdurulur.",
+   "Bedel sıfır değildir: çocuğun sayfa tablosu her fork'ta kurulur. 1 GiB kullanan süreçte bu yaklaşık 2 MiB'tır ve süreç büyüdükçe fork uzar.",
+   "exec yeni süreç yaratmaz, süreçteki programı değiştirir ve başarılıysa dönmez. fork ile exec'in ayrı olması aralarında bir boşluk bırakır; kabuk bir programın çıktısını dosyaya bu boşlukta çevirir."
+  ],
+  "ornek": "x = 100 iken fork çağıran program: çocuk x'i 101 yapıp yazdırır, ebeveyn onu bekledikten sonra 100 yazdırır, ikisi de x için aynı adresi gösterir. Tek örnek fork'un sözünü, aynı adresin iki ayrı fiziksel sayfaya gidebildiğini ve kopyanın tam olarak ne zaman yapıldığını taşıyor. Bugün tam metinde yok: özete girmeden önce koduyla oraya eklenmeli.",
+  "sinir": "Ertelenen kopya, fork'tan sonra az yazılıyorsa ya da hemen exec geliyorsa kazandırır. Sayfaların çoğuna yazılırsa kopya yalnızca gecikir ve bellek, program sıradan bir atama yaparken bitebilir. Dizinin üstünlüğü küçük eleman ve saçılmış düğüm için geçerli, 64 baytlık elemanda kaybolur. Tek sayfalık yığın ve 0 adresinden başlayan kod yalnız xv6'nın ayrıntısıdır; özete genel kural diye girmesin.",
+  "sonrakine_birak": "İndeksin ne olduğu, B+-ağacının yapraklarının neden birbirine bağlandığı, tam tarama ile indeksin blok maliyeti ve günlükleme (BOUN 39). “Bu kod neden yavaş?” ile “bellek nasıl yönetiliyor?” sorularına hangi sırayla yaklaşılacağı (BOUN 40)."
+ },
+ "engeller": [
+  "Makinede C derleyicisi yok. Bütün C kodu Compiler Explorer'da (GCC, Clang, MSVC) derlenip çalıştırıldı; istek sınırı yüzünden yedi hatanın son dördü -Wall -O2 ile ayrıca denenemedi.",
+  "Bölümün bağlantı verdiği ders sayfası (https://registration.bogazici.edu.tr/ais/course/7553) içerik döndürmüyor; sınavın programlama dili doğrulanamadı.",
+  "Bryant ve O'Hallaron'un kitabının gövdesi açılmadı, yalnız içindekiler belgesi görüldü.",
+  "xv6 kitabının adres uzayı şekli görüntü olarak açılamadı; aynı bilgi kitabın metninden ve kernel/memlayout.h dosyasından alındı."
+ ]
+}

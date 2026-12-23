@@ -1,0 +1,224 @@
+{
+ "seri": "boun",
+ "sira": 1,
+ "slug": "bilimsel-mulakat-ne-bekleniyor-bu-seri-nasil-calisiyor",
+ "fikir": "Hazırlığın birimi okunmuş bir konu değil, metne bakmadan üretebildiğin ve koşuluyla gerekçelendirebildiğin bir cevaptır; bu cevabın boyunu ve konularını sınavın resmî biçimi belirler.",
+ "gecersiz_kilan": "Sınavın biçimi ya da konu listesi değişirse ondan türetilen cevap boyu ve kapsam da düşer; 15 Aralık 2026'da olan buydu.",
+ "dusen_iddialar": [
+  "Yüksek lisansta en az iki öğretim üyesiyle ofis görüşmesi (15 Aralık 2026'ya kadar geçerliydi diye anılıyor)",
+  "Telekonferans talebi ve görüşmeler arasındaki on dakika",
+  "Görüşmenin dört başlığı ve \"hazırlığın haritası\" sayılması",
+  "Bölümün \"şu temellere sahip olmalı\" cümlesini yazdığı ve bunun tek yer olduğu",
+  "Kabul komisyonunun neleri birlikte tarttığı",
+  "Mülakatta zorlanmanın en yaygın sebebi",
+  "Görüşmenin İngilizce yürüyeceği",
+  "Faz D'nin Faz C'den bağımsız okunabildiği ve Faz E'nin hepsini topladığı",
+  "Her kavramın üç biçimde verildiği, her yapının maliyet tablosuyla geldiği, çözümlerin hep aynı sırayla yazıldığı",
+  "Çalışma yöntemi literatürünün oldukça net olduğu",
+  "Beşinci adımın en önemli adım olduğu",
+  "Ayırt edici halkanın çoğunlukla savunma olduğu (eski Şekil 1)",
+  "En büyük etkinin hem hazırlanıp hem anlatanlarda olduğu (2013 deneyine bağlanamadı)",
+  "Hazırlık derslerinin dönem ve ortalama koşulu, ders önkoşulları ve müfredattaki dönemleri (doğru, ama okurun bugünkü kararına katkısı yok)",
+  "Tek bir gerekçeyi iki üç cümleyle yazabilmenin konuyu sınavda kullanmaya yettiği",
+  "Sınavda okurun önünde yalnız soruların olacağı (özet)",
+  "Sırasız dizide 31'in her zaman atılan yarıda kaldığı (Şekil 1 başlığı)",
+  "36'daki sıralama örneğinin Faz B'den geldiği",
+  "Seçmeli üç soru için altı ileri sorunun dört başlığa en az birer düşmesi gerektiği (yeten koşul gereken koşul gibi yazılmıştı)",
+  "Sırasız dizide aramanın hiçbir sonucuna güvenilemeyeceği (\"bulundu\" cevabı doğrudur)",
+  "Adımları ezberleyenin yeni sayılarda takılacağı (özet)"
+ ],
+ "dogrulanan_iddialar": [
+  {
+   "iddia": "Yüksek lisansta bütün adaylar yazılı bilim sınavına giriyor; 12 sorudan 6'sı çözülüyor, programlamaya girişin 3 sorusu zorunlu",
+   "kaynak": "https://cmpe.bogazici.edu.tr/graduate/ms-program/"
+  },
+  {
+   "iddia": "Sınavın üç kısmı, yedi konu başlığı ve her başlığın bağlandığı ders izlenceleri",
+   "kaynak": "https://cmpe.bogazici.edu.tr/graduate/ms-program/"
+  },
+  {
+   "iddia": "2026/2027 bahar dönemi yazılısı 25 Aralık 2026, 09.00-12.00; yalnız ön değerlendirmeyi geçenler davet ediliyor, sonuç e-postayla geliyor; transkript, referans ve ALES ya da GRE isteniyor",
+   "kaynak": "https://adaylar.bogazici.edu.tr/tr-TR/Sayfa/Basvuru/Lisansustu/Bilgisayar_Muhendisligi"
+  },
+  {
+   "iddia": "Doktorada aynı başlıklardan yazılı var, geçen sözlü bilim sınavına giriyor",
+   "kaynak": "https://cmpe.bogazici.edu.tr/graduate/phd-program/"
+  },
+  {
+   "iddia": "Bölüm yüksek lisans görüşmesini kaldırıp yazılı sınavı 15 Aralık 2026'da yazdı; silinen metin en az iki öğretim üyesi, ofis ve on ya da on beş dakika diyordu",
+   "kaynak": "https://github.com/bouncmpe/bouncmpe.github.io/commit/e78c64516db3b0e5b5e2afd0338f6db95f1f70ba"
+  },
+  {
+   "iddia": "Bölümün belge sayfası 23 Aralık 2026'da eski görüşmeyi anlatıyordu",
+   "kaynak": "https://cmpe.bogazici.edu.tr/docs/ms/"
+  },
+  {
+   "iddia": "Hazırlık dersleri CMPE220, CMPE250 ve CMPE322; öğrenciden ana programdan önce istenebiliyor",
+   "kaynak": "https://cmpe.bogazici.edu.tr/graduate/ms-program/"
+  },
+  {
+   "iddia": "Programlamaya giriş için CMPE101 ve CMPE150 bağlı; CMPE150 haftalık planı yazılı ve Python kullanıyor",
+   "kaynak": "https://registration.bogazici.edu.tr/ais/course/9487"
+  },
+  {
+   "iddia": "CMPE101 izlencesinin haftalık planı boş; tanımında donanım ve yazılım bilgisi, veri işleme ve bilgisayar biliminin tarihi var, bunlar CMPE150'nin planında geçmiyor",
+   "kaynak": "https://registration.bogazici.edu.tr/ais/course/7553"
+  },
+  {
+   "iddia": "Lineer cebir izlencesi: Gauss eleme, vektör uzayları, ortogonallik, determinant, özdeğerler, pozitif tanımlı matrisler",
+   "kaynak": "https://registration.bogazici.edu.tr/ais/course/780"
+  },
+  {
+   "iddia": "Olasılık ve istatistik izlencesinde moment üreten fonksiyonlar, Poisson ve sürekli dağılımlar, örneklem dağılımları, nokta ve aralık kestirimi, hipotez testi, regresyon ve rastgele değişken üretimi var; seride bunların hesabı yok",
+   "kaynak": "https://registration.bogazici.edu.tr/ais/course/9597"
+  },
+  {
+   "iddia": "Veri yapıları ve algoritmalar izlencesi ağ akışlarıyla bitiyor; alt sınırlar ve NP-tamlık geçmiyor",
+   "kaynak": "https://registration.bogazici.edu.tr/ais/course/1336"
+  },
+  {
+   "iddia": "İşletim sistemleri izlencesinde uzun, orta ve kısa vadeli zamanlama ile sanal makineler var; seri yalnız kısa vadeli olanı, yani işlemci zamanlamasını işliyor",
+   "kaynak": "https://registration.bogazici.edu.tr/ais/course/7558"
+  },
+  {
+   "iddia": "Dijital tasarım izlencesi: sayı sistemleri, kanonik biçimler ve sadeleştirme, birleşimsel ve ardışıl devreler, sonlu durum makineleri, veri yolları ve kontrol birimleri, zamanlama, Verilog",
+   "kaynak": "https://registration.bogazici.edu.tr/ais/course/7554"
+  },
+  {
+   "iddia": "Ayrık hesaplama yapıları izlencesinin ilk iki haftası mantık ve ispat; sayılar kuramı, kriptoloji, halkalar ve homomorfizma da var",
+   "kaynak": "https://registration.bogazici.edu.tr/ais/course/1172"
+  },
+  {
+   "iddia": "CMPE300 algoritma analizi dersi; içeriğinde karmaşıklık analizi ve alt sınır kuramı var",
+   "kaynak": "https://cmpe.bogazici.edu.tr/courses/cmpe300/"
+  },
+  {
+   "iddia": "On teknikten yalnız pratik test etme ve aralıklı çalışma yüksek fayda derecesi aldı; yeniden okuma ve vurgulama düşük",
+   "kaynak": "https://journals.sagepub.com/doi/10.1177/1529100612453266"
+  },
+  {
+   "iddia": "2013 deneylerinde anlatmayı beklemek hemen yapılan testte işe yaradı; bir hafta sonra gerçekten video dersi kaydedenler öne geçti",
+   "kaynak": "https://www.unh.edu/teaching-learning-resource-hub/sites/default/files/media/2023-06/itow-learning-by-teaching-fiorella.pdf"
+  },
+  {
+   "iddia": "Aynı metinle yalnız anlatmayı beklemek bir hafta sonra da işe yaradı",
+   "kaynak": "https://files.eric.ed.gov/fulltext/ED624662.pdf"
+  },
+  {
+   "iddia": "Notlarına bakarak anlatanlar, bir hafta sonra bakmadan anlatanların ve yalnız hatırlayanların gerisinde kaldı",
+   "kaynak": "https://doi.org/10.1002/acp.3410"
+  },
+  {
+   "iddia": "Sınavda kaynak kullanımı ve puanlama ölçütü resmî sayfalarda yazmıyor (23 Aralık 2026)",
+   "kaynak": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ ; https://cmpe.bogazici.edu.tr/graduate/phd-program/ ; https://adaylar.bogazici.edu.tr/tr-TR/Sayfa/Basvuru/Lisansustu/Bilgisayar_Muhendisligi"
+  },
+  {
+   "iddia": "Kova sayısı 1.000'de kalıp anahtar sayısı 1.000.000 olursa kova başına 1.000 anahtar düşer ve kayıtlı bir anahtarı aramak ortalama 501 bakış sürer",
+   "kaynak": "Hesap: 1 + (n - 1) / (2m); n = m = 1.000 için benzetim 1,505"
+  },
+  {
+   "iddia": "36'nın hash örneği 14'e, rastgeleleştirilmiş seçim örneği 20 ve 24'e dayanıyor; kalan bölümler bu iki örnek olmadan ilerliyor",
+   "kaynak": "BOUN 14, 20, 24 ve 36 metinleri"
+  },
+  {
+   "iddia": "Sekiz izlence 23 Aralık 2026'da taslak durumunda; 2. düzeltme turunda yeniden indirilen kayıtlar ilk kopyalarla aynı",
+   "kaynak": "https://registration.bogazici.edu.tr/ais/course/ altında 7553, 9487, 780, 9597, 1336, 7558, 7554, 1172"
+  },
+  {
+   "iddia": "Altı ileri sorudan en çok üçü dijital tasarımdan gelirse serideki üç başlığa en az üç soru düşer",
+   "kaynak": "Hesap: 84 dağılımın 74'ü; iki koşul aynı kümeyi veriyor"
+  },
+  {
+   "iddia": "Sırasız dizide ikili aramanın \"bulundu\" cevabı doğrudur, \"yok\" cevabı güvencesizdir",
+   "kaynak": "Hesap: yedi sayının 5.040 dizilişinde 31 arandı; 2.160 doğru \"bulundu\", 2.880 yanlış \"yok\""
+  },
+  {
+   "iddia": "Aynı yedi sayı büyükten küçüğe dizilince 31, 18'in soluna geçer ve atılması gereken yarı sağdakidir",
+   "kaynak": "Hesap: 44, 31, 25, 18, 12, 7, 3; değişmeyen kural 18, 7, 3'e bakıp \"yok\" diyor"
+  },
+  {
+   "iddia": "Süreç çalışan bir programdır; program diskteki dosyadır",
+   "kaynak": "BOUN 27"
+  }
+ ],
+ "baska_yazi": [
+  {
+   "yazi": "BOUN 2, satır 21",
+   "alinti": "Mülakatta yanlış cevaptan daha sık başa bela olan şey, *belirsiz* cevaptır",
+   "oneri": "Kaynaksız sıklık iddiası; belirsiz cümlenin neden sınanamadığı yeter. Yazılı sınava göre \"mülakatta\" da değişmeli."
+  },
+  {
+   "yazi": "BOUN 14, satır 118",
+   "alinti": "Seriyi açan bilimsel mülakat makalesinde örnek olarak verilen takip zinciri tam olarak buydu",
+   "oneri": "Yazının adı değişti: \"Seriyi açan yazıda\". Üç soru orada aynı sözlerle ve sırayla duruyor; ikincisinin kısa cevabı (rastgele seçim) artık orada da var."
+  },
+  {
+   "yazi": "BOUN 40, satır 21",
+   "alinti": "Ama seni değerlendirecek olan şey yazılı bir sınav değil; en az iki öğretim üyesinin ofisinde",
+   "oneri": "Yüksek lisans için artık yanlış. Yazı doktora sözlüsüne ve yazılı cevabı sesli denemeye göre yeniden kurulmalı."
+  },
+  {
+   "yazi": "BOUN 40, satır 121 ve 151",
+   "alinti": "Resmî tanım dört şey sayıyor: geçmiş akademik kayıt, araştırma yönü, beceri kümesi ve teknik bilgi.",
+   "oneri": "Bu tanım 15 Aralık 2026'da program sayfasından kalktı; BOUN 1 de artık anmıyor. Kaynakça notundaki \"yeniden doğrulandı\" cümlesi de değişmeli."
+  },
+  {
+   "yazi": "BOUN 41, satır 126",
+   "alinti": "Üniversite mülakat için bir müfredat ilan etmiyor; kapsam, resmî mülakat tanımından ve Scientific Preparation derslerinden çıkarılmış bir tasarım kararıdır.",
+   "oneri": "Konu listesi yayımlandı. BOUN 1'deki tabloya ve serinin altı sorunun en çok üçüne hazırladığına göre yazılmalı."
+  },
+  {
+   "yazi": "BOUN 41, satır 112",
+   "alinti": "Görüşme İngilizce yürüyecek.",
+   "oneri": "Dayanağı yok: sınavın dili yayımlanmadı, program İngilizce."
+  },
+  {
+   "yazi": "BOUN 41, satır 49",
+   "alinti": "Savun satırı vurgulu, çünkü mülakatın ayırt edici yeri orası.",
+   "oneri": "Kaynaksız; aynı iddia BOUN 1'in eski şeklindeydi ve çıktı."
+  },
+  {
+   "yazi": "BOUN 41, satır 140",
+   "alinti": "toplam yetmiş sekiz kutuda",
+   "oneri": "Kutular bu turda azalıyor (BOUN 1'de iki kutu sıfıra indi); sayı çıkmalı ya da son hâliyle sayılmalı."
+  },
+  {
+   "yazi": "Katalog ve yol haritası (ana oturum)",
+   "alinti": "Boğaziçi CmpE bilimsel mülakatı için unutulmuş bilgisayar mühendisliği temellerini",
+   "oneri": "BOUN 1'in başlığı, kısa tanıtımı ve revizyon notu katalogla eşitlenmeli. seriesSubtitle, faz 1 adı \"Mülakatın Dili: Matematiksel Temel ve İspat\", faz 5 adı \"Destekleyici Temeller ve Mülakat Provası\" ve BOUN 1'in `bilimsel-mulakat` etiketi de sözlüyü bugünün sınavı gibi anıyor. BOUN 1'de faz 1 \"matematiksel temel ve ispat\" diye geçiyor."
+  },
+  {
+   "yazi": "docs/seri-boun/SOZLESME.md, satır 28",
+   "alinti": "**Serinin kapsamadığı sınav konuları:** lineer cebir ve sayısal tasarım.",
+   "oneri": "Programlamaya giriş eksik ve zorunlu üç soru oradan geliyor. Dijital tasarımın Boolean cebiri kısmı 8'de var; bölümün Türkçe sayfası konuyu \"Dijital Tasarım\" diye adlandırıyor."
+  },
+  {
+   "yazi": "BOUN 10, satır 85",
+   "alinti": "Mülakat İngilizce yürüyeceği için ikisini İngilizce adlarıyla ayırabilmek zaten gereklidir.",
+   "oneri": "Sınavın dili yayımlanmadı. Gerekçe \"program İngilizce yürüyor, soruda terimin İngilizcesiyle karşılaşabilirsin\" olabilir."
+  },
+  {
+   "yazi": "BOUN 13, satır 27",
+   "alinti": "Mülakat İngilizce yürüyeceği için ikisini zaten ayrı adlarla söyleyebilmen gerekiyor",
+   "oneri": "BOUN 10 ile aynı iddia, aynı düzeltme."
+  },
+  {
+   "yazi": "BOUN 39, satır 110",
+   "alinti": "üstelik mülakat İngilizce yürüyecek.",
+   "oneri": "Kaynağı yok; \"transaction\"ı Türkçeleştirmemek için \"işlem\" sözcüğünün zaten *operation* karşılığı olması yeter."
+  }
+ ],
+ "revizyon": {
+  "gerekli": true,
+  "not": "Yüksek lisansta sözlü görüşmenin yerini yazılı sınav aldı; sınavın biçimi, süre hesabı ve serinin konu listesinin neresini kapsadığı resmî sayfalara göre yeniden yazıldı.",
+  "eski_tarih": "2026-10-26",
+  "eski_not": "Mülakatın biçimi ve Scientific Prep derslerinin ana programdan önce alındığı resmî sayfaya göre düzeltildi; dengeli ağacın aralık ve sıralı gezinme maliyeti doğru yazıldı."
+ },
+ "not": "Sözlü görüşmeyi bugünün kuralı sayan bütün yerler resmî sayfalara (program, başvuru, doktora, 15 Aralık 2026 değişikliği) göre yeniden yazıldı; süre hesabı üç saatlik yazılıya göre yapıldı (soru başına 25 dakika). Sekiz ders izlencesi seriyle karşılaştırıldı: seri çözülecek altı sorunun en çok üçüne hazırlıyor ve yazı bunu söylüyor. Faz D'nin Faz C'den bağımsız okunabildiği iddiası kalktı, iki şekil yenilendi. 1. düzeltme turunda denetçinin yirmi bulgusu ile yalnız özeti okuyan okurun takıldığı yerler tek tek sınandı: ikili aramanın gerekçesi her bakışı kapsıyor, hash örneğinin kova koşulu yazıldı, konu tablosu izlencelerle tamamlandı, seçmeli üç sorunun iki varsayımı ayrıldı ve özet yeniden kuruldu. 2. düzeltme turunda denetçinin altı bulgusu ile yalnız özeti okuyan okurun takıldığı yerler sınandı; hepsi haklı çıktı. Seçmeli üç sorunun koşulu doğru yönde yazıldı, kapsam tablosunun dört satırı izlencelerle tamamlandı, \"Sesli anlat\" kutusunun okuma sırası adımlarla uyuştu, ezberin nerede yakalandığı düzeltildi ve özet bunlara göre yeniden kuruldu. Kaynak değişmedi, şekillere dokunulmadı; revizyon işareti aynı.",
+ "engeller": [
+  "Fiorella ve Mayer 2013'ün özgün metni okunamadı (yayıncı sayfası 403, aşılmadı); sonuçlar yazarın 2023 tarihli açık bölümünden ve Guerrero ile Wiley 2021'den alındı, Kaynakça bunu söylüyor.",
+  "Koh ve arkadaşları 2018'in tam metni okunamadı (403); sonuç Crossref'teki özetten.",
+  "CMPE101 izlencesinin haftalık planı boş; zorunlu kısmın konu ayrıntısı CMPE150 izlencesinden.",
+  "Dunlosky'nin Sage sayfası betikle 403 veriyor; metin açık kopyadan okundu, bağlantı tarayıcıda denenmedi."
+ ]
+}

@@ -1,0 +1,869 @@
+{
+ "seri": "guvenlik",
+ "sira": 3,
+ "slug": "tehdit-modelleme-guven-sinirini-cizmek",
+ "fikir": "Bir veriyi güvenilir yapan geldiği kanal değildir; güven sınırının yerini onu kimin seçtiği ve vardığı sürecin kandırılırsa neye dokunabildiği belirler, bu yüzden kendi iç kuyruğumuzdan gelen mesajdaki kullanıcı beyanı da o sınırı geçer.",
+ "gecersiz_kilan": "Veriyi seçen kişi ile onu işleyen süreç aynı yetkiyi taşıyorsa kandırmakla kazanılacak bir yetki yoktur ve geçiş korunacak bir sınır olmaktan çıkar; çizime girmemiş bir akış için ise yöntem hiçbir şey söylemez.",
+ "soru": "İç ağda çalışan ve yalnız kendi API'mizin yazdığı mesajları okuyan bir işçinin girdisi neden hâlâ güvenilmezdir ve bu, kod yazılmadan nasıl görülür?",
+ "cevap": "Mesajı kendi API'miz yazsa da içindeki dosya adını, tür beyanını ve gösterdiği baytları bir kullanıcı seçmiştir ve bunlar bütün kiracılara yetkili bir sürece varır. Veri akışlarını çizip her geçişte 'bunu kim seçti, vardığı süreç kandırılırsa neye dokunabilir' diye sorunca sınır görünür; mesaj yalnız sunucunun ürettiği kimliği taşır, dosyayı ayrıştıran kod kimlik bilgisi ve ağı olmayan bir yalıtıma alınır.",
+ "terimler": [
+  {
+   "terim": "tehdit modelleme (threat modeling)",
+   "is": "Özelliğin veri akışını çizip her sınır geçişinde ne ters gidebileceğini sorarak kusuru kod yazılmadan tasarımda yakalar.",
+   "kritik": true
+  },
+  {
+   "terim": "veri akış diyagramı (data flow diagram, DFD)",
+   "is": "Verinin hangi aktörden çıkıp hangi süreç ve depolardan geçtiğini gösterir; konuşulmayan yolu ve sınırın yerini görünür kılar.",
+   "kritik": true
+  },
+  {
+   "terim": "dış varlık, süreç, veri deposu, veri akışı",
+   "is": "Diyagramın dört öğesidir: denetlemediğimiz aktör, veriyi işleyen kod, verinin durduğu yer ve bunların arasındaki hareket.",
+   "kritik": false
+  },
+  {
+   "terim": "imzalı yükleme adresi (presigned URL)",
+   "is": "Tarayıcının dosyayı API'ye uğramadan doğrudan nesne deposuna yazmasını sağlayan süreli yetkidir; bu yüzden API baytları hiç görmez.",
+   "kritik": true
+  },
+  {
+   "terim": "güven sınırı ihlali (trust boundary violation, CWE-501)",
+   "is": "Güvenilen ve güvenilmeyen verinin aynı yapıda ya da mesajda karışmasına verilen zayıflık adıdır; işçinin dört alanı aynı güvenle kullanmasını adlandırır.",
+   "kritik": false
+  },
+  {
+   "terim": "güvensiz tasarım (Insecure Design, A06:2025)",
+   "is": "Gereken kontrolün hiç tasarlanmamış olduğu, kusursuz kodla da kapanmayan açık sınıfını uygulama hatasından ayırır.",
+   "kritik": false
+  },
+  {
+   "terim": "STRIDE",
+   "is": "Her sınır geçişinde sorulacak altı soruyu hatırlatır: kimlik sahteciliği, kurcalama, inkâr, bilgi ifşası, hizmet reddi, yetki yükseltme.",
+   "kritik": true
+  },
+  {
+   "terim": "sihirli bayt (magic bytes)",
+   "is": "Dosyanın başındaki biçim imzasıdır; adı ve beyanı içerikle karşılaştırıp uyuşmayanı ucuza elemeye yarar, dosyanın zararsız olduğunu göstermez.",
+   "kritik": true
+  },
+  {
+   "terim": "sıkıştırma bombası (decompression bomb, CWE-409)",
+   "is": "Diskte küçük duran ama açılınca belleği ya da diski dolduran dosyadır; ham boyut sınırının neden yetmediğini gösterir.",
+   "kritik": true
+  },
+  {
+   "terim": "piksel seli (pixel flood)",
+   "is": "Dosyası küçük, piksel boyutu dev görüntüdür; çözücünün belleği piksel sayısına göre ayırmasını kötüye kullanır.",
+   "kritik": false
+  },
+  {
+   "terim": "yol geçişi (path traversal, CWE-22)",
+   "is": "Kullanıcının verdiği adda `../` bulunduğunda dosya yolunun ayrılan dizinden çıkmasıdır; adın yol kurmakta kullanılmamasını gerekçelendirir.",
+   "kritik": true
+  },
+  {
+   "terim": "zehirli mesaj (poison message)",
+   "is": "Her denemede hataya yol açan ve sınırsız yeniden teslim edilirse bütün kuyruğu bekleten mesajdır.",
+   "kritik": false
+  },
+  {
+   "terim": "ölü mektup kuyruğu (dead-letter queue)",
+   "is": "Belirli sayıda denemeden sonra mesajı ana kuyruktan ayırıp öteki işlerin yürümesini sağlar.",
+   "kritik": false
+  },
+  {
+   "terim": "tehlikeli işlev (dangerous functionality)",
+   "is": "ASVS'nin, açığı uygulamayı ele geçirmeye götürebilen işlemlere (güvenilmeyen baytları ayrıştırmak gibi) verdiği addır; nerede ek koruma gerektiğini işaretler.",
+   "kritik": false
+  },
+  {
+   "terim": "yalıtılmış ortam (sandbox)",
+   "is": "Dosyayı ayrıştıran kodu kimlik bilgisi, ağ ve kalıcı disk olmadan, sınırlı bellek ve süreyle çalıştırır; ayrıştırıcı ele geçirilirse etkisini dar tutar.",
+   "kritik": true
+  },
+  {
+   "terim": "en az yetki (least privilege)",
+   "is": "Bir sürece yalnız işini yapmaya yeten yetkiyi vererek o süreç kandırıldığında dokunabileceği yeri küçültür.",
+   "kritik": true
+  }
+ ],
+ "dayandigi_terimler": [
+  {
+   "terim": "güven sınırı (trust boundary)",
+   "nerede": "GS 1"
+  },
+  {
+   "terim": "CWE",
+   "nerede": "GS 1"
+  },
+  {
+   "terim": "OWASP Top 10 kategorisi (A06:2025)",
+   "nerede": "GS 1"
+  },
+  {
+   "terim": "ASVS, sürümlü gereksinim kimliği ve doğrulama seviyesi (L1, L2, L3)",
+   "nerede": "GS 1"
+  },
+  {
+   "terim": "WSTG",
+   "nerede": "GS 1"
+  },
+  {
+   "terim": "SSDF",
+   "nerede": "GS 1"
+  },
+  {
+   "terim": "kanıt dosyası ve sürüm kapısı",
+   "nerede": "GS 1"
+  },
+  {
+   "terim": "SSRF (kavram burada adsız geçiyor)",
+   "nerede": "GS 1"
+  },
+  {
+   "terim": "negatif test (GS 1 kartında örnekle geçiyor, tanım cümlesi yok)",
+   "nerede": "GS 1"
+  },
+  {
+   "terim": "kısmi başarısızlık (partial failure)",
+   "nerede": "GS 2"
+  },
+  {
+   "terim": "fail-open",
+   "nerede": "GS 2"
+  },
+  {
+   "terim": "eşgüçlü (idempotent; kavram burada adsız kullanılıyor)",
+   "nerede": "GS 2"
+  },
+  {
+   "terim": "kiracı, çok kiracılı ürün (GS 1 ve GS 2'de örnekle kullanılıyor, tanımlanmıyor)",
+   "nerede": "acilmamis"
+  },
+  {
+   "terim": "nesne deposu ve önek",
+   "nerede": "acilmamis"
+  },
+  {
+   "terim": "HMAC",
+   "nerede": "acilmamis"
+  },
+  {
+   "terim": "seri dışına çıkarma (deserialization)",
+   "nerede": "acilmamis"
+  },
+  {
+   "terim": "merkez dizin (zip)",
+   "nerede": "acilmamis"
+  },
+  {
+   "terim": "duvar saati (wall-clock time)",
+   "nerede": "acilmamis"
+  }
+ ],
+ "gonderme_yapanlar": [
+  {
+   "yazi": "GS 2 (hata-yolunda-guvenlik-a10-2025, satır 277, Sırada ne var)",
+   "ne_ariyor": "Bir özellikte kaç güven sınırı ve kaç hata yolu olduğunu çıkaran yöntem: dosya yükleme hattının veri akışı, her geçişe bir tehdit ve doğrulanabilir gereksinim.",
+   "korunacak_yer": "\"Ne üzerinde çalışıyoruz: veri akış diyagramı\" (hata kenarıyla birlikte) ve \"Tehditten gereksinime ve teste\" bölümündeki tablo"
+  },
+  {
+   "yazi": "GS 4 (guvenli-varsayilanlar-yapilandirma, satır 21)",
+   "ne_ariyor": "Değişiklik sorusu: bu değişiklik yeni bir yetki ekliyor mu?",
+   "korunacak_yer": "\"Model değişiklikle birlikte yaşar\", ikinci paragraf: yeni veri akışı, veri deposu, dış varlık, sınırı geçen alan ya da yeni yetki sorusu"
+  },
+  {
+   "yazi": "GS 4 (satır 30, 166, 229)",
+   "ne_ariyor": "İki öneke daraltılmış işçi politikası; kayma bulgusu bu tanıma göre ölçülüyor.",
+   "korunacak_yer": "\"Tehditten gereksinime ve teste\": JSON politikası (documents/incoming/* okuma, documents/previews/* yazma, listeleme ve silme yok)"
+  },
+  {
+   "yazi": "GS 4 (satır 34)",
+   "ne_ariyor": "Depolama rolünü kötüye kullanan saldırganın işçiyi ele geçirmiş biri olduğu.",
+   "korunacak_yer": "\"Tehditten gereksinime ve teste\": politikadan sonraki paragraf, ele geçirilmiş işçinin neyi yapamayacağı"
+  },
+  {
+   "yazi": "GS 4 (satır 94)",
+   "ne_ariyor": "Tehdide verilen dört cevap ve içlerinden ortadan kaldırmak.",
+   "korunacak_yer": "\"Tehditten gereksinime ve teste\", ilk cümle: azaltmak, ortadan kaldırmak, aktarmak, kabul etmek"
+  },
+  {
+   "yazi": "GS 4 (satır 197)",
+   "ne_ariyor": "İç ortamın bir güven derecesi değil bir ağ konumu olduğu; örneği bu yazıdaki işçi.",
+   "korunacak_yer": "\"Önizleme işçisi neye güveniyor?\": tasarım belgesindeki cümle ve sınırın iç ağın kenarında durmadığı"
+  },
+  {
+   "yazi": "GS 9 (github-ekip-akisi-push-pr-merge-dagitim, satır 280)",
+   "ne_ariyor": "Sınırın yerini bulan iki soru: veriyi kim seçti, veri hangi sürece varıyor? Kökenin değiştiği ve yetkinin büyüdüğü yer.",
+   "korunacak_yer": "\"Dört soru ve sınırın tanımı\", son paragraf: iki soru ve hemen ardındaki ölçüt cümlesi sözcükleriyle"
+  },
+  {
+   "yazi": "GS 11 (organizasyonda-erisim-roller-takimlar-en-az-yetki, satır 23)",
+   "ne_ariyor": "Sınırı kökenin değiştiği ya da varılan sürecin yetkisinin büyüdüğü geçişte arama ölçütü.",
+   "korunacak_yer": "\"Dört soru ve sınırın tanımı\", son paragraftaki aynı ölçüt cümlesi"
+  },
+  {
+   "yazi": "GS 5 (satır 114), GS 10 (satır 279), GS 11 (başlık ve satır 25)",
+   "ne_ariyor": "En az yetki terimi; seride ilk kez burada adı konuyor.",
+   "korunacak_yer": "\"Tehditten gereksinime ve teste\": yalıtım paragrafının sonu ve JSON politikası"
+  }
+ ],
+ "gondermeler": [
+  {
+   "hedef": "GS 2 (hata yolu yazısı), giriş",
+   "ne_ariyor": "Hata yolları incelenen çok kiracılı belge paylaşım servisi",
+   "hedefte": "var",
+   "not": "GS 2 satır 21: çok kiracılı ürünün belge paylaşım servisi."
+  },
+  {
+   "hedef": "GS 1 (Top 10'u okuduğumuz yazı), güven sınırı",
+   "ne_ariyor": "Güven sınırının ilk tanımı ve sınırın kodda değil kanıtın kapsamında bulunması",
+   "hedefte": "var",
+   "not": "GS 1 satır 120: tanım aynı sözlerle, sınırın kodda değil kanıtta olduğu da orada."
+  },
+  {
+   "hedef": "GS 2, tek bir çağrının hata yolları",
+   "ne_ariyor": "Bir çağrının hata yollarının sayılmış olması",
+   "hedefte": "var",
+   "not": "GS 2 satır 277 ve hata matrisi."
+  },
+  {
+   "hedef": "GS 2, kısmi başarısızlık",
+   "ne_ariyor": "Yarım kalan işin adı ve tanımı",
+   "hedefte": "var",
+   "not": "GS 2 satır 131 (bölüm başlığı) ve 141 (tanım)."
+  },
+  {
+   "hedef": "GS 2, fail-open",
+   "ne_ariyor": "Karar alınamadığında izin veren duruma düşmek",
+   "hedefte": "var",
+   "not": "GS 2 satır 63."
+  },
+  {
+   "hedef": "GS 1, 'kanıt, kapsadığı kadar konuşur' kuralı",
+   "ne_ariyor": "Cümlenin ve kuralın Top 10 yazısında kurulmuş olması",
+   "hedefte": "kismen",
+   "not": "Cümle GS 1'de yok; ilk geçişi GS 2 satır 252. GS 1'de yalnız özel hâli var: Şekil 2'nin başlığı, sıfır bulgu raporu en içteki kutu için konuşur (satır 93)."
+  },
+  {
+   "hedef": "GS 1, kanıt dosyası ve sürüm kapısı",
+   "ne_ariyor": "Sürümle birlikte duran dosya ve onu okuyan kapı",
+   "hedefte": "var",
+   "not": "GS 1 satır 122 ve 144."
+  },
+  {
+   "hedef": "GS 4, güvenli varsayılanlar (Sırada ne var)",
+   "ne_ariyor": "Aynı kodun iki ortamda farklı davranması, açık kalan hata ayıklama ucu, gevşek ayrıştırıcı ayarı",
+   "hedefte": "var",
+   "not": "GS 4 satır 21–34: dört bulgu arasında hata ayıklama ucu ve XML ayrıştırıcısı var."
+  }
+ ],
+ "bosluklar": [
+  {
+   "tur": "yanlis_iddia",
+   "onem": "yuksek",
+   "yer": "Ne ters gidebilir: sınır geçişlerinde STRIDE, 2. paragraf; tablonun 5.2.2 satırı; koddaki sniff; karar kartı",
+   "alinti": "Dosyanın gerçek türünü adı değil, ilk baytlarındaki biçim imzası, yani **sihirli bayt (magic bytes)** söyler.",
+   "sorun": "İmza da dosyayı hazırlayanın yazdığı bayttır; ad ve tür beyanı gibi o da kullanıcının sözüdür. Cümle yazının kendi ölçütüyle ('Bu veriyi kim seçti') çelişiyor ve okura imzayı bir tür kanıtı olarak öğretiyor. DOCX'te denetim yalnız 'bu bir zip mi' sorusuna indiği için, satırın eşlendiği v5.0.0-5.2.2 de karşılanmıyor. Yazı zip dizini için doğru olanı ('da bir beyandır') söylüyor, imza için söylemiyor.",
+   "kanit": "OWASP File Upload Cheat Sheet, 'File Signature Validation' bölümü imza denetiminin tek başına kullanılmamasını, atlatmanın yaygın ve kolay olduğunu yazar (https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html, 23 Aralık 2026; yazının tarihindeki 4 Ekim 2026 sürümünde de aynı). ASVS 5.0.0 5.2.2 içeriğin uzantının gösterdiği türe karşılık geldiğinin doğrulanmasını ister, sihirli baytı yöntemlerden yalnız biri diye sayar. Deney 1: ilk baytları %PDF-1.4 olan 327 baytlık tek dosyayı `file` PDF diye tanıdı; `unzip` ve Python zipfile aynı dosyanın içinden word/document.xml çıkardı. Deney 2: içinde yalnız setup.exe bulunan bir zip, adı rapor.docx olunca yazının düzeltilmiş işçisinden geçti ve yalıtıma verildi.",
+   "oneri": "Cümleyi değiştir: 'Adı ve beyan edilen türü kullanıcı seçer. Dosyanın başındaki biçim imzası, yani sihirli bayt (magic bytes), dönüştürücünün ne okuyacağına addan daha yakındır, ama onu da aynı kişi yazmıştır.' İmzanın işini daralt: uyuşmayan dosyayı ucuza eler ve ayrıştırıcıyı kapalı bir listeden sunucunun seçmesini sağlar; dosyanın zararsız olduğunu göstermez. 5.2.2 satırına DOCX için ikinci bir denetim ekle: arşiv gerçekten bir Word paketi mi, ana belge parçası var mı (en küçük geçerli belgede bile bulunur: https://learn.microsoft.com/en-us/office/open-xml/word/structure-of-a-wordprocessingml-document). Eklemiyorsan satırı 'kısmen karşılar' diye yaz. Dönüştürücüye beklenen biçimin açıkça verildiğini, biçimi kendisinin tahmin etmediğini de belirt; asıl güvence yalıtımdır."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "yuksek",
+   "yer": "Ne ters gidebilir: sınır geçişlerinde STRIDE, 3. paragraf; örnek tabloda, testte ve kartta yineleniyor",
+   "alinti": "Dosya adı `../` gibi üst dizin parçaları taşıyorsa işçinin `path.join` ile kurduğu yol çalışma dizininin dışına çıkar",
+   "sorun": "Koşulsuz yazılmış, ama yazının kendi örneği bunu yapmıyor. Anahtar incoming/tenant-a/ ile başladığı için tablodaki ve testteki `../../tenant-b/rapor.pdf` çalışma dizininin içinde kalır; dışarı çıkmak için en az üç `../` gerekir. Metin asıl zararı da söylemiyor: tek bir `../` A'nın baytlarını B'nin çalışma dosyasının üzerine yazdırır; yazılan yeri de içeriği de saldırgan seçmiş olur. Bir de adın depoda zararsız, dosya sisteminde tehlikeli olmasının nedeni eksik.",
+   "kanit": "Node v24.22.1, path.posix.join('/var/work', 'incoming/tenant-a/' + ad): ../tenant-b/rapor.pdf → /var/work/incoming/tenant-b/rapor.pdf (içeride, B'nin çalışma dosyası); ../../tenant-b/rapor.pdf → /var/work/tenant-b/rapor.pdf (içeride); ../../../rapor.pdf → /var/rapor.pdf (dışarıda). S3 belgesine göre anahtar uzayı düzdür ve soldan okunurken üst dizin parçaları önceki parçaları aşan anahtar geçersizdir: iki `../` taşıyan örnek geçerli, düz bir addır; üç `../` taşıyanı S3 baştan kabul etmez (https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-keys.html). Google Cloud Storage belgesi yalnız kaçınmayı önerir (https://docs.cloud.google.com/storage/docs/objects). İkisi de 23 Aralık 2026.",
+   "oneri": "Mekanizmayı bir cümleyle söyle: nesne deposu için anahtar düz bir addır, `../` orada yalnız üç karakterdir; işçi aynı adı dosya yoluna çevirdiği anda üst dizin anlamını kazanır. Sonra sonucu örnekle bağla: 'Adı `../tenant-b/rapor.pdf` olan bir dosya, A'nın baytlarını B'nin çalışma dosyasının üzerine yazar; `../` sayısı yeterse ve depo bu anahtarı kabul ederse yazma çalışma dizininin de dışına taşar.' Genel cümleyi 'yol, o dosyaya ayrılan dizinden çıkar' diye kur. Testteki ad kalabilir, çünkü test adın hiç kullanılmadığını sınıyor."
+  },
+  {
+   "tur": "sekil_kusuru",
+   "onem": "yuksek",
+   "yer": "Şekil 1 (onizleme-veri-akisi.svg) ve Ne üzerinde çalışıyoruz: veri akış diyagramı, 2. paragrafın sonu",
+   "alinti": "Vurgulu kesikli çizgi bu yüzden işçinin girişinde duruyor.",
+   "sorun": "Metin 'bu yüzden' diyerek çizgiyi kuyruktan gelen 4 ve 5 numaralı akışlara bağlıyor; şekilde ise 5 numaralı ok işçiye üstten giriyor ve çizgiyi hiç kesmiyor, çünkü çizgi yalnız işçinin sol yanında. Şekil böylece yazının düzeltmeye çalıştığı yanlış varsayımı, kuyruktan gelen mesajın sınır geçmediğini, çizimle doğruluyor. Tablodaki 4–5 satırı da şekildeki çizgiyle uyuşmuyor. Çizgiyi kesen 7 numaralı akış metinde ve tabloda hiç sorulmuyor.",
+   "kanit": "SVG koordinatları: vurgulu sınır (410,184)–(410,306); 5 numaralı akış (500,112)–(500,192); işçi kutusu x 420–636, y 196–296. Kesişme yok. 6 (x 360→416) ve 7 (x 420→364) çizgiyi kesiyor.",
+   "oneri": "Çizgiyi işçinin sol ve üst kenarını saran bir L yap: yaklaşık (410,306) → (410,176) → (600,176). 5 numaralı ok onu x=500'de keser, x=610'daki hata oku ve yazısı yerinde kalır. Alternatif metni de değiştir: 'İşçinin sol ve üst kenarını saran vurgulu kesikli çizgi; 5 ve 6 numaralı akışlar onu keserek girer.' 7 numaralı akış için metne tek yan cümle yeter: çıkan önizleme de ayrıştırıcının ürettiği veridir."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Tehditten gereksinime ve teste, koddan sonraki ilk paragraf",
+   "alinti": "PNG'nin piksel boyutu ise dosyanın ilk yirmi dört baytından okunur: PNG belirtimine göre ilk sekiz bayt imzadır",
+   "sorun": "Bir cümle önce zip dizinindeki boyut, 'onları da dosyayı hazırlayan kişi yazmıştır' gerekçesiyle kesin sınır sayılmıyor. PNG başlığındaki genişlik ve yüksekliği de aynı kişi yazdı, ama metin onları ölçülmüş gibi kullanıyor. Farkın nedeni söylenmediği için okur 'başlığa ne zaman güvenilir' sorusunu kendisi çözemez.",
+   "kanit": "Deney: dizini 100 bayt diyen ama 62.914.560 bayta açılan zip, Info-ZIP unzip, Perl IO::Uncompress ve .NET Framework 4'te sonuna kadar açıldı; .NET 10 beyan edilen 100 baytta durdu, Python zipfile CRC hatası verdi. Başlığı 10 × 10 diyen, içinde 400 MB'lık piksel verisi taşıyan PNG'de GDI+ yalnız 400 baytlık görüntü ayırdı (tepe bellek +5 MB); dürüst 20.000 × 20.000 PNG'de 1.600.000.000 bayt (+1.531 MB).",
+   "oneri": "Farkı söyle: 'Başlıktaki sayı da bir beyandır, ama çözücü belleği ona göre ayırır. Küçük yazan saldırgan kendi bombasını söndürür, büyük yazan burada yakalanır. Zip'te ise açıcıların bir bölümü dizindeki boyuta bakmadan veri bitene kadar açar.' Ardından bunun çözücüye bağlı bir davranış olduğunu, bu yüzden bellek sınırının yine yalıtımda durduğunu ekle."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Tehditten gereksinime ve teste, koddan sonraki ilk paragrafın son cümlesi",
+   "alinti": "Görüntüyü çözmeden reddetmek, bombayı çözücüye hiç vermemek demektir.",
+   "sorun": "Ön eleme yalnız dosyanın en dış katmanını görür. DOCX'in içindeki görüntüye ve PDF'in sıkıştırılmış akışlarına bakılmıyor; kodda PDF için hiç ön eleme yok ve metin bunu söylemiyor. Okur bombanın kapıda bittiğini sanır. Oysa bu eksik, yalıtımı isteğe bağlı bir ek olmaktan çıkaran asıl gerekçedir. 'asıl sınır … sayılan baytlardır' da yetmiyor: içteki PNG açılınca 388 KB tutar, belleği dolduran pikselleridir.",
+   "kanit": "Yazının işçi kodu aynen çalıştırıldı. İçinde 20.000 × 20.000 PNG bulunan 1.165 baytlık DOCX (3 girdi, dizinde toplam 388.883 bayt) bütün ön denetimlerden geçip yalıtıma verildi. Akışı 60 MiB'a açılan 61.564 baytlık PDF de geçti. İçteki görüntü dört kanala açılınca 1,6 GB eder.",
+   "oneri": "Bu iki dosyayı metne karşı örnek olarak koy: 'Ön eleme en dış katmanı görür. 1.165 baytlık bir DOCX, içindeki tek görüntüyle 1,6 GB belleğe açılabilir.' Yalıtımın sınırını bayt sayımında bırakma; açılan bayt, piksel, bellek ve süre sınırını birlikte say. PDF için ön eleme olmadığını tabloda ya da kod yorumunda yaz."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Önizleme işçisi neye güveniyor?, 1. paragraf; 2 ve 3 numaralı akışlar; kodda readRange ile stream arası",
+   "alinti": "karşılığında kısa ömürlü bir **imzalı yükleme adresi (presigned URL)** verir; tarayıcı baytları bu adresle doğrudan nesne deposuna yazar",
+   "sorun": "Adres tek kullanımlık değil: süresi dolana kadar aynı anahtara yeniden yazılabilir. Düzeltilmiş işçi boyutu ve başlığı bir okumada denetliyor, baytları yalıtıma ayrı bir okumada veriyor; araya giren ikinci yükleme denetlenmemiş dosyayı içeri sokar. 2 numaralı akış, yani yazma yetkisi taşıyan adresin kullanıcıya gitmesi, tabloda hiç yok. Yazının kendi kuralı (her geçişte altı soru) burada uygulanmamış.",
+   "kanit": "Deney: nesne readRange'den hemen sonra değiştirildi; denetlenen 10 × 10, yalıtıma giden 20.000 × 20.000 oldu ve belge ready durumuna geçti. AWS belgesi adresin süresi boyunca birden çok kez kullanılabildiğini, aynı anahtardaki nesnenin yenisiyle değiştirildiğini ve adresi elinde tutan herkese yetki verdiğini yazar (https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html, 23 Aralık 2026). ASVS 5.0.0 15.4.2 (L3) bir kaynağın durumunu denetlemekle ona dayanan işlemin bölünmez olmasını ister.",
+   "oneri": "Tabloya bir satır ekle: '2–3 | Denetimden sonra değiştirilen dosya (T) | Denetlenen sürüm sabitlenir | v5.0.0-15.4.2 (L3) | Ön denetimden sonra nesneyi değiştir: dönüştürme reddedilir'. Somut yol: yükleme bitince nesnenin sürüm kimliğini ya da ETag'ini belge kaydına yaz ve bütün okumaları ona bağla; ya da üzerine yazmayı koşullu yazmayla kapat (S3 bunu If-None-Match başlığıyla yapıyor, kova politikasıyla zorunlu kılınabiliyor: https://docs.aws.amazon.com/AmazonS3/latest/userguide/conditional-writes.html; imzalı adresle birlikte denenmedi)."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Ne ters gidebilir: sınır geçişlerinde STRIDE, 3. paragrafın sonu; tablo; karar kartı",
+   "alinti": "İnkâr burada sessizdir: mesaj, hangi kullanıcının isteğiyle üretildiğini taşımıyor.",
+   "sorun": "Tehdit bulunuyor, sonra kayboluyor: tabloda R satırı yok, kart ondan söz etmiyor, düzeltilmiş mesaj da kullanıcıyı taşımıyor. Yazının son bölümü kapının işini bulunmuş bir tehdidin sessizce düşmesini engellemek diye tanımlıyor; bu tehdit tam öyle düşüyor.",
+   "kanit": "Tablodaki altı satırın harfleri S, T, D, T+E, E+I ve D. Düzeltilmiş mesajın tipi: type PreviewRequested = { documentId: string }. Yazının dayandığı rehberin gözden geçirme listesi, belirlenmiş her tehdit için bir cevapta anlaşılıp anlaşılmadığını sorar (https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html, 23 Aralık 2026).",
+   "oneri": "Tabloya satır ekle: '4–5 | Önizlemeyi kimin istediği bilinmiyor (R) | Yükleyen kullanıcı ve zaman belge kaydına yazılır, işçi günlüğü belge kimliğini taşır | v5.0.0-16.2.1 (L2) | Bir önizleme olayından yükleyen kullanıcı bulunur'. 16.2.1 günlük kaydının ne zaman, nerede, kim ve ne sorularını cevaplamasını ister. Mesajın kullanıcıyı taşımaması böylece bir eksik değil, bilinçli bir karar olur: kimlik kayıtta durur. İstemiyorsan satırı sahibiyle birlikte 'kabul' diye yaz."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Tehditten gereksinime ve teste, JSON politikasından sonraki paragraf",
+   "alinti": "ele geçirilmiş bir işçi listeleyemez, silemez ve iki önek dışındaki hiçbir yere dokunamaz",
+   "sorun": "Politika yalnız nesne deposunu sınırlıyor. Düzeltme işçiye yeni bir yetki verdi: kiracıyı, anahtarı ve türü veritabanından okuyor, durumu oraya yazıyor. Bu akış Şekil 1'de, tabloda ve politikada yok; veritabanı rolü geniş kalırsa ele geçirilmiş işçi belge kimliklerini oradan sayabilir. İki önekin içinde ise bütün kiracıların belgelerini okuyabildiği ve önizlemelerinin üzerine yazabildiği söylenmiyor; okur 'dokunamaz' sözünü kiracı yalıtımı sanır.",
+   "kanit": "Kod: documents.get(documentId) ve documents.markPreviewReady(doc.id). Politika: documents/incoming/* okuma, documents/previews/* yazma, kiracı koşulu yok. 'Model değişiklikle birlikte yaşar' bölümündeki soru (yeni bir veri akışı ya da yetki ekliyor mu?) bu düzeltmeye evet cevabı verir; model güncellenmemiş.",
+   "oneri": "Cümleyi daralt: 'nesne deposunda listeleyemez, silemez ve bu iki önekin dışına çıkamaz; öneklerin içinde bütün kiracıların dosyaları hâlâ elinin altındadır.' Veritabanı yetkisini de yaz: tek belgeyi kimliğiyle okumak, yalnız önizleme durumunu güncellemek. Bunu değişiklik sorusunun ilk uygulaması yap: düzeltme yeni bir akış ekledi, model aynı değişiklikte güncellendi. JSON politikası aynen kalsın, GS 4 ona dayanıyor."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Tehditten gereksinime ve teste, yalıtım paragrafı; kodda sandbox.convert yorumu",
+   "alinti": "dönüştürücü işçinin içinde değil, her dosya için açılan kısa ömürlü ayrı bir süreçte çalışır",
+   "sorun": "Ayrı süreç kendiliğinden yalıtım değildir. Olağan bir alt süreç ebeveynin ortam değişkenlerini, dosyalarını ve ağını devralır. Metin özellikleri sayıyor (kimlik bilgisi, ağ, kalıcı disk yok) ama onları kimin zorladığını söylemiyor; okur bir alt süreç başlatınca aynı güvenceyi aldığını sanabilir. Yazının ana koruması bu cümlede duruyor.",
+   "kanit": "Node v24.22.1 deneyi: varsayılan alt süreç ebeveynin ortam değişkenindeki deneme değerini okudu, çalışma klasörünü listeledi, yerel sunucudan 200 aldı. Boş ortamla başlatınca yalnız değişken kayboldu; dosya ve ağ erişimi sürdü. OWASP'ın 26 Kasım 2026'da eklenen sunucu tarafı dönüştürme rehberi ağ yasağının ağ katmanında zorlanmasını, her iş için yeni bir konteyner ya da işçi, kök olmayan kullanıcı, karalama dizini dışında salt okunur disk, süre, CPU, bellek, süreç ve çıktı sınırları ister (https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Document_and_Media_Rendering_Cheat_Sheet.html, 23 Aralık 2026).",
+   "oneri": "Bir cümle ekle: 'Bu özellikleri süreci ayırmak değil, sürecin çevresindeki ortam verir: ağı güvenlik duvarında kapalı, kimlik bilgisi hiç verilmemiş, iş bitince yok edilen bir konteyner ya da sanal makine.' Koddaki yorumu da 'Ayrı ve yalıtılmış ortam' diye düzelt. Rehberi kaynakçaya ekle; yazının tarihinden sonra yayımlandı."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Yeterince iyi iş çıkardık mı?, 1. paragraf ve test bloğu",
+   "alinti": "Tablodaki her satırın testi aynı kalıbı izler: tehdit edilen geçişe kötü niyetli girdiyi verir",
+   "sorun": "Cümle bütün satırların sınandığını düşündürüyor. Blok üç satırı ve son satırın yarısını sınıyor: başka kiracı adına yükleme, yalıtım içinden ağa bağlanma ve 'öteki kiracının işi ilerler' testleri yok. Dönüştürücü bir taklit olduğu için yalıtımın kendisi hiç sınanmıyor; üç denemeyi sayan ve durumu failed yapan kod da görünmüyor. Birkaç paragraf sonraki 'Bu testler tablodaki tehditleri … kanıtlar' da bu yüzden fazla geniş.",
+   "kanit": "Yazının işçisi ve test bloğu aynen çalıştırıldı: 6 test, 6'sı geçti. Bunun için üç denemelik kuyruğu, ölü mektup kuyruğunu ve failed durumunu kendi düzeneğimde yazmam gerekti; sandbox yalnız çağrı sayan bir nesneydi.",
+   "oneri": "Cümleyi 'Blok, tablonun işçiyle ilgili satırlarını sınıyor' diye daralt ve kalanını adıyla say: kiracı satırı yükleme API'sinin testinde, yalıtım satırı gerçek yalıtım ortamında, eşzamanlılık satırı kuyruk testinde. Yer varsa yalıtım için kısa bir gerçek deneme ekle (yerel bir dinleyiciye bağlan, ortam değişkenini oku; ikisi de başarısız olmalı). Yazının en güçlü iddiası böylece kanıta bağlanır."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Tehditten gereksinime ve teste, tablonun 4–5 satırı, negatif test hücresi",
+   "alinti": "Adı `../../tenant-b/rapor.pdf` olan dosya: okunan ve yazılan anahtarlar yalnızca A'nın önekinde",
+   "sorun": "Bu ölçüt kırılgan sürümde de sağlanır. Kırılgan anahtar incoming/tenant-a/../../tenant-b/rapor.pdf metin olarak A'nın önekiyle başlar ve düz ad tutan bir depoda gerçekten A'nın önekindedir. Hücreyi olduğu gibi teste çeviren okur, hiç düşmeyen bir test yazar. Kod bloğundaki test doğrusunu yapıyor: anahtarı tam eşitlikle karşılaştırıyor.",
+   "kanit": "Node: 'incoming/tenant-a/../../tenant-b/rapor.pdf'.startsWith('incoming/tenant-a/') → true. Kırılgan kodun yazdığı previews/tenant-a/<kimlik>.png de A'nın önekinde. S3 belgesi anahtar uzayının düz olduğunu yazar (object-keys sayfası, 23 Aralık 2026).",
+   "oneri": "Hücreyi kodla aynı yap: 'okunan ve yazılan anahtarlar yalnız kiracı ile belge kimliğinden oluşur; adın hiçbir parçası geçmez'. Metne bir cümle ekle: yalnız öneke bakan bir test bu saldırıyı göremez, çünkü saldırgan öneki bozmaz, arkasına ekler."
+  },
+  {
+   "tur": "sekil_kusuru",
+   "onem": "orta",
+   "yer": "Önizleme işçisi neye güveniyor?, 1. paragraf; Şekil 1",
+   "alinti": "Yükleme bitince API bir kuyruğa önizleme isteği bırakır.",
+   "sorun": "Baytlar API'ye uğramadığına göre API yüklemenin bittiğini nereden biliyor? Tarayıcı söylüyorsa bu da internetten gelen bir beyandır; depo haber veriyorsa yeni bir akış vardır. Şekil 1'de bu bildirim, belge kaydının durduğu veritabanı ve önizlemenin kullanıcıya sunulması çizilmemiş. Yazı 'çizilmeyen kenar tasarlanmaz' derken kendi çizimi üç kenarı atlıyor; okur yöntemi bu şekilden öğreniyor.",
+   "kanit": "SVG'de yedi akış ve bir hata oku var; veritabanı kutusu, bitiş bildirimi ve depodan kullanıcıya dönen ok yok. Metin belge kimliğinin veritabanından geldiğini söylüyor. Rehberin gözden geçirme listesinin ilk maddesi çizimin sistemi doğru yansıtıp yansıtmadığını sorar (https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html, 23 Aralık 2026); yazı listenin yalnız son maddesini anıyor.",
+   "oneri": "Şekle veritabanını ve 'yükleme bitti' akışını ekle; önizlemenin sunulmasını 'bu yazının dışında' notuyla kesik bir okla göster. Metinde tek cümle yeter: bildirimi kim gönderirse göndersin, API nesnenin varlığını ve boyutunu depodan okuyarak doğrular. Şekil kalabalıklaşacaksa çizilmeyen akışları metinde adlarıyla say."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Tehditten gereksinime ve teste, tablodan sonraki paragraf; HMAC cevabıyla bağı",
+   "alinti": "Mesaj artık yalnızca sunucunun ürettiği belge kimliğini taşıyor; şemada başka alan yok, fazlası reddediliyor.",
+   "sorun": "Bunun neden yettiği söylenmiyor. Kuyruğa yazabilen kötü bir bileşen hâlâ B'nin belge kimliğini bırakabilir; okur 'o zaman ne değişti' diye sorar. Cevap yazının en güçlü çıkarımı: mesaj artık yetki taşımıyor, neyin okunup nereye yazılacağına kayıt karar veriyor. HMAC tartışması da buna dayanıyor ama bağ kurulmamış.",
+   "kanit": "Düzeltilmiş kod çalıştırıldı: B'nin kimliğini taşıyan sahte istek incoming/tenant-b/<kimlik> okudu, previews/tenant-b/<kimlik>.png yazdı; durumu artık pending olmayan bir belge için gelen mesaj hiçbir şey yapmadı. Kırılgan kodda okunacak anahtar da yazılacak önek de mesajdan geliyor.",
+   "oneri": "Paragrafa ekle: 'Kuyruğa sahte bir mesaj bırakan biri artık en çok bekleyen bir önizlemeyi başlatabilir; sonuç yine belgenin kendi kiracısının önekine yazılır.' HMAC paragrafının sonunda bunu kullan: bu tasarımda imza, etkisi zaten küçülmüş bir mesaj için ikinci katmandır."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Ne üzerinde çalışıyoruz: veri akış diyagramı, son paragraf; cevabı Tehditten gereksinime ve teste bölümünde eksik",
+   "alinti": "önizleme nesne deposuna yazılmış ama belgenin durumu güncellenmemişse, yeniden teslim edilen mesajın ne yapacağı tanımlı olmalıdır",
+   "sorun": "Soru bir daha cevaplanmıyor. Sonraki bölüm yalnız durumu artık 'bekliyor' olmayan belgeyi anlatıyor; burada sorulan durumda belge hâlâ bekliyor, yani dönüştürme baştan çalışır. Bunun neden zararsız olduğu yazılmamış.",
+   "kanit": "Deney: durum güncellemesi ilk seferde hata verdi. 1. teslim: bir yazma, durum pending. 2. teslim: ikinci yazma aynı anahtara, durum ready. 3. teslim: yazma yok.",
+   "oneri": "Hata kenarı paragrafının sonuna ekle: 'Önizleme yazılmış ama durum güncellenememişse ikinci teslim dönüştürmeyi yineler; anahtar belge kimliğinden üretildiği için aynı yerin üzerine yazar.' Hata yolu yazısındaki eşgüçlü (idempotent) terimini burada bir yan cümleyle geri çağır."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Karar kartı, Negatif test maddesi",
+   "alinti": "adında `../` olan dosya ve fazladan alan taşıyan mesaj: hepsinde önizleme yok, nesne deposunda yan etki yok",
+   "sorun": "Adında `../` olan dosya için yanlış. Düzeltilmiş tasarımda ad hiçbir yolu kurmadığından bu dosya reddedilmez; önizlemesi kendi kiracısının önekine yazılır. Kart hem kodla hem tabloyla çelişiyor. Kartı kabul testi olarak kullanan ekip adı reddeden gereksiz bir süzgeç yazar ve asıl dersi, adın zararsız bir etikete indiğini kaçırır.",
+   "kanit": "Yazının kendi testi bu ad için tek yazma bekliyor: previews/tenant-a/<belge kimliği>.png. Kod çalıştırıldığında tam bu yazma gerçekleşti ve test geçti.",
+   "oneri": "Ad örneğini listeden çıkar ve ayrı cümle yap: 'Adında `../` olan dosya olağan biçimde dönüştürülür; okunan ve yazılan anahtarlarda adın hiçbir parçası yoktur.'"
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Dört soru ve sınırın tanımı, son paragraf",
+   "alinti": "Kökenin değiştiği ya da varılan sürecin yetkisinin büyüdüğü her geçiş bir sınır geçişidir.",
+   "sorun": "Köken 'bu veriyi kim seçti' diye tanımlandı. Sonraki bölüm ise kökenin veriyle birlikte taşındığını, yani geçişte değişmediğini söylüyor. Öyleyse kökenin değiştiği geçiş ne demek? Okur ölçütü 4 numaralı akışa uygularken takılır: veriyi seçen aynı kişi, kuyruk bizim. Yazının en çok geri çağrılan cümlesi iki türlü okunuyor.",
+   "kanit": "Aynı yazı, veri akışı bölümü: 'kökeni onunla birlikte taşınır'. GS 9 (satır 280) ve GS 11 (satır 23) ölçütü bu cümlenin sözleriyle geri çağırıyor.",
+   "oneri": "Cümleyi koru, ardına okunuşunu ekle: 'Köken burada sürece göre okunur: o ana kadar ekibin seçtiği değerlerle çalışan bir süreç bu akıştan sonra başkasının seçtiği değerle çalışıyorsa köken değişmiştir.' Sonra 4–5 numaralı akışı iki soruyla tek tek yürüt: dosya adını kullanıcı seçti; işçi bütün kiracılara yetkili."
+  },
+  {
+   "tur": "kod_kusuru",
+   "onem": "dusuk",
+   "yer": "Tehditten gereksinime ve teste, işçi kodu ve pngPixels",
+   "alinti": "if (kind === \"png\" && pngPixels(head) > LIMITS.maxPixels) return reject(doc, \"too-many-pixels\");",
+   "sorun": "24 bayttan kısa bir PNG'de readUInt32BE istisna fırlatır. Dosya reddedilmek yerine hata kenarına düşer, üç kez denenir ve ölü mektup kuyruğuna gider. Kötü girdi arıza sayılmış olur; üretim sinyalleri de karışır.",
+   "kanit": "İmzası ve IHDR adı doğru, 20 baytta kesilmiş PNG ile yazının kodu: ERR_OUT_OF_RANGE, reject çağrılmadı, durum pending kaldı.",
+   "oneri": "pngPixels'in ilk koşulunun başına `head.length < 24 ||` ekle. İşlev bu durumda zaten sonsuz döndürüyor; başka satır değişmez."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "dusuk",
+   "yer": "Tehditten gereksinime ve teste, sayılar paragrafının sonu; kodda too-large",
+   "alinti": "İki dosya da sıradan bir yükleme sınırının altında kalıyor: boyut sınırı tek başına ikisini de durdurmaz.",
+   "sorun": "Cümle doğru, ama boyut sınırının kendisi modelde yok. Kod boyutu depodan okuyup too-large diye reddediyor ve metin bunu 'doğrudan tehdit modelinden' gelen üç ayrıntının ilki sayıyor; tabloda, testte ve kartta karşılığı yok.",
+   "kanit": "Tabloda ham boyut satırı, blokta too-large bekleyen test yok. ASVS 5.0.0'da karşılığı var: 5.2.1 (L1) yalnız başarım kaybı olmadan işlenebilecek boyutta dosya kabulünü, 5.2.4 (L3) kullanıcı başına kota ve dosya sayısını ister (https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x14-V5-File-Handling.md, 23 Aralık 2026).",
+   "oneri": "Hizmet reddi satırına 'ham boyut depodan okunur' kararını ve `v5.0.0-5.2.1` (L1) kimliğini ekle, teste bir too-large örneği koy."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "dusuk",
+   "yer": "Ne ters gidebilir: sınır geçişlerinde STRIDE, HMAC sorusunun cevabı",
+   "alinti": "İmza, mesajı kimin yazdığını ve yolda değişmediğini kanıtlar.",
+   "sorun": "HMAC paylaşılan bir anahtara dayanır; gösterdiği şey 'anahtarı bilen biri yazdı'dır. Doğrulayan işçi de aynı anahtarı tuttuğu için geçerli mesaj üretebilir. Eski bir mesajın yeniden bırakılmasını da önlemez. HMAC'in ne olduğu yazıda hiç açıklanmıyor.",
+   "kanit": "Node crypto deneyi: `../` taşıyan mesajın imzası doğrulandı, aynı mesaj ikinci kez de doğrulandı, işçinin elindeki anahtarla üretilen yeni mesaj da doğrulandı.",
+   "oneri": "Terimi yaptığı işle aç: 'HMAC, paylaşılan gizli bir anahtarla hesaplanan mesaj özetidir; mesajı anahtarı bilen birinin yazdığını ve yolda değişmediğini gösterir.' Yineleme için bir yan cümle yeter: aynı belge kimliğinin ikinci teslimi zaten etkisizdir."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Yeterince iyi iş çıkardık mı?, son cümle (ARASTIRMA.md §29'daki bakım borcu)",
+   "alinti": "Top 10'u okuduğumuz yazıdaki kural burada da geçerli: kanıt, kapsadığı kadar konuşur.",
+   "sorun": "Cümle Top 10 yazısında (GS 1) geçmiyor, ilk kez hata yolu yazısında (GS 2) kuruluyor. GS 1'de yalnız özel hâli var: sıfır bulgu raporu en içteki kutu için konuşur.",
+   "kanit": "Yazılarda arandı: GS 1'de eşleşme yok; ilk geçiş hata-yolunda-guvenlik-a10-2025.md satır 252. GS 1'in yakın ifadesi satır 93'teki şekil başlığı. Aynı atıf GS 5 satır 312, GS 6 satır 89 ve GS 9 satır 163'te de var.",
+   "oneri": "'Hata yolunu incelediğimiz yazıdaki kural burada da geçerli: kanıt, kapsadığı kadar konuşur.' Dört yazıdaki atıf aynı bakımda birlikte düzeltilsin."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Kaynakça, üç CWE künyesi (501, 409, 22)",
+   "alinti": "Common Weakness Enumeration, CWE List Version 4.20. Erişim: 21 Ekim 2026.",
+   "sorun": "Liste artık 5.1. Yazının anlattığı içerik değişmemiş; eskiyen yalnız sürüm ve erişim tarihi. CWE-501'deki çizgi benzetmesi yeni sayfada 'Technical Nuance' başlığının altında.",
+   "kanit": "https://cwe.mitre.org/data/index.html 23 Aralık 2026'da 5.1 sürümünü gösteriyor. 15 Ekim 2026 tarihli arşiv kopyasında sürüm 4.20'ydi. CWE-501 kaydı 28 Ekim 2026'da 5.0 ile güncellenmiş; tanımı ve çizgi açıklaması aynı anlamda duruyor.",
+   "oneri": "Üç künyeyi 'CWE List Version 5.1. Erişim: 23 Aralık 2026' yap; gövdedeki CWE cümleleri aynen kalabilir."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Yeterince iyi iş çıkardık mı?, WSTG paragrafının son cümlesi",
+   "alinti": "yerel ya da yetkili test ortamında, sınırları test yapılandırmasıyla belirlenmiş küçük dosyalarla koşar",
+   "sorun": "Gösterilen kodla uyuşmuyor. LIMITS sabit bir nesne, test onu değiştirmiyor; dosyalar da gerçek bombalar. Tehlikesiz olmalarının nedeni küçük olmaları değil, hiç açılmamaları: ön eleme reddediyor, dönüştürücü de taklit.",
+   "kanit": "Kod: const LIMITS = { … } modül sabiti. Test dosyaları sifir-60mib.docx (61.287 bayt, 60 MiB'a açılır) ve 20000x20000.png (388.871 bayt, 400 milyon piksel).",
+   "oneri": "'Yukarıdaki testler bombayı hiç açmaz: ön eleme reddeder, dönüştürücü de taklittir. Dosyaların kendisi yine de gerçek; onları yalnız yerel ya da yetkili test ortamında tut.'"
+  },
+  {
+   "tur": "kaynaksiz_iddia",
+   "onem": "dusuk",
+   "yer": "Tehditten gereksinime ve teste, sayılar paragrafı",
+   "alinti": "Sıfırlarla dolu 60 MiB'lık tek bir dosyayı sıkıştıran zip 61.287 bayt tutuyor",
+   "sorun": "Sayı doğru, ama okur aynı denemede aynı baytı bulamayabilir. Zip, girdinin adını iki kez yazar ve toplam ada göre değişir; 61.287 yalnız 17 karakterlik bir adla çıkıyor.",
+   "kanit": "Python 3.14.7 zipfile, düzey 9: word/document.xml adıyla 61.287, sifir.bin ile 61.271, tek karakterlik adla 61.255 bayt. Oran 62.914.560 / 61.287 = 1.026,6.",
+   "oneri": "'İçinde word/document.xml adıyla 60 MiB sıfır bulunan bir zip 61.287 bayt tutuyor' de. Hem yeniden üretilir hem de örneğin neden bir DOCX olduğunu anlatır."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "dusuk",
+   "yer": "Ne ters gidebilir: sınır geçişlerinde STRIDE, 2. paragraf",
+   "alinti": "açıldığında bin katına çıkan bir arşiv, yani **sıkıştırma bombası (decompression bomb, CWE-409)**",
+   "sorun": "Bin kat tanımın parçası gibi okunuyor. Oysa bu, tek katmanlı sıkıştırmanın aşağı yukarı ulaşabildiği oran; iç içe katmanlarda oran çok daha büyür. Okur bir oran eşiği koyup kendini güvende sanabilir.",
+   "kanit": "Ölçüm: 1 GiB sıfır tek katmanda 1.043.770 bayt, yaklaşık 1.029 kat. 1.165 baytlık DOCX'in içindeki PNG 400.000.000 piksele, yaklaşık 343.000 katına açılıyor. WSTG-BUSL-09 da iç içe sıkıştırma ve kendini içeren arşivlerle çok daha yüksek oranlara ulaşıldığını yazar (https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/10-Business_Logic_Testing/09-Test_Upload_of_Malicious_Files/, 23 Aralık 2026).",
+   "oneri": "Terimi işiyle tanımla: 'diskte küçük duran ama açılınca belleği ya da diski dolduran bir arşiv'. Bin katı ölçümün yapıldığı paragrafa bırak; iç içe örneği de orada ver."
+  },
+  {
+   "tur": "kaynaksiz_iddia",
+   "onem": "dusuk",
+   "yer": "Ne ters gidebilir: sınır geçişlerinde STRIDE, 4. paragraf",
+   "alinti": "Bazı biçimler dışarıdaki bir kaynağa ya da yerel bir dosyaya başvurabilir",
+   "sorun": "Hangi biçimin bunu nasıl yaptığı söylenmiyor, kaynağı da yok; soyut kaldığı için okur tehdidi ciddiye almayabilir. Sonuçlardan ilkinin adı (SSRF) Top 10 yazısında verilmişti, burada bağ kurulmuyor.",
+   "kanit": "OWASP'ın 26 Kasım 2026'da eklenen dönüştürme rehberi, ofis belgelerinin dış veri ve adreslere bağlanabildiğini CVE-2024-12426 ile örnekler; bağlanan yerel dosyaların da çıktıya girebildiğini yazar (https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Document_and_Media_Rendering_Cheat_Sheet.html, LibreOffice maddesi, 23 Aralık 2026). SSRF: GS 1 satır 27 ve 67.",
+   "oneri": "'Bir DOCX dış bir adrese ya da yerel bir dosyaya bağlantı taşıyabilir' diye somutla, rehberi künyeye ekle, sonucu adıyla an: sunucu taraflı istek sahteciliği (SSRF)."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "dusuk",
+   "yer": "Karar kartı, Kalan risk; kodda storage.put",
+   "alinti": "Dönüştürücünün çıktısı da güvenilmeyen veridir ve kullanıcıya nasıl sunulacağı ayrı bir sınır sorusudur.",
+   "sorun": "İkinci sınırın dönüş yönü ilk kez kartta geçiyor. Kod, ele geçirilmiş olabilecek sürecin döndürdüğü baytlara bakmadan onları .png diye kaydediyor; Şekil 2'de dönen PNG de olağan renkte. Gövdede anlatılmayan bir tehdit kartta sonuç olarak duruyor.",
+   "kanit": "Deney: dönüştürücü yerine 5.000.000 baytlık, betik etiketiyle başlayan bir metin döndürüldü; yazının işçisi onu previews/ altına .png diye yazdı ve belgeyi ready yaptı.",
+   "oneri": "Yalıtım paragrafına bir cümle ekle: 'Sınır iki yönlüdür: işçi dönen baytların PNG imzasını ve boyutunu denetler, sonra yazar.' Koda da bu denetimi tek satırla koy. Sunum tarafı kartta kalan risk olarak durabilir."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "dusuk",
+   "yer": "Tehditten gereksinime ve teste, koddan sonraki ilk paragraf; öteki terimler giriş, STRIDE ve yalıtım paragraflarında",
+   "alinti": "Zip arşivinin merkez dizinindeki girdi sayısı ve açılmış boyut alanları da bir beyandır",
+   "sorun": "'Merkez dizin' açıklanmadan geçiyor; cümlenin gücü onun ne olduğunu bilmeye bağlı. Nesne deposundaki 'önek', 'seri dışına çıkarma' ve 'duvar saati' de ilk kez ve açıklamasız kullanılıyor. 'En az yetki' adıyla anılıyor ama ne demek olduğu söylenmiyor; GS 5, 10 ve 11 bu terime dayanıyor.",
+   "kanit": "Önceki yazılarda arandı: merkez dizin, önek, seri dışı, duvar saati ve en az yetki GS 1 ile GS 2'de geçmiyor.",
+   "oneri": "İlk geçişte yan cümleyle aç. Merkez dizin: zip'in sonunda duran, her girdinin adını, sıkıştırılmış ve açılmış boyutunu yazan liste. Önek: nesne adının baş kısmı; depoda klasör yoktur, ad düzdür (yol geçişi örneğini de anlaşılır yapar). Seri dışına çıkarma (deserialization): gelen baytlardan nesne kurmak. Duvar saati: işin başından sonuna geçen gerçek süre. En az yetki: işini yapmaya yeten en dar yetki."
+  },
+  {
+   "tur": "sekil_kusuru",
+   "onem": "dusuk",
+   "yer": "Şekil 2 (once-sonra-isci-siniri.svg)",
+   "alinti": "Baytlar vurgulu okla güven sınırı 2'nin, yalıtımın içindeki dönüştürücüye gider",
+   "sorun": "'Güven sınırı 2' adı var, 1 çizilmemiş. 'Dosyanın kendisi: tür, piksel' kutusu veritabanıyla aynı depo işaretiyle ve olağan renkte duruyor; oysa o baytları kullanıcı yazdı. Vurgu rengi de iki anlamda: göstergede istemcinin beyanı, resimde baytlar ve dönüştürücü.",
+   "kanit": "SVG: yalıtım çerçevesi (376,248) 192 × 104, yazısı 'güven sınırı 2'; başka sınır çizgisi yok. 'Dosyanın kendisi' ile 'veritabanı' aynı dolgu ve aynı üç kenarla çizilmiş. Göstergede yalnız iki renk açıklanıyor.",
+   "oneri": "Mesaj okunun işçiye girdiği yere 'güven sınırı 1' çizgisini ekle. 'Dosyanın kendisi' kutusunu vurgu rengine al. Göstergeyi 'kullanıcının seçtiği veri' diye yaz; hem beyanı hem baytları kapsar. Dönen PNG'yi de aynı renge al, ikinci sınırın iki yönlü olduğu görünür."
+  },
+  {
+   "tur": "kaynaksiz_iddia",
+   "onem": "dusuk",
+   "yer": "Model değişiklikle birlikte yaşar, ilk cümle",
+   "alinti": "Tehdit modelinin en sık ölüm nedeni bayatlamaktır.",
+   "sorun": "'En sık' bir sıklık iddiası, ama ölçümü ya da kaynağı yok. Ardından gelen Manifesto değerleri sıklığı değil, yalnız sürekliliğin neden istendiğini destekliyor.",
+   "kanit": "Tehdit modelleme rehberi, Manifesto ve A06:2025 sayfalarında modellerin neden bırakıldığına dair bir sıralama ya da veri bulunamadı; üçü de yalnız modelin sistemle birlikte güncel tutulmasını istiyor (23 Aralık 2026).",
+   "oneri": "İddiayı mekanizmaya çevir: 'Sistem değişir, model değişmezse testler yeşil kalır ve model artık başka bir sistemi anlatır.' E-posta örneği bir önceki bölümde durduğu için bu cümle ona doğrudan bağlanır."
+  }
+ ],
+ "hesaplar": [
+  {
+   "alinti": "Sıfırlarla dolu 60 MiB'lık tek bir dosyayı sıkıştıran zip 61.287 bayt tutuyor",
+   "yeniden": "Python 3.14.7 zipfile, düzey 9: word/document.xml adıyla 61.287 bayt. Başka uzunlukta adla değişiyor: sifir.bin 61.271, tek karakter 61.255. Node 24'ün zlib'i aynı toplamı verdi.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "61.287 bayt tutuyor; oran yaklaşık 1.027'ye 1",
+   "yeniden": "60 × 1.048.576 = 62.914.560; 62.914.560 / 61.287 = 1.026,56.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Aynı içerikle 1 GiB'lık dosyanın zip'i yaklaşık 1 MB.",
+   "yeniden": "1.073.741.824 bayt sıfır → 1.043.770 bayt, yani 1,04 MB; oran yaklaşık 1.029.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "20.000 × 20.000 piksellik, tek kanallı ve 8 bitlik bir PNG 388.871 bayt",
+   "yeniden": "Aynı dosya üretildi: 388.871 bayt; 16–23. baytlar 00 00 4e 20 00 00 4e 20, yani 20.000 ve 20.000.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "çözüldüğünde yalnızca piksel verisi 400 MB, görüntüyü dört kanala açan bir kütüphanede 1,6 GB eder",
+   "yeniden": "20.000 × 20.000 = 400.000.000 piksel, 1 bayt/piksel = 400 MB; × 4 = 1.600.000.000 bayt. GDI+ ile çözünce tepe bellek +1.531 MB ölçüldü.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "60 MiB'a açılan 61 KB'lık DOCX ve 20.000 × 20.000 PNG: ikisi de reddedilir",
+   "yeniden": "62.914.560 > 52.428.800 (50 MiB) ve 400.000.000 > 40.000.000; yazının kodu ikisini de reddetti.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "İki dosya da sıradan bir yükleme sınırının altında kalıyor",
+   "yeniden": "Koddaki sınır 25 MiB = 26.214.400 bayt; 61.287 ve 388.871 bunun çok altında.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "PNG'nin piksel boyutu ise dosyanın ilk yirmi dört baytından okunur",
+   "yeniden": "8 bayt imza + 4 uzunluk + 4 tür + 4 genişlik + 4 yükseklik = 24.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Dosya adı `../` gibi üst dizin parçaları taşıyorsa işçinin `path.join` ile kurduğu yol çalışma dizininin dışına çıkar",
+   "yeniden": "'/var/work' + 'incoming/tenant-a/' + ad: bir ve iki `../` içeride kalıyor (/var/work/incoming/…, /var/work/tenant-b/…), üç `../` ile /var/rapor.pdf. Yazının örneğinde iki tane var.",
+   "sonuc": "yanlis"
+  },
+  {
+   "alinti": "Mesajın dört alanından ikisi sunucudan geliyor: kiracı kimliği oturumdan, belge kimliği veritabanından.",
+   "yeniden": "Alanlar tenantId, documentId, objectKey, contentType. İlk ikisi sunucudan; objectKey'in son parçası upload.fileName, contentType ise upload.contentType.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "açıldığında bin katına çıkan bir arşiv, yani **sıkıştırma bombası",
+   "yeniden": "Tek katmanda ölçülen en yüksek oran yaklaşık 1.029. İç içe örnekte 400.000.000 / 1.165 ≈ 343.348. Bin kat tek katman için doğru, tanım olarak dar.",
+   "sonuc": "belirsiz"
+  },
+  {
+   "alinti": "Manifesto'nun beş değerinden ikisi doğrudan buna karşıdır",
+   "yeniden": "Manifesto'da beş değer cümlesi var; yazının andığı ikisi üçüncü ve beşinci.",
+   "sonuc": "dogru"
+  }
+ ],
+ "iddialar": [
+  {
+   "alinti": "bir ürünün güvenilen ve güvenilmeyen veriyi aynı veri yapısında ya da aynı mesajda karıştırmasıdır",
+   "kaynak": "https://cwe.mitre.org/data/definitions/501.html",
+   "durum": "dogrulandi",
+   "bulgu": "Kaydın tanım alanı aynı şeyi söylüyor: güvenilen ve güvenilmeyen verinin aynı veri yapısında ya da yapılandırılmış mesajda karışması. 23 Aralık 2026."
+  },
+  {
+   "alinti": "çizginin bir yanında veri güvenilmezdir, öbür yanında güvenilir sayılır; doğrulama mantığının işi verinin çizgiyi güvenle geçmesini sağlamaktır",
+   "kaynak": "https://cwe.mitre.org/data/definitions/501.html",
+   "durum": "dogrulandi",
+   "bulgu": "Çizgi benzetmesi, doğrulama mantığının işi ve ihlalin çizginin bulanıklaşması olduğu aynı anlamda duruyor; yeni sayfada 'Technical Nuance' alanında. 23 Aralık 2026."
+  },
+  {
+   "alinti": "Common Weakness Enumeration, CWE List Version 4.20. Erişim: 21 Ekim 2026.",
+   "kaynak": "https://cwe.mitre.org/data/index.html",
+   "durum": "eskimis",
+   "bulgu": "Sayfa 23 Aralık 2026'da CWE List Version 5.1 gösteriyor; 15 Ekim 2026 arşiv kopyasında 4.20'ydi. Üç kaydın yazıda anlatılan içeriği aynı."
+  },
+  {
+   "alinti": "sistemi güvenlik açısından modellemek, modele dayanarak geçerli tehditleri bulmak ve her birine bir cevap belirlemek",
+   "kaynak": "https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html",
+   "durum": "dogrulandi",
+   "bulgu": "Giriş bölümü: yapılandırılmış ve yinelenebilir süreç, saldırganın bakışı, ideal olarak tasarım aşaması, sistemle birlikte güncelleme. 23 Aralık 2026."
+  },
+  {
+   "alinti": "yöntemi dört soruya indirger: Ne üzerinde çalışıyoruz? Ne ters gidebilir? Bununla ne yapacağız? Yeterince iyi iş çıkardık mı?",
+   "kaynak": "https://www.threatmodelingmanifesto.org/",
+   "durum": "dogrulandi",
+   "bulgu": "Dört soru sayfanın başında aynı sırayla. Yazar adları künyeyle tutuyor. 23 Aralık 2026."
+  },
+  {
+   "alinti": "güvenli bir tasarım uygulama hatası taşıyabilir, ama güvensiz bir tasarım kusursuz bir uygulamayla düzelmez, çünkü gereken kontrol hiç tasarlanmamıştır",
+   "kaynak": "https://top10.owasp.org/2025/A06_2025-Insecure_Design/",
+   "durum": "dogrulandi",
+   "bulgu": "Description bölümü tasarım kusuru ile uygulama hatasını kök neden, ortaya çıkış zamanı ve düzeltme bakımından ayırıyor. Sayfa CWE-501'i de eşlediği CWE'ler arasında sayıyor; yazı bunu kullanmıyor. 23 Aralık 2026."
+  },
+  {
+   "alinti": "özellikle veri akışlarındaki ve erişim denetimindeki değişikliklere bakılmasını önerir",
+   "kaynak": "https://top10.owasp.org/2025/A06_2025-Insecure_Design/",
+   "durum": "dogrulandi",
+   "bulgu": "Güvenli tasarım paragrafı tehdit modellemeyi ayrıntılandırma oturumlarına yerleştiriyor. Önlem listesi ayrıca kritik akışların tehdit modeline dayanıklılığını birim ve tümleştirme testiyle sınamayı öneriyor; test bölümü için doğrudan dayanak. 23 Aralık 2026."
+  },
+  {
+   "alinti": "PW.1.1 yazılımın güvenlik riskini tehdit modelleme, saldırı modelleme ya da saldırı yüzeyi haritalama gibi risk modelleme biçimleriyle değerlendirmeyi",
+   "kaynak": "https://doi.org/10.6028/NIST.SP.800-218",
+   "durum": "dogrulandi",
+   "bulgu": "NIST SP 800-218 v1.1 tablosunda PW.1.1 ve PW.1.2 böyle. v1.1 hâlâ son nihai sürüm; v1.2 yalnız ilk kamu taslağı. 23 Aralık 2026."
+  },
+  {
+   "alinti": "Rehber modeli kurmanın en yaygın yolu olarak **veri akış diyagramını (data flow diagram, DFD)** verir",
+   "kaynak": "https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html",
+   "durum": "dogrulandi",
+   "bulgu": "Sistem modelleme bölümü DFD'yi, 'denebilir ki' kaydıyla, en yaygın yaklaşım sayıyor ve beş öğeyi istiyor. 23 Aralık 2026."
+  },
+  {
+   "alinti": "Microsoft çalışanlarının geliştirdiği, altı tehdit sınıfının baş harflerinden oluşan bir hatırlatıcı",
+   "kaynak": "https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html",
+   "durum": "dogrulandi",
+   "bulgu": "Tehdit belirleme bölümü aynısını yazıyor. Altı sınıfın bozduğu özellikler de tabloyla tutuyor. 23 Aralık 2026."
+  },
+  {
+   "alinti": "Dosyanın gerçek türünü adı değil, ilk baytlarındaki biçim imzası, yani **sihirli bayt (magic bytes)** söyler.",
+   "kaynak": "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html",
+   "durum": "yanlis",
+   "bulgu": "File Signature Validation bölümü imzanın tek başına kullanılmamasını, atlatmanın yaygın ve kolay olduğunu söylüyor. ASVS 5.2.2 de sihirli baytı yöntemlerden yalnız biri sayıyor. İki biçimli deney dosyası bunu gösterdi. 23 Aralık 2026."
+  },
+  {
+   "alinti": "güvenilmeyen verinin seri dışına çıkarılmasını, ham dosya ya da ikili veri ayrıştırmayı, dinamik kod çalıştırmayı ve doğrudan bellek işlemeyi",
+   "kaynak": "https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x24-V15-Secure-Coding-and-Architecture.md",
+   "durum": "dogrulandi",
+   "bulgu": "V15.1'in açıklaması aynı dört işlemi ve ele geçirme riskini yazıyor. 5.0.0 hâlâ son kararlı sürüm. 23 Aralık 2026."
+  },
+  {
+   "alinti": "görüntüyü çözüp yeniden kodlamak her kötü içeriği temizlemez ve görüntü işleyicinin kendisi de güvenilmeyen girdi işler",
+   "kaynak": "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html",
+   "durum": "dogrulandi",
+   "bulgu": "Dosya içeriği bölümünde aynı uyarı var; kaynak sınırı ve yalıtım öneriliyor, ayrıntı için yeni dönüştürme rehberine gönderiliyor. 23 Aralık 2026."
+  },
+  {
+   "alinti": "rehberde dört cevapla verilir: azaltmak, ortadan kaldırmak, aktarmak ya da kabul etmek",
+   "kaynak": "https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html",
+   "durum": "dogrulandi",
+   "bulgu": "Cevap bölümü aynı dört seçeneği sayıyor. 23 Aralık 2026."
+  },
+  {
+   "alinti": "Girdi sayısı ve açılmış boyut açmadan önce; piksel sayısı başlıktan | `v5.0.0-5.2.3` (L2), `v5.0.0-5.2.6` (L3)",
+   "kaynak": "https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x14-V5-File-Handling.md",
+   "durum": "dogrulandi",
+   "bulgu": "Yazıdaki dokuz kimliğin numarası ve seviyesi ham metinle tutuyor: 5.2.2 L1, 5.2.3 L2, 5.2.6 L3, 5.3.2 L1, 8.4.1 L2, 15.1.3 L2, 15.1.5 L3, 15.2.2 L2, 15.2.5 L3. Eşlemede yalnız 5.2.2'nin DOCX için karşılandığı doğru değil (ilk boşluk). 23 Aralık 2026."
+  },
+  {
+   "alinti": "amaç, uygulamanın bir parçasını ele geçiren saldırganın oradan başka bir yere geçmesini geciktirmek ve caydırmaktır",
+   "kaynak": "https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x24-V15-Secure-Coding-and-Architecture.md",
+   "durum": "dogrulandi",
+   "bulgu": "15.2.5 (L3): yalıtılmış ortam, kapsülleme, konteyner ya da ağ düzeyinde ayırma örnek olarak sayılıyor, amaç aynı. Gereksinim 'riskli bileşen' sayılan üçüncü taraf kütüphaneleri de kapsıyor; dönüştürücü kütüphane için anılabilir. 23 Aralık 2026."
+  },
+  {
+   "alinti": "Bazı biçimler dışarıdaki bir kaynağa ya da yerel bir dosyaya başvurabilir",
+   "kaynak": "https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Document_and_Media_Rendering_Cheat_Sheet.html",
+   "durum": "dogrulandi",
+   "bulgu": "Yazıda kaynağı yok; 26 Kasım 2026'da eklenen rehber ofis belgelerinin dış adrese ve yerel dosyaya bağlanabildiğini, bağlanan dosyanın çıktıya girebildiğini yazıyor. 23 Aralık 2026."
+  },
+  {
+   "alinti": "tarayıcı baytları bu adresle doğrudan nesne deposuna yazar",
+   "kaynak": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html",
+   "durum": "dogrulandi",
+   "bulgu": "İmzalı adresle doğrudan yükleme böyle çalışıyor. Yazının söylemediği: adres süresi dolana kadar yeniden kullanılabilir ve aynı anahtardaki nesne yenisiyle değişir. 23 Aralık 2026."
+  },
+  {
+   "alinti": "PNG belirtimine göre ilk sekiz bayt imzadır, ilk parça IHDR'dir ve genişlik ile yükseklik onun ilk iki dört baytlık alanıdır",
+   "kaynak": "https://www.rfc-editor.org/rfc/rfc2083.txt",
+   "durum": "dogrulandi",
+   "bulgu": "RFC 2083 imzanın sekiz baytını, IHDR'ın ilk parça olduğunu ve genişlik ile yüksekliğin dörder bayt olduğunu yazıyor. W3C'nin PNG kaynak deposundaki metin aynı. 23 Aralık 2026."
+  },
+  {
+   "alinti": "Portable Network Graphics (PNG) Specification (Third Edition)*. W3C Recommendation, 24 Haziran 2025.",
+   "kaynak": "https://www.w3.org/TR/2025/REC-png-3-20250624/",
+   "durum": "dogrulanamadi",
+   "bulgu": "Sayfa komut satırından 403 verdi, aşılmaya çalışılmadı. Editör adları W3C'nin PNG kaynak deposundaki listeyle tutuyor; yayın tarihi yalnız adresin içindeki tarihten okunuyor. 23 Aralık 2026."
+  },
+  {
+   "alinti": "üzerinde anlaşılan azaltımlar test edilebiliyor mu, gereksinimlerin başarısı ya da başarısızlığı ölçülebiliyor mu?",
+   "kaynak": "https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html",
+   "durum": "dogrulandi",
+   "bulgu": "Gözden geçirme listesinin son maddesi. Listenin ilk maddesi diyagramın sistemi doğru yansıtıp yansıtmadığını soruyor. 23 Aralık 2026."
+  },
+  {
+   "alinti": "Rehber bomba denemesini ancak riskler değerlendirilip yazılı onay alındıktan sonra yapmayı şart koşar",
+   "kaynak": "https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/10-Business_Logic_Testing/09-Test_Upload_of_Malicious_Files/",
+   "durum": "dogrulandi",
+   "bulgu": "Zip Bombs bölümü yazılı onayı ve otomatik ölçeklenen bulutta artan maliyeti yazıyor; dizin geçişi ve zararlı içerik aynı sayfada. v4.2 hâlâ kararlı sürüm. 23 Aralık 2026."
+  },
+  {
+   "alinti": "tek bir teslim yerine sürekli iyileştirme ve bir güvenlik ya da mahremiyet fotoğrafı yerine bir anlayış yolculuğu",
+   "kaynak": "https://www.threatmodelingmanifesto.org/",
+   "durum": "dogrulandi",
+   "bulgu": "Beş değerin üçüncüsü ve beşincisi. 23 Aralık 2026."
+  },
+  {
+   "alinti": "tek bir ideal görünüm yoktur, birden çok temsil farklı sorunları aydınlatır",
+   "kaynak": "https://www.threatmodelingmanifesto.org/",
+   "durum": "dogrulandi",
+   "bulgu": "Kaçınılacak kalıplardan 'Perfect Representation'. 23 Aralık 2026."
+  }
+ ],
+ "kaliplar": [
+  {
+   "tur": "giris_hatirlatmasi",
+   "yer": "Önizleme işçisi neye güveniyor?, ilk cümle",
+   "alinti": "Belge paylaşım servisinin hata yollarını incelediğimiz çok kiracılı ürüne yeni bir özellik ekleniyor",
+   "karar": "kalsın",
+   "neden": "Tek yan cümlede aynı ürünü geri çağırıp doğrudan yeni özelliğe geçiyor; uzun bir hatırlatma değil."
+  },
+  {
+   "tur": "giris_hatirlatmasi",
+   "yer": "Dört soru ve sınırın tanımı, son paragrafın başı",
+   "alinti": "yerden geçtiği nokta demiş ve onu alışılmadık bir yerde, kanıtın kapsamında bulmuştuk. Şimdi tanımı biçimselleştirebiliriz.",
+   "karar": "kısalsın",
+   "neden": "Tanım için ilk yazının yalnız tanım kısmı gerekli; sınırın orada nerede bulunduğu ve 'Şimdi tanımı biçimselleştirebiliriz' duyurusu bir şey eklemiyor. Tek yan cümle, hemen ardından CWE-501'in çizgisi yeter."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Dört soru ve sınırın tanımı, 1. paragrafın sonu",
+   "alinti": "Yazının geri kalanı bu dört soruyu sırayla önizleme hattına soruyor.",
+   "karar": "çıksın",
+   "neden": "Üç bölüm başlığı soruların kendisi, üçüncü soru da bölümünün ilk cümlesinde adıyla geçiyor; okur sırayı zaten görüyor."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Önizleme işçisi neye güveniyor?, son paragraf",
+   "alinti": "Bu yazının sorusu, bu karışıklığın kod yazılmadan önce, tasarım incelemesinde nasıl yakalanacağı.",
+   "karar": "kısalsın",
+   "neden": "Soru gerekli, 'bu yazının sorusu' çerçevesi değil. Sonraki cümleyle birleşir: 'Bu karışıklığı kod yazılmadan, tasarım incelemesinde yakalayan yöntemin adı tehdit modelleme.'"
+  },
+  {
+   "tur": "kutu",
+   "yer": "Ne ters gidebilir: sınır geçişlerinde STRIDE, HMAC sorusu",
+   "alinti": "Bu öneri hangi tehdidi kapatır, hangisini olduğu gibi bırakır?",
+   "karar": "anlatının içine taşınsın",
+   "neden": "Yazının en iyi düşünme anı; soru ve öneri kalmalı. 'Teşhis et' etiketi ile 'İyi bir cevap … Zayıf cevap' değerlendirmesi okura sınavda olduğunu hissettiriyor. Öneri bir ekip arkadaşının sözü olarak metinde dursun, cevap 'mesajı kim yazdı ve mesajın alanlarını kim seçti' ayrımına doğrudan insin."
+  },
+  {
+   "tur": "kutu",
+   "yer": "Tehditten gereksinime ve teste, 30 saniyelik geri dönüş sorusu",
+   "alinti": "Bu tasarım hangi güvenlik özelliğini, hangi anda kaybeder?",
+   "karar": "anlatının içine taşınsın",
+   "neden": "Senaryo değerli: korumayı arıza anında, saldırganın tetikleyebildiği bir koşulda kaldırıyor. Kutu biçimi ve 'İyi bir cevap … Zayıf cevap' dili çıksın; 'sorun süre değil, geri dönüşü kimin tetikleyebildiği' cümlesi sonuç olarak kalsın."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Giriş 3. paragraf, Dört soru son paragraf, Şekil 1'den sonraki paragraf, kart Güven sınırı maddesi",
+   "alinti": "Sınırı ağ konumu değil, verinin kökeni ve vardığı sürecin yetkisi belirler.",
+   "karar": "kısalsın",
+   "neden": "Ölçüt dört yerde yeniden kuruluyor. Girişte somut hâli, 'Dört soru' bölümünde tanımı kalsın (GS 9 ve GS 11 oraya dayanıyor); kartta yalnız sınırın yeri yeter, genel cümle oradan çıkabilir."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Model değişiklikle birlikte yaşar, 1. paragrafın sonu",
+   "alinti": "A06:2025'in önerisi de modeli değişikliğin konuşulduğu yere, iş kalemlerinin oturumlarına taşımaktır.",
+   "karar": "çıksın",
+   "neden": "Aynı öneri 'Dört soru' bölümünde verildi. Biri yeter; değişiklik anlatısı burada olduğu için öneriyi burada tutup oradakini çıkarmak da olur. Bir önceki kusursuz temsil cümlesi de bayatlama fikrine bir şey eklemiyor, birlikte çıkabilir."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Dört soru ve sınırın tanımı, 2. paragrafın sonu",
+   "alinti": "SSDF v1.1 aynı işi iki uygulamayla ister: PW.1.1 yazılımın güvenlik riskini tehdit modelleme",
+   "karar": "kısalsın",
+   "neden": "Aynı yöntemin üçüncü otoriteden tekrarı; fikre yeni bir adım eklemiyor ve sınır tanımını geciktiriyor. Künyeyle birlikte tek yan cümleye inebilir."
+  },
+  {
+   "tur": "gereksiz_tarihce",
+   "yer": "Ne ters gidebilir: sınır geçişlerinde STRIDE, ilk cümle",
+   "alinti": "Microsoft çalışanlarının geliştirdiği, altı tehdit sınıfının baş harflerinden oluşan bir hatırlatıcı",
+   "karar": "kısalsın",
+   "neden": "Kimin geliştirdiği yöntemi kullanmaya yardım etmiyor; 'altı tehdit sınıfının baş harflerinden oluşan bir hatırlatıcı' yeter."
+  },
+  {
+   "tur": "sirada_ne_var",
+   "yer": "Sırada ne var",
+   "alinti": "Sınırı çizdik ve her geçişe bir karar ile bir test bağladık. Ama aynı kod iki ortamda farklı davranabilir",
+   "karar": "kısalsın",
+   "neden": "Köprü iyi ve GS 4'ün girişine tam oturuyor: aynı kod, iki ortam, açık kalan hata ayıklama ucu. Özetleyen ilk cümle ile sıradaki yazının ne yapacağını anlatan son cümle çıksın; soru ve iki örnek kalsın."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Karar kartı",
+   "alinti": "Mesaj yalnızca sunucunun ürettiği belge kimliğini taşır; işçi kiracıyı, anahtarı ve beklenen türü veritabanından",
+   "karar": "kalsın",
+   "neden": "Kart serinin tasarım incelemesinde tek başına kullanılan aracı; gövdeyi yinelemesi işinin parçası. Yalnız Negatif test maddesindeki `../` yanlışı düzeltilmeli."
+  }
+ ],
+ "sekiller": [
+  {
+   "ad": "onizleme-veri-akisi.svg",
+   "ogrettigi": "Baytların API'ye uğramadan depoya, oradan işçiye ve aynı süreçteki dönüştürücüye gittiğini; API'nin yalnız beyanı gördüğünü ve tasarımın görmediği sınırın işçinin girişinde olduğunu.",
+   "kusur": "Vurgulu sınır yalnız işçinin sol yanında; kuyruktan gelen 5 numaralı akış onu kesmiyor, oysa metin ve tablo 4–5'i sınır geçişi sayıyor. Veritabanı, yükleme bitti bildirimi ve önizlemenin sunulması çizilmemiş. 2 ve 7 numaralı akışlar sınır kesiyor ama hiç sorulmuyor."
+  },
+  {
+   "ad": "once-sonra-isci-siniri.svg",
+   "ogrettigi": "Düzeltmenin iki parçasını yan yana: mesajdan kullanıcının beyanı çıkıyor, kimlik bilgisini tutan süreç ile dosyayı ayrıştıran süreç birbirinden ayrılıyor.",
+   "kusur": "'Güven sınırı 2' var, 1 çizilmemiş. 'Dosyanın kendisi' güvenilen veritabanıyla aynı işaret ve renkte. Vurgu rengi göstergede beyan, resimde bayt ve dönüştürücü anlamında. Dönen PNG olağan renkte, oysa kart onu güvenilmeyen veri sayıyor."
+  }
+ ],
+ "iyi_calisan": [
+  "Açılış: tasarım belgesinin tek cümlesi ile o cümleyi sadakatle uygulayan kodun yan yana gelmesi. Kusurun kodda değil belgede olduğu, yöntem anlatılmadan görünüyor.",
+  "Mesajın dört alanını tek tek 'bunu kim verdi' diye ayıran paragraf; güven sınırı ölçütünü tanımdan önce örnekte kuruyor.",
+  "Sınırın yerini veren iki soru. Sözcükleri korunmalı, GS 9 ve GS 11 onlarla geri çağırıyor; yanına yalnız okunuş cümlesi eklenmeli.",
+  "'Beyan doğrulandı, içerik hiç görülmedi' ve 'Bir sınırı geçmiş veri kendi sistemimizin içinde dolaşırken güvenilir hâle gelmez' cümleleri: diyagramdan çıkan sonucu kısa ve doğru söylüyor.",
+  "Hata kenarının diyagrama alınması ve zehirli mesajla bütün kiracılara etkisinin bağlanması; hata yolu yazısını ilerletiyor.",
+  "HMAC tartışmasındaki ayrım: mesajı kim yazdı, mesajın alanlarını kim seçti. İmzalı mesajda karışıklığın aynen durduğu doğru ve akılda kalıcı.",
+  "Son sütunu negatif test olan tablo ve 'testi yazılamayan satır henüz bir karar değildir' ölçütü.",
+  "Zip dizinindeki sayıların da beyan olduğu, bu yüzden denetimin yalnız ön eleme sayıldığı. Deneyle doğrulandı; aynı akıl yürütme imza ve PNG başlığı için de kullanılmalı.",
+  "Kendi üretilmiş sayılar: hepsi yeniden üretildi ve tuttu (61.287; 1.027; 1 MB; 388.871; 400 MB ve 1,6 GB).",
+  "Yalıtım dolduğunda işçide dönüştürme önerisi: korumanın tam da saldırganın tetikleyebildiği anda kalkması. Fail-open'ın mimarideki karşılığı olarak güçlü bir örnek.",
+  "İşçi kodu ile test bloğu birbiriyle tutarlı; aynen çalıştırıldığında 6 testin 6'sı geçiyor, dış nesneler dar biçimde bildirilince tür denetimi de temiz. Durumun ancak önizleme kalıcı olduktan sonra değişmesi doğru sıra.",
+  "'Kapı tehdit bulmaz. Tehdidi insanlar bulur' ayrımı ve değişiklik açıklamasındaki tek soru; ekip bunu ertesi gün kullanabilir.",
+  "Yalıtımın ele geçirilmeyi önlemediğini, etkisini sınırladığını açıkça söylemesi; ASVS seviyelerini satır satır vermesi.",
+  "Yapay merak cümlesi yok; geçişlerin çoğu bir gözlemden ya da örnekten doğuyor."
+ ],
+ "ozet_notu": {
+  "cekirdek": [
+   "Bir veriyi güvenilir yapan geldiği kanal değil, onu kimin seçtiğidir. Kuyruktaki mesajı kendi API'miz yazmış olabilir; içindeki dosya adını, tür beyanını ve gösterdiği baytları yine kullanıcı seçmiştir.",
+   "Güven sınırının yerini iki soru bulur: bu veriyi kim seçti ve vardığı süreç kandırılırsa neye dokunabilir? Herhangi bir kullanıcının dosyası bütün kiracılara yetkili bir işçiye varıyorsa sınır iç ağın kenarında değil, işçinin girişindedir.",
+   "Bunu kod yazılmadan görmenin yolu akışları çizmektir. Çizim, tarayıcının baytları imzalı bir adresle doğrudan depoya yazdığını, yani API'nin yalnız beyanı gördüğünü gösterir. Sonra her sınır geçişinde ne ters gidebilir diye sorulur (STRIDE'ın altı sorusu), her tehdide bir cevap verilir ve azaltma cevabı düşebilen bir teste bağlanır.",
+   "Düzeltmenin birinci parçası: mesaj yalnız sunucunun ürettiği belge kimliğini taşır, işçi kiracıyı ve anahtarı kendi kaydından bulur. Mesaj böylece yetki taşımaz; sahte bir mesaj en çok bekleyen bir önizlemeyi başlatır.",
+   "İkinci parça: dosyanın biçim imzası, arşiv dizini ve görüntü başlığı da dosyayı hazırlayanın sözüdür. Bunlara bakmak ucuz bir ilk süzgeçtir ve yalnız en dış katmanı görür. Asıl koruma, dosyayı ayrıştıran kodu kimlik bilgisi ve ağı olmayan, belleği ve süresi sınırlı bir yalıtımda çalıştırmaktır.",
+   "Yalıtım yanıt vermezse önizleme bekler. Dosyayı işçinin kendi sürecinde dönüştürmek, sınırı saldırganın havuzu doldurarak seçebildiği anda kaldırır.",
+   "Model yalnız çizilmiş akışları kapsar ve değişiklikle eskir; yeni bir akış, depo ya da yetki getiren değişiklik modeli de aynı anda günceller."
+  ],
+  "ornek": "Önizleme işçisi ve HMAC önerisi. Ekip, API mesajı imzalarsa girdinin güvenilir olacağını söylüyor. API, kullanıcının `../` taşıyan dosya adını da sadakatle imzalar; imza doğrulanır, işçi yine yanlış yolu kurar. İmza mesajı kimin yazdığını söyler, alanlarını kimin seçtiğini söylemez. Bu tek örnek hem ölçütü hem düzeltmeyi (mesajda yalnız sunucunun ürettiği kimlik) taşıyor; HMAC adı geçerse yaptığı iş yan cümleyle söylenmeli.",
+  "sinir": "Çizilmemiş bir akış için yöntem bir şey söylemez, testler de yalnız modele girmiş tehditleri sınar. Yalıtım ayrıştırıcının ele geçirilmesini önlemez, etkisini sınırlar. Ön eleme iç içe içeriği görmez. Veriyi seçen ile işleyen aynı yetkiyi taşıyorsa, örneğin kendi hazırladığın dosyayı kendi hesabınla işliyorsan, korunacak bir yetki farkı yoktur.",
+  "sonrakine_birak": "Modelde kapalı diye yazılmış bir ayarın üretimde gerçekten kapalı olup olmadığı. Özet yalnız soruyu bırakabilir: karar doğru yazıldıysa aynı kod neden iki ortamda farklı davranır? Eksik ya da yanlış yazılmış ayarın hangi yöne düştüğü, açılışta doğrulama ve yapılandırma kayması GS 4'ün cevabıdır; burada verilmemeli."
+ },
+ "engeller": [
+  "https://www.w3.org/TR/2025/REC-png-3-20250624/ komut satırından 403 verdi, aşılmaya çalışılmadı. Teknik iddia RFC 2083 ve W3C'nin PNG kaynak deposuyla doğrulandı; künyedeki yayın tarihi sayfanın kendisinden doğrulanamadı.",
+  "GitHub API kota nedeniyle 403 verdi; sürüm bilgileri HTML sayfalarından ve ham dosyalardan okundu.",
+  "Gerçek bir nesne deposu, kuyruk ve yalıtım ortamı kurulmadı. Depo davranışı (yeniden yazma, `../` taşıyan anahtar) sağlayıcı belgelerine, kuyruk ve sandbox davranışı kendi taklitlerime dayanıyor; yazıdaki `sandbox.convert` soyut olduğu için yalıtımın kendisi sınanmadı.",
+  "CWE 4.21'in yayın tarihi bulunamadı; künyenin 21 Ekim 2026'da güncel olup olmadığı kesin değil. 15 Ekim 2026 arşiv kopyası 4.20 gösteriyor.",
+  "Yazı 8'in reflog süresi ve yazı 9'un 'onay bir insanın baktığını kanıtlar' borcu bu haritaya alınmadı; onları başka bir oturum düzeltiyor.",
+  "Güvenlik filtresi hiçbir bölümü kesmedi."
+ ]
+}

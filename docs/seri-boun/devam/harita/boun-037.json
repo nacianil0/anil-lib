@@ -1,0 +1,1229 @@
+{
+ "seri": "boun",
+ "sira": 37,
+ "slug": "bilgisayar-organizasyonu-osnin-altindaki-makine",
+ "fikir": "Aynı sayıda işlem yapan iki program çok farklı sürelerde bitebilir, çünkü bir bellek erişiminin fiyatını verinin o anda hangi katta durduğu belirler; orada bulunup bulunmayacağı da verinin boyutuna ve hangi sırayla gezildiğine bağlıdır.",
+ "gecersiz_kilan": "Veri bütünüyle en yakın önbelleğe sığıyorsa gezme sırası süreyi değiştirmez; girdi, iki yöntemin eşitlendiği boyu çok aştığında da sonucu gezme sırası değil büyüme hızı belirler.",
+ "soru": "Aynı sayıda toplama yapan iki döngüden biri neden ötekinden birkaç kat geç biter ve bunu koda bakarak nasıl hesaplarsın?",
+ "cevap": "İşlemci veriyi 64 baytlık satırlar hâlinde getirip küçük, hızlı bir kopyada tutar; sırayla gezen döngü getirdiği satırın tamamını kullanır, sıçrayan döngü her adımda belleğe iner. Ortalama erişim süresi, hızlı katın süresine ıska oranı ile alttaki katın ortalamasının çarpımı eklenerek bulunur; işlem sayısı aynı kalsa da bu ortalama değişir.",
+ "terimler": [
+  {
+   "terim": "saat çevrimi, çevrim (clock cycle)",
+   "is": "İşlemcinin işini adımladığı saatin iki vuruşu arasındaki süre; yazının bütün sayıları bu birimle verilir. Bugün tanımsız kullanılıyor, burada açılmalı.",
+   "kritik": true
+  },
+  {
+   "terim": "önbellek (işlemcinin önbelleği, cache)",
+   "is": "Son kullanılan verinin kopyasını işlemcinin yanında tutar; aynı veri ya da komşusu yeniden istenince belleğe inmeyi önler. Bugün tanımsız geçiyor, BOUN 38 ve 40 buna dayanıyor.",
+   "kritik": true
+  },
+  {
+   "terim": "bellek hiyerarşisi (memory hierarchy)",
+   "is": "Küçük ve hızlı katları işlemcinin yanına, büyük ve yavaş katları uzağına koyan düzen; yakındaki kat, uzaktakinden son gelen verinin kopyasını tutar.",
+   "kritik": true
+  },
+  {
+   "terim": "statik bellek (SRAM)",
+   "is": "Değeri altı transistörlük bir devrede tutan, hızlı okunan ama çok yer kaplayan bellek; önbellekler bundan yapılır.",
+   "kritik": false
+  },
+  {
+   "terim": "dinamik bellek (DRAM)",
+   "is": "Değeri küçük bir yük olarak tutan, ucuz ve sıkışık ama yavaş okunan bellek; ana bellek bundan yapılır.",
+   "kritik": false
+  },
+  {
+   "terim": "tazeleme (refresh)",
+   "is": "Sızan yük kaybolmasın diye dinamik bellek hücresinin düzenli aralıklarla yeniden yazılması.",
+   "kritik": false
+  },
+  {
+   "terim": "önbellek satırı (cache line)",
+   "is": "Bellek ile önbellek arasında tek seferde taşınan birim, x86-64'te 64 bayt; bir bayt isteyince komşularının da gelmesini sağlar.",
+   "kritik": true
+  },
+  {
+   "terim": "ıska cezası (miss penalty)",
+   "is": "Aranan veri bir katta yokken alttaki kata inmenin eklediği süre. Metin adını kullanıyor, ne olduğunu söylemiyor.",
+   "kritik": false
+  },
+  {
+   "terim": "iki katlı ortalama erişim süresi (AMAT)",
+   "is": "Bir katın ıska cezası yerine alttaki katın kendi ortalamasını koyar; kaç kat olursa olsun aynı kuralla hesaplanır.",
+   "kritik": true
+  },
+  {
+   "terim": "konum (offset)",
+   "is": "Adresin en alt bitleri; istenen baytın satırın içindeki yerini verir.",
+   "kritik": false
+  },
+  {
+   "terim": "etiket (tag)",
+   "is": "Adresin üst bitleri; aynı yere düşebilen satırlardan hangisinin orada durduğunu ayırt ettirir.",
+   "kritik": false
+  },
+  {
+   "terim": "önbellek kümesi ve indis (cache set, index)",
+   "is": "Bir satırın gidebileceği yerlerin grubu; hangi grup olduğunu adresin ortadaki bitleri, yani indis seçer.",
+   "kritik": false
+  },
+  {
+   "terim": "doğrudan eşlemeli önbellek (direct-mapped)",
+   "is": "Her satıra tek bir yer veren düzen; aramayı tek karşılaştırmaya indirir ama aynı yere düşen satırlar birbirini atar.",
+   "kritik": false
+  },
+  {
+   "terim": "kümeli çağrışımlı önbellek (set-associative)",
+   "is": "Her satıra birkaç yer veren düzen; birkaç karşılaştırma karşılığında çakışmaların çoğunu önler.",
+   "kritik": false
+  },
+  {
+   "terim": "kapasite ıskası (capacity miss)",
+   "is": "Daha önce gelmiş bir verinin, önbellek kullanılan verinin tamamına yetmediği için atılmış olmasından doğan ıska.",
+   "kritik": true
+  },
+  {
+   "terim": "çakışma ıskası (conflict miss)",
+   "is": "Aynı boyda ama her satırın her yere konabildiği bir önbellekte isabet edecekken, gidebileceği yer sınırlı olduğu için atılmış satıra dönünce olan ıska.",
+   "kritik": true
+  },
+  {
+   "terim": "komut başına çevrim (CPI)",
+   "is": "Bir programın komut başına ortalama kaç saat çevrimi harcadığı; bellek beklemeleri bu sayıyı büyütür.",
+   "kritik": true
+  },
+  {
+   "terim": "boru hattı (pipeline)",
+   "is": "Komutları aşamalara bölüp üst üste yürütmek; tek bir komutu hızlandırmaz, birim zamanda biten komut sayısını artırır.",
+   "kritik": false
+  },
+  {
+   "terim": "dal kestirimi (branch prediction)",
+   "is": "Koşul hesaplanmadan sıradaki komutları tahmin edip onlara başlamak; tahmin yanlışsa o iş atılır. Bugün açıklanmıyor.",
+   "kritik": false
+  },
+  {
+   "terim": "birleşimsel devre (combinational circuit)",
+   "is": "Çıkışı yalnız o anki girdiye bağlı devre; iki saat vuruşu arasındaki hesabı yapar, değer saklamaz. Bugün yalnız adı geçiyor.",
+   "kritik": false
+  },
+  {
+   "terim": "gecikme ve bant genişliği (latency, bandwidth)",
+   "is": "İlki istenen verinin gelmesine kadar geçen süre, ikincisi saniyede taşınan bayt; biri artarken öteki yerinde kalabilir. Bugün ayrılmıyor, BOUN 27 açıklamayı buraya bırakıyor.",
+   "kritik": true
+  },
+  {
+   "terim": "TLB kapsamı (TLB reach)",
+   "is": "TLB'deki girdi sayısı ile sayfa boyutunun çarpımı; çevirisi hazır bulunan bellek miktarını verir.",
+   "kritik": false
+  }
+ ],
+ "dayandigi_terimler": [
+  {
+   "terim": "RAM modeli",
+   "nerede": "BOUN 9 (Karmaşıklık)"
+  },
+  {
+   "terim": "zamansal ve uzamsal yerellik",
+   "nerede": "BOUN 32, “Erişim çok yavaş: TLB”"
+  },
+  {
+   "terim": "isabet, ıska",
+   "nerede": "BOUN 32, “Erişim çok yavaş: TLB”"
+  },
+  {
+   "terim": "TLB, tam çağrışımlı",
+   "nerede": "BOUN 32, “Erişim çok yavaş: TLB”"
+  },
+  {
+   "terim": "sayfa, çerçeve, sayfa tablosu, iç parçalanma",
+   "nerede": "BOUN 32"
+  },
+  {
+   "terim": "ortalama bellek erişim süresi (AMAT)",
+   "nerede": "BOUN 33, “Bellek doluysa: değiştirme ve ölçüt”"
+  },
+  {
+   "terim": "zorunlu ıska",
+   "nerede": "BOUN 33, “Optimal, FIFO, LRU”"
+  },
+  {
+   "terim": "çalışma kümesi",
+   "nerede": "BOUN 33 (sayfalar için)"
+  },
+  {
+   "terim": "kirli (değişmiş ama geri yazılmamış)",
+   "nerede": "BOUN 33'te sayfa için “kirli bit”; buradaki “kirli satır” açıklamasız geçiyor"
+  },
+  {
+   "terim": "kesişim noktası",
+   "nerede": "BOUN 17"
+  },
+  {
+   "terim": "iş ve açıklık",
+   "nerede": "BOUN 24"
+  },
+  {
+   "terim": "bağlam anahtarı",
+   "nerede": "BOUN 27"
+  },
+  {
+   "terim": "çekirdek yığını",
+   "nerede": "BOUN 26 ve 27"
+  },
+  {
+   "terim": "Boolean ifadesi, kapı, sadeleştirme, devrenin derinliği",
+   "nerede": "BOUN 8"
+  },
+  {
+   "terim": "blok sayma",
+   "nerede": "BOUN 12, “Model değişiyor: blok, disk ve B-ağacı”"
+  },
+  {
+   "terim": "çevrim (işlemci saatinin çevrimi)",
+   "nerede": "acilmamis: BOUN 27 ve 29 tanımlamadan kullanıyor, BOUN 27'nin haritası açıklamayı bu yazıya bırakıyor; BOUN 23 ve 25'te aynı sözcük graftaki döngünün adı"
+  },
+  {
+   "terim": "önbellek (işlemcinin kendi önbelleği)",
+   "nerede": "acilmamis: genel fikir BOUN 32 ve 33'te var; işlemci önbelleğini BOUN 9, 10 ve 28 tanımlamadan anıyor, burada da tanımsız geçiyor"
+  },
+  {
+   "terim": "yazmaç",
+   "nerede": "acilmamis: BOUN 26 ve 27 tanımlamadan kullanıyor; 27'nin haritası tanımı oraya koymayı öneriyor"
+  },
+  {
+   "terim": "birleşimsel devre",
+   "nerede": "acilmamis (BOUN 8 kapıları anlatıyor, bu adı kullanmıyor)"
+  },
+  {
+   "terim": "dal, dal kestirimi",
+   "nerede": "acilmamis (BOUN 28'de yalnız “dal öngörücüleri” adı var)"
+  },
+  {
+   "terim": "bellek bant genişliği, “bellek yoğun”",
+   "nerede": "acilmamis (BOUN 27 adını anıp açıklamayı bu yazıya bırakıyor)"
+  },
+  {
+   "terim": "karşılaştırıcı",
+   "nerede": "acilmamis"
+  },
+  {
+   "terim": "transistör, kondansatör, sözcük hattı, geri beslemeli devre",
+   "nerede": "acilmamis"
+  }
+ ],
+ "gonderme_yapanlar": [
+  {
+   "yazi": "BOUN 1 (seri haritası)",
+   "ne_ariyor": "Faz E'de “bilgisayar organizasyonu”nu destekleyici temel olarak sayıyor.",
+   "korunacak_yer": "Konunun adı. BOUN 1'in haritası bu yazıyı “işletim sistemleri konularının altındaki makine” diye tanıtmayı öneriyor; giriş bununla tutsun."
+  },
+  {
+   "yazi": "BOUN 27 (Süreçler ve İş Parçacıkları)",
+   "ne_ariyor": "Ousterhout'un gözleminin donanım tarafı ve bağlam anahtarının çevrim olarak neden ucuzlamadığı. Buraya “Bellek hiyerarşisi makalesi” diyor.",
+   "korunacak_yer": "Bağlam anahtarı paragrafı ve 6 mikrosaniye = 1.200 çevrim. İkinci sayı iki yazıda aynı anda değişmeli: 27'nin haritası 3,8 mikrosaniye = 7.600 çevrimi öneriyor."
+  },
+  {
+   "yazi": "BOUN 36 (Olasılık ve İstatistik)",
+   "ne_ariyor": "Kapanışında üç soruyu buraya bırakıyor: bağlam anahtarı neden çevrim cinsinden ucuzlamıyor, TLB neden bir önbellek, sayfa boyutunun iki yönlü takası.",
+   "korunacak_yer": "Birinci ve üçüncünün cevabı. İkincinin cevabı BOUN 32'de zaten var; burada paragraf kısalırsa 36'nın kapanışı da aynı turda düzelsin."
+  },
+  {
+   "yazi": "BOUN 38 (C ve Bellek)",
+   "ne_ariyor": "“Önceki makalenin çevrim tablosu”: isabet 3, ıska 240 çevrim ve 64 baytlık satır. Dizi ile bağlı listenin 13,5 katlık farkı bunlarla hesaplanıyor.",
+   "korunacak_yer": "3 ve 240 sayıları ile 64 bayt; değişirlerse 38'deki tablo da bozulur. 38 ıskayı 240 sayıyor, buradaki formül 3 + 240 = 243 veriyor. Oran değişmiyor (7,4 kat), ama fark bir kez söylensin."
+  },
+  {
+   "yazi": "BOUN 39 (Veritabanları)",
+   "ne_ariyor": "“Sabitler büyüyünce kesişim noktası kayar” sözü. Asimptotik analiz yazısına yorulmuş ama söz orada değil, burada geçiyor.",
+   "korunacak_yer": "Kesişimin n = 20'den 1.600'e kayması ve “kesişim noktası kayar” ifadesi."
+  },
+  {
+   "yazi": "BOUN 40 (Sözlü Anlatım Provası)",
+   "ne_ariyor": "“Aynı sayıda işlem yapan iki döngü arasında büyük farklar çıkabiliyor” sonucunu burada gördüğümüzü söylüyor.",
+   "korunacak_yer": "Bugün yarım karşılık var: tabloda aynı komut sayılı üç senaryo duruyor, döngü yok. Satır satır ve sütun sütun toplama eklenince gönderme tam tutar."
+  },
+  {
+   "yazi": "BOUN 41 (Kapanış)",
+   "ne_ariyor": "Birleşimsel devrelerin Boole ifadeleri olduğu cümlesi; ayrıca Üç C'nin adları ve hangisinin işletim sisteminin sayfa önbelleğinde bulunmadığı.",
+   "korunacak_yer": "Boole cümlesinin düzeltilmiş hâli, üç ıska türü ve sayfa önbelleğinde çakışma ıskası olmadığı."
+  }
+ ],
+ "gondermeler": [
+  {
+   "hedef": "BOUN 9",
+   "ne_ariyor": "Her bellek erişimini aynı fiyattan sayan RAM modeli",
+   "hedefte": "var",
+   "not": "BOUN 9 diski “binlerce kat” yavaş diyor, burada beş mertebe, BOUN 33'te yüz bin kat. Hiçbiri aygıtın dönen disk mi SSD mi olduğunu söylemiyor."
+  },
+  {
+   "hedef": "BOUN 12",
+   "ne_ariyor": "Veri diske taşınca modelin bırakılıp blok sayılması",
+   "hedefte": "var",
+   "not": "“Model değişiyor: blok, disk ve B-ağacı”"
+  },
+  {
+   "hedef": "BOUN 32",
+   "ne_ariyor": "Bir adres çevirisinin ek bir bellek erişimi olması",
+   "hedefte": "var",
+   "not": ""
+  },
+  {
+   "hedef": "BOUN 33",
+   "ne_ariyor": "Fiziksel belleğin önbellek sayılması ve AMAT formülü",
+   "hedefte": "var",
+   "not": "Orada AMAT = T_bellek + P_ıska × T_disk. Buradaki sözlü hâli aynı."
+  },
+  {
+   "hedef": "BOUN 32",
+   "ne_ariyor": "Zamansal ve uzamsal yerelliğin tanımı",
+   "hedefte": "var",
+   "not": "Orada bir dizi gezilirken isabet oranı satır satır sayılıyor (%70); burada eksik olan yöntem tam olarak bu."
+  },
+  {
+   "hedef": "BOUN 33",
+   "ne_ariyor": "Zorunlu ıskanın tanımı",
+   "hedefte": "var",
+   "not": "“Optimal, FIFO, LRU” bölümü. Aynı yazı yerelliği olmayan iş yükünde isabeti yalnız boyutun belirlediğini de söylüyor; buradaki “Yerellik yok” satırı bununla çelişiyor."
+  },
+  {
+   "hedef": "BOUN 5",
+   "ne_ariyor": "Küme kavramı (“ilgili değildir” denerek)",
+   "hedefte": "var",
+   "not": "Asıl işe yarayacak kavram da orada: denklik sınıfı. Aynı önbellek kümesine düşen bloklar, küme sayısına göre aynı kalanı verenlerdir."
+  },
+  {
+   "hedef": "BOUN 8",
+   "ne_ariyor": "Boole ifadesini sadeleştirmenin kapı sayısını azaltması",
+   "hedefte": "var",
+   "not": "Yedi kapıdan bire inen örnek ve hızın derinliğe bağlı olduğu orada. Serinin terimi “Boolean cebiri”, burada “Boole” yazıyor; tek ad kullanılsın."
+  },
+  {
+   "hedef": "BOUN 24",
+   "ne_ariyor": "İş ile açıklık ayrımı",
+   "hedefte": "var",
+   "not": "Boru hattı benzetmesi doğru; sayısız kaldığı için işe yaramıyor."
+  },
+  {
+   "hedef": "BOUN 17",
+   "ne_ariyor": "Kesişim noktası",
+   "hedefte": "var",
+   "not": "1000n ile n² örneği."
+  },
+  {
+   "hedef": "BOUN 32",
+   "ne_ariyor": "TLB'nin “son çevirileri saklayan küçük bir donanım yapısı” diye tanıtılmış olması",
+   "hedefte": "kismen",
+   "not": "Tırnak içindeki söz bugün orada yok; 32'nin haritası o cümlenin böyle yazılmasını öneriyor. TLB orada baştan önbellek diye tanıtılıyor, girdi sayısı ve tam çağrışımlı oluşu da veriliyor."
+  },
+  {
+   "hedef": "BOUN 32",
+   "ne_ariyor": "Büyük sayfanın iç parçalanmayı artırması",
+   "hedefte": "var",
+   "not": "Aynı cümle öteki yönü, yani TLB kapsamının genişlemesini de söylüyor; burada yeni olan yalnız sayılar."
+  },
+  {
+   "hedef": "BOUN 27",
+   "ne_ariyor": "Bağlam anahtarının 6 mikrosaniyesi, çevrim hesabı ve gerekçenin donanım yazısına bırakılması",
+   "hedefte": "var",
+   "not": "Ama 27 aynı sayılardan “süre saat hızıyla birlikte kısaldı” sonucunu çıkarıyor; burada ise neden ayak uyduramadığı açıklanıyor."
+  },
+  {
+   "hedef": "BOUN 27",
+   "ne_ariyor": "`fork()`, `exec()` ve `wait()` üçlüsünün ertelenmiş olması",
+   "hedefte": "yok",
+   "not": "Bu üç ad BOUN 27'nin metninde hiç geçmiyor. 27'nin haritası erteleme cümlesinin oraya eklenmesini öneriyor; eklenirse gönderme doğru olur."
+  },
+  {
+   "hedef": "BOUN 33",
+   "ne_ariyor": "Kopyalarken yazmanın hiç açılmamış olması",
+   "hedefte": "var",
+   "not": "Doğru: yalnız kaynakçasında bölüm adı olarak geçiyor."
+  },
+  {
+   "hedef": "BOUN 38",
+   "ne_ariyor": "Adres uzayı düzeni, işaretçinin maliyeti, heap, süreç yaratan çağrılar, kopyalarken yazma",
+   "hedefte": "var",
+   "not": "Beşi de kendi bölümüyle orada."
+  }
+ ],
+ "bosluklar": [
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Kısa tanıtım",
+   "alinti": "Kapanışta üç eski borç ödeniyor: TLB'nin neden bir önbellek olduğu, sayfa boyutunun iki yönlü takası",
+   "sorun": "Kısa tanıtım altı cümle ve yazının bölümlerini sırayla sayıyor. Dayanağı zayıf “altı kat” iddiası ile sahiplik notu da burada yineleniyor.",
+   "kanit": "STANDART.md, 1. bölüm: kısa tanıtım bir iki cümledir ve öğretmez. “Altı kat” için AMAT bölümündeki bulgulara bak.",
+   "oneri": "“Aynı sayıda toplama yapan iki döngüden biri ötekinden birkaç kat geç bitebilir. Farkın nereden geldiğini ve koda bakarak nasıl hesaplanacağını gösterir.” Cevap ve sayılar yazının kendisine kalsın."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "orta",
+   "yer": "Soyutlamanın altına inmek, 3. paragraf",
+   "alinti": "Resmî dayanak da yerinde; bölümün bilgisayar organizasyonu dersinin öğrenme çıktıları arasında hiyerarşik bellek sistemlerinin tasarım ilkeleri",
+   "sorun": "Okur bu dersin sınavın kapsamını belirlediğini anlıyor. Çıktılar doğru aktarılmış, ama CMPE244 yazılı sınavın konu listesinde yok. Bilgisayar organizasyonu listeye yalnız dolaylı giriyor: sayısal tasarım başlığının bağlandığı dersin tanımında adı geçiyor, haftalık planında önbellek de boru hattı da yok.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026): programlamaya giriş; lineer cebir, olasılık ve istatistik; veri yapıları ve algoritmalar, işletim sistemleri, sayısal tasarım, ayrık yapılar. Sayısal tasarımın bağlantısı CMPE142 (https://registration.bogazici.edu.tr/ais/course/7554, dönem 2025/2026-2, durumu “taslak”): tanımda bilgisayar organizasyonu, bellek ve kontrol birimleri; planda birleşimsel devre, ardışıl mantık, yazmaç, veri yolu ve zamanlama. Alıntılanan iki çıktı https://cmpe.bogazici.edu.tr/courses/cmpe244/ sayfasında.",
+   "oneri": "Cümle girişten çıksın; ders çıktıları kaynakçada kalabilir. Sınavla bağı kurmak gerekiyorsa iki cümle yeter: “Bilgisayar organizasyonu sınavın konu listesinde ayrı bir başlık değil. Saat, yazmaç ve birleşimsel devre sayısal tasarım dersinin konusu; bellek hesabı işletim sistemleri ve algoritma analizi sorularında işine yarar.”"
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Neden bir hiyerarşi var, 1. paragraf (aynı eksik 4. paragrafta)",
+   "alinti": "Cevap teknolojide, tasarımda değil. Bellek hücresi iki ayrı biçimde kurulabilir.",
+   "sorun": "İki tür hücre iki katı açıklar, şekildeki beş katı değil. L1 ile L2 aynı tür hücreden yapılır ama biri 3, öteki 14 çevrim sürer. L2'yi yavaşlatan hücresi değil, büyüklüğüdür. “Küçük olduğu için hızlı” fikri hiç söylenmediğinden okur “param olsa bütün belleği L1 hızında yapardım” sonucuna varır.",
+   "kanit": "Drepper, Pentium M tablosunun hemen altı (https://lwn.net/Articles/252125/): yonga üstündeki L2'nin erişim süresinin büyük bölümünü telin kendi gecikmesi oluşturur ve önbellek büyüdükçe bu artar.",
+   "oneri": "Hücre anlatımından sonra şunu ekle: “Hücrenin türü tek başına yetmez. Onlarca kilobaytlık L1 ile bir iki megabaytlık L2 aynı tür hücreden yapılır; L2 yine de daha geç cevap verir, çünkü sinyal büyük bir önbellekte daha uzun yol gider. Parası olan da hem büyük hem hızlı tek bir bellek yapamaz. Bu yüzden katlar vardır.” Bölümün ilk cümlesi de “Cevap iki yerde: hücrenin türünde ve belleğin büyüklüğünde” olsun."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "dusuk",
+   "yer": "Neden bir hiyerarşi var, 2. ve 3. paragraf",
+   "alinti": "sözcük hattı kaldırıldığı anda çıkış hazırdır ve hücre durumunu kendiliğinden korur",
+   "sorun": "Sözcük hattı, erişim hattı ve geri beslemeli devre açıklanmadan geçiyor. Okurun burada bilmesi gereken yalnız şu: biri seçilir seçilmez okunur, ötekinde beklenir.",
+   "kanit": "Sözcük hattı, erişim hattı, transistör ve kondansatör serinin önceki 36 yazısında geçmiyor; “geri besleme” yalnız CPU zamanlama yazısında, kuyruk anlamında var.",
+   "oneri": "“Hücre seçildiği anda değeri okunur” ve “Hücre seçilir, kondansatörün boşalması beklenir” yeter. İki hücrenin karşıtlığı aynen kalsın, bölümün en iyi yeri o."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Neden bir hiyerarşi var, son paragraf; Hiyerarşinin sayıları; Üç eski borç, 4. paragraf",
+   "alinti": "Kaynağın verdiği basit hesap bahsin ne kadar kazandırdığını gösteriyor",
+   "sorun": "Metin boyunca “kaynak”, “bir kaynak”, “çalışma” deniyor ve hiçbirinin adı söylenmiyor. Okur sayının kimin, hangi yılın ölçümü olduğunu öğrenmek için kaynakçaya inmek zorunda.",
+   "kanit": "Drepper ve Ousterhout adları yalnız kaynakçada geçiyor.",
+   "oneri": "İlk geçtikleri yerde adlarıyla an: “Ulrich Drepper'ın 2007 tarihli incelemesi”, “John Ousterhout'un 1990'daki ölçümü”. Sonra “Drepper” demek yeter."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "orta",
+   "yer": "Neden bir hiyerarşi var, son paragraf (ilk geçtiği yer)",
+   "alinti": "ana bellek erişimi 200 çevrim, önbellek erişimi 15 çevrim olsun",
+   "sorun": "Yazının bütün sayıları çevrimle veriliyor, çevrimin ne olduğu ise hiçbir yerde yazmıyor. Okur 240 çevrimin kaç nanosaniye ettiğini ve saat hızlanınca neden büyüdüğünü çıkaramaz; frekans ve bağlam anahtarı açıklamaları bu yüzden havada kalır. İşlemci önbelleğinin ne tuttuğu da söylenmiyor.",
+   "kanit": "Önceki 36 yazıda arama: BOUN 23 ve 25'te “çevrim” graftaki döngü, BOUN 27 ve 29'da işlemci çevrimi ama tanımsız. 3 GHz'de bir çevrim üçte bir nanosaniye, 240 çevrim 80 nanosaniye.",
+   "oneri": "Buraya iki tanım koy: “İşlemci işini bir saatin vuruşlarıyla yapar; iki vuruş arasına saat çevrimi, kısaca çevrim (clock cycle) denir. 3 GHz'lik bir işlemcide bir çevrim nanosaniyenin üçte biridir.” Ve: “Önbellek, son kullanılan verinin kopyasını işlemcinin yanında tutan küçük, hızlı bellektir; neyin duracağını donanım seçer.” Graf yazılarındaki çevrimle yalnız adının ortak olduğu bir yan cümleyle söylensin. BOUN 32'nin haritası önbelleğin genel tanımını oraya koyuyor; girerse burada yalnız işlemciye özgü yanı kalsın."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Hiyerarşinin sayıları, 1. paragraf",
+   "alinti": "Soyut \"daha hızlı\" ve \"daha yavaş\" mülakatta yetmez; sayı istenir.",
+   "sorun": "Sayıların gerekçesi sözlü sınavda iyi görünmeye bağlanmış. O sınav yüksek lisansta kalktı; sayının asıl işi hesap yaptırmak.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026): bütün adaylar yazılı sınava giriyor.",
+   "oneri": "Çıksın; bölüm “Şekil 1 katmanları erişim maliyetine göre diziyor” cümlesiyle açılsın. Gerekçe gerekirse konudan gelsin: “Kaç kat olduğunu bilmeden bir döngünün süresini kestiremezsin.”"
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "orta",
+   "yer": "Hiyerarşinin sayıları, 2. paragraf; Şekil 1",
+   "alinti": "yazmaç 1, birinci düzey veri önbelleği 3, ikinci düzey önbellek 14, ana bellek 240 çevrim",
+   "sorun": "Okurun bilgisayarında bir kat daha var: çekirdeklerin paylaştığı L3. Metin ve şekil iki düzeyli önbelleği bugünün düzeni gibi veriyor. Kaynağın yaklaşık diye verdiği değerler de kesin sayı olmuş.",
+   "kanit": "Kaynağın tablosunda ≤1, ~3, ~14, ~240 yazıyor (https://lwn.net/Articles/252125/); üç düzeyli makineleri daha 2007'de anıyor (3.1). AMD Zen 5'te L1d 48 KB ve 4 çevrim, L2 çekirdek başına 1 MB, L3 sekiz çekirdeğe 32 MB (https://www.hc2024.hotchips.org/assets/program/conference/day2/24_HC2024.AMD.Cohen.Subramony.final.pdf).",
+   "oneri": "“Yaklaşık 3, 14 ve 240 çevrim. Bugünkü işlemcilerin çoğunda L2 ile bellek arasında, çekirdeklerin paylaştığı onlarca megabaytlık bir L3 daha var.” 3 ve 240 kalsın, BOUN 38 hesabını onlarla yapıyor. Şekil 1'e L3 sayısız bir not olarak eklenebilir."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Hiyerarşinin sayıları, 3. paragraf",
+   "alinti": "İkincisi daha büyüktür çünkü ıskaların yanında kirli satırların geri yazılması da vardır.",
+   "sorun": "İki sayı kümesi aynı makineden gelmiyor ve aynı işi ölçmüyor. İlki Pentium M'de tek erişimin süresi. İkincisi adı verilmeyen başka bir işlemcide, veriyi rastgele değiştiren bir döngünün öğe başına süresi. Aradaki farkı tek bir nedene bağlamak yanlış. “Kirli satır” da açıklanmadan geçiyor.",
+   "kanit": "Drepper, 3.2 sonu: grafiğin başlığı rastgele yazma; metin L1d'nin 8 KB, L2'nin 1 MB olduğunu grafikten okuyor ve işlemciyi adlandırmıyor. Geri yazmayı ek bir etken olarak anıyor. 3.3.2'de rastgele erişimi ayrıca adres çevirisi ıskalarının pahalılaştırdığını gösteriyor.",
+   "oneri": "“İlki tek bir erişimin süresi, ikincisi başka bir işlemcide veriyi rastgele değiştiren bir döngünün ortalaması. Bu yüzden iki diziyi birbiriyle kıyaslamıyoruz; bakılacak yer sıçramalar: veri bir kata sığmayınca süre katlanıyor.” Geri yazma anılacaksa kirli satır açıklansın: değişmiş ama belleğe henüz yazılmamış satır; yerini başkasına bırakmadan önce yazılması gerekir."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Hiyerarşinin sayıları, 3. paragraf",
+   "alinti": "İki sayı kümesi arasındaki fark önemlidir ve mülakatta söylenmesi gerekir",
+   "sorun": "Farkın önemi sözlü sınavda söylenmesine bağlanmış. Ardından gelen açıklama da yanlış (önceki bulgu).",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026).",
+   "oneri": "Cümle çıksın; “yalın maliyet” ile “ölçülmüş ortalama” ayrımı kalsın. Ayrımın kendisi doğru ve işe yarıyor."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "orta",
+   "yer": "Hiyerarşinin sayıları, son paragraf; Şekil 1 ve başlığı",
+   "alinti": "yazmaçtan ana belleğe iki buçuk mertebe, ana bellekten diske beş mertebe daha",
+   "sorun": "Beş mertebe yalnız dönen disk için doğru. Okurun bilgisayarındaki SSD'de fark üç mertebe dolayında; “değişmeyen” denen oran yüz kattan fazla değişmiş. Şekil 1'deki “Disk” de dönen disk olduğunu söylemiyor.",
+   "kanit": "10 ms × 3 GHz = 3 × 10⁷ çevrim, 240'ın yaklaşık 10^5,1 katı. OSTEP 44 (https://pages.cs.wisc.edu/~remzi/OSTEP/file-ssd.pdf) flaş sayfasını okumaya 25–75 mikrosaniye veriyor: 75.000–225.000 çevrim, 10^2,5–10^3 kat. Samsung 990 PRO veri sayfası (https://semiconductor.samsung.com/resources/data-sheet/Samsung_NVMe_SSD_990_PRO_Datasheet_Rev.1.0.pdf) tek istekle saniyede en çok 22.000 rastgele okuma diyor: yaklaşık 45 mikrosaniye, 136.000 çevrim. Bellek tarafı duruyor: 70 ns, 5,7 GHz'de 400 çevrime yakın (https://chipsandcheese.com/p/zen-5-variants-and-more-clock-for-clock).",
+   "oneri": "“Yazmaçtan ana belleğe iki buçuk mertebe bugün de geçerli. Depolama değişti: dönen diskte beş mertebe daha var, SSD'de yaklaşık üç.” Şekilde nokta “dönen disk” adını alsın ve 10⁵ dolayına bir SSD noktası eklensin; ayraç, başlık ve alt metin buna göre yeniden yazılsın. BOUN 9 ve 33 de hangi aygıtı kastettiğini söylerse üç yazı arasındaki uyuşmazlık kalkar."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "AMAT bir kat yukarı çıkıyor, 1. paragraf ve formül",
+   "alinti": "Aynı formül, aynı biçimde, üst katlarda da çalışır — yalnızca sayılar değişir",
+   "sorun": "Biçimi de değişiyor: parantezin içinde ikinci bir ortalama var. L1 süresinin ıskada neden yine ödendiği, neden çarpıldığı ve ikinci oranın yalnız L1'i ıskalayanlar için geçerli olduğu söylenmiyor. Okur formülü ezberler ama üçüncü bir katı kendisi ekleyemez.",
+   "kanit": "1000 erişimi sayarak denetim (%95, %90): 950'si L1'de biter, 3'er çevrim; 45'i L2'de, 17'şer; 5'i belleğe iner, 257'şer. Toplam 2.850 + 765 + 1.285 = 4.900, ortalama 4,9. MIT 6.004 (https://computationstructures.org/lectures/caches/caches.html): isabet süresi her erişimde ödenir, ıska bedeli eklenir, hesap kat kat yinelenir.",
+   "oneri": "Önce sayımı ver, formülü ondan çıkar: “Bin erişimin 950'si ilk katta biter. Kalan 50'si de önce oraya baktığı için 3 çevrimi yine öder, sonra L2'ye sorar.” Ardından kuralı söyle: “Bir ıskanın cezası (miss penalty), alttaki katın kendi ortalamasıdır.” Bu cümle L3'ü de kurdurur. BOUN 36'dan gelen okur için bir bağ: bu, üç sonucun beklenen değeridir ve ikinci oran koşullu bir olasılıktır."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "yuksek",
+   "yer": "AMAT bir kat yukarı çıkıyor, 2. paragraf ve tablo",
+   "alinti": "Az önceki çevrim sayılarını koyup üç senaryo hesaplayalım.",
+   "sorun": "Girişin sorusu “bu fark yazdığın algoritmayı nasıl değiştirir?” idi ve cevabı hiç gösterilmiyor. Yazıda ne bir döngü ne bir kod var; yüzde 95, 90, 80 ve 50 hiçbir yerden gelmiyor. Okur kendi kodundan bir isabet oranı çıkarmayı öğrenemiyor, “üç satırda da komut sayısı aynı” sözünü de sınayamıyor. BOUN 40, aynı sayıda işlem yapan iki döngüyü burada gördüğümüzü söylüyor; öyle bir örnek yok.",
+   "kanit": "Hesap ve kendi benzetimim (tek düzeyli 32 KB önbellek, 64 baytlık satır, LRU, 3 ve 240 çevrim), 1000 × 1000 matris, 8 baytlık sayılar: satır satır toplamada sekiz erişimin biri ıska, ortalama 3 + 240/8 = 33 çevrim; sütun sütunda hepsi ıska, 3 + 240 = 243; 7,4 kat. 50 × 50 matriste ikisi de 33. Ölçüm: Drepper, 6.2.1 (https://people.freebsd.org/~lstewart/articles/cpumemory.pdf), 1000 × 1000 matris çarpımı: ikinci matris sütun sütun gezilince 16.765.297.870 çevrim; devriği çıkarılıp satır satır gezilince 3.922.373.010. Çarpma sayısı aynı, fark 4,3 kat. Bu makinede Node 24 ile toplama: 0,08 MB'lık matriste 1,2 kat; 7,6 MB'ta 2,4 kat; 122 MB'ta 6,0 kat.",
+   "oneri": "Bölümü iki döngüyle kur: `for i, for j: toplam += A[i][j]` ve aynı satırın `for j, for i` hâli. Önce isabet oranını satırdan çıkar: 64 baytlık satıra 8 baytlık sekiz sayı sığar, ilki ıska, yedisi isabet. Sonra sütunu göster: yan sayıya dönene kadar 1000 satır, yani 64.000 bayt gelmiştir; 32 KB'lık önbellek ilk satırı çoktan atmıştır. Ortalamaları hesapla (33 ve 243), sonra matris çarpımında ölçülmüş 4,3 katı ver ve farkın neden 7,4 olmadığını söyle: donanım beklemenin bir kısmını gizler, program yalnız bellek erişiminden ibaret değildir. Satırın tanımı bugün bir sonraki bölümde; tek cümlesi buraya gelsin. Boyu 1000 tut: 1024'te sütundaki bütün satırlar aynı kümeye düşer (32 KB, 8 yollu L1), ıskanın nedeni kapasite olmaktan çıkar; benzetimle denetlendi. BOUN 32'nin haritası aynı iki gezme sırasını TLB için öneriyor; orada girerse bir yan cümleyle bağla."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "yuksek",
+   "yer": "AMAT bir kat yukarı çıkıyor, tablonun 3. satırı (sayı kutuda da var)",
+   "alinti": "| Yerellik yok | %80 | %50 | 29,8 |",
+   "sorun": "Yerellik yokken beş erişimin dördü en küçük önbellekte bulunamaz. Erişimler rastgeleyse isabet oranı, önbelleğin veriye oranıdır. Satır okura tersini öğretiyor: “en kötü durumda bile L1 yüzde 80 tutar.” İki oran birlikte de olanaksız: L1'de yüzde 80 veren 40 KB'lık bir veri L2'ye bütünüyle sığar, orada yüzde 50 ıska olmaz.",
+   "kanit": "Kendi benzetimim (L1 32 KB, L2 1 MB, LRU, düzgün rastgele erişim): veri 40 KB iken L1 0,80, L2 yaklaşık 1, ortalama 5,8 çevrim; 2 MB'ta L1 0,016, L2 0,49, ortalama 137; 64 MB'ta 253. BOUN 33, “İş yükü ilkeyi seçtirir”: yerellik yoksa isabet oranını yalnızca önbellek boyutu belirler. OSTEP 22 de aynı sonucu gösteriyor (https://pages.cs.wisc.edu/~remzi/OSTEP/vm-beyondphys-policy.pdf).",
+   "oneri": "Tablonun satırları önceki bulgudaki döngülerden gelsin. Rastgele erişim satırı kalacaksa verinin boyuyla yazılsın: “2 MB içinde rastgele: L1 %1,6, L2 %49, 137 çevrim.” Kutudaki 29,8 da birlikte gitsin. Bağlantı BOUN 33'ün cümlesiyle kurulursa okur kuralı ikinci kez kullanmış olur."
+  },
+  {
+   "tur": "kaynaksiz_iddia",
+   "onem": "orta",
+   "yer": "AMAT bir kat yukarı çıkıyor, son paragraf; kutunun ve kısa tanıtımın “altı kat”ı",
+   "alinti": "Gerçek makinede aralarında altı kat vardır.",
+   "sorun": "Altı kat gerçek bir makinede ölçülmedi: yazarın seçtiği isabet oranları 2007'nin çevrim tablosuyla çarpıldı. Ortalama erişim süresinin altı kat büyümesi, programın altı kat yavaşlaması da değildir. İşlemci belleği beklerken başka komutları yürütebilir ve sırayla gezilen veriyi önceden getirir.",
+   "kanit": "29,8 ÷ 4,9 = 6,08, yalnız erişim başına ortalama. Komut başına taban 1 çevrim ve komutların %30'u bellek erişimi ise 1,57'ye karşı 9,04: 5,8 kat. Taban 2, erişim payı %20 ise 2,38'e karşı 7,36: 3,1 kat. Drepper, tablonun hemen altında bedelin bir kısmının gizlenebildiğini söylüyor.",
+   "oneri": "“Bu modelde aralarında altı kat var” de ve ölçülmüş örneği yanına koy. Bir cümlelik sınır ekle: “Bu, erişim başına ortalamadır. Programın ne kadar yavaşlayacağı, komutların ne kadarının belleğe gittiğine ve beklemenin ne kadarının gizlendiğine bağlıdır.” Kısa tanıtımdaki ve kutudaki “altı kat” da kalksın."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "AMAT bir kat yukarı çıkıyor, Sesli anlat kutusu",
+   "alinti": "ve bu senin yazdığın algoritmayı nasıl değiştirir? Doksan saniye.",
+   "sorun": "Süre tutarak yüksek sesle anlatma, kalkan sözlü sınavın hazırlığı. Kutu üstündeki iki bölümü yineliyor ve yanlış üçüncü satırı da taşıyor.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026). Sözlü yalnız doktorada, yazılıyı geçene.",
+   "oneri": "Kutu çıksın. Son cümlesinin fikri (erişim sırası bir uygulama ayrıntısı değil, tasarım kararıdır) iki döngü örneğinin sonucuna taşınsın."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Önbellek adresi nasıl böler, 1. paragraf",
+   "alinti": "bugünün ölçüsü 64 bayttır, erken önbelleklerde 32 baytlıktı",
+   "sorun": "64 bayt x86-64 işlemciler için doğru, her işlemci için değil. Okur bir Apple bilgisayarda çalışıyorsa satır boyunun farklı olabileceğini bilmeli.",
+   "kanit": "Apple'ın taşıma kılavuzu (https://developer.apple.com/documentation/apple-silicon/addressing-architectural-differences-in-your-macos-code) satır boyunun Apple silicon ile Intel'de farklı olduğunu söylüyor ve değerin sistemden okunmasını istiyor. Li, Ding ve Shen'in 2007'deki Xeon'unda satır 128 bayt.",
+   "oneri": "“Bugünkü x86-64 işlemcilerde 64 bayt.” Tarihçe yerine boyun nedeni gelsin: satır büyüdükçe komşudan kazanırsın, ama her ıskada taşınan veri artar ve önbelleğe daha az satır sığar."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Önbellek adresi nasıl böler, 2. paragraf",
+   "alinti": "Ortadaki bitler satırın önbellekte nereye düşebileceğini seçer.",
+   "sorun": "Neden en üstteki bitler değil? Bölümün doğal sorusu bu ve cevabı yok. Gerçek bir adres de hiç bölünmüyor, yani okur yöntemi uygulayabileceği bir örnek görmüyor.",
+   "kanit": "MIT 6.004 (https://computationstructures.org/lectures/caches/caches.html): yakın adresler düşük bitlerde ayrılır, indis bu yüzden oradan alınır. Hesap: 48 bitlik adreste 16 bitlik indis en üstten alınsaydı tek bir indis değeri 4 GB'lık bitişik bir bölgeyi kaplardı; bir dizinin bütün satırları aynı yere düşerdi.",
+   "oneri": "“Yan yana duran satırlar farklı yerlere düşsün diye indis, konumun hemen üstündeki bitlerden alınır.” Sonra 4 MB'lık, 8 yollu önbellekte bir adresi böl: 0x12345678 için konum 56, küme 4.441, etiket 0x246. 512 KB ilerideki 0x123C5678 aynı kümeye düşer, yalnız etiketi 0x247 olur. Etiketin neden gerektiği de böylece görünür."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Önbellek adresi nasıl böler, 3. paragraf",
+   "alinti": "Asıl tasarım kararı ortadaki alanın kaç bit olduğudur ve üç uç vardır.",
+   "sorun": "Üç uç olmaz. Tam çağrışımlı ile doğrudan eşlemeli iki uçtur; kümeli çağrışımlı, metnin kendi sözüyle, ikisinin ortasıdır.",
+   "kanit": "Aynı bölüm, 6. paragraf: “ikisinin ortasıdır”.",
+   "oneri": "“Asıl karar, ortadaki alanın kaç bit olduğudur. İki uç ve aralarında bir uzlaşma vardır.”"
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "dusuk",
+   "yer": "Önbellek adresi nasıl böler, 4. paragraf",
+   "alinti": "altmış beş bin karşılaştırıcıyı birkaç çevrimde çalıştırmak mümkün değildir",
+   "sorun": "Karşılaştırıcılar aynı anda çalışır; sorun onları birkaç çevrimde çalıştırmak değil, altmış beş binini kurmaktır. Yavaş olan, az karşılaştırıcıyla satırları sırayla denemektir.",
+   "kanit": "Drepper, 3.3.1: her satıra bir karşılaştırıcı çok büyük bir donanım ister, sırayla karşılaştırmak ise fazla uzun sürer.",
+   "oneri": "“Hepsine aynı anda bakmak altmış beş bin karşılaştırıcı ister; sırayla bakmak ise çok uzun sürer.”"
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "dusuk",
+   "yer": "Önbellek adresi nasıl böler, 6. paragraf",
+   "alinti": "Küme sözcüğü burada ayrık matematik makalesinin küme kavramıyla ilgili değildir",
+   "sorun": "İlgisi var ve anlamaya yardım eder. Aynı yere düşen bloklar, numarası küme sayısına bölününce aynı kalanı verenlerdir; BOUN 5 buna denklik sınıfı diyor. Cümle okuru doğru bir benzetmeden uzaklaştırıyor.",
+   "kanit": "Şekil 2'nin kendi satırları: 3 mod 8 = 11 mod 8 = 3 ve 3 mod 4 = 11 mod 4 = 3. BOUN 5'in kendisi, bir önbellekte aynı kovaya düşen anahtarları denklik sınıfı örneği olarak veriyor. Aynı söz serinin terim listesinde de duruyor (docs/seri-boun/YOL-HARITASI.md, “önbellek kümesi” satırı).",
+   "oneri": "“Önbellek kümesi, aynı indisi paylaşan yerlerin grubudur. Numarası küme sayısına bölününce aynı kalanı veren bloklar aynı gruba düşer; 3 ile 11 bu yüzden karşılaşıyor.”"
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Önbellek adresi nasıl böler, 6. paragrafın sonu",
+   "alinti": "ikinci düzey önbelleklerde 24'e varan çağrışımlılıktan, birinci düzeyde ise genellikle 8'den söz ediyor",
+   "sorun": "Sayılar 2007'nin ama tarihsiz veriliyor; okur bugünün değerleri sanıyor.",
+   "kanit": "AMD Zen 5: L1d 12 yollu, L2 16 yollu (https://www.hc2024.hotchips.org/assets/program/conference/day2/24_HC2024.AMD.Cohen.Subramony.final.pdf).",
+   "oneri": "“Birinci ve ikinci düzeyde yol sayısı çoğu zaman 8 ile 16 arasındadır; Zen 5'te 12 ve 16.” Cümle bir hesaba yaramıyorsa çıkabilir."
+  },
+  {
+   "tur": "sekil_kusuru",
+   "onem": "yuksek",
+   "yer": "Şekil 2 (onbellek-eslemesi.svg), doğrudan eşlemeli bölüm ve alt metin; öncesindeki cümle",
+   "alinti": "blok 11 gelince blok 3'ün yedi yuva boş dursa bile atıldığını ve bunun bir çakışma ıskası olduğunu söylüyor",
+   "sorun": "Şekil ıskayı yanlış yerde gösteriyor. Blok 11'in ilk gelişi zorunlu ıskadır, tam çağrışımlı önbellekte de ıska olurdu. Blok 3'ün atılması ise ıska değil, çıkarmadır. Çakışma ıskası blok 3'e yeniden dönülünce olur ve şekilde öyle bir erişim yok. Metin “aynı erişim dizisi” diyor ama diziyi vermiyor. Okur, ıskaları türlerine ayırması istenen bir soruda yanlış erişimi işaretler.",
+   "kanit": "Kendi benzetimim, sekiz yuva: 3, 11 dizisi üç düzende de yalnız iki zorunlu ıska verir. 3, 11, 3, 11 dizisinde doğrudan eşlemeli iki zorunlu ve iki çakışma ıskası yapar; iki yollu ve tam çağrışımlı son iki erişimde isabet eder. MIT 6.004 da çakışma ıskasını, atılmış adrese yeniden erişince anlatıyor (https://computationstructures.org/lectures/caches/caches.html).",
+   "oneri": "Şeklin başına diziyi yaz: 3, 11, 3, 11. Her düzenin altına dört sonuç koy: doğrudan eşlemeli “ilk, ilk, çakışma, çakışma”; ötekiler “ilk, ilk, isabet, isabet”. “Bu bir çakışma ıskasıdır” satırı şöyle olsun: “Blok 3'e dönünce yine ıska: yedi yuva boş, ama gidebileceği yuva tek.” Alt metin yeniden yazılsın; metindeki cümle de diziyi söylesin."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "orta",
+   "yer": "Önbellek adresi nasıl böler, son paragraf (ilk iki tanım)",
+   "alinti": "önbellek boş başladığı için ilk erişim kaçınılmaz olarak ıskadır",
+   "sorun": "Zorunlu ıskayı doğuran önbelleğin boş olması değil, bloğun daha önce hiç istenmemiş olmasıdır; dolu bir önbellek de yeni bir bloğu ıskalar. Kapasite ıskası “önbellek dolduğu ve bir şeyin çıkarılması gerektiği için” diye tanımlanınca bu durum ona da giriyor. Okur aynı ıskayı iki türe birden yazabilir.",
+   "kanit": "Kendi benzetimim, sekiz yuva, erişimler 0, 1, …, 7, 0, 8: 8 geldiğinde yuvaların hepsi doludur, ıska yine zorunludur. Şekil 2'deki blok 11 de öyle. OSTEP 22 zorunlu ıskaları ayıklarken her sayfanın ilk ıskasını çıkarıyor (6/7, %85,7), yani ölçüsü ilk başvuru. BOUN 33'ün haritası aynı gerekçeyi orada da düzeltiyor.",
+   "oneri": "“Bir bloğa ilk erişim, önbellek dolu da olsa boş da olsa ıskadır: zorunlu ıska. Kapasite ıskası, daha önce gelmiş bir bloğa dönünce olur; kullanılan veri önbelleğe sığmadığı için blok bu arada atılmıştır.” Üç türü ayıran tek soru sonraki bulguda. BOUN 33 ile aynı turda değişsin."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "orta",
+   "yer": "Önbellek adresi nasıl böler, son paragraf; Mülakatta nasıl görünür, dördüncü hata",
+   "alinti": "yer vardır ama blok oraya konamaz, çünkü eşleme onu belirli bir kümeye hapsetmiştir",
+   "sorun": "“Boş yer var mı?” ölçütü, önbellek dolu olduğunda yanlış cevap verir; çalışan bir önbellek ise neredeyse hep doludur. Dolu bir doğrudan eşlemeli önbellekte de çakışma ıskası olur. Son bölümdeki “kapasitede yer yoktur, çakışmada yer vardır” aynı yanlışı yineliyor.",
+   "kanit": "Kendi benzetimim, sekiz yuvalı doğrudan eşlemeli önbellek, erişimler 0, 1, …, 7, 0, 8, 0: son 0 ıskadır ve o anda sekiz yuva da doludur. Aynı boyda, LRU kullanan tam çağrışımlı önbellek bu erişimde isabet eder.",
+   "oneri": "Ölçütü değiştir: “Aynı boyda ama her bloğun her yere konabildiği bir önbellekte bu erişim isabet eder miydi? Ederse çakışma ıskasıdır. Etmezse ve blok daha önce geldiyse kapasite, hiç gelmediyse zorunlu ıskadır.” Dördüncü hata da bu soruya bağlansın."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Önbellek adresi nasıl böler, son cümle",
+   "alinti": "Bu ayrımı söyleyebilmek, sanal bellek ile donanım önbelleğini aynı sanan cevaptan ayırır.",
+   "sorun": "Ayrımın değeri, sözlüde öteki adaylardan ayrılmaya bağlanmış. Bir önceki cümle ayrımı ve nedenini zaten veriyor.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026).",
+   "oneri": "Çıksın. Bölüm, sayfa önbelleğinde çakışma ıskası olmamasının nedeniyle bitsin; yazının en iyi cümlelerinden biri o."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "yuksek",
+   "yer": "Komut yürütme ve zamanın denklemi, 1. paragraf",
+   "alinti": "Bu adımların her biri birleşimsel devrelerden kurulur — ayrık matematik makalesinde sadeleştirdiğimiz Boole ifadeleri, donanımda tam olarak bunlardır.",
+   "sorun": "Yalnız birleşimsel devreyle işlemci kurulmaz. Program sayacı, yazmaçlar ve bellek bir değeri saklar; bir Boole ifadesinin çıkışı ise yalnız o anki girdilere bağlıdır. Eksik kalan yarı, saatin ne işe yaradığıdır ve iki paragraf sonraki denklem ona dayanıyor. Okur, sınavın sayısal tasarım başlığının temel ayrımını (birleşimsel ve ardışıl devre) burada yanlış öğreniyor. “Birleşimsel” sözcüğü de açıklanmıyor.",
+   "kanit": "MIT 6.004, https://computationstructures.org/lectures/beta/beta.html: veri yolunda yazmaç takımı, program sayacı ve bellek durum tutar, aradaki mantık birleşimseldir. Aynı dersin boru hattı notunda çevrimin uzunluğunu devredeki en uzun yol belirliyor. Sınavın bağlandığı CMPE142 izlencesinde (https://registration.bogazici.edu.tr/ais/course/7554) iki devre türü ayrı haftalarda ve ayrı çıktılarda.",
+   "oneri": "“Yazmaçlar değeri tutar ve yalnız saatin vuruşunda değişir. İki vuruş arasında kapılar yeni değeri hesaplar; çıkışı yalnız o anki girdiye bağlı olan bu kısma birleşimsel devre (combinational circuit) denir ve sadeleştirdiğin Boole ifadeleri burada çalışır. Devre ne kadar derinse çevrim o kadar uzun olmak zorundadır.” Böylece derinlik çevrime, çevrim de boru hattına bağlanır. BOUN 41 bu cümleye gönderme yaptığı için düzeltilmiş hâli yerinde kalsın."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Komut yürütme ve zamanın denklemi, 3. paragraf",
+   "alinti": "Üç çarpanın üçü de ayrı ayrı iyileştirilebilir ve üçü birbirine bağlıdır",
+   "sorun": "Cümle kendisiyle çelişiyor gibi okunuyor: bağlıysalar ayrı ayrı iyileştirilemezler. Kastedilen, birini iyileştirmenin ötekini bozabilmesi.",
+   "kanit": "Hemen ardından gelen frekans örneği bunu gösteriyor.",
+   "oneri": "“Çarpanları tek tek iyileştirmek isteyebilirsin, ama biri iyileşirken öteki bozulabilir.”"
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Komut yürütme ve zamanın denklemi, 3. paragraf",
+   "alinti": "bellek gecikmesi nanosaniye cinsinden sabit kaldığı için CPI'yi yükseltir",
+   "sorun": "Yazının en güçlü açıklaması tek bir yan cümlede kalıyor ve sayısı yok. Ortalama erişim süresi ile CPI hiç birleştirilmediği için okur, önceki bölümdeki hesabın program süresine nereden girdiğini göremiyor.",
+   "kanit": "Varsayım: bellek 80 ns, taban CPI 1, komutların %2'si belleğe iniyor. 1 GHz'de 1 + 0,02 × 80 = 2,6 çevrim = 2,6 ns; 3 GHz'de 1 + 0,02 × 240 = 5,8 çevrim = 1,93 ns. Saat 3 kat, program 1,34 kat hızlanıyor. Ölçülmüş örnek (https://chipsandcheese.com/p/zen-5-variants-and-more-clock-for-clock): Intel Redwood Cove'da saat 4 GHz'den 1 GHz'e indirilince çevrim başına biten komut %25,8 artıyor; 70 ns'lik bellek 5,7 GHz'de 400 çevrime yakın, 3 GHz'de 210 çevrim.",
+   "oneri": "Hesabı metne al: “80 nanosaniyelik bekleme 1 GHz'de 80, 3 GHz'de 240 çevrimdir.” CPI'yi aç: komut başına çevrim, taban ile belleğe inen komut payının ıska cezasıyla çarpımının toplamıdır. İki satırlık sonuç (2,6 ns'den 1,93 ns'ye) “işlemciyi hızlandırdım, program neden aynı oranda hızlanmadı?” sorusunu cevaplar. Aynı cümle bağlam anahtarı paragrafını da taşır."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Komut yürütme ve zamanın denklemi, 3. paragrafın sonu",
+   "alinti": "Mülakatta \"daha hızlı işlemci aldım, program neden hızlanmadı?\" sorusunun cevabı bu denklemin hangi çarpanının değiştiğidir.",
+   "sorun": "Soru iyi, çerçevesi eskidi. Cevap da adını söyleyip bırakıyor: hangi çarpan, ne kadar değişti?",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026).",
+   "oneri": "“Mülakatta” çıksın; soru, önceki bulgudaki hesabın sorusu olarak kalsın. Yazılı bir problem olarak da iyi çalışır."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Komut yürütme ve zamanın denklemi, 4. paragraf",
+   "alinti": "CPI'ye saldırır. Komutlar birbirini beklemek yerine aşamalarda örtüştürülür: biri çözülürken öteki getirilir.",
+   "sorun": "Hangi işlemciyle karşılaştırıldığı söylenmiyor. Her komutu tek uzun çevrimde bitiren işlemcide CPI zaten 1'dir; orada boru hattı çevrimi kısaltır ve beklemeler yüzünden CPI biraz yükselir. CPI, yalnız her aşamaya ayrı çevrim harcayan işlemciye göre düşer. Bir komutun öncekinin sonucunu beklemesi hiç anılmıyor, kazanç da sayılmıyor.",
+   "kanit": "MIT 6.004, https://computationstructures.org/lectures/pbeta/pbeta.html: tek çevrimli işlemcide CPI 1, boru hattı saat periyodunu kısaltıyor, veri ve denetim bağımlılıkları CPI'yi yükseltiyor. Sayım: beş aşama, yüz komut; arka arkaya 500, örtüşünce 5 + 99 = 104 çevrim.",
+   "oneri": "“Beş aşamalı bir işte yüz komutu arka arkaya yürütmek 500 çevrim sürer. Her çevrimde bir yenisini başlatırsan 104. Bir komut öncekinin sonucunu bekliyorsa arada boşluk kalır.” İş ve açıklık benzetmesi bu sayıların yanında işe yarar: birbirini bekleyen komutların zinciri uzadıkça kazanç azalır. “Her komut yine bütün aşamalardan geçer” sözü kalsın."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "orta",
+   "yer": "Komut yürütme ve zamanın denklemi, 4. paragrafın sonu",
+   "alinti": "yanlış kestirilen bir dal, hazırlanmış komutları çöpe atar",
+   "sorun": "Dalın ne olduğu, işlemcinin neyi ve neden kestirdiği söylenmiyor; önceki yazılarda da yok. Ardından gelen çözülmüş komut önbelleği cümlesi, okurun henüz tanımadığı bir soruna çare anlatıyor.",
+   "kanit": "Seride arama: BOUN 28'de yalnız “dal öngörücüleri” adı geçiyor. Çözülmüş komut iddiası kaynakta var (Drepper, 3.1) ama yazının fikrine katkısı yok.",
+   "oneri": "“Bir `if` geldiğinde sıradaki komutun hangisi olduğu, koşul hesaplanana kadar belli değildir. İşlemci beklemek yerine tahmin eder ve o yoldan devam eder; buna dal kestirimi (branch prediction) denir. Tahmin yanlışsa o yolda hazırlananlar atılır.” Çözülmüş komut cümlesi çıksın."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Komut yürütme ve zamanın denklemi, son paragraf",
+   "alinti": "Buradan karmaşıklık tarafına bir sonuç düşer ve asimptotik analiz makalesindeki **kesişim noktası** pinini öder.",
+   "sorun": "“Pin ödemek” yazarın kendi takip notu; okur ne demek olduğunu bilmez.",
+   "kanit": "“Pin” sözü BOUN 20, 22, 24, 25, 27 ve 30'da da kalmış.",
+   "oneri": "“Bu fark iki algoritma arasındaki seçimi de değiştirir.” Kesişim noktası tek yan cümleyle hatırlatılsın: iki maliyetin eşitlendiği girdi boyu."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Komut yürütme ve zamanın denklemi, son paragraf",
+   "alinti": "B, 20n işlem yapıyor ama her biri ana belleğe iniyor (240 çevrim)",
+   "sorun": "Bu en uç durum ve öyle olduğu söylenmiyor. 1.600 öğe, 8 bayttan 12,5 KB eder ve L1'e sığar; B'nin her işlemde belleğe inmesi için her seferinde önbellekte olmayan bir satıra dokunması gerekir. Okur 1.600'ü genel bir eşik sanabilir.",
+   "kanit": "20 × 1.600 = 32.000 erişim; her biri ilk kez dokunulan bir satıra gitse yaklaşık 2 MB'a yayılır. B veriyi sırayla gezip sekiz erişimde bir ıska yapsa işlem başına 3 + 240/8 = 33 çevrim öder; kesişim 20 × 33 / 3 = 220.",
+   "oneri": "Hesap kalsın, sınırı eklensin: “Bu üst sınırdır. Kesişim, B'nin belleğe ne sıklıkta indiğine göre 20 ile 1.600 arasında bir yerdedir; sekiz erişimde bir inerse 220.” Fikir de böyle netleşir: büyüme sırası değişmez, sınırın yeri değişir."
+  },
+  {
+   "tur": "yanlis_hesap",
+   "onem": "dusuk",
+   "yer": "Komut yürütme ve zamanın denklemi, son paragraf",
+   "alinti": "Sabitler seksen kat büyümüştür; asimptotik sıralama değişmez",
+   "sorun": "Seksen kat büyüyen sabitler değil, oranlarıdır. A'nın sabiti 1'den 3'e, B'ninki 20'den 4.800'e çıkıyor.",
+   "kanit": "3 / 1 = 3 kat; 4.800 / 20 = 240 kat; 240 / 3 = 80. Kesişim de bu yüzden 20'den 1.600'e, 80 kat kayıyor.",
+   "oneri": "“B'nin sabiti A'nınkine göre seksen kat büyüdü; büyüme sırası aynı kaldı.”"
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Üç eski borç, 1. paragraf",
+   "alinti": "\"son çevirileri saklayan küçük bir donanım yapısı\" diye tanıtmıştık. Artık tam adını koyabiliriz",
+   "sorun": "Tırnak içindeki söz o yazıda geçmiyor. BOUN 32 TLB'yi baştan önbellek diye tanıtıyor; girdi sayısını, tam çağrışımlı oluşunu, isabet ve ıskayı da anlatıyor. Ödenecek bir borç yok; paragraf eski bilgiyi yeni gibi sunuyor.",
+   "kanit": "BOUN 32, “Erişim çok yavaş: TLB”, 2. paragraf: “en çok kullanılan çevirileri tutan küçük bir donanım önbelleği konur … 32, 64 ya da 128 girdi tutar ve tam çağrışımlıdır”. 32'nin haritası o cümlenin “son çevirileri saklayan küçük bir donanım yapısı” diye yazılmasını öneriyor; yazılırsa alıntı tutar, ama TLB orada yine önbellek diye açıklanmış olur.",
+   "oneri": "Paragraf tek cümleye insin: “TLB de bir önbellektir; aynı hesap ona da uyar, yalnız satırı bir sayfadır ve ıska cezası sayfa tablosunu yürümektir.” Ardından matris örneği burada da çalışsın: 1000 × 1000 matrisin bir satırı 8.000 bayttır, sütun gezerken her adım yeni bir sayfaya düşer; 64 girdi 1.000 sayfaya yetmez ve her adım TLB'yi de ıskalar. 2 MB'lık sayfada bütün matris dört beş girdiye sığar (benzetimle denetlendi). BOUN 32'nin haritası sütun gezintisini TLB için orada öneriyor; girerse burada yalnız 2 MB'lık sayfanın sonucu kalsın."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "orta",
+   "yer": "Üç eski borç, 1. paragraf; aynı söz Önbellek adresi nasıl böler, 4. paragrafta",
+   "alinti": "birkaç düzine girdilik, genellikle tam çağrışımlı bir önbellek",
+   "sorun": "Bugünün işlemcisinde tek ve küçük bir TLB yok; en yakın kat birkaç düzine, arkasındaki kat binlerce girdi tutuyor. Tanım yalnız en küçük katı anlatıyor. 256 KB'lık kapsam hesabı da bu yüzden gereğinden karanlık görünüyor.",
+   "kanit": "Yazının kendi kaynağı: Drepper, 4.3: TLB'ler çok düzeyli; küçük olan birinci düzey de tam çağrışımlıdan kümeli çağrışımlıya geçiyor. AMD Zen 5'te veri TLB'si birinci düzeyde 96, ikinci düzeyde 4K girdi (https://www.hc2024.hotchips.org/assets/program/conference/day2/24_HC2024.AMD.Cohen.Subramony.final.pdf).",
+   "oneri": "“En yakın TLB birkaç düzine girdi tutar; arkasında bin ile dört bin arası girdilik, daha yavaş bir ikincisi vardır.” Kapsam hesabı 64 girdiyle kalsın, yanına ikinci kat gelsin: 4.096 girdi × 4 KB = 16 MB. BOUN 32'nin haritası ikinci kat için “bin ile üç bin arası” diyor, Zen 5 bunu aşıyor; iki yazı aynı aralığı versin."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "dusuk",
+   "yer": "Üç eski borç, 1. paragrafın sonu",
+   "alinti": "Iska cezası burada bir bellek erişimi değil, sayfa tablosunun yürünmesidir.",
+   "sorun": "Yürüyüşün kendisi bellek erişimlerinden oluşur: tablonun her düzeyi için bir erişim. “Değil” sözü, bedelin bellekle ilgisi yokmuş gibi okutuyor.",
+   "kanit": "BOUN 32: TLB ıskasında bir artı düzey sayısı kadar bellek erişimi olur, Sv39'da üç düzey vardır.",
+   "oneri": "“Iska cezası burada tek bir bellek erişimi değil, sayfa tablosunun her düzeyi için bir erişimdir.”"
+  },
+  {
+   "tur": "kaynaksiz_iddia",
+   "onem": "dusuk",
+   "yer": "Üç eski borç, 2. paragraf",
+   "alinti": "çeviri ıskasının bütünüyle ortadan kalkması anlamına gelebilir",
+   "sorun": "İddia tahmin gibi bırakılmış, oysa yazının kendi kaynağı bunu ölçmüş. Kapsam hesabının “kendimindir” diye sahiplenilmesi de gereksiz; aynı hesap kaynakta var.",
+   "kanit": "Drepper, Şekil 7.9 ve altındaki metin: 2 MB'lık sayfayla rastgele gezme, 1 MB'lık veride %57, 512 MB'ta %38 daha hızlı. 64 girdi × 2 MB = 2²⁷ bayt hesabı da orada.",
+   "oneri": "“Drepper aynı rastgele gezmeyi 2 MB'lık sayfalarla ölçtüğünde 1 MB'lık veride %57, 512 MB'ta %38 kazanç buldu.” “Kapsama hesabı kendimindir” çıksın."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "yuksek",
+   "yer": "Üç eski borç, 3. paragraf (bağlam anahtarı)",
+   "alinti": "çevrime çevrildiğinde 1.200'e karşı 1.200–1.800 (2–3 GHz'de 0,6 mikrosaniye), yani düşme yok",
+   "sorun": "Birbirini yalanlayan iki sonuç, biri ötekinin gerekçesiymiş gibi bağlanıyor. Çevrim sayısı aynı kaldıysa süre saatle birlikte kısalmıştır, yani geçiş işlemciye ayak uydurmuştur. Ardından gelen çalışma ise ayak uyduramadığını ölçüyor. “Bellek işlemci kadar hızlanmıyor” açıklaması da sabit değil, artan bir çevrim sayısı öngörür. 0,6 mikrosaniye de ölçülmedi; “neredeyse on kat” sözünden türetildi ama burada “ölçülmüş bir gözlem” oldu.",
+   "kanit": "BOUN 27 aynı sayılardan “süre saat hızıyla birlikte kısaldı” sonucunu çıkarıyor. OSTEP 6 (https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-mechanisms.pdf): ölçülen yalnız 6 mikrosaniye; bugün için makine ve sayı vermiyor. Ölçülmüş ikinci değer: 2,0 GHz Xeon'da 3,8 mikrosaniye (https://www.usenix.org/legacy/events/expcs07/papers/2-li.pdf). 6 µs × 200 MHz = 1.200, 3,8 µs × 2 GHz = 7.600 çevrim: saat 10 kat, geçiş 1,6 kat hızlanmış.",
+   "oneri": "“1996'da 200 MHz'de 6 mikrosaniye, yani 1.200 çevrimdi. 2007'de 2 GHz'de 3,8 mikrosaniye ölçüldü: 7.600 çevrim. Saat on kat hızlanırken geçiş yaklaşık bir buçuk kat hızlandı.” Makine ve yöntem farklı olduğu için “kabaca” densin. Sonra neden: geçişin işi çoğunlukla belleği okuyup yazmaktır; belleğin gecikmesi nanosaniye olarak pek kısalmadığı için hızlı saatte aynı bekleme daha çok çevrim eder. BOUN 27'nin haritası aynı iki sayıyı öneriyor, iki yazı birlikte değişsin."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "yuksek",
+   "yer": "Üç eski borç, 4. paragrafın başı ve 5. paragrafın sonu",
+   "alinti": "Gerekçe 1990 tarihli bir ölçüm çalışmasında duruyor. … Yani **bellek yoğundur**, ve bellek hiyerarşisi işlemci kadar hızlı iyileşmemektedir.",
+   "sorun": "Çalışma bu soruya gerekçe vermiyor. Bellek bant genişliğini, işletim sistemlerinin genel olarak geride kalması için olası bir etken sayıyor; bağlam anahtarı ayrı bir madde ve yazar onun nedenini bilmediğini açıkça söylüyor. Metin bu sözü atlayıp iki maddeyi kendi çıkarımıyla birleştiriyor. Çıkarım makul, ama okur onu ölçümün bulgusu sanıyor.",
+   "kanit": "Ousterhout 1990, 12.1 (https://web.stanford.edu/~ouster/cgi-bin/papers/osfaster.pdf): “I don't have a good explanation for this result.” Fazladan yazmaçların farkı tek başına açıklamadığını, iki katlık kaybın ciddi olmayabileceğini de ekliyor. Çıkarımı destekleyen ölçüm: McVoy ve Staelin 1996, tablo 10 (https://www.usenix.org/legacy/publications/library/proceedings/sd96/full_papers/mcvoy.pdf), aynı makinede veriye dokunmayan iki süreçte 6, her biri 32 KB gezen sekiz süreçte 101 mikrosaniye.",
+   "oneri": "Ölçüm ile açıklamayı ayır: “1990'da bunu ölçen Ousterhout nedenini bilmediğini yazıyor. Benim açıklamam şu: geçişte hesap az, bellek işi çoktur. Eski sürecin yazmaçları belleğe yazılır, yenisininkiler okunur; yeni süreç de verisini önbellekte bulamadığı için ilk erişimlerinde belleğe iner.” İkinci yarının kanıtı 6'ya karşı 101 mikrosaniye. 101'i BOUN 27'nin haritası da öneriyor; orada sayı verilsin, burada nedeni. Sınırı BOUN 32'den: aynı sürecin iki iş parçacığı arasında sayfa tablosu değişmez, TLB soğumaz. YOL-HARITASI.md'nin bu yazı için yazdığı satır da “ölçülmüş gerekçesi” diyor; o ana oturumun işi."
+  },
+  {
+   "tur": "yanlis_hesap",
+   "onem": "yuksek",
+   "yer": "Üç eski borç, 4. paragraf",
+   "alinti": "bağlam anahtarı kıyası 0,9–1,5 kat, yani alt uçta hızlanmak yerine biraz yavaşlıyor",
+   "sorun": "Göreli hız sabit bir çarpan değil, her makine için ayrı ölçülmüş bir oran. 0,35 ve altındaki değerler tabandan yaklaşık dokuz kat ve daha hızlı makinelerden geliyor; onları üç kat hızlı, hayalî bir makineye taşımak geçersiz. Okur “işlemci hızlanınca bağlam anahtarı yavaşlayabilir” sonucunu öğreniyor. Bu iki ölçümde tabandan yavaş çıkan hiçbir makine yok.",
+   "kanit": "Aynı makale, tablo 1–3: yaklaşık üç kat hızlı gerçek makine RT-APC (2,5'e karşı 0,9 MIPS, 2,8 kat). Boş sistem çağrısı 207'den 148 mikrosaniyeye, 1,40 kat; süreçler arası gidiş geliş 3,66'dan 3,52 milisaniyeye, 1,04 kat. 0,21–0,35 veren makineler 8–14 MIPS'lik (9–16 kat). Aralıklar yalnız RISC makineleri için ve iki istisnayla veriliyor (0,81 ve 1,02).",
+   "oneri": "Çarpım yerine ölçülmüş satırı koy: “2,8 kat hızlı bir makinede boş sistem çağrısı 1,4 kat hızlandı, iki süreç arasındaki gidiş geliş ise neredeyse hiç: 3,66 milisaniyeden 3,52'ye.” Bu, savı uydurma bir makineden daha güçlü taşır. Parantezdeki çarpımlar çıksın; aralıklar kalacaksa “RISC makinelerinde, iki istisna dışında” densin."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "orta",
+   "yer": "Üç eski borç, 5. paragraf",
+   "alinti": "Birincisi bellek bant genişliğinin işlemci hızına yetişememesi",
+   "sorun": "Yazı buraya kadar gecikmeyi ölçtü: bir verinin gelmesi kaç çevrim sürüyor. Burada bant genişliğine, yani saniyede kaç bayt taşınabildiğine geçiliyor ve ikisi aynı şeymiş gibi bağlanıyor. Geniş bir yol ilk baytı erken getirmez. BOUN 27 bu terimin açıklamasını buraya bırakmıştı.",
+   "kanit": "Çevrim tablosu gecikme veriyor; Ousterhout'un sözü blok kopyalama ölçümüne, yani bant genişliğine dayanıyor. İkisinin ayrıldığına güncel bir ölçüm: DDR5-6000'li Ryzen 9 9950X'te gecikme 70 ns'nin biraz üstünde, DDR3-1333'lü Core i7-4770 ile aynı dolayda (https://chipsandcheese.com/p/amds-ryzen-9950x-zen-5-on-desktop).",
+   "oneri": "İki büyüklüğü bir cümleyle ayır: “Gecikme ilk baytın gelme süresi, bant genişliği saniyede taşınan bayttır. İkincisi yıllar içinde çok arttı, birincisi pek kısalmadı.” Bağlam anahtarında hangisinin belirleyici olduğu yazarın çıkarımıdır: çok yerden az veri toplandığı için gecikme öne çıkar."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "orta",
+   "yer": "Mülakatta nasıl görünür (bölümün tamamı, başlığıyla birlikte)",
+   "alinti": "Takip zinciri genellikle üç halkalıdır. … Üçüncü halkaya gelmeden ilk ikisini kapatmak iyi bir işarettir.",
+   "sorun": "Bölüm, takip sorusu soran biri karşısındaki adayı hazırlıyor; yüksek lisansta öyle bir sınav artık yok ve zincirin “genellikle” böyle gittiğinin kaynağı yok. Yaşayabilecek kısım kabaca yarısı: ortalama erişim süresini hesaplamak, erişim desenini koddan okumak, ıskayı türüne ayırmak, süreyi üç çarpana bölmek kâğıtta da istenebilecek beceriler. Sınavda doğrudan bir başlıkları yok; işletim sistemleri ve algoritma analizi sorularında işe yararlar. Ama hiçbiri burada çözdürülmüyor. Altı hatanın beşi gövdeyi yineliyor, üçünün ifadesi de yanlış (yerellik, çakışma, frekans); yeni olan yalnız ilki.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026): bütün adaylar yazılı sınava giriyor, 12 sorudan 6'sı çözülüyor. Sözlü yalnız doktorada, yazılıyı geçene. Sayfada örnek soru yok. Bağlandığı üç izlencenin (https://registration.bogazici.edu.tr/ais/course/7554, /7558 ve /1336; hepsi “taslak”) haftalık planında önbellek, AMAT ya da boru hattı geçmiyor.",
+   "oneri": "Bölüm çözümüyle birlikte üç kısa probleme dönsün. (1) 1000 × 1000 matrisi satır satır ve sütun sütun toplarken ortalama erişim süresi: 33 ve 243 çevrim; 50 × 50'de ne değişir? (2) Sekiz yuvalı önbellekte 3, 11, 3, 11: her ıskanın türü, üç düzende. (3) Taban CPI 1, bellek 80 ns, komutların %2'si belleğe iniyor; saat 1 GHz'den 3 GHz'e çıkınca program kaç kat hızlanır (1,34)? Donanım önbelleği ile sayfa önbelleği ayrımı (ilk hata) ıska türlerinin yanına taşınsın. Başlık bugünkü sınavı yanlış anlattığı için standarda göre değişebilir."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Mülakatta nasıl görünür, ikinci hata",
+   "alinti": "rastgele erişen bir iş yükünde hiyerarşinin bütün kazancı buharlaşır",
+   "sorun": "Yazının aktardığı ölçüm bunu yalanlıyor: rastgele erişim denemesinde veri L1'e sığdığı sürece öğe başına 10 çevrimin altında kalınıyor. Kaybı doğuran rastgelelik değil, rastgeleliğin önbellekten büyük bir veriye yayılması.",
+   "kanit": "“Hiyerarşinin sayıları”, 2. paragraf: 10'un altı, 28, 480. Bu makinede rastgele bağlanmış bir zinciri gezmek (Node 24), adım başına: 16 KB'ta 3,6 ns, 256 KB'ta 10 ns, 8 MB'ta 232 ns.",
+   "oneri": "“Veri önbelleğe sığıyorsa rastgele gezmek de ucuzdur. Kazanç, veri hem önbellekten çok büyük hem de rastgele gezilirken kaybolur.” Cümle, yerelliğin anlatıldığı paragrafa ya da rastgele erişim satırının yanına taşınsın; yazının fikrinin sınırı bu."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "dusuk",
+   "yer": "Mülakatta nasıl görünür, beşinci hata",
+   "alinti": "**Daha yüksek frekansı daha hızlı program sanmak** — süre üç çarpanın çarpımıdır ve frekansı yükseltmek CPI'yi bozabilir.",
+   "sorun": "Yazının kendi modelinde daha yüksek frekans programı hep hızlandırır, yalnız saatle aynı oranda değil. Bu hâliyle okur “frekans işe yaramaz” diye anlayabilir.",
+   "kanit": "80 ns bellek ve %2 ıskayla 1, 2, 3 ve 4 GHz: komut başına 2,6, 2,1, 1,93 ve 1,85 ns. Süre hep kısalıyor, kazanç gitgide küçülüyor.",
+   "oneri": "“Süreyi frekansla orantılı sanmak: saat üç katına çıkınca bu örnekte program 1,34 kat hızlanır.” Hesabın yanına taşınırsa listeye gerek kalmaz."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "orta",
+   "yer": "Mülakatta nasıl görünür, 3. paragraf (ölçü refleksi)",
+   "alinti": "bu iki cümle, asimptotik sınıftan daha çok şey söyler",
+   "sorun": "Yazının kesişim hesabı tersini gösteriyor: n 1.600'ü geçince büyüme hızı, 80 kat pahalı erişimi bile yeniyor. Kod n log n yerine n² iş yapıyorsa önce erişim desenine bakmak yanlış yere bakmaktır. Aynı öğüt BOUN 40'ta da var. “İşaretçi kovalamak” da açıklanmadan geçiyor.",
+   "kanit": "“Komut yürütme ve zamanın denklemi”, son paragraf: 3n² ile 4.800n, kesişim 1.600. BOUN 40, “İki refleks: erişim deseni ve katman”; o yazının haritası da sırayı çeviriyor: önce kaç kez, sonra hangi düzende.",
+   "oneri": "“İki soruyu birlikte sor: kaç erişim yapıyorsun ve her biri nereden geliyor? Girdiyi büyütüp sürenin nasıl arttığına bakmak ilkini, aynı işi başka sırayla yapıp süreyi karşılaştırmak ikincisini gösterir.” İşaretçi kovalamak bir yan cümleyle açılsın: sıradaki adres, şimdiki düğüm gelmeden bilinmez. BOUN 40'taki cümle de aynı turda yumuşasın."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Mülakatta nasıl görünür, son paragraf",
+   "alinti": "İngilizce karşılıklar hazır olmalıdır: *static RAM (SRAM)*, *dynamic RAM (DRAM)*, *refresh*",
+   "sorun": "“Hazır olmalı” sözlüde söylemeye göre yazılmış. Listedeki adların çoğu metinde parantezle zaten verilmiş. Beşi ise yalnız burada, hiç açıklanmadan geçiyor: miss penalty, TLB reach, clock cycle, branch misprediction, combinational circuit.",
+   "kanit": "Gövdede arama: bu beş ad 137. satır dışında yok. Sınav sayfası eğitimin yalnız İngilizce olduğunu yazıyor, sınavın dilini ayrıca söylemiyor; karşılıkların metnin içinde durması bu yüzden de gerekli.",
+   "oneri": "Liste çıksın; beş karşılık ilk geçtiği yere parantezle girsin: ıska cezası (miss penalty), TLB kapsamı (TLB reach), saat çevrimi (clock cycle), dal yanlış kestirimi (branch misprediction), birleşimsel devre (combinational circuit). Türkçeleri serinin terim listesindeki adlar."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "dusuk",
+   "yer": "Sırada ne var, 2. paragraf",
+   "alinti": "Süreçler makalesinde ertelediğimiz `fork()`, `exec()` ve `wait()` üçlüsü",
+   "sorun": "BOUN 27 bu çağrıları ertelemiyor, adlarını bile anmıyor. Okur olmayan bir söze geri gönderiliyor.",
+   "kanit": "BOUN 27'nin metninde fork, exec ve wait için arama: sonuç yok. BOUN 27'nin haritası erteleme cümlesinin oraya eklenmesini de öneriyor.",
+   "oneri": "Paragraf çıksın. Köprü kalacaksa “ertelediğimiz” sözü düşsün ya da cümle, BOUN 27'ye erteleme gerçekten eklendikten sonra yazılsın."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Kaynakça, son üç kaynak",
+   "alinti": "Birim adları doğrulanmıştır; ders materyallerinin içeriği okunmamıştır.",
+   "sorun": "Okunmamış iki kitap ve bir ders, okunmuş kaynaklarla yan yana duruyor; bir kitabın bölüm adındaki farkı anlatan not da okura bir şey kazandırmıyor. Komut yürütme ve boru hattı bölümünün ise okunmuş bir ders kaynağı yok; Drepper'dan yalnız iki ayrıntı alınmış. O bölümün iki yanlış iddiası da kaynaksız cümlelerde.",
+   "kanit": "MIT 6.004'ün ders notları herkese açık; ilki boru hattını, ikincisi önbellek düzenlerini ve AMAT'ı anlatıyor: https://computationstructures.org/lectures/pbeta/pbeta.html ve https://computationstructures.org/lectures/caches/caches.html.",
+   "oneri": "İki ders notu gerçek kaynak olarak girsin (boru hattı, çevrim, AMAT'ın kat kat kuruluşu, çakışma ıskası). İki kitap “Daha ileri okumak için” diye ayrılsın, ad farkı notu çıksın."
+  }
+ ],
+ "hesaplar": [
+  {
+   "alinti": "önbelleksiz 10.000 × 200 = 2.000.000 çevrim harcar",
+   "yeniden": "100 öğe × 100 erişim = 10.000; × 200 = 2.000.000.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "aritmetiği kendim yeniden yaptığımda tam değer yüzde 91,575 çıktı",
+   "yeniden": "20.000 + 148.500 = 168.500; 1 − 168.500 / 2.000.000 = 0,91575. İsabet oranı %99, hızlanma 11,9 kat.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "3 + 0,05 × (14 + 0,10 × 240) = 3 + 0,05 × 38 = 4,9",
+   "yeniden": "1000 erişim sayarak: 950 × 3 + 45 × 17 + 5 × 257 = 4.900. Kaynak bu değerlere “gerçek erişim süresi” diyor; katlar üst üste eklenmeyip toplam süre sayılırsa 4,68 çıkar, oranlar neredeyse aynı kalır (5,9).",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "| Zayıf yerellik | %80 | %90 | 10,6 |",
+   "yeniden": "3 + 0,20 × (14 + 0,10 × 240) = 3 + 0,20 × 38 = 10,6.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "3 + 0,20 × (14 + 0,50 × 240) = 3 + 0,20 × 134 = 29,8",
+   "yeniden": "Aritmetik doğru: 800 × 3 + 100 × 17 + 100 × 257 = 29.800; belleğe inen 100 erişim toplamın %86'sı. Ama %80 ile %50 rastgele erişimde birlikte olamaz (tablonun 3. satırı için yazılan bulgu).",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Gerçek makinede aralarında altı kat vardır.",
+   "yeniden": "29,8 / 4,9 = 6,08. Oran doğru, “gerçek makine” değil: varsayılmış isabet oranlarıyla erişim başına ortalama. Program süresinde aynı oranlar, iki ayrı varsayımla 3,1 ve 5,8 kat veriyor.",
+   "sonuc": "belirsiz"
+  },
+  {
+   "alinti": "yazmaçtan ana belleğe iki buçuk mertebe, ana bellekten diske beş mertebe daha",
+   "yeniden": "log₁₀ 240 = 2,38. 10 ms × 3 GHz = 3 × 10⁷; log₁₀(3 × 10⁷ / 240) = 5,10. SSD'de (25–75 µs) 2,5–3,0. İkinci oran yalnız dönen disk için doğru.",
+   "sonuc": "belirsiz"
+  },
+  {
+   "alinti": "4 MB'lık ve 64 baytlık satırları olan bir önbellek 65.536 satır tutar",
+   "yeniden": "2²² / 2⁶ = 2¹⁶ = 65.536.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Aynı örnekte adresin 6'dan 21'e kadarki 16 biti satırı doğrudan seçer.",
+   "yeniden": "Konum 6 bit (0–5), 2¹⁶ satır için 16 bit: 6–21.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "8 yollu kurulursa 8.192 küme olur ve kümeyi seçmek 13 bit ister",
+   "yeniden": "65.536 / 8 = 8.192 = 2¹³. Örnek adres 0x12345678: konum 56, küme 4.441, etiket 0x246.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "3 mod 8 ile 11 mod 8'in ikisinin de 3 verdiğini",
+   "yeniden": "Doğru; iki yolluda 3 mod 4 = 11 mod 4 = 3 de doğru. Yanlış olan, ardından gelen “bu bir çakışma ıskasıdır” yorumu.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Çevrim cinsinden karşılaştırma 3n² ile 4.800n arasındadır ve kesişim n = 1.600'e kayar.",
+   "yeniden": "3n² = 4.800n → n = 1.600. B sekiz erişimde bir ıska yaparsa 3n² = 660n → n = 220.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Sabitler seksen kat büyümüştür; asimptotik sıralama değişmez",
+   "yeniden": "A'nın sabiti 3, B'ninki 240 kat büyüyor; seksen kat olan ikisinin oranı.",
+   "sonuc": "yanlis"
+  },
+  {
+   "alinti": "4 KB'lık sayfalarla 256 KB kapsar; aynı TLB 2 MB'lık sayfalarla 128 MB kapsar",
+   "yeniden": "64 × 4 KB = 256 KB; 64 × 2 MB = 128 MB; oran 512.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "2 MB'lık sayfada bu yarım sayfa 1 MB demektir",
+   "yeniden": "2 MB / 2 = 1 MB.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "çevrime çevrildiğinde 1.200'e karşı 1.200–1.800 (2–3 GHz'de 0,6 mikrosaniye)",
+   "yeniden": "6 µs × 200 MHz = 1.200; 0,6 µs × 2 ve 3 GHz = 1.200 ve 1.800. Aritmetik doğru, 0,6 µs ölçülmüş değil. Ölçülmüş 3,8 µs × 2 GHz = 7.600.",
+   "sonuc": "belirsiz"
+  },
+  {
+   "alinti": "Yani işlemci üç kat hızlandığında boş sistem çağrısı yalnızca 1,5–2,4 kat hızlanıyor",
+   "yeniden": "3 × 0,5 = 1,5 ve 3 × 0,8 = 2,4, ama oranlar başka makinelere ait. Çalışmadaki 2,8 kat hızlı makinede sonuç 207 / 148 = 1,40; bağlam anahtarında 3,66 / 3,52 = 1,04.",
+   "sonuc": "yanlis"
+  },
+  {
+   "alinti": "alttaki not disk değerinin 10 milisaniye erişim ve 3 gigahertz saat varsayımıyla yapılmış kendi hesabım olduğunu söylüyor",
+   "yeniden": "0,010 × 3 × 10⁹ = 3 × 10⁷. Şekilde noktanın yeri de log eksende doğru.",
+   "sonuc": "dogru"
+  }
+ ],
+ "iddialar": [
+  {
+   "alinti": "hücresi altı transistörden oluşur. Değeri bir geri beslemeli devre tutar",
+   "kaynak": "https://people.freebsd.org/~lstewart/articles/cpumemory.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "Drepper 2.1.1: altı transistör, seçilince hemen okunur, tazeleme gerekmez."
+  },
+  {
+   "alinti": "hücresi ise tek bir transistör ve tek bir kondansatörden ibarettir",
+   "kaynak": "https://people.freebsd.org/~lstewart/articles/cpumemory.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "Drepper 2.1.2. Metinde olmayan bir ayrıntı: okumak yükü boşaltır, değer sonra yeniden yazılır."
+  },
+  {
+   "alinti": "biçiminin cevabı tek kelimedir: maliyet. Hızlı bellek pahalıdır, ucuz bellek yavaştır",
+   "kaynak": "https://people.freebsd.org/~lstewart/articles/cpumemory.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "Kaynak da maliyeti gösteriyor. Ama L2'nin yavaşlığını büyük ölçüde tel gecikmesine bağlıyor; tek kelime, birden çok önbellek katını açıklamaya yetmiyor."
+  },
+  {
+   "alinti": "Kaynak bunu yüzde 91,5'lik bir iyileşme olarak veriyor",
+   "kaynak": "https://lwn.net/Articles/252125/",
+   "durum": "dogrulandi",
+   "bulgu": "Aynı sayılar ve aynı sonuç (200 ve 15 çevrim, 100 öğe × 100 erişim)."
+  },
+  {
+   "alinti": "Şekildeki çevrim sayıları bir Pentium M için üreticinin açıkladığı değerler",
+   "kaynak": "https://lwn.net/Articles/252125/",
+   "durum": "dogrulandi",
+   "bulgu": "Tablo ≤1, ~3, ~14, ~240 yazıyor; değerler yaklaşık."
+  },
+  {
+   "alinti": "veri birinci düzeye sığdığı sürece 10 çevrimin altında kalıyor, ikinci düzeye taştığında 28 çevrime fırlıyor",
+   "kaynak": "https://people.freebsd.org/~lstewart/articles/cpumemory.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "3.2 sonu, Şekil 3.4. Rastgele yazma ölçümü ve L1d'si 8 KB, L2'si 1 MB olan, adı verilmeyen bir işlemci; Pentium M tablosuyla aynı makine olduğu söylenmiyor."
+  },
+  {
+   "alinti": "İkincisi daha büyüktür çünkü ıskaların yanında kirli satırların geri yazılması da vardır",
+   "kaynak": "https://people.freebsd.org/~lstewart/articles/cpumemory.pdf",
+   "durum": "yanlis",
+   "bulgu": "Kaynak geri yazmayı ek bir etken olarak anıyor ama iki sayı kümesini karşılaştırmıyor; makine ve ölçülen iş farklı."
+  },
+  {
+   "alinti": "Değişmeyen, **mertebeler arasındaki orandır**: yazmaçtan ana belleğe iki buçuk mertebe",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/file-ssd.pdf",
+   "durum": "eskimis",
+   "bulgu": "Bellek için bugün de yaklaşık doğru (70 ns, 5,7 GHz'de 400 çevrime yakın). Depolama için değil: SSD'de fark beş değil, üç mertebe dolayında."
+  },
+  {
+   "alinti": "bugünün ölçüsü 64 bayttır, erken önbelleklerde 32 baytlıktı",
+   "kaynak": "https://people.freebsd.org/~lstewart/articles/cpumemory.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "Kaynakta var ve x86-64 için geçerli. Apple, satır boyunun Apple silicon'da Intel'den farklı olduğunu belgeliyor."
+  },
+  {
+   "alinti": "bazı Intel işlemcilerinde adres çevirisi önbelleği böyledir ve girdi sayısı birkaç düzineyi geçmez",
+   "kaynak": "https://www.hc2024.hotchips.org/assets/program/conference/day2/24_HC2024.AMD.Cohen.Subramony.final.pdf",
+   "durum": "eskimis",
+   "bulgu": "2007 kaynağında var. Bugün TLB çok katlı: Zen 5'te veri tarafında 96 ve 4K girdi."
+  },
+  {
+   "alinti": "Kaynak, ikinci düzey önbelleklerde 24'e varan çağrışımlılıktan, birinci düzeyde ise genellikle 8'den söz ediyor",
+   "kaynak": "https://people.freebsd.org/~lstewart/articles/cpumemory.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "3.3.1'de var, 2007 için. Zen 5'te L1d 12, L2 16 yollu."
+  },
+  {
+   "alinti": "İşletim sisteminin sayfa önbelleğinde çakışma ıskası **yoktur**, çünkü o önbellek tam çağrışımlıdır",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-beyondphys-policy.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "22. bölüm, Sürüm 1.10. Aynı kaynakta zorunlu ıska, öğeye yapılan ilk başvuru olarak tanımlanıyor; Şekil 2 buna uymuyor."
+  },
+  {
+   "alinti": "önbellek boş başladığı için ilk erişim kaçınılmaz olarak ıskadır",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-beyondphys-policy.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "Kaynağın kenar notu iki koşulu birlikte sayıyor: önbellek boş ve bu, öğeye ilk başvuru. Metin yalnız ilkini almış; türü ayırt eden ikincisi."
+  },
+  {
+   "alinti": "Bu adımların her biri birleşimsel devrelerden kurulur",
+   "kaynak": "https://computationstructures.org/lectures/beta/beta.html",
+   "durum": "yanlis",
+   "bulgu": "Program sayacı, yazmaç takımı ve bellek durum tutar; birleşimsel olan aradaki mantık."
+  },
+  {
+   "alinti": "süre = komut sayısı × komut başına çevrim (cycles per instruction, CPI) × saat çevrimi süresi.",
+   "kaynak": "https://computationstructures.org/lectures/pbeta/pbeta.html",
+   "durum": "dogrulandi",
+   "bulgu": "Ders notu programın süresini aynı üç çarpanla yazıyor."
+  },
+  {
+   "alinti": "CPI'ye saldırır. Komutlar birbirini beklemek yerine aşamalarda örtüştürülür",
+   "kaynak": "https://computationstructures.org/lectures/pbeta/pbeta.html",
+   "durum": "yanlis",
+   "bulgu": "Tek çevrimli işlemcide CPI zaten 1; boru hattı saat periyodunu kısaltıyor, bağımlılıklar CPI'yi yükseltiyor. Söz yalnız çok çevrimli işlemciye göre doğru."
+  },
+  {
+   "alinti": "çözülmüş komutları önbelleğe almanın özellikle boru hattı yanlış kestirim yüzünden boşaldığında kazandırdığını söylüyor",
+   "kaynak": "https://people.freebsd.org/~lstewart/articles/cpumemory.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "3.1'de var; yazının fikrine katkısı yok."
+  },
+  {
+   "alinti": "\"son çevirileri saklayan küçük bir donanım yapısı\" diye tanıtmıştık",
+   "kaynak": "content/series-boun/articles/operating-systems/bellek-yonetimi-adres-cevirisi-ve-sayfalama.md (93. satır)",
+   "durum": "yanlis",
+   "bulgu": "Orada “en çok kullanılan çevirileri tutan küçük bir donanım önbelleği” yazıyor; önbellek adı baştan verilmiş."
+  },
+  {
+   "alinti": "birkaç düzine girdilik, genellikle tam çağrışımlı bir önbellek",
+   "kaynak": "https://people.freebsd.org/~lstewart/articles/cpumemory.pdf",
+   "durum": "eskimis",
+   "bulgu": "Drepper 4.3 daha 2007'de çok düzeyli TLB'leri ve kümeli çağrışımlıya geçişi anlatıyor."
+  },
+  {
+   "alinti": "bir bölgenin son sayfası ortalama yarı boş kalır",
+   "kaynak": "https://people.freebsd.org/~lstewart/articles/cpumemory.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "4.3.2: her eşleme ortalama yarım sayfa boşa harcar."
+  },
+  {
+   "alinti": "çeviri ıskasının bütünüyle ortadan kalkması anlamına gelebilir",
+   "kaynak": "https://people.freebsd.org/~lstewart/articles/cpumemory.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "Şekil 7.9: 2 MB'lık sayfayla 1 MB'lık veri tek girdiye sığıyor ve ıska kalmıyor, kazanç %57; 512 MB'ta %38."
+  },
+  {
+   "alinti": "1996'da 200 MHz'de yaklaşık 6 mikrosaniye, bugün mikrosaniyenin altı",
+   "kaynak": "https://www.usenix.org/legacy/publications/library/proceedings/sd96/full_papers/mcvoy.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "6 µs: tablo 10, Linux/i686, veriye dokunmayan iki süreç. OSTEP 6 aynı sayıyı aktarıyor. “Bugün” kısmı yalnız OSTEP'in ölçüm göstermeyen sözü."
+  },
+  {
+   "alinti": "(2–3 GHz'de 0,6 mikrosaniye), yani düşme yok. Gerekçeyi donanım tarafına bırakmıştık.",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-mechanisms.pdf",
+   "durum": "dogrulanamadi",
+   "bulgu": "0,6 µs hiçbir kaynakta ölçüm olarak yok. Bulunan ölçüm 2,0 GHz'de 3,8 µs (Li, Ding ve Shen 2007)."
+  },
+  {
+   "alinti": "Boş bir sistem çağrısında göreli hız tipik olarak 0,5 ile 0,8 arasında",
+   "kaynak": "https://web.stanford.edu/~ouster/cgi-bin/papers/osfaster.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "Yalnız RISC makineleri için söyleniyor; tabloda aralık dışında 0,30 ve 0,94 de var."
+  },
+  {
+   "alinti": "iki süreç arasında bir bayt gidip gelmesini ölçen bağlam anahtarı kıyasında ise 0,3 ile 0,5 arasında",
+   "kaynak": "https://web.stanford.edu/~ouster/cgi-bin/papers/osfaster.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "Kaynak iki istisna da veriyor (0,81 ve 1,02). Ölçüm geçişin yanında süreç başına bir okuma ve bir yazma çağrısını da içeriyor."
+  },
+  {
+   "alinti": "ikincisi bağlam anahtarının yeni mimarilerde yaklaşık iki kat pahalılaşmış olması",
+   "kaynak": "https://web.stanford.edu/~ouster/cgi-bin/papers/osfaster.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "RISC'in CISC'e göre durumu. Yazar açıklamasının olmadığını ve kaybın ciddi olmayabileceğini de söylüyor; metin bunu atlıyor."
+  },
+  {
+   "alinti": "Gerekçe 1990 tarihli bir ölçüm çalışmasında duruyor.",
+   "kaynak": "https://web.stanford.edu/~ouster/cgi-bin/papers/osfaster.pdf",
+   "durum": "yanlis",
+   "bulgu": "12.1: çalışma gerekçe vermiyor, bilmediğini söylüyor."
+  },
+  {
+   "alinti": "hiyerarşik bellek sistemlerinin tasarım ilkeleri ve makine komutlarının yürütülmesi açıkça sayılıyor",
+   "kaynak": "https://cmpe.bogazici.edu.tr/courses/cmpe244/",
+   "durum": "dogrulandi",
+   "bulgu": "İki çıktı da sayfada. Ama CMPE244 sınavın konu listesinde yok; listedeki sayısal tasarım CMPE142'ye bağlı."
+  },
+  {
+   "alinti": "Bölüm ve alt bölüm adları yayıncının resmî içindekiler ve önsöz belgesinden doğrulanmıştır",
+   "kaynak": "https://csapp.cs.cmu.edu/3e/pieces/preface3e.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "Adlar doğru. Kitabın 6.6.2 bölümü döngü sırasını değiştirerek uzamsal yerelliği artırmak; yazıda eksik olan örnek tam olarak bu."
+  },
+  {
+   "alinti": "yayıncının satış sayfasındaki içindekiler listesi ise *The RISC-V Processor* der",
+   "kaynak": "https://shop.elsevier.com/books/computer-organization-and-design-risc-v-edition/patterson/978-0-12-820331-6",
+   "durum": "dogrulandi",
+   "bulgu": "Doğru ama okura bir şey kazandırmıyor; not çıkabilir."
+  },
+  {
+   "alinti": "Birim adları doğrulanmıştır; ders materyallerinin içeriği okunmamıştır.",
+   "kaynak": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/",
+   "durum": "dogrulandi",
+   "bulgu": "Birim adları tutuyor. Aynı dersin notları computationstructures.org'da herkese açık."
+  }
+ ],
+ "kaliplar": [
+  {
+   "tur": "giris_hatirlatmasi",
+   "yer": "Soyutlamanın altına inmek, 1. ve 2. paragraf",
+   "alinti": "Ama veri yapıları ve işletim sistemleri fazlarında aynı varsayımı üç kez elimizle bozduk.",
+   "karar": "Kısalsın. İki paragraf tek cümleye insin (“RAM modeli her bellek erişimini aynı fiyattan sayar”) ve hemen iki döngü gelsin: modele göre eşitler, ikincisi birkaç kat geç bitiyor.",
+   "neden": "Üç yazının özeti okuru kendi sorusundan önce geçmişe götürüyor. Asıl merak, eşit iş yapan iki döngünün eşit sürede bitmemesinden doğar."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Soyutlamanın altına inmek, 3. paragraf",
+   "alinti": "Bu makale o kata iniyor. Sorusu şu:",
+   "karar": "Çıksın. Kalın yazılmış soru kalabilir; iki döngüden sonra gelirse kendiliğinden sorulmuş olur.",
+   "neden": "Metnin ne yapacağını duyuruyor, bir şey açıklamıyor."
+  },
+  {
+   "tur": "yapay_merak",
+   "yer": "Neden bir hiyerarşi var, 5. paragraf",
+   "alinti": "Peki küçük bir hızlı bellek nasıl büyük bir hızlı bellek gibi davranabilir?",
+   "karar": "Kalsın.",
+   "neden": "Gerçek bir soru; yerelliği bir tanım olarak değil, bir sorunun cevabı olarak getiriyor."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Neden bir hiyerarşi var, son paragrafın sonu",
+   "alinti": "yani kaynak değeri tek ondalığa kesmiş (yuvarlasaydı 91,6 olurdu)",
+   "karar": "Çıksın; “önbellekle süre yaklaşık on ikide bire iner” yeter.",
+   "neden": "91,5 ile 91,575 arasındaki fark okurun anlayacağı hiçbir şeyi değiştirmiyor; hızlanma oranı (11,9 kat) ise işe yarıyor ve hiç söylenmiyor."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "AMAT, 2. paragraf; Komut yürütme, 2. ve son paragraf; Üç eski borç, 2. ve 4. paragraf",
+   "alinti": "Aritmetiğin tamamı benim; kaynak bu hesabı vermiyor.",
+   "karar": "Beş ayrı yerdeki not azalsın. Okurun kaynağın ölçümü sanabileceği iki yerde (erişim süresi tablosu, kesişim hesabı) kalsın ve varsayımıyla yazılsın: “Kendi hesabım; her ıskanın belleğe indiğini varsayıyor.” Ötekiler çıksın.",
+   "neden": "Ölçüm ile hesabı ayırmak gerekli, her toplamanın sahibini yazmak değil. Okura asıl gereken, hesabın hangi varsayımla geçerli olduğu."
+  },
+  {
+   "tur": "kutu",
+   "yer": "AMAT, Sesli anlat kutusu",
+   "alinti": "Bellek hiyerarşisi neden var, bir önbellek ıskası ne kadar pahalı, ve bu senin yazdığın algoritmayı nasıl değiştirir?",
+   "karar": "Çıksın. Son cümlesinin fikri (erişim sırası bir tasarım kararıdır) iki döngü örneğinin sonucuna taşınsın.",
+   "neden": "Üstündeki iki bölümün yeniden anlatımı; olanaksız üçüncü satırı ve “altı kat”ı da yineliyor. Kısa toplu anlatım artık öğretici özetin işi."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Önbellek adresi nasıl böler, son paragrafın başı",
+   "alinti": "Buradan bir terim çıkıyor ve sanal bellek makalesinde tanımladığımız kavramı tamamlıyor.",
+   "karar": "Çıksın; paragraf 3, 11, 3, 11 dizisinin sonucundan başlasın: son iki ıska neden ilk ikisinden farklı?",
+   "neden": "Üç ıska türü, okurun az önce gördüğü dört erişimi ayırmak için gerekince daha iyi yerleşir."
+  },
+  {
+   "tur": "gereksiz_tarihce",
+   "yer": "Önbellek adresi nasıl böler, 1. paragraf",
+   "alinti": "bugünün ölçüsü 64 bayttır, erken önbelleklerde 32 baytlıktı",
+   "karar": "Çıksın; yerine satırın neden daha büyük ya da daha küçük olmadığı gelsin.",
+   "neden": "Geçmişteki sayı bir şey açıklamıyor. Büyük satır komşudan kazandırır ama ıskayı pahalılaştırır ve satır sayısını azaltır; okur bunu sonraki hesapta kullanabilir."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Komut yürütme ve zamanın denklemi, 2. paragraf",
+   "alinti": "Programın süresini veren ilişki bir birim sadeleştirmesinden çıkar ve türetmesini kendim yazıyorum:",
+   "karar": "Kısalsın: “Programın süresi üç sayının çarpımıdır; birimleri alt alta yazınca sadeleşir.” Birimli gösterim kalsın.",
+   "neden": "Türetmeyi kimin yazdığı okuru ilgilendirmiyor; birimlerin sadeleşmesi ise formülü ezberden kurtarıyor."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Üç eski borç, 1. paragraf",
+   "alinti": "Aynı üç kavram aynen geçerlidir — isabet, ıska ve ıska cezası.",
+   "karar": "Kısalsın; paragraf tek cümle olsun ve matris örneğinin TLB'de ne yaptığına geçsin.",
+   "neden": "BOUN 32 aynı kavramları TLB için baştan anlatmış. Yeni olan, sütun gezmenin TLB'yi de her adımda ıskalatması."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Üç eski borç, 2. ve son paragraf",
+   "alinti": "bellek hiyerarşisi işlemci kadar hızlı iyileşmemektedir. Süreçler makalesinde bıraktığımız borç budur.",
+   "karar": "Borç dili metinden çıksın; “Üç eski borç” başlığı yaşayan bir başlık olduğu ve yanlış bir şey söylemediği için kalsın.",
+   "neden": "Okur hangi yazıda ne ertelendiğini tutmuyor. Konular kendi sorularıyla açılınca çerçeveye gerek kalmıyor; ilk “borç” zaten ödenmişti."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Mülakatta nasıl görünür, 2. paragraf",
+   "alinti": "Altı tipik hata var. **Önbelleği yazılım sanmak**",
+   "karar": "Dağılsın. İlk hata ıska türlerinin yanına; yerellik, çakışma ve frekans maddeleri düzeltilmiş hâlleriyle kendi hesaplarının yanına; sayı verememek ve asimptotik sıralama maddeleri çıksın.",
+   "neden": "Beşi gövdenin yinelemesi, üçü yanlış ifade. Hata, hesabın hemen yanında söylenince işe yarıyor."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Mülakatta nasıl görünür, son paragraf",
+   "alinti": "İngilizce karşılıklar hazır olmalıdır: *static RAM (SRAM)*",
+   "karar": "Çıksın; yalnız burada geçen beş karşılık terimin ilk geçtiği yere parantezle girsin.",
+   "neden": "Yirmi adın çoğu metinde zaten var; liste ezber için duruyor."
+  },
+  {
+   "tur": "sirada_ne_var",
+   "yer": "Sırada ne var, 1. ve 2. paragraf",
+   "alinti": "Bu makale donanımı gösterdi ama hepsine dışarıdan baktık: çevrim tabloları, eşleme düzenleri, ölçülmüş kıyaslar.",
+   "karar": "Çıksın. Köprü isteniyorsa son bölüme tek cümle eklensin: hesapta verinin nerede durduğunu biz varsaydık, C'de adresi kendin tutarsın.",
+   "neden": "BOUN 38 neredeyse aynı cümleyle açılıyor. İkinci paragraf sıradaki yazının içindekiler listesi ve olmayan bir ertelemeye gönderme yapıyor."
+  }
+ ],
+ "sekiller": [
+  {
+   "ad": "bellek-hiyerarsisi-katmanlari.svg",
+   "ogrettigi": "Katlar arasındaki farkın toplama ile değil çarpma ile ölçüldüğünü: log eksende her aralık on kat, dört kat solda sıkışık, disk tek başına sağda. Noktaların yeri doğru.",
+   "kusur": "“Disk” 10 ms'lik dönen disk ama öyle yazmıyor; SSD (10⁵ dolayı) ve L3 yok. Kaynağın yaklaşık verdiği değerler kesin yazılmış. Alt nottaki varsayım (10 ms, 3 GHz) kalsın. Telefonda (335 piksel genişlik) yazı yaklaşık 6 piksele iniyor. Değişince alt metin yeniden yazılmalı."
+  },
+  {
+   "ad": "onbellek-eslemesi.svg",
+   "ogrettigi": "Aynı iki bloğun üç düzende nereye gidebildiğini: birinde birbirini atıyor, ikisinde yan yana duruyor. Üstteki adres çubuğu, yeri hangi bitlerin seçtiğini gösteriyor.",
+   "kusur": "Blok 3'ün atılmasını çakışma ıskası diye adlandırıyor; o anki ıska zorunlu ıskadır. Blok 3'e geri dönen erişim gösterilmiyor ve dizi yazmıyor. 3, 11, 3, 11 dizisi ile her düzenin dört sonucu eklenmeli. Telefonda yazı yaklaşık 6 piksele iniyor; yeniden çizilirken cümleler kısalıp punto büyüyebilir."
+  }
+ ],
+ "iyi_calisan": [
+  "Statik ve dinamik bellek hücresinin karşılaştırılması: altı transistöre karşı bir transistör ve bir yük, “bu bekleme dinamik belleğin ne kadar hızlanabileceğini doğrudan sınırlar” sonucuyla. Kısa, doğru ve nedenli.",
+  "“İkisi de programların gözlenmiş bir huyudur, bir teorem değil — ve bütün hiyerarşi bu huy üzerine bahis oynar.” Yerelliğin sınırını tek cümlede veriyor.",
+  "Şekil 1'in log ekseni ve onu okutan cümle: uzaklık doğrudan mertebe sayısıdır.",
+  "“Bir bayt istendiğinde altmış dört bayt getirilir, çünkü komşuların da isteneceği varsayılır.” Satırı uzamsal yerelliğin donanımdaki hâli olarak kuruyor; iki döngü örneği tam buraya oturur.",
+  "Aynı 4 MB'lık önbelleğin üç düzende sayılması: 65.536 karşılaştırıcı, tek karşılaştırıcı ve 16 bit, 8.192 küme ve 13 bit. Takas sayılarla görülüyor, hesapların hepsi doğru.",
+  "Şekil 2'nin seçimi: üç düzende hep aynı iki blok (3 ve 11). Dizi eklenince güçlenir; bloklar değişmesin.",
+  "İşletim sisteminin sayfa önbelleğinde çakışma ıskası olmaması ve nedeni (sayfa herhangi bir çerçeveye konabilir). BOUN 41 de buna dayanıyor.",
+  "Kapı sayısı ile gecikmenin ayrılması: sadeleştirme her zaman daha az kapı, ama her zaman daha hızlı devre değil.",
+  "Birimli süre denklemi ve “saat frekansını yükseltmek çevrim süresini kısaltır ama bellek gecikmesi nanosaniye cinsinden sabit kalır” gözlemi. Sayı eklenirse yazının ikinci taşıyıcı fikri olur.",
+  "Boru hattı için “Kazanç tek bir komutun süresinde değildir — her komut yine bütün aşamalardan geçer”.",
+  "Kesişim hesabı: n = 20'den 1.600'e kayma ve “asimptotik sıralama değişmez, ama 20 < n < 1.600 aralığında seçim tersine döner” sonucu. BOUN 39 da kullanıyor.",
+  "TLB kapsamı hesabı ve bedelinin iki yönü: son sayfanın yarısı ile her sayfa hatasında hazırlanacak 2 MB."
+ ],
+ "ozet_notu": {
+  "cekirdek": [
+   "İlk cümle fikri versin: aynı sayıda işlem yapan iki program çok farklı sürebilir, çünkü bir verinin gelme süresi onun o anda nerede durduğuna bağlıdır. Ölçek hemen ardından gelsin: en yakın önbellekte birkaç çevrim, ana bellekte iki yüz dolayı. Çevrim işiyle açıklansın: işlemci saatinin iki vuruşu arası.",
+   "Neden her şey hızlı değil: hızlı bellek pahalıdır ve büyüdükçe yavaşlar. Bu yüzden işlemcinin yanında küçük ve hızlı bir kat durur, uzaktaki büyük bellekten son gelen verinin kopyasını tutar. Bu kopyaya önbellek denir; neyin duracağını donanım seçer.",
+   "Küçük kopya neden yeter: veri tek tek değil, 64 baytlık satırlar hâlinde gelir. Komşusunu birazdan isteyen ya da aynı veriye dönen program belleğe yeniden inmez. Bu, programların sık görülen bir huyudur, güvence değildir.",
+   "Koddan hesaba geçiş: 8 baytlık sayıları sırayla gezen döngü sekiz erişimde bir kez belleğe iner, sütun sütun gezen her seferinde iner. Ortalama erişim süresi, yakın katın süresine ıska oranı ile alttaki katın ortalamasının çarpımını ekleyerek bulunur; cümle hem sözle hem 33'e karşı 243 sayısıyla verilsin.",
+   "Yer olması yetmez: bir satırın önbellekte gidebileceği yerler sınırlıdır. Aynı yere düşen iki satır sırayla istenirse birbirini atar ve geri dönülen her seferinde ıska olur. Adresin bitlere bölünmesi ve üç düzenin adları tam metinde kalsın; özete yalnız bu sonuç girsin.",
+   "Saati hızlandırmak belleği hızlandırmaz: 80 nanosaniyelik bekleme 1 GHz'de 80, 3 GHz'de 240 çevrimdir. Bu yüzden saat üç katına çıkınca program üç kat hızlanmaz. Bağlam anahtarının işlemci kadar hızlanmaması da bununla açıklanabilir; bunun yazarın çıkarımı olduğu belli olsun.",
+   "Algoritma seçimine dönüş: pahalı erişim büyüme sırasını değiştirmez, iki yöntemin eşitlendiği girdi boyunu değiştirir. Küçük ve orta girdide “daha kötü” büyüyen ama önbellekte kalan yöntem kazanabilir."
+  ],
+  "ornek": "1000 × 1000'lik bir matrisin sayılarını satır satır ve sütun sütun toplamak. Toplama sayısı aynı. Satır satır gezerken gelen her satırdaki sekiz sayının hepsi kullanılır; sütun sütun gezerken yan sayıya dönene kadar o satır atılmıştır. Basit hesap 33'e karşı 243 çevrim verir; aynı boyda matrislerin çarpımında ölçülen fark 4,3 kattır. Örnek yazının sorusunu, satırı, yerelliği ve ortalamayı tek başına taşıyor. Bugün tam metinde yok: özete girmeden önce sayılarıyla oraya eklenmeli. BOUN 32'nin özeti aynı gezintiyi TLB'nin sınırı için kullanabilir; burada önbellek satırı ve ortalama üzerinden anlatılsın.",
+  "sinir": "Veri en yakın önbelleğe sığıyorsa gezme sırası fark etmez; 50 × 50'lik matriste iki döngü eşittir. Hesap erişim başına ortalamayı verir, programın yavaşlamasını değil: işlemci beklemenin bir kısmını gizler. Sayılar makineye özgüdür, kalıcı olan katlar arasındaki büyük farktır. Girdi yeterince büyüyünce büyüme hızı yine kazanır.",
+  "sonrakine_birak": "Dizi ile bağlı listenin çevrim hesabı ve 13,5 katlık fark, adres uzayının düzeni, heap, süreç yaratan çağrılar ve kopyalarken yazma (BOUN 38). “Bu kod neden yavaş?” sorusuna hangi sırayla bakılacağı (BOUN 40)."
+ },
+ "engeller": [
+  "Hill'in ıska türlerini anlatan 1989 tarihli makalesi taranmış görüntü olarak indi, metni okunamadı. Sınıflandırma OSTEP 22 ve MIT 6.004 notlarından doğrulandı.",
+  "AMD'nin yazılım eniyileme kılavuzu 401 verdi ya da bağlantı kesildi; aşılmaya çalışılmadı. Zen 5 sayıları AMD'nin Hot Chips 2024 sunumundan.",
+  "Bryant ve O'Hallaron ile Patterson ve Hennessy'nin kitaplarının gövdesi okunmadı; yalnız bölüm adları doğrulandı.",
+  "Makinede C derleyicisi yok. Döngü ve zincir ölçümleri Node 24 ile yapıldı ve makineye özgü; yazıya ölçüm olarak girecekse C'de yeniden yapılmalı. Metin için Drepper'ın yayımlanmış ölçümü önerildi.",
+  "Bölüm yazılı sınav için örnek soru yayımlamıyor ve sınavın bağlandığı izlenceler “taslak” durumunda; bu konunun nasıl sorulacağı bilinmiyor."
+ ]
+}

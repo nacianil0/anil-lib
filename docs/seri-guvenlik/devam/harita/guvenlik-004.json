@@ -1,0 +1,945 @@
+{
+ "seri": "guvenlik",
+ "sira": 4,
+ "slug": "guvenli-varsayilanlar-yapilandirma",
+ "fikir": "Bir güvenlik ayarını yazmadığında karar ortadan kalkmaz, onu varsayılanı yazan kişi vermiş olur; bu yüzden ayarın yokluğu güvenli tarafa düşecek ya da süreci durduracak biçimde kodlanır ve etkin değer, adına değil çalışan sistemdeki davranışına bakılarak sınanır.",
+ "gecersiz_kilan": "Güvenli bir tarafı olmayan ayarda (hangi veritabanına bağlanılacağı gibi) yokluğu bir varsayılana düşürmek işe yaramaz, süreç durmalıdır; denetimin kural yazmadığı ayar ve geçerli ama yanlış bir ortam adı (üretimde `APP_ENV=development`) ise bu düzenden fark edilmeden geçer.",
+ "soru": "Kimsenin yazmadığı ya da incelemenin dışında değişen bir ayarın üretimde güvensiz tarafa düşmesini nasıl önler, düştüğünde nasıl fark edersin?",
+ "cevap": "Yokluğu güvenli tarafa düşürür, geçersiz değerde süreci açmazsın; seçeneğin adını değil davranışını test eder, üretimde gerekmeyen kodu yapıya koymaz ve canlı değeri depodaki tanımla düzenli karşılaştırırsın.",
+ "terimler": [
+  {
+   "terim": "güvenli varsayılan (secure by default)",
+   "is": "Kimse bir şey ayarlamadığında sistemin güvenli tarafta başlamasını anlatır; yokluğun yönünü sormayı öğretir.",
+   "kritik": true
+  },
+  {
+   "terim": "etkin değer",
+   "is": "Varsayılan, kod, dosya, ortam değişkeni ve elle değişiklik katmanlarından geçtikten sonra çalışan sürecin gerçekten kullandığı değerdir; dosyada yazandan farklı olabilir.",
+   "kritik": true
+  },
+  {
+   "terim": "açılış denetimi",
+   "is": "Yapılandırmayı süreç açılırken tek yerde tipli bir nesneye çevirir ve kurala uymayan değerde süreci başlatmaz; fail-closed kararının ayarlardaki karşılığıdır.",
+   "kritik": true
+  },
+  {
+   "terim": "XXE (XML External Entity)",
+   "is": "XML belgesine yazılan bir adla sunucuya kendi dosyasını okutup içeriği belgeye koydurma saldırısıdır; tehlikeli seçeneğin neden sınandığını gösterir.",
+   "kritik": true
+  },
+  {
+   "terim": "noent (XML_PARSE_NOENT)",
+   "is": "Adı kapatıyormuş gibi duran, gerçekte varlıkları yerine koyan ve dış varlık yüklemeyi de açan ayrıştırıcı seçeneğidir; ad ile davranışın ayrıldığı örnektir.",
+   "kritik": true
+  },
+  {
+   "terim": "DOCTYPE (belge türü bildirimi)",
+   "is": "XML belgesinin varlıklarını tanımladığı baş kısımdır; içe aktarma ona ihtiyaç duymadığı için taşıyan belge reddedilir.",
+   "kritik": false
+  },
+  {
+   "terim": "yapılandırma kayması (configuration drift)",
+   "is": "Çalışan sistemin ayarının depodaki incelenmiş tanımdan uzaklaşmasıdır; ancak canlı değer depoyla karşılaştırılınca görünür.",
+   "kritik": true
+  },
+  {
+   "terim": "saldırı yüzeyi envanteri (attack surface inventory)",
+   "is": "Bir ortamın dışarıyla temas ettiği noktaların depoda duran listesidir; fazladan açılan ucu testle yakalamayı sağlar.",
+   "kritik": false
+  },
+  {
+   "terim": "temel çizgi (baseline)",
+   "is": "Her güvenlik ayarı için kabul edilen güvenli değerler kümesidir; ortamları birbiriyle değil bununla karşılaştırmak mutlak bir ölçü verir. Metinde yalnız PW.9.1 aktarılırken geçiyor, açılması gerekir.",
+   "kritik": true
+  },
+  {
+   "terim": "bildirimsel yapılandırma (altyapı ve politikanın kod olarak tanımlanması)",
+   "is": "Ayarı konsolda elle yapmak yerine depodaki dosyaya yazdırır; böylece değişiklik incelenir ve karşılaştırılacak bir kaynak oluşur.",
+   "kritik": false
+  }
+ ],
+ "dayandigi_terimler": [
+  {
+   "terim": "güven sınırı (trust boundary)",
+   "nerede": "GS 1"
+  },
+  {
+   "terim": "CWE ve yaygınlık oranı",
+   "nerede": "GS 1"
+  },
+  {
+   "terim": "ASVS, gereksinim kimliği ve seviye",
+   "nerede": "GS 1"
+  },
+  {
+   "terim": "WSTG, Proactive Controls, SSDF",
+   "nerede": "GS 1 (belge tablosunda birer satırla)"
+  },
+  {
+   "terim": "fail-closed ve erişilebilirlik bedeli",
+   "nerede": "GS 2"
+  },
+  {
+   "terim": "korelasyon kimliği",
+   "nerede": "GS 2"
+  },
+  {
+   "terim": "son çare hata işleyicisi",
+   "nerede": "GS 2"
+  },
+  {
+   "terim": "hata mesajıyla iç bilgi sızması (CWE-209), yığın izi",
+   "nerede": "GS 2"
+  },
+  {
+   "terim": "hata enjeksiyonu",
+   "nerede": "GS 2"
+  },
+  {
+   "terim": "negatif test",
+   "nerede": "GS 2 (kullanımıyla; tanım cümlesi yok)"
+  },
+  {
+   "terim": "tehdit modeli ve değişiklik sorusu",
+   "nerede": "GS 3"
+  },
+  {
+   "terim": "en az yetki",
+   "nerede": "GS 3"
+  },
+  {
+   "terim": "önizleme işçisi ve iki önekli depolama politikası",
+   "nerede": "GS 3"
+  },
+  {
+   "terim": "tehdide verilecek dört cevap (azaltmak, ortadan kaldırmak, aktarmak, kabul etmek)",
+   "nerede": "GS 3"
+  },
+  {
+   "terim": "XML varlığı: iç, dış, genel, parametre; belge türü tanımı (DTD)",
+   "nerede": "acilmamis (GS 3'teki 'dış varlık' başka bir kavram)"
+  },
+  {
+   "terim": "kanarya",
+   "nerede": "acilmamis"
+  },
+  {
+   "terim": "hazırlık (staging) ortamı",
+   "nerede": "acilmamis (GS 2'de bir kez geçiyor, karşılığı verilmemiş)"
+  },
+  {
+   "terim": "yapı çıktısı (build artifact)",
+   "nerede": "acilmamis"
+  }
+ ],
+ "gonderme_yapanlar": [
+  {
+   "yazi": "3",
+   "ne_ariyor": "Kapanışı iki örnek vaat ediyor: üretimde açık kalan hata ayıklama ucu ve test ortamında kısıtlı tutulup üretime gevşetilmiş giden ayrıştırıcı ayarı.",
+   "korunacak_yer": "Hazırlıkta çalışıyordu: hata ayıklama ucu bulgusu. İkinci örnek bu yazıda yok (`noent` kodda, iki ortamda aynı); GS 3'ün cümlesi aynı turda düzeltilmeli."
+  },
+  {
+   "yazi": "5",
+   "ne_ariyor": "XXE bulgusunun kapanışı (`noent` koddan çıktı, `DOCTYPE` taşıyan belge reddediliyor), saldırganın yeteneği (içe aktarma yetkisi olan herkes sunucudaki bir dosyayı çekebilir) ve kanarya testi (400 ve kanaryanın yanıtta olmaması).",
+   "korunacak_yer": "Varsayılan bir sürüm özelliğidir: `noent` satırı, saldırganın yeteneği, DOCTYPE reddi ve testin iki beklentisi. 'Ayrıştırılmadan' sözü değişirse GS 5'in giriş cümlesi de değişmeli."
+  },
+  {
+   "yazi": "6",
+   "ne_ariyor": "Aynı XXE yamasını ve `noent` satırını öykünün devamı olarak taşıyor; bu yazıyı adıyla anmıyor.",
+   "korunacak_yer": "Varsayılan bir sürüm özelliğidir: yamanın içeriği (`noent` yok, DOCTYPE reddediliyor)."
+  },
+  {
+   "yazi": "7",
+   "ne_ariyor": "Çatışma çözümünde `noent: true` geri gelince kanarya testinin (DOCTYPE taşıyan belge 400 alır) başarısız olduğunu söylüyor.",
+   "korunacak_yer": "Varsayılan bir sürüm özelliğidir: kanarya testinin 400 beklentisi ve `noent` yerindeyken testin kırmızı olduğu bilgisi."
+  },
+  {
+   "yazi": "8",
+   "ne_ariyor": "Geliştirici XXE kanaryasının eski adayda gerçekten kaldığını görmek istiyor; test dosyasının adı `xxe-kanarya`.",
+   "korunacak_yer": "Varsayılan bir sürüm özelliğidir: 'xxe-kanarya' adı ve kanaryanın ne olduğu."
+  },
+  {
+   "yazi": "9",
+   "ne_ariyor": "İncelemesiz yolun kayma doğurduğu.",
+   "korunacak_yer": "Kayma: aynı yapı, iki ortam: konsoldan elle değişiklik ve Şekil 2."
+  },
+  {
+   "yazi": "10",
+   "ne_ariyor": "Kaymanın tanımı (depo doğruyu söyler, çalışan sistem başka bir şey çalıştırır), iki ortama aynı yapı çıktısını dağıtma ilkesi ve kanaryalı belgenin iki beklentisi; DOCTYPE reddini ayrı bir savunma katmanı sayıyor.",
+   "korunacak_yer": "Kayma: aynı yapı, iki ortam: kayma tanımı ve 'aynı yapı iki ortama' cümlesi; Varsayılan bir sürüm özelliğidir: testin iki beklentisi ve DOCTYPE reddinin `noent`'i kaldırmaktan ayrı işi."
+  },
+  {
+   "yazi": "11",
+   "ne_ariyor": "Etkin değerin onu son yazan katmanda arandığı, hiçbir katman yazmadıysa varsayılanın kazandığı ve sonraki katmanın değeri iki yöne de değiştirebildiği.",
+   "korunacak_yer": "Varsayılan kimin kararı?: katman kuralı bu iki sözle kalsın; öncelik sırasının ürüne göre değiştiği eklenebilir."
+  },
+  {
+   "yazi": "12",
+   "ne_ariyor": "Kayma denetiminin iki değeri karşılaştırdığı, bu yüzden açılıp yeniden kapatılmış bir kuralı göremediği.",
+   "korunacak_yer": "Kayma: aynı yapı, iki ortam: canlı politika ile depodaki politikayı düzenli karşılaştıran ikinci kontrol."
+  }
+ ],
+ "gondermeler": [
+  {
+   "hedef": "GS 3 · tehdit modelleme, değişiklik sorusu",
+   "ne_ariyor": "'Bu değişiklik yeni bir yetki ekliyor mu?' sorusunun değişiklik kaydında sorulduğu",
+   "hedefte": "var",
+   "not": "Oradaki soru daha uzun; tırnak içindeki alıntı kısaltılmış, kısaltma işareti yok."
+  },
+  {
+   "hedef": "GS 3 · tehdit modelleme, işçi rolü",
+   "ne_ariyor": "İşçi yetkisinin iki öneke daraltıldığı politika",
+   "hedefte": "var",
+   "not": "`documents/incoming/*` okuma, `documents/previews/*` yazma."
+  },
+  {
+   "hedef": "GS 3 · tehdit modelleme, saldırgan",
+   "ne_ariyor": "İşçiyi ele geçiren birinin tehdit modelinde konuşulduğu",
+   "hedefte": "var",
+   "not": ""
+  },
+  {
+   "hedef": "GS 3 · tehdit modelleme, dört cevap",
+   "ne_ariyor": "'Dört cevaptan en ucuzu: ortadan kaldırmak'",
+   "hedefte": "var",
+   "not": "Dört cevap orada; 'en ucuzu' yargısı bu yazınındır, orada geçmiyor."
+  },
+  {
+   "hedef": "GS 3 · tehdit modelleme, iç ağ",
+   "ne_ariyor": "İç ortamda olmanın bir güven derecesi olmadığı",
+   "hedefte": "var",
+   "not": ""
+  },
+  {
+   "hedef": "GS 2 · hata yolunda güvenlik, CWE-209",
+   "ne_ariyor": "Yanıtta iç veritabanı adı ve portunun sızdığı örnek",
+   "hedefte": "kismen",
+   "not": "Aynı zayıflık var; sızan şey tablo, kısıt ve dosya yolu, sunucu adresi değil."
+  },
+  {
+   "hedef": "GS 2 · hata yolunda güvenlik, genel hata",
+   "ne_ariyor": "İstemciye genel hata, ayrıntının korelasyon kimliğiyle kayda gitmesi",
+   "hedefte": "var",
+   "not": ""
+  },
+  {
+   "hedef": "GS 2 · hata yolunda güvenlik, kırılgan yetki kontrolü",
+   "ne_ariyor": "Yalnız açık bir reddin işlemi durdurduğu koşul",
+   "hedefte": "var",
+   "not": ""
+  },
+  {
+   "hedef": "GS 2 · hata yolunda güvenlik, fail-closed",
+   "ne_ariyor": "Fail-closed kararı ve erişilebilirlik bedeli",
+   "hedefte": "var",
+   "not": ""
+  },
+  {
+   "hedef": "GS 2 · hata yolunda güvenlik, iki test türü",
+   "ne_ariyor": "Hata enjeksiyonu ile dış testin birbirinin yerine geçmediği",
+   "hedefte": "var",
+   "not": ""
+  },
+  {
+   "hedef": "GS 1 · Top 10:2025'i okumak",
+   "ne_ariyor": "'Sayı yine bizim ürünümüz hakkında bir şey söylemiyor'",
+   "hedefte": "var",
+   "not": "Yaygınlık oranının tek bir ürünü anlatmadığı orada kuruluyor."
+  },
+  {
+   "hedef": "GS 5 · Git'in zihinsel modeli",
+   "ne_ariyor": "Düzeltmenin nerede durduğu, yapının onu içerip içermediği, önceden açılmış dalın onu alıp almadığı",
+   "hedefte": "var",
+   "not": "Üç soru da orada cevaplanıyor; bu yazı üçüncüsünün cevabını önceden veriyor."
+  }
+ ],
+ "bosluklar": [
+  {
+   "tur": "mantik_boslugu",
+   "onem": "yuksek",
+   "yer": "Hazırlıkta çalışıyordu (sonucu: Kayma: aynı yapı, iki ortam ve Karar kartı)",
+   "alinti": "İki ortama aynı yapı çıktısı dağıtılıyor ve ekip farkın birkaç adres ile kimlik bilgisinden ibaret olmasını bekliyor. Karşılaştırma dört bulgu çıkarıyor",
+   "sorun": "Metnin kendi verilerine göre dört bulgunun dördünde de hazırlık ile üretim aynı etkin değeri taşıyor: hata ayıklama uçları hazırlıkta `true` verildiği, üretimde hiç tanımlanmadığı için ikisinde de açık; `noent: true` ikisine giden aynı kodda; yeni imajda `NODE_ENV` yok, hazırlıkta `staging` verilmiş olsa bile ikisi de yığın izi döndürüyor; geniş rol hazırlıktan üretime kopyalanmış. Yani ekibin beklentisi doğru çıkıyor: adresler dışında fark yok. Yan yana konan değerleri ilk kez birinin okuması bulguları çıkarabilir, farkları listelemek çıkaramaz. Yazı bunu fark etmeden ortam eşitliğini çözümün parçası olarak kuruyor ve en öğretici fikrini kaçırıyor: iki ortamın aynı olması güvenli olduklarını göstermez. Aynı nedenle \"hazırlıkta doğru çalışan yapılandırma üretimde de aynı biçimde çalışır\" cümlesi kırılan varsayımı anlatmıyor; yapılandırma aynı biçimde çalışıyordu, hazırlıkta da yanlıştı. Bir sonraki bölümdeki \"hazırlık ortamı bu yüzden üretimden farklı davranıyor\" cümlesi de bu öyküye uymuyor: burada üretim de yığın izi döndürüyor.",
+   "kanit": "Dört bulgunun değerleri yazıdaki `driftBetween` işlevine verildi (Node 24.22.1): `driftBetween(hazırlık, üretim)` → `[]`. Yani \"hazırlık ve üretim yalnızca izin verilen anahtarlarda ayrışır\" testi dört açıkla birlikte yeşil kalıyor. Aynı değerler güvenli bir temel çizgiyle (`debugRoutes: false`, `errorDetail: \"generic\"`) karşılaştırılınca `[\"debugRoutes\",\"errorDetail\"]`, canlı rol depodaki politikayla karşılaştırılınca `[\"workerRole\"]` çıktı. Yazının andığı PW.9.1 de ortamları birbiriyle karşılaştırmayı değil, varsayılanları güvenli olan bir temel çizgi tanımlamayı istiyor (https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf).",
+   "oneri": "Girişi tersine kur: \"Beklenti doğru çıkıyor, adresler dışında fark yok. Sorun da burada: iki ortam aynı yanlış değeri taşıyor.\" Kırılan varsayımın ikinci yarısını \"iki ortam aynıysa ayar doğrudur\" diye değiştir; Karar kartındaki \"Varsayım\" satırında da aynı düzeltmeyi yap. \"Kayma\" bölümüne hangi bulguyu hangi denetimin yakaladığını gösteren küçük bir tablo koy: hata ayıklama uçları → açılış denetimi ve envanter testi; `noent` → yalnız kanarya testi; `NODE_ENV` → açılış denetimi; geniş rol → yalnız canlı değer ile depodaki tanımın karşılaştırması; iki ortamın birbiriyle karşılaştırması → hiçbiri. Ortam eşitliğinin gerçek işini de söyle: bu dört açığı bulmaz, hazırlıkta geçen bir testin üretim için de geçerli kalmasını sağlar. \"Üretimden farklı davranıyor\" cümlesini koşula bağla: üretimde değer `production` olduğunda hazırlıktaki `staging` farklı davranır ve oradaki test üretimi temsil etmez."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "yuksek",
+   "yer": "Varsayılan bir sürüm özelliğidir",
+   "alinti": "`XmlDocument`, `XmlTextReader` ve `XPathNavigator` .NET Framework 4.5.2'den önceki sürümlerde dış varlık saldırılarına açık, 4.5.2 ve sonrasında korumalıdır.",
+   "sorun": "Eşik, sunucuda kurulu .NET Framework sürümü gibi okunuyor. Davranışı belirleyen, uygulamanın bildirdiği hedef sürümdür: 4.8 kurulu bir makinede hedefi eski olan ya da hiç bildirilmemiş bir uygulama dış varlığı okumaya devam eder. Okur buradan \"sunucularımız 4.8, korunuyoruz\" diye yanlış bir güvence çıkarır. Atlanan koşul üstelik yazının tezinin en iyi örneği: yazılmamış bir ayar güvensiz tarafa düşüyor.",
+   "kanit": "OWASP rehberi aynı bölümde koşulu yazıyor: ASP.NET uygulamasında `Web.config` içindeki `httpRuntime` etiketinin `targetFramework` değeri de 4.5.2 ya da üstü olmalı; etkin sürüm, derleme hedefi ile bu değerin küçük olanı; etiketin hiç yazılmaması da güvensiz varsayılana düşürüyor (https://cheatsheetseries.owasp.org/cheatsheets/XML_External_Entity_Prevention_Cheat_Sheet.html, 2026-12-23). Deney: .NET Framework 4.8.1 kurulu makinede aynı kod, yalnız hedef bildirimi değiştirilerek derlendi. Hedef 4.0, 4.5 ve 4.5.1 → `XmlDocument=\"KANARYA-7f3a\"`; hedef 4.5.2 ve 4.8 → `XmlDocument=\"\"`; hedef bildirimi yok → `XmlDocument=\"KANARYA-7f3a\"`. `XmlTextReader` altı durumda da aynı sonucu verdi.",
+   "oneri": "Koşulu cümleye al: \"Koruma, uygulamanın bildirdiği hedef sürüm 4.5.2 ya da üstüyse açıktır; kurulu çalışma zamanının yeni olması yetmez.\" Ardından tek cümlelik karşı örneği ver: 4.8.1 kurulu makinede hedefini bildirmeyen program dosyayı okudu, hedefi 4.8 olan okumadı. Böylece .NET cümlesi bir sürüm bilgisi olmaktan çıkıp bölümün tezini taşır: eksik bir bildirim de karar verir. Bugünkü .NET için bir yan cümle gerekiyorsa: .NET 10'da `XmlDocument` varsayılan hâliyle dış varlığı okumadı, `XmlResolver` açıkça verilince okudu."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "yuksek",
+   "yer": "Varsayılan bir sürüm özelliğidir",
+   "alinti": "`DOCTYPE` taşıyan belge ayrıştırılmadan reddedilir ve müşterinin eski dosyaları bir kerelik dönüştürülür",
+   "sorun": "Yazının ana açığının düzeltmesi bu yarım cümleden ibaret; düzeltilmiş kod yok. \"Ayrıştırılmadan\" sözü gövdede `<!DOCTYPE` arayan bir metin süzgecini çağrıştırıyor; böyle bir süzgeç hem atlatılabiliyor hem meşru belgeyi reddediyor. Metin reddi \"biçimin belge türü tanımına ihtiyacı yok, ortadan kaldır\" diye gerekçelendiriyor; `noent` kaldırıldıktan sonra reddin buna ne eklediğini söylemiyor, oysa seçeneksiz ayrıştırıcı dosyayı zaten okumuyor. Bir kerelik dönüştürmenin bedeli de yazılmıyor: eski sistem aynı dosyaları göndermeyi sürdürürse her yeni dosya 400 alır.",
+   "kanit": "libxmljs2 0.37.0 ile denendi. Saldırı belgesinin UTF-16 kodlanmış hâlinde `/<!DOCTYPE/i` süzgeci eşleşmedi, ayrıştırıcı `noent: true` ile `KANARYA-7f3a` okudu. Yorumunda ya da CDATA bölümünde `<!DOCTYPE` geçen iki meşru belgeyi ise süzgeç reddetti. Buna karşılık seçeneksiz `parseXml(body)` ve ardından `doc.getDtd() !== null` ise 400 kuralı sekiz belgenin sekizinde doğru karar verdi: DOCTYPE taşıyan beşi (UTF-16 ve boş `<!DOCTYPE import>` dahil) reddedildi, taşımayan üçü kabul edildi. Seri sözleşmesinin 3. bölümü, kırılgan örneğin düzeltmesinin aynı yazıda verilmesini istiyor.",
+   "oneri": "Kırılgan `diff`'in altına düzeltilmiş kodu koy: `const doc = libxml.parseXml(body);` ardından `if (doc.getDtd() !== null)` ise 400. \"Ayrıştırılmadan reddedilir\" yerine \"içe aktarılmadan reddedilir\" yaz ve nedenini söyle: DOCTYPE olup olmadığına metin araması değil, belgeyi güvenli varsayılanla okuyan ayrıştırıcı karar verir. Reddin `noent`'i kaldırmaktan ayrı işini bir cümleyle ver: ileride eklenen bir seçenek ya da sürüm değişikliği dış varlığı yeniden açsa bile belge içeri girmez. Dönüştürme için bedeli ve sınırını yaz: dosyayı müşteri kendi tarafında düzeltir ya da dönüştürme yalıtılmış bir adımda, seçeneksiz ayrıştırıcıyla yapılır. \"Dalın işaretçi olduğu\" yazısının girişinde geçen \"artık ayrıştırılmadan reddediliyor\" sözü aynı turda değişmeli."
+  },
+  {
+   "tur": "sekil_kusuru",
+   "onem": "yuksek",
+   "yer": "Varsayılan kimin kararı? (Şekil 1 ve alt metni)",
+   "alinti": "İki etkin değer de alttaki açılış denetimi kutusuna gider: fail-closed, hazırlıkta ya da üretimde güvensiz bir değer varsa süreç başlamaz.",
+   "sorun": "Şekil, açılış denetiminin XML ayrıştırıcı seçeneğini de yakaladığını söylüyor. Metindeki denetim (`loadConfig`) yalnız ortam değişkenlerini okuyor; `noent` ise kodun içinde ve yazı bir sonraki bölümde ayrıştırıcı seçeneklerinin yapılandırmadan değil koddan geldiğini söylüyor. Okur, açılış denetimi kurunca XXE'nin de kapandığını öğrenir. Kutudaki \"güvensiz bir değer varsa süreç başlamaz\" sözü, metnin kendi sınırıyla da (\"yalnızca ona yazdığın kuralları uygular\") çelişiyor.",
+   "kanit": "Çalıştırıldı: `loadConfig({ APP_ENV: \"production\", NODE_ENV: \"production\" })` → `{\"env\":\"production\",\"debugRoutes\":false,\"errorDetail\":\"generic\"}`. Dönen nesnede ayrıştırıcı seçeneği ya da rol yok; `noent: true` taşıyan kodla süreç açılır. Yazıda bu bulguyu yakalayan tek şey kanarya testi.",
+   "oneri": "Şeklin altını ikiye ayır. Sol sütun: \"açılış denetimi: NODE_ENV production değilse süreç başlamaz\". Sağ sütun: \"davranış testi: kanaryalı belge 400 almazsa yapı ilerlemez\". Kutuyu tek bırakacaksan cümleyi \"kuralı yazılmış bir ayar güvensizse süreç başlamaz\" diye daralt ve XML sütununun okunu ona bağlama. SVG değişince alt metni de yeniden yaz."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "yuksek",
+   "yer": "Varsayılan kimin kararı? (metin ve Şekil 1)",
+   "alinti": "Etkin değer son yazan katmanın değeridir; hiçbir katman yazmadıysa varsayılan kazanır.",
+   "sorun": "Katmanlar sabit bir öncelik sırası gibi veriliyor ve Şekil 1'in notu \"alttaki katman üsttekinin değerini ezer\" diyerek ortam değişkenini uygulama kodunun altına koyuyor. Sırayı belirleyen, ayarı okuyan koddur. Şeklin kendi örneğinde sıra tersine: Express'te kodun verdiği `env` ayarı `NODE_ENV` değişkenini ezer. Hemen sonraki paragraf finalhandler'ın önce kendisine verilen seçeneğe baktığını söyleyerek şekille çelişiyor. Pratik sonucu var: kodda `app.set(\"env\", \"development\")` duruyorsa `NODE_ENV=production` isteyen açılış denetimi geçer, yığın izi yine istemciye gider.",
+   "kanit": "Express 5.3.0 ve finalhandler 2.1.1 ile denendi. `NODE_ENV=development` ile birlikte `app.set(\"env\",\"production\")` → `Internal Server Error`; `NODE_ENV=production` ile birlikte `app.set(\"env\",\"development\")` → yığın izi. finalhandler kaynağında ortam önce kendisine verilen seçenekten, sonra `NODE_ENV`'den okunuyor (https://github.com/pillarjs/finalhandler/blob/v2.1.1/index.js); Express kendi `env` ayarını bu seçenekle geçiriyor.",
+   "oneri": "Kuralı koru, sırayı ayara bağla: \"Etkin değer, ayarı okuyan kodun en son dikkate aldığı dolu katmandan gelir; hiçbir katman yazmadıysa varsayılan kazanır. Sıra üründen ürüne değişir.\" Express karşı örneğini bir cümleyle ekle. Şekil 1'in sol sütununda \"uygulama kodu\"nu \"ortam değişkeni\"nin altına al. Açılış denetimi için de sonucu yaz: denetim tek bir katmanı değil etkin değeri okumalı, Express'te bu `app.get(\"env\")`. \"Son yazan katman\" ve \"hiçbir katman yazmadıysa varsayılan kazanır\" sözleri yerinde kalsın; organizasyon erişimi yazısı ikisine de yaslanıyor."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "yuksek",
+   "yer": "Kayma: aynı yapı, iki ortam",
+   "alinti": "Kayma bu yüzden iki kontrolle yakalanır. Birincisi dağıtımdan önce çalışır: her ortamın etkin yapılandırması kod deposundan üretilir",
+   "sorun": "Kayma az önce \"çalışan bir sistemin etkin yapılandırmasının, incelenmiş kaynağındaki tanımdan uzaklaşması\" diye tanımlandı. İki ortamın da depodan üretilen yapılandırmasını karşılaştıran kontrol çalışan sisteme hiç bakmaz; tanım gereği kaymayı göremez. Okur, yazının kendi tanımladığı terimi yanlış denetime bağlayarak öğreniyor. Ölçülen şey başka: ortamların birbirine eşitliği. `driftBetween` adı da iki kavramı birbirine karıştırıyor.",
+   "kanit": "Dördüncü bulgu yazıdaki işlevle denendi. Depodan üretilen iki ortam karşılaştırılınca `[]`; canlı üretim rolü depodaki politikayla karşılaştırılınca `[\"workerRole\"]`. Kaymayı yalnız ikinci karşılaştırma gördü.",
+   "oneri": "İki soruyu ayır. \"Ortamlar birbirine benziyor mu?\" dağıtımdan önce, depodan sorulur ve hazırlıktaki testin değerini korur. \"Çalışan sistem depodaki tanıma benziyor mu?\" çalışırken sorulur ve kaymayı bulur. İşlevin adını nötr yap (örneğin `unexpectedDifferences`) ve iki karşılaştırmada da kullanıldığını göster: önce iki ortam, sonra canlı değer ile depo. Bölüm başlığı kalsın, okur konumları ona bağlı."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "yuksek",
+   "yer": "Saldırı yüzeyi envanteri",
+   "alinti": "dışarıdan test ise envanterde olmayan bir girişin gerçekten bulunmadığını kanıtlar",
+   "sorun": "Verilen dış test üç yolu yokluyor. Geçmesi yalnız bu üçünün 404 döndüğünü gösterir; listede olmayan bir girişin bulunmadığını kanıtlamaz. Bütün uçları sayabilen, içeriden okunan yönlendirme tablosudur. İki testin rolü metinde ters verilmiş. Paragrafın sonu doğru yeri gösteriyor (altyapı için ayrı envanter ve tarama gerekir), ama uyarıyı yalnız envantere bağlıyor; dış testin de denediği kadar konuştuğu söylenmiyor.",
+   "kanit": "Denendi: `/internal/debug/heap` ucu açık bir uygulamada yazıdaki üç yol 404 döndü ve test yeşil kaldı, sayılmayan dördüncü yol 200 verdi.",
+   "oneri": "Rolleri düzelt: \"İçeriden test, uygulamanın kaydettiği uçların envanterle birebir aynı olduğunu gösterir. Dışarıdan test, uygulamanın bilmediği bir katmanın, örneğin yük dengeleyicinin ya da yardımcı bir konteynerin, giriş açıp açmadığını yoklar; bulursa kanıttır, bulamazsa yalnız denediği yolları temize çıkarır.\""
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Hazırlıkta çalışıyordu",
+   "alinti": "öbür ikisinde yazan kişi başka bir sorunu çözüyordu; dördünde de değer hiçbir incelemeden geçmedi.",
+   "sorun": "`noent: true` ve `DEBUG_ROUTES !== \"false\"` koşulu uygulama kodunda, yani Şekil 2'nin \"incelenmiş kaynak\" dediği yerde. Kod inceleniyorsa bu iki değer incelemeden geçti; incelenmiyorsa \"yapılandırmayı kodla aynı incelemeye sokmak\" bir şey çözmez. Cümle, yazının en işe yarar ayrımını da örtüyor: inceleme yazılı değeri görür, o değerin ne yaptığını göstermez.",
+   "kanit": "Git'in zihinsel modelini kuran yazının deney deposunda `noent` satırı `main`'e giren bir commit (`8a819d8`, 15 Ekim). Ekip akışı yazısı `main`'in 22 Ekim akşamına kadar doğrudan push kabul ettiğini anlatıyor; yani öykü bu değerin incelenip incelenmediğini söylemiyor. Yazının kendi XML bölümü kusuru incelemesizliğe değil adın yanıltmasına bağlıyor (\"Seçeneğin adı yanıltıyor\").",
+   "oneri": "Cümleyi ikiye ayır: \"İkisi hiçbir dosyada görünmüyordu: `NODE_ENV` tanımsızdı, rol konsoldan değişmişti. Öbür ikisi kodda duruyordu; adlarına bakan biri ne yaptıklarını göremezdi.\" Buradan iki ayrı çare çıkar: görünmeyen değeri depoya almak, görünen değerin davranışını sınamak. \"PR'dan geçti\" yazma; ekip akışı yazısıyla çelişir."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Hazırlıkta çalışıyordu (tablo) ve Varsayılan kimin kararı?",
+   "alinti": "Kimse: kod, `DEBUG_ROUTES` tanımsızsa uçları açıyor",
+   "sorun": "Bölüm başlığının sorusu (\"Varsayılan kimin kararı?\") açıkça cevaplanmıyor ve tablo iki ayrı durumu \"Kimse\" diye eşitliyor. `NODE_ENV` yokken `development` seçmek çerçeveyi yazanların kararı; `DEBUG_ROUTES` yokken uçları açmak ise ekibin kendi `!== \"false\"` koşulu. Yazının beş katmanlı modelinde ikincisi \"uygulama kodunun kendi değeri\"dir, yani onu yazan bir katman var. Başlıktaki fikri, yapılandırmanın bir karar olduğunu, okur kendisi tamamlamak zorunda kalıyor.",
+   "kanit": "finalhandler 2.1.1 kaynağında seçenek de değişken de yoksa `development` kullanılıyor (https://github.com/pillarjs/finalhandler/blob/v2.1.1/index.js). Yazıdaki kırılgan blokta ise açık tarafı seçen koşul uygulamanın kendi satırında. \"Varsayılan kimin kararı?\" bölümünde kararın sahibini adlandıran bir cümle yok.",
+   "oneri": "Tablodaki iki hücreyi ayır: \"Kimse; `development`'ı çerçevenin yazarları seçmiş\" ve \"Kimse; yokluğu açık sayan koşulu ekip yazmış\". Bölüme tek cümle ekle: \"Bir ayarı yazmadığında karar ortadan kalkmaz; onu varsayılanı yazan kişi senin yerine vermiş olur.\" Özet de bu cümlenin fikriyle açılabilir."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Varsayılan kimin kararı? (metin ve Şekil 1)",
+   "alinti": "istemciye genel bir hata dönmeyi ve ayrıntıyı korelasyon kimliğiyle kayda göndermeyi bir kod kararı olarak kurmuştuk",
+   "sorun": "Seriyi sırayla okuyan kişi, aynı ürün için merkezi hata işleyicisinin iki yazı önce kurulduğunu biliyor. Öyleyse üretimdeki yanıt neden çerçevenin varsayılanından geliyor? Metin \"kurmuştuk\" diyor, Şekil 1 \"kendi hata işleyicisi yok\" diyor; aradaki neden yazılmıyor. İşleyici yeni bileşende takılı değil mi, yoksa hata ona ulaşmadı mı? Düzeltmenin yeri buna bağlı: birincisinde işleyici eklenir, ikincisinde `NODE_ENV` son engeldir.",
+   "kanit": "Hata yolu yazısı belge paylaşım servisi için, tanımadığı her hatayı 500'e çeviren merkezi işleyiciyi ve ASVS'deki adını (son çare hata işleyicisi) anlatıyor. Tehdit modelleme yazısı önizlemeyi aynı ürüne eklenen özellik diye tanıtıyor. Şekil 1'in sol sütunundaki uygulama kodu kutusunda \"kendi hata işleyicisi yok\" yazıyor.",
+   "oneri": "Nedeni bir cümleyle ver. En sadesi: \"Önizleme uçları ayrı bir Express uygulamasında açıldı ve merkezi işleyici ona takılmadı.\" Ardından dersi bağla: işleyici her uygulamaya ayrı takılır; unutulduğu yerde kararı yine varsayılan verir. Başka bir neden seçersen şekildeki kutu da ona uymalı."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Varsayılan bir sürüm özelliğidir",
+   "alinti": "dış varlıkları varsayılan olarak yüklemiyor ve iki seçenek bu varsayılanı geri açıyor: `XML_PARSE_NOENT` ve `XML_PARSE_DTDLOAD`.",
+   "sorun": "Dışarıdan içerik yüklemeyi açan seçenek iki tane değil. `dtdvalid` ve `dtdattr` da açıyor ve ikisi de aynı bağlamada duruyor. Okur yalnız `noent` ile `dtdload` arayan bir denetim kuralı yazarsa açık kalır. `DOCTYPE` reddi de `xinclude` seçeneğini kapsamaz.",
+   "kanit": "libxml2 belgesi `XML_PARSE_DTDATTR`'ın `DTDLOAD`'u da içerdiğini, `XML_PARSE_DTDVALID`'in dış DTD ile dış varlıkları yüklemeyi gerektirdiğini yazıyor (https://gnome.pages.gitlab.gnome.org/libxml2/html/parser_8h.html, 2026-12-23). Deney, libxmljs2 0.37.0: yazıdaki saldırı belgesi `{dtdvalid:true}` ile `text()=\"KANARYA-7f3a\"`; dış DTD `dtdload`, `dtdvalid` ve `dtdattr` ile okundu; DOCTYPE taşımayan bir belge `{xinclude:true}` ile kanaryayı okudu. OWASP rehberinin libxml2 bölümü iki seçenek sayıyor, metnin aktarımı doğru; yanlış olan listenin tam olduğu izlenimi.",
+   "oneri": "\"İki seçenek\" yerine \"bu varsayılanı geri açan seçenekler var; ekibin eklediği `noent` onlardan biri\" yaz. Kararı da seçenek adlarını tek tek yasaklamaya değil şuna bağla: ayrıştırıcı tek bir yerden, gevşetici hiçbir seçenek almadan çağrılır ve davranışını kanarya testi sınar."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Varsayılan bir sürüm özelliğidir (teşhis kutusunun cevabı)",
+   "alinti": "son yerleşik ağ istemcisi 2.15'te kaldırıldığından seçeneğin artık özel kaynak yükleyicilere iletilmek dışında bir etkisi yoktur",
+   "sorun": "Belge libxml2'nin bugünkü sürümünü anlatıyor; yazının kullandığı libxmljs2 0.37.0 ise içinde 2019'dan kalma libxml2 2.9.9'u taşıyor. 2.15 gerekçesi de, bir önceki paragraftaki `XML_PARSE_NO_XXE` önerisi (2.13'ten beri) de bu kod için geçerli değil; bağlama o seçeneği hiç sunmuyor. Yazı \"varsayılan bir sürümün özelliğidir\" derken kendi örneğinin hangi sürümle çalıştığını söylemiyor. Paketin bakımının bittiği de yazılmıyor; bir güvenlik yazısında okur onu öneri sanabilir.",
+   "kanit": "`require(\"libxmljs2\").libxml_version` → `2.9.9`; libxml2 sürüm notlarında 2.9.9'un tarihi 3 Ocak 2019 (https://gitlab.gnome.org/GNOME/libxml2/-/raw/master/NEWS). Paketin `xmlversion.h` dosyasında HTTP ve FTP desteği derleme dışı, `index.d.ts` içinde `no_xxe` yok. `{noent:true, nonet:true}` ile kanarya yine okundu, yani yazının sonucu doğru. Ağ adresi gösteren varlıkta ise `nonet` olsun olmasın hiç istek çıkmadı: bu bağlamada seçeneğin kapattığı bir ağ dalı yok. README'nin ilk satırı paketin artık bakılmadığını söylüyor; not 24 Mayıs 2024'te eklenmiş, npm'deki son sürüm 1 Haziran 2025 tarihli (https://github.com/marudor/libxmljs2).",
+   "oneri": "Bu, bölümün başlığını taşıyacak en iyi kanıt. Deneyi ver: `libxml_version` → `2.9.9`, ardından iki satır, `{noent:true}` ve `{noent:true, nonet:true}`, ikisinde de `KANARYA-7f3a`. Sonra cümleyi kur: \"Okuduğun belge 2.15'i anlatıyor, çalıştırdığın kitaplık 2.9.9.\" `XML_PARSE_NO_XXE`'nin bu bağlamada bulunmadığını ve paketin bakım dışı olduğunu birer yan cümleyle söyle. Sürümün davranışı değiştirdiği gerçek bir örnek istersen: CVE-2024-40896, libxml2 2.11, 2.12 ve 2.13'ün düzeltilmemiş sürümlerinde kendi SAX işleyicisiyle dış varlığı engelleyen kodun koruması boşa düşüyordu (https://nvd.nist.gov/vuln/detail/CVE-2024-40896)."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "orta",
+   "yer": "Varsayılan bir sürüm özelliğidir",
+   "alinti": "belgede tanımlanmış bir iç varlık, `noent: true` ile metindeki değeriyle yer değiştirir.",
+   "sorun": "XML'de varlığın ne olduğu, iç ve dış varlık ayrımı, genel ve parametre varlığı, `DOCTYPE` ile belge türü tanımının ilişkisi açıklanmadan geçiyor; saldırı belgesi bir cümleyle tarif ediliyor, kendisi ancak test kodunun içinde, tırnaklı dizgeler arasında görünüyor. Asıl mekanizma atlanıyor: bir varlığı yerine koymak neden dosya okumak demek? Ayrıca \"dış varlık\" bir önceki yazıda bambaşka bir anlamda, sistemin denetlemediği aktör diye tanımlandı; okur burada aynı terimi görünce o anlamı getirir. Seri sözleşmesinin 3. bölümü, aynı sözcük iki kavram taşıdığında çakışmanın metinde adlandırılmasını istiyor.",
+   "kanit": "Önceki üç yazıda arandı: \"dış varlıklar (external entity)\" tehdit modelleme yazısında veri akış diyagramının aktörleri için tanımlı; XML varlığı seride ilk kez burada geçiyor ve tanımsız. libxml2 belgesi `XML_PARSE_NOENT`'i anlatırken varlığı yerine koymak ile dış varlığı yüklemeyi aynı seçenekte birleştiriyor (https://gnome.pages.gitlab.gnome.org/libxml2/html/parser_8h.html).",
+   "oneri": "`diff`'ten önce üç satırlık bir XML göster ve üzerinden anlat: `DOCTYPE` içindeki `<!ENTITY firma \"Örnek A.Ş.\">` bir ada metin bağlar (iç varlık), `<!ENTITY x SYSTEM \"file:///…\">` bir ada adres bağlar (dış varlık), `&x;` o adı kullanır. Mekanizmayı tek cümleyle ver: ayrıştırıcı `&x;` yerine metni koyacaksa önce o metni elde etmek zorundadır; dış varlıkta bu, dosyayı okumaktır. Çakışmayı da ayır: \"Buradaki dış varlık, veri akış diyagramındaki dış varlık değil, belgenin dışındaki bir metnin adıdır.\""
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "orta",
+   "yer": "Varsayılan bir sürüm özelliğidir",
+   "alinti": "Bunu sabitleyen test, yalnızca test ortamında yazılmış bir kanarya dosyası kullanır",
+   "sorun": "Kanaryanın ne olduğu ve neden gerektiği söylenmiyor. Oysa sonraki dört yazı bu teste dönüyor, üçü \"güvenli varsayılanlar yazısındaki\" diye adını vererek; terimin açılacağı yer burası. Okurun bildiği \"canary\" ise büyük olasılıkla kademeli dağıtım anlamında; ayrım yapılmadığı için sürüm ve dağıtım yazısında iki anlam karışabilir.",
+   "kanit": "Serinin önceki üç yazısında \"kanarya\" hiç geçmiyor (arama, 2026-12-23). Git'in zihinsel modeli, birleştirme, geri alma ve sürüm yazılarında (okuma sırası 5, 7, 8, 10) açıklanmadan kullanılıyor.",
+   "oneri": "Testten önce bir cümle ekle: \"Kanarya, başka hiçbir yerde geçmeyen zararsız bir işaret metnidir; onu yanıtta görmek, sunucudaki dosyanın okunduğunun kanıtıdır.\" Ardından kısa bir ayrım: kademeli dağıtımdaki kanaryayla ilgisi yok."
+  },
+  {
+   "tur": "kod_kusuru",
+   "onem": "orta",
+   "yer": "Varsayılan bir sürüm özelliğidir (kanarya testi)",
+   "alinti": "DOCTYPE taşıyan içe aktarma belgesi reddedilir ve hiçbir dosya okunmaz",
+   "sorun": "Testin adı ölçmediği bir şeyi söylüyor. Üç beklenti de yanıta ve veritabanına bakıyor; dosyayı okuyup sonra 400 dönen bir uygulama bu testi geçer. İkinci sorun: adres `\"file://\" + canary` diye kurulduğu için Windows'ta geçersiz oluyor, ayrıştırıcı hata veriyor ve açık yerinde dururken test yeşil kalabiliyor. Testin önce kırılgan sürümde kırmızı görülmesi gerektiği de yazılmıyor.",
+   "kanit": "Denendi: `noent: true` ile ayrıştırıp (`text()=\"KANARYA-7f3a\"`) ardından `getDtd()` ile 400 dönen işleyici, durum kodu ve gövde beklentilerinin ikisini de geçti. Windows yoluyla `\"file://\" + \"C:\\…\"` → `Entity 'x' failed to parse`; `pathToFileURL(yol).href` ile aynı belge kanaryayı okudu.",
+   "oneri": "Adı ölçtüğüne indir: \"DOCTYPE taşıyan belge reddedilir ve kanarya yanıtta görünmez\"; sonraki yazılar testi zaten böyle anıyor. Adresi `pathToFileURL(canary).href` ile kur. Dosyanın okunmadığını da savunmak istiyorsan ayrıştırıcı çağrısını doğrudan sınayan ikinci bir beklenti ekle: aynı belge, red adımı olmadan ayrıştırıldığında başlık metni kanaryayı içermez. \"Bu testi önce `noent: true` sürümünde koş ve kırmızı gör\" cümlesini de ekle."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "orta",
+   "yer": "Varsayılan bir sürüm özelliğidir",
+   "alinti": "müşterinin dosyalarında kendi tanımladığı varlıklar var ve içe aktarılan başlıklarda bu varlıkların adları görünüyordu",
+   "sorun": "Bu ihtiyaç kullanılan kütüphanede ancak belge dizgeye çevrilirken doğuyor. Başlık `.text()` ile okunduğunda iç varlık `noent` olmadan da çözülüyor. Böylece en öğretici ders kaçıyor: ekip istediği sonucu tehlikeli seçeneğe hiç dokunmadan alabilirdi. Metin, iç varlığı çözmenin bedelinin dış varlığı açmak olduğu izlenimini bırakıyor.",
+   "kanit": "libxmljs2 0.37.0, seçeneksiz ayrıştırma. İç varlıklı başlıkta `text()=\"Ornek A.S. faturasi\"`, `toString()=\"<title>&firma; faturasi</title>\"`: varlığın adı yalnız `toString()` yolunda görünüyor. Aynı seçeneksiz okuma dış varlıkta boş dizge veriyor, dosya okunmuyor.",
+   "oneri": "Kırılgan koda başlığın nasıl okunduğunu ekle (`toString()`), sonra karşı örneği ver: `.text()` iç varlığı çözüyor, dış varlığı yüklemiyor. Buradan işe yarar bir kural çıkar: bir gevşetmeyi açmadan önce istediğin sonucu onsuz alıp alamadığına bak. `DOCTYPE` reddinin gerekçesini bundan ayrı yaz."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Varsayılan bir sürüm özelliğidir",
+   "alinti": "güvenli olmayan bir seçeneği yapılandırma anahtarına çevirmek sorunu taşır, çözmez.",
+   "sorun": "\"İki ders\"ten ikincisi gerekçesiz bir hüküm olarak kalıyor. Ardından gelen ASVS gereksinimi seçeneğin kapalı olmasını ister, anahtarın neden kötü olduğunu söylemez. Okur \"yalnız o müşteri için `XML_NOENT=true`\" çözümünün neden yanlış olduğunu bu metinden kuramaz.",
+   "kanit": "`v5.0.0-1.5.1` yalnız kısıtlayıcı yapılandırmayı ve dış varlık çözmenin kapalı olmasını istiyor (https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x10-V1-Encoding-and-Sanitization.md). Gerekçe yazının kendi modelinde duruyor: anahtarı açan değer bir ortam değişkeninden ya da konsoldan gelir, yani Şekil 2'deki inceleme sınırının dışından.",
+   "oneri": "Gerekçeyi yazının modelinden çıkar: \"Anahtar, kararı koddan alıp ortam değişkenine verir; seçeneği artık incelemeyi geçen değil, o değişkeni yazabilen kişi açar. Açıkken de risk aynıdır: bir müşteri için açılan seçenek, içe aktarma yetkisi olan herkese açılmıştır.\" ASVS cümlesi bunun ardından ölçüt olarak gelsin."
+  },
+  {
+   "tur": "kod_kusuru",
+   "onem": "orta",
+   "yer": "Eksik değer hangi yöne düşer? (ve Karar kartı, \"Karar\" satırı)",
+   "alinti": "Düzeltme iki kuraldan oluşuyor: yokluk güvenli tarafa düşer ve geçersiz değer süreci başlatmaz.",
+   "sorun": "Kod ikinci kuralı `DEBUG_ROUTES` için uygulamıyor: `True`, `1` ya da `fasle` sessizce `false` sayılıyor. Sonuç güvenli tarafta, ama cümle ve Karar kartındaki \"bilinmeyen değer süreci başlatmaz\" doğru değil; geliştirme makinesinde uçları açmak isteyen kişi de neden açılmadıklarını göremez. Hangi yokluğun varsayılana düştüğü (`DEBUG_ROUTES`), hangisinin süreci durdurduğu (`APP_ENV`, `NODE_ENV`) da ayrılmıyor, ölçüt okura bırakılıyor.",
+   "kanit": "Beş değer denendi: `\"True\"`, `\"1\"`, `\"yes\"`, `\"fasle\"`, `\"\"` → süreç açılıyor, `debugRoutes: false`. Yazıdaki altı test satırı yeşil (vitest 5.1.2), hiçbiri bu durumu sınamıyor. Önerilen denetim de denendi: `undefined` → `false`, `\"true\"` → `true`, `\"True\"`, `\"1\"` ve `\"\"` → süreç duruyor.",
+   "oneri": "`DEBUG_ROUTES` için yalnız `undefined`, `\"true\"` ve `\"false\"` değerlerini kabul et, başkasında `ConfigError` fırlat; tabloya `DEBUG_ROUTES: \"True\"` satırını ekle. Ölçütü bir cümleyle yaz: güvenli tarafı belli olan ve bizim kodun okuduğu ayar o tarafa düşer; güvenli tarafı olmayan (`APP_ENV`) ya da çerçevenin doğrudan okuduğu (`NODE_ENV`) ayar süreci durdurur."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Eksik değer hangi yöne düşer?",
+   "alinti": "if (deployed && source.NODE_ENV !== \"production\") {\n    throw new ConfigError(`${env}: NODE_ENV \"production\" olmalı",
+   "sorun": "Kod birden `APP_ENV` diye ikinci bir değişken getiriyor ve hazırlıkta da `NODE_ENV=production` istiyor; neden iki değişken olduğu söylenmiyor. Okur önceki bölümde `staging` değerinin geliştirme kipine düştüğünü gördü, ama çözümün \"ortamın adı ile çerçevenin kipini ayırmak\" olduğunu kendisi bulmak zorunda.",
+   "kanit": "Metinde `APP_ENV` ilk kez bu blokta geçiyor; onu açıklayan bir cümle yok. Çalıştırıldı: `{APP_ENV:\"staging\", NODE_ENV:\"staging\"}` → süreç duruyor; `{APP_ENV:\"staging\", NODE_ENV:\"production\"}` → açılıyor.",
+   "oneri": "Bloktan önce iki cümle koy: \"`NODE_ENV` bir ortam adı değil, çerçevenin kipidir ve dağıtılan her ortamda değeri `production` olmalıdır. Nerede çalıştığını ayrı bir değişken, `APP_ENV`, söyler; hazırlık kendi adını korur, çerçeve üretimdeki gibi davranır.\""
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Eksik değer hangi yöne düşer?",
+   "alinti": "const deployed = env === \"staging\" || env === \"production\";",
+   "sorun": "Denetimin kendisi de tek bir dizgeye bağlı. Üretime yanlışlıkla `APP_ENV=development` ile giden bir süreç bütün kuralları atlar: `NODE_ENV` sorulmaz, hata ayıklama uçları açılabilir, hata ayrıntısı `stack` olur. Yazının `NODE_ENV` için eleştirdiği zayıflık bir adım öteye taşınmış oluyor: yazım hatası yakalanıyor, geçerli ama yanlış değer yakalanmıyor. Metin sınırı yalnız \"listede olmayan bir ayar\" diye anıyor.",
+   "kanit": "Çalıştırıldı: `loadConfig({ APP_ENV: \"development\", DEBUG_ROUTES: \"true\" })` hata vermeden `{\"env\":\"development\",\"debugRoutes\":true,\"errorDetail\":\"stack\"}` döndürdü.",
+   "oneri": "Sınırı yaz ve sonraki bölüme köprü yap: denetim, ortamın kendisi hakkında söylediğine inanır; bu yüzden en güçlü önlem, dağıtılan yapıda geliştirme yolunun hiç bulunmamasıdır. \"Yapıdan çıkarılmış kod yanlış bir değerle bile çalışamaz\" cümlesi o zaman gerçek bir gerekçe kazanır. Kod vermek istersen: yapım sırasında yazılan bir işaret `APP_ENV` ile uyuşmuyorsa süreci durduran tek satır yeter."
+  },
+  {
+   "tur": "kod_kusuru",
+   "onem": "orta",
+   "yer": "Eksik değer hangi yöne düşer?",
+   "alinti": "return { env, debugRoutes, errorDetail: deployed ? \"generic\" : \"stack\" };",
+   "sorun": "Önceki bölüm kararı şöyle kurdu: \"kendi son çare hata işleyicimiz ortamdan bağımsız olarak yığın izi göndermez\". Burada yapılandırma nesnesi hata ayrıntısını ortama bağlıyor ve bu alanı kimin okuduğu söylenmiyor. `test` ortamı da `stack` alıyor; yanıtta iç ayrıntı olmadığını sınayan test orada üretimden farklı bir davranışa bakar. Bu, yazının `staging` için eleştirdiği durumun aynısı.",
+   "kanit": "Çalıştırıldı: `loadConfig({ APP_ENV: \"test\" })` → `{\"env\":\"test\",\"debugRoutes\":false,\"errorDetail\":\"stack\"}`. A02:2025'in önleme listesi geliştirme ortamını da sayarak ortamların aynı yapılandırılmasını istiyor (https://top10.owasp.org/2025/A02_2025-Security_Misconfiguration/); yazı bu maddeyi \"Kayma\" bölümünde aktarıyor ama `loadConfig`'in neden saptığını söylemiyor.",
+   "oneri": "En sadesi `errorDetail` alanını kaldırmak: yanıt her ortamda genel, ayrıntı her ortamda kayıtta. Geliştirme makinesinde ayrıntıyı tarayıcıda görmek isteniyorsa alanı yalnız `development` için aç, `test` üretim gibi davransın ve bu tek istisnayı bir cümleyle gerekçelendir. İkinci teşhis tablosundaki `errorDetail` satırı da buna göre değişir."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Eksik değer hangi yöne düşer?",
+   "alinti": "Açılmayan bir süreç görünür ve geri alınabilir bir arızadır; güvensiz bir değerle sessizce açılan süreç ise ne görünür ne de kendiliğinden geri döner.",
+   "sorun": "İlk yarı yalnız kademeli dağıtımda, eski örnekler ayaktayken doğru. Değer dağıtımdan sonra değişirse, ki yazının dördüncü bulgusu tam bu yoldan geldi, çalışan süreçler bunu fark etmeyebilir; ilk yeniden başlatmada ya da ölçeklemede yeni örnekler açılmaz ve denetim gecikmiş bir kesintiye dönüşür. \"Bedel bilerek seçiliyor\" deniyor ama bu hâli söylenmiyor.",
+   "kanit": "Kubernetes belgesi kötü bir dağıtımın kendiliğinden durmasını kademeli güncelleme ayarına (`maxUnavailable`) bağlıyor; eski örnekler bu sayede ayakta kalıyor (https://kubernetes.io/docs/concepts/workloads/controllers/deployment/, 2026-12-23). Yazıdaki `loadConfig` yalnız açılışta çağrılıyor; sonradan değişen değeri ancak bir sonraki açılışta görür.",
+   "oneri": "Denetimi iki yere koy: aynı `loadConfig` dağıtım hattında her ortamın değerleriyle kuru çalıştırılır, süreç açılışında yine çalışır. Bedeli de tamamla: \"Değer sonradan değişirse denetim ancak bir sonraki açılışta konuşur; aradaki boşluğu kayma denetimi kapatır.\" Bu cümle iki bölümü birbirine bağlar."
+  },
+  {
+   "tur": "kod_kusuru",
+   "onem": "orta",
+   "yer": "Kayma: aynı yapı, iki ortam",
+   "alinti": "const MAY_DIFFER = new Set([\"storageBucket\", \"publicBaseUrl\", \"databaseUrlRef\", \"replicas\"]);",
+   "sorun": "`loadConfig` döndürdüğü nesneye ortamın adını (`env`) koyuyor, izin listesinde `env` yok. Karşılaştırma bu nesneyi içeriyorsa test her zaman kırmızıdır; içermiyorsa açılış denetiminin değerleri hiç karşılaştırılmıyor demektir. `effectiveConfig` tanımlanmadığı için okur hangisi olduğunu bilemez. `JSON.stringify` ile karşılaştırma da içeriği aynı, anahtar sırası farklı iki nesneyi fark sayar.",
+   "kanit": "Yazıdaki blok, `effectiveConfig` = `loadConfig` çıktısı ile depodaki sabitler alınarak vitest'te koşuldu ve düştü: `expected [ 'env' ] to deeply equal []`. Aynı rolü ters anahtar sırasıyla taşıyan iki nesnede `driftBetween` → `[\"role\"]`; `node:util` içindeki `isDeepStrictEqual` ikisini eşit saydı.",
+   "oneri": "`env`'i izin listesine ekle, `effectiveConfig`'in neyi birleştirdiğini tek satırla söyle ve karşılaştırmayı `isDeepStrictEqual` ile yap."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Kayma: aynı yapı, iki ortam (ikinci teşhis kutusu)",
+   "alinti": "debugRoutes     staging=true                  production=false\nerrorDetail     staging=stack                 production=generic",
+   "sorun": "Bu farklar, bir önceki bölümde kurulan açılış denetimi varken ortaya çıkamaz: hazırlık `DEBUG_ROUTES=true` ile açılmaz, `errorDetail` hazırlıkta `stack` olamaz. `workerRole` satırı da belirsiz: karşılaştırma depodan üretiliyorsa geniş rol hazırlık için depoda yazılı ve incelenmiş demektir; konsoldan genişletildiyse bu raporda görünmez. Okur soruyu yazının kendi düzeltmesiyle çelişen bir tabloya bakarak çözüyor.",
+   "kanit": "`loadConfig({ APP_ENV:\"staging\", NODE_ENV:\"production\", DEBUG_ROUTES:\"true\" })` → \"staging: hata ayıklama uçları açılamaz\"; `DEBUG_ROUTES` olmadan → `errorDetail: \"generic\"`. Tablonun değerleri `driftBetween`'e verilince üç satır raporlanıyor (`debugRoutes`, `errorDetail`, `workerRole`): sayım doğru, senaryo tutmuyor.",
+   "oneri": "Tabloyu açılış denetiminin kural yazmadığı ayarlarla kur (örneğin `workerRole`, oturum süresi, en büyük yükleme boyutu) ve geniş rolün hazırlık için depoda yazıldığını açıkça söyle. Cevaptaki iki gerekçe iyi, kalsın: hazırlık üretimi temsil etmek için var; \"iç ortam\" bir ağ konumudur, güven derecesi değil."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Saldırı yüzeyi envanteri",
+   "alinti": "Buradan çıkan karar bir anahtar değil, bir yokluk: hata ayıklama yönlendiricisi üretim yapısına hiç girmez.",
+   "sorun": "Aynı yapı iki ortama dağıtılıyorsa yönlendirici hazırlıkta da yok demektir; yazı bu sonucu söylemiyor, oysa hazırlıkta hata ayıklayan ekibin ilk sorusu bu olur; cevabın yarısı bir önceki bölümün kutusunda duruyor, buraya bağlanmıyor. Kararın kanıtı da eksik: `listRoutes(app)` testi kayıtlı uçları sayar, kodun yapıda olup olmadığına bakmaz. Yönlendirici hiç çıkarılmasa, yalnız anahtar kapalı olsa da test yeşildir.",
+   "kanit": "Denendi (Express 5.3.0): `debugRouter` modülde yüklü ve `debugRoutes: false` iken `listRoutes(app)` → `[\"/imports\"]`; envanterle eşleşen test yeşil. Ölçülen, anahtarın kapalı olması; kodun yokluğu değil.",
+   "oneri": "Sonucu açıkça yaz: \"Aynı yapı iki ortama gittiği için yönlendirici hazırlıkta da yoktur; orada hata ayıklama ihtiyacı süreli ve kayıt tutulan ayrı bir erişimle karşılanır.\" İkinci teşhis kutusunun cevabı bununla birleşir. Kanıtı yapının kendisinde ara: dağıtılacak yapı çıktısında modülün bulunmadığını sınayan bir adım. `buildApp` testini \"kayıtlı uçlar\" diye adlandır."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Kaynakça (CWE-1188, CWE-611, CWE-489)",
+   "alinti": "Common Weakness Enumeration, CWE List Version 4.20. Erişim: 21 Ekim 2026.",
+   "sorun": "Künyedeki liste sürümü bugün güncel değil; üç künyede de aynı.",
+   "kanit": "CWE 5.0, 28 Ekim 2026'da; CWE 5.1, 16 Aralık 2026'da yayımlandı (https://cwe.mitre.org/news/archives/news2026.html, 2026-12-23). Yazının aktardığı üç tanım bugünkü sayfalarla uyumlu; değişen yalnız sürüm.",
+   "oneri": "Üç künyeyi \"CWE List Version 5.1. Erişim: 23 Aralık 2026\" yap. Aynı künye serinin başka yazılarında da varsa birlikte güncelle."
+  },
+  {
+   "tur": "kaynaksiz_iddia",
+   "onem": "dusuk",
+   "yer": "Kaynakça",
+   "alinti": "V1.5 Safe Deserialization; V15.2 Security Architecture and Dependencies.",
+   "sorun": "Künye iki bölümü birden anıyor, bağlantı yalnız V1 dosyasına gidiyor. `v5.0.0-15.2.3`'ü denetlemek isteyen okur metni orada bulamaz.",
+   "kanit": "`v5.0.0-15.2.3` şu dosyada: https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x24-V15-Secure-Coding-and-Architecture.md (açılıyor, 2026-12-23; gereksinimin seviyesi 2, yazıdaki aktarım doğru).",
+   "oneri": "V15 için ayrı bir künye satırı ve bağlantı ekle."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "dusuk",
+   "yer": "Varsayılan kimin kararı?",
+   "alinti": "İç ağdaki bir veritabanının adının ve portunun yanıtta durması, hata yolunu incelediğimiz yazıdaki CWE-209 örneğinin kendisi.",
+   "sorun": "Aynı zayıflık, ama aynı örnek değil. Hata yolu yazısındaki yanıt tablo ve kısıt adını, kaynak dosyasının yolunu ve veritabanı motorunu sızdırıyor; orada sunucu adı ya da port yok.",
+   "kanit": "Hata yolu yazısının ilgili paragrafı okundu (\"Bu yanıt tablo adını, kısıt adını …\"); sunucu adresi geçmiyor.",
+   "oneri": "\"CWE-209 örneğinin kendisi\" yerine \"aynı zayıflığın başka bir hâli: orada şema, burada iç ağ sızıyor\" yaz."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "dusuk",
+   "yer": "Varsayılan kimin kararı?",
+   "alinti": "Çerçevenin varsayılanı yalnızca o işleyiciye ulaşmayan bir hata kaldığında devreye girer",
+   "sorun": "\"Yalnızca\" fazla dar: hata kendi işleyicine ulaştıktan sonra da varsayılan devreye girebiliyor. Metin `NODE_ENV` koşulunu doğru yere bağlıyor, ama hangi hatanın işleyiciye ulaşmadığını örneklemiyor; işleyicisini takmış bir okur bu koşulu gereksiz sanabilir.",
+   "kanit": "Denendi (Express 5.3.0, `NODE_ENV` yok): özel işleyicinin kendisi hata verince varsayılan işleyici çalıştı ve yığın izini istemciye gönderdi; `NODE_ENV=production` ile aynı durumda yanıt `Internal Server Error`. Express belgesi iki durum daha sayıyor: yanıt başlıkları gönderildikten sonra gelen hata (deneyde bağlantı kapandı, gövde sızmadı) ve `next(err)`'in birden çok kez çağrılması (https://expressjs.com/en/guide/error-handling.html, 2026-12-23).",
+   "oneri": "Cümleyi şöyle kur: \"Kendi işleyicin yerindeyken de çerçevenin varsayılanı devreye girebilir; en basit yolu işleyicinin kendisinin hata vermesi. O anda `NODE_ENV` yoksa yığın izi yine istemciye gider. Açılış denetimindeki `NODE_ENV` koşulu bunun için var.\""
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Varsayılan kimin kararı?",
+   "alinti": "Express'in kendi belgesi de yığın izinin yalnızca üretim ortamında gönderilmediğini yazar.",
+   "sorun": "Cümle iki yöne okunuyor: \"yalnız üretimde gönderilmez\" ve \"yalnız üretimde değil, başka yerlerde de gönderilir\".",
+   "kanit": "Belgenin söylediği: varsayılan işleyici yığın izini istemciye yazar, üretim ortamında yazmaz (https://expressjs.com/en/guide/error-handling.html).",
+   "oneri": "\"Express'in belgesi de varsayılan işleyicinin yığın izini istemciye yazdığını, tek istisnanın üretim ortamı olduğunu söyler.\""
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Varsayılan bir sürüm özelliğidir",
+   "alinti": "denetim alanının dışındaki belgelere çözülen varlıklar içerebilen bir XML belgesini işler ve yanlış belgeleri çıktısına gömer.",
+   "sorun": "Çeviri kelimesi kelimesine; \"yanlış belgeler\" bozuk belge diye anlaşılıyor. Kastedilen, çıktıya girmemesi gereken belgeler. \"Belgelere çözülen varlıklar\" da Türkçede bir şey anlatmıyor.",
+   "kanit": "CWE-611 tanımı, adresi denetim alanının dışındaki belgeleri gösteren varlıklardan ve bu belgelerin çıktıya gömülmesinden söz ediyor (https://cwe.mitre.org/data/definitions/611.html, 2026-12-23).",
+   "oneri": "\"Ürün, varlıkları kendi denetimi dışındaki belgeleri gösterebilen bir XML'i işler ve çıktısına girmemesi gereken bir belgeyi oraya koyar.\""
+  },
+  {
+   "tur": "sekil_kusuru",
+   "onem": "dusuk",
+   "yer": "Varsayılan kimin kararı? (Şekil 1)",
+   "alinti": "Tipik bir serviste bir ayar en az beş katmandan geçer",
+   "sorun": "Metin beş katman sayıyor, Şekil 1 dört katman ve bir sonuç kutusu çiziyor. Eksik kalan \"çalışma anında elle yapılan değişiklik\", dördüncü bulguyu doğuran katman. Okur beş kutuyu beş katman sanabilir.",
+   "kanit": "SVG'deki kutular: çerçeve ya da kütüphane varsayılanı, uygulama kodu, kod deposundaki yapılandırma, ortam değişkeni, etkin değer, altta açılış denetimi. Elle değişiklik için kutu yok.",
+   "oneri": "Beşinci katmanı kesikli kutu olarak ekle (\"çalışırken elle değişiklik: bu ayar için yok\") ya da metinde \"Şekil 1 ilk dördünü izliyor, beşincisi Şekil 2'nin konusu\" de."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "dusuk",
+   "yer": "Hazırlıkta çalışıyordu (tablo)",
+   "alinti": "| Bulgu | Üretimdeki etkin değer | Değeri kim yazdı |",
+   "sorun": "İnceleme, kısa tanıtımın da söylediği gibi üretime çıkmadan önce yapılıyor ve konu bir sürüm adayı. Sütun başlığı ise açığın üretimde zaten çalıştığını söylüyor. Serinin öyküsünde `noent` üretime hiç çıkmadı.",
+   "kanit": "Sürüm ve dağıtım yazısı bunu açıkça yazıyor: \"1.3.0 `noent`'ten önce çıktı\". Git'in zihinsel modeli yazısında `noent` 15 Ekim'de, 1.4.0 adayı 19 Ekim'de. Bu incelemenin yapıldığı günlerde üretimde 1.3.0 var; `noent` satırı yalnız adayda, 1.4.0 da üretime yamayla birlikte çıkıyor.",
+   "oneri": "Sütunu \"Aday üretime çıktığında etkin olacak değer\" diye adlandır; rol satırında değişikliğin üretimde şimdiden yapılmış olduğunu belirt."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Hazırlıkta çalışıyordu ve Varsayılan kimin kararı? (komut bloğu)",
+   "alinti": "ekibi ilk kez hazırlık ve üretim ortamlarının etkin yapılandırmasını yan yana koymaya götürmüş",
+   "sorun": "\"Hazırlık\" ve \"yapı çıktısı\" seride ilk kez taşıyıcı terim olarak kullanılıyor, karşılıkları (staging, build artifact) verilmiyor. Bir sonraki yazı \"hazırlık alanı\"nı Git'in staging area'sı için kullanınca aynı sözcük iki anlam taşıyor. Ayrıca `$ NODE_ENV=staging node probe.mts` yazımı yalnız POSIX kabuğunda çalışır; PowerShell kullanan okur hata alır.",
+   "kanit": "Arama: hazırlık ortamı önceki yazılarda bir kez geçiyor (hata yolu yazısı), karşılığı yok; \"yapı çıktısı\" ilk kez burada. Deney Git Bash'te çalıştırıldı, dört satır yazıdakiyle aynı.",
+   "oneri": "İlk geçişte \"hazırlık (staging) ortamı\" ve \"yapı çıktısı (build artifact)\" yaz. Komut bloğunun üstüne \"Bash; PowerShell'de önce `$env:NODE_ENV = \"staging\"`\" notunu ekle."
+  },
+  {
+   "tur": "kaynaksiz_iddia",
+   "onem": "dusuk",
+   "yer": "Kayma: aynı yapı, iki ortam",
+   "alinti": "A02:2025'in önleme listesi kaymaya karşı üç şey ister … Proactive Controls'un C5 maddesi kaymanın kök nedenine bakar",
+   "sorun": "İki kaynak da kaymadan söz etmiyor; bağı yazar kuruyor. Aktarılan maddeler doğru, onları kaymaya bağlayan çıkarım kaynağın sözü gibi duruyor.",
+   "kanit": "İki sayfanın ham metninde \"drift\" arandı, geçmiyor (https://top10.owasp.org/2025/A02_2025-Security_Misconfiguration/ ve https://top10proactive.owasp.org/the-top-10/c5-secure-by-default/, 2026-12-23).",
+   "oneri": "\"A02:2025'in önleme listesindeki üç madde kaymaya karşı da işe yarar\" ve \"C5'in önerisi, kaymayı doğuran elle değişikliğin yerine dosyayı koyar\" gibi, çıkarımın yazara ait olduğu belli olan bir yazım seç."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Kayma: aynı yapı, iki ortam",
+   "alinti": "İkinci kontrol çalışırken çalışır. Süreç açılırken gizli olmayan etkin yapılandırmasının bir özetini açılış kaydına ve bir metrik etiketine yazar",
+   "sorun": "\"Çalışırken çalışır\" okuru durduruyor. İçerik de başlığıyla uyuşmuyor: açılışta yazılan özet, sonradan değişen değeri görmez. \"Özet\"in karma değeri mi kısa liste mi olduğu da belli değil; metrik etiketi karmayı düşündürüyor, o zaman hangi ayarın ayrıştığı görülemez.",
+   "kanit": "Metnin kendi sırası: özet \"süreç açılırken\" yazılıyor, izleme onu \"sürümün beklenen özetiyle\" karşılaştırıyor. Serinin sürüm yazısında \"özet\", imaj özeti (digest) anlamında kullanılıyor.",
+   "oneri": "\"İkinci kontrol, sistem çalışırken yapılır\" diye başla. Özetin ne olduğunu söyle: ayar adları ve değerleriyle kayda yazılan kısa liste, karşılaştırma için de onun karması. Açılıştan sonra değişen ayarı yalnız düzenli canlı sorgunun gördüğünü ekle."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "dusuk",
+   "yer": "Saldırı yüzeyi envanteri",
+   "alinti": "bir ortamın dışarıya açtığı her girişin listesidir … sunucunun kendisinin bağlandığı dış adresler",
+   "sorun": "Tanım girişleri sayıyor, listenin son maddesi ise çıkış yönü. Okur ikisinden birini hata sanır. Çıkış adreslerinin neden saldırı yüzeyine girdiği söylenmiyor.",
+   "kanit": "ASVS `v5.0.0-13.1.1` (ikinci seviye) uygulamanın bağlandığı dış servislerin ve kullanıcının dış adres verebildiği durumların belgelenmesini istiyor (https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x22-V13-Configuration.md); çıkış adreslerinin listede yeri var, metin bu gereksinimi anmıyor. Yazının XXE bulgusu da nedenini gösteriyor: belgeyi gönderen kişi, sunucunun hangi adresi okuyacağını seçiyor.",
+   "oneri": "Tanımı \"bir ortamın dışarıdan veri aldığı ya da dışarıya bağlandığı her noktanın listesi\" yap. Çıkış adresleri için yarım cümlelik gerekçe ver ve `v5.0.0-13.1.1`'i dayanak olarak ekle."
+  }
+ ],
+ "hesaplar": [
+  {
+   "alinti": "Dört satırın ikisinde değeri kimse yazmadı, öbür ikisinde yazan kişi başka bir sorunu çözüyordu",
+   "yeniden": "Tablo sayıldı: 'Kimse' yazan 2 satır (hata ayıklama uçları, hata yanıtı), birinin yazdığı 2 satır (noent, rol); 2 + 2 = 4. Sayım doğru; ilk satırda varsayılanı ekibin kendi koşulu veriyor (boşluklara bak).",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "eşlediği on altı CWE arasında hem XML dış varlık başvurusu (CWE-611) hem etkin bırakılmış hata ayıklama kodu (CWE-489) var",
+   "yeniden": "A02:2025 sayfasındaki eşlenen CWE listesi sayıldı: 16; 611 ve 489 listede.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "ortalama yaygınlığı yüzde 3,00, en yüksek yaygınlığı yüzde 27,70",
+   "yeniden": "A02:2025 puan tablosu: eşlenen CWE 16, en yüksek yaygınlık %27,70, ortalama yaygınlık %3,00.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Dört çalıştırmanın üçünde istemci hatanın metnini alıyor",
+   "yeniden": "probe.mts, Node 24.22.1 ve finalhandler 2.1.1: değişken yok, `staging` ve `Production` → hata metni; `production` → `Internal Server Error`. 3/4; dört satır yazıdaki çıktıyla birebir aynı.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "yalnızca açıkça yazılmış `false` uçları kapatıyor; değişkenin yokluğu, boş dizge, `False` ya da `0` açıyor",
+   "yeniden": "`DEBUG_ROUTES !== \"false\"` koşulu altı değerle çalıştırıldı: yok, boş dizge, `False`, `0`, `true` → açık; `false` → kapalı.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Tipik bir serviste bir ayar en az beş katmandan geçer",
+   "yeniden": "Cümlede sayılan katmanlar: varsayılan, uygulama kodu, depodaki dosya, ortam değişkeni, elle değişiklik = 5. Şekil 1'de çizilen katman 4, beşinci kutu etkin değer. Metin kendi içinde doğru, şekille uyuşmuyor.",
+   "sonuc": "belirsiz"
+  },
+  {
+   "alinti": "[{ APP_ENV: \"production\" }, /NODE_ENV/],\n  [{ APP_ENV: \"production\", NODE_ENV: \"Production\" }, /NODE_ENV/],",
+   "yeniden": "`it.each` bloğu vitest 5.1.2 ile, yalnız `AppConfig` ve `ConfigError` tanımı eklenerek koşuldu: 6 satırın 6'sı geçti.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "hazırlık ve üretim yalnızca izin verilen anahtarlarda ayrışır\", () => {\n  expect(driftBetween(effectiveConfig(\"staging\"), effectiveConfig(\"production\"))).toEqual([]);",
+   "yeniden": "`effectiveConfig` yazıda tanımlı değil; `loadConfig` çıktısı ile depodaki sabitlerden kurulunca sonuç `[\"env\"]`, test düşüyor. `env` izin listesine eklenince `[]`.",
+   "sonuc": "yanlis"
+  },
+  {
+   "alinti": "Yalnızca ilk satır bir ortam kimliğidir ve izin listesinde durur; öteki üçü güvenlik ayarıdır",
+   "yeniden": "Tablonun dört satırı `driftBetween`'e verildi: `[\"debugRoutes\",\"errorDetail\",\"workerRole\"]`, yani 3 fark; `storageBucket` izin listesinde.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "yukarıdaki kanarya testi bu değişiklikten sonra da kırmızı kalır",
+   "yeniden": "`{noent:true, nonet:true}` ile `text()=\"KANARYA-7f3a\"`; belge kabul edildiği için `expect(400)` düşer. Koşul: dosya adresi geçerli kurulmuş olmalı (Windows'ta metindeki birleştirme ayrıştırma hatası veriyor).",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "barındırmamasını ister; üçü de ikinci seviyededir.",
+   "yeniden": "ASVS v5.0.0 etiketindeki tablolar: 13.4.2 → 2, 13.4.5 → 2, 15.2.3 → 2. Üçü de ikinci seviye.",
+   "sonuc": "dogru"
+  }
+ ],
+ "iddialar": [
+  {
+   "alinti": "Kategori 2021 edisyonundaki beşinci sıradan ikinciye çıktı ve eşlediği on altı CWE",
+   "kaynak": "https://top10.owasp.org/2025/A02_2025-Security_Misconfiguration/",
+   "durum": "dogrulandi",
+   "bulgu": "Sayfa, kategorinin beşinci sıradan ikinciye çıktığını ve 16 CWE eşlediğini yazıyor (giriş paragrafı ve puan tablosu, 2026-12-23)."
+  },
+  {
+   "alinti": "kategori sayfasına göre tekrarlanabilir bir sertleştirme süreci olmayan sistemler daha yüksek risk altındadır",
+   "kaynak": "https://top10.owasp.org/2025/A02_2025-Security_Misconfiguration/",
+   "durum": "dogrulandi",
+   "bulgu": "Açıklama bölümünün son cümlesi aynı şeyi söylüyor (2026-12-23)."
+  },
+  {
+   "alinti": "yazılım kapsamlı bir kullanıcı yapılandırması gerektirmeden güvenli bir durumda başlamalı ve varsayılan ayar her zaman en güvenli seçenek olmalıdır",
+   "kaynak": "https://top10proactive.owasp.org/the-top-10/c5-secure-by-default/",
+   "durum": "dogrulandi",
+   "bulgu": "C5'in açıklama bölümü tanımı böyle veriyor; 2024 hâlâ son edisyon (2026-12-23)."
+  },
+  {
+   "alinti": "uygulamanın varsayılan yapılandırması internette kullanım için güvenli olmalıdır",
+   "kaynak": "https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x22-V13-Configuration.md",
+   "durum": "dogrulandi",
+   "bulgu": "V13'ün kontrol hedefi. 5.0.0 bugün de projenin kararlı sürümü (yayın sayfası, 2026-12-23)."
+  },
+  {
+   "alinti": "güvenliği etkileyen her ayar için varsayılan değerlerin güvenli olduğu bir temel çizgi tanımlamak (PW.9.1) ve bu varsayılanları uygulayıp her ayarı belgelemek (PW.9.2)",
+   "kaynak": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "PW.9.1 ve PW.9.2 metinleri uyumlu; PW.9.1'in ilk örneği ayarların sınanmasını da istiyor. v1.2 hâlâ taslak, nihai sayfası yok (2026-12-23)."
+  },
+  {
+   "alinti": "değiştirmesi beklenen bir kaynağın güvensiz bir varsayılanla başlatılması",
+   "kaynak": "https://cwe.mitre.org/data/definitions/1188.html",
+   "durum": "dogrulandi",
+   "bulgu": "CWE-1188'in açıklaması aynı; değiştirecek kişi olarak kurulumcu, yönetici ve bakımcı sayılıyor (2026-12-23)."
+  },
+  {
+   "alinti": "ortamı sırasıyla kendisine verilen seçenekten, `NODE_ENV` değişkeninden ya da ikisi de yoksa `development` diye belirler",
+   "kaynak": "https://github.com/pillarjs/finalhandler/blob/v2.1.1/index.js",
+   "durum": "dogrulandi",
+   "bulgu": "Kaynaktaki öncelik sırası bu; ortam `production` değilse gövdeye yığın izi konuyor. Çalıştırılarak da doğrulandı. finalhandler 2.1.1 ve Express 5.3.0 bugün de npm'deki son sürümler (2026-12-23)."
+  },
+  {
+   "alinti": "Çerçevenin varsayılanı yalnızca o işleyiciye ulaşmayan bir hata kaldığında devreye girer",
+   "kaynak": "https://expressjs.com/en/guide/error-handling.html",
+   "durum": "yanlis",
+   "bulgu": "Belge, özel işleyici varken varsayılanın çalıştığı iki durum daha sayıyor: başlıklar gönderildikten sonra gelen hata ve `next()`'in hatayla birden çok kez çağrılması (hata işleyicisi yazma bölümü, 2026-12-23)."
+  },
+  {
+   "alinti": "libxml2, 2.9 sürümünden beri dış varlıkları varsayılan olarak yüklemiyor",
+   "kaynak": "https://cheatsheetseries.owasp.org/cheatsheets/XML_External_Entity_Prevention_Cheat_Sheet.html",
+   "durum": "dogrulandi",
+   "bulgu": "Rehberin libxml2 bölümü bunu yazıyor. Deney: paketlenmiş libxml2 2.9.9, seçeneksiz ayrıştırmada dosyayı okumadı (2026-12-23)."
+  },
+  {
+   "alinti": "iki seçenek bu varsayılanı geri açıyor: `XML_PARSE_NOENT` ve `XML_PARSE_DTDLOAD`",
+   "kaynak": "https://gnome.pages.gitlab.gnome.org/libxml2/html/parser_8h.html",
+   "durum": "yanlis",
+   "bulgu": "libxml2 belgesine göre `DTDATTR` `DTDLOAD`'u içeriyor, `DTDVALID` dış DTD ve dış varlıkları yüklüyor; deneyde ikisi de dışarıdan içerik okudu (2026-12-23)."
+  },
+  {
+   "alinti": "Bağlamanın kendi testleri seçeneği masum bir işle gösteriyor",
+   "kaynak": "https://raw.githubusercontent.com/marudor/libxmljs2/main/test/xml_parser.test.js",
+   "durum": "dogrulandi",
+   "bulgu": "Seçenek testinde iç varlık `noent: true` ile değerine çevriliyor; dış varlıktan söz edilmiyor (2026-12-23)."
+  },
+  {
+   "alinti": "aynı zamanda dış varlıkların, hem genel hem parametre varlıklarının yüklenmesini de açar; belge bunu tehlikeli diye niteler",
+   "kaynak": "https://gnome.pages.gitlab.gnome.org/libxml2/html/parser_8h.html",
+   "durum": "dogrulandi",
+   "bulgu": "`XML_PARSE_NOENT` maddesi bunu ve `XML_PARSE_NO_XXE` önerisini yazıyor; seçenek 2.13.0 sürüm notlarında tanıtılmış (2026-12-23). Yazıdaki bağlama libxml2 2.9.9 taşıdığı için öneriyi uygulayamaz."
+  },
+  {
+   "alinti": "yalnızca kütüphanenin yerleşik HTTP ve FTP istemcilerinin ağ erişimini kapatır",
+   "kaynak": "https://gnome.pages.gitlab.gnome.org/libxml2/html/parser_8h.html",
+   "durum": "dogrulandi",
+   "bulgu": "`XML_PARSE_NONET` maddesi bunu ve son yerleşik istemcinin 2.15'te kaldırıldığını yazıyor. Belge doğru aktarılmış; yazıdaki kitaplığın sürümü için geçerli değil (2026-12-23)."
+  },
+  {
+   "alinti": ".NET Framework 4.5.2'den önceki sürümlerde dış varlık saldırılarına açık, 4.5.2 ve sonrasında korumalıdır",
+   "kaynak": "https://cheatsheetseries.owasp.org/cheatsheets/XML_External_Entity_Prevention_Cheat_Sheet.html",
+   "durum": "yanlis",
+   "bulgu": "Rehberin .NET bölümü eşiği uygulamanın etkin hedef sürümüne bağlıyor; eski ya da eksik hedefte yeni çalışma zamanı da korumuyor. 4.8.1 kurulu makinede deneyle doğrulandı (2026-12-23)."
+  },
+  {
+   "alinti": "XML ayrıştırıcılarının kısıtlayıcı bir yapılandırmayla çalışmasını ve dış varlık çözme gibi güvenli olmayan özelliklerin kapalı olmasını ister",
+   "kaynak": "https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x10-V1-Encoding-and-Sanitization.md",
+   "durum": "dogrulandi",
+   "bulgu": "`v5.0.0-1.5.1`, seviye 1 (2026-12-23)."
+  },
+  {
+   "alinti": "belge türü tanımları mümkün olan her yerde kapatılır, ayrıştırıcı destekliyorsa `DOCTYPE` taşıyan belge reddedilir",
+   "kaynak": "https://cheatsheetseries.owasp.org/cheatsheets/XML_External_Entity_Prevention_Cheat_Sheet.html",
+   "durum": "dogrulandi",
+   "bulgu": "Rehberin genel bölümü iki öneriyi de veriyor (2026-12-23)."
+  },
+  {
+   "alinti": "desteklenmeyen bir güvenlik ayarı bir yapılandırma hatası sayılmalı, güvenilmeyen XML kısmi bir sertleştirmeyle işlenmeye devam etmemelidir",
+   "kaynak": "https://cheatsheetseries.owasp.org/cheatsheets/XML_External_Entity_Prevention_Cheat_Sheet.html",
+   "durum": "dogrulandi",
+   "bulgu": "Rehberde aynı ilke var (2026-12-23)."
+  },
+  {
+   "alinti": "hata ayıklama kodu etkin hâlde sürüme çıkmış bir ürün",
+   "kaynak": "https://cwe.mitre.org/data/definitions/489.html",
+   "durum": "dogrulandi",
+   "bulgu": "CWE-489'un açıklaması bu (2026-12-23)."
+  },
+  {
+   "alinti": "geliştirme, test ve üretim ortamlarının yalnızca kimlik bilgileri farklı olacak biçimde aynı yapılandırılması",
+   "kaynak": "https://top10.owasp.org/2025/A02_2025-Security_Misconfiguration/",
+   "durum": "dogrulandi",
+   "bulgu": "Önleme listesinin ilk maddesi; geliştirme ortamını da kapsıyor. Sayfa kaymadan söz etmiyor, bağı yazar kuruyor (2026-12-23)."
+  },
+  {
+   "alinti": "doğrulamalar otomatik değilse en az yılda bir elle yapılmasını ister",
+   "kaynak": "https://top10.owasp.org/2025/A02_2025-Security_Misconfiguration/",
+   "durum": "dogrulandi",
+   "bulgu": "Önleme listesinde var (2026-12-23)."
+  },
+  {
+   "alinti": "politikalar kaynak kod gibi yönetilir, yani bir kaynak kod yönetim sistemine konur, sürümlenir, erişimi denetlenir ve değişiklik yönetimine tabi olur",
+   "kaynak": "https://top10proactive.owasp.org/the-top-10/c5-secure-by-default/",
+   "durum": "dogrulandi",
+   "bulgu": "C5'in uygulama bölümü bunu politika dosyaları için söylüyor (2026-12-23)."
+  },
+  {
+   "alinti": "aynı otomatik ve sürekli değerlendirmeyi API yığınının bütünü için ister",
+   "kaynak": "https://owasp.org/API-Security/editions/2023/en/0xa8-security-misconfiguration/",
+   "durum": "dogrulandi",
+   "bulgu": "API8:2023'ün önleme bölümü bütün ortamlarda sürekli ve otomatik değerlendirme istiyor; bağlantı yeni adrese yönleniyor ve açılıyor (2026-12-23)."
+  },
+  {
+   "alinti": "iç API belgelerinin ve izleme uçlarının bilerek istenmedikçe açılmamasını",
+   "kaynak": "https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x22-V13-Configuration.md",
+   "durum": "dogrulandi",
+   "bulgu": "`v5.0.0-13.4.5`; `13.4.2` de aynı dosyada, ikisi de seviye 2 (2026-12-23)."
+  },
+  {
+   "alinti": "test kodu, örnek parçalar ve geliştirme işlevi barındırmamasını ister",
+   "kaynak": "https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x24-V15-Secure-Coding-and-Architecture.md",
+   "durum": "dogrulandi",
+   "bulgu": "`v5.0.0-15.2.3`, seviye 2. Kaynakçadaki bağlantı bu dosyaya gitmiyor (2026-12-23)."
+  },
+  {
+   "alinti": "varsayılan ve bilinen dosyaların kaldırıldığını ve üretimde hata ayıklama kodu ya da eklentisi kalmadığını doğrulamayı",
+   "kaynak": "https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/02-Configuration_and_Deployment_Management_Testing/",
+   "durum": "dogrulandi",
+   "bulgu": "WSTG-CONF-02'nin test hedefleri; CONF-05'in hedefi de uyumlu. v4.2 hâlâ kararlı sürüm (2026-12-23)."
+  },
+  {
+   "alinti": "*CWE-1188: Initialization of a Resource with an Insecure Default*. Common Weakness Enumeration, CWE List Version 4.20.",
+   "kaynak": "https://cwe.mitre.org/news/archives/news2026.html",
+   "durum": "eskimis",
+   "bulgu": "Güncel liste 5.1 (16 Aralık 2026); 5.0, 28 Ekim 2026'da çıktı. Tanımlar değişmemiş."
+  },
+  {
+   "alinti": "*libxmljs2 0.37.0* — ayrıştırıcı seçenekleri (`noent`, `dtdload`, `nonet`).",
+   "kaynak": "https://github.com/marudor/libxmljs2",
+   "durum": "dogrulandi",
+   "bulgu": "0.37.0 (1 Haziran 2025) npm'deki son sürüm ve üç seçenek kaynakta var. README paketin artık bakılmadığını yazıyor; yazıda bu bilgi yok (2026-12-23)."
+  }
+ ],
+ "kaliplar": [
+  {
+   "tur": "giris_hatirlatmasi",
+   "yer": "Hazırlıkta çalışıyordu",
+   "alinti": "Tehdit modelini çizdiğimiz önizleme özelliği incelemeden geçti ve sürüm adayına girdi.",
+   "karar": "kalsın",
+   "neden": "Tek cümle; öyküyü başlatıyor ve hangi sistemden söz edildiğini kuruyor."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Hazırlıkta çalışıyordu",
+   "alinti": "Bu yazının sorusu, yapılandırmayı kodla aynı inceleme ve test disiplinine nasıl sokacağımız.",
+   "karar": "çıksın",
+   "neden": "Bir önceki yazının kapanışı aynı cümleyi kuruyor. Ayrıca yarısı eksik: XML bulgusu incelemenin yetmediğini gösteriyor."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Varsayılan bir sürüm özelliğidir",
+   "alinti": "Burada iki ders var. Birincisi, varsayılan bir kütüphane adının değil, bir sürümün ve bir seçenek kümesinin özelliğidir.",
+   "karar": "kısalsın",
+   "neden": "Duyuru çıksın, fikir cümlesi doğrudan gelsin; ikinci dersin gerekçesi eklenince sayıma gerek kalmıyor."
+  },
+  {
+   "tur": "gereksiz_tarihce",
+   "yer": "Hazırlıkta çalışıyordu",
+   "alinti": "Kategori 2021 edisyonundaki beşinci sıradan ikinciye çıktı ve eşlediği on altı CWE arasında",
+   "karar": "kısalsın",
+   "neden": "Sayılar doğru ama hiçbir karara girmiyor; paragraf bunu kendisi de söylüyor. Kalması gereken iki şey var: dört bulgunun A02 tarifindeki karşılığı ve tekrarlanabilir sertleştirme süreci cümlesi. Son cümlenin öznesi de kaymış: ortak kökü adlandıran sayı değil, kategori sayfası."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Varsayılan kimin kararı?",
+   "alinti": "Program tarafında SSDF v1.1'in PW.9 uygulaması aynı işi iki adımda ister",
+   "karar": "kısalsın",
+   "neden": "C5, V13, PW.9 ve CWE-1188 arka arkaya aynı tanımı veriyor. C5 tanım için, PW.9.1 temel çizgi fikri için yeter; ötekiler Karar kartında ve kaynakçada durabilir. Açılan yer, varsayılanın kimin kararı olduğunu söylemeye harcansın."
+  },
+  {
+   "tur": "kutu",
+   "yer": "Varsayılan bir sürüm özelliğidir",
+   "alinti": "**Teşhis et:** XXE bulgusunu kapatmak için açılan değişiklik tek satır: `{ noent: true }` yerine `{ noent: true, nonet: true }`.",
+   "karar": "anlatının içine taşınsın",
+   "neden": "Soru iyi: okur seçeneğin adına güvenip güvenmeyeceğini sınıyor. Cevap ise bir belge aktarımı; iki satırlık deney çıktısı (ikisinde de kanarya okunuyor) hem kısaltır hem ikna eder."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Eksik değer hangi yöne düşer?",
+   "alinti": "Hata yolunu incelediğimiz yazıdaki kırılgan yetki kontrolünü hatırla: yalnızca açık bir ret işlemi durduruyordu",
+   "karar": "kalsın",
+   "neden": "Aynı koşul biçimini iki ayrı yerde gösterdiği için fikri gerçekten kuruyor. Yazıdaki öteki hata yolu hatırlatmaları (korelasyon kimliği, fail-closed'un bedeli, dış test) birer yan cümleye insin."
+  },
+  {
+   "tur": "yapay_merak",
+   "yer": "Eksik değer hangi yöne düşer?",
+   "alinti": "Hata ayıklama uçlarının satırı en kısa olanı ve en öğreticisi",
+   "karar": "çıksın",
+   "neden": "Kendini duyuran vurgu; kod bloğu ve altındaki dört girdi zaten öğretiyor."
+  },
+  {
+   "tur": "kutu",
+   "yer": "Kayma: aynı yapı, iki ortam",
+   "alinti": "**Teşhis et:** Dağıtım öncesi karşılaştırma şu farkları raporluyor ve ekip \"üretim doğru, hazırlık zaten iç ortam\" diyerek kapıyı geçirmek istiyor.",
+   "karar": "anlatının içine taşınsın",
+   "neden": "Önce verisi düzelmeli. Ekibin itirazı gerçekçi ve cevaptaki iki gerekçe güçlü. Tablodaki farklar açılış denetimi varken oluşamadığı için senaryo bugünkü hâliyle kendi yazısıyla çelişiyor."
+  },
+  {
+   "tur": "yapay_merak",
+   "yer": "Kayma: aynı yapı, iki ortam",
+   "alinti": "en az yılda bir elle yapılmasını ister; kayma bir yıl beklemez.",
+   "karar": "çıksın",
+   "neden": "Özdeyiş gibi duruyor, gerekçe taşımıyor. Yerine nedeni yaz: konsoldan yapılan değişiklik o anda etkili olur, yıllık denetim onu aylar sonra görebilir."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Karar kartı",
+   "alinti": "Bir varsayılandan, bir ortam değişkeninden ya da konsoldan gelen değer bu sınırı incelenmeden geçer.",
+   "karar": "kısalsın",
+   "neden": "Kart kalsın: okurun işinde kullanacağı bir araç. Varsayım ve Güven sınırı satırları girişteki iki cümlenin neredeyse aynısı; kısaltılsın. Varsayım, Karar ve Negatif test satırları boşluklardaki düzeltmelerle birlikte değişecek."
+  },
+  {
+   "tur": "sirada_ne_var",
+   "yer": "Sırada ne var",
+   "alinti": "Sıradaki yazı bu soruları Git'in bir değişikliği nasıl temsil ettiğiyle cevaplıyor: dal bir kopya değil, bir işaretçidir.",
+   "karar": "kısalsın",
+   "neden": "Köprü sorusu iyi ve bu yazının düzeltmesinden doğuyor; iki cümleye insin. İki noktadan sonrası sıradaki yazının cevabını veriyor, çıksın."
+  }
+ ],
+ "sekiller": [
+  {
+   "ad": "etkin-degerin-katmanlari.svg",
+   "ogrettigi": "Bir ayarın etkin değerini hangi katmanın yazdığını, kimse yazmadığında varsayılanın kazandığını iki bulguyu yan yana izleyerek gösterir.",
+   "kusur": "Üç kusur. (1) XML sütunu açılış denetimine bağlanıyor, o denetim ayrıştırıcı seçeneğini görmüyor. (2) Sol sütunda ortam değişkeni uygulama kodunu eziyor gibi çiziliyor, Express'te tersi geçerli. (3) Metindeki beşinci katman, elle değişiklik, çizilmemiş. İlk ikisi okura yanlış öğretiyor; SVG ile alt metin birlikte düzeltilmeli."
+  },
+  {
+   "ad": "yapilandirmanin-iki-yolu.svg",
+   "ogrettigi": "İncelenen değişikliğin depodan iki ortama gittiğini, konsoldaki elle değişikliğin incelemeyi ve depoyu atlayıp doğrudan üretime yazdığını, kaymanın da ancak canlı değer depodaki beklenen değerle karşılaştırılınca göründüğünü gösterir.",
+   "kusur": "Küçük: kayma denetimi yalnız üretimden değer alıyor, oysa öyküde rol önce hazırlıkta genişletildi. Şekil bu hâliyle korunabilir; istenirse hazırlıktan da noktalı bir ok eklenir. Alt metin şekille uyumlu."
+  }
+ ],
+ "iyi_calisan": [
+  "Dört bulguyu 'Değeri kim yazdı' sütunuyla veren tablo: hatayı listelemek yerine kararın sahibini sorduruyor. Yalnız sütun başlığı ve iki hücre düzelsin, yapı kalsın.",
+  "`probe.mts` deneyi: kısa, kendi başına çalışıyor ve dört satırlık çıktısı bugün de birebir üretiliyor. `staging` ve `Production` satırları fikri tek bakışta kuruyor.",
+  "`DEBUG_ROUTES !== \"false\"` çözümlemesi: tek satır kod, dört ayrı girdi ve hata yolu yazısındaki olumsuz koşulla kurulan bağ. Yazının en temiz öğreten yeri; özetin örneği de buradan çıkar.",
+  "`noent` adının yanıltması ve `nonet` eklemenin yerel dosyayı durdurmaması: ana iddia deneyle doğrulandı (iki seçenekle de kanarya okundu).",
+  "`loadConfig` ve altı satırlık test tablosu: eksik, yanlış yazılmış ve bilinmeyen değeri yan yana gösteriyor; olduğu gibi yeşil.",
+  "Hazırlığın üretimden farklı olmasının neden kabul edilemeyeceğine verilen iki gerekçe: hazırlık üretimi temsil etmek için var; 'iç ortam' bir ağ konumudur, güven derecesi değil.",
+  "'Fark bir uyarıdır, otomatik bir düzeltme değil' kararı ve nedeni: konsoldaki değişiklik bir olay müdahalesinin parçası olabilir.",
+  "Şekil 2: incelemeli ve incelemesiz yolu tek bakışta ayırıyor, sonraki yazılar da buna yaslanıyor.",
+  "Sınır cümleleri: 'yalnızca ona yazdığın kuralları uygular', 'Envanter de kapsadığı kadar konuşur'. Aşırı güven vermiyor.",
+  "Kaynak aktarımları: A02:2025, C5, V13, PW.9, 1.5.1, 13.4.2, 13.4.5, 15.2.3, WSTG ve API8 ham metinle uyumlu, kaynakçadaki bağlantıların hepsi açılıyor."
+ ],
+ "ozet_notu": {
+  "cekirdek": [
+   "Bir ayarı yazmadığında karar ortadan kalkmaz; onu varsayılanı yazan kişi vermiş olur. Bu kişi bazen çerçevenin yazarı, bazen kendi kodundaki koşulu yazan sensin.",
+   "Çalışan sürecin kullandığı değer, ayarı okuyan kodun en son dikkate aldığı dolu katmandan gelir; hiçbiri yazmadıysa varsayılan kazanır. Dosyada yazana değil bu etkin değere bakılır.",
+   "Yokluğun hangi yöne düştüğünü koşulun biçimi belirler: `!== \"false\"` yokluğu açığa, `=== \"true\"` kapalıya düşürür.",
+   "Güvenli tarafı olmayan ya da çerçevenin doğrudan okuduğu ayarda varsayılan yetmez; eksik ya da tanınmayan değerde süreç açılmaz. Bedeli, açılmayan servistir ve bilerek ödenir.",
+   "İki ortamın aynı olması güvenli olduklarını göstermez: ikisi aynı yanlış değeri taşıyabilir. Eşitlik yalnız hazırlıkta geçen testin üretim için de geçerli kalmasını sağlar. (Bu adım bugünkü tam metinde yok. Kararı kimin verdiği, katman sırasının ürüne göre değiştiği, çerçevenin doğrudan okuduğu ayarın süreci durdurması, bildirilen hedef ve sınırdaki `APP_ENV` koşulu da eksik. Özet tam metinle aynı şeyi söylemek zorunda olduğu için önce ilgili boşluklar düzeltilmeli.)",
+   "Seçeneğin adı ne yaptığını söylemez. `noent` varlıkları kapatmaz, yerine koyar; dış varlığı yerine koymak için ayrıştırıcının gösterilen dosyayı okuması gerekir. Bunu değeri okuyan inceleme değil, sunucuya konan işaret metnini arayan test gösterir.",
+   "Güvenli varsayılan bir kütüphane adının değil, sürümün, seçeneklerin ve bildirilen hedefin özelliğidir; yükseltme onu değiştirebilir.",
+   "Konsoldan yapılan değişiklik depoda iz bırakmaz; çalışan değer ile depodaki tanımın arası böyle açılır ve bunu yalnız ikisini karşılaştıran düzenli bir denetim bulur.",
+   "Üretimde gerekmeyen kodu kapalı tutmak yerine yapıya hiç koymamak, yanlış bir değerin açabileceği bir şey bırakmaz."
+  ],
+  "ornek": "`if (process.env.DEBUG_ROUTES !== \"false\")` satırı. Hazırlıkta değişken `true`, üretimde hiç tanımlı değil; uçlar ikisinde de açık. İki ortamı karşılaştıran bir denetim fark görmez, çünkü fark yok. Koşul `=== \"true\"` olunca yokluk kapalıya düşer. Tek satır üç fikri birden taşıyor: varsayılan bir karardır, yokluğun yönü koşulda yazılıdır, eşitlik güvenlik değildir. Yer kalırsa ikinci örnek `noent`: ada değil davranışa bakmak.",
+  "sinir": "Açılış denetimi yalnız kuralı yazılmış ayarları bilir ve ortamın kendisi hakkında söylediğine inanır; üretimde yanlışlıkla `APP_ENV=development` verilirse bütün kurallar atlanır. Bir kütüphane yükseltmesinin değiştirdiği davranışı yalnız davranış testi görür. Yanlış değer iki ortamda ve depoda aynıysa hiçbir karşılaştırma onu bulmaz. Uygulamanın envanteri yük dengeleyicinin ya da yan konteynerin açtığı girişi bilmez.",
+  "sonrakine_birak": "Düzeltmenin hangi commit'te, dalda ve yapıda olduğu; önceden açılmış bir dalın onu kendiliğinden alıp almadığı ve dalın bir kopya değil işaretçi olduğu sıradaki yazının cevabı. İncelemeyi kuralla zorunlu kılmak da ekip akışı ve ruleset yazılarına kalsın."
+ },
+ "engeller": [
+  "GitHub API'si anahtarsız istekleri 403 ile sınırladı; kullanıcının kimliği kullanılmadı, kaynaklar ham dosya adreslerinden ve GitHub sayfalarından okundu.",
+  "Kanarya testi, envanter testi ve ortam karşılaştırma testi yazıdaki hâliyle koşulamadı: `testEnv`, `api`, `imports`, `buildApp`, `listRoutes`, `readInventory`, `effectiveConfig` ve `PROD_LIKE_BASE_URL` tanımlı değil. Eşdeğer yardımcılar yazılarak denendi; `loadConfig` bloğu iki tür tanımı eklenerek aynen koşuldu.",
+  ".NET Framework'ün eski çalışma zamanları kurulu değil; eşik, 4.8.1 üzerinde yalnız hedef bildirimi değiştirilerek denendi. ASP.NET'in `httpRuntime` yolu çalıştırılmadı, OWASP rehberinden okundu.",
+  "libxmljs2 yalnız Windows x64 hazır ikilisiyle denendi. Paketlenen libxml2 sürümü ve HTTP/FTP ayarı bütün platformların kullandığı kaynak klasöründen okundu.",
+  "Yazı 8'in reflog süresi ve yazı 9'un 'onay bir insanın baktığını kanıtlar' borcu başka bir oturumda düzeltiliyor; bu yazıya düşen satır yok. ARASTIRMA 29. bölümde yazı 4 için bakım borcu da yazılı değil."
+ ]
+}

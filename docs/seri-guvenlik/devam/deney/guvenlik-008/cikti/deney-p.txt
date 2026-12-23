@@ -1,0 +1,8 @@
+P1 git log --oneline -- <yol>
+423bf86 Revert "Merge branch 'feature/ayar'"
+d578f45 ayar: test ortamı
+P2 git log --oneline --all --full-history -- <yol>
+423bf86 Revert "Merge branch 'feature/ayar'"
+2865580 Merge branch 'feature/ayar'
+d578f45 ayar: test ortamı
+BITTI

@@ -1,0 +1,1315 @@
+{
+ "seri": "boun",
+ "sira": 25,
+ "slug": "np-tamlik-hesaplamanin-sinirlari",
+ "fikir": "Bir problemin zor olduğu, zorluğu bilinen bir problemi cevabı bozmadan ve polinom zamanda ona çevirerek gösterilir: yenisini hızlı çözen her algoritma eskisini de hızlı çözerdi, bu yüzden bütün iddia çevirinin yönüne dayanır.",
+ "gecersiz_kilan": "P = NP çıkarsa NP-tamlıktan “hızlı algoritma yok” sonucu çıkmaz; P ≠ NP olsa bile sınır genel girdinin en kötü durumuna aittir, girdi kısıtlanınca (iki literalli clause'lar, küçük sayılar) ya da kesin cevaptan vazgeçilince geçmez.",
+ "soru": "Bir problemin hızlı bir algoritması, hatta hiçbir algoritması olmadığını, bütün algoritmaları tek tek denemeden nasıl savunursun?",
+ "cevap": "Hiç algoritma yoksa çelişkiyle: durma problemini çözen bir program olsaydı, ona sorup tersini yapan bir program da yazılırdı ve o program kendi üzerinde çelişirdi. Hızlısı beklenmiyorsa indirgemeyle: bilinen NP-tam bir problemi yeniye çevirirsin, böylece yenisinin hızlı çözümü binlerce problemi birden çözmek anlamına gelir.",
+ "terimler": [
+  {
+   "terim": "karar problemi",
+   "is": "Cevabı EVET ya da HAYIR olan soru; farklı problemlerin zorluğunu aynı dilde karşılaştırmayı sağlar.",
+   "kritik": true
+  },
+  {
+   "terim": "karar verilebilir / karar verilemez",
+   "is": "Her girdide sonunda doğru cevabı veren bir programın var olup olmadığını ayırır.",
+   "kritik": true
+  },
+  {
+   "terim": "durma problemi",
+   "is": "Bir programın bir girdide durup durmayacağını soran, hiçbir programın genel olarak cevaplayamadığı somut örnektir.",
+   "kritik": true
+  },
+  {
+   "terim": "R ve EXP",
+   "is": "Sonlu zamanda ve üstel zamanda çözülen problemleri toplayan iki sınıf; P'nin ve NP'nin nerede durduğunu gösterir.",
+   "kritik": false
+  },
+  {
+   "terim": "P",
+   "is": "Polinom zamanda çözülen karar problemlerinin sınıfı; yazı boyunca “kolay” sözcüğünün yerini tutar.",
+   "kritik": true
+  },
+  {
+   "terim": "NP",
+   "is": "EVET cevabının kısa bir kanıtı polinom zamanda denetlenebilen karar problemlerinin sınıfı; “çözülemeyen” demek değildir.",
+   "kritik": true
+  },
+  {
+   "terim": "sertifika",
+   "is": "Cevabın EVET olduğuna ikna eden kısa kanıt; NP tanımının var olmasını istediği şey budur.",
+   "kritik": true
+  },
+  {
+   "terim": "doğrulayıcı",
+   "is": "Girdiyi ve sertifikayı alıp kanıtın tuttuğunu polinom zamanda denetleyen algoritma.",
+   "kritik": true
+  },
+  {
+   "terim": "indirgeme (≤p)",
+   "is": "Bir problemin girdisini, cevabı aynı kalacak biçimde ötekinin girdisine polinom zamanda çevirir; zorluğu taşıyan araç budur.",
+   "kritik": true
+  },
+  {
+   "terim": "NP-zor",
+   "is": "NP'deki her problemin ona çevrilebildiğini söyler; NP'de olmayı gerektirmez.",
+   "kritik": true
+  },
+  {
+   "terim": "NP-tam",
+   "is": "Hem NP'de hem NP-zor olan problem; birinin hızlı çözümü hepsini çözer.",
+   "kritik": true
+  },
+  {
+   "terim": "SAT / 3SAT",
+   "is": "Bir Boolean formülünü doğru yapan atama var mı sorusu; indirgemelerin başladığı bilinen zor problem.",
+   "kritik": true
+  },
+  {
+   "terim": "eş-sağlanabilir",
+   "is": "İki formülün aynı formül olmadan, ikisi birden sağlanabilir ya da ikisi birden sağlanamaz olması; indirgeme için bu kadarı yeter.",
+   "kritik": false
+  },
+  {
+   "terim": "bağımsız küme",
+   "is": "Aralarında hiç kenar olmayan düğümler; 3SAT'tan indirgemenin hedefi olarak kullanılıyor.",
+   "kritik": true
+  },
+  {
+   "terim": "düğüm örtüsü",
+   "is": "Her kenarın en az bir ucunu içeren düğüm kümesi; bağımsız kümenin tümleyeni.",
+   "kritik": false
+  },
+  {
+   "terim": "zayıf / güçlü NP-tam",
+   "is": "Zorluğun yalnız büyük sayılardan mı geldiğini, yoksa sayılar küçükken de sürüp sürmediğini ayırır.",
+   "kritik": false
+  },
+  {
+   "terim": "2-boyama / 3-boyama",
+   "is": "Komşu düğümlere farklı renk verme sorusu; 2 renkte kolay, 3 renkte NP-tam olduğu için eşik örneği.",
+   "kritik": false
+  },
+  {
+   "terim": "Kosaraju–Sharir algoritması (gövdede adı yok)",
+   "is": "Yönlü grafın güçlü bağlı bileşenlerini iki dolaşmayla, doğrusal zamanda bulur.",
+   "kritik": false
+  },
+  {
+   "terim": "yoğunlaştırma grafı",
+   "is": "Her güçlü bağlı bileşeni tek düğüme büzer; çevrimsiz kaldığı için topolojik sıraya dizilebilir.",
+   "kritik": false
+  },
+  {
+   "terim": "imalar grafı",
+   "is": "İki literalli her clause'u iki “biri yanlışsa öteki doğru” okuna çevirir; 2-SAT'ı graf sorusuna dönüştürür.",
+   "kritik": false
+  },
+  {
+   "terim": "2-SAT",
+   "is": "Her clause'u iki literalli sağlanabilirlik sorusu; üstel sayıda ataması olduğu hâlde doğrusal zamanda çözülür.",
+   "kritik": true
+  }
+ ],
+ "dayandigi_terimler": [
+  {
+   "terim": "sayılabilir / sayılamaz küme",
+   "nerede": "BOUN 5 (Kümeler, Fonksiyonlar ve Bağıntılar), satır 123–129"
+  },
+  {
+   "terim": "köşegen argümanı",
+   "nerede": "BOUN 5, satır 127; bu yazıda yalnız adı geçiyor"
+  },
+  {
+   "terim": "denklik bağıntısı ve parçalanış",
+   "nerede": "BOUN 5, satır 103"
+  },
+  {
+   "terim": "çelişkiyle ispat",
+   "nerede": "BOUN 3 (İspat Teknikleri), satır 101"
+  },
+  {
+   "terim": "yapıcı / yapıcı olmayan ispat",
+   "nerede": "BOUN 3, satır 151–159"
+  },
+  {
+   "terim": "niceleyicinin değillemesi",
+   "nerede": "BOUN 2 (Önermeler ve Niceleyiciler), satır 159–165"
+  },
+  {
+   "terim": "karşıt ters",
+   "nerede": "BOUN 3 (İspat Teknikleri), satır 21 ve 69"
+  },
+  {
+   "terim": "kısmi doğruluk, sonlanma, azalan ölçü",
+   "nerede": "BOUN 19 (Doğruluk), satır 31–35 ve 127–135"
+  },
+  {
+   "terim": "durum makinesi",
+   "nerede": "BOUN 19, satır 39"
+  },
+  {
+   "terim": "O ve Θ",
+   "nerede": "BOUN 9 ve 17"
+  },
+  {
+   "terim": "karşılaştırma modeli",
+   "nerede": "BOUN 24 (Alt Sınırlar), satır 53"
+  },
+  {
+   "terim": "sayma sıralaması",
+   "nerede": "BOUN 15 (Sıralama), satır 110; Θ(n + u) koşuluyla"
+  },
+  {
+   "terim": "0/1 sırt çantası, sözde polinom, bellekleme ve tablolama",
+   "nerede": "BOUN 22 (Dinamik Programlama), satır 70 ve 139–143"
+  },
+  {
+   "terim": "yol ve yürüyüş",
+   "nerede": "BOUN 7 (Graflar ve Ağaçlar), satır 73; yol, bütün düğümleri farklı yürüyüş diye tanımlı"
+  },
+  {
+   "terim": "negatif çevrim, en kısa yol",
+   "nerede": "BOUN 23 (Graf Algoritmaları), satır 85 ve 130"
+  },
+  {
+   "terim": "BFS, DFS, bitiş sırası, topolojik sıralama, DAG",
+   "nerede": "BOUN 16 (Graf Temsilleri), satır 115–117"
+  },
+  {
+   "terim": "dağılma kuralı, VE/VEYA/DEĞİL kapıları",
+   "nerede": "BOUN 8 (Boolean Cebiri), satır 91 ve 129"
+  },
+  {
+   "terim": "literal ve clause",
+   "nerede": "acilmamis (serinin başka yazısında da geçmiyor)"
+  },
+  {
+   "terim": "2-CNF",
+   "nerede": "acilmamis"
+  },
+  {
+   "terim": "bölüntü ve 3-bölüntü",
+   "nerede": "acilmamis"
+  },
+  {
+   "terim": "dil (biçimsel dil, Şekil 1'de “NP dili”)",
+   "nerede": "acilmamis"
+  },
+  {
+   "terim": "Church–Turing tezi",
+   "nerede": "acilmamis (yalnız kaynakçada adı var)"
+  },
+  {
+   "terim": "yaklaşıklama, parametreli algoritma",
+   "nerede": "acilmamis"
+  },
+  {
+   "terim": "zorluk varsayımına dayanan kriptografi",
+   "nerede": "acilmamis"
+  }
+ ],
+ "gonderme_yapanlar": [
+  {
+   "yazi": "BOUN 3 (İspat Teknikleri), satır 159",
+   "ne_ariyor": "Çözülemeyen problemlerin var olduğunu gösteren sayma argümanının yapıcı olmadığını, somut örneği ayrı bir argümanın verdiğini burada bulmak istiyor.",
+   "korunacak_yer": "“Karar problemleri ve hiç çözülemeyenler”: sayma argümanı, durma problemi ve ikisi arasındaki yapıcı / yapıcı olmayan karşılaştırması (en az bir kez)."
+  },
+  {
+   "yazi": "BOUN 5 (Kümeler, Fonksiyonlar ve Bağıntılar), satır 129",
+   "ne_ariyor": "Programların sayılabilir, {0, 1} değerli fonksiyonların sayılamaz olmasından karar verilemezliğe giden köprüyü ve durma problemini.",
+   "korunacak_yer": "Aynı bölümün 3.–5. paragrafları. Argüman BOUN 5'te tam kurulduğu için burada kısalabilir ama sonucu ve durma problemi kalmalı."
+  },
+  {
+   "yazi": "BOUN 9 (Karmaşıklık: Big-O), satır 112",
+   "ne_ariyor": "“n sayının kendisi mi, yoksa basamak sayısı mı?” ayrımının neden kritik olduğunu.",
+   "korunacak_yer": "“Sözde polinom neden kolaylık değildir”: 808 baytlık girdi ile 1,8 × 10²¹ hücrelik tablo karşılaştırması."
+  },
+  {
+   "yazi": "BOUN 22 (Dinamik Programlama), satır 143",
+   "ne_ariyor": "Sırt çantasının gerçek polinom zamanda çözülüp çözülemeyeceği sorusunun cevabını.",
+   "korunacak_yer": "“Sözde polinom neden kolaylık değildir”. Bugün cevap verilmiyor: sırt çantasının NP-tam olduğu yazılmamış, eklenmeli."
+  },
+  {
+   "yazi": "BOUN 24 (Alt Sınırlar), satır 131–133",
+   "ne_ariyor": "Sınırın modelden probleme geçişini, P ve NP'nin niceleyici diliyle tanımını, indirgemeyi ve durma problemini.",
+   "korunacak_yer": "“Sınır artık modelin değil, problemin”, “P, NP ve doğrulayıcı” (niceleyicili tanım) ve “İndirgeme: zorluğu taşımak” bölümleri. BOUN 24 indirgemenin “graf algoritmaları makalesinin maliyet muhasebesiyle” savunulacağını da söylüyor; o gönderme burada kalkarsa orada da düşmeli."
+  },
+  {
+   "yazi": "BOUN 41 (Kapanış), satır 69",
+   "ne_ariyor": "İndirgemenin yönünü ve ters çevirince ne gösterilmiş olduğunu: 3SAT'a indirgemek yalnız NP'de olmayı gösterir.",
+   "korunacak_yer": "“İndirgeme: zorluğu taşımak”: iki adım listesi ve Şekil 2'nin iki paneli."
+  },
+  {
+   "yazi": "BOUN 41 (Kapanış), satır 70",
+   "ne_ariyor": "Güçlü bağlı bileşeni ve yönlü grafta bağlılığın “zayıf ve güçlü” diye ikiye ayrılmasını.",
+   "korunacak_yer": "“Güçlü bağlı bileşenler ve ters bitiş sırası”: tanım ve denklik bağıntısı cümlesi. “Zayıf bağlılık” bu yazıda da serinin başka yazısında da yok; tek cümleyle eklenebilir."
+  },
+  {
+   "yazi": "BOUN 1 (Bilimsel Mülakat), satır 91",
+   "ne_ariyor": "Faz C'nin NP-tamlıkla kapandığını.",
+   "korunacak_yer": "Yazının konusu; özel bir cümle aranmıyor."
+  }
+ ],
+ "gondermeler": [
+  {
+   "hedef": "BOUN 24 (Alt Sınırlar, Olasılıksal ve Paralel Algoritmalar)",
+   "ne_ariyor": "n log n sınırının karşılaştırma modeline ait olduğu ve model değişince kalktığı.",
+   "hedefte": "var",
+   "not": "Satır 53 ve 131. BOUN 24'ün kapanışı bu yazının girişini neredeyse kelimesi kelimesine söylüyor."
+  },
+  {
+   "hedef": "BOUN 5 (Kümeler, Fonksiyonlar ve Bağıntılar)",
+   "ne_ariyor": "Sayılabilirlik ve köşegen argümanı.",
+   "hedefte": "var",
+   "not": "Satır 123–129. Program sayısı ile fonksiyon sayısı karşılaştırması orada tam kurulu."
+  },
+  {
+   "hedef": "BOUN 5",
+   "ne_ariyor": "Denklik bağıntısının kümeyi parçalaması.",
+   "hedefte": "var",
+   "not": "Satır 103."
+  },
+  {
+   "hedef": "BOUN 3 (İspat Teknikleri)",
+   "ne_ariyor": "Çelişkiyle ispat kalıbı.",
+   "hedefte": "var",
+   "not": "Satır 101."
+  },
+  {
+   "hedef": "BOUN 3",
+   "ne_ariyor": "Yapıcı ve yapıcı olmayan varlık ispatı ayrımı.",
+   "hedefte": "var",
+   "not": "Satır 151–159; oradaki söz bu yazıya bırakılmış."
+  },
+  {
+   "hedef": "BOUN 19 (Doğruluk: Döngü Değişmezleriyle İspat)",
+   "ne_ariyor": "Kısmi doğruluk ile sonlanma ayrımı ve azalan ölçü.",
+   "hedefte": "var",
+   "not": "Satır 31–35 ve 127–135."
+  },
+  {
+   "hedef": "BOUN 19",
+   "ne_ariyor": "Durum makinesi modeli (kapanışta).",
+   "hedefte": "var",
+   "not": "Satır 39."
+  },
+  {
+   "hedef": "BOUN 17 (Asimptotik Analiz)",
+   "ne_ariyor": "“Öyle bir … vardır ki” niceleyici kalıbı.",
+   "hedefte": "var",
+   "not": "Satır 32 ve 36."
+  },
+  {
+   "hedef": "BOUN 2 (Önermeler ve Niceleyiciler)",
+   "ne_ariyor": "Değillemenin niceleyicinin türünü değiştirmesi.",
+   "hedefte": "var",
+   "not": "Satır 159–165."
+  },
+  {
+   "hedef": "BOUN 23 (Graf Algoritmaları)",
+   "ne_ariyor": "İndirgemede kullanıldığı söylenen “maliyet muhasebesi”.",
+   "hedefte": "kismen",
+   "not": "Satır 59 ve 75: orada muhasebe Prim ile Dijkstra'nın kuyruk işlemlerini saymak (V kez çıkar, E kez azalt). İndirgemeyle ya da polinomların bileşimiyle ilgisi yok."
+  },
+  {
+   "hedef": "BOUN 23",
+   "ne_ariyor": "Negatif çevrim varken en kısa yolun iyi tanımsız olması.",
+   "hedefte": "var",
+   "not": "Satır 85 ve 130. Orada da çevrimi yeniden dolaşma serbestliği varsayılıyor; “yol” sözcüğü BOUN 7'nin tanımıyla çelişiyor. Bu yazıdaki cümle düzelirse orası da aynı koşulu söylemeli."
+  },
+  {
+   "hedef": "BOUN 8 (Cebirsel Yapılar ve Boolean Cebiri)",
+   "ne_ariyor": "Mantıksal eşdeğerlik kuralları, özellikle dağılma kuralı.",
+   "hedefte": "var",
+   "not": "Satır 91 ve 129."
+  },
+  {
+   "hedef": "BOUN 22 (Dinamik Programlama)",
+   "ne_ariyor": "0/1 sırt çantasının O(nC) çözümü ve sözde polinom uyarısı.",
+   "hedefte": "var",
+   "not": "Satır 139–143. Sırt çantasının sınıfı sorusu açıkça bu yazıya bırakılmış."
+  },
+  {
+   "hedef": "BOUN 22",
+   "ne_ariyor": "Bellekleme ile tablolamayı karşılaştıran altküme toplamı örneği.",
+   "hedefte": "var",
+   "not": "Satır 70. Tablonun bir hücresinin ne tuttuğu orada da söylenmiyor; burada yarım cümle iyi olur."
+  },
+  {
+   "hedef": "BOUN 22",
+   "ne_ariyor": "“bağımlılık grafının şekli deseni belirler” alıntısı.",
+   "hedefte": "kismen",
+   "not": "Satır 29'daki cümle “Desenleri bu grafın şekli ayırır”. Tırnak içindeki söz orada yok, konu da güçlü bağlı bileşenlerle ilgisiz."
+  },
+  {
+   "hedef": "BOUN 9 (Karmaşıklık: Big-O)",
+   "ne_ariyor": "Girdi boyutu sayının kendisi mi basamak sayısı mı sorusu.",
+   "hedefte": "var",
+   "not": "Satır 112. BOUN 22 satır 143 aynı soruyu “tam olarak buraya çıkıyor” diye bir kez kapatmış."
+  },
+  {
+   "hedef": "BOUN 16 (Graf Temsilleri, BFS ve DFS)",
+   "ne_ariyor": "BFS ile 2-boyanabilirliğe karar verme.",
+   "hedefte": "kismen",
+   "not": "BFS var; 2-boyama, iki parçalı graf ya da iki renk hiç geçmiyor (arandı). Yöntem burada baştan anlatılmalı."
+  },
+  {
+   "hedef": "BOUN 16",
+   "ne_ariyor": "Güçlü bağlı bileşen tanımı ve algoritmasının ertelenmesi.",
+   "hedefte": "kismen",
+   "not": "Satır 105 “karşılıklı erişilebilirlik” diyor ve iki dolaşmalı yöntemi bir cümleyle haber veriyor. “Tanım şuydu” diye aktarılan cümle orada yok, anlam aynı."
+  },
+  {
+   "hedef": "BOUN 16",
+   "ne_ariyor": "Ters bitiş sırasının DAG'da topolojik sıralama vermesi.",
+   "hedefte": "var",
+   "not": "Satır 115–117, ispatıyla."
+  },
+  {
+   "hedef": "BOUN 16",
+   "ne_ariyor": "“Doğrusal zaman” sözünün Θ(|V| + |E|) olması.",
+   "hedefte": "var",
+   "not": "Satır 37."
+  },
+  {
+   "hedef": "BOUN 26 (İşletim Sistemi Nedir?)",
+   "ne_ariyor": "Sıradaki yazı: işletim sistemi, kullanıcı ve çekirdek kipi, sistem çağrısı.",
+   "hedefte": "var",
+   "not": "Kipler “Güçlü yalıtım ve donanım desteği” (satır 37), sistem çağrısı satır 53'teki bölümde kuruluyor. Durum makinesi modeli de söz verildiği gibi orada kullanılıyor. BOUN 26 bu yazıdan bir bilgi aramıyor (arandı)."
+  }
+ ],
+ "bosluklar": [
+  {
+   "tur": "mantik_boslugu",
+   "onem": "yuksek",
+   "yer": "Sınır artık modelin değil, problemin, 3. paragraf",
+   "alinti": "bazı problemler için **hiçbir** modelde algoritma yoktur — yalnızca yavaş değil, hiç yok",
+   "sorun": "Yazının bütün iddiası sınırın artık modele bağlı olmaması, ama nedeni hiç söylenmiyor. Okur bir önceki yazıda modeli değiştirince sınırın kalktığını gördü; burada neden kalkmadığını soracak. Cevap, makul bilgisayar modellerinin birbirini taklit edebilmesidir (Church–Turing tezi). P ve NP için bir şey daha gerekir: taklidin bedeli en çok polinom olmalı. Tez yalnız kaynakçada geçiyor.",
+   "kanit": "6.045 Lecture 6, §4 (https://ocw.mit.edu/courses/6-045j-automata-computability-and-complexity-spring-2011/d6c18e634cdf3363ecac909bd2958b8b_MIT6_045JS11_lec06.pdf): “given any ‘reasonable’ model of computation you like … you can write compilers and interpreters that translate programs back and forth between that model and the Turing machine model”. Cook'un Clay metni (https://www.claymath.org/wp-content/uploads/2022/06/pvsnp.pdf): Turing makineleri daha verimli modelleri “by at most squaring or cubing the computation time” taklit eder, “Thus P is a robust class”; aynı metin kuantum bilgisayarı bu ikinci iddiaya bir soru işareti olarak anıyor. algs4 6.6 (https://algs4.cs.princeton.edu/66intractability/) de aynı bağımsızlığı söylüyor. Hepsi 23 Aralık 2026'da açıldı. Seride “Church” sözcüğü yalnız bu yazının kaynakçasında var (arandı).",
+   "oneri": "Karar verilemezlik bölümünün sonuna ya da girişe üç cümle: bir makinenin yaptığı her şeyi ötekinde bir yorumlayıcı yazarak yaparsın; öyleyse birinde çözülemeyen problem ötekinde de çözülemez. Yorumlayıcı işi en çok polinom kadar yavaşlatır, bu yüzden “polinom zamanda çözülür” sözü de makineden makineye değişmez. n log n ile n arasındaki ince fark ise bu taklitte kaybolur; önceki sınırın modele bağlı kalması bundandır. Bunun ispatlanmış teorem değil tez olduğunu ve kuantum bilgisayarın yalnız ikinci kısmı, yani hızı zorladığını bir cümleyle ekle."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "yuksek",
+   "yer": "Sınır artık modelin değil, problemin, 2. paragraf",
+   "alinti": "Üç kademeli bir cevap var ve mülakatta üçünü de ayırt edebilmen beklenir.",
+   "sorun": "Yüksek lisansta sözlü mülakat kalktı; cümle okura bugün olmayan bir sınavı ve kaynağı olmayan bir beklentiyi söylüyor. Yayımlanan konu listesinde NP-tamlık adıyla geçmiyor.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (23 Aralık 2026'da açıldı): “All applicants are required to take the written scientific examination”; “Total Number of Questions: 12 (3 compulsory + 3 others = 6 questions must be solved.)”. Sözlü sınav yalnız doktora sayfasında (https://cmpe.bogazici.edu.tr/graduate/phd-program/), yazılıyı geçenler için. Konu listesinde “Data Structures and Algorithms” var, NP-tamlık yok. CMPE250 izlencesi (https://registration.bogazici.edu.tr/ais/course/1336, 2026/2027-1, durumu “taslak”) 14 hafta, NP-tamlık yok. CMPE300 izlencesi (https://registration.bogazici.edu.tr/ais/course/711, aynı dönem, taslak) 14 hafta; 12. hafta “Lower bound theory”, NP-tamlık yine yok.",
+   "oneri": "“Cevap üç kademeli” deyip kademeleri hemen say; mülakat ve beklenti sözü çıksın. Konunun neden seride durduğunu söylemek gerekiyorsa gerçek neden verilsin: bir probleme hızlı algoritma aramayı ne zaman bırakacağını bilmek."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "yuksek",
+   "yer": "P, NP ve doğrulayıcı, “Sayılar bu inancı…” paragrafı",
+   "alinti": "Sayılar bu inancı sezgisel kılar. n = 100 değişkenli bir formülde 2¹⁰⁰ ≈ 1,27 × 10³⁰ atama vardır",
+   "sorun": "Aday sayısının büyüklüğü P ≠ NP inancına gerekçe olamaz. 100 değişkenli bir 2-SAT formülünün de 2¹⁰⁰ ataması var ve bu yazı onu birkaç bölüm sonra Θ(n + m) zamanda çözüyor. Okur “aday sayısı üstel, demek ki problem zor” diye öğrenir; konunun en yaygın yanlış sezgisi budur. İnancın gerçek gerekçesi yazıda hiç yok.",
+   "kanit": "Kendi denemem: 100 değişkenli, 250 clause'lu bir 2-SAT formülünü imalar grafıyla 1 milisaniyeden kısa sürede çözdüm, bulunan atama sağlıyor. 100 düğümlü, 33 elmaslı zincirde 2³³ = 8.589.934.592 s–t yolu var, en kısa yol yine polinom. 3SAT için de 2ⁿ bilinen en iyi sınır değil: O(1,308ⁿ) (https://arxiv.org/abs/1103.2165); 1,308¹⁰⁰ ≈ 4,6 × 10¹¹, gizli çarpanlar bir yana saniyede 10⁹ adımla 8 dakikadan az. Cook gerekçeyi şöyle veriyor (https://www.claymath.org/wp-content/uploads/2022/06/pvsnp.pdf): “a vast number of programmers and engineers have attempted to find efficient algorithms for NP-complete problems over the past 30 years, without success”.",
+   "oneri": "Sayıyı koru, ne gösterdiğini değiştir: bu hesap kaba kuvvetin işe yaramadığını gösterir, daha akıllı bir yol olmadığını göstermez; aynı 2¹⁰⁰ ataması olan 2-SAT bunun kanıtı. Ardından inancın nedenini yaz: birbirine çevrilebilen binlerce problem var, çok farklı alanlardan insanlar onlarca yıl hızlı çözüm aradı, herhangi biri hepsini çözerdi, kimse bulamadı. Bunun kanıt değil deneyim olduğunu da söyle."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "yuksek",
+   "yer": "İndirgeme: zorluğu taşımak, “3SAT ≤p bağımsız küme” paragrafı",
+   "alinti": "İki yönü de bu iki örnekle denetledim.",
+   "sorun": "İki örnek ispat değildir ve bu bölüm az önce (b) ile (c)'nin ispatlanması gerektiğini yazdı; tek ciddi örneğinde ispatı atlıyor. Üçgenin neyi temsil ettiği ve k'nın neden clause sayısı olduğu da söylenmiyor. Okur bu yazıdan kendi indirgemesini kuramaz; oysa yazının öğretmek istediği beceri bu.",
+   "kanit": "İspat Teknikleri yazısı, satır 31: “bir iddianın yüz örnekte doğrulanması ispat değildir.” Örnekleri yeniden kurdum: 4 clause'da 12 düğüm, 24 kenar, en büyük bağımsız küme 4; 8 clause'da 24 düğüm, 72 kenar, en büyük bağımsız küme 7. 3 değişkenli 383 rastgele formülde (200'ü sağlanamaz) iki cevap hep aynı. Denemeler iddiayı destekliyor ama nedenini söylemiyor; metinde neden yok.",
+   "oneri": "Dört beş cümlelik ispatı yaz. Üçgen “bu clause'dan birini seç”, x–¬x kenarı “ikisini birden seçme” demektir. Sağlayan bir atama varsa her clause'da en az bir doğru literal vardır; her üçgenden bir tanesini al: x ile ¬x aynı anda doğru olamayacağı için aralarında kenar yok, k düğüm bağımsız. Tersine, k düğümlük bağımsız küme her üçgenden en çok bir düğüm alabilir, demek ki her birinden tam bir tane almıştır; seçilen literalleri doğru yap: çelişen çift yok, her clause'da bir doğru var, hiç seçilmeyen değişken istediğin değeri alır. Sonra 4 clause'lu örneği bunun üstünde yürüt: seçilen x, x, y, z literalleri x = y = z = doğru verir. “Denetledim” cümleleri çıksın."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "yuksek",
+   "yer": "Sözde polinom neden kolaylık değildir, 3. paragraf",
+   "alinti": "NP-tamlık ispatı, değerleri girdi boyutunda üstel olan sayılar kullanır, bu yüzden sözde polinom algoritmaya izin verirler",
+   "sorun": "Nedensellik ters. İspatın büyük sayı kullanması hiçbir algoritmanın varlığını göstermez; güçlü NP-tam bir problem için de büyük sayılı bir ispat yazabilirsin, sözde polinom algoritma yine çıkmaz. Algoritmanın varlığını gösteren şey O(nT) tablonun kendisidir. Doğru yön şudur: T küçükken o tablo zaten polinomdur, öyleyse zorluk yalnız büyük sayılardan gelebilir ve ispat onları kurmak zorundadır (yoksa P = NP çıkardı).",
+   "kanit": "Kendi denemem: 3-bölüntü örneklerinin bütün sayılarını 2⁶⁰ ile çarpınca cevap 400 örneğin 400'ünde aynı kaldı; güçlü NP-tam bir problemin ispatı da üstel sayılarla kurulabilir. Kaynaklarda iki farklı cümle var: 6.006 Lecture 19 (https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/fda666a4db1dc65b3d71be08115502bd_MIT6_006S20_lec19.pdf) yalnız “‘weakly NP-complete’ which is what allows a pseudopolynomial-time algorithm” diyor. 6.046 Lecture 16 (https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/f2829e57caade7e7f21d765b8e7b9058_MIT6_046JS15_lec16.pdf) ise indirgemedeki üstel değerlerden hemen sonra “This also implies that the problem can be solved by a pseudopolynomial algorithm” diyor; yazı bu gevşek çıkarımı almış. Tanım 6.890 notunda açık (https://courses.csail.mit.edu/6.890/fall14/scribe/lec2.pdf): “Strongly NP-hard … NP-hard even when problem is restricted to numbers of polynomial value”.",
+   "oneri": "Paragrafı tersinden kur: altküme toplamında T, n'nin bir polinomuysa O(nT) tablo polinomdur ve problem kolaydır; zorluk yalnız sayılar çok büyüyünce ortaya çıkar, buna zayıf NP-tam denir. 3-bölüntüde sayılar küçük tutulsa da problem zor kalır, buna güçlü NP-tam denir. Sözde polinom bir algoritma küçük sayılı örneklerde polinom çalışırdı; güçlü NP-tam bir problem için bulunsaydı P = NP olurdu."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "yuksek",
+   "yer": "Mülakatta nasıl görünür, 3. paragraf (“Bir de sınıflar arası bir refleks”)",
+   "alinti": "Graf algoritmaları makalesindeki negatif çevrimli en kısa yol sorusu zor değil, iyi tanımsızdı",
+   "sorun": "Serinin kendi tanımında yol, bütün düğümleri farklı olan yürüyüştür. O tanımla negatif çevrim olsa da en kısa yol iyi tanımlıdır (basit yolların sayısı sonlu) ve NP-zordur; tam bu yazının konusu. İyi tanımsız olan, çevrimi istediği kadar dolaşabilen yürüyüştür. Okur zor bir problemi “sorunun kendisi bozuk” diye elemeyi öğreniyor. Aynı koşul, karar problemi örneğinde, sertifika örneğinde ve Şekil 1'de P'ye konan “en kısa yol” için de söylenmiyor.",
+   "kanit": "Graflar ve Ağaçlar yazısı, satır 73: “Yol (path), bütün düğümleri farklı olan bir yürüyüştür.” Denedim: s→a (2), a→b (−1), b→a (−1), b→t (3), a→t (4). En çok k kenarlı yürüyüşün ağırlığı k büyüdükçe 6, 4, 4, 2, 2, 0, 0, −2 … diye sınırsız düşüyor; en kısa basit yol ise s, a, b, t ve ağırlığı 4. Bütün ağırlıkları −1 yapınca ağırlığı en çok −(n − 1) olan basit yol ancak Hamilton yolu varsa çıkıyor (300 rastgele grafta 300). 6.006 Lecture 19 (https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/fda666a4db1dc65b3d71be08115502bd_MIT6_006S20_lec19.pdf) “Longest simple path in a graph” sorusunu NP-tam listesinde veriyor ve indirgemeyi “Negate weights” diye yazıyor. algs4 4.4 (https://algs4.cs.princeton.edu/44sp/) “meaningless if there is a negative cycle” derken tekrar serbest.",
+   "oneri": "Karşıtlığı doğru kur, daha öğretici olur: düğüm tekrarı serbestse soru iyi tanımsızdır, çünkü çevrimi bir kez daha dolaşmak toplamı hep düşürür; doğru cevap çevrimi göstermektir. “Hiçbir düğümden iki kez geçme” koşulunu eklersen soru iyi tanımlı olur ama NP-zor olur: ağırlıkların işaretini çevir, en uzun basit yol sorusu gelir. P'deki örneğe de “negatif çevrim yokken” koşulunu ekle (Karar problemleri bölümünde ve Şekil 1'de)."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Sınır artık modelin değil, problemin, 3. paragraf",
+   "alinti": "bu iki sınıfın arasındaki çizgi çoğu zaman şaşırtıcı derecede incedir",
+   "sorun": "“Bu iki sınıf” az önce sayılan ikisini gösteriyor: hiç çözülemeyenler ve hızlısı bilinmeyenler. 2 ile 3 arasındaki eşik ise polinom zamanda çözülenlerle NP-tam olanlar arasında. Okur 3-boyamayı çözülemez sanabilir; polinom zamanda çözülenler listede hiç anılmamış.",
+   "kanit": "Yazının “Eşik ne kadar ince” bölümü iki örneği de P (2-boyama, 2-SAT) ile NP-tam (3-boyama, 3SAT) arasında veriyor. 3-boyama çözülebilir: n düğümde en çok 3ⁿ renklendirme denenir.",
+   "oneri": "“Kolay ile zor arasındaki çizgi” de ve kademelerin hangileri olduğunu adıyla say: hiç çözülemeyen; çözülen ama hızlısı bilinmeyen; onun hemen yanı başında duran kolay sürüm."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Sınır artık modelin değil, problemin, 1. paragraf",
+   "alinti": "Sayma sıralaması karşılaştırma yapmadığı için aynı problemi doğrusal zamanda çözer. Modeli değiştir, sınır kalksın.",
+   "sorun": "İki koşul düşmüş. Sayma sıralaması aynı problemi değil, anahtarları küçük tam sayı olan özel hâlini çözer; hızı da karşılaştırma yapmamasından değil, anahtarı dizi indisi olarak kullanmasından gelir. Anahtar büyüyünce doğrusal olmaktan çıkar; bu, yazının ileride anlattığı sözde polinom olayının ilk örneğidir.",
+   "kanit": "Sıralama Algoritmaları yazısı, satır 110: “Maliyet Θ(n + u)'dur … u = O(n) ise bu doğrusaldır.” Dinamik Programlama yazısı, satır 143, sayma sıralamasını sözde polinom ailesine koyuyor. 64 bitlik anahtarda u = 2⁶⁴ ≈ 1,8 × 10¹⁹ hücre eder.",
+   "oneri": "“Anahtarlar küçük tam sayılarsa sayma sıralaması onları dizi indisi olarak kullanıp doğrusal zamanda bitirir” diye yaz. İstersen sözde polinom bölümünde geri çağır: aynı algoritma 64 bitlik anahtarda 2⁶⁴ hücre ister."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Karar problemleri ve hiç çözülemeyenler, 1. paragraf",
+   "alinti": "Optimizasyon problemini karar problemine çevirmek zorluğu değiştirmez ve tartışmayı basitleştirir",
+   "sorun": "Neden değiştirmediği söylenmiyor; okur “evet/hayır demek, yolun kendisini bulmaktan kolaydır” diye düşünür. Cümle fazla genel de: çoğu doğal problemde geçerli, hepsinde değil.",
+   "kanit": "Eşik üzerinde ikili arama: 1000 kenarlı yol ve 64 bitlik ağırlıkla uzunluk en çok 74 bitlik bir sayıdır, 74 soru yeter (hesapladım). Çözümün kendisi: Cook'un Clay metni (https://www.claymath.org/wp-content/uploads/2022/06/pvsnp.pdf) 3-SAT'ta değişkenleri sırayla sabitleyerek atamayı çıkarıyor. İstisna: algs4 6.6 (https://algs4.cs.princeton.edu/66intractability/) “Usually we can show that the search problem and the decision problem are equivalent up to polynomial factors” diyor ve karşı örnek veriyor: toplamı 2ᴺ − 1'den küçük N sayıda aynı toplamlı iki altküme kesin vardır, bulmak için polinom algoritma bilinmiyor.",
+   "oneri": "Bir örnek ekle: karar sorusunu hızlı cevaplayan bir program elindeyse eşiği ikiye bölerek en kısa uzunluğu, sonra kenarları tek tek silip yeniden sorarak yolun kendisini bulursun. Demek ki karar sürümü zorsa en iyisini bulmak da zordur. “Değiştirmez” yerine “çoğu doğal problemde en çok polinom kadar değiştirir” de."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Karar problemleri ve hiç çözülemeyenler, durma ispatı",
+   "alinti": "yani `M`'ye kendi tanımı girdi olarak verilince ne olacağını",
+   "sorun": "Programı kendisine vermek okura numara gibi geliyor; nereden çıktığı söylenmiyor. Oysa bu, bir paragraf önce adı geçen köşegen hamlesinin aynısı: satırlara programları, sütunlara girdileri koyarsan köşegende “M kendi üzerinde duruyor mu?” yazar ve Q o köşegeni ters çevirir. Bağ kurulmayınca iki argüman ilgisiz görünüyor. Bir programın girdi olabilmesinin nedeni de (o da bir bit dizgesi) burada hatırlatılmıyor.",
+   "kanit": "5 × 5'lik örnek tabloda köşegen 1 0 1 0 1, tersi 0 1 0 1 0; hiçbir satıra eşit değil (çalıştırdım). 6.045 Lecture 6 (https://ocw.mit.edu/courses/6-045j-automata-computability-and-complexity-spring-2011/d6c18e634cdf3363ecac909bd2958b8b_MIT6_045JS11_lec06.pdf) durma ispatını ve sayma argümanını art arda veriyor; Kümeler yazısı, satır 127, köşegeni “her basamağı değiştirerek” diye anlatıyor.",
+   "oneri": "İspattan önce iki cümle: program bir bit dizgesi olduğu için bir programa, kendisine de, girdi olarak verilebilir. Programları satırlara, girdileri sütunlara dizdiğin tabloda Q köşegeni okuyup ters cevabı yapan programdır; tabloda bir satırı olsaydı köşegendeki hücresinde kendisiyle çelişirdi. P(M, x) ispatı olduğu gibi kalsın."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Karar problemleri ve hiç çözülemeyenler, kutudan sonraki paragraf",
+   "alinti": "çözülemez problemlerin var olduğunu gösterir, ama tek bir tanesini bile eline vermez",
+   "sorun": "Yalnız sayıları karşılaştırırsan doğru. Ama yazının sayılamazlık için kullandığı köşegen hamlesi örneği inşa eder. Onu bu yazının numaralandırdığı program listesine uygularsan elinde somut bir problem kalır: “n'inci program n girdisinde EVET demiyor mu?” Bu soruyu çözen m'inci program kendi numarasında kendisiyle çelişirdi. Dikkatli okur cümleyi çürütebilir ve iki argümanın akraba olduğunu kaçırır.",
+   "kanit": "Kümeler yazısı, satır 127: köşegen üzerinde basamaklar değiştirilerek “listede olmayan bir sayı inşa edilebilir.” Program listesi yazıda açıkça kurulu: “önce uzunluğa, sonra sözlük sırasına göre”. İspat Teknikleri yazısı, satır 159, yalnız “sayma argümanı yapıcı değildir” diyor; bu ifade doğru kalıyor.",
+   "oneri": "Ayrımı koru, yerini düzelt: programları ve problemleri sayıp karşılaştırmak var olduğunu gösterir ama örnek vermez. Köşegeni program listesine uygulayınca örnek de çıkar; durma ispatındaki Q bunun kardeşidir. Böylece bir önceki bulgudaki bağ da kurulmuş olur."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "P, NP ve doğrulayıcı, NP tanımı",
+   "alinti": "V girdinin boyutunda polinom zamanda çalışır ve şu iki koşulu sağlar",
+   "sorun": "Sertifikanın uzunluğu tanımda yok; “girdi” sözünün I mı, I ile c birlikte mi olduğu da belirsiz. İkincisi okunursa sertifika üstel uzun olabilir ve tanım NP'den çok daha fazlasını içeri alır. İki paragraf sonraki “polinom uzunluktaki sertifikaların sayısı” sözü bu yüzden dayanaksız kalıyor. Koşul yalnız kutuda var.",
+   "kanit": "6.006 Lecture 19 (https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/fda666a4db1dc65b3d71be08115502bd_MIT6_006S20_lec19.pdf): “a certificate bit string of length polynomial in the size of I”. Cook'un Clay metni (https://www.claymath.org/wp-content/uploads/2022/06/pvsnp.pdf) aynı sınırı |y| ≤ |w|ᵏ diye yazıyor.",
+   "oneri": "Tanıma ekle: V, I'nın boyutunda polinom zamanda çalışır ve c'nin uzunluğu da I'nın boyutunda polinomdur. Nedenini bir cümleyle söyle: kısa olmasını istemezsek sertifikaya bütün aramanın dökümünü koyabilirdin, “hızlı denetleme” bir şey anlatmazdı."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "orta",
+   "yer": "P, NP ve doğrulayıcı, sertifika örnekleri",
+   "alinti": "Üçünde de doğrulama, aramanın yanında çok ucuzdur.",
+   "sorun": "İlk iki örnekte çözümü bulmak da polinomdur; ikisi P'de. Bulmak ile denetlemek arasındaki büyük fark üç örnekten yalnız altküme toplamında var. Üçü aynı kefeye konunca yazının kurmaya çalıştığı P–NP ayrımı siliniyor.",
+   "kanit": "Graf Algoritmaları yazısı iki soruyu da polinom zamanda çözüyor: Bellman-Ford, çevrim tespiti dahil O(|V| · |E|) (satır 116). Altküme toplamında n = 50 için 2⁵⁰ ≈ 1,13 × 10¹⁵ altkümeye karşı en çok 49 toplama ve bir karşılaştırma.",
+   "oneri": "Üçüncüyü ayır: “İlk ikisinde çözümü bulmak da hızlıdır. Altküme toplamında ise verilen 50 sayının hangilerinin hedefi tutturduğunu bulmak için bilinen genel ve hızlı bir yol yok; tutan seçimi görünce denetlemek birkaç toplama.”"
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "P, NP ve doğrulayıcı, tanımdan sonraki paragraf",
+   "alinti": "buradaki asimetri tam olarak odur ve NP'nin en sık atlanan özelliğidir",
+   "sorun": "Asimetrinin ne işe yaradığı söylenmiyor. Sonucu şu: “bu formülü sağlayan bir atama var” demenin kısa kanıtı vardır, “hiçbir atama sağlamıyor” demenin bilinen kısa bir kanıtı yoktur. “En sık atlanan” sözü de kaynaksız.",
+   "kanit": "8 clause'lu sağlanamaz formülde HAYIR cevabını göstermek için sekiz atamanın hepsine bakmak gerekti. Cook'un Clay metni (https://www.claymath.org/wp-content/uploads/2022/06/pvsnp.pdf): “The complement of an NP-complete language is thought not to be in NP; otherwise NP = coNP”.",
+   "oneri": "Paragrafı bir örnekle bitir: formül sağlanabiliyorsa atamayı gösterirsin, karşındaki bir bakışta denetler. Sağlanamıyorsa ne gösterirsin? Bütün atamaların dökümü üstel uzundur, daha kısası bilinmiyor."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "P, NP ve doğrulayıcı, Şekil 1'den sonraki paragraf",
+   "alinti": "Şekil 1'in sol panelinde dikkat edilecek nokta, **NP-zor bölgesinin NP'nin dışına taşmasıdır.**",
+   "sorun": "Şekilde P ile NP-tam arasında boş bir bölge var, metin bundan söz etmiyor. Okur “NP'deki problem ya kolaydır ya NP-tamdır” diye düşünür. Hızlı algoritması bilinmeyen ama NP-tam olduğu da bilinmeyen problemler var; kriptografinin dayandığı çarpanlara ayırma bunlardan biri.",
+   "kanit": "algs4 6.6 (https://algs4.cs.princeton.edu/66intractability/): “If P != NP, then there are provably some NP problems that are neither in P or NP-complete”; örnek olarak “factoring” sayılıyor (aynı satırdaki “subgraph isomorphism” yanlış, o NP-tamdır). Cook'un Clay metni (https://www.claymath.org/wp-content/uploads/2022/06/pvsnp.pdf): “examples of NP problems not known to be either in P or NP-complete. One example is the graph isomorphism problem”. SVG'de bu bölgede yazı yok.",
+   "oneri": "Şekilden sonra iki cümle: aradaki bölge boş değildir; P ≠ NP ise ne P'de ne NP-tam olan problemler vardır. Graf izomorfizmi ve çarpanlara ayırma için ikisi de gösterilemedi. Böylece “hızlısını bulamadım, demek ki NP-tam” çıkarımı da kapanır."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "P, NP ve doğrulayıcı, Şekil 1'den sonraki paragraf",
+   "alinti": "Durma problemi NP-zordur ama NP'de değildir; NP-zor olmak",
+   "sorun": "İki yarının da nedeni yok: durma probleminin NP'nin en zorları kadar zor olduğu nereden çıkıyor, NP'de olmadığı nereden? İkisi de bir iki cümleyle gösterilir ve birincisi indirgeme fikrinin en sade örneğidir.",
+   "kanit": "NP-zor: NP'deki bir problemin I girdisi için “bütün kısa sertifikaları sırayla dene, V EVET derse dur, hiçbiri tutmazsa sonsuza kadar dön” programını yaz. Program ancak I'nın cevabı EVET ise durur ve polinom zamanda yazılır. NP'de değil: yazının kendi zinciri NP ⊆ EXP ⊆ R, durma problemi R'de değil. algs4 6.6 (https://algs4.cs.princeton.edu/66intractability/): “The Halting problem and Hilbert's 10th problem are undecidable, so they are not in NP”.",
+   "oneri": "Burada ikinci yarının nedenini ver: NP'deki her problem sonunda cevap alır, çünkü bütün sertifikaları deneyebilirsin; durma problemi almaz. Birinci yarıyı indirgeme bölümünde, yön açıklandıktan sonra ilk küçük örnek olarak kullan."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "P, NP ve doğrulayıcı, “P ile NP'yi tanımla” kutusu",
+   "alinti": "kuramsal sonucu, zorluk varsayımına dayanan kriptografinin temelinin çökmesidir",
+   "sorun": "Neden çökeceği söylenmiyor: doğru anahtarı denetlemek hızlıdır, bu yüzden onu bulmak bir NP sorusudur ve P = NP ise bulmak da hızlı olur. Okurun kolayca düşeceği ters çıkarım da kapatılmıyor: P ≠ NP olması şifreleri güvenli yapmaz. Bu içerik yalnız kutuda duruyor.",
+   "kanit": "Cook'un Clay metni (https://www.claymath.org/wp-content/uploads/2022/06/pvsnp.pdf): çarpanlara ayırma ve DES örneklerinden sonra “If P = NP, these assumptions are all false”; “an algorithm solving 3-SAT in n² steps could be used to factor 200-digit numbers in a few minutes”. Aynı metin P = NP'nin uygulanabilir bir algoritma vermeden de gösterilebileceğini söylüyor. Çarpanlara ayırmanın NP-tam olduğu bilinmiyor (algs4 6.6).",
+   "oneri": "Gövdeye taşı ve bağla: büyük bir sayının çarpanını bulmak zor, verilen çarpanı denetlemek tek bölmedir; yani soru NP'dedir ve P = NP ise bulmak da polinom olur. Sonra sınırı yaz: P ≠ NP tek başına güvenlik vermez, çünkü şifre en kötü durumun değil, rastgele seçilen anahtarın zor olmasına dayanır."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "İndirgeme: zorluğu taşımak, 2. paragraf",
+   "alinti": "**B kolaysa A da kolaydır** (B için polinom algoritma varsa, çevir ve çöz)",
+   "sorun": "Yazı baştan sona “kolay = polinom” diyor ama bu anlaşmanın nedenini ve sınırını hiç söylemiyor. n¹⁰⁰ de polinomdur ve kolay değildir. Okur bunu kendiliğinden sorar.",
+   "kanit": "İki neden var: polinom işler art arda gelince polinom kalır (n²'lik çeviri ve m³'lük algoritma n⁶ eder) ve cevap makineye bağlı olmaz (Cook, https://www.claymath.org/wp-content/uploads/2022/06/pvsnp.pdf: “P is a robust class”). Kabalığı da göstermek kolay: 1,0001ⁿ üsteldir ama n = 100.000'de yalnız 22.015 eder; n¹⁰⁰ ise n = 2'de bile 1,27 × 10³⁰ (hesapladım).",
+   "oneri": "P'nin tanımlandığı yere iki cümle ekle: “Kolay” sözcüğünü polinom diye okuyoruz. Bu kaba bir ölçü, n¹⁰⁰ de içine giriyor; ama iki işi doğru yapıyor: iki polinom işi art arda yapınca sonuç polinom kalıyor ve ölçü kullandığın makineye göre değişmiyor."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "orta",
+   "yer": "İndirgeme: zorluğu taşımak, “İlk NP-tam problemi…” paragrafı",
+   "alinti": "**SAT** ve onun üç literalli biçimi **3SAT** — verilen bir Boolean formülü doğru yapan bir değişken ataması var mı?",
+   "sorun": "“Literal” ve “clause” ne burada ne serinin başka yazısında açıklanıyor; “clause” ilk kez bir önceki bölümde, formül hiç tanıtılmadan geçiyor. Formülün “VEYA'lardan oluşan parçaların VE'lenmesi” biçiminde olduğu da söylenmiyor. Üçgen kurulumu, 2-SAT ve “2-CNF” bu sözcüklere dayanıyor.",
+   "kanit": "Seri içinde arandı: literal, clause ve CNF başka hiçbir yazıda yok (veri tabanı yazısındaki BCNF ayrı bir şey). Hazır tanım 6.046 Lecture 16'da (https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/f2829e57caade7e7f21d765b8e7b9058_MIT6_046JS15_lec16.pdf): literal bir değişken ya da değili, “A clause is made up of the OR of 3 literals”, formül clause'ların AND'i.",
+   "oneri": "SAT'tan önce, örnekle aç: literal bir değişkenin kendisi ya da değilidir; clause, literallerin VEYA ile bağlanmasıdır; formül, clause'ların VE ile bağlanmasıdır. (x ∨ y ∨ z)(x ∨ ¬y ∨ ¬z)(¬x ∨ y ∨ ¬z)(¬x ∨ ¬y ∨ z) formülünü burada göster, aşağıdaki indirgeme aynı formülü kullansın. “2-CNF formülü” yerine “2-SAT formülü” yeter."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "İndirgeme: zorluğu taşımak, “İlk NP-tam problemi…” paragrafı",
+   "alinti": "her doğrulayıcı VE/VEYA/DEĞİL kapılarından oluşan polinom boyutlu bir devre olarak yazılabilir",
+   "sorun": "Zincirin asıl adımı eksik: formülün değişkenleri neyi temsil ediyor? Devrenin girişlerinin bir bölümü I ile sabitlenir, boş kalanlar sertifikanın bitleridir. Formülü sağlayan atama bu yüzden doğrulayıcının kabul ettiği sertifikadır. Bu söylenmeden “her problem 3SAT'a çevrilir” sözü inanılması istenen bir şey olarak kalıyor.",
+   "kanit": "Cook'un Clay metni (https://www.claymath.org/wp-content/uploads/2022/06/pvsnp.pdf): Fₓ formülü “with variables representing the unknown string y” kurulur ve “Fₓ is satisfiable iff M accepts the input (x, y) for some y”. 6.046 Lecture 16 (https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/f2829e57caade7e7f21d765b8e7b9058_MIT6_046JS15_lec16.pdf) doğrulayıcının devre olarak yazılabildiğini söylüyor.",
+   "oneri": "Altküme toplamıyla göster: sertifika “i'inci sayıyı aldım mı?” bitleridir. Sayıları ve T'yi devreye sabit yaz, açık girişler bu bitler olsun, çıkış “toplam T mi?” desin. “Çıkışı 1 yapan bir giriş var mı?” sorusu hem altküme toplamıdır hem bir sağlanabilirlik sorusu. Doğrulayıcısı olan her problem için aynı kurulum yapılır."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "İndirgeme: zorluğu taşımak, “İlk NP-tam problemi…” paragrafı",
+   "alinti": "her kapıyı yalnızca kendi giriş ve çıkış değişkenleri arasında küçük bir koşul olarak yazar",
+   "sorun": "Ne üstel büyüme ne de “küçük koşul” gösteriliyor; okur iki yol arasındaki farkı sözle kabul ediyor. Tek kapı ve tek formül ikisini de görünür kılar.",
+   "kanit": "Kendi hesabım: (x₁ ∧ y₁) ∨ … ∨ (xₙ ∧ yₙ) dağılma kuralıyla 2ⁿ clause'a açılır; n = 20'de 1.048.576. Kapı başına bir değişkenle aynı formül 39 yeni değişken ve 118 clause. t = a ∧ b kapısı üç clause: (¬t ∨ a)(¬t ∨ b)(t ∨ ¬a ∨ ¬b); sekiz atamada da doğru çıktı.",
+   "oneri": "Kapıyı yaz: “t = a ∧ b koşulu (¬t ∨ a)(¬t ∨ b)(t ∨ ¬a ∨ ¬b) demektir.” Sonra farkı tek örnekle göster: 20 çiftli (x₁ ∧ y₁) ∨ (x₂ ∧ y₂) ∨ … formülü dağıtınca 1.048.576 clause, kapı başına değişkenle 118 clause (sayılar hesap ürünü, ders notuna atfedilmesin). Eş-sağlanabilirlik açıklaması olduğu gibi kalsın; yeni t değişkenleri onu daha anlaşılır kılacak."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "İndirgeme: zorluğu taşımak, iki adımlı liste, 2. madde",
+   "alinti": "bilinen bir NP-tam Y probleminden X'e indirgeme kur",
+   "sorun": "Tanım NP'deki her problemin X'e çevrilmesini istiyordu; burada tek bir Y yetiyor ve nedeni söylenmiyor. Neden, çevirilerin art arda uygulanabilmesi. Yukarıdaki “polinomun polinomu” cümlesi bunun hesabı ama bu adıma bağlanmıyor.",
+   "kanit": "6.046 Lecture 16 (https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/f2829e57caade7e7f21d765b8e7b9058_MIT6_046JS15_lec16.pdf): “This is sufficient because all problems Z ∈ NP can be reduced to Y, and the reduction demonstrates inputs to Y can be modified to become inputs to X”. Cook'un Clay metni (https://www.claymath.org/wp-content/uploads/2022/06/pvsnp.pdf), Önerme 1(b): “uses the transitivity of ≤p”.",
+   "oneri": "Maddeye bir cümle ekle: tek Y yeter, çünkü NP'deki her problem Y'ye çevrilebiliyor, sen de Y'yi X'e çevirdin; ikisini art arda uygulayınca hepsi X'e çevrilmiş olur. Cook'un sonucunun neden dönüm noktası olduğu da buradan çıkar: “her problem” işini bir kez, ilk problem için yapmak gerekiyordu."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "İndirgeme: zorluğu taşımak, Şekil 2'den sonra",
+   "alinti": "Somut ve elle doğrulanabilir iki indirgeme, Şekil 2'de özetlenen kalıbı gösteriyor.",
+   "sorun": "İki indirgemeden sonuç çıkarılmıyor: bağımsız kümenin ve düğüm örtüsünün NP-tam olduğu yazının hiçbir yerinde yazmıyor. NP'de oldukları da gösterilmiyor, oysa liste birinci adım olarak bunu istiyordu. Sıra da ters: düğüm örtüsü indirgemesi, bağımsız kümenin zor olduğu henüz bilinmeden geliyor.",
+   "kanit": "Metin tarandı: “bağımsız küme” ve “düğüm örtüsü” geçen hiçbir cümlede NP-tam sonucu yok. İkisinin de sertifikası kümenin kendisidir, denetimi kenarları bir kez gezmektir.",
+   "oneri": "Önce 3SAT ≤p bağımsız küme, sonra bağımsız küme ≤p düğüm örtüsü gelsin. Zinciri bitir: ikisi de NP'de, çünkü kümenin kendisi sertifikadır; 3SAT bağımsız kümeye, o da düğüm örtüsüne çevrildi, demek ki ikisi de NP-tam. Tek Y'nin yettiği iddiasının örneği de bu zincir olur."
+  },
+  {
+   "tur": "sekil_kusuru",
+   "onem": "orta",
+   "yer": "Şekil 2 (indirgeme-yonu.svg)",
+   "alinti": "Altında bağımsız küme ≤p düğüm örtüsü: beş düğümlü çevrimde 2 koyu düğüm bağımsız küme",
+   "sorun": "Doğru bir indirgeme, “Yanlış yön: yaygın hata” başlıklı yarının içinde duruyor. Şeklin tek işi yönü öğretmek; okur beşgeni yanlış yön örneği sanabilir. Beşgenin kenarları da en soluk çizgi rengiyle çizilmiş, oysa anlatılan şey kenarlar. Alt not “yüksek sesle söyle” diyerek sözlü sınava hazırlıyor.",
+   "kanit": "SVG açıldı: ayırıcı çizgi x = 362'de; “Yanlış yön: yaygın hata” başlığı x = 378, y = 22; “Bağımsız küme ≤p düğüm örtüsü” yazısı x = 378, y = 176; beşgenin kenarları ve örtüyü gösteren açık düğümler stroke=\"var(--border)\"; görüntüde öteki çizgilerin yanında çok soluk kalıyor. Alt not: “İndirgeme kurarken hangi problemin girdisini hangisine çevirdiğini yüksek sesle söyle”.",
+   "oneri": "Beşgeni sol yarıya, öteki somut örneğin yanına ya da ortak bir alt şeride taşı; sağda yalnız X ≤p 3SAT kalsın. Kenarları metin rengine yakın çiz. Alt notu “Önce sor: hangi problemin girdisini hangisine çeviriyorsun?” yap. Alt metin yeniden yazılsın."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Sözde polinom neden kolaylık değildir, 3. paragraf",
+   "alinti": "Altküme toplamı ve bölüntü **zayıf NP-tamdır (weakly NP-complete)**",
+   "sorun": "Bölümü açan soru 0/1 sırt çantasıydı ve Dinamik Programlama yazısı, bunun gerçek polinom zamanda çözülüp çözülemeyeceği sorusunu açıkça buraya bıraktı. Yazı altküme toplamına geçiyor, sırt çantasının NP-tam olduğunu hiç söylemiyor. Bağ tek satırlık bir indirgeme.",
+   "kanit": "Dinamik Programlama yazısı, satır 143: “gerçek polinom zamanda çözülüp çözülemeyeceği açık bir sorudur — o tartışma hesaplamanın sınırları makalesine ait.” Denedim: her sayı için ağırlık = değer = sayı, kapasite T, eşik değer T alınca 2000 rastgele örnekte iki cevap 2000 kez aynı. algs4 6.6 (https://algs4.cs.princeton.edu/66intractability/) Knapsack'i Karp'ın 1972 problemleri arasında sayıyor.",
+   "oneri": "İndirgemeyi yaz: her sayı hem ağırlık hem değer olsun, kapasite T olsun, “değeri en az T olan bir seçim var mı?” diye sor. Ağırlık T'yi geçemez, değer T'nin altına inemez, öyleyse toplam tam T'dir. Altküme toplamı NP-tam olduğu için sırt çantası da NP-tamdır; O(nC) çözümü gerçek polinom yapmanın yolu bilinmiyor. “İndirgemenin yönü” kutusunun yerini bu soru alabilir: okur önce kendisi denesin."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "orta",
+   "yer": "Sözde polinom neden kolaylık değildir, 3. paragraf",
+   "alinti": "3-bölüntü gibi problemler ise **güçlü NP-tamdır (strongly NP-complete)**",
+   "sorun": "Bölüntü ve 3-bölüntü tanımsız. Üstelik ad yanıltıyor: 3-bölüntü “sayıları üç gruba ayır” sanılır, oysa sayıları toplamları eşit üçlülere ayırma sorusudur. Ayrımın tek örneği tanımsız kalınca zayıf/güçlü farkı da boşta kalıyor.",
+   "kanit": "6.006 Lecture 19 (https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/fda666a4db1dc65b3d71be08115502bd_MIT6_006S20_lec19.pdf): “3-Partition: given n integers, can you divide them into triples of equal sum?” “Bölüntü” serinin başka yazısında geçmiyor (arandı).",
+   "oneri": "İki tanımı yarımşar cümleyle ver: bölüntü, sayıları toplamı eşit iki gruba ayırma sorusudur; 3-bölüntü, sayıları her birinin toplamı aynı olan üçlülere ayırma sorusudur."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Sözde polinom neden kolaylık değildir, son paragraf",
+   "alinti": "Küçük hedeflerde dinamik programlama açık ara kazanır; hedef büyüdükçe avantaj sessizce yok olur.",
+   "sorun": "Verilen üç hedefin üçünde de tablo kazanıyor; T = 10⁹'da bile 22.500 kat önde. Avantajın nerede ve neden bittiği gösterilmiyor, oysa üstelliğin görüneceği yer orası.",
+   "kanit": "2⁵⁰ ÷ (50 · 10⁹) ≈ 2,25 × 10⁴. Eşitlik 50 · T = 2⁵⁰, yani T ≈ 2,25 × 10¹³'te. T = 2⁴⁴'te tablo 8,8 × 10¹⁴ hücreyle önde, T = 2⁴⁵'te 1,76 × 10¹⁵ hücreyle geride (hesapladım).",
+   "oneri": "Hesabı bitir: hedefe bir bit eklemek girdiyi bir bit, tabloyu iki kat büyütür. 45 bitlik bir hedefte tablo 50 · 2⁴⁵ ≈ 1,8 × 10¹⁵ hücredir ve bütün altkümeleri denemekten pahalıdır. Tablonun bir hücresinin ne tuttuğunu da yarım cümleyle söyle: “ilk i sayıdan seçerek c toplamı elde edilir mi?”"
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Eşik ne kadar ince: 2 ile 3 arasında, 1. paragraf",
+   "alinti": "Kolay ile en zor arasındaki çizgi genellikle bir parametrenin 2'den 3'e çıkmasıdır ve iki kanonik örnek vardır.",
+   "sorun": "“Genellikle” dayanaksız; iki örnek kural etmez. Zorluk 2'de de başlar: bir 2-SAT formülünün en çok kaç clause'unu birden sağlayabilirsin sorusu NP-tamdır. Parametre büyüyünce kolaylaşabilir de: düzlemsel grafta 3-boyama NP-tam, 4-boyama her zaman mümkün. Okur “2 kolay, 3 zor” diye bir ezber edinir.",
+   "kanit": "Garey, Johnson ve Stockmeyer 1976 (https://acs.uwinnipeg.ca/ychen2/journalpapers/Garey-Johnson-2maxsat.pdf; taranmış metin, 23 Aralık 2026'da açıldı): her clause'da en çok iki literal varken en az k clause'u sağlama sorusu için “Sat3 can be reduced to Max Sat2, proving that Max Sat2 is NP-complete”; aynı makale 3-boyamayı düzlemsel ve düşük dereceli graflara indirgiyor. Dört renk teoremi: https://thomas.math.gatech.edu/FC/fourcolor.html. 6.006 Lecture 19 başka bir eşik de veriyor: en kısa yol kolay, en uzun basit yol NP-tam.",
+   "oneri": "Gördüğümüzü söyle: “Bazı problemlerde tek bir sayı büyüyünce kolaydan NP-tama geçilir; en bilinen iki örnek bunlar.” Kural olmadığını 2-SAT'ın kendisiyle göster: hepsini sağlayan atama var mı sorusu kolay, en çok kaç tanesini sağlayabilirsin sorusu NP-tam."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Eşik ne kadar ince: 2 ile 3 arasında, Boyama",
+   "alinti": "bir düğümü boya, komşularını ters renge boya, çakışma olursa hayır",
+   "sorun": "Bölümün asıl sorusu, 2'nin neden kolay 3'ün neden zor olduğu, cevapsız. İki renkte hiçbir adımda seçim yok: bir düğümün rengi belli olunca komşularınınki de bellidir, bu yüzden çakışma kesin hayırdır. Üç renkte komşuya iki seçenek kalır, yanlış seçince geri dönmek gerekir. 2-SAT ile 3SAT'ta da aynı şey olur. Yöntem ayrıca bağlantısız grafta eksik: tek düğümden başlamak öteki parçaları görmez.",
+   "kanit": "C₆'da bir düğümün rengi sabitken tek 2-boyama var; C₅'te bir düğümün rengi sabitken 10 farklı 3-boyama var. Yan yana duran bir C₆ ile bir C₅'te tek düğümden başlayan denetim “boyanır” diyor, her parçadan başlayan “boyanmaz” (çalıştırdım). 2-boyama, BFS yazısında geçmiyor (arandı).",
+   "oneri": "İki cümle ekle: iki renkte her adım zorunludur, üç renkte seçim kalır. Aynı ilkeyi sağlanabilirlikte tekrar göster: a yanlışsa (a ∨ b) b'yi zorlar, (a ∨ b ∨ c) ise b ile c arasında seçim bırakır. Bunun kolay yöntemin neden taşınmadığını açıkladığını, zorluğu kanıtlamadığını da söyle. Yönteme “her parçada yeniden başla” ekle."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Güçlü bağlı bileşenler ve ters bitiş sırası, 2. paragraf",
+   "alinti": "Algoritma iki dolaşma geçişidir ve topolojik sıralamada kullandığımız **ters bitiş sırasını** kullanır",
+   "sorun": "Algoritma veriliyor, neden çalıştığı verilmiyor. Okur ikinci geçişte grafın neden çevrildiğini ve neden bitiş sırasının tersinden başlandığını göremez. İki cümlelik bir gerekçe var ve Graf Temsilleri yazısındaki topolojik sıralama ispatının devamı. Algoritmanın adı (Kosaraju–Sharir) da yalnız kaynakçada.",
+   "kanit": "Gerekçenin özünü sınadım: bir bileşenden ötekine kenar varsa, ilkinin en geç biten düğümü ötekininkinden geç bitiyor (3000 rastgele grafta istisnasız). Metindeki çıktıyı veren grafta bitiş sırasını terslemeyince ya da kenarları çevirmeyince sekiz düğüm tek “bileşen” çıkıyor. algs4 4.2 (https://algs4.cs.princeton.edu/42digraph/) yazıdaki sürümün de doğru olduğunu söylüyor: “the strong components of a digraph are the same as the strong components of its reverse”.",
+   "oneri": "Sözde koddan önce yaz: en son biten düğüm, dışarıdan kenar almayan bir bileşendedir. Kenarları çevirince o bileşenden dışarı çıkan kenar kalmaz; oradan başlayan dolaşma tam o bileşeni toplar ve durur. Onu ayır, kalanların en geç biteniyle devam et. Ardından “kenarları çevirmeyi unutursan sekiz düğüm tek bileşen görünür” gözlemi algoritmayı ezber olmaktan çıkarır. Adı da burada geçsin."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Güçlü bağlı bileşenler ve ters bitiş sırası, örnek paragrafı",
+   "alinti": "Sekiz düğümlü ve on bir kenarlı somut bir graf üzerinde çalıştırdım.",
+   "sorun": "Grafın kenarları verilmiyor. Okur ne bitiş sırasını ne üç bileşeni yeniden üretebilir; örnek öğretmiyor, yalnız yapıldığını bildiriyor.",
+   "kanit": "Metindeki çıktı grafı belirlemiyor: aynı bitiş sırasını, aynı bileşenleri ve aynı üç yoğunlaştırma kenarını veren birden çok 11 kenarlı graf buldum (e→f yerine d→f de aynı çıktıyı veriyor). Metnin bütün sayılarını birebir veren bir küme: a→b, b→c, b→d, c→a, c→f, d→e, e→d, e→f, f→g, g→h, h→f; başlangıçlar ve komşular alfabetik sırada (çalıştırdım).",
+   "oneri": "On bir kenarı yaz ve ikinci geçişi adım adım göster: ters grafta a'dan başlayınca a, b, c toplanır ve dolaşma biter; sıradaki ziyaret edilmemiş düğüm d, sonra f. Daha kısa bir örnek istersen beş altı düğüm yeter. “Bağımsız olarak doğruladım — birebir aynı çıktı” cümlesi çıksın."
+  },
+  {
+   "tur": "kod_kusuru",
+   "onem": "orta",
+   "yer": "Güçlü bağlı bileşenler ve ters bitiş sırası, sözde kodun 9. satırı",
+   "alinti": "her çağrının ulaştığı düğüm kümesi bir bileşendir",
+   "sorun": "Düz okununca yanlış. Ters grafta üçüncü başlangıçtan (f) sekiz düğümün hepsine ulaşılır; bileşen yalnız ilk kez ziyaret edilenlerdir. “Her çağrı” özyinelemeli çağrıları da kapsıyor; kastedilen yalnız yeni başlatılan dolaşmalar.",
+   "kanit": "Metindeki çıktıyı veren grafta G_R üzerinde erişilen kümeler: a'dan {a, b, c}, d'den {a, b, c, d, e}, f'den sekiz düğümün hepsi. İlk kez ziyaret edilenler {a, b, c}, {d, e}, {f, g, h} (çalıştırdım). algs4 4.2 (https://algs4.cs.princeton.edu/42digraph/) ayrımı yapıyor: “All vertices reached on a call to the recursive dfs() from the constructor are in a strong component”.",
+   "oneri": "Son üç satırı açık yaz: düğümleri bitiş sırasının tersinden al; düğüm ziyaret edilmediyse yeni bir DFS başlat; o DFS'in ilk kez ziyaret ettiği düğümler bir bileşendir."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Güçlü bağlı bileşenler ve ters bitiş sırası, son paragraf",
+   "alinti": "**yoğunlaştırma (condensation)** grafını elde edersin ve bu graf **her zaman bir DAG'dır**",
+   "sorun": "“Her zaman” sözünün gerekçesi yok; yerine “çevrimsiz olduğunu ayrıca denetledim” konmuş. Tek örnek “her zaman”ı göstermez ve 2-SAT kuralı bütün gücünü bundan alıyor.",
+   "kanit": "Gerekçe tanımdan çıkar: iki bileşen arasında hem gidiş hem dönüş olsaydı düğümleri birbirine erişirdi, demek ki baştan tek bileşen olurlardı.",
+   "oneri": "Denetim cümlesinin yerine bu nedeni yaz ve sonucunu bağla: çevrim kalmadığı için bileşenler topolojik sıraya dizilebilir, bir sonraki bölüm bu sırayı kullanıyor."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "2-SAT'ı bileşenlerle çözmek, teorem paragrafı",
+   "alinti": "bu atamanın hiçbir clause'u bozmadığının tam ispatı bu makalenin kapsamı dışında kalıyor",
+   "sorun": "Düzeltme notu iki yönün açıklandığını söylüyor ama zor yön bir tarife ve “kapsam dışı” sözüne bırakılmış. Okur neden sondan başa gidildiğini göremez. Oysa ispat dört beş cümle ve imalar grafının kendi simetrisinden çıkıyor. Kuralın sade hâli de yok: x, kendi bileşeni ¬x'inkinden sonra geliyorsa doğrudur.",
+   "kanit": "Aspvall, Plass ve Tarjan 1979 (https://mathweb.ucsd.edu/~sbuss/CourseWeb/Math268_2007WS/2SAT.pdf), Teorem 1, ispatı bu simetriyle veriyor: kenarlar çevrilip düğümler değillenince aynı graf çıkar ve sonuçta “no path leads from a true component to a false component”. 5000 rastgele formülde sınadım: karar 5000/5000; sağlanabilen 3560 formülün hepsinde kuralın verdiği atama sağlıyor; metindeki tarif ile kısa kural aynı atamayı veriyor.",
+   "oneri": "İspatı yaz. Her a → b kenarının bir ikizi vardır: ¬b → ¬a. Atama bir clause'u bozsaydı a'sı doğru, b'si yanlış bir a → b kenarı olurdu. a doğruysa ¬a'nın bileşeni a'nınkinden öncedir; b yanlışsa b'ninki ¬b'ninkinden öncedir. Kenarlar sırada geriye gitmez, ikizi de öyle: ¬a < a ≤ b < ¬b ≤ ¬a. Bir bileşen kendinden önce gelemez, çelişki. Ardından küçük bir örnek: (x ∨ y)(¬x ∨ y)(¬y ∨ z) için sıra ¬z, ¬y, ¬x, x, y, z; üçü de doğru."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "2-SAT'ı bileşenlerle çözmek, son paragraf",
+   "alinti": "Dört örnek üzerinde bileşen kararını kaba kuvvet arama sonucuyla karşılaştırdım; dördünde de eşleşti.",
+   "sorun": "Örneklerin hiçbiri yazılmamış; okur imalar grafını bir kez bile görmüyor. “Sağlanamayan bir örnekte her iki değişken de kendi değiliyle aynı bileşene düşüyordu” cümlesinin de hangi örnek olduğu belli değil.",
+   "kanit": "En küçük örneklerden biri: (x ∨ y)(x ∨ ¬y)(¬x ∨ y)(¬x ∨ ¬y). Sekiz kenarla x, ¬x, y, ¬y tek bileşende toplanıyor; dört atamanın her biri en çok üç clause sağlıyor (çalıştırdım).",
+   "oneri": "Denetim cümlelerinin yerine bu dört clause'u yaz ve zinciri göster: ¬x ∨ y, x → y verir; ¬x ∨ ¬y, y → ¬x verir; demek ki x'i doğru seçmek x'i yanlışa zorlar. Öteki iki clause ¬x → y → x verir. İki seçim de kendini çürütür."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "orta",
+   "yer": "2-SAT'ı bileşenlerle çözmek, son paragraf",
+   "alinti": "tek bir imaya çevrilemez ve problem NP-tama sıçrar",
+   "sorun": "Bir yöntemin işlememesi problemin zor olduğunu göstermez. 3SAT'ın NP-tam olmasının nedeni Cook'un indirgemesi; ima numarasının düşmesi yalnız bu çözümün neden taşınmadığını açıklar. Cümle ikisini neden–sonuç gibi bağlıyor ve yazının önlemeye çalıştığı “hızlısını bulamadım, demek ki zor” çıkarımını öğretiyor.",
+   "kanit": "Karşı örnek: her clause'da en çok bir olumlu literal varsa (ör. ¬a ∨ ¬b ∨ c) clause yine tek bir “biri yanlışsa öteki doğru” imasına çevrilemez ama problem kolaydır: hepsini yanlıştan başlat, zorunlu olanı doğru yap. Bu yöntem üç literalli clause'lar içeren 5000 rastgele formülde kaba kuvvetle hep aynı cevabı verdi (2343'ü sağlanabilir).",
+   "oneri": "İkisini ayır: “Üç literalde a yanlışken b ile c arasında seçim kalır; bu çözüm bu yüzden taşınmaz. 3SAT'ın NP-tam olduğunu gösteren ise bu değil, Cook'un yukarıdaki çevirisidir.”"
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Mülakatta nasıl görünür, 1. paragraf",
+   "alinti": "Bu makale, \"daha hızlısı olmaz\" cevabının en güçlü hâlini verir",
+   "sorun": "NP-tamlık “daha hızlısı olmaz” demez; “bulunursa binlerce problem birden çözülür ve kimse bulamadı” der. Koşulsuz olan iki sonuç başka: karşılaştırma alt sınırı (modelin içinde kesin) ve durma problemi (kesin). Cümle, iki paragraf sonra tipik hata diye sayılan “P ≠ NP'yi ispatlanmış gibi konuşmak” hatasına düşüyor.",
+   "kanit": "Clay sayfası problemi “Unsolved” diye gösteriyor (https://www.claymath.org/millennium/p-vs-np/, 23 Aralık 2026). Yazının kendi kaynağı 6.046 Lecture 16 da koşullu konuşuyor: “If P ≠ NP, then X ∉ P”.",
+   "oneri": "Üç sınırı güçlerine göre ayır: durma problemi kesin; n log n kendi modelinde kesin; NP-tamlık P ≠ NP koşuluna bağlı. Sonra ne işe yaradığını söyle: NP-tam olduğunu gösterince hızlı ve kesin genel çözümü aramayı bırakıp girdiyi kısıtlamaya ya da yaklaşık cevaba geçmek için iyi bir nedenin olur."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "orta",
+   "yer": "Mülakatta nasıl görünür (bölümün tamamı, başlığıyla birlikte)",
+   "alinti": "Altı tipik hata var. **İndirgemenin yönünü ters kurmak** — X'i 3SAT'a indirgemek zorluğu göstermez.",
+   "sorun": "Bölüm başlığı ve çerçevesi sözlü sınava göre kurulmuş. İçeriğin çoğu ise sınav biçiminden bağımsız: altı hatanın hepsi konuyu açıklarken ya da ispatlarken yapılan hatalar. Sorun, hataların yalnız adının verilmesi ve çoğunun gövdede zaten geçmesi.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (23 Aralık 2026'da açıldı): “All applicants are required to take the written scientific examination”; “Total Number of Questions: 12 (3 compulsory + 3 others = 6 questions must be solved.)”. Sözlü sınav yalnız doktora sayfasında (https://cmpe.bogazici.edu.tr/graduate/phd-program/), yazılıyı geçenler için. Bölümdeki dağılım: açılış cümlesi yanlış (ayrı bulgu), altı hata konu bilgisi, negatif çevrim paragrafı yanlış (ayrı bulgu), İngilizce liste yalnız terim. Yön hatası yazıda dört yerde, sözde polinom hatası üç yerde anlatılıyor.",
+   "oneri": "Bölümün yaklaşık üçte ikisi yaşar: NP'yi “çözülemeyen” sanmak, NP-zor ile NP-tamı karıştırmak, P ≠ NP'yi ispatlanmış saymak, NP-tamı “çözülemez” diye okumak kısa nedenleriyle kalsın; yön ve sözde polinom maddeleri gövdeye bırakılsın. Düzeltilmiş “tekrar serbest / basit yol” karşıtlığı bölümün en iyi örneği olur. Boşalan yere kâğıtta yapılacak bir iş koy: altküme toplamından sırt çantasına indirgemeyi kur ve iki yönünü ispatla. Başlık bugünkü sınavı yanlış anlatıyor, bu yüzden ortak standarda göre değişebilir (ör. “Sık yapılan hatalar”); bu bütün seriyi ilgilendiren bir karar, tek yazıda verilmesin."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "orta",
+   "yer": "Üç “Sesli anlat” kutusu",
+   "alinti": "İki farklı argüman ver. Doksan saniye. … P = NP olsaydı ne değişirdi? Altmış saniye. … İndirgemenin yönü hangisidir ve neden? Doksan saniye.",
+   "sorun": "Üç kutu da süreli sözlü cevap provası. Yüksek lisans sınavı yazılı; kutuların metni de hemen üstündeki paragrafları yineliyor. İkinci kutuda gövdede olmayan iki şey var: sertifikanın polinom uzunlukta olması ve P = NP'nin sonuçları.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (23 Aralık 2026'da açıldı): “All applicants are required to take the written scientific examination”; “Total Number of Questions: 12 (3 compulsory + 3 others = 6 questions must be solved.)”. Sözlü sınav yalnız doktora sayfasında (https://cmpe.bogazici.edu.tr/graduate/phd-program/), yazılıyı geçenler için. Kutu 1, “Karar problemleri” bölümünün 3.–5. paragraflarını; kutu 3, hemen üstündeki iki maddeyi ve Şekil 2'yi yineliyor.",
+   "oneri": "Birinci ve üçüncü kutu çıksın. İkinci kutunun gövdede olmayan iki içeriği gövdeye taşınsın. Okurun durup düşüneceği tek yer istenirse soru şu olabilir: “Altküme toplamının zor olduğunu biliyorsun. Sırt çantasının da zor olduğunu göstermek için hangisini hangisine çevirirsin?”"
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "orta",
+   "yer": "Kaynakça, CMPE300 maddesi",
+   "alinti": "bu makalenin resmî dayanağı dersin *Course Learning Outcomes* bölümündedir",
+   "sorun": "Yüksek lisans sınavının kapsamı artık bölümün kendi sayfasında listeli ve CMPE300 orada anılmıyor. “Karmaşıklık sınıfları ve indirgeme, bu başlığın doğal devamı” yazarın çıkarımı; resmî metinlerde NP-tamlık adıyla yok. Okur konunun sınavda çıkacağını resmî bilgi sanıyor.",
+   "kanit": "MS sayfası (https://cmpe.bogazici.edu.tr/graduate/ms-program/, 23 Aralık 2026) “Data Structures and Algorithms” konusunu sayıyor; hazırlık dersi olarak da CmpE220, CmpE250 ve CmpE322'yi veriyor, CmpE300 yok (o yalnız doktora hazırlığında). CMPE300 sayfası (https://cmpe.bogazici.edu.tr/courses/cmpe300/) hâlâ “lower bound theory will be covered” diyor. CMPE300 izlencesi (https://registration.bogazici.edu.tr/ais/course/711, 2026/2027-1, taslak): 14 haftanın 12.'si “Lower bound theory”, NP-tamlık yok. CMPE250 izlencesi (https://registration.bogazici.edu.tr/ais/course/1336, aynı dönem, taslak): graf gösterimi, topolojik sıralama, kapsayan ağaç, en kısa yol, ağ akışları var; NP-tamlık yok. Örnek sınav sorusu yayımlanmadığı için sorulup sorulmadığı doğrulanamadı.",
+   "oneri": "Gerçeği olduğu gibi yaz: sınavın yayımlanan konu listesinde ve iki dersin izlencesinde NP-tamlık adıyla geçmiyor; bu yazı algoritma bölümünü tamamlayan konu olarak burada. Sınava yakın bir okur için öncelik sırası da böylece doğru olur."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "İndirgeme: zorluğu taşımak, 2. paragraf",
+   "alinti": "Notasyon bir kez oturunca iki okuma birden gelir ve mülakatta ikisi de sorulur",
+   "sorun": "Sözlü sınav varsayımı ve kaynaksız bir “sorulur” iddiası. İki okumanın gerçek nedeni kaybolmuş: biri ötekinin karşıt tersidir.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (23 Aralık 2026'da açıldı): “All applicants are required to take the written scientific examination”; “Total Number of Questions: 12 (3 compulsory + 3 others = 6 questions must be solved.)”. Sözlü sınav yalnız doktora sayfasında (https://cmpe.bogazici.edu.tr/graduate/phd-program/), yazılıyı geçenler için.",
+   "oneri": "“A ≤p B iki yönde okunur” de ve devam et; geri kalanı iyi."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Karar problemleri ve hiç çözülemeyenler, son paragraf",
+   "alinti": "Mülakatta \"böyle bir şey vardır\" demek ile \"işte bu\" demek arasındaki farkı bilmek",
+   "sorun": "Sözlü sınava bağlanmış bir öğüt. Cümlenin devamı da fazla genel: “varlık argümanlarının algoritma vermediğini” söylüyor, oysa yapıcı varlık ispatları çoğu zaman algoritma verir.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (23 Aralık 2026'da açıldı): “All applicants are required to take the written scientific examination”; “Total Number of Questions: 12 (3 compulsory + 3 others = 6 questions must be solved.)”. Sözlü sınav yalnız doktora sayfasında (https://cmpe.bogazici.edu.tr/graduate/phd-program/), yazılıyı geçenler için. İspat Teknikleri yazısı, satır 159: “yapıcı bir ispat çoğu zaman doğrudan bir algoritma verir; yapıcı olmayan ispat vermez.”",
+   "oneri": "Mülakat sözü çıksın; “yapıcı olmayan varlık ispatı elinde ne örnek ne algoritma bırakır” yeter."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Sözde polinom neden kolaylık değildir, son paragraf",
+   "alinti": "Mülakatta \"sırt çantası problemini dinamik programlamayla polinom zamanda çözerim\" demek eksik bir cümledir",
+   "sorun": "Uyarı doğru ve değerli, yalnız sahnesi eski.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (23 Aralık 2026'da açıldı): “All applicants are required to take the written scientific examination”; “Total Number of Questions: 12 (3 compulsory + 3 others = 6 questions must be solved.)”. Sözlü sınav yalnız doktora sayfasında (https://cmpe.bogazici.edu.tr/graduate/phd-program/), yazılıyı geçenler için.",
+   "oneri": "“Sırt çantası dinamik programlamayla polinom zamanda çözülür” cümlesi eksiktir; süre kapasitenin değerinde polinomdur, yazıldığı bit sayısında değil."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "dusuk",
+   "yer": "İndirgeme: zorluğu taşımak, “Bağımsız küme ≤p düğüm örtüsü”",
+   "alinti": "düğüm örtüsü var mı?\" sorusuna çevirir ve O(|V|) sürer",
+   "sorun": "Çıktı graf ile yeni k'dan oluşuyor; grafı yazmak kenarları da yazmaktır. Aynı paragraftaki “beşinin de tümleyeninin örtü olduğunu tek tek denetledim” cümlesi de gereksiz, çünkü iki tanım aynı cümlenin iki okunuşu.",
+   "kanit": "C₅'te 32 altkümenin hepsinde “S bağımsız ⟺ V∖S örtü” tuttu; neden, tanımlardan hemen çıkıyor: bir kenarın iki ucu birden S'te değilse en az bir ucu V∖S'tedir.",
+   "oneri": "“Grafı kopyalayıp k yerine |V| − k yazmak O(|V| + |E|) sürer” de. Denetim cümlesinin yerine tek satırlık nedeni koy."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "P, NP ve doğrulayıcı, sertifika örnekleri",
+   "alinti": "Sertifika ve doğrulayıcı üçlüsü tanıdık problemlerde şöyle görünür",
+   "sorun": "Sertifika ve doğrulayıcı iki şey, “üçlü” değil; okur üçüncüyü arar.",
+   "kanit": "Cümlenin devamında üç problem için ikişer şey (sertifika ve doğrulayıcı) sayılıyor.",
+   "oneri": "“Sertifika ile doğrulayıcı tanıdık üç problemde şöyle görünür” de."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Karar problemleri ve hiç çözülemeyenler, sınıflar paragrafı",
+   "alinti": "Bu üç sınıf birbirinden kesin olarak ayrıdır: P, EXP'in ve EXP, R'nin **öz** altkümesidir",
+   "sorun": "“Ayrı” sözü sınıfların ortak elemanı yokmuş gibi okunuyor, oysa iç içeler. Neden eşit olmadıkları da söylenmiyor.",
+   "kanit": "6.006 Lecture 19 (https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/fda666a4db1dc65b3d71be08115502bd_MIT6_006S20_lec19.pdf): “These sets are distinct, i.e., P ⊊ EXP ⊊ R (via time hierarchy theorems …)”.",
+   "oneri": "“Üçü iç içedir ve hiçbiri ötekine eşit değildir: yeterince fazla zaman verince gerçekten daha çok problem çözülür (zaman hiyerarşisi teoremi)” de."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Karar problemleri ve hiç çözülemeyenler, durma ispatı",
+   "alinti": "Diyelim ki durma problemini çözen bir `P` makinesi var",
+   "sorun": "Makinenin adı, iki paragraf sonra tanımlanan P sınıfıyla aynı. Kutudaki “Demek ki P yoktur” cümlesi yanlış okunabiliyor.",
+   "kanit": "Satır 43, aynı bölüm: “**P** ise polinom zamanda (n^O(1)) karar verilebilenlerdir”.",
+   "oneri": "Makineye D (duruyor mu) gibi başka bir harf ver."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Karar problemleri ve hiç çözülemeyenler, 2. paragraf",
+   "alinti": "Şimdi kümeler makalesinde bıraktığımız sayılabilirlik pinini ödeyelim; sonuç, ilk duyduğunda rahatsız edicidir.",
+   "sorun": "“Pin ödemek” üretim dili; okur ne demek olduğunu bilmiyor. Yazıda dört kez geçiyor. “Rahatsız edicidir” de sonucu göstermek yerine tepkiyi haber veriyor.",
+   "kanit": "Metindeki yerler: “sayılabilirlik pinini ödeyelim”, “bıraktığımız pini kapatır”, “pini burada kapanır”, “doğrusal zaman pinini ödeyen biçimdedir”.",
+   "oneri": "Dördünü de kaldır; gerekiyorsa konu adıyla hatırlat: “Kümeler yazısında programların sayılabilir olduğunu görmüştük.”"
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Güçlü bağlı bileşenler ve ters bitiş sırası, son paragraf",
+   "alinti": "Dinamik programlama makalesindeki \"bağımlılık grafının şekli deseni belirler\" cümlesi burada da geçerlidir",
+   "sorun": "Tırnak içindeki cümle o yazıda yok ve konuyla ilgisi kurulmuyor: orada anlatılan, alt problem grafının ağaç mı DAG mı olduğu.",
+   "kanit": "Dinamik Programlama yazısı, satır 29: “Desenleri bu grafın şekli ayırır: böl ve yönette graf bir ağaçtır … dinamik programlamada bir DAG'dır”.",
+   "oneri": "Cümle çıksın; yerine “çevrimleri büzünce topolojik sıraya dizilebilir bir graf kalır” yeter."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "İndirgeme: zorluğu taşımak, 2. paragraf",
+   "alinti": "Graf algoritmaları makalesinde kurduğumuz maliyet muhasebesi burada da geçerlidir ve bu kez neyin polinom kaldığını denetler",
+   "sorun": "Gönderme boşa çıkıyor: orada muhasebe Prim ile Dijkstra'nın kuyruk işlemlerini saymaktı. m'nin ne olduğu da söylenmiyor.",
+   "kanit": "Graf Algoritmaları yazısı, satır 59 ve 75: “V kez en küçüğü çıkar, E kez azalt anahtar”. Hesabın kendisi doğru: (nᵏ)ʲ = nᵏʲ; n²'lik çeviri ile m³'lük algoritma n⁶.",
+   "oneri": "Göndermeyi çıkar, hesabı sayıyla göster: çeviri n²'lik bir örnek üretsin, B'nin algoritması m³ sürsün (m, B'nin girdi boyutu); toplam n⁶, yine polinom. Alt Sınırlar yazısının kapanışındaki aynı söz için rapora not düş."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "P, NP ve doğrulayıcı, kapsamalar paragrafı",
+   "alinti": "çoğu kişi P'nin NP'nin öz altkümesi olduğunu düşünür; yani çözüm **üretmek** doğrulamaktan zordur",
+   "sorun": "“Yani” bağlacı inancı olguya çeviriyor. “Çoğu kişi”nin kim olduğu da belli değil.",
+   "kanit": "Gasarch'ın 2019'da yayımlanan anketi (https://www.cs.umd.edu/users/gasarch/BLOGPAPERS/pollpaper3.pdf): P ≠ NP diyen 109 kişi (%88), P = NP diyen 15 (%12). 6.006 Lecture 19 (https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/fda666a4db1dc65b3d71be08115502bd_MIT6_006S20_lec19.pdf) da “Most people think” diyor.",
+   "oneri": "“Konuyu çalışanların çoğu çözüm üretmenin doğrulamaktan gerçekten zor olduğunu düşünüyor; 2019'da yayımlanan bir ankette oran %88'di. İspatı yok.”"
+  },
+  {
+   "tur": "sekil_kusuru",
+   "onem": "dusuk",
+   "yer": "Şekil 1 (p-np-kapsama.svg), sağ panel",
+   "alinti": "iki önemsiz dil dışında her NP dili NP-tam olur",
+   "sorun": "“Dil” bu yazıda hiç açıklanmadı; “iki önemsiz dil” okura bir şey söylemiyor. Elipsin “P = NP = NP-tam” etiketi de bu notla çelişiyor. Şekil ayrıca 2-SAT, 3SAT, 2- ve 3-boyamayı metin onları tanıtmadan önce gösteriyor.",
+   "kanit": "SVG metni: “P = NP”, “= NP-tam”, “İki önemsiz dil dışında her NP dili NP-tam olur”. Kastedilen iki problem, cevabı her girdide EVET ve her girdide HAYIR olanlardır; onlara indirgeme yapılamaz, çünkü aynı cevaplı bir girdi bulunamaz.",
+   "oneri": "Notu “Cevabı hep EVET ya da hep HAYIR olan iki problem dışında NP'deki her problem NP-tam olur” yap. Etikette “= NP-tam” yerine “hepsi (iki önemsiz istisnayla) NP-tam” ya da yalnız “P = NP” kalsın."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Eşik ne kadar ince: 2 ile 3 arasında, Boyama",
+   "alinti": "altı düğümlü çift çevrim boyanır; ikisini de kaba kuvvetle denetledim",
+   "sorun": "Neden yerine denetim bildirimi. Tek çevrimin neden boyanmadığı bir cümle.",
+   "kanit": "C₅: 32 renklendirmenin hiçbiri geçerli değil; C₆: 64'ün ikisi geçerli (çalıştırdım).",
+   "oneri": "“Renkler sırayla değiştiği için tek sayıda düğümlü çevrimde son düğüm ilkiyle aynı renge zorlanır” de. Yazıdaki öteki “denetledim / doğruladım” cümleleri de (beş yerde) aynı gerekçeyle nedene dönüşsün ya da çıksın."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Mülakatta nasıl görünür, tipik hatalar",
+   "alinti": "kaba kuvvet, yaklaşıklama, parametreli algoritmalar ve pratikte iyi çalışan çözücüler vardır",
+   "sorun": "Dört sözcükten ikisi açıklanmamış; yaklaşıklama problemi “çözmez”, kesinlikten vazgeçer. Ne yapılacağı değil adlar veriliyor. Devamındaki “garanti edilemeyen” sözü de koşullu olmalı: P ≠ NP ise.",
+   "kanit": "algs4 6.6 (https://algs4.cs.princeton.edu/66intractability/): NP-tam bir problemle karşılaşınca üç istekten birinden vazgeçilir: polinom süre, en iyi çözüm, her örnek. Aynı sayfa 10.000 değişkenli gerçek SAT örneklerini çözen Chaff'ı anıyor.",
+   "oneri": "Listeyi seçime çevir: küçük girdide üstel süreyi göze alırsın; en iyi yerine en iyiye yakın cevapla yetinirsin; ya da yalnız kendi girdilerinde hızlı olan bir çözücü kullanırsın. Üçünün birden garantisi beklenmez."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Sözde polinom neden kolaylık değildir, 2. paragraf",
+   "alinti": "Girdi boyutu, sayıların **kaç tane** olduğuyla değil, kaç **bit** tuttuğuyla ölçülür.",
+   "sorun": "Sayıların kaç tane olduğu da boyuta giriyor; cümle bunu dışlıyor. Hemen sonraki hesap 101 sayıyı 64 bitle çarpıyor.",
+   "kanit": "101 × 64 = 6.464 bit: hem adet hem uzunluk var.",
+   "oneri": "“Girdi boyutu, sayıların toplam kaç bit tuttuğudur” de."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Karar problemleri ve hiç çözülemeyenler, durma problemi",
+   "alinti": "İspat iki satırdır ve ispat teknikleri makalesindeki çelişkiyle ispat kalıbının en bilinen uygulamalarından biridir",
+   "sorun": "İspat iki satır değil, bir paragraf; okur kendini yavaş sanır. Cümle ispattan önce onu övüyor.",
+   "kanit": "Hemen altındaki paragraf 80 kelimeden uzun.",
+   "oneri": "“Çelişkiyle ispatlayalım” yeter."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Kısa tanıtım (frontmatter summary)",
+   "alinti": "Alt sınır bir modelin içindeyken taşınabilirdi; burada sınır problemin kendisine geçiyor.",
+   "sorun": "Kısa tanıtım bir konu listesi ve 59 kelime; “taşınabilirdi” sözü yazıyı okumayan için bir şey söylemiyor.",
+   "kanit": "Ortak standart: kısa tanıtım bir iki cümledir, yazıyı tanıtır, öğretmez; aranan uzunluk 20–45 kelime. Kelime sayısı ölçüldü.",
+   "oneri": "Yazının sorusunu ve neyi göstereceğini söyleyen iki cümle yaz: hızlı bir algoritma bulamadığında sorun sende mi problemde mi, bunu nasıl gösterirsin; hiç çözülemeyen bir soru ve tek sayı değişince zorlaşan iki problem."
+  }
+ ],
+ "hesaplar": [
+  {
+   "alinti": "n = 100 değişkenli bir formülde 2¹⁰⁰ ≈ 1,27 × 10³⁰ atama vardır",
+   "yeniden": "2¹⁰⁰ = 1.267.650.600.228.229.401.496.703.205.376 ≈ 1,268 × 10³⁰.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "saniyede 10⁹ atama deneyen bir makine bunu yaklaşık 4 × 10¹³ yılda bitirir",
+   "yeniden": "1,268 × 10³⁰ ÷ 10⁹ = 1,268 × 10²¹ saniye; ÷ 31.557.600 = 4,02 × 10¹³ yıl.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Aynı boyutta n³ = 10⁶ işlem ise 1 milisaniye sürer",
+   "yeniden": "100³ = 10⁶; saniyede 10⁹ işlemle 0,001 saniye.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "indirgeme O(n^k) sürüyor ve ürettiği örneğin boyutu da O(n^k) ise, B için O(m^j) bir algoritma A'ya O(n^{kj}) verir",
+   "yeniden": "Çeviri n^k, ardından (n^k)^j = n^{kj}; j ≥ 1 olduğu için toplam yine O(n^{kj}). Örnek: k = 2, j = 3, n = 100 için 10¹² adım.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "düğüm örtüsü var mı?\" sorusuna çevirir ve O(|V|) sürer",
+   "yeniden": "Çıktı, graf ile |V| − k sayısı. Grafı kopyalamak düğümleri ve kenarları yazmaktır: O(|V| + |E|).",
+   "sonuc": "yanlis"
+  },
+  {
+   "alinti": "Beş düğümlü bir çevrimde en büyük bağımsız küme 2, en küçük düğüm örtüsü 3, toplamları tam 5'tir",
+   "yeniden": "C₅'in 32 altkümesinin hepsi denendi: en büyük bağımsız küme 2, en küçük örtü 3.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "beş maksimum bağımsız kümenin beşinin de tümleyeninin örtü olduğunu tek tek denetledim",
+   "yeniden": "Boyutu 2 olan bağımsız küme tam beş tane; beşinin de tümleyeni örtü. 32 altkümenin hepsinde “S bağımsız ⟺ V∖S örtü” tutuyor.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "formülünde bu 12 düğüm ve 24 kenar üretir",
+   "yeniden": "4 clause × 3 literal = 12 düğüm; 4 üçgen × 3 = 12 kenar; her değişken için 2 olumlu × 2 olumsuz = 4, üç değişkende 12 çelişki kenarı. Toplam 24; kodla sayıldı.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "kaba kuvvetle arayınca boyutu 4 olan bir bağımsız küme bulunur ve ondan okunan atama formülü gerçekten sağlar",
+   "yeniden": "Bulunan küme: 1. ve 2. clause'dan x, 3.'den y, 4.'den z; x = y = z = doğru dört clause'u da sağlıyor. Formülün sekiz atamadan dördü sağlayan.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Bütün atamaları kesen sekiz clause'lık sağlanamaz bir formülde ise karşılık gelen grafta boyutu 8 olan bağımsız küme **yoktur**",
+   "yeniden": "Sekiz işaret düzeninin hepsi clause yapılınca 24 düğüm, 72 kenar; tam aramada en büyük bağımsız küme 7.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "n = 100 tane 64 bitlik sayı ve 64 bitlik bir hedef, toplam 6.464 bit, yani 808 bayt yer kaplar",
+   "yeniden": "(100 + 1) × 64 = 6.464 bit; ÷ 8 = 808 bayt.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "hedef T, 2⁶⁴ ≈ 1,8 × 10¹⁹ kadar büyük olabilir ve tablo n·T ≈ 1,8 × 10²¹ hücre ister",
+   "yeniden": "2⁶⁴ = 1,8447 × 10¹⁹ (64 bitle yazılan en büyük sayı bunun 1 eksiği); 100 katı 1,8447 × 10²¹.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "n = 50 için kaba kuvvet 2⁵⁰ ≈ 1,13 × 10¹⁵ altküme dener",
+   "yeniden": "2⁵⁰ = 1.125.899.906.842.624.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "T = 10³ ise tablo yalnızca 50.000 hücredir, T = 10⁶ ise 5 × 10⁷, T = 10⁹ ise 5 × 10¹⁰",
+   "yeniden": "50 · T: 5 × 10⁴, 5 × 10⁷, 5 × 10¹⁰. 2⁵⁰'ye oranları 2,25 × 10¹⁰, 2,25 × 10⁷ ve 2,25 × 10⁴; üçünde de tablo önde.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Beş düğümlü tek çevrim 2-boyanamaz, altı düğümlü çift çevrim boyanır",
+   "yeniden": "C₅'in 32 renklendirmesinden geçerli olan yok; C₆'nın 64 renklendirmesinden 2'si geçerli.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Birinci geçiş `h, g, f, c, e, d, b, a` bitiş sırasını verdi; tersi `a, b, d, e, c, f, g, h`",
+   "yeniden": "Ters çevirme doğru. Bitiş sırası metinden denetlenemiyor, çünkü kenarlar verilmemiş; kurduğum 11 kenarlı graf (a→b, b→c, b→d, c→a, c→f, d→e, e→d, e→f, f→g, g→h, h→f) aynı sırayı veriyor.",
+   "sonuc": "belirsiz"
+  },
+  {
+   "alinti": "Ters graf üzerinde bu sırayla yapılan ikinci geçiş üç bileşen buldu: `{a, b, c}`, `{d, e}`, `{f, g, h}`",
+   "yeniden": "Aynı nedenle metinden denetlenemiyor. Kurduğum grafta aynı üç bileşen çıkıyor ve karşılıklı erişilebilirliğin kaba hesabıyla aynı. Algoritma 2000 rastgele grafta da kaba hesapla aynı.",
+   "sonuc": "belirsiz"
+  },
+  {
+   "alinti": "örnekte üç bileşen ve C₀ → C₁, C₀ → C₂, C₁ → C₂ kenarları çıktı",
+   "yeniden": "Kurduğum grafta aynı üç kenar çıkıyor; metindeki graf verilmediği için kesinleştirilemiyor.",
+   "sonuc": "belirsiz"
+  },
+  {
+   "alinti": "iki DFS geçişi ve ters grafın kurulması, üçü de Θ(|V| + |E|), toplam Θ(|V| + |E|)",
+   "yeniden": "Üç doğrusal işin toplamı doğrusal: 3 · Θ(|V| + |E|).",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "n değişken ve m clause, 2n düğüm ve 2m kenar verir",
+   "yeniden": "Değişken başına iki literal, clause başına iki ima. Aspvall, Plass ve Tarjan 1979 da “2n vertices and 2|C| edges” diyor (tekrar eden kenarlar ayrı sayılarak).",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "değeri henüz verilmemiş her literale \"doğru\", değiline \"yanlış\" ata",
+   "yeniden": "5000 rastgele formülde denendi: sağlanabilen 3560 formülün 3560'ında bu tarif sağlayan bir atama verdi.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Kararı vermek Θ(n + m) sürer.",
+   "yeniden": "İmalar grafında 2n düğüm ve 2m kenar var; bileşen algoritması doğrusal: Θ(2n + 2m) = Θ(n + m).",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "bileşen kararını kaba kuvvet arama sonucuyla karşılaştırdım; dördünde de eşleşti",
+   "yeniden": "Dört örnek yazılmadığı için denetlenemiyor. Kendi 5000 rastgele formülümde karar 5000 kez kaba kuvvetle aynı.",
+   "sonuc": "belirsiz"
+  }
+ ],
+ "iddialar": [
+  {
+   "alinti": "mülakatta üçünü de ayırt edebilmen beklenir",
+   "kaynak": "https://cmpe.bogazici.edu.tr/graduate/ms-program/",
+   "durum": "eskimis",
+   "bulgu": "Bütün adaylar yazılı bilimsel sınava giriyor; 12 sorudan 6'sı çözülüyor; sözlü sınav yok. NP-tamlık konu listesinde adıyla geçmiyor. 23 Aralık 2026'da açıldı."
+  },
+  {
+   "alinti": "Notasyon bir kez oturunca iki okuma birden gelir ve mülakatta ikisi de sorulur",
+   "kaynak": "https://cmpe.bogazici.edu.tr/graduate/ms-program/",
+   "durum": "eskimis",
+   "bulgu": "Yüksek lisansta sözlü soru yok; sözlü yalnız doktorada, yazılıyı geçene (https://cmpe.bogazici.edu.tr/graduate/phd-program/). 23 Aralık 2026'da açıldı."
+  },
+  {
+   "alinti": "İlk NP-tam problemi 1971'de Cook buldu: **SAT** ve onun üç literalli biçimi **3SAT**",
+   "kaynak": "https://www.claymath.org/wp-content/uploads/2022/06/pvsnp.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "Cook'un kendi metni 1971'deki makalesinde Satisfiability ile 3-SAT'ın NP-tam olduğunu gösterdiğini, Karp'ın bir yıl sonra 20 problem eklediğini, Levin'in bağımsız olarak benzer bir sonuca vardığını yazıyor. 6.046 Lecture 16 da “discovered to be NP-complete by Cook in 1971” diyor. 23 Aralık 2026'da açıldı."
+  },
+  {
+   "alinti": "Ortadaki soru — **P = NP mi?** — açıktır",
+   "kaynak": "https://www.claymath.org/millennium/p-vs-np/",
+   "durum": "dogrulandi",
+   "bulgu": "Clay sayfasında durum “Unsolved”. 23 Aralık 2026'da açıldı. Kasım 2026'da duyurulan iki ispat iddiası VP ile VNP hakkında, yani bu sorunun cebirsel karşılığı; haber (https://www.notebookcheck.net/Anthropic-and-OpenAI-claim-breakthroughs-on-a-47-year-old-fundamental-math-problem.1459160.0.html, 24 Kasım 2026) bağımsız incelemenin sürdüğünü ve P–NP sorusunun kapanmadığını yazıyor. Metinde “Aralık 2026 itibarıyla açık” denebilir; bu haber yazıya gerekmez."
+  },
+  {
+   "alinti": "çoğu kişi P'nin NP'nin öz altkümesi olduğunu düşünür",
+   "kaynak": "https://www.cs.umd.edu/users/gasarch/BLOGPAPERS/pollpaper3.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "Gasarch'ın üçüncü anketi (2019'da yayımlandı): P ≠ NP 109 kişi (%88), P = NP 15 kişi (%12). 6.006 Lecture 19: “Most people think P ⊊ NP”. 23 Aralık 2026'da açıldı."
+  },
+  {
+   "alinti": "Bu üç sınıf birbirinden kesin olarak ayrıdır: P, EXP'in ve EXP, R'nin **öz** altkümesidir",
+   "kaynak": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/fda666a4db1dc65b3d71be08115502bd_MIT6_006S20_lec19.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "“These sets are distinct, i.e., P ⊊ EXP ⊊ R (via time hierarchy theorems, see 6.045)”. 23 Aralık 2026'da açıldı."
+  },
+  {
+   "alinti": "n × n tahtaya genelleştirilmiş satranç, EXP'te olup P'de olmayan problemlerden biridir",
+   "kaynak": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/fda666a4db1dc65b3d71be08115502bd_MIT6_006S20_lec19.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "“Chess is in EXP \\ P” ve “Chess is EXP-complete … (so ∉ P)”. Özgün makalenin (Fraenkel ve Lichtenstein 1981) metni açılamadı. 23 Aralık 2026'da açıldı."
+  },
+  {
+   "alinti": "öyle bir V doğrulayıcısı vardır ki",
+   "kaynak": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/fda666a4db1dc65b3d71be08115502bd_MIT6_006S20_lec19.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "Tanımın iki koşulu kaynakla aynı; kaynak ayrıca sertifikanın “length polynomial in the size of I” olmasını istiyor, yazının gövdesindeki tanımda bu yok. 23 Aralık 2026'da açıldı."
+  },
+  {
+   "alinti": "kuramsal sonucu, zorluk varsayımına dayanan kriptografinin temelinin çökmesidir",
+   "kaynak": "https://www.claymath.org/wp-content/uploads/2022/06/pvsnp.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "“If P = NP, these assumptions are all false”; örnek olarak n² adımlık bir 3-SAT algoritmasıyla 200 basamaklı sayıların birkaç dakikada çarpanlarına ayrılması veriliyor. 23 Aralık 2026'da açıldı."
+  },
+  {
+   "alinti": "Pratikte ne kadar çökeceği, bulunan algoritmanın polinom derecesine ve sabitlerine bağlıdır",
+   "kaynak": "https://www.claymath.org/wp-content/uploads/2022/06/pvsnp.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "Metin, P = NP'nin uygulanabilir bir algoritma vermeden de gösterilebileceğini (“without yielding any feasible algorithm”) ayrıca not ediyor. 23 Aralık 2026'da açıldı."
+  },
+  {
+   "alinti": "Durma problemi NP-zordur ama NP'de değildir",
+   "kaynak": "https://algs4.cs.princeton.edu/66intractability/",
+   "durum": "dogrulandi",
+   "bulgu": "“The Halting problem and Hilbert's 10th problem are undecidable, so they are not in NP”. NP-zor olması, bütün sertifikaları deneyip bulunca duran programla bir satırda gösteriliyor. 23 Aralık 2026'da açıldı."
+  },
+  {
+   "alinti": "yani 3SAT örneğini X örneğine çeviririm",
+   "kaynak": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/f2829e57caade7e7f21d765b8e7b9058_MIT6_046JS15_lec16.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "NP-zorluk ispatı bilinen NP-tam Y'den X'e indirgemedir; üç yükümlülük (polinom çeviri, EVET → EVET, EVET ← EVET) kaynakta aynı sırayla var. 23 Aralık 2026'da açıldı."
+  },
+  {
+   "alinti": "devreyi doğrudan eşdeğer bir formüle açmak formülü üstel büyütebilir",
+   "kaynak": "https://walkccc.me/CLRS/Chap34/34.4/",
+   "durum": "dogrulandi",
+   "bulgu": "CLRS alıştırma 34.4-1'in burada aktarılan metni devreyi doğrudan açan indirgemeyi “nonpolynomial-time” diye anıyor ve formülü üstel büyüten bir devre istiyor. Kitabın kendi sayfası 403 verdi. Büyümeyi ayrıca hesapladım: 20 çiftli örnekte 1.048.576 clause'a karşı 118. 23 Aralık 2026'da açıldı."
+  },
+  {
+   "alinti": "Altküme toplamı ve bölüntü **zayıf NP-tamdır (weakly NP-complete)**",
+   "kaynak": "https://courses.csail.mit.edu/6.890/fall14/scribe/lec2.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "“2-Partition and Subset Sum are Weakly NP-hard (and are not Strongly NP-hard under the assumption that P != NP)”. 6.006 Lecture 19 da Subset Sum için aynısını söylüyor. 23 Aralık 2026'da açıldı."
+  },
+  {
+   "alinti": "değerleri girdi boyutunda üstel olan sayılar kullanır, bu yüzden sözde polinom algoritmaya izin verirler",
+   "kaynak": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/f2829e57caade7e7f21d765b8e7b9058_MIT6_046JS15_lec16.pdf",
+   "durum": "yanlis",
+   "bulgu": "Olgu doğru (indirgemedeki değerler üstel), “bu yüzden” yanlış. Ders notu da aynı atlamayı yapıyor: “This also implies that the problem can be solved by a pseudopolynomial algorithm”. Algoritmanın varlığı O(nT) çözümünden gelir; üstel sayılı bir ispat güçlü NP-tam problemler için de yazılabilir. 23 Aralık 2026'da açıldı."
+  },
+  {
+   "alinti": "3-bölüntü gibi problemler ise **güçlü NP-tamdır (strongly NP-complete)**",
+   "kaynak": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/fda666a4db1dc65b3d71be08115502bd_MIT6_006S20_lec19.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "“3-Partition: given n integers, can you divide them into triples of equal sum? (‘strongly NP-complete’: no pseudopolynomial-time algorithm unless P = NP)”. 23 Aralık 2026'da açıldı."
+  },
+  {
+   "alinti": "Kolay ile en zor arasındaki çizgi genellikle bir parametrenin 2'den 3'e çıkmasıdır",
+   "kaynak": "https://acs.uwinnipeg.ca/ychen2/journalpapers/Garey-Johnson-2maxsat.pdf",
+   "durum": "yanlis",
+   "bulgu": "Garey, Johnson ve Stockmeyer 1976: her clause'da en çok iki literal varken bile en az k clause'u sağlama sorusu NP-tam. “Genellikle” için hiçbir kaynak yok. 23 Aralık 2026'da açıldı."
+  },
+  {
+   "alinti": "ikisini de kaba kuvvetle denetledim. Ama **3-boyama NP-tamdır.**",
+   "kaynak": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/fda666a4db1dc65b3d71be08115502bd_MIT6_006S20_lec19.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "NP-tam problemler listesinde: “3-coloring given graph (but 2-coloring ∈ P)”. 23 Aralık 2026'da açıldı."
+  },
+  {
+   "alinti": "oysa her clause'un tam iki literali olduğu **2-SAT polinom zamanda çözülür**",
+   "kaynak": "https://mathweb.ucsd.edu/~sbuss/CourseWeb/Math268_2007WS/2SAT.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "Aspvall, Plass ve Tarjan 1979: güçlü bağlı bileşenlerle O(n + m) zamanda karar ve atama. 23 Aralık 2026'da açıldı."
+  },
+  {
+   "alinti": "**formül sağlanabilir, ancak ve ancak hiçbir x değişkeni kendi değiliyle aynı güçlü bağlı bileşende değilse.**",
+   "kaynak": "https://algs4.cs.princeton.edu/42digraph/",
+   "durum": "dogrulandi",
+   "bulgu": "“The formula is satisfiable if and only if no variable x is in the same strong component as its negation x'”. İspat bu sayfada yok, Aspvall, Plass ve Tarjan 1979 Teorem 1'de var (https://mathweb.ucsd.edu/~sbuss/CourseWeb/Math268_2007WS/2SAT.pdf). 23 Aralık 2026'da açıldı."
+  },
+  {
+   "alinti": "Sedgewick ve Wayne atamanın bu topolojik sıralamadan okunduğunu kaydeder",
+   "kaynak": "https://algs4.cs.princeton.edu/42digraph/",
+   "durum": "dogrulandi",
+   "bulgu": "“a topological sort of the kernel DAG (contract each strong component to a single vertex) yields a satisfying assignment”. 23 Aralık 2026'da açıldı."
+  },
+  {
+   "alinti": "Graf algoritmaları makalesindeki negatif çevrimli en kısa yol sorusu zor değil, iyi tanımsızdı",
+   "kaynak": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/fda666a4db1dc65b3d71be08115502bd_MIT6_006S20_lec19.pdf",
+   "durum": "yanlis",
+   "bulgu": "Düğüm tekrarı serbestken doğru. Serinin “yol” tanımıyla (bütün düğümler farklı) soru iyi tanımlı ve NP-zor: kaynak “Longest simple path in a graph” sorusunu NP-tam sayıyor ve en uzun yolu “Negate weights” ile en kısa yola çeviriyor. algs4 4.4 (https://algs4.cs.princeton.edu/44sp/) “meaningless” derken tekrar serbest. 23 Aralık 2026'da açıldı."
+  },
+  {
+   "alinti": "ilgili ifade birebir şöyledir: \"lower bound theory will be covered\"",
+   "kaynak": "https://cmpe.bogazici.edu.tr/courses/cmpe300/",
+   "durum": "dogrulandi",
+   "bulgu": "İfade sayfada duruyor. 23 Aralık 2026'da açıldı."
+  },
+  {
+   "alinti": "Karmaşıklık sınıfları ve indirgeme, bu başlığın doğal devamı olarak Faz C'yi kapatır.",
+   "kaynak": "https://registration.bogazici.edu.tr/ais/course/711",
+   "durum": "dogrulanamadi",
+   "bulgu": "Yazarın çıkarımı. CMPE300 izlencesinde (2026/2027-1, durumu “taslak”) 12. hafta “Lower bound theory”; 14 haftanın hiçbirinde NP-tamlık ya da karmaşıklık sınıfı adı yok. İzlence sayfası veriyi betikle yüklüyor, aynı sayfanın açık veri adresinden okundu. 23 Aralık 2026'da açıldı."
+  },
+  {
+   "alinti": "which is what allows a pseudopolynomial-time algorithm, but no polynomial algorithm unless P = NP",
+   "kaynak": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/fda666a4db1dc65b3d71be08115502bd_MIT6_006S20_lec19.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "Kaynakçadaki alıntı birebir. 23 Aralık 2026'da açıldı."
+  },
+  {
+   "alinti": "we can reduce Partition to Subset Sum, though this is not the direction we want for the reduction",
+   "kaynak": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/f2829e57caade7e7f21d765b8e7b9058_MIT6_046JS15_lec16.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "Kaynakçadaki alıntı birebir. 23 Aralık 2026'da açıldı."
+  },
+  {
+   "alinti": "is actually computable by a Turing machine",
+   "kaynak": "https://ocw.mit.edu/courses/6-045j-automata-computability-and-complexity-spring-2011/d6c18e634cdf3363ecac909bd2958b8b_MIT6_045JS11_lec06.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "Alıntı birebir. Dosyanın kendi başlığı “6.080/6.089 GITCS, Lecture 4, Feb 14, 2008; Lecturer: Scott Aaronson, Scribe: Aseem Kishore”; OCW onu 6.045J'nin 6. dersi olarak yayımlıyor. 23 Aralık 2026'da açıldı."
+  },
+  {
+   "alinti": "her tele yeni bir değişken atayarak kurulması ve 3-CNF sağlanabilirliğinin NP-tamlığı",
+   "kaynak": "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+   "durum": "dogrulanamadi",
+   "bulgu": "Sayfa 403 verdi, kitap metni açılamadı. İçerik başka kaynaklarla (Cook, 6.046 Lecture 16) doğrulanıyor; bölüm numarası görülemedi. 23 Aralık 2026."
+  }
+ ],
+ "kaliplar": [
+  {
+   "tur": "giris_hatirlatmasi",
+   "yer": "Sınır artık modelin değil, problemin, 1. paragraf",
+   "alinti": "Alt sınırlar makalesi bir imkânsızlık ispatladı: karşılaştırma modelinde hiçbir sıralama algoritması n log n'in altına inemez.",
+   "karar": "Kısalsın: tek cümle, hemen ardından yazının kendi sorusu.",
+   "neden": "Alt Sınırlar yazısının kapanışı aynı şeyi aynı sözlerle söylüyor. Yazı, somut bir durumla başlayabilir: bir problem için hızlı algoritma arıyorsun, bulamıyorsun; sorun sende mi, problemde mi?"
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Sınır artık modelin değil, problemin, 2. paragraf",
+   "alinti": "Bu makale sınırı modelden alıp **problemin kendisine** taşıyor.",
+   "karar": "Çıksın.",
+   "neden": "Alt Sınırlar yazısının son bölümünde aynı cümle var; başlık da aynı şeyi söylüyor. Yer, sınırın neden modelden bağımsız olduğuna verilsin."
+  },
+  {
+   "tur": "yapay_merak",
+   "yer": "Karar problemleri ve hiç çözülemeyenler, 2. paragraf",
+   "alinti": "sonuç, ilk duyduğunda rahatsız edicidir",
+   "karar": "Çıksın.",
+   "neden": "Tepkiyi önceden haber veriyor. Bir sonraki paragrafın sonucu (neredeyse her problem çözülemez) zaten şaşırtıcı."
+  },
+  {
+   "tur": "kutu",
+   "yer": "Karar problemleri ve hiç çözülemeyenler",
+   "alinti": "Hiç çözülemeyen bir problem olduğunu nasıl gösterirsin? İki farklı argüman ver. Doksan saniye.",
+   "karar": "Çıksın.",
+   "neden": "Hemen üstündeki üç paragrafı yineliyor; aynı argümanlar bir de kutudan sonraki paragrafta ve Kümeler yazısında var. Süreli sözlü cevap provası sınavda karşılığı olmayan bir iş."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Karar problemleri ve hiç çözülemeyenler, kutudan sonraki paragraf",
+   "alinti": "Bu iki argümanın farkı, ispat teknikleri makalesinde bıraktığımız pini kapatır.",
+   "karar": "Karşılaştırma kalsın, “pin” cümlesi çıksın, köşegen düzeltmesi eklensin.",
+   "neden": "İspat Teknikleri yazısı (satır 159) bu karşılaştırmayı burada arıyor. Kutu kalkınca ilk ve tek geçişi burası olur."
+  },
+  {
+   "tur": "kutu",
+   "yer": "P, NP ve doğrulayıcı",
+   "alinti": "P ile NP'yi tanımla. P = NP olsaydı ne değişirdi? Altmış saniye.",
+   "karar": "Çıksın, içeriği taşınsın.",
+   "neden": "Tanımları yineliyor ama gövdede olmayan iki şey de içinde: sertifikanın polinom uzunlukta olması (tanıma) ve P = NP'nin sonuçları (Şekil 1'in sağ panelini anlatan paragrafa)."
+  },
+  {
+   "tur": "kutu",
+   "yer": "İndirgeme: zorluğu taşımak",
+   "alinti": "Yeni bir X probleminin NP-tam olduğunu nasıl gösterirsin? İndirgemenin yönü hangisidir ve neden? Doksan saniye.",
+   "karar": "Çıksın ya da gerçek bir soruya dönüşsün.",
+   "neden": "İki maddelik listeyi ve Şekil 2'yi yineliyor. Okurun durup düşüneceği yer, yönü kendisinin seçeceği bir soru olur: altküme toplamının zor olduğunu biliyorsun, sırt çantası için hangisini hangisine çevirirsin? Cevap sözde polinom bölümünde verilir."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Mülakatta nasıl görünür, 2. paragraf",
+   "alinti": "**İndirgemenin yönünü ters kurmak** — X'i 3SAT'a indirgemek zorluğu göstermez.",
+   "karar": "Kısalsın: yön ve sözde polinom maddeleri çıksın, öteki dört hata nedenleriyle kalsın.",
+   "neden": "Yön hatası listede, Şekil 2'de ve kutuda; sözde polinom hatası kendi bölümünde iki kez anlatılmış. Kalan dördü gövdede bu açıklıkta söylenmiyor."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Mülakatta nasıl görünür, son paragraf",
+   "alinti": "İngilizce karşılıklar hazır olmalıdır: *decision problem*, *decidable*, *undecidable*",
+   "karar": "Çıksın; eksik İngilizceler ilk geçişe parantezle eklensin.",
+   "neden": "On altı terimin onu gövdede zaten parantezli. Eksik olanlar: undecidable, countable, certificate, verifier, satisfiability, reverse postorder. Eğitim İngilizce olduğu için karşılıkların kendisi gerekli."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "İndirgeme, Eşik, Güçlü bağlı bileşenler ve 2-SAT bölümleri",
+   "alinti": "bağımsız olarak doğruladım — birebir aynı çıktı",
+   "karar": "Denetim bildiren cümleler (altı yerde) çıksın; yerlerine neden ya da örneğin kendisi gelsin.",
+   "neden": "Okura yazarın çalışma günlüğünü anlatıyor. Ayrıca iki yerde ispatın, bir yerde kenar listesinin yerini tutmuş."
+  },
+  {
+   "tur": "sirada_ne_var",
+   "yer": "Sırada ne var",
+   "alinti": "Bu makaleyle Faz C kapanıyor. Asimptotik tanımlardan başlayıp yinelemeler",
+   "karar": "Kısalsın ya da çıksın; kalırsa tek düşünce: şimdiye kadar makinenin tek bir programa ait olduğunu varsaydık.",
+   "neden": "İlk paragraf serinin dökümü, ikincisi sıradaki yazının içindekiler listesi. Tek değerli gözlem, bütün maliyet hesaplarının tek programlı bir makine varsaydığı."
+  }
+ ],
+ "sekiller": [
+  {
+   "ad": "p-np-kapsama.svg",
+   "ogrettigi": "NP-zorun NP'nin dışına taştığını, NP-tamın ikisinin kesişimi olduğunu ve P = NP olsa bile durma probleminin çözülemez kalacağını gösteriyor.",
+   "kusur": "Sağ panelde “= NP-tam” etiketi, altındaki “iki önemsiz dil dışında” notuyla çelişiyor ve “dil” yazıda açıklanmamış. P ile NP-tam arasındaki boş bölge ne şekilde ne metinde açıklanıyor. P örneği “en kısa yol” koşulsuz yazılmış (negatif çevrim yokken). NP-tam bölgesini çizen yay NP elipsinin kenarına çok yakın, küçük ekranda ikisi tek çizgi gibi görünebilir."
+  },
+  {
+   "ad": "indirgeme-yonu.svg",
+   "ogrettigi": "İndirgemenin yönünü: 3SAT'tan X'e giden ok zorluğu gösterir, X'ten 3SAT'a giden ok yalnız NP'de olmayı. İki somut indirgemenin sayılarını da veriyor.",
+   "kusur": "Doğru bir indirgeme olan “Bağımsız küme ≤p düğüm örtüsü”, “Yanlış yön: yaygın hata” başlıklı yarının altında. Beşgenin kenarları ve örtüyü gösteren açık düğümler çok soluk; anlatılan şey ise kenarlar ve örtü. Alt not “yüksek sesle söyle” diyor (sözlü sınav kalıntısı)."
+  }
+ ],
+ "iyi_calisan": [
+  "NP tanımının niceleyicilerle okunması: EVET tarafında “bir tane vardır”, HAYIR tarafında “hepsi için”; sertifikanın “girdinin EVET girdisi olduğunun ispatı” diye anlatılması.",
+  "Eşdeğer ile eş-sağlanabilir arasındaki ayrım ve “indirgemenin istediği de tam olarak budur” bağlantısı. 6.046 notu burada gevşek (“equivalent”), yazı daha doğru.",
+  "Durma ispatının P(M, x) ile iki girdili kurulması; ders notundaki tek girdili hâlden daha tutarlı. Q'nun davranışı ve Q(Q) sorusu açık.",
+  "Durma probleminin sonlanma ispatına bağlanması: genel bir algoritma olmadığı için her programın kendi azalan ölçüsü gerekir.",
+  "İndirgemenin iki okunuşu (B kolaysa A kolay; A zorsa B zor) ve iki maddelik ispat listesindeki üç yükümlülük. BOUN 41 buna dayanıyor.",
+  "Şekil 2'nin sol yarısı ile sağ yarının üstündeki çarpılı ok: yön hatası bir bakışta görülüyor.",
+  "808 baytlık girdiye karşı 1,8 × 10²¹ hücrelik tablo; sözde polinomun ne demek olduğunu tek karşılaştırmayla gösteriyor. BOUN 9 ve 22 bunu arıyor.",
+  "12 + 12 = 24 kenar sayımı ve aynı kurulumun sağlanamaz sekiz clause'lı formülde küme vermemesi; ispat eklenince en iyi örnek olur.",
+  "Bağımsız küme ile düğüm örtüsünün tümleyen ilişkisi ve beşgen üzerindeki 2 + 3 = 5.",
+  "n × n satranç ile 8 × 8 satranç ayrımı: karmaşıklığın sabit boyutlu bir örneğe değil, büyüyen girdiye ait olduğunu söylüyor.",
+  "(a ∨ b) clause'unun iki imaya çevrilmesi ve gerekçesi (“a yanlışsa b doğru olmak zorundadır”).",
+  "“NP-tamlığı ‘çözülemez’ diye okumak” ve “NP-zor ile NP-tamı karıştırmak” uyarıları; durma problemi iyi seçilmiş karşı örnek.",
+  "Kaynakça alıntıları: altı ham kaynakla karşılaştırılan 25 İngilizce alıntının hepsi birebir."
+ ],
+ "ozet_notu": {
+  "cekirdek": [
+   "Sıralamadaki sınır modele aitti, model değişince kalktı. Buradaki sınır problemindir: makul bilgisayarlar birbirini taklit edebildiği için birinin çözemediğini öteki de çözemez; taklit işi en çok polinom kadar yavaşlattığından “hızlı” (polinom zamanda) sözü de makineye göre değişmez.",
+   "Hiç çözülemeyen bir soru var: verilen program verilen girdide durur mu? Bunu cevaplayan bir program olsaydı, ona sorup tersini yapan ikinci bir program yazardın; o program kendisine verildiğinde ne durabilir ne sürebilir.",
+   "NP “çözülemeyen” demek değildir. Cevap EVET iken bunu gösteren kısa bir kanıt varsa ve kanıt hızla denetlenebiliyorsa problem NP'dedir. Hızlı çözülen her problem de NP'dedir. Hızlı denetlenen her şey hızlı çözülebilir mi, yani P = NP mi, Aralık 2026 itibarıyla açık.",
+   "İndirgeme, bir problemin girdisini cevabı aynı kalacak biçimde ötekinin girdisine hızla çevirmektir. Yeniyi hızlı çözen, çeviriyi başa ekleyerek eskiyi de hızlı çözer. Bu yüzden bilinen zor problem yeniye çevrilir; ters yön zorluk hakkında bir şey söylemez.",
+   "Bir başlangıç noktası gerekir. Kendisi NP'de olan ve NP'deki her problemin ona çevrilebildiği probleme NP-tam denir; ilki 3SAT'tır. Doğrulayıcısı olan her problem 3SAT'a çevrilebilir, çünkü doğrulayıcı bir devre olarak yazılır, boş girişleri sertifikanın bitleridir ve “çıkışı 1 yapan giriş var mı?” bir sağlanabilirlik sorusudur. Sonrasında tek çeviri yeter; çeviriler art arda eklenir.",
+   "Çevirinin iki yönü de gösterilir: EVET EVET'e, HAYIR HAYIR'a gider. Örnek bunu üçgenlerle kurar.",
+   "Zorluk koşulludur: NP-tam, “hızlısı yok” değil, “bulunursa binlerce problem birden çözülür ve onlarca yılda kimse bulamadı” demektir. Aday sayısının üstel olması kanıt değildir: 100 değişkenli 2-SAT'ın da 2¹⁰⁰ ataması var ama hızlı çözülür, çünkü iki literalde biri yanlışsa öteki zorunludur, üç literalde seçim kalır.",
+   "Yer kalırsa: girdide sayı varsa boyut, sayının değeri değil bit uzunluğudur. 808 baytlık bir girdi 1,8 × 10²¹ hücrelik tablo isteyebilir; bu yüzden hedefin değeriyle orantılı süre polinom sayılmaz."
+  ],
+  "ornek": "(x ∨ y ∨ z)(x ∨ ¬y ∨ ¬z)(¬x ∨ y ∨ ¬z)(¬x ∨ ¬y ∨ z) formülünü grafa çevirmek: her clause bir üçgen (“buradan birini seç”), x ile ¬x arasında kenar (“ikisini birden seçme”), aranan şey dört düğümlük bağımsız küme. Sağlayan atama kümeyi verir, küme atamayı verir: x, x, y, z seçilirse üç değişken de doğru. Çevirinin ne olduğunu, iki yönü ve yönün önemini tek başına taşıyor; ikinci indirgeme özete gerekmez.",
+  "sinir": "Sonuç P ≠ NP koşuluna bağlı; bu da ispatlanmadı. P ≠ NP olsa bile söz, genel girdinin en kötü durumu için: clause'lar iki literalliyse, sayılar küçükse ya da en iyiye yakın bir cevap yetiyorsa hızlı yol olabilir. Tersi de olur: negatif çevrimli grafta “en kısa yol” sorusuna “hiçbir düğümden iki kez geçme” koşulu eklenince iyi tanımlı ama NP-zor bir soru çıkar.",
+  "sonrakine_birak": "Kullanıcı kipi ile çekirdek kipinin neden donanım desteği istediği ve sistem çağrısının sıradan bir fonksiyon çağrısından nasıl ayrıldığı (İşletim Sistemi Nedir yazısı). Özet en çok, buraya kadarki hesapların makinede tek bir program çalıştığını varsaydığını hatırlatabilir."
+ },
+ "engeller": [
+  "MIT Press sayfası 403 verdi; CLRS 34.4'ün kitap metni açılamadı, bölüm numarası doğrulanamadı.",
+  "Cook'un 1971 makalesinin bulunan PDF'i taranmış, metin katmanı yok; yerine Cook'un Clay için yazdığı resmî problem tanımı kullanıldı.",
+  "Fraenkel ve Lichtenstein 1981 (genelleştirilmiş satranç) makalesinin metni açılamadı; iddia 6.006 ders notuyla doğrulandı.",
+  "Garey, Johnson ve Stockmeyer 1976 PDF'i taranmış; metni bozuk harflerle okundu, alıntıdaki “NP-complete” sözcükleri taramada “N&complete” diye görünüyor.",
+  "Yüksek lisans sınavının örnek soruları yayımlanmadığı için “Data Structures and Algorithms” başlığında NP-tamlık sorulup sorulmadığı doğrulanamadı; CMPE250 ve CMPE300 izlencelerinin durumu “taslak”.",
+  "Metindeki 8 düğümlü grafın ve dört 2-SAT örneğinin verisi yazıda yok; aynı sayıları veren kendi örneklerimle denendi."
+ ]
+}

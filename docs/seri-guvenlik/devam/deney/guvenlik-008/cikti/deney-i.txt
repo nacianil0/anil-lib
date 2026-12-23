@@ -1,0 +1,25 @@
+=== I1: önerilen tarif: switch main, fetch, log, branch yedek, stash -u, reset --keep
+MM docs/fatura.md
+?? fatura/yuvarla.ts
+gönderilmemiş:
+ea8aba2 belge: gönderilmemiş
+stash çıkış 0
+reset çıkış 0
+uç: 01cfbba fatura: yuvarlama · status: [] · yedek: ea8aba2 belge: gönderilmemiş
+stash'taki dosyalar:
+docs/fatura.md
+fatura/yuvarla.ts
+stash'taki izlenmeyen sürüm: export const yuvarla = 0; // a, hiç eklenmedi
+stash'taki hazırlık sürümü: # Fatura|gönderilmemiş commit|HAZIRLIK|
+=== I2: birleştirmeyi geri döndürdükten sonra sır
+main'de dosya: 0
+git show <birleştirme>: 0 eşleşme
+git show <dalın commit'i>: 1
+git show <birleştirme>:config/test.env: ERISIM_ANAHTARI=ornek-deger
+git show <geri döndürme>: -ERISIM_ANAHTARI=ornek-deger
+git log --all -p içinde anahtarı taşıyan commit'ler:
+c0f086e Revert "Merge branch 'feature/ayar'"
+27c52a8 ayar: test ortamı
+taze klonda: 
+ERISIM_ANAHTARI=ornek-deger
+BITTI

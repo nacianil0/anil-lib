@@ -41,14 +41,16 @@ yazı bitmiş sayılmaz. Kurallar: [STANDART.md](STANDART.md).
 
 - **Başlangıç commit'i:** `3fdb1384cbc0f9f22c5bd9c39173b1b9c68314f9` (`main`, 2026-11-13). Okur
   verisinin yer denemesi (eski gövdeden üretilen konum ve vurgular) bu commit'e göre yapılır.
-- **Dal ve teslim:** iş `feature/ozet-okuma` dalında, `C:\dev\anil-lib-ozet` klonunda yürür. Kapılardan
-  geçen her parça güncel `origin/main`'in üstüne alınır, zorlamadan `main`'e gönderilir ve canlı
-  sitede kontrol edilir; bozulursa hemen geri alınır.
+- **Dal ve teslim:** iş `feature/ozet-okuma` dalında, ayrı bir klonda yürür. Kapılardan geçen her parça
+  güncel `origin/main`'in üstüne alınır, zorlamadan `main`'e gönderilir ve canlı sitede kontrol edilir;
+  bozulursa hemen geri alınır.
 - **Envanter (2026-12-23):** AI 118, BOUN 41, Güven Sınırı 12; toplam 171. Güven Sınırı 11 ve 12 aynı
   gün `main`'e girdi (`69833ee`).
-- **Sıra:** örnek grup (AI 5, AI 15, AI 94, AI 72, BOUN 1, Güven Sınırı 5), sonra AI, BOUN ve Güven
-  Sınırı okuma sırasıyla, en çok on yazılık gruplarla. Örnek gruptaki özetler sıraları gelince yeniden
-  okunur.
+- **Kapsam değişikliği (2026-12-23, akşam):** BOUN ve Güven Sınırı bekliyor; ikisinin kaldığı yer, verisi ve
+  ilk adımı kendi kayıtlarında: [BOUN](../seri-boun/DEVAM.md), [Güven Sınırı](../seri-guvenlik/DEVAM.md).
+  Bu turda AI serisinin 118 yazısı ile Darboğaz 1–5 bitirilir.
+- **Akış:** yazım, sınama ve depoya alma [ozet-akisi](../../tools/series/ozet-akisi/README.md) klasöründeki
+  betiklerle yürür. Gruplar okuma sırasıyla ilerler; örnek gruptaki özetler sıraları gelince yeniden okunur.
 
 ## Sayım
 
@@ -65,7 +67,9 @@ Sıradaki yazı: AI: AI 1 · tahmin-makinesi-yapay-zekaya-ilk-bakis · BOUN: BOU
 
 ## Sıradaki somut adım
 
-Okuyucunun iki görünümü ve veri korumaları; ardından örnek grup.
+AI serisi okuma sırasıyla: grup yazılır, özetleri arka arkaya okunur, `kapi.sh` ile tarayıcı testlerinden
+geçer, yayına alınır. Seri bitince özetler baştan sona bir kez daha okunur ve `"ai"`,
+`src/lib/content/series-ozet.test.ts` içindeki `COMPLETE` listesine eklenir.
 
 ## Nasıl okunur
 

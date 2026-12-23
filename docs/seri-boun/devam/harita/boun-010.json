@@ -1,0 +1,984 @@
+{
+ "seri": "boun",
+ "sira": 10,
+ "slug": "diziler-bagli-listeler-yigin-ve-kuyruk",
+ "fikir": "Aynı işi gören iki yapı aynı sözü farklı fiyata tutar: dizi elemanın adresini hesapladığı için konumu, bağlı liste yalnız işaretçi çevirdiği için araya girip çıkmayı ucuzlatır; dolunca orantılı büyüyen dizi de ara sıra gelen pahalı kopyayı bütün eklemelere yayarak sona eklemeyi ucuz tutar.",
+ "gecersiz_kilan": "Her işlemin tek başına kısa sürmesi gerekiyorsa toplam için verilen amortize söz yetmez, çünkü dolu dizide tek ekleme bütün elemanları kopyalar; bağlı listenin ucuz silmesi de düğümün adresi elde değilse geçmez.",
+ "soru": "Bir işi diziyle de bağlı listeyle de yapabiliyorsam hangisini neye bakarak seçerim ve ara sıra bütün elemanları kopyalayan bir ekleme nasıl ucuz sayılır?",
+ "cevap": "Hangi işlemin sık olduğuna bakarım: kaçıncı eleman sorusu sıksa dizi, elimdeki düğümün yanına girip çıkmak sıksa bağlı liste. Dolunca ikiye katlanan bir dizide, boş başlayan n eklemenin toplam kopyası 2n'den azdır; pahalı adımın bedeli böylece aradaki ucuz eklemelere dağılır.",
+ "terimler": [
+  {
+   "terim": "arayüz (interface)",
+   "is": "Bir yapıdan hangi işlemleri isteyebileceğini söyler; nasıl yapıldıklarına karışmaz.",
+   "kritik": true
+  },
+  {
+   "terim": "temsil (representation)",
+   "is": "O işlemlerin bellekte nasıl yapıldığını, dolayısıyla kaça mal olduğunu belirler.",
+   "kritik": true
+  },
+  {
+   "terim": "dizi (array)",
+   "is": "Eşit boyda elemanları yan yana hücrelerde tutar; i. elemanın yeri aranmaz, hesaplanır.",
+   "kritik": true
+  },
+  {
+   "terim": "bitişik (contiguous) yerleşim",
+   "is": "Elemanların ardışık adreslerde durmasıdır; adres hesabını mümkün kılar, araya girmeyi pahalılaştırır.",
+   "kritik": true
+  },
+  {
+   "terim": "bağlı liste (linked list)",
+   "is": "Her elemanı ayrı bir yerde tutar ve sırayı adreslerle kurar; araya girmek için kimseyi kaydırmaz.",
+   "kritik": true
+  },
+  {
+   "terim": "düğüm (node)",
+   "is": "Bir elemanı ve sıradaki düğümün adresini birlikte taşıyan parçadır.",
+   "kritik": true
+  },
+  {
+   "terim": "işaretçi (pointer)",
+   "is": "Bir yerin adresini tutar; listede bir düğümden sıradakine bununla geçilir.",
+   "kritik": true
+  },
+  {
+   "terim": "baş (head)",
+   "is": "İlk düğümü gösterir; başa ekleme ve baştan silme bununla sabit zamanda yapılır.",
+   "kritik": false
+  },
+  {
+   "terim": "çift yönlü bağlı liste (doubly linked list)",
+   "is": "Düğümde öncekinin adresini de tutar; eldeki bir düğümü aramadan silmeyi sağlar.",
+   "kritik": true
+  },
+  {
+   "terim": "dinamik dizi (dynamic array)",
+   "is": "Dolunca orantılı olarak büyür; sona eklemeyi ucuz tutar.",
+   "kritik": true
+  },
+  {
+   "terim": "kapasite ve doluluk oranı",
+   "is": "Ayrılmış hücre sayısını ve bunun ne kadarının dolu olduğunu verir; büyütme ve küçültme kararı buna bakar (metinde tanımsız kullanılıyor).",
+   "kritik": true
+  },
+  {
+   "terim": "amortize maliyet (amortized cost)",
+   "is": "Boş yapıdan başlayan işlemlerin toplam maliyetini işlem sayısına paylaştırır; ara sıra pahalı olan bir işleme ne zaman ucuz denebileceğini söyler.",
+   "kritik": true
+  },
+  {
+   "terim": "yığın (stack)",
+   "is": "Son gireni ilk çıkarır; yarıda bırakılan işlere en sonuncusundan dönmeyi sağlar.",
+   "kritik": true
+  },
+  {
+   "terim": "kuyruk (queue)",
+   "is": "İlk gireni ilk çıkarır; işleri geliş sırasıyla bekletir.",
+   "kritik": true
+  },
+  {
+   "terim": "dairesel tampon (circular buffer)",
+   "is": "Dizinin ucunu başına bağlar; baştan almayı kaydırmadan yapar.",
+   "kritik": true
+  }
+ ],
+ "dayandigi_terimler": [
+  {
+   "terim": "RAM modeli",
+   "nerede": "BOUN 9 (35. satır)"
+  },
+  {
+   "terim": "adım sayma; sabit, doğrusal, karesel ve logaritmik büyüme",
+   "nerede": "BOUN 9"
+  },
+  {
+   "terim": "en kötü durum ve ortalama durum",
+   "nerede": "BOUN 9 (ortalama için 106. satır)"
+  },
+  {
+   "terim": "ek bellek (yer karmaşıklığı)",
+   "nerede": "BOUN 9 (118. satır)"
+  },
+  {
+   "terim": "özyinelemeli çağrının çerçevesi, özyineleme derinliği",
+   "nerede": "BOUN 9 (118. satır; çerçeve yalnız adıyla geçiyor)"
+  },
+  {
+   "terim": "ikili arama",
+   "nerede": "BOUN 9"
+  },
+  {
+   "terim": "fonksiyon, tanım kümesi, değer kümesi",
+   "nerede": "BOUN 5 (54. satır)"
+  },
+  {
+   "terim": "modüler aritmetik",
+   "nerede": "BOUN 5 (101. satır; modüler denklik olarak, indis döndüren kalan işlemi olarak değil)"
+  },
+  {
+   "terim": "olasılık dağılımı",
+   "nerede": "BOUN 9 (106. satır) kullanıyor, tanımı BOUN 36'da"
+  },
+  {
+   "terim": "değişmez (invariant)",
+   "nerede": "acilmamis; ilk tanım BOUN 11, 23. satır"
+  },
+  {
+   "terim": "önbellek (cache)",
+   "nerede": "acilmamis; BOUN 37'de açılıyor"
+  },
+  {
+   "terim": "tahsis, yeniden tahsis",
+   "nerede": "acilmamis; bellekte yer ayırma BOUN 38'de anlatılıyor"
+  },
+  {
+   "terim": "geri izlemeli arama",
+   "nerede": "acilmamis; seride hiçbir yerde açıklanmıyor"
+  },
+  {
+   "terim": "süreç ve zamanlayıcı",
+   "nerede": "acilmamis; BOUN 27 ve 28'de açılıyor"
+  },
+  {
+   "terim": "öncelik kuyruğu",
+   "nerede": "acilmamis; ileriye dönük anılıyor, BOUN 13'te açılıyor"
+  }
+ ],
+ "gonderme_yapanlar": [
+  {
+   "yazi": "9",
+   "ne_ariyor": "Dinamik dizi büyütmesinin muhasebesi (108. satır) ve dizi, bağlı liste, yığın, kuyruk için erişim, arama, ekleme, silme tablosu (136. satır).",
+   "korunacak_yer": "“Dinamik dizi ve amortize maliyet” ve “Dört yapının maliyet tablosu”. Silme satırları eklenirse söz tam karşılanır."
+  },
+  {
+   "yazi": "11",
+   "ne_ariyor": "Dört yapının fiyat listesi ve doğrusal kalan sırasız arama (21. satır).",
+   "korunacak_yer": "“Dört yapının maliyet tablosu”, sırasız arama satırı."
+  },
+  {
+   "yazi": "12, 13",
+   "ne_ariyor": "İndis aritmetiği: adresin konumdan hesaplanması. 13, ağacın şeklini bununla diziye yerleştiriyor ve “dizinin ucuzlattığı şey konumdur” diyor.",
+   "korunacak_yer": "“Dizi: indis bir fonksiyondur”, adres hesabı; tablonun altındaki “dizi konumu, bağlı liste yapıyı ucuzlatır” kuralı."
+  },
+  {
+   "yazi": "13",
+   "ne_ariyor": "Yığın sözcüğünün stack'e ayrılması, sona eklemenin amortize sabit oluşu, amortizenin toplamı sınırlaması, düğüm başına işaretçi bedeli.",
+   "korunacak_yer": "“Yığın ve kuyruk: arayüzü kısıtlamak”, ad paragrafı; “Dinamik dizi ve amortize maliyet”; “Bağlı liste: bitişikliği bırakmak”, üç maliyet."
+  },
+  {
+   "yazi": "14",
+   "ne_ariyor": "Yeniden kurma maliyetini aradaki işlemlere yayan muhasebe ve küçültme eşiğini büyütme eşiğinden ayırma.",
+   "korunacak_yer": "“Dinamik dizi ve amortize maliyet”, küçültme paragrafı ve 8 ile 16 arasındaki iz."
+  },
+  {
+   "yazi": "15, 16",
+   "ne_ariyor": "“Neyi ucuzlatmak için neyi pahalılaştırıyor?” sorusu ve iki arayüz olarak yığın ile kuyruk. 16, kuyruğu “arayüzü daraltılmış bir yapı” diye tırnak içinde anıyor; söz bu yazıda aynen yok, en yakını “kısıtlanmış bir arayüz”.",
+   "korunacak_yer": "Girişteki kalın soru; “Yığın ve kuyruk: arayüzü kısıtlamak” başlığı ve ilk cümlesi."
+  },
+  {
+   "yazi": "26, 29",
+   "ne_ariyor": "Arayüz ile temsil ayrımı; 26 “aynı sözü farklı fiyata tutan iki gerçekleştirim” diye anıyor.",
+   "korunacak_yer": "“Arayüz bir söz, temsil bir faturadır”, 2. paragraf."
+  },
+  {
+   "yazi": "27, 33",
+   "ne_ariyor": "Yığının son giren ilk çıkar düzeni; 33 bunu, ortasından öne taşınan bir listeyle farkını göstermek için kullanıyor.",
+   "korunacak_yer": "“Yığın ve kuyruk: arayüzü kısıtlamak”, yığın tanımı ve çağrı yığını örneği."
+  },
+  {
+   "yazi": "28",
+   "ne_ariyor": "Dinamik dizinin kopyalama maliyetini çok sayıda eklemeye yayma (83. satır).",
+   "korunacak_yer": "“Dinamik dizi ve amortize maliyet”, bin ekleme hesabı."
+  },
+  {
+   "yazi": "30",
+   "ne_ariyor": "Dairesel tampon: sabit boyutlu dizi, iki indis, modülo ile sarma (39. satır). Doluluk sayacını 30 kendisi ekliyor.",
+   "korunacak_yer": "“Yığın ve kuyruk: arayüzü kısıtlamak”, dairesel tampon cümlesi."
+  },
+  {
+   "yazi": "34, 38",
+   "ne_ariyor": "Dizi ile bağlı liste takası: bitişik yerleşip indisle erişmek ya da işaretçi taşıyıp araya eklemek.",
+   "korunacak_yer": "“Dizi” ve “Bağlı liste” bölümlerinin kazanç ve bedel paragrafları."
+  },
+  {
+   "yazi": "1",
+   "ne_ariyor": "Her yapının bir maliyet tablosuyla geldiği sözü (89. satır).",
+   "korunacak_yer": "“Dört yapının maliyet tablosu”."
+  }
+ ],
+ "gondermeler": [
+  {
+   "hedef": "BOUN 9 (karmaşıklık)",
+   "ne_ariyor": "Maliyeti makineden bağımsız ölçmek ve adım saymak",
+   "hedefte": "var",
+   "not": "Yazının ana konusu."
+  },
+  {
+   "hedef": "BOUN 9 (RAM modeli)",
+   "ne_ariyor": "“her hücreye erişim aynı maliyettedir” varsayımı",
+   "hedefte": "var",
+   "not": "35. satır, neredeyse aynı sözcüklerle."
+  },
+  {
+   "hedef": "BOUN 9 (ortalama durum)",
+   "ne_ariyor": "Amortize maliyetin bilerek sonraya bırakılması",
+   "hedefte": "var",
+   "not": "108. satır; orada adı verilmiyor, olasılık değil muhasebe işi deniyor."
+  },
+  {
+   "hedef": "BOUN 9 (yer karmaşıklığı)",
+   "ne_ariyor": "“özyineleme derinliği doğrudan bellek maliyetidir” sözü",
+   "hedefte": "var",
+   "not": "118. satır, aynen."
+  },
+  {
+   "hedef": "BOUN 5 (kümeler ve fonksiyonlar)",
+   "ne_ariyor": "Fonksiyon: tanım kümesinin her elemanına değer kümesinden tam bir eleman",
+   "hedefte": "var",
+   "not": "54. satır. Aynı satır görüntü kümesini ayırıyor; bu yazının “değer kümesi saklanan öğeler” sözü o ayrıma uymuyor."
+  },
+  {
+   "hedef": "BOUN 13 (heap ve öncelik kuyruğu)",
+   "ne_ariyor": "Ağaç yapısının heap adıyla sürmesi",
+   "hedefte": "var",
+   "not": "27. satır. “Mülakat İngilizce yürüyeceği için” gerekçesi orada da var; ikisi birlikte düzelsin."
+  },
+  {
+   "hedef": "BOUN 28 (CPU zamanlama)",
+   "ne_ariyor": "Hazır süreçlerin kuyruğunun bu yazıdaki kuyruk olması",
+   "hedefte": "kismen",
+   "not": "Geliş sırasıyla ve sırayla dilim vererek çalışan zamanlayıcıda var; 125. satırda CFS için kırmızı-siyah ağaç anlatılıyor."
+  },
+  {
+   "hedef": "BOUN 11 (ağaçlar)",
+   "ne_ariyor": "Değişmez, ikili arama ağacı ve değişmez korunmadığında maliyet",
+   "hedefte": "var",
+   "not": "23. satır ve devamı. 11, listede ikili aramanın neden çalışmadığını da girişinde söylüyor (21. satır)."
+  },
+  {
+   "hedef": "Fazın geri kalanı (BOUN 11–16)",
+   "ne_ariyor": "Sırasız aramayı ucuzlatan düzen",
+   "hedefte": "kismen",
+   "not": "11, 12 ve 14'te var; 13, 15 ve 16 başka sorulara bakıyor."
+  }
+ ],
+ "bosluklar": [
+  {
+   "tur": "yanlis_iddia",
+   "onem": "yuksek",
+   "yer": "Dinamik dizi ve amortize maliyet, amortize tanımı",
+   "alinti": "bir işlemin amortize maliyeti T(n) ise, k işlemden oluşan herhangi bir dizinin toplam maliyeti en fazla k çarpı T(n)'dir",
+   "sorun": "“Herhangi bir” sözü, işlemlere nereden başlandığını söylemediği için tanımı yanlış yapıyor. On altı hücresi de dolu bir diziyle başla ve tek ekleme yap (k = 1): 17 adım sürer, sabit bir T ile bu sınır tutmaz. Hemen arkadan gelen “Tek bir işlem doğrusal olabilir” cümlesi de k = 1 için tanımla çelişiyor. Dikkatli okur ikisinden birini yanlış sanır; sınavda tanımı böyle yazan da yanlış yazmış olur.",
+   "kanit": "Betikler devam/deney/boun-010/ klasöründe. tanim.py: dolu 16'lık dizide 1 ekleme 17 adım, dolu 1.048.576'lık dizide 1.048.577 adım; boş diziden başlayınca 100.000 eklemeye kadar işlem başına en yüksek değer 2,99995. https://algs4.cs.princeton.edu/14analysis/ sınırı boş bir yapıdan başlayan işlemler için veriyor. MIT 6.006 2. ders notu (https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/79a07dc1cb47d76dae2ffedc701e3d2b_MIT6_006S20_lec2.pdf) kısa tanımda “herhangi bir” demiyor; o sözü yalnız dizinin boyuyla orantılı sayıda işlem için kullanıyor. Yazı ikisini birleştirirken koşulu düşürmüş.",
+   "oneri": "Başlangıcı tanıma koy: “Boş bir yapıdan başla ve k işlem yap. Hangi sırayla yaparsan yap toplam maliyet en çok k · T(n) ise işlemin amortize maliyeti T(n)'dir; n, yapının bu sırada ulaştığı en büyük boydur.” Ardından çelişkiyi çöz: “Eline zaten dolu bir dizi verilirse ilk ekleme tek başına n + 1 adım sürer. O kopyanın karşılığını, diziyi dolduran eklemeler önceden ödemişti.” İki yığınlı kuyrukta da iki yığının boş başladığı söylensin."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "yuksek",
+   "yer": "Mülakatta nasıl görünür (bölümün tamamı)",
+   "alinti": "Bu konu neredeyse hiç doğrudan sorulmaz; bir tasarım sorusunun içine gömülür.",
+   "sorun": "İki yönden yanlış. Yüksek lisansta sözlü mülakat kalktı, sınav yazılı. “Neredeyse hiç sorulmaz” sözünün dayanağı da yok: bölüm örnek soru yayımlamıyor, ama yayımladığı sınav konularında bu konu adıyla duruyor. Okur bu cümleye güvenip dairesel tamponun indislerini ya da 2n ispatını kâğıtta kurmayı çalışmayabilir.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (23 Aralık 2026): bütün adaylara yazılı bilimsel sınav, 12 sorudan 6'sı; ileri konulardan biri veri yapıları ve algoritmalar, bağlantısı CMPE250 izlencesine gidiyor. İzlencenin 2026/2027-1 taslağı (https://registration.bogazici.edu.tr/backend/api/dersler/syllabus/1336) 1. haftada veri yapısı kavramlarını ve soyut veri tipini, 2. haftada algoritma analizini, 3. haftada temel veri yapılarını sayıyor. Sözcük sayımı: bölüm 165 sözcük, paragraflar 30, 44, 67 ve 24.",
+   "oneri": "Bölümün yaklaşık dörtte üçü yazılı cevap becerisi olarak yaşar: 2. paragraftaki dört adım (işlemleri say, yapıyı seçip tek bir maliyete dayandır, neden vazgeçtiğini söyle, ek belleği ekle), 3. paragraftaki iki örnek (aşağıdaki iki düzeltmeyle) ve gövdedeki yerlerine taşınarak İngilizce terimler. İlk paragraf çıksın. Üç beceriyi birer kısa soruyla göster. Açıkla: “En çok 200 işlik bir yazıcı sırası için hangi yapıyı seçersin?” Cevap: “Sık işlem sona eklemek ve baştan almak; dairesel tampon ikisini de sabit zamanda yapar. Düz bir dizide her alma, bekleyen işlerin hepsini kaydırır. Bedeli: 200 hücre baştan ayrılır, 201. iş için ayrı bir kural gerekir.” Çöz: dört hücrelik tamponda A, B, C ekle, iki kez al, D ve E ekle; hücreler, bas ve son ne olur? İspatla: boş diziden başlayan n eklemede kopya sayısı neden 2n'den azdır? Başlık da bugünkü sınavı yanlış anlatıyor; bu bölüm bütün seride olduğu için adı ana oturumun kararı, bu yazıdan öneri “Yazılı cevapta nasıl görünür”."
+  },
+  {
+   "tur": "sekil_kusuru",
+   "onem": "yuksek",
+   "yer": "Dinamik dizi ve amortize maliyet, Şekil 2",
+   "alinti": "Altta aynı işlemlerin toplam maliyetini işlem sayısına bölen düz amortize çizgisi",
+   "sorun": "Şekil, ilk 16 eklemenin ortalamasına (31/16) “amortize maliyet ≈ 2 adım” adını veriyor. Yazının kendi tanımıyla bu yanlış: sınır 2 olsaydı 17 ekleme en çok 34 adım tutardı, oysa 48 tutuyor. Şekil oranın en düşük olduğu yerde, 16'da bittiği için okur bunu göremez ve yazının ayırmaya çalıştığı iki şeyi, o ana kadarki ortalama ile her zaman tutan sınırı karıştırır. Alt metin de şekle uymuyor: çizgi altta değil, çubukların içinden geçiyor ve kesikli. Yatay eksende yalnız 1, 5, 9, 13 yazıyor; 13 ucuz bir adım, pahalı olan 2 ve 3'ün numarası yok. Dikey eksende sayı yok.",
+   "kanit": "amortize-buyutme.svg: 16 çubuk (1, 2, 3, 1, 5, 1, 1, 1, 9 ve yedi tane 1; toplam 31), y = 211'de kesikli çizgi, üstünde “amortize maliyet ≈ 2 adım”. Hesap: 17. eklemede 48/17 = 2,82; 1.025. eklemede 2,997; boş diziden başlayan iki milyon eklemeye kadar hiçbir n'de 3'e ulaşmıyor. Yani işlem başına sınır 3.",
+   "oneri": "Şekli 17. eklemeye uzat (17 birimlik çubuk). Düz çizgiyi 3'e taşı ve “işlem başına sınır: 3 adım” yaz. Ortalamayı ayrı göster: “ilk 16 eklemenin ortalaması 1,94”, “ilk 17'ninki 2,82”. Pahalı eklemelerin numaralarını yaz: 2, 3, 5, 9, 17. Dikey eksene 1 ve 17 koy. Alt metinde çizginin yerini ve anlamını düzelt."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Yığın ve kuyruk: arayüzü kısıtlamak, dairesel tampon",
+   "alinti": "sabit boyutlu bir dizide baş ve son indislerini modüler aritmetikle döndürerek kaydırmayı tamamen ortadan kaldırmak",
+   "sorun": "Fikir tek cümlede, sonucuyla birlikte veriliyor; okur nasıl çalıştığını kuramaz. Atlanan adım şu: kaydırmak yerine baş indisini ilerletirsen alma sabit olur, ama dizinin başında kullanılmayan hücreler birikir ve son indisi dizinin ucuna dayanır. Ucu başa bağlamak bunun için gerekir. İki koşul da yazmıyor. Bas ile son eşitken tampon boş da dolu da olabilir. Hücreler dolunca eklemeyi reddetmek ya da büyütmek gerekir; “İkisinde de her iki işlem sabit zamanlıdır” sözü bu koşul olmadan geçmez. BOUN 30'daki üretici ve tüketici çözümü bu parçaya yaslanıyor.",
+   "kanit": "Dört hücreli iz (ek.py): A, B, C ekle; iki kez al; D, E ekle. Hücreler E, B, C, D; bas = 2, son = 1; alma sırası C, D, E. Boşken bas = son = 0; hiç almadan dört ekleyince de bas = son = 0. https://algs4.cs.princeton.edu/13stacks/ResizingArrayQueue.java.html dizinin ucuna gelince indisi sıfırlıyor, dolunca diziyi iki katına büyütüyor. BOUN 30, 39. satır iki indise bir de doluluk sayacı ekliyor.",
+   "oneri": "Üç cümlede kur: kaydırma yerine baş indisini ilerlet; önde boşalan hücreler israf olur; ucu başa bağla, yani `son = (son + 1) mod kapasite`. Ardından dört hücreli izi ver ve E'nin, çoktan alınmış A'nın hücresine yazıldığını göster. Dolu ile boşu ayırmak için eleman sayısını ayrıca tut. Cümleyi koşuluyla bitir: “Boş hücre varken iki işlem de sabit zamanlıdır. Dolunca ya eklemeyi reddedersin ya da diziyi büyütürsün; o zaman ekleme amortize sabit olur.”"
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "orta",
+   "yer": "Dört yapının maliyet tablosu, tablonun altındaki paragraf; Yığın ve kuyruk, 1. paragraf",
+   "alinti": "Arayüzü daraltmanın karşılığı budur — daha az söz verirsin, verdiğin sözü daha ucuza tutarsın.",
+   "sorun": "Ucuzluğu daraltmaya bağlıyor, oysa burada ucuzluk temsilden geliyor. Dinamik dizinin sonuna eklemek ve sondan almak, ona yığın demeden önce de aynı fiyattaydı. Kuyrukta daraltmak yetmedi: düz dizide baştan alma doğrusal kaldı, onu ucuzlatan dairesel tampon oldu. İki uçtan da ekleyip alabildiğin iki uçlu kuyruk daha çok söz verip aynı fiyatı tutar. “Daha az söz, daha ucuz yapı” ilkesi heap gibi yapılarda doğrudur, çünkü heap tam sıra sözü vermez; burada örneği yok. Bölümün ilk paragrafındaki “karşılığında her işlemi sabit zamanlı yapar” cümlesi aynı nedeni veriyor.",
+   "kanit": "Yazının kendi tablosu: dinamik dizide sona ekleme zaten 1 (amortize). MIT 6.006 2. ders (https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/79a07dc1cb47d76dae2ffedc701e3d2b_MIT6_006S20_lec2.pdf) baştan verimli ekleme ve silmenin dinamik diziyle de kurulabildiğini not ediyor. https://docs.python.org/3/tutorial/datastructures.html: iki uçlu kuyruk (deque) iki uçtan da hızlı ekleme ve alma için yazılmış. Ölçüm (buyume.py, Python 3.14.7, bu makine): 100.000 elemanı baştan almak listede 1,2 saniye, deque'te 0,017 saniye; istenen iş aynı, temsil farklı.",
+   "oneri": "Daraltmanın gerçek kazancını söyle: “Arayüzü daraltmak pahalı işlemi elinden alır ve sırayı korur: yığını kullanan kod ortadan eleman çekemez, düzeni bozamaz. Ucuzluk ise temsilin işidir; kuyruğu düz diziyle kurarsan aynı dar arayüz doğrusal kalır.” BOUN 16 kuyruğu “arayüzü daraltılmış bir yapı” diye andığı için bölüm başlığı ve daraltma fikri kalsın, yalnız nedeni düzelsin."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Mülakatta nasıl görünür, 3. paragraf, ilk örnek",
+   "alinti": "isteği bir yığındır ve dinamik dizi üstünde amortize sabit çalışır; kapasite sabit tutulacaksa dairesel tampon daha uygundur",
+   "sorun": "İstek “son yüz” diyerek sınırı baştan koyuyor: 101. işlemde en eskisi düşecek. Yığında alttan düşürme yok, bu yüzden düz bir yığın isteği karşılamaz; sabit kapasite de ayrıca seçilecek bir şey değil. Örnek eksik cevabı asıl cevap, doğru cevabı seçenek gibi veriyor. Dairesel tamponda geri almanın hangi uçtan yapıldığı da yazmıyor.",
+   "kanit": "Yazının kendi tanımı: yığında yalnızca sona eklenir ve yalnızca sondan alınır. Yüz hücrelik tamponda 101. ekleme en eskinin hücresine yazılır, geri alma en son yazılandan başlar; ikisi de birer indis değişikliği.",
+   "oneri": "“Geri alma en son işlemi ister; bu yığın davranışı. Ama “son yüz” sözü, 101. işlemde en eskisini düşürmeni de ister ve yığın bunu yapamaz. Yüz hücrelik dairesel tamponda yeni işlem en eskisinin üstüne yazılır, geri alma en son yazılandan geriye gider. İkisi de sabit zamanlı.” Sınırsız geri alma istenseydi dinamik dizi üstünde yığının yeteceği tek cümleyle eklenebilir."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Mülakatta nasıl görünür, 3. paragraf, ikinci örnek",
+   "alinti": "listenin ortasından sık sık eleman çıkarıyorum ve elemanın kendisini zaten elimde tutuyorum",
+   "sorun": "Sabit zamanlı silme için elde tutulması gereken elemanın kendisi değil, düğümünün adresi. Elinde yalnız eleman varsa düğümünü önce baştan arayarak bulursun; bu doğrusaldır ve listenin üstünlüğü kalmaz. Cümlenin öteki yarısı da koşulsuz: dizide her silme kaydırma istemez. Sıra önemsizse son elemanı silinenin yerine taşımak sabittir.",
+   "kanit": "Java 21'in çift yönlü listesi değerle silerken elemanı bulana kadar baştan yürüyor (https://raw.githubusercontent.com/openjdk/jdk/jdk-21%2B35/src/java.base/share/classes/java/util/LinkedList.java, 366. satır). Rust'ın Vec yapısında sırayı korumadan sabit zamanda silen ayrı bir işlem var, swap_remove (https://doc.rust-lang.org/std/vec/struct.Vec.html). silme.py: A'dan F'ye altı elemandan B'yi böyle silince A, F, C, D, E kalıyor. Yazının tablosu ve ilk kutusu doğru sözü kullanıyor: elde tutulan düğüm.",
+   "oneri": "“…ve çıkaracağım elemanın düğümü zaten elimde” yaz. Koşulları ekle: “Elinde yalnız değer varsa önce onu araman gerekir. Dizide de sıra önemli değilse son elemanı silinenin yerine taşıyıp aynı işi sabit zamanda yaparsın.”"
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Bağlı liste: bitişikliği bırakmak, ilk kutunun seçim cümlesi",
+   "alinti": "uçlardan ya da elimdeki düğümden sık ekleme ve silme yapan bir iş için çift yönlü bağlı listeyi seçerim",
+   "sorun": "Bu cümle yazının en çok işe yarayacak kararını veriyor: hangi yapıyı ne zaman seçeceğin. Ama uçlarla ilgili yarısı yazının devamına uymuyor. Yığın bölümü dinamik diziyi, kuyruk bölümü baş ve son işaretçili listeyi ya da dairesel tamponu öneriyor; hiçbirinde çift yön gerekmiyor. Yalnız uçlarla çalışan biri düğüm başına iki işaretçiyi ve dağınık yerleşimi boşuna öder.",
+   "kanit": "Yazının yığın ve kuyruk bölümü ile tablonun altındaki paragraf. Ölçüm (onbellek.js, Node, bu makine): bir milyon elemanı dizide gezmek eleman başına 0,6 ns, dağılmış listede 62 ns.",
+   "oneri": "Kutu kalkarken ölçütü anlatıya şöyle taşı: “Konumla erişiyor ya da baştan sona tarıyorsan dizi. Yalnız uçlarla çalışıyorsan yine dizi: yığın için dinamik dizi, kuyruk için dairesel tampon. Elinde tuttuğun düğümlerin yanına ekleyip o düğümleri çıkarıyorsan çift yönlü liste.”"
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Dört yapının maliyet tablosu; kart metni (summary)",
+   "alinti": "Yığın ve kuyruk bu tabloda ayrı bir satır değildir, çünkü ayrı bir temsil değildir",
+   "sorun": "Tabloda yapılar sütunlarda, işlemler satırlarda; cümle sütun demeli. Başlık ve kart metni dört yapının tablosunu söz veriyor, BOUN 9 da her yapı için erişim, arama, ekleme ve silme maliyetini. Burada üç sütun var, silme yalnız baştan. Sondan silme ve eldeki düğümü silme satırı yok; oysa hem ilk kutu hem son örnek kararını eldeki düğümü silmeye dayandırıyor. Çift yönlü liste ile son işaretçisi de tabloda yok, kuyruk ise son işaretçisine dayanıyor.",
+   "kanit": "Tablonun başlık satırı: İşlem, Dizi, Bağlı liste (baş işaretçili), Dinamik dizi. BOUN 9, 136. satır: “erişim, arama, ekleme, silme maliyetleri”. Eksik değerler: sondan silme tek yönlü listede n (önceki düğüm aranır), baş ve son işaretçili çift yönlü listede 1, dinamik dizide 1 (amortize). Eldeki düğümü silme tek yönlüde n, çift yönlüde 1.",
+   "oneri": "“Satır” yerine “sütun” yaz. “Çift yönlü liste (baş ve son işaretçili)” sütununu, “sondan silme” ve “eldeki düğümü silme” satırlarını ekle. Alttaki paragrafı küçük bir tabloya çevir: yığın, dinamik dizinin sonunda ya da listenin başında; kuyruk, baş ve son işaretçili listede, dairesel tamponda ya da iki yığında; her biri için ekleme ve alma maliyeti. Hem başlık doğru olur hem “aynı söz, farklı fiyat” fikri gözle görülür."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Dört yapının maliyet tablosu, “Dizi” sütunu; Dizi: indis bir fonksiyondur, 3. paragraf",
+   "alinti": "Aşağıdaki tabloda maliyetler **en kötü durum** için verilmiştir; dinamik dizinin sona ekleme hücresi amortizedir",
+   "sorun": "Tablo “Dizi” için sona eklemeyi doğrusal sayıyor. Bir önceki bölüm ise sabit boyutlu bir dizi üstünde çalışan dairesel tamponda eklemeyi sabit sayıyor. İkisi ancak tablodaki dizinin boş hücresi olmadığı söylenirse bağdaşır; yazı bunu söylemiyor. Aynı eksik dizi bölümünde de var: dolu dizide sağa kayacak son elemanın gideceği hücre yok. Bunun altında tanımsız bir ayrım yatıyor: kapasite (ayrılmış hücre) ile n (dolu hücre). “Boş hücre”, “doluluk oranı” ve “çeyrek doluluk” hep ona dayanıyor.",
+   "kanit": "MIT 6.006 2. ders diziyi hep dolu varsayıyor, bu yüzden ekleme yeni yer ayırıp kopyalamak demek (https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/79a07dc1cb47d76dae2ffedc701e3d2b_MIT6_006S20_lec2.pdf). https://algs4.cs.princeton.edu/13stacks/ ise sabit kapasiteli bir dizi üstünde yığın da kuruyor (FixedCapacityStack); orada yer varken eklemek sabit. Metinde “kapasite” 9 kez geçiyor, tanımı yok (sozcuk.py).",
+   "oneri": "Dinamik diziye girerken iki sayıyı ayır: “Kapasite, ayırdığın hücre sayısı; n, bunların dolu olanı.” Tablonun girişine ekle: “Dizi sütunu tam dolu bir diziyi anlatır; yeni eleman için daha büyük bir dizi ayırıp hepsini kopyalarsın. Sonunda boş hücre varsa sona ekleme, hücreler bitene kadar sabittir.” Dizi bölümünde de kaydırmanın yer istediğini söyle: “Sonda boş hücre varsa elemanlar birer sağa kayar, yoksa önce daha büyük bir dizi ayrılır.”"
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Dinamik dizi ve amortize maliyet, 2. paragraf",
+   "alinti": "dizi dolduğunda kapasiteyi bir artırmak yerine **katlarsın**, tipik olarak ikiye",
+   "sorun": "Neyin kurtardığı söylenmiyor. Okur “daha büyük adımlarla büyüt” diye anlayıp her dolduğunda yüz hücre eklemeyi de yeterli sanabilir; o da kareseldir. Kurtaran, eklenen yerin o anki boyla orantılı olmasıdır. İki şart değil.",
+   "kanit": "buyume.py ve son.py, boş diziden: her dolduğunda 100 hücre eklemek 100.000 eklemede yaklaşık 50 milyon kopya, işlem başına 500; bir milyonda işlem başına 5.000. İkiye katlamak 100.000 eklemede 131.071 kopya. Her dolduğunda yarısı kadar büyütmek bir milyona kadar işlem başına en çok dört adım dolayında. CPython 3.14 yaklaşık sekizde bir (https://raw.githubusercontent.com/python/cpython/3.14/Objects/listobject.c, 147. satır), Java 21 ArrayList yarı oranında büyütüyor (https://raw.githubusercontent.com/openjdk/jdk/jdk-21%2B35/src/java.base/share/classes/java/util/ArrayList.java, 236. satır).",
+   "oneri": "Şunu ekle: “Önemli olan ikinin kendisi değil, büyümenin orantılı olması. Her dolduğunda yüz hücre eklersen yüz bin elemanda işlem başına beş yüz kopya düşer, milyonda beş bin. Her dolduğunda yarısı kadar büyütürsen boy ne olursa olsun en çok dört adım dolayında kalırsın.” Python'ın listesinin yaklaşık sekizde bir, Java'nın ArrayList'inin yarı oranında büyüdüğü tek cümleyle eklenebilir."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Dinamik dizi ve amortize maliyet, 2. paragraf ve Şekil 2'nin sunumu",
+   "alinti": "Böylece pahalı kopyalama seyrekleşir ve iki pahalı adım arasında gittikçe daha çok ucuz adım sığar.",
+   "sorun": "Gerekçenin yarısı var. Kopyalar seyrekleşirken her biri de iki kat büyüyor; okur “o hâlde toplam neden artmıyor?” diye takılır. Ucuzluğu kuran denge, yani kopyanın ve aradaki ucuz eklemelerin aynı oranda büyümesi, hiçbir yerde söylenmiyor. Üst sınırın neden tam üç olduğu da bu yüzden havada kalıyor.",
+   "kanit": "Benzetim: 512 hücreden 1.024'e geçtikten sonra 512 ekleme sığıyor, sıradaki kopya 1.024 eleman taşıyor. Her büyütmede oran aynı: iki büyütme arasındaki her eklemeye iki kopya düşüyor. Eklemenin kendi yazma adımıyla üç.",
+   "oneri": "“Kopya her seferinde iki kat büyür, ama ona kadar yapılan ucuz eklemeler de iki katına çıkar. 512 hücreden 1.024'e geçtikten sonra 512 ekleme daha sığar; sıradaki kopya 1.024 eleman taşır. Ekleme başına iki kopya, bir de yazma: üç adım.” Aynı cümle üst sınırı ve Şekil 2'yi açıklar."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Dinamik dizi ve amortize maliyet, bin ekleme hesabı",
+   "alinti": "dolayısıyla toplam kopyalama işi her zaman 2n'in altında kalır",
+   "sorun": "Bin eklemeden “her zaman”a geçişin ortadaki adımı yok. İkinin kuvvetlerinin toplamı, son kopyanın iki katından küçüktür; son kopyanın n'den küçük olduğu söylenmiyor. Sınavda “neden 2n'den az?” diye sorulursa eksik kalan adım tam bu.",
+   "kanit": "Dizi ancak doluyken büyür; n. eklemeden önce en çok n - 1 eleman vardır, yani son kopya 2^j ≤ n - 1. Toplam 2^(j+1) - 1 ≤ 2(n - 1) - 1 = 2n - 3 (n ≥ 2). İki milyona kadar her n'de denendi, sınır hiç aşılmadı; eşitlik n = 2, 3, 5, 9, 17, 33 gibi değerlerde.",
+   "oneri": "Üç cümle yeter: “Dizi ancak doluyken büyür, bu yüzden son kopya en çok n - 1 eleman taşır. Ondan önceki kopyaların toplamı da son kopyadan küçüktür. İkisi birlikte 2n'in altında kalır.”"
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Dinamik dizi ve amortize maliyet, küçültme paragrafı",
+   "alinti": "küçültmeyi daha düşük bir doluluk oranında yap ve küçülttükten sonra diziyi tam dolu bırakma",
+   "sorun": "Bozulan düzen sayılarla izleniyor, çözüm sayısız kalıyor. “Çeyrek” ilk kez tabloda, nedeni söylenmeden geçiyor. Okur neden dörtte birde yarıya indirildiğini ve “doğrusal sayıda ucuz adım”ın kaç olduğunu kuramaz.",
+   "kanit": "kucultme.py: yeniden boyutlandırmadan sonra dizi hep yarı dolu. 16 hücrede 8 eleman varken büyümeye 9 ekleme, küçülmeye 4 silme var. Tam sınırda bir ekleyip bir silerek toplam 2.000 işlem, n = 1.024: eşik yarıdaysa 2.048.000 kopya, çeyrekteyse 1.024. Dörtte birde yarıya indirme https://algs4.cs.princeton.edu/13stacks/ ve MIT 6.006 2. derste.",
+   "oneri": "İzi çözümle sürdür: “Eleman sayısı kapasitenin dörtte birine düşünce kapasiteyi yarıya indir. 16 hücrede 4 eleman kaldığında 8 hücreye geçersin ve dizi yine yarı dolu olur. Buradan yeniden büyümek için 5 ekleme, yeniden küçülmek için 2 silme gerekir; boy büyüdükçe bu pay da büyür.”"
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Dinamik dizi ve amortize maliyet, amortize tanımından sonra",
+   "alinti": "Tek bir işlem doğrusal olabilir; garanti tek işlem için değil, **işlem dizisi** içindir.",
+   "sorun": "Sınır söyleniyor, ne zaman önem kazandığı söylenmiyor. Yazının hiçbir yerinde “burada amortize sabit yetmez” denen bir durum yok; okur amortize ile en kötü durumu her yerde birbirinin yerine koyabilir.",
+   "kanit": "Hesap: 1.048.576 elemanlık dolu dizide tek ekleme 1.048.577 adım; iki yığınlı kuyrukta 1.000 eklemeden sonraki ilk alma 2.001 adım. https://algs4.cs.princeton.edu/14analysis/: bağlı listeyle kurulan yığın ve kuyrukta her işlem en kötü durumda da sabit. Süreyi de ölçtüm (gecikme.py, 3 milyon ekleme): en uzun eklemelerin çoğu büyütmeye denk gelmedi, sistem gürültüsü ağır bastı.",
+   "oneri": "Bir kullanım durumu ekle: “Toplam süreye bakıyorsan bu yeter. Her işlemin tek tek kısa sürmesi gerekiyorsa yetmez: bir milyon elemanlık dolu dizide sıradaki ekleme bir milyon kopya yapar. Öyle bir yerde kapasiteyi baştan ayırır ya da her eklemesi sabit olan bağlı listeyi seçersin.” Süre değil adım sayısı ver; ölçülen süre bunu temiz göstermiyor."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Yığın ve kuyruk: arayüzü kısıtlamak, bağlı listeyle kuyruk",
+   "alinti": "baş ve son işaretçileri tutulan bağlı liste",
+   "sorun": "Hangi ucun giriş, hangisinin çıkış olduğu söylenmiyor; “İkisinde de her iki işlem sabit zamanlıdır” sonucu ise buna bağlı. Tek yönlü listede baştan ekleyip sondan almayı seçen okur, her almada sondan bir önceki düğümü aramak zorunda kalır. Yazı iki bölüm önce “önceki düğüm” bedelini anlatmıştı, burada bağ kurulmuyor.",
+   "kanit": "ek.py: 1.000 elemanı baştan ekleyip sondan almak, son işaretçisi tutulsa bile toplam 498.501 düğüm yürütüyor. Sondan ekleyip baştan almakta yürüme yok.",
+   "oneri": "“Yeni gelen, son düğümün arkasına bağlanır; alma baştan yapılır. İkisi de birer işaretçi işidir. Tersini yaparsan her alma, yeni son düğümü bulmak için listeyi baştan yürür.” Son eleman alınınca son işaretçisinin de temizlendiğini ekle."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Yığın ve kuyruk: arayüzü kısıtlamak, yığının kullanımı",
+   "alinti": "parantez eşleştirme de, geri izlemeli arama da aynı desendir",
+   "sorun": "Üç kullanım yalnız adlarıyla sayılıyor, yığının neden gerektiği hiçbirinde gösterilmiyor. “Geri izlemeli arama” seride hiçbir yerde açıklanmıyor. Kuyruğun izi ve problemi var, yığının tek bir izi yok; okur yığını bir probleme uygulayamaz.",
+   "kanit": "tanim.py: ([)] ifadesinde her türün açılan ve kapanan sayısı eşit, yani saymak yetmiyor. Yığınla üçüncü karakterde tepede [ varken ) geliyor ve hata orada görülüyor. Aynı problem https://algs4.cs.princeton.edu/13stacks/ alıştırmalarında var (Parentheses.java). Geri izleme için arama: önceki dokuz yazıda ve sonrakilerde tanım yok.",
+   "oneri": "Parantez eşleştirmeyi üç adımda göster: ( koy, [ koy, ) gelince tepedeki [ ile uyuşmaz. “En son açılan önce kapanmalı” cümlesi, son giren ilk çıkar kuralının ta kendisi. Geri izlemeli arama ya çıksın ya da bir yan cümleyle açılsın: çıkmaza girince en son yaptığın seçime dönmek."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Yığın ve kuyruk: arayüzü kısıtlamak, işletim sistemi paragrafı",
+   "alinti": "hazır süreçleri bekleten zamanlayıcı kuyruğu bu yapının kendisidir ve zamanlama politikası aslında",
+   "sorun": "Cümle kendi içinde çelişiyor. İlk giren ilk çıkar kuralında alma sırası bellidir; “hangi sırayla alacağız?” diye sorulabiliyorsa yapı bu bölümdeki kuyruk değildir. Yalnız geliş sırasıyla ya da sırayla dilim vererek çalışan zamanlayıcıda doğru. İşletim sistemleri de sınav konusu olduğu için okur bu yanlışı sınav kâğıdına taşıyabilir.",
+   "kanit": "https://docs.kernel.org/scheduler/sched-design-CFS.html: Linux'un CFS zamanlayıcısı hazır görevleri kırmızı-siyah ağaçta tutup en soldakini seçiyor. Silberschatz, Galvin ve Gagne'nin 10. baskı 5. bölüm slaytları hazır kuyruğun farklı biçimlerde sıralanabildiğini söylüyor (https://os-book.com/OS10/slide-dir/PPTX-dir/ch5.pptx, 6. slayt). BOUN 28, 125. satır da CFS için aynı ağacı anlatıyor.",
+   "oneri": "“Kuyruk, işletim sistemleri yazılarında geri gelecek: geliş sırasına göre çalışan bir zamanlayıcı hazır süreçleri bu yapıda bekletir. Sırayı öncelik belirliyorsa ilk giren ilk çıkar kuralı yetmez; başka bir yapı gerekir.”"
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Dizi: indis bir fonksiyondur, 1. paragraf ve başlık",
+   "alinti": "Bir **dizi (array)** tam olarak budur: tanım kümesi 0'dan n − 1'e kadar olan indisler, değer kümesi saklanan öğeler.",
+   "sorun": "“Tam olarak budur” diziyi tanımlamıyor. Bağlı listenin de i. elemanı vardır, aynı fonksiyonu o da verir; diziyi ayıran, bir sonraki paragraftaki yerleşimdir. Yazının ilk bölümündeki ayrımla söylersek, fonksiyon arayüzdür, dizi temsildir. Başlık da fonksiyonu yanlış yere koyuyor: indis fonksiyonun kendisi değil, girdisi. Saklanan elemanların kümesi ise BOUN 5'te değer kümesi değil, görüntü kümesi.",
+   "kanit": "BOUN 5, 54. satır: fonksiyonun gerçekten ürettiği değerler görüntü kümesidir ve değer kümesinin alt kümesidir. MIT 6.006 2. ders (https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/79a07dc1cb47d76dae2ffedc701e3d2b_MIT6_006S20_lec2.pdf) “i. elemanı ver” işlemini dizi ve bağlı liste için birlikte tanımlayıp fiyatlarını karşılaştırıyor.",
+   "oneri": "Benzetmeyi yazının kendi ayrımına bağla: “Dışarıdan bakınca dizi bir fonksiyondur: 0'dan n − 1'e her indise bir eleman karşılık gelir. Aynı fonksiyonu bağlı liste de verir. Diziyi dizi yapan, elemanın adresini aramadan hesaplayabilmendir.” Başlıkta tek sözcük yeter: “Dizi: indisleme bir fonksiyondur”. Başlık kimliği değişeceği için kayıt geçişi denetlensin."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "orta",
+   "yer": "Dizi: indis bir fonksiyondur, tek parça yer",
+   "alinti": "toplam boş bellek yetse bile parçalıysa tahsis başarısız olabilir",
+   "sorun": "Sayfalama kullanan sistemlerde dizi fiziksel bellekte kesintisiz olmak zorunda değil; kesintisizlik programın gördüğü sanal adreslerde aranır. Cümle bu ayrımı yapmadığı için BOUN 32 ile çelişiyor: orada sayfalamanın dış parçalanmayı bitirdiği yazıyor. “Tahsis” de ilk kez ve açıklamasız geçiyor.",
+   "kanit": "https://learn.microsoft.com/en-us/windows-hardware/drivers/gettingstarted/virtual-address-spaces: ardışık sanal adresler fiziksel bellekte dağınık sayfalara karşılık gelebiliyor. BOUN 32, 57. satır: “Dış parçalanma diye bir şey kalmaz.” Ölçek: sekiz baytlık bir milyon eleman 7,6 MiB eder.",
+   "oneri": "“Dizi, programın adres alanında tek parça yer ister. Boş yerler küçük parçalara bölünmüşse toplamları yetse de dizi sığmaz. Bu parçanın fiziksel bellekte de bitişik olması gerekmez; işletim sisteminin bunu nasıl sağladığını bellek yönetimi yazısında göreceğiz.” “Tahsis” yerine “yer ayırma” yaz."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Yığın ve kuyruk: arayüzü kısıtlamak, dizi üstünde kuyruk",
+   "alinti": "Ham dizi üzerinde baştan almak bütün elemanları kaydırmak demektir ve doğrusal maliyet doğurur",
+   "sorun": "Yapı, okurun elindeki araca hiç bağlanmıyor. Sınavın zorunlu bölümünün bağlandığı iki izlenceden biri Python kullanıyor. Python'ın `list`'i adına rağmen bağlı liste değil, tam burada anlatılan dinamik dizi. Bunu bilmeyen okur kuyruğu `pop(0)` ile kurar ve doğrusal bedeli fark etmez. “Hepsi aynı boyutta” koşulu da açıkta kalıyor: aynı listede sayı da metin de durabiliyor. “Ham dizi” sözü tanımsız.",
+   "kanit": "https://docs.python.org/3/faq/design.html: CPython listesi değişken uzunlukta bir dizi, hücrelerinde elemanların adresleri duruyor. https://docs.python.org/3/tutorial/datastructures.html: baştan ekleme ve alma yavaş, kuyruk için deque öneriliyor. Ölçüm (buyume.py, Python 3.14.7, bu makine): 100.000 elemanı baştan almak listede 1,2 saniye, deque'te 0,017 saniye; 200.000'de 7,2 saniye. İzlenceler: https://registration.bogazici.edu.tr/backend/api/dersler/syllabus/9487 (CMPE150, Python); öteki, CMPE101, dil adı vermiyor.",
+   "oneri": "Kuyruk paragrafına üç cümle: “Python'ın `list`'i adına rağmen bir dinamik dizidir: `append` ve sondan `pop` amortize sabit, `insert(0, x)` ve `pop(0)` doğrusaldır. Kuyruk gerekince `collections.deque` kullanırsın. Aynı listede farklı türler durabilir, çünkü hücrelerde elemanın kendisi değil, eşit boydaki adresi vardır.” “Ham dizi” yerine “düz bir dizi” yaz."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "orta",
+   "yer": "Bağlı liste: bitişikliği bırakmak, üç maliyet",
+   "alinti": "Düğümler bellekte dağınık durduğu için gerçek makinede önbellek davranışı dizininkinden kötüdür",
+   "sorun": "“Önbellek” açıklanmadan geçiyor, serideki açıklaması BOUN 37'de. Okur farkın neden çıktığını kuramaz. “Sabit çarpanı büyüten bir kalem” sözü de küçümsüyor: çarpan boyla birlikte büyüyor, ölçümümde on bin elemanda 1,8 kat, bir milyonda yüz kat dolayında. Bu, “sık ekleme varsa bağlı liste” kararını tersine çevirebilir.",
+   "kanit": "onbellek.js (Node, bu makine), bir milyon elemanı gezmek, eleman başına: dizi 0,59 ns, bellekte sırayla dizilmiş düğümler 2,0 ns, dağılmış düğümler 62 ns. Dağılmış listenin diziye oranı on bin elemanda 1,8, bir milyonda 106, on milyonda 223. Düğümler sırayla dizilince fark üç dört kata iniyor; asıl fark dağınıklıktan geliyor. BOUN 37, 81. satır önbellek satırını açıyor.",
+   "oneri": "Bir yan cümleyle aç: “İşlemci bir hücreyi okurken komşularını da yakınındaki küçük ve hızlı bir belleğe, önbelleğe getirir. Dizide sıradaki eleman çoğu zaman oradadır, dağınık düğümde değildir.” Sayı verilecekse makineye bağlı bir ölçüm olduğu yazılsın ve yazar kendi makinesinde yeniden ölçsün; yoksa mekanizma yeter."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "orta",
+   "yer": "Yığın ve kuyruk: arayüzü kısıtlamak, Savunma; Dört yapının maliyet tablosu, son paragraf",
+   "alinti": "Dikkat edilecek yer değişmezdir: aktarma yalnızca çıkış yığını boşken yapılmalıdır.",
+   "sorun": "“Değişmez” burada açıklanmadan geçiyor ve cümle “dikkat edilecek yer değişmiyor” diye de okunuyor. Terim tablonun altında (“başka bir değişmez gerekir”) ve kapanışta yine anlamı söylenmeden kullanılıyor.",
+   "kanit": "Önceki dokuz yazıda terim yalnız BOUN 1 ve 2'de, “döngü değişmezleri” diye ileriye dönük anılıyor; açıklaması yok. İlk tanım BOUN 11, 23. satır.",
+   "oneri": "Kuralı düz söyle: “Aktarmanın tek koşulu, çıkış yığınının boş olmasıdır.” Tablonun altında “bunun için elemanları belli bir düzende tutan bir yapı gerekir” yeter. Terimi BOUN 11 açsın."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "orta",
+   "yer": "Arayüz bir söz, temsil bir faturadır, 2. paragraf",
+   "alinti": "**arayüz (interface)** hangi işlemlerin desteklendiğini söyler, **temsil (representation)** o işlemlerin nasıl gerçekleştirildiğini söyler",
+   "sorun": "Kavram anlatılıyor, ama sınavın bağlandığı izlencede ve ders kitaplarında geçen adı verilmiyor: soyut veri tipi. Okur sorunun içinde bu adı görünce bildiği şeyi tanımayabilir. Yığın ve kuyruğun birer soyut veri tipi, dizi ve bağlı listenin ise onları gerçekleştiren temsiller olduğu da açıkça söylenmiyor.",
+   "kanit": "CMPE250 izlencesi (https://registration.bogazici.edu.tr/backend/api/dersler/syllabus/1336) 1. haftada soyut veri tipini adıyla sayıyor. MIT 6.006 2. ders (https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/79a07dc1cb47d76dae2ffedc701e3d2b_MIT6_006S20_lec2.pdf) arayüzün öteki adları arasında ADT'yi veriyor. Seride terim hiç geçmiyor (arama: 0).",
+   "oneri": "Ayrımın ardına iki cümle: “Ders kitapları, yalnız arayüzüyle tanımlanan yapıya soyut veri tipi (abstract data type, ADT) der. Yığın ve kuyruk birer soyut veri tipidir; dizi ve bağlı liste onları gerçekleştirmenin iki yoludur.”"
+  },
+  {
+   "tur": "dil",
+   "onem": "orta",
+   "yer": "Dinamik dizi ve amortize maliyet; ikinci kutu; Yığın ve kuyruk, Savunma",
+   "alinti": "Tek bir ekleme yine doğrusal olabilir, garanti edilen şey dizinin toplamıdır.",
+   "sorun": "“Dizi” bu yazının veri yapısının adı. Aynı sözcük yedi yerde “art arda yapılan işlemler” anlamında geçiyor: “işlem dizisi”, “dizinin toplamı”, “n elemanlı bir işlem dizisi”. Bu cümle ilk okuyuşta elemanların toplamı gibi anlaşılıyor. Yanlış anlaşılan yer de yazının en zor tanımı.",
+   "kanit": "Geçişler: 69. satırda iki, 71'de bir, 77'de iki, 97'de iki. docs/seri-boun/SOZLESME.md aynı yazıda iki kavrama aynı sözcüğün verilmesini yasaklıyor (terim çakışması yasağı).",
+   "oneri": "“Dizi” yalnız veri yapısı için kalsın. Ötekiler: “art arda yapılan k işlem”, “garanti tek işleme değil, hepsinin toplamına verilir”, “n elemanın eklendiği bir kullanımda”. Bir de sözcük birliği: metinde 35 kez “eleman”, dört kez “öğe” geçiyor; “eleman”da birleş."
+  },
+  {
+   "tur": "sekil_kusuru",
+   "onem": "orta",
+   "yer": "Dizi: indis bir fonksiyondur, Şekil 1",
+   "alinti": "ortaya ekleme yapıldığında sağdaki hücrelerin kaydığı oklarla gösterilmiş",
+   "sorun": "Sekiz hücrenin sekizi de dolu ve oklar yalnız x4, x5 ve x6'yı kaydırıyor; x7'nin gideceği yer çizilmemiş, okur onun silindiğini sanabilir. Sağdaki kırmızı ok x7'nin kenarından çıkıp “indis 5, tek adımda” yazısına gidiyor, oysa x5'e ait. “Hesap indise bağlı değil” etiketi yanındaki formülle çelişiyor: hesap indisi kullanıyor, indise bağlı olmayan süresi. Liste düğümlerinde adres yok, oysa “dağınık” oldukları ancak adresle görülür. İşaretçi alanının adı metinde “sonraki”, şekilde “next”. Son düğümdeki “yok” metinde hiç açıklanmıyor, listenin nasıl bittiği söylenmiyor. Metin şekli “yan yana” diye duyuruyor, düzenler alt alta.",
+   "kanit": "SVG ve PNG incelendi. Adresler 1000'den 1028'e dörder artıyor, x5 = 1000 + 5 × 4 = 1020 doğru. 4. indise eklemede kayacak elemanlar x4, x5, x6 ve x7; x7 için 1032 adresli dokuzuncu hücre gerekir.",
+   "oneri": "1032 adresli boş bir hücre ekle ve x7'ye de ok çiz. Kırmızı oku kaldır, x5'in altına “1000 + 5 × 4 = 1020” yaz. Etiket “süre indisin büyüklüğüne bağlı değil” olsun. Liste düğümlerine 2040, 1360, 3112, 1784 gibi dağınık adresler ver ve her işaretçi alanına sıradaki düğümün adresini yaz; bağın bir adres olduğu böyle görünür. Alan adını metinle aynı yap. Metne de “son düğümün sonraki alanı boştur (null); yürüyüş orada biter” ekle."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "orta",
+   "yer": "Yığın ve kuyruk: arayüzü kısıtlamak, ad paragrafı",
+   "alinti": "Mülakat İngilizce yürüyeceği için ikisini İngilizce adlarıyla ayırabilmek zaten gereklidir.",
+   "sorun": "Eski sözlüyü bugünün kuralı gibi veriyor. Sınavın dili de sayfada yazmıyor. İki adı ayırma gereği doğru, gerekçesi eski. BOUN 13'ün 27. satırında aynı gerekçe duruyor. Türkçede üçüncü bir ad da dolaşıyor: stack için “yığıt”. Türkçe kaynakta “yığın” arayan okur heap ile karşılaşabilir.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (23 Aralık 2026): eğitimin yalnız İngilizce olduğu yazıyor, sınavın dili yazmıyor. Türkçe Vikipedi'de “Yığın (veri yapısı)” sayfası heap'i, “Yığıt” sayfası stack'i anlatıyor (https://tr.wikipedia.org/wiki/Y%C4%B1%C4%9F%C4%B1t).",
+   "oneri": "“Sınavın dili sayfada yazmıyor; ama program İngilizce yürüyor ve ders tanımları İngilizce, ikisini İngilizce adlarıyla da ayırt edebilmelisin.” Ad kararının yanına “stack için Türkçede yığıt da denir” ekle. BOUN 13'teki cümle birlikte değişsin."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Mülakatta nasıl görünür, 1. paragraf",
+   "alinti": "Standart takip zinciri şudur: \"Bunu hangi yapıyla tutarsın?\" → \"Neden diğeri değil?\"",
+   "sorun": "Karşında arka arkaya soru soran biri varmış gibi yazılmış; yazılı sınavda takip sorusu yok. “Standart” olduğunu gösteren bir kaynak da yok.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (23 Aralık 2026): sınav yazılı. Sözlü yalnız doktorada, yazılıyı geçenler için (https://cmpe.bogazici.edu.tr/graduate/phd-program/, aynı gün).",
+   "oneri": "Üç soru değerli, okurun kendi cevabını yoklamasına dönsün: “Cevabını yazınca üç şeye bak: hangi yapı, öteki neden değil, sık işlem değişirse seçim değişir mi?”"
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Arayüz bir söz, temsil bir faturadır, 3. paragraf",
+   "alinti": "Bu ayrım mülakatta doğrudan işe yarar.",
+   "sorun": "Eski sözlüyü bugünün sınavı gibi anıyor. Paragrafın kalanı (yapı adıyla değil, işlem sayımıyla başlamak) yazılı cevapta da aynen geçerli.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (23 Aralık 2026).",
+   "oneri": "Cümle çıksın, paragraf doğrudan “Hangi veri yapısını kullanırdın?” sorusuyla başlasın."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Dinamik dizi ve amortize maliyet, ortalama durum ayrımı",
+   "alinti": "Buradaki ayrım mülakatın sevdiği tuzaklardan biridir ve karmaşıklık makalesinde bilerek askıya almıştık.",
+   "sorun": "Neyin sık sorulduğuna dair yayımlanmış bir bilgi yok; cümle biliyormuş gibi yapıyor ve eski sözlüyü anıyor. Ayrımın neden önemli olduğu zaten arkadan geliyor.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (23 Aralık 2026): örnek soru ve soru biçimi yayımlanmıyor. Seri sözleşmesi de bunu ima etmeyi yasaklıyor.",
+   "oneri": "Cümle çıksın, paragraf kalın cümleyle başlasın: “Amortize maliyet ile ortalama durum aynı şey değildir.”"
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Yığın ve kuyruk: arayüzü kısıtlamak, dizi üstünde kuyruk",
+   "alinti": "doğrusal maliyet doğurur; bu, mülakatta sık yapılan hatadır",
+   "sorun": "Hem eski sözlüye bağlı hem kaynaksız bir sıklık iddiası.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (23 Aralık 2026): sonuç ya da soru verisi yayımlanmıyor.",
+   "oneri": "“…doğrusal maliyet doğurur” ile bitir. Somut bir hata göstermek istersen Python'da kuyruğu `pop(0)` ile kurmak hazır örnek."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Mülakatta nasıl görünür, 2. paragraf",
+   "alinti": "bu, mülakatçının soracağı ikinci soruyu önden karşılamaktır",
+   "sorun": "Adım doğru, gerekçesi eski sözlüye ait. Yazılı sınavda ikinci soru gelmez; bu yüzden vazgeçileni yazmak daha da gerekli.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (23 Aralık 2026).",
+   "oneri": "“Sonra neden vazgeçtiğini yaz. Cevabını okuyan, öteki yapıyı da tarttığını buradan anlar.”"
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "dusuk",
+   "yer": "Bağlı liste: bitişikliği bırakmak, bedel paragrafı",
+   "alinti": "Bağlı listenin dizi karşısında kaybettiği şey arama değil, konumsal erişimdir.",
+   "sorun": "Yalnız sırasız veride doğru; koşul bir önceki cümlede kalmış, akılda kalacak cümle koşulsuz. Veri sıralıysa dizide ikili arama çalışır, listede çalışmaz, çünkü ortadaki elemana atlayamazsın. Konumsal erişimi kaybeden, sıralı aramayı da kaybeder.",
+   "kanit": "ek.py: sıralı bir milyon elemanda en çok 20 karşılaştırma yetiyor, ama listede ortaları bulmak için 999.999 düğüme kadar yürünüyor. BOUN 11, 21. satır bunu söylüyor.",
+   "oneri": "“Sırasız veride” sözünü cümlenin içine al. Gerekçeyi burada uzatma, BOUN 11 girişinde veriyor."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "dusuk",
+   "yer": "Bağlı liste: bitişikliği bırakmak, üç maliyet",
+   "alinti": "tek yönlü listede bir düğümü silmek için **önceki** düğüme ihtiyacın vardır",
+   "sorun": "Kural fazla kesin. Arkasında düğüm olan bir düğümde, sonraki elemanı bu düğüme kopyalayıp sonraki düğümü atlamak, öncekine dokunmadan elemanı listeden çıkarır. Okur bunu olanaksız diye öğreniyor.",
+   "kanit": "silme.py: 1, 2, 3, 4 listesinde yalnız 2'nin düğümü verildi; kopyalayıp atlayınca 1, 3, 4 kaldı. Son düğümde işlemiyor. 3'ün düğümünü dışarıda tutan biri de artık listede olmayan bir düğümü tutuyor.",
+   "oneri": "Cümleyi daralt: “Tek yönlü listede bir düğümü bağdan çıkarmak için önceki düğüm gerekir.” İstersen numarayı sınırıyla ekle: son düğümde işlemez ve o düğümü dışarıda tutan işaretçileri boşa çıkarır. Çift yönlü listenin gerekçesi aynen kalsın."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Bağlı liste: bitişikliği bırakmak, başa ekleme",
+   "alinti": "onun sonraki alanına eski başı yazar ve başı yeni düğüme çevirirsin: üç atama, sabit maliyet",
+   "sorun": "Cümlede iki atama var, “üç” deniyor; üçüncüsü elemanın düğüme yazılması. Şekil 1 ise “iki işaretçi” diyor. Sıranın önemli olduğu da söylenmiyor: önce başı değiştirirsen eski listenin adresi kaybolur.",
+   "kanit": "silme.py: önce sonraki alanı, sonra baş yazılınca 0, 1, 2, 3; önce baş yazılınca yalnız 0 kalıyor.",
+   "oneri": "“Elemanı yeni düğüme koy, düğümün sonraki alanına eski başı yaz, en son başı yeni düğüme çevir: üç atama. Önce başı değiştirirsen eski listenin adresi kaybolur.” Şekilde de “üç atama” yaz."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "dusuk",
+   "yer": "Yığın ve kuyruk: arayüzü kısıtlamak, iki yığınla kuyruk",
+   "alinti": "İki doğru yol vardır: baş ve son işaretçileri tutulan bağlı liste, ya da **dairesel tampon (circular buffer)**",
+   "sorun": "“İki yol vardır” sayımı birkaç paragraf sonra üçüncü yolla, iki yığınla bozuluyor. O çözümde iki yığın da boşken almanın ne yapacağı yazmıyor. Toplam 4n'den “işlem başına” sonucuna geçiş de eksik: n eleman eklendiyse en az n işlem yapılmıştır.",
+   "kanit": "iki_yigin.py: 400 rastgele koşuda sıra doğru, iş eklenen eleman başına en çok 4. 1.000 eklemeden sonraki ilk alma tek başına 2.001 adım. İki yığın da boşken metindeki adımlar boş yığından almaya çalışıyor.",
+   "oneri": "“Yaygın iki yol şunlar” de. Adımlara “ikisi de boşsa kuyruk boştur” ekle. Savunmayı tamamla: “n eleman eklendiyse en az n işlem yapılmıştır; toplam 4n'i geçmediğine göre işlem başına en çok dört adım düşer.”"
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "dusuk",
+   "yer": "Dört yapının maliyet tablosu, ek bellek satırı",
+   "alinti": "yalnız eklemede en fazla n boş hücre; çeyrek dolulukta küçültülürse en fazla 3n",
+   "sorun": "İki sınır da doğru, nereden geldikleri yazmıyor. Hiç küçültülmeyen dizide üst sınır olmadığı ve kopyalama anında iki dizinin birden durduğu da söylenmiyor. Tablo hücresi bu kadar koşulu taşıyamıyor.",
+   "kanit": "Hesap: yalnız eklemede en büyük boşluk n - 2 (n = 131.073, kapasite 262.144). Çeyrekte küçültmede 3n'e yaklaşıyor (n = 16.385, kapasite 65.536, 49.151 boş hücre). Hiç küçültme yoksa 1.025 ekleme ve 1.024 silmeden sonra bir eleman için 2.048 hücre kalıyor.",
+   "oneri": "Hücrede “boş hücreler” kalsın, açıklaması tablonun altına insin: “Büyütmeden hemen sonra kapasite, eleman sayısının en çok iki katıdır. Sildikçe oran artar; çeyrekte küçültüyorsan dört katını geçmez. Hiç küçültmüyorsan sınırı yoktur.”"
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "dusuk",
+   "yer": "Dört yapının maliyet tablosu, son paragraf",
+   "alinti": "onun için başka bir değişmez gerekir ve fazın geri kalanı tam olarak bunu kurar",
+   "sorun": "Fazın geri kalanı yalnız aramayı ucuzlatmıyor. 11, 12 ve 14 bunu yapıyor; heap yazısı en küçüğü bulmayı, sıralama yazısı sıralamayı, graf yazısı dolaşmayı konu alıyor.",
+   "kanit": "Katalog: 13 heap ve öncelik kuyruğu, 15 sıralama, 16 graf temsilleri. BOUN 13, 166. satır üç yazıdan sonra sırasız aramanın hâlâ açık olduğunu söylüyor.",
+   "oneri": "“Aramayı ucuzlatmak için elemanları belli bir düzende tutmak gerekir” yeter; fazın geri kalanına söz vermesin."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Arayüz bir söz, temsil bir faturadır, 2. paragraf",
+   "alinti": "Arayüz problemdir, temsil çözümdür. \"Sona ekle, baştan çıkar\" bir arayüzdür",
+   "sorun": "İngilizce ders notundan kısaltılmış bir çeviri. Türkçede ilk anlamı “arayüz sorun çıkarır”. Önceki cümle aynı şeyi daha açık söylüyor.",
+   "kanit": "MIT 6.006 2. ders (https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/79a07dc1cb47d76dae2ffedc701e3d2b_MIT6_006S20_lec2.pdf) arayüzü çözülecek problemin tarifi, temsili onun çözümü diye ayırıyor.",
+   "oneri": "İlk cümle çıksın. “Sona ekle, baştan çıkar” örneği doğrudan ayrımın arkasından gelsin."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "dusuk",
+   "yer": "Mülakatta nasıl görünür, son paragraf",
+   "alinti": "İngilizce karşılıklar hazır olmalıdır: *array*, *linked list*, *doubly linked list*, *pointer*, *node*, *dynamic array*",
+   "sorun": "Liste terimleri Türkçesi olmadan sıralıyor; çoğu gövdede zaten parantez içinde verilmiş. LIFO ile FIFO ise yazıda ilk ve tek kez burada, açılımsız geçiyor. Okur bunların yığın ve kuyruk kuralı olduğunu listeden çıkaramaz.",
+   "kanit": "Metinde arama: LIFO ve FIFO yalnız 124. satırda. Tanımlar 83. ve 87. satırlarda yalnız Türkçe: “son giren ilk çıkar”, “ilk giren ilk çıkar”.",
+   "oneri": "İki kısaltmayı tanımlara taşı: “son giren ilk çıkar (last in, first out, LIFO)”, “ilk giren ilk çıkar (first in, first out, FIFO)”. Geri kalan liste çıkabilir; kalacaksa her terim Türkçesiyle eşleşsin."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Kart metni (summary)",
+   "alinti": "arayüz ile temsil ayrımı, dizinin bitişik bellek düzeni ve indis aritmetiği, bağlı listenin işaretçi maliyeti",
+   "sorun": "Kart metni bölümleri sayıyor, yazının ne söylediğini söylemiyor. “Dört yapının maliyet tablosu” sözü de bugünkü tabloya uymuyor.",
+   "kanit": "Ortak standart, 1. bölüm: kısa tanıtım bir iki cümledir. Bugünkü metin tek cümlede, 43 sözcükte altı konu sayıyor.",
+   "oneri": "“Aynı işi dizi de bağlı liste de görür, ama farklı fiyata. Bu yazı fiyatın nereden geldiğini, dolunca büyüyen bir dizinin neden ucuz kaldığını ve yığın ile kuyruğun hangi yapıya oturduğunu gösterir.”"
+  },
+  {
+   "tur": "kaynaksiz_iddia",
+   "onem": "dusuk",
+   "yer": "Kaynakça",
+   "alinti": "M.Sc. programı sayfasında Scientific Preparation dersi olarak *CmpE250: Data Structures* adıyla geçer",
+   "sorun": "Doğru, ama artık asıl dayanak bu değil: aynı sayfa veri yapıları ve algoritmaları sınav konusu olarak sayıyor ve dersin izlencesine bağlıyor. Not bunu söylemiyor. İki yığınla kuyruk probleminin kaynağı da yazılmamış.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (23 Aralık 2026) ve https://registration.bogazici.edu.tr/backend/api/dersler/syllabus/1336. Problem https://algs4.cs.princeton.edu/13stacks/ web alıştırmalarında “Queue with two stacks” adıyla duruyor.",
+   "oneri": "Nota “yazılı bilimsel sınavın ileri konularından biri” ekle ve izlenceye bağla. algs4 satırına alıştırmanın adını yaz. Dairesel tampon izi, büyütme oranı ve Python cümleleri eklenirse kaynakları (algs4 ResizingArrayQueue, CPython listobject.c, Python belgesi) da girsin."
+  }
+ ],
+ "hesaplar": [
+  {
+   "alinti": "n ekleme için 1 + 2 + ⋯ + (n − 1) kopyalama, yani karesel bir maliyet öderiz",
+   "yeniden": "n(n - 1)/2. n = 1.000 için 499.500 kopya; benzetim aynı sayıyı verdi.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "kopyalanan toplam eleman sayısı 1 + 2 + 4 + ⋯ + 512 = 1023'tür",
+   "yeniden": "Benzetim: büyütmeler kapasite 1, 2, 4, …, 512 iken, on kez; toplam 2^10 - 1 = 1.023 kopya, son kapasite 1.024.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "dolayısıyla toplam kopyalama işi her zaman 2n'in altında kalır",
+   "yeniden": "n ≥ 2 için kopya ≤ 2n - 3; iki milyona kadar her n denendi, sınır aşılmadı. Sonuç doğru, ara adımı metinde eksik.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Bin eklemenin toplam maliyeti bin ekleme adımı artı 1023 kopyalama adımıdır, yani işlem başına üç adımın altında",
+   "yeniden": "2.023 / 1.000 = 2,023.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Bu örnekte n = 16 ikinin kuvveti olduğu için oran 31/16 ≈ 1,94'tür",
+   "yeniden": "16 ekleme + 15 kopya = 31; 31/16 = 1,9375.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "on yedinci ekleme on altı kopyalama tetikleyince oran 48/17 ≈ 2,82'ye çıkar, ama yukarıdaki hesabın gösterdiği gibi hiçbir n için üçü geçmez",
+   "yeniden": "31 + 17 = 48; 48/17 = 2,8235. İki milyona kadar en yüksek oran 2,99999714 (n = 1.048.577).",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "k işlemden oluşan herhangi bir dizinin toplam maliyeti en fazla k çarpı T(n)'dir",
+   "yeniden": "Dolu 16'lık diziden başlayıp k = 1 ekleme: 17 adım > 3. Boş yapıdan başlama koşulu olmadan tutmuyor.",
+   "sonuc": "yanlis"
+  },
+  {
+   "alinti": "8 kapasiteli dolu dizide bir ekleme 8 elemanı kopyalayıp kapasiteyi 16'ya çıkarır, ardından gelen silme doluluğu 8/16'ya, yani tam yarıya indirir",
+   "yeniden": "Benzetim: 8 kopya, 16 hücre, 9 eleman; silme; 8 kopya, 8 hücre, 8 eleman; aynı döngü sürüyor.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Böylece pahalı bir adımdan sonra bir sonrakine kadar yine doğrusal sayıda ucuz adım yapılması **zorunlu** hâle gelir.",
+   "yeniden": "Yeniden boyutlandırmadan sonra n = kapasite/2: büyümeye kapasite/2 + 1 ekleme, küçülmeye kapasite/4 silme. 16 hücrede 9 ve 4.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "her eleman hayatı boyunca en fazla dört işlem görür: girişe konur, girişten alınır, çıkışa konur, çıkıştan alınır",
+   "yeniden": "400 rastgele koşuda toplam iş, eklenen eleman sayısının en çok 4 katı; sıra her koşuda gerçek kuyrukla aynı.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Çıkış boşalmadan aktarma yapılırsa 3 çıkışın tepesine biner ve sıradaki alma 2 yerine 3'ü verir.",
+   "yeniden": "İki sürüm de çalıştırıldı: kurallı sürüm 1, 2, 3; kuralsız sürüm 1, 3 veriyor.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "yalnız eklemede en fazla n boş hücre; çeyrek dolulukta küçültülürse en fazla 3n",
+   "yeniden": "En büyük boşluk sırasıyla n - 2 (n = 131.073) ve 2,99976n (n = 16.385, kapasite 65.536).",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "başa ekleme en kötü hâldir ve n kaydırma yapar",
+   "yeniden": "0. indise eklemede n elemanın hepsi birer sağa kayar.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "| sona ekleme | n | n | 1 (amortize) |",
+   "yeniden": "Dizi sütunu yalnız dizi tam doluysa n; boş hücre varken 1. Metin hangi dizinin kastedildiğini söylemiyor. Yalnız baş işaretçili listede n doğru, son işaretçisi tutulursa 1.",
+   "sonuc": "belirsiz"
+  },
+  {
+   "alinti": "her hücrenin adresi taban adres artı indis çarpı eleman boyutu formülüyle etiketlenmiş",
+   "yeniden": "Şekil 1: 1000 + 4i; i = 0..7 için 1000'den 1028'e, x5 = 1020.",
+   "sonuc": "dogru"
+  }
+ ],
+ "iddialar": [
+  {
+   "alinti": "**arayüz (interface)** hangi işlemlerin desteklendiğini söyler, **temsil (representation)** o işlemlerin nasıl gerçekleştirildiğini söyler",
+   "kaynak": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/79a07dc1cb47d76dae2ffedc701e3d2b_MIT6_006S20_lec2.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "2. dersin ilk sayfası aynı ayrımı yapıyor ve arayüzün öteki adları arasında API ile ADT'yi sayıyor."
+  },
+  {
+   "alinti": "indisle okuma ile indise yazma sabit zamanlı olur",
+   "kaynak": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/79a07dc1cb47d76dae2ffedc701e3d2b_MIT6_006S20_lec2.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "2. dersin maliyet tablosunda dizinin i. elemanını okumak ve yazmak 1, bütün ekleme ve silmeler n."
+  },
+  {
+   "alinti": "bir işlemin amortize maliyeti T(n) ise, k işlemden oluşan herhangi bir dizinin toplam maliyeti en fazla k çarpı T(n)'dir",
+   "kaynak": "https://algs4.cs.princeton.edu/14analysis/",
+   "durum": "yanlis",
+   "bulgu": "algs4, büyüyüp küçülen dizi için sınırı boş yapıdan başlayan işlemlere veriyor. MIT'nin kısa tanımı k işlemin toplamından söz ediyor; “herhangi bir” sözünü yalnız boyla orantılı sayıda işlem için kullanıyor."
+  },
+  {
+   "alinti": "sona ekleme **amortize (amortized)** sabit zamanlıdır",
+   "kaynak": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/79a07dc1cb47d76dae2ffedc701e3d2b_MIT6_006S20_lec2.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "Tabloda dinamik dizinin sona ekleme ve sondan silme maliyeti amortize 1; öteki yapısal işlemler n olabiliyor."
+  },
+  {
+   "alinti": "dizi dolduğunda kapasiteyi bir artırmak yerine **katlarsın**, tipik olarak ikiye",
+   "kaynak": "https://raw.githubusercontent.com/python/cpython/3.14/Objects/listobject.c",
+   "durum": "dogrulandi",
+   "bulgu": "Ders kitaplarında çarpan iki (MIT 6.006, algs4). Yaygın kütüphanelerde daha küçük: CPython 3.14'te kapasiteler 4, 8, 16, 24, 32, 40, 52, 64, 76 diye gidiyor (yaklaşık sekizde bir), Java 21 ArrayList yarı oranında büyüyor. Kural orantılı büyüme."
+  },
+  {
+   "alinti": "Standart çözüm iki eşiği ayırmaktır: küçültmeyi daha düşük bir doluluk oranında yap",
+   "kaynak": "https://algs4.cs.princeton.edu/13stacks/",
+   "durum": "dogrulandi",
+   "bulgu": "algs4 dolunca iki katına çıkarıyor, dörtte birin altına inince yarıya indiriyor. MIT 6.006 2. ders de küçültme eşiğini dörtte bir alıyor."
+  },
+  {
+   "alinti": "Amortize maliyet hiçbir olasılık varsayımı yapmaz; en kötü işlem dizisi için bile geçerli bir **muhasebe** sonucudur.",
+   "kaynak": "https://jeffe.cs.illinois.edu/teaching/algorithms/notes/09-amortize.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "Erickson'ın notu ortalamanın olasılık üstünden değil, işlemler üstünden alındığını söylüyor ve hesabı sıfırdan başlayan bir sayaçla kuruyor."
+  },
+  {
+   "alinti": "gerçek makinede önbellek davranışı dizininkinden kötüdür; bu, RAM modelinin dışarıda bıraktığı ve pratikte sabit çarpanı büyüten bir kalemdir",
+   "kaynak": "devam/deney/boun-010/onbellek.js (kendi ölçümüm, Node, 23 Aralık 2026)",
+   "durum": "dogrulandi",
+   "bulgu": "Bir milyon elemanda dizi 0,59 ns, dağılmış liste 62 ns eleman başına; aynı liste bellekte sırayla dizilince 2,0 ns. Fark dağınıklıktan geliyor ve boyla büyüyor."
+  },
+  {
+   "alinti": "toplam boş bellek yetse bile parçalıysa tahsis başarısız olabilir",
+   "kaynak": "https://learn.microsoft.com/en-us/windows-hardware/drivers/gettingstarted/virtual-address-spaces",
+   "durum": "eskimis",
+   "bulgu": "Sanal bellekte ardışık adresler fiziksel bellekte dağınık sayfalara karşılık gelebiliyor. Kesintisiz olması gereken, programın adres alanındaki parça."
+  },
+  {
+   "alinti": "Türkçede *yığın* sözcüğü hem *stack* hem de *heap* için kullanılabiliyor.",
+   "kaynak": "https://tr.wikipedia.org/wiki/Y%C4%B1%C4%9F%C4%B1t",
+   "durum": "dogrulandi",
+   "bulgu": "Türkçe Vikipedi stack için “Yığıt”, heap için “Yığın (veri yapısı)” sayfasını kullanıyor; karışıklık gerçek, “yığıt” adı da yazıya eklenmeli."
+  },
+  {
+   "alinti": "Ham dizi üzerinde baştan almak bütün elemanları kaydırmak demektir ve doğrusal maliyet doğurur",
+   "kaynak": "https://docs.python.org/3/tutorial/datastructures.html",
+   "durum": "dogrulandi",
+   "bulgu": "Python belgesi listenin başından eklemenin ve almanın kalan elemanları kaydırdığı için yavaş olduğunu söylüyor, kuyruk için deque'i öneriyor."
+  },
+  {
+   "alinti": "sabit boyutlu bir dizide baş ve son indislerini modüler aritmetikle döndürerek kaydırmayı tamamen ortadan kaldırmak",
+   "kaynak": "https://algs4.cs.princeton.edu/13stacks/ResizingArrayQueue.java.html",
+   "durum": "dogrulandi",
+   "bulgu": "algs4 aynı fikri kullanıyor: uca gelen indis sıfırlanıyor, eleman sayısı ayrıca tutuluyor, dizi dolunca iki katına büyüyor. Son iki parça yazıda yok."
+  },
+  {
+   "alinti": "hazır süreçleri bekleten zamanlayıcı kuyruğu bu yapının kendisidir",
+   "kaynak": "https://docs.kernel.org/scheduler/sched-design-CFS.html",
+   "durum": "yanlis",
+   "bulgu": "Linux'un CFS'i hazır görevleri zaman sırasına göre dizilmiş kırmızı-siyah ağaçta tutup en soldakini seçiyor. İlk giren ilk çıkar kuyruğu yalnız bazı ilkelerde kullanılıyor."
+  },
+  {
+   "alinti": "tek yönlü listede bir düğümü silmek için **önceki** düğüme ihtiyacın vardır",
+   "kaynak": "devam/deney/boun-010/silme.py (kendi denemem)",
+   "durum": "dogrulandi",
+   "bulgu": "Düğümün kendisini bağdan çıkarmak için doğru. Elemanı çıkarmak için sonrakini kopyalayıp atlatmak da sabit; son düğümde işlemiyor."
+  },
+  {
+   "alinti": "elemanın kendisini zaten elimde tutuyorum\" isteği çift yönlü bağlı listedir, çünkü orada silme sabit zamanlıdır",
+   "kaynak": "https://raw.githubusercontent.com/openjdk/jdk/jdk-21%2B35/src/java.base/share/classes/java/util/LinkedList.java",
+   "durum": "yanlis",
+   "bulgu": "Java 21'in çift yönlü listesinde değerle silme, elemanı bulana kadar baştan yürüyor. Sabit olan, düğümü verilen elemanın silinmesi."
+  },
+  {
+   "alinti": "Mülakat İngilizce yürüyeceği için ikisini İngilizce adlarıyla ayırabilmek zaten gereklidir.",
+   "kaynak": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026)",
+   "durum": "eskimis",
+   "bulgu": "Yüksek lisans sınavı yazılı; sayfa sınavın dilini belirtmiyor, yalnız eğitimin İngilizce olduğunu söylüyor."
+  },
+  {
+   "alinti": "Bu konu neredeyse hiç doğrudan sorulmaz; bir tasarım sorusunun içine gömülür.",
+   "kaynak": "https://registration.bogazici.edu.tr/backend/api/dersler/syllabus/1336",
+   "durum": "eskimis",
+   "bulgu": "Sınav konusunun bağlandığı CMPE250 izlencesi (2026/2027-1, taslak) konuyu ilk üç haftada adıyla sayıyor. Örnek soru yayımlanmadığı için sıklık iddiası dayanaksız."
+  },
+  {
+   "alinti": "10. bölüm (Elementary Data Structures — diziler, yığınlar, kuyruklar ve bağlı listeler) ve 16. bölüm (Amortized Analysis — dinamik tabloların amortize analizi)",
+   "kaynak": "https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/11599/selected-solutions.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "MIT Press'in dördüncü baskı çözüm kitapçığında bölüm numaraları ve adları aynı. Bölümlerin içi okunmadı."
+  },
+  {
+   "alinti": "k işlem en fazla k·T(n) maliyet çıkarıyorsa işlemin amortize maliyeti T(n)'dir",
+   "kaynak": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/79a07dc1cb47d76dae2ffedc701e3d2b_MIT6_006S20_lec2.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "Ders notundaki kısa tanım bu. Kaynakça doğru aktarıyor; gövdedeki tanım “herhangi bir” ekleyerek değiştirmiş."
+  },
+  {
+   "alinti": "1.3 (Stacks and Queues — bağlı liste ve boyutlandırılan dizi gerçekleştirmeleri) ve 1.4 (Analysis of Algorithms — bellek kullanımı ve amortize maliyet)",
+   "kaynak": "https://algs4.cs.princeton.edu/13stacks/",
+   "durum": "dogrulandi",
+   "bulgu": "Sitenin içindekiler listesinde bölüm adları böyle; 1.3 sayfasının üst başlığında torba (bag) da sayılıyor. Bağlantılar açılıyor."
+  },
+  {
+   "alinti": "katalog tanımı \"Search Structures\" ve \"Complexity\" başlıklarını içerir",
+   "kaynak": "https://cmpe.bogazici.edu.tr/courses/cmpe250/ (erişim 23 Aralık 2026)",
+   "durum": "dogrulandi",
+   "bulgu": "İki başlık da ders sayfasındaki tanımda geçiyor."
+  },
+  {
+   "alinti": "M.Sc. programı sayfasında Scientific Preparation dersi olarak *CmpE250: Data Structures* adıyla geçer",
+   "kaynak": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026)",
+   "durum": "dogrulandi",
+   "bulgu": "Hâlâ geçiyor. Aynı sayfa bugün konuyu sınavın ileri konuları arasında da sayıyor; not bunu söylemiyor."
+  }
+ ],
+ "kaliplar": [
+  {
+   "tur": "giris_hatirlatmasi",
+   "yer": "Arayüz bir söz, temsil bir faturadır, 1. paragraf",
+   "alinti": "Karmaşıklık makalesinde maliyeti makineden bağımsız ölçmeyi ve adım saymayı öğrendik. Şimdi o ölçüyü ilk kez gerçek yapıların üzerinde kullanıyoruz.",
+   "karar": "İki cümle çıksın, kalın soru kalsın. Yazı somut bir durumla açılabilir: “Bir milyon elemanlık bir listenin başına bir eleman ekleyeceksin. Listeyi dizide tutuyorsan bir milyon eleman yer değiştirir, bağlı listede birkaç atama yeter.”",
+   "neden": "Okur bunu bir önceki yazıdan biliyor. Kalın soruyu BOUN 9 önceden duyuruyor, BOUN 15 geri çağırıyor; o korunmalı."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Arayüz bir söz, temsil bir faturadır, 2. paragraf",
+   "alinti": "Soruyu düzgün sorabilmek için önce bir ayrım gerekir.",
+   "karar": "Çıksın.",
+   "neden": "Ayrımın kendisi hemen arkadan geliyor; cümle onu duyurmaktan başka iş görmüyor."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Dizi: indis bir fonksiyondur, son iki paragraf",
+   "alinti": "Şekil 1 iki bellek düzenini yan yana koyuyor.",
+   "karar": "Şekilden okunacak işe dönsün: “Şekil 1'de x5'in adresini elle bul: 1000 + 5 × 4 = 1020. Aynı hesabı alttaki listede yapamazsın.”",
+   "neden": "Duyuru bir şey öğretmiyor, üstelik düzenler yan yana değil alt alta."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Dizi: indis bir fonksiyondur, tek parça yer",
+   "alinti": "İkinci ve daha az konuşulan bir bedel daha var: dizi tek parça yer ister.",
+   "karar": "Kısalsın: “Dizi ayrıca tek parça yer ister.”",
+   "neden": "Ne kadar konuşulduğu okurun işine yaramıyor, kaynağı da yok."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Bağlı liste: bitişikliği bırakmak, üç maliyet",
+   "alinti": "Üç maliyet daha görünür olmalıdır. Her düğüm için fazladan işaretçi yeri ödersin.",
+   "karar": "Çıksın, doğrudan maliyetlerle başlasın.",
+   "neden": "Sayım okurun aklında kalmıyor, cümle yalnız duyuru."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Dinamik dizi ve amortize maliyet, tanım ve küçültme paragrafları",
+   "alinti": "Silme tarafı düşünülmeden yapı yarım kalır.",
+   "karar": "Gerçek soruya dönsün: “Eleman sildikçe diziyi ne zaman küçülteceksin?” Aynı bölümdeki “Bu sonucun adı vardır” da “Buna amortize sabit zaman denir” diye kısalsın.",
+   "neden": "Duyuru yerine okurun gerçekten vereceği karar geçer; arkadan gelen 8 ile 16 izi bu sorunun cevabı."
+  },
+  {
+   "tur": "kutu",
+   "yer": "Bağlı liste: bitişikliği bırakmak, ilk Sesli anlat",
+   "alinti": "Diziyle bağlı liste arasındaki maliyet farkını ve hangisini ne zaman seçtiğini doksan saniyede anlat.",
+   "karar": "Çıksın. Yalnız seçim ölçütü anlatının içine, bölümün sonuna taşınsın; uçlarla ilgili yarısı düzeltilerek.",
+   "neden": "145 sözcüğün çoğu hemen üstteki paragrafların tekrarı. Tek yeni cümle seçim ölçütü, o da yazının devamıyla çelişiyor. Süre tutmak sözlü sınav alışkanlığı."
+  },
+  {
+   "tur": "kutu",
+   "yer": "Dinamik dizi ve amortize maliyet, ikinci Sesli anlat",
+   "alinti": "Amortize maliyetle ortalama durumun farkını ve dinamik dizide sona eklemenin neden amortize sabit olduğunu altmış saniyede açıkla.",
+   "karar": "Çıksın.",
+   "neden": "102 sözcükte yeni bir şey yok; üstteki iki paragrafı aynı sırayla yineliyor. Boşalan yer 2n ispatının eksik adımına ve küçültmenin sayılarına gitsin."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Dinamik dizi (69. ve 77. satır); Yığın ve kuyruk, Savunma (97. satır)",
+   "alinti": "garanti tek işleme değil, dizinin toplamına verilir",
+   "karar": "İlk geçiş tanımda kalsın, kutudaki kutuyla birlikte gitsin, iki yığınlı kuyrukta “bu, dinamik dizideki muhasebenin aynısı” yeter.",
+   "neden": "Aynı cümle üç kez kuruluyor; üçüncüsünde okur zaten biliyor."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Dört yapının maliyet tablosu, son paragraf; Sırada ne var",
+   "alinti": "Hiçbiri sırasız aramayı ucuzlatmaz; onun için başka bir değişmez gerekir",
+   "karar": "Sonuç tablonun altında bir kez söylensin, kapanıştaki yinelemesi çıksın.",
+   "neden": "“Dizi konumu, bağlı liste yapıyı ucuzlatır” ile sırasız arama sonucu kısa arayla iki kez veriliyor; BOUN 11 de aynı sonuçla açılıyor."
+  },
+  {
+   "tur": "sirada_ne_var",
+   "yer": "Sırada ne var",
+   "alinti": "Bu makalenin tablosunda bir hücre inatla doğrusal kaldı: **sırasız arama**.",
+   "karar": "Kısalsın, başlığı kalksın, tablonun altında iki cümleye insin: “Sırasız aramayı hiçbiri ucuzlatmadı. Diziyi sıralı tutarsan arama hızlanır, bu kez de her ekleme kaydırma ister; ikisi aynı anda ucuz olabilir mi?”",
+   "neden": "85 sözcük tablonun sonucunu yineliyor ve BOUN 11'in cevabını (ikili arama ağacı, onu ayakta tutan değişmez, bozulunca ne olduğu) erkenden veriyor. Açık soru okuru sıradaki yazıya daha iyi götürür."
+  }
+ ],
+ "sekiller": [
+  {
+   "ad": "dizi-ve-bagli-liste.svg (Şekil 1 — Bitişik dizi ile dağınık bağlı listenin bellek düzeni)",
+   "ogrettigi": "Dizide elemanın adresinin hesapla bulunduğunu ve ortaya eklemenin arkadakileri kaydırdığını; listede sırayı bellekteki yerin değil işaretçilerin kurduğunu.",
+   "kusur": "Dizi dolu, x7'nin kayacağı dokuzuncu hücre ve oku yok. Kırmızı ok x5 yerine x7'nin kenarından çıkıyor. “Hesap indise bağlı değil” yanlış söylenmiş, bağlı olmayan süre. Liste düğümlerinde adres yok, bu yüzden dağınıklık yalnız çizimden anlaşılıyor. “next” ile “sonraki”, “iki işaretçi” ile “üç atama” metinle tutmuyor. Yazı taşması yok, okunuyor."
+  },
+  {
+   "ad": "amortize-buyutme.svg (Şekil 2 — Dinamik dizi büyütmesinde tek işlem maliyeti ile amortize maliyet)",
+   "ogrettigi": "Pahalı eklemelerin seyrek olduğunu, aralarının her seferinde iki katına çıktığını ve 16 eklemenin toplamının 31 adım ettiğini.",
+   "kusur": "“Amortize maliyet ≈ 2 adım” etiketi yazının kendi tanımıyla yanlış: 2, ilk 16 eklemenin ortalaması; her n için tutan sınır 3. Oranın yükseldiği 17. ekleme çizilmemiş. Eksende pahalı adımların numaraları (2, 3) yok, ucuz olan 13 var; dikey ölçek yok. Alt metin çizgiyi “altta” ve düz diye tarif ediyor. Çubuk yükseklikleri ve kutudaki hesap doğru."
+  }
+ ],
+ "iyi_calisan": [
+  "Arayüz ile temsil ayrımı ve “iki gerçekleştirme aynı sözü farklı fiyata tutar” cümlesi. Başlıktaki söz ve fatura benzetmesi yazı boyunca işe yarıyor; BOUN 26 ve 29 buna yaslanıyor.",
+  "“Hangi veri yapısını kullanırdın?” sorusuna yapı adıyla değil, işlemleri sayarak başlamak. Yazılı cevapta da aynen geçerli.",
+  "Adres hesabının (taban adres artı i çarpı eleman boyutu) RAM modeline bağlanması; indisle erişimin neden sabit olduğu iki cümlede kuruluyor.",
+  "“Ama dikkat: sırasız bir dizide arama da doğrusaldır” uyarısı. Bağlı listeyle ilgili yaygın bir yanlış inancı kırıyor.",
+  "Bin ekleme hesabı: 1 + 2 + 4 + ⋯ + 512 = 1023. Doğru, elle izlenebiliyor, özete taşınabilir.",
+  "16. ve 17. eklemenin oranlarını (1,94 ve 2,82) birlikte verip iyi görünen örneğin şanslı olduğunu gizlemeyen paragraf.",
+  "Amortize ile ortalama durum ayrımı, özellikle “Şanssız bir kullanıcı ortalamanın dışına düşebilir, ama amortize garantiyi delemez.”",
+  "8 ile 16 arasında gidip gelen iz: yarıda küçültmenin neden bozulduğunu sayıyla gösteriyor. Değiştirilmesin, çözümle sürdürülsün.",
+  "İki yığınla kuyruk problemi: strateji, adımlar, eleman başına dört işlem sayımı ve 1, 2, 3 izi. Sayım da iz de doğru çıktı.",
+  "“Bu kural bir maliyet ayrıntısı değil, ilk giren ilk çıkar davranışının doğruluk koşuludur” cümlesi, maliyet ile doğruluğu ayırıyor.",
+  "Yığın sözcüğünü stack'e, heap'i ağaç yapısına ayıran ad kararı.",
+  "“Dizi konumu, bağlı liste yapıyı ucuzlatır” kuralı ve arkasındaki iki soru: kaçıncı eleman mı, şu düğümün yanı mı?",
+  "Tabloda tek amortize hücrenin işaretlenmesi ve n'in ne olduğunun söylenmesi."
+ ],
+ "ozet_notu": {
+  "cekirdek": [
+   "Arayüz hangi işlemlerin yapılabildiğini, temsil onların kaça mal olduğunu belirler. Yapı seçimi, hangi işlemin sık yapıldığını sormakla başlar.",
+   "Dizide elemanlar eşit boyda ve yan yana durur; i. elemanın adresi bir çarpma ve bir toplamayla bulunur. Bedeli, araya girmek için arkadakileri kaydırmaktır.",
+   "Bağlı listede her düğüm sıradakinin adresini taşır. Eldeki düğümün arkasına eklemek birkaç atama sürer, i. elemana ulaşmak ise baştan yürümektir. Eldeki düğümü silmek için öncekini de bilmek ya da çift yönlü liste kullanmak gerekir.",
+   "Dolunca ikiye katlanan dizide kopyalar büyür, ama aradaki ucuz eklemeler de aynı oranda çoğalır; bu yüzden ekleme başına düşen pay sabit kalır. Sayıyla: son kopya n'den az eleman taşır, ondan öncekilerin toplamı da ondan küçüktür, toplam 2n'den azdır. Önemli olan ikinin kendisi değil, büyümenin orantılı olması.",
+   "Amortize maliyet bu sözün adıdır: boş yapıdan başlayan işlemlerin toplamı için verilir, tek işlem için değil. Ortalama durumdan farkı, girdilerin olasılığına dayanmamasıdır.",
+   "Küçültme eşiği büyütme eşiğinden uzak olmalı. Yarıda küçültürsen sınırda bir ekleyip bir silmek her adımda bütün diziyi kopyalar; dörtte birde yarıya indirirsen iki pahalı adımın arasına boyla orantılı sayıda ucuz adım girer.",
+   "Yığın son gireni, kuyruk ilk gireni önce verir. Ucuzlukları temsilden gelir: yığın dinamik dizinin sonunda çalışır; kuyruk düz dizide her almada herkesi kaydırır, dairesel tamponda yalnız indis ilerler.",
+   "Seçim kuralı: kaçıncı eleman sorusu sıksa dizi, eldeki düğümün yanına girip çıkmak sıksa bağlı liste."
+  ],
+  "ornek": "Boş diziye bin ekleme. Kapasite 1, 2, 4, …, 512 iken dolar; toplam 1 + 2 + 4 + … + 512 = 1.023 kopya yapılır, işlem başına yaklaşık iki adım. Her dolduğunda yalnız bir hücre ekleseydin 499.500 kopya yapardın. 1.025. eklemenin tek başına 1.024 kopya yapması, sözün neden toplam için verildiğini de aynı örnekte gösterir.",
+  "sinir": "Amortize söz tek işlemi sınırlamaz: her eklemenin kısa sürmesi gerekiyorsa kapasiteyi baştan ayırmak ya da bağlı liste kullanmak gerekir. Büyütme ile küçültme aynı dolulukta tetikleniyorsa toplam için verilen söz de çöker. Bağlı listenin sabit ekleme ve silmesi yalnız düğüm eldeyken geçerlidir; elde yalnız değer varsa önce doğrusal arama gelir. Dairesel tampon ancak boş hücre varken sabit çalışır.",
+  "sonrakine_birak": "Sırasız aramayı bu yapıların hiçbiri ucuzlatmıyor; sıralı dizide arama hızlanırken ekleme pahalı kalıyor. Özet bu ikilemi soru olarak bıraksın. İkili arama ağacı, onu ayakta tutan kural (değişmez) ve ağaç dengesizleşince ne olduğu BOUN 11'in cevabı; heap (13) ve hash tablosu (14) da anılmasın."
+ },
+ "engeller": [
+  "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/ otomatik isteğe 403 veriyor, aşılmaya çalışılmadı. CLRS'in bölüm numaraları ve adları MIT Press'in açık çözüm kitapçığından doğrulandı; 10. ve 16. bölümün içi okunmadı.",
+  "Bölüm örnek soru, soru biçimi ve sınavın dilini yayımlamıyor. Bu konunun sınavda nasıl sorulduğu doğrulanamaz; öneriler yayımlanan konu başlıklarına ve izlenceye dayanıyor.",
+  "Büyüyen dizide tek eklemenin süresi ölçülmeye çalışıldı; en uzun eklemelerin çoğu büyütmeye denk gelmedi (işletim sistemi gürültüsü). Bu yüzden süre değil adım sayısı kullanıldı.",
+  "Önbellek ve deque ölçümleri tek makinede yapıldı; sayıları metne taşıyacak kişi kendi makinesinde yeniden ölçmeli."
+ ]
+}

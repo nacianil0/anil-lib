@@ -1,0 +1,55 @@
+=== D1 ne düşecek: HEAD..origin/dal
+a578de5 gelistirici-b: fatura: KDV için test
+b2dff87 gelistirici-a: fatura: KDV'yi oran bazında göster
+> a578de5 gelistirici-b: fatura: KDV için test
+=== D2 cherry-pick ile al, sonra iki bayrakla gönder
+49e55e1 gelistirici-b: fatura: KDV için test
+8023fd7 gelistirici-a: fatura: KDV satırını oran bazında göster
+ ! [rejected]        feature/fatura-kdv-oran -> feature/fatura-kdv-oran (remote ref updated since checkout)
+iki bayrak: 1
+ + a578de5...49e55e1 feature/fatura-kdv-oran -> feature/fatura-kdv-oran (forced update)
+açık beklenen değer: 0
+49e55e1 gelistirici-b: fatura: KDV için test
+8023fd7 gelistirici-a: fatura: KDV satırını oran bazında göster
+ac8d84d gelistirici-a: fatura: PDF şablonu ve KDV satırı
+=== D3 pull --rebase (gelen commit'in üstüne)
+warning: skipped previously applied commit 8023fd7
+hint: use --reapply-cherry-picks to include skipped commits
+hint: Disable this message with "git config set advice.skippedCherryPicks false"
+Successfully rebased and updated refs/heads/feature/fatura-kdv-oran.
+a578de5 gelistirici-b: fatura: KDV için test
+b2dff87 gelistirici-a: fatura: KDV'yi oran bazında göster
+ac8d84d gelistirici-a: fatura: PDF şablonu ve KDV satırı
+=== D4 arkadaşın dalını kendi dalına al, sonra mesajı yeniden yaz (rebase -i reword), iki bayrak
+ Date: Wed Oct 21 14:30:00 2026 +0300
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+3cd9cb4 gelistirici-b: fatura: KDV için test
+3ed877d gelistirici-a: fatura: KDV satırını oran bazında göster
+ac8d84d gelistirici-a: fatura: PDF şablonu ve KDV satırı
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+iki bayrak: 1
+a578de5 gelistirici-b: fatura: KDV için test
+b2dff87 gelistirici-a: fatura: KDV'yi oran bazında göster
+ac8d84d gelistirici-a: fatura: PDF şablonu ve KDV satırı
+=== D5 zorla push'tan sonra arkadaşın klonu
+ + a578de5...8023fd7 feature/fatura-kdv-oran -> origin/feature/fatura-kdv-oran  (forced update)
+## feature/fatura-kdv-oran...origin/feature/fatura-kdv-oran [ahead 2, behind 1]
+hint: or --ff-only on the command line to override the configured default per
+hint: invocation.
+fatal: Need to specify how to reconcile divergent branches.
+pull: 128
+ ! [rejected]        feature/fatura-kdv-oran -> feature/fatura-kdv-oran (non-fast-forward)
+push: 1
+rebase'li pull sonrası:
+8023fd7 gelistirici-a: fatura: KDV satırını oran bazında göster
+ac8d84d gelistirici-a: fatura: PDF şablonu ve KDV satırı
+66098e2 gelistirici-a: belge: fatura notu
+120d7b5 gelistirici-b: sürüm: 1.4.0 adayı 2
+birleştirmeli pull sonrası:
+f8909b1 gelistirici-b: Merge branch 'feature/fatura-kdv-oran' of ../origin into feature/fatura-kdv-oran
+8023fd7 gelistirici-a: fatura: KDV satırını oran bazında göster
+a578de5 gelistirici-b: fatura: KDV için test
+b2dff87 gelistirici-a: fatura: KDV'yi oran bazında göster
+ac8d84d gelistirici-a: fatura: PDF şablonu ve KDV satırı
+66098e2 gelistirici-a: belge: fatura notu
+BITTI

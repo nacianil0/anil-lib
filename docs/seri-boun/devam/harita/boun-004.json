@@ -1,0 +1,900 @@
+{
+ "seri": "boun",
+ "sira": 4,
+ "slug": "tumevarim-ve-ozyineleme-ayni-fikrin-iki-yuzu",
+ "fikir": "Bir durumun doğruluğu kendinden küçük durumların doğruluğundan çıkıyorsa, tabanı ve bu geçişi göstermek sonsuz ailenin tamamını ispatlar; özyinelemeli bir fonksiyonun cevapları da tabandan yukarı aynı zincirle kurulduğu için doğruluğu aynı yoldan taşınır.",
+ "gecersiz_kilan": "Taban eksikse ya da küçülen durumlar tabana varmadan alanın dışına çıkıyorsa zincir hiç başlamaz; geçiş tek bir n'de tutmuyorsa o n'den sonrası ispatlanmamış kalır.",
+ "soru": "Her n için ayrı ayrı doğru olması gereken bir iddiayı, özellikle de kendini çağıran bir fonksiyonun her girdide doğru cevap verdiğini, sonlu bir argümanla nasıl ispatlarsın?",
+ "cevap": "Tabanı doğrudan gösterirsin, sonra küçük durumlar doğruysa sıradakinin de doğru olduğunu gösterirsin. Fonksiyonda küçük çağrıların doğru döndüğünü varsayıp cevabın bunlardan doğru kurulduğunu gösterirsin; çağrıların doğal sayılar içinde küçülüp tabana indiğini de ayrıca göstermen gerekir.",
+ "terimler": [
+  {
+   "terim": "tümevarım (mathematical induction)",
+   "is": "Tabanı ve 'bir durum doğruysa sıradaki de doğrudur' geçişini göstererek sonsuz sayıda durumu sonlu bir argümanla ispatlar.",
+   "kritik": true
+  },
+  {
+   "terim": "taban durumu (base case)",
+   "is": "Zincirin başladığı, hipotez kullanılmadan doğrudan gösterilen durumdur; adımın baktığı durum tabanın altına düşüyorsa yeni taban gerekir.",
+   "kritik": true
+  },
+  {
+   "terim": "tümevarım adımı (inductive step)",
+   "is": "Önceki durumların doğruluğunu sıradaki duruma taşıyan koşullu önermedir.",
+   "kritik": true
+  },
+  {
+   "terim": "tümevarım hipotezi (induction hypothesis)",
+   "is": "Adımın içinde, seçilmiş tek bir n için doğru varsayılan P(n) önermesidir.",
+   "kritik": true
+  },
+  {
+   "terim": "zayıf tümevarım",
+   "is": "Adımda yalnız hemen önceki duruma yaslanan biçimin adıdır; metin adı tanımlamadan kullanıyor.",
+   "kritik": false
+  },
+  {
+   "terim": "güçlü tümevarım (strong induction)",
+   "is": "Tabandan n'ye kadar bütün durumları varsaymaya izin verir; adım hemen önceki durumdan daha geriye yaslandığında bu biçim kurulur.",
+   "kritik": true
+  },
+  {
+   "terim": "iyi sıralama ilkesi (well ordering principle)",
+   "is": "Doğal sayıların boş olmayan her alt kümesinde en küçük eleman bulunduğunu söyler; tümevarımın geçerliliği ve sonlanma buna dayanır.",
+   "kritik": true
+  },
+  {
+   "terim": "en küçük karşı örnek (smallest counterexample)",
+   "is": "İddianın ilk bozulduğu yeri seçer; ondan küçük her durumun doğru olduğunu kullanıp çelişkiye varmayı sağlar.",
+   "kritik": true
+  },
+  {
+   "terim": "özyineleme (recursion)",
+   "is": "Bir sorunun cevabını aynı sorunun daha küçük hâllerinin cevabından kurar.",
+   "kritik": true
+  },
+  {
+   "terim": "özyinelemeli tanım (recursive definition), özyineleme kuralı",
+   "is": "Bir nesneyi taban değerlerle ve daha küçük durumlara başvuran bir kuralla tanımlar.",
+   "kritik": true
+  },
+  {
+   "terim": "yapısal tümevarım (structural induction)",
+   "is": "Kurallarla üretilen bir kümede, tabanın ve her kuralın özelliği koruduğunu gösterip bütün elemanlar hakkında iddia ispatlar.",
+   "kritik": true
+  },
+  {
+   "terim": "Hanoi kuleleri (Towers of Hanoi)",
+   "is": "Kendi küçük hâliyle çözülen problem örneğidir; hamle sayısı T(n) = 2T(n − 1) + 1 bağıntısını verir.",
+   "kritik": false
+  }
+ ],
+ "dayandigi_terimler": [
+  {
+   "terim": "yüklem P(n)",
+   "nerede": "BOUN 2"
+  },
+  {
+   "terim": "koşullu önerme (→) ve doğruluk tablosu",
+   "nerede": "BOUN 2"
+  },
+  {
+   "terim": "evrensel niceleyici (∀)",
+   "nerede": "BOUN 2"
+  },
+  {
+   "terim": "doğrudan ispat ('hipotezi varsay, sonuca yürü')",
+   "nerede": "BOUN 3 (metin bunu mantık yazısına, yani BOUN 2'ye bağlıyor)"
+  },
+  {
+   "terim": "çelişkiyle ispat",
+   "nerede": "BOUN 3"
+  },
+  {
+   "terim": "durum ayrımı",
+   "nerede": "BOUN 3"
+  },
+  {
+   "terim": "karşı örnek",
+   "nerede": "BOUN 3"
+  },
+  {
+   "terim": "asal sayı, asal çarpan",
+   "nerede": "acilmamis (BOUN 3'te de tanımlanmadan geçiyor; yarım cümle yeter)"
+  },
+  {
+   "terim": "yineleme bağıntısı (recurrence)",
+   "nerede": "acilmamis (burada yalnız örneği var, tanımı BOUN 18'de)"
+  },
+  {
+   "terim": "birleştirmeli sıralama (merge sort)",
+   "nerede": "acilmamis (BOUN 15'te açıklanıyor)"
+  },
+  {
+   "terim": "sonlanma ve algoritma doğruluğu",
+   "nerede": "acilmamis (BOUN 19'da kuruluyor)"
+  }
+ ],
+ "gonderme_yapanlar": [
+  {
+   "yazi": "3",
+   "ne_ariyor": "Kapanışı (satır 189), özyinelemeli bir fonksiyonun doğruluğunu ispatlamanın neden tümevarımla aynı şey olduğunun burada görüleceğini söylüyor.",
+   "korunacak_yer": "'Özyineleme: aynı fikrin ikinci yüzü' bölümü. Bugün yalnız tarif var; çalışılmış fonksiyon ispatı eklenince söz tutulmuş olur."
+  },
+  {
+   "yazi": "7, 11, 13, 17",
+   "ne_ariyor": "Yapısal tümevarım: 7 (satır 87 ve 109) 'nesneyi kendinden küçük, aynı türden nesneye indirge' kalıbını; 11 (satır 43 ve 69) sıralı dolaşmayı ve düğüm sınırını; 13 (satır 76) heap kökünü; 17 (satır 96) yaprak sayısını buna bağlıyor.",
+   "korunacak_yer": "'Yapısal tümevarım' başlığı, tabanın ve her kuralın iddiayı koruması, ağaçta yaprak silme cümlesi."
+  },
+  {
+   "yazi": "15",
+   "ne_ariyor": "Satır 44, 'aynı fikrin iki yüzü' ifadesiyle birleştirmeli sıralamanın bağıntısını bu yazıya bağlıyor.",
+   "korunacak_yer": "Başlıktaki 'aynı fikrin iki yüzü' ve özyineleme bölümünde bağıntının özyinelemeli çözümden çıkması."
+  },
+  {
+   "yazi": "16",
+   "ne_ariyor": "Satır 69, 'j < i olan bütün katmanlar' hipotezini 'tümevarım makalesindeki kalıp' diye anıyor; bu, güçlü tümevarımdır.",
+   "korunacak_yer": "'Güçlü tümevarım' bölümünde hipotezin 'daha küçük bütün durumlar' diye yazılması."
+  },
+  {
+   "yazi": "17, 18",
+   "ne_ariyor": "Hanoi'nin T(1) = 1, T(n) = 2T(n − 1) + 1 bağıntısı ve 2ⁿ − 1 sonucu (17 satır 156; 18 satır 25 ve 41).",
+   "korunacak_yer": "Hanoi örneğinin bağıntısı, T sembolü ve tümevarım ispatı aynen kalmalı; en azlık paragrafı yer değiştirebilir."
+  },
+  {
+   "yazi": "18",
+   "ne_ariyor": "Satır 49, bu yazının güçlü tümevarımı anlatırken 'daha güçlü bir iddia bazen daha kolay ispatlanır, çünkü hipotez de güçlenir' olgusuyla karşılaştığını söylüyor.",
+   "korunacak_yer": "Bugün yok. Güçlü tümevarım bölümüne önerilen Q(n) açıklaması eklenince karşılığı olur."
+  },
+  {
+   "yazi": "19",
+   "ne_ariyor": "Satır 129 sonlanmayı iyi sıralama ilkesine dayandırıyor; satır 25 ve 47 döngü değişmezini tümevarımın yeniden yazılışı sayıyor.",
+   "korunacak_yer": "'İyi sıralama ilkesi' başlığı, ilkenin cümlesi ve 'doğal sayılarda sonsuza kadar geriye gidilemez'."
+  },
+  {
+   "yazi": "20",
+   "ne_ariyor": "Satır 89, böl-yönet doğruluğunu güçlü tümevarımla ve 'çağrıların doğru cevap verdiğini varsay' adımıyla savunuyor.",
+   "korunacak_yer": "Güçlü tümevarım bölümü ve doğruluk tarifinin üç adımı."
+  },
+  {
+   "yazi": "6, 8, 21, 23",
+   "ne_ariyor": "Tümevarımı ad vererek ya da taban, adım, hipotez diliyle kullanıyor; belirli bir bölüme bağlanmıyor (21 satır 55; 23 satır 93 ve 101).",
+   "korunacak_yer": "'Tümevarımın anatomisi' bölümündeki terimler: taban durumu, tümevarım adımı, tümevarım hipotezi."
+  }
+ ],
+ "gondermeler": [
+  {
+   "hedef": "3 (İspat Teknikleri)",
+   "ne_ariyor": "Tek seferde biten argümanlar: hipotezi aç, tanımı kullan, sonuca yürü.",
+   "hedefte": "var",
+   "not": "Kalıp orada. Ama aynı yazı sonsuz aileleri de bu yolla ispatlıyor; bu yazının kurduğu karşıtlık tutmuyor."
+  },
+  {
+   "hedef": "2 (Mantığın Dili)",
+   "ne_ariyor": "∀n (P(n) → P(n + 1)) yazılışı: yüklem, niceleyici, koşullu.",
+   "hedefte": "var",
+   "not": ""
+  },
+  {
+   "hedef": "2 (Mantığın Dili)",
+   "ne_ariyor": "Doğruluk tablosundan 'hipotezi varsayıp sonuca yürü' yolu.",
+   "hedefte": "kismen",
+   "not": "Tablo ve boş doğruluk orada; yöntem orada anlatılmıyor, BOUN 3'ün 'Doğrudan ispat' bölümünde."
+  },
+  {
+   "hedef": "3 (İspat Teknikleri)",
+   "ne_ariyor": "Sayısal kontrol ispatın parçası değil, hata avıdır.",
+   "hedefte": "var",
+   "not": "Satır 59'da aynı sözle geçiyor; birkaç örneğin neden yetmediği satır 135–141'de n² + n + 41 ile gösteriliyor."
+  },
+  {
+   "hedef": "3 (İspat Teknikleri)",
+   "ne_ariyor": "Üç ispat tekniği arasındaki fark yalnızca kolaylıktır.",
+   "hedefte": "var",
+   "not": ""
+  },
+  {
+   "hedef": "3 (İspat Teknikleri)",
+   "ne_ariyor": "Çelişkiyle ispat kalıbı (iyi sıralama bölümü için).",
+   "hedefte": "var",
+   "not": ""
+  },
+  {
+   "hedef": "7 (Graflar ve Ağaçlar)",
+   "ne_ariyor": "Bir yaprağı silip hipotezi kalan küçük ağaca uygulayarak kenar sayısı.",
+   "hedefte": "var",
+   "not": "Satır 87–109. Orada ağaç özyinelemeli değil 'bağlı ve döngüsüz' diye tanımlı; bu yazının satır 145'teki 'hep özyinelemeli tanımlarla gelir' cümlesiyle çelişiyor."
+  },
+  {
+   "hedef": "7 (Graflar ve Ağaçlar)",
+   "ne_ariyor": "'Kümelerin ardından gelen' yazıda kenar sayısı ve ağaç karakterizasyonları.",
+   "hedefte": "kismen",
+   "not": "İçerik var, sıra yanlış: 5 kümeler, 6 sayma, 7 graflar."
+  },
+  {
+   "hedef": "5 (Kümeler, Fonksiyonlar ve Bağıntılar)",
+   "ne_ariyor": "Birebir ve örten ispat kalıpları, denkliğin kümeyi parçalaması, kısmi sıraların mühendislik örnekleri.",
+   "hedefte": "var",
+   "not": ""
+  }
+ ],
+ "bosluklar": [
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "yuksek",
+   "yer": "Güçlü tümevarım (satır 87 ve 101; aynı ölçüt satır 95, 137 ve 151'de)",
+   "alinti": "daha küçük **birden çok** duruma ihtiyaç duyarsın … parçalama adımının kaç birim geriye atladığını kontrol edemiyorsan güçlü tümevarım gerekir",
+   "sorun": "Ne zaman güçlü tümevarım gerektiğini söyleyen ölçüt yanlış ve yazının kendi örnekleri onu çürütüyor. 3'ler ve 5'ler örneğinde adım tam üç birim geriye gider, birleştirmeli sıralamada boy yarıya iner. İkisinde de ne kadar geriye gidildiği baştan bellidir; yine de P(n − 1) işe yaramaz, güçlü biçim kullanılır. Belirleyici olan atlamanın kestirilip kestirilememesi değil, adımın hemen önceki durumdan başka bir duruma yaslanmasıdır. 'Birden çok durum' da ölçüt değil: 3'ler ve 5'ler örneği tek bir duruma, n − 3'e bakar. Strateji paragrafındaki 'n − 1 olacağının garantisi yok' sözü de gerçeği eksik anlatıyor; bileşik bir sayının öz çarpanı hiçbir zaman n − 1 olamaz.",
+   "kanit": "Hesap: 3 ile 20.000 arasındaki bileşik sayıların hepsinde en büyük öz çarpan en çok n/2 (4 → 2, 9 → 3, 10 → 5); hiçbiri n − 1 değil. Birleştirmeli sıralamada parçalar 8 → 4 ve 4, 9 → 4 ve 5, 100 → 50 ve 50; 4 ≤ n < 100.000 için hiçbir parça n − 1 değil. MIT ders notu (https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf) 5.2 (s. 124): güçlü tümevarım, sonuç yalnız n'den değil daha küçük başka değerlerden de çıkıyorsa işe yarar. 5.3 (s. 129): hangi biçimi seçtiğin, okura adımın doğrudan n'den mi çıktığını yoksa daha küçük durumlara mı ihtiyaç duyduğunu bildirir.",
+   "oneri": "Ölçütü geçtiği her yerde şununla değiştir: 'Adım yalnız hemen önceki duruma yaslanıyorsa zayıf tümevarım yeter. Daha gerideki bir duruma yaslanıyorsa, ne kadar geriye gittiğini tam olarak bilsen de güçlü tümevarımı kur.' Bölümün ilk cümlesindeki 'birden çok duruma' yerine 'n'den daha gerideki bir duruma' yaz. Asal çarpan stratejisinde 'çarpanlar n − 1 değildir, n/2'yi bile aşmaz; hangileri oldukları n'ye göre değişir' de. Birleştirmeli sıralamanın gerekçesi 'sıralanan parçaların boyu n − 1 değil, yaklaşık n/2'dir' olsun."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "yuksek",
+   "yer": "Tümevarımın anatomisi (satır 39, Şekil 1 paragrafı)",
+   "alinti": "Tümevarım tabandan yukarı doğru **ispatlar**, özyineleme tepeden aşağı doğru **hesaplar**.",
+   "sorun": "Aşağı inen yalnız çağrılardır. Yazıdaki faktöriyel, Fibonacci ve Hanoi gibi tanımlarda inişte hiçbir sonuç hesaplanmaz; toplamalar ve çarpmalar, çağrılar tabandan dönerken yapılır. (Ara sonucu parametreyle taşıyan fonksiyonlar farklıdır, yazıda öyle bir örnek yok.) Bu cümle yazının asıl fikrini de gizliyor: özyinelemenin tümevarımla örtüşen yarısı dönüş yoludur. Tabandaki cevap doğruysa bir üsttekinin de doğru kurulduğunu söyleyen şey tümevarım adımıdır. Okur iki okun ters yönde olduğunu öğreniyor, ikisinin neden aynı fikir sayıldığını öğrenemiyor.",
+   "kanit": "Çalıştırma izi, topla(1) = 1 ve topla(n) = topla(n − 1) + n için: çağrı 4, çağrı 3, çağrı 2, çağrı 1; sonra cevap 1, cevap 3, cevap 6, cevap 10. İlk toplama en alttaki çağrı döndükten sonra yapılıyor. Faktöriyelde de çağrılar 4, 3, 2, 1, 0 diye iniyor, cevaplar 1, 1, 2, 6, 24 diye çıkıyor.",
+   "oneri": "Cümleyi şöyle kur: 'Özyinelemede çağrılar aşağı iner, cevaplar tabandan yukarı çıkar. Tümevarım, yukarı çıkan her cevabın doğru olduğunu söyler.' Hemen altına topla(4) izini koy: çağrılar 4, 3, 2, 1'e iner; cevaplar 1, 3, 6, 10 diye çıkar ve her biri biraz sonra ispatlanan n(n + 1)/2 formülünün değeridir. Şekil 1'e dönüş okları ekle (ayrı kayıt)."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "yuksek",
+   "yer": "Özyineleme: aynı fikrin ikinci yüzü (satır 133; aynı eksik satır 160'ta)",
+   "alinti": "özyinelemeli çağrıların **daha küçük** girdilerle yapıldığını göster (bu, sonlanmayı da verir)",
+   "sorun": "'Daha küçük' tek başına sonlanma vermez. Girdi her çağrıda küçülse de iniş tabanın üstünden atlayıp alanın dışına çıkabilir ya da tabana hiç varmayabilir. Metin bu adımı iyi sıralama ilkesine bağlıyor, ama ilkenin çalışması için küçülen büyüklüğün doğal sayı olması gerektiğini söylemiyor. Okur bu tarifle sonsuza kadar kendini çağıran bir fonksiyonu 'sonlanır' diye onaylar.",
+   "kanit": "Çalıştırdım: g(0) = 0 ve g(n) = 1 + g(n − 2) tanımında g(6) = 3, g(8) = 4 dönüyor; g(7) ise 5, 3, 1, −1, −3 … diye her adımda küçülüyor ve RecursionError veriyor. Kesirlerle h(0) = 0, h(x) = 1 + h(x/2): değer hep küçülüyor, sıfıra hiç varmıyor. MIT ders notu (https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf) Teorem 5.4.7–5.4.8 (s. 142–143) sonlanmayı, kesin azalan ölçünün doğal sayı ya da iyi sıralı bir kümeden değer alması koşuluna bağlıyor. Serinin döngü değişmezi yazısı (BOUN 19, 'Sonlanma ayrı bir ispattır') koşulu zaten böyle kuruyor.",
+   "oneri": "Tarifin ikinci adımını şöyle yaz: 'Her çağrıda, değeri doğal sayı olan bir büyüklüğün kesin küçüldüğünü ve çağrının tabanı atlayıp tanım kümesinin dışına çıkmadığını göster.' Yanına g(7)'yi bir cümleyle koy: iki geriye atlayan kural iki taban ister. Bu, 3'ler ve 5'ler örneğindeki üç tabanla aynı nedendir. İkisini tek kuralda topla: adımın baktığı durum tabanın altına düşüyorsa, o durumu elle göstermen gerekir. Yarıya inen bir kuralda bu yüzden tek taban yeter (altı farklı adımda denedim). Hata listesindeki son maddeyi de aynı koşulla düzelt ya da çıkar."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "yuksek",
+   "yer": "Sonsuz aileler hakkındaki iddialar (satır 21–23)",
+   "alinti": "iddiaların çoğu tek bir nesne hakkında değil, **sonsuz bir aile** hakkındadır … Böyle bir aileyi tek tek ispatlayamazsın",
+   "sorun": "Giriş, önceki yazıdaki tekniklerin tek nesneye, tümevarımın sonsuz ailelere yaradığı izlenimini veriyor. Oysa önceki yazı 'bütün tek tam sayılar' ve 'her n' diyen iddiaları doğrudan ispatlıyor: rastgele bir n alıp tanımlardan sonuca yürümek, sonsuz aileyi tek argümanda bitirir. Okur buradan 'her n için geçiyorsa tümevarım gerekir' diye yanlış bir ölçüt çıkarır. Yazının ikinci örneği n³ − n bile tümevarım gerektirmiyor. Asıl ihtiyaç, rastgele alınan n hakkında tek başına bir şey söyleyemediğin, ama bir önceki durum doğruysa bunun da doğru olduğunu söyleyebildiğin yerde doğar. Bu, metinde hiç söylenmiyor.",
+   "kanit": "BOUN 3 satır 59, iddianın bütün tek tam sayılar için geçerli olduğunu tek argümanla gösteriyor; satır 85–97 her n tam sayısı için n² + n'nin çift olduğunu, n(n + 1) ardışık iki sayının çarpımıdır diyerek de ispatlıyor. Aynı yol burada da yürür: n³ − n = (n − 1) · n · (n + 1) özdeşliği n = 1..1000 için hesapla tutuyor; ardışık üç sayıdan biri 3'e bölündüğü için iddia tümevarımsız tek satırda biter.",
+   "oneri": "Girişi, kendini bir önceki hâliyle tanımlayan küçük bir şeyle aç: topla(1) = 1, topla(n) = topla(n − 1) + n. topla(100)'ün gerçekten 1 + 2 + … + 100'ü döndürdüğünü nereden bilirsin? topla(99) doğruysa bilirsin; o da topla(98) doğruysa. Elinde yalnız iki şey var: en alttaki doğru, her halka bir öncekine bağlı. İhtiyacı bundan kur ve ölçütü açıkça söyle: 'Rastgele bir n alıp tanımlardan sonuca yürüyebiliyorsan tümevarıma gerek yok. Bir durumu ancak önceki durumlardan kurabiliyorsan tümevarım kur.' n³ − n örneğini bu ayrımı göstermek için kullan: iki yolla da ispatlanır. 1 + 2 + … + n için 'başka yolu yok' deme; terimleri uçlardan eşleştirmek de onu ispatlar."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "yuksek",
+   "yer": "Özyineleme: aynı fikrin ikinci yüzü (satır 133)",
+   "alinti": "Bu ispat aynı zamanda bir **algoritma doğruluk ispatının** iskeletidir.",
+   "sorun": "Yazının ikinci yarısı, özyinelemeli bir fonksiyonun doğru çalıştığının ispatını vaat ediyor (giriş, kısa tanıtım ve önceki yazının kapanışı), ama böyle bir ispat hiç yapılmıyor. T(n) = 2ⁿ − 1, Hanoi çözümünün kaç hamle yaptığını ispatlar; disklerin kuralı bozmadan doğru yere vardığını ispatlamaz. Ardından gelen üç adımlık tarif de tek bir fonksiyon üzerinde çalıştırılmıyor. Okur tarifi ezberler, ama P(n)'in bir fonksiyon için nasıl yazıldığını hiç görmez. Başlıktaki fikrin yarısı bu yazıdan kurulamıyor.",
+   "kanit": "BOUN 3'ün kapanışı (satır 189), bir özyinelemeli fonksiyonun doğruluğunu ispatlamanın neden tümevarımla aynı şey olduğunun burada görüleceğini söylüyor. Önerilen örneği çalıştırdım: us(a, 0) = 1; n ≥ 1 için y = us(a, ⌊n/2⌋), n çiftse y · y, tekse a · y · y. a = −5..9 ve n = 0..200 için sonuç hep aⁿ. us(3, 13) çağrıları 13, 6, 3, 1, 0 diye iniyor, cevaplar 1, 3, 27, 729, 1.594.323 diye çıkıyor. Bozma denemeleri: tek n'deki a çarpanı unutulursa us(2, n) hep 1 döndürüyor (taban ve küçülme sağlam, adım bozuk). Taban silinirse çağrı 0'da takılıp RecursionError veriyor. Rosen'ın 6. baskısında bu konu 4.4 'Recursive Algorithms' adıyla ayrı bölüm (https://highered.mheducation.com/sites/0072880082/information_center_view0/table_of_contents.html).",
+   "oneri": "T(n) ispatından sonra kısa bir doğruluk ispatı ekle. P(n) cümlesi: 'us(a, n) çağrısı aⁿ döndürür.' Taban: n = 0 için 1 = a⁰. Küçülme: n ≥ 1 iken 0 ≤ ⌊n/2⌋ < n. Adım: hipotez y = a^⌊n/2⌋ der; n çiftse y · y = aⁿ, tekse a · y · y = aⁿ. Güçlü tümevarımın neden seçildiği de burada görünür, çünkü adım n − 1'e değil ⌊n/2⌋'ye yaslanıyor. a çarpanını unutan sürümü bir cümleyle göster: hangi adımın yakaladığı belli olsun. Döngü değişmezi yazısı (BOUN 19) aynı 3¹³ hesabını döngüyle yapıyor; orada değişmez aranıyor, burada P(n) doğrudan fonksiyonun vaadidir, o yazının cevabı önden verilmiş olmaz. Hanoi'de kalmak istersen P(n) şudur: 'Çözüm, altlarında daha büyük diskler varken üstteki n diski kuralı bozmadan hedefe taşır.' Kısa tanıtımı da son hâle göre gözden geçir."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "yuksek",
+   "yer": "Nerede kırılır: eksik taban, kopuk halka (satır 79; öğüt satır 157'de yineleniyor)",
+   "alinti": "Adım \"n ≥ 1 için\" diyorsa n = 1'i somut olarak dene. Kopuk halka hep oradadır.",
+   "sorun": "Kopuk halka atlar örneğinde en küçük değerdedir, her zaman değil. En küçük değerde çalışan bir adım daha ileride kopabilir. Bu cümleye güvenen okur, yanlış bir ispatı tek denemeyle onaylar.",
+   "kanit": "Önceki yazının kendi örneği yeter: n² + n + 41 sayısı n = 0, 1, …, 39 için asal, n = 40 için 1681 = 41 · 41. İlk kopuk halka 39 → 40; n = 0, 1 ve 2'de deneyen hiçbir şey görmez (hesapla doğruladım). MIT ders notu (https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf) Problem 11.48 (s. 461–462), 'her düğümünün derecesi pozitif olan graf bağlıdır' iddiasının sahte bir tümevarım ispatını veriyor. Etiketli grafları saydım: iddia 1, 2 ve 3 düğümde doğru; 4 düğümde koşulu sağlayan 41 graftan 3'ü bağlı değil. İlk kopuk halka 3 → 4.",
+   "oneri": "Son cümleyi değiştir: 'En küçük değer iyi bir başlangıçtır, çünkü ortak eleman ya da önceki parça orada eksik kalabilir. Ama yalnız orada arama; adımdaki her cümle için hangi n'lerde doğru olduğunu sor.' Atlarda cevap 'ortak at n ≥ 2 iken var' olur. İstersen n² + n + 41'i bir cümleyle an. Şu yanlış teşhisi de burada düzeltebilirsin: 'Hata, yanlış bir hipotezi varsaymaktı.' Hipotezi varsaymak her adımda serbesttir; hata, ortak at bulunduğunu söyleyen cümlededir (MIT ders notu 5.1.6, s. 124, bu açıklamayı geçerli saymıyor)."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "orta",
+   "yer": "Mülakatta nasıl görünür (satır 149 ve bölümün tamamı)",
+   "alinti": "Takip sorusu zinciri burada tipik olarak üç halkadır. Birincisi tanımı yoklar",
+   "sorun": "Bölüm, yüksek lisans adayını karşısında soru soran birine hazırlıyor. Sınav artık yazılı; 'tipik olarak üç halka' için bir kaynak da yok. İçerik ise yazılı cevapta yaşar: üç soru, adayın ispatını teslim etmeden kendine sorması gereken sorulardır. Zayıf–güçlü seçimini açıklayan paragraf ölçütü düzeltilirse kalır. Altı maddelik hata listesinin beşi yukarıda anlatılanı yineliyor; yeni olan yalnız 'P(n)'i yazmadan başlamak'.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (sayfa değişikliği 2026-12-20, erişim 2026-12-23): bütün adaylar yazılı bilimsel sınava giriyor. Sözlü yalnız doktora sayfasında (https://cmpe.bogazici.edu.tr/graduate/phd-program/) duruyor ve yazılıyı geçenlere uygulanıyor. Yazılıda 12 sorudan 6'sı çözülüyor ve ileri konular arasında ayrık yapılar var. Sayfanın bağladığı CMPE220 izlencesi (https://registration.bogazici.edu.tr/backend/api/dersler/syllabus/1172, 2026/2027-1, durumu taslak) ispat tekniklerini 1–2. haftaya, özyinelemeyi 11. haftaya koyuyor ve ispat yapabilmeyi ders çıktısı sayıyor. Yani konu sınavda duruyor, sorulma biçimi değişti.",
+   "oneri": "Bölümü 'kâğıtta bir tümevarım ispatı nasıl yazılır ve teslim etmeden nasıl denetlenir' olarak yaz: P(n)'i tam bir cümle olarak yaz; adımın baktığı durum tabanın altına düşüyorsa taban ekle; hipotezin girdiği satırı işaretle; adımdaki cümlelerin hangi n'lerde doğru olduğuna bak; sonucu hangi n'ler için söylediğini yaz. Üç soru bu denetimin içine girsin, yinelenen beş madde çıksın. Başlığın değişip değişmeyeceği bütün serinin kararıdır, ana oturuma kalsın; başlık durursa ilk cümle sınavın yazılı olduğunu söylemeli."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Tümevarımın anatomisi (satır 43; satır 81–83'teki kutu)",
+   "alinti": "mantık makalesindeki doğruluk tablosundan hatırla, koşullu önermeyi ispatlamanın yolu hipotezi varsayıp sonuca yürümektir",
+   "sorun": "İki adım atlanmış. Birincisi, tablodan bu yola geçiş: P(n) yanlışken koşullu önerme zaten doğrudur; bozulabileceği tek satır P(n)'in doğru olduğu satırdır, bu yüzden yalnız o satıra bakmak yeter. İkincisi daha önemli: varsayılan şey 'her n için P(n)' değil, seçilmiş tek bir n için P(n)'dir. 'Her n için' varsayılsaydı itiraz haklı olurdu. Metin 'mutlak olarak varsaymıyorum' diyor ama iki varsayım arasındaki farkı göstermiyor; itirazı gündeme getirip yarım bırakıyor.",
+   "kanit": "Sekiz noktalı bir alandaki 256 yüklemin hepsini saydım. '(Her n için P(n)) → (her n için P(n + 1))' cümlesi 256'sında da doğru çıkıyor, yani P hakkında hiçbir şey söylemiyor. 'Her n için (P(n) → P(n + 1))' yalnız 9'unda doğru; tabanı da isteyince geriye yalnız P'nin her yerde doğru olduğu yüklem kalıyor. BOUN 2 doğruluk tablosunu veriyor, 'hipotezi varsay, sonuca yürü' yöntemini anlatmıyor (grep); yöntem BOUN 3'ün 'Doğrudan ispat' bölümünde.",
+   "oneri": "Göndermeyi ayır: tablo için mantık yazısı, yöntem için ispat yazısı. Sonra şunu ekle: 'P(n) yanlışsa koşullu önerme kendiliğinden doğrudur; bakman gereken tek hâl P(n)'in doğru olduğu hâldir. Ve bunu tek bir n için varsayıyorsun. Her n için varsaysaydın ispatlanacak şeyi varsaymış olurdun.' Kutudaki 'Zaten hipotezi mutlak doğru saysaydım taban durumuna hiç ihtiyacım olmazdı' cümlesini de buraya taşı."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Güçlü tümevarım (satır 105)",
+   "alinti": "Zayıf ve güçlü tümevarım **güç bakımından denktir**; biriyle ispatlanabilen her şey diğeriyle de ispatlanabilir.",
+   "sorun": "Denklik söyleniyor, nedeni söylenmiyor. İki paragraf önce 'Bu ispat zayıf tümevarımla doğrudan kurulamaz', son bölümde de 'güçlüsü gerekir' dendiği için okur bir çelişki görüyor. İkisini uzlaştıran tek adım eksik: ispatlanan cümleyi büyütmek. Bu adım yazılmadığı için yinelemeler yazısının buraya yaptığı gönderme de boşa düşüyor.",
+   "kanit": "MIT ders notu (https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf) 5.3 (s. 129): güçlü tümevarımla yazılmış bir ispat, hipotezin başına bir niceleyici eklenerek sıradan tümevarıma çevrilir. 5.1.5 (s. 121): adım tıkandığında daha güçlü bir hipotez aranır, çünkü adımda varsayabildiğin şey de büyür. BOUN 18 (satır 49) 'tümevarım makalesinde güçlü tümevarımı anlatırken karşılaştığımız olgu' diye tam bunu anıyor; bu yazıda o düşünce geçmiyor. 3'ler ve 5'ler iddiasını zayıf adımla da kurdum: bir 5'i iki 3'e ya da üç 3'ü iki 5'e çevirmek n'den n + 1'e geçirir; 8..5000 hepsi tutuyor.",
+   "oneri": "Şunu ekle: 'Q(n), tabandan n'ye kadar P'nin hepsi doğrudur demek olsun. Q üzerinde zayıf tümevarım, P üzerinde güçlü tümevarımın kendisidir. Daha büyük bir iddia ispatladığın için adımda varsayabildiğin şey de büyür.' Satır 101'deki 'doğrudan kurulamaz' sözünü 'P(n) ile kurulamaz, Q(n) ile kurulur' diye aç. İstersen denkliği 3'ler ve 5'lerle elle göster: elinde bir 5 varsa onu iki 3'e, yoksa üç 3'ü iki 5'e çevir; toplam bir artar. Aynı iddia böylece tek tabanla (8) ve zayıf tümevarımla da ispatlanır. BOUN 18'in göndermesi Q(n) cümlesiyle yerini bulur."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "İyi sıralama ilkesi (satır 109; ilke satır 31'de)",
+   "alinti": "Buna **iyi sıralama ilkesi (well ordering principle)** denir ve tümevarımla denktir.",
+   "sorun": "Tümevarımın neden geçerli olduğu yazının hiçbir yerinde gösterilmiyor. Merdiven bir benzetme, ilke de yalnız söylenen bir kural olarak kalıyor. İyi sıralama bölümü bu gerekçeyi dört cümlede verebilecek yerken denkliği iddia edip geçiyor.",
+   "kanit": "Rosen'a dayanan ders slaytları (https://www.eecs.yorku.ca/course_archive/2015-16/F/1019/notes/Rosen-5_1-3.pdf, 'Validity of Mathematical Induction' sayfası) tam bunu yapıyor: P'nin yanlış olduğu en küçük m alınıyor; m taban olamaz; m − 1 daha küçük olduğu için P(m − 1) doğru; koşullu önerme P(m)'yi de doğru yapıyor; çelişki. MIT ders notu (https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf) 5.3 (s. 129–130) üç yöntemin birbirine çevrilebildiğini söylüyor.",
+   "oneri": "Gerekçeyi ilkenin hemen ardına ya da bu bölümün başına koy: 'Tabanı ve adımı gösterdin, yine de P bir yerde yanlış olsun. Yanlış olduğu en küçük değere c diyelim. c taban olamaz, tabanı gösterdin. Öyleyse c − 1 de ailenin içindedir ve P(c − 1) doğrudur, çünkü c'den küçük karşı örnek yok. Adım buradan P(c)'yi verir. Demek ki c karşı örnek değilmiş.' Ters yön (tümevarımdan iyi sıralama) gösterilmeyecekse bunu bir sözcükle belirt."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "İyi sıralama ilkesi (satır 111)",
+   "alinti": "çünkü bileşikse çarpanları daha küçüktür ve en küçüklük varsayımıyla çelişir",
+   "sorun": "Çarpanların küçük olması tek başına hiçbir şeyle çelişmez; her bileşik sayının öz çarpanları kendisinden küçüktür. Atlanan halka ispatın kalbidir: çarpanlar en küçük karşı örnekten küçük olduğu için karşı örnek değildir, ikisi de asal çarpımıdır, yan yana yazılınca sayının kendisi de asal çarpımı olur. Paragraf ayrıca yöntemi 'daha küçük bir karşı örnek üret' diye tanımlayıp 'tam olarak böyle ispatlanır' diyor; MIT'deki ispat daha küçük bir karşı örnek üretmiyor, eldekinin karşı örnek olmadığını gösteriyor. Bu cümleyi kâğıda aynen yazan okurun ispatı eksik kalır.",
+   "kanit": "MIT ders notu (https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf) Teorem 2.3.1 (s. 30–31): n = a · b, a ve b en küçük karşı örnekten küçük olduğu için ikisi de asal çarpımı; ikisini çarpınca n de asal çarpımı oluyor, bu da n'nin karşı örnek olmasıyla çelişiyor. 2.2 (s. 28) iki bitişi ayrı sayıyor: ya P(n)'in aslında doğru olduğu gösterilir ya da daha küçük bir karşı örnek bulunur.",
+   "oneri": "Cümleyi tamamla: 'Bileşikse n = a · b olur. a ile b, n'den küçük oldukları için karşı örnek değildir; ikisi de asal çarpımı olarak yazılır. Yan yana koyunca n de yazılmış olur, oysa n karşı örnekti.' Yöntemin tanımına iki bitişi de koy: 'ya daha küçük bir karşı örnek bulursun ya da elindekinin karşı örnek olmadığını gösterirsin.'"
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "İyi sıralama ilkesi (satır 109–113)",
+   "alinti": "aynı gerçeğin üç sunumudur** — doğal sayılarda sonsuza kadar geriye gidilemez",
+   "sorun": "İlkenin geçmediği yer hiç söylenmiyor. 'Doğal sayılarda' sözü sınırın ipucu, ama karşısına bir örnek konmamış. Okur tümevarımın neden doğal sayılara yaslandığını göremiyor, hangi ailede bu biçimiyle kurulamayacağını da söyleyemiyor.",
+   "kanit": "MIT ders notu (https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf) 2. bölüm (s. 27), ilkenin negatif tam sayılar ve pozitif rasyoneller için yanlış olduğunu yazıyor. Yazıda bu alanların hiçbiri geçmiyor ('negatif', 'rasyonel', 'kesir' aramaları boş). Çalıştırdım: kesin kesirlerle h(0) = 0, h(x) = 1 + h(x/2) her çağrıda küçülüyor, 0'a hiç varmıyor ve RecursionError veriyor.",
+   "oneri": "Cümlenin ardına ekle: 'Her sayı kümesi böyle değildir. Negatif tam sayılarda her sayının bir küçüğü vardır; pozitif bir kesri sonsuza kadar ikiye bölebilirsin. Böyle bir ailede en küçük karşı örneği seçemezsin, tümevarım da bu biçimiyle kurulamaz.' Aynı iki örnek, kendini çağıran bir fonksiyonun ne zaman durduğu sorusunu da cevaplar; sonlanma adımına buradan bağlan."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "orta",
+   "yer": "Özyineleme: aynı fikrin ikinci yüzü (satır 119; satır 137'deki kutu ve Şekil 1'in alt yazısı yineliyor)",
+   "alinti": "özyinelemeli tanımın taban durumu tümevarımın taban durumudur, özyineleme kuralı da tümevarım adımıdır",
+   "sorun": "Kural ile adım aynı şey değil. Kural bir cevabı küçük cevaplardan hesaplar; adım, küçük cevaplar doğruysa hesaplananın da doğru olduğunu ispatlar. Adım kuralı kullanır. İkisini eşitleyen okur, kuralı yazınca ispatı da yapmış sanır.",
+   "kanit": "Yazının kendi Hanoi ispatı farkı gösteriyor: T(n + 1) = 2 · T(n) + 1 satırı kuraldır; 2 · (2ⁿ − 1) + 1 = 2ⁿ⁺¹ − 1 satırı adımın işidir. Yanlış bir kural da özyinelemeli tanımdır: us örneğinde a çarpanı unutulunca kural çalışıyor ve hep 1 döndürüyor, adım ise ispatlanamıyor (çalıştırdım). MIT ders notu (https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf) 21.1 (s. 867) iki yapıyı benzer buluyor, aynı saymıyor: taban bağıntının ilk satırına dayanıyor, adım ikinci satırı kullanıyor.",
+   "oneri": "Şöyle yaz: 'Tanımın tabanı ispatın tabanına, kuralı da adımına malzeme olur. Kural bir cevabı küçük cevaplara bağlar; tümevarım adımı aynı bağı kullanıp doğruluğu taşır.' Şekil alt yazısını da eşitlikten kurtar. BOUN 18 (satır 41) aynı eşitlemeyi 'birebir karşılık gelir' diye yineliyor; o yazı işlenirken birlikte düzeltilmeli."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Özyineleme: aynı fikrin ikinci yüzü (satır 119; vaat satır 25'te)",
+   "alinti": "neredeyse her zaman tümevarımla ispatlanır**; başka bir araç aramak gereksizdir",
+   "sorun": "'Neredeyse her zaman' ile 'gereksizdir' aynı cümlede çelişiyor; ikincisi yanlış. Tümevarım elindeki bir tahmini doğrular, tahmini bulmaz: 2ⁿ − 1'in nereden geldiği bu yazıda söylenmiyor. Giriş de 'tanım gereği böyledir' ve 'neden zorunlu olduğunu göreceksin' diyor; zorunluluk hiçbir yerde gösterilmiyor, gösterilmesi de beklenemez.",
+   "kanit": "MIT ders notu (https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf) 15.4.2 (s. 639–641) aynı Hanoi bağıntısını üreteç fonksiyonuyla çözüyor; 21.1 (s. 867) bağıntı çözmenin birkaç yolu olduğunu söyleyip tahmin edip doğrulamayı en basiti diye sunuyor. Serinin yinelemeler yazısı (BOUN 18) da bağıntıyı açarak, özyineleme ağacıyla ve Master Teoremiyle çözüyor.",
+   "oneri": "Cümleyi daralt: 'Nesne kendi küçük hâllerinden kurulduğu için ilk denenecek araç tümevarımdır.' Formülün nereden geldiğini de söyle: '2ⁿ − 1'i ilk birkaç değere bakıp tahmin ettik: 1, 3, 7, 15. Tümevarım bu tahmini doğruluyor; tahmini bulmanın yolları ayrı bir konu.' Girişteki 'tanım gereği' ve 'neden zorunlu' sözleri çıksın."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Yapısal tümevarım (satır 143)",
+   "alinti": "s ve t dengeliyse s ile t'nin yan yana yazılışı da dengelidir. Bu kümedeki her dizide",
+   "sorun": "Tanım 'başka hiçbir dizi dengeli değildir' demiyor. Üç kuralı sağlayan tek küme bu değil: bütün parantez dizilerinin kümesi de üçünü sağlar ve onda '((' vardır. O cümle olmadan 'taban ve kurallar iddiayı koruyor, öyleyse hepsi sağlar' sonucu çıkmaz; ispat, her elemanın tabandan başlayıp sonlu sayıda kuralla kurulmuş olmasına dayanır. Bölüm, bunun sayılar üzerindeki tümevarımla neden aynı fikir olduğunu da göstermiyor.",
+   "kanit": "Uzunluğu 8'e kadar olan dizileri saydım: kurallarla üretilen 23 dizi var, hepsinde açılan ve kapanan eşit. Bütün parantez dizileri kümesi de üç kuralı sağlıyor ve '((' içeriyor. Sayısı eşit ama dengeli olmayan diziler de var; en kısası ')('. Dışlama kuralı ders notunda açıkça yazılı: https://courses.cs.washington.edu/courses/cse311/20sp/doc/lecture18.pdf (18. ders), her eleman tabandan ve sonlu sayıda özyineleme adımından gelir; not, kuralın çoğu zaman söylenmeden varsayıldığını da belirtiyor. MIT ders notu (https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf) 6.3 (s. 180) sıradan tümevarımı, doğal sayıların '0 var, n varsa n + 1 de var' tanımı üzerinde yapısal tümevarımın özel hâli sayıyor.",
+   "oneri": "Tanımın sonuna 'Başka hiçbir dizi dengeli sayılmaz' ekle ve ispatın neden buna dayandığını söyle: 'Her dizi tabandan başlayıp sonlu sayıda kuralla kurulur; tabanda doğru olan ve her kuralın koruduğu bir özellik bu yüzden hepsinde doğrudur.' Hemen ardından bağı kur: doğal sayılar da 0'dan başlayıp 'bir ekle' kuralıyla kurulan bir kümedir, bildiğin tümevarım bunun özel hâlidir. İspatın tek yönlü olduğunu da bir cümleyle göster: ')(' dizisinde sayılar eşit, ama dizi dengeli değil."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Özyineleme: aynı fikrin ikinci yüzü (satır 121, Hanoi)",
+   "alinti": "En büyük diski hareket ettirebilmek için diğer n − 1 diskin üçüncü çubukta toplanmış olması gerekir",
+   "sorun": "Problemin kuralı hiç söylenmiyor: üç çubuk var, her hamlede yalnız en üstteki disk alınır, büyük disk küçüğün üstüne konmaz. Bu cümle o kurala dayanıyor; kural olmadan alt sınır yanlış çıkar. Argümanda iki boşluk daha var. En büyük disk birden çok kez oynayabilir; 'ilk hamlesinden önce' ve 'son hamlesinden sonra' denmezse o hâl açıkta kalır. M(n) ≥ T(n) sonucunda da hipotezin, yani M(n − 1) ≥ T(n − 1)'in girdiği yer yazılmıyor; yazı bunu okurdan istiyor, kendisi yapmıyor. En azlık tartışması, asıl konu olan 2ⁿ − 1 ispatının da önüne geçmiş.",
+   "kanit": "En az hamleyi genişlik öncelikli aramayla saydım: kuralla 1, 3, 7, 15, 31, 63, 127, 255 (n = 1..8). 'Büyük küçüğün üstüne konmaz' kuralı kaldırılınca 1, 3, 5, 7, 9, 11 (n = 1..6), yani 2n − 1. MIT ders notu (https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf) 15.4.2 (s. 639–641) problemi iki kuralıyla tanımlayarak başlıyor. İlk ve son hamle ayrımını o da yazmıyor; bu ekleme kaynağın değil, benim denetimimin önerisi.",
+   "oneri": "Örneğe kuralla başla: 'Üç çubuk var. Her hamlede bir çubuğun en üstündeki diski alırsın ve büyük bir diski küçüğün üstüne koyamazsın.' Önce bağıntıyı ve 2ⁿ − 1 ispatını bitir. En azlığı ondan sonra ayrı kısa bir paragrafta ver: 'En büyük disk ilk kez oynamadan önce ötekiler üçüncü çubukta toplanmış olmalı … son kez oynadıktan sonra yeniden üstüne taşınmalı' ve 'hipotez M(n − 1) ≥ T(n − 1) dediği için M(n) ≥ 2 · T(n − 1) + 1 = T(n)' satırını yaz. Bağıntı ve T, M sembolleri aynı kalsın; BOUN 17 ve 18 bunları kullanıyor."
+  },
+  {
+   "tur": "sekil_kusuru",
+   "onem": "orta",
+   "yer": "Tümevarımın anatomisi (Şekil 1, satır 41)",
+   "alinti": "Şekil 1 — Aynı zincirin iki yönü: tümevarım yukarı ispatlar, özyineleme aşağı hesaplar",
+   "sorun": "Sağ sütunda yalnız inen 'çağrı' okları var; cevapların tabandan geri çıktığı yol çizilmemiş. Şekil böylece metindeki yanlış sezgiyi pekiştiriyor. f(n − 1)'den f(2)'ye ve P(3)'ten 'P(n) ve ötesi'ne doğrudan ok gidiyor; aradaki durumlar için üç nokta olmadığından sağ sütun yalnız n = 4'te doğru. Alt yazı da özyineleme kuralını tümevarım adımıyla eşitliyor.",
+   "kanit": "SVG kaynağı: sağ sütunun başlığı 'Özyineleme — hesap yönü', altı 'tepeden tabana'; kutular f(n) çağrısı, f(n − 1), f(2), f(1); okların hepsi aşağı ve 'çağrı' etiketli. Alt yazı: 'Taban durumu ile özyineleme kuralı, tümevarımın taban durumu ile adımıdır'. topla(4) izi ise dört inişin ardından dört dönüş gösteriyor (1, 3, 6, 10).",
+   "oneri": "Sağ sütunu topla(4) ile yeniden çiz: solunda inen 'çağrı' okları (4, 3, 2, 1), sağında çıkan 'cevap' okları (1, 3, 6, 10). Somut sayı kullanılınca üç nokta gerekmez; sol sütunda P(3) ile P(n) arasına üç nokta koy. Alt yazı: 'Çağrılar iner, cevaplar tabandan yukarı kurulur; tümevarım çıkan her cevabın doğruluğunu taşır.' Şekil adını, alt metni ve satır 39'u aynı içerikle değiştir."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Sonsuz aileler hakkındaki iddialar (satır 25)",
+   "alinti": "Bir mülakatta \"bu özyinelemeli fonksiyonun doğru çalıştığını nasıl bilirsin?\" sorusunu duyduğunda vermen gereken cevap tümevarımdır",
+   "sorun": "Sözlü mülakatı bugünün sınavı gibi anlatıyor. Soru ise iyi; mülakat olmadan da yazının ihtiyacını kuruyor.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (sayfa değişikliği 2026-12-20, erişim 2026-12-23): bütün adaylar yazılı bilimsel sınava giriyor. Sözlü yalnız doktora sayfasında (https://cmpe.bogazici.edu.tr/graduate/phd-program/) duruyor ve yazılıyı geçenlere uygulanıyor.",
+   "oneri": "Soruyu doğrudan okura sor: 'Kendini çağıran bir fonksiyonun doğru çalıştığını nasıl bilirsin? Küçük çağrıların doğru döndüğünü varsayıp büyük cevabın da doğru kurulduğunu gösterirsin. Bu, tümevarımdır.' Cümlenin devamındaki 'tanım gereği' ve 'neden zorunlu' vaatleri çıksın."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Tümevarımın anatomisi (satır 43)",
+   "alinti": "Mülakatta bu itiraz gelirse cevabın tek cümledir",
+   "sorun": "İtiraz bir mülakatçıya bağlanmış. Oysa bu, tümevarımla ilk karşılaşan okurun kendi sorusudur; karşısında soran birinin olması gerekmiyor.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (sayfa değişikliği 2026-12-20, erişim 2026-12-23): bütün adaylar yazılı bilimsel sınava giriyor. Sözlü yalnız doktora sayfasında (https://cmpe.bogazici.edu.tr/graduate/phd-program/) duruyor ve yazılıyı geçenlere uygulanıyor.",
+   "oneri": "'İspatını okurken bu kuşkuya düşersen kendine şunu sor: varsaydığım şey tek bir n için mi, her n için mi?' diye yaz. Cevap, bu bölüm için önerilen kapsam ayrımıyla birlikte gelsin."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Çalışılmış örnek: ilk n sayının toplamı (satır 63)",
+   "alinti": "Mülakatta \"hipotezi nerede kullandın?\" sorusu tam olarak bunu yoklar ve parmağını o satıra koyabilmek beklenir.",
+   "sorun": "Sözlü sınav varsayıyor. Söylediği alışkanlık yazılı ispatta da geçerli, hatta orada görünür bir iz bırakır.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (sayfa değişikliği 2026-12-20, erişim 2026-12-23): bütün adaylar yazılı bilimsel sınava giriyor. Sözlü yalnız doktora sayfasında (https://cmpe.bogazici.edu.tr/graduate/phd-program/) duruyor ve yazılıyı geçenlere uygulanıyor.",
+   "oneri": "'İspatını bitirince hipotezin girdiği satırı bul ve yanına “hipotez gereği” yaz. Bulamıyorsan ispat ya yanlıştır ya da tümevarım istemiyordur.' Bir önceki cümleyle aynı şeyi söylediği için ikisini birleştir."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Nerede kırılır: eksik taban, kopuk halka (satır 71)",
+   "alinti": "Tümevarım mekanik göründüğü için hataları da mekanik olur ve mülakatçılar bu hataları bilir.",
+   "sorun": "Mülakatçıya dayanıyor ve bölüme hiçbir bilgi katmıyor. Atlar örneğindeki hata mekanik de değil; adımın içindeki bir cümlenin yalnız bir n'de yanlış olmasından çıkıyor.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (sayfa değişikliği 2026-12-20, erişim 2026-12-23): bütün adaylar yazılı bilimsel sınava giriyor. Sözlü yalnız doktora sayfasında (https://cmpe.bogazici.edu.tr/graduate/phd-program/) duruyor ve yazılıyı geçenlere uygulanıyor.",
+   "oneri": "Cümleyi çıkar, bölüme doğrudan 'n = n + 1' örneğiyle başla."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Güçlü tümevarım (satır 101)",
+   "alinti": "Mülakatta \"neden güçlü tümevarım kullandın?\" sorusunun cevabı da tam olarak budur",
+   "sorun": "Sözlü sınav varsayıyor ve yanlış ölçütü (ilk kayıt) sınav cevabı diye öğretiyor.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (sayfa değişikliği 2026-12-20, erişim 2026-12-23): bütün adaylar yazılı bilimsel sınava giriyor. Sözlü yalnız doktora sayfasında (https://cmpe.bogazici.edu.tr/graduate/phd-program/) duruyor ve yazılıyı geçenlere uygulanıyor.",
+   "oneri": "Gerekçeyi ispatın parçası yap: 'Adım n − 1'e değil a ile b'ye yaslanıyor; bu yüzden n'den küçük bütün durumları varsaydık.'"
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Mülakatta nasıl görünür (satır 162)",
+   "alinti": "İngilizce karşılıklar hazır olmalıdır: *mathematical induction*, *base case*, *inductive step*",
+   "sorun": "Cümle sözlü bir sınava hazırlık gibi okunuyor. Listenin on iki teriminden onu metinde İngilizcesiyle zaten verilmiş; yalnız 'smallest counterexample' ve 'Towers of Hanoi' yeni. Yazının sürekli kullandığı 'zayıf tümevarım'ın İngilizcesi ise listede yok.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ programın İngilizce olduğunu yazıyor, sınavın dilini yazmıyor (erişim 2026-12-23). Terimleri metinde saydım: satır 23, 25, 33, 87, 109, 117, 121 ve 141'de on terim İngilizcesiyle geçiyor.",
+   "oneri": "Üç eksik karşılığı ilk geçtikleri yere koy: en küçük karşı örnek (smallest counterexample), Hanoi kuleleri (Towers of Hanoi), zayıf tümevarım (weak ya da ordinary induction). Liste kalacaksa gerekçesi 'ders ve kitap İngilizce' olsun ve tek satıra insin."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Sırada ne var (satır 166)",
+   "alinti": "Buraya kadarki üç makale mülakatın **dilini** kurdu",
+   "sorun": "Serinin ilk üç konu yazısını sözlü mülakata bağlıyor.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (sayfa değişikliği 2026-12-20, erişim 2026-12-23): bütün adaylar yazılı bilimsel sınava giriyor. Sözlü yalnız doktora sayfasında (https://cmpe.bogazici.edu.tr/graduate/phd-program/) duruyor ve yazılıyı geçenlere uygulanıyor.",
+   "oneri": "Paragraf kalacaksa 'Buraya kadar bir iddiayı kesin söylemeyi, tek argümanla ve tümevarımla ispatlamayı gördün' yeter."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "dusuk",
+   "yer": "Sırada ne var (satır 166)",
+   "alinti": "Bu makalede kurduğumuz tümevarım, kümelerin ardından gelen graf ve ağaç makalesinde",
+   "sorun": "Kümelerin ardından graf ve ağaç yazısı gelmiyor; arada sayma yazısı var.",
+   "kanit": "content/series-boun/catalog.json okuma sırası: 5 'Kümeler, Fonksiyonlar ve Bağıntılar', 6 'Sayma: Kombinatoriğin Temel Araçları', 7 'Graflar ve Ağaçlar: Tanımlar ve İlk İspatlar'.",
+   "oneri": "Cümleyi çıkar; graf ve ağaç yazısına aynı vaat satır 145'te zaten veriliyor. Kalacaksa 'graf ve ağaç makalesinde' de, sıra söyleme."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "dusuk",
+   "yer": "Yapısal tümevarım (satır 145)",
+   "alinti": "Ağaçlar, listeler ve dilbilgisi kuralları hep özyinelemeli tanımlarla gelir",
+   "sorun": "'Hep' fazla. Serinin kendi graf ve ağaç yazısı ağacı 'bağlı ve döngüsüz graf' diye tanımlıyor ve bu tanım özyinelemeli olmadığı için yapısal tümevarımın doğrudan yapılamadığını özellikle söylüyor.",
+   "kanit": "BOUN 7, satır 83 (tanım) ve satır 87: ağaç özyinelemeli tanımlansaydı ispat yapısal tümevarım olurdu, ama tanım 'bağlı ve döngüsüz' olduğu için her ağacın bir yaprağı bulunduğu ayrıca gösteriliyor.",
+   "oneri": "'Listeler, ikili ağaçlar ve dilbilgisi kuralları çoğu zaman özyinelemeli tanımlanır' yaz. Yaprak silme cümlesini 'orada ağaç kurallarla değil bir özellikle tanımlanacağı için önce küçültmenin mümkün olduğunu göstermemiz gerekecek' diye bağla ya da yalnız 'yakın akraba' sözünü bırak."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "dusuk",
+   "yer": "Özyineleme: aynı fikrin ikinci yüzü (satır 117)",
+   "alinti": "Fibonacci sayıları iki taban durumu ister: F(0) = 0, F(1) = 1 ve F(n) = F(n − 1) + F(n − 2).",
+   "sorun": "Neden iki taban gerektiği söylenmiyor, kuralların hangi n'den başladığı da yazılmıyor (n! için n ≥ 1, F için n ≥ 2). Oysa bu, üç tabanlı 3'ler ve 5'ler örneğinin hesaplama tarafındaki ikizi; yazının 'aynı fikir' dediği bağ en kolay burada görünürdü.",
+   "kanit": "Kural n = 1'e uygulanırsa F(1) = F(0) + F(−1) ister. Yalnız F(0) tabanıyla çalıştırınca RecursionError; iki tabanla 0, 1, 1, 2, 3, 5, 8, 13, 21, 34. MIT ders notu (https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf) 6.3.1 (s. 181): özyineleme adımı n = 2'den başlıyor, iki taban gerekiyor, çünkü kural önceki iki değere dayanıyor.",
+   "oneri": "Koşulu ve nedeni ekle: 'Kural iki geriye baktığı için n ≥ 2'den başlar; F(0) ile F(1) elle verilir. 3'ler ve 5'ler örneğinde adım üç geriye baktığı için üç taban kurmuştuk, sebep aynı.' n! için de 'n ≥ 1 iken' yaz."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "dusuk",
+   "yer": "Çalışılmış örnek: ilk n sayının toplamı (satır 65; aynı kusur satır 131'de)",
+   "alinti": "n = 100 için formül 100 · 101 / 2 = 5.050 verir. Kontrol ispatın parçası değil",
+   "sorun": "Burada kontrol yapılmıyor: yalnız formülün değeri hesaplanmış, yanına toplamın kendisi konmamış. Hanoi'deki T(3) = 7, T(5) = 31 kontrolünde de sayının bağıntıdan mı formülden mi geldiği görünmüyor.",
+   "kanit": "1 + 2 + 3 + 4 = 10 ve 4 · 5 / 2 = 10. 1'den 100'e terim terim toplam 5.050; uçlardan eşleştirince 50 çiftin her biri 101. Bağıntı 1, 3, 7, 15, 31 diye ilerliyor; formül 2³ − 1 = 7 ve 2⁵ − 1 = 31 veriyor.",
+   "oneri": "Küçük bir n seç ve iki tarafı da yaz: '1 + 2 + 3 + 4 = 10, formül 4 · 5 / 2 = 10.' Hanoi'de 'bağıntı 1, 3, 7, 15, 31 diye ilerliyor; formül n = 3'te 7, n = 5'te 31 veriyor' de."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "dusuk",
+   "yer": "Mülakatta nasıl görünür (satır 155)",
+   "alinti": "Yanlış kurulmuş bir P(n) ile en dikkatli adım bile bir yere varmaz.",
+   "sorun": "Listenin tek yeni uyarısı bu, ama yanlış kurulmuş bir P(n)'in neye benzediği gösterilmiyor. Örneğin P(n) yerine bir sayı yazmak.",
+   "kanit": "P(n) = n(n + 1)/2 yazılırsa P(1) = 1, P(2) = 3 olur. Bunlar sayıdır; 'P(1) doğruysa' demenin anlamı kalmaz. Yazı P(n)'i satır 29'da yüklem olarak tanımlıyor, bu uyarı onun üstüne kurulabilir.",
+   "oneri": "Karşılaştırmayı ekle: 'P(n) = n(n + 1)/2 bir sayıdır, doğru ya da yanlış olamaz. P(n): “1 + 2 + … + n = n(n + 1)/2” ise bir cümledir ve ispatlanır.' Toplam ispatının Strateji paragrafındaki 'P(n)'i açıkça yaz' sözünün yanına koymak daha da iyi olur."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "dusuk",
+   "yer": "Sonsuz aileler hakkındaki iddialar (satır 25) ve Şekil 1",
+   "alinti": "Aynı fikrin ikinci yüzü **özyineleme (recursion)**'dir.",
+   "sorun": "Terim girişte ve Şekil 1'de f(n), f(n − 1) diye kullanılıyor, ama işi söylenmiyor. Özyinelemeli tanım ancak yedinci bölümde açıklanıyor; kendini çağıran fonksiyon diye bir cümle yazıda hiç yok.",
+   "kanit": "Yazıda 'kendini çağır' araması boş dönüyor. Önceki yazılarda da terim yalnız ad olarak geçiyor (BOUN 1 satır 97, BOUN 3 satır 189).",
+   "oneri": "İlk geçtiği yerde işini söyle: 'Özyineleme, bir sorunun cevabını aynı sorunun daha küçük hâlinin cevabından kurmaktır. topla(n) kendini n − 1 ile çağırır, dönen sayıya n ekler.'"
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "dusuk",
+   "yer": "Güçlü tümevarım (satır 89)",
+   "alinti": "zayıf tümevarım tek bir önceki basamağı, güçlü tümevarım bütün önceki basamakları kullanır",
+   "sorun": "'Zayıf tümevarım' adı burada ilk kez geçiyor ve o ana kadar öğretilen biçimin adı olduğu söylenmiyor. 'Zayıf' sözü, okura öncekinin eksik bir yöntem olduğunu düşündürebilir.",
+   "kanit": "Terim satır 89'dan önce geçmiyor (kısa tanıtım dışında). YOL-HARITASI terim defterinde de 'zayıf tümevarım' kaydı yok.",
+   "oneri": "Satır 87'nin sonuna ekle: 'Şimdiye kadar kullandığımız, yalnız bir önceki duruma yaslanan biçime zayıf ya da sıradan tümevarım (weak, ordinary induction) denir. Adı yanıltmasın, daha az şey ispatlamaz.'"
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "dusuk",
+   "yer": "Özyineleme: aynı fikrin ikinci yüzü (satır 121)",
+   "alinti": "T(n) = 2 · T(n − 1) + 1 yineleme bağıntısını (recurrence) sağlar",
+   "sorun": "Yineleme bağıntısının ne olduğu söylenmeden adı veriliyor. 'Özyineleme' ile 'yineleme' de yan yana gelince karışıyor.",
+   "kanit": "Terim seride BOUN 18'de tanımlanıyor (satır 23); terim defterinde de ilk geçiş 18 olarak kayıtlı. Bu yazıda yalnız örneği var.",
+   "oneri": "Yarım cümle yeter: 'Bir sayıyı aynı dizinin önceki değerleriyle veren böyle bir eşitliğe yineleme bağıntısı (recurrence) denir.'"
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "dusuk",
+   "yer": "Mülakatta nasıl görünür (satır 151)",
+   "alinti": "Birleştirmeli sıralamanın (merge sort) doğruluğu bu ikinci gruptadır",
+   "sorun": "Algoritma on bir yazı sonra açıklanıyor (BOUN 15); burada ne yaptığı söylenmeden örnek olarak kullanılıyor.",
+   "kanit": "BOUN 1–4 içinde birleştirmeli sıralamanın nasıl çalıştığını anlatan bir cümle yok; ilk açıklama BOUN 15, satır 40.",
+   "oneri": "Bu örneğin yerine yazıya eklenecek us(a, n) fonksiyonunu koy; aynı şeyi gösterir ve okur onu bu yazıda görmüş olur. Birleştirmeli sıralama kalacaksa işini söyle: 'diziyi ikiye bölüp parçaları ayrı ayrı sıralayan ve birleştiren'."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Güçlü tümevarım (satır 99)",
+   "alinti": "n > 2 olsun ve 2 ile n − 1 arasındaki bütün sayıların asal çarpanlara ayrılabildiğini varsayalım.",
+   "sorun": "İlke, toplam ispatı ve güçlü tümevarımın tanımı bilinen durumu n, hedefi n + 1 diye yazıyor. Bu ispattan itibaren hedef n, bilinenler n'den küçükler oluyor; Hanoi ispatı yeniden n + 1'e dönüyor. İki yazılışın aynı şey olduğu söylenmiyor.",
+   "kanit": "Satır 87: 'tabandan n'ye kadar P doğrudur'. Satır 99: '2 ile n − 1 arasındaki bütün sayılar'. Satır 127: 'T(n) = 2ⁿ − 1 varsayalım', hedef T(n + 1).",
+   "oneri": "Güçlü tümevarımın tanımına ekle: 'Aynı adımı bir kaydırarak da yazabilirsin: n'den küçük her durumu varsay, n'yi göster. Bir şeyi parçalara ayıran ispatlarda bu yazılış daha rahattır.' Aynı ispatta 'her ikisi de n'den küçüktür' cümlesine nedenini ekle: a > 1 olduğu için b = n/a < n."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Nerede kırılır: eksik taban, kopuk halka (satır 73)",
+   "alinti": "Yürüyen bir adım, tabanı olmayan bir merdivendir ve hiçbir şey ispatlamaz.",
+   "sorun": "Cümle, adımı yürüyen her ispatın tabansız olduğunu söylüyor. Kastedilen, taban olmadan adımın bir işe yaramadığı.",
+   "kanit": "Özne 'yürüyen bir adım', yüklem 'tabanı olmayan bir merdivendir'. Yazının toplam ispatında ise adım yürüyor ve taban var.",
+   "oneri": "'Basamaklar birbirine bağlı olabilir; ilk basamağa çıkamıyorsan bu bağ seni hiçbir yere götürmez.' gibi, öznesi doğru bir cümle yaz."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "İyi sıralama ilkesi (satır 109)",
+   "alinti": "Üçüncü yüz şudur: doğal sayıların boş olmayan her alt kümesinin bir **en küçük elemanı vardır**.",
+   "sorun": "Başlık 'iki yüz' diyor, giriş özyinelemeyi 'ikinci yüz' sayıyor, 'üçüncü yüz' ise ikincisinden önce geliyor. Okur fikri izlemek yerine yüzleri sayıyor.",
+   "kanit": "Bölüm sırası: Güçlü tümevarım; İyi sıralama ilkesi ('Üçüncü yüz şudur'); Özyineleme: aynı fikrin ikinci yüzü.",
+   "oneri": "'Yüz' sözünü yalnız tümevarım–özyineleme ikilisine bırak. Bu bölümü 'Tümevarımın neden işlediğini gösteren ilke şu' diye aç; önerilen dört cümlelik gerekçe hemen ardından gelsin."
+  },
+  {
+   "tur": "kaynaksiz_iddia",
+   "onem": "dusuk",
+   "yer": "Kaynakça (satır 170)",
+   "alinti": "5.1–5.3 bölümleri (Mathematical Induction; Strong Induction and Well-Ordering; Recursive Definitions and Structural Induction)",
+   "sorun": "Baskı yazılmamış ve bölüm numaraları baskıya göre değişiyor. Sınav konusunun izlencesindeki kitap 6. baskı; orada 5. bölüm sayma, 5.1–5.3'ü açan okur başka konu bulur. Yazının vaat ettiği 'özyinelemeli algoritmanın doğruluğu' için ayrı bir bölüm var, kaynakçada anılmıyor.",
+   "kanit": "6. baskının içindekiler sayfası (https://highered.mheducation.com/sites/0072880082/information_center_view0/table_of_contents.html): 4.1 Mathematical Induction, 4.2 Strong Induction and Well-Ordering, 4.3 Recursive Definitions and Structural Induction, 4.4 Recursive Algorithms; 5. bölüm Counting. 7. baskıda bölüm 5 'Induction and Recursion' (https://highered.mheducation.com/sites/0073383090/information_center_view0/table_of_contents.html); ders kitabı bu baskı olan bir ders (https://www.eecs.yorku.ca/course_archive/2015-16/F/1019/) aynı üç konuyu §5.1–5.3 diye veriyor. İzlence (https://registration.bogazici.edu.tr/backend/api/dersler/syllabus/1172) 6. baskıyı veriyor. Yayınevinin güncel sayfası yalnız '5. Induction and Recursion' yazıyor, alt bölümleri yazmıyor.",
+   "oneri": "'7. baskıda 5.1–5.3; Boğaziçi izlencesindeki 6. baskıda 4.1–4.3' diye yaz. Fonksiyon doğruluğu ispatı eklenince 6. baskının 4.4'ünü (Recursive Algorithms) de say."
+  }
+ ],
+ "hesaplar": [
+  {
+   "alinti": "n = 1 için sol taraf 1, sağ taraf 1 · 2 / 2 = 1.",
+   "yeniden": "1 = 1 · 2 / 2 = 1. Formül n = 1..1000 için terim terim toplamla da aynı.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "[n(n + 1) / 2] + (n + 1) = (n + 1) · [n / 2 + 1] = (n + 1)(n + 2)",
+   "yeniden": "Kesin kesirlerle n = 1..499 için üç taraf eşit.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "n = 100 için formül 100 · 101 / 2 = 5.050 verir.",
+   "yeniden": "100 · 101 / 2 = 5050; 1'den 100'e terim terim toplam da 5050. Metin yalnız formülü hesaplıyor, karşılaştırmıyor.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Taban durumda 1³ − 1 = 0 ve sıfır 3'e bölünür.",
+   "yeniden": "1 − 1 = 0 = 3 · 0.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "n³ + 3n² + 3n + 1 − n − 1 = (n³ − n) + 3(n² + n)",
+   "yeniden": "n = −50..499 için iki taraf eşit. Ayrıca n³ − n = (n − 1) · n · (n + 1): iddia tümevarımsız da çıkıyor.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "n = n + 1 varsayıp iki tarafa 1 eklersen n + 1 = n + 2 elde edersin",
+   "yeniden": "Koşullu adım her n'de doğru; P(0) '0 = 1' olduğu için yanlış, aslında P(n) hiçbir n'de doğru değil.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "iki atlık bir kümede \"ilk 1 at\" ile \"son 1 at\" kümelerinin ortak elemanı yoktur",
+   "yeniden": "n = 1: {1} ile {2}, kesişim boş. n = 2..5: kesişimde n − 1 at var. Kopuk olan yalnız 1 → 2.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "n = 1'i somut olarak dene. Kopuk halka hep oradadır.",
+   "yeniden": "n² + n + 41 için ilk kopuk halka 39 → 40 (40² + 40 + 41 = 41²). 'Her düğümün derecesi pozitifse graf bağlıdır' iddiasında 3 → 4 (4 düğümde 41 graftan 3'ü bağlı değil).",
+   "sonuc": "yanlis"
+  },
+  {
+   "alinti": "çarpanların n − 1 olacağının hiçbir garantisi yoktur",
+   "yeniden": "3..20.000 arasındaki bileşiklerde en büyük öz çarpan en çok n/2; n − 1 hiç olmuyor. Cümle doğru ama gerçekten zayıf.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "8 = 3 + 5, 9 = 3 + 3 + 3, 10 = 5 + 5",
+   "yeniden": "8, 9, 10 tutuyor. Yazılamayan sayılar 1, 2, 4, 7; 8..5000 hepsi yazılıyor.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Adımda n ≥ 11 için n − 3 sayısına bakılır; bu sayı 8'den büyük veya eşittir",
+   "yeniden": "11 − 3 = 8. Taban 8, 9, 10 ile boşluk kalmıyor.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "3'ler ve 5'ler örneğindeki gibi üç taban durumu gerekir; biri eksikse zincir o noktada başlamaz.",
+   "yeniden": "Taban yalnız 8 ve 9 ise 10, 13, 16, 19, 22, 25 kurulamıyor; ötekiler kuruluyor. Yalnız 8 ise 9, 10, 12, 13, 15, 16 … kurulamıyor.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "F(0) = 0, F(1) = 1 ve F(n) = F(n − 1) + F(n − 2)",
+   "yeniden": "0, 1, 1, 2, 3, 5, 8, 13, 21, 34. F(1) tabanı silinince RecursionError.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Yani M(n) ≥ 2 · M(n − 1) + 1; M(1) = T(1) = 1 olduğundan her n için M(n) ≥ T(n)",
+   "yeniden": "Genişlik öncelikli aramayla en az hamle n = 1..8 için 1, 3, 7, 15, 31, 63, 127, 255; bağıntıyla aynı. 'Büyük küçüğün üstüne konmaz' kuralı olmadan 1, 3, 5, 7, 9, 11.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "T(n + 1) = 2 · T(n) + 1 = 2 · (2ⁿ − 1) + 1 = 2ⁿ⁺¹ − 2 + 1",
+   "yeniden": "Bağıntı ile formül n = 1..10 için aynı: 1, 3, 7, …, 1023.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "T(3) = 7, T(5) = 31; formül uyuyor.",
+   "yeniden": "Bağıntı: 1, 3, 7, 15, 31. Formül: 2³ − 1 = 7, 2⁵ − 1 = 31.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "yukarı doğru **ispatlar**, özyineleme tepeden aşağı doğru **hesaplar**",
+   "yeniden": "topla(4) izi: çağrı 4, 3, 2, 1; sonra cevap 1, 3, 6, 10. Toplamaların hepsi dönüşte.",
+   "sonuc": "yanlis"
+  },
+  {
+   "alinti": "özyinelemeli çağrıların **daha küçük** girdilerle yapıldığını göster (bu, sonlanmayı da verir)",
+   "yeniden": "g(0) = 0, g(n) = 1 + g(n − 2): g(6) = 3, g(8) = 4; g(7) her çağrıda küçülüyor ama RecursionError veriyor.",
+   "sonuc": "yanlis"
+  },
+  {
+   "alinti": "birinci kural her iki sayıyı bir artırır; ikinci kural iki eşit çifti toplar",
+   "yeniden": "Uzunluğu 8'e kadar kurallarla üretilen 23 dizide (1, 1, 2, 5, 14) açılan ve kapanan sayısı eşit.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "diziyi ikiye bölmek n − 1'e değil, kabaca n / 2'ye iner",
+   "yeniden": "8 → 4 ve 4, 9 → 4 ve 5, 100 → 50 ve 50; 4 ≤ n < 100.000 için hiçbir parça n − 1 değil (n = 2 ve 3'te bir parça n − 1).",
+   "sonuc": "dogru"
+  }
+ ],
+ "iddialar": [
+  {
+   "alinti": "MIT'nin *Mathematics for Computer Science* ders notlarında bunun klasik örneği verilir (5.1.6, \"A Faulty Induction Proof\")",
+   "kaynak": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "Bölüm 5.1.6, s. 123–124 (18 Mayıs 2015 sürümü, erişim 2026-12-23). Taban P(1), adımda ilk n ve son n at, hata n = 1'de ortak at bulunmaması; kopuk halka P(1) → P(2). Yazının anlatımıyla aynı."
+  },
+  {
+   "alinti": "Aynı asal çarpanlara ayırma teoremi MIT ders notlarında (Teorem 2.3.1)",
+   "kaynak": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "Teorem 2.3.1, s. 30–31: birden büyük her tam sayı asalların çarpımıdır; ispat iyi sıralamayla. Numara ve yöntem doğru (erişim 2026-12-23)."
+  },
+  {
+   "alinti": "tam olarak böyle ispatlanır: en küçük ayrıştırılamayan sayı ne asal olabilir ne de bileşik",
+   "kaynak": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf",
+   "durum": "yanlis",
+   "bulgu": "Kaynaktaki çelişki 'çarpanlar daha küçük' cümlesinden değil, çarpanlar karşı örnek olmadığı için sayının kendisinin de ayrışmasından çıkıyor; daha küçük bir karşı örnek de üretilmiyor (s. 30–31). 2.2 (s. 28) iki bitişi ayrı sayıyor. Erişim 2026-12-23."
+  },
+  {
+   "alinti": "Zayıf ve güçlü tümevarım **güç bakımından denktir**; biriyle ispatlanabilen her şey diğeriyle de ispatlanabilir.",
+   "kaynak": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "5.3, s. 129: güçlü tümevarım gerçekte daha güçlü değil; hipoteze niceleyici eklenerek sıradan tümevarıma çevrilir. Nedeni yazıda yok (erişim 2026-12-23)."
+  },
+  {
+   "alinti": "**tümevarım, güçlü tümevarım ve iyi sıralama aynı gerçeğin üç sunumudur**",
+   "kaynak": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "5.3, s. 129–130: üç yöntem aynı matematiksel akıl yürütmenin farklı yazılışları sayılıyor, her biri ötekine çevrilebiliyor (erişim 2026-12-23)."
+  },
+  {
+   "alinti": "doğal sayıların boş olmayan her alt kümesinin bir **en küçük elemanı vardır**",
+   "kaynak": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "2. bölüm, s. 27: ilke doğal sayılar için veriliyor; negatif tam sayılar ve pozitif rasyoneller için geçmediği orada ayrıca söyleniyor. Yazı bu sınırı anmıyor (erişim 2026-12-23)."
+  },
+  {
+   "alinti": "parçalama adımının kaç birim geriye atladığını kontrol edemiyorsan güçlü tümevarım gerekir",
+   "kaynak": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf",
+   "durum": "yanlis",
+   "bulgu": "5.2 (s. 124) ve 5.3 (s. 129) ölçütü adımın n'den mi yoksa daha küçük durumlardan mı çıktığına bağlıyor. Yazının 3'ler ve 5'ler örneğinde atlama tam üç, birleştirmeli sıralamada yaklaşık yarı; ikisi de biliniyor, güçlü biçim yine kullanılıyor."
+  },
+  {
+   "alinti": "n = 1'i somut olarak dene. Kopuk halka hep oradadır.",
+   "kaynak": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf",
+   "durum": "yanlis",
+   "bulgu": "Problem 11.48 (s. 461–462) sahte bir tümevarım ispatı veriyor; saydığımda iddia 1, 2 ve 3 düğümde doğru, 4 düğümde yanlış çıktı. Serinin kendi örneği n² + n + 41'de ilk kopuk halka 39 → 40."
+  },
+  {
+   "alinti": "Fibonacci sayıları iki taban durumu ister",
+   "kaynak": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "6.3.1, s. 181: özyineleme adımı n = 2'den başlıyor; önceki iki değere dayandığı için 0 ve 1 tabanları gerekiyor (erişim 2026-12-23)."
+  },
+  {
+   "alinti": "Bu sayının aynı zamanda en azı olduğu da kısa bir argümanla görülür",
+   "kaynak": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "15.4.2, s. 639–641: en büyük diskin taşınması için n − 1 diskin kalan çubukta yığılması gerekiyor, sonra yeniden üstüne taşınıyor; alt sınır 2t + 1. Kendi aramam n = 1..8 için aynı sayıları verdi. Sonuç, problemin kuralına bağlı ve yazı kuralı söylemiyor."
+  },
+  {
+   "alinti": "neredeyse her zaman tümevarımla ispatlanır**; başka bir araç aramak gereksizdir",
+   "kaynak": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf",
+   "durum": "yanlis",
+   "bulgu": "15.4.2 (s. 639–641) aynı bağıntıyı üreteç fonksiyonuyla çözüyor; 21.1 (s. 867) birkaç yöntem olduğunu söylüyor. BOUN 18 de açma, özyineleme ağacı ve Master Teoremi kullanıyor."
+  },
+  {
+   "alinti": "özyinelemeli çağrıların **daha küçük** girdilerle yapıldığını göster (bu, sonlanmayı da verir)",
+   "kaynak": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf",
+   "durum": "yanlis",
+   "bulgu": "Teorem 5.4.7–5.4.8 (s. 142–143): sonlanma için ölçü kesin azalmalı ve değerleri doğal sayı ya da iyi sıralı bir kümeden olmalı. g(n) = 1 + g(n − 2), taban yalnız 0 iken g(7) küçülerek sonsuza gidiyor (çalıştırdım)."
+  },
+  {
+   "alinti": "Bir mülakatta \"bu özyinelemeli fonksiyonun doğru çalıştığını nasıl bilirsin?\" sorusunu duyduğunda",
+   "kaynak": "https://cmpe.bogazici.edu.tr/graduate/ms-program/",
+   "durum": "eskimis",
+   "bulgu": "Sayfa (son değişiklik 2026-12-20, erişim 2026-12-23) bütün yüksek lisans adaylarından yazılı bilimsel sınav istiyor: 12 sorudan 6'sı, 3'ü zorunlu programlamaya giriş. Sözlü yalnız doktora sayfasında."
+  },
+  {
+   "alinti": "Takip sorusu zinciri burada tipik olarak üç halkadır.",
+   "kaynak": "https://cmpe.bogazici.edu.tr/graduate/ms-program/",
+   "durum": "eskimis",
+   "bulgu": "Sınav yazılı; sayfada takip sorusu ya da soru zinciri diye bir şey yok. 'Tipik olarak üç' için de bir kaynak bulunamadı (erişim 2026-12-23)."
+  },
+  {
+   "alinti": "İngilizce karşılıklar hazır olmalıdır: *mathematical induction*, *base case*, *inductive step*",
+   "kaynak": "https://cmpe.bogazici.edu.tr/graduate/ms-program/",
+   "durum": "dogrulanamadi",
+   "bulgu": "Sayfa eğitimin İngilizce olduğunu yazıyor, sınavın hangi dilde yapıldığını yazmıyor (erişim 2026-12-23)."
+  },
+  {
+   "alinti": "*Discrete Mathematics and Its Applications*, 5.1–5.3 bölümleri",
+   "kaynak": "https://www.eecs.yorku.ca/course_archive/2015-16/F/1019/ ; https://highered.mheducation.com/sites/0073383090/information_center_view0/table_of_contents.html ; https://highered.mheducation.com/sites/0072880082/information_center_view0/table_of_contents.html",
+   "durum": "dogrulandi",
+   "bulgu": "Numaralar 7. baskı için doğru: kitabı bu baskı olan bir ders aynı konuları §5.1–5.3 diye veriyor. 6. baskının içindekiler sayfasında aynı bölümler 4.1–4.3, 5. bölüm Counting. Yayınevinin güncel sayfası alt bölüm vermiyor. Yazıda baskı belirtilmeli (erişim 2026-12-23)."
+  },
+  {
+   "alinti": "2. bölüm (The Well Ordering Principle), 5. bölüm (Induction) ve 6. bölüm (Recursive Data Types)",
+   "kaynak": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/",
+   "durum": "dogrulandi",
+   "bulgu": "Sayfa açılıyor (200), bölüm numaraları ve adları PDF ile aynı. Yazı ayrıca 15.4.2, 21.1 ve 5.4'ün konusuna giriyor; düzeltmeler bunlara dayanırsa kaynakçaya eklenmeli (erişim 2026-12-23)."
+  },
+  {
+   "alinti": "*CMPE220 — Discrete Computational Structures*. Boğaziçi Üniversitesi.",
+   "kaynak": "https://cmpe.bogazici.edu.tr/courses/cmpe220/",
+   "durum": "dogrulandi",
+   "bulgu": "Ders sayfası açılıyor (200). Güncel izlence kaydı (https://registration.bogazici.edu.tr/backend/api/dersler/syllabus/1172, 2026/2027-1, durumu taslak) ispat tekniklerini 1–2. haftaya, özyinelemeyi 11. haftaya koyuyor (erişim 2026-12-23)."
+  }
+ ],
+ "kaliplar": [
+  {
+   "tur": "giris_hatirlatmasi",
+   "yer": "Sonsuz aileler hakkındaki iddialar (satır 21)",
+   "alinti": "Önceki makalede öğrendiğin teknikler tek seferde biten argümanlardı: hipotezi aç, tanımı kullan, sonuca yürü.",
+   "karar": "çıksın",
+   "neden": "Hatırlatma yanlış bir karşıtlığa hizmet ediyor: önceki teknikler de sonsuz aileleri ispatlıyor. Yerine ihtiyacı gösteren topla(n) örneği gelmeli; önceki yazı gerekiyorsa 'rastgele bir n alıp yürümek' diye yarım cümleyle anılır."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Sonsuz aileler hakkındaki iddialar (satır 23)",
+   "alinti": "Bu makalenin konusu, o yapıyı ispat aracına çeviren fikirdir",
+   "karar": "çıksın",
+   "neden": "Yazının ne yapacağını duyuruyor. 'Tümevarım' adı, yaptığı iş ilk kez gösterildiği yerde verilirse bu cümleye gerek kalmaz. Bir önceki cümledeki 'listeler daha kısa listelerden kurulur, ağaçlar daha küçük ağaçlardan' iyi, kalabilir."
+  },
+  {
+   "tur": "yapay_merak",
+   "yer": "Sonsuz aileler hakkındaki iddialar (satır 25)",
+   "alinti": "Makalenin sonunda bunun neden zorunlu olduğunu göreceksin.",
+   "karar": "çıksın",
+   "neden": "Söz verilen cevap hiç gelmiyor; zorunluluk iddiası da yanlış."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Tümevarımın anatomisi (satır 39)",
+   "alinti": "Şekil 1 bu merdiveni özyinelemenin yanına koyuyor. Dikkat et: iki sütun aynı zinciri gösteriyor",
+   "karar": "kısalsın",
+   "neden": "Şekli tarif etmek yerine şeklin gösterdiği şey söylenmeli: çağrılar iner, cevaplar çıkar. topla(4) izi bu işi görür."
+  },
+  {
+   "tur": "kutu",
+   "yer": "Nerede kırılır: eksik taban, kopuk halka (satır 81–83, 'Sesli anlat')",
+   "alinti": "ispatlanacak şeyi varsaymak değil midir?\" itirazını altmış saniyede karşıla.",
+   "karar": "çıksın, tek yeni cümlesi anlatının içine taşınsın",
+   "neden": "Cevabın çoğu satır 43'ün tekrarı. Yeni olan yalnız 'Zaten hipotezi mutlak doğru saysaydım taban durumuna hiç ihtiyacım olmazdı'; o cümle anatomi bölümünde, itirazın cevaplandığı yerde durmalı."
+  },
+  {
+   "tur": "kutu",
+   "yer": "Özyineleme: aynı fikrin ikinci yüzü (satır 135–137, 'Sesli anlat')",
+   "alinti": "Zayıf tümevarım, güçlü tümevarım ve özyineleme arasındaki ilişkiyi doksan saniyede anlat.",
+   "karar": "çıksın",
+   "neden": "Yazının iki yanlış cümlesini yineliyor: 'kaç birim geriye atladığını kontrol edemiyorsam' ölçütü ve kural ile adımın 'aynısı' olması. İlk cümlede ek de düşmüş ('parçalama adımı kaç birim' yerine 'parçalama adımının'). Yerine çalışılmış fonksiyon ispatı gelmeli."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Güçlü tümevarım (satır 89)",
+   "alinti": "Şekil 2 üç yaklaşımın hipotez kapsamını yan yana koyuyor",
+   "karar": "kısalsın",
+   "neden": "Şeklin alt metni ve kendisi aynı şeyi söylüyor. Burada yalnız 'zayıf' adının ne olduğu ve okurun şekilde neye bakacağı yazılsın."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "İyi sıralama ilkesi (satır 113) ve Şekil 2'nin alt yazısı",
+   "alinti": "Üçünü bir arada tutan cümle şudur: **tümevarım, güçlü tümevarım ve iyi sıralama aynı gerçeğin üç sunumudur**",
+   "karar": "metinde kalsın, 'Üçünü bir arada tutan cümle şudur' sunuşu çıksın",
+   "neden": "Cümle iyi ve BOUN 19 buna yaslanıyor. Şekilde de aynen yazıyor; şekil yeniden üretilirse alt yazısı hipotezin kapsamını söylesin."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Yapısal tümevarım (satır 145)",
+   "alinti": "Bu, ileride sık kullanacağın bir alışkanlığın tohumudur.",
+   "karar": "çıksın",
+   "neden": "Bir şey öğretmiyor. Hemen arkasındaki yaprak silme cümlesi bağı zaten somut kuruyor."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Mülakatta nasıl görünür (satır 153–160)",
+   "alinti": "Tümevarım ispatlarında sık görülen hatalar, yukarıdaki bölümlerden tek tek çıkıyor",
+   "karar": "kısalsın: yazılı ispatın denetim adımlarına dönsün",
+   "neden": "Cümlenin kendisi listenin tekrar olduğunu söylüyor. Altı maddeden beşi önceki bölümlerde var. P(n)'i yazma uyarısı toplam ispatının Strateji paragrafına taşınabilir."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Mülakatta nasıl görünür (satır 162)",
+   "alinti": "*mathematical induction*, *base case*, *inductive step*, *induction hypothesis*, *strong induction*",
+   "karar": "kısalsın ya da çıksın",
+   "neden": "On iki terimin onu metinde İngilizcesiyle verilmiş. Eksik kalan üç karşılık ilk geçtikleri yere konursa listeye gerek kalmaz."
+  },
+  {
+   "tur": "sirada_ne_var",
+   "yer": "Sırada ne var (satır 164–166)",
+   "alinti": "Birebir ve örten fonksiyonların ispat kalıplarını, denklik bağıntılarının kümeleri nasıl parçalara ayırdığını",
+   "karar": "çıksın ya da tek cümleye insin",
+   "neden": "Sıradaki yazının içindekilerini sayıyor, 'mülakatın dili' diye eskimiş bir çerçeve kuruyor ve graf yazısının sırasını yanlış veriyor. Kalacaksa tek cümle yeter: 'Sırada, hakkında ispat yapacağımız nesneler var: kümeler, fonksiyonlar, bağıntılar.'"
+  }
+ ],
+ "sekiller": [
+  {
+   "ad": "tumevarim-merdiveni-ozyineleme-acilimi.svg",
+   "ogrettigi": "Solda tabandan yukarı adım adım çıkan ispat merdivenini, sağda f(n) çağrısının tabana kadar açılmasını yan yana koyuyor; ikisinin aynı durumlar dizisi üzerinde çalıştığını gösteriyor.",
+   "kusur": "Sağ sütunda cevapların tabandan geri çıktığı yol yok; başlığı 'hesap yönü, tepeden tabana' yanlış sezgi veriyor. f(n − 1) → f(2) ve P(3) → 'P(n) ve ötesi' arasında üç nokta olmadığı için sağ sütun yalnız n = 4'te doğru. Alt yazı özyineleme kuralını tümevarım adımıyla eşitliyor. Alt metin ve şekil adı da aynı kusurları taşıyor."
+  },
+  {
+   "ad": "zayif-guclu-tumevarim-iyi-siralama.svg",
+   "ogrettigi": "Zayıf tümevarımda hipotezin yalnız P(n), güçlü tümevarımda P(1)'den P(n)'e kadar hepsi olduğunu kesik çerçeveyle tek bakışta gösteriyor; üçüncü panel en küçük karşı örnekten çelişkiye gidişi çiziyor.",
+   "kusur": "Küçük: üçüncü panel 'C boş olmasın' varsayımını yazmıyor ve yalnız 'daha küçük karşı örnek' bitişini gösteriyor; metindeki asal çarpan ispatı ise 'c karşı örnek değilmiş' diye bitiyor. Alt yazısı satır 113 ile aynı cümle. İlk iki panel olduğu gibi kalmalı."
+  }
+ ],
+ "iyi_calisan": [
+  "Merdiven benzetmesi (satır 35): taban ilk basamağa çıkabildiğini, adım herhangi bir basamaktan sonrakine geçebildiğini gösterir. İki parçanın işi ayrı ayrı görünüyor.",
+  "Tabanın 0 olmak zorunda olmadığını söyleyen paragraf (satır 37): sonucun 'her n ≥ k' diye daraldığını açıkça yazıyor.",
+  "'Hipotezi varsaymak, ispatlanacak şeyi varsaymak değil mi?' itirazını metnin kendisinin gündeme getirmesi (satır 43). Yön doğru, yalnız önerilen iki cümle eksik.",
+  "İlk n sayının toplamı (satır 47–63): hesap doğru ve hipotezin girdiği satır gösteriliyor. 'Hipotez hiç kullanılmamışsa ya ispat yanlıştır ya da iddia tümevarım gerektirmiyordur' aynen kalsın.",
+  "'n + 1 durumunu, içinde n durumu görünecek biçimde yeniden yaz' (satır 67): okurun başka ispatta kullanabileceği tek cümlelik yöntem.",
+  "n = n + 1 ve atlar (satır 73–77): ilki yalnız tabanın, ikincisi tek bir halkanın eksikliğini ayrı ayrı gösteriyor. İki atta ortak at bulunmaması, hatanın yerini gözle görünür kılıyor ve teşhis kaynakla aynı.",
+  "Asal çarpan ispatının adımı (satır 99): durum ayrımı ve hipotezin a ile b'ye uygulanması eksiksiz.",
+  "3'ler ve 5'ler (satır 103): üç tabanı, adımın üç geriye atlamasına bağlıyor. Güçlendirmek istersen iki cümle yeter. Taban 10 unutulursa 10, 13, 16, 19, 22 … hiç kurulmaz, ötekiler kurulur. Kural da genelleşir: adımın baktığı durum tabanın altına düşüyorsa elle gösterilir; asal çarpanlarda düşmediği için tek taban yetiyor.",
+  "'Doğal sayılarda sonsuza kadar geriye gidilemez' (satır 113): üç yöntemi tek nedene bağlıyor; döngü değişmezi yazısı da bunun üstüne kuruyor.",
+  "Hanoi'de en az hamle için ayrı sembol (M) kullanılması ve T(n) = 2ⁿ − 1 adımının tek satırda bitmesi (satır 121–129). Bağıntı ve semboller BOUN 17 ile 18'de aynen geçiyor.",
+  "Dengeli parantez ispatının üç satırı (satır 143): taban ve her kural ayrı ayrı denetleniyor, sayı olmayan bir nesnede tümevarımın nasıl yürüdüğü görünüyor.",
+  "Şekil 2'nin ilk iki paneli: zayıf ile güçlü arasındaki fark, hangi durumların hipoteze girdiğine bakınca anlaşılıyor."
+ ],
+ "ozet_notu": {
+  "cekirdek": [
+   "İhtiyaç: kendini bir önceki hâliyle kuran bir şeyde (topla(n) = topla(n − 1) + n) rastgele bir n hakkında tek başına söz söyleyemezsin; 'önceki doğruysa bu da doğru' diyebilirsin.",
+   "İki şey göstermek yeter: en alttaki durum doğru, ve herhangi bir durum doğruysa sıradaki de doğru. Bu ikisi sonsuz ailenin tamamını kapsar.",
+   "Neden yeter: bir yerde bozulsaydı bozulduğu en küçük yer olurdu; ondan bir öncesi doğru olduğuna göre adım onu da doğru yapar, bozulma kalmaz.",
+   "Adımda varsaydığın şey iddianın tamamı değil, seçilmiş tek bir n'dir. İspatladığın şey o n'den sonrakine geçiş.",
+   "Taban yoksa ('n = n + 1') adım kusursuz yürüse bile hiçbir şey çıkmaz. Tek bir halka kopuksa (atlarda 1'den 2'ye) ötesi ispatlanmamış kalır.",
+   "Adım hemen önceki durumdan daha geriye yaslanıyorsa bütün küçük durumları varsay (güçlü tümevarım). Adımın baktığı durum tabanın altına düşüyorsa onu elle göster: 3'ler ve 5'lerde adım üç geriye baktığı için 8, 9 ve 10. Bu daha güçlü bir yöntem değil; 'n'ye kadar hepsi doğru' diye daha büyük bir iddiayı sıradan tümevarımla ispatlamaktır.",
+   "Özyinelemede çağrılar tabana iner, cevaplar tabandan yukarı kurulur. P(n) 'fonksiyon n için doğru cevabı döndürür' olur; küçük çağrılar doğruysa birleştirilen cevabın da doğru olduğunu göstermek tümevarım adımıdır.",
+   "Çağrının küçülmesi tek başına yetmez; küçülen şey doğal sayı olmalı ve tabanın üstünden atlamamalı.",
+   "Sayı olmayan nesnelerde de aynı düşünce geçer: nesneler yalnız bir tabandan ve birkaç kuraldan kuruluyorsa, tabanda bulunan ve her kuralın koruduğu özellik hepsinde bulunur."
+  ],
+  "ornek": "topla(1) = 1, topla(n) = topla(n − 1) + n. topla(4) çağrısı 3'e, 2'ye, 1'e iner; cevaplar 1, 3, 6, 10 diye geri çıkar. Her cevabın n(n + 1)/2 olduğunu bilmek için iki şey yeter: 1 doğru ve n(n + 1)/2'ye n + 1 eklenince (n + 1)(n + 2)/2 çıkıyor. Tek örnek hem tümevarımı hem özyinelemeyi taşıyor. İz bugün tam metinde yok; özete girmesi için önce oraya eklenmeli.",
+  "sinir": "Rastgele bir n'den tanımlarla sonuca yürüyebiliyorsan tümevarıma gerek yok. Taban eksikse, adımdaki bir cümle tek bir n'de bile yanlışsa ya da iniş tabanı atlıyorsa (g(n) = 1 + g(n − 2), taban yalnız 0 iken g(7)) sonuç çıkmaz. Aşağı inişin bir yerde durmadığı alanlarda, örneğin negatifleri de içeren tam sayılarda ya da pozitif kesirlerde, bu biçimiyle geçmez. Tümevarım bir formülü doğrular, bulmaz. (Çekirdekteki 3, 4, 7 ve 8. adımlar ile buradaki g(7), kesir ve negatif sayı örnekleri bugün tam metinde yok; özet, önerilen düzeltmeler oraya girdikten sonra yazılmalı.)",
+  "sonrakine_birak": "BOUN 5'in cevapları söylenmesin: iki kümenin eşitliğinin iki yönlü kapsamayla ispatı, birebir ve örten kalıpları, denklik bağıntısının kümeyi parçalara ayırması. Daha ilerideki üç sonuç da burada yalnız adıyla kalsın: yaprak silerek kenar sayısı (BOUN 7), bağıntının kapalı formülünü bulma yolları ve üst sınır tuzağı (BOUN 18), döngü değişmezi (BOUN 19)."
+ },
+ "engeller": [
+  "Rosen'ın güncel baskısının metni ve alt bölüm numaraları açık değil. 4.1–4.3 numarası 6. baskının içindekiler sayfasından, 5.1–5.3 numarası 7. baskıyı kullanan bir ders sayfasından doğrulandı.",
+  "CMPE220 izlencesinin (2026/2027-1) kayıt sistemindeki durumu 'taslak'; kesinleşmiş hâli görülemedi.",
+  "Sınav sayfası sınavın dilini ve soruların biçimini yazmıyor; İngilizce terim listesinin sınavda işe yarayıp yaramayacağı doğrulanamadı."
+ ]
+}

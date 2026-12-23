@@ -1,0 +1,1030 @@
+{
+ "seri": "guvenlik",
+ "sira": 8,
+ "slug": "kod-kaybetmeden-geri-almak",
+ "fikir": "Geri almanın güvenli olup olmadığını komutun neyi değiştirdiği belirler: commit edilmiş iş, dalın ucu kaysa da yerel günlükten geri gelir, edilmemiş iş gelmez; başkalarının da kopyasını taşıdığı geçmişte ise uç geri sarılmaz, değişikliği tersine çeviren yeni bir commit eklenir.",
+ "gecersiz_kilan": "İçerik hiç commit edilmediyse, tek kopyası silinmiş bir klondaysa ya da günlükteki süresi dolduysa kurtarma işlemez; içerik bir sırsa geri döndürme onu geçmişten çıkarmaz.",
+ "soru": "Bir kazayı geri alırken hangi komut neyi değiştirir, hangi iş geri gelir ve paylaşılmış bir dalda geri almak neden başka türlü yapılır?",
+ "cevap": "Commit edilen iş günlükteki kimliğine yeni bir dal açılarak kurtulur, edilmeyen kurtulmaz. Paylaşılmış dalda geri sarılan commit'ler başkalarının klonundan geri döneceği için orada ters yönde yeni bir commit eklenir; yeniden yazılmış kendi dalın ise ancak uzaktaki ucu görmüşsen zorla gönderilir.",
+ "terimler": [
+  {
+   "terim": "geri döndürme (revert)",
+   "is": "Bir commit'in değişikliğini ters yönde uygulayan yeni bir commit ekler; geçmiş ileri gider ve kimsenin kopyası bozulmaz.",
+   "kritik": true
+  },
+  {
+   "terim": "geri sarma (reset)",
+   "is": "Dalın ucunu eski bir commit'e taşır; biçimine göre hazırlık alanını ve dosyaları da o commit'e eşitler.",
+   "kritik": true
+  },
+  {
+   "terim": "reflog (ref günlüğü)",
+   "is": "HEAD'in ve dalların sırayla gösterdiği commit'leri yerelde kaydeder; hiçbir dalda kalmayan commit'in kimliği buradan bulunur.",
+   "kritik": true
+  },
+  {
+   "terim": "HEAD@{n}",
+   "is": "HEAD'in n hareket önce gösterdiği commit'i adlandırır.",
+   "kritik": true
+  },
+  {
+   "terim": "ayrık HEAD (detached HEAD)",
+   "is": "HEAD'in dal yerine doğrudan bir commit'i göstermesidir; burada yapılan commit'i tutan bir dal yoktur.",
+   "kritik": true
+  },
+  {
+   "terim": "kira (--force-with-lease)",
+   "is": "Uzak dal yerelde kayıtlı yerinde duruyorsa zorla göndermeye izin verir, kaymışsa reddeder.",
+   "kritik": true
+  },
+  {
+   "terim": "içerme denetimi (--force-if-includes)",
+   "is": "Kiraya ek olarak, uzak dalın son bilinen ucunun senin dalından en az bir kez geçmiş olmasını ister.",
+   "kritik": true
+  },
+  {
+   "terim": "--amend",
+   "is": "Dalın ucundaki commit'in yerine yeni kimlikli bir commit koyar; gönderilmiş dalda zorla push'u gerektiren budur.",
+   "kritik": true
+  },
+  {
+   "terim": "ana çizgi (revert -m 1)",
+   "is": "Bir birleştirme geri döndürülürken hangi ebeveynin korunacağını söyler; 1, birleştirmenin yapıldığı dalın önceki hâlidir.",
+   "kritik": true
+  },
+  {
+   "terim": "geri döndürmeyi geri döndürme (Reapply)",
+   "is": "Commit'leri hâlâ geçmişte olduğu için yeniden birleşmeyen bir değişikliği, yeni bir commit'le geri getirir.",
+   "kritik": true
+  },
+  {
+   "terim": "dolaylı birleştirme (indirect merge)",
+   "is": "PR'ın commit'leri tabana başka yoldan ulaşınca GitHub'ın PR'ı birleşmiş göstermesidir; koruma koşulları sağlanmamış olabilir.",
+   "kritik": true
+  },
+  {
+   "terim": "reset --keep",
+   "is": "Dalı taşırken üzerine yazacağı yerel değişiklik ya da dosya varsa durur.",
+   "kritik": true
+  },
+  {
+   "terim": "stash",
+   "is": "Commit edilmemiş değişikliği bir kayda kaldırıp çalışma ağacını temizler; izlenmeyen dosyayı ancak -u ile alır.",
+   "kritik": false
+  },
+  {
+   "terim": "cherry-pick",
+   "is": "Tek bir commit'in değişikliğini bulunduğun dala yeni kimlikle uygular.",
+   "kritik": false
+  },
+  {
+   "terim": "çöp toplama (git gc)",
+   "is": "Hiçbir ref'in ve günlüğün göstermediği nesneleri süresi dolunca siler; kurtarmanın süre sınırı buradan gelir.",
+   "kritik": true
+  },
+  {
+   "terim": "sahipsiz nesne ve git fsck --lost-found",
+   "is": "Hiçbir kaydın göstermediği içeriği bulup dosyaya yazar; hangi dosyaya ait olduğunu bilmez.",
+   "kritik": false
+  },
+  {
+   "terim": "--first-parent",
+   "is": "Geçmişi yalnız ilk ebeveyni izleyerek, main'in kendi adımlarıyla listeler.",
+   "kritik": false
+  }
+ ],
+ "dayandigi_terimler": [
+  {
+   "terim": "commit, ebeveyn, commit kimliği, anlık görüntü",
+   "nerede": "GS 5"
+  },
+  {
+   "terim": "ref, dal bir işaretçidir, HEAD",
+   "nerede": "GS 5"
+  },
+  {
+   "terim": "çalışma ağacı ve hazırlık alanı",
+   "nerede": "GS 5"
+  },
+  {
+   "terim": "git status --short'un iki harfi",
+   "nerede": "GS 5"
+  },
+  {
+   "terim": "ulaşılabilirlik, ata, git merge-base --is-ancestor",
+   "nerede": "GS 5"
+  },
+  {
+   "terim": "durum sınırı",
+   "nerede": "GS 5 (örnekle geçiyor, terim olarak tanımlanmıyor)"
+  },
+  {
+   "terim": "uzak depo",
+   "nerede": "GS 5"
+  },
+  {
+   "terim": "bare depo, uzak izleme dalı, yukarı akış dalı",
+   "nerede": "GS 6"
+  },
+  {
+   "terim": "ileri sarma, ıraksama, reddedilen gönderim (fetch first)",
+   "nerede": "GS 6"
+  },
+  {
+   "terim": "birleştirme commit'i, birleştirme tabanı",
+   "nerede": "GS 7"
+  },
+  {
+   "terim": "rebase, squash",
+   "nerede": "GS 7"
+  },
+  {
+   "terim": "PR (pull request)",
+   "nerede": "GS 7"
+  },
+  {
+   "terim": "zorla push (force push)",
+   "nerede": "GS 7"
+  },
+  {
+   "terim": "kısmi başarısızlık",
+   "nerede": "GS 2"
+  },
+  {
+   "terim": "güven sınırı",
+   "nerede": "GS 1, haritası GS 3"
+  },
+  {
+   "terim": "XXE ve kanarya testi",
+   "nerede": "GS 4"
+  },
+  {
+   "terim": "nesne veritabanı",
+   "nerede": "acilmamis (GS 7'de de açıklanmadan geçiyor)"
+  },
+  {
+   "terim": "çatal (fork)",
+   "nerede": "acilmamis (ilk kez burada; karşılığı GS 11'de)"
+  },
+  {
+   "terim": "korunan dal, dal koruması",
+   "nerede": "acilmamis (burada tek cümle; ayrıntısı GS 9 ve GS 12)"
+  },
+  {
+   "terim": "git clean",
+   "nerede": "acilmamis (yalnız Karar kartı'nda)"
+  },
+  {
+   "terim": "sahipsiz nesne",
+   "nerede": "acilmamis"
+  }
+ ],
+ "gonderme_yapanlar": [
+  {
+   "yazi": "6",
+   "ne_ariyor": "`--force` ile göndermenin hangi koşulda ve nasıl güvenli yapıldığı (satır 243).",
+   "korunacak_yer": "Zorla push: kira ve içerme. Kira, içerme, arka plan getirmesi ve kendi dal kuralı yerinde kalmalı."
+  },
+  {
+   "yazi": "7",
+   "ne_ariyor": "`eacea0f`'e nasıl dönüleceği ve orada ne kadar kalacağı (satır 146 ve 345).",
+   "korunacak_yer": "Reflog: ulaşılamaz commit'in kaydı. `eacea0f main@{4}` satırı, onu bağlayan cümle ve süre paragrafı."
+  },
+  {
+   "yazi": "7",
+   "ne_ariyor": "Zorla push'un hangi biçiminin başkasının işini ezmediği (satır 232 ve 345).",
+   "korunacak_yer": "Zorla push: kira ve içerme. Dört denemenin sırası ve ret sözcükleri."
+  },
+  {
+   "yazi": "7",
+   "ne_ariyor": "`revert` ile `reset`'in hangi alanı ve hangi ref'i değiştirdiği; silinen dalın nasıl geri geldiği (satır 345).",
+   "korunacak_yer": "Geri almanın üç fiili (tablo ve reset bloğu); Reflog bölümündeki dal silme bloğu."
+  },
+  {
+   "yazi": "9",
+   "ne_ariyor": "Dolaylı birleştirmenin tanımı: PR'ın commit'leri tabana başka yoldan ulaşırsa birleşmiş görünmesi (satır 309).",
+   "korunacak_yer": "Paylaşılmış geçmişte geri almak. Kalın yazılı terim ve koruma koşulu cümlesi."
+  },
+  {
+   "yazi": "9",
+   "ne_ariyor": "Yazının sonundaki `main`'in dosyaları; deney deposu ağaç `f59542e` ile bayt bayt aynı başlıyor (satır 31, 36 ve 59).",
+   "korunacak_yer": "Son blok ve kurulum. Dosya içerikleri değişmemeli: import/xml.ts, VERSION, docs/fatura.md, fatura/pdf.ts, fatura/kdv.test.ts. Commit kimliklerini sonraki yazılar kullanmıyor, ağacı kullanıyor."
+  },
+  {
+   "yazi": "9",
+   "ne_ariyor": "Kazaların aynı kapıdan girdiği genellemesi; yazı bu cümleyle açılıyor (satır 23).",
+   "korunacak_yer": "Sırada ne var. Genelleme burada düzeltilirse GS 9'un ilk cümlesi de iki kazaya daraltılmalı."
+  },
+  {
+   "yazi": "10",
+   "ne_ariyor": "Geri döndürmenin yeni bir commit eklemek olduğu; geri dönüş ile farkı bunun üzerine kuruluyor (satır 104).",
+   "korunacak_yer": "Geri almanın üç fiili. İki kalın terimin tanım cümlesi."
+  },
+  {
+   "yazi": "10",
+   "ne_ariyor": "Paylaşılmış ref'e zorla push yasağı ve kirasız yapılmaması şartı (satır 130 ve 185); açık beklenen değerli biçimi kullanıyor (satır 191).",
+   "korunacak_yer": "Zorla push bölümündeki kural cümlesi. Açık beklenen değer eklenirse GS 10'un kullanımıyla aynı biçimde yazılmalı."
+  },
+  {
+   "yazi": "12",
+   "ne_ariyor": "Kendi dalın için önerilen kiralı zorla push (satır 353).",
+   "korunacak_yer": "Zorla push bölümündeki kural cümlesi; \"kendi dal\"ın tanımı eklenince bu gönderme sağlamlaşır."
+  },
+  {
+   "yazi": "12",
+   "ne_ariyor": "Dalını bıraktığın commit'e yalnız reflog'dan ulaşma (satır 148) ve dolaylı birleştirme (satır 372).",
+   "korunacak_yer": "Reflog bölümü ve Paylaşılmış geçmişte geri almak."
+  }
+ ],
+ "gondermeler": [
+  {
+   "hedef": "7 (birleştirme): açık bırakılan iki iş",
+   "ne_ariyor": "Hiçbir dalda kalmayan `eacea0f` ve rebase edilmiş dalın ancak zorla push'la gidebilmesi",
+   "hedefte": "var",
+   "not": "Satır 146, 232 ve 345."
+  },
+  {
+   "hedef": "7 (birleştirme): deney deposunun sonu",
+   "ne_ariyor": "`feature/fatura-kdv-oran` dalında `b2dff87`, altında squash commit'i `ac8d84d`",
+   "hedefte": "var",
+   "not": "Satır 312–326. Eski dalın ikinci bir PR'ı olduğu da orada yazılı; bu yazı onu anmıyor."
+  },
+  {
+   "hedef": "7 (birleştirme): ata ilişkisi",
+   "ne_ariyor": "Squash ile birleşen dalın ucunun `main`'in atası olmaması",
+   "hedefte": "var",
+   "not": "Satır 193–197. Buradaki dalda ret başka nedenle geliyor, bosluklar'a bakın."
+  },
+  {
+   "hedef": "2 (hata yolu): kısmi başarısızlık",
+   "ne_ariyor": "Yarıda kalan işlemin bütünüyle geri alınması kuralı",
+   "hedefte": "var",
+   "not": "Satır 131–141."
+  },
+  {
+   "hedef": "5 (Git'in zihinsel modeli): iki harf",
+   "ne_ariyor": "`git status --short` harflerinin iki sınırı göstermesi",
+   "hedefte": "var",
+   "not": "Satır 203."
+  },
+  {
+   "hedef": "5 (Git'in zihinsel modeli): dal bir işaretçidir",
+   "ne_ariyor": "Kurtarmanın yeni bir işaretçi yazmak olması",
+   "hedefte": "var",
+   "not": "Başlık ve satır 136."
+  },
+  {
+   "hedef": "6 (uzak depo): ilk ret",
+   "ne_ariyor": "`fetch first` reddinin uzak depoyu koruması",
+   "hedefte": "var",
+   "not": "Satır 241. İki ret sözcüğünün farkı orada açılmıyor."
+  },
+  {
+   "hedef": "4 (güvenli varsayılanlar): XXE kanaryası",
+   "ne_ariyor": "Kanarya testinin ne yaptığı",
+   "hedefte": "var",
+   "not": "Satır 94–108. Metin konu adıyla göndermiyor, hatırlatma gerekiyor."
+  },
+  {
+   "hedef": "12 (kuralların platforma yazılması)",
+   "ne_ariyor": "Zorla push ve silme engelinin nasıl kurulduğu",
+   "hedefte": "var",
+   "not": "Yazı yayında; \"döneceğiz\" yerine düz gönderme ya da hiç."
+  },
+  {
+   "hedef": "9 (GitHub akışı)",
+   "ne_ariyor": "PR, inceleme, gerekli kontroller ve birleştirme kuyruğu",
+   "hedefte": "var",
+   "not": ""
+  },
+  {
+   "hedef": "makine kimlikleri ve iş akışı güvenliği (13)",
+   "ne_ariyor": "Sızan sırrın bütünüyle ele alınması",
+   "hedefte": "yok",
+   "not": "Yazı yayımlanmadı. İleri söz çıkmalı; sırrın iptal edilmesi gerektiği burada zaten söyleniyor."
+  }
+ ],
+ "bosluklar": [
+  {
+   "tur": "yanlis_iddia",
+   "onem": "yuksek",
+   "yer": "Paylaşılmış geçmişte geri almak (anahtar sızıntısı kutusunun cevabı)",
+   "alinti": "depoyu okuyabilen herkes anahtarı `git show 4021fbd` ile görebilir",
+   "sorun": "Verilen komut anahtarı göstermez. `git show`, birleştirme commit'inde yalnız iki ebeveynden de farklı olan satırları basar. Temiz bir birleştirmede böyle satır yoktur, ekranda başlık kalır. Olay sırasında bu komutla bakan biri boş çıktıyı görüp \"anahtar geçmişte yok\" der. Kutunun düzeltmek istediği yanılgı buydu.",
+   "kanit": "Çalıştırma (devam/deney/guvenlik-008/cikti/deney-i.txt, I2; `git show 4021fbd` için devam/deney/guvenlik-008/deney-a.sh): `git show 4021fbd` 7 satır başlık basıyor, fark yok. Sır dosyalı kopyada anahtar aranınca birleştirme commit'inde 0, dalın kendi commit'inde 1 eşleşme çıktı. `git show <birleştirme>:config/test.env` anahtarı basıyor. Geri döndürme commit'inin farkı da `-ERISIM_ANAHTARI=ornek-deger` satırını taşıyor. git-show kılavuzu birleştirme commit'lerinin `git diff-tree --cc` biçiminde gösterildiğini söyler (https://git-scm.com/docs/git-show, 23 Aralık 2026).",
+   "oneri": "Komutu düzelt ve boş çıktının anlamını söyle: \"Depoyu okuyabilen herkes anahtarı, birleştirmenin getirdiği commit'te (`git show <commit>`) ya da dosyanın o anki hâlinde (`git show 4021fbd:<yol>`) görebilir. `git show 4021fbd` ise yalnız başlık basar; bu, anahtarın geçmişte olmadığını göstermez.\" Geri döndürme commit'inin anahtarı eksi satır olarak bir kez daha yazdığını da söyle. Arama için `git log --oneline -- <dosya yolu>` yeter: dal silinmişken de iki commit'i buldu (devam/deney/guvenlik-008/cikti/deney-p.txt) ve anahtarı komut satırına yazdırmıyor. Okurun öğrendiği komut yanlıştı; revizyon notu gerekir."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "yuksek",
+   "yer": "Paylaşılmış geçmişte geri almak; aynı kural Karar kartı'nda koşulsuz",
+   "alinti": "Dal sonradan yeni commit'lerle düzeltildiyse, önce geri döndürme geri alınır, sonra düzeltme birleştirilir.",
+   "sorun": "Yalnız bir durum anlatılıyor, kart da onu genel kural yapıyor (\"Geri döndürülen birleştirme yeniden istenirse geri döndürme geri döndürülür\"). Kararı belirleyen, dalın commit'lerinin hâlâ `main`'in atası olup olmadığı. Dal geri döndürmeden sonra rebase ya da `--amend` ile baştan yazıldıysa commit'ler yenidir, Git onları birleşmemiş sayar ve düz birleştirme yeter. Kuralı ezberleyen okur bu durumda geri döndürmeyi de geri alır; aynı değişiklik iki yoldan gelir ve çatışır. Dalı baştan yazmayı önceki yazı rebase ile, bu yazı `--amend` ile öğretti, yani okurun karşısına asıl bu çıkacak. Kısa tanıtım da \"ne zaman gerek olduğunu kurar\" diye söz veriyor.",
+   "kanit": "Yazının kaynağı iki durumu açıkça ayırır: üstüne düzeltme eklenen dalda geri döndürme geri döndürülür; baştan kurulan dal başka bir şey yapılmadan yeniden birleştirilir. Aynı belge, geri döndürmeyi geri döndürmenin düşünmeden yapılmamasını söyler (https://github.com/git/git/blob/v2.56.0/Documentation/howto/revert-a-faulty-merge.adoc). Deney (devam/deney/guvenlik-008/cikti/deney-f.txt): F5, dala commit eklenip geri döndürme alınmadan birleştirildi: yalnız yeni dosya geldi, `kdv` \"toplam\" kaldı, Git uyarmadı. F6, `rebase --no-ff` ile yeniden yazılan dal tek birleştirmeyle bütünüyle geldi. F7, yeniden yazılmış dalda önce \"Reapply\" yapıldı: iki dosyada çatışma, çıkış 1; \"Reapply\" olmadan temiz.",
+   "oneri": "Nedeni kuralın önüne koy: birleştirme yalnız `main`'in atası olmayan commit'leri getirir. Sonra iki durumu yan yana ver. Eski commit'ler duruyor, üstüne düzeltme eklendi: önce geri döndürmeyi geri döndür, sonra birleştir. Dal baştan yazıldı: düz birleştir. Hangisinde olduğunu `git log --oneline main..<dal>` söyler; yalnız düzeltme listeleniyorsa birinci, dalın bütün commit'leri listeleniyorsa ikinci durum. Karttaki cümleyi de bu koşulla yaz."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "yuksek",
+   "yer": "Reflog: ulaşılamaz commit'in kaydı (kılavuz sayfası kutusunun cevabı); Karar kartı'nda da `stash` ya da `--keep` diye geçiyor",
+   "alinti": "`git status --short` boş değilse önce `git stash` ya da bir commit",
+   "sorun": "Güvenli diye önerilen tarif bir işi kurtarmıyor: hiç eklenmemiş yeni dosya. `git status --short` onu `??` ile gösterir, ama `git stash` varsayılan olarak almaz ve \"No local changes to save\" der. Arkadaşın aynı yolda bir dosya gönderdiyse ardından gelen `reset --hard origin/main` seninkinin üzerine yazar; uyarmaz ve hiçbir yerde kopya bırakmaz. Cevabın \"üç ayrı şey\" sayımında bu kayıp hiç geçmiyor.",
+   "kanit": "Deney (devam/deney/guvenlik-008/cikti/deney-h.txt, H2), Git 2.55.0: `?? fatura/yuvarla.ts` varken `git stash` \"No local changes to save\" dedi; `git reset --hard origin/main` çıkış 0 verdi, dosyada arkadaşın satırı var, eski içerik hiçbir nesnede yok (0 eşleşme). Aynı durumda `git reset --keep origin/main` dosyanın üzerine yazılacağını söyleyip durdu, çıkış 128. git-reset kılavuzu `--hard` için izlenmeyen dosyaların üzerine yazabileceğini, git-stash kılavuzu izlenmeyen dosyaların `--include-untracked` ile alındığını yazar (https://git-scm.com/docs/git-reset, https://git-scm.com/docs/git-stash).",
+   "oneri": "Tarifi sırasıyla ve tek blokta ver: `git switch main`; `git fetch`; `git log --oneline origin/main..main` (çıktı varsa `git branch yedek`); `git stash -u`; `git reset --keep origin/main`. Bu dizi denendi (devam/deney/guvenlik-008/cikti/deney-i.txt, I1): gönderilmemiş commit, hazırlıktaki sürüm, çalışma ağacındaki sürüm ve izlenmeyen dosya, dördü de kurtuldu; kurtarılacak iş yokken de hatasız geçiyor (deney-n.txt, N3). `-u`'nun izlenmeyen dosyaları da aldığını ve `--keep`'in üzerine yazacağı yerel iş varsa durduğunu birer cümleyle söyle."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "yuksek",
+   "yer": "Reflog: ulaşılamaz commit'in kaydı",
+   "alinti": "Dal squash ile birleştiği için Git onun birleştiğini bilmiyor ve reddediyor",
+   "sorun": "Bu dalda ret haklı ve nedeni squash değil. Dalın ucu `ec788df`, squash'tan yarım saat sonra eklenmiş, `main`'e hiç girmemiş bir commit: `main`'de `kdv` \"toplam\", dalda \"oran-bazinda\". PR squash yerine birleştirme commit'iyle birleşmiş olsaydı da `-d` bu dalı silmezdi. Metin doğru bir uyarıyı \"Git bilmiyor\" diye açıklayıp `-D`'yi olağan gösteriyor. Okur bir sonraki gerçek uyarıyı da yanlış alarm sayar.",
+   "kanit": "Deney (devam/deney/guvenlik-008/cikti/deney-h.txt, H1): `git diff main feature/fatura-pdf` `kdv` satırında fark gösteriyor. Squash'a giren son commit `3bfd1a1`'in ağacı ise `main`'inkiyle aynı (90c95de); ona açılan ayrı bir dalda `-d` yine reddetti, çünkü commit `main`'in atası değil (`--is-ancestor` 1). Birleştirme yazısı da olayı böyle anlatıyor: PR 14.00'te squash ile birleşti, geliştirici aynı dalda sürdürüp 14.30'da `ec788df`'i gönderdi, sonra onu `b2dff87` olarak yeni dala taşıdı.",
+   "oneri": "Reddi doğru nedeniyle anlat: `git log --oneline main..feature/fatura-pdf` dört commit listeler ve en üstteki `ec788df`'in değişikliği `main`'de yok; `b2dff87` olarak yeni dalda duruyor. `-D` ancak bu bilindiği için verilebilir. Squash'ın gerçek yanlış alarmını göstermek istersen bir cümleyle `3bfd1a1`'i kullan: dosyalar birebir aynı olduğu hâlde `-d` orada da reddeder. Çıktı değişmez, yalnız açıklama değişir."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Geri al, ama neyi?",
+   "alinti": "incelenmemiş bir commit de paylaşılmış dalda kalmamalı",
+   "sorun": "Girişte konan ölçütü yazının kendi çözümü sağlamıyor. Geri döndürmeden sonra incelenmemiş commit'ler `main`'in geçmişinde kalır; kalkan, dalın ucundaki etkileridir. Ölçütü ciddiye alan okur \"o hâlde geri sarmak gerekir\" sonucuna varır, yani yazının yasakladığı yola.",
+   "kanit": "Yazının kendi çıktısı: geri döndürmeden sonra \"dalın ucu main'in atası mı: 0\". Deney (devam/deney/guvenlik-008/cikti/deney-m.txt, M3): geri döndürmenin ardından `git log --oneline` iki dal commit'ini de listeliyor, uçta ise yalnız `fatura/pdf.ts` var.",
+   "oneri": "Ölçütü \"incelenmemiş bir değişiklik paylaşılmış dalın ucunda yürürlükte kalmamalı\" diye yaz. Geri döndürmenin sonucunu anlatırken bir cümleyle bağla: commit geçmişte kalır, bir sonraki sürüm onu içermez. Sır, bu rahatlığın geçmediği durumdur; son kutu böylece kendiliğinden yerine oturur."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Geri almanın üç fiili (tablo)",
+   "alinti": "Kayıp yok; değişiklik çalışma ağacında kalır",
+   "sorun": "Dosyanın hazırlıktaki sürümü çalışma ağacındakinden farklıysa (bir sonraki bloğun gösterdiği `MM` durumu) hazırlıktaki sürüm kaybolur; ne dosyada ne günlükte izi kalır. Argümansız `reset` de aynı şeyi sessizce yapar, onun hücresi ise yalnız \"Eski uç reflog'da\" diyor. `stash` satırında da iki koşul eksik: izlenmeyen dosyayı almaz; `pop`, `--index` verilmezse hazırlıktaki ayrı sürümü geri kurmaz.",
+   "kanit": "Deney B2 (devam/deney/guvenlik-008/cikti/deney-b.txt): `MM` iken `git restore --staged` sonrasında hazırlıktaki satır dosyada 0, günlükte 0; yalnız `git fsck --lost-found`'un bulduğu sahipsiz nesnede. H4 (devam/deney/guvenlik-008/cikti/deney-h.txt): `reset --keep HEAD` çıkış 0, `MM` yerine ` M`. G1 (devam/deney/guvenlik-008/cikti/deney-g.txt): `stash pop` sonrası hazırlık sürümü yok, `pop --index` ile var; izlenmeyen dosya stash'e girmiyor.",
+   "oneri": "Hücreyi koşuluyla yaz: \"Çalışma ağacındaki sürüm kalır; hazırlıkta ondan farklı bir sürüm varsa (`MM`) o gider.\" `reset <commit>` hücresine aynı koşulu, `stash` hücresine \"izlenmeyen dosya için `-u`, hazırlıktaki sürüm için `pop --index`\" ekle."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Reflog: ulaşılamaz commit'in kaydı (kılavuz sayfası kutusunun cevabı)",
+   "alinti": "Tarif üç ayrı şeyi siler ve her birinin kaderi başka.",
+   "sorun": "Tarifin adı \"yerel `main` bozulursa\", ama `reset --hard` üzerinde durduğun dalı taşır. Özellik dalındayken çalıştıran kişi `main`'ini düzeltmez; özellik dalını `origin/main`'e sarar ve oradaki gönderilmemiş commit'leri düşürür. Cevap, tarifin en kolay kazasını anmıyor.",
+   "kanit": "Deney B3 (devam/deney/guvenlik-008/cikti/deney-b.txt): tarif `feature/fatura-kdv-oran` üzerinde çalıştırılınca dal `8b452b8`'den `ac8d84d`'ye kaydı, `main` yerinde kaldı; `git add` ile yeni eklenmiş dosya diskten silindi, izlenmeyen dosya kaldı. git-reset kılavuzu da işlemi geçerli dalın ucu üzerinden tanımlar (https://git-scm.com/docs/git-reset).",
+   "oneri": "İlk kayıp olarak bunu yaz ve düzeltilmiş tarifi `git switch main` ile başlat. \"Üç ayrı şey\" sayımını izlenmeyen dosyayla dörde çıkar ya da sayıyı kaldır."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "orta",
+   "yer": "Reflog: ulaşılamaz commit'in kaydı",
+   "alinti": "`git branch -d`, kılavuza göre yalnızca yukarı akış dalına ya da HEAD'e tamamen birleşmiş bir dalı siler.",
+   "sorun": "Cümle doğru, sonucu açılmıyor. Dalın yereldeki uzak izleme kaydı duruyorsa karşılaştırma onunla yapılır, `main` ile değil. O durumda `-d`, `main`'e hiç girmemiş bir dalı da siler ve yalnız bir uyarı basar. Buradaki ret, bir satır önceki `push --delete` bu kaydı da kaldırdığı için geldi. Okur `-d`'yi \"`main`'e girdi mi\" sınavı sanır ve sıradan bir günde beklemediği bir silmeyle karşılaşır.",
+   "kanit": "Deney B1 (devam/deney/guvenlik-008/cikti/deney-b.txt), uzak dal silinmeden: Git, dalın `refs/remotes/origin/feature/fatura-pdf`'e birleştiğini ama HEAD'e birleşmediğini söyleyen bir uyarı bastı ve sildi: \"Deleted branch feature/fatura-pdf (was ec788df).\", çıkış 0. Aynı anda `git merge-base --is-ancestor feature/fatura-pdf main` 1 dönüyor. Deney Q (devam/deney/guvenlik-008/cikti/deney-q.txt): uzak dal başka bir klondan silinmiş, kayıt yerelde kalmışken de `-d` sildi; `fetch --prune`'dan sonra reddetti. Kılavuz: dal yukarı akış dalına, o yoksa HEAD'e bütünüyle birleşmiş olmalı (https://git-scm.com/docs/git-branch).",
+   "oneri": "Kılavuz cümlesinin ardına ekle: \"Burada `push --delete` yereldeki `origin/feature/fatura-pdf` kaydını da kaldırdığı için karşılaştırma HEAD ile yapıldı; kayıt dursaydı `-d` uyarıp silerdi.\" \"`main`'e girdi mi?\" sorusunun aracı `git merge-base --is-ancestor <dal> main`'dir; squash'ta bu soruyu PR kaydı cevaplar."
+  },
+  {
+   "tur": "kaynaksiz_iddia",
+   "onem": "orta",
+   "yer": "Reflog: ulaşılamaz commit'in kaydı (Güvenli karar); Karar kartı'nda \"silinen dal önce PR sayfasından\"",
+   "alinti": "PR sayfası varsa geri yükleme oradan yapılır, çünkü PR'ın gerçekten incelenen son hâlini getirir.",
+   "sorun": "Gerekçe kaynakta yok. Belge yalnız kapanmış bir PR'ın dalının geri yüklenebileceğini söyler; hangi commit'e döneceğini ve onun incelendiğini söylemez. Bu hikâyede fark var, çünkü aynı daldan iki PR açıldı: ilki `3bfd1a1` ile birleşti, sonradan eklenen `ec788df` ikinci PR'a ait. İki sayfa aynı commit'i getirmeyebilir. Denetim için kanıt toplayan okur, PR sayfasına güvenip yanlış ucu saklayabilir. Bir önceki paragraftaki \"o bilgi yalnızca dalın commit'lerinde\" sözü de fazla kesin: PR açıldıysa commit'ler GitHub'da PR'ın kendi ref'inde de duruyor.",
+   "kanit": "GitHub Docs, Deleting and restoring branches in a pull request (23 Aralık 2026): kapanmış PR'ın dalı geri yüklenebilir; commit ya da inceleme hakkında cümle yok. Checking out pull requests locally: PR açılınca değişiklikler GitHub'da saklanır ve `git fetch origin pull/ID/head:DAL_ADI` ile alınır (https://docs.github.com/en/pull-requests/how-tos/review-pull-requests/checking-out-pull-requests-locally). Birleştirme yazısı, satır 251 ve 271: aynı daldan yeni bir PR açılıyor. GitHub'da denenmedi.",
+   "oneri": "Gerekçeyi çıkar ve doğrulamayı iki yola da koy: \"Hangi yoldan gelirse gelsin `git log` ile ucun beklediğin commit olduğuna bak.\" Klonu kalmamış okur için PR'ın kendi ref'ini an: `git fetch origin pull/<numara>/head:<dal>`."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Reflog: ulaşılamaz commit'in kaydı (Seçenekler)",
+   "alinti": "açık bir PR'a bağlı dalın silinemeyeceğini yazar",
+   "sorun": "Anılan sayfa böyle diyor, ama aynı sitenin dal yönetimi sayfası başka anlatıyor: açık PR'ı olan dal, gösterilen uyarı geçilerek silinebilir ve silmek PR'ı kapatır. Okur açık PR'ı dal için bir koruma sanır. Dalı silinmekten koruyan, silmeyi engelleyen dal kuralıdır.",
+   "kanit": "İki ham metin, 23 Aralık 2026. Deleting and restoring branches in a pull request: açık PR'a bağlı dal silinemez. Managing branches within your repository, silme adımları 4: dal en az bir açık PR'a bağlıysa silmek o PR'ları kapatır, uyarıyı okuyup sil (https://docs.github.com/en/pull-requests/how-tos/commit-changes/managing-branches-within-your-repository). About protected branches: kural varsayılan olarak eşleşen dalın silinmesini engeller. GitHub'da denenmedi.",
+   "oneri": "Cümleyi çıkar ya da düzelt: \"PR sayfası açık bir PR'da silme düğmesini göstermez; dal listesinden silmek ise PR'ı kapatır.\" Asıl dersi yanına koy: dalı PR korumaz, silmeyi engelleyen kural korur."
+  },
+  {
+   "tur": "dil",
+   "onem": "orta",
+   "yer": "Zorla push: kira ve içerme",
+   "alinti": "gösterdiği için kira tuttu ve gönderim \"stale info\" ile reddedildi.",
+   "sorun": "Cümle iki satır önceki tanımın tersini söylüyor. Tanıma göre kira tutarsa uzak dal güncellenir; burada uzak dal beklenen yerde değil, yani koşul tutmadı ve ret bu yüzden geldi. Yazının en zor ayrımı bu cümlede kuruluyor. \"Tuttu\"yu \"koşul sağlandı\" diye okuyan için son satırdaki kabul de anlaşılmaz olur.",
+   "kanit": "Blok 7'nin çıktısı: ilk kirada uzak dal `a578de5`'te, yerel kayıt `b2dff87`'de; sonuç \"stale info\", çıkış 1. git-push kılavuzu: uzak ref beklenen değerde değilse `--force-with-lease` gönderimi reddeder (https://git-scm.com/docs/git-push).",
+   "oneri": "\"… gösterdiği için koşul tutmadı ve gönderim \"stale info\" ile reddedildi.\" Ardından ikinci durumu aynı sözcükle kur: getirmeden sonra yerel kayıt da uzak dal da `a578de5`; koşul bu kez tutuyor, oysa geliştirici o commit'e bakmadı."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Zorla push: kira ve içerme",
+   "alinti": "İlk ret uzak depo yazısındaki koruma: uzak dalda geliştiricinin hiç görmediği bir commit var.",
+   "sorun": "Geliştirici zaten ret bekliyordu, çünkü `--amend` tek başına da reddedilir. Beklenen ret ile tehlikeyi haber veren ret arasındaki fark parantezdeki sözcükte: yalnız kendi commit'ini yeniden yazdıysan \"non-fast-forward\", uzakta sende olmayan bir commit varsa \"fetch first\". Metin sonucu doğru söylüyor, nereden okunduğunu söylemiyor. Kazayı baştan önleyecek tek ipucu kaçıyor.",
+   "kanit": "Deney (devam/deney/guvenlik-008/cikti/deney-m.txt): aynı `--amend`, uzakta yeni commit yokken \"(non-fast-forward)\", `b`'nin commit'i varken \"(fetch first)\". Git'in ikinci durumdaki ipucu satırı, uzak depoda yerelde bulunmayan iş olduğunu söylüyor; blok çıktının yalnız ikinci satırını bastığı için görünmüyor. Uzak depo yazısı yalnız \"fetch first\"ü, birleştirme yazısı yalnız \"non-fast-forward\"ı gösteriyor; farkı ikisi de açmıyor.",
+   "oneri": "Dört denemeden önce iki cümle: \"Geliştirici reddi bekliyordu; kendi commit'ini yeniden yazmak \"non-fast-forward\" diye reddedilir. Gelen sözcük ise \"fetch first\": uzakta onun hiç görmediği bir commit var.\""
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Zorla push: kira ve içerme",
+   "alinti": "Gönderim beklendiği gibi reddediliyor ve geliştirici reddi aşmanın yollarını tek tek deniyor.",
+   "sorun": "Bölüm dört denemeyi ve kazadan sonraki kurtarmayı gösteriyor; reddedilen geliştiricinin ne yapması gerektiğini söylemiyor. Okur \"iki bayrağı birlikte kullan\" kuralını alır ve ilk rette yine çaresiz kalır: iki bayrak da reddetti, sonra? Beklenen değeri açıkça yazan biçim de hiç geçmiyor; sürüm yazısı onu kullanıyor.",
+   "kanit": "Deneyler (devam/deney/guvenlik-008/cikti/deney-d.txt, deney-e.txt, deney-c.txt). D1: `git fetch` sonrası `git log HEAD..origin/<dal>` düşecek commit'i yazarıyla listeliyor (`a578de5 gelistirici-b`). D3: `git pull --rebase` arkadaşın commit'ini koruyor, mesaj düzeltmesi düşüyor, zorlamaya gerek kalmıyor. E1: dal `origin/<dal>`'a alınıp mesaj `rebase -i` ile yeniden yazılınca iki bayraklı gönderim geçiyor ve `b`'nin commit'i duruyor. C5 ve D2: `--force-with-lease=<dal>:<commit>` arka plandaki getirmeden etkilenmiyor. git-push kılavuzu da beklenen değeri açıkça yazan biçim dışındakileri hâlâ deneysel sayıyor.",
+   "oneri": "Dört denemeden sonra kısa bir \"ret geldiğinde\" paragrafı yaz: getir; `git log HEAD..origin/<dal>` ile neyin düşeceğine bak; arkadaşının commit'i varsa önce onu dalına al. Zorlamak hâlâ gerekiyorsa gördüğün commit'i beklenen değer olarak yaz. Yalnız mesaj düzeltiyorsan en ucuz yol düzeltmeden vazgeçmek. Uyarı: laboratuvarın `olarak` işlevi sabit tarih yazdığı için iki bayraklı bir kabul örneği orada yanlışlıkla reddedilir (D4). Örneği gerçek saatle kur ya da açık beklenen değeri göster."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Zorla push: kira ve içerme; aynı söz Karar kartı'nda (\"yerelde görülüp bütünleştirildiyse geçer\")",
+   "alinti": "oradaki değişikliğin yerelde gerçekten bütünleştirildiğini şart koşar",
+   "sorun": "Denetim içeriğe bakmaz. Uzak ucun, dalının günlüğündeki kayıtlardan birinden ulaşılabilir olmasına bakar. Bu iki yönde yanıltır. Commit bir kez dalından geçtiyse sonra onu düşürmüş olsan da geçirir. Değişikliği `cherry-pick` ile gerçekten aldıysan kimlik farklı olduğu için reddeder. \"Kendi dalının geçmişine sorar\" sözü de aynı yanılgıyı kuruyor; sorulan yer dalın günlüğü.",
+   "kanit": "Deney C7 (devam/deney/guvenlik-008/cikti/deney-c.txt): `a`, `b`'nin commit'ini dalına alıp sonra düşürdü; iki bayrak birlikte kabul etti ve test dosyası uzak daldan gitti. E2 (devam/deney/guvenlik-008/cikti/deney-e.txt): `cherry-pick` ile alınmış değişiklik \"remote ref updated since checkout\" ile reddedildi. git-push kılavuzu da denetimi, uzak izleme ucunun yerel dalın günlük girdilerinden birinden ulaşılabilirliği diye tanımlar.",
+   "oneri": "\"İkisi birlikte, uzak dalın son getirdiğin yerde olduğunu ve o ucun senin dalından en az bir kez geçtiğini şart koşar. Sonradan düşürdüysen bunu fark etmez.\" \"Geçmişine\" yerine \"günlüğüne\" yaz. Karttaki cümleyi aynı sözle düzelt ve gönderimden önce `git log HEAD..origin/<dal>` bakışını ekle; içeriği gören tek adım o."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Zorla push: kira ve içerme",
+   "alinti": "`push.useForceIfIncludes` ayarı ikinci seçeneği varsayılan yapar.",
+   "sorun": "Ayarın neyi yapmadığı yazılmadığı için okur \"açtım, zorla push'larım artık güvenli\" der. İçerme denetimi yalnız, beklenen değeri yazılmamış `--force-with-lease` ile birlikte çalışır. Düz `--force`'u korumaz.",
+   "kanit": "Deney (devam/deney/guvenlik-008/cikti/deney-c.txt): C3, ayar açıkken `git push --force` kabul edildi ve `b`'nin commit'i düştü. C4, ayar ve `--force-with-lease` birlikte reddetti. C1, tek başına `--force-if-includes` sıradan gönderim gibi davrandı. C2, `--force --force-if-includes` ezdi. git-push kılavuzu seçeneğin tek başına ya da açık beklenen değerle etkisiz olduğunu, `--force`'un ise bu denetimleri kapattığını yazar (https://git-scm.com/docs/git-push).",
+   "oneri": "\"Ayar açıkken `--force-with-lease` yazman iki denetimi birden çalıştırır; `--force` yazarsan ikisi de çalışmaz.\" İstersen altına ayarın kendisini koy: `git config --global push.useForceIfIncludes true`."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "orta",
+   "yer": "Zorla push: kira ve içerme",
+   "alinti": "`--force-if-includes` aradaki boşluğu kapatır. Kılavuza göre uzak izleme dalının ucu",
+   "sorun": "Bilinen borç (ARASTIRMA §29, \"düşük\") kaynağından yeniden doğrulandı; etkisi orada yazılandan büyük. 2.98.0'dan önceki Git, uzak izleme dalının günlüğü boşsa denetimi başlatılmamış bir sayıyla yapıyor. `git clone` bu günlüğü yazmaz. Sonuç: yeni klonladığı depoda var olan bir dalı yeniden yazıp yazının önerdiği komutla gönderen okur, uzakta hiçbir şey değişmemişken \"remote ref updated since checkout\" görür. Mesaj yanlış bir şey söyler ve okuru denetimi bırakıp `--force` yazmaya iter.",
+   "kanit": "Deney K (devam/deney/guvenlik-008/cikti/deney-k.txt), Git 2.55.0: taze klonda 5 denemenin 5'i ret. Aynı klonda uzak izleme günlüğüne eski tarihli tek bir girdi yazılınca kabul. Yalnız kira ya da açık beklenen değer kabul. Önce sıradan bir gönderim yapılmışsa sorun yok; yeni bir şey getirmeyen `fetch` düzeltmiyor. Kaynak: `remote.c`, `is_reachable_in_reflog`: 2.30.0, 2.55.0 ve 2.56.1'de `timestamp_t date;`, 2.98.0'da `= 0`. Düzeltmenin gerekçesi aynı durumu anlatıyor (https://github.com/git/git/commit/c84ed3a0abe901504ddb41e1685ebac7ba1c489c); sürüm notu https://github.com/git/git/blob/v2.98.0/Documentation/RelNotes/2.98.0.adoc. Hata yalnız fazladan ret üretir: kabul için commit'in yerel günlükten ulaşılabilir bulunması her durumda gerekiyor.",
+   "oneri": "Paragrafın sonuna sürüm koşuluyla iki cümle ekle: \"Git 2.98.0'dan önce, yeni klonlanmış bir depoda bu ret boş yere gelebilir. `git log HEAD..origin/<dal>` yalnız kendi eski commit'lerini gösteriyorsa gördüğün ucu yazarak gönder: `git push --force-with-lease=<dal>:<commit>`.\" Kaynakçadaki 2.98.0 sürüm notu satırına bu düzeltmeyi de ekle."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Zorla push: kira ve içerme",
+   "alinti": "Kurtarma için en yakın iz, geliştiricinin kendi klonundaki uzak izleme dalının günlüğü:",
+   "sorun": "Bu izin neden orada olduğu söylenmiyor: arka plandaki getirme commit'i `a`'nın klonuna indirmişti. Kirayı boşa düşüren getirme, kurtarmayı da mümkün kıldı. Geliştirici getirmeden düz `--force` deseydi kendi klonunda ne günlük girdisi ne de commit'in kendisi olurdu. Okur \"zorla push'umun izi hep bende kalır\" diye genelliyor.",
+   "kanit": "Deney C6 (devam/deney/guvenlik-008/cikti/deney-c.txt), getirmeden önce `--force`: `a`'nın uzak izleme günlüğünde yalnız `8023fd7` ve `b2dff87` var; `git cat-file -t a578de5` \"Not a valid object name\" dedi, çıkış 128. Commit yalnız `b`'nin klonunda.",
+   "oneri": "Bloktan sonra iki cümle: \"Bu iz, getirme commit'i indirdiği için var. Getirmeden `--force` denseydi tek kopya `b`'nin klonunda kalırdı; o zaman yapılacak şey `b`'den dalını yeniden göndermesini istemek.\""
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "orta",
+   "yer": "Zorla push: kira ve içerme (Şekil 1'in altı)",
+   "alinti": "ama `b` bir sonraki getirmede uzak izleme dalının yeniden yazıldığını görecek.",
+   "sorun": "Okur `b`'nin kopyasını güvende sanıyor. `b` alışkanlıkla `git pull --rebase` derse kendi test commit'i kendi dalından da düşer. Commit bir zamanlar uzak dalın ucuydu; Git onu artık orada bulamayınca yukarı akışın geri aldığı bir commit sayar ve yeniden uygulamaz. Komut başarıyla biter. Zorla push'un asıl zararı burada: ikinci kopya, sahibinin elinde gürültüsüz gider.",
+   "kanit": "Deney E3 (devam/deney/guvenlik-008/cikti/deney-e.txt), Git 2.55.0: getirme satırında \"(forced update)\", ardından \"Successfully rebased and updated\", çıkış 0; test dosyası yok, commit yalnız `HEAD@{2}`'de. E5: `b`'nin üstünde gönderilmemiş bir commit daha varken yalnız o taşındı, test commit'i yine düştü. E4: `git fetch` ve ardından ayrı `git rebase origin/<dal>` commit'i korudu. git-pull kılavuzu, yukarı akış yeniden yazıldıysa rebase'in yerel olmayan commit'leri atlamak için bu bilgiyi kullandığını; git-rebase kılavuzu `--fork-point`'i anlatır (https://git-scm.com/docs/git-pull, https://git-scm.com/docs/git-rebase).",
+   "oneri": "Şekilden sonraki paragrafa ekle: dalı kullanan kişiye zorla push'tan önce haber verilir; `b` de \"(forced update)\" satırını görünce `git pull --rebase` yerine `git rebase origin/<dal>` derse kendi commit'ini korur (E4). Kuralın nedenini de buraya bağla: başkasının üzerinde çalıştığı dal, kirayla da olsa tek taraflı yeniden yazılmaz."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Zorla push: kira ve içerme; Karar kartı'nda da",
+   "alinti": "zorla push yalnızca kendi dalında ve `--force-with-lease --force-if-includes` ile yapılır; paylaşılmış bir dalda, hele `main`'de, hiç yapılmaz.",
+   "sorun": "Kural, kazanın geçtiği dalı sınıflandırmıyor. `feature/fatura-kdv-oran` hem geliştiricinin \"kendi dalı\" hem de `b` ona gönderdiği için paylaşılmış. Kuralın iki yarısı aynı dala zıt cevap veriyor.",
+   "kanit": "Blok 7: `b` aynı dala 09.00'da gönderiyor, `a` 09.20'de yeniden yazıyor. Birleştirme yazısı, satır 232: başkalarının üzerine iş kurduğu dal yeniden yazılmaz. Ruleset yazısı, satır 353, \"kendi dalın için önerdiğimiz kiralı zorla push\"a gönderme yapıyor; \"kendi dal\"ın tanımı burada yok.",
+   "oneri": "Sınırı kullanımla çiz: \"Kendi dalın, senden başka kimsenin göndermediği ve üzerine iş kurmadığı daldır. Arkadaşın bir commit gönderdiği anda dal paylaşılmıştır; artık üstüne yeni commit eklenerek düzeltilir ya da birlikte kararlaştırılıp yeniden yazılır.\" Karttaki cümleye de bu koşulu koy."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Paylaşılmış geçmişte geri almak (Seçenekler); hüküm ilk kez \"Geri almanın üç fiili\"nde",
+   "alinti": "elinde `main`'de olmayan bir birleştirme bırakır; korunan bir dalda zaten engellenir.",
+   "sorun": "Yazının ana kuralı \"Biri paylaşılmış geçmişte güvenli, öbürü değil\" diye baştan ilan ediliyor, nedeni burada yarım kalıyor. Elinde fazladan bir birleştirme kalması neden sorun olsun? Eksik adım: o kişi ertesi gün kendi commit'ini gönderir, gönderim sıradan bir ileri sarmadır, hiçbir ret gelmez ve geri sarılan birleştirme `main`'e döner. Kart bu riski \"klonunda yaşamaya devam etmesi\" diye anıyor, geri dönüşü söylemiyor.",
+   "kanit": "Deney F1 (devam/deney/guvenlik-008/cikti/deney-f.txt): `main` `ac8d84d`'ye sarılıp zorla gönderildi. Daha önce çekmiş klon `git pull`'da \"Already up to date.\", durumda `[ahead 3]` gördü; sıradaki `git push` `ac8d84d..6486bb4 main -> main` ile geçti ve `4021fbd` uzak `main`'e geri geldi. F2: geri döndürme kullanılınca aynı klonun gönderimi değişikliği geri getirmedi. GitHub'ın hassas veri belgesi aynı yolu, eski klondan `git pull` ve `git push` ile verinin geri gelmesi riski olarak yazar.",
+   "oneri": "Birinci seçeneğin gerekçesini bu adımla tamamla, istersen iki satırlık çıktısıyla. Sonra karşı tarafı kur: geri döndürme yeni bir commit olduğu için herkese sıradan bir `pull` ile ulaşır ve eski klondan gelen sıradan bir gönderim onu geri almaz (F2). \"Üç fiil\" bölümündeki hüküm cümlesine de yarım cümlelik neden ekle."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Paylaşılmış geçmişte geri almak",
+   "alinti": "İnceleme bitip PR onaylandığında dalı yeniden birleştirmek işe yaramaz.",
+   "sorun": "Birkaç paragraf önce PR'ın dolaylı birleştirmeyle birleşmiş göründüğü anlatıldı. Birleşmiş PR yeniden açılamaz, bir daha birleştirilemez. Burada aynı PR hâlâ onay bekliyormuş gibi yazılıyor; son bloğun önkoşulu da \"PR'ın onaylanması\". \"Reapply\" commit'inin incelenmiş olarak nasıl gireceği, yani bölümün asıl derdi, boş kalıyor. Laboratuvar onu da doğrudan `main`'e gönderiyor.",
+   "kanit": "GitHub Docs, Pull request merges, Indirect merges (https://docs.github.com/en/pull-requests/reference/pull-request-merges, 23 Aralık 2026): commit'ler tabandan ulaşılır olunca PR birleşmiş işaretlenir. GitHub'ın komut satırı aracı birleşmiş PR'ı yeniden açmayı reddediyor (https://github.com/cli/cli/blob/trunk/pkg/cmd/pr/reopen/reopen.go, satır 67). Reverting a pull request belgesi de geri döndürmeyi yeni bir PR olarak açıyor ve onun birleştirilmesini ayrı adım sayıyor.",
+   "oneri": "Akışı açık yaz: eski PR birleşmiş görünür ve kapanmıştır; \"Reapply\" commit'i ayrı bir dalda yapılır, yeni bir PR olarak incelenir. Bloğun önkoşulunu \"yeni PR'ın onayı\" yap ve yerel deneyin PR adımını atladığını bir cümleyle söyle."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Sırada ne var",
+   "alinti": "Bu yazıdaki kazaların hepsi bir komutla geri alındı ama hepsi aynı kapıdan girdi",
+   "sorun": "İki yarısı da yazının kendi bulgularıyla çelişiyor. Taslak satır hiçbir komutla geri gelmedi; yazının en önemli derslerinden biri buydu. Ayrık HEAD'de kalan commit, `reset --hard` ve silinen dal da \"incelenmeden paylaşılmış dala ulaşan değişiklik\" ya da \"yeniden yazılan paylaşılmış dal\" değil; kişinin kendi klonundaki kazalar. Genelleme sonraki yazıya köprü kurmak için zorlanmış.",
+   "kanit": "Yazının kendisi: \"Commit'in kendisi kaybolmadı; taslak satır kayboldu.\" ve yalnız çalışma ağacında duran değişikliğin hiçbir kopyası olmadığını söyleyen cümle. GitHub akışı yazısı (satır 23) aynı genellemeyle açılıyor: kazalar \"aynı kapıdan girmişti\".",
+   "oneri": "Ayrımı doğru kur: kendi klonundaki kazaları günlük ve sık commit karşılar. Paylaşılmış dala dokunan iki kaza, zorla push ile incelenmeden giren birleştirme, aynı yerden girdi ve onları önlemenin yeri akıştır. Sonraki yazının ilk cümlesi de aynı düzeltmeyi ister (\"son iki kazası\"); ana oturuma not."
+  },
+  {
+   "tur": "kod_kusuru",
+   "onem": "orta",
+   "yer": "Geri al, ama neyi? (kurulum bloğunun başlığı); etkisi Zorla push: kira ve içerme bloğunda",
+   "alinti": "Nerede: boş bir geçici klasör; Git Bash, macOS ya da Linux kabuğu",
+   "sorun": "Bilinen borç (ARASTIRMA §29) yeniden doğrulandı; bu yazıda etkisi boş basılan çıkış kodundan ibaret değil. macOS'un varsayılan kabuğu zsh, etkileşimli kullanımda `#` ile başlayan açıklamayı yorum saymaz. Zorla push bloğundaki `git fetch -q` satırı, yanındaki açıklamayı argüman olarak alıp başarısız olur. Getirme olmayınca kaza da olmaz: son satır yazının dediğinin tersine reddedilir. Dört blokta yorum satırlarındaki kesme işareti tek sayıda; kabuk orada kapanış tırnağı bekler.",
+   "kanit": "zsh kılavuzu: INTERACTIVE_COMMENTS yalnız ksh ve sh öykünmesinde varsayılan açık (https://zsh.sourceforge.io/Doc/Release/Options.html); dizi `pipestatus` adıyla geçer (https://zsh.sourceforge.io/Doc/Release/Parameters.html). Apple Destek: macOS Catalina'dan beri varsayılan kabuk zsh (https://support.apple.com/en-us/102360). Bu makinede zsh yok; satırın argümanlı hâli Git Bash'te canlandırıldı (devam/deney/guvenlik-008/cikti/deney-l.txt, L2): getirme çıkış 128, sonraki iki gönderim de \"stale info\", uzak dal `a578de5`'te kaldı. Kesme işareti tek sayıda olan bloklar: 2, 9, 10 ve 11.",
+   "oneri": "Kurulum başlığına \"macOS'ta önce `bash` yaz\" koşulunu ekle. Sonraki bloklar aynı kabukta sürdüğü için başka değişiklik gerekmez."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Kısa tanıtım (frontmatter, `summary`)",
+   "alinti": "Aynı deney deposunda bir sabahın kazalarını geri alır: reset biçimlerinin üç alana etkisi",
+   "sorun": "78 kelime; bölümleri tek tek sayıyor ve cevapları veriyor. Yazı listesinde okunan bu metin yazının sorusunu göstermiyor.",
+   "kanit": "Sayım: 78 kelime. Yazar rehberi bir iki cümle, yaklaşık 20–45 kelime ister; cevap ve sayı istemez.",
+   "oneri": "Örnek, 39 kelime: \"Bir sabahta beş kaza: geri sarılan commit, dalı olmayan commit, silinen dal, arkadaşının işini düşüren zorla push ve main'e kaçan birleştirme. Hangisi hangi komutla geri gelir, hangisi hiç gelmez ve paylaşılmış bir dalda geri almak neden başka bir iştir?\""
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Geri al, ama neyi?",
+   "alinti": "Saldırganın yeteneği, depoya yazma yetkisi olan herhangi bir hesap, ele geçirilmiş ya da yalnızca yanılan.",
+   "sorun": "Yetenek diye bir hesap sayılıyor, yanılan kişi de saldırgan yapılıyor. Bu yazıdaki kazaların hepsini iyi niyetli iki geliştirici yapıyor; kalıp cümle hikâyeye oturmuyor.",
+   "kanit": "Metnin kendisi: beş kazanın hiçbirinde saldırgan yok; yalnız son kutudaki sır başkasının eline geçebilir.",
+   "oneri": "\"Zararı, depoya yazabilen herhangi bir hesap verebilir. Ele geçirilmiş olması gerekmez; bu sabahki kazaların hepsini iyi niyetli iki kişi yapıyor.\""
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Geri al, ama neyi?",
+   "alinti": "GitHub'ın belgesi zorla push için bunu açıkça yazar: bir dalı silmek ya da bir PR'da onaylanmamış commit'leri göstermesini sağlamak",
+   "sorun": "\"Bunu\"nun neyi gösterdiği belirsiz, \"göstermesini sağlamak\"ın öznesi (dal) düşmüş. Cümle iki kez okunmadan anlaşılmıyor.",
+   "kanit": "GitHub Docs, About protected branches, Allow force pushes: zorla push, bir dalı silmek ya da dalı PR'da onaylanmamış commit'lere yöneltmek için de kullanılabilir (https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches).",
+   "oneri": "\"GitHub'ın belgesi zorla push'un neye yarayabileceğini açıkça yazar: bir dalı silmeye ya da dalı, bir PR'da onaylanmamış commit'lere taşımaya.\""
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Geri al, ama neyi?; Karar kartı'nda da",
+   "alinti": "bir de bir ref'in gösterdiği, yani ulaşılabilir commit'ler ile artık yalnızca yerel bir kayıtta",
+   "sorun": "Bir ref tek bir commit'i gösterir; ulaşılabilir olanlar o commit ve bütün atalarıdır. Git'in zihinsel modelini kuran yazı terimi böyle tanımladı. Buradaki \"yani\" ikisini eşitliyor.",
+   "kanit": "Git'in zihinsel modeli yazısı, satır 211: bir commit'in bütün ataları o commit'ten ulaşılabilirdir.",
+   "oneri": "\"bir de bir ref'ten geriye yürüyünce varılan, yani ulaşılabilir commit'ler ile …\" Karttaki \"bir ref'in gösterdiği ulaşılabilir commit'ler\" de aynı biçimde düzelsin."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Geri almanın üç fiili",
+   "alinti": "Git'in kılavuzu benzer adlı üç komutu tek cümleyle ayırır.",
+   "sorun": "Kılavuz üç maddede, birkaç cümleyle ayırıyor. Başlık üç fiil diyor, ama Türkçe karşılık yalnız iki tanesine veriliyor; `restore` adsız kalıyor.",
+   "kanit": "git kılavuzu, Reset, restore and revert bölümü: üç madde (https://git-scm.com/docs/git, 23 Aralık 2026).",
+   "oneri": "\"… üç maddede ayırır.\" `restore` için de bir karşılık ver, örneğin dosyayı geri getirme; bölümün sonundaki iki terimlik cümle üç terime çıksın."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Geri almanın üç fiili (tablo)",
+   "alinti": "Uzak dalı ileri sarma olmadan taşır | Başkasının commit'i uzak daldan düşebilir",
+   "sorun": "\"Geri dönüş\" sütununda geri dönüş yolu yok, risk var. `revert` satırındaki \"paylaşılmış dalda doğru araç\" da sütunun sorusuna cevap vermiyor. Tablonun gücü bu tek soruyu her satırda cevaplaması.",
+   "kanit": "Tablonun başlığı: Komut, Neyi değiştirir, Geri dönüş. Öteki satırlar neyin nereden döneceğini söylüyor.",
+   "oneri": "`push --force-with-lease`: \"Düşen commit, onu taşıyan bir klondan yeniden gönderilir\". `revert`: \"Geri döndürme de geri döndürülebilir\"."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "dusuk",
+   "yer": "Reflog: ulaşılamaz commit'in kaydı",
+   "alinti": "Belge commit'i `8820cfa` hiçbir dalda değil ama kayıtta ve içeriği tam olarak commit edildiği hâliyle duruyor",
+   "sorun": "Commit'in kayıtta olduğu gösteriliyor, yanlış reset'i geri almanın komutu hiç verilmiyor. Tablo da üç satırda \"Eski uç reflog'da\" deyip bırakıyor. Bu bloktan sonra okurun soracağı ilk şey \"peki nasıl geri alırım?\" olur.",
+   "kanit": "Deney (devam/deney/guvenlik-008/cikti/deney-l.txt, L1): bloktan sonra `git reset --keep HEAD@{3}` çıkış 0 ile dalı `8820cfa`'ya döndürdü. `ORIG_HEAD` burada işe yaramaz: üç reset art arda geldiği için `ac8d84d`'yi gösteriyor. git-reset kılavuzu, her reset'ten önce geçerli dal ucunun `ORIG_HEAD`'e yazıldığını söyler.",
+   "oneri": "Bir cümle ekle: \"Commit'i geri istiyorsan dalı eski ucuna taşı: `git reset --keep HEAD@{3}`.\" Tek bir reset'in hemen ardından `ORIG_HEAD`'in de aynı commit'i gösterdiği parantezle söylenebilir."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "dusuk",
+   "yer": "Reflog: ulaşılamaz commit'in kaydı",
+   "alinti": "Bu sınır silinen dalda belirleyici oluyor. Dün squash ile birleşen eski fatura dalı sabah uzak depodan silindi",
+   "sorun": "Günlüğün yerel olmasının silinen dalda neyi değiştirdiği söylenmiyor. `ec788df`'in `HEAD@{12}`'de çıkmasının nedeni, commit'in bu klonda yapılmış olması. Aynı aramayı başka bir klonda yapan okur hiçbir şey bulamaz ve \"commit gitmiş\" der.",
+   "kanit": "Deney O1 (devam/deney/guvenlik-008/cikti/deney-o.txt): `b` dalı getirmişti ama üzerinde hiç çalışmamıştı; aynı `git reflog | grep` `a`'da 1, `b`'de 0 satır verdi. `b`'de tek iz uzak izleme kaydıydı; `git fetch --prune` onu da sildi, geriye yalnız `git fsck`'in bulduğu sahipsiz commit kaldı.",
+   "oneri": "\"HEAD'in günlüğü ise o dalda yapılan commit'i hâlâ tutuyor\" cümlesini tamamla: \"çünkü commit bu klonda yapıldı. Aramaya dalı yazan kişinin klonundan başla; dalı yalnız getirmiş bir klonun HEAD günlüğünde bu satır yoktur.\""
+  },
+  {
+   "tur": "kaynaksiz_iddia",
+   "onem": "dusuk",
+   "yer": "Reflog: ulaşılamaz commit'in kaydı",
+   "alinti": "Aynı kayıt, dalı olmayan commit'lerin en sık kaybolduğu yeri de kapsar.",
+   "sorun": "\"En sık\" bir ölçüm iddiası ve kaynağı yok. Cümle ne geleceğini duyuruyor, bir şey öğretmiyor.",
+   "kanit": "Yazının kaynakçasındaki Pro Git 10.7 başka bir şey söylüyor: commit'ler genellikle üzerinde iş olan bir dal zorla silinince ya da dal `--hard` ile geri sarılınca kaybolur (https://git-scm.com/book/en/v2/Git-Internals-Maintenance-and-Data-Recovery, 23 Aralık 2026). git-checkout kılavuzu ayrık HEAD için sıklık vermiyor.",
+   "oneri": "\"Aynı kayıt, hiçbir dalda yapılmamış bir commit'i de kurtarır.\" ya da doğrudan geliştiricinin yaptığıyla başla. Sıklık söylenecekse Pro Git'in saydığı iki neden (dalı zorla silmek, `reset --hard`) yazının öbür iki örneğiyle örtüşüyor."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Reflog: ulaşılamaz commit'in kaydı",
+   "alinti": "XXE kanaryasının eski adayda gerçekten kaldığını görmek için 1.4.0 adayına geçiyor",
+   "sorun": "\"Kalmak\" iki türlü okunuyor: test başarısız oldu ya da kanarya yerinde duruyor. İki 1.4.0 adayı var, hangisi olduğu yalnız blokta. Kanaryanın ne olduğu da hatırlatılmıyor; dört yazı geride kaldı.",
+   "kanit": "Kurulum bloğu: `31ad836` ilk aday, `noent: true` taşıyor; DOCTYPE reddi (`85fdda1`) sonra geliyor. Kanarya, güvenli varsayılanlar yazısında test dosyasına konan tanınabilir metin.",
+   "oneri": "\"XXE'yi yakalayan testin, yamadan önceki ilk 1.4.0 adayında gerçekten başarısız olduğunu görmek için o commit'e geçiyor ve testi orada commit ediyor.\""
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Reflog: ulaşılamaz commit'in kaydı (Seçenekler)",
+   "alinti": "kimliği bilen herkes onu bir işaretçiyle yeniden ulaşılabilir kılabilir",
+   "sorun": "Kimliği bilmek yetmez, commit'in kendisi o klonda durmalı. Deneyde de dal silinmişti; kurtaran, nesnenin `a`'da durması ve kimliğin günlükte yazmasıydı.",
+   "kanit": "Deney C6 (devam/deney/guvenlik-008/cikti/deney-c.txt): commit'i hiç getirmemiş klonda `git cat-file -t a578de5` \"Not a valid object name\" veriyor, çıkış 128.",
+   "oneri": "\"commit hâlâ klonunda duruyorsa ve kimliğini biliyorsan ona yeni bir işaretçi yazman yeter\"."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Zorla push: kira ve içerme",
+   "alinti": "Kılavuz bu tuzağı adıyla anar: beklenen değer verilmeyen `--force-with-lease`",
+   "sorun": "Kılavuz tuzağa bir ad vermiyor, uyarıyor. Okur olmayan bir terimi arar.",
+   "kanit": "git-push kılavuzu, `--force-with-lease` altındaki güvenlik notu: beklenen değer verilmezse, arka planda getirme yapan araçlarla kötü etkileşir (https://git-scm.com/docs/git-push).",
+   "oneri": "\"Kılavuz bu tuzağa karşı uyarır: …\""
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "dusuk",
+   "yer": "Zorla push: kira ve içerme (başlık, blok etiketi, alt metin)",
+   "alinti": "getirmeden sonra kira ve içerme birlikte reddetti",
+   "sorun": "\"Kira\" metinde kalın yazılıp tanımlanıyor. \"İçerme\" başlıkta, blok etiketinde ve şekilde geçiyor, hiçbir yerde tanıtılmıyor; okur `--force-if-includes` ile eşlemeyi kendisi yapıyor.",
+   "kanit": "Yazıdaki kalın terimler tarandı: geri döndürme, geri sarma, reflog, ayrık HEAD, kira, dolaylı birleştirme. \"İçerme\" yok.",
+   "oneri": "`--force-if-includes` paragrafının ilk cümlesinde adını koy: \"Bu boşluğu **içerme** denetimi (`--force-if-includes`) kapatır.\""
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Paylaşılmış geçmişte geri almak (anahtar sızıntısı kutusunun cevabı)",
+   "alinti": "sızan bir sır önce iptal edilir ve döndürülür; çoğu durumda bu yeterlidir",
+   "sorun": "\"Döndürülür\" burada anahtarı yenisiyle değiştirmek anlamında. Aynı kök bu yazıda yirmiden fazla kez \"geri döndürme\" (revert) için kullanılıyor; okur sırrın geri döndürüldüğünü sanabilir. Kaynak da ikisini birden istemiyor.",
+   "kanit": "GitHub Docs, Removing sensitive data from a repository (23 Aralık 2026): önce sır iptal edilir ya da yenilenir; erişimde kullanılamaz hâle gelince geçmişi yeniden yazmaya çoğunlukla gerek kalmaz.",
+   "oneri": "\"sızan bir sır önce iptal edilir ya da yenisiyle değiştirilir; erişim sağlayamaz hâle gelince geçmişi yeniden yazmak çoğu durumda gerekmez\"."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Karar kartı (Kalan risk)",
+   "alinti": "Hazırlık alanına hiç eklenmemiş değişiklik `reset --hard` ya da `clean` ile geri gelmez.",
+   "sorun": "Cümle \"bu komutlar onu geri getirmez\" diye okunuyor; denmek istenen, bu komutların sildiği değişikliğin geri gelmediği. `clean` de ilk ve son kez burada geçiyor, ne yaptığı söylenmiyor.",
+   "kanit": "Yazıda `git clean` yalnız bu satırda. Deney G5 (devam/deney/guvenlik-008/cikti/deney-g.txt): `git clean -f` izlenmeyen dosyayı sildi, geri gelecek kopya kalmadı.",
+   "oneri": "\"`reset --hard`'ın ya da izlenmeyen dosyaları silen `git clean`'in götürdüğü, hiç eklenmemiş değişiklik geri gelmez.\" İzlenmeyen dosya bulgusuyla birlikte işlenirse gövdede de bir yeri olur."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Zorla push: kira ve içerme; Kaynakça",
+   "alinti": "Ekim 2026 itibarıyla korunan dallar herkese açık depolarda GitHub Free ile",
+   "sorun": "İddia hâlâ doğru, tarihi eski. Kaynakçadaki sürüm bilgisi de kaydı: git, git-revert, git-push, git-config, git-checkout, git-cherry-pick, git-merge ve git-branch sayfaları artık Git 2.98.0'da güncellenmiş görünüyor. Tabloda anlatılan `restore` ve `stash` komutlarının kılavuzu kaynakçada yok; Pro Git 10.7 listede ama metinde kullanılmıyor.",
+   "kanit": "23 Aralık 2026'da okunan sayfa altlıkları: git, git-revert, git-push, git-config, git-checkout, git-cherry-pick, git-merge, git-branch 2.98.0; git-reset 2.54.0, git-reflog 2.51.1, git-switch 2.55.0, git-fsck 2.53.0 değişmemiş; git-restore 2.55.0, git-stash 2.98.0. About protected branches: plan koşulu aynı.",
+   "oneri": "\"Aralık 2026 itibarıyla\" yaz. Künyelerde sürümü ve erişim tarihini yenile, git-restore ile git-stash'i ekle. Pro Git 10.7'yi ya metinde kullan (kayıp commit'lerin genel nedenini anlatıyor, \"en sık\" bulgusuna bakın) ya da listeden çıkar."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "dusuk",
+   "yer": "Karar kartı (Üretimde sinyal)",
+   "alinti": "Zorla push'lar ve dal silmeleri görünür tutulur ve sahibine sorulur",
+   "sorun": "Nereden görüleceği yazılmıyor. Sinyali kurmak isteyen okur elinde bir yer adı olmadan kalıyor.",
+   "kanit": "GitHub Docs, Using the activity view to see changes to a repository (23 Aralık 2026): etkinlik görünümü gönderimleri, zorla push'ları, dal oluşturma ve silmeleri hesabıyla listeler, türe göre süzer, her satır için farkı açar (https://docs.github.com/en/repositories/viewing-activity-and-data-for-your-repository/using-the-activity-view-to-see-changes-to-a-repository).",
+   "oneri": "\"GitHub'da deponun etkinlik görünümü (Activity) zorla push'ları ve dal silmelerini kimin yaptığıyla listeler.\""
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Geri almanın üç fiili",
+   "alinti": "Son satırların biri, hata yolunu incelediğimiz yazıdaki kısmi başarısızlık kuralının Git'teki karşılığı",
+   "sorun": "Okur hangi satırdan söz edildiğini tabloda arıyor; cevap ancak iki satır sonra geliyor.",
+   "kanit": "Kastedilen, tablonun sondan ikinci satırı (`--abort`).",
+   "oneri": "\"`--abort` satırı, hata yolunu incelediğimiz yazıdaki kuralın Git'teki karşılığı: …\""
+  }
+ ],
+ "hesaplar": [
+  {
+   "alinti": "b2dff87 (HEAD -> feature/fatura-kdv-oran, origin/feature/fatura-kdv-oran)",
+   "yeniden": "On iki komut bloğu tek kabukta sırayla çalıştırıldı (Git 2.55.0, Windows; ayrı ve boş Git ayarı). On ikisinin çıktısı da yazıdakiyle aynı; tek fark kısaltılmış \"To …/origin.git\" yolu. Çıktılar devam/deney/guvenlik-008/cikti/01.txt–12.txt.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "`HEAD@{3}`, HEAD'in üç hareket önce gösterdiği commit demek.",
+   "yeniden": "Commit, `--soft` reset, `--mixed` reset, `--hard` reset: `HEAD@{0}` son reset, `HEAD@{3}` commit. `git rev-parse --short HEAD@{3}` 8820cfa veriyor.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "`main`'in günlüğünde dört hareket geride bekliyor",
+   "yeniden": "`git reflog show main`: `eacea0f main@{4}`. Aradaki hareketler: rebase, squash commit'i, 8820cfa ve onu geri alan `--soft` reset. Ucu yerinden oynatmayan iki reset yalnız HEAD'in günlüğüne yazılıyor.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "ec788df HEAD@{12}: commit: fatura: KDV'yi oran bazında göster",
+   "yeniden": "Dal silme bloğunda (blok 6) `git reflog | grep -m1` aynı satırı aynı sayıyla verdi. Önceki bloklara HEAD'i oynatan bir komut eklenirse bu sayı kayar.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Tarif üç ayrı şeyi siler",
+   "yeniden": "Gönderilmemiş commit, hazırlıktaki içerik, yalnız çalışma ağacındaki değişiklik: üç. Dördüncüsü eksik: hedefte aynı yolda dosya varsa izlenmeyen dosya da ezilir (H2).",
+   "sonuc": "yanlis"
+  },
+  {
+   "alinti": "Günlük, uzak izleme dalının üç hareketini sırayla veriyor",
+   "yeniden": "Üç girdi: b2dff87 (gönderim), a578de5 (getirme), 8023fd7 (gönderim).",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "incelenmemiş iki commit paylaşılmış main'e girer",
+   "yeniden": "`ac8d84d..4021fbd` arasında 8023fd7, 49e55e1 ve birleştirme commit'i var; incelenmemiş içerik ilk ikisinde.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "aradaki on beş dakikada `main`'i çeken herkesin",
+   "yeniden": "Birleştirme 10.00, geri döndürme 10.15: 15 dakika.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "2 files changed, 2 insertions(+), 1 deletion(-)",
+   "yeniden": "Test dosyası 1 ekleme; `pdf.ts` 1 ekleme 1 silme: 2 ekleme, 1 silme. Geri döndürmede tersi (1 ekleme, 2 silme), \"Reapply\"de yine 2 ve 1; üç çıktı da tutuyor.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Paylaşılmış bir dalın her güncellemesi bir ileri sarmadır",
+   "yeniden": "Laboratuvarda `main` ac8d84d, 4021fbd, a87a8cd, b921466 sırasıyla ilerliyor; üç gönderim de iki noktalı (zorlamasız) satırla geçti.",
+   "sonuc": "dogru"
+  }
+ ],
+ "iddialar": [
+  {
+   "alinti": "`git revert`, başka commit'lerin yaptığı değişiklikleri tersine çeviren yeni bir commit yazar.",
+   "kaynak": "https://git-scm.com/docs/git",
+   "durum": "dogrulandi",
+   "bulgu": "Reset, restore and revert bölümü üç komutu bu ayrımla anlatır. 23 Aralık 2026'da okundu."
+  },
+  {
+   "alinti": "`git restore`, dosyaları hazırlık alanından ya da başka bir commit'ten geri getirir ve dalı güncellemez.",
+   "kaynak": "https://git-scm.com/docs/git",
+   "durum": "dogrulandi",
+   "bulgu": "Aynı bölüm; hazırlık alanını başka bir commit'ten geri getirmek için de kullanılabileceğini ekler, tablodaki `--staged` satırı buna uyuyor."
+  },
+  {
+   "alinti": "birleştirme başladığında commit edilmemiş değişiklik varsa `git merge --abort` eski durumu her zaman kuramaz",
+   "kaynak": "https://git-scm.com/docs/git-merge",
+   "durum": "dogrulandi",
+   "bulgu": "`--abort` maddesi aynı çekinceyi yazar. 23 Aralık 2026'da okundu."
+  },
+  {
+   "alinti": "Pro Git bu biçimi reset'in tek tehlikeli biçimi sayar",
+   "kaynak": "https://git-scm.com/book/en/v2/Git-Tools-Reset-Demystified",
+   "durum": "dogrulandi",
+   "bulgu": "Bölüm 7.7 `--hard`'ı tek tehlikeli biçim sayar, ötekilerin kolayca geri alınacağını söyler. Kaynağın kendisi `MM` durumunu atlıyor: argümansız reset de hazırlıktaki ayrı sürümü geri gelmez biçimde siler (B2)."
+  },
+  {
+   "alinti": "HEAD'in günlüğü buna ek olarak dal değiştirmeleri de tutar",
+   "kaynak": "https://git-scm.com/docs/git-reflog",
+   "durum": "dogrulandi",
+   "bulgu": "Kılavuz HEAD günlüğünün dal değiştirmeleri de kaydettiğini yazar; laboratuvarda `checkout: moving from` satırları görünüyor."
+  },
+  {
+   "alinti": "`git switch --detach` kılavuzun deyişiyle inceleme ve atılabilir denemeler içindir",
+   "kaynak": "https://git-scm.com/docs/git-switch",
+   "durum": "dogrulandi",
+   "bulgu": "`--detach` maddesi bu iki kullanımı sayar ve ayrıntı için git-checkout'taki Detached HEAD bölümüne gönderir."
+  },
+  {
+   "alinti": "kılavuz böyle bir commit'in, bir ref oluşturulmadıkça rutin çöp toplamayla silineceğini yazar",
+   "kaynak": "https://git-scm.com/docs/git-checkout",
+   "durum": "dogrulandi",
+   "bulgu": "Detached HEAD bölümü. 23 Aralık 2026'da okundu."
+  },
+  {
+   "alinti": "`git branch -d`, kılavuza göre yalnızca yukarı akış dalına ya da HEAD'e tamamen birleşmiş bir dalı siler.",
+   "kaynak": "https://git-scm.com/docs/git-branch",
+   "durum": "dogrulandi",
+   "bulgu": "Kılavuz: yukarı akış dalına, o ayarlı değilse HEAD'e birleşmiş olmalı. Sıra önemli; sonucu bosluklar'da."
+  },
+  {
+   "alinti": "kapanmış bir PR'ın dalı \"Restore branch\" ile geri gelir",
+   "kaynak": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-branches-in-your-repository/deleting-and-restoring-branches-in-a-pull-request",
+   "durum": "dogrulandi",
+   "bulgu": "Belge kapanmış bir PR'ın dalının geri yüklenebileceğini ve düğmenin adını verir. 23 Aralık 2026'da okundu."
+  },
+  {
+   "alinti": "birleşmiş ya da kapanmış bir PR'ın dalını silmenin depoda yazma yetkisi istediğini",
+   "kaynak": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-branches-in-your-repository/deleting-and-restoring-branches-in-a-pull-request",
+   "durum": "dogrulandi",
+   "bulgu": "Aynı sayfa, ilk paragraf."
+  },
+  {
+   "alinti": "açık bir PR'a bağlı dalın silinemeyeceğini yazar",
+   "kaynak": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-branches-in-your-repository/deleting-and-restoring-branches-in-a-pull-request ve https://docs.github.com/en/pull-requests/how-tos/commit-changes/managing-branches-within-your-repository",
+   "durum": "dogrulanamadi",
+   "bulgu": "Anılan sayfa böyle yazıyor; dal yönetimi sayfası ise açık PR'ı olan dalın silinebildiğini ve PR'ın kapandığını yazıyor. Belgeler çelişiyor, GitHub'da denenmedi."
+  },
+  {
+   "alinti": "PR'ın gerçekten incelenen son hâlini getirir",
+   "kaynak": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-branches-in-your-repository/deleting-and-restoring-branches-in-a-pull-request",
+   "durum": "dogrulanamadi",
+   "bulgu": "Belge hangi commit'in geri yüklendiğini söylemiyor; inceleme hakkında cümle yok."
+  },
+  {
+   "alinti": "`git fsck --lost-found` onu bulup içeriğini bir dosyaya yazar",
+   "kaynak": "https://git-scm.com/docs/git-fsck",
+   "durum": "dogrulandi",
+   "bulgu": "Kılavuz sahipsiz nesnelerin `.git/lost-found/` altına yazıldığını söyler. Deney G3: hazırlıktaki içerik bulundu, yalnız çalışma ağacındaki bulunamadı; dosya adı yok."
+  },
+  {
+   "alinti": "`--keep` da kullanılabilir: yerel değişikliği olan bir dosyanın üzerine yazılacaksa reset'i durdurur",
+   "kaynak": "https://git-scm.com/docs/git-reset",
+   "durum": "dogrulandi",
+   "bulgu": "Kılavuz ve deney G2: hedefte farklı olan dosyada yerel değişiklik varsa çıkış 128, yoksa değişiklik korunuyor. Hazırlıktaki ayrı sürümü ise o da siler (H4)."
+  },
+  {
+   "alinti": "kılavuz onun uzak depoya commit kaybettirebileceğini açıkça yazar",
+   "kaynak": "https://git-scm.com/docs/git-push",
+   "durum": "dogrulandi",
+   "bulgu": "`--force` maddesi; bütün denetimleri, `--force-with-lease`'inkileri de kapattığını ekler."
+  },
+  {
+   "alinti": "Beklenen değer belirtilmezse kira, yerel uzak izleme dalının gösterdiği commit'tir.",
+   "kaynak": "https://git-scm.com/docs/git-push",
+   "durum": "dogrulandi",
+   "bulgu": "`--force-with-lease` maddesi. Beklenen değeri açıkça yazan biçim dışındakilerin hâlâ deneysel sayıldığını da söyler; metinde yok."
+  },
+  {
+   "alinti": "arka planda `git fetch` çalıştıran her şeyle çok kötü etkileşir",
+   "kaynak": "https://git-scm.com/docs/git-push",
+   "durum": "dogrulandi",
+   "bulgu": "Güvenlik notu; laboratuvar aynı davranışı gösterdi."
+  },
+  {
+   "alinti": "yeniden yazılan yerel dalın günlük girdilerinden birinden ulaşılabilir değilse zorla güncellemeyi reddeder",
+   "kaynak": "https://git-scm.com/docs/git-push",
+   "durum": "dogrulandi",
+   "bulgu": "`--force-if-includes` maddesi. 2.98.0'dan önce uzak izleme günlüğü boşsa boş yere de reddediyor (deney K)."
+  },
+  {
+   "alinti": "`cherry-pick`, kılavuzun tanımıyla var olan bir commit'in getirdiği değişikliği uygulayıp yeni bir commit olarak kaydeder.",
+   "kaynak": "https://git-scm.com/docs/git-cherry-pick",
+   "durum": "dogrulandi",
+   "bulgu": "Tanım aynı. 23 Aralık 2026'da okundu."
+  },
+  {
+   "alinti": "GitHub'da korunan bir dalda zorla push ve silme varsayılan olarak engellidir",
+   "kaynak": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches",
+   "durum": "dogrulandi",
+   "bulgu": "Her dal koruma kuralı varsayılan olarak zorla push'u kapatır ve dalın silinmesini engeller."
+  },
+  {
+   "alinti": "korunan dallar herkese açık depolarda GitHub Free ile, özel depolarda Pro, Team ve Enterprise planlarıyla kullanılabiliyor",
+   "kaynak": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches",
+   "durum": "dogrulandi",
+   "bulgu": "Plan koşulu 23 Aralık 2026'da aynı."
+  },
+  {
+   "alinti": "PR'ın koruma koşulları sağlanmamış olsa bile böyle işaretlendiğini yazar",
+   "kaynak": "https://docs.github.com/en/pull-requests/reference/pull-request-merges",
+   "durum": "dogrulandi",
+   "bulgu": "Indirect merges bölümü; başka bir PR'la ya da varsayılan dala doğrudan gönderimle olabileceğini de yazar."
+  },
+  {
+   "alinti": "sonraki birleştirmeler yalnızca geri döndürülen birleştirmenin atası olmayan commit'lerin değişikliklerini getirir",
+   "kaynak": "https://git-scm.com/docs/git-revert",
+   "durum": "dogrulandi",
+   "bulgu": "`-m` maddesi. Deney F5 ile de görüldü."
+  },
+  {
+   "alinti": "Linus Torvalds ile Junio Hamano'nun bir yazışmasından derlenir ve çözümü adıyla verir",
+   "kaynak": "https://github.com/git/git/blob/v2.56.0/Documentation/howto/revert-a-faulty-merge.adoc",
+   "durum": "dogrulandi",
+   "bulgu": "Derleme ve kişiler doğru. Belge iki durum için iki ayrı çözüm verir; yazı birini aktarıyor."
+  },
+  {
+   "alinti": "Git 2.43'ten beri, bir geri döndürmeyi geri döndüren commit'e varsayılan olarak \"Reapply\" adını veriyor",
+   "kaynak": "https://github.com/git/git/blob/v2.56.0/Documentation/RelNotes/2.43.0.adoc",
+   "durum": "dogrulandi",
+   "bulgu": "Sürüm notu mesajın değiştiğini yazar; `sequencer.c`'de \"Reapply\" 2.43.0'da var, 2.42.0'da yok."
+  },
+  {
+   "alinti": "belgesine göre birleştirme commit'ini geri döndüren yeni bir PR oluşturur ve yazma yetkisi ister",
+   "kaynak": "https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/reverting-a-pull-request",
+   "durum": "dogrulandi",
+   "bulgu": "Belge ayrıca oluşan PR'ın birleştirilmesini son adım sayar."
+  },
+  {
+   "alinti": "PR GitHub'da birleştirilmediyse tek tek commit'leri geri döndürmen gerekebileceğini yazar",
+   "kaynak": "https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/reverting-a-pull-request",
+   "durum": "dogrulandi",
+   "bulgu": "Sayfadaki not."
+  },
+  {
+   "alinti": "depoyu okuyabilen herkes anahtarı `git show 4021fbd` ile görebilir",
+   "kaynak": "https://git-scm.com/docs/git-show",
+   "durum": "yanlis",
+   "bulgu": "Birleştirme commit'inde birleşik fark gösterilir; temiz birleştirmede boş kalır. Çalıştırma: 0 eşleşme."
+  },
+  {
+   "alinti": "verinin klonlarda, çatallarda, önbelleğe alınmış görünümlerde ve ona gönderme yapan PR'larda erişilebilir kalabileceğini",
+   "kaynak": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository",
+   "durum": "dogrulandi",
+   "bulgu": "Üç yer de listede; kimliklerin, imzaların ve kapalı PR farklarının etkilendiği ayrıca yazılı."
+  },
+  {
+   "alinti": "sızan bir sır önce iptal edilir ve döndürülür; çoğu durumda bu yeterlidir",
+   "kaynak": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository",
+   "durum": "dogrulandi",
+   "bulgu": "Kaynak \"iptal et ya da yenile\" der; ikisini birden şart koşmaz."
+  },
+  {
+   "alinti": "bir PR'da onaylanmamış commit'leri göstermesini sağlamak için de kullanılabilir",
+   "kaynak": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches",
+   "durum": "dogrulandi",
+   "bulgu": "Allow force pushes bölümü."
+  }
+ ],
+ "kaliplar": [
+  {
+   "tur": "giris_hatirlatmasi",
+   "yer": "Geri al, ama neyi?",
+   "alinti": "Birleştirmeyi işlediğimiz yazı iki şeyi bilerek açık bıraktı",
+   "karar": "kısalsın",
+   "neden": "Hatırlatma, üç kazayı ve üç hazır cevabı geciktiriyor. Yazı 22 Ekim sabahındaki kazayla başlasın. `eacea0f` zaten reflog bölümünde kapanıyor, orada yarım cümleyle hatırlatmak yeter."
+  },
+  {
+   "tur": "yapay_merak",
+   "yer": "Geri al, ama neyi?",
+   "alinti": "Ekipte üç hazır cevap dolaşıyor",
+   "karar": "kalsın",
+   "neden": "Süs değil: üç cümle okurun gerçekten inandığı şeyler ve her biri bir bölümde sınanıyor."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Geri almanın üç fiili",
+   "alinti": "Bu ayrımın Türkçesi bu yazı boyunca iki terimle taşınacak",
+   "karar": "çıksın",
+   "neden": "Üretim notu gibi duruyor. İki terim doğrudan tanımlanabilir; tanımların kendisi iyi."
+  },
+  {
+   "tur": "kutu",
+   "yer": "Reflog: ulaşılamaz commit'in kaydı",
+   "alinti": "Bu tarif hangi işi kurtarılabilir, hangisini kurtarılamaz biçimde kaybettirir; daha güvenli bir tarif nasıl olur?",
+   "karar": "anlatının içine taşınsın",
+   "neden": "Ekip sayfasındaki tarif gerçek ve okur orada durup düşünür. Ama cevap yazının en çok iş yapan paragrafı; \"iyi cevap\" ve \"zayıf cevap\" notlandırması onu sınava çeviriyor. Tarif, sonuçları ve düzeltilmiş tarif düz anlatıda sırayla gelsin."
+  },
+  {
+   "tur": "kutu",
+   "yer": "Paylaşılmış geçmişte geri almak",
+   "alinti": "revert ettik, anahtar `main`'den çıktı, olay kapandı",
+   "karar": "kalsın",
+   "neden": "Yaygın ve pahalı bir yanılgı; geri döndürmenin geçmediği yeri gösteriyor. Yanlış komut düzelsin, \"iyi cevap\" ve \"zayıf cevap\" cümleleri çıksın."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Zorla push: kira ve içerme",
+   "alinti": "Bu engellerin nasıl kurulduğuna kuralların platforma yazılmasını işlerken döneceğiz.",
+   "karar": "çıksın",
+   "neden": "İleri söz. Korunan dalın bu işi engellediği bir önceki cümlede söylendi; okur başka bir şeye ihtiyaç duymuyor."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Paylaşılmış geçmişte geri almak",
+   "alinti": "Sızan bir sırrın yönetici vakası, makine kimliklerini ve iş akışı güvenliğini işlerken bütünüyle ele alınacak.",
+   "karar": "çıksın",
+   "neden": "Söz verilen yazı yayında yok; \"yönetici vakası\" da okura bir şey demiyor."
+  },
+  {
+   "tur": "gereksiz_tarihce",
+   "yer": "Paylaşılmış geçmişte geri almak",
+   "alinti": "Linus Torvalds ile Junio Hamano'nun bir yazışmasından derlenir",
+   "karar": "kısalsın",
+   "neden": "İki ad kaynakçada var. Yer, belgenin ayırdığı ikinci duruma harcansın."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Karar kartı",
+   "alinti": "yalnız kira kabul eder ve test commit'i düşer",
+   "karar": "kısalsın",
+   "neden": "Negatif test, Varsayım ve Güven sınırı satırları gövdeyi ve girişi neredeyse sözcüğü sözcüğüne yineliyor. Kart kalsın; her satır yapılacak işi söyleyen bir cümleye insin."
+  },
+  {
+   "tur": "sirada_ne_var",
+   "yer": "Sırada ne var",
+   "alinti": "push, PR, inceleme, birleştirme ve dağıtım neden ayrı kararlardır",
+   "karar": "kısalsın",
+   "neden": "Soru listesi sonraki yazının içindekiler tablosu. Yanlış genelleme düzelince tek köprü kalıyor: paylaşılmış dala dokunan iki kazayı kişinin dikkati değil akış önler."
+  }
+ ],
+ "sekiller": [
+  {
+   "ad": "zorla-push-kira.svg",
+   "ogrettigi": "Zorla push'un ne taşıdığını iki panelde gösterir: önce uzak dal ve `a`'nın kaydı arkadaşın commit'inde, `a`'nın dalı ayrı kolda; sonra uzak dal öbür kola geçmiş, düşen commit yalnız `b`'nin klonunda ve `a`'nın günlüğünde kalmış.",
+   "kusur": "Olgusal kusur yok; commit'ler, oklar ve ret sözcükleri laboratuvarla aynı. Koyu temada ve 335 piksel genişlikte okunuyor, alt metin 104 kelime. Küçük pürüz: 09.25 saati yalnız şekilde ve alt metinde, gövdede geçmiyor."
+  }
+ ],
+ "iyi_calisan": [
+  "Üç hazır cevapla kurulan giriş gerilimi (\"`reset --hard` ile geri al\", \"`--force-with-lease` güvenlidir\", \"silinen dal gitmiştir\") ve \"Üçü de yarım doğru\" cümlesi.",
+  "Tablonun ekseni: her komut için önce neyi değiştirdiği, sonra nasıl dönüleceği. İki hücresi düzelecek, eksen bozulmasın.",
+  "`git status --short`'un harfleriyle izlenen üç reset (` M`, `MM`, ` M`, temiz). Fark anlatılmıyor, görünüyor; \"Commit'in kendisi kaybolmadı; taslak satır kayboldu.\" cümlesi yazının en iyi cümlesi.",
+  "`HEAD@{3}` ile commit'in içeriğinin bulunması ve taslağın hiçbir girdide olmaması; hemen ardından `eacea0f`'in `main@{4}`'te çıkıp önceki yazının sorusunu kapatması.",
+  "\"Kurtarmak, kaybolan commit'e yeni bir işaretçi yazmaktan ibaret.\" Bütün kurtarma örneklerini tek fikre bağlıyor.",
+  "Dört gönderim denemesinin sırası: aynı commit için üç ayrı ret sözcüğü, sonra yalnız kiranın kabulü. Arka plandaki getirmenin araya konması kazayı gerçek kılıyor.",
+  "Şekil 1: kazayı ve izin nerede kaldığını sözden kısa anlatıyor.",
+  "`revert -m 1`, \"Already up to date\" ve \"dalın ucu main'in atası mı: 0\" dizisi. Şaşırtan sonucu önce gösterip sonra kılavuzla açıklıyor.",
+  "Reapply bloğunun içerikle doğrulanması (`ls`, `cat`): geri geldiği mesajdan değil dosyadan görülüyor.",
+  "Blok başlıklarındaki dört bilgi (nerede, önkoşul, değişen durum, veri kaybı riski) bu yazıda özellikle işe yarıyor; on iki bloğun çıktısı bugün de birebir tutuyor. Çıktılara ve commit kimliklerine dokunulmasın.",
+  "Olayların Gözlem, Seçenekler, Güvenli karar, Kalan risk sırasıyla anlatılması: okur kararın alternatiflerini görüyor."
+ ],
+ "ozet_notu": {
+  "cekirdek": [
+   "Geri almadan önce neyin değişeceğine bakılır: dosyalar mı, dalın ucu mu, başkalarının da kopyasını taşıdığı geçmiş mi? Aynı niyet, bu üç yerde üç ayrı sonuç verir.",
+   "Commit edilen iş kolay kaybolmaz. Dal kaysa da silinse de commit yerelde durur ve HEAD'in günlüğünde kimliği yazar; kurtarmak ona yeni bir dal açmaktır. Commit edilmemiş taslağın böyle bir kaydı yoktur, `reset --hard` onu geri gelmez biçimde siler.",
+   "Başkalarının çektiği dalda uç geri sarılmaz. Sarılsa bile eski commit'ler onların klonunda kalır ve ilk sıradan gönderimle, hiçbir ret görmeden geri döner. Onun yerine değişikliği tersine çeviren yeni bir commit eklenir; herkese sıradan bir `pull` ile ulaşır.",
+   "Yeniden yazılan dal ancak zorla gönderilir. `--force-with-lease`, uzak dal kayıtlı yerinde mi diye bakar; arka planda çalışan bir `fetch` bu kaydı sen görmeden tazeler ve denetim boşa düşer. `--force-if-includes`, o ucun senin dalından bir kez geçmiş olmasını da ister.",
+   "Geri döndürülen birleştirme geçmişte birleşmiş sayılır. Aynı dalı yeniden birleştirmek \"Already up to date\" der ve hiçbir şey getirmez. Aynı commit'ler isteniyorsa geri döndürmenin kendisi geri döndürülür; dal baştan yazıldıysa commit'ler yeni olduğu için gerekmez."
+  ],
+  "ornek": "KDV dalı. Arkadaşın dala bir test commit'i gönderdi. Sen habersiz, kendi commit mesajını `--amend` ile düzeltip gönderiyorsun; `--force-with-lease` reddediyor, çünkü uzak dal kaydındaki yerde değil. O sırada editörün arka planda `fetch` yapıyor. Aynı komutu yineliyorsun, bu kez geçiyor ve arkadaşının commit'i uzak daldan düşüyor. Değişen tek şey senin kaydındı. Commit bu kez kurtuluyor, çünkü aynı `fetch` onu senin klonuna da indirmişti.",
+  "sinir": "Hiç commit edilmemiş iş, silinmiş bir klondaki tek kopya ve süresi dolmuş günlük geri gelmez. Dalından bir kez geçirip sonra düşürdüğün commit'i içerme denetimi fark etmez. Sızan bir anahtarda geri döndürme hiçbir şeyi kapatmaz: anahtar geçmişte okunur kalır, iptal edilmesi gerekir.",
+  "sonrakine_birak": "Bu kazaların akışla nasıl önlendiği: PR'ın zorunlu olması, inceleme, kod sahipliği, gerekli kontroller ve birleştirme kuyruğu. Özet yalnız geri almayı kursun; platformun zorla push'u engelleyebildiğini söylemek yeter."
+ },
+ "engeller": [
+  "Reflog süresi borcu başka oturumda. Düzeltme metne 2026-12-23'te girmiş; `reflog.h`'ta 2.50.0 ve 2.56.1 değerleri yer değiştirmiş, 2.98.0'da düzelmiş görünüyor. Süre paragraflarına, ayar bloğuna ve karttaki sürelere bulgu yazılmadı.",
+  "GS 9'un \"onay bir insanın baktığını kanıtlar\" borcu başka oturumda; bu yazıda karşılığı yok.",
+  "zsh bu makinede yok. macOS davranışı zsh kılavuzundan okundu, bozulan satır Git Bash'te elle canlandırıldı.",
+  "GitHub'da hiçbir şey denenmedi: \"Restore branch\"ın hangi commit'e döndüğü ve açık PR'ı olan dalın silinmesi yalnız belgelerden okundu; belgeler ikincisinde çelişiyor.",
+  "Git 2.98.0 yerelde kurulmadı. `--force-if-includes` düzeltmesi kaynak koddan, düzeltme commit'inden ve sürüm notundan doğrulandı; hatanın kendisi 2.55.0 ile görüldü.",
+  "Deney betikleri ve çıktıları devam/deney/guvenlik-008/ altında (deney-a.sh – deney-q.sh, cikti/)."
+ ]
+}

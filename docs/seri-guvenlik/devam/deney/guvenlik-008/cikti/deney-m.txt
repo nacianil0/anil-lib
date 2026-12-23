@@ -1,0 +1,24 @@
+=== M1 uzakta yeni bir şey yok
+ ! [rejected]        feature/fatura-kdv-oran -> feature/fatura-kdv-oran (non-fast-forward)
+error: failed to push some refs to '<geçici>/origin.git'
+hint: Updates were rejected because the tip of your current branch is behind
+hint: its remote counterpart. If you want to integrate the remote changes,
+hint: use 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+=== M2 uzakta görülmemiş commit var
+ ! [rejected]        feature/fatura-kdv-oran -> feature/fatura-kdv-oran (fetch first)
+error: failed to push some refs to '<geçici>/origin.git'
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally. This is usually caused by another repository pushing to
+hint: the same ref. If you want to integrate the remote changes, use
+hint: 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+=== M3 geri döndürmeden sonra main'in geçmişi
+1592199 Revert "Merge branch 'feature/fatura-kdv-oran'"
+7b5124a Merge branch 'feature/fatura-kdv-oran'
+a578de5 fatura: KDV için test
+b2dff87 fatura: KDV'yi oran bazında göster
+ac8d84d fatura: PDF şablonu ve KDV satırı
+66098e2 belge: fatura notu
+uçta test dosyası: fatura/pdf.ts 
+BITTI

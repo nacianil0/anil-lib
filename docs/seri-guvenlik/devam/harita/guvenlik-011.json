@@ -1,0 +1,853 @@
+{
+ "seri": "guvenlik",
+ "sira": 11,
+ "slug": "organizasyonda-erisim-roller-takimlar-en-az-yetki",
+ "fikir": "Bir hesabın depodaki rolü, birbirini daraltmayan kaynakların toplamından çıkar; bu yüzden erişimi daraltmak kişiyi bir listeden silmekle bitmez, rolü ayakta tutan her kaynağı ve hesaptan bağımsız her yolu bulup nedenini ve bitiş koşulunu yazmayı gerektirir.",
+ "gecersiz_kilan": "Roller birbirini kapsamıyorsa (Moderate, Enterprise Cloud'un özel depo rolleri) 'en yükseği kalır' yetmez, yetkilerin birleşimi geçerlidir; hesaba bağlı olmayan yollar (deploy anahtarı, kurulu uygulama, klon) ise bu hesaba hiç girmez.",
+ "soru": "Bir GitHub organizasyonunda kim hangi depoyu neden görüp yazabiliyor ve bir hesabı çıkarmak erişimini gerçekten bitiriyor mu?",
+ "cevap": "Rolü beş kaynak üretir (owner, temel yetki, takım, doğrudan erişim, organizasyon rolü) ve en yükseği kalır; tek bir kaynağı silmek çoğu zaman hiçbir şeyi değiştirmez. Önce gereken erişime adı ve nedeni yazılı bir kaynak verilir, sonra herkese yazma veren temel yetki kapatılır; anahtar, dış katkıcı ve dışarıdaki kopyalar üyelikten ayrı listelenir.",
+ "terimler": [
+  {
+   "terim": "depo rolü ve eşik (Read, Triage, Moderate, Write, Maintain, Admin)",
+   "is": "Bir hesabın depoda neye yettiğini belirler; yazının kararları okuma, yazma ve yönetme eşiklerinden geçer.",
+   "kritik": true
+  },
+  {
+   "terim": "görünürlük (public, private, internal)",
+   "is": "Rol verilmeden depoyu kimin okuyabildiğini belirler; özel depoda görmek de role bağlıdır.",
+   "kritik": false
+  },
+  {
+   "terim": "organizasyon sahibi (owner)",
+   "is": "Bütün depolarda Admin olan ve temel yetkiyi, üyeliği değiştiren hesaptır; kod sahibinden ayrı bir kavramdır.",
+   "kritik": true
+  },
+  {
+   "terim": "temel yetki (base permission)",
+   "is": "Bütün üyelere bütün depolarda uygulanan roldür; hem erişim tanımlanmamış deponun varsayılanı hem de bir üyenin altına indirilemediği tabandır.",
+   "kritik": true
+  },
+  {
+   "terim": "takım ve üst takımdan miras",
+   "is": "Rolü kişi yerine işe bağlar; alt takım üst takımın rolünü de alır ve bu rol yalnızca üst takımda düşürülür.",
+   "kritik": true
+  },
+  {
+   "terim": "doğrudan erişim",
+   "is": "Tek bir hesaba tek bir depoda verilen roldür; nedenini kendisi söylemediği için yazılması gerekir.",
+   "kritik": true
+  },
+  {
+   "terim": "organizasyon rolü",
+   "is": "Bir hesaba ya da takıma bugünkü ve sonradan açılacak bütün depolarda birden rol verir.",
+   "kritik": false
+  },
+  {
+   "terim": "etkin rol",
+   "is": "Bütün kaynaklar hesaba katıldıktan sonra kalan en yüksek roldür; hangi kaynaktan geldiğini söylemez.",
+   "kritik": true
+  },
+  {
+   "terim": "özel depo rolü (custom repository role)",
+   "is": "Organizasyonun kendi tanımladığı roldür; ek yetkileri en yüksek rolün yanında kaldığı için 'en yükseği kalır' kuralının sınırını gösterir.",
+   "kritik": false
+  },
+  {
+   "terim": "Mixed roles uyarısı",
+   "is": "Aynı hesaba çelişen roller verildiğinde erişim sayfasında kaynağı gösterir; aynı düzeydeki birden çok kaynağı göstermesi beklenemez.",
+   "kritik": false
+  },
+  {
+   "terim": "denetim kaydı (audit log)",
+   "is": "Organizasyondaki yetki değişikliklerini owner'a gösterir; yalnızca son 180 günü tutar.",
+   "kritik": true
+  },
+  {
+   "terim": "dış katkıcı (outside collaborator)",
+   "is": "Organizasyona üye olmadan bir ya da birkaç depoda rolü olan hesaptır; temel yetki ve takım ona ulaşmaz.",
+   "kritik": true
+  },
+  {
+   "terim": "deploy anahtarı (deploy key)",
+   "is": "Bir hesaba değil tek bir depoya bağlı SSH anahtarıdır; hesap çıkarılınca kapanmaz, özel yarısı kimdeyse o kullanır.",
+   "kritik": true
+  },
+  {
+   "terim": "çatal (fork)",
+   "is": "Deponun başka bir hesapta ya da organizasyonda, kaynağına bağlı duran kopyasıdır; hesaptaki çatal erişimle birlikte silinir.",
+   "kritik": false
+  },
+  {
+   "terim": "sahiplik sürekliliği (ownership continuity)",
+   "is": "Tek owner'a ulaşılamadığında organizasyonun yönetilemez kalmasını önlemek için en az iki owner tutmaktır.",
+   "kritik": false
+  },
+  {
+   "terim": "iki faktörlü kimlik doğrulama (2FA)",
+   "is": "Girişte parolanın yanına ikinci bir kanıt ister; çalınan parolayı durdurur, çalınan token ve anahtarı durdurmaz.",
+   "kritik": true
+  },
+  {
+   "terim": "bitiş koşulu",
+   "is": "Bir erişimin hangi olayda kaldırılacağını önceden yazar; platform tarih tutmadığı için düzenli karşılaştırma bu satıra bakar.",
+   "kritik": true
+  }
+ ],
+ "dayandigi_terimler": [
+  {
+   "terim": "güven sınırı (trust boundary)",
+   "nerede": "GS 1 (adı), GS 3 (yerini bulma ölçütü)"
+  },
+  {
+   "terim": "en az yetki (least privilege)",
+   "nerede": "GS 3 (bir cümlede); başlıkta geçtiği için burada bir yan cümleyle hatırlatılmalı"
+  },
+  {
+   "terim": "yapılandırma katmanı, etkin değer, varsayılan",
+   "nerede": "GS 4"
+  },
+  {
+   "terim": "eksik kararın açık ya da kapalı yöne düşmesi (fail-open, fail-closed)",
+   "nerede": "GS 2"
+  },
+  {
+   "terim": "PR, base ve sayılan onay",
+   "nerede": "GS 9"
+  },
+  {
+   "terim": "kod sahibi ve CODEOWNERS",
+   "nerede": "GS 9"
+  },
+  {
+   "terim": "dal koruması ve yöneticilere tanınan muafiyet",
+   "nerede": "GS 9"
+  },
+  {
+   "terim": "ruleset",
+   "nerede": "GS 9 (adı ve bir yan cümle); ayrıntısı GS 12"
+  },
+  {
+   "terim": "etiket ve v1.4.0'ın taşınması",
+   "nerede": "GS 10"
+  },
+  {
+   "terim": "GitHub Release",
+   "nerede": "GS 10"
+  },
+  {
+   "terim": "sürüm dalı (release/1.4)",
+   "nerede": "GS 10"
+  },
+  {
+   "terim": "klon",
+   "nerede": "GS 5, GS 6"
+  },
+  {
+   "terim": "GitHub Actions ve iş akışı",
+   "nerede": "GS 9"
+  },
+  {
+   "terim": "Actions sırları",
+   "nerede": "acilmamis"
+  },
+  {
+   "terim": "Triage rolü",
+   "nerede": "acilmamis"
+  },
+  {
+   "terim": "SSH anahtarının özel yarısı",
+   "nerede": "acilmamis"
+  },
+  {
+   "terim": "kişisel erişim token'ı",
+   "nerede": "acilmamis"
+  },
+  {
+   "terim": "GraphQL",
+   "nerede": "acilmamis"
+  },
+  {
+   "terim": "çatal ağı (Şekil 2)",
+   "nerede": "acilmamis"
+  },
+  {
+   "terim": "kurumsal hesap, kimlik sağlayıcı ve yönetilen kullanıcı",
+   "nerede": "acilmamis"
+  }
+ ],
+ "gonderme_yapanlar": [
+  {
+   "yazi": "12",
+   "ne_ariyor": "Rollerin toplandığı ve en yükseğinin kaldığı kural ile 'etkin rol' adı; 12, kısıtlayan kuralların ters yönde toplandığını bunun karşısına koyuyor.",
+   "korunacak_yer": "'Kaynaklar toplanır, en yükseği kalır' başlığı, kural cümlesi ve 'etkin rol' tanımı"
+  },
+  {
+   "yazi": "12",
+   "ne_ariyor": "Yazabilen sekiz hesap ve yazma izinli deploy anahtarı; 12'nin saldırgan yeteneği bu listeden kuruluyor.",
+   "korunacak_yer": "'Sekiz hesap, bu kez nedenleriyle' tablosu; sayı ve `sema-esitleme` satırı"
+  },
+  {
+   "yazi": "12",
+   "ne_ariyor": "Erişim listesindeki 'bitiş koşulu'; 12, bypass satırlarının gözden geçirme tarihini buna benzetiyor.",
+   "korunacak_yer": "Tablonun 'Bitiş koşulu' sütunu ve tarihi uygulayanın karşılaştırma olduğu sonucu"
+  },
+  {
+   "yazi": "12",
+   "ne_ariyor": "`platform` takımının tek üyesinin `platform-a` olması; `rapor-botu` ile `sema-esitleme`'nin gece kendi dallarına yazması.",
+   "korunacak_yer": "'Temel yetki' bölümündeki `raporlar` dalı cümlesi, 'Ayrılan hesabın ardından' bölümündeki gece eşitlemesi ve tablodaki `platform` satırı"
+  },
+  {
+   "yazi": "10",
+   "ne_ariyor": "Kapanışında verdiği söz: kim hangi depoyu neden görüp yazabiliyor; roller, takımlar ve temel yetki bu cevabı nasıl üretiyor; erişim en az yetkiye göre nasıl yeniden tasarlanır.",
+   "korunacak_yer": "'Etiketi kim taşıyabilirdi?' bölümündeki soru ve 'Kaynaklar toplanır, en yükseği kalır' bölümü"
+  }
+ ],
+ "gondermeler": [
+  {
+   "hedef": "Tehdit modelleme (GS 3)",
+   "ne_ariyor": "Sınırın, kökenin değiştiği ya da varılan sürecin yetkisinin büyüdüğü geçişte aranması",
+   "hedefte": "var",
+   "not": "Ölçüt GS 3'te neredeyse aynı sözlerle kuruluyor (satır 58)."
+  },
+  {
+   "hedef": "Sürüm yazısı (GS 10)",
+   "ne_ariyor": "Bir kural yoksa yazma yetkisinin etiketi taşımaya da yetmesi; Cuma taşınan ve Pazartesi yerine konan v1.4.0",
+   "hedefte": "var",
+   "not": "Satır 23 ve olay anlatımı; tarihler ve 1.4.1 tutuyor."
+  },
+  {
+   "hedef": "Güvenli varsayılanlar (GS 4)",
+   "ne_ariyor": "Etkin değerin son yazan katmandan gelmesi, kimse yazmadıysa varsayılanın kazanması",
+   "hedefte": "var",
+   "not": "Satır 40."
+  },
+  {
+   "hedef": "Ekip akışı (GS 9)",
+   "ne_ariyor": "Kod sahipliğinin `fatura` takımına yazılması, genel satırın `gelistiriciler`'e ait olması, yazarın kendi PR'ını onaylayamaması",
+   "hedefte": "var",
+   "not": "Aynı yazı dal korumasının yöneticilere varsayılan olarak uygulanmadığını da anlatıyor; deploy anahtarı bulgusu buna yaslanabilir."
+  },
+  {
+   "hedef": "Makine kimlikleri (planlanan GS 13)",
+   "ne_ariyor": "Kişisel token'lar, uygulama yetkileri ve sırların hangi sırayla değiştirileceği",
+   "hedefte": "yok",
+   "not": "Yazı henüz yayımlanmadı; iki yerde ileriye işaret var. Metin okuru orada cevap varmış gibi bekletmemeli."
+  },
+  {
+   "hedef": "Kuralı platforma yazmak (GS 12)",
+   "ne_ariyor": "Hangi işlemin reddedileceği, kuralların nasıl toplandığı, kuralın dışına kimin çıkabildiği",
+   "hedefte": "var",
+   "not": "Üç soru da hedefte cevaplanıyor."
+  }
+ ],
+ "bosluklar": [
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Sekiz hesap, bu kez nedenleriyle",
+   "alinti": "`gelistirici-a`, `gelistirici-e`: fatura kodu ve onayı | `fatura` takımı, Write | takımdan ayrılış",
+   "sorun": "Tablo her geliştiriciye tek kaynak yazıyor. Yazının kendi modeli ise iki kaynak veriyor: hesabın takımı ve üst takım `gelistiriciler`, ikisi de Write. Okur `fatura` takımının rolünü Read'e indirip işin bittiğini sanabilir; bu, yazının baştan beri uyardığı hatanın kendisi. İkinci sonuç: platformun takım listesi `gelistiriciler`'i de döndürür, tabloda o satır olmadığı için 'tabloda olmayan her Write bir bulgudur' kuralı daha ilk karşılaştırmada boşa alarm verir. Karar kartındaki 'bir kaynağı' ölçütü de aynı eksik sayımı taşıyor.",
+   "kanit": "Model 6 Kasım girdisiyle çalıştırıldı (Node 24.22.1): `gelistirici-a write  takım fatura write, takım gelistiriciler write`. Aynı girdide yalnızca `fatura`'nın rolü `read` yapılınca `gelistirici-a write  takım fatura read, takım gelistiriciler write` çıkıyor; a, c ve e'nin etkin rolü değişmiyor. Takımdan ayrılış iki kaynağı birden kapatıyor (`yok`), yani bitiş koşulu doğru, kaynak sütunu eksik.",
+   "oneri": "Tabloya üst takım için ayrı bir satır ekle (neden: CODEOWNERS'ın genel satırı; kaynak: `gelistiriciler`, Write; bitiş: genel satır değişince) ya da kaynak sütununu '`fatura` ve üst takım `gelistiriciler`, Write' yap. Modelin 6 Kasım çıktısını tablonun altına koymak iki kaynağı kendiliğinden gösterir ve 'Aynı durumu modelde görmek için' cümlesindeki beş düzenlemelik tarifin yerini alır. Kartta 'bir kaynağı' yerine 'bütün kaynakları' yaz. Sekiz hesap sayısı ile 'Bitiş koşulu' sütunu değişmesin; sıradaki yazı ikisine de gönderme yapıyor."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Üyeliğe bağlı olmayan iki yol",
+   "alinti": "böyle bir anahtarın depoda Admin erişimi olan bir üyeyle aynı işlemleri yapabildiğini yazar",
+   "sorun": "Yazı anahtarın Admin'e denk olduğunu söyleyip geçiyor, bunun neyi değiştirdiğini söylemiyor. Öteki öncül okurun elinde: ekip akışı yazısı dal korumasının yöneticilere varsayılan olarak uygulanmadığını anlatmıştı, bu yazı da kapanışta 'Admin `main`'e PR'sız push edebilir' diyor. İkisi yan yana gelince taşeronun sunucusu, `destek-a`'nın yapamadığını, yani `main`'e PR'sız yazmayı yapabiliyor olabilir. Okur ise riski yalnızca 'yazmayı sürdüren anahtar' diye öğreniyor. Ayrıca en az yetkiyi savunan yazı, işi her gece dosya göndermek olan bir göreve 6 Kasım tablosunda yine Admin'e denk bir anahtar veriyor ve bu satırın ilkeye uymadığını söylemiyor.",
+   "kanit": "Managing deploy keys, 'Deploy keys' bölümü (https://docs.github.com/en/authentication/connecting-to-github-with-ssh/managing-deploy-keys): yazma izinli anahtar, Admin erişimli bir üyenin yaptığı işlemleri yapabilir; aynı bölüm daha ince yetki için GitHub App önerir. About protected branches (https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches): koruma kuralının kısıtları varsayılan olarak depoda Admin olanlara uygulanmaz. Bu iki cümleyi deploy anahtarı için birleştiren bir belge cümlesi bulunamadı; sonuç çıkarımdır. İzlenebilirlik için ek bilgi: Events that trigger workflows, `push` notu (https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows): deploy anahtarıyla gelen push'ta Actions arayüzü, push eden olarak anahtarı doğrulayan depo yöneticisini gösterir; burada bu kişi `platform-a` olur. Bakılan tarih: 23 Aralık 2026.",
+   "oneri": "Cümlenin ardına sonucu, çıkarım olduğunu belirterek ekle: 'Bir SSH anahtarı depo ayarını değiştiremez; denkliğin Git tarafındaki karşılığı, dal korumasının yöneticilere varsayılan olarak tanıdığı muafiyettir. İki belge cümlesinden çıkardığımız, taşeron sunucusunun `main`'e de PR'sız yazabileceğidir.' Tablodaki anahtar satırına bunun listenin en geniş yetkisi olduğunu, belgenin önerdiği daha dar seçeneğin (GitHub App) makine kimlikleri yazısına kaldığını yaz. `added_by` tuzağının yanına, bu push'ların arayüzde `platform-a` adıyla görüneceği bilgisi bir cümleyle eklenebilir. Bypass'ın ruleset'te nasıl yazıldığına girme; o cevap sıradaki yazının."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Takım, erişimin yazılı nedenidir",
+   "alinti": "Yetki düşürürken bakılacak ilk yer burasıdır, çünkü düşürdüğün kaynak en yüksek kaynak olmayabilir.",
+   "sorun": "Uyarı yalnızca roller çeliştiğinde var. Yazının ana örneğinde `gelistirici-a` üç kaynaktan da Write alıyor; roller aynı olduğu için uyarının çıkmasını gerektiren bir durum yok. Okur uyarının yokluğunu 'tek kaynak var' diye okur ve tam da bu örnekte yanılır.",
+   "kanit": "Managing teams and people with access to your repository, 'About access management for repositories' (https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/managing-repository-settings/managing-teams-and-people-with-access-to-your-repository) ve About custom repository roles (https://docs.github.com/en/enterprise-cloud@latest/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/about-custom-repository-roles): uyarı, kişiye çelişen erişim verildiğinde görünür; aynı düzeydeki birden çok kaynak için bir şey yazmıyor. Yazının model çıktısı: `gelistirici-a write  temel yetki write, takım fatura write, takım gelistiriciler write`. Bakılan tarih: 23 Aralık 2026.",
+   "oneri": "Cümleyi daralt: 'Uyarı roller farklıysa çıkar. `gelistirici-a`'nın üç Write'ı çelişmez, bu yüzden uyarının yokluğu tek kaynak olduğu anlamına gelmez.' Kaynakları tek tek sayan yol olarak kutudaki `permissionSources` sorgusuna gönder. 'Erişimi daraltmak' cümlesini de aynı düzeydeki kaynakları kapsayacak biçimde netleştir: etkin rol, hedefin üstünde kalan her kaynak indirildiğinde düşer."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Sekiz hesap, bu kez nedenleriyle (Kendi organizasyonunda kutusu)",
+   "alinti": "Owner olmayan, bu takımlarda bulunmayan ve depoya adıyla eklenmemiş bir hesabın rolü temel yetkiden ya da bir organizasyon rolünden geliyordur.",
+   "sorun": "Yazının tezi 'bütün kaynakları bul', ama kutudaki hiçbir komut hesabın kaynağını vermiyor. Eleme kuralı takımların üyelerini ve depoya adıyla eklenenleri istiyor; ikisinin de komutu yok. Enterprise Cloud'da kurumsal takımdan gelen erişim de kuralın dışında kalıyor. Gövde `permissionSources` alanını anıyor ama nasıl sorulacağını göstermiyor. Bir pürüz daha var: takım komutu `push` ve `pull` yazar, hesap komutu `write` ve `read`; iki listeyi yan yana koyan okur bunların aynı rol olduğunu bilmeyebilir.",
+   "kanit": "REST 'List repository collaborators' (https://docs.github.com/en/rest/collaborators/collaborators): `role_name` hesaplanmış roldür, `affiliation=direct` süzgeci adıyla eklenenleri ayırır. REST Teams girişi (https://docs.github.com/en/rest/teams/teams): `pull` ve `push`, Read ve Write rollerine karşılık gelir. OpenAPI tanımı (https://raw.githubusercontent.com/github/rest-api-description/main/descriptions/api.github.com/api.github.com.json, `team.access_source`): takımın erişimi `direct`, `organization` ya da `enterprise` kaynaklı olabilir ve alan depo bağlamında döner. GraphQL şeması (https://docs.github.com/public/fpt/schema.docs.graphql): `permissionSources` her kaynak için `roleName` ve `source` verir; `source` Organization, Repository, Team ya da EnterpriseTeam'dir. Kutudaki beş komut, GitHub'a bağlanmadan yerel bir sahte yanıtlayıcıya karşı denendi; jq biçimleri çalışıyor, hiç kullanılmamış anahtarın son sütunu boş geliyor. Önerideki sorgunun jq kısmı da aynı yolla denendi, sorgu canlı bir organizasyonda çalıştırılmadı. Bakılan tarih: 23 Aralık 2026.",
+   "oneri": "Kutuya kaynakları döndüren salt okunur sorguyu ekle:\ngh api graphql --paginate -f org=<organizasyon> -f depo=<depo> -f query='\n  query($org:String!, $depo:String!, $endCursor:String) {\n    repository(owner:$org, name:$depo) {\n      collaborators(first:100, after:$endCursor) {\n        pageInfo { hasNextPage endCursor }\n        edges { node { login } permissionSources { roleName source { __typename ... on Team { slug } ... on EnterpriseTeam { slug } } } }\n      }\n    }\n  }' --jq '.data.repository.collaborators.edges[] | [.node.login, ([.permissionSources[] | \"\\(.source.slug // .source.__typename) \\(.roleName)\"] | join(\", \"))] | @tsv'\nTakım komutuna `.access_source` alanını ve `push` = Write, `pull` = Read notunu ekle. Eleme kuralını bu sorgunun sonucuna bağla: owner'lar ayrıldıktan sonra tek kaynağı Organization olan hesap, rolünü temel yetkiden ya da organizasyon rolünden alıyordur. Yayından önce sorguyu bir test organizasyonunda çalıştır; gereken rol belgede yazmıyor. 148 sözcüklük tek paragrafı kısa bir listeye böl: hesaplar ve kaynakları, takımlar, anahtarlar, organizasyon ayarları, 2FA."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Üyeliğe bağlı olmayan iki yol",
+   "alinti": "Var olan bir üye de dış katkıcıya çevrilebilir; bu, organizasyondan çıkarmakla aynı işlem değildir.",
+   "sorun": "Farkın ne olduğu söylenmiyor. Okur takımdan çıkarmayı, dış katkıcıya çevirmeyi ve organizasyondan çıkarmayı ayırmadan teşhis sorusuna giriyor. Bölümün ilk cümlesi de üyelikle biten kaynak olarak yalnızca temel yetkiyi ve takımı sayıyor; üyeye adıyla verilen rolün üyelikle bitip bitmediği açık kalıyor. Oysa 6 Kasım tablosunda `rapor-botu` tam olarak böyle bir üye.",
+   "kanit": "REST 'Remove an organization member' (https://docs.github.com/en/rest/orgs/members): çıkarılan üye bütün takımlardan düşer ve organizasyonun depolarına hiçbir erişimi kalmaz. Converting an organization member to an outside collaborator (https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-outside-collaborators/converting-an-organization-member-to-an-outside-collaborator): çevrilen üye takımlardan düşer ama doğrudan eklendiği ve eski takımlarıyla ulaştığı depolara erişimi sürer. Takımdan çıkarma, modelde: temel yetki Write iken `gelistirici-a` fatura'dan çıkınca rolü `write` kalıyor. Bakılan tarih: 23 Aralık 2026.",
+   "oneri": "Teşhisten önce küçük bir tablo koy. Takımdan çıkarmak: takım rolü kapanır; temel yetki, doğrudan rol, deploy anahtarı ve klon kalır. Dış katkıcıya çevirmek: takım rolü hesabın kendisine geçer, temel yetki artık uygulanmaz, doğrudan rol, anahtar ve klon kalır. Organizasyondan çıkarmak: üç rol de kapanır, anahtar ve klon kalır. 'Kaynağı kaldırmak ile yetkiyi kaldırmak' ayrımı bu tabloyla kurulur; özet de ona yaslanabilir. Organizasyon rolünün çevirmede ne olduğunu belge yazmıyor, tabloya koyma."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Ayrılan hesabın ardından",
+   "alinti": "Belgeye göre özel deponun o hesaptaki çatalı silinir, bilgisayardaki klon silinmez.",
+   "sorun": "Cümle doğru, liste eksik: çatal başka bir organizasyonda açılmışsa silinmez. Burada taşeron bir firma adına çalışıyor ve anahtarın özel yarısı da firmanın sunucusunda; firmanın kendi organizasyonundaki çatal bu yüzden akla ilk gelecek yol. 'Hesabı çıkarmak hangi yolu kapatır?' diye soran Şekil 2'de de bu yol yok, okur bütün çatalların silindiğini öğreniyor.",
+   "kanit": "GitHub Docs, Forks, 'Important security considerations' (https://docs.github.com/en/pull-requests/reference/forks): başka bir organizasyonda oluşturulmuş çatal, kişinin kaynak depodaki erişimi kaldırılınca silinmez; kaynak organizasyonun owner'ları o çatalı okuyabilir ama silemez. Aynı sayfa, sahibi izin verirse özel deponun GitHub Team kullanan başka bir organizasyona çatallanabildiğini yazar. Removing a member from your organization (https://docs.github.com/en/organizations/managing-membership-in-your-organization/removing-a-member-from-your-organization) da çıkarılan kişinin böyle bir çatala erişiminin sürebileceğini söyler. Bakılan tarih: 23 Aralık 2026.",
+   "oneri": "Kalan riske ekle: 'Çatal firmanın kendi organizasyonunda açıldıysa silinmez; owner onu okuyabilir ama silemez. Ayrılıktan önce çatal listesi de okunur.' Salt okunur komut: `gh api --paginate repos/<organizasyon>/<depo>/forks --jq '.[].full_name'`. Şekil 2'de 'hesaptaki çatal' satırının altına, açık kalan yol olarak 'firmanın organizasyonundaki çatal' eklenmeli; altyazı ve alternatif metin birlikte güncellenir. Forks sayfası kaynakçaya girer."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Temel yetki, kimsenin karar vermediği deponun cevabı",
+   "alinti": "yazma yetkisi olan herkesin o deponun sırlarına okuma erişimi olduğunu da yazar",
+   "sorun": "GitHub kayıtlı bir sırrın değerini geri göstermez. Bunu bilen okur cümleyi ya yanlış bulur ya da yalnızca belge söylediği için kabul eder; yazma yetkisinin nasıl okumaya dönüştüğü anlatılmıyor. Oysa iki karar buna dayanıyor: `destek-a`'nın Write'ının bedeli ve taşeron ayrılınca sırların değiştirilmesi. 'Actions sırları' terimi de seride ilk kez burada, açılmadan geçiyor.",
+   "kanit": "Secure use reference (https://docs.github.com/en/actions/reference/security/secure-use) yalnızca sonucu yazar. Mekanizma üç sayfaya dağılmış. Secrets (https://docs.github.com/en/actions/concepts/security/secrets): Actions bir sırrı ancak iş akışında açıkça kullanılırsa okur. Events that trigger workflows, `push` (https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows): push, varsayılan dala birleşmemiş iş akışlarını da çalıştırır. Workflows (https://docs.github.com/en/actions/concepts/workflows-and-actions/workflows): koşu, olayın geldiği commit'teki iş akışı dosyasını kullanır. Bakılan tarih: 23 Aralık 2026.",
+   "oneri": "Mekanizmayı bir cümleyle ekle: 'Değeri ekranda kimse görmez; ama yazabilen biri, sırrı kullanan bir iş akışını kendi dalına push edebilir ve iş akışı `main`'e birleşmeden çalışır.' Terimi ilk geçtiği yerde aç: deponun iş akışlarına verilen kayıtlı kimlik bilgileri. Taşeron bölümündeki 'bu bizim çıkarımımız' notu da bu cümleye yaslanır. İş akışı güvenliğinin geri kalanı makine kimlikleri yazısına kalsın."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Temel yetki, kimsenin karar vermediği deponun cevabı",
+   "alinti": "yarın açılacak ve kimsenin erişim tanımlamadığı bir deponun üyelere vereceği cevap",
+   "sorun": "Bölüm 'kimse karar vermediyse ne olur' sorusunu depo için soruyor, ayarın kendisi için sormuyor: temel yetkiye hiç dokunulmadıysa değer nedir? Okur kendi organizasyonunun açık mı kapalı mı başladığını bilmeden kararı uygulayamaz. Aynı sessizlik öteki iki yolda da var: belgeye göre yeni organizasyonlarda özel depoyu çatallamak ve deploy anahtarı oluşturmak kapalı gelir, yani okurun durumu organizasyonun yaşına bağlı.",
+   "kanit": "REST 'Update an organization' (https://docs.github.com/en/rest/orgs/orgs): `default_repository_permission` alanının varsayılanı `read`. Setting base permissions (https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/setting-base-permissions-for-an-organization) ise varsayılan Read'i yalnızca herkese açık depolar için yazıyor; iki sayfa özel depoda uyuşmuyor. Managing the forking policy (https://docs.github.com/en/organizations/managing-organization-settings/managing-the-forking-policy-for-your-organization) ve Restricting deploy keys (https://docs.github.com/en/enterprise-cloud@latest/organizations/managing-organization-settings/restricting-deploy-keys-in-your-organization): yeni organizasyonlarda iki izin de kapalı başlar. Aynı REST sayfasındaki 'Get an organization' yanıtı bu ayarları tek çağrıda owner'a döndürür. Bakılan tarih: 23 Aralık 2026.",
+   "oneri": "İki cümle ekle: 'Hiç dokunulmamış bir organizasyonun nereden başladığını tahmin etme; REST belgesi alanın varsayılanını `read` yazar, kurulum sayfası yalnızca herkese açık depolardan söz eder. Değeri oku.' Kutuya salt okunur komutu koy: `gh api orgs/<organizasyon> --jq '{temel: .default_repository_permission, ikiFaktor: .two_factor_requirement_enabled, disDavet: .members_can_invite_outside_collaborators, catal: .members_can_fork_private_repositories, deployAnahtari: .deploy_keys_enabled_for_repositories}'` (owner çalıştırır; jq kısmı yerel sahte yanıtla denendi). Deploy anahtarı kısıtının planını da kesin yazma: kısıt sayfası Enterprise Cloud ve Enterprise Server sürümünde, ama Free ve Team görünümündeki kimlik bilgisi sayfası (https://docs.github.com/en/organizations/managing-programmatic-access-to-your-organization/github-credential-types) aynı ayarı plan anmadan owner'a veriyor."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Kaynaklar toplanır, en yükseği kalır",
+   "alinti": "Maintain | Deponun birleştirme yöntemlerini ayarlamak | | Admin | Erişim vermek, dal koruması ve ruleset'ler",
+   "sorun": "Satır, kaynak tabloda Maintain'le başlayan en kritik yetkiyi atlıyor: korunan dala push. Yazının tehdidi tam da bu, yani `main`'e kimin PR'sız yazabildiği; okur ise Maintain'i zararsız bir ayar rolü sanıyor. Öte yandan 'bu yazının kararları dört eşikten geçiyor' deniyor, ama yazıdaki hiçbir karar Maintain'e dayanmıyor.",
+   "kanit": "Repository roles for an organization, 'Permissions for each role' (https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/repository-roles-for-an-organization): korunan dala push satırı Write'ta kapalı, Maintain ve Admin'de açık; belge bunun ruleset'lerde geçmediğini not eder. About protected branches (https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches) varsayılan muafiyeti yalnızca Admin için yazar; iki sayfa Maintain konusunda aynı şeyi söylemiyor. Bakılan tarih: 23 Aralık 2026.",
+   "oneri": "İki yoldan birini seç: satırı 'Korunan dala push (klasik dal korumasında; ruleset'te geçmez), birleştirme yöntemleri' diye tamamla ya da Maintain'i tablodan çıkarıp cümleyi üç eşiğe indir. Listede adı geçen ama hiç açılmayan Triage'a da bir yan cümle yeter: koda yazmadan issue ve PR düzenlemek."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Karar kartı",
+   "alinti": "denetim kaydında `org.update_default_repository_permission`, `org.add_outside_collaborator`, `repo.add_member` ve `public_key.create`",
+   "sorun": "Karar 'erişim takımla verilir' diyor, sinyal listesi takımdan gelen değişikliği izlemiyor. Bir hesabın `fatura`'ya eklenmesi, bir takıma yeni depo verilmesi ya da bir üyenin owner yapılması bu dört olayın hiçbirini üretmez. Yazının saydığı beş kaynaktan üçü (owner, takım, organizasyon rolü) değiştiği anda görünmüyor, ancak bir sonraki karşılaştırmada çıkıyor.",
+   "kanit": "Audit log events for your organization (https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/audit-log-events-for-your-organization): `org.update_member` owner ile üye arasındaki rol değişimini, `team.add_member` takıma üye eklenmesini, `team.add_repository` ve `team.update_repository_permission` takımın depo erişimini, `organization_role.assign` organizasyon rolü atamasını yazar. Kartta geçen dört olay da sayfada var. Bakılan tarih: 23 Aralık 2026.",
+   "oneri": "Sinyali kaynak sırasıyla yaz ve eksikleri ekle. Owner: `org.update_member`. Temel yetki: `org.update_default_repository_permission`. Takım: `team.add_member`, `team.add_repository`, `team.update_repository_permission`. Doğrudan erişim: `repo.add_member`, `org.add_outside_collaborator`. Organizasyon rolü: `organization_role.assign`. Hesap olmayan yol: `public_key.create`."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "dusuk",
+   "yer": "Üyeliğe bağlı olmayan iki yol",
+   "alinti": "yazma izinli bir deploy anahtarı duruyor; depoya yazabilenler dokuz hesap ve bir anahtar",
+   "sorun": "Sayım tamammış gibi kapanıyor. Depoya kurulu bir GitHub App de kendi izniyle yazabilir ve ne hesap listesinde ne anahtar listesinde görünür. Yazı bu boşluğu ancak karar kartının son cümlesinde söylüyor.",
+   "kanit": "Managing deploy keys, 'GitHub App installation access tokens' (https://docs.github.com/en/authentication/connecting-to-github-with-ssh/managing-deploy-keys): kurulum token'ı kullanıcılardan bağımsızdır ve depo bazında yetki taşır. Bakılan tarih: 23 Aralık 2026.",
+   "oneri": "Cümleyi sınırla: 'bu iki listeden görünen, dokuz hesap ve bir anahtar'. Kurulu uygulamaların ve kişisel token'ların bu sayımda olmadığını burada söyle; kartın son cümlesi kısalır. 'İki yol ise üyeliğe hiç bağlı değildir' cümlesi de 'burada iki tanesi' diye daralmalı."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "dusuk",
+   "yer": "Takım, erişimin yazılı nedenidir",
+   "alinti": "Üçünde de ilk push geçer; fark, bir yıl sonra",
+   "sorun": "Yazının kendi takvimiyle çelişiyor. `gelistirici-e` 2 Kasım'da başlıyor, temel yetki 3 Kasım'da kapanıyor. Temel yetkiye güvenen seçenek ertesi gün kırılır; farkı görmek için bir yıl gerekmez.",
+   "kanit": "Model, `gelistirici-e` hiçbir takımda olmayan bir üye olarak eklenip çalıştırıldı: temel yetki `write` iken rolü `write`, `yok` yapılınca `yok`. Doğrudan ekleme ve takım seçeneklerinde rol iki durumda da `write`.",
+   "oneri": "Cümleyi ayır: 'Üçünde de ilk push geçer. Temel yetkiye güvenen ertesi gün takılır, çünkü ayar 3 Kasım'da kapanıyor. Öteki ikisinin farkı bir yıl sonra, bu hesap neden yazabiliyor sorusunda çıkar.'"
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "dusuk",
+   "yer": "Takım, erişimin yazılı nedenidir",
+   "alinti": "Doğrudan erişim nedenini söylemez, takım üyeliği söyler.",
+   "sorun": "Takım adı nedeni ancak takım tek bir işe karşılık geliyorsa söyler. Yazının tablosu karşı örnek veriyor: `gelistirici-b` Write'ı `entegrasyon` takımından alıyor, nedeni ise '1.4 sürüm dalı'. Bu nedeni takım üyeliği değil, tablo söylüyor.",
+   "kanit": "'Sekiz hesap, bu kez nedenleriyle' tablosundaki `gelistirici-b` satırı; giriş paragrafı da aynı hesabı takıma geçici yardıma gelen güvenlik geliştiricisi diye tanıtıyor.",
+   "oneri": "Cümleyi sınırla: 'Takım üyeliği kalıcı işte nedeni söyler; geçici yardımda nedeni yine listeye sen yazarsın.' Başlık kalabilir."
+  },
+  {
+   "tur": "kaynaksiz_iddia",
+   "onem": "dusuk",
+   "yer": "Zorunlu 2FA kimi tutar, kimi çıkarır?",
+   "alinti": "çalınan bir token ya da deploy anahtarı için ikinci kanıt sorulmaz",
+   "sorun": "İddia doğru, ama kaynakçada dayanağı yok. 2FA'nın neyi korumadığını kuran cümle bu olduğu için kaynağı görünmeli.",
+   "kanit": "Managing bots and service accounts with two-factor authentication (https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-two-factor-authentication-for-your-organization/managing-bots-and-service-accounts-with-two-factor-authentication): 2FA açmak hesabın var olan token'larıyla kimlik doğrulamasını etkilemez. Accessing GitHub using two-factor authentication (https://docs.github.com/en/authentication/securing-your-account-with-two-factor-authentication-2fa/accessing-github-using-two-factor-authentication), komut satırı bölümü: API ve komut satırı token ya da SSH anahtarı kullanır, SSH'ın işleyişi 2FA ile değişmez. Bakılan tarih: 23 Aralık 2026.",
+   "oneri": "Cümle kalsın; iki sayfadan birini kaynakçaya ekle."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "dusuk",
+   "yer": "Zorunlu 2FA kimi tutar, kimi çıkarır?",
+   "alinti": "Onu organizasyonda zorunlu kılmak tek bir onay kutusu gibi duruyor.",
+   "sorun": "Okurun ilk sorusu cevapsız: GitHub 2FA'yı kod gönderenler için zaten zorunlu kılmadı mı? Kıldıysa bu ayar neye yarıyor ve `destek-a`'nın 2FA'sı nasıl kapalı olabiliyor? Ayarı açacak owner'ın önce kendi hesabında 2FA açması gerektiği de yazmıyor.",
+   "kanit": "Requiring two-factor authentication in your organization (https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-two-factor-authentication-for-your-organization/requiring-two-factor-authentication-in-your-organization): GitHub'ın Mart 2023'te başlayan zorunluluğu kod katkısı yapan ve seçilen kullanıcı gruplarına uygulanır, organizasyon ayarını etkilemez; 'Prerequisites' bölümü ayarı açacak kişinin kendi hesabında 2FA ister. Bakılan tarih: 23 Aralık 2026.",
+   "oneri": "Kutudan önce iki cümle ekle: GitHub'ın kendi zorunluluğu kod katkısı yapan hesapları hedefler, organizasyondaki herkesi kapsadığı varsayılamaz. Ayarı açacak owner'ın 2FA'sı açık olmalıdır."
+  },
+  {
+   "tur": "sekil_kusuru",
+   "onem": "dusuk",
+   "yer": "Kaynaklar toplanır, en yükseği kalır (Şekil 1)",
+   "alinti": "üst takım `gelistiriciler`'den gelen kaynak, alt takımların okuna katılmış durumda",
+   "sorun": "Metnin uyardığı eksik şekilde duruyor: Şekil 1'de `gelistiriciler` adı hiç geçmiyor. Metindeki 'üç yol' şekilde iki yol olarak görünüyor ve 6 Kasım tablosu aynı eksik resmi sürdürüyor.",
+   "kanit": "erisim-yollari.svg etiketleri 'fatura takımı: Write' ve 'entegrasyon takımı: Write'. Model aynı hesaplar için üç kaynak yazdırıyor: temel yetki, kendi takımı, `gelistiriciler`.",
+   "oneri": "Ok etiketlerini 'fatura ve gelistiriciler: Write', 'entegrasyon ve gelistiriciler: Write' yap; alternatif metni de güncelle. Metindeki açıklama cümlesi o zaman gereksizleşir."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "dusuk",
+   "yer": "Ayrılan hesabın ardından (Şekil 2)",
+   "alinti": "Hesaptaki çatal, özel deponun kopyası: çatal ağı oku çarpılı, erişim kalkınca çatal silinir.",
+   "sorun": "'Çatal ağı' yalnızca şeklin etiketinde ve alternatif metinde geçiyor, gövdede açılmıyor. Okur oku 'çatal depoya yazar' diye okuyabilir; oysa anlatılmak istenen, çatalın kaynağına bağlı kalması.",
+   "kanit": "Gövdede arandı: terim yalnızca Şekil 2'nin alternatif metninde. Forks, 'Visibility of forks' (https://docs.github.com/en/pull-requests/reference/forks): kaynak depo ve çatalları Git verisini paylaşan bir ağ oluşturur. Bakılan tarih: 23 Aralık 2026.",
+   "oneri": "Etiketi 'kaynağa bağlı kopya' yap ya da çatalı ilk geçtiği yerde bir cümleyle aç: çatal, kaynağıyla Git verisini paylaşan ayrı bir depodur."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Takım, erişimin yazılı nedenidir; Ayrılan hesabın ardından",
+   "alinti": "depolar, roller ve kod sahipliği takımla gelir, takımdan çıkınca takımla gider. Davet yedi gün içinde kabul edilmezse düşer.",
+   "sorun": "Yeni üye ve taşeron vakaları kanıtı, seçenekleri ve kararı tek paragrafa sıkıştırıyor; okur kararı bulmak için paragrafı yeniden okumak zorunda. Davetin süresi gibi kararı değiştirmeyen bir ayrıntı da paragrafın son sözü oluyor.",
+   "kanit": "Sayım: yeni üye paragrafı 111 sözcük ve üç etiket, taşeron paragrafı 144 sözcük ve üç etiket. Karşılaştırma için temel yetki vakası aynı içeriği dört ayrı paragrafta veriyor ve rahat okunuyor.",
+   "oneri": "İki paragrafı da kanıt, seçenek ve karar sınırlarından böl; sıra kalsın, italik etiketler düzyazıya karışsın. Davet süresini çıkar ya da kutudaki öneriye taşı."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Kaynaklar toplanır, en yükseği kalır",
+   "alinti": "belgenin bir sayfası bu rolleri yalnızca Enterprise Cloud'a, öteki Free ve Team'e de yazıyor",
+   "sorun": "Beş kaynağı sayan listenin ortasında plan tutarsızlığı okunuyor; özel depo rolleri de kural kurulmadan önce giriyor. Okur, modeli görmeden iki istisnayı aklında tutmak zorunda kalıyor.",
+   "kanit": "Tutarsızlık gerçek: Permissions of predefined organization roles (https://docs.github.com/en/organizations/managing-peoples-access-to-your-organization-with-roles/permissions-of-predefined-organization-roles) yalnızca Enterprise Cloud'u, Using organization roles (https://docs.github.com/en/organizations/managing-peoples-access-to-your-organization-with-roles/using-organization-roles) Free, Pro, Team, Enterprise Cloud ve Enterprise Server'ı sayıyor. Sorun bilginin yeri. Bakılan tarih: 23 Aralık 2026.",
+   "oneri": "Listede organizasyon rolünün yalnızca işini bırak. Model ve çıktısından sonra 'bu kuralın geçmediği yer' paragrafı aç; Moderate, özel depo rolleri ve plan notu orada birlikte dursun. Yazının geçerlilik sınırı böylece tek yerde kurulur."
+  }
+ ],
+ "hesaplar": [
+  {
+   "alinti": "Hesapların depodaki rolleri tek tek okununca sayı dokuz çıkıyor.",
+   "yeniden": "Beklenen beş hesap + owner, destek çalışanı, bot ve taşeron (dört) = 9. Modelin ilk listesi de dokuz satır.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "temel yetki kaldırılırsa rolü değişenler: destek-a write -> yok rapor-botu write -> yok",
+   "yeniden": "`node erisim.ts` (Node 24.22.1) geçici klasörde çalıştırıldı; çıktının tamamı yazıdaki blokla birebir aynı (diff boş).",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "onu fatura takımından çıkarmak takımdan gelen iki kaynağı siler, temel yetki Write kaldığı için etkin rolü değişmez",
+   "yeniden": "Model, `gelistirici-a` fatura'dan çıkarılarak çalıştırıldı: üç kaynak bire iner (temel yetki), rol `write` kalır.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "temel yetki `write` iken rolü `write` kalır, `yok` iken `yok`'a düşer",
+   "yeniden": "Aynı değişiklik iki TEMEL değeriyle çalıştırıldı: `write` ve `yok`.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Bedeli, yarın onun altına açılacak her takımın da `belge-servisi`'ne yazmasıdır",
+   "yeniden": "Modelde `gelistiriciler` altına bu depoda rolü olmayan bir takım açılıp `destek-a` eklendi: rolü `write`, kaynağı `takım gelistiriciler`.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Yazabilen hesap sayısı dokuzdan sekize indi, yani neredeyse değişmedi.",
+   "yeniden": "9 - 2 (`destek-a`, `taseron-a`) + 1 (`gelistirici-e`) = 8. Tablodaki farklı hesaplar da sekiz.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "sekiz hesapta bir rol kalır, `destek-a`'nın satırında `yok` yazar",
+   "yeniden": "Metindeki beş düzenleme uygulanıp çalıştırıldı: sekiz hesapta rol var, `destek-a` satırı `yok`.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Hayır; dört deponun dördüne de erişimi sürüyor.",
+   "yeniden": "Listedeki depoların birleşimi: belge-servisi, musteri-portali, altyapi, fatura-sablonlari = 4.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "çevirmeden önce depo listesini alır, sonra hesabı üç depodan çıkarır",
+   "yeniden": "4 depo - danışmanlığın süreceği 1 depo = 3.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Dört satır, üç sonuç. `gelistirici-b` için hiçbir şey değişmez.",
+   "yeniden": "Değişmeyen (`gelistirici-b`), üye kalıp erişemeyen (`destek-a`, `gelistirici-d`), çıkarılan (`dagitim-botu`) = 3 sonuç.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Temel yetki üç gündür kapalı, taşeron gitti, yeni üye takımında",
+   "yeniden": "3 Kasım'dan 6 Kasım'a 3 gün. Metindeki bütün gün adları hesaplandı: 27 Ekim Salı, 28 Ekim Çarşamba, 30 Ekim Cuma, 2 Kasım Pazartesi, 3 Kasım Salı, 6 Kasım Cuma doğru.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "ama son 180 günü tutar; ekibin hatırladığı kadarıyla karar iki yıl önce, beş kişiyken verilmiş",
+   "yeniden": "27 Ekim 2026 - 180 gün = 30 Nisan 2026. İki yıl önceki değişiklik kayıtta bulunamaz.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "`-X GET` unutulursa `-f` isteği POST'a çevirir",
+   "yeniden": "gh 2.103.0 yerel bir sahte yanıtlayıcıya karşı çalıştırıldı: `-X GET` ile GET ve `filter` sorgu parametresi, onsuz POST.",
+   "sonuc": "dogru"
+  }
+ ],
+ "iddialar": [
+  {
+   "alinti": "en az erişimden en çoğa altı rol var: Read, Triage, Moderate, Write, Maintain, Admin",
+   "kaynak": "https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/repository-roles-for-an-organization",
+   "durum": "dogrulandi",
+   "bulgu": "Sayfanın ilk listesi rolleri bu sırayla veriyor (23 Aralık 2026)."
+  },
+  {
+   "alinti": "Push, PR birleştirmek, sayılan onay, kod sahibi olmak, Release açmak, Actions sırlarını yazmak",
+   "kaynak": "https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/repository-roles-for-an-organization",
+   "durum": "dogrulandi",
+   "bulgu": "'Permissions for each role' tablosunda altı satır da Write'ta başlıyor (23 Aralık 2026)."
+  },
+  {
+   "alinti": "Maintain | Deponun birleştirme yöntemlerini ayarlamak | | Admin | Erişim vermek, dal koruması ve ruleset'ler",
+   "kaynak": "https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/repository-roles-for-an-organization",
+   "durum": "dogrulandi",
+   "bulgu": "Tabloda birleştirme ayarı Maintain'de, erişim yönetimi ile dal koruması ve ruleset'ler Admin'de başlıyor. Aynı eşikteki 'korunan dala push' satırı yazıda yok (bkz. bosluklar) (23 Aralık 2026)."
+  },
+  {
+   "alinti": "Kasım 2026'da açılan Moderate, issue ve tartışmaları koda yazmadan yönetmek için tasarlanmış",
+   "kaynak": "https://blog.github.com/changelog/2026-10-28-moderate-role-for-github-issues-generally-available/",
+   "durum": "dogrulandi",
+   "bulgu": "28 Ekim 2026 duyurusunun 12 Kasım güncellemesi rolün kullanılabilir olduğunu yazıyor. Rol tablosunda Read'e açık altı satır Moderate'e kapalı (23 Aralık 2026)."
+  },
+  {
+   "alinti": "bütün üyeleri okur ve orada yeni depo varsayılan olarak bu düzeyde açılır",
+   "kaynak": "https://docs.github.com/en/enterprise-cloud@latest/repositories/creating-and-managing-repositories/about-repositories",
+   "durum": "dogrulandi",
+   "bulgu": "'About internal repositories': iç depoyu kurumsal hesabın üyeleri okur; kurumsal hesaba ait organizasyonda yeni deponun varsayılanı iç depodur (23 Aralık 2026)."
+  },
+  {
+   "alinti": "Bir depoda verilen daha yüksek erişim temel yetkiyi geçersiz kılar",
+   "kaynak": "https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/setting-base-permissions-for-an-organization",
+   "durum": "dogrulandi",
+   "bulgu": "'About base permissions' bölümü aynı kuralı yazıyor; temel yetki dış katkıcıya uygulanmıyor (23 Aralık 2026)."
+  },
+  {
+   "alinti": "depo, takım, organizasyon ve kurumsal hesap kaynaklarının hepsi hesaba katıldıktan sonraki en yüksek roldür",
+   "kaynak": "https://docs.github.com/en/rest/collaborators/collaborators",
+   "durum": "dogrulandi",
+   "bulgu": "`role_name` böyle tanımlanıyor; aynı bölüm organizasyondan gelen iznin depodan gelenden bu yanıtta ayırt edilemediğini de yazıyor (23 Aralık 2026)."
+  },
+  {
+   "alinti": "REST API'si bir üyeye temel yetkinin altında bir rol verme isteğini hatayla geri çevirir.",
+   "kaynak": "https://docs.github.com/en/rest/collaborators/collaborators",
+   "durum": "dogrulandi",
+   "bulgu": "'Add a repository collaborator': verilen rol temel yetkiye eşit ya da ondan yüksek olmalı, yoksa istek başarısız olur (23 Aralık 2026)."
+  },
+  {
+   "alinti": "daha düşük bir kaynağın eklediği yetkiler en yüksek rolün yanında kalır",
+   "kaynak": "https://docs.github.com/en/enterprise-cloud@latest/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/about-custom-repository-roles",
+   "durum": "dogrulandi",
+   "bulgu": "Belge rolleri ve yetkileri toplamsal diye tanımlıyor; örneğinde temel yetki Write, özel rolün ek yetkileriyle birlikte geçerli (23 Aralık 2026)."
+  },
+  {
+   "alinti": "API'de kaynakları tek tek döndüren yer GraphQL'deki `permissionSources` alanıdır.",
+   "kaynak": "https://docs.github.com/en/graphql/reference/users",
+   "durum": "dogrulandi",
+   "bulgu": "`RepositoryCollaboratorEdge` altında alan var; her kaynak için rol adı ve kaynağın türü dönüyor. Takımlar için REST'in `access_source` alanı da kaynağı söylüyor (23 Aralık 2026)."
+  },
+  {
+   "alinti": "belgenin bir sayfası bu rolleri yalnızca Enterprise Cloud'a, öteki Free ve Team'e de yazıyor",
+   "kaynak": "https://docs.github.com/en/organizations/managing-peoples-access-to-your-organization-with-roles/using-organization-roles",
+   "durum": "dogrulandi",
+   "bulgu": "İki sayfanın 'Who can use this feature' kutuları gerçekten farklı; öteki sayfa: https://docs.github.com/en/organizations/managing-peoples-access-to-your-organization-with-roles/permissions-of-predefined-organization-roles (23 Aralık 2026)."
+  },
+  {
+   "alinti": "bir hesaba ya da takıma bugünkü ve sonradan açılacak bütün depolar için birden verilen hazır rol",
+   "kaynak": "https://blog.github.com/changelog/2024-07-10-pre-defined-organization-roles-that-grant-access-to-all-repositories/",
+   "durum": "dogrulandi",
+   "bulgu": "10 Temmuz 2024 duyurusu bu rollerin var olan ve sonradan açılan depoların hepsinde geçtiğini yazıyor (23 Aralık 2026)."
+  },
+  {
+   "alinti": "İç depolar da temel yetki kaldırılsa bile üyelere en az okuma düzeyinde açık kalır.",
+   "kaynak": "https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/setting-base-permissions-for-an-organization",
+   "durum": "dogrulandi",
+   "bulgu": "Sayfanın not kutusunda; aynı kutu özel çatalların yetkisinin kendiliğinden güncellenmediğini de yazıyor (23 Aralık 2026)."
+  },
+  {
+   "alinti": "CICD-SEC-2 bütün kullanıcılara temel yetki vermekten kaçınılmasını",
+   "kaynak": "https://owasp.github.io/www-project-top-10-ci-cd-security-risks/CICD-SEC-02-Inadequate-Identity-And-Access-Management",
+   "durum": "dogrulandi",
+   "bulgu": "'Recommendations' listesinde bütün kullanıcılara ve geniş gruplara temel yetki vermekten kaçınma maddesi var (23 Aralık 2026)."
+  },
+  {
+   "alinti": "kaynak kod yönetimi rehberi temel yetkinin kaldırılıp erişimin ihtiyaca göre verilmesini ister",
+   "kaynak": "https://best.openssf.org/SCM-BestPractices/github/organization/default_repository_permission_is_not_none.html",
+   "durum": "dogrulandi",
+   "bulgu": "Kural sayfası varsayılan yetkinin kaldırılmasını ve erişimin gerektikçe verilmesini öneriyor, önemi yüksek. Kaynakça genel sayfaya gidiyor; kural sayfasına bağlanabilir (23 Aralık 2026)."
+  },
+  {
+   "alinti": "OpenSSF rehberi sayıyı en çok üçte tutar (kuralın başlığı üçten az, açıklaması en çok üç diyor).",
+   "kaynak": "https://best.openssf.org/SCM-BestPractices/github/member/organization_has_too_many_admins.html",
+   "durum": "dogrulandi",
+   "bulgu": "Başlık ile açıklama arasındaki tutarsızlık bugün de sürüyor (23 Aralık 2026)."
+  },
+  {
+   "alinti": "OpenSSF rehberi altı ay boyunca hiçbir iş yapmamış üyeyi eskimiş sayar",
+   "kaynak": "https://best.openssf.org/SCM-BestPractices/github/member/stale_member_found.html",
+   "durum": "dogrulandi",
+   "bulgu": "Kural altı ay eylemsiz üyeyi tarif ediyor ve erişiminin kaldırılmasını öneriyor (23 Aralık 2026)."
+  },
+  {
+   "alinti": "yazma yetkisi olan herkesin o deponun sırlarına okuma erişimi olduğunu da yazar",
+   "kaynak": "https://docs.github.com/en/actions/reference/security/secure-use",
+   "durum": "dogrulandi",
+   "bulgu": "'Use secrets for sensitive information' altında yazıyor; nasıl olduğunu açıklamıyor (bkz. bosluklar) (23 Aralık 2026)."
+  },
+  {
+   "alinti": "temel yetki değişikliğini `org.update_default_repository_permission` olayıyla yazar, ama son 180 günü tutar",
+   "kaynak": "https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/reviewing-the-audit-log-for-your-organization",
+   "durum": "dogrulandi",
+   "bulgu": "Kayıt son 180 günü kapsıyor ve yalnızca owner okuyor; ekranda varsayılan olarak son üç ay görünüyor. Olay adı https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/audit-log-events-for-your-organization sayfasında var (23 Aralık 2026)."
+  },
+  {
+   "alinti": "miras alınan yetki alt takımda değil, ancak üst takımda düşürülebilir",
+   "kaynak": "https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/managing-team-access-to-an-organization-repository",
+   "durum": "dogrulandi",
+   "bulgu": "Uyarı kutusu, miras alınan erişimin değişmesi için üst takımın erişiminin değiştirilmesi gerektiğini yazıyor (23 Aralık 2026)."
+  },
+  {
+   "alinti": "üst takımlara yalnızca altlarındaki her üye için güvenli olan yetkilerin verilmesini ister",
+   "kaynak": "https://docs.github.com/en/organizations/organizing-members-into-teams/about-teams",
+   "durum": "dogrulandi",
+   "bulgu": "'Nested teams' bölümünün hazırlık önerisi (23 Aralık 2026)."
+  },
+  {
+   "alinti": "kod sahibi takımın yazma yetkisini kendisi taşıması gerekiyor",
+   "kaynak": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners",
+   "durum": "dogrulandi",
+   "bulgu": "Takımın görünür olması ve açık yazma yetkisi taşıması isteniyor, üyelerin yetkisi olsa bile. Bu sayfa yazının kaynakçasında yok; eklenebilir (23 Aralık 2026)."
+  },
+  {
+   "alinti": "Davet yedi gün içinde kabul edilmezse düşer.",
+   "kaynak": "https://docs.github.com/en/organizations/managing-membership-in-your-organization/inviting-users-to-join-your-organization",
+   "durum": "dogrulandi",
+   "bulgu": "Bekleyen davet yedi gün sonra kendiliğinden düşüyor (23 Aralık 2026)."
+  },
+  {
+   "alinti": "temel yetki ona uygulanmaz ve takıma alınamaz",
+   "kaynak": "https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-outside-collaborators/adding-outside-collaborators-to-repositories-in-your-organization",
+   "durum": "dogrulandi",
+   "bulgu": "Dış katkıcı üye değildir ve takım üyeliği organizasyon üyelerine sınırlıdır; daveti sınırlama Enterprise Cloud'a bağlı (23 Aralık 2026)."
+  },
+  {
+   "alinti": "hem doğrudan eklendiği depolara hem de eski takımları üzerinden ulaştığı depolara erişimini korur",
+   "kaynak": "https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-outside-collaborators/converting-an-organization-member-to-an-outside-collaborator",
+   "durum": "dogrulandi",
+   "bulgu": "Arayüz sayfası iki yolu da sayıyor. REST'in dış katkıcı sayfası hâlâ yalnızca takımla ulaşılan depoları anıyor; teşhisteki erişim takımdan geldiği için sonuç iki metinde de aynı (23 Aralık 2026)."
+  },
+  {
+   "alinti": "böyle bir anahtarın depoda Admin erişimi olan bir üyeyle aynı işlemleri yapabildiğini yazar",
+   "kaynak": "https://docs.github.com/en/authentication/connecting-to-github-with-ssh/managing-deploy-keys",
+   "durum": "dogrulandi",
+   "bulgu": "'Deploy keys' bölümünde yazıyor; hemen ardından daha ince yetki için GitHub App öneriliyor (23 Aralık 2026)."
+  },
+  {
+   "alinti": "Son kullanma tarihi yoktur ve anahtarı ekleyen kişi depodan çıkarıldığında da etkin kalır.",
+   "kaynak": "https://docs.github.com/en/authentication/connecting-to-github-with-ssh/managing-deploy-keys",
+   "durum": "dogrulandi",
+   "bulgu": "İki özellik de sayfanın dezavantajlar listesinde. İstisna: kişisel token'la oluşturulmuş anahtar, o token silinince silinir (REST 'Deploy keys') (23 Aralık 2026)."
+  },
+  {
+   "alinti": "Enterprise Cloud'da owner deploy anahtarlarını bütün organizasyonda kapatabilir; bu, var olan anahtarları da durdurur.",
+   "kaynak": "https://docs.github.com/en/enterprise-cloud@latest/organizations/managing-organization-settings/restricting-deploy-keys-in-your-organization",
+   "durum": "dogrulandi",
+   "bulgu": "Var olan anahtarların durduğu yazıyor. Aynı sayfa yeni organizasyonlarda anahtar oluşturmanın kapalı başladığını da söylüyor, yazı bunu atlıyor. Plan bilgisi belgeler arasında tutarsız (bkz. bosluklar) (23 Aralık 2026)."
+  },
+  {
+   "alinti": "özel deponun o hesaptaki çatalı silinir, bilgisayardaki klon silinmez",
+   "kaynak": "https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-outside-collaborators/removing-an-outside-collaborator-from-an-organization-repository",
+   "durum": "dogrulandi",
+   "bulgu": "Kişinin çatalı için doğru. Başka bir organizasyonda oluşturulmuş çatal silinmiyor: https://docs.github.com/en/pull-requests/reference/forks (23 Aralık 2026)."
+  },
+  {
+   "alinti": "Bir owner kendi rolünü de değiştiremez, bunu başka bir owner yapar.",
+   "kaynak": "https://docs.github.com/en/organizations/managing-peoples-access-to-your-organization-with-roles/maintaining-ownership-continuity-for-your-organization",
+   "durum": "dogrulandi",
+   "bulgu": "Aynı sayfa en az iki owner öneriyor ve tek owner'a ulaşılamazsa projelerin erişilmez kalabileceğini yazıyor (23 Aralık 2026)."
+  },
+  {
+   "alinti": "kurala uymayan dış katkıcılar, bot hesapları dahil, çıkarılır ve depolara erişimi kesilir",
+   "kaynak": "https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-two-factor-authentication-for-your-organization/requiring-two-factor-authentication-in-your-organization",
+   "durum": "dogrulandi",
+   "bulgu": "Uyarı kutusunda; üye ve fatura yöneticisi üyelikte kalır, 2FA açana kadar erişemez. Çıkarılan dış katkıcı özel çatallarını da kaybeder (23 Aralık 2026)."
+  },
+  {
+   "alinti": "güvensiz bir yöntemi kayıtlı duranı da dışarıda bırakır ve SMS güvensiz sayılır",
+   "kaynak": "https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-two-factor-authentication-for-your-organization/requiring-two-factor-authentication-in-your-organization",
+   "durum": "dogrulandi",
+   "bulgu": "Güvenli yöntemi olmayan ya da güvensiz bir yöntemi kayıtlı olan herkes engelleniyor. SMS'i kayıtlı dış katkıcı ise çıkarılıyor (https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-two-factor-authentication-for-your-organization/preparing-to-require-two-factor-authentication-in-your-organization) (23 Aralık 2026)."
+  },
+  {
+   "alinti": "2FA zorunluluğunu kapatmak çıkarılmış dış katkıcıları geri getirmez, tek tek geri eklenirler",
+   "kaynak": "https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-two-factor-authentication-for-your-organization/requiring-two-factor-authentication-in-your-organization",
+   "durum": "dogrulanamadi",
+   "bulgu": "Belge geri dönüşü davetle tarif ediyor, ama ayar kapatılınca ne olduğunu açıkça söylemiyor. Makul bir çıkarım; metinde öyle işaretlenmeli (23 Aralık 2026)."
+  },
+  {
+   "alinti": "Aralık 2026 itibarıyla Free, Team ve Enterprise Cloud'da var, yönetilen kullanıcılı (managed users) kurumsal hesaplarda yok",
+   "kaynak": "https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-two-factor-authentication-for-your-organization/requiring-two-factor-authentication-in-your-organization",
+   "durum": "dogrulandi",
+   "bulgu": "'Who can use this feature' kutusu aynı planları sayıyor, Enterprise Server'ı da ekliyor (23 Aralık 2026)."
+  },
+  {
+   "alinti": "okuduğumuz belgelerde takım üyeliği ya da dış katkıcı rolü için de bir bitiş tarihi ayarı yok",
+   "kaynak": "https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-outside-collaborators/adding-outside-collaborators-to-repositories-in-your-organization",
+   "durum": "dogrulandi",
+   "bulgu": "Okunan takım, dış katkıcı ve davet sayfalarında böyle bir ayar yok; 2025 ve 2026 değişiklik günlüğü başlıklarında da bulunmadı. Yokluk iddiası olduğu için 'okuduğumuz belgelerde' kaydı kalmalı (23 Aralık 2026)."
+  },
+  {
+   "alinti": "çalınan bir token ya da deploy anahtarı için ikinci kanıt sorulmaz",
+   "kaynak": "https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-two-factor-authentication-for-your-organization/managing-bots-and-service-accounts-with-two-factor-authentication",
+   "durum": "dogrulandi",
+   "bulgu": "2FA var olan token'larla kimlik doğrulamayı değiştirmiyor; yazıda kaynağı yok (bkz. bosluklar) (23 Aralık 2026)."
+  },
+  {
+   "alinti": "yaygın zayıflıkları sayarken en az yetki ilkesinin ihlaliyle başlar",
+   "kaynak": "https://top10.owasp.org/2025/A01_2025-Broken_Access_Control/",
+   "durum": "dogrulandi",
+   "bulgu": "'Description' listesinin ilk maddesi (23 Aralık 2026)."
+  },
+  {
+   "alinti": "PS.1.1 kodun her biçiminin en az yetki ilkesine göre",
+   "kaynak": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "Tablodaki PS.1.1 görevi, kaynak kod ve yapılandırma dahil her biçimi ve kişi, araç, servis üçlüsünü sayıyor (23 Aralık 2026)."
+  },
+  {
+   "alinti": "verilen yetkinin gerçekten kullanılanla karşılaştırılmasını, dış katkıcılarda da mümkün olduğunda yetkinin baştan bir son tarihle verilmesini ister",
+   "kaynak": "https://owasp.github.io/www-project-top-10-ci-cd-security-risks/CICD-SEC-02-Inadequate-Identity-And-Access-Management",
+   "durum": "dogrulandi",
+   "bulgu": "İki öneri de 'Recommendations' altında; son tarih önerisi insan ve makine hesaplarını birlikte anıyor (23 Aralık 2026)."
+  },
+  {
+   "alinti": "Write bir etiketi taşımaya yeter, Admin `main`'e PR'sız push edebilir",
+   "kaynak": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches",
+   "durum": "dogrulandi",
+   "bulgu": "Klasik korumada varsayılan durum bu; yöneticileri de kapsayan ayar seçilirse geçmez. Koşulu sıradaki yazı açıyor (23 Aralık 2026)."
+  }
+ ],
+ "kaliplar": [
+  {
+   "tur": "giris_hatirlatmasi",
+   "yer": "Etiketi kim taşıyabilirdi?",
+   "alinti": "Bu eksikliğin üç belgede de karşılığı var.",
+   "karar": "Kısalsın: PS.1.1 bir cümleyle kalsın, A01 çıksın ya da yan cümleye insin, CICD-SEC-2 kullanıldığı bölümlere bırakılsın.",
+   "neden": "Üç standart, okuru mekanizmadan önce durduruyor. A01 bir daha kullanılmıyor; CICD-SEC-2 iki bölümde zaten iş başında anılıyor."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Etiketi kim taşıyabilirdi?",
+   "alinti": "Bu yazının sorusu, o cümlenin bir GitHub organizasyonundaki karşılığı",
+   "karar": "Duyuru kalıbı çıksın, sorunun kendisi kalsın.",
+   "neden": "Soru ilk paragrafta olayla zaten soruldu. 'Kim hangi depoyu neden görüp yazabiliyor' cümlesi ise önceki yazının verdiği sözü karşıladığı için korunmalı."
+  },
+  {
+   "tur": "giris_hatirlatmasi",
+   "yer": "Temel yetki, kimsenin karar vermediği deponun cevabı",
+   "alinti": "Güvenli varsayılanlar yazısında bir ayarın etkin değerini onu son yazan katmanda aramış",
+   "karar": "Kalsın.",
+   "neden": "Tek cümlelik hatırlatma iş görüyor: burada varsayılanın aynı zamanda taban olduğu farkı ancak bu karşılaştırmayla kuruluyor."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Temel yetki; Takım; Ayrılan hesap",
+   "alinti": "*Gözlem ve kanıt.* Modelin ikinci listesi değişikliğin etkisini önceden veriyor",
+   "karar": "Kanıt, seçenek, karar ve kalan risk sırası kalsın; italik etiketler düzyazıya karışsın.",
+   "neden": "Aynı dört etiket üç bölümde tekrar edince vaka bir forma dönüyor. Seri sözleşmesi sırayı istiyor, etiketi istemiyor."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Temel yetki, kimsenin karar vermediği deponun cevabı",
+   "alinti": "`ornek-sirket`'teki Write, yanlış yetkinin en sessiz biçimi.",
+   "karar": "Çıksın.",
+   "neden": "Paragrafın kanıtla kurduğu sonucu süslüyor, yeni bir şey söylemiyor; 'en sessiz' de dayanağı olmayan bir üstünlük."
+  },
+  {
+   "tur": "kutu",
+   "yer": "Üyeliğe bağlı olmayan iki yol (Teşhis et)",
+   "alinti": "Çevirmeden önceki erişimi aşağıda. Owner haklı mı?",
+   "karar": "Anlatının içine taşınsın. Owner'ın cümlesi, erişim listesi ve soru kalsın; 'İyi bir cevap' ve 'Zayıf cevap' ölçümü çıksın.",
+   "neden": "Yazının en öğretici anı; yanlış cümle ile liste çelişkiyi kendisi gösteriyor. Cevaba not veren dil okura sınanıyormuş hissi veriyor. Yanlış cevabın neden yanlış olduğu düzyazıda kalmalı."
+  },
+  {
+   "tur": "kutu",
+   "yer": "Zorunlu 2FA kimi tutar, kimi çıkarır? (Teşhis et)",
+   "alinti": "Bütün hesaplardan dördünün 2FA durumu aşağıda. Pazartesi sabahı ne görürsün?",
+   "karar": "Anlatının içine taşınsın. Dört satırlık durum listesi ve soru kalsın, ölçüm dili çıksın; 153 sözcüklük cevap üç sonuca göre bölünsün.",
+   "neden": "Liste, üyeyi tutup dış katkıcıyı çıkaran farkı tek bakışta kuruyor. Cevap ise sonuçları, sırayı ve 2FA'nın sınırını tek paragrafta topluyor."
+  },
+  {
+   "tur": "kutu",
+   "yer": "Sekiz hesap, bu kez nedenleriyle (Kendi organizasyonunda)",
+   "alinti": "*Salt okunur denetim:* `gh api --paginate repos/<organizasyon>/<depo>/collaborators",
+   "karar": "Kalsın; kısa bir listeye bölünsün ve kaynakları veren sorgu eklensin.",
+   "neden": "Okurun ertesi gün kullanacağı tek yer. Beş komut ve koşulları tek paragrafta olduğu için aranan satır bulunmuyor."
+  },
+  {
+   "tur": "kutu",
+   "yer": "Karar kartı",
+   "alinti": "Temel yetki \"No permission\"; Read ancak yazılı bir karar olarak.",
+   "karar": "Kalsın; sekiz maddenin sırası korunsun, 'Üretimde sinyal' tamamlansın, 'Doğrulanabilir özellik' bütün kaynakları istesin.",
+   "neden": "Kart gövdeyi tekrar etmiyor, uygulanacak kararı veriyor ve sınırını söylüyor."
+  },
+  {
+   "tur": "yapay_merak",
+   "yer": "Owner: en az iki, olabildiğince az",
+   "alinti": "Cuma planının zayıf noktası planın kendisinde değildi.",
+   "karar": "Çıksın; bölüm bir sonraki cümleyle başlasın.",
+   "neden": "Cevabı bir cümle geciktirmekten başka iş görmüyor. Tek owner'ın izne çıkması zaten yeterince güçlü bir giriş."
+  },
+  {
+   "tur": "sirada_ne_var",
+   "yer": "Sırada ne var",
+   "alinti": "Erişim listesinin yazmadığı bir şey var: hiç kimsenin yapamayacağı.",
+   "karar": "Başlık kalksın; ilk iki cümle kapanışa taşınsın, üç soruluk liste çıksın.",
+   "neden": "İlk iki cümle fikrin geçerlilik sınırını söylüyor ve sıradaki yazıya doğal köprü. Soru listesi ise sıradaki yazının içindekiler tablosu."
+  }
+ ],
+ "sekiller": [
+  {
+   "ad": "erisim-yollari.svg",
+   "ogrettigi": "Temel yetkinin tek tek hesaplardan değil üyelik çerçevesinden çıktığını ve kaldırılınca yalnızca o yolun kapandığını gösterir; `destek-a` ile `rapor-botu`'nun başka yolu olmadığı bir bakışta görülür.",
+   "kusur": "Üst takım `gelistiriciler`'den gelen kaynak etiketlerde yok; metindeki üç yol şekilde iki görünüyor. Organizasyon rolünün çizilmemesi sorun değil, metin bu depoda kullanılmadığını söylüyor."
+  },
+  {
+   "ad": "ayrilan-hesap.svg",
+   "ogrettigi": "Hesabı çıkarmanın kapattığı yollarla (doğrudan erişim, hesaptaki çatal) kapatmadıklarını (deploy anahtarı, klon) yan yana koyar; ayrılık listesine kişiden değil yollardan başlama kararını kurar.",
+   "kusur": "Firmanın kendi organizasyonunda açılmış çatal yok; belgeye göre o çatal silinmez. 'Çatal ağı' etiketi metinde açılmıyor."
+  }
+ ],
+ "iyi_calisan": [
+  "Giriş: beklenen beş, çıkan dokuz hesap ve 'kim taşıdı' yerine 'kim taşıyabilirdi' sorusu. Olay, mekanizmayı kendiliğinden gerekli kılıyor.",
+  "`erisim.ts` ve çıktısı: rolü kaynak adlarıyla birlikte yazdırdığı için sonuç ve nedeni aynı satırda. Çıktı birebir doğrulandı; kod değişirse çıktı yeniden alınmalı.",
+  "Modelin ikinci listesi: bir ayarı değiştirmeden önce kimin rolünün düşeceğini hesaplama alışkanlığı.",
+  "'Destek çalışanını depodan çıkarmak: orada çıkarılacak bir şey yok.' Yanlış seçeneği tek cümlede, kanıtıyla kapatıyor.",
+  "Kapatma sırası: önce bota adıyla yetki, sonra temel yetki; sıra atlanırsa ilk belirtinin ne olacağını da söylüyor.",
+  "Varsayılan ile taban ayrımı; güvenli varsayılanlar yazısından farkı tek cümlede kuruluyor.",
+  "`sema-esitleme`'nin ayarlarda `platform-a` adıyla görünmesi ve ekleyenin adına göre süzen denetimin bunu kaçırması.",
+  "Üyeyi dış katkıcıya çevirme vakası ve 'kaynağı kaldırmak ile yetkiyi kaldırmak' ayrımı.",
+  "2FA zorunluluğunun üyeyi tutup dış katkıcıyı çıkardığını dört satırlık veriyle gösteren örnek.",
+  "'Sayı neredeyse değişmedi' sonucu: en az yetkiyi hesap azaltma yarışı olmaktan çıkarıp her satırın nedenine bağlıyor.",
+  "Belge tutarsızlıklarını ve yazarın kendi çıkarımını adıyla söylemesi (OpenSSF'te üçten az ve en çok üç; sırların değiştirilmesi)."
+ ],
+ "ozet_notu": {
+  "cekirdek": [
+   "Ekip depoya beş hesabın yazdığını sanıyor, dokuz çıkıyor; yazabilenleri deponun ekibi değil, rolü üreten kaynaklar belirler.",
+   "Beş kaynak (owner, temel yetki, takım, doğrudan erişim, organizasyon rolü) birbirini daraltmaz, en yükseği kalır; bu yüzden tek bir kaynağı silmek çoğu zaman sonucu değiştirmez.",
+   "Temel yetki hem erişimi tanımlanmamış deponun varsayılanı hem de üyenin altına inemediği tabandır; Write olduğunda organizasyona üye olmak ile depoya yazabilmek aynı şeye iner.",
+   "Kapatma sırası: işi gerçekten olan hesaba (gece botu) adıyla ve nedeniyle bir kaynak ver, rolü düşecekleri önceden listele, sonra temel yetkiyi kapat.",
+   "Takım, erişimi kişi yerine işe bağlar; miras üst takımdan alta iner ve yalnızca üstte düşürülür.",
+   "Kaynağı kaldırmak yetkiyi kaldırmak değildir: üyeyi dış katkıcıya çevirmek, takımdan gelen erişimi hesabın kendisine taşır.",
+   "Deploy anahtarı, klon ve başka organizasyondaki çatal hesap çıkarılınca kapanmaz; ayrılık listesi kişiden değil, elindeki yollardan başlar.",
+   "Owner en az iki, en çok üç olur; tek owner'a ulaşılamadığında kimse çıkarılamaz.",
+   "2FA zorunluluğu uymayan üyeyi üyelikte tutup erişimini keser, uymayan dış katkıcıyı ve botu çıkarır; önce listelenir ve duyurulur.",
+   "Hedef sayıyı düşürmek değil; her satırın nedeni, bütün kaynakları ve bitiş koşulu yazılır ve platform tarih tutmadığı için düzenli karşılaştırılır."
+  ],
+  "ornek": "Destek çalışanı `destek-a`: kod yazmıyor, hiçbir takımda değil, depoya adıyla eklenmemiş; yine de yazabiliyor, çünkü temel yetki Write. Depoda silinecek bir satır yok, çözüm organizasyon ayarında. Yanına bir cümleyle `gelistirici-a`: fatura takımından çıkarılsa bile temel yetki Write kaldıkça yazmayı sürdürür.",
+  "sinir": "'En yükseği kalır' yalnızca roller birbirini kapsıyorsa tam doğrudur; kapsamayan rollerde yetkiler birleşir. Liste kimin yazabildiğini söyler, hiç kimsenin yapamayacağını söylemez; kurulu uygulamaları ve kişisel token'ları göstermez, dışarı çıkmış kopyayı geri almaz.",
+  "sonrakine_birak": "Kısıtlayan kuralların nasıl toplandığı, kuralın dışına kimin hangi izle çıktığı ve yöneticinin `main`'e PR'sız yazmasının nasıl engelleneceği sıradaki yazının cevabı. Özet yalnızca erişim listesinin 'kimse yapamaz' diyemediğini söyleyebilir. Token, GitHub App ve sırların değiştirilme sırası makine kimlikleri yazısına kalır."
+ },
+ "engeller": [
+  "`gh` komutları gerçek bir organizasyonda çalıştırılmadı; kullanıcının hesabıyla GitHub'a istek gönderilmedi. Yazıdaki beş komut ve önerilen komutların jq kısmı, sahte belirteçle yerel bir yanıtlayıcıya karşı denendi.",
+  "Önerilen `permissionSources` sorgusunun alanları yayımlanmış GraphQL şemasında doğrulandı ama canlı çalıştırılmadı; gereken rol belgede yazmıyor. Yayından önce test organizasyonunda denenmeli.",
+  "Deploy anahtarının klasik dal korumasını aşıp aşmadığını açıkça yazan bir GitHub belgesi bulunamadı; ilgili bulgu iki belge cümlesinden çıkarımdır.",
+  "Hiç dokunulmamış bir organizasyonun özel depolardaki temel yetkisi için belgeler uyuşmuyor (REST alanı `read` diyor, kurulum sayfası yalnızca herkese açık depoları anıyor).",
+  "ARASTIRMA.md §29'da yazı 11'e düşen bakım satırı yok. Yazı 8'in reflog süresi ve yazı 9'un 'onay bir insanın baktığını kanıtlar' borcu başka bir oturumda düzeltiliyor; burada bulguya çevrilmedi."
+ ]
+}

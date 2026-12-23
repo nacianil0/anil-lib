@@ -1,0 +1,840 @@
+{
+ "seri": "guvenlik",
+ "sira": 6,
+ "slug": "uzak-depoyla-esitlenmek-fetch-pull-push",
+ "fikir": "Klonundaki `origin/main` uzak deponun kendisi değil, onunla son konuştuğunda yazılmış yerel bir kayıttır; \"güncelim\" cümlesi bir sürüm kararını ancak bu kayıt az önce başarıyla yenilenmişse ve karar oradan okunan tek bir commit kimliğine bağlanmışsa taşır.",
+ "gecersiz_kilan": "Karar verdiğin dal `origin`'deki `main` değilse (çatal, yeniden adlandırılmış dal, daraltılmış refspec) ya da uzak `main` zorla geri alınmışsa, taze ve başarılı bir `fetch` bile doğru commit'i göstermez.",
+ "soru": "Git \"dalın güncel\" dediğinde neyi neyle karşılaştırıyor ve bir sürüm adayını bu cümleye dayanarak yapabilir misin?",
+ "cevap": "Yerel dalını uzak depoyla değil, son getirmede yazılmış `origin/main` kaydıyla karşılaştırıyor. Adayı dal adından değil, az önce başarıyla getirilen `main`'in tam commit kimliğinden yap; getirme başarısızsa sonuç \"güncel\" değil \"karar alınamadı\"dır.",
+ "terimler": [
+  {
+   "terim": "uzak depo ve `origin`",
+   "is": "Klonların commit alıp verdiği ortak depo; `origin`, klonunun ona taktığı yerel addır, asıl depo olduğunu söylemez.",
+   "kritik": true
+  },
+  {
+   "terim": "uzak izleme dalı (remote-tracking branch), `origin/main`",
+   "is": "Klonunun uzaktaki dal hakkında en son öğrendiği commit'i tutan yerel kayıt; `git status` uzağa değil buna bakar.",
+   "kritik": true
+  },
+  {
+   "terim": "`git fetch`",
+   "is": "Uzaktaki commit'leri indirir ve uzak izleme dallarını tazeler; senin dallarına ve çalışma ağacına dokunmaz.",
+   "kritik": true
+  },
+  {
+   "terim": "`git pull`",
+   "is": "Önce `fetch` çalıştırır, sonra yalnız bulunduğun dala o dalın yukarı akış dalını katar.",
+   "kritik": true
+  },
+  {
+   "terim": "yukarı akış dalı (upstream branch)",
+   "is": "Bir yerel dalın önde ve geride sayılarının neye göre verileceğini ve `pull`'un o dala neyi katacağını belirler.",
+   "kritik": true
+  },
+  {
+   "terim": "ileri sarma (fast-forward)",
+   "is": "Dalın gösterdiği commit yenisinin atasıysa işaretçiyi yalnız öne kaydırır; hiçbir commit dalın geçmişinden düşmez.",
+   "kritik": true
+  },
+  {
+   "terim": "ıraksama (divergence)",
+   "is": "İki dalın her birinde öbüründe olmayan commit bulunması; ileri sarma iki yönde de olanaksız olduğu için kararı insan verir.",
+   "kritik": true
+  },
+  {
+   "terim": "refspec",
+   "is": "Uzaktaki hangi ref'in yerelde hangi ada yazılacağını söyleyen eşleme; bir kaydın gerçekten tazelenip tazelenmediğini belirler.",
+   "kritik": false
+  },
+  {
+   "terim": "`git ls-remote`",
+   "is": "Uzaktaki ref'leri o anda sorar ve hiçbir yerel kaydı değiştirmez.",
+   "kritik": false
+  },
+  {
+   "terim": "simetrik fark (`A...B`)",
+   "is": "İki uçtan yalnız birinde bulunan commit'leri verir; sol ve sağ sayımı önde ve geride bilgisini ayırır.",
+   "kritik": false
+  },
+  {
+   "terim": "bare depo (bare repository)",
+   "is": "Çalışma ağacı olmadan geçmişi ve ref'leri tutan depo; deneyde GitHub'daki deponun yerini tutar.",
+   "kritik": false
+  },
+  {
+   "terim": "`origin/HEAD`",
+   "is": "Uzak deponun varsayılan dalını gösteren yerel kayıt; bu yazıda yalnız grafiği okumaya yarar.",
+   "kritik": false
+  }
+ ],
+ "dayandigi_terimler": [
+  {
+   "terim": "commit ve commit kimliği, ref, HEAD, dalın bir işaretçi olması, ata ve ulaşılabilirlik, `git merge-base --is-ancestor`",
+   "nerede": "GS 5"
+  },
+  {
+   "terim": "çalışma ağacı ve hazırlık alanı",
+   "nerede": "GS 5"
+  },
+  {
+   "terim": "uzak depo (remote)",
+   "nerede": "GS 5, yalnız \"Sırada ne var\" bölümünde (satır 334); o bölüm kısalırsa tanım burada kurulmalı"
+  },
+  {
+   "terim": "sürüm kapısı ve imaja yazılan commit kimliği",
+   "nerede": "GS 1 ve GS 5"
+  },
+  {
+   "terim": "fail-open ve \"karar alınamadı\"",
+   "nerede": "GS 2"
+  },
+  {
+   "terim": "güven sınırı",
+   "nerede": "GS 1"
+  },
+  {
+   "terim": "XXE, `noent`, DOCTYPE",
+   "nerede": "GS 4"
+  },
+  {
+   "terim": "birleştirme commit'i",
+   "nerede": "acilmamis (tanımı GS 7'de; burada dört kez açıklamasız geçiyor)"
+  },
+  {
+   "terim": "rebase ve squash",
+   "nerede": "acilmamis (GS 7'de açılıyor; burada `--rebase`, `--squash` ve son paragrafta anılıyor)"
+  },
+  {
+   "terim": "anlamsal çatışma",
+   "nerede": "acilmamis (GS 7 satır 328'de açılıyor; burada yalnız kartta)"
+  },
+  {
+   "terim": "nesne veritabanı",
+   "nerede": "acilmamis (yalnız `fetch` bloğunun başlığında)"
+  }
+ ],
+ "gonderme_yapanlar": [
+  {
+   "yazi": "7",
+   "ne_ariyor": "Açılışı, fatura klonunda bu yazının sonunda kalan iki açık işten başlıyor: `eacea0f` ile `120d7b5` ıraksaması ve yamayı almadan gönderilmiş `feature/fatura-pdf`. Kurulumu \"uzak depo yazısının adımlarını sıkıştırıyor\" ve grafiği bu yazının son durumuyla karşılaştırıyor. `pull.rebase` ayarını \"uzak depo yazısında andığımız\" diye, zorla push reddini \"uzak depo yazısındaki kural\" diye anıyor.",
+   "korunacak_yer": "\"Üç ayrı main\" bölümündeki kurulum ile \"push\" bölümündeki ıraksama bloğu: sıra, adlar, tarihler ve kimlikler aynı kalmalı. İlk teşhisteki `push -u`, `pull.rebase` adı ve \"uzak dalın gösterdiği commit gönderilenin atası olmalıdır\" cümlesi de kalmalı."
+  },
+  {
+   "yazi": "8",
+   "ne_ariyor": "Satır 243: \"İlk ret uzak depo yazısındaki koruma: uzak dalda geliştiricinin hiç görmediği bir commit var.\" Yani `fetch first` reddini bu anlamıyla arıyor. Arka plandaki getirmenin uzak izleme dalını kendiliğinden taşıması da burada kurulan modele dayanıyor.",
+   "korunacak_yer": "\"push\" bölümünde, getirmeden önce yapılan `git push`'un `(fetch first)` çıktısı ve \"uzakta görmediğin bir commit var\" anlamı."
+  },
+  {
+   "yazi": "10, 12",
+   "ne_ariyor": "Konu adıyla gönderme yok, ama `origin/main`, uzak izleme dalı, `ls-remote`, refspec başındaki `+` (GS 10 satır 153) ve ileri sarma (GS 12 satır 252) yeniden açıklanmadan kullanılıyor.",
+   "korunacak_yer": "\"Üç ayrı main\" bölümündeki tanımlar ve \"pull\" bölümündeki ileri sarma tanımı."
+  }
+ ],
+ "gondermeler": [
+  {
+   "hedef": "5 (Git'in zihinsel modeli)",
+   "ne_ariyor": "XXE yamasının hikâyesi, aynı beş kimlik, kimliğin imaja yazılması ve yama için kurulan sürüm kapısı.",
+   "hedefte": "var",
+   "not": "`yama_yapida_mi` işlevi GS 5 satır 249'da. Yazı ona yalnız sonda ve adını vermeden dönüyor; adayı üreten işlevle bağı kurulmamış."
+  },
+  {
+   "hedef": "1 (Top 10'u okumak)",
+   "ne_ariyor": "\"Kanıt, kapsadığı kadar konuşur\" kuralı.",
+   "hedefte": "kismen",
+   "not": "Cümle orada yok; yakın fikir satır 120'de. Cümlenin kendisi GS 2 satır 252'de kuruluyor."
+  },
+  {
+   "hedef": "2 (hata yolu)",
+   "ne_ariyor": "Karar alınamadığında izin vermenin fail-open olması ve \"karar alınamadı\" sonucunun ayrı tutulması.",
+   "hedefte": "var",
+   "not": "Satır 59-65."
+  },
+  {
+   "hedef": "7 (birleştirme)",
+   "ne_ariyor": "Iraksamış iki geçmişin birleştirme commit'iyle mi, yeniden yazılarak mı bir araya geleceği.",
+   "hedefte": "var",
+   "not": "Açılışı tam bu noktadan başlıyor."
+  },
+  {
+   "hedef": "8 (kod kaybetmeden geri alma)",
+   "ne_ariyor": "`--force` ile göndermenin hangi koşulda ve nasıl güvenli yapıldığı.",
+   "hedefte": "var",
+   "not": "Satır 243-271: `--force-with-lease` ve `--force-if-includes`."
+  }
+ ],
+ "bosluklar": [
+  {
+   "tur": "yanlis_iddia",
+   "onem": "yuksek",
+   "yer": "Üç ayrı main",
+   "alinti": "onları sen taşıyamazsın, Git onları her ağ iletişiminde taşır",
+   "sorun": "Başlıktaki soruyu (\"origin/main ne zaman değişir?\") bu cümle yanlış cevaplıyor. Ağa çıkmak kaydı taşımaz; kaydı, uzaktaki dalı bu ada eşleyen bir `fetch` ile kabul edilen bir `push` taşır. Yazı bir paragraf sonra `ls-remote`'un ağa çıkıp hiçbir şeyi değiştirmediğini söyleyerek kendisiyle çelişiyor. \"Sen taşıyamazsın\" da doğru değil: kayıt diskteki bir ref'tir, elle taşınabilir; taşınmaması bir kuraldır.",
+   "kanit": "Yazının deposunda, Git 2.55.0 ile: `git ls-remote origin`, `git remote show origin`, `git fetch <adres> main` ve `git pull <adres> main` ağa çıktı, `origin/main` yerinde kaldı (son durumda `main` 85fdda1, `origin/main` 31ad836). `git fetch origin main` taşıdı. Ağsız `git update-ref refs/remotes/origin/main 31ad836` de taşıdı. `b`'nin günlüğü kendi push'unu \"update by push\" diye yazıyor. Pro Git 3.5'te cümle aynen var (\"Git moves them for you whenever you do any network communication\"), yani atıf doğru, içerik gevşek; sözlük \"should not contain direct modifications\" diyor, yapılamaz demiyor.",
+   "oneri": "Cümleyi üç olguyla değiştir: `origin/main`'i (1) onu kapsayan bir `fetch`, (2) `pull`'un içindeki aynı `fetch`, (3) kabul edilen kendi `push`'un taşır; `ls-remote` ve adresle yapılan getirme taşımaz. \"Sen taşıyamazsın\" yerine \"elle taşınmaz, çünkü o zaman uzaktan öğrenilmiş bir kayıt olmaktan çıkar\" de. İstersen ekle: arka planda getirme yapan bir editör kaydı senden habersiz tazeler (VS Code `git.autofetch`, editör penceresinde kapalı gelir); GS 8'in tuzağı buna dayanıyor."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "yuksek",
+   "yer": "Üç ayrı main",
+   "alinti": "Git'in sözlüğüne göre yukarı akış dalı, bir dalın varsayılan olarak bütünleştirildiği daldır ve bu iki ayarla yapılandırılır",
+   "sorun": "Yön ters. Cümle \"dalım yukarı akış dalının içine katılır\" diye okunuyor; doğrusu, yukarı akış dalının bu dala katılmasıdır. Kritik terim ters açılınca `pull`'un hangi dalı değiştirdiği ve ilk teşhisin cevabı tutmuyor.",
+   "kanit": "gitglossary (2.98.0 sayfası, 23 Aralık 2026): \"The default branch that is merged into the branch in question (or the branch in question is rebased onto).\" Deneyde de `pull`, `origin/main`'i `main`'e kattı; `origin/main`'e bir şey katılmadı.",
+   "oneri": "\"Bir dalın yukarı akış dalı, `pull` dediğinde o dala varsayılan olarak katılan daldır; `git status` da önde ve geride sayılarını ona göre verir\" diye yaz."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "yuksek",
+   "yer": "push: uzak dal yalnızca ileri sarılarak değişir",
+   "alinti": "push: uzak dal yalnızca ileri sarılarak değişir",
+   "sorun": "Başlık ve karttaki \"doğrulanabilir özellik\" bunu uzak dalın özelliği gibi söylüyor. Kural, gönderen klonun varsayılan denetimidir: reddi senin Git'in verir, uzak depo hiçbir şeyi geri çevirmez. Başka biri `--force` ile gönderirse kendi kuralı olmayan bir uzak depo kabul eder. Yazı `--force`'u anıyor ama kararı kimin verdiğini söylemiyor; okur istemcideki bir alışkanlığı sunucunun güvencesi sanarak çıkıyor. \"İlk ret uzak depoyu korudu\" cümlesi de bunu besliyor.",
+   "kanit": "Paket izinde (`GIT_TRACE_PACKET`) reddedilen push hiç güncelleme komutu göndermedi. Aynı bare depoda `git push --force` çıkış 0 verdi: \"+ 120d7b5...eacea0f main -> main (forced update)\"; 120d7b5 uzak `main`'den düştü. `receive.denyNonFastForwards=true` ile ret bu kez uzaktan geldi: \"[remote rejected] main -> main (non-fast-forward)\". Git'in remote.c dosyası (v2.98.0, satır 1814-1851) kararı istemcide veriyor. git-push, PUSH RULES: \"forcing won't make the remote repository accept a push that it's configured to deny\". Seri bunu ileride söylüyor: GS 10 satır 153 \"istemcideki bu kurallar etiketi değişmez yapmaz\", GS 12'nin bölüm başlığı \"Kararı ref'i tutan taraf verir\".",
+   "oneri": "Başlıkta özneyi düzelt: \"push: Git'in yalnızca ileri sarmayı gönderir\". Retten sonra iki cümle ekle: \"Bu reddi senin Git'in verdi. Aynı güncellemeyi zorla gönderen birini ancak uzak depodaki bir kural durdurur (yalın Git'te `receive.denyNonFastForwards`, GitHub'da dal kuralı).\" Karttaki özelliği \"korunan `main` zorla gönderimi geri çevirir\" diye yaz; kuralın kurulumunu ruleset yazısına bırak."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "yuksek",
+   "yer": "pull: fetch artı yalnızca geçerli dalın bütünleştirilmesi",
+   "alinti": "Kılavuza göre `--ff-only` varsayılandır; yerel dal ıraksamışsa `pull` başarısız olur ve aşağıdaki deney bunu doğruluyor.",
+   "sorun": "Git'in kendi varsayılanı için doğru, Windows için Git'in olağan kurulumunda geçmez. Kurulum sihirbazı \"Merge\" seçili gelir ve sistem ayarına `pull.rebase=false` yazar; ıraksamada `pull` durmaz, sessizce birleştirme commit'i üretip 0 döner. Deney bunu göstermiyor, çünkü kurulum bloğu sistem ayarını `GIT_CONFIG_NOSYSTEM=1` ile kapatıyor. Windows'taki okur kartın negatif testini kendi deposunda denediğinde tersini görür.",
+   "kanit": "Aynı ıraksamış depoda sistem ayarı açıkken `git pull` \"Merge made by the 'ort' strategy.\" yazdı, çıkış 0. `git config --show-origin --get-regexp '^pull\\.'` ayarın `C:/Program Files/Git/etc/gitconfig` dosyasından geldiğini gösterdi. Kurulum kaynağı: https://raw.githubusercontent.com/git-for-windows/build-extra/main/installer/install.iss satır 2413 (olağan seçim 'Merge') ve 3264-3265 (`GitSystemConfigSet('pull.rebase','false')`). Rehber: https://gitforwindows.org/choosing-the-default-behavior-of-git-pull.html (23 Aralık 2026).",
+   "oneri": "Cümleyi ayır: \"Git'in kendi varsayılanı ıraksamada durmaktır. Windows için Git ise kurulumda seçimi değiştirmediysen `pull.rebase=false` yazar ve aynı `pull` sessizce birleştirme commit'i üretir.\" Okura kendi makinesini tek komutla baktır: `git config --show-origin --get-regexp '^pull\\.'`. Kartın negatif testine \"sistem ayarı kapalıyken\" koşulunu ekle."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "yuksek",
+   "yer": "pull: fetch artı yalnızca geçerli dalın bütünleştirilmesi",
+   "alinti": "Davranışı sürüme bırakmamak için ekip `pull.ff`, `pull.rebase` ya da `pull.squash` ayarlarından birini açıkça seçer.",
+   "sorun": "`pull.squash` Git'in okuduğu bir ayar değil. Onu seçen ekip hiçbir şey seçmemiş olur; davranış yine sürüme ve kuruluma kalır. Hata Git'in git-pull sayfasında da var ve yazıya oradan taşınmış.",
+   "kanit": "Iraksamış depoda `git -c pull.squash=true pull`: \"fatal: Need to specify how to reconcile divergent branches.\", çıkış 128; ayar hiç yokmuş gibi. builtin/pull.c (v2.55.0, v2.56.0, v2.98.0) yalnız `pull.ff`, `pull.rebase` ve `pull.autostash` adlarını okuyor. git-config sayfasında (2.98.0) `pull.squash` maddesi yok; git-pull sayfası yine de \"pull.rebase, pull.squash, or pull.ff\" diyor.",
+   "oneri": "`pull.squash`'ı çıkar ve kalan iki ayarı değerleriyle ver (\"orta\" bulgulardaki ayar tablosu)."
+  },
+  {
+   "tur": "kod_kusuru",
+   "onem": "yuksek",
+   "yer": "\"Güncelim\" ne zaman bir kanıttır?",
+   "alinti": "Zayıf cevap `|| true`'yu kaldırmakla yetinir; ilk durumu kapatır, ikincisini açık bırakır.",
+   "sorun": "Gösterilen iki satırdan `|| true` silinince ilk durum kapanmıyor. Betikte `set -e` yok; başarısız `fetch`'ten sonra kabuk sıradaki satıra geçer ve bayat kayıtla aday yine yapılır. Okur, sürüm betiğinden iki sözcük silip sorunu çözdüğünü sanabilir.",
+   "kanit": "Uzak depo erişilemezken çalıştırdım. Yazıdaki hâli yamasız 31ad836'dan aday yaptı. Yalnız `|| true` silinmiş hâli de aynı adayı yaptı, çıkış 0. `set -e` eklenmiş ve silinmiş hâli 128 ile durdu, aday yok. GitHub Actions `run` adımını Linux ve macOS'ta `bash -e {0}` ile açtığı için orada durur (Workflow syntax, 23 Aralık 2026); tek başına çağrılan betik durmaz.",
+   "oneri": "\"`|| true`'yu silmek, betik hatada durmaya ayarlı değilse (`set -e`) hiçbir şeyi değiştirmez; ayarlıysa yalnız ilk durumu kapatır\" de. Bunu aşağıdaki işlevin `|| { …; return 2; }` satırının gerekçesi yap: başarısızlık kabuğun ayarına bırakılmaz, açıkça ele alınır."
+  },
+  {
+   "tur": "kod_kusuru",
+   "onem": "yuksek",
+   "yer": "\"Güncelim\" ne zaman bir kanıttır?",
+   "alinti": "başarıyla tazelenmiş origin/main'in tam kimliği; aday bu kimlikten yapılır",
+   "sorun": "`git fetch origin`'in 0 dönmesi `origin/main`'in tazelendiğini söylemez; yalnız yapılandırılmış eşlemelerin getirildiğini söyler. Uzakta `main` yeniden adlandırılmışsa ya da eşleme `main`'i kapsamıyorsa işlev, bayat kimliği dönüş 0 ile verir. Yazı kendi ilkesini (kanıt, kapsadığı kadar konuşur) son koduna uygulamamış; \"üç koşul\" listesinde de bu eksik.",
+   "kanit": "(A) Uzakta `main`'in adını `trunk` yapıp ilerlettim: işlev eski 120d7b5'i ve dönüş 0'ı verdi. (B) `git remote set-branches origin feature/fatura-pdf` ile eşlemeyi daraltıp uzak `main`'i ilerlettim: yine eski 120d7b5 ve 0. Getirme satırı `git fetch -q origin '+refs/heads/main:refs/remotes/origin/main'` olunca (A) \"fatal: couldn't find remote ref refs/heads/main\" ve dönüş 2, (B) uzaktaki yeni kimlik ve dönüş 0 verdi; olağan durumda kimlik ve dönüş kodu yazıdakiyle aynı kaldı.",
+   "oneri": "İşlev karar verdiği dalı adıyla istesin: `git fetch -q origin '+refs/heads/main:refs/remotes/origin/main' || { echo \"karar alınamadı: uzak main getirilemedi\" >&2; return 2; }`. İlk koşulu \"getirme, karar verdiğin dalı adıyla istemiş, aynı betikte ve başarıyla dönmüş olmalı\" diye değiştir."
+  },
+  {
+   "tur": "kod_kusuru",
+   "onem": "orta",
+   "yer": "Üç ayrı main",
+   "alinti": "Nerede: boş bir geçici klasör; Git Bash, macOS ya da Linux kabuğu · Önkoşul: Git 2.29 ya da sonrası",
+   "sorun": "Önkoşul yetmiyor. `GIT_CONFIG_GLOBAL` 2.32'de geldi; daha eskisi değişkeni yok sayar ve okurun kendi ayarı deneye karışır. Iraksamada `pull`'un durması ise 2.33.1'de geldi; daha eskisinde \"pull çıkış: 128\" satırı ve son grafik tutmaz.",
+   "kanit": "Git 2.32.0 sürüm notu: \"introduce GIT_CONFIG_GLOBAL to override the per-user configuration\"; 2.31 belgesinde bu ad yok. builtin/pull.c: v2.33.0 yalnız öğüt yazıp sürdürüyor, v2.33.1 öğütten sonra `die(\"Need to specify how to reconcile divergent branches.\")` çağırıyor (değişiklik 031e2f7ae1, 22 Temmuz 2021). Eski sürümleri yerelde çalıştırmadım, kaynak koddan okudum.",
+   "oneri": "\"Önkoşul: Git 2.33.1 ya da sonrası\" yaz. GS 5'in kurulumu da `GIT_CONFIG_GLOBAL` kullanıyor ve 2.29 diyor (satır 34); orada en az 2.32 gerekir, ikisini birlikte düzelt."
+  },
+  {
+   "tur": "kod_kusuru",
+   "onem": "orta",
+   "yer": "Üç ayrı main",
+   "alinti": "Değişen durum: yalnızca bu klasör: origin.git (bare depo), a ve b klonları",
+   "sorun": "Blok iki ortam değişkenini `export` ediyor; klasör silinse de aynı terminalde kalırlar. Okur aynı pencerede kendi deposuna dönünce adı, e-postası, kimlik yardımcısı, kancası ve imza ayarı yok sayılır, commit başka bir kimlikle atılabilir. Seride kapatma adımı yok.",
+   "kanit": "Bloğu çalıştırdığım kabukta başka bir depoda `user.name`, `user.email`, `credential.helper`, `core.autocrlf` ve `pull.rebase` boş döndü. `git commit`, \"Your name and email address were configured automatically based on your username and hostname\" deyip commit'i çıkış 0 ile attı.",
+   "oneri": "Başa \"deneyi ayrı bir terminalde yap, bitince kapat\" cümlesini, sona `unset GIT_CONFIG_GLOBAL GIT_CONFIG_NOSYSTEM` satırını koy; değişen durum satırına \"ve bu terminaldeki iki Git değişkeni\"ni ekle."
+  },
+  {
+   "tur": "kod_kusuru",
+   "onem": "orta",
+   "yer": "push: uzak dal yalnızca ileri sarılarak değişir",
+   "alinti": "git push 2>&1 | sed -n '1,2p'; echo \"push çıkış: ${PIPESTATUS[0]}\"",
+   "sorun": "Bloklar \"macOS kabuğu\"nda da çalışır diyor, zsh'de iki yerden kırılıyor. `PIPESTATUS` orada yoktur (adı `pipestatus`, dizin 1'den başlar), iki çıkış kodu boş basılır. Daha önemlisi, etkileşimli zsh satır sonundaki `#` açıklamalarını kabul etmez; yapıştırılan kurulum bloğu daha ilk adımda dağılır.",
+   "kanit": "ARASTIRMA.md §29 bu borcu `PIPESTATUS` için yazıyor; doğrulandı, açıklama satırları ek bulgu. zsh 5.9.2 kılavuzu: Parameters bölümünde `pipestatus` var, `PIPESTATUS` hiç geçmiyor; Options bölümünde `INTERACTIVE_COMMENTS <K> <S>`, yani yalnız ksh ve sh öykünmesinde açık. Bu makinede zsh yok; açıklamaları kapatılmış etkileşimli bash'te (`+O interactive_comments`) kurulum \"#: command not found\", \"usage: git init\" ve \"repository 'origin.git' does not exist\" ile dağıldı.",
+   "oneri": "Kurulum bloğunun başlığına \"macOS'ta önce `bash` yaz\" koşulunu ekle; sonraki bloklar aynı kabukta sürdüğü için başka değişiklik gerekmez. Aynı satır 7, 8, 9 ve 10'da da gerekiyor."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "pull: fetch artı yalnızca geçerli dalın bütünleştirilmesi",
+   "alinti": "Kaynaklar arasındaki bu fark, varsayılanın sürümler boyunca değiştiğini gösteriyor.",
+   "sorun": "Çıkarım geçerli değil: iki belgenin farklı söylemesi, birinin yalnız gevşek yazıldığını da gösterebilir. Oysa olgu belli ve okura lazım, çünkü ekipteki eski bir Git ıraksamada durmaz. Yazı onu vermiyor.",
+   "kanit": "2.27.0 sürüm notu: `pull.rebase` yoksa uyarı, yine birleştirme. v2.33.1: aynı durumda hata (031e2f7ae1, \"pull: abort by default when fast-forwarding is not possible\"). Pro Git 2.5'teki not da değişimi 2.27'den başlatıyor: \"From Git version 2.27 onward, git pull will give a warning if the pull.rebase variable is not set.\"",
+   "oneri": "Belge karşılaştırmasını tek olguyla değiştir: \"Git 2.33.1'den önce `pull` ıraksamış dalda uyarıp birleştiriyordu; o sürümden beri karar verilmemişse duruyor.\" Ayarı açıkça seçmenin gerekçesi budur."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Karar kartı",
+   "alinti": "ekip `pull.ff` ya da `pull.rebase` davranışını açıkça seçer",
+   "sorun": "Ayarın adı var, değeri ve sonucu yok; okur bununla karar veremez. Adından koruyucu görünen `pull.ff=true` ıraksamada durmaz, birleştirir. Yazının savunduğu davranışı (ileri saramıyorsan dur) sabitleyen değer `pull.ff=only`'dir ve yazıda geçmiyor.",
+   "kanit": "Yazının ıraksamış deposunda ölçtüm: ayar yok 128; `pull.ff=only` 128 (\"Not possible to fast-forward, aborting.\"); `pull.ff=true`, `pull.ff=false` ve `pull.rebase=false` birleştirme commit'i, 0; `pull.rebase=true` eacea0f'i yeniden yazdı, 0.",
+   "oneri": "Karara değeri yaz: \"ekip `pull.ff=only` ile ıraksamada durmayı sabitler; başka bir yol seçecekse onu bilerek seçer.\" Gövdede ölçülen sonuçları iki cümlede ver, birleştirme mi rebase mi sorusunu sonraki yazıya bırak. `pull.rebase` adı kalsın, GS 7 ona dönüyor."
+  },
+  {
+   "tur": "sekil_kusuru",
+   "onem": "orta",
+   "yer": "push: uzak dal yalnızca ileri sarılarak değişir",
+   "alinti": "uzaktaki main'i eacea0f'e taşımak 120d7b5'i düşürürdü (fetch first)",
+   "sorun": "Şekil 2 \"git fetch sonrası\" anını çiziyor, ama o anda `git push` \"fetch first\" değil \"non-fast-forward\" der. \"fetch first\" yalnız uzaktaki commit klonda henüz yokken çıkar. Kartın negatif testi de \"fetch first\"i koşulsuz yazıyor. İki sözün farkı bu yazının konusudur: biri \"uzakta görmediğin bir commit var\", öbürü \"gördün, ama ileri sarmıyor\" demektir.",
+   "kanit": "Aynı depoda getirmeden önce `git push`: \"! [rejected] main -> main (fetch first)\"; `git fetch`'ten sonra: \"! [rejected] main -> main (non-fast-forward)\"; ikisi de çıkış 1. remote.c (v2.98.0, satır 1838-1844): uzaktaki nesne klonda yoksa FETCH_FIRST, varsa ve ata değilse NONFASTFORWARD.",
+   "oneri": "Şekildeki etiketi \"getirmeden önce: fetch first · getirdikten sonra: non-fast-forward\" yap; alt metni ve kartın negatif testini de öyle düzelt. Gövdeye iki sözün farkını tek cümleyle ekle. Bloktaki `(fetch first)` çıktısı doğru, kalsın; GS 8 ona dönüyor."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Üç ayrı main",
+   "alinti": "getirme ve gönderme sırasında uzak ref ile yerel ref arasındaki eşleme kuralı",
+   "sorun": "Çıktıdaki satır `+` ile başlıyor ve yazı bunu açıklamıyor. İşaret, kaydın ileri sarma olmasa da uzağa uydurulacağını söyler: uzak `main` zorla geri alınırsa `origin/main` de geri gider ve `fetch` 0 döner. Okur `origin/main`'in hep ileri gittiğini sanır, yamanın uzaktan düşürüldüğünü gösterecek \"forced update\" satırını da tanımaz. GS 10 satır 153 `+`'yı bilinen bir şey gibi kullanıyor.",
+   "kanit": "`b` zorla gönderdikten sonra `git fetch`: \"+ 120d7b5...eacea0f main -> origin/main (forced update)\", çıkış 0; `origin/main` günlüğünde \"fetch: forced-update\". Eşlemeden `+` kaldırılınca aynı getirme \"! [rejected] main -> origin/main (non-fast-forward)\", çıkış 1. Pro Git 10.6: \"The + tells Git to update the reference even if it isn't a fast-forward.\"",
+   "oneri": "Refspec açıklamasına ekle: \"Baştaki `+`, uzak dal geri alınmış olsa bile kaydın ona uydurulacağını söyler; `fetch` bunu hata saymaz, satırın sonuna `(forced update)` yazar.\" Kartın sinyaline bu satırı koy."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "fetch yalnızca uzak izleme dalını taşır",
+   "alinti": "gelen değişikliği okumak için kullanılabilecek tek aralıktır",
+   "sorun": "Tek aralık değil: aynı fark `pull`'dan sonra da okunabilir. Doğru gerekçe sıradır. Getirilen dosyalar bütünleştirmeden önce çalışma ağacında değildir; editörün, kancaların ve build onlara henüz dokunmamıştır. Yazı bu gerekçeyi bir paragraf sonra yarım söylüyor.",
+   "kanit": "İleri saran `pull`'dan sonra `git log ORIG_HEAD..HEAD` ve `git diff --stat ORIG_HEAD HEAD` 85fdda1'i ve aynı farkı verdi. `core.hooksPath` depodaki bir klasörü gösterirken `git pull`, az önce indirdiği `post-merge` kancasını o anda çalıştırdı (githooks: \"happens when a git pull is done on a local repository\").",
+   "oneri": "\"Tek aralık\" yerine \"en güvenli aralık\" de ve nedenini yaz: gelen dosyalar henüz diskine çıkarılmadı, hiçbir araç onları çalıştırmadı."
+  },
+  {
+   "tur": "kod_kusuru",
+   "onem": "orta",
+   "yer": "\"Güncelim\" ne zaman bir kanıttır?",
+   "alinti": "git fetch -q origin 2>/dev/null || { echo \"karar alınamadı: fetch başarısız\"; return 2; }",
+   "sorun": "Hata iletisi, kimliğin döndüğü kanaldan (standart çıktı) yazılıyor. İşlev en doğal biçimde, `aday_yap \"$(aday_kimligi)\"` diye kullanılınca dönüş kodu kaybolur ve \"karar alınamadı\" metni commit kimliğinin yerine geçer. `2>/dev/null` da gerçek nedeni (yetki, ağ, adres) siliyor.",
+   "kanit": "Uzak depo erişilemezken `set -e` altında `aday_yap \"$(aday_kimligi)\"` \"aday yapılıyor: [karar alınamadı: fetch başarısız]\" yazdı ve 0 ile bitti. `kimlik=$(aday_kimligi) || exit 2` doğru durdu.",
+   "oneri": "İletileri `>&2` ile yaz, `2>/dev/null`'u kaldır ve kullanımı göster: `kimlik=$(aday_kimligi) || exit 2`. Çıktı bloğuna Git'in kendi \"fatal: …\" satırları da girer, onları \"…\" ile kısalt. Bir cümleyle nedenini söyle: ayrı sonuç, çağıran ona bakıyorsa ayrı kalır."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "\"Güncelim\" ne zaman bir kanıttır?",
+   "alinti": "Karar da bir dal adına değil, o görüntüde çözümlenmiş bir commit kimliğine bağlanmalı.",
+   "sorun": "Taze kimlik, yamalı kimlik demek değil. Yazı \"adayı yamayı içeren bir commit'ten yap\" göreviyle açılıyor, çözümünde seçilen kimliğin yamayı içerdiği hiç denetlenmiyor. Uzak `main` zorla geri alınmışsa üç koşul da sağlanır ve aday yine yamasız çıkar.",
+   "kanit": "`b`'den `git push --force origin 31ad836:main` sonrası hem yazıdaki işlev hem düzeltilmişi 31ad8365c94a74ada11e6bdc544e0b5ecb06d091 ve dönüş 0 verdi; `git merge-base --is-ancestor 85fdda1 31ad836` çıkış 1.",
+   "oneri": "İşlevden sonra GS 5'in denetimini bağla: `git merge-base --is-ancestor \"$YAMA\" \"$kimlik\"`. Kuralı iki soruya ayır: \"kimlik taze mi\" bu yazının, \"bu kimlik yamayı içeriyor mu\" önceki yazının sorusu; aday ikisine birden evet denince yapılır."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "orta",
+   "yer": "pull: fetch artı yalnızca geçerli dalın bütünleştirilmesi",
+   "alinti": "`main`'in geçmişinde ve `pull` onu fatura dalına taşımak için hiçbir adım atmadı",
+   "sorun": "Sonuç, dalın yukarı akışının kendi uzak kopyası olmasına bağlı; koşul söylenmiyor. Dal `origin/main`'den açılsaydı Git yukarı akışı kendiliğinden `origin/main` yapardı ve aynı `pull` yamayı getirirdi. Okur \"pull fatura dalını güncellemez\" kuralını ezberler; doğrusu \"pull, yukarı akış hangi dalsa onu katar\"dır.",
+   "kanit": "`git switch -c feature/iki origin/main` yukarı akışı `origin/main` yaptı; uzak `main` ilerledikten sonra o dalda `git pull` ve ardından `--is-ancestor` çıkış 0. git-config, `branch.autoSetupMerge`: \"This option defaults to true.\" Yerel `main`'den açılan ve gönderilmemiş dalda ise `git pull` \"There is no tracking information for the current branch.\" deyip 1 ile çıktı.",
+   "oneri": "Cevaba ekle: \"Aynı `pull`, yukarı akışı `origin/main` olan bir dalda yamayı getirirdi; sonucu komut değil bu ayar belirler. Bakmak için `git rev-parse --abbrev-ref @{u}`.\""
+  },
+  {
+   "tur": "kaynaksiz_iddia",
+   "onem": "orta",
+   "yer": "\"Güncelim\" ne zaman bir kanıttır?",
+   "alinti": "İki durumu da deney deposunda ürettik.",
+   "sorun": "Nasıl üretildiği yazılmıyor ve okur ikincisini eldeki depoda üretemez: önceki bölümden sonra `a`'nın `main`'i ıraksamıştır, sayı 1 çıkar ve betik aday yapmaz. İkinci durum ancak yerel dal yalnız öndeyken doğar.",
+   "kanit": "Yazının son durumunda `git rev-list --count main..origin/main` 1 verdi, aday yok. Yerel `main`'i uzakla eşitleyip üstüne tek yerel commit koyunca 0 verdi ve aday o incelenmemiş commit'ten yapıldı.",
+   "oneri": "İki hazırlığı birer satırla ver ya da cümleyi \"birincisinde uzak depoyu erişilemez kıldık, ikincisinde `main`'i uzakla eşitleyip üstüne yerel bir commit koyduk\" diye aç."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Karar kartı",
+   "alinti": "reddedilen `push`'lar ve ıraksama uyarıları görünür kalır",
+   "sorun": "Böyle bir üretim sinyali toplanamaz: ret gönderen klonda verilir, uzak depoya hiçbir güncelleme isteği ulaşmaz. İzlenmesi gereken bunun tersi, yani kabul edilen zorla güncellemedir.",
+   "kanit": "Paket izinde reddedilen push güncelleme komutu göndermedi. GitHub'da zorla gönderim görünür: `push` webhook yükünde `forced` alanı (https://docs.github.com/en/webhooks/webhook-events-and-payloads) ve deponun etkinlik görünümünde \"Force pushes\" süzgeci (GitHub Docs, 23 Aralık 2026).",
+   "oneri": "Sinyali değiştir: \"uzak `main`'e yapılan zorla güncelleme (GitHub `push` olayında `forced`) uyarı üretir; klonda `fetch` çıktısındaki `(forced update)` satırı soruşturulur.\" Sunucu kuralıyla geri çevrilenler ruleset yazısının konusu."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Karar kartı",
+   "alinti": "Başarıyla dönen bir `git fetch`'ten hemen sonra `git rev-list --left-right --count main...origin/main` 0 0 verir",
+   "sorun": "Böyle okununca yanlış: yazının kendi deneyinde başarılı `fetch`'ten hemen sonra 0 1, sonra 1 1 çıktı. 0 0 getirmenin sonucu değil, yerel `main` karara girecekse aranacak koşuldur. Kart adayı yerel `main`'den yapmamayı seçtiği için bu ölçü verilen kararı da sınamıyor.",
+   "kanit": "Yazının iki çıktısı (\"0 1\" ve \"1 1\") yeniden çalıştırıldı, aynı.",
+   "oneri": "Özelliği karara bağla: \"Adayın kaydındaki kimlik, o anda uzak depodan başarıyla getirilmiş `main`'dir ve `git merge-base --is-ancestor <yama> <kimlik>` 0 döner. Yerel `main` kullanılacaksa ayrıca iki yönlü sayım 0 0 olmalıdır.\""
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Karar kartı",
+   "alinti": "Uzak depo hakkındaki her karar önce başarısı denetlenen bir `fetch` ile tazelenir",
+   "sorun": "`origin`'in asıl depo olduğunu varsayıyor. Çatal üzerinden çalışan geliştiricide `origin` kendi çatalıdır; getirme başarılı, kayıt taze, durum \"up to date\" olur, yama ise asıl depodadır. Yazı \"`origin` özel bir ad değil\" diyor ama sonucunu çıkarmıyor.",
+   "kanit": "Çatal düzenini kurdum: `git fetch` çıkış 0, `status` \"up to date with 'origin/main'\", `origin/main` 85fdda1; asıl depodaki `main` ise 3dacbe1.",
+   "oneri": "Kararın önüne \"hangi depodaki hangi dal\" sorusunu koy: `git remote -v` ile `origin`'in asıl depoyu gösterdiğine bak; çatalda asıl depoyu ayrı bir adla ekleyip onu getir. Kalan riske tek cümle yeter."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "fetch yalnızca uzak izleme dalını taşır",
+   "alinti": "Önkoşul: uzak depoya erişim · Değişen durum: nesne veritabanı ve origin/main",
+   "sorun": "ARASTIRMA.md §29 borcu, doğrulandı. Herkese açık bir GitHub deposundan kimliksiz HTTPS ile getiren betik, 19 Ekim 2026'dan beri olağandışı trafikte geçici olarak geri çevrilebiliyor. Yazı başarısız `fetch`'i anlattığı için bu, \"karar alınamadı\" sonucunun güncel bir örneği.",
+   "kanit": "https://blog.github.com/changelog/2026-10-19-some-git-over-https-may-temporarily-require-authentication/ (ham metin, 23 Aralık 2026): \"GitHub may temporarily require authentication for some clones and fetches of public repositories over HTTPS\". Kimlikli HTTPS, SSH ve push etkilenmiyor; Actions için GITHUB_TOKEN öneriliyor; bütün planlar için geçerli.",
+   "oneri": "Ayrı paragraf açma. Başarısız getirme anlatılırken bir yan cümle ekle: \"GitHub yoğun trafikte kimliksiz HTTPS getirmeyi geçici olarak geri çevirebiliyor (Ekim 2026'dan beri); sürüm hattı kimlikli getirsin.\""
+  },
+  {
+   "tur": "kaynaksiz_iddia",
+   "onem": "dusuk",
+   "yer": "Üç ayrı main",
+   "alinti": "Top 10'u okuduğumuz yazıdaki kural burada en sade hâliyle karşımıza çıkıyor: kanıt, kapsadığı kadar konuşur.",
+   "sorun": "ARASTIRMA.md §29 borcu, doğrulandı. Cümle Top 10 yazısında geçmiyor; ilk kez hata yolu yazısında kuruluyor. Göndermeyi izleyen okur onu bulamaz.",
+   "kanit": "\"kapsadığı kadar\" araması: GS 2 satır 252'de var, GS 1'de yok. GS 1'de yalnız yakın fikir var (satır 120, sınırın kanıtta olması).",
+   "oneri": "Göndermeyi kaldırıp cümleyi burada kendi adına kur; bu yazıda örneği zaten en açık hâliyle var. Kalacaksa \"hata yolunu incelediğimiz yazıdaki kural\" de."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "dusuk",
+   "yer": "fetch yalnızca uzak izleme dalını taşır",
+   "alinti": "fetch yalnızca uzak izleme dalını taşır",
+   "sorun": "\"Yalnızca\" fazla. Olağan ayarla bile `fetch` yeni etiketleri de yazar; açık bir eşlemeyle yerel dalı da taşır. Fikri taşıyan, senin dallarına ve çalışma ağacına kendiliğinden dokunmamasıdır.",
+   "kanit": "Deneyde `git fetch` \"* [new tag] v1.4.0-rc.1\" yazdı; git-fetch: \"By default, any tag that points into the histories being fetched is also fetched\". `feature` dalındayken `git fetch origin main:main` yerel `main`'i 31ad836'dan 120d7b5'e taşıdı, çıkış 0.",
+   "oneri": "Başlığı \"fetch senin dallarına dokunmaz\" diye kur; tablodaki hücreye \"uzak izleme dalları ve yeni etiketler\" yaz."
+  },
+  {
+   "tur": "sekil_kusuru",
+   "onem": "dusuk",
+   "yer": "pull: fetch artı yalnızca geçerli dalın bütünleştirilmesi",
+   "alinti": "Şekil 1 — fetch yalnızca origin/main'i, pull yalnızca geçerli dalı taşır",
+   "sorun": "`pull` önce getirdiği için `origin/main`'i de taşır; yazının tablosu doğrusunu söylüyor. Şekilde `pull`'dan önce ayrıca `fetch` yapıldığı için fark görünmüyor. Aynı cümle yazının `summary` alanında da var.",
+   "kanit": "Birinci panelin durumundan doğrudan `git pull` çalıştırdım: tek komut hem `origin/main`'i hem `main`'i 31ad836'dan 85fdda1'e taşıdı.",
+   "oneri": "Başlığı \"Şekil 1 — fetch yalnız kaydı, pull kaydı ve bulunduğun dalı taşır; öteki dallar yerinde kalır\" yap, `summary`'yi de öyle düzelt."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "dusuk",
+   "yer": "pull: fetch artı yalnızca geçerli dalın bütünleştirilmesi",
+   "alinti": "`pull`'un bir birleştirme commit'i üreteceğini söyler",
+   "sorun": "\"Birleştirme commit'i\" seride ilk kez burada geçiyor, yazıda dört kez kullanılıyor ve açıklanmıyor. Okur, `pull`'un neyi kendiliğinden üretmediğini bilmeden reddin değerini göremez.",
+   "kanit": "GS 5'te sıfır geçiş; tanım GS 7'de. Bu yazıda satır 159, 182, 243 ve 302.",
+   "oneri": "İlk geçtiği yere yan cümle ekle: \"iki geçmişi birden ebeveyn gösteren yeni bir commit\"."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "dusuk",
+   "yer": "fetch yalnızca uzak izleme dalını taşır",
+   "alinti": "üç noktalı `diff` ise ortak atadan bu yana `origin/main` tarafında değişeni gösterir",
+   "sorun": "Aynı `main...origin/main` yazımı iki blok arayla iki ayrı iş görüyor: `rev-list`'te iki tarafın commit'leri, `diff`'te yalnız sağ tarafın değiştirdiği. İki tanım da doğru, ayrıldıkları söylenmiyor.",
+   "kanit": "Iraksamış depoda `git log --left-right main...origin/main` iki commit'i de listeledi; `git diff --stat main...origin/main` yalnız VERSION'ı gösterdi, `docs/fatura.md` yoktu. git-diff (2.98.0): bu yazımlar orada \"do not mean a range\".",
+   "oneri": "Tek cümle ekle: \"`diff`'te üç nokta başka iş görür: senin tarafında değişeni göstermez.\""
+  },
+  {
+   "tur": "kod_kusuru",
+   "onem": "dusuk",
+   "yer": "fetch yalnızca uzak izleme dalını taşır",
+   "alinti": "Doğrulama: gelen commit ve getirdiği fark listeleniyor; ikisi de henüz main'de değil",
+   "sorun": "Bölüm \"gelen değişikliği oku\" diyor, komut yalnız dosya adını ve satır sayısını gösteriyor; değişen satır görünmüyor.",
+   "kanit": "`--stat` çıktısı \"import/xml.ts | 3 ++-\". Aynı komut `--stat` olmadan `noent: true` satırının silindiğini ve `rejectDoctype` satırının eklendiğini gösterdi, toplam üç satır.",
+   "oneri": "`--stat`'ın ardından aynı komutu `--stat`'sız çalıştır. Fark üç satır olduğu için yer tutmaz ve okumanın ne kazandırdığını gösterir."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "dusuk",
+   "yer": "Karar kartı",
+   "alinti": "`--ff-only` geçmişi korur, anlamsal çatışmayı yakalamaz",
+   "sorun": "Terim sonraki yazıda açılıyor ve burada yeri yok: ileri sarmada birleştirilen iki değişiklik yoktur, dal yalnız öne kayar. Anlamsal çatışma ıraksamış iki geçmiş birleştirilince doğar.",
+   "kanit": "GS 7 satır 328 terimi \"metinde çatışmadan birleşen iki değişikliğin birlikte yanlış davranması\" diye açıyor. Bu yazının deneyinde ileri sarma yeni commit üretmedi.",
+   "oneri": "Cümleyi gerçek kalan riskle değiştir: \"İleri sarma geçmişi korur, gelen commit'in doğru ya da güvenli olduğunu söylemez.\""
+  },
+  {
+   "tur": "kaynaksiz_iddia",
+   "onem": "dusuk",
+   "yer": "pull: fetch artı yalnızca geçerli dalın bütünleştirilmesi",
+   "alinti": "`origin/HEAD`, uzak deponun varsayılan dalını gösteren yerel bir kayıttır",
+   "sorun": "Doğru, ama Kaynakça'da dayanağı yok. Uzaktaki varsayılan dal sonradan değişirse bu kaydın olağan ayarla yerinde kaldığı da söylenmiyor.",
+   "kanit": "git-remote, `set-head`: \"Set or delete the default branch (i.e. the target of the symbolic-ref refs/remotes/<name>/HEAD) for the named remote.\" git-config, `fetch.followRemoteHEAD`, varsayılan `create`: \"An existing symbolic-ref will not be touched.\"",
+   "oneri": "Kaynakça'ya git-remote'u ekle. Cümle grafiği okumaya yetiyor, uzatma."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Kaynakça",
+   "alinti": "*git-pull Documentation* (son güncelleme: Git 2.55.0). Git başvuru kılavuzu. Erişim: 21 Ekim 2026.",
+   "sorun": "Künyelerdeki sürümler ve erişim tarihi eskidi. Git başvuru sayfalarının hepsi bugün 2.98.0 diyor.",
+   "kanit": "git-scm.com, 23 Aralık 2026: son kararlı sürüm 2.98.0 (21 Aralık 2026); git-fetch, git-pull, git-push, git-ls-remote, git-rev-list, gitrevisions ve gitglossary \"last updated in 2.98.0\". 2.55-2.98 sürüm notlarında yazının davranışını değiştiren madde bulmadım.",
+   "oneri": "Künyeleri yenile; düzeltmelerle gelen kaynakları ekle: git-remote, git-config, Windows için Git'in `pull` rehberi, GitHub'ın 19 Ekim 2026 duyurusu, Pro Git 10.6."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "dusuk",
+   "yer": "fetch yalnızca uzak izleme dalını taşır",
+   "alinti": "paylaşılan depoya yazma yetkisi olan herhangi birinin yazdığı commit'lerdir",
+   "sorun": "Yetkisi olan, commit'i yazan değil gönderendir. Depoya yazamayan birinin commit'i de birleştirilip gelebilir; yazar alanı zaten serbest metindir.",
+   "kanit": "Deneydeki `kaydet` işlevi yazar alanına istenen adı koyuyor. GS 5 satır 114: \"Yazar alanı serbest metin\".",
+   "oneri": "\"Yazdığı\" yerine \"gönderdiği\" de."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Üç ayrı main",
+   "alinti": "sayılar yalnızca sunuculardan son getirme anından beri geçerlidir",
+   "sorun": "Çeviri ters bir anlam bırakıyor: sayılar \"o andan beri\" değil \"o ana göre\" doğrudur ve o andan sonra bayatlar.",
+   "kanit": "Pro Git 3.5: \"these numbers are only since the last time you fetched from each server.\"",
+   "oneri": "\"Sayılar, her sunucudan en son getirdiğin ana göredir; komut sunucuya sormaz\" de."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Sunucuda var, klonunda yok",
+   "alinti": "İki sonuç da yanlış ve ikisi de aynı yanlış modelden geliyor",
+   "sorun": "Cümlenin devamı iki ayrı yanlışı sayıyor: kaydı canlı görüntü sanmak ve `pull`'u bütün dalları eşitleyen komut sanmak. Yazı da ikisini ayrı bölümlerde ayrı ayrı çürütüyor.",
+   "kanit": "Aynı cümlenin sonu: \"`pull`'u da bütün dalları eşitleyen bir komut sanmak\". Birincisi \"Üç ayrı main\", ikincisi \"pull\" bölümünde cevaplanıyor.",
+   "oneri": "Her sonucu kendi nedenine bağla. Ortak kök istiyorsan onu söyle: ikisi de hangi `main`'den söz edildiğini atlıyor."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "push: uzak dal yalnızca ileri sarılarak değişir",
+   "alinti": "Git'in kılavuzu bu kuralı bir koruma olarak tanımlar",
+   "sorun": "\"Bu kural\" henüz söylenmedi; önceki cümle `push.default=simple` ile `-u`'yu anlatıyor, kural ancak iki noktadan sonra geliyor. Okur önce yanlış kurala tutunuyor.",
+   "kanit": "Paragrafın sırası: getirmenin tersi, `push.default=simple`, `-u`, \"bu kuralı\", ardından kural.",
+   "oneri": "Önce kuralı söyle: \"Hedef bir dalsa `push` yalnız ileri sarmaya izin verir: uzak dalın gösterdiği commit, gönderdiğinin atası olmalıdır.\" Koruma olduğunu sonra ekle. Bu cümle kalsın, GS 7 ona dönüyor."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "dusuk",
+   "yer": "push: uzak dal yalnızca ileri sarılarak değişir",
+   "alinti": "Güvenlik ekibi sürüm adayının numarasını artırıp gönderiyor",
+   "sorun": "Adayı kimin çıkardığı karışıyor: önceki yazıda sürüm sorumlusu, bu yazının girişinde fatura geliştiricisi, burada numarayı artıran güvenlik ekibi. Okur ıraksamanın nedenini değil rolleri çözmeye takılabilir.",
+   "kanit": "GS 5 satır 21: \"Sürüm sorumlusu: 1.4.0 sürüm adayı main'den yapıldı\". Bu yazının girişinde görev \"fatura ekibindeki geliştirici\"de.",
+   "oneri": "Kimlikler değişmesin diye klonlara ve commit'lere dokunma. Tek cümleyle bağla: numarayı güvenlik ekibi yükseltiyor, adayı fatura geliştiricisi çıkaracak."
+  }
+ ],
+ "hesaplar": [
+  {
+   "alinti": "uzak depodaki main: 85fdda1 a klonundaki main: 31ad836",
+   "yeniden": "Kurulum bloğu boş klasörde Git 2.55.0 ile birkaç kez çalıştırıldı; iki kimlik de aynı çıktı.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "main 31ad836 [origin/main] sürüm: 1.4.0 adayı 85fdda1d575828f6e293fbbea1f2de3fbb269f37 HEAD 85fdda1d575828f6e293fbbea1f2de3fbb269f37 refs/heads/main",
+   "yeniden": "`git ls-remote origin` aynı tam kimliği HEAD ve refs/heads/main için verdi.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "From …/origin 31ad836..85fdda1 main -> origin/main",
+   "yeniden": "`git fetch` aynı satırı yazdı; `main` ve `feature/fatura-pdf` yerinde kaldı.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "by 1 commit, and can be fast-forwarded. 0 1 çıkış: 1",
+   "yeniden": "Yalnız `main`'de olan: 0. Yalnız `origin/main`'de olan: 85fdda1, yani 1. 85fdda1, f8db4cb'nin atası olmadığı için çıkış 1.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "1 file changed, 2 insertions(+), 1 deletion(-)",
+   "yeniden": "`noent: true` satırı silindi (1); boş `parseOptions` ve `rejectDoctype` satırları eklendi (2).",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "85fdda1 (HEAD -> main, origin/main, origin/HEAD) içe aktarma: DOCTYPE taşıyan belgeyi reddet",
+   "yeniden": "`git pull` sonrası grafik satır satır aynı; yeni commit yok, `main` 31ad836'dan 85fdda1'e kaydı.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Already up to date. çıkış: 1",
+   "yeniden": "`feature/fatura-pdf` ile kendi uzak izleme dalı f8db4cb'de eşit; 85fdda1 bu dalın atası değil, çıkış 1.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "! [rejected] main -> main (fetch first) push çıkış: 1",
+   "yeniden": "Getirmeden önceki push aynı satırı ve 1'i verdi. Getirdikten sonra aynı push \"(non-fast-forward)\" diyor; Şekil 2'nin etiketi bu yüzden tutmuyor.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "1 1 fatal: Need to specify how to reconcile divergent branches. pull çıkış: 128",
+   "yeniden": "Yalnız `main`'de eacea0f, yalnız `origin/main`'de 120d7b5: 1 ve 1. `pull` sistem ayarı kapalıyken 128 ile durdu.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "120d7b5e15ba0cba3df3d4a96ee998cff81a34ce dönüş: 0 karar alınamadı: fetch başarısız dönüş: 2",
+   "yeniden": "`aday_kimligi` uzak depo erişilebilirken ve erişilemezken çalıştırıldı; iki sonuç da aynı.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "ilk durumu kapatır, ikincisini açık bırakır",
+   "yeniden": "`|| true` silindi, uzak depo erişilemez: betik durmadı, 31ad836'dan aday yaptı, çıkış 0. Ancak `set -e` eklenince 128 ile durdu.",
+   "sonuc": "yanlis"
+  }
+ ],
+ "iddialar": [
+  {
+   "alinti": "dosyaların çıkarılmış bir kopyasını taşımayan, adı çoğunlukla `.git` ile biten bir depo",
+   "kaynak": "https://git-scm.com/docs/gitglossary",
+   "durum": "dogrulandi",
+   "bulgu": "bare repository maddesi: \"normally an appropriately named directory with a .git suffix that does not have a locally checked-out copy of any of the files under revision control\" (2.98.0, 23 Aralık 2026)."
+  },
+  {
+   "alinti": "onları sen taşıyamazsın, Git onları her ağ iletişiminde taşır",
+   "kaynak": "https://git-scm.com/book/en/v2/Git-Branching-Remote-Branches",
+   "durum": "yanlis",
+   "bulgu": "Cümle kaynakta aynen var, yani atıf doğru; ama `ls-remote`, `remote show` ve adresle yapılan getirme ağa çıktığı hâlde kaydı taşımadı, `update-ref` ağsız taşıdı. Bakılan tarih 23 Aralık 2026."
+  },
+  {
+   "alinti": "bir uzak izleme dalının doğrudan değiştirilmemesi, üzerine yerel commit yapılmaması gerektiğini ekler",
+   "kaynak": "https://git-scm.com/docs/gitglossary",
+   "durum": "dogrulandi",
+   "bulgu": "\"A remote-tracking branch should not contain direct modifications or have local commits made to it.\" (2.98.0, 23 Aralık 2026)"
+  },
+  {
+   "alinti": "komut sunuculara ulaşmaz, onlardan yerelde önbelleğe aldığını söyler",
+   "kaynak": "https://git-scm.com/book/en/v2/Git-Branching-Remote-Branches",
+   "durum": "dogrulandi",
+   "bulgu": "\"This command does not reach out to the servers, it's telling you about what it has cached from these servers locally.\" Deneyde uzak depo erişilemezken de `status` ve `branch -vv` aynı cevabı verdi. Yanındaki \"anından beri geçerlidir\" çevirisi düzelmeli."
+  },
+  {
+   "alinti": "getirme ve gönderme sırasında uzak ref ile yerel ref arasındaki eşleme kuralı",
+   "kaynak": "https://git-scm.com/docs/gitglossary",
+   "durum": "dogrulandi",
+   "bulgu": "\"is used by fetch and push to describe the mapping between remote ref and local ref\" (2.98.0). Baştaki `+` için Pro Git 10.6: \"The + tells Git to update the reference even if it isn't a fast-forward.\" Yazı `+`'yı açıklamıyor."
+  },
+  {
+   "alinti": "Pro Git'e göre Git'in klonlanan sunucuya verdiği varsayılan addır",
+   "kaynak": "https://git-scm.com/book/en/v2/Git-Basics-Working-with-Remotes",
+   "durum": "dogrulandi",
+   "bulgu": "\"that is the default name Git gives to the server you cloned from\" (bölüm 2.5, 23 Aralık 2026)."
+  },
+  {
+   "alinti": "yukarı akış dalı, bir dalın varsayılan olarak bütünleştirildiği daldır",
+   "kaynak": "https://git-scm.com/docs/gitglossary",
+   "durum": "yanlis",
+   "bulgu": "Kaynak yönü tersine söylüyor: \"The default branch that is merged into the branch in question (or the branch in question is rebased onto).\" (2.98.0, 23 Aralık 2026)"
+  },
+  {
+   "alinti": "ref'lerle birlikte geçmişlerini tamamlamak için gereken nesneleri getiren ve uzak izleme dallarını güncelleyen komut",
+   "kaynak": "https://git-scm.com/docs/git-fetch",
+   "durum": "dogrulandi",
+   "bulgu": "DESCRIPTION: \"along with the objects necessary to complete their histories. Remote-tracking branches are updated\". Aynı paragraf etiketlerin de getirildiğini söylüyor; yazı bunu atlıyor."
+  },
+  {
+   "alinti": "senin işinle birleştirmez, üzerinde çalıştığın hiçbir şeyi değiştirmez",
+   "kaynak": "https://git-scm.com/book/en/v2/Git-Basics-Working-with-Remotes",
+   "durum": "dogrulandi",
+   "bulgu": "\"it doesn't automatically merge it with any of your work or modify what you're currently working on\" (bölüm 2.5)."
+  },
+  {
+   "alinti": "iki uçtan yalnızca birinden ulaşılabilen commit'lerin kümesi",
+   "kaynak": "https://git-scm.com/docs/gitrevisions",
+   "durum": "dogrulandi",
+   "bulgu": "\"the set of commits that are reachable from either one of r1 (left side) or r2 (right side) but not from both\" (2.98.0). `--left-right --count`: \"print the counts for left and right commits\" (git-rev-list)."
+  },
+  {
+   "alinti": "sunucudaki ad alanları okuma erişimi denetimi için etkili değildir",
+   "kaynak": "https://git-scm.com/docs/git-fetch",
+   "durum": "dogrulandi",
+   "bulgu": "SECURITY: \"namespaces on a server are not effective for read access control\"; aynı bölüm git-push sayfasında da var (2.98.0, 23 Aralık 2026)."
+  },
+  {
+   "alinti": "önce aynı argümanlarla `git fetch` çalıştırır; sonra hangi uzak dalı bütünleştireceğine karar verir",
+   "kaynak": "https://git-scm.com/docs/git-pull",
+   "durum": "dogrulandi",
+   "bulgu": "DESCRIPTION üç adımı bu sırayla veriyor; argüman yoksa \"this defaults to the upstream for the current branch\" (2.98.0)."
+  },
+  {
+   "alinti": "Kılavuza göre `--ff-only` varsayılandır; yerel dal ıraksamışsa `pull` başarısız olur",
+   "kaynak": "https://git-scm.com/docs/git-pull",
+   "durum": "dogrulandi",
+   "bulgu": "\"it fails if your local branch has diverged from the remote branch. This is the default.\" Windows için Git'in olağan kurulumunda ise sistem ayarı `pull.rebase=false` olduğu için geçmiyor: https://gitforwindows.org/choosing-the-default-behavior-of-git-pull.html ve install.iss (23 Aralık 2026)."
+  },
+  {
+   "alinti": "ekip `pull.ff`, `pull.rebase` ya da `pull.squash` ayarlarından birini açıkça seçer",
+   "kaynak": "https://raw.githubusercontent.com/git/git/v2.98.0/builtin/pull.c",
+   "durum": "yanlis",
+   "bulgu": "Kod `pull.squash`'ı okumuyor, git-config sayfasında maddesi yok; `git -c pull.squash=true pull` ıraksamada 128 verdi. git-pull sayfası adı yine de anıyor, yani hata belgede."
+  },
+  {
+   "alinti": "Kaynaklar arasındaki bu fark, varsayılanın sürümler boyunca değiştiğini gösteriyor",
+   "kaynak": "https://github.com/git/git/commit/031e2f7ae195069d00d21cde906fce5b0318dbdd.patch",
+   "durum": "dogrulandi",
+   "bulgu": "Sonuç doğru, gerekçesi zayıf. Varsayılan 2.33.1'de değişti (\"pull: abort by default when fast-forwarding is not possible\"); 2.27.0-2.33.0 yalnız uyarıp birleştiriyordu."
+  },
+  {
+   "alinti": "`push` sayfasındaki bir not da `pull`'un bir birleştirme commit'i üreteceğini söyler",
+   "kaynak": "https://git-scm.com/docs/git-push",
+   "durum": "dogrulandi",
+   "bulgu": "NOTE ABOUT FAST-FORWARDS: \"A 'git pull' will create a merge commit C between commits A and B.\" (2.98.0)"
+  },
+  {
+   "alinti": "bütünleştirilen dal seninkinin bir torunuysa yeni bir birleştirme commit'i yapılmaz",
+   "kaynak": "https://git-scm.com/docs/gitglossary",
+   "durum": "dogrulandi",
+   "bulgu": "\"In such a case, you do not make a new merge commit but instead just update your branch to point at the same revision as the branch you are merging.\" (2.98.0)"
+  },
+  {
+   "alinti": "`origin/HEAD`, uzak deponun varsayılan dalını gösteren yerel bir kayıttır",
+   "kaynak": "https://git-scm.com/docs/git-remote",
+   "durum": "dogrulandi",
+   "bulgu": "`set-head` maddesi varsayılan dalı refs/remotes/<name>/HEAD'in gösterdiği yer diye tanımlıyor (2.98.0). Sayfa yazının Kaynakça'sında yok."
+  },
+  {
+   "alinti": "uzak depoda yanlışlıkla veri kaybını önlemek için yalnızca belirli güncellemelere izin verir ve hedef bir dalsa yalnızca ileri sarmaya",
+   "kaynak": "https://git-scm.com/docs/git-push",
+   "durum": "dogrulandi",
+   "bulgu": "PUSH RULES: \"only fast-forward updates are allowed, which means the destination must be an ancestor of the source commit\". Aynı bölüm kuralın zorla aşılabildiğini ve uzak deponun kendi yapılandırmasıyla reddedebildiğini de söylüyor; yazı bunu eksik bırakıyor."
+  },
+  {
+   "alinti": "Argümansız `push`, `push.default=simple` varsayılanıyla geçerli dalı uzak depoda aynı adı taşıyan dala gönderir",
+   "kaynak": "https://git-scm.com/docs/git-config",
+   "durum": "dogrulandi",
+   "bulgu": "\"push the current branch with the same name on the remote\" ve \"This mode is the default since Git 2.0\"."
+  },
+  {
+   "alinti": "kılavuz `--force` ile göndermeyi, geçmiş kaybetmeyi bilerek istediğin durumlara ayırır",
+   "kaynak": "https://git-scm.com/docs/git-push",
+   "durum": "dogrulandi",
+   "bulgu": "\"git push --force is a method reserved for a case where you do mean to lose history.\" (2.98.0)"
+  },
+  {
+   "alinti": "uzak depoda silinen dallar, `fetch --prune` ile temizlenmedikçe klonunda",
+   "kaynak": "https://git-scm.com/docs/git-fetch",
+   "durum": "dogrulandi",
+   "bulgu": "`--prune`: \"Before fetching, remove any remote-tracking references that no longer exist on the remote.\" Deneyde uzakta adı değişen `main`'in kaydı `--prune` olmadan yerinde kaldı."
+  },
+  {
+   "alinti": "Önkoşul: Git 2.29 ya da sonrası",
+   "kaynak": "https://raw.githubusercontent.com/git/git/v2.33.1/builtin/pull.c",
+   "durum": "yanlis",
+   "bulgu": "Blok `GIT_CONFIG_GLOBAL` için 2.32 (RelNotes 2.32.0), ıraksamadaki 128 için 2.33.1 istiyor."
+  },
+  {
+   "alinti": "Top 10'u okuduğumuz yazıdaki kural burada en sade hâliyle karşımıza çıkıyor",
+   "kaynak": "content/series-guvenlik/articles/owasp-and-verification/hata-yolunda-guvenlik-a10-2025.md",
+   "durum": "yanlis",
+   "bulgu": "Seri içi gönderme: cümle GS 2 satır 252'de, GS 1'de geçmiyor."
+  },
+  {
+   "alinti": "*git-ls-remote Documentation* (son güncelleme: Git 2.48.0)",
+   "kaynak": "https://git-scm.com/docs/git-ls-remote",
+   "durum": "eskimis",
+   "bulgu": "Sayfa bugün \"last updated in 2.98.0\" diyor; öteki altı Git künyesindeki sürümler de aynı biçimde eskidi (23 Aralık 2026)."
+  }
+ ],
+ "kaliplar": [
+  {
+   "tur": "giris_hatirlatmasi",
+   "yer": "Sunucuda var, klonunda yok",
+   "alinti": "Git'in zihinsel modelini kurduğumuz yazıdaki XXE yaması gerçekte başka bir makinede",
+   "karar": "kısalsın",
+   "neden": "Sahne sorunun kendisini taşıyor. Önceki yazıdan gereken tek şey yamanın ne yaptığı; \"dış varlık okuyan XML açığının yaması\" gibi bir yan cümle yeter."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Sunucuda var, klonunda yok",
+   "alinti": "Korunacak varlık, Git'in zihinsel modelini kurduğumuz yazıdakiyle aynı: üretime giden yapının yamayı içermesi.",
+   "karar": "kısalsın",
+   "neden": "Varlık, saldırgan, sınır ve varsayım kartta yeniden geliyor; ikisi de burada \"aynı\" diye geçiyor. Yeni olan iki şey kalsın: sınırın \"son öğrendiğin\" ile \"şu an tuttuğu\" arasında olması ve \"Söylemiyor; son öğrendiğini söylüyor.\" cümlesi."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "yazının bütünü",
+   "alinti": "Git'in zihinsel modelini kurduğumuz yazıdaki gibi, kaydedilmesi gereken şey bir commit kimliğidir",
+   "karar": "kısalsın",
+   "neden": "\"Git'in zihinsel modelini kurduğumuz yazı\" beş kez geçiyor. Gerekli olan yalnız bu geçiş; ötekiler \"aynı deney\" ya da \"önceki yazı\" olabilir."
+  },
+  {
+   "tur": "kutu",
+   "yer": "pull: fetch artı yalnızca geçerli dalın bütünleştirilmesi",
+   "alinti": "Teşhis et:** Fatura geliştiricisi yamanın birleştiğini öğrenince kendi dalına geçip `pull` yapıyor",
+   "karar": "anlatının içine taşınsın",
+   "neden": "Soru, girişteki ikinci yanlış beklentiyi sınıyor, yani hikâyenin devamı. Etiketi kaldırıp \"sıra fatura dalında\" diye sürdürmek yeter; çıktı ve \"Cümle doğru\" açıklaması kalsın."
+  },
+  {
+   "tur": "kutu",
+   "yer": "\"Güncelim\" ne zaman bir kanıttır?",
+   "alinti": "Bu betik hangi iki durumda yamasız ya da incelenmemiş bir aday üretir?",
+   "karar": "anlatının içine taşınsın",
+   "neden": "Betik yazının en işe yarar örneği. Kutu etiketi yerine \"bu iki satır iki ayrı durumda yanlış aday üretir\" diyerek sürerse düşünme anı korunur, sınav havası kalkar."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "\"Güncelim\" ne zaman bir kanıttır?",
+   "alinti": "İyi bir cevap `fetch`'in başarısını şart koşar ve başarısızlığı karar alınamadı diye ayrı ele alır",
+   "karar": "anlatının içine taşınsın",
+   "neden": "\"İyi bir cevap\" ve \"Zayıf cevap\" kalıbı iki teşhiste de var ve okura not veriyor. İçerik doğrudan söylenince aynı bilgi kalır: başarı şart koşulur, başarısızlık ayrı ele alınır."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "\"Güncelim\" ne zaman bir kanıttır?",
+   "alinti": "Bu yazıdaki komutları neyi taşıdıklarına göre bir araya getirince tablo kısa",
+   "karar": "çıksın",
+   "neden": "Cümle konuyu değil yazıyı anlatıyor. Tablonun cevapladığı soru yeter: hangi komut hangi ref'i taşır?"
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "fetch yalnızca uzak izleme dalını taşır",
+   "alinti": "Aynı protokolün bir sınırı da var ve bir organizasyon yöneticisi için doğrudan önemli.",
+   "karar": "kısalsın",
+   "neden": "Bölümün sorusu kaydın ne zaman taşındığı; okuma erişimi yan konu. Önemini duyuran cümle çıksın, paragraf iki cümleye insin: `fetch` geçmişin tamamını indirir, bir dal okuma sınırı değildir."
+  },
+  {
+   "tur": "gereksiz_tarihce",
+   "yer": "pull: fetch artı yalnızca geçerli dalın bütünleştirilmesi",
+   "alinti": "Pro Git ise `pull`'u hâlâ \"getir ve birleştir\" diye anlatır",
+   "karar": "kısalsın",
+   "neden": "Belgelerin birbirine göre yaşı okurun işine yaramıyor. 2.33.1 olgusu aynı işi tek cümlede görür ve ayarı neden seçmesi gerektiğini de söyler."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "push: uzak dal yalnızca ileri sarılarak değişir",
+   "alinti": "Varsayılan davranışın kendisi de bir güvenlik ağıdır: ne `push` ne `pull`, kimseye sormadan bir commit'i düşürür.",
+   "karar": "kısalsın",
+   "neden": "Aynı düşünce önceki paragrafta ve Şekil 2'nin başlığında var. Açılan yer, reddi kimin verdiğine ve hangi durumda verilmediğine ayrılsın."
+  },
+  {
+   "tur": "kutu",
+   "yer": "Karar kartı",
+   "alinti": "Klonunun son iletişimde öğrendiği ile uzak deponun şu an tuttuğu arasındaki durum sınırı",
+   "karar": "kalsın",
+   "neden": "Seriye özgü araç ve okur sürüm betiğini incelerken kullanır. Gövdedeki düzeltmeler karta da işlenmeli: 0 0 koşulu, `fetch first`, ret sinyali, `pull.ff=only`, istemci kuralı."
+  },
+  {
+   "tur": "sirada_ne_var",
+   "yer": "Sırada ne var",
+   "alinti": "Iraksayan iki `main` bu yazıda bilerek çözülmeden kaldı",
+   "karar": "kısalsın",
+   "neden": "Açık kalan iki işi söyleyen tek cümle yeter ve GS 7'nin girişi ona yaslanıyor. Üç bütünleştirme yolunu burada tanımlamak sonraki yazının işini öne çekiyor."
+  }
+ ],
+ "sekiller": [
+  {
+   "ad": "uc-an-uc-ref.svg",
+   "ogrettigi": "Aynı commit'ler yerinde dururken üç anda hangi ref'in kaydığını: push edilmiş ama getirilmemiş, `fetch` sonrası yalnız `origin/main`, `pull` sonrası `main`; `feature/fatura-pdf` hiç kıpırdamıyor.",
+   "kusur": "Paneller deneyle aynı. Başlığı yanlış genelliyor: `pull` tek başına çalışınca `origin/main`'i de taşır."
+  },
+  {
+   "ad": "iraksama-iki-ret.svg",
+   "ogrettigi": "Ortak atadan ayrılan iki commit'i ve ileri sarmanın iki yönde de neden olanaksız olduğunu: push uzaktakini, pull seninkini düşürürdü.",
+   "kusur": "\"git fetch sonrası\" anını çizdiği hâlde push reddini \"fetch first\" diye etiketliyor; o anda Git \"non-fast-forward\" der. Reddin gönderen klonda verildiği de görünmüyor."
+  }
+ ],
+ "iyi_calisan": [
+  "Sabit ad ve tarihle kurulan iki klonlu deney: çalıştırılabilir on bloğun onu da metindeki çıktıyı ve kimlikleri aynen verdi; GS 7 ve 8 bu kimliklerle sürüyor.",
+  "Açılış sahnesi: aynı anda `git status` \"up to date\" derken `git ls-remote`'un başka bir commit göstermesi, fikri tek bakışta kuruyor.",
+  "\"Üç ayrı main\" ayrımı ve \"güncel\" cevabının iki yerel kaydın eşitliğini kanıtladığı cümlesi.",
+  "\"Söylemiyor; son öğrendiğini söylüyor.\" cümlesi yazının fikrini en kısa hâliyle taşıyor.",
+  "\"Already up to date\" çıktısının yanlış değil, başka bir ref çifti hakkında doğru olduğunu göstermesi.",
+  "`--left-right --count` ile 0 1 ve 1 1 karşıtlığı: geride kalmak ile ıraksamak sayıyla ayrılıyor.",
+  "İki reddin tek ilkeye (dalın gösterdiği commit yenisinin atası mı) bağlanması.",
+  "Hangi komutun hangi ref'i taşıdığını veren tablo; içeriği doğru ve başvuru olarak işe yarıyor.",
+  "Adayın dal adından değil çözümlenmiş kimlikten yapılması ve başarısız getirmenin \"karar alınamadı\" diye ayrı tutulması."
+ ],
+ "ozet_notu": {
+  "cekirdek": [
+   "`git status`'un \"güncelsin\" cümlesi uzak depoya sorulmuş bir soru değildir; dalını klonundaki `origin/main` kaydıyla, yani diskteki iki şeyi birbiriyle karşılaştırır.",
+   "`origin/main`, klonunun uzaktaki `main` hakkında en son öğrendiği commit'tir. Onu bir getirme (`fetch`, `pull`'un içindeki de) ya da kabul edilen kendi gönderimin tazeler; arada uzak dal ilerlemiş olabilir.",
+   "Demek ki aynı anda üç `main` vardır: senin dalın, senin kaydın ve uzak depodaki dal. Hangi ikisinin karşılaştırıldığını bilmeden \"güncelim\" bir karar taşımaz.",
+   "`pull`, getirdikten sonra yalnız bulunduğun dala, o dalın yukarı akış dalını katar. Fatura dalının yukarı akışı kendi uzak kopyasıysa \"Already up to date\" doğrudur ve yama yine dalda değildir.",
+   "İki taraf da ilerlemişse ileri sarma olanaksızdır: gönderirsen uzaktaki, çekersen senin commit'in dalın geçmişinden düşerdi. Git durur ve kararı sana bırakır.",
+   "Gönderim reddini senin Git'in verir; zorla gönderen birini ancak uzak depodaki bir kural durdurur.",
+   "Sürüm kararı bu yüzden şu sırayla verilir: karar verdiğin uzak dalı adıyla getir; getirme başarısızsa \"karar alınamadı\" de; başarılıysa okunan tam kimliği al, yamayı içerdiğini denetle ve adayı o kimlikten yap."
+  ],
+  "ornek": "Fatura geliştiricisinin sabahı: `status` \"up to date with 'origin/main'\" diyor ve `main`'i 31ad836'da; `ls-remote` uzaktaki `main`'i 85fdda1'de, yani XXE yamasında gösteriyor. Aday o anda yerel `main`'den yapılsa yamasız çıkardı. `fetch`'ten sonra sayım 0 1 olur: kayıt tazelendi, `main` ve fatura dalı yerinde kaldı.",
+  "sinir": "Taze bir getirme yalnız istediğin depodaki istediğin dal için ve yalnız o an için konuşur. `origin` kendi çatalınsa, uzakta dalın adı değişmişse ya da uzak `main` zorla geri alınmışsa kayıt taze ama yanlış cevaptır; getirmeden bir saniye sonraki gönderimi de göstermez. Iraksamada durma davranışı Git'in kendi varsayılanıdır, Windows için Git'in olağan kurulumunda `pull` sessizce birleştirir.",
+  "sonrakine_birak": "Iraksamış iki `main`'in ve yamayı bekleyen fatura dalının nasıl bir araya getirileceği (7). Reddi bilerek ve güvenli aşmak (8) ve kuralı uzak depoya yazmak (12) da burada açılmaz."
+ },
+ "engeller": [
+  "GS 8'in reflog süresi ve GS 9'un \"onay bir insanın baktığını kanıtlar\" borcu başka bir oturumda düzeltiliyor; burada incelenmedi.",
+  "zsh bu makinede yok. `PIPESTATUS` ve satır sonu açıklamaları için bulgu zsh 5.9.2 kılavuzuna ve açıklamaları kapatılmış bash denemesine dayanıyor; macOS'un varsayılan kabuğunu Apple'ın sayfasından doğrulayamadım (429 döndü).",
+  "Deneyler Git 2.55.0 (Windows için Git) ile yapıldı. 2.98.0 ile 2.33.1'den eski sürümler yerelde çalıştırılmadı; davranışları kaynak koddan ve sürüm notlarından okundu.",
+  "Canlı bir GitHub organizasyonunda deneme yapılmadı. `forced` alanı, etkinlik görünümü ve kimliksiz HTTPS kısıtı GitHub'ın kendi metninden alındı.",
+  "Yan etki: açıklama satırı denemesi için açılan etkileşimli bash, deney komutlarını kullanıcının ~/.bash_history dosyasına da yazdı. Yazma sınırının dışında olduğu için geri alınmadı; dosya 23 Aralık 2026 13.28'de değişti, izler `origin.git` ve `bos.gitconfig` aramasıyla bulunur."
+ ]
+}

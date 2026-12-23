@@ -1,0 +1,28 @@
+=== B1: yukarı akış dururken branch -d (uzak dal önce silinmeden)
+feature/fatura-pdf ata mı main'e: 1
+warning: deleting branch 'feature/fatura-pdf' that has been merged to
+         'refs/remotes/origin/feature/fatura-pdf', but not yet merged to HEAD
+Deleted branch feature/fatura-pdf (was ec788df).
+çıkış: 0
+dal kaldı mı: 0
+=== B2: hazırlık alanı sürümü çalışma ağacındakinden farklıyken restore --staged ve reset
+MM docs/fatura.md
+ M docs/fatura.md
+çalışma ağacı:
+# Fatura
+CALISMA surumu
+HAZIRLIK dosyada mı: 0 · günlükte: 0 · fsck: 
+dangling blob 1a5d158e8136b6e5fa8c410f0a882ee88a192787
+dangling commit eacea0f57b10df193187520b339919f1c0818b03
+.git/lost-found/other/1a5d158e8136b6e5fa8c410f0a882ee88a192787: # Fatura|HAZIRLIK surumu|
+--- aynı şey argümansız reset ile
+MM docs/fatura.md
+ M docs/fatura.md
+# Fatura
+CALISMA2 surumu
+=== B3: tarif başka bir daldayken; izlenmeyen ve yeni eklenmiş dosya
+önce: feature/fatura-kdv-oran 8b452b8 fatura: gönderilmemiş iş
+sonra: feature/fatura-kdv-oran ac8d84d fatura: PDF şablonu ve KDV satırı
+izlenmeyen.txt: izlenmeyen.txt · eklenmis.txt: yok · fatura/yerel.ts: yok
+main nerede: ac8d84d fatura: PDF şablonu ve KDV satırı
+BITTI

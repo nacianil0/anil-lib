@@ -1,0 +1,2 @@
+To <geçici>/origin.git
+   ac8d84d..4021fbd  main -> main

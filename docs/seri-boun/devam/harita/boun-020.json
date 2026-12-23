@@ -1,0 +1,1082 @@
+{
+ "seri": "boun",
+ "sira": 20,
+ "slug": "bol-ve-yonet-kazanc-nereden-gelir",
+ "fikir": "Bir problemi parçalara bölmek işi kendiliğinden azaltmaz: kazanç ancak parçaların toplam işi bütünü doğrudan çözmekten az kaldığında ve birleştirme bu farkı yemediğinde gelir, o zaman da özyinelemenin her seviyesinde katlanır.",
+ "gecersiz_kilan": "Aynı alt problem ağaçta defalarca çıkıyorsa ya da birleştirme bütünü baştan çözmek kadar pahalıysa bölmek kazandırmaz; girdi küçükken de çağrıların sabit yükü yüzünden doğrudan yöntem öne geçer.",
+ "soru": "Bir problemi bölüp parçaları özyinelemeyle çözmek ne zaman doğrudan çözmekten hızlı olur ve kazanç tam olarak nereden gelir?",
+ "cevap": "Doğrudan yöntem n^k iş istiyorsa boyu n/b olan a parça toplam a/b^k kat iş ister: çarpmada dört yarım parça 4 × 1/4 = 1 verir, kazanç yoktur; Karatsuba'nın üç parçası 3/4 verir ve oran her seviyede yeniden çarpılır. Kazanmak için ya daha az ya da daha küçük parça üretir ya da birleştirmeyi ucuzlatırsın.",
+ "terimler": [
+  {
+   "terim": "böl ve yönet (divide and conquer)",
+   "is": "Problemi aynı türden daha küçük parçalara ayırıp her birini aynı yordamla çözen, sonra cevapları birleştiren tasarım deseni.",
+   "kritik": true
+  },
+  {
+   "terim": "maliyet bağıntısındaki üç büyüklük: a, b ve g(n)",
+   "is": "Parça sayısı, parçanın kaçta bire indiği, bölme ile birleştirmenin işi. Bir iyileştirmenin hangisini değiştirdiğini söyleyince kazancın nereden geldiği görünür.",
+   "kritik": true
+  },
+  {
+   "terim": "Karatsuba çarpımı",
+   "is": "Yarım boylu dört çarpımın yerine üçünü koyar; ortadaki katsayı için iki çarpımın ayrı ayrı değil, yalnız toplamının gerektiğinden yararlanır.",
+   "kritik": true
+  },
+  {
+   "terim": "Strassen'in matris çarpımı",
+   "is": "Aynı takası matrislerde yapar: sekiz blok çarpımı yerine yedi çarpım ve daha çok toplama.",
+   "kritik": false
+  },
+  {
+   "terim": "konveks kabuk (convex hull)",
+   "is": "Nokta kümesini saran en küçük dışbükey çokgen; bölmesi kolay, birleştirmesi zor olan örnek problem.",
+   "kritik": true
+  },
+  {
+   "terim": "üst teğet ve alt teğet",
+   "is": "İki kabuğu tek kabuğa bağlayan iki doğru parçası; nasıl bulundukları bütün algoritmanın sınıfını belirler.",
+   "kritik": true
+  },
+  {
+   "terim": "iki parmakla yürüme",
+   "is": "Teğeti bütün nokta çiftlerini denemeden, iki kabuk boyunca hep aynı yönde ilerleyerek doğrusal adımda bulur.",
+   "kritik": true
+  },
+  {
+   "terim": "i'inci en küçük eleman ve medyan (seçim problemi)",
+   "is": "Bütün sırayı değil, tek bir sıradaki elemanı ister; bu yüzden iki parçanın yalnız birine inmek yeter.",
+   "kritik": true
+  },
+  {
+   "terim": "medyanların medyanı",
+   "is": "Ayırma elemanını, iki yanında da elemanların belli bir payı kalacak biçimde seçer; en kötü durumu bu garanti düzeltir.",
+   "kritik": true
+  },
+  {
+   "terim": "payların toplamı",
+   "is": "Alt problem boylarının n'ye oranlarının toplamı. Birleştirme doğrusalken 1'in altındaysa toplam iş doğrusal kalır, tam 1 ise her seviye aynı işi yapar ve logaritma çarpanı gelir.",
+   "kritik": true
+  },
+  {
+   "terim": "tabana devretme eşiği (base case cutoff)",
+   "is": "Özyinelemenin hangi boyda kesilip basit yönteme geçileceğini söyleyen, ölçülerek seçilen sayı.",
+   "kritik": true
+  },
+  {
+   "terim": "örtüşen alt problemler",
+   "is": "Ağaçta aynı alt problemin birden çok yerde çıkması; böl ve yönetin yanlış desen olduğunu gösteren işaret.",
+   "kritik": true
+  },
+  {
+   "terim": "dinamik programlama",
+   "is": "Burada yalnız adı geçer: örtüşen alt problemleri bir kez çözüp saklayan desen, 22. yazının konusu.",
+   "kritik": false
+  }
+ ],
+ "dayandigi_terimler": [
+  {
+   "terim": "yineleme bağıntısı T(n) = a·T(n/b) + g(n)",
+   "nerede": "BOUN 18, “Özyinelemenin faturası”"
+  },
+  {
+   "terim": "Master Teoremi, üç durumu ve düzenlilik koşulu",
+   "nerede": "BOUN 18, “Master Teoremi”; g(n) polinomsa koşulun kendiliğinden sağlandığı da orada"
+  },
+  {
+   "terim": "özyineleme ağacı ve yaprak sayısı n^(log_b a)",
+   "nerede": "BOUN 18, “Özyineleme ağacı: seviye seviye topla”"
+  },
+  {
+   "terim": "polinomsal olarak küçük",
+   "nerede": "BOUN 18, Master Teoremi bölümündeki ε paragrafı"
+  },
+  {
+   "terim": "tahmin et ve tümevarımla doğrula",
+   "nerede": "BOUN 18, aynı adlı bölüm; medyan bağıntısının c ≥ 10s hesabı da “Teoremin uygulanmadığı yerler” bölümünde yapılmış"
+  },
+  {
+   "terim": "Θ gösterimi ve kesişim noktası",
+   "nerede": "BOUN 17; kesişim örnekleri “Sabitler ne zaman yalan söyler” bölümünde"
+  },
+  {
+   "terim": "döngü değişmezi; başlatma, koruma, sonuçlanma",
+   "nerede": "BOUN 19"
+  },
+  {
+   "terim": "hızlı üs alma",
+   "nerede": "BOUN 19"
+  },
+  {
+   "terim": "boş doğruluk",
+   "nerede": "BOUN 2; BOUN 19'da yeniden kullanılıyor"
+  },
+  {
+   "terim": "güçlü tümevarım ve özyinelemeli algoritmanın üç adımlı doğruluk iskeleti",
+   "nerede": "BOUN 4; ikinci adım (çağrılar daha küçük girdiyle yapılır, özyineleme bu yüzden biter) burada kullanılmıyor"
+  },
+  {
+   "terim": "Fibonacci sayılarının özyinelemeli tanımı",
+   "nerede": "BOUN 4"
+  },
+  {
+   "terim": "birleştirmeli, eklemeli ve hızlı sıralama; ayırma (partition)",
+   "nerede": "BOUN 15"
+  },
+  {
+   "terim": "ikili arama; özyineleme derinliğinin bellek maliyeti",
+   "nerede": "BOUN 9"
+  },
+  {
+   "terim": "çağrı yığını",
+   "nerede": "BOUN 10, yığın paragrafı"
+  },
+  {
+   "terim": "kaba kuvvet",
+   "nerede": "BOUN 5 ve 6'da “bütün alt kümeleri deneyen” diye geçiyor, tanımı yok; burada “bütün çiftleri deneyen” demek yeter"
+  },
+  {
+   "terim": "ekstremal argüman ve karşı örnek disiplini",
+   "nerede": "BOUN 7 ve BOUN 3; yalnız kapanışta anılıyor"
+  },
+  {
+   "terim": "dışbükey",
+   "nerede": "acilmamis (1–19 arasında hiç geçmiyor)"
+  },
+  {
+   "terim": "konveks kabuk",
+   "nerede": "BOUN 18'de adı geçiyor ama tanımsız; ilk tanım bu yazıda"
+  },
+  {
+   "terim": "n × n matris çarpımı",
+   "nerede": "acilmamis (BOUN 16'da yalnız adı geçiyor; ön bilgi sayılıyor)"
+  },
+  {
+   "terim": "“pin”",
+   "nerede": "acilmamis (seri yazarının kendi sözü; BOUN 9'da böyle bir sözcük yok)"
+  },
+  {
+   "terim": "“Faz C”",
+   "nerede": "BOUN 1; yazıya doğrudan gelen okura açıklanmıyor"
+  }
+ ],
+ "gonderme_yapanlar": [
+  {
+   "yazi": "BOUN 18 (Master Teoremi tablosunun ardındaki paragraf ve “Alt problemler eşit boyutta değilse”)",
+   "ne_ariyor": "Kabuk örneğinde naif birleştirmenin Θ(n²), iki parmaklı birleştirmenin Θ(n log n) verdiğini önceden söylüyor; medyan bağıntısını ve doğrusal çözümünü de veriyor.",
+   "korunacak_yer": "Kabuk bölümündeki iki bağıntı ile medyan bağıntısı aynı sayılarla kalmalı: 2T(n/2) + Θ(n²), 2T(n/2) + Θ(n), 1/5 + 7/10 = 9/10."
+  },
+  {
+   "yazi": "BOUN 19 (kapanış)",
+   "ne_ariyor": "“bir problemi ikiye bölmek tek başına hiçbir şey kazandırmayabilir … Cevap iki yerdedir” diyerek bu yazıya bağlıyor.",
+   "korunacak_yer": "Dört çarpımlı açılış ve kazancın yerini söyleyen paragraf. Kaldıraç sayısı üçe çıkarsa 19'daki “iki yerdedir” sözü de düzeltilmeli."
+  },
+  {
+   "yazi": "BOUN 21 (açılış)",
+   "ne_ariyor": "“Böl ve yönet bir problemi parçalayarak çözüyordu” deyip açgözlü yaklaşımı bunun karşısına koyuyor.",
+   "korunacak_yer": "İlk bölümdeki üç adımlı tanım: böl, çöz, birleştir."
+  },
+  {
+   "yazi": "BOUN 21 (“Neden çalışır: iki özellik ve bir değişim”)",
+   "ne_ariyor": "Optimal altyapının “böl-yönetten … tanıdık” olduğunu söylüyor.",
+   "korunacak_yer": "Bu yazıda o terim hiç geçmiyor. Ya doğruluk bölümüne “bütünün cevabı parçaların doğru cevaplarından kurulur” cümlesi konur ve 21 buna bağlanır ya da 21'deki söz düzeltilir."
+  },
+  {
+   "yazi": "BOUN 21 (en erken biten kuralının ispatı)",
+   "ne_ariyor": "“önceki makalenin diliyle” diyerek değişmezden söz ediyor.",
+   "korunacak_yer": "Doğruluk bölümündeki birleştirme değişmezi. Asıl aranan yer BOUN 19; 21'in adresi düzeltilirse bu yazıya yük kalmaz."
+  },
+  {
+   "yazi": "BOUN 21 (kapanış) ve BOUN 22 (açılış)",
+   "ne_ariyor": "Naif Fibonacci özyinelemesinin aynı alt problemi milyonlarca kez çözdüğünü ve “örtüşme” sözcüğünü burada görülmüş sayıyor.",
+   "korunacak_yer": "“Desenin çöktüğü yer” bölümündeki Fibonacci paragrafı ve “örtüşen alt problemler” terimi."
+  },
+  {
+   "yazi": "BOUN 22 (kanonik teşhis örneği)",
+   "ne_ariyor": "Çağrı sayısı 2·F(n + 1) − 1 ve F(15)'in 987 kez hesaplanması.",
+   "korunacak_yer": "Aynı formül ve aynı sayı (F(30) örneği); biri değişirse öteki yazı da değişmeli."
+  },
+  {
+   "yazi": "BOUN 22 (çağrı grafı paragrafı)",
+   "ne_ariyor": "Böl ve yönette çağrı grafının ağaç olduğunu, her alt problemin tek bir yerden çağrıldığını söylüyor.",
+   "korunacak_yer": "Özyineleme ağacının teşhis aracı olarak kullanıldığı paragraf: aynı alt problem birden çok kez beliriyorsa desen yanlıştır."
+  },
+  {
+   "yazi": "BOUN 24 (çarpım denetleyicisi örneği)",
+   "ne_ariyor": "Matris çarpımının “Strassen'le bile O(n^2,81)” sürdüğünü bilinir sayıyor.",
+   "korunacak_yer": "Birinci kaldıraç bölümündeki Strassen paragrafı ve n^2,81."
+  },
+  {
+   "yazi": "BOUN 36 (“Rastgeleleştirilmiş seçim”)",
+   "ne_ariyor": "“rastgele eksenli seçimin ‘ortalamada iyi’ olduğunu söyleyip analizini hiç yapmamıştık. Şimdi ödeyelim” diyor.",
+   "korunacak_yer": "“Rastgele seçmek ortalamada iyidir” cümlesi. Beklenti analizi buraya eklenmemeli; eklenirse 36'nın girişi yanlış olur."
+  }
+ ],
+ "gondermeler": [
+  {
+   "hedef": "BOUN 18 (metin “önceki makale” diyor)",
+   "ne_ariyor": "T(n) = a·T(n/b) + g(n) yazılışı",
+   "hedefte": "var",
+   "not": "İçerik var, adres yanlış: önceki yazı 19'dur. Aynı yanlış aşağıdaki üç maddede de var."
+  },
+  {
+   "hedef": "BOUN 18 (metin “önceki makalenin uygulama tablosu” diyor)",
+   "ne_ariyor": "Tablonun son satırının 3T(n/2) + Θ(n) olması",
+   "hedefte": "var",
+   "not": "Tablo ve satır yerinde; 19. yazıda tablo yok."
+  },
+  {
+   "hedef": "BOUN 18 (metin “önceki makalede ‘Master Teoreminin sustuğu yerler’” diyor)",
+   "ne_ariyor": "Eşit olmayan alt problemlerin teoremin dışında kaldığı liste",
+   "hedefte": "kismen",
+   "not": "Liste var ama başlığı “Teoremin uygulanmadığı yerler”; tırnak içindeki ad orada geçmiyor."
+  },
+  {
+   "hedef": "BOUN 18 (metin “önceki makalede özyineleme ağacını bir maliyet aracı olarak” diyor)",
+   "ne_ariyor": "Ağaçla seviye seviye toplama",
+   "hedefte": "var",
+   "not": "Bölüm yerinde, adres yanlış."
+  },
+  {
+   "hedef": "BOUN 19 (metin “önceki makalenin aracı tam buraya oturur” diyor)",
+   "ne_ariyor": "Döngü değişmezi ve üç adımı",
+   "hedefte": "var",
+   "not": "“Önceki makale” sözünün doğru kullanıldığı tek yer. Birleştirme döngüsünün kendisi 19'da ispatlanmamış, o yüzden koruma adımı burada eksiksiz verilmeli."
+  },
+  {
+   "hedef": "BOUN 15, 9 ve 19 (“Bu seride deseni farkında olmadan zaten kullandık”)",
+   "ne_ariyor": "Birleştirmeli sıralama, ikili arama, hızlı üs alma",
+   "hedefte": "var",
+   "not": "Üçü de var; “farkında olmadan” yanlış, 15'in bir ara başlığı “Böl ve yönet: birleştirmeli sıralama”."
+  },
+  {
+   "hedef": "BOUN 15 (“Hızlı sıralamanın ayırma fikrini ödünç alalım”)",
+   "ne_ariyor": "Ayırma (partition) ve eksen",
+   "hedefte": "var",
+   "not": "Tanım orada; burada tek cümlelik hatırlatma yeterli."
+  },
+  {
+   "hedef": "BOUN 17 (“asimptotik makalesinde kurduğumuz kesişim noktası argümanı”)",
+   "ne_ariyor": "Asimptotik olarak iyi olanın küçük girdide geride kalabilmesi",
+   "hedefte": "var",
+   "not": "1000n ile n² örneği. Aynı bölümün uyarısı bu yazıdaki n ≤ 15 hesabını da vuruyor."
+  },
+  {
+   "hedef": "BOUN 15 (“Sıralama makalesinde adını anmıştık; gerekçesi buydu”)",
+   "ne_ariyor": "Küçük parçaların eklemeli sıralamaya devredilmesi",
+   "hedefte": "kismen",
+   "not": "Devretme orada var, ama gerekçesi karşılaştırma sayısı değil: “sabitleri o kadar küçüktür ki” deniyor. Doğru olan 15'teki gerekçe."
+  },
+  {
+   "hedef": "BOUN 9 (“Karmaşıklık makalesinde açtığımız bu pin”)",
+   "ne_ariyor": "Özyineleme derinliğinin bellek maliyeti olması",
+   "hedefte": "var",
+   "not": "İçerik var; “pin” sözcüğü orada geçmiyor."
+  },
+  {
+   "hedef": "BOUN 21 (kapanış)",
+   "ne_ariyor": "Açgözlü kuralın doğruluğunun ispatı, yanlışlığının gösterilmesi",
+   "hedefte": "var",
+   "not": "21 aynı cümlelerle açılıyor; kapanış oradaki girişin kopyası gibi duruyor."
+  },
+  {
+   "hedef": "BOUN 22 (“O desenin adı dinamik programlamadır”)",
+   "ne_ariyor": "Alt problemleri bir kez çözüp saklamak",
+   "hedefte": "var",
+   "not": "Adı ve tek cümlelik tanımı burada yeterli; nasıl yapıldığı 22'nin işi."
+  },
+  {
+   "hedef": "BOUN 7 ve BOUN 3 (kapanış)",
+   "ne_ariyor": "Ekstremal argüman ve karşı örnek disiplini",
+   "hedefte": "var",
+   "not": "İkisi de yerinde, ama 21'in işini burada haber vermek gerekmiyor."
+  },
+  {
+   "hedef": "BOUN 1 (“Faz C'nin geri kalanı tasarım desenleridir”)",
+   "ne_ariyor": "Serinin fazları",
+   "hedefte": "var",
+   "not": "Okura fikir vermiyor, çıkabilir."
+  }
+ ],
+ "bosluklar": [
+  {
+   "tur": "yanlis_hesap",
+   "onem": "yuksek",
+   "yer": "Küçük girdilerde tabana devretmek, 2. paragraf",
+   "alinti": "n²/4 ile n log₂ n eşitsizliğini çözersen n ≤ 15 için eklemeli sıralamanın daha az karşılaştırma yaptığını görürsün.",
+   "sorun": "Eşitsizliğin çözümü doğru, ondan çıkarılan olgu yanlış. İki formül de büyük n'nin baş terimi; atılan terimler tam da küçük n'de belirleyici. Eklemeli sıralamanın gerçek ortalaması n(n − 1)/4 + n − Hₙ (Hₙ = 1 + 1/2 + … + 1/n), yani n²/4'ün üstünde; birleştirmeli sıralamanınki n log₂n'in altında. Gerçekte eklemeli sıralama hiçbir n'de daha az karşılaştırma yapmıyor. Okur hem yanlış bir olgu öğreniyor hem de küçük girdide eklemeliyi öne geçiren asıl nedeni kaçırıyor: çağrı açmaz, elemanları başka diziye taşımaz, iç döngüsü ucuzdur. 17. yazı, asimptotik gösterimin attığı sabitlerin küçük n'de sonucu tersine çevirebildiğini anlatıyordu; burada atılan alt terimler aynı şeyi yapıyor.",
+   "kanit": "Kendi sayımım (n ≤ 8'de bütün dizilişler, üstünde 4.000 rastgele dizi ve kapalı formül), eklemeli / birleştirmeli: n = 4: 4,92 / 4,67; n = 8: 19,28 / 15,73; n = 10: 29,57 / 22,67; n = 15: 64,18 / 41,69. n = 2 ile 199 arasında eklemelinin kesin olarak az karşılaştırma yaptığı tek bir n yok; 2 ve 3'te eşitler. Süre ise tersini söylüyor (Node 24, tamsayı dizileri): n = 8'de 129 ns'ye 301 ns, n = 16'da 294 ns'ye 734 ns, eklemeli önde.",
+   "oneri": "n ≤ 15 hesabı bütünüyle çıksın, paragraf ölçüme dayansın: “16 elemanda eklemeli sıralama ortalama 73, birleştirmeli 46 karşılaştırma yapar; yine de eklemeli daha kısa sürer, çünkü çağrı açmaz ve elemanları başka diziye taşımaz.” Eşiğin formülden değil ölçümden seçildiğini söyle ve kaynaklı iki sayı ver: GNU C++ kütüphanesinin sıralaması 16'da, CPython'un büyük sayı çarpması 70 basamakta (30 bitlik) kesiyor."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "yuksek",
+   "yer": "Bölmek tek başına hiçbir şey kazandırmaz, son paragraf; aynı söz summary'de, birinci kutuda ve “Mülakatta nasıl görünür” bölümünde de var",
+   "alinti": "Böl ve yönetin bütün başarı hikâyeleri bu iki kaldıraçtan birine dayanır.",
+   "sorun": "Üçüncü kaldıraç, yani parçaların boyu, “problemin doğası” diye eleniyor; oysa o da tasarımcının seçimi. Yazının kendi medyan örneği iddiayı bozuyor: beşli ve üçlü grupta iki alt problem ve doğrusal ek iş aynı kalıyor, yalnız payların toplamı 9/10'dan 1'e çıkıyor ve bağıntının çözümü Θ(n)'den Θ(n log n)'e kayıyor. Çarpmada da öyle: Toom-3 sayıyı üçe böler, alt problem üçten beşe çıkar, birleştirme pahalanır, üs yine de düşer. Kazancı a ya da g(n) tek başına belirlemez; üçünün birlikte verdiği oran belirler.",
+   "kanit": "GMP 6.3.0 el kitabı §15.1.3 (https://gmplib.org/manual/Toom-3_002dWay-Multiplication.html): Toom-3 üçte bir boyda beş çarpım yapar, üssü log5/log3 ≈ 1,465'tir; değerlendirme ve ara değer adımları daha çok iş istediği hâlde Karatsuba'nın 1,585'ini geçer. log₃5 = 1,4650 ve log₂3 = 1,5850'yi hesapladım.",
+   "oneri": "“Değiştirebileceğin üç şey var: parçaların sayısı, boyu ve birleştirmenin işi” de. Yazarın sezdiği doğru yanı koru: çarpmada yalnız b'yi büyütmek işe yaramaz, çünkü b parçaya ayırınca naif yöntem b² çarpım ister ve b² × 1/b² yine 1 eder. Medyan bölümünü üçüncü kaldıracın örneği olarak bağla. summary'deki “Kazanç yalnızca iki yerdedir” ile 19. yazının kapanışındaki “Cevap iki yerdedir” buna göre değişsin."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "yuksek",
+   "yer": "Bölmek tek başına hiçbir şey kazandırmaz, 3. ve 4. paragraf",
+   "alinti": "Sebebi bağıntının içinde görünüyor. Elinde yalnızca üç kaldıraç var: alt problem sayısı a, küçülme çarpanı b ve ek iş g(n).",
+   "sorun": "Vaat edilen sebep gelmiyor; paragraf onun yerine kaldıraçları sayıyor. Okurun elinde “Master Teoremi Θ(n²) dedi”den başka bir şey kalmıyor. Oysa sebep bir satır: yarım boylu iki sayıyı çarpmak işin yarısını değil dörtte birini ister, dört tanesi yine tam bir bütün eder. Bu cümle olmadan Karatsuba'nın neden işe yaradığı (3 × 1/4 = 3/4) ve kazancın neden her seviyede katlandığı da kurulamıyor; yazının asıl fikri okura sonuç olarak veriliyor. Başlık da olduğundan geniş duruyor: karesel bir sıralamada tek bir bölme işin yarısını gerçekten siler.",
+   "kanit": "1.000 basamakta okul yöntemi 1.000.000 basamak çarpımı ister; bir kez bölünce 4 × 250.000 = 1.000.000, üç çarpımla 750.000. Sıralamada durum farklı (kodla saydım): 1.000 elemanı seçmeli sıralamak 499.500 karşılaştırma; ikiye bölüp yarıları yine seçmeli sıralayıp birleştirince 124.750 + 124.750 + 995 = 250.495. BOUN 19 aynı iddiayı “kazandırmayabilir” diye daha dikkatli kuruyor.",
+   "oneri": "Master Teoremi'nden önce tek bir bölmenin hesabını ver: “Boy yarıya inince iş dörtte bire iner; dört parça yine bütünü verir.” Sonra ölçütü söyle: doğrudan yöntem n^k ise a parça a/b^k kat iş ister; 1 ise kazanç yok, 1'in altındaysa oran her seviyede yeniden çarpılır, on seviyede (3/4)¹⁰ yaklaşık 1/18 eder. Başlık kalabilir, ama ilk paragraf bunun çarpma için geçerli olduğunu, sıralamada 2 × 1/4 = 1/2 olduğundan bölmenin kazandırdığını söylesin."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "yuksek",
+   "yer": "İkinci kaldıraç: birleştirmeyi ucuzlatmak, 4. paragraf",
+   "alinti": "çünkü en büyük değilse doğrunun iki yanında da nokta kalır ve o bir teğet olamaz",
+   "sorun": "Gerekçe yanlış. Alt teğet y(i, j)'yi en büyük yapmaz, ama bütün noktalar onun tek yanında kalır; yani teğettir. Bu gerekçeyle alt teğet diye bir şey olamazdı; dikkatli okur iki cümle sonraki “Alt teğet simetriktir” sözünde çelişkiye düşer. Doğru iddia yalnız üst tarafla ilgili: en büyük değilse doğrunun üstünde en az bir nokta kalır. Kaynak ders notu da cümleyi böyle gevşek kuruyor, yanlış oradan taşınmış.",
+   "kanit": "Şekil 2'nin koordinatlarıyla hesapladım: alt teğet (130, 205)–(340, 210), yirmi çift içinde L'yi en alçakta kesen çift; üstünde 7, altında 0 nokta var. Rastgele 1.000 örneğin hepsinde en küçük y'yi veren çiftin altında nokta kalmadı. MIT 6.046J 2015, 2. ders notunun ekinde doğru hâli var: iki parmağın hiçbir hareketi y'yi artırmıyorsa doğrunun üstünde nokta yoktur.",
+   "oneri": "“L'yi en yukarıda kesen çift üst teğettir: doğrunun üstünde bir nokta kalsaydı, o noktayı karşı kabuktaki uçla birleştiren parça L'yi daha da yukarıda keserdi” de. Alt teğet için aynı cümle “en aşağıda” ve “altında” ile yinelenir."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "yuksek",
+   "yer": "Küçük girdilerde tabana devretmek, 2. paragrafın sonu",
+   "alinti": "sabitler nedeniyle Strassen, sıradan çarpımı ancak kabaca n ≥ 32'den itibaren geçer",
+   "sorun": "Sayı 14 Eylül 2005 tarihli bir ders slaydından geliyor ve o günün makinelerini anlatıyor; metin onu tarihsiz, genel bir sınır gibi veriyor. Eşik makineye ve karşılaştırılan sıradan çarpmanın ne kadar iyi yazıldığına bağlı; ayarlanmış kütüphanelerle yapılan ölçümlerde yüzlerle binler arasında çıkıyor. Okur, Strassen'in 32 × 32'den sonra hep daha hızlı olduğunu öğrenmiş oluyor.",
+   "kanit": "Slayt L2.44 (MIT SMA 5503, 2005) sayıyı “bugünün makineleri” kaydıyla veriyor. Huang, Smith, Henry ve van de Geijn (2016, https://arxiv.org/abs/1605.01078, §3.3): önceki uygulamalarda geçiş noktası tek çekirdekte çoğu zaman 2.000'e varıyor, kendi uygulamalarında 500'e iniyor. D'Alberto ve Nicolau (https://www.ics.uci.edu/~paolo/Reference/paoloA.ishp-vi.pdf): yayınlardaki sonuçlar birbirini tutmuyor; her boyda hızlı bulan da, 500 dolayı ya da 1.000 üstü diyen de var, eşik ölçülerek bulunmalı. Yalnız işlem saysan tek düzeyde eşik 16 çıkıyor (2n³ − n² ile 7n³/4 + 11n²/4); fark, toplamaların bellekte işlem sayısının gösterdiğinden pahalıya gelmesinden.",
+   "oneri": "“Strassen küçük matrislerde kaybeder; geçiş noktası makineye bağlıdır ve ayarlanmış kütüphanelerle yapılan ölçümlerde yüzlerle binler arasında çıkar (2016)” de ve 2016 ölçümünü kaynağa ekle. 32 kalacaksa yılı ve “o günün makineleri” kaydıyla kalsın."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "orta",
+   "yer": "Şekil 2 ve alt metni",
+   "alinti": "A'nın üst noktasıyla B'nin üst noktasını birleştiren kalın bir doğru parçası üst teğet olarak",
+   "sorun": "Çizimde üst teğet iki kabuğun en yüksek noktalarını, alt teğet en alçak noktalarını birleştiriyor; alt metin de böyle anlatıyor. Okur “en yüksek iki noktayı birleştir, bitti” kestirmesini öğrenir. O zaman yürüyüşe neden gerek olduğu da anlaşılmaz. Genel olarak doğru değil.",
+   "kanit": "Karşı örnek (kodla denetlendi): A = (−6, 6), (−1, 5), (−3, 1); B = (1, 1), (5, 2), (3, −2). En yüksek ikili (−6, 6)–(5, 2), (−1, 5)'i üstünde bırakıyor; gerçek üst teğet (−1, 5)–(5, 2). İki yanda sekizer rastgele noktayla 20.000 denemenin %24'ünde üst teğet en yüksek iki noktayı birleştirmiyor. MIT 2. ders notunun eki de teğet ucunun en yüksek nokta olması gerekmediğini söylüyor.",
+   "oneri": "Şekli bu örnekle yeniden çiz: en yüksek iki noktayı birleştiren ince çizgi bir noktayı dışarıda bıraksın, kalın çizgi gerçek teğet olsun. Alt metin “üst noktalar” yerine ucun neden o nokta olduğunu söylesin."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "İkinci kaldıraç: birleştirmeyi ucuzlatmak, 4. paragraf",
+   "alinti": "Bir parmağı saat yönünde, diğerini tersine kaydırarak bu maksimuma yürünür ve her adımda bir nokta tüketildiği için toplam Θ(n) olur.",
+   "sorun": "Bölümün bütün kazancı bu cümlede, ama yöntem buradan uygulanamıyor: hangi parmak hangi yöne gider, ne zaman ilerler, ne zaman durur yazmıyor. İki soru da açık kalıyor: yürüyüş neden ara bir tepede takılmaz, parmaklar neden geri dönmez. İkisinin cevabı kabukların dışbükey olması; o hiç anılmıyor. Teğetler bulunduktan sonraki “kesip yapıştırma”nın doğrusal olduğu da söylenmiyor; bağıntıdaki Θ(n) onu da kapsamak zorunda.",
+   "kanit": "MIT 2. ders notunun sözde kodu: B'deki parmağı saat yönünde ilerletmek y'yi artırıyorsa onu ilerlet, yoksa A'daki parmağı ters yönde ilerletmek artırıyorsa onu, ikisi de artırmıyorsa dur; biçimsel ispatın derste verilmediği de notta yazıyor. Kodladım: 4.000 rastgele örneğin hepsinde en büyük y'ye ulaştı. Bir çember üstündeki 1.024 noktada, bütün birleştirmelerin toplamında üst teğet için 1.022 tur yetti; bütün çiftler denenseydi 523.264 olurdu. Şekil 2'nin noktalarında yirmi çift yerine üç çifte bakılıyor.",
+   "oneri": "Kuralı birkaç cümlede ver: “Sağ parmağı saat yönünde bir ilerlet; kesişim yükseliyorsa orada kal ve yeniden dene. Yükselmiyorsa sol parmağı ters yönde dene. İkisi de yükseltmiyorsa durdun. Kabuk dışbükey olduğundan yükseklik bir kez çıkar, bir kez iner; durduğun yer en yüksek yerdir ve bırakılan noktaya dönülmez.” Ayrıntılı ispatın verilmediğini açıkça yaz."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Birinci kaldıraç: alt problem sayısını düşürmek, 3. paragraf",
+   "alinti": "z₁ = 46 · 134 − 2652 − 672 = 6164 − 3324 = 2840",
+   "sorun": "134 üç basamaklı. Yöntem “yarım boylu üç çarpım” diye anlatılıyor, ama yazının kendi örneğinde çarpanlardan biri yarım boydan uzun. Bunu fark eden okur T(n) = 3·T(n/2) + Θ(n) bağıntısının neden yine geçerli olduğunu bulamıyor; metin sessiz geçiyor.",
+   "kanit": "Yarım boylu iki sayının toplamı bir basamak taşabilir; rastgele denemede 2 basamakta %49, 8 basamakta %50 taştı. Taşan basamak 0 ya da 1'dir, katkısı bir kaydırma ve toplamadır; Θ(n) içinde kalır, özyinelemeli çarpım n/2 boyunda tutulur. GMP el kitabı §15.1.2 aynı taşmayı anıyor ve bu yüzden toplam yerine farkla kurulan biçimi seçiyor (https://gmplib.org/manual/Karatsuba-Multiplication.html).",
+   "oneri": "Bir cümle ekle: “134 bir basamak taştı. Taşan basamak en çok 1 olabildiği için onun payı bir kaydırma ve toplamayla eklenir, yani doğrusal işe katılır.”"
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Eşit olmayan alt problemler: doğrusal medyan bulma, 2. paragraf",
+   "alinti": "x'in sırasını hesapla ve yalnızca **bir** tarafa özyinelemeli olarak in",
+   "sorun": "Algoritma bu cümleden çalıştırılamaz. Hangi tarafa inildiği, C'ye inerken aranan sıranın değiştiği ve x'in kendisinin cevap olabileceği yazmıyor. Sıranın kayması okurun en kolay atlayacağı yer; atlanınca sonuç yanlış çıkar. İkinci kutu da “aradığım sıra hangi taraftaysa” deyip kaymayı anmıyor.",
+   "kanit": "MIT 2. ders notundaki Select yordamı üç durumu ayırıyor: x'in sırası k, i'ye eşitse cevap x; k büyükse B'de i'inci; k küçükse C'de (i − k)'ıncı eleman. Kendi kodumda kaydırmayı çıkarınca 30 elemanlı dizide 20. eleman aranırken program dizin dışına taştı; kaydırınca 300 rastgele girdinin hepsinde doğru çalıştı.",
+   "oneri": "“x'in sırası k olsun. i = k ise cevap x'tir. i < k ise B'de yine i'inciyi, i > k ise C'de (i − k)'ıncıyı ararım; çünkü B'dekiler ve x aranandan küçüktür, sıradan düşülür” de."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Eşit olmayan alt problemler: doğrusal medyan bulma, bağıntı ve ardındaki paragraf",
+   "alinti": "T(n) ≤ T(⌈n/5⌉) + T(7n/10 + 6) + Θ(n)",
+   "sorun": "Bağıntının taban durumu yok ve küçük n'de bağıntı işlemiyor: n ≤ 20'de 7n/10 + 6 ≥ n, yani alt problem küçülmüyor; garanti edilen eleman sayısı 3(⌈n/10⌉ − 2) da n = 20'de sıfır. Bu hâliyle yazılan özyineleme durmaz: tek elemanda bile ⌈1/5⌉ = 1, çağrı aynı boyla kendini yineler. Tümevarım ispatının tabanı da boşta kalıyor. Sonda birden beliren n ≥ 140'ın nereden geldiği de söylenmiyor.",
+   "kanit": "MIT 2. ders notu bağıntıyı iki satır veriyor: n ≤ 140 için O(1), üstünde bu ifade. 140 bir seçim: koşul c ≥ 10s · n/(n − 70), yani n > 70 şart; hesapladım, n = 140'ta tam 20s, n = 1.000'de 10,75s. Kodda 20 ve altını doğrudan sıralayan sürüm 300 rastgele girdide doğru çalıştı.",
+   "oneri": "Bağıntının yanına “n küçükken (örneğin 140'a kadar) doğrudan sırala, sabit iş” satırını ekle. 140 için: “c(n/10 − 7) ≥ s·n olmalı; n = 140'ta bu c ≥ 20s demektir.” Bu taban, sonraki bölümdeki eşiği de hazırlar: burada yalnız hız için değil, durmak için gerekli."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Eşit olmayan alt problemler: doğrusal medyan bulma, 1. paragraf",
+   "alinti": "Deseni asıl ilginç kılan, olmadıkları durumdur.",
+   "sorun": "Medyan bölümü yazının sorusuna bağlanmıyor. Tek parçaya inmek ve payların toplamının 1'in altında kalması ayrı ayrı anılıyor, ama “kazanç nereden gelir” sorusunun bu örnekteki cevabı oldukları hiç söylenmiyor; bu cümle de bağ kurmak yerine ilginç olduğunu bildiriyor. Okur iki kaldıraçtan sonra bu bölümün neden geldiğini bulamıyor.",
+   "kanit": "İki alt problem ve g(n) = n sabitken çözdüm: paylar 1/2 + 1/2 ise T(n)/n, n 10³'ten 10⁹'a giderken 10'dan 30'a çıkıyor; 1/5 + 7/10 ise 6,9'dan 9,7'ye gelip 10'un altında kalıyor; 1/4 + 1/2 ise 4'ün altında kalıyor. Değişen yalnız parçaların boyu.",
+   "oneri": "Açılış: “Kazancın üçüncü yolu parçaları küçültmektir: boylarının toplamı bütünden küçük kalırsa her seviyedeki iş bir öncekinden az olur.” Medyan bunun örneği olsun; bölüm sonunda bir cümleyle soruya dönülsün."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Eşit olmayan alt problemler: doğrusal medyan bulma, grup boyutu paragrafı",
+   "alinti": "Beş, bu eşitsizliği sağlayan en küçük tek sayıdır.",
+   "sorun": "“Bu eşitsizlik” hiç yazılmadı; okur hangisi olduğunu kendisi kurmak zorunda. Üçlü grupta elemenin neden 1/3 olduğu da söylenmiyor. “Neden yedi değil” sorusu boşta kalıyor: yedi ve dokuz da çalışır, beşi seçtiren doğruluk değildir.",
+   "kanit": "Grup boyu g tek olsun: medyanı x'ten büyük olan n/(2g) grubun her biri (g + 1)/2 eleman verir; payların toplamı 1/g + 1 − (g + 1)/(4g). Hesapladım: g = 3 → 1; 5 → 0,9; 7 → 0,857; 9 → 0,833. Dörtlü grup da tam 1 veriyor, yani beş yalnız tek sayıların değil bütün sayıların en küçüğü. CLRS 4. baskı için yayınevinin verdiği çözümler (alıştırma 9.3-1) yediyi örnek alıp beş ve üstü her tek grup boyunun doğrusal kaldığını yazıyor: https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/11599/selected_solutions.pdf",
+   "oneri": "Eşitsizliği yaz: “grup medyanlarının payı ile kalan büyük tarafın payı toplamı 1'in altında olmalı.” Üçlü için: “n/3 grubun yarısı ikişer eleman verir, n/3 eleman elenir; 1/3 + 2/3 = 1.” Sonuç: “Dörde kadar toplam 1'in altına inmez, beş inen ilk sayıdır. Daha büyük gruplar da çalışır, ama her grubu sıralamak pahalanır.”"
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Eşit olmayan alt problemler: doğrusal medyan bulma, grup boyutu paragrafı",
+   "alinti": "O bağıntının çözümü Θ(n log n)'dir, yani baştaki sıralama fikrine geri dönmüş olursun.",
+   "sorun": "Bağıntı bir üst sınırdır; yazı beşli grupta “≤” yazıyor, üçlüde “=” koymuş. Üst sınırın Θ(n log n) çıkması, üçlü gruplu algoritmanın gerçekten o kadar yavaş olduğunu göstermez; yalnız bu hesapla doğrusal garanti alınamadığını gösterir. Okur kesin bir olgu öğrendiğini sanıyor ve 17. yazının üst sınır ile sıkı sınır ayrımı burada kayboluyor.",
+   "kanit": "Chen ve Dumitrescu, “Selection Algorithms with Small Groups” (https://arxiv.org/abs/1409.3600, 2019 sürümü): özgün algoritmanın üçlü ve dörtlü grupla doğrusal olup olmadığını açık soru sayıyor, n log n'den iyi olduğunu tahmin ediyor ve küçük bir değişiklikle üçlü grubun da doğrusal çalıştığını ispatlıyor. Soruyu sonradan kapatan bir yayın aramada çıkmadı.",
+   "oneri": "“=” yerine “≤” yaz ve sonucu “bu hesapla doğrusal bir garanti çıkmaz” diye bağla. Sayısal tablo kalsın, ama iki bağıntının çözümü olduğu, algoritmanın ölçümü olmadığı söylensin."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Doğruluk: özyinelemeye güvenmek, 2. paragraf",
+   "alinti": "koruma, her adımda iki adaydan küçüğünün yazılmasıyla sağlanır",
+   "sorun": "İspatın asıl adımı atlanıyor: iki adaydan küçüğü neden yazılmamış bütün elemanların en küçüğüdür? Çünkü iki yarı sıralıdır ve bu, tümevarım varsayımından gelir. Bölüm iki ispatın iç içe geçtiğini söylüyor, geçtikleri noktayı göstermiyor. Yarılardan biri bittiğinde ne olduğu da yok. Çağrıların daha küçük girdiyle yapıldığı hiç anılmıyor; özyinelemenin bitmesi buna bağlı.",
+   "kanit": "BOUN 15 birleştirme paragrafında gerekçeyi veriyor: “iki kalan kısım da sıralı olduğu için o eleman mutlaka ikisinin başındaki elemanlardan biridir.” BOUN 19, sıralılık önkoşulunun hangi adımda kullanıldığını gösterememeyi tipik hatalar arasında sayıyor. BOUN 4'ün doğruluk iskeletinde küçülme ayrı bir adım, göstermemek de listelenen hatalardan biri.",
+   "oneri": "“İki yarı sıralı olduğundan (özyinelemeye güvendiğimiz yer burası) her yarının kalan en küçüğü başındadır; ikisinin küçüğü bütün kalanların en küçüğüdür. Bir yarı bitince ötekinin kalanı olduğu gibi eklenir.” Sonra tek cümle: “Her çağrı kesin olarak daha kısa bir diziyle yapıldığı için özyineleme biter.”"
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Doğruluk: özyinelemeye güvenmek, 2. paragraf",
+   "alinti": "Bu, ispat yükünün tamamını birleştirme adımına yıktığı için önemlidir",
+   "sorun": "Yük her zaman birleştirmede değil. Hemen sonraki bölümün algoritması hiç birleştirme yapmıyor; doğruluğu ayırma adımına dayanıyor. Bu tarifle okur medyan bulmanın neden doğru olduğunu kuramaz, yazı da kurmuyor.",
+   "kanit": "BOUN 15: “birleştirmeli sıralama ucuz böler ve pahalı birleştirir, hızlı sıralama pahalı böler ve hiç birleştirmez.” Medyan bulma da ikinci türden: x'e göre ayırıp tek parçaya iniyor, birleştirecek bir şey kalmıyor.",
+   "oneri": "“İspat yükü bölme ile birleştirmededir; hangisi pahalıysa çoğu zaman ondadır” de. Medyan bölümüne iki cümle ekle: “Aranan eleman atılan parçada olamaz: B'dekilerin hepsi x'ten küçük, C'dekilerin hepsi büyüktür, x'in sırası da bilinir. Kalan parça daha küçük olduğu için tümevarım işler.”"
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Küçük girdilerde tabana devretmek, 1. paragraf",
+   "alinti": "Özyinelemenin her katmanı çağrı yığınında yer ve sabit maliyet ister",
+   "sorun": "Sabit bedel katman başına değil çağrı başına ödenir ve çağrıların neredeyse hepsi en alttadır. Bu söylenmeyince okur eşiğin büyük bir girdiyi neden hızlandırdığını anlayamaz: küçük parçalar bir ayrıntı değil, çağrıların çoğudur. Yığında yer tutan ise derinliktir; iki ayrı bedel tek cümlede karışmış.",
+   "kanit": "1.024 elemanı sonuna kadar bölen birleştirmeli sıralama 2.047 çağrı yapar, 1.920'si 16'dan kısa parçalardadır; 16'da kesince 127 çağrı kalır. Ölçüm (Node 24, 2²⁰ tamsayı): eşiksiz 315 ms, 16'da kesince 278 ms, 48'de 208 ms; makine yüklüydü, sayılar yalnız yön gösterir. Princeton'ın algs4 sayfası birleştirmeli sıralamada %10–15 kazanç bildiriyor (https://algs4.cs.princeton.edu/22mergesort/).",
+   "oneri": "“1.024 elemanda 2.047 çağrının 1.920'si 16'dan kısa parçalar içindir; özyinelemeyi 16'da kesmek çağrıların %94'ünü siler” cümlesini ekle. Derinlik ve bellek bir sonraki paragrafta kalsın."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "orta",
+   "yer": "Birinci kaldıraç: alt problem sayısını düşürmek, yaprak sayısı paragrafı; aynı sayı Şekil 1'in altında da var",
+   "alinti": "n = 1024 basamaklı sayılarda bu 1.048.576'ya karşı 59.049 demektir — yaklaşık 18 kat.",
+   "sorun": "Paragraf “farkın ne kadar büyük olduğunu” göstereceğini söyleyip yalnız yaprakları, yani tek basamaklı çarpımları kıyaslıyor. Karatsuba'nın fazladan toplamaları yapraklarda değil, üst seviyelerde durur; onları da sayınca fark çok küçülür. Okur 1.024 basamakta 18 kat hızlanma bekler.",
+   "kanit": "Basamak çarpımı ile basamak toplamasını birlikte saydım: okul yöntemi 2.096.128, Karatsuba 59.049 + 464.200 = 523.249; oran 4,0. 32 basamakta başa başlar (2.016'ya 1.931). Bağıntıyı T(1) = 1 ve g(n) = n ile çözünce oran 12 çıkıyor. n = 2²⁰'de yaprak oranı 315, işlem oranı 70.",
+   "oneri": "“Tek basamaklı çarpım sayısı 18'de bire iner. Toplamalar da sayılınca 1.024 basamakta fark 4 kat dolayındadır, n büyüdükçe açılır” de ve sayımın nasıl yapıldığını bir yan cümleyle belirt. Bu, sondaki eşik bölümünü de hazırlar: 32 basamak dolayında kazanç yoktur."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Birinci kaldıraç: alt problem sayısını düşürmek, birinci kutunun sonu",
+   "alinti": "İkisinde de takas aynıdır — pahalı işlemi ucuz işlemle değiştirmek.",
+   "sorun": "Kabukta takas yok. Karatsuba çarpımı azaltmak için toplama ekler; iki parmakla yürümek hiçbir şey eklemeden, kabuğun biçimi sayesinde çiftlerin çoğuna bakmaz. Gövde takası yalnız iki çarpma örneği için söylüyor, kutu ikinci kaldıraca da yayıyor. Kutu ayrıca birleştirme kaldıracını, onu anlatan bölümden önce veriyor; okur Θ(n²)'den Θ(n)'e inişi örneksiz okuyor.",
+   "kanit": "Gövdedeki cümle: “İki örnekte de takas aynıdır: çarpma sayısını azaltmak için toplama sayısını artırmak”; söz ettiği iki örnek Karatsuba ile Strassen. Kabukta yürüyüş yalnız kesişim yüksekliklerini karşılaştırıyor; bütün çiftlere bakmanın yaptığı işlemin aynısını daha az kez yapıyor.",
+   "oneri": "Kutu çıksın. Takas cümlesi gövdede iki çarpma örneği için kalsın. Kabuk için: “Kazanç, cevabı belli olan çiftlere hiç bakmamaktan gelir.”"
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Desenin çöktüğü yer, son paragraf",
+   "alinti": "birleştirme, problemin kendisi kadar pahalıysa bölmek boşa emektir",
+   "sorun": "Verilen örnek iddiayı göstermiyor. Teğetleri bütün çiftlerle arayan yöntem Θ(n²)'dir, kaba kuvvet Θ(n³); yani pahalı birleştirmeyle bile bölmek kazandırmıştı ve yazı bunu yukarıda “Kaba kuvvetten iyidir” diye kendisi söylüyor. Bölmenin gerçekten boşa gittiği bir örnek yok.",
+   "kanit": "n = 10⁶'da 10¹⁸'e karşı yaklaşık 2 × 10¹² adım. Boşa giden bölmeye küçük örnek (kodla denetlendi, medyan ⌊(n + 1)/2⌋'inci eleman): {1, 2, 9} ile {3, 4, 5}'in medyanları 2 ve 4, bütünün medyanı 3; {0, 2, 3} ile {1, 4, 9}'un medyanları yine 2 ve 4, bütünün medyanı 2. İki yarının medyanı bütününkini belirlemiyor; birleştirme adımı elemanlara yeniden bakmak zorunda.",
+   "oneri": "Kabuk örneğini “Θ(n log n)'e inmeyi engelledi” diye doğru yerine koy. Boşa bölmeye medyan örneğini ver: kısa, denetlenebilir ve bir önceki bölümün neden başka yol seçtiğini de açıklıyor."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "orta",
+   "yer": "Desenin çöktüğü yer, 1. ve 2. paragraf",
+   "alinti": "En öğretici çöküş, alt problemlerin bağımsız olmadığı durumdur.",
+   "sorun": "İki ayrı kavram tek sözcükte birleşiyor. Örtüşme, aynı alt problemin ağaçta birden çok yerde çıkmasıdır. Bağımsızlık ise birinin çözümünün ötekinin seçeneklerini kısıtlamamasıdır; dinamik programlama da bunu ister. F(28) ile F(29) bu anlamda bağımsızdır, ikisi ayrı ayrı doğru hesaplanıp toplanır. Sorun, aynı işin tekrarlanmasıdır. Okur 22. yazıya “bağımsız olmayan alt problemler dinamik programlamayla çözülür” yanlışıyla gider.",
+   "kanit": "BOUN 22 ayrımı bağımsızlıkla değil çağrı grafının şekliyle kuruyor: ağaçta her alt problem tek yerden çağrılır, örtüşmede birden çok yerden. CLRS'in dinamik programlama bölümünün iki kavramı ayırdığını bellekten yazıyorum; yayınevi sayfası 403 verdiği için kitaptan denetleyemedim, kullanılmadan önce bakılmalı.",
+   "oneri": "Koşulu “aynı alt problem ağaçta tekrar tekrar çıkmamalı” diye yaz, “bağımsız” sözünü bu anlamda kullanma. Fibonacci cümlesi: “Her alt problem doğru çözülüyor, ama aynısı yüzlerce kez çözülüyor. Böyle alt problemlere örtüşen denir.”"
+  },
+  {
+   "tur": "dil",
+   "onem": "orta",
+   "yer": "Birinci kaldıraç: alt problem sayısını düşürmek, 5. paragraf; aynı yanlış adres “Analizden tasarıma”, “Eşit olmayan alt problemler: doğrusal medyan bulma” ve “Desenin çöktüğü yer” bölümlerinde de var",
+   "alinti": "Önceki makalenin uygulama tablosundaki son satır, adı konmamış hâliyle tam olarak buydu",
+   "sorun": "Önceki yazı 19'dur (döngü değişmezleri), tablo ise 18'de. Aynı yanlış adres dört yerde var: bağıntının yazılışı, bu cümle, “Master Teoreminin sustuğu yerler” ve özyineleme ağacı. Doğruluk bölümünde ise “önceki makalenin aracı” gerçekten 19'u gösteriyor. Okur hangisine gideceğini bilemez; tırnak içindeki bölüm adı da 18'de yok.",
+   "kanit": "BOUN 18'in uygulama tablosunun son satırı T(n) = 3T(n/2) + Θ(n); ilgili bölümün adı “Teoremin uygulanmadığı yerler”. BOUN 19'da tablo yok.",
+   "oneri": "“Yinelemeler ve Master Teoremi yazısı” diye adıyla an ya da göndermeyi bırakıp gereken bilgiyi yarım cümlede söyle. Aramadan gelen okur için “önceki” sözü zaten bir yere götürmez."
+  },
+  {
+   "tur": "kaynaksiz_iddia",
+   "onem": "orta",
+   "yer": "Kaynakça, 3. madde",
+   "alinti": "Demaine, E. & Leiserson, C. E. *6.046J Introduction to Algorithms (SMA 5503)*, Lecture 3: Divide and Conquer",
+   "sorun": "Kaynağın bağlantısı açılmıyor (404). Üç adımın adları, sekiz ve yedi blok çarpımı ve Strassen eşiği bu kaynağa dayanıyor; okur hiçbirini denetleyemiyor. Aynı kırık adres 21. ve 23. yazının kaynakçasında da var.",
+   "kanit": "23 Aralık 2026'da …/6-046j-introduction-to-algorithms-sma-5503-fall-2005/pages/lecture-notes/ 404 verdi. İçerik duruyor: slaytlar https://ocw.mit.edu/courses/6-046j-introduction-to-algorithms-sma-5503-fall-2005/resources/lecture-3/ adresinde, dersin sayfası aynı yolun altındaki /resources/lecture-3-divide-and-conquer-strassen-fibonacci-polynomial-multiplication/ adresinde açılıyor (ikisi de 200).",
+   "oneri": "Bağlantıyı slaytların adresine çevir: https://ocw.mit.edu/courses/6-046j-introduction-to-algorithms-sma-5503-fall-2005/resources/lecture-3/ . 21'de bir, 23'te iki yerde aynı düzeltme gerekiyor."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "orta",
+   "yer": "Mülakatta nasıl görünür, başlık ve 2. paragraf",
+   "alinti": "Ardından gelen soru neredeyse her zaman \"daha iyisi olur mu?\" olur ve bu makale cevabın iskeletini verir",
+   "sorun": "Yüksek lisans başvurusunda sözlü aşama yok; ardından soru soran biri de yok. “Neredeyse her zaman” sıklığının da kaynağı yok. Bölümün başlığı ve kurgusu bu varsayıma dayanıyor.",
+   "kanit": "Bölümün yüksek lisans sayfası (https://cmpe.bogazici.edu.tr/graduate/ms-program/, 23 Aralık 2026): “All applicants are required to take the written scientific examination.” Sayfada görüşme aşaması geçmiyor; veri yapıları ve algoritmalar, yazılı sınavın altı soruluk ileri konular bölümünde.",
+   "oneri": "Bölümün yaklaşık üçte ikisi yaşar; başlık “Çözümü yazarken” gibi bir ada dönsün. Kalacaklar: çözüm sırası (neyi böldün, bağıntı, durum ve nedeni, doğruluk), üç hata maddesi, İngilizce terimler (programın öğretim dili İngilizce). İkinci paragraftan kalacak olan tek cümle: “Bulduğun çözümü iyileştirmek için sırayla sor: parçaları azaltabilir miyim, küçültebilir miyim, birleştirmeyi ucuzlatabilir miyim?” Soru sıklığı ve takip sorusu kurgusu çıksın."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "orta",
+   "yer": "Birinci kaldıraç: alt problem sayısını düşürmek sonundaki kutu; Eşit olmayan alt problemler: doğrusal medyan bulma içindeki kutu da aynı biçimde",
+   "alinti": "\"Bir problemi ikiye bölmek neden tek başına hızlanma getirmez, kazanç tam olarak nereden gelir? Doksan saniye.\"",
+   "sorun": "Süre tutulan sözlü anlatım bugünkü yüksek lisans sınavına karşılık gelmiyor. İki kutu da gövdeyi yeniden anlatıyor; birincisi üstelik yanlış olan “kazanç iki yerdedir” ve “takas aynıdır” sözlerini yineliyor, ikincisi sıranın kaymasını yine atlıyor.",
+   "kanit": "Aynı sayfa: sınav yazılı. Birinci kutudaki her formül gövdede var: 4T(n/2) ve 3T(n/2), ortadaki katsayı, n^1,585, n^2,81. İkinci kutudaki 3(⌈n/10⌉ − 2), %70 ve 9/10 da öyle.",
+   "oneri": "İki kutu da çıksın. Birinci kutunun sorusu iyi; süresi atılıp yazının başına, 4 × 1/4 açıklamasının önüne soru olarak taşınabilir."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "orta",
+   "yer": "İkinci kaldıraç: birleştirmeyi ucuzlatmak, 1. paragraf",
+   "alinti": "bütün noktaları içeren en küçük dışbükey çokgendir; çıktısı sınırdaki noktaların saat yönündeki sırasıdır",
+   "sorun": "“Dışbükey” açıklanmıyor ve seride ilk kez burada geçiyor. Eksik olan yalnız bir sözcük değil: kabuk boyunca yürürken kesişim yüksekliğinin tek bir tepesi olması, yani iki parmak yönteminin doğruluğu bu özelliğe dayanıyor.",
+   "kanit": "1–19 arasındaki yazılarda “dışbükey” hiç geçmiyor; “konveks” yalnız BOUN 18'de, tanımsız “konveks kabuk” olarak var.",
+   "oneri": "“Dışbükey: içindeki herhangi iki noktayı birleştiren parça dışarı taşmaz; çivilerin çevresine gerilmiş lastik gibi” de ve yürüyüşü anlatırken bu özelliğe geri dön."
+  },
+  {
+   "tur": "sekil_kusuru",
+   "onem": "orta",
+   "yer": "Şekil 2",
+   "alinti": "Aynı bölme, farklı birleştirme: teğet arayışının maliyeti sonucu belirliyor",
+   "sorun": "Şekil sonucu (iki teğet) gösteriyor, metnin anlattığı yürüyüşü göstermiyor: A'nın en sağındaki ve B'nin en solundaki başlangıç noktaları işaretli değil, parçanın L'yi kestiği nokta y(i, j) yok, ara adım yok. Bölümün en zor cümlesi şekilsiz kalıyor; şeklin sağ yarısı metinde zaten yazan iki bağıntıyı yineliyor.",
+   "kanit": "SVG ile PNG'ye baktım. Aynı noktalarda yürüyüş iki adım sürüyor (hesapladım): (180, 150)–(300, 120), sonra (150, 100)–(300, 120), sonra (150, 100)–(360, 105). Üç kare çizmeye elverişli.",
+   "oneri": "Üç kare çiz: başlangıç parçası, soldaki parmak ilerleyince, sağdaki parmak ilerleyince; her karede L üstündeki kesişim noktası yükselsin. Bağıntılar metinde kalsın."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "dusuk",
+   "yer": "Desenin çöktüğü yer, 2. paragraf",
+   "alinti": "özyinelemeli program mükemmel bir böl-yönet gibi görünür",
+   "sorun": "Yazının kendi tanımı alt problemin n/b boyunda olmasını istiyor; burada boylar n − 1 ve n − 2, yani çıkarmayla küçülüyor. Ağacı büyüten iki etken var: tekrar ve yavaş küçülme. Metin yalnız birincisini söylüyor.",
+   "kanit": "BOUN 18 aynı ayrımı Hanoi bağıntısında yapıyor: alt problem çarpımsal değil toplamsal küçülüyor. F(30)'un ağacı 30'a yakın derinlikte; boy yarılansaydı 5 seviye olurdu.",
+   "oneri": "“İlk bakışta böl ve yönete benzer: iki küçük alt problem ve bir toplama” de, boyun yarılanmadığını bir yan cümleyle söyle."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Eşit olmayan alt problemler: doğrusal medyan bulma, ikinci kutu",
+   "alinti": "\"Bir kümenin medyanını sıralamadan daha hızlı bulabilir misin? Nasıl ve neden çalışır? Doksan saniye.\"",
+   "sorun": "İkinci kutu da süreli sözlü anlatım istiyor; yüksek lisans sınavında böyle bir aşama yok. Kutu bağıntı ile grup boyutu paragrafının arasına girip akışı da kesiyor.",
+   "kanit": "Yüksek lisans sayfasında yalnız yazılı bilimsel sınav var (https://cmpe.bogazici.edu.tr/graduate/ms-program/, 23 Aralık 2026). Kutunun içeriği üstteki dört paragrafın kısaltılmışı.",
+   "oneri": "Çıksın. İçindeki iyi bir cümle gövdeye taşınabilir: “iki tarafa değil tek tarafa iniyorum.”"
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Mülakatta nasıl görünür, 1. paragraf",
+   "alinti": "Böl-yönet bir çözüm önerdiğinde beklenen sıra sabittir. Önce üç adımı adıyla söyle",
+   "sorun": "Kimin beklediği belli değil, sıranın “sabit” olduğunun da kaynağı yok. Sıranın kendisi işe yarar.",
+   "kanit": "Bölümün sayfasında sınav için konu başlıkları ve soru sayısı var, cevap biçimi yok.",
+   "oneri": "“Yazılı bir çözümde şu sıra işe yarar” diye yumuşat; sıranın sonuna taban durumu ve özyinelemenin bitmesi eklensin, ikisi de şu an eksik."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "dusuk",
+   "yer": "Analizden tasarıma, 3. paragraf",
+   "alinti": "Bu seride deseni farkında olmadan zaten kullandık: birleştirmeli sıralama, ikili arama",
+   "sorun": "“Farkında olmadan” doğru değil; desenin adı sıralama yazısında açıkça konmuştu.",
+   "kanit": "BOUN 15'in bir ara başlığı “Böl ve yönet: birleştirmeli sıralama”; aynı yazıda “Hızlı sıralama (quicksort) da böl ve yönettir” deniyor. BOUN 11'de “kalanı böl ve yönet” var.",
+   "oneri": "“Birleştirmeli sıralamada gördüğün desen” diye tek yan cümleye indir."
+  },
+  {
+   "tur": "kaynaksiz_iddia",
+   "onem": "dusuk",
+   "yer": "Küçük girdilerde tabana devretmek, 2. paragraf",
+   "alinti": "Gerçek kütüphaneler tam olarak bunu yapar: özyinelemeyi belirli bir eşiğin altında keser",
+   "sorun": "İddia doğru, ama kaynakçada dayanağı ve metinde sayısı yok. “Tam olarak bunu” sözü ayrıca hemen önceki yanlış n ≤ 15 hesabını kütüphanelerin gerekçesi yapıyor.",
+   "kanit": "GNU C++ kütüphanesinin stl_algo.h dosyasında eşik sabiti 16. Princeton'ın algs4 sayfası hızlı sıralamada 5 ile 15 arasını çoğu durumda uygun buluyor, en iyisinin sisteme bağlı olduğunu söylüyor (https://algs4.cs.princeton.edu/23quicksort/).",
+   "oneri": "Bir kütüphaneyi adı ve sayısıyla an, kaynakçaya ekle."
+  },
+  {
+   "tur": "kaynaksiz_iddia",
+   "onem": "dusuk",
+   "yer": "Birinci kaldıraç: alt problem sayısını düşürmek, 1. paragraf",
+   "alinti": "Karatsuba'nın 1960'ta bulduğu numara şudur: üç çarpım tanımla",
+   "sorun": "Tarih doğru, ama kaynakçada ona dayanak olan bir madde yok; açabildiğim MIT notlarında yıl geçmiyor.",
+   "kanit": "http://www.ccas.ru/personal/karatsuba/algen.htm: yöntem 1960'ta bulundu, 1962'de yayımlandı.",
+   "oneri": "Sayfayı kaynağa ekle ya da yılı bırak; fikir yılsız da tam."
+  },
+  {
+   "tur": "sekil_kusuru",
+   "onem": "dusuk",
+   "yer": "Şekil 1'in alt notu ve başlığı; “İkinci kaldıraç: birleştirmeyi ucuzlatmak” bölümünün son cümlesi de aynı sözü söylüyor",
+   "alinti": "küçülme çarpanı b ve birleştirme maliyeti g(n) aynı kaldı",
+   "sorun": "Birleştirmenin yalnız sınıfı aynı; Karatsuba daha çok toplama yapar ve metin bunu “toplama sayısını artırmak” diye kendisi söylüyor. Başlıktaki “aynı ağaç” da çizilenle uyuşmuyor: derinlik aynı, dal sayısı farklı.",
+   "kanit": "Sade sayımda düğüm başına yaklaşık 2n basamak toplaması 4n'ye çıkıyor (iki toplam n, iki çıkarma 2n, ekleme n). Strassen'de blok toplaması 4'ten 18'e çıkıyor (2005 slaytları).",
+   "oneri": "Not: “birleştirmenin sınıfı aynı kaldı, sabiti büyüdü.” Başlık: “aynı derinlik, daha az dal”. Son cümle: “birleştirme aynı sınıfta kaldı”."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "dusuk",
+   "yer": "İkinci kaldıraç: birleştirmeyi ucuzlatmak, 3. paragraf",
+   "alinti": "Master Teoreminin üçüncü durumu devreye girer ve sonuç **Θ(n²)** çıkar",
+   "sorun": "Üçüncü durum düzenlilik koşulunu da ister; metin anmadan geçiyor. 18. yazı tam bu bağıntıda koşulu denetliyor ve atlanan yerin orası olduğunu söylüyor.",
+   "kanit": "Koşul sağlanıyor: 2 · (n/2)² = n²/2. BOUN 18, tablonun üçüncü satırı için aynı hesabı c = 3/4 ile yapıyor.",
+   "oneri": "Ağaçla bir cümle hem gerekçeyi hem sezgiyi verir: “Kökte n², altında n²/2, sonra n²/4; toplam 2n²'yi geçmez.”"
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "dusuk",
+   "yer": "Birinci kaldıraç: alt problem sayısını düşürmek, Strassen paragrafı",
+   "alinti": "Strassen'in yaptığı iş, sekiz çarpımı yedi çarpımla değiştirmektir",
+   "sorun": "Yedinin nasıl bulunduğu verilmiyor, verilmediği de söylenmiyor. “Daha çok toplama” sayısız kalıyor; okur Karatsuba'daki gibi bir ara çarpım arar, bulamaz.",
+   "kanit": "MIT SMA 5503 slaytları: 2 × 2 blokta sekiz çarpım ve dört toplama yerine yedi çarpım ve on sekiz toplama ya da çıkarma.",
+   "oneri": "“8 çarpım ve 4 toplama yerine 7 çarpım ve 18 toplama-çıkarma; yedi çarpımı burada yazmıyorum, takasın kendisi Karatsuba'dakiyle aynı” de."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "dusuk",
+   "yer": "İkinci kaldıraç: birleştirmeyi ucuzlatmak, 4. paragraf",
+   "alinti": "A'nın en sağdaki noktasından ve B'nin en soldaki noktasından başla",
+   "sorun": "İki nokta aynı x'teyse ya da üç nokta aynı doğrudaysa “en sağdaki nokta” ve teğetin uçları tek olmaz. Kaynak bu durumları baştan dışarıda bırakıyor, yazı varsayımı düşürmüş.",
+   "kanit": "MIT 2. ders notu problemi, aynı x'te ya da aynı y'de iki nokta ve aynı doğruda üç nokta olmadığı varsayımıyla açıyor.",
+   "oneri": "Problem tanımına bir cümle: “Kolaylık için aynı x'te iki nokta, aynı doğruda üç nokta olmadığını varsayalım.”"
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "dusuk",
+   "yer": "Eşit olmayan alt problemler: doğrusal medyan bulma, 2. paragraf",
+   "alinti": "kümeyi x'ten küçükler (B) ve büyükler (C) diye ayır",
+   "sorun": "“Küme” denince eşit eleman yok sayılıyor, ama okur bunu dizilere uygulayacak. x'e eşit olanlar bir tarafa konursa %70 garantisi bozulur.",
+   "kanit": "Bütün elemanları eşit 1.000 elemanlı bir dizide eşitleri C'ye koyan ayırma her adımda tek eleman eler; medyan aranırken yalnız ayırma işi 1.000 + 999 + … + 501 = 375.250 adıma çıkar.",
+   "oneri": "Ya “elemanlar birbirinden farklı olsun” de ya da küçükler, eşitler, büyükler diye üçe ayır."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "dusuk",
+   "yer": "Eşit olmayan alt problemler: doğrusal medyan bulma, 3. paragraf",
+   "alinti": "Garanti isteniyorsa x'in \"yeterince ortada\" olduğu ispatlanabilmelidir.",
+   "sorun": "Garantinin bedeli söylenmiyor. Medyanların medyanı doğrusaldır ama sabiti büyüktür; yazı bir bölüm sonra sabitlerin önemini anlattığı hâlde burada susuyor ve okur garantili yöntemi hep daha iyi sanabilir.",
+   "kanit": "Saydım (100.000 rastgele elemanda medyan, eleman başına karşılaştırma): medyanların medyanı 8,3; rastgele eksen 3,4; birleştirmeli sıralayıp bakmak 15,4.",
+   "oneri": "Bir cümle: “Garantinin bedeli var: 100.000 elemanda eleman başına 8,3 karşılaştırma yapar, rastgele seçim 3,4.” Beklenti analizi 36. yazıya kalsın."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "summary (kart metni)",
+   "alinti": "Böl ve yönet bir tasarım deseni olarak kuruluyor ve şaşırtıcı bir gözlemle başlıyor",
+   "sorun": "Kart metni fikri söylemek yerine yazının bölümlerini sayıyor ve “şaşırtıcı” diyerek merak uyandırmaya çalışıyor. Yanlış genelleme (“Kazanç yalnızca iki yerdedir”) de yazının dışına buradan taşınıyor.",
+   "kanit": "Üç cümle, yaklaşık 60 sözcük; son cümle dört konu başlığının listesi.",
+   "oneri": "“Bir problemi bölmek işi kendiliğinden azaltmaz; kazanç daha az ya da daha küçük parçadan veya ucuz birleştirmeden gelir” gibi tek cümle."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "dusuk",
+   "yer": "summary, “Küçük girdilerde tabana devretmek” başlığı ve “Mülakatta nasıl görünür” bölümü",
+   "alinti": "Ve tabana devretme eşiğini \"gereksiz ayrıntı\" sayıp atlamak",
+   "sorun": "“Tabana devretmek” hiç tanımlanmıyor, oysa bir bölüm başlığı ve bir hata maddesi bu sözle kurulu. “Taban” metinde ayrıca sayı tabanı (“Taban r olmak üzere”), tümevarımın taban durumu ve hesaplarda “taban olarak n < 2” için de kullanılıyor.",
+   "kanit": "Metin taraması: “taban” en az üç ayrı anlamda geçiyor; “tabana devretme” önceki 19 yazıda hiç yok.",
+   "oneri": "İlk geçtiği yerde: “Parça belli bir boyun altına inince özyinelemeyi bırakıp basit yönteme geçersin; bu boya eşik denir.” Sonrasında yalnız “eşik” de."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Küçük girdilerde tabana devretmek, son paragraf",
+   "alinti": "Karmaşıklık makalesinde açtığımız bu pin, böl-yönet tasarımında doğrudan bir kısıt hâline gelir",
+   "sorun": "“Pin” seri yazarının kendi sözü; okur için bir anlamı yok.",
+   "kanit": "BOUN 9'da “pin” geçmiyor; orada söylenen, her açık çağrının bellekte bir çerçeve tuttuğu.",
+   "oneri": "“Her açık çağrı bellekte yer tutar; derinlik log n ise sorun olmaz, bölme dengesizse derinlik n'ye çıkabilir” diye doğrudan söyle."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Doğruluk: özyinelemeye güvenmek, son cümle",
+   "alinti": "Özyinelemeli tasarımın doğruluk savunması ile döngü değişmezi, aynı ispatın iki katıdır.",
+   "sorun": "“İki katı” iki misli diye okunuyor; kastedilen iç içe iki düzey. Cümle bu hâliyle anlamı ters çeviriyor.",
+   "kanit": "Aynı yazıda “kat” hep çarpan anlamında: “yaklaşık 18 kat”, “sekiz milyon kat fark”.",
+   "oneri": "“Dışta güçlü tümevarım parçaları, içte döngü değişmezi birleştirmeyi savunur.”"
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Birinci kaldıraç: alt problem sayısını düşürmek, 5. paragraf",
+   "alinti": "Master Teoremi yine Durum 1 verir ama üs değişmiştir: **Θ(n^(log₂3)) = Θ(n^1,585).**",
+   "sorun": "Yuvarlanmış üsle “=” yazınca iki ayrı büyüme sınıfı eşitlenmiş olur; üsteki en küçük fark bile sınıfı değiştirir. Strassen satırında yazı doğru biçimde “≈” kullanıyor.",
+   "kanit": "log₂3 = 1,58496…; 11. ders notuna dayanan kaynakça maddesi de açık üssü veriyor.",
+   "oneri": "“≈” koy."
+  }
+ ],
+ "hesaplar": [
+  {
+   "alinti": "n^(log₂4) = n² ve g(n) = Θ(n), yaprak sayısından polinomsal olarak küçük, yani Durum 1",
+   "yeniden": "log₂4 = 2; g(n) = n, n²'den tam bir kuvvet küçük. T(1) = 1 ve g(n) = n ile T(1.024) = 2.096.128 = 2n² − n.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "z₂ = 12 · 56 = 672, z₀ = 34 · 78 = 2652",
+   "yeniden": "12 · 56 = 672; 34 · 78 = 2.652.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "z₁ = 46 · 134 − 2652 − 672 = 6164 − 3324 = 2840",
+   "yeniden": "46 · 134 = 6.164; 2.652 + 672 = 3.324; fark 2.840. 134'ün üç basamaklı olması ayrı bulgu.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Gerçekten de x₀y₁ + x₁y₀ = 1904 + 936 = 2840.",
+   "yeniden": "34 · 56 = 1.904; 12 · 78 = 936; toplam 2.840.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "672 · 10⁴ + 2840 · 10² + 2652 = 7.006.652",
+   "yeniden": "6.720.000 + 284.000 + 2.652 = 7.006.652; 1.234 · 5.678 doğrudan da aynı.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "üs değişmiştir: **Θ(n^(log₂3)) = Θ(n^1,585).**",
+   "yeniden": "log₂3 = 1,58496…; yuvarlama doğru, işaret “≈” olmalı.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "n = 1024 basamaklı sayılarda bu 1.048.576'ya karşı 59.049 demektir — yaklaşık 18 kat",
+   "yeniden": "4¹⁰ = 1.048.576; 3¹⁰ = 59.049; oran 17,76. Yalnız yaprak oranı; toplamalar da sayılınca 2.096.128 / 523.249 = 4,0.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "n = 2²⁰ basamakta oran 315'e çıkar",
+   "yeniden": "(4/3)²⁰ = 315,3.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "T(n) = 8·T(n/2) + Θ(n²) ve n^(log₂8) = n³ olduğu için sonuç Θ(n³)",
+   "yeniden": "log₂8 = 3; g(n) = n², yaprak sayısından bir kuvvet küçük, Durum 1.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "T(n) = 7·T(n/2) + Θ(n²) ve sonuç **Θ(n^(log₂7)) ≈ Θ(n^2,81)**",
+   "yeniden": "log₂7 = 2,8074.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Θ(n²) parça, her biri için Θ(n) denetim, toplam Θ(n³)",
+   "yeniden": "n(n − 1)/2 çift, çift başına n − 2 denetim; n = 1.000'de 499.500 · 998 ≈ 5 × 10⁸.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Bağıntı T(n) = 2·T(n/2) + Θ(n²) olur",
+   "yeniden": "Seviyeler n² + n²/2 + n²/4 + … < 2n²; sonuç Θ(n²). Düzenlilik: 2 · (n/2)² = n²/2.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "n = 10⁶ nokta için üç yöntemin adım sayıları kabaca 10¹⁸, 10¹² ve 2 × 10⁷'dir",
+   "yeniden": "n³ = 10¹⁸; n² = 10¹² (seviyeler toplanınca 2 × 10¹²); n log₂n = 1,99 × 10⁷. Sabitler atılmış hâliyle doğru.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "x'ten büyük eleman sayısı en az 3(⌈n/10⌉ − 2) olur",
+   "yeniden": "n = 21–1.500 arasında 400 rastgele girdide iki taraf da sınırın altına hiç inmedi; en dar durumda sınırın 5 üstünde kaldı.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "n = 1000 için bu en az 294 eleman demektir; yani özyinelemeye giden taraf en fazla 706 elemandır, girdinin yaklaşık %70,6'sı",
+   "yeniden": "3 · (100 − 2) = 294; 1.000 − 294 = 706 (x'in kendisi de çıkarılırsa 705).",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "alt problem paylarının toplamının 1/5 + 7/10 = 9/10 olması",
+   "yeniden": "2/10 + 7/10 = 9/10.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "c·n/5 + 7c·n/10 + s·n = 9c·n/10 + s·n ≤ c·n eşitsizliği c ≥ 10s seçildiğinde sağlanır",
+   "yeniden": "s·n ≤ c·n/10 ancak c ≥ 10s iken.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "sol taraf en fazla 9c·n/10 + 7c + s·n olur ve aynı eşitsizlik n ≥ 140 için c ≥ 20s ister",
+   "yeniden": "⌈n/5⌉ ≤ n/5 + 1'den c, +6'dan 6c gelir. Koşul c ≥ 10s · n/(n − 70): n = 140'ta 20s, n büyüdükçe 10s'ye iner; n ≤ 70'te hiç sağlanmaz.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "garanti edilen eleme oranı 3/10'dan 1/3'e yükselirdi",
+   "yeniden": "Beşli: n/10 grup × 3 = 3n/10. Üçlü: n/6 grup × 2 = n/3.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "T(n) = T(n/3) + T(2n/3) + Θ(n) olurdu; payların toplamı **tam olarak 1** eder",
+   "yeniden": "1/3 + 2/3 = 1; seviye toplamı değişmediği için bağıntının çözümü Θ(n log n). “=” yerine “≤” olmalı.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "11,4 → 15,0 → 18,7 → 22,3 → 25,9 diye her onlukta yaklaşık 3,6 artar",
+   "yeniden": "Aynı varsayımlarla 11,41; 15,03; 18,67; 22,26; 25,88. Kuramsal artış onluk başına 3,617.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "6,9 → 7,9 → 8,5 → 9,0 → 9,3 diye artar",
+   "yeniden": "6,93; 7,88; 8,54; 8,99; 9,31.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "1/(1 − 0,9) = 10 sınırına yaklaşarak durur",
+   "yeniden": "Geometrik toplam 10; n = 10⁹'da oran 9,67.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Beş, bu eşitsizliği sağlayan en küçük tek sayıdır.",
+   "yeniden": "Payların toplamı: 2'li 1,25; 3'lü 1; 4'lü 1; 5'li 0,9; 6'lı 0,917; 7'li 0,857. Beş, yalnız tek sayıların değil bütün sayıların en küçüğü.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "eklemeli sıralama ortalama olarak yaklaşık n²/4 karşılaştırma, birleştirmeli sıralama yaklaşık n log₂ n karşılaştırma yapar",
+   "yeniden": "Büyük n'nin baş terimleri olarak doğru. n = 8'de n²/4 = 16, gerçek 19,28; n log₂n = 24, gerçek ortalama 15,73. Küçük n'de kullanılamazlar.",
+   "sonuc": "belirsiz"
+  },
+  {
+   "alinti": "n²/4 ile n log₂ n eşitsizliğini çözersen n ≤ 15 için eklemeli sıralamanın daha az karşılaştırma yaptığını görürsün",
+   "yeniden": "Eşitsizlik n ≤ 15 verir (n = 16'da 64 = 64), ama sayımda n = 2–199 arasında eklemelinin az karşılaştırma yaptığı n yok; n = 15'te 64,18'e 41,69.",
+   "sonuc": "yanlis"
+  },
+  {
+   "alinti": "üsteki 3 ile 2,81 farkı asimptotik olarak büyüktür",
+   "yeniden": "Her düzeyde çarpım sayısı 8/7 oranında azalır; n = 1.024'te on düzeyde (8/7)¹⁰ = 3,8 kat. “Büyük” sözü bu ölçekte yanıltabilir; sayı verilmeli.",
+   "sonuc": "belirsiz"
+  },
+  {
+   "alinti": "F(30)'u hesaplarken F(15) tam **987 kez** hesaplanır",
+   "yeniden": "F(30 − 15 + 1) = F(16) = 987.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Toplam çağrı sayısı 2·F(n + 1) − 1'dir; F(40) için bu 331.160.281 çağrı eder",
+   "yeniden": "F(41) = 165.580.141; iki katından bir eksik 331.160.281.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "aynı sonucu bir döngüyle 40 adımda bulursun — kabaca sekiz milyon kat fark",
+   "yeniden": "331.160.281 / 40 = 8.279.007.",
+   "sonuc": "dogru"
+  }
+ ],
+ "iddialar": [
+  {
+   "alinti": "kaba kuvvet çözümün O(n²) parça × O(n) denetim = O(n³) olması, x koordinatına göre bir kez sıralama",
+   "kaynak": "MIT 6.046J Bahar 2015, 2. ders notu: https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/pages/lecture-notes/",
+   "durum": "dogrulandi",
+   "bulgu": "Tanım, kaba kuvvet maliyeti, bir kez sıralama, kesip yapıştırma ve iki bağıntı notta var. Notun baştaki varsayımı (aynı x, aynı y ve doğrusal üç nokta yok) yazıya geçmemiş."
+  },
+  {
+   "alinti": "\"(aᵢ, bⱼ) üst teğettir ancak ve ancak y(i, j)'yi en büyük yapıyorsa\" savı",
+   "kaynak": "MIT 6.046J Bahar 2015, 2. ders notu; 4.000 rastgele örnekte kendi denemem",
+   "durum": "dogrulandi",
+   "bulgu": "Sav doğru. Yanlış olan yalnız gerekçesi; doğru gerekçe aynı notun ekinde duruyor."
+  },
+  {
+   "alinti": "çünkü en büyük değilse doğrunun iki yanında da nokta kalır ve o bir teğet olamaz",
+   "kaynak": "Kendi hesabım; karşılaştırma için MIT 2015, 2. ders notunun eki",
+   "durum": "yanlis",
+   "bulgu": "Alt teğet karşı örnek: en büyük y'yi vermez, yine de bütün noktalar tek yanındadır."
+  },
+  {
+   "alinti": "T(n) ≤ c·n tahmininin c ≥ 20a ile tümevarımla ispatı",
+   "kaynak": "MIT 6.046J Bahar 2015, 2. ders notu",
+   "durum": "dogrulandi",
+   "bulgu": "Not n ≤ 140 için O(1) tabanını da yazıyor; metin tabanı düşürmüş. Sabitin adını s yapmak alt problem sayısı a ile karışmayı önlüyor, iyi bir karar."
+  },
+  {
+   "alinti": "Karatsuba'nın z₀ = x₀y₀, z₂ = x₁y₁, z₁ = (x₀ + x₁)(y₀ + y₁) − z₀ − z₂ ile üç çarpıma inmesi",
+   "kaynak": "MIT 6.006 Güz 2011, 11. ders notu: https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/pages/lecture-notes/",
+   "durum": "dogrulandi",
+   "bulgu": "Formüller, dallanma karşılaştırması ve bağıntı notta aynen var."
+  },
+  {
+   "alinti": "Python'ın büyük tam sayı çarpımında bu yöntemi kullanması",
+   "kaynak": "MIT 6.006 11. ders notu; CPython ana dalı, Objects/longobject.c",
+   "durum": "dogrulandi",
+   "bulgu": "Kaynak kodda Karatsuba yalnız iki sayı da 70 basamağı (30 bitlik, yaklaşık 630 ondalık basamak) aşınca kullanılıyor; altında okul yöntemi. Eşik bölümü için hazır ve güncel bir örnek."
+  },
+  {
+   "alinti": "birleştirmeli sıralamanın bu üç adıma oturtulması; ikili aramanın T(n) = T(n/2) + Θ(1) = Θ(lg n) çözümü",
+   "kaynak": "MIT SMA 5503 Güz 2005, 3. ders slaytları: https://ocw.mit.edu/courses/6-046j-introduction-to-algorithms-sma-5503-fall-2005/resources/lecture-3/",
+   "durum": "dogrulandi",
+   "bulgu": "Üç adım, iki çözüm, sekiz ve yedi blok çarpımı slaytlarda var. Kaynakçadaki bağlantı ise 404."
+  },
+  {
+   "alinti": "Strassen'in bugünün makinelerinde kabaca n ≥ 32'den itibaren sıradan algoritmayı geçtiği",
+   "kaynak": "Slayt L2.44 (14 Eylül 2005); https://arxiv.org/abs/1605.01078 (2016)",
+   "durum": "eskimis",
+   "bulgu": "Slayt söyleneni söylüyor, ama “bugün” 2005. 2016'daki ölçüm geçiş noktasını 500 ile 2.000 arasında veriyor."
+  },
+  {
+   "alinti": "Karatsuba'nın 1960'ta bulduğu numara şudur",
+   "kaynak": "http://www.ccas.ru/personal/karatsuba/algen.htm",
+   "durum": "dogrulandi",
+   "bulgu": "1960'ta bulundu, 1962'de yayımlandı. Yazının kaynakçasında bu sayfa yok."
+  },
+  {
+   "alinti": "Böl ve yönetin bütün başarı hikâyeleri bu iki kaldıraçtan birine dayanır.",
+   "kaynak": "GMP 6.3.0 el kitabı §15.1.3: https://gmplib.org/manual/Toom-3_002dWay-Multiplication.html",
+   "durum": "yanlis",
+   "bulgu": "Toom-3 alt problem sayısını artırır, birleştirmeyi pahalandırır, yine de üssü düşürür; çünkü parçalar üçte bire iner."
+  },
+  {
+   "alinti": "Rastgele seçmek ortalamada iyidir ama en kötü durumda her seferinde uç bir eleman gelebilir",
+   "kaynak": "Chen ve Dumitrescu, giriş bölümü: https://arxiv.org/abs/1409.3600",
+   "durum": "dogrulandi",
+   "bulgu": "Beklenen süre doğrusal, en kötü süre karesel. Kendi sayımım: 100.000 elemanda eleman başına 3,4 karşılaştırma."
+  },
+  {
+   "alinti": "yani baştaki sıralama fikrine geri dönmüş olursun",
+   "kaynak": "Chen ve Dumitrescu, sonuç bölümü: https://arxiv.org/abs/1409.3600",
+   "durum": "dogrulanamadi",
+   "bulgu": "Bağıntının çözümü n log n, ama özgün algoritmanın üçlü grupla gerçekten o kadar sürdüğü 2019'da ispatlanmış değildi; sonrasını kapatan bir yayın bulamadım."
+  },
+  {
+   "alinti": "Gerçek kütüphaneler tam olarak bunu yapar: özyinelemeyi belirli bir eşiğin altında keser",
+   "kaynak": "GNU libstdc++ stl_algo.h (gcc ana dalı); https://algs4.cs.princeton.edu/23quicksort/",
+   "durum": "dogrulandi",
+   "bulgu": "Eşik libstdc++'ta 16. Yapılan şey doğru, metnin verdiği gerekçe (daha az karşılaştırma) yanlış."
+  },
+  {
+   "alinti": "gerçek sistemlerde bu eşik ölçülebilir bir fark yaratır",
+   "kaynak": "https://algs4.cs.princeton.edu/22mergesort/",
+   "durum": "dogrulandi",
+   "bulgu": "Sayfa birleştirmeli sıralamada %10–15 iyileşme bildiriyor. Kendi ölçümümde 2²⁰ tamsayıda 315 ms, 48'de kesince 208 ms."
+  },
+  {
+   "alinti": "Ardından gelen soru neredeyse her zaman \"daha iyisi olur mu?\" olur",
+   "kaynak": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026)",
+   "durum": "eskimis",
+   "bulgu": "Yüksek lisans sınavı yazılı; sayfada görüşme aşaması yok. Sıklık iddiasının da kaynağı yok."
+  },
+  {
+   "alinti": "ifadesini içerir; bu makalenin resmî dayanağı odur",
+   "kaynak": "https://cmpe.bogazici.edu.tr/courses/cmpe300/ (erişim 23 Aralık 2026)",
+   "durum": "dogrulandi",
+   "bulgu": "Alıntılanan ders çıktısı sayfada aynen var; böl ve yönet adıyla geçiyor."
+  },
+  {
+   "alinti": "ayrıca 9. bölüm (Medians and Order Statistics — beşerli gruplarla doğrusal zamanlı seçim)",
+   "kaynak": "https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/11599/selected_solutions.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "4. ve 9. bölümün adları yayınevinin çözüm kitapçığında doğrulandı; alıştırma 9.3-1'in çözümü yedili grubun da çalıştığını söylüyor."
+  },
+  {
+   "alinti": "matris çarpımı ve Strassen algoritması, yineleme çözme yöntemleri",
+   "kaynak": "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+   "durum": "dogrulanamadi",
+   "bulgu": "Yayınevi sayfası 403 verdi, aşılmaya çalışılmadı. 4. bölümün içindekileri ham kaynaktan görülemedi."
+  }
+ ],
+ "kaliplar": [
+  {
+   "tur": "giris_hatirlatmasi",
+   "yer": "Analizden tasarıma, 1. paragraf",
+   "alinti": "Son üç makale **analiz** araçları kurdu: asimptotik tanımlar ölçüyü, yineleme bağıntıları özyinelemeli maliyeti, döngü değişmezleri doğruluğu verdi.",
+   "karar": "Çıksın. Yazı 1.000 basamaklı iki sayının çarpımıyla başlasın: ortadan ikiye bölersen iş azalır mı?",
+   "neden": "BOUN 19'un kapanışı aynı geçişi neredeyse aynı sözlerle yapıyor (“önümüze konmuş bir algoritmayı değerlendirirler”, “tasarım desenlerine geçiyor”). Doğrudan gelen okur içinse hiçbiri gerekli değil."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Analizden tasarıma, son cümle",
+   "alinti": "Ama deseni bir **tasarım aracına** çevirmek için önce onun sınırını görmek gerekiyor.",
+   "karar": "Çıksın.",
+   "neden": "Sonraki bölümün gelişini duyuruyor, bilgi vermiyor."
+  },
+  {
+   "tur": "kutu",
+   "yer": "Birinci kaldıraç: alt problem sayısını düşürmek sonu",
+   "alinti": "\"Bir problemi ikiye bölmek neden tek başına hızlanma getirmez, kazanç tam olarak nereden gelir? Doksan saniye.\"",
+   "karar": "Kutu çıksın; soru, süresi atılarak yazının başına taşınabilir.",
+   "neden": "Gövdeyi yineliyor, iki yanlış sözü (iki kaldıraç, aynı takas) bir kez daha söylüyor ve ikinci kaldıracı anlatılmadan önce veriyor."
+  },
+  {
+   "tur": "kutu",
+   "yer": "Eşit olmayan alt problemler: doğrusal medyan bulma, bağıntının ardı",
+   "alinti": "\"Bir kümenin medyanını sıralamadan daha hızlı bulabilir misin? Nasıl ve neden çalışır? Doksan saniye.\"",
+   "karar": "Çıksın.",
+   "neden": "Yöntemi, 3(⌈n/10⌉ − 2) sınırını ve 9/10 payını sırasıyla yeniden anlatıyor; hemen ardından grup boyutu paragrafı geliyor ve akış iki kez bölünüyor."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Eşit olmayan alt problemler: doğrusal medyan bulma, bağıntının ardındaki paragraf",
+   "alinti": "Sezgi, alt problem paylarının toplamının 1/5 + 7/10 = 9/10 olması, yani girdinin tamamından küçük kalmasıdır",
+   "karar": "Kısalsın: sezgi bir cümlede kalsın, yer asıl yeni olana (tavan, +6, taban durumu, 140) ayrılsın.",
+   "neden": "BOUN 18 “Alt problemler eşit boyutta değilse” maddesinde aynı bağıntı, aynı sezgi ve aynı c ≥ 10s hesabı var, cümleler de neredeyse aynı."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "İkinci kaldıraç: birleştirmeyi ucuzlatmak, son paragraf",
+   "alinti": "Vurgu şudur: a ve b iki durumda da aynıydı. Değişen yalnızca g(n) oldu ve sınıf değişti.",
+   "karar": "Tek cümleye insin.",
+   "neden": "Aynı sonuç Şekil 2'nin alt notunda, birinci kutuda ve BOUN 18'in tablo yorumunda da var. “Vurgu şudur” sözü okura ne düşüneceğini söylüyor."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Mülakatta nasıl görünür, 2. ve 3. paragraf",
+   "alinti": "Karatsuba ve Strassen birinci soruya, konveks kabuk ikinci soruya verilmiş cevaplardır.",
+   "karar": "Bölüm “Çözümü yazarken” diye yeniden kurulursa kısa bir denetim listesine insin.",
+   "neden": "Eşleşme gövdede iki kez söylendi. Üç hata maddesi de önceki bölümlerin özeti; değeri, çözüm yazarken bakılacak liste olmasında."
+  },
+  {
+   "tur": "sirada_ne_var",
+   "yer": "Sırada ne var, 1. paragraf",
+   "alinti": "hiç parçalamaz, geriye de bakmaz; girdiyi tek tek işler ve her adımda o an en iyi görünen seçimi yapar",
+   "karar": "Bölüm çıksın ya da tek cümleye insin.",
+   "neden": "BOUN 21 aynı cümlelerle açılıyor; okur art arda iki kez okuyor. Sonraki yazının cevabını da burada vermemek gerekir."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Sırada ne var, 2. paragraf",
+   "alinti": "Sıradaki makale ayırt etme ölçütünü kuruyor: bir açgözlü kuralın doğru olduğu nasıl ispatlanır ve yanlış olduğu nasıl gösterilir?",
+   "karar": "Çıksın.",
+   "neden": "21'in ikinci paragrafı aynı soruyla kuruluyor. 3. ve 7. yazılara yapılan iki gönderme de 21'in işi."
+  },
+  {
+   "tur": "yapay_merak",
+   "yer": "Sırada ne var, 1. paragrafın sonu",
+   "alinti": "bazılarında da tamamen yanılır — üstelik yanıldığı örnekler ilk bakışta ayırt edilemez",
+   "karar": "Çıksın.",
+   "neden": "Bu yazıda karşılığı olmayan bir merak bırakıyor."
+  },
+  {
+   "tur": "yapay_merak",
+   "yer": "Eşit olmayan alt problemler: doğrusal medyan bulma, 1. paragraf",
+   "alinti": "Deseni asıl ilginç kılan, olmadıkları durumdur.",
+   "karar": "Yerine bölümün yazının sorusuna verdiği cevap gelsin (parçaları küçültmek).",
+   "neden": "İlginç olduğunu bildiriyor, neden ilginç olduğunu söylemiyor."
+  },
+  {
+   "tur": "gereksiz_tarihce",
+   "yer": "Birinci kaldıraç: alt problem sayısını düşürmek, 1. paragraf",
+   "alinti": "Karatsuba'nın 1960'ta bulduğu numara şudur",
+   "karar": "Kalabilir; tek sözcük ve doğru. Kalırsa kaynağı eklensin.",
+   "neden": "Yer kaplamıyor, ama fikir yıl olmadan da tam."
+  }
+ ],
+ "sekiller": [
+  {
+   "ad": "karatsuba-dallanma-carpani.svg (Şekil 1 — Alt problem sayısını dörtten üçe indirmek: aynı ağaç, farklı sınıf)",
+   "ogrettigi": "Derinlik aynı kalırken dört yerine üç dalın yaprak sayısını n²'den n^1,585'e indirdiğini.",
+   "kusur": "Düğümlerde yalnız boy yazıyor; yarım boylu bir çarpımın işin dörtte biri olduğu görünmüyor, bu yüzden dört dalın neden hiç kazandırmadığı şekilden de çıkmıyor. “Birleştirme maliyeti g(n) aynı kaldı” notu sınıf için doğru, sabit için yanlış. “Aynı ağaç” sözü çizilenle uyuşmuyor. İkinci sıradaki “n/4 · …” etiketinin ne dediği belirsiz. Öneri: her seviyenin yanına bütün işe oranı konsun: solda 1, 1, 1; sağda 1, 3/4, 9/16. Okunmayan yazı ya da taşma yok."
+  },
+  {
+   "ad": "konveks-kabuk-birlestirme.svg (Şekil 2 — Aynı bölme, farklı birleştirme: teğet arayışının maliyeti sonucu belirliyor)",
+   "ogrettigi": "İki kabuğun iki teğetle birleştiğini ve aradaki kenarların atıldığını.",
+   "kusur": "Yürüyüş çizilmemiş: başlangıç noktaları, L üstündeki kesişim noktası ve ara adımlar yok. Teğetler iki kabuğun en yüksek ve en alçak noktalarından geçtiği için “en yüksek noktaları birleştir” yanlışını öğretiyor. Sağ yarıdaki iki bağıntı metnin yinelemesi. Kabukta kalan kenarlar, atılan kesikli kenarlardan daha soluk; göz atılanlara gidiyor. Çokgenler gerçekten dışbükey ve teğetler doğru çizilmiş (koordinatlarla denetlendi)."
+  }
+ ],
+ "iyi_calisan": [
+  "Açılış örneği: iki sayıyı ortadan bölüp dört yarım çarpım çıkarmak ve sonunda aynı sınıfta kalmak. Yazının en iyi kararı bu; eksik olan yalnız “neden”i, yani yarım boylu çarpımın dörtte bir iş olması.",
+  "Ortadaki katsayının açılımı ve “kendisini oluşturan iki çarpım ayrı ayrı hesaplanmadan elde edildi” cümlesi. Numaranın bütün fikri bu.",
+  "1234 × 5678 izi: her ara sayı doğru ve 1904 + 936 = 2840 ile ikinci bir yoldan denetleniyor. Özete de taşınabilir.",
+  "Fazladan toplamaların sınıfı neden değiştirmediğini, koşuluyla birlikte (g(n) yaprak sayısının polinomsal olarak altında kaldıkça) söyleyen paragraf.",
+  "Kabuk örneğinde aynı bölmenin iki farklı birleştirmeyle iki farklı sınıf vermesi ve n = 10⁶ için 10¹⁸, 10¹², 2 × 10⁷ sayıları. Birleştirmenin önemini tek başına gösteriyor.",
+  "Medyanda 294 ve 706 sayımı: grupların yarısı, grup başına üç eleman, x'in grubu ile eksik grup düşülür. 400 rastgele girdide sınır tuttu.",
+  "Tümevarımın önce sade (c ≥ 10s), sonra tavan ve +6 ile (c ≥ 20s) verilmesi ve sabitin adının alt problem sayısından ayrılması.",
+  "Üçlü ve beşli grubun oran tablosu: varsayımlar açık yazılmış, on değerin onu da yeniden hesapta tuttu. Payların toplamının 1 olmasıyla 1'in altında kalmasının farkı sayıdan görülüyor.",
+  "Fibonacci örneği (987 çağrı, 331.160.281 çağrıya karşı 40 adım) ve özyineleme ağacının teşhis aracı olarak yeniden kullanılması. 21. ve 22. yazı buna yaslanıyor.",
+  "Birleştirme döngüsünün değişmezi: hem çıktının ne tuttuğunu hem iki işaretçinin nerede durduğunu söylüyor. Tek eksik, koruma adımında yarıların sıralı oluşunun kullanıldığı yer.",
+  "Dürüst kayıtlar: oranların kendi koduyla hesaplandığını ve varsayımlarını yazması, kaynakçada hangi bilginin nereden geldiğinin ayrıntılı olması."
+ ],
+ "ozet_notu": {
+  "cekirdek": [
+   "İlk cümlede fikir: bir problemi parçalara bölmek işi kendiliğinden azaltmaz; parçaların toplam işi bütünü doğrudan çözmekten az kalmalı ve birleştirme bu farkı yememelidir.",
+   "Neden: n basamaklı iki sayıyı okuldaki gibi çarpmak n² tek basamaklı çarpım ister. Boyu yarıya indirince iş dörtte bire iner; sayıları ortadan bölünce dört yarım çarpım çıkar ve 4 × 1/4 yine 1'dir.",
+   "Birinci yol, daha az parça: Karatsuba ortadaki iki çarpımın yalnız toplamına gerek olduğunu görür ve üç çarpımla yetinir. Her seviyede iş 3/4'e iner, oran katlanır: 1.024 basamakta tek basamaklı çarpım 1.048.576'dan 59.049'a düşer (n^1,585). Bedeli daha çok toplamadır, o yüzden gerçek kazanç bundan küçüktür.",
+   "İkinci yol, ucuz birleştirme: noktaları saran en küçük dışbükey çokgeni (konveks kabuk) ararken iki yarının kabuğunu bağlayan iki teğeti bütün çiftleri deneyerek ararsan toplam n² olur; iki kabuk boyunca hep yükselen yönde yürürsen doğrusal olur ve toplam n log n'e iner. Bölme aynı, değişen yalnız birleştirme.",
+   "Üçüncü yol, daha küçük parça: medyanı ararken ayırdığın iki parçadan yalnız birine inersin. Ayıran elemanı beşerli grupların medyanlarının medyanı seçince iki alt işin payı 1/5 + 7/10 = 9/10 olur; 1'in altında kaldığı için toplam iş doğrusaldır. Üçerli grupta toplam tam 1 olur ve bu garanti kaybolur.",
+   "Doğruluk: alt cevapların doğru olduğunu varsay, birleştirmenin onlardan doğru cevap ürettiğini göster, her çağrının daha küçük girdiyle yapıldığını söyle.",
+   "Küçük girdide özyinelemeyi kes: çağrıların çoğu en küçük parçalardadır; basit yöntem orada daha hızlıdır. Eşik ölçülerek seçilir."
+  ],
+  "ornek": "1.000 basamaklı iki sayı. Okul yöntemi 1.000.000 tek basamaklı çarpım yapar. Sayıları ortadan bölersen dört çarpım çıkar: 4 × 250.000 = 1.000.000, kazanç yok. Üç çarpımla 750.000. Numaranın küçük izi: 12|34 × 56|78. 12 · 56 = 672, 34 · 78 = 2.652, (12 + 34) · (56 + 78) = 6.164; ortadaki katsayı 6.164 − 672 − 2.652 = 2.840. Doğrudan bakınca da 12 · 78 + 34 · 56 = 2.840 çıkar, ama iki çarpım yerine bir çarpımla bulunmuş olur. Tam metin de 1.000 basamak hesabını kullansın; 1.024 basamaktaki 1.048.576 ve 59.049 sayıları iki metinde aynı anlamla, yani yalnız tek basamaklı çarpım sayısı olarak geçsin.",
+  "sinir": "Bölmek şu durumlarda kazandırmaz: aynı alt problem ağaçta tekrar tekrar çıkıyorsa (F(30)'u tanımından hesaplayan program F(15)'i 987 kez hesaplar); birleştirme bütünü baştan çözmek kadar pahalıysa (iki yarının medyanını bilmek bütünün medyanını vermez); girdi küçükse. Üçerli grupta kaybolan şey doğrusal garantidir; bağıntı bir üst sınır olduğu için algoritmanın gerçekten yavaş olduğunu göstermez. Yaprak sayısındaki 18 kat, çalışma süresindeki kazanç değildir.",
+  "sonrakine_birak": "Her adımda en iyi görüneni seçmenin ne zaman doğru sonuç verdiği 21. yazının; tekrarlanan alt problemleri saklayarak çözmek 22. yazının konusu, burada adı yeter. Rastgele eksenli seçimin neden ortalamada doğrusal olduğu 36. yazıda hesaplanıyor; burada “ortalamada iyi, en kötü durumda karesel” demek yeter. Strassen'in yedi çarpımı ve teğet yürüyüşünün tam ispatı özete girmesin."
+ },
+ "engeller": [
+  "MIT Press'in kitap sayfası (CLRS 4. baskı) 403 verdi, aşılmaya çalışılmadı. 4. ve 9. bölümün adları yayınevinin açık çözüm kitapçığından doğrulandı; 4. bölümün Strassen içeriği ve dinamik programlama bölümündeki bağımsızlık / örtüşme ayrımı ham metinden görülemedi.",
+  "Üçlü gruplu özgün seçim algoritmasının doğrusal olup olmadığının 2019'dan sonra çözülüp çözülmediğine yalnız bir web aramasıyla baktım; kapatan bir yayın çıkmadı, bu kesin değildir.",
+  "Süre ölçümleri başka işlerin de çalıştığı bir makinede ve Node 24 ile alındı; oranlar dalgalı. Karşılaştırma ve işlem sayıları kesin. Yazıya süre girecekse boş makinede yeniden ölçülmeli.",
+  "Karatsuba'nın kendi tarihçe yazısının PDF'i taranmış görüntü olduğu için okunamadı; yıl, yöntemi anlatan başka bir sayfadan (ccas.ru) doğrulandı."
+ ]
+}

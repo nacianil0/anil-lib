@@ -1,0 +1,23 @@
+git version 2.55.0.windows.5
+=== K1 taze klon, 5 deneme (uzakta b2dff87, yerel günlükte b2dff87 var)
+yerel günlük:
+7264a81 feature/fatura-kdv-oran@{0}: commit (amend): fatura: başka mesaj k1
+b2dff87 feature/fatura-kdv-oran@{1}: branch: Created from refs/remotes/origin/feature/fatura-kdv-oran
+ ! [rejected]        <dal> (remote ref updated since checkout)
+ ! [rejected]        <dal> (remote ref updated since checkout)
+ ! [rejected]        <dal> (remote ref updated since checkout)
+ ! [rejected]        <dal> (remote ref updated since checkout)
+ ! [rejected]        <dal> (remote ref updated since checkout)
+=== K2 aynı klon, uzak izleme günlüğüne eski tarihli bir girdi yazılınca
+b2dff87 refs/remotes/origin/feature/fatura-kdv-oran@{0}: deney
+ + b2dff87...7264a81 <dal> (forced update)
+=== K3 taze klon, düz kira ve açık beklenen değer
+ + b2dff87...b1be5a1 <dal> (forced update)
+ + b2dff87...b1be5a1 <dal> (forced update)
+=== K4 taze klon, önce sıradan bir gönderim, sonra amend
+origin günlüğü: 1 satır
+ + 0e768b5...ecf145e <dal> (forced update)
+=== K5 clone sonrası sıradan fetch günlük yazıyor mu (uzakta yeni şey yokken)
+origin günlüğü: 0 satır
+ ! [rejected]        <dal> (remote ref updated since checkout)
+BITTI

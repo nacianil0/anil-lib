@@ -1,0 +1,16 @@
+{
+ "yazilar": {
+  "1": ["owasp top 10", "asvs", "kanıt dosyası"],
+  "2": ["karar alınamadı", "fail-open", "fail-closed", "kısmi başarısızlık", "giden kutusu", "hata enjeksiyonu"],
+  "3": ["tehdit modelleme", "güven sınırı"],
+  "4": ["güvenli varsayılan", "yapılandırma kayması"],
+  "5": ["commit", "ebeveyn", "commit kimliği", "dal", "ata", "imaj", "sığ klon"],
+  "6": ["uzak izleme dalı", "yukarı akış dalı"],
+  "7": ["birleştirme tabanı", "birleştirme çatışması", "rebase"],
+  "8": ["geri döndürme", "reflog"],
+  "9": ["deneme birleştirmesi", "gerekli kontrol"],
+  "10": ["sürüm etiketi", "imaj özeti", "geri dönüş"],
+  "11": ["en az yetki", "etkin rol"],
+  "12": ["ruleset", "bypass"]
+ }
+}

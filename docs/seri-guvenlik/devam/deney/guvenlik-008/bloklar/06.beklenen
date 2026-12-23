@@ -1,0 +1,5 @@
+error: the branch 'feature/fatura-pdf' is not fully merged
+Deleted branch feature/fatura-pdf (was ec788df).
+dalın kendi günlüğü de silindi
+ec788df HEAD@{12}: commit: fatura: KDV'yi oran bazında göster
+ec788df3e4ad18a6df8282c62110f6844e33f08d	refs/heads/feature/fatura-pdf

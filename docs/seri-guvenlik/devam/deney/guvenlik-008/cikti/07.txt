@@ -1,0 +1,8 @@
+ ! [rejected]        feature/fatura-kdv-oran -> feature/fatura-kdv-oran (fetch first)
+push: 1
+ ! [rejected]        feature/fatura-kdv-oran -> feature/fatura-kdv-oran (stale info)
+kira: 1
+ ! [rejected]        feature/fatura-kdv-oran -> feature/fatura-kdv-oran (remote ref updated since checkout)
+kira ve içerme: 1
+ + a578de5...8023fd7 feature/fatura-kdv-oran -> feature/fatura-kdv-oran (forced update)
+yalnız kira: 0

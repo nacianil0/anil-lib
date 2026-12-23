@@ -1,0 +1,1129 @@
+{
+ "seri": "boun",
+ "sira": 34,
+ "slug": "dosya-sistemleri-ve-giris-cikis",
+ "fikir": "Dosya sistemi, bir adı ve dosya içindeki bir konumu disk bloğuna çeviren kalıcı kayıtlardır; bu kayıtların biçimini ve yerini, yerine gitmenin okumaktan çok daha uzun sürdüğü bir aygıtta kaç ayrı erişim gerektiği ve her gidişte ne kadar veri alındığı belirler.",
+ "gecersiz_kilan": "Kolu ve dönen plakası olmayan bir aygıtta (SSD) blokları yan yana koymanın değeri büyük ölçüde düşer; erişim sayıları da yalnız hiçbir blok bellekte tutulmuyor ve her dizin tek bloğa sığıyorken geçer, önbellek çalışıyorsa aynı dosyanın ikinci açılışında disk hiç dönmeyebilir.",
+ "soru": "Diskte yalnız numaralı bloklar varken /foo/bar dosyasının üçüncü bloğu nasıl bulunur ve bunun bedelini ne belirler?",
+ "cevap": "Ad dizinde, dosyanın bilgisi ve bloklarının adresi inode'da durur; yoldaki her dizin iki okuma ister, bu yüzden /foo/bar'ı açmak boş önbellekte beş okumadır. Döner diskte küçük bir okumanın bedeli yerine gitmek olduğu için dosya sistemi blokları yan yana koymaya, gidiş sayısını azaltmaya ve okuduğunu bellekte tutmaya çalışır.",
+ "terimler": [
+  {
+   "terim": "dosya (file)",
+   "is": "İşletim sisteminin içeriğini yorumlamadan sakladığı bayt dizisidir; koyduğun baytları aynı sırayla geri verir.",
+   "kritik": true
+  },
+  {
+   "terim": "inode",
+   "is": "Bir dosyanın boyutunu, sahibini, izinlerini, zamanlarını, bağlantı sayısını ve bloklarının adresini tutan kayıttır. Yazı bu işi hiçbir yerde söylemiyor; tanım eklenmeli.",
+   "kritik": true
+  },
+  {
+   "terim": "i-numarası (inode number)",
+   "is": "inode'u diskteki inode tablosunda bulmaya yarayan sıra numarasıdır; dizin, adı bu numaraya çevirir.",
+   "kritik": true
+  },
+  {
+   "terim": "dizin (directory)",
+   "is": "Ad ile i-numarası çiftlerini tutan özel dosyadır; bir yol adı bu çiftler izlenerek çözülür.",
+   "kritik": true
+  },
+  {
+   "terim": "bağlantı sayacı ve sabit bağlantı (link count, hard link)",
+   "is": "Aynı i-numarasına kaç adın bağlı olduğunu sayar; son ad kopmadan yer geri verilmez. “Sabit bağlantı” sözü gövdede hiç geçmiyor, yalnız kısa tanıtımda var.",
+   "kritik": true
+  },
+  {
+   "terim": "iz değiştirme süresi ve dönme gecikmesi",
+   "is": "Kolun doğru ize varması ve doğru sektörün kafanın altına gelmesi için beklenen süredir; küçük bir okumanın neredeyse bütün bedeli budur.",
+   "kritik": true
+  },
+  {
+   "terim": "disk zamanlaması (SSTF, asansör, SPTF)",
+   "is": "Bekleyen istekleri, kol az dolaşsın ama kimse sonsuza kadar beklemesin diye sıraya koyar.",
+   "kritik": false
+  },
+  {
+   "terim": "bitişik ayırma",
+   "is": "Dosyayı yan yana bloklara koyar; baştan sona okumayı hızlandırır, büyümeyi zorlaştırır.",
+   "kritik": true
+  },
+  {
+   "terim": "bağlı ayırma",
+   "is": "Her bloğa sonrakinin adresini yazar; kolay büyür, ortadaki bloğa ancak baştan yürünerek varılır.",
+   "kritik": true
+  },
+  {
+   "terim": "dosya ayırma tablosu (FAT)",
+   "is": "Bağlı ayırmanın işaretçilerini veri bloklarından çıkarıp diskte tek bir tabloda toplar; tablo bellekteyken zincir disk okunmadan izlenir.",
+   "kritik": true
+  },
+  {
+   "terim": "indeksli ayırma",
+   "is": "Dosyanın bütün blok adreslerini tek yerde toplar; istenen bloğa doğrudan gidilir.",
+   "kritik": true
+  },
+  {
+   "terim": "dolaylı işaretçi ve dolaylı blok",
+   "is": "Veriyi değil adres dolu bir bloğu gösterir; sabit boyutlu inode'un büyük dosyayı taşımasını sağlar.",
+   "kritik": true
+  },
+  {
+   "terim": "uzam (extent)",
+   "is": "Yan yana duran blokları “şu adresten başlayarak şu kadar” diye tek kayıtla gösterir.",
+   "kritik": true
+  },
+  {
+   "terim": "bit eşlemi (bitmap)",
+   "is": "Her bloğun dolu mu boş mu olduğunu bir bitle tutar; yan yana boşlukları da görünür kılar.",
+   "kritik": true
+  },
+  {
+   "terim": "boş liste (free list)",
+   "is": "Boş blokları birbirine bağlayarak tutar; yan yana boşluk aramaya yaramaz.",
+   "kritik": false
+  },
+  {
+   "terim": "silindir grubu",
+   "is": "Birlikte okunacak inode ile veriyi diskin yakın bölgesinde tutan parçadır. Yazı adını veriyor, ne olduğunu söylemiyor.",
+   "kritik": false
+  },
+  {
+   "terim": "birleşik sayfa önbelleği",
+   "is": "Dosya bloklarıyla sanal bellek sayfalarını aynı bellek havuzunda tutar ve payları ihtiyaca göre değiştirir.",
+   "kritik": true
+  },
+  {
+   "terim": "yazma tamponlama",
+   "is": "Yazmayı bellekte bekletir; yazmalar birleşir, sıraya girer, bazıları gereksiz kalır, ama bekleyen yazma güç kesilince kaybolur.",
+   "kritik": true
+  },
+  {
+   "terim": "fsync",
+   "is": "Bir dosyanın bekleyen yazmalarını diske indirtir ve aygıt “bitti” diyene kadar çağıranı bekletir. Yazı adını veriyor, bu işi söylemiyor.",
+   "kritik": true
+  },
+  {
+   "terim": "yoklama (polling)",
+   "is": "Aygıt bitti mi diye durum yazmacını döngüde okur; hızlı aygıtta ucuz, yavaş aygıtta işlemciyi boşa harcar.",
+   "kritik": false
+  },
+  {
+   "terim": "doğrudan bellek erişimi (DMA)",
+   "is": "Bloğu bellekle aygıt arasında işlemcinin yerine ayrı bir denetleyici taşır.",
+   "kritik": false
+  },
+  {
+   "terim": "aygıt sürücüsü ve genel blok katmanı",
+   "is": "Aygıta özgü ayrıntıyı saklar; dosya sistemi her aygıta aynı “şu bloğu oku ya da yaz” isteğini verir.",
+   "kritik": false
+  }
+ ],
+ "dayandigi_terimler": [
+  {
+   "terim": "kalıcılık, sanallaştırma, eşzamanlılık üçlüsü",
+   "nerede": "BOUN 26 (satır 31)"
+  },
+  {
+   "terim": "sistem çağrısı, çekirdek, kesme",
+   "nerede": "BOUN 26"
+  },
+  {
+   "terim": "süreç, engellenmiş durum, bağlam anahtarı",
+   "nerede": "BOUN 27"
+  },
+  {
+   "terim": "yazmaç",
+   "nerede": "BOUN 26 ve 27 (işlemci yazmacı); aygıt yazmacı anlamı burada bir cümleyle geçiyor"
+  },
+  {
+   "terim": "en kısa iş önce kuralı (SJF)",
+   "nerede": "BOUN 28 (satır 57)"
+  },
+  {
+   "terim": "açlık",
+   "nerede": "BOUN 28 (satır 109)"
+  },
+  {
+   "terim": "uyuma ile kilidi bırakmanın atomik olması",
+   "nerede": "BOUN 29 (satır 140)"
+  },
+  {
+   "terim": "kapsayıcı koşul",
+   "nerede": "BOUN 30 (satır 81)"
+  },
+  {
+   "terim": "livelock",
+   "nerede": "BOUN 31 (satır 70)"
+  },
+  {
+   "terim": "bölütleme, dış parçalanma, iç parçalanma, sayfa dizini",
+   "nerede": "BOUN 32 (satır 51, 41 ve 67, 79)"
+  },
+  {
+   "terim": "takas alanı, LRU, zorunlu ıska",
+   "nerede": "BOUN 33 (satır 25, 67–97, 63)"
+  },
+  {
+   "terim": "dizi, bağlı liste, arayüz ile temsil ayrımı",
+   "nerede": "BOUN 10"
+  },
+  {
+   "terim": "RAM modeli",
+   "nerede": "BOUN 9"
+  },
+  {
+   "terim": "blok, dış bellek modeli, B-ağacı",
+   "nerede": "BOUN 12 (satır 83, 87)"
+  },
+  {
+   "terim": "fonksiyon, birebir olma",
+   "nerede": "BOUN 5 (satır 60)"
+  },
+  {
+   "terim": "önek-serbest kod",
+   "nerede": "BOUN 21 (satır 81)"
+  },
+  {
+   "terim": "ağaç, kök, derinlik",
+   "nerede": "BOUN 7 ve 11"
+  },
+  {
+   "terim": "iz, sektör, kafa, silindir",
+   "nerede": "acilmamis"
+  },
+  {
+   "terim": "meta veri",
+   "nerede": "acilmamis; ilk kez burada geçiyor, sonra BOUN 38 kullanıyor"
+  },
+  {
+   "terim": "süper blok, inode tablosu",
+   "nerede": "acilmamis; yalnız son bölümde parantez içinde adları var"
+  },
+  {
+   "terim": "SCSI, SATA",
+   "nerede": "acilmamis; “bağlantı standardı” demek yeter"
+  }
+ ],
+ "gonderme_yapanlar": [
+  {
+   "yazi": "9 (satır 37)",
+   "ne_ariyor": "“Bellek hiyerarşisinin gerçekten önem kazandığı yerleri — dosya sistemleri ve disk tabanlı arama yapıları — ilerideki makalelerde ayrıca konuşacağız; orada model bilinçli olarak değiştirilecek.”",
+   "korunacak_yer": "“Diskin fiziği” bölümünde maliyet birimini bloğa çeviren dış bellek modeli paragrafı ve “komşu bloklar ucuz, uzak bloklar pahalıdır” adımı"
+  },
+  {
+   "yazi": "26 (satır 31, 115)",
+   "ne_ariyor": "Dosya sistemlerinin kalıcılığın alanı olması; dosya sistemiyle sanal belleğin ortak bir tampon önbelleğini paylaşması",
+   "korunacak_yer": "“Önbellek, tampon ve dayanıklılık” bölümünde birleşik sayfa önbelleği"
+  },
+  {
+   "yazi": "33 (satır 129)",
+   "ne_ariyor": "Dosya ve dizin soyutlaması, blokların izlenmesi, tamponlama; ödenecek iki borç olarak “disk tabanlı arama yapıları ve ayırma yöntemleri”; “sakla ya da yeniden hesapla” takasının dosya sistemi önbelleği olarak dönmesi",
+   "korunacak_yer": "Üç ayırma yöntemi, XFS dizinlerinin B-ağacı paragrafı ve önbellek bölümü. “Sakla ya da yeniden hesapla” bağı bugün burada kurulmuyor; önbellek bölümüne yarım cümle yeter"
+  },
+  {
+   "yazi": "35 (satır 72, 74, 86, 90, 100)",
+   "ne_ariyor": "Sahip, grup ve izin bitlerinin inode'da durması; açılışta inode zaten okunduğu için izin denetiminin fazladan disk erişimi istememesi",
+   "korunacak_yer": "“Erişim yolu” bölümünde açmanın son adımı: bar'ın inode'unun okunması. Eklenecek inode tanımında sahip, grup ve izinler sayılmalı"
+  },
+  {
+   "yazi": "38 (satır 92)",
+   "ne_ariyor": "“Dosya sistemleri makalesindeki meta veri muhasebesi”: veriyi izlemek de yer kaplar",
+   "korunacak_yer": "“inode” bölümünde 1 GB için 257 dolaylı blok ve yüzde 0,1; “Dizinler” bölümünde 1 TB için 32 MB bit eşlemi"
+  },
+  {
+   "yazi": "38 (satır 161)",
+   "ne_ariyor": "“blok, önbellek, sayfa, kilit, günlükleme ve dayanıklılık” mekanizmalarının artık elde olması",
+   "korunacak_yer": "“Önbellek” bölümünde dayanıklılık takası. Günlükleme bugün bu yazıda da başka bir işletim sistemi yazısında da yok; ya burada kısaca açılmalı ya da 38'deki söz düzelmeli"
+  },
+  {
+   "yazi": "39 (satır 23)",
+   "ne_ariyor": "“Blok muhasebesi, tampon havuzu, … günlükleme, dayanıklılık takası”nın işletim sistemi yazılarında tek tek kurulmuş olması",
+   "korunacak_yer": "Tampon havuzu sözü yalnız “İki eski kalıp burada aynen görünür” paragrafında geçiyor. Paragraf kalkarsa bellekte tutulan blok havuzu fikri önbellek paragrafında adıyla kalsın"
+  },
+  {
+   "yazi": "39 (satır 118)",
+   "ne_ariyor": "Yazma tamponlamanın beş–otuz saniyelik penceresi, “veritabanları bu takası reddedip fsync() çağırır” cümlesi, ardışık yazmanın rastgele yazmadan iki yüz kat mertebesinde hızlı olması",
+   "korunacak_yer": "“Önbellek” bölümünün 2. ve 3. paragrafı ile “Diskin fiziği”ndeki 192 kat. Önden yazmalı günlüğün adını 39 koyuyor; burada verilmesin"
+  }
+ ],
+ "gondermeler": [
+  {
+   "hedef": "Sanal bellek makalesi (BOUN 33)",
+   "ne_ariyor": "takas alanı ve sayfaların oraya sığınması",
+   "hedefte": "var",
+   "not": "Satır 25."
+  },
+  {
+   "hedef": "Sanal bellek makalesi (BOUN 33)",
+   "ne_ariyor": "“bellek bir önbellektir” cümlesi",
+   "hedefte": "kismen",
+   "not": "Bu sözcüklerle geçmiyor. Satır 49: “Ölçüt, fiziksel belleği bir önbellek olarak görmekten çıkar.” Alıntı gibi verilmesin."
+  },
+  {
+   "hedef": "Sanal bellek makalesi (BOUN 33)",
+   "ne_ariyor": "LRU ve akrabaları",
+   "hedefte": "var",
+   "not": "Satır 67–97."
+  },
+  {
+   "hedef": "İşletim sistemi makalesi (BOUN 26)",
+   "ne_ariyor": "üç temel iş: sanallaştırma, eşzamanlılık, kalıcılık",
+   "hedefte": "var",
+   "not": "Satır 31."
+  },
+  {
+   "hedef": "İşletim sistemi makalesi (BOUN 26)",
+   "ne_ariyor": "kullanıcı kipi ile çekirdek kipi ikilisi",
+   "hedefte": "var",
+   "not": "Satır 45."
+  },
+  {
+   "hedef": "Adres çevirisi makalesi (BOUN 32)",
+   "ne_ariyor": "sayfa dizini, çok düzeyli sayfa tablosunun üst düzeyi",
+   "hedefte": "var",
+   "not": "Satır 79."
+  },
+  {
+   "hedef": "“Bölütleme makalesi”",
+   "ne_ariyor": "değişken boyutlu yerleştirmenin delik bırakması",
+   "hedefte": "kismen",
+   "not": "Bu adda yazı yok. İçerik Bellek Yönetimi yazısında (BOUN 32, satır 51) var; ad düzelmeli."
+  },
+  {
+   "hedef": "Kümeler makalesi (BOUN 5)",
+   "ne_ariyor": "fonksiyon ve birebir olma",
+   "hedefte": "var",
+   "not": "Satır 60."
+  },
+  {
+   "hedef": "“Veri yapıları makalesi”, RAM modeli cümlesi (BOUN 12)",
+   "ne_ariyor": "RAM modelini bırakıp dış bellek modeline geçmek",
+   "hedefte": "var",
+   "not": "Satır 83. Yazının adı Dengeli Arama: AVL'den B-Ağacına."
+  },
+  {
+   "hedef": "“Veri yapıları makalesi”, sürücü paragrafı (BOUN 10)",
+   "ne_ariyor": "arayüz ile temsil ayrımı",
+   "hedefte": "var",
+   "not": "Satır 25. Yazının adı Diziler, Bağlı Listeler, Yığın ve Kuyruk; aynı ad iki ayrı yazıya veriliyor."
+  },
+  {
+   "hedef": "bağlı listeler makalesi (BOUN 10)",
+   "ne_ariyor": "dizi ile bağlı liste arasındaki takas",
+   "hedefte": "var",
+   "not": "Satır 30–56."
+  },
+  {
+   "hedef": "Dengeli arama ağaçları makalesi (BOUN 12)",
+   "ne_ariyor": "B-ağacının disk için tasarlanması ve bırakılan “borç”",
+   "hedefte": "kismen",
+   "not": "B-ağacı ve blok muhasebesi var (satır 83–99). Dosya sistemlerine bırakılmış bir borç yok; örnek hep veritabanı indeksi. “Dosya sistemleri ve disk tabanlı arama yapıları” sözünü veren yazı BOUN 9 (satır 37). BOUN 39 satır 64 aynı borcu kendisi üstleniyor."
+  },
+  {
+   "hedef": "CPU zamanlama makalesi (BOUN 28)",
+   "ne_ariyor": "en kısa iş önce kuralı ve açlık",
+   "hedefte": "var",
+   "not": "Satır 57 ve 109."
+  },
+  {
+   "hedef": "hızlı sıralama (BOUN 15)",
+   "ne_ariyor": "eksen etrafında ayırma",
+   "hedefte": "var",
+   "not": "Satır 56."
+  },
+  {
+   "hedef": "açgözlü algoritmalar makalesi (BOUN 21)",
+   "ne_ariyor": "önek-serbest Huffman kodunun kendini sınırlaması",
+   "hedefte": "kismen",
+   "not": "Önek-serbestlik satır 81'de var. Uzunluk alanı taşımakla karşılaştırma orada yok, burada kuruluyor."
+  },
+  {
+   "hedef": "klasik problemler makalesi (BOUN 30)",
+   "ne_ariyor": "kapsayıcı koşul; güvenlik sözcüğünün safety anlamı",
+   "hedefte": "var",
+   "not": "Satır 81 ve 29."
+  },
+  {
+   "hedef": "senkronizasyon makalesi (BOUN 29)",
+   "ne_ariyor": "kilidi bırakmakla uyumanın atomik olması",
+   "hedefte": "var",
+   "not": "Satır 140 ve öncesindeki açıklama."
+  },
+  {
+   "hedef": "kilitlenme makalesi (BOUN 31)",
+   "ne_ariyor": "livelock",
+   "hedefte": "var",
+   "not": "Satır 70."
+  },
+  {
+   "hedef": "sıradaki makale (BOUN 35)",
+   "ne_ariyor": "koruma alanı, erişim matrisi, erişim denetim listeleri, yetenekler, Linux karşılıkları",
+   "hedefte": "var",
+   "not": "Satır 72–100 izin bitlerini ve yetenekleri işliyor."
+  }
+ ],
+ "bosluklar": [
+  {
+   "tur": "acilmamis_terim",
+   "onem": "yuksek",
+   "yer": "İki soyutlama (ilk geçiş), Ayırma yöntemleri, inode bölümü",
+   "alinti": "inode'un tamamı sabit boyutludur — tipik olarak 128 ya da 256 bayttır — ve içine kaç işaretçi sığacağı bellidir",
+   "sorun": "Yazının merkezindeki terim hiç tanımlanmıyor. Önce “inode numarası” dosyanın düşük düzey adı diye geliyor. Sonra “inode içinde bir bağlantı sayacı durur”, “inode'da yalnızca başlangıç bloğu ve uzunluk durur”, “inode'un tamamı sabit boyutludur” deniyor. inode'un ne olduğu, içinde başka ne bulunduğu ve neden dosyanın adından da verisinden de ayrı tutulduğu yok. Dosyanın adının inode'da bulunmadığı da söylenmiyor; iki adın aynı dosyayı gösterebilmesini sağlayan tam olarak bu.",
+   "kanit": "Gövdede “inode” geçen bütün cümleleri taradım, tanım yok. BOUN 1–33'te sözcük hiç geçmiyor; ilk geçtiği yer burası. BOUN 35 (satır 72–74) sahibin kimliğini ve izin bitlerini hep inode'dan okuyor. inode(7) (https://man7.org/linux/man-pages/man7/inode.7.html): “Each file has an inode containing metadata about the file”. OSTEP 40 (https://pages.cs.wisc.edu/~remzi/OSTEP/file-implementation.pdf) inode'u boyutu, izinleri ve blokların yerini tutan yapı diye tanımlıyor.",
+   "oneri": "“İki soyutlama” bölümünde dizinden hemen sonra üç şeyi ayır: ad dizinde durur; dosyanın bilgisi (boyut, sahip, izinler, zamanlar, bağlantı sayısı, blok adresleri) inode denen küçük kayıtta durur; veri bloklarda durur. Bu bilgiye meta veri dendiğini burada söyle, sonraki bölümler sözcüğü kullanıyor. İzinlerin ne anlama geldiğine girme; o, Koruma yazısının konusu."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "yuksek",
+   "yer": "Diskin asıl işi (soru) ve Mülakatta nasıl görünür (tek geçiş)",
+   "alinti": "Hangi veri yapıları diskte durur ve bir sistem çağrısı bu yapılara nasıl iner? … diskte hangi yapılar var (süper blok, bit eşlemleri, inode tablosu, veri bölgesi)",
+   "sorun": "Girişte sorulan iki sorudan ilki cevapsız kalıyor. Diskin düzeni yalnız son bölümde, parantez içinde dört ad olarak geçiyor. Süper bloğun ne tuttuğu, inode tablosunun ne olduğu ve inode'lar için ayrı bir bit eşlemi bulunduğu söylenmiyor. Bu yüzden okur i-numarasından inode'a nasıl gidildiğini kuramıyor, “kökün inode'unu okur” cümlesinin neden bir disk okuması olduğunu göremiyor ve erişim sayıları ezber kalıyor.",
+   "kanit": "OSTEP 40 düzeni 64 blokluk bir örnekle kuruyor: süper blok, inode bit eşlemi, veri bit eşlemi, 5 blok inode tablosu, 56 blok veri. 32 numaralı inode için hesap: tablo 12 KB'ta başlıyor, inode 256 bayt, 32 × 256 = 8.192, yani 20 KB. Ben de hesapladım: (12 × 1024 + 32 × 256) / 1024 = 20 KB, 512 baytlık 40. sektör. Aynı bölüm süper bloğun inode tablosunun nerede başladığını tuttuğunu söylüyor (https://pages.cs.wisc.edu/~remzi/OSTEP/file-implementation.pdf).",
+   "oneri": "inode tanımının ardına kısa bir disk düzeni paragrafı koy: süper blok, inode bit eşlemi, veri bit eşlemi, inode tablosu, veri bölgesi. Her birinin işini yarım cümleyle söyle ve tek hesap yap: 32 numaralı inode, tablonun başından 8 KB içeridedir. Numaranın neden “düşük düzey ad” olduğu böyle anlaşılır. Küçük bir şerit şekil yeter; yeni bölüm başlığı gerekmiyor. Son bölümdeki parantez bunun hatırlatması olur."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "yuksek",
+   "yer": "Ayırma yöntemleri: bitişik ve indeksli ayırma paragrafları; Şekil 1; “Sesli anlat” kutusu",
+   "alinti": "Rastgele erişim tek okumadır ve ardışık okuma diskin tepe hızına çıkar … rastgele erişim en fazla iki okumadır (inode ve veri bloğu)",
+   "sorun": "İki sayı iki ayrı varsayımla üretilmiş. İndeksli ayırmada inode'un okunması sayılıyor, bitişik ve bağlı ayırmada sayılmıyor. Oysa aynı paragraf bitişik ayırmanın başlangıç ve uzunluğunun da inode'da durduğunu yazıyor. Okur “indeksli ayırma küçük dosyada bir okuma daha yavaştır” diye yanlış bir şey öğreniyor. Aynı varsayımla küçük dosyada ikisi eşit. Aradaki fark büyük dosyanın dolaylı bloklarında ve baştan sona okumada.",
+   "kanit": "Kendi hesabım, 4 bloklu dosyada rastgele bir blok. inode bellekteyse: bitişik 1, bağlı ortalama 2,5, FAT (tablo bellekte) 1, indeksli 1. inode da diskten okunuyorsa: 2; 3,5; 2; 2. 256 bloklu dosyada, inode bellekteyken: 1; 128,5; 1; 1,95 (244 blok tekli dolaylı bloktan geçiyor). Silberschatz uygulama 14.1 yöntemleri karşılaştırmadan önce tek varsayım koyuyor: dosya denetim bloğu ve indeks bloğu “already in memory” (https://www.os-book.com/OS10/practice-exercises/PDF-practice-solu-dir/14.pdf).",
+   "oneri": "Karşılaştırmanın başına tek varsayım koy: dosya açık, yani inode bellekte. Sonra: bitişik 1, bağlı ortalama (n + 1) / 2, FAT 1, indeksli doğrudan adreste 1, her dolaylı düzey için bir okuma daha. Şekil 1'in üçüncü etiketi “rastgele: 1 okuma” olsun, altındaki cümle dolaylı bloğun ek okumasını söylesin; alt metin ve kutu da değişsin. Şimdiki revizyon notu “iki okuma sınırının koşulu”ndan söz ediyor, yenisi gerekir."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "yuksek",
+   "yer": "Ayırma yöntemleri, üç yöntemin karşılaştırması (sonuç yalnız kutuda)",
+   "alinti": "ardışık okuma ağırlıklı ve boyutu baştan belli bir iş yükünde bitişik ayırma hâlâ en iyisidir, bu yüzden modern dosya sistemleri uzam tabanlı yaklaşımla ona geri dönmüştür",
+   "sorun": "Yazının ana fikri rastgele ile ardışık okuma arasındaki oran, ama en çok gereken yerde kullanılmıyor. Üç yöntem yalnız “bir bloğa kaç okumada gidilir” diye karşılaştırılıyor. Blokları dağınık duran bir dosyayı baştan sona okumanın bedeli yok. Bu eksik olunca indeksli ayırma bedelsiz görünüyor; bitişikliğin neden hâlâ istendiği ve uzamın neden doğduğu anlaşılmıyor. Sonucu söyleyen tek cümle de kutunun sonunda, gerekçesiz duruyor.",
+   "kanit": "Kendi hesabım, yazının birinci sürücüsüyle: 1 MB'lık dosya 256 bloktur. Bloklar yan yanaysa 4 + 2 + 8 = 14 ms; her biri ayrı yerdeyse 256 × 6,03 ms = 1,54 s, yani 110 kat. 100 MB'ta 0,81 s'ye karşı 154 s, yaklaşık iki buçuk dakika. Silberschatz uygulama 14.3 yöntemi iş yüküne bağlıyor: bitişik, sıralı okunan ve görece küçük dosya; bağlı, sıralı okunan büyük dosya; indeksli, rastgele okunan büyük dosya (aynı PDF). 14.1'in tablosu sona blok eklemeyi 1, 3 ve 1 erişim sayıyor; kendi sayımım da aynı.",
+   "oneri": "Aynı dosya üzerinde iki iş koy: rastgele bir blok okumak ve dosyayı baştan sona okumak. Dört satırlık bir tablo yeter (bitişik, bağlı, FAT, indeksli); sütunlar rastgele blok, baştan sona 1 MB, sona ekleme, bıraktığı boşluk. Sonucu gövdede söyle: adresleri tek yerde tut, blokları da olabildiğince yan yana koy; uzam bunu yapar. Kutudaki iş yükü cümlesi buraya taşınsın."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "yuksek",
+   "yer": "Diskin asıl işi, 2. paragraf; Diskin fiziği, “tasarım kararlarının gerekçesi” cümlesi",
+   "alinti": "hız artık tek ölçüt değildir, çünkü altındaki donanımın hareketli parçaları vardır … Buradan sonraki tasarım kararlarının gerekçesi bu orandır.",
+   "sorun": "Yazı her diskin kolu ve dönen plakası varmış gibi anlatıyor; seride SSD, NVMe ya da flaş bellek hiç geçmiyor. Okur bunu SSD'li bir makinede okuyorsa 6 ms'lik bedel yok ve 192 kat hesabı kendi diski için geçmiyor. Cümlenin nedeni de ters: hareketli parça hızı önemsiz kılmaz, yavaşlığın kaynağıdır. Yeni ölçüt kalıcılıktan geliyor: makine tam yazarken kapanırsa geriye ne kalır? “Tek ölçüt” sözü de önceki yazılarla uyuşmuyor; adalet ve doğruluk orada zaten ölçüttü.",
+   "kanit": "OSTEP 44 (https://pages.cs.wisc.edu/~remzi/OSTEP/file-ssd.pdf): bu aygıtlarda “no mechanical or moving parts”; Şekil 44.4'te rastgele ve sıralı okuma, MB/s: Samsung 840 Pro 103 ve 421, Savvio 15K.3 disk 2 ve 223. Üretici veri sayfaları (23 Aralık 2026'da açıldı). Seagate Exos X20, Kasım 2021: 7.200 devir, 285 MB/s, 4 KB rastgele okuma 168 IOPS (kuyruk 16) = 0,69 MB/s, 414 kat (https://www.seagate.com/content/dam/seagate/migrated-assets/www-content/datasheets/pdfs/exos-x20-channel-DS2080-2111US-en_US.pdf). Samsung 990 PRO, Ekim 2022: sıralı 7.450 MB/s; istekler tek tek verilince 22.000 IOPS = 90 MB/s, 83 kat, istek başına 45 mikrosaniye; kuyruk 32 ve 16 iş parçacığıyla 1,2–1,4 milyon IOPS = 4,9–5,7 GB/s, yalnız 1,3–1,5 kat (https://download.semiconductor.samsung.com/resources/data-sheet/Samsung_NVMe_SSD_990_PRO_Datasheet_Rev.1.0.pdf).",
+   "oneri": "Gerekçeyi düzelt: kalıcılık yeni bir soru getirir, makine tam yazarken kapanırsa diskte ne kalır? Hesabın döner disk için yapıldığını baştan söyle. Bölümün sonunda SSD sınırını bir paragrafta çiz: iz ve dönme beklemesi yok, tek istek onlarca mikrosaniye, istekler koşut verilince rastgele okuma sıralıya yaklaşıyor. inode, dizin, bit eşlemi ve erişim sayımı geçerli kalır; değeri düşen, yan yana koymak ve asansördür. “SSD'de fark yok” da deme: tek tek verilen isteklerde 83 kat duruyor. “Bir oran her şeyi yönetir” başlığı kalabilir, metin sınırını söylesin: oran yerleşimi açıklar, dayanıklılığı açıklamaz."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "yuksek",
+   "yer": "Dizinler, boş alan ve yerellik, son paragraf",
+   "alinti": "Veri yapısı değişmedi; yerleşim ilkesi değişti.",
+   "sorun": "FFS'te değişmeyen şey programların gördüğü arayüz. Diskteki düzen değişti: her silindir grubuna kendi inode alanı, bit eşlemi ve süper blok kopyası kondu, boş listenin yerini bit eşlemi aldı, blok 512 ya da 1024 bayttan 4 KB'a çıktı, küçük dosya için blok parçalara bölündü. Okur tersini öğreniyor; yazının kendi kaynakçası bile “arayüzü değiştirmeden yalnızca iç gerçekleştirimi değiştirmesi” diyor. “Silindir grubu” da açıklanmadan geçiyor, “bunu düzeltti” sözünün sonucu da yok.",
+   "kanit": "OSTEP 41.3 (https://pages.cs.wisc.edu/~remzi/OSTEP/file-ffs.pdf): “The first step was to change the on-disk structures.” FFS makalesi, 1984 (https://dsf.berkeley.edu/cs262/FFS.pdf): “The bit map of available blocks in the cylinder group replaces the traditional file system's free list”, “the minimum size of a file system block is 4096 bytes”. Aynı makale eski sistem için “about two percent of the maximum disk bandwidth”, 1024 baytlık sürümü için yüzde 3–5, yenisi için “up to 47% of the bandwidth” diyor. İki kaynağa da 23 Aralık 2026'da baktım.",
+   "oneri": "“Programların gördüğü arayüz aynı kaldı, diskteki düzen değişti” de ve nasıl olduğunu söyle: disk, kolu az oynatarak ulaşılan komşu iz kümelerine bölündü; her küme kendi inode'larını ve bit eşlemini aldı; bir dizinin inode'u, içindeki dosyalar ve onların blokları aynı kümeye kondu. Sonucu sayıyla ver: yüzde 2'den, ölçümlerin en iyisinde yüzde 47'ye. Okurun eskiden öğrendiği yanlış olduğu için revizyon notu gerekir."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "yuksek",
+   "yer": "Önbellek, tampon ve dayanıklılık, 3. paragraf",
+   "alinti": "banka hesabına para ekleyen bir işlemin yarısını kaybetmek değildir. Bu yüzden veritabanları takası reddedip fsync() çağırır",
+   "sorun": "İki ayrı söz karışıyor. fsync bekleyen yazmaların diske indiğini garanti eder; bir işin ya bütünüyle ya hiç yapılmamasını sağlamaz. “Yarısını kaybetmek” ikinci sorundur ve fsync'i sık çağırmak onu çözmez. fsync'in ne yaptığı da söylenmiyor. Yazı kendi 25 erişimlik örneğinin ortasında güç giderse diskte ne kalacağını hiç sormuyor. BOUN 38 ve 39 ise günlüklemeyi işletim sistemi yazılarında kurulmuş sayıyor.",
+   "kanit": "OSTEP 42 (https://pages.cs.wisc.edu/~remzi/OSTEP/file-journaling.pdf): iki yapı yazılırken biri yazıldıktan sonra güç giderse “the on-disk structure will be left in an inconsistent state”. Bir blok eklemek inode'u, bit eşlemini ve veriyi ayrı ayrı yazar; yalnız bit eşlemi yazılırsa blok boşa gider (“space leak”), yalnız inode yazılırsa inode boş sayılan bir bloğu gösterir. fsync(2): “The call blocks until the device reports that the transfer has completed”; dosyanın dizindeki adı için dizine ayrıca fsync gerekir (https://man7.org/linux/man-pages/man2/fsync.2.html). open(2): O_DIRECT tek başına “does not give the guarantees of the O_SYNC flag” (https://man7.org/linux/man-pages/man2/open.2.html), yani “önbelleği atlayan arayüz” fsync'in yerini tutmaz. Grep: “günlükleme” BOUN 26–35'te yok; BOUN 38 satır 161 ve BOUN 39 satır 23 var sayıyor.",
+   "oneri": "fsync'i işiyle tanıt: bu dosyanın bekleyen yazmalarını diske indirt ve inene kadar bekle. Sonra kısa bir paragraf aç: /foo/bar'a bir blok eklerken inode yazıldı, bit eşlemi yazılmadan güç gitti; inode'un gösterdiği blok boş sayıldığı için başka dosyaya da verilebilir. Eski çare açılışta bütün diski taramak (fsck), yenisi değişikliği önce bir günlüğe yazmaktır. Kuralın adını ve işlem ayrıntısını Veritabanları yazısına bırak. Banka örneği “kaybetmek” sözüyle kalsın, “yarısı” ikinci soruna taşınsın. Paragraf eklenmeyecekse BOUN 38 ve 39'daki söz düzelmeli."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "yuksek",
+   "yer": "Mülakatta nasıl görünür (bölümün tamamı, başlığıyla birlikte)",
+   "alinti": "Üçüncü ve dördüncü halkalar ezberleyeni ele verir. … Altı tipik hata var. … İngilizce karşılıklar hazır olmalıdır",
+   "sorun": "Bölüm, karşısında takip sorusu soran biri olan bir sınava hazırlıyor: halkalar, “ezberleyeni ele verir”, hazır tutulacak İngilizce liste. Yüksek lisansta sözlü yok; bütün adaylar yazılı sınava giriyor, işletim sistemleri de seçilen ileri konulardan biri. Bölümde kâğıtta çözülecek tek bir problem bulunmuyor.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (23 Aralık 2026): “All applicants are required to take the written scientific examination”; ileri konular arasında “Operating Systems”; 12 sorudan 6'sı çözülüyor. Sözlü yalnız doktorada: “Applicants who pass the written scientific examination take the oral scientific examination” (https://cmpe.bogazici.edu.tr/graduate/phd-program/). Bölüm 257 sözcük: zincir 39, altı hata 106, büyük resim 46, İngilizce listesi 66. Aşağıdaki dört problemi kodla çözdüm; ikinci ve üçüncünün kalıbı Silberschatz 14. bölüm alıştırmalarında (https://www.os-book.com/OS10/regular-exercises/PDF-regular-exer-dir/14.pdf), dördüncününki uygulama 14.1'de var.",
+   "oneri": "Bölümün kabaca üçte biri konu becerisi olarak yaşar. “Büyük resim” paragrafı (hangi yapılar, hangi sırayla, hangisi bellekte) her yazılı soruya uygulanabilen bir çözüm yöntemi, kalsın. Altı hatanın altısı da gövdede var, ait oldukları yere dağılsın. Zincir ve İngilizce listesi çıksın. Yerine cevabıyla iki üç problem gelsin. (1) 7.200 devir, 9 ms, 105 MB/s: 1 MB bitişik dosya 22,7 ms, 256 dağınık blok 3,38 s. (2) 8 KB blok, 4 baytlık adres, 12 doğrudan, tekli, çiftli, üçlü dolaylı: 96 KB + 16 MB + 32 GB + 64 TB. (3) /a/b/c'yi açıp ilk bloğunu okumak: hiçbir blok bellekte tutulmuyorsa 7 + 3 = 10 erişim, okunan blok bellekte kalıyorsa 8 okuma. (4) 100 bloklu dosyanın başına, ortasına, sonuna blok eklemek (dosya bilgisi ve indeks bloğu bellekte, bitişik dosyanın yalnız sonunda boş yer var): bitişik 201, 101, 1; bağlı 1, 52, 3; indeksli 1, 1, 1 erişim. Başlık 41 yazıda da var; ne olacağına seri düzeyinde karar verilmeli."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Diskin fiziği, sayı paragrafı",
+   "alinti": "Oran 192 kat. Kapasite için yapılmış ikinci sürücüde",
+   "sorun": "192, diskin bir sabiti gibi sunuluyor. Oysa 4 KB'lık parça için geçerli; parça büyüdükçe hızla erir. Oranın nereden çıktığı ve ne zaman küçüldüğü söylenmeyince okur fikri başka yerde kullanamıyor. Blokların neden büyüdüğünü, uzamı, yazmaları biriktirmeyi ve FFS'in büyük dosyayı neden iri parçalara böldüğünü aynı hesap açıklıyor. Yazı son bölümde “disk maliyetini tek sayıya indirmek” hatasını sayıyor, kendisi de aynısını yapıyor.",
+   "kanit": "Kendi hesabım: sürücü 6 ms'lik konumlanma süresinde 0,75 MB aktarabilirdi; bu 192 tane 4 KB blok eder, oran buradan geliyor. Parça büyüyünce: 64 KB 6,5 ms, 9,6 MB/s, 13 kat; 1 MB 14 ms, 71 MB/s, 1,7 kat. Tepe hızın yarısı için 0,75 MB'lık parça yetiyor. OSTEP 37 (https://pages.cs.wisc.edu/~remzi/OSTEP/file-disks.pdf): “at least think about transferring data in large chunks: the bigger, the better”. OSTEP 41 aynı hesabı “amortization” adıyla yapıyor.",
+   "oneri": "Oranın hemen ardına ekle: kol yerine varana kadar geçen 6 ms'de sürücü 0,75 MB aktarabilirdi, sen 4 KB aldın. Sonra 4 KB, 64 KB ve 1 MB için hızı yan yana ver ve kuralı söyle: konumlanma bedelini ne kadar çok bayta bölersen o kadar az ödersin. Ayırma, uzam ve yazma tamponlama bölümleri bu cümleye dönebilir."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Diskin fiziği, birinci sürücünün hesabı",
+   "alinti": "Rastgele bir yerden 4 KB okumak: 4 ms + 2 ms + 0,03 ms = 6,03 ms",
+   "sorun": "2 ms'nin nereden geldiği yazmıyor. Devirden tur süresine, turdan yarım tura geçiş atlanmış. Bir tur da ortalama iz değiştirme de 4 ms olduğu için okur 2'yi iz değiştirmenin yarısı sanabilir. İkinci sürücüdeki 4,17 de gerekçesiz geliyor. Başka bir devir sayısı verilse okur hesabı kuramaz.",
+   "kanit": "60.000 / 15.000 = 4 ms tur, ortalama yarım tur 2 ms. 60.000 / 7.200 / 2 = 4,17 ms. 4 KB / 125 MB/s = 0,031 ms. OSTEP 37: “On average, the disk will encounter a half rotation”. Seagate Exos X20 veri sayfası 7.200 devir için ortalama gecikmeyi 4,16 ms veriyor.",
+   "oneri": "“Dakikada 15.000 tur atan disk bir turu 4 ms'de tamamlar. Aradığın sektör bazen hemen gelir, bazen bütün bir turu beklersin; ortalaması yarım tur, 2 ms” gibi iki cümle yeter. Sonraki sürücüde okur 4,17'yi kendisi bulabilir."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "orta",
+   "yer": "Diskin fiziği, ilk cümle; Dizinler, FFS cümlesi",
+   "alinti": "kafanın doğru ize gitmesi, doğru sektörün kafanın altına dönmesi ve verinin aktarılması",
+   "sorun": "Kafa, iz, sektör ve aşağıda silindir hiç tarif edilmiyor; diskin dönen bir plaka olduğu bile söylenmiyor. Okur neden iki ayrı bekleme olduğunu gözünde canlandıramıyor, formülü ezberliyor.",
+   "kanit": "Grep: “sektör” ve “silindir” seride yalnız bu yazıda geçiyor. OSTEP 37 formülden önce plaka, yüzey, iz ve kolu kuruyor; OSTEP 41.3 silindiri, plakanın merkezine aynı uzaklıktaki izlerin takımı diye tanımlıyor (https://pages.cs.wisc.edu/~remzi/OSTEP/file-disks.pdf, file-ffs.pdf).",
+   "oneri": "Formülden önce iki cümlelik bir resim koy: disk sürekli dönen bir plakadır, veri iç içe halkalarda (iz) durur, her halka sektör denen parçalara bölünür; okuyucu kafa bir kolun ucundadır, önce kol doğru halkaya gider, sonra doğru sektörün altından geçmesi beklenir. Silindiri FFS cümlesinde, kol oynamadan ulaşılan izler diye aç."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "orta",
+   "yer": "Diskin fiziği, disk zamanlaması paragrafı",
+   "alinti": "üstelik burada iş süresi tahmin edilebilir, çünkü kafanın nerede olduğu bilinir … Daha iyisi en kısa konumlanma süresi önce",
+   "sorun": "Üç adım eksik ya da yanlış. İşletim sistemi kafanın o anda hangi sektörün üstünde olduğunu bilmez; gördüğü blok numaralarıdır ve yakınlığı onlardan kestirir. Asansörün açlığı neden bitirdiği söylenmiyor. “Daha iyisi” diye gelen SPTF de her adımda en ucuz isteği seçen bir kuraldır, yani uzaktaki isteği o da bekletebilir; paragraf bunu yazmıyor. İki cümle sonra gelen “ölçütü söylemeden ‘daha iyi’ denemez” de kendi “Daha iyisi” sözüyle çelişiyor.",
+   "kanit": "OSTEP 37.5: “the drive geometry is not available to the host OS; rather, it sees an array of blocks”; işletim sistemi kafanın dönmedeki yerini de iyi bilmediği için “SPTF is usually performed inside a drive”. Kaynak süreyi “we can make a good guess” diye veriyor, “bilinir” demiyor. Silberschatz uygulama 11.3: çoğu disk dönme konumunu bilgisayara bildirmez (https://www.os-book.com/OS10/practice-exercises/PDF-practice-solu-dir/11.pdf). SPTF'nin açlık üretebilmesi benim çıkarımım: kafanın yakınına istek gelmeye devam ederse uzaktaki hiçbir adımda en ucuz olmaz.",
+   "oneri": "“İşletim sistemi blok numarasına bakarak yakını kestirir” de. Asansöre nedenini ekle: kafa uçtan uca gidip döndüğü için her istek en geç ikinci süpürmede karşılanır. SPTF'yi “dönmeyi de hesaba katar; açıyı yalnız sürücü bildiği için sürücünün içinde çalışır; o da uzaktaki isteği aç bırakabilir” diye ver ve “Daha iyisi” sözünü çıkar."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Ayırma yöntemleri, bağlı ayırma paragrafı; kutudaki eşi",
+   "alinti": "Parçalanma yoktur, dosya serbestçe büyür, ama k'ıncı bloğu okumak için k bloğu okumak gerekir",
+   "sorun": "Yok olan yalnız dış parçalanma. Dosyanın bloklarının diske saçılması, yani çoğu kişinin “disk parçalanması” dediği şey, burada en çok görülür ve baştan sona okumayı yavaşlatan da odur. Son blokta boş kalan yer de (iç parçalanma) sürer. Kutudaki “parçalanma yoktur” ve “parçalanma olmaz” sözleri aynı hatayı yineliyor.",
+   "kanit": "Kendi hesabım: 2 KB'lık dosya 4 KB'lık bloğun yarısını boş bırakır; 256 dağınık blok baştan sona 1,54 s, yan yana 14 ms. FFS makalesi 4096 baytlık blokta ölçülen israfı “45.6% waste” veriyor. BOUN 32 iki parçalanma türünü ayırmış (satır 41, 51, 67).",
+   "oneri": "“Dış parçalanma yoktur, çünkü nerede olursa olsun her boş blok iş görür” de. Ardından iki bedeli söyle: bloklar saçılır, son blokta boşluk kalır. İndeksli ayırma cümlesi zaten “dış” diyor; ikisi aynı sözcükle konuşsun."
+  },
+  {
+   "tur": "sekil_kusuru",
+   "onem": "orta",
+   "yer": "Ayırma yöntemleri, bitişik ayırma paragrafı ve Şekil 1'in ilk paneli",
+   "alinti": "Bedeli ağırdır: dosya büyüyemez ve disk dış parçalanmaya uğrar.",
+   "sorun": "Dosya, arkasındaki blok boşsa yerinde büyür; doluysa taşınması gerekir. Şekil 1 boş olanı çizip tersini yazıyor: D4'ün ardındaki dört kutu boş, altında “dosya büyüyemez” duruyor. Şekle dikkatle bakan okur cümleyi yanlış bulur. Dış parçalanma da görünmüyor, çünkü diskte başka dosya yok.",
+   "kanit": "ayirma-yontemleri.svg: D1–D4 3.–6. kutularda, 7.–10. kutular boş; alt yazı “ama dosya büyüyemez ve disk dış parçalanmaya uğrar”. Silberschatz uygulama 14.1 durumu varsayım olarak yazıyor: başta yer yok, sonda “there is room to grow at the end”; o koşulda sona ekleme 1 erişim.",
+   "oneri": "Cümleyi “arkasındaki bloklar doluysa dosya yerinde büyüyemez, bütünüyle taşınması gerekir” yap. Şekilde D4'ün ardına başka bir dosyanın iki bloğunu koy, kalan boşlukları da tek tek bırak; büyüyememe ve dış parçalanma aynı resimde görülür. Alt metni sonra yeniden yaz."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Ayırma yöntemleri, FAT cümleleri; Şekil 1'in ikinci panel yazısı",
+   "alinti": "Bedeli, tablonun tamamını bellekte tutma zorunluluğudur.",
+   "sorun": "FAT diskte durur, bellekte değil; bellekte olması hızın koşulu, zorunluluk değil. Okur bu cümleyle tablonun makine kapanınca nasıl kaybolmadığını açıklayamaz. Zincirin yine adım adım izlendiği, yalnız adımların artık bellekte atıldığı da yok. Bedelin büyüklüğü de verilmiyor.",
+   "kanit": "Microsoft FAT32 belirtimi (https://download.microsoft.com/download/1/6/1/161ba512-40e2-4cc9-843a-923143f3456c/fatgen103.doc): birim dört bölgeden oluşur, ikincisi FAT'tir; BPB_NumFATs için “This field should always contain the value 2”, çünkü bozulan sektörün kopyası öbür tabloda durur. Linux sürücüsü girdiyi gerektikçe diskten okuyor: fs/fat/fatent.c içinde sb_bread (https://raw.githubusercontent.com/torvalds/linux/master/fs/fat/fatent.c, 23 Aralık 2026). Kendi hesabım: 1 TB disk, 4 KB blok, 4 baytlık girdi, 268.435.456 × 4 bayt = 1 GB; aynı diskin bit eşlemi 32 MB.",
+   "oneri": "“Tablo diskte durur, kullanılan bölümü belleğe alınır. Zincir yine tek tek izlenir, ama her adım bir bellek okumasıdır” de. Bedeli sayıyla ver: 1 TB'ta 1 GB'lık tablo; belleğe sığmayan bölümü yeniden disk okuması demektir. Şekildeki “FAT onları belleğe taşır” yazısı da “FAT onları tek tabloda toplar; tablo bellekteyse 1 okuma” olsun."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "inode bölümü, uzam paragrafı",
+   "alinti": "Daha az meta veri tutar, daha az esnektir ve disk boşken çok iyi çalışır",
+   "sorun": "Üç yargının üçü de gerekçesiz: neden daha az meta veri, neden daha az esnek, disk dolunca ne oluyor? “Üçüncü bir yol daha var” sayımı da karıştırıyor, çünkü okur az önce “üç klasik cevap”ı bitirdi. Bugünkü dosya sistemlerinin kullandığı yöntem yazının en kısa anlatılan yeri.",
+   "kanit": "OSTEP 40: “Extent-based approaches are less flexible but more compact”; diskte yeterince boş yer varken ve dosya bitişik konabiliyorken iyi çalıştıklarını ekliyor. ext4 belgesi (https://docs.kernel.org/filesystems/ext4/ifork.html): bir uzam en çok 32.768 blok, ilk dört uzam inode'un içinde. Kendi hesabım: 4 KB blokla uzam başına 128 MB; bitişik duran 1 GB'lık dosya 8 uzam ister, aynı dosya işaretçilerle 257 dolaylı blok ister.",
+   "oneri": "Yazının kendi 1 GB'lık dosyasını kullan: işaretçiyle 257 dolaylı blok, yan yana duruyorsa 8 uzam kaydı. Sonra sınırı göster: boşluklar ufalanmışsa her parça ayrı kayıt ister ve kazanç erir; işaretçi her bloğu istediği yere koyabildiği için daha esnektir. “Üçüncü yol” yerine “işaretçilerin yerini alan yöntem” de."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Erişim yolu, sayım paragrafı",
+   "alinti": "Her blok okuması üç erişim eder (inode oku, veri oku, erişim zamanını yaz)",
+   "sorun": "Sayımın hangi koşulda yapıldığı yazmıyor: süper blok dışında hiçbir şey bellekte tutulmuyor, her dizin tek bloğa sığıyor, blok adresi inode'un içinde. Az önce okunan inode'un her blokta yeniden sayılması bu yüzden; okur “neden bir daha okuyor?” diye takılıyor ya da 14 ve 25'i her sistemin gerçek maliyeti sanıyor. Okumanın bit eşlemine hiç bakmadığı da atlanmış: yer yalnız ayrılırken aranır, var olan bir bloğun üstüne yazmak da bit eşlemine dokunmaz. Erişim zamanı da Linux'ta bugün her okumada yazılmıyor.",
+   "kanit": "OSTEP 40.6: “let us assume that the file system has been mounted and thus that the superblock is already in memory”, geri kalan her şey diskte; Şekil 40.3 inode'u her read çağrısında yeniden okuyor. Bit eşlemi gibi yapılar “are only accessed when allocation is needed”; dizin büyürse daha çok okuma gerekir. Kendi sayacım: önbellek baştan boş ama çalışıyorsa 14 erişimlik iş 8 okuma ve en çok 1 yazma, 25 erişimlik iş 7 okuma ve en çok 8 yazma ediyor. mount(8) (https://man7.org/linux/man-pages/man8/mount.8.html), relatime: erişim zamanı yalnız değişiklik zamanından eskiyse ya da bir günü geçmişse yazılır; “Since Linux 2.6.30” varsayılan davranış bu.",
+   "oneri": "Bölümün başına varsayımı tek cümleyle koy: hiçbir blok bellekte tutulmuyor, her dizin tek bloğa sığıyor. Sonunda karşılaştır: okunan blok bellekte kalırsa aynı dosya 8 okumayla biter, ikinci açılış çoğunlukla diske hiç gitmez. “Okuma bit eşlemine bakmaz, çünkü yer ayırmaz” cümlesini ekle; yazmanın neden daha pahalı olduğunu o açıklıyor. Linux'un erişim zamanını seyrek yazdığını bir yan cümleyle belirt."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Erişim yolu, yaratma sayısı",
+   "alinti": "bir dosyayı sıfırdan yaratmak on erişim tutar",
+   "sorun": "Öteki sayıların dökümü var, bunun yok. Okur 4'ün yolu yürümek, 6'nın yaratmanın kendisi olduğunu göremiyor ve yol uzayınca sayının büyüyeceğini bilmiyor. inode'ların ayrı bir bit eşlemi olduğu ve yeni inode'un yazılmadan önce neden okunduğu da hiç geçmiyor. 25'in içindeki en öğretici sayı böylece ezbere kalıyor.",
+   "kanit": "Kendi sayacım, /foo/bar: kök inode, kök veri, foo inode, foo veri okunur (4). Sonra inode bit eşlemi okunur ve yazılır, foo'nun verisine yeni ad yazılır, bar'ın inode'u okunur ve yazılır, foo'nun inode'u yazılır (6). Üç blok da yazılınca 12 okuma, 13 yazma, toplam 25. OSTEP 40 aynı on erişimi “to walk the pathname and then finally create the file” diye veriyor; dipnotu, inode bir bloktan küçük olduğu için bloğun önce okunup sonra geri yazıldığını söylüyor.",
+   "oneri": "Dökümü 4 + 6 olarak göster ve koşulu ekle: dosya bir alt dizinde yaratılıyorsa. Altı erişimden yalnız biri yeni dosyanın kendi inode'unu yazıyor; kalanı muhasebe. Bu gözlem yazmanın neden biriktirildiğini de hazırlar."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Erişim yolu, son cümle",
+   "alinti": "Bu sayılar tek bir şeyi kanıtlar: dosya sistemi önbelleksiz yaşayamaz.",
+   "sorun": "Sayı tek başına bir şey kanıtlamıyor; 25 erişimin az mı çok mu olduğunu metin söylemiyor. “Diskin fiziği” bölümünde bulunan 6 ms ile çarpılınca sonuç kendiliğinden görünür, ama çarpım yapılmamış. Yazının iki hesabı, süre ve sayı, hiç buluşmuyor.",
+   "kanit": "Kendi hesabım, birinci sürücüyle: açmak 5 × 6,03 = 30 ms; açıp 12 KB okumak 14 erişim, 84 ms; yaratıp 12 KB yazmak 25 erişim, 151 ms; yüz dizinlik yol 203 okuma, 1,22 s. Aynı 12 KB tek bir bitişik okumayla 6,1 ms.",
+   "oneri": "“Kanıtlar” cümlesinin yerine çarpımı koy: 25 erişim, her biri 6 ms, 12 KB için 0,15 saniye; bu hızla saniyede altı yedi dosya yaratılır. Önbellek bölümüne bu sayıyla geç; hesabın döner disk ve önbelleksiz model için olduğunu aynı cümlede söyle. Yazma tamponlamanın “birleşir” kazancını da bu örnek gösterir: 25 erişimin 13'ü yazma, ama yalnız 8 ayrı bloğa gidiyor; bar'ın inode'u tek başına dört kez yazılıyor."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Aygıttan sürücüye, DMA paragrafı",
+   "alinti": "Veriyi taşıma işi de işlemciden alınır: doğrudan bellek erişimi (direct memory access, DMA)",
+   "sorun": "Kesme varken DMA'ya neden gerek kaldığı yok. Kesme işlemciyi beklemekten kurtarır; ama dört adımlık protokolün “veriyi yaz” adımında bloğu aygıta parça parça yine işlemci taşır. Okur iki çarenin iki ayrı israfı giderdiğini göremiyor.",
+   "kanit": "OSTEP 36 (https://pages.cs.wisc.edu/~remzi/OSTEP/file-devices.pdf): işlemcinin taşıdığı düzende veri “one word at a time” kopyalanır ve işlemci “overburdened with a rather trivial task” kalır; DMA bunun için var. Kendi hesabım: 4 KB'lık blok, 4 baytlık sözcüklerle 1.024 ayrı kopya.",
+   "oneri": "Paragrafın başına nedeni koy: kesme beklemeyi, DMA taşımayı işlemciden alır. Protokolün hangi adımını hangisinin kaldırdığını göster. “Ayrı bir düzenek” yerine “ayrı bir denetleyici” de; işletim sistemi ona yalnız nereden, nereye ve ne kadar olduğunu söyler."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "orta",
+   "yer": "İki soyutlama, son cümleler; iki “Sesli anlat” kutusunun soruları",
+   "alinti": "Mülakatta \"dosya silindiğinde ne olur?\" sorusunun doğru cevabı budur ve bir sonraki halka hazırdır … Üç ayırma yöntemini karşılaştır. Doksan saniye.",
+   "sorun": "İki yer de bilgiyi sözlü sınav cevabı olarak sunuyor: takip sorusu bekleyen bir “halka” ve konuşma süresi. Yüksek lisans sınavı artık yazılı. Silme sorusunun kendisi iyi, çerçevesi eskimiş.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (23 Aralık 2026) bütün adaylardan yazılı sınav istiyor, sözlüden söz etmiyor. Silme davranışını Git Bash'te denedim: ln sonrası iki ad aynı i-numarasını ve bağlantı sayısı 2'yi gösterdi; bir ad silinince sayı 1'e indi; son ad da silinince açık tanımlayıcıdan okuma sürdü. POSIX unlink de böyle söylüyor (https://pubs.opengroup.org/onlinepubs/9799919799/functions/unlink.html).",
+   "oneri": "Silme sorusunu gözleme çevir: bir program dosyayı okurken adını sil, program okumaya devam eder; çünkü yer, son ad ve son açık tutan gidince geri verilir. Sınav sözünü kaldır. Kutular için kararlar “kaliplar” listesinde."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "dusuk",
+   "yer": "Önbellek, 2. paragraf",
+   "alinti": "Okuma yeterince büyük bir önbellekle tamamen yok edilebilir",
+   "sorun": "İlk okuma yine diske gider; önbellek yalnız tekrar edeni siler. “Tamamen” sözüyle okur, makine yeni açıldığında her şeyin neden yavaş olduğunu açıklayamaz. Seri bunun adını Sanal Bellek yazısında koymuştu: zorunlu ıska.",
+   "kanit": "OSTEP 40 aynı yerde “The first open may generate a lot of I/O traffic” diyor, sonraki açılışların çoğunlukla önbellekten karşılandığını ekliyor. BOUN 33 satır 63: boş başlayan önbellekte ilk erişimler kaçınılmaz ıskadır.",
+   "oneri": "“Bir kez okunan blok bellekte kaldıkça diske yeniden gidilmez; ilk okuma kaçınılmazdır” de. Okuma ile yazmanın simetrik olmadığı düşüncesi doğru, yerinde kalsın."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "dusuk",
+   "yer": "Dizinler, FFS cümlesi",
+   "alinti": "bir dosyanın inode'u ile bloklarını — aynı gruba yerleştirerek bunu düzeltti",
+   "sorun": "Kural büyük dosyada tersine döner: tek dosya bir grubu doldurur ve oraya konacak küçük dosyaları uzağa iter. FFS bu yüzden büyük dosyayı iri parçalar hâlinde başka gruplara dağıtır. Yazı istisnayı anmıyor; oysa konumlanma bedelinin iri parçada eridiğini gösteren en iyi uygulama bu.",
+   "kanit": "FFS makalesi: “The first spill over point at 48 kilobytes”, yani doğrudan adreslerin bittiği yer. OSTEP 41.6 aynı istisnayı parça boyu hesabıyla anlatıyor. Kendi hesabım: yazının birinci diskinde 0,75 MB'lık parçalar tepe hızın yarısını verir.",
+   "oneri": "192 oranının ardındaki parça boyu cümlesi eklenirse buraya bir cümle yeter: büyük dosya parçalara bölünüp dağıtılır, parçalar iri olduğu için bedeli küçüktür."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "dusuk",
+   "yer": "Dizinler, B-ağacı cümlesi",
+   "alinti": "B-ağacı disk için tasarlanmış bir yapıdır ve gerçek kullanım yeri burasıdır",
+   "sorun": "B-ağacının en bilinen kullanımı veritabanı indeksi. BOUN 12'nin kendi örneği o, BOUN 39 da “borcun ödenmemiş yarısı” diye aynı borcu kendisi ödüyor. Okur yapıyı dosya sistemine özgü sanabilir. Listenin neden yavaş, ağacın neden hızlı olduğu da blok sayısıyla söylenmiyor.",
+   "kanit": "BOUN 12 satır 97–99; BOUN 39 satır 64. XFS makalesi 5.5 (https://www.usenix.org/legacy/publications/library/proceedings/sd96/full_papers/sweeney.txt): XFS dizinleri için diskte B+ ağacı kullanıyor, dosya adları karma değerine çevrilip anahtar yapılıyor.",
+   "oneri": "“Kullanıldığı yerlerden biri” de ve nedeni bağla: liste dizinin bütün bloklarını okutur, ağaç yalnız kökten yaprağa giden birkaç bloğu. Paragraf kalsın; BOUN 33 “disk tabanlı arama yapıları”nın burada geçmesini bekliyor."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "inode bölümü, “Neden dengesiz bir ağaç?” paragrafı; Şekil 2'nin alt yazısı",
+   "alinti": "çoğu dosya küçüktür — en yaygın boyut yaklaşık 2 KB'dır — ama baytların çoğu birkaç büyük dosyadadır",
+   "sorun": "Sayı tarihsiz ve kaynağı belirsiz veriliyor. Ölçüm 2000–2004 arasında tek bir şirketin Windows masaüstlerinden. Nitel sonuç duruyor, “en yaygın boyut” bugünün her sisteminin ölçüsü değil.",
+   "kanit": "Agrawal ve arkadaşları, FAST 2007 (https://www.usenix.org/legacy/event/fast07/tech/full_papers/agrawal/agrawal.pdf): “Every year from 2000 to 2004”; yazarlar sonuçların sunucu yüklerine uygulanamayabileceğini söylüyor. Şekil 2'nin çizim koordinatlarını okudum: en kalabalık kutu 2000, 2003 ve 2004'te 2–4 KB, 2001'de 1–2 KB, 2002'de 4–8 KB. Meyer ve Bolosky, FAST 2011 (https://www.usenix.org/legacy/event/fast11/tech/full_papers/Meyer.pdf): “The median file size remains 4K”, 1981'den beri tutarlı.",
+   "oneri": "“2000'lerin başındaki büyük bir ölçümde” diye tarihle ya da 2009 ölçümünün ortancasını (4 KB) kullan. Sonuç aynı kalır: dosyaların en az yarısı 48 KB'lık doğrudan adreslere rahatça sığar."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Aygıttan sürücüye, son cümle",
+   "alinti": "Linux çekirdeğinin kodunun yüzde 70'inden fazlası aygıt sürücüsüdür",
+   "sorun": "Ölçüm 2001'den ve kaynak koduyla ilgili; cümle bugünün çalışan çekirdeğini anlatıyor gibi okunuyor. Değer yaklaşık tutuyor, eksik olan tarih ve neyin sayıldığı.",
+   "kanit": "OSTEP 36 “over 70% of OS code is found in device drivers” derken Chou ve arkadaşlarının SOSP 2001 çalışmasına dayanıyor (https://pdos.csail.mit.edu/archive/6.097/readings/osbugs.pdf: “driver code accounts for about 70%”) ve belirli bir makinede “most of that code may not be active” diye ekliyor. Kendi sayımım, torvalds/linux 7.4 ağacı, 23 Aralık 2026, dosya boyutlarıyla: drivers klasörü .c, .h, .S ve .rs baytlarının yüzde 76,9'u; yalnız .c dosyalarında yüzde 68,6; drivers/gpu/drm/amd/include altındaki yazmaç başlıkları sayılmazsa yüzde 63,8. Belge, araç ve örnek klasörleri ayrılınca aynı üç sayı 79,2, 72,4 ve 67,0.",
+   "oneri": "“2001'deki bir ölçümde kaynak kodunun yaklaşık yüzde 70'i sürücüydü” de; istersen bugünkü sayımın da sayma biçimine göre yüzde 64 ile 79 arasında çıktığını ekle. Bir makinede bu kodun yalnız takılı aygıtlara ait bölümünün çalıştığını söyle."
+  },
+  {
+   "tur": "kaynaksiz_iddia",
+   "onem": "dusuk",
+   "yer": "Aygıttan sürücüye, kesme seli cümlesi",
+   "alinti": "ağ kartından saniyede yüz binlerce paket geliyorsa sistem yalnızca kesme işlemekle meşgul olup",
+   "sorun": "Sayı kaynakta yok; hangi makinede yettiği de belirsiz. Okur bunu bir eşik sanabilir.",
+   "kanit": "OSTEP 36 yalnız her paketin ayrı kesme doğurduğu büyük bir akıştan söz ediyor ve “it is possible for the OS to livelock” diyor; sayı vermiyor.",
+   "oneri": "Sayıyı çıkar, koşulu söyle: kesmeleri işlemek işlemcinin bütün zamanını alıyorsa kullanıcı koduna sıra gelmez."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "dusuk",
+   "yer": "inode bölümü, azami boyut cümlesi",
+   "alinti": "tavan 4,004 GB olur; üçlü dolaylı blokla yaklaşık 4 TB'a çıkar",
+   "sorun": "Bu, adres sayısından çıkan yapısal tavan. Aynı yapıyı kullanan ext2'de 4 KB blokla sınır 2 TB. Okur 4 TB'ı gerçek bir dosya sisteminin sınırı sanabilir.",
+   "kanit": "https://docs.kernel.org/filesystems/ext2.html: 4 kB blokta dosya sınırı 2048 GB. Nedeni inode'daki 32 bitlik blok sayacının 512 baytlık birimle sayması (https://www.nongnu.org/ext2-doc/ext2.html); kendi hesabım: 2³² × 512 bayt = 2 TB.",
+   "oneri": "“Adreslerin izin verdiği tavan” de. Yer olursa ext2'nin başka bir alan yüzünden 2 TB'ta durduğunu bir yan cümleyle ver; sınırı en dar alanın belirlediğini gösterir."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "dusuk",
+   "yer": "Mülakatta nasıl görünür, “silmeyi veriyi silmek sanmak” maddesi",
+   "alinti": "unlink() yalnızca adı koparır, bloklar bağlantı sayacı sıfırlanınca gider",
+   "sorun": "“Gider” iki şeyi örtüyor. Dosya açıksa sayaç sıfır olsa da bloklar kalır; gövde bunu söylüyor, madde söylemiyor. Yeri geri vermek baytları silmek de değildir: inode ve bloklar boş diye işaretlenir, içerik üzerine yazılana kadar durabilir.",
+   "kanit": "POSIX unlink: yer, bağlantı sayısı 0 olunca ve “no process has a reference to the file via an open file descriptor” iken serbest kalır; içeriğin silinmesinden söz etmiyor. OSTEP 39 (https://pages.cs.wisc.edu/~remzi/OSTEP/file-intro.pdf) sayaç sıfıra inince inode ile veri bloklarının serbest bırakıldığını söylüyor.",
+   "oneri": "Madde gövdeye taşınırken iki koşulu birlikte yaz ve “boş diye işaretlenir” de. Silinen dosyanın neden bazen geri getirilebildiği böyle anlaşılır."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "dusuk",
+   "yer": "İki soyutlama, link cümlesi",
+   "alinti": "var olan bir i-numarasına yeni bir ad bağlar; iki ad artık aynı dosyadır, kopya çıkarılmaz",
+   "sorun": "Numaranın yalnız kendi dosya sisteminde tekil olduğu söylenmiyor. Okur aynı yolla başka bir diske de ad bağlanabileceğini düşünebilir. “Sabit bağlantı (hard link)” terimi de gövdede hiç geçmiyor; yalnız kısa tanıtımda ve İngilizce listesinde var.",
+   "kanit": "OSTEP 39: i-numaraları “only unique within a particular file system”. ext4 belgesi (https://docs.kernel.org/filesystems/ext4/directory.html): “that is why hard links cannot reference files on other filesystems”.",
+   "oneri": "Terimi burada ver ve bir cümle ekle: numara yalnız kendi dosya sisteminde anlamlıdır, bu yüzden sabit bağlantı başka diske uzanamaz."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "dusuk",
+   "yer": "Erişim yolu, kökün numarası",
+   "alinti": "Kök dizinin i-numarası baştan bilinir (UNIX'te 2)",
+   "sorun": "Kaynak “çoğu UNIX dosya sisteminde” diyor. Kesin söylenince okur her UNIX'te 2 bekler.",
+   "kanit": "OSTEP 40: “In most UNIX file systems, the root inode number is 2”.",
+   "oneri": "“Çoğu UNIX dosya sisteminde 2” de. Kökün numarasının neden baştan bilinmesi gerektiğini de yarım cümleyle söyle: onu gösterecek bir üst dizin yok."
+  },
+  {
+   "tur": "sekil_kusuru",
+   "onem": "dusuk",
+   "yer": "inode bölümü, Şekil 2",
+   "alinti": "her dolaylı blok 1024 işaretçi taşır. Kutu: 12 doğrudan × 4 KB = 48 KB",
+   "sorun": "“her biri 1024 işaretçi taşır” yazısı ilk satırdaki “veri bloğu” kutusunun hemen altında duruyor; veri bloğu işaretçi taşıyormuş gibi okunuyor. Her kutudan tek ok çıktığı için 1024'e dallanma, yani büyümenin nedeni görünmüyor. Soluk “üçlü dolaylı” satırının oku da yok.",
+   "kanit": "inode-dolayli-blok.svg: yazı y = 114'te; üstündeki “veri bloğu” y = 90, altındaki “dolaylı blok” y = 138. PNG'de yazı üstteki kutuya bitişik görünüyor.",
+   "oneri": "Yazıyı dolaylı blok kutusunun içine al (“1024 adres”) ve her dolaylı bloktan iki üç ok çıkar. Satır başına ulaşılan blok sayısını yaz: 12, 1024, 1024². Alttaki hesap kutusu doğru, kalsın."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Diskin fiziği, sayı paragrafı; öteki “kendim” duyuruları",
+   "alinti": "Üç hesabı da kendim yaptım; kaynağın \"neredeyse 200 kat\" ve \"300 kattan fazla\" ifadeleriyle uyuşuyorlar",
+   "sorun": "Paragrafta üç değil altı sonuç var ve hepsi tek blok metinde; okur iki sürücüyü karşılaştıramıyor. “Kendim yaptım”, “hesapladım”, “saydım” yazı boyunca beş kez yineleniyor ve anlatıyı kesiyor.",
+   "kanit": "Sayım: 6,03 ms, 806 ms, 192; 13,2 ms, 966 ms, 350. Beş duyuru satır 47, 73, 77, 89 ve 97'de.",
+   "oneri": "İki satırlık tablo yap: sürücü, tur süresi, rastgele 4 KB, ardışık 100 MB, oran. Kendi hesabını ilk geçtiği yerde bir kez belirt."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Diskin fiziği, Ayırma yöntemleri, Aygıttan sürücüye: yazı adları",
+   "alinti": "Veri yapıları makalesinde RAM modelini bilinçli olarak terk edip dış bellek modeline geçmiştik",
+   "sorun": "“Veri yapıları makalesi” iki ayrı yazının adı olarak kullanılıyor: burada Dengeli Arama, aygıt sürücüsü paragrafında Diziler, Bağlı Listeler. “Bölütleme makalesi” diye bir yazı yok, konu Bellek Yönetimi yazısında. “bellek bir önbellektir” de Sanal Bellek yazısından alıntı gibi veriliyor, o sözcüklerle geçmiyor. Okur gönderilen yeri bulamaz.",
+   "kanit": "Katalog: 10 “Diziler, Bağlı Listeler, Yığın ve Kuyruk”, 12 “Dengeli Arama: AVL'den B-Ağacına”, 32 “Bellek Yönetimi: Adres Çevirisi ve Sayfalama”. BOUN 33 satır 49: “fiziksel belleği bir önbellek olarak görmekten çıkar”.",
+   "oneri": "Her göndermeyi yazının bugünkü adıyla yap: Dengeli Arama, Diziler ve Bağlı Listeler, Bellek Yönetimi. Tırnaklı cümleyi düz anlatıma çevir."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Önbellek, 2. paragraf; disk zamanlaması ile karşılaştır",
+   "alinti": "biriken yazmalar disk çizelgeleyicisine sıraya sokulacak malzeme verir",
+   "sorun": "Aynı iş burada “çizelgeleyici”, “Diskin fiziği”nde “disk zamanlaması” diye geçiyor; okur ikisinin aynı şey olduğunu kendisi bulmak zorunda. “Malzeme verir” de ne kazanıldığını söylemiyor.",
+   "kanit": "Gövdede “disk zamanlaması” satır 51, “disk çizelgeleyicisi” satır 105. Benzer biçimde kısa tanıtım “sıralı okuma”, gövde “ardışık okuma” diyor.",
+   "oneri": "Tek ad seç ve kazancı yaz: bekleyen istek ne kadar çoksa kol yakın olanları arka arkaya yazar, daha az dolaşır."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "frontmatter, summary alanı (katalogda kopyası var)",
+   "alinti": "Önceki makalede disk yalnızca sayfaların sığınacağı bir kurtarma alanıydı. Burada asıl işini yapıyor: kalıcılık.",
+   "sorun": "Kısa tanıtım 109 sözcük. Önceki yazıyı hatırlatıyor, bölümleri sayıyor, 6 milisaniye ve iki yüz kat gibi sonuçları da veriyor. “Bu tek oran dosya sistemi tasarımının tamamını yönetiyor” sözü fazla geniş: dayanıklılık orandan çıkmıyor.",
+   "kanit": "Sözcük sayımı kodla. docs/seri-ortak/STANDART.md 1. bölüm: kısa tanıtım “Bir iki cümledir, öğretmez.”",
+   "oneri": "Örnek: “Diskte yalnız numaralı bloklar var; adı olan, büyüyen, silinen bir dosya bunlardan nasıl çıkar? Bir diskin yerine gitme süresinden başlayıp ayırma yöntemlerini, inode'u ve önbelleğin bedelini adım adım kuruyoruz.”"
+  },
+  {
+   "tur": "kaynaksiz_iddia",
+   "onem": "dusuk",
+   "yer": "Kaynakça, Silberschatz maddesi",
+   "alinti": "bu makalenin kapsamının ders kitabı karşılığı Chapter 12 I/O Systems, Chapter 13 File-System Interface ve Chapter 14 File-System Implementation'dır",
+   "sorun": "Yazının bir bölümü disk fiziğini ve disk zamanlamasını anlatıyor; kitapta bunların yeri 11. bölüm ve maddede yok. Konuyu kitaptan pekiştirmek isteyen okur o bölümü atlar.",
+   "kanit": "İçindekiler (https://www.os-book.com/OS10/toc-dir/toc.pdf): Chapter 11 Mass-Storage Structure, 11.2 HDD Scheduling s. 457, 11.3 NVM Scheduling s. 461. Sayılan öteki alt bölümlerin hepsi listede var.",
+   "oneri": "11. bölümü 11.1–11.3 ile ekle. 11.3, SSD sınırı için de başvuru olur."
+  }
+ ],
+ "hesaplar": [
+  {
+   "alinti": "Rastgele bir yerden 4 KB okumak: 4 ms + 2 ms + 0,03 ms = 6,03 ms, yani saniyede yalnızca 0,65 MB",
+   "yeniden": "60.000 / 15.000 / 2 = 2 ms; (4/1024) MB / 125 MB/s = 0,03125 ms; toplam 6,031 ms; hız 0,6477 MB/s. 2 ms'nin nereden geldiği metinde yok.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Aynı sürücüden 100 MB'ı ardışık okumak: 4 + 2 + 800 = 806 ms, yani 124 MB/s",
+   "yeniden": "100 / 125 = 0,8 s; toplam 806 ms; hız 124,07 MB/s.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "yani 124 MB/s. Oran 192 kat.",
+   "yeniden": "124,07 / 0,6477 = 191,6. Onluk birimle (4096 bayt, 125 × 10⁶ bayt/s) 182,7; yuvarlama yazıdaki ikilik birimle tutarlı.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "rastgele 4 KB 9 + 4,17 + 0,04 ≈ 13,2 ms sürer, yani 0,30 MB/s",
+   "yeniden": "60.000 / 7.200 / 2 = 4,167 ms; (4/1024) / 105 = 0,0372 ms; toplam 13,204 ms; hız 0,2958 MB/s.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "ardışık 100 MB 9 + 4,17 + 952 ≈ 966 ms sürer, yani 104 MB/s: 350 kat",
+   "yeniden": "100 / 105 = 952,4 ms; toplam 965,5 ms; hız 103,57 MB/s; 103,57 / 0,2958 = 350,1.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "256 bloklu bir dosyada rastgele erişim ortalama 128,5 okuma eder",
+   "yeniden": "1'den 256'ya kadar sayıların ortalaması (256 + 1) / 2 = 128,5. inode'un bellekte olduğu varsayılıyor; metin bunu söylemiyor.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "rastgele erişim bu dört bloklu dosyada ortalama 2,5 okuma",
+   "yeniden": "(1 + 2 + 3 + 4) / 4 = 2,5; inode bellekte.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "rastgele erişim en fazla iki okumadır (inode ve veri bloğu)",
+   "yeniden": "inode + veri = 2 doğru. Karşılaştırılan bitişik ayırma aynı varsayımla 1 değil 2, bağlı ayırma 2,5 değil 3,5 olur. Tek tek doğru, yan yana yanlış; bosluklar listesinde.",
+   "sonuc": "belirsiz"
+  },
+  {
+   "alinti": "4 KB'lik blok ve 4 baytlık adresle bir dolaylı blok 1024 işaretçi taşır",
+   "yeniden": "4096 / 4 = 1024.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "12 doğrudan işaretçi 48 KB'a yeter; bir tekli dolaylı blok eklenince (12 + 1024) × 4 KB = 4144 KB",
+   "yeniden": "12 × 4 = 48 KB; 1036 × 4 = 4.144 KB.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "çiftli dolaylı blok 1024² blok daha getirir ve tavan 4,004 GB olur; üçlü dolaylı blokla yaklaşık 4 TB'a çıkar",
+   "yeniden": "1.049.612 blok = 4.198.448 KB = 4,00395 GB; üçlüyle 4.100 GB = 4,0039 TB.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "262.144 veri bloğu için 256 tekli dolaylı blok artı bir çiftli dolaylı blok, yani 257 blok — veri hacminin yaklaşık yüzde 0,1'i",
+   "yeniden": "2³⁰ / 4096 = 262.144. (262.144 − 12 − 1.024) / 1.024 = 254,99, yani 255 alt blok; 1 tekli + 1 çiftli + 255 = 257; 257 / 262.144 = yüzde 0,098.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "dengeli iki düzeyli bir ağaç da aynı bedeli öderdi (256 yaprak dolaylı blok + 1 kök = 257 blok)",
+   "yeniden": "262.144 / 1.024 = 256 yaprak; hepsini gösteren 1 kök; toplam 257.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "sabit derinlikli dengeli bir ağaç 2 KB'lık bir dosyaya da iki dolaylı blok ve iki ek okuma ödetirdi",
+   "yeniden": "İki düzeyli sabit derinlikte tek veri bloğu için kök + yaprak = 2 dolaylı blok, okuma yolunda 2 ek okuma.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "4 KB'lık tek bir bit eşlemi 32.768 nesneyi izler ve 1 TB'lık bir diskin bütün 4 KB'lık blokları için gereken bit eşlemi 32 MB, yani diskin yüzde 0,003'ü",
+   "yeniden": "4096 × 8 = 32.768 bit. 2⁴⁰ / 2¹² = 2²⁸ blok; / 8 = 32 MB; 2⁻¹⁵ = yüzde 0,00305.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "bar'ın inode'unu okur. Beş okuma, ve yol adına bir dizin eklemek maliyeti iki okuma artırır",
+   "yeniden": "Kendi sayacım: kök inode, kök veri, foo inode, foo veri, bar inode = 5; her dizin inode + veri = 2. Dizinin tek bloğa sığdığı varsayımıyla.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "12 KB'lık bir dosyayı açıp okumak 14 erişim",
+   "yeniden": "5 + 3 × 3 = 14 (blok başına inode oku, veri oku, erişim zamanını yaz). inode her blokta yeniden sayılıyor, yani model hiç önbellek tutmuyor; baştan boş ama çalışan bir önbellekte 8 okuma ve en çok 1 yazma olur.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "bir dosyayı sıfırdan yaratmak on erişim tutar",
+   "yeniden": "Yol 4 okuma; inode bit eşlemi oku ve yaz, foo verisi yaz, bar inode'u oku ve yaz, foo inode'u yaz = 6; toplam 10. Yalnız bir alt dizin varken.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "12 KB'lık bir dosyayı yaratıp yazmak: 10 + 3 × 5 = 25 disk erişimi",
+   "yeniden": "10 + 15 = 25; bunun 12'si okuma, 13'ü yazma. 13 yazma 8 ayrı bloğa gidiyor; okunan blok bellekte kalsa 7 okuma ve en çok 8 yazma yeterdi.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "/1/2/.../100/file.txt gibi bir yolu açmak iki yüzden fazla okuma ister",
+   "yeniden": "Kök dahil 101 dizin × 2 + dosyanın inode'u = 203.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "rastgele ile ardışık arasındaki fark iki yüz kat mertebesindedir",
+   "yeniden": "Yazının iki sürücüsünde 192 ve 350. Yalnız 4 KB'lık parça ve döner disk için: aynı diskte 64 KB'ta 13 kat, 1 MB'ta 1,7 kat.",
+   "sonuc": "dogru"
+  }
+ ],
+ "iddialar": [
+  {
+   "alinti": "Kaynağın verdiği yüksek başarımlı bir sürücü 15.000 devir/dakika ile döner, ortalama iz değiştirmesi 4 ms, tepe aktarım hızı 125 MB/s'dir",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/file-disks.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "Cheetah 15K.5: 300 GB, 15.000 RPM, 4 ms, 125 MB/s; Barracuda: 1 TB, 7.200 RPM, 9 ms, 105 MB/s (37.4). Bakıldı: 23 Aralık 2026."
+  },
+  {
+   "alinti": "kaynağın \"neredeyse 200 kat\" ve \"300 kattan fazla\" ifadeleriyle uyuşuyorlar",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/file-disks.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "“almost a factor of 200 or so for the Cheetah and more than a factor 300 difference for the Barracuda”. 23 Aralık 2026."
+  },
+  {
+   "alinti": "altındaki donanımın hareketli parçaları vardır",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/file-ssd.pdf ; https://download.semiconductor.samsung.com/resources/data-sheet/Samsung_NVMe_SSD_990_PRO_Datasheet_Rev.1.0.pdf ; https://www.seagate.com/content/dam/seagate/migrated-assets/www-content/datasheets/pdfs/exos-x20-channel-DS2080-2111US-en_US.pdf",
+   "durum": "eskimis",
+   "bulgu": "Yalnız döner disk için doğru. OSTEP 44: SSD'de “no mechanical or moving parts”. Üretici veri sayfaları: Exos X20 (Kasım 2021) 285 MB/s, rastgele 4 KB 168 IOPS; 990 PRO (Ekim 2022) sıralı 7.450 MB/s, rastgele 4 KB tek istekte 22.000 IOPS, kuyruk 32 ve 16 iş parçacığında 1,2–1,4 milyon IOPS. 23 Aralık 2026'da açıldı."
+  },
+  {
+   "alinti": "Kaynağın deyişiyle bir dosya sistemini anlamak, tam olarak bu iki şeyi — veri yapılarını ve erişim yollarını — anlamaktır",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/file-implementation.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "40.1 iki yönü sayıyor, ama çekinceyle: “if you understand both of these aspects, you probably understand how the file system basically works”. “Tam olarak” kaynağın sözü değil. 23 Aralık 2026."
+  },
+  {
+   "alinti": "üstelik burada iş süresi tahmin edilebilir, çünkü kafanın nerede olduğu bilinir",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/file-disks.pdf",
+   "durum": "yanlis",
+   "bulgu": "37.5 “we can make a good guess” diyor. Ardından disk geometrisinin işletim sistemine açık olmadığını ve kafanın dönmedeki yerinin iyi bilinmediğini, SPTF'nin bu yüzden sürücünün içinde çalıştığını ekliyor. Silberschatz uygulama 11.3 de dönme konumunun bilgisayara bildirilmediğini söylüyor. 23 Aralık 2026."
+  },
+  {
+   "alinti": "bu turda geçilmiş bir ize gelen istek sıradaki tura kalır",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/file-disks.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "SCAN paragrafı: bu süpürmede hizmet verilmiş ize gelen istek hemen işlenmez, sonraki süpürmeye kuyruğa alınır. 23 Aralık 2026."
+  },
+  {
+   "alinti": "Bedeli, tablonun tamamını bellekte tutma zorunluluğudur.",
+   "kaynak": "https://download.microsoft.com/download/1/6/1/161ba512-40e2-4cc9-843a-923143f3456c/fatgen103.doc ; https://raw.githubusercontent.com/torvalds/linux/master/fs/fat/fatent.c",
+   "durum": "yanlis",
+   "bulgu": "Belirtimde FAT diskteki dört bölgeden biri ve kural olarak iki kopya. Linux sürücüsü tablonun gereken bloğunu sb_bread ile diskten okuyor. OSTEP 40 “some systems will keep an in-memory table of link information” diyor; bu başarım için, zorunluluk değil. 23 Aralık 2026."
+  },
+  {
+   "alinti": "inode'un tamamı sabit boyutludur — tipik olarak 128 ya da 256 bayttır",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/file-implementation.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "40.2: inode'lar genellikle çok büyük değildir, örneğin 128 ya da 256 bayt. 23 Aralık 2026."
+  },
+  {
+   "alinti": "çoğu dosya küçüktür — en yaygın boyut yaklaşık 2 KB'dır — ama baytların çoğu birkaç büyük dosyadadır",
+   "kaynak": "https://www.usenix.org/legacy/event/fast07/tech/full_papers/agrawal/agrawal.pdf ; https://www.usenix.org/legacy/event/fast11/tech/full_papers/Meyer.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "Ölçüm 2000–2004, Microsoft çalışanlarının Windows masaüstleri. Şekil 2'nin çizim koordinatlarına göre en kalabalık kutu 2000, 2003 ve 2004'te 2–4 KB. 2009 ölçümünde ortanca 4 KB, ortalama 318 KB. Nitel sonuç sağlam, tarih ve ortam metinde eksik. 23 Aralık 2026."
+  },
+  {
+   "alinti": "bölütlemenin dosya sistemi karşılığıdır ve XFS ile ext4 bunu kullanır",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/file-implementation.pdf ; https://docs.kernel.org/filesystems/ext4/ifork.html",
+   "durum": "dogrulandi",
+   "bulgu": "OSTEP uzamı bölüte benzetiyor ve XFS ile ext4'ü örnek veriyor. ext4 belgesi: uzam başına en çok 32.768 blok, ilk dört uzam inode'un içinde. 23 Aralık 2026."
+  },
+  {
+   "alinti": "XFS dizinleri B-ağacı biçiminde tutar ve taramayı logaritmik hâle getirir",
+   "kaynak": "https://www.usenix.org/legacy/publications/library/proceedings/sd96/full_papers/sweeney.txt",
+   "durum": "dogrulandi",
+   "bulgu": "5.5: “XFS uses an on-disk B+ tree structure for its directories”; adlar karma değerine çevrilip sabit boyda anahtar oluyor. 23 Aralık 2026."
+  },
+  {
+   "alinti": "ext2 ve ext3 yeni bir dosyaya yer ayırırken ardışık sekiz boş blok arar",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/file-implementation.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "40.5: bazı Linux dosya sistemleri, ext2 ve ext3 gibi, yeni dosyada boş bir blok dizisi arar, “say 8”. Sayı örnek olarak veriliyor. 23 Aralık 2026."
+  },
+  {
+   "alinti": "ölçüldüğünde disk bant genişliğinin yalnızca yüzde 2'sini verebiliyordu",
+   "kaynak": "https://dsf.berkeley.edu/cs262/FFS.pdf ; https://pages.cs.wisc.edu/~remzi/OSTEP/file-ffs.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "FFS makalesi: 512 baytlık UNIX sistemi “about two percent of the maximum disk bandwidth”, kol başına saniyede yaklaşık 20 KB. 1024 baytlık sürüm yüzde 3–5, FFS yüzde 47'ye kadar. 23 Aralık 2026."
+  },
+  {
+   "alinti": "Veri yapısı değişmedi; yerleşim ilkesi değişti.",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/file-ffs.pdf ; https://dsf.berkeley.edu/cs262/FFS.pdf",
+   "durum": "yanlis",
+   "bulgu": "OSTEP 41.3: “The first step was to change the on-disk structures.” Değişmeyen, sistem çağrısı arayüzü (41.2). FFS makalesi grup başına bit eşlemini, süper blok kopyasını, 4096 baytlık bloğu ve blok parçalarını yeni yapı olarak sayıyor. 23 Aralık 2026."
+  },
+  {
+   "alinti": "Kök dizinin i-numarası baştan bilinir (UNIX'te 2)",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/file-implementation.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "“In most UNIX file systems, the root inode number is 2”. Kaynak “çoğu” diyor. 23 Aralık 2026."
+  },
+  {
+   "alinti": "Her blok okuması üç erişim eder (inode oku, veri oku, erişim zamanını yaz)",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/file-implementation.pdf ; https://man7.org/linux/man-pages/man8/mount.8.html",
+   "durum": "dogrulandi",
+   "bulgu": "OSTEP Şekil 40.3'teki model böyle. Linux'ta 2.6.30'dan beri varsayılan relatime: erişim zamanı yalnız değişiklik zamanından eskiyse ya da bir günü geçmişse yazılıyor. 23 Aralık 2026."
+  },
+  {
+   "alinti": "Çoğu sistem yazmaları beş ile otuz saniye arasında bekletir.",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/file-implementation.pdf ; https://raw.githubusercontent.com/torvalds/linux/master/mm/page-writeback.c",
+   "durum": "dogrulandi",
+   "bulgu": "OSTEP: “five and thirty seconds”. Linux 7.4 kaynağında varsayılanlar aynı uçlar: yazıcı iş parçacığı 5 saniyede bir uyanıyor (dirty_writeback_interval), 30 saniyeden eski kirli veri yazılıyor (dirty_expire_interval). 23 Aralık 2026."
+  },
+  {
+   "alinti": "Erken dosya sistemleri sabit boyutlu bir blok önbelleği ayırıyordu — genellikle belleğin yüzde 10'u",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/file-implementation.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "40.7: açılışta ayrılan sabit boyutlu önbellek, kabaca toplam belleğin yüzde 10'u; sonra birleşik sayfa önbelleği. 23 Aralık 2026."
+  },
+  {
+   "alinti": "Bu yüzden veritabanları takası reddedip fsync() çağırır ya da önbelleği atlayan doğrudan bir arayüz kullanır",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/file-implementation.pdf ; https://man7.org/linux/man-pages/man2/open.2.html",
+   "durum": "dogrulandi",
+   "bulgu": "OSTEP iki yolu da sayıyor. open(2) eklemesi: O_DIRECT tek başına O_SYNC'in güvencesini vermez; kalıcılık için ayrıca eşzamanlı yazma ya da fsync gerekir. 23 Aralık 2026."
+  },
+  {
+   "alinti": "dosya hâlâ açıksa, çekirdek onu kapanana kadar yaşatır",
+   "kaynak": "https://pubs.opengroup.org/onlinepubs/9799919799/functions/unlink.html",
+   "durum": "dogrulandi",
+   "bulgu": "POSIX.1-2024: açık tanımlayıcı ya da bellek eşlemesi varken içeriğin kaldırılması ertelenir. Git Bash'te denedim: son ad silindikten sonra açık tanımlayıcıdan okuma sürdü. 23 Aralık 2026."
+  },
+  {
+   "alinti": "Klasik protokol dört adımdır — aygıt meşgul olmayana kadar durum yazmacını oku, veriyi yaz, komutu yaz, bitene kadar durumu yine oku",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/file-devices.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "36.3'teki dört adımla aynı. 23 Aralık 2026."
+  },
+  {
+   "alinti": "Aygıt çok hızlıysa ilk yoklamada zaten bitmiş olur ve iki bağlam anahtarı ödemek zarardır",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/file-devices.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "36.4: hızlı aygıtta ilk yoklama biteni bulur; başka sürece geçip geri dönmek pahalıdır. Kaynak hızı belirsiz aygıt için önce kısa süre yoklayıp sonra kesmeye geçen karma yolu da öneriyor. 23 Aralık 2026."
+  },
+  {
+   "alinti": "ağ kartından saniyede yüz binlerce paket geliyorsa sistem yalnızca kesme işlemekle meşgul olup kullanıcı kodunu hiç çalıştıramaz",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/file-devices.pdf",
+   "durum": "dogrulanamadi",
+   "bulgu": "Olay kaynakta var (“it is possible for the OS to livelock”), “yüz binlerce” sayısı yok. 23 Aralık 2026."
+  },
+  {
+   "alinti": "SCSI'nin zengin hata bilgisi genel arayüzden geçemez ve üst katmanlar tek bir genel hata kodu görür",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/file-devices.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "36.7: üst katmana yalnız genel EIO kodu ulaşıyor. 23 Aralık 2026."
+  },
+  {
+   "alinti": "Linux çekirdeğinin kodunun yüzde 70'inden fazlası aygıt sürücüsüdür",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/file-devices.pdf ; https://pdos.csail.mit.edu/archive/6.097/readings/osbugs.pdf ; https://github.com/torvalds/linux",
+   "durum": "dogrulandi",
+   "bulgu": "2001 çalışması 1.0 ve 2.4.1 için “about 70%” diyor. Kendi sayımım, Linux 7.4 kaynak ağacı: sayma biçimine göre yüzde 64–79. Metinde yıl ve “kaynak kodu” kaydı eksik. 23 Aralık 2026."
+  },
+  {
+   "alinti": "Arpaci-Dusseau Books, Sürüm 1.10. [Bağlantı](https://pages.cs.wisc.edu/~remzi/OSTEP/)",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/",
+   "durum": "dogrulandi",
+   "bulgu": "Ana sayfa bugün de “now version 1.10” ve “November, 2023 (Version 1.10)” yazıyor. 23 Aralık 2026."
+  },
+  {
+   "alinti": "ilgili alt bölümler resmî içindekiler tablosundan doğrulanmıştır: 12.2 I/O Hardware, 12.3 Application I/O Interface, 12.4 Kernel I/O Subsystem",
+   "kaynak": "https://www.os-book.com/OS10/toc-dir/toc.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "Sayılan alt bölümlerin hepsi listede. Disk fiziği ve zamanlaması 11. bölümde (11.2 s. 457, 11.3 s. 461) ve maddede eksik. 23 Aralık 2026."
+  },
+  {
+   "alinti": "File system structures, allocation methods, directory implementation. I/O interfaces, secondary storage structure",
+   "kaynak": "https://cmpe.bogazici.edu.tr/courses/cmpe322/",
+   "durum": "dogrulandi",
+   "bulgu": "Katalog tanımında aynı sözcüklerle duruyor. 23 Aralık 2026."
+  },
+  {
+   "alinti": "Üçüncü ve dördüncü halkalar ezberleyeni ele verir.",
+   "kaynak": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ ; https://cmpe.bogazici.edu.tr/graduate/phd-program/",
+   "durum": "eskimis",
+   "bulgu": "Yüksek lisansta bütün adaylar yazılı sınava giriyor (12 sorudan 6'sı), işletim sistemleri ileri konulardan biri. Sözlü yalnız doktorada, yazılıyı geçene. 23 Aralık 2026."
+  }
+ ],
+ "kaliplar": [
+  {
+   "tur": "giris_hatirlatmasi",
+   "yer": "Diskin asıl işi, 1. paragraf",
+   "alinti": "Sanal bellek makalesinde disk vardı, ama bir misafir gibiydi: sayfaların sığındığı takas alanıydı, o kadar.",
+   "karar": "Çıksın.",
+   "neden": "Dört cümle önceki yazıyı anıyor, yeni bir şey öğretmiyor. Yazı kendi hesabından çıkan bir gözlemle açılabilir: 100 MB'lık dosya yan yana duruyorsa 0,8 saniyede, 25.600 parçası dağılmışsa iki buçuk dakikada okunur. Bu sayılar yazının iki sorusunu da doğurur."
+  },
+  {
+   "tur": "giris_hatirlatmasi",
+   "yer": "Diskin asıl işi, 2. paragraf",
+   "alinti": "İşletim sistemi makalesinde işletim sisteminin üç temel işi olduğunu söylemiştik",
+   "karar": "Kısalsın: kalıcılığın ne olduğu tek cümle.",
+   "neden": "BOUN 26'nın üçlüsü yarım cümleyle anılabilir. Kalıcılığın tanımı kalmalı, “hareketli parça” gerekçesi düzeltilmeli."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Diskin asıl işi, 3. paragraf",
+   "alinti": "Bu makale iki soruyu birlikte cevaplıyor. Hangi veri yapıları diskte durur ve bir sistem çağrısı bu yapılara nasıl iner?",
+   "karar": "İlk cümle ve “kaynağın deyişiyle” çıksın, iki soru kalsın.",
+   "neden": "Sorular iyi ve yazıyı taşıyor; duyurusu gereksiz. İlk sorunun cevabı (disk düzeni) gövdeye girmeli."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "İki soyutlama, 2. paragraf",
+   "alinti": "Adres çevirisi makalesinde \"sayfa dizini\" dediğimiz şey çok düzeyli sayfa tablosunun üst düzeyiydi",
+   "karar": "Kısalsın: “bellekteki sayfa diziniyle ilgisi yok” gibi yarım cümle.",
+   "neden": "Adaş uyarısı yerinde, ama dizinin ne olduğu yeni kurulurken okuru iki satır boyunca başka konuya götürüyor."
+  },
+  {
+   "tur": "kutu",
+   "yer": "Ayırma yöntemleri sonu, ilk “Sesli anlat”",
+   "alinti": "Bir dosyanın blokları diskte nasıl bulunur? Üç ayırma yöntemini karşılaştır. Doksan saniye.",
+   "karar": "Çıksın; iş yükü kararı ve uzama dönüş cümlesi gövdeye taşınsın.",
+   "neden": "Üç paragrafı ve şekli yineliyor, “iki okuma” ve “parçalanma yoktur” hatalarını da taşıyor. Yeni olan tek bilgi son cümlesi; o da bölümün sonucu olmalı. Şekle bakıp “dosyayı baştan sona okusan hangisi yavaşlar?” diye sormak, yerinde bir düşünme anı olur."
+  },
+  {
+   "tur": "kutu",
+   "yer": "Önbellek sonu, ikinci “Sesli anlat”",
+   "alinti": "Bir dosyayı açıp okumak kaç disk erişimi eder ve önbellek bunu nasıl değiştirir? Doksan saniye.",
+   "karar": "Çıksın.",
+   "neden": "İki bölümün baştan sona tekrarı; gövdede olmayan tek bir şey yok. Yerine kısa bir alıştırma gövdeye girebilir: /a/b/c'yi açıp ilk bloğunu okumak, hiçbir şey bellekte tutulmuyorsa kaç erişim? (7 + 3 = 10; okunan blok bellekte kalıyorsa 8 okuma.)"
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Dizinler, 2. paragraf",
+   "alinti": "Burada açgözlü algoritmalar makalesindeki bir fikir sessizce geri dönüyor. Değişken uzunluklu bir dizin kaydı, nerede bittiğini ayrı bir uzunluk alanı taşıyarak söyler.",
+   "karar": "Çıksın.",
+   "neden": "Dizinin nasıl çalıştığına bir şey eklemiyor, sonraki paragrafa da bağlanmıyor. Hiçbir yazı bu karşılaştırmaya gönderme yapmıyor (grep). Açılan yer disk düzenine gitsin."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Önbellek, 4. paragraf",
+   "alinti": "İki eski kalıp burada aynen görünür. Tampon havuzundan yer isteyen iş parçacıkları farklı sayıda boş tampon bekleyebilir",
+   "karar": "Kapsayıcı koşul kısmı çıksın; uyuyan süreci kesmenin uyandırması “Aygıttan sürücüye” bölümündeki kesme paragrafına bir cümleyle taşınsın.",
+   "neden": "Klasik problemler yazısının dersi, önbelleğin ya da dayanıklılığın anlaşılmasına yardım etmiyor. “Tampon havuzu” sözü önbellek paragrafında kalsın; BOUN 39 satır 23 onu burada kurulmuş sayıyor."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Mülakatta nasıl görünür, 1. paragraf",
+   "alinti": "Zincir şöyle kurulur: dosya ve dizin nedir → bir dosyanın blokları nasıl izlenir → inode büyük dosyayı nasıl taşır",
+   "karar": "Çıksın.",
+   "neden": "Bölüm başlıklarının sırası; sözlü takip sorusu varsayımıyla yazılmış."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Mülakatta nasıl görünür, 2. paragraf",
+   "alinti": "Altı tipik hata var. Dizini dosyadan ayrı bir tür sanmak",
+   "karar": "Anlatının içine taşınsın: dizin, silme ve inode maddeleri kendi bölümlerine; FAT, disk maliyeti ve önbellek maddeleri zaten orada.",
+   "neden": "Altısı da gövdede söylenmiş bilgi. “Disk maliyetini tek sayıya indirmek” maddesi parça boyu hesabıyla gerçek bir düzeltmeye döner."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Mülakatta nasıl görünür, 3. paragraf",
+   "alinti": "Bir de büyük resim refleksi: bir dosya sistemi hakkındaki her soru üç başlığa indirgenir",
+   "karar": "Kalsın; “refleks” sözü gitsin, bir örnek soruda uygulansın.",
+   "neden": "Okurun benzer bir soruda kullanabileceği tek yöntem bu: hangi yapılar, hangi sırayla, hangisi bellekte. /a/b/c sorusuna uygulanınca yazılı cevabın iskeleti çıkar."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Mülakatta nasıl görünür, 4. paragraf",
+   "alinti": "İngilizce karşılıklar hazır olmalıdır: file, directory, inode number (i-number), metadata, hard link",
+   "karar": "Çıksın; gövdede eksik olanlar ilk geçtikleri yere yazılsın: metadata, hard link, superblock, free list, rotational delay.",
+   "neden": "Liste açıklama taşımıyor, karşılıkların çoğu gövdede ayraç içinde var. Bölüm sayfası programın bütünüyle İngilizce yürüdüğünü yazıyor, sınavın dilini yazmıyor; terimi ilk geçişte vermek yeter."
+  },
+  {
+   "tur": "sirada_ne_var",
+   "yer": "### Sırada ne var",
+   "alinti": "Sıradaki makale Faz D'yi kapatıyor ve o soruyu kuram düzeyine taşıyor: koruma alanı, erişim matrisi, erişim denetim listeleri ile yetenekler",
+   "karar": "Kısalsın: yalnız ilk paragraftaki izin sorusu kalsın.",
+   "neden": "“Bu dosyayı kim okuyabilir, kim yazabilir?” sorusu inode tanımından doğal olarak çıkıyor. Konu listesi, “Faz D” ve safety/security notu okura şimdi bir şey kazandırmıyor; ayrım sonraki yazıda anlatılıyor."
+  },
+  {
+   "tur": "gereksiz_tarihce",
+   "yer": "Önbellek, 1. paragraf",
+   "alinti": "Erken dosya sistemleri sabit boyutlu bir blok önbelleği ayırıyordu — genellikle belleğin yüzde 10'u.",
+   "karar": "Kalsın.",
+   "neden": "Tarihçe gibi görünse de iş görüyor: sabit pay boşa gidince ortak havuzun neden kurulduğunu iki cümlede gösteriyor."
+  }
+ ],
+ "sekiller": [
+  {
+   "ad": "ayirma-yontemleri.svg",
+   "ogrettigi": "Aynı dört bloklu dosyanın bitişik, bağlı ve indeksli ayırmada nerede durduğunu, adreslerin nerede tutulduğunu ve rastgele bir bloğa kaç okumada gidildiğini.",
+   "kusur": "“1 okuma”, “ort. 2,5 okuma” ve “≤ 2 okuma” aynı varsayımla sayılmamış; inode yalnız sonuncuda sayılıyor. “Dosya büyüyemez” yazısının üstünde D4'ün ardı boş çizilmiş, başka dosya olmadığı için dış parçalanma da görünmüyor. Baştan sona okumanın bedeli yalnız ilk panelde var; bağlı ve indeksli panellerde dağınıklığın sonucu yazmıyor. “FAT onları belleğe taşır” sözü tablonun diskte durduğunu gizliyor."
+  },
+  {
+   "ad": "inode-dolayli-blok.svg",
+   "ogrettigi": "Doğrudan, tekli ve çiftli dolaylı adreslerden veri bloğuna kaç adımda varıldığını ve her düzeyin azami boyuta ne eklediğini.",
+   "kusur": "“her biri 1024 işaretçi taşır” yazısı veri bloğu kutusunun altında durduğu için yanlış kutuya ait görünüyor. Her dolaylı bloktan tek ok çıkıyor, 1024'e dallanma çizimde yok. Üçlü dolaylı satırının oku yok. Alttaki dört satırlık hesap doğru."
+  }
+ ],
+ "iyi_calisan": [
+  "Dosya, dizin, link ve unlink akışı: dizini “birebir olması gerekmeyen bir fonksiyon” diye kurup silmenin neden “adı koparmak” olduğunu oradan çıkarıyor. Açık dosyanın yaşaması da doğru; denedim.",
+  "İki sürücülü disk hesabı. Altı sonucun altısı da doğru, iki kaynaklı sürücü yan yana geliyor. İçeriği kalsın; tabloya çevrilebilir. BOUN 39 “iki yüz kat”ı buradan alıyor.",
+  "“Bloklar arasında da fark vardır, komşu bloklar ucuz, uzak bloklar pahalıdır”: RAM modelinden blok modeline, oradan diske geçişi tek adımda kuruyor. BOUN 9 bu değişimi bekliyor.",
+  "Bağlı ayırmada k'ıncı blok için k okuma ve 128,5 ortalaması: bedel tek sayıyla görünüyor.",
+  "48 KB → 4144 KB → 4,004 GB → 4 TB zinciri ve Şekil 2'nin alt kutusu. Okur başka blok boyuyla kendisi yineleyebilir.",
+  "1 GB'lık dosyada 257 dolaylı blok ve dengeli ağacın da aynı bedeli ödediği karşılaştırması: kazancın küçük dosyada olduğunu dürüstçe gösteriyor. BOUN 38 bu muhasebeye dayanıyor.",
+  "Bit eşleminin 1 TB için 32 MB tutması ve asıl üstünlüğünün yan yana boşlukları görünür kılması; ardından ext2 ve ext3'ün sekiz bloklu araması.",
+  "/foo/bar'ın adım adım açılması ve her dizinin iki okuma eklemesi. 5, 14, 25 ve 203'ün hepsini kendi sayacımla aynı buldum.",
+  "Yazma tamponlamanın üç kazancı, özellikle yaratılıp hemen silinen dosyanın diske hiç gitmemesi.",
+  "Tarayıcının indirdiği görüntüler ile banka işlemi: aynı beklemenin kime göre kabul edilebilir olduğunu gösteriyor. “Yarısını” sözü düzelince örnek kalsın; BOUN 39 bu paragrafa dayanıyor.",
+  "“Kesme her zaman daha iyi değildir” paragrafı: hızlı aygıt ve kesme seli ile çözümün sınırını kendisi söylüyor.",
+  "Şekil 1'in aynı dosyayı aynı on blokluk şeritte üç kez çizme fikri. Etiketler düzelsin, kurgusu kalsın."
+ ],
+ "ozet_notu": {
+  "cekirdek": [
+   "Diskte yalnız numaralı bloklar var; dosya, üç ayrı yerde duran bilgiyle kurulur. Ad dizinde durur ve yalnız bir numaraya götürür. Numara inode'u buldurur. inode dosyanın boyutunu, izinlerini, bağlantı sayısını ve bloklarının adresini tutar.",
+   "Ad dosyanın kendisinde olmadığı için iki ad aynı dosyayı gösterebilir. Silmek bir adı koparmaktır; yer, son ad ve dosyayı açık tutan son program gidince geri verilir.",
+   "Döner diskte küçük bir okumanın bedeli neredeyse bütünüyle yerine gitmektir: kolun oynaması 4 ms, ortalama yarım tur 2 ms, 4 KB'ın aktarımı 0,03 ms. Aynı 6 ms'de disk 0,75 MB aktarabilirdi; dağınık 4 KB'lık okumaların yaklaşık 200 kat yavaş kalması buradan geliyor. Parça büyüdükçe fark kapanır.",
+   "Buradan iki hedef çıkar: diske daha az kez git, her gidişte daha çok bayt al. Yazıdaki bütün yapılar bu iki hedefle okunabilir.",
+   "Blokları yan yana koymak baştan sona okumayı hızlandırır, ama arkası doluysa dosya yerinde büyüyemez ve diskte ufak boşluklar kalır. Blokları zincirlemek büyümeyi kolaylaştırır, ama ortadaki bloğa baştan yürünür. Adresleri inode'da toplamak her bloğa doğrudan götürür; bloklar dağınıksa baştan sona okuma yine yavaştır. Uzam ikisini birleştirir: adresler tek yerde, bloklar olabildiğince yan yana.",
+   "inode sabit boyutludur. On iki doğrudan adres 48 KB'a yeter; büyük dosya, içi adres dolu bloklar ekler. Dosyaların çoğu küçük olduğu için bu ek bedeli yalnız büyük dosya öder, o da binde bir kadardır.",
+   "Erişimler sayılabilir: hiçbir blok bellekte tutulmasa /foo/bar'ı açmak 5 okuma, yaratıp 12 KB yazmak 25 erişimdir; döner diskte yaklaşık 0,15 saniye. 25 erişimin yalnız üçü verinin kendisidir, kalanı yolu bulmak ve muhasebeyi güncellemektir.",
+   "Bu yüzden okunan bloklar bellekte tutulur, yazmalar 5–30 saniye bekletilip birleştirilir. Bekleyen yazma güç kesilince kaybolur; kaybı göze alamayan program fsync ile diske inmesini bekler. Yarıda kesilen çok adımlı bir güncelleme ise ayrıca onarım ister, fsync onu çözmez."
+  ],
+  "ornek": "/foo/bar adlı 12 KB'lık dosyayı yaratıp yazmak: yolu yürümek 4 okuma, dosyayı yaratmak 6 erişim, üç bloğun her biri 5 erişim, toplam 25; döner diskte 0,15 saniye. Tek örnek addan bloğa giden zinciri, erişim sayımını, önbelleğin gerekçesini ve “yirmincisinde elektrik giderse?” sorusunu birlikte taşıyor. (4 + 6 dökümü ve süre önce tam metne girmeli.)",
+  "sinir": "SSD'de kol ve dönme yok: tek bir küçük okuma onlarca mikrosaniye sürer, istekler birlikte verilince rastgele okuma sıralıya yaklaşır; yan yana koymanın ve istekleri sıralamanın değeri düşer, inode, dizin ve muhasebe aynen kalır. Sayılar da hiçbir bloğun bellekte tutulmadığı ve her dizinin tek bloğa sığdığı varsayımıyla geçer; önbellek çalışınca azalır, ikinci açılışta disk hiç dönmeyebilir.",
+  "sonrakine_birak": "İzin bitlerinin anlamı, kimin okuyup yazabildiği, erişim listesi ile yetenek ayrımı Koruma yazısının cevabı; burada yalnız izinlerin inode'da durduğu söylensin. Değişikliği önce günlüğe yazma kuralı, bir işlemin ya hep ya hiç olması ve indeksin kendisi Veritabanları yazısının."
+ },
+ "engeller": [
+  "Silberschatz kitabının bölüm metni açık değil; içindekiler tablosu, uygulama çözümleri ve alıştırma soruları okundu.",
+  "Yazılı sınavın örnek soruları ve sınav dili bölümün sayfalarında yayımlanmıyor; önerilen problemler ders kitabının alıştırma kalıplarına dayanıyor, sınavda çıkacakları doğrulanamıyor.",
+  "Agrawal ve arkadaşlarının dosya boyutu grafiği (Şekil 2) görüntüye çevrilemedi, makinede PDF sayfa çevirici yok; tepe noktaları PDF'in çizim koordinatlarından okundu."
+ ]
+}

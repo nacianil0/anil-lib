@@ -1,0 +1,13 @@
+Warning: you are leaving 1 commit behind, not connected to
+any of your branches:
+
+  0594ea1 test: XXE kanaryası
+
+If you want to keep it by creating a new branch, this may be a good time
+to do so with:
+
+ git branch <new-branch-name> 0594ea1
+
+Switched to branch 'main'
+Your branch is up to date with 'origin/main'.
+0594ea1 test: XXE kanaryası

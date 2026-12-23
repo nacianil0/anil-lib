@@ -1,0 +1,1049 @@
+{
+ "seri": "boun",
+ "sira": 8,
+ "slug": "cebirsel-yapilar-ve-boolean-cebiri",
+ "fikir": "Bir işlemi adından değil uyduğu kurallardan tanırsın ve her kural belirli bir serbestlik verir: birleşme hesabı parçalara bölmeyi, birim eleman boş parçaya cevap vermeyi, ters eleman yapılanı geri almayı, dağılma ile tümleyen bir ifadeyi anlamını bozmadan kısaltmayı.",
+ "gecersiz_kilan": "Kural işlemin adına değil, küme ile işlemin ikisine birden aittir; sağlanmadığı yerde verdiği serbestlik de kalkar. Toplama tam sayılarda birleşmelidir, kayan noktalı sayılarda değildir; {1, 2, 3, 4} mod 5 çarpmada gruptur, {1, …, 5} mod 6'da kapalı bile değildir; bölenler 30'da Boolean cebiri kurar, 12'de kurmaz. Sağlanan kural da yalnız sonucun değişmediğini söyler, hız ya da en az kapı sözü vermez.",
+ "soru": "Elimde bir küme ve iki elemanını birleştiren bir işlem var; uyduğu kuralları bilmek bana bu işlemle ne yapma izni verir?",
+ "cevap": "Önce sonucun kümede kaldığını denetlersin; kalmıyorsa öbür sorular boştadır. Birleşme varsa uzun bir hesabı, sırasını bozmadan istediğin yerden bölebilirsin. Birim eleman varsa boş parçanın da cevabı bellidir. Her elemanın tersi varsa her adımı geri alabilirsin; eşlik tutan disk dizisinde kaybolan blok kalanların XOR'uyla böyle bulunur. “Ve” ile “veya”, kesişim ile birleşim, AND ile OR'da ters yoktur; orada iki işlem birbirine dağılır ve her elemanın bir tümleyeni vardır. Bu kurallardan bir kez türetilen kısaltma kümelerde, önermelerde ve devrelerde aynen geçer.",
+ "terimler": [
+  {
+   "terim": "ikili işlem (binary operation)",
+   "is": "Bir kümeden iki eleman alıp yine o kümeden bir eleman üreten kural; bütün sorular bunun hakkında sorulur.",
+   "kritik": true
+  },
+  {
+   "terim": "kapalılık (closure)",
+   "is": "Sonuç kümenin dışına düşüyor mu diye sorar; düşüyorsa öbür soruların sorulacağı bir işlem yoktur.",
+   "kritik": true
+  },
+  {
+   "terim": "birleşme (associativity)",
+   "is": "Parantezin yerini önemsiz kılar; uzun bir hesabı, sırasını bozmadan istediğin yerden bölmene izin verir.",
+   "kritik": true
+  },
+  {
+   "terim": "birim eleman (identity element)",
+   "is": "Birleştiği elemanı değiştirmez; boş parçanın sonucudur (toplamada 0, dizi birleştirmede boş dizi).",
+   "kritik": true
+  },
+  {
+   "terim": "ters eleman (inverse element)",
+   "is": "Eşiyle birleşince birimi verir; yapılan adımı aynı kümenin içinde geri aldırır.",
+   "kritik": true
+  },
+  {
+   "terim": "değişme (commutativity)",
+   "is": "Sıra önemli mi diye sorar; parça sonuçlarının hangi sırayla birleştirilebileceğini belirler. Hiçbir basamakta zorunlu değildir.",
+   "kritik": true
+  },
+  {
+   "terim": "yarıgrup (semigroup)",
+   "is": "Birleşmesi olan yapının adı; boş olmayan parçalara bölmeye yeter.",
+   "kritik": false
+  },
+  {
+   "terim": "monoid",
+   "is": "Birimi de olan yarıgrup; boş parçaya da cevap verebilen indirgemenin adı.",
+   "kritik": true
+  },
+  {
+   "terim": "grup (group)",
+   "is": "Her elemanın tersi de olan monoid; her adımın geri alınabildiği yapı.",
+   "kritik": true
+  },
+  {
+   "terim": "yutan eleman",
+   "is": "Neyle birleşirse birleşsin kendisini veren eleman (çarpmada 0); birim elemanla karıştırılmaması için anılıyor, metinde tanımı yok.",
+   "kritik": false
+  },
+  {
+   "terim": "Hasse diyagramı (Hasse diagram)",
+   "is": "Kısmi sırayı, her elemanı yalnız hemen üstündekilere bağlayarak çizer; tanımdan bilinen kenarları atar.",
+   "kritik": false
+  },
+  {
+   "terim": "en küçük üst sınır (least upper bound, join, ∨)",
+   "is": "İki elemanın ikisinin de üstünde duran ve bütün üst sınırların altında kalan eleman; kümelerde birleşim, bölenlerde ekok.",
+   "kritik": true
+  },
+  {
+   "terim": "en büyük alt sınır (greatest lower bound, meet, ∧)",
+   "is": "Aynı şeyin aşağı yönü; kümelerde kesişim, bölenlerde ebob.",
+   "kritik": true
+  },
+  {
+   "terim": "kafes (lattice)",
+   "is": "Her ikilisinin iki sınırı da bulunan kısmi sıralı küme; sıradan iki işlem üretmeyi sağlar.",
+   "kritik": true
+  },
+  {
+   "terim": "sınırlı kafes",
+   "is": "En küçük ve en büyük elemanı olan kafes; tümleyeni tanımlamak için iki uç gerekir.",
+   "kritik": false
+  },
+  {
+   "terim": "dağılma, dağılmalı kafes (distributive)",
+   "is": "İki işlemi birbirine bağlar; sadeleştirmeyi mümkün kılar ve tümleyeni tek yapar.",
+   "kritik": true
+  },
+  {
+   "terim": "tümleyen (complement, a′)",
+   "is": "Bir elemanla birlikte en büyüğü ve en küçüğü veren eş; tersten farklı olarak işlemi geri almaz.",
+   "kritik": true
+  },
+  {
+   "terim": "Boolean cebiri (Boolean algebra)",
+   "is": "Uçları olan, dağılmalı ve tümleyenli kafes; kümelerin, önermelerin ve devrelerin ortak yasalarını tek yerde toplar.",
+   "kritik": true
+  }
+ ],
+ "dayandigi_terimler": [
+  {
+   "terim": "kısmi sıra, karşılaştırılamaz eleman, ters simetri",
+   "nerede": "BOUN 5"
+  },
+  {
+   "terim": "güç kümesi",
+   "nerede": "BOUN 5 (sayısı BOUN 6'da)"
+  },
+  {
+   "terim": "birleşim, kesişim, tümleyen (kümelerde)",
+   "nerede": "BOUN 5 (yalnız “veya, ve, değil” ile eşlenerek)"
+  },
+  {
+   "terim": "fonksiyon bileşkesi, birebir örten fonksiyon ve tersi",
+   "nerede": "BOUN 5"
+  },
+  {
+   "terim": "mod n denkliği (≡)",
+   "nerede": "BOUN 5"
+  },
+  {
+   "terim": "De Morgan kuralları, totoloji, çelişki, mantıksal denklik, doğruluk tablosu",
+   "nerede": "BOUN 2"
+  },
+  {
+   "terim": "XOR",
+   "nerede": "acilmamis (BOUN 2'de ⊕ işaretiyle “dışlayıcı veya”; XOR adı ilk kez burada)"
+  },
+  {
+   "terim": "asal sayı",
+   "nerede": "acilmamis (BOUN 3 ve 4 tanımını vermeden kullanıyor; okul bilgisi)"
+  },
+  {
+   "terim": "ekok, ebob",
+   "nerede": "acilmamis (okul bilgisi; açık adları burada parantezin önünde yazılı)"
+  },
+  {
+   "terim": "eşlik biti (parity)",
+   "nerede": "acilmamis"
+  },
+  {
+   "terim": "indirgeme, işçi, dilim (paralel hesap)",
+   "nerede": "acilmamis (asıl olarak BOUN 24'te)"
+  },
+  {
+   "terim": "izomorfik",
+   "nerede": "acilmamis"
+  },
+  {
+   "terim": "karesiz",
+   "nerede": "acilmamis"
+  },
+  {
+   "terim": "evrensel küme",
+   "nerede": "acilmamis"
+  },
+  {
+   "terim": "kapı, OR / AND / NOT kapısı",
+   "nerede": "acilmamis (BOUN 37 donanım tarafını açıyor)"
+  },
+  {
+   "terim": "devrenin derinliği",
+   "nerede": "acilmamis (BOUN 41'de hesaplanıyor)"
+  },
+  {
+   "terim": "Karnaugh haritası, Quine-McCluskey yöntemi",
+   "nerede": "acilmamis"
+  },
+  {
+   "terim": "örtme kenarı (Şekil 2'deki not)",
+   "nerede": "acilmamis"
+  }
+ ],
+ "gonderme_yapanlar": [
+  {
+   "yazi": "BOUN 1 (Bilimsel Mülakat)",
+   "ne_ariyor": "Faz haritasında ilk sekiz yazının sonuna “Boolean cebiri”ni koyuyor; CmpE220'yi “cebirsel yapılar, gruplar ve yarı gruplar, graflar, kafesler ve Boolean cebiri” diye tanıtıyor.",
+   "korunacak_yer": "Yarıgrup, grup, kafes ve Boolean cebiri tanımları. Halka ile homomorfizma eklenirse BOUN 1'in kapsam cümlesi de aynı turda düzelmeli."
+  },
+  {
+   "yazi": "BOUN 7 (Graflar ve Ağaçlar)",
+   "ne_ariyor": "Kapanışında söz veriyor: yarıgrup, monoid, grup, sonra kafesler; mantık, küme ve devre cebiri “aynı kural setini paylaşır”.",
+   "korunacak_yer": "Merdivenin sırası ve dört sütunlu karşılık tablosu. Düzeltme sözü bozmuyor: aynı kural seti doğru, aynı yapı değil."
+  },
+  {
+   "yazi": "BOUN 14 (Hashing)",
+   "ne_ariyor": "“Cebirsel yapılar makalesinden mod aritmetiğinin bir grup yapısı olduğunu biliyoruz” diyor.",
+   "korunacak_yer": "Z₅ problemi ve çözümü. Yalnız 5 için gösterildiğinden bir yan cümle eklenmeli: aynı dört yanıt toplamada her mod için geçer."
+  },
+  {
+   "yazi": "BOUN 16 (Graf Temsilleri, BFS ve DFS)",
+   "ne_ariyor": "Kısmi sırayı “Hasse diyagramıyla çizmiştik” diyor ve “O zaman açık bıraktığımız soru” diye bağımlılıkları bir sıraya dizme sorusuna gönderiyor.",
+   "korunacak_yer": "Hasse diyagramının tanımı ve Şekil 2. Açık bırakıldığı söylenen soru bu yazıda yok: Hasse paragrafına bir cümle eklenebilir (“2 ile 3'ü hangi sırayla dizeceğini diyagram söylemez”) ya da BOUN 16'daki söz düzeltilir (kısmi sırayı tam sıraya genişletme sözü BOUN 5'in girişinde var)."
+  },
+  {
+   "yazi": "BOUN 24 (Alt Sınırlar, Olasılıksal ve Paralel Algoritmalar)",
+   "ne_ariyor": "“birleşme özelliği paralel indirgemeye izin verir” cümlesini ve boş parça için monoid koşulunu; indirgeme ağacının işini ve derinliğini bunların üstüne kuruyor.",
+   "korunacak_yer": "“Birleşme neden mühendislik sorusudur” bölümünün 2. ve 3. paragrafları. “İzin verir” doğru yöndeki cümledir, kalmalı. BOUN 24'teki “teknik koşulu birleşmedir” sözü de düzeltilen anlamla uyumlu okunmalı."
+  },
+  {
+   "yazi": "BOUN 25 (NP-Tamlık)",
+   "ne_ariyor": "“Boolean cebiri makalesindeki mantıksal eşdeğerlik kurallarıyla, örneğin dağılma kuralıyla” diyerek dağılmanın burada verildiğini varsayıyor.",
+   "korunacak_yer": "İki dağılma kuralı ve F örneği. Kurallar tabloya girerse gönderme sağlamlaşır."
+  },
+  {
+   "yazi": "BOUN 35 (Koruma, Güvenlik ve Linux Somutlaması)",
+   "ne_ariyor": "Hak kümelerinin kapsama bağıntısıyla kısmi sıralandığını, birleşim ve kesişimle bir kafes kurduğunu bu yazının diliyle söylüyor.",
+   "korunacak_yer": "Kafes tanımı ve “Güç kümesi kafesi” paragrafı."
+  },
+  {
+   "yazi": "BOUN 37 (Bilgisayar Organizasyonu)",
+   "ne_ariyor": "“ayrık matematik makalesinde sadeleştirdiğimiz Boole ifadeleri” diyor; terim kısaltmanın daha az kapı, gecikmenin ise derinlik olduğunu buradan sürdürüyor.",
+   "korunacak_yer": "F örneği, yedi kapıdan bire inen sayım ve “hız ise devrenin derinliğine bağlıdır” cümlesi. BOUN 37 ve 41 “Boole” yazıyor, burada ve BOUN 25'te “Boolean”; terim defteri “Boolean cebiri” diyor."
+  },
+  {
+   "yazi": "BOUN 41 (Kapanış)",
+   "ne_ariyor": "“Boole cebiri makalesinde sadeleştirmenin kapı sayısını düşürdüğünü küçük bir örnekte saymış” dediği örneği; (A ∧ B) ∨ (A ∧ C) → A ∧ (B ∨ C) hesabını kendisi yapıyor.",
+   "korunacak_yer": "F örneği ve kapı sayımı. a·(b + c) örneği buraya girerse yalnız kapı sayısı için kullanılsın; derinlik hesabı ve n girişli genel hâl BOUN 41'in işi."
+  }
+ ],
+ "gondermeler": [
+  {
+   "hedef": "BOUN 7 (Graflar ve Ağaçlar)",
+   "ne_ariyor": "“graflar önceki makaledeydi”",
+   "hedefte": "var",
+   "not": "BOUN 7 kapanışta bu yazının sırasını da aynen duyuruyor."
+  },
+  {
+   "hedef": "BOUN 5 (Kümeler, Fonksiyonlar ve Bağıntılar)",
+   "ne_ariyor": "Kısmi sıranın tanımı: yansımalı, ters simetrik, geçişli",
+   "hedefte": "var",
+   "not": "Aynı üç koşul ve bölünebilirlik örneği orada; bölen kafesi için gereken “pozitif” koşulu da orada söylenmiş."
+  },
+  {
+   "hedef": "BOUN 2 (Önermeler ve Niceleyiciler)",
+   "ne_ariyor": "De Morgan'ın mantıksal denklik olarak verilmiş hâli",
+   "hedefte": "var",
+   "not": "¬(p ∧ q) ve ¬(p ∨ q) denklikleri ayrı bir kural olarak yazılı."
+  },
+  {
+   "hedef": "BOUN 5 (Kümeler, Fonksiyonlar ve Bağıntılar)",
+   "ne_ariyor": "“kümeler makalesinde küme diline çevirdiğin” De Morgan",
+   "hedefte": "kismen",
+   "not": "Orada yalnız “De Morgan kuralları bu yüzden kümelerde de aynen geçerlidir” deniyor; formül yazılmıyor, ispatlanan özdeşlik A ∩ (B ∪ C). Okur çeviriyi kendisi yapmadı."
+  },
+  {
+   "hedef": "devre tasarımı (seride karşılığı yok)",
+   "ne_ariyor": "“devre tasarımında kullandığın kural”",
+   "hedefte": "yok",
+   "not": "Önceki yazılarda devre yalnız BOUN 7'nin kapanışında, bu yazıyı duyururken adıyla geçiyor; okur orada bir kural kullanmadı. Devre bu yazının bir sonraki bölümünde tanıtılıyor. “Birazdan devrede kullanacağın” daha doğru."
+  },
+  {
+   "hedef": "BOUN 5 (Kümeler, Fonksiyonlar ve Bağıntılar)",
+   "ne_ariyor": "“fonksiyonlar bileşke altında”: bileşkenin bir işlem olarak bilinmesi",
+   "hedefte": "kismen",
+   "not": "Bileşke tanımlı, birebir ve örtenliği koruduğu gösterilmiş; birleşmeli olduğu ve değişmeli olmadığı söylenmemiş."
+  },
+  {
+   "hedef": "BOUN 6 (Sayma)",
+   "ne_ariyor": "Üç büyüklük: ikili çiftler, alt kümeler, sıralamalar",
+   "hedefte": "var",
+   "not": "C(n, 2), 2ⁿ ve n! aynı sırayla ayrı paragraflarda; karmaşıklığa bağlayan cümle de orada."
+  },
+  {
+   "hedef": "BOUN 9 (Karmaşıklık)",
+   "ne_ariyor": "Maliyetin makineden bağımsız ölçülmesi ve Big-O",
+   "hedefte": "var",
+   "not": "Açılış cümlesi buradaki kapanışla neredeyse aynı; biri kısalmalı."
+  }
+ ],
+ "bosluklar": [
+  {
+   "tur": "yanlis_iddia",
+   "onem": "yuksek",
+   "yer": "Birleşme neden mühendislik sorusudur, 2. paragraf",
+   "alinti": "İşlem birleşmeli değilse — çıkarma gibi — bu bölme yasaktır ve indirgeme sırayla yürümek zorundadır.",
+   "sorun": "Birleşme, listeyi olduğu gibi bölebilmek için yeterli bir koşul; yazı onu paralel hesabın gerekli koşulu yapıyor. Verdiği örnek bile paralel yürür: 100 − 1 − 2 − … − 7 işleminde iki işçi çıkarılacak sayıları ayrı ayrı toplar, sonra tek bir çıkarma yapılır. Aynı yanlış dört yerde daha geçiyor: girişte “bir hesabı paralelleştirip paralelleştiremeyeceğini söyler”, bu bölümün ilk cümlesinde “doğrudan paralelleştirme sorusudur”, 3. paragrafta “teknik hâli”, kutuda “tam olarak işlemin birleşmeli olmasına bağlıdır”.",
+   "kanit": "Hesap: 100−1−2−3−4−5−6−7 = 72 ve 100 − (6 + 22) = 72. Yasak olan, parçaları yine çıkarmayla birleştirmek: (100−1−2−3) − (4−5−6−7) = 94 + 14 = 108. Ortalama almak da birleşmeli değildir ama (toplam, adet) çiftleriyle bölünür. Java belgesi birleşmeyi güvence koşulu olarak verir, imkânsızlık koşulu olarak değil: “a properly constructed reduce operation is inherently parallelizable, so long as the function(s) used to process the elements are associative and stateless” (https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/stream/package-summary.html, erişim 23 Aralık 2026).",
+   "oneri": "Cümleyi koşuluyla yaz: “İşlem birleşmeli değilse listeyi bölüp parçaları aynı işlemle birleştiremezsin.” Hemen ardından yazının kendi aracıyla çıkışı göster: a − b, a + (−b) demektir; çıkardıklarının terslerini toplarsan işlem toplama olur, toplama birleşmelidir. Ters eleman ile birleşme böylece aynı örnekte buluşur. Sınırı da söyle: birleşme sonucun değişmediğini garanti eder, hızlanmayı değil. Öbür dört cümle aynı turda düzelsin."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "yuksek",
+   "yer": "Boolean cebiri, tablodan sonraki paragraf",
+   "alinti": "Ders kitabı bunu doğrudan söyler: üç sistem de aynı davranır, yani izomorfiktir.",
+   "sorun": "İzomorf olmak, elemanlar arasında işlemleri koruyan birebir örten bir eşleme bulunması demektir. {0, 1} cebirinin 2, üç elemanlı bir kümenin alt kümelerinin 8 elemanı var; ikisi de Boolean cebiri, aralarında böyle bir eşleme kurulamaz. Tablo aynı yasaları gösteriyor, aynı yapıyı değil: tam sayılar ile Z₅ de toplamada aynı grup yasalarına uyar ama aynı grup değildir. Terim metinde açıklanmıyor; gerçek izomorfluk örneği (30'un bölenleri) ise yalnız “birebir eşleşir” diye geçiyor.",
+   "kanit": "Atıf doğru, kitabın cümlesi de gevşek: “all three systems behave the same; that is, they are isomorphic” (Applied Discrete Structures, Örnek 13.3.9, https://discretemath.org/ads/s-boolean-algebras.html). Kitap bunu üç yasa listesinin benzerliğinden çıkarıyor. Oysa kendi tanımı işlemi koruyan birebir örten bir eşleme ister (Tanım 11.7.9, gruplar için; Boolean cebirinde aynı koşul iki işlem ve tümleyen için istenir) ve ekler: “If G and H have different cardinalities, then no bijection from G into H can exist. Hence they are not isomorphic.” (https://discretemath.org/ads/s-isomorphisms.html). Sonuç 13.4.7 ve 13.4.8: sonlu Boolean cebirinin 2ⁿ elemanı vardır, aynı büyüklükte olanlar birbirine izomorftur (https://discretemath.org/ads/s-atoms-of-a-boolean-algebra.html). Hesap: “kümeyi elemanlarının çarpımına götür” eşlemesi {2, 3, 5}'in alt kümeleriyle 30'un bölenleri arasında 64 çiftin hepsinde birleşimi ekok'a, kesişimi ebob'a taşıyor.",
+   "oneri": "“Üçü de aynı yasalara uyar; bu yasalardan türettiğin her özdeşlik üçünde de geçer” yaz. “İzomorf” sözcüğünü 30 örneğine taşı ve orada aç: {2, 5} 10'a, {3, 5} 15'e gider; birleşimleri {2, 3, 5} → 30 = ekok(10, 15), kesişimleri {5} → 5 = ebob(10, 15)."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "yuksek",
+   "yer": "Boolean cebiri, tablodan sonraki paragraf",
+   "alinti": "Üçü ayrı ayrı ezberlenecek üç şey değil, bir kuralın üç kılığıdır.",
+   "sorun": "Yazının ana iddiası burada söyleniyor ama hiç gösterilmiyor. Tanımda yalnız iki uç eleman, dağılma ve tümleyen var; De Morgan tanımın parçası değil, sonucu. Nasıl çıktığı yazılmadığı için okur üç satırı yine ayrı ayrı kabul ediyor. “Bir kez türet, üç yerde kullan” kazancı bu yazıdan kurulamıyor.",
+   "kanit": "Metinde De Morgan için türetme yok; tablo satırı ve kutu eşitliği yalnız yeniden söylüyor. Kitap da De Morgan'ı tanımda değil, yasalar tablosunda verir (Tanım 13.3.8 ve Tablo 13.3.11, https://discretemath.org/ads/s-boolean-algebras.html). Türetmenin iki satırı 30'un bölenlerinde 64 çiftin hepsinde tutuyor; örnek: (2 ∨ 3)′ = 6′ = 5 ve 2′ ∧ 3′ = ebob(15, 10) = 5. F'nin sadeleştirmesi de 4 elemanlı bir kümenin 256 alt küme çiftinde aynen geçiyor.",
+   "oneri": "İki kısa adım ekle. (1) Dağılmalı kafeste tümleyen tektir (bkz. tümleyen kaydı). (2) a′ ∧ b′, a ∨ b'nin tümleyenidir: üst sınırları (a ∨ b ∨ a′) ∧ (a ∨ b ∨ b′) = 1 ∧ 1 = 1, alt sınırları (a ∧ a′ ∧ b′) ∨ (b ∧ a′ ∧ b′) = 0 ∨ 0 = 0; tek olduğu için (a ∨ b)′ = a′ ∧ b′. Sonra kazancı F üzerinde göster: x·y + x·y′ + x′·y = x + y türetmesi harf değiştirerek (A ∩ B) ∪ (A ∩ B′) ∪ (A′ ∩ B) = A ∪ B ve (p ∧ q) ∨ (p ∧ ¬q) ∨ (¬p ∧ q) ≡ p ∨ q olur. Bir türetme, üç sonuç."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "yuksek",
+   "yer": "Aynı kuralları paylaşan yapılar, 3. paragraf",
+   "alinti": "CMPE220 katalog tanımı \"Algebraic structures. Groups and semi-groups. Graphs, lattices and Boolean algebra\" diyor; graflar önceki makaledeydi, kalan üç başlık burada",
+   "sorun": "Okur bu cümleden “cebirsel yapılar” başlığını bitirdiği sonucunu çıkarır. Bölümün sınav sayfası “Discrete Computational Structures” başlığını başka bir metne, dersin kayıt sistemindeki izlencesine bağlıyor; orada yapılar “grup ve halka”, beklenen kazanım “işlemler, homomorfizma, gruplar, halkalar”. Halka ile homomorfizma ne bu yazıda ne seride var. Kafes ile Boolean cebiri o izlencede adıyla geçmiyor; Boole cebiri sınavın öteki başlığı olan sayısal tasarımın izlencesinde duruyor.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ sayfasındaki bağlantılar (erişim 23 Aralık 2026): ayrık yapılar → https://registration.bogazici.edu.tr/ais/course/1172 (CMPE220, dönem 2026/2027-1, durumu “taslak”): “Basic algebraic structures: Group and Ring. Introduction to Number Theory and Public Key Cryptography.”; 3. çıktı “Understanding advanced algebraic structures (operations, homomorphism, groups, rings)”; 9. ve 10. hafta “Algebra I – Definitions”, “Algebra II – Basic Algebraic Structures”. Sayısal tasarım → https://registration.bogazici.edu.tr/ais/course/7554 (CMPE142): 3. hafta “Boolean algebra and logic gates”. Yazının aktardığı eski metin https://cmpe.bogazici.edu.tr/courses/cmpe220/ sayfasında aynen duruyor. Seride “ring” ve “homomorfizma” araması sonuç vermiyor.",
+   "oneri": "Eldeki örneklerle iki kısa ekleme yap. Halka: aynı kümede iki işlem; toplama değişmeli bir grup, çarpma birleşmeli, çarpma toplamaya dağılıyor. Mod 6'da toplama ve çarpma halkadır, 2 · 3 ≡ 0 olduğu için sıfırdan farklı iki elemanın çarpımı sıfır olabilir. {0, 1} üzerinde XOR ile AND de halkadır: mod 2 toplama ve çarpma. Bu, yazının iki yarısını da bağlar: Boolean cebiri de dağılmayla bağlı iki işlemdir, yalnız tersin yerini tümleyen alır. Homomorfizma: yazının zaten kullandığı “kalanı en sonda almakla her adımda almak aynı” eşitliği f(a + b) = f(a) + f(b) demektir; nedeni de bir cümle: kalan almak sayıdan 5'in bir katını düşürür, bu toplamın kalanını değiştirmez. Adını ver, birebir örten olanına izomorfizma de. Kapsam cümlesi Kaynakça'ya insin, iki resmî metni de ansın. Sayılar teorisi ile açık anahtar şifrelemesi (12. ve 13. hafta) seride yok; bu eksik BOUN 1'in kapsam cümlesini ilgilendirir."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "yuksek",
+   "yer": "Mülakatta nasıl görünür, başlık ve 1. paragraf",
+   "alinti": "Bu makalenin konuları mülakatta genellikle tek başına değil, bir köprü olarak sorulur. Tipik takip zinciri şudur",
+   "sorun": "Başlık ve paragraf, yüksek lisansta artık olmayan sözlü görüşmeyi bugünün kuralı gibi anlatıyor; “genellikle” ve “tipik” sözlerinin kaynağı da yok. Bugünkü yazılı sınavda ayrık yapılar kendi başına bir konu başlığı. Bu konuya “köprü” diye hazırlanan okur, yazılı bir çözüm ya da ispat istendiğinde hazırlıksız kalır.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026): “All applicants are required to take the written scientific examination.”; “Advanced Computer Science Topics (6 Questions)” altında “Discrete Computational Structures”; “12 (3 compulsory + 3 others = 6 questions must be solved.)”. Sözlü yalnız doktorada: “Applicants who pass the written scientific examination take the oral scientific examination.” (https://cmpe.bogazici.edu.tr/graduate/phd-program/). Serinin sözleşmesi de (docs/seri-boun/SOZLESME.md, 2. bölüm): “Yeni yazıda sözlü mülakat bugünün kuralı gibi anlatılmaz.”",
+   "oneri": "Bölüm, kâğıtta işe yarayan üç beceri olarak yaşar: (1) verilen küme ve işlemde dört soruyu sırayla yanıtlamak, kırılan kuralı sayıyla göstermek; (2) bir kısmi sıranın kafes ya da Boolean cebiri olup olmadığına karar vermek, değilse tümleyeni olmayan elemanı yazmak; (3) bir Boolean ifadesini adını söylediği yasalarla kısaltıp doğruluk tablosuyla denetlemek. “Şu yapı grup mu, değilse hangi aksiyom kırılıyor?” sorusu (1)'in kendisi, kalabilir. Başlık olgusal olarak yanlış olduğu için değişmeli, ör. “Kâğıt üzerinde nasıl çözülür”; aynı başlık serinin öbür yazılarında da olduğundan karar ortak alınmalı. Sözleşme ayrı bir bölüm istemiyor; parçalar ilgili örneklerin yanına da dağıtılabilir."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "yuksek",
+   "yer": "Devre sadeleştirme, son paragraf",
+   "alinti": "İkisinin adını ve ne yaptığını bilmek, çoğu mülakat için yeterli derinliktir",
+   "sorun": "Öğüt eski sözlü biçime göre verilmiş ve bugün yanıltıcı: sınavın sayısal tasarım başlığının izlencesinde sadeleştirme alıştırması doğrudan var. Üstelik metin iki yöntemin ne yaptığını söylemiyor; okur “adını ve ne yaptığını” bu yazıdan öğrenemez.",
+   "kanit": "https://registration.bogazici.edu.tr/ais/course/7554 (CMPE142; sınav sayfasının “Digital Design” bağlantısı, erişim 23 Aralık 2026): 4. hafta “Canonical forms and logic minimization”, uygulaması “Logic simplification exercises”; 2. çıktı “Represent and simplify logic functions using Boolean algebra”. Serinin sözleşmesi (docs/seri-boun/SOZLESME.md, 1. bölüm): “Serinin kapsamadığı sınav konuları: lineer cebir ve sayısal tasarım. Bu, ilk yazıda okura söylenir.”",
+   "oneri": "Derinlik hükmünü çıkar, yerine sınırı yaz: “Bu yazı sadeleştirmenin cebirini kurar; sayısal tasarım sorularını çözeceksen harita üzerinde alıştırma ayrıca gerekir.” İki yöntemin ortak işini bir cümleyle göster: x·y + x·y′ = x olduğu için yalnız bir harfte ayrılan iki terim birleşir. Karnaugh haritası böyle terimleri yan yana getirir, Quine–McCluskey aynı birleştirmeyi tabloyla tarar. F'de x·y iki kez kullanılır: (x·y + x·y′) + (x·y + x′·y) = x + y."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "yuksek",
+   "yer": "Devre sadeleştirme, son paragraf",
+   "alinti": "\"minimum kapı sayısı\" probleminin var olduğu ve otomatikleştirilebildiğidir",
+   "sorun": "Karnaugh haritası ile Quine–McCluskey kapı sayısını değil, “çarpımların toplamı” biçimindeki terim sayısını en aza indirir. Okur ikisini bir sanırsa en kısa çarpımlar toplamını en ucuz devre sanır. Genel bir devrede en az kapıyı bulmanın verimli bir yolu bilinmiyor; “otomatikleştirilebildiğidir” sözü bu farkı siliyor.",
+   "kanit": "McCluskey 1956: “A systematic procedure is presented for writing a Boolean function as a minimum sum of products.” ve bu biçim “not necessarily the expression containing the fewest total literals, or the expression leading to the most economical two-stage diode logic circuit” (https://archive.org/stream/bstj35-6-1417/bstj35-6-1417_djvu.txt). Hesap: a·(b + c) için Quine–McCluskey a·b + a·c verir, 3 kapı; kaba aramayla en az kapı 2. Genel devreler: “a central question is whether minimizing the circuit size of an explicitly given function is NP-complete. While this is known to hold in restricted models such as DNFs, making progress with respect to more expressive classes of circuits has been elusive.” (https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.CCC.2020.22, erişim 23 Aralık 2026).",
+   "oneri": "“Bu yöntemler en az terimli çarpımlar toplamını bulur. En az kapılı devre başka bir sorudur: a·b + a·c üç kapı ister, aynı işlev a·(b + c) iki kapı” yaz. Bu, serinin kapanış yazısındaki (A ∧ B) ∨ (A ∧ C) hesabıyla aynı ifade; konu orada sürer. Zorluk kuramına girmeden “kapı sayısını genel olarak en aza indirmenin bilinen verimli bir yolu yok” demek yeter."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "orta",
+   "yer": "Aynı kuralları paylaşan yapılar, 1. paragraf",
+   "alinti": "bunların hepsi aynı birkaç kuralın farklı kılıklarıdır ve o kuralları bir kez öğrenirsen her yeni yapıda hangi soruları soracağını bilirsin",
+   "sorun": "Sayılan dört yapı aynı kurallara uymuyor, aynı sorulara farklı yanıt veriyor. Tam sayılarda toplamanın tersi var, birleşimin yok; A ∪ A = A ama 3 + 3 = 3 değil; bileşke değişmeli değil. Ortak olan sorular. Okur “aynı birkaç kuralın farklı kılıklarıdır” diye başlarsa yazının asıl öğrettiği yeri, yanıtların ayrıldığı yeri kaçırır. Bileşke de girişten sonra yalnız değişme sorusunda anılıyor; merdivenin hangi basamağında durduğu söylenmiyor.",
+   "kanit": "Kaba kuvvetle: üç elemanlı kümenin 8 alt kümesi birleşim altında monoid, tersi olan yalnız boş küme; üç elemanlı kümeden kendisine 27 fonksiyon bileşke altında monoid, tersi olan yalnız birebir örten 6'sı. Kitap da özelliklerin “depend on both the set and the operation(s)” olduğunu vurguluyor (https://discretemath.org/ads/s-Operations.html).",
+   "oneri": "İddiayı “aynı sorular, farklı yanıtlar” olarak kur ve ilk paragrafta göster: 101, 110 ve 100 blokları XOR ile de OR ile de 111 verir; ikinci blok kaybolunca XOR onu geri verir, OR veremez (110 da olabilir, 010 da). Bileşkeyi merdivene bir cümleyle yerleştir: bir kümeden kendisine fonksiyonlar monoid, birebir örten olanlar gruptur."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Kısmi sıradan kafese, 1. paragraf",
+   "alinti": "Şimdi ikinci hatta geçiyoruz. Küme makalesinde kısmi sıra (partial order) tanımlanmıştı",
+   "sorun": "Yazı ikiye bölünüyor ve iki yarı birbirine bağlanmıyor. Dört soru birleşime, kesişime, OR'a ve AND'e hiç sorulmuyor. En kolay karışan iki kavram, ters ile tümleyen, ayrılmadan yan yana kalıyor: a + (−a) = 0 işlemin birimini verir, a ∨ a′ = 1 ise ∨'nin birimini (0) değil öbür ucu.",
+   "kanit": "Kaba kuvvetle ∪, ∩, OR ve AND birer monoid; tersi olan tek eleman birimin kendisi. Kitap: “P(U) is not a group with union or intersection” (https://discretemath.org/ads/s-algebraic-systems.html). x OR 1 = 1 eşitliğinin iki çözümü var (0 ve 1), x XOR 1 = 1 eşitliğinin bir (0).",
+   "oneri": "Geçişi bir soruyla kur: “Aynı dört soruyu birleşime sor.” Kapalı, birleşmeli, birimi boş küme; ama dolu hiçbir kümenin tersi yok, birleştirdiğini geri ayıramazsın. Bu yapıların gücü tek işlemde değil, birbirine dağılan iki işlemde ve tümleyende. Ters ile tümleyen farkını burada adıyla söyle."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Birleşme neden mühendislik sorusudur, 2. paragraf",
+   "alinti": "İşlem birleşmeliyse listeyi istediğin yerden parçalara bölebilir, parçaları ayrı ayrı işleyip sonuçları birleştirebilirsin; sonuç değişmez.",
+   "sorun": "Tanım üç elemanlı: (a ∗ b) ∗ c = a ∗ (b ∗ c). Bin elemanlı bir listenin her bölünüşüne geçiş söylenmeden yapılıyor. Üç elemanlık kuralın neden bütün parantezlemelere yettiğini okur kendisi kuramaz.",
+   "kanit": "Metinde gerekçe yok. Java belgesi dört elemanlık adımı verir: “a op b op c op d == (a op b) op (c op d)” (https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/stream/package-summary.html). Hesap: 8 elemanlı bir listede toplama bütün parantezlemelerde tek sonuç, çıkarma 26 ayrı sonuç veriyor.",
+   "oneri": "Dört elemanla göster: ((a ∗ b) ∗ c) ∗ d = (a ∗ b) ∗ (c ∗ d), çünkü a ∗ b'yi tek eleman sayıp kuralı bir kez uygularsın. Genel hâli tümevarımla: her parantezleme, son elemanı sağdan ayıra ayıra soldan sağa yazılışa çevrilir. İki cümle yeter; araç, okurun gördüğü güçlü tümevarım."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Birleşme neden mühendislik sorusudur, 2. paragraf",
+   "alinti": "parçaları ayrı ayrı işleyip sonuçları birleştirebilirsin; sonuç değişmez",
+   "sorun": "Birleşme parantezi serbest bırakır, sırayı değil. Parça sonuçları bitiş sırasıyla değil, listedeki sırayla birleştirilmeli. Yazı sıranın önemini değişme paragrafında anıyor ama tam gerektiği yerde söylemiyor; okur dizi birleştirmede yanlış sonuç alır.",
+   "kanit": "Hesap: “kar”, “adeniz”, “ ”, “vapuru” iki parçada sırayla birleşince “karadeniz vapuru”; ikinci parça önce gelirse “ vapurukaradeniz”. MPI 4.1, s. 235: “If commute = false, then the order of operands is fixed and is defined to be in ascending, process rank order” (https://www.mpi-forum.org/docs/mpi-4.1/mpi41-report.pdf).",
+   "oneri": "Sırayı cümleye ekle: “parçaların sonuçlarını listedeki sırayla birleştirirsen sonuç değişmez”. Ardından: işlem değişmeliyse hangi işçinin önce bittiği de önemsizdir; toplamada öyledir, dizi birleştirmede değildir."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "orta",
+   "yer": "Birleşme neden mühendislik sorusudur, 2. paragraf",
+   "alinti": "Bir listeyi tek bir değere indirgediğini düşün: toplama, en büyüğü bulma, dizi birleştirme",
+   "sorun": "Toplama burada koşulsuz güvenli örnek. Oysa ondalık sayıların bilgisayardaki (kayan noktalı) toplaması birleşmeli değil; parça sayısı değişince sonuç da değişiyor. Kuralın işleme değil, küme ile işleme birlikte ait olduğunu gösterecek en iyi örnek atlanıyor.",
+   "kanit": "Hesap: (0.1 + 0.2) + 0.3 = 0.6000000000000001, 0.1 + (0.2 + 0.3) = 0.6. 100.000 ondalık sayının toplamı 1, 2, 4 ve 8 parçada dört ayrı sonuç verdi. Java belgesi: “The value of a floating-point sum is a function both of the input values as well as the order of addition operations” (https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/stream/DoubleStream.html). MPI 4.1, s. 226: “operations that are not strictly associative and commutative, such as floating point addition” (https://www.mpi-forum.org/docs/mpi-4.1/mpi41-report.pdf).",
+   "oneri": "Örneği “tam sayı toplama” yap ve yanına karşı örneği koy: 0.1, 0.2 ve 0.3'ü iki türlü topla, sonuçlar ayrılıyor. Bu, “kural kümeye ve işleme birlikte aittir” sınırını tek satırda öğretir."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Yarıgrup, monoid, grup, Savunma",
+   "alinti": "Asal olmayan bir modda, diyelim 6'da, bu bozulur: 2 · x ≡ 1 (mod 6) denkleminin çözümü yoktur",
+   "sorun": "Okur “bozulan terstir” diye öğrenir. {1, 2, 3, 4, 5} kümesi mod 6 çarpmada daha ilk soruda düşer: 2 · 3 ≡ 0 ve 0 kümede değil. Yazı ileride “kapalılığı atlayıp doğrudan birleşmeden başlamak” diye bir hatadan söz ediyor; kendi örneğinde aynısını yapıyor.",
+   "kanit": "Kaba kuvvetle {1, …, 5}, mod 6: kapalılığı bozan çiftler (2, 3), (3, 2), (3, 4), (4, 3); tersi olanlar yalnız 1 ve 5. {1, 5} tek başına grup. 2 ile 30 arasındaki modlarda sıfırsız küme yalnız asal modda grup.",
+   "oneri": "Dört soruyu aynı sırayla uygula: 2 · 3 = 6 ≡ 0, sonuç kümenin dışında, iş ilk soruda biter. Sonra ters eksikliğini de söyle; tersi olanları, yani {1, 5}'i alırsan yine grup olduğunu ekleyebilirsin."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Yarıgrup, monoid, grup, Savunma",
+   "alinti": "cevap tekrar evet olur, çünkü 5 asaldır ve her eleman bir tersi bulur",
+   "sorun": "“Asal, öyleyse ters var” gerekçe gibi duruyor ama bağ söylenmiyor. Kâğıtta yazılması gereken adım tam bu: 5'in asal olması her elemana neden bir ters bulduruyor?",
+   "kanit": "Metinde tek örnek var (2 · 3 ≡ 1). Hesap: 2 ile çarpmak mod 5'te 1, 2, 3, 4'ü 2, 4, 1, 3'e götürüyor, hepsi farklı; mod 6'da 1, …, 5'i 2, 4, 0, 2, 4'e götürüyor, çakışma var.",
+   "oneri": "Kısa ispat ekle: a sıfırdan farklıysa a ile çarpmak farklı elemanları farklı yerlere götürür; a·x ≡ a·y olsaydı 5, a·(x − y)'yi bölerdi; 5 asal olduğu için ya a'yı ya x − y'yi bölmek zorunda, yani x ≡ y olurdu. Aynı nedenle çarpım 0'a da düşmez, kapalılık da buradan gelir. Dört eleman dört yere çakışmadan gidiyorsa 1 de doludur, onu veren x de a'nın tersidir. Kümeler yazısındaki birebir ve örten ile sayma yazısındaki güvercin yuvası burada iş görür."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Birleşme neden mühendislik sorusudur, 4. paragraf",
+   "alinti": "Bu tek cümle, XOR tabanlı eşlik biti (parity), yedekleme disklerindeki kurtarma ve \"aynı şeyle iki kez XOR'la, başladığın yere dön\" numarasının hepsini birden açıklar",
+   "sorun": "Üç sonucu açıkladığı söyleniyor, hiçbiri yapılmıyor. XOR adı seride ilk kez burada geçiyor (mantık yazısında yalnız ⊕ işareti var) ve açıklanmıyor. Ayrıca iki ayrı iş karışıyor: eşlik biti tek bitlik hatayı yakalar ama yerini söyleyemez; kayıp blok ise hangisinin kayıp olduğu bilindiği için geri hesaplanır.",
+   "kanit": "Hesap: 101 ⊕ 110 ⊕ 100 = 111; ikinci blok kaybolursa 101 ⊕ 100 ⊕ 111 = 110, blok geri gelir. 1, 0, 1, 1 bitlerinin eşliği 1; beş bitten hangisi bozulursa bozulsun toplam XOR 1, iki bit bozulursa 0. OSTEP, RAID bölümü: “we just XOR the data bits and the parity bits together, in the same way that we calculated the parity in the first place”; varsayım: “when a disk has failed, we assume that this is easily detected” (https://pages.cs.wisc.edu/~remzi/OSTEP/file-raid.pdf, erişim 23 Aralık 2026).",
+   "oneri": "Bir örneği baştan sona yap: P = A ⊕ B ⊕ C. B kaybolunca P ⊕ A ⊕ C = B; çünkü A ⊕ A = 0 (ters kendisi), 0 birimdir, sıra da önemsizdir. Hangi kuralın hangi adımda kullanıldığını yaz. XOR'u “bit bit mod 2 toplama” diye tanıt; Z₅'ten buraya doğrudan geçilir. OSTEP'in kendi örneği 00, 10, 11, 10 → 11'dir; o sayıları kullanırsan kaynağını yanında an."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Birleşme neden mühendislik sorusudur, kutu (aynı söz 4. paragrafta da var)",
+   "alinti": "eşlik biti ve yedekten kurtarma bu yüzden çalışır",
+   "sorun": "Eşlik diski yedek değildir. Yedek, verinin ayrı bir kopyasıdır; eşlikte kopya yoktur, kayıp blok ayakta kalan disklerden hesaplanır. Yanlışlıkla silinen dosyayı ya da iki diski birden kaybetmeyi eşlik geri getirmez. 4. paragraftaki “yedekleme disklerindeki kurtarma” sözü aynı yanlışı taşıyor.",
+   "kanit": "OSTEP eşliği “a different method of adding redundancy to a disk array known as parity” diye tanıtır ve sınırını koyar: “RAID-4 tolerates 1 disk failure and no more. If more than one disk is lost, there is simply no way to reconstruct the lost data.” (https://pages.cs.wisc.edu/~remzi/OSTEP/file-raid.pdf, erişim 23 Aralık 2026).",
+   "oneri": "“Eşlik tutan disk dizisinde bozulan diskin bloklarını kalanlardan hesaplamak” de ve bir cümleyle sınırını ekle: tek disk kaybını karşılar, yedeğin yerini tutmaz."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Kısmi sıradan kafese, kafes tanımı",
+   "alinti": "her eleman ikilisinin hem en küçük üst sınırı hem en büyük alt sınırı bulunan kısmi sıralı kümedir",
+   "sorun": "Kafes olmayan bir kısmi sıra gösterilmiyor; okur her kısmi sıranın kafes olduğunu sanabilir. “En küçük üst sınır” da tam açılmıyor: altında başka üst sınır bulunmaması yetmez, bütün üst sınırların altında olması gerekir.",
+   "kanit": "Hesap: {1, 2, 3, 12, 18, 36} kümesinde “böler” sırasında 2 ile 3'ün üst sınırları 12, 18 ve 36; 12 ile 18 birbirini bölmediği için en küçüğü yok. 6 eklenince küme kafes oluyor. Kitap: “It is not yet clear whether all posets have the property … Indeed, this is not the case”, Tanım 13.1.5'in üçüncü koşulu da her üst sınırla karşılaştırma ister (https://discretemath.org/ads/s-posets-revisited.html).",
+   "oneri": "Tanımın hemen ardına bu altı sayıyı koy: 2 ile 3'ün üç üst sınırı var, en küçüğü yok, demek ki kafes değil; 6'yı eklersen olur. Böylece “en küçük” sözünün ne istediği de görünür."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Kısmi sıradan kafese, Güç kümesi kafesi",
+   "alinti": "İki alt kümenin en küçük üst sınırı birleşimleri, en büyük alt sınırı ise kesişimleridir",
+   "sorun": "Şeklin ve tablonun dayandığı olgu gerekçesiz. Birleşimin üst sınır olduğu belli, üst sınırların en küçüğü olduğu söylenmiyor. Aynı boşluk bölen kafesinde ekok ve ebob için de var.",
+   "kanit": "Olgu doğru, eksik olan nedeni: üç elemanlı kümenin alt kümelerinde 64 çiftte, n ≤ 200 için bütün bölen kafeslerinde sınırlar birleşim/kesişim ve ekok/ebob ile aynı çıkıyor. Metinde “çünkü” yok.",
+   "oneri": "Bir cümle yeter: A ile B'yi içeren her C, ikisinin bütün elemanlarını, yani A ∪ B'yi de içerir; demek ki birleşim bütün üst sınırların altındadır. Bölenlerde aynı cümle: iki sayının her ortak katı, ekok'un da katıdır."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Boolean cebiri, tablo ve kutu",
+   "alinti": "Aynı yapı önerme mantığında 've', 'veya' ve 'değil' ile kurulur",
+   "sorun": "Boolean cebiri burada bir kafes, kafes de kısmi sıralı bir küme olarak tanımlandı. Önermelerde sıranın ne olduğu hiç söylenmiyor; okur “p veya q”nun neyin en küçük üst sınırı olduğunu bilemez. Farklı yazılmış ama denk ifadelerin tek eleman sayıldığı da eksik.",
+   "kanit": "Hesap: iki değişkenli 16 Boolean işlevi “p → q totolojidir” bağıntısıyla sıralanınca bağıntı yansımalı, ters simetrik ve geçişli; en küçük üst sınır tam VEYA, en büyük alt sınır tam VE çıkıyor. Metinde bu bağıntı geçmiyor.",
+   "oneri": "Sırayı ver: p ≤ q, “p → q totolojidir” demektir; denk ifadeler tek eleman sayılır, yoksa ters simetri bozulur. O zaman p ∨ q, p'den de q'dan da çıkan sonuçların en güçlüsüdür; ispat yazısındaki durum ayrımı da budur. Bir iki cümle, tablonun hemen üstüne."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Kısmi sıradan kafese, son paragraf (Boolean cebiri bölümündeki sınır örneğiyle birlikte)",
+   "alinti": "Tümleyenliyse (complemented) her a için, a ∨ b = 1 ve a ∧ b = 0 olan bir b vardır",
+   "sorun": "Tanım “bir b vardır” diyor, hemen sonra a′ diye tek bir elemandan söz ediliyor. İki tümleyen olabilir mi sorusu atlanınca dağılma koşulunun ne işe yaradığı da görünmüyor: tümleyeni tek yapan, ′ işaretini bir işleme çeviren odur. “Tanımın hangi koşulunun gerçekten çalıştığını gösterir” diye sunulan 12 örneği yalnız tümleyeni sınıyor.",
+   "kanit": "{1, 2, 3, 5, 30}, “böler” sırası: 2'nin iki tümleyeni var, 3 ve 5; dağılma da bozuk: 2 ∧ (3 ∨ 5) = 2 ama (2 ∧ 3) ∨ (2 ∧ 5) = 1. Kitapta Örnek 13.3.5 “A Lattice for which complements are not unique” ve Teorem 13.3.7 (https://discretemath.org/ads/s-boolean-algebras.html).",
+   "oneri": "Beş sayılık bu kafesi 12 ile 30'un yanına koy: birinde 2'nin tümleyeni yok, birinde iki tane var, birinde tam bir tane. Tekliğin ispatı bir satır: b ve c, a'nın tümleyenleriyse b = b ∧ (a ∨ c) = (b ∧ a) ∨ (b ∧ c) = b ∧ c; aynı yolla c = b ∧ c, demek ki b = c."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Boolean cebiri, sınır örneği",
+   "alinti": "Fark, 30'un karesiz olması, 12'nin ise bir tam kare çarpanı (4) taşımasıdır",
+   "sorun": "Sonuç doğru ama neden böyle olduğu yok, “karesiz” de açıklanmıyor. Okur kuralı ezberler; 18 ya da 42 sorulunca nedenini kuramaz.",
+   "kanit": "n ≤ 2000 için “bölenleri Boolean cebiri kurar” ile “n karesizdir” aynı sayılarda doğru; 18'de 3 ile 6'nın tümleyeni yok, 42'de hepsinin var. d'nin tümleyeni varsa her zaman n/d (n ≤ 300 için sınandı). Metinde mekanizma yok.",
+   "oneri": "“Karesiz: hiçbir asalı iki kez taşımayan” de ve nedeni göster. 12 = 2 · 2 · 3'te ekok(2, b) = 12 olması için b iki tane 2 taşımalı; o zaman ebob(2, b) en az 2 olur. 30 = 2 · 3 · 5'te her asal ya d'nin tarafındadır ya n/d'nin, ikisinde birden değil. Tek cümlelik kural: bir asal iki kez geçiyorsa onu bir kez taşıyan bölenin tümleyeni yoktur."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Devre sadeleştirme, son paragraf",
+   "alinti": "Elle sadeleştirme küçük fonksiyonlarda yeterlidir; değişken sayısı arttığında sistematik yöntemler kullanılır. Ders kitaplarında bunlar Karnaugh haritası",
+   "sorun": "Karnaugh haritası, değişken sayısı arttığında başvurulan yöntem değil; az değişkenle elle çalışmanın kendisi. İkisi aynı kefeye konunca okur haritayı büyük problemlerin aracı sanıyor.",
+   "kanit": "Cambridge ders notu (https://www.cl.cam.ac.uk/teaching/2122/DigElec/slides/comb_log_min_20.pdf, erişim 23 Aralık 2026): “K mapping is the preferred technique for up to about 5 variables”; “Except in special cases or for sparse truth tables, the K-map method is not practical beyond 6 variables”; Quine–McCluskey “can be automated for use on a computer”.",
+   "oneri": "Ayrımı kur: “Dört beş değişkene kadar haritayı elle kullanırsın; değişken çoğalınca aynı birleştirmeyi Quine–McCluskey tablosu ya da bir program yapar.”"
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "İkili işlem ve dört soru, tanım ve Kapalılık",
+   "alinti": "S'nin iki elemanını alıp bir sonuç üreten bir kuraldır",
+   "sorun": "Tanım sonucun nerede olduğunu söylemiyor; iki satır sonra kapalılık sağlanmıyorsa “elindeki şey S üzerinde bir işlem değildir” deniyor. Yarıgrupta “tek koşul birleşmedir”, şekilde ise kapalılık ayrı bir basamak. Kapalılık tanımın içinde mi, ilk soru mu, belirsiz kalıyor.",
+   "kanit": "Kitap kapalılığı tanıma koyar: “a binary operation is a function from S×S into S” ve “This requirement disqualifies subtraction on the natural numbers” (https://discretemath.org/ads/s-Operations.html).",
+   "oneri": "Bir yol seç ve söyle: “Sonucu yine S'de kalan kurala S üzerinde ikili işlem denir; elindeki kuralın böyle olup olmadığını denetlemek ilk sorudur.” Yarıgrup cümlesi de “işlem kapalı olduktan sonra tek koşul birleşmedir” olur."
+  },
+  {
+   "tur": "sekil_kusuru",
+   "onem": "orta",
+   "yer": "Yarıgrup, monoid, grup, Şekil 1",
+   "alinti": "Şekil 1 — Yarıgruptan gruba: her basamakta eklenen tek aksiyom",
+   "sorun": "İlk basamak “Kapalı ikili işlem” için “örnek: çıkarma; birleşmeli değil” diyor ama kümeyi yazmıyor; metin az önce çıkarmayı doğal sayılarda kapalı olmayan işlemin örneği yapmıştı. Her basamakta başka bir yapı var; aynı yapıya ne eklenince ne kazanıldığı görünmüyor. “Yarıgrup = + birleşme” yazımı eşitlik gibi okunuyor.",
+   "kanit": "SVG yazıları: “örnek: çıkarma; birleşmeli değil”, “örnek: boş olmayan diziler, birleştirme”, “örnek: bütün diziler; birim boş dizi”, “örnek: bit dizileri, XOR; ters kendisi”. Çıkarma tam sayılarda kapalıdır: “Subtraction is a binary operation on the integers.” (https://discretemath.org/ads/s-Operations.html).",
+   "oneri": "İlk basamağa “tam sayılarda çıkarma” yaz. Üst üç basamakta tek işlemi, toplamayı yürüt: {1, 2, 3, …} yarıgrup, 0 eklenince monoid, eksiler eklenince grup. “= + birleşme” yerine “birleşme eklenir” de; alt metni yeni çizime göre yaz."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Boolean cebiri, tablo",
+   "alinti": "a ∨ a′ = 1 | A ∪ A′ = evrensel küme | p ∨ ¬p totolojidir | —",
+   "sorun": "Devre sütunundaki çizgi, bu yasanın devrede karşılığı yok demek. Karşılığı x + x′ = 1: bir işareti kendi değiliyle OR'lamak hep 1 verir. Bir sonraki bölümde F tam bununla sadeleşiyor. Son satırın devre hücresi de yasayı yazmıyor, yalnız “De Morgan” diyor.",
+   "kanit": "Yazının kendisi: “Tümleyen kuralına göre y + y′ = 1”. x + x′ iki girdide de 1; (x + y)′ = x′ · y′ dört girdinin hepsinde tutuyor.",
+   "oneri": "Hücreleri doldur: “x + x′ = 1” ve “(x + y)′ = x′ · y′”. Devre yazımı (+, ·, ′) o zaman tablodan önce tanıtılsın. İkiz yasa a ∧ a′ = 0 ile iki dağılma kuralı da tabloya girsin; sadeleştirme onları kullanıyor, NP-tamlık yazısı da dağılma kuralını buradan anıyor."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "orta",
+   "yer": "Birleşme neden mühendislik sorusudur, 1. paragraf",
+   "alinti": "Aksiyomlar arasında birleşme, mülakatta en çok karşılığı olanıdır çünkü doğrudan paralelleştirme sorusudur",
+   "sorun": "Sıklık iddiasının kaynağı yok ve sözlü mülakatı bugünün ölçüsü yapıyor. Bölüm örnek soru yayımlamıyor; hangi aksiyomun “en çok” sorulduğu bilinemez.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026): sınavın yapısı ve konu başlıkları var, soru örneği ya da dağılımı yok.",
+   "oneri": "Cümleyi kuralın işine bağla: “Birleşme, uzun bir hesabı bölmene izin veren kuraldır.” Gerekçe zaten sonraki paragrafta geliyor."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Aynı kuralları paylaşan yapılar, 2. paragraf",
+   "alinti": "Bu, matematiksel bir süs değil, mülakatta doğrudan işe yarayan bir refleks",
+   "sorun": "Konunun değeri sözlü mülakata bağlanmış. Paragrafın devamındaki üç soru biçimden bağımsız çalışıyor; bu cümle yalnız eskiyen bir çerçeve ekliyor.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026): yüksek lisansta yazılı sınav. Paragrafın geri kalanında mülakat geçmiyor.",
+   "oneri": "Cümleyi çıkar, paragraf doğrudan sorularla başlasın."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Devre sadeleştirme, sondan bir önceki paragraf",
+   "alinti": "ayıran özelliktir ve mülakatta buradan takip sorusu gelir",
+   "sorun": "Takip sorusu öngörüsü sözlü biçime ait ve kaynaksız. Okura ne yapacağını da söylemiyor.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026): sınav yazılı, örnek soru yayımlanmıyor.",
+   "oneri": "Yarım cümle çıksın. Yerine kâğıtta işe yarayan alışkanlık: her adımın yanına kullandığın yasanın adını yaz."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "dusuk",
+   "yer": "Devre sadeleştirme, sondan bir önceki paragraf",
+   "alinti": "Dağılma kuralının iki yönlü çalışması, Boolean cebirini sayı cebirinden ayıran özelliktir",
+   "sorun": "Tek ayıran özellik bu değil: x + x = x ve x + x′ = 1 de sayılarda yok. İki yönlü dağılma Boolean cebirine özgü de değil, 12'nin bölenlerinde de var. “İki yönlü” sözü eşitliği tersten okumak gibi de anlaşılıyor. Önceki cümledeki “Boolean cebirinde eşittir” ise 2, 3 ve 4'ün Boolean elemanı olmadığını atlıyor.",
+   "kanit": "Hesap: 12'nin bölenlerinde iki dağılma kuralı 216 üçlünün hepsinde tutuyor, yapı yine de Boolean cebiri değil. a ∨ a = a kitapta ayrı yasa: “Idempotent Laws” (Tablo 13.3.11, https://discretemath.org/ads/s-boolean-algebras.html). 2 + (3 · 4) = 14, (2 + 3) · (2 + 4) = 30.",
+   "oneri": "“Sayılarda yalnız çarpma toplamaya dağılır; burada toplama da çarpmaya dağılır” de. Kuralı harflerle yaz: x + (y · z) = (x + y) · (x + z); 0 ve 1 için sekiz satırın hepsinde doğru, sayılarda 2, 3, 4 ile 14 ve 30."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "dusuk",
+   "yer": "Devre sadeleştirme, Strateji",
+   "alinti": "tümleyen kuralını uygula, sonra kalan ifadeye dağılma kuralını ters yönde kullan",
+   "sorun": "Dağılmanın ters yönde kullanıldığı yer ilk adım: x·y + x·y′ = x·(y + y′). Kalan ifadeye uygulanan ise öbür dağılma kuralı, toplamanın çarpma üzerine açılması. Strateji ile adımlar birbirini tutmuyor.",
+   "kanit": "Adımlar paragrafı: “Şimdi Boolean cebirinde toplamanın çarpma üzerine dağıldığını kullanıyoruz: x + x′·y = (x + x′)·(x + y)”.",
+   "oneri": "“Ortak çarpanı dışarı al, tümleyen kuralını uygula, sonra toplamayı çarpmanın üzerine dağıt” yaz."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Kaynakça, 1. madde",
+   "alinti": "13.3 Boolean cebirleri (Tanım 13.3.5 ve üç sistemin izomorfluğu), 13.7 anahtarlama kuramına giriş",
+   "sorun": "Bağlantının gittiği sürümde 13.3.5, Boolean cebirinin tanımı değil, tümleyeni tek olmayan kafes örneği. Numara kitabın LibreTexts kopyasından geliyor. Bağlantı da ilgili bölüme değil, kitabın ana sayfasına gidiyor.",
+   "kanit": "https://discretemath.org/ads/s-boolean-algebras.html (3-14 sürümü, Haziran 2026): “Example 13.3.5. A Lattice for which complements are not unique”, “Definition 13.3.8. Boolean Algebra”. LibreTexts kopyasında aynı tanım 5 numara (https://math.libretexts.org/Bookshelves/Combinatorics_and_Discrete_Mathematics/Applied_Discrete_Structures_(Doerr_and_Levasseur)/13%3A_Boolean_Algebra/13.03%3A_Boolean_Algebras, erişim 23 Aralık 2026).",
+   "oneri": "“Tanım 13.3.8 (3-14 sürümü)” yaz ve bağlantıları bölüm sayfalarına ver: s-Operations, s-algebraic-systems, s-posets-revisited, s-lattices, s-boolean-algebras. “Üç sistemin izomorfluğu” sözü de düzeltilen cümleye uysun. Kanıt defteri (docs/seri-boun/ARASTIRMA.md, 7. bölüm) de “Tanım 13.3.5” diyor; orası da güncellenmeli."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "dusuk",
+   "yer": "Devre sadeleştirme, Savunma",
+   "alinti": "ilk ifade iki NOT, üç AND ve iki OR, yani yedi kapı ister",
+   "sorun": "Sayım iki girişli kapı varsayıyor, metin söylemiyor. Üç girişli bir OR ile altı kapı yeter; kapıları bilen okur sayıyı yanlış bulur.",
+   "kanit": "x′ ile y′ için 2 NOT, üç çarpım için 3 AND, üç terimi toplamak için iki girişli 2 OR: 7. Üç girişli OR ile 6. Serinin kapanış yazısı aynı tür sayımda “iki girişli kapılarla kurarsan” diyor.",
+   "oneri": "“İki girişli kapılarla” ekle."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "dusuk",
+   "yer": "Kısmi sıradan kafese, Bölen kafesi",
+   "alinti": "Bir sayının bölenleri, \"böler\" bağıntısıyla kısmi sıralanır",
+   "sorun": "Negatif bölenler sayılırsa ters simetri bozulur, bağıntı kısmi sıra olmaz. Kümeler yazısı tam bu örnekle uyarıyor, burada koşul düşmüş.",
+   "kanit": "BOUN 5: “2 ile −2 birbirini böler ve eşit değildirler (ters simetrik değil)”.",
+   "oneri": "“Pozitif bir tam sayının pozitif bölenleri” yaz."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "dusuk",
+   "yer": "Boolean cebiri, sınır örneği",
+   "alinti": "2'nin tümleyeni olması için ebob(2, b) = 1 ve ekok(2, b) = 12 olan bir b gerekir",
+   "sorun": "Tümleyen tanımında uçlara 0 ve 1 dendi. Bu kafeste 0'ın yerinde 1 sayısı, 1'in yerinde 12 duruyor; aynı “1” iki karşıt uca düşüyor ve geçiş söylenmiyor.",
+   "kanit": "Tanım “a ∨ b = 1 ve a ∧ b = 0” diyor, örnek alt sınır için 1 istiyor. Kitap 30'un bölenlerinde aynı uyarıyı yapıyor: “we must remind ourselves that in this case the 0-element is 1” (https://discretemath.org/ads/s-atoms-of-a-boolean-algebra.html).",
+   "oneri": "Bir cümle ekle: “Burada en küçük eleman 1 sayısı, en büyük eleman 12; tanımdaki 0'ın yerinde 1, 1'in yerinde 12 duruyor.”"
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "dusuk",
+   "yer": "Aynı kuralları paylaşan yapılar, 2. paragraf",
+   "alinti": "\"Tersi var mı?\" sorusu, işlemi geri alıp alamayacağını söyler",
+   "sorun": "Ters yokken de geri alınabilen işlem var: doğal sayılarda x + 3 = 10'dan x = 7 bulunur, −3 kümede olmadığı hâlde. Ters, geri almayı her eleman için ve aynı kümenin içinde garanti eder; yokluğu tek başına “geri alınamaz” demek değil.",
+   "kanit": "x + 3 = 10'un doğal sayılarda tek çözümü 7. Gerçekten geri alınamayan örnek OR: x OR 1 = 1 eşitliğini 0 da 1 de sağlıyor.",
+   "oneri": "Tek yönlü yaz: “Her elemanın tersi varsa her adımı geri alabilirsin.” Geri alınamayan örnek olarak OR'u ver."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "dusuk",
+   "yer": "Devre sadeleştirme, 1. paragraf",
+   "alinti": "Bir Boolean fonksiyonunu daha az kapıyla gerçekleştirmek, doğrudan daha ucuz ve daha küçük donanım demektir; hız ise devrenin derinliğine bağlıdır",
+   "sorun": "“Kapı” ve “devrenin derinliği” ne burada ne önceki yazılarda açıldı; tablo OR, AND, NOT'u bu bölümden de önce kullanıyor. “İşçi” (paralel hesapta), “evrensel küme” ve “yutan eleman” da yalnız adıyla geçiyor.",
+   "kanit": "BOUN 1–7'de mantık kapısı, devre derinliği, işçi, evrensel küme ve yutan eleman için arama sonuç vermedi; derinlik ilk kez kapanış yazısında hesaplanıyor.",
+   "oneri": "Tablonun önüne bir cümle: “Kapı, bir ya da iki bitten tek bit üreten küçük devredir.” Derinlik için: “girişten çıkışa giden en uzun yoldaki kapı sayısı.” Yutan elemana a · 0 = 0 ekle; evrensel kümeyi “üzerinde çalıştığın kümenin tamamı” diye aç; işçi için “hesabın bir parçasını yürüten iş parçacığı ya da makine” yeter."
+  },
+  {
+   "tur": "sekil_kusuru",
+   "onem": "dusuk",
+   "yer": "Kısmi sıradan kafese, Şekil 2 ve alt metni",
+   "alinti": "ayrıca birbirinin tümleyeni olan bir çift işaretlenmiş",
+   "sorun": "Tümleyen çifti çizimde işaretli değil: {b, c} öbür düğümlerle aynı renkte, çift yalnız sağdaki yazıda geçiyor. Alttaki notta geçen “örtme kenarları” metinde açıklanmıyor.",
+   "kanit": "altkume-kafesi.svg: {b, c} elipsi var(--surface-muted) dolgulu; vurgu {a}, {b}, {a, b} ve boş kümede. Not: “Hasse diyagramı yalnızca örtme kenarlarını çizer”.",
+   "oneri": "{b, c}'yi ayrı bir renkle işaretle, alt metni de çizime göre yenile. “Örtme kenarları” yerine metindeki sözü kullan: “yalnız hemen üstündekilere giden kenarları çizer”. İstersen sağa ikinci bir çift ekle, {a, b} ile {b, c} → {b}; {a} ile {b}'nin kesişimi boş küme olduğu için kesişimin işi o çiftte az görünüyor. Bu ek şart değil."
+  },
+  {
+   "tur": "kaynaksiz_iddia",
+   "onem": "dusuk",
+   "yer": "Mülakatta nasıl görünür, 2. paragraf",
+   "alinti": "En sık üç hata görülür. Birincisi aksiyomları eksik saymak",
+   "sorun": "Sıklık bilgisinin kaynağı yok. Üç hatanın kendisi yazının içinden çıkıyor ve yararlı.",
+   "kanit": "Kaynakça'da hata sıklığına dair bir kayıt yok; bölüm de değerlendirme verisi yayımlamıyor.",
+   "oneri": "“Üç yerde dikkat et” de ve her hatayı kendi örneğinin yanına taşı: kapalılık mod 6'ya, yutan eleman 0'ın tersine, kafes ile Boolean cebiri farkı 12'ye. Ters ile tümleyen farkı dördüncü olabilir."
+  },
+  {
+   "tur": "kaynaksiz_iddia",
+   "onem": "dusuk",
+   "yer": "Birleşme neden mühendislik sorusudur, 3. paragraf ve Kaynakça",
+   "alinti": "Bir işçiye boş bir dilim düştüğünde ne döndüreceği sorusunun cevabı birim elemandır",
+   "sorun": "Paralel indirgeme ve eşlik iddialarının Kaynakça'da dayanağı yok; dört kaynağın hepsi tanımlarla ilgili. İddia doğru, kaynağı eksik.",
+   "kanit": "“the identity element is both an initial seed value for the reduction and a default result if there are no input elements” (https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/stream/package-summary.html, erişim 23 Aralık 2026). Python'da sum([]) = 0, math.prod([]) = 1, max([]) hata veriyor; yazının en büyük için söylediğiyle aynı.",
+   "oneri": "Kaynakça'ya JDK 21 java.util.stream belgesini ve OSTEP'in RAID bölümünü (https://pages.cs.wisc.edu/~remzi/OSTEP/file-raid.pdf) ekle; sıra ile değişme ayrımı için MPI 4.1 standardı da iyi bir kaynak."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Mülakatta nasıl görünür, 3. paragraf",
+   "alinti": "İngilizce karşılıkların da hazır olması gerekir: closure, associativity, identity element, inverse, semigroup, monoid",
+   "sorun": "Liste burada kurulan beş terimi atlıyor: binary operation, commutativity, least upper bound, greatest lower bound, Hasse diagram. “Partial order” ise kümeler yazısının terimi.",
+   "kanit": "Serinin sözleşmesi (docs/seri-boun/SOZLESME.md, 2. bölüm): liste varsa yalnız o makalede kurulan terimleri içerir. https://cmpe.bogazici.edu.tr/graduate/ms-program/: “The education is exclusively in English”; sınavın dili sayfada yazmıyor.",
+   "oneri": "Eksikleri ekle; metne girerlerse ring, homomorphism ve isomorphism de listeye girsin. “Hazır olması gerekir” yerine “İngilizceleri” yeter."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "İkili işlem ve dört soru, Ters eleman",
+   "alinti": "Tam sayılarda toplamanın tersi −a'dır; çarpmada ise tersi olan yalnızca 1 ile −1'dir",
+   "sorun": "“Toplamanın tersi” işlemin tersi, yani çıkarma gibi okunuyor. Kastedilen, a elemanının toplamaya göre tersi. Bir cümlede iki farklı “ters” çıkıyor.",
+   "kanit": "Bir önceki cümle tersi elemana bağlıyor: “Her a için a ∗ b = b ∗ a = e olan bir b var mı?”",
+   "oneri": "“Tam sayılarda a'nın toplamaya göre tersi −a'dır; çarpmaya göre tersi olanlar yalnız 1 ile −1'dir.”"
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Birleşme neden mühendislik sorusudur, 2. paragraf",
+   "alinti": "dizi birleştirme, iki kümenin birleşimi, bit dizilerinde XOR. İşlem birleşmeliyse listeyi istediğin yerden parçalara bölebilir",
+   "sorun": "Aynı kökten üç ayrı kavram yan yana: birleştirme (iki diziyi uç uca ekleme), birleşim (iki kümenin ∪'su), birleşme (parantezin yerini önemsiz kılan kural). Hemen ardından bir de “sonuçları birleştirebilirsin” geliyor. Terimi ilk kez gören okur “birleşmeli” sözünü “birleştiren işlem” diye anlayabilir; yazı ayrımı hiç söylemiyor.",
+   "kanit": "docs/seri-boun/SOZLESME.md, 2. bölüm: “Aynı makalede iki farklı kavram aynı Türkçe sözcüğü ya da aynı kökten türemiş sıfatı paylaşamaz”; “Çakışma kaçınılmazsa ayrım metinde açıkça adlandırılır.” Terim defterinde associativity karşılığı “birleşme”.",
+   "oneri": "Terimler yerleşik, değişmesin; tanımın yanında bir kez ayır: “Birleşme parantezle ilgili bir kuraldır; iki şeyi birleştirmekle karıştırma.” Diziler için “uç uca ekleme”, parça sonuçları için “bir araya getirme” dersen çakışma azalır."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "dusuk",
+   "yer": "İkili işlem ve dört soru, 1. paragraf",
+   "alinti": "Bir yapıyı tanımaya çalışırken sorulacak dört soru vardır ve sırası önemlidir",
+   "sorun": "Sıranın önemi yalnız kapalılık için gerekçeleniyor. Tersin birimden sonra gelmesinin nedeni (tanımı e'yi kullanıyor) ve birleşmenin tersi tek yapması söylenmiyor; sonraki bölüm “a'nın tersi” diye tek bir elemandan söz ediyor.",
+   "kanit": "Tek satırlık ispat: b ve c, a'nın tersleriyse b = b ∗ (a ∗ c) = (b ∗ a) ∗ c = c. Kitapta Teorem 11.3.3 “Inverses are Unique” (https://discretemath.org/ads/s-general-properties-of-groups.html).",
+   "oneri": "Bir cümleyle bağla: birim yoksa ters sorulamaz. Tekliğin bir satırlık ispatını koy; birleşmenin ispatta ilk işe yaradığı yer bu olur, tümleyenin tekliği de aynı kalıpla gelir."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "dusuk",
+   "yer": "İkili işlem ve dört soru, Değişme",
+   "alinti": "Fonksiyon bileşkesi ve dizi birleştirme değişmeli değildir",
+   "sorun": "İki örnek de gösterilmiyor; kümeler yazısı da bileşkenin sırasının önemli olduğunu söylememişti. Okur cümleyi sınayamıyor.",
+   "kanit": "f(x) = x + 1, g(x) = 2x ve x = 3 için f(g(3)) = 7, g(f(3)) = 8. “ab” ile “ba” farklı diziler.",
+   "oneri": "Bu iki sayıyı ve iki harfi cümleye ekle."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Kısa tanıtım (frontmatter summary)",
+   "alinti": "Faz A'yı kapatan soyutlama katmanı: ikili işlem, kapalılık, birleşme, birim ve ters",
+   "sorun": "Kartta görünen tanıtım, serinin iç diliyle açılan bir konu listesi; okura ne kazanacağını söylemiyor. Sondaki “aynı kural setini paylaştığının gösterimi” de yazının yapmadığı bir şeyi vaat ediyor.",
+   "kanit": "docs/seri-ortak/STANDART.md, 1. bölüm: kısa tanıtım yazıyı bir iki cümleyle tanıtır. Metinde bir yasanın üç dilde türetildiği yer yok.",
+   "oneri": "Ör. “Bir işlemin hangi kurallara uyduğunu bilmek ne işe yarar? Birleşme uzun bir hesabı bölmene, ters eleman kaybolan bloğu geri bulmana, Boolean cebirinin yasaları bir mantık ifadesini kısaltmana izin verir.” Katalogdaki kopyası da değişmeli."
+  }
+ ],
+ "hesaplar": [
+  {
+   "alinti": "Doğal sayılarda çıkarma kapalı değildir: 3 − 5 doğal sayı değildir",
+   "yeniden": "3 − 5 = −2, doğal sayı değil.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "çıkarma değildir, çünkü (8 − 3) − 2 = 3 ama 8 − (3 − 2) = 7",
+   "yeniden": "5 − 2 = 3 ve 8 − 1 = 7; iki sonuç farklı.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Toplamada 0, çarpmada 1, dizi birleştirmede boş dizi, küme birleşiminde boş kümedir",
+   "yeniden": "Python'da boş girdinin sonuçları aynı: sum([]) = 0, math.prod([]) = 1, ''.join([]) = '', set().union() = set(). 8 alt kümede birleşimin birimi yalnız boş küme.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "çarpmada ise tersi olan yalnızca 1 ile −1'dir: 2'nin tersi olan 1/2 tam sayı değildir",
+   "yeniden": "−50 ile 50 arasında a · b = 1 çözümü olan tam sayılar yalnız −1 ve 1. Genelde |a| ≥ 2 ise |a · b| ya 0'dır ya en az 2.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "kalanı en sonda almakla her adımda almak aynı sonucu verir",
+   "yeniden": "((a mod 5 + b) mod 5 + c) mod 5 = (a + b + c) mod 5; a, b, c = 0, …, 24 için 15.625 üçlünün hepsinde tuttu. Neden: kalan almak sayıdan 5'in bir katını düşürür, bu da toplamın kalanını değiştirmez.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "a'nın tersi 5 − a'dır (0'ın tersi 0'dır); örneğin 3 + 2 = 5 ≡ 0. Dördü de sağlandı, Z₅ bir gruptur",
+   "yeniden": "125 üçlüde birleşme tuttu, birim 0, tersler 0→0, 1→4, 2→3, 3→2, 4→1. Grup.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "0'ın çarpmaya göre tersi yoktur. Sıfırı dışarıda bırakıp {1, 2, 3, 4} kümesine bakarsak cevap tekrar evet olur",
+   "yeniden": "Mod 5 çarpmada {1, 2, 3, 4} kapalı, birleşmeli, birimi 1; tersler 1→1, 2→3, 3→2, 4→4. 0 ile çarpım hep 0, 1 çıkmaz.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "2 · x ≡ 1 (mod 6) denkleminin çözümü yoktur",
+   "yeniden": "x = 0, …, 5 için 2x mod 6 = 0, 2, 4, 0, 2, 4; 1 yok. Hesap doğru, ama küme daha önce kapalılıkta düşüyor: 2 · 3 ≡ 0 ve 3 · 4 ≡ 0.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "bu bölme yasaktır ve indirgeme sırayla yürümek zorundadır",
+   "yeniden": "100 − 1 − 2 − … − 7 = 72. Çıkarılacaklar iki parçada toplanınca 1 + 2 + 3 = 6 ve 4 + 5 + 6 + 7 = 22; 100 − (6 + 22) = 72. Yalnız parçaları yine çıkarmayla birleştirmek bozar: 94 − (−14) = 108.",
+   "sonuc": "yanlis"
+  },
+  {
+   "alinti": "Tam sayılarda en büyüğü bulmanın birim elemanı yoktur, ama boş olmayan parçalara bölünerek yine paralel yürür",
+   "yeniden": "Aday e olsaydı max(e, e − 1) = e − 1 gerekirdi, oysa e çıkıyor; birim yok. max birleşmeli olduğu için boş olmayan parçalar sorunsuz. 32 bitlik sayılarda ise en küçük sayı (−2³¹) birim işini görüyor.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "birim eleman sıfır dizisi, her elemanın tersi ise kendisidir",
+   "yeniden": "1 ile 5 bit arasındaki bütün dizilerde sınandı: XOR kapalı, birleşmeli, birimi sıfır dizisi, a ⊕ a = 0.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "12'nin bölenleri {1, 2, 3, 4, 6, 12} böyle bir kafestir",
+   "yeniden": "36 çiftin hepsinde en küçük üst sınır ekok, en büyük alt sınır ebob. Dağılma 216 üçlüde tutuyor.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "ebob koşulunu sağlayan bölenler yalnızca 1 ve 3'tür, ama ekok(2, 1) = 2 ve ekok(2, 3) = 6, ikisi de 12 değildir",
+   "yeniden": "Kaba kuvvetle 12'nin bölenlerinde 2 ile 6'nın tümleyeni yok; 1–12 ve 3–4 birbirinin tümleyeni.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "2'nin tümleyeni 15'tir, çünkü ebob(2, 15) = 1 ve ekok(2, 15) = 30",
+   "yeniden": "Doğru. Sekiz bölenin tümleyenleri 1–30, 2–15, 3–10, 5–6. {2, 3, 5}'in alt kümeleriyle eşleme birleşimi ekok'a, kesişimi ebob'a taşıyor.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Fark, 30'un karesiz olması, 12'nin ise bir tam kare çarpanı (4) taşımasıdır",
+   "yeniden": "n = 1, …, 2000 için “bölen kafesinde her elemanın tümleyeni var” ile “n karesiz” hep birlikte doğru ya da yanlış.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "(a ∨ b)′ = a′ ∧ b′ | (A ∪ B)′ = A′ ∩ B′ | ¬(p ∨ q) ≡ ¬p ∧ ¬q",
+   "yeniden": "30'un bölenlerinde 64 çift, üç elemanlı kümenin alt kümelerinde 64 çift, önermelerde 4 satır: hepsinde tutuyor.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "x + x′·y = (x + x′)·(x + y) = 1·(x + y) = x + y",
+   "yeniden": "0 ve 1 için dört satırda sınandı, zincirin her halkası eşit.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "ilk ifade iki NOT, üç AND ve iki OR, yani yedi kapı ister; sadeleşmiş hâli tek bir OR kapısıdır",
+   "yeniden": "İki girişli kapılarla 2 + 3 + 2 = 7; üç girişli OR'a izin verilirse 6. x + y için en az kapı kaba aramayla 1.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "x = 0, y = 0 için üç terim de 0 verir, toplam 0'dır ve x + y = 0",
+   "yeniden": "(x, y) = 00, 01, 10, 11 için F = 0, 1, 1, 1 ve x + y = 0, 1, 1, 1. Hangi terimin 1 olduğu da metindeki gibi: 01'de x′·y, 10'da x·y′, 11'de x·y.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "sayılarda 2 + (3 · 4) ile (2 + 3) · (2 + 4) eşit değildir, ama Boolean cebirinde eşittir",
+   "yeniden": "Sayılarda 14 ve 30. Boolean cebirinde x + (y · z) = (x + y) · (x + z), 0 ve 1 için sekiz satırda doğru; 2, 3, 4 ise Boolean elemanı değil.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "çarpmada 1 birim elemandır, 0 ise yutan elemandır ve tersi yoktur",
+   "yeniden": "a · 1 = a, a · 0 = 0; 0 · b = 1 çözümsüz.",
+   "sonuc": "dogru"
+  }
+ ],
+ "iddialar": [
+  {
+   "alinti": "CMPE220 katalog tanımı \"Algebraic structures. Groups and semi-groups. Graphs, lattices and Boolean algebra\" diyor",
+   "kaynak": "https://cmpe.bogazici.edu.tr/courses/cmpe220/ (erişim 23 Aralık 2026)",
+   "durum": "dogrulandi",
+   "bulgu": "Katalog sayfası bu cümleleri aynen taşıyor. Ama sınav sayfası bu metne değil, kayıt sistemindeki izlenceye bağlanıyor; orada “Group and Ring” ve “homomorphism” var, kafes ile Boolean cebiri adıyla yok (https://registration.bogazici.edu.tr/ais/course/1172)."
+  },
+  {
+   "alinti": "graflar önceki makaledeydi, kalan üç başlık burada",
+   "kaynak": "https://registration.bogazici.edu.tr/ais/course/1172 (erişim 23 Aralık 2026)",
+   "durum": "eskimis",
+   "bulgu": "Sınavın bağladığı izlenceye göre halka ile homomorfizma eksik kalıyor; ikisi de seride geçmiyor."
+  },
+  {
+   "alinti": "Bu makalenin konuları mülakatta genellikle tek başına değil, bir köprü olarak sorulur",
+   "kaynak": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026)",
+   "durum": "eskimis",
+   "bulgu": "Yüksek lisansta sözlü görüşme yok; yazılı sınavda “Discrete Computational Structures” ayrı bir başlık. Sözlü yalnız doktorada, yazılıyı geçenler için."
+  },
+  {
+   "alinti": "Aksiyomlar arasında birleşme, mülakatta en çok karşılığı olanıdır",
+   "kaynak": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026)",
+   "durum": "eskimis",
+   "bulgu": "Soru örneği ya da dağılımı yayımlanmıyor; sıklık iddiasının dayanağı yok."
+  },
+  {
+   "alinti": "bir indirgemeyi parçalara bölüp paralel çalıştırabilmem tam olarak işlemin birleşmeli olmasına bağlıdır",
+   "kaynak": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/stream/package-summary.html (erişim 23 Aralık 2026)",
+   "durum": "yanlis",
+   "bulgu": "Birleşme, hazır indirgemenin doğru çalışması için istenen yeterli koşul. Çıkarma ve ortalama birleşmeli değil, ikisi de toplamaya çevrilerek paralel yürür."
+  },
+  {
+   "alinti": "İşlem birleşmeliyse listeyi istediğin yerden parçalara bölebilir, parçaları ayrı ayrı işleyip sonuçları birleştirebilirsin",
+   "kaynak": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/stream/package-summary.html ve https://www.mpi-forum.org/docs/mpi-4.1/mpi41-report.pdf, s. 226 ve 235 (erişim 23 Aralık 2026)",
+   "durum": "dogrulandi",
+   "bulgu": "“a op b op c op d == (a op b) op (c op d)”. Eksik koşul: parçalar listedeki sırayla birleştirilmeli; MPI değişmeli olmayan işlemde sırayı sabit tutar."
+  },
+  {
+   "alinti": "Bir işçiye boş bir dilim düştüğünde ne döndüreceği sorusunun cevabı birim elemandır",
+   "kaynak": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/stream/package-summary.html (erişim 23 Aralık 2026)",
+   "durum": "dogrulandi",
+   "bulgu": "“a default result if there are no input elements”. Yazının max için söylediği de tutuyor: Java'nın max() yöntemi boş akışta değer değil OptionalInt döndürür."
+  },
+  {
+   "alinti": "XOR tabanlı eşlik biti (parity), yedekleme disklerindeki kurtarma ve \"aynı şeyle iki kez XOR'la, başladığın yere dön\" numarasının hepsini",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/file-raid.pdf, 38.6 (erişim 23 Aralık 2026)",
+   "durum": "dogrulandi",
+   "bulgu": "Kurtarmanın XOR ile yapıldığı doğru; kaynak kayıp bir biti kalanların XOR'uyla geri bulduğu bir örnek verir. Doğru olmayan ad: bunlar yedekleme diski değil, eşlik tutan disk dizisi."
+  },
+  {
+   "alinti": "eşlik biti ve yedekten kurtarma bu yüzden çalışır",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/file-raid.pdf, 38.6 (erişim 23 Aralık 2026)",
+   "durum": "yanlis",
+   "bulgu": "Yedekten kurtarma XOR'la ilgili değil, kopyadan geri yüklemektir. Eşlik fazlalık ekler ve tek disk kaybını karşılar: “RAID-4 tolerates 1 disk failure and no more.”"
+  },
+  {
+   "alinti": "üzerinde birleşmeli bir ikili işlem tanımlı kümedir",
+   "kaynak": "https://encyclopediaofmath.org/wiki/Semi-group (erişim 23 Aralık 2026)",
+   "durum": "dogrulandi",
+   "bulgu": "“A set with one binary operation satisfying the law of associativity.” Kaynakça'daki alıntı da aynen tutuyor."
+  },
+  {
+   "alinti": "Grup (group), her elemanın tersi de olan monoiddir",
+   "kaynak": "https://discretemath.org/ads/s-algebraic-systems.html (erişim 23 Aralık 2026)",
+   "durum": "dogrulandi",
+   "bulgu": "Tanım 11.2.3 aynı üç koşulu ister: birleşme, birim, ters. Yazının örnekleri kitapla uyumlu: tam sayılarda çarpma grup değil; XOR'un kümelerdeki karşılığı olan simetrik fark gruptur ve her kümenin tersi kendisidir."
+  },
+  {
+   "alinti": "her eleman ikilisinin hem en küçük üst sınırı hem en büyük alt sınırı bulunan kısmi sıralı kümedir",
+   "kaynak": "https://discretemath.org/ads/s-lattices.html (erişim 23 Aralık 2026)",
+   "durum": "dogrulandi",
+   "bulgu": "Tanım 13.2.2: “A lattice is a poset … for which every pair of elements has a greatest lower bound and least upper bound.”"
+  },
+  {
+   "alinti": "en küçük ve en büyük elemanı olan, hem dağılmalı hem tümleyenli bir kafestir",
+   "kaynak": "https://discretemath.org/ads/s-boolean-algebras.html (erişim 23 Aralık 2026)",
+   "durum": "dogrulandi",
+   "bulgu": "Tanım 13.3.8 ile aynı: “a lattice that contains a least element and a greatest element and that is both complemented and distributive”."
+  },
+  {
+   "alinti": "Ders kitabı bunu doğrudan söyler: üç sistem de aynı davranır, yani izomorfiktir",
+   "kaynak": "https://discretemath.org/ads/s-boolean-algebras.html ve https://discretemath.org/ads/s-isomorphisms.html (erişim 23 Aralık 2026)",
+   "durum": "yanlis",
+   "bulgu": "Atıf doğru (Örnek 13.3.9), cümle matematik olarak yanlış: 2 elemanlı ve 8 elemanlı Boolean cebiri arasında eşleme yok. Doğrusu: aynı yasalara uyarlar; sonlu her Boolean cebiri, bir kümenin alt kümeleriyle izomorftur (Teorem 13.4.6), ama hangi küme olduğu değişir."
+  },
+  {
+   "alinti": "sekiz elemanı vardır ve {2, 3, 5} kümesinin güç kümesiyle birebir eşleşir",
+   "kaynak": "https://discretemath.org/ads/s-boolean-algebras.html (erişim 23 Aralık 2026)",
+   "durum": "dogrulandi",
+   "bulgu": "Örnek 13.3.10 aynı örneği verir: “structurally the same as the boolean algebra of subsets of a three element set”. Buradaki eşleşme gerçek bir izomorfizma."
+  },
+  {
+   "alinti": "Devre literatüründe ∨ yerine + ve ∧ yerine · yazılır, tümleyen ise üs işaretiyle gösterilir",
+   "kaynak": "https://discretemath.org/ads/s-logic-design.html ve https://archive.org/stream/bstj35-6-1417/bstj35-6-1417_djvu.txt (erişim 23 Aralık 2026)",
+   "durum": "dogrulandi",
+   "bulgu": "+ ve · kitapta aynen var; kitap tümleyeni üst çizgiyle yazar, McCluskey 1956 üs işareti kullanır. İkisi de yaygın; “ya da üstüne çizgi çekilir” eklenebilir."
+  },
+  {
+   "alinti": "değişken sayısı arttığında sistematik yöntemler kullanılır. Ders kitaplarında bunlar Karnaugh haritası",
+   "kaynak": "https://www.cl.cam.ac.uk/teaching/2122/DigElec/slides/comb_log_min_20.pdf (erişim 23 Aralık 2026)",
+   "durum": "yanlis",
+   "bulgu": "Harita beş altı değişkene kadar elle kullanılır: “not practical beyond 6 variables”. Büyüyünce kullanılan Quine–McCluskey ve programlar. Houston ders notu da haritayı “up to 6 variables” diye sınırlar (https://www2.cs.uh.edu/~jhuang/JCH/LD/chapter4.pdf)."
+  },
+  {
+   "alinti": "\"minimum kapı sayısı\" probleminin var olduğu ve otomatikleştirilebildiğidir",
+   "kaynak": "https://archive.org/stream/bstj35-6-1417/bstj35-6-1417_djvu.txt ve https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.CCC.2020.22 (erişim 23 Aralık 2026)",
+   "durum": "yanlis",
+   "bulgu": "Bu yöntemler en küçük çarpımlar toplamını bulur. Genel devrede en az kapı sorusunun karmaşıklığı açık; çok çıkışlı işlevler için NP-zor olduğu 2020'de rastgele indirgemelerle gösterildi."
+  },
+  {
+   "alinti": "İkisinin adını ve ne yaptığını bilmek, çoğu mülakat için yeterli derinliktir",
+   "kaynak": "https://registration.bogazici.edu.tr/ais/course/7554 (erişim 23 Aralık 2026)",
+   "durum": "eskimis",
+   "bulgu": "Sayısal tasarım yazılı sınavın seçilebilir başlığı ve izlencesinde sadeleştirme alıştırması var."
+  },
+  {
+   "alinti": "13.3 Boolean cebirleri (Tanım 13.3.5 ve üç sistemin izomorfluğu)",
+   "kaynak": "https://discretemath.org/ads/s-boolean-algebras.html (erişim 23 Aralık 2026)",
+   "durum": "eskimis",
+   "bulgu": "Bağlanan 3-14 sürümünde tanım 13.3.8; 13.3.5 artık tümleyeni tek olmayan kafes örneği. Öbür bölüm başlıkları (11.1, 11.2, 11.3, 13.1, 13.2, 13.3, 13.7) ve CC BY-NC-SA lisansı doğru."
+  },
+  {
+   "alinti": "9.6 (Partial Orderings; kafesler), 12. bölüm (Boolean Algebra): 12.1 Boolean fonksiyonları, 12.2 Boolean fonksiyonlarının gösterimi",
+   "kaynak": "https://highered.mheducation.com/sites/0073383090/student_view0/chapter9/extra_examples.html ve aynı sitenin 12. bölüm sayfası (erişim 23 Aralık 2026)",
+   "durum": "dogrulandi",
+   "bulgu": "Yayıncının 7. baskı ek örnekleri aynı numaraları taşıyor: 9.6 Partial Orderings, 12.1 Boolean Functions, 12.2 Representing Boolean Functions, 12.3 Logic Gates. 12.4 o listede yok; 6. baskının içindekilerinde aynı dizinin dördüncüsü “Minimization of Circuits” (11.4; orada bölüm bir numara geride). Bağlantı verilen güncel baskının sayfası ise yalnız bölüm adlarını gösteriyor. Baskıyı yazmak (7. baskı) doğrulamayı kolaylaştırır."
+  }
+ ],
+ "kaliplar": [
+  {
+   "tur": "giris_hatirlatmasi",
+   "yer": "Aynı kuralları paylaşan yapılar, 1. paragraf",
+   "alinti": "Şimdiye kadar birbirinden bağımsız görünen birkaç yapıyla çalıştık",
+   "karar": "Çıksın; yazı bir örnekle açılsın.",
+   "neden": "Önceki yedi yazıyı hatırlatıyor, yeni bir şey göstermiyor. Aynı üç bloğun XOR ve OR özeti (ikisi de 111, yalnız biri kaybolan bloğu geri verebiliyor), işlemin hangi kurala uyduğu sorusunu hatırlatmaya gerek bırakmadan doğuruyor."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Aynı kuralları paylaşan yapılar, 1. paragraf",
+   "alinti": "Bu makalenin iddiası şu: bunların hepsi",
+   "karar": "Çıksın, iddia doğrudan ve düzeltilmiş hâliyle yazılsın.",
+   "neden": "İddiayı duyuruyor; iddianın kendisi de (“aynı birkaç kuralın farklı kılıklarıdır”) düzeltme istiyor."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Aynı kuralları paylaşan yapılar, 2. paragraf",
+   "alinti": "Soyutlama, cevap sayısını azaltmak için değil, doğru soruları elde tutmak içindir",
+   "karar": "Çıksın.",
+   "neden": "Az önce verilen üç sorudan sonra yeni bir bilgi eklemeyen özdeyiş; “cevap sayısını azaltmak” sözünün neyi karşıladığı da belirsiz."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Aynı kuralları paylaşan yapılar, 3. paragraf",
+   "alinti": "Bu aynı zamanda Faz A'nın kapanış makalesi",
+   "karar": "Paragraf çıksın; katalog bilgisi Kaynakça'da zaten var, sınav izlencesi de oraya eklensin.",
+   "neden": "Faz adı serinin iç planı. Okurun ihtiyacı olan kapsam bilgisi (sınavın bağladığı izlencede halka ile homomorfizma da var) burada eksik."
+  },
+  {
+   "tur": "kutu",
+   "yer": "Birleşme neden mühendislik sorusudur, Sesli anlat",
+   "alinti": "Bir yapının grup olduğunu göstermek için neyi denetlersin ve birleşme özelliğinin mühendislikte karşılığı nedir?",
+   "karar": "Çıksın.",
+   "neden": "Omurga, önceki iki bölümü aynı sırayla yineliyor ve iki yanlışı da taşıyor (“tam olarak işlemin birleşmeli olmasına bağlıdır”, “yedekten kurtarma”). Yerine, eşlik örneğinde hangi adımın hangi kuralı kullandığını okurun yanında yürüten bir çözüm daha çok öğretir."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Kısmi sıradan kafese, 1. paragraf",
+   "alinti": "Şimdi ikinci hatta geçiyoruz. Küme makalesinde kısmi sıra (partial order) tanımlanmıştı",
+   "karar": "Bir soruyla değişsin: “Aynı dört soruyu birleşime sor.”",
+   "neden": "Geçişi duyuruyor ama bağı kurmuyor; iki yarının neden aynı yazıda olduğu burada anlatılmalı."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Kısmi sıradan kafese, Şekil 2'den sonra",
+   "alinti": "İki örnek bu tanımı somutlaştırır. Güç kümesi kafesi.",
+   "karar": "Çıksın.",
+   "neden": "Hemen altındaki iki kalın başlık aynı işi yapıyor. Yer, kafes olmayan örneğe kalsın."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Boolean cebiri, 2. paragraf",
+   "alinti": "Tanımın kendisi kuru görünür; asıl mesele bu tanımı sağlayan üç sistemin aynı kurallara uymasıdır",
+   "karar": "Kısalsın: “Bu tanımı sağlayan üç sistemi zaten tanıyorsun” deyip tabloya geç.",
+   "neden": "Okurun sıkılacağını varsayıyor. Fikir (üç sistem, aynı yasalar) kalmalı."
+  },
+  {
+   "tur": "kutu",
+   "yer": "Boolean cebiri, Sesli anlat",
+   "alinti": "Boolean cebiri ile küme cebiri arasındaki karşılığı bir örnekle altmış saniyede anlat",
+   "karar": "Çıksın; içindeki iki parça anlatıya taşınsın.",
+   "neden": "Tabloyu düz yazıyla yineliyor. Taşınacaklar: önermelerde sıranın ne olduğu (şimdi eksik) ve “OR kapısının çıkışının değili girişlerin değillerinin AND'idir” cümlesi; ikincisi tablonun boş kalan devre hücresini dolduruyor."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Devre sadeleştirme, Strateji",
+   "alinti": "Ortak çarpanı dışarı al, tümleyen kuralını uygula, sonra kalan ifadeye",
+   "karar": "Adımlarla birleşsin ya da düzeltilip kalsın.",
+   "neden": "Üç cümle sonra aynı adımlar gerekçesiyle geliyor, üstelik “ters yönde” sözü yanlış adımı gösteriyor."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Mülakatta nasıl görünür, bölümün tamamı",
+   "alinti": "\"Grup nedir?\" → \"Şu yapı grup mu, değilse hangi aksiyom kırılıyor?\" → \"Bunun bir yazılım karşılığı var mı?\"",
+   "karar": "Yazılı sınava göre yeniden kurulsun; sıklık sözleri çıksın.",
+   "neden": "Zincirin yalnız ikinci halkası (“grup mu, değilse hangi aksiyom kırılıyor?”) biçimden bağımsız bir beceri. Üç hata ilgili örneklerin yanında daha iyi öğretir. Kalırsa üç kısa kâğıt işi olsun: kural denetle, kafes sına, ifade kısalt."
+  },
+  {
+   "tur": "sirada_ne_var",
+   "yer": "Sırada ne var, 1. paragraf",
+   "alinti": "Bu makaleyle Faz A kapandı. Artık iddiayı kesin söyleyebiliyor",
+   "karar": "Çıksın.",
+   "neden": "Sekiz yazının becerilerini sayan bir kutlama; yeni bilgi yok, okurun gerçekten yapabildiği de bilinmiyor."
+  },
+  {
+   "tur": "sirada_ne_var",
+   "yer": "Sırada ne var, 2. paragraf",
+   "alinti": "artık \"bu doğru mu?\" değil, \"bu ne kadara mal olur?\" diye soracağız",
+   "karar": "Bir cümleye insin.",
+   "neden": "BOUN 9 tam bu cümleyle açılıyor (“Bu makaleyle soru değişiyor: bu ne kadara mal oluyor?”), arka arkaya iki kez okunuyor. Kalacak bağ: aynı sonucu veren iki hesabın maliyeti farklı olabilir. Üç büyüklük cümlesi BOUN 6'da zaten var."
+  }
+ ],
+ "sekiller": [
+  {
+   "ad": "cebirsel-yapi-merdiveni.svg (Şekil 1 — Yarıgruptan gruba: her basamakta eklenen tek aksiyom)",
+   "ogrettigi": "Kapalı işlem → yarıgrup → monoid → grup sırasını ve her basamakta tek bir kural eklendiğini. Alttaki not değişmenin hiçbir basamakta zorunlu olmadığını söylüyor; bu, metindeki en kolay kaçan bilgi.",
+   "kusur": "İlk basamakta çıkarmanın hangi kümede olduğu yazmıyor, metindeki doğal sayı örneğiyle çelişiyor. Dört basamakta üç ayrı işlem var, aynı yapının nasıl büyüdüğü görünmüyor. “Yarıgrup = + birleşme” eşitlik gibi okunuyor. Yazı taşması yok, okunaklı."
+  },
+  {
+   "ad": "altkume-kafesi.svg (Şekil 2 — Güç kümesi kafesi: en küçük üst sınır birleşim, en büyük alt sınır kesişimdir)",
+   "ogrettigi": "Üç elemanlı kümenin sekiz alt kümesini kapsama sırasıyla dizer; iki elemandan yukarı çıkan yolların {a, b}'de, aşağı inenlerin boş kümede buluştuğunu gösterir. Hasse diyagramının ne olduğunu da ilk kez burada görüyoruz; BOUN 16 buna dayanıyor.",
+   "kusur": "Alt metin tümleyen çiftinin işaretli olduğunu söylüyor, çizimde {b, c} işaretsiz. “Örtme kenarları” metinde yok. Yazı taşması yok, okunaklı; vurgu renkleri birleşim ve kesişim yollarını iyi gösteriyor."
+  }
+ ],
+ "iyi_calisan": [
+  "Dört sorunun her birinde bir sağlayan, bir bozan örnek var: 3 − 5; (8 − 3) − 2 ile 8 − (3 − 2); 2'nin tersi 1/2. Hesaplar doğru, kısa ve yerinde.",
+  "Aynı işlemle basamak değiştiren örnekler: boş diziyi eklemek yarıgrubu monoide çeviriyor, 0'ı çıkarmak doğal sayıları yarıgruba indiriyor, −3 olmadığı için doğal sayılar grup değil. Kuralın kümeye bağlı olduğunu en iyi bunlar gösteriyor.",
+  "Z₅ çözümü dört soruyu sırayla, birer cümle gerekçeyle yanıtlıyor; kâğıda yazılacak cevabın biçimi tam bu. Aynı kümede çarpmaya dönüp 0'ı çıkarma hamlesi de korunmalı.",
+  "“Yapının adını söylemek yetmez; hangi aksiyomun nerede kırıldığını göstermek gerekir” cümlesi yazının en kullanışlı alışkanlığı ve sınavın biçiminden bağımsız.",
+  "Birim elemanın “boş parçanın sonucu” olarak okunması ve en büyüğü bulma ayrımı: birim yok, ama boş olmayan parçalarla yine paralel. Doğru, kaynakla uyumlu ve az yerde anlatılan bir incelik.",
+  "12 ile 30'un bölenleri: aynı tür kafes, biri Boolean cebiri biri değil; adaylar tek tek elenerek gösteriliyor. Eksik olan yalnız nedeni.",
+  "Dört sütunlu karşılık tablosu: üç dili satır satır yan yana koyuyor. Boş ve yarım hücreleri dolunca yazının omurgası olabilir.",
+  "F sadeleştirmesi her adımda kullandığı kuralın adını söylüyor, sonucu doğruluk tablosuyla denetliyor ve kazancı kapı sayısıyla ölçüyor. Alışılmadık adımı (toplamanın çarpmaya dağılması) ayrıca işaret etmesi de iyi.",
+  "Birim eleman ile yutan elemanın ayrılması (çarpmada 1 ve 0) gerçek bir karışıklığı gideriyor.",
+  "Hız ile kapı sayısını ayıran yarım cümle (“hız ise devrenin derinliğine bağlıdır”) doğru ve BOUN 37 ile 41 ona dayanıyor."
+ ],
+ "ozet_notu": {
+  "cekirdek": [
+   "Temel fikir ilk cümlede: bir işlemin hangi kurallara uyduğunu bilmek, onunla ne yapabileceğini bilmektir. Kural işleme tek başına değil, küme ile işleme birlikte aittir.",
+   "Önce kapalılık: sonuç kümede kalmıyorsa öbür soruların sorulacağı bir işlem yoktur.",
+   "Birleşme parantezi serbest bırakır; uzun hesabı sırasını bozmadan parçalara bölebilirsin. Sırayı serbest bırakan ayrı bir kuraldır, değişme.",
+   "Birim eleman boş parçanın cevabıdır, ters eleman adımı geri alır. Birleşmesi olan yapıya yarıgrup, birimi de olana monoid, her elemanının tersi de olana grup denir.",
+   "“Ve” ile “veya”, kesişim ile birleşim, AND ile OR'da ters yoktur; güçleri iki işlemin birbirine dağılmasından ve her elemanın bir tümleyeni olmasından gelir. Bu kurallara uyan yapı Boolean cebiridir.",
+   "Kurallar ortak olduğu için bir kez yapılan kısaltma üç dilde birden geçer: x·y + x·y′ + x′·y = x + y; kümelerde ve önermelerde aynı adımlar.",
+   "Kafes fikri bir iki cümleyle: sıralı bir kümede her ikilinin en küçük ortak üstü ve en büyük ortak altı varsa bunlar iki işlem gibi davranır. 30'un bölenlerinde ekok ile ebob Boolean cebiri kurar; 12'de 2'nin tümleyeni yoktur."
+  ],
+  "ornek": "Üç blok: 101, 110, 100. Hepsini XOR'la özetle, 111 çıkar; OR'la özetle, yine 111 çıkar. İkinci blok kaybolsun. Kalanları XOR özetine eklersen 101 ⊕ 100 ⊕ 111 = 110, blok geri gelir. OR özetinde kayıp blok 110 da olabilir, 010, 011 ya da 111 de. Özetler aynı, fark işlemin uyduğu kuralda: XOR'da her eleman kendisinin tersidir, OR'da ters yok. Aynı bloklar öbür kuralları da gösterir: ilk ikisi 011, üçüncüsü 100, birlikte yine 111; araya giren boş parça 000 sonucu değiştirmez. Bu örnek önce tam metne girmeli. (OSTEP'in benzer örneği 00, 10, 11, 10 → 11'dir; buradaki sayılar ondan ayrı seçildi.) Yer kalırsa ikinci örnek F'nin üç dilde kısaltılması.",
+  "sinir": "Kural o küme ve işlemde sağlanmıyorsa izin de yoktur: ondalık sayıların bilgisayardaki toplaması birleşmeli değildir, 0.1, 0.2 ve 0.3 iki türlü toplanınca farklı çıkar. Birleşmenin olmaması paralel hesabı imkânsız kılmaz: 100 − 1 − … − 7'de çıkarılacakları ayrı ayrı toplayabilirsin. Birleşme sonucu korur, hız sözü vermez. Kısalan ifade her zaman en az kapılı devre değildir: a·b + a·c üç kapı, a·(b + c) iki kapı. Eşlik tek kayıp bloğu geri getirir, iki kayıpta yetmez.",
+  "sonrakine_birak": "Bir hesabın ne kadara mal olduğu, adım sayma ve Big-O (BOUN 9). Karşılaştırılamayan işleri bir sıraya dizmek (BOUN 16). İndirgeme ağacının işi, açıklığı ve hızlanma sınırı (BOUN 24). Kapı sayısı düşerken gecikmenin neden değişmeyebildiği (BOUN 41)."
+ },
+ "engeller": [
+  "Devre büyüklüğünü en aza indirme sorusunun eski kaynağı (Kabanets ve Cai, ECCC TR99-045) 23 Aralık 2026'da site geçici olarak kapalı olduğu için okunamadı; yerine aynı soruyu özetleyen CCC 2020 makalesi (Ilango, Loff, Oliveira) kullanıldı.",
+  "Sınav sayfasının bağladığı CMPE220 ve CMPE142 izlenceleri kayıt sisteminde “taslak” durumunda; içerikleri değişebilir. Yazar, metne almadan önce iki sayfaya yeniden bakmalı."
+ ]
+}

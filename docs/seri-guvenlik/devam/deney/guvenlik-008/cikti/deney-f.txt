@@ -1,0 +1,54 @@
+başlangıç main: 4021fbd Merge remote-tracking branch 'origin/feature/fatura-kdv-oran'
+=== F1 main geri sarılıp zorla gönderilir; bu arada a main'i çekmiştir
+a main: 4021fbd Merge remote-tracking branch 'origin/feature/fatura-kdv-oran'
+ + 4021fbd...ac8d84d main -> main (forced update)
+uzak main: ac8d84d fatura: PDF şablonu ve KDV satırı
+ + 4021fbd...ac8d84d main       -> origin/main  (forced update)
+Already up to date.
+## main...origin/main [ahead 3]
+   ac8d84d..6486bb4  main -> main
+push: 0
+uzak main'de: 6486bb4 belge: başka iş|4021fbd Merge remote-tracking branch 'origin/feature/fatura-kdv-oran'|ac8d84d fatura: PDF şablonu ve KDV satırı|
+kdv testi uzak main'de mi: fatura/kdv.test.ts fatura/pdf.ts 
+=== F2 aynı durumda revert ile: a çekmiş, sonra gönderiyor
+ delete mode 100644 fatura/kdv.test.ts
+   a87a8cd..cba7d4e  main -> main
+uzak main fatura/: fatura/pdf.ts 
+=== F3 -m vermeden revert
+error: commit 4021fbd2ca19c8f8432549e63cbd56b9db1269ac is a merge but no -m option was given.
+fatal: revert failed
+çıkış 128
+=== F4 revert commit'inin kendi farkı
+--- a/fatura/kdv.test.ts
++++ /dev/null
+-test("KDV oran bazında", () => {});
+--- a/fatura/pdf.ts
++++ b/fatura/pdf.ts
+-export const kdv = "oran-bazinda";
++export const kdv = "toplam";
+=== F5 dal üstüne düzeltme eklenir, revert geri alınmadan birleştirilir
+ fatura/yuvarla.ts | 1 +
+ 1 file changed, 1 insertion(+)
+ create mode 100644 fatura/yuvarla.ts
+main'de fatura/: pdf.ts yuvarla.ts  | kdv: "toplam"
+=== F6 dal baştan yazılır (rebase --no-ff), revert geri alınmadan birleştirilir
+32bbc61 fatura: KDV için test
+f4c7c12 fatura: KDV satırını oran bazında göster
+ac8d84d fatura: PDF şablonu ve KDV satırı
+ fatura/kdv.test.ts | 1 +
+ fatura/pdf.ts      | 2 +-
+ 2 files changed, 2 insertions(+), 1 deletion(-)
+ create mode 100644 fatura/kdv.test.ts
+main'de fatura/: kdv.test.ts pdf.ts  | kdv: "oran-bazinda"
+=== F7 dal güncel main'in üstünde baştan yazılıp düzeltilir; ayrıca revert'ün revert'ü yapılır
+[main 6efebe4] Reapply "Merge remote-tracking branch 'origin/feature/fatura-kdv-oran'"
+CONFLICT (add/add): Merge conflict in fatura/kdv.test.ts
+Auto-merging fatura/pdf.ts
+CONFLICT (content): Merge conflict in fatura/pdf.ts
+Automatic merge failed; fix conflicts and then commit the result.
+çıkış 1
+--- revert'ün revert'ü olmadan:
+ fatura/pdf.ts      | 2 +-
+ 2 files changed, 2 insertions(+), 1 deletion(-)
+ create mode 100644 fatura/kdv.test.ts
+BITTI

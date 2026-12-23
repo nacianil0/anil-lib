@@ -1,0 +1,959 @@
+{
+ "seri": "boun",
+ "sira": 13,
+ "slug": "heap-ve-oncelik-kuyrugu",
+ "fikir": "Durmadan yalnız en küçük isteniyorsa bütün öğeleri sıralı tutmak gerekmez; her ebeveynin çocuklarından büyük olmaması yeter. Bu gevşek kural en küçüğü kökte tutar ve aynı ağaç şekline çok sayıda yerleşim sığdırır, bu yüzden ağaç işaretçisiz bir dizide durabilir ve bozulan yer tek bir kök–yaprak yolunda onarılır.",
+ "gecersiz_kilan": "En öndekinden başka bir şey istendiğinde geçmez: verilen bir anahtarı bulmak, sıradakini bulmak, hepsini sırayla gezmek, iki değer arasını ya da en büyüğü istemek. Kural yalnız ebeveyn ile çocuğu bağlar; aranandan küçük bir düğümde iki alt ağacın hiçbiri elenemez, arama bütün düğümlere bakabilir.",
+ "soru": "Durmadan en küçüğü isteyen bir iş için ne kadar sıra tutmak yeter ve bu kadar az sıra neden bir dizide, logaritmik onarımla korunabilir?",
+ "cevap": "Her ebeveynin çocuklarından büyük olmaması yeter; o zaman en küçük köktedir. Öğeler tam ikili ağaç şeklinde bir dizide durur, yükseklik ⌊log₂ n⌋ olur. Ekleme ve en küçüğü alma yalnız bir kök–yaprak yolunu onarır; hazır bir diziyi heap yapmak en kötü durumda bile n'den az yer değiştirir.",
+ "terimler": [
+  {
+   "terim": "öncelik kuyruğu (priority queue)",
+   "is": "Öğeleri geliş sırasına göre değil anahtarına göre veren arayüz: kur, ekle, en küçüğe bak, en küçüğü al. Ne istendiğini söyler, nasıl saklandığını söylemez.",
+   "kritik": true
+  },
+  {
+   "terim": "min-heap özelliği (min-heap property)",
+   "is": "Her düğümün anahtarı çocuklarınınkinden küçük ya da eşittir. Kökün en küçük olması bu kuralın sonucudur; kardeşler arasında bir şey söylemez.",
+   "kritik": true
+  },
+  {
+   "terim": "tam ikili ağaç (complete binary tree)",
+   "is": "Son seviyesi dışında bütün seviyeleri dolu, son seviyesi soldan sağa boşluksuz ağaç. Hem yüksekliği ⌊log₂ n⌋'de tutar hem diziye boşluksuz sığar.",
+   "kritik": true
+  },
+  {
+   "terim": "indis formülleri (dizide duran ağaç)",
+   "is": "Kök 0. hücrede; sol çocuk 2i + 1, sağ çocuk 2i + 2, ebeveyn ⌊(i − 1)/2⌋. Saklanan işaretçinin yerine hesap koyar.",
+   "kritik": true
+  },
+  {
+   "terim": "yukarı sızdırma (sift-up, swim)",
+   "is": "Sona eklenen öğeyi ebeveyninden küçük olduğu sürece yukarı taşır; eklemenin onarımıdır.",
+   "kritik": true
+  },
+  {
+   "terim": "aşağı sızdırma (sift-down, sink)",
+   "is": "Büyük kalan öğeyi, iki çocuğunun küçüğüyle yer değiştirerek indirir; almanın ve kurmanın onarımıdır.",
+   "kritik": true
+  },
+  {
+   "terim": "heap kurma (build-heap)",
+   "is": "Hazır diziyi ağaç sayıp sondan başa her düğümü aşağı sızdırmak. Toplam iş derinliklerin değil yüksekliklerin toplamıdır, bu yüzden doğrusaldır.",
+   "kritik": true
+  },
+  {
+   "terim": "öncelik kuyruğu sıralaması (priority queue sort)",
+   "is": "Hepsini ekleyip hepsini sırayla almak. Alttaki temsile göre seçmeli sıralama, eklemeli sıralama ya da heapsort çıkar.",
+   "kritik": true
+  },
+  {
+   "terim": "heapsort",
+   "is": "Heap kurup n kez en uçtakini alan sıralama. Çıkan öğe aynı dizinin sonuna yazıldığı için ek bellek istemez.",
+   "kritik": true
+  },
+  {
+   "terim": "max-heap",
+   "is": "Aynı kuralın ters yönü: ebeveyn çocuklarından büyük ya da eşit. Artan biten heapsort bunu kullanır.",
+   "kritik": false
+  },
+  {
+   "terim": "yerinde çalışma (in-place)",
+   "is": "Girdinin durduğu dizi dışında yalnız sabit bellek kullanmak. Tablosu ve karşılaştırması BOUN 15'te.",
+   "kritik": false
+  },
+  {
+   "terim": "kararlı sıralama (stable)",
+   "is": "Eşit anahtarlı öğeleri geldikleri sırada bırakmak; heapsort bunu sağlamaz.",
+   "kritik": false
+  },
+  {
+   "terim": "d-yollu heap",
+   "is": "Her düğümün d çocuğu olan heap: yükseklik azalır, ekleme ucuzlar, almada bakılacak çocuk sayısı artar.",
+   "kritik": false
+  }
+ ],
+ "dayandigi_terimler": [
+  {
+   "terim": "arayüz ve temsil ayrımı, dinamik dizi, amortize maliyet",
+   "nerede": "BOUN 10"
+  },
+  {
+   "terim": "yığın (stack), kuyruk (FIFO) ve heap adının ayrılması",
+   "nerede": "BOUN 10"
+  },
+  {
+   "terim": "bitişik bellek, indisten adres hesaplama, işaretçi",
+   "nerede": "BOUN 10"
+  },
+  {
+   "terim": "ikili ağaç, kök, ebeveyn, çocuk, yaprak, derinlik, yükseklik",
+   "nerede": "BOUN 11"
+  },
+  {
+   "terim": "ikili arama ağacının değişmezi, sıralı dolaşma, ardıl ve öncül",
+   "nerede": "BOUN 11"
+  },
+  {
+   "terim": "dengeli arama ağacı, dönüş, blok tabanlı arama yapısı",
+   "nerede": "BOUN 12"
+  },
+  {
+   "terim": "tümevarım, tümevarım hipotezi, yapısal tümevarım",
+   "nerede": "BOUN 4"
+  },
+  {
+   "terim": "logaritmik, doğrusal ve karesel büyüme, O gösterimi, en kötü durum",
+   "nerede": "BOUN 9"
+  },
+  {
+   "terim": "güvercin yuvası ilkesi, kova, çakışma",
+   "nerede": "BOUN 6"
+  },
+  {
+   "terim": "⌊ ⌋ (taban) işareti",
+   "nerede": "acilmamis (seride ilk kez burada geçiyor, sözle açıklanmıyor)"
+  },
+  {
+   "terim": "seçmeli ve eklemeli sıralama",
+   "nerede": "acilmamis (ilk kez burada geçiyor, BOUN 15'te anlatılıyor)"
+  },
+  {
+   "terim": "aralık sorgusu",
+   "nerede": "acilmamis (BOUN 1'de yalnız adı geçiyor, somut kullanımı BOUN 39'daki indekste)"
+  },
+  {
+   "terim": "dallanma çarpanı",
+   "nerede": "acilmamis (BOUN 12'de yalnız İngilizce listede “branching factor”; sözle BOUN 14'te)"
+  },
+  {
+   "terim": "işletim sistemi çekirdeği, süreç zamanlama",
+   "nerede": "acilmamis (BOUN 27 ve 28; burada yalnız kullanım örneği)"
+  },
+  {
+   "terim": "yönlendirici, kesikli olay benzetimi",
+   "nerede": "acilmamis (yalnız kullanım örneği; birer yan cümle yeter)"
+  },
+  {
+   "terim": "bir serinin sayıya yakınsaması",
+   "nerede": "acilmamis (sayarak kurulan sınır gelirse gerekmez)"
+  }
+ ],
+ "gonderme_yapanlar": [
+  {
+   "yazi": "BOUN 1 (Bilimsel Mülakat)",
+   "ne_ariyor": "Faz B için “Her yapı bir maliyet tablosuyla birlikte gelir” diyor.",
+   "korunacak_yer": "Bu yazıda tablo yok; “Elimizdeki yapılarla ne kadar iyi yapabiliriz?” bölümüne eklenirse söz tutulur."
+  },
+  {
+   "yazi": "BOUN 10 (Diziler, Bağlı Listeler, Yığın ve Kuyruk)",
+   "ne_ariyor": "“öncelik kuyruğunu gerçekleştiren ağaç yapısına, karışıklık olmasın diye kendi makalesinde heap adıyla devam edeceğiz” diyerek ad ayrımını buraya bırakıyor.",
+   "korunacak_yer": "Girişteki terim uyarısı: yığın = stack, heap = öncelik kuyruğunun ağacı. “Mülakat İngilizce yürüyeceği için” gerekçesi iki yazıda da var, birlikte değişsin."
+  },
+  {
+   "yazi": "BOUN 12 (Dengeli Arama)",
+   "ne_ariyor": "Kapanışı bu yazının fikrini önceden kuruyor: tam sıralama gereğinden fazla iş, en küçüğe sabit zamanda bakmak, işaretçisiz tek dizi, indis aritmetiği.",
+   "korunacak_yer": "“Değişmezi zayıflatmak: heap özelliği” ile “Tam ikili ağaç ve dizinin geri dönüşü”. Oradaki “arama ağacının değişmezini bilinçli olarak zayıflatarak” sözü buradaki düzeltmeyle birlikte değişmeli."
+  },
+  {
+   "yazi": "BOUN 14 (Hashing)",
+   "ne_ariyor": "Kapanışında “önceki makalede kurduğumuz heap'ten çıkan heapsort” diyerek sıralama yazısına geçiyor. Açılışı da bu yazının son paragrafıyla aynı soruyu soruyor: “çakışma olunca ne yapıyoruz ve maliyeti ne?”",
+   "korunacak_yer": "Heapsort bölümü. Çakışma sorusu BOUN 14'te kalsın, buradan çıksın."
+  },
+  {
+   "yazi": "BOUN 15 (Sıralama Algoritmaları)",
+   "ne_ariyor": "“Öncelik kuyruğu sıralaması deseni”ni, seçmeli ve eklemeli sıralamanın bu desenden çıktığını, heapsort'un adımlarını, yerinde çalışmasını, kararsızlığını ve 2n log₂ n sınırını kurulmuş sayıyor.",
+   "korunacak_yer": "“Öncelik kuyruğu sıralaması” adı ve Heapsort bölümü. Orada iki kez geçen “önceki makalede” sözü yanlış yazıyı gösteriyor: BOUN 15'in öncesi BOUN 14. Bellek erişimi hakkında iki yazı çelişiyor (bosluklar)."
+  },
+  {
+   "yazi": "BOUN 16 (Graf Temsilleri, BFS ve DFS)",
+   "ne_ariyor": "“Heap tam sıralamadan vazgeçip ‘en küçüğü ver’ işlemini ucuzlattı” diyor ve ağırlıklı graflarda bu yapıya gönderiyor.",
+   "korunacak_yer": "Giriş ile “Değişmezi zayıflatmak”: vazgeçilen şeyin tam sıra olduğu. O cümle doğru kurulmuş, düzeltme ona uysun."
+  },
+  {
+   "yazi": "BOUN 21 (Açgözlü Algoritmalar)",
+   "ne_ariyor": "Huffman kodunda her adımda en seyrek iki simgeyi çekmek için “heap makalesinde kurduğumuz arayüz”.",
+   "korunacak_yer": "Arayüz tablosu, özellikle ekle ve en küçüğü al."
+  },
+  {
+   "yazi": "BOUN 22 ve BOUN 23 (Dinamik Programlama; MST ve En Kısa Yollar)",
+   "ne_ariyor": "“Heap makalesinin ödenmemiş azalt_anahtar borcu” ve “bir işlemi bilinçli olarak dışarıda bırakmıştık” diyorlar. BOUN 23 ayrıca yukarı sızdırmayı ve heap'te aramanın doğrusal olduğunu kullanıyor.",
+   "korunacak_yer": "Bu yazıda böyle bir cümle yok: korunacak değil, eklenecek yer. Arayüz tablosunun altına tek cümle gelmeli (bosluklar)."
+  },
+  {
+   "yazi": "BOUN 24 (Alt Sınırlar)",
+   "ne_ariyor": "“d-yollu heap de aynı takasın başka yüzleridir” derken dallanma arttıkça yüksekliğin düştüğünü.",
+   "korunacak_yer": "d-yollu heap notu; mülakat bölümü değişse de gövdede kalsın."
+  },
+  {
+   "yazi": "BOUN 27 ve BOUN 28 (Süreçler; CPU Zamanlama)",
+   "ne_ariyor": "BOUN 27: “heap makalesinde kurduğumuz öncelik kuyruğu, öncelikli çizelgelemenin doğal veri yapısı olarak geri dönecek”. BOUN 28: “sırasız dizide ekleme ucuz, en küçüğü çekmek pahalı; sıralı dizide tersi”.",
+   "korunacak_yer": "Arayüz tablosu ve “Elimizdeki yapılarla ne kadar iyi yapabiliriz?” bölümünün ilk iki maddesi. Dizinin yönü düzelirken karşıtlık aynı kalsın."
+  },
+  {
+   "yazi": "BOUN 38 (C ve Bellek)",
+   "ne_ariyor": "“heap sözcüğü bu seride öncelik kuyruğu makalesinde bir veri yapısının adı olarak yerleşti”.",
+   "korunacak_yer": "Girişteki terim uyarısı. Bellek bölgesi anlamı buraya eklenirse BOUN 27'den önce söylenmiş olur."
+  },
+  {
+   "yazi": "BOUN 41 (Kapanış)",
+   "ne_ariyor": "“Öncelik kuyruğu makalesinde ‘ikili olmak zorunda değil’ demiş, örneğini bırakmıştım” diyor ve d = 2, 4, 16 için sayıları orada veriyor.",
+   "korunacak_yer": "d-yollu heap notu ve sayılı örneğin burada verilmediği. Kısa bir sayı eklenirse sayım farkı belirtilsin: BOUN 41 seviye başına son karşılaştırmayı katmıyor (19, 30, 75)."
+  }
+ ],
+ "gondermeler": [
+  {
+   "hedef": "BOUN 11 ve 12 (önceki iki makale)",
+   "ne_ariyor": "“Bu anahtar burada mı ve komşuları kim?” sorusunun cevabı: sıralı değişmez, dengeleme, yüksekliğe bağlı işlemler",
+   "hedefte": "var",
+   "not": "BOUN 12'nin kapanışı aynı soruyu aynı sözlerle kuruyor; ikisinden biri yeter."
+  },
+  {
+   "hedef": "BOUN 10 (temel yapılar makalesi)",
+   "ne_ariyor": "Yığın sözcüğünün stack için ayrılması, arayüz–temsil ayrımı, sona eklemenin amortize sabit olması, bağlı listenin işaretçi maliyeti",
+   "hedefte": "var",
+   "not": "Dördü de orada, aynı adlarla."
+  },
+  {
+   "hedef": "BOUN 10 (temel yapılar makalesi)",
+   "ne_ariyor": "“İndis aritmetiğinin ta kendisi”",
+   "hedefte": "kismen",
+   "not": "Orada indisten adres hesaplanıyor (taban + indis × eleman boyutu), burada indisten komşunun indisi. Aynı şey değil, art arda kullanılıyorlar."
+  },
+  {
+   "hedef": "BOUN 4 (tümevarım makalesi)",
+   "ne_ariyor": "“Yapısal tümevarım refleksi”",
+   "hedefte": "kismen",
+   "not": "Yapısal tümevarım orada var, ama buradaki ispat o değil: doğal sayı olan derinlik farkı üzerinde yürüyor."
+  },
+  {
+   "hedef": "BOUN 11 (ağaçlar)",
+   "ne_ariyor": "Sıralı dolaşmanın doğruluğunun “aynı refleksle” ispatlanmış olması",
+   "hedefte": "var",
+   "not": "O ispat gerçekten yapısal (sol ve sağ alt ağaç üzerinde); buradaki ispatla aynı yöntem değil."
+  },
+  {
+   "hedef": "BOUN 11 (ağaçlar)",
+   "ne_ariyor": "Arama ağacında şeklin anahtarların değerleriyle zorlandığı",
+   "hedefte": "yok",
+   "not": "Tersi var: Şekil 2 aynı yedi anahtarı iki ayrı ekleme sırasıyla iki ayrı şekilde gösteriyor."
+  },
+  {
+   "hedef": "BOUN 12 (dengeli arama)",
+   "ne_ariyor": "Dönüşlerle satın alınan yükseklik garantisi",
+   "hedefte": "var",
+   "not": "“Dengeli arama ağacında dönüşlerle satın aldığımız garantiyi burada tanım gereği alıyoruz” cümlesi doğru ve iyi bir bağ."
+  },
+  {
+   "hedef": "BOUN 12 (blok tabanlı arama yapıları)",
+   "ne_ariyor": "Dallanma çarpanı tartışması",
+   "hedefte": "kismen",
+   "not": "Tartışma var, ama orada pahalı olan blok okumak; heap'te sayılan karşılaştırma. Terimin Türkçesi orada geçmiyor."
+  },
+  {
+   "hedef": "BOUN 6 (sayma makalesi)",
+   "ne_ariyor": "Anahtar uzayı kova sayısından büyükse çakışmanın kaçınılmaz olması",
+   "hedefte": "var",
+   "not": "Aynı gönderme BOUN 14'ün ilk cümlesinde de var; burada gerekmiyor."
+  },
+  {
+   "hedef": "BOUN 10 (maliyet tablosu)",
+   "ne_ariyor": "“Hâlâ boş” olan sırasız arama hücresi",
+   "hedefte": "var",
+   "not": "Satır boş değil, üç sütunda da n yazıyor. Söz, “hiçbir yapıda doğrusaldan iyi değil” demek istiyor."
+  },
+  {
+   "hedef": "BOUN 14 (sıradaki makale)",
+   "ne_ariyor": "Anahtardan adres hesaplama, çakışma ve maliyeti",
+   "hedefte": "var",
+   "not": "Orada da “karşılaştırmayı bırakıp” deniyor, ama bulunan hücrede anahtar yine karşılaştırılıyor; buradaki “tamamen” fazla."
+  },
+  {
+   "hedef": "BOUN 15 (sıralama makalesi)",
+   "ne_ariyor": "En kötü durumda n log n'nin her algoritmanın veremediği bir garanti olması",
+   "hedefte": "var",
+   "not": "Tabloda hızlı sıralama en kötü durumda n², heapsort n log n."
+  },
+  {
+   "hedef": "BOUN 16 ve 23 (ilerideki graf algoritmaları)",
+   "ne_ariyor": "Öncelik kuyruğunun graf algoritmalarındaki kullanımı",
+   "hedefte": "var",
+   "not": "BOUN 16 ağırlıklı graflarda bu yapıya gönderiyor; Prim ve Dijkstra BOUN 23'te bu arayüzü, bir de azalt_anahtar'ı kullanıyor."
+  }
+ ],
+ "bosluklar": [
+  {
+   "tur": "yanlis_iddia",
+   "onem": "yuksek",
+   "yer": "Tam ikili ağaç ve dizinin geri dönüşü, 2. paragraf",
+   "alinti": "Arama ağacında şekil, anahtarların değerleri tarafından zorlanır — 5'i nereye koyacağın serbest değildir.",
+   "sorun": "Ters söylenmiş. Arama ağacında serbest olan şekildir: aynı anahtarlar çok sayıda ağaca dizilebilir. Zorlanan, şekil seçildikten sonra her anahtarın yeridir. Okur bu cümleden arama ağacının neden diziye konmadığını ve gevşek kuralın ne kazandırdığını yanlış öğrenir. BOUN 11'in Şekil 2'si de aynı yedi anahtarı iki ayrı şekilde gösteriyor.",
+   "kanit": "Kodla sayıldı: 7 farklı anahtar 429 ayrı arama ağacı şekline girer. Şekil tam ikili ağaca sabitlenince arama ağacı kuralına uyan 1 yerleşim kalır ([4, 2, 6, 1, 3, 5, 7]), heap kuralına uyan 80. Şekli koruyarak 8 eklenince arama ağacı [5, 3, 7, 2, 4, 6, 8, 1] olur, eski yedi hücrenin yedisi de değişir; 1023 anahtarda 1023'ü. Heap'te aynı ekleme en çok bir yolu değiştirir (8 öğede üç yer değiştirme).",
+   "oneri": "Cümlenin yerine: “Arama ağacında da tam ikili şekli seçebilirsin, ama o zaman her anahtarın yeri bellidir: 1'den 7'ye kadar sayılar bu şekle tek biçimde yerleşir, 8'i eklediğinde yedisi de yer değiştirir. Heap kuralı aynı şekle 80 yerleşim kabul eder; yeni öğeyi sona koyup tek bir yolu düzeltmek yeter.” Yazının ana fikri bu karşılaştırmadan kurulabilir, özet de aynı sayıları kullanabilir."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "yuksek",
+   "yer": "Değişmezi zayıflatmak: heap özelliği, 1. ve 2. paragraf (aynı söz kart özetinde ve BOUN 12'nin kapanışında)",
+   "alinti": "Heap bu sözü çok daha küçüğüyle değiştirir.",
+   "sorun": "Zayıflatılan kural yanlış yerden alınıyor. Zayıflatılmış bir kural, eskisine uyan her şeyi kabul eder; heap kuralı ise arama ağaçlarının neredeyse hiçbirini kabul etmez. Kökü 2, çocukları 1 ve 3 olan ağaç arama ağacıdır ama heap değildir. Okur “heap gevşek bir arama ağacıdır” diye öğrenir. Zayıflatılan şey tam sıradır.",
+   "kanit": "Üç anahtarın tam ikili şekle 6 yerleşimi sayıldı: arama ağacına uyan (2, 1, 3), heap'e uyan (1, 2, 3) ve (1, 3, 2); ortak yerleşim yok. Yedi anahtarın 429 arama ağacından yalnız biri (hep sağa inen zincir) min-heap'tir. Buna karşılık artan sıralı her dizi min-heap'tir; Sedgewick & Wayne 2.4 aynı soruyu azalan dizi ve max-heap için sorup evet diyor (https://algs4.cs.princeton.edu/24pq/, erişim 23 Aralık 2026). CLRS 12.1-2'nin resmî çözümü de ikisini yan yana, iki ayrı kural olarak veriyor.",
+   "oneri": "Karşılaştırmayı tam sıraya bağla: “Sıralı dizi her öğenin yerini bütün ötekilere göre söyler. Heap yalnız ebeveyn ile çocuğunu bağlar. Artan her dizi bir min-heap'tir; tersi doğru değildir: [1, 3, 2]. Arama ağacının kuralı ise başka bir kuraldır: kökü 2, çocukları 1 ve 3 olan ağaç arama ağacıdır, heap değildir.” Sezginin sayı yanı doğru (aynı şekle 1'e karşı 80 yerleşim) ve kullanılabilir; yanlış olan “arama ağacının gevşetilmiş hâli” sözü. H2 başlığı bu anlamla doğru kalır. Kart özeti (“Arama ağacının değişmezini bilinçli olarak zayıflatan yapı”) ile BOUN 12'nin kapanışı da birlikte düzelsin."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "yuksek",
+   "yer": "Heap kurmak: n log n mi, n mi?, 4. paragraf (aynı dayanak ikinci Sesli anlat kutusunda)",
+   "alinti": "Bir milyon elemanda aynı işi yapan iki yol arasında on sekiz kat fark var ve fark, hangi büyüklüğün toplandığından geliyor.",
+   "sorun": "On sekiz, iki en kötü durum toplamının oranıdır: girdi büyükten küçüğe sıralıysa ve yalnız yer değiştirmeler sayılırsa çıkar. Cümle koşulsuz olduğu için okur, sondan başa kurmanın her zaman on sekiz kat hızlı olduğunu öğrenir. Karşılaştırma sayısında aynı girdide bile fark dokuz kattır; rastgele girdide iki yol birbirine yaklaşır.",
+   "kanit": "n = 10⁶ için iki yol da çalıştırıldı (yer değiştirme / karşılaştırma). Azalan girdi: tek tek 17.951.445 / 17.951.445, sondan başa 999.988 / 1.999.974; oran 17,95 ve 8,98. Rastgele girdi, tek deneme: 1.292.982 / 2.292.968 ve 747.633 / 1.885.076; oran 1,73 ve 1,22. Artan girdide ikisi de hiç yer değiştirmez. Sedgewick & Wayne 2.4'ün alıştırma notu, LaMarca ve Ladner'e dayanarak, heap önbelleğe sığmayınca tek tek eklemenin daha hızlı olabildiğini söylüyor (https://algs4.cs.princeton.edu/24pq/, erişim 23 Aralık 2026).",
+   "oneri": "“En kötü girdide, yani büyükten küçüğe sıralı bir dizide, tek tek ekleme 17.951.445, sondan başa kurma 999.988 yer değiştirir: yaklaşık on sekiz kat. Rastgele girdide fark iki katın altına iner, çünkü eklenen öğe ortalamada bir iki basamak çıkıp durur. Değişmeyen şey en kötü durumdaki büyümedir: biri n log n, öteki n.” Kutudaki “tek tek eklersem her ekleme düğümün derinliği kadar iş yapar” cümlesi yaşarsa ona da “en kötü durumda” eklensin."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "yuksek",
+   "yer": "Mülakatta nasıl görünür (bölümün tamamı, başlığıyla birlikte)",
+   "alinti": "Heap neredeyse hiç \"heap anlat\" diye sorulmaz; bir tasarım sorusunun içinden çıkar. Standart takip zinciri şudur",
+   "sorun": "Bölüm, karşısında art arda soru soran biri olan bir sınavı anlatıyor. Yüksek lisansın bilim sınavı yazılı; takip sorusu soran kimse yok. “Neredeyse hiç sorulmaz” sözünün kaynağı da yok ve okuru ters yöne hazırlıyor: yazılı bir soru doğrudan kâğıtta heap kurmayı, eklemeyi ya da almayı isteyebilir.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026): bütün adaylar yazılı sınava giriyor, 12 sorunun 6'sı çözülüyor, “Data Structures and Algorithms” ileri konular arasında. Sözlü yalnız doktorada, yazılıyı geçene (https://cmpe.bogazici.edu.tr/graduate/phd-program/). Örnek soru yayımlanmıyor. CMPE250 izlencesinde 7. haftanın konusu “Priority Queues” (https://registration.bogazici.edu.tr/ais/course/1336; kayıt “taslak”).",
+   "oneri": "Bölümün yaklaşık üçte ikisi konu bilgisi olarak yaşar. Üç soru, yazılı bir cevabın iskeletidir ve “Ne zaman heap seçilir” paragrafı olarak kalabilir: hangi işlem isteniyor, neden tam sıra tutulmuyor, bu yapı neyi yapamıyor. Heap'in yapamadıkları, iki uçlu istek, d-yollu heap ve yeniden boyutlandırma ilgili bölümlere taşınsın; üç sık hata birer cümlelik nedenle kalsın. Görüşmeciyi, takip zincirini ve “hazırda dursun”u anlatan cümleler çıksın. Boşalan yere kâğıtta çözülecek bir problem gelsin: [8, 5, 6, 3, 9, 2, 7, 1] dizisini sondan başa heap yap, sonra iki kez en küçüğü al. Çözümü kodla denendi: [1, 3, 2, 5, 9, 6, 7, 8], sonra [2, 3, 6, 5, 9, 8, 7], sonra [3, 5, 6, 7, 9, 8]. Başlık bugünkü sınavı yanlış anlattığı için değişebilir (ör. “Ne zaman seçilir, neyi yapamaz”); değişirse kayıt geçişi koşulsun."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Tam sıralamaya ihtiyacın olmadığı zaman, 2. paragraf; Heapsort, 1. paragraf",
+   "alinti": "Tam sıralamayı korumak bu iş için **gereğinden fazla iş yapmaktır** ve fazladan yapılan her iş bir maliyettir.",
+   "sorun": "Kazancın ne zaman doğduğu söylenmiyor. Aynı yazı sonunda bütün öğeleri çekerek diziyi sıralıyor ve n log n ödüyor; okur “hani tam sıralamadan ucuzdu?” diye kalır. Heap işi yok etmez, erteler: yalnız çektiğin kadarını ödersin.",
+   "kanit": "n = 10⁶ rastgele öğeyle çalıştırıldı: kurma 1.882.155 karşılaştırma, en küçük on öğeyi almak 380 karşılaştırma daha. Bütün öğeler alınınca toplam 36.793.648. Karşılaştırmayla tam sıralama en kötü durumda en az log₂(10⁶!) ≈ 18.488.885 karşılaştırma ister (BOUN 15'in alt sınırından).",
+   "oneri": "Heapsort'un başına: “Heap sıralama işini yok etmez, erteler. Bir milyon öğeden en küçük onunu istiyorsan kurma en çok iki milyon, on alma en çok 380 karşılaştırma ister. Hepsini çekersen sıralamış olursun ve n log n ödersin.” Girişte yarım cümle yeter: hepsi aynı anda istenmiyorsa."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Arayüz: öncelik kuyruğu, tablo",
+   "alinti": "İstediğimiz arayüzün adı **öncelik kuyruğudur (priority queue)** ve dört işlemi vardır",
+   "sorun": "BOUN 22 ve 23, bu yazının azalt_anahtar işlemini “bilinçli olarak dışarıda bıraktığını” söylüyor; burada böyle bir cümle yok. Geri dönen okur sözü edilen borcu bulamaz. “Dört işlemi vardır” da arayüzü kapalı gösteriyor.",
+   "kanit": "Yazıda “azalt” yalnız heapsort'taki “sınırını bir azaltırsan” içinde geçiyor, “decrease” hiç yok. BOUN 23: “bir işlemi bilinçli olarak dışarıda bırakmıştık: azalt_anahtar (decrease-key)”. BOUN 28 de arayüzden “bir işin önceliğini değiştir” bekliyor.",
+   "oneri": "Tablonun altına: “Bir işlemi dışarıda bırakıyorum: içerideki bir öğenin anahtarını küçültmek (azalt_anahtar, decrease-key). Zor olan sızdırmak değil, öğenin hangi hücrede durduğunu bilmektir; bunu en kısa yollar yazısında çözeceğiz.” “Dört işlemi vardır” yerine “bize dört işlem yeter”."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "orta",
+   "yer": "Tam sıralamaya ihtiyacın olmadığı zaman, terim uyarısı",
+   "alinti": "Mülakat İngilizce yürüyeceği için ikisini zaten ayrı adlarla söyleyebilmen gerekiyor",
+   "sorun": "Yüksek lisansta sözlü görüşme kalktı, gerekçe düşüyor. Uyarının kendisi gerekli ama iki eksiği var: bölümün kendi Türkçe ders tanımı bu yapıya “yığın (heap)” diyor, program çalışırken bellek alınan bölgenin adı da heap.",
+   "kanit": "MS sayfası (https://cmpe.bogazici.edu.tr/graduate/ms-program/, erişim 23 Aralık 2026) yazılı sınavı ve eğitimin İngilizce olduğunu söylüyor, sınavın dilini söylemiyor. CMPE250 izlencesinin Türkçe tanımında “yığın (heap) yapıları”, 7. haftada “Öncelikli Kuyruk” yazıyor (https://registration.bogazici.edu.tr/ais/course/1336). Bellek bölgesi anlamı BOUN 27 ve 32'de uyarısız, BOUN 38'de uyarıyla geçiyor.",
+   "oneri": "“Türkçede yığın hem stack hem heap için kullanılır; bölümün ders tanımında da bu yapı ‘yığın (heap)’, arayüzü ‘öncelikli kuyruk’ diye geçer. Bu seride yığın yalnız stack'tir, bu yapıya heap diyoruz. Çalışan bir programın bellek aldığı bölgeye de heap denir; ikisi yalnız ad paylaşır.” BOUN 10'daki aynı gerekçe de birlikte değişsin."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Elimizdeki yapılarla ne kadar iyi yapabiliriz?, Sıralı dizi",
+   "alinti": "Eklemek doğru yere sokmaktır: doğrusal. En küçüğü almak bir uçtan almaktır: sabit.",
+   "sorun": "Hangi uç olduğu söylenmiyor. “Sıralı dizi” denince akla küçükten büyüğe sıra gelir; o düzende en küçük baştadır ve baştan silmek bütün öğeleri kaydırır, yani doğrusaldır. Sabit maliyet ancak dizi büyükten küçüğe tutulursa çıkar.",
+   "kanit": "BOUN 10'un tablosunda dizi ve dinamik dizi için “başa ekleme ve baştan silme” n. Sedgewick & Wayne 2.4 ile MIT 6.006 Lecture 8 en büyüğü istediği için artan dizi tutuyor ve sondan alıyor; en küçük için karşılığı azalan dizidir.",
+   "oneri": "“Büyükten küçüğe sıralı dizi. Eklemek doğru yere sokmaktır: doğrusal. En küçük sondadır, sondan almak sabit.” BOUN 28 bu karşıtlığı kullandığı için sıralı–sırasız karşıtlığı aynen kalsın."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "orta",
+   "yer": "Elimizdeki yapılarla ne kadar iyi yapabiliriz?, öncelik kuyruğu sıralaması",
+   "alinti": "İki tanıdık karesel algoritma, aynı deseni farklı temsillerle çalıştırmanın sonucu.",
+   "sorun": "İkisi de seride ilk kez burada geçiyor, tanıtılmaları iki yazı sonra. Okur gözlemin ne söylediğini göremez. Karesel olmalarının nedeni de yarım: bir işlemin doğrusal olması yetmez, o işlem n kez yapıldığı için toplam karesel olur; eklemeli sıralamada bu yalnız en kötü durum için geçerlidir.",
+   "kanit": "Seride “seçmeli sıralama” ve “eklemeli sıralama” BOUN 1–12'de geçmiyor (arandı); tanımları BOUN 15'te. BOUN 15 eklemeli sıralamanın neredeyse sıralı dizide doğrusala yaklaştığını da söylüyor.",
+   "oneri": "“Her turda kalanların en küçüğünü arayıp yerine koymaya seçmeli sıralama, her yeni öğeyi sıralı kısımdaki yerine sokmaya eklemeli sıralama denir. İkisi de n tur döner ve en kötü durumda turların her birinde n'ye varan öğeye bakar; toplam bu yüzden karesel.”"
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Elimizdeki yapılarla ne kadar iyi yapabiliriz?, son paragraf",
+   "alinti": "Aradığımız şey, iki işlemin **ikisinin de** logaritmik olduğu ama dengeli arama ağacından daha basit",
+   "sorun": "Hedefin neden logaritma olduğu söylenmiyor; dengeli arama ağacı ikisini de zaten logaritmik yapıyor. Okur iki soruyla kalır: ikisi birden neden sabit olamaz, heap ağaca göre tam olarak ne kazandırır? Karşılaştırma dört paragrafa dağıldığı için bir bakışta da görülmüyor. BOUN 1 bu fazda her yapının maliyet tablosuyla geleceğini söylüyor, burada tablo yok.",
+   "kanit": "İkisi de sabit olsaydı n ekleme ve n alma, karşılaştırmayla doğrusal sürede sıralama yapardı; BOUN 15'in n log n alt sınırı buna izin vermez. Sedgewick & Wayne 2.4'ün bir alıştırması aynı akıl yürütmeyle iki işlemin birden log log n düzeyine inemeyeceğini gösteriyor. MIT 6.006 Lecture 8 dört yapının maliyetlerini tabloyla veriyor.",
+   "oneri": "“İkisi birden sabit olamaz: n öğeyi ekleyip n kez en küçüğü almak sıralamaktır ve sıralama yazısı bunun karşılaştırmayla doğrusal sürede yapılamayacağını gösterecek. Arama ağacına göre kazanç başka yerde: işaretçi yok, kurma n.” Bölüm sonuna tablo (kur / ekle / en küçüğü al): sırasız dizi n / 1 amortize / n; büyükten küçüğe sıralı dizi n log n / n / 1; dengeli arama ağacı n log n / log n / log n; heap n / log n / log n (dizi büyürse amortize)."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Değişmezi zayıflatmak: heap özelliği, ispattan sonraki paragraf",
+   "alinti": "Bu tam olarak tümevarım makalesindeki yapısal tümevarım refleksidir",
+   "sorun": "Üstteki ispat yapısal tümevarım değil. Ağacın kuruluşu üzerinde değil, derinlik farkı d üzerinde, yani doğal sayılar üzerinde yürüyor. Okur iki yöntemi aynı sayar ve yazdığı ispata yanlış ad verir.",
+   "kanit": "İspatın kendi sözleri: d = derinlik(j) − derinlik(i), taban d = 0, adım d − 1'den d'ye. MIT 6.006 Lecture 8'deki ispat da d üzerinde. BOUN 4 yapısal tümevarımı kurma kuralları üzerinden tanımlıyor; BOUN 11'deki sıralı dolaşma ispatı gerçekten sol ve sağ alt ağaç üzerinde kuruluyor.",
+   "oneri": "“Bu, doğal sayılar üzerinde sıradan bir tümevarımdır; saydığımız şey j'nin i'den kaç seviye aşağıda olduğudur.” Yapısal sürüm istenirse iki cümle yeter: “İki alt ağacın da kökü kendi ağacının en küçüğü olsun. Ağacın kökü bu iki kökten büyük değildir, demek ki hepsinden büyük değildir.” Arama ağacındaki ispatla “aynı” sözü yalnız bu sürüm için doğru."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Mülakatta nasıl görünür, 2. paragraf; ilk Sesli anlat kutusunun son cümleleri",
+   "alinti": "heap'te verilen bir anahtarı aramak doğrusaldır, ardıl ve öncül yoktur, sıralı gezinme yoktur, aralık sorgusu yoktur.",
+   "sorun": "Yapının sınırı yalnız sayılıyor, nedeni hiçbir yerde kurulmuyor. Okur ağaç görünce arama yolunun da logaritmik olacağını düşünür; yazının kendisi bunu sık yapılan hata diye anıyor ama hatayı doğuran sezgiyi çözmüyor.",
+   "kanit": "Şekil 1'in heap'inde 6 aranırsa yedi düğümün yedisine bakılır (1, 3, 7, 4, 2, 9, 5). Aynı anahtarların tam ikili arama ağacında ([4, 2, 7, 1, 3, 5, 9]) üç düğüm yeter: 4, 7, 5. İkisi de kodla sayıldı. CLRS 12.1-2'nin çözümü (https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/11599/selected-solutions.pdf) nedeni söylüyor: heap kuralı sıradaki anahtarın hangi alt ağaçta olduğunu belirtmez; heap'ten doğrusal sürede sıralı çıktı alınabilseydi, doğrusal kurmayla birlikte doğrusal sürede sıralama çıkardı.",
+   "oneri": "Sınırı ispatın hemen ardına al ve örnekle kur: “Aradığın anahtar düğümdekinden büyükse iki alt ağaçta da olabilir; kural sağ ile sol arasında bir şey söylemez. Şekil 1'de 6'yı ararsan yedi düğümün yedisine bakarsın, aynı sayıların tam ikili arama ağacında üçüne.” Ardıl, sıralı gezinme ve iki değer arası aynı nedene bağlansın."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Tam ikili ağaç ve dizinin geri dönüşü, indis formülleri",
+   "alinti": "Kök 0. hücrededir ve komşuları **hesaplanır**, saklanmaz",
+   "sorun": "Üç formül gerekçesiz veriliyor; çocuğun ne zaman bulunmadığı ve kökün ebeveyni olmadığı da söylenmiyor. Formülü ezberleyen okur, kökü 1. hücreye koyan bir kaynakta yanlış hücreye bakar; dersin kitabı tam da öyle yapıyor.",
+   "kanit": "Türetme: seviye sırasında i'den önce i düğüm yazılır; onların 2i çocuğu ve kök, i'nin sol çocuğundan önce gelir, yeri bu yüzden 2i + 1'dir. 300 düğüme kadar bütün ağaçlarda denendi. Kökü 1'e koyanlar: Sedgewick & Wayne 2.4 (çocuklar 2k ve 2k + 1) ve Weiss'in kodu (https://users.cs.fiu.edu/~weiss/dsaajava3/code/BinaryHeap.java, erişim 23 Aralık 2026: çocuk hole * 2, ebeveyn hole / 2). CMPE250 izlencesinin tek kitabı Weiss (https://registration.bogazici.edu.tr/ais/course/1336).",
+   "oneri": "Listeden sonra: “i'den önce i düğüm var; onların 2i çocuğu ve kök, i'nin sol çocuğundan önce yazılır. Sol çocuk bu yüzden 2i + 1'dedir. 2i + 1 ≥ n ise çocuk yoktur; kökün ebeveyni yoktur.” Ardından: “Kökü 1. hücreye koyan kitaplarda, dersin kitabı Weiss'te de, formüller 2i, 2i + 1 ve ⌊i/2⌋ olur; sorunun hangi düzeni kullandığına bak.” Weiss kaynakçaya eklenebilir."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Tam ikili ağaç ve dizinin geri dönüşü, indis listesinden sonraki paragraf",
+   "alinti": "Üstelik veri bitişik bellekte durduğu için erişim de dostçadır.",
+   "sorun": "Bitişik durmak, hücreler art arda okunuyorsa işe yarar. Sızdırma indisi her adımda ikiye katlar (0, 1, 3, 7, 15, …); ilk birkaç adımdan sonra her adım uzak bir yere düşer. BOUN 15 aynı yapı için tersini söylüyor: “bellek erişim deseni dağınık olduğu için pratikte hızlı sıralamadan yavaş çalışır”.",
+   "kanit": "Sayıldı (8 baytlık anahtar, 64 baytlık önbellek satırı, n = 10⁶, 20.000 rastgele yol): bir kök–yaprak yolunda ortalama 39 hücreye bakılır ve 22 ayrı satıra dokunulur; 39 hücre art arda dursa 5 satır yeterdi. Sedgewick & Wayne 2.4'ün alıştırma notları da büyük heap'te önbelleği belirleyici sayıyor (https://algs4.cs.princeton.edu/24pq/, erişim 23 Aralık 2026).",
+   "oneri": "Kazancı doğru yere bağla: “Arama ağacının düğümü en az iki çocuk işaretçisi taşır; heap hiç taşımaz.” Erişim ayrı cümle olsun: “Bedeli de var: sızdırma indisi her adımda ikiye katlar, büyük bir heap'te adımların çoğu bellekte uzak yerlere düşer.” Böylece BOUN 15'le çelişki kapanır."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Tam ikili ağaç ve dizinin geri dönüşü, yükseklik paragrafı",
+   "alinti": "n düğümlü tam bir ağacın yüksekliği tam olarak ⌊log₂ n⌋'dir.",
+   "sorun": "“En fazla 2^d düğüm” yalnız bir yönü verir: ağaç bundan alçak olamaz. “Tam olarak” diyebilmek için öteki yön de gerekir ve söylenmiyor: son seviyede en az bir düğüm vardır, ağaç bu yüzden daha yüksek de olamaz.",
+   "kanit": "Son seviyenin üstünde 2^h − 1, son seviyede 1 ile 2^h arası düğüm var: 2^h ≤ n ≤ 2^(h+1) − 1. CLRS 6.1-1 ve 6.1-2'nin resmî çözümleri aynı yolu izliyor (https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/11599/selected-solutions.pdf, s. 6-1). BOUN 11 yalnız n ≤ 2^(h+1) − 1 yönünü ispatladı.",
+   "oneri": "“Son seviyenin üstü doludur ve orada 2^h − 1 düğüm vardır; son seviye en az bir, en çok 2^h düğüm ekler. Demek ki n, 2^h ile 2^(h+1) − 1 arasındadır ve h = ⌊log₂ n⌋ olur.” MIT 6.006 Lecture 8 aynı yerde ⌈lg n⌉ yazıyor; n = 7'de yükseklik 2 olduğu için yazının taban işareti doğru, kaynağa uydurulmasın."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "İki onarım yordamı, Yukarı sızdırma",
+   "alinti": "Bir düğümün anahtarı ebeveynininkinden küçükse ikisinin yerini değiştir ve aynı denetimi ebeveynde tekrarla",
+   "sorun": "Aşağı sızdırmada neden küçük çocuğun seçildiği anlatılıyor; yukarı sızdırmada aynı soru açık kalıyor: yer değiştirince kardeşle ilişki neden bozulmuyor? Okur yalnız ebeveyne bakmanın neden yettiğini ve yol bitince ağacın gerçekten heap olduğunu gerekçelendiremez.",
+   "kanit": "x yeni gelen, p ebeveyni, s kardeşi olsun. Önceden p ≤ s idi, yer değiştirmenin nedeni x < p; sonuçta x < p ≤ s. Aşağı inen p, yeni çocuklarının da atasıydı, onlardan büyük değildir. Kural artık yalnız x ile bir üstteki arasında bozuk olabilir. Sedgewick & Wayne 2.4 kardeşi açıkça söylüyor; MIT 6.006 Lecture 8 aynı şeyi değişmez olarak veriyor: tek kusur, taşınan öğe ile ataları arasında olabilir.",
+   "oneri": "“Kardeşe bakmana gerek yoktur: eski ebeveyn ondan büyük değildi, yeni gelen eski ebeveynden de küçük. Kural bozuksa artık yalnız yeni gelen ile bir üstteki arasında bozuktur.” İzdeki 0 ile gösterilebilir: 0 ile 3 yer değiştirince 4, 0'ın çocuğu olur; 0 < 3 ≤ 4."
+  },
+  {
+   "tur": "kod_kusuru",
+   "onem": "orta",
+   "yer": "İki onarım yordamı (bölümün tamamı; örnek yer: alma izinin sonu)",
+   "alinti": "Yeni konumunda 5'in tek çocuğu 9'dur ve 9 > 5, durulur.",
+   "sorun": "Yordamlar yalnız sözle anlatılıyor, yazıda kod bloğu yok. Kodda kolay atlanan üç denetim söylenmeden geçiyor: sol çocuk var mı, sağ çocuk var mı, köke varıldı mı. Bu izde 5'in sağ çocuğu 6. hücrede olurdu ve altı öğelik dizide öyle bir hücre yok.",
+   "kanit": "Ekle, al, kur ve iki sızdırmayı içeren kısa bir Python kodu yazılıp 20.000 rastgele dizide denendi (boş dizi ve eşit anahtarlar dahil), hata çıkmadı. Kök denetimi unutulunca [1, 2] heap'ine 0 eklemek [1, 2, 0] veriyor: Python'da (0 − 1) // 2 = −1 son hücreyi gösterir. Serinin başka yazılarında kod bloğu var (ör. BOUN 19); CMPE250 izlencesinin çıktılarından biri de yapıları gerçekleştirmek.",
+   "oneri": "Yaklaşık 15 satırlık sözde kod ekle. aşağı(a, i, n): küçük = 2i + 1; küçük ≥ n ise dur; sağ çocuk varsa ve daha küçükse küçük = 2i + 2; a[i] ≤ a[küçük] ise dur; yer değiştir, küçük'ten sürdür. yukarı(a, i): i > 0 ve a[i] < a[⌊(i − 1)/2⌋] oldukça yer değiştir ve ebeveyne geç. kur(a): i = ⌊n/2⌋ − 1'den 0'a kadar aşağı(a, i, n). Yanına tek cümle: “Üç denetimin her biri bir hatayı önler: olmayan sol çocuk, olmayan sağ çocuk, kökün olmayan ebeveyni.”"
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Heap kurmak: n log n mi, n mi?, 2. paragraf",
+   "alinti": "Bir düğüme sıra geldiğinde iki çocuğunun alt ağaçları zaten birer heap'tir, dolayısıyla tek bir aşağı sızdırma o alt ağacı heap yapmaya yeter.",
+   "sorun": "Yazının en beklenmedik sonucu örneksiz. Ekleme ve almanın izi var, kurmanın yok; hangi hücreden başlanacağı da yazmıyor. Okur yöntemi kâğıtta uygulayamaz ve iki yolun farkını küçük bir dizide göremez.",
+   "kanit": "[7, 6, 5, 4, 3, 2, 1] üzerinde çalıştırıldı. Sondan başa: 2. hücre [7, 6, 1, 4, 3, 2, 5], 1. hücre [7, 3, 1, 4, 6, 2, 5], 0. hücre [1, 3, 2, 4, 6, 7, 5]; toplam 4 yer değiştirme. Tek tek ekleme: [1, 4, 2, 7, 5, 6, 3], toplam 10. Yedi öğenin 5040 sırasının hiçbirinde tek tek ekleme daha az yer değiştirmedi. İlk hücre ⌊n/2⌋ − 1; CLRS'nin resmî Python kodu ile Weiss'in kodu da aynı düğümden başlıyor. CLRS Problem 6-1'in çözümü de iki yolun farklı heap verebildiğini gösteriyor.",
+   "oneri": "İzi metne koy ve iki cümleyle bitir: “Dört yer değiştirmeye karşı on. Aynı yedi sayıdan iki ayrı heap çıktı, ikisi de geçerli.” Başlangıcı da söyle: “Yaprakların indirilecek yeri yoktur, bu yüzden ⌊n/2⌋ − 1 numaralı hücreden başlanır.”"
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Heap kurmak: n log n mi, n mi?, 3. paragraf",
+   "alinti": "parantezdeki seri 1'e yakınsar, yani toplam iş n'yi aşmaz.",
+   "sorun": "İki adım atlanmış. Serinin neden 1'e yakınsadığı söylenmiyor. “En fazla yaklaşık n/2^(h+1)” de bir üst sınır değil: doğru sayım yukarı yuvarlanır ve yuvarlamalar toplanınca “n'yi aşmaz” bu hesaptan çıkmaz. Sonuç doğru, gösterilen yol onu vermiyor.",
+   "kanit": "n = 3'te yaprak sayısı 2, n/2 ise 1,5. Doğru sınır ⌈n/2^(h+1)⌉ (n < 400 için sayıldı; Sedgewick & Wayne 2.4'ün çözümü de tavanlı). Serisiz yol: yüksekliği en az k olan düğüm sayısı tam ⌊n/2^k⌋'dir (n < 400 için sayıldı) ve her düğüm yüksekliği kadar kez sayılır. 1000 için 500 + 250 + 125 + 62 + 31 + 15 + 7 + 3 + 1 = 994.",
+   "oneri": "Seriyi sayımla değiştir: “En az bir adım inebilen düğümler n/2'den, en az iki adım inebilenler n/4'ten, en az üç adım inebilenler n/8'den çok değildir. Hepsini toplarsan n/2 + n/4 + n/8 + ⋯ kalır; bu da n'den küçüktür.” Ardından 1000 örneği. “n eksi ikili yazımındaki 1 sayısı” özdeşliği doğru ama gerekçesiz; bu sayım gelince gerekmez."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Heap kurmak: n log n mi, n mi?, son paragraf (aynı söz ikinci Sesli anlat kutusunda)",
+   "alinti": "burada ise her aşağı sızdırma zaten kendi düğümünün yüksekliği kadar iş yapar ve biz yalnızca **toplamı daha sıkı hesaplıyoruz**.",
+   "sorun": "Ayrım kurulmuyor: dinamik dizide de pahalı ve ucuz işlemler toplanıyordu. Farkı yapan, sözün neye verildiği. Amortize sınır bir işlem dizisine söz verir; burada söz tek bir kurma çağrısına veriliyor. Son cümledeki “muhasebe hilesi” de BOUN 10'la çelişiyor; orada amortize maliyet en kötü işlem dizisi için geçerli bir muhasebe sonucu.",
+   "kanit": "BOUN 10: “garanti tek işlem için değil, işlem dizisi içindir” ve “en kötü işlem dizisi için bile geçerli bir muhasebe sonucudur”. MIT 6.006 Lecture 8 iki toplamı da doğrudan en kötü durumdaki yer değiştirme sayısı olarak veriyor.",
+   "oneri": "“Amortize sınır bir işlem dizisine söz verir: tek bir ekleme pahalı olabilir, n eklemenin toplamı olmaz. Burada işlem tektir: diziyi bir kez kurarsın ve bu tek işlem en kötü girdide bile n'den az yer değiştirir.” Son cümle “Bir ortalama değil, her girdi için geçerli bir üst sınırdır” diye bitsin."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Heapsort, 2. paragraf",
+   "alinti": "çıkarılan öğeler dizinin arkasında sıralı bir kuyruk oluşturur. Bir max-heap ile yapıldığında dizi artan sırada biter.",
+   "sorun": "Yazı baştan beri min-heap kullanırken burada max-heap'e geçiyor ve nedenini söylemiyor; bölümde iz de yok. Elindeki min-heap ile deneyen okur azalan bir dizi bulur ve yanlış yaptığını sanır. “Kuyruk” sözü de, kuyruk olmadığı baştan söylenen bir yapıda dizinin son kısmı için kullanılıyor.",
+   "kanit": "Şekil 1'in min-heap'iyle çalıştırıldı (çubuk, heap'in bittiği yer): [2, 3, 5, 7, 4, 9 | 1], [3, 4, 5, 7, 9 | 2, 1], …, sonuç [9, 7, 5, 4, 3, 2, 1]. Max-heap ile aynı yöntem artan bitiyor.",
+   "oneri": "“Çıkan öğe her seferinde sona yazılır. Dizi artan bitsin istiyorsan sona önce en büyük gelmeli, yani max-heap kurarsın. Şekil 1'deki min-heap'le yaparsan dizi azalan biter.” İki ara adımı çubukla göster. “Sıralı bir kuyruk” yerine “sıralı bir bölüm”."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Heapsort, 3. paragraf",
+   "alinti": "yer değiştirmeler uzak hücreler arasında yapılır ve eşit anahtarlı öğelerin göreli sırası korunmaz.",
+   "sorun": "Uzaklık gerekçe değil: sıranın bozulduğunu göstermez, yalnız olabileceğini sezdirir. En küçük örnekte yer değiştiren hücreler komşu. “Kararlı” sözcüğü de seride ilk kez burada geçiyor ve tanımı gerekçenin içinde kalıyor.",
+   "kanit": "Kodla: [2a, 2b] zaten max-heap'tir; kök sona gider ve sonuç [2b, 2a] olur. Önce gelen 2a sonra çıktı.",
+   "oneri": "“Kararlı bir sıralama, eşit anahtarlı öğeleri geldikleri sırada bırakır. Heapsort bırakmaz: [2a, 2b] zaten bir heap'tir, kök sona gider, sonuç [2b, 2a] olur.” Ne zaman önemli olduğu BOUN 15'e kalsın."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Mülakatta nasıl görünür, 2. paragrafın sonu",
+   "alinti": "tek bir heap yetmez; iki uçlu yapılar ya da iki heap'in eşlenmesi konuşulur.",
+   "sorun": "Neden yetmediği söylenmiyor, çözüm yerine iki ad sayılıyor. Okur min-heap'te en büyüğün nerede olduğunu ve onu bulmanın ne tuttuğunu bilmiyor.",
+   "kanit": "Min-heap'te en büyük anahtar her zaman bir yaprakta bulunur, çünkü çocuğu olan bir düğümün çocuğu ondan küçük değildir. Yaprakların sırası yok ve sayıları ⌈n/2⌉: bir milyon öğede 500.000 hücre. Sedgewick & Wayne 2.4'ün bir alıştırması iki uca da bakmayı sabit, ekleme ve almayı logaritmik yapan iki heap'li düzeni soruyor.",
+   "oneri": "Sınır paragrafına taşı: “Min-heap'te en büyük, yapraklardan biridir; yaprakların sırası olmadığı için dizinin yarısına bakarsın. İki uç birden sık isteniyorsa dengeli arama ağacı yeter: ikisini de logaritmik sürede verir.” İki heap'i eşlemek tek cümlelik ek olarak kalabilir."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Değişmezi zayıflatmak: heap özelliği, ispattan sonraki paragrafın sonu",
+   "alinti": "Mülakatta \"heap'in kökü neden en küçüktür?\" sorusuna \"çünkü öyle tanımlı\" demek zayıf bir cevaptır",
+   "sorun": "Uyarı doğru ama bir görüşme sahnesine bağlı ve neden zayıf olduğu söylenmiyor: tanım kökten hiç söz etmez.",
+   "kanit": "Yüksek lisans sınavı yazılı (https://cmpe.bogazici.edu.tr/graduate/ms-program/, erişim 23 Aralık 2026). Yazının kendi tanımı yalnız ebeveyn ile çocuğu bağlıyor.",
+   "oneri": "“Kökün en küçük olması tanımın parçası değildir; tanım yalnız ebeveyn ile çocuğu söyler. En küçük olduğunu bu kısa tümevarım gösterir.”"
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Elimizdeki yapılarla ne kadar iyi yapabiliriz?, ilk cümle",
+   "alinti": "Yeni bir yapı icat etmeden önce eldekilerle deneyelim — mülakatta da doğru sıra budur.",
+   "sorun": "İkinci yarı kalkmış sınav biçimini varsayıyor ve dayanaksız bir öğüt veriyor.",
+   "kanit": "MS sayfası sözlüyü değil yazılı sınavı anlatıyor (https://cmpe.bogazici.edu.tr/graduate/ms-program/, erişim 23 Aralık 2026).",
+   "oneri": "“Yeni bir yapı kurmadan önce eldekilerin bu işi kaça yaptığına bakalım.”"
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Tam ikili ağaç ve dizinin geri dönüşü, Şekil 1'den sonraki paragraf",
+   "alinti": "Bu, mülakatta en sık düzeltilen kavram yanılgısıdır.",
+   "sorun": "Hem eskimiş hem kaynaksız: sıklık için ölçüm yok. Yanılgıyı çözecek neden de yazılmıyor.",
+   "kanit": "Şekil 1'deki heap'in sıralı dolaşması 7, 3, 4, 1, 9, 2, 5 (kodla). 2 ile 7 arası farklı anahtarlı bütün tam heap'ler sayıldı, artan çıkan dolaşma yok: sıralı dolaşma sol çocuğu kökten önce okur, sol çocuk ise kökten küçük değildir.",
+   "oneri": "“Sıralı dolaşması da artan çıkmaz: sol çocuğu kökten önce okursun, oysa kök ondan büyük değildir. Bu heap'te sonuç 7, 3, 4, 1, 9, 2, 5.”"
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Heap kurmak: n log n mi, n mi?, son paragrafın ilk cümlesi",
+   "alinti": "Burada bir ayrımı temiz tutmak gerekiyor, çünkü mülakatta karıştırılır.",
+   "sorun": "Gerekçesi kalkmış sınav biçimi; ayrımın kendisi hakkında bir şey söylemiyor.",
+   "kanit": "MS sayfası sözlüyü değil yazılı sınavı anlatıyor (https://cmpe.bogazici.edu.tr/graduate/ms-program/, erişim 23 Aralık 2026).",
+   "oneri": "Çıksın; paragraf doğrudan “Bu amortize bir sonuç değildir” ile başlasın."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Heapsort, 3. paragrafın ilk cümlesi",
+   "alinti": "İki not, mülakat için kritik. Birincisi, heapsort **kararlı değildir**",
+   "sorun": "Önemi sınav sahnesine bağlıyor. İki özelliğin neden önemli olduğu (sıra korunmaz, garanti var) zaten ardından geliyor.",
+   "kanit": "MS sayfası sözlüyü değil yazılı sınavı anlatıyor (https://cmpe.bogazici.edu.tr/graduate/ms-program/, erişim 23 Aralık 2026).",
+   "oneri": "Giriş sözü çıksın; paragraf kararlılığın tanımıyla başlasın."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Mülakatta nasıl görünür, 2. ve 3. paragraf",
+   "alinti": "Üçüncü soru cevabın kalitesini ölçer ve sınırı **kendin** söylemelisin … Sorulabilecek iki ek ayrıntı hazırda dursun.",
+   "sorun": "İki cümle de karşıda soru soran birini varsayıyor ve konu hakkında bir şey söylemiyor.",
+   "kanit": "MS sayfası sözlüyü değil yazılı sınavı anlatıyor (https://cmpe.bogazici.edu.tr/graduate/ms-program/, erişim 23 Aralık 2026).",
+   "oneri": "İlki: “Bir yapıyı seçtiğini yazarken neyi yapamadığını da yaz.” İkincisi çıksın; d-yollu heap “İki onarım yordamı”nın sonuna, yeniden boyutlandırma notu “Ekleme” paragrafına taşınsın."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Mülakatta nasıl görünür, son paragraf",
+   "alinti": "İngilizce karşılıklar hazır olmalıdır: *priority queue*, *heap*, *min-heap*",
+   "sorun": "“Hazır olmalı” sözlü görüşmeye bağlı. Liste de terimlerin çoğunu ikinci kez sayıyor.",
+   "kanit": "Listedeki on dört addan on ikisi metinde daha önce, tanıtıldığı yerde geçiyor; yalnız build-heap ve stable ilk kez burada (arandı).",
+   "oneri": "build-heap “Heap kurmak” bölümüne, stable “kararlı” sözcüğünün yanına yazılsın, liste çıksın. Kalacaksa gerekçesi dersin dilinin ve kitabının İngilizce olması olsun."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Tam ikili ağaç ve dizinin geri dönüşü ile Heapsort'un sonundaki iki Sesli anlat kutusu",
+   "alinti": "bu fark neyi ucuzlatır? Doksan saniyede anlat. … heap kurmak neden doğrusal zamanda mümkün? Altmış saniyede açıkla.",
+   "sorun": "Süreler sözlü cevap biçiminden geliyor; yazılı sınavda karşılığı yok.",
+   "kanit": "MS sayfası sözlüyü değil yazılı sınavı anlatıyor (https://cmpe.bogazici.edu.tr/graduate/ms-program/, erişim 23 Aralık 2026).",
+   "oneri": "Kutular kalkınca süreler de gider. Sorulardan ilki yazılı alıştırma olarak yaşayabilir: “Arama ağacı ile heap'in kuralını yaz ve her birinin neyi ucuzlattığını aynı yedi sayıyla göster.”"
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "dusuk",
+   "yer": "İki onarım yordamı, Ekleme",
+   "alinti": "Dizinin sonuna eklemek dinamik dizide amortize sabittir, sızdırma logaritmiktir; toplam logaritmik.",
+   "sorun": "Terimlerden biri amortize olunca toplam da amortizedir. Cümle, tek bir ekleme için garanti veriyormuş gibi bitiyor; düzeltmesi ancak mülakat bölümünün sonunda geliyor.",
+   "kanit": "Dizinin büyüdüğü eklemede n öğe kopyalanır (BOUN 10). Sedgewick & Wayne 2.4 de yeniden boyutlandırma varsa sınırların amortize olduğunu söylüyor.",
+   "oneri": "“… toplam logaritmik. Dizi büyüdüğünde bütün öğeler kopyalandığı için bu, amortize bir sınırdır; yeri baştan ayrılmış dizide her ekleme için geçerlidir.” Mülakat bölümündeki yeniden boyutlandırma notu da böylece yerini bulur."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "İki onarım yordamı, En küçüğü alma",
+   "alinti": "En küçük köktedir ama dizinin ortasından hücre silmek pahalıdır; ucuz olan sondan silmektir.",
+   "sorun": "Kök dizinin ortasında değil, başında. Tek engel maliyet de değil: baştan silip kaydırmak bütün ebeveyn–çocuk ilişkilerini değiştirir.",
+   "kanit": "Şekil 1'de 1 silinip kalanlar birer sola kaydırılırsa [3, 2, 7, 4, 9, 5] çıkar; 3'ün çocuğu 2 olduğu için heap değildir (kodla denetlendi).",
+   "oneri": "“En küçük dizinin başındadır. Baştan silip kaydırmak hem doğrusaldır hem ağacı bozar: [3, 2, 7, 4, 9, 5] heap değildir. Ucuz olan sondan silmektir.”"
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "dusuk",
+   "yer": "İlk Sesli anlat kutusu; Mülakatta nasıl görünür",
+   "alinti": "Verilen bir anahtarı aramayı, ardılı bulmayı, sıralı gezinmeyi ve aralık sorgusunu ucuzlatmaz",
+   "sorun": "“Aralık sorgusu” açıklanmadan kullanılıyor. Ardıl ve sıralı dolaşma BOUN 11'de var, bu yok.",
+   "kanit": "Seride arandı: BOUN 1'de yalnız adı geçiyor, somut kullanımı BOUN 39'daki indekste.",
+   "oneri": "“iki değer arasındaki bütün anahtarları listelemeyi (aralık sorgusu)”."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "dusuk",
+   "yer": "Tam ikili ağaç ve dizinin geri dönüşü, indis formülleri",
+   "alinti": "ebeveyn(i) = ⌊(i − 1) / 2⌋",
+   "sorun": "⌊ ⌋ işareti seride ilk kez burada ve açıklaması yok. Neden yuvarlandığı da söylenmiyor.",
+   "kanit": "BOUN 1–12'de ⌊ geçmiyor (arandı); BOUN 11'de ⌈ ⌉ var, o da açıklamasız.",
+   "oneri": "“⌊x⌋, x'i aşmayan en büyük tam sayıdır. Aşağı yuvarlamak iki kardeşi aynı ebeveyne götürür: 5 için ⌊4/2⌋ = 2, 6 için ⌊5/2⌋ = 2.”"
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Tam ikili ağaç ve dizinin geri dönüşü, indis listesinden sonra",
+   "alinti": "Bu, temel yapılar makalesindeki indis aritmetiğinin ta kendisidir",
+   "sorun": "Aynı hesap değil: orada indisten bellek adresi, burada indisten komşunun indisi bulunuyor. İkisi art arda kullanıldığı için bağ doğru, “ta kendisi” yanlış.",
+   "kanit": "BOUN 10: “taban adres artı i çarpı eleman boyutu”.",
+   "oneri": "“Önce komşunun indisini hesaplarsın (2i + 1), sonra dizi o indisin adresini bulur. İkisi de sabit süredir, işaretçi gerekmez.”"
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "dusuk",
+   "yer": "Mülakatta nasıl görünür, d-yollu heap notu",
+   "alinti": "Bu, blok tabanlı arama yapılarındaki dallanma çarpanı tartışmasının aynısıdır.",
+   "sorun": "Takas benzer, aynı değil. Blok tabanlı aramada pahalı olan blok okumaktır, blok içindeki karşılaştırma ucuzdur ve büyük d kazanır. Heap'te sayılan karşılaştırmadır; d büyüdükçe alma pahalanır.",
+   "kanit": "n = 10⁶ (kodla): d = 2'de yükseklik 19, alma en çok 38 karşılaştırma; d = 4'te 10 ve 40; d = 16'da 5 ve 80. BOUN 12: “Bloğun içindeki hesap, blok taşımanın yanında ihmal edilecek kadar ucuzdur”.",
+   "oneri": "“Blok tabanlı aramadakine benzer bir takas: orada d'yi blok boyutu seçer, burada eklemelerin ve almaların sayısı.” Sayılı örnek BOUN 41'de kalsın."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "dusuk",
+   "yer": "Heapsort, 2. paragrafın ilk cümlesi",
+   "alinti": "Heapsort'un ayırt edici özelliği **yerinde (in-place)** çalışmasıdır.",
+   "sorun": "Yerinde çalışmak onu ayırmıyor; aynı yazıda adı geçen seçmeli ve eklemeli sıralama da yerinde çalışır. Ayıran, en kötü durum garantisini sabit ek bellekle birlikte vermesi.",
+   "kanit": "BOUN 15'in tablosu: eklemeli, seçmeli ve hızlı sıralama da yerinde; “hem en kötü durumda n log n garantisi verir hem de yerinde çalışır” sözü yalnız heapsort için.",
+   "oneri": "“Heapsort'u ayıran, iki şeyi birlikte vermesidir: en kötü durumda n log n ve sabit ek bellek.” 3. paragraftaki “en kötü durumda da O(n log n)” notu buraya katılabilir."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Arayüz: öncelik kuyruğu, tablodan sonraki paragraf",
+   "alinti": "en büyük hâli bütün karşılaştırmaların yönünü çevirmekle elde edilir ve tek bir satır bile fazladan fikir gerektirmez",
+   "sorun": "“Tek bir satır fikir” Türkçede bir şey söylemiyor; neyin aynı kaldığı belli değil.",
+   "kanit": "Aynı kod ters karşılaştırmayla çalıştırıldı; indisler, ispat ve maliyetler değişmiyor.",
+   "oneri": "“En büyük için bütün karşılaştırmaların yönünü çevirirsin; ispat, indisler ve maliyetler aynı kalır.”"
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "dusuk",
+   "yer": "Sırada ne var, 2. paragraf",
+   "alinti": "bunun için karşılaştırma yapmayı tamamen bırakmak gerekiyor",
+   "sorun": "“Tamamen” fazla. Bırakılan, yolu karşılaştırmayla seçmek; bulunan yerde anahtarın gerçekten o anahtar olup olmadığı yine karşılaştırılır.",
+   "kanit": "BOUN 14: “hücreye vardıktan sonra anahtarın kendisi karşılaştırılır”.",
+   "oneri": "Bölüm tek soruya inerse cümle de gider (kaliplar). Kalacaksa: “bunun için arama yolunu karşılaştırmayla seçmeyi bırakmak gerekiyor”."
+  },
+  {
+   "tur": "sekil_kusuru",
+   "onem": "dusuk",
+   "yer": "Şekil 2, sağ panel",
+   "alinti": "Sağda aşağı sızdırma: kökteki 5 değeri, iki çocuğunun küçüğü olan 2 ile yer değiştirerek bir seviye iniyor",
+   "sorun": "Panelin adı “en küçüğü alma”, ama alma yok: 1'in çıktığı ve sondaki 5'in köke taşındığı adım çizilmemiş. Okur kökte neden 5 durduğunu şekilden anlayamaz.",
+   "kanit": "SVG'nin yazıları okundu: sağ panelde 5, 3, 2, 7, 4, 9 düğümleri, duruş notu ve sonuç var; 1 hiç geçmiyor.",
+   "oneri": "Sağ panelin başına tek satır: “1 çıktı, sondaki 5 köke taşındı”. İstenirse son yapraktan köke kesik çizgili bir ok."
+  }
+ ],
+ "hesaplar": [
+  {
+   "alinti": "0, 7. hücreye yazılır; ebeveyni ⌊6/2⌋ = 3. hücredeki 7'dir",
+   "yeniden": "⌊(7 − 1)/2⌋ = 3, a[3] = 7; ⌊(3 − 1)/2⌋ = 1, a[1] = 3; sonra kök. Kodla aynı yol çıktı.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Sonuç [0, 1, 2, 3, 4, 9, 5, 7]: üç yer değiştirme, ağacın yüksekliği ⌊log₂ 8⌋ = 3.",
+   "yeniden": "Çalıştırıldı: aynı dizi, 3 yer değiştirme, 3 karşılaştırma. Sonuç min-heap.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "1 çıkarılır ve dizi [5, 3, 2, 7, 4, 9] olur",
+   "yeniden": "Kök ile son öğe yer değiştirdi, son hücre silindi: aynı dizi.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "yer değiştirme → [2, 3, 5, 7, 4, 9]. Yeni konumunda 5'in tek çocuğu 9'dur",
+   "yeniden": "Aynı dizi. 1 yer değiştirme, 3 karşılaştırma: ilk turda iki (3 ile 2, 2 ile 5), ikinci turda bir (9 ile 5). Metindeki “iki karşılaştırma turu” bununla uyumlu.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Bir milyon eleman için bu 19, bir milyar için 29 eder.",
+   "yeniden": "log₂ 10⁶ = 19,93 ve log₂ 10⁹ = 29,90; tabanları 19 ve 29.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "ekleme en fazla 1 + log₂ n karşılaştırma, en küçüğü alma en fazla 2 log₂ n karşılaştırma yapar",
+   "yeniden": "1–7 öğeli bütün heap'lerde denendi, sınırlar aşılmadı. Eklemenin gerçek en kötü değeri ⌊log₂(n + 1)⌋ (n = 7 için 3, sınır 3,8).",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Düğümlerin yaklaşık yarısı yapraktır (yükseklik 0, hiç iş yok), dörtte biri yükseklik 1'dir, sekizde biri yükseklik 2'dir.",
+   "yeniden": "n = 1000 için 500 yaprak, 250 düğüm yükseklik 1, 125 düğüm yükseklik 2.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Yüksekliği h olan düğüm sayısı en fazla yaklaşık n/2^(h+1) olduğu için",
+   "yeniden": "Üst sınır olarak tutmuyor: n = 3, h = 0 için 2 > 1,5. Doğrusu ⌈n/2^(h+1)⌉. Yaklaşık değer olarak doğru, sınır olarak değil.",
+   "sonuc": "belirsiz"
+  },
+  {
+   "alinti": "parantezdeki seri 1'e yakınsar",
+   "yeniden": "Σ h/2^(h+1) = 1 (ilk 60 terim toplandı).",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "n = 1000 için derinlikler toplamı 7.987, yükseklikler toplamı 994.",
+   "yeniden": "Düğüm düğüm toplandı: 7987 ve 994. Sayımla: 500 + 250 + 125 + 62 + 31 + 15 + 7 + 3 + 1 = 994.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "n = 10⁶ için derinlikler toplamı 17.951.445, yükseklikler toplamı 999.993.",
+   "yeniden": "Düğüm düğüm toplandı, iki sayı da aynı.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "yükseklikler toplamı ise n eksi n'nin ikili yazımındaki 1 sayısıdır (1000 = 1111101000₂ altı tane 1 taşır, 1000 − 6 = 994)",
+   "yeniden": "1 ≤ n ≤ 3000 için denendi, hep tutuyor. 1000 = 512 + 256 + 128 + 64 + 32 + 8, altı tane 1.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Bir milyon elemanda aynı işi yapan iki yol arasında on sekiz kat fark var",
+   "yeniden": "17.951.445 / 999.993 = 17,95. Oran yalnız en kötü girdide ve yer değiştirme sayısında geçerli; karşılaştırmada 8,98, rastgele girdide 1,73 ve 1,22.",
+   "sonuc": "belirsiz"
+  },
+  {
+   "alinti": "Karşılaştırma ve yer değiştirme sayısı 2n log₂ n'nin altında kalır.",
+   "yeniden": "2–8 öğenin bütün sıralarında tutuyor. n = 10⁶ rastgele girdide 36.793.648 karşılaştırma, 18.048.347 yer değiştirme; sınır 39.863.137.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "her düğüme d çocuk verirsen yükseklik log_d n'ye iner",
+   "yeniden": "n = 10⁶: d = 4'te 10 (log₄ n = 9,97), d = 16'da 5 (4,98), d = 3'te 13 (12,58). Yaklaşık olarak doğru; tam değer bir basamağa kadar üstte kalabiliyor.",
+   "sonuc": "dogru"
+  }
+ ],
+ "iddialar": [
+  {
+   "alinti": "Bu dördü öncelik kuyruğunun ders kitabı örnekleridir",
+   "kaynak": "MIT 6.006 Lecture 8 (https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/40d4851e550507ca14dc778b9b2266cc_MIT6_006S20_lec8.pdf, erişim 23 Aralık 2026)",
+   "durum": "dogrulandi",
+   "bulgu": "Dört kullanım da orada aynı. Kaynakçadaki bağlantı ders notlarının dizinine gidiyor; doğrudan 8. dersin dosyası verilebilir."
+  },
+  {
+   "alinti": "yapı genellikle ya en küçük ya en büyük için optimize edilir, ikisi için birden değil",
+   "kaynak": "MIT 6.006 Lecture 8 (erişim 23 Aralık 2026)",
+   "durum": "dogrulandi",
+   "bulgu": "Aynı uyarı kaynakta var."
+  },
+  {
+   "alinti": "sırasız diziyle yaptığında ortaya çıkan algoritma **seçmeli sıralamadır (selection sort)**",
+   "kaynak": "MIT 6.006 Lecture 8, öncelik kuyruğu sıralaması tablosu; BOUN 15",
+   "durum": "dogrulandi",
+   "bulgu": "Sırasız dizi seçmeli, sıralı dizi eklemeli sıralamayla eşleşiyor."
+  },
+  {
+   "alinti": "Bir min-heap'te her düğümün anahtarı, kendi alt ağacındaki bütün düğümlerin anahtarlarından küçük ya da eşittir.",
+   "kaynak": "MIT 6.006 Lecture 8 (max-heap için aynı ispat)",
+   "durum": "dogrulandi",
+   "bulgu": "İspat derinlik farkı üzerinde sıradan tümevarım; “yapısal” demiyor."
+  },
+  {
+   "alinti": "Arama ağacında şekil, anahtarların değerleri tarafından zorlanır",
+   "kaynak": "BOUN 11, Şekil 2; kodla sayım",
+   "durum": "yanlis",
+   "bulgu": "Yedi anahtar 429 şekle giriyor. Zorlanan, şekil sabitken anahtarların yeri."
+  },
+  {
+   "alinti": "Tam ikili ağaçlar ile diziler arasında birebir eşleme vardır",
+   "kaynak": "MIT 6.006 Lecture 8; CLRS'nin resmî Python kodu, Chapter 6 (https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/11599/clrsPython.zip); Sedgewick & Wayne 2.4",
+   "durum": "dogrulandi",
+   "bulgu": "Eşleme ve 0'dan başlayan formüller doğru. Sedgewick & Wayne ile Weiss kökü 1. hücreye koyuyor."
+  },
+  {
+   "alinti": "Üstelik veri bitişik bellekte durduğu için erişim de dostçadır.",
+   "kaynak": "BOUN 15; Sedgewick & Wayne 2.4 alıştırma notları (https://algs4.cs.princeton.edu/24pq/, erişim 23 Aralık 2026); satır sayımı",
+   "durum": "yanlis",
+   "bulgu": "Sızdırma yolu bellekte dağınık: ortalama 39 hücre için 22 önbellek satırı."
+  },
+  {
+   "alinti": "n düğümlü tam bir ağacın yüksekliği tam olarak ⌊log₂ n⌋'dir.",
+   "kaynak": "CLRS 6.1-2'nin resmî çözümü (https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/11599/selected-solutions.pdf, s. 6-1)",
+   "durum": "dogrulandi",
+   "bulgu": "Taban işareti doğru. MIT 6.006 Lecture 8 aynı yerde tavan işareti kullanıyor; n = 7 onu yanlışlıyor."
+  },
+  {
+   "alinti": "Mülakat İngilizce yürüyeceği için ikisini zaten ayrı adlarla söyleyebilmen gerekiyor",
+   "kaynak": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026)",
+   "durum": "eskimis",
+   "bulgu": "Yüksek lisansta yazılı sınav var. Sayfa eğitimin İngilizce olduğunu söylüyor, sınavın dilini yazmıyor."
+  },
+  {
+   "alinti": "Heap neredeyse hiç \"heap anlat\" diye sorulmaz; bir tasarım sorusunun içinden çıkar.",
+   "kaynak": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026)",
+   "durum": "eskimis",
+   "bulgu": "Sözlü biçim yüksek lisansta yok. Bölüm soru örneği ya da dağılımı yayımlamadığı için sıklık sözünün dayanağı da yok."
+  },
+  {
+   "alinti": "Bu, mülakatta en sık düzeltilen kavram yanılgısıdır.",
+   "kaynak": "Yazıda kaynak yok",
+   "durum": "dogrulanamadi",
+   "bulgu": "Sıklık için ölçüm gösterilmiyor. Yanılgının kendisi gerçek; nedeni bosluklar'da."
+  },
+  {
+   "alinti": "ekleme en fazla 1 + log₂ n karşılaştırma, en küçüğü alma en fazla 2 log₂ n karşılaştırma yapar",
+   "kaynak": "Sedgewick & Wayne 2.4 (https://algs4.cs.princeton.edu/24pq/, erişim 23 Aralık 2026)",
+   "durum": "dogrulandi",
+   "bulgu": "Sınırlar kaynakta aynı."
+  },
+  {
+   "alinti": "Sondan başa doğru her düğüm için aşağı sızdırma uygula.",
+   "kaynak": "Sedgewick & Wayne 2.4; CLRS Problem 6-1'in resmî çözümü",
+   "durum": "dogrulandi",
+   "bulgu": "Sedgewick & Wayne: en çok 2n karşılaştırma ve n yer değiştirme. CLRS: tek tek ekleme en kötü durumda n log n mertebesinde ve iki yol farklı heap verebiliyor."
+  },
+  {
+   "alinti": "Karşılaştırma ve yer değiştirme sayısı 2n log₂ n'nin altında kalır.",
+   "kaynak": "Sedgewick & Wayne 2.4",
+   "durum": "dogrulandi",
+   "bulgu": "Aynı sınır kaynakta; küçük n'lerin bütün sıralarında da denendi."
+  },
+  {
+   "alinti": "yeniden boyutlandırma varsa logaritmik sınırlar amortize olur",
+   "kaynak": "Sedgewick & Wayne 2.4; MIT 6.006 Lecture 8 tablosu",
+   "durum": "dogrulandi",
+   "bulgu": "İki kaynak da amortize işareti koyuyor. Not, yazıda “Ekleme” paragrafında olmalı."
+  },
+  {
+   "alinti": "her düğüme d çocuk verirsen yükseklik log_d n'ye iner ve yukarı sızdırma kısalır",
+   "kaynak": "Sedgewick & Wayne 2.4 (çok yollu heap'ler)",
+   "durum": "dogrulandi",
+   "bulgu": "Takas kaynakta aynı yönde: ağaç alçalır, her düğümde bakılacak çocuk artar."
+  },
+  {
+   "alinti": "dördüncü baskı, 6. bölüm (Heapsort — heap özellikleri, sızdırma yordamı, heap kurma, heapsort ve öncelik kuyrukları)",
+   "kaynak": "MIT Press, Selected Solutions (dördüncü baskı) ve clrsPython.zip (erişim 23 Aralık 2026)",
+   "durum": "dogrulandi",
+   "bulgu": "6. bölümün adı Heapsort; aynı bölümün kod klasöründe heap, heapsort ve öncelik kuyruğu dosyaları var. Yazıdaki yayınevi bağlantısı otomatik isteğe 403 verdi, tarayıcıda açılıp açılmadığı denenmedi."
+  },
+  {
+   "alinti": "katalog tanımı \"Heap Structures\" başlığını içerir; bu makalenin resmî dayanağı odur",
+   "kaynak": "https://cmpe.bogazici.edu.tr/courses/cmpe250/ ve https://registration.bogazici.edu.tr/ais/course/1336 (erişim 23 Aralık 2026)",
+   "durum": "dogrulandi",
+   "bulgu": "Katalogda var. İzlence daha somut: 7. hafta Priority Queues, 9 ve 10. haftalar Sorting; tek kitap Weiss. Kayıt “taslak”. Asıl dayanak artık sınav sayfasındaki “Data Structures and Algorithms” başlığı."
+  }
+ ],
+ "kaliplar": [
+  {
+   "tur": "giris_hatirlatmasi",
+   "yer": "Tam sıralamaya ihtiyacın olmadığı zaman, 1. paragraf",
+   "alinti": "Önceki iki makale tek bir soruyu maliyetiyle birlikte kapattı",
+   "karar": "Çıksın; yazı ikinci paragraftaki istekle başlasın: en küçüğü ver, çıkar, tekrar ver.",
+   "neden": "Arama ağacı bilgisi girişte gerekmiyor; karşılaştırma bir sonraki bölümde zaten yapılıyor. İkinci paragraf kendi başına anlaşılıyor."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Tam sıralamaya ihtiyacın olmadığı zaman, 3. paragraf",
+   "alinti": "Bu makale o gereksiz işi kesen yapıyı kuruyor. Yöntem, fazın en öğretici hamlelerinden biri",
+   "karar": "Çıksın.",
+   "neden": "Yazının planını ve değerini duyuruyor. “Zayıflatmak” sözü de burada örneksiz geldiği için bir şey anlatmıyor; yerini heap özelliği bölümündeki [1, 3, 2] örneği alsın."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Tam sıralamaya ihtiyacın olmadığı zaman, 4. paragraf",
+   "alinti": "Bir terim uyarısıyla başlayalım, çünkü Türkçede karışıyor.",
+   "karar": "Uyarı kalsın, bu açılış cümlesi çıksın.",
+   "neden": "BOUN 10 ve 38 bu uyarıya dayanıyor. Uyarı doğrudan söylenince (“Türkçede yığın hem stack hem heap için kullanılır”) duyuruya gerek kalmıyor."
+  },
+  {
+   "tur": "yapay_merak",
+   "yer": "Elimizdeki yapılarla ne kadar iyi yapabiliriz?, öncelik kuyruğu sıralaması",
+   "alinti": "Buradan çok öğretici bir gözlem çıkar.",
+   "karar": "Bu cümle ve “şaşırtıcı olan şudur” çıksın, gözlem kalsın.",
+   "neden": "Gözlem yazının en iyi yerlerinden biri; değerini iki kez duyurmak onu geciktiriyor."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Değişmezi zayıflatmak: heap özelliği, ispattan sonra",
+   "alinti": "Burada durup ne olduğunu adlandıralım.",
+   "karar": "Çıksın; ardından gelen “Yerel bir kural … küresel bir sonuç … üretti” cümlesi kalsın.",
+   "neden": "İkinci cümle işi tek başına yapıyor."
+  },
+  {
+   "tur": "kutu",
+   "yer": "Tam ikili ağaç ve dizinin geri dönüşü, ilk Sesli anlat kutusu",
+   "alinti": "Heap ile ikili arama ağacının değişmezleri nasıl farklıdır ve bu fark neyi ucuzlatır?",
+   "karar": "Kutu çıksın; heap'in ucuzlatmadığı işler, 6'yı arama örneğiyle gövdeye taşınsın.",
+   "neden": "İki bölümde kurulanı neredeyse aynı sözlerle tekrarlıyor ve sözlü süre veriyor. “Üç karşılığı var” deyip iki kazanç ile bir bedel sayıyor. İçindeki tek yeni bilgi sınır cümlesi, onun yeri kutu değil gövde."
+  },
+  {
+   "tur": "kutu",
+   "yer": "Heapsort'un sonu, ikinci Sesli anlat kutusu",
+   "alinti": "Heap neden bir dizide saklanır ve heap kurmak neden doğrusal zamanda mümkün?",
+   "karar": "Çıksın; yeri kurma izine ya da çözümlü bir probleme verilsin.",
+   "neden": "Üç formülü, yarı–dörtte bir sayımını ve amortize uyarısını yeniden söylüyor. Heapsort'un sonunda duruyor ama heapsort'tan söz etmiyor."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Heap özelliği, Şekil 1'den sonrası, ilk kutu, üç sık hata",
+   "alinti": "Bir heap sıralı bir yapı değildir; sıralı dolaşması artan çıkmaz.",
+   "karar": "Bir kez, nedeniyle birlikte kalsın; öteki üç geçiş çıksın ya da sayıyla gösterilsin.",
+   "neden": "Dört yerde söyleniyor, hiçbirinde nedeni yok. Neden tek cümle: sıralı dolaşma sol çocuğu kökten önce okur, sol çocuk kökten küçük değildir."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Giriş, Elimizdeki yapılar, Mülakatta nasıl görünür",
+   "alinti": "tam sıralama fazladan iştir; ihtiyacın olan tek şey en uçtakine sabit zamanda erişmek ve onu logaritmik zamanda değiştirmektir",
+   "karar": "Girişte bir kez kalsın.",
+   "neden": "Üç yerde aynı söz var. Boşalan yer, kazancın ne zaman doğduğunu söyleyen “erteler” cümlesine gitsin (bosluklar)."
+  },
+  {
+   "tur": "sirada_ne_var",
+   "yer": "Sırada ne var",
+   "alinti": "Bu fazda üç kez aynı şeyi yaptık",
+   "karar": "Ayrı başlık kalksın, tek cümleye insin: “Heap de ‘bu anahtar var mı?’ sorusuna öğelere tek tek bakarak cevap verir; sıradaki yazı bu soruya dönüyor.”",
+   "neden": "İkinci paragraf BOUN 14'ün cevabını (adres hesaplama, kaçınılmaz çakışma) ve açılış sorusunu neredeyse aynen önceden veriyor. İlk paragraftaki “Dizi de … doğrusal” sıralı dizi için doğru değil: orada ikili arama var."
+  }
+ ],
+ "sekiller": [
+  {
+   "ad": "heap-dizi-temsili.svg (Şekil 1 — Aynı heap, iki gösterim: dizi hücreleri ve tam ikili ağaç)",
+   "ogrettigi": "Dizideki her hücrenin ağaçta hangi düğüm olduğunu ve üç indis formülünü aynı yedi öğe üzerinde gösteriyor; dizinin sıralı olmadığı tek bakışta görülüyor. Bütün izler bu heap'ten başladığı için sayılar değiştirilmesin.",
+   "kusur": ""
+  },
+  {
+   "ad": "heap-sizdirma.svg (Şekil 2 — Yukarı ve aşağı sızdırma: onarım tek bir yol boyunca yürür)",
+   "ogrettigi": "İki onarımın da tek bir kök–yaprak yolunda yürüdüğünü ve aşağı inerken küçük çocuğun seçildiğini.",
+   "kusur": "Sağ panelde almanın ilk yarısı yok: 1'in çıktığı ve sondaki 5'in köke taşındığı görünmüyor. Sayılar ve sonuçlar doğru; tek satır eklemek yeter."
+  }
+ ],
+ "iyi_calisan": [
+  "“Elimizdeki yapılarla ne kadar iyi yapabiliriz?” bölümünün kurgusu: yeni yapıdan önce eldeki üç yapının hangi işlemde tıkandığını göstermek. İhtiyacı kendisi doğuruyor; tablo eklenirken bu sıra bozulmasın.",
+  "Öncelik kuyruğu sıralaması gözlemi: aynı desen sırasız diziyle seçmeli, sıralı diziyle eklemeli sıralama verir. MIT 6.006 Lecture 8 ile tutuyor ve BOUN 15 buna dayanıyor.",
+  "Kökün en küçük olduğunun ispatı: taban ve adım açık, doğru, kısa. Yalnız ardından verilen “yapısal tümevarım” adı yanlış.",
+  "Tek örnekle yürümek: [1, 3, 2, 7, 4, 9, 5] heap'i Şekil 1'de, iki izde ve Şekil 2'de aynı. İki iz de kodla doğrulandı; yeni örnekler mümkünse bu heap'ten çıksın.",
+  "Aşağı sızdırmada neden küçük çocuğun seçildiği: kısa ve doğru. Aynı heap'te büyük çocukla denenince [3, 5, 2, 7, 4, 9] çıkıyor ve 3 > 2 kuralı bozuyor; yukarı sızdırmanın eksik gerekçesi de bu uzunlukta olmalı.",
+  "Kurmanın anlatımında derinlik ile yüksekliği karşı karşıya koymak ve düğümlerin yarısının hiç işi olmadığını söylemek; 7.987'ye 994 ve 17.951.445'e 999.993 sayıları doğru.",
+  "“Denge, temsilin yan ürünüdür”: heap'in neden dönüşe ihtiyaç duymadığını tek cümlede söylüyor.",
+  "Yüksekliğin ⌊log₂ n⌋ yazılması: CLRS de böyle veriyor. MIT 6.006 Lecture 8 tavan işareti kullandığı için kaynağa bakıp “düzeltilmesin”.",
+  "Almadaki 2 log₂ n'nin nedeni: her seviyede önce hangi çocuğun küçük olduğu, sonra o çocuğun ebeveynden küçük olup olmadığı.",
+  "“Bu bir kuyruk değildir” uyarısı ve arayüzü temsilden ayırmak: öncelik kuyruğu ile heap'i aynı şey sanmayı önlüyor.",
+  "Kullanım örneklerinin ortak desenini söyleyen cümle: öğe akışı sürüyor, her an bir “en önemli” isteniyor, kimse tam sıralı liste istemiyor.",
+  "Heap'in yapamadıklarını açıkça saymak: liste doğru; eksik olan nedeni, yanlış olan yeri (yazının sonu)."
+ ],
+ "ozet_notu": {
+  "cekirdek": [
+   "Temel fikir ilk cümlede: durmadan yalnız en küçüğü istiyorsan öğelerin hepsini sıralı tutman gerekmez; her ebeveynin çocuklarından büyük olmaması yeter. Kök çocuklarından, onlar da kendi çocuklarından büyük değildir; demek ki en küçük köktedir.",
+   "Bu kadar az sıranın neden gerektiği: sırasız dizide ekleme ucuz ama en küçüğü bulmak bütün diziyi taramaktır; sıralı dizide en küçük hazırdır ama her ekleme kaydırma ister. Heap ikisinin arasında durur.",
+   "Gevşek kuralın kazancı: öğeler, seviyeleri soldan sağa dolan bir ağaçta durur ve bu ağaç düz bir dizidir (i'nin çocukları 2i + 1 ve 2i + 2). Yedi sayı bu şekle 80 ayrı heap olarak, arama ağacı olarak ise tek biçimde sığar; ekleme bu yüzden her şeyi kaydırmaz.",
+   "Onarım tek bir yoldadır. Ekleneni sona koy, ebeveyninden küçük olduğu sürece yukarı taşı. En küçüğü alınca sondaki öğeyi köke getir, iki çocuğun küçüğüyle değiştirerek indir; büyüğüyle değiştirirsen yeni ebeveyn öteki çocuktan büyük kalır. Bir milyon öğede ağacın yüksekliği 19'dur.",
+   "Hazır diziyi heap yapmak: sondan başa her düğümü aşağı indir. Düğümlerin yarısı yapraktır ve hiç inmez, dörtte biri en çok bir adım iner; toplam, en kötü girdide bile n'den azdır. Tek tek eklemede ise çoğunluk köke uzaktır ve en kötü girdide hepsi köke kadar çıkar: n log n.",
+   "Heap sıralama işini yok etmez, erteler: yalnız çektiğin kadarını ödersin. Hepsini çekersen heapsort yapmış olursun; çıkanlar aynı dizinin sonuna yazıldığı için ek bellek gerekmez, eşit anahtarların sırası korunmaz."
+  ],
+  "ornek": "Tek örnek yeter: [1, 3, 2, 7, 4, 9, 5]. 0 eklenince 7, 3 ve 1'i geçip köke çıkar: [0, 1, 2, 3, 4, 9, 5, 7]. Baştaki heap'ten 1 alınınca sondaki 5 köke gelir, 2 ile yer değiştirir ve durur: [2, 3, 5, 7, 4, 9]. Aynı heap'te 6'yı aramak yedi düğümün yedisine baktırır; yapının sınırı da böylece aynı örnekten çıkar. Kurma için yer kalırsa [7, 6, 5, 4, 3, 2, 1]: sondan başa 4, tek tek eklemeyle 10 yer değiştirme. 80, 6'yı arama ve 4'e 10 sayıları bugün tam metinde yok; özete girmeden önce oraya eklenmeli.",
+  "sinir": "Heap yalnız en öndekini verir. Belirli bir anahtarı aramak doğrusaldır; sıradaki anahtarı bulmak, sırayla gezmek, iki değer arasını ya da en büyüğü istemek ucuzlamaz, bunlar için dengeli arama ağacı gerekir. Kökün en küçük olması dizinin sıralı olduğu anlamına gelmez. Dizi büyürken kopyalama yapıldığı için eklemenin logaritması amortizedir. İki kurma yolunun farkı sayıyla verilecekse “en kötü girdide” koşulu yanında dursun. Dizide durduğu için hızlı eriştiği söylenmesin; kazancı işaretçi taşımaması.",
+  "sonrakine_birak": "Anahtardan adres hesaplayarak arama ve çakışma (BOUN 14): özet en çok “heap de bir anahtarı ararken öğelere tek tek bakar” diyebilir. Karşılaştırmalı sıralamanın n log n alt sınırı, kararlılığın ne zaman önemli olduğu ve heapsort'un hızlı sıralamayla karşılaştırması (BOUN 15). İçerideki bir öğenin anahtarını küçültmek (BOUN 23). d-yollu heap'in sayıları (BOUN 41)."
+ },
+ "engeller": [
+  "CLRS'nin yayınevi sayfası (mitpress.mit.edu) otomatik isteğe 403 verdi, aşılmaya çalışılmadı. 6. bölümün adı ve kapsamı MIT Press'in öteki sunucusundaki resmî Selected Solutions belgesi ile Python kodu arşivinden doğrulandı; kitabın kendi metni okunmadı.",
+  "CMPE250 izlencesi (ders 1336) JavaScript ile açılıyor; içerik, sayfanın kendi herkese açık veri adresinden okundu. Kayıt “taslak” durumunda, haftalık plan değişebilir.",
+  "Weiss'in kitabı okunmadı, yalnız yazarın sitesindeki kod okundu. LaMarca ve Ladner'in makalesi de okunmadı; bulgusu Sedgewick & Wayne'in sayfasındaki nottan aktarıldı.",
+  "Bölüm yazılı sınav için örnek soru, soru dağılımı ve sınav dilini yayımlamıyor; heap'in nasıl sorulacağı bilinmiyor."
+ ]
+}

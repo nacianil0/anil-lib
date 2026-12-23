@@ -1,0 +1,1176 @@
+{
+ "seri": "boun",
+ "sira": 16,
+ "slug": "graf-temsilleri-bfs-ve-dfs",
+ "fikir": "Grafı gezerken yaptığın iş hep aynıdır, gördüğün düğümü bir kez işaretleyip komşularına bakarsın; sıradaki düğümü kuyruktan mı yoksa en son kaldığın yerden mi aldığın, dolaşmanın sana uzaklıkları mı yoksa işleri dizebileceğin bir bitiş sırasını mı vereceğini belirler.",
+ "gecersiz_kilan": "Kenar ağırlıkları eşit değilse kuyruğun kurduğu katman sırası en ucuz yolu vermez (s–a 10, s–b 1, b–a 1: BFS doğrudan kenarı seçer, ucuz yol 2'dir); yönlü grafta döngü varsa da ters bitiş sırası geçerli bir sıra olamaz, çünkü öyle bir sıra yoktur.",
+ "soru": "Bir grafı bellekte nasıl tutar, her düğümünü bir kez görecek biçimde nasıl gezersin ve hangi dolaşma hangi soruyu cevaplar?",
+ "cevap": "Seyrek grafta her düğümün komşu listesini tutarsın, dolaşmanın işi düğüm ve kenar sayısının toplamıyla orantılı olur. Sıradakini kuyruktan alırsan düğümler uzaklık sırasıyla açılır ve ağırlıksız grafta en kısa yollar çıkar; bir yolu tıkanana kadar sürdürürsen bitiş sırası çıkar, döngüsüz yönlü grafta bunun tersi yapılabilir bir iş sırasıdır.",
+ "terimler": [
+  {
+   "terim": "komşuluk matrisi (adjacency matrix)",
+   "is": "Her düğüm çifti için bir hücre tutar; “u ile v arasında kenar var mı?” sorusunu tek okumada cevaplar, karşılığında |V|² yer ister.",
+   "kritik": true
+  },
+  {
+   "terim": "komşuluk listesi (adjacency list)",
+   "is": "Her düğümün yalnız var olan komşularını saklar; dolaşmayı grafın kenar sayısı kadar işe indirir.",
+   "kritik": true
+  },
+  {
+   "terim": "yoğun ve seyrek graf (dense, sparse)",
+   "is": "Kenar sayısının olabilecek en çok kenara ne kadar yaklaştığını söyler; matrisin yerini hak edip etmediğini belirler.",
+   "kritik": true
+  },
+  {
+   "terim": "graf için doğrusal zaman",
+   "is": "İşin |V| + |E| ile, yani girdinin boyuyla orantılı olduğunu söyler; grafta tek bir n'nin yetmediğini gösterir.",
+   "kritik": true
+  },
+  {
+   "terim": "uzaklık (distance)",
+   "is": "Kaynaktan bir düğüme en az kaç kenarla varıldığını ölçer; BFS'in hesapladığı değer budur.",
+   "kritik": true
+  },
+  {
+   "terim": "katman (level set)",
+   "is": "Kaynaktan aynı uzaklıktaki düğümleri toplar; BFS'in doğruluğu katman katman ispatlanır.",
+   "kritik": true
+  },
+  {
+   "terim": "genişlik öncelikli arama (breadth-first search, BFS)",
+   "is": "Sıradaki düğümü kuyruktan alarak grafı yakından uzağa gezer; ağırlıksız grafta en kısa yolları verir.",
+   "kritik": true
+  },
+  {
+   "terim": "ebeveyn ve en kısa yollar ağacı (shortest paths tree)",
+   "is": "Her düğümün en kısa yoldaki bir önceki durağını saklar; bütün yolları |V| hücreyle geriye yürünebilir kılar.",
+   "kritik": true
+  },
+  {
+   "terim": "ziyaret işareti",
+   "is": "Bir düğümün ikinci kez açılmasını önler; dolaşmanın bitmesi ve doğrusal maliyeti buna dayanır. Yazıda adı geçiyor, ne zaman konduğu açıklanmıyor.",
+   "kritik": true
+  },
+  {
+   "terim": "derinlik öncelikli arama (depth-first search, DFS)",
+   "is": "Bir yolu tıkanana kadar sürdürür, sonra son sapağa döner; iç içe açılıp kapanan ziyaretler üretir.",
+   "kritik": true
+  },
+  {
+   "terim": "DFS ağacı",
+   "is": "Her düğüme nereden girildiğini gösterir; derinliği uzaklık değildir ve liste sırasına göre değişebilir.",
+   "kritik": true
+  },
+  {
+   "terim": "tam dolaşma",
+   "is": "Görülmemiş düğüm kaldıkça yeni arama başlatır; parçalı bir grafı da eksiksiz gezer.",
+   "kritik": true
+  },
+  {
+   "terim": "erişilebilirlik (reachability)",
+   "is": "Bir düğümden ötekine giden bir yol olup olmadığını söyler. Yazıda kullanılıyor, tanımı verilmiyor.",
+   "kritik": true
+  },
+  {
+   "terim": "güçlü bağlı bileşen (strongly connected component)",
+   "is": "Yönlü grafta birbirine iki yönde de ulaşabilen düğümleri toplar; algoritması ilerideki yazıya bırakılıyor.",
+   "kritik": false
+  },
+  {
+   "terim": "yönlü döngüsüz graf (directed acyclic graph, DAG)",
+   "is": "Okları izleyerek başladığın düğüme dönemediğin graftır; yapılabilir bir iş sırasının var olma koşulunu verir.",
+   "kritik": true
+  },
+  {
+   "terim": "topolojik sıralama (topological order)",
+   "is": "Düğümleri her ok ileri gidecek biçimde dizer; bağımlılıkları yapılabilir bir sıraya çevirir.",
+   "kritik": true
+  },
+  {
+   "terim": "bitiş sırası (finishing order)",
+   "is": "Düğümleri çağrılarının tamamlandığı sırayla yazar; döngüsüz yönlü grafta tersi topolojik sıralamadır.",
+   "kritik": true
+  },
+  {
+   "terim": "döngü tespiti (cycle detection)",
+   "is": "Sırayı bozan ya da bitmemiş bir çağrıya dönen oku bularak bağımlılıkların birbiriyle çelişip çelişmediğini söyler.",
+   "kritik": true
+  }
+ ],
+ "dayandigi_terimler": [
+  {
+   "terim": "graf, düğüm, kenar, komşu, derece",
+   "nerede": "BOUN 7 (satır 21, 29, 33)"
+  },
+  {
+   "terim": "basit graf",
+   "nerede": "BOUN 7 (satır 29)"
+  },
+  {
+   "terim": "yönlü graf",
+   "nerede": "BOUN 7 (satır 35); nasıl saklandığı acilmamis"
+  },
+  {
+   "terim": "yönlü döngü",
+   "nerede": "acilmamis (BOUN 7, satır 73 yalnız yönsüz ve en az üç düğümlü döngüyü tanımlıyor)"
+  },
+  {
+   "terim": "yol, bağlılık, bağlı bileşen",
+   "nerede": "BOUN 7 (satır 73-79)"
+  },
+  {
+   "terim": "el sıkışma lemması",
+   "nerede": "BOUN 7 (satır 39-43)"
+  },
+  {
+   "terim": "ağacın üç denk karakterizasyonu",
+   "nerede": "BOUN 7 (satır 125 ve sonrası)"
+  },
+  {
+   "terim": "yığın, kuyruk",
+   "nerede": "BOUN 10 (satır 81-87)"
+  },
+  {
+   "terim": "çağrı yığını",
+   "nerede": "BOUN 10 (satır 83), BOUN 9 (satır 118)"
+  },
+  {
+   "terim": "hash tablosu, beklenen süre",
+   "nerede": "BOUN 14 (satır 53, 79)"
+  },
+  {
+   "terim": "heap, öncelik kuyruğu",
+   "nerede": "BOUN 13 (satır 29-31)"
+  },
+  {
+   "terim": "denklik bağıntısı, parçalanış",
+   "nerede": "BOUN 5 (satır 97-103; teorem ispatsız)"
+  },
+  {
+   "terim": "kısmi sıra, tam sıra",
+   "nerede": "BOUN 5 (satır 111-121)"
+  },
+  {
+   "terim": "Hasse diyagramı",
+   "nerede": "BOUN 8 (satır 77)"
+  },
+  {
+   "terim": "tümevarım, güçlü tümevarım, özyineleme",
+   "nerede": "BOUN 4 (satır 33, 87, 117)"
+  },
+  {
+   "terim": "çelişkiyle ispat, durum ayrımı",
+   "nerede": "BOUN 3 (satır 21, 83)"
+  },
+  {
+   "terim": "koşullunun karşıtı ve karşıt tersi",
+   "nerede": "BOUN 2 (satır 66 ve sonrası)"
+  },
+  {
+   "terim": "niceleyici sırası",
+   "nerede": "BOUN 2 (satır 147-157)"
+  },
+  {
+   "terim": "C(n, 2), sayma refleksi",
+   "nerede": "BOUN 6 (satır 127-131)"
+  },
+  {
+   "terim": "O gösterimi, girdi boyutu",
+   "nerede": "BOUN 9 (satır 94, 112)"
+  },
+  {
+   "terim": "Θ ve Ω gösterimi",
+   "nerede": "acilmamis (ilk kullanım BOUN 15, satır 32; tanım BOUN 17'de)"
+  },
+  {
+   "terim": "karar ağacı, log₂ L yükseklik",
+   "nerede": "BOUN 14 (satır 31-33), BOUN 15"
+  }
+ ],
+ "gonderme_yapanlar": [
+  {
+   "yazi": "1",
+   "ne_ariyor": "Faz planı: “graf dolaşmaları” ve her yapının bir maliyet tablosuyla gelmesi (satır 89).",
+   "korunacak_yer": "İki temsil: komşuluk listesi ve komşuluk matrisi: maliyet tablosu; BFS ve DFS bölümleri"
+  },
+  {
+   "yazi": "5",
+   "ne_ariyor": "Topolojik sıralamanın, kısmi sırayı tam sıraya genişletmek olduğu; “algoritmasıyla birlikte açacağız” sözü (satır 26, 121).",
+   "korunacak_yer": "Topolojik sıralama: kısmi sıranın algoritması: tanım, ters bitiş sırası, sıranın tek olmaması, tam sıraya genişletme cümlesi"
+  },
+  {
+   "yazi": "7",
+   "ne_ariyor": "Bağlı bileşenleri bulan algoritma (satır 77).",
+   "korunacak_yer": "Bağlı bileşenler: eski teoremin algoritmik karşılığı: sarmalayıcı, bileşen numarası ve eklenecek ispat"
+  },
+  {
+   "yazi": "15",
+   "ne_ariyor": "İki temsil, takasları, iki arayüzden doğan iki dolaşma, bileşenler ve topolojik sıralama (satır 136).",
+   "korunacak_yer": "İki temsil: komşuluk listesi ve komşuluk matrisi ve sonraki dört bölümün başlıkları"
+  },
+  {
+   "yazi": "22",
+   "ne_ariyor": "Yönlü döngüsüz graf tanımı ve topolojik sıra; dinamik programlamanın doldurma sırası buna dayanıyor (satır 29, 72).",
+   "korunacak_yer": "Topolojik sıralama: kısmi sıranın algoritması: DAG ve topolojik sıralama tanımları"
+  },
+  {
+   "yazi": "23",
+   "ne_ariyor": "BFS'in Θ(|V| + |E|) maliyeti, bütün kenarların aynı maliyette olması uyarısı, listelerin toplamının 2|E| olması, yoğunluğa göre temsil seçimi (satır 23, 63, 71, 91).",
+   "korunacak_yer": "İki temsil: komşuluk listesi ve komşuluk matrisi: el sıkışma sayımı ve yoğunluk paragrafı; Genişlik öncelikli arama: kuyrukla katman katman: maliyet ve ağırlıksızlık paragrafları"
+  },
+  {
+   "yazi": "25",
+   "ne_ariyor": "BFS'le doğrusal zamanda 2-boyama, güçlü bağlı bileşen tanımının verilip algoritmanın ertelendiği, ters bitiş sırası, doğrusal zaman (satır 114, 116, 120, 122, 138).",
+   "korunacak_yer": "Bağlı bileşenler: eski teoremin algoritmik karşılığı: son paragraftaki tanım ve erteleme; Topolojik sıralama: kısmi sıranın algoritması: ters bitiş sırası"
+  },
+  {
+   "yazi": "30, 31",
+   "ne_ariyor": "Döngü tespiti; beklenenler ve kaynak atama grafında kullanılıyor. İkisi de adını “graf algoritmaları makalesi” diye veriyor, içerik ise burada (satır 141; satır 107).",
+   "korunacak_yer": "Topolojik sıralama: kısmi sıranın algoritması: döngü tespiti paragrafı; döngünün düğümlerini veren açık çağrı denetimi eklenirse iki yazı da ona dayanabilir"
+  },
+  {
+   "yazi": "35",
+   "ne_ariyor": "“Erişilebilirlik” sözcüğünün bu yazıdan beri reachability demek olduğu (satır 27).",
+   "korunacak_yer": "Derinlik öncelikli arama: yığınla derine ve Bağlı bileşenler: eski teoremin algoritmik karşılığı: erişilebilirlik (reachability) eşleşmesi; listeden çıkarsa ilk geçişe taşınmalı"
+  },
+  {
+   "yazi": "40",
+   "ne_ariyor": "Grafta girdi boyutunun iki sayı olduğu, düğüm ve kenar (satır 57).",
+   "korunacak_yer": "Grafı bir veri yapısı olarak görmek: “graf problemlerinde tek bir n yoktur” cümlesi"
+  },
+  {
+   "yazi": "41",
+   "ne_ariyor": "Güçlü bağlı bileşenin ne olduğu ve karşılıklı erişilebilirliğin denklik bağıntısı olması (satır 70).",
+   "korunacak_yer": "Bağlı bileşenler: eski teoremin algoritmik karşılığı: son paragraf"
+  }
+ ],
+ "gondermeler": [
+  {
+   "hedef": "Graflar ve ağaçlar (BOUN 7)",
+   "ne_ariyor": "Graf tanımları, el sıkışma lemması ve ağacın üç denk karakterizasyonu.",
+   "hedefte": "var",
+   "not": "Satır 27-43 ve 125 sonrası."
+  },
+  {
+   "hedef": "Graflar ve ağaçlar (BOUN 7)",
+   "ne_ariyor": "Bağlılığın bir denklik bağıntısı olduğunun gösterilmesi.",
+   "hedefte": "var",
+   "not": "Satır 79; üç özellik tek tek gösteriliyor."
+  },
+  {
+   "hedef": "Kümeler, fonksiyonlar ve bağıntılar (BOUN 5)",
+   "ne_ariyor": "Her denklik bağıntısının kümeyi parçalara ayırdığının ispatı.",
+   "hedefte": "kismen",
+   "not": "Satır 103: teorem söyleniyor, ispat yok."
+  },
+  {
+   "hedef": "Kümeler, fonksiyonlar ve bağıntılar (BOUN 5)",
+   "ne_ariyor": "Kısmi sıra tanımı ve bağımlılık grafı örneği; sıraya dizme sorusunun açık bırakılması.",
+   "hedefte": "var",
+   "not": "Satır 111-121; söz 121. satırda veriliyor."
+  },
+  {
+   "hedef": "Cebirsel yapılar (BOUN 8)",
+   "ne_ariyor": "Aynı bağımlılık ilişkisinin Hasse diyagramıyla çizilmesi ve sıralama sorusunun açık bırakılması.",
+   "hedefte": "kismen",
+   "not": "Satır 77: diyagram kısmi sıra için var, bağımlılık grafı ve sıralama sorusu yok."
+  },
+  {
+   "hedef": "Karmaşıklık (BOUN 9)",
+   "ne_ariyor": "“n nedir?” sorusunun her zaman cevaplanması gerektiği.",
+   "hedefte": "var",
+   "not": "Satır 112; graf örneği de orada."
+  },
+  {
+   "hedef": "Karmaşıklık (BOUN 9)",
+   "ne_ariyor": "“üst sınır, alt sınır ile sıkı sınır ayrımının formal tanımları asimptotik analiz makalesinde kurulacak” sözü.",
+   "hedefte": "var",
+   "not": "Satır 94, birebir."
+  },
+  {
+   "hedef": "Temel yapılar (BOUN 10)",
+   "ne_ariyor": "“yığının kanonik kullanımı işi askıya alıp sonra kaldığın yerden devam etmendir” sözü.",
+   "hedefte": "var",
+   "not": "Satır 83; geri izlemeli aramayı da anıyor."
+  },
+  {
+   "hedef": "Temel yapılar (BOUN 10)",
+   "ne_ariyor": "Kuyruğun “arayüzü daraltılmış bir yapı” diye tanımlanması.",
+   "hedefte": "kismen",
+   "not": "Söz birebir yok: satır 81 “kısıtlanmış bir arayüz”, satır 112 “Arayüzü daraltmanın karşılığı”."
+  },
+  {
+   "hedef": "Temel yapılar, hashing, heap (BOUN 10, 14, 13)",
+   "ne_ariyor": "Her yapının neyi ucuzlatıp neyi pahalılaştırdığı; heap'in “en küçüğü ver” işlemi.",
+   "hedefte": "var",
+   "not": "BOUN 13, satır 23; BOUN 10, 81 ve 112. satırlar."
+  },
+  {
+   "hedef": "Sayma (BOUN 6)",
+   "ne_ariyor": "Sayma refleksi ve C(n, 2) = n(n − 1)/2.",
+   "hedefte": "var",
+   "not": "Satır 127-131."
+  },
+  {
+   "hedef": "Tümevarım ve özyineleme (BOUN 4)",
+   "ne_ariyor": "Tümevarım kalıbı; bu yazıda kullanılan aslında güçlü biçim.",
+   "hedefte": "var",
+   "not": "Satır 33 kalıp, satır 87 güçlü tümevarım; gönderme güçlü biçimi adıyla anmalı."
+  },
+  {
+   "hedef": "İspat teknikleri (BOUN 3)",
+   "ne_ariyor": "Çelişkiyle ispat ve durum ayrımı.",
+   "hedefte": "var",
+   "not": "Satır 21 ve 83."
+  },
+  {
+   "hedef": "Heap ve öncelik kuyruğu (BOUN 13)",
+   "ne_ariyor": "Öncelik kuyruğunun graf algoritmalarında kullanılması.",
+   "hedefte": "var",
+   "not": "Satır 29-31 arayüz, satır 42 kullanım yerleri."
+  },
+  {
+   "hedef": "Hashing ve sıralama (BOUN 14, 15)",
+   "ne_ariyor": "Karar ağacı argümanındaki “en az log₂ L yükseklik” adımı.",
+   "hedefte": "var",
+   "not": "BOUN 14, satır 33. Orada 2^h yaprak sınırı da söyleniyor; yazıdaki “sezgiye dayandırdık” biraz fazla, ama ispat BOUN 17'de (satır 94-96)."
+  },
+  {
+   "hedef": "Mantık (BOUN 2)",
+   "ne_ariyor": "Niceleyici sırasının anlamı değiştirmesi.",
+   "hedefte": "var",
+   "not": "Satır 147-157."
+  },
+  {
+   "hedef": "Asimptotik analiz (BOUN 17)",
+   "ne_ariyor": "O, Ω, Θ tanımları, tanımdan ispat, limit testi, klasik hatalar.",
+   "hedefte": "var",
+   "not": "Satır 28 ve sonrası; BOUN 17 borcu kendi girişinde de anlatıyor (satır 22)."
+  },
+  {
+   "hedef": "Ağırlıklı en kısa yollar (BOUN 23)",
+   "ne_ariyor": "Ağırlıklı grafta BFS'in yerini neyin aldığı.",
+   "hedefte": "var",
+   "not": "Satır 87-95; eşit ağırlık ve döngüsüz graf durumlarını da ayırıyor."
+  }
+ ],
+ "bosluklar": [
+  {
+   "tur": "yanlis_iddia",
+   "onem": "yuksek",
+   "yer": "Derinlik öncelikli arama: yığınla derine, 2. paragraf (satır 79); aynı söz ilk “Sesli anlat” kutusunda (satır 95) ve Şekil 2'nin sağ alt etiketinde",
+   "alinti": "Özyineleme yerine açık bir yığın da kullanabilirsin; ikisi aynı şeydir, çünkü çağrı yığını zaten bir yığındır.",
+   "sorun": "Eşitlik bir koşula bağlı ve koşul yazılmamış. Okur bir önceki bölümde düğümü görür görmez işaretleyen BFS'i öğrendi; bu cümleden sonra yapacağı ilk iş kuyruğu yığınla değiştirmektir. Çıkan dolaşma DFS değildir. Gösterilen neden de tutmuyor: çağrı yığını yalnız düğümleri saklamaz, her düğümün hangi komşusunda kalındığını da saklar. Bu bilgi olmayınca “bir düğüm ne zaman bitti?” sorusunun cevabı kaybolur; topolojik sıralama bölümü ise tam olarak ona dayanıyor.",
+   "kanit": "Betikler devam/deney/boun-016/ klasöründe. hesap1.py, yazının altı düğümlü grafı: kuyruğu yığına çevirip görünce işaretleyince ziyaret sırası a, c, e, f, d, b oluyor ve f 5. değil 3. seviyede çıkıyor. b–c, b–d ve d–f kenarları ağaçta birbirinin altında olmayan düğümleri bağlıyor; yönsüz bir DFS'te bu olamaz. Yığında (düğüm, sıradaki komşu) tutulunca ziyaret de bitiş sırası da özyinelemeyle aynı çıkıyor. algs4 (https://algs4.cs.princeton.edu/41graph/, 23 Aralık 2026) BFS'teki kuyruğun yerine yığın koyan kod için “does not implement depth-first search” diyor. Erickson (https://jeffe.cs.illinois.edu/teaching/algorithms/book/05-graphs.pdf, 23 Aralık 2026) yazıdaki sözün eşini söylüyor (“It's exactly the same algorithm either way”), ama onun yinelemeli sürümü işareti yığından alırken koyuyor; işareti yığına koyarken veren sürüm için alıştırması “never equivalent to depth-first search” diyor.",
+   "oneri": "Cümleyi koşuluyla yaz: “Özyineleme yerine kendi yığınını da tutabilirsin, ama yalnız düğümü koyman yetmez; hangi komşuda kaldığını da koymalısın.” Ardından yazının grafında tek satırlık deney gelsin: kuyruğu yığınla değiştirip görünce işaretlersen f'ye 5 değil 3 adımda varırsın, çünkü a'nın iki komşusu da daha baştan işaretlenmiştir. İki doğru yolu ver: yığında (düğüm, sıradaki komşu) çiftini saklamak ya da düğümü yığına girerken değil çıkarken işaretleyip komşuları ters sırayla eklemek. Bitiş sırası gerekiyorsa ilki. Kutudaki “eşdeğer olarak” ile şekildeki “yığın ya da özyineleme” de aynı düzeltmeyi istiyor; girişteki “kuyruk ile yığının, doğrudan algoritmaya dönüşmüş hâli” sözü bu yanlış eşitliği hazırlıyor."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "yuksek",
+   "yer": "Bağlı bileşenler: eski teoremin algoritmik karşılığı, 2. paragraf (satır 101)",
+   "alinti": "her aramanın ziyaret ettiği düğümler kümesi bir bağlı bileşendir. İspata gerek yok, çünkü ispatı çoktan yapmıştık.",
+   "sorun": "Parçalanış teoremi bileşenlerin var olduğunu ve örtüşmediğini söyler; bir aramanın, içine düştüğü parçayı eksiksiz gezdiğini söylemez. Teoremde algoritma yok. Aramanın, kaynaktan ulaşılabilen her düğümü gördüğü yazının hiçbir yerinde gösterilmiyor; yalnız kaynakçada “erişilebilirlik ispatı” diye anılıyor. Graflar yazısı algoritmayı buraya bırakmıştı (BOUN 7, satır 77), burası ispatı oraya geri yolluyor; ikisinin arası açık kalıyor. “İspatla” denince okur yanlış teoremi yazar.",
+   "kanit": "hesap5.py: aynı teorem geçerliyken tek adımda duran bir “arama”, yazının bağlı grafını {a, b, c} ve {d, e, f} diye ikiye bölüyor; doğruluğu teorem değil, aramanın kendisi sağlıyor. hesap6.py: 5.000 rastgele yönsüz grafta gerçek DFS her seferinde bileşenin tamamını buldu. CLRS'in çözüm kitapçığı, Alıştırma 20.3-12 (https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/11599/selected-solutions.pdf, 23 Aralık 2026) aynı savı iki yarısıyla ispatlıyor. MIT 6.006 10. ders notu (https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/f3e349e0eb3288592289d2c81e0c4f4d_MIT6_006S20_lec10.pdf, 23 Aralık 2026) erişilebilirliği uzaklık üzerinden tümevarımla gösteriyor.",
+   "oneri": "İki cümlelik ispatı koy: “Arama bileşenin dışına çıkamaz, çünkü yalnız kenar boyunca yürür. İçeride de kimseyi atlayamaz: x görülmemiş olsaydı, başlangıçtan x'e giden yoldaki ilk görülmemiş düğümün hemen öncesindeki görülmüş olurdu; görülen her düğümün bütün komşularına bakıldığı için o da görülürdü.” Sonra teoremin gerçek payını söyle: parçalar örtüşmediği için hangi düğümden başladığın sonucu değiştirmez ve her düğüm tek bir numara alır."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "yuksek",
+   "yer": "Genişlik öncelikli arama: kuyrukla katman katman, 3. paragraf (satır 65)",
+   "alinti": "katmanları sırayla işlemek istiyorsun, yani önce gördüğünü önce açmak istiyorsun — ilk giren ilk çıkar",
+   "sorun": "BFS'in doğruluğunu taşıyan adım burada ve atlanmış: ilk giren ilk çıkar kuralı katmanları neden birbirine karıştırmaz? Cümle yalnız niyeti söylüyor. Arkadan gelen ispat da katmanların hazır olduğunu varsayıyor (“Algoritma L_{i−1}'deki her u'nun bütün komşularına baktığı için”) ve kuyruktan hiç söz etmiyor. Okur kuyruğu ezberler; “neden yığın olmaz?” ya da “kuyrukta aynı anda kaç katman bulunur?” sorusunu çözemez.",
+   "kanit": "MIT 6.006 9. ders notu (https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/196a95604877d326c6586e60477b59d4_MIT6_006S20_lec9.pdf, 23 Aralık 2026) ispatı kuyruksuz, katman kümeleriyle kuruyor; yazı ispatı oradan alıp uygulamayı kuyruğa çevirmiş, aradaki köprü eksik kalmış. hesap5.py: 3.000 rastgele grafta yaklaşık 14 bin kuyruk durumuna baktım; kuyruktaki uzaklıklar hep küçükten büyüğe sıralıydı ve en çok iki ardışık katman vardı. hesap6.py'nin izi, yazının grafı, parantezde uzaklık: a açılır, kuyruk b(1), c(1); b açılır, c(1), d(2); c açılır, d(2), e(2); d açılır, e(2), f(3); e açılır, f(3); f açılır, boş.",
+   "oneri": "Köprüyü kur: “s açıldığında L₁'in tamamı kuyruğa girer. L₂'nin bir düğümü ancak L₁'den biri açılırken girebilir; o sırada L₁'in kalanı zaten önündedir. Kuyrukta öne geçmek olmadığı için L₁ bitmeden L₂ başlamaz; sonraki katmanlar için de aynı.” Hemen altına yazının grafının altı satırlık kuyruk izi gelsin (açılan, kuyruğa giren, kalan kuyruk). Okur izde kuyruğun hiçbir an ikiden fazla katman taşımadığını görsün, tümevarım ispatı bundan sonra gelsin."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "yuksek",
+   "yer": "Mülakatta nasıl görünür, bölümün tamamı ve başlığı (satır 129-137)",
+   "alinti": "Takip zinciri çoğu zaman buradan yürür: \"Neden liste, neden matris değil?\"",
+   "sorun": "Yüksek lisansta karşında takip sorusu soran biri yok; sınav yazılı. “Graf soruları genellikle graf diliyle sorulmaz” sözünün de dayanağı yok: bölüm örnek soru yayımlamıyor, sınavın bağladığı izlence ise konuyu kendi adıyla yazıyor. Buna inanan aday tanım, iz sürme ve ispat çalışmayı geriye atar. Bölüm hangi üç şeyin söyleneceğini sayıyor, ama iyi bir yazılı cevabın neye benzediğini hiç göstermiyor.",
+   "kanit": "Bölüm sayfası (https://cmpe.bogazici.edu.tr/graduate/ms-program/, 23 Aralık 2026): “All applicants are required to take the written scientific examination.” ve “Total Number of Questions: 12 (3 compulsory + 3 others = 6 questions must be solved.)”. Zorunlu üç soru programlamaya giriş; “Data Structures and Algorithms” seçmeli başlıklardan biri. Oradan bağlanan CMPE250 izlencesinde (https://registration.bogazici.edu.tr/ais/course/1336, 23 Aralık 2026; dönem 2026/2027-1, durumu “TASLAK”) 11. hafta “Çizge Gösterimi, Topolojik Sıralama”. Sözlü yalnız doktorada (https://cmpe.bogazici.edu.tr/graduate/phd-program/, 23 Aralık 2026): “Applicants who pass the written scientific examination take the oral scientific examination.”",
+   "oneri": "Bölümün yaklaşık dörtte üçü konu becerisi olarak yaşar. Kalsın: gündelik soruyu grafa çevirme paragrafı, ilk cümlesi dışında aynen; temsil, algoritma, maliyet üçlüsü, yazılı cevabın iskeleti olarak. Değişsin: takip zinciri çıksın; ağırlık sınırı BFS bölümüne taşınsın; dört hata, öteki bulgulardaki düzeltmelerle, kısa bir denetim listesi olsun ve “tahtada” sözü düşsün; İngilizce terimler metindeki ilk geçişlerine gitsin. Boşalan yere çözümüyle birlikte üç soru gelsin. Açıkla: 1.000 düğüm, 400.000 kenar ve durmadan “u ile v bağlı mı?” sorusu varsa hangi temsil? (Matris: hücre başına 1 bitle 125 KB ve tek okuma; 4 baytlık girdilerle listeler 3,2 MB.) Çöz: altı düğümlü grafta kuyruğun izini yaz ya da bağımlılık grafını giriş dereceleriyle sırala. İspatla: döngüsüz yönlü bir grafta kendisine ok girmeyen en az bir düğüm vardır. (Olmasaydı her düğümden geriye yürüyebilirdin; |V| adımda bir düğüm yinelenir, bu da döngüdür.) Başlık adı seri genelinde tek kararla verilmeli; önerim “Yazılı cevapta nasıl görünür”."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Genişlik öncelikli arama: kuyrukla katman katman, maliyet paragrafı (satır 71); Derinlik öncelikli arama: yığınla derine, 2. paragraf (satır 79)",
+   "alinti": "Her düğüm tam olarak bir katmana girer ve kuyruktan bir kez çıkar",
+   "sorun": "Düğümün kuyruktan bir kez çıkması kendiliğinden olmaz; işaretin düğüm kuyruğa girerken konmasına bağlıdır ve yazı işaretin ne zaman konduğunu söylemiyor. “Her düğüm” de fazla: ulaşılamayan düğüm hiçbir katmana girmez. DFS tarifinde başlangıç düğümünün işaretlenmesi eksik; tarif harfiyen uygulanınca b, a'yı “görülmemiş” sayıp ona ebeveyn olur. Üç zorunlu programlama sorusu olan bir sınava hazırlanan okur için yazıda tek satır kod ya da sözde kod da yok.",
+   "kanit": "hesap5.py: işaret kuyruktan alırken konursa yazının grafında 6 yerine 9 ekleme oluyor; her iki düğümün birbirine bağlı olduğu 1.000 düğümlü grafta 1.000 yerine 499.501. hesap7.py: başlangıç işaretlenmeyince P(a) = b çıkıyor ve f'den geriye yürüyüş a ile b arasında sonsuza kadar dönüyor. Kaynakta o adım var: “P(s) = None, then run visit(s)” (MIT 6.006 10. ders notu, https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/f3e349e0eb3288592289d2c81e0c4f4d_MIT6_006S20_lec10.pdf, 23 Aralık 2026). algs4 işareti kuyruğa koyarken veriyor: “Put onto the queue all unmarked vertices that are adjacent to v and mark them” (https://algs4.cs.princeton.edu/41graph/, 23 Aralık 2026).",
+   "oneri": "Maliyetten önce on satırlık BFS koy: her v için uzaklık[v] = ∞; uzaklık[s] = 0, ebeveyn[s] = yok; kuyruk = [s]; kuyruk boşalana kadar baştan u'yu al; her v komşusu için uzaklık[v] = ∞ ise uzaklık[v] = uzaklık[u] + 1, ebeveyn[v] = u, v'yi sona ekle. DFS bölümüne yedi satırlık eşi: görüldü[u] = evet; her v komşusu görülmediyse ebeveyn[v] = u ve DFS(v); döngüden sonra u'yu bitiş listesine yaz. Altına tek cümle: “İşareti kuyruğa koyarken veriyorsun; alırken verseydin aynı düğüm, ona ulaşan her kenar için yeniden girebilirdi.” Maliyet cümlesi de “ulaşılabilen her düğüm kuyruğa bir kez girer, bir kez çıkar” olsun."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Genişlik öncelikli arama: kuyrukla katman katman, doğruluk paragrafı (satır 69)",
+   "alinti": "çünkü s'den v'ye i uzunluğunda bir yol varsa o yolun sondan bir önceki düğümü s'ye i − 1 uzaklıktadır",
+   "sorun": "Cümle ancak o yol v'ye giden en kısa yolsa doğru. Yazı “en kısa” demiyor, bunun nerede kullanıldığını da göstermiyor; rastgele bir yolda sondan bir önceki düğüm çok daha yakın olabilir. İspatın düğümü burada: u'nun tam i − 1 uzaklıkta olması, daha yakın olsaydı v'nin de daha yakın olacağından gelir. Bu adımı görmeyen okur ispatı yinelerken takılır.",
+   "kanit": "hesap5.py: yazının grafında a, b, c, e, d, f yolu 5 kenarlı, ama sondan bir önceki düğüm d, a'ya 4 değil 2 uzaklıkta. MIT 6.006 10. ders notu aynı adımı koşuluyla yazıyor: “the second to last vertex on some shortest path from s to v” (https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/f3e349e0eb3288592289d2c81e0c4f4d_MIT6_006S20_lec10.pdf, 23 Aralık 2026).",
+   "oneri": "“v'nin uzaklığı i ise s'den v'ye i kenarlı bir en kısa yol vardır. O yolda v'den hemen önce gelen u, s'ye tam i − 1 uzaklıktadır: daha yakın olsaydı bir kenar ekleyip v'ye i'den kısa bir yolla varırdık.” a, b, c, e, d, f yolu, “en kısa” sözcüğünün neden gerektiğini gösteren tek satırlık karşı örnek olabilir."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Genişlik öncelikli arama: kuyrukla katman katman, doğruluk paragrafı (satır 69)",
+   "alinti": "Daha erken görülmüş olamazdı, çünkü daha erken görülseydi uzaklığı i'den küçük olurdu.",
+   "sorun": "Gösterilen tek yön şu: uzaklığı i olan her düğüm i etiketini alır. Öbür yön, yani i etiketi alan her düğümün gerçekten i uzaklıkta olduğu yazılmamış; oysa bu cümlenin kendisi ona dayanıyor (erken bir etiketin erken bir uzaklık demek olduğuna). Hipotez “j < i olan bütün katmanlar” dediği için bu güçlü tümevarımdır; metin “tümevarım makalesindeki kalıbın aynısı” deyip geçiyor.",
+   "kanit": "MIT 6.006 9. ders notu iki savı ayrı yazıyor: “Every vertex v ∈ Li must be adjacent to a vertex u ∈ Li−1” ve “No vertex that is in Lj for some j < i, appears in Li” (https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/196a95604877d326c6586e60477b59d4_MIT6_006S20_lec9.pdf, 23 Aralık 2026). Güçlü tümevarım seride BOUN 4'te tanımlı (satır 87). Sonuç doğru, eksik olan gerekçe: hesap8.py 3.000 rastgele grafta BFS etiketini bağımsız hesaplanan uzaklıkla karşılaştırdı, 15.246 düğümün hepsinde aynı.",
+   "oneri": "İki cümle ekle: “i etiketini alan her düğüme i kenarlı bir yol vardır: ebeveyninin yolu ve bir kenar. Daha kısası olsaydı, hipotez gereği o düğüm daha önceki bir katmanda etiketlenmiş olurdu.” Tümevarımı tanıtırken de “hipotezi i'den küçük bütün katmanlar için kuruyoruz, yani güçlü tümevarım” de."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "İki temsil: komşuluk listesi ve komşuluk matrisi, tablodan sonraki ilk paragraf (satır 53)",
+   "alinti": "Seçimi belirleyen tek şey grafın **yoğunluğudur**.",
+   "sorun": "Yazı iki paragraf sonra kendi cümlesini bozuyor: matrisin “düğüm sayısı küçük ve kenar sorgusu sık olduğunda” ya da cebirsel işlem yapılacağında seçildiğini söylüyor. Yalnız yoğunluğa bakan okur, seyrek ama durmadan “u ile v arasında kenar var mı?” diye sorulan bir grafta gerekçesiz kalır. Üçüncü yol da hiç anılmıyor: komşuları dizi yerine bir hash kümesinde tutmak.",
+   "kanit": "MIT 6.006 9. alıştırma notu (https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/6afd7e9a85d7d36e204533569f9fccf6_MIT6_006S20_r09.pdf, 23 Aralık 2026): komşu listeleri hash tablosuyla tutulursa “edge checking in expected O(1) time”, yer yine Θ(|V| + |E|). Erickson'un karşılaştırma tablosu (https://jeffe.cs.illinois.edu/teaching/algorithms/book/05-graphs.pdf, 23 Aralık 2026) aynı sonucu hash tablolu listelerin sütununda veriyor; matrisin üstünlüğünü yeterince yoğun grafta daha sade ve pratikte daha verimli olmasıyla açıklıyor.",
+   "oneri": "“Seçimi iki şey belirler: grafın yoğunluğu ve en sık sorduğun soru.” Yanına üçüncü seçeneği koy: “Graf seyrekse ama kenar sorgusu sıksa her düğümün komşularını bir hash kümesinde tut: yer yine |V| + |E|, sorgu beklenen sabit zaman.” “Beklenen” sözünün nedeni hashing yazısında açıklı, tek yan cümleyle bağla."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "İki temsil: komşuluk listesi ve komşuluk matrisi, maliyet tablosu (satır 50)",
+   "alinti": "Kenar ekle / sil | sabit | ekleme sabit, silme deg(u)",
+   "sorun": "Tablo yönsüz graf için kuruluyor. Yönsüz bir kenar iki listede birden durur; u–v kenarını silmek için v'nin listesi de taranır. Derecesi bir olan bir düğümün kenarını silmek bile, öbür uç bir merkezse uzun sürer. “Ekleme sabit” de ancak kenarın zaten var olup olmadığına bakmazsan doğru; yazının basit graf varsayımını korumak için bakmak gerekir.",
+   "kanit": "Erickson'un tablosu (https://jeffe.cs.illinois.edu/teaching/algorithms/book/05-graphs.pdf, 23 Aralık 2026): bağlı listelerle “Delete edge uv” satırı O(deg(u) + deg(v)), matriste O(1). hesap6.py: bir milyon düğümlü yıldız grafta, derecesi 1 olan bir ucun kenarını silerken merkezin listesinde en çok 999.999 girdiye bakılıyor.",
+   "oneri": "Hücre “ekleme sabit, silme deg(u) + deg(v)” olsun. Tablonun altına bir not: “Yönsüz kenar iki listede durduğu için iki liste de taranır. Kenar zaten var mı diye bakacaksan ekleme de tarama ister.”"
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "İki temsil: komşuluk listesi ve komşuluk matrisi, 5. paragraf (satır 37); Bağlı bileşenler: eski teoremin algoritmik karşılığı, son paragraf (satır 105)",
+   "alinti": "Bütün komşuluk listelerinin uzunlukları toplamı, yönsüz grafta derecelerin toplamıdır … Bu makale yönsüz durumla yetiniyor.",
+   "sorun": "Yazı “yönsüz durumla yetiniyor” deyip bir sonraki bölümün tamamını yönlü grafta geçiriyor; orada tam DFS çalıştırıyor, maliyet veriyor, kenar denetliyor. Yönlü grafın nasıl saklandığı ise hiç söylenmemiş: listede yalnız çıkan oklar mı var, toplam yine 2|E| mi, matris yine simetrik mi? Okur yönsüz kuralı taşıyıp her oku iki listeye de yazarsa ters bitiş sırası anlamını yitirir.",
+   "kanit": "MIT 6.006 9. alıştırma notu (https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/6afd7e9a85d7d36e204533569f9fccf6_MIT6_006S20_r09.pdf, 23 Aralık 2026): “we store only the out-going neighbor vertices for each vertex”. Erickson (https://jeffe.cs.illinois.edu/teaching/algorithms/book/05-graphs.pdf, 23 Aralık 2026) yönlü kenarı yalnız bir kez saklıyor. Yazının bağımlılık grafında çıkan ok listelerinin toplam uzunluğu 8, yani |E|; 2|E| değil.",
+   "oneri": "Temsil bölümüne kısa bir paragraf ekle: “Kenarların yönü varsa u'nun listesine yalnız u'dan çıkan oklar girer; toplam 2|E| değil |E| olur. Matriste A[u][v] yalnız u'dan v'ye ok varsa 1'dir, simetri kaybolur. Bir düğüme giren okları sormak istersen ters listeyi de tutarsın ya da bütün listeleri tararsın.” Yetinme cümlesi yalnız bileşen hesabına daralsın: “Bileşenleri burada yönsüz graf için buluyoruz.”"
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "orta",
+   "yer": "Topolojik sıralama: kısmi sıranın algoritması, 2. paragraf (satır 111)",
+   "alinti": "hiçbir yönlü döngüsü olmayan yönlü graftır",
+   "sorun": "“Yönlü döngü” serinin hiçbir yazısında tanımlanmamış. Okurun elindeki tek döngü tanımı yönsüz graflar için ve en az üç düğüm istiyor. Ona göre a → b → a bir döngü değildir ve birbirini bekleyen iki iş DAG sayılır; sıralamanın varlığı da döngü denetimi de bu durumda yanlış anlaşılır.",
+   "kanit": "BOUN 7, satır 73: “Döngü (cycle) ise en az üç düğümlü, başladığı düğümde biten …”. algs4 4.2 (https://algs4.cs.princeton.edu/42digraph/, 23 Aralık 2026): “A directed cycle is a directed path (with at least one edge) whose first and last vertices are the same.” hesap4.py: x ile y'nin birbirine ok verdiği iki düğümlü grafta ters bitiş sırası y → x okunu bozuyor, yani algoritma bunu döngü sayıyor.",
+   "oneri": "Tanımı yerinde aç: “Yönlü döngü, okları izleyerek başladığın düğüme döndüğün, en az bir ok içeren bir yürüyüştür. Yönsüz graftaki üç düğüm koşulu burada yoktur: a → b → a da, kendine dönen tek ok da döngüdür.” En küçük örnek olarak birbirini bekleyen iki iş yeter."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Bağlı bileşenler: eski teoremin algoritmik karşılığı, son paragraf (satır 105)",
+   "alinti": "bulmanın klasik yollarından biri DFS'i iki kez, ikincisini grafın kenarları ters çevrilmiş hâlinde çalıştırmaktır",
+   "sorun": "Tarifin işleyen yarısı yazılmamış: ikinci geçişte başlangıç düğümleri, birinci geçişin ters bitiş sırasıyla denenmeli. Bu koşul olmadan iki DFS yanlış cevap verir. Okur cümleyi olduğu gibi uygularsa ayrı bileşenleri birleştirir.",
+   "kanit": "hesap4.py: yalnız x → y oku olan grafta, kenarlar ters çevrilmişken ikinci geçiş y'den başlarsa {x, y} tek bileşen çıkıyor; ters bitiş sırasıyla {x} ve {y}. Yazının bağımlılık grafında ikinci geçiş g'den başlarsa yedi düğüm tek bileşen oluyor, doğru cevap yedi ayrı bileşen. algs4 4.2 (https://algs4.cs.princeton.edu/42digraph/, 23 Aralık 2026): “consider the unmarked vertices in the order just computed instead of the standard numerical order”. Aynı sayfanın alıştırmasına göre ikinci geçiş BFS olsa da bileşenler bulunuyor; belirleyici olan sıra.",
+   "oneri": "Yarım tarif çıksın. Kalsın: güçlü bağlı bileşenin açık tanımı (u'dan v'ye ve v'den u'ya yol varsa ikisi aynı bileşendedir) ve algoritmanın ileriye bırakıldığı; NP-tamlık yazısı ikisine de dayanıyor (BOUN 25, satır 116 ve 120). Bir ipucu kalacaksa doğrusu şu olsun: “iki geçişli bir DFS ile bulunur; püf noktası ikinci geçişin düğümleri hangi sırayla denediğidir.”"
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Topolojik sıralama: kısmi sıranın algoritması, 4. paragraf (satır 115)",
+   "alinti": "**Bitiş sırasının tersi, DAG'da bir topolojik sıralamadır.**",
+   "sorun": "Neden bitiş sırası da ziyaret sırası değil? Okurun ilk tahmini, düğümleri uğradığı sırayla yazmak olur: önce iş, sonra ona bağlı işler. Yazı bu doğal tahmini anmadığı için kural gökten inmiş gibi duruyor; iki durumlu ispat da neyi kurtardığı görünmeden okunuyor.",
+   "kanit": "hesap4.py, yazının grafı: ziyaret sırası a, c, e, g, d, f, b. Bu sırada e, beklediği d'den önce duruyor; b → d, d → e ve f → g bozuluyor. Ters bitiş sırası sekiz okun hepsini sağlıyor; düğümleri 5.040 farklı sırayla denediğimde de her seferinde sağladı.",
+   "oneri": "Kuraldan önce tahmini sına: “Düğümleri uğradığın sırayla yazsan olmaz: a, c, e, g, d, f, b dizisinde e, beklediği d'den önce gelir. e'ye c'den varırsın; d'nin de onu beklettiğini henüz görmemişsindir. Bir düğüm bittiğinde ise ondan gidilebilen her şey bitmiştir. O yüzden sondan başa yazarsın.” Sonra iki durumlu ispat gelsin."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Derinlik öncelikli arama: yığınla derine, 4. paragraf (satır 83) ve 7. paragraf (satır 91); Şekil 2'nin alt satırı",
+   "alinti": "Ama DFS'in verdiği ağaç **en kısa yollar ağacı değildir**.",
+   "sorun": "Neden olmadığı söylenmiyor; yerinde bir uyarı ve şekil var. Okur sonucu ezberler, nedeni göremez: DFS'te derinlik, düğümün ne kadar uzak olduğunu değil, o an hangi sapaktan gelindiğini ölçer. Kesinlik de yanıltabilir: tek tek düğümlerde DFS doğru uzaklığı bulabilir. “Listeler farklı sırada tutulursa farklı bir DFS ağacı verir” sözü de “verebilir” olmalı.",
+   "kanit": "hesap2.py, yazının grafı: 5.184 liste sırasından 1.296'sında f'nin DFS derinliği, gerçek uzaklığı olan 3; bütün sıralar yalnız 8 farklı ağaç veriyor, yani farklı iki sıra aynı ağacı verebiliyor. hesap7.py, 20.000 rastgele bağlı yönsüz graf: DFS ağacının tamamı ancak grafın kendisi ağaçsa en kısa yollar ağacı oluyor. Nedeni kısa: ağaca girmeyen her kenar bir düğümü en az iki seviye yukarısındaki bir atasına bağlar, oysa o kenar tek adımdır. MIT 6.006 10. ders notu (https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/f3e349e0eb3288592289d2c81e0c4f4d_MIT6_006S20_lec10.pdf, 23 Aralık 2026) “not necessarily shortest”, 10. alıştırma notu (https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/d9265b3b33d238ff914b0223ac8e7628_MIT6_006S20_r10.pdf, 23 Aralık 2026) “unlike a BFS tree, a DFS tree will not represent shortest paths in an unweighted graph” diyor.",
+   "oneri": "Nedeni yazının grafıyla söyle: “d, a'dan b üzerinden iki adımdır. Ama DFS b'den önce c'ye sapar, c'den e'ye iner ve d'ye e'den varır; d'nin derinliği 4 olur.” Kuralı ekle: “BFS ağacındaki derinlik uzaklıktır, DFS ağacındaki derinlik yalnız izlediğin yolun boyudur; bazı düğümlerde ikisi tutar, garanti yoktur.” 91. satırda “farklı bir DFS ağacı verebilir”, şekilde “en kısa yolu garanti etmez”."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Derinlik öncelikli arama: yığınla derine, 3. paragraf (satır 81)",
+   "alinti": "Bir kaynaktan erişilebilirlik için Θ(|V|) ek işe gerek yoktur, çünkü ulaşılmayan düğümlere bir değer atamıyoruz.",
+   "sorun": "Yazı DFS için üç ayrı maliyet söylüyor: burada O(|E|), tabloda |V| + |E|, kutuda O(|V| + |E|). Hangisinin ne zaman geçerli olduğu belli değil. “Görüldü” işaretini dizide tutarsan |V| hücreyi baştan sıfırlarsın, yani ek iş vardır. BFS'te de ulaşılamayan düğümlere sonsuz yazmazsan aynı kazanç olur; ayrım DFS'e özgü değil. Okur buradan DFS'in BFS'ten ucuz olduğu sonucunu çıkarır.",
+   "kanit": "MIT'nin iki notu iki ayrı seçim yapıyor. 10. ders notu (https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/f3e349e0eb3288592289d2c81e0c4f4d_MIT6_006S20_lec10.pdf, 23 Aralık 2026): “Unlike BFS, not returning a distance for each vertex, so DFS runs in O(|E|) time”. 10. alıştırma notu (https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/d9265b3b33d238ff914b0223ac8e7628_MIT6_006S20_r10.pdf, 23 Aralık 2026): “Because the parent array returned has length |V|, depth-first search runs in O(|V| + |E|) time”. Fark, kaydın |V| hücreli bir dizide mi yoksa yalnız görülenleri tutan bir sözlükte mi durduğu.",
+   "oneri": "Tek kural ver: “İşaretleri |V| hücreli bir dizide tutarsan ikisi de O(|V| + |E|) sürer. Yalnız gördüklerini bir hash kümesinde tutarsan iş, kaynaktan ulaştığın parçanın kenarları kadardır; bu BFS için de doğrudur.” Tek kaynaktan dolaşma grafın küçük bir parçasında kalabildiği için O, bütün grafı gezen sarmalayıcı için Θ yazıldığı da aynı yerde söylenebilir."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "orta",
+   "yer": "Derinlik öncelikli arama: yığınla derine, “Sesli anlat” kutusu (satır 95)",
+   "alinti": "Derinlemesine yapıyla ilgili bir soru varsa DFS seçerim: erişilebilirlik, bağlı bileşenler, döngü tespiti, topolojik sıralama.",
+   "sorun": "Okurun aklında kalacak seçim kuralı yanlış kurulmuş. Sayılan dört işin dördü de BFS'le ya da bir kuyrukla yapılır; yazı da biraz sonra “BFS de DFS de” erişilebilen düğümleri bulur diyor ve bileşen sarmalayıcısını ikisi için birden kuruyor. “Derinlemesine yapı” sözü ne zaman DFS gerektiğini söylemiyor. DFS'i özel yapan, bir düğümün ancak ondan gidilen her şey bittikten sonra bitmesidir.",
+   "kanit": "MIT 6.006 10. ders notu (https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/f3e349e0eb3288592289d2c81e0c4f4d_MIT6_006S20_lec10.pdf, 23 Aralık 2026): “Consider a graph algorithm A that solves Single Source Reachability … Claim: A can be used to solve Connected Components”; algoritma hangisi olursa olsun. algs4'ün TopologicalX sınıfı (https://algs4.cs.princeton.edu/42digraph/TopologicalX.java.html, 23 Aralık 2026) topolojik sıralamayı “nonrecursive, queue-based algorithm” ile V + E'yle orantılı sürede yapıyor. hesap6.py: 20.000 rastgele yönlü grafta (8.457'si döngülü) kuyrukla çalışan giriş derecesi yöntemi ile DFS'in döngü kararı her seferinde aynı.",
+   "oneri": "Kuralı soruya göre yaz: “Uzaklık ya da en az adım soruluyorsa BFS. Cevap, bir düğümden gidilen her şeyin bitmiş olmasına dayanıyorsa DFS: ters bitiş sırası, dönüşte hesaplanan değerler, döngünün düğümleri. Yalnız ‘ulaşılır mı, kaç parça var?’ soruluyorsa hangisi kolayına geliyorsa.” Kutudan çıkarılıp DFS bölümünün sonuna konsun."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Topolojik sıralama: kısmi sıranın algoritması, 4. paragraf (satır 115)",
+   "alinti": "Algoritma şaşırtıcı derecede kısadır. Tam DFS çalıştır ve düğümlerin **bitiş sırasını (finishing order)** kaydet",
+   "sorun": "Topolojik sıralama tek yöntemle anlatılıyor; elle yapması daha kolay olanı yok: önünde iş kalmayan düğümü alıp oklarını silmek. Bir iş listesini gündelik hayatta da böyle dizeriz. Sınavın bağladığı izlence topolojik sıralamayı graf temsiliyle aynı haftaya koyuyor ve ders kitabında konu DFS'ten önce geliyor; oradaki yöntem büyük olasılıkla bitiş sırası değil. Bu yöntemi bilmeyen okur kâğıtta kısa bir iz süremez.",
+   "kanit": "CMPE250 izlencesi (https://registration.bogazici.edu.tr/ais/course/1336, 23 Aralık 2026; 2026/2027-1, “TASLAK”): 11. hafta “Çizge Gösterimi, Topolojik Sıralama”, kitap Weiss, 3. basım. Yayınevinin içindekiler listesi (https://www.pearson.com/en-us/subject-catalog/p/data-structures-and-algorithm-analysis-in-java/P200000003475/9780132576277, 23 Aralık 2026): 9.2 Topological Sort, 9.6 Applications of Depth-First Search; kitabın metnini görmedim, yöntem sıradan çıkarım. algs4 4.2 (https://algs4.cs.princeton.edu/42digraph/, 23 Aralık 2026) aynı yöntemi “Queue-based topological order algorithm” diye veriyor. hesap6.py'nin izi, yazının grafı: giriş dereceleri a 0, b 0, c 1, d 2, e 2, f 1, g 2; çıkış sırası a, b, c, d, e, f, g. g → a eklenince yalnız b çıkabiliyor, altı düğüm kalıyor.",
+   "oneri": "DFS yönteminden sonra kısa bir paragraf ekle: “Elle yaparken başka bir yol daha kolaydır. Her düğüme kaç ok girdiğini say (giriş derecesi, indegree). Sıfır olanı sıraya yaz, ondan çıkan okları sil, yeni sıfırlananları kuyruğa koy. Kuyruk boşaldığında elinde düğüm kaldıysa graf döngülüdür.” Altına yazının grafının derece satırı ve çıkış sırası gelsin. Maliyeti de söyle: her düğüm ve her ok bir kez, |V| + |E|."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Derinlik öncelikli arama: yığınla derine, “Sesli anlat” kutusunun son cümlesi (satır 95)",
+   "alinti": "BFS'in kuyruğu en geniş katman kadar büyür, DFS'in yığını en uzun yol kadar derinleşir.",
+   "sorun": "Kuyruk iki ardışık katmanın parçalarını aynı anda taşır, bu yüzden en geniş katmanı aşabilir. DFS'te belirleyici olan grafın en uzun yolu değil, o dolaşmanın indiği derinliktir. Cümle işin okura dokunan yanını da söylemiyor: özyineleme kullanınca bu derinlik çağrı yığınına biner ve uzun bir zincirde program çöker.",
+   "kanit": "hesap5.py: kökün 3 çocuğu, ilk çocuğun da 3 çocuğu varsa en geniş katman 3, kuyruğun en uzun hâli 5; 1.000'er çocukla katman 1.000, kuyruk 1.999. hesap2.py: yazının grafında DFS ağacının derinliği liste sırasına göre 4 ya da 5. Python 3.14.7'de varsayılan sınır 1.000: 900 düğümlü zincir özyinelemeyle geziliyor, 1.000 düğümlüsü RecursionError veriyor; kendi yığınını tutan sürüm bir milyon düğümü geziyor. algs4 4.1'in bir alıştırması da yığın taşmasına örnek olarak “line graph” veriyor (https://algs4.cs.princeton.edu/41graph/, 23 Aralık 2026).",
+   "oneri": "“BFS'in kuyruğu iki komşu katmanın açılmamış düğümlerini tutar; geniş grafta büyür. DFS indiği derinlik kadar bekleyen çağrı tutar; uzun zincirde büyür. Python'da varsayılan sınır 1.000 çağrıdır, bu yüzden uzun zincirde kendi yığınını tut.” Karmaşıklık yazısının “özyineleme derinliği doğrudan bellek maliyetidir” sözüne bağlanabilir (BOUN 9, satır 118)."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "orta",
+   "yer": "Mülakatta nasıl görünür, dört hata paragrafı (satır 135)",
+   "alinti": "ziyaret işaretini koymayı unutmak — döngülü bir grafta bu sonsuz döngüdür",
+   "sorun": "Okur bundan “graf döngüsüzse işaret şart değil” sonucunu çıkarır. Yönsüz grafta döngü gerekmez, tek kenar yeter: a'dan b'ye gidersin, b'nin listesinde yine a vardır. Döngüsüz yönlü grafta ise program biter, ama aynı düğüme onu gören her yol için yeniden uğrar; süre üstel büyüyebilir.",
+   "kanit": "hesap5.py: tek kenarlı yönsüz grafta işaretsiz BFS 1.000 adım sonra hâlâ bitmemişti, işaretsiz özyinelemeli DFS 998 çağrıda RecursionError verdi. Uç uca eklenmiş 18 eşkenar dörtgenden oluşan döngüsüz bir grafta (55 düğüm, 72 ok) işaretsiz dolaşma 1.048.573 ziyaret yapıyor.",
+   "oneri": "“İşareti unutursan yönsüz grafta tek bir kenar bile sonsuz döngüye yeter: iki uç birbirini çağırır. Döngüsüz yönlü grafta program biter, ama ortak alt işleri her yol için yeniden gezersin; 55 düğümde bir milyonu aşkın ziyaret.” Cümle, işaretin ilk geçtiği BFS bölümüne taşınabilir. “Tahtada kod yazarken” çıksın."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Genişlik öncelikli arama: kuyrukla katman katman, son paragraf (satır 73); yinelenişi satır 133",
+   "alinti": "Kenarların ağırlığı olduğunda katman fikri çöker ve ağırlıklar negatif değilse öncelik kuyruğuna ihtiyaç duyulur",
+   "sorun": "Yazının en önemli sınırı bu ve tek bir örneği yok; “çöker” sözü neyin bozulduğunu göstermiyor. Cümle fazla da geniş: ağırlıklar birbirine eşitse katmanlar çökmez. Arkasından ağırlıklı yollar yazısının cevabı veriliyor, üstelik eksik: döngüsüz yönlü grafta öncelik kuyruğu gerekmez. Aynı uyarı 73. ve 133. satırlarda iki kez veriliyor, ikisinde de sayı yok.",
+   "kanit": "hesap5.py: s–a 10, s–b 1, b–a 1. BFS a'yı tek kenarla bulur ve 10 öder; b üzerinden iki kenar 2 tutar. BOUN 23, satır 91: “Bütün ağırlıklar eşitse kuyruk yeter”; satır 93'e göre döngüsüz yönlü grafta düğümleri topolojik sırada işlemek yeter. algs4 4.4 (https://algs4.cs.princeton.edu/44sp/, 23 Aralık 2026) de iki durumu ayırıyor: “We can solve shortest path problems if (i) all weights are nonnegative or (ii) there are no cycles.”",
+   "oneri": "Örneği koy: “s ile a arasında 10 dakikalık doğrudan yol, b üzerinden 1 + 1 dakikalık iki yol olsun. BFS az kenarlı olanı, yani 10 dakikayı seçer. Kuyruk kenar sayar, dakika saymaz.” Koşulu “ağırlıklar eşit değilse” diye düzelt. Çözümü burada söyleme; “bunun için gereken yapı ağırlıklı en kısa yollar yazısında” yeter. İkinci uyarı çıksın. Bütün kenarların aynı maliyette sayıldığı uyarısı kalmalı, BOUN 23 ona dayanıyor (satır 23)."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Bağlı bileşenler: eski teoremin algoritmik karşılığı, 1. paragraf (satır 99)",
+   "alinti": "Her düğüm tam olarak bir kez ziyaret edildiği için maliyet yine Θ(|V| + |E|)'dir.",
+   "sorun": "Sonuç, işaretlerin bütün aramalarda ortak olmasına ve yalnız bir kez sıfırlanmasına bağlı; ikisi de söylenmiyor. Oysa BFS bölümünde her aramaya, ulaşılamayan düğümlere sonsuz yazmak için Θ(|V|) pay ayrılmıştı. Okur o BFS'i olduğu gibi döngüye koyarsa çok parçalı grafta maliyet |V|²'ye çıkar.",
+   "kanit": "hesap6.py: 100.000 yalıtık düğümde dizileri her aramada yeniden kurmak 10¹⁰ hücre yazıyor, bir kez kurmak 100.000. MIT 6.006 10. alıştırma notundaki full_dfs (https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/d9265b3b33d238ff914b0223ac8e7628_MIT6_006S20_r10.pdf, 23 Aralık 2026) ebeveyn dizisini döngüden önce bir kez kuruyor ve bütün aramalara aynı diziyi veriyor.",
+   "oneri": "“İşaret dizisini bir kez kurarsın, bütün aramalar onu paylaşır. Böylece sıfırlama |V|, aramaların toplamı da |V| + 2|E| tutar.” Ardından tuzağı söyle: “BFS'i her seferinde baştan sıfırlayarak çağırırsan yüz bin yalnız düğümde on milyar hücre yazarsın.”"
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Topolojik sıralama: kısmi sıranın algoritması, döngü paragrafı (satır 121)",
+   "alinti": "Graf döngülüyse ters bitiş sırası topolojik sıralama olamaz; o hâlde sırayı bulduktan sonra her kenarı tek tek denetle",
+   "sorun": "“Döngülüyse sıra bozulur” önermesinden “sıra bozulduysa döngülüdür” sonucu çıkmaz; bu, koşullunun karşıtıdır. Sonuç doğru, gösterilen gerekçe değil. Mantık yazısının uyardığı hata, ispat yazması istenecek okura örnek olarak sunuluyor.",
+   "kanit": "Doğru yol hemen üstteki teoremin karşıt tersi: döngüsüz grafta ters bitiş sırası her zaman geçerlidir, öyleyse geçersizse graf döngüsüz değildir. MIT 6.006 10. ders notu (https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/f3e349e0eb3288592289d2c81e0c4f4d_MIT6_006S20_lec10.pdf, 23 Aralık 2026) böyle yazıyor: “If reverse finishing order for Full-DFS is not a topological order, then G must contain a cycle”. Karşıt ile karşıt tersin farkı BOUN 2'de, “Koşullunun dört akrabası” başlığında (satır 66). hesap6.py: 20.000 rastgele yönlü grafta iki yön de tuttu.",
+   "oneri": "“Az önce gösterdik: döngüsüz grafta ters bitiş sırası hiçbir oku bozmaz. Öyleyse bozulan tek bir ok bile döngünün kanıtıdır. Döngü varsa da geçerli bir sıra zaten yoktur, denetim mutlaka bir okta takılır.” İlk yarı yanlış alarm olmadığını, ikinci yarı döngünün kaçmadığını gösterir."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Topolojik sıralama: kısmi sıranın algoritması, döngü paragrafı (satır 121)",
+   "alinti": "Aynı algoritma kenar başına sabit bir ek denetimle **döngü tespiti** de verir.",
+   "sorun": "Denetim yalnız “var” ya da “yok” der; döngünün hangi düğümlerden geçtiğini vermez, oysa çoğu zaman istenen odur ve işletim sistemleri yazıları döngü tespitini buradan alıyor. Ok başına sabit iş de bir koşula bağlı: her düğümün sıradaki yeri bir dizide durmalı, yoksa her okta sıra baştan taranır. Okurun kendi bulacağı kestirme, “görülmüş düğüme gelirsem döngüdür”, yönlü grafta yanlış alarm verir ve yazı uyarmıyor.",
+   "kanit": "hesap6.py, yazının grafı, döngü yokken: DFS d → e, f → g ve b → d oklarında görülmüş bir düğüme geliyor, üçü de döngü değil. Doğru denetim, çağrısı henüz bitmemiş düğüme giden oka bakmak: g → a eklenince a → c → e → g → a döngüsünü veriyor. MIT 6.006 10. ders notu (https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/f3e349e0eb3288592289d2c81e0c4f4d_MIT6_006S20_lec10.pdf, 23 Aralık 2026): “To return such a cycle, maintain the set of ancestors along the path back to s”; sıra denetimi için “via a hash table or direct access array”. algs4'ün DirectedCycle sınıfı (https://algs4.cs.princeton.edu/42digraph/DirectedCycle.java.html, 23 Aralık 2026) bunu onStack dizisiyle yapıyor. BOUN 31, satır 107 kilitlenme tespitini bu algoritmaya dayandırıyor.",
+   "oneri": "İkinci bir yol ekle: “Bir ok, çağrısı henüz bitmemiş bir düğüme gidiyorsa döngü oradadır; açık çağrılar döngünün düğümlerini de söyler. Görülmüş ama bitmiş düğüme giden ok zararsızdır, yazının grafında d → e gibi.” Sıra denetiminin yanına da “her düğümün sıradaki yerini bir dizide tut” notu düş."
+  },
+  {
+   "tur": "sekil_kusuru",
+   "onem": "orta",
+   "yer": "Derinlik öncelikli arama: yığınla derine, Şekil 2 (bfs-dfs-agaclari.svg) ve alt metni (satır 85)",
+   "alinti": "Altında yığın ya da özyineleme kullanıldığı ve ağacın derinliğinin beş olduğu not edilmiş.",
+   "sorun": "Sağdaki ağacın en altındaki f dairesi, altındaki satırın “özyineleme” sözcüğüne biniyor. Ağaca girmeyen kenarlar çizilmediği için şekil iki dolaşmanın asıl yapı farkını göstermiyor: BFS'te bu kenarlar aynı katmanı ya da komşu iki katmanı, DFS'te bir düğümü bir atasıyla birleştirir. “DFS en kısa yol vermez” kesinliği ile “yığın ya da özyineleme” eşitliği metindeki iki kusuru yineliyor.",
+   "kanit": "SVG kaynağı: f dairesi cy = 300, r = 15, alt kenarı 315; altındaki yazının taban çizgisi y = 324 ve harfleri 13 birim, yani üst parçaları dairenin içine giriyor. PNG'de çakışma gözle görülüyor. hesap1.py: ağaç dışı kenarlar BFS'te b–c, d–e, e–f; DFS'te a–c, b–d, e–f. Alt metin 126 sözcük, yazar rehberinin sınırı 120.",
+   "oneri": "İki alt satırı y = 340'a, yatay çizgiyi ve dikey ayracın ucunu 360'a, son cümleyi 386'ya indir; viewBox yüksekliği 388 yerine 404 olsun. Ağaç dışı üçer kenarı ince ve kesikli çiz. Etiketler: “özyineleme; ağacın derinliği 5” ve “DFS en kısa yolu garanti etmez”. Alt metin kesikli kenarları da söylesin, 120 sözcüğü aşmasın."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "dusuk",
+   "yer": "Derinlik öncelikli arama: yığınla derine, şekilden sonraki 2. paragraf (satır 89)",
+   "alinti": "İki algoritma aynı düğümleri bulur, aynı maliyetle çalışır ve **tamamen farklı ağaçlar üretir**.",
+   "sorun": "İki ağaç beş kenarın üçünü paylaşıyor. Asıl fark, düğümlerin kaçıncı seviyeye düştüğünde; “tamamen” sözü okurun gözünü yanlış yere çeviriyor.",
+   "kanit": "hesap1.py: BFS ağacı ab, ac, bd, ce, df; DFS ağacı ab, bc, ce, de, df. Ortak olan ab, ce, df. Şekil 2'den de sayılabiliyor.",
+   "oneri": "“İki algoritma aynı düğümleri bulur; ağaçları beş kenarın üçünü paylaşır, ama f birinde üçüncü, öbüründe beşinci seviyededir.”"
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "dusuk",
+   "yer": "Bağlı bileşenler: eski teoremin algoritmik karşılığı, 2. paragraf (satır 101)",
+   "alinti": "kümeler makalesinde de her denklik bağıntısının kümeyi parçalara ayırdığını ispatlamıştık",
+   "sorun": "Kümeler yazısı teoremi söylüyor, ispatlamıyor; MIT notundaki numarasını verip örneğe geçiyor. İspatı aramak için geri dönen okur bulamaz.",
+   "kanit": "BOUN 5, satır 103: teorem cümlesi, ardından “MIT ders notlarında bu Teorem 9.10.4 olarak verilir”; ispat yok. BOUN 5'in haritası ispatın oraya eklenmesini öneriyor.",
+   "oneri": "BOUN 5'e ispat eklenirse cümle doğru olur, kalsın. Eklenmezse “görmüştük” de. İki yazının düzeltmesi birlikte karara bağlansın."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Derinlik öncelikli arama: yığınla derine, 4. paragraf (satır 83)",
+   "alinti": "Bu, mülakatta en sık yakalanan noktalardan biridir.",
+   "sorun": "Yüksek lisansta sözlü mülakat yok; “en sık” sözünün de sayılmış bir dayanağı yok. Cümle, gelmesi gereken nedenin yerini tutuyor.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/, 23 Aralık 2026: bütün adaylar yazılı sınava giriyor. Yazıda ve kaynakçasında bu sıklığı gösteren bir kaynak yok.",
+   "oneri": "Cümle çıksın; yerine DFS'in neden en kısa yolu garanti etmediği gelsin."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "İki temsil: komşuluk listesi ve komşuluk matrisi, son paragraf (satır 57)",
+   "alinti": "Mülakatta doğru cümle \"komşuluk listesi kullanırım\" değil, \"graf seyrek olduğu için komşuluk listesi kullanırım",
+   "sorun": "Öğüt doğru, sahnesi eski: yüksek lisans sınavı yazılı. Cümlenin devamındaki “yoğun olsaydı ve sık sık kenar sorgusu yapacak olsaydım” da koşulu daraltıyor; yoğun grafta matris, sık sorgu olmasa da yerini hak eder ve yazı bunu iki paragraf önce söylüyor.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/, 23 Aralık 2026: sınav yazılı. Yoğunluk eşiği için hesap3.py: matriste hücre başına 1 bit, listede girdi başına 4 bayt sayılırsa matris yaklaşık yüzde 3,1 yoğunluğun üstünde yerden de kazanıyor.",
+   "oneri": "“Seçimi koşuluyla yaz: graf seyrek olduğu için komşuluk listesi; yoğun olsaydı ya da sık sık kenar sorsaydım matris.” Koşullu cümle yazının en kullanışlı cümlelerinden biri, kendisi kalsın."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Mülakatta nasıl görünür, son paragraf (satır 137)",
+   "alinti": "İngilizce karşılıklar hazır olmalıdır: *adjacency list*, *adjacency matrix*, *sparse* / *dense*",
+   "sorun": "Liste sözlü görüşmeye hazırlık notu gibi duruyor; okur terimi metinde gördüğü yerde değil, en sonda yalnız başına görüyor. Çoğu zaten ilk geçtiği yerde parantez içinde var. Üçünün karşılığı ise metinde hiç verilmiyor.",
+   "kanit": "Metin araması: connected component, reachability ve cycle detection yalnız bu listede. Bölümün sayfası “The education is exclusively in English” diyor (https://cmpe.bogazici.edu.tr/graduate/ms-program/, 23 Aralık 2026), ama sınavın dilini söylemiyor; bu varsayılmamalı.",
+   "oneri": "Liste çıksın. Üç eksik karşılık ilk geçişlerine girsin: bağlı bileşen (connected component), erişilebilirlik (reachability), döngü tespiti (cycle detection). BOUN 35, satır 27 erişilebilirliğin bu yazıdan beri reachability demek olduğunu söylüyor; o eşleşme kaybolmasın."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "dusuk",
+   "yer": "İki temsil: komşuluk listesi ve komşuluk matrisi, 2. paragraf (satır 33) ve yazının tamamı",
+   "alinti": "u'nun kaç komşusu olursa olsun, bütün satırı taramayı gerektirir: Θ(|V|)",
+   "sorun": "Θ yazıda 22 kez geçiyor, ne dediği hiç açıklanmıyor; tanımı bir sonraki yazıda. Aynı paragraflarda O da kullanılıyor ve okur birinden ötekine neden geçildiğini bilemiyor.",
+   "kanit": "Sayım: gövdede 18, kaynakçada 4 geçiş. Seride ilk kullanım BOUN 15, satır 32, orada da açıklama yok; tanım BOUN 17'de. BOUN 9'un haritası adını ve okunuşunu orada vermeyi öneriyor.",
+   "oneri": "İlk geçişte yarım cümle: “Θ(|V|), yani iş |V| ile orantılı: ne daha hızlı ne daha yavaş büyür.” Tanımı asimptotik analiz yazısına bırak. BOUN 9 düzeltilirse yalnız “teta” diye hatırlatmak yeter."
+  },
+  {
+   "tur": "kaynaksiz_iddia",
+   "onem": "dusuk",
+   "yer": "İki temsil: komşuluk listesi ve komşuluk matrisi, son paragraf (satır 57)",
+   "alinti": "Pratikte neredeyse bütün büyük graflar seyrektir; bu yüzden varsayılan cevap komşuluk listesidir.",
+   "sorun": "Ölçü, kaynak ve neden yok. Oysa neden basit ve kalıcı: ağ büyüdükçe bir düğümün komşu sayısı aynı hızla büyümez.",
+   "kanit": "Sedgewick ve Wayne'in slaytı (https://algs4.cs.princeton.edu/lectures/keynote/41UndirectedGraphs-2x2.pdf, 23 Aralık 2026): “Real-world graphs tend to be sparse”, gerekçesi çok sayıda düğüm ve küçük ortalama derece. Bu bir eğilim; “neredeyse bütün” sözünü taşımıyor. Kendi hesabım: bir milyon düğümlü bir ağın yarı dolu olması için düğüm başına yaklaşık 500.000 komşu gerekir.",
+   "oneri": "“Büyük ağlar seyrek olma eğilimindedir: ağdaki kişi sayısı bin katına çıkınca senin arkadaş sayın bin katına çıkmaz. Bir milyon kişilik ağın yarı dolu olması için herkesin yaklaşık 500.000 arkadaşı olmalıydı.” algs4 zaten kaynakçada."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "dusuk",
+   "yer": "İki temsil: komşuluk listesi ve komşuluk matrisi, hesap paragrafı (satır 55)",
+   "alinti": "Komşuluk listeleri ise 10⁶ + 2 × 10⁷ = 2,1 × 10⁷ girdi tutar.",
+   "sorun": "Matris baytla, listeler girdi sayısıyla veriliyor; okur 125 GB'ı 21 milyon girdiyle karşılaştıramıyor. Yazının en güçlü sayısı, iki temsilin arasındaki kat, söylenmeden kalıyor.",
+   "kanit": "hesap3.py: girdi başına 4 bayt sayılırsa 2,1 × 10⁷ girdi 84 MB, yani 125 GB'ın yaklaşık 1.500'de biri. 8 baytla 168 MB.",
+   "oneri": "Cümleyi bitir: “… 2,1 × 10⁷ girdi tutar; girdi başına 4 baytla 84 MB, matrisin yaklaşık 1.500'de biri.”"
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "dusuk",
+   "yer": "Topolojik sıralama: kısmi sıranın algoritması, ispat paragrafı (satır 117)",
+   "alinti": "Graf döngüsüz olduğu için v'den u'ya gidilemez; yani v'nin ziyareti u'yu hiç görmeden biter.",
+   "sorun": "İki durumda da belirleyici küçük adım okura kalıyor. Durum 2'de döngüsüzlük yolu neden kapatıyor? Yol olsaydı (u, v) oku onu döngüye çevirirdi. Durum 1'de “önce ziyaret edildi”den “önce bitti”ye geçiş, çağrıların iç içe olmasına dayanıyor; bu da söylenmiyor.",
+   "kanit": "MIT 6.006 10. ders notunun ispatı (https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/f3e349e0eb3288592289d2c81e0c4f4d_MIT6_006S20_lec10.pdf, 23 Aralık 2026) aynı iki durumu aynı kısalıkta veriyor: “u can't be reached from v since graph is acyclic”. Orada sınıfta anlatılan ara adım burada yazıya geçmemiş.",
+   "oneri": "Durum 2: “v'den u'ya bir yol olsaydı (u, v) oku onu kapatıp döngü yapardı.” Durum 1: “v'nin çağrısı u'nun çağrısının içinde açılır; içteki çağrı dıştakinden önce kapanır.”"
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Derinlik öncelikli arama: yığınla derine, “Sesli anlat” kutusu (satır 95)",
+   "alinti": "BFS kuyruk kullanır, yani önce göreni önce açar",
+   "sorun": "“Önce göreni” başka bir şey söylüyor: açılan, gören değil görülen düğümdür.",
+   "kanit": "Aynı yazının 65. satırında doğrusu var: “önce gördüğünü önce açmak istiyorsun”.",
+   "oneri": "“önce gördüğünü önce açar”. Kutu çıkarsa düzeltme kendiliğinden düşer."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "dusuk",
+   "yer": "Topolojik sıralama: kısmi sıranın algoritması, son paragraf (satır 127)",
+   "alinti": "Son bir bağlantı: topolojik sıralama tek değildir.",
+   "sorun": "Genel kural olarak yanlış: her iş bir öncekini bekliyorsa tek sıra vardır. Kutudaki “genellikle birden çok geçerli cevap vardır” daha doğru.",
+   "kanit": "hesap4.py: yazının grafında 12 geçerli sıra var; 7'sinde a, b'den önce, 5'inde b, a'dan önce. algs4 4.2 (https://algs4.cs.princeton.edu/42digraph/, 23 Aralık 2026): “a digraph has a unique topological ordering if and only if there is a directed edge between each pair of consecutive vertices in the topological order”.",
+   "oneri": "“Birden çok geçerli sıra olabilir; bu grafta 12 tane var. Sıra ancak ardışık her iki iş arasında bir ok varsa tektir, a → b → c zincirindeki gibi.”"
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "dusuk",
+   "yer": "Topolojik sıralama: kısmi sıranın algoritması, 1. paragraf (satır 109)",
+   "alinti": "Cebirsel yapılar makalesinde aynı ilişkiyi Hasse diyagramıyla çizmiştik. O zaman açık bıraktığımız soru şuydu",
+   "sorun": "Cebirsel yapılar yazısı bağımlılık grafını çizmiyor ve böyle bir soru bırakmıyor. Soruyu açık bırakan kümeler yazısı; okur yanlış yere gönderiliyor.",
+   "kanit": "BOUN 8, satır 77: Hasse diyagramının tanımı, ardından en küçük üst sınır ve kafes; işleri sıraya dizme sorusu yok. BOUN 5, satır 121: “Bu konuyu graf dolaşmaları makalesinde algoritmasıyla birlikte açacağız.”",
+   "oneri": "Cebirsel yapılar cümlesi çıksın. “Kümeler yazısında açık kalan soru şuydu: böyle bir bağımlılık kümesini gerçekten yapılabilir bir sıraya nasıl dizeriz?” yeter."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "dusuk",
+   "yer": "İki temsil: komşuluk listesi ve komşuluk matrisi, 1. paragraf (satır 31)",
+   "alinti": "Grafın arayüzü aslında tek bir işlemden ibarettir: **bana u düğümünün komşularını ver.**",
+   "sorun": "Birkaç satır sonraki tablo dört işlem sayıyor; kenar sorgusu ayrı bir işlem ve matrisin varlık nedeni. Doğru olan, dolaşma algoritmalarının yalnız komşu listelemeye dayanması.",
+   "kanit": "algs4 4.1 (https://algs4.cs.princeton.edu/41graph/, 23 Aralık 2026): “we can build all of the algorithms that we consider in this section on the basic abstraction embodied in adj()”; söz o bölümün algoritmalarıyla sınırlı.",
+   "oneri": "“Bu yazıdaki algoritmalar graftan tek şey ister: bana u'nun komşularını ver.” Kenar sorgusu ikinci soru olarak hemen arkasından gelsin; iki temsil orada ayrılıyor."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Genişlik öncelikli arama: kuyrukla katman katman, 3. paragraf (satır 65)",
+   "alinti": "Temel yapılar makalesinde kuyruğu \"arayüzü daraltılmış bir yapı\" olarak tanımlamıştık",
+   "sorun": "Tırnak içindeki söz o yazıda geçmiyor, ama alıntı gibi verilmiş. Cümle fikre de bir şey eklemiyor.",
+   "kanit": "BOUN 10, satır 81: “kısıtlanmış bir arayüz”; satır 112: “Arayüzü daraltmanın karşılığı budur”. Yığınla ilgili öteki alıntı yerinde (satır 83).",
+   "oneri": "Cümle çıksın. Kalacaksa tırnaksız olsun: “Kuyruk iki ucundan kullanılan dar bir arayüzdü: sona ekle, baştan al.”"
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Kaynakça, Sedgewick ve Wayne maddesi (satır 150)",
+   "alinti": "4.1 (Undirected Graphs) ve 4.2 (Directed Graphs) … DAG'da ters postorder'ın topolojik sıralama vermesi",
+   "sorun": "Madde iki bölümü anıyor, bağlantı yalnız 4.1'e gidiyor; topolojik sıralama ve DAG 4.2'de. “Postorder” metinde hiç geçmiyor, okur bunun yazıdaki “bitiş sırası” olduğunu bilemez.",
+   "kanit": "https://algs4.cs.princeton.edu/41graph/, 23 Aralık 2026 sayfasında “topolog” ve “postorder” araması boş. İkisi de 4.2 sayfasında (https://algs4.cs.princeton.edu/42digraph/, 23 Aralık 2026): “Reverse postorder in a DAG is a topological sort.”",
+   "oneri": "4.2'nin bağlantısını ekle ve “ters bitiş sırasının (reverse postorder)” yaz."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "dusuk",
+   "yer": "Bağlı bileşenler: eski teoremin algoritmik karşılığı, 1. paragraf (satır 99); ilk geçiş satır 81",
+   "alinti": "BFS de DFS de tek bir kaynaktan erişilebilen düğümleri bulur.",
+   "sorun": "“Erişilebilir” ve “erişilebilirlik” gövdede beş kez geçiyor, ne demek olduğu yazılmıyor; İngilizcesi yalnız bölüm sonundaki listede. Yönsüz grafta bağlı olmakla aynı şey, yönlü grafta tek yönlü olabilir; güçlü bileşen tanımı ve topolojik ispat bu ayrıma dayanıyor.",
+   "kanit": "algs4 4.2 (https://algs4.cs.princeton.edu/42digraph/, 23 Aralık 2026): “a vertex w is reachable from a vertex v if there exists a directed path from v to w”. BOUN 35, satır 27 terimi bu yazıya bağlıyor.",
+   "oneri": "İlk geçişte aç: “v, u'dan erişilebilir (reachable): u'dan v'ye giden bir yol var. Yönsüz grafta bu karşılıklıdır, yönlü grafta olmayabilir.”"
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "dusuk",
+   "yer": "Mülakatta nasıl görünür, dört hata paragrafı (satır 135)",
+   "alinti": "Üçüncüsü, maliyeti yalnızca |V| cinsinden söylemek; graf algoritmalarında iki parametre vardır ve ikisi de söylenmelidir.",
+   "sorun": "Bir sonraki cümle matris üzerindeki maliyeti Θ(|V|²) diye, yalnız |V| cinsinden veriyor ve bu doğru. Kural yazıldığı gibi alınırsa okur doğru cevabı hata sayar.",
+   "kanit": "Aynı paragraf ve satır 51'deki tablo: matriste dolaşma |V|². Basit grafta |E| ≤ |V|(|V| − 1)/2 olduğu için |V|² kenar terimini zaten kapsar.",
+   "oneri": "“Listeyle gezerken iki sayıyı da yaz: |V| + |E|. Matriste tek sayı yeter, çünkü her satır baştan sona okunur: |V|².”"
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Ön bilgi, kısa tanıtım (summary, satır 8)",
+   "alinti": "Faz B'nin kapanışı: grafın komşuluk listesi ve komşuluk matrisi olarak saklanması",
+   "sorun": "Kısa tanıtım bölümleri sayıyor: 58 sözcükte beş bölüm. Okurun sorusu yok; “Faz B” de yazıya karttan gelen birine bir şey söylemiyor.",
+   "kanit": "Sayım: 58 sözcük. Yazar rehberi bir iki cümle ve yaklaşık 20-45 sözcük istiyor; yazının sorusunu tanıtmalı, cevabı vermemeli.",
+   "oneri": "Örnek (32 sözcük): “Büyük bir arkadaşlık ağını bellekte nasıl tutarsın ve herkese bir kez uğrayarak nasıl gezersin? İki dolaşma sırası iki ayrı soruyu cevaplar: birine en az kaç adımda varılır, hangi iş hangisinden önce gelir?”"
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "dusuk",
+   "yer": "Topolojik sıralama: kısmi sıranın algoritması, son paragraf (satır 127)",
+   "alinti": "algoritmanın yaptığı şey, kısmi sırayı bozmadan onu bir tam sıraya **genişletmektir**",
+   "sorun": "Kısmi sıra geçişlidir, bağımlılık grafı ise yalnız doğrudan okları tutar: a → c ve c → e var, a → e yok. Algoritma okları denetliyor; dolaylı bağımlılıkların da korunduğu söylenmiyor.",
+   "kanit": "Yazının grafında a'dan e'ye ok yok, ama e, a'yı beklemek zorunda. Gerekçe tek satır: her ok ileri gidiyorsa oklardan oluşan yol da ileri gider. BOUN 5, satır 121 bağımlılığın geçişli olduğunu söylüyor.",
+   "oneri": "“Her ok sırada ileri gittiği için oklardan kurulan her yol da ileri gider; dolaylı bağımlılıklar da böyle korunur.”"
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Kaynakça, son madde (satır 152)",
+   "alinti": "katalog tanımı \"Graphs\" başlığını içerir; bu makalenin resmî dayanağı odur",
+   "sorun": "Katalog konuyu hâlâ içeriyor, ama bugünkü dayanak o değil: bölüm yazılı sınavın konularını ayrı bir sayfada ilan ediyor ve her başlığı bir izlenceye bağlıyor. İzlence konunun haftasını da, Türkçe adını da veriyor: “çizge”. Seri bu sözcüğü hiç anmıyor.",
+   "kanit": "Katalog (https://cmpe.bogazici.edu.tr/courses/cmpe250/, 23 Aralık 2026): “Graphs. Advanced Sorting. Hashing. Heap Structures. …”. Sınav konuları: https://cmpe.bogazici.edu.tr/graduate/ms-program/, 23 Aralık 2026. CMPE250 izlencesi (https://registration.bogazici.edu.tr/ais/course/1336, 23 Aralık 2026; “TASLAK”): 11. hafta “Çizge Gösterimi, Topolojik Sıralama”, 13. hafta “En Kısa Yol Algoritmaları”. Metin araması: “çizge” 41 yazının hiçbirinde yok.",
+   "oneri": "Maddeye sınav sayfasını ve izlenceyi ekle, “resmî dayanak” sözünü onlara bağla. Graf sözcüğünün yazıdaki ilk geçişine bir parantez: “(bazı ders metinlerinde çizge)”."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "dusuk",
+   "yer": "İki temsil: komşuluk listesi ve komşuluk matrisi, 5. paragraf (satır 37)",
+   "alinti": "burada doğrudan bir bellek muhasebesine dönüşüyor: komşuluk listelerinin toplam yeri Θ(|V| + |E|)'dir",
+   "sorun": "Lemma yalnız 2|E|'yi veriyor; |V| teriminin nereden geldiği söylenmiyor. Okur |V| + |E|'yi ezberler, kenarı az bir grafta |V|'nin neden kaybolmadığını açıklayamaz. “Doğrusal zaman”ın iki terimli olmasının nedeni de bu.",
+   "kanit": "MIT 6.006 9. ders notu (https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/196a95604877d326c6586e60477b59d4_MIT6_006S20_lec9.pdf, 23 Aralık 2026) yeri ikiye ayırıyor: düğümü listesine götüren Adj yapısı |V| boyunda, her Adj(u) listesi deg(u) boyunda. Yazının 55. satırdaki hesabı da öyle: 10⁶ liste başı ve 2 × 10⁷ girdi.",
+   "oneri": "“|V| nereden geliyor? Boş bile olsa her düğümün bir listesi vardır: |V| liste başı, toplam 2|E| girdi. Hiç kenarı olmayan bir milyon düğümde de bir milyon liste başı durur.” Aynı ayrım dolaşmada da işe yarar: |V| düğümlere uğramanın, |E| komşulara bakmanın payı."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "dusuk",
+   "yer": "İki temsil: komşuluk listesi ve komşuluk matrisi, son paragraf (satır 57)",
+   "alinti": "ya da matris çarpımı gibi cebirsel işlemler yapılacağında tercih edilir",
+   "sorun": "Komşuluk matrisini çarpmanın ne işe yaradığı söylenmiyor, serinin başka yazısında da açıklanmıyor. Bu hâliyle okura bir gerekçe vermiyor.",
+   "kanit": "hesap8.py, yazının grafı: A²'nin (b, e) hücresi 2; b'den e'ye iki kenarlı iki yürüyüş var, b–c–e ve b–d–e. Metin araması: “komşuluk matrisi” seride yalnız bu yazıda ve onu haber veren BOUN 15'te geçiyor.",
+   "oneri": "Ya tek cümleyle aç (“matrisi kendisiyle çarparsan her hücre, iki düğüm arasındaki iki kenarlık yürüyüşleri sayar”) ya da çıkar; yoğunluk ve kenar sorgusu gerekçesi seçim için yeterli."
+  }
+ ],
+ "hesaplar": [
+  {
+   "alinti": "|V| = 10⁶ düğüm ve |E| = 10⁷ kenar olan bir ağ düşün — ortalama derece 20",
+   "yeniden": "2|E| / |V| = 2 × 10⁷ / 10⁶ = 20.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Matris 10¹² hücre ister; hücre başına yalnızca 1 bit saysan bile 1,25 × 10¹¹ bayt, yani 125 GB eder.",
+   "yeniden": "(10⁶)² = 10¹² hücre; 10¹² bit / 8 = 1,25 × 10¹¹ bayt = 125 GB (GB = 10⁹ bayt; 116,4 GiB). Simetriden yararlanıp yalnız köşegenin üstü saklansa 62,5 GB.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Komşuluk listeleri ise 10⁶ + 2 × 10⁷ = 2,1 × 10⁷ girdi tutar.",
+   "yeniden": "1.000.000 liste başı + 20.000.000 girdi = 21.000.000. 4 baytla 84 MB (bit matristen yaklaşık 1.488 kat küçük), 8 baytla 168 MB.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Yoğunluk oranı 10⁷ / (≈5 × 10¹¹) = 2 × 10⁻⁵; matrisin yüz binde ikisi doludur.",
+   "yeniden": "10⁶ · 999.999 / 2 = 499.999.500.000; 10⁷ / 499.999.500.000 = 2,000002 × 10⁻⁵. Dolu hücre oranı 2 × 10⁷ / 10¹² = 2 × 10⁻⁵.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "matris üzerinde her düğümün komşularını bulmak bütün satırı taramak demektir ve toplam 10¹² adıma çıkar",
+   "yeniden": "10⁶ satır × 10⁶ hücre = 10¹². Saniyede 10⁹ hücreyle yaklaşık 16,7 dakika.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "listelerle her düğüme bir kez, her liste girdisine bir kez bakılır ve yaklaşık 2,1 × 10⁷ adım yeter",
+   "yeniden": "10⁶ + 2 × 10⁷ = 2,1 × 10⁷. Aynı hızda 0,021 saniye; matristen yaklaşık 47.619 kat az adım.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Basit yönsüz bir grafta kenar sayısı en fazla C(|V|, 2) = |V|(|V| − 1)/2'dir",
+   "yeniden": "Her ikili en çok bir kenar taşır. 6 düğümde sınır 15, yazının grafında 8 kenar var; 10⁶ düğümde sınır 499.999.500.000.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Bütün düğümler üzerinde toplarsak Σ deg(u) = 2|E|.",
+   "yeniden": "Yazının grafında 2 + 3 + 3 + 3 + 3 + 2 = 16 = 2 × 8. Tek kaynaktan BFS yalnız ulaşılan düğümleri açtığı için bu toplam bir üst sınırdır; yazı da sonucu O ile veriyor.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Sekiz kenar var, dereceler toplamı 16 = 2 × 8 — el sıkışma lemması tutuyor.",
+   "yeniden": "Listelerden sayım: a 2, b 3, c 3, d 3, e 3, f 2; toplam 16. Kenarlar ab, ac, bc, bd, ce, de, df, ef; listeler karşılıklı.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "altında otuz altı hücreden on altısının dolu olduğu yazıyor",
+   "yeniden": "Listelerden kurulan 6 × 6 matriste 16 bir, 20 sıfır; köşegen sıfır, matris simetrik; SVG'deki hücrelerle aynı.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "L₀ = {a}, L₁ = {b, c}, L₂ = {d, e}, L₃ = {f} çıkar; uzaklıklar sırasıyla 0, 1, 1, 2, 2, 3'tür",
+   "yeniden": "BFS çalıştırıldı: a 0, b 1, c 1, d 2, e 2, f 3; ebeveynler b←a, c←a, d←b, e←c, f←d.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "DFS aynı listelerle a'dan başlayınca a → b → c → e → d → f zincirini kurar ve ağaç tek bir yola dönüşür",
+   "yeniden": "Özyinelemeli DFS çalıştırıldı: ziyaret a, b, c, e, d, f; ebeveynler b←a, c←b, e←c, d←e, f←d; bitiş sırası f, d, e, c, b, a.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "f düğümünün a'ya gerçek uzaklığı 3'tür, ama DFS ağacında 5. seviyededir.",
+   "yeniden": "Verilen liste sırasıyla uzaklık 3, DFS derinliği 5. Bütün 5.184 liste sırasında derinlik 1.296 kez 5, 2.592 kez 4, 1.296 kez 3.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "aynı maliyetle çalışır ve **tamamen farklı ağaçlar üretir**",
+   "yeniden": "BFS ağacı ab, ac, bd, ce, df; DFS ağacı ab, bc, ce, de, df. Beş kenarın üçü ortak: ab, ce, df.",
+   "sonuc": "yanlis"
+  },
+  {
+   "alinti": "yalnızca ebeveyn seçimi değişebilir, çünkü aynı uzaklıkta birden çok ebeveyn adayı olabilir",
+   "yeniden": "5.184 liste sırasının hepsinde tek uzaklık tablosu, iki farklı BFS ağacı: f'nin ebeveyni d ya da e.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "her düğüme giden yolu ayrı ayrı saklamak Θ(|V|²) yer isteyebilir",
+   "yeniden": "n düğümlü zincirde yolların toplam uzunluğu n(n − 1)/2: n = 1.000 için 499.500, n = 10⁶ için 499.999.500.000. Ebeveyn işaretçisi n hücre.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "BFS'in kuyruğu en geniş katman kadar büyür",
+   "yeniden": "Kökün 3 çocuğu ve ilk çocuğun 3 çocuğu olan ağaçta en geniş katman 3, kuyruğun en uzun hâli 5; 1.000'er çocukla 1.000'e karşı 1.999.",
+   "sonuc": "yanlis"
+  },
+  {
+   "alinti": "bitiş sırası g, e, c, f, d, a, b çıkar. Tersi: **b, a, d, f, c, e, g.**",
+   "yeniden": "Tam DFS alfabetik sırayla çalıştırıldı: ziyaret a, c, e, g, d, f, b; bitiş g, e, c, f, d, a, b; tersi b, a, d, f, c, e, g.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Sekiz kenarın hepsini tek tek denetle — hepsinde kaynak, hedeften önce geliyor.",
+   "yeniden": "Sıradaki yerler b 1, a 2, d 3, f 4, c 5, e 6, g 7. a→c 2 < 5, a→d 2 < 3, b→d 1 < 3, c→e 5 < 6, d→e 3 < 6, d→f 3 < 4, e→g 6 < 7, f→g 4 < 7.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Yukarıdaki grafa g → a kenarını eklersek ters bitiş sırası aynı kalır ama o kenar kuralı ihlal eder",
+   "yeniden": "g → a eklenip yeniden çalıştırıldı: bitiş sırası değişmiyor (a, g açılırken zaten görülmüş); dokuz okun yalnız g → a'sı geriye gidiyor.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Yukarıdaki örnekte a ile b arasında hiçbir bağımlılık yok, dolayısıyla ikisinin sırası serbesttir",
+   "yeniden": "Bütün geçerli sıralar sayıldı: 12 tane; 7'sinde a önce, 5'inde b önce.",
+   "sonuc": "dogru"
+  }
+ ],
+ "iddialar": [
+  {
+   "alinti": "graf algoritmalarında \"doğrusal zaman\" ifadesi Θ(|V| + |E|) anlamına gelir",
+   "kaynak": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/196a95604877d326c6586e60477b59d4_MIT6_006S20_lec9.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "9. ders notu, Graph Representations: “for algorithms on graphs, linear time will mean Θ(|V| + |E|) (linear in size of graph)”. Bakıldı: 23 Aralık 2026."
+  },
+  {
+   "alinti": "Düğümler 0'dan |V| − 1'e numaralıysa bu listeleri bir dizide tutabilirsin; numaralı değillerse hash tablosu kullanırsın.",
+   "kaynak": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/196a95604877d326c6586e60477b59d4_MIT6_006S20_lec9.pdf ; https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/6afd7e9a85d7d36e204533569f9fccf6_MIT6_006S20_r09.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "9. ders notunun örneklerinde numaralı düğümler için doğrudan erişimli dizi, ötekilerde hash tablosu; 9. alıştırma notu da aynı. Bakıldı: 23 Aralık 2026."
+  },
+  {
+   "alinti": "Neredeyse bütün graf algoritmaları bu işlemin üstüne kurulur.",
+   "kaynak": "https://algs4.cs.princeton.edu/41graph/",
+   "durum": "dogrulandi",
+   "bulgu": "4.1: “we can build all of the algorithms that we consider in this section on the basic abstraction embodied in adj()”. Söz o bölümün algoritmaları için; yazıdaki “neredeyse” bunu taşıyor. Bakıldı: 23 Aralık 2026."
+  },
+  {
+   "alinti": "Seçimi belirleyen tek şey grafın **yoğunluğudur**.",
+   "kaynak": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/6afd7e9a85d7d36e204533569f9fccf6_MIT6_006S20_r09.pdf ; https://jeffe.cs.illinois.edu/teaching/algorithms/book/05-graphs.pdf",
+   "durum": "yanlis",
+   "bulgu": "9. alıştırma notu: listeler hash tablosuyla tutulursa “edge checking in expected O(1) time”, yer aynı kalıyor. Erickson'un tablosu da işlem türüne göre ayrılıyor. Yani ikinci ölçüt en sık sorulan soru. Bakıldı: 23 Aralık 2026."
+  },
+  {
+   "alinti": "Kenar ekle / sil | sabit | ekleme sabit, silme deg(u)",
+   "kaynak": "https://jeffe.cs.illinois.edu/teaching/algorithms/book/05-graphs.pdf",
+   "durum": "yanlis",
+   "bulgu": "Erickson, Data Structures başlığındaki tablo: bağlı listelerle “Delete edge uv” O(deg(u) + deg(v)), “Insert edge uv” O(1); matriste ikisi de O(1). Bakıldı: 23 Aralık 2026."
+  },
+  {
+   "alinti": "Pratikte neredeyse bütün büyük graflar seyrektir; bu yüzden varsayılan cevap komşuluk listesidir.",
+   "kaynak": "https://algs4.cs.princeton.edu/lectures/keynote/41UndirectedGraphs-2x2.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "Slayt: “In practice. Use adjacency-lists representation.” ve “Real-world graphs tend to be sparse.” Eğilim olarak doğru, “neredeyse bütün” ölçüsü kaynakta yok. Bakıldı: 23 Aralık 2026."
+  },
+  {
+   "alinti": "BFS'in en kısa yol vermesi, kenarların **ağırlıksız** olmasına bağlıdır.",
+   "kaynak": "https://algs4.cs.princeton.edu/41graph/ ; https://algs4.cs.princeton.edu/44sp/",
+   "durum": "dogrulandi",
+   "bulgu": "4.1: BFS'in bulduğu yol için “no path from s to v has fewer edges”; ölçülen kenar sayısı. 4.4 ağırlıklı durumu ayrı ele alıyor. Ağırlıklar eşitse BFS yine yeter. Bakıldı: 23 Aralık 2026."
+  },
+  {
+   "alinti": "ağırlıklar negatif değilse öncelik kuyruğuna ihtiyaç duyulur (negatif ağırlıkta o da yetmez)",
+   "kaynak": "https://algs4.cs.princeton.edu/44sp/",
+   "durum": "dogrulandi",
+   "bulgu": "4.4, Q + A: her düğümü kuyruğa bir kez koyan sürüm negatif kenarda “may yield incorrect results”; birden çok kez koyan sürüm negatif çevrim yoksa doğru, ama en kötü durumda üstel süreli. Cümle kabaca doğru; döngüsüz grafta kuyruğun gerekmediği eksik. Bakıldı: 23 Aralık 2026."
+  },
+  {
+   "alinti": "Özyineleme yerine açık bir yığın da kullanabilirsin; ikisi aynı şeydir, çünkü çağrı yığını zaten bir yığındır.",
+   "kaynak": "https://algs4.cs.princeton.edu/41graph/ ; https://algs4.cs.princeton.edu/41graph/NonrecursiveDFS.java.html ; https://jeffe.cs.illinois.edu/teaching/algorithms/book/05-graphs.pdf",
+   "durum": "yanlis",
+   "bulgu": "4.1 alıştırması: BFS'teki kuyruğun yerine yığın koyan kod “does not implement depth-first search”. NonrecursiveDFS sınıfı aynı sırayı ancak her listede sıradaki komşuyu da saklayarak veriyor. Erickson'un eşitliği, işareti yığından alırken koyan sürüm için. Bakıldı: 23 Aralık 2026."
+  },
+  {
+   "alinti": "Maliyeti BFS'inkiyle aynı argümanla O(|E|)'dir: her düğüm en fazla bir kez ziyaret edilir ve ziyaretinde komşularını gezer.",
+   "kaynak": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/f3e349e0eb3288592289d2c81e0c4f4d_MIT6_006S20_lec10.pdf ; https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/d9265b3b33d238ff914b0223ac8e7628_MIT6_006S20_r10.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "10. ders notu O(|E|) diyor, çünkü her düğüm için uzaklık döndürmüyor; 10. alıştırma notu |V| uzunluğunda ebeveyn dizisi döndürdüğü için O(|V| + |E|) yazıyor. İkisi de doğru, koşulu yazıda yok. Bakıldı: 23 Aralık 2026."
+  },
+  {
+   "alinti": "Ama DFS'in verdiği ağaç **en kısa yollar ağacı değildir**.",
+   "kaynak": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/d9265b3b33d238ff914b0223ac8e7628_MIT6_006S20_r10.pdf ; https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/f3e349e0eb3288592289d2c81e0c4f4d_MIT6_006S20_lec10.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "10. alıştırma notu: “unlike a BFS tree, a DFS tree will not represent shortest paths in an unweighted graph”; 10. ders notu “not necessarily shortest”. Kendi denetimim: yönsüz bağlı grafta ağacın tamamı yalnız graf ağaçsa en kısa yolları verir, ama tek tek düğümlerde derinlik uzaklığa eşit olabilir. Bakıldı: 23 Aralık 2026."
+  },
+  {
+   "alinti": "DFS'in ürettiği ağaç, komşuluk listelerinin sırasına bağlıdır.",
+   "kaynak": "https://jeffe.cs.illinois.edu/teaching/algorithms/book/05-graphs.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "Erickson: “The exact shape of the tree depends on the start vertex and on the order that neighbors are visited”. Başlangıç düğümü de etken; yazı yalnız sırayı söylüyor. Bakıldı: 23 Aralık 2026."
+  },
+  {
+   "alinti": "her aramanın ziyaret ettiği düğümler kümesi bir bağlı bileşendir",
+   "kaynak": "https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/11599/selected-solutions.pdf ; https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/f3e349e0eb3288592289d2c81e0c4f4d_MIT6_006S20_lec10.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "CLRS çözüm kitapçığı, Alıştırma 20.3-12, savı iki yönüyle ispatlıyor; 10. ders notu: “For each run of A, put visited vertices in a connected component”. Yazının gösterdiği gerekçe (parçalanış teoremi) tek başına yetmiyor. Bakıldı: 23 Aralık 2026."
+  },
+  {
+   "alinti": "sorusu iki bileşen numarasını karşılaştırmaktır, yani sabit zamanlıdır",
+   "kaynak": "https://algs4.cs.princeton.edu/41graph/",
+   "durum": "dogrulandi",
+   "bulgu": "4.1: “DFS uses preprocessing time and space proportional to V + E to support constant-time connectivity queries in a graph.” Bakıldı: 23 Aralık 2026."
+  },
+  {
+   "alinti": "bulmanın klasik yollarından biri DFS'i iki kez, ikincisini grafın kenarları ters çevrilmiş hâlinde çalıştırmaktır",
+   "kaynak": "https://algs4.cs.princeton.edu/42digraph/",
+   "durum": "dogrulandi",
+   "bulgu": "4.2, Kosaraju-Sharir: ikinci geçişte düğümler “in the order just computed instead of the standard numerical order” denenir. Yöntem gerçek, yazı bu koşulu atlıyor. Bakıldı: 23 Aralık 2026."
+  },
+  {
+   "alinti": "hangi graflar topolojik olarak sıralanabilir? Cevap tam olarak DAG'lardır.",
+   "kaynak": "https://algs4.cs.princeton.edu/42digraph/",
+   "durum": "dogrulandi",
+   "bulgu": "4.2: “A digraph has a topological order if and only if it is a DAG.” Bakıldı: 23 Aralık 2026."
+  },
+  {
+   "alinti": "**Bitiş sırasının tersi, DAG'da bir topolojik sıralamadır.**",
+   "kaynak": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/f3e349e0eb3288592289d2c81e0c4f4d_MIT6_006S20_lec10.pdf ; https://algs4.cs.princeton.edu/42digraph/ ; https://jeffe.cs.illinois.edu/teaching/algorithms/book/06-dfs.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "10. ders notu: “If G = (V, E) is a DAG, the reverse of a finishing order is a topological order”; 4.2: “Reverse postorder in a DAG is a topological sort.” Erickson'un 6. bölümü de aynı sonucu veriyor. Bakıldı: 23 Aralık 2026."
+  },
+  {
+   "alinti": "bir kenarın kaynağı hedefinden sonra geliyorsa graf döngülüdür",
+   "kaynak": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/f3e349e0eb3288592289d2c81e0c4f4d_MIT6_006S20_lec10.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "10. ders notu: “If reverse finishing order for Full-DFS is not a topological order, then G must contain a cycle”. Sonuç doğru, yazının oraya götüren cümlesi ters yönde. Bakıldı: 23 Aralık 2026."
+  },
+  {
+   "alinti": "Denetim Θ(|E|) sürer.",
+   "kaynak": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/f3e349e0eb3288592289d2c81e0c4f4d_MIT6_006S20_lec10.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "10. ders notu: “Can be done in O(|E|) time via a hash table or direct access array”; yani düğümlerin sıradaki yeri bir dizide ya da hash tablosunda durmalı. Bakıldı: 23 Aralık 2026."
+  },
+  {
+   "alinti": "Takip zinciri çoğu zaman buradan yürür",
+   "kaynak": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ ; https://cmpe.bogazici.edu.tr/graduate/phd-program/",
+   "durum": "eskimis",
+   "bulgu": "Yüksek lisans sayfası: “All applicants are required to take the written scientific examination.” Sözlü yalnız doktora sayfasında. Bakıldı: 23 Aralık 2026."
+  },
+  {
+   "alinti": "Graf soruları genellikle graf diliyle sorulmaz.",
+   "kaynak": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ ; https://registration.bogazici.edu.tr/ais/course/1336",
+   "durum": "dogrulanamadi",
+   "bulgu": "Bölüm örnek soru yayımlamıyor. Sınavın bağladığı CMPE250 izlencesi (taslak) konuyu kendi adıyla yazıyor: “Çizge Gösterimi, Topolojik Sıralama”. Sıklık için kaynak bulunamadı. Bakıldı: 23 Aralık 2026."
+  },
+  {
+   "alinti": "dördüncü baskı, 20. bölüm (Elementary Graph Algorithms",
+   "kaynak": "https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/11599/4e_toc.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "Yayınevinin içindekiler dosyası: 20 Elementary Graph Algorithms; 20.1 Representations of graphs, 20.2 Breadth-first search, 20.3 Depth-first search, 20.4 Topological sort, 20.5 Strongly connected components. Yazının verdiği tanıtım sayfası 403 döndü. Bakıldı: 23 Aralık 2026."
+  },
+  {
+   "alinti": "katalog tanımı \"Graphs\" başlığını içerir",
+   "kaynak": "https://cmpe.bogazici.edu.tr/courses/cmpe250/",
+   "durum": "dogrulandi",
+   "bulgu": "Katalog tanımı “Graphs. Advanced Sorting. Hashing. Heap Structures. …” diye başlıyor. Bakıldı: 23 Aralık 2026."
+  },
+  {
+   "alinti": "bu makalenin resmî dayanağı odur",
+   "kaynak": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ ; https://registration.bogazici.edu.tr/ais/course/1336",
+   "durum": "eskimis",
+   "bulgu": "Bugün sınavın konularını yüksek lisans sayfası ilan ediyor: “Data Structures and Algorithms” başlığı orada CMPE250 izlencesine bağlanıyor. İzlencede (taslak) 11. hafta “Çizge Gösterimi, Topolojik Sıralama”. Bakıldı: 23 Aralık 2026."
+  }
+ ],
+ "kaliplar": [
+  {
+   "tur": "giris_hatirlatmasi",
+   "yer": "Grafı bir veri yapısı olarak görmek, 1. paragraf (satır 21)",
+   "alinti": "Ayrık matematik fazında grafı tanımladık: düğümler, kenarlar, dereceler, yollar, bağlılık, ağaçlar.",
+   "karar": "Çıksın; yazı somut bir ağla açılsın: bir milyon kişi, on milyon arkadaşlık. “Kim kiminle arkadaş?” sorusunu tabloyla tutarsan 125 GB, yalnız var olan arkadaşlıkları yazarsan 84 MB.",
+   "neden": "Üç cümle önceki yazıyı özetliyor. Aynı hesap yazıda var ama 55. satırda; açılışta dursa temsil sorusunu tek başına kurar."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Grafı bir veri yapısı olarak görmek, 2. paragraf (satır 23)",
+   "alinti": "Dizi indisle erişimi ucuzlatıp araya ekleme yapmayı pahalılaştırdı.",
+   "karar": "Çıksın; yalnız “bu yapı neyi ucuzlatmak için neyi pahalılaştırıyor?” sorusu tek cümleyle kalabilir.",
+   "neden": "Dört yapıyı yeniden saymak grafın takasını açıklamıyor; soru temsil bölümünde zaten cevaplanıyor."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Grafı bir veri yapısı olarak görmek, 3. paragraf (satır 25)",
+   "alinti": "İki şey kuracağız. Önce grafı saklamanın iki yolunu ve aralarındaki takası.",
+   "karar": "Çıksın. G = (V, E) ve “tek bir n yoktur” paragrafı (satır 27) kalsın.",
+   "neden": "Bölüm başlıkları aynı şeyi söylüyor. Kuyruk ile yığının “doğrudan algoritmaya dönüşmüş hâli” sözü de ilk bulgudaki yanlış eşitliği hazırlıyor."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "İki temsil, Şekil 1'in duyurusu (satır 39)",
+   "alinti": "Şekil 1 aynı grafı iki temsille yan yana gösteriyor.",
+   "karar": "Okurun yapacağı bir işe dönsün: “Şekil 1'de d'nin komşularını iki temsilden oku: listede üç kutu, matriste altı hücre.”",
+   "neden": "Duyuru yerine iki maliyetin farkını gözle saydırır."
+  },
+  {
+   "tur": "kutu",
+   "yer": "Derinlik öncelikli arama bölümünün sonu, “Sesli anlat” (satır 93-95)",
+   "alinti": "BFS ile DFS arasındaki farkı ve hangisini ne zaman seçeceğini altmış saniyede anlat.",
+   "karar": "Kutu çıksın; düzeltilmiş seçim kuralı ve bellek cümlesi iki kısa paragraf olarak DFS bölümünün sonuna girsin.",
+   "neden": "127 sözcüğün çoğu iki bölümü yineliyor. Yeni olan iki şey, ne zaman hangisi ve bellek, bugünkü hâliyle yanlış. Süreli sözlü anlatım yazılı sınavı da ölçmüyor."
+  },
+  {
+   "tur": "kutu",
+   "yer": "Topolojik sıralama, “Sesli anlat” (satır 123-125)",
+   "alinti": "Topolojik sıralama nedir, ne zaman vardır ve nasıl bulursun? Doksan saniyede anlat ve doğruluğunu savun.",
+   "karar": "Çıksın.",
+   "neden": "125 sözcük; tanımı, varlığı, algoritmayı, iki durumu ve döngü denetimini hemen üstteki paragraflardan yeniden yazıyor. Bir yeri de yanlış kısalmış: “döngü varsa her düğüm kendinden önce gelmek zorunda” yalnız döngüdeki düğümler için doğru."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Mülakatta nasıl görünür, 2. paragrafın sonu (satır 133)",
+   "alinti": "Son halkanın iyi cevabı sınırı kendin söylemektir: ağırlıklar eşit değilse en az kenarlı yol en kısa yol olmayabilir",
+   "karar": "Çıksın; sınır bir kez, BFS bölümünde 10'a karşı 1 + 1 örneğiyle söylensin.",
+   "neden": "73. satırdaki uyarının aynısı, bu kez de örneksiz. Koşulu doğru veren cümle budur (“eşit değilse”), o söz 73. satıra taşınsın."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Bağlı bileşenler, 2. paragrafın sonu (satır 101)",
+   "alinti": "Ayrık matematik fazında ispatlanan bir teoremin, veri yapıları fazının kapanışında bir algoritmanın doğruluk savunması hâline gelmesi bu serinin çalışma biçimidir.",
+   "karar": "Çıksın.",
+   "neden": "Serinin kendisinden söz ediyor; yerine eksik olan iki cümlelik ispat gelmeli."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Topolojik sıralama, son paragraf (satır 127)",
+   "alinti": "Kümeler makalesinde tanımladığımız iki kavram arasındaki fark, tam olarak burada bir algoritmaya dönüşüyor.",
+   "karar": "Çıksın; bir önceki cümle (kısmi sırayı tam sıraya genişletmek) kalsın.",
+   "neden": "Aynı fikir ikinci kez duyuruluyor. Genişletme cümlesine BOUN 5 dayanıyor."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Topolojik sıralama, ispat paragrafının sonu (satır 117)",
+   "alinti": "Durum ayrımıyla ispat, ispat teknikleri makalesinde kurduğumuz kalıptır.",
+   "karar": "Çıksın.",
+   "neden": "Okur iki durumu kalın harflerle gördü; kalıbın adı ispatı kolaylaştırmıyor."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Derinlik öncelikli arama, 2. paragraf (satır 79)",
+   "alinti": "yığının kanonik kullanımı işi askıya alıp sonra kaldığın yerden devam etmendir",
+   "karar": "Kalsın, ilk bulgunun düzeltmesine bağlansın.",
+   "neden": "Kısa ve işe yarayan bir hatırlatma: “kaldığın yer” tam da yığında saklanması gereken ikinci bilgi, sıradaki komşu."
+  },
+  {
+   "tur": "yapay_merak",
+   "yer": "Topolojik sıralama, 4. paragraf (satır 115)",
+   "alinti": "Algoritma şaşırtıcı derecede kısadır.",
+   "karar": "Çıksın.",
+   "neden": "Okura neye şaşıracağını söylüyor. Şaşırtıcı olan kısalık değil, uğrama sırasının tutmayıp bitiş sırasının tersinin tutması; o da gösterilmeli."
+  },
+  {
+   "tur": "yapay_merak",
+   "yer": "Genişlik öncelikli arama, 4. paragraf (satır 67)",
+   "alinti": "Bu ağaç neden değerli?",
+   "karar": "Kalsın.",
+   "neden": "Gerçek bir soru; hemen ardından Θ(|V|²) ile Θ(|V|) karşılaştırması cevap veriyor."
+  },
+  {
+   "tur": "sirada_ne_var",
+   "yer": "Sırada ne var (satır 139-145)",
+   "alinti": "Bu makaleyle veri yapıları fazı kapanıyor. Geriye dönüp bakınca fazın tamamı tek bir cümlenin çeşitlemesiydi",
+   "karar": "Bölüm başlığıyla birlikte çıksın. İstenirse son bölümün sonuna tek cümle: “Bu yazıda O ile Θ'yı yan yana kullandık; ikisinin tam olarak ne dediğini asimptotik analiz yazısı kuruyor.”",
+   "neden": "164 sözcük faz özeti ve borç listesi. BOUN 17 aynı borcu kendi girişinde anlatıyor (satır 22). Son cümle o yazının cevabını, niceleyici kalıbını, şimdiden veriyor."
+  }
+ ],
+ "sekiller": [
+  {
+   "ad": "graf-iki-temsil.svg",
+   "ogrettigi": "Aynı sekiz kenarın listelerde 16 girdi, matriste 36 hücrenin 16'sı olarak durduğunu; listenin yalnız var olanı, matrisin her çifti yazdığını gösteriyor. Çizim, listeler ve matris birbirini tutuyor.",
+   "kusur": "Sayıları doğru. Graf çiziminin kenarları var(--border) rengiyle çok soluk, oysa okur önce onları sayacak. a düğümü nedensiz vurgulu; bu şekilde kaynak düğüm yok. Simetri yalnız sözle söyleniyor, köşegen işaretlenmemiş. Kenarlara var(--text-muted) ver, a'nın vurgusunu kaldır, köşegeni ince bir çizgiyle göster. Alt metin tam 120 sözcük; ekleme yapılırsa kısalmalı."
+  },
+  {
+   "ad": "bfs-dfs-agaclari.svg",
+   "ogrettigi": "Aynı graf ve aynı listelerle f'nin BFS ağacında 3., DFS ağacında 5. seviyeye düştüğünü gösteriyor; ağaç derinliği ile uzaklığın ayrı şeyler olduğu bir bakışta görülüyor.",
+   "kusur": "f dairesi altındaki “özyineleme” sözcüğüne biniyor. Ağaç dışı kenarlar çizilmemiş. “DFS en kısa yol vermez” fazla kesin, “yığın ya da özyineleme” ilk bulgudaki eşitliği yineliyor. Alt metin 126 sözcük. Ayrıntı ve ölçüler şekil bulgusunda."
+  }
+ ],
+ "iyi_calisan": [
+  "El sıkışma lemmasının bellek hesabına dönmesi (satır 37): 2|E| hem yer hem dolaşma maliyeti için kullanılıyor. BOUN 23 aynı sayıma dayanıyor.",
+  "Bir milyon düğüm, on milyon kenar hesabı (satır 55): bütün sayılar doğru ve seçimi ezberden çıkarıyor. Yalnız listelerin megabayt karşılığı eklensin.",
+  "“Graf seyrek olduğu için liste kullanırım; yoğun olsaydı …” biçimindeki koşullu cümle: seçimin nedenini de vazgeçileni de söylüyor.",
+  "“Graf problemlerinde tek bir n yoktur” (satır 27): |V| ile |E|'nin ayrı ayrı söylenmesi baştan sona korunuyor; BOUN 9 ve 40 bunu kullanıyor.",
+  "Ebeveyn işaretçisinin kazancı (satır 67): bütün yolları saklamanın Θ(|V|²), işaretçilerin Θ(|V|) yer tutması gerçek bir gerekçe.",
+  "Katmanların L₀, L₁, L₂ diye tek tek kurulması (satır 63): BFS'in ne yaptığı koddan önce anlaşılıyor.",
+  "Metin ile iki şeklin aynı altı düğümlü grafı ve aynı liste sırasını kullanması; f'nin 3 ile 5'i okurun kendi başına izleyebileceği tek örnek.",
+  "BFS uzaklıklarının liste sırasından bağımsız, ebeveynin ise bağımlı olduğu (satır 91): 5.184 sıranın hepsinde doğrulandı.",
+  "Ağırlıksızlık koşulunun BFS'in hemen yanında söylenmesi (satır 73): “her kenar bir birim sayıldığı için”. BOUN 23 bu uyarıya dayanıyor.",
+  "Bileşen numarasıyla sabit zamanlı sorgu (satır 103): bir kez çalışıp çok kez sormanın karşılığını iki satırda gösteriyor.",
+  "Topolojik sıralamanın önce varlık sorusuyla kurulması ve iki durumlu ispat iskeleti (satır 113-117); yalnız iki ara adım istiyor.",
+  "Yedi düğümlü bağımlılık grafı (satır 119): bitiş sırası, tersi ve sekiz ok doğru; b'nin en son görülüp başa geçmesi kuralın ne yaptığını gösteriyor.",
+  "g → a eklenince sıranın aynı kalıp tek okun bozulması (satır 121): döngü denetiminin nasıl işlediğini kısa ve doğru gösteriyor.",
+  "“Mülakatta nasıl görünür”ün ilk paragrafındaki üç gündelik soru ve “düğümler ne, kenarlar ne, yönlü mü, ağırlıklı mı?” dizisi: yazılı çözümde de ilk adım budur."
+ ],
+ "ozet_notu": {
+  "cekirdek": [
+   "Dolaşmanın iskeleti hep aynı: gördüğün düğümü bir kez işaretle, komşularına bak. BFS ile DFS'i ayıran, sıradaki düğümü nereden aldığın.",
+   "Komşuluk listesi yalnız var olan kenarları tutar, bu yüzden bütün grafı gezmek |V| + |E| kadar iş ister; matris her çifti yazdığı için |V|². Graf yoğunsa ya da durmadan “bu ikisi bağlı mı?” diye soruyorsan matris (ya da hash kümeli liste) kazanır.",
+   "Kuyruk uzaklık sırasını korur: uzaklığı iki olan bir düğüm ancak uzaklığı bir olan biri açılırken girer ve bekleyen öteki bir uzaklıktakilerin arkasına düşer.",
+   "İşaret, düğüm kuyruğa girerken konur; her düğüm bir kez girer, maliyet bu yüzden doğrusaldır.",
+   "Her düğümün nereden görüldüğünü yazarsan en kısa yolu sondan başa yürüyerek bulursun.",
+   "DFS tıkanana kadar iner. Ağacındaki derinlik uzaklık değildir, izlediğin yolun boyudur. Buna karşılık bir düğüm, ondan gidilen her şey bittikten sonra biter.",
+   "Döngüsüz yönlü grafta bitiş sırasını tersinden okursan her iş, beklediklerinden sonra gelir. Uğrama sırası bunu vermez.",
+   "Bu sırada geriye giden tek bir ok bile varsa bağımlılıklarda döngü vardır.",
+   "Görülmemiş bir düğümden yeniden başladığında her arama tam bir parçayı bulur: kenarla yürüdüğü için dışarı çıkamaz, gördüğü her düğümün bütün komşularına baktığı için içeride kimseyi atlamaz."
+  ],
+  "ornek": "Yazının altı düğümlü grafı (a–b, a–c, b–c, b–d, c–e, d–e, d–f, e–f). BFS'in kuyruğu a, sonra b ile c, sonra d ile e, en son f diye boşalır ve f'nin uzaklığı 3 çıkar. DFS aynı graftan a, b, c, e, d, f zincirini çıkarır, f beşinci sıraya düşer; oysa d, b'nin komşusudur. Tek örnek hem iki dolaşmayı hem “derinlik uzaklık değildir”i gösterir. Bitiş sırası için ikinci küçük örnek yazının bağımlılık grafından: e hem c'yi hem d'yi bekler, DFS ona c'den d'den önce varır; uğrama sırası bu yüzden tutmaz.",
+  "sinir": "Kenarlar eşit değerde değilse BFS yanılır: s ile a arasındaki doğrudan yol 10 dakika, b üzerinden 1 + 1 ise BFS 10'u seçer. Yönlü grafta döngü varsa geçerli sıra yoktur, ters bitiş sırası da sıra değildir. DFS'in bulduğu yolun en kısa olduğuna güvenilemez. Uzun bir zincirde özyineleme çağrı sınırına takılır; Python'da varsayılan sınır 1.000.",
+  "sonrakine_birak": "O, Ω ve Θ'nın kesin tanımları ile niceleyicili kalıp (asimptotik analiz, BOUN 17). Ağırlıklı grafta kuyruğun yerini neyin aldığı ve neden doğru olduğu (BOUN 23). Güçlü bağlı bileşenleri bulan iki geçişli algoritma ve 2-boyama (BOUN 25). Özette bunların yalnız sınırı söylenmeli, çözümü verilmemeli."
+ },
+ "engeller": [
+  "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/ (yazının CLRS bağlantısı) otomatik isteğe 403 verdi; aşılmaya çalışılmadı. 20. bölümün adı ve alt başlıkları yayınevinin içindekiler dosyasından, Alıştırma 20.3-12 çözüm kitapçığından okundu; kitabın metni görülmedi.",
+  "Weiss kitabının metni görülmedi (yazarın sayfası https://users.cs.fiu.edu/~weiss/dsaajava3/ 403 verdi). Topolojik sıralamada giriş derecesi yönteminin kullanıldığı, içindekiler sırasından yapılmış bir çıkarımdır.",
+  "CMPE250 izlencesi kayıt sisteminde “TASLAK” görünüyor (dönem 2026/2027-1); metne girmeden önce yeniden bakılmalı. Bölüm örnek soru yayımlamadığı için “hangi soru sık gelir” türünden hiçbir iddia doğrulanamadı."
+ ]
+}

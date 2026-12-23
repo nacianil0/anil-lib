@@ -1,0 +1,1057 @@
+{
+ "seri": "boun",
+ "sira": 9,
+ "slug": "karmasiklik-big-o-ile-dusunmeye-baslamak",
+ "fikir": "Bir çözümün maliyetini kaç saniye sürdüğü değil, girdi büyürken adım sayısının hangi biçimde arttığı anlatır; çünkü makine ya da dil değişince süre n'ye bağlı olmayan bir sayıyla çarpılır, artışın biçimi aynı kalır.",
+ "gecersiz_kilan": "Girdi küçükken ya da bir adımın fiyatı n ile birlikte değişiyorken (veri önbelleğe ya da belleğe sığmıyor, sayılar tek sözcüğe sığmıyor) büyüme sınıfı hangi çözümün daha hızlı olduğunu söylemez; orada sabitlere bakıp ölçmek gerekir.",
+ "soru": "Bir çözümün pahalı olup olmadığını, hangi bilgisayarda çalışacağını bilmeden ve süre tutmadan nasıl söylerim?",
+ "cevap": "n'nin ne olduğunu söyle, tekrar eden temel işi say ve n ikiye katlanınca bu sayının kaç katına çıktığına bak. Big-O bu artışa üst sınır koyar, sabit çarpanı ve küçük girdileri bırakır; hangi girdiler için konuştuğunu (en kötü, en iyi, ortalama) ayrıca söylemen gerekir.",
+ "terimler": [
+  {
+   "terim": "girdi boyutu (n)",
+   "is": "Maliyetin neye göre büyüdüğünü belirler; aynı problemde n'yi sayının değeri mi, basamak sayısı mı diye seçtiğin sonucu değiştirir.",
+   "kritik": true
+  },
+  {
+   "terim": "RAM modeli ve temel işlem (adım)",
+   "is": "Neyin tek adım sayılacağını sabitler; böylece sayım makineden makineye değişmez.",
+   "kritik": true
+  },
+  {
+   "terim": "zaman karmaşıklığı",
+   "is": "Adım sayısının girdi boyutuna bağlı büyümesine verilen ad; yazının başlığı bu, ama tanım cümlesi yok.",
+   "kritik": true
+  },
+  {
+   "terim": "yer karmaşıklığı",
+   "is": "Bir çözümün girdi dışında kullandığı ek belleğin girdi boyutuna bağlı büyümesini söyler.",
+   "kritik": true
+  },
+  {
+   "terim": "büyüme sınıfı (logaritmik, doğrusal, karesel, üstel)",
+   "is": "n ikiye katlanınca işin nasıl arttığını adlandırır: logaritmikte bir adım fazla, doğrusalda iki kat, kareselde dört kat, üstelde karesi.",
+   "kritik": true
+  },
+  {
+   "terim": "sabit çarpan",
+   "is": "Makinenin, dilin ve her adımdaki işin payıdır; süreyi değiştirir, büyümenin biçimini değiştirmez.",
+   "kritik": true
+  },
+  {
+   "terim": "Big-O (O(g(n)))",
+   "is": "Maliyete, sabit çarpan ve küçük girdiler dışında aşılmayan bir üst sınır koyar.",
+   "kritik": true
+  },
+  {
+   "terim": "en kötü, en iyi, ortalama durum",
+   "is": "Aynı boydaki girdilerden hangileri için konuştuğunu söyler; Big-O'dan ayrı bir seçimdir.",
+   "kritik": true
+  },
+  {
+   "terim": "olasılık dağılımı varsayımı",
+   "is": "Ortalamanın hangi girdiler üzerinden alındığını belirler; söylenmezse ortalama iddiası denetlenemez.",
+   "kritik": true
+  },
+  {
+   "terim": "log₂n",
+   "is": "n'yi kaç kez ikiye bölersen 1'e ineceğini söyler; yarıya bölen döngünün tur sayısıdır.",
+   "kritik": true
+  },
+  {
+   "terim": "özyineleme derinliği",
+   "is": "Aynı anda bitmeyi bekleyen çağrı sayısıdır; her biri bellekte yer tuttuğu için ek belleği belirler.",
+   "kritik": true
+  },
+  {
+   "terim": "ikili arama",
+   "is": "Her karşılaştırmada kalan alanın yarısını atarak logaritmik büyümenin örneği olur.",
+   "kritik": false
+  },
+  {
+   "terim": "doğrusal arama",
+   "is": "Aynı algoritmanın en iyi, en kötü ve ortalama durumda ne kadar farklı maliyet verdiğini gösterir.",
+   "kritik": false
+  },
+  {
+   "terim": "sıkı sınır (Θ)",
+   "is": "Maliyetin hem üstten hem alttan aynı sınıfta kaldığını söyler; yazıda varlığı anılıyor, adı ve işareti verilmiyor.",
+   "kritik": false
+  },
+  {
+   "terim": "asimptotik",
+   "is": "n sınırsız büyürken demektir; yeterince büyük girdide geçen, küçük girdide geçmeyebilen iddiaları ayırır.",
+   "kritik": false
+  },
+  {
+   "terim": "amortize maliyet",
+   "is": "Ara sıra pahalı olan işlemin bedelini uzun bir işlem dizisine yayar; burada adı verilmeden anlatılıyor.",
+   "kritik": false
+  }
+ ],
+ "dayandigi_terimler": [
+  {
+   "terim": "C(n, 2), bir kümedeki ikililerin sayısı",
+   "nerede": "BOUN 6 (“C(n, 2) = n(n − 1) / 2” maddesi, 499.500 örneği de orada)"
+  },
+  {
+   "terim": "aynı sayıyı ikinci bir yoldan üretmek",
+   "nerede": "BOUN 6, “Permütasyon ve kombinasyon” bölümündeki Savunma"
+  },
+  {
+   "terim": "toplama kuralı ve çarpma kuralı",
+   "nerede": "BOUN 6, “İki temel kural”; bu yazı döngü sayarken kullanıyor ama anmıyor"
+  },
+  {
+   "terim": "1 + 2 + ⋯ + n = n(n + 1) / 2",
+   "nerede": "BOUN 4, “Çalışılmış örnek: ilk n sayının toplamı”"
+  },
+  {
+   "terim": "özyineleme",
+   "nerede": "BOUN 4"
+  },
+  {
+   "terim": "2ⁿ, bütün alt kümelerin sayısı",
+   "nerede": "BOUN 5 ve 6"
+  },
+  {
+   "terim": "n!, bütün dizilişlerin sayısı",
+   "nerede": "BOUN 4 (özyinelemeli tanım) ve 6 (permütasyon)"
+  },
+  {
+   "terim": "graf, düğüm, kenar",
+   "nerede": "BOUN 7"
+  },
+  {
+   "terim": "ikili arama",
+   "nerede": "acilmamis (kodu ve doğruluğu BOUN 19'da)"
+  },
+  {
+   "terim": "logaritma, log₂n",
+   "nerede": "acilmamis (ilk kez bu yazıda gerekiyor, 1-8'de tanımı yok)"
+  },
+  {
+   "terim": "yığın ve çerçeve (çağrı yığını)",
+   "nerede": "acilmamis (yığın BOUN 10'da, bellekteki düzeni BOUN 27'de)"
+  },
+  {
+   "terim": "önbellek, bellek hiyerarşisi",
+   "nerede": "acilmamis (BOUN 37'de)"
+  },
+  {
+   "terim": "olasılık dağılımı, beklenen değer",
+   "nerede": "acilmamis (BOUN 36'da)"
+  }
+ ],
+ "gonderme_yapanlar": [
+  {
+   "yazi": "BOUN 8 (kapanış)",
+   "ne_ariyor": "“Sayma makalesindeki üç büyüklük — ikili çiftlerin sayısı, alt küme sayısı ve sıralama sayısı — orada karmaşıklık sınıflarının somut zemini olacak” diyor.",
+   "korunacak_yer": "Büyüme sınıfları tablosundaki n², 2ⁿ ve n! satırları ile “Tipik örnek” sütunu; üçünün de sayma yazısından geldiği görünmeli."
+  },
+  {
+   "yazi": "BOUN 10 (giriş ve dizi bölümü)",
+   "ne_ariyor": "“maliyeti makineden bağımsız ölçmeyi ve adım saymayı öğrendik” diyor; indisle erişimi anlatırken “her hücreye erişim aynı maliyettedir” sözünü tırnak içinde alıntılıyor.",
+   "korunacak_yer": "İlk bölümün fikri, “Adım saymak” bölümü ve üçüncü varsayımdaki “her hücreye erişim aynı maliyettedir” sözü, sözcüğü sözcüğüne."
+  },
+  {
+   "yazi": "BOUN 10 (dinamik dizi; yığın ve kuyruk)",
+   "ne_ariyor": "Amortize maliyet ile ortalama durum ayrımının burada “bilerek askıya” alındığını; “özyineleme derinliği doğrudan bellek maliyetidir” cümlesini tırnak içinde.",
+   "korunacak_yer": "Üçüncü kavramı haber veren paragraf (adı eklenebilir) ve “Bellek maliyetini atlamak” maddesindeki “özyineleme derinliği doğrudan bellek maliyetidir” sözü."
+  },
+  {
+   "yazi": "BOUN 11",
+   "ne_ariyor": "Ortalama durumun dağılım varsayımına dayandığını, özyineleme derinliğinin yer maliyeti olduğunu ve RAM modelinin 12. yazıda ilk kez değişeceğini.",
+   "korunacak_yer": "“En kötü, en iyi, ortalama durum” bölümünün 4. paragrafı, bellek maddesi ve modelin ileride değiştirileceğini söyleyen cümle."
+  },
+  {
+   "yazi": "BOUN 12",
+   "ne_ariyor": "“O modelin üç varsayımından biri şuydu: bellekteki her hücreye erişim aynı maliyettedir” ve “karmaşıklık makalesinde konuştuğumuz ‘sabitler düşer ama yok olmaz’ durumu” diyor.",
+   "korunacak_yer": "RAM modelinin varsayımları üç tane kalmalı. “Sabitler düşer ama yok olmaz” sözü burada yok; “Sabit çarpanları tamamen unutmak” maddesine bu sözle girerse gönderme yerini bulur."
+  },
+  {
+   "yazi": "BOUN 14",
+   "ne_ariyor": "“Diziye indisle erişim sabit zamanlıdır” varsayımının RAM modeli tanımlanırken konduğunu; ortalama durumun bir dağılım varsayımı olduğunu.",
+   "korunacak_yer": "İkinci varsayımın içindeki “bir dizi elemanına erişim” ve ortalama durum paragrafı."
+  },
+  {
+   "yazi": "BOUN 15",
+   "ne_ariyor": "“Karmaşıklık makalesinde kurduğumuz uyarı”: ortalama durum bir dağılım varsayımıdır; özyineleme derinliği doğrudan bellek maliyetidir.",
+   "korunacak_yer": "Aynı iki yer. Θ işaretini de tanımından önce kullandığı için burada adının bir kez geçmesi işine yarar."
+  },
+  {
+   "yazi": "BOUN 16",
+   "ne_ariyor": "İki sözü tırnak içinde alıntılıyor: “n nedir sorusunun cevabı her zaman söylenmelidir” ve “üst sınır, alt sınır ile sıkı sınır ayrımının formal tanımları asimptotik analiz makalesinde kurulacak”.",
+   "korunacak_yer": "“Girdi boyutunu tanımlamamak” maddesinin ilk cümlesi ve Big-O bölümünün 3. paragrafındaki söz; ikisi de sözcüğü sözcüğüne kalmalı."
+  },
+  {
+   "yazi": "BOUN 17",
+   "ne_ariyor": "Big-O'nun “yeterince büyük n'den sonra f, g'nin sabit bir katını aşmaz” tarifini alıntılıyor; n = O(n²) uyarısını buradan alıyor; O ile en kötü durumu karıştırma hatasını “karmaşıklık makalesinde açtığımız hesabın kapanışı” diye bitiriyor.",
+   "korunacak_yer": "Big-O bölümünün 1. ve 2. paragrafları. Son madde bugün yok: “Big-O en kötü durum demek değildir” ayrımı burada açılmalı."
+  },
+  {
+   "yazi": "BOUN 20, 27",
+   "ne_ariyor": "Özyineleme derinliğinin bellek maliyeti olduğunun burada söylendiğini.",
+   "korunacak_yer": "“Bellek maliyetini atlamak” maddesi."
+  },
+  {
+   "yazi": "BOUN 22, 25",
+   "ne_ariyor": "“n nedir?” disiplinini ve “girdi boyutu sayı mı basamak mı” sorusunun burada açıldığını; 22 ayrıca modelin “her aritmetik işlem sabit” varsayımını.",
+   "korunacak_yer": "“Girdi boyutunu tanımlamamak” maddesindeki sayının kendisi ile basamak sayısı ayrımı ve ikinci varsayım."
+  },
+  {
+   "yazi": "BOUN 24",
+   "ne_ariyor": "En iyi, en kötü, ortalama durum ayrımını (üstüne beklenen zamanı ekliyor) ve RAM modelinin tek işlemci varsaydığını.",
+   "korunacak_yer": "Üç durumun birlikte tanımlandığı bölüm ve “Komutlar birer birer, paralellik olmadan çalışır” varsayımı."
+  },
+  {
+   "yazi": "BOUN 26",
+   "ne_ariyor": "RAM modelinin “makine programa aitti, kimse araya girmiyordu” varsayımını ve sabit çarpanları.",
+   "korunacak_yer": "Birinci varsayım. Araya girme sözü bugün metinde yok; “tek program, tek işlemci, komutlar sırayla” denirse 26 dayanağını bulur."
+  },
+  {
+   "yazi": "BOUN 28",
+   "ne_ariyor": "“n nedir?” disiplinini ve maliyeti nereden saydığını söylemeden karmaşıklık iddiası kurulamayacağını.",
+   "korunacak_yer": "“Girdi boyutunu tanımlamamak” maddesi ve dört adımlı cevabın ikinci adımı."
+  },
+  {
+   "yazi": "BOUN 30",
+   "ne_ariyor": "“Karmaşıklık makalesinden beri tekrarladığımız refleks: önce basit çözümü ölç, sonra karmaşığa geç.”",
+   "korunacak_yer": "Bugün böyle bir cümle yok; tersine, ölçüm ilk paragrafta dışlanıyor. İlk bölüme ya da “Sabit çarpanları tamamen unutmak” maddesine eklenmeli."
+  },
+  {
+   "yazi": "BOUN 32",
+   "ne_ariyor": "Zaman ile yer takasının “karmaşıklık makalesinden beri gördüğümüz” bir kalıp olduğunu.",
+   "korunacak_yer": "“Bellek maliyetini atlamak” maddesinin sonu; bugünkü örnek takas göstermiyor, düzeltilmeli."
+  },
+  {
+   "yazi": "BOUN 33, 35, 36",
+   "ne_ariyor": "“Ortalama durum her zaman bir dağılım varsayımı taşır” sözünü; 35 ve 36 tırnak içinde alıntılıyor ve “varsayımı adlandırmayı erteledik” diyor.",
+   "korunacak_yer": "Ortalama durum paragrafı. Cümle metinde bu sözlerle geçmiyor; yazar bu cümleyi aynen kurarsa iki alıntı doğru olur."
+  },
+  {
+   "yazi": "BOUN 36 (kapanış), 37",
+   "ne_ariyor": "RAM modelinin her bellek erişimini aynı fiyatta saydığını; 37 modelle n² ile 20n'yi sabitleriyle karşılaştırıyor ve gerçek çevrimle sonucun değiştiğini gösteriyor.",
+   "korunacak_yer": "Üçüncü varsayım ve “bu varsayımların hiçbiri gerçek donanımda tam olarak doğru değildir” paragrafı. Modelin sabitleri saydığı, onları Big-O'nun attığı ayrımı 37 için gerekli."
+  }
+ ],
+ "gondermeler": [
+  {
+   "hedef": "BOUN 2-8 (Faz A)",
+   "ne_ariyor": "“Bu iddia doğru mu, ispatı ne?” sorusunun o yazıların ortak sorusu olması",
+   "hedefte": "var",
+   "not": "BOUN 8'in kapanışı aynı geçişi zaten yapıyor (“artık ‘bu doğru mu?’ değil, ‘bu ne kadara mal olur?’ diye soracağız”). Burada yinelemek gerekmiyor."
+  },
+  {
+   "hedef": "BOUN 17 (asimptotik analiz)",
+   "ne_ariyor": "Big-O'nun formal tanımı, ispatlar, üst sınır, alt sınır ve sıkı sınır ayrımı (iki yerde söz veriliyor)",
+   "hedefte": "var",
+   "not": "c ve n₀'lı tanım, Ω ile Θ ve kesişim örnekleri orada; yazı bu sözü ilk paragrafında anıp ödüyor."
+  },
+  {
+   "hedef": "BOUN 12 ve 34 (disk tabanlı arama yapıları, dosya sistemleri)",
+   "ne_ariyor": "RAM modelinin bilinçli olarak değiştirilmesi",
+   "hedefte": "var",
+   "not": "12'de “Model değişiyor: blok, disk ve B-ağacı” bölümü; 34 maliyeti disk erişimiyle sayıyor. Önbelleğin kendisi 37'de, yazı onu anmıyor; eklenebilir."
+  },
+  {
+   "hedef": "BOUN 6 (sayma)",
+   "ne_ariyor": "C(n, 2) = n(n − 1) / 2 sonucu ve bin elemanda 499.500 karşılaştırma",
+   "hedefte": "var",
+   "not": "İkisi de aynı maddede duruyor, sayı aynı."
+  },
+  {
+   "hedef": "BOUN 6 (sayma), Savunma'daki gönderme",
+   "ne_ariyor": "“aynı şeyi iki yoldan say” doğrulaması",
+   "hedefte": "var",
+   "not": "Fikir orada, sözler farklı: “Mülakatta bir sayma cevabını savunmanın en ucuz yolu, aynı sayıyı ikinci bir yoldan üretmektir.” Tırnak kalksın ya da oradaki söz alınsın."
+  },
+  {
+   "hedef": "BOUN 6 (sayma), Strateji satırı",
+   "ne_ariyor": "(n − 1) + (n − 2) + ⋯ + 1 toplamının bağlanacağı sonuç",
+   "hedefte": "kismen",
+   "not": "6'da ikililerin sayısı var, toplam formülü yok; o BOUN 4'te tümevarımla ispatlanmış. İki yolun bağımsız görünmesi için toplam 4'e, ikili sayımı 6'ya bağlanmalı."
+  },
+  {
+   "hedef": "BOUN 36 (olasılık ve istatistik)",
+   "ne_ariyor": "Dağılım varsaymanın aracı ve beklenen değer",
+   "hedefte": "var",
+   "not": "İkisi de orada tanımlı. Doğrusal aramanın (n + 1) / 2 hesabı orada yapılmıyor; burada kurulmazsa hiçbir yerde kurulmuyor."
+  },
+  {
+   "hedef": "BOUN 10 (dinamik dizi)",
+   "ne_ariyor": "Tek işlemi ara sıra pahalı, toplamı ucuz olan maliyet",
+   "hedefte": "var",
+   "not": "“Dinamik dizi ve amortize maliyet” bölümü; ortalama durumdan farkı da orada açılıyor."
+  },
+  {
+   "hedef": "BOUN 25 (NP-Tamlık: Hesaplamanın Sınırları)",
+   "ne_ariyor": "n'nin sayının kendisi mi, basamak sayısı mı olduğu ayrımının önem kazanması",
+   "hedefte": "var",
+   "not": "“Sözde polinom neden kolaylık değildir” bölümü; 22'de sırt çantası örneğiyle de geçiyor."
+  },
+  {
+   "hedef": "BOUN 10 (Sırada ne var)",
+   "ne_ariyor": "Dizi, bağlı liste, yığın ve kuyruk için aynı erişim, arama, ekleme, silme tablosu",
+   "hedefte": "kismen",
+   "not": "Tablonun sütunları dizi, bağlı liste ve dinamik dizi. Yığın ile kuyruk için “bu tabloda ayrı bir satır değildir” deniyor. “Her biri için aynı tabloyu kuracağız” sözü tam tutulmuyor."
+  }
+ ],
+ "bosluklar": [
+  {
+   "tur": "mantik_boslugu",
+   "onem": "yuksek",
+   "yer": "“Kaç saniye sürüyor” neden yanlış soru, 3. paragraf",
+   "alinti": "Bu soru donanımdan bağımsızdır, çünkü sabit çarpanları bilerek dışarıda bırakır.",
+   "sorun": "Yazının bütün yükü bu cümlede ve gerekçe yok. Sabiti atmak bir tercihtir; donanımdan bağımsızlığı açıklayan olgu söylenmiyor: makineyi ya da dili değiştirmek, süreyi n'ye bağlı olmayan bir sayıyla çarpar. Saniyeler değişir, girdi ikiye katlanınca işin kaç katına çıktığı değişmez. Bu kurulmadığı için okur “sabitler düşer”i yazının sonuna kadar ezber bir kural olarak taşır. Hemen ardından gelen “hangi makinede çalıştırdığın yeterince büyük girdide önemini yitirir” sözü de gösterilmiyor; “yeterince büyük”ün ne kadar olduğu sezilemiyor.",
+   "kanit": "Yazının varsayımıyla hesapladım (saniyede 10⁹ adım). İş, bir milyon kayıtta tekrar eden bir değer aramak olsun. İkilileri gezen çözüm n(n − 1)/2 ≈ 5 × 10¹¹ adımla 500 sn, önce sıralayıp komşulara bakan yaklaşık n log₂n ≈ 2 × 10⁷ adımla 0,02 sn sürer. Birinciye bin kat hızlı makineyi ver: 0,5 sn'ye iner, hâlâ 25 kat geridedir; on milyon kayıtta 50 sn'ye karşı 0,23 sn, fark 215 kat. İkisi yaklaşık 29.700 kayıtta eşitlenir: hızlı makine eşitlik noktasını ileri iter, kaldırmaz. Denedim: aynı çift döngü Python 3.14'te Node 24'ten yaklaşık 35 kat yavaş (n = 1.000), ama n ikiye katlandıkça süre Node'da 3,8-4,3 kat, Python'da ortalama 4,5 kat arttı (makine meşguldü, ölçüm dalgalı). Ölçünün amacı MIT 6.006 1. derste de böyle: “want performance to be machine independent”, https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_lec1/ (erişim 23 Aralık 2026).",
+   "oneri": "Gerekçeyi yaz: “Daha hızlı bir makine her adımı ucuzlatır, yani süreyi n'den bağımsız bir sayıya böler. Bu yüzden saniyeler değişir, girdi ikiye katlanınca işin kaç katına çıktığı değişmez.” Ardından tek örnekle göster: tekrar eden değeri arayan iki çözümden ikilileri gezene bin kat hızlı makineyi ver; bir milyon kayıtta 0,5 sn'ye karşı 0,02 sn'yi ve yaklaşık 30.000 kayıttaki eşitliği söyle. Varsayımı da aç: her adımın fiyatı n'den bağımsız kaldıkça geçerlidir. Bu, yazının ana örneği olabilir; aynı iş “Adım saymak”taki Problem'de sayılır, “daha iyisi mümkün mü?” sorusunda sonuçlanır."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "yuksek",
+   "yer": "Adım saymak, Savunma paragrafı",
+   "alinti": "gerçek zamanlamada ise iki kat fark eder ve bu farkı görmezden gelmek modelin bilinçli seçimidir",
+   "sorun": "İki ayrı basitleştirme birbirine karışıyor. RAM modeli neyin bir adım sayıldığını söyler ve bu döngüyü tam olarak n(n − 1)/2 diye sayar. İkide biri atan model değil, Big-O gösterimidir. “RAM modeli” bölümünün son paragrafı ve Şekil 1'deki “sabit çarpanlar” satırı da aynı karışıklığı yapıyor. Okur kâğıda “RAM modeli sabitleri atar” diye yanlış bir tanım yazar. 37. yazı RAM modelinde n² ile 20n'yi sabitiyle birlikte karşılaştırıyor; buradaki tanımla gelen okur bunu çelişki sanır.",
+   "kanit": "MIT 6.006 1. ders ikisini ayrı başlıkta veriyor: “Asymptotic Notation: ignore constant factors and low order terms” ve “Model of Computation: Specification for what operations on the machine can be performed in O(1) time”, https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_lec1/ (erişim 23 Aralık 2026). MIT 6.042J kitabı 13.7, s. 530: sabit çarpanları ve düşük dereceli terimleri bir yana bırakan “asymptotic notation”dır, https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf (erişim 23 Aralık 2026). BOUN 37: “RAM modelinde karşılaştırma n² ile 20n arasındadır ve kesişim n = 20'dedir.”",
+   "oneri": "Üç katmanı sırayla kur: RAM modeli neyin bir adım olduğunu söyler; sayım tam sayıyı verir, n(n − 1)/2; Big-O bu sayının yalnız büyüme biçimini saklar. Cümle “…bu farkı görmezden gelmek gösterimin bilinçli seçimidir” olsun. RAM bölümündeki “Big-O'su aynı ama biri pratikte daha hızlı” sözü de ikiye ayrılsın: farkın bir kısmı Big-O'nun attığı sabitten, bir kısmı modelin eşit saydığı bellek erişimlerinden gelir."
+  },
+  {
+   "tur": "sekil_kusuru",
+   "onem": "yuksek",
+   "yer": "Büyüme sınıfları, Şekil 2 ve onu tanıtan cümle",
+   "alinti": "üstel ve karesel eğrilerin tuvali ne kadar erken terk ettiğine dikkat et",
+   "sorun": "Şekil, göstermesi gerekenin tersini gösteriyor. Çizim n ≤ 20 ve adım ≤ 40 penceresine sıkıştırılmış: karesel eğri n = 6,3'te, üstel eğri n = 5,3'te tepeye varıyor, n = 2 ile 4 arasında neredeyse üst üste duruyorlar. Okur “karesel ile üstel birbirine yakın, ikisi de kötü” sonucunu çıkarabilir; tablonun söylediği ise aralarında uçurum olduğu. “Tuvali terk etmek” çizerin seçtiği pencereye bağlıdır, büyüme hakkında bilgi vermez. Şeklin içindeki “biçim şematiktir; eksenler ölçekli değildir” notu da yanlış, çünkü eğriler ölçekli çizilmiş. Tablodaki altı sınıftan n! şekilde yok.",
+   "kanit": "SVG'nin koordinatlarını çözdüm: yatayda eleman başına 25,5, dikeyde adım başına 6 piksel; noktalar formülden en çok 0,32 adım sapıyor. 2ⁿ ile n²'nin gerçek oranı: n = 10'da 10, n = 20'de 2.621, n = 30'da 1,2 milyon, n = 50'de 4,5 × 10¹¹. n = 3'te 2³ = 8, 3² = 9'dan küçük bile. Görselde ayrıca “2ⁿ” ile “n²” etiketleri üst çizginin altına sıkışmış ve karesel eğri n = 2'den 4'e düz çizgiyle geçiyor (n = 3'te 9 yerine 10).",
+   "oneri": "Tablodaki bilgiyi yinelemeyen bir şekil koy: bir saniyede işlenebilen en büyük n, bir makine ile bin kat hızlısı yan yana. Hesapladım (10⁹ ve 10¹² adım): n log₂n 39,6 milyon → 28,8 milyar; n² 31.622 → 1.000.000; 2ⁿ 29 → 39; n! 12 → 14. “Makineyi hızlandırmak neyi kurtarır?” sorusunu tek bakışta cevaplar ve alttaki “donanım kurtarmaz” paragrafının gerekçesi olur. Eğri grafiği kalacaksa dikey ekseni logaritmik yap ve yanlış ölçek notunu sil. İki durumda da giriş cümlesini ve alt metni yeni şekle göre yaz."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "yuksek",
+   "yer": "Mülakatta nasıl görünür, 1. paragraf (bölüm başlığıyla birlikte)",
+   "alinti": "Karmaşıklık sorusu neredeyse hiç tek başına sorulmaz; bir çözüm anlattıktan sonra gelir ve cevabın kalitesini ölçer.",
+   "sorun": "Bölüm, karşında takip sorusu soran biri varmış gibi kurulu. Yüksek lisans adayı artık kâğıda yazıyor: cevap yetersizse “neden?” diye soran olmayacak, o soruyu cevabın kendisi karşılamak zorunda. Paragraf okuru eksik cevap yazmaya alıştırabilir, çünkü eksik kalan parçanın sonradan sorulacağını söylüyor. “Neredeyse hiç tek başına sorulmaz” sözünün kaynağı da yok.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026): “All applicants are required to take the written scientific examination.” Veri yapıları ve algoritmalar, seçmeli soruların gelebileceği dört ileri konudan biri. Sayfanın bağladığı izlence (https://registration.bogazici.edu.tr/ais/course/1336) 2. haftayı “Algoritma Analizi” diye adlandırıyor ve çıktıları arasında “Veri yapılarını ve algoritmaları zaman ve bellek kullanımı açısından değerlendirmek” var. Başvuru sayfası (https://adaylar.bogazici.edu.tr/tr-TR/Sayfa/Basvuru/Lisansustu/Bilgisayar_Muhendisligi) yüksek lisans için yalnız yazılı, doktora için ayrıca sözlü tarihi veriyor.",
+   "oneri": "Üç soruyu koru, yönünü çevir: “Bu üç soruyu sana kimse sormayacak; cevabının üç satırı onlara karşılık gelsin: maliyet ne, nereden sayıldı, daha iyisi var mı?” Bölümün kabaca dörtte üçü böyle yaşar: dört adımlı düzen, çalışılmış dört cümle ve İngilizce terimler. Çıkacak olanlar bu paragrafın ilk cümlesi, 2. paragrafın son cümlesi ve 3. paragrafın kapanışı. Başlık seri genelinde tek kararla değişsin (ör. “Kâğıtta nasıl görünür”); takip sorusu zinciri istenirse yalnız doktora sözlüsü için tek cümleyle anılır."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "orta",
+   "yer": "“Kaç saniye sürüyor” neden yanlış soru, 2. paragraf",
+   "alinti": "çalıştırıp süre tutmaktır, ama ölçtüğün şey algoritma olmaz",
+   "sorun": "Ölçüm bütünüyle geçersiz sayılıyor. Tek bir süre gerçekten ortamı da ölçer; ama girdiyi ikiye katlayıp yeniden ölçersen ortamın payı oranda sadeleşir ve geriye büyüme kalır. Yazının ana fikrini kanıtlayan en basit deney bu ve yazı onu dışlıyor. 30. yazı ayrıca “karmaşıklık makalesinden beri tekrarladığımız refleks: önce basit çözümü ölç” diyor; burada öyle bir refleks yok.",
+   "kanit": "Sedgewick ve Wayne, Algorithms, 1.4 (https://algs4.cs.princeton.edu/14analysis/, erişim 23 Aralık 2026) büyümeyi bulmak için tam bu deneyi veriyor: DoublingTest girdiyi her adımda ikiye katlıyor, DoublingRatio sürelerin oranını yazıyor. Denedim (Node 24, çift döngü): 1.000 → 2.000 → 4.000 → 8.000 için oranlar 4,07, 3,81 ve 4,32.",
+   "oneri": "“Tek bir ölçüm ortamı da ölçer. Girdiyi iki katına çıkarıp oranına bakarsan ortamın payı sadeleşir: süre iki katına çıkıyorsa iş doğrusal, dört katına çıkıyorsa karesel büyüyor” diye düzelt. Yazının sınırına da şunu ekle: aynı sınıftaki iki çözüm arasında ya da küçük girdide seçim yapmak için önce basit olanı ölç. 30. yazının göndermesi böylece yerini bulur. Bölüm başlığı kalabilir."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "orta",
+   "yer": "“Kaç saniye sürüyor” neden yanlış soru, 2. paragrafın son cümlesi",
+   "alinti": "Bir mülakatta \"bu çözüm daha hızlı\" demenin karşılığı olmalıdır ve o karşılık kronometre olamaz.",
+   "sorun": "Ölçüye neden gerek olduğu mülakata bağlanıyor. Biçim eskidi, asıl neden de bu değil: makineden bağımsız ölçü, kodu yazmadan iki çözümü karşılaştırabilmek ve başkasının makinesinde de geçerli bir şey söyleyebilmek için gerekir.",
+   "kanit": "Yüksek lisansta sözlü aşama kalktı: https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026). Yazılıda bilgisayar başında süre tutmak zaten mümkün değil; başvuru sayfasındaki aralık 25 Aralık 2026, 09.00-12.00.",
+   "oneri": "“Kâğıt üzerinde süre tutamazsın. ‘Bu çözüm daha hızlı’ dediğinde dayanağın, kodu çalıştırmadan da söylenebilen bir sayı olmalı” gibi bir cümle hem genel nedeni hem yazılı sınavı karşılar."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "RAM modeli, 2. paragraf (ikinci varsayım)",
+   "alinti": "Toplama, karşılaştırma, atama, aritmetik ve bir dizi elemanına erişim gibi temel işlemler sabit maliyetlidir.",
+   "sorun": "Varsayımın koşulu eksik: işlem, sayılar makinenin tek sözcüğüne sığıyorsa sabit maliyetlidir. Yüzlerce basamaklı iki sayıyı toplamak tek adım değildir. Koşul olmayınca hem 22. yazının “burada yalan söylüyor” dediği yer hem de bu yazının kendi “sayı mı, basamak mı?” uyarısı dayanaksız kalıyor. “Toplama” ayrıca “aritmetik”in içinde, iki kez sayılmış.",
+   "kanit": "MIT 6.006 1. ders, Word-RAM: “Processor supports many constant time operations on a O(1) number of words (integers)”, https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_lec1/ (erişim 23 Aralık 2026). BOUN 22, “Örtüşmeyi teşhis etmek”: Fibonacci sayıları uzadığı için gerçek maliyet O(n + n²/w) çıkıyor.",
+   "oneri": "İkinci varsayımı şöyle yaz: “Tek sözcüğe (bugün çoğu makinede 64 bit) sığan sayılarda toplama, çarpma, karşılaştırma, atama ve bir dizi elemanına erişim birer adımdır.” Koşul bu varsayımın içinde kalsın, dördüncü madde olmasın: 12. yazı “o modelin üç varsayımından biri” diyor."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "RAM modeli, 3. paragraf (modelin gerekçesi)",
+   "alinti": "Model bunları görmezden gelir, çünkü amacı gerçekliği taklit etmek değil",
+   "sorun": "Modelin yanlış olduğu söyleniyor, yanlış bir modelin neden doğru sonuç verdiği söylenmiyor. “Amacı taklit değil” bir niyet; okur, önbellek onlarca kat fark ederken sayımın neden hâlâ işe yaradığını kuramıyor. Eksik adım: en pahalı erişim en ucuzundan n'ye bağlı olmayan bir kat kadar pahalıysa, toplam süre adım sayısının iki sabit katı arasında kalır ve büyümenin biçimi değişmez.",
+   "kanit": "Denedim (Node 24, 23 Aralık 2026): aynı diziyi sırayla ve karışık sırayla topladım, adım sayısı aynı. Karışık sıra 4.096 elemanda 1,3 kat, 4 milyonda 6,8 kat, 16 ve 33 milyonda 13,8 ve 13,7 kat yavaş: fark büyüyor, sonra bir tavanda kalıyor. Drepper'ın tablosu (https://www.akkadia.org/drepper/cpumemory.pdf, s. 16, Pentium M): birinci düzey önbellek 3, ikinci düzey 14, ana bellek 240 çevrim.",
+   "oneri": "Bir cümle ekle: “En pahalı bellek erişimi en ucuzundan en çok yüz kat kadar pahalıysa, toplam süre adım sayısının iki sabit katı arasında kalır; girdi ikiye katlanınca artış yine aynı biçimdedir.” Ardından sınırı söyle: bu, aynı sınıftaki iki çözümden hangisinin hızlı olduğunu söylemez; veri diske taşınınca yüz bin katlık fark artık bir yana bırakılamaz. İlk bölümdeki “başka makine süreyi sabit bir sayıyla çarpar” düşüncesiyle aynı köke dayanır, birlikte kurulabilir."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "RAM modeli, 3. paragraf",
+   "alinti": "diskten gelen veri ise binlerce kat yavaştır",
+   "sorun": "Katsayı iki tür diskte de tutmuyor ve neye göre olduğu belli değil (önbelleğe mi, ana belleğe mi?). Dönen disk ana belleğe göre yaklaşık yüz bin kat, katı hâl diski birkaç yüz kat yavaştır. Seri ileride kendi sayısıyla çelişiyor: 33. yazı “Disk, bellekten yüz bin kat yavaş”, 37. yazı “ana bellekten diske yaklaşık 5 mertebe” diyor.",
+   "kanit": "OSTEP 22. bölüm (https://pages.cs.wisc.edu/~remzi/OSTEP/vm-beyondphys-policy.pdf): bellek erişimi yaklaşık 100 ns, disk erişimi yaklaşık 10 ms; oran 100.000. OSTEP 44. bölüm, Şekil 44.2 (https://pages.cs.wisc.edu/~remzi/OSTEP/file-ssd.pdf): flaş okuma 25, 50 ve yaklaşık 75 mikrosaniye; 100 ns'ye bölünce 250-750 kat. Erişim 23 Aralık 2026.",
+   "oneri": "“Dönen diskten gelen veri ana belleğe göre yaklaşık yüz bin kat, katı hâl diskinden gelen birkaç yüz kat geç gelir” yaz ve kaynakçaya OSTEP'i ekle. Önbellek için “onlarca kat” doğru, kalsın."
+  },
+  {
+   "tur": "sekil_kusuru",
+   "onem": "orta",
+   "yer": "RAM modeli, Şekil 1",
+   "alinti": "Altta iki kutu: modelin saydığı şeyler ile modelin bilerek görmezden geldiği şeyler",
+   "sorun": "Kutularda RAM modeline ait olmayan iki satır var: görmezden gelinenler arasında “sabit çarpanlar” (onları Big-O atar), sayılanlar arasında “en kötü ve ortalama durum ayrımı” (o bir girdi seçimidir). Şekil, yazının ayırması gereken üç kavramı tek modele yüklüyor. Çizim de metniyle uyuşmuyor: “ilk hücre ile son hücre arasında fark yok” yazarken vurgulanan hücreler 3. ve 8. hücre.",
+   "kanit": "Görseli ve SVG kaynağını okudum. “Oku / yaz” yazısı tek yönlü okun uzağında duruyor, 3. hücrenin sağ kenarı komşusunun üstüne taşmış. Modelin tek işi için MIT 6.006 1. ders: “Specification for what operations on the machine can be performed in O(1) time”, https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_lec1/ (erişim 23 Aralık 2026).",
+   "oneri": "Kutularda yalnız modele ait olanı bırak: “Bir adım sayar: tek sözcüğe sığan sayılarla toplama, karşılaştırma, atama; bir dizi elemanına erişim” ve “Görmezden gelir: önbellek, ana bellek ve disk arasındaki fiyat farkı; aynı anda çalışan başka işlemciler”. Vurguyu ilk ve son hücreye taşı, oku iki yönlü yap, alt metni yeni içeriğe göre yaz."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Adım saymak, Yarıya bölen döngü",
+   "alinti": "Bir milyon elemanlı sıralı dizide en fazla 20 karşılaştırma yeter, çünkü 2²⁰ = 1.048.576 zaten bir milyonu aşar.",
+   "sorun": "Ölçüt de sonuç da doğru, ama ikisini bağlayan adım yok. İkili aramanın tek adımda ne yaptığı yazılmamış; “sıralı” koşulunun neden gerektiği ve karşılaştırma sayısının neden 2'nin kuvvetleriyle ölçüldüğü görünmüyor. Bir önceki cümle de yardım etmiyor: alanı 1'e indiren bölmeleri sayıyor, oysa kalan son elemana da bakman gerekir. O cümleyi 8 elemana uygulayan okur 3 bulur, doğrusu 4.",
+   "kanit": "Kodu koştum: her adımda ortadaki elemana bakan arama en kötü durumda 8 elemanda 4, 1.024 elemanda 11, bir milyon elemanda 20 karşılaştırma yapıyor; alanı 1'e indiren bölme sayısı ilk ikisinde 3 ve 10. Kural: k karşılaştırma en çok 2ᵏ − 1 elemana yeter, yani 2ᵏ eleman sayısını aştığında yeter; 2²⁰ − 1 = 1.048.575. 19. yazı üst sınırı “lg N + 1” diye veriyor. İkili arama 1-8. yazılarda açılmamış, kodu 19'da.",
+   "oneri": "Önce adımı anlat: “Ortadaki elemana bak. Aradığın değilse iki yarıdan birini bütünüyle atarsın, çünkü dizi sıralı: aradığın küçükse sağda, büyükse solda olamaz.” Sonra tersten say: “Bir karşılaştırma 1 elemana yeter, iki karşılaştırma 3, üç karşılaştırma 7; her yeni karşılaştırma öncekinin iki katı artı bir. Yirmi karşılaştırma 1.048.575 elemana yeter.”"
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "orta",
+   "yer": "Adım saymak, logaritma tabanı paragrafı",
+   "alinti": "Logaritmanın tabanının Big-O ifadelerinde neden yazılmadığı da buradan görülür",
+   "sorun": "Big-O iki bölüm sonra tanıtılıyor, ama burada biliniyormuş gibi kullanılıyor; aynı şey RAM modeli bölümünün sonunda (“Big-O'su aynı ama…”) ve Savunma'da (“Big-O sabiti attığı için”) da oluyor. “Sabit çarpanlar düştüğü için” gerekçesi henüz konmamış bir kurala dayanıyor. Bölüm n − 1 karşılaştırmaya “doğrusal”, n(n − 1)/2 adıma “karesel” derken de neyin atıldığını söylemiyor.",
+   "kanit": "Big-O'nun ilk açıklaması “Big-O gösteriminin sezgisi” bölümünün 1. paragrafında. Sözcük ondan önce üç kez geçiyor: RAM modeli bölümünde bir, Adım saymak bölümünde iki. 1-8. yazılarda açıklaması yok.",
+   "oneri": "Taban paragrafını Big-O bölümüne, “sabit çarpanlar düşer” maddesinin yanına taşı; orada tek cümlelik bir sonuç olur: log₂n = 3,32 · log₁₀n, aradaki çarpan sabit. Adım saymak bölümünde yalnız şu kalsın: “n büyüdükçe n − 1 ile n arasındaki fark önemsizleşir; ona da doğrusal deriz.”"
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Adım saymak, “Buradaki temel alışkanlık” paragrafı",
+   "alinti": "kaç kez dönüyor, her dönüşte kaç iş var, döngü değişkeni nasıl ilerliyor",
+   "sorun": "Parçaları birleştiren kural verilmiyor: iç içe döngüler neden çarpılır, art arda gelenler neden toplanır, toplamda neden yalnız büyüğü kalır? Okurun karşılaşacağı kod tek döngü değil, bunların karışımı. Yazıda sayılacak tek satır kod da yok; sayılan şey hep sözle anlatılıyor.",
+   "kanit": "Metinde kod bloğu yok. Toplama ve çarpma kuralı 6. yazıda “İki temel kural” başlığıyla kurulmuş, bu yazı ona bağlanmıyor. Hesap: n'lik bir geçişin ardından çift döngü n + n(n − 1)/2 adım atar; n = 1.000 için 1.000 + 499.500 = 500.500, ilk geçişin payı binde iki. Sınavın zorunlu üç sorusu programlamaya giriş: https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026).",
+   "oneri": "Beş altı satırlık bir Python parçası koy: en büyüğü bulan tek döngü, ardından ikilileri gezen çift döngü. Satır satır say: “Art arda gelen işler toplanır, iç içe olanlar çarpılır; sayma yazısındaki toplama ve çarpma kuralının aynısı. Toplamda 1.000'e karşı 499.500 kaldığı için sınıfı büyük olan belirler.” Alttaki Problem de bu kodun ikinci yarısını sorabilir."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Adım saymak, aynı paragrafın son cümlesi",
+   "alinti": "Birer birer artan bir döngü doğrusal, her adımda ikiye bölen bir döngü logaritmik, iç içe iki doğrusal döngü kareseldir.",
+   "sorun": "Kural yalnız döngünün gövdesi sabit sayıda iş yapıyorsa doğrudur; koşul yazılmamış. Tek satır görünen bir çağrı kendi içinde bütün diziyi gezebilir. “Sık yapılan hatalar” yalnız ters yönü gösteriyor (iki döngü var, iş karesel değil); bu yön hiç anılmıyor: bir döngü görünüyor, iş karesel.",
+   "kanit": "Koştum (Python 3.14): “for x in a: if x in gorulen: … ; gorulen.append(x)” kodunda görünen döngü bir tane. Hepsi farklı değerlerle karşılaştırma sayısı n = 10, 100, 1.000 için 45, 4.950, 499.500, yani tam n(n − 1)/2: “in” listeyi baştan sona geziyor.",
+   "oneri": "Cümleyi “gövdesi sabit iş yapan, birer birer artan bir döngü doğrusaldır” diye düzelt ve bu üç satırlık kodu “Döngü sayısını sınıf sanmak” maddesine üçüncü örnek yap: görünen döngüyü değil, çalışan adımı say. Listenin yerine hash tablosu konunca ne olduğu 14. yazıya kalsın."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Büyüme sınıfları, şekilden sonraki 1. paragraf",
+   "alinti": "Donanımı bin kat hızlandırmak bu tabloyu kurtarmaz; üstel büyümede sabit çarpanlar anlamsızdır.",
+   "sorun": "Güçlü bir iddia, gerekçesi yok. Sabit çarpan anlamsız değil, üstelde çok az şey satın alıyor: 2¹⁰ yaklaşık 1.000 olduğu için bin kat hız yalnızca 10 eleman daha kazandırır. Bu görülmeden “üstel” sadece “çok büyük sayı” olarak kalır. Ardından gelen “daha hızlı bilgisayar alalım” yargısı da fazla geniş: karesel çözümde bin kat hız, aynı sürede işlenen n'yi 32 katına çıkarır.",
+   "kanit": "Hesapladım, bir saniyede işlenen en büyük n (10⁹ → 10¹² adım): 2ⁿ için 29 → 39, n² için 31.622 → 1.000.000 (32 kat), n log₂n için 39,6 milyon → 28,8 milyar (726 kat). 2¹⁰⁰ adım bin kat hızlı makinede de 4 × 10¹⁰ yıl, evrenin yaşının 2,9 katı.",
+   "oneri": "“Bir saniyede bu makine 29, bin kat hızlısı 39 elemanı bitirir: 2ⁿ'de girdiye eklenen her eleman işi ikiye katlar, bin kat hız on eklemede tükenir” yaz ve yargıyı üstel büyümeyle sınırla. Karesel ile n log₂n'nin sayılarını Şekil 2'nin yerine gelecek şekil taşısın."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Büyüme sınıfları, “Aynı makinede” paragrafı",
+   "alinti": "Bir milyon elemanlı bir girdide karesel bir algoritma 10¹² işlem yapar, yani yaklaşık on yedi dakika",
+   "sorun": "“Karesel” sınıfından saniyeye geçilirken gizli bir varsayım var: sabit çarpan 1. Yazının kendi karesel örneği n(n − 1)/2 adım atıyor, yani yarı süre tutar. Bir bölüm sonra “Big-O bir çalışma süresi değildir” deniyor; okur hangisine inanacağını bilemez.",
+   "kanit": "10¹² / 10⁹ = 1.000 sn = 16,7 dakika. n(n − 1)/2 = 499.999.500.000 adım aynı makinede 500 sn = 8,3 dakika. n log₂n ile fark ilkinde 50.172 kat, ikincisinde 25.086 kat.",
+   "oneri": "Sayıyı gerçek bir işe bağla: ikilileri gezen döngü 5 × 10¹¹ adımla yaklaşık 8 dakika. On yedi dakika kalacaksa varsayımını söyle: “tam n² adım atan bir çözüm”. Ardından sonucu çıkar: “Sabit çarpan süreyi iki kat oynattı, sınıf farkı ise on binlerce kat.” Sabitin neden bir yana bırakılabildiği de böyle görünür."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Big-O gösteriminin sezgisi, son paragraf",
+   "alinti": "Big-O bir çalışma süresi değildir, bir **büyüme sınıfıdır**. \"O(n) saniye sürer\" cümlesi anlamsızdır.",
+   "sorun": "Cümle anlamsız değil; “saniye” sözcüğü ona bir şey katmıyor. Birim farkı zaten attığımız sabitin içinde kaldığı için “O(n) saniye”, “O(n) dakika” ve “O(n) adım” aynı iddiadır. “Bir büyüme sınıfıdır” da iki paragraf öncesiyle çatışıyor: orada n = O(n²) doğru ama n karesel değil denmişti, demek ki Big-O sınıfın adını değil, aşılmayan tavanını söylüyor.",
+   "kanit": "MIT 6.042J kitabı 13.7: gösterim “used to give an upper bound on the growth of a function, such as the running time of an algorithm”; s. 530'da matris çarpımı için “the running time is O(n³)” deniyor. Tanım 13.7.9 f'yi herhangi bir fonksiyon alıyor, saniyeyi dışlayan bir koşul yok, https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf (erişim 23 Aralık 2026).",
+   "oneri": "“Big-O kaç saniye süreceğini söylemez; n büyürken maliyetin hangi eğrinin sabit bir katını aşmayacağını söyler. Saniyeyi dakikaya çevirmek de bir şey değiştirmez, çünkü aradaki çarpan zaten attığımız sabittir.” Doğru örnek cümle (“adım sayısı en fazla n ile doğru orantılı büyür”) kalsın."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "orta",
+   "yer": "Big-O gösteriminin sezgisi, 3. paragraf",
+   "alinti": "Bunun ayrı bir gösterimi vardır ve üst sınır, alt sınır ile sıkı sınır ayrımının formal tanımları asimptotik analiz makalesinde kurulacak.",
+   "sorun": "Gösterimin varlığı haber veriliyor, adı ve işareti söylenmiyor. Oysa seri onu tanımından önce kullanıyor: sıralama ve graf yazıları Θ ile dolu, tanım ise 17. yazıda. Okur Θ(n²)'yi ilk gördüğünde geri dönecek bir yer bulamıyor.",
+   "kanit": "Dosyalarda saydım: Θ 15. yazıda 25, 16. yazıda 22 kez geçiyor; 15. yazıdaki ilk geçiş “T(n) = T(n − 1) + Θ(n) yinelemesinden” ve yanında açıklama yok. 10-14. yazılarda hiç geçmiyor, 9. yazıda yalnız kaynakçada var.",
+   "oneri": "Adını ve okunuşunu ver, tanımı 17'ye bırak: “Hem üstten hem alttan aynı sınıfta kaldığını söylemek istediğinde Θ (teta) yazılır: çift döngü Θ(n²)'dir. O(n³) demek de doğru olurdu, ama zayıf.” Alıntılanan söz (“üst sınır, alt sınır ile sıkı sınır ayrımının formal tanımları asimptotik analiz makalesinde kurulacak”) aynen kalsın, 16. yazı onu tırnak içinde veriyor."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "orta",
+   "yer": "En kötü, en iyi, ortalama durum, 1. paragraf",
+   "alinti": "Bu yüzden karmaşıklık her zaman bir **durum** belirtilerek söylenir.",
+   "sorun": "Okur bundan ve “varsayılan olarak en kötü durum kullanılır” cümlesinden “Big-O en kötü durum demektir” sonucunu çıkarır. İki karar ayrıdır: durum, hangi girdilerden söz ettiğini; Big-O, o girdiler için maliyetin üst sınırını söyler. En iyi durumun da Big-O'su vardır. 17. yazı bu ayrımı “karmaşıklık makalesinde açtığımız hesabın kapanışı” diye bitiriyor, ama burada o hesap açılmamış.",
+   "kanit": "BOUN 17, “Beş klasik hata”: “O ile en kötü durumu karıştırmak. Bunlar dik iki eksendir.” MIT 6.042J kitabındaki Tanım 13.7.9'da “durum” diye bir öğe yok, iki fonksiyonu karşılaştırıyor, https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf (erişim 23 Aralık 2026). Yazının kendi örnek cevabı da “her zaman durum belirtilir” sözüne uymuyor: “Bu en kötü durum değil, her durum”.",
+   "oneri": "Paragrafın sonuna ekle: “Önce hangi girdilerden söz ettiğini seçersin: en kötü, en iyi, ortalama. Bu seçim n'ye bağlı bir adım sayısı verir. Big-O ondan sonra gelir ve o sayıya üst sınır koyar. Bu yüzden ‘en iyi durumda O(1)’ de ‘en kötü durumda O(n)’ de anlamlıdır.” Doğrusal arama ikisini birden gösteriyor, yeni örnek gerekmez."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "En kötü, en iyi, ortalama durum, 2. paragraf",
+   "alinti": "her konumun eşit olasılıkla mümkün olduğunu varsayarsak beklenen karşılaştırma sayısı (n + 1) / 2 olur",
+   "sorun": "Sonuç yalnızca söyleniyor, “beklenen” sözcüğü de 36. yazıya kadar tanımsız. Okur (n + 1)/2'yi kuramaz ve varsayım değişince ne olacağını hesaplayamaz; oysa bölümün asıl dersi ortalamanın varsayıma bağlı olduğu.",
+   "kanit": "Eleman i'inci sıradaysa i karşılaştırma yapılır; n konumun ortalaması (1 + 2 + ⋯ + n)/n = (n + 1)/2, n = 1.000 için 500,5. Toplam formülü 4. yazıda. Aramaların yarısında eleman dizide yoksa ortalama ½ · (n + 1)/2 + ½ · n = (3n + 1)/4, n = 1.000 için 750,25.",
+   "oneri": "İki cümleyle kur: “Eleman birinci sıradaysa 1, ikinci sıradaysa 2, sonuncu sıradaysa n karşılaştırma yaparsın. Hepsi eşit sıklıktaysa ortalaması (1 + 2 + ⋯ + n)/n = (n + 1)/2'dir.” Hemen ardından varsayımı boz: aramaların yarısında eleman hiç yoksa ortalama (3n + 1)/4'e çıkar. Büyüme yine doğrusal, sayı başka; “hangi girdilerin ortalaması?” sorusu böyle anlam kazanır."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "orta",
+   "yer": "Sık yapılan hatalar, “Bellek maliyetini atlamak” (karmaşıklık terimi)",
+   "alinti": "Bir çözümün zaman karmaşıklığını söyleyip **yer karmaşıklığını (space complexity)** söylememek",
+   "sorun": "Başlıktaki sözcük hiç tanımlanmıyor. “Karmaşıklık” gövdede ilk kez bir “Sesli anlat” kutusunda, sonra “karmaşıklık her zaman bir durum belirtilerek söylenir” cümlesinde biliniyormuş gibi geçiyor. Adım sayısı ile zaman karmaşıklığının aynı şeyi anlattığı söylenmediği için okur sözcüğü “karmaşık kod” anlamıyla karıştırabilir.",
+   "kanit": "Metinde “karmaşıklık” sözcüğünün bütün geçişlerine baktım: tanım cümlesi yok. “Zaman karmaşıklığı” yazının sonuna doğru, bu maddede bir kez geçiyor.",
+   "oneri": "Doğru soru sorulduğu anda adını koy: “Adım sayısının girdi boyutuna bağlı bu büyümesine **zaman karmaşıklığı (time complexity)**, ek belleğin aynı biçimdeki büyümesine **yer karmaşıklığı (space complexity)** denir. Kodun anlaşılmasının zor olmasıyla ilgisi yoktur.” Bellek de böylece sona eklenmiş bir uyarı olmaktan çıkar."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "orta",
+   "yer": "Sık yapılan hatalar, “Bellek maliyetini atlamak” (yığın ve çerçeve)",
+   "alinti": "özyinelemeli çağrıların yığında tuttuğu yerdir: her açık çağrı bir çerçeve tutar, dolayısıyla özyineleme derinliği doğrudan bellek maliyetidir",
+   "sorun": "“Yığın” ve “çerçeve” seride bu anlamda ilk kez burada geçiyor ve açılmıyor; yığın 10. yazıda, bellekteki düzeni 27. yazıda kuruluyor. Beş yazı (10, 11, 15, 20, 27) okurun bu sonucu buradan bildiğini varsayıyor. Cümle yalnız terimleri zaten bilene bir şey söylüyor.",
+   "kanit": "1-8. yazılarda “yığın” hiç geçmiyor, “çerçeve” yalnız 1. yazıda başka anlamda var. Denedim (Python 3.14): n elemanı özyinelemeyle toplayan fonksiyon 900 elemanda çalışıyor, 1.000 elemanda “maximum recursion depth exceeded” ile duruyor; döngüyle toplamak 10.000 elemanda sorunsuz.",
+   "oneri": "Terimi örnekle aç: “Bir fonksiyon kendini çağırdığında yarım kalan çağrının değişkenleri bellekte bekler. Bu bekleme yerine çağrı yığını, her çağrının tuttuğu parçaya çerçeve denir. n elemanı özyinelemeyle toplarsan en içteki çağrıya varana dek n çerçeve birden bekler; aynı işi yapan döngü tek bir toplam tutar.” “Özyineleme derinliği doğrudan bellek maliyetidir” sözü aynen kalsın, 10. yazı alıntılıyor."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Sık yapılan hatalar, “Bellek maliyetini atlamak” maddesinin sonu",
+   "alinti": "Zaman ile bellek arasındaki bu değiş tokuş, fazın tamamında tekrar eden temadır.",
+   "sorun": "“Bu değiş tokuş” denen şey bir değiş tokuş değil. Önceki cümledeki özyinelemeli ve döngülü çözümler aynı sayıda adım atıyor; özyinelemeli olan fazladan belleğe karşılık zaman kazanmıyor. Bellek harcayıp zaman satın almanın ne demek olduğu yazıda hiç görünmüyor, 32. yazı ise bunu “karmaşıklık makalesinden beri gördüğümüz kalıp” diye anıyor.",
+   "kanit": "Gerçek bir takası saydım, bin farklı değerde “tekrar eden var mı?”: bütün ikililere bakmak 499.500 karşılaştırma ve sabit ek bellek; görülenleri hash kümesinde tutmak 1.000 bakış ve kümede 1.000 eleman.",
+   "oneri": "Özyineleme örneğini bellek sayımı olarak bırak, takas için ayrı bir örnek ver: “Tekrar eden değeri bütün ikililere bakarak ararsan ek belleğin birkaç sayaçtır, adımın karesel. Gördüklerini, ‘bunu gördüm mü?’ sorusuna birkaç adımda cevap veren bir yapıda tutarsan n öğelik bellek harcar, işi tek geçişe indirirsin.” O yapının bunu nasıl yaptığı 14. yazıya kalsın; düz listede tutmanın işi azaltmadığını yukarıdaki “tek görünen döngü” örneği gösterir."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "orta",
+   "yer": "Mülakatta nasıl görünür, 3. paragrafın kapanışı",
+   "alinti": "Mülakatçının ardından soracağı şey büyük ihtimalle \"daha iyisi mümkün mü?\" olacaktır ve o soruya cevap verebilmek için önce bu dört cümlenin akıcı gelmesi gerekir.",
+   "sorun": "Örnek cevap bir sonraki soruyu bekler hâlde bırakılıyor; yazılıda o soru gelmez. Yazı ayrıca “daha iyisi mümkün mü?” sorusunu iki kez soruyor ve tek bir örnekte bile cevaplamıyor, okur nasıl düşünüleceğini görmüyor.",
+   "kanit": "Yazılı biçim: https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026). Örneği denedim: bin farklı değerde “tekrar eden var mı?” sorusu bütün ikililerle 499.500, sıralayıp komşulara bakınca 9.668 karşılaştırma istedi (Python 3.14'ün sıralaması 8.669, komşu denetimi 999).",
+   "oneri": "Örneği beşinci cümleyle bitir: “Her ikiliye gerçekten bakmam gerekiyorsa daha iyisi yok, çünkü iş n(n − 1)/2 ikilinin kendisi. Yalnız tekrar eden bir değer arıyorsam önce sıralar, komşulara bakarım: n log₂n.” Böylece okur “daha iyisi var mı?” sorusunun çoğu zaman “bu işin hepsi gerekli mi?” demek olduğunu görür. Karşılaştırarak sıralamanın neden n log₂n'in altına inemediği 15 ve 17. yazılarda kalsın."
+  },
+  {
+   "tur": "kaynaksiz_iddia",
+   "onem": "dusuk",
+   "yer": "“Kaç saniye sürüyor” neden yanlış soru, 2. paragraf",
+   "alinti": "Aynı algoritma başka bir makinede on kat hızlı, başka bir dilde üç kat yavaş çıkar.",
+   "sorun": "İki sayı ölçülmüş gibi yazılmış, kaynağı da ölçümü de yok. Dil farkı için “üç kat” okura küçük bir fark düşündürüyor.",
+   "kanit": "Denedim: n = 1.000 için ikilileri gezen döngü Node 24'te 0,455 ms, Python 3.14'te 15,8 ms sürdü, yaklaşık 35 kat (makine meşguldü, sayı kabaca alınmalı).",
+   "oneri": "Sayıları kendi ölçümünle değiştir (“aynı çift döngü benim makinemde Python'da Node'dakinden yaklaşık 35 kat uzun sürdü”) ve bunu ikiye katlama deneyine bağla. Ölçmeyeceksen “kat kat hızlı ya da yavaş çıkabilir” de."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "dusuk",
+   "yer": "RAM modeli, 1. paragraf",
+   "alinti": "Standart varsayım kümesine **RAM modeli (Random Access Machine)** denir.",
+   "sorun": "Kısaltma okurun bildiği RAM ile, yani bellekle aynı; farkı ve Türkçesi söylenmiyor. “Rastgele” de yanlış yöne çekiyor: rastlantı değil, istediğin hücreye öncekileri gezmeden varmak demek.",
+   "kanit": "Açılım doğru: Random Access Machine. Bilgisayardaki bellek ise Random Access Memory. 10, 11, 12, 14, 22, 24, 26, 34, 36, 37 ve 40. yazılar adı kullanıyor, tanımı burada bekliyor.",
+   "oneri": "“Rastgele erişimli makine; buradaki RAM bellek değil, hesaplama modelidir” de ve “rastgele erişim”i bir yan cümleyle açıkla: istediğin hücreye doğrudan gidebilirsin."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "RAM modeli, 4. paragraf",
+   "alinti": "Mülakatta bu farkındalığı göstermek değerlidir. \"Big-O'su aynı ama biri pratikte daha hızlı\" cümlesi",
+   "sorun": "Sözlü sınav bugünün kuralıymış gibi anlatılıyor. Paragraf okura bilgi değil izlenim vaat ediyor (“cevabı bir seviye yukarı taşır”).",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026): yüksek lisansta sınav yazılı.",
+   "oneri": "Paragrafı tek bilgi cümlesine indir: “İki çözümün Big-O'su aynıysa aradaki farkı adım sayısındaki sabit çarpan ile bellek erişimlerinin gerçek fiyatı belirler; onu ölçmeden bilemezsin.”"
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "dusuk",
+   "yer": "Adım saymak, Yarıya bölen döngü",
+   "alinti": "n elemanlı alanı 1'e indirmek için gereken bölme sayısı log₂n mertebesindedir",
+   "sorun": "log₂n'nin ne olduğu söylenmeden kullanılıyor, “mertebesinde” de açılmamış. Logaritma seride ilk kez burada gerekiyor.",
+   "kanit": "1-8. yazılarda aradım: logaritmayı tanımlayan bir cümle yok.",
+   "oneri": "“log₂n, n'yi kaç kez ikiye bölersen 1'e ineceğini söyler: 8 → 4 → 2 → 1, üç bölme, log₂8 = 3” cümlesini ekle. “Mertebesindedir” yerine “yaklaşık log₂n'dir” yeter."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Adım saymak, logaritma tabanı paragrafının son cümlesi",
+   "alinti": "Yine de sözlü anlatımda ikili aramanın tabanının 2 olduğunu söylemek cevaba somutluk katar.",
+   "sorun": "Sözlü anlatım öğüdü yüksek lisans adayı için geçerliliğini yitirdi; neden 2'nin önemli olduğu da söylenmiyor.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026). Karşılaştırma sayısını tam verirken taban sonucu değiştirir: log₂(10⁶) = 19,9, log₁₀(10⁶) = 6.",
+   "oneri": "“Sınıfı söylerken taban yazılmaz; karşılaştırma sayısını verirken taban 2'dir: bir milyon eleman için 6 değil 20” de."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "dusuk",
+   "yer": "Adım saymak, Problem",
+   "alinti": "Dış döngü i'yi 1'den n'e kadar gezerken iç döngü j'yi i + 1'den n'e kadar geziyor.",
+   "sorun": "Problem n'nin ne olduğunu söylemiyor; ortada dizi bile yok, iki sayaç var. Yazı ise “ne olduğunu her zaman açıkça söylemek gerekir” diyor ve son bölümdeki örnek cevap “n dizinin eleman sayısı” diye başlıyor.",
+   "kanit": "“Adım saymak” bölümünün 1. paragrafı ile “Mülakatta nasıl görünür” bölümündeki örnek cevap karşılaştırıldı.",
+   "oneri": "Problemi bir işe bağla: “n elemanlı bir dizide aynı değer iki kez geçiyor mu diye i < j olan bütün ikililere bakıyorsun. Karşılaştırma satırı kaç kez çalışır?” Örnek cevap da aynı işi anlatır, “daha iyisi mümkün mü?” sorusu da anlam kazanır."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "dusuk",
+   "yer": "Adım saymak, Adımlar",
+   "alinti": "Toplam (n − 1) + (n − 2) + ⋯ + 1 = n(n − 1) / 2'dir.",
+   "sorun": "Toplamın kapalı biçimi gerekçesiz geliyor. Strateji satırı toplamı “sayma makalesindeki bir sonuca” bağlamayı söylüyor, ama o sonuç Savunma'da ikinci yol olarak kullanılıyor; birinci yolun dayanağı anılmıyor. Böyle kalınca iki yolun birbirinden bağımsız olduğu görünmüyor.",
+   "kanit": "BOUN 4, “Çalışılmış örnek: ilk n sayının toplamı”: 1 + 2 + ⋯ + n = n(n + 1) / 2. n yerine n − 1 konunca (n − 1)n / 2. Sayma yazısında (6) yalnız ikililerin sayısı var, toplam formülü yok.",
+   "oneri": "“Tümevarım yazısındaki 1 + 2 + ⋯ + n = n(n + 1) / 2 formülünde n yerine n − 1 koy” cümlesini ekle, Strateji'yi de buna göre düzelt. Sayma yazısı yalnız Savunma'nın dayanağı olsun."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Büyüme sınıfları tablosu, “Tipik örnek” sütunu",
+   "alinti": "~9.966 | verimli sıralama | … ~4,02 × 10²⁵⁶⁷ | bütün sıralamalar",
+   "sorun": "Aynı sözcük üç satır arayla iki ayrı şeyi anlatıyor: “verimli sıralama” bir diziyi sıraya dizmek (sorting), “bütün sıralamalar” öğelerin olası bütün dizilişleri (permütasyon). İlk okuyan n! satırını bir sıralama algoritması sanabilir.",
+   "kanit": "Tablonun 3. ve 6. satırları. 6. yazı ikinci anlam için “permütasyon” terimini kurmuş.",
+   "oneri": "Son satırı “n öğenin bütün dizilişleri (permütasyon)” yap; 3. satır kalabilir."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "dusuk",
+   "yer": "Büyüme sınıfları, şekilden sonraki 1. paragraf",
+   "alinti": "Son üç satırın ne demek olduğunu somutlaştıralım.",
+   "sorun": "Üç satır vaat ediliyor; paragraf yalnız 2¹⁰⁰'ü, sonraki paragraf n²'yi açıyor. n! hiç ele alınmıyor.",
+   "kanit": "Hesapladım (saniyede 10⁹ adım): 20! ≈ 2,43 × 10¹⁸ adım 77 yıl, 25! ≈ 1,55 × 10²⁵ adım yaklaşık 490 milyon yıl.",
+   "oneri": "Söze “2ⁿ satırının ne demek olduğunu” diye başla ya da n! için tek cümle ekle: yirmi durağın bütün dizilişlerini denemek aynı makinede 77 yıl."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "dusuk",
+   "yer": "Büyüme sınıfları, “Aynı makinede” paragrafının son cümlesi",
+   "alinti": "İkisi de \"çalışır\", ama biri kullanılabilir üründür, diğeri değildir.",
+   "sorun": "Yargı işe bağlı, koşulu yazılmamış. Gecede bir çalışan rapor için on yedi dakika sorun olmayabilir; n bin iken karesel çözüm de anında biter. Okur “karesel kötüdür” diye ezberler, iki bölüm sonra gelen küçük n uyarısı buna ters düşer.",
+   "kanit": "n = 1.000 için n² = 10⁶ adım, saniyede 10⁹ adımla bir milisaniye.",
+   "oneri": "“Ekranda bekleyen biri varsa dakikalarla saniyenin yüzde ikisi arasındaki fark her şeyi belirler; n bin olsaydı ikisi de en çok bir milisaniyede biterdi” gibi koşuluyla yaz."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "dusuk",
+   "yer": "Big-O gösteriminin sezgisi, 2. paragraf",
+   "alinti": "n² + 100n + 10 yine O(n²)'dir, çünkü n büyüdükçe n² diğer terimleri ezer",
+   "sorun": "“Ezer” bir benzetme; ne zaman ve ne kadar olduğu görünmüyor. Küçük n'de tam tersi doğru, okur bunu fark edince kurala güvenmeyebilir. “Yeterince büyük n” sözünün tek somut karşılığı burada kurulabilirdi.",
+   "kanit": "n²'nin toplam içindeki payını hesapladım: n = 10'da yüzde 9, 100'de yüzde 50, 1.000'de yüzde 91, 10.000'de yüzde 99. 100n + 10 ≤ n² ilk kez n = 101'de sağlanıyor.",
+   "oneri": "Bu sayıları cümleye koy: “n = 10'da işin onda dokuzu 100n'den gelir; n = 10.000'de yüzde doksan dokuzu n²'den.” Bir önceki paragraftaki tarif de aynı örnekte görünür: n = 101'den sonra toplam, n²'nin iki katını hiç aşmaz; “yeterince büyük n” 101, “sabit bir kat” 2."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Big-O gösteriminin sezgisi, 3. paragraf",
+   "alinti": "Bu son nokta mülakatta en sık yakalanan yerdir.",
+   "sorun": "Hem sözlü sınavı bugünün kuralı sayıyor hem de kaynaksız bir sıklık iddiası.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026). Sayfada sınav sorusu ya da hata sıklığı üzerine bir bilgi yok, yazı da kaynak göstermiyor.",
+   "oneri": "Cümleyi çıkar, doğrudan örnekle başla: “‘Bu algoritma O(n²)’ demek doğru olabilir ve yine de az şey söyler.”"
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "En kötü, en iyi, ortalama durum, 4. paragraf",
+   "alinti": "\"Ortalamada hızlıdır\" diyen bir cevabın ilk takip sorusu \"hangi dağılıma göre?\" olur.",
+   "sorun": "Takip sorusu varsayıyor; yazılıda bu soruyu soran olmayacak, varsayımı cevabın içinde söylemek gerekecek.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026).",
+   "oneri": "“‘Ortalamada hızlıdır’ yazıyorsan yanına hangi girdilerin ortalaması olduğunu da yaz” de. Yanına “ortalama durum her zaman bir dağılım varsayımı taşır” cümlesini koyarsan 35 ve 36. yazıların bu yazıdan yaptığı alıntı da doğru olur."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "dusuk",
+   "yer": "En kötü, en iyi, ortalama durum, son paragraf",
+   "alinti": "Üçüncü bir kavram daha vardır ve ortalamayla karıştırılır",
+   "sorun": "Kavram anlatılıyor, adı verilmiyor. Okur 10. yazıda “amortize maliyet”i görünce bu paragrafla bağ kuramaz; ad saklandığı için cümle merak uyandırmaktan öteye geçmiyor.",
+   "kanit": "BOUN 10, “Dinamik dizi ve amortize maliyet”: “karmaşıklık makalesinde bilerek askıya almıştık” diyor, adı ilk kez orada veriyor.",
+   "oneri": "Adını bir kez söyle: “Buna amortize maliyet denir; ortalama durumdan farkı ve hesabı diziler yazısında.”"
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "dusuk",
+   "yer": "Sık yapılan hatalar, “Girdi boyutunu tanımlamamak”",
+   "alinti": "Bir sayı üzerinde çalışan algoritmada n sayının kendisi mi, yoksa basamak sayısı mı? İkisi çok farklı sonuç verir",
+   "sorun": "“Çok farklı sonuç verir” iki yerde söyleniyor (öbürü “Adım saymak”ın başında), ikisinde de örnek yok.",
+   "kanit": "Hesapladım: 1'den verilen sayıya kadar birer birer sayan döngü, sayının değerine göre doğrusaldır. 20 basamaklı bir sayı için 10²⁰ adım, saniyede 10⁹ adımla yaklaşık 3.170 yıl; her yeni basamak işi on katına çıkarır.",
+   "oneri": "Tek örnek ekle: “Bir sayıya kadar birer birer sayan döngü, sayının değerine göre doğrusal, basamak sayısına göre üsteldir: bir basamak eklemek işi on katına çıkarır.” Adını ve sonuçlarını 22 ve 25. yazılara bırak."
+  },
+  {
+   "tur": "kaynaksiz_iddia",
+   "onem": "dusuk",
+   "yer": "Sık yapılan hatalar, “Sabit çarpanları tamamen unutmak”",
+   "alinti": "gerçek sıralama kütüphanelerinin küçük parçalarda basit yöntemlere geçmesi bu yüzdendir",
+   "sorun": "Doğru, ama kaynağı yok ve “küçük”ün ne kadar olduğu söylenmiyor; “küçük n” sözü havada kalıyor.",
+   "kanit": "Kaynak kodlarına baktım (23 Aralık 2026): GNU C++ kitaplığında eşik 16 (stl_algo.h, _S_threshold), Java'nın DualPivotQuicksort sınıfında 44 (MAX_INSERTION_SORT_SIZE), CPython'da 64'ten kısa diziler ikili eklemeli sıralamayla bitiyor (https://raw.githubusercontent.com/python/cpython/main/Objects/listsort.txt).",
+   "oneri": "Tek sayı ve kaynak ekle: “C++ kitaplığı 16 elemana inen parçaları eklemeli sıralamaya bırakır.” Önüne küçük bir hesap koyabilirsin: 100n ile n² adımdan, n 100'ün altındayken karesel olan daha az iş yapar. Kesişim noktası 17'de, eşik seçimi 20'de işleniyor; burada bir sayı yeter."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "dusuk",
+   "yer": "Sık yapılan hatalar, aynı maddenin son cümlesi",
+   "alinti": "\"Asimptotik olarak daha iyi\" ile \"bu girdide daha hızlı\" farklı cümlelerdir.",
+   "sorun": "“Asimptotik” yazıda hiç açıklanmadan üç kez geçiyor; bu cümle tam da onun anlamına dayanıyor.",
+   "kanit": "Geçtiği yerler: giriş (“asimptotik analiz makalesinde”), Big-O bölümü ve bu cümle. 1-8. yazılarda da açıklaması yok.",
+   "oneri": "Bir yan cümle yeter: “asimptotik olarak, yani n yeterince büyüdükten sonra”."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Sık yapılan hatalar, “Bellek maliyetini atlamak”",
+   "alinti": "söylememek, mülakatçının doğrudan bir takip sorusunu davet eder: \"Peki ne kadar ek bellek kullanıyor?\"",
+   "sorun": "Eksik cevabın sonradan tamamlanabileceğini düşündürüyor. Yazılıda sorulmayan bellek maliyeti yalnızca eksik kalır.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026). Bağlı izlencenin çıktısı da ikisini birlikte istiyor: “To evaluate data structures and algorithms with respect to time and memory usage” (https://registration.bogazici.edu.tr/ais/course/1336).",
+   "oneri": "“… söylememek cevabı yarım bırakır; ‘ne kadar ek bellek kullanıyor?’ sorusunun karşılığı da kâğıtta olmalı” de."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "“Sesli anlat” kutuları (Büyüme sınıfları ve Sık yapılan hatalar)",
+   "alinti": "farkın pratikte ne demek olduğunu doksan saniyede anlat",
+   "sorun": "İki kutu da süreli sözlü cevap çalıştırıyor. Sesli anlatmak bir yoklama yolu olarak kalabilir, ama hedef artık kâğıtta gerekçesiyle duran bir cevap.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026). İkinci kutu da “altmış saniyede açıkla” diyor.",
+   "oneri": "Kutular kalkınca sorun da biter (gerekçesi “kaliplar”da). Bir yoklama bırakılacaksa süre değil iş istesin: “Bu kodun kaç adım attığını yaz, sınıfını ve hangi durumda geçerli olduğunu ekle.”"
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Mülakatta nasıl görünür, 2. paragrafın son cümlesi",
+   "alinti": "zincirin ilk iki sorusunu tek cevapta kapatır: sınıfı da nereden geldiğini de mülakatçı sormadan vermiş olursun",
+   "sorun": "Dört adımın değeri mülakatçının sorusunu önlemeye bağlanıyor. Adımların kendisi doğru, gerekçesi eskidi.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026).",
+   "oneri": "“Dört adım, okuyanın soracağı iki soruyu, ne kadar ve nereden, cevabın içinde karşılar” de."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Mülakatta nasıl görünür, örnek cevap",
+   "alinti": "iç döngü ortalama olarak yaklaşık n/2 kez; toplam iç işlem sayısı n(n − 1)/2",
+   "sorun": "“Ortalama” burada dış döngünün turları üzerinden alınıyor. İki bölüm önce “ortalama durum” teknik terim olarak kurulduğu için ve hemen ardından “en kötü durum değil, her durum” geldiği için okur bunu bir dağılım varsayımı sanabilir.",
+   "kanit": "Turların ortalaması (n − 1)/2, n = 1.000 için 499,5; girdinin içeriğiyle ilgisi yok.",
+   "oneri": "“İç döngü ilk turda n − 1, son turda 0 kez dönüyor; toplamı n(n − 1)/2” de, “ortalama” sözcüğü yalnız girdiler için kullanılsın."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Kart özeti (frontmatter, summary)",
+   "alinti": "Faz B'yi açan maliyet dili: RAM modeli ve neden makineden bağımsız ölçüye ihtiyaç duyulduğu",
+   "sorun": "Kartı gören okur “Faz B”nin ne olduğunu bilmiyor; metin yazının fikrini değil bölüm başlıklarını sıralıyor.",
+   "kanit": "Altı başlık virgülle dizilmiş, yazının ne savunduğunu söyleyen cümle yok. STANDART.md'ye göre kısa tanıtım bir iki cümledir ve yazıyı tanıtır.",
+   "oneri": "Öneri: “Bir çözümün pahalı olup olmadığı, hangi bilgisayarda kaç saniye sürdüğüne değil, girdi büyürken adım sayısının nasıl arttığına bakılarak söylenir. Yazı adım saymayı, büyüme sınıflarını ve Big-O'nun neyi söyleyip neyi söylemediğini işliyor.”"
+  }
+ ],
+ "hesaplar": [
+  {
+   "alinti": "Döngü n − 1 karşılaştırma yapar, her adımda sabit sayıda işlem vardır.",
+   "yeniden": "İlk eleman başlangıç kabul edilince kalan n − 1 eleman birer kez karşılaştırılır; n = 1.000 için 999.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Bin elemanlı bir dizide bu 499.500 karşılaştırma eder.",
+   "yeniden": "1.000 · 999 / 2 = 499.500; döngüyü koşunca da 499.500.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Kabaca n²/2 olduğu için maliyet **karesel (quadratic)** büyür; girdi iki katına çıkınca iş dört katına çıkar.",
+   "yeniden": "n = 1.000 → 2.000: 499.500 → 1.999.000, oran 4,002. n büyüdükçe 4'e yaklaşır.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Bir milyon elemanlı sıralı dizide en fazla 20 karşılaştırma yeter, çünkü 2²⁰ = 1.048.576 zaten bir milyonu aşar.",
+   "yeniden": "2²⁰ = 1.048.576 doğru. Her adımda ortadaki elemana bakan aramayı koştum: en kötü durumda 20. Ölçüt de tutuyor: gereken karşılaştırma sayısı, 2ᵏ > n olan en küçük k; n = 1, 2, 3, 7, 8, 9, 1.000, 1.023, 1.024, 1.025 ve 10⁶ için denedim. Eksik olan nedeni: k karşılaştırma en çok 2ᵏ − 1 elemana yeter. Alanı 1'e indiren bölme sayısı (bir önceki cümle) 8 eleman için 3 verir, gerçek 4.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "çünkü log₂n ile log₁₀n arasındaki oran sabittir",
+   "yeniden": "log₂n / log₁₀n = log₂10 = 3,3219; n = 10, 100, 1.000 için aynı.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Toplam (n − 1) + (n − 2) + ⋯ + 1 = n(n − 1) / 2'dir.",
+   "yeniden": "1 + 2 + ⋯ + m = m(m + 1)/2 formülünde m = n − 1: (n − 1)n/2. n = 1.000 için 499.500, döngüyle aynı.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "bu döngü n² değil, kabaca n²/2 kez döner",
+   "yeniden": "499.500 / 1.000.000 = 0,4995.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "| log₂n | ~3,3 | ~6,6 | ~10 | ikili arama |",
+   "yeniden": "log₂10 = 3,322; log₂100 = 6,644; log₂1.000 = 9,966.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "| n log₂n | ~33 | ~664 | ~9.966 | verimli sıralama |",
+   "yeniden": "10 · 3,322 = 33,2; 100 · 6,644 = 664,4; 1.000 · 9,966 = 9.965,8.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "| n² | 100 | 10.000 | 1.000.000 | bütün ikililer |",
+   "yeniden": "10², 100², 1.000². Satırın örneği (bütün ikililer) tam sayımda bunun yarısı: 45, 4.950, 499.500; sınıf aynı.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "| 2ⁿ | 1.024 | ~1,27 × 10³⁰ | ~1,07 × 10³⁰¹ | bütün alt kümeler |",
+   "yeniden": "2¹⁰ = 1.024; 2¹⁰⁰ = 1,2677 × 10³⁰; 2¹⁰⁰⁰ = 1,0715 × 10³⁰¹.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "| n! | 3.628.800 | ~9,33 × 10¹⁵⁷ | ~4,02 × 10²⁵⁶⁷ | bütün sıralamalar |",
+   "yeniden": "10! = 3.628.800; 100! = 9,3326 × 10¹⁵⁷; 1000! = 4,0239 × 10²⁵⁶⁷.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "2¹⁰⁰ işlemi bitirmesi yaklaşık 4 × 10¹³ yıl sürer",
+   "yeniden": "1,2677 × 10³⁰ / 10⁹ = 1,2677 × 10²¹ sn; 31.557.600'e bölünce 4,017 × 10¹³ yıl.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "bu, evrenin yaşının kabaca üç bin katıdır",
+   "yeniden": "4,017 × 10¹³ / 1,38 × 10¹⁰ = 2.911. Kutudaki “binlerce kat” sözü de tutuyor.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Donanımı bin kat hızlandırmak bu tabloyu kurtarmaz",
+   "yeniden": "2¹⁰⁰ / 10¹² sn = 4,017 × 10¹⁰ yıl, evrenin yaşının hâlâ 2,9 katı. Bin kat hız aynı sürede 2ⁿ için yalnız 10 eleman ekler (29 → 39).",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "karesel bir algoritma 10¹² işlem yapar, yani yaklaşık on yedi dakika",
+   "yeniden": "(10⁶)² = 10¹²; 10¹² / 10⁹ = 1.000 sn = 16,7 dakika. Sabit çarpanın 1 olduğu varsayılmış; n(n − 1)/2 adımla 8,3 dakika.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "n log n bir algoritma ise yaklaşık 2 × 10⁷ işlem yapar, yani saniyenin yüzde ikisi",
+   "yeniden": "10⁶ · log₂10⁶ = 10⁶ · 19,93 = 1,993 × 10⁷; saniyede 10⁹ adımla 0,0199 sn. Burada da sabit çarpan 1 sayılmış.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Sabit çarpanlar düşer: 100n² de n²/2 de O(n²)'dir.",
+   "yeniden": "Her ikisi de bütün n ≥ 1 için 100 · n²'yi aşmaz.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "n² + 100n + 10 yine O(n²)'dir",
+   "yeniden": "n ≥ 101 için 100n + 10 ≤ n², yani toplam 2n²'yi aşmaz. Toplamın n²'ye oranı n = 10'da 11,1; 100'de 2,0; 1.000'de 1,10; 10.000'de 1,01.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "beklenen karşılaştırma sayısı (n + 1) / 2 olur",
+   "yeniden": "(1 + 2 + ⋯ + n)/n = (n + 1)/2; n = 1.000 için 500,5. Eleman yarı yarıya dizide yoksa (3n + 1)/4 = 750,25.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "her dış adımda yaklaşık log₂n kez döner ve toplam n log n olur",
+   "yeniden": "Koştum: n = 1.024 için 11.264 = n(log₂n + 1), n = 1.000 için 10.000 (n log₂n = 9.966).",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "toplam n + n/2 + n/4 + ⋯ < 2n, yani doğrusaldır",
+   "yeniden": "Koştum: n = 1.024 için 2.047, n = 10⁶ için 1.999.993; ikisi de 2n'nin altında.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "iç döngü ortalama olarak yaklaşık n/2 kez; toplam iç işlem sayısı n(n − 1)/2",
+   "yeniden": "Turların ortalaması (n − 1)/2; n = 1.000 için 499,5. n tur ile çarpınca 499.500.",
+   "sonuc": "dogru"
+  }
+ ],
+ "iddialar": [
+  {
+   "alinti": "Karmaşıklık sorusu neredeyse hiç tek başına sorulmaz; bir çözüm anlattıktan sonra gelir",
+   "kaynak": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026)",
+   "durum": "eskimis",
+   "bulgu": "“All applicants are required to take the written scientific examination.” Yüksek lisansta sözlü aşama kalktı; takip sorusu soran biri yok. “Neredeyse hiç” sıklığının da kaynağı yok."
+  },
+  {
+   "alinti": "Mülakatçının ardından soracağı şey büyük ihtimalle \"daha iyisi mümkün mü?\" olacaktır",
+   "kaynak": "https://adaylar.bogazici.edu.tr/tr-TR/Sayfa/Basvuru/Lisansustu/Bilgisayar_Muhendisligi (erişim 23 Aralık 2026)",
+   "durum": "eskimis",
+   "bulgu": "Yüksek lisans için yalnız yazılı sınav tarihi var: 25 Aralık 2026, 09.00-12.00. Sözlü sınav tarihi (28 Aralık 2026) yalnız doktora programında."
+  },
+  {
+   "alinti": "Bu son nokta mülakatta en sık yakalanan yerdir.",
+   "kaynak": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026)",
+   "durum": "dogrulanamadi",
+   "bulgu": "Bölümün sayfasında sınav soruları ya da adayların sık yaptığı hatalar üzerine bilgi yok; yazı da kaynak vermiyor."
+  },
+  {
+   "alinti": "Standart varsayım kümesine **RAM modeli (Random Access Machine)** denir.",
+   "kaynak": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_lec1/ (erişim 23 Aralık 2026)",
+   "durum": "dogrulandi",
+   "bulgu": "Ders modeli Word-RAM adıyla veriyor: “Specification for what operations on the machine can be performed in O(1) time”; bellek adreslenebilir sözcüklerin dizisi. Yazıda eksik olan koşul: işlemler “O(1) number of words” üzerinde sabit zamanlı."
+  },
+  {
+   "alinti": "önbellekte olan bir veri, ana bellekte olandan onlarca kat hızlı gelir",
+   "kaynak": "https://www.akkadia.org/drepper/cpumemory.pdf (erişim 23 Aralık 2026)",
+   "durum": "dogrulandi",
+   "bulgu": "s. 16, Pentium M: L1d 3, L2 14, ana bellek 240 çevrim; oranlar 80 ve 17 kat. 37. yazı da aynı sayıları kullanıyor."
+  },
+  {
+   "alinti": "diskten gelen veri ise binlerce kat yavaştır",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-beyondphys-policy.pdf ve https://pages.cs.wisc.edu/~remzi/OSTEP/file-ssd.pdf (erişim 23 Aralık 2026)",
+   "durum": "yanlis",
+   "bulgu": "22. bölüm: bellek yaklaşık 100 ns, disk yaklaşık 10 ms, oran 100.000. 44. bölüm, Şekil 44.2: flaş okuma 25-75 mikrosaniye, oran 250-750. “Binlerce” ikisine de uymuyor."
+  },
+  {
+   "alinti": "evrenin yaşı yaklaşık 1,4 × 10¹⁰ yıl olduğuna göre",
+   "kaynak": "https://arxiv.org/abs/1807.06209 (erişim 23 Aralık 2026)",
+   "durum": "dogrulandi",
+   "bulgu": "Planck 2018 sonuçları, Tablo 2: 13,797 ± 0,023 ve 13,787 ± 0,020 milyar yıl. Yazıda kaynak gösterilmiyor, genel bilgi sayılabilir."
+  },
+  {
+   "alinti": "f(n) = O(g(n)), \"yeterince büyük n'den sonra f, g'nin sabit bir katını aşmaz\" demektir",
+   "kaynak": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf (erişim 23 Aralık 2026)",
+   "durum": "dogrulandi",
+   "bulgu": "Tanım 13.7.9: bir c ≥ 0 sabiti ve bir x₀ vardır ki her x ≥ x₀ için |f(x)| ≤ c·g(x). Yazıdaki sözlü tarif bununla örtüşüyor."
+  },
+  {
+   "alinti": "Ve Big-O yalnızca üst sınır verir: n = O(n²) doğrudur",
+   "kaynak": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf (erişim 23 Aralık 2026)",
+   "durum": "dogrulandi",
+   "bulgu": "s. 529: “It is used to give an upper bound on the growth of a function, such as the running time of an algorithm.”"
+  },
+  {
+   "alinti": "gerekçesi mühendisliktir: en kötü durum bir **garantidir**",
+   "kaynak": "https://algs4.cs.princeton.edu/14analysis/ (erişim 23 Aralık 2026)",
+   "durum": "dogrulandi",
+   "bulgu": "“Worst-case performance guarantees” başlığı aynı gerekçeyi veriyor; “Input models” maddesi girdi varsayımının gerçekçi olmayabileceğini söylüyor."
+  },
+  {
+   "alinti": "gerçek sıralama kütüphanelerinin küçük parçalarda basit yöntemlere geçmesi bu yüzdendir",
+   "kaynak": "https://raw.githubusercontent.com/python/cpython/main/Objects/listsort.txt (erişim 23 Aralık 2026)",
+   "durum": "dogrulandi",
+   "bulgu": "“If N < MAX_MINRUN … binary insertion sort is used”, MAX_MINRUN = 64. GNU libstdc++ stl_algo.h: _S_threshold = 16. OpenJDK DualPivotQuicksort.java: MAX_INSERTION_SORT_SIZE = 44. Yazıda kaynak yok."
+  },
+  {
+   "alinti": "Yer karmaşıklığında en çok unutulan kalem, özyinelemeli çağrıların yığında tuttuğu yerdir",
+   "kaynak": "yazıda kaynak yok",
+   "durum": "dogrulanamadi",
+   "bulgu": "Bellek tüketildiği doğru (Python'da 1.000 derinlikte duruyor); “en çok unutulan” sıklığı için dayanak bulunamadı. “Kolay unutulan” demek yeter."
+  },
+  {
+   "alinti": "2. bölüm (Getting Started; 2.2 algoritma analizi ve RAM modeli) ve 3. bölüm (Characterizing Running Times",
+   "kaynak": "https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/3923/11599-transition-guide.pdf (erişim 23 Aralık 2026)",
+   "durum": "dogrulandi",
+   "bulgu": "Yayınevinin geçiş kılavuzu: 3. bölüm “Characterizing Running Times” diye yeniden adlandırılmış. 2. bölümün adı (Getting Started) bir kitap satış sayfasındaki içindekilerde de aynı."
+  },
+  {
+   "alinti": "3.1 O, Ω ve Θ gösterimleri, 3.2 asimptotik gösterimin formal tanımları",
+   "kaynak": "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/ (erişim 23 Aralık 2026)",
+   "durum": "dogrulanamadi",
+   "bulgu": "Yayınevi sayfası 403 döndü. Geçiş kılavuzu 3. bölüme, formal tanımlardan önce gösterimlere genel bir bakış bölümü eklendiğini söylüyor (kaynakçadaki 3.1 ve 3.2 ayrımıyla uyumlu), ama numara vermiyor. 2.2 için de alt başlık görülemedi."
+  },
+  {
+   "alinti": "13.7 (Asymptotic Notation): Tanım 13.7.9 Big-O, Tanım 13.7.13 Theta",
+   "kaynak": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf (erişim 23 Aralık 2026)",
+   "durum": "dogrulandi",
+   "bulgu": "13.7 “Asymptotic Notation” 528. sayfada başlıyor; iki tanım da bu numaralarla duruyor."
+  },
+  {
+   "alinti": "3. bölüm (Algorithms; algoritma kavramı, fonksiyonların büyümesi ve algoritmaların karmaşıklığı)",
+   "kaynak": "https://www.mheducation.com/highered/product/Discrete-Mathematics-and-Its-Applications-Rosen.html (erişim 23 Aralık 2026)",
+   "durum": "dogrulandi",
+   "bulgu": "Yayınevinin içindekiler listesinde “3. Algorithms” var. Alt başlıklar sayfada yazmıyor, parantez içi ayrıntı oradan doğrulanamadı."
+  },
+  {
+   "alinti": "katalog tanımı \"Complexity\" başlığını içerir; M.Sc. programı sayfasında",
+   "kaynak": "https://cmpe.bogazici.edu.tr/courses/cmpe250/ (erişim 23 Aralık 2026)",
+   "durum": "dogrulandi",
+   "bulgu": "“Graphs. Advanced Sorting. Hashing. Heap Structures. Search Structures. Complexity. Parallel algorithms. File organization.”"
+  },
+  {
+   "alinti": "M.Sc. programı sayfasında Scientific Preparation dersi olarak *CmpE250: Data Structures* adıyla geçer",
+   "kaynak": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026)",
+   "durum": "dogrulandi",
+   "bulgu": "“Courses: Scientific Prep” başlığı altında “CmpE250: Data Structures” yazıyor. Sınav için daha doğrudan dayanak aynı sayfadaki “Advanced Computer Science Topics” listesi ve bağlı izlence (https://registration.bogazici.edu.tr/ais/course/1336); kaynakçaya eklenmeli."
+  }
+ ],
+ "kaliplar": [
+  {
+   "tur": "giris_hatirlatmasi",
+   "yer": "“Kaç saniye sürüyor” neden yanlış soru, 1. paragraf",
+   "alinti": "Faz A boyunca sorduğumuz soru hep aynıydı: bu iddia doğru mu, ispatı ne?",
+   "karar": "Çıksın; giriş somut bir durumla başlasın (ör. bir milyon kayıtta aynı değerin iki kez geçip geçmediğini arayan iki çözüm, biri hızlı makinede).",
+   "neden": "BOUN 8'in kapanışı aynı geçişi zaten yapıyor. “Faz A” iç sözcük; yazıya doğrudan gelen okur ne olduğunu bilmez."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "“Kaç saniye sürüyor” neden yanlış soru, son paragraf",
+   "alinti": "Bu makale o dili kuruyor. Burada kurulan sezgi, ileride asimptotik analiz makalesinde formal tanımlara ve ispatlara dönüşecek",
+   "karar": "Çıksın.",
+   "neden": "Yazının ne yapacağını anlatıyor, okura bir şey öğretmiyor. Formal tanım sözü Big-O bölümünde zaten veriliyor; 16. yazı oradaki cümleyi alıntılıyor."
+  },
+  {
+   "tur": "yapay_merak",
+   "yer": "RAM modeli, 4. paragraf",
+   "alinti": "bunu adıyla söyleyebilmek cevabı bir seviye yukarı taşır",
+   "karar": "Çıksın.",
+   "neden": "Bilgi vermeden önem duyuruyor. Paragrafın yaşayan kısmı tek cümle: aynı Big-O'da farkı sabit çarpan ile gerçek erişim fiyatı belirler."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Adım saymak: “İç içe iki döngü” paragrafı ile Problem",
+   "alinti": "n elemanlı bir kümenin ikili alt küme sayısı C(n, 2) = n(n − 1) / 2'dir",
+   "karar": "Birleşsin: paragraf yalnız soruyu kursun, cevap Problem'de iki yoldan çıksın.",
+   "neden": "Problem'in cevabı birkaç paragraf önce verilmiş durumda; okur çözmeden sonucu biliyor ve Savunma aynı cümleyi yineliyor. Hesabın kendisi iyi, yeri yanlış."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "İlk bölüm, Adım saymak (iki kez), Büyüme sınıfları, 1. kutu, Big-O (iki kez), Sık yapılan hatalar",
+   "alinti": "Big-O sabitleri atar ama gerçek dünya atmaz.",
+   "karar": "İki yerde kalsın: ilk bölümde nedeniyle, Big-O bölümünde kuralıyla. “Sabit çarpanları tamamen unutmak” maddesi kuralın bozulduğu yer olduğu için korunsun.",
+   "neden": "“Sabit çarpanlar düşer” sekiz yerde söyleniyor, hiçbirinde nedeni yok; yineleme gerekçenin yerini tutuyor."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Büyüme sınıfları, “Aynı makinede” paragrafı ile 1. kutu",
+   "alinti": "yaklaşık on yedi dakika sürer, n log n olan ise saniyenin yüzde ikisi kadar sürer",
+   "karar": "Bir kez kalsın; hesap ilk bölümdeki ana örneğe taşınsın.",
+   "neden": "Aynı iki sayı art arda iki paragrafta veriliyor."
+  },
+  {
+   "tur": "kutu",
+   "yer": "Büyüme sınıfları, 1. “Sesli anlat” kutusu",
+   "alinti": "Karmaşıklığı neden saniye yerine büyüme sınıfıyla ölçtüğümüzü ve n² ile n log n arasındaki farkın pratikte ne demek olduğunu doksan saniyede anlat.",
+   "karar": "Kalksın; yerine anlatının içinde cevabı hesaplanan tek soru gelsin: “Makineyi bin kat hızlandırdın. Karesel, n log₂n ve 2ⁿ çözümünde aynı sürede işlediğin n kaça çıkar?”",
+   "neden": "Cevap önceki üç paragrafın sözlerini yineliyor ve yazının en zayıf cümlesini (“makineden bağımsızdır çünkü sabit çarpanları bilerek dışarıda bırakır”) ikinci kez söylüyor. Süreli sözlü biçim de eskidi."
+  },
+  {
+   "tur": "yapay_merak",
+   "yer": "En kötü, en iyi, ortalama durum, son paragraf",
+   "alinti": "Üçüncü bir kavram daha vardır ve ortalamayla karıştırılır",
+   "karar": "Tek cümleye insin ve kavramın adını (amortize maliyet) söylesin.",
+   "neden": "Ad saklanarak merak uyandırılıyor; 10. yazı konuyu buradan açıyor, ad burada geçerse bağ kurulur."
+  },
+  {
+   "tur": "kutu",
+   "yer": "Sık yapılan hatalar, 2. “Sesli anlat” kutusu",
+   "alinti": "Doğrusal aramanın en iyi, en kötü ve ortalama durumunu söyle ve neden varsayılan olarak en kötü durumu kullandığımızı altmış saniyede açıkla.",
+   "karar": "Kalksın; varsayımı değiştiren soru “En kötü, en iyi, ortalama durum” bölümünün içinde sorulup cevaplansın: “Aramaların yarısında eleman dizide yoksa ortalama kaça çıkar?”",
+   "neden": "Yanlış bölümde duruyor (bellek maddesinden sonra) ve iki paragrafı aynı sırayla yineliyor. Yeni bir düşünme istemiyor."
+  },
+  {
+   "tur": "sirada_ne_var",
+   "yer": "Sırada ne var",
+   "alinti": "Artık maliyeti konuşacak dilimiz var; sıradaki makaleler o dili gerçek yapıların üzerinde kullanacak.",
+   "karar": "Tek cümleye insin, özet yapmasın: “Aynı sayımı şimdi dizi ile bağlı listeye uygulayalım: i'inci elemana ulaşmak ikisinde de aynı sayıda adım mı ister?”",
+   "neden": "Asıl soru (“neyi ucuzlatmak için neyi pahalılaştırıyor?”) 10. yazının ilk paragrafında aynen soruluyor. “Dört yapı için aynı tablo” sözü de tam tutulmuyor: yığın ile kuyruğun ayrı satırı yok."
+  }
+ ],
+ "sekiller": [
+  {
+   "ad": "ram-modeli.svg (Şekil 1 — RAM modeli: neyi sayar, neyi görmezden gelir)",
+   "ogrettigi": "Tek işlemcinin temel işlemleri birer adımda yaptığını ve her bellek hücresine aynı fiyata eriştiğini.",
+   "kusur": "Alttaki iki kutuda RAM modeline ait olmayan satırlar var: “sabit çarpanlar” (Big-O'nun attığı) ve “en kötü ve ortalama durum ayrımı” (girdi seçimi). “İlk hücre ile son hücre arasında fark yok” yazısına karşın 3. ve 8. hücre vurgulu; “oku / yaz” etiketi tek yönlü okun uzağında; 3. hücrenin sağ kenarı komşusunun üstüne taşmış. Okunmayan yazı yok."
+  },
+  {
+   "ad": "buyume-siniflari.svg (Şekil 2 — Büyüme sınıflarının aynı eksende karşılaştırması)",
+   "ogrettigi": "Logaritmanın neredeyse yatay kaldığını, doğrusal ile n log n'in ayrıştığını; karesel ile üstel için ise yanıltıcı bir yakınlık.",
+   "kusur": "Pencere n ≤ 20, adım ≤ 40 olduğu için karesel ile üstel hemen hemen aynı yerde tepeye varıyor ve yakın görünüyor; gerçek oran n = 20'de 2.621 kat. “Eksenler ölçekli değildir” notu yanlış, eğriler ölçekli. n! yok. “2ⁿ” ve “n²” etiketleri üst çizginin altına sıkışmış. Yerine “bir saniyede işlenebilen en büyük n, bin kat hızlı makineyle” karşılaştırması öneriliyor."
+  }
+ ],
+ "iyi_calisan": [
+  "Açılıştaki soru değişimi: “kaç saniye” yerine “girdi büyüdükçe iş miktarı nasıl büyüyor?”. Sürenin nelere bağlı olduğunu sayan cümle (işlemci, derleyici, öbür programlar, önbellek, dilin çalışma zamanı) somut; yalnız ardındaki gerekçe eksik.",
+  "Çift döngünün iki yoldan sayılması: önce (n − 1) + ⋯ + 1 toplamı, sonra i < j ikilileri. İki yol da n(n − 1)/2 veriyor, 499.500 doğru. Yazının okura düşünme öğreten en iyi yeri.",
+  "“Döngü sayısını sınıf sanmak” maddesi: iki karşı örneği koştum, ikisi de söylenen sonucu veriyor (iç sayaç yarılanınca n log₂n, dış sayaç yarılanınca 2n'nin altı). “Kaç kez döndüğüne bakılır, kaç tane döngü olduğuna değil” cümlesi kalsın.",
+  "Büyüme tablosu: bütün değerler doğru ve doğru yuvarlanmış; “Tipik örnek” sütunu sayma yazısındaki üç büyüklüğe bağlanıyor.",
+  "RAM modelinin varsayımlarının “hiçbiri gerçek donanımda tam olarak doğru değildir” diye açıkça söylenmesi ve modelin ileride bilinçle değiştirileceğinin haber verilmesi; 12, 26, 34, 36 ve 37 buna dayanıyor.",
+  "“n = O(n²) doğrudur, ama bu n'in karesel olduğu anlamına gelmez” uyarısı. Yaygın bir yanlışı tek örnekle kesiyor, 17. yazı doğrudan kullanıyor.",
+  "En kötü durumun garanti, ortalama durumun ise bir dağılım varsayımı olduğu ayrımı. 11, 14, 15, 24, 33, 35 ve 36. yazılar bunun üstüne kuruyor.",
+  "Örnek cevaptaki “Bu en kötü durum değil, her durum: döngü girdiye bakmadan aynı sayıda dönüyor” cümlesi. Durum ile sınıfın ayrı şeyler olduğunu gösteren tek yer; öne taşınabilir.",
+  "“n nedir?” maddesi: grafta düğüm mü kenar mı, sayıda değer mi basamak mı. 16, 22, 25 ve 28 aynı soruya dönüyor.",
+  "Dört adımlı cevap düzeni (n'yi tanımla, nereden saydığını söyle, sınıfı ve durumu ver, belleği ekle) ve dört cümlelik çalışılmış örnek. Yazılı cevap için olduğu gibi iş görür.",
+  "İngilizce terim satırı. Program İngilizce yürüyor, bölümün konu listesi ve izlencesi İngilizce; sınavın dili sayfada yazmadığı için iki dilde bilmek yerinde."
+ ],
+ "ozet_notu": {
+  "cekirdek": [
+   "İlk cümlede fikir: bir çözümün maliyeti kaç saniye sürdüğüyle değil, girdi büyürken adım sayısının nasıl arttığıyla söylenir.",
+   "Neden: daha hızlı makine ya da başka bir dil her adımın fiyatını değiştirir, yani süreyi n'ye bağlı olmayan bir sayıyla çarpar. Girdi ikiye katlanınca işin kaç katına çıktığı aynı kalır.",
+   "Nasıl sayılır: önce n'nin ne olduğunu söyle; neyin bir adım olduğunu sabitle (tek sözcüğe sığan sayılarla işlem, dizide bir elemana erişim); iç içe döngüleri çarp, art arda gelenleri topla; kalanı her turda yarıya indiren döngü yaklaşık log₂n tur atar, çünkü log₂n, n'nin 1'e inene kadar kaç kez ikiye bölündüğüdür.",
+   "Big-O bu sayının üst sınırıdır: sabit çarpanı ve küçük girdileri bırakır. Bu yüzden n(n − 1)/2 için O(n²) yazılır; n için O(n²) demek de yanlış olmaz ama az şey söyler.",
+   "Hangi girdiler: en kötü durum garanti verir, ortalama ancak girdilerin nasıl dağıldığını söylersen anlam taşır. Bu seçim Big-O'dan ayrıdır; en iyi durumun da Big-O'su vardır.",
+   "Zaman tek maliyet değildir: ek bellek de aynı biçimde sayılır, özyinelemede bitmeyi bekleyen her çağrı yer tutar."
+  ],
+  "ornek": "Bir milyon kayıtta aynı değer iki kez geçiyor mu? Birinci çözüm bütün ikililere bakar: n(n − 1)/2, yaklaşık 5 × 10¹¹ adım. İkincisi önce sıralar, eş değerler yan yana gelince komşulara bakar: iyi bir sıralama yaklaşık n log₂n adım atar, burada 2 × 10⁷ (nedeni sıralama yazısında). Saniyede bir milyar adım atan makinede biri 8 dakika, öbürü saniyenin yüzde ikisi. Birinciye bin kat hızlı makineyi ver: yarım saniyeye iner, hâlâ 25 kat geride. Kayıt on milyona çıkınca fark 215 kata açılır. Hızlı makine eşitliğin kurulduğu boyu yaklaşık 30.000 kayda iter, ortadan kaldırmaz. Üstel büyümede aynı bin kat hız yalnız 10 eleman kazandırır, çünkü 2¹⁰ yaklaşık 1.000'dir. (Hesap: 499,9995 sn ve 0,01993 sn; hızlı makinede 0,5 sn; on milyonda 50 sn'ye karşı 0,2325 sn; eşitlik n ≈ 29.700.) Tam metin de aynı işi ve aynı sayıları kullansın; tam metinde “tam n² adım, on yedi dakika” kalırsa özetteki sayılar tutmaz.",
+  "sinir": "Büyüme sınıfı şu durumlarda hangi çözümün hızlı olduğunu söylemez: n küçükse (100n ile n² adımdan, n 100'ün altındayken karesel olan az iş yapar); iki çözüm aynı sınıftaysa; adımların fiyatı eşit değilse (veri önbelleğe ya da belleğe sığmıyor, sayılar tek sözcüğe sığmıyor). Buralarda ölçmek gerekir. Ortalama durum iddiası da varsaydığı girdiler gelmiyorsa geçmez.",
+  "sonrakine_birak": "Dizide i'inci elemana neden tek adımda, bağlı listede neden i adımda varıldığı ve ara sıra pahalı olan işlemin toplamda neden ucuz kaldığı (10; amortize maliyetin yalnız adı anılabilir). Ayrıca: Big-O'nun c ve n₀'lı tanımı, Ω ve Θ'nın tanımları, kesişim noktası örnekleri (17); beklenen değer (36); girdi boyutu basamakla ölçülünce ne olduğu (22, 25); maliyetin blokla sayılması (12)."
+ },
+ "engeller": [
+  "MIT Press'in Introduction to Algorithms sayfası 403 verdi, aşılmaya çalışılmadı. 3. bölümün adı yayınevinin geçiş kılavuzundan doğrulandı; kaynakçadaki 2.2, 3.1 ve 3.2 alt başlıkları ham metinden görülemedi.",
+  "Süre ölçümleri başka işlerin de çalıştığı bir makinede alındı, oranlar dalgalı. Adım sayıları kesin; yazıya süre girecekse boş makinede yeniden ölçülmeli.",
+  "CMPE250 izlencesi kayıt sisteminde “TASLAK” durumunda görünüyor; hafta ve çıktı sözleri değişebilir."
+ ]
+}

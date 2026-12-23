@@ -1,0 +1,938 @@
+{
+ "seri": "boun",
+ "sira": 15,
+ "slug": "siralama-algoritmalari-karsilastirmali-ve-otesi",
+ "fikir": "Aynı büyüme sınıfındaki iki sıralama birbirinin yerine geçmeyebilir: seçimi en kötü durum garantisi, ek bellek ve eşit anahtarların sırası belirler; n log n engeli de bütün sıralamalar için değil, yalnız anahtarları birbiriyle karşılaştıran yöntemlerin en kötü durumu için vardır.",
+ "gecersiz_kilan": "Girdi neredeyse sıralıysa karşılaştırarak da n log n'in altında kalınır; anahtar tam sayı değilse ya da aralığı u, n'nin sabit bir kuvvetini aşıyorsa sayma ve radix sıralaması artık doğrusal değildir.",
+ "soru": "Elindeki diziyi hangi yöntemle sıralayacağına neye bakarak karar verirsin ve n log n'in altına hangi koşulda inebilirsin?",
+ "cevap": "En kötü durum garantisi, ek bellek ve kararlılıktan hangisine ihtiyacın olduğuna bakarsın: birleştirmeli sıralama bellek ister, heapsort kararlılığı bırakır, hızlı sıralama hız için hem garantiyi hem kararlılığı bırakır. Yalnız karşılaştıran bir yöntem en kötü durumda log₂(n!) karşılaştırmanın altına inemez; anahtar, aralığı n'nin sabit bir kuvvetini aşmayan bir tam sayıysa onu basamak basamak indis yapmak işi doğrusal zamana indirir.",
+ "terimler": [
+  {
+   "terim": "yerinde çalışma (in-place)",
+   "is": "Girdi dizisi dışında yalnız sabit bellek kullanmak; aynı mertebedeki iki yöntem arasında belleğin dar olduğu yerde seçimi belirler. Adı BOUN 13'te geçiyor, tanımı burada.",
+   "kritik": true
+  },
+  {
+   "terim": "kararlılık (stability)",
+   "is": "Eşit anahtarlı kayıtların girdideki sıralarını koruması; başka yerden gelen bir sırayı bozmadan yeni ölçüte göre sıralamayı ve radix sıralamasını mümkün kılar.",
+   "kritik": true
+  },
+  {
+   "terim": "seçmeli sıralama (selection sort)",
+   "is": "Sırasız kısmın en büyüğünü bulup yerine koyar; hep karesel sayıda karşılaştırır ama en çok n − 1 kez yer değiştirir.",
+   "kritik": false
+  },
+  {
+   "terim": "eklemeli sıralama (insertion sort)",
+   "is": "Her yeni elemanı sıralı kısımdaki yerine kaydırır; küçük ve neredeyse sıralı dizilerde ucuzdur, kütüphaneler küçük parçaları ona bırakır.",
+   "kritik": true
+  },
+  {
+   "terim": "birleştirme (merge) ve birleştirmeli sıralama (merge sort)",
+   "is": "İki sıralı diziyi yalnız başlarındaki elemanlara bakarak doğrusal zamanda tek sıralı dizi yapar; yarıya bölmeyle birleşince her girdide n log n verir, karşılığında ikinci bir dizi ister.",
+   "kritik": true
+  },
+  {
+   "terim": "ayırma (partition) ve eksen (pivot)",
+   "is": "Seçilen elemanı son yerine koyup küçükleri bir yanına, büyükleri öbür yanına toplar; hızlı sıralamanın bütün işi ve bütün riski bu adımdadır.",
+   "kritik": true
+  },
+  {
+   "terim": "hızlı sıralama (quicksort)",
+   "is": "Ayırıp iki yanı ayrı ayrı sıralar, birleştirme istemez; ucuz karşılaştırılan dizilerde hızlıdır, bölmeler dengesizse karesele düşer.",
+   "kritik": true
+  },
+  {
+   "terim": "özyineleme ağacı (recursion tree)",
+   "is": "Özyinelemeli çağrıların işini kat kat toplamaya yarayan çizim; n log n'in nereden geldiğini gösterir. Şimdi adı geçiyor ama nasıl okunduğu yazılmıyor (bosluklar).",
+   "kritik": true
+  },
+  {
+   "terim": "karşılaştırmalı sıralamanın alt sınırı (lower bound)",
+   "is": "Yalnız karşılaştıran her yöntemin en kötü durumda en az log₂(n!) karşılaştırma yapması; daha hızlısını aramanın nerede biteceğini söyler.",
+   "kritik": true
+  },
+  {
+   "terim": "asimptotik olarak optimal",
+   "is": "En kötü durumu alt sınırla aynı mertebede olan yöntem; sabit çarpan, bellek ve kolay girdiler bu sözün dışında kalır.",
+   "kritik": false
+  },
+  {
+   "terim": "sayma sıralaması (counting sort)",
+   "is": "Küçük aralıktaki tam sayı anahtarı indis yapıp kayıtları hücrelere dağıtır; anahtarları birbiriyle karşılaştırmadığı için doğrusal çalışabilir.",
+   "kritik": true
+  },
+  {
+   "terim": "radix sıralaması (radix sort)",
+   "is": "Büyük anahtarı basamaklara ayırıp her basamağı kararlı bir sıralamayla işler; aralık büyüyünce sayma sıralamasının gezmek zorunda kaldığı hücre sayısını düşürür.",
+   "kritik": true
+  }
+ ],
+ "dayandigi_terimler": [
+  {
+   "terim": "en kötü durum, ortalama durum, O gösterimi",
+   "nerede": "BOUN 9"
+  },
+  {
+   "terim": "özyineleme derinliğinin bellek tutması",
+   "nerede": "BOUN 9 (çağrı yığını adıyla BOUN 10)"
+  },
+  {
+   "terim": "yineleme bağıntısı, tümevarım, güçlü tümevarım",
+   "nerede": "BOUN 4"
+  },
+  {
+   "terim": "permütasyon ve n!",
+   "nerede": "BOUN 6"
+  },
+  {
+   "terim": "ikili arama ağacı, değişmez, sıralı dolaşma",
+   "nerede": "BOUN 11"
+  },
+  {
+   "terim": "heap, öncelik kuyruğu sıralaması, heapsort",
+   "nerede": "BOUN 13"
+  },
+  {
+   "terim": "karşılaştırma modeli ve karar ağacı",
+   "nerede": "BOUN 14"
+  },
+  {
+   "terim": "zincirleme (chaining), evrensel hash ailesi, anahtarı indis yapma",
+   "nerede": "BOUN 14"
+  },
+  {
+   "terim": "bağlı liste ve ona eklemenin maliyeti",
+   "nerede": "BOUN 10"
+  },
+  {
+   "terim": "blok tabanlı maliyet modeli",
+   "nerede": "BOUN 12"
+  },
+  {
+   "terim": "Θ ve Ω gösterimi",
+   "nerede": "acilmamis (gövdede ilk kez bu yazıda; BOUN 9 yalnız “ayrı bir gösterimi vardır” diyor, tanım BOUN 17'de)"
+  },
+  {
+   "terim": "kayıt ve anahtar (record, key)",
+   "nerede": "acilmamis (“anahtar” önceki yazılarda hash ve arama ağacı için tanımsız kullanılıyor)"
+  },
+  {
+   "terim": "böl ve yönet (divide and conquer)",
+   "nerede": "acilmamis (BOUN 11 yalnız adını kullanıyor, yöntem BOUN 20'de)"
+  },
+  {
+   "terim": "dış sıralama, çok yollu birleştirme (external sort)",
+   "nerede": "acilmamis (BOUN 39'da açıklanıyor)"
+  }
+ ],
+ "gonderme_yapanlar": [
+  {
+   "yazi": "BOUN 4 (Tümevarım ve Özyineleme)",
+   "ne_ariyor": "“Birleştirmeli sıralamanın (merge sort) doğruluğu bu ikinci gruptadır, çünkü diziyi ikiye bölmek n − 1'e değil, kabaca n / 2'ye iner” diyerek güçlü tümevarımı buraya bağlıyor.",
+   "korunacak_yer": "Böl ve yönet bölümü: ikiye bölme ve doğruluk cümlesi. Bugün yalnız birleştirme adımı gerekçeli."
+  },
+  {
+   "yazi": "BOUN 6 (Sayma)",
+   "ne_ariyor": "n! dizilişi ayırt etme zorunluluğunun ileride bir alt sınır ispatının çekirdeği olması",
+   "korunacak_yer": "Alt sınır bölümü: n! yaprak ve log₂(n!) adımı"
+  },
+  {
+   "yazi": "BOUN 13 (Heap ve Öncelik Kuyruğu)",
+   "ne_ariyor": "Heapsort'un en kötü durumda da n log n olmasının “her algoritmanın veremediği bir garanti” olduğunun burada görülmesi; kararlılığın ne zaman önemli olduğu",
+   "korunacak_yer": "Karşılaştırma tablosu (hızlı sıralama n², heapsort n log n) ve “Heapsort: garanti ve yerinde, ama kararsız”"
+  },
+  {
+   "yazi": "BOUN 14 (Hashing)",
+   "ne_ariyor": "Kapanışı beş algoritmayı, beş sütunlu tabloyu, n! argümanını ve zincirlerle doğrusal sıralamayı vaat ediyor.",
+   "korunacak_yer": "Karşılaştırma tablosu, Alt sınır, Modelin ötesi. Oradaki “hiçbir karşılaştırmalı sıralama n log n'den hızlı olamaz” sözü de buradaki düzeltmeyle birlikte değişmeli."
+  },
+  {
+   "yazi": "BOUN 16 (Graf Temsilleri, BFS ve DFS)",
+   "ne_ariyor": "“En az log₂ L yükseklik” adımının burada sezgiye dayandırılmış olması",
+   "korunacak_yer": "Alt sınır, 3. paragraf: adım kısa kalabilir, ispatı BOUN 17'ye bırakılsın"
+  },
+  {
+   "yazi": "BOUN 17 (Asimptotik Analiz)",
+   "ne_ariyor": "“sıkı hâli ve genel karar ağacı kuramı alt sınırlar makalesine ait” sözünü tırnakla alıyor; kütüphanelerin küçük dizide eklemeli sıralamaya geçmesini ve bağıntının özyineleme ağacıyla elle çözülmesini burada yapılmış sayıyor.",
+   "korunacak_yer": "Alt sınır, 4. paragraftaki o söz; İki karesel taban'daki kütüphane cümlesi; Böl ve yönet'teki ağaç hesabı"
+  },
+  {
+   "yazi": "BOUN 18 (Yinelemeler ve Master Teoremi)",
+   "ne_ariyor": "T(n) = 2T(n/2) + Θ(n) bağıntısı ve çözümünün “özyineleme ağacıyla görülür” diye elle gösterilmesi",
+   "korunacak_yer": "Böl ve yönet, 3. paragraf"
+  },
+  {
+   "yazi": "BOUN 19 (Doğruluk)",
+   "ne_ariyor": "Eklemeli sıralamanın tanıtılmış ve maliyetinin konuşulmuş olması; orada dizi 1'den sayılıyor.",
+   "korunacak_yer": "İki karesel taban, eklemeli sıralama paragrafı"
+  },
+  {
+   "yazi": "BOUN 20 (Böl ve Yönet)",
+   "ne_ariyor": "Küçük parçaların eklemeli sıralamaya bırakılması; seçim algoritması için hızlı sıralamanın ayırma adımı",
+   "korunacak_yer": "Kütüphane cümlesi ve ayırmanın tanımı"
+  },
+  {
+   "yazi": "BOUN 22 ve 25 (Dinamik Programlama, NP-Tamlık)",
+   "ne_ariyor": "Sayma ve radix sıralamasının maliyetinin anahtar aralığına bağlı olması; sınırın karşılaştırma modeline ait olması",
+   "korunacak_yer": "Modelin ötesi: Θ(n + u) ve “model sonucudur” düşüncesi. BOUN 22 radix'i de sayma gibi “sözde polinom” sayıyor; radix'in bedeli u ile değil log_n u ile büyüdüğü için bu söz orada ayrıca denetlenmeli."
+  },
+  {
+   "yazi": "BOUN 24 (Alt Sınırlar, Olasılıksal ve Paralel Algoritmalar)",
+   "ne_ariyor": "Hızlı sıralamanın en kötü durumunun Θ(n²) olduğu ve rastgele karıştırmanın bunu “kurtardığı”; beklenti hesabını borç olarak alıyor.",
+   "korunacak_yer": "Hızlı sıralama, 3. ve 5. paragraf: rastgele karıştırma ya da rastgele eksen cümlesi kalmalı, yalnız kütüphanelerle ilgili iddia düzelmeli"
+  },
+  {
+   "yazi": "BOUN 34 (Dosya Sistemleri)",
+   "ne_ariyor": "“Ayırma” sözcüğünün eksen etrafında ayırma anlamı",
+   "korunacak_yer": "Ayırma ve eksen terimleri"
+  },
+  {
+   "yazi": "BOUN 36 (Olasılık ve İstatistik)",
+   "ne_ariyor": "Hızlı sıralamanın ortalama durumunun bir beklenti olması",
+   "korunacak_yer": "Hızlı sıralama, 4. ve 5. paragraf"
+  },
+  {
+   "yazi": "BOUN 39 (Veritabanları)",
+   "ne_ariyor": "“tek cümlede geçtiğimiz dış sıralama” ve birleştirmeli sıralamanın kararlı olması",
+   "korunacak_yer": "Dış sıralama tek cümle olarak kalsın; kararlılık sütunu"
+  },
+  {
+   "yazi": "BOUN 40 (Sözlü Anlatım Provası)",
+   "ne_ariyor": "Birleştirmeli sıralamanın maliyetinin özyineleme ağacından sayılması; n log n sınırının modeliyle söylenmesi",
+   "korunacak_yer": "Böl ve yönet, 3. paragraf; Alt sınır, son paragraf"
+  }
+ ],
+ "gondermeler": [
+  {
+   "hedef": "BOUN 13 (heap)",
+   "ne_ariyor": "Seçmeli ve eklemeli sıralamanın, öncelik kuyruğu sıralamasının sırasız ve sıralı diziyle çalıştırılmış hâli olması",
+   "hedefte": "var",
+   "not": "İçerik tam, ama metin “önceki makale” diyor. Önceki yazı BOUN 14 (hash); iki yerde düzeltilecek."
+  },
+  {
+   "hedef": "BOUN 13 (heap)",
+   "ne_ariyor": "Heapsort'un kurulması ve 2n log₂ n sınırı",
+   "hedefte": "var",
+   "not": "Neden ek bellek istemediği de orada: çıkan öğe, küçülen heap'in boşalttığı hücreye yazılıyor."
+  },
+  {
+   "hedef": "BOUN 4 (tümevarım)",
+   "ne_ariyor": "“Aynı fikrin iki yüzü” sözünün özyineleme ağacını anlatması",
+   "hedefte": "yok",
+   "not": "O söz yazının adı ve bir bölüm başlığı (“Özyineleme: aynı fikrin ikinci yüzü”); iki yüz, tümevarım ile özyineleme. Özyineleme ağacı orada geçmiyor."
+  },
+  {
+   "hedef": "BOUN 9 (karmaşıklık)",
+   "ne_ariyor": "Ortalama durumun bir dağılım varsayımı olduğu",
+   "hedefte": "var",
+   "not": "“bir olasılık dağılımı varsaymak zorundasın”"
+  },
+  {
+   "hedef": "BOUN 9 (karmaşıklık)",
+   "ne_ariyor": "Özyineleme derinliğinin doğrudan bellek maliyeti olduğu",
+   "hedefte": "var",
+   "not": "Aynı sözcüklerle geçiyor."
+  },
+  {
+   "hedef": "BOUN 14 (hash)",
+   "ne_ariyor": "Evrensel hash ailesiyle kötü durumu girdinin elinden almak",
+   "hedefte": "var",
+   "not": ""
+  },
+  {
+   "hedef": "BOUN 14 (hash)",
+   "ne_ariyor": "Karar ağacı argümanının arama için kurulması",
+   "hedefte": "var",
+   "not": "h yükseklikte en çok 2^h yaprak adımı da orada; burada yalnız sonucu geçiyor, yarım cümlelik hatırlatma yeter (bosluklar)."
+  },
+  {
+   "hedef": "BOUN 14 (hash)",
+   "ne_ariyor": "Anahtarı karşılaştırma malzemesi değil indis olarak kullanma",
+   "hedefte": "var",
+   "not": "Doğrudan erişim dizisi."
+  },
+  {
+   "hedef": "BOUN 14 (hash)",
+   "ne_ariyor": "Sayma sıralamasındaki zincirin hash zincirinin aynısı olması",
+   "hedefte": "kismen",
+   "not": "Orada öğe zincirin başına ekleniyor ve bir hücrede farklı anahtarlar buluşuyor; burada sona eklemek gerekiyor ve hücreye yalnız eşit anahtarlar düşüyor (bosluklar)."
+  },
+  {
+   "hedef": "BOUN 6 (sayma)",
+   "ne_ariyor": "n!'in büyüklüğü ve alt sınırın çekirdeği cümlesi",
+   "hedefte": "var",
+   "not": "Tırnak içindeki cümle birebir değil. Oradaki: “karşılaştırmalı sıralamanın n! olası çıktı sıralamasını ayırt etmek zorunda olması, ilerideki fazda kuracağımız alt sınır ispatının çekirdeğidir”."
+  },
+  {
+   "hedef": "BOUN 24 (alt sınırlar)",
+   "ne_ariyor": "Sınırın sıkı hâli ve genel karar ağacı kuramı",
+   "hedefte": "var",
+   "not": "Karar ağacı kuramı BOUN 24'te; sıkı hâl, yani log₂(n!) = Θ(n log n), BOUN 17'de ispatlanıyor."
+  },
+  {
+   "hedef": "BOUN 18 (yinelemeler)",
+   "ne_ariyor": "Bu yinelemenin çözme tekniklerinde kanonik örnek olması",
+   "hedefte": "var",
+   "not": "Tam karşılaştırma sayısı da orada: n log₂ n − n + 1."
+  },
+  {
+   "hedef": "BOUN 12 (dengeli arama)",
+   "ne_ariyor": "Blok tabanlı maliyet modeli",
+   "hedefte": "var",
+   "not": ""
+  },
+  {
+   "hedef": "BOUN 16 (graf temsilleri)",
+   "ne_ariyor": "Komşuluk listesi, komşuluk matrisi, BFS ve DFS",
+   "hedefte": "var",
+   "not": "Kapanış bunların cevabını önceden veriyor (kaliplar)."
+  },
+  {
+   "hedef": "BOUN 7 (graflar)",
+   "ne_ariyor": "Graf tanımı, el sıkışma lemması, ağaç karakterizasyonları",
+   "hedefte": "var",
+   "not": ""
+  },
+  {
+   "hedef": "BOUN 10 (temel yapılar)",
+   "ne_ariyor": "Yığın ve kuyruğun iki arayüz olarak tanımlanması",
+   "hedefte": "var",
+   "not": ""
+  },
+  {
+   "hedef": "BOUN 9 ve 10 (karmaşıklık, temel yapılar)",
+   "ne_ariyor": "“Neyi ucuzlatmak için neyi pahalılaştırıyoruz” sorusunun bu fazda üç kez sorulmuş olması",
+   "hedefte": "kismen",
+   "not": "Soru bu biçimiyle BOUN 9 ve 10'da geçiyor, BOUN 13'te yalnız yarısı var (“bu fark neyi ucuzlatır?”). “Sırada ne var” kısalınca sayı zaten düşer."
+  },
+  {
+   "hedef": "BOUN 5 (kümeler)",
+   "ne_ariyor": "Bağlı bileşenler ve topolojik sıralama için verilmiş söz",
+   "hedefte": "kismen",
+   "not": "Topolojik sıralama var. “Bağlı bileşen” orada geçmiyor; kavram BOUN 7'de tanımlanıp denklik bağıntısına bağlanıyor."
+  }
+ ],
+ "bosluklar": [
+  {
+   "tur": "yanlis_iddia",
+   "onem": "yuksek",
+   "yer": "Alt sınır: n log n'in altına neden inilemez?, son paragraf",
+   "alinti": "doğrusu \"hiçbir **karşılaştırmalı** sıralama n log n'den hızlı olamaz\"dır",
+   "sorun": "Yanlış cümleyi düzeltirken yerine yine yanlış bir cümle koyuyor. Alt sınır en kötü durum içindir: ağacın en uzun yolunu ölçer, her yolunu değil. Yazının kendisi eklemeli sıralamanın neredeyse sıralı dizide doğrusala yaklaştığını söylüyor; iki cümle çelişiyor. Bunu ezberleyen okur, sıralı diziyi n karşılaştırmada bitiren bir yöntemi kurama aykırı sanır.",
+   "kanit": "Çalıştırdım: 2.000 elemanlı sıralı dizide eklemeli sıralama 1.999 karşılaştırma yapıyor, n log₂ n ise 21.932. Sedgewick ve Wayne 2.2 (https://algs4.cs.princeton.edu/22mergesort/): “No compare-based sorting algorithm can guarantee to sort N items with fewer than lg(N!) ~ N lg N compares.” MIT 6.006 Lecture 5 (https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/pages/lecture-notes/) sınırı “worst-case running time” için kuruyor. Java'nın nesne sıralamasının belgesi (https://raw.githubusercontent.com/openjdk/jdk/master/src/java.base/share/classes/java/util/Arrays.java): dizi neredeyse sıralıysa “approximately n comparisons”. Bakıldı: 23.12.2026.",
+   "oneri": "“Karşılaştırarak çalışan hiçbir sıralama, her girdiyi n log n mertebesinin altında bitireceğini garanti edemez.” Ardından tek cümle: neredeyse sıralı bir dizi daha ucuza sıralanabilir, çünkü sınır en kötü girdi hakkındadır. “Sık yapılan üç hata”nın sonuncusuna “en kötü durumda” demeyi unutmak da eklenmeli. Aynı eksik BOUN 14'ün kapanışında ve BOUN 40'ta (“karşılaştırma modelinde tamdır”) duruyor."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "yuksek",
+   "yer": "Hızlı sıralama: ortalamada en hızlı, en kötüde karesel, 5. paragraf",
+   "alinti": "Böylece kötü durum girdinin bir özelliği olmaktan çıkar ve yalnızca kötü şansa bağlı kalır",
+   "sorun": "Eşit anahtar çoksa doğru değil. Ayırma eşitleri hep aynı yana atıyorsa, hepsi eşit olan bir dizi eksen nasıl seçilirse seçilsin her çalıştırmada karesel sürer; kötü durum yine girdinin özelliğidir. “Farklı anahtarlı” koşulu bir önceki paragrafta var, burada düşüyor. Ayırmanın tanımı da eşit elemanların hangi yana gideceğini söylemiyor; okurun yazacağı en kısa ayırma tam bu tuzağa düşer.",
+   "kanit": "Çalıştırdım, rastgele eksenle: 2.000 eşit anahtarda tek yönlü ayırma (eşitler sola) 1.999.000 karşılaştırma yapıyor, bu tam olarak n(n − 1)/2. Eşitte duran iki parmaklı ayırma aynı dizide 19.786 yapıyor. Beş farklı değer taşıyan 20.000 elemanda sayılar 40.053.605 ve 275.096. Sedgewick ve Wayne 2.3 (https://algs4.cs.princeton.edu/23quicksort/, 23.12.2026) eşit anahtarda durmayı “crucial to avoiding quadratic running time in certain typical applications” diye anlatıyor.",
+   "oneri": "Cümleye koşulunu ekle: “Anahtarlar farklıysa kötü durum artık girdiye değil şansa bağlıdır.” Ardından istisnayı bir örnekle göster: bir milyon siparişi beş değerli “durum” alanına göre sıralamak. Çareyi de yaz: iki parmak eşit elemanda da durup yer değiştirir ya da dizi üçe ayrılır (küçük, eşit, büyük) ve eşitlere bir daha dokunulmaz."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "yuksek",
+   "yer": "Hızlı sıralama, 5. paragraf",
+   "alinti": "Modern gerçekleştirimler bu varsayımı savunulabilir kılmak için **diziyi önceden rastgele karıştırır** ya da ekseni rastgele seçer.",
+   "sorun": "Bu, ders kitabındaki örnek kodun yaptığıdır; yaygın standart kütüphaneler başka yol tutuyor. Ekseni birkaç örnek elemana bakarak seçiyor, bölmeler kötü gitmeye başlayınca heapsort'a geçiyor ve n log n garantisini böyle veriyorlar. Okur hem kütüphaneler hakkında yanlış bir şey öğreniyor hem de yazının ana fikrinin en iyi uygulamasını kaçırıyor: tablonun iki satırı birleştirilince hızlı sıralamanın karesel hücresi siliniyor.",
+   "kanit": "Kaynak kodlarını ve belgeleri 23.12.2026'da okudum. OpenJDK (https://raw.githubusercontent.com/openjdk/jdk/master/src/java.base/share/classes/java/util/DualPivotQuicksort.java): “offers O(n log(n)) performance on all data sets”, “Switch to heap sort if execution time is becoming quadratic”; eksenler sabit aralıklı beş örnekten seçiliyor. Go (https://raw.githubusercontent.com/golang/go/master/src/slices/zsortordered.go): “limit is the number of allowed bad (very unbalanced) pivots before falling back to heapsort”. GCC (https://raw.githubusercontent.com/gcc-mirror/gcc/master/libstdc%2B%2B-v3/include/bits/stl_algo.h), __introsort_loop: derinlik sınırı 2·⌊log₂ n⌋, aşılınca heap; eksen üç elemanın ortancası. .NET (https://learn.microsoft.com/en-us/dotnet/api/system.array.sort?view=net-10.0): bölme sayısı 2·log n'i geçince heapsort (eksenin nasıl seçildiği yazmıyor). Rust (https://doc.rust-lang.org/std/primitive.slice.html), sort_unstable: “the fast average case of quicksort with the fast worst case of heapsort”. C++ taslağı (https://eel.is/c++draft/sort) std::sort için O(N log N) karşılaştırma şart koşuyor. Sınavın bağladığı izlencenin kitabı da karıştırmıyor: Weiss'in Sort.java'sı üç elemanın ortancasını alıyor (https://users.cs.fiu.edu/~weiss/dsaajava3/code/Sort.java).",
+   "oneri": "İkiye ayır: “Diziyi önce karıştırırsan ya da ekseni rastgele seçersen şans girdiden algoritmaya geçer. Standart kütüphaneler çoğunlukla başka bir sigorta kullanır: ekseni birkaç elemanın ortancasından seçer, özyineleme çok derinleşirse kalan parçayı heapsort'la bitirir (introsort).” Rastgele karıştırma sözü kalmalı, BOUN 24 ona dayanıyor; beklenen süre hesabı da oraya kalsın. Tablonun altına “kütüphanedeki hızlı sıralama bu satırın n²'sini heapsort'la kapatır” notu düşülebilir."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "yuksek",
+   "yer": "Modelin ötesi: sayma ve radix, 4. paragraf",
+   "alinti": "Neden en anlamsız basamaktan başlanır ve kararlılık neden zorunludur? Çünkü her geçiş, önceki geçişlerin kurduğu sırayı **korumak** zorundadır.",
+   "sorun": "İki soru soruyor, yalnız ikincisini cevaplıyor. “Sırayı korumak” kararlılığın nedenidir, yönü açıklamaz. En anlamlı basamaktan başlayan biri de her geçişte kararlı sıralama kullanabilir, önceki sırayı aynı ölçüde korur ve yine yanlış sonuç alır. Eksik olan şu: son geçiş bütün öncekilere üstün gelir, bu yüzden en çok söz hakkı olan basamak sona kalmalıdır.",
+   "kanit": "Yazının beş sayısında iki yönü de çalıştırdım, her geçiş kararlı. Düşük basamaktan başlayınca 17, 22, 12, 3, 24 → 3, 12, 17, 22, 24. Yüksek basamaktan başlayınca 3, 12, 17, 24, 22 → 12, 17, 22, 3, 24; sıralı değil. Üç basamaklı 4.000 rastgele dizide ters yön 3.412 kez yanlış sonuç verdi, doğru yön hiç.",
+   "oneri": "Cevabı değişmezle kur: t geçişten sonra dizi, sayıların son t basamağına göre sıralıdır. Yeni geçiş bir sonraki basamağa bakar; o basamaklar farklıysa sırayı o belirler, eşitse önceki geçişlerin sırası kalmalıdır, kararlılık bunun için gerekir. Tanıdık karşılığı Şekil 2'de: önce ad, sonra not, çünkü son sıralanan ölçüt üstün gelir. Ardından ters yönü aynı beş sayıda göster (12, 17, 22, 3, 24) ve neyin bozulduğunu okura buldur."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "yuksek",
+   "yer": "Mülakatta nasıl görünür, başlık ve 1. paragraf",
+   "alinti": "Sıralama nadiren \"quicksort'u anlat\" diye sorulur. Tipik zincir şudur",
+   "sorun": "Yüksek lisans adayı artık kâğıda yazıyor; art arda gelen takip soruları bugünün sınavı değil. “Nadiren” ve “tipik” sözlerinin kaynağı da yok, bölüm örnek soru yayımlamıyor. Yayımladığı izlence ise algoritmayı gerçeklemeyi ve maliyetini değerlendirmeyi istiyor; bu bölüm birincisini hiç, ikincisini yalnız hazır cevaplarla çalıştırıyor.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (23.12.2026): “All applicants are required to take the written scientific examination.” 12 sorudan 6'sı çözülüyor; “Data Structures and Algorithms” ileri konulardan biri ve CMPE250 izlencesine bağlanıyor (https://registration.bogazici.edu.tr/ais/course/1336, dönem 2026/2027-1, “taslak”). İzlencede 9. ve 10. hafta “Sıralama Algoritmaları”; çıktılar arasında “Algoritmaları ve veri yapılarını gerçeklemek” ile “zaman ve bellek kullanımı açısından değerlendirmek” var.",
+   "oneri": "Bölümün yaklaşık 170 kelimesinden 130 kadarı (dörtte üçüne yakını) çözme becerisi olarak yaşar: varsayımı yaz, yöntemi seç, gerekçesini göster, vazgeçtiğini söyle; hazır eşleşmeler; üç hata. Soru zinciri ve İngilizce liste çıksın. Boşalan yere çözümü yazılmış bir soru gelsin: kısa bir diziyi elle ayırmak, hızlı sıralamayı karesel yapan girdiyi kurmak, log₂(n!) sınırını ispatlamak ya da verilen kısıta göre yöntem seçip savunmak. Başlık olgusal olarak eskidiği için değişebilir, örneğin “Bir sıralama sorusunu çözmek”."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Sıralama neden hâlâ konuşuluyor, 2. paragraf",
+   "alinti": "Girdi n sayıdan oluşan bir dizidir. Çıktı, aynı elemanları içeren ama artan sırada duran bir dizidir",
+   "sorun": "Problem çıplak sayılarla tanımlanıyor, iki satır sonra “eşit anahtarlı iki kayıt”tan söz ediliyor. Çıplak sayılarda iki 5 birbirinden ayırt edilemez, kararlılığın anlamı kalmaz. Kayıt ve anahtar hiçbir yerde açıklanmadığı için yazının üç ölçütünden biri dayanaksız başlıyor.",
+   "kanit": "Şekil 2 ancak her satır ad ve not taşıdığı için bir şey gösteriyor; yalnız notlar (2, 1, 2, 1) sıralansa iki çıktı da 1, 1, 2, 2 olurdu. “Kayıt” bu anlamda önceki yazılarda tanımlı değil; “anahtar” da hash ve arama ağacı yazılarında açıklanmadan kullanılıyor (arandı).",
+   "oneri": "“Girdi n kayıttır. Her kayıt bir anahtar, yani sıralarken bakılan değer, bir de yanında başka bilgi taşır. Çıktı, aynı kayıtların anahtarları azalmayan sırada dizilmiş hâlidir.” “Artan” yerine “azalmayan” demek eşit anahtarlara da yer açar."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "İki karesel taban, 1. ve 2. paragrafın ilk cümleleri",
+   "alinti": "Dizinin ilk i + 1 elemanı içindeki en büyüğü bul ve i'inci konumdaki elemanla yerini değiştir … İlk i elemanı sırala, sonra i + 1'inci elemanı",
+   "sorun": "İki tarif iki ayrı sayma düzeniyle yazılmış: birincisinde konumlar 0'dan, ikincisinde elemanlar 1'den sayılıyor. Hangisi olduğu yazmıyor. İlk tarifi 1'den sayarak uygulayan okurun algoritması sıralamıyor. “Kalan önek” sözü de açıklanmamış; dizinin baş kısmı demek.",
+   "kanit": "[2, 1], 1'den sayarak, i = 1: ilk iki elemanın en büyüğü 2, zaten 1. konumda; dizi olduğu gibi kalıyor. 0'dan sayınca i = 1 son hücredir ve sonuç [1, 2] olur. Tarifin kaynağı 0'dan sayıyor (MIT 6.006 Lecture 3: “Find a largest number in prefix A[:i + 1] and swap it to A[i]”). BOUN 19 ise eklemeli sıralamayı 1'den sayarak ispatlıyor.",
+   "oneri": "Harfsiz anlat: “Henüz sıralanmamış baş kısmın en büyüğünü bul, o kısmın son elemanıyla yerini değiştir, kısmı bir kısalt.” ve “Sıralı baş kısmın hemen ardındaki elemanı, kendinden büyük komşularını geçerek sola kaydır.” Dört elemanlık birer iz ikisini de görünür yapar."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "orta",
+   "yer": "İki karesel taban, 1. paragraf (ilk geçiş); Θ yazı boyunca, Ω alt sınır bölümünde",
+   "alinti": "Maliyet T(n) = T(n − 1) + Θ(n) yinelemesinden Θ(n²) çıkar ve bu, **girdiden bağımsızdır**",
+   "sorun": "Θ serinin gövdesinde ilk kez burada geçiyor, Ω da birkaç bölüm sonra; ikisi de açıklanmıyor. BOUN 9 yalnız O'yu kurdu ve “ayrı bir gösterimi vardır” deyip geçti, tanım iki yazı sonra. Karesel sonucun nereden çıktığı da atlanıyor.",
+   "kanit": "Önceki 14 yazının gövdesinde iki simgeyi aradım, ikisi de yok. Toplam: (n − 1) + (n − 2) + … + 1 = n(n − 1)/2. Çalıştırınca 2.000 elemanlı dizide seçmeli sıralama, dizi sıralı da olsa karışık da olsa tam 1.999.000 karşılaştırma yapıyor.",
+   "oneri": "İlk geçişte bir cümle yeter: “Θ(n²), sabit çarpan dışında tam karesel demektir; O yalnız üstten, Ω yalnız alttan sınırlar.” Formal tanım BOUN 17'de kalsın. Toplamı da yaz: ilk turda n − 1 karşılaştırma, sonra n − 2, en sonda 1."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "orta",
+   "yer": "İki karesel taban, 1. ve 2. paragraf; Hızlı sıralama, son cümle; Sesli anlat kutusu",
+   "alinti": "Kararlı değildir; uzak yer değiştirmeler eşit anahtarlıların sırasını bozar.",
+   "sorun": "Uzaklık neden diye veriliyor ama sırayı nasıl bozduğu gösterilmiyor; eklemeli sıralamanın neden kararlı olduğu ise hiç söylenmiyor. Uzaklık şart da değil: hızlı sıralama ile heapsort yan yana duran iki eşit elemanın yerini değiştirerek de sırayı bozuyor. Belirleyici olan, bir elemanın eşitinin önüne ona hiç bakılmadan ya da eşit olduğu hâlde geçirilmesi.",
+   "kanit": "Beş elemana ve üç değere kadar bütün girdileri denedim. En küçük bozulan girdiler: seçmeli sıralamada [2, 1a, 1b] → [1b, 1a, 2]; heapsort'ta ve iki parmaklı hızlı sıralamada [2a, 2b] → [2b, 2a]. Eklemeli sıralama “yalnız kesin küçükse kaydır” kuralıyla hiç bozmuyor, “küçük ya da eşitse” yazılınca [2a, 2b]'yi bozuyor. BOUN 13'ün haritası da aynı gerekçeyi zayıf buldu.",
+   "oneri": "Seçmeli sıralamaya tek hamlelik iz ekle: [2, 1a, 1b]'de 2 sona giderken 1b, 1a'nın önüne atlar; ikisi hiç karşılaştırılmadı. Eklemeli sıralama için: “Komşusundan kesin küçük olmadıkça geçmez, bu yüzden eşitler sıralarını korur.” Şekil 2'nin kararsız çıktısı bu yazıdaki seçmeli sıralamanın (eşitlikte sağdakini alırsa) gerçek çıktısıdır: önce Cem ile Deniz, sonra Ada ile Deniz yer değiştirir. Bu iki hamle okura sordurulabilir."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "İki karesel taban, 3. paragraf; Heapsort, 1. paragraf",
+   "alinti": "Önceki makalede gördüğümüz gibi ikisi de aslında aynı desenin … Önceki makalede kurduğumuz heap, öncelik kuyruğu sıralaması desenine takıldığında",
+   "sorun": "Önceki yazı hash tablolarını anlatıyor; heap ondan da önceki. Okur bağlantıyı bir önceki yazıda arar ve bulamaz.",
+   "kanit": "Katalogdaki sıra: BOUN 13 heap, BOUN 14 hash, BOUN 15 bu yazı. BOUN 14'ün kapanışındaki “önceki makalede kurduğumuz heap” sözü orada doğruydu, buraya da aynen geçmiş.",
+   "oneri": "İki yerde de “heap makalesinde” yaz. Deseni yarım cümleyle hatırlat: hepsini bir yapıya koy, sonra n kez en uçtakini al. Paragrafın son cümlesine “n kez yapıldığı için” ekle; tek bir doğrusal işlem toplamı karesel yapmaz."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Böl ve yönet: birleştirmeli sıralama, 3. paragraf",
+   "alinti": "ağacın derinliği log₂ n, her seviyedeki toplam iş Θ(n), çarpımları Θ(n log n)",
+   "sorun": "Üç sonuç art arda söyleniyor, hiçbiri kurulmuyor: derinlik neden log₂ n, her kattaki iş neden n? Yazıdaki n log n'in tek dayanağı bu cümle. BOUN 17 bağıntının burada “özyineleme ağacıyla elle” çözüldüğünü söylüyor; çözüm yalnız Şekil 1'in alt yarısında, açıklamasız duruyor.",
+   "kanit": "Sayım: i'inci katta 2^i parça var, her biri n/2^i uzunluğunda, birleştirmeleri toplam n hücre yazar; parça boyu 1'e log₂ n yarılamada iner. Sekiz elemanda 8 + 8 + 8 = 24 = 8 × 3. Çalıştırdım: bir milyon karışık elemanda 18.673.695 karşılaştırma, n log₂ n = 19.931.569.",
+   "oneri": "Sekiz elemanla yaz: bir tane 8'lik, iki tane 4'lük, dört tane 2'lik birleştirme; her satır 8 hücre yazar, üç satır var. Sonra genelle: parça boyunu 1'e indirmek için log₂ n kez yarılarsın, her katta toplam boy n kalır. Başka bağıntılar için genel yöntem BOUN 18'e kalsın."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Böl ve yönet: birleştirmeli sıralama, 3. paragrafın son cümlesi",
+   "alinti": "Tümevarım makalesinde \"aynı fikrin iki yüzü\" derken kastedilen tam bu yapıydı",
+   "sorun": "O söz özyineleme ağacını anlatmıyor. BOUN 4'te iki yüz, tümevarım ile özyinelemedir. Okur burada iki kavramı karıştırır; üstelik o yazının birleştirmeli sıralama için verdiği söz karşılıksız kalıyor.",
+   "kanit": "BOUN 4'ün başlığı ve “Özyineleme: aynı fikrin ikinci yüzü” bölümü okundu, özyineleme ağacı orada geçmiyor. Aynı yazı şunu söylüyor: “Birleştirmeli sıralamanın (merge sort) doğruluğu bu ikinci gruptadır, çünkü diziyi ikiye bölmek n − 1'e değil, kabaca n / 2'ye iner.”",
+   "oneri": "Cümleyi çıkar, yerine doğruluğu tamamlayan cümleyi koy: iki yarı daha kısa olduğu için güçlü tümevarımla doğru sıralanır, birleştirme de iki sıralı diziyi doğru birleştirir. Şimdi yalnız birleştirme adımı gerekçeli, algoritmanın bütünü değil."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Hızlı sıralama, 2. paragraf",
+   "alinti": "dizi yeniden düzenlenir; öyle ki eksen kendi nihai konumuna oturur, solunda ondan büyük hiçbir eleman kalmaz",
+   "sorun": "Ayırmanın sonucu tarif ediliyor, kendisi yok. Okur doğrusal sürdüğünü, yerinde yapıldığını ve eşitlerin sırasını bozduğunu buradan çıkaramaz; üçü de birer cümleyle söylenip geçiliyor. Yazılı soruda elle yapılacak adım da bu.",
+   "kanit": "Yazıda ayırmayı anlatan tek yer bu cümle; ne iz ne kod var. Sedgewick ve Wayne 2.3 (https://algs4.cs.princeton.edu/23quicksort/) yöntemi adım adım veriyor: iki uçtan tara, ters duranları değiştir, ekseni yerine koy. İzlencenin kitabı da iki uçtan yürüyen ayırma kullanıyor (https://users.cs.fiu.edu/~weiss/dsaajava3/code/Sort.java).",
+   "oneri": "Altı elemanlık bir iz ekle (çalıştırıp doğruladım): [5, 8, 2, 9, 3, 7], eksen 5. Soldaki parmak 8'de, sağdaki 3'te durur, yer değiştirirler: [5, 3, 2, 9, 8, 7]. Soldaki 9'da, sağdaki 2'de durur; parmaklar birbirini geçti, 5 ile 2 yer değiştirir: [2, 3, 5, 9, 8, 7]. 5 son yerinde. İki parmak birlikte diziyi bir kez geçtiği için iş n ile orantılıdır, yalnız iki indis tutulduğu için ek bellek sabittir. “Ayırma zaten küresel sırayı kurmuştur” yerine de nedeni yaz: soldaki hiçbir eleman sağdakinden büyük olmadığı için iki yan yerinde sıralanınca dizinin tamamı sıralıdır."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Hızlı sıralama, 3. paragraf",
+   "alinti": "En kötü durumda ayırma her seferinde tek elemanlık bir parça üretir ve yineleme T(n) = T(n − 1) + Θ(n) olur",
+   "sorun": "Yazının kendi tanımına göre parçalar eksenin iki yanıdır. En kötü durumda bir yan boş, öbür yan n − 1 elemandır. Tek elemanlık bir parça kalsaydı öbür yan n − 2 olur, yazılan bağıntı çıkmazdı.",
+   "kanit": "Sıralı [1, 2, 3, 4] dizisinde ilk eleman eksen: sol boş, sağ [2, 3, 4]. Çalıştırdım: 2.000 elemanlı sıralı dizide derinlik 1.999, karşılaştırma 2.002.998 (n²/2 = 2.000.000). BOUN 24'ün kaynakçası da en kötü durumu T(0) + T(n−1) + Θ(n) diye yazıyor.",
+   "oneri": "“En kötü durumda eksen, parçanın en küçüğü ya da en büyüğüdür: bir yan boş kalır, öbür yanda n − 1 eleman vardır.” Ardından toplamı göster: (n − 1) + (n − 2) + … + 1 = n(n − 1)/2."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Hızlı sıralama, 4. paragraf",
+   "alinti": "Ortalama durumda ise ayırma \"yeterince ortada\" olur: farklı anahtarlı n elemanlı bir dizide ortalama karşılaştırma sayısı yaklaşık 2n ln n'dir",
+   "sorun": "Dengesiz bölmelerin n log n'i neden bozmadığı söylenmiyor; “yeterince ortada” tırnak içinde bir duygu olarak kalıyor. En iyi ve en kötü durumu okuyan biri, ortalamanın arada bir yerde karesele kayacağını düşünebilir.",
+   "kanit": "Hesap: her ayırma 1'e 9 bölse bile en uzun yol, 10/9 tabanında log n'dir; bir milyon elemanda 132 kat, log₂ n'nin 6,6 katı. Her katta en çok n iş olduğundan toplam yine n log n mertebesinde kalır, yalnız sabit büyür. 1'e 99 bölmede çarpan 69 olur.",
+   "oneri": "Bu örneği koy: “Eksen diziyi her seferinde 1'e 9 bölse bile büyük parça her adımda onda dokuza iner; bir milyon elemanda bu 132 kat eder, bir milyon kat değil.” Rastgele bir eksenin on seferin sekizinde bundan daha dengeli böldüğünü ekle, beklenti hesabını BOUN 24'e bırak. Bir sonraki paragrafın andığı “varsayım”ı da burada adıyla söyle: ortalama, n! dizilişin hepsi eşit olasılıklı sayılarak alınır."
+  },
+  {
+   "tur": "kaynaksiz_iddia",
+   "onem": "orta",
+   "yer": "Hızlı sıralama, 4. paragrafın son cümlesi (bölüm başlığındaki “ortalamada en hızlı” da aynı iddia)",
+   "alinti": "Yani sabiti birleştirmeli sıralamadan biraz büyük olmasına rağmen pratikte daha hızlıdır",
+   "sorun": "Birleştirmeli sıralamanın sabiti yazıda hiç verilmiyor, okur “biraz büyük”ü denetleyemez. “Pratikte daha hızlı” da her yerde doğru değil: karşılaştırmanın ucuz olduğu, bellekte duran sayı dizileri için geçerli. Karşılaştırma pahalıysa az karşılaştıran kazanır.",
+   "kanit": "Kendi ölçümüm (Node 24, tek makine, birkaç koşu; süreler oynuyor, yön değişmiyor): 4 milyon sayıda birleştirmeli sıralama hızlıdan 1,1–1,4 kat uzun sürdü. Dil kurallarına göre karşılaştırılan 100.000 dizgide ise hızlı sıralama 1,4–1,9 kat uzun sürdü; karşılaştırma sayıları 2.296.903 (hızlı) ve 1.536.414 (birleştirmeli). Python'un tasarım notu (https://raw.githubusercontent.com/python/cpython/main/Objects/listsort.txt) az karşılaştıran yöntem için aynı nedeni yazıyor: “it can be expected to do better the more expensive a comparison function is”. Sedgewick ve Wayne 2.3 hız üstünlüğünü “in typical applications” kaydıyla veriyor.",
+   "oneri": "İki sayıyı yan yana koy: hızlı sıralama ortalama 1,39 n log₂ n, birleştirmeli sıralama en çok n log₂ n karşılaştırma. Sonra nedeni söyle: sayı karşılaştırmak ucuz, ikinci diziye yazıp oradan okumak pahalıdır; dizgi ya da kayıt karşılaştırırken üstünlük döner. Java'nın sayı dizilerinde hızlı sıralama, nesne dizilerinde birleştirmeli sıralama kullanması iyi bir kanıttır. Başlık kalabilir, koşulu metinde yazılsın."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Karşılaştırma tablosu; Mülakatta nasıl görünür, 2. ve 3. paragraf",
+   "alinti": "boyut, anahtar tipi, bellekte mi diskte mi, neredeyse sıralı mı, eşit anahtar var mı",
+   "sorun": "Yazı önce bu beş bilgiyi sorduruyor, sonra seçimi tablonun tek bir hücresine dayandırmayı öğütlüyor. Son ikisinin tabloda karşılığı yok. Eklemeli sıralamayı seçtiren özellik (sıralı girdide doğrusal) ile hızlı sıralamanın eşitlerde karesele düşmesi görünmüyor; hazır cevaplarda da “veri neredeyse sıralı” satırı yok.",
+   "kanit": "Çalıştırdım, n = 2.000: her elemanı yerinden en çok üç hücre uzakta duran dizide eklemeli sıralama ortalama 3.498 karşılaştırma yapıyor, seçmeli sıralama her girdide 1.999.000. Tabloda ikisinin süre hücreleri aynı: n² ve n². Ölçüsü de hazır: eklemeli sıralamanın yer değiştirme sayısı ters duran çiftlerin sayısına eşittir (https://algs4.cs.princeton.edu/21elementary/; 3.000 girdide ben de doğruladım).",
+   "oneri": "Beş sütun kalsın, BOUN 14 tabloyu böyle duyuruyor. Tablonun altına iki cümle ekle: “Girdi elverişliyse eklemeli sıralama n adıma iner, seçmeli sıralama n²'de kalır, öteki üçü n log n mertebesinde kalır (heapsort için anahtarlar farklıysa).” ve “Eşit anahtar çoksa hızlı sıralamanın süresi ayırmanın eşitlere ne yaptığına bağlıdır.” Hazır cevaplara “Veri neredeyse sıralı” → eklemeli sıralama ya da hazır sıralı parçaları kullanan birleştirmeli sıralama satırını ekle."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Karşılaştırma tablosu, “Kararlılık ne zaman önemli?” paragrafı",
+   "alinti": "**Kararlılık ne zaman önemli?** Kayıtları birden çok alana göre sıralamak istediğinde.",
+   "sorun": "İki alanı baştan biliyorsan kararlılığa gerek yok: önce bölüme, eşitse ada bakan tek bir karşılaştırma, kararsız yöntemle de doğru sonuç verir. Okurun ilk itirazı bu olur, metin cevaplamıyor. Kararlılık asıl, eldeki sıranın hangi ölçüte göre kurulduğunu sıralayan kod bilmediğinde gerekir.",
+   "kanit": "Şekil 2'nin kayıtlarını heapsort'la (kararsız) sıraladım. Yalnız nota göre: Boran, Deniz, Cem, Ada; ad sırası bozuluyor. (not, ad) çiftine göre: Boran, Deniz, Ada, Cem; dört kaydın 24 dizilişinin hepsinde doğru.",
+   "oneri": "Durumu buna göre kur: siparişler tarihe göre sıralı geliyor, kullanıcı müşteri sütununa tıklıyor. Sıralayan kod önceki ölçütü bilmez; her müşterinin içinde tarih sırasının kalacağını yalnız kararlı yöntem garanti eder. Ardından “iki ölçütü baştan biliyorsan ikisini tek karşılaştırmada birleştirmek de yeter” de. Radix'te bu kaçış yoktur, çünkü her geçiş tek basamağa bakar; bağ da böylece kurulur."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Alt sınır, 2. paragraf",
+   "alinti": "algoritma her permütasyonu ayırt edebilmek zorundadır, yoksa bazı girdilerde yanlış çıktı üretir",
+   "sorun": "Neden zorunda olduğu söylenmiyor ve okurun aklına gelen itiraz karşılıksız kalıyor: çıktı hep aynı sıralı liste, neden n! ayrı yaprak gereksin? Farklı olan liste değil, elemanların yapması gereken yer değiştirmedir. Bir önceki söz de (“yapabileceği tek şey karşılaştırmalardır”) bunu örtüyor; algoritma eleman da taşır, neyi taşıyacağını karşılaştırma cevaplarından öğrenir.",
+   "kanit": "İki dizilim aynı yaprağa düşerse algoritma ikisinde de aynı cevapları almış, aynı taşımaları yapmıştır. [1, 2] ile [2, 1]'e aynı taşıma uygulanırsa biri sırasız kalır. BOUN 24 çıktıyı “girdinin hangi permütasyonda olduğu” diye tanımlıyor ve aynı yaprağa düşen iki girdinin “en az birinde yanılırdı” diyor; burada ikisi de yok.",
+   "oneri": "“Algoritma girdiyi yalnız karşılaştırma cevaplarından tanır. İki dizilim hep aynı cevapları verirse ikisine de aynı taşımaları yapar ve en az biri sırasız kalır. Demek ki n! dizilimin her biri ayrı bir yaprak ister.” Yükseklik adımına da yarım cümle: her karşılaştırma ayırt edilebilen durum sayısını en çok ikiye katlar. Ardından üç eleman: 6 dizilim var, iki karşılaştırma en çok 4 durumu ayırır, üçüncüsü gerekir. Ağacın çizimi BOUN 24'e kalsın."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Alt sınır, son paragraf",
+   "alinti": "birleştirmeli sıralama ve heapsort **asimptotik olarak optimaldir**; daha iyisi aranmaz",
+   "sorun": "Optimal olan büyüme mertebesi. Sabit çarpan, bellek ve düzenli girdiler dışarıda kalıyor; kütüphane yazarları daha iyisini tam buralarda arıyor ve buluyor. Cümle yazının ana fikriyle de çelişiyor: aynı sınıftaki yöntemler birbirinin yerine geçmiyordu.",
+   "kanit": "Bir milyon elemanda log₂(n!) = 18.488.885. Ölçtüğüm karşılaştırma sayısı birleştirmelide 18.673.695, heapsort'ta 36.794.590: aynı mertebe, iki kat fark. Python'un sıralaması düzenli girdide çok daha azıyla bitiriyor (https://raw.githubusercontent.com/python/cpython/main/Objects/listsort.txt: “less than lg(N!) comparisons needed, and as few as N-1”).",
+   "oneri": "“En kötü durumda bu mertebenin altına inilemez” yeter. Ardına bir cümle: geriye sabit çarpanı, belleği ve düzenli girdiyi iyileştirmek kalır. En kısa örnek: soldaki yarının sonu sağdakinin başından büyük değilse birleştirme atlanır; sıralı dizide birleştirmeli sıralama böylece doğrusal çalışır (Sedgewick ve Wayne 2.2)."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "orta",
+   "yer": "Modelin ötesi, sayma sıralaması paragrafı",
+   "alinti": "her hücrede o anahtara sahip kayıtların bir zincirini tut — hash tablosundaki zincirlemenin aynısı",
+   "sorun": "İki bakımdan aynısı değil. Hash zincirinde farklı anahtarlar buluşur, burada yalnız eşit anahtarlar. BOUN 14 öğeyi zincirin başına ekliyor; burada başa eklemek eşitlerin sırasını ters çevirir ve radix'i bozar. Metin “sona ekleme yapıldığı sürece” diyerek koşulu anıyor, ama bağlı listede sona eklemenin sabit sürmesi için son düğümün de tutulması gerektiğini söylemiyor. Addaki “sayma”nın nereden geldiği de belirsiz: anlatılan yöntemde sayılan bir şey yok.",
+   "kanit": "Yazının beş sayısını başa ekleyerek çalıştırdım: 12, 22, 17, 3, 24 → 3, 12, 17, 24, 22; sıralı değil. BOUN 14: “bağlı listede baştan ekleme sabit zamanlıdır; zincire eklemek de öyledir”. MIT 6.006 Lecture 5 de zinciri hash'e benzetiyor ama hemen “insert last to end of the chain” diye ekliyor. Weiss'in kodunda iki sürüm var (https://users.cs.fiu.edu/~weiss/dsaajava3/code/RadixSort.java): sona ekleyen kovalar ve önce sayıp başlangıç yerini bulan countingRadixSort.",
+   "oneri": "“Her hücre, o anahtarı taşıyan kayıtları geliş sırasıyla tutar (bir kuyruk ya da dinamik dizi). Hash zincirinden farkı, hücreye yalnız eşit anahtarların düşmesidir.” Sonra yaygın sürümü iki cümleyle ver: her anahtardan kaç tane olduğunu say, sayıları soldan sağa topla; böylece her anahtarın çıktıda nereden başlayacağı bilinir ve kayıtlar doğrudan yerine yazılır. Yöntemin adı buradan gelir."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Modelin ötesi, radix sıralaması paragrafı",
+   "alinti": "Anahtarı n tabanında yaz: k = a·n + b biçiminde iki basamaklı bir sayı",
+   "sorun": "Neden n tabanı? On ya da iki akla daha yakın dururken seçim gerekçesiz veriliyor. Sonraki “her geçiş Θ(n) sürer” sözü de bu seçime dayanıyor ama bağ kurulmuyor: taban b iken bir geçiş n + b iş ister.",
+   "kanit": "Bir milyon anahtar, değerler 10¹²'ye kadar, iş ≈ geçiş × (n + b): taban 10'da 12 geçiş ve 12.000.120; taban 1.000'de 4 geçiş ve 4.004.000; taban 10⁶'da 2 geçiş ve 4.000.000; taban 10⁹'da yine 2 geçiş ama 2.002.000.000. Weiss'in kodunda taban 256.",
+   "oneri": "“Taban büyüdükçe geçiş sayısı azalır, ama her geçiş taban kadar hücre gezer. Taban n'yi aşmadıkça gezilen hücre sayısı kayıt sayısını geçmez ve geçiş doğrusal kalır.” Bu dört satırlık hesap küçük bir tablo olarak da gelebilir. “u büyükse tek geçiş işe yaramaz” sözünün nedeni de yazılsın: bir milyon kayıt için bir trilyon hücre gezilir. Basamak sayısı c = ⌈log_n u⌉, yukarı yuvarlanır."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Modelin ötesi, son paragraf",
+   "alinti": "Mülakatta doğru cümle şudur: \"u sınırlıysa sıralamayı doğrusala indirebilirim, ama bunun için karşılaştırma modelinden çıkmam",
+   "sorun": "Bilgisayardaki her tam sayının bir üst sınırı vardır; koşul bu değil. Doğrusallık u = O(n) (sayma) ya da u'nun n'nin sabit bir kuvvetini aşmamasını (radix) ister. Yazı bunu birkaç paragraf önce doğru söylüyor, ezberlenecek cümlede düşürüyor.",
+   "kanit": "64 bitlik anahtarda n = 1.000 ise log_n u ≈ 6,4, yani 7 geçiş; geçiş başına n kayıt ve n hücreyle 14.000 adım, n log₂ n ise 9.966. Aynı anahtarla n = 10⁶ olunca 4 geçiş ve 8.000.000 adım, karşısında 19.931.569. Kaba bir sayım, ama yönü gösteriyor: anahtar uzun, dizi kısaysa kazanç yok.",
+   "oneri": "“Anahtarlar tam sayıysa ve u, n'nin sabit bir kuvvetini aşmıyorsa sıralama doğrusal zamana iner.” Yanına kaba bir sınama koy: geçiş başına 2n adım sayılırsa, geçiş sayısının iki katı log₂ n'yi aşınca kazanç kalmaz (14'e karşı 10; 8'e karşı 20). Yukarıdaki iki durum çözümlü örnek olur."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "orta",
+   "yer": "Mülakatta nasıl görünür, 3. paragraf",
+   "alinti": "\"Genel amaçlı, en hızlısı\" → rastgeleleştirilmiş hızlı sıralama, küçük parçalarda eklemeli sıralamaya devrederek.",
+   "sorun": "“Genel amaçlı” diye tek bir kazanan yok. Standart kütüphaneler sayılar için kötü gidince heapsort'a geçen bir hızlı sıralama türevi, nesneler için hazır sıralı parçaları kullanan kararlı bir birleştirmeli sıralama seçiyor. Python'da ve Java'nın nesne dizilerinde kullanılan ikincisi.",
+   "kanit": "Java (https://raw.githubusercontent.com/openjdk/jdk/master/src/java.base/share/classes/java/util/Arrays.java): nesne dizileri için “stable, adaptive, iterative mergesort”, ilkel türler için “Dual-Pivot Quicksort”. Python (https://docs.python.org/3/howto/sorting.html): “Sorts are guaranteed to be stable”. Rust'ta sort kararlı, sort_unstable değil (https://doc.rust-lang.org/std/primitive.slice.html). Bakıldı: 23.12.2026.",
+   "oneri": "Satırı ikiye böl. “Sayılar, bellekte, eşitlerin sırası önemsiz” → hızlı sıralama, kötü giderse heapsort'a geçerek. “Kayıtlar; eşitlerin sırası önemli ya da karşılaştırması pahalı” → birleştirmeli sıralama. Seçim ölçütü böylece yine tablodan okunur."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "orta",
+   "yer": "Kaynakça, CMPE250 maddesi",
+   "alinti": "katalog tanımı \"Advanced Sorting\" başlığını içerir; bu makalenin resmî dayanağı odur",
+   "sorun": "Alıntı doğru, ama sınavın bugün gösterdiği belge bu değil. Sınav sayfası ders izlencesine bağlanıyor; orada sıralamaya iki hafta ayrılmış, kitabı da adıyla yazıyor. Okur kapsamı iki sözcükten değil oradan çıkarmalı.",
+   "kanit": "İzlence (https://registration.bogazici.edu.tr/ais/course/1336, 2026/2027-1, “taslak”): 9. ve 10. hafta “Sıralama Algoritmaları”, kitap Weiss, Data Structures and Algorithm Analysis in Java, 3. baskı. Yayınevinin içindekiler listesinde (https://www.pearson.com/en-us/subject-catalog/p/data-structures-and-algorithm-analysis-in-java/P200000003475/9780132576277) 7. bölüm: eklemeli sıralama, basit sıralamaların alt sınırı, Shellsort, heapsort, mergesort, quicksort (eksen seçimi ve ayırma ayrı başlık), karar ağacıyla genel alt sınır, bucket ve radix, dış sıralama. Bakıldı: 23.12.2026.",
+   "oneri": "Maddeyi sınav sayfasına, izlenceye ve kitabın 7. bölümüne bağla. Yazıda hiç geçmeyen iki başlık için birer cümle yeter: Shellsort (eklemeli sıralamayı önce uzak, sonra yakın aralıklarla çalıştırmak; yerinde, kararsız) ve yalnız komşuları değiştiren yöntemlerin ters duran çift sayısı kadar iş yapması. Dış sıralamanın hesabı BOUN 39'da, oraya gönder."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Sıralama neden hâlâ konuşuluyor, 1. paragraf ve ilk madde",
+   "alinti": "Girdiyi üzerine yazar. … ikili arama ağacının değişmezi sıralı dolaşmadır; heap'i her seferinde boşaltmak zaten bir sıralamadır",
+   "sorun": "“Girdiyi üzerine yazar” eksik bir cümle. Yerinde çalışmanın tanımı değil sonucudur da; girdinin üzerine yazan her yöntem yerinde değildir. İkili arama ağacının değişmezi alt ağaçlardaki küçük–büyük kuralıdır, sıralı dolaşma onun sonucu. Heap bir kez boşaltılır, “her seferinde” yanlış yerde.",
+   "kanit": "MIT 6.006 Lecture 3: “A sort is in place if it uses O(1) extra space (implies destructive…)”; gerektirme tek yönlü. Birleştirmeli sıralama sonucu girdi dizisine yazabilir ama ek dizi kullanır. BOUN 11 değişmezi alt ağaçlar üzerinden tanımlıyor.",
+   "oneri": "“Sonucu girdinin üzerine yazar; ama her üzerine yazan yöntem yerinde değildir, birleştirmeli sıralama ayrıca bir dizi kullanır.” Giriş paragrafı çıkarsa (kaliplar) öbür ikisi kendiliğinden gider. Seçmeli sıralamadaki “algoritma oraya bir tane koyar” da “en büyüklerden birini koyar” olmalı. “Kararlılık (stable)” eşleşmesi kaymış: kararlı = stable, kararlılık = stability."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "dusuk",
+   "yer": "Hızlı sıralama, 4. paragraf",
+   "alinti": "Yer değiştirme sayısı bunun altıda biri kadardır.",
+   "sorun": "Oran yalnız iki uçtan yürüyen ayırma için doğru. Yazı hangi ayırmayı anlattığını söylemediği için sayı havada kalıyor; tek yönlü ayırmayı yazan okur bambaşka bir sayı görür.",
+   "kanit": "Çalıştırdım (farklı anahtarlar, n = 100.000, 20 deneme): iki uçtan yürüyen ayırmada 2.147.986 karşılaştırma ve 391.094 yer değiştirme (yaklaşık 1/5,5); tek yönlüde 1.999.294 ve 1.064.969 (yaklaşık 1/1,9). Sedgewick ve Wayne 2.3 oranı kendi iki parmaklı ayırması için veriyor.",
+   "oneri": "Ayırma izi iki parmakla gösterilirse oranı ona bağla: “bu ayırmada”. İz gelmezse cümleyi çıkar; sonucu taşıyan sayı 1,39 n log₂ n."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "dusuk",
+   "yer": "Heapsort: garanti ve yerinde, ama kararsız, 2. paragraf",
+   "alinti": "hızlı sıralama belleği istemez ama garantiyi vermez. Heapsort ikisini birden sunar.",
+   "sorun": "Heapsort'un neden ek bellek istemediği söylenmiyor; bir önceki paragraf “heap'i kur, sonra n kez en uçtakini al” diyor ve alınanların nereye konduğunu atlıyor. Yalnız bu yazıyı okuyan, ikinci bir dizi gerektiğini sanır.",
+   "kanit": "Yöntem BOUN 13'te var: çıkan öğe son öğeyle yer değiştirir, heap'in sınırı bir azalır. Sedgewick ve Wayne 2.4 (https://algs4.cs.princeton.edu/24pq/): “without needing any extra space, by maintaining the heap within the array to be sorted”.",
+   "oneri": "Yarım cümle yeter: “çıkan en büyük eleman, küçülen heap'in boşalttığı son hücreye yazılır.”"
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "dusuk",
+   "yer": "Heapsort, 2. paragrafın son cümlesi",
+   "alinti": "bellek erişim deseni dağınık olduğu için pratikte hızlı sıralamadan yavaş çalışır",
+   "sorun": "Nedenin yarısı. Heapsort daha çok iş de yapıyor. “Erişim deseni dağınık” sözü de okura bir şey göstermiyor.",
+   "kanit": "Bir milyon elemanda saydım: heapsort 36.794.590 karşılaştırma ve 19.048.706 yer değiştirme, hızlı sıralama 25.768.581 ve 4.698.385. Süre farkı dizi büyüdükçe açılıyor (Node 24, tek makine, üç koşu): 100.000 elemanda 1,1–1,3 kat, 4 milyonda 2,5–2,8 kat. Yapılan işin oranı ise dizi büyürken değişmiyor (karşılaştırma 1,4 kat, yer değiştirme 4 kat); açılan fark bellek payını destekliyor.",
+   "oneri": "İki nedeni birlikte yaz ve deseni indisle göster: heap'te inen eleman 0, 1, 3, 7, 15 diye sıçrar, ayırma ise hücreleri sırayla okur. BOUN 13'ün “erişim de dostçadır” sözü düzeltilirken iki yazı aynı şeyi söylemeli."
+  },
+  {
+   "tur": "sekil_kusuru",
+   "onem": "dusuk",
+   "yer": "Karşılaştırma tablosu, kararlılık paragrafı ve Şekil 2",
+   "alinti": "Bir tabloyu önce ada, sonra bölüme göre sıralarsan ve ikinci sıralama kararlıysa, aynı bölümdeki kayıtlar ad sırasını korur",
+   "sorun": "Metin ad ve bölüm diyor, hemen altındaki şekil ad ve not kullanıyor. Şeklin girdisi zaten ada göre sıralı, yani şekil tam olarak ikinci geçişi gösteriyor; bunu ne şekil ne metin söylüyor.",
+   "kanit": "Şekil 2'nin girdisi Ada, Boran, Cem, Deniz (alfabetik). Kararlı çıktı Boran, Deniz, Ada, Cem: her not içinde ad sırası duruyor. Kararsız çıktıda Deniz, Boran'ın önüne geçiyor.",
+   "oneri": "Örneği şekle uydur: “Liste ada göre sıralı. Şimdi nota göre sıralıyorsun. Notu 1 olan iki kişi hangi sırada çıkar?” Şekil elden geçerse girdi sütununa “ada göre sıralı” yazılsın."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "dusuk",
+   "yer": "Modelin ötesi, 4. paragraf (tablo altındaki kararlılık paragrafında da)",
+   "alinti": "kararsız bir sıralama bu bilgiyi bozar ve sonuç yanlış çıkar … İkinci sıralama kararsızsa birinci geçişin bilgisi kaybolur",
+   "sorun": "Kararsız yöntem sırayı her seferinde bozmaz; koruyacağına söz vermez. Kesin dille yazılınca, tek denemede doğru sonuç gören okur yöntemin kararlı olduğunu sanabilir.",
+   "kanit": "Yazının beş sayısında ikinci geçişi bu yazıdaki seçmeli sıralamayla (kararsız) yaptım: sonuç yine 3, 12, 17, 22, 24 çıktı. İz paragrafının kendisi “ters dönebilirdi” diyor.",
+   "oneri": "“Bozabilir” ve “kaybolabilir” yaz, bir cümle ekle: bir denemede doğru çıkması kararlılığın kanıtı değildir."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "dusuk",
+   "yer": "Böl ve yönet bölümünün başlığı; Hızlı sıralama, 1. paragraf",
+   "alinti": "**Hızlı sıralama (quicksort)** da böl ve yönettir ama işi tersine yapar",
+   "sorun": "“Böl ve yönet” yalnız bölüm adında geçiyor, ne olduğu söylenmeden hızlı sıralama ona benzetiliyor.",
+   "kanit": "Önceki yazılarda tanımı yok (arandı): BOUN 11 adını bir ağaç kurulumunda kullanıp geçiyor, yöntem BOUN 20'nin konusu.",
+   "oneri": "Birleştirmeli sıralamanın ilk cümlesinin ardına ekle: “Problemi küçük parçalara bölüp bütünü parçaların çözümünden kurmaya böl ve yönet denir.”"
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "dusuk",
+   "yer": "Mülakatta nasıl görünür, 3. paragraf",
+   "alinti": "dış sıralama, yani parçaları sırala ve çok yollu birleştir; burada blok tabanlı maliyet modeli geri gelir",
+   "sorun": "Terim, yazıda kurulmamış bir başka terimle açıklanıyor. Okur belleğe sığmayan veride bunun neden işe yaradığını göremez.",
+   "kanit": "BOUN 39 bu cümleye gönderiyor (“tek cümlede geçtiğimiz dış sıralama”) ve hesabı orada yapıyor: 25.000 bloklu tablo, 256 blokluk bellek, 98 parça, tek birleştirme geçişi.",
+   "oneri": "Tek cümle kalsın ama anlaşılır olsun: “Belleğe sığan parçaları tek tek sıralayıp diske yaz, sonra her parçadan yalnız sıradaki bloğu bellekte tutarak hepsini birlikte birleştir (dış sıralama, external sort).” Hesabı veritabanları yazısına bırak."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Hızlı sıralama, 3. paragraf; Alt sınır, son cümle; Modelin ötesi, son paragraf",
+   "alinti": "mülakatta en sevilen tuzaklardan biridir … Farkı görmek, alt sınır sorularında iyi adayı ayıran şeydir … Mülakatta doğru cümle şudur",
+   "sorun": "Üç cümle de konunun önemini yüksek lisansta kalkan sözlü sınava ve kaynağı olmayan bir izlenime bağlıyor. Değerleri zaten kendi içinde: biri hızlı sıralamayı karesele düşüren girdiyi, öbürü sınırın neye ait olduğunu gösteriyor.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (23.12.2026): yüksek lisans için sınav yazılı; sayfada örnek soru ya da değerlendirme ölçütü yok.",
+   "oneri": "Birincisini soruya çevir ve cevapla: “1, 2, 3, 4, 5 dizisinde hep ilk elemanı eksen seçersen eksenle kaç karşılaştırma yaparsın?” 4 + 3 + 2 + 1 = 10. İkincisini çıkar. Üçüncünün yerine düzeltilmiş koşul cümlesi gelsin."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "“Sesli anlat” kutusu",
+   "alinti": "Kararlı sıralama ne demek, ne zaman önemlidir ve hangi algoritmalar kararlıdır? Altmış saniyede anlat.",
+   "sorun": "Süreli sözlü cevap çalıştırıyor; yüksek lisansta karşılığı yok. Kutunun gövdesi de kararlılığın tanımını, tablonun son sütununu ve ad–bölüm örneğini yeniden söylüyor.",
+   "kanit": "Kutuda olup metinde olmayan tek bilgi, girdi indisini ikincil anahtar yaparak kararsız bir yöntemi kararlı kılmak. https://cmpe.bogazici.edu.tr/graduate/ms-program/ (23.12.2026): “written scientific examination”.",
+   "oneri": "Kutu kalksın. İndis hamlesi kararlılık paragrafına bir cümle olarak girsin: “Kararsız bir yöntemi, eşitlikte girdi sırasına baktırarak kararlı yapabilirsin; bedeli her kayda bir numara yazmaktır.”"
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Mülakatta nasıl görünür, 2. ve son paragraf",
+   "alinti": "Önce girdi hakkında ne bildiğini sor ya da varsayımını söyle … İngilizce karşılıklar hazır olmalıdır",
+   "sorun": "İki öğüt de karşılıklı konuşmaya göre. Yazılıda soracak kimse yok; terimi hızlı söylemek de gerekmiyor. Listedeki on dört terimin on biri ilk geçtiği yerde İngilizcesiyle zaten verilmiş.",
+   "kanit": "Metinde saydım: yalnız comparison sort, lower bound ve external sort listeden başka yerde geçmiyor.",
+   "oneri": "“Varsayımını yaz” de; soruda söylenmeyen koşul cevabın ilk satırı olur. Listeyi çıkar, eksik üç karşılığı ilk geçtikleri yere koy: karşılaştırmalı sıralama (comparison sort), alt sınır (lower bound), dış sıralama (external sort)."
+  },
+  {
+   "tur": "kaynaksiz_iddia",
+   "onem": "dusuk",
+   "yer": "Modelin ötesi, 5. paragraf; Şekil 1; Kaynakça",
+   "alinti": "Somut bir iz: [17, 3, 24, 22, 12] dizisini n = 5 tabanında sıralayalım.",
+   "sorun": "Bu dizi ve taban MIT 6.006 Lecture 5'in, Şekil 1'in sayıları Lecture 3'ün örneği; yazı ikisini de kendi örneği gibi veriyor. Kaynakça ise metinde geçmeyen şeyleri anlatıyor: demet sıralaması, yıkıcı sıralama, 1960 ve Hoare. “beş algoritmanın yerinde/kararlı özet tablosu” da bu yazının beşlisi değil.",
+   "kanit": "Lecture 5: “Example: [17, 3, 24, 22, 12]”, n = 5; tablosu eklemeli, seçmeli, birleştirmeli, sayma ve radix'i karşılaştırıyor. Lecture 3'ün birleştirme örneği [1, 5, 6, 7, 2, 3, 4, 9] ara dizisine iniyor (https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/pages/lecture-notes/, 23.12.2026).",
+   "oneri": "İze “(örnek MIT 6.006'dan)” ekle ya da kendi sayılarını kur. Aynı sayılar kalırsa ara sıra da kalsın: 17, 22, 12, 3, 24 kararlı sıradır, dersin alıştırma satırındaki ara sıra değildir. Kaynakçada metnin kullandıkları kalsın; eksik olanlar gelsin: heapsort'un 2n log₂ n sınırı (Sedgewick ve Wayne 2.4, https://algs4.cs.princeton.edu/24pq/), kütüphane kaynakları ve izlencenin kitabı."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Kısa tanıtım (frontmatter, summary)",
+   "alinti": "Beş klasik sıralama algoritmasının tek çerçevede karşılaştırılması: eklemeli, seçmeli, birleştirmeli, hızlı ve heapsort; yerinde çalışma ile kararlılığın tanımı",
+   "sorun": "Bölüm listesi gibi okunuyor; yazının hangi soruyu cevapladığını söylemiyor ve açıklanmamış terimlerle dolu.",
+   "kanit": "Yaklaşık 40 kelimenin tamamı ad öbeği, yüklem yok. Yazar rehberi kısa tanıtımdan yazının sorusunu ve neyi göstereceğini istiyor; cevabı değil.",
+   "oneri": "Örnek: “Aynı hızda büyüyen iki sıralama yönteminden hangisini, neye bakarak seçersin? Beş yöntem en kötü durum, ek bellek ve eşitlerin sırası bakımından karşılaştırılıyor; karşılaştırarak ne kadar hızlanılabileceği ve sıralanan değer bir tam sayı olunca neyin değiştiği gösteriliyor.”"
+  }
+ ],
+ "hesaplar": [
+  {
+   "alinti": "Maliyet T(n) = T(n − 1) + Θ(n) yinelemesinden Θ(n²) çıkar",
+   "yeniden": "(n − 1) + … + 1 = n(n − 1)/2. Çalıştırdım: 2.000 elemanda seçmeli sıralama hem sıralı hem karışık dizide 1.999.000 karşılaştırma, 1.999 yer değiştirme.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "dizi neredeyse sıralıysa her eleman birkaç adımda yerine oturur ve algoritma doğrusala yaklaşır",
+   "yeniden": "n = 2.000: sıralı dizide 1.999 karşılaştırma; her eleman yerinden en çok üç hücre uzaktayken 3.498; ters dizide 1.999.000; karışık dizide 1.009.846 (n²/4 = 1.000.000).",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Maliyet yinelemesi T(n) = 2T(n/2) + Θ(n)'dir ve çözümü Θ(n log n)'dir",
+   "yeniden": "i'inci katta 2^i parça × n/2^i = n; log₂ n kat. Ölçülen: n = 10⁶ karışık dizide 18.673.695 karşılaştırma, n log₂ n = 19.931.569.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "ortalama karşılaştırma sayısı yaklaşık 2n ln n'dir, bu da yaklaşık 1,39 · n log₂ n eder",
+   "yeniden": "2 ln 2 = 1,3863. Ölçülen (iki parmaklı ayırma): n = 10⁵'te 2.147.986, formül 2.302.585; n = 10⁶'da 25.768.581, formül 27.631.021. Formül baştaki terimdir, küçük n'de gerçek sayı daha düşük.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Yer değiştirme sayısı bunun altıda biri kadardır.",
+   "yeniden": "İki uçtan yürüyen ayırmada 1/5,5 (n = 10⁵ ve 10⁶), tek yönlü ayırmada 1/1,9. Hangi ayırma olduğu yazılmadan doğrulanamaz.",
+   "sonuc": "belirsiz"
+  },
+  {
+   "alinti": "En kötü durumda ayırma her seferinde tek elemanlık bir parça üretir ve yineleme T(n) = T(n − 1) + Θ(n) olur",
+   "yeniden": "Sıralı dizide ilk eleman eksen: bir yan 0, öbür yan n − 1 eleman. Karesel sonuç doğru (n = 2.000'de 2.002.998 karşılaştırma); yanlış olan, bir yanda tek eleman kaldığı sözü.",
+   "sonuc": "yanlis"
+  },
+  {
+   "alinti": "derinlik en kötü durumda bile log₂ n'yi aşmaz — çalışma süresi karesel kalsa bile",
+   "yeniden": "Önce kısa parçaya inilince sıralı dizide derinlik 2, 200 karışık dizide en çok 10 (n = 4.096, log₂ n = 12).",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "karşılaştırma ve yer değiştirme sayısı 2n log₂ n'nin altında kalır",
+   "yeniden": "n = 2 ile 8 arasında bütün dizilişlerde sağlandı (n = 8: en çok 29 ve 24, sınır 48). n = 10⁶: 36.794.590 ve 19.048.706, sınır 39.863.137.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "seçmeli sıralama, hızlı sıralama ve heapsort kararsızdır, çünkü üçü de uzak konumlar arasında yer değiştirme yapar",
+   "yeniden": "Beş elemana ve üç değere kadar bütün girdilerde denendi: tablonun kararlılık sütunu doğru. Gerekçe eksik: heapsort ve hızlı sıralama [2a, 2b]'yi iki komşuyu değiştirerek bozuyor.",
+   "sonuc": "belirsiz"
+  },
+  {
+   "alinti": "büyük yarısındaki her çarpan en az n/2 olduğu için n! ≥ (n/2)^(n/2), dolayısıyla log₂(n!) ≥ (n/2)·log₂(n/2)",
+   "yeniden": "n = 1 ile 4.999 arasında sayısal olarak sağlandı. n = 10⁶: 18.488.885 ≥ 9.465.784; n log₂ n = 19.931.569.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "17 = (3, 2), 3 = (0, 3), 24 = (4, 4), 22 = (4, 2), 12 = (2, 2)",
+   "yeniden": "divmod(k, 5) ile beşi de aynı.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "düşük basamaklar sırasıyla 2, 3, 4, 2, 2 olduğu için sonuç 17, 22, 12, 3, 24 çıkar",
+   "yeniden": "Kararlı sıralamayla çalıştırıldı: 17, 22, 12, 3, 24.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "yüksek basamaklar şimdi 3, 4, 2, 0, 4 olduğu için sonuç 3, 12, 17, 22, 24 olur",
+   "yeniden": "Çalıştırıldı: 3, 12, 17, 22, 24. Geçişlerin sırası ters çevrilirse 12, 17, 22, 3, 24.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Her geçiş Θ(n) sürer, c geçiş vardır, toplam Θ(cn). c sabitse, yani u = O(n^c) ise, bu doğrusaldır.",
+   "yeniden": "Taban n iken geçiş n + n iş. 64 bitlik anahtar: n = 10⁶'da 4 geçiş, n = 1.000'de 7 geçiş (14.000 adım, n log₂ n = 9.966). Mertebe doğru, küçük n'de kazanç yok.",
+   "sonuc": "dogru"
+  }
+ ],
+ "iddialar": [
+  {
+   "alinti": "farklı anahtarlı n elemanlı bir dizide ortalama karşılaştırma sayısı yaklaşık 2n ln n'dir",
+   "kaynak": "https://algs4.cs.princeton.edu/23quicksort/",
+   "durum": "dogrulandi",
+   "bulgu": "“Quicksort uses ~2 N ln N compares (and one-sixth that many exchanges) on the average to sort an array of length N with distinct keys.” Altıda bir oranı kaynağın kendi ayırması için. Bakıldı: 23.12.2026."
+  },
+  {
+   "alinti": "Modern gerçekleştirimler bu varsayımı savunulabilir kılmak için **diziyi önceden rastgele karıştırır** ya da ekseni rastgele seçer.",
+   "kaynak": "https://raw.githubusercontent.com/openjdk/jdk/master/src/java.base/share/classes/java/util/DualPivotQuicksort.java ; https://raw.githubusercontent.com/golang/go/master/src/slices/zsortordered.go ; https://raw.githubusercontent.com/gcc-mirror/gcc/master/libstdc%2B%2B-v3/include/bits/stl_algo.h ; https://raw.githubusercontent.com/llvm/llvm-project/main/libcxx/include/__algorithm/sort.h ; https://learn.microsoft.com/en-us/dotnet/api/system.array.sort?view=net-10.0",
+   "durum": "yanlis",
+   "bulgu": "Beşinde de bölmeler kötü gidince (derinlik ya da dengesiz bölme sayısı sınırı aşınca) heapsort'a geçiliyor. Kaynak kodunu okuduğum dördünde (OpenJDK, Go, GCC, LLVM) eksen birkaç örnek elemana bakılarak seçiliyor; .NET belgesi eksen seçimini yazmıyor. Go dengesiz bölmeden sonra üç elemanın yerini, tohumu dizi uzunluğu olan bir üreteçle değiştiriyor; diziyi karıştırmıyor. Diziyi baştan karıştıran, Sedgewick ve Wayne'in ders kitabı kodu (https://algs4.cs.princeton.edu/23quicksort/). Bakıldı: 23.12.2026."
+  },
+  {
+   "alinti": "doğrusu \"hiçbir **karşılaştırmalı** sıralama n log n'den hızlı olamaz\"dır",
+   "kaynak": "https://algs4.cs.princeton.edu/22mergesort/",
+   "durum": "yanlis",
+   "bulgu": "Kaynak garanti hakkında konuşuyor: “No compare-based sorting algorithm can guarantee to sort N items with fewer than lg(N!) ~ N lg N compares.” Aynı kitabın 2.1 bölümü (https://algs4.cs.princeton.edu/21elementary/) eklemeli sıralamanın en iyi durumunu N − 1 karşılaştırma ve 0 yer değiştirme diye veriyor. Bakıldı: 23.12.2026."
+  },
+  {
+   "alinti": "gerçek kütüphaneler, büyük algoritmaların özyinelemesini küçük parçalarda kesip eklemeli sıralamaya devreder",
+   "kaynak": "https://raw.githubusercontent.com/openjdk/jdk/master/src/java.base/share/classes/java/util/DualPivotQuicksort.java ; https://raw.githubusercontent.com/gcc-mirror/gcc/master/libstdc%2B%2B-v3/include/bits/stl_algo.h ; https://raw.githubusercontent.com/llvm/llvm-project/main/libcxx/include/__algorithm/sort.h ; https://raw.githubusercontent.com/golang/go/master/src/slices/zsortordered.go ; https://learn.microsoft.com/en-us/dotnet/api/system.array.sort?view=net-10.0",
+   "durum": "dogrulandi",
+   "bulgu": "Eşikler: OpenJDK 44'ün altı (en soldaki parçada), GCC 16, LLVM 24'ün altı, Go 12, .NET 16. Bakıldı: 23.12.2026."
+  },
+  {
+   "alinti": "**hem en kötü durumda n log n garantisi verir hem de yerinde çalışır.**",
+   "kaynak": "https://algs4.cs.princeton.edu/24pq/",
+   "durum": "dogrulandi",
+   "bulgu": "“without needing any extra space, by maintaining the heap within the array to be sorted”; “fewer than 2 n lg n compare and exchanges to sort n items”. Bakıldı: 23.12.2026."
+  },
+  {
+   "alinti": "Yerinde birleştirme yapan çözümler vardır ama dikkate değer ölçüde karmaşıktır.",
+   "kaynak": "https://algs4.cs.princeton.edu/22mergesort/",
+   "durum": "dogrulandi",
+   "bulgu": "Ek yer kullanmadan birleştirme için “such solutions are remarkably complicated”. Bakıldı: 23.12.2026."
+  },
+  {
+   "alinti": "pratikte daha hızlıdır; nedeni iç döngüsünün çok kısa olması ve ek dizi kopyalamamasıdır",
+   "kaynak": "https://algs4.cs.princeton.edu/23quicksort/",
+   "durum": "dogrulandi",
+   "bulgu": "“substantially faster than any other sorting method in typical applications”, “has an extremely short inner loop”. “in typical applications” kaydı metinde düşmüş; pahalı karşılaştırmada ölçümüm tersini verdi (bosluklar). Bakıldı: 23.12.2026."
+  },
+  {
+   "alinti": "Maliyet Θ(n + u)'dur: n kayıt dağıtılır, u hücre gezilir.",
+   "kaynak": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/pages/lecture-notes/",
+   "durum": "dogrulandi",
+   "bulgu": "Lecture 5 (Linear Sorting): sayma sıralaması n + u, u = O(n) iken doğrusal; “insert last to end of the chain at index x.key”. Bakıldı: 23.12.2026."
+  },
+  {
+   "alinti": "yıkıcı ve yerinde sıralama tanımları (yerinde = O(1) ek yer)",
+   "kaynak": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/pages/lecture-notes/",
+   "durum": "dogrulandi",
+   "bulgu": "Lecture 3 (Sorting): “A sort is in place if it uses O(1) extra space”. Yıkıcı sıralama tanımı da orada, ama yazının gövdesi onu kullanmıyor. Bakıldı: 23.12.2026."
+  },
+  {
+   "alinti": "algoritmanın 1960'ta C. A. R. Hoare tarafından bulunması",
+   "kaynak": "https://algs4.cs.princeton.edu/23quicksort/",
+   "durum": "dogrulandi",
+   "bulgu": "“Quicksort was invented in 1960 by C. A. R. Hoare”. Gövdede hiç anılmıyor, kaynakçadan çıkabilir. Bakıldı: 23.12.2026."
+  },
+  {
+   "alinti": "katalog tanımı \"Advanced Sorting\" başlığını içerir",
+   "kaynak": "https://cmpe.bogazici.edu.tr/courses/cmpe250/",
+   "durum": "dogrulandi",
+   "bulgu": "“Graphs. Advanced Sorting. Hashing. Heap Structures. Search Structures. Complexity. Parallel algorithms. File organization.” Ama sınav sayfası kapsam için bu sayfaya değil izlenceye bağlanıyor. Bakıldı: 23.12.2026."
+  },
+  {
+   "alinti": "Sıralama nadiren \"quicksort'u anlat\" diye sorulur. Tipik zincir şudur",
+   "kaynak": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ ; https://registration.bogazici.edu.tr/ais/course/1336",
+   "durum": "eskimis",
+   "bulgu": "Bütün adaylar yazılı bilimsel sınava giriyor (12 sorudan 6'sı). İzlencenin 9. ve 10. haftası sıralama algoritmaları. Sorunun nasıl geldiğine dair yayımlanmış bilgi yok. Bakıldı: 23.12.2026."
+  },
+  {
+   "alinti": "8. bölüm (Sorting in Linear Time — 8.1 alt sınırlar, 8.2 sayma sıralaması, 8.3 radix sıralaması)",
+   "kaynak": "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+   "durum": "dogrulanamadi",
+   "bulgu": "Yayınevi sayfası 403 (Access Denied) döndü, zorlanmadı. Dördüncü baskının içindekiler listesini birincil kaynaktan okuyamadım; aramada görünen ve bu numaraları taşıyan liste üçüncü baskınındı. Bakıldı: 23.12.2026."
+  }
+ ],
+ "kaliplar": [
+  {
+   "tur": "giris_hatirlatmasi",
+   "yer": "Sıralama neden hâlâ konuşuluyor, 1. paragraf",
+   "alinti": "Bu fazın hemen her makalesi sıralamaya dayandı. İkili arama sıralı bir dizi ister",
+   "karar": "Çıksın; yazı bir durumla açılsın: siparişler tarihe göre sıralı geliyor, müşteriye göre sıralıyorsun. İki yöntem de n log n; birinde her müşterinin siparişleri tarih sırasında kalıyor, öbüründe karışıyor.",
+   "neden": "Paragraf üç önceki yazıyı sayıyor ve ikisini yanlış özetliyor. Yazının ana fikri ise bu durumda ilk cümlede görünür."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Sıralama neden hâlâ konuşuluyor, son paragraf",
+   "alinti": "İkisi de \"hangi sıralamayı kullanırsın?\" sorusunun cevabında geçmesi gereken kalemlerdir … Bu makalenin ana mesajlarından biri budur",
+   "karar": "Kısalsın: yalnız kalın cümle ile “bu iki özellik n log n yazısında görünmez” kalsın.",
+   "neden": "Kalın cümle yazının fikri; önünde duyurulması gerekmiyor."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Tablodan sonraki kararlılık paragrafı; sayma sıralaması paragrafı",
+   "alinti": "Aynı ilke birazdan doğrusal sıralamalarda **zorunlu** hâle gelecek … bu kararlılık az sonra zorunlu olacak",
+   "karar": "İkisi de çıksın.",
+   "neden": "Nedeni radix paragrafında geliyor; iki kez haber vermek onu öne almıyor."
+  },
+  {
+   "tur": "kutu",
+   "yer": "Karşılaştırma tablosu bölümünün sonu, “Sesli anlat”",
+   "alinti": "İyi bir cevabın omurgası: \"Bir sıralama, eşit anahtarlı kayıtların çıktıdaki göreli sırasını girdideki gibi koruyorsa kararlıdır",
+   "karar": "Çıksın; yalnız girdi indisini ikincil anahtar yapma cümlesi kararlılık paragrafına taşınsın.",
+   "neden": "Yaklaşık 120 kelimenin geri kalanı tabloyu ve bir önceki paragrafı yeniden söylüyor, uzaklık gerekçesi de eksik."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Böl ve yönet'in sonu; kararlılık paragrafının sonu",
+   "alinti": "Şekil 1 birleştirme adımını ve özyineleme ağacının derinliğini gösteriyor. … Şekil 2 farkı somutlaştırıyor.",
+   "karar": "Şekilden okunacak küçük bir işe dönsün: “Şekil 1'de soru işaretinin yerine ne yazılır?” (5, çünkü 5 < 9). “Şekil 2'de notu 1 olan iki kişinin sırası neden değişti?”",
+   "neden": "Şekli haber vermek yerine ona baktırır; cevap hemen ardından gelebilir."
+  },
+  {
+   "tur": "yapay_merak",
+   "yer": "Hızlı sıralama, 5. paragraf",
+   "alinti": "Buradaki \"ortalama\" kelimesine dikkat. Karmaşıklık makalesinde kurduğumuz uyarı burada da geçerlidir: ortalama durum bir dağılım varsayımıdır.",
+   "karar": "Kısalsın: ilk iki söz çıksın, yerine varsayımın kendisi gelsin (n! dizilişin hepsi eşit olasılıklı sayılıyor).",
+   "neden": "“Dikkat” demek bir şey öğretmiyor. Asıl eksik olan, sonraki cümlenin “bu varsayım” diye andığı şeyin adı."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Alt sınır, 4. paragraf",
+   "alinti": "aynı makalede \"karşılaştırmalı sıralamanın n! olası çıktıyı ayırt etmek zorunda olması alt sınır ispatının çekirdeğidir\" diye not düşmüştük. Şimdi çekirdek yerine oturdu.",
+   "karar": "Çıksın.",
+   "neden": "Önceki yazının cümlesini (birebir olmayan bir alıntıyla) hatırlatıyor, ispata bir şey eklemiyor. Yeri üç elemanlık örneğe kalsın."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Alt sınır, 4. paragrafın son cümlesi",
+   "alinti": "Sıkı hâli ve genel karar ağacı kuramı algoritma analizi fazının alt sınırlar makalesine ait; burada sezgisi ve savunması yeterli.",
+   "karar": "Kısalsın: “Sıkı hâli ve genel karar ağacı kuramı alt sınırlar makalesine ait.”",
+   "neden": "BOUN 17 bu yarıyı tırnakla alıyor, kalmalı. İkinci yarı yazının kendi kapsamını savunuyor."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Mülakatta nasıl görünür, son paragraf",
+   "alinti": "İngilizce karşılıklar hazır olmalıdır: *insertion sort*, *selection sort*, *merge sort*",
+   "karar": "Çıksın; eksik üç karşılık ilk geçtikleri yere taşınsın.",
+   "neden": "On dört terimin on biri metinde İngilizcesiyle zaten var."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Mülakatta nasıl görünür, 3. ve 4. paragraf",
+   "alinti": "\"En kötü durumda garanti istiyorum ve ek bellek veremem\" → heapsort. \"Kararlılık gerekiyor\" → birleştirmeli sıralama.",
+   "karar": "Kalsın ama soruya dönsün: önce kısıtı ver, okur tabloya bakıp seçsin, cevap ve vazgeçilen hemen altında gelsin. Üç hata da kalsın, sonuncusu düzeltilerek.",
+   "neden": "Tabloyu kullanmayı öğreten tek yer burası; şimdi hazır cevap olarak okunup geçiliyor."
+  },
+  {
+   "tur": "sirada_ne_var",
+   "yer": "Sırada ne var (iki paragraf)",
+   "alinti": "İki temsil var — komşuluk listesi ve komşuluk matrisi — ve ikisi arasındaki seçim, bu fazda üç kez sorduğumuz sorunun aynısıdır",
+   "karar": "Tek cümleye insin: “Şimdiye kadar öğeleri sakladık; bir yol ağında kimin kime bağlı olduğunu bellekte nasıl tutarsın?”",
+   "neden": "Yaklaşık 130 kelime sıradaki yazının cevabını önceden veriyor (iki temsil, iki dolaşma, ikisinin kullandığı yapılar) ve bu yazıya bir şey katmıyor."
+  },
+  {
+   "tur": "gereksiz_tarihce",
+   "yer": "Kaynakça, Sedgewick ve Wayne maddesi",
+   "alinti": "algoritmanın 1960'ta C. A. R. Hoare tarafından bulunması",
+   "karar": "Çıksın.",
+   "neden": "Gövdede karşılığı yok; kaynakça metnin dayandığı şeyi göstermeli."
+  }
+ ],
+ "sekiller": [
+  {
+   "ad": "birlestirme-adimi.svg",
+   "ogrettigi": "Sıradaki elemanın neden yalnız iki başa bakılarak bulunduğu (5 ile 9'dan 5 yazılacak) ve yarıya bölmenin her katında toplam işin n kaldığı.",
+   "kusur": "Sayılar ve etiketler doğru. Eşitlikte soldakinin alınacağı yazıyla söyleniyor ama örnekte eşit eleman yok, kararlılık şekilden görülmüyor. Alt yarıdaki n, n/2, n/4 şeması metinde kurulmayan adımı taşıyor; metne sekiz elemanlık sayım gelince ikisi birbirini tamamlar."
+  },
+  {
+   "ad": "kararlilik.svg",
+   "ogrettigi": "Aynı notu alanların ad sırasının bir yöntemde korunduğu, öbüründe bozulduğu; iki çıktı da nota göre doğru sıralı.",
+   "kusur": "Girdinin zaten ada göre sıralı olduğu yazmıyor; metin ad ve bölüm derken şekil ad ve not kullanıyor. Kararsız çıktının hangi yöntemden geldiği de belirsiz: bu yazıdaki seçmeli sıralama (eşitlikte sağdakini alırsa) tam bu çıktıyı veriyor."
+  }
+ ],
+ "iyi_calisan": [
+  "Giriş bölümünün kalın cümlesi (aynı karmaşıklık sınıfı, yine de birbirinin yerine geçmez) ve tablonun altındaki “son üç sütunun hiçbiri ilk iki sütundan türetilemez” sözü. Yazının fikri bu iki yerde açık; tablo yapısı BOUN 14'ün söz verdiği beş sütunla da tutuyor.",
+  "“Birleştirmeli sıralama ucuz böler ve pahalı birleştirir, hızlı sıralama pahalı böler ve hiç birleştirmez.” İki yöntemi tek cümlede ayırıyor.",
+  "Birleştirmenin doğruluğu: kalanların en küçüğü mutlaka iki parmaktan birinin gösterdiği elemandır. Kısa ve tam bir gerekçe; doğrusal süre de buradan çıkıyor.",
+  "Hızlı sıralamada yığını logaritmik tutan hamle: önce kısa parçaya in, uzun parçayı döngüyle işle. Gerekçesi (“parçanın en fazla yarısı”) yerinde, sayımla da doğrulandı.",
+  "“En kötü durum yok olmaz, yalnızca olasılığı düşer” ile BOUN 14'ün evrensel hash hamlesine kurulan bağ. Eşit anahtar koşulu eklenince aynen kalabilir.",
+  "Seçmeli ve eklemeli sıralamayı aynı desenin iki temsili olarak görmek. Yalnız hangi yazıya gönderdiği düzelecek.",
+  "Radix izi: [17, 3, 24, 22, 12] iki geçişte sıralanıyor ve 22 ile 24'ün sırasını birinci geçişin belirlediği gösteriliyor. Ara sıra (17, 22, 12, 3, 24) doğru; ders notundaki alıştırma satırıyla farklı diye değiştirilmesin.",
+  "Alt sınırın “model sonucu” diye sunulması ve sayma ile radix'in sınırı neden ihlal etmediğini açıklayan paragraf: anahtar kara kutu olmaktan çıkıyor.",
+  "log₂(n!) için kaba sınır: çarpımın büyük yarısındaki her çarpan en az n/2. Elle izlenebiliyor, ispat BOUN 17'ye taşmadan sonuca varıyor.",
+  "Sık yapılan üç hata (durumu söylememek, kararlılığı anmamak, sınırı modelden bağımsız söylemek) yazılı cevapta da aynen geçerli. Seçim sırasındaki “vazgeçtiğini kendin söyle” öğüdü de öyle."
+ ],
+ "ozet_notu": {
+  "cekirdek": [
+   "İlk cümle fikri versin: iki sıralama aynı hızda büyüyüp (n log n) yine de birbirinin yerine geçmeyebilir. Ayıran üç soru var: en kötü girdide de bu sürede bitiyor mu, ikinci bir dizi istiyor mu, eşit anahtarlı kayıtları geldikleri sırada bırakıyor mu? Sonuncusunun adı kararlılıktır.",
+   "Birleştirmeli sıralamanın n log n'i: iki sıralı yarının en küçüğü mutlaka ikisinden birinin başındadır, bu yüzden birleştirmek n adım sürer. Diziyi log₂ n kez yarılarsın, her kattaki birleştirmeler toplam n adım eder. Girdi ne olursa olsun böyledir; bedeli ikinci dizidir. Eşitlikte soldakini almak onu kararlı yapar.",
+   "Hızlı sıralama işi bölmeye taşır: seçilen eleman (eksen) yerine oturur, küçükler bir yana, büyükler öbür yana geçer, birleştirme kalmaz. Süreyi bölmenin dengesi belirler. Sıralı diziye hep ilk elemanı eksen seçersen her bölmede bir yan boş kalır ve iş n²'ye çıkar. Rastgele eksen, anahtarlar farklıysa bunu şansa bırakır; kütüphaneler bölme kötü gidince heapsort'a geçer. Heapsort en kötü durumda da n log n'dir ve ek dizi istemez, ama eşitlerin sırasını bozar.",
+   "n log n engeli nereden gelir: yalnız karşılaştıran yöntem girdiyi evet–hayır cevaplarından tanır. İki diziliş hep aynı cevapları alırsa ikisinde de aynı taşımalar yapılır ve biri sırasız kalır; bu yüzden n! dizilişin hepsi birbirinden ayrılmalıdır. h cevap en çok 2^h durumu ayırır. Demek ki en kötü durumda en az log₂(n!) karşılaştırma gerekir, bu da n log n mertebesindedir. Birleştirmeli sıralama bu mertebeye ulaşır.",
+   "Engel karşılaştırmaya aittir: anahtar küçük aralıkta bir tam sayıysa onu hücre numarası yap, kayıtları dağıt, hücreleri sırayla boşalt; iş n + u olur. Aralık büyükse anahtarı basamaklara böl ve en düşük basamaktan başla. Son geçiş üstün geldiği için en önemli basamak sona kalır; her geçiş kararlı olmalıdır ki basamaklar eşitken öncekilerin sırası korunsun."
+  ],
+  "ornek": "Şekil 2'nin dört satırı: liste ada göre sıralı (Ada 2, Boran 1, Cem 2, Deniz 1), şimdi nota göre sıralanıyor. Kararlı yöntem Boran, Deniz, Ada, Cem verir; her not içinde ad sırası durur. Kararsız yöntem Deniz, Boran, Ada, Cem verebilir. Radix aynı hamledir: ad düşük basamağın, not yüksek basamağın yerini tutar. Tek örnek bu olsun: üç ölçütten büyüme sınıfında görünmeyeni gösteriyor ve radix'in neden kararlı geçiş istediğini aynı dört satırla açıklıyor. [17, 3, 24, 22, 12] izi tam metinde kalsın.",
+  "sinir": "Alt sınır yalnız karşılaştırarak çalışan yöntemler ve en kötü girdi içindir; neredeyse sıralı dizi daha ucuza sıralanır. Doğrusal yöntemler anahtarın tam sayı olmasına ve aralığın n'nin sabit bir kuvvetini aşmamasına bağlıdır; anahtar uzun, dizi kısaysa kazanç kalmaz. Rastgele eksen, eşit anahtar çoksa tek başına korumaz. “Pratikte en hızlı” sözü yalnız ucuz karşılaştırılan, bellekte duran diziler için söylensin.",
+  "sonrakine_birak": "Grafın bellekte nasıl tutulduğu ve iki dolaşma yöntemi (BOUN 16). Ayrıca Θ ve Ω'nın tanımı ile log₂(n!) = Θ(n log n) ispatı (BOUN 17), yineleme çözme yöntemleri (BOUN 18), rastgele eksenin beklenen maliyet hesabı ve üç elemanlık karar ağacının çizimi (BOUN 24), dış sıralamanın geçiş hesabı (BOUN 39)."
+ },
+ "engeller": [
+  "MIT Press sayfası (Introduction to Algorithms, 4. baskı) 403 “Access Denied” döndü; aşmaya çalışmadım, kaynakçadaki bölüm numaraları birincil kaynaktan doğrulanamadı.",
+  "Weiss kitabının metni açık değil; yalnız yayınevinin içindekiler listesi ve yazarın kendi kod sayfası okundu."
+ ]
+}

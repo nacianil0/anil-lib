@@ -1,0 +1,981 @@
+{
+ "seri": "boun",
+ "sira": 21,
+ "slug": "acgozlu-algoritmalar-ne-zaman-ve-neden-calisir",
+ "fikir": "Açgözlü bir kural, yaptığı ilk seçim herhangi bir optimal çözümün içine kayıpsız sokulabildiğinde ve geriye aynı türden daha küçük bir problem kaldığında doğrudur; bu değiş tokuş yapılamıyorsa kural ne kadar makul görünürse görünsün yanılır.",
+ "gecersiz_kilan": "Kuralın seçtiği öğe optimal çözümden birden çok öğeyi ya da kendisinden değerli bir öğeyi çıkarıyorsa (değerleri farklı istekler, bölünemeyen eşyalar, 1-3-4 birimlik paralar) değiş tokuş çözümü kötüleştirir ve açgözlü seçim güvenli olmaktan çıkar.",
+ "soru": "Her adımda o an en iyi görüneni seçip geri dönmeyen bir kuralın en iyi sonucu verdiği nasıl ispatlanır, vermediği nasıl gösterilir?",
+ "cevap": "Bir optimal çözüm al ve içindeki bir öğeyi kuralın ilk seçimiyle değiştir. Çözüm kötüleşmiyorsa o seçim güvenlidir ve aynı adımı kalan daha küçük problemde yinelersin; seçim optimal çözümden birden çok ya da daha değerli öğe çıkarıyorsa karşı örneği tam oradan kurarsın.",
+ "terimler": [
+  {
+   "terim": "açgözlü (greedy) algoritma",
+   "is": "Her adımda bir kurala göre o an en iyi görüneni seçer ve seçtiğini geri almaz; geriye tek ve daha küçük bir problem bırakır.",
+   "kritik": true
+  },
+  {
+   "terim": "optimal çözüm",
+   "is": "Ulaşılabilecek en iyi değeri veren çözüm; birden çok olabilir, bu yüzden ispat \"bir optimal çözüm vardır\" diye kurulur. Yazı terimi açıklamadan kullanıyor.",
+   "kritik": true
+  },
+  {
+   "terim": "aralık çizelgeleme",
+   "is": "Tek bir kaynağa gelen başlangıçlı ve bitişli isteklerden, birbiriyle çakışmayan en çok sayıda isteği seçme problemi; dört kural bunun üzerinde sınanır.",
+   "kritik": true
+  },
+  {
+   "terim": "bağdaşan (compatible) istekler",
+   "is": "Biri bitmeden öteki başlamayan iki istek; f(i) ≤ s(j) ya da f(j) ≤ s(i).",
+   "kritik": true
+  },
+  {
+   "terim": "açgözlü seçim özelliği (greedy-choice property)",
+   "is": "Kuralın yaptığı ilk seçimi içeren bir optimal çözümün var olması; ilk adımı güvenceye alır.",
+   "kritik": true
+  },
+  {
+   "terim": "optimal altyapı (optimal substructure)",
+   "is": "Optimal çözümün, seçimden sonra kalan parçasının da kendi problemi için optimal olması; aynı adımı kalanda yinelemeye izin verir.",
+   "kritik": true
+  },
+  {
+   "terim": "değişim argümanı (exchange argument)",
+   "is": "Optimal çözümdeki bir öğenin yerine kuralın seçimini koyup çözümün kötüleşmediğini göstererek ilk seçimi güvenceye alan ispat yolu.",
+   "kritik": true
+  },
+  {
+   "terim": "kes ve yapıştır (cut and paste)",
+   "is": "Kalan parçanın daha iyi bir çözümü olsaydı onu yerine koyup bütünü iyileştirebileceğini göstererek optimal altyapıyı ispatlar.",
+   "kritik": true
+  },
+  {
+   "terim": "açgözlü önde kalır (greedy stays ahead)",
+   "is": "Her adımda açgözlünün başka hiçbir çözümün gerisinde kalmadığını gösterip buradan optimalliği çıkaran ikinci ispat yolu.",
+   "kritik": false
+  },
+  {
+   "terim": "ağırlıklı aralık çizelgeleme",
+   "is": "İsteklerin değerleri farklı olunca en erken biten kuralının yanıldığı problem; dinamik programlama yazısı buradan başlar.",
+   "kritik": true
+  },
+  {
+   "terim": "0/1 sırt çantası",
+   "is": "Eşyaların bölünemediği, yalnız alınıp bırakıldığı doldurma problemi; oran sırasıyla dolduran kural burada yanılır.",
+   "kritik": true
+  },
+  {
+   "terim": "kesirli sırt çantası",
+   "is": "Eşyaların bölünebildiği doldurma problemi; değer/ağırlık sırası burada optimaldir.",
+   "kritik": false
+  },
+  {
+   "terim": "kanonik para sistemi",
+   "is": "\"Sığan en büyük parayı ver\" kuralının her tutarda en az para verdiği para sistemi.",
+   "kritik": false
+  },
+  {
+   "terim": "önek-serbest (prefix-free) kod",
+   "is": "Hiçbir kod sözcüğü ötekinin başlangıcı olmadığı için ayırıcı işaret koymadan çözülebilen kod.",
+   "kritik": true
+  },
+  {
+   "terim": "Huffman kodu",
+   "is": "En seyrek iki simgeyi sırayla birleştirerek toplam biti en az yapan önek-serbest kodu kuran açgözlü yöntem.",
+   "kritik": true
+  },
+  {
+   "terim": "Shannon–Fano yöntemi",
+   "is": "Simgeleri yukarıdan aşağıya eşit ağırlıklı iki gruba bölen, optimal olmayan kodlama yolu.",
+   "kritik": false
+  }
+ ],
+ "dayandigi_terimler": [
+  {
+   "terim": "karşı örnek",
+   "nerede": "BOUN 3"
+  },
+  {
+   "terim": "tümevarım, taban durumu, tümevarım hipotezi",
+   "nerede": "BOUN 4"
+  },
+  {
+   "terim": "özyineleme",
+   "nerede": "BOUN 4"
+  },
+  {
+   "terim": "kaba kuvvet",
+   "nerede": "BOUN 5 (bütün alt kümeleri denemek diye bağlamdan anlaşılıyor, ayrıca tanımlanmıyor)"
+  },
+  {
+   "terim": "ekstremal argüman",
+   "nerede": "BOUN 7"
+  },
+  {
+   "terim": "yaprak",
+   "nerede": "BOUN 7"
+  },
+  {
+   "terim": "ikili ağaç, kök, derinlik, ebeveyn",
+   "nerede": "BOUN 11"
+  },
+  {
+   "terim": "öncelik kuyruğu ve işlemleri",
+   "nerede": "BOUN 13"
+  },
+  {
+   "terim": "alt problem",
+   "nerede": "BOUN 18"
+  },
+  {
+   "terim": "döngü değişmezi: başlatma, koruma, sonuçlanma",
+   "nerede": "BOUN 19"
+  },
+  {
+   "terim": "örtüşen alt problemler",
+   "nerede": "BOUN 20"
+  },
+  {
+   "terim": "dinamik programlama",
+   "nerede": "acilmamis (BOUN 20'de yalnız adı geçiyor, tanımı BOUN 22'de)"
+  },
+  {
+   "terim": "lg ve ⌈ ⌉ (yukarı yuvarlama)",
+   "nerede": "acilmamis (lg BOUN 19'da açıklamasız geçiyor; ⌈ ⌉ BOUN 11'den beri kullanılıyor, ne yaptığı söylenmiyor)"
+  }
+ ],
+ "gonderme_yapanlar": [
+  {
+   "yazi": "7",
+   "ne_ariyor": "Ekstremal argümanın açgözlü algoritmalarda yeniden karşına çıkacağı sözü.",
+   "korunacak_yer": "Üç ispat kalıbı, değişim argümanı maddesi: en erken biten ve en seyrek iki simge gibi uç elemanın seçilmesi."
+  },
+  {
+   "yazi": "20",
+   "ne_ariyor": "Açgözlü kuralın doğruluğunun nasıl ispatlandığı, yanlışlığının nasıl gösterildiği; ekstremal argüman ve karşı örnek disiplini.",
+   "korunacak_yer": "Aralık çizelgeleme bölümü ve Neden çalışır bölümündeki ispat. BOUN 20'nin kapanışındaki \"hiç parçalamaz\" cümlesi buradakiyle birlikte düzelmeli."
+  },
+  {
+   "yazi": "22",
+   "ne_ariyor": "Aralık çizelgelemenin tanımı (s(i), f(i), w(i), bağdaşma), ispatlanmış \"en erken biteni seç\" kuralı ve iki özelliğin ayrı iddialar olduğu.",
+   "korunacak_yer": "Aralık çizelgeleme bölümündeki problem tanımı ile Neden çalışır bölümündeki iki tanım."
+  },
+  {
+   "yazi": "22",
+   "ne_ariyor": "Ağırlıklı çizelgelemede hiçbir basit seçim kuralının çalışmadığı ve bir isteği alıp almama kararının ancak iki sonucun da hesaplanmasıyla verilebildiği; ayrıca açgözlü makalesinin kapanışında verilen söz.",
+   "korunacak_yer": "Nerede yanılır, ağırlıklı aralık çizelgeleme paragrafı ve kapanıştaki \"almak ile almamak\" cümlesi. Kapanış kısalırken bu cümle silinmemeli."
+  },
+  {
+   "yazi": "22",
+   "ne_ariyor": "Açgözlünün çöktüğü üçüncü yer olarak 0/1 sırt çantası: kapasite 50, eşyalar (10, 60), (20, 100), (30, 120), 160'a karşı 220.",
+   "korunacak_yer": "Nerede yanılır, sırt çantası paragrafı: sayılar ve üç örneğin sırası."
+  },
+  {
+   "yazi": "23",
+   "ne_ariyor": "Değişim argümanı ve kes-yapıştır adları; dinamik programlamanın yalnız optimal altyapı, açgözlünün ayrıca açgözlü seçim özelliği istediği. BOUN 23 kesit teoreminin ispatına hem değişim argümanı hem \"tam olarak kes-yapıştır kalıbı\" diyor; bu yazı ikisini ayırıyor (biri seçimi, öteki kalan parçayı güvenceye alır), ayrım burada net kalmalı.",
+   "korunacak_yer": "Neden çalışır ve Üç ispat kalıbı bölümlerindeki adlar; Mülakatta nasıl görünür bölümünün dört tipik hata paragrafındaki ayrım."
+  },
+  {
+   "yazi": "27, 28",
+   "ne_ariyor": "28, bir seçim kuralı önerildiğinde önce onu kırmaya çalışma refleksini adıyla çağırıyor; 27 çizelgeleyiciyi açgözlünün sezgisine bağlıyor.",
+   "korunacak_yer": "Aralık çizelgeleme bölümünün son paragrafı."
+  },
+  {
+   "yazi": "34",
+   "ne_ariyor": "Huffman kodunun önek-serbest olduğu için ayrı bir uzunluk alanı taşımadan nerede bittiğini söylemesi.",
+   "korunacak_yer": "Huffman kodları, önek-serbest tanımı; \"ayırıcı işaret koymadan çözebilmek\" cümlesi."
+  },
+  {
+   "yazi": "41",
+   "ne_ariyor": "Algoritma bölümünden bir değişim argümanını kısa bir ispat olarak kurabilmek.",
+   "korunacak_yer": "Neden çalışır bölümündeki en erken biten ispatı."
+  }
+ ],
+ "gondermeler": [
+  {
+   "hedef": "3 (ispat teknikleri)",
+   "ne_ariyor": "Karşı örnek disiplini.",
+   "hedefte": "var",
+   "not": "Bölüm var ve iki şey daha söylüyor: karşı örneği körlemesine aramak yerine iddianın nerede bozulacağını sormak, bulamamanın ispat olmadığı. İkisi de bu yazının en çok ihtiyaç duyduğu cümleler, burada kullanılmıyor."
+  },
+  {
+   "hedef": "7 (graflar ve ağaçlar)",
+   "ne_ariyor": "Ekstremal argüman.",
+   "hedefte": "var",
+   "not": "Tanım orada: en uzun, en küçük olan nesneyi seçip uç olmasından sonuç çıkarmak. Açgözlüye döneceğini de söylüyor."
+  },
+  {
+   "hedef": "13 (heap ve öncelik kuyruğu)",
+   "ne_ariyor": "Öncelik kuyruğunun arayüzü.",
+   "hedefte": "var",
+   "not": "Dört işlem tabloda: kur, ekle, en_küçük, en_küçüğü_al. Huffman'a iki en_küçüğü_al ve bir ekle yetiyor."
+  },
+  {
+   "hedef": "\"önceki makale\" (okuma sırasında 20, kastedilen 19)",
+   "ne_ariyor": "Döngü değişmezinin dili: başlatma, koruma, sonuçlanma.",
+   "hedefte": "kismen",
+   "not": "Üç adım BOUN 19'da tanımlı. BOUN 20 değişmezi yalnız kullanıyor; gönderme adıyla verilmeli."
+  },
+  {
+   "hedef": "20 (böl ve yönet)",
+   "ne_ariyor": "Optimal altyapının oradan tanıdık olması.",
+   "hedefte": "yok",
+   "not": "Terim de fikir de BOUN 20'de yok; ilk kez bu yazıda geçiyor."
+  },
+  {
+   "hedef": "20 (böl ve yönet)",
+   "ne_ariyor": "Problemi parçalayarak çözme deseni.",
+   "hedefte": "var",
+   "not": "Aynı karşılaştırma BOUN 20'nin kapanışında, aynı \"hiç parçalamaz\" sözüyle."
+  },
+  {
+   "hedef": "20 (böl ve yönet)",
+   "ne_ariyor": "Naif Fibonacci'nin aynı alt problemi milyonlarca kez çözmesi.",
+   "hedefte": "kismen",
+   "not": "Orada F(30) için F(15)'in 987 kez hesaplandığı ve F(40) için toplam 331.160.281 çağrı yazıyor; tek bir alt problemin milyonlarca kez çözüldüğü yazmıyor (F(40)'ta F(2) için doğru, 63.245.986). BOUN 22 de aynı \"milyonlarca\" sözünü yineliyor."
+  },
+  {
+   "hedef": "22 (dinamik programlama)",
+   "ne_ariyor": "İki çöküşün aynı çözüme baktığı, alt problemi saklamak, \"bunu açgözlüyle çözemez miydin?\" sorusu.",
+   "hedefte": "var",
+   "not": "Üçü de orada. Bu yüzden kapanışta cevabı önceden söylemeye gerek yok."
+  }
+ ],
+ "bosluklar": [
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "yuksek",
+   "yer": "Nerede yanılır",
+   "alinti": "açgözlü kuralın doğruluğu kuralın kendisinde değil, problemin yapısındadır",
+   "sorun": "Yazının \"ortak ders\" diye verdiği cümle, yazının ilk örneğiyle çelişiyor. Aralık çizelgelemede problem hiç değişmedi, yalnız kural değişti ve dört kuralın üçü yanıldı; demek ki sonuç kurala da bağlı. Cümleyi ezberleyen okur \"problem açgözlüye uygunsa makul her kural çalışır\" sanır ve aralık çizelgelemede en kısa süreni seçer. Açgözlü seçim özelliğinin tanımı da hangi kuraldan söz ettiğini belirtmediği için aynı yanlışı besliyor.",
+   "kanit": "Aynı problem, farklı kural: [0, 10], [1, 2], [3, 4], [5, 6] için en erken başlayan 1, en erken biten 3 istek (yeniden hesaplandı). Aynı kural, farklı problem: \"sığan en büyük parayı ver\" 1-5-10-25-50 ile 1'den 5.000'e kadar hiç yanılmıyor, 1-3-4 ile 6 birimi 3 parayla ödüyor, en azı 2. \"En kısayı öne al\" düşüncesi burada yanılırken, hepsi aynı anda gelen işlerin bitiş sürelerinin toplamını en aza indirmede doğru: 2.800 rastgele iş kümesi bütün sıralamalarla karşılaştırıldı, uyuşmazlık yok; BOUN 28 aynı sonucu SJF için söylüyor. Üçü birlikte tek okuma bırakıyor: doğruluk, kural ile problemin çiftine aittir.",
+   "oneri": "Cümleyi değiştir: \"Doğruluk ne yalnız kuralda ne yalnız problemdedir, ikisinin birbirine uymasındadır: bu kuralın ilk seçimi, bu problemin bir optimal çözümüne kayıpsız sokulabiliyor mu?\" Üç bozulmayı bu soruya bağla: ağırlık gelince çıkarılan istek daha değerli olabiliyor, eşya bölünmeyince değiş tokuş bire bir yapılamıyor, 1-3-4'te 4'ü almak 3 + 3'ü bozuyor. Para üstündeki \"kuralın değil sistemin özelliğidir\" cümlesini \"kuralla para sisteminin birlikte özelliğidir\" yap; açgözlü seçim özelliğinin tanımına \"bu kuralın yaptığı ilk seçimi içeren\" sözünü ekle. İstersen bir yan cümleyle göster: en kısayı öne almak burada yanılıyor, CPU zamanlama yazısındaki problemde ise doğru kuraldır."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "yuksek",
+   "yer": "Huffman kodları",
+   "alinti": "en seyrek simgeler en uzun kodu almalıdır ve en derin seviyedeki iki yaprak zaten kardeştir",
+   "sorun": "En derin seviyede ikiden çok yaprak olabilir; o zaman bunlardan alınan iki yaprak kardeş olmak zorunda değildir. Yazının bir sonraki paragrafta verdiği kod bunun karşı örneği. Okur, ispatın ortasındaki adımı yanlış öğreniyor; asıl iki gerekçe (tek çocuklu düğümün neden olamayacağı ve yer değiştirmenin neden biti artırmadığı) ise söylenmiyor.",
+   "kanit": "Yazının kendi kodu: A = 00, B = 01, C = 100, D = 101, E = 110, F = 111. En derin seviyede C, D, E, F var; C ile E'nin ebeveynleri farklı (10 ve 11). Huffman'ın 1952 makalesi ayrımı açıkça yapıyor (s. 94–95, https://www.ias.ac.in/article/fulltext/reso/011/02/0091-0099, 23.12.2026): optimal kodda en uzun kodlardan en az ikisi yalnız son basamakta ayrılır, yoksa son basamakları atılıp kod kısaltılabilirdi; en seyrek iki mesaj bu çifte yerleştirilir, aynı uzunlukta başka kodlar da bulunabilir. Yer değiştirmenin hesabı: derindeki sık a simgesi ile yukarıdaki seyrek x simgesi yer değiştirince toplam (f_a − f_x) · (d_a − d_x) kadar azalır ve bu çarpım eksi olamaz. Ters yönde denendi: yazının ağacında A (34, derinlik 2) ile S (5, derinlik 4) yer değiştirirse 240 bit 298 olur, fark (34 − 5) · (4 − 2) = 58.",
+   "oneri": "Adımı üç cümleyle kur: \"Optimal ağaçta tek çocuklu düğüm olmaz; olsaydı onu atlayıp altındaki bütün kodları bir bit kısaltırdık. Bu yüzden en derindeki bir yaprağın kardeşi de yapraktır, yani en derinde en az bir kardeş çift vardır. En seyrek iki simgeyi o çiftin yerine taşı, oradakileri boşalan yerlere koy: sık simge yukarı, seyrek simge aşağı gittiği için toplam bit artmaz.\" Sayıyla da göster: S ile A yer değiştirseydi 240 bit 298 olurdu."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "orta",
+   "yer": "İleriye bakmayan algoritma",
+   "alinti": "Şimdiki desen neredeyse zıddıdır: hiç parçalamaz, geriye de bakmaz.",
+   "sorun": "Yazının ikinci yarısı bunun tersini kullanıyor: ispat, seçimden sonra kalan alt probleme ve optimal altyapıya dayanıyor. \"Hiç parçalamaz\" cümlesiyle başlayan okur o alt problemin nereden çıktığını anlayamaz. Hemen ardından verilen üç satırlık iskelet de (\"bağdaşmayan öğeleri ele\") yalnız aralık çizelgelemeye uyuyor; para üstünde ve Huffman'da elenecek öğe yok, oysa ikisi de aynı desenin örneği diye veriliyor.",
+   "kanit": "Yazının kendi cümlesi: \"i₁ seçildikten sonra elde kalan alt problem, başlangıcı f(i₁)'den erken olmayan isteklerdir.\" Üç uygulamada küçülme farklı: aralıkta çakışanlar gider, para üstünde tutar azalır, Huffman'da iki simgenin yerine birleşiği gelir. Kaynak notta da bu üç satır genel tanım değil, aralık çizelgeleme başlığının altındaki iskelet (MIT 6.046J 2015, Ders 1, s. 2, https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/ff2a7015ff913fc01f0381d8f5126a9a_MIT6_046JS15_lec01.pdf).",
+   "oneri": "Girişi doğru farkla kur: \"Böl ve yönet problemi birkaç parçaya ayırır, hepsini çözer, sonra birleştirir. Açgözlü önce seçer; seçimi geriye aynı türden tek ve daha küçük bir problem bırakır, onda da aynı kuralla seçer ve seçtiğine bir daha dönmez.\" İskeleti de genelleştir: seç, problemi seçimin bıraktığı kadar küçült, tekrarla. BOUN 20'nin \"Sırada ne var\" bölümü aynı \"hiç parçalamaz\" cümlesini taşıyor; ikisi birlikte düzelmeli."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Aralık çizelgeleme: dört kural, üç yanlış",
+   "alinti": "Bu kural da çöker ama karşı örneği kurmak emek ister. Şu on bir isteği düşün",
+   "sorun": "On bir isteğin nasıl bulunduğu söylenmiyor; örnek hazır geliyor ve \"emek ister\" deyip geçiliyor. Oysa yazının fikri tam burada: karşı örnek körlemesine aranmaz, değiş tokuşun tıkandığı yerden kurulur. Bunu görmeyen okur yeni bir kuralla karşılaşınca ne arayacağını bilemez.",
+   "kanit": "Kuralları ayıran ölçü hesaplandı: ilk seçim, bağdaşan bir kümeden en çok kaç isteği çıkarır? 20.000 rastgele örnekte en erken biten en çok 1, en kısa süren en çok 2, en erken başlayan 5 ve üstü. En erken biten için nedeni şu: onunla çakışan her istek, onun bittiği andan hemen önce sürüyordur; o anda süren iki istek birbiriyle de çakışır, yani bağdaşan bir kümede bunlardan en fazla biri bulunur. On bir istekli örnekte en az çakışan [9, 13], optimal dörtlüden iki isteği birden çıkarıyor: [6, 10] ve [12, 16].",
+   "oneri": "Örnekten önce ölçütü ver: \"Kuralın ilk seçimi en iyi çözümden kaç isteği çıkarır? Bir koyup bir çıkarıyorsan sayı düşmez; bir koyup iki çıkarıyorsan karşı örneği oradan kur.\" On bir isteği bu soruyla kur: önce iki isteği birden kesen [9, 13]'ü yerleştir; kural onu seçsin diye ötekilerin çakışma sayısı yükselmeli, bunun için iki yana üçer kesen istek ekle; ortadaki 2'de kalır, ötekiler 3 ya da 4 olur. Bu, ispat teknikleri yazısındaki yöntemin aynısı: karşı örneği körlemesine aramak yerine iddiayı neyin bozacağını sormak. Aynı ölçüt en erken bitenin neden doğru olduğunu da ispattan önce sezdirir."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "orta",
+   "yer": "Aralık çizelgeleme: dört kural, üç yanlış",
+   "alinti": "üç dört adımlık küçük bir girdiyle kırmayı denemektir. Kırılmıyorsa ispata geçilir.",
+   "sorun": "Bu tavsiye, iki paragraf üstteki kuralı yakalayamaz: \"en az çakışan\" üç dört istekle hiç kırılmıyor. Küçük denemeyi geçen kurala güvenmeye alışan okur tam da burada yanılır ve yazı bunu fark ettirmiyor. \"Üç ispat kalıbı\" bölümü sırayı da ters çeviriyor (önce ispat, olmazsa kırma) ve on bir istekli örneği \"üç dört elemanlı küçük girdi\" tavsiyesine kanıt diye gösteriyor.",
+   "kanit": "Bütün aralık düzenlerini tarayan programla bakıldı: 8 ya da daha az istekle kural hiç yanılmıyor, eşitlikler en kötü biçimde kırılsa bile. 9 ve 10 istekte yalnız eşitlik kötü kırılırsa bozuluyor; eşitliğe bağlı olmayan ilk karşı örnek 11 istekli, yani yazının örneği bundan küçük yapılamaz. Ayrı yazılan ikinci bir program da aynı sonucu verdi: uçları 0–5 arasında tam sayı olan, en çok 5 istekli 15.503 örneğin hepsinde ve 6, 7, 8 istekli 120.000'er rastgele örnekte yanılma yok. BOUN 3 de karşı örnek bulamamanın iddiayı doğru yapmadığını söylüyor.",
+   "oneri": "Denemenin ne işe yaradığını doğru koy: \"Küçük girdi ucuz bir elemedir; kuralı kırarsa iş biter, kırmazsa hiçbir şey ispatlanmış olmaz. En az çakışanı seçen kural sekiz isteğe kadar hiç yanılmaz, on bir istekte yanılır.\" Sonra tek bir sıra öner: küçük girdiyle dene; kırılmazsa değiş tokuşu dene; değiş tokuş tıkanırsa karşı örneği tıkandığı yerden kur. \"Üç ispat kalıbı\"ndaki ikinci tavsiyeyi ve \"üç, dört ya da on bir istekle kurulmuştu\" cümlesini çıkar."
+  },
+  {
+   "tur": "sekil_kusuru",
+   "onem": "orta",
+   "yer": "Aralık çizelgeleme: dört kural, üç yanlış (Şekil 1)",
+   "alinti": "her panelde zaman ekseni boyunca yatay çubuklar olarak çizilmiş istekler var",
+   "sorun": "Şekilde zaman ekseni yok: ne çizgi, ne sayı, ne de çubukların üstünde aralık adı. Üçüncü panelde metindeki on bir aralığı on bir çubukla eşlemek mümkün değil, okur \"2 çakışma\"yı sayamıyor; oysa şekle en çok burada ihtiyaç var. Alttaki not da üç kuralın \"küçük bir karşı örnekle\" çöktüğünü söylüyor, üçüncünün örneği küçük değil.",
+   "kanit": "SVG'nin bütün öğeleri okundu: metinler yalnız başlıklar, \"açgözlü n · optimal m\" satırları, \"2 çakışma\" ve iki satırlık not; eksen ya da sayı yok. Çubukların yeri doğru (üçüncü panelde 1 birim 14 piksel; [9, 13] çubuğu x = 156–212), yani çizim metinle tutuyor, yalnız okunamıyor.",
+   "oneri": "Üçüncü panele 0'dan 22'ye sayılı bir eksen ve 9 ile 13'te iki soluk dikey kılavuz çizgi ekle; en azından [6, 10], [9, 13] ve [12, 16] çubuklarını adlarıyla göster. Öbür panellere 0–10 ekseni yeter. Nottaki \"küçük\" sözcüğünü çıkar. Eksen eklenmezse alternatif metindeki \"zaman ekseni\" sözünü düzelt."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Neden çalışır: iki özellik ve bir değişim",
+   "alinti": "Değiştirilmiş optimal çözümün geri kalan k isteği bu alt problem için optimaldir",
+   "sorun": "Optimal altyapı ispatlanacağı yerde iddia ediliyor. Tümevarım hipotezi ancak alt problemin en büyük çözümü tam k istekliyse kullanılabilir; bunun nedeni ana ispatta yok, genel hâliyle kutuda ve \"Kes ve yapıştır\" maddesinde geçiyor. İspatı buradan izleyen okur son adımı kapatamaz.",
+   "kanit": "Eksik adım tek satır: alt problemde k + 1 bağdaşan istek olsaydı, hepsi f(i₁) anında ya da sonra başladığı için i₁ ile birlikte k + 2 bağdaşan istek ederdi; oysa en büyüğü k + 1. Kaynak ders notu da bu adımı gerekçesiz yazıyor (MIT 6.046J 2015, Ders 1, Sav 2, https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/ff2a7015ff913fc01f0381d8f5126a9a_MIT6_046JS15_lec01.pdf); boşluk oradan taşınmış.",
+   "oneri": "Cümlenin hemen ardına ekle: \"Daha iyisi olamaz: kalanlar arasında k + 1 bağdaşan istek bulunsaydı başına i₁'i koyup k + 2 istek elde ederdik, oysa en büyüğü k + 1'di.\" Akıl yürütmenin adını (kes ve yapıştır) da burada ver; kutudaki anlatım çıkabilir, \"Üç ispat kalıbı\" bölümündeki madde bir satıra iner."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Neden çalışır: iki özellik ve bir değişim",
+   "alinti": "sonuçlanma adımı ise elde istek kalmadığında seçilen kümenin artık optimal çözümün kendisi olduğunu verir",
+   "sorun": "Değişmez yalnız \"seçilenler bir optimal çözümün alt kümesidir\" diyor. Alt kümenin o çözüme eşit olduğu ayrı bir akıl yürütme ister, o da yazılmamış. Koruma adımı da \"yukarıdaki değişim argümanıdır\" diye geçiliyor; oysa yukarıda değiştirilen ilk istekti, burada henüz seçilmemiş isteklerin ilkidir.",
+   "kanit": "Eksik satır: değişmezdeki optimal çözümde seçilmemiş bir istek daha olsaydı o istek bütün seçilenlerle bağdaşırdı, yani elenmemiş olurdu ve elde istek kalırdı; oysa döngü elde istek kalmayınca bitti. BOUN 19 sonuçlanmayı tam böyle istiyor: değişmez ile döngünün çıkış koşulu birlikte sonucu verir. Burada çıkış koşulu kullanılmıyor.",
+   "oneri": "Sonuçlanmayı çıkış koşuluyla yaz: \"Elde istek kalmadı. Optimal çözümde seçmediğimiz bir istek daha olsaydı seçtiklerimizin hepsiyle bağdaşırdı ve elenmiş olamazdı. Demek ki yok, ikisi aynı kümedir.\" Koruma için de \"aynı değiş tokuşu, optimal çözümün henüz seçilmemiş isteklerinin ilkine uygula\" de."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Nerede yanılır",
+   "alinti": "En erken biten kısa bir istek, çok değerli bir uzun isteği elemeye değmeyebilir",
+   "sorun": "Para üstü ve sırt çantası sayılarla yıkılıyor, ağırlıklı çizelgeleme yalnız sözle. \"Mülakatta nasıl görünür\" bölümü ise okura karşı örneği söylemesini öğütlüyor; ortada söyleyebileceği bir karşı örnek yok.",
+   "kanit": "İki istek yetiyor (hesaplandı): [0, 2] ağırlık 1 ve [1, 5] ağırlık 10. En erken biten ilkini alır ve toplam 1 olur, optimal 10. Akla gelen öbür iki kural için de küçük örnek var: en değerliyi seç, [0, 6] ağırlık 10 ile ağırlıkları 6'şar olan [0, 2], [2, 4], [4, 6]: 10'a karşı 18; birim zamana en çok değer vereni seç, [0, 1] ağırlık 2 ile [0, 10] ağırlık 10: 2'ye karşı 10.",
+   "oneri": "İki istekli örneği bu paragrafa koy ve değiş tokuşa bağla: bütün istekler eşit değerdeyken bir koyup bir çıkarmak sayıyı düşürmüyordu; değer gelince çıkarılan istek on kat değerli olabiliyor. BOUN 22'nin beş istekli tablosunu (17, 15, 22) buraya taşıma, o yazının örneği."
+  },
+  {
+   "tur": "kaynaksiz_iddia",
+   "onem": "orta",
+   "yer": "Nerede yanılır",
+   "alinti": "hiçbir basit sıralama kuralı çalışmaz. Çözüm için alt problemleri saklayan bir yaklaşım gerekir.",
+   "sorun": "Bütün kuralları kapsayan olumsuz bir iddia; ne kaynağı var ne de \"basit\"in ne demek olduğu belli. Yazı \"ispatsız iddia kabul edilmez\" derken burada ispatsız bir iddia bırakıyor. BOUN 22 aynı cümleye \"hiçbir basit seçim kuralı çalışmıyordu\" diye yaslandığı için iki yazı birden dayanaksız kalıyor.",
+   "kanit": "İddia doğru ve kaynağı var: Borodin, Nielsen ve Rackoff, \"(Incremental) Priority Algorithms\", Algorithmica 37 (2003), s. 295–326 (https://www.cs.toronto.edu/~bor/Papers/priority-final.pdf, sayfa görüntüsünden okundu, 23.12.2026). Orada incelenen sınıf: girdileri, kalan girdileri görmeden konmuş bir öncelik sırasıyla işleyen ve verdiği kararı geri almayan algoritmalar. Sonuç (s. 7 ve s. 8'deki tablo): ağırlıklar serbestse, sırayı her adımda yeniden belirleyebilen en güçlü sınıfta bile sabit bir yaklaşıklık oranı yok; yani her böyle kural için optimalin istendiği kadar gerisinde kaldığı bir girdi bulunur. MIT 2015 Ders 1 ise yalnız en erken biten kuralının artık çalışmadığını söylüyor.",
+   "oneri": "Ya kaynağıyla ve sınıfıyla yaz: \"İstekleri bir öncelik sırasıyla ele alıp kararını geri almayan hiçbir kural bu problemde her zaman optimal değildir (Borodin, Nielsen ve Rackoff, 2003)\", kaynağı da kaynakçaya ekle. Ya da iddiayı denenenlere daralt: en erken bitenin, en değerlinin ve birim zamana en değerlinin üçü de yanılır (sayılar bir önceki bulguda)."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Nerede yanılır",
+   "alinti": "1, 5, 10, 25 ve 50 kuruşluk paralarla açgözlü seçimin 5.000 kuruşa kadar her tutarda optimal olduğunu kaba kuvvetle kendim denetledim",
+   "sorun": "Okur kuralın bu paralarda çalıştığını öğreniyor ama neden çalıştığını ve 1-3-4'te neyin bozulduğunu öğrenmiyor; gerekçenin yerinde bir denetim raporu var. Aynı paragraftaki teorem 75'in altını yeterli kıldığı için 5.000'e kadar gitmek de bir şey eklemiyor. Oysa değiş tokuş burada bir satırda cevap verirdi.",
+   "kanit": "Değiş tokuş hesabı: en az paralı ödemede beş tane 1 (yerine bir 5), iki tane 5 (yerine bir 10), üç tane 10 (yerine 25 + 5), iki 10 ile bir 5 (yerine bir 25) ve iki tane 25 (yerine bir 50) bulunamaz. Bu yüzden 5'ten küçük paraların toplamı en çok 4, 10'dan küçüklerin 9, 25'ten küçüklerin 24, 50'den küçüklerin 49; tutar 25'e ulaştıysa bir 25'lik zorunludur. Sınırlar kaba kuvvetle doğrulandı. 1-3-4'te 4'ten küçük paralar en iyi ödemede 3 + 3 = 6'ya çıkabiliyor, 4 zorunlu değil; içinde 4 olan en iyi ödeme 6 birim için 3 paralı. Yeniden denetim: 1'den 5.000'e uyuşmazlık yok, 1-3-4'te ilk bozulan tutar 6.",
+   "oneri": "Denetim cümlesinin yerine gerekçeyi koy: \"Beş tane 1'in yerini bir 5, iki 5'in yerini bir 10, üç 10'un yerini 25 ile 5, iki 10 ile bir 5'in yerini bir 25, iki 25'in yerini bir 50 tutar ve her seferinde para sayısı azalır. Bu yüzden en iyi ödemede 25'ten küçük paraların toplamı 24'ü, 50'den küçüklerin toplamı 49'u geçemez: kuralın seçtiği para zaten zorunludur. 1, 3 ve 4 birimde böyle bir engel yok: 3 + 3, 4'ü geçer ve yerine daha az para koyamazsın.\" Kozen–Zaks sınırı bir ek cümle olarak kalsın: elle denetleyeceksen 75'e kadar bakman yeter."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Nerede yanılır",
+   "alinti": "açgözlü oran sırasıyla doldurur ve 60 + 100 + 80 = 240 ile optimali bulur",
+   "sorun": "240'ın optimal olduğu söyleniyor, gösterilmiyor; 80'in nereden geldiği de yazmıyor. Yazının ana aracı olan değiş tokuş burada hem kesirli hâlin neden çalıştığını hem 0/1 hâlinin neden bozulduğunu açıklardı. Bu bağ kurulmayınca üç bozulma birbirinden kopuk üç olay gibi duruyor.",
+   "kanit": "80 = son 20 birim × 4 (üçüncü eşyanın oranı). Kesirli hâlde çantadaki 1 birimlik düşük oranlı yükü 1 birimlik yüksek oranlıyla değiştirmek değeri artırır (4 yerine 6: +2), bu yüzden oran sırasını bozan her doldurma iyileştirilebilir. 0/1 hâlinde bire bir değişim yok: ilk eşyayı {ikinci, üçüncü} çözümüne sokmak için bütün bir eşya çıkar ve değer 220'den 180'e (220 − 100 + 60) ya da 160'a (220 − 120 + 60) düşer. Hesaplar çalıştırıldı.",
+   "oneri": "İki cümle ekle: \"Eşya bölünebiliyorsa çantadaki bir birimlik düşük oranlı yükü bir birimlik yüksek oranlıyla değiştirebilirsin ve bu hiçbir zaman kaybettirmez. Bölünemiyorsa değiştireceğin şey bir birim değil bütün bir eşyadır: ilk eşyayı 220'lik çözüme sokmaya kalkarsan elinde 180 ya da 160 kalır.\" Böylece üç örnek tek sorunun üç cevabı olur: değiş tokuş nerede kayıplı hâle geliyor?"
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Nerede yanılır",
+   "alinti": "Bölünebilirlik gibi masum görünen bir varsayım, açgözlüyü optimalden düşürüyor.",
+   "sorun": "Cümle ters: bölünebilirlik varken açgözlü optimaldi, onu düşüren bölünebilirliğin kalkması. Paragrafın tek sonuç cümlesi olduğu için okurun aklında kalacak olan da bu.",
+   "kanit": "Yazının kendi sayıları: bölünebilirken 60 + 100 + 80 = 240 ve optimal; bölünemezken kural 160'ta kalıyor, en iyisi 220. \"Mülakatta nasıl görünür\" bölümü doğrusunu yazıyor: kuralı bozan \"bölünebilirliği kaldırmak\".",
+   "oneri": "\"Kuralda tek harf değişmedi; yalnız eşyaların bölünebilmesi kalktı ve açgözlü 160'ta kaldı\" diye düzelt."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Huffman kodları",
+   "alinti": "iki simgeyi tek bir birleşik simgeyle değiştirdiğinde, küçülmüş alfabe için optimal olan ağaç, geri açıldığında özgün alfabe için de optimaldir",
+   "sorun": "Bu hâliyle fazla genel: \"iki simge\" ancak en seyrek ikiyse doğru. Nedeni de yok; büyük ağaçla küçük ağacın maliyeti arasındaki farkın ağaca bağlı olmayan sabit bir sayı olduğu söylenmeden okur optimal altyapıyı kuramaz.",
+   "kanit": "Başka iki simgeyle bozuluyor: A ile S önce birleştirilip gerisi en iyi biçimde kodlanırsa 257 bit çıkıyor, en seyrek ikiyle 240. Sabit fark: x ile y birleşince ikisinin kodu da bir bit kısalır, toplam f_x + f_y kadar düşer. Yazının örneğinde S ile I birleşince kalan alfabenin (34, 25, 15, 12, 14) optimali 226 bit, 226 + 14 = 240. Aynı hesap bütün birleştirmelere uygulanınca toplam bit, birleştirme toplamlarının toplamı oluyor: 14 + 26 + 40 + 60 + 100 = 240. Bu beş sayı Şekil 2'nin iç düğümlerinde zaten yazılı.",
+   "oneri": "\"En seyrek iki simgeyi\" diye yaz ve ekle: \"Birleştirmek ikisinin kodunu birer bit kısaltır; toplam, bu ikisinin kardeş olduğu her ağaçta aynı miktarda, f_x + f_y kadar düşer. Fark ağaca bağlı olmadığı için küçük alfabenin en iyi ağacı, açıldığında bu ağaçların da en iyisidir; en seyrek ikisinin kardeş olduğu bir optimal ağaç bulunduğunu az önce gördüğümüz için hepsinin en iyisidir.\" Ardından 14 + 26 + 40 + 60 + 100 = 240 denetimini Şekil 2'den okut: her birleştirme kendi toplamı kadar bite mal olur, küçük toplamlardan başlamanın sezgisi de budur (sezgidir, ispat değiş tokuştur)."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Üç ispat kalıbı",
+   "alinti": "açgözlünün r'inci seçtiği isteğin bitiş zamanının, herhangi bir çözümün r'inci isteğinin bitiş zamanından küçük ya da eşit olduğu",
+   "sorun": "Kalıp \"geride değil\" demekle bitiyor. Asıl gereken sonuç, yani açgözlünün en az ötekiler kadar istek seçtiği çıkarılmıyor; iddianın kendisi de ispatsız. Üç kalıp yan yana dizilince okur hepsinin birlikte gerektiğini sanabilir; oysa değişim argümanı ile kes ve yapıştır aynı ispatın iki parçası, önde kalır ise onların yerine geçen ikinci bir ispattır.",
+   "kanit": "Eksik iki adım: (1) f(i_r) ≤ f(j_r) ise j_(r+1) açgözlünün elinde de vardır, açgözlü en erken biteni aldığı için sıradaki seçim de geride kalmaz. (2) Öteki çözümde bir istek fazla olsaydı o istek açgözlünün son isteğinden sonra başlardı ve açgözlü durmazdı. Cornell CS 482 notu ispatı bu iki adımla veriyor (https://www.cs.cornell.edu/courses/cs482/2005su/handouts/greedy_ahead.pdf, s. 1–2, 23.12.2026). Sayıyla denendi: 3.000 rastgele örnekte 100.851 bağdaşan küme, ihlal yok. Bu kalıbın kaynağı yazının kaynakçasında yok.",
+   "oneri": "İki adımı ekle ve kalıbın yerini söyle: \"Bu, yukarıdaki sonuca değiş tokuş yapmadan varan ikinci bir yoldur.\" Kaynakçaya Cornell notunu ya da Kleinberg ve Tardos'u ekle."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Mülakatta nasıl görünür",
+   "alinti": "doğru problemde açgözlü tam olarak optimaldir, üstelik çoğu zaman en hızlı çözümdür",
+   "sorun": "Yazıda hiçbir algoritmanın çalışma süresi yok; hız yalnız iddia ediliyor. Algoritma sorularında doğruluğun yanında süre de istenebilir; okurun bu yazıdan verecek cevabı yok. \"Seç, bağdaşmayanları ele, kalanla tekrarla\" iskeletini harfiyen kodlayan da her turda bütün listeyi tarar ve n² adım harcar.",
+   "kanit": "Yazıda O( ve Θ( gösterimi hiç geçmiyor (arandı). Aralık çizelgeleme: bitişe göre sırala, son seçilenin bitişini tut, ondan önce başlamayanı al; sıralama O(n log n), tarama O(n) (Kleinberg ve Tardos slaytları aynı sonucu veriyor, https://www.cs.princeton.edu/~wayne/kleinberg-tardos/pdf/04GreedyAlgorithmsI.pdf). Tek geçişli program 35.503 örnekte kaba kuvvetle karşılaştırıldı, uyuşmazlık yok. Huffman: R simge için R − 1 birleştirme, her birinde iki `en_küçüğü_al` ve bir `ekle`; toplam O(R log R).",
+   "oneri": "İspatın ardından dört beş satırlık sözde kod koy (serinin biçimi BOUN 19 ve 22'de): istekleri bitişe göre sırala; son = −∞; her istek için başlangıcı son'dan küçük değilse seç ve son'u onun bitişi yap. Elemenin neden ayrı bir iş olmadığını da söyle: çakışanlar sırası gelince kendiliğinden atlanır. Huffman paragrafındaki öncelik kuyruğu cümlesine O(R log R)'yi ekle; \"çoğu zaman en hızlı\" yerine bu iki süreyi yaz."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "orta",
+   "yer": "Mülakatta nasıl görünür",
+   "alinti": "Açgözlü bir çözüm önerdiğinde beklenen sıra sabittir. … karşı örnek arayayım\" de ve arayışı sesli yap.",
+   "sorun": "Bölüm, adayın karşısında dinleyen biri olduğunu varsayıyor: sırayla söyle, arayışı sesli yap, takip zincirine cevap ver. Yüksek lisans sınavı artık yazılı; kâğıtta \"emin değilim, arıyorum\" cümlesinin yerini ispat ya da karşı örnek tutar.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (23.12.2026, ham HTML): \"All applicants are required to take the written scientific examination.\" Toplam 12 soru, 6'sı çözülüyor: 3 zorunlu programlama, 3 seçmeli; Data Structures and Algorithms ileri bilgisayar bilimi sorularının (6 soru) konularından biri. Sayfada sözlü mülakat geçmiyor. Doktorada yazılıyı geçen sözlüye giriyor (görev notundaki durum).",
+   "oneri": "Bölümün kabaca dörtte üçü yaşar, çünkü anlattığı konuşma değil çözüm yazma sırası. Kalsın: (1) kuralı tek cümlede yaz, sonra ya ispatla ya karşı örnek ver; ispatsız iddia cevap sayılmaz. (2) Takip zinciri, bir sorunun şıkları olarak: neden en erken biten, ispatın hangi adımı açgözlü seçim özelliği, ağırlık gelirse ne olur. Üçüncü şıkta iki istekli karşı örnek yazılmalı. (3) Dört tipik hata, olduğu gibi. Çıksın: \"sesli yap\", \"emin değilim\" kalıbı, \"demek yeter\". Eklensin: çalışma süresi. İngilizce terim satırı kısalsın. Başlığı değiştirmek seri çapında bir karar; ana oturum 41 yazıda birlikte ele almalı."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "orta",
+   "yer": "Neden çalışır (Sesli anlat kutusu)",
+   "alinti": "Bir açgözlü algoritmanın optimal olduğunu nasıl ispatlarsın? Doksan saniye.",
+   "sorun": "Doksan saniyelik sözlü cevap bugünün yüksek lisans sınavında yok. Kutu ayrıca ispatı üçüncü kez anlatıyor; ana ispatta olmayan tek adımı kes ve yapıştır, o da \"Üç ispat kalıbı\" bölümünde yeniden geçiyor.",
+   "kanit": "Yüksek lisans sayfası (https://cmpe.bogazici.edu.tr/graduate/ms-program/, 23.12.2026, ham HTML) bütün adaylardan yazılı bilimsel sınav istiyor; sayfada sözlü mülakat geçmiyor. İspatın öbür iki anlatımı: \"En erken biten kuralı için ispat şöyle yürür\" paragrafları ve döngü değişmezi okuması.",
+   "oneri": "Kutuyu kaldır; kes ve yapıştır cümlesini ana ispattaki yerine taşı (optimal altyapı bulgusu). Doktora adayının aynı iskeleti sözlü de kullanabileceği söylenecekse bunu serinin ilk yazısı bir kez söylesin."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "orta",
+   "yer": "Kaynakça",
+   "alinti": "ifadesini içerir; bu makalenin resmî dayanağı odur",
+   "sorun": "CMPE300 bölümün kendi dersi, yüksek lisans sınavının konu listesi değil. Sınav sayfası konuyu artık \"Data Structures and Algorithms\" diye veriyor ve CMPE250'nin kaydına bağlıyor. Okur, açgözlünün sınavdaki yerini yanlış belgeden öğreniyor.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ konu listesindeki bağlantı https://registration.bogazici.edu.tr/ais/course/1336. O sayfanın okuduğu açık kayıt (https://registration.bogazici.edu.tr/backend/api/dersler/syllabus/1336, 23.12.2026): CMPE250 Data Structures & Algorithms, 2026/2027-1; içerik satırı \"algoritma tasarım teknikleri\" ile bitiyor; ders kitabı Weiss, Data Structures and Algorithm Analysis in Java, 3. baskı; kaydın durumu \"TASLAK\". Haftalık planda açgözlü ayrı bir hafta değil; 12. hafta kapsayan ağaç, 13. hafta en kısa yol algoritmaları. Kitabın içindekiler listesinde 10. bölüm algoritma tasarım teknikleri, 10.1 açgözlü algoritmalar: bir çizelgeleme problemi ve Huffman kodları (https://www.pearson.com/en-us/subject-catalog/p/data-structures-and-algorithm-analysis-in-java/P200000003475). CMPE300 ders çıktısındaki \"greedy\" ifadesi hâlâ yerinde (https://cmpe.bogazici.edu.tr/courses/cmpe300/).",
+   "oneri": "Dayanağı ikiye ayır: sınav kapsamı için yüksek lisans sayfası ile CMPE250 kaydı (içerikte algoritma tasarım teknikleri, kitapta 10.1), dersin işlendiği yer için CMPE300. \"Sınavda açgözlü çıkar\" deme; sayfa yalnız konu adını veriyor. Aynı kayıt serinin veri yapıları ve algoritma yazılarının hepsi için dayanak; ana oturuma bildir."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "İleriye bakmayan algoritma",
+   "alinti": "mülakatta bir problem duyduğunda akla ilk gelen çözüm çoğu zaman açgözlüdür ve çoğu zaman yanlıştır",
+   "sorun": "Sözlü mülakatı bugünün sınavı gibi anlatıyor; ayrıca ölçülmemiş iki sıklık iddiası taşıyor (\"çoğu zaman … çoğu zaman\").",
+   "kanit": "Yüksek lisans sayfası (https://cmpe.bogazici.edu.tr/graduate/ms-program/, 23.12.2026, ham HTML) bütün adaylardan yazılı bilimsel sınav istiyor; sayfada sözlü mülakat geçmiyor. Sıklık iddiasının yazıda da kaynakçasında da dayanağı yok.",
+   "oneri": "İddiayı yazının kendi örneğine yasla: \"Bir problemi okurken akla açgözlü bir kural getirmek kolaydır, doğru olduğunu görmek değil. Aşağıdaki dört makul kuralın üçü yanlış.\""
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Neden çalışır: iki özellik ve bir değişim",
+   "alinti": "Açgözlü bir kuralın doğru olması iki özelliğe bağlıdır ve ikisinin adı mülakatta beklenir.",
+   "sorun": "Adları, işe yaradıkları için değil sorulacakları için öğretiyor; dayandığı sözlü mülakat da yüksek lisansta kalktı.",
+   "kanit": "Yüksek lisans sayfası (https://cmpe.bogazici.edu.tr/graduate/ms-program/, 23.12.2026, ham HTML) bütün adaylardan yazılı bilimsel sınav istiyor; sayfada sözlü mülakat geçmiyor.",
+   "oneri": "\"İspat iki parçadır\" de ve her adı işiyle ver: açgözlü seçim özelliği ilk adımı güvenceye alır, optimal altyapı aynı akıl yürütmeyi kalan problemde yinelemene izin verir."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Neden çalışır: iki özellik ve bir değişim",
+   "alinti": "bu okuma mülakatta çok işe yarar",
+   "sorun": "Okumanın değeri mülakata bağlanıyor; asıl değeri (aynı ispatı ara durumların hepsi için tek cümlede tutmak) söylenmiyor.",
+   "kanit": "Yüksek lisans sayfası (https://cmpe.bogazici.edu.tr/graduate/ms-program/, 23.12.2026, ham HTML) bütün adaylardan yazılı bilimsel sınav istiyor; sayfada sözlü mülakat geçmiyor.",
+   "oneri": "\"Bu okuma ispatı kısaltır: her adımda tek bir cümlenin doğru kaldığını denetlersin\" diye yaz."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Nerede yanılır",
+   "alinti": "Mülakatta \"açgözlü yaparım\" demek yetmez; \"şu yapı sağlandığı için açgözlü doğru\"",
+   "sorun": "Sözlü cevap varsayımı. Söylediği şey (gerekçesiz açgözlü iddiası cevap değildir) yazılı sınavda da geçerli.",
+   "kanit": "Yüksek lisans sayfası (https://cmpe.bogazici.edu.tr/graduate/ms-program/, 23.12.2026, ham HTML) bütün adaylardan yazılı bilimsel sınav istiyor; sayfada sözlü mülakat geçmiyor.",
+   "oneri": "\"Cevap kâğıdına 'açgözlü yapılır' yazmak yetmez; ya ispatı ya karşı örneği gerekir\" diye çevir."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Huffman kodları",
+   "alinti": "Bir incelik mülakatta güzel bir takip sorusudur",
+   "sorun": "İnceliği sınav sorusu diye tanıtıyor, neden önemli olduğunu söylemiyor.",
+   "kanit": "Yüksek lisans sayfası (https://cmpe.bogazici.edu.tr/graduate/ms-program/, 23.12.2026, ham HTML) bütün adaylardan yazılı bilimsel sınav istiyor; sayfada sözlü mülakat geçmiyor.",
+   "oneri": "Doğrudan fikirle başla: \"Ters yön doğru değildir: Huffman'ın kodu optimaldir ama her optimal kod Huffman'dan çıkmaz.\" Bunu ispattaki \"bir optimal çözüm vardır\" sözüne bağla: ispat, kuralın seçiminin her optimal çözümde değil en az birinde bulunduğunu söylüyordu; bu örnek nedenini gösteriyor."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Mülakatta nasıl görünür",
+   "alinti": "Takip zinciri çoğu zaman problemi bir adım değiştirerek gelir",
+   "sorun": "Karşıda soru soran biri olduğunu varsayıyor; ayrıca \"çoğu zaman\" için dayanak yok.",
+   "kanit": "Yüksek lisans sayfası (https://cmpe.bogazici.edu.tr/graduate/ms-program/, 23.12.2026, ham HTML) bütün adaylardan yazılı bilimsel sınav istiyor; sayfada sözlü mülakat geçmiyor.",
+   "oneri": "Aynı üç soruyu tek bir yazılı sorunun a, b, c şıkları olarak ver ve üçüncüsünün cevabını sayıyla yaz: [0, 2] ağırlık 1 ile [1, 5] ağırlık 10'da kural 1'de kalır, en iyisi 10'dur."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Sırada ne var",
+   "alinti": "Doğal bir takip sorusu da orada karşımıza çıkacak",
+   "sorun": "Sıradaki yazıyı yine sözlü takip sorusuyla bağlıyor.",
+   "kanit": "Yüksek lisans sayfası (https://cmpe.bogazici.edu.tr/graduate/ms-program/, 23.12.2026, ham HTML) bütün adaylardan yazılı bilimsel sınav istiyor; sayfada sözlü mülakat geçmiyor.",
+   "oneri": "Cümleyi çıkar; kapanışı açık kalan ağırlıklı çizelgeleme sorusu bitirsin."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Aralık çizelgeleme: dört kural, üç yanlış",
+   "alinti": "Kanonik problem şu: elimizde tek bir kaynak var",
+   "sorun": "Aynı sözcük aşağıda teknik bir terim oluyor (kanonik para sistemi). Burada \"klasik örnek\" anlamında kullanılması okuru iki yer arasında olmayan bir bağ aramaya iter.",
+   "kanit": "Yazıda iki kullanım var: \"Kanonik problem\" ve \"kanonik (canonical) para sistemi\"; ikincisinin tanımı \"açgözlünün her tutarda doğru çalıştığı sistem\".",
+   "oneri": "\"Klasik problem şu\" de, \"kanonik\"i para sistemine bırak."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Aralık çizelgeleme: dört kural, üç yanlış",
+   "alinti": "Dört makul aday var ve mühendislik sezgisi üçünü de doğrular gibi durur.",
+   "sorun": "\"Üçünü de\" hangi üçü? Yanlış çıkacak olanlar kastediliyor ama okur bunu bölümü bitirmeden bilemez.",
+   "kanit": "Cümleden önce hiçbir kural sayılmadı; \"üç\" yalnız bölüm başlığında geçiyor.",
+   "oneri": "\"Dördü de makul görünüyor, üçü yanlış\" de."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "dusuk",
+   "yer": "Aralık çizelgeleme: dört kural, üç yanlış",
+   "alinti": "o da [6, 10] ile [12, 16] isteklerini birden öldürür ve toplam 3'te kalır",
+   "sorun": "Neden 3? Ortadaki seçildikten sonra iki yandan kaçar istek alınabileceği söylenmiyor.",
+   "kanit": "Ortadakinden sonra solda [0, 4], [2, 7], [3, 8], [1, 9], sağda [18, 22], [14, 19], [15, 20], [13, 21] kalıyor. Her yandaki dört istek kendi aralarında ikişer ikişer çakışıyor (denetlendi), her yandan bir tane alınır: 1 + 1 + 1 = 3. Eşitlikler nasıl kırılırsa kırılsın sonuç 3.",
+   "oneri": "Bir cümle ekle: \"Solda kalan dört istek birbiriyle çakışıyor, sağdaki dört de öyle; her yandan bir tane alınır.\""
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "dusuk",
+   "yer": "Aralık çizelgeleme: dört kural, üç yanlış",
+   "alinti": "Oysa [1, 2], [3, 4], [5, 6] birlikte alınabilirdi: optimal 3.",
+   "sorun": "Yazının en çok kullandığı sözcük hiç açıklanmıyor; ilk geçtiği yerde bir sayının adı gibi duruyor. İspat için gereken ayrıntı, yani en iyi çözümün birden çok olabileceği, ancak Huffman bölümünün sonunda söyleniyor.",
+   "kanit": "Önceki yazılarda sözcük iki kez geçiyor: BOUN 15'te \"asimptotik olarak optimal\" (başka anlamda) ve BOUN 20'nin kapanışında, açıklamasız. Bu yazıda \"Optimal çözüm tek değildir\" cümlesi Huffman'ın ikinci örneğinde.",
+   "oneri": "İlk geçtiği yerde \"alınabilecek en çok istek, yani optimal, 3\" de. Açgözlü seçim özelliğinin tanımına da şunu ekle: \"En iyi çözüm birden çok olabilir; kuralın seçimini içeren bir tanesinin bulunması yeter.\""
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Neden çalışır: iki özellik ve bir değişim",
+   "alinti": "aksi hâlde ikinci adımın tanımıyla çelişki çıkar",
+   "sorun": "\"İkinci adım\" iki bölüm önce numarasız verilen iskeletin ortadaki parçası; okur hangi adım olduğunu bulamaz. Cümlenin ilk yarısı gerekçeyi zaten veriyor.",
+   "kanit": "Kaynak notta iskelet numaralı bir liste ve ispat ikinci maddeye gönderme yapıyor (https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/ff2a7015ff913fc01f0381d8f5126a9a_MIT6_046JS15_lec01.pdf, s. 2–3); yazıda liste düz cümleye çevrilmiş, gönderme kalmış.",
+   "oneri": "Noktalı virgülden sonrasını sil."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Neden çalışır: iki özellik ve bir değişim",
+   "alinti": "tek bir istek yeterliyse açgözlü de bir istek seçer",
+   "sorun": "\"Yeterli\" burada bir ihtiyacı karşılamak gibi okunuyor; kastedilen, en büyük bağdaşan kümenin tek istekli olması. Hangi isteğin seçildiğinin neden önemli olmadığı da belli değil.",
+   "kanit": "Kaynak notta taban durumu şu: en iyisi bir istekse hangisi seçilirse seçilsin olur (https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/ff2a7015ff913fc01f0381d8f5126a9a_MIT6_046JS15_lec01.pdf, Sav 2). Açgözlü boş olmayan listeden bir istek seçer; ikinciyi seçemez, çünkü iki bağdaşan istek yok.",
+   "oneri": "\"En büyük bağdaşan küme tek istekliyse hangi isteği seçsen en iyisidir; açgözlü de bir tane seçer\" de."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "dusuk",
+   "yer": "Neden çalışır: iki özellik ve bir değişim",
+   "alinti": "Yeni küme hâlâ bağdaşır, çünkü i₁ daha erken bittiği için j₂ ve sonrasındaki hiçbir istekle çakışmaz",
+   "sorun": "İspatın tek gerçek adımı bu ve eşitsizlik zinciri yazılmamış. \"Daha erken\" de tam değil: ikisi aynı anda bitebilir, hatta i₁ ile j₁ aynı istek olabilir. Optimal çözümün bitiş sırasıyla dizildiği yalnız \"sırasıyla\" sözcüğüne kalmış.",
+   "kanit": "Gereken zincir: f(i₁) ≤ f(j₁) ≤ s(j₂). İlk eşitsizlik kuraldan, ikincisi j₁ ile j₂'nin bağdaşmasından ve j₁'in önce gelmesinden.",
+   "oneri": "\"Optimal çözüm, zaman sırasına dizilmiş j₁, j₂, …, j_{k+1} olsun\" de ve zinciri yaz: \"f(i₁) ≤ f(j₁) ≤ s(j₂), yani i₁ en geç j₂ başlarken bitmiştir.\" Okur ispatı bu satırdan yeniden kurabilir."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "dusuk",
+   "yer": "Neden çalışır: iki özellik ve bir değişim",
+   "alinti": "i₁ seçildikten sonra elde kalan alt problem, başlangıcı f(i₁)'den erken olmayan isteklerdir.",
+   "sorun": "Bağdaşma iki yönlü tanımlandı; i₁'den önce bitmiş istekler de onunla bağdaşırdı. Neden böyle bir istek kalmadığı söylenmiyor.",
+   "kanit": "i₁ en erken biten olduğu için hiçbir istek f(i₁)'den önce bitmez; s(i₁) daha da önce olduğundan i₁ başlamadan bitmiş istek yoktur. Bağdaşanlar yalnız sonra başlayanlar.",
+   "oneri": "Ekle: \"i₁'den önce biten istek yok, en erken biten zaten o; onunla bağdaşan herkes ondan sonra başlar.\""
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "dusuk",
+   "yer": "Neden çalışır: iki özellik ve bir değişim",
+   "alinti": "Aynı ispatı önceki makalenin diliyle de okuyabilirsin",
+   "sorun": "Döngü değişmezi bir önceki yazıda değil, ondan önceki doğruluk yazısında kuruldu. Göndermeyi izleyen okur başlatma, koruma ve sonuçlanmayı böl ve yönet yazısında bulamaz.",
+   "kanit": "Okuma sırası: 19 \"Doğruluk: Döngü Değişmezleriyle İspat\", 20 \"Böl ve Yönet\", 21 bu yazı. Üç adımın tanımı BOUN 19'da; BOUN 20 değişmezi yalnız kullanıyor.",
+   "oneri": "\"Döngü değişmezleri makalesinin diliyle\" yaz."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "dusuk",
+   "yer": "Neden çalışır: iki özellik ve bir değişim",
+   "alinti": "İkincisi böl-yönetten ve birazdan göreceğimiz dinamik programlamadan tanıdıktır",
+   "sorun": "Okur bu terimle ilk kez karşılaşıyor. Böl ve yönet yazısı ne \"optimal altyapı\" adını ne de fikrini veriyor; henüz okunmamış bir yazıdan \"tanıdık\" olması da mümkün değil.",
+   "kanit": "41 yazı tarandı: \"optimal altyapı\" yalnız 21, 22 ve 23'te geçiyor. BOUN 20'de \"optimal\" sözcüğü bir kez, kapanışta açgözlü için.",
+   "oneri": "\"Bu ikinci özellik sıradaki yazıda da gerekecek; açgözlüyü ayıran birincisidir\" de."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "dusuk",
+   "yer": "Nerede yanılır",
+   "alinti": "her tutar için açgözlünün verdiği para sayısını dinamik programlamayla bulunan en az sayıyla karşılaştırdım",
+   "sorun": "Dinamik programlama burada denetim aracı olarak kullanılıyor ama ne yaptığı bir sonraki yazıda açılıyor; okur karşılaştırmanın neden güvenilir olduğunu göremez.",
+   "kanit": "BOUN 20'de yalnız adı geçiyor (tek cümle), tanım BOUN 22'de.",
+   "oneri": "Para üstü bulgusundaki değiş tokuş gerekçesi konunca cümleye gerek kalmaz; kalacaksa \"bütün olasılıklara bakan bir programla bulunan en az sayıyla\" de."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "dusuk",
+   "yer": "Huffman kodları",
+   "alinti": "R simgelik bir alfabe için simge başına ⌈lg R⌉ bit harcar",
+   "sorun": "lg'nin iki tabanlı logaritma, ⌈ ⌉ işaretinin yukarı yuvarlama olduğu serinin önceki yazılarında söylenmiyor; neden bu kadar bit gerektiği de yazmıyor.",
+   "kanit": "lg yazımı metinde ilk kez BOUN 19'da açıklamasız geçiyor, BOUN 11–13 log₂ yazıyor. Gerekçe: b bitle en çok 2^b farklı sözcük yazılır; 2 bit 4 simgeye yeter, altı simge için 3 bit gerekir (4 < 6 ≤ 8).",
+   "oneri": "Önce sayıyı söyle: \"İki bitle dört, üç bitle sekiz farklı sözcük yazılır; altı simge için üç bit gerekir.\" Simgeli yazımı ardından ver: \"genel olarak log₂ R'nin yukarı yuvarlanmışı, ⌈log₂ R⌉\"."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "dusuk",
+   "yer": "Huffman kodları",
+   "alinti": "Önek-serbest bir kod, yaprakları simgeler olan bir ikili ağaçtır",
+   "sorun": "İki bağ atlanmış: önek-serbestlik çözmeyi neden belirsizlikten kurtarır ve simgeler neden yalnız yapraklara düşer. Okur ağaca neden geçtiğimizi göremez.",
+   "kanit": "Yazının kendi kötü kümesi {01, 10, 0010, 1010} ile 1010 dizisi iki türlü çözülüyor: 10 ve 10 ya da 1010 (çalıştırıldı). Bir simge iç düğümde olsaydı yolu, altındaki simgelerin kodunun öneki olurdu; önek-serbest olmak bu yüzden simgelerin yaprakta olmasıyla aynı şeydir.",
+   "oneri": "Tanımın ardına \"1010 gelirse 10, 10 mu yoksa 1010 mu bilemezsin\" örneğini, ağaç cümlesine \"iç düğümdeki bir simgenin kodu altındakilerin öneki olurdu\" gerekçesini ekle. Çözme işini de söyle: kökten in, yaprağa varınca simgeyi yaz, köke dön."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "dusuk",
+   "yer": "Huffman kodları",
+   "alinti": "Algoritmayı 1950'de, MIT'de öğrenciyken David Huffman bulmuştur.",
+   "sorun": "Yıl, yazının kaynağındaki ders sayfasından alınmış ama buluşa daha yakın kaynaklar 1951 diyor. Cümle fikre de bir şey eklemiyor.",
+   "kanit": "Scientific American portresi, Eylül 1991 (https://www.huffmancoding.com/my-uncle/scientific-american): dönem ödevi 1951'de, hocası Robert Fano. Makalenin tıpkıbasımı (https://www.ias.ac.in/article/fulltext/reso/011/02/0091-0099): elyazmasının alındığı tarih 6 Aralık 1951, yayım Proceedings of the IRE 40(9), Eylül 1952. algs4 sayfası 1950 yazıyor ve kaynak göstermiyor (https://algs4.cs.princeton.edu/55compression/). Hepsine 23.12.2026'da bakıldı.",
+   "oneri": "Cümleyi çıkar. Kalacaksa işe yarayan hâliyle yaz: \"Huffman bunu 1951'de, hocası Fano'nun verdiği dönem ödevinde buldu. Fano ile Shannon kodu kökten yapraklara doğru bölüyordu; o, yapraklardan köke doğru birleştirdi.\" Böylece yukarıdan aşağı yöntemin paragrafına bağlanır. Kaynakçadaki \"1950'de\" ifadesini de düzelt."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "dusuk",
+   "yer": "Huffman kodları",
+   "alinti": "Shannon ve Fano'nun önerdiği yöntemdir ve optimal değildir",
+   "sorun": "Yöntemin neden yetmediği gösterilmiyor; bu yüzden ardından gelen \"Huffman'ı çalıştıran şey aşağıdan yukarıya sıradır\" cümlesi de havada kalıyor.",
+   "kanit": "15, 7, 6, 6, 5 frekanslarında sıralı listeyi en eşit yerden bölmek 89 bit, Huffman 87 bit verir: yarıları eşitlemek için ilk bölme 15'i 7 ile aynı yana koyar ve ona 2 bit düşer, Huffman ona 1 bit bırakır. Kaynaktaki alıştırmanın kümesinde (32, 25, 20, 18, 5) tam 50–50 bölme 225, Huffman 223 bit (https://algs4.cs.princeton.edu/55compression/). Adlandırma: Shannon 1948, 9. kısım ikiye bölmeyi Fano'nun yöntemi olarak anlatıyor ve kendi yönteminin küçük farklar dışında aynı kapıya çıktığını söylüyor (https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf).",
+   "oneri": "Tek örnek yeter: \"15, 7, 6, 6, 5 için eşit bölme 89, Huffman 87 bit verir; bölme, yarıları eşitlemek uğruna en sık simgeye bir bit fazla harcar.\" Yöntemi \"Shannon–Fano adıyla bilinen\" diye an. Yer darsa paragraf bu iki cümleye insin."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "dusuk",
+   "yer": "Huffman kodları",
+   "alinti": "Kazanç %20 ve simge başına ortalama uzunluk 2,40 bittir.",
+   "sorun": "240 bit yalnız gövde. Alıcının çözebilmesi için kod tablosu da gitmeli; yüz simgelik bir metinde bu, kazancın yarısını yiyor. Optimalliğin sınırı da söylenmiyor: Huffman bir simgeye en az 1 bit verir.",
+   "kanit": "Kaynaktaki alıştırma (https://algs4.cs.princeton.edu/55compression/): N simgelik kodu göndermek 2N − 1 + N⌈log₂ N⌉ bit ister. N = 6 için 29 bit; toplam 269, 300'e göre kazanç %10,3. En az 1 bit sınırı: olasılıkları 0,99 ve 0,01 olan iki simgede Huffman simge başına 1 bit harcar, entropi 0,081 bit (hesaplandı).",
+   "oneri": "Bir cümle ekle: \"Bu hesap kod tablosunu saymıyor; onu da göndermek burada 29 bit eder ve kazancı %10'a indirir, metin uzadıkça bu bedel önemsizleşir.\" İstersen optimalliğin sınırını da koy: simgeye tam sayıda bit veren önek-serbest kodlar içinde en iyisi."
+  },
+  {
+   "tur": "kaynaksiz_iddia",
+   "onem": "dusuk",
+   "yer": "Kaynakça",
+   "alinti": "Lecture 16: Greedy Algorithms (and Graphs)",
+   "sorun": "Bağlantı açılmıyor ve dersin adı yanlış yazılmış.",
+   "kanit": "https://ocw.mit.edu/courses/6-046j-introduction-to-algorithms-sma-5503-fall-2005/pages/lecture-notes/ 23.12.2026'da üç denemede 404. Dersin sayfası çalışıyor (https://ocw.mit.edu/courses/6-046j-introduction-to-algorithms-sma-5503-fall-2005/resources/lecture-16-greedy-algorithms-minimum-spanning-trees/, 200) ve adı \"Lecture 16: Greedy Algorithms, Minimum Spanning Trees\".",
+   "oneri": "Adı ve bağlantıyı değiştir. Aynı ölü bağlantı BOUN 20 ve BOUN 23'ün kaynakçasında da var; ana oturuma bildir."
+  }
+ ],
+ "hesaplar": [
+  {
+   "alinti": "Kural en erken başlayan [0, 10] isteğini alır, kalan üçü de onunla çakıştığı için eler ve 1 istek çizelgeler.",
+   "yeniden": "[1, 2], [3, 4], [5, 6] bütünüyle [0, 10] içinde. Açgözlü 1, bütün alt kümeler tarandı: optimal 3 ve tek.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "kural iki birimlik [4, 6] isteğini seçer, o da hem [0, 5] hem [5, 10] ile çakıştığı için ikisini birden eler ve 1 istek kalır",
+   "yeniden": "Süreler 5, 2, 5. [4, 6] ikisiyle de çakışıyor; [0, 5] ile [5, 10] bağdaşıyor (5 ≤ 5). Açgözlü 1, optimal 2.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "ortadaki isteğin yalnızca 2 çakışması vardır — geri kalan her isteğin 3 ya da 4 çakışması var",
+   "yeniden": "[0, 4] ve [18, 22]: 3; [9, 13]: 2; geri kalan sekizi: 4.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "o da [6, 10] ile [12, 16] isteklerini birden öldürür ve toplam 3'te kalır. Oysa baştaki dördü birlikte alınabilirdi: optimal 4.",
+   "yeniden": "Kural her eşitlik kırılışında 3 veriyor; optimal 4 ve tek ([0, 4], [6, 10], [12, 16], [18, 22]).",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "1, 5, 10, 25 ve 50 kuruşluk paralarla açgözlü seçimin 5.000 kuruşa kadar her tutarda optimal olduğunu kaba kuvvetle kendim denetledim",
+   "yeniden": "1'den 5.000'e her tutar yeniden hesaplandı, uyuşmazlık yok. 100 ve 500 eklenince de yok.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "en küçüğünün en büyük iki paranın toplamından, burada 50 + 25 = 75'ten küçük olduğunu ispatlamıştır",
+   "yeniden": "50 + 25 = 75. Sınır ayrıca 1.456 küçük para sisteminde denendi: bozulan her sistemde en küçük bozulan tutar en büyük iki paranın toplamından küçük, ihlal yok.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "6 birim için açgözlü 4 + 1 + 1 verirdi — üç para; oysa 3 + 3 iki parayla ödüyor",
+   "yeniden": "Açgözlü 3, en az 2. Bu sistemde bozulan en küçük tutar 6.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Değer/ağırlık oranları sırasıyla 6, 5 ve 4.",
+   "yeniden": "60/10 = 6; 100/20 = 5; 120/30 = 4.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "açgözlü oran sırasıyla doldurur ve 60 + 100 + 80 = 240 ile optimali bulur",
+   "yeniden": "Son 20 birim üçüncü eşyadan: 120 × 20/30 = 80. Toplam 240 ve kesirli hâlin optimali.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "aynı kural önce iki eşyayı alır, kalan 20 birime üçüncü sığmaz ve 160'ta kalır",
+   "yeniden": "10 + 20 = 30 ağırlık, 60 + 100 = 160 değer; kalan 20 birim, üçüncü eşya 30.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "ikinci ile üçüncü eşyayı almak tam 50 ağırlık ve 220 değer verir",
+   "yeniden": "20 + 30 = 50; 100 + 120 = 220. Sekiz alt küme tarandı, optimal 220.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "{01, 10, 0010, 1111} önek-serbesttir, {01, 10, 0010, 1010} değildir çünkü 10, 1010'un önekidir",
+   "yeniden": "Bütün çiftler denetlendi: ilk kümede önek yok, ikincide 10 ile 1010. 1010 dizisi ikinci kümeyle iki türlü çözülüyor.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "önce S (5) ile I (9) birleşir ve 14 olur; sonra R (12) ile bu 14 birleşir ve 26 olur",
+   "yeniden": "Öncelik kuyruğuyla yürütüldü: 14, 26, 40 (15 + 25), 60 (26 + 34), 100. Hiçbir adımda eşitlik yok; metindeki sıra bu.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Ortaya çıkan kodlar N = 00, E = 01, A = 11, R = 100, S = 1010, I = 1011'dir.",
+   "yeniden": "Sol 0, sağ 1 ile ağaçtan okundu; Şekil 2'deki tablo ve ağaçla aynı, önek-serbest.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "34·2 + 25·2 + 15·2 + 12·3 + 9·4 + 5·4 = 68 + 50 + 30 + 36 + 36 + 20 = 240 bit",
+   "yeniden": "68 + 50 + 30 + 36 + 36 + 20 = 240. Çapraz denetim: 14 + 26 + 40 + 60 + 100 = 240.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "sabit uzunluklu kod ⌈lg 6⌉ = 3 bit ister, yani 300 bit. Kazanç %20 ve simge başına ortalama uzunluk 2,40 bittir.",
+   "yeniden": "4 < 6 ≤ 8 olduğu için 3 bit; 100 × 3 = 300; (300 − 240)/300 = %20; 240/100 = 2,40. Entropi 2,3355 bit, yani sınırın üstünde.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "A = 00, B = 01, C = 100, D = 101, E = 110, F = 111 kodu da tam 250 bit harcar",
+   "yeniden": "(26 + 24) × 2 + (14 + 13 + 12 + 11) × 3 = 100 + 150 = 250; Huffman da 250.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "önce E + F = 23, sonra C + D = 27, sonra 23 + B = 47, sonra 27 + A = 53",
+   "yeniden": "Yürütüldü: 23, 27, 47, 53, 100; toplam 250. Hiçbir adımda eşitlik yok, bu yüzden A ile B her Huffman ağacında kökün iki ayrı yanında.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Yukarıdaki üç yanlış kuralın karşı örnekleri de üç, dört ya da on bir istekle kurulmuştu.",
+   "yeniden": "En erken başlayan 4, en kısa süren 3, en az çakışan 11 istek. Sayılar doğru, ama 11 istek cümlenin savunduğu \"üç dört elemanlı\" tavsiyeyi desteklemiyor.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "naif Fibonacci özyinelemesi, aynı alt problemi milyonlarca kez çözüyordu",
+   "yeniden": "Hangi n olduğuna bağlı. F(40) hesaplanırken F(2) 63.245.986 kez, F(15) 121.393 kez hesaplanıyor. BOUN 20'nin verdiği sayılar: F(30) için F(15) 987 kez, F(40) için toplam 331.160.281 çağrı.",
+   "sonuc": "belirsiz"
+  }
+ ],
+ "iddialar": [
+  {
+   "alinti": "Açgözlü (greedy) algoritma, ileriye bakmadan çalışan miyop bir algoritmadır.",
+   "kaynak": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/ff2a7015ff913fc01f0381d8f5126a9a_MIT6_046JS15_lec01.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "S. 2'deki tanımın karşılığı: girdiyi parça parça işleyen, ileriye bakmayan, miyop algoritma. Üç satırlık iskelet aynı sayfada ama aralık çizelgeleme başlığının altında. 23.12.2026."
+  },
+  {
+   "alinti": "dört seçim kuralının denenmesi (en erken başlayan, en kısa süren, en az çakışan — üçü de \"Bad\" olarak işaretli — ve en erken biten)",
+   "kaynak": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/ff2a7015ff913fc01f0381d8f5126a9a_MIT6_046JS15_lec01.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "S. 3: dört kural bu sırayla, ilk üçünün şekli kötü diye işaretli. Üçüncü kuralın şeklinde de 4 + 3 + 1 + 3 = 11 aralık aynı yapıda; yazı buna sayı vermiş. 23.12.2026."
+  },
+  {
+   "alinti": "en erken biten kuralının optimalliğinin k üzerinden tümevarımla ve f(i₁) ≤ f(j₁) değişimiyle ispatı (Sav 2)",
+   "kaynak": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/ff2a7015ff913fc01f0381d8f5126a9a_MIT6_046JS15_lec01.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "S. 3–4: aynı ispat. Kaynak, geri kalan k isteğin alt problem için optimal olduğunu gerekçesiz yazıyor; yazıdaki boşluk buradan geliyor. 23.12.2026."
+  },
+  {
+   "alinti": "ağırlıklı aralık çizelgelemede \"açgözlü algoritma artık çalışmaz\" tespiti ve dinamik programlamaya geçiş",
+   "kaynak": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/ff2a7015ff913fc01f0381d8f5126a9a_MIT6_046JS15_lec01.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "S. 4: ağırlıklı hâlde bu açgözlünün artık çalışmadığı söyleniyor, ardından dinamik programlama başlıyor. Kaynak \"hiçbir kural çalışmaz\" demiyor, örnek de vermiyor. 23.12.2026."
+  },
+  {
+   "alinti": "En erken biten kısa bir istek, çok değerli bir uzun isteği elemeye değmeyebilir; hiçbir basit sıralama kuralı çalışmaz.",
+   "kaynak": "https://www.cs.toronto.edu/~bor/Papers/priority-final.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "S. 7 ve s. 8'deki tablo: ağırlıklar serbestken, önceliği her adımda yeniden belirleyebilen ve kararını geri almayan algoritmaların hiçbiri sabit bir yaklaşıklık oranı tutturamıyor. İddia bu sınıf için doğru; yazı ne sınıfı ne kaynağı veriyor. PDF'in metin katmanı bozuk olduğu için sayfa görüntüsünden okundu. 23.12.2026."
+  },
+  {
+   "alinti": "Kozen ve Zaks açgözlüyü bozan bir tutar varsa en küçüğünün en büyük iki paranın toplamından",
+   "kaynak": "https://www.cs.cornell.edu/~kozen/Papers/change.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "Özet ve ana teorem: bozulan tutar varsa en küçüğü, üçüncü paradan bir fazlası ile en büyük iki paranın toplamı arasında. Kanonik sistemin tanımı da orada. 23.12.2026."
+  },
+  {
+   "alinti": "Theoretical Computer Science, cilt 123, sayı 2, 1994, s. 377–388",
+   "kaynak": "https://doi.org/10.1016/0304-3975%2894%2990134-1",
+   "durum": "dogrulandi",
+   "bulgu": "Crossref kaydı cilt, sayı, yıl ve sayfa aralığını aynen veriyor; DOI 200 dönüyor. 23.12.2026."
+  },
+  {
+   "alinti": "yani hiçbir önek-serbest kodun daha az bit harcamadığı — ispatlanmıştır",
+   "kaynak": "https://algs4.cs.princeton.edu/55compression/",
+   "durum": "dogrulandi",
+   "bulgu": "Property A aynı şeyi söylüyor. Sayfada ispat yok; ispat kitapta ya da Huffman'ın makalesinde. 23.12.2026."
+  },
+  {
+   "alinti": "her optimal önek-serbest kod bir Huffman kodu değildir",
+   "kaynak": "https://algs4.cs.princeton.edu/55compression/",
+   "durum": "dogrulandi",
+   "bulgu": "Alıştırma: 26, 24, 14, 13, 12, 11 frekansları ve yazıdaki kod (üçüncü sütun) aynen veriliyor; gerekçe de aynı: A ile B her Huffman kodunda farklı bitle başlar. 23.12.2026."
+  },
+  {
+   "alinti": "Algoritmayı 1950'de, MIT'de öğrenciyken David Huffman bulmuştur.",
+   "kaynak": "https://www.huffmancoding.com/my-uncle/scientific-american",
+   "durum": "yanlis",
+   "bulgu": "Portre dönem ödevini 1951'e koyuyor. Makalenin elyazması 6 Aralık 1951'de alınmış, Eylül 1952'de basılmış (https://www.ias.ac.in/article/fulltext/reso/011/02/0091-0099). 1950 yalnız https://algs4.cs.princeton.edu/55compression/ sayfasında, kaynaksız. 23.12.2026."
+  },
+  {
+   "alinti": "Shannon ve Fano'nun önerdiği yöntemdir ve optimal değildir",
+   "kaynak": "https://algs4.cs.princeton.edu/55compression/",
+   "durum": "dogrulandi",
+   "bulgu": "Optimal olmadığı alıştırmada bir kümeyle veriliyor; hesapla doğrulandı (225'e karşı 223). Bölme yöntemi Fano'nun; Shannon kendi yönteminin küçük farklar dışında aynı kapıya çıktığını yazıyor (https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf, 9. kısım). 23.12.2026."
+  },
+  {
+   "alinti": "açgözlü algoritmaların \"hallmark\"ının açgözlü seçim özelliği olarak adlandırılması",
+   "kaynak": "https://ocw.mit.edu/courses/6-046j-introduction-to-algorithms-sma-5503-fall-2005/1d8cc61551128f9281fb52ea5c4bff91_FPEMBWg_WlY.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "Ders dökümünde açgözlü seçim özelliği açgözlünün ayırt edici işareti olarak veriliyor. Leiserson hemen ardından bu işaretlerin kesin ölçüt değil sezgisel ipucu olduğunu, açgözlünün nerede çalışacağını söyleyen bir yöntem bulunmadığını da ekliyor; yazı bunu atlıyor. 23.12.2026."
+  },
+  {
+   "alinti": "Lecture 16: Greedy Algorithms (and Graphs)",
+   "kaynak": "https://ocw.mit.edu/courses/6-046j-introduction-to-algorithms-sma-5503-fall-2005/pages/lecture-notes/",
+   "durum": "yanlis",
+   "bulgu": "Verilen bağlantı 404. Dersin adı \"Greedy Algorithms, Minimum Spanning Trees\" ve çalışan sayfası https://ocw.mit.edu/courses/6-046j-introduction-to-algorithms-sma-5503-fall-2005/resources/lecture-16-greedy-algorithms-minimum-spanning-trees/. 23.12.2026."
+  },
+  {
+   "alinti": "Introduction to Algorithms, dördüncü baskı, 15. bölüm (Greedy Algorithms)",
+   "kaynak": "https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/3923/11599-transition-guide.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "Yayıncının üçüncü baskıdan dördüncüye geçiş kılavuzu 15. bölümü Greedy Algorithms diye veriyor. Kitabın ürün sayfası 403 döndü, bölüm metni açılamadı. 23.12.2026."
+  },
+  {
+   "alinti": "\"basic classes of algorithms (comparison-based, recursive, divide-and-conquer, dynamic, greedy, numerical, graph)\" ifadesini içerir",
+   "kaynak": "https://cmpe.bogazici.edu.tr/courses/cmpe300/",
+   "durum": "dogrulandi",
+   "bulgu": "Ders çıktıları arasında aynen duruyor. 23.12.2026."
+  },
+  {
+   "alinti": "ifadesini içerir; bu makalenin resmî dayanağı odur",
+   "kaynak": "https://cmpe.bogazici.edu.tr/graduate/ms-program/",
+   "durum": "eskimis",
+   "bulgu": "Yüksek lisans sınavının konu listesi Data Structures and Algorithms başlığını CMPE250 kaydına bağlıyor (https://registration.bogazici.edu.tr/ais/course/1336); kayıtta içerik algoritma tasarım teknikleriyle bitiyor, kitap Weiss 3. baskı, durum TASLAK (https://registration.bogazici.edu.tr/backend/api/dersler/syllabus/1336). Weiss 10.1 açgözlü algoritmalar (https://www.pearson.com/en-us/subject-catalog/p/data-structures-and-algorithm-analysis-in-java/P200000003475). 23.12.2026."
+  },
+  {
+   "alinti": "Bir açgözlü algoritmanın optimal olduğunu nasıl ispatlarsın? Doksan saniye.",
+   "kaynak": "https://cmpe.bogazici.edu.tr/graduate/ms-program/",
+   "durum": "eskimis",
+   "bulgu": "Sayfa bütün yüksek lisans adaylarından yazılı bilimsel sınav istiyor; 12 sorudan 6'sı çözülüyor. Sözlü mülakat geçmiyor. 23.12.2026."
+  },
+  {
+   "alinti": "akla ilk gelen çözüm çoğu zaman açgözlüdür ve çoğu zaman yanlıştır",
+   "kaynak": "yazıda kaynak gösterilmiyor",
+   "durum": "dogrulanamadi",
+   "bulgu": "İki sıklık iddiası için de ölçüm ya da kaynak yok. Yazının kendi kanıtı daha dar: denenen dört makul kuralın üçü yanlış."
+  },
+  {
+   "alinti": "doğru problemde açgözlü tam olarak optimaldir, üstelik çoğu zaman en hızlı çözümdür",
+   "kaynak": "https://www.cs.princeton.edu/~wayne/kleinberg-tardos/pdf/04GreedyAlgorithmsI.pdf",
+   "durum": "dogrulanamadi",
+   "bulgu": "Slaytlar aralık çizelgelemenin O(n log n) olduğunu söylüyor; \"çoğu zaman en hızlı\" gibi genel bir karşılaştırma yok. Yazıda da hiçbir süre verilmiyor. 23.12.2026."
+  }
+ ],
+ "kaliplar": [
+  {
+   "tur": "giris_hatirlatmasi",
+   "yer": "İleriye bakmayan algoritma",
+   "alinti": "Böl ve yönet bir problemi parçalayarak çözüyordu.",
+   "karar": "kısalsın ve düzelsin",
+   "neden": "Karşılaştırma işe yarıyor ama yanlış kurulmuş (hiç parçalamaz). Bir cümlede doğru fark yeter: böl ve yönet önce parçaları çözer, açgözlü önce seçer."
+  },
+  {
+   "tur": "yapay_merak",
+   "yer": "İleriye bakmayan algoritma",
+   "alinti": "Bu kadar basit olması hem gücü hem tehlikesidir",
+   "karar": "çıksın",
+   "neden": "Boş bir gerilim cümlesi; gücü ve tehlikesi dört kuralda zaten görünüyor."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "İleriye bakmayan algoritma",
+   "alinti": "Bu makalenin işi ayırt etme ölçütünü kurmaktır",
+   "karar": "çıksın",
+   "neden": "BOUN 20'nin kapanışı aynı soruyu aynı sözcüklerle soruyor. Dört kural arka arkaya denenince soru kendiliğinden doğuyor."
+  },
+  {
+   "tur": "kutu",
+   "yer": "Neden çalışır: iki özellik ve bir değişim",
+   "alinti": "Bir açgözlü algoritmanın optimal olduğunu nasıl ispatlarsın? Doksan saniye.",
+   "karar": "çıksın; kes ve yapıştır cümlesi ana ispata taşınsın",
+   "neden": "İspatın üçüncü anlatımı ve sözlü sınav varsayımı. Yeni olan tek adım, ana ispatta eksik olan adım."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Neden çalışır: iki özellik ve bir değişim",
+   "alinti": "Aynı ispatı önceki makalenin diliyle de okuyabilirsin",
+   "karar": "kalsın, iki gerekçeyle tamamlansın",
+   "neden": "Tekrar değil: iki yazıyı bağlayan ve ispatı tek cümleye indiren ikinci bakış. Koruma ve sonuçlanma gerekçelendirilirse kutunun yerini de tutar."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Üç ispat kalıbı",
+   "alinti": "Açgözlü savunmasında tekrar tekrar karşına çıkacak üç kalıp var; üçünü de adıyla bilmek gerekir.",
+   "karar": "kısalsın",
+   "neden": "Duyuru cümlesi. Onun yerine kalıpların ilişkisi söylensin: değişim argümanı ile kes ve yapıştır bir ispatın iki parçası, önde kalır aynı sonuca giden ayrı bir yol."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Üç ispat kalıbı",
+   "alinti": "Bir optimal çözümü al ve açgözlünün seçimini içerecek biçimde değiştir; değişimin çözümü kötüleştirmediğini göster.",
+   "karar": "kısalsın",
+   "neden": "Tanım üçüncü kez veriliyor. Burada ad, kullanıldığı iki yer ve ekstremal argüman bağı kalsın; BOUN 7, 23 ve 41 bu adları anıyor."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Üç ispat kalıbı",
+   "alinti": "Dördüncü bir araç da her zaman elinin altındadır ve çoğu zaman en hızlısıdır: karşı örnek.",
+   "karar": "çıksın, ikinci bölümdeki tavsiyeyle birleşsin",
+   "neden": "Karşı örnek ara tavsiyesi üç bölümde üç kez ve farklı sıralarla veriliyor."
+  },
+  {
+   "tur": "gereksiz_tarihce",
+   "yer": "Huffman kodları",
+   "alinti": "Algoritmayı 1950'de, MIT'de öğrenciyken David Huffman bulmuştur.",
+   "karar": "çıksın ya da Fano karşıtlığının içine taşınsın",
+   "neden": "Yıl yanlış ve tek başına bir şey öğretmiyor. Hocası Fano'nun yukarıdan aşağı, Huffman'ın aşağıdan yukarı çalışması ise fikri açıklıyor."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Mülakatta nasıl görünür",
+   "alinti": "Üçüncü halkanın cevabı hayırdır ve yukarıdaki \"Nerede yanılır\" bölümünde gördük",
+   "karar": "kısalsın",
+   "neden": "Okuru yukarı göndermek yerine iki istekli karşı örneği yazmak yeter."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Mülakatta nasıl görünür",
+   "alinti": "İngilizce karşılıklar hazır olmalıdır: greedy algorithm, greedy-choice property, optimal substructure",
+   "karar": "kısalsın",
+   "neden": "On terimin altısı metinde ilk geçtiği yerde parantezle zaten verildi. Kalan dördü (greedy stays ahead, cut and paste, interval scheduling, fractional knapsack) de öyle verilirse satıra gerek kalmaz; metinde hiç verilmeyen weighted interval scheduling ile 0/1 knapsack aynı yoldan eklenmeli. Satır seri genelinde korunacaksa yalnız adı ver, 'hazır olmalıdır' gerekçesini bırak."
+  },
+  {
+   "tur": "sirada_ne_var",
+   "yer": "Sırada ne var",
+   "alinti": "Bu makalede açgözlünün çöktüğü üç yer gördük ve üçünde de aynı şey oldu",
+   "karar": "kısalsın",
+   "neden": "Değerli olan tek düşünce: bir isteği almak ile almamak arasındaki karar, ancak ikisinin de sonucu hesaplanınca verilebilir. BOUN 22 bu cümleye ve bu kapanışta verilen söze açıkça dönüyor; ağırlıklı çizelgeleme sorusu açık kalmalı. Fibonacci hatırlatması ile \"çöz ve sakla\", bellekleme ve tablolama sıradaki yazının cevabı, çıksın."
+  }
+ ],
+ "sekiller": [
+  {
+   "ad": "aralik-cizelgeleme-dort-kural.svg",
+   "ogrettigi": "Yalnız seçim kuralı değişince aynı girdide sonucun 1'den 3'e çıktığını ve her yanlış kuralın hangi çubuk yüzünden takıldığını gösteriyor; ilk ve son panelin aynı girdi olması farkın kuraldan geldiğini gösteriyor.",
+   "kusur": "Zaman ekseni, sayı ve aralık adı yok; üçüncü paneldeki on bir çubuk metindeki on bir aralıkla eşlenemiyor. Not satırındaki \"küçük bir karşı örnek\" üçüncü kural için doğru değil."
+  },
+  {
+   "ad": "huffman-agaci.svg",
+   "ogrettigi": "Birleştirme sırasının ağacı nasıl kurduğunu, kod uzunluğunun derinlik olduğunu ve 240 bitin hangi simgeden geldiğini gösteriyor. İç düğümlerdeki 14, 26, 40, 60 ve 100'ün toplamı da 240; metin bunu okutmuyor, bir cümleyle okutulabilir.",
+   "kusur": ""
+  }
+ ],
+ "iyi_calisan": [
+  "Dört kuralın aynı problemde sayılı örneklerle sınanması (1'e karşı 3, 1'e karşı 2, 3'e karşı 4). Hepsi yeniden hesaplandı ve doğru. Yazının fikri buradan doğuyor; sıra ve sayılar korunmalı.",
+  "On bir istekli karşı örnek. Eşitliğe bağlı olmayan karşı örnekler 11 istekten başlıyor, yani örnek küçültülemez; sayıları değiştirme, yalnız nasıl kurulduğunu ekle.",
+  "\"Kaynağı en erken serbest bırakan isteği almak, geriye kalan zamanı en büyük tutar\" cümlesi, ispattan önce doğru sezgiyi veriyor.",
+  "Değiş tokuş adımının iskeleti: f(i₁) ≤ f(j₁), j₁ yerine i₁, büyüklük yine k + 1. Doğru ve kısa.",
+  "Döngü değişmezi okuması: seçilen küme bir optimal çözümün alt kümesidir. İspatı tek cümleye indiriyor ve doğruluk yazısına gerçekten bağlanıyor.",
+  "1, 3 ve 4 birimlik paralarla 6'yı ödemek: üç sayıyla yıkılan, akılda kalan ve kâğıtta yeniden kurulabilen bir karşı örnek. Kozen–Zaks sınırının sonlu denetimi yeterli kılması da doğru.",
+  "Aynı üç eşyanın iki problemde kullanılması: bölünebilirken 240 optimal, bölünemezken 160'a karşı 220. Tek koşulun değişmesi açıkça görünüyor; BOUN 22 aynı sayılara dönüyor.",
+  "Huffman'ın yürütülmüş örneği ve Şekil 2: birleştirmeler, kodlar, 240 bit, %20 ve 2,40 birbirini tutuyor.",
+  "Her optimal kodun Huffman kodu olmadığını gösteren 250 bitlik örnek. Hiçbir adımda eşitlik olmadığı için A ile B'nin ayrılması gerçekten kesin.",
+  "Dört tipik hata paragrafı, özellikle iki özelliği karıştırmamak ve açgözlüyü yaklaşık bir yöntem sanmamak.",
+  "\"Doğru olduğu problemle yanlış olduğu problemin birbirine çok benzemesi\" gözlemi ve üç örneğin bunu tek koşul değiştirerek göstermesi."
+ ],
+ "ozet_notu": {
+  "cekirdek": [
+   "Açgözlü algoritma her adımda bir kurala göre seçer ve seçtiğini geri almaz; seçim geriye aynı türden daha küçük bir problem bırakır.",
+   "Makul görünmek ölçü değildir: tek odaya çakışmayan en çok isteği yerleştirirken en erken başlayanı, en kısa süreni ve en az çakışanı seçmek yanılır, en erken biteni seçmek doğrudur. Problem aynı, kural farklı.",
+   "Neden en erken biten: onunla çakışan isteklerin hepsi, onun bittiği andan hemen önce sürüyordur ve birbirleriyle de çakışırlar; en iyi planda bunlardan en fazla biri bulunur. O biri çıkarılıp en erken biten konursa plan küçülmez. Değişim argümanı adı burada verilir.",
+   "Aynı adım kalan isteklerde yinelenir; kalanı daha iyi çözen bir plan olsaydı bütün plan da iyileşirdi. İspat bu iki parçadır.",
+   "Taşınacak soru: kuralın ilk seçimi en iyi çözümden kaç öğe ve ne kadar değer çıkarıyor? Kayıpsızsa ispatı yaz; iki öğe ya da daha değerli bir öğe çıkarıyorsa karşı örneği oradan kur.",
+   "Küçük denemeden geçmek ispat değildir: en az çakışanı seçen kural sekiz isteğe kadar hiç yanılmaz, on bir istekte yanılır.",
+   "Problemde tek koşul değişince aynı kural bozulur: isteklere farklı değer vermek, eşyaları bölünemez yapmak, paraları 1, 3 ve 4 birim yapmak (6'yı 4 + 1 + 1 ile öder, oysa 3 + 3 yeter).",
+   "Huffman aynı değiş tokuşun ikinci örneğidir: en seyrek iki simgeyi en uzun iki koda taşımak toplam biti artırmaz; yüz simgelik örnekte 300 bit 240'a iner. Yer darsa bir iki cümle; önek-serbest kodun işi (araya işaret koymadan çözülebilmek) söylenmeden geçilmemeli."
+  ],
+  "ornek": "[0, 10], [1, 2], [3, 4], [5, 6] istekleri. En erken başlayan [0, 10]'u alır ve 1 istekte kalır, en erken biten 3 istek alır. Aynı örnek değiş tokuşu da gösterir: [0, 10] üç isteği birden çıkarıyor, en erken biten en fazla birini. Okura önce \"hangisini kabul ederdin?\" diye düşündürüp bu dört istekle denetmek fikri kendiliğinden kurar.",
+  "sinir": "Değiş tokuş kayıpsız kaldığı sürece geçer. Aralık çizelgelemede bu, isteklerin eşit değerde olması ve seçimin en iyi plandan en fazla bir isteği çıkarması demektir. İsteklere değer eklenince, eşya bölünemeyince ya da paralar 1-3-4 olunca geçmez. Bunu kendiliğinden söyleyen bir test yok; her kural kendi problemi için ispatlanır. Huffman'ın en iyi olması da simgeye tam sayıda bit veren önek-serbest kodlar içindir.",
+  "sonrakine_birak": "Ağırlıklı isteklerin, 0/1 sırt çantasının ve 1-3-4 paralarının nasıl çözüldüğü (bir isteği alıp almamanın iki sonucunu da hesaplayıp saklamak, bu desenin adı ve iki yazımı) BOUN 22'nin cevabı; özet \"değerler farklı olunca bu kural yanılır\" deyip soruyu açık bıraksın. BOUN 22'nin beş istekli tablosu (17, 15, 22) ve açgözlünün graflarda çalışması (BOUN 23) da söylenmesin."
+ },
+ "engeller": [
+  "mitpress.mit.edu ürün sayfası 403 döndü, aşılmaya çalışılmadı. CLRS 4. baskıda açgözlünün 15. bölüm olduğu yayıncının geçiş kılavuzundan doğrulandı; kitabın metni açılamadı.",
+  "Kleinberg ve Tardos ile Weiss kitaplarının metni açılamadı; ilkinin ders slaytları, ikincisinin yayıncı sayfasındaki içindekiler listesi okundu.",
+  "Borodin, Nielsen ve Rackoff PDF'inin metin katmanı kullanılamıyor; s. 7 ve s. 8 görüntüye çevrilip okundu.",
+  "CMPE250 ders kaydı sistemde TASLAK durumda; ilan edilmiş son hâli olup olmadığı bilinmiyor."
+ ]
+}

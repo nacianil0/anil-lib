@@ -4,7 +4,8 @@
 > defterler `YOL-HARITASI.md`'de, kaynak kanıtı `ARASTIRMA.md`'de. Yeni oturum sırasıyla okur:
 > SOZLESME → bu dosya → YOL-HARITASI'nın sıradaki yazıları. Trigger: `docs/seri-guvenlik/TRIGGER.md`.
 > Tam metin ve öğretici özet nasıl yazılır: [ortak standart](../seri-ortak/STANDART.md); yazı bazında
-> durum: [DURUM.md](../seri-ortak/DURUM.md).
+> durum: [DURUM.md](../seri-ortak/DURUM.md). Yayındaki 12 yazının elden geçirilmesi ertelendi; kaldığı yer:
+> [DEVAM.md](DEVAM.md).
 
 Son güncelleme: 2026-12-23 · Durum: **Run 6 tamamlandı (yazı 11–12 yayında, kohort 5; "Organizasyonu Yönetmek" fazı açıldı);
 aynı gün yazı 8 ve 9'da birer yanlış bilgi düzeltildi, 12 buna hizalandı (serinin ilk üç revizyon işareti).**

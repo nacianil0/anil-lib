@@ -1,0 +1,180 @@
+{
+ "seri": "guvenlik",
+ "sira": 5,
+ "slug": "git-zihinsel-modeli-dal-bir-isaretcidir",
+ "fikir": "Dal içerik taşımaz, her an başka bir commit'i gösterebilen bir addır; bu yüzden bir yamanın bir dalda ya da imajda olduğu adla değil, o dalın gösterdiği ya da imajın kaydettiği commit'ten ebeveyn bağlarıyla yama commit'ine varılabildiği gösterilerek kanıtlanır.",
+ "gecersiz_kilan": "Klondaki geçmiş eksikse, aynı düzeltme başka bir commit kimliğiyle geldiyse ya da etkisi sonradan geri alındıysa ata ilişkisi yamanın içerikte olup olmadığını söylemez.",
+ "soru": "Ana dala giren bir yamanın üretime giden yapıda ve daha önce açılmış bir dalda gerçekten bulunduğu nasıl kanıtlanır?",
+ "cevap": "Dal adıyla değil commit kimliğiyle: yapının kaydettiği tam kimlikten geriye ebeveyn bağları izlenir ve yama commit'i tam geçmişte bu yolun üstündeyse yama o geçmiştedir. 1.4.0 adayı da fatura dalı da yamadan önceki 31ad836'dan türediği için ikisinde de yama yoktur; etkinin yerinde durduğunu ise ayrı bir davranış testi gösterir.",
+ "terimler": [
+  {
+   "terim": "commit",
+   "is": "Projenin o anki dosya ağacını, ebeveynini ve üst verisini tek bir kimlik altında kaydeder.",
+   "kritik": true
+  },
+  {
+   "terim": "anlık görüntü (snapshot)",
+   "is": "Commit'in fark değil, bütün dosyaların o anki hâli olduğunu söyler; bir commit'e bakınca dosyanın içeriği bu yüzden tek başına okunabilir.",
+   "kritik": true
+  },
+  {
+   "terim": "ebeveyn (parent)",
+   "is": "Commit'i kendinden öncekine bağlar; geçmiş bu bağlar izlenerek okunur.",
+   "kritik": true
+  },
+  {
+   "terim": "commit kimliği (object id)",
+   "is": "Commit'in içeriğinden hesaplandığı için sonradan kaymayan tek adrestir; kanıt buna bağlanır.",
+   "kritik": true
+  },
+  {
+   "terim": "içerik özeti (hash)",
+   "is": "İçerikte tek bir bayt değişince bambaşka bir kimlik çıkmasını sağlar.",
+   "kritik": false
+  },
+  {
+   "terim": "ref",
+   "is": "Bir ada karşılık bir nesne kimliği ya da başka bir ref'in adını tutar; dal, etiket ve HEAD bunun türleridir.",
+   "kritik": true
+  },
+  {
+   "terim": "HEAD",
+   "is": "Şu an hangi dalın üstünde çalışıldığını gösterir; commit yapılınca ilerleyen dalı bu belirler.",
+   "kritik": true
+  },
+  {
+   "terim": "ulaşılabilirlik (reachability)",
+   "is": "\"Yama şurada mı?\" sorusunu, o yerin commit'inden ebeveyn bağlarıyla yama commit'ine varılıp varılamadığına çevirir.",
+   "kritik": true
+  },
+  {
+   "terim": "ata (ancestor)",
+   "is": "Bir commit'ten ebeveyn bağlarıyla varılan her commit; sürüm kapısının sorduğu ilişkidir.",
+   "kritik": true
+  },
+  {
+   "terim": "çalışma ağacı (working tree)",
+   "is": "Diskteki çıkarılmış dosyalar; commit edilmemiş değişikliğin durduğu yer.",
+   "kritik": true
+  },
+  {
+   "terim": "hazırlık alanı (index)",
+   "is": "Bir sonraki commit'e girecek hâli tutar; düzenlenen ile kaydedilecek olanı ayırır.",
+   "kritik": true
+  },
+  {
+   "terim": "ek açıklama (annotation), revision",
+   "is": "İmajın hangi kaynak commit'inden yapıldığını imajla birlikte taşır.",
+   "kritik": true
+  },
+  {
+   "terim": "sığ klon (shallow clone)",
+   "is": "Geçmişin yalnızca bir kısmını indirir; ata sorusunun \"hayır\" cevabını bu yüzden kanıt olmaktan çıkarır.",
+   "kritik": true
+  },
+  {
+   "terim": "köken bilgisi (provenance)",
+   "is": "Yapı çıktısının hangi kaynaktan ve nasıl üretildiğinin kaydı; metinde adı var, açıklaması yok (bosluklar'a bak).",
+   "kritik": true
+  },
+  {
+   "terim": "etiket (tag)",
+   "is": "Commit komutunun ilerletmediği ref; sürüm işaretlemekte kullanılır (tanım 10'da).",
+   "kritik": false
+  },
+  {
+   "terim": "varsayılan dal (default branch)",
+   "is": "Klonlayanın ilk çıkardığı ve yeni değişikliklerin tabanı olan dal; adı değiştirilebilir bir ayardır.",
+   "kritik": false
+  },
+  {
+   "terim": "birleştirme (merge)",
+   "is": "Ayrı geçmişleri bilerek bir araya getirme işi; burada yalnızca adı geçer, 7'de kurulur.",
+   "kritik": false
+  },
+  {
+   "terim": "yazılım tedarik zinciri hataları (A03:2025)",
+   "is": "Sorunun Top 10'daki yerini gösterir.",
+   "kritik": false
+  },
+  {
+   "terim": "iş akışı (workflow)",
+   "is": "GitHub Actions'ın çalıştırdığı otomasyon; kutuda geçerken açılır.",
+   "kritik": false
+  },
+  {
+   "terim": "uzak depo (remote)",
+   "is": "Sıradaki yazının konusu; kapanışta adı verilir.",
+   "kritik": false
+  }
+ ],
+ "dayandigi_terimler": [
+  {
+   "terim": "güven sınırı",
+   "nerede": "GS 1 (satır 120)"
+  },
+  {
+   "terim": "sürüm kapısı",
+   "nerede": "GS 1 (satır 144, kullanım)"
+  },
+  {
+   "terim": "SSDF",
+   "nerede": "GS 1 (tablo), açılımı GS 3 (satır 56)"
+  },
+  {
+   "terim": "karar alınamadı",
+   "nerede": "GS 2 (satır 59-61)"
+  },
+  {
+   "terim": "fail-open / fail-closed",
+   "nerede": "GS 2 (satır 63)"
+  },
+  {
+   "terim": "XXE, noent, DOCTYPE reddi",
+   "nerede": "GS 4 (satır 82-94)"
+  },
+  {
+   "terim": "kanarya testi",
+   "nerede": "GS 4 (satır 94-107)"
+  },
+  {
+   "terim": "kod deposu (repository)",
+   "nerede": "GS 4 (satır 40)"
+  },
+  {
+   "terim": "dal (branch)",
+   "nerede": "GS 4 (kapanış, satır 237); işi bu yazıda kuruluyor"
+  },
+  {
+   "terim": "sürüm adayı",
+   "nerede": "GS 1 (kullanım, tanımsız)"
+  },
+  {
+   "terim": "yapı (build), yapı çıktısı",
+   "nerede": "acilmamis (GS 4'te kullanılıyor, hiçbir yerde \"build\" karşılığı verilmiyor)"
+  },
+  {
+   "terim": "terfi (promote)",
+   "nerede": "acilmamis"
+  },
+  {
+   "terim": "klon",
+   "nerede": "acilmamis"
+  },
+  {
+   "terim": "commit grafiği",
+   "nerede": "acilmamis"
+  },
+  {
+   "terim": "sürüm hattı (pipeline)",
+   "nerede": "acilmamis"
+  },
+  {
+   "terim": "OCI, imaj",
+   "nerede": "acilmamis (GS 4 \"konteyner imajı\"nı kullanıyor, tanımlamıyor)"
+  }
+ ],
+ "ozet_notu": {
+  "sonrakine_birak": "`fetch`, `pull` ve `push`'un hangi ref'i oynattığı, `origin/main`'in son iletişimin kaydı olduğu ve “dalım güncel” demenin hangi koşulla kanıt sayıldığı (6). Yamanın dala nasıl alınacağı ve kimliğin birleştirme yöntemine göre neden değiştiği (7). Özette yalnızca grafiğin okurun kendi klonu hakkında konuştuğu söylensin; uzak depodaki son durumun nasıl öğrenileceği soru olarak kalsın."
+ }
+}

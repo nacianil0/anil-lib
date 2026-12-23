@@ -1,0 +1,2 @@
+gc.reflogexpire 90 days
+gc.reflogexpireunreachable 30 days

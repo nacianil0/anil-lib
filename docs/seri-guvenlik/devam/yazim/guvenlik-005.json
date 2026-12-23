@@ -1,0 +1,130 @@
+{
+ "seri": "guvenlik",
+ "sira": 5,
+ "slug": "git-zihinsel-modeli-dal-bir-isaretcidir",
+ "fikir": "Dal içerik taşımaz, her an başka bir commit'i gösterebilen bir addır; bu yüzden bir yamanın bir dalda ya da imajda olduğu adla değil, o dalın gösterdiği ya da imajın kaydettiği commit'ten ebeveyn bağlarıyla yama commit'ine varılabildiği gösterilerek kanıtlanır.",
+ "gecersiz_kilan": "Klondaki geçmiş eksikse, aynı düzeltme başka bir commit kimliğiyle geldiyse ya da etkisi sonradan geri alındıysa ata ilişkisi yamanın içerikte olup olmadığını söylemez.",
+ "dusen_iddialar": [
+  "Git'in BitKeeper'ın yerine doğduğu tarihçesi (doğru, ama yamanın yerini kanıtlamaya katkısı yok)",
+  "Commit kimliği, gösterilen metnin özetinden başka bir şey değildir",
+  "Bloktaki satırlar silinirse Git onları geri getiremez (yalnızca git add edilmemiş olan için doğru)",
+  "fetch-depth: 0 fail-open'ı kapatır",
+  "Kimliğin 40 karakter olması bir denetim kuralı",
+  "Bu yazının üç parçasını sayan giriş paragrafı ve \"kayıt düzeni ayrıntısı\" hatırlatması",
+  "Fatura dalı main'e bağlayan bir kayıt olmadığı için yerinde kalır (bağ yazılıyken de dal ilerlemez)",
+  "Köken kaydının ilk satırı çıktının hangi commit'ten üretildiğini söyler",
+  "Revision manifestte de Labels'ta da yoksa imajın commit'i kayıtlı değildir"
+ ],
+ "dogrulanan_iddialar": [
+  {
+   "iddia": "Yazının bütün komut blokları yazıdaki çıktıyı veriyor (11/11); beş kimlik ve üçüncü özet aynı",
+   "kaynak": "S/tmp/guvenlik-5 altındaki deney, Git 2.55.0.windows.5, 23 Aralık 2026; 1. düzeltme turunda bloklar ve ikinci Teşhis et yeniden koşuldu, tek fark git log grafiğinde satır sonu boşluğu"
+  },
+  {
+   "iddia": "--is-ancestor ataysa 0, değilse 1, hatada 1 dışında sıfırdan farklı",
+   "kaynak": "git-merge-base 2.43.0; deney: 0, 1, 128"
+  },
+  {
+   "iddia": "Sığ klonda aynı soru önce 128, commit indirildikten sonra 1, tam klonda 0",
+   "kaynak": "S/tmp/guvenlik-5 altındaki deney, Git 2.55.0.windows.5, 23 Aralık 2026"
+  },
+  {
+   "iddia": "SHA-256 depolar GitHub'da 3 Aralık 2026'dan beri önizlemede; kimlik 64 karakter",
+   "kaynak": "blog.github.com/changelog/2026-12-03-sha-256-git-repositories-are-now-in-public-preview"
+  },
+  {
+   "iddia": "Git 3.0'da varsayılan özet SHA-256, ref biçimi reftable, ilk dal adı main olacak; yayım tarihi yok",
+   "kaynak": "git-scm.com/docs/BreakingChanges (2.98.0), git-init (2.98.0)"
+  },
+  {
+   "iddia": "GIT_CONFIG_GLOBAL Git 2.32'de geldi",
+   "kaynak": "Git 2.32.0 Release Notes"
+  },
+  {
+   "iddia": "git status ilk harf hazırlık alanını, ikinci harf çalışma ağacını anlatır; yok sayılanlar --ignored ister",
+   "kaynak": "git-status 2.53.0; deney"
+  },
+  {
+   "iddia": "git switch temiz ağaç istemez, değişiklik kaybolacaksa durur; hazırlık alanındaki dosya hedeftekinin aynısıysa durmaz",
+   "kaynak": "git-switch 2.55.0; git-read-tree 2.52.0; deney"
+  },
+  {
+   "iddia": "Değişmeyen dosya yeniden saklanmaz; klon bütün geçmişi taşır; dal 41 baytlık hafif bir işaretçi",
+   "kaynak": "Pro Git 1.1, 1.3, 3.1"
+  },
+  {
+   "iddia": "actions/checkout v7.0.1 varsayılan olarak tek commit indirir, bütün geçmiş için fetch-depth: 0; v7.0.1 hâlâ son sürüm",
+   "kaynak": "actions/checkout README v7.0.1 ve son sürüm kaydı"
+  },
+  {
+   "iddia": "org.opencontainers.image.revision, paketlenen yazılımın kaynak denetimi revizyon tanımlayıcısı; ek açıklama manifestte ve üst kayıtta (image index) bulunabilir, Labels aynı kurallara uyar",
+   "kaynak": "OCI image-spec v1.1.1, annotations.md, image-index.md ve config.md"
+  },
+  {
+   "iddia": "PS.1.1 örnek 2 hesaba bağlı izleme; PS.3.2 köken bilgisini toplama, koruma, sürdürme, paylaşma",
+   "kaynak": "NIST SP 800-218"
+  },
+  {
+   "iddia": "A03:2025 izlenmeyen değişiklikleri risk sayar; imza, köken bilgisi, aynı çıktının terfisini ister",
+   "kaynak": "top10.owasp.org/2025/A03_2025-Software_Supply_Chain_Failures"
+  },
+  {
+   "iddia": "Yeniden adlandırılan dalda ham dosya adresleri, git pull ve eski adla çağrılan action yönlenmez; koruma kuralları taşınır",
+   "kaynak": "GitHub Docs, Renaming a branch"
+  },
+  {
+   "iddia": "gh repo list varsayılanı 30 depo, defaultBranchRef alanı var",
+   "kaynak": "gh 2.103.0 yardım metni ve cli.github.com kılavuzu"
+  },
+  {
+   "iddia": "Bir dalın başka bir dalı izlemesi onu ilerletmez; ayar yalnızca git status, git branch -v ve argümansız git pull'u etkiler",
+   "kaynak": "git-branch 2.98.0; deney: main 101 commit ilerledi, izleyen dal yerinde"
+  },
+  {
+   "iddia": "Yapı aracının köken kaydında kaynak deposu ve revizyon bulunabilir",
+   "kaynak": "Docker Docs, Provenance attestations; actions-runner ve prometheus imajlarının köken kaydı, 23 Aralık 2026"
+  }
+ ],
+ "baska_yazi": [
+  {
+   "yazi": "6 uzak-depoyla-esitlenmek-fetch-pull-push (satır 30)",
+   "alinti": "Önkoşul: Git 2.29 ya da sonrası",
+   "oneri": "Git 2.32 ya da sonrası: kurulum GIT_CONFIG_GLOBAL kullanıyor, önceki sürümler onu sessizce yok sayar."
+  },
+  {
+   "yazi": "6, 7, 8, 9, 10 ve 12, kurulum blokları",
+   "alinti": "export GIT_CONFIG_GLOBAL=\"$PWD/bos.gitconfig\" GIT_CONFIG_NOSYSTEM=1",
+   "oneri": "Önce `bash` ile yeni kabuk açtır, sonunda `exit` dedir; \"Değişen durum\" satırına kabuğun Git değişkenlerini ekle. Yoksa okurun imza ve kanca ayarı o pencerede sessizce kapalı kalır."
+  },
+  {
+   "yazi": "6, 7, 8, 9 ve 10, kurulum blokları",
+   "alinti": "Git Bash, macOS ya da Linux kabuğu",
+   "oneri": "macOS'ta varsayılan zsh, etkileşimli kabukta # açıklamalarını ve PIPESTATUS'u bash gibi ele almaz: \"bash (macOS'ta önce bash yaz)\"."
+  },
+  {
+   "yazi": "3 tehdit-modelleme (217), 6 uzak-depo (89), 9 GitHub ekip akışı (165)",
+   "alinti": "Top 10'u okuduğumuz yazıdaki kural … kanıt, kapsadığı kadar konuşur",
+   "oneri": "Cümle ilk kez hata yolu yazısında (2, satır 252) geçiyor; gönderme \"hata yolunu incelediğimiz yazı\" olmalı."
+  },
+  {
+   "yazi": "7 ayrisan-gecmisi-birlestirmek (satır 144)",
+   "alinti": "commit kimliğinin, `cat-file`'ın gösterdiği metnin içerik özeti olduğunu",
+   "oneri": "Düşük: özet, metnin önüne tür ve uzunluk eklenerek alınıyor. \"o metinden hesaplandığını\" demek yeter."
+  }
+ ],
+ "revizyon": {
+  "gerekli": true,
+  "not": "Sürüm kapısı revision alanında dal adı görünce yanlışlıkla geçiyordu, artık durduruyor. Kapının hayır cevabının anlamı ve git switch'in commit edilmemiş değişikliğe etkisi de düzeltildi.",
+  "eski_tarih": "",
+  "eski_not": ""
+ },
+ "not": "Sürüm kapısı dal adını geçiriyordu; tam commit kimliği denetimi eklendi, kapının \"hayır\"ının anlamı ve Şekil 2'nin git switch satırı deneyle düzeltildi. Bütün bloklar Git 2.55'te yeniden çalıştırıldı (11/11 aynı), GitHub'ın 3 Aralık 2026 SHA-256 duyurusu ve Git 2.98.0 belgeleri açıldı, §29'daki iki satır (40 karakter, kural göndermesi) kapandı. 1. düzeltme turu: denetçinin beş bulgusu da denendi ve doğru çıktı; dalın neden yerinde kaldığı, git switch'in durmadığı durum, commit kaydının imajdaki yerleri ve köken kaydı cümlesi düzeltildi, özet yeniden yazıldı.",
+ "engeller": [
+  "Docker yok: imajdan revision okuma ve kapının gerçek bir imajla uçtan uca koşusu denenmedi; metin bunu açıkça söylüyor.",
+  "zsh ve macOS yok: bash önerisi zsh belgesine dayanıyor, gerçek bir macOS terminalinde denenmedi.",
+  "Git 2.98.0 yerelde kurulu değil (2.55.0): 2.98 ile ilgili cümleler kılavuz sayfalarından.",
+  "gh repo list gerçek bir organizasyonda çalıştırılmadı; alan adları ve 30 sınırı yardım metni ve kılavuzla doğrulandı.",
+  "SHA-256 depoda 64 karakterlik bir kimliğin ilk 40 karakteri biçim denetiminden geçer ve Git onu kısaltma olarak çözer. Zararsız bir köşe: cevap yine doğru commit için verilir.",
+  "Köken kaydındaki kaynak kimliği her zaman bir commit değil: moby/buildkit ve docker/dockerfile kayıtlarında açıklamalı etiket nesnesinin kimliği çıktı. Metin bu yüzden \"yazıyor olabilir\" diyor; ayrıntı tedarik zinciri konusuna kalıyor."
+ ]
+}

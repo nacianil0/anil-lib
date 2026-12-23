@@ -1,0 +1,37 @@
+=== H1: eski dalın ucu squash'a girmiş miydi?
+main ağacı 90c95de · 3bfd1a1 ağacı 90c95de · ec788df ağacı 427ec00
+main..feature/fatura-pdf:
+ec788df fatura: KDV'yi oran bazında göster
+3bfd1a1 Merge remote-tracking branch 'origin/main' into feature/fatura-pdf
+ad2634c fatura: KDV satırı
+f8db4cb fatura: PDF şablonu
+içerik farkı main -> dal ucu:
+@@ -1,2 +1,2 @@
+ export const template = "fatura-v1";
+-export const kdv = "toplam";
++export const kdv = "oran-bazinda";
+--- uzak dal silinmiş, dal ucu ec788df
+error: the branch 'feature/fatura-pdf' is not fully merged
+--- aynı squash, ama uç squash'a giren son commit (3bfd1a1), yukarı akış yok
+main ile içerik farkı (0=yok): 0
+ata mı (0=evet): 1
+error: the branch 'eski-uc' is not fully merged
+=== H2: izlenmeyen dosya hedefte izlenen bir yolla çakışırsa
+status: ?? fatura/yuvarla.ts
+stash: No local changes to save
+--- --keep
+error: Untracked working tree file 'fatura/yuvarla.ts' would be overwritten by merge.
+fatal: Could not reset index file to revision 'origin/main'.
+çıkış 128 · uç ac8d84d fatura: PDF şablonu ve KDV satırı · dosya: export const yuvarla = 0; // a, hiç eklenmedi
+şimdi: ac8d84d fatura: PDF şablonu ve KDV satırı · pdf.ts
+yuvarla.ts
+--- --hard
+HEAD is now at 01cfbba fatura: yuvarlama
+çıkış 0 · dosya: export const yuvarla = 2; // b
+a'nın sürümü nesnelerde: 0
+=== H3: yalnız --amend, uzakta kimse bir şey göndermemişken
+ ! [rejected]        feature/fatura-kdv-oran -> feature/fatura-kdv-oran (non-fast-forward)
+=== H4: --keep ve --mixed, MM durumunda hazırlıktaki sürüm
+önce: MM docs/fatura.md
+çıkış 0 · sonra:  M docs/fatura.md · dosya: # Fatura|CALISMA| · hazırlıkta HAZIRLIK: 0
+BITTI

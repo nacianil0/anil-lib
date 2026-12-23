@@ -1,0 +1,1406 @@
+{
+ "seri": "boun",
+ "sira": 39,
+ "slug": "veritabanlari-iliskisel-model-indeks-ve-transaction",
+ "fikir": "Veritabanında sorguyu yazan yalnız ne istediğini, transaction'ı yazan yalnız hangi adımların birlikte olacağını söyler, gerisini sistem üstlenir; ama iki söz de koşulludur: indeks ancak aranan satırlar tablonun küçük bir payıysa hızlandırır, aynı anda çalışan transaction'ların sonucu da ancak onları bir sırayla çalıştırınca çıkabilecek bir sonuçsa doğrudur.",
+ "gecersiz_kilan": "Sorgu yalnız indeksteki sütunlarla cevaplanabiliyorsa, satırlar zaten indeks sırasında duruyorsa ya da tablo bellekteyse blok eşiği kayar ya da kalkar; bir sıraya denk olmak da kuralı kendi başına bozan bir transaction'ı doğru kılmaz.",
+ "soru": "Bir indeks sorguyu ne zaman hızlandırır, ne zaman yavaşlatır; aynı anda çalışan transaction'ların sonucu ne zaman doğru sayılır?",
+ "cevap": "Satırlar dağınıksa indeks, aranan pay bir bloğa sığan satır sayısının tersinden küçükse kazandırır: 40 satırlık blokta en çok yüzde 2,5, rastgele okuma pahalıysa daha da az; satırlar indeks sırasında duruyorsa sınır neredeyse kalkar. Eşzamanlı çalışmanın sonucu, transaction'lar bir sırayla teker teker çalışsaydı da çıkabilecekse doğrudur; kirli okumayı, yinelenemez okumayı ve hayaleti yasaklamak bunu tek başına sağlamaz.",
+ "terimler": [
+  {
+   "terim": "veri bağımsızlığı",
+   "is": "Tablonun diskteki düzeni ya da indeksleri değişince sorguların yeniden yazılmamasını sağlar.",
+   "kritik": true
+  },
+  {
+   "terim": "değer alanı (domain)",
+   "is": "Bir sütuna yazılabilecek değerlerin kümesini belirler.",
+   "kritik": false
+  },
+  {
+   "terim": "derece (bağıntının)",
+   "is": "Tablonun kaç sütundan kurulduğunu söyler.",
+   "kritik": false
+  },
+  {
+   "terim": "birincil anahtar",
+   "is": "Her satırı tek başına ayırt eder; öbür tablolar o satıra bu değerle gönderme yapar.",
+   "kritik": true
+  },
+  {
+   "terim": "yabancı anahtar",
+   "is": "Bir satırı, birincil anahtarının değerini taşıyarak başka bir satıra bağlar.",
+   "kritik": false
+  },
+  {
+   "terim": "normalleştirme",
+   "is": "Tabloyu, aynı bilgi tekrar tekrar yazılmasın diye daha küçük tablolara böler.",
+   "kritik": false
+  },
+  {
+   "terim": "birinci normal biçim (1NF)",
+   "is": "Bir hücrede liste ya da iç içe tablo durmasını yasaklar.",
+   "kritik": false
+  },
+  {
+   "terim": "işlevsel bağımlılık",
+   "is": "Bir sütunun değeri öbürünü belirliyorsa bunu kural olarak yazar; tekrarın nereden geldiğini gösterir.",
+   "kritik": true
+  },
+  {
+   "terim": "güncelleme anomalisi",
+   "is": "Aynı bilginin birden çok satırda durması yüzünden değişiklikte kopyaların birbirini tutmamasını adlandırır.",
+   "kritik": true
+  },
+  {
+   "terim": "süper anahtar",
+   "is": "Satırı tek başına belirleyen herhangi bir sütun kümesidir; BCNF'nin ölçütü bununla kurulur.",
+   "kritik": false
+  },
+  {
+   "terim": "Boyce–Codd normal biçimi (BCNF)",
+   "is": "Bir sütun kümesi başka bir sütunu belirliyorsa onun tablonun satırlarını da belirlemesini ister.",
+   "kritik": false
+  },
+  {
+   "terim": "üçüncü normal biçim (3NF)",
+   "is": "Bir kural tek tabloda denetlenebilsin diye sınırlı tekrara izin veren, BCNF'den gevşek ölçüttür.",
+   "kritik": false
+  },
+  {
+   "terim": "indeks",
+   "is": "Tablonun yanında durur; bir değerden, o değeri taşıyan satırların diskteki yerine götürür.",
+   "kritik": true
+  },
+  {
+   "terim": "B+-ağacı",
+   "is": "Bütün anahtarları birbirine bağlı yapraklarda tutar; bir değere inip oradan sırayla ilerlemeyi ucuzlatır.",
+   "kritik": true
+  },
+  {
+   "terim": "sıra kümesi",
+   "is": "B+-ağacının soldan sağa bağlanmış yapraklarıdır; aralık okuması bunun üstünde yürür.",
+   "kritik": false
+  },
+  {
+   "terim": "kümelenmiş ve kümelenmemiş indeks",
+   "is": "Satırların diskte indeksle aynı sırada durup durmadığını, yani eşleşen satırların kaç bloğa dağıldığını söyler.",
+   "kritik": true
+  },
+  {
+   "terim": "kırılma noktası",
+   "is": "İndeks yolu ile tam taramanın aynı sayıda blok okuduğu eşleşme sayısıdır; seçim burada döner.",
+   "kritik": true
+  },
+  {
+   "terim": "seçicilik çarpanı",
+   "is": "Koşula tablonun ne kadarının uyacağını sorgu çalışmadan önce kestirir.",
+   "kritik": true
+  },
+  {
+   "terim": "dış sıralama",
+   "is": "Belleğe sığmayan dosyayı parça parça sıralayıp parçaları birleştirerek az blok okumasıyla sıralar.",
+   "kritik": false
+  },
+  {
+   "terim": "transaction",
+   "is": "Birlikte olması gereken okuma ve yazmaları tek birim yapar: hepsi olur ya da hiçbiri.",
+   "kritik": true
+  },
+  {
+   "terim": "kesinleşme ve geri alma (commit, abort)",
+   "is": "Bir transaction'ın iki olası sonudur: yazdıkları kalıcı olur ya da hiç yazılmamış sayılır.",
+   "kritik": true
+  },
+  {
+   "terim": "atomiklik",
+   "is": "Yarım kalan işin veritabanında iz bırakmamasını sağlar.",
+   "kritik": true
+  },
+  {
+   "terim": "tutarlılık",
+   "is": "Transaction'ın, kurallara uyan bir durumu yine kurallara uyan bir duruma götürmesidir; kuralı yazan ve koruyan programcıdır.",
+   "kritik": false
+  },
+  {
+   "terim": "dayanıklılık (transaction özelliği olarak)",
+   "is": "Kesinleşen sonucun çökmeden sonra da durmasını sağlar.",
+   "kritik": false
+  },
+  {
+   "terim": "yalıtım",
+   "is": "Aynı anda çalışan transaction'ların birbirinin yarım işini görmesini engeller.",
+   "kritik": true
+  },
+  {
+   "terim": "ACID",
+   "is": "Atomiklik, tutarlılık, yalıtım ve dayanıklılığın kısa adıdır.",
+   "kritik": false
+  },
+  {
+   "terim": "önden yazmalı günlük (write-ahead log)",
+   "is": "Değişikliği tablo sayfalarından önce tek bir günlüğe yazdırır; çökmeden sonra yarım işi silmeye, bitmiş işi yeniden uygulamaya yarar.",
+   "kritik": true
+  },
+  {
+   "terim": "sıralanabilirlik",
+   "is": "Eşzamanlı çalışmanın doğru olup olmadığını, sonucun bir sırayla çalıştırınca da çıkıp çıkamayacağına bakarak söyler.",
+   "kritik": true
+  },
+  {
+   "terim": "yalıtım düzeyi",
+   "is": "Hız karşılığında hangi eşzamanlılık hatalarına göz yumulacağını seçtirir.",
+   "kritik": true
+  },
+  {
+   "terim": "kirli okuma",
+   "is": "Henüz kesinleşmemiş, belki geri alınacak bir değerin okunmasını adlandırır.",
+   "kritik": false
+  },
+  {
+   "terim": "yinelenemez okuma",
+   "is": "Aynı transaction içinde aynı satırın iki okumada farklı çıkmasını adlandırır.",
+   "kritik": false
+  },
+  {
+   "terim": "hayalet",
+   "is": "Aynı koşulun ikinci sorguda yeni satırlar getirmesini adlandırır.",
+   "kritik": false
+  },
+  {
+   "terim": "yazma çarpıklığı",
+   "is": "İki transaction'ın aynı veriye bakıp farklı satırlara yazarak ortak kuralı birlikte bozmasını adlandırır.",
+   "kritik": true
+  },
+  {
+   "terim": "anlık görüntü yalıtımı",
+   "is": "Her transaction'a, başladığı andaki kesinleşmiş hâli okutur; okuyan yazanı beklemez.",
+   "kritik": false
+  },
+  {
+   "terim": "uzun ve kısa süreli kilit",
+   "is": "Kilidin transaction'ın sonuna kadar mı tutulduğunu, iş biter bitmez mi bırakıldığını söyler.",
+   "kritik": false
+  },
+  {
+   "terim": "iki fazlı kilitleme",
+   "is": "Bir kilidi bıraktıktan sonra yenisini almayı yasaklar; sonucu bir sıraya denk tutan kural budur.",
+   "kritik": true
+  }
+ ],
+ "dayandigi_terimler": [
+  {
+   "terim": "blok ve maliyeti blok okuması sayarak ölçme (dış bellek modeli)",
+   "nerede": "BOUN 12"
+  },
+  {
+   "terim": "B-ağacı",
+   "nerede": "BOUN 12"
+  },
+  {
+   "terim": "dallanma çarpanı",
+   "nerede": "acilmamis (fikri BOUN 12'de var, adı orada yalnız İngilizce listede geçiyor)"
+  },
+  {
+   "terim": "kartezyen çarpım, bağıntı, tanım kümesi",
+   "nerede": "BOUN 5 (bağıntı orada yalnız A × A üzerinde tanımlı)"
+  },
+  {
+   "terim": "derece (düğümün)",
+   "nerede": "BOUN 7"
+  },
+  {
+   "terim": "hash",
+   "nerede": "BOUN 14"
+  },
+  {
+   "terim": "kararlı sıralama",
+   "nerede": "BOUN 15"
+  },
+  {
+   "terim": "asimptotik sınıf, iki maliyetin kesişmesi",
+   "nerede": "BOUN 17; kesişimin kayması BOUN 37"
+  },
+  {
+   "terim": "değişmez",
+   "nerede": "BOUN 19"
+  },
+  {
+   "terim": "kilit, iki fazlı kilit",
+   "nerede": "BOUN 29"
+  },
+  {
+   "terim": "güvenlik ve canlılık özellikleri",
+   "nerede": "BOUN 30"
+  },
+  {
+   "terim": "kilitlenme, dört koşul, tespit",
+   "nerede": "BOUN 31"
+  },
+  {
+   "terim": "bekleme grafı",
+   "nerede": "BOUN 30 ve 31 (orada adı “beklenenler grafı”)"
+  },
+  {
+   "terim": "yazma tamponlama, fsync, ardışık ve rastgele okuma",
+   "nerede": "BOUN 34"
+  },
+  {
+   "terim": "düzgün dağılım, dağılım varsayımı",
+   "nerede": "BOUN 36"
+  },
+  {
+   "terim": "tampon havuzu, tamponda isabet",
+   "nerede": "acilmamis (BOUN 34'te bir kez, tanımsız geçiyor)"
+  },
+  {
+   "terim": "iyileştirici",
+   "nerede": "acilmamis (seride ilk ve tek geçtiği yer burası)"
+  },
+  {
+   "terim": "aralık sorgusu",
+   "nerede": "acilmamis (BOUN 1, 13 ve 14'te de yalnız adı var; anlatılacağı yer burası)"
+  },
+  {
+   "terim": "günlük (log), günlükleme",
+   "nerede": "acilmamis (yazı işletim sistemi bölümünde kurulduğunu söylüyor, kurulmadı)"
+  },
+  {
+   "terim": "önemsiz olmayan bağımlılık",
+   "nerede": "acilmamis"
+  },
+  {
+   "terim": "geçmiş (transaction adımlarının araya girme sırası)",
+   "nerede": "acilmamis"
+  },
+  {
+   "terim": "standart (ANSI SQL)",
+   "nerede": "acilmamis (gövdede SQL sözcüğü hiç geçmiyor)"
+  },
+  {
+   "terim": "çok sürümlü",
+   "nerede": "acilmamis"
+  }
+ ],
+ "gonderme_yapanlar": [
+  {
+   "yazi": "BOUN 38 (C ve Bellek), kapanış, satır 163",
+   "ne_ariyor": "Üç sorunun cevabını buraya bırakıyor: indeks tam olarak nedir, yapraklar neden birbirine bağlanır, tam tarama ile indeksin maliyeti blok cinsinden nasıl karşılaştırılır. Güvenlik ile canlılığın yalıtım düzeylerinde döneceğini de söylüyor.",
+   "korunacak_yer": "“İndeks tam olarak nedir” bölümündeki tanım ile yaprak bağı; “İndeks her zaman hızlandırır mı” bölümündeki üç satırlık tablo; sıralanabilirliğin güvenlik özelliği olduğu cümlesi."
+  },
+  {
+   "yazi": "BOUN 41 (Kapanış), satır 76 ve 124",
+   "ne_ariyor": "“REPEATABLE READ adı neden yanıltıcıdır?” sorusunun cevabını ve ACID'in 1983 kaynağının buranın kaynakçasında durmasını.",
+   "korunacak_yer": "Yalıtım tablosu ile adın yanıltıcı olduğunu söyleyen cümle; kaynakçadaki Haerder ve Reuter maddesi."
+  },
+  {
+   "yazi": "BOUN 12 (Dengeli Arama Ağaçları)",
+   "ne_ariyor": "“Veritabanı indeksleri neden dengeli ikili ağaç değil de B-ağacı kullanır?” diye soruyor, indeksin ne olduğunu açıklamıyor.",
+   "korunacak_yer": "İndeksi “tablonun yanında duran ayrı bir yapı” diye tanımlayan paragraf."
+  },
+  {
+   "yazi": "BOUN 15 (Sıralama), satır 126",
+   "ne_ariyor": "Dış sıralamayı tek cümleyle geçiyor; nasıl çalıştığı ve kaç blok tuttuğu burada.",
+   "korunacak_yer": "98 parça, tek birleştirme geçişi ve 100.000 blokluk hesap."
+  },
+  {
+   "yazi": "BOUN 34 (Dosya Sistemleri), satır 107",
+   "ne_ariyor": "“Veritabanları takası reddedip fsync() çağırır” diyor; reddetmenin yolunu, yani önden yazmalı günlüğü burası anlatıyor.",
+   "korunacak_yer": "“Transaction” bölümünün son paragrafı; günlüğün adı ve sırası (önce günlük, sonra sayfa)."
+  },
+  {
+   "yazi": "BOUN 31 (Kilitlenme), tespit ve kurtarma",
+   "ne_ariyor": "Veritabanının kilitlenmeyi önlemek yerine bulup bir tarafı geri aldığını örnek veriyor; bunun neden mümkün olduğu burada.",
+   "korunacak_yer": "“işletim sistemi bir süreci ortasından geri alamaz, veritabanı bir transaction'ı geri alabilir” cümlesi."
+  },
+  {
+   "yazi": "BOUN 5 (Kümeler, Fonksiyonlar ve Bağıntılar), satır 26",
+   "ne_ariyor": "“Bir veri tabanı tablosu bir bağıntıdır; birincil anahtar tartışması bir fonksiyonel bağımlılık tartışmasıdır” diyor, iki terimi açmıyor.",
+   "korunacak_yer": "Bağıntının n-lilerle tanımı, birincil anahtar ve işlevsel bağımlılık tanımları. İki yazı aynı adı kullanmalı."
+  }
+ ],
+ "gondermeler": [
+  {
+   "hedef": "Kümeler, fonksiyonlar ve bağıntılar (BOUN 5): bağıntı",
+   "ne_ariyor": "Bağıntının “kartezyen çarpımın alt kümesi” diye tanımlanmış olması.",
+   "hedefte": "kismen",
+   "not": "Orada yalnız A × A üzerinde ikili bağıntı var; n kümeli hâli yok. 5'in haritası genişletmeyi öneriyor. Yapılmazsa burada “orada iki sütunluydu, şimdi n sütunlu” denmeli."
+  },
+  {
+   "hedef": "Kümeler, fonksiyonlar ve bağıntılar (BOUN 5): tanım kümesi",
+   "ne_ariyor": "“Tanım kümesi”nin İngilizcesinin domain olması.",
+   "hedefte": "var",
+   "not": "Adaş uyarısı yerinde; yarım cümleye inebilir."
+  },
+  {
+   "hedef": "Graflar (BOUN 7): derece",
+   "ne_ariyor": "Derecenin bir düğümün komşu sayısı olması.",
+   "hedefte": "var",
+   "not": "Orada “ona değen kenarların sayısı” deniyor; basit grafta aynı şey."
+  },
+  {
+   "hedef": "Dengeli arama (BOUN 12)",
+   "ne_ariyor": "Tırnak içindeki soru cümlesi, düğümün bloğa eşitlenmesi, bir milyar anahtarda otuz yerine beş okuma.",
+   "hedefte": "var",
+   "not": "Üçü de var. “Borç” sözü yok: 12, indeksi sonraya bıraktığını söylemiyor. 12'nin haritası beşin en kötü durumda altı olabileceğini yazıyor; orası değişirse buradaki “beş” de değişmeli."
+  },
+  {
+   "hedef": "Asimptotik analiz (BOUN 17)",
+   "ne_ariyor": "Tırnak içinde verilen “sabitler büyüyünce kesişim noktası kayar” cümlesi.",
+   "hedefte": "yok",
+   "not": "Cümle orada geçmiyor; 1000n ile n² örneği fikri taşıyor. “kesişim noktası kayar” sözü bilgisayar organizasyonu yazısında (BOUN 37, satır 133)."
+  },
+  {
+   "hedef": "Bilgisayar organizasyonu (BOUN 37): kesişimin kayması",
+   "ne_ariyor": "Anılmıyor, ama sözün gerçek sahibi.",
+   "hedefte": "var",
+   "not": "Gönderme buraya çevrilmeli: “sıralama değişmez ama kesişim noktası kayar”."
+  },
+  {
+   "hedef": "Olasılık ve istatistik (BOUN 36)",
+   "ne_ariyor": "Düzgün dağılımın bir varsayım olduğu; varsayım bozulunca ortalamanın yanıltması.",
+   "hedefte": "var",
+   "not": "36'nın haritası düzgün dağılım cümlesini korunacak yer sayıyor."
+  },
+  {
+   "hedef": "Sıralama algoritmaları (BOUN 15): dış sıralama",
+   "ne_ariyor": "Dış sıralamanın “tek cümlede” geçmiş olması.",
+   "hedefte": "var",
+   "not": "Satır 126. Adı “çok yollu birleştir” ile birlikte geçiyor, hesabı yok."
+  },
+  {
+   "hedef": "Sıralama algoritmaları (BOUN 15): kararlılık",
+   "ne_ariyor": "Birleştirmeli sıralamanın eşit anahtarların sırasını koruması.",
+   "hedefte": "var",
+   "not": "Kararlılık sütunu orada."
+  },
+  {
+   "hedef": "Dosya sistemleri (BOUN 34): dayanıklılık",
+   "ne_ariyor": "Beş–otuz saniyelik pencere ve “veritabanları bu takası reddedip fsync() çağırır” cümlesi.",
+   "hedefte": "var",
+   "not": "Tırnak içindeki cümle birebir değil. Orada: “Bu yüzden veritabanları takası reddedip fsync() çağırır ya da önbelleği atlayan doğrudan bir arayüz kullanır”. Tırnak kalkmalı ya da cümle aynen alınmalı."
+  },
+  {
+   "hedef": "Dosya sistemleri (BOUN 34): iki yüz kat",
+   "ne_ariyor": "“Ardışık yazma rastgele yazmadan iki yüz kat mertebesinde hızlıdır” sonucu.",
+   "hedefte": "kismen",
+   "not": "Orada okuma için var: 4 KB'lık rastgele okumayla 100 MB'lık ardışık okuma, 192 kat (öbür sürücüde yaklaşık 350). Küçük bir günlük yazmasına bu oran uygulanmaz."
+  },
+  {
+   "hedef": "Senkronizasyon (BOUN 29)",
+   "ne_ariyor": "Kilidin değişmez üstüne bir söz olması; iki fazlı kilit.",
+   "hedefte": "var",
+   "not": "İkisi de var (satır 27 ve 96)."
+  },
+  {
+   "hedef": "Klasik problemler (BOUN 30)",
+   "ne_ariyor": "Güvenlik ve canlılık ayrımı.",
+   "hedefte": "var",
+   "not": "Var. Ama burada yalnız güvenlik kullanılıyor, canlılığa dönülmüyor."
+  },
+  {
+   "hedef": "Kilitlenme (BOUN 31): dört koşul ve tespit",
+   "ne_ariyor": "Dört koşul; önleme ile tespit farkı.",
+   "hedefte": "var",
+   "not": "Aynı graf orada ve 30'da “beklenenler grafı” adını taşıyor. 31 veritabanı dedektörünü zaten anlatıyor; burada kalan yeni bilgi, geri almanın neden hazır olduğu."
+  },
+  {
+   "hedef": "İşletim sistemleri yazıları (26–35): günlükleme",
+   "ne_ariyor": "Günlüklemenin “tek tek kurulmuş” mekanizmalar arasında sayılması.",
+   "hedefte": "yok",
+   "not": "Hiçbirinde yok. 34'ün haritası günlüğün adını bilerek bu yazıya bırakıyor."
+  },
+  {
+   "hedef": "Kapsamı kuran ilk yazı (BOUN 1): bilimsel hazırlık üçlüsü",
+   "ne_ariyor": "“Bilimsel hazırlık üçlüsünün veri yapıları dersi” derken üç dersin adını.",
+   "hedefte": "var",
+   "not": "Paragraf çıkarsa gönderme de kalkar."
+  },
+  {
+   "hedef": "Sıradaki yazı, sözlü anlatım provası (BOUN 40)",
+   "ne_ariyor": "Altmış-doksan saniyelik cevabın omurgası, takip sorusunda genişletme, tahtaya ne çizileceği, araştırma yönü.",
+   "hedefte": "var",
+   "not": "Hepsi orada, ama 40'ın çerçevesi de sözlü mülakattan çıkarılacak. Burada tek cümlelik konu bağı yeter."
+  }
+ ],
+ "bosluklar": [
+  {
+   "tur": "eskimis_iddia",
+   "onem": "yuksek",
+   "yer": "Sırada ne var, 2. paragraf",
+   "alinti": "Ama bu serinin ölçütü yazılı bir sınav değil, sözlü bir savunma.",
+   "sorun": "Bugün tersi doğru: yüksek lisans adayları yazılı bilimsel sınava giriyor, sözlü mülakat kalktı. Bu cümleye güvenen okur yanlış biçimde hazırlanır.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (23 Aralık 2026): “All applicants are required to take the written scientific examination.” Sayfada mülakat geçmiyor. Sözlü yalnız doktorada: “Applicants who pass the written scientific examination take the oral scientific examination.” (https://cmpe.bogazici.edu.tr/graduate/phd-program/)",
+   "oneri": "Bölüm bütünüyle çıksın, yazı kendi sonucuyla bitsin. Örneğin: “İndeks eklemeden önce kaç satırın uyacağını söyle. İki işi aynı anda çalıştırmadan önce hangi kuralın korunacağını söyle. İkisini de söyleyebiliyorsan hızın da doğruluğun da hesabını verebilirsin.” Sonraki yazıya bağ gerekiyorsa tek cümle yeter."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "yuksek",
+   "yer": "Bütün mekanizmaların buluştuğu yer, 2. ve 3. paragraf",
+   "alinti": "Lisans transkriptinde veritabanı dersi görünüyorsa üzerine soru gelmesi olağandır … katalog tanımı bu makalenin kapsamını neredeyse birebir sayar",
+   "sorun": "İki paragraf okura veritabanının sınavda sorulacağını düşündürüyor. Sınavın konu listesinde veritabanı yok; transkripte bakıp soru soran kurul da yüksek lisansta kalktı. “Neredeyse birebir” de tutmuyor: katalog tanımında varlık–ilişki modeli, sorgu dilleri, hiyerarşik ve ağ modelleri, güvenlik ve küçük bir sistem yazma işi de var, yazıda hiçbiri yok.",
+   "kanit": "Sınav konuları (https://cmpe.bogazici.edu.tr/graduate/ms-program/, 23 Aralık 2026): programlamaya giriş zorunlu; kalan sorular lineer cebir ile olasılık ve istatistik ya da veri yapıları ve algoritmalar, işletim sistemleri, sayısal tasarım, ayrık yapılar arasından. CMPE321 tanımı (https://cmpe.bogazici.edu.tr/courses/cmpe321/): “Entity-relationship modeling of data. Hierarchical, network and relational models. Data description and query languages.” İşletim sistemleri izlencesi (https://registration.bogazici.edu.tr/ais/course/7558, 2026/2027-1, taslak) senkronizasyonu, kilitlenmeyi ve saklama yönetimini sayıyor.",
+   "oneri": "İki paragraf çıksın, yerine tek cümle gelsin: “Veritabanı sınavın konusu değil; ama bağıntı (ayrık yapılar), kilit ve kilitlenme (işletim sistemleri), blok okuması (veri yapıları) ve dağılım varsayımı (olasılık) burada aynı problemde buluşuyor.” Ardından doğrudan gözlemle başla: aynı sorgu, aynı indeks; bir müşteride 13 blok okunuyor, öbüründe tablonun tamamı."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "yuksek",
+   "yer": "İndeks her zaman hızlandırır mı, tablodan sonraki paragraf",
+   "alinti": "Kümelenmemiş indeksin kırılma noktası 3 + k = 25.000, yani yaklaşık 25.000 satır — tablonun yüzde 2,5'i.",
+   "sorun": "Yüzde 2,5'in nereden geldiği söylenmiyor; okur onu indekslerin genel kuralı sanır. Sayı yalnız bir bloğa 40 satır sığmasından çıkıyor: tam tarama bir okumada 40 satır getirir, dağınık indeks bir satır. Aranan pay 1/40'tan küçükse indeks kazanır; tablonun büyüklüğü eşitlikten düşer. Yazının ana fikri tam bu adımda, atlanan da o.",
+   "kanit": "Kendi hesabım, bir milyon satır ve 4 KB blok: satır 100 bayt → eşik %2,5; 400 bayt (blokta 10 satır) → %10; 1.000 bayt (4 satır) → %25; 2.000 bayt (2 satır) → %50. Genel hâli: N satır, blokta b satır varsa tablo N/b blok, indeks yaklaşık k blok; eşitlik k/N = 1/b.",
+   "oneri": "Eşitliği bir kez harflerle çöz (k = N/b, yani pay 1/b), sonra sözle söyle: “Tam tarama bir okumada 40 satır getirir, dağınık indeks bir satır. Bu yüzden indeks ancak 40 satırda birden azı aranıyorsa kazanır.” Ardından satırı 400 bayta çıkar ve yeni eşiği okura sordur: yüzde 10. Kutunun yerini bu küçük problem alabilir."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "yuksek",
+   "yer": "İndeks her zaman hızlandırır mı (hesap, Şekil 2, kutu) ve özet",
+   "alinti": "İkisini eşitlersen kırılma noktası yaklaşık 25.000 satır, yani tablonun yüzde 2,5'i çıkar: bunun üstünde tam tarama daha ucuzdur.",
+   "sorun": "Hesap, indeksin atlaya atlaya okuduğu blokla tam taramanın art arda okuduğu bloğu aynı fiyattan sayıyor; varsayımlar arasında bu yok. Yazı bir bölüm sonra ardışık erişimin iki yüz kat hızlı olduğunu söylüyor, ama buraya uygulamıyor. Rastgele okuma r kat pahalıysa eşik 1/(40r) olur. Okur, satırların yüzde 1'ini getiren sorguda indeksin kazanacağını öğreniyor; döner diskte açık farkla kaybeder.",
+   "kanit": "Kendi hesabım, aynı tablo. Ders kitabının disk sayılarıyla (konumlanma 4 ms, blok aktarımı 0,1 ms; https://www.db-book.com/slides-dir/PDF-dir/ch15.pdf, slayt 15.8) eşik 608 satır, %0,06. Aynı slaytın SSD sayılarıyla (20–90 µs ve 2–10 µs) 2.271–2.498 satır, %0,23–0,25. Dosya sistemleri yazısının diskiyle (6,03 ms; 124 MB/s) 134 satır, %0,013. PostgreSQL'in varsayılan fiyatlarıyla (ardışık 1, rastgele 4; https://www.postgresql.org/docs/current/runtime-config-query.html) 6.247 satır, %0,6.",
+   "oneri": "Varsayımlara ekle: “rastgele ve ardışık okumayı aynı fiyattan sayıyorum”. Tablodan sonra bunu gevşet: “Rastgele okuma r kat pahalıysa eşik 1/(40r)'ye iner; r = 4 için yüzde 0,6.” Yüzde 2,5'i kural diye değil, eşit fiyat varsayımının verdiği sonuç diye an. Tablo bellekteyse farkın kapandığını da söyle. Özet ile Şekil 2'nin notu aynı koşulu taşısın."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "yuksek",
+   "yer": "Mülakatta nasıl görünür, ölçü refleksi; kutunun son cümlesi",
+   "alinti": "Üçüncü sayı ilk ikisinden çok uzaksa sorun indeksin varlığı değil, istatistiğin güncelliğidir. … sistemin elindeki istatistik güncel değilse bahis kötü oynanır",
+   "sorun": "Yazının kendi örneğiyle çelişiyor. Toptancı örneğinde “100.000 farklı müşteri” bilgisi güncel ve doğru; yanlış olan, siparişlerin müşterilere eşit dağıldığı varsayımı. İstatistiği yenilemek bu hatayı düzeltmez. Okur yanlış tanıyı öğreniyor.",
+   "kanit": "Denedim (SQLite 3.50.4): 1.000.000 satır, 100.000 müşteri, birinde 300.000 satır. ANALYZE'dan hemen sonra istatistik “1000000 10”, yani değer başına 10 satır; 7 siparişli müşteri için de toptancı için de indeks seçildi. PostgreSQL belgesi (https://www.postgresql.org/docs/current/planner-stats.html, 23 Aralık 2026): istatistikler “always approximate even when freshly updated”; koşullar birbirinden bağımsız sayılır, sütunlar bağlıysa bu tutmaz.",
+   "oneri": "“Beklenen satır sayısı gerçeğinden çok uzaksa sorun kestirimdedir” de ve üç nedeni ayır: istatistik eskidir (yenilemek düzeltir); değerler eşit dağılmamıştır (yenilemek yetmez, sık değerler ayrıca tutulmalı); iki koşul birbirine bağlıdır (şehir ile posta kodu gibi; ayrı ayrı çarpan sistem çok az satır bekler). Kutudaki cümle de böyle düzelsin."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "yuksek",
+   "yer": "İndeks her zaman hızlandırır mı, çarpık dağılım paragrafı; kutu ve özet",
+   "alinti": "gerçek maliyet 3 + 300.000 = 300.003 blok okumadır — tam taramanın on iki katı",
+   "sorun": "On iki kat “gerçek maliyet” diye veriliyor; oysa hiçbir bloğun yeniden kullanılmadığı en kötü durum. Örnek tek bir müşterinin siparişleri: B+-ağacında aynı anahtarın satır yerleri sıralı durur, satırlar tablo sırasıyla gelir ve her blok bir kez okunur. 300.000 satır 25.000 bloğun hepsine değdiği için indeks yine kazanamaz, ama bedeli tam taramadan yalnız biraz fazladır. Yazı bölümün başında “en kötü durum” demişti, burada unutuyor.",
+   "kanit": "Kendi hesabım: en az 3 + 1.171 + 25.000 = 26.174 blok, 1,05 kat; en çok 300.003, 12 kat. SQLite'ta aynı anahtarın 60.000 satırı yerlerine göre sıralı geldi: 5.000 blok, her biri bir kez. Aralık koşulunda ise 34.307 satır 34.288 blok değişimi yaptı. PostgreSQL aynı anahtarın satır yerlerini “sorted array of TIDs” olarak tutabiliyor (https://www.postgresql.org/docs/current/btree.html) ve eşleşenleri okumadan önce fiziksel sıraya dizebiliyor (https://www.postgresql.org/docs/current/using-explain.html).",
+   "oneri": "Aralıkla ver: “300.000 satır tablonun bütün bloklarına dağılmıştır; indeks en iyi durumda 26.174 blok okur ve tam taramayı yine geçemez. Hiçbir blok bellekte kalmazsa bedel 300.003'e, on iki kata çıkar.” On iki katı asıl örnek yapmak istiyorsan koşulu aralığa çevir (tutarı 100 ile 200 lira arasında olan siparişler); orada indeks sırası tablo sırası değildir ve her satır başka bloğa götürür."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Bütün mekanizmaların buluştuğu yer (yazının kuruluşu)",
+   "alinti": "Blok muhasebesi, tampon havuzu, dış bellek modeli, kilit, kilitlenme tespiti, günlükleme, dayanıklılık takası — bunların hepsini aynı kod tabanında bulmak istiyorsan",
+   "sorun": "Yazı ilişkisel modeli, indeksi ve transaction'ı yan yana koyuyor, üçünü bir arada tutan fikri söylemiyor; gerekçesi bir envanter. Envanter de yanlış: günlükleme önceki yazılarda hiç kurulmadı, tampon havuzu bir kez tanımsız geçti, dış bellek modeli başka fazda. Oysa bağ metnin içinde duruyor: sorguyu yazan nasıl bulunacağını, transaction'ı yazan öbürleriyle nasıl çakışacağını düşünmez; ikisini de sistem üstlenir.",
+   "kanit": "“nasıl bulunacağını söylemez” cümlesi 2. bölümün sonunda, sonraki bölümlerde bir daha anılmıyor. “Günlükleme” sözcüğü BOUN 38'in kapanışı ile bu paragraf dışında seride yok. PostgreSQL ikinci sözü açıkça veriyor: tek başına doğru iş yaptığı gösterilen transaction, sıralanabilir düzeyde her karışımda doğru çalışır (https://www.postgresql.org/docs/current/transaction-iso.html).",
+   "oneri": "Omurga iki söz olsun: “Ne istediğini söyle, yolu sistem bulsun” (indeks, maliyet, kestirim) ve “hangi adımların birlikte olacağını söyle, çakışmayı sistem önlesin” (transaction, sıralanabilirlik). Her sözün bedeli ve bozulduğu yer kendi bölümünde dursun; “Transaction” bölümü ikinci sözle açılsın. Günlük için “görmüştük” deme, burada ilk kez anlat."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Tablo aslında bir bağıntıdır, son paragraf",
+   "alinti": "Kazanan şey veri bağımsızlığıdır: sorgu ne istediğini söyler, nasıl bulunacağını söylemez.",
+   "sorun": "Bölümün asıl fikri bu, ama örneği yok. Üç bağımlılık da yalnız tanım cümlesi; tek bir sorgu gösterilmiyor. SQL adı gövdede hiç geçmiyor. Yazılımcı okur bunu her gün yazdığı şeye bağlayamıyor.",
+   "kanit": "Gövde tarandı: “SQL” ve “SELECT” yok. Codd 1970 aynı fikri soruyla kuruyor: “Can application programs … remain invariant as indices come and go?” (https://www.engineering.upenn.edu/~zives/03f/cis550/codd.pdf, 1.2.2). Denedim (SQLite, 50.000 satır): indeksi silince aynı sorgu metni aynı 60 satırı döndürdü, yalnız plan “SEARCH … USING INDEX”ten “SCAN”e değişti.",
+   "oneri": "Bir satırlık sorgu koy: SELECT * FROM sipariş WHERE müşteri = 4217. Sonra: “Bu satırda ne dosya var ne indeks. İndeksi silersen sorgu aynen çalışır, yalnız yavaşlar.” Üç bağımlılık bu örneğin üstünde birer cümleye iner. Aynı sipariş tablosu maliyet bölümünde de kullanılır."
+  },
+  {
+   "tur": "kaynaksiz_iddia",
+   "onem": "orta",
+   "yer": "Tablo aslında bir bağıntıdır, son paragraf",
+   "alinti": "Mülakatta \"ilişkisel model neden kazandı?\" sorusunun cevabı budur",
+   "sorun": "Codd'un hedefiyle pazarın sonucu karıştırılıyor. Codd 1970 veri bağımsızlığını hedef olarak koyuyor; modelin rakiplerini neden yendiğini söylemiyor, 1970'te söyleyemezdi de. Bu tek nedenli cevabın kaynağı yok ve alanın bilinen anlatısı başka nedenler sayıyor.",
+   "kanit": "Stonebraker ve Hellerstein, “What Goes Around Comes Around” (https://people.cs.umass.edu/~yanlei/courses/CS691LL-f06/papers/SH05.pdf): tartışma “was ultimately settled by three events”: VAX'ın başarısı, CODASYL motorlarının başka makineye taşınamaması, IMS'in mantıksal veritabanlarının karmaşıklığı. 9. ders: teknik tartışmalar çoğu zaman teknolojiyle ilgisi az nedenlerle kapanır.",
+   "oneri": "“Modelin hedefi buydu: veri bağımsızlığı” de. Pazar sorusu çıksın; kalacaksa ayrı cümle olsun: “Rakiplerini yenmesinde donanım ve pazar da rol oynadı.” “Fark yaratır” yargısı da gitsin."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "orta",
+   "yer": "Özet; Tablo aslında bir bağıntıdır, 1. paragraf",
+   "alinti": "bir tablo, kümeler makalesinde tanımladığımız bağıntının ta kendisidir … İlişkisel modelin temel nesnesi tam olarak budur",
+   "sorun": "Küme olmanın sonucu söylenmiyor: kümede sıra da tekrar da yoktur. Veri bağımsızlığının ilk maddesi buradan çıkar, ama okur bu bağı kuramıyor. Gerçek tablo da tam bir bağıntı değil: SQL tablosu aynı satırı iki kez tutabilir, hücresi boş kalabilir. Yazı sonradan “eşit anahtarlı satırların göreli sırası korunur” derken bağıntıda olmayan bir sıradan söz ediyor.",
+   "kanit": "Codd 1970, s. 379: “The ordering of rows is immaterial” ve “All rows are distinct”. PostgreSQL belgesi (https://www.postgresql.org/docs/current/ddl-constraints.html): her tabloda birincil anahtar bulunması kuralı “is not enforced by PostgreSQL”; anahtarsız tabloda aynı satır iki kez durabilir.",
+   "oneri": "Tanımdan sonra iki cümle: “Küme olduğu için aynı satır iki kez bulunmaz ve satırların sırası hiçbir anlam taşımaz; bu yüzden sistem onları diske istediği gibi dizebilir.” Sonra sınır: “SQL tablosu biraz gevşektir; anahtar koymazsan tekrar eden satıra izin verir.” Özetteki “ta kendisidir” de yumuşasın."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Tablo aslında bir bağıntıdır, terimler paragrafı",
+   "alinti": "Değerleri her n-liyi tek başına belirleyen değer alanına ya da birleşime birincil anahtar (primary key) denir. … başka bir bağıntının birincil anahtarının değerleri olan",
+   "sorun": "Birincil anahtar tanımı, bir bölüm sonra gelen süper anahtarın tanımıyla aynı (“satırı tek başına belirleyen bir sütun kümesi”); buna göre (sicil_no, ad) çifti de birincil anahtar olur. Eksik olan: gereksiz sütun taşımaması ve adaylar arasından seçilmesi. Yabancı anahtarda da “başka bir bağıntı” fazla dar; bir çalışanın yöneticisi aynı tablodadır.",
+   "kanit": "Codd 1970, s. 380: fazlası olmayan birden çok anahtar varsa “one of them is arbitrarily selected and called the primary key”; yabancı anahtar için “the possibility that S and R are identical is not excluded”. PostgreSQL ikincisini “self-referential foreign key” diye belgeliyor (https://www.postgresql.org/docs/current/ddl-constraints.html).",
+   "oneri": "“Satırı tek başına belirleyen ve içinden sütun atılamayan sütun kümesi anahtar adayıdır; biri seçilir, birincil anahtar olur.” Örnek: sicil_no adaydır, (sicil_no, ad) değildir, çünkü ad fazladır. Süper anahtar bunun yanında “fazlası olabilen hâli” diye gelsin. Yabancı anahtar: “başka bir satırın birincil anahtarını taşıyan sütun”."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Normal biçim: neden bölüyoruz, kod bloğundan sonraki paragraf",
+   "alinti": "Kurucu makale bu biçimin üç pratik sonucunu sayar ve üçü de mülakatta kullanılabilir … Yani normal biçim, verinin anlamını depolama kararlarından ayırır.",
+   "sorun": "Codd bu üç yararı normal biçim için değil, sistemler arasında toplu veri aktarırken kullanılacak iletişim biçimi için sayıyor. Çıkarım da yanlış yere bağlanıyor: depolama kararını ayıran şey tabloyu bölmek değil, bir önceki bölümün veri bağımsızlığı. Okur bölmenin yararını burada arar ve bulamaz.",
+   "kanit": "Codd 1970, s. 381: “The communication form would be a suitably compressed version of the array representation and would have the following advantages: (1) It would be devoid of pointers … (3) It would contain no indices or ordering lists.” (https://www.engineering.upenn.edu/~zives/03f/cis550/codd.pdf)",
+   "oneri": "Paragraf çıksın; akış 1NF'ten doğrudan tekrar sorununa geçiyor. Kaynakçadaki “normal biçimin üç pratik sonucu” sözü de düzelsin."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Normal biçim: neden bölüyoruz, öğretim üyesi–bölüm örneği",
+   "alinti": "Hiç öğretim üyesi olmayan yeni bir bölümü kaydetmek de ancak boş değerlerle mümkündür. Buna güncelleme anomalisi (update anomaly) denir.",
+   "sorun": "İki ayrı sorun tek ada bağlanıyor: yeni bölümü yazamamak ekleme anomalisidir. “Boş değerlerle mümkün” de doğru değil; sicil_no bu tablonun anahtarı, boş kalamaz, bölüm hiç yazılamaz. Üçüncüsü eksik: son öğretim üyesi silinince bölümün bütçesi de gider. Güncelleme örneğinin nedeni de yarım: tek bir UPDATE cümlesi kırk satırı birden değiştirir; asıl sorun, kopyaların aynı kalmasını hiçbir şeyin zorlamaması.",
+   "kanit": "Codd 1971 üçünü ayrı sayıyor: “undesirable insertion, update and deletion dependencies” (https://forum.thethirdmanifesto.com/wp-content/uploads/asgarosforum/987737/00-efc-further-normalization.pdf). PostgreSQL: birincil anahtar “both unique and not null” olmalı (https://www.postgresql.org/docs/current/ddl-constraints.html). “Boş değer” sözü ders kitabı slaytı 7.4'te de geçiyor; yazı oradan almış.",
+   "oneri": "Aynı kırk satırla üç kısa cümle: “Kırk birinci satır yeni bütçeyle eklenir, eskiler eski kalır. Öğretim üyesi olmayan bölüm yazılamaz, çünkü sicil_no boş olamaz. Son öğretim üyesi silinince bölümün bütçesi de silinir.” Adları ver: güncelleme, ekleme, silme anomalisi."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Normal biçim: neden bölüyoruz, çözüm paragrafı",
+   "alinti": "Çözüm, bu işlevsel bağımlılığı kendi tablosuna taşımaktır … Artık her işlevsel bağımlılığın sol tarafı kendi tablosunun anahtarıdır.",
+   "sorun": "Bölmenin bilgi kaybettirmediği söylenmiyor. Okur “ikisini birleştirince baştaki tabloyu geri alır mıyım?” diye sorar, cevap yok. Nedeni kısa: ortak sütun bölüm_adı ikinci tablonun anahtarı, bu yüzden her öğretim üyesi tam bir bölüm satırıyla eşleşir. Başka bir sütundan bölersen uydurma satırlar çıkar.",
+   "kanit": "Denedim, üç satırlık tablo: bölüm_adı üzerinden bölüp birleştirince 3 satır geri geldi; ad üzerinden bölünce 5 satır çıktı, ikisi uydurma. Kural slayt 7.18'de: ortak sütunlar parçalardan birinin anahtarıysa bölme kayıpsızdır (https://www.db-book.com/slides-dir/PDF-dir/ch7.pdf).",
+   "oneri": "Çözümün ardına: “Bölmek bilgi kaybettirmez, çünkü iki tabloyu bağlayan bölüm_adı ikinci tablonun anahtarıdır; her öğretim üyesi tam bir bölüm satırı bulur.” Karşı örnek tek cümle: aynı adlı iki kişi varken ad üzerinden bölersen birleştirince olmayan satırlar çıkar. Bu, okurun kâğıtta gösterebileceği bir iddia; bölümün ispat işi olabilir."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "orta",
+   "yer": "Normal biçim: neden bölüyoruz, BCNF ve 3NF cümleleri",
+   "alinti": "önemsiz olmayan her işlevsel bağımlılığın sol tarafı bir süper anahtar (superkey) … bazı bağımlılıkları tek tabloda denetleyebilmek için sınırlı bir tekrara izin verir",
+   "sorun": "“Önemsiz olmayan” açıklanmıyor. 3NF'nin ölçütü hiç söylenmiyor, yalnız niyeti var; okur bir tabloya bakıp 3NF'te mi diyemez. BCNF'den ne zaman vazgeçildiği de örneksiz.",
+   "kanit": "Ders kitabı slaytları (https://www.db-book.com/slides-dir/PDF-dir/ch7.pdf, 23 Aralık 2026): 7.17, sağ taraf zaten sol tarafın içindeyse bağımlılık önemsizdir; 7.28–7.30, 3NF ek olarak sağdaki sütun bir aday anahtarın parçasıysa izin verir; örnek dept_advisor(s_ID, i_ID, dept_name) BCNF'de değil, 3NF'de.",
+   "oneri": "“Önemsiz olmayan”ı yan cümleyle aç: “(ad, maaş → ad gibi her zaman doğru olanlar dışında)”. 3NF ya tek örnekle kurulsun ya da yalnız adı geçsin. Örnek: danışman(öğrenci, hoca, bölüm). Her hoca tek bölümde (hoca → bölüm); öğrencinin her bölümde tek danışmanı var (öğrenci, bölüm → hoca). Bölersen ikinci kural tek tabloda denetlenemez; 3NF bölmez, hocanın bölümünün tekrarlanmasına razı olur."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Normal biçim: neden bölüyoruz, son cümle",
+   "alinti": "Hepsinin amacı aynıdır: aynı olguyu iki yerde saklamamak, böylece iki kopyanın birbirinden ayrılmasını imkânsız kılmak.",
+   "sorun": "Aynı bölümün iki cümlesiyle çelişiyor: “1NF tekrarı engellemez” ve 3NF “sınırlı bir tekrara izin verir”. BCNF için bile fazla: öğretim üyesinin birkaç telefonu ve birkaç çocuğu aynı tablodaysa BCNF'de de tekrar kalır.",
+   "kanit": "Slayt 7.33–7.34: inst_info(ID, child_name, phone) BCNF'de, ama bir telefon eklemek iki satır eklemeyi gerektiriyor (https://www.db-book.com/slides-dir/PDF-dir/ch7.pdf).",
+   "oneri": "“1NF hücreyi bölünmez kılar; BCNF, bir sütunun başka bir sütunu belirlemesinden doğan tekrarı kaldırır; 3NF denetim kolaylığı için onun birazına izin verir.” Hata listesindeki “güncelleme anomalisini imkânsız kılmaktır” sözü de aynı biçimde düzelsin ya da listeyle birlikte çıksın."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "İndeks tam olarak nedir, 2. paragraf",
+   "alinti": "Tabloya bir indeks eklemek veriyi değiştirmez, yeni bir erişim yolu açar.",
+   "sorun": "İndeksin bedeli tanımlandığı yerde yok; yazma maliyeti üç bölüm sonra, takip sorusunun içinde tek cümle. Okur o ana kadar yalnız okuma tarafını tartıyor ve “zararı yok, her sütuna bir tane” sonucuna varabilir. “Her zaman hızlandırır mı?” sorusunun cevabı böylece yarım kalıyor.",
+   "kanit": "Codd 1970, 1.2.2: indeks sorguyu hızlandırır, ama “slow down response to insertions and deletions”. Denedim (SQLite, 200.000 satır ekleme): 0, 1 ve 5 indeksle dosya 4.666, 5.355 ve 8.128 sayfa; süre indekssiz hâlin yaklaşık 2 katı ve 4–6 katı (çalıştırmadan çalıştırmaya oynuyor).",
+   "oneri": "Tanımın hemen ardına: “Bedeli yazarken ödenir: her ekleme, silme ve anahtar değişikliği indekse de yazılır, indeks ayrıca yer tutar.” Maliyet bölümünün sonunda kararı iki taraflı kur: okumada kazanılan blok, yazmada eklenen iş. Son bölümdeki cümle böylece yerini bulur."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "İndeks tam olarak nedir, B+-ağacı paragrafları",
+   "alinti": "Bu tek değişiklik neyi kazandırır? Bir sonraki anahtara geçmeyi.",
+   "sorun": "İki değişiklik tek sayılıyor: bütün anahtarların yaprağa inmesi ve yaprakların bağlanması. İlkinin neden gerekli olduğu yok; okur “düz B-ağacının yapraklarını bağlasak yetmez mi?” diye sorar. Yetmez, çünkü anahtarların bir kısmı üst düğümlerde kalır ve zincirde eksik olur. İlk değişikliğin ikinci kazancı da yok: üst düğüm satır yeri taşımayınca bloğa daha çok ayraç sığar, ağaç daha geniş dallanır.",
+   "kanit": "Şekil 1'in anahtarlarıyla denedim: 28, 55 ve 80 üst düğümlerde kalsaydı yaprak zinciri 12, 15, 22, 33, 40, 61, 68, 88, 92 olur, üçü atlanırdı. Comer 1979, 3. bölüm: “all keys reside in the leaves”; üst düzeyler “consist only of an index, a roadmap” (https://carlosproal.com/ir/papers/p121-comer.pdf).",
+   "oneri": "Sırayı çevir: önce istenen şey (anahtarları sırayla gezmek), sonra engel (28, 55 ve 80 üstte kalırsa zincir eksik), sonra iki değişiklik. “Neyi kazandırır?” sorusu çıksın."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "İndeks tam olarak nedir; Mülakatta nasıl görünür, üçüncü hata",
+   "alinti": "B-ağacı ile B+-ağacını aynı sanmak — fark yapraklardaki bağlantıdır ve kendini aralık sorgusunda gösterir.",
+   "sorun": "Yaprakları bağlamanın gerekçesi aralık sorgusu, ama gövdede hiç anlatılmıyor; adı yalnız özette, şeklin alt metninde ve bu listede geçiyor. Okur “sıradaki anahtara geçmek”in hangi soruya yaradığını göremiyor. Girişte sorulan “neden bu indeks?” de bu yüzden cevapsız: aralık ve sıra isteyen için B+, yalnız eşitlik isteyen için hash da olur.",
+   "kanit": "Metin tarandı: “aralık sorgusu” üç kez, üçü de gövde dışında ya da listede. BOUN 1, 13 ve 14 de terimi açmadan kullanıyor. Örnek Şekil 1'de hazır: 22 ile 61 arası için 22'nin yaprağına bir kez inilir, sağa yürünür: 22, 28, 33, 40, 55, 61; üç yaprak.",
+   "oneri": "Şekil 1'den önce tek örnek: “22 ile 61 arasındaki anahtarları istiyorsun. Köke bir kez iner, 22'yi bulur, sonra bağlardan sağa yürürsün; üç yaprak okur, bir daha köke dönmezsin.” Ardından yan cümle: hash indeksi bunu yapamaz, çünkü kovalar sıra tutmaz. “Neden bu indeks?”in cevabı bu olur."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "orta",
+   "yer": "İndeks tam olarak nedir, “sıradaki” işlemi",
+   "alinti": "B+-ağacında en fazla bir erişimdir. Üstelik bir dosyayı sırayla tararken hiçbir düğüme iki kez uğranmaz, yani bellekte tek bir düğümlük yer yeterlidir.",
+   "sorun": "Okur, B+-ağacında sıralı gezinmenin baştan sona logaritma kadar ucuzladığını sanır. Uzun gezinmede düz B-ağacı da, kökten inen yolu bellekte tutarak her düğümü bir kez okur. Kazanç başka yerde: tek bir “sıradaki” adımının en kötü durumu, bellekte tutulacak yer (yol yerine tek düğüm) ve daha geniş dallanma.",
+   "kanit": "Kendi hesabım, bir milyon anahtar ve düğüm başına 256: sayfalar doluyken baştan sona gezinme düz B-ağacında 3.907, B+-ağacında 3.909 düğüm okuması; adım başına ortalama ikisinde de 0,004. Comer 1979, “Sequential Processing”: düz ağacı baştan gezen yöntem yolu yığında tutar “to avoid reading them twice”; logaritmik bedel tek adım için “may require” diye veriliyor.",
+   "oneri": "“Tek adımda, en kötü durumda” de ve dengeyi söyle: “Baştan sona gezmede ikisi de her düğümü bir kez okur; B+-ağacı bunu bellekte yol tutmadan yapar.”"
+  },
+  {
+   "tur": "sekil_kusuru",
+   "onem": "orta",
+   "yer": "İndeks tam olarak nedir, Şekil 1",
+   "alinti": "Her yapraktan kesik çizgi bir tablo bloğuna iniyor: blok 7, blok 214, blok 3, blok 991.",
+   "sorun": "Yaprak başına tek ok var; yapraktaki üç anahtarın satırları aynı bloktaymış gibi duruyor. Bu, kümelenmiş indeksin resmi. Alttaki not ise her girdinin ayrı bloğa gidebileceğini söylüyor. Yazının bütün maliyet farkı bu oklarda, şekil tersini gösteriyor. “Gerçek anahtar olması gerekmez” denirken 28, 55 ve 80'in üçü de gerçek anahtar; sağa yürüyüş de çizilmemiş.",
+   "kanit": "SVG'yi açtım: dört yaprak (12·15·22, 28·33·40, 55·61·68, 80·88·92), dört kesik çizgi; üst düğümler 55, 28, 80. Not: “Kümelenmemiş indekste her yaprak girdisi ayrı bir tablo bloğuna işaret edebilir”.",
+   "oneri": "Bir yaprağın üç anahtarından üç ayrı ok çıksın, farklı bloklara gitsin (28 → blok 214, 33 → blok 7, 40 → blok 991). Üst düğümlerden birini anahtar olmayan bir ayraç yap (28 yerine 25). 22'den 61'e giden yürüyüşü vurgula. Şekil o zaman 3 + k'yı da aralık okumasını da kendi başına anlatır; alt metin de aynı şeyi söylesin."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "orta",
+   "yer": "İndeks tam olarak nedir, kümelenmiş indeks ayrımı",
+   "alinti": "tablonun fiziksel sırasını indeksin sırasına uydurur; eşleşen satırlar diskte yan yana durur",
+   "sorun": "Okur, belirleyenin indeksin türü olduğunu öğreniyor. Belirleyen, satırların diskteki sırasının indeks sırasıyla ne kadar uyuştuğu. Siparişler geldikçe sona yazılıyorsa tarih indeksi, adı kümelenmemiş olsa da kümelenmiş gibi davranır. Tersine, bir kez sıraya dizilen tablo yeni satırlarla dağılabilir.",
+   "kanit": "PostgreSQL (23 Aralık 2026): pg_stats.correlation fiziksel sıra ile değer sırasının uyumudur; ±1'e yakınken indeks taraması “due to reduction of random access” ucuz sayılır (https://www.postgresql.org/docs/current/view-pg-stats.html). “Clustering is a one-time operation” (https://www.postgresql.org/docs/current/sql-repack.html).",
+   "oneri": "Ayrımı soruyla kur: “Eşleşen satırlar yan yana mı, dağınık mı?” Aynı tabloda iki uç ver: müşteri numarası (dağınık, 200.000 satır için 200.003 okuma) ve sipariş tarihi (geliş sırasıyla yazıldığı için yan yana, 5.003 okuma). Kümelenmiş indeks, bu düzeni sistemin bilerek kurmasıdır."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "İndeks tam olarak nedir ile maliyet tablosu arası",
+   "alinti": "Kümelenmemiş indeks yalnızca konumları verir; eşleşen satırlar tabloya dağılmıştır.",
+   "sorun": "İndeks konumun yanında değerin kendisini de tutar. Sorgu yalnız indeksteki sütunları istiyorsa tabloya gidilmez ve 3 + k geçmez; satırların yüzde 100'ü eşleşse de indeks kazanır. Kırılma noktasını anlatan yazının söylemesi gereken ilk istisna bu, metinde yok.",
+   "kanit": "Kendi hesabım: indeksin bütün yaprakları 3.907 blok, tablo 25.000 blok; müşteri başına sipariş sayısı yapraklardan 6,4 kat ucuza çıkar. PostgreSQL: “answer queries from an index alone without any heap access”; koşulu bütün sütunların indekste olması ve sayfaların çoğunun yakında değişmemiş olması (https://www.postgresql.org/docs/current/indexes-index-only-scans.html). Ders kitabı slaytı 14.63 de aynı fikri veriyor.",
+   "oneri": "Maliyet tablosundan sonra iki cümle: “İstediğin sütunlar indeksin içindeyse tabloya gitmen gerekmez. Müşteri başına sipariş sayısını 3.907 yapraktan okursun; satırların hepsi eşleşse de indeks kazanır.” Terim yalnız ad olarak geçsin: kapsayan indeks (covering index)."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "orta",
+   "yer": "İndeks her zaman hızlandırır mı, tablodan sonraki paragraf",
+   "alinti": "Bunun üstünde tam tarama daha ucuzdur ve iyileştirici indeksi kullanmayı reddeder.",
+   "sorun": "Kararı veren parça tanıtılmadan sahneye çıkıyor; gövdede yedi kez geçiyor, hiç açıklanmıyor. Neden var olduğu da yok. Oysa ilk bölümün fikri onu gerektiriyor: sorgu nasıl bulunacağını söylemiyorsa bunu seçen bir parça olmalı.",
+   "kanit": "Seri tarandı: “iyileştirici” yalnız bu yazıda geçiyor. Selinger ve ark. 1979, özet, aynı bağı kuruyor: istekler “non-procedurally, without reference to access paths” yazılır, erişim yolunu sistem seçer (https://courses.cs.washington.edu/courses/cse444/25wi/papers/selinger79.pdf).",
+   "oneri": "Bölümü köprüyle aç: “Sorgu nasıl bulunacağını söylemiyorsa bunu sistem seçmeli. Seçen parçaya iyileştirici (query optimizer) denir: olası yolların kaç blok okutacağını kestirir, en ucuzunu çalıştırır.” Veri bağımsızlığı ile maliyet hesabı böyle bağlanır."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "orta",
+   "yer": "İndeks her zaman hızlandırır mı, varsayımlar",
+   "alinti": "k 25.000'i aşınca aynı blok birden çok kez okunur (indeksin aleyhine, en kötü durum) ve eşleşmeler birden çok yaprağa yayıldığında fazladan yaprak okumalarını ihmal ediyorum",
+   "sorun": "Eşiği oynatan koşullar 53 sözcüklük tek cümlede ve parantezlerde. “Tampon havuzunda isabet olmuyor” açıklanmadan geçiyor; okunan bloğun bellekte kalıp kalmamasının eşiği değiştirdiği söylenmiyor. “25.000'i aşınca” da yanıltıcı: satırlar dağınıksa aynı bloğa dönüş çok önce başlar. Yaprakların tam dolu sayıldığı ise hiç yazmıyor, oysa az önce yarı dolu olabilecekleri söylendi.",
+   "kanit": "Kendi hesabım: rastgele dağılmış 25.000 eşleşme yaklaşık 15.900 ayrı bloğa düşer, okumaların üçte birinden çoğu tekrardır. Her blok bellekte tutulabilseydi, yapraklar da sayılınca eşik yaklaşık 99.000 satıra (%10) çıkardı. Yarı dolu sayfalarla indeks 7.813, 62 ve 1 blok; yine üç seviye.",
+   "oneri": "Koşulları kısa maddelere böl ve her birinin eşiği nereye ittiğini yaz: okunan blok bellekte tutulmuyor (tutulsa eşik yüzde 10 dolayına yükselir); rastgele ve ardışık okuma aynı fiyatta (değilse düşer); yapraklarda yürüme sayılmıyor; sayfalar dolu (yarı dolu olsa da üç seviye). Tampon havuzu: “diskten okunan blokların bellekte tutulduğu yer”."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "orta",
+   "yer": "İndeks her zaman hızlandırır mı, çarpık dağılım paragrafı",
+   "alinti": "iyileştirici F = 1/100.000 hesaplar ve ortalama 10 satır bekler; indeksi seçer, 13 blok okumayı öngörür",
+   "sorun": "1979 tarihli kural bugünkü sistemlerin davranışı gibi anlatılıyor. Birçok sistem en sık değerlerin listesini tutar, siparişlerin yüzde 30'unu alan müşteriyi orada görür ve bu örnekte doğru yolu seçer. Kural hâlâ yaşıyor, ama listeye girmeyen değerlerde ya da böyle bir liste tutmayan sistemlerde.",
+   "kanit": "PostgreSQL (https://www.postgresql.org/docs/current/row-estimation-examples.html, 23 Aralık 2026): “the selectivity for the most common values is found exactly”; kalanlar eşit dağılmış sayılır. Ders kitabı slaytı 16.41 de en sık n değeri ve histogramı anlatıyor (https://www.db-book.com/slides-dir/PDF-dir/ch16.pdf). Aynı veride SQLite 3.50.4 varsayılan ayarıyla indeksi seçti.",
+   "oneri": "İki adımda ver: “Elinde yalnız farklı değer sayısı varsa herkese 10 satır düşer, toptancı görünmez. Bu yüzden birçok sistem en sık değerleri ayrıca tutar.” Sonra bugün de süren hata: birbirine bağlı iki koşul. Şehir ile posta kodunun paylarını çarpan sistem gelenden çok az satır bekler."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Transaction, 3. paragraf",
+   "alinti": "geri alınmış bir transaction'ın etkileri başka hiçbir transaction tarafından hiç görülmez",
+   "sorun": "Bir bölüm sonraki tablo tersini söylüyor: READ UNCOMMITTED düzeyinde kirli okuma mümkün, yani geri alınacak değer okunabilir. Okur hangisine inanacağını bilemez. Bu cümle bir gözlem değil, tanımın istediği güvence; düzey gevşetilince o da gevşer.",
+   "kanit": "Gray 1981 bunu modelin tanımı olarak veriyor: geri alınanın etkileri başka transaction'lara “ever visible” değildir (https://jimgray.azurewebsites.net/papers/thetransactionconcept.pdf). Yazının kendi kirli okuma maddesi: “birincisi geri alınırsa ikincisi hiç var olmamış bir değer okumuştur”.",
+   "oneri": "“Tanım gereği” ekle ve bağla: “Geri alınanın izi kalmamalı, onu kimse görmemiş olmalı. İkincisi, işler aynı anda çalışırken kendiliğinden gelmez; yalıtım bunun içindir.” Atomiklikten yalıtıma doğal geçiş bu olur."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Transaction, son paragraf",
+   "alinti": "değişiklik asıl sayfalara yazılmadan önce ardışık bir günlüğe yazılır ve günlük diske indirilir",
+   "sorun": "Çökmeden sonra ne olduğu anlatılmıyor. Günlük yalnız kalıcılık için sunuluyor; oysa bölümün açtığı soruyu, yarısı gerçekleşen havaleyi de o çözüyor. Okur “ya hep ya hiç”in nasıl sağlandığını öğrenmeden bölüm bitiyor.",
+   "kanit": "Haerder ve Reuter 1983, 3.2.2 (http://www.cs.cmu.edu/afs/cs.cmu.edu/academic/class/15712-s05/www/readings/haerder83.pdf): geri alma bilgisi, değişiklik tabloya geçmeden önce günlüğe yazılmalı (“write ahead log” ilkesi budur); yeniden uygulama bilgisi, işin bittiği bildirilmeden önce. PostgreSQL de çökmeden sonra eksik değişiklikleri günlükten yeniden uyguluyor (https://www.postgresql.org/docs/current/wal-intro.html).",
+   "oneri": "Havaleyi bu paragrafa geri getir: “A'dan 100 lira düştü, B'ye eklenmeden makine kapandı. Açılışta günlüğe bakılır. Kesinleşme kaydı yoksa A'nın eski değeri geri yazılır; varsa eksik kalan değişiklik günlükten uygulanır.” Aynı günlük böylece hem “ya hep ya hiç”i hem kalıcılığı taşır. Dosya sistemleri yazısı günlüğün adını buraya bırakıyor."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "orta",
+   "yer": "Transaction, son paragraf",
+   "alinti": "Çünkü aynı makalede gördüğümüz gibi ardışık yazma rastgele yazmadan iki yüz kat mertebesinde hızlıdır",
+   "sorun": "İki yüz kat, 100 MB'ı kesintisiz okumanın sonucu. Bir kesinleşme çok küçük bir günlük parçası yazar; orada aktarım hızı değil, diske kaç kez gidildiği belirler. On dağınık sayfa yerine bir günlük yazması on kat dolayında kazandırır, iki yüz değil. Asıl kazanç da anılmıyor: aynı anda biten birçok transaction tek gidişi paylaşabilir.",
+   "kanit": "Dosya sistemleri yazısının diskiyle hesabım: 10 dağınık sayfa 10 × 6,03 = 60,3 ms; tek günlük yazması 6,03 ms, kol yerindeyse 2,03 ms: 10–30 kat. PostgreSQL gerekçeyi böyle veriyor: yalnız günlük dosyası indirilir ve “one fsync of the WAL file may suffice to commit many transactions” (https://www.postgresql.org/docs/current/wal-intro.html).",
+   "oneri": "“Neden daha ucuz? On dağınık sayfaya on ayrı gidiş yerine günlüğün sonuna tek gidiş. Aynı anda biten transaction'lar o gidişi paylaşır.” Sayı verilecekse 60 ms'ye karşı 6 ms; iki yüz kat cümlesi çıksın."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Yalıtım düzeyleri, 2. paragraf",
+   "alinti": "onları bir sırayla teker teker çalıştırmakla elde edilebilecek bir sonuca eşitse geçmiş doğrudur",
+   "sorun": "Doğruluğun neden böyle tanımlandığı yok; okur ölçütü ezberler. Atlanan adım: her transaction kuralı tek başına koruyorsa, art arda çalışınca kural hep korunur; öyleyse bir sıraya denk her sonuç da kuralı korur. Ölçüt, kuralın ne olduğunu bilmeden işler. “Geçmiş”in ne demek olduğu ve hangi sıranın sayıldığı (herhangi biri) da açık değil.",
+   "kanit": "Ders kitabı slaytı 17.16: “Each transaction preserves database consistency. Thus, serial execution of a set of transactions preserves database consistency.” (https://www.db-book.com/slides-dir/PDF-dir/ch17.pdf) Aynı düşünce doğruluk yazısındaki korunan değişmez (BOUN 19): her adım koruyorsa hepsi korur.",
+   "oneri": "Tanımdan önce: “Her transaction tek başına çalışınca kuralı koruyorsa, art arda çalışınca da korurlar; bu, korunan değişmez fikrinin aynısı. Araya girmeli bir çalışma, sıralardan birinin sonucunu veriyorsa kural yine korunmuştur.” Sınırı da söyle: kendi başına kuralı bozan transaction'ı bu ölçüt kurtarmaz."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Yalıtım düzeyleri, x ve y örneği",
+   "alinti": "birincisi y'yi −40'a, ikincisi x'i −40'a çeker ve ikisi de kesinleşir",
+   "sorun": "Her yazmanın neden izinli olduğu gösterilmiyor: 50 − 40 = 10, yani tek başına ikisi de kuralı koruyor. Bu ara sonuç olmadan okur “−40 yazan kuralı zaten bozmuş” diye düşünür ve örnek anlamını yitirir. Kuralın neyi anlattığı da yok.",
+   "kanit": "İki sırayı da yürüttüm: önce T1 → toplam 10, T2 bunu görür ve yazmaz; ters sırada da 10. Araya girince −80. Üçer adımın 20 araya girme düzeninden 15'i kuralı bozuyor. Kaynak örneği ortak hesaplarla anlatıyor: tek hesap eksiye düşebilir, toplam düşemez (Berenson ve ark. 1995, 4.2; https://arxiv.org/pdf/cs/0701157).",
+   "oneri": "Hikâyeyi ver: “Bir müşterinin iki hesabı var; biri eksiye düşebilir, toplam düşemez.” Sonra: ikisi de 50 ile 50'yi görür, her biri ayrı hesaptan 90 çeker ve “toplam 10 kalır, izin var” der; ikisi birden olunca toplam −80. Ardından iki sırayı dene: ikinci gelen toplamı 10 görür ve durur."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Yalıtım düzeyleri, kilit paragrafı",
+   "alinti": "hiçbir kilidi bıraktıktan sonra yeni kilit istememeye ise iki fazlı kilitleme (two-phase locking) denir",
+   "sorun": "Kuralın ne kazandırdığı yazmıyor: iki fazlı kilitleme sonucu bir sıraya denk tutar. Yazı “üç olguyu yasaklamak yetmiyor” diyor, yeteni söylemiyor. x ve y örneğine de dönülmüyor; okur yazma çarpıklığından nasıl kurtulacağını öğrenmeden bölüm bitiyor.",
+   "kanit": "Berenson ve ark. 1995, 2.3: “The fundamental serialization theorem is that well-formed two-phase locking guarantees serializability”. Örneği kilitlerle yürüttüm: ikisi de x'i ve y'yi okuma kilidiyle okur; T1 y'ye, T2 x'e yazmak isteyince birbirini bekler; biri geri alınır, yeniden denediğinde toplamı 10 görür ve yazmaz.",
+   "oneri": "Sonucu yaz ve örneği bitir: “İkisi de okuduğunu sonuna kadar kilitleseydi hiçbiri yazamaz, birbirini beklerdi. Sistem birini geri alır; o yeniden başladığında toplamı 10 görür ve yazmaz.” Kilitlenme paragrafı aynı örneğin devamı olur. Uygulamadaki karşılığı: sıralanabilir düzeyi seç, geri alınınca yeniden dene."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "orta",
+   "yer": "Yalıtım düzeyleri, x ve y örneği",
+   "alinti": "Olguların standarttaki dar okumasıyla ne kirli okuma olmuştur (kimse kesinleşmemiş değer okumadı) ne yinelenemez okuma",
+   "sorun": "“Dar okuma” açıklanmıyor; okur geniş okumanın ne olduğunu ve neden iki okuma bulunduğunu bilmiyor. Fark sonucu değiştiriyor: geniş okumada başkasının okuduğu veriye o bitmeden yazmak da yasak, bu örnek yakalanıyor. Yani “üç olguyu yasaklamak yetmez” cümlesini bu örnek yalnız dar okumada gösteriyor.",
+   "kanit": "Berenson ve ark. 1995, 2.2: dar okuma A1–A3, geniş okuma P1–P3; 4.2: “neither A5A nor A5B could arise in histories where P2 is precluded”. Örneği kodla denetledim: P2'nin geniş biçimi iki yerde çiğneniyor, A1 ve A2 çiğnenmiyor. Geniş okumanın da yetmediğini makale ayrıca söylüyor: “does not guarantee true serializability” (2.2).",
+   "oneri": "Terimi at, davranışı söyle: “Standardın cümlesini ‘aynı satırı iki kez okuyup farklı bulmak’ diye anlarsan bu örnek hiçbir maddeye uymaz. ‘Başkasının okuduğuna, o bitmeden yazmak’ diye geniş anlarsan yakalanır.” Bu fark kaynakçada kalmasın; sonucu belirleyen o."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Yalıtım düzeyleri, üçüncü olgu",
+   "alinti": "Hayalet (phantom): bir transaction bir koşulu sağlayan satır kümesini okur, ikincisi o koşulu sağlayan yeni satırlar ekler",
+   "sorun": "Hayaletin yinelenemez okumadan neden ayrı sayıldığı yok; okura aynı şeyin tekrarı gibi geliyor. Ayıran kilit: okuduğun satırı kilitleyebilirsin, henüz var olmayan satırı kilitleyemezsin. Koşulun kendisini ya da indeksteki aralığı kilitlemek gerekir. İndeks ile yalıtımı birbirine bağlayan yer de burası.",
+   "kanit": "Berenson ve ark. 1995, 2.3: koşul kilidi “any phantom data items not currently in the database” kapsar. Ders kitabı slaytları 18.33–18.36 aynı sorunu indeks yapraklarını kilitleyerek çözüyor (https://www.db-book.com/slides-dir/PDF-dir/ch18.pdf).",
+   "oneri": "Maddeye örnek ve neden ekle: “Bu gece kaç nöbetçi var?” diye iki kez soran transaction'ın arasına yeni nöbetçi eklenir. Okuduğu satırları kilitlemek yetmez, yeni satır o sırada yoktur. Aralığın kilitlenmesi gerekir; sıralı yapraklarda aralık, iki komşu anahtarın arasıdır."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Yalıtım düzeyleri, kilit paragrafının sonu",
+   "alinti": "Yalıtım düzeyleri pratikte bu iki eksenle ayarlanır: hangi kilitler alınıyor ve ne kadar süre tutuluyor.",
+   "sorun": "Yalnız okurken de kilit alan sistemler için doğru. PostgreSQL ve Oracle okuyanı bekletmez, satırın eski sürümünü gösterir; orada düzeyi belirleyen, hangi andaki hâlin okunduğu. Yazı çok sürümlü düzeyi bir paragraf önce anmıştı. Kilitli sistemde hangi düzeyin neyi ne kadar tuttuğu da yazmadığı için cümle kullanılamıyor.",
+   "kanit": "Berenson ve ark. 1995, Tablo 2: READ COMMITTED okuma kilidini hemen bırakır; REPEATABLE READ satırınkini sonuna kadar tutar, koşulunkini bırakır; SERIALIZABLE ikisini de tutar. PostgreSQL: Read Committed her sorgunun, Repeatable Read ilk sorgunun başındaki kesinleşmiş hâli okur (https://www.postgresql.org/docs/current/transaction-iso.html).",
+   "oneri": "İki aile de: “Okurken de kilit alan sistemde düzeyi, okuma kilidinin ne kadar tutulduğu belirler; sürüm tutan sistemde hangi andaki hâlin okunduğu.” Kilit için üç satır yeter: hemen bırak, okunan satırı sonuna kadar tut, koşulu da sonuna kadar tut."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "orta",
+   "yer": "Yalıtım düzeyleri, anlık görüntü yalıtımı",
+   "alinti": "birçok sistemin kilit yerine kullandığı çok sürümlü bir düzeyi — anlık görüntü yalıtımını (snapshot isolation) — tanımlar",
+   "sorun": "Adı var, ne yaptığı yok; “çok sürümlü” de açılmıyor. Okur bu yüzden yazma çarpıklığının neden geçtiğini göremez: iki transaction da başlangıçtaki 50 ile 50'yi okur; sistem yalnız aynı satıra iki kez yazılmasını yakalar, burada biri x'e öbürü y'ye yazar.",
+   "kanit": "Berenson ve ark. 1995, 4.2: okumalar başlangıçtaki görüntüden yapılır; kesinleşme ancak aynı veriye yazan başka biri araya girip bitirmediyse olur (“First-committer-wins”). PostgreSQL'in Repeatable Read düzeyi bu teknikle kurulu: hayalete izin vermez, ama sonucu bir sıraya denk olmayabilir (https://www.postgresql.org/docs/current/transaction-iso.html).",
+   "oneri": "“Her transaction başladığı andaki hâli okur, kimseyi beklemez. Bitince yalnız şuna bakılır: yazdığım satıra benden önce başkası yazıp bitirdi mi?” Sonra örneğe bağla: satırlar farklı olduğu için ikisi de geçer. Düzey adlarının sisteme göre değiştiğini de ekle: PostgreSQL'de REPEATABLE READ seçmek anlık görüntüyü seçmektir."
+  },
+  {
+   "tur": "kaynaksiz_iddia",
+   "onem": "orta",
+   "yer": "Mülakatta nasıl görünür, altıncı hata",
+   "alinti": "çoğu sistemin varsayılanı daha gevşektir ve üç olgudan bazıları serbesttir",
+   "sorun": "Doğru, ama kaynaksız ve hata listesine gömülü. Okurun işine en çok yarayacak sonuç bu: düzey seçmezsen x ve y örneğindeki hata mümkündür. Hangi sistemde hangi düzeyin çalıştığı da yazmıyor.",
+   "kanit": "23 Aralık 2026'da bakıldı. PostgreSQL: “Read Committed is the default isolation level” (https://www.postgresql.org/docs/current/transaction-iso.html). SQL Server: READ COMMITTED “is the SQL Server default” (https://learn.microsoft.com/en-us/sql/t-sql/statements/set-transaction-isolation-level-transact-sql). Oracle 19c, Database Concepts: “read committed (default)” (https://docs.oracle.com/en/database/oracle/oracle-database/19/cncpt/data-concurrency-and-consistency.html). MySQL'in belgesi açılamadı.",
+   "oneri": "Gövdeye, düzey tablosunun altına: “PostgreSQL, Oracle ve SQL Server'da düzey seçmezsen READ COMMITTED çalışır; az sonraki örnek varsayılan ayarda mümkündür.” Kaynak notuna üç belge ve bakılan tarih girsin."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "orta",
+   "yer": "Mülakatta nasıl görünür (bölümün bütünü)",
+   "alinti": "Takip zinciri genellikle şu üç halkadır … Altı tipik hata var. … Bir de ölçü refleksi … İngilizce karşılıklar hazır olmalıdır",
+   "sorun": "Bölüm sözlü mülakata göre kurulmuş; yüksek lisansta o mülakat yok. Beceri olarak yaşayabilecek kısım yaklaşık üçte bir: üç takip sorusu (bir problem zinciri olarak) ve okunan blok, dönen satır, beklenen satır karşılaştırması. Gövdeye taşınacaklar: yazma bedeli, ACID'de hangi özelliğin neye baktığı, varsayılan düzeyin gevşek olması. Çıkacaklar: gövdeyi yineleyen dört hata ve İngilizce liste. Okura bir şey ispatlatan parça hiç yok.",
+   "kanit": "Sayım: bölüm 260 sözcük; takip zinciri 41, hatalar 110, ölçü 42, İngilizce liste 67. Listedeki 34 terimin 23'ü gövdede zaten İngilizcesiyle geçiyor; eksik 11: degree, tuple, data independence, BCNF ile 3NF'nin açık adları, B+-tree, non-clustered index, access path, query optimizer, external sort, isolation level. Sınav biçimi: https://cmpe.bogazici.edu.tr/graduate/ms-program/ (23 Aralık 2026).",
+   "oneri": "Bölümün yerine gövdeye üç kısa iş dağıt; cevapları yazıdaki hesapla kurulsun. Çöz: satır 400 bayt, blok 4 KB; hangi paydan sonra tam tarama kazanır? (yüzde 10) Açıkla: 10 satır bekleniyor, 300.000 geliyor; üç neden ne olabilir, hangisini istatistik yenilemek düzeltir? İspatla: x = y = 50 örneğinin sonucu iki sıranın hiçbirinde çıkmaz. Eksik 11 terimin İngilizcesi ilk geçtiği yere parantezle girsin."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "orta",
+   "yer": "Gövdede dağınık mülakat cümleleri ve kutu",
+   "alinti": "Mülakatta ikisi de tek bir İngilizce sözcükle söylenecek … farkı mülakatta sorulur … Cevabını bir hesapla savun ve kırılma noktasını söyle. Doksan saniye.",
+   "sorun": "Gövdede sekiz cümle değerini mülakatta işe yaramasından alıyor: “üçü de mülakatta kullanılabilir”, “mülakatta asıl sorulan”, “mülakatta söylenmesi gereken” gibi. Yüksek lisansta o mülakat yok. Bu sözler konuyu da ilerletmiyor; çıkınca anlam kaybı olmuyor.",
+   "kanit": "Sayım: özet ve bölüm başlığı dışında gövdede sekiz “mülakat” geçişi. Sınav yazılı, 12 sorudan 6'sı çözülüyor (https://cmpe.bogazici.edu.tr/graduate/ms-program/, 23 Aralık 2026); sözlü yalnız doktorada.",
+   "oneri": "Sekizi de çıksın; cümle yalnız bunun için varsa bütünüyle gitsin. “Farkı mülakatta sorulur” yerine farkın ne yaptığı yazılsın: aralık okumak."
+  },
+  {
+   "tur": "dil",
+   "onem": "orta",
+   "yer": "Özet (frontmatter)",
+   "alinti": "Bu makale dengeli arama makalesinden devreden indeks borcunu ödüyor ve işletim sistemleri fazının bütün mekanizmalarını tek bir sistemde birleştiriyor.",
+   "sorun": "Özet yazıyı anlatıyor, konuyu değil: “Önce … Sonra … Ardından … Kapanışta” diye bölümleri sıralıyor. Yalnız özeti okuyan indeksin ne olduğunu, sıralanabilirliğin ne demek olduğunu öğrenemiyor. Verdiği sayılar koşulsuz: yüzde 2,5'in satır boyuna ve eşit fiyat varsayımına, on iki katın en kötü duruma bağlı olduğu yazmıyor.",
+   "kanit": "Özet 115 sözcük; içinde ne indeksin ne sıralanabilirliğin tanımı var. STANDART.md, 2. bölüm: “Bölümleri sıralamak, giriş paragrafını kopyalamak ya da asıl cevabı tam metne saklamak özet değildir”; “Sonucu değiştiren varsayım, istisna, karşı örnek ve belirsizlik korunur.”",
+   "oneri": "Özet baştan yazılsın; düşünce sırası ozet_notu'nda. İlk cümle fikri versin, ardından tek tablo üstünde 13 okuma ile bütün tablo karşıtlığı gelsin."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Transaction, 1. paragraf",
+   "alinti": "aynı makalede iki kavramın aynı sözcüğü paylaşması yasak; üstelik mülakat İngilizce yürüyecek",
+   "sorun": "Yazım kuralı okura sızıyor (“yasak”), ikinci gerekçe de artık olmayan bir mülakata dayanıyor. Sınavın dili bölümün sayfasında yazmıyor. İlk gerekçe doğru ve yeterli.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (23 Aralık 2026): öğretim dili İngilizce, sınavın dili belirtilmiyor, mülakat yok. Kilitlenme yazısı (BOUN 31) transaction'a “işlem” diyor; iki yazı ayrı sözcük kullanıyor.",
+   "oneri": "Tek yan cümle: “transaction (“işlem” sözcüğünü tek bir okuma ya da yazma için kullandığım için çevirmiyorum)”. Kilitlenme yazısındaki “işlem” de aynı ada getirilsin."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "dusuk",
+   "yer": "Bütün mekanizmaların buluştuğu yer, 2. paragraf",
+   "alinti": "neden indeks koydun, neden bu indeks, neden burada kilit var",
+   "sorun": "Üç soru sözü veriliyor, ikincisi cevapsız kalıyor: hangi sütuna, birden çok sütun varsa hangi sırayla, sıralı mı hash mi? Yazı yalnız “indeks kullanılsın mı?” sorusunu işliyor.",
+   "kanit": "Gövdede sütun seçimi ve sütun sırası yok. Selinger ve ark. 1979: indeks, koşuldaki sütunlar indeks anahtarının “initial substring”i ise işe yarar; örnek NAME, LOCATION indeksi (https://courses.cs.washington.edu/courses/cse444/25wi/papers/selinger79.pdf).",
+   "oneri": "Paragraf çıkınca söz de kalkar. İstersen aralık örneğinin yanına iki cümle: (soyad, ad) sırasındaki rehberde soyadıyla aranır, yalnız adla aranmaz; çok sütunlu indekste sıra bu yüzden önemlidir."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "dusuk",
+   "yer": "Tablo aslında bir bağıntıdır, 1. paragraf",
+   "alinti": "Kümeler, fonksiyonlar ve bağıntılar makalesinde bir bağıntıyı kartezyen çarpımın alt kümesi olarak tanımlamıştık.",
+   "sorun": "Orada yalnız ikili hâli var. n sütunlu genelleme “tam olarak budur” diye geçiliyor; sıçramayı okur yapıyor. Tanım iki kez, sözle ve simgeyle veriliyor, bir örnek satır ise yok.",
+   "kanit": "BOUN 5: “A kümesi üzerindeki bir ikili bağıntı, A × A kartezyen çarpımının bir alt kümesidir.”",
+   "oneri": "“Orada eleman bir ikiliydi, burada bir satır n değer taşır” de ve bir satır göster: (17, 4217, 250) ∈ sipariş_no × müşteri × tutar. İki tanımdan biri yeter."
+  },
+  {
+   "tur": "kod_kusuru",
+   "onem": "dusuk",
+   "yer": "Normal biçim: neden bölüyoruz, kod bloğu",
+   "alinti": "maaş_geçmişi' (sicil_no, iş_tarihi, maaş_tarihi, maaş) çocuklar' (sicil_no, çocuk_adı, doğum_yılı)",
+   "sorun": "Hangi sütunların anahtar olduğu belli değil; oysa örneğin bütün noktası anahtarın her katta bir sütun büyümesi. Adların sonundaki kesme işareti de açıklanmıyor.",
+   "kanit": "Codd 1970, Şekil 3(b) ve altındaki cümle (s. 381): birincil anahtarlar “italicized to show how such keys are expanded by the normalization”. Kesme işareti kaynakta normalleştirilmiş hâli gösteriyor.",
+   "oneri": "Anahtarları göster: çalışan → sicil_no; iş_geçmişi → sicil_no, iş_tarihi; maaş_geçmişi → sicil_no, iş_tarihi, maaş_tarihi; çocuklar → sicil_no, çocuk_adı. Kesme işaretlerini kaldır. Örnek kısalacaksa iki tablo (çalışan, iş_geçmişi) yeter."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "İndeks tam olarak nedir, 3. paragraf",
+   "alinti": "her sayfa k ile 2k arasında anahtar taşır ve kök dışındaki bütün sayfalar en az yarı doludur",
+   "sorun": "k burada sayfadaki en az anahtar sayısı, bir bölüm sonra eşleşen satır sayısı; 3 + k'yı okuyan karıştırır. Paragrafın kalanı (yüzde 50, k + 1 tabanlı logaritma) okuru bir yere götürmüyor, yazı da sonunda tek cümleye iniyor.",
+   "kanit": "Metin: “k = 10 eşleşme”, “3 + k”. Sınırı bir milyon anahtar ve k = 128 için hesapladım: 2,49 ≤ h ≤ 3,70, yine üç seviye.",
+   "oneri": "Paragraf tek cümleye insin: “Sayfalar en az yarı dolu tutulduğu için ağaç bir milyon anahtarda üç seviyeyi aşmaz.” Harf k yalnız eşleşme sayısı için kalsın."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "dusuk",
+   "yer": "İndeks her zaman hızlandırır mı, Şekil 2'den sonra",
+   "alinti": "Asimptotik analiz makalesinde \"sabitler büyüyünce kesişim noktası kayar\" demiştik",
+   "sorun": "Tırnak içindeki cümle o yazıda yok. Fikir orada 1000n ile n² örneğiyle var; “kesişim noktası kayar” sözü bilgisayar organizasyonu yazısında.",
+   "kanit": "BOUN 17'de “kesişim noktası” bir kez geçiyor (satır 146), başka bir cümlede. BOUN 37, satır 133: “sıralama değişmez ama kesişim noktası kayar”.",
+   "oneri": "Tırnak kalksın: “Karar, hangi maliyetin daha yavaş büyüdüğü değil, ikisinin nerede kesiştiğidir.” Önceki yazı anılacaksa bilgisayar organizasyonu yazısı anılsın."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "İndeks her zaman hızlandırır mı; Transaction; Yalıtım düzeyleri",
+   "alinti": "Kurucu maliyet tabanlı iyileştirici çalışması her koşula bir seçicilik çarpanı (selectivity factor) atar",
+   "sorun": "Çalışmaların adı geçmiyor: “kurucu makale”, “kurucu metin”, “kurucu B-ağacı çalışması”, “eleştiri çalışması”. Dört ayrı şeye benzer adlar verildiği için okur hangisinden söz edildiğini kaynakçadan tahmin ediyor. Bu cümlede yıl da yok; 1979'un kuralı bugünün kuralı gibi okunuyor.",
+   "kanit": "Gövde tarandı: Gray, Selinger, Bayer, Comer ve Berenson hiç geçmiyor, Codd yalnız “Boyce–Codd” içinde. Adıyla anılan tek çalışma Haerder ve Reuter'inki.",
+   "oneri": "Adı ve yılı bir kez ver: “IBM'in System R'ı (1979) yalnız farklı değer sayısına bakıyordu.” Çoğu yerde atıf sözü gerekmiyor; bilgi doğrudan söylenir, kaynağı notta durur."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "İndeks her zaman hızlandırır mı, çarpık dağılım paragrafının sonu",
+   "alinti": "Plansızlıktan daha kötü olan, yanlış varsayıma dayanan plandır.",
+   "sorun": "Güzel duyuluyor, doğru değil: tam tarama da bir plandır, “plansızlık” diye bir seçenek yok. Cümle, üstündeki hesabın söylediğini de örtüyor.",
+   "kanit": "Yazının kendi tablosu üç erişim yolu sayıyor; tam tarama ilki.",
+   "oneri": "“Sistem 10 satır bekledi, 300.000 satır geldi; seçtiği yol bu yüzden tam taramadan pahalıya çıktı.”"
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "dusuk",
+   "yer": "İndeks her zaman hızlandırır mı, son paragraf (dış sıralama)",
+   "alinti": "Sıralama tarafında da aynı muhasebe geçerlidir ve sıralama algoritmaları makalesinde tek cümlede geçtiğimiz dış sıralamayı buraya bağlar.",
+   "sorun": "Paragraf kutudan sonra konudan kopuk geliyor, indeksle ilgisi söylenmiyor. Bağ var: sıralı çıktı isteyen sorguda indeks sırayı hazır verir, ama satırlar dağınıksa her satır ayrı okumadır. Formülde neden 2N olduğu (her geçiş okur ve yazar) da yok.",
+   "kanit": "Kendi hesabım: indeksi baştan sona dolaşarak sıralı okumak 3.909 + 1.000.000 = 1.003.909 blok; dış sıralama 100.000. Formül doğru; ders kitabı slaytı 15.22 son yazmayı saymıyor, o hesapla 75.000.",
+   "oneri": "“Sonuç sıralı istenirse ne olur?” diye bağla: indeks sırasıyla dolaşmak bir milyon okuma, tabloyu parça parça sıralamak 100.000. “İndeks var, sıralama bedava” sezgisi de böyle düzelir. Formül yerine üç adım: 98 parça yaz, hepsini bir geçişte birleştir, her geçiş okur ve yazar."
+  },
+  {
+   "tur": "sekil_kusuru",
+   "onem": "dusuk",
+   "yer": "İndeks her zaman hızlandırır mı, Şekil 2 (çizim ve alt metin)",
+   "alinti": "İkincisi başlangıç noktasından yukarı doğru kırk beş derecelik bir doğru: kümelenmemiş indeksin maliyeti üç artı k.",
+   "sorun": "Çizimde açı yaklaşık 32 derece; eksenlerin ölçeği farklı. Şekil kırılma noktasını gösteriyor, neden orada olduğunu ve neyle kaydığını göstermiyor. “Grafikteki bütün sayılar kendi hesabımdır” notu okura bilgi katmıyor.",
+   "kanit": "SVG: doğru (90, 300) ile (470, 60) arasında, açı 32,3°. Notlarda yalnız tablo boyutu ve seviye sayısı var; rastgele okumanın aynı fiyattan sayıldığı yazmıyor.",
+   "oneri": "Alt metinde “kırk beş derecelik” yerine “düzgün yükselen”. Şekle kesik çizgili ikinci bir doğru ekle: rastgele okuma 4 kat pahalıysa eşik 6.250'ye iner. Not: “Eşiği, bir bloğa kaç satır sığdığı ve rastgele okumanın fiyatı belirler.”"
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "dusuk",
+   "yer": "Transaction, 2. paragraf",
+   "alinti": "Kavramın kurucu metni onu sözleşme hukukundan türetir",
+   "sorun": "Anılan 1981 metni kavramı kurmuyor; özetinde yeniden anlattığını söylüyor. Sözleşme anlatısı da havale örneğinin söylediğini dolaylı yoldan yineliyor.",
+   "kanit": "Gray 1981, özet: “This paper restates the transaction concepts” (https://jimgray.azurewebsites.net/papers/thetransactionconcept.pdf). Haerder ve Reuter 1983 eşzamanlılık için Gray ve ark. 1976'yı gösteriyor.",
+   "oneri": "İşe yarayan parça kalsın: kesinleşen iş geri alınmaz, yanlışsa ters yönde yeni bir transaction'la düzeltilir. Bunu havaleyle söyle: yanlış giden 100 lira silinmez, geri gönderilir. Sözleşme hukuku yarım cümle olabilir ya da çıkar."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "dusuk",
+   "yer": "Yalıtım düzeyleri, 3. paragraf",
+   "alinti": "Sıralanabilirliği kilitle sağlamanın bedeli eşzamanlılıktır, bu yüzden standart daha gevşek düzeyler tanımlar.",
+   "sorun": "Hangi standart? SQL adı gövdede hiç geçmiyor. “Bedeli eşzamanlılıktır” da kapalı: okuyan kilidi tuttukça yazan bekler, iş yavaşlar.",
+   "kanit": "Gövde tarandı: “SQL” yok, “ANSI” yalnız özette; ikisi de kaynakçada var.",
+   "oneri": "“Okuduğunu sonuna kadar kilitleyen, yazmak isteyeni bekletir. SQL standardı bu yüzden daha az bekleten düzeyler de tanımlar; hangisinin hangi hataya izin verdiğini tablo gösteriyor.”"
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "dusuk",
+   "yer": "Yalıtım düzeyleri, son paragraf",
+   "alinti": "Kilitlenme makalesindeki dört koşul da burada geçerlidir ve veritabanlarının tipik seçimi öğreticidir",
+   "sorun": "Dört koşuldan hangisinin nasıl kırıldığı yok: geri almak, kilidin sahibinden zorla alınamaması koşulunu kaldırır. Sonucu da yok: geri alınan transaction kendiliğinden yeniden çalışmaz, uygulama hatayı yakalayıp denemelidir. “Bekleme grafı” adı da önceki yazılardan farklı.",
+   "kanit": "PostgreSQL kilitlenmeyi “by aborting one of the transactions involved” çözüyor, hangisinin seçileceğine güvenilmemesini söylüyor (https://www.postgresql.org/docs/current/explicit-locking.html). BOUN 30 ve 31 aynı grafa “beklenenler grafı” diyor.",
+   "oneri": "İki cümle ekle: “Geri alma, kilidi sahibinden zorla almanın yoludur.” “Geri alınan iş hata olarak döner; uygulama yeniden denemelidir.” Graf adı öbür yazılarla eşitlensin."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Yalıtım düzeyleri, kilit paragrafı",
+   "alinti": "iki kilit çakışır eğer en az biri yazma kilidiyse",
+   "sorun": "İki koşul eksik: kilitler aynı veride ve iki ayrı transaction'da olmalı. Söz dizimi de çeviri gibi duruyor.",
+   "kanit": "Berenson ve ark. 1995, 2.3: “Two locks by different transactions on the same item conflict if at least one of them is a Write lock.”",
+   "oneri": "“Aynı veride iki okuma kilidi yan yana durabilir; biri yazmaysa öbür transaction bekler.”"
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "dusuk",
+   "yer": "Mülakatta nasıl görünür, beşinci hata",
+   "alinti": "atomiklik ile dayanıklılık arıza içindir, yalıtım eşzamanlılık içindir",
+   "sorun": "Atomiklik yalnız arıza için değil: transaction'ı kullanıcı iptal edebilir, bakiye yetmeyebilir ya da sistem kilitlenmeyi çözmek için geri alabilir. Yazı bunu bir paragraf önce kendisi kullanıyor.",
+   "kanit": "Gray 1981: “Even if the system is perfect, some transactions will abort because of data-entry error, insufficient funds, operator cancellation, or timeout.”",
+   "oneri": "Ayrımı gövdeye al: atomiklik yarım kalan işle (nedeni ne olursa olsun), dayanıklılık kesinleşenin çökmede kaybolmamasıyla, yalıtım aynı anda çalışmayla, tutarlılık kuralın kendisiyle ilgilenir; sonuncusunu programcı kurar."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "dusuk",
+   "yer": "Mülakatta nasıl görünür, ölçü refleksi",
+   "alinti": "sorusunun cevabı hiçbir zaman \"indeks yok\" ile başlamaz",
+   "sorun": "“Hiçbir zaman” fazla. On satır için 25.000 blok okunuyorsa cevap tam da budur; yazının tablosuna göre indeks bunu 13'e indirir. Doğrusu, ölçmeden söylememek. Üç sayının nereden okunacağı da yazmıyor.",
+   "kanit": "Yazının tablosu: k = 10 için 25.000'e karşı 13. PostgreSQL'de EXPLAIN (ANALYZE, BUFFERS) beklenen satırı, gerçek satırı ve okunan sayfayı yan yana verir (https://www.postgresql.org/docs/current/using-explain.html).",
+   "oneri": "“Önce üç sayıya bak: okunan blok, dönen satır, beklenen satır. Çok blok, az satır: indeks eksik olabilir. Beklenen ile dönen çok farklı: kestirim yanlış.” Aracın adı bir kez geçsin."
+  },
+  {
+   "tur": "kaynaksiz_iddia",
+   "onem": "dusuk",
+   "yer": "Kaynakça",
+   "alinti": "kitabın gövdesi okunmadığı için buradaki hiçbir tanım ya da sayı bu kaynağa dayandırılmamıştır",
+   "sorun": "İki madde hiçbir iddiayı taşımıyor: yalnız içindekiler listesi okunan kitap ve yalnız ders başlıkları okunan CMU dersi. Okur hangi kaynağa güveneceğini seçemiyor. Buna karşılık varsayılan düzey ve günlüğün neden ucuz olduğu kaynaksız. Selinger bağlantısı da açılmıyor.",
+   "kanit": "23 Aralık 2026: Duke kopyası üç denemede zaman aşımına düştü. Aynı makale açık: https://courses.cs.washington.edu/courses/cse444/25wi/papers/selinger79.pdf . Kitabın bölüm slaytları da açık ve okundu (ch14–ch19, https://www.db-book.com/slides-dir/PDF-dir/). CMU sayfasına bu ağdan ulaşılamadı.",
+   "oneri": "İki maddeyi çıkar. Yerlerine gerçekten kullanılanlar gelsin: 14–18. bölüm slaytları (kapsayan indeks, okuma fiyatı, iki fazlı kilitleme) ve PostgreSQL belgeleri (maliyet ayarları, kestirim, yalıtım, günlük). Selinger bağlantısını açılan kopyayla değiştir."
+  }
+ ],
+ "hesaplar": [
+  {
+   "alinti": "satır 100 bayt, blok 4 KB, yani bir bloğa 40 satır sığıyor ve tablo 25.000 blok tutuyor",
+   "yeniden": "4.096 / 100 = 40,96 → 40; 1.000.000 / 40 = 25.000 blok (102,4 MB).",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "bir indeks bloğuna 256 girdi sığıyor; bir milyon anahtar için yapraklar 3.907 blok, üstündeki kat 16 blok, kök 1 blok",
+   "yeniden": "4.096 / 16 = 256; ⌈1.000.000 / 256⌉ = 3.907; ⌈3.907 / 256⌉ = 16; 1. Sayfalar tam dolu sayılmış; yarı doluyken 7.813, 62, 1, yine üç seviye.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "200.000 eşleşmede bu yaklaşık 780 blok eder",
+   "yeniden": "200.000 / 256 = 781,25.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "| Kümelenmemiş indeks | 3 + k | 13 | 200.003 |",
+   "yeniden": "3 + 10 = 13; 3 + 200.000 = 200.003. Her eşleşmenin ayrı okuma olduğu en kötü durum.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "| Kümelenmiş indeks | 3 + ⌈k / 40⌉ | 4 | 5.003 |",
+   "yeniden": "3 + ⌈10 / 40⌉ = 4; 3 + 200.000 / 40 = 5.003.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "3 + k = 25.000, yani yaklaşık 25.000 satır — tablonun yüzde 2,5'i",
+   "yeniden": "k = 24.997, payı %2,4997. Genel hâli 1/(bloktaki satır) = 1/40; satır 400 bayt olsa %10. Rastgele ve ardışık okuma aynı fiyattan sayılırsa geçerli; rastgele okuma 4 kat pahalıysa 6.247 satır, %0,6.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "3 + k/40 = 25.000 denkleminden yaklaşık 999.880 satıra, yani pratikte yüzde 100'e çıkar",
+   "yeniden": "(25.000 − 3) × 40 = 999.880; payı %99,988.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "iyileştirici F = 1/100.000 hesaplar ve ortalama 10 satır bekler; indeksi seçer, 13 blok okumayı öngörür",
+   "yeniden": "1.000.000 / 100.000 = 10; 3 + 10 = 13. Aritmetik doğru; kural 1979'un kuralı (bosluklar).",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "gerçek maliyet 3 + 300.000 = 300.003 blok okumadır — tam taramanın on iki katı",
+   "yeniden": "300.003 / 25.000 = 12,0001. Bu üst sınır: hiçbir blok yeniden kullanılmıyor. Aynı müşterinin satırları tablo sırasıyla geldiği için alt sınır 3 + 1.171 + 25.000 = 26.174, yani 1,05 kat. Çarpma doğru, “gerçek maliyet” adı yanlış.",
+   "sonuc": "belirsiz"
+  },
+  {
+   "alinti": "Toplam maliyet 2N × (1 + ⌈log_{M−1}(N/M)⌉) blok giriş/çıkışıdır",
+   "yeniden": "İlk geçiş N okuma ve N yazma; her birleştirme geçişi yine 2N. Son yazma da sayılmış. Ders kitabı slaytı 15.22 son yazmayı saymıyor: aynı veride 75.000.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "256 bloklu bir bellekle sıralanırsa 98 parça çıkar, tek bir birleştirme geçişi yeter ve toplam 100.000 blok giriş/çıkışı eder — tabloyu bir kez okumanın dört katı",
+   "yeniden": "⌈25.000 / 256⌉ = 98; ⌈log₂₅₅(98)⌉ = 1; 2 × 25.000 × 2 = 100.000; 100.000 / 25.000 = 4.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "bir milyar anahtar otuz blok okuması yerine beş blok okumasına iner",
+   "yeniden": "log₂(10⁹) = 29,9 → 30; log₁₀₀(10⁹) = 4,5 → 5. Her düğümün yüz dalı varsa beş; düğümler yarı doluysa altı olabilir (BOUN 12'nin haritası). İki yazıda aynı sayı kalmalı.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "ağacın yüksekliği anahtar sayısının k + 1 tabanında logaritmasıyla sınırlı kalır",
+   "yeniden": "Kaynaktaki sınır h ≤ 1 + log_{k+1}((I + 1) / 2). I = 1.000.000, k = 128 için 3,70; alt sınır 2,49. Üç seviyeyle uyuşuyor.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Bir bölümde kırk öğretim üyesi varsa o bölümün bütçesi kırk kez yazılır; bütçeyi değiştiren bir güncelleme otuz dokuz satıra uğrayıp birini unutursa",
+   "yeniden": "39 + 1 = 40.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "ne de hayalet (kimse koşulu yeniden çalıştırmadı); ama sonuç x + y = −80'dir",
+   "yeniden": "−40 + (−40) = −80. Yazılmayan ara adım: her yazma tek başına 50 − 40 = 10 bırakıyor, yani izinli.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "yani bu sonuç hiçbir sıralı yürütmede ortaya çıkmaz",
+   "yeniden": "İki sıra da yürütüldü: T1 sonra T2 → x = 50, y = −40, toplam 10, T2 yazmıyor; T2 sonra T1 → toplam 10. Araya girince 20 düzenin 15'inde −80.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "ardışık yazma rastgele yazmadan iki yüz kat mertebesinde hızlıdır",
+   "yeniden": "Dosya sistemleri yazısındaki 192 kat, 100 MB'lık kesintisiz okuma ile 4 KB'lık rastgele okumanın hız oranı. Kesinleşme için hesap: 10 dağınık sayfa 60,3 ms, tek günlük yazması 6,03 ms (kol yerindeyse 2,03 ms); 10–30 kat.",
+   "sonuc": "yanlis"
+  },
+  {
+   "alinti": "d dallanma çarpanıyla log_d n erişime mal olabilir; B+-ağacında en fazla bir erişimdir",
+   "yeniden": "Tek adım için doğru. Baştan sona gezmede ortalama 3.909 / 1.000.000 = 0,0039; yolu bellekte tutan düz B-ağacında 3.907 / 1.000.000 = 0,0039. Ortalamada fark yok.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "İkincisi başlangıç noktasından yukarı doğru kırk beş derecelik bir doğru",
+   "yeniden": "SVG'de (90, 300) → (470, 60): arctan(240 / 380) = 32,3°.",
+   "sonuc": "yanlis"
+  }
+ ],
+ "iddialar": [
+  {
+   "alinti": "kümeleri verildiğinde, R bu kümeler üzerinde bir bağıntıdır",
+   "kaynak": "https://www.engineering.upenn.edu/~zives/03f/cis550/codd.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "Codd 1970, 1.3, s. 379: tanım aynen var; dipnotta R, S₁ × … × S_n'nin alt kümesi. Hemen altında sıranın önemsiz, satırların farklı olduğu yazıyor; yazı bunu almamış. 23 Aralık 2026."
+  },
+  {
+   "alinti": "o günkü sistemlerin kullanıcıya dayattığı üç bağımlılığı sayar ve hepsini kaldırmayı hedefler",
+   "kaynak": "https://www.engineering.upenn.edu/~zives/03f/cis550/codd.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "1.2.1–1.2.3: sıralama, indeksleme ve erişim yolu bağımlılığı, kaldırılması gereken başlıca türler olarak veriliyor. 23 Aralık 2026."
+  },
+  {
+   "alinti": "sorusunun cevabı budur, ve cevabın \"tablolar kolay anlaşılır\" olmadığını söyleyebilmek fark yaratır",
+   "kaynak": "https://people.cs.umass.edu/~yanlei/courses/CS691LL-f06/papers/SH05.pdf",
+   "durum": "yanlis",
+   "bulgu": "Stonebraker ve Hellerstein: veri bağımsızlığı Codd'un gerekçesiydi, ama tartışmayı bitiren üç olay VAX'ın başarısı, CODASYL motorlarının taşınamaması ve IMS'in karmaşıklığı. 23 Aralık 2026."
+  },
+  {
+   "alinti": "ağacın tepesindeki bağıntının birincil anahtarını al, hemen altındaki her bağıntıyı bu anahtarı ekleyerek genişlet",
+   "kaynak": "https://www.engineering.upenn.edu/~zives/03f/cis550/codd.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "1.4, s. 380–381: yordam ve çalışan örneği aynı. Şekil 3(b)'de birincil anahtarlar italik; yazıda işaretlenmemiş. 23 Aralık 2026."
+  },
+  {
+   "alinti": "Kurucu makale bu biçimin üç pratik sonucunu sayar",
+   "kaynak": "https://www.engineering.upenn.edu/~zives/03f/cis550/codd.pdf",
+   "durum": "yanlis",
+   "bulgu": "s. 381: işaretçi, hash ve indeks içermemek “communication form”un, yani sistemler arası toplu veri aktarım biçiminin yararları. 23 Aralık 2026."
+  },
+  {
+   "alinti": "önemsiz olmayan her işlevsel bağımlılığın sol tarafı bir süper anahtar",
+   "kaynak": "https://www.db-book.com/slides-dir/PDF-dir/ch7.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "Slayt 7.23–7.24: BCNF tanımı ve in_dep'in instructor ile department'a ayrılması. Kayıpsızlık koşulu 7.18'de; yazıda yok. 23 Aralık 2026."
+  },
+  {
+   "alinti": "Üçüncü normal biçim (3NF) bu kuralın biraz gevşetilmiş hâlidir",
+   "kaynak": "https://www.db-book.com/slides-dir/PDF-dir/ch7.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "Slayt 7.28: BCNF'ye ek olarak, sağdaki sütunun bir aday anahtarda bulunması da yeter. Yazı bu ölçütü söylemiyor. 23 Aralık 2026."
+  },
+  {
+   "alinti": "her sayfa k ile 2k arasında anahtar taşır ve kök dışındaki bütün sayfalar en az yarı doludur",
+   "kaynak": "https://infolab.usc.edu/csci585/Spring2010/den_ar/indexing.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "Bayer ve McCreight 1970: k ile 2k, kök 1 ile 2k; doluluk en az yüzde 50; yükseklik sınırları yazıdaki gibi. 23 Aralık 2026."
+  },
+  {
+   "alinti": "B+-ağacında bütün anahtarlar yapraklardadır; üst düzeyler yalnızca doğru yaprağa götüren bir yol haritasıdır",
+   "kaynak": "https://carlosproal.com/ir/papers/p121-comer.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "Comer 1979, 3. bölüm: “all keys reside in the leaves”, “a roadmap”; bağlı yapraklar “sequence set”. 23 Aralık 2026."
+  },
+  {
+   "alinti": "hiçbir düğüme iki kez uğranmaz, yani bellekte tek bir düğümlük yer yeterlidir",
+   "kaynak": "https://carlosproal.com/ir/papers/p121-comer.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "Kaynak bunu söylüyor, ama karşılaştırması bellek üzerine: düz B-ağacı da yolu yığında tutarak düğümleri iki kez okumaktan kaçınıyor (“to avoid reading them twice”), bunun için h düğümlük yer istiyor. 23 Aralık 2026."
+  },
+  {
+   "alinti": "koşulu için F = 1/ICARD alınır; indeks yoksa keyfî olarak 1/10 kullanılır",
+   "kaynak": "https://courses.cs.washington.edu/courses/cse444/25wi/papers/selinger79.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "Selinger ve ark. 1979, Tablo 1. Kural System R'ın; bugünkü sistemler için genel değil. Yazının Duke bağlantısı açılmadı, Washington kopyası okundu. 23 Aralık 2026."
+  },
+  {
+   "alinti": "getirilen sayfa sayısı artı bir ağırlık çarpı döndürülen satır sayısı",
+   "kaynak": "https://courses.cs.washington.edu/courses/cse444/25wi/papers/selinger79.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "“COST = PAGE FETCHES + W * (RSI CALLS)”. RSI çağrısı yaklaşık olarak dönen satır sayısı. 23 Aralık 2026."
+  },
+  {
+   "alinti": "satırların indeks anahtar değerleri arasında düzgün dağıldığı varsayılır",
+   "kaynak": "https://courses.cs.washington.edu/courses/cse444/25wi/papers/selinger79.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "“This assumes an even distribution of tuples among the index key values.” 23 Aralık 2026."
+  },
+  {
+   "alinti": "kümelenmiş ve kümelenmemiş indeks ile segment taramasının ayrı formüllerle verilmesi",
+   "kaynak": "https://courses.cs.washington.edu/courses/cse444/25wi/papers/selinger79.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "Tablo 2. Kümelenmemiş indeks için iki formül var: eşleşen satır kadar okuma ya da, sayfalar tampona sığıyorsa, sayfa kadar okuma. Yazı yalnız ilkini kullanıyor; on iki katın neden üst sınır olduğu burada görülüyor. 23 Aralık 2026."
+  },
+  {
+   "alinti": "100.000 farklı müşterisi olan bir sipariş tablosunda iyileştirici F = 1/100.000 hesaplar",
+   "kaynak": "https://www.postgresql.org/docs/current/row-estimation-examples.html",
+   "durum": "eskimis",
+   "bulgu": "PostgreSQL eşitlikte önce en sık değerler listesine bakıyor; oradaki değerin payı “is found exactly”. Toptancı listeye girer. SQLite 3.50.4 varsayılan ayarıyla hâlâ yazıdaki gibi davranıyor (denendi). 23 Aralık 2026."
+  },
+  {
+   "alinti": "Kavramın kurucu metni onu sözleşme hukukundan türetir",
+   "kaynak": "https://jimgray.azurewebsites.net/papers/thetransactionconcept.pdf",
+   "durum": "yanlis",
+   "bulgu": "“derives from contract law” cümlesi var, türetme doğru. “Kurucu” yanlış: özet “This paper restates the transaction concepts” diyor. 23 Aralık 2026."
+  },
+  {
+   "alinti": "Her transaction'ın tam olarak iki sonucundan biri vardır: kesinleşir (commit) ya da geri alınır (abort)",
+   "kaynak": "https://jimgray.azurewebsites.net/papers/thetransactionconcept.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "“exactly one of two outcomes: committed or aborted”. Geri alınanın etkisinin görülmemesi de tanımın parçası; gevşek düzeyler bunu bozuyor. 23 Aralık 2026."
+  },
+  {
+   "alinti": "ACID kısaltmasını bu dört özellikle Haerder ve Reuter 1983'te koydu",
+   "kaynak": "http://www.cs.cmu.edu/afs/cs.cmu.edu/academic/class/15712-s05/www/readings/haerder83.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "s. 289–290: dört tanım ve “(ACID)”. 23 Aralık 2026."
+  },
+  {
+   "alinti": "değişiklik asıl sayfalara yazılmadan önce ardışık bir günlüğe yazılır ve günlük diske indirilir",
+   "kaynak": "https://www.postgresql.org/docs/current/wal-intro.html ; http://www.cs.cmu.edu/afs/cs.cmu.edu/academic/class/15712-s05/www/readings/haerder83.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "İki kaynak da söylüyor. Eksik olan, çökmeden sonra günlükten yeniden uygulama ve geri alma. 23 Aralık 2026."
+  },
+  {
+   "alinti": "ardışık yazma rastgele yazmadan iki yüz kat mertebesinde hızlıdır",
+   "kaynak": "https://www.postgresql.org/docs/current/wal-intro.html",
+   "durum": "yanlis",
+   "bulgu": "Oran büyük ve kesintisiz okumanın. Belgenin gerekçesi başka: yalnız günlük dosyası indirilir, sırayla yazılır, tek fsync birçok transaction'ı kesinleştirebilir. 23 Aralık 2026."
+  },
+  {
+   "alinti": "eleştiri çalışması o satıra bilerek \"ANOMALY SERIALIZABLE\" adını verir",
+   "kaynak": "https://arxiv.org/pdf/cs/0701157",
+   "durum": "dogrulandi",
+   "bulgu": "Berenson ve ark. 1995, Tablo 1 ve 2.2. Makale geniş okumayı doğru sayıyor (Remark 4) ve onun da yetmediğini söylüyor. 23 Aralık 2026."
+  },
+  {
+   "alinti": "hayalet yasaklanmadığı için okumalar aslında yinelenebilir değildir",
+   "kaynak": "https://arxiv.org/pdf/cs/0701157",
+   "durum": "dogrulandi",
+   "bulgu": "“it is clear from the definition of P3 that reads are NOT repeatable!” Standardın düzeyi için. PostgreSQL'in aynı adlı düzeyi hayalete izin vermiyor (https://www.postgresql.org/docs/current/transaction-iso.html). 23 Aralık 2026."
+  },
+  {
+   "alinti": "onun üç olguyu bu dar anlamda engellediği hâlde tam da bu örneğe izin verdiğini",
+   "kaynak": "https://arxiv.org/pdf/cs/0701157",
+   "durum": "dogrulandi",
+   "bulgu": "Remark 10: “Snapshot Isolation histories preclude anomalies A1, A2 and A3”; 4.2'deki H5 örneği yazma çarpıklığına izin verildiğini gösteriyor. 23 Aralık 2026."
+  },
+  {
+   "alinti": "çoğu kilitlenmeyi önlemek yerine bekleme grafında döngü arayıp tespit eder ve döngüdeki bir transaction'ı geri alır",
+   "kaynak": "https://www.postgresql.org/docs/current/explicit-locking.html ; https://www.db-book.com/slides-dir/PDF-dir/ch18.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "PostgreSQL kilitlenmeyi kendisi bulup birini geri alıyor; ders kitabı slaytı 18.25 bekleme grafını anlatıyor. “Çoğu” sayısı kaynakta yok. 23 Aralık 2026."
+  },
+  {
+   "alinti": "çoğu sistemin varsayılanı daha gevşektir ve üç olgudan bazıları serbesttir",
+   "kaynak": "https://www.postgresql.org/docs/current/transaction-iso.html ; https://learn.microsoft.com/en-us/sql/t-sql/statements/set-transaction-isolation-level-transact-sql ; https://docs.oracle.com/en/database/oracle/oracle-database/19/cncpt/data-concurrency-and-consistency.html",
+   "durum": "dogrulandi",
+   "bulgu": "Üçünün de varsayılanı READ COMMITTED. Sürümler: PostgreSQL 19, SQL Server belgesinin güncel hâli, Oracle 19c. MySQL doğrulanamadı. 23 Aralık 2026."
+  },
+  {
+   "alinti": "Lisans transkriptinde veritabanı dersi görünüyorsa üzerine soru gelmesi olağandır",
+   "kaynak": "https://cmpe.bogazici.edu.tr/graduate/ms-program/",
+   "durum": "eskimis",
+   "bulgu": "Yazılı sınavın konu listesinde veritabanı yok; yüksek lisansta sözlü mülakat yok. 23 Aralık 2026."
+  },
+  {
+   "alinti": "önkoşulu bilimsel hazırlık üçlüsünün veri yapıları dersidir",
+   "kaynak": "https://cmpe.bogazici.edu.tr/courses/cmpe321/",
+   "durum": "dogrulandi",
+   "bulgu": "“Prerequisites CMPE250”. 23 Aralık 2026."
+  },
+  {
+   "alinti": "katalog tanımı bu makalenin kapsamını neredeyse birebir sayar",
+   "kaynak": "https://cmpe.bogazici.edu.tr/courses/cmpe321/",
+   "durum": "yanlis",
+   "bulgu": "Tanımda varlık–ilişki modeli, hiyerarşik ve ağ modelleri, sorgu dilleri, güvenlik ve küçük bir sistem yazma işi de var; transaction sözcüğü ise yok. Yazının kaynakçası da kapsamı “sınırlıdır” diye daraltıyor. 23 Aralık 2026."
+  },
+  {
+   "alinti": "aynı makalede iki kavramın aynı sözcüğü paylaşması yasak; üstelik mülakat İngilizce yürüyecek",
+   "kaynak": "https://cmpe.bogazici.edu.tr/graduate/ms-program/",
+   "durum": "eskimis",
+   "bulgu": "Mülakat yok. Öğretim dili İngilizce; yazılı sınavın dili sayfada belirtilmiyor. 23 Aralık 2026."
+  },
+  {
+   "alinti": "Ama bu serinin ölçütü yazılı bir sınav değil, sözlü bir savunma.",
+   "kaynak": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ ; https://cmpe.bogazici.edu.tr/graduate/phd-program/",
+   "durum": "eskimis",
+   "bulgu": "Yüksek lisansta yalnız yazılı bilimsel sınav; doktorada yazılıyı geçen sözlüye giriyor. 23 Aralık 2026."
+  },
+  {
+   "alinti": "Bölüm ve alt bölüm adları yayıncının resmî içindekiler belgesinden doğrulanmıştır",
+   "kaynak": "https://www.db-book.com/toc-dir/toc.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "Sayılan bölüm ve alt bölüm adları belgede var. Madde yine de yazıdaki hiçbir iddiayı taşımıyor. 23 Aralık 2026."
+  },
+  {
+   "alinti": "ders listesi ve okuma atamaları: #01 Relational Model & Algebra",
+   "kaynak": "https://15445.courses.cs.cmu.edu/fall2024/schedule.html",
+   "durum": "dogrulanamadi",
+   "bulgu": "Sayfa bu ağdan üç denemede zaman aşımına düştü. Gövdede buna dayanan iddia yok; madde çıkarsa sorun kalmıyor. 23 Aralık 2026."
+  }
+ ],
+ "kaliplar": [
+  {
+   "tur": "giris_hatirlatmasi",
+   "yer": "Bütün mekanizmaların buluştuğu yer, 1. paragraf",
+   "alinti": "İşletim sistemleri fazında tek tek kurduğumuz her mekanizma bir yerde aynı anda kullanılıyor.",
+   "karar": "Çıksın; yazı bir gözlemle açılsın.",
+   "neden": "Yedi mekanizma adı sayılıyor, hiçbiri burada kullanılmıyor, ikisi önceden kurulmamış. Yerine yazının kendi örneği geçebilir: aynı sorgu, aynı indeks; sıradan müşteride 13 blok okunur, toptancıda tablonun bütün blokları. Bu gözlem hem maliyeti hem kestirimi açar."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Bütün mekanizmaların buluştuğu yer, 3. paragraf",
+   "alinti": "Resmî dayanağı da açık: bölümün ders kataloğunda Introduction to Database Systems dersi vardır",
+   "karar": "Çıksın.",
+   "neden": "Yazının neden yazıldığını savunuyor; veritabanı sınav konusu olmadığı için savunma da geçmiyor. CMPE321 maddesi kaynakçada kalabilir ya da birlikte gider."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Tablo aslında bir bağıntıdır, 2. paragraf",
+   "alinti": "Sözcük seçimi konusunda bir uyarı gerekli.",
+   "karar": "Kısalsın: yarım cümle.",
+   "neden": "Üç cümle adlandırmaya gidiyor. Okura yarayan şu kadar: “‘ilişkisel’deki ilişki, bağıntının kendisidir”."
+  },
+  {
+   "tur": "gereksiz_tarihce",
+   "yer": "Normal biçim: neden bölüyoruz, ilk iki paragraf ve kod bloğu",
+   "alinti": "Kurucu makalenin ikinci katkısı, bir bağıntının değer alanlarının hepsinin basit olmasını istemektir.",
+   "karar": "Kısalsın: iç içe listeyi ayrı tabloya çıkarmak iki cümle ve iki tabloyla anlatılsın.",
+   "neden": "Bölüm asıl sorusuna (aynı bilgi neden kırk kez yazılmamalı) ancak üçüncü adımda geliyor. 1970'in ağaç yordamı bugünün okuruna gerekmiyor; anahtarın alt tabloya inmesi yeter."
+  },
+  {
+   "tur": "giris_hatirlatmasi",
+   "yer": "İndeks tam olarak nedir, 1. paragraf",
+   "alinti": "O borcun ödenmemiş yarısı şuydu: indeksin kendisi nedir?",
+   "karar": "Kısalsın: önceki yazıdan tek cümle kalsın.",
+   "neden": "Kalması gereken bilgi, B-ağacının bir milyar anahtarda otuz okumayı beşe indirdiği. “Borç” hesabı seriyi yazanın işi. İndeksin tanımı doğrudan gelsin."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "İndeks tam olarak nedir, 3. paragraf",
+   "alinti": "mülakatta söylenmesi gereken, dallanma çarpanının blok boyutuyla birlikte büyüdüğü ve yüksekliği birkaç seviyede tuttuğudur",
+   "karar": "Kısalsın: paragraf tek cümleye insin.",
+   "neden": "Dengeli arama yazısının sonucunu, bu kez sınır formülleriyle yineliyor. Bu yazının ihtiyacı tek bilgi: ağaç üç seviye, çünkü sayfalar en az yarı dolu."
+  },
+  {
+   "tur": "yapay_merak",
+   "yer": "İndeks tam olarak nedir, B+-ağacı",
+   "alinti": "Bu tek değişiklik neyi kazandırır? Bir sonraki anahtara geçmeyi.",
+   "karar": "Aralık örneğine dönüşsün.",
+   "neden": "Soru sorulup hemen cevaplanıyor, cevap da soyut. “22 ile 61 arasını istiyorsun” gerçek bir ihtiyaç; iki değişikliğin nedenini o doğuruyor."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "İndeks her zaman hızlandırır mı, Şekil 2'nin tanıtımı",
+   "alinti": "Şekil 2 aynı hesabı grafiğe döküyor.",
+   "karar": "Kalsın, ama neye bakılacağını söylesin.",
+   "neden": "Şimdiki hâli şekli gereksiz gösteriyor. “Yatay doğru aranan satırdan bağımsız, eğik doğru her satırla yükseliyor; karar kesiştikleri yerde dönüyor” okuru şekle sokar."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "İndeks her zaman hızlandırır mı, çarpık dağılım; ayrıca özet, Şekil 2 notu ve kaynakça",
+   "alinti": "Plansızlıktan daha kötü olan, yanlış varsayıma dayanan plandır. Bu hesap da kendimindir.",
+   "karar": "Gövdeden çıksın, kaynak notunda bir kez söylensin.",
+   "neden": "“Kendi hesabım” beş yerde geçiyor. Dürüstlük için bir kez yeter; ötekiler hesabın akışını bölüyor."
+  },
+  {
+   "tur": "kutu",
+   "yer": "İndeks her zaman hızlandırır mı, Sesli anlat",
+   "alinti": "İndeks her zaman hızlandırır mı? Cevabını bir hesapla savun ve kırılma noktasını söyle. Doksan saniye.",
+   "karar": "Çıksın; yerine anlatının içine küçük bir problem taşınsın.",
+   "neden": "191 sözcük, üstündeki hesabı aynı sayılarla yineliyor. Yeni sayı isteyen bir iş daha çok öğretir: “Satır 400 bayt olsaydı eşik nereye giderdi?” (yüzde 10). Kutudaki “indeks bir garanti değil, seçiciliğe bağlı bir bahistir” cümlesi bölümün sonuna alınabilir."
+  },
+  {
+   "tur": "gereksiz_tarihce",
+   "yer": "Transaction, bölüm başlığı ve 2. paragraf",
+   "alinti": "taraflar bir süre pazarlık eder, sonra anlaşmayı bağlayıcı kılan bir an gelir",
+   "karar": "Kısalsın: yarım cümle ya da hiç; başlıktan da çıksın.",
+   "neden": "Havale örneği aynı şeyi doğrudan gösteriyor. Buradan alınacak tek fikir, kesinleşenin geri alınmayıp ters yönde yeni bir işle düzeltilmesi. Başlık bölümün sorusunu söylesin: yarım kalan iş ne olur?"
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Transaction, 1. paragraf",
+   "alinti": "Terimi Türkçeleştirmiyoruz, çünkü \"işlem\" sözcüğü bu seride baştan beri",
+   "karar": "Kısalsın: parantez içinde bir yan cümle.",
+   "neden": "Yazım kuralı okura anlatılıyor. Havalenin yarıda kalması gibi güçlü bir örnekten hemen sonra akışı kesiyor."
+  },
+  {
+   "tur": "giris_hatirlatmasi",
+   "yer": "Transaction, son paragraf",
+   "alinti": "Dayanıklılığın nasıl sağlandığını dosya sistemleri makalesinde zaten görmüştük.",
+   "karar": "Kısalsın: “işletim sistemi yazmayı saniyelerce bekletebilir” yeter.",
+   "neden": "Orada yalnız beklemenin bedeli ve fsync görüldü, dayanıklılığın nasıl sağlandığı değil; onu burası anlatıyor."
+  },
+  {
+   "tur": "giris_hatirlatmasi",
+   "yer": "Yalıtım düzeyleri, 1. paragraf",
+   "alinti": "Eşzamanlılık fazında iki şey kurmuştuk. Senkronizasyon makalesinde kilidi korunan bir değişmez üzerine verilmiş bir söz olarak tanımlamıştık",
+   "karar": "Çıksın; kilit ve güvenlik gerektiği yerde birer yan cümleyle anılsın.",
+   "neden": "Bölüm gözlem yerine dökümle açılıyor. Anılan canlılığa bir daha dönülmüyor; kilitlenme paragrafında “iş bitmez, bu canlılık sorunudur” diye yerini bulur. Bölüm iki hesap örneğiyle açılabilir."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Mülakatta nasıl görünür, 2. paragraf",
+   "alinti": "Altı tipik hata var. İndeksi her derde deva saymak — kırılma noktası vardır",
+   "karar": "Liste çıksın; iki maddesi gövdeye taşınsın.",
+   "neden": "İlk dört madde gövdeyi yineliyor. Yeni olan ikisi: ACID'de hangi özelliğin neye baktığı (Transaction bölümüne) ve varsayılan düzeyin gevşekliği (düzey tablosunun altına)."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Mülakatta nasıl görünür, son paragraf",
+   "alinti": "İngilizce karşılıklar hazır olmalıdır: relation, domain, degree, tuple",
+   "karar": "Çıksın; eksik 11 terimin İngilizcesi gövdede ilk geçtiği yere girsin.",
+   "neden": "34 terimin 23'ü gövdede zaten İngilizcesiyle var. Liste ne anlam ne bağ veriyor."
+  },
+  {
+   "tur": "sirada_ne_var",
+   "yer": "Sırada ne var",
+   "alinti": "Faz E'nin konu makaleleri burada bitiyor.",
+   "karar": "Bölüm çıksın.",
+   "neden": "İlk paragraf serinin özeti, ikincisi eskimiş sınav bilgisi ve sıradaki yazının içindekiler listesi. Yazı kendi iki sonucuyla bitmeli."
+  }
+ ],
+ "sekiller": [
+  {
+   "ad": "b-arti-agaci-indeks.svg",
+   "ogrettigi": "Üst düğümler yalnız yol gösterir, bütün anahtarlar yapraktadır, yapraklar soldan sağa bağlıdır; satırların kendisi ayrı duran tablo bloklarındadır.",
+   "kusur": "Yaprak başına tek ok var, satırlar kümelenmiş gibi görünüyor; alttaki “her girdi ayrı bloğa işaret edebilir” notuyla ters düşüyor. 28, 55 ve 80'in üçü de gerçek anahtar, “olması gerekmez” sözü örneksiz. Asıl kazanç olan aralık yürüyüşü çizilmemiş. Alttaki iki kutu tek adımın maliyetini söylüyor, uzun gezinmede farkın kapandığını söylemiyor."
+  },
+  {
+   "ad": "erisim-yolu-maliyeti.svg",
+   "ogrettigi": "Tam taramanın maliyeti aranan satır sayısından bağımsızdır, indeksinki her satırla artar; karar iki doğrunun kesiştiği yerde değişir. Kümelenmiş indeks aynı eksende neredeyse yatay kalır.",
+   "kusur": "Alt metin “kırk beş derecelik” diyor, çizim yaklaşık 32 derece. Eşiğin neden orada olduğu (bloktaki 40 satır) ve rastgele okumanın aynı fiyattan sayıldığı şekilde yok; okur yüzde 2,5'i genel kural sanabilir. “Kendi hesabımdır” notu gereksiz."
+  }
+ ],
+ "iyi_calisan": [
+  "Üç bağımlılık (sıralama, indeksleme, erişim yolu): veri bağımsızlığını slogan olmaktan çıkarıyor. Kalsın, yalnız bir sorgu örneği eklensin.",
+  "Öğretim üyesi–bölüm örneği: bütçenin kırk kez yazılması ve bir kopyanın unutulması tekrarın zararını hemen gösteriyor.",
+  "İşlevsel bağımlılığın açıklaması: “iki satır sol taraftaki sütunlarda aynıysa sağ taraftakilerde de aynı olmak zorundadır”. Kısa, doğru, denenebilir.",
+  "İndeksin tanımı: tablonun yanında duran ayrı bir yapı, bir değerden satırların yerine götürür.",
+  "Blok hesabı ve üç satırlık tablo: sayıların hepsi doğru, 13 ile 200.003 karşıtlığı fikri tek başına taşıyor. BOUN 38 bu karşılaştırmayı buradan bekliyor.",
+  "“Aynı sorgu, aynı indeks, yalnızca fiziksel sıralama farklı”: kümelenmiş indeksin ne değiştirdiğini en iyi söyleyen cümle.",
+  "“Peki sistem k'yı nereden biliyor? Bilmiyor, kestiriyor.” Maliyet formülünden kestirime geçiş burada kendiliğinden geliyor.",
+  "F = 1/ICARD'ın bir dağılım varsayımı olduğunu söylemesi ve 10 beklenen, 300.000 gelen satır karşıtlığı. On iki kat düzeltilse de karşıtlık kalsın.",
+  "Havale örneği: yarısı gerçekleşen iş, transaction'ın neden gerektiğini tek cümlede anlatıyor.",
+  "Üç olgunun maddeleri (kirli okuma, yinelenemez okuma, hayalet): her biri kimin ne yaptığını sırayla söylüyor.",
+  "x = y = 50 örneği: üç olgu olmadan kuralın bozulabildiğini gösteriyor; sayılar doğru, “hangi sırayla çalıştırırsan çalıştır” cümlesi ispatın kendisi.",
+  "Düzey tablosunun son satırı için uyarı: üç olguyu yasaklamak sıralanabilirlik demek değil, REPEATABLE READ adı da yanıltıcı. BOUN 41 bu cümleye dayanıyor.",
+  "İki fazlı kilitleme ile iki fazlı kilidin ayrılması: gerçek bir adaşlık, okur bunu yalnız burada öğreniyor.",
+  "“İşletim sistemi bir süreci ortasından geri alamaz, veritabanı bir transaction'ı geri alabilir”: tespitin veritabanında neden seçildiğini açıklıyor.",
+  "Üç sayıya bakma alışkanlığı (okunan blok, dönen satır, beklenen satır): bölüm kalkarsa indeks bölümünün sonuna taşınmalı."
+ ],
+ "ozet_notu": {
+  "cekirdek": [
+   "Sorguyu yazan yalnız ne istediğini söyler: müşterisi 4217 olan siparişler. Nereden ve hangi sırayla okunacağını söylemez; tablo bir satırlar kümesidir, satırların sırası anlam taşımaz. Bu yüzden diskteki düzen ya da indeksler değişince sorgu aynı kalır, yolu seçmek de sisteme düşer.",
+   "Aynı bilgi birçok satırda duruyorsa kopyalar birbirini tutmayabilir: bütçe kırk öğretim üyesinin satırında yazılıysa biri eski kalabilir. Bölümü kendi tablosuna ayırmak tekrarı kaldırır; iki tabloyu bağlayan sütun yeni tablonun anahtarı olduğu için birleştirince bilgi kaybolmaz. (Akışı bölüyorsa iki cümlede kalsın.)",
+   "İndeks, tablonun yanında duran sıralı ikinci bir yapıdır; bir değerden o değeri taşıyan satırların yerine götürür. Yaprakları birbirine bağlı olduğu için “22 ile 61 arası” gibi bir istek de tek inişle okunur. Bedeli yazarken ödenir: her ekleme indekse de yazılır.",
+   "Karar okunacak bloklara bakar. Bir bloğa 40 sipariş sığıyorsa tam tarama her okumada 40 satır getirir, satırları dağınık duran indeks yolu bir satır. Aranan satırlar 40'ta birden azsa indeks kazanabilir, çoksa tablonun tamamını okumak ucuzdur.",
+   "Bu pay sabit bir kural değildir. Satırlar büyüdükçe yükselir, dağınık okuma ardışık okumadan pahalı oldukça düşer. Satırlar zaten indeks sırasında duruyorsa ya da istenen her şey indeksin içindeyse eşik neredeyse kalkar.",
+   "Sistem kaç satırın uyacağını sorgudan önce bilemez, kestirir. Elinde yalnız farklı değer sayısı varsa herkese eşit pay biçer; siparişlerin yüzde 30'unu veren toptancı için 10 satır bekler, 300.000 satır gelir. İstatistik güncel olsa da bu olur; bu yüzden birçok sistem en sık değerleri ayrıca tutar.",
+   "Transaction, birlikte olması gereken adımları tek birim yapar: havalede para bir hesaptan düşüp öbürüne ya birlikte geçer ya hiç geçmez. Değişiklik önce günlüğe yazılır; makine yarıda kapanırsa açılışta bitmemiş iş geri alınır, bitmiş iş yeniden uygulanır.",
+   "Her transaction tek başına kuralı koruyorsa art arda çalışınca da korurlar. Aynı anda çalışmanın ölçütü bu yüzden şudur: bu sonuç, bir sırayla çalışsalardı da çıkabilir miydi? İki hesapta 50'şer lira varken iki transaction toplamı görüp ayrı hesapları −40'a çekerse toplam −80 olur. İki sıranın hiçbiri bunu veremez, çünkü ikinci gelen toplamı 10 görür ve durur.",
+   "Kirli okuma, yinelenemez okuma ve hayalet yasaklansa da bu hata geçebilir. Çaresi, okuduğunu da sonuna kadar kilitlemek ya da sıralanabilir düzeyi seçmektir; ikisinde de sistem bazen birini geri alır ve uygulama yeniden dener. Birçok sistemin varsayılan düzeyi bu güvenceyi vermez."
+  ],
+  "ornek": "Bir milyon siparişlik tek tablo: satır 100 bayt, blokta 40 satır, 25.000 blok. Sıradan bir müşterinin 10 siparişi indeksle 13 blokta gelir; tam tarama 25.000 blok okur. Toptancının 300.000 siparişi bütün bloklara dağılmıştır, indeks bu kez tablonun tamamını okutur ve kazanamaz. Aynı tablo 40'ta bir ölçüsünü, kestirimin neden yanıldığını ve satırların diskteki sırasının önemini birlikte taşıyor. Eşzamanlılık yarısı için ikinci, kısa bir örnek gerekir (50 ile 50, sonuç −80); biri öbürünün yerini tutmuyor.",
+  "sinir": "Yüzde 2,5 yalnız 100 baytlık satır, 4 KB'lık blok, her eşleşmeye ayrı okuma ve rastgele ile ardışık okumaya eşit fiyat varsayımında geçer. Rastgele okuma 4 kat pahalıysa pay yüzde 0,6'ya iner; okunan bloklar bellekte kalıyorsa yüzde 10 dolayına çıkar; sorgu yalnız indeksteki sütunları istiyorsa eşik yoktur. Sıralanabilirlik de yalnız transaction'lar tek başına doğruysa kuralı korur. −80 örneğinin üç olguya da uymaması, olguların dar okunmasına bağlıdır.",
+  "sonrakine_birak": "Bir konuyu tanımı, gerekçesi, örneği ve sınırıyla anlatmanın düzeni sözlü anlatım provası yazısının cevabı (BOUN 40); hangi konuyu ne kadar bildiğini ölçme haritası kapanış yazısının (BOUN 41). İkisine de değinilmesin."
+ },
+ "engeller": [
+  "Yazıdaki Selinger bağlantısı (courses.cs.duke.edu) üç denemede zaman aşımına düştü. Aynı makale Washington Üniversitesi kopyasından okundu; maliyet ve seçicilik tabloları oradan doğrulandı.",
+  "CMU 15-445 ders sayfası zaman aşımına düştü; ders başlıkları doğrulanamadı.",
+  "MySQL belgeleri (dev.mysql.com) bot duvarı nedeniyle 403 verdi, aşılmadı. InnoDB'nin varsayılan yalıtım düzeyi bu haritada doğrulanmış sayılmıyor; yazar yazacaksa belgeyi kendisi açmalı.",
+  "SQL standardının metni ücretli; olguların tanımı ve iki okuması Berenson ve arkadaşlarının makalesinden okundu.",
+  "Makinede PostgreSQL yok; plan ve sıra denemeleri SQLite 3.50.4 ile yapıldı. Süreler işletim sisteminin önbelleğinden etkilenip çalıştırmadan çalıştırmaya oynadığı için kanıt olarak plan, blok ve sayfa sayıları kullanıldı.",
+  "Boğaziçi ders izlenceleri 2026/2027-1 için “taslak” durumunda; konu adları değişebilir."
+ ]
+}

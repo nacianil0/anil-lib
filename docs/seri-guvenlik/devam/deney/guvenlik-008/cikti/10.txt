@@ -1,0 +1,6 @@
+4021fbd Merge remote-tracking branch 'origin/feature/fatura-kdv-oran'
+ac8d84d fatura: PDF şablonu ve KDV satırı
+4021fbd ebeveynler: ac8d84d 49e55e1
+ fatura/kdv.test.ts | 1 +
+ fatura/pdf.ts      | 2 +-
+ 2 files changed, 2 insertions(+), 1 deletion(-)

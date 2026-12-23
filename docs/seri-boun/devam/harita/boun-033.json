@@ -1,0 +1,1154 @@
+{
+ "seri": "boun",
+ "sira": 33,
+ "slug": "sanal-bellek-talep-sayfalama-ve-degistirme",
+ "fikir": "Fiziksel bellek, sayfaların yalnız bir bölümünü tutan bir önbellektir; ıska isabetten yüz bin kat pahalı olduğundan iş, yer açarken yakında istenmeyecek sayfayı seçmeye kalır ve gelecek bilinmediği için bu seçim, sayfaya son zamanda dokunulup dokunulmadığına bakarak ucuza kestirilir.",
+ "gecersiz_kilan": "Süreçlerin aynı dönemde dokunduğu sayfalar belleğe sığmıyorsa hiçbir ilke kurtarmaz, çırpınma başlar; erişim düzeninde geçmiş yanıltıcıysa (49 çerçevede 50 sayfalık döngü) LRU sıfır isabete iner ve rastgele seçim bile onu geçer.",
+ "soru": "Program bellekte olmayan bir sayfaya dokununca ne olur; yer yoksa hangi sayfayı çıkarırsın ve bunu her erişimde kayıt tutmadan nasıl kestirirsin?",
+ "cevap": "Komut durur, işletim sistemi sayfayı getirir ve aynı komut baştan çalışır; program fark etmez. Yer yoksa en iyisi en geç istenecek sayfayı atmaktır; gelecek bilinmediği için yakın zamanda dokunulmamış bir sayfa atılır ve bunu anlamaya sayfa başına tek bir kullanım biti çoğu zaman yeter.",
+ "terimler": [
+  {
+   "terim": "takas alanı (swap space)",
+   "is": "Bellekte yer bulamayan sayfaların diskte beklediği ayrılmış bölge; oraya sayfa boyunda yazılır, oradan sayfa boyunda okunur.",
+   "kritik": true
+  },
+  {
+   "terim": "bulunma biti (present bit)",
+   "is": "Sayfanın o an fiziksel bellekte olup olmadığını donanıma söyler; 0 ise çeviri tamamlanamaz ve denetim işletim sistemine geçer.",
+   "kritik": true
+  },
+  {
+   "terim": "sayfa hatası (page fault)",
+   "is": "Tamamlanamayan çevirinin işletim sistemine devredilmesi; adres sürecinse sayfa getirilir ve aynı komut baştan çalışır, değilse program sonlandırılır.",
+   "kritik": true
+  },
+  {
+   "terim": "sayfa hatası işleyicisi",
+   "is": "Bu devirde çalışan çekirdek kodu: adresi denetler, çerçeve bulur, sayfayı getirir, tabloyu düzeltir.",
+   "kritik": true
+  },
+  {
+   "terim": "değiştirme ilkesi (replacement policy)",
+   "is": "Boş çerçeve kalmadığında hangi sayfanın çıkarılacağına karar veren kural.",
+   "kritik": true
+  },
+  {
+   "terim": "ortalama bellek erişim süresi (AMAT)",
+   "is": "İlkeleri tek sayıyla karşılaştırır: bellek süresi artı ıska olasılığı çarpı disk süresi.",
+   "kritik": true
+  },
+  {
+   "terim": "optimal ilke",
+   "is": "En geç istenecek sayfayı atar; geleceği bilmek gerektiği için uygulanmaz, öteki ilkelerin ne kadar iyi olduğunu ölçer.",
+   "kritik": true
+  },
+  {
+   "terim": "zorunlu ıska (compulsory miss)",
+   "is": "Bir sayfaya ilk kez dokunulduğunda olan ve hiçbir değiştirme ilkesinin önleyemediği ıska; ıska sayısının alt sınırını verir.",
+   "kritik": true
+  },
+  {
+   "terim": "FIFO",
+   "is": "En eski geleni atar; sayfanın yaşını bilir, ona yeniden dokunulup dokunulmadığını bilmez.",
+   "kritik": true
+  },
+  {
+   "terim": "LRU (least recently used)",
+   "is": "En uzun süredir dokunulmayan sayfayı atar; yakın geçmişi geleceğin vekili sayar.",
+   "kritik": true
+  },
+  {
+   "terim": "Belady anomalisi",
+   "is": "FIFO gibi ilkelerde çerçeve sayısı artınca ıskanın da artabilmesi.",
+   "kritik": true
+  },
+  {
+   "terim": "kapsama özelliği (stack property)",
+   "is": "Büyük önbelleğin her an küçüğün içindekileri de tutması; büyütmenin ıskayı artıramayacağını bu garanti eder.",
+   "kritik": true
+  },
+  {
+   "terim": "seksen-yirmi iş yükü",
+   "is": "Erişimlerin yüzde 80’inin sayfaların yüzde 20’sine gittiği deneme; yerellik varken ilkelerin farkını gösterir.",
+   "kritik": false
+  },
+  {
+   "terim": "döngüsel iş yükü",
+   "is": "Sayfaları sırayla ve hep baştan isteyen deneme; tek çerçeve eksikken LRU’yu sıfıra indiren karşı örnek.",
+   "kritik": true
+  },
+  {
+   "terim": "kullanım biti (use bit)",
+   "is": "Sayfaya dokunulunca donanımın 1 yaptığı, işletim sisteminin sıfırladığı bit; “son bakıştan beri dokunuldu mu?” sorusunu cevaplar.",
+   "kritik": true
+  },
+  {
+   "terim": "saat algoritması (clock algorithm)",
+   "is": "Dairesel listede dolaşır, biti 1 olanı sıfırlayıp geçer, 0 olanı çıkarır; LRU’yu tek bitle ucuza yaklaştırır.",
+   "kritik": true
+  },
+  {
+   "terim": "kirli bit (dirty bit)",
+   "is": "Sayfanın belleğe geldikten sonra değişip değişmediğini söyler; temiz sayfa diske yazılmadan bırakılabilir.",
+   "kritik": true
+  },
+  {
+   "terim": "talep sayfalama (demand paging)",
+   "is": "Sayfayı ancak dokunulduğunda getirir; hiç dokunulmayan sayfa ne disk ne çerçeve harcar.",
+   "kritik": true
+  },
+  {
+   "terim": "ön getirme (prefetching)",
+   "is": "İsteneceği tahmin edilen sayfayı önceden getirir; ilk dokunuş ıskasını azaltmanın yolu budur, tahmin tutmazsa disk ve yer boşa gider.",
+   "kritik": false
+  },
+  {
+   "terim": "alt ve üst eşik",
+   "is": "Boş çerçeve alt eşiğin altına inince arka planda boşaltmayı başlatan, üst eşiğe varınca durduran iki sayı.",
+   "kritik": false
+  },
+  {
+   "terim": "çalışma kümesi (working set)",
+   "is": "Sürecin yakın zamanda dokunduğu farklı sayfalar; süreçlerin belleğe birlikte sığıp sığmayacağını bunların toplamı söyler.",
+   "kritik": true
+  },
+  {
+   "terim": "çırpınma (thrashing)",
+   "is": "Çalışma kümeleri belleğe sığmayınca zamanın neredeyse tamamının sayfa getirmeye gitmesi.",
+   "kritik": true
+  },
+  {
+   "terim": "kabul denetimi (admission control)",
+   "is": "Bir bölüm süreci bekletip kalanların çalışma kümelerini belleğe sığdırma.",
+   "kritik": true
+  },
+  {
+   "terim": "bellek yetersizliği katili (OOM killer)",
+   "is": "Çekirdek yeterince bellek geri kazanamadığında bir süreci seçip sonlandıran son çare.",
+   "kritik": false
+  }
+ ],
+ "dayandigi_terimler": [
+  {
+   "terim": "sayfa, sayfa çerçevesi, sayfa tablosu, sayfa tablosu girdisi",
+   "nerede": "BOUN 32"
+  },
+  {
+   "terim": "TLB, TLB isabeti ve ıskası",
+   "nerede": "BOUN 32"
+  },
+  {
+   "terim": "geçerlilik biti",
+   "nerede": "BOUN 32 (satır 73; geçersizse işletim sistemine geçildiği yazılı)"
+  },
+  {
+   "terim": "önbellek, isabet, ıska, isabet oranı",
+   "nerede": "BOUN 32 (TLB’nin tanımı ve on elemanlık dizi örneği)"
+  },
+  {
+   "terim": "yerellik (zamansal, uzamsal)",
+   "nerede": "BOUN 32 (satır 95)"
+  },
+  {
+   "terim": "adres uzayı, heap",
+   "nerede": "BOUN 27"
+  },
+  {
+   "terim": "engellenmiş durum",
+   "nerede": "BOUN 27 (satır 47)"
+  },
+  {
+   "terim": "iş parçacığı",
+   "nerede": "BOUN 27"
+  },
+  {
+   "terim": "tuzak, istisna, işleyici",
+   "nerede": "BOUN 26"
+  },
+  {
+   "terim": "iş yükü, ölçüt",
+   "nerede": "BOUN 28"
+  },
+  {
+   "terim": "yığın (veri yapısı)",
+   "nerede": "BOUN 10"
+  },
+  {
+   "terim": "ortalama durum, dağılım varsayımı",
+   "nerede": "BOUN 9 (satır 106)"
+  },
+  {
+   "terim": "değişim argümanı (optimalin nedeni eklenirse gerekir)",
+   "nerede": "BOUN 21"
+  },
+  {
+   "terim": "sanal bellek",
+   "nerede": "acilmamis (yazının başlığı; burada da önceki yazılarda da tanımı yok, BOUN 1, 26 ve 31’de yalnız adı geçiyor)"
+  },
+  {
+   "terim": "donanım yönetimli TLB",
+   "nerede": "acilmamis (BOUN 32 satır 105’te yalnız adı geçiyor)"
+  },
+  {
+   "terim": "bellek hiyerarşisi",
+   "nerede": "acilmamis (BOUN 9 ve 27’de adı geçiyor, BOUN 37’de açılıyor)"
+  },
+  {
+   "terim": "PTE",
+   "nerede": "acilmamis (yalnız BOUN 32’nin İngilizce terim listesinde; Şekil 1’de kullanılıyor)"
+  }
+ ],
+ "gonderme_yapanlar": [
+  {
+   "yazi": "BOUN 32 (Bellek Yönetimi), Sırada ne var",
+   "ne_ariyor": "Bulunma bitinin devreye girmesi, sayfa hatasının tuzakla ilişkisi, önce ölçütün tanımlanıp sonra FIFO, LRU ve optimalin aynı dizide yarışması.",
+   "korunacak_yer": "“Bulunma biti ve sayfa hatası” ile “Optimal, FIFO, LRU”; ölçüt ilkelerden önce gelmeli. “Tuzak” sözcüğü düzelirse BOUN 32’nin kapanışı da aynı turda uyarlanmalı."
+  },
+  {
+   "yazi": "BOUN 34 (Dosya Sistemleri), giriş ve önbellek bölümü (satır 23 ve 103)",
+   "ne_ariyor": "Diskin burada yalnız sayfaların sığındığı takas alanı olması; “bellek bir önbellektir” cümlesi; “LRU ve akrabaları” tartışması.",
+   "korunacak_yer": "“Adres uzayı belleğe sığmazsa” bölümündeki takas alanı ve “Bellek doluysa” bölümünün ilk iki paragrafı. BOUN 34’ün tırnak içinde verdiği cümle yazıda bu sözlerle yok (“fiziksel belleği bir önbellek olarak görmekten çıkar” var); cümle açıkça kurulursa gönderme de doğru olur."
+  },
+  {
+   "yazi": "BOUN 37 (Bilgisayar Organizasyonu), satır 25, 57, 77, 97 ve 143",
+   "ne_ariyor": "AMAT formülü, belleğin önbellek sayılması, zorunlu ıska tanımı ve kopyalarken yazmanın burada hiç açılmamış olması.",
+   "korunacak_yer": "Kod bloğundaki formül ve “Optimal, FIFO, LRU” 2. paragraftaki zorunlu ıska tanımı. Tanım düzelirken “ilk erişim kaçınılmaz olarak ıskadır” sözü kalsın. BOUN 37 satır 97 onu “önbellek boş başladığı için” gerekçesiyle yineliyor; o yarım cümle de aynı turda düzelmeli. Kapasite ve çakışma ıskası orada tanımlanıyor, burada adları geçmesin."
+  },
+  {
+   "yazi": "BOUN 38 (C ve Bellek), satır 139 ve 147",
+   "ne_ariyor": "Sayfa hatasının bir tuzak olması, işleyicinin işletim sisteminde durması, talep sayfalamanın “ancak erişildiğinde getirilir” fikri; kopyalarken yazmanın burada açılmadığı.",
+   "korunacak_yer": "“Bulunma biti ve sayfa hatası” ile “Talep sayfalama ve çırpınma” 1. paragraf. Kopyalarken yazma burada anlatılmasın; BOUN 37 (satır 143) ve BOUN 38 (satır 139) onu “sanal bellek makalesinde hiç açmadığımız” diye anıyor. Sayfa hatası da “bulunma biti 0” diye tanımlanmasın: orada bellekteki salt okunur bir sayfaya yazmak da sayfa hatası üretiyor."
+  },
+  {
+   "yazi": "BOUN 41 (Kapanış), satır 75",
+   "ne_ariyor": "“Üç C hangileridir?” sorusunun ilk parçası olan zorunlu ıska (dolaylı; yazının adı verilmiyor).",
+   "korunacak_yer": "Zorunlu ıska tanımı."
+  }
+ ],
+ "gondermeler": [
+  {
+   "hedef": "BOUN 32 (önceki makale)",
+   "ne_ariyor": "Adres uzayının fiziksel belleğe sığdığı varsayımı ve adı anılan bulunma biti",
+   "hedefte": "var",
+   "not": "Varsayım kapanışta (satır 125), bulunma biti girdideki bitler arasında (satır 65)."
+  },
+  {
+   "hedef": "BOUN 27 (süreçler makalesi)",
+   "ne_ariyor": "Heap’in sınırsızca büyüyebiliyormuş gibi görünmesi",
+   "hedefte": "yok",
+   "not": "Satır 95 yalnız yığın ile heap’in birbirinden bağımsız büyüyebildiğini söylüyor; “sınırsız” geçmiyor, şekildeki adres uzayı 16 KB."
+  },
+  {
+   "hedef": "BOUN 26 (işletim sistemi makalesi)",
+   "ne_ariyor": "Tuzak tanımı",
+   "hedefte": "kismen",
+   "not": "Tuzak var ama programın bilerek yürüttüğü komut olarak; istemeden düşülen durumun adı orada istisna (satır 51). Sayfa hatası ikincisine benzer."
+  },
+  {
+   "hedef": "BOUN 27 (süreçler makalesi)",
+   "ne_ariyor": "Durum makinesindeki üçüncü durum: engellenmiş",
+   "hedefte": "var",
+   "not": "Satır 47, örneği de disk isteği."
+  },
+  {
+   "hedef": "BOUN 27 (süreçler makalesi)",
+   "ne_ariyor": "Giriş/çıkış ile hesaplamayı örtüştürmenin iş parçacığı gerekçesi olması",
+   "hedefte": "var",
+   "not": "Satır 103: “yavaş giriş/çıkış nedeniyle tıkanmamak”."
+  },
+  {
+   "hedef": "BOUN 28 (çizelgeleme makalesi)",
+   "ne_ariyor": "Ölçütü söylemeden “daha iyi” denemeyeceği disiplini",
+   "hedefte": "var",
+   "not": "Satır 43."
+  },
+  {
+   "hedef": "BOUN 28 (çizelgeleme makalesi)",
+   "ne_ariyor": "“Geçmişe bak, geleceği kestir” kalıbı",
+   "hedefte": "var",
+   "not": "Satır 97. BOUN 32 aynı kalıbı TLB için de kullandı (satır 91); burada üçüncü kez."
+  },
+  {
+   "hedef": "BOUN 10 (veri yapıları makaleleri)",
+   "ne_ariyor": "Yalnız tepeden ekleyip çıkaran yığın",
+   "hedefte": "var",
+   "not": "Ayrım gerekli ve doğru."
+  },
+  {
+   "hedef": "BOUN 9 (karmaşıklık makalesi)",
+   "ne_ariyor": "Ortalama durumun her zaman bir dağılım varsayımı taşıdığı",
+   "hedefte": "var",
+   "not": "Satır 106."
+  },
+  {
+   "hedef": "BOUN 22 (dinamik programlama makalesi)",
+   "ne_ariyor": "“Sakla ya da yeniden hesapla” takası",
+   "hedefte": "kismen",
+   "not": "Orada “her alt problemi bir kez çöz ve cevabı sakla” var (satır 25); bu adla bir takas yok ve saat algoritmasına uymuyor."
+  },
+  {
+   "hedef": "BOUN 9 (“veri yapıları makalesinde bıraktığımız iki borç”)",
+   "ne_ariyor": "Disk tabanlı arama yapıları ve ayırma yöntemlerinin ileriye bırakılması",
+   "hedefte": "kismen",
+   "not": "BOUN 9 satır 37 dosya sistemleri ile disk tabanlı arama yapılarını ileriye bırakıyor. “Ayırma yöntemleri” BOUN 34’e kadar hiçbir yazıda geçmiyor; disk tabanlı arama yapısını (B-ağacı) BOUN 12 zaten anlattı."
+  },
+  {
+   "hedef": "BOUN 34 (sıradaki makale)",
+   "ne_ariyor": "Dosya ve dizin, blokların izlenmesi, tamponlama",
+   "hedefte": "var",
+   "not": "Üçü de orada."
+  },
+  {
+   "hedef": "BOUN 34 (sıradaki makale)",
+   "ne_ariyor": "“Sakla ya da yeniden hesapla” takasının dosya sistemi önbelleği olarak dönmesi",
+   "hedefte": "yok",
+   "not": "Söz seride yalnız bu yazıda geçiyor (metin taraması). BOUN 34 bunun yerine “bellek bir önbellektir” cümlesine dönüyor."
+  }
+ ],
+ "bosluklar": [
+  {
+   "tur": "mantik_boslugu",
+   "onem": "yuksek",
+   "yer": "Adres uzayı belleğe sığmazsa, 2. ve 3. paragraf",
+   "alinti": "hepsinin etkin olarak kullandığı sayfaların toplamı fiziksel bellekten büyük olabilir. … Çözüm, bellek hiyerarşisine bir kat daha eklemektir",
+   "sorun": "Takas alanı, etkin kullanılan sayfalar belleğe sığmadığında çözüm diye sunuluyor. Yazının son bölümü aynı durumu aynı sözcüklerle çırpınma diye anlatıyor; oradaki çare takas değil, süreç azaltmak. Okur fikrin geçerlilik koşulunu tersinden öğreniyor: sanal bellek, ayrılan sayfaların toplamı belleği aşarken o sıra dokunulanlar sığdığı için işler.",
+   "kanit": "Yazının kendi cümlesi (Talep sayfalama ve çırpınma, 4. paragraf): “Çalışan süreçlerin etkin olarak kullandığı sayfaların … toplamı fiziksel bellekten büyükse sistem sürekli sayfalama yapmaya başlar.” Ders kitabının slaytı 57 (https://www.os-book.com/OS10/slide-dir/PPTX-dir/ch10.pptx): talep sayfalama yerellik sayesinde işler; yerelliklerin toplamı belleği aşınca çırpınma olur. Kendi benzetimim: 100 çerçeve, her biri 20 sayfasında dönen süreçler, 200 erişimlik dilimler; 5 süreçte ıska %0, 6 süreçte %10. Takas alanı iki durumda da var.",
+   "oneri": "Açılışta iki toplamı ayır: “Süreçlerin ayırdığı sayfalar belleğe sığmayabilir, ama kısa bir sürede dokundukları çok daha azdır. Dokunulmayanları diskte tutarsan hepsi birlikte koşabilir.” Son bölüm bu cümleye dönsün: “O sıra dokunulanlar da sığmazsa bu düzen çöker.” Böylece fikir ve sınırı aynı cümlenin iki yarısı olur."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "yuksek",
+   "yer": "Bellek doluysa: değiştirme ve ölçüt, son paragraf",
+   "alinti": "Sanal belleğin başarısı ilkelerin zekâsından çok, ıska oranını yüzde birin altına indirebilmesinden gelir.",
+   "sorun": "Eşik on bin kat gevşek. Yazının kendi sayılarıyla yüzde bir ıskada ortalama erişim belleğin 1.001 katı sürer; “yüz kat hızlanma” diye verilen binde birde bile 101 katı. Okur 10,1 mikrosaniyeyi iyi sonuç sanıyor, çünkü belleğin kendi 100 nanosaniyesiyle hiç karşılaştırılmıyor. Cümle ilkeyi ıska oranının karşısına da koyuyor; oysa ıskayı indiren üç şeyden biri ilkedir, ötekiler bellek boyu ve yerellik.",
+   "kanit": "Yeniden hesap (100 ns, 10 ms): ıska 1/10 → 1.000,1 µs (10.001 kat); 1/100 → 100,1 µs (1.001 kat); 1/1.000 → 10,1 µs (101 kat); 1/1.000.000 → 0,11 µs (1,1 kat). En çok %10 yavaşlama için p ≤ 10 ns / 10 ms = 10⁻⁶. Ders kitabı aynı soruyu 200 ns ve 8 ms ile çözüyor: binde birde 40 kat yavaşlama, %10’un altı için 400.000 erişimde en çok bir sayfa hatası (slayt 23, https://www.os-book.com/OS10/slide-dir/PPTX-dir/ch10.pptx). OSTEP 22.1: isabet %100’e yaklaştıkça ortalama 100 ns’ye yaklaşır (https://pages.cs.wisc.edu/~remzi/OSTEP/vm-beyondphys-policy.pdf).",
+   "oneri": "“Yüz kat hızlanma”nın ardından belleğe göre kaç kat yavaş kaldığını yaz, sonra soruyu tersine çevirip çöz: “En çok yüzde 10 yavaşlamaya razıysan ıska oranı ne kadar olabilir? 100 ns’nin onda biri 10 ns; 10 ms’ye böl: milyonda bir.” Önceki yazıyla karşıtlık fikri oturtur: TLB’de yüzde 99 isabet erişimi yüzde 3 yavaşlatıyordu, burada aynı yüzde 99 bin kat yavaşlatır; değişen, ıskanın bedeli. Kapanış: “Sanal bellek ancak ıska milyonda bire yaklaşınca fark edilmez olur; bunu yerellik ve yeterli bellek birlikte sağlar.”"
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "yuksek",
+   "yer": "Mülakatta nasıl görünür, birinci tipik hata; Bulunma biti ve sayfa hatası, 2. paragraf",
+   "alinti": "yasadışı erişim geçerlilik bitiyle, sayfa hatası bulunma bitiyle ilgilidir",
+   "sorun": "Bu ayrım yalnız iki biti ayrı tutan ders modelinde geçer. x86’da tek bit var; CMPE322’nin kitabı da tek bir geçerli–geçersiz bit kullanıyor. İkisinde de izinsiz adres ile bellekte olmayan sayfa aynı sayfa hatasını doğurur, hangisi olduğuna işletim sistemi kendi kayıtlarından karar verir. Okur işleyicinin ilk işini hiç öğrenmiyor. İkinci bölüm “ikisi aynı adı taşır” dediği için metin kendisiyle de çelişiyor.",
+   "kanit": "OSTEP 18, “Why no valid bit?” kutusu (https://pages.cs.wisc.edu/~remzi/OSTEP/vm-paging.pdf): x86’da P=0 ise sayfa geçerli ama bellekte olmayabilir ya da hiç geçerli olmayabilir; ayrımı işletim sistemi ek yapılarla yapar. Ders kitabı slayt 13 ve 15: bit “i” ise sayfa hatası; işletim sistemi başka bir tabloya bakar, erişim geçersizse süreci durdurur, yalnız bellekte değilse getirir. Linux çekirdek belgesi (https://raw.githubusercontent.com/torvalds/linux/master/Documentation/mm/page_tables.rst): sürece ait olmayan adres de sayfa hatası nedenleri arasında, sonucu SIGSEGV. Yazının kaynağı OSTEP 21 iki ayrı bit varsayıyor. Seri de bu ayrımı ileride bozuyor: BOUN 38 satır 139’da sayfa bellektedir, salt okunur olduğu için yazma sayfa hatası üretir.",
+   "oneri": "Bulunma biti bölümüne ekle: “İşleyicinin ilk işi bir soru sormaktır: bu adres sürecin mi? Değilse süreç sonlandırılır, öyleyse sayfa getirilir.” Ardından tek cümle: “Kimi ders modeli bunun için iki ayrı bit gösterir; x86’da tek bit vardır, soruyu işletim sistemi kendi kayıtlarından cevaplar.” Şekil 1’e de bu dal eklensin. Sayfa hatası “bulunma biti 0” diye tanımlanmasın; “burada sayfanın bellekte olmadığı durumu izliyoruz” denirse BOUN 38’e yer kalır. Tipik hata, bitlerden söz etmeden “sayfa hatasını programın suçu sanmak” olarak kalabilir."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "yuksek",
+   "yer": "LRU'yu gerçekten uygulamak: saat algoritması, 5. paragraf",
+   "alinti": "Bu, saatin kötü olduğunu göstermez; on bir erişimlik bir dizide bir yaklaştırmanın kendini gösteremeyeceğini gösterir.",
+   "sorun": "Neden dizinin kısalığı değil. Dört çıkarmanın ikisinde üç sayfanın da biti 1; akrep hepsini sıfırlayıp başladığı yere dönüyor ve onu atıyor, yani saat o anda FIFO. Öteki ikisinde akrebin gösterdiği ilk sayfanın biti zaten 0 ve o da FIFO’nun kurbanı. Okur algoritmanın asıl zayıflığını, iki bakış arasında hepsine dokunulmuşsa bitin hiçbir şey söylemediğini, “dizi kısaydı” diye geçiyor. Yazı, yüklenen sayfanın bitini 1 saydığını da söylemiyor; 0 sayan okur aynı dizide 6 isabet bulur.",
+   "kanit": "Kendi benzetimim (3 çerçeve): 3 ve son 2 istendiğinde bitler 1, 1, 1; dört kurban FIFO’nunkilerle aynı (0, 1, 2, 3). Daha kısa bir dizide fark görünüyor: 0, 1, 2, 3, 1, 0, 1 dizisinde saat 2, FIFO 1, LRU 2 isabet. Dört farklı sayfalı bütün 11 erişimlik dizilerin (yeniden adlandırma dışında 145.750) 5.259’unda saat FIFO’dan iyi, 5.054’ünde kötü, kalanında eşit.",
+   "oneri": "Sonucu nedeniyle ver: “Bu dizide saat FIFO’ya iniyor, çünkü yer gerektiğinde üç bit de 1. Hepsine dokunulmuşsa bit onları ayıramaz.” Sonra yedi erişimlik diziyi izlet: 3 gelince 1 ve 2’nin bitleri sıfırlanır; 1’e yeniden dokunulur, biti 1 olur; sıradaki çıkarmada akrep 1’i atlayıp 2’yi atar. FIFO 1’i atar ve hemen ardından geri ister. Bitin yükleme anında neden 1 olduğu da yazılsın: komut baştan çalışınca sayfaya dokunur."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Bulunma biti ve sayfa hatası, 2. paragraf; Şekil 1’in alt satırı",
+   "alinti": "Bu, işletim sistemi makalesinde tanımladığımız tuzağın ta kendisidir",
+   "sorun": "O yazıdaki tuzak, programın bilerek yürüttüğü komut; istemeden düşülen durumun adı orada istisna. “Ta kendisi” sözü ayrımı siliyor ve sayfa hatasını özel kılan farkı da götürüyor: sistem çağrısından sonra program sıradaki komuttan sürer, sayfa hatasından sonra aynı komut baştan çalışır. “Komutu yeniden dene” sözünün nedeni ve programın neden hiçbir şey fark etmediği metinde söylenmiyor.",
+   "kanit": "BOUN 26 satır 51: “uygulamanın istediği tuzak, dışarıdan gelen kesme ve yasak bir işlemin doğurduğu istisna”. OSTEP 21.2: donanım “raise an exception” (https://pages.cs.wisc.edu/~remzi/OSTEP/vm-beyondphys.pdf). Linux page_tables.rst: sayfa hataları “types of exceptions”. Ders kitabı slayt 15: hataya yol açan komut baştan çalıştırılır.",
+   "oneri": "“Program bunu istemedi; bu bir istisna. Sistem çağrısından farkı dönüşte: orada sıradaki komuta geçilir, burada aynı komut baştan çalışır. Sayfa artık bellekte olduğu için program hiçbir şey fark etmez.” Aynı sözcük birlikte düzelsin: burası, birinci kutu, Şekil 1’in alt satırı ile alt metni, BOUN 32’nin kapanışı ve BOUN 38 satır 147. BOUN 26’ya tuzağın geniş anlamı eklenirse bu cümleler yine doğru kalır."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Bulunma biti ve sayfa hatası, 1. paragraf",
+   "alinti": "Bit 0 ise sayfa bellekte değildir, diskte bir yerdedir.",
+   "sorun": "Yeni ayrılmış ve hiç dokunulmamış bir sayfanın diskte kopyası yoktur: ilk dokunuşta işletim sistemi sıfırlanmış bir çerçeve verir, disk okunmaz. Kod sayfası ise takas alanından değil programın kendi dosyasından gelir. Okur her sayfa hatasını 10 milisaniye sanıyor ve ölçüt bölümündeki hesabı yanlış yere uyguluyor.",
+   "kanit": "OSTEP 23, demand zeroing (https://pages.cs.wisc.edu/~remzi/OSTEP/vm-complete.pdf): sayfa ilk dokunuşta bulunur, sıfırlanır, eşlenir. Ders kitabı slayt 19: zero-fill-on-demand. Linux page_tables.rst: sayfa hatasının “common and expected causes” listesi tembel ayırma ve kopyalarken yazma ile başlıyor, takas sonra geliyor. OSTEP 21.1: kod sayfaları programın dosyasından yeniden okunur. Kitabın alıştırmaları da “minor” ve “major” sayfa hatasını ayırıyor (https://www.os-book.com/OS10/regular-exercises/PDF-regular-exer-dir/10.pdf). Alıntıdaki cümle OSTEP 21’in sadeleştirilmiş ilk tanımından geliyor.",
+   "oneri": "“Bit 0 ise sayfa o an bellekte değildir. Kopyası takas alanında ya da programın dosyasında olabilir. Yeni ayrılan bir sayfanın ise henüz hiçbir yerde kopyası yoktur: ilk dokunuşta sıfırlanmış bir çerçeve verilir ve disk çalışmaz.” AMAT hesabına “diske giden ıskalar için” koşulu eklensin. Kopyalarken yazmaya girilmesin; onu BOUN 38 kuruyor."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Bulunma biti ve sayfa hatası, 3. paragraf",
+   "alinti": "sayfanın diskte nerede olduğunu bul, oku, sayfa tablosu girdisini güncelle, komutu yeniden dene",
+   "sorun": "Dört adımlık sıra iki kararı atlıyor: adres sürecin mi, boş çerçeve var mı? İkincisi yalnız aşağıdaki kutuda geçiyor; kutu kalkarsa düzenek eksik kalır. “Hangi sayfa çıkarılmalı?” sorusu tam bu adımda doğduğu için sonraki bölüme geçiş de dayanaksız duruyor.",
+   "kanit": "OSTEP 21.5, Şekil 21.3 (https://pages.cs.wisc.edu/~remzi/OSTEP/vm-beyondphys.pdf): boş çerçeve bul; yoksa ilkeyi çalıştırıp yer aç; diskten oku; girdiyi yaz; komutu yeniden çalıştır. Ders kitabının çözümü 10.1 (https://www.os-book.com/OS10/practice-exercises/PDF-practice-solu-dir/10.pdf): önce erişim denetlenir, geçersizse program durdurulur; sonra boş çerçeve bulunur.",
+   "oneri": "Kısa bir numaralı sıra: 1) Adres sürecin mi? Değilse sonlandır. 2) Boş çerçeve bul; yoksa bir kurban seç, değişmişse önce diske yaz. 3) Sayfayı oku; süreç bekler, işlemci başkasına geçer. 4) Girdiye çerçeveyi yaz, bulunma bitini 1 yap. 5) Aynı komutu baştan çalıştır. Kutudaki cümleler bu listeye girsin, kutu çıksın."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Bulunma biti ve sayfa hatası, birinci “Sesli anlat” kutusu; Bellek doluysa bölümü",
+   "alinti": "çıkan sayfa değiştirilmişse önce diske yazılmalıdır. Okuma bitince işleyici sayfa tablosu girdisini günceller",
+   "sorun": "Yalnız gelen sayfanın girdisi güncelleniyor. Çıkan sayfanın bulunma biti sıfırlanmaz, disk adresi yazılmaz ve TLB’deki çevirisi silinmezse eski sahibi o çerçeveyi kullanmayı sürdürür; başka bir sürecin verisini okur ya da bozar. Önceki yazının kurduğu yalıtım tam bu adımda delinir, metin ise bunu hiç anmıyor.",
+   "kanit": "Ders kitabı slayt 31: sayfa ve çerçeve tabloları birlikte güncellenir. Linux cachetlb.rst (https://raw.githubusercontent.com/torvalds/linux/master/Documentation/core-api/cachetlb.rst): tablo değişince TLB’de bayat çeviri kalabilir, çekirdek değişiklikten sonra TLB’yi temizler. BOUN 32 (satır 105) TLB’nin boşaltılmasını yalnız bağlam anahtarı için anlatıyor; burada ikinci bir neden var.",
+   "oneri": "Sıranın 2. adımına bir cümle: “Çerçeve el değiştirmeden önce kurbanın girdisinde bulunma biti 0 yapılır, diskteki yeri yazılır ve TLB’deki çevirisi silinir; yoksa eski sahibi orayı hâlâ kendi sayfası sanır.”"
+  },
+  {
+   "tur": "sekil_kusuru",
+   "onem": "orta",
+   "yer": "Şekil 1 (sayfa-hatasi-akisi.svg) ve onu tanıtan cümle",
+   "alinti": "Şekil 1 bir bellek erişiminin bütün yollarını tek şemada topluyor.",
+   "sorun": "Bütün yollar yok: izinsiz adres dalı ve boş çerçeve–kurban adımı eksik, oysa yazının ana sorusu o adımda doğuyor. “Yeniden dene” kutusundan hiçbir yere ok dönmüyor; aynı komutun baştan çalıştığı görülmüyor. “PTE” açılmadan kullanılıyor, “komutu yenile” yanlış bir fiil, alt satır sayfa hatasına “tuzak” diyor. Alt yazıdaki “üç son” da bu yüzden eksik.",
+   "kanit": "SVG metni: “TLB'ye yaz, komutu yenile” ve “PTE'yi güncelle, yeniden dene” kutularından çıkan ok yok. OSTEP 21.5 TLB ıskasından sonra üç durum sayıyor, üçüncüsü geçersiz sayfa; TLB isabetiyle dört son eder. Çizim 720 birim geniş, yazı 13 birim: 335 piksellik telefonda yaklaşık 6 piksel. “ıska” ve “bulunma biti 0” yazıları ok uçlarına değiyor (PNG).",
+   "oneri": "Şekil karar noktalarını göstersin: TLB’de var mı → bulunma biti 1 mi → adres sürecin mi (hayır: sonlandır) → boş çerçeve var mı (hayır: kurban seç, değişmişse yaz) → diskten oku → girdiyi yaz → en baştaki sanal adrese geri dönüş oku (“aynı komut baştan”). “PTE” yerine “tablo girdisi”. Alt yazı: “Bir bellek erişiminin dört sonu: TLB isabeti, tablo isabeti, diskten getirme ya da sonlandırma”. Tanıtan cümle çıksın, alt metin yeniden yazılsın."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Optimal, FIFO, LRU, 1. paragraf",
+   "alinti": "Optimal ilke, geleceğe bakıp en uzak zamanda kullanılacak sayfayı çıkarır ve ıska sayısını en aza indirir.",
+   "sorun": "En uzaktakini atmak neden en az ıskayı verir? Cümle sonucu söyleyip geçiyor. Bütün ilkelerin karşısına konan ölçü çubuğunun gerçekten en iyi olduğuna okur inanmak zorunda kalıyor. Oysa gereken araç, değişim argümanı, açgözlü algoritmalar yazısında öğretilmişti.",
+   "kanit": "OSTEP 22.2 sezgiyi tek cümleyle veriyor: en uzaktakinden önce ötekilere dokunacaksın. Kendi denetimim: 3.000 rastgele dizide (6 sayfa, 12 erişim, 3 çerçeve) bütün çıkarma seçimleri denenerek bulunan en az ıska hep bu kuralınkiyle aynı; yazının dizisinde 5. BOUN 21 satır 51 değişim argümanını tanımlıyor.",
+   "oneri": "Yazının kendi dizisiyle dört cümle: “3 geldiğinde bellekte 0, 1 ve 2 var; sırayla 7., 9. ve 10. erişimde istenecekler. 0’ı atan bedelini hemen öder. 2’yi atan, 0 istenene kadar hiçbir şey kaybetmez; o anda öteki seçim bir ıska ödemiştir, sen de istersen aynı bedelle 2’yi getirip onun durumuna geçebilirsin. En geç isteneni atmak bu yüzden hiçbir seçimden kötü değildir.” Açgözlü yazısındaki değişim argümanına tek sözle bağla."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "orta",
+   "yer": "Optimal, FIFO, LRU, 2. paragraf",
+   "alinti": "İlk üç erişim kaçınılmaz olarak ıskadır, çünkü önbellek boş başlar; bunlara zorunlu ıska (compulsory miss) denir.",
+   "sorun": "Okur zorunlu ıskayı “önbellek boşken olan ıska” diye öğreniyor. Ölçü başka: sayfaya ilk kez dokunulması. Altıncı erişimdeki 3 de zorunludur; bellek o anda dolu ama 3 daha önce hiç gelmemiştir. Bu kaçınca alt sınır da kaçıyor: dört farklı sayfa varsa hiçbir ilke dörtten az ıska yapamaz, optimal beş yapıyor.",
+   "kanit": "OSTEP 22.2 “bir sayfanın ilk ıskası” çıkarıldığında optimalin %85,7 isabet ettiğini yazıyor: 6 / (11 − 4). Üç zorunlu ıska sayılsa 6/8 = %75 olurdu. Kitabın çözümü 10.2: n farklı sayfada alt sınır n (https://www.os-book.com/OS10/practice-exercises/PDF-practice-solu-dir/10.pdf). BOUN 37 satır 97 tanımı “önbellek boş başladığı için” sözüyle birlikte yineliyor.",
+   "oneri": "“Bir sayfaya ilk erişim kaçınılmaz olarak ıskadır; buna zorunlu ıska denir. Bu dizide dört farklı sayfa var, yani hiçbir değiştirme ilkesi dörtten az ıska yapamaz. Üç çerçeveye dört sayfa sığmadığı için optimal bir tane daha yapıyor.” Böylece 6 isabetin neden tavan olduğu da görünür. BOUN 37’deki gerekçe aynı turda düzelsin."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Optimal, FIFO, LRU, 3.–5. paragraf ve Şekil 2",
+   "alinti": "Sonuçlar şöyle: optimal 6 isabet (yüzde 54,5), FIFO 4 isabet (yüzde 36,4), LRU 6 isabet.",
+   "sorun": "Okur yalnız skoru görüyor. Hangi erişimde kimin çıktığı ve bellekte ne kaldığı metinde de şekilde de yok; sonucu yeniden üretemiyor, ilkelerin ilk ayrıldığı ana, altıncı erişime bakamıyor. Şeklin alt yarısı ise beş satır metinle gövdeyi yineliyor. Kitabın alıştırmaları verilen bir dizide her ilkenin kaç sayfa hatası yaptığını soruyor; elle bulmanın yolu bu çizelge.",
+   "kanit": "Kendi izim: 6. erişimde (3) FIFO 0’ı, LRU ve optimal 2’yi atıyor. 7. erişimde (0) FIFO ıskalayıp 1’i, 9.’da (1) ıskalayıp 2’yi atıyor. 10.’da (2) FIFO ve optimal 3’ü, LRU 0’ı atıyor. Sonda FIFO ve optimal {0, 1, 2}, LRU {1, 2, 3} tutuyor. Alıştırmalar: https://www.os-book.com/OS10/regular-exercises/PDF-regular-exer-dir/10.pdf . Şekil 2’nin SVG’sinde karelerin içi boş.",
+   "oneri": "Şekil 2’nin alt yarısındaki metin çıksın, yerine çerçeve içerikleri gelsin: her ilke için 11 sütun, sütunda üç sayfa, çıkan sayfanın üstü çizili (335 piksellik telefonda sütun başına yaklaşık 27 piksel; rakam okunur kalır). Metin yalnız iki erişimi anlatsın: “3 gelir. FIFO 0’ı atar, çünkü ilk o gelmişti; bir sonraki istek 0’dır. LRU 2’yi atar, çünkü ona en uzun süredir dokunulmamıştır; 2 ancak dört erişim sonra istenecek.” Gerisini okur çizelgeden izler."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Optimal, FIFO, LRU, son paragraf",
+   "alinti": "LRU'da bu imkânsızdır, çünkü LRU'nun kapsama özelliği (stack property) vardır: N + 1 boyutlu bir önbelleğin içeriği her zaman N boyutlunun içeriğini kapsar",
+   "sorun": "“Neden bozulmaz? Kapsama özelliği var.” Peki o neden var? Gerekçe sonucun başka sözcüklerle tekrarı. Gereken malzeme iki cümle sonra yalnız sözcük açıklaması olarak duruyor: sayfaları son kullanım sırasına dizen liste.",
+   "kanit": "Bu liste çerçeve sayısından bağımsızdır: N çerçeveli LRU hep en son dokunulan N farklı sayfayı tutar, N+1 çerçeveli onları ve bir fazlasını. Kendi denetimim (2.000 rastgele dizi, 7 sayfa, 40 erişim, her adım): 3 çerçeveli LRU tam olarak son 3 farklı sayfayı tutuyor, 4 çerçeveli onu hep kapsıyor; FIFO’da kapsama 1.970 dizide en az bir kez bozuluyor. Ders kitabı slayt 40: LRU ve optimal bu aileden, anomali göstermez.",
+   "oneri": "Kısa bir ispat olarak yaz: “Bütün sayfaları son dokunulma sırasına diz. Bu liste belleğin boyunu bilmez. Üç çerçeveli LRU listenin ilk üçünü, dört çerçeveli ilk dördünü tutar. Küçükte bulunan sayfa büyükte de vardır, demek ki küçükteki her isabet büyükte de isabettir.” “Stack” sözcüğünün açıklaması bu listenin adı olarak aynı yere gelsin."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Optimal, FIFO, LRU, son paragraf",
+   "alinti": "FIFO üç çerçeveyle 9 ıska yapıyor, dört çerçeveyle 10",
+   "sorun": "Sayılar doğru, ama anomali yalnız bir tuhaflık olarak kalıyor: büyüyen bellek neden zarar versin? Okur sonucu ezberliyor, hangi ilkede beklenip hangisinde beklenmeyeceğini çıkaramıyor. Önceki cümledeki “artırmayabilir” de zayıf: isabet oranı burada düşüyor.",
+   "kanit": "Kendi izim: dört çerçevede 1 ve 2, 5. ve 6. erişimde isabet eder, ama FIFO’da isabet yaşı yenilemez. 5 gelince en eski olan 1 atılır; hemen 1 istenir, 2 atılır; 2 istenir… 7.–12. erişimlerin hepsi ıska. Üç çerçevede 1 ve 2 daha önce atılıp yeniden yüklendiği için gençtir ve kalır. 5’ten sonra üç çerçevede {1, 2, 5}, dört çerçevede {2, 3, 4, 5} var.",
+   "oneri": "İki sayının ardına tek bir an koy: “5 yüklendiğinde üç çerçevede 1, 2, 5; dört çerçevede 2, 3, 4, 5 durur. Bir sonraki istek 1’dir ve büyük bellekte yoktur.” Neden: “FIFO’da isabet yaşı yenilemez; bol yerde 1’e dokunulması onu kurtarmadı.” LRU’nun farkı aynı paragrafta görünür: o, isabet edince sayfayı listenin başına alır. “Artırmayabilir” yerine “düşürebilir”."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "orta",
+   "yer": "Mülakatta nasıl görünür, dördüncü ve beşinci tipik hata; saat algoritması bölümü",
+   "alinti": "kapsama özelliği yüzünden LRU'da imkânsızdır. … gerçek sistemler kullanım bitiyle yaklaştırır; saat algoritması bunun en bilinen hâlidir",
+   "sorun": "İki madde yan yana şu sonucu doğuruyor: gerçek sistem LRU’yu yaklaştırdığına göre bellek eklemek ıskayı artırmaz. Saat algoritması kapsama özelliğini taşımaz; FIFO gibi davrandığı anlarda anomaliyi de alır. Okur güvenceyi yanlış yere taşıyor.",
+   "kanit": "Kendi benzetimim: yazının Belady dizisinde saat üç çerçevede 9, dört çerçevede 10 ıska yapıyor, FIFO ile aynı. Kitabın çözümü 10.3 ikinci şans (saat) ve FIFO’yu anomaliden etkilenen, LRU ile optimali etkilenmeyen ilkeler diye ayırıyor (https://www.os-book.com/OS10/practice-exercises/PDF-practice-solu-dir/10.pdf). 2.000 rastgele dizinin 1.841’inde saatin küçük belleği büyüğünün içinde kalmıyor.",
+   "oneri": "Saat bölümünün sonuna: “Yaklaştırmanın bir bedeli var: tam sıra tutulmayınca LRU’nun güvencesi de gider. Aynı Belady dizisinde saat de 9’dan 10’a çıkar.”"
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "orta",
+   "yer": "LRU'yu gerçekten uygulamak: saat algoritması, 2. paragraf",
+   "alinti": "yaklaşık çözüm ise neredeyse hiçbir şey saklamaz ve sıralamayı çıkarma anında kabaca yeniden üretir",
+   "sorun": "Saat hiçbir şeyi yeniden üretmiyor; sıra hiç tutulmadığı için geri de gelmiyor. Bit yalnız “son bakıştan beri dokunuldu mu?” der, iki sayfadan hangisine daha geç dokunulduğunu söylemez. Benzetme okuru yanlış yere götürüyor; dinamik programlama yazısında bu adla bir takas da yok.",
+   "kanit": "Ders kitabı slayt 41: kullanım bitiyle “We do not know the order”. Corbató’nun özgün yazısı (1969) takası doğru kuruyor (https://multicians.org/paging-experiment.pdf, s. 219–220): sayfa başına k bitlik geçmiş; k = 0 FIFO, k büyüdükçe LRU, kullanılan k = 1. Ölçümü de var (s. 227, Tablo 2; tek kullanıcılı Multics, yaklaşık 170 sayfalık bellek, bir dizi temel komut): k = 0, 1, 2 ve 4 için 3.628, 1.659, 1.635 ve 1.598 sayfa hatası. Kendi benzetimim (80-20, 100 sayfa, 40 çerçeve, 10.000 erişim, 20 tekrar): k = 0 → %74,9, k = 1 → %82,1, k = 4 → %83,0, LRU %83,9. “Sakla ya da yeniden hesapla” seride yalnız bu yazıda geçiyor (metin taraması).",
+   "oneri": "Paragraf çıksın, yerine gerçek takas gelsin: “Ne kadar geçmiş tutarsan LRU’ya o kadar yaklaşır, o kadar çok ödersin. Hiç tutmazsan FIFO’dasın.” Kanıtı gerçek bir ölçüm olsun: “Multics’te ölçülmüş: aynı komutlar hiç bit yokken 3.628, tek bitle 1.659, dört bitle 1.598 sayfa hatası yapmış.” Tek bit yolun neredeyse tamamını alıyor; dördüncü bitin getirdiği, kayıt yüküne değmiyor."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "LRU'yu gerçekten uygulamak: saat algoritması, 1. paragraf",
+   "alinti": "bir milyon sayfa eder ve bu taramayı her sayfa hatasında yapmak düşünülemez",
+   "sorun": "Yazı iki bölüm önce yazılımın ek yükünün 10 ms’lik disk yanında görünmez kaldığını söylemişti; şimdi yine sayfa hatasında yapılan bir tarama neden “düşünülemez”? Ölçü verilmiyor. Asıl engel de gölgede kalıyor: tarama sayfa hatasında bir kez olur, kayıt ise her bellek erişiminde. Tek bir okumanın yanına birkaç yazma eklenir ve işletim sistemi her erişimde araya giremez.",
+   "kanit": "Kendi ölçümüm (Node, tek iş parçacığı, ardışık dizi): 1.048.576 zaman damgasının en küçüğünü bulmak ortanca 3,0 ms, en iyi 2,0 ms. 10 ms’lik diskin yanında %20–30; 100 µs’lik bir aygıtta okumanın 20–30 katı. Ders kitabı slayt 39: sayaç yöntemi arama ister; liste yöntemi arama istemez ama her erişimde altı işaretçi değiştirir. OSTEP 22.7 ilk sorun olarak “her bellek erişiminde” yapılan kaydı sayıyor.",
+   "oneri": "Sırayı çevir. Önce: “Listeyi güncel tutmak her erişimde birkaç işaretçi değiştirmektir; bir bellek okuması birkaç okuma yazmaya dönüşür, üstelik işletim sistemi her erişimde araya giremez.” Sonra: “Bunun yerine donanım zaman damgası tutsun desen, yer açarken bir milyon damgayı taraman gerekir: birkaç milisaniye. Dönen diskin yanında ağır, flaş belleğin yanında okumanın kendisinden uzun.”"
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "İş yükü ilkeyi seçtirir, 2. paragraf",
+   "alinti": "her erişim rastgele bir sayfaya — LRU, FIFO ve rastgele ilke aynı sonucu verir; isabet oranını yalnızca önbellek boyutu belirler",
+   "sorun": "Koşul eksik: “rastgele” yetmez, her sayfanın eşit olasılıkla istenmesi gerekir. Hemen alttaki seksen-yirmi düzeni de rastgeledir ve orada ilkeler ayrılıyor. Neden de yok: hangi C sayfayı tutarsan tut isabet olasılığı C/N’dir, çünkü sayfaların birbirinden farkı yoktur. “İlkeler” içine optimalin girmediği de söylenmiyor.",
+   "kanit": "Kendi benzetimim (100 sayfa, 10.000 erişim, 20 tekrar), 40 çerçevede: LRU %39,9, FIFO 39,8, saat 39,8, rastgele 39,9; optimal %71,7. OSTEP 22.6: isabet oranı önbelleğin boyuyla belirlenir, optimal gerçekçi ilkelerden belirgin biçimde iyidir.",
+   "oneri": "“Her sayfa her an eşit olasılıkla isteniyorsa bellekte hangi 40 sayfanın durduğu fark etmez; 100 sayfanın 40’ı varsa isabet yüzde 40’tır. Geçmiş gelecek hakkında bir şey söylemiyorsa ona bakmak da bir şey kazandırmaz. Geleceği bilen optimal ise burada da yüzde 72 yapar.”"
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "İş yükü ilkeyi seçtirir, 3. paragraf",
+   "alinti": "LRU, FIFO'dan ve rastgele ilkeden daha iyi sonuç verir, çünkü sıcak sayfaları elinde tutar",
+   "sorun": "LRU sıcak sayfayı neden tutar da FIFO tutmaz? “Sıcak” sözcüğü de açılmıyor. Sayı verilmediği için ardından gelen “duruma göre” boşta kalıyor: okur farkın büyüklüğünü de, bu farkın yetip yetmediğini de göremiyor.",
+   "kanit": "Kendi hesabım: 100 sayfada sıcak bir sayfa ortalama 25 erişimde bir, soğuk bir sayfa 400 erişimde bir istenir. LRU’da her dokunuş sayfayı başa alır; sıcak sayfa 40 kişilik sıranın sonuna düşmeden yeniden istenir. FIFO’da dokunuş yaşı değiştirmez. Benzetim, 40 çerçeve: optimal %91,1, LRU 83,9, saat 82,1, FIFO 74,9, rastgele 74,9; LRU 20 sıcak sayfanın ortalama 19,8’ini, FIFO 17,4’ünü bellekte tutuyor. 10 ms’lik diskle LRU 1,61 ms, FIFO 2,51 ms.",
+   "oneri": "“Sık istenen” de ve 25’e karşı 400 hesabını ver; ardından tek satır sayı: FIFO 75, saat 82, LRU 84, optimal 91. “Duruma göre” cümlesinin yerine yazının kendi formülünü koş: ortalama LRU’da 1,6, FIFO’da 2,5 ms. Fark büyük, ama ikisi de belleğin on binlerce katı yavaş: ilke sonucu iyileştirir, sık kullanılanlar sığmıyorsa kurtarmaz."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "orta",
+   "yer": "Adres uzayı belleğe sığmazsa (tanımın gelmesi gereken yer); ilk geçtiği yer: Bellek doluysa, son paragraf",
+   "alinti": "Sanal belleğin başarısı ilkelerin zekâsından çok",
+   "sorun": "Başlıktaki kavram hiç tanımlanmıyor. Gövdede ilk kez üçüncü bölümün sonunda, bilindiği varsayılarak geçiyor. Okur takas alanını, sayfa hatasını ve ilkeleri öğreniyor ama bunların birlikte hangi fikri gerçekleştirdiğini söyleyemiyor; sanal belleği takas alanının kendisi sanması kolay.",
+   "kanit": "Metin taraması: “sanal bellek” BOUN 1, 26 ve 31’de yalnız ad olarak geçiyor, BOUN 32’de hiç yok. Ders kitabı slayt 5 (https://www.os-book.com/OS10/slide-dir/PPTX-dir/ch10.pptx): programın gördüğü belleğin fiziksel bellekten ayrılması; koşmak için programın yalnız bir bölümünün bellekte olması yeter, bu yüzden adres uzayı fiziksel bellekten büyük olabilir.",
+   "oneri": "İki toplamı ayıran cümlenin ardına: “Programın adres uzayını fiziksel belleğin boyundan ayıran bu düzene sanal bellek denir. Sayfa sürecindir; o an bellekte olması gerekmez.”"
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Talep sayfalama ve çırpınma, 1. paragraf",
+   "alinti": "Varsayılan cevap talep sayfalamadır (demand paging): sayfa ancak erişildiğinde getirilir.",
+   "sorun": "Başlığın yarısı olan fikir tek cümlede tanımlanıp geçiliyor: neden varsayılan, bedeli ne? Zorunlu ıskayla bağı da kurulmuyor. Oysa her ilk dokunuş ıskası bu seçimin bedelidir ve onu değiştirme ilkesi değil, ancak ön getirme azaltabilir. İki kavram ayrı bölümlerde birbirinden habersiz duruyor.",
+   "kanit": "Ders kitabı slayt 4 ve 10: programın tamamı nadiren kullanılır (hata kodu, seyrek işler, büyük veri yapıları); istendikçe getirmek daha az disk işi, daha az bellek, daha hızlı yanıt demektir. OSTEP 22.10: ön getirme yalnız başarı olasılığı makulse. BOUN 38 satır 147 “işi gerçekten gerekene kadar erteleme” fikrini buraya bağlıyor; bu yazıda “erteleme” hiç geçmiyor.",
+   "oneri": "“Program açılırken hangi sayfalarına dokunacağını bilmezsin; hata kolları gibi bir bölümüne hiç dokunulmaz. Talep sayfalama işi gerçekten gerekene kadar erteler: dokunulmayan sayfa ne disk ne çerçeve harcar. Bedeli, her ilk dokunuşun ıska olmasıdır. Bunu değiştirme ilkesi önleyemez, ön getirme azaltabilir: sırayla işleyen kodda bir sonraki sayfa büyük olasılıkla istenecektir.”"
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Talep sayfalama ve çırpınma, 4. paragraf",
+   "alinti": "belirtisi tanıdıktır: işlemci neredeyse boştur, disk sürekli çalışır, hiçbir iş ilerlemez",
+   "sorun": "Belleği yetmeyen sistemde işlemci neden boş kalsın? İlk sezgi tersini bekler ve “tanıdıktır” sözü bunu örtüyor. Düzenek yok: bir sürecin sayfa hatası ötekinin o sıra kullandığı sayfayı çıkarır, o da geri ister. Çöküşün yavaş yavaş değil birden geldiği de söylenmiyor. Belirti, bu bölümün kaynağı gösterilen OSTEP 22’de de geçmiyor.",
+   "kanit": "OSTEP 22.11 yalnız sistemin sürekli sayfaladığını söylüyor. Denning 1968 (https://denninginstitute.com/pjd/PUBS/thrashing-1968.pdf, s. 915 ve 919): çırpınma bellek kıtlığını işlemci fazlasına çevirir; tek bir programın eklenmesi hizmeti çökertebilir. Ders kitabı slayt 55: işlemciyi boş gören sistem süreç ekler, durum ağırlaşır. Kendi benzetimim: 100 çerçeve, her biri 20 sayfada dönen süreçler, 200 erişimlik dilim, ortak LRU (saatle de aynı): 5 süreçte ıska %0, ortalama 0,1 µs; 6 süreçte %10, 1.000 µs. Dilim 2.000 olursa 6 süreçte %1, 100 µs.",
+   "oneri": "Nedeni sayfa hatası paragrafına bağla: “Sayfa hatasında işlemciyi hazır bekleyen bir sürece vermiştik. Çırpınmada öyle bir süreç kalmaz; hepsi diski bekler. Boş işlemciyi gören sistem bir süreç daha alırsa durum ağırlaşır.” Sonra 5 ve 6 süreçli örnek, varsayımlarıyla: “Altıncı süreç yalnız kendini değil herkesi yavaşlatır.” Kaynakçaya bu iddia için Denning 1968 ya da kitabın Thrashing bölümü eklensin."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "orta",
+   "yer": "Talep sayfalama ve çırpınma, 4. paragraf",
+   "alinti": "Çalışan süreçlerin etkin olarak kullandığı sayfaların — yani çalışma kümelerinin (working set) — toplamı fiziksel bellekten büyükse",
+   "sorun": "“Etkin olarak” hangi süre içinde? Pencere verilmeden okur bir dizinin çalışma kümesini bulamaz, “sığar mı?” sorusunu hesaplayamaz, kümenin zamanla değiştiğini göremez. Çırpınmanın tanımı ve kabul denetimi bu sayıya dayanıyor.",
+   "kanit": "Denning 1968, s. 916: W(t, τ), sürecin son τ süresinde dokunduğu sayfalar. Ders kitabı slayt 59–60: son Δ erişimde dokunulan sayfa sayısı; toplamları çerçeve sayısını aşarsa çırpınma, süreçlerden biri bekletilir. Yazının kendi dizisinde Δ = 4 ile sayım: 9. erişimde {0, 1, 3}, üç çerçeveye sığar; 10. erişimde {0, 1, 2, 3}, sığmaz.",
+   "oneri": "“Çalışma kümesi, sürecin son Δ erişimde dokunduğu farklı sayfalardır” de ve aynı dizide göster: Δ = 4 iken küme bir adımda üçten dörde çıkıyor. Δ için tek cümle: kısa tutarsan gereken sayfayı görmezsin, uzun tutarsan artık kullanılmayanları da sayarsın."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "orta",
+   "yer": "Talep sayfalama ve çırpınma, 5. paragraf",
+   "alinti": "Modern ve daha sert cevap Linux'un bazı sürümlerindeki bellek yetersizliği katilidir: bellek aşırı yüklendiğinde bellek yiyen bir süreç seçilip öldürülür.",
+   "sorun": "“Bazı sürümler” eski bir anlatım; katil bugünkü çekirdeğin belgelenmiş parçası. Daha önemlisi, çırpınmanın karşılığı gibi konuyor. Katil, çekirdek yeterince sayfa geri kazanamayınca çalışır. Çırpınan sistem ise sayfayı geri kazanır, yalnız hemen yeniden ister; varsayılan ayarda bu tek başına katili çağırmaz. Okur çırpınan makinenin kendini kurtaracağını sanıyor.",
+   "kanit": "Linux concepts.rst (https://raw.githubusercontent.com/torvalds/linux/master/Documentation/admin-guide/mm/concepts.rst): katil, çekirdek “unable to reclaim enough memory to continue to operate” olduğunda çağrılır. multigen_lru.rst (aynı klasör), “Thrashing prevention”: N ms’lik çalışma kümesini koruyan min_ttl_ms ayarı; küme tutulamazsa katil çalışır; varsayılan 0, yani kapalı. Katilin çırpınmada kendiliğinden çalışmadığı bu iki belgeden benim çıkarımım. “Some versions of Linux” OSTEP 22.11’in sözü. Bakılan tarih 23 Aralık 2026.",
+   "oneri": "“Son çare Linux’un bellek yetersizliği katilidir: çekirdek yer açamaz hâle gelince bir süreci sonlandırır. Çırpınmanın ilacı değildir; sistem sayfa bulabildiği sürece çırpınmayı sürdürebilir.” Önceki cümledeki “hiç çalıştırmayıp” da “bir süre bekletip” olsun. En basit çare de anılsın: bellek eklemek (OSTEP 22.12)."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "orta",
+   "yer": "Bellek doluysa: değiştirme ve ölçüt, son paragraf",
+   "alinti": "Disk, bellekten yüz bin kat yavaş olduğu için küçücük bir ıska oranı bile toplam maliyeti ele geçirir.",
+   "sorun": "10 ms dönen bir diskin süresi; cümle bunu bütün disklerin özelliği gibi söylüyor. Okurun bilgisayarındaki flaş bellek bir sayfayı on mikrosaniyelerle okur; oran yüz bin değil bin dolayındadır. Sonucun yönü değişmez, dayanılabilir ıska oranı yüz kat gevşer. Okur sayıyı kural sanıyor.",
+   "kanit": "OSTEP 44, Şekil 44.2 (https://pages.cs.wisc.edu/~remzi/OSTEP/file-ssd.pdf): sayfa okuma SLC 25, MLC 50, TLC yaklaşık 75 µs. OSTEP 22.12: hızlı aygıtlar bu oranları yeniden değiştirdi, değiştirme algoritmalarına ilgi arttı. Yeniden hesap: 100 µs’lik aygıtta oran 1.000; binde bir ıskada ortalama 200 ns, belleğin iki katı; %10 yavaşlama sınırı 10⁻⁴.",
+   "oneri": "Sayının sahibini söyle: “10 ms, dönen bir diskin rastgele okumasıdır.” Hemen ardından: “Aynı hesabı 100 mikrosaniyelik bir flaş aygıtla yap: binde bir ıskada ortalama 200 ns.” Sonra kural sayıdan ayrılsın: razı olduğun yavaşlama payı × bellek süresi / aygıt süresi, sana dayanılabilir ıska oranını verir."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "orta",
+   "yer": "Mülakatta nasıl görünür, 1. paragraf ve bölümün çerçevesi",
+   "alinti": "Bu konunun zinciri neredeyse standarttır: sayfa hatası nedir → adım adım ne olur → bellek doluysa hangi sayfa çıkar → LRU'yu nasıl uygularsın → çırpınma nedir. Dördüncü halka, ezberleyenle anlayanı ayıran yerdir.",
+   "sorun": "Soran biri ve takip soruları olan bir sözlü sınavı anlatıyor; yüksek lisansta sözlü kalktı, bütün adaylar yazılıya giriyor. “Neredeyse standart” ve “ayıran yer” sözlerinin kaynağı yok. İçerik ise büyük ölçüde yaşar: altı hatanın hepsi konuyu açıklarken yapılan hatalar, üç soruluk iskelet de konunun iyi bir haritası (bölümün yaklaşık üçte ikisi). Eksik olan, kâğıtta yapılacak tek bir işin bile bulunmaması.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (23 Aralık 2026): “All applicants are required to take the written scientific examination.” İşletim sistemleri, ileri konular altındaki dört başlıktan biri; 12 sorudan 6’sı çözülüyor. Sözlü doktorada sürüyor: https://cmpe.bogazici.edu.tr/graduate/phd-program/ . Kitabın bu bölümdeki alıştırmaları yazılı işler: verilen dizide her ilkenin sayfa hatalarını sayma, istenen ortalamadan ıska oranını bulma, işlemci ve disk kullanımından çırpınmayı tanıma. Sözcük sayımı: “Sırada ne var” dışında 210 sözcüğün 130’u yaşar (altı hata 90, üç soru 40).",
+   "oneri": "Zincir ve “ezberleyen” cümlesi çıksın. 2., 3. ve 5. hata gövdede zaten var, çıksın; 1., 4. ve 6. hata düzeltilip ait olduğu bölüme taşınsın. Boşalan yere çözümüyle üç iş: (1) Bir dizi için üç ilkenin çizelgesini doldur. (2) 100 ns, 10 ms, en çok yüzde 10 yavaşlama: ıska oranı 10⁻⁶. (3) İşlemci yüzde 15, disk yüzde 95 dolu: daha hızlı işlemci mi, daha çok süreç mi, daha az süreç mi? LRU’da anomali olamayacağının ispatı da burada istenebilir. Sınav tahmini diye sunulmasın. Başlığın kendisi seri genelinde karara bağlanmalı."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Bulunma biti ve sayfa hatası, 4. paragraf",
+   "alinti": "İki ayrıntı mülakatta ayırt edicidir. Birincisi: sayfa hatasını donanım değil işletim sistemi işler",
+   "sorun": "Önemi, yüksek lisansta kalkmış bir sınav sahnesine bağlıyor. İki ayrıntının kendi değeri var: biri düzeneği kimin kurduğunu, öteki işlemcinin boş durmadığını anlatıyor.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (23 Aralık 2026): bütün adaylar için yazılı sınav.",
+   "oneri": "Cümle çıksın, paragraf doğrudan “Sayfa hatasını donanım değil işletim sistemi işler” diye başlasın."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "İki “Sesli anlat” kutusu",
+   "alinti": "Bir sayfa hatası olduğunda adım adım ne olur? Doksan saniye. … LRU gerçek sistemlerde nasıl uygulanır? Doksan saniye.",
+   "sorun": "Süreli sözlü anlatım provası; yüksek lisans sınavı yazılı. İkinci cevap 209 sözcük, doksan saniyeye ancak dakikada 139 sözcükle sığar. Kutular bölümü baştan anlatıyor; ikincisi yeni bir şey eklemiyor, birincisinin eklediği üç şey ise gövdede olmalıydı.",
+   "kanit": "Sözcük sayımı: birinci kutunun cevabı 149, ikincinin 209. Yalnız birinci kutuda olanlar: boş çerçeve açma, değişmiş sayfanın yazılması, yeniden denemenin sırası.",
+   "oneri": "Birinci kutunun içeriği gövdedeki numaralı sıraya taşınsın, ikisi de çıksın. Açılan 350 sözcük iz çizelgesine, kapsama ispatına ve çırpınma örneğine yeter."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Mülakatta nasıl görünür, son paragraf",
+   "alinti": "İngilizce karşılıklar hazır olmalıdır: swap space, present bit, page fault, page-fault handler, demand paging",
+   "sorun": "“Hazır olmalı” sözlü görüşmeden kalma. Yirmi terimin çoğu gövdede zaten ayraçla verildi. Asıl eksik olanlar listede de yok: sınavın bağlandığı dersin kitabı başka adlar kullanıyor; OSTEP adlarını bilen okur kitaptaki soruyu tanımayabilir.",
+   "kanit": "Ders kitabının slaytları: effective access time (EAT), reference string, victim frame, second-chance algorithm, reference bit, modify bit, valid–invalid bit (slayt 13, 22, 31, 33, 41–44). İzlence bu kitabı veriyor (https://registration.bogazici.edu.tr/backend/api/dersler/syllabus/7558, 23 Aralık 2026, taslak). Program İngilizce.",
+   "oneri": "Liste çıksın. Kitaptaki ad, terimin geçtiği yere eklensin: “saat algoritması (clock; ders kitabında second-chance)”, “kirli bit (dirty bit, modify bit)”, “ortalama erişim süresi (AMAT; ders kitabında effective access time)”."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Kaynakça, Silberschatz ve CMPE322 maddeleri",
+   "alinti": "bu makalenin resmî dayanağı katalog tanımındaki \"virtual memory, page replacement algorithms\" ifadesidir; sayfa 2026-09-10'da doğrulanmıştır",
+   "sorun": "İfade hâlâ geçerli, ama sınav sayfası artık ders sayfasına değil kayıt sistemindeki izlenceye bağlanıyor ve o izlence kitabın 9. baskısını veriyor. Yazı yalnız 10. baskının numaralarını yazıyor; 9. baskıda sanal bellek 9. bölüm. OSTEP’in iki maddesi de bölüme değil genel dizine gidiyor.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ “Operating Systems” başlığını https://registration.bogazici.edu.tr/ais/course/7558 adresine bağlıyor; izlence: “Paging, segmentation, virtual memory, page replacement algorithms”, kitap Silberschatz 9. baskı, durumu taslak. İçindekiler: 9. baskı 9.2, 9.4, 9.5, 9.6, 10.6 (https://www.os-book.com/OS9/toc-dir/toc.pdf); 10. baskı 10.2, 10.4, 10.5, 10.6, 11.6 (https://www.os-book.com/OS10/toc-dir/toc.pdf). Hepsine 23 Aralık 2026’da bakıldı.",
+   "oneri": "İzlenceyi taslak olduğu ve bakılan tarihle ekle, iki baskının bölüm numaralarını yan yana ver. OSTEP bağlantıları vm-beyondphys.pdf ve vm-beyondphys-policy.pdf olsun."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "dusuk",
+   "yer": "Bulunma biti ve sayfa hatası, 4. paragraf",
+   "alinti": "hatta donanım yönetimli TLB'si olan makinelerde bile",
+   "sorun": "“Hatta … bile” vurgusu, TLB ıskasını kimi makinede donanımın, kiminde işletim sisteminin çözdüğünü bilen okura bir şey söyler. Seri bu ayrımı kurmuyor; önceki yazıda yalnız adı geçiyor.",
+   "kanit": "BOUN 32 satır 105: “donanım yönetimli bir TLB'de bu …”, açıklaması yok. OSTEP 21.3: iki tür TLB var; sayfa hatasını ikisinde de işletim sistemi üstlenir.",
+   "oneri": "“TLB ıskasını çoğu işlemcide donanım kendisi çözer: tabloya bakar, çeviriyi yazar, işletim sistemi duymaz bile. Sayfa hatasında ise iş ona kalır.” “Çoğu işlemcide” için kaynak gösterilsin ya da “örneğin x86’da” densin."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "dusuk",
+   "yer": "İş yükü ilkeyi seçtirir, 4. paragraf",
+   "alinti": "aynı iş yükünde rastgele ilkenin daha iyi sonuç vermesidir; rastgeleliğin sessiz bir erdemi",
+   "sorun": "“Daha iyi” ne kadar? Sayı yok, oysa fark çarpıcı. Tek çerçevenin etkisi de söylenmiyor: elli çerçevede bütün ilkeler aynı sonucu veriyor. Üst cümledeki “birazdan istenecek” de gevşek; atılan sayfa hemen bir sonraki istektir.",
+   "kanit": "Kendi benzetimim (50 sayfa, 10.000 erişim): 49 çerçevede LRU, FIFO ve saat 0 isabet; rastgele ortalama %95,5 (50 tekrar, 9.528–9.574 isabet); optimal %97,5. 50 çerçevede hepsi %99,5. Rastgele atılan sayfa ortalama 25 erişim sonra istenir, bu yüzden 25 erişimde yaklaşık bir ıska olur. OSTEP 22.6 yalnız “notably better” diyor. OSTEP 23: Linux ilk kez dokunulan sayfaları ayrı listede bekletiyor, büyük bir dosyanın taranması sık kullanılanları çıkaramıyor.",
+   "oneri": "Dört sayıyı yan yana koy: 49 çerçevede LRU 0, rastgele yüzde 95,5; 50 çerçevede ikisi de yüzde 99,5. “Tek çerçeve eksik ve geçmiş, tam olarak yanlış sayfayı gösteriyor.” Gerçek sistemin buna ne yaptığı tek cümleyle eklenebilir: Linux’un iki listesi."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "dusuk",
+   "yer": "LRU'yu gerçekten uygulamak: saat algoritması, 5. paragraf",
+   "alinti": "Yaklaşık LRU'nun kazancı, kaynağın seksen-yirmi gibi gerçekçi iş yüklerinde ölçtüğü yerdedir",
+   "sorun": "Kaynak burada anlatılan akrepli saati değil, sayfaları rastgele tarayan bir türünü ölçtü ve kendi iş yükleri için “gerçekçi” değil “çok basitleştirilmiş” diyor. Yazı sonucu veriyor, sayısını vermiyor.",
+   "kanit": "OSTEP 22.8, Şekil 22.9: “This variant randomly scans pages when doing a replacement”. OSTEP 22.6: “even these workloads are greatly simplified; a better study would include application traces”. Kendi benzetimim akrepli saatle aynı yönde: 40 çerçevede LRU %83,9, saat 82,1, FIFO 74,9, rastgele 74,9.",
+   "oneri": "“Gerçekçi” yerine “yerelliği olan basit bir düzende”. Gerçek bir ölçüm için en güçlü kaynak Corbató 1969, s. 227 (3.628 → 1.659 sayfa hatası). Benzetim verilecekse akrepli saatin kendi sayıları ve kurulumu yazılsın (100 sayfa, 40 çerçeve, 10.000 erişim)."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "dusuk",
+   "yer": "LRU'yu gerçekten uygulamak: saat algoritması, 3. paragraf",
+   "alinti": "akrep kaldığı yerden devam eder ve son turunda kullanılmamış bir sayfa bulur",
+   "sorun": "“Son turunda” hangi tur? Anlatılmak istenen, akrebin o sayfaya bir önceki uğrayışından beri kimsenin dokunmamış olması; bitin ne ölçtüğü tam bu cümlede açıklanmalıydı. Paragrafın son cümlesi de akrebi başladığı sayfaya döndürüp bırakıyor, sonra ne olduğunu söylemiyor.",
+   "kanit": "OSTEP 22.8: biti 0 olan sayfa yakın zamanda kullanılmamıştır; bütün bitler 1 ise tam tur sonunda bitler silinmiş olur. Kendi izimde (6. ve 10. erişim) akrep üç biti siliyor ve ilk baktığı sayfayı atıyor.",
+   "oneri": "“Akrep uğradığı sayfanın bitini siler. Bir sonraki uğrayışında bit hâlâ 0 ise arada kimse dokunmamıştır, o sayfa çıkar. Hepsinin biti 1 ise akrep bir tur atar, başladığı sayfanın biti de artık 0’dır ve o çıkar; saat bu durumda FIFO gibi davranır.”"
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "dusuk",
+   "yer": "LRU'yu gerçekten uygulamak: saat algoritması, ikinci “Sesli anlat” kutusu",
+   "alinti": "kusursuz LRU yapılmaz, çünkü her bellek erişiminde muhasebe ve çıkarmada bütün sayfaları … tarama gerektirir",
+   "sorun": "İki ayrı yöntemin bedelini tek yönteme yüklüyor. Liste tutarsan her erişimde işaretçi değiştirirsin ama taramazsın; zaman damgası tutarsan erişim ucuzlar, tarama gerekir. Gövde “ya da” diyor, kutu “ve”.",
+   "kanit": "Ders kitabı slayt 39: sayaç yöntemi “Search through table needed”; liste yöntemi “requires 6 pointers to be changed … No search for replacement”.",
+   "oneri": "Kutu çıkarsa kusur da gider. Yerine kalacak özet cümlesi “ya her erişimde sıra güncellenir ya da çıkarırken bütün sayfalar taranır” olsun."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "dusuk",
+   "yer": "LRU'yu gerçekten uygulamak: saat algoritması, 4. paragraf",
+   "alinti": "Çıkarılacak sayfa değiştirilmişse önce diske yazılmalıdır; değiştirilmemişse çerçeve doğrudan yeniden kullanılabilir.",
+   "sorun": "Değişmiş bir kurban ıskanın bedelini ikiye katlar: bir yazma, bir okuma. Ölçüt bölümündeki formül yalnız okumayı sayıyor ve iki bölüm birbirine hiç bağlanmıyor. Temiz sayfayı öne almanın kazancı bu yüzden sayıya dökülmüyor.",
+   "kanit": "Ders kitabı slayt 31: değişmiş kurbanda sayfa hatası başına iki aktarım olabilir, ortalama süre artar; slayt 22’nin formülünde çıkarma süresi ayrıca var. Yeniden hesap, binde bir ıska: kurbanların hepsi temizse 10,1 µs, yarısı değişmişse 15,1, hepsi değişmişse 20,1.",
+   "oneri": "“Kurbanların yarısı değişmişse bir ıskanın beklenen bedeli 10 değil 15 ms olur” cümlesi eklensin; saatin önce temiz sayfa araması bunun sonucu olarak gelsin."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "dusuk",
+   "yer": "Bellek doluysa: değiştirme ve ölçüt, formül",
+   "alinti": "AMAT = T_bellek + P_ıska × T_disk",
+   "sorun": "Bellek süresi neden isabet olasılığıyla çarpılmıyor? Söylenmiyor. Ders kitabındaki biçim (1 – p) ile başladığı için iki kaynağı da okuyan biri formülleri çelişik sanır.",
+   "kanit": "OSTEP 22.1: belleğin bedeli her durumda ödenir, ıska üstüne disk ekler. Ders kitabı slayt 22: EAT = (1 – p) × bellek + p × sayfa hatası süresi. Binde bir ıskada 10.100,0 ve 10.099,9 ns; fark 0,1 ns.",
+   "oneri": "“Iskada da sayfa geldikten sonra belleğe erişirsin, bu yüzden 100 ns hep ödenir.” Ayraç içinde: “Ders kitabı aynı ölçüyü etkin erişim süresi adıyla ve (1 – p) ile yazar; sonuç hemen hemen aynıdır.” BOUN 37 formülü bu biçimiyle kullandığı için formül değişmesin."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "dusuk",
+   "yer": "Optimal, FIFO, LRU, son paragraf",
+   "alinti": "Aynı diziyi LRU ile koşturduğumda üç çerçevede 10, dört çerçevede 8 ıska çıktı — beklendiği gibi.",
+   "sorun": "Aynı paragrafta FIFO üç çerçevede 9 ıska yapmıştı; yani burada LRU FIFO’dan kötü. Yazı bunu fark etmeden “beklendiği gibi” diyor. Dikkatli okur takılır; üstelik bu, bir sonraki bölümdeki “LRU’nun üstünlüğü bir teorem değil” cümlesinin hazır kanıtı.",
+   "kanit": "Yeniden hesap, üç çerçeve: FIFO 9, LRU 10, optimal 7. En kısa örnek: 0, 1, 0, 2, 3, 1 dizisinde FIFO 2, LRU 1 isabet. Dört sayfalı 145.750 adet 11 erişimlik dizinin %23,8’inde LRU, %21,7’sinde FIFO önde; dizide yerellik olmayınca LRU’nun belirgin bir üstünlüğü yok. OSTEP 22.5 de ana dizinin LRU’yu optimale eşitlemek için seçildiğini dipnotta söylüyor (“we cooked the results”).",
+   "oneri": "Bir cümleyle göster: “Üç çerçevede LRU’nun 10 ıskası FIFO’nun 9’undan kötü. LRU, bellek büyüyünce bozulmayacağına söz verir; her dizide kazanacağına değil.” “Bahis” cümlesi buna dayansın. Ana dizinin elle seçildiği de yarım cümleyle söylensin."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "dusuk",
+   "yer": "Optimal, FIFO, LRU, 3. paragraf",
+   "alinti": "Bu dizide 0 numaralı sayfa defalarca kullanılmasına rağmen ilk giren olduğu için atılır",
+   "sorun": "Atıldığı ana kadar 0’a iki kez dokunulmuş: birinci ve dördüncü erişim. Sayfa 1’e de iki kez. FIFO’nun yanılması çok kullanılanı atmak değil, az önce dokunulmuş ve hemen istenecek olanı atmak.",
+   "kanit": "Dizi: 0, 1, 2, 0, 1, 3 … Altıncı erişime kadar 0 iki, 1 iki, 2 bir kez geçiyor.",
+   "oneri": "“0’a iki erişim önce yeniden dokunulmuştu; FIFO bunu görmez, ilk giren olduğu için onu atar. Bir sonraki istek 0’dır.” Şekil 2’deki “sık kullanılanı yalnızca eski diye atıyor” satırı da buna uysun."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "dusuk",
+   "yer": "Optimal, FIFO, LRU, 4. paragraf",
+   "alinti": "yakın geçmişte kullanılan sayfa yakın gelecekte de kullanılacaktır",
+   "sorun": "Eğilim kesinlik gibi yazılmış. Bir bölüm sonra döngü örneği bunu çürütüyor ve yazı aynı şeye “bahis” diyor.",
+   "kanit": "OSTEP 22.5: yerellik “does not guarantee success. Rather, it is a heuristic”.",
+   "oneri": "“… büyük olasılıkla yakında yine kullanılır. Bu, programların gözlenmiş bir huyu; güvence değil.”"
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "dusuk",
+   "yer": "Bulunma biti ve sayfa hatası, 2. paragraf",
+   "alinti": "Ad, donanımın davranışından geliyor: donanım çözemediği bir durumla karşılaşınca yapabileceği tek şeyi yapar",
+   "sorun": "Kaynağın tahmini kesin bilgi gibi aktarılmış.",
+   "kanit": "OSTEP 21.2: “We suspect the reason that this behavior became known as a ‘fault’ relates to the machinery in the operating system to handle it.”",
+   "oneri": "Adın kökeni çıksın; iş gören yarı kalsın: “Donanım çeviriyi tamamlayamayınca yapabileceği tek şeyi yapar, denetimi işletim sistemine bırakır.”"
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "dusuk",
+   "yer": "Adres uzayı belleğe sığmazsa, 3. paragraf",
+   "alinti": "Bir sayfa uzun süre kullanılmıyorsa diske gönderilir, çerçevesi bir başkasına verilir.",
+   "sorun": "Süre dolunca sayfa diske gidiyormuş gibi. Çıkarmayı başlatan zaman değil, yer gereğidir; boş çerçeve varken hiç dokunulmayan sayfa da yerinde durur. Değişmemiş ya da dosyadan gelmiş sayfa da diske yazılmaz, yalnız bırakılır.",
+   "kanit": "OSTEP 21.6: boşaltma, boş sayfa sayısı alt eşiğin altına inince başlar. OSTEP 21.1 ve 22.9: kod sayfası dosyadan yeniden okunabilir; temiz sayfa yazılmadan bırakılır.",
+   "oneri": "“Yer gerektiğinde bir süredir dokunulmamış sayfalardan biri çıkarılır; içeriği değişmişse önce takas alanına yazılır.”"
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "dusuk",
+   "yer": "Adres uzayı belleğe sığmazsa, 2. paragraf",
+   "alinti": "yanılsamasını vermek istiyoruz; bu yanılsama, süreçler makalesindeki heap'in sınırsızca büyüyebiliyormuş gibi görünmesinin de temeli",
+   "sorun": "İki sınır var ve ikisi de söylenmiyor: adresin bit sayısı ve bellek ile takas alanının toplamı. Gönderme de boşa düşüyor; süreçler yazısı “sınırsızca” demiyor.",
+   "kanit": "OSTEP 21.1: takas alanının boyu, sistemin bir anda kullanabileceği en çok sayfayı belirler. BOUN 27 satır 95 yalnız yığın ile heap’in birbirinden bağımsız büyüyebildiğini söylüyor.",
+   "oneri": "“Programcıya fiziksel bellekten büyük bir adres uzayı vermek istiyoruz; sınır artık belleğin kendisi değil, bellek artı takas alanı.” Heap göndermesi çıksın."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "dusuk",
+   "yer": "Talep sayfalama ve çırpınma, 2. paragraf",
+   "alinti": "Disk, çok sayıda küçük yazma yerine tek bir büyük yazmayı çok daha verimli yapar.",
+   "sorun": "Neden verimli olduğu yok; bir sonraki paragrafın sonu aynı şeyi “birden çok sayfa tek seferde yazılabilir” diye yineliyor. Paragraf, sayfanın ne zaman getirileceğini anlatan akışı da kesiyor.",
+   "kanit": "Nedeni BOUN 34 hesaplıyor (satır 39 ve 47): rastgele 4 KB’lik erişimler saniyede 0,65 MB, ardışık 100 MB saniyede 124 MB okuyor; oran 192 kat. OSTEP 22.10 da yalnız “the nature of disk drives” diyor.",
+   "oneri": "Eşik paragrafıyla birleştir: “Arka planda çalıştığı için birikmiş kirli sayfaları tek seferde yazabilir; bunun diskte neden çok daha ucuz olduğunu dosya sistemleri yazısı hesaplıyor.” Nedeni burada açma, o yazının cevabı."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "dusuk",
+   "yer": "Talep sayfalama ve çırpınma, 3. paragraf",
+   "alinti": "Çoğu sistem bir alt ve bir üst eşik tutar; boş çerçeve sayısı alt eşiğin altına düşünce arka planda çalışan bir iş parçacığı devreye girip yeterince sayfa boşaltır. Böylece sayfa hatası anında boşaltma beklenmez",
+   "sorun": "Üst eşiğin işi söylenmiyor, neden iki tane gerektiği de. “Beklenmez” fazla kesin: istek boşaltmadan hızlı gelirse süreç yine bekler, bellek darlığında olan da budur.",
+   "kanit": "OSTEP 21.6: iş parçacığı üst eşiğe varana kadar boşaltır, sonra uyur. Linux concepts.rst: boş sayfa en alt eşiğe inerse ayırma isteği, yeterli sayfa geri kazanılana kadar bekletilir (direct reclaim).",
+   "oneri": "“Alt eşikte uyanır, üst eşiğe kadar boşaltır ve uyur. Tek eşik olsaydı neredeyse her sayfada bir uyanıp uyurdu.” “Beklenmez” yerine “çoğu zaman beklenmez”."
+  },
+  {
+   "tur": "kod_kusuru",
+   "onem": "dusuk",
+   "yer": "Optimal, FIFO, LRU, 5. paragraf ve yazının geneli",
+   "alinti": "Sayıları kendi programımla ürettim ve kaynağın verdiği oranlarla birebir uyuştuğunu gördüm.",
+   "sorun": "Yazının bütün sayıları bir programa dayanıyor, program hiçbir yerde yok. Duyuru ise altı yerde yineleniyor (kısa tanıtım, gövdede dört, Şekil 2). Okur denetleyemediği bir güvenceyi altı kez okuyor; programın öğretebileceği en iyi şeyi, FIFO ile LRU arasındaki tek satırlık farkı, hiç görmüyor.",
+   "kanit": "14 satırlık bir Python işlevi yazıdaki isabet ve ıska sayılarını üretiyor: ana dizi 6/4/6, Belady 9 ve 10’a karşı 10 ve 8, döngü 10.000 ıska. Kendi işlevimde FIFO ile LRU’nun farkı, isabette sayfayı listenin sonuna taşıyan tek adım.",
+   "oneri": "Duyurular çıksın, kısa işlev bir kez verilsin; okur kendi dizisini denesin. Yanına asıl gözlem: “LRU, dokunulan sayfanın yaşını sıfırlayan FIFO’dur.” Bu tek fark üç sonucu birden açıklar: Belady anomalisinin neden yalnız FIFO’da olduğunu, LRU’nun neden her erişimde iş istediğini, saatin de bu yenilemeyi çıkarma anına erteleyen FIFO olduğunu. Denenmiş işlev:\ndef iska(dizi, cerceve, ilke):\n    bellek, say = [], 0                      # listenin başı: ilk çıkacak sayfa\n    for i, s in enumerate(dizi):\n        if s in bellek:\n            if ilke == \"LRU\":                # FIFO'dan tek farkı bu satır\n                bellek.remove(s); bellek.append(s)\n            continue\n        say += 1\n        if len(bellek) == cerceve:\n            kalan = dizi[i+1:]\n            uzak = lambda x: kalan.index(x) if x in kalan else len(kalan)\n            bellek.remove(max(bellek, key=uzak) if ilke == \"OPT\" else bellek[0])\n        bellek.append(s)\n    return say"
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "dusuk",
+   "yer": "Sırada ne var, 2. paragraf",
+   "alinti": "Veri yapıları makalesinde bıraktığımız iki borç orada ödenecek — disk tabanlı arama yapıları ve ayırma yöntemleri — ve buradaki \"sakla ya da yeniden hesapla\" takası, dosya sistemi önbelleği olarak yeniden karşımıza çıkacak.",
+   "sorun": "Veri yapıları yazıları ayırma yöntemlerini hiç anmıyor, disk tabanlı arama yapısını ise B-ağacı yazısı zaten anlattı. Sıradaki yazıda “sakla ya da yeniden hesapla” yok. Okur olmayan borçları arıyor.",
+   "kanit": "Metin taraması: “ayırma yöntemi” ilk kez BOUN 34’te; BOUN 9 satır 37 yalnız “dosya sistemleri ve disk tabanlı arama yapıları”nı ileriye bırakıyor; “sakla ya da yeniden hesapla” yalnız bu yazıda.",
+   "oneri": "Bölüm iki cümleye insin: “Disk burada yalnız sayfaların beklediği yerdi; makine kapanınca orada ne kaldığı kimsenin umurunda değildi. Dosyada ise tam da bu önemli.” BOUN 34 bu düşünceden başlıyor (satır 23)."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Kısa tanıtım (summary)",
+   "alinti": "Önceki makale adres uzayının fiziksel belleğe sığdığını varsayıyordu. Bu makale o varsayımı kaldırıyor",
+   "sorun": "80 sözcük. Yazıyı tanıtmak yerine bölümlerini sırayla sayıyor, düzeneği de öğretiyor. Son cümle okura değil yazarın çalışma biçimine dair.",
+   "kanit": "Ortak standart, 1. bölüm: kısa tanıtım bir iki cümledir, öğretmez. Sözcük sayımı: 80.",
+   "oneri": "“Programların sayfaları belleğe sığmadığında bir bölümü diskte bekler. Yer açmak gerektiğinde hangisini çıkarırsın ve seçimin iyi olup olmadığını nasıl anlarsın?” Katalogdaki kopyası da aynı turda güncellensin."
+  }
+ ],
+ "hesaplar": [
+  {
+   "alinti": "AMAT = 100 ns + 0,1 × 10 ms = 1,0001 ms ≈ 1 milisaniye",
+   "yeniden": "100 ns + 1.000.000 ns = 1.000.100 ns = 1,0001 ms. Belleğin 10.001 katı.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "AMAT = 100 ns + 0,001 × 10 ms = 10,1 mikrosaniyeye iner",
+   "yeniden": "100 ns + 10.000 ns = 10.100 ns = 10,1 µs. Belleğin 101 katı; metin bunu söylemiyor.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "yaklaşık yüz kat hızlanma",
+   "yeniden": "1.000.100 / 10.100 = 99,02.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Disk, bellekten yüz bin kat yavaş olduğu için",
+   "yeniden": "10 ms / 100 ns = 100.000; yazının seçtiği dönen disk için doğru. 100 µs’lik flaş aygıtta 1.000.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "ıska oranını yüzde birin altına indirebilmesinden gelir",
+   "yeniden": "Yüzde bir ıska: 100 ns + 100.000 ns = 100,1 µs, belleğin 1.001 katı. En çok %10 yavaşlama için p ≤ 10 ns / 10 ms = 10⁻⁶.",
+   "sonuc": "yanlis"
+  },
+  {
+   "alinti": "İlk üç erişim kaçınılmaz olarak ıskadır, çünkü önbellek boş başlar; bunlara zorunlu ıska (compulsory miss) denir.",
+   "yeniden": "Farklı sayfa sayısı 4 (0, 1, 2, 3), zorunlu ıska da 4; altıncı erişimdeki 3 dışarıda bırakılmış. Toplam ıska: optimal 5, LRU 5, FIFO 7.",
+   "sonuc": "yanlis"
+  },
+  {
+   "alinti": "optimal 6 isabet (yüzde 54,5), FIFO 4 isabet (yüzde 36,4), LRU 6 isabet",
+   "yeniden": "Kendi benzetimim: 6/11 = %54,5; 4/11 = %36,4; 6/11. Bütün çıkarma seçimleri denendi, 5’ten az ıska mümkün değil.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Bu dizide 0 numaralı sayfa defalarca kullanılmasına rağmen",
+   "yeniden": "Atıldığı altıncı erişime kadar 0’a iki kez dokunulmuş (1. ve 4. erişim).",
+   "sonuc": "yanlis"
+  },
+  {
+   "alinti": "FIFO üç çerçeveyle 9 ıska yapıyor, dört çerçeveyle 10",
+   "yeniden": "Kendi benzetimim: 9 ve 10; beş çerçevede 5.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Aynı diziyi LRU ile koşturduğumda üç çerçevede 10, dört çerçevede 8 ıska çıktı",
+   "yeniden": "Kendi benzetimim: 10 ve 8; optimal 7 ve 6; saat 9 ve 10.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "N + 1 boyutlu bir önbelleğin içeriği her zaman N boyutlunun içeriğini kapsar",
+   "yeniden": "2.000 rastgele dizinin her adımında 3 ve 4 çerçeve karşılaştırıldı: LRU’da hiç bozulmuyor; FIFO’da 1.970, saatte 1.841 dizide bozuluyor.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "LRU, FIFO ve rastgele ilke aynı sonucu verir; isabet oranını yalnızca önbellek boyutu belirler",
+   "yeniden": "100 sayfa, eşit olasılık, 20 tekrar; 20/40/60/80 çerçevede üçü de yaklaşık %20/40/60/80. Optimal %51,6/71,7/84,6/93,4. Sayfalar eşit olasılıkla istenmiyorsa geçmez.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "LRU, FIFO'dan ve rastgele ilkeden daha iyi sonuç verir",
+   "yeniden": "80-20, 20 tekrar; 20 çerçevede LRU %58,0, FIFO 52,1, rastgele 52,1; 40 çerçevede 83,9, 74,9, 74,9; 60 çerçevede 89,7, 85,7, 85,7.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "tam olarak sıfır isabet verdi — 10.000 erişimin 10.000'i ıska",
+   "yeniden": "50 sayfa, 49 çerçeve: LRU ve FIFO 0 isabet. 50 çerçevede ikisi de 9.950 isabet.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "aynı iş yükünde rastgele ilkenin daha iyi sonuç vermesidir",
+   "yeniden": "49 çerçevede 50 tekrarın ortalaması %95,5; 25 çerçevede %19,8.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "4 GB belleği 4 KB'lik sayfalara böldüğünde bir milyon sayfa eder",
+   "yeniden": "2³² / 2¹² = 2²⁰ = 1.048.576.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "bu taramayı her sayfa hatasında yapmak düşünülemez",
+   "yeniden": "1.048.576 damganın taranması Node ile ortanca 3,0 ms (en iyi 2,0). 10 ms’lik diske %20–30 ekler, 100 µs’lik aygıtta okumanın 20–30 katı eder. Yargı aygıta bağlı.",
+   "sonuc": "belirsiz"
+  },
+  {
+   "alinti": "akrep tam bir tur atıp hepsini sıfırlar ve başladığı sayfaya döner",
+   "yeniden": "Ana dizide altıncı ve onuncu erişimde oluyor: üç bit silinip başlangıçtaki sayfa atılıyor.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Saat algoritmasını yukarıdaki on bir erişimlik oyuncak dizide de koşturdum ve 4 isabet verdi, yani FIFO ile aynı.",
+   "yeniden": "Yüklenen sayfanın biti 1 sayılınca 4; 0 sayılınca 6 isabet. Yazı hangisini kullandığını söylemiyor.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "kusursuz LRU kadar iyi değildir, ama geçmişe hiç bakmayan ilkelerden belirgin biçimde iyidir",
+   "yeniden": "80-20, 40 çerçeve, akrepli saat: LRU %83,9, saat 82,1, FIFO 74,9, rastgele 74,9.",
+   "sonuc": "dogru"
+  }
+ ],
+ "iddialar": [
+  {
+   "alinti": "sayfa hatasını donanım değil işletim sistemi işler, hatta donanım yönetimli TLB'si olan makinelerde bile",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-beyondphys.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "21.3: neredeyse bütün sistemler sayfa hatasını yazılımda işler, donanım yönetimli TLB’de de. İki gerekçe (yavaş disk, donanımın takası ve diski bilmesi gerekmesi) aynı bölümün kutusunda. 23 Aralık 2026."
+  },
+  {
+   "alinti": "Adlandırma aslında biraz talihsizdir ve kaynağın kendisi de bunu söyler",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-beyondphys.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "21.2: “really, it should be called a page miss”. 23 Aralık 2026."
+  },
+  {
+   "alinti": "Ad, donanımın davranışından geliyor",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-beyondphys.pdf",
+   "durum": "dogrulanamadi",
+   "bulgu": "21.2 bunu “We suspect the reason…” diye, tahmin olarak veriyor. Kökeni gösteren başka bir kaynak aranmadı."
+  },
+  {
+   "alinti": "Bit 0 ise sayfa bellekte değildir, diskte bir yerdedir.",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-complete.pdf",
+   "durum": "yanlis",
+   "bulgu": "OSTEP 21.2 ilk tanımda böyle sadeleştiriyor; 23. bölüm ise yeni ayrılan sayfanın ilk dokunuşta sıfırlanarak eşlendiğini (demand zeroing) anlatıyor, diskte kopyası yok. Linux page_tables.rst de tembel ayırmayı ilk sırada sayıyor. 23 Aralık 2026."
+  },
+  {
+   "alinti": "Bu, işletim sistemi makalesinde tanımladığımız tuzağın ta kendisidir",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-beyondphys.pdf",
+   "durum": "yanlis",
+   "bulgu": "Kaynak “raise an exception” diyor; serinin BOUN 26’daki tanımına göre de tuzak programın istediği, istisna istemediği geçiş. Sözcüğü geniş anlamda kullanan kaynaklar var, ama seri dar anlamı tanımladı."
+  },
+  {
+   "alinti": "Diskteki adres genellikle sayfa tablosu girdisinin kendisinde saklanır",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-beyondphys.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "21.3: birçok sistemde disk adresi için girdinin çerçeve numarası bitleri kullanılır. 23 Aralık 2026."
+  },
+  {
+   "alinti": "disk okuması sürerken süreç engellenmiş durumdadır",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-beyondphys.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "21.3’ün sonu: G/Ç sürerken süreç engellenmiş durumdadır, işletim sistemi hazır süreçleri koşturur."
+  },
+  {
+   "alinti": "yasadışı erişim geçerlilik bitiyle, sayfa hatası bulunma bitiyle ilgilidir",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-paging.pdf",
+   "durum": "yanlis",
+   "bulgu": "18. bölümdeki “Why no valid bit?” kutusu: x86’da yalnız P biti var; P=0 iki durumu birden kapsar, ayrımı işletim sistemi yapar. Ders kitabının slaytları 13 ve 15 de tek bit kullanıyor. İki bitli model OSTEP 21’in sözde kodunda."
+  },
+  {
+   "alinti": "tam değerler kaynağın verdiği 1,0001 ms ve 10,1 mikrosaniyeyle aynıdır",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-beyondphys-policy.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "22.1: 1.0001 ms, 10.1 microseconds, “roughly 100 times faster”. 23 Aralık 2026."
+  },
+  {
+   "alinti": "Disk, bellekten yüz bin kat yavaş olduğu için küçücük bir ıska oranı bile",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/file-ssd.pdf",
+   "durum": "eskimis",
+   "bulgu": "Şekil 44.2: flaş sayfa okuma 25, 50 ve yaklaşık 75 µs. OSTEP 22.12 hızlı aygıtların bu oranı değiştirdiğini söylüyor. Cümle yalnız 10 ms’lik dönen disk için doğru."
+  },
+  {
+   "alinti": "Sanal belleğin başarısı ilkelerin zekâsından çok, ıska oranını yüzde birin altına indirebilmesinden gelir.",
+   "kaynak": "https://www.os-book.com/OS10/slide-dir/PPTX-dir/ch10.pptx",
+   "durum": "yanlis",
+   "bulgu": "Slayt 23: 200 ns ve 8 ms ile yüzde 10’dan az yavaşlama için 400.000 erişimde en çok bir sayfa hatası. Yazının sayılarıyla sınır milyonda bir."
+  },
+  {
+   "alinti": "en uzak zamanda kullanılacak sayfayı çıkarır ve ıska sayısını en aza indirir",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-beyondphys-policy.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "22.2: Belady’nin en uzak gelecekte istenecek sayfayı atan kuralı en az ıskayı verir. Kendi kaba kuvvet denemem 3.000 dizide aynı sonucu verdi. Belady’nin 1966 makalesi açılmadı."
+  },
+  {
+   "alinti": "LRU'nun kapsama özelliği (stack property) vardır",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-beyondphys-policy.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "22.3’teki kutu: LRU’da N+1’lik önbellek N’liği kapsar, FIFO ve rastgele bu özelliği taşımaz. Ders kitabı slayt 40 LRU ile optimali aynı aileden sayıyor."
+  },
+  {
+   "alinti": "kaynağın kendi deyişiyle cevap \"duruma göre\"dir",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-beyondphys-policy.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "22.6: “The answer, as usual, is ‘it depends.’” Ardından yalnız ıskanın pahalı ya da ucuz olmasına bağlıyor, sayı vermiyor."
+  },
+  {
+   "alinti": "rastgeleliğin sessiz bir erdemi, tuhaf uç durumlarının olmamasıdır",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-beyondphys-policy.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "22.6: rastgele ilke döngüde “fares notably better” ve “not having weird corner-case behaviors”."
+  },
+  {
+   "alinti": "Donanım zaman damgasını tutsa bile çıkarma anında bütün sayfaları taramak gerekir",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-beyondphys-policy.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "22.7 aynı örneği veriyor (4 GB, 4 KB, bir milyon sayfa) ve taramayı “prohibitively expensive” sayıyor. Süre vermiyor; 3 ms benim ölçümüm."
+  },
+  {
+   "alinti": "Yaklaşık LRU'nun kazancı, kaynağın seksen-yirmi gibi gerçekçi iş yüklerinde ölçtüğü yerdedir",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-beyondphys-policy.pdf",
+   "durum": "yanlis",
+   "bulgu": "22.8’de ölçülen, sayfaları rastgele tarayan bir saat türü; 22.6 iş yüklerine “greatly simplified” diyor. Vardığı sonuç (LRU’dan biraz kötü, geçmişe bakmayanlardan iyi) doğru."
+  },
+  {
+   "alinti": "Saat algoritması önce hem kullanılmamış hem temiz bir sayfa arar, bulamazsa kullanılmamış ama kirli sayfalara döner.",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-beyondphys-policy.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "22.9 bunu yapılabilecek bir değişiklik olarak anlatıyor. Ders kitabı slayt 44 aynı düşünceyi dört sınıfla veriyor: (0,0), (0,1), (1,0), (1,1)."
+  },
+  {
+   "alinti": "Çoğu sistem bir alt ve bir üst eşik tutar",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-beyondphys.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "21.6: LW’nin altına inince arka plandaki iş parçacığı çalışır, HW’ye varınca uyur. Linux concepts.rst aynı düzeni kswapd ile, bir de istek sahibini bekleten en alt eşikle anlatıyor."
+  },
+  {
+   "alinti": "belirtisi tanıdıktır: işlemci neredeyse boştur, disk sürekli çalışır",
+   "kaynak": "https://denninginstitute.com/pjd/PUBS/thrashing-1968.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "Denning, s. 915: çırpınma bellek kıtlığını işlemci fazlasına çevirir. Ders kitabının çözümü: işlemci %13, disk %97 ise çırpınma var. Yazının bu bölüm için gösterdiği OSTEP 22.11’de belirti geçmiyor."
+  },
+  {
+   "alinti": "Klasik cevap kabul denetimidir (admission control)",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-beyondphys-policy.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "22.11: bir bölüm süreç koşturulmaz ki kalanların çalışma kümeleri sığsın. Kaynak “sometimes better” diyor; yazı koşulu düşürmüş. Ders kitabı slayt 60: süreçlerden biri askıya alınır ya da takasa gönderilir."
+  },
+  {
+   "alinti": "Linux'un bazı sürümlerindeki bellek yetersizliği katilidir: bellek aşırı yüklendiğinde",
+   "kaynak": "https://raw.githubusercontent.com/torvalds/linux/master/Documentation/admin-guide/mm/concepts.rst",
+   "durum": "eskimis",
+   "bulgu": "Çekirdek belgesi OOM killer’ı sürüm kaydı koymadan anlatıyor ve koşulunu yeterli belleğin geri kazanılamaması diye veriyor. Çırpınmayı önleme ayrı bir ayar (min_ttl_ms, varsayılan 0). 23 Aralık 2026."
+  },
+  {
+   "alinti": "10.1 Background, 10.2 Demand Paging, 10.3 Copy-on-Write, 10.4 Page Replacement, 10.5 Allocation of Frames, 10.6 Thrashing, 10.7 Memory Compression",
+   "kaynak": "https://www.os-book.com/OS10/toc-dir/toc.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "Başlıklar ve 11.6 Swap-Space Management tutuyor. Dersin izlencesi 9. baskıyı veriyor; orada sanal bellek 9. bölüm, takas alanı 10.6 (https://www.os-book.com/OS9/toc-dir/toc.pdf). 23 Aralık 2026."
+  },
+  {
+   "alinti": "katalog tanımındaki \"virtual memory, page replacement algorithms\" ifadesidir",
+   "kaynak": "https://cmpe.bogazici.edu.tr/courses/cmpe322/",
+   "durum": "dogrulandi",
+   "bulgu": "Ders sayfasında ve sınav sayfasının bağlandığı izlencede aynı ifade var. 23 Aralık 2026."
+  },
+  {
+   "alinti": "Bu konunun zinciri neredeyse standarttır",
+   "kaynak": "https://cmpe.bogazici.edu.tr/graduate/ms-program/",
+   "durum": "eskimis",
+   "bulgu": "Yüksek lisansta bütün adaylar yazılı sınava giriyor; sayfa soru biçimi ya da örnek soru yayımlamıyor. Sözlü yalnız doktorada, yazılıyı geçene. 23 Aralık 2026."
+  }
+ ],
+ "kaliplar": [
+  {
+   "tur": "giris_hatirlatmasi",
+   "yer": "Adres uzayı belleğe sığmazsa, 1. paragraf",
+   "alinti": "Önceki makale boyunca sessizce doğru kabul ettiğimiz bir varsayım vardı: her sürecin adres uzayı fiziksel belleğe sığıyor.",
+   "karar": "Kısalsın; tek cümle kalsın, yazı somut bir durumla açılsın.",
+   "neden": "Varsayımı kaldırmak iyi bir başlangıç, ama iki cümle daha önceki yazıyı özetliyor. Dört gigabaytlık bir makinede toplamı bunu aşan birkaç program açmak aynı soruyu daha hızlı sordurur."
+  },
+  {
+   "tur": "gereksiz_tarihce",
+   "yer": "Bulunma biti ve sayfa hatası, 2. paragraf",
+   "alinti": "Adlandırma aslında biraz talihsizdir ve kaynağın kendisi de bunu söyler",
+   "karar": "Kısalsın: “Adı hata, ama erişim meşru olabilir; sayfa sürecindir, yalnız o an bellekte değildir.”",
+   "neden": "İş gören tek bilgi erişimin meşru olması. Adın kökeni kaynakta tahmin, okurun kararını değiştirmiyor."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Bulunma biti ve sayfa hatası, 5. paragraf",
+   "alinti": "Şekil 1 bir bellek erişiminin bütün yollarını tek şemada topluyor.",
+   "karar": "Çıksın.",
+   "neden": "Şekli duyuruyor, nereye bakılacağını söylemiyor; “bütün yollar” sözü de doğru değil."
+  },
+  {
+   "tur": "kutu",
+   "yer": "Bulunma biti ve sayfa hatası, “Sesli anlat”",
+   "alinti": "Bir sayfa hatası olduğunda adım adım ne olur? Doksan saniye.",
+   "karar": "Anlatının içine taşınsın, kutu çıksın.",
+   "neden": "Boş çerçeve bulma, değişmiş sayfayı yazma ve yeniden deneme yalnız burada. Düzeneğin asıl anlatımı bu; süreli sözlü prova değil, gövdede numaralı bir sıra olmalı."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Bellek doluysa, 3. ve 4. paragraf",
+   "alinti": "Bu iki sayı, konunun tamamını özetliyor.",
+   "karar": "Çıksın.",
+   "neden": "Sayıların ne dediği yerine önemli oldukları söyleniyor. Yerine belleğe göre 101 kat hesabı gelmeli."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Bellek doluysa, 3. paragraf; Optimal, FIFO, LRU, 5. paragraf; iki yer daha, kısa tanıtım ve Şekil 2",
+   "alinti": "İki hesabı da kendim yaptım; tam değerler kaynağın verdiği 1,0001 ms ve 10,1 mikrosaniyeyle aynıdır.",
+   "karar": "Hepsi çıksın; hesabı üreten kısa kod bir kez verilsin.",
+   "neden": "Aynı güvence altı yerde yineleniyor, okur denetleyemiyor. Kod hem denetletir hem FIFO ile LRU’nun tek satırlık farkını gösterir. Gövdede beş kez geçen adsız “kaynak” da ya adıyla anılsın (OSTEP) ya çıksın."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Optimal, FIFO, LRU, 5. paragraf",
+   "alinti": "Şekil 2 üç ilkenin erişim erişim davranışını yan yana koyuyor.",
+   "karar": "“Altıncı sütuna bak” gibi bir yönlendirmeye çevrilsin.",
+   "neden": "İlkeler yalnız o sütunda ayrılmaya başlıyor; okurun gözü oraya gitmeli."
+  },
+  {
+   "tur": "yapay_merak",
+   "yer": "Optimal, FIFO, LRU, son paragraf",
+   "alinti": "FIFO'nun bir tuhaflığı daha var. Önbelleği büyütmek isabet oranını artırmalı, değil mi?",
+   "karar": "Kalsın; yalnız ilk cümle çıksın.",
+   "neden": "Soru yapay değil: herkesin taşıdığı beklentiyi açıkça kurup hemen bir karşı örnekle kırıyor."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "İş yükü ilkeyi seçtirir, 1. paragraf",
+   "alinti": "Küçük bir dizide iyi görünmek yetmez. Üç ayrı iş yükü üç ayrı ders verir.",
+   "karar": "İlk cümle kalsın, ikincisi çıksın.",
+   "neden": "İlki geçişin nedenini veriyor. İkincisi yalnız sayıyor."
+  },
+  {
+   "tur": "kutu",
+   "yer": "LRU'yu gerçekten uygulamak: saat algoritması, “Sesli anlat”",
+   "alinti": "FIFO, LRU ve optimal ilkeleri karşılaştır; LRU gerçek sistemlerde nasıl uygulanır? Doksan saniye.",
+   "karar": "Çıksın.",
+   "neden": "209 sözcükle üç bölümü baştan anlatıyor, yeni bilgi yok; “muhasebe ve tarama” hatasını da ekliyor. Özet görünümü bu işi zaten görecek."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Talep sayfalama ve çırpınma, 5. paragraf",
+   "alinti": "Arkasındaki ilke günlük hayatta da geçerlidir — az işi iyi yapmak, çok işi kötü yapmaktan iyidir.",
+   "karar": "Çıksın, yerine 5 ve 6 süreçli örnek gelsin.",
+   "neden": "Özdeyiş koşulu düşürüyor (kaynak “bazen” diyor) ve neden işe yaradığını göstermiyor. Altı süreçten birini bekletince ıskanın %10’dan sıfıra inmesi gösteriyor."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Mülakatta nasıl görünür, 2. paragraf",
+   "alinti": "Altı tipik hata var. Sayfa hatasını yasadışı erişim sanmak",
+   "karar": "Dağıtılsın: 1., 4. ve 6. madde düzeltilip kendi bölümüne; 2., 3. ve 5. madde çıksın.",
+   "neden": "Son üçü gövdede aynı açıklıkta var. İlk üçü ise ancak anlatıldığı yerde, nedeniyle işe yarıyor."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Mülakatta nasıl görünür, 3. paragraf",
+   "alinti": "Bir de büyük resim refleksi: sanal belleğin bütün düzeneği aynı üç soruya indirgenebilir",
+   "karar": "Üç soru kısa hâliyle kalsın; “refleks” ve “ayrıntıları oradan türetebilirsin” sözleri çıksın.",
+   "neden": "Çeviriyi kim yapar, sayfa yoksa ne olur, yer yoksa kim çıkar: konunun en kısa haritası. Ama kapsama özelliği ya da çırpınma bu üçlüden türetilemez."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Mülakatta nasıl görünür, son paragraf",
+   "alinti": "İngilizce karşılıklar hazır olmalıdır",
+   "karar": "Çıksın; ders kitabında farklı olan adlar ilk geçtikleri yere ayraçla eklensin.",
+   "neden": "Listedekilerin çoğu gövdede verildi. Kitabın adları (effective access time, second-chance, modify bit, reference string) ise hiçbir yerde yok."
+  },
+  {
+   "tur": "sirada_ne_var",
+   "yer": "Sırada ne var",
+   "alinti": "Diski bu makalede yalnızca bir kurtarma alanı olarak kullandık: sayfalar oraya gitti, oradan geri geldi. Ama disk asıl işini henüz yapmadı.",
+   "karar": "Bu iki cümle kalsın, ikinci paragraf çıksın.",
+   "neden": "İlk paragraf gerçek bir soru bırakıyor ve BOUN 34 oradan başlıyor. İkincisi sıradaki yazının içindekileri ile tutulmayan iki sözden ibaret."
+  }
+ ],
+ "sekiller": [
+  {
+   "ad": "sayfa-hatasi-akisi.svg (Şekil 1)",
+   "ogrettigi": "Bir bellek erişiminin sırayla TLB’ye, sayfa tablosuna ve gerekirse diske uğradığını; bulunma biti 0 olunca işin işletim sistemine geçtiğini ve diski beklerken işlemcinin başkasına verildiğini.",
+   "kusur": "İzinsiz adres dalı, boş çerçeve–kurban adımı ve aynı komuta geri dönüş oku yok; “PTE” açılmamış, “komutu yenile” yanlış fiil, alt satır “tuzak” diyor. Yazı telefonda yaklaşık 6 piksele iniyor, iki etiket ok ucuna değiyor. Ayrıntı bosluklar’da."
+  },
+  {
+   "ad": "degistirme-karsilastirmasi.svg (Şekil 2)",
+   "ogrettigi": "Aynı on bir erişimde üç ilkenin hangi adımda isabet edip hangisinde ıskaladığını; LRU ile optimalin deseninin aynı, FIFO’nun iki isabet eksik olduğunu.",
+   "kusur": "Kareler boş: bellekte ne olduğu ve kimin çıktığı görünmüyor, “yaşını bilir” sözü şekilden okunamıyor. Alt yarısı gövdeyi yineleyen beş satır metin; “sık kullanılanı … atıyor” sayıma uymuyor. Yazı telefonda yaklaşık 6 piksel. İçerikli çizelge önerisi bosluklar’da."
+  }
+ ],
+ "iyi_calisan": [
+  "AMAT’ın iki isabet oranıyla hesaplanması: formül, birimler ve sonuç aynı satırda, iki sayı da doğru. Eksik olan yalnız belleğe göre karşılaştırma; formülün biçimi değişmesin, BOUN 37 ona yaslanıyor.",
+  "Üç ilkenin aynı on bir erişimlik dizide yarışması ve “FIFO sayfanın önemini değil yaşını bilir” sözü.",
+  "“İlkem yüzde 80 isabet veriyor” tek başına anlamsızdır örneği: uygulanamayan bir ilkenin ne işe yaradığını tek cümlede gösteriyor.",
+  "Belady dizisinin FIFO ve LRU ile yan yana verilmesi; dört sayının dördü de doğru.",
+  "“Stack” sözcüğünün veri yapısı yığınından ayrılması ve ortadaki sayfanın üste taşınması. Kapsama ispatının malzemesi de bu cümle.",
+  "50 sayfalık döngü, 49 çerçeve: tek çerçeve eksikken LRU’nun sıfıra inmesi ve nedeni. Yazının en iyi karşı örneği.",
+  "“LRU’nun üstünlüğü bir teorem değil, iş yükü hakkında bir bahistir” ve bunun karmaşıklık yazısındaki dağılım varsayımına bağlanması.",
+  "Sayfa hatasını neden donanımın değil işletim sisteminin işlediğine verilen iki gerekçe.",
+  "Disk beklerken sürecin engellenmesi ve işlemcinin başkasına geçmesi; çırpınmanın açıklaması da buradan kurulabilir.",
+  "Disk adresinin girdide boşta kalan çerçeve alanında saklanması: küçük bir ayrıntı, ama düzeneği elle tutulur yapıyor.",
+  "Saat algoritmasının adım adım anlatımı: biti donanım 1 yapar, işletim sistemi siler; akrep 1 görünce geçer, 0 görünce çıkarır.",
+  "Kirli bit paragrafı: önce temiz, sonra kirli sırası ve nedeni açık.",
+  "Değiştirmenin son anda yapılmadığını söyleyen alt–üst eşik paragrafı; okurun “her sayfa hatasında yer açılır” sanmasını önlüyor.",
+  "Birinci kutudaki sıranın içeriği: gövdede olmayan boş çerçeve ve kurban adımını taşıyor; kutu kalkarken kaybolmasın.",
+  "Üç soruluk harita (çeviriyi kim yapar, sayfa yoksa ne olur, yer yoksa kim çıkar)."
+ ],
+ "ozet_notu": {
+  "cekirdek": [
+   "Süreçlerin ayırdığı sayfaların toplamı belleğe sığmayabilir, ama kısa bir sürede dokundukları çok daha azdır. Sayfa ancak dokunulunca getirilir, dokunulmayan diskte bekler; bellek, sayfaların önbelleği gibi çalışır. Sanal bellek bu düzenin adıdır.",
+   "Sayfa tablosundaki bulunma biti 0 ise donanım komutu tamamlayamaz ve denetimi işletim sistemine bırakır. İşletim sistemi önce adresin sürece ait olup olmadığına bakar; aitse sayfayı getirir ve aynı komut baştan çalışır. Program fark etmez.",
+   "Diskten okumak (10 ms) bellekten okumanın (100 ns) yüz bin katıdır. Binde bir ıska bile ortalamayı belleğin 101 katına çıkarır; en çok yüzde 10 yavaşlamaya razıysan ıska milyonda biri geçmemeli. Kimi attığın bu yüzden önemlidir.",
+   "En iyi kurban en geç istenecek sayfadır: daha erken isteneni atan bedelini daha erken öder, karşılığında bir şey kazanmaz. Gelecek bilinmediği için bu kural uygulanmaz, ötekileri ölçer.",
+   "FIFO en eski geleni atar. LRU, dokunulan sayfanın yaşını sıfırlayan FIFO’dur: son dokunulan büyük olasılıkla yakında yine istenir.",
+   "Bu fark bellek büyütülünce görünür. LRU’da N çerçeve en son dokunulan N sayfayı tutar, bir çerçeve fazlası bunların hepsini ve bir sayfa daha; ıska artamaz. FIFO’da artabilir: bilinen bir dizide üç çerçeveyle 9, dört çerçeveyle 10 ıska.",
+   "Aynı fark LRU’yu pahalı yapar, çünkü her bellek erişiminde kayıt ister. Donanım bunun yerine sayfa başına bir bit tutar: dokunuldu. Saat algoritması yer gerekince sayfaları dolaşır, biti 1 olanı silip geçer, 0 olanı çıkarır. Kimin daha önce dokunulduğunu bilmez; hepsinin biti 1 ise FIFO gibi davranır.",
+   "Değişmiş sayfa çıkarken diske yazılır ve bir ıska iki disk işlemine dönüşür; bu yüzden temiz sayfa önce çıkarılır.",
+   "Aynı dönemde dokunulan sayfalar da belleğe sığmazsa her süreç ötekinin sayfasını attırır, hepsi diski bekler, işlemci boş kalır: çırpınma. İlke değiştirmek kurtarmaz; bir süreç bekletilir ya da bellek eklenir."
+  ],
+  "ornek": "Üç çerçeve, 0, 1, 2, 0, 1, 3, 0, 3, 1, 2, 1 dizisi. 3 geldiğinde bellekte 0, 1 ve 2 var. FIFO ilk geleni, 0’ı atar ve bir sonraki istek 0’dır. LRU en uzun süredir dokunulmayanı, 2’yi atar; geleceği bilen optimal de onu seçerdi. On bir erişimin sonunda FIFO 4, LRU ve optimal 6 isabet. Fikrin tamamı bu tek kararda görünüyor: yaş ile son dokunuş farklı sayfayı gösteriyor.",
+  "sinir": "LRU geçmişin geleceğe benzediğine oynar. 50 sayfa sırayla ve hep baştan isteniyor, bellekte 49 çerçeve varsa her seferinde tam sıradakini atar: 10.000 erişimde sıfır isabet. Bellek büyüyünce bozulmama güvencesi yalnız kusursuz LRU’nundur; onu yaklaştıran saat algoritmasında yoktur. Dokunulan sayfaların toplamı sığmıyorsa hiçbir ilke yetmez. Yüz bin kat ve milyonda bir, 10 ms’lik dönen diske ait sayılardır; hızlı aygıtta oran küçülür, düşünce aynı kalır. Her sayfa hatası da diske gitmez: yeni ayrılan sayfaya sıfırlanmış bir çerçeve verilir.",
+  "sonrakine_birak": "Diskin rastgele okumada neden yavaş, ardışık okumada neden çok daha hızlı olduğu; dosya, dizin ve blokların izlenmesi; aynı belleğin dosya bloklarını da önbelleğe alması ve yazmaların biriktirilmesi BOUN 34’ün cevabı. Özet yalnız “makine kapanınca takas alanında ne kaldığı önemli değildi” sorusunu açık bıraksın. Kapasite ve çakışma ıskası BOUN 37’ye, kopyalarken yazma BOUN 38’e ait; ikisi de burada açılmasın."
+ },
+ "engeller": [
+  "Silberschatz’ın kitap metni açık değil. Ders kitabına dayanan bulgular yazarların yayımladığı slaytlardan, alıştırmalardan ve çözümlerden okundu; kitap sayfası numarası verilmedi.",
+  "Makinede C derleyicisi ve Linux ortamı yok; gerçek sayfa hatası süresi, saat algoritması ya da çırpınma ölçülmedi. İsabet oranları kendi yazdığım Python benzetiminden, tarama süresi Node ölçümünden geliyor. Flaş süreleri OSTEP’in ham yonga değerleri; belirli bir SSD ölçülmedi.",
+  "Belady’nin 1966 ve 1969 makaleleri açılmadı; kural OSTEP’ten okunup kaba kuvvetle, anomali dizisi benzetimle doğrulandı.",
+  "Bölüm sınavın soru biçimini ve örnek soruları yayımlamıyor; önerilen üç iş kitabın alıştırma türlerine dayanıyor, sınav tahmini değil. Sınavın bağlandığı CMPE322 izlencesi taslak durumunda, kesinleşince yeniden bakılmalı."
+ ]
+}

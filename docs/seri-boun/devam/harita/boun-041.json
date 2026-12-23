@@ -1,0 +1,1228 @@
+{
+ "seri": "boun",
+ "sira": 41,
+ "slug": "kapanis-zayif-nokta-haritasi-ve-son-hafta-plani",
+ "fikir": "Bir konuyu bildiğini, okurken gelen tanıdıklık değil, araya zaman girdikten sonra metne bakmadan üretebildiğin cevap gösterir; sınava kalan süre de bu yoklamada takıldığın yerlere göre bölünür.",
+ "gecersiz_kilan": "Sınav dakikalar ya da saatler sonraysa (deneyde beş dakika sonra yeniden okuyanlar öndeydi) ya da konu hiç öğrenilmemişse geçmez; hatırlanacak bir şey yoksa önce öğrenmek gerekir.",
+ "soru": "Sınava kalan sürede neye çalışacağımı, tanıdık gelen konuyu bildiğimi sanmadan nasıl seçerim?",
+ "cevap": "Her sınav başlığını, okuduktan en az bir iki gün sonra metni kapatıp boş kâğıda yazarak yokla; hiç üretemediğini öğren, takıldığını üretip düzelt, ürettiğini yeniden okuma ama ara ara yeniden sor. İlk dönüşü eksiği düzeltecek vakit kalacak kadar erken, sonuncusunu sınava yakın yap.",
+ "terimler": [
+  {
+   "terim": "zayıf nokta haritası",
+   "is": "Konu başlıklarıyla iş türlerini kesiştirip hangisinin önce çalışılacağını gösterir; amacı puan değil sıradır.",
+   "kritik": true
+  },
+  {
+   "terim": "hatırlama testi (geri çağırma)",
+   "is": "Metin kapalıyken cevabı üretmeyi dener; hem eksiği gösterir hem öğrenilenin unutulmasını yavaşlatır.",
+   "kritik": true
+  },
+  {
+   "terim": "tur",
+   "is": "Yeniden okumayı tekrardan ayırır: cevap üretilip metinle karşılaştırılmadıysa tur sayılmaz.",
+   "kritik": true
+  },
+  {
+   "terim": "hedef aralık (bekleme)",
+   "is": "Son çalışmadan sınava kadar geçen süredir; en iyi aranın hangi satırdan okunacağını belirler. Metinde adı geçiyor, tanımı yok.",
+   "kritik": true
+  },
+  {
+   "terim": "en iyi ara",
+   "is": "İki çalışma arasında bırakılınca son testte en çok hatırlatan süre; hedef aralık uzadıkça büyür, oranı küçülür.",
+   "kritik": true
+  },
+  {
+   "terim": "ara değerli tahmin",
+   "is": "Denenmiş birkaç aradan eğri geçirip denenmemiş araların sonucunu kestirir; ölçülen değerden ayrı tutulmalı.",
+   "kritik": false
+  },
+  {
+   "terim": "unutma oranı",
+   "is": "Başta hatırlananın ne kadarının kaybolduğunu verir; başlangıç puanı bilinmeden okunamaz.",
+   "kritik": false
+  },
+  {
+   "terim": "d-yollu heap",
+   "is": "Her düğüme iki yerine d çocuk verip ağacı alçaltır; yukarı giden işlemler ucuzlar, aşağı inen işlem her seviyede daha çok çocuğa bakar.",
+   "kritik": true
+  },
+  {
+   "terim": "dallanma çarpanı",
+   "is": "Bir düğümün en çok kaç çocuğu olduğunu söyler; yüksekliği ve seviye başına işi ters yönde değiştirir.",
+   "kritik": true
+  },
+  {
+   "terim": "devrenin derinliği",
+   "is": "Bir girdinin çıktıya ulaşırken arka arkaya geçtiği kapı sayısıdır; gecikmeyi kapı sayısından ayrı ölçer.",
+   "kritik": true
+  },
+  {
+   "terim": "alt problemi kısıtlama",
+   "is": "Alt probleme bir şart ekleyip birleşmek için gereken bilgiyi taşıtır: “i'inci elemanla biten”.",
+   "kritik": true
+  },
+  {
+   "terim": "en uzun artan alt dizi",
+   "is": "Sırayı bozmadan seçilen ve hep büyüyen elemanların en uzunudur; doğal alt problemin yetmediği durumu gösterir.",
+   "kritik": true
+  }
+ ],
+ "dayandigi_terimler": [
+  {
+   "terim": "beş yetenek: anlat, çöz, ispatla, savun, dayan",
+   "nerede": "BOUN 1"
+  },
+  {
+   "terim": "pratik test etme, aralıklı çalışma",
+   "nerede": "BOUN 1"
+  },
+  {
+   "terim": "denklik bağıntısı",
+   "nerede": "BOUN 5"
+  },
+  {
+   "terim": "Boole cebiri, dağılma kuralı, kapı sayısı",
+   "nerede": "BOUN 8"
+  },
+  {
+   "terim": "B-ağacı, blok okuma maliyeti",
+   "nerede": "BOUN 12"
+  },
+  {
+   "terim": "heap, yukarı ve aşağı sızdırma, öncelik kuyruğu",
+   "nerede": "BOUN 13"
+  },
+  {
+   "terim": "güçlü bağlı bileşen",
+   "nerede": "BOUN 16 (satır 105), algoritması BOUN 25'te"
+  },
+  {
+   "terim": "hipotezi güçlendirme",
+   "nerede": "BOUN 18"
+  },
+  {
+   "terim": "döngü değişmezi, permütasyon şartı",
+   "nerede": "BOUN 19"
+  },
+  {
+   "terim": "değişim argümanı",
+   "nerede": "BOUN 21"
+  },
+  {
+   "terim": "alt problem, bağıntı, önek",
+   "nerede": "BOUN 22"
+  },
+  {
+   "terim": "azalt_anahtar, Dijkstra",
+   "nerede": "BOUN 23"
+  },
+  {
+   "terim": "Monte Carlo ve Las Vegas algoritmaları",
+   "nerede": "BOUN 24"
+  },
+  {
+   "terim": "indirgeme, 3SAT, NP",
+   "nerede": "BOUN 25"
+  },
+  {
+   "terim": "kilit, semafor, koşul değişkeni, Mesa semantiği, öncelik tersine dönmesi",
+   "nerede": "BOUN 29"
+  },
+  {
+   "terim": "güvenlik özelliği",
+   "nerede": "BOUN 30"
+  },
+  {
+   "terim": "bölütleme, sayfalama, iç ve dış parçalanma",
+   "nerede": "BOUN 32"
+  },
+  {
+   "terim": "güven aralığı",
+   "nerede": "BOUN 36"
+  },
+  {
+   "terim": "birleşimsel devre; zorunlu, kapasite ve çakışma ıskası; tam çağrışımlı önbellek",
+   "nerede": "BOUN 37"
+  },
+  {
+   "terim": "REPEATABLE READ, hayalet",
+   "nerede": "BOUN 39"
+  },
+  {
+   "terim": "Peterson'ın algoritması",
+   "nerede": "acilmamis (yalnız BOUN 29'un kaynakçasında bölüm adı)"
+  },
+  {
+   "terim": "bellek sıralaması, engel komutu",
+   "nerede": "acilmamis"
+  },
+  {
+   "terim": "zayıf bağlılık",
+   "nerede": "acilmamis"
+  },
+  {
+   "terim": "son teslim zamanı, gerçek zamanlı sistem",
+   "nerede": "acilmamis (BOUN 26'da yalnız ad)"
+  },
+  {
+   "terim": "semaforun sahibinin olmaması",
+   "nerede": "acilmamis (BOUN 29 yalnız kilidin sahibini anlatıyor)"
+  },
+  {
+   "terim": "Cook-Levin teoremi",
+   "nerede": "acilmamis (burada yalnız kapsam dışı konu olarak adı geçiyor)"
+  }
+ ],
+ "gonderme_yapanlar": [
+  {
+   "yazi": "40",
+   "ne_ariyor": "Kapanışında (satır 147) bu yazıyı dört şeyle duyuruyor: beş yetenekle beş fazı kesiştiren öz-değerlendirme matrisi, kaynağından hesaplanmış aralıklı tekrar takvimi, mülakat günü protokolü, açık borçların provası.",
+   "korunacak_yer": "Zayıf nokta haritası (tablo ve işaretler) ile Kalan zamanı bölmek (takvim). Sütunlar ve “mülakat günü” değişince BOUN 40'ın cümlesi aynı turda düzelsin."
+  },
+  {
+   "yazi": "1",
+   "ne_ariyor": "Faz E'nin sonunu “kapanış planı” diye tanıtıyor (satır 95).",
+   "korunacak_yer": "Kalan zamanı bölmek: takvim ve eklenecek son hafta planı."
+  },
+  {
+   "yazi": "8, 13, 22",
+   "ne_ariyor": "Açık bir ileri gönderme yok, ama üçü de bir hesabı yarım bırakıyor: sadeleştirmenin gecikmeye etkisi (8), d'li heap'in sayıları (13), alt problemi kısıtlamanın örneği (22).",
+   "korunacak_yer": "Kalan borçların provası: kapı ve seviye sayımı, d-yollu heap sayıları, artan alt dizi bağıntısı. Bölüm yeniden kurulsa da bu üç hesap bu yazıda kalsın."
+  }
+ ],
+ "gondermeler": [
+  {
+   "hedef": "1 (Bilimsel Mülakat; “serinin ilk makalesinde”)",
+   "ne_ariyor": "Beş yetenek: anlatabilmek, çözebilmek, ispatlayabilmek, savunabilmek, dayanabilmek",
+   "hedefte": "var",
+   "not": "Satır 57–65. BOUN 1'in incelemesi bunları bir merdiven değil beş ayrı soru olarak kurmayı ve “dayan”ı “cevabına en güçlü itirazı kendin kurup iddianın sınırını yazabilmek” diye tanımlamayı öneriyor; buradaki satır tanımı zaten öyle."
+  },
+  {
+   "hedef": "1 (“en baştaki uyarı”)",
+   "ne_ariyor": "Serinin garanti ya da soru listesi olmadığı, müfredatın ilan edilmediği",
+   "hedefte": "var",
+   "not": "Satır 37 ve 143. Müfredat kısmı orada da eskidi; iki yazı aynı turda düzelsin."
+  },
+  {
+   "hedef": "1 (“ilk makalede söylediğimin aynısı”)",
+   "ne_ariyor": "Unutulan temelleri savunulabilecek biçimde yeniden kurmak",
+   "hedefte": "var",
+   "not": "Satır 149, neredeyse aynı cümle."
+  },
+  {
+   "hedef": "1 (kaynakçadaki gönderme)",
+   "ne_ariyor": "Dunlosky ve arkadaşlarının derlemesine dayanmak",
+   "hedefte": "var",
+   "not": "Satır 121 ve 178."
+  },
+  {
+   "hedef": "40 (“geçen makaledeki üçlü”)",
+   "ne_ariyor": "Sınırı adlandır, komşu bildiğini ver, nasıl bakacağını söyle",
+   "hedefte": "var",
+   "not": "Satır 115, aynı adlar ve aynı sıra."
+  },
+  {
+   "hedef": "8 (Boole cebiri makalesi)",
+   "ne_ariyor": "Sadeleştirmenin kapı sayısını düşürdüğünün küçük bir örnekte sayılması",
+   "hedefte": "var",
+   "not": "Satır 127: yedi kapıdan bir kapıya. Hızın derinliğe bağlı olduğu da söyleniyor (satır 119), ama seviyeler sayılmıyor."
+  },
+  {
+   "hedef": "37 (organizasyon makalesi)",
+   "ne_ariyor": "Birleşimsel devrelerin Boole ifadeleri olması",
+   "hedefte": "var",
+   "not": "Satır 101; aynı paragraf gecikmenin “her kısaltmada azalmaz” olduğunu da söylüyor."
+  },
+  {
+   "hedef": "13 (öncelik kuyruğu makalesi)",
+   "ne_ariyor": "Heap'in ikili olmak zorunda olmadığı, örneğinin verilmediği",
+   "hedefte": "var",
+   "not": "Satır 158 takası sözle anlatıyor. Sayım farkı var: BOUN 13 aşağı sızdırmada seviye başına iki karşılaştırma sayıyor (satır 126), bu yazı bir."
+  },
+  {
+   "hedef": "12 (dengeli arama makalesi)",
+   "ne_ariyor": "Aynı takasın B-ağacında görülmesi, bedelin düğüm içindeki iş olması",
+   "hedefte": "kismen",
+   "not": "B-ağacı ve blok sayısı var (satır 83–87). Düğüm içindeki iş orada bedel sayılmıyor, bilerek ihmal ediliyor."
+  },
+  {
+   "hedef": "23 (metinde adı anılmadan, Dijkstra)",
+   "ne_ariyor": "Anahtar düşürme ve çıkarma sayıları",
+   "hedefte": "kismen",
+   "not": "Satır 60–62: mertebe olarak kenar ve düğüm sayısı; gerekçe komşuların gözden geçirilmesi, gerçek düşürme değil. Tam grafta sırasız dizinin kazandığı satır 71'de, bu yazı söylemiyor."
+  },
+  {
+   "hedef": "22 (dinamik programlama makalesi)",
+   "ne_ariyor": "Alt problem kalıpları; kısıtlama tekniğinin örneksiz kalması",
+   "hedefte": "var",
+   "not": "Kalıplar satır 82'de. Teknik yalnız kaynakçada adıyla geçiyor (satır 170)."
+  },
+  {
+   "hedef": "18 (yinelemeler makalesi)",
+   "ne_ariyor": "Hipotezi güçlendirme refleksi",
+   "hedefte": "var",
+   "not": "Satır 47–49."
+  },
+  {
+   "hedef": "19 (doğruluk makalesi)",
+   "ne_ariyor": "Eklemeli sıralamanın değişmezine permütasyon şartının eklenmesi",
+   "hedefte": "var",
+   "not": "Satır 87–93. Orada şart sonucu tamamlıyor, tıkanan bir adımı açmıyor."
+  },
+  {
+   "hedef": "25 (indirgeme sorusu)",
+   "ne_ariyor": "İndirgemenin yönü ve ters yönün ne gösterdiği",
+   "hedefte": "var",
+   "not": "Satır 83–88; ters yönün yalnız NP'de olmayı gösterdiği şekilde de yazılı."
+  },
+  {
+   "hedef": "16 (güçlü bağlı bileşen sorusu)",
+   "ne_ariyor": "Güçlü ve zayıf bağlılık ayrımı",
+   "hedefte": "kismen",
+   "not": "Satır 105 güçlü bağlılığı ve denklik bağıntısını anıyor, “yönsüz durumla yetiniyor”. Zayıf bağlılık seride yok."
+  },
+  {
+   "hedef": "29 (Peterson sorusu)",
+   "ne_ariyor": "Peterson'ın algoritması ve engel komutu",
+   "hedefte": "yok",
+   "not": "Yalnız kaynakçada bir ders kitabı bölümünün adı (satır 166)."
+  },
+  {
+   "hedef": "32 (bölüt tablosu sorusu)",
+   "ne_ariyor": "Bölüt tablosu ile sayfa tablosunun farkı",
+   "hedefte": "kismen",
+   "not": "Taban–sınır çifti satır 45'te, sayfa tablosu girdisi satır 59–65'te. “Bölüt tablosu” adı yok, iki satır yan yana konmuyor."
+  },
+  {
+   "hedef": "24 (Monte Carlo sorusu)",
+   "ne_ariyor": "Monte Carlo ile Las Vegas farkı",
+   "hedefte": "var",
+   "not": "Satır 63'teki tablo."
+  },
+  {
+   "hedef": "36 (güven aralığı sorusu)",
+   "ne_ariyor": "Yüzde 95'in neyin olasılığı olduğu",
+   "hedefte": "var",
+   "not": "Satır 180 ve 186."
+  },
+  {
+   "hedef": "37 (üç C sorusu)",
+   "ne_ariyor": "Üç ıska türü ve sayfa önbelleğinde çakışma ıskasının olmaması",
+   "hedefte": "var",
+   "not": "Satır 97, nedeniyle birlikte; bu yazıda neden eksik."
+  },
+  {
+   "hedef": "39 (REPEATABLE READ sorusu)",
+   "ne_ariyor": "Adın neden yanıltıcı olduğu",
+   "hedefte": "var",
+   "not": "Satır 141 aynı yargıyı veriyor, satır 136'daki tablo ise yinelenemez okumayı “yasak” gösteriyor; ayrım iki yazıda da açılmalı."
+  },
+  {
+   "hedef": "29 (öncelik tersine dönmesi sorusu)",
+   "ne_ariyor": "Gerçek zamanlı sistemde neden yalnız yavaşlama olmadığı",
+   "hedefte": "kismen",
+   "not": "Tersine dönme ve kalıtım satır 100'de. Son teslim zamanı ve gerçek zamanlı sistem tanımı yok."
+  },
+  {
+   "hedef": "29 (ilk kutu)",
+   "ne_ariyor": "Kilidin sahipliği, semaforun sahibinin olmaması, Mesa semantiği",
+   "hedefte": "kismen",
+   "not": "Kilidin sahibi satır 45–47'de, Mesa satır 134'te. Semaforun sahibi olmadığı açıkça yazmıyor."
+  },
+  {
+   "hedef": "31 (“ilgili makalelerin kaynakçasına”)",
+   "ne_ariyor": "1971 makalesi ve ikinci koşulun özgün adı",
+   "hedefte": "var",
+   "not": "Satır 38 ve 149. Kapanıştaki tarihçe çıkınca bilgi kaybolmaz."
+  },
+  {
+   "hedef": "39 (“ilgili makalelerin kaynakçasına”)",
+   "ne_ariyor": "ACID kısaltmasının 1983 tarihli kaynağı",
+   "hedefte": "var",
+   "not": "Satır 116 ve 175."
+  },
+  {
+   "hedef": "1–41 (“serideki her makalenin sonundaki” listeler ve kutular)",
+   "ne_ariyor": "Her yazıda İngilizce karşılıklar listesi; toplam yetmiş sekiz kutu",
+   "hedefte": "var",
+   "not": "İkisi de bugün doğru. Listeler ve kutular seri genelinde değişince iki cümle de yanlış kalır."
+  }
+ ],
+ "bosluklar": [
+  {
+   "tur": "eskimis_iddia",
+   "onem": "yuksek",
+   "yer": "Mülakat günü (bölüm ve başlığı), 4. paragraf",
+   "alinti": "Soru gelince hemen başlama. İki saniye dur, soruyu kendi cümlelerinle tekrar et ve gerekiyorsa daralt",
+   "sorun": "Yüksek lisans adayının karşısında artık konuşacağı biri yok, on iki soruluk bir kâğıt var. “n derken düğüm sayısını mı kastediyorsunuz?” diye soramaz. Asıl kararlar ise bölümde hiç geçmiyor: kalan üç soruyu hangi başlıktan seçeceği, bir soruya kaç dakika ayıracağı, takılınca kâğıda ne yazacağı. Paragraftaki “riskini sıfırlar” sözü eski biçimde de abartılıydı.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (23 Aralık 2026): “All applicants are required to take the written scientific examination.”; “12 (3 compulsory + 3 others = 6 questions must be solved.)”. Değişikliğin tarihi 15 Aralık 2026 (https://github.com/bouncmpe/bouncmpe.github.io/commit/e78c64516db3b0e5b5e2afd0338f6db95f1f70ba); aynı işlem 10–15 dakikalık görüşmeyi anlatan bölümü siliyor. Başvuru sayfası (https://adaylar.bogazici.edu.tr/tr-TR/Sayfa/Basvuru/Lisansustu/Bilgisayar_Muhendisligi): bahar dönemi yazılı sınavı 09.00–12.00. Hesap: 180 / 6 = 30 dakika; 10 dakika okuma ve seçme, 15 dakika son denetim ayrılırsa (180 − 25) / 6 ≈ 26 dakika.",
+   "oneri": "Bölüm “Sınav günü” olsun; başlık olgusal olarak yanlış olduğu için değişebilir. Dört karar ver. (1) On iki sorunun hepsini oku; seçmeli üçünü “tanımını ve ilk adımını şimdi yazabilirim” dediklerinden seç. (2) Soru başına yaklaşık 26 dakika ayır; hesabı göster, eşit puan varsaydığını ve puan dağılımının yayımlanmadığını söyle. (3) Soru belirsizse varsayımını yaz: “n düğüm, m kenar sayısı olsun.” Eski örnek böyle yaşar. (4) Takılırsan vardığın son adımı, eksik bilgiyi ve onu bulunca nasıl bitireceğini yaz. Doktora için tek cümle yeter: orada yazılıyı geçen sözlüye girer (https://cmpe.bogazici.edu.tr/graduate/phd-program/). Sınav saatini “2026/2027 bahar ilanında” diye tarihle."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "yuksek",
+   "yer": "Dürüst kapanış, 3. paragraf",
+   "alinti": "Üniversite mülakat için bir müfredat ilan etmiyor; kapsam, resmî mülakat tanımından ve Scientific Preparation derslerinden çıkarılmış bir tasarım kararıdır.",
+   "sorun": "Bugün tersi doğru: sınavın konu başlıkları yayımlanmış ve başlıklar ders izlencelerine bağlanmış. Cümleye inanan okur, kendini sınamak için elindeki en iyi listeyi hiç açmaz. Yayımlanmayan şeyler başka: örnek soru, başlık başına soru sayısı, puan dağılımı ve sınavın dili.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (23 Aralık 2026): zorunlu 3 soru programlamaya giriş; 3 soru lineer cebir ile olasılık ve istatistik; 6 soru veri yapıları ve algoritmalar, işletim sistemleri, sayısal tasarım, ayrık yapılar. Bağlanan izlenceleri tek tek açtım, hepsinin durumu “Taslak”: CMPE150 (https://registration.bogazici.edu.tr/ais/course/9487), CMPE101 (https://registration.bogazici.edu.tr/ais/course/7553), MATH201 (https://registration.bogazici.edu.tr/ais/course/780), CMPE343 (https://registration.bogazici.edu.tr/ais/course/9597), CMPE250 (https://registration.bogazici.edu.tr/ais/course/1336), CMPE322 (https://registration.bogazici.edu.tr/ais/course/7558), CMPE142 (https://registration.bogazici.edu.tr/ais/course/7554), CMPE220 (https://registration.bogazici.edu.tr/ais/course/1172).",
+   "oneri": "Cümleyi ikiye ayır: “Bölüm konu başlıklarını ve bağlı izlenceleri yayımlıyor. Örnek soru, başlık başına soru sayısı, puan dağılımı ve sınavın dili yayımlanmıyor.” Haritanın sütunları da bu listeden çıksın. Başlık, izlence ve ilgili yazıları eşleyen ayrıntılı tablo BOUN 1'in işi; burada her sütunun yanında “seride var, kısmen, yok” demek yeter."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "yuksek",
+   "yer": "Zayıf nokta haritası, 1. paragraf",
+   "alinti": "Beş faz da bunların üzerinden geçti. İkisini kesiştirince yirmi beş hücrelik bir harita çıkıyor.",
+   "sorun": "Harita eksiği göstermek için var, ama sütunları serinin kendi bölümleri. Serinin hiç anlatmadığı bir konu hiçbir hücrede görünmüyor. En büyük eksik de orada: çözülecek altı sorunun üçü zorunlu olarak programlamaya girişten geliyor ve seride buna ayrılmış yazı yok. Haritası tertemiz çıkan okur, sınavın yarısına hazırlanmadığını fark etmez. Faz E sütunu da olasılığı, donanımı, C'yi, veritabanını ve anlatım provasını tek hücrede eritiyor.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/: altı yanıtın üçü zorunlu programlama. 41 yazıda arama: determinant, özdeğer, flip-flop, çoklayıcı, ağ akışı, regresyon ve nesne yönelimli programlama hiç geçmiyor; “Python” yalnız bir yazıda geçiyor (BOUN 20); durum makinesi soyut model ve süreç durumları olarak var (BOUN 19, 27), devre olarak yok. Faz başına yazı sayısı 8, 8, 9, 10 ve 6; bir hücre altı ile on yazıyı birden temsil ediyor.",
+   "oneri": "Sütunları sınavın yedi başlığı yap (programlamaya giriş, lineer cebir, olasılık ve istatistik, veri yapıları ve algoritmalar, işletim sistemleri, sayısal tasarım, ayrık yapılar); satırlar beş iş olarak kalsın, 35 hücre çıkar. Seride karşılığı olmayan sütunları baştan işaretle ve izlencesine bağla. Okuma kuralını da ver: ilk sıra programlamanın, çünkü yanıtların yarısı zorunlu olarak oradan. Öteki altı başlıktan üç soru yeteceği için hepsini doldurman gerekmez; ama başlık başına soru sayısı bilinmediğinden tek başlığa güvenme. “Harita bir konuyu ancak sütunu varsa gösterir” cümlesi mutlaka geçsin."
+  },
+  {
+   "tur": "sekil_kusuru",
+   "onem": "yuksek",
+   "yer": "Zayıf nokta haritası, Şekil 1 ve alt metni",
+   "alinti": "Sütun başlıkları soldan sağa beş faz: Faz A matematik ve ispat, Faz B veri yapıları, Faz C algoritma analizi",
+   "sorun": "Şekil, sütunlarını serinin bölümlerinden aldığı için sınavın eksik konularını hiç göstermiyor. Altındaki ölçü de tutmuyor: “metne bakmadan altmış saniyede yüksek sesle söyleyebilmendir”. Sınav yazılı, Çöz satırının kendisi de on dakikalık bir problem istiyor. Savun satırının vurgusu gerekçesini kalkan mülakattan alıyor. Yirmi beş hücre boş olduğu için okur, dolu bir hücrenin neye benzediğini de göremiyor.",
+   "kanit": "SVG'deki yazılar: “Faz A … Faz E”; “Ölçü tanıdık gelmesi değil, metne bakmadan altmış saniyede yüksek sesle söyleyebilmendir.” Gövde, Çöz satırı: “bu fazdan on dakikalık bir problem seç”. Çizimde taşma ya da okunmayan yazı yok.",
+   "oneri": "Yeniden çiz: sınavın yedi başlığı sütun, beş iş satır; seride karşılığı olmayan sütunlar kesik çizgili. Üç hücre örnek soruyla dolu gelsin: sayısal tasarım × çöz (“kaç kapı, kaç seviye?”), veri yapıları ve algoritmalar × savun (“heap'te d kaç olsun?”), işletim sistemleri × savun (“kilit mi, semafor mu?”). Not: “Ölçü: araya en az bir gün koyup metne bakmadan kâğıda yazabilmek.” Vurgu kalksın ya da programlama sütununa geçsin. Alt metin baştan yazılsın."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "yuksek",
+   "yer": "Dürüst kapanış, 2. paragraf",
+   "alinti": "Bazı konuları — Cook-Levin teoreminin ispatı, biçimsel diller, gerçek zamanlı çizelgeleme — bilinçli olarak kapsam dışı bıraktım",
+   "sorun": "“Dürüst kapanış” başlığı altında eksik diye sayılan üç konunun hiçbiri bağlı izlencelerin haftalık konuları arasında yok. Sınav listesinde olup seride bulunmayanlar ise söylenmiyor. Okur, neyi ayrıca çalışması gerektiğini yanlış öğrenip çıkıyor.",
+   "kanit": "Sekiz izlencede (23 Aralık 2026) “automata / formal language”, “real-time”, “Cook” ve “NP-” aramaları boş döndü. Listede olup 41 yazıda bulunmayanlar: Python ile programlama (CMPE150'nin fonksiyon, döngü, liste, dosya, sözlük, sınıf ve istisna haftaları), lineer cebir (MATH201'in tamamı; matris yalnız graf gösterimi ve çarpma algoritması gibi yerlerde geçiyor), çoklayıcı, toplayıcı ve flip-flop (CMPE142, 5–7. haftalar), ağ akışları (CMPE250, 14. hafta), regresyon (CMPE343, 14. hafta). Adı ya da bir kavramı geçip anlatılmayanlar: sayılar teorisi ve kriptoloji (CMPE220, 12–13. haftalar; ebob BOUN 8'de, kriptografik hash BOUN 35'te), hipotez testi (BOUN 36), sanal makineler (BOUN 26).",
+   "oneri": "Üç konuyu tek yan cümleye indir ya da çıkar. Yerine “Bu seride olmayan sınav konuları” listesini koy: her satırda konu, bağlı izlence ve ilk çalışılacak hafta. Programlama en üstte olsun, çünkü zorunlu. Böylece bölüm, yazarın seçimlerini savunmak yerine okurun sıradaki işini gösterir. BOUN 1 aynı listeyi girişte verecekse burada adlar ve bağlantılar yeter."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "yuksek",
+   "yer": "Zayıf nokta haritası, son paragraf; ikinci kutu aynı öğüdü yineliyor",
+   "alinti": "Kalan zamanını tamamen boş satırlara ayır; temiz sütunları yeniden okumak, yukarıdaki deneyde yüzde 40 alan grubun yaptığı şeydir.",
+   "sorun": "İki öğüt tek cümlede karışmış. Bildiğini yeniden okumamak doğru. Bildiğini bir daha hiç yoklamamak yanlış: bir kez hatırlanan bilgi, sorulmayı bırakınca unutuluyor. İkinci kutu bunu açıkça söylüyor (“Temiz sütunlara dokunmam”). Hemen sonraki bölüm ise son gün “temiz hücrelerinden beş tanesini” söylettiği için yazı kendisiyle de çelişiyor.",
+   "kanit": "Karpicke ve Roediger 2008, Science 319, 966–968 (https://learninglab.psych.purdue.edu/downloads/2008/2008_Karpicke_Roediger_Science.pdf, 23 Aralık 2026'da okundu): bir kez doğru hatırlanan kelime çiftlerinin, sınanmaya devam edilince yaklaşık %80'i, sınamadan çıkarılınca %36'sı ve %33'ü bir hafta sonra hatırlanıyor. Aynı çiftleri yeniden çalışmak “did not produce any measurable learning”. Dunlosky ve ark. 2013, §8.4 (https://www.whz.de/fileadmin/lehre/hochschuldidaktik/docs/dunloskiimprovingstudentlearning.pdf): yoklama en çok, doğru cevap “more than once within and across practice sessions” verilene kadar sürünce işe yarıyor.",
+   "oneri": "“Temiz hücreyi yeniden okuma, ama sormayı da bırakma: her turda birkaç dakikada, bu kez başka bir soruyla yokla. Kalan zamanın çoğu takıldığın ve hiç üretemediğin hücrelere gider.” %80'e %36 sayısını ve kaynağını ekle. İkinci kutunun “dokunmam” cümlesi çıksın."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "yuksek",
+   "yer": "Kötü haber: akıcılık bilgiyi ölçmüyor, son paragraf",
+   "alinti": "Tek geçerli ölçüt, metne bakmadan yüksek sesle söyleyebilmendir.",
+   "sorun": "Ölçüt, bir önceki paragrafta anlatılan yanılgıyı içinde taşıyor. Okuduktan hemen sonra üretebilmek de yanıltır: deneyde beş dakika sonra en çok hatırlayan grup, bir hafta sonra en az hatırlayan grup oldu. Okur yazıyı kapatır, hemen anlatır, “tam anlattım” işaretini koyar ve yanlış hücreyi temiz sanır. “Yüksek sesle” de deneyden ya da sınavdan gelmiyor, ikisi de yazılı.",
+   "kanit": "https://learninglab.psych.purdue.edu/downloads/2006/2006_Roediger_Karpicke_PsychSci.pdf, 2. deney: dört dönem okuyanlar beş dakika sonra %83, bir hafta sonra %40; bir dönem okuyup üç kez sınananlar %71 ve %61. Testte öğrencilere yalnız metnin başlığı yazılı bir kâğıt veriliyor, hatırladıklarını yazıyorlar. 1. deneyde iki günlük bekleyiş sırayı çevirmeye yetiyor: %68'e %54.",
+   "oneri": "“Ölçüt şu: son okumandan en az bir iki gün sonra, metin kapalıyken cevabı boş kâğıda yazabilmek; sonra metinle karşılaştırmak.” Nedenini de ekle: hemen ardından gelen başarı, okumanın henüz silinmemiş izini gösterir. “Bir iki gün” senin seçimin; kaynağın gösterdiği, beş dakikanın yanılttığı ve iki günün sırayı çevirdiğidir."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "yuksek",
+   "yer": "Kalan zamanı bölmek, tablodan sonraki ikinci paragraf; kaynakçanın 2. maddesi de aynı",
+   "alinti": "Mülakatın otuz beş gün sonraysa tablodan okunacak satır ikincisidir: ilk okumadan yaklaşık sekiz gün sonra geri çağır.",
+   "sorun": "Tablodaki 35 gün bugünden değil, ikinci çalışmadan sınava kadar geçen süredir. Metin “hedef aralık” sözünü tanımlamıyor ve yanlış yerden sayıyor: sekiz gün ara verip 35 gün beklersen sınav 43. günde olur. Sayıdaki fark burada küçük (7 ile 8), ama okur satırın nasıl okunacağını yanlış öğreniyor ve kendi süresine yanlış uyguluyor. İkinci kayma: kaynakta ilk oturum bir okuma değil, her olgu bir kez doğru cevaplanana kadar süren öğrenme.",
+   "kanit": "https://www.yorku.ca/ncepeda/publications/CVRWP2008.pdf (23 Aralık 2026): “RIs (interval between the second learning session and the final test)”. Ara + bekleme = 35 olacak biçimde tahminlerin (7 → 3, 35 → 8) arasını doğruyla doldurdum: bekleme 28,2, ara 6,8 gün. Aynı yolla toplam 14 gün için 3,6; 21 için 4,7; 28 için 5,7; 43 için 8,0.",
+   "oneri": "Önce tanım: “Hedef aralık, son çalışmandan sınava kalan süredir.” Sonra örnek: “Sınavın 35 gün sonraysa ve konuya bir kez döneceksen yaklaşık 7. günde dön; geriye 28 gün kalır.” Tablonun ilk sütunu “ikinci çalışmadan sınava” adını alsın. Okurun kullanacağı ikinci bir tablo eklenebilir: sınava 14 gün varsa ilk dönüş 3.–4., 21 günde 5., 28 günde 6., 35 günde 7. gün; ara hesabın sana ait olduğunu yaz. Kaynakçadaki “sekizinci günü bu tablodan gelir” cümlesi de değişsin."
+  },
+  {
+   "tur": "yanlis_hesap",
+   "onem": "yuksek",
+   "yer": "Kalan borçların provası, d-yollu heap",
+   "alinti": "o terim log_d n kadardır ve takasın yönünü değiştirmez",
+   "sorun": "Atlanan karşılaştırma küçük d'lerde sonucu değiştiriyor. Seviye başına iş d − 1 değil d karşılaştırmadır: çocukların en küçüğünü bulmak d − 1, onu inen anahtarla kıyaslamak 1. Tam sayınca d = 2 ile d = 4'ün çıkarma bedeli neredeyse aynı (38 ve 40). Metnin 19'dan 30'a sıçrayan sayıları okura, dörtlü heap'in çıkarmayı yarıdan fazla pahalılaştırdığını öğretiyor. Heap yazısı da ikili heap'i seviye başına iki karşılaştırmayla sayıyor; aynı işlem için seride 19 ve 38 yan yana duruyor.",
+   "kanit": "n = 10⁶ için yükseklik d = 2, 3, 4, 8, 16'da 19, 13, 10, 7, 5. Metnin sayımı (d − 1)·h: 19, 26, 30, 49, 75. Tam sayım d·h: 38, 39, 40, 56, 80. Yuvarlama olmasa ilk iki bedel tam eşit: 4 · log₄ n = 2 · log₂ n. Benzetimde 20.000 çıkarmanın ortalaması 37,8; 36,8; 39,4; 54,3; 79,7. BOUN 13, satır 126: “en küçüğü alma en fazla 2 log₂ n karşılaştırma yapar”.",
+   "oneri": "Formülü d · log_d n yap, ayraçtaki cümleyi sil, sayıları 38, 40 ve 80 olarak değiştir. Sonuç da değişiyor: “2'den 4'e geçince yukarı giden işlemler yarıya iner (19 → 10), çıkarma neredeyse aynı kalır; bedel d büyüdükçe görünür, 16'da iki katına çıkar.” Bunların en kötü durum sayıları olduğunu yaz."
+  },
+  {
+   "tur": "sekil_kusuru",
+   "onem": "orta",
+   "yer": "Kalan zamanı bölmek, Şekil 2 ve alt metni",
+   "alinti": "sekizinci gün, otuz beş günlük hedef için kaynağın ara değerli tahminidir",
+   "sorun": "Şekil aynı yanlış okumayı çiziyor: 8. günde dönülünce sınava 27 gün kalıyor, oysa 8 günlük ara 35 günlük bekleyişe ait. Uçlardaki etiketler de yanlış yere bakıyor: “ilk okuma” ve “mülakat günü”. Üç ara durağın işi aynı göründüğü için okur son haftada ne yapacağını öğrenemiyor.",
+   "kanit": "SVG yazıları: “0 · ilk okuma”, “8 · ilk geri çağırma”, “20 · ikinci tur”, “30 · üçüncü tur”, “35 · mülakat günü”; 35 − 8 = 27. Çizimin ölçeği doğru, taşan yazı yok.",
+   "oneri": "Duraklar şöyle olsun: 0 · ilk kez doğru üretme, 7 · ilk dönüş, 18 · ikinci tur, 28 · süreli deneme, 35 · sınav. Yalnız 7 kaynağın sayılarından hesaplanıyor; 18 ve 28 senin seçimin, boş daireyle kalsın. Alt metin baştan yazılsın."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Kötü haber: akıcılık bilgiyi ölçmüyor, deneylerden sonuca geçiş",
+   "alinti": "aşağıdaki haritayı doldururken ölçütün tanıdık gelmesi olamaz",
+   "sorun": "Sonuç var, neden yok. Metni dört katı kadar okuyan grubun neden geride kaldığı açıklanmıyor. Okur hatırlamaya çalışmanın yalnız eksiği gösterdiğini sanır; deneyin asıl bulgusu, yoklamanın kendisinin de öğrettiği. Bu bağ kurulmayınca ilk bölümdeki ölçme öğüdü ile takvimdeki tekrar öğüdü iki ayrı kural gibi duruyor.",
+   "kanit": "https://learninglab.psych.purdue.edu/downloads/2006/2006_Roediger_Karpicke_PsychSci.pdf, genel tartışma: etki “not simply a result of students gaining reexposure to the material”; yeniden okuyanlar metnin tamamını yine görmüş, sınananlara doğru cevap hiç gösterilmemişti. Yazarların önerdiği açıklama, sınavda gereken becerinin öğrenirken çalıştırılması. Okuma oranı 14,2 / 3,4 ≈ 4,2.",
+   "oneri": "İki cümle ekle: “Okurken cevap önündedir; sınavda onu kendin bulup çıkarman gerekir. Metni kapatıp denemek bu işi çalıştırır, bu yüzden yoklama hem eksiği gösterir hem öğretir.” Bunun yazarların önerdiği açıklama olduğunu, deneyin nedeni ayrıca sınamadığını belirt."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "orta",
+   "yer": "Kalan zamanı bölmek, 1. paragraf ve tablo",
+   "alinti": "yani bir en iyi ara var ve bu ara hedef aralığa bağlı",
+   "sorun": "Tablo tek bir soruya cevap veriyor: “Konuya bir kez daha dönüp sonra şu kadar gün hiç bakmayacağım, ne zaman döneyim?” Okurun durumu başka: sınav günü belli ve birkaç kez dönebilir. O durumda tek tekrarı 7. ya da 8. güne koymak en iyisi değil; geç tekrar daha çok hatırlatıyor. Metin bu farkı söylemediği için okur, sekizinci günü en iyi gün sanıyor.",
+   "kanit": "https://www.yorku.ca/ncepeda/publications/CVRWP2008.pdf, Şekil 4'ün denklemi (a = 0,017; b = 0,011; c = 0,092; d = 3,453; p = 0,760). Sınav 35. günde sabitken tek tekrarın günü 7, 14, 21, 28 olursa beklenen hatırlama 0,71; 0,76; 0,80; 0,84. Denetim: aynı denklem 350 günlük bekleyiş için makalenin verdiği 23 günlük en iyi arayı üretiyor. https://www.whz.de/fileadmin/lehre/hochschuldidaktik/docs/dunloskiimprovingstudentlearning.pdf, §8.2a: yoklama birden çok oturuma yayılınca kazanç artıyor.",
+   "oneri": "Tablodan sonra iki cümle ekle: “Tablo, ikinci çalışmadan sonra bir daha bakmayacağın durumu anlatır. Sınav günün belliyse ve birkaç kez döneceksen ilk dönüşü erken yap ki eksiğini düzeltecek vaktin kalsın, sonuncuyu sınava yakın tut.” Bunun tablonun sonucu değil, senin önerin olduğunu belirt."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Kalan zamanı bölmek, önerinin iki sınırı",
+   "alinti": "aralığı kaynaktan al, aranın içini hatırlama testiyle doldur",
+   "sorun": "Ara, konuya dokunulmayan süredir; içini doldurursan ara kalmaz. Okur “sekiz gün boyunca her gün kendimi sınayayım” diye anlar, bu da tablonun ölçtüğü şeyin tersi. Aynı söz bir cümle önce de geçiyor: “aranın içini geri çağırmayla doldurmanın”.",
+   "kanit": "https://www.yorku.ca/ncepeda/publications/CVRWP2008.pdf, yöntem: iki çalışma oturumu var, ara bu ikisinin arasındaki süre; “When the gap was nominally zero, the second session began without any delay after the first”.",
+   "oneri": "“Arayı kaynaktan al; aranın sonunda konuya döndüğünde yeniden okuma, önce hatırlamaya çalış, sonra karşılaştır.” İki yerdeki “aranın içi” sözü birlikte düzelsin."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Kalan zamanı bölmek, turun tanımı",
+   "alinti": "takıldım ya da hiç deneyemedim işaretli hücreleri gez, her biri için soruyu metne bakmadan yüksek sesle cevapla",
+   "sorun": "Harita üç işaret koyduruyor ama tur, işarete bakmadan herkese aynı işi veriyor. Takılan okur üretmeye çalışarak ilerler. Konuyu hiç bilmeyenin hatırlayacak bir şeyi yok; önce öğrenmesi gerekir. “Tam anlattım” işaretli hücreler ise turdan büsbütün düşüyor.",
+   "kanit": "https://www.whz.de/fileadmin/lehre/hochschuldidaktik/docs/dunloskiimprovingstudentlearning.pdf, §8.4: denemedeki başarı düşükken yoklamanın yeniden okumaya üstünlüğü bazı çalışmalarda görülmemiş; doğru cevabın gösterildiği yoklamanın üstünlüğü ise “extremely robust”. https://learninglab.psych.purdue.edu/downloads/2006/2006_Roediger_Karpicke_PsychSci.pdf, son bölüm: yazarlar güçlü etkiyi, testler “relatively high levels of performance” sağladığında bekliyor. Deneylerde sınananlar metni önce okumuştu.",
+   "oneri": "Üç işarete üç iş ver. “Hiç üretemedim: ilgili bölümü çalış, bir örnek çöz, ertesi gün kapalı metinle yaz. Takıldım: önce yaz, sonra metinle karşılaştır ve takıldığın adımı yeniden kur. Tam yazdım: okuma, birkaç gün sonra başka bir soruyla bir kez daha dene.” Ardından “Tur, cevap üretmediysen tur değildir” gelsin."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Zayıf nokta haritası, yöntem",
+   "alinti": "her hücre için kendine bir soru sor, cevabı metne bakmadan yüksek sesle söyle, sonra hücreye üç işaretten birini koy",
+   "sorun": "Soruyu okur seçiyor; insan bildiği yerden sorar ve hücre temiz çıkar. Altı ile on yazıyı temsil eden hücre tek soruyla işaretleniyor. “Tam anlattım” demek için cevapta ne bulunması gerektiği de yazmıyor; karar, yazının güvenme dediği hisse kalıyor.",
+   "kanit": "Faz başına yazı: 8, 8, 9, 10, 6. https://learninglab.psych.purdue.edu/downloads/2006/2006_Roediger_Karpicke_PsychSci.pdf, Tablo 2: bir hafta sonrası için en yüksek güveni (yedi üzerinden 4,8) en az hatırlayan grup bildirdi; üç kez sınananlarınki 4,0.",
+   "oneri": "Soruyu rastgele çek: izlencenin haftalarını numarala, her sütun için iki hafta seç. “Tam”ın ölçüsünü yaz: tanımı ve koşulu doğru, bir örnekte yürütülmüş, nedeni söylenmiş. Hücre iki ayrı günde tam çıkınca temiz sayılsın. Süreyi de söyle: satırlara 1, 10, 10, 1 ve 1 dakika verirsen bir sütun 23, yedi sütun 161 dakika eder; birkaç güne böl."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Zayıf nokta haritası, satır soruları",
+   "alinti": "Faz A'da doğrudan ispat, Faz B'de bir değişmez, Faz C'de bir değişim argümanı, Faz D'de bir güvenlik özelliği",
+   "sorun": "Satırlar soru değil, soru türü veriyor. Okur “bu fazın bir iddiasını kısa bir argümanla savun” cümlesinden neyi yazacağını çıkaramaz. Faz E'nin ispat örneği atlanmış. İspatla satırı “savun” sözüyle tanımlandığı için hemen altındaki Savun satırıyla da karışıyor.",
+   "kanit": "Yirmi beş hücreden gövdede yalnız biri gerçek bir soruyla açılmış: kilit ile semafor kutusu. Önerdiğim Çöz sorusunu çalıştırdım: 5, 3, 8, 1 sırayla eklenince dizi [1, 3, 8, 5]; en küçüğü çıkınca [3, 5, 8].",
+   "oneri": "Her satıra bir gerçek soru koy. Anlat: “Topolojik sıralama nedir, hangi grafta yoktur?” Çöz: “Boş bir heap'e 5, 3, 8, 1 ekle, sonra en küçüğü çıkar; dizinin son hâlini yaz.” İspatla: “Karşılıklı erişilebilirlik neden bir denklik bağıntısıdır?” Savun: “Hash tablosu mu, dengeli ağaç mı?” Dayan: “Az önceki cevabın hangi girdide bozulur?” İspatla tanımındaki “savun” sözü “göster” olsun."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "orta",
+   "yer": "Zayıf nokta haritası, Savun satırının vurgusu",
+   "alinti": "Savun satırı vurgulu, çünkü mülakatın ayırt edici yeri orası. İlk üç satır bilgiyi ölçer; dördüncü satır muhakemeyi ölçer",
+   "sorun": "Cümle mülakatı bugünün kuralı sayıyor; o görüşme kalktı. Adayları neyin ayırdığını gösteren bir kaynak zaten yoktu: “ayrılırken görürsün” bir gözlem bildiriyor ama kimin gözlemi olduğu belli değil. Ayrım kendi içinde de tutmuyor: kısa bir ispat kurmak ya da problem çözmek de muhakeme ister. Beşinci satır hiç anılmıyor.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (23 Aralık 2026) puanlama ölçütü ya da soru ağırlığı vermiyor. Verdiği tek ağırlık, altı yanıtın üçünün zorunlu programlama olması.",
+   "oneri": "Paragraf çıksın, vurgu şekilden de kalksın. Bir öncelik konacaksa gerekçesi olan programlama sütunu olsun."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Zayıf nokta haritası, ilk kutu",
+   "alinti": "sahiplik hata ayıklamayı ve kilitlenme analizini kolaylaştırır",
+   "sorun": "Yazının tek dolu “savun” hücresi bu cevap ve gerekçesi boş: sahipliğin bu işleri neden kolaylaştırdığı söylenmiyor. Okur, savunmanın “kolaylaştırır” gibi bir yargıyla bittiğini öğrenir. Son cümledeki koşul değişkeni ve Mesa semantiği ise sorulmamış bir sorunun cevabı.",
+   "kanit": "Gerekçe seride var. BOUN 31, satır 107: kaynak atama grafı “kaynaklardan süreçlere \"sahibi\" okları” çizip döngü arıyor; kilidin sahibi bilinmezse bu ok çizilemez. BOUN 29, satır 100: öncelik kalıtımında bekleyen, önceliğini “kilidi tutana geçici olarak ödünç verir”. Semaforun sahibi olmadığı BOUN 29'da açıkça söylenmiyor.",
+   "oneri": "“Kilidi kimin tuttuğu bellidir. Bu yüzden sistem kimin kimi beklediğini çizebilir, döngü arayabilir ve önceliği kilidi tutana ödünç verebilir. Semaforu azaltan ile artıran farklı iş parçacıkları olabildiği için böyle bir sahip yoktur.” Koşul değişkeni cümlesi çıksın."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Kalan borçların provası, dokuz sorudan sonraki paragraf",
+   "alinti": "Bu listeden kaç tanesine tek cümlelik bir devam getirebiliyorsan, haritandaki \"dayan\" satırı o kadar doludur.",
+   "sorun": "Cevaplar soruların hemen yanında yazılı. Okur hatırlamıyor, tanıyor; yazının baştan beri uyardığı yanılgı bu. “Dayan” satırı da daha önce “verdiğin cevaba kendi itirazını kur ve genişlet” diye tanımlanmıştı; bu dokuz soru bir itiraz değil, yeni birer konu.",
+   "kanit": "Soruların dağılımı: Faz A 0, Faz B 1, Faz C 2, Faz D 3, Faz E 3. Ölçüye göre Faz A'nın dayan hücresi ne yapılırsa yapılsın boş kalır.",
+   "oneri": "Cümle çıksın. Dokuz soru önce cevapsız dursun, kısa cevaplar listenin altında toplansın; okur önce yazsın, sonra karşılaştırsın. Bunların “anlat” ve “savun” hücreleri için soru olduğunu söyle."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Kalan zamanı bölmek, önerinin iki sınırı",
+   "alinti": "O çalışmadaki malzeme kısa olgulardı, bir işletim sistemi mekanizması değil",
+   "sorun": "Sınır yalnız ara çalışması için söyleniyor. İlk bölümdeki deney de kısa bir metni hatırlatmıştı; problem çözdürmemiş, ispat kurdurmamış, kod yazdırmamıştı. Harita ise Çöz ve İspatla satırlarını, dolayısıyla zorunlu programlamayı aynı deneye dayandırıyor. Bu işlerde hatırlamak yetmez: yeni soruda hangi yöntemin gerektiğini de seçmek gerekir.",
+   "kanit": "https://learninglab.psych.purdue.edu/downloads/2006/2006_Roediger_Karpicke_PsychSci.pdf: iki metin 256 ve 275 sözcük, test serbest hatırlama. https://www.whz.de/fileadmin/lehre/hochschuldidaktik/docs/dunloskiimprovingstudentlearning.pdf, §10.1: problem türleri karışık sırayla çalışılınca alıştırmada başarı düşüyor, gecikmeli testte “interleaved practice boosted accuracy by 43%”; önerilen açıklama, hangi çözüm yönteminin gerektiğini seçmenin de çalışılması. §9.2c: çok karmaşık görevlerde aralığın etkisi küçülüyor ya da kayboluyor.",
+   "oneri": "Sınırı ilk deneye de uygula ve iki satıra ayrı kural ver: “Çöz ve İspatla'da aynı soruyu yinelemek yetmez. Aynı konudan yeni bir soru seç, başlıkları karıştır; sınavda hangi yöntemin gerektiğini sana kimse söylemeyecek.”"
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Yazının başlığı ve Kalan zamanı bölmek",
+   "alinti": "Kapanış: Zayıf Nokta Haritası ve Son Hafta Planı",
+   "sorun": "Başlık bir son hafta planı vaat ediyor, yazıda yok. Takvim 30. günde bitiyor; sonrası için iki kısa kural var ve birbirini tutmuyor: kutuda “Son iki günü yeni konuya ayırmam”, bir sonraki bölümde “Son gün yeni konu açma”. Tablonun yedi günlük satırı da hiç kullanılmıyor.",
+   "kanit": "Gövdede “hafta” sözcüğü yalnız deney sonuçlarında (“bir hafta sonra”) geçiyor. Tablo satırı: 7 gün, ölçülen en iyi ara 1 gün, tahmin 3 gün.",
+   "oneri": "Kısa bir plan yaz ve senin önerin olduğunu söyle. 7 gün kala: on iki sorudan altısını üç saatte, kâğıda, kapalı metinle çöz; tabloyu bu denemeye göre güncelle. 6.–3. gün: her gün iki zayıf hücre ve başlıkları karıştırılmış üç soru. 2 gün kala: daha kısa ikinci deneme. Son gün: yalnız daha önce yazdığın cevaplardan kısa yoklama. Bölüm örnek soru yayımlamadığı için deneme sorularını okur, izlence haftalarından kendisi kurar; bunu da söyle."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Kalan zamanı bölmek, Şekil 2'nin anlatımı",
+   "alinti": "yirminci ve otuzuncu gün turları benim genişletmemdir, kaynakta iki çalışma olayı var",
+   "sorun": "Kendi eklemesi olduğunu söylemesi iyi, ama neden 20 ve 30 olduğunu söylemiyor. Sınavına on gün ya da üç ay kalan okur bu takvimi kendine uyarlayamaz; elinde tek bir hazır örnek var.",
+   "kanit": "Toplam süreye göre ilk dönüş, kaynağın tahminlerinin arası doğruyla doldurularak: 10 gün → 3,0 (%30); 14 → 3,6 (%26); 21 → 4,7 (%22); 28 → 5,7 (%20); 35 → 6,8 (%19). https://www.whz.de/fileadmin/lehre/hochschuldidaktik/docs/dunloskiimprovingstudentlearning.pdf, §9.1 (Bahrick 1979): altı oturumun ardından 30 gün beklenince en iyi sonucu, aralarında 30 gün bırakılan oturumlar vermiş; tur sayısı artınca da ara vermek kazandırıyor. Aranın fazla uzun tutulmasının bedeli için https://www.yorku.ca/ncepeda/publications/CVRWP2008.pdf: “these costs are much smaller than the costs of using too short a gap”.",
+   "oneri": "Kuralı ver, takvimi ondan türet: “İlk dönüş, iki haftada dörtte bir, beş haftada beşte bir dolayında. Süreli deneme sınava bir hafta kala. Araya sığan turlar eşit boşlukla.” 35 günde 7, 18, 28; 14 günde 4 ve 7. Emin olmadığında uzun tarafı seçmesini de söyle; kaynakta fazla kısa aranın bedeli fazla uzun aranınkinden çok daha büyük. İlk oranın tablodan hesaplandığını, turların yerinin senin seçimin olduğunu ayır."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Kötü haber: akıcılık bilgiyi ölçmüyor, ikinci deney",
+   "alinti": "yalnızca ilk dönemde okuyup kalan üç dönemde hatırlama testi yapan grup karşılaştırıldı",
+   "sorun": "Dikkatli okurun itirazı cevapsız kalıyor: iki grup eşit süre çalışmadı. Okuma dönemleri beşer, testler onar dakikaydı. Sınanan grup metinle 35, okuyan grup 20 dakika uğraştı; fark fazladan süreden de gelebilir. Metin yalnız okuma dönemlerinin süresini veriyor.",
+   "kanit": "https://learninglab.psych.purdue.edu/downloads/2006/2006_Roediger_Karpicke_PsychSci.pdf, 2. deney: “5-min study period”, “Each test lasted 10 min”; 4 × 5 = 20 ve 5 + 3 × 10 = 35. 1. deneyde aynı öğrenciler iki metni iki ayrı yolla çalıştı; ikinci dönem okuma da olsa test de olsa yedi dakikaydı ve yön aynı çıktı: iki gün sonra %68'e %54, bir hafta sonra %56'ya %42.",
+   "oneri": "Bir cümle ekle: “İkinci deneyde sınananlar daha uzun çalıştı; ama süreleri eşit tutan ilk deney de aynı yönü gösteriyor.” Böylece iki deneyin neden yan yana anlatıldığı da anlaşılır."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Kötü haber: akıcılık bilgiyi ölçmüyor, ikinci deneyin son cümlesi",
+   "alinti": "sadece okuyan grup bildiğinin yüzde 52'sini, üç kez test edilen grup yüzde 14'ünü kaybetti",
+   "sorun": "Hesabın girdileri yok. Okur %40 ile %61'i görmüş, “bildiğinin yüzde 52'sini” sözünü onlara bağlayamıyor; beş dakika sonraki puanlar yazılmamış. Oysa deneyin öğrettiği şey tam bu dört sayıda: önde başlayan grup geride bitiriyor.",
+   "kanit": "https://learninglab.psych.purdue.edu/downloads/2006/2006_Roediger_Karpicke_PsychSci.pdf: beş dakika sonra %83 ve %71, bir hafta sonra %40 ve %61. (83 − 40) / 83 = %51,8; (71 − 61) / 71 = %14,1.",
+   "oneri": "Çıplak sayılarla yaz: “Beş dakika sonra okuyanlar %83, sınananlar %71 hatırlıyordu; bir hafta sonra %40'a %61.” Kayıp yüzdeleri istenirse ayraçta kalsın. Özet bu dört sayıyı kullanacağı için tam metinde bulunmaları gerekiyor."
+  },
+  {
+   "tur": "kaynaksiz_iddia",
+   "onem": "orta",
+   "yer": "Kötü haber: akıcılık bilgiyi ölçmüyor, 3. paragraf",
+   "alinti": "metni ne kadar tanıdık bulduğunun ölçüsüdür",
+   "sorun": "Deney tanıdıklığı ölçmedi; çok okuyanların kendine daha çok güvendiğini ve daha az hatırladığını gösterdi. Duygunun nereden geldiği bir yorum, metin onu bulgu gibi veriyor. Güvenin nasıl sorulduğu da eksik: tırnak içindeki soru kaynağın sözü değil, cevap yedi basamaklı bir ölçekle alınmış.",
+   "kanit": "https://learninglab.psych.purdue.edu/downloads/2006/2006_Roediger_Karpicke_PsychSci.pdf: metinde “familiar” ve “fluency” sözcükleri hiç geçmiyor. Güven ortalamaları (yedi üzerinden, Tablo 2): okuyanlar 4,8, bir kez sınananlar 4,2, üç kez sınananlar 4,0. Yazarların sözü: yeniden okumak “inflated students' confidence in their ability to remember”.",
+   "oneri": "Ölçüleni ve yorumu ayır: “Bir hafta sonra ne kadar iyi hatırlayacaklarını yedi üzerinden puanladılar. En çok okuyanlar kendine en çok güvendi (4,8'e 4,0) ve en az hatırladı. Nedeni büyük olasılıkla şu: yeniden okurken cevap hep önündedir ve kolay gelir.”"
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "orta",
+   "yer": "Kalan borçların provası, Boole sadeleştirmesi",
+   "alinti": "kapı sayısı neredeyse yarıya inerken gecikme değişmez",
+   "sorun": "Sonuç bu örnek için ve iki varsayımla doğru: her kapının gecikmesi eşit, VEYA kapıları dengeli ağaç hâlinde. İkisi de yazılmıyor. Okur “sadeleştirmek gecikmeyi değiştirmez” genellemesine varır; oysa derinlik azalabilir de artabilir de.",
+   "kanit": "n = 8: 15 → 8 kapı, derinlik 4 → 4; VEYA'lar zincir kurulursa ikisinde de 8. Azalan örnek BOUN 8, satır 127'de: 7 → 1 kapı, saydığım derinlik 4 → 1. Artan örnek: a·f + a·b·e + a·b·c·d 8 kapı ve 4 seviye; a·(f + b·(e + c·d)) 5 kapı ve 5 seviye; 64 girdinin hepsinde eşit (çalıştırıldı). BOUN 37, satır 101: gecikme “her kısaltmada azalmaz”.",
+   "oneri": "Varsayımları bir cümleyle yaz, üç sonucu yan yana ver: derinliğin azaldığı, değişmediği ve arttığı örnek. Sonuç: “Kapı sayısı ile gecikme ayrı iki ölçüdür; sadeleştirdikten sonra ikisini de say.” Sınavın sayısal tasarım izlencesinin 12. haftası bu konu: “Tasarım optimizasyonu, ödünleşimler ve zamanlama” (https://registration.bogazici.edu.tr/ais/course/7554)."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Kalan borçların provası, d-yollu heap, karar kuralı",
+   "alinti": "Dijkstra'da anahtar düşürme sayısı kenar sayısı, çıkarma sayısı düğüm sayısı kadardır, dolayısıyla yoğun graflarda büyük d kazanır",
+   "sorun": "Kural yarım. Kenar sayısı, anahtar düşürmenin üst sınırı; çoğu kenar hiçbir anahtarı düşürmez. “Büyük d” de sınırsız değil: d arttıkça çıkarma pahalılaşır ve toplam yeniden yükselir. Okur “graf yoğunsa d'yi olabildiğince büyüt” sonucuna varır.",
+   "kanit": "En kötü durum sayımı |V|·d·h + |E|·h, 100.000 düğüm ve 1.000.000 kenar: d = 2'de 19,2 milyon, 4'te 12,6, 10'da 10,0, 100'de 33,0, 1.000'de 202. En iyisi d = 10, yani düğüm başına kenar sayısı. Rastgele graflarda çalıştırdığım Dijkstra'da gerçek anahtar düşürme, kenarların %16,1'i (düğüm başına 10 kenar) ve %3,9'u (100 kenar). BOUN 23, satır 71: tam grafta sırasız dizi heap'i geçiyor.",
+   "oneri": "“Dijkstra'da en çok kenar sayısı kadar anahtar düşürülür, düğüm sayısı kadar çıkarma yapılır. İki bedeli dengeleyen d, kabaca düğüm başına düşen kenar sayısıdır.” Yanına üç sayı yeter: d = 2, 10 ve 1.000 için 19,2, 10,0 ve 202 milyon karşılaştırma. Çok yoğun grafta sırasız dizinin kazandığını graf algoritmaları yazısına dayanarak tek cümleyle hatırlat."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "orta",
+   "yer": "Kalan borçların provası, d-yollu heap, B-ağacı benzetmesi",
+   "alinti": "orada d'yi blok boyutu seçer, yükseklik düşer ve bedeli düğüm içinde yapılan iş olur",
+   "sorun": "“Aynı takas” denen iki durumda bedel farklı yerden çıkıyor. Heap'te çocuklar sırasızdır, en küçüğü bulmak için hepsine bakılır. B-ağacında düğümün anahtarları sıralıdır, ikili aramayla bulunur; toplam karşılaştırma aşağı yukarı aynı kalır. Düğüm içindeki iş ancak anahtarlar tek tek taranırsa büyür. Kazanç da karşılaştırmada değil, okunan blok sayısındadır.",
+   "kanit": "Bir milyar anahtar, düğümde 99 anahtar: ikili aramayla 5 düğüm × 7 = 35 karşılaştırma, tek tek taramayla en çok 5 × 99 = 495; dengeli ikili ağaçta 30. Okunan blok 5'e 30. BOUN 12, satır 83: maliyet “taşınan blok sayısıyla” ölçülüyor, bloğun içindeki hesap “ihmal edilecek kadar ucuz” sayılıyor.",
+   "oneri": "“B-ağacında da çocuk sayısı büyüyünce yükseklik düşer. Ama düğümün içi sıralı olduğu için ikili aramayla karşılaştırma sayısı pek değişmez; kazanılan şey blok okumasıdır: bir milyar anahtarda 30 yerine 5.” Ayrıntı dengeli arama yazısında kalsın."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Kalan borçların provası, alt problemi kısıtlama",
+   "alinti": "L(i) = 1 + max{L(j) : j < i ve a[j] < a[i]}",
+   "sorun": "Bağıntı tek başına duruyor. Önünde daha küçük eleman yoksa boş bir kümenin en büyüğü isteniyor ve bu tanımsız. Bir dizide nasıl yürüdüğü, neden doğru olduğu ve kaç adım sürdüğü yok. “Bağıntı kendiliğinden çıkıyor” sözü, okurun kuramadığı adımı geçiştiriyor.",
+   "kanit": "Yazıldığı gibi kodlanınca [3, 1, 4] dizisinin ilk elemanında Python “max() iterable argument is empty” hatası veriyor. Boş kümede 0 alınınca 400 rastgele dizide kaba kuvvetle aynı sonuç. [3, 1, 4, 1, 5, 9, 2, 6] için L = 1, 1, 2, 1, 3, 4, 2, 4 ve cevap 4. Karşılaştırma n(n − 1)/2: 1.000 elemanda 499.500.",
+   "oneri": "Önce küçük örnek: “[1, 5, 2] ile [1, 5, 4]'ün ikisinde de en uzun artan alt dizi 2 uzunlukta. Sona 3 gelince ilki 3'e çıkar, ikincisi 2'de kalır. Uzunluğu bilmek yetmiyor, hangi elemanla bittiğini de bilmek gerekiyor.” Sonra tanım, “önünde daha küçük eleman yoksa L(i) = 1” kuralı, sekiz elemanlı örneğin L satırı ve Θ(n²)."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Kalan borçların provası, alt problemi kısıtlama, son cümle",
+   "alinti": "doğruluk makalesinde eklemeli sıralamanın değişmezine permütasyon şartını eklerken de aynı şeyi yapmıştık",
+   "sorun": "“Aynı şey” denen üç durumun nedeni aynı değil. Yinelemede tümevarım adımı, burada bağıntı, güçlendirme olmadan yürümüyor. Eklemeli sıralamada ise adım zaten yürür; permütasyon şartı, sonucun aynı elemanların sıralı hâli olduğunu söyleyebilmek için eklenir. Okur ne zaman güçlendirmesi gerektiğini karıştırır. Kısıtlanan alt problemin nasıl olup da daha güçlü bir iddia olduğu da söylenmiyor.",
+   "kanit": "BOUN 18, satır 47: iddia doğru, “ama tümevarım geçmiyor”. BOUN 19, satır 93: permütasyon sözü sonda “içindeki elemanlar aynı elemanlardır” sonucunu veriyor. Bilginin yönü: L değerlerinin hepsi bilinirse ilk i elemanın cevabı en büyükleri alınarak bulunur, tersi olmaz. [1, 5, 2] ile [2, 5, 1]'in önek cevapları aynı (1, 2, 2), L değerleri farklı (1, 2, 2 ve 1, 2, 1).",
+   "oneri": "Bağı kur: “L değerlerinin hepsini bilirsen doğal alt problemin cevabını en büyüğü alarak bulursun, tersi olmaz; kısıtlanan soru bu yüzden daha çok bilgi taşır.” Eklemeli sıralama cümlesi ya çıksın ya farkı söylesin: “orada adım zaten yürüyordu, eklenen şart sonucu tamamladı.”"
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Kalan borçların provası, dokuz sorunun girişi",
+   "alinti": "Her birinin cevabı serinin ilgili makalesinde var; burada yalnızca soruyu ve omurganın ilk cümlesini veriyorum.",
+   "sorun": "En az üçünün cevabı seride yok: Peterson'ın algoritması, zayıf bağlılık, son teslim zamanı. Okur cevabı aramaya gider, bulamaz ve eksiği kendinde sanır.",
+   "kanit": "Öteki 40 yazıda arama: “Peterson” yalnız BOUN 29'un kaynakçasında bir ders kitabı bölümünün adı (satır 166). Bellek sıralaması, engel komutu, “zayıf bağlı” ve “son teslim” hiç geçmiyor. “Bölüt tablosu” adı da yok; BOUN 32, satır 45 bölüt başına taban–sınır çiftini anlatıyor.",
+   "oneri": "Bu üç konu burada bir iki cümleyle açılsın ya da listeden çıksın. Kalan soruların her birine yazının konu adını ekle, okur yeri bulsun. Sıralarken sınav listesine bak: NP-tamlık ve yalıtım düzeyleri bağlı izlencelerin haftalık konuları arasında yok."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Kalan borçların provası, Peterson sorusu",
+   "alinti": "İki bayrak ve bir sıra değişkeniyle karşılıklı dışlamayı yazılımda kurar; modern işlemcilerin bellek sıralaması yeniden düzenleme yaptığı için engel komutu olmadan bozulur.",
+   "sorun": "Soru “neden çalışır” diyor, cevap yalnız neyden yapıldığını söylüyor. “Bellek sıralaması” ve “engel komutu” da ilk kez, açıklanmadan geçiyor. Okur cümleyi ezberler, nedenini kuramaz.",
+   "kanit": "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-locks.pdf (23 Aralık 2026) algoritmanın kodunu veriyor ve “don't work on modern hardware (due to relaxed memory consistency models)” diyor. https://www.cl.cam.ac.uk/~pes20/weakmemory/cacm.pdf: işlemci yazdığını önce kendi tamponunda tutar; bu sırada başka bir adresi okuyabilir, MFENCE komutu tamponu boşaltır.",
+   "oneri": "Açılacaksa beş cümle yeter: “Her iş parçacığı önce kendi bayrağını kaldırır, sonra sırayı ötekine verir; ötekinin bayrağı kalkık ve sıra ondaysa bekler. Sıra tek bir değer taşır, bu yüzden ikisi aynı anda geçemez. Modern işlemcide ise kendi bayrağın henüz belleğe yazılmadan ötekinin eski bayrağını okuyabilirsin. İkisi de ötekini yok sanır, ikisi de girer. Engel komutu, okumayı yazma görünür olana kadar bekletir.” Açılmayacaksa soru çıksın."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Kalan borçların provası, bölüt tablosu sorusu",
+   "alinti": "Bölüt tablosu ile sayfa tablosu arasındaki fark nedir? Bölütleme değişken boyutlu ve anlamlı bölgeler verir, dış parçalanma üretir",
+   "sorun": "Soru iki tabloyu soruyor, cevap iki yöntemi karşılaştırıyor. Tabloların satırında ne yazdığı söylenmiyor; fark da tam orada.",
+   "kanit": "BOUN 32, satır 45: bölüt başına bir taban–sınır çifti. Satır 59–65: sayfa tablosunun girdisi çerçeve numarası ile geçerlilik ve koruma bitlerini taşıyor, ofset olduğu gibi kopyalanıyor.",
+   "oneri": "“Bölüt tablosunun satırı, parçanın nerede başladığını ve ne kadar uzun olduğunu tutar; çünkü parçaların boyu farklıdır. Sayfa tablosunun satırında uzunluk yoktur, çerçeve numarası ve bitler vardır; çünkü bütün sayfalar aynı boydadır.” Dış ve iç parçalanma bunun sonucu olarak gelsin."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "orta",
+   "yer": "Kalan borçların provası, REPEATABLE READ sorusu",
+   "alinti": "Standart bu düzeyde hayalet olgusunu yasaklamaz, dolayısıyla okumalar gerçekte yinelenebilir değildir.",
+   "sorun": "Cümle kaynağına sadık, ama neyin yinelendiğini ayırmıyor. Veritabanları yazısının tablosu bu düzeyde “yinelenemez okuma” için “yasak” diyor; okur iki yazıdan birini yanlış sanır.",
+   "kanit": "https://arxiv.org/pdf/cs/0701157: “Since anomaly P3 is specifically not ruled out by the ANSI SQL REPEATABLE READ isolation level, it is clear from the definition of P3 that reads are NOT repeatable!” BOUN 39, satır 136: “REPEATABLE READ | yasak | yasak | mümkün”.",
+   "oneri": "“Okuduğun satırı yeniden okursan aynı değeri görürsün; aynı koşulla yeniden sorgularsan araya yeni satırlar girmiş olabilir. Yinelenen satırdır, sonuç kümesi değil.”"
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Kalan borçların provası (bölümün yeri ve kuruluşu)",
+   "alinti": "Üçü kısa olduğu için burada ödüyorum, kalanları soru olarak bırakıyorum.",
+   "sorun": "Yazının en uzun bölümü ana fikre bağlanmadan araya giriyor. Harita anlatılırken birden devre, heap ve artan alt dizi geliyor, sonra takvime dönülüyor. Gerekçe de okurun ihtiyacı değil, serinin muhasebesi: “adıyla anıp açmadım”. Okur bu üç hesabın kendi eksiğini bulmasına ne kattığını göremiyor.",
+   "kanit": "Bölüm 807 sözcük, gövdenin (2.477) %33'ü. Ana fikri taşıyan “Kötü haber” ile “Zayıf nokta haritası” birlikte 542.",
+   "oneri": "Üç hesabı doldurulmuş üç hücre olarak sun; “borç” dili kalksın. Sayısal tasarım × çöz: kaç kapı, kaç seviye? Veri yapıları ve algoritmalar × savun: heap'te d kaç olsun? Veri yapıları ve algoritmalar × çöz: en uzun artan alt dizi. Her biri soruyla açılsın, yazılı cevapla sürsün, “tam” ölçüsüne vurulsun; böylece haritanın nasıl doldurulduğunu da gösterir. Hesaplar bu yazıda kalmalı: Boole, heap ve dinamik programlama yazıları bu ayrıntıyı taşımıyor."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "orta",
+   "yer": "Mülakat günü, 3. paragraf",
+   "alinti": "Görüşme İngilizce yürüyecek. Serideki her makalenin sonundaki İngilizce karşılıklar listeleri tam olarak bunun içindi",
+   "sorun": "Görüşme kalktı, yazılı sınavın dili de yayımlanmış değil. Kesin bir dille söylenen cümlenin bugün dayanağı yok.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (23 Aralık 2026): “The education is exclusively in English”; sınavın dili geçmiyor. https://adaylar.bogazici.edu.tr/tr-TR/Sayfa/Basvuru/Lisansustu/Bilgisayar_Muhendisligi: ilanda sınavın günü, saati ve yeri var, dili yok.",
+   "oneri": "“Programın dili İngilizce; sınavın dili yayımlanmıyor. Terimlerin İngilizcesini, soruda gördüğünde tanıyacak ve cevapta yazabilecek kadar bil.”"
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "orta",
+   "yer": "Mülakat günü, 5. paragraf",
+   "alinti": "Takıldığında sessiz kalma, düşünceni sesli yürüt. Karşındaki senin cevabını olduğu kadar muhakemeni de dinliyor; sessizlik ona hiçbir bilgi vermez.",
+   "sorun": "Yazılı sınavda dinleyen yok. Düşünceyi göstermenin kâğıttaki karşılığı ara adımları yazmak, ama metin bunu söylemiyor. Ardındaki üçlü (sınırı adlandır, komşu bildiğini ver, nasıl bakacağını söyle) hâlâ işe yarıyor; yanında durduğu için o da sözlüye ait görünüyor.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (23 Aralık 2026): yalnız yazılı sınav. Üçlü BOUN 40, satır 115'te; o yazının incelemesi de üçlünün kâğıda uyarlanarak kalmasını öneriyor.",
+   "oneri": "“Takıldığın yerde kâğıdı boş bırakma: vardığın son adımı, neyin eksik kaldığını ve onu bulunca nasıl bitireceğini yaz.” Kısmi puan verildiği yayımlanmadığı için gerekçe puan olmasın; okuyan, neyi bildiğini ancak yazdığından görür."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "orta",
+   "yer": "Mülakat günü, 6. paragraf",
+   "alinti": "Sonunda soru sorma sırası sana gelebilir. Bu bir nezaket dakikası değil; araştırma yönü konuşmasının devamıdır.",
+   "sorun": "Yüksek lisansta ne soru sorma sırası ne araştırma yönü konuşması kaldı. Doktorada yazılıyı geçen sözlüye giriyor, ama orada neyin konuşulacağı da artık yayımlanmıyor.",
+   "kanit": "15 Aralık 2026 tarihli işlem (https://github.com/bouncmpe/bouncmpe.github.io/commit/e78c64516db3b0e5b5e2afd0338f6db95f1f70ba) hem yüksek lisans hem doktora sayfasından, görüşmede geçmiş akademik kaydın, araştırma yönünün, beceri kümesinin ve teknik bilginin konuşulacağını söyleyen tanımı siliyor. https://cmpe.bogazici.edu.tr/graduate/phd-program/ (23 Aralık 2026): “Applicants who pass the written scientific examination take the oral scientific examination.”",
+   "oneri": "Paragraf çıksın. Bölümün çalıştığı bir konuyla somut bağ kurmak başvurunun işi; yeri BOUN 1."
+  },
+  {
+   "tur": "kaynaksiz_iddia",
+   "onem": "orta",
+   "yer": "Mülakat günü, 2. paragraf; beş hatanın sonuncusu da aynı",
+   "alinti": "Yeni bir kavram, hazırlanmış cevaplarının arasına yerleşmemiş bir parça olarak durur ve ilk takip sorusunda seni yavaşlatır.",
+   "sorun": "Öğüt makul olabilir, gerekçesi dayanaksız: yeni kavramın eskileri yavaşlattığını gösteren bir şey yok. Yazının kendi kaynakları, test hemen ardındaysa toplu çalışmanın işe yaradığını söylüyor; okur tersini öğreniyor. “İlk takip sorusu” da sözlüye ait.",
+   "kanit": "https://learninglab.psych.purdue.edu/downloads/2006/2006_Roediger_Karpicke_PsychSci.pdf: beş dakika sonra yeniden okuyanlar önde (%81'e %75 ve %83'e %71). https://www.whz.de/fileadmin/lehre/hochschuldidaktik/docs/dunloskiimprovingstudentlearning.pdf, §9.2d: “massed practice (cramming) actually benefitting performance on immediate tests”.",
+   "oneri": "Gerekçeyi değiştir ve öğüdün sana ait olduğunu söyle: “Son gün açtığın konuyu sınayacak vaktin kalmaz; yazıp yazamadığını bilmeden sınava girersin. O saatleri daha önce yazdığın cevaplardan birkaçını yeniden yazmaya ver.” Beş hatanın sonuncusu da kalksın."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "orta",
+   "yer": "Mülakatta nasıl görünür (bölümün tamamı)",
+   "alinti": "Bu makalenin kendisi bir mülakat sorusu değil, ama içindeki üç borç fazlasıyla sorulabilir.",
+   "sorun": "Bölümün 185 sözcüğünden yarıdan biraz fazlası açıklama ve çözme becerisi olarak yaşar, ama o kısım da başka paragrafların işi. Yaşayan: dallanma çarpanı zinciri (yazılı bir sorunun şıkları olur), sadeleştirme ve dallanma çarpanı hataları, teknik İngilizce adlar. Yaşamayan: ilk, ikinci ve beşinci hata gövdeyi yineliyor; İngilizce listenin ilk beşi çalışma yöntemi terimi; “fazlasıyla sorulabilir” sözünün dayanağı yok.",
+   "kanit": "Sayım: zincir 40, iki hata 41, teknik terimler 22, toplam 103 sözcük. İzlencelerde sadeleştirme (CMPE142, 3–4. hafta) ve öncelikli kuyruk (CMPE250, 7. hafta) var, dinamik programlama haftalık konular arasında yok. “optimal substructure” listede duruyor, kavram yazıda hiç geçmiyor.",
+   "oneri": "Bölüm kalksın, yaşayan parçalar yerine gitsin. Zincir tek yazılı soru olsun: “Heap'in her düğümü d çocuklu. (a) Yükseklik ne olur? (b) Ekleme ve en küçüğü çıkarma en kötü durumda kaç karşılaştırma yapar? (c) Bir milyon elemanda, çıkarma başına on anahtar düşürme varsa hangi d'yi seçersin?” (c)'nin hesabı h·(d + 10): d = 2, 4, 10, 16 için 228, 140, 120, 130. Başlığın seri genelindeki kararı ana oturumun."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "orta",
+   "yer": "Kaynakça, 4. madde",
+   "alinti": "bilimsel mülakatın resmî tanımı ve Scientific Preparation üçlüsü … Sayfa bu makale yazılırken yeniden doğrulandı",
+   "sorun": "Mülakat tanımı o sayfadan 15 Aralık 2026'da kaldırıldı. Okur bağlantıyı açınca maddede yazanı bulamaz; “yeniden doğrulandı” sözü de eski bilgiye güven veriyor. Hazırlık dersleri kısmı bugün de doğru.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (23 Aralık 2026): hazırlık dersleri için “at most two successive academic terms” ve “GPA of at least 2.50” duruyor; görüşme bölümü yok. Kaldıran işlem: https://github.com/bouncmpe/bouncmpe.github.io/commit/e78c64516db3b0e5b5e2afd0338f6db95f1f70ba.",
+   "oneri": "“M.Sc. in Computer Engineering: yazılı bilimsel sınavın bölümleri, soru sayıları ve konu başlıkları; hazırlık derslerinin en fazla iki dönemde ve 2,50 ortalamayla bitirilmesi (erişim 23 Aralık 2026).” Haritanın sütunlarını veren izlenceler ayrı maddeler olsun, durumlarının “Taslak” olduğu yazılsın."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "orta",
+   "yer": "Kısa tanıtım (frontmatter summary)",
+   "alinti": "Kapanışta kaynağından hesaplanmış bir aralıklı tekrar takvimi, mülakat günü protokolü ve serinin ödeyemediği borçların dürüst listesi var.",
+   "sorun": "Tanıtım 99 sözcükte bölümleri sırayla sayıyor; yazının ne işe yaradığı kayboluyor. Kalkan mülakatı bugünün işi gibi tanıtıyor, “dürüst listesi” dediği listede de asıl eksikler yok. “Yeni konu anlatmıyor” diye başlıyor, üç cümle sonra üç yeni hesap sayıyor.",
+   "kanit": "Ortak standart, bölüm 1: “Bir iki cümledir, öğretmez.” Sözcük sayımı betikle: 99.",
+   "oneri": "Örnek: “Sınava kalan sürede neye çalışacağını, neyin tanıdık geldiğine bakarak seçersen yanılırsın. Bu yazı, sınav başlıklarından kurulan bir tabloyla eksiğini buldurur ve tekrarları kalan güne göre yerleştirmeni sağlar.” Katalogdaki kopyası da değişir."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Mülakat günü, 2. paragraf",
+   "alinti": "haritanın temiz hücrelerinden beş tanesini yüksek sesle söyle; amaç öğrenmek değil, sesini ve ritmini açmak",
+   "sorun": "Sesi açmak yazılı sınavda bir işe yaramaz. Öğüdün işe yarayan yanı da böylece gizleniyor: bildiğini son gün bir kez daha yoklamak hatırlamayı korur.",
+   "kanit": "Sınav yazılı (https://cmpe.bogazici.edu.tr/graduate/ms-program/, 23 Aralık 2026). Yoklamayı sürdürmenin etkisi: https://learninglab.psych.purdue.edu/downloads/2008/2008_Karpicke_Roediger_Science.pdf, yaklaşık %80'e %36.",
+   "oneri": "“Temiz hücrelerden beşini kâğıda yaz; amaç yeni bir şey öğrenmek değil, bildiğini bir kez daha bulup çıkarmak.”"
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "dusuk",
+   "yer": "Mülakat günü, 3. paragraf",
+   "alinti": "son turda o listeleri tek tek geçmek, bir konuyu tekrar okumaktan daha çok işine yarar",
+   "sorun": "Listeyi geçmek de okumaktır; yazı baştan beri uyardığı şeyi öneriyor. “Daha çok işine yarar” için bir ölçüm de yok.",
+   "kanit": "Aynı yazının tur tanımı: “Tur, cevap üretmediysen tur değildir.” https://www.whz.de/fileadmin/lehre/hochschuldidaktik/docs/dunloskiimprovingstudentlearning.pdf: yeniden okuma düşük fayda sınıfında.",
+   "oneri": "“Türkçe terimi gör, İngilizcesini ve bir cümlelik tanımını yaz, sonra karşılaştır.” Listeler seri genelinde kısalacaksa bu cümle de ona uysun."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "dusuk",
+   "yer": "Kalan zamanı bölmek, tablo ve ardındaki paragraf",
+   "alinti": "hiç ara vermemeye kıyasla hatırlama sırasıyla yüzde 10, 59, 111 ve 77 arttı",
+   "sorun": "İki bilgi eksik. Artışlar göreli; okur %111'i puan sanabilir. Tablo da yalnız hatırlama sonuçlarını veriyor; doğru seçeneği tanıma testinde en iyi aralar başka çıkıyor.",
+   "kanit": "https://www.yorku.ca/ncepeda/publications/CVRWP2008.pdf: yüzdeler “as compared with the zero-day gap”. 70 günlük bekleyişte hatırlama yaklaşık %29'dan %61'e çıkıyor (Şekil 3'ten okuma, yaklaşık). Tanıma testinde ölçülen en iyi aralar 1, 7, 7 ve 21 gün.",
+   "oneri": "Bir artışı çıplak sayıyla ver: “70 günlük bekleyişte yaklaşık %29'dan %61'e (grafikten okunan değerler).” Tablonun başlığına “hatırlama testinde” ekle."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "dusuk",
+   "yer": "Kaynakça, 1. madde",
+   "alinti": "Bu makaledeki bütün yüzdeler doğrudan bu kaynaktan alınmıştır.",
+   "sorun": "Yazıda Cepeda ve arkadaşlarından gelen sekiz yüzde daha var.",
+   "kanit": "%43, 23, 17, 8 ve %10, 59, 111, 77 ikinci kaynaktan (https://www.yorku.ca/ncepeda/publications/CVRWP2008.pdf); gövde de öyle söylüyor.",
+   "oneri": "“Kötü haber bölümündeki yüzdeler bu kaynaktan” de. Karpicke ve Roediger 2008 eklenince onun sayıları da kendi maddesinde geçsin."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "dusuk",
+   "yer": "Kaynakça, 3. madde",
+   "alinti": "Serinin ilk makalesinde de bu kaynağa dayanılmıştı.",
+   "sorun": "Kaynak listede var ama gövdede hiçbir cümle ona dayanmıyor; okur neyi desteklediğini bulamaz.",
+   "kanit": "Gövdede “Dunlosky” geçmiyor. BOUN 1 onu gövdesinde kullanıyor (satır 121).",
+   "oneri": "Üç yerde gerçekten işe yarıyor, orada an: hiç öğrenilmemiş konuda doğru cevabı görmenin önemi (§8.4), birden çok doğru cevaba kadar sürdürme (§8.4) ve problem türlerini karıştırma (§10.1). “Dayanılmıştı” cümlesi çıksın."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Kalan borçların provası, d-yollu heap",
+   "alinti": "en küçüğü çıkarma pahalılaşır: aşağı süzülürken her seviyede d çocuğun en küçüğünü bulmak için",
+   "sorun": "Heap yazısı aynı işleme “aşağı sızdırma” diyor; “süzülme” yalnız bu yazıda. “Anahtar düşürme” de graf algoritmaları yazısındaki azalt_anahtar işleminden ayrı bir işlem gibi duruyor.",
+   "kanit": "BOUN 13, satır 158: “yukarı sızdırma kısalır, ama her aşağı sızdırma adımında”. BOUN 23, satır 53: “azalt_anahtar (decrease-key)”.",
+   "oneri": "“Aşağı sızdırma” ve “anahtar düşürme (azalt_anahtar)” biçimlerinde birleştir."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "dusuk",
+   "yer": "Kalan borçların provası, d-yollu heap",
+   "alinti": "Yukarı yönlü işlem 19'dan 5'e inerken aşağı yönlü işlem 19'dan 75'e çıktı.",
+   "sorun": "19 ve 5, en kötü durum sayıları. Rastgele anahtarla ekleme zaten bir iki adımda biter; d'yi büyütmenin eklemeye kazandırdığı şey o yüzden çoğu iş yükünde küçüktür. Metin bunu söylemediği için okur kazancı abartır.",
+   "kanit": "Benzetim, 10⁶ rastgele anahtar: ekleme başına ortalama karşılaştırma d = 2'de 2,28, 4'te 1,55, 16'da 1,17. Çıkarma ise en kötü duruma yakın: 37,8; 39,4; 79,7.",
+   "oneri": "“En kötü durumda” sözünü ekle ve tek cümleyle uyar: “Rastgele sırada gelen anahtarlarda ekleme zaten iki karşılaştırma dolayında biter; d'yi asıl çıkarma ve anahtar düşürme sayısı belirler.”"
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Sırada ne var; aynı sözler Zayıf nokta haritası bölümünde",
+   "alinti": "haritayı aç, boş hücreleri işaretle, en boş olanından başla",
+   "sorun": "Üç işaretin adı var: tam anlattım, takıldım, hiç deneyemedim. Metin sonra “boş hücre”, “temiz sütun” ve “en boş” diyor; hangisinin hangi işaret olduğu belli değil. “Hiç deneyemedim” de iki anlama geliyor: denemedim ya da deneyip üretemedim.",
+   "kanit": "Gövdede hücre, satır ya da sütun için “temiz” dört, “boş” beş kez geçiyor; hiçbiri üç işaretten birine bağlanmıyor.",
+   "oneri": "Üç adda kal: “tam yazdım, takıldım, hiç üretemedim”. “Boş” yalnız henüz yoklanmamış hücre için kullanılsın."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "dusuk",
+   "yer": "Kalan borçların provası, güçlü bağlı bileşen sorusu",
+   "alinti": "Karşılıklı erişilebilirlik bir denklik bağıntısıdır ve grafı parçalara ayırır; yönsüz graftaki tek bağlılık kavramı burada zayıf ve güçlü diye ikiye çatallanır.",
+   "sorun": "Bölünen düğümlerdir; parçaların arasında kalan kenarlar hiçbir parçaya girmez. “Zayıf” bağlılık seride hiç tanımlanmadı, burada da adı geçip kalıyor.",
+   "kanit": "Öteki 40 yazıda zayıf bağlılık hiç geçmiyor. Örnek: a → b, b → a, b → c grafında güçlü bağlı bileşenler {a, b} ve {c}; b → c kenarı ikisinin de dışında. Yönler silinince üç düğüm tek parça.",
+   "oneri": "“… düğümleri parçalara ayırır” de ve örneği ekle: “a ile b birbirine gidebiliyor, c'den geri dönüş yok: güçlü bağlı bileşenler {a, b} ve {c}. Yönleri yok sayarsan üçü tek parçadır; buna zayıf bağlılık denir.”"
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "dusuk",
+   "yer": "Kalan borçların provası, üç C sorusu",
+   "alinti": "çakışma ıskası eşleme kısıtından doğar ve tam çağrışımlı bir önbellekte bulunmaz",
+   "sorun": "Soru sayfa önbelleğini soruyor, cevap son halkayı atlıyor: sayfa önbelleğinin neden tam çağrışımlı sayıldığı yazmıyor.",
+   "kanit": "BOUN 37, satır 97: “bir sayfa fiziksel bellekte herhangi bir çerçeveye konabilir”.",
+   "oneri": "Sonuna ekle: “Sayfa önbelleği böyledir, çünkü bir sayfa herhangi bir çerçeveye konabilir.”"
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "dusuk",
+   "yer": "Kalan borçların provası, gerçek zamanlı sistem sorusu",
+   "alinti": "Orada son teslim zamanı bir doğruluk şartıdır; kaçırılan süre yanlış cevaptır.",
+   "sorun": "Yalnız katı gerçek zamanlı sistemde böyle. Yumuşak gerçek zamanlıda (örneğin video oynatmada) geç gelen sonuç değer yitirir, yanlış olmaz. Son teslim zamanı seride ilk kez ve tanımsız geçiyor.",
+   "kanit": "https://en.wikipedia.org/wiki/Real-time_computing (23 Aralık 2026): katı sistemde “missing a deadline is a total system failure”; yumuşakta “the usefulness of a result degrades after its deadline”. Öteki 40 yazıda “son teslim” yok.",
+   "oneri": "“Katı gerçek zamanlı sistemde” diye sınırla ve bir somut iş ver: fren komutu geç gelirse doğru hesaplanmış olması işe yaramaz. Soru çıkarılırsa da kayıp olmaz; bağlı izlencelerde karşılığı yok."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "dusuk",
+   "yer": "Kalan zamanı bölmek, ikinci kutu",
+   "alinti": "her birine üç dakika veririm ve cevabı yüksek sesle üretirim",
+   "sorun": "Çöz satırı on dakikalık bir problem istiyor; üç dakikalık tur o satırı hiç yoklayamaz.",
+   "kanit": "Yöntem paragrafı: “bu fazdan on dakikalık bir problem seç ve stratejiden başlayarak bitir”.",
+   "oneri": "Kutu çıkacaksa sorun kalmaz. Süre kalacaksa satıra bağla: anlat, savun, dayan bir iki dakika; çöz ve ispatla on dakika."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Dürüst kapanış, 3. paragraf",
+   "alinti": "Resmî süreç bilgisi değişebilir — mülakatın süresi, biçimi, hazırlık dersleri — bu yüzden karar vermeden önce bölümün güncel sayfalarını kendin kontrol et.",
+   "sorun": "Uyarı doğru çıktı, ama saydığı ilk iki şey artık yok.",
+   "kanit": "Görüşmenin süresi ve biçimi 15 Aralık 2026'da sayfadan kalktı (https://github.com/bouncmpe/bouncmpe.github.io/commit/e78c64516db3b0e5b5e2afd0338f6db95f1f70ba).",
+   "oneri": "“Sınavın biçimi bu seri yazıldıktan sonra değişti. Konu listesini, tarihi ve hazırlık derslerini başvurmadan önce bölümün sayfasından kontrol et.”"
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Etiketler (frontmatter)",
+   "alinti": "oz-degerlendirme - arali-tekrar - mulakat-gunu - dallanma-carpani - seri-kapanisi",
+   "sorun": "Etiketin adı yanlış yazılmış; kavramın adı metinde “aralıklı tekrar”. mulakat-gunu etiketi de eskidi.",
+   "kanit": "Şekil 2'nin başlığı: “Otuz beş günlük bir aralıklı tekrar takvimi”.",
+   "oneri": "aralikli-tekrar ve yazili-sinav; ikincisini BOUN 1'in haritası da öneriyor. Etiketler katalogda da durduğu için ikisi birlikte değişmeli; karar ana oturumun."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Tek tek kalan yerler: Kalan zamanı bölmek, Şekil 2, tur ve kutu cümleleri, Sırada ne var",
+   "alinti": "Mülakat otuz beş gün sonraysa başlıklı yatay bir zaman çizgisi",
+   "sorun": "Sözlü sınav, kendine ayrılmış paragrafların dışında da bugünün kuralı gibi duruyor. Bu tek tek sözler, başka bulgular düzeltilirken kolayca gözden kaçar.",
+   "kanit": "Yazıda arama: “Mülakatın otuz beş gün sonraysa” (tablodan sonraki cümle); Şekil 2'nin başlığı, alt metni ve “35 · mülakat günü” etiketi; “yüksek sesle” yedi yerde: ölçüt cümlesi, Şekil 1'in alt metni, hücre doldurma yöntemi, turun tanımı, ikinci kutu, son gün öğüdü, Sırada ne var. Sınav yazılı: https://cmpe.bogazici.edu.tr/graduate/ms-program/ (23 Aralık 2026).",
+   "oneri": "“Mülakat” yerine “sınav”, “yüksek sesle söyle” yerine “kâğıda yaz” de. Konuyu birine anlatmak bir çalışma yolu olarak bir kez anılabilir; ölçüt yazılı cevap olsun."
+  }
+ ],
+ "hesaplar": [
+  {
+   "alinti": "Beş dakika sonraki testte tekrar okuyanlar öndeydi — yüzde 81'e yüzde 75.",
+   "yeniden": "Kaynakla karşılaştırma, 1. deney: beş dakika 81 ve 75, iki gün 54 ve 68, bir hafta 42 ve 56. Metindeki altı sayı tutuyor.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "birinci grup metni toplamda ortalama 14,2 kez, ikinci grup 3,4 kez okudu",
+   "yeniden": "Kaynakta dört dönem okuyanlar 14,2, üç dönem okuyup bir kez sınananlar 10,3, bir dönem okuyup üç kez sınananlar 3,4 okuma. 14,2 / 3,4 = 4,2 kat.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "sadece okuyan grup bildiğinin yüzde 52'sini, üç kez test edilen grup yüzde 14'ünü kaybetti",
+   "yeniden": "(83 − 40) / 83 = %51,8; (71 − 61) / 71 = %14,1. Girdilerden 83 ve 71 metinde yok.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "İkisini kesiştirince yirmi beş hücrelik bir harita çıkıyor.",
+   "yeniden": "5 × 5 = 25. Sınavın yedi başlığıyla 7 × 5 = 35 olur. Satırlara 1, 10, 10, 1, 1 dakika verilirse sütun başına 23 dakika: bugünkü harita 115, yenisi 161 dakika.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "bir VEYA ve bir VE yeter. Üç kapı iki kapıya indi.",
+   "yeniden": "(A ∧ B) ∨ (A ∧ C): 2 VE + 1 VEYA = 3 kapı; A ∧ (B ∨ C): 1 VEYA + 1 VE = 2 kapı. Derinlik ikisinde de 2 seviye; sekiz girdinin hepsinde eşitler.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "yani 2n − 1 kapı ister",
+   "yeniden": "n VE + (n − 1) VEYA = 2n − 1; sadeleşince 1 VE + (n − 1) VEYA = n. n = 2 için 3 ve 2, n = 8 için 15 ve 8. İki ifadenin n = 2 ile 8 arasında bütün girdilerde eşit olduğu çalıştırılarak görüldü.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "n = 8 için 15 kapı 8 kapıya iner ve derinlik ikisinde de dört seviyedir",
+   "yeniden": "Dengeli VEYA ağacında 1 + 3 = 4 ve 3 + 1 = 4. VEYA kapıları zincir kurulursa 1 + 7 = 8 ve 7 + 1 = 8. Sonuç dengeli ağaç varsayımıyla doğru; varsayım metinde yok.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "d = 2'de yükseklik 19, aşağı süzülme 19 karşılaştırma",
+   "yeniden": "Yükseklik doğru: 2²⁰ − 1 = 1.048.575 ≥ 10⁶. Aşağı sızdırma seviye başına 2 karşılaştırma, 2 × 19 = 38. Benzetim ortalaması 37,8.",
+   "sonuc": "yanlis"
+  },
+  {
+   "alinti": "d = 4'te yükseklik 10, aşağı süzülme 30; d = 16'da yükseklik 5, aşağı süzülme 75",
+   "yeniden": "Yükseklikler doğru. Aşağı sızdırma 4 × 10 = 40 ve 16 × 5 = 80. Benzetim ortalaması 39,4 ve 79,7.",
+   "sonuc": "yanlis"
+  },
+  {
+   "alinti": "Yukarı yönlü işlem 19'dan 5'e inerken aşağı yönlü işlem 19'dan 75'e çıktı.",
+   "yeniden": "En kötü durumda yukarı yön 19 → 5 doğru; aşağı yön 38 → 80. Rastgele anahtarla ekleme ortalaması 2,28 → 1,17.",
+   "sonuc": "yanlis"
+  },
+  {
+   "alinti": "Dijkstra'da anahtar düşürme sayısı kenar sayısı, çıkarma sayısı düğüm sayısı kadardır",
+   "yeniden": "Çıkarma sayısı doğru, her düğüm bir kez çıkar. Kenar sayısı yalnız üst sınır: rastgele graflarda gerçek düşürme kenarların %16,1'i (düğüm başına 10 kenar) ve %3,9'u (100 kenar).",
+   "sonuc": "yanlis"
+  },
+  {
+   "alinti": "yükseklik düşer ve bedeli düğüm içinde yapılan iş olur",
+   "yeniden": "Bir milyar anahtar, düğümde 99 anahtar: tek tek taramayla en çok 5 × 99 = 495 karşılaştırma, ikili aramayla 5 × 7 = 35; dengeli ikili ağaçta 30. Blok okuması 5'e 30. Bedelin büyüyüp büyümediği düğümün içinin nasıl arandığına bağlı; metin bunu söylemiyor.",
+   "sonuc": "belirsiz"
+  },
+  {
+   "alinti": "L(i) = 1 + max{L(j) : j < i ve a[j] < a[i]}",
+   "yeniden": "Boş kümede tanımsız; 0 alınırsa doğru (400 rastgele dizide kaba kuvvetle eşit). [3, 1, 4, 1, 5, 9, 2, 6] → 1, 1, 2, 1, 3, 4, 2, 4; cevap 4.",
+   "sonuc": "belirsiz"
+  },
+  {
+   "alinti": "| 7 gün | 1 gün | 3 gün | %43 |",
+   "yeniden": "3 / 7 = %42,9; 8 / 35 = %22,9; 12 / 70 = %17,1; 27 / 350 = %7,7. Dört oran da tutuyor.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "ilk okumadan yaklaşık sekiz gün sonra geri çağır",
+   "yeniden": "Tablodaki 35 gün ikinci çalışmadan sayılıyor; 8 gün ara + 35 gün bekleme = 43. Toplam 35 gün için ara 6,8, bekleme 28,2 gün.",
+   "sonuc": "yanlis"
+  },
+  {
+   "alinti": "yüzde 10, 59, 111 ve 77 arttı",
+   "yeniden": "Kaynağın sayılarıyla aynı, sıfır günlük araya göre. 70 günde grafikten okunan 0,29 → 0,61 için artış (0,61 − 0,29) / 0,29 ≈ %110, bildirilen %111 ile uyumlu.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Bu seride her makalede, toplam yetmiş sekiz kutuda",
+   "yeniden": "Kutuları sayan betik: 41 yazıda 78 “Sesli anlat”, kutusuz yazı yok. Kutular kaldırılınca bu sayı yanlış kalacak; cümle zaten çıkıyor.",
+   "sonuc": "dogru"
+  }
+ ],
+ "iddialar": [
+  {
+   "alinti": "test edilenler yüzde 68, tekrar okuyanlar yüzde 54",
+   "kaynak": "https://learninglab.psych.purdue.edu/downloads/2006/2006_Roediger_Karpicke_PsychSci.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "1. deney, iki günlük bekleyiş: %68 ve %54. Çalışma biçimi aynı öğrencide iki metinle karşılaştırılmış (“manipulated within subjects”), yani bunlar iki ayrı grup değil. 23 Aralık 2026."
+  },
+  {
+   "alinti": "Bir hafta sonraki testte dört dönem okuyanlar yüzde 40, üç kez test edilenler yüzde 61 hatırladı.",
+   "kaynak": "https://learninglab.psych.purdue.edu/downloads/2006/2006_Roediger_Karpicke_PsychSci.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "2. deney, bir haftalık bekleyiş: %40, %56 ve %61 (dört okuma; üç okuma bir test; bir okuma üç test). 23 Aralık 2026."
+  },
+  {
+   "alinti": "en çok okuyan grup en yüksek güveni verdi",
+   "kaynak": "https://learninglab.psych.purdue.edu/downloads/2006/2006_Roediger_Karpicke_PsychSci.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "Tablo 2: yedi üzerinden 4,8 (dört okuma), 4,2 (üç okuma bir test), 4,0 (bir okuma üç test). 23 Aralık 2026."
+  },
+  {
+   "alinti": "metni ne kadar tanıdık bulduğunun ölçüsüdür",
+   "kaynak": "https://learninglab.psych.purdue.edu/downloads/2006/2006_Roediger_Karpicke_PsychSci.pdf",
+   "durum": "dogrulanamadi",
+   "bulgu": "Tanıdıklık ölçülmemiş, sözcük makalede yok. Yazarlar yeniden okumanın güveni şişirdiğini ve tahminlerin kısa vadeli hızlı kazançlara dayandığını söylüyor. 23 Aralık 2026."
+  },
+  {
+   "alinti": "Temiz sütunlara dokunmam, çünkü onları yeniden okumak bana yalnızca tanıdıklık kazandırır.",
+   "kaynak": "https://learninglab.psych.purdue.edu/downloads/2008/2008_Karpicke_Roediger_Science.pdf",
+   "durum": "yanlis",
+   "bulgu": "Yeniden çalışmak ölçülebilir kazanç getirmemiş, bu yarısı doğru. Ama bir kez hatırlanan çiftler sınamadan çıkarılınca bir haftalık hatırlama yaklaşık %80'den %36 ve %33'e düşmüş; “dokunmam” yanlış sonuç. 23 Aralık 2026."
+  },
+  {
+   "alinti": "binden fazla katılımcı bir bilgi kümesini öğrendi",
+   "kaynak": "https://www.yorku.ca/ncepeda/publications/CVRWP2008.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "1.354 kişi, 32 az bilinen olgu, ara en çok 105 gün, bekleme en çok 350 gün. 23 Aralık 2026."
+  },
+  {
+   "alinti": "her olgu iki kez soru olarak sorulmuş, cevabın ardından doğrusu gösterilmiştir",
+   "kaynak": "https://www.yorku.ca/ncepeda/publications/CVRWP2008.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "Yöntem: ikinci oturumda “the same entire list of questions was run through twice”, her sorudan sonra doğru cevap gösteriliyor. 23 Aralık 2026."
+  },
+  {
+   "alinti": "Otuz beş günlük takvimin sekizinci günü bu tablodan gelir",
+   "kaynak": "https://www.yorku.ca/ncepeda/publications/CVRWP2008.pdf",
+   "durum": "yanlis",
+   "bulgu": "Tablodaki 35 gün, ikinci oturum ile son test arası. İlk öğrenmeden sınava 35 gün varsa karşılığı yaklaşık 7 gün. 23 Aralık 2026."
+  },
+  {
+   "alinti": "pratik test etme ve aralıklı çalışmanın yüksek fayda, yeniden okuma ile vurgulamanın düşük fayda kategorisine konması",
+   "kaynak": "https://www.whz.de/fileadmin/lehre/hochschuldidaktik/docs/dunloskiimprovingstudentlearning.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "Derlemenin özet tablosu ve bölüm sonları aynı sınıfları veriyor; karışık sıra (interleaving) orta fayda. 23 Aralık 2026."
+  },
+  {
+   "alinti": "Üniversite mülakat için bir müfredat ilan etmiyor",
+   "kaynak": "https://cmpe.bogazici.edu.tr/graduate/ms-program/",
+   "durum": "eskimis",
+   "bulgu": "Sayfa artık yazılı sınavın üç bölümünü, soru sayılarını ve konu başlıklarını veriyor, başlıkları izlencelere bağlıyor. 23 Aralık 2026."
+  },
+  {
+   "alinti": "Görüşme İngilizce yürüyecek. Serideki her makalenin sonundaki İngilizce karşılıklar listeleri",
+   "kaynak": "https://cmpe.bogazici.edu.tr/graduate/ms-program/",
+   "durum": "eskimis",
+   "bulgu": "Görüşme kalktı. Eğitimin İngilizce olduğu yazılı, sınavın dili yazılı değil. 23 Aralık 2026."
+  },
+  {
+   "alinti": "Sonunda soru sorma sırası sana gelebilir.",
+   "kaynak": "https://cmpe.bogazici.edu.tr/graduate/phd-program/",
+   "durum": "eskimis",
+   "bulgu": "Yüksek lisansta sözlü yok. Doktorada yazılıyı geçen sözlüye giriyor; sayfa sözlünün içeriğini anlatmıyor. 23 Aralık 2026."
+  },
+  {
+   "alinti": "bilimsel mülakatın resmî tanımı ve Scientific Preparation üçlüsü",
+   "kaynak": "https://github.com/bouncmpe/bouncmpe.github.io/commit/e78c64516db3b0e5b5e2afd0338f6db95f1f70ba",
+   "durum": "eskimis",
+   "bulgu": "“Scientific Interview” bölümü 15 Aralık 2026 tarihli işlemle silinmiş, yerine “Written Scientific Examination Topics” gelmiş. 23 Aralık 2026'da bakıldı."
+  },
+  {
+   "alinti": "derslerin en fazla iki ardışık dönemde ve en az 2.50 ortalamayla tamamlanması",
+   "kaynak": "https://cmpe.bogazici.edu.tr/graduate/ms-program/",
+   "durum": "dogrulandi",
+   "bulgu": "“at most two successive academic terms” ve “GPA of at least 2.50” sayfada duruyor. 23 Aralık 2026."
+  },
+  {
+   "alinti": "ama içindeki üç borç fazlasıyla sorulabilir",
+   "kaynak": "https://cmpe.bogazici.edu.tr/graduate/ms-program/",
+   "durum": "dogrulanamadi",
+   "bulgu": "Bölüm örnek soru yayımlamıyor. İzlencelerde sadeleştirme ve öncelikli kuyruk var, dinamik programlama haftalık konular arasında yok. 23 Aralık 2026."
+  },
+  {
+   "alinti": "özgün 1971 metni ikinci koşula hold-and-wait değil wait for der",
+   "kaynak": "https://carlstrom.com/stanford/quals/mirror/www-db.stanford.edu/~manku/quals/zpapers/71-deadlocks.pdf.gz",
+   "durum": "dogrulandi",
+   "bulgu": "2. bölüm: “Tasks hold resources already allocated to them while waiting for additional resources (\"wait for\" condition).” 23 Aralık 2026'da taranmış kopyanın metninden okundu."
+  },
+  {
+   "alinti": "Standart bu düzeyde hayalet olgusunu yasaklamaz, dolayısıyla okumalar gerçekte yinelenebilir değildir.",
+   "kaynak": "https://arxiv.org/pdf/cs/0701157",
+   "durum": "dogrulandi",
+   "bulgu": "Kaynak aynı yargıyı veriyor (“reads are NOT repeatable!”). Yazıda eksik olan, neyin yinelenmediği: satır değil, koşullu sorgunun sonuç kümesi. 23 Aralık 2026."
+  },
+  {
+   "alinti": "modern işlemcilerin bellek sıralaması yeniden düzenleme yaptığı için engel komutu olmadan bozulur",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-locks.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "Bölüm Peterson'ın kodunu verip modern donanımda çalışmadığını, nedenin gevşek bellek tutarlılığı olduğunu söylüyor. Mekanizma https://www.cl.cam.ac.uk/~pes20/weakmemory/cacm.pdf metninde: yazma tamponu ve MFENCE. 23 Aralık 2026."
+  },
+  {
+   "alinti": "Orada son teslim zamanı bir doğruluk şartıdır; kaçırılan süre yanlış cevaptır.",
+   "kaynak": "https://en.wikipedia.org/wiki/Real-time_computing",
+   "durum": "yanlis",
+   "bulgu": "Yalnız katı gerçek zamanlı sistem için doğru; yumuşakta sonucun değeri düşer. 23 Aralık 2026."
+  },
+  {
+   "alinti": "yerleşmemiş kavram, yerleşmiş cevapları da yavaşlatır",
+   "kaynak": "https://www.whz.de/fileadmin/lehre/hochschuldidaktik/docs/dunloskiimprovingstudentlearning.pdf",
+   "durum": "dogrulanamadi",
+   "bulgu": "Bunu ölçen bir kaynak bulunmadı. Derleme, hemen ardından gelen testte toplu çalışmanın işe yaradığını söylüyor (§9.2d). 23 Aralık 2026."
+  },
+  {
+   "alinti": "Psychological Science, cilt 17, sayı 3, 2006, s. 249–255",
+   "kaynak": "https://api.crossref.org/works/10.1111/j.1467-9280.2006.01693.x",
+   "durum": "dogrulandi",
+   "bulgu": "Cilt, sayı ve sayfalar tutuyor; Cepeda (19/11, 1095–1102) ve Dunlosky (14/1, 4–58) künyeleri de Crossref kaydıyla aynı. 23 Aralık 2026."
+  }
+ ],
+ "kaliplar": [
+  {
+   "tur": "giris_hatirlatmasi",
+   "yer": "Kırk bir makalenin sonunda, 1. paragraf",
+   "alinti": "Mantıkla başladık, ispatla devam ettik, veri yapılarının maliyetini saydık",
+   "karar": "Çıksın; yazı deneyin sayılarıyla başlasın.",
+   "neden": "Seriyi bitiren okura gördüklerini sayıyor. Deney daha iyi bir açılış: dört katı kadar okuyan grup bir hafta sonra geride kalıyor."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Kırk bir makalenin sonunda, 2. paragraf",
+   "alinti": "Bir harita veriyor, o haritayı nasıl dolduracağını söylüyor, seri boyunca bilinçli olarak açık bıraktığım birkaç borcu ödüyor",
+   "karar": "Çıksın; iki paragraf da gidince bölümün başlığı kalkar.",
+   "neden": "Bölüm sırasını okuyor. “Yeni konu öğretmiyor” da doğru değil: devre derinliği, d'nin seçimi ve alt problemi kısıtlama ilk kez burada hesaplanıyor."
+  },
+  {
+   "tur": "yapay_merak",
+   "yer": "Kötü haber: akıcılık bilgiyi ölçmüyor, 1. paragraf",
+   "alinti": "Ölçmeye geçmeden önce ölçü aletinin bozuk olduğunu söylemem gerekiyor.",
+   "karar": "Çıksın.",
+   "neden": "Deneyin göstereceği şeyi önceden duyuruyor. Sonraki cümledeki sayılar aynı işi benzetmesiz yapıyor."
+  },
+  {
+   "tur": "kutu",
+   "yer": "Zayıf nokta haritası, bölüm sonu",
+   "alinti": "Haritayı doldurmadan önce tek bir hücreyi dene",
+   "karar": "Anlatının içine taşınsın: tablonun doldurulmuş örnek hücresi olsun, soru ile cevap arasına “önce kâğıda yaz” girsin.",
+   "neden": "Yazıda gerçek soruyla açılan tek hücre bu, kutuda kalınca örnek olduğu anlaşılmıyor. Cevap sorunun hemen altında durduğu için yoklama da olmuyor."
+  },
+  {
+   "tur": "kutu",
+   "yer": "Kalan zamanı bölmek, bölüm sonu",
+   "alinti": "Son turda ne yapacağını şimdi söyle.",
+   "karar": "Çıksın; son günlerin yeni konuya ayrılmaması son hafta planına geçsin.",
+   "neden": "Cevabı bir önceki paragrafı yineliyor ve içindeki “Temiz sütunlara dokunmam” öğüdü yanlış."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Kalan zamanı bölmek, tablonun altındaki paragraf",
+   "alinti": "Yedi, 35, 70 ve 350 günlük hedef aralıklar için çalışmada sınanan aralar arasında en iyi sonucu",
+   "karar": "Kısalsın: tablonun sayılarını yineleyen cümle çıksın, oranın küçüldüğünü söyleyen cümle kalsın.",
+   "neden": "On altı sayının hepsi hemen üstteki tabloda. Açılan yere hedef aralığın tanımı girsin."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Kalan borçların provası",
+   "alinti": "Bu kapı sayıları benim kendi hesabımdır.",
+   "karar": "Kısalsın: üç hesabın sonunda bir kez söylensin.",
+   "neden": "Kendi hesabını ayırması doğru; ama her hesabın ardından yinelenince akışı kesiyor."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Mülakat günü, 1. paragraf",
+   "alinti": "Teknik hazırlık burada bitiyor. Geriye pratik birkaç şey kalıyor ve hiçbiri sürpriz değil.",
+   "karar": "Çıksın; bölüm ilk kararla başlasın.",
+   "neden": "Okura bir şey kazandırmıyor."
+  },
+  {
+   "tur": "gereksiz_tarihce",
+   "yer": "Dürüst kapanış, 2. paragraf",
+   "alinti": "Seri yazılırken iki birincil kaynağa ulaşamamıştım",
+   "karar": "Çıksın; ders kitaplarına atıf düzeyini anlatan cümleyle birlikte.",
+   "neden": "Yazarın çalışma günlüğü. Üç bilgi de ilgili yazılarda zaten var: 1971 metni ve ad farkı BOUN 31 (satır 38 ve 149), 1983 derlemesi BOUN 39 (satır 116 ve 175)."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Dürüst kapanış, 3. paragraf",
+   "alinti": "Ve en baştaki uyarıyı son kez tekrar edeyim: bu seri bir garanti değildir ve bir soru listesi hiç değildir.",
+   "karar": "Kısalsın: biçimin değiştiğini ve güncel sayfaya bakmayı söyleyen tek cümle kalsın.",
+   "neden": "Uyarı BOUN 1'de aynı sözlerle var (satır 37 ve 143). Burada yeni olan, uyarının haklı çıkması."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Mülakatta nasıl görünür, 2. paragraf",
+   "alinti": "Beş tipik hata var. Kendini tanıdıklıkla ölçmek",
+   "karar": "Liste çıksın; sadeleştirme ve dallanma çarpanı hataları kendi hesaplarının yanına birer cümle olarak taşınsın.",
+   "neden": "İlk ikisi ilk bölümü ve tur tanımını, beşincisi Mülakat günü bölümünü yineliyor."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Mülakatta nasıl görünür, 3. paragraf",
+   "alinti": "İngilizce karşılıklar hazır olmalıdır — ilk beşi çalışma yöntemiyle, kalanı burada ödenen üç borçla ilgilidir",
+   "karar": "Liste çıksın; teknik adların İngilizcesi ilk geçtikleri yerde ayraçla verilsin.",
+   "neden": "Karşılıksız on yedi ad okura bir şey açıklamıyor. İlk beşi sınavda gerekecek terim değil, “optimal substructure” ise yazıda geçmiyor."
+  },
+  {
+   "tur": "sirada_ne_var",
+   "yer": "Sırada ne var",
+   "alinti": "Sıradaki makale yok; seri burada bitiyor. Sıradaki şey bir metin değil, bir tur",
+   "karar": "Başlık kalksın; tek eylem cümlesi Dürüst kapanış'ın sonuna taşınsın: bugün hangi sütundan, hangi soruyla başlanacağı.",
+   "neden": "Sıradaki yazı olmadığı için başlık boş. Yetmiş sekiz kutu sayısı da kutular kalkınca yanlış kalacak."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Dürüst kapanış, 4. paragraf ve Sırada ne var",
+   "alinti": "Geriye kalan şey ilk makalede söylediğimin aynısı: unuttuğun temelleri, savunabileceğin biçimde yeniden kurmak.",
+   "karar": "Kısalsın: iki kapanış cümlesinden biri kalsın.",
+   "neden": "“Savunmayı sen yapacaksın” ile “Bundan sonraki seferleri sen soracaksın” aynı işi iki kez yapıyor."
+  }
+ ],
+ "sekiller": [
+  {
+   "ad": "zayif-nokta-haritasi.svg (Şekil 1 — Beş yetenek ve beş fazın kesiştiği boş öz-değerlendirme haritası)",
+   "ogrettigi": "Eksiğin bir konu değil, konu ile iş türünün kesişimi olduğunu gösteriyor: bir başlığı anlatabilip ispatlayamamak ayrı bir hücre.",
+   "kusur": "Sütunlar sınavın değil serinin bölümleri, bu yüzden programlama, lineer cebir ve sayısal tasarım görünmüyor. Ölçü “altmış saniyede yüksek sesle”, Çöz satırı ise on dakikalık problem istiyor. Savun vurgusunun dayanağı kalktı. Dolu örnek hücre yok."
+  },
+  {
+   "ad": "aralikli-tekrar-takvimi.svg (Şekil 2 — Otuz beş günlük bir aralıklı tekrar takvimi)",
+   "ogrettigi": "Turların boşluklarla ayrıldığını ve hangisinin kaynaktan, hangisinin yazardan geldiğini dolu ve boş daireyle ayırıyor.",
+   "kusur": "8. gün yanlış satırdan okunmuş: sınava 27 gün kalıyor, 35 değil. “İlk okuma” ve “mülakat günü” etiketleri yanlış. Turların işi aynı görünüyor, süreli deneme yok."
+  }
+ ],
+ "iyi_calisan": [
+  "Deneyin tersine dönen sayıları ve 14,2'ye 3,4 okuma. Beklenenin tersini açıklamadan önce gösteriyor; yazının açılışı olabilir.",
+  "En çok okuyanın kendine en çok güvenip en az hatırlaması. Ana fikri tek olguda taşıyor.",
+  "“Haritanın asıl işi bir puan üretmek değil, çalışma sırasını belirlemektir.” Tablonun ne için olduğunu tek cümlede söylüyor.",
+  "Aynı konuya beş ayrı iş sorması. Bir başlığı anlatabilip savunamamak ayrı bir eksik olarak görünür hâle geliyor.",
+  "Dayan satırının tanımı: “verdiğin cevaba kendi itirazını kur ve genişlet”. Karşıda soran biri olmadan da işliyor.",
+  "“Tur, cevap üretmediysen tur değildir” ve öncesindeki “metindeki omurgayla karşılaştır ve işareti güncelle”. Kısa ve uygulanabilir.",
+  "Ölçülen en iyi ara ile eğriden kestirilen aranın tabloda ayrı sütunlarda durması; oranın sabit olmadığının ayrıca söylenmesi.",
+  "Kendi eklediği turları boş daireyle ve metinde açıkça ayırması. “Oran bir çıpadır, bir yasa değil” uyarısı da kalsın.",
+  "2n − 1 kapıdan n kapıya genel hâl ve kapı sayısı ile derinliğin ayrı sayılması. Varsayımı eklenince sınavın sayısal tasarım başlığına iyi bir örnek.",
+  "Artan alt dizide “elde tuttuğun sayı, dizinin son elemanının ne olduğunu söylemez” gerekçesi. Doğal alt problemin neden birleşmediğini doğru yerden açıklıyor.",
+  "Düzeltme notundaki üç değişiklik yeniden denetlendi, üçü de doğru: indirgemenin ters yönü, Cepeda ve arkadaşlarının yöntemi, bir milyon elemanlı ikili heap'in yüksekliği (19). Geri alınmasın.",
+  "İndirgeme sorusunun cevabı: ters yönün yalnız NP'de olmayı gösterdiği. Dokuz sorunun en iyi cevaplananı.",
+  "Kaynakçadaki “resmî süreç bilgisi değişebilir” uyarısı; sayfa gerçekten değişti."
+ ],
+ "ozet_notu": {
+  "cekirdek": [
+   "Temel fikir ilk cümlede: okurken gelen “bunu biliyorum” hissi bilgiyi ölçmez; bildiğini, araya gün girdikten sonra metne bakmadan üretebildiğin cevap gösterir.",
+   "Kanıt ve neden: beş dakika sonra çok okuyanlar önde (%83'e %71), bir hafta sonra geride (%40'a %61), üstelik kendine en çok güvenen onlar. Okurken cevap önündedir, sınavda onu kendin bulman gerekir; yoklamak bu işi çalıştırdığı için hem ölçer hem öğretir.",
+   "Eksik ancak bir yere yazılınca görünür: sınavın başlıkları ile yapılacak iş (anlat, çöz, ispatla, savun, dayan) kesişir. Sütunu olmayan konu eksik görünmez; zorunlu programlama bu seride olmadığı için en iyi örnek. Tablo puan değil çalışma sırası verir.",
+   "Üç sonuca üç iş: hiç üretemediğini önce öğren, takıldığını üretip düzelt, ürettiğini yeniden okuma ama ara ara yeniden sor. Sormayı bırakınca bir haftalık hatırlama yaklaşık %80'den %36'ya düşüyor.",
+   "Ne zaman dönülür: en iyi ara, son çalışmadan sınava kalan süreyle büyür ama oranı küçülür (7 günde 3, 35 günde 8, 350 günde 27 gün). Emin değilsen uzun tarafı seç, çünkü fazla kısa ara fazla uzun aradan pahalıdır (bu cümle gövdede yok, önce oraya eklenmeli). Sınav günü belliyse ilk dönüş eksiği düzeltecek kadar erken, sonuncu sınava yakın olur.",
+   "Çözme ve ispatta aynı soruyu hatırlamak yetmez: aynı konudan yeni soru, başlıklar karışık. Sınavda hangi yöntemin gerektiğini de sen seçersin."
+  ],
+  "ornek": "Roediger ve Karpicke'nin iki grubu: biri metni dört dönem okuyor (yaklaşık 14 kez), öteki bir dönem okuyup üç dönem hatırladığını yazıyor (yaklaşık 3 kez). Beş dakika sonra %83'e %71, bir hafta sonra %40'a %61. 83 ve 71 bugün tam metinde yok; özete girmeden önce gövdeye eklenmeli. Tablonun kullanımını göstermek için yanına tek bir hücre yeter: “kilit mi, semafor mu?” sorusunu ertesi gün, kapalı metinle kâğıda yazmak.",
+  "sinir": "Deneyler kısa metinler, olgular ve kelime çiftleriyle yapıldı; ispat kurmaya ya da kod yazmaya aynı ölçüde aktarılacağı gösterilmedi. Sınav dakikalar ya da saatler sonraysa yeniden okumak öne geçebilir. Hiç öğrenilmemiş konuda yoklama işe yaramaz, önce öğrenmek gerekir. Ara sayıları iki çalışma oturumu içindir; çok tur için takvim yazarın önerisidir. Bölüm örnek soru, puan dağılımı ve sınavın dilini yayımlamıyor; konu listesi değişirse tablonun sütunları da değişir.",
+  "sonrakine_birak": "Sıradaki yazı yok, seri burada bitiyor; saklanacak bir cevap da yok. Sınavın soru dağılımı ve serinin kapsamı BOUN 1'e, cevabın iddia, koşul, neden ve bozulduğu yer parçaları BOUN 40'a ait; burada tek cümleyle hatırlatılır. Üç teknik hesap (kapı sayısı, d-yollu heap, artan alt dizi) özeti dağıtmasın; en çok biri hücre örneği olarak girsin."
+ },
+ "engeller": [
+  "Cepeda ve arkadaşlarının Şekil 3'ündeki değerler makalede sayı olarak yok; PDF'e gömülü resimden okundu. %29 ve %61 bu yüzden yaklaşık.",
+  "CMPE101 izlencesinin haftalık planı boş; CMPE322 izlencesi yalnız yedi konu başlığı veriyor. İki dersin ayrıntılı kapsamı bilinmiyor.",
+  "Bölüm örnek soru, başlık başına soru sayısı, puan dağılımı ve sınavın dilini yayımlamıyor. Soru başına yaklaşık 26 dakika, eşit bölme varsayan bir hesap.",
+  "Karışık sırayla çalışma ve Bahrick 1979 bulguları Dunlosky ve arkadaşlarının derlemesinden aktarıldı; özgün makaleler açılmadı. 1983 tarihli ACID derlemesi de açılmadı, yalnız BOUN 39'un kaynakçasında olduğu görüldü."
+ ]
+}

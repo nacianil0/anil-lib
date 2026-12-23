@@ -1,0 +1,179 @@
+{
+ "seri": "boun",
+ "sira": 2,
+ "slug": "onermeler-ve-niceleyiciler-mantigin-dili",
+ "fikir": "Bir iddianın doğru mu yanlış mı olduğu ancak koşulu, hangi nesnelerden söz ettiği ve “her” ile “en az bir”in sırası yazıldığında belli olur; bunlar yazılınca iddiayı neyin kuracağı (tanık) ve neyin yıkacağı (karşı örnek) da ortaya çıkar.",
+ "gecersiz_kilan": "Cümle iki değerli değilse (“çoğunlukla”, “yaklaşık”, “yüksek olasılıkla”) ya da öncüllerden biri yanlışsa mantığın biçimi sonucu garanti etmez: geçerli bir çıkarım yanlış öncülden yanlış sonuca götürebilir.",
+ "soru": "Bir iddianın sınanabilmesi için cümlede neler yazılmalı; o iddiayı ne doğrular, ne yıkar?",
+ "cevap": "Koşul, üzerinde konuşulan küme ve “her” ya da “en az bir” sözü sırasıyla yazılmalı. “p ise q” yalnız p doğru, q yanlışken bozulur; “her”i koşulu sağlayıp sonucu bozan tek bir eleman yıkar, “en az bir”i tek bir tanık kurar. Tanığın her eleman için ayrı mı, hepsi için bir kez mi seçildiği iki ayrı iddiadır.",
+ "terimler": [
+  {
+   "terim": "önerme (proposition)",
+   "is": "Doğru ya da yanlış olan cümleyi emirden, sorudan ve değişkeni açıkta kalmış ifadeden ayırır; tartışılabilecek en küçük iddia budur.",
+   "kritik": true
+  },
+  {
+   "terim": "yüklem (predicate)",
+   "is": "Değişkeni henüz söylenmemiş iddiayı adlandırır; değer verilince ya da niceleyiciyle kapatılınca önermeye dönüşür.",
+   "kritik": true
+  },
+  {
+   "terim": "bağlaç (connective)",
+   "is": "Önermeleri birleştirip doğruluğu parçalarınkinden hesaplanan yeni bir önerme yapar.",
+   "kritik": false
+  },
+  {
+   "terim": "değilleme (negation)",
+   "is": "Bir iddianın yanlış olmasının ne demek olduğunu yazar; karşı örnekte neyin aranacağını bu verir.",
+   "kritik": true
+  },
+  {
+   "terim": "ve (conjunction)",
+   "is": "İki iddianın birlikte doğru olmasını ister.",
+   "kritik": false
+  },
+  {
+   "terim": "kapsayıcı veya (disjunction)",
+   "is": "En az bir iddianın doğru olmasını ister, ikisine birden izin verir.",
+   "kritik": false
+  },
+  {
+   "terim": "dışlayıcı veya, ⊕",
+   "is": "Tam olarak birinin doğru olmasını ister; “çay veya kahve” okuması.",
+   "kritik": false
+  },
+  {
+   "terim": "koşullu önerme (conditional / implication)",
+   "is": "Bir koşul sağlandığında neyin geleceğini söyler; yalnız koşul doğru, sonuç yanlışken bozulur.",
+   "kritik": true
+  },
+  {
+   "terim": "hipotez ve sonuç",
+   "is": "Koşullunun iki parçasını adlandırır; hangisinin varsayıldığını, hangisinin gösterileceğini ayırır.",
+   "kritik": true
+  },
+  {
+   "terim": "çift koşullu (biconditional)",
+   "is": "Koşullu ile karşıtının birlikte doğru olduğunu tek işaretle söyler.",
+   "kritik": false
+  },
+  {
+   "terim": "boş doğruluk (vacuous truth)",
+   "is": "Koşulu sağlayan hiçbir şey yokken cümlenin neden doğru sayıldığını açıklar; boş liste ve henüz başlamamış döngü buna dayanır.",
+   "kritik": true
+  },
+  {
+   "terim": "karşıt (converse)",
+   "is": "Hipotezle sonucun yeri değişmiş cümle; ilk cümleden çıkarılamaz, ayrıca gösterilmesi gerekir.",
+   "kritik": true
+  },
+  {
+   "terim": "ters (inverse)",
+   "is": "İki parçası da değillenmiş cümle; karşıta denktir, ilk cümleye denk değildir.",
+   "kritik": false
+  },
+  {
+   "terim": "karşıt ters (contrapositive)",
+   "is": "Hem değillenmiş hem yer değiştirmiş cümle; ilk cümleyle aynı şeyi söyler, bazen gösterilmesi daha kolaydır.",
+   "kritik": true
+  },
+  {
+   "terim": "totoloji ve çelişki",
+   "is": "Her satırda doğru ve her satırda yanlış önermeleri adlandırır; denkliği “↔'sı totoloji” diye tanımlamaya yarar.",
+   "kritik": false
+  },
+  {
+   "terim": "olumsal önerme (contingency)",
+   "is": "Ne totoloji ne çelişki olan önermeyi adlandırır; serinin başka yazısında kullanılmıyor.",
+   "kritik": false
+  },
+  {
+   "terim": "mantıksal denklik, ≡",
+   "is": "İki biçimin hiçbir satırda ayrılmadığını söyler; birinin yerine öbürünü yazmaya izin verir.",
+   "kritik": true
+  },
+  {
+   "terim": "De Morgan kuralları",
+   "is": "“Ve” ile “veya”nın değillenince birbirine dönüştüğünü söyler; karmaşık koşulu ve “her”i değillemeye yarar.",
+   "kritik": true
+  },
+  {
+   "terim": "çıkarım kuralı ve geçerlilik (rule of inference)",
+   "is": "Öncüller doğruysa sonucun da doğru olduğu kalıpları ayırır; öncüllerin kendisini denetlemez.",
+   "kritik": true
+  },
+  {
+   "terim": "modus ponens",
+   "is": "Koşul sağlandı, öyleyse sonuç da gelir.",
+   "kritik": true
+  },
+  {
+   "terim": "modus tollens",
+   "is": "Sonuç gelmedi, öyleyse koşul da sağlanmamıştır.",
+   "kritik": true
+  },
+  {
+   "terim": "sonucu doğrulama (affirming the consequent)",
+   "is": "Sonucu görüp koşulu kesinleştirme hatasını adlandırır; belirtiden nedene atlamak budur.",
+   "kritik": true
+  },
+  {
+   "terim": "evrensel niceleyici, ∀",
+   "is": "İddiayı kümenin her elemanı için kurar; tek karşı örnekle yıkılır.",
+   "kritik": true
+  },
+  {
+   "terim": "varlıksal niceleyici, ∃",
+   "is": "En az bir elemanın var olduğunu söyler; tek tanıkla kurulur.",
+   "kritik": true
+  },
+  {
+   "terim": "söylem evreni (domain of discourse)",
+   "is": "“Her” ve “en az bir”in hangi nesneler arasında geçtiğini belirler; değişirse doğruluk da değişebilir.",
+   "kritik": true
+  },
+  {
+   "terim": "karşı örnek",
+   "is": "Koşulu sağlayıp sonucu bozan, böylece bir “her” cümlesini tek başına yıkan eleman.",
+   "kritik": true
+  },
+  {
+   "terim": "tanık",
+   "is": "“En az bir” cümlesini tek başına doğru yapan eleman.",
+   "kritik": true
+  }
+ ],
+ "dayandigi_terimler": [
+  {
+   "terim": "hash tablosu",
+   "nerede": "acilmamis (BOUN 1'de örnek olarak anılıyor, BOUN 14'te kuruluyor)"
+  },
+  {
+   "terim": "uniform dağılım, yük faktörü",
+   "nerede": "acilmamis (ikisi de BOUN 14'te; olasılıktaki düzgün dağılım BOUN 36'da)"
+  },
+  {
+   "terim": "sabit zaman, ortalama durum, en kötü durum",
+   "nerede": "acilmamis (BOUN 9)"
+  },
+  {
+   "terim": "Big-O tanımı, c sabiti ve n₀ eşiği",
+   "nerede": "acilmamis (sezgisi BOUN 9'da, tanımı BOUN 17'de)"
+  },
+  {
+   "terim": "asimptotik analiz",
+   "nerede": "acilmamis (BOUN 17)"
+  },
+  {
+   "terim": "döngü değişmezi",
+   "nerede": "acilmamis (BOUN 19)"
+  },
+  {
+   "terim": "serbest değişken, değişkeni bağlamak",
+   "nerede": "acilmamis (seride ilk kez burada geçiyor, burada açılmalı)"
+  }
+ ],
+ "ozet_notu": {
+  "sonrakine_birak": "Bir iddianın doğru olduğunun nasıl gösterileceği: doğrudan ispat, karşıt tersiyle ve çelişkiyle ispat, tekniğin seçimi, “n² çiftse n çifttir” (BOUN 3). Bir “her n” cümlesinin tümevarımla kapatılması (BOUN 4). Big-O tanımı ve c ile n₀'ın seçimi (BOUN 17). Döngü değişmezinin adı ve üç adımı (BOUN 19). Hash tablosunda düzgün dağılım varsayımının ne zaman tutmadığı (BOUN 14). Durma probleminin ispatı (BOUN 25)."
+ }
+}

@@ -1,0 +1,61 @@
+{
+ "seri": "boun",
+ "sira": 2,
+ "slug": "onermeler-ve-niceleyiciler-mantigin-dili",
+ "fikir": "Bir iddiaya doğru ya da yanlış denebilmesi için koşulu, hangi nesnelerden söz ettiği ve “her” ile “en az bir”in sırası yazılmış olmalı; bunlar yazılınca onu neyin kuracağı ve neyin yıkacağı da belli olur.",
+ "gecersiz_kilan": "Öncüllerden biri yanlışsa ya da cümle “genelde” gibi bir oran söylüyorsa mantığın biçimi sonucu garanti etmez.",
+ "dusen_iddialar": [
+  "Yanlış cevaptan daha sık başa bela olan belirsiz cevaptır",
+  "Mülakatta en sık yapılan mantık hatası",
+  "Hata ayıklarken en pahalı yanılgılardan biri",
+  "Türkçe “veya” çoğu zaman dışlayıcıdır",
+  "Bu konuda en sık dört hata",
+  "Anne örneği"
+ ],
+ "dogrulanan_iddialar": [
+  {
+   "iddia": "Every American has a dream cümlesi iki okumalı",
+   "kaynak": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf"
+  },
+  {
+   "iddia": "Euler'in sanısı (yılı kaynaklarda 1769 ve 1778 diye ayrışıyor, metinde “18. yüzyılda”); ilk karşı örnek Elkies 1986, 95800/217519/414560/422481 çözümü Frye 1988",
+   "kaynak": "https://en.wikipedia.org/wiki/Euler%27s_sum_of_powers_conjecture"
+  },
+  {
+   "iddia": "Goldbach sanısı ispatlanmadı",
+   "kaynak": "https://en.wikipedia.org/wiki/Goldbach%27s_conjecture"
+  },
+  {
+   "iddia": "Cuckoo hashing en kötü durumda sabit arama",
+   "kaynak": "https://www.brics.dk/RS/01/32/index.html"
+  },
+  {
+   "iddia": "all boş dizide True",
+   "kaynak": "https://docs.python.org/3/library/functions.html"
+  },
+  {
+   "iddia": "Doktorada sözlü bilim sınavı var",
+   "kaynak": "https://cmpe.bogazici.edu.tr/graduate/phd-program/"
+  }
+ ],
+ "baska_yazi": [
+  {
+   "yazi": "3",
+   "alinti": "her ispat tekniği aslında bir mantıksal denkliğin kullanımıdır",
+   "oneri": "Doğrudan ispat ve tümevarım için doğru değil; karşıt tersi, çelişki ve karşı örnekle sınırlansın."
+  },
+  {
+   "yazi": "17",
+   "alinti": "“her/bazı” tuzaklarını konuşurken kurduğumuz kural",
+   "oneri": "Bu yazıda artık “sıra iddianın gücünü değiştirir” ve c = n örneği var; gönderme buna uysun."
+  }
+ ],
+ "revizyon": {
+  "gerekli": true,
+  "not": "Yanlış iki örnek (herkesin annesi, “her öğrenci bir dil biliyor”) çıktı; niceleyici sırası anlamı tersine çevirmez, iddianın gücünü değiştirir. Koşullu tablosunun nedeni eklendi.",
+  "eski_tarih": "",
+  "eski_not": ""
+ },
+ "not": "Koşullu tablosunun nedeni, ok ile niceleyici köprüsü ve iç içe değilleme eklendi; Türkçe kapsam iddiası, anne örneği ve “her ispat bir denklik” düzeldi. MCS, Baykuş özeti, Pagh–Rodler ve Python belgesi açıldı. Rosen kaynakçadan çıktı: metni açılamadı ve yazı ona dayanmıyor.",
+ "engeller": []
+}

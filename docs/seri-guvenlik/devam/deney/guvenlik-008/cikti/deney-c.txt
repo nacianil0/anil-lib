@@ -1,0 +1,31 @@
+başlangıç: a=8023fd7 fatura: KDV satırını oran bazında göster | b=a578de5 fatura: KDV için test | uzak=a578de5 fatura: KDV için test
+=== C1 yalnız --force-if-includes (kira yok), getirmeden sonra
+ ! [rejected]        feature/fatura-kdv-oran -> feature/fatura-kdv-oran (non-fast-forward)
+çıkış 1; uzak: a578de5 fatura: KDV için test
+=== C2 --force --force-if-includes, getirmeden sonra
+ + a578de5...8023fd7 feature/fatura-kdv-oran -> feature/fatura-kdv-oran (forced update)
+çıkış 0; uzak: 8023fd7 fatura: KDV satırını oran bazında göster
+=== C3 push.useForceIfIncludes=true + --force
+ + a578de5...8023fd7 feature/fatura-kdv-oran -> feature/fatura-kdv-oran (forced update)
+çıkış 0; uzak: 8023fd7 fatura: KDV satırını oran bazında göster
+=== C4 push.useForceIfIncludes=true + --force-with-lease
+ ! [rejected]        feature/fatura-kdv-oran -> feature/fatura-kdv-oran (remote ref updated since checkout)
+çıkış 1; uzak: a578de5 fatura: KDV için test
+=== C5 açık beklenen değer: --force-with-lease=dal:b2dff87, getirmeden sonra
+ ! [rejected]        feature/fatura-kdv-oran -> feature/fatura-kdv-oran (stale info)
+çıkış 1; uzak: a578de5 fatura: KDV için test
+=== C6 getirmeden ÖNCE düz --force: a'nın günlüğünde düşen commit var mı
+ + a578de5...8023fd7 feature/fatura-kdv-oran -> feature/fatura-kdv-oran (forced update)
+uzak: 8023fd7 fatura: KDV satırını oran bazında göster
+8023fd7 refs/remotes/origin/feature/fatura-kdv-oran@{0}: update by push
+b2dff87 refs/remotes/origin/feature/fatura-kdv-oran@{1}: update by push
+fatal: Not a valid object name a578de5
+cat-file çıkış: 128
+--- b'nin klonu hâlâ taşıyor: a578de5 fatura: KDV için test
+=== C7 b'nin commit'i bir kez alınıp sonra düşürülürse (kira ve içerme birlikte)
+a578de5 fatura: KDV için test
+b2dff87 fatura: KDV'yi oran bazında göster
+ + a578de5...e31963f feature/fatura-kdv-oran -> feature/fatura-kdv-oran (forced update)
+çıkış 0; uzak: e31963f fatura: KDV satırı, mesaj düzeltmesi
+uzak dalda test dosyası: fatura/pdf.ts 
+BITTI

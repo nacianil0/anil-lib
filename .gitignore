@@ -36,3 +36,6 @@ coverage/
 !.vscode/tasks.json
 *.swp
 *~
+
+# Python ara dosyaları (tools/series/ozet-akisi)
+__pycache__/

@@ -1,0 +1,15 @@
+=== L1 blok 2'den sonra: ORIG_HEAD=ac8d84d · HEAD@{3}=8820cfa
+reset --keep HEAD@{3} çıkış 0 · uç: 8820cfa belge: KDV notu
+geri: ac8d84d fatura: PDF şablonu ve KDV satırı
+=== L2 blok 7, yorum kabuğa argüman olarak giderse (zsh'nin varsayılanı; burada elle canlandırıldı)
+ ! [rejected]        feature/fatura-kdv-oran -> feature/fatura-kdv-oran (stale info)
+fatal: '#' does not appear to be a git repository
+fatal: Could not read from remote repository.
+
+Please make sure you have the correct access rights
+and the repository exists.
+getirme çıkış 128
+ ! [rejected]        feature/fatura-kdv-oran -> feature/fatura-kdv-oran (stale info)
+ ! [rejected]        feature/fatura-kdv-oran -> feature/fatura-kdv-oran (stale info)
+uzak: a578de5 fatura: KDV için test
+BITTI

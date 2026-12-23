@@ -1,0 +1,847 @@
+{
+ "seri": "boun",
+ "sira": 40,
+ "slug": "sozlu-anlatim-provasi-tahta-takip-sorusu-arastirma-yonu",
+ "fikir": "Teknik bir iddia, ancak hangi koşulda doğru olduğu, neden doğru olduğu ve koşul kalkınca ne olduğu yazıldığında tamdır; koşulsuz cümle, yanlış olduğu durumu da söylemiş olur.",
+ "gecersiz_kilan": "Soru koşula bağlı bir iddia değil de bir ispat, çalışan kod ya da adım adım bir süreç istiyorsa, ya da iddia koşulsuz bir teoremse, dört parçayı doldurmaya çalışmak cevabı iyileştirmez.",
+ "soru": "Bir teknik soruya verilen cevap ne zaman tamdır, hangi parçası eksik kalınca yanlış olur?",
+ "cevap": "İddianın yanında hangi durum, hangi model ve hangi varsayım için doğru olduğu, neden doğru olduğu ve bu koşul kalkınca ne olduğu yazılıysa tamdır. En sık eksik kalan koşuldur; onsuz cümle, kendisini çürüten durumu da kapsar.",
+ "terimler": [
+  {
+   "terim": "iddia",
+   "is": "Sorunun cevabını tek cümlede söyler; ötekiler onun ne zaman ve neden doğru olduğunu ekler.",
+   "kritik": true
+  },
+  {
+   "terim": "koşul (durum, model, varsayım)",
+   "is": "İddianın hangi girdiler, hangi hesap modeli ve hangi varsayım için doğru olduğunu sınırlar; yazılmazsa cümle yanlış olduğu durumu da kapsar.",
+   "kritik": true
+  },
+  {
+   "terim": "mekanizma",
+   "is": "Sonucun nereden geldiğini gösterir: “logaritmik” yerine “her adımda aralık yarıya iniyor”.",
+   "kritik": true
+  },
+  {
+   "terim": "bozulma noktası",
+   "is": "Koşul kalkınca hangi girdide ne olduğunu söyler; koşuldan türetilir.",
+   "kritik": true
+  },
+  {
+   "terim": "maliyet cevabının sırası",
+   "is": "n'nin ne olduğu, işin kaç kez yapıldığı, sınıf ve durum, bellek; atlanan satırı görünür kılar.",
+   "kritik": false
+  },
+  {
+   "terim": "doğruluk cevabının sırası",
+   "is": "Değişmez, üç adım ve ayrıca durma ispatı; yalnız döngülü algoritmalar için.",
+   "kritik": false
+  },
+  {
+   "terim": "bilmediğini söyleme üçlüsü (sınırı adlandır, komşu bildiğini ver, yolu göster)",
+   "is": "Doğru bildiğini uydurulmuş kısımdan ayırır; BOUN 41 aynı adlarla kullanıyor.",
+   "kritik": false
+  },
+  {
+   "terim": "tahtanın dört bölgesi",
+   "is": "Tanım, sayım, küçük örnek ve bozulma noktasını ayrı ayrı yazdırır; bugün cevap taslağı olarak işe yarar.",
+   "kritik": false
+  }
+ ],
+ "dayandigi_terimler": [
+  {
+   "terim": "tanım, sınır durumu, takas zinciri ve omurga",
+   "nerede": "BOUN 1"
+  },
+  {
+   "terim": "“her” ile “bazı”, evrensel iddia",
+   "nerede": "BOUN 2"
+  },
+  {
+   "terim": "karşı örnek",
+   "nerede": "BOUN 3"
+  },
+  {
+   "terim": "RAM modeli; en kötü ve ortalama durum; O gösterimi",
+   "nerede": "BOUN 9 (Θ ile O ayrımı BOUN 17)"
+  },
+  {
+   "terim": "amortize maliyet",
+   "nerede": "BOUN 10"
+  },
+  {
+   "terim": "arama ağacı değişmezi, yükseklik",
+   "nerede": "BOUN 11"
+  },
+  {
+   "terim": "dış bellek modeli",
+   "nerede": "BOUN 12"
+  },
+  {
+   "terim": "karşılaştırma modeli; kova, zincirleme, yük faktörü; düşman girdi",
+   "nerede": "BOUN 14 (yük faktörü daha önce BOUN 2'de tanımsız geçiyor)"
+  },
+  {
+   "terim": "birleştirmeli sıralama, yerinde çalışma, karşılaştırmalı alt sınır",
+   "nerede": "BOUN 15 (sıkı hâli BOUN 24)"
+  },
+  {
+   "terim": "özyineleme ağacı",
+   "nerede": "BOUN 15 (yöntem olarak BOUN 18)"
+  },
+  {
+   "terim": "döngü değişmezi, başlatma, koruma, sonuçlanma, kısmi doğruluk, sonlanma",
+   "nerede": "BOUN 19"
+  },
+  {
+   "terim": "negatif olmayan ağırlık varsayımı",
+   "nerede": "BOUN 23"
+  },
+  {
+   "terim": "beklenen zaman",
+   "nerede": "BOUN 24 (beklenen değerin tanımı BOUN 36)"
+  },
+  {
+   "terim": "önkesmeli çizelgeleyici",
+   "nerede": "BOUN 28"
+  },
+  {
+   "terim": "örneklem uzayı",
+   "nerede": "BOUN 36"
+  },
+  {
+   "terim": "önbellek satırı, erişim deseni",
+   "nerede": "BOUN 37"
+  },
+  {
+   "terim": "yığın, heap ve sayfa düzeyinde bellek yönetimi",
+   "nerede": "BOUN 38"
+  },
+  {
+   "terim": "sözde kod",
+   "nerede": "acilmamis (seride yalnız BOUN 23 ve 32'nin kaynakça maddelerinde geçiyor)"
+  }
+ ],
+ "gonderme_yapanlar": [
+  {
+   "yazi": "1",
+   "ne_ariyor": "“Anlatım ve tahta kullanımının ayrıntısı serinin sonundaki sözlü anlatım provası makalesinde” diyor; Faz E listesinde de adıyla sayıyor.",
+   "korunacak_yer": "Omurganın dört parçası: dört ad ve sıraları. Tahta bölümü cevap taslağına dönerse BOUN 1'in cümlesi ve yazının adı da birlikte düzelsin."
+  },
+  {
+   "yazi": "39",
+   "ne_ariyor": "Kapanışında dört şey söz veriyor: altmış-doksan saniyelik cevabın omurgası, takip sorusunda genişletme, tahtaya ne çizileceği ve “araştırma yönün ne?” sorusuna hazırlık. Aynı paragraf serinin ölçütünü “sözlü bir savunma” diye veriyor, bu da eskimiş.",
+   "korunacak_yer": "Omurganın dört parçası ve koşulu kaldırarak genişletme. Araştırma yönü bölümü çıkarsa BOUN 39'un geçiş cümlesi de değişmeli."
+  },
+  {
+   "yazi": "41",
+   "ne_ariyor": "“bilmediğin yere geldiğinde geçen makaledeki üçlüyü kullan: sınırı adlandır, komşu bildiğini ver, nasıl bakacağını söyle”; girişinde de “geçen makalede bunların nasıl anlatılacağını konuştuk”.",
+   "korunacak_yer": "Bilmediğini söylemenin iyi biçimi: üç adımın adı ve sırası."
+  }
+ ],
+ "gondermeler": [
+  {
+   "hedef": "37 (Bilgisayar Organizasyonu; metinde “Bellek hiyerarşisi makalesi”)",
+   "ne_ariyor": "Aynı sayıda işlem yapan iki döngü arasında veri gezinmesinden doğan büyük fark",
+   "hedefte": "kismen",
+   "not": "Bu adda bir yazı yok, konu BOUN 37'nin bir bölümü. Orada aynı komut sayılı üç senaryo var; iki dolaşmanın sayılarla karşılaştırması BOUN 38'de (17.812.500 ve 240.000.000 çevrim)."
+  },
+  {
+   "hedef": "38 (C ve Bellek)",
+   "ne_ariyor": "Yığında derleyici, heap'te programcı, sayfa düzeyinde çekirdek ayrımı",
+   "hedefte": "var",
+   "not": "Satır 155, neredeyse aynı cümlelerle ve C bağlamında."
+  },
+  {
+   "hedef": "1 (Bilimsel Mülakat)",
+   "ne_ariyor": "Serinin baştan beri kullandığı tanım, sınır durumu, takas zinciri",
+   "hedefte": "var",
+   "not": "Satır 107–109. Oradaki örnek de aynı hash cümlesi."
+  },
+  {
+   "hedef": "1–39'daki “Sesli anlat” kutuları",
+   "ne_ariyor": "Yetmişi aşkın omurganın hepsinin aynı dört parçadan oluşması",
+   "hedefte": "kismen",
+   "not": "73 omurga var; ispat, süreç ve tanım soruları bu kalıpta değil (BOUN 3, 5, 6, 7, 8, 18, 26, 33)."
+  },
+  {
+   "hedef": "15 (Sıralama)",
+   "ne_ariyor": "Birleştirmeli sıralamanın maliyeti, ek dizisi ve alt sınırla ilişkisi",
+   "hedefte": "kismen",
+   "not": "Maliyet ve ek dizi var. BOUN 15 yerinde birleştirmenin mümkün olduğunu söylüyor, bu yazı mümkün olmadığını."
+  },
+  {
+   "hedef": "19 (Doğruluk)",
+   "ne_ariyor": "Değişmezin üç adımı ve sonlanmanın ayrıca ispatı",
+   "hedefte": "var",
+   "not": "BOUN 19 sonucu çıkış koşuluyla birlikte kuruyor; bu yazı o koşulu düşürmüş."
+  },
+  {
+   "hedef": "14 (Hashing)",
+   "ne_ariyor": "Hash aramasının ortalama sabit olması ve en kötü durumu",
+   "hedefte": "var",
+   "not": "BOUN 14 yük faktörünün sabit tutulmasını da istiyor; bu yazının örnek cevabında yok."
+  },
+  {
+   "hedef": "41 (Kapanış)",
+   "ne_ariyor": "Öz-değerlendirme matrisi, aralıklı tekrar takvimi, mülakat günü protokolü, açık borçlar",
+   "hedefte": "var",
+   "not": "Dördü de başlık olarak var. “Mülakat günü” bölümü eskidi."
+  }
+ ],
+ "bosluklar": [
+  {
+   "tur": "eskimis_iddia",
+   "onem": "yuksek",
+   "yer": "Konu bitti, sıra anlatmada, 1. paragraf",
+   "alinti": "seni değerlendirecek olan şey yazılı bir sınav değil; en az iki öğretim üyesinin ofisinde, her birinde on ya da on beş dakika içinde söylediğin cümleler",
+   "sorun": "Bugün tersi doğru: yüksek lisans adayını yazılı bir sınav değerlendiriyor, görüşme kalktı. Yazının süreleri, tahtası, takip sorusu ve araştırma yönü bölümü bu cümleye yaslanıyor; yalnız cümleyi değiştirmek yetmez.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026): “All applicants are required to take the written scientific examination.” Sayfada “interview” sözcüğü hiç geçmiyor. Değişiklik 15 Aralık 2026 tarihli (https://github.com/bouncmpe/bouncmpe.github.io/commit/e78c64516db3b0e5b5e2afd0338f6db95f1f70ba); aynı işlem 10–15 dakikalık görüşme metnini siliyor. Yazı yazıldığında doğruydu: 11 Ağustos 2026 arşivinde o metin duruyor (http://web.archive.org/web/20260811174315/https://cmpe.bogazici.edu.tr/graduate/ms-program/).",
+   "oneri": "Girişi aynı soruya yazılmış iki cevapla aç: “Hash tablosunda arama sabit zamandır” ve onun koşullu hâli. Ardından nedenini ver: kâğıdı okuyan kişi ne demek istediğini soramaz, yazmadığın koşul onun için yoktur. Sınavın biçimi tek cümleyle geçsin, ayrıntısı BOUN 1'de kalsın. Doktora için bir yan cümle yeter: orada yazılıyı geçen sözlüye girer."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "yuksek",
+   "yer": "Omurganın dört parçası, “İki: koşul”",
+   "alinti": "Koşulsuz iddia, mülakatçının ikinci sorusunu davet eden şeydir.",
+   "sorun": "Yazının en önemli parçasının tek gerekçesi bu cümle ve gerekçe dışarıdan geliyor: koşul, biri soracağı için gerekli sanılıyor. Soran kişi kalkınca koşul yazmanın nedeni de kalkıyor. Asıl neden mantıkta: koşulsuz cümle “her durumda” demektir, yanlış olduğu durumu da kapsar ve tek bir örnek onu çürütür.",
+   "kanit": "BOUN 3, satır 31: “tek bir karşı örnek, evrensel bir iddiayı tamamen yıkar”. Hash cümlesinde denedim: anahtarlar düzgün ve bağımsız dağılırken bile, kova sayısı 1.024'te tutulup 1.024.000 kayıt eklenince kayıtlı bir anahtar için ortalama 501, olmayan için 1.000 öğeye bakılıyor. “Arama sabit zamandır” bu tabloyu da kapsadığı için yanlış.",
+   "oneri": "Dört parçadan önce nedeni ver: “Koşulsuz bir cümle, yanlış olduğu durumu da kapsar. ‘Arama sabit zamandır’ dediğinde bunu bütün anahtarların aynı kovaya düştüğü tablo için de söylemiş olursun.” Sonra parçaların işi sırayla çıksın: iddia ne olduğunu, koşul ne zaman doğru olduğunu, mekanizma neden doğru olduğunu, bozulma noktası koşul kalkınca ne olduğunu söyler."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "yuksek",
+   "yer": "Omurganın dört parçası, 1. paragraf (kısa tanıtım da aynı iddiayı yineliyor)",
+   "alinti": "yetmişi aşkın omurganın hepsi aynı dört parçadan oluşuyor",
+   "sorun": "Sayı doğru, “hepsi” yanlış. Kalıp yalnız koşula bağlı bir iddia isteyen sorulara uyuyor: “neden hızlı”, “hangisini seçersin”. “İspatla”, “adım adım ne olur” ya da “farkı örnekle göster” diyen soruların cevabında bozulma noktası yok. Bunu genel yasa diye öğrenen okur, √2 ispatının sonuna da bir bozulma noktası arar.",
+   "kanit": "BOUN 1–39'daki 73 omurganın hepsini okudum. BOUN 3'ün √2 ispatı “Çelişki varsayımı düşürür” diye biter. BOUN 26'nın sistem çağrısı ve BOUN 33'ün sayfa hatası omurgaları art arda adımlardır. BOUN 18'in yineleme çözümü bir hesaptır. BOUN 5, 6, 7 ve 8'in ilk kutuları tanım ve örnektir. Hiçbirinde iddianın çöktüğü yer yazmıyor.",
+   "oneri": "Kalıbın sınırını yazının kendisi söylesin, biçimi sorunun fiili belirlesin. Dört satırlık bir tablo yeter. “Neden, ne kadar sürer, hangisini seçersin”: iddia, koşul, neden, bozulduğu yer. “İspatla”: varsayım, adımlar, varılan sonuç. “Çöz, izle”: ara adımlar ve sonucun denetimi. “Yaz”: çalışan kod, değişmez, maliyet, sınır girdisi."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "yuksek",
+   "yer": "Omurganın dört parçası, “İyi cevap” ve ardındaki paragraf",
+   "alinti": "karşılaştırma zinciri yalnızca çakışanlar arasında yürür; beklenen zincir uzunluğu yük faktörüne eşittir … Dört parça da yerinde.",
+   "sorun": "Yazının örnek cevabı, öğretmek istediği şeyi atlıyor. “Sabit zamanlıdır” diyor, sonra zincirin yük faktörü kadar olduğunu söylüyor; yük faktörünün sabit tutulduğu, yani tablonun kayıtlarla birlikte büyütüldüğü yazmıyor. Bu koşul olmadan ilk cümle, düzgün ve bağımsız dağılımda bile yanlış. Hangi tablodan söz edildiği de (zincirleme) söylenmiyor. Son cümlede düşmanın işi için gereken şart eksik: kovanın nasıl hesaplandığını bilmesi.",
+   "kanit": "Zincirlemeyi çalıştırdım, dağılım hep düzgün ve bağımsız. Kova sayısı 1.024'te kalınca kayıtlı bir anahtarı bulmak için bakılan öğe: 1.024 kayıtta 1,5; 10.240'ta 6; 102.400'de 51; 1.024.000'de 501. Kova sayısı kayıt sayısıyla büyüyünce dört boyda da 1,5. BOUN 14 “yük faktörünü hiç anmamak”ı sık yapılan hata sayıyor ve “m'yi n ile aynı mertebede tuttuğun sürece α sabit kalır” diyor; BOUN 2 aynı cümleyi “yük faktörü sabit tutulduğunda” koşuluyla veriyor. Düşman için BOUN 14: “senin hangi h'yi seçtiğini bilmediği sürece beklenen maliyet sabittir”.",
+   "oneri": "Cevabı şöyle kur (71 sözcük, eskisi 67): “Zincirlemeli bir hash tablosunda arama ortalama sabit adım sürer; iki koşulla: anahtarlar kovalara düzgün ve bağımsız dağılıyor, tablo da kayıt sayısıyla birlikte büyütülüyor. Neden: anahtardan kovanın numarası hesaplanır ve yalnız o kovadaki zincire bakılır; zincirin beklenen boyu kayıt sayısının kova sayısına oranıdır, tablo büyütüldükçe bu oran sabit kalır. Tablo büyütülmezse zincir kayıt sayısıyla uzar. Bütün anahtarlar aynı kovaya düşerse hepsine tek tek bakılır; hash fonksiyonunu bilen biri böyle anahtarları bilerek üretebilir.” Zayıf cevap aynen kalsın; ikisinin farkı parça parça gösterilsin."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "yuksek",
+   "yer": "İki sabit sıra, birleştirmeli sıralama örneği",
+   "alinti": "Bellek tarafı: birleştirme yerinde yapılamıyor, Θ(n) ek dizi gerekiyor",
+   "sorun": "“Yapılamıyor” yanlış. Ek diziyi isteyen, birleştirmenin kendisi değil, alışılmış yazılışı. Ek dizi olmadan birleştirme vardır; kodu karmaşık olduğu için seçilmez. Cümle ezberlenecek örnek cevabın içinde duruyor ve serinin kendi sıralama yazısıyla çelişiyor.",
+   "kanit": "BOUN 15: “Yerinde birleştirme yapan çözümler vardır ama dikkate değer ölçüde karmaşıktır.” Huang ve Langston 1988, özet (https://doi.org/10.1145/42392.42403): “linear-time algorithm for merging two sorted lists in a fixed amount of additional space”. Go'nun kararlı sıralaması yerinde birleştirir (https://github.com/golang/go/blob/master/src/sort/zsortinterface.go, symMerge). Aynı yöntemi yazıp çalıştırdım: 20.000 kayıt ek dizi olmadan doğru ve kararlı sıralandı. Bağlı listede ek dizi zaten gerekmez (https://algs4.cs.princeton.edu/22mergesort/, “it uses no extra space”).",
+   "oneri": "“Alışılmış birleştirme Θ(n) ek dizi kullanır; ek dizisiz birleştirme de vardır ama kodu karmaşıktır.” Bozulma cümlesi olarak da şu eklensin: “Bellek darsa heapsort aynı garantiyi yerinde verir.” Heapsort'un bu özelliği BOUN 15'te var."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "yuksek",
+   "yer": "Mülakatta nasıl görünür, 2. paragraf, “Modelini söylememek”",
+   "alinti": "\"sıralama n log n'in altına inemez\" eksiktir, \"karşılaştırma modelinde\" tamdır",
+   "sorun": "Eksik koşulu öğretirken bir koşul daha düşürüyor. Karşılaştırma modelinde de sınır en kötü durum ve ortalama içindir; tek tek girdiler daha ucuza sıralanabilir. Cümleyi tam sanan okur, sıralı diziyi n − 1 karşılaştırmada bitiren yöntemi açıklayamaz.",
+   "kanit": "Çalıştırdım: 1.000 elemanlı sıralı dizide eklemeli sıralama 999 karşılaştırma yapıyor, log₂(1000!) ise 8.529. Sedgewick ve Wayne 2.2 (https://algs4.cs.princeton.edu/22mergesort/, erişim 23 Aralık 2026): “No compare-based sorting algorithm can guarantee to sort N items with fewer than lg(N!) ~ N lg N compares.” Aynı eksik BOUN 15'in alt sınır bölümünde de var.",
+   "oneri": "“Karşılaştırarak çalışan hiçbir sıralama, en kötü durumda n log n mertebesinin altında kalacağını garanti edemez” yaz. Örnek, hata listesinden koşul parçasının anlatıldığı yere taşınsın: durum (en kötü) ile model (karşılaştırma) aynı cümlede görünüyor. Yanına koşulsuz hâli çürüten girdi gelsin: sıralı dizi."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "yuksek",
+   "yer": "İki refleks, “Bu kod neden yavaş?”",
+   "alinti": "sorusunun ilk cevabı komut saymak değildir. … Ancak bundan sonra komut sayımına ve karmaşıklığa geçilir.",
+   "sorun": "Dayandığı örneğin koşulu düşmüş: erişim deseni, iki döngü aynı sayıda işlem yaptığında farkı açıklar. İşlem sayıları farklıysa önce büyümeye bakılır. Bu sırayı ezberleyen okur, karesel bir döngünün yavaşlığını önbellekle açıklamaya kalkar. Zorunlu programlama bölümünün bağlandığı CMPE150 izlencesi Python üzerine; orada erişim deseni neredeyse hiç görünmüyor.",
+   "kanit": "Bu makinede ölçtüm. Node 24'te 67 milyon elemanlı matriste aynı toplama satır satır 120 ms, sütun sütun 1.420 ms; burada yazı haklı. Yinelenen değer ararken ise 200.000 değerde sırayla gezen n²/2 karşılaştırma 27,8 saniye, belleğe dağınık erişen yaklaşık n adımlık yöntem 17 ms sürdü. Python 3.14'te 2.000 × 2.000'lik listede satır ve sütun sırası aynı (224 ve 228 ms); 20.000 değerde aynı aramayı liste yerine kümeyle yapmak 2.825 ms'yi 2,8 ms'ye indiriyor. BOUN 37'nin kendi hesabı: 3n² ile 4.800n n = 1.600'de kesişir, “asimptotik sıralama değişmez”. İzlence: https://registration.bogazici.edu.tr/ais/course/9487 (CMPE150, 2026/2027-1).",
+   "oneri": "Sırayı çevir ve koşulunu yaz: “Önce her satırın kaç kez çalıştığını say. İki çözüm aynı mertebedeyse ve fark hâlâ büyükse verinin nasıl gezildiğine bak.” Refleksin kendisi BOUN 37'de var; burada en çok, koşulu düşünce yanlışlaşan bir cümle örneği olarak kalsın."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "yuksek",
+   "yer": "Tahta: altmış saniyede ne yazılır, üç kuraldan ikincisi (altı hatadan “Tahtaya kod yazmak” da aynı öğüt)",
+   "alinti": "İkincisi: kod yazma. Tam bir fonksiyon yazmak iki dakika alır ve o iki dakikada sen konuşmuyorsundur",
+   "sorun": "Bugün bu öğüt zarar verir. Çözülecek altı sorunun üçü zorunlu olarak programlamaya girişten geliyor; orada kod, cevabın kendisi olabilir. “En fazla üç satırlık, dil bağımsız sözde kod” yazan aday, kod istenen bir soruyu yarım bırakır. İki dakika ölçüsünün de kaynağı yok.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026): “Compulsory Section (3 Questions)”, “12 (3 compulsory + 3 others = 6 questions must be solved.)”. Bağlandığı CMPE150 izlencesinin çıktısı (https://registration.bogazici.edu.tr/ais/course/9487): “Python programlama dilinde … programlar geliştirebilir”. Sınav 25 Aralık 2026, 09.00–12.00 (https://adaylar.bogazici.edu.tr/tr-TR/Sayfa/Basvuru/Lisansustu/Bilgisayar_Muhendisligi); eşit bölünürse soru başına 180 / 6 = 30 dakika. Soruların kod isteyip istemediği yayımlanmadı. Önerideki döngüyü 200.000 rastgele listede kaba kuvvetle karşılaştırdım: doğru sıra hiç sapmadı, ters sıra 18.768'inde yanlıştı.",
+   "oneri": "Kuralı çevir: “Kod isteniyorsa çalışan kodu yaz, yanına üç satır ekle: neyi hep doğru tuttuğu, kaç kez döndüğü, hangi girdide şaşabileceği.” Hazır örnek: listede toplamı hedef olan iki ayrı konum var mı? Döngüde önce hedef − x görülenler arasında mı diye bak, sonra x'i görülenlere ekle. Sırayı ters çevirirsen [3] ve hedef 6 için yanlış “var” çıkar. Sözde kod, kodun istenmediği açıklama sorularına kalsın."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "yuksek",
+   "yer": "Geçmiş akademik kayıt ve araştırma yönü (bölümün tamamı)",
+   "alinti": "Resmî tanım dört şey sayıyor: geçmiş akademik kayıt, araştırma yönü, beceri kümesi ve teknik bilgi.",
+   "sorun": "Bu tanım artık sayfada yok; yüksek lisans adayı transkriptini ya da araştırma yönünü bir görüşmede anlatmıyor. İlgi alanı başvuruda, altı öğretim üyesi seçerken işe yarıyor. Doktorada ise “iki cümle yeterli” ve “kesinleşmiş bir tez konusu değil” öğüdü eksik kalıyor: orada alan ve çalışılacak öğretim üyesi yazılı olarak isteniyor.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026): aday bir ankette “six evaluators among full-time CmpE faculty members” seçiyor, “in line with their research interests”. Dörtlü tanım yalnız arşivde (http://web.archive.org/web/20260811174315/https://cmpe.bogazici.edu.tr/graduate/ms-program/). https://cmpe.bogazici.edu.tr/graduate/phd-program/: “each candidate must identify a desired area of research and prepare a detailed statement of purpose (SoP)”. https://adaylar.bogazici.edu.tr/tr-TR/Sayfa/Basvuru/Lisansustu/Bilgisayar_Muhendisligi: doktora amaç yazısı “birlikte doktora tezi yapmak istediği öğretim üyesini” de içermeli.",
+   "oneri": "Bölüm başlığıyla birlikte çıksın; yazının fikrine katkısı yok. Başvuruya yarayan kısım iki cümleye insin: ilgini hangi problemin çektiğini yaz ve yalnız gerçekten örtüştüğün öğretim üyelerini seç. Bu bilgi başvuru aşamasına ait, yeri BOUN 1. “Uydurulmuş bir örtüşme” uyarısı, bilmediğini söyleme bölümünün içinde yaşayabilir."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "yuksek",
+   "yer": "Mülakatta nasıl görünür (bölümün tamamı, başlığıyla)",
+   "alinti": "Bu makalenin konusu anlatmanın kendisi olduğu için takip zinciri de anlatma üzerine kurulur",
+   "sorun": "Bölüm, karşısında soru soran biri olan bir sınavı anlatıyor. Cümle cümle baktım, yaklaşık yarısı yazılı cevapta yaşıyor. Yaşayan dört hata: koşulsuz iddia, modelini söylememek, sınır durumunu yazmamak, bilmediğini gizlemek. Ters dönen bir hata: kod yazmak. Yalnız doktora sözlüsüne kalan bir hata: itiraz gelince cevabı baştan kurmak. Üç takip sorusu, kendi cevabını okurken sorulacak soru olarak yaşar. Doksan saniye ölçüsü ve İngilizce liste yaşamaz.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026): bütün adaylar yazılı sınava giriyor. Sözlü yalnız doktorada: “Applicants who pass the written scientific examination take the oral scientific examination.” (https://cmpe.bogazici.edu.tr/graduate/phd-program/). Yazılının puanlaması, örnek sorusu ve sözlünün içeriği yayımlanmıyor.",
+   "oneri": "Bölüm kendi cevabını denetleme işine dönsün: yazdığını başkası yazmış gibi oku ve üç şey sor. Hangi durumdan söz ediyor? Hangi modelde? O varsayım bozulursa ne olur? Cevabı kâğıtta bulamıyorsan eksik yer orasıdır. Dört hata, ait olduğu parçanın anlatıldığı yere örneğiyle taşınsın. Bölümde baştan sona yazılmış tek bir cevap bulunsun: soru, zayıf hâli, tam hâli. “Koşulu değiştir, konuyu değil” sözü sınır durumunu yazarken de doğru, kalsın."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "yuksek",
+   "yer": "Kaynakça, 1. madde",
+   "alinti": "Sayfa bu makale yazılırken yeniden doğrulandı; resmî süreç bilgisi değişebilir, karar vermeden önce güncel hâlini kendin kontrol et.",
+   "sorun": "Madde beş bilgi veriyor: iki öğretim üyesi, 10–15 dakika, telekonferans, konuşmanın içeriği, kabul ölçütleri. Beşi de bağlandığı sayfada artık yok. “Yeniden doğrulandı” sözü okuru eski bilgiye güvendiriyor.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026): “interview” geçmiyor, kabul ölçütlerini anlatan bölüm de kaldırılmış; kaydı https://github.com/bouncmpe/bouncmpe.github.io/commit/e78c64516db3b0e5b5e2afd0338f6db95f1f70ba. Bölümün belge sitesi eski metni hâlâ taşıyor (https://cmpe.bogazici.edu.tr/docs/ms/); oraya bakan okur yanılır.",
+   "oneri": "Yeni madde: “M.Sc. in Computer Engineering: bütün adayların yazılı bilimsel sınava girmesi, on iki sorudan altısının çözülmesi ve üçünün zorunlu olarak programlamaya girişten gelmesi (erişim 23 Aralık 2026).” Doktora sayfası yalnız sözlü sınav bilgisi için ikinci madde olsun. “Güncel hâlini kendin kontrol et” uyarısı haklı çıktı, kalsın."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "orta",
+   "yer": "Başlık ve kısa tanıtım",
+   "alinti": "Kapanışta resmî tanımın teknik olmayan yarısı var — geçmiş akademik kayıt ve araştırma yönü — ve bilmediğini söylemenin iyi biçimi.",
+   "sorun": "Başlık (“Sözlü Anlatım Provası: Tahta, Takip Sorusu, Araştırma Yönü”) dört sözüyle de kalkmış görüşmeyi anlatıyor, tanıtım da öyle. Okur yazının artık işine yaramadığını sanır; oysa fikri yaşıyor ve başlıkta hiç geçmiyor.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026): görüşme yok. Yazının kalan çekirdeği iddia, koşul, neden ve bozulma noktası; bunlar görüşmeye bağlı değil.",
+   "oneri": "Başlık fikri söylesin, örneğin “Bir Cevap Ne Zaman Tamdır? İddia, Koşul, Neden, Bozulduğu Yer”. Slug aynı kalsın. Tanıtım iki cümleye insin: koşulsuz cümle yanlış olduğu durumu da kapsar; tam cevap iddiayı koşulu, nedeni ve bozulduğu yerle birlikte yazar."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Omurganın dört parçası, “Dört: bozulma noktası”",
+   "alinti": "Dört: bozulma noktası. İddianın nerede çöktüğünü söyle. Bunu sen söylersen bir sınır bilincidir; mülakatçı söylerse bir açıktır.",
+   "sorun": "Ne yazılacağını söylüyor, nasıl bulunacağını söylemiyor. Yeni bir konuda okur bu parçayı boş bırakır. Yol aslında yazıda var ama iki bölüm sonra, bir kutunun içinde: yazdığın koşulu kaldır, hangi girdinin bunu tetiklediğine ve maliyetin nereye çıktığına bak. Koşul ile bozulma noktasının aynı bilginin iki yüzü olduğu da söylenmiyor.",
+   "kanit": "Takip zinciri bölümündeki kutu: “şimdi o varsayımı kaldırıp ne olduğunu anlatırım — hangi girdi bunu tetikler, maliyet hangi sınıfa çıkar”. Şekil 2'nin yedi sayısında denedim: ağaç dengeliyken yükseklik 2, denge koşulu kalkıp sayılar küçükten büyüğe eklenince 6.",
+   "oneri": "Dördüncü parçanın tanımı yöntemi de versin: “Bozulma noktasını ayrıca arama, yazdığın koşulun içinde durur. Koşulu kaldır: hangi girdi onu bozar, maliyet nereye çıkar?” Hemen ardından ağaç örneği: 1, 2, 3, 4, 7, 8, 9 sırasıyla eklenen ağaç zincire döner, 9'u bulmak için yedi düğüme bakılır."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Omurganın dört parçası, “İki: koşul”",
+   "alinti": "hangi durum (en kötü, ortalama, beklenen, amortize), hangi model",
+   "sorun": "Dört sözcük aynı türden değil. En kötü ve ortalama, hangi girdiye bakıldığını söyler. Beklenen zaman, algoritmanın kendi rastgele seçimlerinin ortalamasıdır; girdi en kötüsü olabilir. Amortize ise bir durum değil, bir işlem dizisinin toplamını işlem başına bölüştürmektir. Okur “amortize durumda” demeyi öğrenir.",
+   "kanit": "BOUN 10: “Amortize maliyet ile ortalama durum aynı şey değildir.” BOUN 24: “ortalama durumda n log n” girdi dağılımına, “beklenen zamanı n log n” algoritmanın kendi rastgeleliğine dayanır.",
+   "oneri": "Ekseni bir soruya çevir: neyin en kötüsü ya da ortalaması? Dört satır yeter: en kötü girdi (birleştirmeli sıralama); girdilerin ortalaması, dağılımı söylenerek (rastgele sırayla kurulan arama ağacı); aynı girdide algoritmanın rastgele seçimlerinin ortalaması (rastgele eksenli hızlı sıralama); art arda işlemlerin toplamı (dolunca büyüyen dizi)."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "İki sabit sıra, maliyet sırası ve örneği",
+   "alinti": "Dört parça, otuz saniye, ve \"bellek?\" sorusu artık gelmiyor çünkü cevaplandı.",
+   "sorun": "Yazıda iki ayrı “dört parça” var: iddia, koşul, mekanizma, bozulma; bir de n, sayım, sınıf ve durum, bellek. İkisinin nasıl örtüştüğü söylenmiyor. Örnek cevap iddiayla değil n'nin tanımıyla başlıyor ve bozulduğu yeri hiç söylemiyor. Okur kendi cevabında hangi dördü arayacağını bilemez.",
+   "kanit": "Örneği parçaladım: n (koşul), ağaçtan sayım (mekanizma), her durumda Θ(n log n) (iddia ve durum), ek dizi ve yığın (bedel). Bozulma parçası yok; “Omurganın dört parçası” bölümü ise dördünü de istiyor.",
+   "oneri": "İkinci listeyi, birincinin maliyet sorusundaki hâli diye tanıt: iddia = sınıf; koşul = n'nin ne olduğu ve hangi durum; neden = hangi işin kaç kez yapıldığı; bozulma = bu bedelin ödenemediği yer, bellek dahil. Örnek de bu sırayla yazılsın: “n elemanı her girdide Θ(n log n) adımda sıralar”, sonra ağaç, sonra ek dizi."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "İki sabit sıra, birleştirmeli sıralama örneği",
+   "alinti": "Karşılaştırma modelindeyiz, dolayısıyla bu aynı zamanda genel alt sınıra dokunuyor.",
+   "sorun": "“Dolayısıyla” boşta kalıyor. Karşılaştırma modelinde olmak bir yöntemi alt sınıra eriştirmez; eklemeli sıralama da bu modeldedir ve n² adıma çıkar. Sonucu veren iki sınırın buluşması: model en kötü durumda n log n'in altını yasaklar, bu yöntem de n log n'i aşmaz. “Dokunuyor” sözü bunu anlatmıyor.",
+   "kanit": "https://algs4.cs.princeton.edu/22mergesort/ (erişim 23 Aralık 2026): birleştirmeli sıralama “asymptotically optimal”, çünkü hem en kötü durumdaki karşılaştırma sayısı hem de garanti edilebilecek en küçük sayı “~N lg N”. Saydım: 1.024 rastgele elemanda 8.971 karşılaştırma, log₂(1024!) = 8.769.",
+   "oneri": "“Karşılaştırarak sıralayan hiçbir yöntem en kötü durumda n log n mertebesinin altında kalamaz; bu yöntem de üstüne çıkmaz. Mertebe olarak daha iyisi yok.”"
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "İki sabit sıra, doğruluk sırası",
+   "alinti": "Doğruluk cevabının sırası üçtür. Önce değişmezi tek cümlede ve tam söyle",
+   "sorun": "Bu sıra yalnız döngülü algoritmalara uyuyor; yazı onu doğruluk cevabının genel biçimi diye veriyor. İki paragraf yukarıdaki kendi örneği, birleştirmeli sıralama, özyinelemeli: doğruluğu boyut üzerinde tümevarımla gösterilir. Açgözlü bir seçimin ispatı da döngü değişmeziyle değil, en iyi çözümle karşılaştırarak yürür.",
+   "kanit": "BOUN 4: “özyinelemeli olarak tanımlanmış bir nesne hakkındaki iddia neredeyse her zaman tümevarımla ispatlanır”. BOUN 21'in optimallik ispatı en iyi çözümün büyüklüğü üzerinde tümevarımla gidiyor.",
+   "oneri": "Öne bir ayrım koy: “Yöntem döngüyle mi, kendini çağırarak mı, her adımda en iyi görüneni seçerek mi çalışıyor?” Döngüde değişmez; özyinelemede “küçük parça doğruysa birleştirme de doğru”; açgözlüde en iyi çözümle karşılaştırma. Döngü sırası ilk satırın açılımı olarak kalsın."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "İki sabit sıra, doğruluk sırası",
+   "alinti": "sonuçlanmada değişmezin döngü bittiğindeki hâlinin istenen sonucu verdiğini göster",
+   "sorun": "Sonucu değişmez tek başına vermez; döngünün neden bittiğini söyleyen çıkış koşuluyla birleşince verir. Bu adım düşünce okur değişmezi yazıp ispatı bitmiş sanır. Maliyet sırasına tam bir örnek verilmiş, doğruluk sırasına hiç verilmemiş; “yarım söylenmiş bir değişmez” sözü de örneksiz.",
+   "kanit": "BOUN 19: “değişmez ile döngünün çıkış koşulu birlikte istediğimiz sonucu verir”. İkili aramayı çalıştırdım: döngü koşulunda <= yerine < yazınca değişmez hiç bozulmuyor ama dizide duran 38 bulunmuyor, çünkü çıkışta aralık boş değil. Önerideki döngünün değişmezini de 50.000 rastgele listede her turda denetledim, hep tuttu.",
+   "oneri": "“Değişmez ile çıkış koşulu birlikte istenen sonucu verir” de ve kısa bir örnek ekle: en büyüğü bulan döngü. Değişmez: i. turdan önce enb, ilk i elemanın en büyüğüdür. i = 1'de doğru, tur bunu korur, çıkışta i = n; ikisi birleşince enb bütün listenin en büyüğüdür. Durma: n − i her turda 1 azalır. Yarım değişmez örneği: “enb listenin bir elemanıdır” hep doğrudur ama sonucu vermez."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Takip zinciri, son paragraf",
+   "alinti": "Üçüncü halka cevabın içine taşınmaz, çünkü taşınırsa cevap uzar ve doksan saniyeyi aşar.",
+   "sorun": "Gerekçe yazının kendi sayılarıyla tutmuyor: örnek cevap yirmi beş saniye, bir takas cümlesi onu doksana yaklaştırmaz. Yazılı cevapta böyle bir sınır da yok. Kararı soru verir: “hangisini seçersin” diye soruluyorsa takas cevabın kendisidir, yalnız “ne kadar sürer” soruluyorsa gereksizdir.",
+   "kanit": "Hash cevabı 67 sözcük. “Her yerde kullanmıyoruz, çünkü tablo anahtarların sırasını tutmaz …” diye başlayan 26 sözcüklük bir takas eklenince 93 sözcük eder: dakikada 150 sözcükle 37, 120 sözcükle 46 saniye.",
+   "oneri": "“Takası, soru bir seçim istiyorsa yaz” kuralını koy ve hash örneğiyle göster: en küçük ya da bir aralık sorulacaksa dengeli arama ağacı seçilir. Süre gerekçesi çıksın."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "orta",
+   "yer": "Konu bitti, sıra anlatmada, 2. paragraf",
+   "alinti": "ikinci soru zaten cevabın içindedir. İkisinin arasındaki fark bilgi değil, biçimdir.",
+   "sorun": "Cevabını koşuluyla kuran aday, aramanın hangi tabloda sabit zaman olduğunu biliyor; öteki bunu söylemedi, bilmiyor da olabilir. Koşulu bilmek bilgidir. Cümle okura, cevabın yeni bir şey öğrenmeden de düzeltilebileceğini öğretiyor.",
+   "kanit": "Yazının kendi hata listesi: “Koşulsuz iddia kurmak” ve “Modelini söylememek”. İkisini düzeltmek için koşulu ve modeli bilmek gerekir.",
+   "oneri": "“Aradaki fark süs değil: ikinci cümle hangi tablo için doğru olduğunu söylüyor, birincisi söylemiyor.” Kalıbın gerçek işi de burada söylensin: bilmediğini doldurmaz, gösterir. Koşul satırı boş kalıyorsa çalışılacak yer orasıdır."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "orta",
+   "yer": "İki sabit sıra, 1. paragraf",
+   "alinti": "Sırayı bilirsen konuyu bilmediğin anda bile boş konuşmazsın.",
+   "sorun": "Sıra içerik üretmez. Konuyu bilmeyen biri bu sırayla yalnız düzgün dizilmiş boş cümleler kurar. Yazının “Kötü biçim uydurmaktır” uyarısıyla da çelişiyor.",
+   "kanit": "Aynı yazı, “Bilmediğini söylemenin iyi biçimi”: “Uydurulmuş bir cevap bir sonraki soruda çöker”.",
+   "oneri": "“Sıra, neyi atladığını gösterir: n'yi yazmadıysan ya da durumu söylemediysen eksik satırı kâğıtta görürsün.”"
+  },
+  {
+   "tur": "sekil_kusuru",
+   "onem": "orta",
+   "yer": "Şekil 2 ve alt metni, maliyet ve küçük örnek kutuları",
+   "alinti": "n eleman, her adımda yarıya iner, log n adım",
+   "sorun": "Kutu, arama ağacının maliyetini koşulsuz yazıyor: “yarıya iner” yalnız dengeli ağaçta doğru. Koşul yazmayı öğreten yazının şekli aynı eksiği taşıyor. Yanındaki yedi sayı da bağsız duruyor; onlardan ağaç kurulunca kutudaki cümle tutmuyor.",
+   "kanit": "3, 9, 1, 7, 2, 8, 4 sırasıyla ağacı kurdum. 8 aranırken kalan alt ağaç 7 → 4 → 3 → 1 düğüm; dört düğüme bakılıyor (3, 9, 7, 8). Yedi düğümlük dengeli ağaçta en çok üç yeterdi. Aynı sayılar küçükten büyüğe eklenince yükseklik 6.",
+   "oneri": "Yedi sayı ağaç olarak çizilsin, 8'in yolu işaretlensin. Maliyet kutusu: “bakılan düğüm en çok yükseklik + 1; ağaç dengeliyse yaklaşık log₂ n”. Bozulma kutusu aynı kalabilir: sıralı eklemede yükseklik n − 1. Dört kutu böylece tek bir iddianın parçaları olur. Alt metin de değişsin."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Tahta: altmış saniyede ne yazılır, 2. paragraf ve dört bölge",
+   "alinti": "Üst iki bölge yukarıdaki iki sabit sıranın tahtaya yazılan kısmıdır",
+   "sorun": "Dört bölge tanım ya da değişmez, maliyet, küçük örnek ve bozulma noktası. Yazının en çok vurguladığı parçanın, koşulun, yeri yok; model ile varsayım kâğıda hiç düşmüyor. Şekil 2'deki koşulsuz maliyet cümlesi bunun sonucu.",
+   "kanit": "Şekil 2'nin SVG metninde ve dört bölgeyi anlatan paragraflarda “model” ve “varsayım” sözcükleri hiç geçmiyor.",
+   "oneri": "Düzen bir cevap taslağına dönsün ve ilk kutu “iddia ile koşulu” olsun: ne söylüyorsun, hangi girdiler ve hangi model için. Tanım ya da değişmez, nedenin anlatıldığı kutuya geçsin."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "orta",
+   "yer": "Tahta: altmış saniyede ne yazılır, 1. ve 2. paragraf",
+   "alinti": "Görüşme bir ofiste geçiyor ve büyük ihtimalle elinin altında bir tahta ya da bir kâğıt olacak.",
+   "sorun": "Ofis ve tahta kalktı; kâğıt artık konuşmaya destek değil, cevabın kendisi. Altmış saniye sınırı da geçersiz. Bölümün çekirdeği ise yaşıyor: tanımı tam yaz, işi say, küçük bir örnek izle, bozulduğu yeri yaz.",
+   "kanit": "https://adaylar.bogazici.edu.tr/tr-TR/Sayfa/Basvuru/Lisansustu/Bilgisayar_Muhendisligi (erişim 23 Aralık 2026): yazılı sınav 25 Aralık 2026, 09.00–12.00. Altı soru eşit bölünürse soru başına 30 dakika; bölme bu incelemenin hesabı.",
+   "oneri": "Bölüm “cevabı yazmadan önce kâğıdın kenarına dört kutu” işine dönsün: okur önce taslağı bu kutulara atar, sonra düz cümleye çevirir. Süreler çıksın. Sözlü kullanım doktora için tek cümleyle anılabilir."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "orta",
+   "yer": "Mülakatta nasıl görünür, 3. paragraf",
+   "alinti": "Doksan saniyeyi aşan bir omurga, omurga değil anlatımdır; birkaç saniyede biten bir cevap ise",
+   "sorun": "Ölçü kısa görüşmeden türetilmiş. Yazılı sınavda cevabın boyunu süre değil sorunun istediği belirler: bir ispat ya da kod sorusu yarım sayfa tutabilir. Okur doğru ama uzun bir çözümü kısaltmaya çalışır.",
+   "kanit": "Kural sözlü için tutarlıydı: BOUN 1–39'daki 73 omurganın ortancası 119 sözcük, dakikada 120 sözcükle yalnız biri 90 saniyeyi aşıyor. Bugün altı soru için üç saat var (https://adaylar.bogazici.edu.tr/tr-TR/Sayfa/Basvuru/Lisansustu/Bilgisayar_Muhendisligi, erişim 23 Aralık 2026).",
+   "oneri": "Paragraf çıksın. Yaşayan yanı şu: tek cümlede biten bir cevap büyük ihtimalle koşulunu atlamıştır. Bu cümle koşul parçasının sonuna taşınabilir."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Geçmiş akademik kayıt ve araştırma yönü, “Kalıp yine aynı” paragrafı",
+   "alinti": "\"çünkü lisansta şu dersi alırken şu problem dikkatimi çekti\" koşuldur",
+   "sorun": "Sözcükler burada anlamını yitiriyor. “Çünkü …” bir nedendir, koşul değil; “Şu alanla ilgileniyorum” da bir koşula göre doğru ya da yanlış olan bir iddia değil. Kalıbın her şeye uyduğu izlenimini vermek için koşul sözcüğü bozuluyor, okurun teknik cevapta kurduğu ayrım bulanıklaşıyor.",
+   "kanit": "Yazının kendi tanımı: koşul, “İddianın hangi şartlarda doğru olduğunu söyle”. Ders anısı böyle bir şart bildirmiyor.",
+   "oneri": "Paragraf bölümle birlikte çıksın. Kalıbın uymadığı yerlere örnek gerekirse tek cümle: kişisel bir tercih, koşuluyla doğrulanan bir iddia değildir."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "İki refleks, “Bellekle ilgili her cevap katmanını söyler”",
+   "alinti": "yığında yer ayıran ve serbest bırakan derleyicidir, heap bölgesinde programcıdır, sayfa düzeyinde çekirdektir",
+   "sorun": "Ayrım C için doğru; yazı onu “bellekle ilgili her cevap” diye genelliyor ve dil koşulunu düşürüyor. Python'da heap'teki nesneyi programcı ayırıp bırakmaz, yorumlayıcı yönetir. Zorunlu bölümün bağlandığı CMPE150 izlencesi Python üzerine olduğu için dışarıda kalan durum, okurun en sık karşılaşacağı durum.",
+   "kanit": "https://docs.python.org/3/c-api/memory.html (erişim 23 Aralık 2026): Python heap'inin yönetimi “performed by the interpreter itself”, kullanıcının “no control over it”. İzlencenin dili Python: https://registration.bogazici.edu.tr/ais/course/9487.",
+   "oneri": "Kalacaksa cümle “C'de” ile başlasın, yanına Python karşılığı yazılsın. O zaman yazının fikrine örnek olur: aynı soru, koşul (dil) değişince başka cevap ister. Aksi hâlde BOUN 38'in kapanışına bırakılsın; cümle orada zaten var."
+  },
+  {
+   "tur": "kaynaksiz_iddia",
+   "onem": "orta",
+   "yer": "İki sabit sıra, son paragraf",
+   "alinti": "Bu iki cümleyi ayrı ayrı söyleyen aday, mülakatçının o bölümdeki en ayırt edici sorusunu geçmiş olur.",
+   "sorun": "Sınavı yapanın neyi ölçtüğünü bilen biri gibi konuşuyor, kaynağı yok. Aynı türden üç cümle daha var: “tek başına bir seviye işaretidir”, “Mülakatta çerçeveyi kurmak, cevabın yarısıdır”, “dürüstlük bu konuşmada ölçülen şeylerden biridir”. Ayrımın kendi değeri de söylenmemiş oluyor.",
+   "kanit": "Bölüm örnek soru, puanlama ya da ölçüt yayımlamıyor (https://cmpe.bogazici.edu.tr/graduate/ms-program/, erişim 23 Aralık 2026). Arşivdeki eski tanım (http://web.archive.org/web/20260811174315/https://cmpe.bogazici.edu.tr/graduate/ms-program/) da akademik kayıt, araştırma yönü, beceri ve teknik bilgi diyor; dürüstlük ya da soru ayırt ediciliği yok.",
+   "oneri": "Dördü de çıksın, yerlerine ayrımın işi gelsin. Örnek: “Hiç durmayan bir program da kısmen doğru sayılır; değişmezi ispatlamak onun bir gün cevap vereceğini söylemez.”"
+  },
+  {
+   "tur": "kaynaksiz_iddia",
+   "onem": "orta",
+   "yer": "Kaynakça, 2. madde",
+   "alinti": "Bu makaledeki \"sesli prova\" disiplininin dayanağıdır; buradaki hiçbir sayı bu kaynaktan alınmamıştır.",
+   "sorun": "Gövdede “sesli prova”nın neden işe yaradığı hiç söylenmiyor; dayanak yalnız kaynakçada duruyor. Çalışma da yüksek sesle tekrarı değil, hayali bir öğrenciye ders videosu çekmeyi sınıyor. Kazanç ikiye ayrılıyor: anlatma beklentisi hemen yapılan testte, gerçekten anlatmak gecikmiş testte fark yaratıyor. Yazılı sınava hazırlanan okurun sorusu olan “yazarak anlatmak” ise hiç geçmiyor.",
+   "kanit": "Makale kapalı (yayıncı 403 veriyor; Crossref, OpenAlex ve Semantic Scholar özet vermiyor), künyesi Crossref'te doğru. Fiorella'nın kendi derlemesi (https://www.unh.edu/teaching-learning-resource-hub/sites/default/files/media/2023-06/itow-learning-by-teaching-fiorella.pdf, s. 160–161) bulguyu böyle aktarıyor, yazılı açıklamaların daha düzenli, sözlülerin konuyu daha çok genişlettiğini ekliyor. Koh, Lee ve Lim 2018 (https://doi.org/10.1002/acp.3410): bir hafta sonra, notlarına bakmadan anlatanlar bakarak anlatanları geçti.",
+   "oneri": "Gövdeye tek cümle: “Metne bakmadan yaz, sonra karşılaştır; notlarına bakarak anlatan grup bir hafta sonra geride kaldı.” Kaynağı Koh, Lee ve Lim olsun. Fiorella ve Mayer kalacaksa hemen ile gecikmiş test ayrımı yazılsın ve açık erişimli derleme eklensin."
+  },
+  {
+   "tur": "sekil_kusuru",
+   "onem": "orta",
+   "yer": "Şekil 1 ve alt metni",
+   "alinti": "Üst şeridin başında bir etiket var: altmış-doksan saniyelik omurga, dört parça.",
+   "sorun": "Şekil dört parçanın adını ve metindeki tanımını yineliyor; içinde örnek yok. Süre etiketi sözlü görüşmeden kalma ve metindeki iki örnekle (yirmi beş ve otuz saniye) tutmuyor. Üçüncü kutu yalnız maliyeti soruyor; metin “maliyetin ya da doğruluğun” diyor.",
+   "kanit": "SVG'nin üçüncü kutusu: “Maliyet nereden geliyor?”. Örnek cevaplar 67 ve 65 sözcük; dakikada 120–180 sözcükle 22–34 saniye. Çizimde taşma ya da okunmayan yazı yok.",
+   "oneri": "Kutular tek bir cevapla dolsun: solda koşulsuz cümle, sağda aynı cevabın dört parçası. Kesik ok ikinci parçadan (koşul) dördüncüye (bozulma) gitsin, üstünde “koşulu kaldır” yazsın. Süre etiketi çıksın, alt metin buna göre yenilensin."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "orta",
+   "yer": "Sırada ne var",
+   "alinti": "mülakat günü için pratik bir protokol ve seri boyunca açık bıraktığım borçların provası",
+   "sorun": "Yüksek lisansta mülakat günü yok. Paragrafın gerisi de sıradaki yazının içindekiler listesi; okurun onu neden okumak isteyeceğini söylemiyor.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026). BOUN 41'in “Mülakat günü” bölümü de aynı nedenle değişmek zorunda.",
+   "oneri": "İlk cümle iyi bir geçiş, tek başına yeter: “Kalıp elinde, ama hangi konuda koşul satırını boş bıraktığını henüz bilmiyorsun. Sıradaki yazı bunu ölçüyor.”"
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "orta",
+   "yer": "Bilmediğini söylemenin iyi biçimi, 2. paragraf",
+   "alinti": "Uydurulmuş bir cevap bir sonraki soruda çöker ve o andan itibaren doğru söylediğin şeyler de şüpheli hâle gelir.",
+   "sorun": "Yazının en iyi yaşayan bölümü bu, ama uydurmanın neden kötü olduğu yalnız sıradaki soruya bağlanmış. Yazılı sınavda sıradaki soru gelmiyor; okur uydurmanın bir bedeli olmadığını sanabilir.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026): sınav yazılı. Yanlış cümlenin puanı nasıl etkilediği yayımlanmıyor, bu yüzden gerekçe puana da bağlanamaz.",
+   "oneri": "Nedeni cevabın kendisine bağla: “Uydurduğun cümle, yanındaki doğru cümleyle aynı kesinlikte durur; okuyan hangisine güveneceğini bilemez. Sınırını yazarsan doğru kısım ayakta kalır.” Üçlü olduğu gibi kalsın, yazılı bir örnek eklensin: “Zincirlemede zincirin beklenen boyunu gösterebiliyorum; açık adreslemedeki değeri hatırlamıyorum. Tablo doldukça büyümesini beklerim, çünkü dolu hücreler yolu uzatır.”"
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "dusuk",
+   "yer": "İki sabit sıra, maliyet sırasının ilk adımı",
+   "alinti": "sayılarda basamak sayısı mı değerin kendisi mi olduğu kritiktir",
+   "sorun": "Neden kritik olduğunu söylemiyor. Okur uyarıyı ezberler ama ne zaman uygulayacağını bilemez.",
+   "kanit": "BOUN 9 (satır 112) da nedenini sonraya bırakıyor. Bir sayının asal olup olmadığını √n'ye kadar bölerek denetledim: 6, 8, 10 ve 12 basamaklı asallarda 315, 3.161, 31.621 ve 316.226 bölme. Her iki basamak işi on katına çıkarıyor.",
+   "oneri": "Bir cümle ekle: “Asal mı diye √n'ye kadar bölmek sayının değerine göre ucuz görünür, basamak sayısına göre üsteldir: iki basamak eklemek işi on katına çıkarır.”"
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "dusuk",
+   "yer": "Tahta: altmış saniyede ne yazılır, üç kuraldan birincisi",
+   "alinti": "Birincisi: konuşurken yaz, yazdıktan sonra sus. Yazma sesi altında söylenen cümle duyulmaz.",
+   "sorun": "Kural ile gerekçesi birbirini çürütüyor. Yazma sesi altında söylenen duyulmuyorsa “konuşurken yaz” değil “yazarken sus” demek gerekir.",
+   "kanit": "Şekil 2'nin alt satırı aynı kuralı “Konuşurken yaz, yazdıktan sonra sus; karşındakinin okumasını bekle” diye veriyor, orada da gerekçe yok.",
+   "oneri": "Yazılı sınavda kurala gerek yok, çıksın. Doktora sözlüsü için tutulacaksa: “Yazarken sus, bitince yazdığını göstererek anlat.”"
+  },
+  {
+   "tur": "kaynaksiz_iddia",
+   "onem": "dusuk",
+   "yer": "Bilmediğini söylemenin iyi biçimi, son paragraf",
+   "alinti": "Seri boyunca kendi hesapladığım sayıları hep işaretledim; sen de aynısını yap.",
+   "sorun": "“Hep” tutmuyor: bu yazıdaki üç, yirmi beş ve otuz saniye ile “iki dakika” işaretsiz tahminler. Okur hangisinin ölçüldüğünü bilemiyor.",
+   "kanit": "“Kendi hesabım” ya da “benim hesabım” işareti serinin 11 yazısında var, bu yazıda yok (metinde arandı). Süreleri sözcük sayısından yeniden hesapladım: üçü makul, “iki dakika”nın dayanağı yok.",
+   "oneri": "“Hatırlamadığın sayıyı uydurma; mertebesini yaz ve tahmin olduğunu belirt” yeter. Seri hakkındaki cümle çıksın."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Takip zinciri, 3. paragraf",
+   "alinti": "Dikkat et, bu üçlü bir sınav sırası değil, bir düşünme sırası. Prova ederken bunu tersten kullan",
+   "sorun": "Tarif edilen şey ters değil, aynı sıra: önce cevap, sonra ikinci ve üçüncü soru. “Bir sınav sırası değil, bir düşünme sırası” karşıtlığı da okurun yapacağı işi değiştirmiyor.",
+   "kanit": "Cümlenin devamı: “bir cevabı kurduktan sonra kendine ikinci ve üçüncü halkayı sor”.",
+   "oneri": "“Cevabını yazdıktan sonra kendine sor: koşul bozulursa ne olur? Yanıtını aynı cevaba ekle.”"
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Bilmediğini söylemenin iyi biçimi, üçüncü parça",
+   "alinti": "Üçüncüsü yolu göster: \"Olsaydım şuradan bakardım\" ya da \"Şu yapıyla benzer olmasını beklerdim",
+   "sorun": "“Olsaydım şuradan bakardım” yarım bir cümle; ne olsaydı? Ardından gelen “Üçüncü parça bir tahmin değil” sözü de örnekle çelişiyor: “benzer olmasını beklerdim” gerekçesi verilmiş bir tahmindir.",
+   "kanit": "İki cümle metinde art arda duruyor.",
+   "oneri": "“Bulmam gerekse şuradan başlardım” ve “Bu bir tahmin; dayanağı, ikisinde de aynı takasın olması.” Üçlünün adları ve sırası korunsun, BOUN 41 onları kullanıyor."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "dusuk",
+   "yer": "Mülakatta nasıl görünür, son paragraf",
+   "alinti": "Bu makale yeni bir terim kurmuyor, o yüzden aşağıdaki liste bir tekrar listesidir",
+   "sorun": "On yedi İngilizce ad Türkçe karşılığı olmadan sıralanıyor. Son üçü (research direction, past academic record, skillset) sayfadan kalkan tanıma ait. “Yeni bir terim kurmuyor” da doğru değil: dört parçanın adları burada konuyor.",
+   "kanit": "Liste sayıldı: 17 ad. Son üçü https://cmpe.bogazici.edu.tr/graduate/ms-program/ sayfasında geçmiyor (erişim 23 Aralık 2026). Aynı sayfa programın “exclusively in English” yürütüldüğünü söylüyor, sınavın dilini yazmıyor.",
+   "oneri": "Liste çıksın. İngilizce adlar ilk geçtikleri yerde ayraç içinde verilsin: en kötü durum (worst case), değişmez (invariant), kısmi doğruluk (partial correctness), takas (trade-off)."
+  }
+ ],
+ "hesaplar": [
+  {
+   "alinti": "Serideki her \"Sesli anlat\" kutusunun altında bir omurga var ve yetmişi aşkın omurganın",
+   "yeniden": "Kutuları sayan betik: seride 78 “Sesli anlat” kutusu, BOUN 1–39'da 73; hepsinin altında bir omurga var. Sayı tutuyor, “hepsi aynı dört parçadan” sözü tutmuyor (bosluklar).",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Bu cümle üç saniye sürer ve arkasından gelen soruyu garanti eder.",
+   "yeniden": "Cümle okununca 6 sözcük: dakikada 120 sözcükle 3, 180 sözcükle 2 saniye.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Yirmi beş saniye. Dört parça da yerinde.",
+   "yeniden": "Cevap 67 sözcük: dakikada 180 sözcükle 22, 150 ile 27, 120 ile 34 saniye. Süre makul bir tahmin; “dört parça da yerinde” değil (bosluklar).",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "beklenen zincir uzunluğu yük faktörüne eşittir",
+   "yeniden": "Benzetim, 1.024 kova: 1.024, 10.240, 102.400 ve 1.024.000 kayıtta rastgele bir kovanın zinciri ortalama 1,0; 10,0; 100; 1.000. Bu, olmayan bir anahtarı aramanın bedelidir. Kayıtlı anahtarda bakılan öğe yaklaşık 1 + yük faktörü / 2: 1,5; 6,0; 51; 501.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "ağacın yüksekliği log n, çünkü boyut her seviyede yarıya iniyor",
+   "yeniden": "Birleştirmeli sıralama çalıştırıldı: n = 1.024'te özyineleme derinliği 10 = log₂ 1024, n = 1.000'de yine 10 (yukarı yuvarlanır).",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "yani toplam Θ(n log n) ve bu her durumda geçerli, en kötüsünde bile",
+   "yeniden": "n = 1.024: rastgele girdide 8.971, sıralı girdide 5.120 karşılaştırma; üst sınır n log₂ n − n + 1 = 9.217. İkisi de n log n mertebesinde.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Bellek tarafı: birleştirme yerinde yapılamıyor, Θ(n) ek dizi gerekiyor",
+   "yeniden": "Yerinde birleştiren bir sürüm yazıldı ve çalıştırıldı: 7, 1.000, 1.024 ve 20.000 kayıtta doğru ve kararlı; 20.000 kayıtta 317.747 karşılaştırma, 801.803 yer değiştirme, ek dizi yok.",
+   "sonuc": "yanlis"
+  },
+  {
+   "alinti": "Θ(n) ek dizi gerekiyor; özyineleme yığını ayrıca Θ(log n)",
+   "yeniden": "Ölçülen derinlik n = 1.024'te 10. Ek diziyle birlikte toplam bellek yine Θ(n).",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Dört parça, otuz saniye, ve \"bellek?\" sorusu artık gelmiyor",
+   "yeniden": "Cevap 65 sözcük: dakikada 180 sözcükle 22, 120 sözcükle 32 saniye.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "taşınırsa cevap uzar ve doksan saniyeyi aşar",
+   "yeniden": "67 + 26 sözcüklük bir takas = 93 sözcük: 150 sözcük/dk ile 37, 120 ile 46 saniye. Doksanın çok altında.",
+   "sonuc": "yanlis"
+  },
+  {
+   "alinti": "n eleman, her adımda yarıya iner, log n adım",
+   "yeniden": "3, 9, 1, 7, 2, 8, 4 sırasıyla kurulan ağaçta 8 aranırken kalan düğüm 7 → 4 → 3 → 1; dört düğüme bakılıyor, yükseklik 3. Dengeli yedi düğümde yükseklik 2, en çok üç düğüm.",
+   "sonuc": "yanlis"
+  },
+  {
+   "alinti": "sıralı eklemede yükseklik n − 1 olur, log n değil",
+   "yeniden": "Aynı yedi sayı küçükten büyüğe eklendi: yükseklik 6 = 7 − 1.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "\"sıralama n log n'in altına inemez\" eksiktir, \"karşılaştırma modelinde\" tamdır",
+   "yeniden": "1.000 elemanlı sıralı dizide eklemeli sıralama 999 karşılaştırma; log₂(1000!) = 8.529. Koşul “en kötü durumda” olmadan cümle yanlış.",
+   "sonuc": "yanlis"
+  },
+  {
+   "alinti": "aynı sayıda işlem yapan iki döngü arasında büyük farklar çıkabiliyor",
+   "yeniden": "8.192 × 8.192 matrisin toplamı, Node 24: satır satır 120 ms, sütun sütun 1.420 ms, 11,8 kat. BOUN 38'in çevrim hesabı 240.000.000 / 17.812.500 = 13,5 kat. Python listesinde fark yok (1,01 kat).",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Doksan saniyeyi aşan bir omurga, omurga değil anlatımdır",
+   "yeniden": "BOUN 1–39'daki 73 omurganın ortancası 119, en uzunu 209 sözcük (BOUN 33). Dakikada 120 sözcükle yalnız biri 90 saniyeyi aşıyor, 150 ile hiçbiri. Kural serinin kendi içinde tutarlı, yazılı sınavda anlamsız.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Tam bir fonksiyon yazmak iki dakika alır",
+   "yeniden": "Dayanağı verilmemiş, ölçülemedi. Üç saatte altı soru, eşit bölünürse soru başına 30 dakika.",
+   "sonuc": "belirsiz"
+  }
+ ],
+ "iddialar": [
+  {
+   "alinti": "en az iki öğretim üyesinin ofisinde, her birinde on ya da on beş dakika",
+   "kaynak": "https://cmpe.bogazici.edu.tr/graduate/ms-program/",
+   "durum": "eskimis",
+   "bulgu": "23 Aralık 2026'da görüşme bölümü yok; “All applicants are required to take the written scientific examination.” Eski metin 11 Ağustos 2026 arşivinde: “Each interview takes 10 or 15 minutes at the interviewer's office” (http://web.archive.org/web/20260811174315/https://cmpe.bogazici.edu.tr/graduate/ms-program/). Kaldırıldığı tarih 15 Aralık 2026 (https://github.com/bouncmpe/bouncmpe.github.io/commit/e78c64516db3b0e5b5e2afd0338f6db95f1f70ba)."
+  },
+  {
+   "alinti": "Resmî tanım dört şey sayıyor: geçmiş akademik kayıt, araştırma yönü, beceri kümesi ve teknik bilgi.",
+   "kaynak": "https://cmpe.bogazici.edu.tr/graduate/ms-program/",
+   "durum": "eskimis",
+   "bulgu": "Dört başlığın hiçbiri 23 Aralık 2026'daki sayfada geçmiyor; sayfada yerine sınav konuları listesi var."
+  },
+  {
+   "alinti": "telekonferansın adaya değil görüşmeciye bağlı olması",
+   "kaynak": "https://cmpe.bogazici.edu.tr/graduate/ms-program/",
+   "durum": "eskimis",
+   "bulgu": "Telekonferans paragrafı görüşme bölümüyle birlikte silinmiş (23 Aralık 2026)."
+  },
+  {
+   "alinti": "Kabul kararının mülakat performansının yanında öğretim üyesi değerlendirmeleri, transkriptler ve referans mektuplarıyla birlikte verilmesi",
+   "kaynak": "https://cmpe.bogazici.edu.tr/graduate/ms-program/",
+   "durum": "eskimis",
+   "bulgu": "Kabul ölçütlerini sayan “Evaluation” bölümü 15 Aralık 2026'da kaldırılmış; sayfa artık yalnız sonuçların nerede ilan edileceğini yazıyor. Kararın bugün neye göre verildiği yayımlanmıyor."
+  },
+  {
+   "alinti": "Sayfa bu makale yazılırken yeniden doğrulandı",
+   "kaynak": "https://cmpe.bogazici.edu.tr/graduate/ms-program/",
+   "durum": "eskimis",
+   "bulgu": "Sayfanın içeriği o tarihten sonra değişti; kaynak kodundaki article:modified_time alanı 20 Aralık 2026."
+  },
+  {
+   "alinti": "Transkript zaten masada. Senin işin onu tekrar okumak değil, ona bir okuma önermek.",
+   "kaynak": "https://adaylar.bogazici.edu.tr/tr-TR/Sayfa/Basvuru/Lisansustu/Bilgisayar_Muhendisligi",
+   "durum": "eskimis",
+   "bulgu": "Transkript başvuruda zorunlu belge olarak duruyor, ama yüksek lisansta üzerinde konuşulacak bir görüşme yok (23 Aralık 2026)."
+  },
+  {
+   "alinti": "Burada beklenen şey kesinleşmiş bir tez konusu değil",
+   "kaynak": "https://cmpe.bogazici.edu.tr/graduate/phd-program/",
+   "durum": "eskimis",
+   "bulgu": "Doktorada aday başvuruyu bitirmeden önce “must identify a desired area of research” ve ayrıntılı amaç yazısı hazırlar; başvuru sayfası çalışılacak öğretim üyesinin de yazılmasını istiyor. Yüksek lisansta yalnız altı öğretim üyesi seçiliyor (23 Aralık 2026)."
+  },
+  {
+   "alinti": "Bellek tarafı: birleştirme yerinde yapılamıyor, Θ(n) ek dizi gerekiyor",
+   "kaynak": "https://doi.org/10.1145/42392.42403",
+   "durum": "yanlis",
+   "bulgu": "Huang ve Langston, Practical in-place merging, CACM 31(3), 1988, s. 348–352. Özet (Crossref kaydı): iki sıralı listeyi sabit ek yerle doğrusal sürede birleştiren yöntem. Go'nun sort.Stable'ı da yerinde birleştiriyor (zsortinterface.go, satır 359'dan başlayan symMerge)."
+  },
+  {
+   "alinti": "\"sıralama n log n'in altına inemez\" eksiktir, \"karşılaştırma modelinde\" tamdır",
+   "kaynak": "https://algs4.cs.princeton.edu/22mergesort/",
+   "durum": "yanlis",
+   "bulgu": "Kaynak sınırı garanti olarak veriyor: “No compare-based sorting algorithm can guarantee to sort N items with fewer than lg(N!) ~ N lg N compares.” Tek bir girdide daha az karşılaştırma mümkün."
+  },
+  {
+   "alinti": "Döngü değişmezi yalnızca kısmi doğruluk verir: \"bittiyse doğrudur\" der, \"biter\" demez.",
+   "kaynak": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "5.4.5: “Partial correctness means that when there is a result, it is correct, but the process might not always produce a result”. Aynı ayrım BOUN 19'da satır 31–35 ve 67'de."
+  },
+  {
+   "alinti": "yığında yer ayıran ve serbest bırakan derleyicidir, heap bölgesinde programcıdır",
+   "kaynak": "https://docs.python.org/3/c-api/memory.html",
+   "durum": "dogrulandi",
+   "bulgu": "C için doğru ve BOUN 38 ile aynı. Python için değil: heap'in yönetimi “performed by the interpreter itself” (23 Aralık 2026)."
+  },
+  {
+   "alinti": "Contemporary Educational Psychology, cilt 38, sayı 4, 2013, s. 281–288",
+   "kaynak": "https://api.crossref.org/works/10.1016/j.cedpsych.2013.06.001",
+   "durum": "dogrulandi",
+   "bulgu": "Dergi, cilt, sayı, yıl ve sayfalar Crossref kaydıyla aynı."
+  },
+  {
+   "alinti": "bir konuyu sonradan anlatma beklentisiyle çalışmanın kavrama testindeki ölçülebilir katkısı ve gerçekten anlatmanın kazanımı kalıcı kılması",
+   "kaynak": "https://www.unh.edu/teaching-learning-resource-hub/sites/default/files/media/2023-06/itow-learning-by-teaching-fiorella.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "Makalenin kendisi kapalı (403). Fiorella'nın 2023 derlemesi, s. 160–161: beklenti yalnız hemen yapılan testte fark yaratıyor, gecikmiş testte en iyi sonucu gerçekten anlatanlar alıyor. Cümle doğru, ama beklentinin kalıcı olmadığını söylemiyor."
+  },
+  {
+   "alinti": "Bu makaledeki \"sesli prova\" disiplininin dayanağıdır",
+   "kaynak": "https://doi.org/10.1016/j.cedpsych.2013.06.001",
+   "durum": "dogrulanamadi",
+   "bulgu": "Tam metin açılamadı. Derlemeye göre deney, hayali bir öğrenciye ders videosu çekmek; yüksek sesle tekrar tek başına sınanmamış. Yazıda bu dayanağın kullanıldığı bir cümle de yok."
+  },
+  {
+   "alinti": "mülakatçının o bölümdeki en ayırt edici sorusunu geçmiş olur",
+   "kaynak": "https://cmpe.bogazici.edu.tr/graduate/ms-program/",
+   "durum": "dogrulanamadi",
+   "bulgu": "Bölüm ne eski ne yeni sayfasında soru ya da puanlama ölçütü yayımlıyor (23 Aralık 2026 ve 11 Ağustos 2026 arşivi)."
+  }
+ ],
+ "kaliplar": [
+  {
+   "tur": "giris_hatirlatmasi",
+   "yer": "Konu bitti, sıra anlatmada, 1. paragraf",
+   "alinti": "Otuz dokuz makale boyunca hep aynı şeyi yaptık: bir kavramı kurduk, maliyetini saydık, doğruluğunu savunduk",
+   "karar": "Çıksın; yazı iki cevabın yan yana konmasıyla başlasın.",
+   "neden": "Okurun önceki yazıları okuduğunu varsayıyor ve yazının sorusunu geciktiriyor. “Hep aynı şey” de doğru değil: önermeler ve bağıntılar yazılarında maliyet hiç sayılmıyor."
+  },
+  {
+   "tur": "yapay_merak",
+   "yer": "Konu bitti, sıra anlatmada, 2. paragraf",
+   "alinti": "Bu fark küçük değil. Aynı şeyi bilen iki adaydan biri",
+   "karar": "Çıksın.",
+   "neden": "Önemi duyuruyor, göstermiyor. İki cevabın kendisi farkı gösteriyor."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Konu bitti, sıra anlatmada, 3. paragraf",
+   "alinti": "Bu makale yeni bir konu öğretmiyor. Serinin her makalesinde kurduğumuz omurgaları tek bir kalıba indiriyor",
+   "karar": "Paragraf çıksın; iki cevaptan doğrudan dört parçaya geçilsin.",
+   "neden": "Bölüm başlıkları aynı sırayı veriyor. “Yeni bir konu öğretmiyor” da yazıyı küçültüyor: koşulun neden gerekli olduğu ve nasıl bulunacağı burada öğreniliyor."
+  },
+  {
+   "tur": "kutu",
+   "yer": "Omurganın dört parçası bölümünün sonu",
+   "alinti": "Sonra kendini dinle: koşul parçasında durum, model ve varsayım kelimelerinin üçüne de karşılık gelen bir şey söyledin mi?",
+   "karar": "Kutu çıksın; bu denetim sorusu koşul parçasının anlatıldığı yere, yazılı cevaba uyarlanarak taşınsın.",
+   "neden": "Kutunun omurgası bir üst paragrafı yineliyor. Değerli olan yalnız üç eksenli denetim."
+  },
+  {
+   "tur": "kutu",
+   "yer": "Takip zinciri bölümünün sonu",
+   "alinti": "şimdi o varsayımı kaldırıp ne olduğunu anlatırım — hangi girdi bunu tetikler, maliyet hangi sınıfa çıkar",
+   "karar": "Anlatının içine, bozulma noktası parçasına taşınsın; kutu biçimi kalksın.",
+   "neden": "Bozulma noktasının nasıl bulunacağını söyleyen tek yer burası. Kutuda kalırsa atlanır."
+  },
+  {
+   "tur": "kutu",
+   "yer": "Geçmiş akademik kayıt ve araştırma yönü bölümünün sonu",
+   "alinti": "Araştırma yönünü iki cümlede anlat. Birinci cümlede problem sınıfı, ikinci cümlede yaklaşım olsun.",
+   "karar": "Çıksın.",
+   "neden": "Kalkan görüşme için yazılmış. Başvurudaki öğretim üyesi seçimine tek cümle yeter, o da BOUN 1'e ait."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "İki refleks: erişim deseni ve katman (bölümün tamamı)",
+   "alinti": "Serinin son fazı iki tane çok pratik refleks bıraktı.",
+   "karar": "Bölüm çıksın; en çok, koşulu düşünce yanlışlaşan bir cümle örneği olarak iki cümle kalsın.",
+   "neden": "İki refleks BOUN 37 (satır 135) ve BOUN 38'in (satır 155) kapanışlarında neredeyse aynı cümlelerle duruyor. Burada yineleniyor ve koşullarını yitiriyor."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Omurganın dört parçası, Takip zinciri, Tahta, Mülakatta nasıl görünür",
+   "alinti": "bozulma noktasını sen söylemezsen o soracaktır ve o zaman bu bir sınır bilinci değil, bir açık olur",
+   "karar": "Bir kez, bozulma noktası parçasında, nedeni ve yöntemiyle söylensin; öteki beş yer çıksın.",
+   "neden": "Aynı fikir altı ayrı yerde yeniden duyuruluyor, hiçbiri nasıl bulunacağını eklemiyor."
+  },
+  {
+   "tur": "yapay_merak",
+   "yer": "Takip zinciri, 3. paragraf",
+   "alinti": "Dikkat et, bu üçlü bir sınav sırası değil, bir düşünme sırası.",
+   "karar": "Çıksın.",
+   "neden": "İki adı karşı karşıya koyuyor, okurun yapacağı işi değiştirmiyor."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Bilmediğini söylemenin iyi biçimi, 1. paragraf ve altı hata",
+   "alinti": "Takip zinciri zaten senin zeminin nerede bittiğini bulmak için var.",
+   "karar": "Bir yerde kalsın, gerekçesi yazılı cevaba uysun: sınırını yazmak, okuyanın doğru bildiğin kısmı uydurduğundan ayırmasını sağlar.",
+   "neden": "Cümle iki bölümde neredeyse aynı sözlerle geçiyor ve dayandığı görüşme kalktı."
+  },
+  {
+   "tur": "gereksiz_tarihce",
+   "yer": "Geçmiş akademik kayıt ve araştırma yönü, 2. paragraf",
+   "alinti": "Uzun aradan sonra dönüyorsan bunu da açıkça söyle; bu serinin varlık nedeni zaten o.",
+   "karar": "Çıksın.",
+   "neden": "Serinin neden yazıldığını anlatıyor; okurun cevabını iyileştirmiyor."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Mülakatta nasıl görünür, son paragraf",
+   "alinti": "o yüzden aşağıdaki liste bir tekrar listesidir",
+   "karar": "Liste çıksın; İngilizce adlar ilk geçtikleri yerde ayraç içinde verilsin.",
+   "neden": "Karşılıksız on yedi ad okura bir şey açıklamıyor, üçü eskimiş tanımdan."
+  },
+  {
+   "tur": "sirada_ne_var",
+   "yer": "Sırada ne var",
+   "alinti": "Kırk bir, bu serideki son makale.",
+   "karar": "Kısalsın: ilk cümle kalsın, sıradaki yazıya tek bir soruyla bağlansın.",
+   "neden": "“Kalıbın hangi konuda tuttuğunu bilmiyorsun” gerçek bir ihtiyaç doğuruyor. Gerisi içindekiler listesi ve numara."
+  }
+ ],
+ "sekiller": [
+  {
+   "ad": "cevap-omurgasi-ve-takip-zinciri.svg (Şekil 1 — Cevabın dört parçalı omurgası ve üzerine binen üç halkalı takip zinciri)",
+   "ogrettigi": "Dört parçanın sırasını ve ikinci takip sorusunun cevabın dördüncü parçası olduğunu gösteriyor. Tek yeni bilgiyi kesik çizgili ok taşıyor.",
+   "kusur": "Örnek yok; kutular metindeki tanımları yineliyor. Süre etiketi sözlüden kalma ve metindeki örneklerle tutmuyor. Mekanizma kutusu yalnız maliyeti soruyor. Bozulma noktasının koşuldan çıktığı görünmüyor. Çizimde taşma ya da okunmayan yazı yok."
+  },
+  {
+   "ad": "tahta-dort-bolge.svg (Şekil 2 — Tahtanın dört bölgesi ve hangi bölgeye ne yazıldığı)",
+   "ogrettigi": "Bir cevabın ayrı işleri olduğunu (tanım, sayım, örnek, bozulma) yan yana gösteriyor; dört kutunun üçü aynı konuyu, arama ağacını taşıyor.",
+   "kusur": "Maliyet kutusu koşulsuz: “her adımda yarıya iner” yalnız dengeli ağaçta doğru; yanındaki yedi sayıda 8 aranırken kalan düğüm 7 → 4 → 3 → 1. Koşula ayrılmış kutu yok. Yedi sayı ağaç olarak çizilmediği için ötekilere bağlanmıyor. Başlık ve alttaki üç kural altmış saniyelik sözlüye ait, “Kod yazma” bugün zararlı. Şekil “en fazla yedi”, metin “en fazla altı yedi eleman” diyor."
+  }
+ ],
+ "iyi_calisan": [
+  "Zayıf ve güçlü hash cevabının yan yana konması. Farkı açıklamadan önce gösteriyor. Eksik koşul eklenince yazının açılışı olabilir.",
+  "Koşulun üç ekseni: durum, model, varsayım. Okura kendi cümlesini denetleyecek somut bir soru veriyor. Amortize satırı düzeltilerek kalsın.",
+  "“‘Logaritmiktir’ yetmez; ‘her adımda arama aralığı yarıya iniyor’ mekanizmadır.” Sonuç ile nedeni tek örnekte ayırıyor.",
+  "“‘bittiyse doğrudur’ der, ‘biter’ demez.” Kısmi doğruluk ile sonlanma ayrımının serideki en kısa hâli; BOUN 19 aynı ayrımı uzun uzun kuruyor.",
+  "Maliyet sırasının ilk adımı: “n nedir?”, grafta iki sayı, sayılarda değer mi basamak sayısı mı. Sık atlanan koşulu soruya çeviriyor. “Özyineleme derinliğini unutma” da kalsın.",
+  "Bilmediğini söyleme üçlüsü: sınırı adlandır, komşu bildiğini ver, yolu göster. Yazılı cevapta da aynen işler. BOUN 41 adlarını ve sırasını kullanıyor.",
+  "“Koşulu değiştir, konuyu değil.” Bozulma noktasını bulmanın yöntemi olarak yaşar.",
+  "Küçük örneğin işi: “seni yanlış genellemeden korur”. Şekil 2'nin yedi sayısı bunu gerçekten yapıyor, yeter ki metin onlardan ağacı kursun.",
+  "“Mertebesini söyle ve mertebe olduğunu belirt.” Tahmini ölçümden ayırmayı kısa ve uygulanır biçimde söylüyor.",
+  "Kaynakçadaki “güncel hâlini kendin kontrol et” uyarısı; sayfa gerçekten değişti."
+ ],
+ "ozet_notu": {
+  "cekirdek": [
+   "Temel fikir ilk cümlede: koşulsuz bir teknik cümle, yanlış olduğu durumu da kapsar; tam cevap iddiayı koşulu, nedeni ve bozulduğu yerle birlikte yazar.",
+   "Dört parçanın işi: iddia ne olduğunu, koşul hangi girdiler ve hangi model için doğru olduğunu, neden işin nereden geldiğini, bozulma noktası koşul kalkınca ne olduğunu söyler.",
+   "Bozulma noktası ayrıca aranmaz: kendi koşulunu kaldır, onu bozan girdiyi bul, maliyetin nereye çıktığını yaz.",
+   "Kalıp bilmediğini doldurmaz, gösterir: koşul satırı boş kalıyorsa çalışılacak yer orasıdır. O yerde uydurma; nereye kadar bildiğini, en yakın bildiğini ve nasıl bulacağını yaz.",
+   "Biçimi soru belirler: “neden, ne kadar sürer, hangisi” dört parçayı; “ispatla” adımları; “yaz” çalışan kodu ve yanında neyi doğru tuttuğunu, maliyetini, sınır girdisini ister.",
+   "Yer kalırsa: doğruluk cevabında değişmez tek başına yetmez, çıkış koşuluyla birleşince sonucu verir; durduğu ayrıca gösterilir."
+  ],
+  "ornek": "“Arama ağacında arama log n adım sürer” cümlesi ve 3, 9, 1, 7, 2, 8, 4 sayıları. Arama ağacı ilk geçişte bir yan cümleyle açılsın: her düğümün solundakiler küçük, sağındakiler büyük. Bu sırayla eklenince 8 için dört düğüme bakılır: 3, 9, 7, 8. Aynı sayılar küçükten büyüğe eklenirse ağaç zincire döner, 9 için yedi düğüme bakılır. Demek ki cümlede bir koşul eksik: bakılan düğüm sayısı en çok yükseklik + 1'dir ve bu ancak ağaç dengeliyse log₂ n dolayında kalır. Dört parça bu tek örnekten sırayla çıkar. Ağaç kurulup sayılar çalıştırılarak alındı; bugün tam metinde yalnız şekilde izleri var, özete girmeden önce gövdeye eklenmeli. Hash örneği tam metinde kalsın: BOUN 1'in özeti aynı cümleyle kuruluyor.",
+  "sinir": "Kalıp, doğruluğu bir koşula bağlı iddialar için. İspat, kod ve süreç sorularında zorlanmaz; √2'nin irrasyonel olması gibi koşulsuz bir teoremde bozulma noktası aranmaz. Bölüm örnek soru, puanlama ve sınav dili yayımlamıyor; hangi parçanın kaç puan getireceği bilinmiyor. Sözlü anlatım yalnız doktorada, yazılıyı geçen için gerekiyor.",
+  "sonrakine_birak": "Hangi konuda koşul satırını boş bıraktığını ölçen tablo, tekrarların araya konması ve son hafta planı (BOUN 41). Sınavın soru dağılımı ve konu seçimi de burada anlatılmasın, BOUN 1'e ait."
+ },
+ "engeller": [
+  "Fiorella ve Mayer (2013) okunamadı: ScienceDirect 403 verdi, aşılmaya çalışılmadı; Crossref, OpenAlex ve Semantic Scholar özet vermiyor. Bulgular yazarın 2023 derlemesinden aktarıldı.",
+  "Huang ve Langston'un yalnız özeti okundu (Crossref); yerinde birleştirme ayrıca Go kaynak kodundan ve çalıştırılan bir uyarlamadan doğrulandı.",
+  "Bölüm örnek soru, puanlama ölçütü, sınavın dili ve doktora sözlüsünün süresini yayımlamıyor. Soru başına 30 dakika, eşit bölme varsayan bir hesap.",
+  "Bu makinede C derleyicisi yok; erişim deseni ölçümleri Node 24 ve Python 3.14 ile yapıldı. Süreler makineye özgü, yazıya sayı olarak girecekse yeniden ölçülmeli.",
+  "“Tam bir fonksiyon yazmak iki dakika alır” sınanamadı; kaynağı yok."
+ ]
+}

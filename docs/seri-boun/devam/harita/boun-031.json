@@ -1,0 +1,1284 @@
+{
+ "seri": "boun",
+ "sira": 31,
+ "slug": "kilitlenme-kosullar-ve-stratejiler",
+ "fikir": "Kilitlenme, her bekleyenin yine halkadaki birini beklediği kapalı bir bekleme zinciridir; halkayı ya kilitleri hep aynı sırayla alarak baştan olanaksız kılarsın, ya en kötü isteği önceden hesaplayıp kaynağı bekleterek ondan uzak durursun, ya da kapandıktan sonra bulup birini geri alırsın.",
+ "gecersiz_kilan": "Kaynağın birden çok eşdeğer örneği varsa halka tek başına kilitlenme göstermez; beklenen şey bir kilit değil başkasının üreteceği bir sinyalse ya da sıra tek bir kod yolunda bozulursa kilit sırası korumaz; üst sınırlar bilinmiyorsa bankacı kullanılamaz.",
+ "soru": "Filozoflarda tek bir oku ters çevirmek kilitlenmeyi neden olanaksız kıldı ve aynı güvenceyi başka hangi yollardan, hangi bedelle elde edersin?",
+ "cevap": "Takılan herkes bir başkasının tuttuğunu beklediği için bekleme zinciri eninde sonunda başa döner; kilitleri numara sırasıyla alırsan zincir boyunca numara hep büyür, başa dönemez. Sıra konamıyorsa kaynağı yalnız “herkes en fazlasını istese bile hepsi bitebilir mi” sınavını geçerse verirsin ya da kilitlenmeye izin verip halkadaki birini geri alırsın.",
+ "terimler": [
+  {
+   "terim": "elde tutup bekleme",
+   "is": "Elindekini bırakmadan yenisini istemek; hepsini baştan alarak ya da istemeden önce bırakarak ortadan kaldırılan koşul.",
+   "kritik": true
+  },
+  {
+   "terim": "önkesmesizlik",
+   "is": "Kaynağın, tutandan zorla alınamaması; bekleyenin neden kendi gücüyle kurtulamadığını açıklar.",
+   "kritik": true
+  },
+  {
+   "terim": "döngüsel bekleme",
+   "is": "Bekleme zincirinin başladığı yere dönmesi; kilit sırasının hedef aldığı koşul.",
+   "kritik": true
+  },
+  {
+   "terim": "önleme",
+   "is": "Dört koşuldan birini kural koyarak baştan olanaksız kılmak; çalışırken denetim gerektirmez, bedeli kodun yazılışındadır.",
+   "kritik": true
+  },
+  {
+   "terim": "kilit sırası",
+   "is": "Kilitlere sıra verip her yerde o sırayla almak; bekleme zincirinde sıra hep büyüdüğü için halka kapanamaz.",
+   "kritik": true
+  },
+  {
+   "terim": "kaçınma",
+   "is": "Koşulları yerinde bırakıp her isteği, en kötü durumda herkes yine de bitebilir mi diye sınamak ve gerekiyorsa bekletmek.",
+   "kritik": true
+  },
+  {
+   "terim": "bankacı algoritması",
+   "is": "Üst sınırları bilinen süreçler için kaçınma kararını veren yordam: verilmiş gibi yapar, herkesi bitirebilecek bir sıra arar.",
+   "kritik": true
+  },
+  {
+   "terim": "güvenli ve güvensiz durum",
+   "is": "Herkesin en fazlasını istese bile bitebileceği bir sıranın var olup olmadığını söyler; kilitli durumdan ayrı bir ölçüdür.",
+   "kritik": true
+  },
+  {
+   "terim": "kaynak atama grafı",
+   "is": "Kim neyi tutuyor, kim neyi istiyor sorusunu oklarla yazar; tek örnekli kaynakta döngüsü kilitlenmenin kendisidir.",
+   "kritik": true
+  },
+  {
+   "terim": "tespit ve kurtarma",
+   "is": "Kilitlenmeye izin verip sonradan bulmak ve birini geri alarak ötekileri çözmek.",
+   "kritik": true
+  },
+  {
+   "terim": "livelock",
+   "is": "Taraflar koşmayı sürdürdüğü hâlde kimsenin işinin ilerlememesi; geri çekilip yeniden denemenin yan etkisi.",
+   "kritik": true
+  },
+  {
+   "terim": "deneme kilidi",
+   "is": "Kilit doluysa beklemek yerine hemen “alamadın” diyen istek; eldekini bırakıp geri çekilmeyi olanaklı kılar.",
+   "kritik": false
+  },
+  {
+   "terim": "hazırlık kilidi",
+   "is": "Bütün kilitleri tek seferde almak için kilit alma evresini sıraya sokan üst kilit.",
+   "kritik": false
+  },
+  {
+   "terim": "atomiklik ihlali",
+   "is": "Birlikte yürümesi gereken adımların arasına başkasının girmesi; kilitlenme dışı hataların ilk sınıfı.",
+   "kritik": false
+  },
+  {
+   "terim": "sıra ihlali",
+   "is": "İki iş parçacığı arasında gereken önce-sonra ilişkisinin zorlanmamış olması; kilitlenme dışı hataların ikinci sınıfı.",
+   "kritik": false
+  }
+ ],
+ "dayandigi_terimler": [
+  {
+   "terim": "kilitlenme",
+   "nerede": "BOUN 30 (yalnız filozof örneğiyle adlandırılıyor, tanım cümlesi yok)"
+  },
+  {
+   "terim": "beklenenler grafı",
+   "nerede": "BOUN 30"
+  },
+  {
+   "terim": "güvenlik özelliği, canlılık özelliği",
+   "nerede": "BOUN 30"
+  },
+  {
+   "terim": "kilit, karşılıklı dışlama",
+   "nerede": "BOUN 29"
+  },
+  {
+   "terim": "açlık",
+   "nerede": "BOUN 29"
+  },
+  {
+   "terim": "koşul değişkeni",
+   "nerede": "BOUN 29"
+  },
+  {
+   "terim": "semafor",
+   "nerede": "BOUN 29"
+  },
+  {
+   "terim": "karşılaştır-ve-değiştir",
+   "nerede": "BOUN 29"
+  },
+  {
+   "terim": "atomik (bölünmez) işlem",
+   "nerede": "BOUN 29"
+  },
+  {
+   "terim": "ince taneli kilitleme",
+   "nerede": "BOUN 29"
+  },
+  {
+   "terim": "dönen kilit, uyuyan kilit",
+   "nerede": "BOUN 29"
+  },
+  {
+   "terim": "öncelik tersine dönmesi, öncelik kalıtımı",
+   "nerede": "BOUN 29"
+  },
+  {
+   "terim": "önkesme",
+   "nerede": "BOUN 28"
+  },
+  {
+   "terim": "bağlam anahtarı",
+   "nerede": "BOUN 27"
+  },
+  {
+   "terim": "program sayacı",
+   "nerede": "BOUN 27"
+  },
+  {
+   "terim": "erişilebilir durum, durum makinesi",
+   "nerede": "BOUN 19"
+  },
+  {
+   "terim": "azalan ölçü",
+   "nerede": "BOUN 19"
+  },
+  {
+   "terim": "gevşetme",
+   "nerede": "BOUN 23"
+  },
+  {
+   "terim": "yönlü grafta döngü tespiti",
+   "nerede": "BOUN 16"
+  },
+  {
+   "terim": "tam sıra, kısmi sıra",
+   "nerede": "BOUN 5"
+  },
+  {
+   "terim": "kesme yordamı",
+   "nerede": "BOUN 26 ve BOUN 29"
+  },
+  {
+   "terim": "bellek sayfası",
+   "nerede": "acilmamis (BOUN 32'de açılıyor; burada “eşit boy bellek parçası” demek yeter)"
+  },
+  {
+   "terim": "düğüm kilidi (inode), disk bloğu tamponu",
+   "nerede": "acilmamis (BOUN 34'te açılıyor)"
+  },
+  {
+   "terim": "bellek eşleme",
+   "nerede": "acilmamis"
+  },
+  {
+   "terim": "kapsülleme",
+   "nerede": "acilmamis"
+  },
+  {
+   "terim": "işlem (transaction)",
+   "nerede": "acilmamis (BOUN 39'da açılıyor)"
+  }
+ ],
+ "gonderme_yapanlar": [
+  {
+   "yazi": "30 (105. ve 139–141. satırlar)",
+   "ne_ariyor": "Filozofların iki çözümünün iki ayrı koşulun adıyla anılması; döngüyü kırmanın neden yettiği; önleme, kaçınma, tespit, kurtarma; azalan ölçünün güvenli duruma, döngü tespitinin beklenenler grafına bağlanması",
+   "korunacak_yer": "Kilitlenmenin dört koşulu, Önleme ve Kaçınma bölümleri. İlk söz bugün yerine getirilmiyor, eklenmeli"
+  },
+  {
+   "yazi": "29 (49. ve 156. satırlar)",
+   "ne_ariyor": "İnce taneli kilitlemenin kilitlenme bedeli; sıradaki yazılardan birinde dört koşul, önleme ve kaçınma",
+   "korunacak_yer": "Önleme: xv6'nın kilit zinciri ve ince taneli kilitleme cümlesi (kaynağın gücüne indirilerek)"
+  },
+  {
+   "yazi": "26 (25. ve 31. satırlar)",
+   "ne_ariyor": "Kilitlenmenin koşullarının durum makinesi diliyle yazılması; eşzamanlılık bölümünün parçası olması",
+   "korunacak_yer": "Kilitlenmenin dört koşulu: erişilebilir durum taraması ve modelin tanımı"
+  },
+  {
+   "yazi": "27 (51. satır)",
+   "ne_ariyor": "Beklenen olay hiç gerçekleşmezse sürecin sonsuza kadar engellenmiş kalması",
+   "korunacak_yer": "Kilitlenmenin dört koşulu: bekleyenin beklediğini yalnız başka bir bekleyenin verebilmesi (tanım eklenince tam karşılanır)"
+  },
+  {
+   "yazi": "32 (21. satır)",
+   "ne_ariyor": "İşlemci sanallaştırması ve eşzamanlılık cephesinin burada kapanması",
+   "korunacak_yer": "Kapanış; ayrı bir içerik beklemiyor"
+  },
+  {
+   "yazi": "34 (119. satır)",
+   "ne_ariyor": "Livelock'un tanımı ve kilitlenmeden farkı",
+   "korunacak_yer": "Önleme: deneme kilidi paragrafındaki livelock tanımı ve İngilizce bırakma gerekçesi"
+  },
+  {
+   "yazi": "35 (21. ve 29. satırlar)",
+   "ne_ariyor": "Bankacının güvenli durumunun güvenlik özelliği ailesinden olması; kilitlenme ve açlığın canlılık ihlali olması",
+   "korunacak_yer": "Kaçınma: güvenli durum tanımı ve Kilitlenme, açlık, livelock bölümü. İki sözü birden doğru kılacak iki cümle eklenmeli"
+  },
+  {
+   "yazi": "39 (23. ve 145. satırlar)",
+   "ne_ariyor": "Dört koşul; veritabanının önlemek yerine bekleme grafında döngü arayıp birini geri alması",
+   "korunacak_yer": "Tespit ve kurtarma: veritabanı örneği (yeniden başlatma sözü düzeltilerek)"
+  },
+  {
+   "yazi": "41 (55. ve 124. satırlar)",
+   "ne_ariyor": "1971 metninin ikinci koşula “wait for” dediği; kilitlenme çözümlemesi",
+   "korunacak_yer": "Kaynakça: Coffman, Elphick ve Shoshani kaydındaki ad farkı ve nitelik farkı"
+  },
+  {
+   "yazi": "7 (23. satır)",
+   "ne_ariyor": "Kilitlenme tespitinin bir graf işi olması",
+   "korunacak_yer": "Tespit ve kurtarma: kaynak atama grafı"
+  },
+  {
+   "yazi": "1 (77. ve 93. satırlar)",
+   "ne_ariyor": "Kilitlenmenin CMPE322 kapsamında olması",
+   "korunacak_yer": "Yazının dört strateji düzeni ve ders tanımı kaydı"
+  }
+ ],
+ "gondermeler": [
+  {
+   "hedef": "30 Klasik Eşzamanlılık Problemleri",
+   "ne_ariyor": "Filozoflarda tek bir oku çevirerek beklenenler grafındaki döngüyü kırmak ve kaba kuvvet taraması",
+   "hedefte": "var",
+   "not": "103–109. satırlar: 82 durumda bir kilitlenme, ters sıralı kurulumda 70 durumda hiç."
+  },
+  {
+   "hedef": "29 ve 30 (“önceki iki makale”)",
+   "ne_ariyor": "Paylaşılan erişimi kilit altına almak, koşul değişkeniyle sırayı zorlamak",
+   "hedefte": "var",
+   "not": ""
+  },
+  {
+   "hedef": "30 Klasik Eşzamanlılık Problemleri",
+   "ne_ariyor": "Güvenlik ve canlılık özelliği ayrımı; Lamport'un özellik sınıfı",
+   "hedefte": "var",
+   "not": "25–31. satırlar. Lamport'un adı orada yalnız kaynakçada; bu yazı da adı açıklamadan kullanıyor."
+  },
+  {
+   "hedef": "29 Senkronizasyon",
+   "ne_ariyor": "İnce taneli kilitleme borcu: bedelinin kilitlenme riski olduğu",
+   "hedefte": "var",
+   "not": "49. satır."
+  },
+  {
+   "hedef": "29 Senkronizasyon",
+   "ne_ariyor": "Karşılaştır-ve-değiştir komutu",
+   "hedefte": "var",
+   "not": "90. satır."
+  },
+  {
+   "hedef": "29 Senkronizasyon",
+   "ne_ariyor": "Öncelik tersine dönmesi ve öncelik kalıtımı",
+   "hedefte": "var",
+   "not": "100. satır. Üç iş parçacıklı biçim bu yazının tablosundaki ölçütle çelişiyor."
+  },
+  {
+   "hedef": "19 Doğruluk",
+   "ne_ariyor": "Azalan ölçüyle sonlanma ispatı",
+   "hedefte": "var",
+   "not": "129–135. satırlar."
+  },
+  {
+   "hedef": "23 Graf Algoritmaları",
+   "ne_ariyor": "Tespitte doğrudan uygulanacak döngü tespiti",
+   "hedefte": "yok",
+   "not": "Doğru hedef BOUN 16 “Graf Temsilleri, BFS ve DFS”, 121. satır. BOUN 30, 141. satır da aynı yanlış adresi veriyor."
+  },
+  {
+   "hedef": "23 Graf Algoritmaları",
+   "ne_ariyor": "Gevşetme: elde tutulan tahminin iyileştirilmesi",
+   "hedefte": "kismen",
+   "not": "87. satırda var; ama serbest para bir tahmin değil, benzetme oturmuyor."
+  },
+  {
+   "hedef": "14 Hashing",
+   "ne_ariyor": "Doğrudan erişim dizisi (sayfa tablosu için)",
+   "hedefte": "var",
+   "not": "45. satır. Sıradaki yazının cevabı olduğu için burada anılmasına gerek yok."
+  },
+  {
+   "hedef": "26 İşletim Sistemi Nedir",
+   "ne_ariyor": "Tuzak kavramı",
+   "hedefte": "var",
+   "not": "55. satır."
+  },
+  {
+   "hedef": "32 Bellek Yönetimi",
+   "ne_ariyor": "Taban ve sınır, bölütleme, sayfalama, çok düzeyli tablonun ağaç oluşu",
+   "hedefte": "var",
+   "not": "İleriye verilen söz tutuluyor; söz olarak tekrar gerekmiyor."
+  }
+ ],
+ "bosluklar": [
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "yuksek",
+   "yer": "Kilitlenmenin dört koşulu",
+   "alinti": "Bu dört koşuldan **herhangi biri sağlanmazsa kilitlenme olamaz.** Cümlenin yönüne dikkat: koşullar **gereklidir**.",
+   "sorun": "Yazının başlık sorusu buydu (“neden yeterliydi?”), cevap ise hüküm olarak veriliyor. Dört koşulun nereden çıktığı, her birinin neden gerekli olduğu ve bekleyenlerin neden mutlaka bir halka kapattığı hiçbir yerde kurulmuyor. Okur listeyi ezberler, “halka kapanmadan da takılamaz mıydık?” sorusuna cevap veremez.",
+   "kanit": "Eksik gerekçe (kendi çıkarımım): takılan bir iş parçacığı, başkasının tuttuğu bir kilidi bekliyor. Tutan beklemiyor olsaydı çalışır, kilidi bırakırdı; demek ki o da bekliyor. Bu zinciri izle: iş parçacığı sayısı sonlu olduğu için bir yerde daha önce uğradığın birine dönersin. Sayısal sınama: 2–3 iş parçacığı ve 4 kilitle 3.000 rastgele kurulum denedim; “a elindeyken b alınıyor” oklarında döngü bulunmayan 1.681 kurulumun hiçbirinde kilitlenmeye ulaşılamadı. Coffman, Elphick ve Shoshani 1971, s. 73 aynı yönde: doğrusal sıra altında durum grafında çevrim olamaz. https://uobdv.github.io/Design-Verification/Supplementary/System_Deadlocks-Four_necessary_and_sufficient_conditions_for_deadlock.pdf",
+   "oneri": "Zincir gerekçesi listeden önce üç dört cümleyle kurulsun, koşullar onun içinden çıksın: kaynak paylaşılabilseydi bekleyen olmazdı; bekleyen elindekini bıraksaydı zincir onda kopardı; kaynak zorla alınabilseydi bekleyen istediğini alırdı; zincir başa dönmeseydi sondaki çalışıp herkesi sırayla çözerdi. “Biri sağlanmazsa olamaz” cümlesi bunun sonucu olarak gelsin."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "yuksek",
+   "yer": "Önleme: dört koşuldan birini kaldırmak",
+   "alinti": "her kod yolu kilitleri o sırayla alır; sıra korunuyorsa döngü kapanamaz",
+   "sorun": "Bölümün en çok işe yarayan tekniği ispatsız bırakılmış. Sıranın döngüyü neden engellediği söylenmediği için okur bunu filozoflardaki “bir oku ters çevir” hamlesiyle de birleştiremiyor; oysa iki yazının bağlanacağı yer burası.",
+   "kanit": "İspat: kilitlere numara ver, herkes küçükten büyüğe alsın. T1'in beklediği kilidin numarası elindekilerin hepsinden büyüktür; o kilidi tutan T2 de daha büyüğünü bekler. Numara her adımda kesin büyür; halka başa dönseydi bir sayı kendinden büyük çıkardı. Kodla: 3 iş parçacığı ve 4 kilitle 1.500 kurulumda kilitler sıralı alınınca kilitlenebilen 0, aynı kilitler rastgele sırada alınınca 781. Filozoflarda çatalları 0–4 diye numaralarsan “önce küçüğü al” kuralı yalnız P4'ün sırasını değiştirir (önce 0, sonra 4): BOUN 30'daki çözüm bu kuralın kendisi.",
+   "oneri": "Çelişki, kilit numaralarıyla iki üç cümlede kurulsun ve hemen filozoflara uygulansın: çatallar 0–4, herkes küçük numaralıyı önce alır, yalnız P4'ünki ters döner. Girişteki “neden yeterliydi?” sorusu burada cevaplanmış olur."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "yuksek",
+   "yer": "Kilitlenme, açlık, livelock: aynı şey değiller (tablo) ve Mülakatta nasıl görünür (altıncı hata)",
+   "alinti": "kilitlenmede sistem durur, açlıkta sistem ilerler ama biri hep dışarıda kalır",
+   "sorun": "“Sistem ilerliyor mu?” sorusu kilitlenmeyi ayırmaz: kilitlenme çoğu zaman birkaç iş parçacığını tutar, kalanlar çalışır. Bu ölçütle okur, iki isteği kilitlenmiş ama ötekileri yanıtlayan bir sunucuya bakıp “sistem ilerliyor, öyleyse açlık” der. Yazı kendi tespit bölümüyle de çelişiyor: iki işlem kilitliyken veritabanının dedektörü çalışıyor.",
+   "kanit": "Model: T1 ile T2 ters sırada kilitli, T3 kendi kilidiyle döngüde. T1 ve T2 sonsuza kadar takılıyken T3 ilerliyor; “kimse adım atamıyor” ölçütü bu kurulumda hiç kilitlenme bulmuyor. Coffman ve ark. 1971, s. 70 de o kaynaklara gerek duymayan öteki görevlerin sürebileceğini söylüyor. https://uobdv.github.io/Design-Verification/Supplementary/System_Deadlocks-Four_necessary_and_sufficient_conditions_for_deadlock.pdf",
+   "oneri": "Ayırt edici soru “beklenen olayı kim gerçekleştirebilir?” olsun. Kilitlenmede yalnız kümenin içindekiler, onlar da bekliyor; dışarıdan biri karışmadıkça ne kadar beklense çözülmez. Açlıkta kaynak tekrar tekrar boşalır ama hep başkasına gider; bir sonraki seçim durumu kurtarabilir. Livelock'ta kümedekiler koşar, hiçbirinin işi bitmez. Tablonun ilk sütunu “Bu küme kendiliğinden çözülebilir mi?” olsun: kilitlenmede hayır; açlıkta evet, sıra bir kez gelirse; livelock'ta zamanlama kayarsa evet, ama güvencesi yok. “Sistem durur” cümlesi çıksın."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "yuksek",
+   "yer": "Önleme: dört koşuldan birini kaldırmak (deneme kilidi paragrafı)",
+   "alinti": "Çaresi genellikle geri çekilmeden önce rastgele bir gecikme koymaktır.",
+   "sorun": "Gecikme yanlış yere konmuş. Geri çekilmek, eldeki kilidi bırakmak demek; ondan önce beklersen kilidi beklerken de tutarsın, karşıdaki ikinci kilidini alamaz. Okur bunu koda dökerse iki taraf, bıraktıktan sonra beklemeye göre kat kat çok çarpışır.",
+   "kanit": "OSTEP, No Preemption alt başlığı: gecikme, ilk kilit bırakıldıktan sonra, başa dönüp yeniden denemeden önce konuyor. https://pages.cs.wisc.edu/~remzi/OSTEP/threads-bugs.pdf (bölüm 32, Sürüm 1.20, erişim 23 Aralık 2026). Benzetim (400 koşu, gecikme 0–64 birim): bıraktıktan sonra beklemede ortalama 2,06 başarısız deneme ve ortanca süre 53; bırakmadan önce beklemede 32,08 başarısız deneme, ortanca süre 423 ve 2.000 birimde bitmeyen 9 koşu. Gecikme 0–4 ve 0–16 iken de sıralama aynı; hiç gecikme yokken adımları eşit iki taraf hiçbir koşuda bitiremiyor.",
+   "oneri": "“İlk kilidi bırak, rastgele bir süre bekle, sonra baştan dene” diye yazılsın ve nedeni eklensin: iki taraf farklı süreler beklediği için aynı anda geri dönüp yeniden çarpışma olasılığı düşer, sıfırlanmaz."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "yuksek",
+   "yer": "Kilitlenmenin dört koşulu (durum taraması)",
+   "alinti": "kilitlenme kodun bir özelliği değil, **belirli bir izin** özelliğidir",
+   "sorun": "Aynı paragraftaki sayılar tersini gösteriyor: yalnız kodun kilit sırası değişince kilitli durum 1'den 0'a iniyor. Kilitlenmenin olanağı koddadır, bir koşuda yaşanıp yaşanmaması zamanlamaya bağlıdır. Bu ayrım kaybolunca önleme anlamsızlaşır (düzeltilecek şey kod değilse ne?) ve “19'da 1” küçük bir olasılık gibi okunur.",
+   "kanit": "Kendi taramam: ters sıra 19 durum, 1 kilitlenme; aynı sıra 16 durum, 0. Olasılık 19'da 1 değil: her adımda koşacak iş parçacığını yazı turayla seçen çizelgede 1/2. Gerçek iş parçacıklarıyla (Python 3.14) iki alış arasında iş yokken 3.000 koşuda 0, araya 1 ms konunca 60 koşunun 60'ı takıldı. Linux'un lockdep denetleyicisi, kilitlenme hiç yaşanmadan, tek tek koşan yolların kilit zincirlerine bakıp olanağı buluyor: https://docs.kernel.org/locking/lockdep-design.html",
+   "oneri": "Cümle ikiye ayrılsın: kilitlenebilir olmak kodun, o koşuda kilitlenmek izin özelliğidir. Ardından sonucu gelsin: testte hiç görmemek yokluğunu göstermez; bakılacak yer iç içe alınan kilit çiftlerinin sırasıdır. 19'da 1'in bir olasılık olmadığı yarım cümleyle söylensin."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "yuksek",
+   "yer": "Mülakatta nasıl görünür (bölümün başlığı ve tamamı)",
+   "alinti": "Kilitlenmede takip zinciri şu sırayla kurulabilir: **dört koşulu say → birini kaldırmayı anlat → bankacıyı sor",
+   "sorun": "Bölüm karşında art arda soru soran birini varsayıyor; yüksek lisansın bilim sınavı artık yazılı. 216 sözcüğün 107'si altı hatalık liste ve beşi gövdede zaten var, 36'sı İngilizce karşılıklar. Konu bilgisi olarak yaşayacak üç şey kalıyor: bankacının genel amaçlı sistemde neden kullanılmadığı (üst sınır bilinmez), “sıra koy, gerekirse tespit et” sonucu, tek büyük kilit ile çok küçük kilit arasındaki takas.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026): bütün adaylar yazılı sınava giriyor, 12 sorudan 6'sı çözülüyor, işletim sistemleri ileri konulardaki altı sorunun alanlarından biri. Sözlü yalnız doktorada, yazılıyı geçene. Sözcükleri saydım.",
+   "oneri": "Üç cümle gövdedeki yerine taşınsın, kalanı çıksın. Açıklama, çözme ve ispat becerisi olarak yerine kâğıtta yapılacak iki kısa iş konabilir: (a) iki fonksiyonun kilit alışlarından “elindeyken aldı” oklarını çiz, döngüyü bul, sırayı düzelt ve neden yettiğini göster; (b) iki süreçli, iki kaynak türlü tabloda durum güvenli mi, istek karşılanır mı karar ver (sayılar çok kaynaklı örnek bulgusunda). Başlık bugünkü sınavı yanlış anlattığı için değişmeli."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Kilitlenme, açlık, livelock: aynı şey değiller",
+   "alinti": "Dördü de birer canlılık ihlalidir; hiçbiri güvenlik ihlali değildir.",
+   "sorun": "“Hiçbiri” hükmü tutmuyor. “Sistem kilitli duruma hiç girmez” bir güvenlik özelliğidir: kötü olay bellidir, olduğu anda görülür, dönüşü yoktur. Yazı da kilitlenmeyi böyle sınadı: erişilebilir durumların hiçbiri kilitli mi? BOUN 35 bankacının güvenli durumunu güvenlik özelliği ailesinden sayıyor, iki yazı çelişiyor. Cümlenin ilk yarısı ise savunulabilir: ders kitabı kilitlenmeyi, açlığı ve öncelik tersine dönmesini “liveness” başlığında topluyor.",
+   "kanit": "Alpern ve Schneider 1985 (Information Processing Letters 21, s. 181–182) kilitlenmesizliği güvenlik özelliklerine, açlıksızlığı canlılık özelliklerine örnek veriyor: https://www.cs.cornell.edu/fbs/publications/DefLiveness.pdf . Lamport 1977 üretici-tüketicide kilitlenme olmadığını canlılık bölümünde, iletilerin akmayı sürdürmesi olarak ispatlıyor: https://lamport.azurewebsites.net/pubs/proving.pdf . Silberschatz ve ark., 6. bölüm slaytları 56–58 üçünü canlılık bozulması diye anlatıyor: https://www.os-book.com/OS10/slide-dir/PPTX-dir/ch6.pptx (hepsi 23 Aralık 2026'da açıldı). BOUN 30, 27. satır kilitlenmesizliği canlılık özelliği sayıyor; BOUN 35, 21. satır: güvenli durum “aynı ailedendi”.",
+   "oneri": "İki cümle yan yana yazılsın: “kilitli duruma hiç girilmez” güvenlik özelliğidir, erişilebilir durumlar taranarak gösterilir; “kilidi bekleyen sonunda alır” canlılık özelliğidir ve kilitlenme onu da bozar. “Hiçbiri güvenlik ihlali değildir” çıksın. Böylece BOUN 30, BOUN 35 ve ders kitabının başlığı birlikte doğru kalır."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Döngüyü kırdık, ama neden yeterliydi?",
+   "alinti": "Kilitlenme, eşzamanlılık hatalarının en ünlüsüdür ama en sık görüleni değildir.",
+   "sorun": "Genel bir yasa gibi duran cümle tek bir örnekleme dayanıyor: C/C++ ile yazılmış dört uygulamanın hata kayıtlarından rastgele seçilmiş 105 düzeltilmiş hata. “105 hata sayar” sözü de bütün hataların sayıldığı izlenimini veriyor; çalışmanın adı ve yılı metinde yok.",
+   "kanit": "Lu ve ark., ASPLOS 2008, bölüm 1.2 ve 2.3: yazarlar bütün eşzamanlı programlar için genel sonuç çıkarmak istemediklerini, sonuçların incelenen uygulamalar ve dillerle birlikte okunması gerektiğini yazıyor. https://people.cs.uchicago.edu/~shanlu/preprint/asplos122-lu.pdf",
+   "oneri": "Kapsam cümleye girsin: “Lu ve arkadaşlarının 2008'de dört büyük C/C++ projesinden rastgele seçtiği 105 düzeltilmiş hatanın 31'i kilitlenmeydi.” İlk cümle bu örneklemle sınırlansın. Çare cümlesi de yumuşasın: aynı çalışmada kilitlenme dışı 74 hatanın yalnız 20'si kilit ekleyip değiştirerek düzeltilmiş (Bulgu 9)."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Kilitlenmenin dört koşulu",
+   "alinti": "En küçük kilitlenme iki kilit ve iki iş parçacığıyla kurulur.",
+   "sorun": "Daha küçüğü var ve seyrek değil: elindeki kilidi yeniden isteyen tek iş parçacığı kendini sonsuza kadar bekletir. Yazı bunu söylemediği için aşağıdaki adres sırası kodunun açığı da görünmüyor (iki parametre aynı kilitse).",
+   "kanit": "Lu ve ark. 2008, Bulgu 4: 31 kilitlenme hatasının 7'si tek iş parçacığıyla ortaya çıkıyor, çoğunlukla kendi tuttuğu kaynağı yeniden isteyerek. https://people.cs.uchicago.edu/~shanlu/preprint/asplos122-lu.pdf . Python'da threading.Lock ile denedim: kilidi tutan iş parçacığı aynı kilidi 0,5 saniyede alamadı.",
+   "oneri": "“İki iş parçacıklı en küçük kilitlenme” densin ve bir cümle eklensin: aynı kilidi bırakmadan ikinci kez istemek tek başına kilitlenmedir; incelenen 31 hatanın 7'si böyledir."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "orta",
+   "yer": "Kilitlenmenin dört koşulu",
+   "alinti": "T1 L1'i, T2 L2'yi tutar ve ikisi de ötekinin tuttuğunu ister",
+   "sorun": "Yazı kilitlenmeyi hiç tanımlamıyor, yalnız örnekliyor; BOUN 30 da adı filozof örneğinin üstüne koyup geçmişti. Tanım olmayınca kilitlenme ile açlık, birkaç iş parçacığını tutan kilitlenme ve sinyal beklerken takılma birbirinden ayrılamıyor.",
+   "kanit": "BOUN 29 ve 30'da kilitlenme geçen satırları okudum; tanım cümlesi yok (BOUN 30, 101. satır: beş filozof “sonsuza kadar donar”, bunun adı kilitlenmedir). Silberschatz ve ark., 6. bölüm slaytları, 57. slayt kilitlenmeyi, yalnız bekleyenlerden birinin doğurabileceği bir olayı süresiz beklemek diye tanımlıyor: https://www.os-book.com/OS10/slide-dir/PPTX-dir/ch6.pptx . Coffman ve ark. 1971'in tespit algoritması da bütün sistemi değil, kilitli görevlerin kümesini buluyor (s. 73–74). https://uobdv.github.io/Design-Verification/Supplementary/System_Deadlocks-Four_necessary_and_sufficient_conditions_for_deadlock.pdf",
+   "oneri": "Örnekten hemen sonra tek cümlelik tanım: bir kümedeki her iş parçacığı, yalnız kümedekilerden birinin yapabileceği bir şeyi bekliyorsa küme kilitlenmiştir. Kendi kilidini bekleyen tek iş parçacığı da bu tanıma girer. T1 ile T2 bu cümleyle okunsun; açlık karşılaştırması da buradan çıksın."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Kilitlenmenin dört koşulu",
+   "alinti": "**Önkesmesizlik (no preemption):** kaynak, onu tutan iş parçacığından zorla alınamaz.",
+   "sorun": "Okur üç yazı önce çizelgeleyicinin çalışan işi önkestiğini öğrendi. Burada “önkesmesizlik” koşulunu görünce önkesmeli bir işletim sisteminde kilitlenme olamayacağını sanabilir. Neden alınamadığı da söylenmiyor.",
+   "kanit": "BOUN 28, 59–61. satırlar ve BOUN 29, 88. satır önkesmeyi işlemci için kuruyor. Coffman ve ark. 1971, s. 73: geri alma, durumu kolay saklanıp sonra yerine konabilen kaynaklarda, işlemcide olduğu gibi, elverişli. https://uobdv.github.io/Design-Verification/Supplementary/System_Deadlocks-Four_necessary_and_sufficient_conditions_for_deadlock.pdf",
+   "oneri": "İki cümle: çizelgeleyici senden işlemciyi alabilir, kilidi almaz; kilit sen koşmazken de sende kalır. İşlemcinin durumu yazmaçlara kaydedilip geri yüklenir, kilidin koruduğu yarım kalmış güncelleme ise başkasına verilemez."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Önleme: dört koşuldan birini kaldırmak",
+   "alinti": "**Döngüsel bekleme** en pratik hedeftir. Kilitler üzerinde **tam bir sıra** tanımlanır",
+   "sorun": "Neden en pratik olduğu söylenmiyor, bedeli yalnız kutuda, sınırı yalnız kaynakçada geçiyor. Oysa sırayı korumak zor olabilir: çağırdığın modül kilidi ters sırada isteyebilir, bazen de hangi kilidi alacağını ancak birini tuttuktan sonra öğrenirsin.",
+   "kanit": "xv6 kitabı 6.4 (https://pdos.csail.mit.edu/6.828/2024/xv6/book-riscv-rev4.pdf): sıranın program yapısıyla çatışabildiğini, kilitlerin kimliğinin önceden bilinemediği durumları ve alınan kilitlerin fonksiyonun sözleşmesine girdiğini anlatıyor. Yazının kaynakçası ilk ikisini anıyor, gövdesi hiçbirini. Kutudaki bedel cümlesi: “sıranın bir sözleşme olması … tek bir dikkatsizlik yeter”.",
+   "oneri": "Gerekçe: dışlama ile zorla alınamama kilidin işinin kendisidir; elde tutma, iki veriye birden dokunan işte çoğu zaman kaçınılmazdır; kod yazanın elinde kalan, alma sırasıdır. Sonra bedel (sıra bütün kod tabanının uyduğu bir kural) ve iki sınır tek paragrafta toplansın. Uygulama için bir araç adı verilebilir: Linux'ta lockdep, yolları tek tek görmesi yettiği için ters sırayı kilitlenme yaşanmadan bildirir (https://docs.kernel.org/locking/lockdep-design.html)."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Önleme: dört koşuldan birini kaldırmak",
+   "alinti": "Büyük sistemlerde tam sıra ağırdır, **kısmi sıra** yeter",
+   "sorun": "Ne zaman yettiği söylenmiyor. “Her çift için anlaştık” demek yetmez: T1 L1→L2, T2 L2→L3, T3 L3→L1 alırsa her çiftin tek bir sırası vardır ama halka kapanır.",
+   "kanit": "Üç iş parçacığı ve üç kilitle tarama: bu kurulumda 87 durumdan 1'i kilitlenme; T3 de L1→L3 alınca 72 durumda 0. Kısmi sıra BOUN 5'te (113–119. satırlar) geçişli bir bağıntı olarak tanımlı; bu halka zaten kısmi sıra değil, ama okur bağlantıyı kuramaz.",
+   "oneri": "Koşul yazılsın: birlikte tutulabilen her iki kilit sıralı olmalı ve “önce alınır” okları halka yapmamalı; hiç birlikte tutulmayan kilitleri sıralamaya gerek yok. Üç kilitli karşı örnek (üç filozof) bunu bir satırda gösterir."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Önleme bölümü ve ilk Sesli anlat kutusu",
+   "alinti": "bütün kilitlere küresel bir sıra koy ve her yerde o sırayla al",
+   "sorun": "Kilit sırası yalnız kilit beklemelerini kapsar; yazı bu sınırı söylemiyor. Bir iş parçacığı kilit tutarken başkasının üreteceği bir sinyali beklerse tek kilitle bile takılırsın ve uyulacak bir sıra yoktur. Okur bu kilitlenmeyi bir önceki yazıda gördü, burada hangi önlemin onu yakaladığını öğrenmiyor.",
+   "kanit": "Model: T1 kilidi alıp sinyal bekliyor, T2 sinyali vermek için aynı kilidi istiyor: 8 durumdan 1'i kilitlenme. T1 önce sinyali bekleyip sonra kilidi alınca 0. BOUN 30, 63–65. satırlar: kilit en dıştayken 14 durumun ikisi kilitlenme.",
+   "oneri": "Önleme bölümünün sonuna bir sınır cümlesi: kilit sırası, beklenen şey kilitse korur; kilit tutarken başkasının göndereceği bir bildirimi bekleme. Üretici-tüketicideki semafor örneği tek cümleyle hatırlatılsın."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Önleme: dört koşuldan birini kaldırmak (hazırlık kilidi)",
+   "alinti": "Bunun bir koşulu var: herhangi bir kilidi alan her kod yolu önce hazırlık kilidini almalıdır.",
+   "sorun": "Koşul eksik. Kurala uyan biri, elinde L1 varken hazırlık kilidine dönüp L2'yi de isterse kilitlenme geri gelir: o hazırlık kilidini bekler, hazırlık kilidini tutan da L1'i.",
+   "kanit": "Tarama: T1 sırayla H, L1 alıp H'yi bırakıyor, sonra yeniden H, L2; T2 H, L1. Her alış H'den geçtiği hâlde 28 durumdan 1'i kilitlenme: T1 L1'i tutup H'yi, T2 H'yi tutup L1'i bekliyor. Bütün kilitler tek seferde alınınca 30 durumda 0. Ayrıca biri H'yi tutup kilit beklerken bambaşka bir L3 isteyen de duruyor.",
+   "oneri": "Koşul iki parçalı yazılsın: her kilit hazırlık kilidinin altında alınır ve elinde kilit olan bir daha kilit istemez; sonradan yenisi gerekirse hepsini bırakıp baştan alır. Bedellere üçüncüsü eklensin: hazırlık kilidini tutan beklediği sürece ilgisiz kilit alışları da durur."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Önleme: dört koşuldan birini kaldırmak",
+   "alinti": "**Elde tutup bekleme** koşulu, bütün kilitleri tek bir atomik adımda alarak kaldırılır",
+   "sorun": "Tek yol gibi veriliyor. Günlük kodda daha sık işe yarayan ikinci yol yok: ikinci kilidi istemeden önce ilkini bırakmak, yani aynı anda en çok bir kilit tutmak. Bedeli de farklı: arada veri değişebilir, yeniden bakmak gerekir.",
+   "kanit": "Silberschatz ve ark., 8. bölüm slaytları, 13. slayt (https://www.os-book.com/OS10/slide-dir/PPTX-dir/ch8.pptx): ya hepsini baştan iste ya da yalnız elinde kaynak yokken iste; bedel, düşük kullanım ve açlık olasılığı. Lu ve ark. 2008, Tablo 9: 31 kilitlenme hatasının 19'u, bir iş parçacığı o kaynağı almaktan vazgeçirilerek, 7'si alma sırası değiştirilerek düzeltilmiş; yazarlar ilk yolun yeni hatalar doğurabildiğini ekliyor. https://people.cs.uchicago.edu/~shanlu/preprint/asplos122-lu.pdf",
+   "oneri": "İki yol yan yana verilsin: ya hepsini baştan al ya da yenisini istemeden elindekini bırak. İkincisine kısa bir örnek ve bedeli konsun: bıraktığın anda gördüğün değer eskiyebilir, girişte tanımlanan atomiklik ihlali buradan girer."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Önleme: dört koşuldan birini kaldırmak",
+   "alinti": "**Karşılıklı dışlama** koşulunu kaldırmak, kilidi tümüyle terk etmek demektir.",
+   "sorun": "Koşul her kaynakta kaldırılamaz; yazı bunu söylemiyor ve tek yolu kilitsiz veri yapısı diye veriyor. Paylaşılabilen kaynakta (salt okunur dosya, yalnız okuyanlar) dışlama zaten gerekmez; güncellenen bir dosyada ya da tek işin kullanabildiği bir aygıtta kaldırılamaz.",
+   "kanit": "Coffman ve ark. 1971, s. 72: birinci koşul bütün kaynaklar için reddedilemez, örnek güncellenen dosya. https://uobdv.github.io/Design-Verification/Supplementary/System_Deadlocks-Four_necessary_and_sufficient_conditions_for_deadlock.pdf . Silberschatz slaytları, 13. slayt: paylaşılabilen kaynakta koşul gerekmez, paylaşılamayanda sürer. https://www.os-book.com/OS10/slide-dir/PPTX-dir/ch8.pptx",
+   "oneri": "Paragraf bu ayrımla başlasın: kaynak paylaşılabiliyorsa dışlama gerekmez (okuyucu-yazar kilidinde okuyucular gibi); paylaşılamıyorsa koşul kalır, yalnız bazı veri yapıları kilitsiz yazılabilir. Karşılaştır-ve-değiştir örneği ardından gelsin."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Önleme: dört koşuldan birini kaldırmak ve ilk Sesli anlat kutusu",
+   "alinti": "Kilit olmadığı için kilitlenme de olamaz — ama livelock hâlâ mümkündür",
+   "sorun": "Anlatılan iki örnekte (sayacı artırmak, liste başına eklemek) livelock olmaz. Bir deneme ancak araya giren başkası başarılı olduysa tutmaz; her başarısızlık başkasının ilerlemesidir. Bu, yazının kendi tablosundaki livelock satırına (“Sistem ilerler mi? Hayır”) uymaz. Geride kalan risk açlıktır: şanssız biri tekrar tekrar deneyebilir. Kutudaki “livelock'a açıktır” sözü de aynı yanlışı taşıyor.",
+   "kanit": "Tarama: 2, 3 ve 4 iş parçacığı birer kez artırırken durum grafında hiç döngü yok; en çok 1, 3 ve 6 başarısız deneme. Deneme kilidinde ise 6 adımda başlangıca dönen, kimsenin bitirmediği bir döngü var. Michael ve Scott 1996 engellemesiz algoritmayı sonlu adımda bir işlemin mutlaka tamamlanması diye tanımlıyor ve başarısız karşılaştırmayı başkasının başarısına bağlıyor: https://www.cs.rochester.edu/u/scott/papers/1996_PODC_queues.pdf . C++ taslağı lock-free yürütmelerden en az birinin tamamlanmasını öneriyor: https://eel.is/c++draft/intro.progress . Uyarının kaynağı OSTEP; oradaki cümle bu örnek için livelock olasılığını anıyor.",
+   "oneri": "“Bu döngüde senin denemen tutmadıysa başkasınınki tutmuştur; hep birlikte yerinizde sayamazsınız. Ama tek bir iş parçacığı aç kalabilir.” Livelock uyarısı burada çıksın ya da birden çok adımı geri alan başka tasarımlara bağlansın. Kutu kalırsa aynı düzeltme orada da yapılsın."
+  },
+  {
+   "tur": "kod_kusuru",
+   "onem": "orta",
+   "yer": "Önleme: dört koşuldan birini kaldırmak (adres sırası kodu)",
+   "alinti": "if (m1 > m2) { /* yüksekten alçağa adres sırası */",
+   "sorun": "Fonksiyona aynı kilit iki kez verilirse kod else dalına girer ve aynı kilidi iki kez ister: kendi kendine kilitlenir. Kod “çağıranın ne verdiğini bilmiyoruz” durumu için yazıldığından bu olasılık gerçek.",
+   "kanit": "Aynı mantığı Python'da denedim: iki parametre aynı kilitken ikinci alış 0,5 saniyede başarısız; eşitlik denetimi eklenince tek alış yetiyor. OSTEP'in kodu iki kilidin farklı olduğunu varsaydığını bir açıklama satırıyla yazıyor, yazı o satırı düşürmüş. https://pages.cs.wisc.edu/~remzi/OSTEP/threads-bugs.pdf (bölüm 32, Sürüm 1.20, erişim 23 Aralık 2026). Lu ve ark. 2008'de 31 kilitlenme hatasının 7'si tek iş parçacıklı.",
+   "oneri": "Başa bir dal konsun: m1 ile m2 aynıysa bir kez kilitle, bırakırken de bir kez bırak. En azından varsayım açıklama satırına yazılsın."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Döngüyü kırdık, ama neden yeterliydi? ve Önleme",
+   "alinti": "bir filozof çatalları ters sırada alsın, yeter",
+   "sorun": "Bir önceki yazı, filozofların iki çözümünün burada iki ayrı koşulun adıyla anılacağına söz veriyor: ters sıra ve iki çatalı bölünmez tek işlemle almak. Bu yazı ilkini hatırlatıp koşulunu adlandırmıyor, ikincisini hiç anmıyor.",
+   "kanit": "BOUN 30, 105. satır: “kilitlenme makalesinde bu iki yol iki ayrı koşulun adıyla anılacak”. Bu yazıda filozof sözcüğü yalnız girişte ve kısa tanıtımda geçiyor.",
+   "oneri": "Önleme bölümünde iki çözüm koşullarına bağlansın: ters sıra döngüsel beklemeyi, iki çatalı birden almak elde tutup beklemeyi kaldırır. Giriş hatırlatması o zaman iki cümleye iner."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Kaçınma: bankacı algoritması",
+   "alinti": "En basit bilgi, her sürecin **en fazla** ne kadar kaynak isteyeceğidir.",
+   "sorun": "Bu bilgi tek başına yetmez. “Onu bitmiş say” adımı, istediği verilen sürecin sonlu sürede bitip aldığı her şeyi geri vereceğini varsayar; sonsuz döngüdeki bir süreç “güvenli” kararını boşa çıkarır. Hiçbir üst sınırın toplamı aşmaması da gerekir, yoksa kodun son satırı yanılır. “Bankacı algoritmasının varsayımını atlamak” maddesi de yalnız ilkini sayıyor.",
+   "kanit": "Dijkstra, EWD 123, 6. bölüm iki bilgi istiyor: azami gereksinim ve istediği verilen sürecin sona ereceği; 6.1'de müşteri ancak azami gereksinimi sermayeyi aşmıyorsa kabul ediliyor. https://www.cs.utexas.edu/~EWD/transcriptions/EWD01xx/EWD123-2.html . Kodla: sermaye 10, gereksinimi 12 olan tek müşteri, borç 0. Yazıdaki son satır “güvenli” diyor, oysa müşteri hiç bitemez.",
+   "oneri": "Üç varsayım yan yana yazılsın: üst sınır önceden bilinir ve toplamı aşmaz; istediği verilen süreç sonunda biter; biten her şeyi geri verir. Hangisinin gerçek sistemde tutmadığı da burada söylensin (genel amaçlı makinede üst sınır bilinmez). Koddaki “sermaye” de metindeki 100 sayfaya bağlansın."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Kaçınma: bankacı algoritması",
+   "alinti": "onu bitmiş say, borcunu kasaya geri ekle ve kalan süreçlerle aynı soruyu tekrarla",
+   "sorun": "İki neden eksik. Kalan isteğini de verdiğimiz hâlde neden yalnız borcu ekliyoruz? Birden çok uygun süreç varsa yanlış olanı seçip çıkmaza girebilir miyiz? Yazı yordamın durduğunu gösteriyor, “güvensiz” dediğinde gerçekten hiçbir sıra kalmadığını göstermiyor.",
+   "kanit": "Kasa 39, P1'in borcu 41, kalan isteği 39: 39 verilir, kasa 0 olur; P1 bitince 80 geri gelir; 80 = 39 + 41. Seçim sırası: bitmiş sayılan her süreç kasayı büyütür, hiç küçültmez; şimdi bitebilen sonra da bitebilir. 20.000 rastgele örnekte (2–5 süreç, 1–3 kaynak türü) beş ayrı seçim kuralı ile bütün sıraları deneyen arama aynı kararı verdi. Coffman ve ark. 1971, s. 76, benzer bir model için aynı nedenle geriye dönmeye gerek olmadığını söylüyor. https://uobdv.github.io/Design-Verification/Supplementary/System_Deadlocks-Four_necessary_and_sufficient_conditions_for_deadlock.pdf",
+   "oneri": "Yordamdan önce iki cümle: verdiğin para sonunda borçla birlikte döner, o yüzden kasa borç kadar büyür; kasa yalnız büyüdüğü için hangi uygun süreci önce seçtiğin sonucu değiştirmez. Azalan ölçü cümlesi ardından gelsin: biri kararın doğruluğunu, öteki yordamın durduğunu gösterir."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Kaçınma: bankacı algoritması",
+   "alinti": "durum hâlâ güvenlidir, çünkü kalan isteği 39 olan süreç bitirilebilir",
+   "sorun": "Gerekçe yarım: bir sürecin bitmesi yetmez, ötekinin de ardından bitebilmesi gerekir. Bankacının ne yaptığı da söylenmiyor: ilk sayfayı verir, ikinci isteği bekletir. Okur algoritmayı bir karar olarak değil, dört duruma yapıştırılmış etiket olarak görüyor.",
+   "kanit": "P1'e verilince kasa 39: P1 biter, kasa 39 + 41 = 80 ≥ 40, P2 de biter. P2'ye verilince kasa 39: P2 biter, kasa 39 + 21 = 60 ≥ 40, P1 de biter. Dijkstra 6.1: bankacı isteği vermiş gibi yapıp sonuca bakar, güvenliyse verir, değilse müşteriyi bekletir (https://www.cs.utexas.edu/~EWD/transcriptions/EWD01xx/EWD123-2.html). Bütün durumların taraması: güvensiz olanlar tam olarak P1'in 40'ı ve P2'nin 20'yi birlikte aştığı durumlar (4.121 durumun 780'i).",
+   "oneri": "Karar, örneğin üstünde yürütülsün: ilk istek sınanır ve verilir; ikincisinde kasa 38'e ineceği için istek bekletilir; P1 bitip kasa 80 olunca verilir. Sezgi de eklenebilir: 100 − 80 = 20 ve 100 − 60 = 40. P2 20'yi ya da P1 40'ı aşmadıkça öteki her zaman bitebilir; ikisi birden aşınca güvence kalmaz."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Kaçınma: bankacı algoritması",
+   "alinti": "kasadaki miktarın **en az bir sürecin** kalan isteğini karşılayıp karşılamadığına bak",
+   "sorun": "Bankacı yalnız tek kaynak türü ve iki süreçle anlatılıyor; ders kitabındaki ve alıştırmalardaki hâli birden çok tür ve tablodur. Okur her türü ayrı ayrı denetlemenin yeteceğini sanabilir, bu yanlış olur.",
+   "kanit": "Küçük karşı örnek (kodla denendi): P1'in elinde (1, 2), kalan isteği (2, 0); P2'nin elinde (2, 1), kalan isteği (0, 2); kasa (1, 1). İki tür tek tek bakıldığında güvenli, birlikte güvensiz. Kasa (2, 1) olsaydı önce P1, sonra P2 biterdi. Silberschatz slaytları 25–31 beş iş parçacıklı, üç türlü örneği veriyor (https://www.os-book.com/OS10/slide-dir/PPTX-dir/ch8.pptx); yeniden hesapladım: T1, T3, T0, T2, T4 sırası geçerli; T1'in (1, 0, 2) isteği verilebiliyor, ardından T0'ın (0, 2, 0) isteği güvensiz duruma götürüyor.",
+   "oneri": "Tek kaynaklı örnekten sonra bu iki süreçli, iki türlü tablo eklensin: karşılaştırma bütün türlerde aynı anda yapılır, geri ekleme de öyle; kalan istek, üst sınır eksi eldeki satırdır. Ders kitabının örnekleri bu biçimdedir; sınava kâğıt üzerinde hazırlanan okur tabloyu yürütmeyi de öğrenmiş olur."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "orta",
+   "yer": "Kaçınma: bankacı algoritması (Şekil 2 altyazısı ve şeklin son satırı)",
+   "alinti": "Güvensiz durum kilitlenmiş durum değildir; kilitlenmenin mümkün olduğu durumdur",
+   "sorun": "Ders kitaplarının kısa sözü bu, ama okur “güvenli durumdan kilitlenmeye gidilmez” diye ters çevirir. Denetim yapmadan verirsen güvenli başlangıçtan da kilitlenmeye varırsın; şeklin sağ paneli o yolun ilk iki adımı. Değişen şey olanak değil güvence: güvenli durumda, herkes en fazlasını istese bile hepsini bitirebileceğin bir sıra vardır; güvensizde yoktur.",
+   "kanit": "Borçlar (40, 20) iken birer sayfa istenerek: denetimsiz ulaşılan 861 durumun 39'unda kasa 0 ve iki süreç de eksik, örneğin (41, 59). Bankacı denetimiyle ulaşılan 81 durumun güvensiz ya da kilitli olanı yok. Yazının gövdesi doğru sözü zaten söylüyor: “en kötü ihtimalin artık kapatılamadığını söyler”.",
+   "oneri": "Şekil altı, SVG'deki vurgulu son satır ve alt metin aynı cümleye çekilsin: güvensiz durumda herkesin bitebileceği bir sıranın güvencesi kalmamıştır; kilitlenme olabilir, olmayabilir. Güvenli durumun güvencesi de bankacı denetlemeyi sürdürdükçe geçerlidir."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "orta",
+   "yer": "Kaçınma: bankacı algoritması",
+   "alinti": "graf algoritmaları makalesindeki gevşetme gibi, elde tutulan bir tahmin (serbest para) tekrar tekrar iyileştirilir",
+   "sorun": "Serbest para bir tahmin değil, bitmiş sayılan süreçlerden sonra kasada olacak kesin miktar. Gevşetmede aynı düğümün değeri defalarca düşebilir; burada her süreç bir kez işaretlenir ve iş biter. Benzetme iki yordamı da bulanıklaştırıyor.",
+   "kanit": "BOUN 23, 87. satır gevşetmeyi, gerçek uzaklığın üstünde kalan bir tahminin düşürülmesi diye tanımlıyor. Bankacı kodunda kuşkulu[i] doğrudan yanlışa yalnız bir kez geçiyor.",
+   "oneri": "Cümle çıksın; doğruluk makalesindeki azalan ölçüye bağlamak yetiyor. Yer, seçim sırasının neden önemsiz olduğuna harcansın."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Tespit ve kurtarma",
+   "alinti": "Dördüncü strateji en tembeli ve pratikte en yaygınlarından biridir: kilitlenmenin olmasına izin ver, olduğunda fark et ve toparla.",
+   "sorun": "Sayım ve ad kayıyor. Giriş dört stratejiyi önleme, kaçınma, tespit, kurtarma diye sayıyor; burada tespit ile kurtarma birlikte “dördüncü” oluyor. Asıl dördüncüsü, hiçbir şey yapmamak, adıyla geçmiyor. Bölümün “yılda bir donan sistemi yeniden başlat” örneği aslında odur, tespit değil; dedektör yazmak da en tembel yol sayılmaz.",
+   "kanit": "Silberschatz slaytları, 12. slayt: önle ya da kaçın; tespit edip kurtar; sorunu yok say (https://www.os-book.com/OS10/slide-dir/PPTX-dir/ch8.pptx). 9. baskının slaytı 7.13 sonuncusunu UNIX dahil çoğu işletim sisteminin yolu diye veriyor (https://www.os-book.com/OS9/slide-dir/PDF-dir/ch7.pdf). OSTEP de yeniden başlatmayı, kilitlenme nadirse makul ama çözüm sayılmayan bir tutum olarak anıyor.",
+   "oneri": "Liste “önle, kaçın, tespit edip kurtar, yok say” olsun. Yeniden başlatma örneği yok saymanın altına, hangi koşulda makul olduğuyla (nadir ve ucuz) insin; tespit bölümü veritabanı örneğiyle kalsın."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Tespit ve kurtarma",
+   "alinti": "Tespit, graf algoritmaları makalesindeki döngü tespitinin doğrudan uygulanmasıdır.",
+   "sorun": "Gönderme yanlış yazıya. Graf algoritmaları makalesi kapsayan ağaçları ve en kısa yolları anlatıyor; yönlü grafta döngü bulma orada yok, okur aradığını bulamaz.",
+   "kanit": "BOUN 23'te döngü yalnız Kruskal'ın kenar seçiminde, DAG gevşetmesinde ve negatif ağırlıklı çevrimde geçiyor. Yönlü grafta döngü tespiti BOUN 16 “Graf Temsilleri, BFS ve DFS”, 121. satırda, ters bitiş sırasıyla. BOUN 30'un 141. satırı da aynı yanlış adresi veriyor.",
+   "oneri": "“Graf temsilleri makalesinde derinlik öncelikli aramayla yaptığımız döngü tespiti” densin. BOUN 30'daki aynı gönderme de düzelmeli; yazar bunu raporuna yazsın."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Tespit ve kurtarma",
+   "alinti": "Sistem **kaynak atama grafını (resource-allocation graph)** kurar",
+   "sorun": "Okur filozoflarda beklenenler grafını öğrendi, giriş de ondan söz ediyor. Şimdi düğümleri farklı ikinci bir graf geliyor ve ikisinin ilişkisi söylenmiyor; döngünün hangisinde aranacağı belirsiz kalıyor.",
+   "kanit": "Silberschatz 9. baskı slaytları 7.35–7.36: tek örnekli kaynaklarda düğümleri yalnız süreçler olan beklenenler grafı tutuluyor, döngü orada aranıyor; iki graf yan yana çizilmiş (https://www.os-book.com/OS9/slide-dir/PDF-dir/ch7.pdf). BOUN 30, 141. satır döngü tespitini “beklenenler grafında” vadediyor, BOUN 39, 145. satır “bekleme grafı” diyor.",
+   "oneri": "Bir cümle: her kilit tekse kaynak düğümünü atlayıp T1 → L2 → T2 yolunu T1 → T2 diye kısaltabilirsin; filozoflardaki graf budur. Kaynak düğümlerine, birden çok örneği olan türler gelince ihtiyaç doğduğu da eklensin."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Tespit ve kurtarma",
+   "alinti": "bir kilitlenme dedektörü belirli aralıklarla çalışır, döngü bulursa işlemlerden birini geri alıp yeniden başlatır",
+   "sorun": "Veritabanı kurbanı yeniden başlatmaz: geri alır ve hata döndürür; yeniden denemek uygulamanın işidir. Bunu bilmeyen geliştirici hatayı yakalamaz, yazdığının kaydedildiğini sanır. “Belirli aralıklarla” da her veritabanına uymuyor. “İşlem” burada transaction demek, yazı bunu açmıyor.",
+   "kanit": "23 Aralık 2026'da açılan belgeler. PostgreSQL birini sonlandırıyor, yeniden denemeyi uygulamaya bırakıyor; denetim, bekleyiş deadlock_timeout'u (varsayılan 1 saniye) aşınca yapılıyor: https://www.postgresql.org/docs/current/explicit-locking.html ve https://www.postgresql.org/docs/current/runtime-config-locks.html . MySQL 8.4 InnoDB küçük işlemi geri alıyor, uygulamanın yeniden göndermeye hazır olmasını istiyor: https://dev.mysql.com/doc/refman/8.4/en/innodb-deadlock-detection.html ve https://dev.mysql.com/doc/refman/8.4/en/innodb-deadlocks-handling.html . SQL Server 5 saniyede bir, kilitlenme sıklaşınca 100 ms'ye kadar inen aralıkla bakıyor, kurbana 1205 hatası dönüyor: https://learn.microsoft.com/en-us/sql/relational-databases/sql-server-deadlocks-guide",
+   "oneri": "“Birini geri alır ve ona hata döndürür; yeniden denemek uygulamana kalır.” Zamanlama “bekleyiş uzayınca ya da belirli aralıklarla” diye yazılsın. İşlem sözcüğü ilk geçişte “ya tamamı olan ya hiç olmayan iş birimi” diye açılsın."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Tespit ve kurtarma",
+   "alinti": "İşletim sistemi tarafında kurtarma çoğu zaman daha kabadır",
+   "sorun": "Başlık “Tespit ve kurtarma”, kurtarmadan ise tek cümle var. Kimin feda edileceği, ne kaybedildiği ve hep aynı kurbanın seçilmesi konuşulmuyor. Veritabanının neden kolay, işletim sisteminin neden zor kurtardığı da söylenmiyor.",
+   "kanit": "Silberschatz slaytları 41–42: kilitlileri hep birlikte ya da tek tek sonlandır; ya da kaynağı geri al, en ucuz kurbanı seç, güvenli bir duruma sar; aynı kurbanın hep seçilmesi açlık doğurur (https://www.os-book.com/OS10/slide-dir/PPTX-dir/ch8.pptx). SQL Server geri alması en ucuz olanı, InnoDB küçük olanı seçiyor (bir önceki bulgudaki belgeler). BOUN 39, 145. satır nedeni veriyor: geri alma veritabanında zaten vardır, süreç ortasından geri alınamaz.",
+   "oneri": "Üç dört cümle: halkadan birini seçersin, yaptığını geri alırsın, bıraktıkları ötekileri çözer. Hep en ucuzu seçersen aynı iş her seferinde kaybedebilir, kaç kez geri alındığı da hesaba katılır. Geri alınamayan iş (gönderilmiş ileti, yarım güncelleme) kurtarmayı zorlaştırır; işletim sistemindeki kabalık buradan gelir."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Tespit ve kurtarma",
+   "alinti": "Bunu somutlaştırmak için kendim bir örnek kurdum ve tespit yordamıyla doğruladım.",
+   "sorun": "Örnek yazarın değil: Silberschatz, Galvin ve Gagne'nin “döngü var, kilitlenme yok” şeklinin aynısı, iş parçacığı numaraları bile aynı (A = R1, B = R2). Kitap kaynakçada duruyor ama örneğin kaynağı olarak anılmıyor.",
+   "kanit": "https://www.os-book.com/OS10/slide-dir/PPTX-dir/ch8.pptx , 10. slayt (erişim 23 Aralık 2026): R1'in iki örneği T2 ile T3'te ve T1 onu istiyor; R2'nin iki örneği T1 ile T4'te ve T3 onu istiyor. Yordamı yeniden çalıştırdım: ikişer örnekte dördü de bitiyor (P2, P1, P3, P4), tek örnekte hiçbiri.",
+   "oneri": "Örnek kaynağıyla verilsin (“Silberschatz ve arkadaşlarının kitabındaki örnek”), yalnız doğrulama yazarın olsun. Kutudaki “Ben bu iki durumu … doğruladım” cümlesi de kalksın."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Tespit ve kurtarma",
+   "alinti": "Her kaynak türünden yalnızca bir örnek varsa — her kilit tektir — grafta döngü bulmak kilitlenme bulmaktır.",
+   "sorun": "Nedeni gövdede yok, yalnız kutunun içinde: tek örneği halkadaki biri tutuyor, başka verebilecek yok. Birden çok örnek varsa ne yapılacağı (isteği karşılanabileni bitmiş say, elindekini geri ekle, kalan varsa kilitli) da yalnız kutuda. Kutu kalkarsa bölümün asıl cevabı kaybolur.",
+   "kanit": "İkinci kutunun 144 sözcüğü içinde, gövdede olmayan tek yordam cümlesi var. Aynı yordamı yazının örneğinde çalıştırdım: bitiş sırası P2, P1, P3, P4. P2 B'yi, P4 A'yı da istese kimse bitemiyor.",
+   "oneri": "Neden, hükmün hemen ardına gelsin. Örnekten sonra yordam üç cümleyle yazılsın ve örnekte yürütülsün. Karşı durum da eklensin: P2 B'yi, P4 A'yı isteseydi verebilecek kimse kalmazdı, aynı döngü kilitlenme olurdu. Okur neye bakacağını görür: isteği şimdi karşılanabilen biri var mı, o bitip bırakınca sıradaki de bitebiliyor mu?"
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Tespit ve kurtarma (ikinci Sesli anlat kutusu)",
+   "alinti": "bankacı algoritmasının güvenlik denetimiyle aynı iskelet",
+   "sorun": "İskelet aynı, girdi farklı; yazı farkı söylemiyor. Tespit, süreçlerin şu andaki isteğine bakar; bankacı, ileride isteyebileceklerinin tamamına. Aynı durum bu yüzden biri için “kilitlenme yok”, öteki için “güvensiz” çıkar. “Güvensiz ama kilitli değil” sözünün somut anlamı budur.",
+   "kanit": "Dijkstra'nın 41 ve 21 borçlu durumunda kasa 38 ve o an kimse bir şey istemiyor: aynı kod, girdisi 0 ve 0 iken iki sürecin de biteceğini, girdisi 39 ve 39 iken hiçbirinin güvenceli olmadığını söylüyor. Silberschatz slaytları 35–37 tespitte şimdiki istek tablosunu, bankacı bölümü kalan ihtiyaç tablosunu kullanıyor. https://www.os-book.com/OS10/slide-dir/PPTX-dir/ch8.pptx",
+   "oneri": "İki hesap yan yana konsun. Güvensiz ile kilitli farkı bir örnekle kapanır, aynı cümleyi beş yerde yinelemeye gerek kalmaz."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Kilitlenme, açlık, livelock: aynı şey değiller (tablo)",
+   "alinti": "| Öncelik tersine dönmesi | Kilidi tutan çalışabiliyorsa evet | Hayır (yüksek öncelikli bekler) |",
+   "sorun": "Ölçüt tutmuyor. Senkronizasyon makalesindeki üç iş parçacıklı biçimde kilidi tutan çalışamıyor, ama orta öncelikli çalıştığı için sistem ilerliyor. Donma, tek işlemcide yüksek öncelikli olan dönerek beklerse olur.",
+   "kanit": "BOUN 29, 100. satır: orta öncelikli iş kilidi tutanı önkeser, yüksek öncelikli olan kendisiyle ilgisi olmayan bu işin bitmesini bekler; dönen kilitli ilk biçimde ise sistem donar.",
+   "oneri": "Hücre “uyuyan kilitte evet, tek işlemcide dönen kilitte hayır” olsun. Ya da satır çıksın: öncelik tersine dönmesi bekleme halkası değil, çaresi de önceki yazıda anlatıldı."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Önleme: dört koşuldan birini kaldırmak",
+   "alinti": "kilitlenme tehlikesi, kilitlemenin ne kadar ince taneli yapılabileceğinin başlıca sınırıdır. Daha çok kilit, daha çok kilitlenme fırsatı demektir.",
+   "sorun": "“Kaynağın kendi saptaması” diye verilen cümle kaynaktan güçlü: kitap “çoğu kez bir kısıt” diyor, “başlıca sınır” demiyor; ikinci yarıda da “çoğu zaman” düşmüş. Kilit sayısı tek başına tehlike de değil: hiç iç içe alınmayan yüz kilit kilitlenme halkası kuramaz.",
+   "kanit": "xv6 kitabı, 6.4'ün son paragrafı (https://pdos.csail.mit.edu/6.828/2024/xv6/book-riscv-rev4.pdf). Özgün cümle yazının kendi kaynakçasında duruyor; oradaki iki “often” gövdede kaybolmuş.",
+   "oneri": "“Kilit sayısı arttıkça iç içe alınan çiftler, onlarla birlikte ters sıra olasılığı da çoğu zaman artar” diye yazılsın; ölçüt kilit sayısı değil, elinde kilit varken yenisini istemek olsun."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "orta",
+   "yer": "İlk Sesli anlat kutusu (Kilitlenmenin dört koşulu sonu)",
+   "alinti": "Kilitlenmenin dört koşulunu say ve her birini kaldırmanın bedelini anlat. Doksan saniye.",
+   "sorun": "Süre sözlü cevabın ölçüsü, yazılı sınavda karşılığı yok. Kutunun 141 sözcüğü hemen aşağıdaki Önleme bölümünü önceden özetliyor: okur aynı dört tekniği iki kez okuyor.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026): yüksek lisans sınavı yazılı. Kutudaki dört teknik ve bedelleri Önleme bölümünde yeniden anlatılıyor; tek yeni bilgi, sıranın bedeli.",
+   "oneri": "Kutu çıksın. “Sıranın bir sözleşme olması … tek bir dikkatsizlik yeter” cümlesi Önleme bölümündeki kilit sırası paragrafına taşınsın."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "orta",
+   "yer": "İkinci Sesli anlat kutusu (Tespit ve kurtarma sonu)",
+   "alinti": "Kaynak atama grafında döngü buldun. Sistem kilitlenmiş midir? Doksan saniye.",
+   "sorun": "Soru iyi, süresi ve sözlü cevap biçimi eski sınava ait. 144 sözcüklük cevap, gövdedeki örneği baştan anlatıyor; yeni olan yalnız tek örnek gerekçesi ile çok örnekli yordam.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026): yüksek lisans sınavı yazılı. Kutu ile gövdeyi cümle cümle karşılaştırdım.",
+   "oneri": "Soru kutudan çıkıp örnekten önceye, gövdeye alınsın: okur “evet” diye tahmin eder, ikişer örnekli kurulum tahmini düzeltir. Yeni iki bilgi gövdeye taşınınca kutu kalksın."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Döngüyü kırdık, ama neden yeterliydi?",
+   "alinti": "Mülakatta \"en sık eşzamanlılık hatası kilitlenmedir\" demek, kolayca yanlışlanabilecek bir iddiadır.",
+   "sorun": "Uyarı kalkmış sözlü sınava bağlı; ayrıca dört uygulamalık bir örneklem, bu cümleyi genel olarak yanlışlamaya da yetmez.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026): yüksek lisans sınavı yazılı. Lu ve ark. 2008, bölüm 1.2: yazarlar genelleme yapmıyor (https://people.cs.uchicago.edu/~shanlu/preprint/asplos122-lu.pdf).",
+   "oneri": "Cümle çıksın; paragraf sayıların kapsamıyla bitsin."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Kilitlenmenin dört koşulu",
+   "alinti": "*hold-and-wait* sonraki ders kitaplarının adlandırmasıdır ve mülakatta beklenen ad odur",
+   "sorun": "Gerekçe sözlü sınava bağlanmış. Ad farkının kendisi konunun anlaşılmasına bir şey katmıyor, listenin ortasında dikkati dağıtıyor.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026): yüksek lisans sınavı yazılı. Ad bilgisi kaynakça notunda zaten ayrıntılı; BOUN 41, 124. satır da ona dayanıyor.",
+   "oneri": "Gövdede yalnız “hold-and-wait” kalsın; “wait for” notu kaynakçada dursun."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Kaçınma ve Tespit ve kurtarma",
+   "alinti": "Bu ayrımı mülakatta kaçırmamak gerekir … Buradaki asıl mülakat inceliği şudur",
+   "sorun": "İki cümlede de ayrımın önemi sözlü sınavla gerekçelendiriliyor. Ayrımların kendisi doğru ve değerli; dayanak eskimiş.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026): yüksek lisans sınavı yazılı, sözlü yalnız doktorada.",
+   "oneri": "Sınav sözü düşsün, hükümler doğrudan söylensin: “Güvensiz durum kilitli durum değildir.” ve “Döngü her zaman kilitlenme demek değildir.”"
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Önleme: dört koşuldan birini kaldırmak",
+   "alinti": "Linux'un bellek eşleme kodundaki yorum on ayrı kilit alma grubunu sıralar",
+   "sorun": "Sayı eski bir sürümden. Aynı yorumda v6.6'dan beri dokuz grup var; yazı sürüm vermiyor.",
+   "kanit": "Çekirdek kaynağındaki “Lock ordering” yorumunun gruplarını programla saydım: v5.2 ve v6.1'de 10 (https://raw.githubusercontent.com/torvalds/linux/v6.1/mm/filemap.c), v6.6'da ve v7.3'te 9 (https://raw.githubusercontent.com/torvalds/linux/v6.6/mm/filemap.c). OSTEP on sayısını v5.2 için veriyor.",
+   "oneri": "Sürümle yazılsın (“5.2 sürümünde on grup”) ya da sayı düşsün: “dosyanın başındaki yorum, hangi kilidin hangisinden önce alındığını grup grup yazar”."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Kaynakça (OSTEP kaydı)",
+   "alinti": "\"her şeyi kusursuz yapma\" ilkesi. Arpaci-Dusseau Books, Sürüm 1.10.",
+   "sorun": "Bölümün bugünkü PDF'i daha yeni. Bağlantı da kitabın ana sayfasına gidiyor, bölüme değil.",
+   "kanit": "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-bugs.pdf (bölüm 32, Sürüm 1.20, erişim 23 Aralık 2026): sayfa altlarında Sürüm 1.20 yazıyor. Kitabın ana sayfası hâlâ 1.10 (Kasım 2023) diyor.",
+   "oneri": "Sürüm 1.20 yazılsın, bağlantı bölüm dosyasına verilsin."
+  },
+  {
+   "tur": "kaynaksiz_iddia",
+   "onem": "dusuk",
+   "yer": "Kilitlenmenin dört koşulu (Şekil 1, alt metni ve ilk kutu)",
+   "alinti": "döngüsel beklemeyi kaldırmak, pratikte en çok kullanılanıdır",
+   "sorun": "Üç yerde yinelenen iddianın kaynağı yazılmamış. Ders kitapları yeni kod tasarlarken böyle diyor; yazının girişte kullandığı hata çalışması, var olan hataların düzeltilmesinde başka bir tablo veriyor.",
+   "kanit": "Silberschatz slaytları, 15. slayt döngüsel beklemeyi bozmayı en yaygın yol sayıyor (https://www.os-book.com/OS10/slide-dir/PPTX-dir/ch8.pptx); OSTEP büyük olasılıkla en pratik ve sık kullanılan diyor. Lu ve ark. 2008, Tablo 9: 31 düzeltmede kaynağı almaktan vazgeçmek 19, sırayı değiştirmek 7, kaynağı bölmek 1, başka 4 (https://people.cs.uchicago.edu/~shanlu/preprint/asplos122-lu.pdf).",
+   "oneri": "Kaynağıyla ve kapsamıyla bir kez söylensin: yeni kod yazarken en yaygın yol sıra koymaktır."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "dusuk",
+   "yer": "Kilitlenmenin dört koşulu",
+   "alinti": "öyle bir zincir vardır ki her iş parçacığı, zincirdeki bir sonrakinin istediği bir kaynağı tutar",
+   "sorun": "Koşulun adı döngüsel, tanımında döngü yok: zincirin kapandığı, sonuncunun da ilkinin istediğini tuttuğu söylenmiyor. Kapanmayan zincir kilitlenme değildir; sondaki işini bitirip bırakınca herkes sırayla çözülür.",
+   "kanit": "Kaynakçadaki özgün tanımda zincir “circular” diye niteleniyor, çeviride düşmüş. Taramada zincirin kapandığı tek durum var; öteki 18 durumun hepsinden bitişe giden bir yol çıkıyor.",
+   "oneri": "“Kapalı bir halka vardır: her biri bir sonrakinin istediği kaynağı tutar, sonuncu da ilkinin istediğini.”"
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "dusuk",
+   "yer": "Kilitlenmenin dört koşulu",
+   "alinti": "Ama araya bir bağlam anahtarı doğru anda girerse",
+   "sorun": "Kilitlenme için bağlam anahtarı şart gibi duruyor. Çok çekirdekli makinede iki iş parçacığı aynı anda koşar, biri L1'i öteki L2'yi alırken araya hiçbir şey girmesi gerekmez.",
+   "kanit": "Durum modelinde bağlam anahtarı diye bir adım yok; iki alışın aynı aralığa düşmesi yetiyor. BOUN 29, 55. satır başka bir çekirdekte aynı anda koşan iş parçacığını zaten anlatıyor.",
+   "oneri": "“İki alışın arasına öteki girerse; tek işlemcide bunu bağlam anahtarı, çok çekirdekte aynı anda koşmak yapar.”"
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Kilitlenmenin dört koşulu",
+   "alinti": "iş parçacıkları ihtiyaç duydukları kaynak üzerinde dışlayıcı denetim iddia eder",
+   "sorun": "“İddia eder”, İngilizce “claim” sözcüğünün yanlış karşılığı; burada anlamı istemek, üstüne almak. Türkçesi okura bir şey söylemiyor.",
+   "kanit": "Özgün cümle yazının kaynakçasında (Coffman ve ark. 1971, s. 70); fiil kaynak talep etmek anlamında.",
+   "oneri": "“Kaynağı aynı anda yalnız biri kullanabilir; bir kilidi almak budur.”"
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Kilitlenmenin dört koşulu",
+   "alinti": "Bu iki kurulumun bütün erişilebilir durumlarını taradım.",
+   "sorun": "O ana kadar yalnız ters sıralı kurulum anlatıldı; ikincisi (aynı sıra) bir sonraki cümlenin içinde ortaya çıkıyor. Okur “hangi ikisi?” diye geri dönüyor.",
+   "kanit": "Önceki paragrafta tek kurulum var: T1 L1→L2, T2 L2→L1.",
+   "oneri": "“Bu kurulumun ve iki iş parçacığının da önce L1'i aldığı düzgün hâlinin bütün erişilebilir durumlarını taradım.”"
+  },
+  {
+   "tur": "kaynaksiz_iddia",
+   "onem": "dusuk",
+   "yer": "Kilitlenmenin dört koşulu",
+   "alinti": "Klasik cevap 1971 tarihli bir çalışmadan gelir ve dört maddedir",
+   "sorun": "Çalışmanın yazarları metinde anılmıyor; okur “Coffman koşulları” adını hiçbir yerde görmüyor, oysa konuyu aratırken karşısına bu ad çıkacak.",
+   "kanit": "Kaynakçada Coffman, Elphick ve Shoshani, ACM Computing Surveys 3(2), 1971. Metni 23 Aralık 2026'da okudum: https://uobdv.github.io/Design-Verification/Supplementary/System_Deadlocks-Four_necessary_and_sufficient_conditions_for_deadlock.pdf",
+   "oneri": "“Coffman, Elphick ve Shoshani'nin 1971'de derlediği dört koşul (çoğu yerde Coffman koşulları diye geçer).”"
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Önleme: dört koşuldan birini kaldırmak",
+   "alinti": "Çözüm, sırayı içerikten değil **kilidin adresinden** türetmektir",
+   "sorun": "“İçerik” yanlış sözcük. Karşıtlık kilidin içeriğiyle değil, parametrelerin veriliş sırasıyla kuruluyor. Bir önceki cümledeki “kilitlenir” de kesin konuşuyor; yazı mümkün ile zorunluyu ayırdığına göre “kilitlenebilir” olmalı.",
+   "kanit": "Bir önceki cümle: çağıranlardan biri iki kilidi bir sırayla, öteki ters sırayla veriyor. OSTEP'in ipucu kutusu da parametre sırası yerine adresi öneriyor.",
+   "oneri": "“… kuralını uygulasa bile kilitlenebilir. Çözüm, sırayı parametrelerin verilişinden değil kilidin adresinden türetmektir.”"
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "dusuk",
+   "yer": "Önleme: dört koşuldan birini kaldırmak",
+   "alinti": "Çekirdek içinde bu kural bir yorum satırı değil, bir tasarım kısıtıdır.",
+   "sorun": "Bir paragraf önce Linux'un kilit sırasını tam da bir yorum satırıyla yazdığı söylenmişti. Karşıtlık yazının kendi örneğini yalanlıyor.",
+   "kanit": "Aynı bölümün ilk paragrafı: “Linux'un bellek eşleme kodundaki yorum on ayrı kilit alma grubunu sıralar.”",
+   "oneri": "“Çekirdekte bu sıra her fonksiyonun uyduğu bir kuraldır” diye düzleşsin ya da cümle çıksın; xv6 örneği tek başına yetiyor."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "dusuk",
+   "yer": "Önleme: dört koşuldan birini kaldırmak",
+   "alinti": "yeni dosyanın düğüm kilidini, bir disk bloğu tampon kilidini",
+   "sorun": "“Düğüm” seride graf düğümü demek; burada inode'un çevirisi olarak, açıklanmadan geçiyor. Disk bloğu tamponu da henüz anlatılmadı. İkisi de üç yazı sonra, dosya sistemlerinde açılıyor.",
+   "kanit": "Seride aradım: inode ilk kez BOUN 34'te (31. ve 57. satırlar) anlatılıyor ve orada “inode” diye geçiyor.",
+   "oneri": "“Yeni dosyanın kimlik kaydının (inode) kilidini, diskten okunan bloğun bellekteki kopyasının kilidini” ya da zincirin uzunluğu yeter: “beş kilidi birden, hep aynı sırayla”."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "dusuk",
+   "yer": "Önleme: dört koşuldan birini kaldırmak",
+   "alinti": "hangi kilitlere ihtiyaç duyulduğunu **önceden** bilmeyi gerektirir — kapsülleme tam da bunu gizler",
+   "sorun": "Kapsüllemenin kilitle ilgisi kurulmuyor. Bedelin asıl nedeni bu; örneği ise yalnız kaynakçada, okura yabancı bir adla (Vector.AddAll) duruyor.",
+   "kanit": "Seride “kapsülleme” yalnız bu yazıda geçiyor. Kaynakçadaki OSTEP kaydı örneği anıyor: birbirini ekleyen iki vektör, iki kilidi ters sırada alıyor.",
+   "oneri": "Bir cümle: çağırdığın kütüphane fonksiyonu kendi içinde kilit alıyorsa bunu imzasından göremezsin. İstenirse örnek: v1.addAll(v2) ile v2.addAll(v1) aynı anda çağrılınca iki vektörün kilidi ters sırada alınır."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "dusuk",
+   "yer": "Kaçınma: bankacı algoritması (çizelgeleme paragrafı)",
+   "alinti": "yalnızca tek kilit alan bir iş parçacığı kimseyle kilitlenemeyeceği için serbestçe örtüşebilir … üç iş parçacığı da iki kilidi istiyorsa",
+   "sorun": "Neden kilitlenemeyeceği söylenmiyor, oysa cevap dört koşulda hazır: elinde kilit varken ikincisini beklemez. Ardından örnek haber vermeden değişiyor: “dört iş parçacığından ikisi” birden “üç iş parçacığı da” oluyor.",
+   "kanit": "Dört birim iş, iki işlemci ile hesap: çakışma yokken 2 birim, yalnız T1–T2 çakışınca yine 2, T1, T2 ve T3 birbiriyle çakışınca 3. Bedel ancak ikinci tabloda ortaya çıkıyor. OSTEP bu iki durum için iki ayrı tablo kullanıyor: https://pages.cs.wisc.edu/~remzi/OSTEP/threads-bugs.pdf (bölüm 32, Sürüm 1.20, erişim 23 Aralık 2026).",
+   "oneri": "“Çünkü elinde kilit varken başka kilit beklemez; halkada yer alamaz.” Sonra: “Şimdi üçüncüsü de iki kilidi istesin: üçü sıraya girer, iki işlemcide 2 birimlik iş 3 birim sürer.”"
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "dusuk",
+   "yer": "Kaçınma: bankacı algoritması (çizelgeleme paragrafı)",
+   "alinti": "Bu yüzden kaçınma, bütün görevlerin ve ihtiyaçlarının önceden bilindiği gömülü sistemler gibi dar ortamlarda anlamlıdır",
+   "sorun": "“Bu yüzden” uzayan toplam süreye bağlanıyor, sonuç ise ihtiyaçların önceden bilinmesiyle ilgili. Asıl neden (genel amaçlı sistemde üst sınır bilinmez) ancak sondaki hata listesinde geçiyor. “Kullanılmaz” sözü de kaynaktan kesin.",
+   "kanit": "OSTEP önce bilgi gereğini, ayrıca eşzamanlılık kaybını sayıyor ve çizelgelemeyle kaçınmanın yaygın bir genel çözüm olmadığını söylüyor; hiç kullanılmadığını söylemiyor. https://pages.cs.wisc.edu/~remzi/OSTEP/threads-bugs.pdf (bölüm 32, Sürüm 1.20, erişim 23 Aralık 2026)",
+   "oneri": "Neden buraya taşınsın: “Üst sınırlar ancak görevleri baştan belli sistemlerde bilinir; genel amaçlı işletim sistemlerinde bu yüzden yaygın değildir. Bilindiğinde bile bedeli bekletmedir.”"
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Kaçınma: bankacı algoritması",
+   "alinti": "her tur en az bir süreci kuşkulu olmaktan çıkarır",
+   "sorun": "Koda uymuyor: her başarılı turda tam bir süreç çıkar, uygun süreç bulunmayan turda hiç çıkmaz ve yordam durur. Bu kadarı söylenince maliyet de görülür, yazı onu vermiyor.",
+   "kanit": "Kod “bulunursa … tekrar” diyor, tek i işleniyor. n süreçte en çok n + (n − 1) + … + 1 = n(n + 1)/2 karşılaştırma. Coffman ve ark. 1971, s. 73–74: aynı yapıdaki tespit yordamının süresi görev sayısının karesiyle orantılı.",
+   "oneri": "“Her turda ya tam bir süreç kuşkulu olmaktan çıkar ya da yordam durur; n süreçte en çok n tur başarılı olur.” Koda da uygun süreç bulunmayınca ne olduğu yazılsın (“bulunmazsa: dur”)."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Kaçınma: bankacı algoritması",
+   "alinti": "yani banker bütün parasını geri alabiliyorsa",
+   "sorun": "Aynı kişi başka her yerde “bankacı”. Kodda “müşteri”, metinde “süreç” deniyor; eşleme hiç söylenmiyor.",
+   "kanit": "“banker” gövdede bir kez, “bankacı” başlıklar dahil her yerde geçiyor; koddaki “her müşteri için” satırının metinde karşılığı “süreç”.",
+   "oneri": "“Bankacı” yazılsın; koddan önce bir kez “müşteri süreçtir, para sayfadır” densin ya da kod da süreç desin."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Mülakatta nasıl görünür",
+   "alinti": "livelock kapıyı arkadan açar … Doğru cevap ikisinin arasındadır",
+   "sorun": "İlk söz mecaz, bilgi vermiyor. İkincisi cevap gibi duruyor ama okur ne yapacağını öğrenmiyor.",
+   "kanit": "Livelock gövdede açıklandı. “İkisinin arası” için hiçbir ölçüt verilmiyor.",
+   "oneri": "İkisi de çıksın. Takas kalacaksa ölçütüyle yazılsın: önce tek kilitle başla, çekişme ölçülürse böl; böldüğün anda birlikte tutulan kilitlerin sırasını yaz."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "dusuk",
+   "yer": "Ön bilgi alanı (revision_note)",
+   "alinti": "bankacı fikrinin ilk metni adıyla anıldı",
+   "sorun": "Not, metinde olmayan bir şeyi haber veriyor. Yazı yalnız 1965 tarihli EWD 123'ü anıyor; bankacı daha önceki bir metinde, EWD 108'de de var ve adı yazıda geçmiyor.",
+   "kanit": "EWD 108 (Hollandaca, ölümcül kucaklaşmayı önleyen algoritma): https://www.cs.utexas.edu/~EWD/transcriptions/EWD01xx/EWD108.html . OSTEP kaynakçası bu metni 1964'e tarihliyor.",
+   "oneri": "Bu yazı önemli yanlışlar düzeltildiği için yeni bir not alacak; eski not onunla değişsin. EWD 108 anılacaksa kaynakçaya tek satır girsin."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Ön bilgi alanı (summary)",
+   "alinti": "Filozoflar makalesinde döngüyü tek bir oku çevirerek kırmıştık ama neden yeterli olduğunu söylememiştik.",
+   "sorun": "Kısa tanıtım 91 sözcük; bir iki cümleyle tanıtması gerekirken bölümleri sırayla özetliyor ve sonuçları veriyor.",
+   "kanit": "STANDART.md, bölüm 1: kısa tanıtım bir iki cümledir, öğretmez.",
+   "oneri": "Örneğin: “İki iş parçacığı birbirinin kilidini bekleyip sonsuza kadar durabilir. Bekleme halkasının neden kapandığını, onu baştan önlemenin, uzak durmanın ve bulup çözmenin bedellerini küçük örneklerle kuruyoruz.”"
+  }
+ ],
+ "hesaplar": [
+  {
+   "alinti": "**105 hata** sayar; bunların **74'ü kilitlenme dışı**, yalnızca **31'i kilitlenmedir**",
+   "yeniden": "Uygulamalara göre: kilitlenme dışı 14 + 13 + 41 + 6 = 74, kilitlenme 9 + 4 + 16 + 2 = 31, toplam 105 (Lu ve ark., Tablo 3 ve 9; OSTEP aynı tabloyu veriyor).",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Kilitlenme dışı hataların yüzde 97'si iki sınıfa girer",
+   "yeniden": "72 / 74 = %97,3. Tablo 4'te atomiklik 51, sıra 24, başka 2; 51 + 24 + 2 = 77 > 74, yani 3 hata iki sınıfta birden: 51 + 24 − 3 = 72.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "**19 erişilebilir durum** var ve içlerinden **yalnızca biri** kilitlenmedir",
+   "yeniden": "Kendi yazdığım genişlik öncelikli tarama (durum: iki program sayacı, iki kilidin sahibi): 19 durum, kilitli tek durum (1, 1). Öteki 18'inden bitişe yol var.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "ikisi de aynı sırayla aldığında erişilebilir **16 durumun hiçbiri** kilitlenme değil",
+   "yeniden": "Aynı program, iki tarafta L1 sonra L2: 16 durum, 0 kilitlenme.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "(al, al, bırak, bırak; ikinci alınan kilit önce bırakılır)",
+   "yeniden": "Bırakma sırası sayıyı değiştiriyor, notun durması doğru: ilk alınan önce bırakılsaydı ters sırada 17, aynı sırada 18 durum çıkardı; kilitlenme yine 1 ve 0.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "döngüsel bekleme de yalnızca o tek durumda gerçekten kapanır",
+   "yeniden": "19 durumun hepsinde bekleme okları çizildi; iki ok birden yalnız (1, 1) durumunda var.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Yüz koşuda görünmeyip yüz birincide görünmesi bu yüzdendir",
+   "yeniden": "19'da 1 bir sıklık değil. Adım adım yazı turayla seçen çizelgede kilitlenme olasılığı 1/2; 6 olası yürütmenin 2'si kilitleniyor. Gerçek iş parçacıklarıyla, arada iş yokken 3.000 koşuda 0; araya 1 ms konunca 60 koşuda 60. Seyreklik, iki alış arasındaki pencerenin darlığından gelir; cümle bunu söylemiyor.",
+   "sonuc": "belirsiz"
+  },
+  {
+   "alinti": "her kod yolu kilitleri o sırayla alır; sıra korunuyorsa döngü kapanamaz",
+   "yeniden": "3 iş parçacığı, 4 kilit, 1.500 rastgele kurulum: sıralı alışta kilitlenebilen 0, aynı kilitler rastgele sırada 781.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Büyük sistemlerde tam sıra ağırdır, **kısmi sıra** yeter",
+   "yeniden": "Çiftler halka yaparsa yetmiyor: L1→L2, L2→L3, L3→L1 alan üç iş parçacığında 87 durumdan 1'i kilitlenme; üçüncüsü L1→L3 alınca 72 durumda 0. Halkasız sırada doğru; koşul metinde yok.",
+   "sonuc": "belirsiz"
+  },
+  {
+   "alinti": "O zaman iki kilit alma dizisi iç içe geçemez ve sıra bile önemsizleşir",
+   "yeniden": "Bütün kilitler tek seferde alınınca 30 durumda 0 kilitlenme. Yazıdaki koşula (her alıştan önce hazırlık kilidi) uyup ikinci kez kilit alan biri varsa 28 durumdan 1'i, iki kilitli biçimde 38 durumdan 1'i kilitlenme. Yazılan koşul tek başına yetmiyor.",
+   "sonuc": "yanlis"
+  },
+  {
+   "alinti": "İki iş parçacığı kilitleri farklı sıralarda alsa bile kilitlenme olmaz.",
+   "yeniden": "Deneme kilidi modeli: 18 durum, takılan 0. T1 ve T2 birer adım atarak 6 adımda başlangıca dönebiliyor: livelock olanağı gerçek.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Çaresi genellikle geri çekilmeden önce rastgele bir gecikme koymaktır.",
+   "yeniden": "400 koşu, gecikme 0–64 birim. Bırakmadan önce: ortalama 32,08 başarısız deneme, ortanca süre 423, 2.000 birimde bitmeyen 9. Bıraktıktan sonra: 2,06 deneme, ortanca 53, bitmeyen 0. Gecikmesiz ve adımları eşit iki iş parçacığında 400 koşunun hiçbiri bitmiyor.",
+   "sonuc": "yanlis"
+  },
+  {
+   "alinti": "Kilit olmadığı için kilitlenme de olamaz — ama livelock hâlâ mümkündür",
+   "yeniden": "k iş parçacığı birer kez artırıyor: k = 2, 3, 4 için 11, 48, 241 durum; durum grafında döngü yok; en çok 1, 3, 6 başarısız deneme (k(k − 1)/2). Bu örnekte livelock yok.",
+   "sonuc": "yanlis"
+  },
+  {
+   "alinti": "if (m1 > m2) { /* yüksekten alçağa adres sırası */",
+   "yeniden": "Farklı iki kilitte sıra doğru kuruluyor. İki parametre aynı kilitse else dalı aynı kilidi iki kez istiyor; Python'da ikinci alış 0,5 saniyede başarısız.",
+   "sonuc": "yanlis"
+  },
+  {
+   "alinti": "P1'in en fazla ihtiyacı 80, şu anki borcu 40; P2'nin ihtiyacı 60, borcu 20. Kasada 40 sayfa duruyor",
+   "yeniden": "100 − (40 + 20) = 40; kalan istekler 80 − 40 = 40 ve 60 − 20 = 40; 40 ≤ 40, güvenli.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "borçlar 41 ve 21 olur, kasa 38'e düşer, kalan istekler 39 ve 39'dur",
+   "yeniden": "100 − 62 = 38; 80 − 41 = 39; 60 − 21 = 39; 39 > 38, hiçbiri bitirilemiyor, güvensiz.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "yalnızca P1'e ya da yalnızca P2'ye bir sayfa verilirse kasa 39'a düşer ve durum hâlâ güvenlidir",
+   "yeniden": "(41, 20): P1 biter, kasa 39 + 41 = 80 ≥ 40, P2 biter, kasa 100. (40, 21): P2 biter, kasa 39 + 21 = 60 ≥ 40, P1 biter, kasa 100. Sonuç doğru; metin yalnız ilk adımı söylüyor.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "güvenli ancak ve ancak serbest = sermaye",
+   "yeniden": "Dijkstra örneğinin dört durumunda doğru karar. Yalnız her üst sınır sermayeyi aşmıyorsa geçerli: sermaye 10, gereksinim 12, borç 0 iken “güvenli” diyor, müşteri bitemiyor. Koşul metinde yazmıyor.",
+   "sonuc": "belirsiz"
+  },
+  {
+   "alinti": "her tur en az bir süreci kuşkulu olmaktan çıkarır",
+   "yeniden": "Kodda her başarılı tur tam bir süreç çıkarıyor, son başarısız tur hiç. Sonlanma sonucu doğru: en çok n başarılı tur, en çok n(n + 1)/2 karşılaştırma.",
+   "sonuc": "belirsiz"
+  },
+  {
+   "alinti": "üç iş parçacığı da iki kilidi istiyorsa hepsini aynı işlemciye sıraya dizmek gerekir ve toplam süre uzar",
+   "yeniden": "Dört birim iş, iki işlemci: çakışma yokken 2, yalnız T1–T2 çakışınca 2, T1, T2 ve T3 birbiriyle çakışınca 3 birim.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "P2 ile P4 işlerini bitirip örneklerini bırakır, P1 ile P3 istediklerini alır ve **dördü de biter**",
+   "yeniden": "Tespit yordamı, kasa (0, 0): bitiş sırası P2, P1, P3, P4; takılan yok.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Aynı döngüyü tek örnekli kaynaklarla kurduğumda — P2 ve P4 olmadan — hiçbiri bitemiyor.",
+   "yeniden": "Aynı yordam, P1 B'yi tutup A'yı, P3 A'yı tutup B'yi istiyor: biten yok, ikisi de takılı.",
+   "sonuc": "dogru"
+  }
+ ],
+ "iddialar": [
+  {
+   "alinti": "Dört büyük açık kaynak projede (MySQL, Apache, Mozilla, OpenOffice) bulunup düzeltilmiş eşzamanlılık hatalarını inceleyen bir çalışma",
+   "kaynak": "https://people.cs.uchicago.edu/~shanlu/preprint/asplos122-lu.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "Lu, Park, Seo ve Zhou, ASPLOS 2008, bölüm 2.1 ve Tablo 3: dört C/C++ uygulaması, hata kayıtlarından rastgele seçilmiş 105 düzeltilmiş hata (bakılan tarih 23 Aralık 2026)."
+  },
+  {
+   "alinti": "Kilitlenme, eşzamanlılık hatalarının en ünlüsüdür ama en sık görüleni değildir.",
+   "kaynak": "https://people.cs.uchicago.edu/~shanlu/preprint/asplos122-lu.pdf",
+   "durum": "dogrulanamadi",
+   "bulgu": "Çalışma genel bir sıklık iddiası kurmuyor: bölüm 1.2'de bütün eşzamanlı programlar için sonuç çıkarmak istemediklerini, 2.3'te örneklemin sınırlarını yazıyorlar (bakılan tarih 23 Aralık 2026)."
+  },
+  {
+   "alinti": "Klasik cevap 1971 tarihli bir çalışmadan gelir ve dört maddedir",
+   "kaynak": "https://uobdv.github.io/Design-Verification/Supplementary/System_Deadlocks-Four_necessary_and_sufficient_conditions_for_deadlock.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "Coffman, Elphick ve Shoshani, basılı s. 70: dört koşul aynı sırayla ve aynı içerikle (bakılan tarih 23 Aralık 2026)."
+  },
+  {
+   "alinti": "Özgün 1971 metni bu koşula *wait for* der; *hold-and-wait* sonraki ders kitaplarının adlandırmasıdır",
+   "kaynak": "https://uobdv.github.io/Design-Verification/Supplementary/System_Deadlocks-Four_necessary_and_sufficient_conditions_for_deadlock.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "Metinde ikinci koşulun adı “wait for”; “hold-and-wait” metnin hiçbir yerinde geçmiyor (arandı) (bakılan tarih 23 Aralık 2026)."
+  },
+  {
+   "alinti": "cilt 3, sayı 2, Haziran 1971, s. 67–78 — dört koşulun ilk derlendiği çalışma",
+   "kaynak": "https://uobdv.github.io/Design-Verification/Supplementary/System_Deadlocks-Four_necessary_and_sufficient_conditions_for_deadlock.pdf",
+   "durum": "dogrulanamadi",
+   "bulgu": "Makale koşulları özetlediğini söylüyor, ilk olduğunu söylemiyor; önleme yollarını Havender'e bağlıyor. OSTEP kaynakçası da klasik çalışma diyor ve daha eski çalışmaların varlığını anıyor (bakılan tarih 23 Aralık 2026). “Klasik kaynak” demek yeterli ve güvenli; BOUN 41, 124. satır da “ilk derleyen” diyor."
+  },
+  {
+   "alinti": "Linux'un bellek eşleme kodundaki yorum on ayrı kilit alma grubunu sıralar",
+   "kaynak": "https://raw.githubusercontent.com/torvalds/linux/v6.6/mm/filemap.c",
+   "durum": "eskimis",
+   "bulgu": "“Lock ordering” yorumundaki gruplar programla sayıldı: v5.2, v5.10, v5.15 ve v6.1'de 10; v6.6, v6.12, v6.18, v7.0, v7.3 ve ana dalda 9 (bakılan tarih 23 Aralık 2026)."
+  },
+  {
+   "alinti": "konsol kesme yordamı, satır sonu geldiğinde bekleyen süreci uyandırmak için konsol kilidini tutarken sürecin kilidini de alır",
+   "kaynak": "https://pdos.csail.mit.edu/6.828/2024/xv6/book-riscv-rev4.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "rev4, 6.4: konsol kesme yordamının cons.lock'u tutarken wakeup'ı çağırması ve konsol kilidinin süreç kilitlerinden önce gelmesi kuralı aynen var (bakılan tarih 23 Aralık 2026)."
+  },
+  {
+   "alinti": "bir dosya yaratmak aynı anda dizinin kilidini, yeni dosyanın düğüm kilidini, bir disk bloğu tampon kilidini, disk sürücüsünün kilidini ve çağıran sürecin kilidini tutmayı gerektirir",
+   "kaynak": "https://pdos.csail.mit.edu/6.828/2024/xv6/book-riscv-rev4.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "rev4, 6.4: beş kilit de sıraları da aynı (bakılan tarih 23 Aralık 2026)."
+  },
+  {
+   "alinti": "kilitlenme tehlikesi, kilitlemenin ne kadar ince taneli yapılabileceğinin başlıca sınırıdır",
+   "kaynak": "https://pdos.csail.mit.edu/6.828/2024/xv6/book-riscv-rev4.pdf",
+   "durum": "yanlis",
+   "bulgu": "Kitap tehlikeyi “çoğu kez” bir kısıt sayıyor, başlıca sınır demiyor; çok kilidin “çoğu zaman” daha çok fırsat demek olduğunu söylüyor. İki yumuşatma da gövdede düşmüş (bakılan tarih 23 Aralık 2026)."
+  },
+  {
+   "alinti": "önce küresel bir \"hazırlık\" kilidi alınır, kilitler onun altında sırayla alınır, sonra hazırlık kilidi bırakılır",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-bugs.pdf (bölüm 32, Sürüm 1.20, erişim 23 Aralık 2026)",
+   "durum": "dogrulandi",
+   "bulgu": "Hold-and-wait alt başlığı: aynı yordam, aynı iki bedel (ihtiyacı önceden bilmek, kilitleri erken almak)."
+  },
+  {
+   "alinti": "Çaresi genellikle geri çekilmeden önce rastgele bir gecikme koymaktır.",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-bugs.pdf (bölüm 32, Sürüm 1.20, erişim 23 Aralık 2026)",
+   "durum": "yanlis",
+   "bulgu": "No Preemption alt başlığı: gecikme, ilk kilit bırakıldıktan sonra, başa dönüp yeniden denemeden önce."
+  },
+  {
+   "alinti": "bu yöntem gerçek bir önkesme kurmaz — kaynağı bir başkasından zorla almaz",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-bugs.pdf (bölüm 32, Sürüm 1.20, erişim 23 Aralık 2026)",
+   "durum": "dogrulandi",
+   "bulgu": "Aynı alt başlığın sonu: yöntem gerçek önkesme eklemiyor, geliştiricinin kendi sahipliğinden geri çekilmesini sağlıyor; yolda ayrılan kaynakların bırakılması uyarısı da orada."
+  },
+  {
+   "alinti": "Kilit olmadığı için kilitlenme de olamaz — ama livelock hâlâ mümkündür",
+   "kaynak": "https://www.cs.rochester.edu/u/scott/papers/1996_PODC_queues.pdf ; https://eel.is/c++draft/intro.progress",
+   "durum": "yanlis",
+   "bulgu": "OSTEP uyarıyı bu örnek için de yapıyor. Michael ve Scott 1996 engellemesiz algoritmayı sonlu adımda bir işlemin tamamlanması güvencesiyle tanımlıyor, 3.3'te başarısız karşılaştırmayı başkasının başarısına bağlıyor. C++ taslağı aynı özelliği lock-free adıyla öneriyor. Verilen iki örnek bu sınıfta: livelock yok, açlık olabilir (bakılan tarih 23 Aralık 2026)."
+  },
+  {
+   "alinti": "Dijkstra'nın 1965 tarihli ders notları problemi bu varsayımla kurar",
+   "kaynak": "https://www.cs.utexas.edu/~EWD/transcriptions/EWD01xx/EWD123-2.html",
+   "durum": "dogrulandi",
+   "bulgu": "6. bölüm: toplam 100 sayfa, gereksinimler 80 ve 60, borçlar 40 ve 20. Aynı yerde ikinci varsayım da var (istediği verilen süreç sona erer); yazı onu atlamış (bakılan tarih 23 Aralık 2026)."
+  },
+  {
+   "alinti": "kasadaki miktarın **en az bir sürecin** kalan isteğini karşılayıp karşılamadığına bak",
+   "kaynak": "https://www.cs.utexas.edu/~EWD/transcriptions/EWD01xx/EWD123-2.html",
+   "durum": "dogrulandi",
+   "bulgu": "6.1: yordam aynı. Kaynakta ayrıca kabul koşulu (gereksinim sermayeyi aşmaz) ve bankacının isteği vermiş gibi yapıp sonucu sınaması var (bakılan tarih 23 Aralık 2026)."
+  },
+  {
+   "alinti": "genel amaçlı bir işletim sisteminde kullanılmaz",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-bugs.pdf (bölüm 32, Sürüm 1.20, erişim 23 Aralık 2026)",
+   "durum": "dogrulandi",
+   "bulgu": "Bölüm 32, Avoidance: yalnız çok sınırlı ortamlarda yararlı, yaygın bir genel çözüm değil. Kaynak “kullanılmaz” kadar kesin konuşmuyor."
+  },
+  {
+   "alinti": "bir kilitlenme dedektörü belirli aralıklarla çalışır, döngü bulursa işlemlerden birini geri alıp yeniden başlatır",
+   "kaynak": "https://www.postgresql.org/docs/current/explicit-locking.html ; https://dev.mysql.com/doc/refman/8.4/en/innodb-deadlock-detection.html ; https://learn.microsoft.com/en-us/sql/relational-databases/sql-server-deadlocks-guide",
+   "durum": "yanlis",
+   "bulgu": "Üçü de kurbanı geri alıp hata döndürüyor, yeniden denemeyi uygulamaya bırakıyor. Denetim PostgreSQL'de bekleyiş 1 saniyeyi aşınca, SQL Server'da 5 saniyede bir (sıklaşınca 100 ms'ye kadar). OSTEP ise dönemsel dedektörü ve sistemin yeniden başlatılmasını yazıyor (bakılan tarih 23 Aralık 2026)."
+  },
+  {
+   "alinti": "yılda bir donan bir sistemi yeniden başlatmak, nadir bir olay için karmaşık bir düzenek yazmaktan ucuzdur",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-bugs.pdf (bölüm 32, Sürüm 1.20, erişim 23 Aralık 2026)",
+   "durum": "dogrulandi",
+   "bulgu": "Bölüm 32, Detect and Recover: yılda bir donan işletim sistemini yeniden başlatma örneği; kilitlenme nadirse makul sayılıyor."
+  },
+  {
+   "alinti": "Bunu somutlaştırmak için kendim bir örnek kurdum ve tespit yordamıyla doğruladım.",
+   "kaynak": "https://www.os-book.com/OS10/slide-dir/PPTX-dir/ch8.pptx",
+   "durum": "yanlis",
+   "bulgu": "10. slayt, “Graph with a Cycle But no Deadlock”: aynı iki tür, aynı ikişer örnek, aynı dört iş parçacığı ve aynı istekler (bakılan tarih 23 Aralık 2026)."
+  },
+  {
+   "alinti": "döngüsel beklemeyi kaldırmak, pratikte en çok kullanılanıdır",
+   "kaynak": "https://www.os-book.com/OS10/slide-dir/PPTX-dir/ch8.pptx",
+   "durum": "dogrulandi",
+   "bulgu": "15. slayt döngüsel beklemeyi bozmayı en yaygın yol sayıyor; OSTEP sık kullanılan ve büyük olasılıkla en pratik yol diyor. Hata düzeltmede tablo başka: Lu ve ark. 2008, Tablo 9'da vazgeçme 19, sıra değiştirme 7 (bakılan tarih 23 Aralık 2026)."
+  },
+  {
+   "alinti": "Dördü de birer canlılık ihlalidir; hiçbiri güvenlik ihlali değildir.",
+   "kaynak": "https://www.cs.cornell.edu/fbs/publications/DefLiveness.pdf ; https://lamport.azurewebsites.net/pubs/proving.pdf ; https://www.os-book.com/OS10/slide-dir/PPTX-dir/ch6.pptx",
+   "durum": "yanlis",
+   "bulgu": "Alpern ve Schneider 1985, s. 181–182: kilitlenmesizlik güvenlik özelliği örnekleri arasında, açlıksızlık canlılık örneği. Lamport 1977 üretici-tüketicide kilitlenme olmadığını canlılık olarak ispatlıyor; Silberschatz 6. bölüm slaytları 56–58 kilitlenme, açlık ve öncelik tersine dönmesini canlılık başlığında topluyor. İlk yarı savunulabilir, “hiçbiri” tutmuyor (bakılan tarih 23 Aralık 2026)."
+  },
+  {
+   "alinti": "İşletim sistemi tarafında kurtarma çoğu zaman daha kabadır",
+   "kaynak": "https://www.os-book.com/OS10/slide-dir/PPTX-dir/ch8.pptx",
+   "durum": "dogrulandi",
+   "bulgu": "41–42. slaytlar kurtarmayı sonlandırma ve kaynağı geri alma diye iki yola ayırıyor, kurban seçimi, geri sarma ve açlığı sayıyor; bu ayrıntı yazıda yok (bakılan tarih 23 Aralık 2026)."
+  },
+  {
+   "alinti": "*hold-and-wait* sonraki ders kitaplarının adlandırmasıdır ve mülakatta beklenen ad odur",
+   "kaynak": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026)",
+   "durum": "eskimis",
+   "bulgu": "Yüksek lisans adaylarının hepsi yazılı bilimsel sınava giriyor; sözlü sınav yalnız doktorada, yazılıyı geçene (https://cmpe.bogazici.edu.tr/graduate/phd-program/)."
+  },
+  {
+   "alinti": "bu makalenin resmî dayanağı katalog tanımındaki \"deadlock prevention, avoidance, detection and recovery\" ifadesidir",
+   "kaynak": "https://cmpe.bogazici.edu.tr/courses/cmpe322/",
+   "durum": "dogrulandi",
+   "bulgu": "Ders tanımında ifade aynen duruyor (bakılan tarih 23 Aralık 2026)."
+  },
+  {
+   "alinti": "8.1 System Model, 8.2 Deadlock in Multithreaded Applications, 8.3 Deadlock Characterization, 8.4 Methods for Handling Deadlocks",
+   "kaynak": "https://www.os-book.com/OS10/toc-dir/toc.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "Resmî içindekiler tablosunda 8.1–8.8 aynen var (bakılan tarih 23 Aralık 2026)."
+  },
+  {
+   "alinti": "\"her şeyi kusursuz yapma\" ilkesi. Arpaci-Dusseau Books, Sürüm 1.10.",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-bugs.pdf (bölüm 32, Sürüm 1.20, erişim 23 Aralık 2026)",
+   "durum": "eskimis",
+   "bulgu": "Bölüm dosyasında Sürüm 1.20 ve 2008–26 telif satırı var; yalnız kitabın ana sayfası 1.10 diyor."
+  },
+  {
+   "alinti": "bankacı fikrinin ilk metni adıyla anıldı",
+   "kaynak": "https://www.cs.utexas.edu/~EWD/transcriptions/EWD01xx/EWD108.html",
+   "durum": "yanlis",
+   "bulgu": "EWD 108 bankacıyı EWD 123'ten önce anlatıyor (OSTEP 1964 diyor); yazının gövdesinde ve kaynakçasında EWD 108 geçmiyor (bakılan tarih 23 Aralık 2026)."
+  }
+ ],
+ "kaliplar": [
+  {
+   "tur": "giris_hatirlatmasi",
+   "yer": "Döngüyü kırdık, ama neden yeterliydi? (ilk iki paragraf)",
+   "alinti": "yemek yiyen filozofların kilitlenmesini tek bir hamleyle çözdük: bir filozof çatalları ters sırada alsın, yeter",
+   "karar": "Kısalsın: soru iki cümlede sorulsun, filozoflar Önleme bölümündeki numara ispatının örneği olarak geri dönsün.",
+   "neden": "Soru iyi, hatırlatma uzun. Örnek asıl gerektiği yerde, ispatta kullanılmıyor."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Döngüyü kırdık, ama neden yeterliydi?",
+   "alinti": "Bu makale o boşluğu dolduruyor ve ardından dört ayrı stratejiyi sırayla açıyor: önleme, kaçınma, tespit ve kurtarma.",
+   "karar": "Çıksın.",
+   "neden": "Yazının planını okuyor, üstelik iki yerde tutmuyor: boşluk doldurulmuyor, dördüncü strateji de sonradan başka bir şey oluyor."
+  },
+  {
+   "tur": "kutu",
+   "yer": "İlk Sesli anlat kutusu (141 sözcük)",
+   "alinti": "Kilitlenmenin dört koşulunu say ve her birini kaldırmanın bedelini anlat. Doksan saniye.",
+   "karar": "Çıksın; sıranın bedeli cümlesi (“sıranın bir sözleşme olması … tek bir dikkatsizlik yeter”) Önleme bölümüne taşınsın.",
+   "neden": "Hemen sonra gelen bölümün özeti; okur aynı dört tekniği iki kez okuyor. Livelock yanlışını da yineliyor."
+  },
+  {
+   "tur": "kutu",
+   "yer": "İkinci Sesli anlat kutusu (144 sözcük)",
+   "alinti": "Kaynak atama grafında döngü buldun. Sistem kilitlenmiş midir? Doksan saniye.",
+   "karar": "Soru, süresiz olarak örnekten önceye alınsın; tek örnek gerekçesi ile çok örnekli tespit yordamı gövdeye taşınsın; kutu kalksın.",
+   "neden": "Okurun yanlış tahmin edeceği gerçek bir düşünme anı var, ama cevaptan sonra soruluyor. Yeni iki bilgi yalnız kutuda duruyor."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Kilitlenmenin dört koşulu, Şekil 1, Mülakatta nasıl görünür",
+   "alinti": "yukarıdaki 19 durumdan yalnızca birinin kilitlenme olması bunun sayısal hâlidir",
+   "karar": "Sayılar ilk paragrafta ve şekilde kalsın, öteki iki yerden çıksın.",
+   "neden": "19'da 1 gövdede üç, şekil ve alt metninde birer kez söyleniyor; her seferinde başka bir şeyin kanıtı diye sunuluyor."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Kaçınma, Şekil 2 ve Mülakatta nasıl görünür",
+   "alinti": "Bu ayrımı mülakatta kaçırmamak gerekir: **güvensiz durum kilitlenmiş durum değildir.**",
+   "karar": "Bir kez, tespit ile bankacının aynı duruma verdiği iki farklı cevapla birlikte söylensin; şekil altı kısalsın.",
+   "neden": "Aynı cümle gövde, şekil altı, alt metin, SVG ve hata listesinde duruyor; hiçbirinde somut bir karşılaştırma yok."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Mülakatta nasıl görünür (altı hata)",
+   "alinti": "Altı tipik hata var. **Dört koşula izin veren kodu kilitlenmenin garantisi sanmak**",
+   "karar": "Liste çıksın. “Genel amaçlı sistemlerde bu bilgi yoktur” Kaçınma bölümüne taşınsın.",
+   "neden": "Altı maddenin beşi gövdedeki cümlelerin kısası; altıncısının ölçütü yanlış."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Kilitlenmenin dört koşulu, Kaçınma, Tespit ve kurtarma",
+   "alinti": "Sayıları elle bırakmadım; bankacının denetimini Dijkstra'nın yazdığı biçimde kodladım",
+   "karar": "Kısalsın: her hesap ilk geçtiği yerde “kendi taramam” diye bir kez işaretlensin.",
+   "neden": "Yazar beş ayrı yerde programladığını anlatıyor; okura kanıtın sınırını bir kez söylemek yeter."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Mülakatta nasıl görünür (son paragraf)",
+   "alinti": "İngilizce karşılıklar hazır olmalıdır: *deadlock*, *mutual exclusion*, *hold-and-wait*",
+   "karar": "Liste çıksın; gövdede eksik olan karşılıklar (deadlock prevention, banker's algorithm, lock ordering, deadlock detection, lock-free) ilk geçişte parantezle yazılsın.",
+   "neden": "On sekiz terimin çoğu gövdede zaten parantez içinde var; deadlock BOUN 30'da, starvation BOUN 28'de verildi."
+  },
+  {
+   "tur": "yapay_merak",
+   "yer": "Kilitlenmenin dört koşulu",
+   "alinti": "Peki hangi koşullarda mümkün oluyor? Klasik cevap 1971 tarihli bir çalışmadan gelir",
+   "karar": "Kalsın, ama cevabı zincir gerekçesiyle başlasın.",
+   "neden": "Gerçek soru bu; şimdi arkasından doğrudan liste geliyor."
+  },
+  {
+   "tur": "yapay_merak",
+   "yer": "Sırada ne var",
+   "alinti": "Bu yanılsamayı kim kurar ve bedeli nedir?",
+   "karar": "Çıksın.",
+   "neden": "Cevabı bir sonraki cümlede adlarıyla veriliyor; merak kurmuyor."
+  },
+  {
+   "tur": "sirada_ne_var",
+   "yer": "Sırada ne var",
+   "alinti": "Sıradaki makale sorunun kendisiyle başlıyor: bir süreç kendi adres uzayının sıfırdan başladığını sanırken",
+   "karar": "Çıksın ya da tek cümleye insin: eşzamanlılık burada bitiyor, sıra belleği paylaştırmakta.",
+   "neden": "90 sözcük, sıradaki yazının üç cevabını (sayfalama, doğrudan erişim dizisi, ağaç) önceden veriyor."
+  },
+  {
+   "tur": "gereksiz_tarihce",
+   "yer": "Kilitlenmenin dört koşulu (ikinci madde)",
+   "alinti": "Özgün 1971 metni bu koşula *wait for* der; *hold-and-wait* sonraki ders kitaplarının adlandırmasıdır",
+   "karar": "Gövdeden çıksın, kaynakça notunda kalsın.",
+   "neden": "Tanımın ortasına ad tarihi giriyor. Bilgi doğru ve BOUN 41 ona dayanıyor; yeri kaynakça."
+  }
+ ],
+ "sekiller": [
+  {
+   "ad": "dort-kosul.svg",
+   "ogrettigi": "Solda istiyor ve sahibi oklarının T1, L2, T2, L1 üzerinden kapanan halkası; sağda dört koşul ve her birini kaldıran tekniğin adı.",
+   "kusur": "Sayılar ve oklar metinle aynı. Sağ panel yolların adını veriyor, neden işe yaradıklarını ve bedellerini vermiyor. “Pratikte en çok kullanılan dördüncüsüdür” satırı kaynaksız. Soldaki halka, kaynak düğümleri atlanınca filozoflardaki beklenenler grafına indiği söylenmeden kalıyor."
+  },
+  {
+   "ad": "bankaci-guvenli-durum.svg",
+   "ogrettigi": "Dijkstra'nın iki durumunda kasayı kalan isteklerle karşılaştırarak kararı okutuyor: 40'a karşı 40 güvenli, 38'e karşı 39 güvensiz.",
+   "kusur": "Sayılar doğru. Vurgulu son satır ve şekil altı güvensiz durumu “kilitlenmenin artık mümkün olduğu” durum diye tanımlıyor; güvence diliyle yazılmalı. Sol panelde hangi sürecin bitip kasayı kaça çıkardığı yok (40 + 40 = 80, sonra 80 + 20 = 100), bu yüzden “güvenli” kararının ikinci adımı görünmüyor."
+  }
+ ],
+ "iyi_calisan": [
+  "İki kilitli örnek ve taraması: model açık yazılmış (bir kez koşma, bırakma sırası, durumun ne olduğu), sayılar yeniden aynı çıktı (19'da 1, 16'da 0).",
+  "“Cümlenin yönüne dikkat” kısmı: koşulların gerekli olduğu, dördüne izin veren kodda kilitlenmenin mümkün olup zorunlu olmadığı doğru ve açık.",
+  "Tek örnekli kaynak ile çok örnekli kaynağın dört koşul karşısındaki farkının erkenden haber verilmesi.",
+  "Adres sırası örneği: iki çağıranın parametreleri ters vermesi sorunu kuruyor, adres çözüyor (yalnız aynı kilit dalı eksik).",
+  "xv6'nın konsol kilidi kuralı ve beş kilitli dosya yaratma zinciri: gerçek çekirdekten, kaynağıyla aynı sırada.",
+  "Hazırlık kilidinin iki bedeli: ihtiyacı önceden bilmek ve kilitleri gereğinden erken almak.",
+  "Deneme kilidi paragrafındaki iki uyarı: bu gerçek bir önkesme değil, kendi sahipliğinden geri çekilmek; geri çekilirken yolda ayrılan öteki kaynaklar da bırakılmalı.",
+  "Livelock'un İngilizce bırakılma gerekçesi: seride “canlılık” başka bir şeyin adı.",
+  "Kaçınmanın önlemeden farkını kuran giriş: koşullar yerinde kalır, sistem her istekte “bunu verirsem ne olur?” diye sorar.",
+  "Dijkstra'nın 100 sayfalık örneği: küçük sayılar, kaynakla aynı; 38'e karşı 39 güvensizliği tek bakışta gösteriyor.",
+  "Güvensiz durumun gövdedeki açıklaması: süreçler yine de bitebilir, algoritma en kötü ihtimalin kapatılamadığını söyler; bankacı bu yüzden fazladan bekletir.",
+  "Bankacı yordamının durmasını doğruluk makalesindeki azalan ölçüye bağlamak: bağlantı doğru, hedefte var.",
+  "Çok örnekli döngü örneği ve son cümlesi: “Fark, ihtiyaç duyulan kaynağın döngü dışındaki bir süreçten gelebilmesidir.”",
+  "Nadir ve ucuz bir kötülüğe büyük emek harcamama gerekçesi; yok sayma stratejisinin altında daha iyi durur.",
+  "Kaynakçadaki Coffman notu: ad farkı ve “gerekli ve yeterli” sözünün neye ait olduğu birinci elden, doğru."
+ ],
+ "ozet_notu": {
+  "cekirdek": [
+   "Kilitlenmenin tanımı: bir kümedeki herkes, yalnız kümedekilerden birinin yapabileceği şeyi bekler; dışarıdan biri karışmadıkça ne kadar beklense çözülmez.",
+   "Halkanın neden kapandığı: takılanın beklediği kilidi tutan da bekliyor olmalı, yoksa çalışıp bırakırdı; iş parçacığı sayısı sonlu olduğu için zincir bir yerde başa döner.",
+   "Dört koşul bu zincirin parçalarıdır: kaynak paylaşılamaz, bekleyen elindekini bırakmaz, kaynak zorla alınamaz, zincir kapanır. Biri eksikse kilitlenme olmaz; dördüne izin veren kod ise her koşuda kilitlenmez, o yüzden testte görmemek güvence değildir.",
+   "En kullanışlı önlem ve nedeni: kilitlere numara verip hep küçükten büyüğe alırsan zincir boyunca numara büyür, başa dönemez. Filozoflarda bir kişinin sırasını çevirmek bu kuralın kendisidir.",
+   "Öteki önlemlerin bedeli: hepsini baştan almak ihtiyacı önceden bilmeyi ister; alamayınca bırakıp yeniden denemek herkesin boşuna koşmasına yol açabilir, çaresi bıraktıktan sonra rastgele beklemektir. Özet uzarsa bu adım tek cümleye inebilir.",
+   "Kaçınma: sıra koyamıyor ama üst sınırları biliyorsan her isteği verilmiş gibi sına. Kalan en büyük isteğini karşılayabildiğin birini bitmiş say, borcunu kasaya ekle, sürdür; kasa yalnız büyüdüğü için kimi önce seçtiğin önemsizdir. Herkes bitebiliyorsa ver, yoksa beklet.",
+   "Güvensiz, kilitli demek değildir: herkesin bitebileceği bir sıranın güvencesi kalmamıştır. Bankacı bu yüzden hiç yaşanmayacak kilitlenmeler için de bekletir.",
+   "Tespit ve kurtarma: her kaynak tekse bekleme halkası kilitlenmenin kendisidir; birden çok örnek varsa isteği şimdi karşılanabilen birini bitmiş sayıp elindekini geri ekleyerek ilerlenir, geriye kimse kalmazsa kilitlenme yoktur. Kurtarmak birini geri almak demektir; yarım işi geri alabilen veritabanında kolay, işletim sisteminde zordur."
+  ],
+  "ornek": "İki kilit, iki iş parçacığı: T1 L1'i alıp L2'yi, T2 L2'yi alıp L1'i ister ve ikisi de sonsuza kadar bekler. Kilitlere 1 ve 2 numarası verip ikisine de küçükten başlatınca T2 daha ilk adımda, elinde hiçbir şey yokken bekler; T1 işini bitirip ikisini de bırakır. Aynı örnek tanımı, halkayı, dört koşulu ve sıranın neden yettiğini taşır. Bankacı için ayrı bir sayı gerekirse kasadaki 38 sayfaya karşı 39 ve 39'luk iki kalan istek yeter.",
+  "sinir": "Kilit sırası yalnız kilit beklemelerini kapsar: kilidi tutarken başkasının üreteceği bir sinyali beklersen tek kilitle de takılırsın; sıra tek bir kod yolunda bozulursa güvence kalkar. Halka, kaynağın birden çok eşdeğer örneği varsa kilitlenme kanıtı değildir. Bankacı, üst sınırlar önceden bilinmiyorsa ya da süreçlerin biteceğine güvenilemiyorsa kullanılamaz.",
+  "sonrakine_birak": "Bir sürecin adreslerinin fiziksel belleğe nasıl çevrildiği: taban ve sınır yazmaçları, bölütleme, sayfalama, sayfa tablosunun doğrudan erişim dizisi ve çok düzeyli tablonun ağaç olması. Bankacı örneğindeki “sayfa” yalnız eşit boy bellek parçası diye geçsin. Veritabanı işleminin nasıl geri alındığı ve iki fazlı kilitleme de BOUN 39'a kalsın."
+ },
+ "engeller": [
+  "Güvenlik ve canlılık ayrımı için aranan üçüncü kaynak (pub.ista.ac.at üzerindeki Henzinger metni) 403 verdi; aşılmadı, yerine Alpern ve Schneider 1985 ile Lamport 1977 okundu.",
+  "Silberschatz kitabının kendisi ücretli; resmî slaytlar ve içindekiler tablosu okundu. Döngülü örneğin kitaptaki sayfa numarası bu yüzden verilemedi.",
+  "Makinede C derleyicisi yok; adres sırası kodu aynı mantıkla Python'da denendi.",
+  "1971 makalesi yayıncı sayfasından değil, yazının da bağlantı verdiği ders kopyasından okundu."
+ ]
+}

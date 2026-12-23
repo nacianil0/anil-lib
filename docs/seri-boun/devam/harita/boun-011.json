@@ -1,0 +1,893 @@
+{
+ "seri": "boun",
+ "sira": 11,
+ "slug": "agaclar-ve-ikili-arama-agaclari",
+ "fikir": "İkili arama ağacı, her düğümün solundaki bütün anahtarları küçük, sağındaki bütün anahtarları büyük tuttuğu için arama her karşılaştırmada bir tarafı bakmadan eler; işlemlerin bedeli bu yüzden ağacın yüksekliğidir ve yüksekliği bu koşul değil, anahtarların geliş sırası belirler.",
+ "gecersiz_kilan": "Koşul yalnız ebeveyn ile çocuk arasında tutulursa arama ağaçta duran anahtarı kaçırır; koşul tam tutulsa bile anahtarlar sıralı gelirse ağaç n − 1 yüksekliğinde bir zincire döner ve arama yeniden doğrusal olur.",
+ "soru": "Sıralı dizinin hızlı aramasıyla bağlı listenin ucuz eklemesi tek bir yapıda birleşebilir mi, birleşirse bedelini ne belirler?",
+ "cevap": "Her düğümün sol alt ağacının tamamı küçük, sağ alt ağacının tamamı büyük tutulursa arama, ekleme, silme, ardıl ve öncül tek bir yol izler; bedel en kötü durumda yükseklik h'dir. h en az ⌈log₂(n + 1)⌉ − 1, en çok n − 1'dir ve hangisine yakın düşeceğini ekleme sırası belirler.",
+ "terimler": [
+  {
+   "terim": "kök (root)",
+   "is": "Ağaçtan seçilen başlangıç düğümü; kenarlara yukarı ve aşağı yönü verir, her arama oradan başlar.",
+   "kritik": true
+  },
+  {
+   "terim": "ebeveyn ve çocuk (parent, child)",
+   "is": "Bir düğümün kök tarafındaki komşusu ile öbür komşularını ayırır; arama yalnız çocuğa doğru iner.",
+   "kritik": false
+  },
+  {
+   "terim": "yaprak (leaf), köklü ağaçtaki anlamıyla",
+   "is": "Çocuğu olmayan düğüm; yürüyüşün bittiği yerdir ve yeni eklenen anahtar her zaman yaprak olur. Grafta “derecesi 1” diye verilen tanımdan farklıdır.",
+   "kritik": true
+  },
+  {
+   "terim": "ikili ağaç (binary tree)",
+   "is": "Her düğümün en çok iki çocuğu olan ve solla sağı ayrı sayan ağaç; “küçükler bir tarafa, büyükler öbür tarafa” kuralını taşıyabilen iskelettir.",
+   "kritik": true
+  },
+  {
+   "terim": "derinlik (depth)",
+   "is": "Bir düğümün kökten kaç kenar aşağıda olduğu; o anahtarı bulmanın kaç adım süreceğini söyler.",
+   "kritik": true
+  },
+  {
+   "terim": "yükseklik (height)",
+   "is": "Bir düğümden aşağıdaki en uzun yolun kenar sayısı; kökünki ağacın yüksekliğidir ve işlemlerin en kötü durumdaki bedelini verir.",
+   "kritik": true
+  },
+  {
+   "terim": "sıralı dolaşma (in-order traversal)",
+   "is": "Önce sol alt ağacı, sonra düğümü, sonra sağ alt ağacı gezme düzeni; arama ağacında anahtarları artan sırada döker, bu yüzden hem listeleme hem denetim aracıdır.",
+   "kritik": true
+  },
+  {
+   "terim": "ikili arama ağacının değişmezi (binary search tree property)",
+   "is": "Her düğümde sol alt ağacın bütün anahtarlarının küçük, sağ alt ağacın bütün anahtarlarının büyük olması; aramanın bir tarafa bakmadan vazgeçebilmesini sağlar.",
+   "kritik": true
+  },
+  {
+   "terim": "ikili arama ağacı (binary search tree)",
+   "is": "Bu koşulu sağlayan ikili ağaç; aramayı, eklemeyi, silmeyi, ardılı ve öncülü aynı bedele, yüksekliğe bağlar.",
+   "kritik": true
+  },
+  {
+   "terim": "aralık denetimi",
+   "is": "Kökten inerken her düğüme izin verilen alt ve üst sınırı taşıyarak koşulu bütün ağaçta sınar; yalnız çocuklara bakan denetimin kaçırdığı ihlali yakalar.",
+   "kritik": false
+  },
+  {
+   "terim": "sıralı ardıl (in-order successor)",
+   "is": "Sıralı dolaşmada bir düğümden hemen sonra gelen düğüm; “sıradaki anahtar ne?” sorusunu cevaplar ve iki çocuklu silmede boşalan yere geçer.",
+   "kritik": true
+  },
+  {
+   "terim": "zincir",
+   "is": "Her düğümünün tek çocuğu olan ağaç; yüksekliğin üst sınırına, n − 1'e ulaşan ve aramayı doğrusala indiren biçimdir.",
+   "kritik": false
+  }
+ ],
+ "dayandigi_terimler": [
+  {
+   "terim": "ağaç (bağlı ve döngüsüz graf) ve n − 1 kenar",
+   "nerede": "BOUN 7"
+  },
+  {
+   "terim": "yol ve yolun uzunluğu (kenar sayısı)",
+   "nerede": "BOUN 7"
+  },
+  {
+   "terim": "yaprak (derecesi 1 olan düğüm)",
+   "nerede": "BOUN 7; bu yazı aynı sözcüğü “çocuğu olmayan düğüm” diye yeniden tanımlıyor ama farkı söylemiyor"
+  },
+  {
+   "terim": "tümevarım ve güçlü tümevarım",
+   "nerede": "BOUN 4"
+  },
+  {
+   "terim": "yapısal tümevarım",
+   "nerede": "BOUN 4"
+  },
+  {
+   "terim": "özyineleme",
+   "nerede": "BOUN 4"
+  },
+  {
+   "terim": "karşı örnek",
+   "nerede": "BOUN 3"
+  },
+  {
+   "terim": "koşullu önermenin karşıtı, iki yönlü iddia",
+   "nerede": "BOUN 2 ve BOUN 3"
+  },
+  {
+   "terim": "ikili arama, logaritmik ve doğrusal büyüme",
+   "nerede": "BOUN 9"
+  },
+  {
+   "terim": "en kötü durum ve ortalama durum",
+   "nerede": "BOUN 9"
+  },
+  {
+   "terim": "özyineleme derinliğinin bellek bedeli",
+   "nerede": "BOUN 9"
+  },
+  {
+   "terim": "RAM modeli",
+   "nerede": "BOUN 9"
+  },
+  {
+   "terim": "işaretçi, düğüm, bağlı liste",
+   "nerede": "BOUN 10"
+  },
+  {
+   "terim": "çağrı yığını",
+   "nerede": "BOUN 10"
+  },
+  {
+   "terim": "alt ağaç (subtree) ve boş ağaç",
+   "nerede": "acilmamis (önceki on yazıda hiç geçmiyor; bu yazı ilk kez yüksekliğin tanımında, açıklamadan kullanıyor)"
+  },
+  {
+   "terim": "değişmez (invariant), genel anlamıyla",
+   "nerede": "acilmamis (BOUN 2 ve 10'da yalnız geçiyor; genel tanımı BOUN 19'da)"
+  },
+  {
+   "terim": "anahtar (key)",
+   "nerede": "acilmamis (BOUN 1, 5 ve 6'da yalnız hash örneklerinde, BOUN 10'un kapanışında bir sorunun içinde açıklanmadan geçiyor)"
+  },
+  {
+   "terim": "öncül (predecessor)",
+   "nerede": "acilmamis (BOUN 2'de aynı sözcük mantıktaki “premise” anlamında kullanılıyor)"
+  },
+  {
+   "terim": "tam dengeli ağaç",
+   "nerede": "acilmamis (bir milyonluk örnekte tanımsız geçiyor)"
+  },
+  {
+   "terim": "böl ve yönet",
+   "nerede": "acilmamis (BOUN 1'de yalnız konu adı; ilk açıldığı yer BOUN 15, tam anlatımı BOUN 20)"
+  },
+  {
+   "terim": "tavan işareti ⌈ ⌉ ve doğal logaritma ln",
+   "nerede": "acilmamis (ikisi de önceki on yazıda geçmiyor)"
+  },
+  {
+   "terim": "beklenen değer",
+   "nerede": "BOUN 36 (BOUN 9'da yalnız bir hesabın içinde geçiyor)"
+  }
+ ],
+ "gonderme_yapanlar": [
+  {
+   "yazi": "10 (Diziler, Bağlı Listeler, Yığın ve Kuyruk)",
+   "ne_ariyor": "Kapanışı iki söz veriyor: dizinin araması ile listenin eklemesini bir değişmez birleştirecek ve o değişmez korunmayınca maliyetin ne olduğu görülecek.",
+   "korunacak_yer": "“Değişmez ve neden yerel denetim yetmez” ile “Yükseklik: h ile n arasındaki gerçek ilişki”: değişmezin tanımı ve sıralı girdide zincire dönüş."
+  },
+  {
+   "yazi": "12 (Dengeli Arama: AVL'den B-Ağacına)",
+   "ne_ariyor": "Açılışı arama, ekleme, silme, en küçük ve ardılın hepsini h'ye bağlanmış, sıralı girdide h = n − 1'i gösterilmiş sayıyor. Ayrıca değişmezi “sıralı dolaşmanın artan olması” diye anıyor; bu, denkliğin iki yönünü de ister.",
+   "korunacak_yer": "“Arama, ekleme ve silme” (beş işlemin h'ye bağlanması, en küçük, ardıl), “Yükseklik…” (h = n − 1) ve değişmez bölümündeki dolaşma teoremi."
+  },
+  {
+   "yazi": "13 (Heap ve Öncelik Kuyruğu)",
+   "ne_ariyor": "Arama ağacı koşulunun bütün alt ağaç hakkında “küresel” bir söz olmasını heap'in zayıf koşuluyla karşılaştırıyor; sıralı dolaşma ispatını ve “bu anahtar burada mı, komşuları kim?” sorusunu hatırlatıyor.",
+   "korunacak_yer": "Formal tanım, “Koşul, çocuklar hakkında değil, bütün alt ağaç hakkındadır” cümlesi ve sıralı dolaşma ispatı."
+  },
+  {
+   "yazi": "14 (Hashing: Sabit Zamanın Bedeli)",
+   "ne_ariyor": "“İkili arama ağaçları makalesinde tümevarımla kurduğumuz ⌈log₂(n + 1)⌉ − 1 sınırı”. Tavanlı genel biçim bu yazıda yok; yalnız bir milyon örneğinde geçiyor.",
+   "korunacak_yer": "“Yükseklik…” bölümünün alt sınır ispatı; sonuna tavanlı biçim eklenmeli."
+  },
+  {
+   "yazi": "15 (Sıralama Algoritmaları)",
+   "ne_ariyor": "Arama ağacının değişmezini sıralı dolaşmayla aynı şey sayıyor.",
+   "korunacak_yer": "Sıralı dolaşma teoremi; ters yön de yazılmalı."
+  },
+  {
+   "yazi": "17 (Asimptotik Analiz)",
+   "ne_ariyor": "Yüksekliği h olan ikili ağacın en çok 2ʰ yaprağı olduğunu “ağaçlar makalesinde kullandığımız yapısal tümevarımın aynısı” diye ispatlıyor: h = 0 tabanı, iki alt ağacın yüksekliği en çok h − 1.",
+   "korunacak_yer": "“Yükseklik…” bölümündeki düğüm sayısı tümevarımı, “yapısal tümevarım” adıyla ve yaprağın köklü anlamıyla birlikte."
+  },
+  {
+   "yazi": "40 (Sözlü Anlatım Provası)",
+   "ne_ariyor": "Örnek kâğıdın “tanım ya da değişmez” köşesine arama ağacı değişmezini koyuyor.",
+   "korunacak_yer": "Formal tanımın tek cümlede yazılabilir olması."
+  }
+ ],
+ "gondermeler": [
+  {
+   "hedef": "10 (diziler ve bağlı listeler)",
+   "ne_ariyor": "Dört yapının maliyet tablosu ve sırasız aramanın hepsinde doğrusal kalması",
+   "hedefte": "var",
+   "not": "Tabloda “sırasız arama” satırı üç sütunda da n. Aynı tablo eklemeyi yalnız “elde tutulan düğümden sonra” sabit sayıyor; bu yazı koşulu düşürüyor."
+  },
+  {
+   "hedef": "7 (graflar ve ağaçlar)",
+   "ne_ariyor": "Ağacın bağlı ve döngüsüz graf olarak tanımı, n − 1 kenarın tümevarımla ispatı",
+   "hedefte": "var",
+   "not": "Orada düğüm kümesi boş olamıyor ve yaprak derecesi 1 olan düğüm. Bu yazı boş ağacı taban durum yapıyor, yaprağı çocuksuz düğüm sayıyor; iki fark da söylenmiyor."
+  },
+  {
+   "hedef": "4 (tümevarım ve özyineleme)",
+   "ne_ariyor": "Yapısal tümevarımın kurulmuş olması",
+   "hedefte": "var",
+   "not": "Orada koşulu açık: küme özyinelemeli tanımlanmış olmalı, “ağaçlar özyinelemeli tanımlarla gelir” diye söz de veriyor. Bu yazı o tanımı vermeden yöntemi kullanıyor."
+  },
+  {
+   "hedef": "9 (karmaşıklığa giriş)",
+   "ne_ariyor": "Ortalama durum iddiasının bir dağılım varsayımına dayandığı",
+   "hedefte": "var",
+   "not": "“En kötü, en iyi, ortalama durum” bölümünde, doğrusal arama örneğiyle kurulmuş."
+  },
+  {
+   "hedef": "9 (karmaşıklığa giriş)",
+   "ne_ariyor": "Özyineleme derinliğinin bellek bedeli olduğu",
+   "hedefte": "var",
+   "not": "“Sık yapılan hatalar” bölümünde. Aynı paragraf döngülü çözümün sabit ek bellekle yetebildiğini de söylüyor; bu yazı o ayrımı düşürüyor."
+  },
+  {
+   "hedef": "9 (karmaşıklığa giriş)",
+   "ne_ariyor": "RAM modelinin her bellek erişimini eşit saydığı ve ileride bilinçli olarak değiştirileceği",
+   "hedefte": "var",
+   "not": "“RAM modeli: neyi sayıyoruz” bölümünde; disk tabanlı arama yapılarında modelin değişeceği orada da söyleniyor."
+  },
+  {
+   "hedef": "12 (dengeli arama)",
+   "ne_ariyor": "Dönüşler, yükseklik dengesi, düğüm başına daha çok anahtar ve erişim maliyetinin eşit olmadığı model",
+   "hedefte": "var",
+   "not": "Dördü de orada kurulmuş. “Sırada ne var” bunların cevabını burada, bir cümlede veriyor."
+  }
+ ],
+ "bosluklar": [
+  {
+   "tur": "mantik_boslugu",
+   "onem": "yuksek",
+   "yer": "Değişmez ve neden yerel denetim yetmez, formal tanım ve karşı örnek",
+   "alinti": "Koşul, çocuklar hakkında değil, bütün alt ağaç hakkındadır.",
+   "sorun": "Koşulun neden bütün alt ağacı kapsaması gerektiği hiç söylenmiyor. 10, 5, 15, 8 örneği de “değişmez ihlal edilmiştir” diye, yani tanıma uymadığı için reddediliyor; bu bir döngü. Okur, yalnız çocuklara bakan daha zayıf koşulun neyi bozduğunu öğrenmeden tanımı ezberliyor. Neden aramadadır: arama her düğümde bir tarafa hiç bakmadan vazgeçer. Bunu ancak o taraftaki tek bir düğüm bile aranan anahtar olamıyorsa yapabilir.",
+   "kanit": "Karşı örneği kodla aradım: kök 10, solu 5, sağı 15, 15'in solu 8. 8 aranınca uğranan düğümler 10 ve 5, sonuç “yok”; oysa 8 ağaçta duruyor. Bu kural dışı bir köşe de değil: altı düğümlü bütün ikili ağaçlar ve bütün anahtar dizilişlerinde (95.040 ağaç) yerel denetimi 2.104 ağaç geçiyor, bunların yalnız 132'si arama ağacı.",
+   "oneri": "Karşı örneğin ardına aramayı koy: “Bu ağaçta 8'i ara. 8, 10'dan küçük; sola, 5'e gelirsin. 5'in sağı boş. Arama ‘yok’ der, 8 ise ağaçta duruyor.” Sonra kuralı söyle: arama bir tarafı bakmadan eler, bu yüzden sözün o tarafın tamamı hakkında olması gerekir. Aynı gerekçe “Arama” paragrafına da bir cümleyle dönsün: boş yere düşünce “yok” demek yalnız bu söz sayesinde güvenli. Ortak standardın 4. bölümü de bu örneği böyle istiyor."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "yuksek",
+   "yer": "Arama, ekleme ve silme; silme paragrafı ve ardından gelen karşılaştırma",
+   "alinti": "Çözüm, düğümün **sıralı ardılını (in-order successor)** bulmaktır: sağ alt ağacın en küçük düğümü.",
+   "sorun": "Ardıl, tanımı verilmeden “sağ alt ağacın en küçüğü” diye geçiyor. Bu yalnız sağ çocuğu olan düğümde doğru. Hemen sonraki paragraf ise “bir anahtarın ardılı ile öncülü h ile orantılı zamanda bulunur” diyerek her anahtara genelliyor. Okur Şekil 1'deki ağaçta 7'nin ardılını bu tarifle bulamaz; “sonraki yok” der. Ardıl, ağacın hash tablosuna karşı asıl üstünlüğü olduğu için (BOUN 14) bu eksik tanım ileride de karşısına çıkar.",
+   "kanit": "Şekil 1'in sol ağacında (2, 5, 7, 10, 12, 15, 18) “sağ alt ağacın en küçüğü” 2, 7, 12 ve 18 için hiçbir şey vermiyor; gerçek ardıllar sırasıyla 5, 10, 15 ve yok. MIT 6.006 Lecture 6, sayfa 2 iki durum sayıyor: sağ çocuk varsa sağ alt ağacın ilk düğümü, yoksa düğümü sol alt ağacında bulunduran en yakın ata (https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/376714cc85c6c784d90eec9c575ec027_MIT6_006S20_lec6.pdf). CLRS 4. baskının açık çözüm dosyası da (12.2-7) sağ alt ağacı olmayan düğümde yukarı çıkıldığını söylüyor.",
+   "oneri": "Önce tanımla: ardıl, sıralı dolaşmada hemen sonra gelen düğümdür. Sonra iki durumu ver: sağ çocuk varsa sağ alt ağacın en küçüğü; yoksa yukarı çıkarken soldan gelinen ilk ata. Tek yöntem yetsin istersen ebeveyn alanı da gerekmez: anahtarı kökten ararken son kez sola döndüğün düğüm ardıldır, eşitlikte sağa devam edersin. 7 ararken son sola dönüş 10'da, ardıl 10. Bunu 3.000 rastgele ağaçta, ağaçta olan ve olmayan anahtarlarla 606.000 kez sınadım; hata yok, adım sayısı en çok h + 1. Silmedeki cümle “iki çocuğu olan düğümde ardıl, sağ alt ağacın en küçüğüdür” olsun."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "yuksek",
+   "yer": "Yükseklik: h ile n arasındaki gerçek ilişki, 2. paragraf; ikinci kutu; kart özeti",
+   "alinti": "Üst sınır ise yoktur — daha doğrusu, üst sınır felakettir.",
+   "sorun": "Üst sınır vardır: n − 1. Metin hemen sonraki cümlede zincir için bu değeri kendisi veriyor, ama ikinci kutu “üstten bir sınır yoktur” diye ezberletiyor. Kart özeti ise “yüksekliğin alt ve üst sınırlarının ispatı”nı vaat ediyor; üst sınırın ispatı metinde yok. Okur yazılı cevapta “sınır yok” derse yanlış yazmış olur.",
+   "kanit": "İspat tek satır: kökten en derindeki yaprağa giden yolda h + 1 farklı düğüm vardır, ağaçta n düğüm olduğuna göre h + 1 ≤ n. n = 1'den 8'e kadar bütün ekleme sıralarını denedim: en küçük yükseklik ⌈log₂(n + 1)⌉ − 1, n − 1'e ise tam 2^(n−1) sıra ulaşıyor (n = 7'de 5.040 sıranın 64'ü). Zincir yalnız artan sırada değil, azalan sırada ve 1, 7, 2, 6, 3, 5, 4 gibi içeri kapanan sırada da çıkıyor.",
+   "oneri": "Cümleyi şöyle kur: “Üst sınır da var, ama işe yaramıyor: h en çok n − 1'dir.” Tek satırlık ispatı ekle, sonra sıralı girdinin bu sınıra ulaştığını göster. Eksik olan şey bir üst sınır değil, logaritmik bir üst sınırdır; değişmez onu vermez. Kart özetindeki “ispatı” sözü ancak bu satır eklenirse doğru kalır."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "yuksek",
+   "yer": "Mülakatta nasıl görünür, başlık ve 1. paragraf",
+   "alinti": "Bu konunun takip zinciri neredeyse standarttır: \"İkili arama ağacında arama kaç adım sürer?\"",
+   "sorun": "Yüksek lisans adayı artık yazılı sınava giriyor; arka arkaya gelen takip soruları bugünün sınavı değil. “Neredeyse standart” sözünün kaynağı da yok: bölüm örnek soru yayımlamıyor, serinin ilk yazısı da “şu soru çıkar” demeyeceğini söylüyor.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (sayfanın yayın damgası 2026-12-20, erişim 23 Aralık 2026): “All applicants are required to take the written scientific examination.” Sayfada görüşmeden söz edilmiyor. https://cmpe.bogazici.edu.tr/docs/ms/ hâlâ görüşmeyi anlatıyor; seri sözleşmesi onu geçmiş uygulama sayıyor. Sınavın veri yapıları başlığı CMPE250 izlencesine bağlı (https://registration.bogazici.edu.tr/ais/course/1336, dönem 2026/2027-1, durumu “taslak”): 3. hafta temel yapılar ve ağaçlar, 4. hafta AVL. Konu sınavın kapsamında, değişen yalnız biçim.",
+   "oneri": "Bölüm silinmesin, yazılı cevaba çevrilsin. İçeriğin aşağı yukarı dörtte üçü yaşar: bedeli önce h ile yazmak ve h'nin ne zaman logaritmik olduğunu söylemek, bir ağacın arama ağacı olup olmadığını doğru yöntemle sınamak ve gerekçelendirmek, dizi ile ağacı karşılaştırmak, İngilizce terimler. Çıkacak olan karşılıklı konuşma, “klasik soru” ve “mutlaka sorulur”. Başlık bugünkü sınavı yanlış söylediği için standardın 11. bölümüne göre değişebilir; 41 yazıda da aynı olduğundan karşılığı seri düzeyinde bir kez seçilsin (ör. “Yazılı cevapta nasıl kurulur”)."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "orta",
+   "yer": "Arama, ekleme ve silme, silme paragrafının ilk cümlesi",
+   "alinti": "**Silme** üç duruma ayrılır ve mülakatta en çok bu ayrım sorulur.",
+   "sorun": "Hem sözlü mülakatı bugünün biçimi gibi anıyor hem de kaynağı olmayan bir sıklık bildiriyor.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026) yazılı sınavın konu başlıklarını veriyor; örnek soru ya da hangi sorunun ne sıklıkta geldiği yok.",
+   "oneri": "“Silme üç duruma ayrılır” yeter. Yerine ayrımın nedenini koy: koparılan düğümün bıraktığı tek boşluğa kaç alt ağacın sığması gerektiği (hiç, bir, iki)."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "orta",
+   "yer": "Yükseklik: h ile n arasındaki gerçek ilişki, rastgele ekleme paragrafının son cümlesi",
+   "alinti": "Mülakatta \"ortalamada logaritmik\" cevabı yeterli değildir, çünkü bir sonraki soru mutlaka \"peki garantin ne?\" olur.",
+   "sorun": "Cevabın neden yetmediği “sonraki soru gelir” diye açıklanıyor. Yazılı sınavda sonraki soru yok, asıl neden de bu değil. “Ortalamada logaritmik”, en kötü durumu soran soruya cevap değildir. Ortalama soruluyorsa da hangi rastgelelik varsayıldığı yazılmadan eksiktir.",
+   "kanit": "Sınavın biçimi için aynı program sayfası (erişim 23 Aralık 2026). Sedgewick ve Wayne iki sonucu ayrı veriyor: ortalama yalnız rastgele sırada eklenen anahtarlar için, en kötü durum ise yükseklikle orantılı (https://algs4.cs.princeton.edu/32bst/).",
+   "oneri": "“Soru en kötü durumu istiyorsa ‘ortalamada logaritmik’ cevap değildir. Ortalamayı yazacaksan varsayımını da yaz: anahtarlar rastgele sırada eklendi, silme yok.”"
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "orta",
+   "yer": "Mülakatta nasıl görünür, 1. paragraf",
+   "alinti": "İlk soruya doğrudan \"logaritmik\" demek, ikinci soruda geri alınacak bir cevaptır.",
+   "sorun": "Öğüt doğru, gerekçesi eskidi. Kâğıtta ikinci soru yok; koşulu eksik cümleyi düzeltme fırsatı da yok. Yani öğüt bugün daha da önemli, ama bunu başka türlü söylemek gerekiyor.",
+   "kanit": "Aynı program sayfası (erişim 23 Aralık 2026). Dersin kitabındaki ve Sedgewick–Wayne'deki sınıflar dengesiz ağaçlardır; ikincisinin belgesi işlemlerin en kötü durumda n ile orantılı olduğunu yazıyor (https://algs4.cs.princeton.edu/32bst/BST.java.html).",
+   "oneri": "Koşullu cevabı örnek olarak yaz: “Arama en kötü durumda h + 1 düğüme bakar, O(h). Denge verilmemişse h, n − 1 olabilir, yani en kötü durum Θ(n). Ağaç dengeli tutuluyorsa O(log n).”"
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Mülakatta nasıl görünür, 2. ve 3. paragraf",
+   "alinti": "İkinci klasik soru denetimdir: … Üçüncüsü tasarım sorusudur: \"Sıralı dizi yerine neden ağaç?\"",
+   "sorun": "“Klasik soru” etiketi kaynaksız ve görüşme sahnesine ait. İçerik değerli, ama iki paragraf da önceki bölümlerin kısa tekrarı; okur yeni bir şey yapmıyor.",
+   "kanit": "Denetim yöntemi değişmez bölümünde ve ilk kutuda, dizi ile ağaç karşılaştırması “Arama, ekleme ve silme”nin son paragrafında zaten var.",
+   "oneri": "Denetim paragrafı küçük bir çözümlü probleme dönsün: beş altı düğümlük bir ağaç ver, okur her düğümün aralığını yazsın, ihlali bulsun; ardından kısa bir sözde kod ve neden doğru olduğu gelsin. Seride 9'dan 18'e kadar hiçbir yazıda kod bloğu yok; çözüm artık kâğıda yazılacağı için burada altı satır yerini hak eder. Karşılaştırma paragrafı asıl yerindekiyle birleşsin."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Değişmez ve neden yerel denetim yetmez, denetim yöntemleri",
+   "alinti": "İkinci ve eşit derecede geçerli yöntem, sıralı dolaşmayı yapıp çıktının kesin artan olduğunu kontrol etmektir.",
+   "sorun": "İspatlanan yön şu: ağaç arama ağacıysa çıktı artar. Denetim ise öbür yönü kullanıyor: çıktı artıyorsa ağaç arama ağacıdır. BOUN 2 ile BOUN 3 okura tam bu geçişin ayrıca ispat istediğini öğretti. İddia doğru, gerekçesi eksik. “Değişmezin karşılığı şu teoremdir” cümlesi de mantıktaki “karşıt” ile karışmaya elverişli.",
+   "kanit": "0'dan 6'ya kadar düğümlü bütün ikili ağaçlarda, bütün anahtar dizilişleriyle üç ölçütü karşılaştırdım: tanım, aralık denetimi, kesin artan dolaşma. Bir tek uyuşmazlık yok. MIT Lecture 6, sayfa 4 iki ifadeyi denk sayıyor. BOUN 12 ve 15 de değişmezi doğrudan dolaşmanın artması diye anıyor.",
+   "oneri": "Teoremin ardına bir cümle ekle: “Tersi de doğrudur: dolaşma sol alt ağacın tamamını x'ten önce, sağ alt ağacın tamamını x'ten sonra yazar; çıktı kesin artıyorsa soldakilerin hepsi küçük, sağdakilerin hepsi büyüktür.” İkinci denetim bu cümleye dayansın. “Karşılığı” yerine “kazandırdığı şey” de."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Değişmez ve neden yerel denetim yetmez, aralık denetimi",
+   "alinti": "sola inerken üst sınır düğümün anahtarı olur, sağa inerken alt sınır düğümün anahtarı olur",
+   "sorun": "Öbür sınırın olduğu gibi taşındığı söylenmiyor, oysa yöntemin bütün gücü orada. 15'ten sola inerken üst sınır 15 olur ama alt sınır 10 olarak kalır; 8'i yakalayan o 10'dur. Öbür sınırı sıfırlayan okur, farkında olmadan yetersiz dediğimiz yerel denetimi yeniden yazar. Yöntem az önceki ağaca da uygulanmıyor; (10, 15) aralığı yalnız şekilde duruyor.",
+   "kanit": "Öbür sınırı eksi ya da artı sonsuza sıfırlayan sürümü kodladım: 1'den 5'e kadar düğümlü bütün ağaçlarda yerel denetimle birebir aynı cevabı veriyor (beş düğümde 5.040 ağacın tamamı) ve 10, 5, 15, 8 ağacını geçerli sayıyor. Sınırı taşıyan sürüm reddediyor. Sedgewick ve Wayne'in sınıfındaki denetim de inerken öbür sınırı değiştirmeden geçiriyor (https://algs4.cs.princeton.edu/32bst/BST.java.html).",
+   "oneri": "Cümlenin sonuna “öbür sınır olduğu gibi kalır” ekle ve yöntemi hemen örneğin üstünde yürüt: “10'dan sağa inince aralık (10, ∞), 15'ten sola inince (10, 15). 8 bu aralıkta değil.”"
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Değişmez ve neden yerel denetim yetmez, sıralı dolaşma ispatı; İkili ağacın dili",
+   "alinti": "Taban durum boş ağaçtır; boş çıktı sıralıdır.",
+   "sorun": "“Boş ağaç” ve “alt ağaç” hiç tanımlanmadı. Yazı ikili ağacı BOUN 7'nin grafından kuruyor, orada düğüm kümesi boş olamıyor. Yapısal tümevarım ise özyinelemeli bir tanım ister (BOUN 4). Taban durumun nereden geldiği ve tek çocuklu düğümde eksik tarafın ne sayıldığı boşta kalıyor.",
+   "kanit": "Önceki on yazıda arama: “alt ağaç” ve “boş ağaç” hiç geçmiyor; BOUN 7 düğüm kümesini boş olmayan bir küme diye tanımlıyor; BOUN 4 ağaçların özyinelemeli tanımla geleceğini söylüyor. MIT Recitation 7 ve dersin kitabının yazarının kodu boş ağacın yüksekliğini −1 sayıyor (https://users.cs.fiu.edu/~weiss/dsaajava3/code/BinarySearchTree.java).",
+   "oneri": "“İkili ağacın dili”ne tek cümle ekle: “Bir ikili ağaç ya boştur ya da bir kök ile iki ikili ağaçtan, sol ve sağ alt ağaçtan oluşur.” Boş ağacın yüksekliğini −1 say. İki tümevarım da bu tanımın üstünde yürür; alt ağaç sözü de ilk kullanımından önce açılmış olur."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Değişmez ve neden yerel denetim yetmez, tümevarım adımı",
+   "alinti": "kökü x olan bir ağaçta sol ve sağ alt ağaçların çıktısının sıralı olduğunu varsayarız",
+   "sorun": "Tümevarım hipotezi koşullu: “arama ağacıysa çıktısı artar.” Onu alt ağaçlara uygulamak için önce alt ağaçların da arama ağacı olduğunu söylemek gerekir. Metin bu halkayı atlayıp sonucu doğrudan varsayıyor. BOUN 7 tam bunu, küçük nesnenin hâlâ aynı türden olduğunu göstermeyi atlamayı, bu tür ispatların en sık hatası diye anlatmıştı.",
+   "kanit": "Eksik halka bir satır: koşul her düğüm için söylendiğinden alt ağaçtaki düğümler için de tutar, çünkü bir düğümün alt ağaçtaki soyu bütün ağaçtakiyle aynıdır. BOUN 7'deki uyarı kenar sayısı ispatının son paragrafında.",
+   "oneri": "“Koşul her düğüm için söylendiğinden iki alt ağaç da ikili arama ağacıdır; hipotez ikisine de uygulanır ve çıktıları artar” diye yaz."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Yükseklik: h ile n arasındaki gerçek ilişki, problemin savunması",
+   "alinti": "Ortadan bölen kurulum tam bu sınıra oturduğu için daha iyisi mümkün değildir.",
+   "sorun": "Problem “mümkün olan en küçük” yüksekliği istiyor. Bir paragraf önce kurulumun yüksekliği “kabaca log₂n” diye verilmişti; kabaca olan bir sayı en küçük olduğunu göstermez. “Tam bu sınıra oturur” da yazıldığı gibi tutmuyor: n = 5'te sınır log₂6 − 1 = 1,585, ağacın yüksekliği 2. Eksik olan tavan işareti ve kurulumun o değeri aşmadığının ispatı.",
+   "kanit": "n = 1'den 300.000'e kadar ortadan bölen kurulumu çalıştırdım: yükseklik her seferinde tam ⌈log₂(n + 1)⌉ − 1. BOUN 14 de bu yazıdan tavanlı sınırı arıyor; genel hâli metinde yok, yalnız bir milyon örneğinde var.",
+   "oneri": "Alt sınırın ardına “h tam sayı olduğu için h ≥ ⌈log₂(n + 1)⌉ − 1” yaz. Savunmaya da üst tarafı ekle: n ≤ 2^k − 1 ise ortanca çıkınca parçaların her birinde en çok 2^(k−1) − 1 eleman kalır; tümevarımla yükseklik en çok k − 1 olur. k'yi ⌈log₂(n + 1)⌉ seçince alt ve üst sınır aynı sayıda buluşur. “Kabaca log₂n” çıksın."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Değişmez ve neden yerel denetim yetmez, formal tanım",
+   "alinti": "eşit anahtarlara izin veren gerçekleştirmeler koşulu tek tarafta \"küçük veya eşit\" yaparak kurar",
+   "sorun": "Tek yol buymuş gibi yazılmış. Yazının kaynakçasındaki iki kaynak eşitliğe iki tarafta da izin veriyor; dersin kitabı ile Sedgewick–Wayne ise yinelenen anahtarı ağaca hiç koymuyor. Tek taraflı kural, BOUN 12'deki dönüşlerden sonra da ayakta kalmaz.",
+   "kanit": "MIT Lecture 6, sayfa 4 iki tarafta da küçük-eşit kullanıyor (sayfa görüntüsüyle doğrulandı). CLRS 4. baskının açık çözüm dosyası, 12.1-2: soldaki küçük ya da eşit, sağdaki büyük ya da eşit (https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/11599/selected-solutions.pdf). Weiss'in kodu yineleneni yok sayıyor; Sedgewick ve Wayne'inki eski değeri yenisiyle değiştiriyor. Kendi denemem: hep sağa eklenen 5, 5, 5 zincirinde kökte sola dönüş yapınca eşit anahtarlardan biri sola geçiyor; dolaşma bozulmuyor, tek taraflı kural bozuluyor.",
+   "oneri": "“Eşit anahtarı kimi gerçekleştirme almaz, kimi eski değeri günceller, kimi iki tarafta da kabul eder; son durumda dolaşma kesin artan değil, azalmayan olur” de. “Bu yazıda anahtarlar birbirinden farklı” varsayımı kalsın."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "orta",
+   "yer": "Bir hücre doğrusal kalmıştı, 2. paragraf; Yükseklik bölümü",
+   "alinti": "sıralı dizinin **her adımda arama alanını yarıya bölme** yeteneğini, bağlı listenin **işaretçi değiştirerek yapı değiştirme** esnekliğiyle aynı yapıda birleştirmek",
+   "sorun": "İkili arama ağacı arama alanını yarıya bölmez, bir tarafını eler. Elenen tarafın büyüklüğünü ağacın biçimi belirler; zincirde o taraf boştur. Yazının asıl sonucu bu olduğu hâlde giriş okura tersini vaat ediyor, yükseklik bölümü de yanlış beklentiyi adıyla düzeltmiyor.",
+   "kanit": "Şekil 2'nin iki ağacında 7'yi ararken kalan aday sayısı: 4, 2, 6, 1, 3, 5, 7 sırasında 7, 3, 1 (3 karşılaştırma); 1'den 7'ye artan sırada 7, 6, 5, 4, 3, 2, 1 (7 karşılaştırma).",
+   "oneri": "Girişte “yarıya bölme” yerine “her karşılaştırmada bir tarafı tümüyle eleme” de. Yükseklik bölümünün başına köprü koy: “Dizide ortayı sen seçersin, iki parça eşittir. Ağaçta ortayı ilk gelen anahtar belirler; elenen taraf boşsa karşılaştırma sana tek bir düğüm kazandırır.”"
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Yükseklik: h ile n arasındaki gerçek ilişki, rastgele ekleme",
+   "alinti": "Anahtarlar **rastgele bir sırayla** eklenirse ağaç ortalamada iyi davranır",
+   "sorun": "Sonuç yalnız eklemeyle kurulan ağaç için geçerli. Yazı bir bölüm önce silmeyi hep ardılı yukarı alarak öğretti; ekleme ile silme karışınca bu tek yanlı seçim ağacı zamanla bir tarafa yatırıyor ve ortalama bozuluyor. Okur “anahtarlar rastgele geliyorsa sorun yok” diye genelliyor.",
+   "kanit": "Sedgewick ve Wayne aynı sayfada hep ardılı seçmenin keyfî ve bakışımsız olduğunu, kimi uygulamada başarımı düşürebileceğini söylüyor (https://algs4.cs.princeton.edu/32bst/). Kendi denemem, n anahtarla kurulan ağaçta n² kez rastgele bir anahtarı silip rastgele birini ekleyerek: ortalama arama n = 1.000'de 12,3'ten 14,9'a, 3.000'de 13,9'dan 23,1'e, 6.000'de 16,0'dan 26,5'e çıkıyor (yükseklik 27,5'ten 61,0'a). Küçük ağaçta görünmüyor: n = 100'de 7,5'ten 7,2'ye. Ardıl ile öncül yazı turayla seçilince 6.000'de 16,0'dan 14,2'ye iniyor.",
+   "oneri": "1,39 log₂n cümlesine koşulu ekle: “yalnız eklemeyle kurulan ağaçta”. Ardından tek cümle: “Araya silme girince, hep ardılı yukarı alan yöntem ağacı zamanla bir yana yatırır.” Sayı kullanılacaksa “kendi denemem” diye yazılsın. Okura bir çıkış yolu da verilebilir: anahtarların hepsi baştan eldeyse karıştırıp eklemek rastgeleliği girdinin elinden alır (100.000 anahtarda h = 40, mümkün olan en küçük 16)."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Yükseklik: h ile n arasındaki gerçek ilişki, bellek paragrafı",
+   "alinti": "özyinelemeli arama ve dolaşma h ile orantılı ek bellek ister",
+   "sorun": "Aramanın bellek bedeli ağaçtan değil, özyinelemeli yazımdan geliyor. Arama ve ekleme tek bir yol izler, geri dönmesi gerekmez; döngüyle yazılınca sabit ek bellek yeter. Dolaşma ise öbür tarafa geri dönmek zorunda, yığına gerçekten ihtiyacı var. Metin ikisini aynı kefeye koyuyor ve taşma tehlikesini söyleyip çaresini söylemiyor.",
+   "kanit": "BOUN 9 bu farkı söylemişti: aynı işin döngülü hâli sabit ek bellekle yetinebilir. 20.000 düğümlü zincirde özyinelemeli arama Python'un varsayılan çağrı sınırına (1.000) takıldı; aynı arama döngüyle son anahtarı buldu. Ebeveyn alanı olan ağaçta ardıldan ardıla yürüyen dolaşma yığın kullanmadan 20.000 düğümün hepsini gezdi. MIT Recitation 6'daki dolaşma da ardıl adımlarıyla toplam doğrusal zamanda bitiyor.",
+   "oneri": "İkisini ayır: “Arama ve eklemeyi döngüyle yaz; tek yol izledikleri için sabit ek bellek yeter. Sıralı dolaşma geri dönmek zorunda olduğu için h kadar yığın ister; zincirde bu n demektir.”"
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Arama, ekleme ve silme, silme paragrafı",
+   "alinti": "İki çocuğu varsa düğüm doğrudan koparılamaz, çünkü yerine iki alt ağacı birden koyacak tek bir yer yoktur",
+   "sorun": "Paragraf baştan sona “düğüm”, “ardıl”, “alt ağaç” diyor, tek bir anahtar göstermiyor. Okur yöntemi bir ağaçta yürütülürken hiç görmüyor. Ardılın kendi sağ çocuğu varsa ona ne olduğunu da ancak “birinci ya da ikinci duruma düşer” sözünden çıkarabiliyor.",
+   "kanit": "Şekil 1'in sol ağacında çalıştırdım. 10 silinince kökte 12 kalıyor, 15'in solu boşalıyor; dolaşma 2, 5, 7, 12, 15, 18. Önce 13 eklenirse 12'nin sağına gidiyor; o zaman 10 silinince 12 köke, 13 de 12'nin eski yerine (15'in soluna) geçiyor; dolaşma 2, 5, 7, 12, 13, 15, 18.",
+   "oneri": "İspat cümlelerinden önce örneği yürüt: “Şekil 1'deki ağaca 13'ü ekle, 12'nin sağına oturur. Şimdi 10'u sil: sağdaki en küçük anahtar 12 köke çıkar, 12'nin boşalan yerine tek çocuğu 13 geçer.” Neden doğru olduğu bu iki cümlenin üstüne gelsin."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "orta",
+   "yer": "Bir hücre doğrusal kalmıştı, 2. paragraf",
+   "alinti": "Bunu bir **değişmez (invariant)** kurarak yapar.",
+   "sorun": "Yazının bütün akışı bu sözcüğe dayanıyor ama ne iş yaptığı söylenmiyor. Okur onu “hiç değişmeyen şey” sanabilir. Oysa ağaç sürekli değişir; korunan, her işlem bittiğinde yeniden doğru olması gereken koşuldur.",
+   "kanit": "Önceki yazılarda arama: sözcük BOUN 2 ve BOUN 10'da açıklanmadan geçiyor, genel tanımı BOUN 19'da. BOUN 12, 13 ve 15 bu yazıdaki anlamıyla kullanıyor.",
+   "oneri": "İlk geçtiği yerde işiyle açıkla: “Değişmez, her işlem bittiğinde yeniden doğru olması gereken koşuldur. Arama ona güvendiği için ağacın bir tarafına hiç bakmaz; ekleme ve silme de o güveni bozmadan bitmek zorundadır.”"
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "İkili ağacın dili, 1. paragraf",
+   "alinti": "diğer komşuları **çocuklarıdır (children)**. Çocuğu olmayan düğüm yapraktır.",
+   "sorun": "BOUN 7 yaprağı derecesi 1 olan düğüm diye tanımladı ve en az iki düğümlü her ağaçta en az iki yaprak olduğunu ispatladı. Kök seçilince anlam değişiyor, yazı bunu söylemiyor. İki yazıyı arka arkaya okuyan, zincirin tek yaprağı olmasını o ispatla çelişkili bulur.",
+   "kanit": "1'den 7'ye artan sırayla kurulan zincirde derecesi 1 olan düğümler 1 ve 7, çocuğu olmayan yalnız 7. BOUN 17'nin yaprak sayımı köklü anlamı kullanıyor (h = 0'da tek düğüm yaprak sayılıyor).",
+   "oneri": "Bir cümle ekle: “Graf makalesinde yaprak, derecesi 1 olan düğümdü; köklü ağaçta çocuğu olmayan düğümdür. Bu yüzden kök, tek komşusu olsa bile yaprak sayılmaz.”"
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "orta",
+   "yer": "İkili ağacın dili, 2. paragraf",
+   "alinti": "Bir düğüm dört alan taşır: öğe, ebeveyn, sol ve sağ.",
+   "sorun": "İki şey örtük kalıyor. Düğüm burada “öğe” taşıyor, sonraki bölümler “anahtar” diyor; anahtarın, öğenin karşılaştırılan parçası olduğu söylenmiyor. Ayrıca dört alan tanımın gereği değil, MIT notlarının seçimi. Okur ebeveyn alanını zorunlu, ardılı da onsuz bulunamaz sanabilir.",
+   "kanit": "MIT Lecture 6, sayfa 1 bu dört alanı veriyor. Sınavın bağladığı CMPE250 izlencesinin kitabı Weiss; yazarın açık kodunda düğüm üç alan taşıyor, ebeveyn yok (https://users.cs.fiu.edu/~weiss/dsaajava3/code/BinarySearchTree.java). Sedgewick ve Wayne anahtar, değer, sol, sağ ve alt ağaç boyunu tutuyor. Ebeveynsiz ardıl bulma 606.000 denemede hatasız çalıştı.",
+   "oneri": "“Bir düğüm en az üç şey taşır: karşılaştırmada kullanılan anahtarıyla birlikte bir öğe, sol ve sağ çocuğun işaretçisi. Kimi gerçekleştirme ebeveyn işaretçisini de tutar; yukarı yürümeyi kolaylaştırır, karşılığında her değişiklikte o da güncellenir.”"
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Yükseklik: h ile n arasındaki gerçek ilişki, 3. paragraf",
+   "alinti": "Bu kötü durum kurgusal değildir, en olası durumlardan biridir.",
+   "sorun": "“Olası” bir dağılım ister ve eşit olasılıklı sıralarda zincir çok seyrektir; iki paragraf sonraki “rastgele sırada ağaç iyi davranır” cümlesi de buna dayanıyor. Kastedilen başka: gerçek veride sıralı geliş sıradan bir düzendir. Örnekler de ancak anahtar aynı alansa geçerli. Tarih sırasıyla eklenen kayıtların anahtarı müşteri adıysa girdi sıralı değildir.",
+   "kanit": "Bütün ekleme sıralarını denedim: n anahtarın zincir veren tam 2^(n−1) sırası var. n = 7'de 5.040 sıranın 64'ü (%1,27), n = 8'de 40.320'nin 128'i (%0,32); oran hızla sıfıra iniyor.",
+   "oneri": "“Bu kötü durum kurgusal değildir: anahtar tarih ya da artan kimlik numarasıysa veri zaten sıralı gelir” de. Bedeli yalnız aramada bırakma: sıralı bir milyon anahtarı tek tek eklemek n(n − 1)/2 = 499.999.500.000 düğüm adımı ister."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "dusuk",
+   "yer": "Arama, ekleme ve silme, silme paragrafının sonu",
+   "alinti": "sağ alt ağacın en küçük düğümünün tanım gereği sol çocuğu yoktur",
+   "sorun": "Tanım gereği değil, kısa bir çelişki gereği: sol çocuğu olsaydı o çocuk ondan küçük olurdu ve en küçük o olurdu. İspat ayrıca yalnız silinen düğümün iki yanına bakıyor; yukarıdaki düğümlerin koşulunun neden bozulmadığı söylenmiyor. Tek çocuklu durumdaki “sıra bozulmaz” da gerekçesiz.",
+   "kanit": "Stanford CS161 ders notu aynı adımı bu çelişkiyle gerekçelendiriyor (https://web.stanford.edu/class/archive/cs/cs161/cs161.1168/lecture8.pdf). 3.000 rastgele denemede üç durumlu silmeden sonra dolaşma hep artan kaldı, ikinci silmede düğümün hiç iki çocuğu olmadı.",
+   "oneri": "“Tanım gereği” yerine “olsaydı ondan küçük olurdu” de. Yarım cümle daha ekle: yukarı çıkan anahtar zaten aynı alt ağaçtan geldiği için üstteki düğümlerin koşulu değişmez; tek çocuk yukarı kaydığında da neden aynıdır."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "dusuk",
+   "yer": "Yükseklik: h ile n arasındaki gerçek ilişki, 1. paragraf",
+   "alinti": "yüksekliği h olan bir ağacın kökünün iki alt ağacının yüksekliği en fazla h − 1'dir",
+   "sorun": "Adı yapısal tümevarım, ama taban ve adım yükseklik üzerinden yürüyor. “En fazla h − 1” iki şey istiyor: hipotez yalnız h − 1 için değil, daha küçük bütün yükseklikler için kurulmalı ve tek çocuklu düğümün boş tarafı da hesaba girmeli. Boş ağaç taban durumda yok; aynı yazıdaki öteki tümevarım ise boş ağaçtan başlıyor.",
+   "kanit": "h = 1, n = 2 (kök ve tek çocuk): boş tarafın yüksekliği metinde tanımsız. −1 sayılınca formül 2⁰ − 1 = 0 veriyor ve adım tutuyor. MIT Recitation 7 ve Weiss'in kodu da −1 kullanıyor. BOUN 17 bu ispatı “yapısal tümevarım” adıyla arıyor.",
+   "oneri": "Özyinelemeli tanım eklenince ikisi birleşir: taban boş ağaç (yükseklik −1, 0 düğüm), adım kök ve iki alt ağaç; iki alt ağacın yüksekliği en çok h − 1 olduğundan her birinde en çok 2^h − 1 düğüm vardır. “Yapısal tümevarım” adı da böylece doğru kalır."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "dusuk",
+   "yer": "Arama, ekleme ve silme, 1. paragraf",
+   "alinti": "Her adımda bir düğüm iniyorsun, dolayısıyla en fazla h + 1 karşılaştırma yaparsın",
+   "sorun": "Sayılan, düğüm başına üç sonuçlu tek bir karşılaştırma (küçük, eşit, büyük). Bir önceki cümle ise eşitliği ve küçüklüğü ayrı ayrı soruyor; öyle sayılırsa sonuç iki katına çıkabilir. BOUN 14'ün alt sınırı da karşılaştırmayı iki sonuçlu sayıyor. “Maliyet h ile orantılıdır” sözü de yalnız en kötü durum için doğru; kökteki anahtar tek adımda bulunur.",
+   "kanit": "Bir milyon anahtarlı dengeli ağaçta en kötü arama 20 düğüme bakar: üç sonuçlu sayımla 20, iki sonuçlu sayımla en çok 40 karşılaştırma. Weiss'in ve Sedgewick–Wayne'in kodu düğüm başına tek üç sonuçlu karşılaştırma çağırıyor.",
+   "oneri": "Birimi bir kez söyle: “Bir düğümde ‘küçük mü, eşit mi, büyük mü’ diye sormayı tek karşılaştırma sayıyorum.” Maliyet cümlesine “en kötü durumda” ekle."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "dusuk",
+   "yer": "Arama, ekleme ve silme, ekleme paragrafı",
+   "alinti": "Ekleme başarısız bir aramadır. Aranan anahtarı ararsın; yürüyüş boş bir yere düştüğünde",
+   "sorun": "Anahtar zaten ağaçtaysa arama başarılı olur, düşülecek boş yer yoktur. Ne yapılacağı söylenmiyor. “Anahtarlar farklı” varsayımı bunu örtüyor, ama işlevi yazan okur bu dalda takılır.",
+   "kanit": "Weiss'in kodu bu durumda hiçbir şey yapmıyor; Sedgewick ve Wayne'inki eski değeri yenisiyle değiştiriyor.",
+   "oneri": "Yarım cümle yeter: “Anahtarı bulursan eklenecek bir şey yoktur; ya bırakırsın ya da değerini güncellersin.” Eşit anahtar cümlesiyle birleştirilebilir."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "dusuk",
+   "yer": "Yükseklik: h ile n arasındaki gerçek ilişki, problemin savunması",
+   "alinti": "Sonraki eklemeler dengeyi yeniden bozar, çünkü ekleme yeni düğümü her zaman yaprak olarak asar",
+   "sorun": "Her ekleme bozmaz, bozabilir; önemli olan, bozulduğunda bunu fark eden bir adımın bulunmaması. BOUN 12 tam o adımı ekliyor.",
+   "kanit": "1'den 7'ye ortadan bölerek kurdum: h = 2. 8 eklenince h = 3 ve sekiz düğüm için mümkün olan en küçük yükseklik de 3. Ardından 9, 10, 11 eklenince h 4, 5, 6 oluyor, en küçük 3'te kalıyor.",
+   "oneri": "“Sonraki eklemeler dengeyi bozabilir ve ekleme bunu fark etmez” de; istersen 8'den 11'e kadar eklenen örneği tek satırda göster."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "dusuk",
+   "yer": "Yükseklik: h ile n arasındaki gerçek ilişki, problemin adımları",
+   "alinti": "her eleman tam bir kez düğüme dönüştüğü için toplam kurulum maliyeti doğrusaldır",
+   "sorun": "Gerekçe düğüm yaratmayı sayıyor, parçaları ayırmayı saymıyor. Her özyinelemede yarı diziyi kopyalayan bir kod n log n iş yapar; bunu yazan okur doğrusal sanır.",
+   "kanit": "Saydım: yarıları kopyalayan kurulum bir milyon elemanda 17.951.445 eleman kopyalıyor, n'nin 17,95 katı. Başlangıç ve bitiş indisi taşıyan kurulum hiç kopyalamıyor. MIT Recitation 6'daki kurulum da indis taşıyor.",
+   "oneri": "Bir cümle ekle: “Parçalar kopyalanmaz, başlangıç ve bitiş indisiyle gösterilir; her çağrı sabit iş yapar.”"
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "dusuk",
+   "yer": "Yükseklik: h ile n arasındaki gerçek ilişki, bir milyon hesabı",
+   "alinti": "çünkü 2²⁰ − 1 = 1.048.575 düğüm bir milyona yeter: en kötü arama yirmi karşılaştırma yapar",
+   "sorun": "2²⁰ − 1'in yetmesi yüksekliğin en çok 19 olduğunu gösterir. “= 19” demek için 18'in yetmediğini de söylemek gerekir.",
+   "kanit": "2¹⁹ − 1 = 524.287, bir milyondan küçük.",
+   "oneri": "“Yükseklik 18 olsaydı en çok 524.287 düğüm sığardı” yarım cümlesini ekle."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "dusuk",
+   "yer": "Yükseklik: h ile n arasındaki gerçek ilişki, bir milyon hesabı ve rastgele ekleme",
+   "alinti": "Bir milyon anahtar tam dengeli bir ikili ağaçta dursaydı yükseklik ⌈log₂(10⁶ + 1)⌉ − 1 = 19 olurdu",
+   "sorun": "Tavan işareti ve ln seride ilk kez bu yazıda geçiyor, ikisi de okunuşuyla verilmiyor. 2 ln n'nin 1,39 log₂n'ye nasıl döndüğü de söylenmiyor. “Tam dengeli” de tanımsız.",
+   "kanit": "Önceki on yazıda arama: iki işaret de hiç yok. Çeviri: ln n = ln 2 × log₂n, 2 × ln 2 = 1,38629.",
+   "oneri": "“⌈x⌉, x'ten küçük olmayan en küçük tam sayıdır” ve “ln n, log₂n'nin 0,693 katıdır; 2 × 0,693 = 1,39” yan cümlelerini ekle. “Tam dengeli” yerine “yüksekliği mümkün olan en küçük” de."
+  },
+  {
+   "tur": "kaynaksiz_iddia",
+   "onem": "dusuk",
+   "yer": "Yükseklik: h ile n arasındaki gerçek ilişki, rastgele ekleme",
+   "alinti": "2 ln n ≈ 1,39 log₂n karşılaştırma yaptığını gösterir, beklenen yükseklik de logaritmik mertebededir",
+   "sorun": "Yükseklik iddiası doğru ama kaynağı yok; cümle onu da Sedgewick ve Wayne'e bağlıyor gibi okunuyor. Kitabın açık sayfasında yalnız ortalama arama görünüyor. Ortalama arama ile yükseklik ayrı büyüklükler, sabitleri de farklı.",
+   "kanit": "Reed, Journal of the ACM 50(3), 2003, 306–332 (https://doi.org/10.1145/765568.765571): beklenen yükseklik 4,311 ln n − 1,953 ln ln n ve sınırlı bir terim. Bir milyonda ilk iki terim 54,4 ediyor; kendi denememde yükseklik 52, ortalama arama 25,60.",
+   "oneri": "Reed 2003'ü kaynakçaya ekle ve iki büyüklüğü ayır: ortalama arama yaklaşık 1,39 log₂n, yükseklik onun iki katı dolayında, ikisi de logaritmik. İstemezsen yükseklik cümlesini çıkar."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "dusuk",
+   "yer": "Arama, ekleme ve silme, son paragraf",
+   "alinti": "Bağlı listeyle karşılaştır: listede ekleme ucuzdur ama arama doğrusaldır.",
+   "sorun": "Listede ekleme, yeri elindeyse ucuzdur. Anahtarları sıralı tutacaksan o yeri bulmak da bir aramadır ve ekleme doğrusala çıkar. Koşul yazılmayınca ağacın üstünlüğü olduğundan küçük görünüyor.",
+   "kanit": "BOUN 10'un tablosu: sabit olan satır “elde tutulan düğümden sonra ekleme”; sırasız arama n.",
+   "oneri": "“Listede yeri elindeyse ekleme ucuzdur, ama o yeri bulmak doğrusaldır” de. Dizi cümlesine “silme” de eklenebilir."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "dusuk",
+   "yer": "Yükseklik: h ile n arasındaki gerçek ilişki, problemin stratejisi",
+   "alinti": "ortadaki eleman bu ayrımı boyları en fazla bir farklı iki parçaya böler; kalanı böl ve yönet",
+   "sorun": "“Böl ve yönet” burada bir yöntem adı ama eylem gibi kullanılmış; okur ne yapacağını anlamıyor. Terim seride henüz açılmadı.",
+   "kanit": "Önceki yazılarda yalnız BOUN 1'in konu listesinde geçiyor; ilk açıldığı yer BOUN 15, tam anlatımı BOUN 20.",
+   "oneri": "“Kalan iki parçada aynı işi tekrarlarsın” yeter."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Yükseklik: h ile n arasındaki gerçek ilişki, 2. paragraf",
+   "alinti": "O zincir, işaretçi başına fazladan yer ödeyen bir bağlı listeden başka bir şey değildir",
+   "sorun": "Birim ters: fazladan olan işaretçinin kendisidir ve düğüm başına sayılır.",
+   "kanit": "BOUN 10'un tablosu bağlı listenin ek belleğini “düğüm başına işaretçi” diye veriyor. Tek yönlü listede bir, ağaç düğümünde iki (ebeveyn tutuluyorsa üç) işaretçi var.",
+   "oneri": "“O zincir, düğüm başına fazladan işaretçi taşıyan bir bağlı listedir” de."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Değişmez ve neden yerel denetim yetmez, karşı örnek",
+   "alinti": "Sıralı dolaşma bunu hemen ele verir: çıktı 5, 10, 8, 15 olur ve sıralı değildir.",
+   "sorun": "“Sıralı” aynı cümlede iki ayrı şey: gezme düzeni ve artan olma. “Sıralı dolaşma sıralı değil” okuru durduruyor.",
+   "kanit": "Yazı sözcüğü “sıralı dizi”, “sıralı çıktı” ve “sıralı girdi”de artan anlamında kullanıyor. Seri sözleşmesinin 2. bölümü, iki kavram aynı sözcüğü paylaşıyorsa ayrımın metinde adlandırılmasını istiyor.",
+   "oneri": "Terimin ilk geçtiği yere bir cümle koy: “Adındaki ‘sıralı’ gezme düzenini anlatır; çıktının artması ayrı bir iddiadır ve yalnız arama ağacında doğrudur.” Çıktı için hep “artan” de."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "dusuk",
+   "yer": "Mülakatta nasıl görünür, İngilizce karşılıklar",
+   "alinti": "İngilizce karşılıklar hazır olmalıdır: *binary tree*, *binary search tree*, *root*, *leaf*",
+   "sorun": "Liste yalnız İngilizce; hangi Türkçe terime karşılık geldiği yazmıyor. *Subtree* ve *predecessor* metinde Türkçesiyle hiç eşleşmiyor. “Öncül” ayrıca BOUN 2'de mantıktaki “premise” anlamında kullanıldı; okur iki anlamı karıştırabilir.",
+   "kanit": "Metinde arama: iki sözcük yalnız bu listede geçiyor. Program sayfası öğretimin yalnız İngilizce olduğunu söylüyor (sınavın dilini belirtmiyor), izlencenin kitabı da İngilizce; eşleşme okurun işine yarar.",
+   "oneri": "Terimleri ilk geçtikleri yerde eşle: “alt ağaç (subtree)”, “öncül, yani bir önceki anahtar (predecessor)”. O zaman liste ya çift hâline gelsin ya da çıksın."
+  },
+  {
+   "tur": "sekil_kusuru",
+   "onem": "dusuk",
+   "yer": "Şekil 1 ve Şekil 2",
+   "alinti": "her düğümün anahtarı kendi aralığının içinde. Sağda yerel denetimi geçen ama geçersiz olan ağaç",
+   "sorun": "İki şekilde de okurun izlemesi gereken şey kenarlar, onlar da zemine karışacak kadar soluk. Şekil 1'de yalnız üç aralık yazılı; alt metin (5, 10) aralığını hiç anmıyor. Sağ ağaç ihlali gösteriyor ama aramanın 8'i neden kaçırdığını göstermiyor. Şekil 2'nin alt metni soldaki ekleme sırasını vermiyor; görseli görmeyen okur ağacı kuramaz.",
+   "kanit": "Kenar rengi var(--border): zemine karşıtlığı açık temada 1,29:1, koyuda 1,28:1, sepyada 1,5:1; erişilebilirlik ölçütü (WCAG 1.4.11) anlamlı çizgiler için en az 3:1 istiyor. var(--text-muted) ile 6,42, 7,22 ve 5,55. Şekil 2'deki yazı: “Ekleme sırası: 4, 2, 6, 1, 3, 5, 7”.",
+   "oneri": "Kenarları var(--text-muted) yap; serinin öteki ağaç şekilleri de aynı soluk rengi kullandığı için birlikte düzelt. Şekil 1'in sağına 8'i arayan yolu ekle: 10, 5, boş. Alt metinlere (5, 10) aralığını, arama yolunu ve ekleme sırasını yaz."
+  }
+ ],
+ "hesaplar": [
+  {
+   "alinti": "çıktı 5, 10, 8, 15 olur ve sıralı değildir",
+   "yeniden": "Sol (5), kök (10), sağ alt ağaç: önce 15'in solu (8), sonra 15 → 5, 10, 8, 15. 10'dan sonra 8 geldiği için artmıyor.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Taban durumda h sıfırdır ve tek düğüm vardır; 2^1 − 1 = 1.",
+   "yeniden": "2^(0+1) − 1 = 1. Boş ağaç eklenirse yükseklik −1 için 2^0 − 1 = 0; formül orada da tutuyor.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "düğüm sayısı en fazla 1 + 2(2^h − 1) = 2^(h+1) − 1 olur",
+   "yeniden": "1 + 2·2^h − 2 = 2^(h+1) − 1.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "n ≤ 2^(h+1) − 1, yani h ≥ log₂(n + 1) − 1 çıkar",
+   "yeniden": "n + 1 ≤ 2^(h+1) → log₂(n + 1) ≤ h + 1. h tam sayı olduğu için h ≥ ⌈log₂(n + 1)⌉ − 1. n = 1…8 için bütün ekleme sıralarındaki en küçük yükseklik bu değere eşit.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "ağaç tek dallı bir zincire dönüşür; h = n − 1 olur",
+   "yeniden": "Artan sırada k'inci anahtar k − 1 derinliğe gider; en derini n − 1. n = 1…8 için kodla da doğrulandı.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Bir milyon anahtar tam dengeli bir ikili ağaçta dursaydı yükseklik ⌈log₂(10⁶ + 1)⌉ − 1 = 19 olurdu",
+   "yeniden": "log₂(1.000.001) = 19,93; tavanı 20; 20 − 1 = 19. 18 yetmez: 2^19 − 1 = 524.287.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "2²⁰ − 1 = 1.048.575 düğüm bir milyona yeter: en kötü arama yirmi karşılaştırma yapar",
+   "yeniden": "2^20 = 1.048.576, eksi bir 1.048.575 ≥ 1.000.000. En derindeki düğüm için 19 + 1 = 20 düğüme bakılır (düğüm başına üç sonuçlu tek karşılaştırma sayılırsa).",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "yükseklik 999.999 olur ve en kötü arama bir milyon karşılaştırma yapar",
+   "yeniden": "n − 1 = 999.999; en derindeki anahtar için n = 1.000.000 karşılaştırma.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Aynı veri yapısı, aynı kod, aynı değişmez — aradaki fark elli bin kattır.",
+   "yeniden": "1.000.000 / 20 = 50.000 (en kötü durumdaki aramaların oranı).",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "ortalama yaklaşık 2 ln n ≈ 1,39 log₂n karşılaştırma yaptığını gösterir",
+   "yeniden": "2 ln 2 = 1,38629. Tam ortalama 2(1 + 1/n)Hₙ − 3: n = 1…8 için bütün sıralarda birebir tuttu. n = 1.000 / 10.000 / 100.000 / 1.000.000 için tam değer 11,99 / 16,58 / 21,18 / 25,79; 2 ln n ise 13,82 / 18,42 / 23,03 / 27,63. Aradaki fark yaklaşık 1,85'lik sabit terim; “yaklaşık” sözü yerinde. Kendi rastgele denemelerim 12,07 / 16,42 / 21,21 / 25,60.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Her adımda parça uzunluğu yarıya indiği için ağacın yüksekliği kabaca log₂n olur",
+   "yeniden": "n = 1…300.000 için kurulumun yüksekliği tam olarak ⌈log₂(n + 1)⌉ − 1, yani ⌊log₂n⌋. “Kabaca” doğru ama kesin değer biliniyor ve problem kesinini istiyor.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Ortadan bölen kurulum tam bu sınıra oturduğu için daha iyisi mümkün değildir",
+   "yeniden": "n = 5: sınır log₂6 − 1 = 1,585, kurulumun yüksekliği 2. Eşitlik yalnız n + 1 ikinin kuvvetiyse tavansız tutuyor. ⌈log₂(n + 1)⌉ − 1 yazılınca her n için eşit. Varılan sonuç (daha iyisi yok) doğru, dayandığı eşitlik yazıldığı hâliyle yanlış.",
+   "sonuc": "yanlis"
+  },
+  {
+   "alinti": "ortadaki eleman bu ayrımı boyları en fazla bir farklı iki parçaya böler",
+   "yeniden": "Ortanca çıkınca n − 1 eleman kalır; parçalar ⌊(n − 1)/2⌋ ve ⌈(n − 1)/2⌉, fark 0 ya da 1.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "her eleman tam bir kez düğüme dönüştüğü için toplam kurulum maliyeti doğrusaldır",
+   "yeniden": "İndis taşıyan kodda n düğüm için n sabit iş: doğrusal. Yarıları kopyalayan kodda n = 1.000 / 10.000 / 100.000 / 1.000.000 için 7,99n / 11,36n / 14,69n / 17,95n eleman kopyası: n log n. Sonuç yazıma bağlı.",
+   "sonuc": "belirsiz"
+  },
+  {
+   "alinti": "yükseklik iki, en kötü arama üç karşılaştırma",
+   "yeniden": "4, 2, 6, 1, 3, 5, 7 sırasıyla eklenince yükseklik 2, en derin düğümde 3 karşılaştırma. Yedi anahtar için mümkün olan en küçük de 2.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "yükseklik altı, en kötü arama yedi karşılaştırma",
+   "yeniden": "1'den 7'ye artan sırada yükseklik 6, 7'yi bulmak 7 karşılaştırma.",
+   "sonuc": "dogru"
+  }
+ ],
+ "iddialar": [
+  {
+   "alinti": "Sedgewick ve Wayne, n rastgele anahtardan kurulan ağaçta bir aramanın ortalama yaklaşık 2 ln n",
+   "kaynak": "https://algs4.cs.princeton.edu/32bst/",
+   "durum": "dogrulandi",
+   "bulgu": "Sayfa, rastgele anahtarlardan kurulan ağaçta başarılı aramanın ortalama yaklaşık 2 ln N, yani 1,39 lg N karşılaştırma istediğini yazıyor. 23 Aralık 2026."
+  },
+  {
+   "alinti": "1,39 log₂n karşılaştırma yaptığını gösterir, beklenen yükseklik de logaritmik mertebededir",
+   "kaynak": "https://doi.org/10.1145/765568.765571",
+   "durum": "dogrulandi",
+   "bulgu": "Reed 2003 (J. ACM 50(3), 306–332), özeti Crossref kaydından okundu: 4,311 ln n − 1,953 ln ln n ve sınırlı bir terim, varyans da sınırlı. Metinde kaynak verilmemiş; Sedgewick ve Wayne'in açık sayfasında görünen bir yükseklik iddiası yok. 23 Aralık 2026."
+  },
+  {
+   "alinti": "eşit anahtarlara izin veren gerçekleştirmeler koşulu tek tarafta \"küçük veya eşit\" yaparak kurar",
+   "kaynak": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/376714cc85c6c784d90eec9c575ec027_MIT6_006S20_lec6.pdf",
+   "durum": "yanlis",
+   "bulgu": "Sayfa 4 eşitliğe iki tarafta da izin veriyor. CLRS 4. baskının yayınevindeki çözüm dosyası (12.1-2) da öyle. Weiss yineleneni almıyor, Sedgewick ve Wayne eski değeri değiştiriyor. Tek taraflı kural seçeneklerden yalnız biri. 23 Aralık 2026."
+  },
+  {
+   "alinti": "**Silme** üç duruma ayrılır ve mülakatta en çok bu ayrım sorulur.",
+   "kaynak": "https://cmpe.bogazici.edu.tr/graduate/ms-program/",
+   "durum": "eskimis",
+   "bulgu": "Yüksek lisansta bilimsel sınav yazılı; sayfa konu başlığı veriyor, örnek soru ya da sıklık vermiyor. Üç durum ayrımı doğru, sıklık iddiasının kaynağı yok. 23 Aralık 2026."
+  },
+  {
+   "alinti": "Bu konunun takip zinciri neredeyse standarttır",
+   "kaynak": "https://cmpe.bogazici.edu.tr/graduate/ms-program/",
+   "durum": "eskimis",
+   "bulgu": "12 sorudan 6'sı yazılı çözülüyor: 3 zorunlu programlama, kalan 3 seçmeli; veri yapıları ve algoritmalar seçmeli başlıklardan biri. Sözlü sınav yalnız doktorada, yazılıyı geçenler için var. 23 Aralık 2026."
+  },
+  {
+   "alinti": "çünkü bir sonraki soru mutlaka \"peki garantin ne?\" olur",
+   "kaynak": "https://cmpe.bogazici.edu.tr/graduate/ms-program/",
+   "durum": "eskimis",
+   "bulgu": "Yazılı sınavda sonraki soru yok. “Mutlaka” sözü eski biçimde de kaynaksızdı. 23 Aralık 2026."
+  },
+  {
+   "alinti": "Üç işlemin de maliyeti ağacın yüksekliği h ile orantılıdır",
+   "kaynak": "https://algs4.cs.princeton.edu/32bst/",
+   "durum": "dogrulandi",
+   "bulgu": "Sayfa işlemlerin en kötü durumda yükseklikle orantılı sürdüğünü yazıyor; “en kötü durumda” koşulu metne de eklenmeli. CLRS çözüm dosyası ekleme ve silme için aynı sınırı veriyor. 23 Aralık 2026."
+  },
+  {
+   "alinti": "bir anahtarın ardılı ile öncülü h ile orantılı zamanda bulunur",
+   "kaynak": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/376714cc85c6c784d90eec9c575ec027_MIT6_006S20_lec6.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "Sayfa 2 ardılı iki durumla ve h ile sınırlı sürede buluyor. İddia doğru; metin yalnız sağ çocuklu durumu anlatıyor. 23 Aralık 2026."
+  },
+  {
+   "alinti": "sıralı dolaşmayı yapıp çıktının kesin artan olduğunu kontrol etmektir",
+   "kaynak": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/376714cc85c6c784d90eec9c575ec027_MIT6_006S20_lec6.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "Sayfa 4 dolaşmanın artan sırada olmasını arama ağacı koşuluna denk sayıyor. 0–6 düğümlü bütün ağaçlarda kodla da doğrulandı. Metinde yalnız bir yönün ispatı var. 23 Aralık 2026."
+  },
+  {
+   "alinti": "Bir düğüm dört alan taşır: öğe, ebeveyn, sol ve sağ.",
+   "kaynak": "https://users.cs.fiu.edu/~weiss/dsaajava3/code/BinarySearchTree.java",
+   "durum": "yanlis",
+   "bulgu": "Genel bir kural değil. MIT Lecture 6'nın düğümü bu dört alanı taşıyor, dersin kitabındaki düğüm üç alan taşıyor ve ebeveyni yok. 23 Aralık 2026."
+  },
+  {
+   "alinti": "yaprakların yüksekliği sıfırdır. Ağacın yüksekliği, kökün yüksekliğidir",
+   "kaynak": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/376714cc85c6c784d90eec9c575ec027_MIT6_006S20_lec6.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "Derinlik ve yükseklik tanımları sayfa 1'dekiyle aynı. Weiss'in kodu da yaprağa 0, boş ağaca −1 veriyor. 23 Aralık 2026."
+  },
+  {
+   "alinti": "Anahtarları artan sırada eklersen her yeni anahtar her zaman sağa gider ve ağaç tek dallı bir zincire dönüşür",
+   "kaynak": "https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/11599/selected-solutions.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "12.3-3'ün çözümü art arda eklemenin doğrusal bir zincir verebildiğini ve o durumda bütün kurulumun n² ile orantılı olduğunu söylüyor. Metin yalnız aramanın bedelini anıyor. 23 Aralık 2026."
+  },
+  {
+   "alinti": "*Introduction to Algorithms*, dördüncü baskı, 12. bölüm (Binary Search Trees",
+   "kaynak": "https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/11599/selected-solutions.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "Yayınevinin açık çözüm dosyası 12. bölümün adını doğruluyor. Alıştırmalar da alt bölüm açıklamalarıyla uyumlu: 12.1 koşul ve sıralı yazdırma, 12.2 en küçük ve ardıl, 12.3 ekleme ve silme. Kitabın kendi sayfası 403 verdiği için alt bölüm başlıklarının sözcükleri görülmedi. 23 Aralık 2026."
+  },
+  {
+   "alinti": "Lecture 6: Binary Trees I — düğüm temsili (öğe, ebeveyn, sol, sağ), derinlik ve yükseklik tanımları",
+   "kaynak": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/pages/lecture-notes/",
+   "durum": "dogrulandi",
+   "bulgu": "Künye ve içerik tutuyor. Bağlantı ders notları listesine gidiyor; doğrudan PDF verilebilir. Kaynakçaya kurulum ve dolaşma maliyeti için Recitation 6 da eklenmeli. 23 Aralık 2026."
+  },
+  {
+   "alinti": "3.2 (Binary Search Trees — arama, ekleme, silme, ekleme sırasının ağaç şekline etkisi",
+   "kaynak": "https://algs4.cs.princeton.edu/32bst/",
+   "durum": "dogrulandi",
+   "bulgu": "Bölüm adı ve kapsam tutuyor. Yazıdaki bağlantı ise kitabın ana sayfasına gidiyor; BOUN 12 aynı kitabın bölümüne doğrudan bağlanıyor. Bağlantı /32bst/ olmalı. 23 Aralık 2026."
+  },
+  {
+   "alinti": "(katalog tanımı \"Search Structures\" başlığını içerir)",
+   "kaynak": "https://cmpe.bogazici.edu.tr/courses/cmpe250/",
+   "durum": "dogrulandi",
+   "bulgu": "Katalog tanımında başlık var. Bugün okura daha yararlı kaynak, sınav sayfasının bağladığı izlence: https://registration.bogazici.edu.tr/ais/course/1336 (2026/2027-1, “taslak”) 3. haftaya temel yapılar ve ağaçları, 4. haftaya AVL'yi koyuyor; kitabı Weiss, Data Structures and Algorithm Analysis in Java, 3. baskı. Kaynakçaya eklenmeli. 23 Aralık 2026."
+  },
+  {
+   "alinti": "her eleman tam bir kez düğüme dönüştüğü için toplam kurulum maliyeti doğrusaldır",
+   "kaynak": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/e215840fd7b0e8cb07916a65c17252b2_MIT6_006S20_r06.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "Recitation 6 aynı kurulumu doğrusal sürede yapıyor, yarıları başlangıç ve bitiş indisiyle taşıyarak. Koşul metinde yazmıyor. 23 Aralık 2026."
+  }
+ ],
+ "kaliplar": [
+  {
+   "tur": "giris_hatirlatmasi",
+   "yer": "Bir hücre doğrusal kalmıştı, 1. paragraf",
+   "alinti": "Önceki makale dört yapının fiyat listesini çıkardı ve bir hücre inatla doğrusal kaldı: sırasız arama.",
+   "karar": "Kısalsın.",
+   "neden": "BOUN 10 aynı ikilemi kapanışında kurup soruyu bırakıyor; burada üç cümleyle yeniden kuruluyor. Tek cümle yeter: sıralı dizide arama ucuz, ekleme pahalı; bağlı listede tersi. Yer, 8'i arayan örneğe kalsın."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Bir hücre doğrusal kalmıştı, 2. paragrafın sonu",
+   "alinti": "Bu makale o değişmezi tanımlıyor, işlemleri onun üstünde yürütüyor ve sonunda değişmezin tek başına yetmediğini gösteriyor.",
+   "karar": "Çıksın.",
+   "neden": "Yazının planını sayıyor ve sonucu gerekçesiz duyuruyor. Yerine değişmezin ne iş yaptığını söyleyen cümle gelsin; asıl eksik olan o."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "İkili ağacın dili, hedef cümlesinin ardı",
+   "alinti": "Bu makale birinci yarıyı kuruyor; ikinci yarı bir sonraki makalenin konusu.",
+   "karar": "Çıksın.",
+   "neden": "Önündeki kalın hedef cümlesi (işlemleri h'ye bağlamak, h'yi küçük tutmak) işi görüyor ve kalmalı. Bu cümle yalnız sırayı bildiriyor."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Değişmez ve neden yerel denetim yetmez, Şekil 1'in önü",
+   "alinti": "Şekil 1 iki ağacı yan yana koyuyor: solda değişmezi sağlayan bir ağaç ve dallara inerken daralan aralıklar",
+   "karar": "Anlatının içine taşınsın.",
+   "neden": "Şeklin ne içerdiğini sayıyor, okura neye bakacağını söylemiyor. “Solda 7'nin aralığı (5, 10): üst sınırı kökten, alt sınırı 5'ten aldı. Sağda 8'in alt sınırı da kökten geliyor, 10; 8 onun altında” denirse şekil, sınırın taşınmasını öğretir."
+  },
+  {
+   "tur": "kutu",
+   "yer": "Değişmez ve neden yerel denetim yetmez, “Sesli anlat” (altmış saniye)",
+   "alinti": "\"İkili arama ağacının değişmezini formal olarak söyle ve elindeki bir ikili ağacın gerçekten ikili arama ağacı olup olmadığını nasıl kontrol edeceğini altmış saniyede anlat.\"",
+   "karar": "Çıksın; düşünme anı anlatının içine taşınsın.",
+   "neden": "Cevap, hemen üstteki üç paragrafın aynı örnekle kısa tekrarı; okura yeni bir iş vermiyor. Altmış saniye ölçüsü de sözlü görüşmeden kalma. Onun yerine örneğin tam ortasında bir soru dursun: “Bu ağaçta 8'i ararsan ne olur?”"
+  },
+  {
+   "tur": "kutu",
+   "yer": "Yükseklik: h ile n arasındaki gerçek ilişki, “Sesli anlat” (doksan saniye)",
+   "alinti": "\"İkili arama ağacında arama, ekleme ve silmenin maliyetini söyle ve en kötü durumda neden doğrusala düştüğünü doksan saniyede açıkla.\"",
+   "karar": "Çıksın.",
+   "neden": "İki bölümün özetini bir kez daha veriyor ve okurun ezberleyeceği tek yeni cümle yanlış: “üstten bir sınır yoktur”. İyi yanı, iddiayı koşuluyla kurması; bu, yazılı cevaba çevrilen bölümdeki O(h) cümlesine taşınabilir."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Mülakatta nasıl görünür, 2. paragraf",
+   "alinti": "Burada beklenen şey yerel karşılaştırmanın yetmediğini fark etmen ve aralık taşıyan ya da sıralı dolaşmaya dayanan doğrusal bir yöntem vermendir.",
+   "karar": "Yerini çözümlü bir denetim problemine bıraksın.",
+   "neden": "Aynı fikir gövdede, ilk kutuda ve burada üç kez anlatılıyor, üçünde de okur yalnız okuyor. Bir ağaç verip aralıkları okura doldurtmak aynı yeri uygulamaya çevirir."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Mülakatta nasıl görünür, 3. paragraf",
+   "alinti": "sıralı dizi aramayı ucuzlatır ama eklemeyi doğrusal bırakır; ikili arama ağacı ikisini de aynı ölçüye bağlar",
+   "karar": "“Arama, ekleme ve silme”nin son paragrafıyla birleşsin.",
+   "neden": "Aynı karşılaştırma giriş paragrafında, işlemler bölümünün sonunda ve burada üç kez geçiyor. En iyi yeri işlemlerin hemen ardı; orada “yeri elindeyse” koşuluyla bir kez ve tam yazılsın."
+  },
+  {
+   "tur": "sirada_ne_var",
+   "yer": "Sırada ne var",
+   "alinti": "Bir ağacın yüksekliğini logaritmik tutmanın yolu, değişmeze ikinci bir koşul eklemek ve her eklemeden sonra o koşulu ucuza onarmaktır.",
+   "karar": "Kısalsın, tek soruya insin.",
+   "neden": "BOUN 12'nin cevabını, araçlarını (dönüş, yükseklik dengesi, çok anahtarlı düğüm) ve sonunu (doğru ağaç ikili değildir) önceden veriyor. Yaşayacak olan tek şey açık kalan soru: anahtarlar hangi sırayla gelirse gelsin yüksekliği küçük tutmak mümkün mü, bunun bedeli ne?"
+  },
+  {
+   "tur": "yapay_merak",
+   "yer": "Yükseklik: h ile n arasındaki gerçek ilişki, rastgele ekleme paragrafının başı",
+   "alinti": "Bir ara sonuç daha önemlidir. Anahtarlar **rastgele bir sırayla** eklenirse ağaç ortalamada iyi davranır",
+   "karar": "Çıksın.",
+   "neden": "Önemi duyuruyor, bir şey söylemiyor. Paragraf doğrudan “Anahtarlar rastgele sırayla eklenirse” diye başlayabilir."
+  },
+  {
+   "tur": "yapay_merak",
+   "yer": "Arama, ekleme ve silme, son cümle",
+   "alinti": "Bütün mesele artık tek bir soruya indi: **h ne kadar?**",
+   "karar": "Kalsın.",
+   "neden": "Yapay değil: beş işlemin hepsi h'ye bağlandıktan sonra gerçekten kalan tek soru bu ve bir sonraki bölüm onu cevaplıyor."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Paragraf açılışları (dört yerde)",
+   "alinti": "Son bir kavram: … Şimdi sınır örneği. … Sayıya dökelim. … Son olarak bellek:",
+   "karar": "Kısalsın; etiketler çıksın, paragraf konusuyla başlasın.",
+   "neden": "Sözleşmenin 2. bölümü bu tür etiketli açılışları tekrar eden kalıp sayıyor. “Şimdi sınır örneği” yerine “Şu ağaca bak: kökü 10…” demek yeter."
+  }
+ ],
+ "sekiller": [
+  {
+   "ad": "bst-degismezi.svg",
+   "ogrettigi": "Aynı biçimdeki iki ağaçtan birinin koşulu sağladığını, öbürünün yalnız ebeveyn–çocuk karşılaştırmasını geçtiğini; aralığın kökten inerken daraldığını ve ihlalin sıralı dolaşmada göründüğünü gösteriyor. Sayılar ve etiketler doğru: solda 2, 5, 7, 10, 12, 15, 18, sağda 5, 10, 8, 15.",
+   "kusur": "Kenarlar zemine karışıyor (açık temada 1,29:1). Yedi düğümden yalnız üçünün aralığı yazılı. 8'i arayan yolun neden boşa düştüğü gösterilmiyor. Alt metin (5, 10) aralığını anmıyor."
+  },
+  {
+   "ad": "bst-yukseklik.svg",
+   "ogrettigi": "Aynı yedi anahtarın yalnız ekleme sırası değişince yüksekliği 2 olan bir ağaç ya da 6 olan bir zincir verdiğini; farkı veri yapısının değil girdinin sırasının yarattığını gösteriyor. Sayılar doğru.",
+   "kusur": "Kenarlar aynı soluk renkte. Alt metin soldaki ekleme sırasını (4, 2, 6, 1, 3, 5, 7) söylemiyor. “Bir milyon anahtar dengeli dursaydı” notu yalnız solda; sağa da “artan sırada: 999.999” yazılsa karşılaştırma şekilde tamamlanır."
+  }
+ ],
+ "iyi_calisan": [
+  "10, 5, 15, 8 karşı örneği: dört düğümle, eşitsiz ve kesin. Yerel denetimin neden geçtiğini tek tek gösteriyor, sıralı dolaşmayla ele veriyor. Yalnız arama adımı eklenecek.",
+  "“Koşul, çocuklar hakkında değil, bütün alt ağaç hakkındadır” cümlesi kısa ve doğru; BOUN 13 de ona yaslanıyor. Nedeni ardına gelsin, cümle kalsın.",
+  "İki denetim yöntemi de doğru; altı düğüme kadar bütün ağaçlarda tanımla aynı cevabı verdiler.",
+  "Silmede ardılın neden yerine geçebildiği iki yönlü anlatılıyor: soldakilerin hepsinden büyük, sağda kalanların hepsinden küçük. Gerekçe eksiksiz, korunmalı.",
+  "“Ekleme başarısız bir aramadır” okura yeni bir işlem öğretmek yerine aramayı kullandırıyor; geçilen her düğümde doğru tarafa inildiği için koşulun korunduğu gerekçesi de yerinde.",
+  "Aynı yedi anahtarın iki sırası ve ardından gelen bir milyon hesabı (20'ye karşı 1.000.000) biçimin bedelini en açık gösteren yer. Sayıların hepsi doğru.",
+  "Ortalama ile garanti ayrımı ve “girdinin sırasını sen seçmiyorsan o varsayımı savunamazsın” cümlesi.",
+  "En çok 2^(h+1) − 1 düğüm sığdığını gösteren kısa tümevarım; BOUN 14 ve 17 ona dayanıyor.",
+  "Ortadan bölme problemi ve “bu yöntem ağacı bir kez dengeler” uyarısı: çözümü verip sınırını hemen söylüyor, BOUN 12'nin sorusunu doğal olarak açıyor.",
+  "Beş işlemi tek ölçüye bağlayan paragraf ve “h ne kadar?” geçişi."
+ ],
+ "ozet_notu": {
+  "cekirdek": [
+   "Koşul: her düğümün sol alt ağacındaki, yani solunda altında kalan bütün anahtarlar ondan küçük, sağ alt ağacındakilerin hepsi ondan büyüktür. Bu koşul her işlem bittiğinde yeniden doğru olmak zorunda; değişmez sözünün işi bu.",
+   "Neden bütün alt ağaç: arama her düğümde bir tarafa hiç bakmadan vazgeçer. Söz yalnız çocuklar için verilseydi vazgeçilen tarafta aranan anahtar durabilirdi.",
+   "Doğru denetim: kökten inerken her düğüme bir alt ve bir üst sınır taşınır; dönülen yöne göre biri yenilenir, öbürü aynen kalır. Aynı cevabı veren ikinci yol, ağacı sol, düğüm, sağ sırasıyla gezmektir: anahtarlar kesin artarak çıkıyorsa koşul sağlanıyordur, çıkmıyorsa sağlanmıyordur.",
+   "Arama, ekleme ve silme kökten aşağı tek bir yol izler; en kötü bedel ağacın yüksekliği kadardır. Ekleme, boş yere düşen aramadır. İki çocuklu düğüm silinince yerine sağındaki en küçük anahtar geçer, çünkü soldakilerin hepsinden büyük, sağda kalanların hepsinden küçüktür.",
+   "Yüksekliği koşul değil geliş sırası belirler. Bir milyon anahtar en iyi biçimde 20 karşılaştırmayla aranır; aynı anahtarlar artan sırada eklendiyse ağaç bir zincirdir ve bir milyon karşılaştırma gerekir. 20'nin altına inilememesinin nedeni, her katın bir üsttekinin en çok iki katı düğüm alabilmesidir.",
+   "Rastgele sırada yalnız eklemeyle kurulan ağaçta ortalama arama yaklaşık 1,39 log₂n karşılaştırmadır. Bu, girdinin sırası hakkında bir varsayımdır, garanti değildir.",
+   "Anahtarların hepsi baştan sıralı eldeyse ortancayı kök yapıp iki yanda aynı işi tekrarlamak mümkün olan en kısa ağacı kurar; ama yalnız o an için, çünkü sonraki eklemeler yüksekliğe bakmaz."
+  ],
+  "ornek": "Kökü 10, solu 5, sağı 15, 15'in solu 8 olan ağaçta 8'i ara. 10'dan sola, 5'e gelirsin; sağı boş, arama “yok” der. Oysa 8 ağaçta duruyor ve her çocuk kendi ebeveynine göre doğru tarafta. Aynı dört düğüm denetimi de öğretir: 15'e inerken alt sınır 10 olmuştu, 8 onun altında; gezince 5, 10, 8, 15 çıkar, artmaz. Ortak standardın 4. bölümündeki örnek metin de bu ağacı kullanıyor; cümleleri oradan kopyalanmasın. Yükseklik için ikinci örnek gerekirse 1'den 7'ye anahtarların iki geliş sırası yeter.",
+  "sinir": "Koşul cevabın doğruluğunu verir, hızını vermez: anahtarlar sıralı gelirse yükseklik n − 1'e çıkar ve arama bağlı listedeki gibi doğrusal olur. Ortalama sonuç yalnız rastgele sırada ve yalnız eklemeyle kurulan ağaç için geçerli; araya silmeler girince bozulabilir. Anahtarların birbirinden farklı olduğu varsayılıyor.",
+  "sonrakine_birak": "Yüksekliğin her işlemden sonra nasıl küçük tutulacağı (ikinci bir koşul, dönüşler, AVL, kırmızı-siyah ağaç, düğüm başına çok anahtar ve disk) BOUN 12'nin; özet en çok soruyu açsın: anahtarlar hangi sırayla gelirse gelsin yüksekliği küçük tutmak mümkün mü? Yalnız en küçüğü bilmek için koşulu gevşetmek BOUN 13'ün, karşılaştırmayı bırakıp anahtardan yer hesaplamak BOUN 14'ün."
+ },
+ "engeller": [
+  "MIT Press'in CLRS sayfası ve kitabevi 403 verdi, aşılmadı; kitabın metni açık değil. 12. bölümün adı ve içeriği yayınevinin açık çözüm dosyasından doğrulandı, alt bölüm başlıklarının sözcükleri görülmedi.",
+  "Reed 2003'ün tam metni açılmadı; formül Crossref kaydındaki özetten okundu.",
+  "Weiss'in kitabı kapalı; tanımı değil, yazarın kendi sitesindeki açık kodu kullanıldı.",
+  "CMPE250 izlencesinin durumu kayıt sisteminde “taslak”; hafta planı değişebilir."
+ ]
+}

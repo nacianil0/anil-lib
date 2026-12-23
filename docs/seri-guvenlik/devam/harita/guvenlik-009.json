@@ -1,0 +1,996 @@
+{
+ "seri": "guvenlik",
+ "sira": 9,
+ "slug": "github-ekip-akisi-push-pr-merge-dagitim",
+ "fikir": "Yeşil kontrol ve onay, verildikleri andaki birleşimin ve farkın kanıtıdır: `main` ilerleyince bayatlar, PR kontrolün tanımını da değiştirebildiği için tek başına yetmezler; `main`'i koruyan, içeri girecek birleşimin `main` ilerlemeden sınanması ve kontrolü tanımlayan dosyaların ayrıca onaylanmasıdır.",
+ "gecersiz_kilan": "Testin hiç sormadığı davranışta ve korumanın dışından geçen yollarda (yönetici muafiyeti, dolaylı birleştirme) birleşimi önceden sınamak `main`'i korumaz; kontrol koştuktan sonra `main` hiç kıpırdamadıysa da gevşek kural zaten aynı kanıtı verir, ek güncelleme turu boşa gider.",
+ "soru": "İki PR ayrı ayrı yeşil ve onaylıyken `main` neden kırılır, `main`'e giren değişikliğin gerçekten sınanmış ve onaylanmış olduğunu nasıl güvenceye alırsın?",
+ "cevap": "Her kontrol, koştuğu sıradaki `main` ile kendi dalının birleşimini sınar; iki PR aynı eski `main`'e karşı yeşil alır, ikisinin birlikte oluşturduğu birleşimi kimse sınamaz. Çare, o birleşimi `main`'e girmeden sınamak (sıkı gerekli kontrol ya da birleştirme kuyruğu), onayı ve kod sahibi şartını ayarla zorunlu kılmak ve kontrolün tanımını da incelemeye sokmaktır.",
+ "terimler": [
+  {
+   "terim": "base",
+   "is": "PR birleşince değişikliğin gireceği dal; kontrolün hangi `main` ile kurulduğu ve CODEOWNERS'ın hangi hâlinin geçerli olduğu ona bakılarak söylenir.",
+   "kritik": true
+  },
+  {
+   "terim": "head (compare)",
+   "is": "Değişikliği taşıyan dal; içindeki her dosyayı, test ve iş akışı dahil, PR'ın yazarı seçer.",
+   "kritik": true
+  },
+  {
+   "terim": "deneme birleştirmesi (test merge commit)",
+   "is": "GitHub'ın bir PR için base ile head'den ürettiği geçici birleştirme commit'i; `pull_request` iş akışı head'i değil bunu çeker ve sınar.",
+   "kritik": true
+  },
+  {
+   "terim": "gerekli kontrol (required status check)",
+   "is": "Sonucu başarılı olmadan PR'ın birleşemediği kontrol; iş akışındaki işin adıyla seçilir.",
+   "kritik": true
+  },
+  {
+   "terim": "sıkı ve gevşek kontrol (strict, loose)",
+   "is": "Dalın birleşmeden önce base'le güncel olması şart mı, değil mi. Gevşekte eski bir `main`'e karşı alınmış yeşil yeter, sıkıda yetmez.",
+   "kritik": true
+  },
+  {
+   "terim": "bayat kontrol",
+   "is": "Artık uç olmayan bir base'e karşı alınmış yeşil; ekranda durur ama birleşince oluşacak `main` hakkında konuşmaz.",
+   "kritik": true
+  },
+  {
+   "terim": "birleştirme kuyruğu (merge queue) ve birleştirme grubu (merge group)",
+   "is": "Birleşecek PR'ları sıraya koyar; her birini base'in son hâli ve önündeki PR'larla birlikte geçici bir dalda sınar, kırmızı döneni sıradan çıkarır.",
+   "kritik": true
+  },
+  {
+   "terim": "dal koruması (branch protection)",
+   "is": "Bir dala hangi şartlarla yazılabileceğini belirleyen depo kuralı; gerekli kontrol, onay sayısı ve kod sahibi şartı burada açılır.",
+   "kritik": true
+  },
+  {
+   "terim": "ruleset",
+   "is": "Aynı şartların depoya ya da organizasyona yazılan, adlandırılmış kural kümesi. Burada yalnız adı ve ne olduğu geçiyor; ayrıntısı GS 12'de.",
+   "kritik": false
+  },
+  {
+   "terim": "kod sahibi (code owner) ve CODEOWNERS",
+   "is": "Bir yola dokunan PR'da incelemesi istenen kişi ya da takım ve bunu yazan dosya; eşleşen son satır kazanır, onayı zorunlu kılan ise ayrı bir ayardır.",
+   "kritik": true
+  },
+  {
+   "terim": "onayın düşmesi ve son push'a başkasının onayı",
+   "is": "İki dal koruması ayarı: biri fark değişince eski onayı siler, öbürü son commit'i gönderenden başka birinin onayını ister.",
+   "kritik": false
+  },
+  {
+   "terim": "ortam (environment) ve dağıtım koruma kuralları",
+   "is": "Dağıtım işinin bağlandığı ad ve o işin başlamadan önce geçmesi gereken kapılar: incelemeci, bekleme süresi, izin verilen dallar.",
+   "kritik": true
+  },
+  {
+   "terim": "trunk tabanlı geliştirme (trunk-based development)",
+   "is": "Herkesin işini küçük parçalarla günde en az bir kez ana dala birleştirdiği, dalların birkaç saat yaşadığı çalışma biçimi.",
+   "kritik": false
+  },
+  {
+   "terim": "GitHub flow ve GitFlow",
+   "is": "İki dal düzeni: ilki tek ana dal ve PR dalları; ikincisi sürekli yaşayan iki ana dal ile özellik, sürüm ve hotfix dalları. Yazı yalnız hangisinin hangi yazılıma uyduğunu söylüyor.",
+   "kritik": false
+  },
+  {
+   "terim": "sürüm dalı (release branch)",
+   "is": "Yayımlanmış sürüme sonradan düzeltme gerektiğinde açılan kısa ömürlü dal; burada yalnız adı konuyor, GS 10 kuruyor.",
+   "kritik": false
+  }
+ ],
+ "dayandigi_terimler": [
+  {
+   "terim": "güven sınırı",
+   "nerede": "GS 1; biçimsel tanımı ve iki sorusu GS 3"
+  },
+  {
+   "terim": "durum sınırı",
+   "nerede": "GS 5"
+  },
+  {
+   "terim": "fail-open, fail-closed",
+   "nerede": "GS 2"
+  },
+  {
+   "terim": "yapılandırma kayması, incelemesiz yol",
+   "nerede": "GS 4"
+  },
+  {
+   "terim": "XXE yaması",
+   "nerede": "GS 4"
+  },
+  {
+   "terim": "SSDF, A03:2025",
+   "nerede": "GS 1; SSDF ayrıca GS 3 ve GS 5"
+  },
+  {
+   "terim": "ref, ağaç, anlık görüntü, ebeveyn",
+   "nerede": "GS 5"
+  },
+  {
+   "terim": "bare depo, üç noktalı fark",
+   "nerede": "GS 6"
+  },
+  {
+   "terim": "PR, birleştirme tabanı, birleştirme commit'i, anlamsal çatışma, git merge-tree, Update branch",
+   "nerede": "GS 7"
+  },
+  {
+   "terim": "ayrık HEAD, dolaylı birleştirme",
+   "nerede": "GS 8"
+  },
+  {
+   "terim": "`HEAD^1`, `HEAD^2` (birinci ve ikinci ebeveyn)",
+   "nerede": "GS 8'de `origin/main^1` olarak kullanılıyor, gösterim ayrıca açıklanmıyor"
+  },
+  {
+   "terim": "`<commit>^{tree}` (commit'in ağacı)",
+   "nerede": "GS 7'de bir blokta geçiyor, açıklanmıyor"
+  },
+  {
+   "terim": "iş akışı (workflow), action",
+   "nerede": "GS 5'te bir kutuda geçiyor, tanımı verilmiyor"
+  },
+  {
+   "terim": "iş (job), çalıştırıcı (runner), token",
+   "nerede": "acilmamis"
+  },
+  {
+   "terim": "CI/CD hattı, yapı çıktısı",
+   "nerede": "acilmamis (yapı çıktısı GS 4 ve GS 5'te birer kez açıklanmadan geçiyor)"
+  }
+ ],
+ "gonderme_yapanlar": [
+  {
+   "yazi": "7",
+   "ne_ariyor": "PR'ın ayrıntısı ve birleşmiş sonucu sınayan kontrolün nasıl kurulduğu; anlamsal çatışmayı adlandırıp çözümünü buraya bırakıyor.",
+   "korunacak_yer": "\"Kontrol hangi commit'i sınar?\" ve \"Birleşimi önceden sınamak: güncel dal ya da kuyruk\" bölümleri; \"iki ayrı doğru değişiklik, birlikte yanlış\" cümlesi."
+  },
+  {
+   "yazi": "8",
+   "ne_ariyor": "\"Sırada ne var\"da bıraktığı liste: push, PR, birleştirme ve dağıtımın ayrı kararlar olması, zorunlu inceleme, kod sahipliği, gerekli kontrol, birleştirme kuyruğu.",
+   "korunacak_yer": "Bölüm başlıklarının hepsi; özellikle \"Zorunlu inceleme ve kod sahipliği\" ve \"Dağıtım da ayrı bir karardır\"."
+  },
+  {
+   "yazi": "10",
+   "ne_ariyor": "`main`'in yeşil kalması, PR ile gerekli kontrol ve kod sahibi onayından geçen commit'ler, base sözcüğü, sürüm dalının adı, Driessen'in 2020 notu.",
+   "korunacak_yer": "#43'ten sonra `main`'de testin 0 olması; \"Dal stratejisi teslim biçimine göre seçilir\" bölümündeki sürüm dalı ve 2020 notu cümleleri."
+  },
+  {
+   "yazi": "11",
+   "ne_ariyor": "Fatura kodunun sahibinin `fatura` takımı, genel satırın sahibinin `gelistiriciler` olması; yazarın kendi PR'ını onaylayamaması; takımın kendi yazma yetkisinin şart olması.",
+   "korunacak_yer": "CODEOWNERS bloğundaki dört satır ve takım adları; \"Zorunlu inceleme ve kod sahipliği\" bölümündeki yetki cümlesi."
+  },
+  {
+   "yazi": "12",
+   "ne_ariyor": "`main`'in 22 Ekim akşamından beri yalnız PR'la ilerlemesi, kuralın yöneticilere varsayılan olarak uygulanmaması, PR'ın kendi deneme birleştirmesindeki iş akışıyla sınanması, `.github/`'ın sahibinin platform ekibi olması, dolaylı birleştirme, onayın insan kanıtı olmaması, dağıtım onayının plan koşulu.",
+   "korunacak_yer": "Girişteki tarih, \"Kontrolü kim yazıyor?\" bölümünün ilk paragrafı, \"Dağıtım da ayrı bir karardır\" bölümünün muafiyet paragrafı. Olayın sonunda muafiyetin kapatıldığı yazılmamalı; GS 12 onun açık kalmasıyla başlıyor."
+  }
+ ],
+ "gondermeler": [
+  {
+   "hedef": "Kod kaybetmeden geri almak (GS 8)",
+   "ne_ariyor": "Kazaların aynı kapıdan, incelenmeden paylaşılmış dala ulaşan ya da onu yeniden yazan değişiklikten girmesi",
+   "hedefte": "var",
+   "not": "İki kaza da orada: zorla push ve `main`'e yanlış birleştirme."
+  },
+  {
+   "hedef": "Kod kaybetmeden geri almak (GS 8)",
+   "ne_ariyor": "Deney deposunun son `main`'i ve ağacı f59542e",
+   "hedefte": "var",
+   "not": "GS 8'in blokları koşturuldu; son `origin/main` b921466, ağacı f59542e."
+  },
+  {
+   "hedef": "Kod kaybetmeden geri almak (GS 8)",
+   "ne_ariyor": "Dolaylı birleştirme tanımı",
+   "hedefte": "var",
+   "not": "Geri alma öyküsünde tanımlanıyor; burada yalnız sonucu yineleniyor."
+  },
+  {
+   "hedef": "Güvenli varsayılanlar (GS 4)",
+   "ne_ariyor": "İncelemesiz yolun kayma doğurması",
+   "hedefte": "var",
+   "not": "\"Kayma: aynı yapı, iki ortam\" bölümü."
+  },
+  {
+   "hedef": "Merge, rebase, squash (GS 7)",
+   "ne_ariyor": "Birleştirme tabanı, anlamsal çatışma, \"Update branch\" düğmesi",
+   "hedefte": "var",
+   "not": "GS 7 base için \"taban\" sözcüğünü kullanıyor; burada \"base\" deneceği söyleniyor, karışıklık önlenmiş."
+  },
+  {
+   "hedef": "Tehdit modelleme (GS 3)",
+   "ne_ariyor": "Sınırın yerini veren iki soru: veriyi kim seçti, veri hangi sürece varıyor",
+   "hedefte": "var",
+   "not": "Sözcükler aynı."
+  },
+  {
+   "hedef": "Hata yolunda güvenlik (GS 2)",
+   "ne_ariyor": "fail-open ile fail-closed ayrımı",
+   "hedefte": "var",
+   "not": ""
+  },
+  {
+   "hedef": "Top 10:2025'i okumak (GS 1)",
+   "ne_ariyor": "\"Kanıt, kapsadığı kadar konuşur\" kuralı",
+   "hedefte": "kismen",
+   "not": "Cümle GS 1'de geçmiyor, ilk kez GS 2'de (satır 252). GS 1'in en yakın sözü Şekil 2'nin başlığı. bosluklar'da."
+  },
+  {
+   "hedef": "Sürüm ve dağıtım (GS 10)",
+   "ne_ariyor": "Sürüm dalının ayrıntısı; etiket, değişmez sürüm, SemVer, geri dönüşün revert olmaması",
+   "hedefte": "var",
+   "not": "GS 10 ortam onayını hiç işlemiyor; dağıtım kapısı seride yalnız bu yazıda kuruluyor."
+  },
+  {
+   "hedef": "Kuralı platforma yazmak (GS 12)",
+   "ne_ariyor": "Ruleset'in kurulması, katmanlanması, muafiyet",
+   "hedefte": "var",
+   "not": "Tablosu sıkı kontrol ile kuyruğu seçenek olarak yan yana bırakıyor; bu yazıdaki ekibin hangisini seçtiği seride hiçbir yerde söylenmiyor (bosluklar'da)."
+  },
+  {
+   "hedef": "Makine kimlikleri ve iş akışı güvenliği (yayımlanmadı)",
+   "ne_ariyor": "Token izinleri, action'ları commit kimliğiyle sabitlemek, iş akışlarının güvenliği",
+   "hedefte": "yok",
+   "not": "Serinin yayımlanmış 12 yazısında yok; aynı söz bu yazıda iki kez veriliyor (kaliplar'da)."
+  }
+ ],
+ "bosluklar": [
+  {
+   "tur": "yanlis_iddia",
+   "onem": "yuksek",
+   "yer": "Dağıtım da ayrı bir karardır",
+   "alinti": "Birleştirme `main`'i taşır, hiçbir şeyi dağıtmaz. GitHub Actions'ta dağıtım bir **ortama (environment)** bağlanır",
+   "sorun": "Başlığın dördüncü kararı bu yazıda kurulmuyor. Cümle genel bir gerçek gibi yazılmış, ama `main`'e push'u dinleyen bir dağıtım işi varsa ve önünde kapı yoksa birleştirme aynı anda dağıtımdır; o ekipte girişteki \"Push ettim, demek ki yayında\" doğrudur. Dağıtımı ayrı karar yapan, birleştirmenin doğası değil araya konan kapıdır; o kapı da kendiliğinden gelmez, işte `environment:` satırı yoksa hiçbir ortam kuralı çalışmaz. Metin bunları söylemeden kural ve plan listesine geçiyor. Okur ilk yanlış gerekçenin neden yanlış olduğunu öğrenemiyor, kendi deposunda yanlış olup olmadığına da bakamıyor. Ortam kapısı seride yalnız burada anlatılıyor, GS 10'da hiç geçmiyor.",
+   "kanit": "GitHub Docs, Continuous deployment (https://docs.github.com/en/actions/get-started/continuous-deployment, 23 Aralık 2026): “You can configure your CD workflow to run when an event occurs (for example, when new code is pushed to the default branch of your repository)” ve “you can use environments to require approval for a job to proceed”. Yerelde denendi: `main`'e push'u dinleyen dağıtım işini bir `post-receive` kancası canlandırdı. PR dalına push: yayında bir şey yok. Kapısız birleştirme: “yayinda 918c30d”. Kapı konunca ikinci birleştirme: `main` 316ac53'e geçti, yayındaki 918c30d kaldı, iş “onay bekliyor” dedi.",
+   "oneri": "Bölümü üç adımda kur. (1) \"Birleştirme yalnız `main`'i ilerletir; onu dağıtan, `main`'e push'u dinleyen bir iştir. Öyle bir iş varsa ve önünde kapı yoksa birleştirme kararı aynı zamanda dağıtım kararıdır.\" (2) Kapıyı dört satır YAML ile göster: `deploy:`, `needs: test`, `environment: uretim`, `runs-on: ubuntu-latest`; ortamın kuralı geçilmeden iş başlamaz, ortamın sırları da açılmaz. (3) Kapının tanımının nerede durduğunu söyle: `environment:` satırı iş akışı dosyasındadır, PR onu silebilir; kural ve sır depo ayarındadır. Üretim sırrı ortama bağlıysa satırı silen iş dağıtamaz. Plan koşullarını bundan sonra tek cümleye ya da küçük bir tabloya indir."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "yuksek",
+   "yer": "Kontrolü kim yazıyor?",
+   "alinti": "Kökenin değiştiği ve varılan sürecin yetkisinin büyüdüğü yer `.github/` dizini.",
+   "sorun": "Sınır dar çizilmiş. Kontrolün tanımı iş akışı dosyasıyla bitmez; iş akışının PR'ın ağacından çalıştırdığı her şey tanımın parçasıdır: test dosyaları, `npm test` diyen bir iş akışında `package.json`, çağrılan betikler. Bu yazının iş akışı `node --test fatura/*.test.ts` koşuyor; PR, `.github/`'a hiç dokunmadan bir testi silerek ya da adını örüntünün dışına çıkararak yeşil alabilir. Giriş \"testleri ve iş akışı dosyasını da\" diyerek doğru başlıyor, ama Teşhis'in cevabı, öneri ve karar kartı yalnız `.github/` ile CODEOWNERS'ı koruyor. Okur o dizini platform ekibine verince kontrolün tanımını koruduğunu sanır.",
+   "kanit": "Deney deposunun kopyasında `main` + #41 + #42 birleşimi: test 1. Aynı birleşimde `fatura/e-arsiv.test.ts` silinince test 0; dosya `e-arsiv.spec.ts` diye yeniden adlandırılınca (0 satır değişiklik) yine 0. İki durumda da `.github/` altında değişen dosya yok ve `node fatura/e-arsiv.ts` hâlâ “does not provide an export named 'kdv'” veriyor: yeşil `main`, kırık dosya. OWASP aynı dosya kümesine CICD-SEC-4'te kötü kod çalıştırma açısından ad veriyor, “Indirect PPE” (https://owasp.github.io/www-project-top-10-ci-cd-security-risks/CICD-SEC-04-Poisoned-Pipeline-Execution, 23 Aralık 2026): yapılandırma dosyası korunsa bile onun başvurduğu Makefile, betik, test dosyası ve araç ayarı değiştirilebilir.",
+   "oneri": "Cümleyi genişlet: \"Kökenin değiştiği yer yalnız `.github/` değil, iş akışının PR'ın ağacından çalıştırdığı her şey: testler ve çağrılan betikler de.\" Teşhis'ten sonra iki satırlık deneyi ekle: test dosyası silinince çıkış 0, `.github/` değişmemiş. Savunmayı buna göre yaz: iş akışı ve CODEOWNERS platform ekibinin; testler, sınadıkları kodun sahibinin onayında ve silinen ya da yeniden adlandırılan test incelemede sorulan bir soru; `.github/` dışındaki kontrol betiğine CODEOWNERS'ta ayrı satır. Karar kartındaki Karar ve Negatif test maddelerine de \"testi silen PR\"ı ekle."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "orta",
+   "yer": "Kontrol hangi commit'i sınar?",
+   "alinti": "testler head dalının ucuna değil, onun base'in o anki ucuyla birleştirilmiş hâline karşı koşar",
+   "sorun": "\"O anki uç\" artık her durumda doğru değil. GitHub 19 Şubat 2026'dan beri deneme birleştirmesini yalnız üç durumda yeniden üretiyor: PR dalına push gelince, birleştirme tabanı değişince ya da var olan 12 saatten eskiyse. Push'la başlayan çalıştırmada base'in o sıradaki ucu alınır; PR'ı yeniden açmak gibi push'suz bir olayda 12 saate kadar eski bir birleşim sınanabilir (duyurudan çıkarım). Aynı ifade üst verideki tanıtımda, Şekil 1'in kontrol kutusunda ve şeklin alt metninde de var.",
+   "kanit": "GitHub Changelog, 19 Şubat 2026 (https://blog.github.com/changelog/2026-02-19-changes-to-test-merge-commit-generation-for-pull-requests/): “Test merge commits will only be generated when one of the following is true: Changes are pushed to the pull request branch. The merge base between the pull request and base branches changes. The current test merge commit is older than 12 hours.” Herkese açık bir depoda bakıldı (vitejs/vite #24454, 23 Aralık 2026): deneme birleştirmesinin base ebeveyni 073b941, `main`'in ucundan 7 commit geride. ARASTIRMA.md §29'daki borç, kaynağından doğrulandı.",
+   "oneri": "\"base'in, deneme birleştirmesi üretildiği andaki ucuyla\" de ve bir cümle ekle: \"GitHub bu commit'i PR'a push gelince, birleştirme tabanı değişince ya da 12 saatten eskiyse yeniler; `main` ilerledi diye yenilemez.\" Bu cümle bir sonraki paragrafın \"kendiliğinden tazelenmez\" sonucunu da hazırlar. Aynı düzeltmeyi tanıtımda, Şekil 1'de ve alt metninde yap."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "orta",
+   "yer": "Kontrol hangi commit'i sınar?",
+   "alinti": "Bu kanıt kendiliğinden tazelenmez de. Belgeye göre `pull_request` iş akışı varsayılan olarak PR açıldığında",
+   "sorun": "\"Kendiliğinden tazelenmez\" okura \"o hâlde elle yeniden koştururum\" dedirtir ve metin bu düğmeden hiç söz etmiyor. Yeniden çalıştırma yeşili tazelemez: ilk olayın commit'ini bir daha sınar. #42'nin yazarı 11.10'da kontrolü yeniden koştursa yine yeşil görür ve yeni `main`'e karşı sınandığını sanır. Bu, eski yeşilden daha yanıltıcıdır, çünkü saati yenidir.",
+   "kanit": "GitHub Docs, Re-running workflows and jobs (https://docs.github.com/en/actions/how-tos/manage-workflow-runs/re-run-workflows-and-jobs, 23 Aralık 2026): “The workflow will also use the same `GITHUB_SHA` (commit SHA) and `GITHUB_REF` (git ref) of the original event that triggered the workflow run.” Yerelde denendi: #41 birleştikten sonra `git switch --detach f7fd59b` ile aynı commit yeniden sınandı, test 0; o sırada `main` + #42 birleşimi 1 veriyordu.",
+   "oneri": "Paragrafın sonuna iki cümle ekle: \"Kontrolü elle yeniden koşturmak da tazelemez; yeniden çalıştırma ilk olayın commit'ini kullanır, yani `f7fd59b`'yi bir daha sınar. Tazeleyen, dalı `main`'le güncellemek ya da PR'a yeni bir commit göndermektir.\" İstersen birleştirme bloğundan sonra `f7fd59b`'yi yeniden sınayan tek bir satır göster; yeni commit üretmediği için kimlikler bozulmaz."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "İki yeşil, bir kırmızı",
+   "alinti": "deneme birleştirmesinin bir durumu varsa geçmesi gereken commit odur. İki kural da head'in güncelliğini sorar, base'in güncelliğini sormaz.",
+   "sorun": "Okur burada takılır: ikinci kural base'i de taşıyan commit'i soruyor, o hâlde base'in güncelliği neden sorulmuş olmuyor? Eksik adım şu: iş akışı deneme birleştirmesini sınar ama sonucu PR'ın head commit'ine yazılır. `main` ilerleyince head değişmez, yeşil de onunla kalır. Kaynak tablonun öbür satırı (deneme birleştirmesinin durumu yoksa head commit'i geçmelidir) metinde yok; Actions kullanan depoda geçerli olan ise o satır. Bir önceki bölümün \"eski yeşil ekranda durur\" sonucu da nedenini buradan alıyor.",
+   "kanit": "GitHub Docs, Troubleshooting required status checks (https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks, 23 Aralık 2026), tablo: “Test merge commit has a status | The test merge commit”; “Test merge commit has no status | The head commit”. vitejs/vite'ta üç açık PR'ın kontrolleri kimliksiz API ile okundu (23 Aralık 2026): #24454'te 17, #24495'te 18, #24572'de 17 çalıştırmanın hepsi head commit'inde; aynı PR'ların deneme birleştirmelerinde 0.",
+   "oneri": "Kuralların önüne bir cümle koy: \"İş akışı deneme birleştirmesini sınar, sonucunu PR'ın head commit'ine yazar; `main` ilerlediğinde head değişmediği için yeşil yerinde kalır.\" Sonra tablonun iki satırını birlikte ver: deneme birleştirmesine durum yazan bir araç varsa o sayılır, yoksa head'inki. \"İki kural da…\" cümlesi bundan sonra kendiliğinden anlaşılır."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Zorunlu inceleme ve kod sahipliği",
+   "alinti": "İkisi birlikte açılırsa bedel, farkı değiştiren her push'ta yeniden onay",
+   "sorun": "Yazı sıkı kontrolü bir bölümde, onayın düşmesini öbüründe öneriyor; ikisi birden açıkken ne olduğunu söylemiyor. Sıkı kontrol, `main` her ilerlediğinde dalı güncellemeyi ister; güncelleme ise onayı da düşürebilir. Kuyruğu olmayan planda (örneğin özel depolu GitHub Team) önerilen set şu tura dönüşür: güncelle, yeniden sına, yeniden onay al. Bedeli baştan bilmeyen ekip bir süre sonra muafiyet ister; o da GS 12'nin sorunu. Kuyruğun asıl kazancı da görünmüyor: yazarın dalına dokunmaz.",
+   "kanit": "GitHub Docs, About protected branches (https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches, 23 Aralık 2026), onayı düşüren örnekler: “pushes new changes to the pull request branch or clicks **Update branch**, or because a related pull request is merged into the target branch”; not: “If the merge base changes, the pull request cannot be merged until someone approves the work again.” Aynı sayfa kuyruk için: “does not require a pull request author to update their pull request branch”. Kuyrukta onayın bu yüzden düşmediği, iki cümleden çıkarımdır; belge açıkça yazmıyor.",
+   "oneri": "Sıkı kontrol ile kuyruğun bedelini karşılaştıran paragrafa ekle: \"Onayın düşmesi de açıksa her güncelleme yeniden onay isteyebilir. Kuyruk dalı güncellemediği için bu turu da kaldırır (bizim çıkarımımız).\" \"Kendi organizasyonunda\" önerisindeki \"vermiyorsa sıkı gerekli kontrol\" sözünün yanına bu bedeli tek cümleyle yaz."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Dağıtım da ayrı bir karardır",
+   "alinti": "dalın korunup korunmadığını ve gerekli kontrollerini döndürür; üçü de okuma izniyle çalışır",
+   "sorun": "`branches/main` yalnız klasik dal korumasının kontrollerini gösterir. Kuralı ruleset'le yazılmış depoda \"korunuyor\" der ama kontrol listesini boş döndürür; okur \"gerekli kontrol yok\" sonucuna varır. Öbür komut da tersini yapar, klasik korumayı göstermez. Metin iki komutun farklı şeyler sorduğunu söylemiyor.",
+   "kanit": "Aynı iki uç kimliksiz olarak herkese açık depolarda okundu (23 Aralık 2026). vitejs/vite: `branches/main` → protected true, enforcement_level “off”, contexts []; `rules/branches/main` → üç gerekli kontrol, sıkı değil. microsoft/TypeScript: ilki yine “off” ve boş, ikincisinde iki gerekli kontrol ve birleştirme kuyruğu var. cli/cli tersini gösteriyor: `branches/trunk` üç kontrol döndürüyor, `rules/branches/trunk` hiç kontrol döndürmüyor. GS 12'nin tablosu da aynı sınırı yazıyor: \"Yalnızca etkin ruleset; klasik koruma ayrı sorulur\".",
+   "oneri": "Cümleyi böl: \"`rules/branches/main` yalnız ruleset'lerden gelen etkin kuralları, `branches/main` yalnız klasik dal korumasının gerekli kontrollerini gösterir. Depo yalnız birini kullanıyorsa öbürü boş döner; 'kontrol yok' demeden önce ikisine de bak.\""
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Karar kartı",
+   "alinti": "birleştirmeden sonra `main`'in ağacı, kontrolün başarılı olduğu commit'inkiyle aynıdır",
+   "sorun": "Okurun bu yazıdan sonra soracağı ilk şey \"bizim depoda kaç PR eski bir yeşille girdi?\" ve buna bakacak bir komut hiçbir yerde yok. Denetim kutusu CODEOWNERS'ı ve kuralları okutuyor, bayat birleşmeyi okutmuyor. Karttaki ölçüt de GitHub'da olduğu gibi uygulanamaz: kontrol kaydı deneme birleştirmesinde değil head commit'inde durur. Dal geride kalmışsa head'in ağacı `main`'inkinden zaten farklıdır; kontrol doğru birleşimi sınamış olsa bile karşılaştırma \"farklı\" der.",
+   "kanit": "Deney deposunda birleşme commit'inin ağacı ile head'in ağacı: #41'de 0872eb4 = 0872eb4, #42'de baeb685 ≠ 919ba76, #43'te fbeb0e5 = fbeb0e5. İlk ebeveynin head'de olup olmadığını soran `git merge-base --is-ancestor` aynı ayrımı veriyor; aşağıdaki komut yalnız “bayat olabilir: e97fb2e PR #42” yazdı. Herkese açık bir depoda ölçüldü: vitejs/vite'ta 17-23 Aralık 2026'da `main`'e giren 32 PR'ın 19'u, dalı `main`'in gerisindeyken birleşmiş (en fazla 61 commit). Aynı depoda `git fetch origin pull/24454/merge` sonrası `git log -1 --format=%s FETCH_HEAD` “Merge 13aeee2… into 073b941…” yazıyor: neyin sınandığı iletide duruyor.",
+   "oneri": "Kutuya yazıyı okurun kendi deposunda sınatan tek bir salt okunur komut koy (birleştirme commit'iyle çalışan depo için): `git log --first-parent --merges --format='%h %p %s' -50 main | while read -r m p1 p2 s; do git merge-base --is-ancestor \"$p1\" \"$p2\" || echo \"bayat olabilir: $m $s\"; done`. Sınırını da yaz: satır, dalın birleşirken `main`'in gerisinde olduğunu gösterir; kontrol son anda koştuysa yanlış alarm olabilir, squash kullanan depoda ikinci ebeveyn kalmaz. Açık PR için `git fetch origin pull/<n>/merge` yeter: iletideki base'i `origin/main` ile karşılaştır."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Zorunlu inceleme ve kod sahipliği",
+   "alinti": "Üçünün ortak sonucu, bir örüntünün PR'da hiçbir uyarı çıkmadan sahipsiz kalması",
+   "sorun": "Üç durumun sonucu aynı değil. Söz dizimi bozuk satır atlanınca dosya sahipsiz kalmaz, daha önceki genel satıra düşer: bu yazının CODEOWNERS'ında `/fatura/` satırı bozulursa sahip `@ornek-sirket/gelistiriciler` olur ve onun onayı şartı karşılar. Var olmayan ya da yetkisiz sahipte ise satır eşleşir ama kimse sahip atanmaz. Karar kartı sıralamayı da ekleyip hepsine \"sahipsiz\" diyor; oysa Teşhis'in cevabı sıralamada sahibin başka bir takım olduğunu söylüyor. İkisi farklı görünür: yanlış sahipte onay vardır, her şey yeşildir; sahipsizde istek hiç gitmez. \"PR'da hiçbir uyarı çıkmadan\" da kaynakta yok.",
+   "kanit": "GitHub Docs, About code owners (https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners, 23 Aralık 2026): bozuk satır “will be skipped”; olmayan ya da yetkisi yetmeyen sahipte “a code owner will not be assigned”; hatalar dosyanın sayfasında vurgulanır ve API'den listelenir. PR'da uyarı çıkıp çıkmadığını yazmıyor. Son eşleşen satırın kazanması yerelde `git check-ignore -v --no-index` ile canlandırıldı: `/fatura/` satırı çıkarılınca `fatura/pdf.ts` 1. satıra, `*`'a düşüyor.",
+   "oneri": "İki sonucu ayır: \"Satır atlandıysa ya da sıra bozulduysa dosya yanlış sahibe geçer: genel takım onaylar ve PR'da her şey olağan görünür. Yazılan sahip yoksa ya da yetkisizse dosya sahipsiz kalır.\" \"PR'da hiçbir uyarı çıkmadan\" yerine \"hatayı dosyanın GitHub'daki sayfası ve hata listesi gösterir\" yaz. Kutudaki \"Sıralama yüzünden sahipsiz kalan yolları\" ve karttaki \"sahipsiz kalması\" ifadelerini de buna göre düzelt."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Kontrolü kim yazıyor?",
+   "alinti": "koşul yüzünden atlanan bir iş \"Success\" bildirir ve gerekli bir kontrol olsa bile birleştirmeyi engellemez",
+   "sorun": "Kaynak tablosunun üçüncü satırı atlanmış ve kötü niyet istemeyen yol o: gerekli kontrol, `needs` ile başka işlere bağlı bir toplayıcı işse ve onlardan biri kırmızı dönerse toplayıcı atlanır, atlanan iş de birleştirmeyi engellemeyebilir. Yani gerçekten başarısız bir test, gerekli kontrolü yeşil bırakabilir. Çok işli iş akışında toplayıcı işi gerekli kılmak doğal bir tercih olduğundan okur bunu kendi deposunda kurmuş olabilir.",
+   "kanit": "Troubleshooting required status checks (https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks, 23 Aralık 2026): “A job depends on a failed job | The dependent job is skipped and may not block merging | Use `always()` with `needs` for required checks that depend on other jobs.” Use jobs in a workflow (https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-jobs): “If a job fails or is skipped, all jobs that need it are skipped unless the jobs use a conditional expression that causes the job to continue.” Aynı sorun giderme tablosu commit iletisiyle atlamayı da filtreyle aynı satıra koyuyor: “Pending”. GitHub'da denenmedi.",
+   "oneri": "\"Biri fail-closed, öbürü fail-open\" cümlesinden önce üç satırlık küçük bir tablo koy: filtre ya da commit iletisi yüzünden başlamayan iş akışı → Pending, engeller; `if` ile atlanan iş → Success, geçirir; kırmızı işe `needs` ile bağlı iş → atlanır, geçirebilir. Çareyi de yaz: toplayıcı işte `if: ${{ always() }}` ve bağlı işlerin sonucunu kendisi denetleyen bir adım."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Dal stratejisi teslim biçimine göre seçilir",
+   "alinti": "GitHub'ın kendi tarifi olan GitHub flow aynı şekli altı adımla anlatır",
+   "sorun": "\"Aynı şekli\" değil. GitHub flow adımları sayar: dal aç, değiştir, PR aç, birleştir. Dalın ne kadar yaşayacağını ya da ne sıklıkla birleşeceğini söylemez; üç hafta yaşayan bir dalla da uygulanır. DORA sayfası ise trunk tabanlı geliştirmeyi, işini bitene kadar kendi dalında yürüten özellik dalı düzeninin karşısına koyar ve ayrımı süreyle yapar. Bu yazı için önemli olan da tam bu fark: yeşili bayatlatan adımlar değil, geçen süre.",
+   "kanit": "DORA, Trunk-based development (https://dora.dev/capabilities/trunk-based-development/, 23 Aralık 2026): “There are two main patterns … One is to use feature branches … The second pattern is known as trunk-based development”; özellik dalları “take days or even weeks of work”, trunk tabanlıda dallar “typically last no more than a few hours”. GitHub flow (https://docs.github.com/en/get-started/using-github/github-flow): altı adım başlığı var; metinde gün, saat ya da sıklık bildiren bir ölçü yok (sayfa ham metninde arandı).",
+   "oneri": "\"GitHub flow adımları verir: dal aç, değiştir, PR aç, yorumları karşıla, birleştir, dalı sil. Süreyi vermez; trunk tabanlı geliştirme ona sınırı ekler: birkaç saatlik dal, günde en az bir birleştirme.\" Ardından gelen bayatlama cümlesi bu süre farkına bağlansın."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Dal stratejisi teslim biçimine göre seçilir",
+   "alinti": "üç ya da daha az etkin dal tutan, günde en az bir kez birleştiren ve kod dondurmayan ekiplerin",
+   "sorun": "Aynı sayfa bu düzene geçişin iki engelini de yazıyor: birden çok onay isteyen ağır inceleme ve sonraya bırakılan, asenkron inceleme. Yazının inceleme bölümünde kurduğu set (onay, kod sahibi, her değişiklikte yeniden onay, son push'a başkasının onayı) bu engellerin tarif ettiği yöne gidiyor. Kaynağın yalnız destekleyen yarısı aktarılınca okur iki öneriyi yan yana koyup çelişkiyi kendi ekibinde keşfeder.",
+   "kanit": "DORA, aynı sayfa, Common pitfalls (23 Aralık 2026): “An overly heavy code-review process. Many organizations have a heavyweight code review process that requires multiple approvals before changes can be merged into trunk.” ve “Performing code reviews asynchronously … They should not ask for asynchronous review—for example, by submitting a request into a tool and then starting on a new task while waiting for the review.”",
+   "oneri": "Gerilimi açıkça yaz: \"Aynı sayfa çok onaylı ve sonraya bırakılan incelemeyi bu hızın engelleri arasında sayar. Bizim setimiz onay sayısını artırmıyor, onayın neye verildiğini sıkılaştırıyor: bir onay, yolun sahibinden, son hâle. Bunun yürümesi için PR küçük kalmalı ve inceleme bekletilmemeli.\""
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Sırada ne var",
+   "alinti": "`main` artık yalnızca sınanmış ve onaylanmış birleşimlerle ilerliyor.",
+   "sorun": "Metin bu cümleyi hak etmiyor. Ekibin gevşek kontrolü seçtiği söylendi; olaydan sonra sıkıya mı kuyruğa mı geçtiği hiç söylenmedi. Yöneticinin onaysız ya da kırmızı PR'ı birleştirebildiği de dağıtım bölümünde yazıldı. Olay çözülmeden kapanıyor: okur `belge-servisi`'nin hangi yolu, neden seçtiğini öğrenemiyor. Serinin devamı da \"artık yalnızca\"yı yalanlıyor.",
+   "kanit": "GS 10, GS 11 ve GS 12'de arandı: ekibin sıkı kontrolü ya da kuyruğu seçtiği hiçbirinde geçmiyor; GS 12 satır 248 ikisini seçenek olarak yan yana bırakıyor. GS 12 satır 23: 9 Kasım akşamı `platform-a` `main`'e PR'sız, onaysız bir commit push ediyor ve ret almıyor. About protected branches: kısıtlar varsayılan olarak yöneticilere uygulanmaz; kapatan ayarın adı “Do not allow bypassing the above settings”.",
+   "oneri": "\"Birleşimi önceden sınamak\" bölümünün sonuna ekibin kararını ve nedenini yaz; örneğin günde iki üç PR birleştiren bir ekip için sıkı kontrol yeter, kuyruk PR sayısı arttığında gerekir. İş akışı `merge_group`'u da dinlediği için iki seçim de dosyayla çelişmez. Kapanışı \"PR'la gelen değişiklik artık `main`'e sınanmış ve onaylanmış birleşimiyle giriyor; yönetici muafiyeti hâlâ açık\" diye daralt. Muafiyeti kapatan ayarın adını dağıtım bölümündeki muafiyet cümlesine ekle, ama ekip onu açtı deme: GS 12'nin olayı bu ayarın açılmamış olmasına dayanıyor. Seçilen yolu GS 12'nin politika tablosuyla da karşılaştır."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "orta",
+   "yer": "Zorunlu inceleme ve kod sahipliği",
+   "alinti": "\"Require approvals\" birleştirmeden önce belirli sayıda onay ister",
+   "sorun": "Sayı her PR için aynı değil artık. Copilot'un bir kişi adına değil kendi uygulama kimliğiyle açtığı PR'da GitHub, ayarladığın sayıya bir onay ekliyor. Ruleset'te varsayılan açık ve kapatılabilir; klasik korumada her zaman uygulanır. Yazı onayı kimin verdiğini ele aldığı için PR'ı kimin açtığı da aynı paragrafın konusu: \"bir onay = iki insan\" varsayımı yazar insan değilse bozulur.",
+   "kanit": "GitHub Docs, Available rules for rulesets (https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets, 23 Aralık 2026): “is enabled by default, for both new and existing rulesets … the ruleset requires one more approval than the number you configured”, önizleme notuyla. Risks and mitigations for Copilot cloud agent (https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/risks-and-mitigations): “enabled by default in rulesets, where administrators can turn it off, and always applies to branch protection rules”; ajandan PR'ı isteyen kişi o PR'ı onaylayamaz. ARASTIRMA.md §29'daki borç, kaynağından doğrulandı.",
+   "oneri": "\"Onaylayan, insan olmayabilir\" paragrafına ekle: \"Yazar da insan olmayabilir. Copilot'un kendi kimliğiyle açtığı PR'da GitHub ayarladığın sayıya bir onay daha ekler; ruleset'te kapatılabilir, klasik korumada kapatılamaz (Aralık 2026, önizleme).\" Künyeye iki sayfayı ekle."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Karar kartı",
+   "alinti": "Dağıtım ayrı bir ortam kuralıyla onaylanır.",
+   "sorun": "Karar, okurların bir bölümünün planında uygulanamaz ve yazı bunu kendisi söylüyor: zorunlu incelemeci Free, Pro ve Team'de yalnız herkese açık depolarda var. Kontrol için \"öteki yerlerde sıkı gerekli kontrol\" diye ikinci yol verilmiş; dağıtım için verilmemiş. Özel depolu Team kullanan okur kartın bu maddesinde ne yapacağını bilemez.",
+   "kanit": "GitHub Docs, Managing environments for deployment (https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments, 23 Aralık 2026) plan kutusu metindeki koşulla aynı; dal ve etiket kısıtı özel depolarda Pro ve Team ile de var. Yani kapının yalnız insan onayı kısmı eksik kalıyor.",
+   "oneri": "Karta ikinci yolu yaz: \"Zorunlu incelemeci planında yoksa dağıtım en azından ayrı bir eylem olsun: `main`'e push'la değil, elle (`workflow_dispatch`) ya da etiketle başlasın ve ortam yalnız izin verilen dal ya da etiketten kabul etsin. Bu ayrı bir karar verir, ayrı bir onaylayan vermez.\""
+  },
+  {
+   "tur": "yanlis_hesap",
+   "onem": "dusuk",
+   "yer": "Birleşimi önceden sınamak: güncel dal ya da kuyruk",
+   "alinti": "Sıkı kontrol her birleştirmeden sonra açık PR'ların hepsini yeniden güncellemeye ve yeniden sınamaya zorlar",
+   "sorun": "\"Hepsini zorlar\" en kötü durumun anlatımı. Kural yalnız birleşmek üzere olan PR'ı ilgilendirir; ötekiler sırası gelene kadar eski kalabilir. Bedel, ekibin ne zaman güncellediğine bağlı ve iki uç arasında büyük fark var. Sıkı kontrol ile kuyruk arasında seçim yapacak okurun asıl ihtiyacı bu sayı.",
+   "kanit": "Python ile sayıldı. N açık PR sırayla birleşiyor. Herkes yalnız sırası gelince güncellerse N−1 ek koşu; her birleştirmede açık PR'ların hepsi güncellenirse N(N−1)/2. N=10: 9 ve 45. N=20: 19 ve 190. GitHub Docs yalnız “More builds may be required” diyor (About protected branches, 23 Aralık 2026).",
+   "oneri": "\"Sıkı kontrol, birleşmek üzere olan PR'dan dalını `main`'le güncellemesini ve yeniden sınanmasını ister. On PR sırayla girerken bu en az dokuz ek koşudur; herkes her birleştirmede güncellerse kırk beş.\" \"Yazarlar sırayla birbirini bekler\" cümlesi kalabilir."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "dusuk",
+   "yer": "Dal stratejisi teslim biçimine göre seçilir",
+   "alinti": "ama #41 ile #42 arasında yalnızca yarım saat vardı ve fark sıfır değildi",
+   "sorun": "Ölçü yanlış yerden alınmış. Cümlenin ilk yarısı bir PR'ın ömründen, kontrol ile birleştirme arasındaki süreden söz ediyor; yarım saat ise iki birleştirmenin arası. Doğru süre alınınca örnek güçlenir: #42 bir buçuk saat yaşadı, trunk tabanlı geliştirmenin \"birkaç saat\" ölçüsüne uyuyordu ve `main` yine kırıldı.",
+   "kanit": "Blokların saatlerinden hesaplandı: #42'nin commit'i 10.00, kontrolü 10.05, #41'in birleşmesi 11.00, #42'nin birleşmesi 11.30. Açılıştan birleşmeye 90, kontrolden birleşmeye 85, iki birleştirme arası 30 dakika.",
+   "oneri": "\"ama #42 yalnız bir buçuk saat yaşadı; kontrolüyle birleşmesi arasına giren tek bir birleştirme `main`'i kırmaya yetti.\""
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "dusuk",
+   "yer": "Kontrolü kim yazıyor?",
+   "alinti": "savunma kontrolün tanımını da incelemenin konusu yapmaktır, yani `.github/`'ın platform ekibine ait olması",
+   "sorun": "Önerilen savunma bütünüyle bir insanın dikkatine dayanıyor. Oysa yazının ilk Teşhis'i, platform ekibinden birinin aynı dizindeki hatalı bir değişikliği onayladığını anlattı. Tanımı PR'ın değiştiremeyeceği bir yere koyan yol hiç anılmıyor; okur başka seçenek yok sanır. Kaynağı sabitlemenin yetmediği söyleniyor, ama yetenin ne olduğu söylenmiyor.",
+   "kanit": "GitHub Docs, Enterprise Cloud sürümü, Available rules for rulesets, “Require workflows to pass before merging” (https://docs.github.com/en/enterprise-cloud@latest/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets, 23 Aralık 2026): organizasyon ya da enterprise düzeyinde kurulur; “you specify the source repository and the workflow you want to enforce”. Free, Pro ve Team sürümünün sayfasında bu kural yok. Serinin 12 yazısında arandı, geçmiyor.",
+   "oneri": "Teşhis'in cevabına bir cümle ekle: \"GitHub Enterprise Cloud'da organizasyon, hangi iş akışının geçmesi gerektiğini başka bir depodaki dosyayla dayatabilir; o dosyayı PR değiştiremez.\" Testleri yine PR'ın getirdiğini hatırlat: bu yol iş akışını sabitler, sınanan dosyaları değil. Ayrıntıyı ruleset yazısına bırak."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "dusuk",
+   "yer": "Dağıtım da ayrı bir karardır",
+   "alinti": "dal koruması kuralını ve ruleset'i depoda Admin rolü yönetir",
+   "sorun": "Tek yol Admin değil: GitHub Enterprise Cloud'da ilgili izin verilmiş özel bir rol de kuralı değiştirebilir. \"Kuralı kim değiştirebilir?\" sorusunu bu kutuya bakarak cevaplayan okur özel rolleri hiç aramaz.",
+   "kanit": "About protected branches ve Available rules for rulesets (23 Aralık 2026), ikisi de: “Repository administrators or custom roles with the \"edit repository rules\" permission can require…”. ARASTIRMA.md §29'daki borç, kaynağından doğrulandı.",
+   "oneri": "\"dal koruması kuralını ve ruleset'i depoda Admin rolü, Enterprise Cloud'da ayrıca 'edit repository rules' izni verilmiş özel roller yönetir\" yaz."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Karar kartı",
+   "alinti": "yöneticilerin muafiyetle yaptığı birleştirmeler ve dolaylı birleşmiş görünen PR'lar",
+   "sorun": "Sinyal doğru, nereden okunacağı yazmıyor. Ruleset kullanan depoda bunu doğrudan gösteren bir pano var artık; klasik korumada yok.",
+   "kanit": "GitHub Changelog, 25 Ağustos 2026 (https://blog.github.com/changelog/2026-08-25-rule-insights-dashboard-generally-available/): Settings > Rules sekmesinde “successes, failures, and bypasses over time, along with the most active bypassers for your rulesets”. ARASTIRMA.md §29'daki borç, kaynağından doğrulandı. GS 12 panoyu tablosunda anıyor.",
+   "oneri": "Maddeye kısa bir ek yap: \"yöneticilerin muafiyetle yaptığı birleştirmeler (kural ruleset'le yazıldıysa Rule Insights panosunda)\". Ayrıntı GS 12'de kalsın."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Kaynakça",
+   "alinti": "GitHub Docs (GitHub Enterprise Server 3.22). *Managing a merge queue* — plan koşulu. Erişim: 26 Ekim 2026.",
+   "sorun": "GitHub Enterprise Server 3.23 15 Aralık 2026'da çıktı, künye bir önceki sürümü gösteriyor. Metindeki üç plan cümlesi de \"Ekim 2026 itibarıyla\" diyor; koşullar değişmemiş, yalnız bakış tarihi eski. `git-merge-tree` künyesi \"Git 2.52.0\" diyor, sayfa artık 2.98.0 etiketli.",
+   "kanit": "https://blog.github.com/changelog/2026-12-15-github-enterprise-server-3-23-ga/. 3.23 sayfasının plan kutusu (https://docs.github.com/en/enterprise-server@3.23/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue) metindeki koşulla aynı: organizasyona ait her depo. Kuyruk, dal koruması, CODEOWNERS ve ortam koşulları 23 Aralık 2026'da işlenmiş sayfadan yeniden okundu; hepsi metinle aynı. git-merge-tree sayfası “last updated in 2.98.0”; çıkış kodlarının anlatımı aynı. ARASTIRMA.md §29'daki borç.",
+   "oneri": "Künyeyi 3.23'e çevir, metindeki üç \"Ekim 2026 itibarıyla\"yı \"Aralık 2026 itibarıyla\" yap, yeniden bakılan künyelerin erişim tarihini 23 Aralık 2026 yaz."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Kaynakça",
+   "alinti": "Wanstrath, C. *We Launched*. The GitHub Blog, 10 Nisan 2008. Erişim: 26 Ekim 2026.",
+   "sorun": "Bağlantı başka bir adrese yönleniyor. Çalışıyor, ama dayandığı cümle zaten konuya bir şey katmıyor (kaliplar'daki tarihçe maddesi).",
+   "kanit": "`curl -I https://github.blog/news-insights/we-launched/`: 301, hedef https://blog.github.com/news-insights/we-launched/; orası 200 ve tarih “April 10, 2008” (23 Aralık 2026). ARASTIRMA.md §29'daki borç.",
+   "oneri": "Metindeki 2008 cümlesi çıkarılırsa künyeyi de sil. Kalırsa bağlantıyı blog.github.com adresine çevir."
+  },
+  {
+   "tur": "kod_kusuru",
+   "onem": "dusuk",
+   "yer": "Yeşil iki PR, kırmızı bir main",
+   "alinti": "Nerede: boş bir geçici klasör; Git Bash, macOS ya da Linux kabuğu",
+   "sorun": "macOS'un varsayılan kabuğu zsh ve bloklar ona yapıştırılınca iki yerde bozulur. Etkileşimli zsh `#`'i yorum saymaz: açıklama satırları hata verir, satır sonu açıklamalı komutlar (güncel dal ile kuyruğu canlandıran bloktaki iki `git switch` satırı) fazladan argüman alır. İkinci olarak `PIPESTATUS` zsh'de yok; ana deneyin \"main'de test\" satırı boş çıkar.",
+   "kanit": "zsh kılavuzu, Options: INTERACTIVE_COMMENTS “Allow comments even in interactive shells”, işareti <K> <S>, yani yalnız ksh ve sh öykünmesinde açık (https://zsh.sourceforge.io/Doc/Release/Options.html); Parameters: dizinin adı küçük harfle `pipestatus`. Bu makinede zsh yok, denenmedi. ARASTIRMA.md §29'daki borç PIPESTATUS'u yazıyor, yorum satırını yazmıyor. GS 12'nin ilk bloğu doğru başlığı kullanıyor: \"bash (Windows'ta Git Bash, macOS'ta önce bash yaz)\".",
+   "oneri": "İlk bloğun başlığını GS 12'deki gibi yap: \"Nerede: boş bir geçici klasör; bash (Windows'ta Git Bash, macOS'ta önce `bash` yaz)\". Yalnız açıklama değiştiği için commit kimlikleri aynı kalır."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "dusuk",
+   "yer": "Kontrol hangi commit'i sınar?",
+   "alinti": "Top 10'u okuduğumuz yazıda kurduğumuz kural burada da geçerli: kanıt, kapsadığı kadar konuşur.",
+   "sorun": "Cümle o yazıda geçmiyor; ilk kez hata yolunu işleyen yazıda kuruluyor. Kuralı hatırlamak için Top 10 yazısına dönen okur onu bulamaz.",
+   "kanit": "Yayımlanmış yazılarda arandı: GS 1'de eşleşme yok, GS 2 satır 252'de var. GS 1'in en yakın sözü Şekil 2'nin başlığı: \"Bir sıfır bulgu raporu yalnızca en içteki kutu için konuşur\". ARASTIRMA.md §29'daki borç. Aynı atıf GS 3 (satır 217) ve GS 6'da (satır 89) da var; §29 GS 5'i de sayıyor, ama onun bugünkü metni (satır 332) doğru yazıya, hata yoluna gönderiyor.",
+   "oneri": "Göndermeyi kaldırıp kuralı bu olayla söyle: \"Kanıt, kapsadığı kadar konuşur: `f7fd59b`'nin yeşili, `main`'in 10.05'teki hâli artı #42 hakkındadır.\" GS 1'e cümleyi eklemek de önerildi (001 haritası); o yapılırsa gönderme doğru olur, burada dokunmak gerekmez. İkisinden biri seçilsin."
+  },
+  {
+   "tur": "sekil_kusuru",
+   "onem": "dusuk",
+   "yer": "PR: Git'in bilmediği bir nesne",
+   "alinti": "kontrol: deneme birleştirmesi, base'in o anki ucu + head; inceleme: kod sahibinden istek",
+   "sorun": "Üç eksik var. Kontrol kutusundaki \"base'in o anki ucu\" eskimiş ifadeyi taşıyor. Yazının ikinci güven sınırı, sınanan birleşim ile `main`'de oluşan commit arasındaki sınır, şekilde yok; oysa olay orada oluyor. Onaydan sonraki push yalnız incelemeye ok veriyor, oysa aynı push kontrolü de yeniden başlatır.",
+   "kanit": "`iki-taraf-bes-karar.svg` içindeki metinler okundu: tek sınır etiketi \"güven sınırı: head ↔ base\"; \"onaydan sonra yeni push\" kutusundan çıkan tek ok kesikli ve incelemeye gidiyor. GitHub Docs, Events that trigger workflows: `pull_request` varsayılan olarak `synchronize` olayında, yani head'e push gelince de çalışır.",
+   "oneri": "Kontrol kutusunu \"deneme birleştirmesi: head + base'in o sıradaki ucu\" yap. Kontrol ile birleştirme kutuları arasına ikinci kesikli çizgiyi koy: \"sınanan birleşim ↔ `main`'de oluşan commit\". Yeni push'tan kontrole düz bir ok ekle. Alt metni birlikte güncelle."
+  },
+  {
+   "tur": "sekil_kusuru",
+   "onem": "dusuk",
+   "yer": "İki yeşil, bir kırmızı",
+   "alinti": "onu ilk sınayan, iş akışının `main`'e push'ta koşan çalıştırması oldu ve kırmızı döndü. Şekil 2 iki birleşimi yan yana koyuyor.",
+   "sorun": "Şekil iki birleşimi yan yana koymuyor. Yalnız `main`'de oluşan e97fb2e düğüm olarak çizili; kontrolün gerçekten sınadığı commit, f7fd59b, grafikte hiç yok, içeriği bir notta yazıyla geçiyor. Karşılaştırılacak iki şeyden biri çizim, öbürü cümle olunca okur farkı görmüyor, okuyor.",
+   "kanit": "`yesil-kontrol-baska-birlesim.svg` içinde \"f7fd59b\" dizgesi yok; düğümler f465c47, fd3505d, 45230c0, 6b97c42, e97fb2e. İki not alt alta satır olarak duruyor.",
+   "oneri": "f7fd59b'yi kesik çerçeveli bir düğüm olarak ekle: ebeveynleri fd3505d ve 45230c0, etiketi \"#42'nin kontrolü, 10.05, test 0\". e97fb2e ile aynı dikey hizada dursun, böylece tek fark göze çarpar: üst ebeveyn birinde fd3505d, öbüründe 6b97c42."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Üst veri: kısa tanıtım (summary)",
+   "alinti": "İkisi de yeşil ve onaylı iki PR'ın birlikte main'i kırdığı bir sabahı yerel bir deney deposunda yeniden üretir.",
+   "sorun": "Tanıtım üç uzun cümle ve yazının bölümlerini sırayla sayıyor; ikinci cümlede altı ayrı konu var. \"Base'in o anki ucu\" ifadesi de burada yineleniyor. Kart ve arama sonucu için fazla uzun.",
+   "kanit": "STANDART.md satır 15: kısa tanıtım \"Bir iki cümledir, öğretmez.\"",
+   "oneri": "Örnek: \"Ayrı ayrı yeşil ve onaylı iki PR'ın birlikte `main`'i nasıl kırdığını yerel bir depoda gösterir; birleşimi `main` ilerlemeden sınamanın yollarını, kod sahipliğini ve kontrolün kendisini korumayı bu olay üzerinden kurar.\""
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "dusuk",
+   "yer": "Zorunlu inceleme ve kod sahipliği",
+   "alinti": "son push'u, onu yapan kişiden başka biri onaylamadıkça birleştirmeye izin vermez",
+   "sorun": "\"Her ayar ayrı bir boşluğu kapatır\" deniyor ama bu ayarın kapattığı boşluk gösterilmiyor. Yazar zaten kendi PR'ını onaylayamıyor ve eski onay düşüyor; okur üçüncü ayarın neden gerektiğini çıkaramaz. Gereken sahne şu: inceleyici yazarın dalına kendisi bir commit push eder, sonra PR'ı onaylar. PR'ın yazarı değildir, onayı geçerlidir; eklediği satırı ikinci bir göz görmemiştir.",
+   "kanit": "About protected branches (23 Aralık 2026): düşen onaydan sonra PR “until someone approves the work again” bekler, onaylayanın kim olduğu sınırlanmaz; son push ayarında onaylayan “someone other than the person who made the most recent changes” olmalıdır.",
+   "oneri": "Üç ayarı küçük bir tabloya al: ayar, kapattığı sahne, bedeli. Bu satırın sahnesi: \"`gelistirici-a`, `gelistirici-b`'nin PR'ına bir commit ekleyip PR'ı onayladı; eklenen satırı yazandan başka kimse görmedi.\" Tablo, paragraftaki beş belge cümlesini de azaltır."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Dağıtım da ayrı bir karardır",
+   "alinti": "Önce `main`'e push eden, PR açan ya da onaylayan otomasyonları listele, kararı ekibe duyur.",
+   "sorun": "\"Kendi organizasyonunda\" kutusu tek paragrafta üç API çağrısı, yetki ayrımı, uzun bir öneri zinciri, plan koşulu, etki ve geri dönüş taşıyor. Uygulayacak kişi neyin denetim, neyin değişiklik olduğunu ve sırayı göremiyor. Öneri zinciri de hemen altındaki karar kartında yeniden sayılıyor.",
+   "kanit": "Sayıldı: kutu 216 sözcük, altındaki karar kartı 365 sözcük; ikisinde de geçenler: bir onay, kod sahibi onayı, onayın düşmesi, son push'a başkasının onayı, Copilot ve Actions onayının kapatılması, beklenen kaynak, kuyruk ya da sıkı kontrol, `.github/` sahibi.",
+   "oneri": "Denetimi üç maddeye böl: CODEOWNERS hataları, geçerli kurallar, bayat birleşmeler. Öneriyi sıralı listeye çevir: önce otomasyonları listele, sonra sahiplik, onay ayarları, kontrol, dağıtım. Karttaki Karar maddesi yalnız sonucu söylesin; ayar adları kutuda kalsın."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "dusuk",
+   "yer": "Dağıtım da ayrı bir karardır",
+   "alinti": "ortama başvuran bir iş çalıştırıcıya gönderilmeden önce geçilmesi gereken kapılardır",
+   "sorun": "İş (job), çalıştırıcı (runner), token, CI/CD hattı ve yapı çıktısı seride hiç açıklanmadan kullanılıyor. Deneyimli okur çoğunu bilir, ama \"iş\" Türkçede gündelik bir sözcük: \"işin adı `test`\", \"atlanan bir iş\" cümleleri ilk okumada karışıyor. Bloklardaki `HEAD^1` ve `<commit>^{tree}` gösterimleri de açıklanmadan geçiyor.",
+   "kanit": "GS 1-8'de arandı: \"çalıştırıcı\", \"token\", \"(job)\" ve \"CI/CD\" 0 kez; \"yapı çıktısı\" GS 4 ve GS 5'te birer kez, tanımsız. `^{tree}` GS 7'de bir blokta tanımsız geçiyor.",
+   "oneri": "İş akışı bloğunun altındaki paragrafa bir cümle: \"Bir iş akışı (workflow) bir ya da daha çok iş (job) taşır; her iş bir çalıştırıcıda (runner), yani GitHub'ın ya da senin bir makinende koşar.\" `deneme` işlevinin yanına da bir açıklama satırı: \"^1 ve ^2 birleştirmenin iki ebeveyni; ^{tree} commit'in dosya ağacı\". Açıklama satırı commit kimliklerini değiştirmez."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "dusuk",
+   "yer": "Karar kartı",
+   "alinti": "`.github/` ve CODEOWNERS'ın kendisi platform ekibine aittir.",
+   "sorun": "Takımda tek kişi varsa karar kendini kilitler: o kişi kendi `.github/` PR'ını onaylayamaz, başka kod sahibi de yoktur. Çıkış yolu yönetici muafiyeti olur, yani koruma en çok gereken dizinde delinir. Yazı koşulu söylemiyor.",
+   "kanit": "Yazının kendi cümlesi: \"yazar kendi PR'ını onaylayamaz\". GS 12 satır 355 bunu sonradan söylüyor: \"CODEOWNERS'taki her takımda en az iki kişi gerekir. `platform` bugün tek kişilik\" ve bypass'ın bu yüzden olağan yola dönüştüğünü yazıyor.",
+   "oneri": "Karara parantez içinde ekle: \"(her sahip takımda en az iki kişi; yoksa takımın kendi değişikliğini kimse onaylayamaz)\". Bu ekibin eksiğini GS 12'ye bırak, burada yalnız koşulu söyle."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "dusuk",
+   "yer": "PR: Git'in bilmediği bir nesne",
+   "alinti": "İşin adı `test` ve GitHub'da **gerekli kontrol (required status check)**, yani sonucu birleştirmenin şartı kılınacak kontrol, bu adla seçilecek.",
+   "sorun": "Kontrolün yalnız adla tanındığı söyleniyor, bunun sonucu söylenmiyor. İkinci bir iş akışında da `test` adlı bir iş varsa sonuç belirsizleşir ve PR takılabilir. `test`, birden çok iş akışı olan bir depoda en kolay yinelenecek adlardan biri.",
+   "kanit": "About protected branches (23 Aralık 2026): “make sure that job names are unique across all workflows. Using the same job name in multiple workflows can cause ambiguous status check results and block pull requests from being merged.”",
+   "oneri": "Aynı paragrafa yarım cümle: \"bu yüzden gerekli kılınan işin adı bütün iş akışlarında tek olmalı\". Blokta adı değiştirme: dosya değişirse fd3505d'den sonraki bütün kimlikler ve Şekil 2 bozulur."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "dusuk",
+   "yer": "İki yeşil, bir kırmızı",
+   "alinti": "base'le uyumsuz değişiklikler varsa kontroller birleştirmeden sonra başarısız olabilir. Ekip gevşek biçimi seçmişti.",
+   "sorun": "Olayın nedeni paragrafın son cümlesinde, gerekçesiz geçiyor. Okur ekibin neden böyle seçtiğini soramadan bölüm bitiyor; seçim bir unutkanlık gibi görünüyor. Oysa belge sıkı biçimi varsayılan diye anlatıyor: ekip kutuyu kaldırmış olmalı ve bunu yapmanın makul bir nedeni var, her birleştirmeden sonra dalı güncellememek.",
+   "kanit": "About protected branches, tablo (23 Aralık 2026): sıkı için “This is the default behavior for required status checks”; gevşek için “You'll have fewer required builds, as you won't need to bring the head branch up to date after other collaborators merge pull requests.”",
+   "oneri": "Cümleyi nedeniyle yaz ve öne al: \"Ekip gevşek biçimi seçmişti: her birleştirmeden sonra dalları güncelleyip yeniden sınamak istememişlerdi.\" Böylece sonraki bölümün bedel karşılaştırması aynı kararın devamı olur."
+  }
+ ],
+ "hesaplar": [
+  {
+   "alinti": "5313039 ağaç f59542e başlangıç: 22 Ekim öğleden sonra main'deki dosyalar",
+   "yeniden": "Yedi komut bloğu boş bir klasörde sırayla koşturuldu (Git 2.55.0.windows.5, Node 24.22.1). Bu bloğun çıktısı aynı: 5313039, ağaç f59542e.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Ağaç o yazıdaki `main`'inkiyle bayt bayt aynı; geçmiş kısaltıldığı için kimlikler yeni.",
+   "yeniden": "GS 8'in blokları ayrı bir klasörde koşturuldu: son `origin/main` b921466, ağacı f59542e. İki ağaç aynı nesne.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "fd3505d akış: PR kontrolü ve kod sahipleri",
+   "yeniden": "Blok koşturuldu: \"main'de test: 0\" ve fd3505d.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "2 files changed, 3 insertions(+), 3 deletions(-)",
+   "yeniden": "`git diff --stat` iki PR için yeniden alındı: #41 iki dosyada 3 ekleme 3 silme, #42 iki dosyada 10 ekleme. İkisi de metinle aynı.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "feature/kdv-gosterimi: deneme d2b0938 = fd3505d + f465c47, test 0",
+   "yeniden": "Aynı satır üretildi; ebeveynler ve çıkış kodu tutuyor.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "feature/e-arsiv: deneme f7fd59b = fd3505d + 45230c0, test 0",
+   "yeniden": "Aynı satır üretildi. #41 birleştikten sonra f7fd59b bir daha sınandı, yine 0: yeniden çalıştırmanın yeşili tazelemediğini gösteriyor.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "metin çatışması (merge-tree çıkışı): 0 … main'de test: 1",
+   "yeniden": "Blok koşturuldu: merge-tree 0, SyntaxError satırı ve \"main'de test: 1\" aynı; grafikteki altı commit kimliği tutuyor.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "güncellenmiş #42 b92009d: test 1 … grup 1 0751329 = main + #41: test 0",
+   "yeniden": "Güncel dal yolu yeniden kuruldu: b92009d, test 1. Aynı bloğun kuyruk yarısı: grup 1 0751329, test 0.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "grup 2 1e028ad = grup 1 + #42: test 1",
+   "yeniden": "Kuyruk yolu yeniden kuruldu: grup 1 0751329 test 0, grup 2 1e028ad test 1.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "duzeltme/e-arsiv-kdv: deneme ac3c2d6 = e97fb2e + b8259ca, test 0",
+   "yeniden": "Aynı satır üretildi; #43'ün birleşme commit'i 312b004, `main`'de test 0.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "#42: main'in ağacı baeb685, kontrolün sınadığı 919ba76",
+   "yeniden": "`git rev-parse` ile yeniden okundu: baeb685 ve 919ba76, farklı.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "#43: main'in ağacı fbeb0e5, kontrolün sınadığı fbeb0e5",
+   "yeniden": "Yeniden okundu, aynı. #43'ün head'inin ağacı da fbeb0e5: dal güncel olduğu için üçü eşit.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Yeni sırada `fatura/pdf.ts`'e eşleşen son satır `*`: dosyanın kod sahibi artık",
+   "yeniden": "Son eşleşen kuralı `git check-ignore -v --no-index` ile canlandırıldı. Eski sırada fatura/pdf.ts → /fatura/, import/xml.ts → /import/, .github/CODEOWNERS → /.github/. Yeni sırada denenen beş yolun beşi de `*`'a düşüyor; içe aktarma kodu da genel takıma geçiyor (metin bunu söylemiyor).",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "kuyruksuz bir depoda dalını `acil/` diye adlandıran herkes testi atlar",
+   "yeniden": "Koşul Node ile kuruldu: head_ref \"acil/kdv-yuvarlama\" → iş atlanır; \"feature/x\" → koşar; boş (merge_group ve push) → koşar. Belgeye göre startsWith büyük küçük harf ayırmaz, yani `Acil/` de atlatır.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "ama #41 ile #42 arasında yalnızca yarım saat vardı ve fark sıfır değildi",
+   "yeniden": "İki birleştirme arası 30 dakika, ama cümlenin anlattığı süre bu değil: #42 açılıştan birleşmeye 90, kontrolden birleşmeye 85 dakika yaşadı.",
+   "sonuc": "belirsiz"
+  },
+  {
+   "alinti": "Sıkı kontrol her birleştirmeden sonra açık PR'ların hepsini yeniden güncellemeye ve yeniden sınamaya zorlar",
+   "yeniden": "En kötü durum N(N−1)/2 (N=10: 45), en az N−1 (N=10: 9). \"Hepsini zorlar\" yalnız ilkini anlatıyor.",
+   "sonuc": "yanlis"
+  }
+ ],
+ "iddialar": [
+  {
+   "alinti": "GitHub \"resmen yayında\" duyurusunu 10 Nisan 2008'de yaptı",
+   "kaynak": "https://blog.github.com/news-insights/we-launched/",
+   "durum": "dogrulandi",
+   "bulgu": "Sayfa tarihi April 10, 2008; “GitHub is officially live”. Eski github.blog adresi 301 ile buraya geliyor. (23 Aralık 2026)"
+  },
+  {
+   "alinti": "Git'in `git request-pull` komutu yalnızca bir metin üretir",
+   "kaynak": "https://git-scm.com/docs/git-request-pull",
+   "durum": "dogrulandi",
+   "bulgu": "DESCRIPTION isteğin standart çıktıya yazıldığını söylüyor. Deney deposunda da koşturuldu: metni ekrana bastı, uzak depoda bir şey değişmedi. (23 Aralık 2026)"
+  },
+  {
+   "alinti": "PR'ın \"Files changed\" sekmesi belgesine göre üç noktalı bir farktır",
+   "kaynak": "https://docs.github.com/en/pull-requests/reference/branches",
+   "durum": "dogrulandi",
+   "bulgu": "PR'larda karşılaştırmanın üç noktalı fark olduğunu ve birleştirme tabanından başladığını söylüyor. (23 Aralık 2026)"
+  },
+  {
+   "alinti": "GitHub inceleme isteklerini PR'ın base'indeki CODEOWNERS'a göre açtığı için",
+   "kaynak": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners",
+   "durum": "dogrulandi",
+   "bulgu": "PR'ın base dalındaki sürümün kullanıldığını yazıyor; dosyanın aranma sırası (.github/, kök, docs/) da aynı sayfada. (23 Aralık 2026)"
+  },
+  {
+   "alinti": "açık ve birleştirilebilir bir PR için `GITHUB_REF` değişkeni `refs/pull/<numara>/merge` ref'ini",
+   "kaynak": "https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows",
+   "durum": "dogrulandi",
+   "bulgu": "`pull_request` bölümü: “Because `actions/checkout` uses `GITHUB_REF` by default, it checks out the merge branch. Your CI tests run against the merged result, not just the head branch alone”. (23 Aralık 2026)"
+  },
+  {
+   "alinti": "onun base'in o anki ucuyla birleştirilmiş hâline karşı koşar",
+   "kaynak": "https://blog.github.com/changelog/2026-02-19-changes-to-test-merge-commit-generation-for-pull-requests/",
+   "durum": "eskimis",
+   "bulgu": "19 Şubat 2026'dan beri deneme birleştirmesi yalnız PR'a push gelince, birleştirme tabanı değişince ya da 12 saatten eskiyse yenileniyor. Doğru ifade: base'in, bu commit üretildiği andaki ucu. (23 Aralık 2026)"
+  },
+  {
+   "alinti": "PR'da birleştirme çatışması varsa iş akışı hiç çalışmaz",
+   "kaynak": "https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows",
+   "durum": "dogrulandi",
+   "bulgu": "“Workflows will not run on `pull_request` activity if the pull request has a merge conflict.” (23 Aralık 2026)"
+  },
+  {
+   "alinti": "iş akışı varsayılan olarak PR açıldığında, yeniden açıldığında ve head dalı güncellendiğinde çalışır",
+   "kaynak": "https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows",
+   "durum": "dogrulandi",
+   "bulgu": "Varsayılan etkinlik türleri opened, synchronize, reopened; base'in ilerlemesi listede yok. (23 Aralık 2026)"
+  },
+  {
+   "alinti": "gerekli kontrol PR'ın en son commit'inde başarılı olmalıdır, önceki commit'lerin sonucu sayılmaz",
+   "kaynak": "https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks",
+   "durum": "dogrulandi",
+   "bulgu": "“Required checks must pass on the latest commit SHA. Checks from earlier commits don't satisfy the requirement.” Aynı sayfanın tablosunda metinde olmayan ikinci satır var: deneme birleştirmesinin durumu yoksa head commit'i geçmeli. (23 Aralık 2026)"
+  },
+  {
+   "alinti": "base'le uyumsuz değişiklikler varsa kontroller birleştirmeden sonra başarısız olabilir",
+   "kaynak": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches",
+   "durum": "dogrulandi",
+   "bulgu": "Gevşek satırı: “Status checks may fail after you merge your branch if there are incompatible changes with the base branch.” Sıkı satırı aynı tabloda varsayılan diye anılıyor. (23 Aralık 2026)"
+  },
+  {
+   "alinti": "kuyruk, bir PR'ın değişiklikleri base'in son hâline ve kuyrukta önündeki PR'lara eklendiğinde de bütün gerekli kontrollerin geçmesini şart koşar",
+   "kaynak": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue",
+   "durum": "dogrulandi",
+   "bulgu": "Sayfa aynı güvenceyi veriyor; geçici dal öneki gh-readonly-queue/{base_branch}, kırmızı dönen PR çıkarılıp arkadakiler yeniden kuruluyor. (23 Aralık 2026)"
+  },
+  {
+   "alinti": "Dinlemezse belgeye göre kuyruğa giren PR için gerekli kontrol hiç raporlanmaz ve birleştirme başarısız olur",
+   "kaynak": "https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows",
+   "durum": "dogrulandi",
+   "bulgu": "`merge_group` bölümü: “The merge will fail as the required status check will not be reported.” (23 Aralık 2026)"
+  },
+  {
+   "alinti": "kendi grubunda kırmızı dönen bir PR, onu da içeren sonraki bir grup yeşil olduğu sürece yine birleşebilir",
+   "kaynak": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue",
+   "durum": "dogrulandi",
+   "bulgu": "“Only merge non-failing pull requests” ayarının kapalı hâli böyle anlatılıyor. (23 Aralık 2026)"
+  },
+  {
+   "alinti": "Ekim 2026 itibarıyla birleştirme kuyruğu bir organizasyona ait herkese açık depolarda",
+   "kaynak": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue",
+   "durum": "dogrulandi",
+   "bulgu": "Plan kutusu 23 Aralık 2026'da da aynı: organizasyonun herkese açık depoları ve Enterprise Cloud'un özel depoları. Enterprise Server 3.23'te organizasyona ait her depo. Tarih Aralık'a çekilebilir."
+  },
+  {
+   "alinti": "belgeye göre birleştirme tabanı yeni değişiklik getirdiğinde de",
+   "kaynak": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches",
+   "durum": "dogrulandi",
+   "bulgu": "“If the merge base changes, the pull request cannot be merged until someone approves the work again.” Sayfa \"Update branch\" düğmesini de onayı düşüren örnekler arasında sayıyor; metin bu sonucu sıkı kontrole bağlamıyor. (23 Aralık 2026)"
+  },
+  {
+   "alinti": "\"Require approvals\" birleştirmeden önce belirli sayıda onay ister",
+   "kaynak": "https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/risks-and-mitigations",
+   "durum": "eskimis",
+   "bulgu": "Copilot'un kendi kimliğiyle açtığı PR'da ayarlanan sayıya bir onay ekleniyor; ruleset'te kapatılabilir, klasik korumada her zaman uygulanıyor (önizleme). (23 Aralık 2026)"
+  },
+  {
+   "alinti": "Copilot ayarlarında açıldıysa 1 Eylül 2026'dan beri Copilot'un onayı da sayılıyor",
+   "kaynak": "https://blog.github.com/changelog/2026-09-01-copilot-code-review-can-now-approve-pull-requests/",
+   "durum": "dogrulandi",
+   "bulgu": "“When enabled, Copilot can submit an approval that counts toward the repository's required-approvals rule”; kapalı geliyor, 28 Ekim 2026'da genel kullanıma açıldı. (23 Aralık 2026)"
+  },
+  {
+   "alinti": "Aralık 2026'da yeni organizasyonlarda ikisi de kapalı gelir, eskilerde Actions izni açık olabilir",
+   "kaynak": "https://docs.github.com/en/organizations/managing-organization-settings/disabling-or-limiting-github-actions-for-your-organization",
+   "durum": "dogrulandi",
+   "bulgu": "“By default, when you create a new organization, workflows are not allowed to create or approve pull requests”; 14 Ocak 2022 duyurusu iznin o gün açık geldiğini yazıyor. (23 Aralık 2026)"
+  },
+  {
+   "alinti": "yazma yetkisi takımın kendisine verilmiş olmalı, üyelerin tek tek yetkisi yetmez",
+   "kaynak": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners",
+   "durum": "dogrulandi",
+   "bulgu": "Takımın görünür olmasını ve yazma yetkisinin takıma verilmesini istiyor, üyelerin yetkisi başka yoldan olsa bile. 3 MB sınırı ve \"yüklenmez\" sonucu da aynı sayfada. (23 Aralık 2026)"
+  },
+  {
+   "alinti": "Üçünün ortak sonucu, bir örüntünün PR'da hiçbir uyarı çıkmadan sahipsiz kalması",
+   "kaynak": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners",
+   "durum": "yanlis",
+   "bulgu": "Bozuk satır “will be skipped”: dosya önceki genel satıra düşer, sahipsiz kalmaz. Yalnız olmayan ya da yetkisiz sahipte “a code owner will not be assigned”. PR'da uyarı çıkmadığını sayfa söylemiyor. (23 Aralık 2026)"
+  },
+  {
+   "alinti": "uygulama örneklerinden biri, kod sahibinin başkalarının yaptığı bütün değişiklikleri inceleyip onaylamasıdır",
+   "kaynak": "https://csrc.nist.gov/pubs/sp/800/218/final",
+   "durum": "dogrulandi",
+   "bulgu": "PS.1.1 Example 4: “Have the code owner review and approve all changes made to the code by others.” v1.1 hâlâ son yayımlanmış sürüm; v1.2 yalnız ilk taslak (17 Aralık 2025). (23 Aralık 2026)"
+  },
+  {
+   "alinti": "CODEOWNERS'ta eşleşen son örüntü önceliklidir ve belgenin kendi örneği de genel `*` satırını en üste koyar",
+   "kaynak": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners",
+   "durum": "dogrulandi",
+   "bulgu": "Örnek dosyanın yorumu: “Order is important; the last matching pattern takes the most precedence.” (23 Aralık 2026)"
+  },
+  {
+   "alinti": "her iş akışı çalıştırması, olayın ilişkili olduğu commit'te bulunan iş akışı sürümünü kullanır",
+   "kaynak": "https://docs.github.com/en/actions/concepts/workflows-and-actions/workflows",
+   "durum": "dogrulandi",
+   "bulgu": "Çalıştırmanın, olayın commit SHA'sındaki ya da Git ref'indeki iş akışı sürümünü kullandığını yazıyor. (23 Aralık 2026)"
+  },
+  {
+   "alinti": "koşul yüzünden atlanan bir iş \"Success\" bildirir ve gerekli bir kontrol olsa bile birleştirmeyi engellemez",
+   "kaynak": "https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks",
+   "durum": "dogrulandi",
+   "bulgu": "Tablo: “A job is skipped by a conditional | The job reports \"Success\"”. Aynı tablonun `needs` satırı metinde yok. (23 Aralık 2026)"
+  },
+  {
+   "alinti": "dal ya da yol filtresi yüzünden hiç başlamayan bir iş akışının kontrolleri \"Pending\"de kalır ve birleştirmeyi engeller",
+   "kaynak": "https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks",
+   "durum": "dogrulandi",
+   "bulgu": "“Associated checks stay in a \"Pending\" state and block merging”; satır commit iletisiyle atlamayı da kapsıyor. (23 Aralık 2026)"
+  },
+  {
+   "alinti": "depoda yazma yetkisi olan her kişi ya da entegrasyon herhangi bir kontrolün durumunu ayarlayabilir",
+   "kaynak": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches",
+   "durum": "dogrulandi",
+   "bulgu": "“Any person or integration with write permissions to a repository can set the state of any status check in the repository”; beklenen kaynak seçilince “merging won't be allowed”. (23 Aralık 2026)"
+  },
+  {
+   "alinti": "Sayfaya göre 2016 ve 2017 verilerinin analizi, üç ya da daha az etkin dal tutan",
+   "kaynak": "https://dora.dev/capabilities/trunk-based-development/",
+   "durum": "dogrulandi",
+   "bulgu": "“Analysis of DORA data from 2016 (PDF) and 2017 (PDF) shows that teams achieve higher levels of software delivery and operational performance” ve üç uygulama aynen var. Aynı sayfanın Common pitfalls bölümü ağır ve asenkron incelemeyi engel sayıyor; metinde yok. (23 Aralık 2026)"
+  },
+  {
+   "alinti": "GitHub'ın kendi tarifi olan GitHub flow aynı şekli altı adımla anlatır",
+   "kaynak": "https://docs.github.com/en/get-started/using-github/github-flow",
+   "durum": "yanlis",
+   "bulgu": "Altı adım var, dal ömrü ve birleştirme sıklığı yok. DORA sayfası özellik dalı düzenini trunk tabanlı geliştirmenin karşısına koyuyor. (23 Aralık 2026)"
+  },
+  {
+   "alinti": "model bir tür standart, ne yazık ki bir dogma gibi görülmeye başlamıştı",
+   "kaynak": "https://nvie.com/posts/a-successful-git-branching-model/",
+   "durum": "dogrulandi",
+   "bulgu": "5 Mart 2020 tarihli “Note of reflection”; sürekli teslim için GitHub flow'u, açıkça sürümlenen yazılım için GitFlow'u uygun buluyor. (23 Aralık 2026)"
+  },
+  {
+   "alinti": "zorunlu incelemeciler (en çok altı kişi ya da takım; birinin onayı yeter ve istenirse dağıtımı başlatan kişi onaylayamaz)",
+   "kaynak": "https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments",
+   "durum": "dogrulandi",
+   "bulgu": "Altı incelemeci, birinin onayı ve kendi dağıtımını onaylamayı engelleyen seçenek aynı sayfada. Ortam sırları da onaydan önce işe açılmıyor; metin bunu söylemiyor. (23 Aralık 2026)"
+  },
+  {
+   "alinti": "GitHub Free, Pro ve Team'de zorunlu incelemeci ve bekleme süresi yalnızca herkese açık depolarda var",
+   "kaynak": "https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments",
+   "durum": "dogrulandi",
+   "bulgu": "Plan kutusu işlenmiş sayfadan okundu; metinle aynı. (23 Aralık 2026)"
+  },
+  {
+   "alinti": "Birleştirme `main`'i taşır, hiçbir şeyi dağıtmaz.",
+   "kaynak": "https://docs.github.com/en/actions/get-started/continuous-deployment",
+   "durum": "yanlis",
+   "bulgu": "Genel olarak doğru değil: dağıtım iş akışı varsayılan dala push gelince koşacak biçimde kurulabilir, o zaman birleştirme dağıtımı başlatır. Ayıran şey ortam kapısıdır. (23 Aralık 2026)"
+  },
+  {
+   "alinti": "dalın korunup korunmadığını ve gerekli kontrollerini döndürür",
+   "kaynak": "https://api.github.com/repos/vitejs/vite/branches/main",
+   "durum": "yanlis",
+   "bulgu": "Yalnız klasik dal korumasının kontrollerini döndürüyor. Üç gerekli kontrolü ruleset'te olan bu depoda cevap enforcement_level alanında “off”, kontrol listesi boş; aynı kontroller `rules/branches/main` ucunda görünüyor. (23 Aralık 2026)"
+  },
+  {
+   "alinti": "dal koruması kuralını ve ruleset'i depoda Admin rolü yönetir",
+   "kaynak": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches",
+   "durum": "yanlis",
+   "bulgu": "Eksik: “Repository administrators or custom roles with the \"edit repository rules\" permission”. Özel roller Enterprise Cloud'da. (23 Aralık 2026)"
+  },
+  {
+   "alinti": "bir PR'ın commit'leri base'e başka bir yoldan ulaşırsa GitHub PR'ı, koruma koşulları sağlanmamış olsa bile birleşmiş gösterir",
+   "kaynak": "https://docs.github.com/en/pull-requests/reference/pull-request-merges",
+   "durum": "dogrulandi",
+   "bulgu": "Indirect merges bölümü aynısını söylüyor. (23 Aralık 2026)"
+  },
+  {
+   "alinti": "hiç kimse kodu tek başına yazıp başka bir insanın gözetimi olmadan üretime kadar taşıyabilmemeli",
+   "kaynak": "https://top10.owasp.org/2025/A03_2025-Software_Supply_Chain_Failures/",
+   "durum": "dogrulandi",
+   "bulgu": "“No single person should be able to write code and promote it all the way to production without oversight from another human being”. (23 Aralık 2026)"
+  },
+  {
+   "alinti": "OWASP'ın CI/CD güvenlik riskleri listesi (lab projesi, v1.0, 2022) ilk riskini, CICD-SEC-1'i",
+   "kaynak": "https://owasp.github.io/www-project-top-10-ci-cd-security-risks/CICD-SEC-01-Insufficient-Flow-Control-Mechanisms",
+   "durum": "dogrulandi",
+   "bulgu": "Tanım metindekiyle aynı. Yol haritası “Stable release: v1.0, October 2022”; owasp.org'daki sayfa hâlâ “lab project” diyor. (23 Aralık 2026)"
+  },
+  {
+   "alinti": "uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1  # v7.1.0 … node-version: 24",
+   "kaynak": "https://github.com/actions/setup-node/releases",
+   "durum": "dogrulandi",
+   "bulgu": "Kimlik v7.1.0'a ait; son sürüm artık v7.2.0 (2 Aralık 2026). actions/checkout v7.0.1 hâlâ son sürüm. Bloktaki kimlik değiştirilmemeli: dosya değişirse fd3505d'den sonraki bütün commit'ler değişir. (23 Aralık 2026)"
+  }
+ ],
+ "kaliplar": [
+  {
+   "tur": "giris_hatirlatmasi",
+   "yer": "Yeşil iki PR, kırmızı bir main",
+   "alinti": "Kod kaybetmeden geri almayı işlediğimiz yazının kazaları aynı kapıdan girmişti",
+   "karar": "kısalsın",
+   "neden": "İlk iki cümle iki eski yazıyı hatırlatıyor, olay üçüncü cümlede başlıyor. \"22 Ekim akşamı `belge-servisi` deposunu yöneten kişi akışı değiştiriyor\" cümlesi kendi başına iyi bir açılış. Eski yazılardan gereken tek şey bu değişikliğin nedeni: `main`'e doğrudan push, incelemesiz yoldu. Yarım cümle yeter."
+  },
+  {
+   "tur": "giris_hatirlatmasi",
+   "yer": "Yeşil iki PR, kırmızı bir main",
+   "alinti": "Top 10:2025'in A03'ü bu akışı yazılım tedarik zincirinin parçası sayar.",
+   "karar": "anlatının içine taşınsın",
+   "neden": "Deney başlamadan iki standart maddesi okuru bekletiyor (ilk bloktan önce yaklaşık 440 sözcük var). A03'ün insan gözetimi cümlesi, onaylayanın insan olmayabileceğini anlatan paragrafta gerçek bir gerekçe olur; o paragraf zaten ona dayanıyor. CICD-SEC-1 tanımı kısalıp zorunlu incelemenin ilk paragrafına gidebilir; karar kartı ikisini de adıyla kullandığı için bütünüyle çıkmasın."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Yeşil iki PR, kırmızı bir main",
+   "alinti": "Deney deposu bu kez kısa kuruluyor: geri alma yazısının sonundaki `main`'in dosyaları tek bir commit'te.",
+   "karar": "kısalsın",
+   "neden": "Ağacın bayt bayt aynı, kimliklerin yeni olduğunu bilmek deneyi izlemek için gerekmiyor. `ci` klonunun GitHub'ın yaptığı işi canlandıracağı ve sürüm bilgisi kalsın; aynı ağaç bilgisi bloğun doğrulama satırında zaten var."
+  },
+  {
+   "tur": "gereksiz_tarihce",
+   "yer": "PR: Git'in bilmediği bir nesne",
+   "alinti": "GitHub \"resmen yayında\" duyurusunu 10 Nisan 2008'de yaptı",
+   "karar": "çıksın",
+   "neden": "Tarih, PR'ın neden Git nesnesi olmadığını açıklamıyor; bir önceki ve bir sonraki cümle bunu onsuz söylüyor. Künyesi de yönlenen bir adrese bağlı, birlikte silinir."
+  },
+  {
+   "tur": "gereksiz_tarihce",
+   "yer": "Dal stratejisi teslim biçimine göre seçilir",
+   "alinti": "GitFlow'un yazarı Vincent Driessen, 2010 tarihli modeline 2020'de bir not ekledi",
+   "karar": "kalsın",
+   "neden": "Süs değil: modelin sahibinin hangi yazılım için uygun olduğunu söylemesi, seçimin gerekçesi. GS 10 bu nota geri dönüyor. \"Bir tür standart, ne yazık ki bir dogma\" yarısı kısaltılabilir."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "PR: Git'in bilmediği bir nesne",
+   "alinti": "Şekil 1 akışın bütününü ve her girdinin hangi tarafta durduğunu gösteriyor.",
+   "karar": "kısalsın",
+   "neden": "Şekli duyurmak yerine okura nereye bakacağını söylesin: \"Şekil 1'de iş akışı dosyasının da PR yazarının tarafında durduğuna dikkat et.\" Şekil 2'nin \"yan yana koyuyor\" cümlesi için de aynısı."
+  },
+  {
+   "tur": "kutu",
+   "yer": "Zorunlu inceleme ve kod sahipliği",
+   "alinti": "Fatura ekibinin lideri, \"güvenlik duvarı kuralları gibi: önce özel satırlar, en genel kural en altta yedek olarak dursun\" diyerek",
+   "karar": "anlatının içine taşınsın",
+   "neden": "Düşünme anı gerçek: okurun benzetmesi yanlış ve sonucu görünüyor. Kutu biçimi ve \"İyi bir cevap… / Zayıf cevap…\" kalıbı çıkınca aynı olay düz anlatıda daha hızlı okunur. Dört satırlık CODEOWNERS ve \"son eşleşen kazanır\" cümlesi aynen kalmalı."
+  },
+  {
+   "tur": "kutu",
+   "yer": "Kontrolü kim yazıyor?",
+   "alinti": "Bir PR fatura koduna ek olarak iş akışına tek bir satır ekliyor; açıklamada \"acil düzeltmeler uzun testi beklemesin\" yazıyor.",
+   "karar": "anlatının içine taşınsın",
+   "neden": "Bu, bölümün asıl örneği; ek soru gibi kutuda durmamalı. Soru cümlesi (\"Bu yeşil neyi kanıtlıyor?\") kalabilir, cevabı hemen gelsin. \"İyi bir cevap üç şey söyler\" ile \"Zayıf cevap\" cümleleri çıksın; üç sonuç zaten paragrafta."
+  },
+  {
+   "tur": "kutu",
+   "yer": "Dağıtım da ayrı bir karardır",
+   "alinti": "**Kendi organizasyonunda:** *Salt okunur denetim:* `gh api -X GET repos/<organizasyon>/<depo>/codeowners/errors`",
+   "karar": "kalsın",
+   "neden": "Okurun kendi deposunda çalıştırabileceği tek yer burası. Ama denetim ile öneri ayrılıp listeye dönmeli, bayat birleşmeyi gösteren komut da girmeli (bosluklar'da)."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Karar kartı",
+   "alinti": "En az bir insan onayı (Copilot ve Actions onayı kapatılır), kod sahibi onayı, yeni push'ta onayın düşmesi",
+   "karar": "kısalsın",
+   "neden": "Kart işe yarıyor ve GS 12'nin kartı aynı iskeleti kullanıyor, kalmalı. Ama Karar maddesi hemen üstteki kutunun öneri zincirini yeniden sayıyor. Kart kararı söylesin, ayar adları kutuda kalsın."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Yeşil iki PR, kırmızı bir main",
+   "alinti": "Her biri ayrı bir karar; ürettiği kanıt yalnızca kendi konusu hakkında konuşuyor.",
+   "karar": "çıksın",
+   "neden": "Aynı düşünce dört yerde: burada, \"kanıt, kapsadığı kadar konuşur\"da, dağıtım bölümündeki \"Kontrol yazılmış testler kadar konuşur\"da ve kartın Kalan risk maddesinde. Asıl yeri deneyden sonraki cümle; orada somut commit'lerle söyleniyor."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Kontrolü kim yazıyor?",
+   "alinti": "İş akışlarının güvenliği makine kimliklerini işlerken ayrıntılanacak.",
+   "karar": "çıksın",
+   "neden": "Aynı söz ilk iş akışı bloğunun altında verildi ve o yazı henüz yayımlanmadı. Bir kez söylemek yeter."
+  },
+  {
+   "tur": "sirada_ne_var",
+   "yer": "Sırada ne var",
+   "alinti": "Sıradaki yazı bu yolu izliyor: bir etiket bir commit'i nasıl adlandırır ve o ad ne zaman değişebilir",
+   "karar": "kısalsın",
+   "neden": "Dört soru sıradaki yazının içindekiler listesi. Doğal köprü tek cümle: \"`main` bir sürüm değil; hangi commit'in üretimde olduğunu bir ad söyler, o ad da değişebilir.\" İlk cümlesi ayrıca düzeltilmeli (bosluklar'da)."
+  }
+ ],
+ "sekiller": [
+  {
+   "ad": "iki-taraf-bes-karar.svg",
+   "ogrettigi": "PR'ın iki tarafını ve beş kararı aynı çizimde veriyor; iş akışı dosyasının da PR yazarının elinde olduğunu vurgulu okla gösteriyor.",
+   "kusur": "\"Base'in o anki ucu\" eskimiş ifade. İkinci güven sınırı (sınanan birleşim ile `main`'de oluşan commit) çizilmemiş. Onaydan sonraki push yalnız incelemeye bağlı, kontrole değil."
+  },
+  {
+   "ad": "yesil-kontrol-baska-birlesim.svg",
+   "ogrettigi": "`main`'in 10.05'ten 11.30'a nasıl ilerlediğini ve kırılan commit'in ebeveynlerini gösteriyor.",
+   "kusur": "Karşılaştırmanın öbür yarısı, gerçekten sınanan f7fd59b, düğüm olarak yok; yalnız bir notta yazıyla geçiyor."
+  }
+ ],
+ "iyi_calisan": [
+  "Deney baştan sona yeniden üretilebiliyor: yedi blok da aynı kimlikleri ve çıktıları verdi. Bir dosya içeriği, tarih, ad ya da commit iletisi değişirse sonraki bütün kimlikler ve Şekil 2 bozulur; yalnız `#` açıklamaları ve yeni commit üretmeyen satırlar güvenle eklenir.",
+  "\"ekranında #41'den hiçbir iz yok\" cümlesi: incelemenin neden yakalayamadığını birleştirme tabanıyla açıklıyor, suçu inceleyiciye yıkmıyor.",
+  "\"İki kontrol de yeşil ve ikisi de doğru\" deyip hatayı kontrolde değil kapsamda araması; hemen ardından gelen `f7fd59b` cümlesi fikri tek commit'e indiriyor.",
+  "Sıkı kontrol ile kuyruğun aynı klonda arka arkaya canlandırılması: iki farklı yol, #42 ikisinde de `main`'e girmeden kırmızı.",
+  "#42 ve #43'ün ağaç karşılaştırması ve \"Gevşek kuralda bu bir şanstı; sıkı kontrol ya da kuyruk onu şart yapar\" cümlesi. Yazının en güçlü iki satırı.",
+  "CODEOWNERS'ta istek ile zorunlu onayın ayrılması: \"Ayar kapalıyken fatura ekibi yalnızca bir bildirim alır\".",
+  "Sıralama olayı: güvenlik duvarı benzetmesinin tersine son eşleşen satırın kazanması ve sıralama PR'ının base'deki eski dosyaya göre platform ekibinin onayına düşmesi. İki ayrıntı da yerelde doğrulandı.",
+  "`if` ile atlanan işin başarılı, filtreyle başlamayan iş akışının beklemede sayılmasının fail-open ile fail-closed'a bağlanması; `acil/` satırının kuyrukta neden işe yaramadığının söylenmesi.",
+  "\"Kısa ömür riski küçültür, birleşimi sınamanın yerini tutmaz.\" Dal stratejisini olaya bağlayan tek cümle; kalmalı.",
+  "Kaynakta olmayan sonuçların \"bundan çıkardığımız sonuç\" ve \"bizim eşlememizle\" diye işaretlenmesi. Yeni eklenecek çıkarımlarda da sürsün.",
+  "Onaylayanın insan olmayabileceğini anlatan yeni paragraf: tarih, varsayılanlar ve kaynak çelişkisi doğru verilmiş, 23 Aralık 2026'da yeniden doğrulandı.",
+  "Kuyruk, dal koruması, CODEOWNERS ve ortam için plan koşulları ham sayfalarla aynı; olmadığı yer de söyleniyor (\"GitHub Team'deki özel depolarda yok\")."
+ ],
+ "ozet_notu": {
+  "cekirdek": [
+   "PR'ın kontrolü dalın kendisini değil, dal ile o sıradaki `main`'in birleşimini sınar. `main` sonradan ilerlerse sınanan birleşim artık oluşacak olan değildir; yeşil işaret yine de yerinde kalır, çünkü sonuç PR'ın değişmeyen commit'ine yazılıdır.",
+   "Bu yüzden iki PR ayrı ayrı yeşil ve onaylı olup birlikte `main`'i kırabilir. Git çatışma görmez, değişiklikler ayrı satırlardadır; inceleyen de görmez, ekranında öbür PR yoktur.",
+   "Çare, oluşacak birleşimi `main` ilerlemeden sınamaktır. Sıkı kontrol yazardan dalını `main`'le güncellemesini ister; birleştirme kuyruğu aynı birleşimi geçici bir dalda kendisi kurar. Kontrolü elle yeniden koşturmak çare değildir, aynı eski birleşimi sınar.",
+   "Onay da bir andaki farka verilir: sonraki push'ta düşmeli, son commit'i gönderenden başka biri onaylamalıdır. Onaylayan insan olmayabilir; insan gözetimi isteniyorsa otomatik onaylar kapatılır.",
+   "CODEOWNERS yalnız kimden inceleme isteneceğini söyler; onayı zorunlu kılan, dal korumasındaki ayardır. Eşleşen son satır kazanır: genel satır sona inerse her dosyanın sahibi genel takım olur ve onun onayı yeter.",
+   "Kontrolü tanımlayan dosyalar da PR'ın içindedir. Koşulla atlanan iş başarılı sayılır, silinen test kırmızıyı yeşile çevirir. İş akışının, testlerin ve CODEOWNERS'ın değişmesi bu yüzden ayrı bir sahibin onayına bağlanır.",
+   "Birleştirmenin dağıtım olup olmadığını kurulan düzen belirler: `main`'e push'u dinleyen bir dağıtım işi varsa birleştirmek dağıtmaktır. Araya onay isteyen bir ortam konunca dağıtım ayrı bir karar olur.",
+   "Sıra notu: dört düşünce bugün tam metinde yok ya da eksik, bosluklar'daki düzeltmelerle girer: sonucun PR'ın commit'ine yazılması, yeniden koşturmanın tazelememesi, silinen testin yeşil vermesi, birleştirmenin dağıtım olabilmesi. Özet, düzeltilmiş metinden yazılsın."
+  ],
+  "ornek": "#41 `kdv` adını `kdvGosterimi` yapıyor, #42 `kdv`'yi okuyan bir satır ekliyor. İkisi de aynı eski `main`'e karşı yeşil. 11.00'de #41, 11.30'da #42 giriyor; Git çatışma görmüyor, `main`'in testi kırmızı. #42'nin kontrolünün sınadığı dosya ağacı 919ba76, `main`'de oluşan baeb685. Düzeltmeyi getiren #43'te ikisi aynı, çünkü o arada `main` kıpırdamadı. Kimlikler özette gerekmeyebilir; \"sınanan ağaç başka, oluşan ağaç başka\" yeter.",
+  "sinir": "Birleşimi önceden sınamak yalnız yazılmış testin sorduğunu kanıtlar; testi olmayan davranış yine kırılabilir. Korumanın dışından geçen yolları da kapatmaz: kısıtlar varsayılan olarak yöneticiye uygulanmaz, `main`'e başka yoldan ulaşan commit'ler PR'ı birleşmiş gösterir. Kontrol ile birleştirme arasında `main` hiç kıpırdamıyorsa gevşek kontrol zaten doğru birleşimi sınamıştır; o ekipte sıkı kontrol yeni kanıt getirmez, şansı kurala çevirir. Kuyruk ve zorunlu dağıtım onayı her planda yoktur.",
+  "sonrakine_birak": "Bir sürümün hangi commit olduğunu adın neden kanıtlamadığı, etiket ve geri dönüş GS 10'un. Takımlar, roller ve kimin hangi yoldan yazabildiği GS 11'in. Bu ayarların ruleset olarak yazılması, yönetici muafiyetinin nasıl daraltıldığı ve izlendiği GS 12'nin. Özet muafiyetin var olduğunu söylesin, nasıl kapatılacağını anlatmasın."
+ },
+ "engeller": [
+  "Başka oturumun işi, burada bulgu yazılmadı: GS 8'in reflog süresi ve bu yazının \"zorunlu onay bir insanın baktığını kanıtlar\" borcu. §29 ikisini de 23 Aralık 2026'da kapandı diye işaretliyor; bu yazıdaki düzeltme metinde ve düzeltme notunda görülüyor.",
+  "GitHub davranışları (sıkı kontrol, kuyruk, onayın düşmesi, kod sahibi onayı, atlanan ve bağımlı işin sonucu, ortam kapısı) bir test deposunda denenmedi; belgeden ve herkese açık depoların kimliksiz okunmasından doğrulandı. Dağıtım denemesi yerel bir post-receive kancasıyla canlandırıldı.",
+  "Kutudaki `gh api` komutları yetkili bir hesapla çalıştırılmadı; aynı uçlar kimliksiz okundu. `branches/main/protection` ucu kimliksiz 401 döndü.",
+  "vitejs/vite ölçümü bir haftalık 32 PR'ı kapsıyor ve depo squash ile birleştiriyor. Dalın geride olması, kontrolün eski birleşimi sınadığını tek başına kanıtlamaz; yalnız ne kadar sık olduğunu gösterir.",
+  "zsh bu makinede yok; açıklama satırı ve PIPESTATUS davranışı kılavuzdan okundu.",
+  "Belgede cümlesi bulunamayanlar: Copilot'un ya da bir iş akışının onayının kod sahibi şartını karşılayıp karşılamadığı, CODEOWNERS hatasının PR'da uyarı gösterip göstermediği, kuyruktayken onayın düşüp düşmediği."
+ ]
+}

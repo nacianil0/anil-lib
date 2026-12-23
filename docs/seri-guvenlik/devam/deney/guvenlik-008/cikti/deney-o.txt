@@ -1,0 +1,8 @@
+=== O1 silmeden önce b klonu
+b: origin/feature/fatura-pdf = ec788df
+a'nın HEAD günlüğünde: 1
+b'nin HEAD günlüğünde: 0
+b'de nesne: commit · uzak izleme kaydı: ec788df
+fetch --prune sonrası kayıt: yok · günlüğü: yok · nesne: commit
+dangling commit ec788df3e4ad18a6df8282c62110f6844e33f08d
+BITTI

@@ -1,0 +1,1212 @@
+{
+ "seri": "boun",
+ "sira": 29,
+ "slug": "senkronizasyon-kilit-semafor-ve-monitor",
+ "fikir": "Boş mu diye bakıp sonra giren kod eskimiş bir bilgiyle davranır; kilit, semafor ve koşul değişkeni aynı onarımı üç yerde yapar: bakmakla almak, saymakla azaltmak, koşula bakmakla uyumak arasındaki boşluğu kapatıp ikisini tek bölünmez adıma indirir.",
+ "gecersiz_kilan": "Ortak veriye kilidi almadan ulaşan tek bir kod yolu varsa ya da kilidi tutan onu hiç bırakmıyorsa verilen söz düşer; bölünmezlik ayrıca yalnız iki kişinin aynı anda girmesini önler, bekleyenin bir gün gireceğini tek başına sağlamaz.",
+ "soru": "Ortak veriye dokunan kodu aynı anda yalnız bir iş parçacığının çalıştırdığına nasıl güvenebilirsin ve sırasını bekleyen bu sırada ne yapmalı?",
+ "cevap": "Kilidin boş olduğuna bakmakla onu almayı donanıma tek bir işlem olarak yaptırırsın; aynı anda gelenlerden yalnız biri “boştu” cevabını alır. Bekleyen, kilidin bırakılmasına iki bağlam anahtarından az kaldıysa ve tutan başka işlemcide çalışıyorsa döner; değilse uyur. Uyumak da kilidi bırakmakla aynı adımda olmalıdır, yoksa uyandırma kaçar.",
+ "terimler": [
+  {
+   "terim": "ilerleme (progress)",
+   "is": "Kritik kesim boşken girmek isteyenlerden birinin eninde sonunda gireceğini söyler; kimin gireceğini söylemez.",
+   "kritik": true
+  },
+  {
+   "terim": "sınırlı bekleme (bounded waiting)",
+   "is": "Biri beklerken ötekilerin onu en çok kaç kez geçebileceğine sınır koyar; açlığı ancak ilerlemeyle birlikte önler.",
+   "kritik": true
+  },
+  {
+   "terim": "kilit (lock)",
+   "is": "Boş mu dolu mu olduğunu tutan ortak değişken; alan girer, almak isteyen ötekiler bırakılana kadar bekler.",
+   "kritik": true
+  },
+  {
+   "terim": "kilidin sahibi",
+   "is": "Kilidi alan iş parçacığı; bırakması gereken de odur. Yazı ilk yarıyı söylüyor, ikincisini söylemiyor.",
+   "kritik": true
+  },
+  {
+   "terim": "mutex",
+   "is": "POSIX'in kilit nesnesine verdiği ad.",
+   "kritik": false
+  },
+  {
+   "terim": "kaba taneli ve ince taneli kilitleme",
+   "is": "Bütün veriye tek kilit mi, her veriye ayrı kilit mi sorusunun iki cevabı; ince taneli olan daha çok işi aynı anda yürütür, ama birden çok kilit tutmayı gerektirir.",
+   "kritik": false
+  },
+  {
+   "terim": "dönerek bekleme (spin-waiting), meşgul bekleme",
+   "is": "Bekleyenin kilide tekrar tekrar bakması; işlemciyi bırakmadığı için beklemek de zaman harcar.",
+   "kritik": true
+  },
+  {
+   "terim": "test-and-set (atomik takas)",
+   "is": "Bir adresteki eski değeri okuyup yerine yenisini yazmayı donanıma tek işlem olarak yaptırır.",
+   "kritik": true
+  },
+  {
+   "terim": "dönen kilit (spin lock)",
+   "is": "test-and-set'i 0 cevabını alana kadar yineleyen kilit.",
+   "kritik": true
+  },
+  {
+   "terim": "karşılaştır-ve-değiştir (compare-and-swap)",
+   "is": "Adreste hâlâ beklediğin değer varsa yenisini yazar, yoksa yazmaz ve bunu sana bildirir.",
+   "kritik": true
+  },
+  {
+   "terim": "getir-ve-ekle (fetch-and-add)",
+   "is": "Bir sayıyı bölünmeden artırıp eski değerini verir; gelen herkese farklı numara dağıtmaya yarar.",
+   "kritik": false
+  },
+  {
+   "terim": "sıra kilidi (ticket lock)",
+   "is": "Gelene numara verip numara sırasıyla alan kilit; bekleyeni en çok N − 1 kişi geçebilir.",
+   "kritik": true
+  },
+  {
+   "terim": "yield",
+   "is": "İşlemciyi bırakıp hazır kuyruğuna dönmek; kilit hâlâ doluyken sıra yeniden gelebilir.",
+   "kritik": false
+  },
+  {
+   "terim": "park/unpark ve futex",
+   "is": "Bir iş parçacığını uyutan ve uyandıran işletim sistemi çağrıları; futex uyutmadan önce değerin hâlâ beklenen değer olduğuna bakar.",
+   "kritik": false
+  },
+  {
+   "terim": "iki fazlı kilit (two-phase lock)",
+   "is": "Önce kısa süre döner, kilit boşalmazsa uyur.",
+   "kritik": false
+  },
+  {
+   "terim": "uyandırma/bekleme yarışı",
+   "is": "Uyumaya karar vermekle uyumak arasına giren uyandırmanın kimseyi bulamaması.",
+   "kritik": true
+  },
+  {
+   "terim": "öncelik tersine dönmesi (priority inversion)",
+   "is": "Yüksek öncelikli işin, düşük önceliklinin tuttuğu kilit yüzünden ilgisi olmayan orta öncelikli bir işi beklemesi.",
+   "kritik": true
+  },
+  {
+   "terim": "öncelik kalıtımı (priority inheritance)",
+   "is": "Kilidi tutanın, onu bekleyenin yüksek önceliğini geçici olarak alması.",
+   "kritik": true
+  },
+  {
+   "terim": "semafor, P ve V",
+   "is": "Sıfırın altına inmeyen bir sayaç: P bir azaltır, azaltamıyorsa bekletir; V bir artırır ve bekleyen varsa birini geçirir.",
+   "kritik": true
+  },
+  {
+   "terim": "ikili semafor",
+   "is": "Değeri yalnız 0 ya da 1 olabilen semafor; kritik kesimi korumakta kullanılır. BOUN 30 bunu “genel semafor” ile karşılaştırıyor, o ad bu yazının gövdesinde geçmiyor.",
+   "kritik": true
+  },
+  {
+   "terim": "kısma (throttling)",
+   "is": "Bir bölgeye aynı anda girebilenlerin sayısını semaforun başlangıç değeriyle sınırlamak.",
+   "kritik": false
+  },
+  {
+   "terim": "koşul değişkeni (condition variable)",
+   "is": "Bir koşul sağlanana kadar uyumak isteyenlerin girdiği kuyruk; bekle kilidi bırakıp uyutur, uyanınca kilidi geri alır.",
+   "kritik": true
+  },
+  {
+   "terim": "kayıp uyandırma (lost wakeup)",
+   "is": "Bildirimin, beklemeye karar vermiş ama henüz uyumamış iş parçacığını kaçırması.",
+   "kritik": true
+  },
+  {
+   "terim": "Mesa ve Hoare semantiği",
+   "is": "Uyandırmanın yalnız bir ipucu mu (Mesa) yoksa uyananın hemen çalışacağı sözü mü (Hoare) olduğunu ayırır; Mesa'da koşula yeniden bakmak gerekir.",
+   "kritik": true
+  },
+  {
+   "terim": "monitör (monitor)",
+   "is": "Veriyi, kilidini ve koşul değişkenlerini tek yapıda toplar; kilidi programcı değil dil alıp bırakır.",
+   "kritik": true
+  }
+ ],
+ "dayandigi_terimler": [
+  {
+   "terim": "süreç, iş parçacığı",
+   "nerede": "BOUN 27"
+  },
+  {
+   "terim": "yarış koşulu, kritik kesim, karşılıklı dışlama, atomik (bölünmez)",
+   "nerede": "BOUN 27, “Paylaşılan verinin bedeli”"
+  },
+  {
+   "terim": "bağlam anahtarı; 6 mikrosaniye ve 1.200 çevrim",
+   "nerede": "BOUN 27, “Bağlam anahtarı ve gerçek maliyeti”"
+  },
+  {
+   "terim": "çalışan, hazır ve engellenmiş durumlar",
+   "nerede": "BOUN 27, durum makinesi. Bu yazı uyuyan iş parçacığını engellenmiş duruma hiç bağlamıyor"
+  },
+  {
+   "terim": "önkesme, zaman dilimi, round-robin, açlık, adalet",
+   "nerede": "BOUN 28"
+  },
+  {
+   "terim": "zamanlayıcı kesmesi, ayrıcalıklı komut, sistem çağrısı, çekirdek, güçlü yalıtım",
+   "nerede": "BOUN 26"
+  },
+  {
+   "terim": "korunan değişmez, durum, geçiş",
+   "nerede": "BOUN 19, “Değişmez ilkesi”"
+  },
+  {
+   "terim": "kısmi doğruluk ile sonlanma",
+   "nerede": "BOUN 19"
+  },
+  {
+   "terim": "arayüz ile temsil, kuyruk",
+   "nerede": "BOUN 10"
+  },
+  {
+   "terim": "işlemci çevrimi",
+   "nerede": "acilmamis (BOUN 27 tanımlamadan kullanıyor; BOUN 23'teki “çevrim” graf döngüsüdür, işlemci anlamı BOUN 37'de)"
+  },
+  {
+   "terim": "çekişme (contention)",
+   "nerede": "acilmamis (seride yalnız bu yazıda geçiyor)"
+  },
+  {
+   "terim": "kilitsiz veri yapısı",
+   "nerede": "acilmamis (açıklaması BOUN 31'de)"
+  },
+  {
+   "terim": "iş parçacığını beklemek (join)",
+   "nerede": "acilmamis (BOUN 27 anmıyor; BOUN 8'deki join başka bir şeydir)"
+  },
+  {
+   "terim": "kilitlenme",
+   "nerede": "acilmamis (önceki yazılarda yalnız adı geçiyor; tanımı BOUN 31'de)"
+  },
+  {
+   "terim": "C'de işaretçi yazımı (int *adres, &k->bayrak)",
+   "nerede": "acilmamis (işaretçi kavramı BOUN 10'da, C yazımı BOUN 38'de)"
+  },
+  {
+   "terim": "genel semafor",
+   "nerede": "acilmamis (yalnız kaynakçada geçiyor; BOUN 30 bilindiğini varsayıyor)"
+  },
+  {
+   "terim": "bellek sıralaması, engel komutu",
+   "nerede": "acilmamis (metinde de yok; BOUN 41 bilindiğini varsayarak soruyor)"
+  }
+ ],
+ "gonderme_yapanlar": [
+  {
+   "yazi": "BOUN 27 (Süreçler ve İş Parçacıkları)",
+   "ne_ariyor": "“Kritik kesim gereksinimleri, kilitler, semaforlar ve monitörler kendi makalelerinde açılacak” sözü ve kapanıştaki söz: değişmez dili, kilidin ne vadettiğini yazmanın yolu olacak.",
+   "korunacak_yer": "“Kilidin ne söz verdiği” ile “Problemin üç koşulu”. Değişmez cümlesi güçlenirken bölümün adı ve yeri kalsın."
+  },
+  {
+   "yazi": "BOUN 28 (CPU Zamanlama)",
+   "ne_ariyor": "Kapanışında sayılanlar: koşullar, donanımın verdiği tek komut, o komutla kurulan kilit, dönmek ile uyumak, semaforun tek sayıyla hem kilit hem sıralama aracı olması, kesmeleri kapatmanın çekirdeğin içinde geri dönmesi.",
+   "korunacak_yer": "Bölümlerin sırası, “Birinci deneme”nin çekirdek paragrafı, semaforun başlangıç değerleri."
+  },
+  {
+   "yazi": "BOUN 30 (Klasik Eşzamanlılık Problemleri)",
+   "ne_ariyor": "“Önceki makale üç ilkel verdi”; Mesa semantiği ve bildirimin ipucu olması; `bekle(bos, mutex)` ile `bildir(dolu)` yazımı; `P` ve `V`; ikili semafor ile genel semafor ayrımı.",
+   "korunacak_yer": "“Semafor” ve “Koşul değişkeni ve monitör” bölümleri. İşlem adları (`kilitle`, `birak`, `bekle`, `bildir`, `P`, `V`) ile parametre sırası değişmesin. “Genel semafor” adı gövdeye girsin."
+  },
+  {
+   "yazi": "BOUN 31 (Kilitlenme)",
+   "ne_ariyor": "İnce taneli kilitlemenin bedeli olarak bırakılan borç; karşılaştır-ve-değiştir'in “araya biri girdiyse başarısız” olması; öncelik kalıtımının tanımı.",
+   "korunacak_yer": "Kaba/ince taneli cümlesi, karşılaştır-ve-değiştir tanımı ve öncelik tersine dönmesi paragrafı. 31 kalıtım cümlesini neredeyse aynen kullanıyor."
+  },
+  {
+   "yazi": "BOUN 34 (Dosya Sistemleri ve Giriş/Çıkış)",
+   "ne_ariyor": "Kilidi bırakmakla uyumanın atomik olması gerektiği; yoksa kesmenin araya girip uyandırmayı kaybettirdiği.",
+   "korunacak_yer": "`bekle`nin kilidi neden aldığı ve kayıp uyandırma izi."
+  },
+  {
+   "yazi": "BOUN 35 (Koruma, Güvenlik)",
+   "ne_ariyor": "Kilidin korunan bir değişmez taahhüdü olduğu.",
+   "korunacak_yer": "“Kilidin ne söz verdiği” bölümündeki söz."
+  },
+  {
+   "yazi": "BOUN 39 (Veritabanları)",
+   "ne_ariyor": "Kilidin “korunan bir değişmez üzerine verilmiş söz” olarak tanımı; iki fazlı kilidin iki aşaması (önce dönmek, sonra uyumak), veritabanındaki iki fazlı kilitlemeyle karışmasın diye.",
+   "korunacak_yer": "Aynı bölüm ve iki fazlı kilidin adı ile iki aşaması."
+  },
+  {
+   "yazi": "BOUN 41 (Kapanış)",
+   "ne_ariyor": "Kilidin sahibi olup semaforun olmadığı; Peterson'ın donanım desteği olmadan neden çalıştığı ve bugün neden kullanılmadığı; Mesa'da beklemenin döngüde yapılması; öncelik tersine dönmesi.",
+   "korunacak_yer": "Mesa ve öncelik paragrafları kalsın. Sahiplik farkı ile Peterson bu yazıda hiç yok; 41 “her birinin cevabı serinin ilgili makalesinde var” dediği için burada karşılanmalı."
+  }
+ ],
+ "gondermeler": [
+  {
+   "hedef": "süreçler makalesi (BOUN 27)",
+   "ne_ariyor": "Paylaşılan sayacı artıran iki iş parçacığı, üç komut ve kaybolan artırma.",
+   "hedefte": "var",
+   "not": "50'den başlayan iki artırmanın 51 vermesi orada adım adım duruyor."
+  },
+  {
+   "hedef": "CPU zamanlama makalesi (BOUN 28)",
+   "ne_ariyor": "Kaybın neden kaçınılmaz olduğu: önkesmeli çizelgeleyici ve üç komutun ortasına gelen kesme.",
+   "hedefte": "kismen",
+   "not": "28 önkesmeyi anlatıyor; kesmenin üç komutun arasına girişi 27'de gösteriliyor, 28 bunu yalnız kapanışında anıyor. Gönderme 27'ye yapılmalı."
+  },
+  {
+   "hedef": "doğruluk makalesi (BOUN 19)",
+   "ne_ariyor": "Korunan değişmez dili ve onu her geçişte sınama yöntemi.",
+   "hedefte": "var",
+   "not": "Tanım, değişmezin doğru olduğu her durumdan çıkan geçişte korunmasını istiyor. Bu yazının seçtiği cümle o tanımı sağlamıyor (yüksek bulgu)."
+  },
+  {
+   "hedef": "veri yapıları makalesi (BOUN 10)",
+   "ne_ariyor": "Arayüz ile temsil ayrımı.",
+   "hedefte": "var",
+   "not": ""
+  },
+  {
+   "hedef": "işletim sistemi makalesi (BOUN 26)",
+   "ne_ariyor": "Güçlü yalıtım ve ayrıcalıklı komut.",
+   "hedefte": "var",
+   "not": ""
+  },
+  {
+   "hedef": "işletim sistemi makalesi (BOUN 26)",
+   "ne_ariyor": "“Kesmeleri kapatmak seçeneğini anıp bırakmıştık.”",
+   "hedefte": "kismen",
+   "not": "26 bunu yalnız ayrıcalıklı komutlar arasında sayıyor; eşzamanlılık için bir seçenek diye anmıyor. Cümle çıkabilir."
+  },
+  {
+   "hedef": "CPU zamanlama makalesi (BOUN 28)",
+   "ne_ariyor": "Dönen kilidin yaslandığı zamanlayıcı kesmesi güvencesi.",
+   "hedefte": "kismen",
+   "not": "Güvence 26'da, “Denetimi geri almak” bölümünde kuruluyor; 28 onu kullanıyor. İkisinden biri seçilecekse 26 doğru adres."
+  },
+  {
+   "hedef": "süreçler makalesi (BOUN 27)",
+   "ne_ariyor": "S := S + 1'in neden yetmediği: sayaç örneği.",
+   "hedefte": "var",
+   "not": ""
+  },
+  {
+   "hedef": "bu yazının kendisi: “birazdan göreceğimiz kilitlenme riski”",
+   "ne_ariyor": "İnce taneli kilitlemenin bedeli.",
+   "hedefte": "yok",
+   "not": "Bu yazıda görülmüyor; konu BOUN 31'de. 31 de buraya “bıraktığımız borç” diye dönüyor."
+  },
+  {
+   "hedef": "sıradaki makale (BOUN 30)",
+   "ne_ariyor": "Üretici-tüketici, okuyucu-yazar, yemek yiyen filozoflar; güvenlik ve canlılık adları.",
+   "hedefte": "var",
+   "not": ""
+  },
+  {
+   "hedef": "doğruluk makalesi (BOUN 19)",
+   "ne_ariyor": "Kısmi doğruluk ile sonlanma ayrımı.",
+   "hedefte": "var",
+   "not": "30 aynı bağı kendi girişinde yeniden kuruyor; burada anılması gerekmiyor."
+  },
+  {
+   "hedef": "kilitlenme (BOUN 31)",
+   "ne_ariyor": "Dört koşul, önleme ve kaçınma.",
+   "hedefte": "var",
+   "not": ""
+  }
+ ],
+ "bosluklar": [
+  {
+   "tur": "yanlis_iddia",
+   "onem": "yuksek",
+   "yer": "Donanımdan tek bir söz: test-and-set, ilk cümle; aynı iddia Şekil 1'in altyazısında ve ilk Sesli anlat kutusunda",
+   "alinti": "Bayrak çözümünün hatası mantıkta değil, bölünmezliktedir: \"oku\" ile \"yaz\" arasında bir boşluk var.",
+   "sorun": "Yetmeyen, okuma ve yazma değil, tek bir bayraktır. Karşılıklı dışlama iki kişi için yalnız sıradan okuma ve yazmayla da kurulur; bunu gösteren çözüm yazının kendi kaynağında duruyor. Okur “bölünmez komut yoksa kilit olmaz” diye öğreniyor. BOUN 41 ise Peterson'ın donanım desteği olmadan neden çalıştığını soruyor; serinin hiçbir yazısı bunu anlatmıyor. Donanım komutunun gerçek kazancı da görünmez kalıyor.",
+   "kanit": "EWD 123, 2.1 (https://www.cs.utexas.edu/~EWD/transcriptions/EWD01xx/EWD123.html): Dekker'in çözümü iki istek değişkeni ile bir sıra değişkeni kullanır; bölünmez sayılan yalnız tek tek okuma ve yazmalardır, ispatı da oradadır. OSTEP 28'deki “Dekker's and Peterson's Algorithms” kutusu kodu verir ve bugünkü donanımda gevşek bellek sırası yüzünden çalışmadığını söyler (https://pages.cs.wisc.edu/~remzi/OSTEP/threads-locks.pdf). Kendi taramam: Peterson'da erişilebilir 40 durumda ihlal yok, bekleyeni öteki en çok 1 kez geçiyor. Yazmaları geciktiren bir bellek modelinde 1.718 durumun 40'ı ihlal, engel komutuyla 148 durumda sıfır. İki gerçek işlemcide 6 milyon artırma: engelsiz Peterson dokuz koşuda 56–444 kayıp, sıralı erişimle dokuz koşuda sıfır.",
+   "oneri": "“Yetmeyen, tek bir bayraktır: bakmak iz bırakmaz, bu yüzden öteki de boş görebilir” denmeli. Ardından iki kişilik Peterson: `istiyorum[ben] = 1; sira = oteki; while (istiyorum[oteki] && sira == oteki) ; … istiyorum[ben] = 0;`. Gerekçesi: “İkisi birden girmek isterse `sira` tek bir değer tutar. Ona son yazan, önceliği ötekine vermiştir ve bekler.” Neden kullanılmadığı da söylensin: iki kişiliktir, bekleyen döner, işlemci okumayı yazmanın önüne alabildiği için engel komutu ister. Donanım komutunun kazancı burada yazılır: tek değişkenle, istediğin kadar iş parçacığı için, bakmakla almayı ayrılmaz yapar. Okurun öğrendiği şey değiştiği için revizyon işareti gerekir."
+  },
+  {
+   "tur": "sekil_kusuru",
+   "onem": "yuksek",
+   "yer": "Şekil 1'in altyazısı ve sağ paneli (kilit-merdiveni.svg)",
+   "alinti": "Şekil 1 — Sıradan okuma ve yazma yetmez; eksik olan tek şey bölünmezliktir",
+   "sorun": "Şeklin tek cümlelik dersi yanlış. Sağ paneldeki “bayrak (sıradan okuma/yazma): karşılıklı dışlamayı bile veremez” satırı da tek bayrağın kusurunu bütün okuma-yazma çözümlerine yüklüyor. Yalnız şekle bakan okur yanlışı ezberler.",
+   "kanit": "Önceki maddedeki kaynaklar ve tarama: iki istek bayrağı ile bir sıra değişkeni, sıradan okuma ve yazmayla 40 durumda sıfır ihlal veriyor.",
+   "oneri": "Altyazı: “Şekil 1 — Tek bayrakta ikisi de 0 görür; bakmakla almak tek adım olunca yalnız biri 0 görür”. Sağ paneldeki satır “tek bayrak: önce bak, sonra yaz” olsun. “Yükle/sakla” yazısı gövdedeki gibi “okuma/yazma”ya dönsün. Alt metin şekilden sonra yeniden yazılsın."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "yuksek",
+   "yer": "Kilidin ne söz verdiği, son paragraf; ispatın yapılması gereken yer “Doğruluğu iki durumla okunur” paragrafı",
+   "alinti": "Bir kilidin doğru olduğunu göstermek, bu değişmezin her olası geçişte korunduğunu göstermektir",
+   "sorun": "“En fazla bir iş parçacığı içeride” cümlesi tek başına korunan bir değişmez değildir. İki numara içerideyken bayrak 0 olsaydı cümle doğru kalırdı, ama bir sonraki adımda bir numara da girerdi. BOUN 19'daki yöntemi burada uygulamaya kalkan okur ilk geçişte takılır. Yazı ispatı hiç kurmadığı için bunu fark etmiyor: “iki durum” paragrafı komutun ne yaptığını anlatıyor, iki kişinin neden giremeyeceğini göstermiyor.",
+   "kanit": "Test-and-set modelinin düşünülebilen 18 durumunu denedim. “İçeride en fazla bir” 10 durumda doğru ve bu durumlardan çıkan 4 geçiş onu bozuyor. “Bayrak, içeridekilerin sayısına eşittir” 5 durumda doğru, hiçbir geçiş onu bozmuyor; bu 5 durum yazının “erişilebilir 5 durum” dediği kümenin ta kendisi. BOUN 19'un tanımı, P'nin doğru olduğu her durumdan çıkan geçişte P'nin korunmasını istiyor.",
+   "oneri": "Söz ilk bölümde kalsın, ispat test-and-set bölümünde güçlü cümleyle yapılsın: “Bayrak, içeridekilerin sayısına eşittir. Başta ikisi de 0'dır. Takas 0 döndürürse bayrak 0'dan 1'e çıkar, içeri bir kişi girer. 1 döndürürse ikisi de değişmez. Çıkan bayrağı 0 yapar, içeride kimse kalmaz. Bayrak en çok 1 olduğuna göre içeride en çok bir kişi vardır.” Aynı cümle tek bayrağın kusurunu da gösterir: iki numara 1'in üstüne 1 yazdığında bayrak 1, içeridekiler 2'dir. “En fazla bir” cümlesinin neden yetmediği bir örnekle söylensin; kâğıtta ispat yazacak okura asıl gereken budur."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "yuksek",
+   "yer": "Semafor: bir sayaç, iki işlem; “farkı yaratan” cümlesi ile “Bir ile başlat” maddesi ve ikinci kutu",
+   "alinti": "Semaforun gücü tek bir sayının üç farklı iş görmesindedir ve farkı yaratan yalnızca başlangıç değeridir",
+   "sorun": "Fark yalnız başlangıç değerinde değil, V'yi kimin çağırdığında da. Kilitte giren çıkar; sıralamada P'yi biri, V'yi öteki çağırır. Semafor bunu denetlemez, çünkü kimin aldığını tutmaz. “Semafor bir kilittir” cümlesi bu ayrımı siliyor; kutu “Semaforla kilit arasındaki fark nedir?” diye soruyor, cevabında sahiplik yok. Yazının öncelik kalıtımı anlatısı da sahibe dayanıyor: kilidi kimin tuttuğu bilinmiyorsa öncelik kime ödünç verilecek?",
+   "kanit": "Kendi taramam: 1 ile başlayan semaforda içeride olmayan biri fazladan bir V yapınca iki kişi içeride kalabiliyor (iki iş parçacığında 17 durumun 1'i, üçte 46 durumun 6'sı). Linux belgesi, semafor dışındaki bütün kilit türlerinde kilidi ancak alanın bırakabileceğini, sayan semaforun sahibi olmadığı için öncelik kalıtımı veremediğini yazıyor (https://docs.kernel.org/locking/locktypes.html). POSIX'te mutex'i sahibi olmayanın bırakması hatadır ya da davranışı tanımsızdır (https://man7.org/linux/man-pages/man3/pthread_mutex_lock.3p.html). Farkı seride yalnız BOUN 41 söylüyor.",
+   "oneri": "“Farkı, başlangıç değeri ile V'yi kimin çağırdığı yaratır” olsun. “Bir ile başlat”ın altına: “Semafor kilit gibi kullanılabilir, ama kilidin bildiği bir şeyi bilmez: kim aldı? İçeride olmayan biri yanlışlıkla V yaparsa sayaç yeniden 1 olur ve ikinci kişi girer. Kritik kesimi korumak için mutex, bir olayı haber vermek için semafor seç.” İkili semafor ayrıca Dijkstra'daki anlamıyla (değeri yalnız 0 ya da 1) tanımlansın; “genel semafor” adı da gövdeye girsin, BOUN 30 kullanıyor. Mars örneğindeki semafor, sahibi olan özel bir türdür; bir yan cümle bunu söylesin."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "yuksek",
+   "yer": "Mülakatta nasıl görünür (bölümün tamamı ve başlığı)",
+   "alinti": "Son halkada genellikle bir takas sorulur: dönmek mi uyumak mı, kaba taneli mi ince taneli mi.",
+   "sorun": "Bölüm, karşısında art arda soru soran biri olan bir sınavı anlatıyor. Yüksek lisansta sözlü kalktı; soruların “genellikle” nasıl geldiğinin de kaynağı yok. Konu yazılı sınavda yaşıyor, ama burada kâğıtta çözülecek bir problem ya da yazılacak bir ispat bulunmuyor.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026): bütün adaylar yazılı sınava giriyor; 12 sorunun 6'sı çözülüyor, 3'ü zorunlu programlama, işletim sistemleri ileri konular arasında. Sözlü yalnız doktorada, yazılıyı geçene (https://cmpe.bogazici.edu.tr/graduate/phd-program/). İki sayfada da örnek soru yok. Bölüm 248 sözcük: soru zinciri 40, altı hata 112, ölçü paragrafı 47, İngilizce listesi 49.",
+   "oneri": "Yaklaşık üçte ikisi konu bilgisi olarak yaşar, ama ait olduğu yerde ve nedeniyle: ilerleme ile sınırlı bekleme farkı üç koşulun tablosunda, tek işlemcide de bozulma izin yanında, dönmenin yeri sayılı karşılaştırmada, `while` koşul değişkeninde, semaforun öteki işleri semafor bölümünde. Soru zinciri ve İngilizce listesi çıksın. Yerlerini kâğıtta yapılacak üç iş alsın: (1) Beş tasarımdan her biri üç koşuldan hangisini bozar? Bozan izi yaz. (2) Test-and-set kilidinin değişmezini yaz ve üç geçişte koru. (3) 100 iş parçacığı, 10 ms dilim ve 6 µs bağlam anahtarıyla dönmenin, bırakmanın ve uyumanın bedelini hesapla (0,99 s; 594 µs; bekleyen başına 12 µs). Başlık bugünkü sınavı yanlış anlattığı için değişebilir; değişirse kayıt geçişi koşulsun."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Problemin üç koşulu, İlerleme",
+   "alinti": "dışarıda duran süreç kimseyi durduramaz, bekleyenler de \"önce sen, hayır önce sen\" diye sonsuza kadar takılamaz",
+   "sorun": "Üç koşul tanımlanıyor, ama ilerlemeyi bozan tek bir tasarım gösterilmiyor. Okur ilerlemenin neyi yasakladığını göremediği için onu sınırlı beklemeden ayıramıyor. Yazı ayrımı üç kez söylüyor, bir kez bile kanıtlamıyor.",
+   "kanit": "İki iş parçacığı için tasarımları tek tek taradım. Tek bayrak: dışlama bozulur, ilerleme var, geçilme sınırsız. Katı sıra (`while (sira != ben) ;`): dışlama var; sırası gelen girmek istemezse öteki sonsuza kadar bekler, ilerleme yok. İki istek bayrağı, sıra yok: dışlama var; ikisi de bayrağını kaldırıp ötekini bekler, ilerleme yok. Test-and-set: dışlama ve ilerleme var, geçilme sınırsız. Peterson ile sıra kilidi: üçü de var. EWD 123, 2.1 de çözüme aynı yoldan, önce katı sırayı sonra istek bayraklarını eleyerek varıyor (https://www.cs.utexas.edu/~EWD/transcriptions/EWD01xx/EWD123.html).",
+   "oneri": "Üç tanımın ya da merdivenin sonuna küçük bir tablo: tasarım, karşılıklı dışlama, ilerleme, sınırlı bekleme. Her “yok” için bir cümlelik iz. “Bu algoritma hangi koşulu bozar?” kâğıtta sorulabilecek en doğal sorudur ve tablo onu çözmeyi öğretir. Tanımlardaki “Dijkstra'nın kaçıncı maddesi” notları kalkarsa yer de açılır."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Problemin üç koşulu, Sınırlı bekleme",
+   "alinti": "her kararda aynı şanssız süreç dışarıda kalabilir. Sınırlı bekleme bunu, yani açlığı, yasaklar.",
+   "sorun": "Sınırlı bekleme tek başına açlığı önlemez. Hiç kimse giremiyorsa kimse kimseyi geçmemiştir; koşul sağlanır, herkes sonsuza kadar bekler.",
+   "kanit": "Yalnız istek bayraklarıyla kurulan tasarımın taraması: bekleyeni geçen hiç yok (üst sınır 0), ama ikisinin de beklediği ve çıkışı olmayan bir durum erişilebilir.",
+   "oneri": "“İlerlemeyle birlikte açlığı önler: içeri mutlaka biri girer, seni de en çok belli sayıda kişi geçer.” Son bölümdeki “sınırlı bekleme her bekleyenin sırası geleceğini” sözü yaşayacaksa aynı koşula bağlansın."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Problemin üç koşulu, son paragraf",
+   "alinti": "üç eksen kullanılır ve bu eksenler yukarıdaki koşulların mühendislik karşılığıdır",
+   "sorun": "Karşılık tutmuyor: başarım üç koşulun hiçbiri değil, ilerleme de eksenlerin içinde yok. “Üç koşul, üç eksen” diye eşleyen okur ilerlemeyi başarım sanır.",
+   "kanit": "OSTEP 28.4 (https://pages.cs.wisc.edu/~remzi/OSTEP/threads-locks.pdf) ölçütleri karşılıklı dışlama, adalet ve başarım diye sayıyor; ilerleme diye bir ölçüt yok. Üç koşul ise Silberschatz'ın 6.2 bölümünden; resmî slaytlar üçünü bu adlarla tanımlıyor (https://www.os-book.com/OS10/slide-dir/PPTX-dir/ch6.pptx).",
+   "oneri": "“Koşullar kilidin ne söz verdiğini, başarım bunun kaça mal olduğunu sorar” diye ayrılsın. Başarım sorusu (çekişme yokken, tek işlemcide, çok işlemcide) “Dönmek mi, uyumak mı?” bölümünün başına taşınabilir; orada ölçülüyor."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Problemin üç koşulu, Dijkstra'nın ikinci maddesi",
+   "alinti": "kritik kesiminin iyice dışında duran bir süreci durdurmak ötekilerin özgürlüğünü hiçbir biçimde kısıtlamasın",
+   "sorun": "Koşulun öteki yüzü hiç yazılmıyor: içeride duran biri herkesi durdurur. Kesimin içinde sonsuz dönen ya da hata verip çıkan kod kilidi hiç bırakmaz; o zaman ne ilerleme kalır ne sınırlı bekleme. İçeride uzun bir okumayı bekleyen de herkesi o süre bekletir. Yazı, kilidin sözünün hangi durumda düştüğünü hiçbir yerde söylemiyor.",
+   "kanit": "EWD 123 durmayı yalnız kesimin iyice dışında serbest bırakıyor (https://www.cs.utexas.edu/~EWD/transcriptions/EWD01xx/EWD123.html). Python'da denedim: kilidi alıp içeride hata veren iş parçacığından sonra ikincisi 1 saniye bekledi ve kilidi alamadı; aynı kod `with` ile yazılınca hata yine oluştu, kilit bırakıldı ve ikincisi hemen girdi. Sıra kilidindeki N − 1 sınırı da öndekilerin kilidi bıraktığını varsayıyor.",
+   "oneri": "Bir paragraf: “Kilit, içeri girenin çıkacağına güvenir. Hata verip çıkan ya da hiç bitmeyen kod kilidi bırakmaz, ötekiler sonsuza kadar bekler. Bu yüzden kritik kesim kısa tutulur, içinde uzun bekleyiş yapılmaz ve `birak` her çıkış yolunda çalışır; Python'daki `with`, Java'daki `finally` bunun içindir.” Yazılımcı okurun işinde en çok kullanacağı cümle bu olur."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Kilit bir değişkendir, son paragraf",
+   "alinti": "Her paylaşılan veri parçasına bir kilit eşlenir ve o veriye erişen her kod yolu eşlenmiş kilidi tutar",
+   "sorun": "Kilidin sözünün en kolay bozulduğu yer burası; yazı onu “kültürel kural” deyip geçiyor ve bozulunca ne olduğunu göstermiyor. Kilit veriye erişimi engellemez, yalnız aynı kilidi isteyenleri bekletir. Neyin korunduğu da eksik: verinin, içeride geçici olarak bozulabilen ama çıkarken yeniden doğru olması gereken kuralı.",
+   "kanit": "İki işlemcide 6 milyon artırma: iki yol da kilit alınca altı koşuda kayıp sıfır; yollardan biri kilidi almayınca altı koşuda 195.902 ile 675.408 arasında artırma kayboldu. xv6 kitabı 6.1, kilidi verinin değişmezlerini koruyan araç olarak anlatıyor: değişmez içeride bozulabilir, bırakılmadan önce onarılır (https://pdos.csail.mit.edu/6.828/2024/xv6/book-riscv-rev4.pdf).",
+   "oneri": "Kural nedeniyle yazılsın: “Kilit veriyi kilitlemez; yalnız aynı kilidi isteyenleri bekletir. Sayacı kilitsiz artıran tek bir satır, kilitle yazılmış bütün kodun güvencesini bozar.” BOUN 35 ile 39 kilidi “korunan bir değişmez üzerine verilmiş söz” diye anıyor; bu sözün anlamı burada kurulsun: kilit boşken verinin kuralı doğrudur."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Birinci deneme: kesmeleri kapatmak, son paragraf; çelişen cümle ilk Sesli anlat kutusunda",
+   "alinti": "Sıralama da önemlidir: kesmeler bayrak kurulmadan önce kapatılmalıdır, yoksa kilidin tutulduğu ama kesmelerin açık olduğu kısa bir pencere kalır",
+   "sorun": "“Bayrak” bir sonraki bölümde tanıtılıyor; okur burada neyin kurulduğunu bilemez. Asıl eksik ise şu: çekirdekte kesmeleri kapatmak kilidin yerine geçmez, yanına gelir. Kapatmak yalnız bu işlemcideki işleyiciyi dışarıda tutar, öteki işlemcileri bayrak bekletir. Kutu “yalnızca tek işlemcide ve yalnızca çekirdeğin içinde geçerli” diyerek çok işlemcili xv6 örneğiyle çelişiyor.",
+   "kanit": "xv6 kitabı 6.6 ve kaynak kod (https://raw.githubusercontent.com/mit-pdos/xv6-riscv/riscv/kernel/spinlock.c): `acquire` önce `push_off()` ile bu işlemcinin kesmelerini kapatıyor, sonra bayrağı atomik takasla alıyor. xv6 çok işlemcide çalışıyor.",
+   "oneri": "Bir cümle eklensin: “Çekirdek ikisini birden kullanır: kesmeleri kapatmak kendi işlemcisindeki işleyiciyi, birazdan kuracağımız bayrak öteki işlemcileri durdurur.” Kapatma sırası da bu cümleden sonra anlaşılır; istenirse test-and-set bölümünün sonuna taşınabilir."
+  },
+  {
+   "tur": "sekil_kusuru",
+   "onem": "orta",
+   "yer": "İkinci deneme: bir bayrak, 3. paragraf ve Şekil 1'in son satırı",
+   "alinti": "İki sayı bu yüzden farklı incelikte sayılmıştır ve birbirine oranlanmamalıdır; karşılaştırılacak olan ihlalin varlığıdır.",
+   "sorun": "Metin “oranlama” diyor, şekil 57 ile 5'i aynı satırda yan yana veriyor. 5'in küçüklüğü yöntemden değil, modelin kaba kurulmasından geliyor. Uyarının kendisi, düzeltilebilecek bir seçimi okura yüklüyor.",
+   "kanit": "Yazının modelini yeniden kurdum, 57 ve 5 aynen çıktı; 57 durumun tam 1'i ihlal. Aynı incelikte sayınca (komut tek adım, sınama ve çıkış ayrı) test-and-set 23 durum, 0 ihlal veriyor. Bayrakta okumayla sınama birleştirilince 24 durum ve ihlal yine var.",
+   "oneri": "İki model aynı incelikte anlatılsın: “Tek bayrakta 57 durumun birinde ikisi de içeride. Aynı ayrıntıyla kurulan test-and-set'te 23 durumun hiçbirinde değil.” Oranlama uyarısı ve model tarifinin yarısı böylece kalkar. Şeklin son satırı da bu sayılara dönsün."
+  },
+  {
+   "tur": "kod_kusuru",
+   "onem": "orta",
+   "yer": "Donanımdan tek bir söz: test-and-set, kod parçası",
+   "alinti": "return eski; // üç adım tek, bölünmez komuttur",
+   "sorun": "Böyle yazılan bir C işlevi bölünmez değildir; yorum tersini söylüyor. Kodu alıp çalıştıran okur bozuk bir kilit elde eder. `kilit_t`nin ne olduğu ve bayrağın 0 ile başlaması da yok.",
+   "kanit": "Aynı üç adımı sıradan bir işlev olarak iki işlemcide çalıştırdım: 6 milyon artırmada, dokuz koşuda 246 ile 26.471 arasında kayıp; koşuların çoğunda ayrıca bırakanın yazdığı 0, ötekinin yazdığı 1'in altında kaldığı için kilit dolu kaldı ve bir iş parçacığı dönüp durdu. Tek bölünmez takasla dokuz koşuda kayıp sıfır. OSTEP 28.7 bu C parçasını, donanım komutunun ne yaptığını anlatmak için veriyor (https://pages.cs.wisc.edu/~remzi/OSTEP/threads-locks.pdf). xv6 `__atomic_exchange_n` kullanıyor (https://raw.githubusercontent.com/mit-pdos/xv6-riscv/riscv/kernel/spinlock.c). Makinede C derleyicisi yok; deneme Node'un iş parçacıkları ve ortak belleğiyle yapıldı.",
+   "oneri": "Yorum: “Donanım bu üç adımı tek işlem olarak yapar. C'de böyle yazdığın işlev ise bölünebilir; gerçek kodda derleyicinin `__atomic_exchange_n` gibi bir işlevi kullanılır.” Yapı ve başlangıç bir satırda verilsin: `typedef struct { int bayrak; } kilit_t; kilit_t k = {0};`."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Donanımdan tek bir söz: test-and-set, “Doğruluğu iki durumla okunur” paragrafının sonu",
+   "alinti": "Testi ve atamayı tek bir bölünmez işlem yapmak, karşılıklı dışlamayı sağlamaya yeter.",
+   "sorun": "Kilit sayacı korumak içindir; sayaca dokunan komutların kilidin dışına kaymaması da gerekir. İşlemci ve derleyici bellek erişimlerinin sırasını değiştirebilir. Yazı bundan hiç söz etmiyor, `birak` da düz bir atama. BOUN 41 okurun bunu bildiğini varsayıyor.",
+   "kanit": "xv6 kitabı 6.7: kilidi alan ve bırakan kod, derleyicinin ve donanımın sıralama değişikliğine karşı engel taşır; bugünkü kod alırken ACQUIRE, bırakırken RELEASE yazıyor (https://raw.githubusercontent.com/mit-pdos/xv6-riscv/riscv/kernel/spinlock.c). GCC belgesi de `__sync_lock_test_and_set`i alma engeli, `__sync_lock_release`i bırakma engeli sayıyor (https://gcc.gnu.org/onlinedocs/gcc/_005f_005fsync-Builtins.html).",
+   "oneri": "Bir iki cümle yeter: “Gerçek kilit komutu bir söz daha verir: kilidi aldıktan sonra yazdıkların, kilidi senden sonra alana görünür. Bu söz olmasa işlemci ya da derleyici sayacın yazılmasını kilit bırakıldıktan sonraya kaydırabilirdi.” Peterson'ın bugün engelsiz çalışmaması da aynı nedene bağlanır."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Donanımdan tek bir söz: test-and-set, son paragraf",
+   "alinti": "test-and-set'ten daha güçlüdür ve kilitsiz veri yapılarının temelidir",
+   "sorun": "“Daha güçlü” sözünün anlamı verilmiyor. Basit bir kilit kurarken ikisi aynı işi görür; fark, karşılaştır-ve-değiştir'in yalnız gördüğün değer hâlâ yerindeyse yazmasıdır. BOUN 31 bu komutla kilitsiz artırma kuruyor ve burada öğrenildiğini varsayıyor.",
+   "kanit": "OSTEP 28.9: dönen kilitte iki komut aynı davranır, güç başka yerde ortaya çıkar. Herlihy 1991 (https://cs.brown.edu/~mph/Herlihy91/p124-herlihy.pdf): test-and-set ile getir-ve-ekle beklemeden anlaşmayı en çok iki süreç için sağlayabilir, karşılaştır-ve-değiştir için böyle bir sınır yok. BOUN 31: “araya biri girdiyse başarısız olur ve döngü tekrar dener.”",
+   "oneri": "Elde duran sayaçla: “Test-and-set her durumda yazar. Karşılaştır-ve-değiştir ise 50 okuyup 51 yazmak istediğinde önce adreste hâlâ 50 olup olmadığına bakar. Değilse yazmaz, sen de yeniden okuyup denersin.” Kilitsiz yapıların ayrıntısı BOUN 31'de kalsın."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Donanımdan tek bir söz: test-and-set, sıra kilidi",
+   "alinti": "Gelen iş parçacığı getir-ve-ekle ile kendine bir bilet alır ve sırası gelene kadar bekler; bırakan, sıradaki numarayı bir artırır.",
+   "sorun": "Yazıda üç koşulu birden sağlayan tek tasarım bu; ne kodu ne izi var, sınırın kaç olduğu da yazmıyor. “Mutlaka girersin” sözü, öndekilerin her birinin kilidi bırakmasına bağlı.",
+   "kanit": "Taradım: 2, 3 ve 4 iş parçacığında 54, 248 ve 1.290 durum; ihlal yok, bekleyeni geçenlerin sayısı en çok 1, 2 ve 3, yani N − 1. Basit dönen kilitte böyle bir sınır yok: aynı iş parçacığı bırakıp istediği kadar yeniden girebiliyor.",
+   "oneri": "İki satır kod ve üç kişilik iz: “Biletler 0, 1 ve 2; sıra 0'da. Birinci çıkınca sıra 1 olur. Hemen geri gelirse 3 numarayı alır, kimsenin önüne geçemez.” Sonuç: “Seni en çok N − 1 kişi geçer, yeter ki her biri kilidi bıraksın.”"
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Dönmek mi, uyumak mı?, üç seçenek",
+   "alinti": "yüz iş parçacığı varsa doksan dokuz bağlam anahtarı ödersin ve açlık hâlâ mümkündür",
+   "sorun": "Doksan dokuzun nereden geldiği de açlığın neden sürdüğü de yazmıyor. `yield` çağıran uyumaz; hazır kuyruğuna döner, sıra ona kilit hâlâ doluyken yine gelir. Sayı da ancak kilidi tutan içerideyken önkesilmişse ve iş parçacıkları sırayla çalıştırılıyorsa çıkar.",
+   "kanit": "OSTEP 28.13: `yield` iş parçacığını çalışan durumdan hazır duruma alır; 99 örneği önkesilmiş bir sahip ve round-robin varsayar (https://pages.cs.wisc.edu/~remzi/OSTEP/threads-locks.pdf). Serinin kendi sayılarıyla (BOUN 28: 10 ms dilim, BOUN 27: 6 µs anahtar): dönmek 99 × 10 ms = 0,99 s, bırakmak 99 × 6 µs = 594 µs, uyumak bekleyen başına 2 × 6 µs = 12 µs. Yazı “engellenmiş” sözünü hiç kullanmıyor.",
+   "oneri": "Üç seçenek BOUN 27'nin üç durumuna bağlansın: dönen çalışandır, bırakan hazırdır, uyuyan engellenmiştir. Hazır olana sıra yine gelir ve boşa harcanır; engellenmişe, kilit bırakılana kadar hiç gelmez. Yanına üç satırlık bedel tablosu konsun: 0,99 s, 594 µs, bekleyen başına 12 µs. Kullanılan dilim ve anahtar süresi yazılsın."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Dönmek mi, uyumak mı?, Kuyrukta uyu",
+   "alinti": "kilit kendi bekleyen kuyruğunu tutar, giremeyen iş parçacığı kuyruğa eklenip uyutulur, bırakan onu uyandırır",
+   "sorun": "Kuyruk da ortak veridir; onu kimin koruduğu söylenmiyor. Okur uyuyan kilidin dönen kilidin yerine geçtiğini sanıyor. Gerçekte kuyruğu, birkaç komut süren küçük bir dönen kilit korur; uyuyan kilit test-and-set'in üstünde durur.",
+   "kanit": "OSTEP 28.14'teki kod bayrağı ve kuyruğu `guard` adlı bir test-and-set kilidiyle koruyor ve dönmenin bütünüyle kalkmadığını, yalnız kısaldığını söylüyor (https://pages.cs.wisc.edu/~remzi/OSTEP/threads-locks.pdf). xv6 kitabı 6.8: uyuyan kilidin alanlarını bir dönen kilit koruyor (https://pdos.csail.mit.edu/6.828/2024/xv6/book-riscv-rev4.pdf).",
+   "oneri": "“Kuyruk da ortak veridir. Onu, yalnız ekleme ve çıkarma sürerken tutulan küçük bir dönen kilit korur; uzun bekleyiş ise uykuda geçer.” Dönmenin neden hep yanlış olmadığının en iyi örneği de bu olur."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Dönmek mi, uyumak mı?, üç seçenek; aynı söz Şekil 2'de “israf da açlık da biter”",
+   "alinti": "Üçüncüsü hem israfı hem açlığı çözer, ama işletim sisteminden destek ister",
+   "sorun": "Açlığı bitiren uyumak değil, kilidin bırakılırken doğrudan kuyruğun başındakine verilmesidir. Uyandırılan kişi kilidi yeniden yarışarak alıyorsa araya giren biri onu her seferinde geçebilir. İsraf da sıfırlanmaz: her bekleyiş iki bağlam anahtarı, bir de kuyruğu koruyan kilitte kısa bir dönüş ister.",
+   "kanit": "Kendi taramam (kuyruğa girmiş birinin sonsuza kadar geçilebildiği döngü): kilit doğrudan devredilirse yok (iki iş parçacığında 46, üçte 242 durum); uyandırılan yeniden yarışırsa ikisinde de var (42 ve 245 durum). OSTEP 28.14 de açlığın önlenmesini, kilidin arada boşa çıkmadan sıradakine geçmesine bağlıyor (https://pages.cs.wisc.edu/~remzi/OSTEP/threads-locks.pdf).",
+   "oneri": "“Uyumak israfı bekleyen başına iki bağlam anahtarına indirir. Bırakan, kilidi boşaltmadan sıradakine verirse onu kimse geçemez; açlık böyle biter.” Şekil 2'deki satır da buna göre değişsin."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Dönmek mi, uyumak mı?, uyandırma/bekleme yarışı",
+   "alinti": "\"uyumak üzereyim\" diyebilmek ya da kilit bırakma ile kuyruğa girmeyi atomik yapmak",
+   "sorun": "İkinci çözüm yarışı kapatmıyor. Kuyruğa girmekle kilidi bırakmak tek adım olsa bile uyandırma, bırakmakla uyumak arasına girebilir. Birleşmesi gereken, bırakmak ile uyumak. Bu cümleyi uygulayan okur, yazının az önce anlattığı hatayı yeniden kurar.",
+   "kanit": "OSTEP 28.14'ün sonundaki öteki çözümde çekirdek, koruyan kilidi bırakmakla iş parçacığını çalışanlardan çıkarmayı tek adımda yapıyor (https://pages.cs.wisc.edu/~remzi/OSTEP/threads-locks.pdf). Kendi taramam, iki iş parçacığı: kuyruğa girme ile bırakma birleşince 72 durumun 24'ünden çıkış yok; bırakma ile uyuma birleşince 46 durumda takılma yok; “uyumak üzereyim” sözüyle de 66 durumda yok.",
+   "oneri": "“…ya da kilidi bırakmakla uyumayı çekirdeğe tek adımda yaptırmak”. Bu, `bekle`nin yaptığının aynısıdır; koşul değişkeni bölümü buraya bağlansın."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Dönmek mi, uyumak mı? (uyandırma/bekleme yarışı) ile Koşul değişkeni ve monitör (kayıp uyandırma)",
+   "alinti": "Bu yarışın adı uyandırma/bekleme yarışıdır ve çözümü çekirdekten ek bir söz istemektir",
+   "sorun": "Yazının asıl fikri üç kez görünüyor, bir kez bile söylenmiyor. Bayrakta bakmakla almak, uyuyan kilitte kuyruğa girmekle uyumak, koşul değişkeninde koşula bakmakla uyumak arasında aynı boşluk var. Yazı ikincisini “uyuyan kilitlerin tuzağı”, üçüncüsünü “kayıp uyandırma” diye ayrı olaylar gibi anlatıyor; okur üç şey ezberliyor.",
+   "kanit": "Dijkstra semaforun gerekçesini tam böyle veriyor (EWD 123, 3.2): bir değere bakmak ötekiler için iz bırakmaz; baktığın değer, sen ona göre davranmadan değişebilir (https://www.cs.utexas.edu/~EWD/transcriptions/EWD01xx/EWD123.html). xv6 kitabı 7.5 kayıp uyandırmayı aynı üç adımda kuruyor: kilitsiz bakma, kilidi tutarken uyuma, bırakmayla uyumayı birleştirme (https://pdos.csail.mit.edu/6.828/2024/xv6/book-riscv-rev4.pdf).",
+   "oneri": "Bayrak izinden sonra bir kez söylensin: “Önce bakıp sonra davranan her kod, arada gördüğünün değişmediğini varsayar.” Uyuyan kilitte ve koşul değişkeninde “aynı boşluk, bu kez uyumadan önce” diye geri gelsin. İki anlatım birbirini kısaltır ve yazı tek bir fikrin çevresinde toplanır."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Dönmek mi, uyumak mı?, işletim sistemi desteği",
+   "alinti": "Solaris'te park() ve unpark() çağrıları, Linux'ta futex",
+   "sorun": "futex yalnız adıyla geçiyor. Oysa bir sonraki paragraftaki yarışı kapatan çağrı odur: uyutmadan önce değerin hâlâ beklenen değer olduğuna bakar. İki paragraf yan yana duruyor, bağ kurulmuyor.",
+   "kanit": "futex(2): adresteki değer beklenenden farklıysa çağrı uyutmadan döner; okuma, karşılaştırma ve uyutma tek işlemdir (https://man7.org/linux/man-pages/man2/futex.2.html). Node'daki karşılığı olan `Atomics.wait` ile kurduğum uyuyan kilit, sekiz iş parçacığının 800.000 girişinde üç koşuda da ne kayıp verdi ne takıldı.",
+   "oneri": "Yarış anlatıldıktan sonra: “Linux'un futex'i ‘değer hâlâ 1 ise beni uyut’ der. Kilit bu arada bırakıldıysa değer değişmiştir ve çağrı uyutmadan döner.” Bakmakla uyumak böylece tek adım olur."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Dönmek mi, uyumak mı?, iki fazlı kilit; aynı söz Şekil 2'de ve ilk kutuda",
+   "alinti": "Gerçek kilitler ikisini birleştirir: iki fazlı kilit (two-phase lock) önce kısa bir süre döner",
+   "sorun": "Kimi kilit döner, kimi dönmez. “Kısa bir süre”nin ne kadar olduğu da yazmıyor; oysa bu sürenin bir hesabı var.",
+   "kanit": "glibc'nin olağan mutex'i dönmez: kilidi alamazsa çekirdekte bekler. Yalnız `PTHREAD_MUTEX_ADAPTIVE_NP` türü döner (https://raw.githubusercontent.com/bminor/glibc/master/nptl/pthread_mutex_lock.c). Linux çekirdeğinin mutex'i, sahibi çalıştığı sürece döner, sonra uyur (https://docs.kernel.org/locking/mutex-design.html). OSTEP 28.16 da Linux'taki kilidin yalnız bir kez döndüğünü söylüyor. Hesabım: uyumanın bedeli 12 µs iken dönme sınırı 3, 6, 12, 24 ve 60 µs seçilirse en kötü durumda, en iyi seçimin sırasıyla 5, 3, 2, 3 ve 6 katı ödeniyor.",
+   "oneri": "“Bazı kilitler ikisini birleştirir: Linux çekirdeğinin mutex'i, kilidi tutan çalıştığı sürece döner, sonra uyur. C kitaplığının olağan mutex'i ise dönmeden uyur.” Sürenin gerekçesi de gelsin: “Uyumanın bedeli kadar dönüp hâlâ alamadıysan uyu. En kötü durumda iki bedeli de ödersin, yani en iyi seçimin iki katını.”"
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Dönmek mi, uyumak mı?, öncelik tersine dönmesi",
+   "alinti": "düşük öncelikli olan hiç çalışamaz ve kilidi bırakamaz; sistem donar",
+   "sorun": "Tek işlemci koşulu yazmıyor. İkinci bir işlemci varsa düşük öncelikli orada çalışıp kilidi bırakabilir. Üç iş parçacıklı biçim de aynı koşula dayanıyor.",
+   "kanit": "OSTEP 28'in kutusu, çizelgeleyicinin yalnız yüksek öncelikli olanı çalıştırdığı bir makineyi varsayıyor. Mars aracında tek işlemci vardı; Reeves donanımı anlatırken bunu söylüyor (https://pages.cs.wisc.edu/~remzi/OSTEP/Citations/mars.html).",
+   "oneri": "“Tek işlemcide” eklensin. Üç iş parçacıklı biçim için iki satırlık zaman çizelgesi (düşük kilidi alır, yüksek uyur, orta çalışır) cümleyi okumayı kolaylaştırır."
+  },
+  {
+   "tur": "dil",
+   "onem": "orta",
+   "yer": "Birinci deneme; Dönmek mi, uyumak mı?; Semafor; Mülakatta nasıl görünür",
+   "alinti": "başka bir çekirdekte koşan iş parçacığı senin kapattığın kesmelerden etkilenmez ve kritik kesime rahatça girer",
+   "sorun": "“Çekirdek” üç anlama geliyor: işlemci çekirdeği (üç yerde), işletim sisteminin çekirdeği (“bitirdiğini kaçıran bir çekirdek”, “çekirdeğin kendi içi”) ve “temel” (“çekirdek deseni budur”). İlk ikisi aynı paragrafta yan yana. Şekil 2'deki “çekirdek gerekmez” de iki türlü okunuyor.",
+   "kanit": "Gövdede sayıldı: sözcük 13 kez geçiyor, 3'ü donanım, 1'i “temel”. BOUN 26 çekirdeği işletim sisteminin parçası olarak tanımlıyor ve seri bu anlamı kullanıyor.",
+   "oneri": "Donanım için her yerde “işlemci”: “başka bir işlemcide çalışan iş parçacığı”. “Çekirdek deseni” yerine “temel deseni”. Şekilde “sistem çağrısı yok” yeter."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Koşul değişkeni ve monitör, “Doğru çözüm” paragrafı",
+   "alinti": "Doğru çözüm, iki şeyi tek bir bölünmez adımda yapmaktır: çağıranı uyuyanlar kuyruğuna yaz, sonra kilidi bırak.",
+   "sorun": "İki yanlış tasarımdan doğrusuna atlanıyor. Okurun aklına ilk gelecek olan ortada kalıyor: kilidi bırak, sonra uyu. Onun da kırıldığı görülmeden “bölünmez” sözünün neyi istediği anlaşılmıyor. Cümle de çelişik: tek adım denip “sonra” ile iki adım sayılıyor.",
+   "kanit": "Taradım: kilitsiz bakma 11 durumda 1 takılma; kilidi tutarken uyuma 11'de 1; bırakıp sonra uyuma 20'de 1. Son iz: bekleyen bakar ve kilidi bırakır; öteki koşulu sağlar, bildirir, çıkar; bekleyen uyur. Kilit elindeyken kuyruğa yazılıp sonra bırakınca 19 durumda takılma yok. POSIX “bölünmez”i bildirenin gözünden tanımlıyor: kilidi senden sonra alıp bildiren biri seni uyumuş sayar (https://man7.org/linux/man-pages/man3/pthread_cond_wait.3p.html).",
+   "oneri": "Üçüncü yanlış tasarım izle eklensin, ardından “bölünmez” bildirenin gözünden yazılsın: “Kilidi bıraktığın anda adın kuyrukta olmalı. Bildirecek olan kilidi ancak ondan sonra alabilir, aldığında da seni kuyrukta bulur.”"
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "orta",
+   "yer": "Semafor (“Sıfır ile başlat”) ve Koşul değişkeni ve monitör",
+   "alinti": "bekleyen P çağırır ve sıfırda takılır; bitiren V çağırır ve onu serbest bırakır",
+   "sorun": "Yalnız bekleyenin önce geldiği sıra anlatılıyor. Asıl kazanç öteki sırada: biten önce V yaparsa sayaç 1 olur, sonra gelen P hiç beklemeden geçer. Semafor olayı hatırlar, koşul değişkeni hatırlamaz. Bu söylenmediği için okur koşul değişkeninin yanında ayrı bir durum değişkeni gerektiğini hiç öğrenmiyor.",
+   "kanit": "OSTEP 31.3 iki sırayı da ayrı izle gösteriyor (https://pages.cs.wisc.edu/~remzi/OSTEP/threads-sema.pdf). OSTEP 30.1, durum değişkeni olmadan yazılan beklemenin, çocuk önce biterse sonsuza kadar sürdüğünü gösteriyor (https://pages.cs.wisc.edu/~remzi/OSTEP/threads-cv.pdf). Kendi taramam: durum değişkensiz koşul değişkeni 14 durumda 1 takılma; 0 ile başlayan semafor iki sırada da takılmıyor.",
+   "oneri": "İki sıra da yazılsın. Koşul değişkenine şu eklensin: “Koşul değişkeni koşulu tutmaz, bekleyenleri tutar. Kimse beklemezken gelen bildirim kaybolur. Bu yüzden ‘bitti mi’ bilgisi, kilidin koruduğu ayrı bir değişkende durur ve uyumadan önce ona bakılır.” Kutunun yerine üç satırlık karşılaştırma tablosu gelebilir: sahibi var mı, olayı hatırlar mı, neyi bekletir."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Koşul değişkeni ve monitör, ilk paragraf",
+   "alinti": "İki işlemi vardır — bekle() çağıran uyur, bildir() bekleyenlerden birini uyandırır.",
+   "sorun": "Test-and-set'in kodu var, koşul değişkeninin tek satır kullanımı yok. `while` kuralı, kilidin nerede alınıp bırakıldığı ve durum değişkeni koda bakmadan havada kalıyor.",
+   "kanit": "Semaforu bir sayaç, bir kilit ve bir koşul değişkeniyle kurup taradım: `while` ile sayaç hiç negatif olmuyor; `if` ile iki P ve bir V çağrısında 64 durumun 3'ünde negatife iniyor. Aynı kod Python'un `Condition` sınıfıyla 4 × 20.000 artırmada 80.000 verdi. OSTEP 31.8 aynı kuruluşu anlatıyor (https://pages.cs.wisc.edu/~remzi/OSTEP/threads-sema.pdf).",
+   "oneri": "Sekiz komutluk P ve V eklensin. P: `kilitle(k); while (deger <= 0) bekle(c, k); deger--; birak(k);`. V: `kilitle(k); deger++; bildir(c); birak(k);`. Dört şey birden görünür: durum değişkeni, `while`, kilidin `bekle`ye verilmesi ve semaforun öteki iki araçtan kurulabildiği. Üretici-tüketici BOUN 30'a kalır."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Koşul değişkeni ve monitör, monitör paragrafı",
+   "alinti": "Java'nın synchronized bloğu ve wait/notify çifti bu fikrin doğrudan uygulamasıdır.",
+   "sorun": "Bir önceki cümle monitörü “kilidi almayı unutmak diye bir hata kalmaz” diye tanımlıyor; Java bu güvenceyi vermez. `synchronized` yazmadığın metot aynı alana kilitsiz ulaşır. Her nesnenin tek, adsız bir bekleme kuyruğu vardır; birden çok koşul değişkeni yoktur. Kaynakçada monitör ya da Java için kaynak da yok.",
+   "kanit": "Java Dil Belirtimi 17.1 nesnenin kilidine monitör diyor, ama onu yalnız `synchronized` işaretli kod alıyor (https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html). Brinch Hansen 1999'da metotların öntanımlı olarak korumasız olmasını ve tek adsız kuyruğu eleştirip Java'da monitör bulunmadığını savunuyor (http://brinch-hansen.net/papers/1999b.pdf). `Object.notify` belgesine göre uyanan, kilit için ötekilerle yarışır ve bekleme döngüde yapılır (https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html); bu Mesa davranışıdır.",
+   "oneri": "“Java'nın `synchronized`ı monitöre yakındır: kilidi sen alıp bırakmazsın, ama hangi metodun korunacağını sen seçersin. İşareti unuttuğun metot veriye kilitsiz ulaşır.” Kaynakçaya JLS 17.1 ile Brinch Hansen 1999 eklensin."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Mülakatta nasıl görünür, ölçü paragrafı; hükmün ait olduğu yer “Dönmek mi, uyumak mı?”",
+   "alinti": "çok işlemcide, kilidi tutan başka bir çekirdekte çalışıyorsa ve kritik kesim anahtar maliyetinden kısaysa dönmek kazanır",
+   "sorun": "“Cevabı sayı ister” deniyor, sayı verilmiyor. Karşılaştırılan iki şey de eksik: bekleyen için önemli olan kesimin bütünü değil, kalanıdır; uyumanın bedeli de bir değil iki bağlam anahtarıdır, biri uyurken biri uyanırken. İş parçacığı sayısının işlemci sayısına yakın olması koşulu da yok.",
+   "kanit": "Serinin 6 µs'siyle eşik 12 µs. OSTEP 28.8 dönen kilidi, iş parçacığı sayısı işlemci sayısına yakınken iyi buluyor (https://pages.cs.wisc.edu/~remzi/OSTEP/threads-locks.pdf). Ölçtüm (i7-11800H, Node 24, üçer koşu): iki iş parçacığı, çok kısa kesim, 800.000 giriş: dönen 37–81 ms, uyuyan 145–162 ms. Sekiz iş parçacığı, 1 ms'lik kesim, 320 giriş: ikisi de yaklaşık 350 ms sürdü; dönen 2,5–2,8 s, uyuyan 0,5–0,6 s işlemci zamanı harcadı.",
+   "oneri": "Hüküm sayısıyla kendi bölümüne taşınsın: “Kilidin bırakılmasına iki bağlam anahtarından az kaldıysa ve tutan başka işlemcide çalışıyorsa dön; değilse uyu.” Kısa ve uzun kesimin iki ölçümü bunu gösterir; metne girecekse makine, tarih ve koşul yazılıp yeniden alınmalı."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "orta",
+   "yer": "İlk Sesli anlat kutusu",
+   "alinti": "Bir kilit nasıl kurulur? Donanımdan ne isteriz, işletim sisteminden ne isteriz? Doksan saniye.",
+   "sorun": "Süre ve anlatma biçimi sözlü sınavdan kalma. Kutu üç bölümü yeniden anlatıyor ve yanlış cümleleri de yineliyor: “eksik olan mantık değil, bölünmezliktir”, “kesmeleri kapatmak yalnızca tek işlemcide”, “gerçek kilitler önce kısa süre döner”.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026): sınav yazılı. Kutu 146 sözcük; her cümlesinin karşılığı üstündeki gövdede var.",
+   "oneri": "Çıksın. Yerini üç koşul tablosu ya da test-and-set ispatı alsın; aynı bilgiyi okura kullandırır."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "orta",
+   "yer": "İkinci Sesli anlat kutusu",
+   "alinti": "Semaforla kilit arasındaki fark nedir, koşul değişkeni ne zaman gerekir? Doksan saniye.",
+   "sorun": "Biçim sözlü sınavdan kalma, ama soru iyi ve gövdede cevabı yok. Kutunun cevabı da en önemli iki farkı atlıyor: semaforun sahibi yoktur, koşul değişkeni bildirimi hatırlamaz.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026): sınav yazılı. Kutu 150 sözcük. Sahiplik için https://docs.kernel.org/locking/locktypes.html, bildirimin kaybolması için https://pages.cs.wisc.edu/~remzi/OSTEP/threads-cv.pdf.",
+   "oneri": "Kutu çıksın, soru gövdede cevaplansın: üç araç için üç satırlık tablo (sahibi, belleği, neyi bekletir) ve hangisini ne zaman seçeceğini söyleyen iki cümle."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "dusuk",
+   "yer": "Kilidin ne söz verdiği, 1. paragraf",
+   "alinti": "modern çizelgeleyiciler önkesmelidir, yani o üç komutun ortasında kesme gelebilir",
+   "sorun": "Kayıp yalnız kesmeye bağlanıyor. İki işlemcide kesme gelmeden de olur: ikisi aynı anda okur. Kesmeleri kapatmanın çok işlemcide neden yetmediği bu yüzden sonradan eklenen bir ayrıntı gibi duruyor.",
+   "kanit": "İki işlemcide, her biri kendi işlemcisinde çalışan iki iş parçacığı: kilitsiz 6 milyon artırmanın dokuz koşuda 1,9–2,9 milyonu kayboldu. Tek bayrakla kurulan kilitte de kayıp aynı düzeyde (1,8–2,9 milyon).",
+   "oneri": "İki yol birlikte söylensin: “Araya bir kesme girebilir ya da iki işlemci aynı değeri aynı anda okuyabilir.” Altı hatadan ikincisi de (tek işlemcide de bozulur) buraya, iki yönlü olarak taşınabilir."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "dusuk",
+   "yer": "Kilidin ne söz verdiği, 2. paragraf",
+   "alinti": "Belirli bir kesme sırasının olasılığı düşük olabilir; ispat için gerekli olan tek şey mümkün olmasıdır.",
+   "sorun": "Tek bir iz çürütür, ispat etmez. Doğruluğu göstermek için bütün izlere bakmak gerekir. Yazı bir sonraki paragrafta doğrusunu söylüyor, iki cümle çelişiyor.",
+   "kanit": "OSTEP 28'in “malicious scheduler” kutusu bu düşünceyi bir kilit denemesinin çalışmadığını göstermek için kuruyor (https://pages.cs.wisc.edu/~remzi/OSTEP/threads-locks.pdf). Yazının kendi cümlesi: “kırmak içinse değişmezi bozan tek bir yürütme izi yeter.”",
+   "oneri": "“Bir kilidi çürütmek için o sıranın mümkün olması yeter; ne kadar seyrek olduğu önemli değildir.”"
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "dusuk",
+   "yer": "Birinci deneme: kesmeleri kapatmak, iki kesin söz",
+   "alinti": "en eski çözüm en kaba olanıdır … kesmeler uzun süre kapalı kalırsa kaybolur",
+   "sorun": "Kaynak ikisini de daha yumuşak söylüyor: çözüm en eskilerden biri, kesmeler ise kaybolabilir. Kısa bir kapatmada donanım kesmeyi bekletir.",
+   "kanit": "OSTEP 28.5: “en eski çözümlerden biri” ve “kesmelerin kaybolmasına yol açabilir” (https://pages.cs.wisc.edu/~remzi/OSTEP/threads-locks.pdf).",
+   "oneri": "“En eski çözümlerden biri”, “uzun süre kapalı kalırsa kaybolabilir”."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "dusuk",
+   "yer": "İkinci deneme: bir bayrak, 2. paragraf",
+   "alinti": "Kötü niyetli çizelgeleyici bunu ikinci hamlede kırar.",
+   "sorun": "Anlatılan izde üç geçiş var: 1'den 2'ye, 2'den 1'e, 1'den 2'ye. İkinci hamle hangisi, okur sayamıyor.",
+   "kanit": "Taradım: en az iki geçiş yetiyor. 1 bayrağı 0 okur; 2 okur, yazar, girer; 1 dönünce elindeki eski 0 ile o da yazıp girer.",
+   "oneri": "Ya “iki geçişle kırar” denip iz bu kısa hâline insin ya da sayı çıksın. Kısa iz daha iyi: bayrak 1 iken bile elinde eski 0 olan girer, kusur tek bakışta görünür. Şekil 1'in soldaki izi hangisi seçilirse ona uysun."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "dusuk",
+   "yer": "Kilit bir değişkendir, son paragraf",
+   "alinti": "farklı verileri farklı kilitlerle korumak eşzamanlılığı artırır; buna ince taneli (fine-grained) denir. Bedeli birazdan göreceğimiz kilitlenme riskidir.",
+   "sorun": "“Birazdan” gelmiyor: bu yazıda kilitlenme anlatılmıyor. BOUN 31 ise buraya “bıraktığımız ince taneli kilitleme borcu” diye dönüyor.",
+   "kanit": "Gövdede arandı: kilitlenme yalnız çekirdek kilidi örneğinde ve kapanışta geçiyor. BOUN 31'in 66. satırı borcu kapattığını söylüyor.",
+   "oneri": "“Bedeli, bir iş parçacığının birden çok kilit tutmak zorunda kalmasıdır; biri A'yı tutup B'yi, öteki B'yi tutup A'yı beklerse ikisi de ilerleyemez. Bunun nasıl önlendiği kilitlenme yazısının konusu.”"
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "dusuk",
+   "yer": "Mülakatta nasıl görünür, altı hatanın üçüncüsü",
+   "alinti": "donanım tek bir komutu bölünmez yapar, kilit o komutun üstüne kurulan yazılımdır",
+   "sorun": "Doğru, ama okurun asıl yanıldığı yere varmıyor: kilit, içerideki kodu kesilmez yapmaz. Kilidi tutan her an durdurulabilir; değişen, o dururken kimsenin giremeyeceğidir. Öteki akışlar yarım kalmış hâli bu yüzden göremez.",
+   "kanit": "Yazının kendi örneği: “kilidi tutan iş parçacığı kritik kesimin içinde önkesilirse” geri kalanlar döner. Test-and-set modelinde içerideyken başka iş parçacığına geçilen durumlar erişilebilir, ihlal yok.",
+   "oneri": "Madde “Dönmek mi, uyumak mı?”nın başına taşınsın: “Kilit seni kesilmekten korumaz; sen dururken başkasının girmesini önler. Bu yüzden kilidi tutarken durdurulmak, bekleyen herkes için pahalıdır.”"
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "dusuk",
+   "yer": "Semafor: bir sayaç, iki işlem, ilk cümle",
+   "alinti": "Kilit tek bir soruyu cevaplar: içeride miyim?",
+   "sorun": "Soru yanlış kurulmuş. Kilidin tuttuğu bilgi “içeride biri var mı?”; “içeride miyim?” sahiplik sorusudur. İkinci kutu doğrusunu söylüyor: “kritik kesim boş mu, değil mi”.",
+   "kanit": "İki cümle yan yana okundu. Kilit tanımı “yalnızca bir durum tutar: boş ya da tutulmuş” diyor.",
+   "oneri": "“Kilit tek bir şey bilir: içeride biri var mı? Semafor kaç kişinin daha geçebileceğini bilir.”"
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "dusuk",
+   "yer": "Semafor: bir sayaç, iki işlem, ilk paragraf",
+   "alinti": "Dijkstra 1965'te bundan daha genel bir ilkel önerdi — semafor: paylaşılan bir tam sayı",
+   "sorun": "Semaforlar 1965 notlarından eski. Tarih cümlesi okura bir şey de kazandırmıyor.",
+   "kanit": "P ve V, numarası daha küçük iki notta tanımlı: EWD 35 ikili değişkenlerle (https://www.cs.utexas.edu/~EWD/translations/EWD35-English.html), EWD 74 “Over seinpalen” sayan semaforlarla (https://www.cs.utexas.edu/~EWD/transcriptions/EWD00xx/EWD74.html). Arşiv dizini 0–99 arasını yaklaşık 1962–1964'e yerleştiriyor (https://www.cs.utexas.edu/~EWD/indexEWDnums.html); notların üzerinde kesin tarih yok.",
+   "oneri": "Yıl çıksın: “Dijkstra'nın önerdiği semafor daha geneldir: …”. Kaynakça 1965 notlarını yine gösterir."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "dusuk",
+   "yer": "Semafor: bir sayaç, iki işlem, 2. paragraf",
+   "alinti": "değeri sıfır olan bir semafor üzerinde P çağıran süreç, bir başkası aynı semafora V yapana kadar devam edemez",
+   "sorun": "Birden çok bekleyen varsa V'nin hangisini geçireceği söylenmiyor. Üç koşulu öğrenen okur “semaforla kurulan kilit sınırlı bekleme sağlar mı?” diye sorar; cevap yok.",
+   "kanit": "EWD 123 hangi P'nin tamamlanacağını açık bırakıyor (https://www.cs.utexas.edu/~EWD/transcriptions/EWD01xx/EWD123.html). POSIX `sem_post`, öncelikli çizelgeleme dışında hangi bekleyenin uyanacağını belirtmiyor (https://man7.org/linux/man-pages/man3/sem_post.3p.html).",
+   "oneri": "“Birden çok bekleyen varsa hangisinin geçeceğini tanım söylemez. Sınırlı bekleme istiyorsan gerçekleştirimin bekleyenleri sırayla geçirdiğini ayrıca bilmen gerekir.”"
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "dusuk",
+   "yer": "Semafor: bir sayaç, iki işlem, 2. paragraf",
+   "alinti": "Modern isimleri sem_wait ve sem_post'tur; bekletme yönünü hatırlamak için \"aşağı\" ve \"yukarı\" da denir.",
+   "sorun": "P ve V harflerinin ne dediği yazmıyor, üstelik V önce anlatılıyor. Okur hangisinin beklettiğini her seferinde yeniden aramak zorunda kalıyor; BOUN 30 bu iki harfi çok kullanıyor.",
+   "kanit": "EWD 35: P geçmek, V Felemenkçe “vrijgave”, yani serbest bırakmak; adlar demiryolundan alınmış (https://www.cs.utexas.edu/~EWD/translations/EWD35-English.html). EWD 74 aynı harfleri “prolaag” ve “verhoog” (artır) diye açıyor (https://www.cs.utexas.edu/~EWD/transcriptions/EWD00xx/EWD74.html); tek bir resmî açılım yok.",
+   "oneri": "Önce P, sonra V anlatılsın: “P geçmeyi dener, V yolu serbest bırakır.” Harflerin kökenine girmek gerekmez; girilirse iki açılım da kaynağıyla anılsın. Modern adları hemen yanına konsun. “Argüman semaforun” yerine “semaforun”."
+  },
+  {
+   "tur": "kaynaksiz_iddia",
+   "onem": "dusuk",
+   "yer": "Mülakatta nasıl görünür, altı hatanın beşincisi",
+   "alinti": "sıralama ve kaynak sayma kullanımları en az kilit kadar yaygındır",
+   "sorun": "Sıklık karşılaştırmasının kaynağı yok ve okura ne yapacağını söylemiyor.",
+   "kanit": "OSTEP 31 baştan sona arandı: üç kullanımın ne sıklıkta olduğunu karşılaştırmıyor (https://pages.cs.wisc.edu/~remzi/OSTEP/threads-sema.pdf). Kaynakçadaki öteki kaynaklarda da böyle bir sayı yok.",
+   "oneri": "Yaygınlık sözü çıksın; ayırıcı özellik yazılsın: V'yi, P'yi çağırmamış biri de çağırabilir. Haber vermeyi mümkün kılan budur."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "dusuk",
+   "yer": "Koşul değişkeni ve monitör, “Doğru çözüm” paragrafının sonu",
+   "alinti": "Uyanınca da kilidi geri al. bekle(koşul, kilit) imzasının tek nedeni budur.",
+   "sorun": "İki neden var ve ikisi de yanında yazıyor: bırakmakla uyumayı birleştirmek ve dönmeden aynı kilidi geri almak. İkincisi olmasa koşula yeniden bakış korumasız kalırdı.",
+   "kanit": "POSIX: çağrı döndüğünde mutex yeniden çağıranın elindedir (https://man7.org/linux/man-pages/man3/pthread_cond_wait.3p.html).",
+   "oneri": "“Tek” çıksın: “`bekle` hangi kilidi bırakacağını ve uyanınca hangisini geri alacağını bilmek zorundadır.”"
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "dusuk",
+   "yer": "Koşul değişkeni ve monitör, Mesa paragrafı",
+   "alinti": "Pratik sonucu tek satırlık bir kuraldır: koşulu if ile değil, while ile kontrol et.",
+   "sorun": "Kuralın ikinci nedeni yalnız kaynakçada duruyor: hiç bildirim gelmeden de uyanılabilir. Gövdede tek neden araya giren başka bir iş parçacığı.",
+   "kanit": "POSIX, `pthread_cond_wait`ten sahte uyanmayla dönülebileceğini ve koşula yeniden bakılmasını söylüyor (https://man7.org/linux/man-pages/man3/pthread_cond_wait.3p.html). BOUN 30 sahte uyanmayı anıyor, burada adı geçmiyor.",
+   "oneri": "Bir cümle: “Bazı sistemlerde bildirim gelmeden de uyanabilirsin (sahte uyanma, spurious wakeup); `while` onu da karşılar.” Uygulama izi BOUN 30'da kalsın."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "dusuk",
+   "yer": "Koşul değişkeni ve monitör, ilk paragraf; aynı söz ikinci kutuda “tampon dolsun”",
+   "alinti": "Ama sık sık başka bir şey beklemek isteriz: tampon dolana kadar, çocuk süreç bitene kadar",
+   "sorun": "Tüketici tamponun dolmasını değil, içine bir öğe gelmesini bekler. Okur BOUN 30'da farklı bir koşulla karşılaşacak.",
+   "kanit": "BOUN 30: “üretici `sayaç == MAX` iken bekler, tüketici `sayaç == 0` iken bekler.”",
+   "oneri": "“Tampona bir öğe gelene kadar.”"
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "dusuk",
+   "yer": "Problemin üç koşulu, son paragraf; Donanımdan tek bir söz; Semafor",
+   "alinti": "çekişme yokken maliyeti ne, tek işlemcide çekişme varken ne, çok işlemcide ne?",
+   "sorun": "“Çekişme” açıklanmıyor ve seride başka yerde geçmiyor. “Kilitsiz veri yapıları” ile “iş parçacığı beklemenin (join)” de açıklanmadan kullanılıyor.",
+   "kanit": "Bütün seride arandı: “çekişme” gövdede yalnız burada; “kilitsiz” ilk kez burada, açıklaması BOUN 31'de; iş parçacığı anlamıyla “join” yalnız burada.",
+   "oneri": "Yan cümleler yeter: “çekişme (aynı kilidi aynı anda birden çok iş parçacığının istemesi)”, “join: ötekinin bitmesini beklemek”. Kilitsiz yapılar için karşılaştır-ve-değiştir örneği."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Birinci deneme; İkinci deneme; Semafor; Koşul değişkeni",
+   "alinti": "Kullanıcı programları için bu çözüm ölüdür … Karşılıklı dışlama daha ilk koşulda düşmüştür. … iş parçacıklarının kendilerini üzerine yatırabileceği açık bir kuyruk",
+   "sorun": "Çeviri kokan ya da anlamı kaçıran sözler. İkincisi “ilk koşul olan karşılıklı dışlama bozuldu” demek istiyor, tersi okunuyor. “V işlemi, argüman semaforun değerini bir artırır” da aynı türden. “Yükle/sakla” yalnız şekil, kart özeti ve kaynakçada; gövde “okuma ve yazma” diyor.",
+   "kanit": "Cümleler bağlamında okundu.",
+   "oneri": "“Kullanıcı programı bunu yapamaz”, “ilk koşul, karşılıklı dışlama, bozuldu”, “koşul sağlanana kadar uyuyacak iş parçacıklarının girdiği kuyruk”, “V, semaforu bir artırır”."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Kart özeti (summary)",
+   "alinti": "Dijkstra'nın 1965'te koyduğu üç koşul — karşılıklı dışlama, kritik kesimin dışındaki sürecin ötekileri engellememesi, kararın sonsuza ertelenememesi",
+   "sorun": "81 sözcük, bölümleri sayıyor ve cevabı veriyor. “Üç koşul” burada Dijkstra'nın listesi, gövdede ise ders kitabınınki; kartı okuyan iki listeyi aynı sanır.",
+   "kanit": "Sayım: 81 sözcük, 640 karakter. STANDART bölüm 1 ve yazar rehberi bir iki cümle, yaklaşık 20–45 sözcük istiyor.",
+   "oneri": "Örneğin: “İki iş parçacığı kilidi aynı anda boş görürse ikisi de içeri girer. Doğru bir kilidin neye söz verdiğini, sırasını bekleyenin dönmesi mi uyuması mı gerektiğini ve semaforla koşul değişkeninin nerede işe yaradığını gösterir.”"
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Kaynakça",
+   "alinti": "kilidin bir değişken olarak tanımı, boş/tutulmuş durumları ve sahiplik; POSIX'te adının mutex olması, kaba taneli ile ince taneli kilitleme ayrımı",
+   "sorun": "Kaynakça 903 sözcük, gövdenin dörtte birinden uzun. Maddeler neyi desteklediğini söylemekle kalmıyor, yazıyı baştan anlatıyor. Monitör, Java, futex ve bellek sırası için ise kaynak yok.",
+   "kanit": "Sayım: gövde 3.180, kaynakça 903 sözcük (EWD 123 maddesi 242, OSTEP 28 maddesi 193).",
+   "oneri": "Her maddede iki üç cümle kalsın: hangi iddiaya kaynak olduğu ve bölümü. Eklenecekler: Java Dil Belirtimi 17.1, Brinch Hansen 1999, futex(2), xv6 6.7 (madde zaten var, bölüm genişler)."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Problemin üç koşulu, 2. paragraf",
+   "alinti": "Bugünkü ders kitapları bu listeyi üç adlı koşulla söyler ve mülakatta beklenen adlar bunlardır.",
+   "sorun": "Yüksek lisansta sözlü kalktı. “Ders kitapları” da fazla genel: kaynakçadaki iki kitaptan biri üç koşulu bu adlarla vermiyor.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026) yalnız yazılı sınavı anlatıyor. OSTEP 28.4 karşılıklı dışlama, adalet ve başarım diyor (https://pages.cs.wisc.edu/~remzi/OSTEP/threads-locks.pdf); üç ad Silberschatz 6.2'den.",
+   "oneri": "“Silberschatz bu isteği üç adlı koşula ayırır.”"
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Problemin üç koşulu, son cümle",
+   "alinti": "mülakatta \"kilidi nasıl kurarsın?\" sorusunun tam cevabı budur",
+   "sorun": "Sözlü sahnesi yüksek lisansta kalktı. Bir soruya “tam cevap” diye gösterilen liste de ilerlemeyi içermiyor.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026): yazılı sınav.",
+   "oneri": "Çıksın; yerine iki listenin ne sorduğunu ayıran cümle gelsin."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Mülakatta nasıl görünür, 1. paragraf",
+   "alinti": "Bu makalenin soruları merdivenden iner: \"kritik kesim nedir?\" ile başlar, \"kilidi nasıl kurarsın?\" ile devam eder",
+   "sorun": "Art arda gelen takip sorusu sözlü sınavın düzeni. Zincirin kendisi yazının bölüm sırasını yineliyor.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026): sınavda 12 sorudan 6'sı kâğıtta çözülüyor; takip sorusu yok.",
+   "oneri": "Çıksın; yerine kâğıtta çözülecek üç iş (yüksek bulguda)."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Mülakatta nasıl görünür, son paragraf",
+   "alinti": "İngilizce karşılıklar hazır olmalıdır: critical section, mutual exclusion, progress, bounded waiting, lock, mutex",
+   "sorun": "“Hazır olmalı” sözlüde anında söylemeyi varsayıyor. 27 terimin 18'i gövdede, ilk geçtiği yerde parantez içinde zaten var.",
+   "kanit": "Sayıldı. Gövdede İngilizcesi olmayanlar: critical section (BOUN 27'de var), mutex, disabling interrupts, test-and-set, park/unpark, futex, semaphore, binary semaphore, Mesa semantics; çoğu zaten İngilizce adıyla geçiyor. Sınavın dili https://cmpe.bogazici.edu.tr/graduate/ms-program/ sayfasında yazmıyor.",
+   "oneri": "Liste çıksın; `semafor (semaphore)` ile `ikili semafor (binary semaphore)` ilk geçtiği yerde parantez alsın."
+  }
+ ],
+ "hesaplar": [
+  {
+   "alinti": "Bayrak çözümünde erişilebilir 57 durumun içinde ikisinin de kritik kesimde olduğu bir durum var",
+   "yeniden": "Yazının tarif ettiği modeli yeniden kurdum (iki program sayacı, bayrak, okunan iki değer; oku, sına, yaz, kesim, bırak): 57 erişilebilir durum, tam 1 ihlal. İhlalde ikisi de 0 okumuş, bayrak 1. Okunan değerin başlangıcı “tanımsız” alınırsa 68 durum; 57, başlangıcın 0 sayılmasıyla çıkıyor.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "birazdan kuracağımız test-and-set kilidinde erişilebilir 5 durumun hiçbirinde yok",
+   "yeniden": "Komut ve sınama tek adım: 5 durum, 0 ihlal. Okunan son değer durumda tutulursa 11 durum, yine 0.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "İki sayı bu yüzden farklı incelikte sayılmıştır",
+   "yeniden": "Aynı incelikte: test-and-set 23 durum, 0 ihlal; bayrakta okumayla sınama birleşince 24 durum, ihlal var. Karşılaştırılabilir sayı 57'ye 23.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Denetim yeniden 1'e geçer: bayrağı 1 yapar ve kritik kesime girer. Sonra sıra 2'ye gelir",
+   "yeniden": "Anlatılan sıra taramada var ve ihlale varıyor; üç geçiş kullanıyor.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Kötü niyetli çizelgeleyici bunu ikinci hamlede kırar.",
+   "yeniden": "En az geçiş sayısı 2 (1 okur; 2 okur, yazar, girer; 1 yazar, girer). Metindeki iz 3 geçişli.",
+   "sonuc": "belirsiz"
+  },
+  {
+   "alinti": "bu değişmezin her olası geçişte korunduğunu göstermektir",
+   "yeniden": "Test-and-set'in düşünülebilen 18 durumu: “içeride en fazla bir” 10'unda doğru, 4 geçiş onu bozuyor. “Bayrak = içeridekilerin sayısı” 5'inde doğru, bozan geçiş yok, erişilebilir 5 durumun hepsini kapsıyor.",
+   "sonuc": "yanlis"
+  },
+  {
+   "alinti": "Kilit boşsa (bayrak = 0), test_and_set eski değer olarak 0 döndürür",
+   "yeniden": "0 → dönen 0, bayrak 1, içeri giren 1 kişi. 1 → dönen 1, bayrak 1, giren yok. İki durum da doğru.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Sıradan okuma ve yazma yetmez; eksik olan tek şey bölünmezliktir",
+   "yeniden": "Peterson, yalnız tek tek okuma ve yazmalarla: 40 durum, 0 ihlal, bekleyeni geçen en çok 1. Yazma tamponlu bellekte 1.718 durumun 40'ı ihlal; engel komutuyla 148 durum, 0 ihlal.",
+   "sonuc": "yanlis"
+  },
+  {
+   "alinti": "basit dönen kilitte bir iş parçacığı sonsuza kadar şanssız olabilir",
+   "yeniden": "1 numara denerken 2 numaranın çıkıp yeniden girdiği döngü erişilebilir; geçilme sayısına üst sınır yok (2 ve 3 iş parçacığı).",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "sıra kilidinde numara aldıysan önündekiler bitince mutlaka girersin",
+   "yeniden": "2, 3, 4 iş parçacığı: 54, 248, 1.290 durum; ihlal 0; bekleyeni geçen en çok 1, 2, 3 = N − 1. Koşul: içeri giren çıkar.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "geri kalan N − 1 iş parçacığının her biri birer tam zaman dilimi boyunca dönüp işlemciyi boşa harcar",
+   "yeniden": "N = 100, dilim 10 ms: 99 × 10 ms = 990 ms = 0,99 s. Sahip içerideyken önkesilmiş, öteki hepsi kilidi istiyor ve sıra round-robin ise.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "yüz iş parçacığı varsa doksan dokuz bağlam anahtarı ödersin",
+   "yeniden": "99 × 6 µs = 594 µs (BOUN 27'nin 6 µs'siyle); dönmenin 1.667'de biri. Aynı varsayımlar geçerli.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "birkaç yüz çevrim dönmek bağlam anahtarından ucuzdur",
+   "yeniden": "BOUN 27: 6 µs × 200 MHz = 1.200 çevrim; 0,6 µs × 2–3 GHz = 1.200–1.800 çevrim. Uyumak iki anahtar ister, eşik bunun iki katı.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "kilit bırakma ile kuyruğa girmeyi atomik yapmak",
+   "yeniden": "İki iş parçacığı: 72 durumun 24'ünden çıkış yok; üçte 536'nın 216'sı. Bırakmakla uyumak birleşince 46 ve 242 durumda takılma 0.",
+   "sonuc": "yanlis"
+  },
+  {
+   "alinti": "Üçüncüsü hem israfı hem açlığı çözer",
+   "yeniden": "Kuyruğa girmiş olan, kilit doğrudan devredilirse hiç geçilmiyor; devredilmezse sonsuza kadar geçilebiliyor (2 ve 3 iş parçacığı). İsraf 0 değil: bekleyen başına 2 anahtar = 12 µs. Kuyruğu koruyan kilitte dönüş de kalıyor.",
+   "sonuc": "belirsiz"
+  },
+  {
+   "alinti": "önce kısa bir süre döner (kilit birazdan bırakılacaksa bu ucuzdur), olmazsa uyur",
+   "yeniden": "Uyumanın bedeli 12 µs iken dönme sınırı 3, 6, 12, 24, 60 µs: en kötü oran 5, 3, 2, 3, 6. En iyi sınır uyumanın bedeline eşit, oran 2.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "iki süreç aynı anda okuyup aynı değeri yazabilir ve artışlardan biri kaybolur",
+   "yeniden": "İki işlemcide kilitsiz 2 × 3.000.000 artırma, dokuz koşu: 1,9–2,9 milyon kayıp.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "negatif değerin mutlak değeri, bekleyen süreç sayısıdır",
+   "yeniden": "P önce azaltan biçimde 2 ve 3 iş parçacığı: 10 ve 38 durumun hepsinde −değer = bekleyen sayısı (değer negatifken).",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Bir ile başlat: semafor bir kilittir.",
+   "yeniden": "Herkes kendi P'sinden sonra kendi V'sini yaparsa 2 ve 3 iş parçacığında 8 ve 20 durum, içeride en çok 1. İçeride olmayan biri fazladan bir V yaparsa 17 durumun 1'inde, 46 durumun 6'sında iki kişi içeride.",
+   "sonuc": "belirsiz"
+  },
+  {
+   "alinti": "En fazla N iş parçacığının aynı anda girmesine izin verirsin; N + 1'incisi bekler.",
+   "yeniden": "4 iş parçacığı ile 2 ve 3'lük, 5 iş parçacığı ile 3'lük havuz: içeride en çok 2, 3 ve 3.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "henüz uyuyan kimse yoktur, dolayısıyla uyandırma boşa gider",
+   "yeniden": "Kilitsiz bakma modeli: 11 durum, 1 takılma; iz metindekiyle aynı.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "bekleyen kilidi tutarken uyur, uyandıracak olan ise kilidi almak için bekler",
+   "yeniden": "Kilidi tutarken uyuma modeli: 11 durum, 1 takılma.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "çağıranı uyuyanlar kuyruğuna yaz, sonra kilidi bırak.",
+   "yeniden": "Kilit elindeyken kuyruğa yazıp sonra bırakma: 19 durum, takılma 0. Önce bırakıp sonra uyuma: 20 durum, 1 takılma. Metindeki sıra doğru, gerekçesi eksik.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "koşulu if ile değil, while ile kontrol et.",
+   "yeniden": "Sayaç, kilit ve koşul değişkeniyle kurulan semafor: `if` ile 2 P + 1 V'de 64 durumun 3'ü, 2 P + 2 V'de 208'in 8'i negatif; `while` ile hiçbiri.",
+   "sonuc": "dogru"
+  }
+ ],
+ "iddialar": [
+  {
+   "alinti": "Problemi ilk kez formüle eden Dijkstra'dır. 1965 tarihli ders notlarında çözümden şunları ister",
+   "kaynak": "https://www.cs.utexas.edu/~EWD/transcriptions/EWD01xx/EWD123.html",
+   "durum": "dogrulandi",
+   "bulgu": "2.1 ve 2.2: problem, koşullar ve genel biçimi orada. EWD 35'te Dijkstra problemi daha önce arkadaşlarına sorduğunu, ilk çözümü Dekker'in bulduğunu yazıyor. Bakıldı: 23 Aralık 2026."
+  },
+  {
+   "alinti": "kritik kesiminin iyice dışında duran bir süreci durdurmak ötekilerin özgürlüğünü hiçbir biçimde kısıtlamasın",
+   "kaynak": "https://www.cs.utexas.edu/~EWD/transcriptions/EWD01xx/EWD123.html",
+   "durum": "dogrulandi",
+   "bulgu": "2.2'deki koşullardan biri; kaynakçadaki İngilizce alıntı birebir. Bakıldı: 23 Aralık 2026."
+  },
+  {
+   "alinti": "Bir de yasak koyar: çözüm, süreçlerin göreli hızları hakkında hiçbir şey varsayamaz.",
+   "kaynak": "https://www.cs.utexas.edu/~EWD/transcriptions/EWD01xx/EWD123.html",
+   "durum": "dogrulandi",
+   "bulgu": "2. bölümün girişinde: süreçlerin göreli hızı hakkında hiçbir varsayıma izin verilmiyor. Bakıldı: 23 Aralık 2026."
+  },
+  {
+   "alinti": "Dijkstra'nın 1965 listesinde yoktur: onun üçüncü maddesi kararın verileceğini garanti eder",
+   "kaynak": "https://www.cs.utexas.edu/~EWD/transcriptions/EWD01xx/EWD123.html",
+   "durum": "dogrulandi",
+   "bulgu": "Koşullar arasında bekleme sayısına sınır koyan bir madde yok. Bakıldı: 23 Aralık 2026."
+  },
+  {
+   "alinti": "hangisinin nereden geldiğini bilmek, üçüncü koşulu doğru savunmanın ön şartıdır",
+   "kaynak": "https://www.os-book.com/OS10/slide-dir/PPTX-dir/ch6.pptx",
+   "durum": "dogrulandi",
+   "bulgu": "Üç ad ve tanımları Silberschatz'ın 6. bölüm slaytlarında: mutual exclusion, progress, bounded waiting. Kitabın gövdesi okunmadı. Bakıldı: 23 Aralık 2026."
+  },
+  {
+   "alinti": "doğruluk (karşılıklı dışlamayı sağlıyor mu?), adalet (bekleyen bir iş parçacığı aç kalır mı?) ve başarım",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-locks.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "28.4'teki üç ölçüt bunlar. “Yukarıdaki koşulların karşılığı” sözü ise kaynakta yok ve tutmuyor. Bakıldı: 23 Aralık 2026."
+  },
+  {
+   "alinti": "Sıradan okuma ve yazma yetmez; eksik olan tek şey bölünmezliktir",
+   "kaynak": "https://www.cs.utexas.edu/~EWD/transcriptions/EWD01xx/EWD123.html",
+   "durum": "yanlis",
+   "bulgu": "2.1: Dekker'in çözümü yalnız okuma ve yazmayla iki süreç için dışlamayı ve kararın verilmesini sağlıyor, ispatı orada. OSTEP 28'deki kutu Peterson'ın kodunu veriyor. Bakıldı: 23 Aralık 2026."
+  },
+  {
+   "alinti": "kesmeler uzun süre kapalı kalırsa kaybolur; diskin okuma isteğini bitirdiğini kaçıran bir çekirdek",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-locks.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "28.5'te üçüncü sakınca; kaynak “kaybolmasına yol açabilir” diyor, metin daha kesin. Bakıldı: 23 Aralık 2026."
+  },
+  {
+   "alinti": "herhangi bir kilit alınırken o işlemcideki kesmeleri kapatır ve iç içe kritik kesimleri sayarak",
+   "kaynak": "https://pdos.csail.mit.edu/6.828/2024/xv6/book-riscv-rev4.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "6.6: kural, iç içe sayım ve önce kapatma zorunluluğu aynen var. Kaynak kodda da `push_off()` atomik takastan önce. Bakıldı: 23 Aralık 2026."
+  },
+  {
+   "alinti": "test-and-set'ten daha güçlüdür ve kilitsiz veri yapılarının temelidir",
+   "kaynak": "https://cs.brown.edu/~mph/Herlihy91/p124-herlihy.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "Test-and-set ve getir-ve-ekle iki süreçten fazlası için beklemesiz anlaşma kuramaz, karşılaştır-ve-değiştir kurar. OSTEP 28.9: basit dönen kilitte fark yok. Bakıldı: 23 Aralık 2026."
+  },
+  {
+   "alinti": "Solaris'te park() ve unpark() çağrıları, Linux'ta futex",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-locks.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "28.14 ve 28.15. futex(2) uyutma öncesi karşılaştırmanın bölünmez olduğunu ekliyor (https://man7.org/linux/man-pages/man2/futex.2.html). Bakıldı: 23 Aralık 2026."
+  },
+  {
+   "alinti": "Gerçek kilitler ikisini birleştirir: iki fazlı kilit (two-phase lock)",
+   "kaynak": "https://raw.githubusercontent.com/bminor/glibc/master/nptl/pthread_mutex_lock.c",
+   "durum": "yanlis",
+   "bulgu": "Olağan (PTHREAD_MUTEX_TIMED_NP) mutex dönmeden bekliyor; dönme yalnız PTHREAD_MUTEX_ADAPTIVE_NP dalında. Linux çekirdeğinin mutex'i dönüyor (https://docs.kernel.org/locking/mutex-design.html). Genelleme tutmuyor. Bakıldı: 23 Aralık 2026."
+  },
+  {
+   "alinti": "1997'de Mars Pathfinder aracında yaşanan buydu.",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/Citations/mars.html",
+   "durum": "dogrulandi",
+   "bulgu": "Düşük öncelikli ASI/MET, orta öncelikli görevler ve yüksek öncelikli `bc_dist`; düzeltme, semaforda öncelik kalıtımını açmak. Araçta tek işlemci var. Bakıldı: 23 Aralık 2026."
+  },
+  {
+   "alinti": "Standart çözümü öncelik kalıtımıdır (priority inheritance)",
+   "kaynak": "https://docs.kernel.org/locking/rt-mutex-design.html",
+   "durum": "dogrulandi",
+   "bulgu": "Linux'un gerçek zamanlı mutex belgesi sınırsız tersine dönmeyi üç süreçle anlatıp kalıtımı çözüm olarak veriyor. Kalıtım, kilidin sahibinin bilinmesini gerektiriyor (https://docs.kernel.org/locking/locktypes.html). Bakıldı: 23 Aralık 2026."
+  },
+  {
+   "alinti": "Dijkstra 1965'te bundan daha genel bir ilkel önerdi",
+   "kaynak": "https://www.cs.utexas.edu/~EWD/transcriptions/EWD00xx/EWD74.html",
+   "durum": "yanlis",
+   "bulgu": "P ve V sayan semaforlarla EWD 74'te, ikili değişkenlerle EWD 35'te tanımlı; arşiv dizini bu numaraları yaklaşık 1962–1964'e koyuyor. 1965, ayrıntılı ders notlarının yılı. Bakıldı: 23 Aralık 2026."
+  },
+  {
+   "alinti": "Dijkstra'nın tanımında değer hiç negatife inmez.",
+   "kaynak": "https://www.cs.utexas.edu/~EWD/transcriptions/EWD01xx/EWD123.html",
+   "durum": "dogrulandi",
+   "bulgu": "3.2: semaforlar negatif olmayan tam sayılar; P, sonuç negatif olmayacaksa tamamlanıyor. İkili semaforun değeri yalnız 0 ve 1. Bakıldı: 23 Aralık 2026."
+  },
+  {
+   "alinti": "OSTEP'in anlattığı öteki biçimde ise P önce azaltır, sonuç negatifse bekler",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-sema.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "31.1. Aynı bölüm 31.8'de Linux'un gerçekleştiriminde değerin sıfırın altına inmediğini ekliyor. Bakıldı: 23 Aralık 2026."
+  },
+  {
+   "alinti": "Uyandırma neredeyse bütün sistemlerde yalnızca bir ipucudur",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-cv.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "30.2: kurulan sistemlerin hemen hepsi Mesa semantiğini kullanıyor. POSIX ve Java belgeleri de koşula döngüde bakmayı söylüyor. Bakıldı: 23 Aralık 2026."
+  },
+  {
+   "alinti": "Java'nın synchronized bloğu ve wait/notify çifti bu fikrin doğrudan uygulamasıdır.",
+   "kaynak": "http://brinch-hansen.net/papers/1999b.pdf",
+   "durum": "yanlis",
+   "bulgu": "Brinch Hansen, Java'da korumanın öntanımlı olmadığını ve her nesnede tek adsız kuyruk bulunduğunu göstererek buna karşı çıkıyor. JLS 17.1 nesne kilidine monitör diyor (https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html); ad ortak, güvence aynı değil. Bakıldı: 23 Aralık 2026."
+  },
+  {
+   "alinti": "Bugünkü ders kitapları bu listeyi üç adlı koşulla söyler ve mülakatta beklenen adlar bunlardır.",
+   "kaynak": "https://cmpe.bogazici.edu.tr/graduate/ms-program/",
+   "durum": "eskimis",
+   "bulgu": "Bütün adaylar yazılı sınava giriyor; yüksek lisans sayfasında sözlü mülakat yok. İşletim sistemleri ileri konular arasında. Doktorada yazılıyı geçen sözlüye giriyor (https://cmpe.bogazici.edu.tr/graduate/phd-program/). Bakıldı: 23 Aralık 2026."
+  },
+  {
+   "alinti": "6.1 Background, 6.2 The Critical-Section Problem",
+   "kaynak": "https://www.os-book.com/OS10/toc-dir/toc.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "Resmî içindekiler tablosunda 6. bölüm ve 6.1–6.9 başlıkları aynen böyle. Bakıldı: 23 Aralık 2026."
+  },
+  {
+   "alinti": "sayfa 26 Ekim 2026'da yeniden çekilerek doğrulandı",
+   "kaynak": "https://cmpe.bogazici.edu.tr/courses/cmpe322/",
+   "durum": "dogrulandi",
+   "bulgu": "Katalog tanımında “process synchronization, critical section problem” sözü duruyor. Bakıldı: 23 Aralık 2026."
+  }
+ ],
+ "kaliplar": [
+  {
+   "tur": "giris_hatirlatmasi",
+   "yer": "Kilidin ne söz verdiği, 1. paragraf",
+   "alinti": "Süreçler makalesi problemi kurmuştu: paylaşılan bir sayacı artıran iki iş parçacığı",
+   "karar": "Kısalsın: sayaç yarım cümleyle hatırlatılsın, yazı bir gözlemle açılsın. Örneğin: “Sayacı bir bayrakla korudun; 1 ise bekliyor, 0 ise 1 yapıp giriyorsun. İki işlemcide 6 milyon artırmanın 2 milyonu yine kayboldu.”",
+   "neden": "İki önceki yazıyı anlatan giriş soruyu geciktiriyor. Bayraklı kilidin kilitsizden iyi olmaması (dokuz koşuda 1,8–2,9 milyon kayıp) yazının fikrini ilk cümlede soruya çeviriyor. Sayı girecekse kendi ölçümü olarak, makine ve koşuluyla yazılsın."
+  },
+  {
+   "tur": "kutu",
+   "yer": "Dönmek mi, uyumak mı? bölümünün sonu",
+   "alinti": "Bir kilit nasıl kurulur? Donanımdan ne isteriz, işletim sisteminden ne isteriz? Doksan saniye.",
+   "karar": "Çıksın. Yerine “hangi koşulu bozar?” tablosu gelsin.",
+   "neden": "Üç bölümü yeniden anlatıyor ve üç yanlış cümleyi yineliyor. Tablo aynı bilgiyi okura kullandırır."
+  },
+  {
+   "tur": "kutu",
+   "yer": "Koşul değişkeni ve monitör bölümünün sonu",
+   "alinti": "Semaforla kilit arasındaki fark nedir, koşul değişkeni ne zaman gerekir? Doksan saniye.",
+   "karar": "Anlatının içine taşınsın: soru, üç aracı karşılaştıran üç satırlık tabloyla gövdede cevaplansın.",
+   "neden": "Soru iyi, cevabı eksik: sahiplik ve bellek farkı yok. Kutunun geri kalanı gövdenin tekrarı."
+  },
+  {
+   "tur": "sirada_ne_var",
+   "yer": "Sırada ne var, bölümün tamamı",
+   "alinti": "Elimizde artık üç ilkel var: kilit, semafor ve koşul değişkeni.",
+   "karar": "İki cümleye insin: “Üç aracı tanımak yetmez; sınırlı bir tamponda aynı kod, işlemlerin sırası değişince kilitlenir. Sıradaki yazı bunu üç klasik problemde gösteriyor.”",
+   "neden": "100 sözcük. BOUN 30 aynı girişi neredeyse aynı sözlerle yineliyor. Güvenlik ile canlılık adları ve kilitlenmenin dört koşulu önceden duyurulmasa da olur."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Problemin üç koşulu, 2. paragraf",
+   "alinti": "hangisinin nereden geldiğini bilmek, üçüncü koşulu doğru savunmanın ön şartıdır",
+   "karar": "Çıksın.",
+   "neden": "Ayrımın neden önemli olduğunu söylemeden önemli olduğunu bildiriyor."
+  },
+  {
+   "tur": "gereksiz_tarihce",
+   "yer": "Problemin üç koşulu, üç tanımın içindeki eşlemeler",
+   "alinti": "Dijkstra'nın ikinci ve üçüncü maddesinin birleşimidir",
+   "karar": "Kısalsın: hangi koşulun nereden geldiği tek cümlede toplansın (ilk ikisi Dijkstra'nın isteklerinden, sınırlı bekleme sonradan). Tanımların içinden çıksın.",
+   "neden": "Tarihçe doğru ve kaynaklı, ama her tanımı bölüyor. Boşalan yer, koşulları bozan tasarımlara kalsın. 1965 listesinde sınırlı beklemenin olmaması bilgisi korunsun; bir önceki revizyon bunu düzeltmişti."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "İlerleme tanımının sonu, Sınırlı bekleme tanımı ve altı hatanın ilki",
+   "alinti": "bu koşul birinin gireceğini söyler, senin gireceğini değil",
+   "karar": "Buradaki cümle kalsın, öteki iki anlatım çıksın.",
+   "neden": "En kısa ve en açık olanı bu. Aynı ayrım üç yerde, hep örneksiz; ikinci seferin yerini iki istek bayrağının izi alsın."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "İkinci deneme: bir bayrak, 3. paragrafın başı",
+   "alinti": "Bunu göz kararıyla bırakmadım: iki iş parçacığının bütün yürütme sıralarını kaba kuvvetle taradığım küçük bir program yazdım.",
+   "karar": "Kısalsın: “İki iş parçacığının bütün yürütme sıralarını taradım: …”. Modelin kuruluşu bir cümlede ya da kaynakçada dursun.",
+   "neden": "Sayının kime ait olduğu bilgisi gerekli, çabanın anlatımı değil."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Dönmek mi, uyumak mı?, ilk paragraf",
+   "alinti": "sanki bunun bir bedeli yokmuş gibi",
+   "karar": "Kısalsın: Dijkstra'nın “zaten bekleyecekse uyuyabilir” düşüncesi tek cümlede kalsın.",
+   "neden": "Bedel hemen ardından sayıyla geliyor. Aynı cümle kaynakçada İngilizcesiyle bir kez daha var."
+  },
+  {
+   "tur": "yapay_merak",
+   "yer": "Dönmek mi, uyumak mı? ve Koşul değişkeni, üç ayrı paragraf başı",
+   "alinti": "Uyuyan kilitlerin kendi tuzağı da vardır.",
+   "karar": "Üçü de çıksın (“Son bir tuzak”, “Bir tuzak daha var”); paragraflar olayla başlasın.",
+   "neden": "Aynı duyuru üç kez. İlkinin yerine “Uyumak aynı boşluğu yeniden açar” gelirse yazının fikri de kurulmuş olur."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Koşul değişkeni ve monitör, 2. paragraf",
+   "alinti": "Cevabı bir yanlış tasarımı adım adım kırarak bulunur.",
+   "karar": "Çıksın; soru kalsın ve ilk yanlış tasarıma doğrudan geçilsin.",
+   "neden": "Yöntem zaten okurken görünüyor."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Mülakatta nasıl görünür, altı hata",
+   "alinti": "Altı tipik hata var. Karşılıklı dışlamayı tek koşul sanmak ya da ilerlemeyi sınırlı bekleme sanmak",
+   "karar": "Anlatının içine taşınsın: her madde nedeniyle ait olduğu bölüme gitsin, listede kalmasın.",
+   "neden": "İçerik doğru ve yazılı sınavda da işe yarar, ama hepsi gövdede var. Yalnız “tek işlemcide de bozulur” ile “atomik komut kilidin kendisi değildir” gövdede açıkça geçmiyor; taşınmadan silinmesin."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Mülakatta nasıl görünür, İngilizce listesi",
+   "alinti": "İngilizce karşılıklar hazır olmalıdır: critical section, mutual exclusion, progress",
+   "karar": "Çıksın.",
+   "neden": "27 terimin 18'i gövdede parantez içinde; kalanların çoğu zaten İngilizce adıyla kullanılıyor."
+  },
+  {
+   "tur": "gereksiz_tarihce",
+   "yer": "Dönmek mi, uyumak mı?, öncelik tersine dönmesi",
+   "alinti": "1997'de Mars Pathfinder aracında yaşanan buydu.",
+   "karar": "Kalsın.",
+   "neden": "Tek cümle, birinci elden kaynaklı ve üç iş parçacıklı hâlin gerçek olduğunu gösteriyor."
+  }
+ ],
+ "sekiller": [
+  {
+   "ad": "kilit-merdiveni.svg (Şekil 1)",
+   "ogrettigi": "Sol panel iki iş parçacığını yan yana iki sütunda gösteriyor: ikisi de 0 okuyor, 5. adımda ikisi de içeride. Kusurun zamanlamadan doğduğu tek bakışta görünüyor. Sağ panel dört tasarımın birbirine ne eklediğini sıralıyor.",
+   "kusur": "Altyazı yanlış: tek eksik bölünmezlik değil. “Bayrak (sıradan okuma/yazma)” satırı tek bayrağın kusurunu bütün okuma-yazma çözümlerine yüklüyor. 57 ile 5 yan yana, metnin “oranlama” uyarısı şekilde yok. “Kesmeleri kapatmak: tek işlemcide olur” satırı bunu kullanıcı programının yapamadığını söylemiyor. İlerlemeyi bozan bir tasarım yok. “Yükle/sakla” gövdedeki sözcüklerle uyuşmuyor."
+  },
+  {
+   "ad": "bekleme-ve-semafor.svg (Şekil 2)",
+   "ogrettigi": "Sol panel bekleyenin üç seçeneğini bedeliyle, sağ panel tek sayacın başlangıç değerine göre üç işini gösteriyor. Negatif biçimin nasıl okunacağı da var.",
+   "kusur": "“israf da açlık da biter” ve “Gerçek kilitler ikisini birleştirir” fazla kesin. N − 1 dilimin en kötü durum olduğu yazmıyor. “Başlangıç 1 · kilit” satırı V'yi kimin çağıracağını söylemiyor. “çekirdek gerekmez” iki anlama geliyor. Üç seçeneğin üç iş parçacığı durumuna (çalışan, hazır, engellenmiş) karşılık geldiği gösterilebilirdi."
+  }
+ ],
+ "iyi_calisan": [
+  "Kötü niyetli çizelgeleyici paragrafı: okura eşzamanlı kodu nasıl okuyacağını tek bir tavırla öğretiyor. Yalnız “ispat” sözcüğü düzelsin.",
+  "İlerleme ile sınırlı beklemenin ayrılması ve sınırlı beklemenin Dijkstra'nın listesinde olmadığının açıkça yazılması. “Birinin gireceğini söyler, senin gireceğini değil” cümlesi aynen kalsın.",
+  "Çekirdekte aynı kilidi isteyen kesme işleyicisi: kod işleyiciyi, işleyici kodu bekliyor. Nedeni, sırası ve kaynağı tam; BOUN 26 ile 28'in verdiği sözü tutuyor.",
+  "Bayrağın bozulduğu iz: her adımda kimin elinde hangi bilginin kaldığı yazıyor (“onun elinde de hâlâ ‘boştu’ bilgisi vardır”). Yazının fikri en iyi burada görünüyor.",
+  "“Her denemede bayrağı 1 yapmaya devam eder ama zaten 1'dir” açıklaması: okurun takılacağı soruyu önceden cevaplıyor.",
+  "Dönen kilidin tek işlemcide önkesmeye muhtaç olduğu; nedeni aynı cümlede.",
+  "Dijkstra'nın negatife inmeyen semaforu ile OSTEP'in önce azaltan biçiminin ayrılması. İki biçim kolay karışır; bu ayrım kalsın.",
+  "Semaforun üç başlangıç değeri: 1, 0 ve N. Yapı iyi, yalnız V'yi kimin çağırdığı eklenecek.",
+  "Koşul değişkeninin yanlış tasarımlar üzerinden kurulması. Üçüncü yanlış tasarım eklenirse bölüm yazının en iyi yeri olur.",
+  "Üç iş parçacıklı öncelik tersine dönmesi: uyuyan kilitlerin de kurtarmadığını gösteriyor, Mars örneği birinci elden kaynaklı.",
+  "Model sayılarının kime ait olduğunun ve modelin nasıl kurulduğunun söylenmesi; yeniden sayımda 57 ve 5 aynen çıktı."
+ ],
+ "ozet_notu": {
+  "cekirdek": [
+   "İlk cümle fikri versin: bir kilidin boş olduğuna bakıp sonra onu almak iki ayrı adımsa iki iş parçacığı da boş görüp içeri girebilir. Kilit burada işiyle açıklansın: kritik kesimin kapısındaki ortak değişken; alan girer, ötekiler bekler. Kritik kesim, karşılıklı dışlama ve atomik önceki özette (süreçler) açıldı.",
+   "Neden: okunan değer, sen davranana kadar eskiyebilir. Donanımın test-and-set komutu eski değeri okuyup yerine 1 yazmayı tek işlem yapar; aynı anda deneyenlerden yalnız biri 0 alır. İspat iki cümlede: bayrak 0 iken içeride kimse yoktur, 1 iken tam bir kişi vardır; hiçbir adım bu eşitliği bozmaz.",
+   "Yanlış sezgi: eksik olan, okuma ve yazmanın kendisi değil, tek bir bayraktır. İki kişi için sıradan okuma ve yazmayla da çözüm vardır; donanım komutu bunu tek değişkenle, istenen sayıda iş parçacığı için yapar.",
+   "Bölünmezlik yalnız aynı anda iki kişinin girmesini önler. Birinin mutlaka girmesi (ilerleme) ve kimsenin sonsuza kadar geçilmemesi (sınırlı bekleme) ayrı isteklerdir. Basit kilitte hep aynı kişi şanssız kalabilir; numara dağıtan kilitte onu en çok N − 1 kişi geçer.",
+   "Bekleyen ya döner ya uyur. Dönen işlemciyi harcar, uyuyan iki bağlam anahtarı öder. Kilidin bırakılmasına bu bedelden az kaldıysa ve tutan başka işlemcide çalışıyorsa dönmek kazanır; tek işlemcide kazanmaz, çünkü sen dönerken o çalışamaz.",
+   "Uyumak aynı boşluğu yeniden açar: uyumaya karar verdin, uyumadan önce kilit bırakıldı ve uyandırma kimseyi bulamadı. Bu yüzden kilidi bırakmakla uyumak tek adım olmalıdır. Koşul değişkeninin `bekle` işlemi bunu yapar; uyanınca kilidi geri alır ve koşula yeniden bakılır.",
+   "Semafor negatife inmeyen bir sayaçtır: P bir azaltır, azaltamıyorsa bekletir; V bir artırır. 1 ile kilit gibi, 0 ile haber vermek için, N ile aynı anda en çok N kişi için kullanılır. İki farkı şart: semaforun sahibi yoktur, bu yüzden V'yi başkası da çağırabilir; semafor erken gelen haberi hatırlar, koşul değişkeni hatırlamaz."
+  ],
+  "ornek": "İki iş parçacığı ve tek bayrak. Birincisi bayrağı 0 okur, yazamadan durdurulur. İkincisi de 0 okur, 1 yazar ve girer. Birincisi dönünce elinde hâlâ 0 vardır; o da 1 yazar ve girer. Aynı sırayı test-and-set ile oynat: ilk gelen 0 alıp bayrağı 1 yapar, ikinci gelen 1 alır ve bekler. Aynı örnek uyuma için de geri gelir: bu kez “boş mu” sorusunun yerinde “uyuyayım mı” vardır. İki ayrı örnek kurmaya gerek yok.",
+  "sinir": "Kilit veriyi kilitlemez, yalnız aynı kilidi isteyenleri bekletir: sayacı kilitsiz artıran tek bir satır bütün güvenceyi bozar (iki işlemcide 6 milyon artırmada 195 bin ile 675 bin arasında kayıp). İçeri giren çıkmazsa, örneğin hata verip kilidi bırakmazsa, herkes sonsuza kadar bekler. Bu iki durumun sonucu bugün tam metinde yok; özete girmeden önce oraya eklenmeli.",
+  "sonrakine_birak": "Üretici-tüketicinin izi: `if` ile uyanan tüketicinin tamponu boş bulması, neden iki koşul değişkeni gerektiği, semaforda P sırasının neden önemli olduğu; güvenlik ve canlılık adları; kaç kişiyi uyandırmalı (BOUN 30). Kilitlenmenin dört koşulu ve önlenmesi, karşılaştır-ve-değiştir ile kilitsiz artırma (BOUN 31)."
+ },
+ "engeller": [
+  "Makinede C derleyicisi yok; yazının C parçası derlenmedi. Aynı adımlar Node 24'ün iş parçacıkları ve ortak belleğiyle, atomik olanı `Atomics.exchange` ile çalıştırıldı.",
+  "Kayıp ve süre ölçümleri tek makineye ait (i7-11800H, Windows 11, Node 24). Metne sayı olarak girecekse yeniden alınmalı ve koşuluyla yazılmalı; durum sayıları makineye bağlı değil.",
+  "Silberschatz, Galvin ve Gagne'nin kitabının gövdesi okunmadı; yalnız resmî içindekiler tablosu ile 6. bölümün resmî slaytları okundu.",
+  "Dijkstra'nın EWD 35 ve EWD 74 notlarında kesin tarih yok; sıralama arşiv dizininin yaklaşık yıllarına dayanıyor.",
+  "Bölüm yazılı sınav için örnek soru, konu ağırlığı ve sınav dilini yayımlamıyor; bu konunun nasıl sorulduğu bilinmiyor."
+ ]
+}

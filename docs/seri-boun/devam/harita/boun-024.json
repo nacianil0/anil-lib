@@ -1,0 +1,1165 @@
+{
+ "seri": "boun",
+ "sira": 24,
+ "slug": "alt-sinirlar-olasiliksal-ve-paralel-algoritmalar",
+ "fikir": "Daha hızlısının olup olmadığı, algoritmaya hangi hamlelere izin verdiğine bağlıdır: yalnız karşılaştırabilen bir sıralama lg(n!) sorunun altına inemez, yazı tura bu duvarı yıkmaz ama kötü girdiyi seçen düşmanı etkisizleştirir, işlemci eklemek de süreyi en uzun bağımlılık zincirinin altına indiremez.",
+ "gecersiz_kilan": "Öğeler kara kutu değilse (anahtar küçük aralıkta bir tam sayıysa ve indis olarak kullanılabiliyorsa) karşılaştırma duvarı ortadan kalkar; rastgele eksenin her girdi için verdiği n log n sözü de eşit anahtarlar iki yollu ayırmayla bölünüyorsa tutmaz.",
+ "soru": "Bir problemi daha hızlı çözmek gerçekten imkânsız mı; yazı tura atmak ya da işlemci eklemek bu cevabı değiştirir mi?",
+ "cevap": "İmkânsızlık ancak bir model içinde söylenebilir: h evet/hayır sorusu en çok 2^h cevabı ayırdığı için karşılaştırmalı sıralama en az lg(n!), yani n log n mertebesinde soru ister. Yazı tura bu sayıyı ortalamada da düşürmez, yalnız kötü girdiyi seçme gücünü düşmanın elinden alır; P işlemci süreyi en çok P'ye böler ve hızlanma işin en uzun zincire oranında (T₁/T∞) durur.",
+ "terimler": [
+  {
+   "terim": "alt sınır (problemin alt sınırı)",
+   "is": "Bir modelin izin verdiği bütün algoritmaların, henüz yazılmamış olanların da, en az ne kadar iş yapmak zorunda olduğunu söyler.",
+   "kritik": true
+  },
+  {
+   "terim": "çıktı sayarak alt sınır bulma (yazıdaki adıyla alt sınır makinesi)",
+   "is": "h soruyla en çok 2^h cevap ayrılabildiği için olası çıktı sayısının logaritmasını soru sayısına taban yapar.",
+   "kritik": true
+  },
+  {
+   "terim": "rastgeleleştirilmiş algoritma",
+   "is": "Bazı kararlarını çalışırken attığı yazı turaya göre verir; aynı girdide süresi ya da cevabı değişebilir.",
+   "kritik": true
+  },
+  {
+   "terim": "Las Vegas",
+   "is": "Cevabı hep doğru olan, şansa yalnız süresini bırakan rastgele algoritma türüdür.",
+   "kritik": true
+  },
+  {
+   "terim": "Monte Carlo",
+   "is": "Süresi baştan belli olan, küçük bir olasılıkla yanlış cevap verebilen rastgele algoritma türüdür.",
+   "kritik": true
+  },
+  {
+   "terim": "beklenen zaman",
+   "is": "Aynı girdide, algoritmanın kendi yazı turaları üzerinden alınan ortalama süredir; girdilerin ortalaması olan ortalama durumdan ayrılır.",
+   "kritik": true
+  },
+  {
+   "terim": "Freivalds denetimi",
+   "is": "A × B = C mi sorusunu çarpımı yeniden yapmadan, rastgele bir r vektörüyle A(Br) ve Cr'yi karşılaştırarak yoklar.",
+   "kritik": false
+  },
+  {
+   "terim": "iyi eksen",
+   "is": "Diziyi, iki parçası da en çok 3n/4 olacak biçimde bölen eksendir; derinliğin logaritmik kalmasını sağlar.",
+   "kritik": false
+  },
+  {
+   "terim": "paranoyak hızlı sıralama",
+   "is": "İyi bir eksen çıkana kadar yeniden çeken sürümdür; çözümlemesi kolay olsun diye kurulur.",
+   "kritik": false
+  },
+  {
+   "terim": "iş (T₁)",
+   "is": "Hesaptaki bütün adımların toplamıdır; tek işlemcinin harcayacağı süredir.",
+   "kritik": true
+  },
+  {
+   "terim": "açıklık ya da derinlik (T∞)",
+   "is": "Birbirini bekleyen adımların en uzun zinciridir; işlemci sayısı ne olursa olsun geçmesi gereken süredir.",
+   "kritik": true
+  },
+  {
+   "terim": "iş yasası",
+   "is": "P işlemci bir adımda en çok P birim iş bitirdiği için T_P'nin T₁/P'nin altına inemeyeceğini söyler.",
+   "kritik": false
+  },
+  {
+   "terim": "açıklık yasası",
+   "is": "Zincir bölünemediği için T_P'nin T∞'un altına inemeyeceğini söyler.",
+   "kritik": false
+  },
+  {
+   "terim": "hızlanma (T₁/T_P)",
+   "is": "Tek işlemcideki sürenin P işlemcideki süreye oranıdır; yazıda kullanılıyor ama tanımlanmıyor.",
+   "kritik": true
+  },
+  {
+   "terim": "paralellik (T₁/T∞)",
+   "is": "İşlemci sayısı ne olursa olsun hızlanmanın geçemeyeceği tavandır.",
+   "kritik": true
+  },
+  {
+   "terim": "açgözlü çizelgeleyici (tam adım, eksik adım)",
+   "is": "Hazır iş varken hiçbir işlemciyi boş bırakmaz; süresi T₁/P + T∞'u aşmaz, bu da en iyi çizelgenin en çok iki katıdır.",
+   "kritik": true
+  },
+  {
+   "terim": "paralel gevşeklik",
+   "is": "Paralelliğin işlemci sayısına oranıdır; büyükse hızlanma neredeyse P kat olur.",
+   "kritik": false
+  },
+  {
+   "terim": "Amdahl yasası",
+   "is": "Hesabın α kesri seriyse hızlanmanın 1/α'yı geçemeyeceğini söyler; kalan kısmın içindeki bekleme zincirini görmez.",
+   "kritik": false
+  },
+  {
+   "terim": "süper-doğrusal hızlanma",
+   "is": "P işlemciyle P kattan çok hızlanmadır; iş aynı kaldıkça bu modelde olamaz.",
+   "kritik": false
+  }
+ ],
+ "dayandigi_terimler": [
+  {
+   "terim": "karşılaştırma modeli",
+   "nerede": "BOUN 14"
+  },
+  {
+   "terim": "karar ağacı",
+   "nerede": "BOUN 14 (sıralama hâli BOUN 15)"
+  },
+  {
+   "terim": "ikili ağacın yüksekliği ile yaprak sayısı (L ≤ 2^h)",
+   "nerede": "BOUN 17, yapısal tümevarımla; ilk kullanım BOUN 14"
+  },
+  {
+   "terim": "lg(n!) = Θ(n log n)",
+   "nerede": "BOUN 17"
+  },
+  {
+   "terim": "permütasyon ve n!",
+   "nerede": "BOUN 6"
+  },
+  {
+   "terim": "Θ, Ω ve O",
+   "nerede": "BOUN 17"
+  },
+  {
+   "terim": "birleştirmeli sıralama, hızlı sıralama, eksen, ayırma",
+   "nerede": "BOUN 15"
+  },
+  {
+   "terim": "sayma sıralaması ve radix sıralaması, anahtar aralığı u",
+   "nerede": "BOUN 15"
+  },
+  {
+   "terim": "doğrudan erişim dizisi, dallanma çarpanı",
+   "nerede": "BOUN 14"
+  },
+  {
+   "terim": "B-ağacı",
+   "nerede": "BOUN 12"
+  },
+  {
+   "terim": "d-yollu heap",
+   "nerede": "BOUN 13'te adı konmadan anılıyor, BOUN 41'de sayılarla açılıyor"
+  },
+  {
+   "terim": "en iyi, en kötü ve ortalama durum",
+   "nerede": "BOUN 9"
+  },
+  {
+   "terim": "RAM modeli",
+   "nerede": "BOUN 9"
+  },
+  {
+   "terim": "evrensel hash ailesi, girdiyi seçen düşman",
+   "nerede": "BOUN 14"
+  },
+  {
+   "terim": "özyineleme ağacı",
+   "nerede": "BOUN 18 (ilk geçiş BOUN 15)"
+  },
+  {
+   "terim": "Strassen",
+   "nerede": "BOUN 20"
+  },
+  {
+   "terim": "DAG",
+   "nerede": "BOUN 16"
+  },
+  {
+   "terim": "indirgeme, birleşme özelliği, monoid",
+   "nerede": "BOUN 8"
+  },
+  {
+   "terim": "polinom zaman, sözde polinom",
+   "nerede": "BOUN 22; polinom zamanın tanımı BOUN 25'te"
+  },
+  {
+   "terim": "sayılabilirlik",
+   "nerede": "BOUN 5"
+  },
+  {
+   "terim": "beklenen değer (beklenen süre, beklenen deneme sayısı)",
+   "nerede": "acilmamis; BOUN 9'dan beri kullanılıyor, tanımı BOUN 36'da"
+  },
+  {
+   "terim": "ilk başarıya kadar deneme sayısının 1/p olması",
+   "nerede": "acilmamis; BOUN 36'da"
+  },
+  {
+   "terim": "matris–vektör çarpımı, sütun",
+   "nerede": "acilmamis; seri dışında, lineer cebir bilgisi"
+  },
+  {
+   "terim": "lg kısaltması (2 tabanında logaritma)",
+   "nerede": "acilmamis; BOUN 21 ve 22'de de açıklamasız"
+  },
+  {
+   "terim": "sıra istatistiği",
+   "nerede": "acilmamis; BOUN 20'de i'inci en küçük elemanı bulma olarak var, bu adla değil"
+  }
+ ],
+ "gonderme_yapanlar": [
+  {
+   "yazi": "BOUN 1 (Bilimsel Mülakat)",
+   "ne_ariyor": "CMPE300'ü “karmaşıklık savunması”nın kaynağı sayarken alt sınırları da anıyor.",
+   "korunacak_yer": "Karar ağacı bölümü ve Kaynakça'daki CMPE300 kaydı."
+  },
+  {
+   "yazi": "BOUN 15 (Sıralama)",
+   "ne_ariyor": "“Sıkı hâli ve genel karar ağacı kuramı algoritma analizi fazının alt sınırlar makalesine ait” diyor.",
+   "korunacak_yer": "“Karar ağacı kuramı”: modelin tanımı, iki adım, lg(n!) sonucu, 3, 10 ve 20 öğenin sayıları."
+  },
+  {
+   "yazi": "BOUN 17 (Asimptotik Analiz)",
+   "ne_ariyor": "Yükseklik lemmasını verdikten sonra “karar ağacı kuramının kendisi bu fazın alt sınırlar makalesinde formalleşecek” diyor.",
+   "korunacak_yer": "Aynı bölüm: algoritmanın neden bir ağaç olduğu ve lemmanın nerede kullanıldığı."
+  },
+  {
+   "yazi": "BOUN 23 (Graf Algoritmaları)",
+   "ne_ariyor": "Kapanışı bu yazının üç sorusunu duyuruyor; rastgele hızlı sıralamanın beklenti analizini, Monte Carlo ile Las Vegas ayrımını ve “iş ile derinlik” ayrımını burada bekliyor.",
+   "korunacak_yer": "Üç ana bölüm ve “açıklık ya da derinlik” eş adlandırması. Giriş, BOUN 23'ün kapanışını yinelemesin."
+  },
+  {
+   "yazi": "BOUN 25 (NP-Tamlık)",
+   "ne_ariyor": "Açılışı bu yazının son uyarısına yaslanıyor: sınır modele aitti, sayma sıralaması aynı problemi doğrusal zamanda çözer.",
+   "korunacak_yer": "“Bu bir model sonucudur” paragrafı. Buraya anahtar aralığı koşulu girince BOUN 25'in koşulsuz cümlesi de rapora yazılmalı."
+  },
+  {
+   "yazi": "BOUN 26 (İşletim Sistemi Nedir)",
+   "ne_ariyor": "Kapanışta “alt sınırlar makalesindeki iş ile açıklık ayrımı” sözünü kullanıyor.",
+   "korunacak_yer": "İş (T₁) ve açıklık (T∞) tanımları, bu adlarla."
+  },
+  {
+   "yazi": "BOUN 27 (Süreçler ve İş Parçacıkları)",
+   "ne_ariyor": "İş ile açıklığı çözümleme aracı diye kullanıyor, iş yasasından hızlanmanın P'yi geçemeyeceğini çıkarıyor; kapanışı “optimalin en fazla iki katı” kalıbını anıyor.",
+   "korunacak_yer": "İki tanım, iki yasa ve iki kat sonucu. “Hızlanmanın tavanını açıklık belirler” sözü orada da var; burada düzelirse orası da düzelmeli."
+  },
+  {
+   "yazi": "BOUN 28 (CPU Zamanlama)",
+   "ne_ariyor": "Açgözlü çizelgeleyici teoremini T_P ≤ T₁/P + T∞ olarak ve “optimalin en fazla iki katıdır” sonucuyla geri çağırıyor.",
+   "korunacak_yer": "Teorem kutusu, tam ve eksik adım ispatı, 2·max eşitsizliği."
+  },
+  {
+   "yazi": "BOUN 35 (Koruma, Güvenlik)",
+   "ne_ariyor": "Doğruluğu bir olasılık iddiasına bağlama dilini buradan alıyor. Kapanışında bu yazının “beklenti girdiden değil madenî paradan gelir” dediğini, ama beklenen değeri hiç tanımlamadığını söylüyor.",
+   "korunacak_yer": "Freivalds'ın hata payı ve 2^(−k) hesabı; madenî para cümlesi. Beklenen değerin biçimsel tanımı buraya girerse BOUN 35 ve 36'daki bu cümle yanlış olur."
+  },
+  {
+   "yazi": "BOUN 36 (Olasılık ve İstatistik)",
+   "ne_ariyor": "“Paranoyak hızlı sıralamanın beklenti analizini yapmıştık” diyor; iyi eksen (3n/4), 1/p ≤ 2, Monte Carlo ile Las Vegas ayrımı ve “her girdi için geçerlidir” sözü buradan geliyor.",
+   "korunacak_yer": "Paranoyak sürüm, iyi eksen tanımı ve tablo yerinde kalsın. “Her girdi” sözüne burada konacak farklı öğe koşulu orada da eksik."
+  },
+  {
+   "yazi": "BOUN 37 (Bilgisayar Organizasyonu)",
+   "ne_ariyor": "Boru hattını “iş ile açıklık ayrımının donanımdaki akrabası” diye anlatıyor.",
+   "korunacak_yer": "İş toplamdır, açıklık bekleme zinciridir ayrımı."
+  },
+  {
+   "yazi": "BOUN 41 (Kapanış)",
+   "ne_ariyor": "Son tekrar listesinde “Las Vegas'ta süre, Monte Carlo'da cevap rastgele değişkendir” diyor.",
+   "korunacak_yer": "Monte Carlo ve Las Vegas tablosu."
+  }
+ ],
+ "gondermeler": [
+  {
+   "hedef": "Hashing (BOUN 14)",
+   "ne_ariyor": "Karar ağacı argümanının arama için kurulmuş hâli",
+   "hedefte": "var",
+   "not": "“Karşılaştırma modelinin duvarı” bölümü: üç adım, n + 1 çıktı (n öğeden her biri ya da “yok”), ⌈lg⌉ − 1 farkının düğüm saymaktan geldiği. “Sezgisel” denemeyecek kadar tam."
+  },
+  {
+   "hedef": "Sıralama (BOUN 15)",
+   "ne_ariyor": "Karar ağacı argümanının sıralama için kurulmuş hâli",
+   "hedefte": "var",
+   "not": "n! yaprak, log₂ L ve (n/2)^(n/2) hesabı orada da var; buradaki 43. ve 47. satırlar aynı ispatı yineliyor."
+  },
+  {
+   "hedef": "Asimptotik Analiz (BOUN 17)",
+   "ne_ariyor": "Yükseklik lemmasının yapısal tümevarım ispatı ve lg(n!) = Θ(n log n)",
+   "hedefte": "var",
+   "not": "İkisi de “Bir borcu kapatalım” bölümünde, c = 1/4 ve n₀ = 4 tanıklarıyla."
+  },
+  {
+   "hedef": "Hashing (BOUN 14)",
+   "ne_ariyor": "“dallanma çarpanını kırmak” sözü ve doğrudan erişimin dallanmayı doğrusal yapması",
+   "hedefte": "kismen",
+   "not": "Fikir var, tırnaklı söz birebir yok (“dallanma çarpanını sabit olmaktan çıkarabilirsek sınır düşer”). B-ağacı için bu yazının tersini söylüyor: taban değişmişti ama çarpan hâlâ sabitti."
+  },
+  {
+   "hedef": "Dengeli Arama (BOUN 12) ve Heap (BOUN 13)",
+   "ne_ariyor": "B-ağacının ve d-yollu heap'in aynı takasın başka yüzleri olması",
+   "hedefte": "kismen",
+   "not": "BOUN 12 kazancı blok okumasıyla, BOUN 13 ekleme ile çıkarma arasındaki değiş tokuşla anlatıyor. Karşılaştırma sınırının aşıldığını söyleyen yok."
+  },
+  {
+   "hedef": "Sıralama (BOUN 15)",
+   "ne_ariyor": "Hızlı sıralamanın en kötü durumu ve rastgele karıştırmanın bunu “kurtardığı”",
+   "hedefte": "kismen",
+   "not": "Θ(n²) var. “Kurtardı” sözü yok; orada kötü durumun girdinin özelliği olmaktan çıktığı ama yok olmadığı yazıyor. Farklı anahtarlarla 1,39·n log₂ n sabiti de orada; buradaki 2,4 onunla bağdaşmıyor."
+  },
+  {
+   "hedef": "Yinelemeler (BOUN 18)",
+   "ne_ariyor": "Seviye seviye okunan özyineleme ağacı",
+   "hedefte": "var",
+   "not": "Seviye başına iş ve derinlik okuması orada; dengesiz bölme (n/4, 3n/4) örneği yok, bu yazı ilk kez kullanıyor."
+  },
+  {
+   "hedef": "Hashing (BOUN 14)",
+   "ne_ariyor": "Evrensel hash ailesi ve girdiyi seçen düşman",
+   "hedefte": "var",
+   "not": "Orada “senin hangi h'yi seçtiğini bilmediği sürece” koşulu da yazılı; burada düşmüş."
+  },
+  {
+   "hedef": "Karmaşıklık (BOUN 9)",
+   "ne_ariyor": "En iyi, en kötü ve ortalama durum ayrımı",
+   "hedefte": "var",
+   "not": "Ortalama durumun bir dağılım varsaydığı uyarısıyla birlikte."
+  },
+  {
+   "hedef": "RAM modeli (BOUN 9)",
+   "ne_ariyor": "Komutların tek tek, paralellik olmadan çalıştığı varsayımı",
+   "hedefte": "var",
+   "not": ""
+  },
+  {
+   "hedef": "Cebirsel Yapılar (BOUN 8)",
+   "ne_ariyor": "“birleşme özelliği paralel indirgemeye izin verir” sözü ve boş parça için monoid",
+   "hedefte": "kismen",
+   "not": "İçerik var (işlem birleşmeliyse liste istenen yerden bölünür, boş parça için birim eleman); tırnak içindeki cümle birebir geçmiyor."
+  },
+  {
+   "hedef": "Dinamik Programlama (BOUN 22)",
+   "ne_ariyor": "0/1 sırt çantasında O(nC)'nin neden polinom sayılmadığı",
+   "hedefte": "var",
+   "not": ""
+  },
+  {
+   "hedef": "Graf Algoritmaları (BOUN 23)",
+   "ne_ariyor": "Maliyet muhasebesi (işlem sayısı × işlem bedeli)",
+   "hedefte": "var",
+   "not": "BOUN 25 bu muhasebeyi indirgemede gerçekten kullanıyor."
+  },
+  {
+   "hedef": "Kümeler (BOUN 5)",
+   "ne_ariyor": "Sayılabilirlik ve hesaplanamayan fonksiyonların varlığı",
+   "hedefte": "var",
+   "not": ""
+  },
+  {
+   "hedef": "Sıradaki yazı (BOUN 25)",
+   "ne_ariyor": "P ve NP'nin niceleyicili tanımı, indirgeme, durma problemi",
+   "hedefte": "var",
+   "not": "BOUN 25'in açılışı aynı köprüyü yeniden kuruyor."
+  }
+ ],
+ "bosluklar": [
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "yuksek",
+   "yer": "Paralel algoritmalar, sondan ikinci anlatı paragrafı (aynı sav ikinci “Sesli anlat” kutusunda)",
+   "alinti": "Paralel hızlı sıralamanın işi Θ(n lg n), açıklığı ise Θ(n)'dir, çünkü ayırma adımı seridir",
+   "sorun": "Karşılaştırma eşit koşullarda yapılmıyor. Birleştirmeli sıralamanın Θ(lg³ n) açıklığı yalnız birleştirme adımı da paralelleştirildiğinde geçerlidir; hızlı sıralama ise ayırması seri bırakılarak sayılmış. Okur farkı iki algoritmanın doğasına bağlıyor (“biri binlerce çekirdeği doyurabilirken diğeri yirmiden fazlasından yararlanamıyor”). Oysa farkı yaratan, hangi adımın seri bırakıldığıdır: iki özyinelemeli çağrıyı paralel çalıştırıp birleştirmeyi seri bırakan birleştirmeli sıralama da Θ(n) açıklıkta kalır. Yazı bileşim kurallarını (ardışıkta toplanır, paralelde büyüğü alınır) veriyor ama hiç kullanmıyor; sonuç tam oradan çıkardı.",
+   "kanit": "MIT 6.172 Ders 8 slaytları seri birleştirmeyle açıklığı T∞(n) = T∞(n/2) + Θ(n) = Θ(n), paralelliği Θ(lg n) bulup birleştirmenin de paralelleştirilmesi gerektiğini söylüyor; Θ(lg³ n) ve Θ(n/lg² n) ondan sonra geliyor (https://ocw.mit.edu/courses/6-172-performance-engineering-of-software-systems-fall-2018/resources/mit6_172f18_lec8/). 7. dersin dökümüne göre ayırma paralel yazılırsa hızlı sıralamanın açıklığı Θ(lg² n), paralelliği n/lg n mertebesine çıkıyor (https://ocw.mit.edu/courses/6-172-performance-engineering-of-software-systems-fall-2018/497aa98bab1b3b9e643653a8a2af2a3b_a_R_DpsENfk.pdf). Kendi sayımım, n = 10⁶: seri birleştirmeli sıralamada iş 18.951.425, açıklık 1.999.986, oran 9,5; seri ayırmalı hızlı sıralamada benzetimle 6,3. İki algoritma aynı koşulda birbirine yakın.",
+   "oneri": "Önce koşulu yaz, sonra farkı bileşim kuralıyla türet: iki çağrı paralel, ardından birleştirme gelir, öyleyse T∞(n) = T∞(n/2) + birleştirmenin açıklığı. Birleştirme seriyse n + n/2 + n/4 + … < 2n, yani Θ(n); birleştirme de paralelse (açıklığı Θ(lg² n)) toplam Θ(lg³ n). Hızlı sıralamada aynı rolü ayırma oynar. Kapanış “iki algoritma” üzerinden değil, seri bırakılan adım üzerinden kurulsun: çekirdek eklemeden önce en uzun seri adımı ara. Kaynakçaya 6.172 Ders 8 girsin. Okur yayındaki metinden yanlış bir karşılaştırma öğrendiği için bu düzeltme revision_note ister; şimdiki not (26 Ekim 2026) açıklığın polilogaritmik olduğunu koşulsuz duyuruyor, yenisi koşulu söylemeli."
+  },
+  {
+   "tur": "yanlis_hesap",
+   "onem": "yuksek",
+   "yer": "Paralel algoritmalar, aynı paragraf ve ikinci “Sesli anlat” kutusu",
+   "alinti": "paralelliği yalnızca Θ(lg n) olur ve n = 10⁶ için bu 20 demektir",
+   "sorun": "Θ(lg n) sayı vermez, yalnız büyüme hızını söyler; sabitler atıldıktan sonra lg 10⁶ ≈ 20 “paralellik 20” diye okunamaz. Sayarak bulunan oran yaklaşık 6'dır. Aynı yanlış okuma kutuda (“bir milyon öğede yirmiden fazla işlemciden yararlanamaz”) ve “binlerce çekirdeği doyurabilirken” sözünde var: n/lg² n = 2.517 de sabitsiz bir sayıdır.",
+   "kanit": "Karşılaştırma sayarak yeniden hesap: beklenen iş 2(n + 1)Hₙ − 4n = 24,8 milyon. Rastgele eksende büyük parça ortalama 3n/4'tür; seri ayırmaların zinciri yaklaşık n + 3n/4 + 9n/16 + … = 4n eder. Oran 24,8/4 = 6,2. Benzetim (n = 10⁶, 12 koşu): açıklık 3,92n, paralellik 6,28. Yazının dayandığı 6.172 Ders 7'de de bir milyon sayılık ölçümde açıklık yasasının sınırı yaklaşık 6, gözlenen en büyük hızlanma yaklaşık 5; ders dökümü, sabitler yüzünden değerin tam lg n olmadığını ayrıca belirtiyor (https://ocw.mit.edu/courses/6-172-performance-engineering-of-software-systems-fall-2018/497aa98bab1b3b9e643653a8a2af2a3b_a_R_DpsENfk.pdf).",
+   "oneri": "“20 demektir” çıksın, yerine sayan bir hesap gelsin: “Bir milyon farklı sayıda iş yaklaşık 25 milyon karşılaştırmadır. Büyük parça ortalama dörtte üç kaldığı için art arda gelen ayırmaların zinciri 4 milyon sürer. Oran 6: kaç çekirdek koyarsan koy hızlanma bunu geçmez.” Birleştirmeli sıralama için “binlerce çekirdek” yerine paralelliğin n ile birlikte büyüdüğü söylenebilir; sayı verilecekse ölçülmüş olsun. Kutudaki “yirmiden fazla” kutuyla birlikte kalksın."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "yuksek",
+   "yer": "Rastgeleleştirilmiş algoritmalar, “İki incelik” paragrafı (paranoyak sürümün hemen ardından)",
+   "alinti": "en kötü durum hâlâ Θ(n²)'dir. Rastgeleleştirme bunu ortadan kaldırmaz, yalnızca ihtimalini yok denecek kadar küçültür",
+   "sorun": "İki ayrı algoritma tek algoritma gibi anlatılıyor. Beklenti hesabı, iyi eksen bulana kadar yeniden çeken “paranoyak” sürüm için yapıldı; Θ(n²) uyarısı ise ilk çektiği ekseni kullanan düz sürüme ait. Paranoyak sürümde her parça en çok 3n/4 olduğundan derinlik log_{4/3} n'yi geçmez, karesel özyineleme zinciri hiç oluşmaz; orada kötü şans uzun bir deneme serisi demektir ve sürenin üst sınırı yoktur. Bölümün adını taşıyan düz rastgele hızlı sıralamanın beklenen süresinin n log n olduğu ise hiç gösterilmiyor. “Yok denecek kadar” sözünün de hesabı yok.",
+   "kanit": "6.046J Ders 6 notları iki sürümü ayırır: düz sürümün beklentisi için ders kitabına gönderir, kendisi bir çeşidini çözümler (https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/resources/lecture-6-notes/). Benzetim (n = 10⁶, 12 koşu): düz sürümde ortalama derinlik 48,6 ve iş 1,24·n lg n; paranoyakta derinlik 30,0 (üst sınırı 48,0) ve iş 1,85·n lg n. Düz sürümde tam en kötü yolun, yani her adımda en küçüğün ya da en büyüğün seçilmesinin olasılığı 2^(n−1)/n!: n = 10'da 512/3.628.800, yaklaşık 7.100'de 1; n = 20'de 2,2·10⁻¹³.",
+   "oneri": "İki yoldan biri seçilsin. (a) Düz sürümü doğrudan çözümle: sıralı dizide i'inci ile j'inci öğe, ancak aralarındaki j − i + 1 öğe içinden ilk eksen seçilen bu ikisinden biriyse karşılaştırılır; olasılık 2/(j − i + 1). Bütün çiftler toplanınca sonuç 2n ln n'yi, yani 1,39·n lg n'yi geçmez; sıralama yazısındaki 1,39 da böylece açıklanır. (b) Paranoyak sürümle yetinilecekse hangi cümlenin hangi sürüme ait olduğu yazılsın: paranoyakta derinlik sınırlıdır, deneme sayısı değil; düz sürümde deneme tektir, derinlik n'ye kadar uzayabilir. BOUN 36 “paranoyak hızlı sıralamanın beklenti analizini yapmıştık” dediği için o çözümleme kısalsa da kalmalı. Olasılık cümlesine 2⁹/10! ve 2¹⁹/20! konabilir; 10! ve 20! önceki bölümde zaten hesaplanmış."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "yuksek",
+   "yer": "Rastgeleleştirilmiş algoritmalar, “İki incelik” paragrafı",
+   "alinti": "rastgeleleştirilmiş analiz her girdi için geçerlidir, çünkü rastgelelik algoritmanın içindedir",
+   "sorun": "İki koşul söylenmemiş ve ikisi de sonucu değiştiriyor. Birincisi öğelerin farklı olması: “aralık öğelerin yarısından fazlasını içerir” sayımı buna dayanır. Bütün öğeler eşitse ve ayırma iki yolluysa (eşitler tek yana gider) hangi ekseni çekersen çek parça n − 1 kalır; düz sürüm kesin olarak karesel çalışır, paranoyak sürüm iyi eksen bulamadığı için bitmez. Rastgelelik içeride olduğu hâlde “her girdi” tutmaz. İkincisi, düşmanın atışları önceden görememesi: hashing yazısı bunu “senin hangi h'yi seçtiğini bilmediği sürece” diye söylüyordu, burada koşul düşmüş.",
+   "kanit": "Çalıştırdım (rastgele eksen, n = 2.000): farklı anahtarlarla 23.891 karşılaştırma; bütün anahtarlar eşitken iki yollu ayırmayla 1.999.000 = n(n − 1)/2; yalnız 10 farklı değer varken 207.043; bütün anahtarlar eşitken üç yollu ayırmayla 1.999. 6.046J Ders 6 ayırmayı üç parçayla yapar (küçükler, büyükler, eşitler); “her girdi” sözü orada bu yüzden doğrudur (https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/resources/lecture-6-notes/). Sıralama yazısı da 1,39 sabitini “farklı anahtarlı” koşuluyla vermişti.",
+   "oneri": "Sözü koşuluyla kur: “Öğeler farklıysa ya da eksene eşit olanları ayrı bir parçada topluyorsan, beklenen süre her girdi için n log n'dir; düşman diziyi seçebilir, atacağın yazı turayı göremez.” Ardından karşı örnek: 2.000 eşit öğede iki yollu ayırma, eksen ne olursa olsun 1.999.000 karşılaştırma yapar. Özetin “hangi koşulda geçmez” cümlesine de malzeme olur. BOUN 36'daki “Her girdi için geçerlidir” aynı koşula bağlı; raporun baska_yazi alanına yazılsın."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "yuksek",
+   "yer": "Mülakatta nasıl görünür, 1. paragraf (aynı çerçeve girişteki “madenî para atmasına izin verirsem ne kazanırım?” sorusunda)",
+   "alinti": "hayır ve nedenini ispatlayabilirim, evet ama olasılıkla, evet ama işlemci ekleyerek ve şu tavana kadar",
+   "sorun": "Yazı, birinci bölümde kurduğu duvarın rastgelelikle aşılıp aşılmadığını hiç söylemiyor; bu çerçeve de “evet, olasılıkla daha hızlı olur” dedirtiyor. Yanlış: rastgele karşılaştırmalı sıralama da beklenen karşılaştırma sayısını lg(n!)'in altına indiremez. Rastgelelik sıralamada hız değil, kötü girdiye karşı güvence kazandırır; “evet ama olasılıkla” yalnız Freivalds gibi küçük bir hata payını kabul eden Monte Carlo için doğrudur. Bu köprü olmayınca “beklenen süre Θ(n log n)” sözünün alt yanı da dayanaksız kalıyor: T(n) ≤ … bağıntısı yalnız üst sınır verir. Üç bölümü birbirine bağlayan asıl fikir burada eksik.",
+   "kanit": "L yapraklı ikili ağaçta ortalama yaprak derinliği de lg L'nin altına inemez. Şekil 1'deki ağaçta derinlikler 2, 3, 3, 2, 3, 3: ortalama 16/6 = 2,67, lg 6 = 2,58. Rastgele algoritma, yazı turaları sabitlenmiş ağaçların ortalamasıdır; her biri ortalamada en az lg(n!) ödüyorsa ortalamaları da öder. CLRS 4. baskı Problem 8-1'in resmî çözümü (e) ve (f) şıklarında ortalama durum ve rastgele sıralama için Ω(n lg n) bulur (https://mitp-content-server.mit.edu/books/content/sectbyfn?collid=books_pres_0&id=11599&fn=selected-solutions.pdf, s. 8-5); Northeastern ders notlarında Teorem 5.2 ve 5.3 aynı sonuçtur (https://khoury.northeastern.edu/home/vip/teach/Algorithms/4_sortingB/lecture_notes/lect0913.pdf). Kendi hesabım: rastgele hızlı sıralama 10 öğede beklenen 24,4 karşılaştırma yapar, lg(10!) = 21,8.",
+   "oneri": "Köprüyü rastgelelik bölümünün başına ya da “madenî para” paragrafının yanına koy: “Yazı tura bu duvarı yıkmaz. Paranın bütün sonuçlarını önceden yazsan geriye sıradan bir karar ağacı kalır ve onun yolları ortalamada da lg(n!)'den kısa değildir. Değişen, hangi girdinin kötü olduğunu artık kimsenin önceden bilememesidir.” Çerçeve cümlesi de buna göre: alt sınır “bu modelde hayır”; Las Vegas “daha hızlı değil, ama hep kötü olan girdi kalmaz”; Monte Carlo “küçük bir hata payını kabul edersen”; paralellik “toplam iş aynı, bekleme kısalır, en uzun zincire kadar”."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "yuksek",
+   "yer": "Üç yeni soru, 3. paragraf",
+   "alinti": "mülakatta üçü de \"bunu daha hızlı yapamaz mıydın?\" sorusuna verilecek cevabın parçasıdır",
+   "sorun": "Konuyu öğrenmenin gerekçesini, yüksek lisans adayının gireceği sözlü mülakata bağlıyor. Yüksek lisansta sözlü bilimsel mülakat kalktı; okur hazırlığını bugün olmayan bir sınava göre kurar. Sözlü yalnız doktora başvurusunda, yazılıyı geçenler için sürüyor.",
+   "kanit": "Yüksek lisans sayfası, 23 Aralık 2026'da çekildi: “All applicants are required to take the written scientific examination.” (https://cmpe.bogazici.edu.tr/graduate/ms-program/). Aynı sayfaya göre 12 soru var, 6'sı çözülüyor (3 zorunlu programlama, geri kalan 9 sorudan 3'ü); veri yapıları ve algoritmalar ileri konular arasında. Alt sınır, rastgele ya da paralel algoritma sorulacağına dair bir ayrıntı yayımlanmıyor. Sözlü sınav doktora sayfasında: https://cmpe.bogazici.edu.tr/graduate/phd-program/",
+   "oneri": "Paragraf çıksın. Gerekçe gerekiyorsa tek cümle yeter: bu üç sorunun cevabını yazıp gösterebilmek, algoritma sorularında “neden daha hızlısı yok?” kısmını açıkta bırakmaz. Sınavda ne sorulacağına dair söz verme; “veri yapıları ve algoritmalar yazılı sınavın seçmeli konularından biri (Aralık 2026 itibarıyla)” denebilir."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "orta",
+   "yer": "Karar ağacı kuramı, birinci “Sesli anlat” kutusu",
+   "alinti": "\"Karşılaştırmalı sıralamanın n log n alt sınırını tahtaya ispatla. Doksan saniye.\"",
+   "sorun": "Tahta başı ve saniye ölçüsü sözlü mülakatın kurgusu; yüksek lisans adayının sınavı artık yazılı. Altındaki 150 sözcüklük “omurga” da yukarıdaki ispatı baştan yineliyor.",
+   "kanit": "Yüksek lisans sayfası (https://cmpe.bogazici.edu.tr/graduate/ms-program/, 23 Aralık 2026'da çekildi) bütün adaylar için yazılı bilimsel sınav tanımlıyor, sözlüden söz etmiyor. Sözlü bilimsel sınav yalnız doktora sayfasında ve yazılıyı geçenler için var (https://cmpe.bogazici.edu.tr/graduate/phd-program/). Kutunun metni bölümün 33–47. satırlarıyla karşılaştırıldı: model, iki adım, (n/2)^(n/2) ve model uyarısı aynı sırayla geçiyor; yeni bilgi yok.",
+   "oneri": "Kutu çıksın. İspatlama becerisi yaşasın: okurun gerçekten durup deneyeceği bir an gerekiyorsa aynı yöntemi başka probleme taşıt, örneğin “en büyüğü bulmak için bu sayım kaç der, sence yeter mi?”. Cevabı (lg n der, gerçekte n − 1) hemen arkasından gelir ve yöntemin sınırını öğretir."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "orta",
+   "yer": "Paralel algoritmalar, ikinci “Sesli anlat” kutusu",
+   "alinti": "\"Bir paralel algoritmanın maliyetini nasıl ölçersin? Neden tek bir sayı yetmez? Altmış saniye.\"",
+   "sorun": "Aynı sözlü kurgu. Üstelik omurga, yazının iki yanlışını da yineliyor: “paralel birleştirmeli sıralamanın açıklığı” koşulsuz, “yirmiden fazla işlemciden yararlanamaz” ise Θ'dan okunmuş bir sayı.",
+   "kanit": "Yüksek lisans sayfası (https://cmpe.bogazici.edu.tr/graduate/ms-program/, 23 Aralık 2026'da çekildi) bütün adaylar için yazılı bilimsel sınav tanımlıyor, sözlüden söz etmiyor. Sözlü bilimsel sınav yalnız doktora sayfasında ve yazılıyı geçenler için var (https://cmpe.bogazici.edu.tr/graduate/phd-program/). Yirmi sayısının yeniden hesabı: yaklaşık 6 (ikinci bulgu).",
+   "oneri": "Kutu çıksın; içindeki iyi soru (“Neden tek bir sayı yetmez?”) bölümün açılışına taşınsın ve örnekle cevaplansın: ikisi de 7 toplama yapan iki yol, biri sayıları sırayla ekler (7 adım bekler), öteki ikişer ikişer toplar (3 adım). İşleri aynı, açıklıkları farklı."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "orta",
+   "yer": "Mülakatta nasıl görünür, başlık ve 1. paragraf",
+   "alinti": "Bu üç konu, \"daha hızlısını yapabilir misin?\" sorusunun üç farklı cevabıdır",
+   "sorun": "Bölüm, konunun yüksek lisans mülakatında nasıl karşına çıkacağını anlatıyor; o mülakat artık yok. İçeriğin yaklaşık dörtte üçü yine de sınavdan bağımsız bir beceri olarak yaşar, ama çoğu gövdeyi yineliyor. Beş hata: model belirtmek (yaşar, gövdede var), yaprak sayısını doğru saymak (yaşar, örneksiz), beklenen ile ortalamayı ayırmak (yaşar, gövdede var), Monte Carlo ile Las Vegas'ı ayırmak (yaşar, tabloda var), yalnız işe bakmamak (yaşar ama yanlış söylenmiş). Süper-doğrusal hızlanma paragrafı tamamen kavramsal, yaşar. İngilizce karşılıklar kaynak okurken işe yarar, yaşar. Yaşamayan: çerçeve cümlesi ve bölüm başlığı.",
+   "kanit": "Yüksek lisans sayfası (https://cmpe.bogazici.edu.tr/graduate/ms-program/, 23 Aralık 2026'da çekildi) bütün adaylar için yazılı bilimsel sınav tanımlıyor, sözlüden söz etmiyor. Sözlü bilimsel sınav yalnız doktora sayfasında ve yazılıyı geçenler için var (https://cmpe.bogazici.edu.tr/graduate/phd-program/).",
+   "oneri": "Bölüm bir bütün olarak kalkıp parçaları yerlerine gitsin: model uyarısı zaten yerinde; yaprak sayma hatası arama paragrafına n + 1 ile 2n + 1 örneğiyle; süper-doğrusal hızlanma iş yasasının yanına; İngilizce terimler ilk geçtikleri yere parantezle. Çerçeve cümlesi düzeltilmiş hâliyle (rastgelelik duvarı yıkmaz) rastgelelik bölümünün açılışında işe yarar. Bölüm kalacaksa başlık H2 olarak korunur ama ilk cümle sözlü sınavı değil, yazılı bir soruda ispatı nasıl kuracağını anlatmalı."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Üç yeni soru, 2. paragraf",
+   "alinti": "bir alt sınır ise bütün olası algoritmalar hakkında bir iddiadır ve onu ispatlamak bambaşka bir iştir",
+   "sorun": "Tanım modelsiz verilmiş. Okur “bütün olası algoritmalar” sözünü öğreniyor, birkaç paragraf sonra sayma sıralamasının o sınırın altına indiğini okuyor; ya tanım ya ispat yanlış görünüyor. Yazının kendi uyarısı da (“söylemezsen iddian yanlıştır”) bu cümleyi yanlış sayar. “Bambaşka bir iştir” neden başka olduğunu söylemiyor.",
+   "kanit": "Jeff Erickson'ın alt sınır notları tam bu noktadan başlıyor: “bütün algoritmalar”ın biçimsel bir tanımı olmadığından önce hangi algoritmaların sayıldığını ve neyin ölçüldüğünü belirleyen bir hesaplama modeli seçilir (https://jeffe.cs.illinois.edu/teaching/algorithms/notes/12-lowerbounds.pdf, karar ağaçları bölümünün başı).",
+   "oneri": "“Alt sınır, belirli hamlelere izin verilen bütün algoritmalar hakkında bir iddiadır, henüz kimsenin yazmadıkları da içinde. Tek tek deneyerek gösterilemez; hepsinde ortak olan bir şeyi bulman gerekir.” Ortak şey bir sonraki bölümde gelir: hepsi aynı türden bir ağaçtır."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Karar ağacı kuramı, Adım 2'nin ardındaki cümle; Şekil 1'in başlığı",
+   "alinti": "Bu iki adım birleşince kurallı bir alt sınır makinesi elde ederiz: çıktı sayısını say, logaritmasını al.",
+   "sorun": "Yöntem her problemde iyi bir sınır verirmiş gibi sunuluyor. Verdiği sayı doğrudur ama çok zayıf olabilir; ona ulaşılabildiğini göstermek için ayrıca bir algoritma gerekir. En büyüğü bulmada n olası cevap vardır, yöntem lg n der; oysa n − 1 karşılaştırma gerekir. Bu sınır söylenmezse okur yöntemi ilk başka probleme taşıdığında “en büyüğü bulmak logaritmiktir” gibi bir sonuca varır.",
+   "kanit": "n = 10⁶ için yöntem 20 der, gerçek 999.999: en büyük olmayan her öğe en az bir karşılaştırmada kaybetmelidir ve bir karşılaştırma tek kaybeden çıkarır. CMU 15-451 Ders 2 (https://www.cs.cmu.edu/~15451-f25/lectures/lecture02.pdf, bölüm 2.1) ve Erickson'ın notları (https://jeffe.cs.illinois.edu/teaching/algorithms/notes/12-lowerbounds.pdf, en büyüğü bulma bölümü) aynı örneği verir. Sıralamada da tam tutmayabilir: 12 öğede ⌈lg 12!⌉ = 29, en iyi yöntem 30 karşılaştırma ister (https://oeis.org/A036604).",
+   "oneri": "“Makine” sözünden hemen sonra sınırını göster: “Bu sayı bir tabandır, ulaşılacağına söz vermez. En büyüğü bulmayı dene: n olası cevap var, sayım lg n der. Oysa en büyük olmayan her öğe en az bir kez kaybetmelidir ve her karşılaştırma tek kaybeden çıkarır; n − 1 gerekir.” Sıralamada 10 öğe için 22'ye, 20 öğe için 62'ye gerçekten ulaşan yöntemler olduğunu (https://oeis.org/A036604) bir yan cümlede söylemek sayıları anlamlı kılar."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "orta",
+   "yer": "Karar ağacı kuramı, “Bu bir model sonucudur” paragrafı",
+   "alinti": "B-ağacının blok başına dallanmayı büyütmesi de, d-yollu heap de aynı takasın başka yüzleridir",
+   "sorun": "Veri yapısının ağacı ile algoritmanın karar ağacı karıştırılıyor. B-ağacı ve d-yollu heap düğüm başına daha çok çocuk tutar ama çocuğu yine karşılaştırarak seçer: karar ağacının dallanması ikide kalır, karşılaştırma sınırı aynen geçer. B-ağacının azalttığı karşılaştırma değil blok okumasıdır; d-yollu heap'te ağaç kısalırken seviye başına karşılaştırma artar. Doğrudan erişimle aynı cümlede anılınca okur bu ikisinin de n log n'in altına indiğini sanabilir.",
+   "kanit": "Bir milyar anahtarda 100 dallı ağaç 4,5 seviyedir, her seviyede 100 çocuktan birini seçmek lg 100 = 6,64 karşılaştırma ister: çarpım 29,9 = lg 10⁹. d-yollu heap için kapanış yazısının (BOUN 41) sayımı: bir milyon öğede aşağı süzülme d = 2'de 19, d = 4'te 30, d = 16'da 75 karşılaştırma. Hashing yazısı da B-ağacı için “çarpan hâlâ sabitti” deyip onu doğrudan erişimden ayırmıştı.",
+   "oneri": "Cümle çıksın ya da ayrımı göstersin: “B-ağacı bu duvarı aşmaz: bir düğümde yüz çocuktan birini seçmek yine yaklaşık yedi karşılaştırmadır. Azalttığı, diskten okunan blok sayısıdır.” d-yollu heap buradan kalksın; kapanış yazısı onu kendi sayılarıyla anlatıyor. BOUN 13'ün aynı benzetmesi (“dallanma çarpanı tartışmasının aynısıdır”) rapora yazılsın."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Karar ağacı kuramı, “Bu bir model sonucudur” paragrafı (aynı söz Şekil 1'in dip notunda, birinci kutuda ve “Beş tipik hata”da)",
+   "alinti": "Sayma sıralaması ve radix sıralaması n log n'in altına iner, çünkü karşılaştırma modelinde değildirler",
+   "sorun": "Modelden çıkmak yetmez, anahtar aralığının da küçük olması gerekir. Sayma sıralaması Θ(n + u) sürer; u, n'den çok büyükse n log n'den kat kat yavaştır. Koşul yazılmadığı için okur “modeli bırakınca hızlanır” diye öğreniyor.",
+   "kanit": "6.006 Ders 5 notları: sayma sıralaması n + u, yalnız u = O(n) ise doğrusal; radix n + n·log_n u, yalnız u, n'nin sabit bir kuvvetiyle sınırlıysa doğrusal (https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_lec5/). Hesap: 10⁶ tane 64 bitlik anahtarda u = 2⁶⁴ ≈ 1,8·10¹⁹ hücre, n lg n ≈ 2·10⁷. Sıralama yazısı koşulu doğru vermişti (“u = O(n) ise bu doğrusaldır”).",
+   "oneri": "“Anahtarlar 0 ile u arasında tam sayıysa ve u, n'den çok büyük değilse sayma sıralaması n log n'in altına iner, çünkü anahtarı karşılaştırmaz, dizi indisi olarak kullanır.” Bir milyon kişiyi yaşa göre sıralamak (121 kutu) iyi bir örnek olur. Kapanıştaki “sayma sıralaması iner” sözüne ve Şekil 1'in dip notuna da koşul eklensin."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Karar ağacı kuramı, “Arama” paragrafı",
+   "alinti": "değerin hangi konumda olduğu ya da hangi iki öğe arasına düştüğüdür: en az n + 1 farklı çıktı",
+   "sorun": "Tanımla sayı tutmuyor. Cevap ya bir konum ya da iki öğenin arası ise n konum ve n + 1 boşluk vardır: 2n + 1 cevap. n + 1 ancak cevap bir konum ya da “yok” ise çıkar; hashing yazısı öyle saymıştı, Şekil 1'in içinde de “aramada çıktı n + 1” yazıyor. “En az” sözü eşitsizliği kurtarıyor. Ama yazı, yaprak sayarken yapılan hatanın “bütün ispatı” bozduğunu kendisi söylüyor; okur sayımın tutmadığı bir örnekle kalıyor.",
+   "kanit": "n = 3: konum ya da yok 4 cevap, ⌈lg 4⌉ = 2; konum ya da aralık 7 cevap, ⌈lg 7⌉ = 3. n = 10⁶: 20'ye karşı 21. Asimptotik sonuç değişmiyor. 6.006 Ders 4 de her çıktı için bir yaprak sayıp n + 1 buluyor (https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_lec4/).",
+   "oneri": "“Cevap ya bir konumdur ya da ‘yok’tur: n + 1 olasılık” diye düzelt. İkinci sayım karşılaştırma olarak kullanılabilir: “Yokken nereye ekleneceğini de sorarsan 2n + 1 cevap olur; sınır yalnız bir soru artar.” Bu, soruyu değiştirmenin sınırı nasıl değiştirdiğini gösterir ve “yaprak sayısını yanlış saymak” hatasının örneği olur."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Rastgeleleştirilmiş algoritmalar, çarpım denetleyicisinin analizi",
+   "alinti": "j'inci bileşenini çevirerek Dr′ ≠ 0 veren bir r′ vektörüyle birebir eşleyebiliriz",
+   "sorun": "İspatın bütün işi bu adımda ve nedeni yok: tek bir bileşeni çevirmek Dr'yi neden sıfırdan farklı yapar? Okur “eşleyebiliriz” sözüne inanmak zorunda. Hangi cevaba güvenileceği de söylenmiyor: hata tek yönlüdür, “hayır” kesindir, “evet” yanılabilir.",
+   "kanit": "r'nin j'inci bitini çevirmek Dr'ye D'nin j'inci sütununu ekler (ya da çıkarır); bu sütunun i'inci girdisi d_ij ≠ 0 olduğundan, Dr = 0 iken Dr′ sıfır olamaz. Aynı bit bir daha çevrilince r'ye dönülür; eşleme bu yüzden birebirdir. 6.046J Ders 6 notları aynı adımı, yalnız j'inci bileşeni 1 olan bir v vektörü ekleyerek yazar ve Dv ≠ 0 olduğunu gösterir (https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/resources/lecture-6-notes/).",
+   "oneri": "Adımı iki cümleyle göster: “r'nin j'inci bitini çevir. Sonuca D'nin j'inci sütunu eklenir ve o sütunda d_ij duruyor; sıfır olan sonuç artık sıfır kalamaz.” Ardından: “Hatayı kaçıran her r'nin, onu yakalayan bir eşi var.” Tek yönlülüğü de söyle: çarpım doğruysa cevap hep evettir, bu yüzden tek bir “hayır” çarpımın yanlış olduğunu kanıtlar; tekrar yalnız “evet”e güveni artırır."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Rastgeleleştirilmiş algoritmalar, çarpım denetleyicisi paragrafının sonu",
+   "alinti": "20.000 çarpımda yanlış \"evet\" oranı 0,4985 çıktı — sınıra tam oturuyor",
+   "sorun": "Ölçüm, hesapla kesin bulunan bir sayıyı doğruluyor ve oranın hep yarıya yakın olduğu izlenimini bırakıyor. Tek hücre bozuksa Dr'yi yalnız r_j belirler; r_j'nin 0 olma olasılığı tam 1/2'dir, ölçmeye gerek yoktur. Hata yayıldıkça oran hızla düşer; 1/2 en kötü durumdur.",
+   "kanit": "Yeniden koştum (16 × 16, mod 2, 20.000 deneme): tek hücre bozukken 0,5056; iki ayrı satır ve sütunda birer hata varken 0,2509 (hesap 1/4); C bütünüyle rastgeleyken 0. Genel kural 2^(−D'nin rankı). Yazının 0,4985'i beklenen salınımın içinde (standart sapma 0,0035).",
+   "oneri": "Ölçüm cümlesinin yerine nedeni koy: “Yarı, en kötü durumdur: tek hücre yanlışsa denetim r'nin tek bir bitine bağlı kalır. İki ayrı satır ve sütunda hata varsa kaçma olasılığı dörtte bire iner.” Kazancı da işle göster: 1.000 × 1.000 matriste düz çarpım 10⁹ çarpma ister; 20 denetim 20 × 3·10⁶ = 6·10⁷ çarpma ister ve yanılma payı milyonda birin altındadır."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "orta",
+   "yer": "Rastgeleleştirilmiş algoritmalar, T(n) bağıntısının ardındaki paragraf",
+   "alinti": "yani sabit çarpan yaklaşık 2,4 kat kötüdür ama sınıf değişmez",
+   "sorun": "2,4 iki ağaç yüksekliğinin oranıdır, çalışma süresinin sabiti değil. Üst sınırın sabiti, seviye başına 2cn olduğu için 2 × 2,4 = 4,8'dir; gerçek sabit ise bundan çok küçüktür, çünkü parçalar her seviyede 1/4–3/4 gibi en dengesiz iyi oranda ayrılmaz. Okur “rastgele hızlı sıralama 2,4 kat yavaştır” diye öğreniyor; oysa sıralama yazısında aynı algoritma için 1,39 okumuştu.",
+   "kanit": "log_{4/3} 10⁶ = 48,0 ve lg 10⁶ = 19,9; oran 2,41 = 1/lg(4/3). Benzetim (n = 10⁶, 12 koşu): paranoyak sürüm 1,85·n lg n, düz sürüm 1,24·n lg n karşılaştırma. Düz sürümün tam beklentisi 2(n + 1)Hₙ − 4n = 1,2435·n lg n; n büyüdükçe 2 ln 2 = 1,39'a yaklaşır.",
+   "oneri": "“Sabit çarpan” sözü kalksın: “Yükseklik en çok 48'dir; diziyi hep ortadan bölebilseydin 20 olurdu. İkisi de lg n ile orantılı. Üstelik 48 bir üst sınırdır, parçalar çoğu kez daha dengeli ayrılır.” Süre için sayı verilecekse 1,24–1,39 aralığı kullanılsın ve sıralama yazısındaki 1,39 ile aynı ölçü olduğu söylensin."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Rastgeleleştirilmiş algoritmalar, T(n) bağıntısı",
+   "alinti": "eksen iyi olduğu için özyineleme bağıntısı T(n) ≤ T(n/4) + T(3n/4) + 2cn olur",
+   "sorun": "İyi eksen, parçaların ikisinin de en fazla 3n/4 olması demekti; n/4 ile 3n/4 ise yalnız uç hâl. 0,4n ile 0,6n neden bu sınırın içinde kalır? T'nin beklenen süre, c·n'nin tek bir ayırmanın bedeli olduğu da yazılmamış; “beklenen iş 2cn” sözü bağıntıya tanımsız geçiyor.",
+   "kanit": "6.046J Ders 6 notları önce bütün iyi bölmeler üzerinden en büyüğü alır, sonra n/4 ile 3n/4'e iner ve c·n'yi ayırma adımının maliyeti diye tanımlar (https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/resources/lecture-6-notes/). Neden uç hâl en pahalısı: maliyet doğrusaldan hızlı büyüyorsa toplamı sabit iki parça birbirinden uzaklaştıkça toplam artar. n = 1.000 için n lg n birimiyle 500–500: 8.966, 400–600: 8.995, 250–750: 9.155.",
+   "oneri": "Bağıntıdan önce üç söz yeter: “T(n) beklenen süre, c·n bir ayırmanın bedeli olsun. İyi eksenlerin en dengesizi diziyi n/4 ile 3n/4'e böler; maliyet doğrusaldan hızlı büyüdüğü için en pahalı olan da odur.” Özyineleme ağacı okuması sonra aynen kalabilir."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "orta",
+   "yer": "Rastgeleleştirilmiş algoritmalar, paranoyak sürüm paragrafı",
+   "alinti": "Bir denemenin başarı olasılığı p > 1/2 olduğuna göre beklenen deneme sayısı 1/p < 2'dir",
+   "sorun": "“Beklenen” ne demek ve neden 1/p? Seri beklenen değeri ilk kez olasılık yazısında tanımlıyor; bu yazı ise beklenen süreyi ana sonucu yapıyor. Okur, bölümün dayandığı sayıyı ezbere almak zorunda.",
+   "kanit": "Gövdeleri taradım: “beklenen karşılaştırma sayısı” BOUN 9'dan beri geçiyor, beklenen değerin tanımı ve geometrik dağılım ilk kez BOUN 36'da. Kısa gerekçe: ortalama deneme sayısı E ise ilk deneme hep yapılır, 1 − p olasılıkla başa dönersin; E = 1 + (1 − p)E, buradan E = 1/p. p = 0,52 için 1,92.",
+   "oneri": "Terimi yaptığı işle aç: “Beklenen süre, aynı girdiyi çok kez çalıştırsan yazı turalar üzerinden tutacağın ortalamadır.” Ardından E = 1 + (1 − p)E satırı gelsin. Biçimsel tanım BOUN 36'ya kalsın; BOUN 35 ve 36, burada beklenen değerin tanımlanmadığını söylüyor ve bu doğru kalmalı."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "orta",
+   "yer": "Paralel algoritmalar, paralellik paragrafı",
+   "alinti": "Açıklık yasası nedeniyle bu, elde edilebilecek hızlanmanın üst sınırıdır — kaç işlemci koyarsan koy",
+   "sorun": "Hızlanma (T₁/T_P) tanımlanmadan kullanılıyor, tavanın nereden çıktığı da gösterilmiyor; oysa tek satır. İki yasanın birlikte ne dediği eksik: hızlanma ne P'yi ne T₁/T∞'u geçebilir, küçük olan belirler.",
+   "kanit": "Hızlanma = T₁/T_P. T_P ≥ T∞ olduğundan T₁/T_P ≤ T₁/T∞; T_P ≥ T₁/P olduğundan T₁/T_P ≤ P. 6.172 Ders 7, 25. ve 26. slaytlar hızlanmayı ve tavanı böyle tanımlar (https://ocw.mit.edu/courses/6-172-performance-engineering-of-software-systems-fall-2018/resources/mit6_172f18_lec7/).",
+   "oneri": "“Hızlanma, tek işlemcideki sürenin P işlemcideki süreye oranıdır: T₁/T_P. Süre T∞'un altına inemediği için bu oran T₁/T∞'u, T₁/P'nin altına inemediği için de P'yi geçemez.” Sekiz sayılık ağaç hemen örnek olur: dört işlemci de versen, yüz işlemci de, 7/3 ≈ 2,3 kattan hızlı olmaz."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Paralel algoritmalar, açgözlü çizelgeleyici teoreminin ispatı",
+   "alinti": "çünkü her eksik adım kalan DAG'ın açıklığını en az 1 azaltır",
+   "sorun": "Teoremin zor yarısı bu cümlede ve nedeni yok. Okur, hazır düğümler çalışınca en uzun zincirin neden kısalmak zorunda olduğunu göremez. Her düğümün bir birim sürdüğü varsayımı da yazılmamış: düğüm “ardışık bir komut dizisi” diye tanımlandığı için süreler farklı olabilir ve “adım” saymak anlamını yitirir.",
+   "kanit": "Eksik adımda hazır düğümlerin hepsi çalışır. Kalan DAG'ın en uzun zinciri, öncülü kalmamış, yani hazır bir düğümle başlar; o düğüm bittiği için zincir baştan bir halka kaybeder. 6.172 Ders 7 dökümü gerekçeyi böyle verir (https://ocw.mit.edu/courses/6-172-performance-engineering-of-software-systems-fall-2018/497aa98bab1b3b9e643653a8a2af2a3b_a_R_DpsENfk.pdf); aynı dersin 17. slaydı her parçanın bir birim sürdüğünü baştan varsayar (https://ocw.mit.edu/courses/6-172-performance-engineering-of-software-systems-fall-2018/resources/mit6_172f18_lec7/).",
+   "oneri": "Tanıma “her düğüm bir birim sürsün” ekle (uzun iş, birim parçalar zinciri sayılır). Eksik adımın nedenini de yaz: “Eksik adımda hazır olan ne varsa çalışır. En uzun zincirin ilk halkası da hazırdır, yoksa ondan önce bir halka daha olurdu; demek ki zincir bir halka kısalır.” T∞ halkalık bir zincir de en çok T∞ kez kısalır."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Paralel algoritmalar, Amdahl paragrafı",
+   "alinti": "İşi 18, açıklığı 9 olan yukarıdaki hesapta seri kısım 3 birimse Amdahl 6 kat hızlanma vaat eder",
+   "sorun": "Karşılaştırmanın can alıcı yeri boş: seri kısım 3 ise açıklık neden 9? Hesabın şekli ne yazıda ne Şekil 2'de var; okur üç sayıyı kaynağı belli olmadan alıyor. Amdahl'ın 1/α'sının nereden geldiği de yazmıyor, bu yüzden neyi göremediği anlaşılmıyor.",
+   "kanit": "Örnek 6.172 Ders 7'nin 19–21. slaytlarındaki DAG (https://ocw.mit.edu/courses/6-172-performance-engineering-of-software-systems-fall-2018/resources/mit6_172f18_lec7/). Oklardan yeniden kurup saydım: 18 düğüm; ilk ikisi ile sonuncusu seri (3 düğüm); aradaki 15 düğümün en uzun zinciri 6; açıklık 3 + 6 = 9. Amdahl'ın sınırı: seri parça αT₁ hiç bölünmez, T_P ≥ αT₁, hızlanma ≤ 1/α = 18/3 = 6.",
+   "oneri": "Ayrışımı yaz: “18 birimlik işin 3 birimi baştan sona seri. Amdahl geri kalan 15 birimin dilediğin kadar bölüneceğini varsayar ve 18/3 = 6 kat der. Ama o 15 birimin içinde birbirini bekleyen 6 halkalık bir zincir var; en kısa süre 3 + 6 = 9, hızlanma 18/9 = 2.” Şekle küçük DAG eklenecekse Şekil 2'nin sağ alt kutusunun yerini alabilir."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "orta",
+   "yer": "Paralel algoritmalar, iki kat sonucunun sayısal örneği",
+   "alinti": "P = 2 için sınır 18 ve optimal alt sınır 9, oran tam 2",
+   "sorun": "Bu, iki sınırın oranıdır; çizelgeleyicinin süresinin en iyi süreye oranı değil. P = 2'de 18, tek işlemcinin süresine eşittir: sınır burada hiçbir şey söylemiyor. Okur açgözlü çizelgenin gerçekten iki kat kötü olduğunu sanabilir. Teoremin işe yaradığı durum (T₁/P büyükken) örneksiz kalmış.",
+   "kanit": "Aynı 18 düğümlük DAG'da bütün çizelgeleri tarayarak çözdüm: P = 2'de en iyi 11, en kötü açgözlü 12 adım; P = 4'te 9 ve 10; P = 8'de ikisi de 9. Toplama ağacında 10⁶ sayı ve P = 100 için üst sınır 9.999,99 + 20 = 10.020, alt sınır 10.000: oran 1,002.",
+   "oneri": "Örneği toplama ağacına taşı: “Bir milyon toplama, 100 işlemci: açgözlü süre en çok 10.000 + 20, hiçbir çizelge 10.000'in altına inemez. Fark binde iki.” 18 ve 9 örneği kalacaksa oranın sınırlar arasında olduğu, gerçek çizelgelerin 11 ile 12 adım sürdüğü yazılsın. “Optimalin en fazla iki katı” sonucu yerinde kalsın; BOUN 27 ve 28 ona dayanıyor."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Mülakatta nasıl görünür, “Beş tipik hata” paragrafının sonu (aynı söz Şekil 2'nin başlığında, dip notunda ve alt metninde)",
+   "alinti": "açıklık hızlanmanın tavanıdır ve iki algoritmayı ayıran genellikle odur",
+   "sorun": "Açıklık bir süredir, hızlanma bir oran; tavan T₁/T∞'dur. Gövde bunu doğru söylüyor, kapanış ve Şekil 2 yanlış kısaltıyor. Cümlenin ikinci yarısı da yanıltıcı: gereksiz çok iş yapan bir algoritmanın paralelliği yüksek çıkar ama bu onu hızlı yapmaz; işlemci azken süreyi iş belirler.",
+   "kanit": "Açıklık 20 iken iş 1.000 ise tavan 50, iş 10⁶ ise tavan 50.000. 10⁶ toplamada P = 100 için T₁/P = 10.000, T∞ = 20: süreyi belirleyen iştir. 26 Ekim 2026 tarihli düzeltme notu iki yasanın neyi sınırladığının düzeltildiğini söylüyor, ama bu cümle ve şekil o turda kalmış. Aynı kısaltma BOUN 27'de de var (“hızlanmanın tavanını açıklık belirler”).",
+   "oneri": "“Açıklık sürenin tabanıdır; hızlanmanın tavanı işin açıklığa oranıdır.” Hata maddesi de iki yönlü kurulsun: yalnız işe bakan bekleme zincirini görmez, yalnız paralelliğe bakan boşa yapılan işi görmez. Şekil 2'nin başlığı, dip notu ve alt metni aynı turda düzelsin; BOUN 27 rapora yazılsın."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Karar ağacı kuramı, 1. paragraf",
+   "alinti": "Sıralama ve hashing makalelerinde karar ağacı argümanını sezgisel olarak kullanmış, formal hâlini buraya ertelemiştik",
+   "sorun": "Söz tutulmuyor: aşağıda gelen iki adım o yazılarda aynı açıklıkla zaten var. Okur aynı ispatı dördüncü kez okuyor, “formal” diye yeni bir şey bulamıyor. Yeni olması gerekenler (yöntemin nerede zayıf kaldığı, rastgelelikte ve paralel hesapta neyi sınırladığı) ise eksik.",
+   "kanit": "Karşılaştırdım. Hashing: “Karşılaştırma modelinin duvarı”, üç adımlı ispat. Sıralama: “Alt sınır: n log n'in altına neden inilemez?”, n! yaprak, log₂ L, (n/2)^(n/2). Asimptotik analiz: “Bir borcu kapatalım”, 2ʰ tümevarımı ve log₂(n!) = Ω(n log n). Bu bölüm bunlara yalnız üç öğelik ağacı ve 22 ile 62 sayılarını ekliyor.",
+   "oneri": "İspatı Şekil 1'deki üç öğelik ağaç üzerinde bir kez, kısa anlat; “sezgisel” ve “formal” sözlerini çıkar. Açılan yeri üç yeniye ver: sayımın yalnız taban verdiği (en büyüğü bulma), ortalamada da geçtiği (yazı tura duvarı yıkmaz), paralelde süreyi değil toplam karşılaştırmayı sınırladığı. BOUN 15 ve 17 genel kuramı buraya bıraktığı için model tanımı ve iki adım yazıda kalmalı."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Paralel algoritmalar, 1. paragraf",
+   "alinti": "P tane işlemci varsa maliyeti ölçmek için iki sayıya ihtiyaç vardır",
+   "sorun": "İlk bölümdeki duvarla bağ kurulmuyor. Sıralama n log n'in altına inemiyorsa paralel sıralama nasıl lg³ n açıklıkla bitiyor? Cevap, karar ağacı sınırının süreyi değil toplam karşılaştırmayı, yani işi sınırladığıdır. Söylenmediği için birinci ve üçüncü bölüm birbiriyle çelişiyor gibi duruyor.",
+   "kanit": "10⁶ öğede lg(n!) = 18.488.885 karşılaştırma. 100 işlemci adım başına en çok 100 karşılaştırma yapar: en az 184.889 adım. Genel hâli: T₁ ≥ lg(n!) ile iş yasası birleşince T_P ≥ lg(n!)/P.",
+   "oneri": "Bölümün başına iki cümle: “Alt sınır, yapılması gereken karşılaştırmayı sayar; bunların aynı anda yapılıp yapılamayacağına karışmaz. Bir milyon öğe 18,5 milyon karşılaştırma ister, yüz işlemci bunu en iyi olasılıkla yüze böler.” Sonra asıl soru gelir: her zaman yüze bölünebilir mi? İki sayıya neden gerek olduğunu bu soru gösterir."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Karar ağacı kuramı, “Sıralama” paragrafının sonu (birinci kutuda da var)",
+   "alinti": "Birleştirmeli sıralama bu sınıra ulaştığı için karşılaştırma modelinde optimaldir",
+   "sorun": "Sınıra büyüme hızı bakımından ulaşır, sayı olarak ulaşmaz. Yazı hemen ardından “en az 22” ve “en az 62” verdiği için okur birleştirmeli sıralamanın 10 öğeyi 22 karşılaştırmayla sıraladığını sanabilir.",
+   "kanit": "En kötü durumda birleştirmeli sıralama 10 öğede 25, 20 öğede 69 karşılaştırma yapar; alt sınırlar 22 ve 62. Bu iki sayıya ulaşan yöntem vardır ama başkadır (Ford–Johnson): bilinen en küçük değerler S(10) = 22, S(20) = 62 (https://oeis.org/A036604). Sıralama yazısı “asimptotik olarak optimaldir” demişti.",
+   "oneri": "“Büyüme hızı bakımından en iyisidir; sayı olarak biraz fazlasını yapar (10 öğede en çok 25, taban 22).” Böylece 22'nin bir taban olduğu da anlaşılır."
+  },
+  {
+   "tur": "sekil_kusuru",
+   "onem": "orta",
+   "yer": "Şekil 2, sağ alt kutu, dip not, başlık ve alt metin",
+   "alinti": "T₁ = 18, T∞ = 9, seri kesir 3/18 iken Amdahl 6 kat der, gerçek paralellik 2",
+   "sorun": "Kutu, hiçbir yerde görünmeyen bir hesabın üç sayısını veriyor; okur 9'u 3/18'den çıkaramaz. Aynı kutudaki “birleştirmeli sıralama Θ(n lg n) / Θ(lg³n)” satırı bölme işlemi gibi okunuyor, paralel birleştirme koşulu yok ve alt metin bu satırı hiç anmıyor. Dip not (“hızlanmanın tavanını açıklık belirler”) ile şekil başlığı tavanı T₁/T∞ yerine açıklığa bağlıyor.",
+   "kanit": "Şekli açıp baktım ve SVG metinlerini okudum: sol paneldeki ağaç doğru (7 toplama, 3 seviye, 7/3 = 2,33), iki yasa ve açgözlü sınır doğru. Eksik olan, 18'lik hesabın yapısı: 3 seri düğüm ve 6 halkalık zincir.",
+   "oneri": "Sağ alt kutunun yerine küçük DAG konsun (18 düğüm, seri 3'ü ve 9 halkalık zinciri vurgulu) ya da bu sayılar şekilden çıksın. Dip not: “Süre ne T₁/P'nin ne T∞'un altına iner; hızlanmanın tavanı T₁/T∞.” Birleştirmeli sıralama satırı kalkarsa şekil sadeleşir, kalacaksa “birleştirme de paralelse” yazılsın. Alt metin son hâline göre yenilensin."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Rastgeleleştirilmiş algoritmalar, 1. paragraf",
+   "alinti": "İki ana tür vardır ve mülakatta ikisinin adı da beklenir",
+   "sorun": "Adları öğrenmenin gerekçesi olarak sözlü mülakat gösteriliyor; ayrımın ne işe yaradığı (neyi şansa bıraktığın) söylenmiyor.",
+   "kanit": "Yüksek lisans sayfası (https://cmpe.bogazici.edu.tr/graduate/ms-program/, 23 Aralık 2026'da çekildi) bütün adaylar için yazılı bilimsel sınav tanımlıyor, sözlüden söz etmiyor. Sözlü bilimsel sınav yalnız doktora sayfasında ve yazılıyı geçenler için var (https://cmpe.bogazici.edu.tr/graduate/phd-program/).",
+   "oneri": "“İki ana tür vardır: biri süreyi baştan bilir, cevabı şansa bırakır; öteki cevabı garanti eder, süreyi şansa bırakır.” Tablo bunun altında daha çok iş görür. BOUN 36 ve 41 aynı ayrımı kullandığı için anlam değişmesin."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Rastgeleleştirilmiş algoritmalar, “İki incelik” paragrafının ilk cümlesi",
+   "alinti": "İki incelik mülakatta ayırt edicidir. Birincisi: en kötü durum hâlâ Θ(n²)'dir.",
+   "sorun": "İçerik değerli, gerekçesi eskimiş: inceliğin önemi mülakatta parlatması değil, iki ayrı güvenceyi ayırması.",
+   "kanit": "Yüksek lisans sayfası (https://cmpe.bogazici.edu.tr/graduate/ms-program/, 23 Aralık 2026'da çekildi) bütün adaylar için yazılı bilimsel sınav tanımlıyor, sözlüden söz etmiyor. Sözlü bilimsel sınav yalnız doktora sayfasında ve yazılıyı geçenler için var (https://cmpe.bogazici.edu.tr/graduate/phd-program/).",
+   "oneri": "Açılış cümlesi çıksın; paragraf doğrudan ayrımla başlasın: beklenen sürenin küçük olması, kötü bir koşunun olamayacağı anlamına gelmez."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Rastgeleleştirilmiş algoritmalar, son paragraf",
+   "alinti": "Mülakatta \"ortalama durumda n log n\" demek ile \"beklenen zamanı n log n\" demek aynı şey değildir",
+   "sorun": "Ayrım sınavdan bağımsız ve yazının en değerli yerlerinden biri; “Mülakatta” sözü onu daraltıyor. Farkı gösteren bir sayı da yok, okur iki tanımı yan yana ezberliyor.",
+   "kanit": "Yüksek lisans sayfası (https://cmpe.bogazici.edu.tr/graduate/ms-program/, 23 Aralık 2026'da çekildi) bütün adaylar için yazılı bilimsel sınav tanımlıyor, sözlüden söz etmiyor. Sözlü bilimsel sınav yalnız doktora sayfasında ve yazılıyı geçenler için var (https://cmpe.bogazici.edu.tr/graduate/phd-program/). Farkı gösteren sayım (8 farklı öğe, 40.320 sıranın hepsi tarandı): ilk öğeyi eksen seçen hızlı sıralama bütün sıraların ortalamasında 16,9, zaten sıralı dizide her seferinde 28 karşılaştırma yapar; rastgele eksen sıralı dizide de beklenen 16,9.",
+   "oneri": "“Mülakatta” sözü çıksın ve sayım eklensin: iki ortalama aynı sayıdır (16,9); biri desteler üzerinden, öteki yazı turalar üzerinden alınır. Bu yüzden birincisinde sıralı dizi hep kötüdür, ikincisinde hep kötü olan bir dizi yoktur."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Mülakatta nasıl görünür, son paragraf",
+   "alinti": "İngilizce karşılıklar hazır olmalıdır: lower bound, decision tree, comparison model",
+   "sorun": "“Hazır olmalıdır” sözlü sınavda söylenecek sözcükleri kastediyor. Terimlerin yarısı gövdede parantezle zaten verilmiş (work, span, expected time), yarısı (lower bound, decision tree, greedy scheduler, speedup) ilk geçtiği yerde yok.",
+   "kanit": "Yüksek lisans sayfası (https://cmpe.bogazici.edu.tr/graduate/ms-program/, 23 Aralık 2026'da çekildi) bütün adaylar için yazılı bilimsel sınav tanımlıyor, sözlüden söz etmiyor. Sözlü bilimsel sınav yalnız doktora sayfasında ve yazılıyı geçenler için var (https://cmpe.bogazici.edu.tr/graduate/phd-program/). Yazılı sınavın dili sayfada belirtilmiyor.",
+   "oneri": "Karşılıklar yaşar ama yeri ilk geçiş: “alt sınır (lower bound)”, “açgözlü çizelgeleyici (greedy scheduler)”, “hızlanma (speedup)”. Toplu liste kalkabilir."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "dusuk",
+   "yer": "Karar ağacı kuramı, model paragrafı",
+   "alinti": "Bir çalıştırma kökten bir yaprağa giden bir yoldur ve maliyeti o yolun uzunluğudur",
+   "sorun": "Öğeleri taşımak, sayaç artırmak gibi işlerin neden sayılmadığı söylenmiyor. Okur bulunan sınırın çalışma süresi için mi, yalnız karşılaştırma için mi geçerli olduğunu bilemez.",
+   "kanit": "Karşılaştırma sayısı toplam işlem sayısını geçemez; bu yüzden karşılaştırma için bulunan alt sınır süre için de geçerlidir. 6.006 Ders 4 notları bunu ilk adım olarak yazar (https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_lec4/), Erickson'ın notları da öteki işlerin bilerek yok sayıldığını söyler (https://jeffe.cs.illinois.edu/teaching/algorithms/notes/12-lowerbounds.pdf).",
+   "oneri": "Bir yan cümle: “öteki bütün işleri bedava sayıyoruz; buna rağmen çıkan taban, gerçek süre için de tabandır.”"
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "dusuk",
+   "yer": "Karar ağacı kuramı, “Sıralama” paragrafı",
+   "alinti": "n öğeyi sıralamanın olası çıktısı, girdinin hangi permütasyonda olduğudur; n! farklı cevap vardır",
+   "sorun": "Öğelerin farklı olduğu varsayımı yazılmamış. Eşit öğelerde tek bir düzenleme birden çok girdi sırası için doğru olabilir; o zaman iki girdinin “farklı yapraklara düşmelidir” denen adımı kendiliğinden geçmez.",
+   "kanit": "CMU 15-451 Ders 2 (https://www.cs.cmu.edu/~15451-f25/lectures/lecture02.pdf, Teorem 1), Erickson'ın notları ve Northeastern notları teoremi n farklı öğe için kurar. En kötü durum sınırı için bu yeter: doğru bir algoritma farklı öğeli girdileri de sıralamak zorundadır.",
+   "oneri": "“Öğelerin hepsi farklı olsun; sınırı bu girdilerde bulmak yeter, çünkü algoritma onları da doğru sıralamak zorunda.” Aynı varsayım rastgele eksen bölümünde yeniden gerekecek."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "dusuk",
+   "yer": "Rastgeleleştirilmiş algoritmalar, iyi eksen paragrafı",
+   "alinti": "n = 100 için 100 sıradan 52'si iyidir, n = 10.000 için 5.002'si",
+   "sorun": "Yazıda verilen aralıkla sayılınca 52 tutmuyor: “n/4 ile 3n/4 arasına düşen” sıralar 25'ten 75'e 51 tanedir. 52'nci, 76'ncı sıradır; solunda tam 75 öğe kalır. Saymaya kalkan okur takılır, sayımın nasıl yapıldığı yazmıyor.",
+   "kanit": "Tanımdan sayım: r'inci sıradaki eksen solda r − 1, sağda 100 − r öğe bırakır; ikisi de en çok 75 ise 25 ≤ r ≤ 76, yani 52 sıra. n = 10.000'de 2.500 ≤ r ≤ 7.501, 5.002 sıra; aralıkla sayınca 5.001.",
+   "oneri": "“100 öğede 25'inci ile 76'ncı sıra arasındaki 52 eksenin her biri iki yana da en çok 75 öğe bırakır.” İkinci sayı gereksiz; n ne olursa olsun yarıdan biraz fazla olduğunu söylemek yeter. “Sıra istatistiği” terimi seride açılmamış, “sırası” demek yeter."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "dusuk",
+   "yer": "Paralel algoritmalar, iki kat sonucunun paragrafı",
+   "alinti": "T∞ terimi ihmal edilebilir ve hızlanma neredeyse doğrusal olur; T₁/(P·T∞) niceliğine paralel gevşeklik (parallel slackness) denir",
+   "sorun": "Ad veriliyor, ne işe yaradığı söylenmiyor ve bir daha geçmiyor. “Neredeyse doğrusal”ın ne kadar olduğu da belli değil.",
+   "kanit": "T₁/P + T∞ = (T₁/P)·(1 + 1/gevşeklik). Gevşeklik 10 ise süre en çok 1,1·T₁/P, hızlanma en az 0,91·P. 6.172 Ders 7 dökümü ve Ders 8 slaytları pratikte en az 10 kat gevşeklik önerir (https://ocw.mit.edu/courses/6-172-performance-engineering-of-software-systems-fall-2018/497aa98bab1b3b9e643653a8a2af2a3b_a_R_DpsENfk.pdf, https://ocw.mit.edu/courses/6-172-performance-engineering-of-software-systems-fall-2018/resources/mit6_172f18_lec8/).",
+   "oneri": "Terim kalacaksa bu satırla kalsın: “Paralellik, işlemci sayısının on katıysa açgözlü süre kusursuz bölünmenin en çok yüzde 10 üstündedir.” Kalmayacaksa ad çıksın; cümlenin gerisi yeter."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "dusuk",
+   "yer": "Paralel algoritmalar, toplama ağacı örneği",
+   "alinti": "n = 10⁶ için iş 999.999, açıklık 20, paralellik 50.000",
+   "sorun": "Model, işi işlemcilere dağıtmanın, veri taşımanın ve eş zamanlamanın bedelini saymaz. Düğüm başına tek toplama yapılan bir ağaçta bu bedel asıl işten büyüktür. Söylenmediği için okur 50.000'i gerçek bir makineden beklenecek hızlanma gibi okur.",
+   "kanit": "6.172 Ders 7 dökümü, açgözlü çizelgeleyicinin çizelgeleme bedelini hesaba katmadığını, gerçek çalışma zamanı için sınırın T₁/P + O(T∞) yazıldığını söyler (https://ocw.mit.edu/courses/6-172-performance-engineering-of-software-systems-fall-2018/497aa98bab1b3b9e643653a8a2af2a3b_a_R_DpsENfk.pdf); Ders 8 slaytları küçük işleri birleştirip taneyi büyütmeyi önerir (https://ocw.mit.edu/courses/6-172-performance-engineering-of-software-systems-fall-2018/resources/mit6_172f18_lec8/). BOUN 27 iş parçacığı yaratma ve geçiş maliyetinin tavanı aşağı çektiğini ekliyor.",
+   "oneri": "Bir cümle yeter: “Bu model işi dağıtmanın ve veriyi taşımanın bedelini saymaz; tek bir toplamayı başka çekirdeğe göndermek toplamanın kendisinden pahalıdır. 50.000'i bir tavan olarak oku.” Özetin sınır cümlesine de uyar."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "dusuk",
+   "yer": "Mülakatta nasıl görünür, süper-doğrusal hızlanma paragrafı",
+   "alinti": "gerçek makinelerde ölçülürse nedeni paralellik değil, önbellek etkileridir",
+   "sorun": "Tek neden gibi söylenmiş. Önbellek en sık verilen açıklamadır ama tek değildir: paralel arama, işlemcilerden biri bulunca bütün hesabı durdurabilir ve toplamda daha az iş yapar. Orada iş yasası çiğnenmez; değişen, yapılan iştir.",
+   "kanit": "6.172 Ders 7 dökümü ihtiyatlı konuşur: daha çok işlemci daha çok önbellek demek olabilir, küçük bir süper-doğrusallık görülebilir (https://ocw.mit.edu/courses/6-172-performance-engineering-of-software-systems-fall-2018/497aa98bab1b3b9e643653a8a2af2a3b_a_R_DpsENfk.pdf). Ristov ve arkadaşlarının 2016 makalesi önbellek dışındaki nedenleri de sınıflandırır ve erken biten arama algoritmalarını tipik örnek sayar (https://annals-csis.org/proceedings/2016/drp/498.html). Kendi örneğim: aranan öğe dizinin ikinci yarısının başındaysa tek işlemci n/2 + 1 adımda, iki yarıyı aynı anda tarayan iki işlemci 1 adımda bulur.",
+   "oneri": "“En sık nedeni önbellektir: daha çok çekirdek daha çok önbellek getirir. Erken biten aramalarda ise paralel program daha az iş yapmış olur.” Paragraf iş yasasının hemen yanına taşınsın; orada “P kattan fazlası neden olamaz?” sorusunun cevabını tamamlar."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Karar ağacı kuramı, sayılar paragrafının sonu",
+   "alinti": "yani en az 62. Bu değerleri tek tek hesaplattım.",
+   "sorun": "Üretim notu: okura bir şey öğretmiyor, hesabın nasıl yapıldığını da göstermiyor. Okur 21,79'u elle bulamaz, 22'nin neden yettiğini göremez.",
+   "kanit": "Değerler doğru. Logaritmasız denetim: 2²¹ = 2.097.152 < 3.628.800 < 4.194.304 = 2²².",
+   "oneri": "Cümle çıksın, denetimi okura ver: “21 soru en çok 2.097.152 sırayı ayırır, 3.628.800'e yetmez; 22 soru 4.194.304'e kadar ayırabilir.” Logaritma bilmeden görülür, özet için de elverişli bir sayıdır."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Paralel algoritmalar, toplama ağacı paragrafı (benzerleri girişte, Las Vegas örneğinde ve “Sırada ne var”da)",
+   "alinti": "diye bıraktığımız pin tam olarak buydu: bölünebilir indirgemenin teknik koşulu birleşmedir",
+   "sorun": "“Pin”, “borç” ve “Faz C” serinin üretim dilidir, okur için anlamı yok. Tırnak içindeki cümle de cebirsel yapılar yazısında birebir geçmiyor.",
+   "kanit": "Aynı dil yazıda dört yerde: “Faz C boyunca”, “borç, beklenti analizinin kendisiydi”, “bıraktığımız pin”, “sayılabilirlik pini”. BOUN 8'in 63–67. satırlarında içerik var, tırnaklı cümle yok.",
+   "oneri": "“Toplama birleşmeli olduğu için parantezleri ağaç biçiminde yerleştirebiliyorsun; cebirsel yapılar makalesinde gördüğün koşul buydu.” Gönderme kalsın, tırnak ve üretim sözleri kalksın."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Paralel algoritmalar, teoremin ardındaki paragraf",
+   "alinti": "Sonucu bir uygulama teoremi verir: optimal çizelgeleyicinin süresi iki yasadan dolayı en az",
+   "sorun": "Ne dediği anlaşılmıyor. Teoremden doğrudan çıkan sonuç (corollary) yanlış çevrilmiş; “uygulama teoremi” diye bir şey yok.",
+   "kanit": "6.172 Ders 7, 43. slayt: iki kat sınırı, teoremin sonucu olarak veriliyor (https://ocw.mit.edu/courses/6-172-performance-engineering-of-software-systems-fall-2018/resources/mit6_172f18_lec7/).",
+   "oneri": "“Teoremden bir garanti çıkar: …” diye bağla; eşitsizlik zinciri aynen kalabilir."
+  },
+  {
+   "tur": "sekil_kusuru",
+   "onem": "dusuk",
+   "yer": "Şekil 1, dip not ve yeri",
+   "alinti": "Not: alt sınır modele aittir, sayma ve radix sıralamaları altına iner",
+   "sorun": "Dip not küçük aralıkta tam sayı anahtar koşulunu atlıyor. Şekil geç de geliyor: ağaç, tanımlandığı model paragrafından altı paragraf sonra, arama konusunun ardında duruyor; oysa “her iç düğüm bir karşılaştırma, her dal bir cevap, her yaprak bir çıktı” cümlesi en çok orada bir ağaca ihtiyaç duyuyor.",
+   "kanit": "Ağacı SVG'den okuyup denetledim: altı yaprağın altısı da doğru sırada, yükseklik 3, yaprak derinlikleri 2, 3, 3, 2, 3, 3. Tablodaki sayılar doğru.",
+   "oneri": "Şekli model paragrafının hemen ardına al ve metinde bir yolu yürü: b < a < c ise a : b sorusu sağa, a : c sorusu sola götürür ve iki soruda bac'a varırsın; b : c'yi sormaya gerek kalmaz. Aynı şekil ortalama derinliği (16/6 = 2,67, lg 6 = 2,58) göstermeye de yarar. Dip nota “küçük aralıkta tam sayı anahtarla” eklensin."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "dusuk",
+   "yer": "Karar ağacı kuramı, Adım 2 ve sonrası",
+   "alinti": "L yaprak gerekiyorsa L ≤ 2^h, yani h ≥ lg L",
+   "sorun": "“lg” seride hiç açılmamış; hashing, sıralama ve asimptotik analiz yazıları aynı lemmayı log₂ ile yazmıştı. Okur ikisinin aynı olduğunu tahmin etmek zorunda. 2^h, T_P, d_ij ve log_{4/3} de sitede ham alt çizgi ve üs işaretiyle görünüyor; şeklin içinde ise 2ʰ yazıyor.",
+   "kanit": "Gövdeleri taradım: “lg” ilk kez açgözlü algoritmalar yazısında ⌈lg R⌉, sonra dinamik programlama yazısında ⌈lg C⌉ olarak, ikisinde de açıklamasız geçiyor.",
+   "oneri": "İlk geçişte “lg, 2 tabanında logaritma” de ya da yazı boyunca log₂ kullan. Üsler Unicode ile yazılabilir (2ʰ); log_{4/3} n yerine “4/3 tabanında log n” okunur."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Kısa tanıtım (frontmatter summary)",
+   "alinti": "iş ile derinlik ayrımı, iş ve açıklık yasaları, açgözlü çizelgeleyici teoremi ve Amdahl yasasından neden daha keskin olduğu",
+   "sorun": "Kısa tanıtım içindekiler listesi gibi ve 63 sözcük. Son öğenin öznesi yok (Amdahl yasasından daha keskin olan ne?). “Derinlik” ile “açıklık” yan yana iki ayrı şeymiş gibi duruyor.",
+   "kanit": "Sözcük sayımı 63; yazar rehberi bir iki cümle, 20–45 sözcük istiyor.",
+   "oneri": "Yazının sorusunu tanıtsın: bir işin daha hızlı yapılamayacağı nasıl gösterilir, yazı tura atmak ya da işlemci eklemek bu sonucu değiştirir mi? Sonuç ve sayı verilmesin."
+  }
+ ],
+ "hesaplar": [
+  {
+   "alinti": "n = 3 için 3! = 6 yaprak gerekir ve lg 6 ≈ 2,58 olduğundan en az 3 karşılaştırma",
+   "yeniden": "lg 6 = 2,5850, tavanı 3. Şekil 1'deki ağaç 3'e ulaşıyor.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "n = 10 için 10! = 3.628.800 ve lg(10!) ≈ 21,79, yani en az 22 karşılaştırma",
+   "yeniden": "10! = 3.628.800; lg = 21,7911; tavan 22. 2²¹ = 2.097.152 yetmiyor, 2²² = 4.194.304 yetiyor. Bilinen en küçük değer de 22 (https://oeis.org/A036604); birleştirmeli sıralama en kötü durumda 25 yapar.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "n = 20 için lg(20!) ≈ 61,08, yani en az 62",
+   "yeniden": "lg(20!) = 61,0774; tavan 62. Bilinen en küçük değer de 62; birleştirmeli sıralama 69 yapar.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "n! çarpımının en büyük n/2 çarpanının her biri en az n/2 olduğundan n! ≥ (n/2)^(n/2)",
+   "yeniden": "n = 2'den 199'a kadar bütün değerlerde sınandı, eşitsizlik hep sağlanıyor.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "en az n + 1 farklı çıktı. Makinenin ikinci adımı doğrudan h ≥ lg(n + 1) verir",
+   "yeniden": "Metindeki tanımla (konum ya da hangi iki öğe arası) çıktı sayısı 2n + 1; n + 1 yalnız “konum ya da yok” sorusunun sayısı. n = 3: 7'ye karşı 4; n = 10⁶: ⌈lg⌉ 21'e karşı 20. Eşitsizlik doğru, sayım tanımla uyuşmuyor.",
+   "sonuc": "belirsiz"
+  },
+  {
+   "alinti": "oradaki eksi bir, sınırı yaprak sayısı yerine ağacın toplam düğüm sayısı üzerinden kurmaktan gelir",
+   "yeniden": "n = 10⁶: yaprakla ⌈lg(n + 1)⌉ = 20, düğümle ⌈lg(n + 1)⌉ − 1 = 19. Bir eksik ve daha gevşek.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "yaklaşık 2,4 · 10¹⁸, 61,08, 62",
+   "yeniden": "20! = 2.432.902.008.176.640.000.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Çarpımı yeniden yapmak Strassen'le bile O(n^2,81) sürer",
+   "yeniden": "lg 7 = 2,8074, yukarı yuvarlanmış 2,81.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Üç matris-vektör çarpımı, her biri Θ(n²)",
+   "yeniden": "Br, A(Br) ve Cr: toplam 3n² çarpma. n = 1.000'de 3·10⁶; düz çarpım 10⁹.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Bağımsız k kez tekrarlarsan olasılık 2^(−k)'ye düşer; k = 20 ile milyonda birin altına iner",
+   "yeniden": "2⁻²⁰ = 9,54·10⁻⁷ < 10⁻⁶.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "20.000 çarpımda yanlış \"evet\" oranı 0,4985 çıktı",
+   "yeniden": "Yeniden koşu 0,5056; kuram tam 0,5, standart sapma 0,0035. 0,4985 için z = −0,42. Sayı tutuyor ama ölçülmesine gerek yok: tek hücre bozukken Dr = 0 ancak r_j = 0 iken olur.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "n = 100 için 100 sıradan 52'si iyidir, n = 10.000 için 5.002'si",
+   "yeniden": "Tanımdan 52 ve 5.002 çıkıyor (25–76 ve 2.500–7.501 sıraları). Metindeki “n/4 ile 3n/4 arası” ile sayınca 51 ve 5.001.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "beklenen deneme sayısı 1/p < 2'dir",
+   "yeniden": "E = 1 + (1 − p)E ⇒ E = 1/p; p = 0,52 için 1,92.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Her deneme Θ(n) sürer, dolayısıyla bir düğümdeki beklenen iş 2cn'dir",
+   "yeniden": "Beklenen deneme 1/p < 2 ve her deneme c·n: en çok 2cn. Tam eşitlik değil üst sınır; bağıntıda ≤ ile kullanıldığı için sonuç etkilenmiyor.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "n = 10⁶ için log_{4/3} n ≈ 48, lg n ≈ 20 — yani sabit çarpan yaklaşık 2,4 kat kötüdür",
+   "yeniden": "48,02 ve 19,93 doğru, oran 2,41. Ama bu yüksekliklerin oranı. Süre sınırının sabiti 4,82; ölçülen süre sabiti düz sürümde 1,24, paranoyakta 1,85.",
+   "sonuc": "yanlis"
+  },
+  {
+   "alinti": "iş T₁ = 7, açıklık T∞ = 3, paralellik ≈ 2,3",
+   "yeniden": "Sekiz sayı: 4 + 2 + 1 = 7 toplama, 3 seviye, 7/3 = 2,33.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "n = 10⁶ için iş 999.999, açıklık 20, paralellik 50.000",
+   "yeniden": "⌈lg 10⁶⌉ = 20; 999.999/20 = 49.999,95.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "T₁/P + T∞ ≤ 2·max{T₁/P, T∞} eşitsizliğiyle açgözlü çizelgeleyici optimalin en fazla iki katıdır",
+   "yeniden": "a + b ≤ 2·max(a, b); en iyi süre iki yasadan en az max(a, b).",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "P = 2 için sınır 18 ve optimal alt sınır 9, oran tam 2; P = 8 için sınır 11,25",
+   "yeniden": "18/2 + 9 = 18, 18/9 = 2; 18/8 + 9 = 11,25, oran 1,25. Aritmetik doğru; sınırların oranı. Gerçek çizelgeler: P = 2'de 11 ve 12, P = 8'de 9 ve 9.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "seri kısım 3 birimse Amdahl 6 kat hızlanma vaat eder; oysa gerçek paralellik T₁/T∞ = 2'dir",
+   "yeniden": "1/(3/18) = 6; 18/9 = 2. DAG'ı kurup saydım: 18 düğüm, açıklık 9, seri düğüm 3.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "paralelliği yalnızca Θ(lg n) olur ve n = 10⁶ için bu 20 demektir",
+   "yeniden": "lg 10⁶ = 19,93 ama Θ'nın sabiti yok sayılmış. Beklenen iş 24,8 milyon, açıklık yaklaşık 4 milyon: oran 6,2; benzetim 6,28.",
+   "sonuc": "yanlis"
+  },
+  {
+   "alinti": "biri binlerce çekirdeği doyurabilirken diğeri yirmiden fazlasından yararlanamıyor",
+   "yeniden": "n/lg² n = 2.517 sabitsiz; çekirdek sayısı olarak okunamaz. Hızlı sıralama için 20 değil 6. Seri birleştirmeli sıralamada da oran 9,5.",
+   "sonuc": "yanlis"
+  }
+ ],
+ "iddialar": [
+  {
+   "alinti": "mülakatta üçü de \"bunu daha hızlı yapamaz mıydın?\" sorusuna verilecek cevabın parçasıdır",
+   "kaynak": "https://cmpe.bogazici.edu.tr/graduate/ms-program/",
+   "durum": "eskimis",
+   "bulgu": "23 Aralık 2026: yüksek lisans adaylarının hepsi yazılı bilimsel sınava giriyor (12 soru, 6'sı çözülüyor). Sözlü bilimsel sınav yalnız doktora sayfasında, yazılıyı geçenler için (https://cmpe.bogazici.edu.tr/graduate/phd-program/)."
+  },
+  {
+   "alinti": "Üçü de CMPE300'ün resmî ders sayfasındaki ileri başlıklardır",
+   "kaynak": "https://cmpe.bogazici.edu.tr/courses/cmpe300/",
+   "durum": "dogrulandi",
+   "bulgu": "23 Aralık 2026'da çekildi: paralellik ve olasılıksal algoritmalar katalog tanımında, alt sınır kuramı ders çıktılarında geçiyor; Kaynakça'daki alıntılar sayfayla aynı."
+  },
+  {
+   "alinti": "6.006 notları aynı sonucu düğüm sayısı üzerinden ⌈lg(n + 1)⌉ − 1 biçiminde yazar",
+   "kaynak": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_lec5/",
+   "durum": "dogrulandi",
+   "bulgu": "Ders 4 yaprak sayısını n + 1 bulup yüksekliği düğüm sayısından alttan sınırlıyor (https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_lec4/); Ders 5 aynı ifadeyi yineliyor. 23 Aralık 2026."
+  },
+  {
+   "alinti": "Birleştirmeli sıralama bu sınıra ulaştığı için karşılaştırma modelinde optimaldir",
+   "kaynak": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_lec5/",
+   "durum": "dogrulandi",
+   "bulgu": "Ders 5 birleştirmeli sıralamayı karşılaştırma modelinde optimal sayıyor; bu n log n mertebesi için. Tam sayı olarak 10 öğede 25'e karşı 22 (https://oeis.org/A036604)."
+  },
+  {
+   "alinti": "Sayma sıralaması ve radix sıralaması n log n'in altına iner",
+   "kaynak": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_lec5/",
+   "durum": "yanlis",
+   "bulgu": "Koşulsuz hâliyle yanlış. Ders 5 tablosu sayma için n + u (yalnız u = O(n) ise doğrusal), radix için n + n·log_n u (yalnız u, n'nin sabit kuvvetiyle sınırlıysa doğrusal) veriyor."
+  },
+  {
+   "alinti": "Süre | her zaman polinom | beklenen polinom",
+   "kaynak": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/resources/lecture-6-notes/",
+   "durum": "dogrulandi",
+   "bulgu": "Ders 6'nın ilk sayfasındaki karşılaştırma tablosuyla aynı: Monte Carlo'da süre hep polinom, cevap yüksek olasılıkla doğru; Las Vegas'ta süre beklenen polinom, cevap hep doğru."
+  },
+  {
+   "alinti": "Freivalds'ın algoritması bunu Θ(n²)'ye indirir: rastgele bir ikili r vektörü seç",
+   "kaynak": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/resources/lecture-6-notes/",
+   "durum": "dogrulandi",
+   "bulgu": "Ders 6 aynı denetleyiciyi üç matris–vektör çarpımıyla veriyor. Güncellik: bilinen en küçük matris çarpımı üssü Aralık 2026'da arXiv sayfasına göre 2,371177'nin altında (https://arxiv.org/abs/2404.16349); hâlâ 2'nin üstünde olduğu için denetlemenin çarpmadan ucuz olduğu sonucu değişmiyor."
+  },
+  {
+   "alinti": "yanlış \"evet\" olasılığı en fazla 1/2",
+   "kaynak": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/resources/lecture-6-notes/",
+   "durum": "dogrulandi",
+   "bulgu": "Ders 6'nın ispatı r ile r + v'yi birebir eşliyor. Bozuk hücre tekse olasılık tam 1/2 (kendi hesabım ve benzetimim)."
+  },
+  {
+   "alinti": "iyi bir eksen bulana kadar rastgele eksen seçip ayırmayı tekrarla, sonra özyinele",
+   "kaynak": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/resources/lecture-6-notes/",
+   "durum": "dogrulandi",
+   "bulgu": "Ders 6'daki “paranoid” sürüm; iyi eksen iki parçanın da en çok 3n/4 olması, ayırma küçük, büyük ve eşit diye üç parçalı."
+  },
+  {
+   "alinti": "en kötü durum hâlâ Θ(n²)'dir. Rastgeleleştirme bunu ortadan kaldırmaz",
+   "kaynak": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/resources/lecture-6-notes/",
+   "durum": "yanlis",
+   "bulgu": "Metnin çözümlediği paranoyak sürüm için yanlış: derinlik log_{4/3} n'yi geçmez, sınırsız olan deneme sayısıdır. Düz sürüm için doğru; Ders 6 onun çözümlemesini ders kitabına bırakıyor."
+  },
+  {
+   "alinti": "rastgeleleştirilmiş analiz her girdi için geçerlidir, çünkü rastgelelik algoritmanın içindedir",
+   "kaynak": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/resources/lecture-6-notes/",
+   "durum": "yanlis",
+   "bulgu": "Koşulsuz hâliyle yanlış. Ders 6'da “her girdi” sözü üç parçalı ayırmayla birlikte. İki yollu ayırmada 2.000 eşit öğe 1.999.000 karşılaştırma yapıyor (kendi deneyim)."
+  },
+  {
+   "alinti": "İş yasası: T_P ≥ T₁/P — P işlemci adım başına en fazla P birim iş bitirir",
+   "kaynak": "https://ocw.mit.edu/courses/6-172-performance-engineering-of-software-systems-fall-2018/resources/mit6_172f18_lec7/",
+   "durum": "dogrulandi",
+   "bulgu": "İş ve açıklık yasaları slaytlarda aynı eşitsizliklerle; birim süreli düğüm varsayımı 17. slaytta."
+  },
+  {
+   "alinti": "Her açgözlü çizelgeleyici T_P ≤ T₁/P + T∞ süresini sağlar",
+   "kaynak": "https://ocw.mit.edu/courses/6-172-performance-engineering-of-software-systems-fall-2018/resources/mit6_172f18_lec7/",
+   "durum": "dogrulandi",
+   "bulgu": "Slayt 42 (Graham 1968, Brent 1975 ve Eager, Zahorjan, Lazowska 1989'a dayanarak); iki kat sonucu slayt 43'te, gevşeklik slayt 44'te."
+  },
+  {
+   "alinti": "Doğrudur ama çoğu zaman fazla iyimserdir",
+   "kaynak": "https://ocw.mit.edu/courses/6-172-performance-engineering-of-software-systems-fall-2018/497aa98bab1b3b9e643653a8a2af2a3b_a_R_DpsENfk.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "Ders dökümü Amdahl sınırını gevşek ve pratikte çoğu kez az işe yarayan bir üst sınır diye niteliyor; örnek aynı DAG (6'ya karşı 2)."
+  },
+  {
+   "alinti": "Paralel birleştirmeli sıralamanın işi Θ(n lg n), açıklığı Θ(lg³ n), paralelliği Θ(n / lg² n)'dir",
+   "kaynak": "https://ocw.mit.edu/courses/6-172-performance-engineering-of-software-systems-fall-2018/resources/mit6_172f18_lec8/",
+   "durum": "dogrulandi",
+   "bulgu": "Değerler doğru ama yalnız birleştirme de paralelse. Ders 8, seri birleştirmeyle açıklığı Θ(n), paralelliği Θ(lg n) buluyor."
+  },
+  {
+   "alinti": "Paralel hızlı sıralamanın işi Θ(n lg n), açıklığı ise Θ(n)'dir, çünkü ayırma adımı seridir",
+   "kaynak": "https://ocw.mit.edu/courses/6-172-performance-engineering-of-software-systems-fall-2018/resources/mit6_172f18_lec7/",
+   "durum": "dogrulandi",
+   "bulgu": "Slayt 35: ikisi de beklenen değer, ayırma seri. Dökümde paralel ayırmayla açıklığın Θ(lg² n)'ye indiği söyleniyor."
+  },
+  {
+   "alinti": "n = 10⁶ için bu 20 demektir",
+   "kaynak": "https://ocw.mit.edu/courses/6-172-performance-engineering-of-software-systems-fall-2018/497aa98bab1b3b9e643653a8a2af2a3b_a_R_DpsENfk.pdf",
+   "durum": "yanlis",
+   "bulgu": "Aynı dersin bir milyon sayılık ölçümünde açıklık sınırı yaklaşık 6, gözlenen hızlanma yaklaşık 5; döküm sabitler yüzünden değerin tam lg n olmadığını belirtiyor."
+  },
+  {
+   "alinti": "P işlemciyle P katından fazla hızlanma, bu modelde iş yasasıyla çelişir",
+   "kaynak": "https://ocw.mit.edu/courses/6-172-performance-engineering-of-software-systems-fall-2018/resources/mit6_172f18_lec7/",
+   "durum": "dogrulandi",
+   "bulgu": "Süper-doğrusal hızlanmanın bu modelde iş yasası yüzünden olamayacağı slaytta yazılı."
+  },
+  {
+   "alinti": "gerçek makinelerde ölçülürse nedeni paralellik değil, önbellek etkileridir",
+   "kaynak": "https://annals-csis.org/proceedings/2016/drp/498.html",
+   "durum": "yanlis",
+   "bulgu": "Tek neden olarak yanlış. Ristov ve arkadaşları (2016) önbelleği en sık açıklama sayıyor, erken biten aramalar gibi başka nedenleri de sınıflandırıyor; tam metin 23 Aralık 2026'da okundu."
+  },
+  {
+   "alinti": "Sayfa 26 Ekim 2026'da yeniden çekildi ve iki bölümün metni de değişmemişti",
+   "kaynak": "https://cmpe.bogazici.edu.tr/courses/cmpe300/",
+   "durum": "dogrulandi",
+   "bulgu": "23 Aralık 2026'da da aynı."
+  },
+  {
+   "alinti": "paralel algoritmalar başlığı Scientific Preparation üçlüsünün bu dersinde de geçer",
+   "kaynak": "https://cmpe.bogazici.edu.tr/courses/cmpe250/",
+   "durum": "dogrulandi",
+   "bulgu": "CMPE250'nin katalog tanımında paralel algoritmalar var; yüksek lisans sayfası Scientific Prep dersleri olarak CmpE220, CmpE250 ve CmpE322'yi sayıyor (23 Aralık 2026)."
+  },
+  {
+   "alinti": "Bölüm adları ve numaraları, MIT Press'in yayımladığı resmî Selected Solutions belgesinin içindekiler tablosundan doğrulandı",
+   "kaynak": "https://mitp-content-server.mit.edu/books/content/sectbyfn?collid=books_pres_0&id=11599&fn=selected-solutions.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "Belgenin içindekiler tablosunda 5. bölüm Probabilistic Analysis and Randomized Algorithms, 7. bölüm Quicksort, 8. bölüm Sorting in Linear Time. Kaynakçadaki yayınevi bağlantısı otomatik isteğe 403 veriyor, sayfa görülemedi."
+  }
+ ],
+ "kaliplar": [
+  {
+   "tur": "giris_hatirlatmasi",
+   "yer": "Üç yeni soru, 1. paragraf",
+   "alinti": "Faz C boyunca hep aynı soruyu sorduk: bu problemi ne kadar hızlı çözebilirim?",
+   "karar": "Çıksın. Yazı somut bir durumla açılsın: on kâğıdı sıralamak için en az kaç karşılaştırma gerekir ve bunu, var olan bütün yöntemleri denemeden nasıl bilebilirsin?",
+   "neden": "Beş yazıyı özetliyor, hiçbirine ihtiyaç duyulmuyor. BOUN 23'ün kapanışı da aynı üç soruyu neredeyse aynı cümlelerle sormuştu; art arda okuyan aynı girişi iki kez okuyor."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Üç yeni soru, 2. paragraf",
+   "alinti": "Bu makale soruyu üç kez değiştiriyor.",
+   "karar": "Kısalsın: üç soru kendi bölümünün başına taşınsın. Girişte yalnız alt sınır ile üst sınır farkını kuran cümle kalsın (model koşulu eklenerek).",
+   "neden": "Sorular iyi ama cevaplarından üç sayfa önce soruluyor. Üst sınırın tek algoritmayla, alt sınırın bütün algoritmalar üzerinden gösterilmesi ise yazının asıl açılışı."
+  },
+  {
+   "tur": "gereksiz_tarihce",
+   "yer": "Üç yeni soru, 3. paragraf",
+   "alinti": "Üçü de CMPE300'ün resmî ders sayfasındaki ileri başlıklardır (paralellik ve olasılıksal algoritmalar katalog tanımında, alt sınır kuramı ders çıktılarında geçer)",
+   "karar": "Çıksın; bilgi Kaynakça'da zaten var.",
+   "neden": "Hangi başlığın sayfanın hangi bölümünde geçtiği okura bir şey öğretmiyor; seçimin gerekçesi değil, denetim notu."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Karar ağacı kuramı, 1. paragraf",
+   "alinti": "Sıralama ve hashing makalelerinde karar ağacı argümanını sezgisel olarak kullanmış, formal hâlini buraya ertelemiştik.",
+   "karar": "Tek yan cümleye insin ya da çıksın; ispat Şekil 1'deki üç öğelik ağaç üzerinde bir kez anlatılsın.",
+   "neden": "Üç yazıya geri dönüp ispatı yeniden duyuruyor; ardından gelen metin o yazılardakinin aynısı."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Karar ağacı kuramı, “Arama” paragrafı",
+   "alinti": "(6.006 notları aynı sonucu düğüm sayısı üzerinden ⌈lg(n + 1)⌉ − 1 biçiminde yazar;",
+   "karar": "Parantez ve “Hashing makalesinde bu argümanı sezgisel olarak kullanmıştık” cümlesi çıksın.",
+   "neden": "Okur 6.006 notlarını açmadı, neden bir eksik olduğunu merak etmiyor; hashing yazısı bu farkı bir cümleyle açıklamıştı."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Karar ağacı kuramı, Şekil 1'den önce",
+   "alinti": "Şekil 1 solda üç öğelik somut karar ağacını, sağda makinenin iki adımını ve sayısal sonuçları gösteriyor.",
+   "karar": "Yerine şekildeki bir yolu yürüyen cümle gelsin (b < a < c için iki soruda bac).",
+   "neden": "Şeklin içindekiler tablosu gibi; nereye bakacağını söylemiyor."
+  },
+  {
+   "tur": "kutu",
+   "yer": "Karar ağacı kuramı sonu, “Sesli anlat” (169 sözcük)",
+   "alinti": "\"Karşılaştırmalı sıralamanın n log n alt sınırını tahtaya ispatla. Doksan saniye.\"",
+   "karar": "Çıksın. Okuru düşündüren tek soru olarak “en büyüğü bulmak için aynı sayım kaç der, sence yeter mi?” anlatının içine, yöntemin hemen ardına konsun.",
+   "neden": "Kutu bölümü baştan sona yineliyor, kurgusu sözlü sınava ait. Yeni soru ise yöntemin nerede zayıf kaldığını gösterir."
+  },
+  {
+   "tur": "yapay_merak",
+   "yer": "Paralel algoritmalar, çizelgeleyici paragrafı",
+   "alinti": "Peki gerçek bir çizelgeleyici bu sınırlara ne kadar yaklaşır? Cevap şaşırtıcı derecede iyidir.",
+   "karar": "Soru kalabilir, ikinci cümle çıksın; cevabı teorem versin.",
+   "neden": "“Şaşırtıcı derecede iyi” okurun yerine şaşırıyor; ne kadar iyi olduğunu iki kat sınırı söylüyor."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Freivalds analizi, teoremin ispatı",
+   "alinti": "İspat iki satırdır. Tam adımların sayısı en fazla T₁/P'dir, çünkü her tam adım tam P birim iş bitirir",
+   "karar": "İki yerde de çıksın (“Analiz iki satırdır.” ile birlikte).",
+   "neden": "Kolaylık sözü veriyor ama tam bu iki yerde birer adım atlanmış (bit çevirme, eksik adım). Takılan okur kusuru kendinde arar."
+  },
+  {
+   "tur": "yapay_merak",
+   "yer": "Paralel algoritmalar, Amdahl paragrafı",
+   "alinti": "Buradan Amdahl yasasıyla ilginç bir karşılaştırma çıkar.",
+   "karar": "Çıksın; paragraf Amdahl'ın varsayımıyla başlasın.",
+   "neden": "İlginç olduğunu söylüyor, neyin ilginç olduğunu iki cümle sonra gösteriyor."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Paralel algoritmalar, sıralama karşılaştırması",
+   "alinti": "Son olarak birkaç tanıdık algoritmanın iş, açıklık ve paralellik değerleri.",
+   "karar": "Çıksın; yerine soruyu kuran cümle: özyinelemeli iki çağrıyı paralel çalıştırmak bir sıralamayı ne kadar hızlandırır?",
+   "neden": "“Birkaç” diyor, iki algoritma veriyor; paragrafın asıl fikrini (seri bırakılan adım zinciri belirler) duyurmuyor."
+  },
+  {
+   "tur": "kutu",
+   "yer": "Paralel algoritmalar sonu, “Sesli anlat” (141 sözcük)",
+   "alinti": "\"Bir paralel algoritmanın maliyetini nasıl ölçersin? Neden tek bir sayı yetmez? Altmış saniye.\"",
+   "karar": "Çıksın; “Neden tek bir sayı yetmez?” bölümün başına, 7 adım bekleyen ve 3 adım bekleyen iki toplama yoluyla taşınsın.",
+   "neden": "Omurga gövdeyi ve gövdenin iki yanlışını (koşulsuz lg³ n, yirmi işlemci) yineliyor. Soru ise bölümü açmak için iyi."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Mülakatta nasıl görünür, 2. paragraf",
+   "alinti": "Beş tipik hata var. Alt sınırı model belirtmeden söylemek",
+   "karar": "Dağılsın: model uyarısı, beklenen–ortalama ve Monte Carlo–Las Vegas maddeleri gövdede olduğu için çıkar; yaprak sayma hatası arama paragrafına örnekle, “yalnızca işe bakmak” iki yasanın yanına düzeltilerek gider.",
+   "neden": "Beş maddenin dördü gövdenin yinelemesi, beşincisi yanlış kısaltılmış. İngilizce terim listesi de ilk geçiş parantezlerine dağılabilir."
+  },
+  {
+   "tur": "sirada_ne_var",
+   "yer": "Sırada ne var, 1. ve 2. paragraf",
+   "alinti": "Bu makaledeki alt sınır bir modelin içinde kuruldu",
+   "karar": "İlk paragraf tek cümle olarak yazının son düşüncesine katılsın (“modeli değiştirince bu duvar kalkar”); ikinci paragraf ve başlık çıksın.",
+   "neden": "BOUN 25'in açılışı aynı köprüyü kendi kuruyor. İkinci paragraf sıradaki yazının cevabını (hiç çözülemeyen problemler, koca bir sınıfın ortak kaderi) önceden veriyor ve dört yazıya birden gönderme yapıyor."
+  },
+  {
+   "tur": "gereksiz_tarihce",
+   "yer": "Kaynakça, CLRS ve CMPE300 kayıtları",
+   "alinti": "Bölüm adları ve numaraları, MIT Press'in yayımladığı resmî Selected Solutions belgesinin içindekiler tablosundan doğrulandı.",
+   "karar": "Çıksın; ders sayfaları için “erişim: 23 Aralık 2026” yeter.",
+   "neden": "Editör notu. Okurun kaynağı bulmasına yardım etmiyor."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Kaynakça, 6.006, 6.046J ve 6.172 kayıtları",
+   "alinti": "karşılaştırmalı sıralamanın alt sınırının üç satırlık ispatı",
+   "karar": "Kısalsın: her kayıtta ders, konu ve bağlantı kalsın; hangi iddiayı taşıdığı en çok bir cümle.",
+   "neden": "Kaynakça 734 sözcük, gövdenin dörtte birinden fazla; kayıtlar yazıyı bir kez daha özetliyor. 6.172 Ders 8 eklenince daha da uzar."
+  }
+ ],
+ "sekiller": [
+  {
+   "ad": "karar-agaci-alt-sinir.svg",
+   "ogrettigi": "Üç öğeyi sıralayan bir algoritmanın altı yapraklı, 3 yükseklikte bir ağaç olduğunu ve çıktı sayısından soru sayısına nasıl geçildiğini (3, 10 ve 20 öğe için 3, 22 ve 62) gösterir.",
+   "kusur": "Ağaç ve sayılar doğru. Dip not, sayma ve radix sıralamalarının altına inmesini anahtar aralığı koşulu olmadan söylüyor. Metindeki yeri geç: ağacı tanımlayan paragrafın değil, arama konusunun ardında. Hiçbir cümle okuru ağaçtaki bir yolda yürütmüyor."
+  },
+  {
+   "ad": "is-ve-aciklik.svg",
+   "ogrettigi": "Sekiz sayıyı ikişer ikişer toplayınca 7 birim işin 3 adımlık bir zincire indiğini gösterir; sağda iki yasayı ve açgözlü sınırı bir araya getirir.",
+   "kusur": "Sol panel doğru. Sağ altta 18, 9 ve 3/18 sayıları, yapısı gösterilmeyen bir hesaptan geliyor. Birleştirmeli sıralama satırı bölme gibi okunuyor, paralel birleştirme koşulu yok, alt metinde de yer almıyor. Başlık ve dip not hızlanmanın tavanını T₁/T∞ yerine açıklığa bağlıyor. T_P ham alt çizgiyle yazılmış."
+  }
+ ],
+ "iyi_calisan": [
+  "“Bir üst sınır bir algoritma göstererek ispatlanır” ile alt sınırın bütün algoritmalar hakkında olması arasındaki karşıtlık: alt sınırın neden başka bir iş olduğunu tek cümlede kuruyor. Yalnız “modelin izin verdiği” koşulu eklenmeli.",
+  "Adım 1'in gerekçesi: aynı yaprağa düşen iki girdiye aynı cevap verilir ve en az birinde yanılınır. Ezber değil, neden.",
+  "3, 10 ve 20 öğe için 3, 22 ve 62: soyut Ω'yı sayıya çeviriyor. Üçü de doğru, üçüne de gerçekten ulaşan yöntem var.",
+  "n! ≥ (n/2)^(n/2): Stirling'e gerek bırakmayan kısa ve doğru hesap.",
+  "Sınırın modele ait olduğu uyarısı ve anahtarı indis olarak kullanma açıklaması. BOUN 25'in açılışı buna yaslanıyor.",
+  "Monte Carlo ve Las Vegas tablosu: iki satırda neyin kesin, neyin şansa bağlı olduğu görünüyor. BOUN 36 ve 41 kullanıyor.",
+  "Örnek olarak Freivalds'ın seçilmesi: kesinlikten az bir pay verip işi küçültmeyi gösteriyor; tekrarla hatanın 2^(−k)'ye düşmesi de hemen yanında.",
+  "“Beklenti artık girdiden değil, madenî paradan gelir” sözü, düşmanın yazı turayı seçememesi ve ortalama durumla karşılaştırma. BOUN 35 ile 36 bu cümleyi alıntılıyor, sözü ve anlamı korunmalı.",
+  "Sekiz sayılık toplama ağacı (iş 7, açıklık 3): işin aynı kalıp beklemenin kısalmasını küçük sayılarla gösteriyor.",
+  "Tam ve eksik adım ispatının iskeleti ile iki kat sonucu: kısa ve doğru. Yalnız eksik adımın nedeni ve birim süre varsayımı eklenmeli. BOUN 27 ve 28 dayanıyor.",
+  "Aynı hesapta Amdahl'ın 6, paralelliğin 2 vermesi: tek orana bakmanın neyi kaçırdığını gösteren iyi seçilmiş karşıtlık. 9 = 3 + 6 ayrışımı yazılınca tam çalışır."
+ ],
+ "ozet_notu": {
+  "cekirdek": [
+   "“Daha hızlısı yok” sözü ancak hangi hamlelere izin verildiği söylenince anlam taşır. Burada izin verilen, öğeleri ikişer ikişer karşılaştırmak; içlerine bakmak yok.",
+   "Neden bütün yöntemler için geçerli: aynı cevapları alan iki girdi aynı sonucu alır. Her evet/hayır sorusu ayırt edebildiğin durum sayısını en çok ikiye katlar, h soru en çok 2^h durumu ayırır. n farklı öğenin n! sırası olduğu için en az lg(n!) soru gerekir; bu n log n mertebesidir.",
+   "Bu bir tabandır, ulaşılacağına söz vermez: en büyüğü bulmada aynı sayım lg n der, oysa n − 1 karşılaştırma gerekir, çünkü en büyük olmayan her öğe bir kez kaybetmelidir.",
+   "Yazı tura duvarı yıkmaz: paranın sonuçları sabitlenince geriye yine bir karar ağacı kalır ve yolları ortalamada da lg(n!)'den kısa değildir. Kazandırdığı, hep kötü olan bir girdinin kalmamasıdır. Beklenen süre aynı girdide yazı turaların ortalamasıdır; ortalama durum ise girdilerin ortalamasıdır.",
+   "Öteki pazarlık kesinlikten vazgeçmektir: bir matris çarpımını yeniden yapmadan rastgele bir vektörle denetlersin. Yanlışı kaçırma olasılığı en çok yarıdır, yirmi bağımsız denemede milyonda birin altına iner. “Hayır” kesindir, “evet” yanılabilir.",
+   "İşlemci eklemek toplam işi azaltmaz, paylaştırır. Birbirini bekleyen adımların en uzun zinciri ise paylaşılmaz: süre hem iş/P'den hem zincirden kısa olamaz, hızlanma iş/zincir oranında durur. Hazır iş varken kimseyi boş bırakmayan basit bir dağıtım bile en iyinin iki katını aşmaz.",
+   "Zinciri, seri bıraktığın adım uzatır. Özyinelemeli çağrıları paralel çalıştırmak yetmez; birleştirme ya da ayırma seri kaldıkça bir milyon öğede tavan 10'un altındadır."
+  ],
+  "ornek": "Sekiz kartı sıralamak üç soruyu da taşır. 8! = 40.320 sıra var; 15 soru en çok 32.768'ini ayırır, demek ki en az 16 karşılaştırma gerekir (birleştirmeli sıralama en çok 17 yapar). İlk kartı eksen seçen hızlı sıralama, zaten sıralı destede her seferinde 28 karşılaştırma yapar; ekseni rastgele seçersen aynı destede ortalama 16,9 yaparsın, hangi deste gelirse gelsin. Arkadaşların yardım ederse birleştirmeli sıralamanın 17 karşılaştırmasının 1 + 3 + 7 = 11'i birbirini bekler: birleştirmelerin kendisini de bölüşmedikçe kaç kişi olursa olsun en çok 17/11 ≈ 1,55 kat hızlanırsın. Sayıları kendim saydım (40.320 sıranın hepsi tarandı); bugün tam metinde yoklar, özete girmeden önce oraya eklenmeleri gerekir. Eklenmeyecekse 10 öğe örneği (3.628.800 sıra, 21 soru 2.097.152'sini ayırır, en az 22) ilk iki fikir için yeter, paralel kısım sekiz sayılık toplama ağacıyla (7 iş, 3 adım) anlatılır.",
+  "sinir": "Öğeler kara kutu olmaktan çıkınca sayım değişir: bir milyon kişiyi yaşa göre sıralarken 121 kutu açıp herkesi kutusuna atarsın, tek karşılaştırma yapmadan. Aralık büyüyünce (64 bitlik anahtar) aynı hamle işe yaramaz. Rastgele eksenin sözü eşit anahtarlarda kırılır: ayırma eşitleri tek yana yığıyorsa 2.000 eşit öğe, eksen ne olursa olsun 1.999.000 karşılaştırma ister. Paralel tavan da işi dağıtmanın ve veriyi taşımanın bedelini saymaz, gerçek hızlanma altında kalır. Üçü birden sığmazsa ilki yeter.",
+  "sonrakine_birak": "Sınırın modelden çıkıp problemin kendisine geçmesi: hiçbir programın çözemediği problemler (durma problemi), P ile NP, indirgeme ve tamlık BOUN 25'in cevabıdır. Özet “modeli değiştirince bu duvar kalkar” deyip durmalı, “kalkmayan sınırlar da var” bile dememeli. Beklenen değerin tanımı, beklentilerin toplanması ve geometrik dağılım BOUN 36'ya; iş parçacığı yaratmanın ve geçişin bedeli BOUN 27'ye kalsın."
+ },
+ "engeller": [
+  "CLRS'nin yayınevi sayfası (mitpress.mit.edu) otomatik isteğe 403 verdi, aşılmaya çalışılmadı. Bölüm adları ve Problem 8-1 MIT Press'in öteki sunucusundaki resmî Selected Solutions belgesinden okundu; kitabın kendi metni okunmadı.",
+  "6.172 slaytları metin olarak kısmen çıkıyor; sayfalar görüntüye çevrilip bakıldı ama düğüm daireleri çizilmedi. 18 düğümlük DAG oklardan kuruldu ve dersin verdiği 18, 9 ve 3/18 sayılarıyla sağlaması yapıldı.",
+  "Bölüm yazılı sınav için konu ayrıntısı, örnek soru ya da sınav dili yayımlamıyor; alt sınır, rastgele ve paralel algoritmaların sorulup sorulmayacağı bilinmiyor.",
+  "Hızlı sıralama benzetimi karşılaştırma sayıyor, gerçek süre ölçmüyor; paralel ölçüm yapılmadı, 6 ve 5 sayıları ders dökümünden."
+ ]
+}

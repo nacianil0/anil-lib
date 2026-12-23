@@ -1,0 +1,45 @@
+b'nin test commit'i: 439a044
+=== E1 (D4, gerçek saat) uzak ucu dalına al, mesajı yeniden yaz, iki bayrakla gönder
+da367af gelistirici-b: fatura: KDV için test
+9399d2d gelistirici-a: fatura: KDV satırını oran bazında göster
+ac8d84d gelistirici-a: fatura: PDF şablonu ve KDV satırı
+ + 439a044...da367af feature/fatura-kdv-oran -> feature/fatura-kdv-oran (forced update)
+iki bayrak: 0
+da367af gelistirici-b: fatura: KDV için test
+9399d2d gelistirici-a: fatura: KDV satırını oran bazında göster
+ac8d84d gelistirici-a: fatura: PDF şablonu ve KDV satırı
+=== E2 (D2, gerçek saat) cherry-pick ile al, iki bayrakla gönder
+ ! [rejected]        feature/fatura-kdv-oran -> feature/fatura-kdv-oran (remote ref updated since checkout)
+iki bayrak: 1
+=== E3 zorla push'tan sonra b: pull --rebase
+önce b: 439a044 fatura: KDV için test
+From ../origin
+ + 439a044...45623fe feature/fatura-kdv-oran -> origin/feature/fatura-kdv-oran  (forced update)
+Successfully rebased and updated refs/heads/feature/fatura-kdv-oran.
+çıkış 0
+sonra b:
+45623fe gelistirici-a: fatura: KDV satırını oran bazında göster
+ac8d84d gelistirici-a: fatura: PDF şablonu ve KDV satırı
+66098e2 gelistirici-a: belge: fatura notu
+test dosyası: YOK
+45623fe HEAD@{0}: pull --rebase (finish): returning to refs/heads/feature/fatura-kdv-oran
+45623fe HEAD@{1}: pull --rebase (start): checkout 45623fe5c03192d367c589175ad42c6237c4740c
+439a044 HEAD@{2}: commit: fatura: KDV için test
+b2dff87 HEAD@{3}: checkout: moving from main to feature/fatura-kdv-oran
+120d7b5 HEAD@{4}: commit: sürüm: 1.4.0 adayı 2
+=== E4 aynı, ama önce fetch sonra ayrıca rebase origin/dal
+warning: skipped previously applied commit b2dff87
+hint: use --reapply-cherry-picks to include skipped commits
+hint: Disable this message with "git config set advice.skippedCherryPicks false"
+Rebasing (1/1)Successfully rebased and updated refs/heads/feature/fatura-kdv-oran.
+çıkış 0
+e7b1ab8 gelistirici-b: fatura: KDV için test
+45623fe gelistirici-a: fatura: KDV satırını oran bazında göster
+ac8d84d gelistirici-a: fatura: PDF şablonu ve KDV satırı
+=== E5 b'nin üstüne gönderilmemiş yeni commit'i varken pull --rebase
+03c7041 gelistirici-b: fatura: ikinci test
+45623fe gelistirici-a: fatura: KDV satırını oran bazında göster
+ac8d84d gelistirici-a: fatura: PDF şablonu ve KDV satırı
+66098e2 gelistirici-a: belge: fatura notu
+dosyalar: kdv2.test.ts pdf.ts 
+BITTI

@@ -1,0 +1,1245 @@
+{
+ "seri": "boun",
+ "sira": 28,
+ "slug": "cpu-zamanlama-olcutler-kurallar-ve-geri-besleme",
+ "fikir": "İşlemciyi sıradaki hangi işe vereceğin, neyi küçültmek istediğini söylemeden seçilemez: ortalama dönüş süresi için kısa iş öne alınır, ilk cevabın gecikmesi için işlemci kısa dilimlerle döndürülür, süreler bilinmediğinde de tahminin yerini işin o ana kadar harcadığı işlemci zamanı tutar.",
+ "gecersiz_kilan": "Kısayı öne almak, süreler bilinmiyorsa, aranan şey ortalama dönüş değilse, yarıda kesmenin bedeli kazancını yiyorsa ya da kısa işler hiç kesilmeden gelip uzun işi aç bırakıyorsa en iyi seçim olmaktan çıkar; geçmişe bakan kural da işin davranışı aniden değiştiğinde yanılır.",
+ "soru": "Çalışmaya hazır beş süreç var; hangisini öne almalısın ve hiçbirinin ne kadar süreceğini bilmiyorsan bu kararı neye dayandırabilirsin?",
+ "cevap": "Önce neyi küçülttüğünü söylersin. Ortalama dönüş için en az işi kalan öne geçer; kimsenin ilk cevabı çok beklememesi için işlemci dilimlerle döndürülür, bunun bedeli daha çok geçiş ve daha uzun ortalama dönüştür. Süre bilinmiyorsa işi, harcadığı işlemciye bakarak aşağı indirir ya da payına göre sayarsın.",
+ "terimler": [
+  {
+   "terim": "çizelgeleyici (scheduler)",
+   "is": "Hazır bekleyenlerden hangisinin çalışacağını seçen çekirdek parçası.",
+   "kritik": true
+  },
+  {
+   "terim": "çizelgeleme ilkesi (scheduling policy)",
+   "is": "O seçimin hangi kurala göre yapıldığı; durdurup geçmeyi sağlayan düzenekten ayrıdır.",
+   "kritik": true
+  },
+  {
+   "terim": "iş (job) ve iş yükü (workload)",
+   "is": "Sıraya konan birim ile o birimlerin tümü; bir kuralın hangi koşulda savunulduğunu iş yükü belirler.",
+   "kritik": false
+  },
+  {
+   "terim": "dönüş süresi (turnaround time)",
+   "is": "İşin gelişinden bitişine kadar geçen süre; bitmesini bekleyen için ölçüttür.",
+   "kritik": true
+  },
+  {
+   "terim": "tepki süresi (response time)",
+   "is": "İşin gelişinden ilk çalıştırılmasına kadar geçen süre; ilk cevabı bekleyen için ölçüttür.",
+   "kritik": true
+  },
+  {
+   "terim": "adalet (fairness)",
+   "is": "İşlemciyi süreçler arasında dengeli bölmek; metinde tanımı ancak round-robin tartışmasında örtük geliyor.",
+   "kritik": false
+  },
+  {
+   "terim": "FCFS / FIFO",
+   "is": "İlk geleni ilk ve sonuna kadar çalıştıran kural.",
+   "kritik": true
+  },
+  {
+   "terim": "konvoy etkisi (convoy effect)",
+   "is": "Kısa işlerin öndeki uzun işin arkasında birikip ortalamayı büyütmesi.",
+   "kritik": true
+  },
+  {
+   "terim": "en kısa iş önce (SJF)",
+   "is": "Hazır işlerden en kısasını seçip bitene kadar çalıştıran kural; ortalama dönüşü küçültür.",
+   "kritik": true
+  },
+  {
+   "terim": "önkesmeli / önkesmesiz (preemptive / non-preemptive)",
+   "is": "Çalışan işi bitmeden durdurup başkasına geçip geçemediğini söyler; kararın ne zaman yenilendiğini belirler.",
+   "kritik": true
+  },
+  {
+   "terim": "en kısa kalan süre önce (STCF; ders kitabındaki adı SRTF)",
+   "is": "Yeni iş geldikçe kalan süresi en az olana geçen, SJF'nin önkesmeli hâli.",
+   "kritik": true
+  },
+  {
+   "terim": "zaman dilimi, kuantum (time slice, quantum)",
+   "is": "Bir işin sıra başkasına geçmeden bir seferde çalışabileceği en uzun süre.",
+   "kritik": true
+  },
+  {
+   "terim": "round-robin",
+   "is": "İşleri dilim dilim sırayla döndüren kural; ilk çalışmayı (N − 1) dilim içinde garanti eder.",
+   "kritik": true
+  },
+  {
+   "terim": "çok seviyeli geri besleme kuyruğu (MLFQ)",
+   "is": "Süreyi sormadan, işi harcadığı işlemciye göre aşağı indirip kısa işlere öncelik tanıyan yapı.",
+   "kritik": true
+  },
+  {
+   "terim": "tahsis (allotment)",
+   "is": "Bir işin bir kuyrukta aşağı inmeden harcayabileceği toplam işlemci; metinde tanımsız kullanılıyor.",
+   "kritik": true
+  },
+  {
+   "terim": "açlık (starvation)",
+   "is": "Hazır bir işin, hep başkaları öne geçtiği için sınırsız beklemesi.",
+   "kritik": true
+  },
+  {
+   "terim": "öncelik yükseltmesi (priority boost), S süresi",
+   "is": "Belirli aralıkla herkesi en üst kuyruğa taşımak; hem açlığı önler hem etkileşimli işi üstte tutar.",
+   "kritik": true
+  },
+  {
+   "terim": "çizelgeleyiciyi oynatmak (gaming the scheduler)",
+   "is": "Kuralın açığını kullanıp payından fazlasını almak; dördüncü kuralın son hâlinin nedeni.",
+   "kritik": false
+  },
+  {
+   "terim": "büyücü sabiti (voo-doo constant)",
+   "is": "Değerini hesaplayan bir formülü olmayan, deneyerek seçilen ayar.",
+   "kritik": false
+  },
+  {
+   "terim": "Tümüyle Adil Çizelgeleyici (CFS)",
+   "is": "Linux'un 6.5'e kadar kullandığı, süreçleri çalıştıkları süreye göre dengeleyen çizelgeleyici.",
+   "kritik": false
+  },
+  {
+   "terim": "sanal çalışma zamanı (vruntime)",
+   "is": "Sürecin çalıştığı süreyi ağırlığıyla ters orantılı sayan sayaç; en geride kalan çalışır.",
+   "kritik": true
+  },
+  {
+   "terim": "oranlı paylaşım (proportional share)",
+   "is": "Öncelik sırası kurmak yerine işlemciyi belirli paylara bölmek.",
+   "kritik": false
+  },
+  {
+   "terim": "nice",
+   "is": "Sürecin payını belirleyen −20 ile +19 arası değer; küçüldükçe pay büyür (metin yönünü söylemiyor).",
+   "kritik": false
+  },
+  {
+   "terim": "önbellek yakınlığı (cache affinity)",
+   "is": "Süreci son çalıştığı işlemcide tutmanın, orada biriken veriler yeniden yüklenmediği için hız kazandırması.",
+   "kritik": true
+  },
+  {
+   "terim": "yük dengesizliği, göçürme, iş çalma",
+   "is": "İşlemci başına kuyrukta birinin boş kalması ve boş kalanın dolu olandan iş almasıyla giderilmesi.",
+   "kritik": false
+  }
+ ],
+ "dayandigi_terimler": [
+  {
+   "terim": "süreç, iş parçacığı, üç komutluk artırma",
+   "nerede": "BOUN 27"
+  },
+  {
+   "terim": "çalışan / hazır / engellenmiş durumları, hazır kümesi",
+   "nerede": "BOUN 27"
+  },
+  {
+   "terim": "bağlam anahtarı ve 6 mikrosaniyelik ölçüm",
+   "nerede": "BOUN 27"
+  },
+  {
+   "terim": "zamanlayıcı kesmesi, işbirliğine dayalı yaklaşım",
+   "nerede": "BOUN 26"
+  },
+  {
+   "terim": "ilke ile düzenek ayrımı",
+   "nerede": "BOUN 26"
+  },
+  {
+   "terim": "toplu iş, çoklu programlama, zaman paylaşımı",
+   "nerede": "BOUN 26"
+  },
+  {
+   "terim": "açgözlü seçim kuralı, karşı örnekle kırma, değişim argümanı",
+   "nerede": "BOUN 21"
+  },
+  {
+   "terim": "kuyruk; amortize maliyet",
+   "nerede": "BOUN 10"
+  },
+  {
+   "terim": "öncelik kuyruğu arayüzü",
+   "nerede": "BOUN 13"
+  },
+  {
+   "terim": "kırmızı-siyah ağaç ve 2·log₂(n + 1) yükseklik sınırı",
+   "nerede": "BOUN 12"
+  },
+  {
+   "terim": "DAG",
+   "nerede": "BOUN 16"
+  },
+  {
+   "terim": "T₁, T∞, açgözlü çizelgeleyici teoremi",
+   "nerede": "BOUN 24"
+  },
+  {
+   "terim": "korunan değişmez",
+   "nerede": "BOUN 19"
+  },
+  {
+   "terim": "önbellek",
+   "nerede": "BOUN 9 (tek cümle: önbellekteki veri onlarca kat hızlı gelir); asıl açıklama BOUN 37"
+  },
+  {
+   "terim": "TLB",
+   "nerede": "acilmamis (seride ilk açıklama BOUN 32)"
+  },
+  {
+   "terim": "dal öngörücü",
+   "nerede": "acilmamis (seride başka hiçbir yerde geçmiyor)"
+  },
+  {
+   "terim": "kilit",
+   "nerede": "acilmamis (BOUN 29'da açılıyor)"
+  }
+ ],
+ "gonderme_yapanlar": [
+  {
+   "yazi": "BOUN 27 (Süreçler ve İş Parçacıkları)",
+   "ne_ariyor": "Kapanışında verdiği sözler: kararı verenin adı (çizelgeleyici), kararı ölçen ölçütler, dilim küçüldükçe tepkinin iyileşip ek yükün büyümesi, \"optimalin en fazla iki katı\" kalıbı ve öncelik kuyruğunun dönüşü.",
+   "korunacak_yer": "\"Ölçütü tanımlamadan karşılaştırma yapılamaz\" ve \"Zaman dilimini küçültmenin bedeli\" bölümleri; \"iki kat\" sözü doğru teoreme bağlanarak kalmalı (4. bulgu)."
+  },
+  {
+   "yazi": "BOUN 29 (Senkronizasyon)",
+   "ne_ariyor": "\"modern çizelgeleyiciler önkesmelidir, yani o üç komutun ortasında kesme gelebilir\" sonucu; ayrıca dönen kilidin tek işlemcide yaslandığı zamanlayıcı kesmesi garantisi.",
+   "korunacak_yer": "\"En kısa iş önce ve önkesmenin gerekliliği\" bölümündeki önkesme paragrafı. Sayaç cümlesi bugün yalnız \"Sırada ne var\"da; o bölüm kısalırsa buraya taşınmalı."
+  },
+  {
+   "yazi": "BOUN 34 (Dosya Sistemleri ve Giriş/Çıkış)",
+   "ne_ariyor": "Disk zamanlamasını \"en kısa iş önce kuralının disk hâli\" diye tanıtıyor ve en yakın izi seçen kuralın \"aynı hastalığa\" yakalandığını, uzaktaki isteklerin aç kaldığını söylüyor.",
+   "korunacak_yer": "SJF/STCF tanımı. Hastalık, yani uzun işin aç kalması, 28'de hiç yazmıyor; eklenmeli (13. bulgu)."
+  },
+  {
+   "yazi": "BOUN 33 (Sanal Bellek)",
+   "ne_ariyor": "\"Ölçütü söylemeden daha iyi denemez\" disiplini ve LRU için \"geçmişe bakıp geleceği kestir\" kalıbı.",
+   "korunacak_yer": "\"Ölçütü tanımlamadan karşılaştırma yapılamaz\" bölümünün son paragrafı ve \"Geleceği bilmeyen çizelgeleyici: geri besleme\" bölümünün ilk paragrafı."
+  },
+  {
+   "yazi": "BOUN 32 (Bellek Yönetimi)",
+   "ne_ariyor": "TLB'yi \"çizelgeleme makalesinde adını koyduğumuz kalıp: geçmişe bakıp geleceği kestir\" diye tanıtıyor; ayrıca bağlam anahtarının dolaylı bedeli.",
+   "korunacak_yer": "Aynı ilk paragraf ve \"Zaman dilimini küçültmenin bedeli\"ndeki boşalan önbellek açıklaması."
+  },
+  {
+   "yazi": "BOUN 30 (Klasik Eşzamanlılık Problemleri), BOUN 31 (Kilitlenme)",
+   "ne_ariyor": "\"Açlık\" terimini tanımlamadan kullanıyorlar; ilk açıldığı yer burası.",
+   "korunacak_yer": "Açlığın tanımlandığı cümle; tanım MLFQ'ya özgü görünmesin, her yerde geçecek hâliyle dursun."
+  },
+  {
+   "yazi": "BOUN 10 (Diziler, Listeler, Yığın ve Kuyruk), BOUN 13 (Heap)",
+   "ne_ariyor": "Zamanlayıcı kuyruğunun \"kuyruktan hangi sırayla alacağız?\" sorusu olduğu ve öncelik kuyruğunun süreç zamanlamasında kullanıldığı sözü.",
+   "korunacak_yer": "\"Kuyruğu kim tutuyor?\" bölümünün ikinci ve son paragrafı."
+  },
+  {
+   "yazi": "BOUN 40 (Kâğıtta ve anlatımda cevap kurma)",
+   "ne_ariyor": "\"Önkesmeli çizelgeleyici\"yi bir iddianın koşulu olarak örnek gösteriyor.",
+   "korunacak_yer": "Önkesmeli / önkesmesiz tanımı."
+  }
+ ],
+ "gondermeler": [
+  {
+   "hedef": "BOUN 27, Süreçler",
+   "ne_ariyor": "Durum makinesi, hazır kümesi ve \"hangisi?\" sorusunun açık bırakılması",
+   "hedefte": "var",
+   "not": "Soru kapanışta aynen duruyor."
+  },
+  {
+   "hedef": "BOUN 27, Süreçler",
+   "ne_ariyor": "Bağlam anahtarının ölçümü ve \"dilim küçülürse ek yük büyür\" sözü",
+   "hedefte": "var",
+   "not": "6 mikrosaniye orada 1996'nın, 200 MHz'lik makinenin ölçümü diye veriliyor ve \"bugün mikrosaniyenin altı\" deniyor; 28 bu tarihi düşürüyor (16. bulgu)."
+  },
+  {
+   "hedef": "BOUN 27, Süreçler",
+   "ne_ariyor": "Örtüşme ve üç komutluk artırmanın ortasında gelen kesme",
+   "hedefte": "var",
+   "not": ""
+  },
+  {
+   "hedef": "BOUN 26, İşletim Sistemi",
+   "ne_ariyor": "İlke ile düzenek ayrımı, zamanlayıcı kesmesi, işbirliğine dayalı yaklaşımın sonsuz döngüde çökmesi",
+   "hedefte": "var",
+   "not": ""
+  },
+  {
+   "hedef": "BOUN 26, İşletim Sistemi",
+   "ne_ariyor": "\"Kesmeleri kapatmak\" seçeneği",
+   "hedefte": "kismen",
+   "not": "Orada yalnız çekirdek kipine ait ayrıcalıklı işlemlerden biri diye geçiyor; bir seçenek olarak tartışılmıyor. Cümle zaten \"Sırada ne var\"la birlikte çıkmalı."
+  },
+  {
+   "hedef": "BOUN 9, Karmaşıklık",
+   "ne_ariyor": "\"n nedir?\" ve maliyeti nereden saydığını söyleme",
+   "hedefte": "var",
+   "not": ""
+  },
+  {
+   "hedef": "BOUN 21, Açgözlü Algoritmalar",
+   "ne_ariyor": "Kuralı önce kırmayı deneme",
+   "hedefte": "var",
+   "not": "Hemen arkasından \"Kırılmıyorsa ispata geçilir\" geliyor; 28 o ikinci adımı atlıyor (5. bulgu). Değişim argümanı da orada hazır."
+  },
+  {
+   "hedef": "BOUN 10, Veri Yapıları",
+   "ne_ariyor": "Dinamik dizi, amortize maliyet ve \"uyarıyı da tekrarlayalım\" denen uyarı",
+   "hedefte": "kismen",
+   "not": "Dinamik dizi ve \"garanti tek işlem için değil, işlem dizisi için\" var; \"maliyeti yok etmez, seyrekleştirir\" uyarısı bu sözle yok."
+  },
+  {
+   "hedef": "BOUN 13, Heap",
+   "ne_ariyor": "Öncelik kuyruğu arayüzü, sırasız ve sıralı dizinin maliyetleri, \"bir işin önceliğini değiştir\" işlemi",
+   "hedefte": "kismen",
+   "not": "İlk ikisi var. Öncelik değiştirme orada bilerek dışarıda bırakılmış, BOUN 23'te açılıyor."
+  },
+  {
+   "hedef": "BOUN 12, Dengeli Arama",
+   "ne_ariyor": "Kırmızı-siyah ağacın en kötü durumda logaritmik yüksekliği",
+   "hedefte": "var",
+   "not": ""
+  },
+  {
+   "hedef": "BOUN 23, Graf Algoritmaları",
+   "ne_ariyor": "Prim ile Dijkstra'nın farkının kuyruğa konan anahtar olması",
+   "hedefte": "var",
+   "not": "Benzetme burada tam oturmuyor: çizelgelemede anahtarın yanında kararın ne zaman yenilendiği de değişiyor (8. bulgu)."
+  },
+  {
+   "hedef": "BOUN 24, Alt Sınırlar",
+   "ne_ariyor": "Açgözlü çizelgeleyici teoremi ve iki kat sınırı",
+   "hedefte": "var",
+   "not": "Orada sınırlanan, son işin bittiği an; ortalama dönüş değil. 28'in taşınmama gerekçesi bu olmalıydı (4. bulgu)."
+  },
+  {
+   "hedef": "BOUN 19, Doğruluk",
+   "ne_ariyor": "Korunan değişmez dili",
+   "hedefte": "var",
+   "not": ""
+  },
+  {
+   "hedef": "BOUN 29, Senkronizasyon",
+   "ne_ariyor": "Kritik kesim koşulları, tek komutla kilit, dönmek ile uyumak, semafor",
+   "hedefte": "var",
+   "not": "Hepsi orada anlatılıyor; burada önceden saymak gerekmiyor."
+  }
+ ],
+ "bosluklar": [
+  {
+   "tur": "yanlis_iddia",
+   "onem": "yuksek",
+   "yer": "Zaman dilimini küçültmenin bedeli, birinci Sesli anlat kutusu; Tepki süresi başka bir kural seçtirir, son iki paragraf; Mülakatta nasıl görünür, 2. paragraf; kısa tanıtım",
+   "alinti": "Round-robin dönüş süresini iyileştirmez, tam tersine kötüleştirir … işlemciyi kısa ölçekte eşit bölen her adil kural dönüş süresinde kötüdür",
+   "sorun": "Kutudaki cevap FCFS'i 100/10/10 girdisiyle kırıyor, sonra round-robin'i yargılarken işleri 5/5/5 yapıyor. Eşit işler round-robin'in en kötü hâli. Sorulan girdide round-robin ortalamayı neredeyse yarıya indiriyor. Koşulsuz yargı üç yerde daha geçiyor: \"yaptığı iş her işi mümkün olduğunca uzatmaktır\", \"dönüş süresinde kötüdür ve bu kaçınılmazdır\", kısa tanıtımdaki \"dönüş süresini bozması\". Doğrusu iki ayrı cümle: hepsi birlikte gelen işlerde SJF'yi geçemez; FCFS'i geçip geçemeyeceği uzun işin nerede durduğuna bağlıdır.",
+   "kanit": "Kendi benzetimim (birim adım, kuyruk A-B-C, hepsi t = 0'da). 100/10/10: FCFS 110; round-robin dilim 1 ile 59,67 (bitişler 120, 29, 30), dilim 10 ile 56,67; SJF 50. 24/3/3, dilim 4: FCFS 27, round-robin 15,67, SJF 13. 5/5/5: FCFS 10, round-robin 14. Kaynaklar (erişim 23 Aralık 2026): OSTEP 7 §7.7 (https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched.pdf) round-robin'i bu ölçütte çok kötü sayıyor ama örneği eşit üç iş ve FIFO kıyasını \"birçok durumda\" diye sınırlıyor. Silberschatz slaytları (https://www.os-book.com/OS10/slide-dir/PPTX-dir/ch5.pptx) yalnız SJF'ye göre \"genellikle daha yüksek\" diyor. Harchol-Balter ve Scully §3 (https://www.cs.cmu.edu/~harchol/Papers/tmp/TeaPACS21.pdf) boyları çok değişen işlerde eşit paylaşımın kısaları uzunların arkasında beklemekten kurtardığını yazıyor.",
+   "oneri": "Yargıyı koşuluyla yaz ve nedenini çift çift göster. \"Her iki iş birbirini ne kadar bekletir? FCFS'te arkadaki, öndekinin süresi kadar. SJF'te uzun olan, kısanın süresi kadar. Dilim çok küçükse round-robin'de kısanın iki katı kadar: kısa iş biterken uzun da o kadar çalışmıştır, uzun da kısayı o kadar beklemiştir.\" 100/10/10'da kendi süreleri 120 eder; bekletmeler sırayla 210, 30 ve 60: ortalamalar 110, 50, 60. 5/5/5'te FCFS ile SJF 10, round-robin 15'e yaklaşır (dilim 1 iken 14). Bu dört cümle düzelince kısa tanıtım ve Şekil 1 de düzelsin; anlam değiştiği için revizyon işareti gerekir."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "yuksek",
+   "yer": "Kuyruğu kim tutuyor?, 5. paragraf",
+   "alinti": "Binlerce çalışabilir süreç arasından en küçük vruntime'ı bulmak sıralı bir listede doğrusal zaman ister",
+   "sorun": "Sıralı listede en küçük baştadır; almak tek adımdır. Doğrusal olan, dilimi biten sürecin büyümüş vruntime'ıyla listede yeni yerini bulmaktır. Aynı bölümün ikinci paragrafı \"sıralı dizide tersi\" derken doğrusunu söylüyor; üç paragraf sonra çelişiyor. Okur ağacın hangi işlemi ucuzlattığını yanlış öğreniyor, sonraki \"doğrusal tarama dört bin adımdır\" da neyin tarandığını söylemiyor.",
+   "kanit": "OSTEP 9 §9.7, \"Using Red-Black Trees\" (https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched-lottery.pdf, sürüm 1.20, erişim 23 Aralık 2026): sıralı listede sıradaki işi bulmanın kolay olduğunu, O(n) olanın işi sırasına geri koymak olduğunu söylüyor. Kendi kontrolüm: listeye en kötü durumda sona ekleme 4.000 adım, baştan alma 1 adım.",
+   "oneri": "\"Süreçleri sıralı bir listede tutsan en küçüğü almak tek adım olurdu. Pahalı olan sonrası: çalışan sürecin vruntime'ı büyür ve listede yeni yerini bulman gerekir, bu da binlerce süreçte doğrusal bir taramadır. Üstelik her dilimin sonunda tekrarlanır. Ağaç bu geri koymayı logaritmik yapar.\""
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "yuksek",
+   "yer": "Geleceği bilmeyen çizelgeleyici: geri besleme, kurallardan sonraki 2. ve 3. paragraf; Şekil 2",
+   "alinti": "alt kuyruğa inmiş bir uzun iş, üst kuyruklarda yeterince çok etkileşimli iş varsa işlemciyi hiç göremez",
+   "sorun": "Metin dördüncü kuralın son hâlini yazıp eski hâlinin açlık öyküsünü anlatıyor. Son hâlinde harcama birikir: her seferinde 1 ms çalışıp bırakan etkileşimli iş de tahsisini doldurunca iner, uzun iş de payını alır. Etkileşimli işi üstte tutan şey, S süresi içinde tahsisini bitirmemesi, yani beşinci kuraldır; bu hiç söylenmiyor. \"Üstteki kuyruklarda etkileşimli işler vardır\" ve Şekil 2'nin \"üstte kalır\" etiketi de bu yüzden koşulsuz. Okur beşinci kuralı yalnız uzun işe yarar sanıyor.",
+   "kanit": "Kendi benzetimim (üç kuyruk, dilim ve tahsis 10/20/40 ms, 1 ms adım, 10 sn). Etkileşimli iş (1 ms işlemci, 9 ms giriş/çıkış) + bir uzun iş: eski kuralda hep üstte, ortalama tepki 0 ms. Son kuralda S yoksa 92. ms'de orta, 292. ms'de alt kuyruğa iniyor, ortalama tepki 31 ms; S = 100 ms ise hep üstte, 1,1 ms. On iki etkileşimli + bir uzun iş: uzun işin payı eski kuralda %0, son kuralda S yokken bile %77. Son kuralda açlık, her 10 ms'de yeni bir 10 ms'lik iş gelince çıkıyor: uzun işin payı %0. OSTEP 8 (https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched-mlfq.pdf, erişim 23 Aralık 2026) açlığı §8.2'de eski 4a/4b altında anlatıyor; §8.4'te son kural için, giriş/çıkış davranışı ne olursa olsun sürecin yavaşça aşağı indiğini söylüyor.",
+   "oneri": "Kaynaktaki sırayı kur: önce eski kural (tahsisi bitmeden bırakan yerinde kalır ve sayacı sıfırlanır), sonra onu kıran iki örnek (çok sayıda etkileşimli iş → açlık; %99'da bırakma → oynatma), sonra iki yama. Ardından: \"Artık etkileşimli iş de harcamasını biriktiriyor. Onu üstte tutan, S süresi dolmadan tahsisini bitirmemesi; her yükseltmede sayacı da sıfırlanıyor.\" Son kural için açlık cümlesi \"üst kuyruğa sürekli yeni iş geliyorsa\" olmalı. Paragraf bu iş için ikiye bölünsün; şimdi beş fikir tek paragrafta."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "yuksek",
+   "yer": "Çok işlemcide: yakınlık, denge ve \"en fazla iki katı\", 3. paragraf",
+   "alinti": "o teorem bağımlılık DAG'ı olan tek bir hesabı P işlemcide çizelgelemekle ilgilidir, buradaki iş kümesi ise birbirinden bağımsızdır",
+   "sorun": "Verilen neden yanlış. Birbirini beklemeyen işler, aralarında ok olmayan bir DAG'dır; hepsi baştan hazırsa teorem aynen geçer: T₁ sürelerin toplamı, T∞ en uzun iştir. Taşınmayan şey ölçüttür. Teorem son işin ne zaman bittiğini sınırlar, ortalama dönüş ve tepki için bir şey söylemez. Ardından gelen \"(N − 1)·q ile sınırlarsın\" da optimalden uzaklık değil, tepkinin milisaniye cinsinden tavanıdır. Başlıktaki \"en fazla iki katı\" böylece bu yazının hiçbir ölçütüne bağlanmıyor.",
+   "kanit": "Kendi sınamam: 20.000 rastgele bağımsız iş kümesinde (1–8 işlemci) boşta işlemci bırakmayan dağıtım T₁/P + T∞ sınırını hiç aşmadı. Tek işlemcide 100/10/10'u FCFS de SJF de 120'de bitirir, ama ortalama dönüşlerin oranı 110/50 = 2,2; bir 1.000'lik ve dokuz 1'lik işte 9,53. Dönüş için gerçek iki kat sınırı başka: hepsi aynı anda gelen n iş, tek işlemci ve çok küçük dilimde round-robin, SJF'nin en çok 2 − 2/(n + 1) katıdır ve süreleri bilmeyen hiçbir belirlenimci kural bu garantiyi geçemez. Sonuç Motwani, Phillips ve Torng'undur; https://arxiv.org/abs/2010.11443 ham metninde böyle aktarılıyor (erişim 23 Aralık 2026). Kendi taramamda 20.000 kümede sınır aşılmadı, eşit işlerde tam tuttu (3 iş: 1,5). Koşul şart: gelişler zamana yayılınca 2'yi aşan örnek var (8 işlik bir kümede 2,12) ve https://arxiv.org/abs/2211.02044 ham metni, işler sonradan gelebildiğinde süreleri bilmeyen kuralların ağırlıklı toplam dönüşte sabit bir kat tutturamayacağını yazıyor.",
+   "oneri": "Gerekçeyi \"o teorem son işin bitişini sınırlar, bizim ölçütümüz ortalama dönüş ve tepki\" diye değiştir; T₁ ile T∞'nin ne olduğunu yarım cümleyle hatırlat. \"İki kat\" savunmasını doğru örneğe bağla: \"Round-robin süreleri bilmeden SJF'nin iki katını aşmaz; çünkü her çiftin bekletmesi en çok iki katına çıkar, işlerin kendi süreleri ise değişmez. Yeter ki hepsi birlikte gelsin.\" Bu, 1. bulgudaki hesabın tek cümlelik sonucudur ve BOUN 27'nin verdiği sözü de tutar. (N − 1)·q ayrı adla anılsın: tepki tavanı. Özgün makale açılmadığı için künyesi kaynakçaya yazılmasın, açılan ikincil kaynak yazılsın."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "yuksek",
+   "yer": "En kısa iş önce ve önkesmenin gerekliliği, son paragraf",
+   "alinti": "STCF'nin de gelişler serbestken optimal olduğu ispatlanabilir. Ama bu iddia iki varsayıma yaslanır",
+   "sorun": "Yazının bel kemiği olan soru, kısayı öne almak ortalamayı neden düşürür, tek örnekle geçiliyor; ispat \"ispatlanabilir\" denip atlanıyor. Okur açgözlü algoritmalar yazısından değişim argümanını biliyor ve orada kural \"Kırılmıyorsa ispata geçilir\" diye bitiyor; burada o adım eksik. Koşullar da tam değil: tek işlemci, ölçütün ortalama olması ve STCF için yarıda kesmenin bedelsiz sayılması yazmıyor. Son bölümdeki hata listesi ise koşulu başka biçimde veriyor (\"bütün işler aynı anda gelir ve süreler bilinir\").",
+   "kanit": "Kendi sınamam: 400 rastgele kümede bütün sıralar denendi, en küçük ortalama hep SJF'ninki. Serbest gelişli 1.500 küçük kümede bütün önkesmeli çizelgeler tarandı, en küçük toplam hep STCF'ninki; önkesmesiz SJF 292'sinde daha kötü. Bedel koşulu: A 20 birim t = 0'da, B 10 birim t = 9'da. Geçiş bedelsizse kesmek 20,0'a karşı 20,5 ile kazanır; geçiş 1 birimse 21,5'e karşı 21,0 ile kaybeder. OSTEP 7 §7.4–7.5 (https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched.pdf, erişim 23 Aralık 2026) iki optimalliği anıyor ama ispat vermiyor.",
+   "oneri": "Üç cümlelik ispatı ekle: \"Uzun bir iş kısa bir işin hemen önündeyse yerlerini değiştir. Kısa iş uzunun süresi kadar erken, uzun iş kısanın süresi kadar geç biter; ötekilerin saati değişmez. Toplam küçülür; öyleyse kısadan uzuna dizilmemiş hiçbir sıra en iyi olamaz.\" STCF için aynı fikir: \"Hazır iki işin bundan sonra alacağı işlemci anlarını tek havuz say ve önce az kalanı bitir. O daha erken biter, öteki yine havuzun son anında biter.\" Koşullar tek yerde toplansın: tek işlemci, süreler biliniyor, ölçüt ortalama dönüş, SJF için hepsi baştan hazır, STCF için kesmek bedelsiz."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "yuksek",
+   "yer": "Mülakatta nasıl görünür (bölümün tamamı, başlığıyla birlikte)",
+   "alinti": "Bu makalenin soruları üç kalıpta kurulabilir … Üçüncüsüne hazırlıksız cevap verilmez; hazırda bir girdi taşımak gerekir",
+   "sorun": "Bölüm, karşında art arda soru soran biri olan sınavı anlatıyor; yüksek lisansta o sınav kalktı. Soruların hangi kalıpta geleceğinin kaynağı da yok. Kâğıtta çözülecek tek bir problem bulunmuyor; oysa konu tam da çizelge çizmeye ve ortalama hesaplamaya uygun.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026): bütün adaylar yazılı bilimsel sınava giriyor; 12 sorunun 6'sı çözülüyor (3'ü zorunlu programlama, 3'ü kalan 9 sorudan); işletim sistemleri ileri konular arasında. Sözlü yalnız doktorada, yazılıyı geçene (https://cmpe.bogazici.edu.tr/graduate/phd-program/). Sınav sayfasının \"Operating Systems\" konusu https://registration.bogazici.edu.tr/ais/course/7558 izlencesine bağlı (erişim 23 Aralık 2026): CMPE322, dönem 2026/2027-1, kaydı \"taslak\", kitabı Silberschatz, Operating System Concepts, 9. baskı. Bölüm örnek soru yayımlamıyor.",
+   "oneri": "İçeriğin yaklaşık yarısı bilgi olarak yaşar, ama başka yerde. Altı hatadan üçü (ölçüt söylememek, dönüş ile tepkiyi karıştırmak, yükseltmenin işi) gövdede zaten var; üçü (SJF'nin koşulları, önkesmenin ilke olup olmadığı, round-robin'in \"kaçınılmaz\" kötülüğü) düzelerek ait olduğu bölüme taşınmalı. Açıklama, çözme ve ispatlama becerisi üç kısa yazılı soruyla yaşasın. (1) A (geliş 0, süre 8), B (1, 5), C (3, 2): dört kuralın çizelgesini çiz. Ortalama dönüş ve tepki: FCFS 10,67 ve 5,67; SJF 9,67 ve 4,67; STCF 8 ve 0; round-robin (dilim 2) 10,67 ve 1,33. FCFS ile round-robin'in dönüşü aynı, tepkisi dört kat farklı: ölçüt dersini tek başına verir (benzetimle ve elle doğrulandı, eşitlik yok). (2) 15. bulgudaki dilim hesabı. (3) SJF'nin en iyi olduğunu göster. Başlık seri genelinde tek kararla değişsin."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Kuyruğu kim tutuyor?, 3. ve 4. paragraf",
+   "alinti": "CFS her nice değerini bir ağırlığa eşler ve dilimi ağırlıkların oranından hesaplar",
+   "sorun": "%75,3'lük payı yalnız uzun dilim vermez. Metindeki iki kural birlikte uygulanırsa (en küçük vruntime çalışır, dilim ağırlığa göre) uzun dilim alan süreç bir turda çok ilerler, öteki yetişene kadar art arda seçilir ve pay yeniden yarı yarıya gelir. Payı tutturan, vruntime'ın ağırlıkla ters orantılı ilerlemesidir. Bu gövdede yok, yalnız kaynakçada bir sözle geçiyor.",
+   "kanit": "Kendi benzetimim, 200.000 seçim, ağırlıklar 3121 ve 1024: vruntime gerçek süreyle ilerlerse pay %50,00; 1024/ağırlık ile çarpılarak ilerlerse %75,30. OSTEP 9, Denklem 9.2 (https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched-lottery.pdf, erişim 23 Aralık 2026); çekirdekte aynı işi calc_delta_fair yapıyor (https://raw.githubusercontent.com/torvalds/linux/v6.5/kernel/sched/fair.c).",
+   "oneri": "\"Ağırlığı 3121 olan sürecin sayacı yaklaşık üçte bir hızla ilerler: 36,1 ms çalışınca vruntime'ına 11,9 ms yazılır. Öteki 11,9 ms çalışınca 11,9 ms. İkisi başa baş gittiği için sırayla seçilirler ve pay %75,3'te kalır.\" (36,14 × 1024/3121 = 11,86.)"
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Kuyruğu kim tutuyor?, son paragraf",
+   "alinti": "burada da tek fark anahtarın ne olduğudur — kalan süre mi, geliş sırası mı, biriken sanal zaman mı",
+   "sorun": "İkinci fark atlanmış: kararın ne zaman yeniden verildiği. SJF ile STCF süreye bakar; ayrılan, yeni iş gelince seçimin yenilenip yenilenmediğidir. FCFS ile round-robin aynı kuyruğu kullanır; biri iş bitince, öteki dilim dolunca seçer. Yazı üç bölüm önce \"eksik olan, kararı yeniden verebilme yetkisidir\" demişti; özet cümlesi kendi dersini siliyor. Round-robin'in anahtarı da geliş değil, kuyruğa son giriş sırasıdır.",
+   "kanit": "Yazının t = 10 girdisi: aynı \"süre\" anahtarıyla SJF 103,33, STCF 50. Dilimi 100 birim yapınca round-robin 100/10/10'da 110 verir, yani FCFS olur (benzetim).",
+   "oneri": "İskeleti iki soruyla yaz: \"Kime bakıyorsun?\" ve \"Ne zaman yeniden bakıyorsun?\" Dört beş satırlık tablo yeter: FCFS (geliş sırası; iş bitince), SJF (süre; iş bitince), STCF (kalan süre; yeni iş gelince), round-robin (kuyruğa son giriş; dilim dolunca), CFS (vruntime; dilim dolunca ya da daha geride kalan biri uyanınca). Paragraf bu hâliyle bölümün en değerli yeri olur."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Mülakatta nasıl görünür, 2. paragraf",
+   "alinti": "önkesme bir düzenektir; ilke, önkesme anında kimin seçileceğidir",
+   "sorun": "Durdurabilmek düzenektir; ne zaman durduracağın ise kuralın parçasıdır. SJF ile STCF aynı makinede, aynı düzenekle çalışır; ikisini ayıran tam da çalışan işi kesip kesmeme kararıdır. Cümle bu ayrımı düzeneğe atıp SJF ile STCF'yi aynı ilke yapıyor.",
+   "kanit": "Yazının kendi tanımları sıfatı kurala takıyor: \"SJF önkesmesizdir\", STCF \"önkesmelidir\". Aynı iş kümesinde bu karar ortalamayı 103,33'ten 50'ye indiriyor.",
+   "oneri": "\"Çalışan işi durdurabilmek düzenektir: zamanlayıcı kesmesi ve bağlam anahtarı. Bu gücü ne zaman kullanacağın ilkedir.\" Cümle önkesme paragrafına taşınsın."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "orta",
+   "yer": "Sırada ne var, 1. paragraf; En kısa iş önce ve önkesmenin gerekliliği, 2. ve 4. paragraf",
+   "alinti": "çizelgeleyici, çalışan bir işi istediği anda durdurabilir",
+   "sorun": "Çizelgeleyici, çalışan programı kenardan izleyen ayrı bir göz değildir; o sırada işlemcide program vardır. Karar verebilmesi için önce çekirdeğin işlemciyi geri alması gerekir. Yazı bu anları hiç saymıyor. Bu yüzden \"önkesmesiz = başlayan işi bitirir\" tanımı da giriş/çıkış bölümünde bozuluyor: diske giden iş bitmemiştir ama işlemciyi bırakır. Dilimin zamanlayıcı kesmesinin aralığından ince olamayacağı yalnız kaynakçada yazıyor.",
+   "kanit": "Silberschatz'ın 9. baskı slaytları (https://www.os-book.com/OS9/slide-dir/PPT-dir/ch6.ppt, erişim 23 Aralık 2026) dört karar anı sayıyor: iş beklemeye geçince, kesmeyle hazıra dönünce, beklemesi bitince, sona erince; yalnız birinci ve dördüncüde seçen önkesmesizdir. OSTEP 7 §7.7 (https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched.pdf): dilim, zamanlayıcı kesmesinin aralığının katı olmak zorunda. Sınav sayfasının \"Operating Systems\" konusu https://registration.bogazici.edu.tr/ais/course/7558 izlencesine bağlı (erişim 23 Aralık 2026): CMPE322, dönem 2026/2027-1, kaydı \"taslak\", kitabı Silberschatz, Operating System Concepts, 9. baskı.",
+   "oneri": "Önkesme paragrafına dört anı yaz ve tanımı ona bağla: \"Önkesmesiz kural, işlemci zaten boşalınca seçer: iş bitince ya da beklemeye geçince. Önkesmeli kural, bir kesme geldiğinde ya da bekleyen bir iş hazır olduğunda da seçer.\" \"İstediği anda\" yerine \"bir sonraki kesmede\"."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Ölçütü tanımlamadan karşılaştırma yapılamaz, 2. paragraf",
+   "alinti": "İki ölçüt yeter. Dönüş süresi (turnaround time), işin tamamlandığı an ile sisteme geldiği an arasındaki farktır",
+   "sorun": "Ders kitabı FCFS, SJF ve round-robin örneklerini ortalama bekleme süresiyle (waiting time) çözer, SJF'nin en iyiliğini de bu ölçüt için söyler. Yazıda bekleme süresi hiç geçmiyor. \"Ortalama bekleme süresini bulun\" diye soran bir problemde okur elindeki iki tanımdan yanlışını seçebilir: önkesmeli kuralda bekleme ile tepki aynı şey değildir.",
+   "kanit": "Silberschatz'ın 9. ve 10. baskı slaytları (https://www.os-book.com/OS9/slide-dir/PPT-dir/ch6.ppt, https://www.os-book.com/OS10/slide-dir/PPTX-dir/ch5.pptx, erişim 23 Aralık 2026) beş ölçüt sayıyor: işlemci kullanımı, birim zamanda biten iş, dönüş, bekleme, tepki. Sınav sayfasının \"Operating Systems\" konusu https://registration.bogazici.edu.tr/ais/course/7558 izlencesine bağlı (erişim 23 Aralık 2026): CMPE322, dönem 2026/2027-1, kaydı \"taslak\", kitabı Silberschatz, Operating System Concepts, 9. baskı. Yazının girdisinde (100/10/10): bekleme FCFS'te 70, SJF'te 10, round-robin'de (dilim 1) 19,67 iken tepki 1.",
+   "oneri": "İki cümle yeter: \"Bekleme süresi, dönüşten işin kendi süresini çıkarınca kalandır; hazır bekleyip çalışamadığın toplam zaman. İşlerin toplam süresi sıraya bağlı olmadığı için ortalama dönüşü en küçülten sıra beklemeyi de en küçültür: 110 − 40 = 70, 50 − 40 = 10.\" Giriş/çıkış yapan işte çıkarılacak şeye giriş/çıkış süresi de girer."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "orta",
+   "yer": "En kısa iş önce ve önkesmenin gerekliliği, 3. paragraf",
+   "alinti": "Adı STCF (Shortest Time-to-Completion First), yani en kısa kalan süre önce kuralıdır ve önkesmelidir",
+   "sorun": "Kural yalnız bir kaynağın adıyla veriliyor. Dersin kitabında aynı kuralın adı shortest-remaining-time-first (SRTF) ya da önkesmeli SJF. \"SJF önkesmesizdir\" cümlesi de kesin; kitap SJF'nin iki hâlini anıyor. Soruda SRTF ya da \"preemptive SJF\" gören okur bildiği kuralı tanıyamaz. SRTF adı seride hiç geçmiyor.",
+   "kanit": "Silberschatz slaytları (10. baskı, https://www.os-book.com/OS10/slide-dir/PPTX-dir/ch5.pptx, 14, 19 ve 20. slaytlar; 9. baskı, https://www.os-book.com/OS9/slide-dir/PPT-dir/ch6.ppt; erişim 23 Aralık 2026). OSTEP 7 §7.5 ikinci ad olarak PSJF'yi veriyor. Seride arandı: SRTF ve \"shortest remaining\" yok.",
+   "oneri": "\"Adı STCF; ders kitaplarında SRTF (shortest remaining time first) ya da önkesmeli SJF diye geçer.\" İlk tanımda da \"burada SJF ile önkesmesiz hâlini kastediyoruz\" de."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "En kısa iş önce ve önkesmenin gerekliliği, 3. paragraf",
+   "alinti": "her yeni iş geldiğinde, kalan süresi en az olanı çalıştır",
+   "sorun": "Kuralın bedeli yazılmamış: kısa işler gelmeyi sürdürürse uzun iş hiç sıra bulamaz. Ortalama küçülürken bunu tek bir iş öder. Açlık sözü ancak MLFQ'da geliyor ve yalnız oraya özgü duruyor. Dosya sistemleri yazısı disk kuralının SJF ile \"aynı hastalığa\" yakalandığını söylüyor; okur hastalığı burada bulamaz.",
+   "kanit": "Hesap: A 100 birim t = 0'da, her 10 birimde bir 10 birimlik iş gelsin. Yüz kısa iş gelirse A ilk kez 1.000'de çalışır; akış sürerse hiç çalışmaz. BOUN 34, disk zamanlaması paragrafı. Silberschatz slaytları (https://www.os-book.com/OS10/slide-dir/PPTX-dir/ch5.pptx, 25. slayt, erişim 23 Aralık 2026) bunu öncelikli zamanlama (priority scheduling) başlığında anlatıyor: SJF, önceliği tahmini sürenin tersi olan özel hâl; sorun açlık, çare yaşlandırma (aging).",
+   "oneri": "STCF paragrafının sonuna: \"Bu kuralın kurbanı bellidir. Kısa işler gelmeyi sürdürdükçe uzun iş hiç başlayamaz; buna açlık (starvation) denir. Genel çaresi, bekleyenin önceliğini bekledikçe yükseltmektir (yaşlandırma, aging).\" Aynı yerde öncelikli zamanlama da bir cümleyle tanıtılsın: kısalık, önceliğin yalnız bir çeşididir. MLFQ'nun beşinci kuralı da bunun toplu hâli diye gelsin."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Hazır kümesinden hangisi?, 2. paragraf",
+   "alinti": "hangi sürecin ne kadar çalışacağı ise ilkedir, yani \"hangisi\" sorusunun cevabıdır ve bu makalenin konusudur",
+   "sorun": "Dersin izlencesi konuyu uzun, orta ve kısa vadeli zamanlama diye sayıyor. Yazıda anlatılan yalnız kısa vadeli olan; bunu söylemiyor, öteki ikisini de anmıyor. Seride de bu ayrım hiç geçmiyor. Okur soruda \"short-term scheduler\" görünce bunun bütün yazının konusu olduğunu bilemez.",
+   "kanit": "Sınav sayfasının \"Operating Systems\" konusu https://registration.bogazici.edu.tr/ais/course/7558 izlencesine bağlı (erişim 23 Aralık 2026): CMPE322, dönem 2026/2027-1, kaydı \"taslak\", kitabı Silberschatz, Operating System Concepts, 9. baskı; ders tanımında \"long/medium/short term scheduling\" geçiyor. Kitabın 9. baskı slaytları (https://www.os-book.com/OS9/slide-dir/PPT-dir/ch3.ppt, erişim 23 Aralık 2026): uzun vadeli olan hangi işlerin hazır kuyruğuna alınacağını, kısa vadeli olan sıradaki süreci seçer; orta vadeli olan süreci bellekten diske çıkarıp geri alır. Seride arandı: zamanlama anlamında \"vadeli\" ve \"short-term\" yok.",
+   "oneri": "Bölüme iki cümle: \"Bellekte hazır bekleyenlerden birini seçen bu karara kısa vadeli zamanlama (short-term, CPU scheduling) denir ve milisaniyede bir verilir. Hangi işin belleğe alınacağı (uzun vadeli) ve sıkışınca hangisinin diske çıkarılacağı (orta vadeli) ayrı kararlardır; ikincisi sanal bellekte karşına çıkacak.\""
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Mülakatta nasıl görünür, 3. paragraf; Zaman dilimini küçültmenin bedeli, 3. paragraf",
+   "alinti": "Anahtar maliyeti, hedef ek yük oranı ve iş sayısı verilince dilim üç satırda hesaplanır",
+   "sorun": "Üç satır hiçbir yerde yok. Verilen üç bilgi de dilimi belirlemeye yetmiyor: ek yük hedefi yalnız alt sınırı verir, üst sınır için kabul edilen en uzun bekleme gerekir. \"Yeterince büyük, yeterince küçük olsun\" sözü bu yüzden sayıya hiç dönüşmüyor.",
+   "kanit": "Hesap: geçiş 6 µs, ek yük en çok %1 → 6/(q + 6) ≤ 0,01 → q ≥ 594 µs. 100 iş, ilk çalışma en geç 200 ms → 99·q ≤ 200 ms → q ≤ 2,02 ms. Bekleme hedefi 50 ms olursa q ≤ 0,505 ms çıkar: 594 µs'nin altında kaldığı için uygun dilim yoktur.",
+   "oneri": "Hesabı 990 ms örneğinin hemen arkasına koy: alt sınır, üst sınır, aralık 0,6–2 ms. Sonra hedefi 50 ms'ye çek ve aralığın kapandığını göster: \"Dilimle oynayarak kurtulamazsın; ya iş sayısını ya hedefi değiştireceksin.\" Takasın gerçek olduğunu bu gösterir."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "orta",
+   "yer": "Zaman dilimini küçültmenin bedeli, 1. paragraf; iki Sesli anlat kutusu",
+   "alinti": "Bir bağlam anahtarı 6 mikrosaniye sürsün. Dilim 10 ms ise saniyede en fazla 100 anahtar olur",
+   "sorun": "6 mikrosaniye 1996'da, 200 MHz'lik bir makinede ölçülmüş. Önceki yazı tarihi söylüyor ve bugünkü değerin 1 mikrosaniyenin altında olduğunu ekliyor; burada ikisi de düşmüş. \"%5,7 yakar\" sonucu bugünün sayısı sanılıyor ve kutularda iki kez daha geçiyor.",
+   "kanit": "BOUN 27, Bağlam anahtarı ve gerçek maliyeti; OSTEP 6 (https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-mechanisms.pdf, erişim 23 Aralık 2026): 1996'da 200 MHz P6'da yaklaşık 6 µs, bugün 2–3 GHz'de 1 µs'nin altı. Hesap: geçiş 1 µs ise 100 µs'lik dilimde ek yük 1/101 = %0,99.",
+   "oneri": "\"1996'nın ölçümüyle 6 µs\" de ve hemen yanına bugünü koy: \"1 µs'lik bir geçişle aynı 100 µs dilim %1 yer. Asıl bedel artık bu değil, sonraki sürecin verisini önbellekte bulamamasıdır.\" Böylece sıradaki paragrafın başlığı da kendiliğinden kurulur."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Giriş/çıkış ve gerçek iş yükü",
+   "alinti": "Böylece işlemci ile disk örtüşür ve ikisi de boş kalmaz",
+   "sorun": "Boş kalmayan yalnız işlemcidir; disk, kısa iş hesap yaparken bekler. Kazancın kaç olduğu da yazmıyor. En önemlisi, kazancı sağlayan ikinci adım yok: kısa işin diski bitince uzun iş yarıda kesilmezse örtüşme çok az kazandırır. Okur \"o beklerken öteki çalışır\" deyip geçiyor.",
+   "kanit": "Kendi benzetimim: A beş kez 10 ms (arada 10 ms disk), B 50 ms. Örtüşme yoksa 140 ms, işlemci %71 dolu. Örtüşme var ama B kesilmiyorsa 130 ms. A hazır olunca B kesiliyorsa 100 ms, işlemci %100, disk %40 dolu. OSTEP 7 §7.8 (https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched.pdf, erişim 23 Aralık 2026) aynı iki işi örtüşmeli ve örtüşmesiz çiziyor.",
+   "oneri": "Üç sayıyı yaz: 140, 130, 100. \"Fark, A'nın diski bitince B'nin yarıda kesilmesinden gelir; A'nın her 10 ms'lik parçası, B'nin kalanından kısa olduğu için STCF bunu kendiliğinden yapar.\" Son söz: \"işlemci hiç boş kalmaz, disk zamanın %40'ında çalışır\"."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "orta",
+   "yer": "Geleceği bilmeyen çizelgeleyici: geri besleme, 4. kural",
+   "alinti": "Bir iş bulunduğu düzeydeki tahsisini tükettiğinde — işlemciyi kaç kez bıraktığından bağımsız olarak — önceliği bir düşer",
+   "sorun": "Tahsis tanımlanmıyor ve zaman diliminden farkı söylenmiyor. Oysa oynatma örneği (tahsisin %99'u) ve muhasebeyi biriktirme fikri bu ayrıma dayanıyor. Okur ikisini aynı şey sanınca kuralın neyi değiştirdiğini göremiyor. İngilizcesi (allotment) de yalnız sondaki listede.",
+   "kanit": "OSTEP 8 §8.2 (https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched-mlfq.pdf, erişim 23 Aralık 2026): tahsis, bir işin önceliği düşmeden bir düzeyde harcayabileceği süre. §8.5, Şekil 8.6'da dilim 10 ve 20 ms iken işler üstte 20, ortada 40 ms çalışıyor: ikisi farklı büyüklükler.",
+   "oneri": "\"Dilim, sıra başkasına geçmeden bir seferde ne kadar çalışacağın. Tahsis (allotment), o kuyrukta toplam ne kadar çalışabileceğin. Her seferinde 1 ms çalışıp bırakan iş, 10 ms'lik tahsisini on turda bitirir ve iner.\""
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Geleceği bilmeyen çizelgeleyici: geri besleme, kurallardan sonraki 1. paragraf",
+   "alinti": "Gerçekten kısaysa hemen biter ve SJF'ye benzer bir davranış elde edilir",
+   "sorun": "Bölümün bütün iddiası bu cümlede ve arkasında tek bir iz yok. Beş kural soyut kalıyor; benzerliğin ne kadar iyi olduğu ve nerede bozulduğu söylenmiyor. Oysa yazının kendi girdisi bunu gösteriyor.",
+   "kanit": "Kendi benzetimim (üst kuyruğun dilimi ve tahsisi 10): A 100 birim t = 0'da, B ve C 10'ar birim t = 10'da. A onuncu birimde tahsisini bitirip iner; B 20'de, C 30'da, A 120'de biter. Ortalama dönüş 50, STCF ile aynı, hiçbir süre bilinmeden. B ve C 30'ar birim olursa onlar da iner: MLFQ 100, STCF 83,3.",
+   "oneri": "Bu izi yazıya koy; 103,33 ve 50 sayıları okurun aklında olduğu için tek paragraf yeter. İkinci yarısı sınırı verir: kısa iş üst kuyruğun tahsisine sığmıyorsa çizelgeleyici onu uzun işten ayıramaz. Şekil 2 de bu iz üzerinden çizilebilir (23. bulgu)."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Geleceği bilmeyen çizelgeleyici: geri besleme, S paragrafı",
+   "alinti": "çok büyük seçilirse uzun işler açlığa düşer, çok küçük seçilirse etkileşimli işler paylarını alamaz",
+   "sorun": "İkinci yarının nedeni yok ve sayı verilmiyor. S küçükse herkes sürekli üstte toplanır, yapı düz round-robin'e döner; etkileşimli iş uzunların arasında sıra bekler. S'nin büyük seçilmesi de yalnız uzun işi değil, tahsisini doldurup inen etkileşimli işi de vurur.",
+   "kanit": "Kendi benzetimim (bir etkileşimli + on uzun iş, dilim ve tahsis 10/20/40 ms): S = 20 ms iken etkileşimlinin ortalama tepkisi 100 ms, S = 200 ms iken 10 ms, S = 5.000 ms iken 129 ms. Alt sınır hesabı: üstte 10 ms dilim ve uzun işe en az %5 söz verilirse S ≤ 10/0,05 = 200 ms (OSTEP 8, ödev sorusu 5, https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched-mlfq.pdf, erişim 23 Aralık 2026).",
+   "oneri": "\"S çok küçükse kuyrukların anlamı kalmaz: herkes hep üsttedir\" cümlesini ekle ve 100 / 10 / 129 üçlüsünü ver (kendi benzetimin ve varsayımları diye). %5 hesabı da bir sayının nasıl savunulacağını gösterir."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Kuyruğu kim tutuyor?, 3. paragraf",
+   "alinti": "sched_latency — tipik değeri 48 ms — çalışabilir süreç sayısına bölünür … min_granularity, tipik olarak 6 ms",
+   "sorun": "48 ve 6 ms, ders notunun örnek değerleri. CFS'i kullanan son çekirdeğin kendi ayarları bunlar değil. \"Tipik\" sözü okura Linux'un böyle çalıştığını söylüyor.",
+   "kanit": "Linux 6.5 kaynağı (https://raw.githubusercontent.com/torvalds/linux/v6.5/kernel/sched/fair.c, erişim 23 Aralık 2026): tur 6 ms, alt sınır 0,75 ms; ikisi de işlemci sayısına göre büyür, çarpan 1 + log₂(en çok 8 işlemci) ile en çok 4, yani 24 ms ve 3 ms. OSTEP 9 §9.7 (https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched-lottery.pdf) 48 ve 6 ms'yi tipik diye veriyor. Oranları aynı: ikisinde de alt sınır sekizden çok süreçte devreye girer.",
+   "oneri": "\"Ders kitabının örnek değerleriyle 48 ms ve 6 ms (6.5 çekirdeğinde sekiz ve daha çok işlemcide 24 ms ve 3 ms).\" Hesaplar aynen kalabilir. Genel sonucu da ekle: süreç sayısı 48/6 = 8'i geçince alt sınır devreye girer; on süreçte tur bu yüzden 60 ms'dir."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "orta",
+   "yer": "Kuyruğu kim tutuyor?, 3. paragraf, parantez",
+   "alinti": "aynı sanal çalışma zamanı fikrini koruyan EEVDF'e geçmeye başladı; aşağıdaki anlatım CFS'indir",
+   "sorun": "Bu, Aralık 2026'da bir başlangıç değil; Linux 6.6'dan beri böyle. Parantez neyin eskidiğini söylemiyor. Eskiyenler tam da aşağıda anlatılanlar: turu süreç sayısına bölmek, 6 ms'lik alt sınır ve \"en küçük vruntime çalışır\" kuralı. Yaşayanlar: ağırlık, sanal çalışma zamanı, kırmızı-siyah ağaç.",
+   "kanit": "Linux 6.6 kaynağında (https://raw.githubusercontent.com/torvalds/linux/v6.6/kernel/sched/fair.c) sched_latency yok; yerine tek bir temel dilim (0,75 ms) ve pick_eevdf var. Çekirdek belgesi (https://docs.kernel.org/scheduler/sched-eevdf.html, erişim 23 Aralık 2026, belge sürümü 7.4.0): payının gerisinde kalmış görevler arasından sanal son tarihi en erken olan seçilir; uyuyan görev de hemen çıkarılmaz, işaretlenip kuyrukta kalabilir. CFS sayfası (https://docs.kernel.org/scheduler/sched-design-CFS.html) yerini EEVDF'e bıraktığını söylüyor.",
+   "oneri": "İki cümle: \"Linux 6.6'dan beri EEVDF kullanıyor: payı eksik kalanlar arasından son tarihi en yakın olanı seçiyor. Ağırlıkla ilerleyen sanal saat ve onu tutan ağaç duruyor; turu süreç sayısına bölme hesabı CFS'e, yani 6.5'e kadarki çekirdeklere ait.\" Kaynakça maddesi de aynı biçimde güncellensin."
+  },
+  {
+   "tur": "sekil_kusuru",
+   "onem": "orta",
+   "yer": "Şekil 2 (mlfq-kurallar.svg)",
+   "alinti": "soluk iz etkileşimli iştir, üstte kalır",
+   "sorun": "Tek işlemcide iki iş aynı anda çalışıyor görünüyor: uzun iş orta ve alt kuyruktayken soluk çubuklar üst kuyrukta aynı anlara düşüyor. Soluk işin toplamı üst kuyruğun tahsisinden uzun, yani soldaki dördüncü kurala göre inmesi gerekirdi. 10, 20 ve 40 ms'nin dilim olduğu yazmıyor; çubuk boyları da bu orana uymuyor.",
+   "kanit": "SVG koordinatları: koyu iz 500–545 (orta) ve 545–625 (alt); soluk çubuklar 505, 525, 545, 565, 585 ve 605'te, her biri 8 birim. Soluk toplam 6 × 8 = 48, üst kuyruktaki tahsis çubuğu 35 birim. Koyu çubuklar 35/45/80; dilimlerin oranı 1/2/4. Benzetimde aynı etkileşimli iş, yükseltme yoksa 92. ms'de iniyor.",
+   "oneri": "19. bulgudaki izi çiz: A üstte 10 birim, iner; B ve C üstte 10'ar birim; sonra A. İkinci bir satırda etkileşimli iş uzun işi kesen boşluklarla gösterilsin ve S çizgisi, onun harcaması tahsisi doldurmadan gelsin. Etiket: \"S dolmadan tahsisini bitirmediği için üstte kalır\". Sütun başına \"dilim\" yazılsın; alt metin aynı turda yeniden yazılsın."
+  },
+  {
+   "tur": "sekil_kusuru",
+   "onem": "orta",
+   "yer": "Şekil 1 (zamanlama-gantt.svg)",
+   "alinti": "tepki süresini 5'ten 1'e indiren kural, dönüş süresini 10'dan 14'e çıkarır",
+   "sorun": "Sayılar doğru, ama round-robin yalnız eşit işlerle, yani kendisi için en kötü girdiyle çizilmiş. Şekil bu yüzden 1. bulgudaki yanlış genellemeyi besliyor. Alt satırdaki \"Aynı iş kümesi, iki ölçüt\" sözü de iki paneli tek girdi sanmaya açık; yalnız sağ panel için doğru.",
+   "kanit": "Benzetim, sol panelin iş kümesi (A 100, t = 0; B ve C 10, t = 10): FCFS ve SJF 103,3; STCF 50; round-robin dilim 1 ile 59, dilim 10 ile 50.",
+   "oneri": "Sol panele üçüncü satır ekle: round-robin, dilim 10, ortalama 50 (ya da dilim 1, 59). Alt yazı: \"Solda round-robin FCFS'i ikiye katlar, sağda SJF'ye yenilir; farkı işlerin boyu yaratır.\" \"Aynı iş kümesi\" sözü sağ panelin altına alınsın."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "dusuk",
+   "yer": "Kuyruğu kim tutuyor?, 4. paragraf",
+   "alinti": "Ağırlık tablosu, nice farkı sabit kaldığında oranın da yaklaşık sabit kalacağı biçimde seçilmiştir",
+   "sorun": "Oranın neden sabit kaldığı söylenmiyor; okur ikinci hesabı ilkinden bağımsız bir rastlantı gibi görüyor.",
+   "kanit": "Linux 6.5 core.c'deki tablonun notu (https://raw.githubusercontent.com/torvalds/linux/v6.5/kernel/sched/core.c, erişim 23 Aralık 2026): her nice adımı 1,25 çarpanına karşılık geliyor. 3121/1024 = 3,048; 335/110 = 3,045; 1,25⁵ = 3,052 → pay %75,3.",
+   "oneri": "\"Her nice adımı ağırlığı yaklaşık 1,25 ile çarpar. Beş adım nerede olursa olsun 1,25⁵ ≈ 3 kat eder, pay da 3/4 çıkar.\" Bu cümle varsa ikinci hesap kısalabilir."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "dusuk",
+   "yer": "Kuyruğu kim tutuyor?, 4. paragraf",
+   "alinti": "Öncelik burada klasik Unix nice değeriyle verilir: −20 ile +19 arasında, varsayılanı 0",
+   "sorun": "Yönü yazmıyor. \"Yüksek öncelik\" bekleyen okur +19'u en öncelikli sanabilir; örnekte −5'in daha çok pay alması açıklamasız kalıyor.",
+   "kanit": "OSTEP 9 §9.7 (https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched-lottery.pdf, erişim 23 Aralık 2026) artı değerlerin düşük, eksi değerlerin yüksek öncelik anlamına geldiğini söylüyor; ağırlıklar da öyle: −5 → 3121, +5 → 335.",
+   "oneri": "\"Küçük değer daha çok pay demektir: nice, sürecin ötekilere ne kadar yol verdiğini söyler.\""
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "dusuk",
+   "yer": "Kuyruğu kim tutuyor?, 5. paragraf",
+   "alinti": "Uykuya giden süreçler ağaçtan çıkarılır; ağaçta yalnızca çalışabilir olanlar durur",
+   "sorun": "Uyanınca ne olduğu yok. En küçük vruntime kuralı tek başına uygulanırsa on saniye uyuyan süreç, uyanınca on saniye boyunca işlemciyi kapatır.",
+   "kanit": "OSTEP 9 §9.7 (https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched-lottery.pdf, erişim 23 Aralık 2026) aynı on saniyelik örneği veriyor; CFS'in uyanan sürecin sayacını ağaçtaki en küçük değere çektiğini, kısa uyuyanların da bu yüzden payını tam alamadığını söylüyor.",
+   "oneri": "\"Uyanan sürecin sayacı ağaçtaki en küçük değere çekilir; yoksa uyuduğu süre kadar işlemciyi tek başına alırdı.\" Bölüm kısalacaksa uyuma cümlesi de çıkabilir."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "dusuk",
+   "yer": "Kuyruğu kim tutuyor?, 5. paragraf",
+   "alinti": "CFS bunun yerine süreçleri vruntime'a göre bir kırmızı-siyah ağaçta tutar",
+   "sorun": "Heap yazısını okuyan biri burada durur: en küçüğü vermek için heap de logaritmik, üstelik daha sade. Neden ağaç?",
+   "kanit": "Linux 6.5 (https://raw.githubusercontent.com/torvalds/linux/v6.5/kernel/sched/fair.c, erişim 23 Aralık 2026) en soldaki düğümü saklıyor; en küçüğe bakmak tek adım. Ağaçta ortadaki bir süreç de (başka işlemciye göçen, önceliği değişen) logaritmik sürede çıkarılır; heap'te bunun için her öğenin yerini ayrıca tutmak gerekir (BOUN 23'teki indeksli kuyruk). Bu ikinci gerekçe benim çıkarımım, kaynakta bu sözle yok.",
+   "oneri": "Bir cümle: \"Heap de en küçüğü verirdi; ağaç, sıranın ortasındaki bir süreci aramadan bulup çıkarmayı da ucuza getirir.\" Yazarın çıkarımı diye işaretlensin."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "dusuk",
+   "yer": "Kuyruğu kim tutuyor?, 2. paragraf",
+   "alinti": "MLFQ'nun kuyruk başına round-robin listesi bu arayüzün en ucuz gerçekleştirimidir; öncelik sayısı sabit olduğu için dizi yeter",
+   "sorun": "Ucuzluğun nedeni yarım: \"dizi\" derken kuyruklardan oluşan dizi kastediliyor, bir önceki cümledeki sırasız dizi değil. Asıl neden de söylenmiyor.",
+   "kanit": "Aynı düzeydekiler eşit olduğu için aralarında sıralama gerekmez: sona ekle, baştan al, ikisi de tek adım. Dolu en üst kuyruğu bulmak da kuyruk sayısı kadar bakıştır (60 kuyrukta en çok 60), iş sayısına bağlı değildir.",
+   "oneri": "\"Aynı düzeydeki işler eşittir, o yüzden her düzeye sıradan bir kuyruk yeter; dolu en üst kuyruğu bulmak da iş sayısına değil düzey sayısına bağlıdır.\""
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "dusuk",
+   "yer": "Geleceği bilmeyen çizelgeleyici: geri besleme, 2. paragraf",
+   "alinti": "Farklı öncelik düzeylerinde birden çok kuyruk vardır; bir iş her an tam olarak bir kuyruktadır",
+   "sorun": "Yalnız çalışmaya hazır işler kuyruktadır. Diskini bekleyen iş hiçbirinde değildir; birkaç satır sonra gelen etkileşimli iş tam da bu durumda.",
+   "kanit": "OSTEP 8 §8.1 (https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched-mlfq.pdf, erişim 23 Aralık 2026) cümleyi \"çalışmaya hazır olan iş\" diye sınırlıyor.",
+   "oneri": "\"Çalışmaya hazır her iş bu kuyrukların tam birinde bekler.\""
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "dusuk",
+   "yer": "Zaman dilimini küçültmenin bedeli, 3. paragraf",
+   "alinti": "Çalışan program önbelleklerde, TLB'de ve dal öngörücülerinde durum biriktirir",
+   "sorun": "TLB ilk kez BOUN 32'de açıklanıyor, dal öngörücü seride hiç açıklanmıyor. Önbellek de bu yazıya kadar yalnız bir cümleyle geçti; oysa hem bu paragraf hem çok işlemcili bölüm ona dayanıyor.",
+   "kanit": "Seride arandı: TLB BOUN 28'den önce yok; \"dal öngörü\" yalnız bu yazıda (gövde ve kaynakça); önbellek BOUN 9'da \"onlarca kat hızlı gelir\" diye anılıyor.",
+   "oneri": "Önbelleği işiyle söyle, ötekileri çıkar: \"İşlemci, son kullandığı verileri yanında küçük ve hızlı bir bellekte (önbellek) tutar. Başka işe geçince bu birikim işe yaramaz olur; yeni iş kendi verisini yavaş bellekten baştan getirir.\" Çok işlemcili bölümde de her işlemcinin kendi önbelleği olduğu yazılsın."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "dusuk",
+   "yer": "Çok işlemcide: yakınlık, denge ve \"en fazla iki katı\", 1. paragraf",
+   "alinti": "kuyruk paylaşılan bir veri yapısıdır ve kilitlenmesi gerekir",
+   "sorun": "\"Kilitlenme\" bu seride deadlock'un Türkçesi (BOUN 31). \"Kilitlenmesi gerekir\" ilk okuyuşta tuhaf duruyor; kilidin ne olduğu da ancak sıradaki yazıda açılıyor.",
+   "kanit": "BOUN 31'in başlığı ve BOUN 30'daki kullanım; BOUN 29 kilidi ilk kez tanımlıyor.",
+   "oneri": "\"Kuyruğa aynı anda yalnız bir işlemci dokunabilmeli; işlemci sayısı arttıkça sırasını bekleyen de artar.\" Kilit adı gerekiyorsa \"(bunu sağlayan araca sıradaki yazıda kilit diyeceğiz)\"."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "dusuk",
+   "yer": "Ölçütü tanımlamadan karşılaştırma yapılamaz, 3. paragraf",
+   "alinti": "Üçüncü bir ölçüt olarak adalet (fairness) de vardır ve neredeyse her zaman başarımla çatışır",
+   "sorun": "Kaynak \"sık sık\" diyor. Adaletin ne olduğu da burada yazmıyor; \"adil\" sözü iki bölüm sonra \"işlemciyi kısa ölçekte eşit bölen\" anlamında kullanılıyor.",
+   "kanit": "OSTEP 7 §7.2 (https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched.pdf, erişim 23 Aralık 2026): başarım ile adalet çizelgelemede sık sık (\"often\") çatışır.",
+   "oneri": "\"Üçüncü ölçüt adalettir: işlemcinin süreçler arasında dengeli bölünmesi. Başarımla sık sık çatışır.\""
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "dusuk",
+   "yer": "Ölçütü tanımlamadan karşılaştırma yapılamaz, 3. paragraf",
+   "alinti": "terminalde oturmuş, tuşa bastıktan sonra ekranda bir şey görmeyi bekleyen biri vardır",
+   "sorun": "Formül ilk çalıştırılmayı ölçüyor, ekrandaki ilk cevabı değil. İkisi ancak iş çalışır çalışmaz cevap üretiyorsa aynıdır.",
+   "kanit": "OSTEP 7 §7.6, dipnot 3 (https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched.pdf, erişim 23 Aralık 2026): tanımın en iyi durumu verdiğini, cevabın anında üretildiğini varsaydığını söylüyor. Silberschatz (https://www.os-book.com/OS10/slide-dir/PPTX-dir/ch5.pptx) ilk cevap üretilene kadar geçen süreyi ölçüyor.",
+   "oneri": "Tanıma yarım cümle ekle: \"iş çalışır çalışmaz ilk cevabını verir sayıyoruz\"."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "dusuk",
+   "yer": "En kısa iş önce ve önkesmenin gerekliliği, 2. paragraf; Çok işlemcide, 1. paragraf",
+   "alinti": "Şimdi ikinci varsayımı gevşetelim: işler herhangi bir anda gelebilsin … Tek işlemci varsayımını da bırakalım",
+   "sorun": "Birincinin ne zaman bırakıldığı söylenmedi (FCFS bölümünde 100 ve 10 birimlik işler gelince sessizce düştü). Tek işlemci ise beş maddelik listede hiç yoktu. Okur numaraları takip edemiyor.",
+   "kanit": "Listedeki sıra: eşit süre, aynı anda geliş, kesintisiz çalışma, yalnız işlemci, bilinen süre. FCFS bölümü hiçbirini adıyla anmıyor.",
+   "oneri": "FCFS bölümüne \"birinci varsayımı bırakalım: süreler farklı olsun\" sözü eklensin; tek işlemci listeye altıncı madde olarak girsin ya da baştan \"şimdilik tek işlemci var\" densin."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "dusuk",
+   "yer": "Geleceği bilmeyen çizelgeleyici: geri besleme, 1. paragraf",
+   "alinti": "Cevap, kâhinliği tahminle değiştirmektir: geçmişe bak, geleceği kestir",
+   "sorun": "Kestirmenin en doğrudan yolu, bir sonraki işlemci parçasını öncekilerden tahmin etmek, atlanıyor; yalnız MLFQ anlatılıyor. Dersin kitabı SJF'yi tam bu tahminle kullanılır hâle getiriyor.",
+   "kanit": "Silberschatz slaytları (https://www.os-book.com/OS10/slide-dir/PPTX-dir/ch5.pptx, 16–18. slaytlar; 9. baskıda da var, https://www.os-book.com/OS9/slide-dir/PPT-dir/ch6.ppt, erişim 23 Aralık 2026): üstel ortalama, yeni tahmin = α × son ölçülen + (1 − α) × eski tahmin; α çoğu zaman 1/2.",
+   "oneri": "İsteğe bağlı üç cümle ve bir örnek: α = 1/2, eski tahmin 8 ms. Son parça 4 ms sürdüyse yeni tahmin 6 ms; ardından 10 ms sürerse 8 ms. Eski ölçümlerin etkisi her adımda yarıya iner."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "En kısa iş önce ve önkesmenin gerekliliği, 4. paragraf",
+   "alinti": "Önkesme, önceki iki makalede kurduğumuz düzeneğin — zamanlayıcı kesmesi ve bağlam anahtarı — olmadan var olamaz",
+   "sorun": "\"Düzeneğin olmadan\" ek yanlışı. Bir önceki cümledeki \"yetki devri\" de birine yetki vermek demek; anlatılan, kararı yeniden verebilmek.",
+   "kanit": "Okuyarak: \"kurduğumuz düzenek olmadan\" olmalı. Aynı bölümün üçüncü paragrafı doğru sözü kullanıyor: \"kararı yeniden verebilme yetkisi\".",
+   "oneri": "\"Önkesme, son iki yazıda kurduğumuz iki araç olmadan yapılamaz: işlemciyi geri alan zamanlayıcı kesmesi ve bir işten ötekine geçiren bağlam anahtarı.\""
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Kuyruğu kim tutuyor?, 2. paragraf; başlık",
+   "alinti": "Öncelikli ve çok seviyeli zamanlamanın istediği de bu arayüzdür",
+   "sorun": "Aynı iş iki adla geçiyor: zamanlama ve çizelgeleme. Üstüne \"zamanlayıcı kesmesi\"ndeki zamanlayıcı bambaşka bir şey, saat. Okur zamanlayıcıyı zamanlamayı yapan parça sanabilir. Öncelikli zamanlama da daha önce hiç tanıtılmadı (13. bulgu).",
+   "kanit": "Başlık \"CPU Zamanlama\", gövde \"çizelgeleme\"; zamanlayıcı = timer (BOUN 26). BOUN 10 ise hazır kuyruğuna \"zamanlayıcı kuyruğu\" diyor.",
+   "oneri": "İlk paragrafa bir cümle: \"Zamanlama ile çizelgeleme aynı işin (scheduling) iki adı; zamanlayıcı ise belirli aralıkla kesme üreten saattir.\" Gövdede tek sözcük kalsın."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Geleceği bilmeyen çizelgeleyici: geri besleme, S paragrafı; Kuyruğu kim tutuyor?, 5. paragraf",
+   "alinti": "S'nin değeri ise sistem tasarımının kirli sırrıdır",
+   "sorun": "Süslü söz bilgi taşımıyor. \"Çekirdeğin sıcak yolu\" da çeviri kokuyor ve açıklanmıyor.",
+   "kanit": "Cümlenin devamı asıl bilgiyi veriyor: S için formül yok, deneyerek seçiliyor.",
+   "oneri": "\"S'yi hesaplayan bir formül yok.\" ile başla; \"sıcak yol\" yerine \"her geçişte çalışan kod\" de."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Ölçütü tanımlamadan karşılaştırma yapılamaz, son paragraf; Kuyruğu kim tutuyor?, 3. paragraf",
+   "alinti": "aşağıdaki ortalamaları bu iki tanımdan yeniden hesapladım, küçük bir benzetim programıyla ayrıca doğruladım … bu aritmetik bana aittir",
+   "sorun": "Kimin hesapladığı bilgisi gerekli, ama okur daha tek bir ortalama görmeden denetim raporu okuyor; aynı not kaynakçada iki kez daha var.",
+   "kanit": "Seri sözleşmesi §3 (\"Kendi doğrulamanı işaretle\") notu istiyor, yerini belirlemiyor. OSTEP'in vermediği sayılar: ek yük yüzdeleri, 60 ms ve %75,28.",
+   "oneri": "Not, ait olduğu sayının yanında üç dört sözcükle kalsın (\"kendi hesabım\") ya da kaynakçada bir kez geçsin; bölüm sonundaki cümle çıksın."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Kısa tanıtım (frontmatter summary)",
+   "alinti": "Önce ölçüt tanımlanır — dönüş süresi ve tepki süresi —, sonra kurallar önerilip karşı örnekle kırılır",
+   "sorun": "Seksen kadar sözcük ve bölümleri sırayla sayıyor. Kısa tanıtım bir iki cümledir ve öğretmez. Üstelik \"round-robin'in … dönüş süresini bozması\" 1. bulgudaki yanlışı kartta yineliyor.",
+   "kanit": "docs/seri-ortak/STANDART.md §1: kısa tanıtım \"bir iki cümledir, öğretmez\".",
+   "oneri": "Soruyu ve işi söyleyen iki cümle: \"Beş süreç hazır, işlemci bir tane: sıra kimde? Bu yazı aynı işleri farklı kurallarla sıralayıp neyi kazandığını, neyi kaybettiğini ölçüyor ve süreleri bilmeyen bir çekirdeğin bunu nasıl becerdiğini gösteriyor.\""
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "FCFS ve konvoy etkisi, son paragraf",
+   "alinti": "FCFS'i kıran girdi bir satırlıktır ve mülakatta bu girdiyi hemen üretebilmek beklenir",
+   "sorun": "Karşı örnek kurmanın değerini sözlü sınavın hızına bağlıyor. Yüksek lisans sınavı yazılı; beklentinin kaynağı da yok.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026): bütün adaylar yazılı bilimsel sınava giriyor; 12 sorunun 6'sı çözülüyor (3'ü zorunlu programlama, 3'ü kalan 9 sorudan); işletim sistemleri ileri konular arasında. Sözlü yalnız doktorada, yazılıyı geçene (https://cmpe.bogazici.edu.tr/graduate/phd-program/).",
+   "oneri": "\"FCFS'i kıran girdi bir satır: önce uzun, sonra kısa. Yeni bir kural gördüğünde ilk işin böyle bir satır aramak olsun.\""
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Çok işlemcide: yakınlık, denge ve \"en fazla iki katı\", 3. paragrafın sonu",
+   "alinti": "Mülakatta \"bu çizelgeleyici iyi mi?\" sorusuna verilecek olgun cevap budur",
+   "sorun": "Sözlü mülakatı bugünün sınavı gibi anlatıyor; \"olgun cevap\" da, yanlış gerekçeli sınıra (4. bulgu) dayanıyor.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026): bütün adaylar yazılı bilimsel sınava giriyor; 12 sorunun 6'sı çözülüyor (3'ü zorunlu programlama, 3'ü kalan 9 sorudan); işletim sistemleri ileri konular arasında. Sözlü yalnız doktorada, yazılıyı geçene (https://cmpe.bogazici.edu.tr/graduate/phd-program/).",
+   "oneri": "Cümle çıksın. Yerine beceriyi söyleyen bir cümle: \"En iyisi olduğunu gösteremediğin kural için sorulacak soru budur: en iyiden en çok ne kadar uzaklaşabilir?\""
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "İki Sesli anlat kutusu",
+   "alinti": "Round-robin dönüş süresini iyileştirir mi? Doksan saniye. … MLFQ neden beş kurala ihtiyaç duyuyor? Doksan saniye.",
+   "sorun": "Süre sınırı ve \"anlat\" biçimi sözlü sınavdan kalma. Yüksek sesle anlatmak yararlı bir deneme, ama bu iki kutu üstlerindeki bölümü baştan yazıyor.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026): bütün adaylar yazılı bilimsel sınava giriyor; 12 sorunun 6'sı çözülüyor (3'ü zorunlu programlama, 3'ü kalan 9 sorudan); işletim sistemleri ileri konular arasında. Sözlü yalnız doktorada, yazılıyı geçene (https://cmpe.bogazici.edu.tr/graduate/phd-program/).",
+   "oneri": "\"Doksan saniye\" çıksın; kutuların kendisi için kalıplardaki karara bak."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Mülakatta nasıl görünür, son paragraf",
+   "alinti": "İngilizce karşılıklar hazır olmalıdır: scheduler, scheduling policy, workload, turnaround time",
+   "sorun": "\"Hazır olmalıdır\" sözlü sınavda kullanılacak sözcükleri kastediyor. Adlar yine de gerekli, ama ilk geçtikleri yerde: allotment, priority boost, gaming the scheduler ve load imbalance yalnız bu listede.",
+   "kanit": "Yazıda arandı: dördünün İngilizcesi gövdede ilk geçişte yok (allotment ayrıca kaynakçada var). https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026): bütün adaylar yazılı bilimsel sınava giriyor; 12 sorunun 6'sı çözülüyor (3'ü zorunlu programlama, 3'ü kalan 9 sorudan); işletim sistemleri ileri konular arasında. Sözlü yalnız doktorada, yazılıyı geçene (https://cmpe.bogazici.edu.tr/graduate/phd-program/). Sayfa sınavın dilini söylemiyor.",
+   "oneri": "Dördünü ilk geçtikleri yere ayraçla koy (tahsis (allotment), öncelik yükseltmesi (priority boost), çizelgeleyiciyi oynatmak (gaming the scheduler), yük dengesizliği (load imbalance)); liste çıksın. Yanlarına ders kitabının adlarını da ekle: waiting time, SRTF, aging, short-term scheduler."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Kaynakça, CMPE322 maddesi",
+   "alinti": "bu makalenin resmî dayanağı katalog tanımındaki \"CPU scheduling\" ifadesidir; sayfa 26 Ekim 2026'da yeniden çekilerek doğrulandı",
+   "sorun": "İfade ders sayfasında duruyor, ama bugün okurun sorusuna, \"sınavda var mı?\"ya daha doğrudan cevap veren iki sayfa var ve anılmıyor. Maddenin geri kalanı okura değil, üretim sürecine ait not.",
+   "kanit": "https://cmpe.bogazici.edu.tr/courses/cmpe322/ (erişim 23 Aralık 2026): \"CPU scheduling\" var. https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026): bütün adaylar yazılı bilimsel sınava giriyor; 12 sorunun 6'sı çözülüyor (3'ü zorunlu programlama, 3'ü kalan 9 sorudan); işletim sistemleri ileri konular arasında. Sözlü yalnız doktorada, yazılıyı geçene (https://cmpe.bogazici.edu.tr/graduate/phd-program/). Sınav sayfasının \"Operating Systems\" konusu https://registration.bogazici.edu.tr/ais/course/7558 izlencesine bağlı (erişim 23 Aralık 2026): CMPE322, dönem 2026/2027-1, kaydı \"taslak\", kitabı Silberschatz, Operating System Concepts, 9. baskı.",
+   "oneri": "Maddeyi sınav sayfası ve bağlı izlenceyle değiştir: \"İşletim sistemleri, yazılı sınavın seçmeli konularından; sayfanın bağladığı izlence uzun, orta ve kısa vadeli zamanlamayı sayıyor (Aralık 2026, kayıt taslak).\" Yeniden çekildi, metin değişmemişti gibi notlar çıksın."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Kaynakça, OSTEP 9. bölüm maddesi",
+   "alinti": "nice 5/10 çiftinin %75,28 vermesi bu kaynaktan değil, verilen tablodan kendi hesabımdır. Arpaci-Dusseau Books, Sürüm 1.10",
+   "sorun": "Bu bölümün yayındaki PDF'i artık sürüm 1.20. Öteki üç bölüm 1.10'da kaldı.",
+   "kanit": "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched-lottery.pdf (erişim 23 Aralık 2026): sayfa altlarında \"Version 1.20\" ve 2008–26. cpu-sched, cpu-sched-mlfq ve cpu-sched-multi \"Version 1.10\".",
+   "oneri": "Sürüm 1.20 yaz ve dört madde için genel sayfa yerine bölümün kendi PDF adresini ver."
+  },
+  {
+   "tur": "kaynaksiz_iddia",
+   "onem": "dusuk",
+   "yer": "Kaynakça, xv6 maddesi ve OSTEP maddelerinin ayrıntıları",
+   "alinti": "çekirdeğin işlemciyi süreçler arasında çoklamasının iki biçimi: engellenen bir sistem çağrısında gönüllü",
+   "sorun": "Gövdede xv6'ya dayanan tek cümle yok; madde altı zorluğu sayarak yeni bilgi veriyor. Aynı şey öteki maddelerde de var: piyango çizelgelemesi, veri merkezinde %5, BFS, Ousterhout yasası yalnız kaynakçada geçiyor.",
+   "kanit": "Gövde (21–155. satırlar) arandı: xv6, piyango, Google, BFS yok. Alıntının kendisi kaynakta var (https://pdos.csail.mit.edu/6.828/2024/xv6/book-riscv-rev4.pdf, erişim 23 Aralık 2026).",
+   "oneri": "xv6 maddesi çıksın ya da gönüllü/gönülsüz geçiş ayrımı önkesme paragrafında kullanılıp ona bağlansın. Veri merkezindeki %5 gövdeye değer: çizelgeleme kodunun neden ucuz olması gerektiğini, yani ağacı gerekçelendirir."
+  }
+ ],
+ "hesaplar": [
+  {
+   "alinti": "ortalama dönüş süresi (100 + 110 + 120) / 3 = 110'dur",
+   "yeniden": "330 / 3 = 110. Benzetim: bitişler 100, 110, 120.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "tamamlanma anları 10, 20 ve 120 olacak, ortalama 50'ye düşecekti",
+   "yeniden": "(10 + 20 + 120) / 3 = 150 / 3 = 50.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Aradaki fark iki kattan fazladır ve tek nedeni sıralamadır",
+   "yeniden": "110 / 50 = 2,2.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "dolayısıyla B ve C onun bitmesini bekler; ortalama dönüş süresi 103,33 olur",
+   "yeniden": "Bitişler 100, 110, 120; dönüşler 100, 110 − 10 = 100, 120 − 10 = 110; 310 / 3 = 103,33.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "sonra A kalan doksan birimini tamamlar; ortalama dönüş süresi 50'ye düşer",
+   "yeniden": "A 120'de, B 20'de, C 30'da biter; dönüşler 120, 10, 20; 150 / 3 = 50.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "tepki süreleri 0, 5 ve 10, ortalaması 5'tir",
+   "yeniden": "(0 + 5 + 10) / 3 = 5.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "tepki süreleri 0, 1 ve 2, ortalaması 1'dir",
+   "yeniden": "(0 + 1 + 2) / 3 = 1.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Round-robin altında A 13'te, B 14'te, C 15'te biter; ortalama dönüş süresi 14'tür. SJF'de aynı sayı 10'du",
+   "yeniden": "42 / 3 = 14; SJF (5 + 10 + 15) / 3 = 10. Dilim sıfıra yaklaşınca round-robin 15 olur.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Round-robin dönüş süresini iyileştirmez, tam tersine kötüleştirir",
+   "yeniden": "Aynı cevapta verilen 100/10/10 girdisinde round-robin (dilim 1) 59,67, FCFS 110. Yargı yalnız 5/5/5 için tutuyor (14'e karşı 10).",
+   "sonuc": "yanlis"
+  },
+  {
+   "alinti": "Dilim 10 ms ise saniyede en fazla 100 anahtar olur ve ek yük %0,06'dır",
+   "yeniden": "1.000.000 / 10.006 = 99,94 geçiş; 6 / 10.006 = %0,06.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Dilim 1 ms'ye inerse ek yük %0,6, 100 mikrosaniyeye inerse %5,7 olur",
+   "yeniden": "6 / 1.006 = %0,596; 6 / 106 = %5,66. (Geçiş 1 µs olsaydı 1 / 101 = %0,99.)",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "ek yük s/(q + s)'dir, yani 6/(100 + 6) ≈ %5,7 (kaba s/q hesabı %6 verir; büyük dilimlerde iki hesap aynı yere yuvarlanır)",
+   "yeniden": "s/q: 6/100 = %6; 1 ms'de %0,600 ile %0,596, ikisi de %0,6.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Yüz iş ve 10 ms dilimle bu 990 ms eder",
+   "yeniden": "99 × 10 = 990 ms; geçişler de sayılırsa 990,6 ms.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "6 mikrosaniyelik bir anahtar 10 ms'lik dilimde on binde altı, 100 mikrosaniyelik dilimde yüzde beşin üstünde ek yük demektir",
+   "yeniden": "0,0006 = on binde altı; 0,0566 = yüzde 5,7.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "On milisaniye çalışıp giriş/çıkış yapan bir iş, elli milisaniye boyunca yalnızca hesap yapan bir işle karşılaştırıldığında … Böylece işlemci ile disk örtüşür ve ikisi de boş kalmaz",
+   "yeniden": "A 5 × 10 ms ve arada 4 × 10 ms disk, B 50 ms: 100 ms sürer, işlemci 100 ms, disk 40 ms çalışır. Disk %60 boş.",
+   "sonuc": "yanlis"
+  },
+  {
+   "alinti": "tahsisinin %99'unu kullanıp gereksiz bir giriş/çıkış yaparak önceliğini sonsuza kadar koruyabilir",
+   "yeniden": "Benzetim: 10 ms tahsisin 9'unu kullanıp 1 ms bekleyen iş, düz bir hesapçının yanında eski kuralda işlemcinin %90'ını, son kuralda %16'sını alıyor.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "alt kuyruğa inmiş bir uzun iş, üst kuyruklarda yeterince çok etkileşimli iş varsa işlemciyi hiç göremez",
+   "yeniden": "On iki etkileşimli iş (toplam istek %120) ve bir uzun iş, yükseltme yok: eski kuralda %0, metinde yazan son kuralda %77 pay.",
+   "sonuc": "yanlis"
+  },
+  {
+   "alinti": "Dört süreç varsa dilim 12 ms olur",
+   "yeniden": "48 / 4 = 12 (hepsinin ağırlığı eşitse).",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "On süreçte hesap 4,8 ms verir ama alt sınır devreye girer ve dilim 6 ms olur",
+   "yeniden": "48 / 10 = 4,8 < 6. Eşik 48 / 6 = 8 süreç.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "tam adaletin hedeflendiği turun 48 değil 60 ms sürmesidir",
+   "yeniden": "10 × 6 = 60.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "birincinin payı 3121 / 4145 = %75,3, yani 48 ms'nin 36,1 ms'si olur",
+   "yeniden": "0,75296; 48 × 0,75296 = 36,14 ms, öteki 11,86 ms. Payın gerçekleşmesi vruntime'ın ağırlıkla ölçeklenmesine bağlı (ölçeksiz %50).",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "çifti aynı hesapla 335 / 445 = %75,28 verir",
+   "yeniden": "0,75281. Çarpanlar 335/110 = 3,045 ve 1,25⁵ = 3,052.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "dört bin süreçte doğrusal tarama dört bin adımdır",
+   "yeniden": "En kötü durumda, yani yeni yer en sondaysa 4.000; ortalamada yarısı. En küçüğü almak ise 1 adım.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "yüksekliği en fazla 2·log₂(n + 1) olduğu için ağaç en kötü durumda da yirmi dört adımı geçmez, iyi dengelendiğinde yaklaşık on iki adımdır",
+   "yeniden": "2 × log₂ 4001 = 23,93; log₂ 4000 = 11,97.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "T_P ≤ T₁/P + T∞ süresini sağlar ve bu, optimalin en fazla iki katıdır",
+   "yeniden": "T₁/P + T∞ ≤ 2 × max(T₁/P, T∞). 20.000 bağımsız iş kümesinde sınır tuttu, görülen en büyük oran 1,77. Ölçüt son işin bitişidir.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "aynı üç işi beşer birim yaparsam, sırayla çalıştırmada ortalama dönüş 10, round-robin'de 14 olur",
+   "yeniden": "10 ve 14.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Anahtar maliyeti, hedef ek yük oranı ve iş sayısı verilince dilim üç satırda hesaplanır",
+   "yeniden": "Ek yük ≤ %1 ve 6 µs → q ≥ 594 µs. İş sayısı tek başına üst sınır vermez; en uzun bekleme de gerekir (200 ms, 100 iş → q ≤ 2,02 ms).",
+   "sonuc": "belirsiz"
+  },
+  {
+   "alinti": "amortize etme kutusu (1 ms anahtar / 10 ms dilim ≈ %10, 100 ms dilim < %1)",
+   "yeniden": "Kaba oran 1/10 = %10; yazının kendi formülüyle 1/11 = %9,1 ve 1/101 = %0,99.",
+   "sonuc": "dogru"
+  }
+ ],
+ "iddialar": [
+  {
+   "alinti": "Bu girdide SJF, FCFS ile birebir aynı çizelgeyi üretir",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "§7.4, geç gelen B ve C örneği: ortalama 103,33 (23 Aralık 2026). Benzetim de aynı çizelgeyi verdi."
+  },
+  {
+   "alinti": "STCF'nin de gelişler serbestken optimal olduğu ispatlanabilir",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "§7.5 aynı iddiayı varsayımlara bağlayarak anıyor, ispat vermiyor. Kendi kaba kuvvet taramam 1.500 küçük kümede doğruladı; koşullar: tek işlemci, bedelsiz geçiş, ortalama ölçüt."
+  },
+  {
+   "alinti": "Modern çizelgeleyicilerin neredeyse hepsi önkesmelidir",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched.pdf ; https://www.os-book.com/OS10/slide-dir/PPTX-dir/ch5.pptx",
+   "durum": "dogrulandi",
+   "bulgu": "OSTEP §7.5'teki kutu ve Silberschatz'ın 7. slaytı aynı şeyi söylüyor; ikincisi Windows, macOS, Linux ve UNIX'i sayıyor (23 Aralık 2026)."
+  },
+  {
+   "alinti": "işlemciyi kısa ölçekte eşit bölen her adil kural dönüş süresinde kötüdür",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched.pdf",
+   "durum": "yanlis",
+   "bulgu": "§7.7 aynı yargıyı veriyor, ama örneği eşit üç iş ve FIFO kıyasını \"birçok durumda\" diye sınırlıyor. Yazının 100/10/10 girdisinde round-robin 59,67, FCFS 110 veriyor (23 Aralık 2026)."
+  },
+  {
+   "alinti": "Üçüncü bir ölçüt olarak adalet (fairness) de vardır ve neredeyse her zaman başarımla çatışır",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched.pdf",
+   "durum": "yanlis",
+   "bulgu": "§7.2 \"often\" diyor; \"neredeyse her zaman\" kaynağın söylediğinden güçlü (23 Aralık 2026)."
+  },
+  {
+   "alinti": "Önceki makale bağlam anahtarının maliyetini ölçmüş ve bir söz vermişti",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-mechanisms.pdf",
+   "durum": "eskimis",
+   "bulgu": "Ölçüm yazının değil, 1996'da 200 MHz'lik P6'da yapılmış bir ölçümün aktarımı; aynı bölüm bugünkü sistemlerde 1 mikrosaniyenin altını veriyor (23 Aralık 2026)."
+  },
+  {
+   "alinti": "Bir iş bulunduğu düzeydeki tahsisini tükettiğinde — işlemciyi kaç kez bıraktığından bağımsız olarak — önceliği bir düşer",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched-mlfq.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "§8.6'daki beş kuralın dördüncüsü; öteki dördü de metinle uyuşuyor (23 Aralık 2026)."
+  },
+  {
+   "alinti": "Dördüncü kural işleri aşağı indirdiği hâlde beşinci kural yoksa uzun işler açlığa (starvation) düşer",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched-mlfq.pdf",
+   "durum": "yanlis",
+   "bulgu": "§8.2 açlığı, etkileşimli işin hep üstte kaldığı eski 4a/4b kurallarıyla anlatıyor. Son dördüncü kuralda (§8.4) etkileşimli iş de iner; açlık ancak yukarıya sürekli yeni iş gelirse sürer (benzetim: %77'ye karşı %0)."
+  },
+  {
+   "alinti": "tahsisinin %99'unu kullanıp gereksiz bir giriş/çıkış yaparak önceliğini sonsuza kadar koruyabilir",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched-mlfq.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "§8.2, eski 4b kuralının açığı; aynı oran veriliyor (23 Aralık 2026)."
+  },
+  {
+   "alinti": "varsayılan yapılandırma 60 kuyruk, en yüksek öncelikte 20 milisaniyeden başlayıp en düşükte birkaç yüz milisaniyeye çıkan dilimler",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched-mlfq.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "§8.5 aynı değerleri ve yaklaşık bir saniyelik yükseltmeyi veriyor. Özgün Solaris notu (http://www.ostep.org/Citations/notes-solaris.pdf) 404 verdi; sayı yalnız bu ikincil kaynaktan doğrulandı (23 Aralık 2026)."
+  },
+  {
+   "alinti": "Bu tür sayılara büyücü sabitleri (voo-doo constants) denir ve genellikle yöneticiye bırakılır",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched-mlfq.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "§8.3 ve kutu; ad John Ousterhout'a ait (23 Aralık 2026)."
+  },
+  {
+   "alinti": "sched_latency — tipik değeri 48 ms … min_granularity, tipik olarak 6 ms",
+   "kaynak": "https://raw.githubusercontent.com/torvalds/linux/v6.5/kernel/sched/fair.c ; https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched-lottery.pdf",
+   "durum": "yanlis",
+   "bulgu": "Ders notu böyle veriyor. Linux 6.5 kaynağında varsayılanlar 6 ms ve 0,75 ms; işlemci sayısıyla en çok 4 kat büyüyüp 24 ms ve 3 ms oluyor (23 Aralık 2026)."
+  },
+  {
+   "alinti": "çekirdek 6.6 sürümüyle, aynı sanal çalışma zamanı fikrini koruyan EEVDF'e geçmeye başladı",
+   "kaynak": "https://docs.kernel.org/scheduler/sched-eevdf.html ; https://raw.githubusercontent.com/torvalds/linux/v6.6/kernel/sched/fair.c",
+   "durum": "eskimis",
+   "bulgu": "Geçişin 6.6 ile başladığı doğru. Bugün belge sürümü 7.4.0; 6.6'da sched_latency kalkmış, seçim sanal son tarihe göre yapılıyor. \"Başladı\" sözü bugünkü durumu anlatmıyor (23 Aralık 2026)."
+  },
+  {
+   "alinti": "−20 ile +19 arasında, varsayılanı 0",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched-lottery.pdf ; https://raw.githubusercontent.com/torvalds/linux/v6.5/kernel/sched/core.c",
+   "durum": "dogrulandi",
+   "bulgu": "§9.7 ve 40 satırlık ağırlık tablosu (23 Aralık 2026)."
+  },
+  {
+   "alinti": "İki süreçten birine nice −5 (ağırlık 3121), ötekine nice 0 (ağırlık 1024) verilirse",
+   "kaynak": "https://raw.githubusercontent.com/torvalds/linux/v6.5/kernel/sched/core.c",
+   "durum": "dogrulandi",
+   "bulgu": "Tabloda −5 → 3121, 0 → 1024, 5 → 335, 10 → 110; not, adım çarpanını 1,25 diye veriyor (23 Aralık 2026)."
+  },
+  {
+   "alinti": "en küçük vruntime'ı bulmak sıralı bir listede doğrusal zaman ister",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched-lottery.pdf",
+   "durum": "yanlis",
+   "bulgu": "§9.7: sıradaki işi bulmak kolay, baştaki alınır; O(n) olan, işi sırasına geri koymak (23 Aralık 2026)."
+  },
+  {
+   "alinti": "Uykuya giden süreçler ağaçtan çıkarılır; ağaçta yalnızca çalışabilir olanlar durur",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched-lottery.pdf ; https://docs.kernel.org/scheduler/sched-eevdf.html",
+   "durum": "dogrulandi",
+   "bulgu": "CFS için §9.7 doğruluyor. Bugünkü EEVDF'te payını aşmış görev uyuyunca işaretlenip bir süre kuyrukta kalabiliyor; cümle CFS'e ait diye kalmalı (23 Aralık 2026)."
+  },
+  {
+   "alinti": "bir süreç çalıştığı işlemcinin önbelleğinde durum biriktirir ve her seferinde başka bir işlemcide çalıştırılırsa bu durumu yeniden kurmak zorunda kalır",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched-multi.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "§10.3 (23 Aralık 2026). Kaynakçadaki İngilizce alıntı da aynen var."
+  },
+  {
+   "alinti": "az iş kalan kuyruk ara sıra bir başkasına bakar ve orası belirgin biçimde doluysa bir iş çalar",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched-multi.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "§10.5; tek işlemcinin boş kaldığı örnek de orada (23 Aralık 2026)."
+  },
+  {
+   "alinti": "o teorem bağımlılık DAG'ı olan tek bir hesabı P işlemcide çizelgelemekle ilgilidir",
+   "kaynak": "https://ocw.mit.edu/courses/6-172-performance-engineering-of-software-systems-fall-2018/pages/lecture-slides/ (BOUN 24'ün bu teorem için verdiği kaynak; teoremin ispatı BOUN 24'ten okundu)",
+   "durum": "yanlis",
+   "bulgu": "Teorem için doğru, taşınmama nedeni olarak yanlış: bağımsız işler de bir DAG'dır, sınır 20.000 rastgele kümede tuttu. Teoremin konusu son işin bitişi; bu yazının ölçütleri başka."
+  },
+  {
+   "alinti": "round-robin için optimal değildir, o yüzden en kötü durumunu (N − 1)·q ile sınırlarsın",
+   "kaynak": "https://arxiv.org/abs/2010.11443 ; https://arxiv.org/abs/2211.02044",
+   "durum": "yanlis",
+   "bulgu": "(N − 1)·q tepkinin tavanı, optimalden uzaklık değil. Dönüş için bilinen sınır, işler birlikte gelirse 2 − 2/(n + 1); ikinci makale, gelişler yayılınca süreleri bilmeyen kuralların ağırlıklı toplam dönüşte sabit bir kat tutturamayacağını yazıyor (ham metinler, 23 Aralık 2026)."
+  },
+  {
+   "alinti": "Xv6 uses the standard technique in which a hardware timer's interrupts drive context switches",
+   "kaynak": "https://pdos.csail.mit.edu/6.828/2024/xv6/book-riscv-rev4.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "7. bölümün başında aynen geçiyor; ama yazının gövdesi bu kaynağı kullanmıyor (23 Aralık 2026)."
+  },
+  {
+   "alinti": "5.1 Basic Concepts, 5.2 Scheduling Criteria, 5.3 Scheduling Algorithms, 5.4 Thread Scheduling",
+   "kaynak": "https://www.os-book.com/OS10/toc-dir/toc.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "10. baskının içindekiler tablosu aynı başlıkları veriyor. Sınav sayfasının bağladığı izlence ise 9. baskıyı kullanıyor; orada konu 6. bölüm (https://www.os-book.com/OS9/toc-dir/toc.pdf, 23 Aralık 2026)."
+  },
+  {
+   "alinti": "bu makalenin resmî dayanağı katalog tanımındaki \"CPU scheduling\" ifadesidir",
+   "kaynak": "https://cmpe.bogazici.edu.tr/courses/cmpe322/ ; https://registration.bogazici.edu.tr/ais/course/7558",
+   "durum": "dogrulandi",
+   "bulgu": "Ders sayfasında ifade duruyor, Learning Outcomes bölümü yok. Sınav sayfasının bağladığı izlencede aynı yer \"long/medium/short term scheduling\" diye geçiyor; kayıt taslak (23 Aralık 2026)."
+  },
+  {
+   "alinti": "FCFS'i kıran girdi bir satırlıktır ve mülakatta bu girdiyi hemen üretebilmek beklenir",
+   "kaynak": "https://cmpe.bogazici.edu.tr/graduate/ms-program/",
+   "durum": "eskimis",
+   "bulgu": "Yüksek lisansta bütün adaylar yazılı sınava giriyor; sözlü yalnız doktorada, yazılıyı geçene (https://cmpe.bogazici.edu.tr/graduate/phd-program/). İki sayfa da 23 Aralık 2026'da çekildi."
+  },
+  {
+   "alinti": "MLFQ'nun Corbató ve arkadaşlarınca 1962'de CTSS'te tanımlanması",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched-mlfq.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "Bölümün girişi; BSD, Solaris ve Windows NT ailesinin MLFQ'yu taban aldığı da §8.6'da (23 Aralık 2026). İkisi de yalnız kaynakçada geçiyor."
+  }
+ ],
+ "kaliplar": [
+  {
+   "tur": "giris_hatirlatmasi",
+   "yer": "Hazır kümesinden hangisi?, 1. paragraf",
+   "alinti": "Süreçler makalesi bir durum makinesi kurdu ve bir soruyu kasıtlı olarak açıkta bıraktı.",
+   "karar": "Kısalsın: ilk cümle çıksın, \"Hazır kümesinde beş süreç varken zamanlayıcı kesmesi geliyor … hangisini çalıştıracak?\" ile başlansın.",
+   "neden": "Soru kendi başına anlaşılıyor ve bütün yazıyı taşıyor; serinin geçmişi onu geciktiriyor."
+  },
+  {
+   "tur": "giris_hatirlatmasi",
+   "yer": "Hazır kümesinden hangisi?, 2. paragraf",
+   "alinti": "İşletim sistemi makalesinde kurduğumuz ilke ile düzenek ayrımı ilk kez burada tam anlamıyla iş görüyor",
+   "karar": "Kısalsın: \"Bağlam anahtarı bir işten ötekine nasıl geçileceğini bilir. Hangisine geçileceğini çizelgeleme ilkesi söyler.\"",
+   "neden": "Ayrım gerekli, yazının iki terimini kuruyor; nereden geldiğini ve önceki yazıda ölçüldüğünü anlatmak gerekmiyor."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Hazır kümesinden hangisi?, 3. paragraf",
+   "alinti": "Yöntem tanıdık gelecek, çünkü algoritma tasarımı bölümünün refleksleriyle birebir aynı",
+   "karar": "Çıksın.",
+   "neden": "Okur yöntemi bir sonraki sayfada FCFS kırılırken zaten görüyor. \"Koşullarıyla savun\" adımı da yazıda tutulmuyor (5. bulgu)."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Ölçütü tanımlamadan karşılaştırma yapılamaz, son paragraf",
+   "alinti": "İlkelerin adları ve klasik örnekleri kaynaktandır; aşağıdaki ortalamaları bu iki tanımdan yeniden hesapladım",
+   "karar": "Kısalsın: hesabın kime ait olduğu, ait olduğu sayının yanında üç dört sözcükle kalsın.",
+   "neden": "Seri sözleşmesi kendi hesabını işaretlemeyi istiyor; ama okur daha hiç hesap görmeden denetim notu okuyor."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "FCFS ve konvoy etkisi, son paragraf",
+   "alinti": "Açgözlü algoritmalar makalesinde kurduğumuz refleks burada aynen geçerli: bir seçim kuralı önerildiğinde önce onu kırmaya çalış.",
+   "karar": "Anlatının içine taşınsın: SJF'nin ispatına geçiş olarak (\"kısayı öne almayı kırabilir misin? Dene. Kırılmıyorsa ispatla\").",
+   "neden": "Refleksin ikinci yarısı, kıramadığını ispatlamak, burada lazım; bugünkü yerinde yalnız hatırlatma."
+  },
+  {
+   "tur": "gereksiz_tarihce",
+   "yer": "Tepki süresi başka bir kural seçtirir, 1. paragraf",
+   "alinti": "Zaman paylaşımlı makineler ortaya çıkınca ikinci ölçüt doğdu.",
+   "karar": "Kalsın.",
+   "neden": "Tek cümle ve iş görüyor: ikinci ölçütün neden gerektiğini, terminalde bekleyen kullanıcıyla birlikte açıklıyor. Tarih burada süs değil, gerekçe."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Zaman dilimini küçültmenin bedeli, 2. paragraf",
+   "alinti": "Kalıbın adı tanıdık: amortize etme. Veri yapıları makalesinde dinamik dizinin kopyalama maliyetini çok sayıda ekleme üzerine yaymıştık",
+   "karar": "Kısalsın: tek cümle (\"Sabit bir maliyeti daha uzun bir işe yaymak, dinamik dizide gördüğün amortize etmenin aynısı\"). \"Uyarıyı da tekrarlayalım\" çıksın.",
+   "neden": "Bağ yararlı; ama hatırlatılan uyarı o yazıda bu sözle yok ve paragraf yeni bir şey öğretmiyor."
+  },
+  {
+   "tur": "kutu",
+   "yer": "Zaman dilimini küçültmenin bedeli, birinci Sesli anlat",
+   "alinti": "FCFS'in kötü olduğu bir girdi ver ve neden kötü olduğunu ölçütle açıkla. Round-robin dönüş süresini iyileştirir mi?",
+   "karar": "Kutu çıksın; ikinci sorusu anlatının içine taşınsın: 100/10/10'da round-robin'in ortalamasını okur kendisi bulsun, hesap hemen arkasından gelsin.",
+   "neden": "Cevap üstteki iki bölümü yineliyor ve yanlış sonuca varıyor. Sorunun kendisi çok iyi: doğru cevap (59,67) yazının en öğretici sayısı."
+  },
+  {
+   "tur": "kutu",
+   "yer": "Çok işlemcide, ikinci Sesli anlat",
+   "alinti": "Zaman dilimini küçültmenin bedeli nedir, sayıyla anlat. MLFQ neden beş kurala ihtiyaç duyuyor?",
+   "karar": "Kutu çıksın; \"neden beş kural?\" sorusu MLFQ bölümünün akışı olsun: ilk üç kural, onu kıran örnek, yama.",
+   "neden": "Yüz yetmiş kadar sözcükle iki bölümü yeniden yazıyor. Kuralların sırayla ve nedeniyle doğması gövdede zayıf, asıl orada gerekli."
+  },
+  {
+   "tur": "yapay_merak",
+   "yer": "Geleceği bilmeyen çizelgeleyici: geri besleme, S paragrafı",
+   "alinti": "S'nin değeri ise sistem tasarımının kirli sırrıdır",
+   "karar": "Çıksın; paragraf \"S'yi hesaplayan bir formül yok\" diye başlasın.",
+   "neden": "Merak uyandırıyor ama ardından gelen bilgi sırrın kendisi değil, iki uçlu bir ayar."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Kuyruğu kim tutuyor?, 1. paragraf",
+   "alinti": "Buraya kadar hep ilkeden konuştuk; ilkenin bir de veri yapısı vardır ve Faz B'nin bütün maliyet muhasebesi burada geri döner.",
+   "karar": "Kısalsın: \"Kural her geçişte çalışır; o hâlde 'en küçüğü bul' işlemi ucuz olmalı.\"",
+   "neden": "\"Faz B\" serinin iç planının adı. Bölümün gerçek sorusu, her geçişte tekrarlanan bir aramanın maliyeti."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Kuyruğu kim tutuyor?, son paragraf",
+   "alinti": "Bir de desen tekrarı var. En kısa iş önce, en kısa kalan süre önce, round-robin ve vruntime kuralları aynı iskeleti paylaşır",
+   "karar": "Kalsın, ama iki eksenle düzeltilsin (8. bulgu).",
+   "neden": "Beş kuralı tek bakışta toplayan yer burası; Prim–Dijkstra bağı da işe yarıyor. Özet de bu iskeletten yararlanır."
+  },
+  {
+   "tur": "yapay_merak",
+   "yer": "Çok işlemcide, 3. paragrafın başı",
+   "alinti": "Şimdi alt sınırlar makalesinden bir alacağımızı tahsil edelim.",
+   "karar": "Kısalsın: soruyla girilsin (\"Bir kuralın en iyi olmadığını biliyorsan ne kadar kötü olabileceğini söyleyebilir misin?\").",
+   "neden": "Yazının kendi borç defteri okuru ilgilendirmiyor; sorunun kendisi ilgilendiriyor."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Mülakatta nasıl görünür, 2. paragraf",
+   "alinti": "Altı tipik hata var. Ölçüt söylemeden 'daha iyi' demek",
+   "karar": "Liste çıksın; düzeltilen üç madde ait olduğu bölüme, yerine kâğıtta çözülecek üç kısa soru gelsin (6. bulgu).",
+   "neden": "Üç madde gövdede zaten var; öteki üçü bu hâliyle yanlış ya da eksik."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Mülakatta nasıl görünür, 3. paragraf",
+   "alinti": "Bir de ölçü refleksi: \"dilim ne kadar olmalı?\" sorusunun cevabı sayı ister.",
+   "karar": "Anlatının içine taşınsın: hesap, 990 ms örneğinin ardına (15. bulgu).",
+   "neden": "Vaat edilen hesap yok; yeri dilim bölümü."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Mülakatta nasıl görünür, son paragraf",
+   "alinti": "İngilizce karşılıklar hazır olmalıdır: *scheduler*, *scheduling policy*, *workload*, *turnaround time*",
+   "karar": "Liste çıksın; adlar ilk geçtikleri yere ayraçla taşınsın (45. bulgu).",
+   "neden": "Yirmi altı adın çoğu gövdede zaten İngilizcesiyle geçti. Bağlamından kopuk bir liste, hangi adın hangi fikre ait olduğunu göstermiyor."
+  },
+  {
+   "tur": "sirada_ne_var",
+   "yer": "Sırada ne var, 1. paragraf",
+   "alinti": "Bu makale hazır kümesinden hangisinin seçileceğini anlattı ve bunu yaparken sürekli tek bir şeye güvendi",
+   "karar": "Kısalsın ve önkesme paragrafına taşınsın: \"Bu gücün bir bedeli var: kesme, bir sayacı artıran üç komutun arasına da düşebilir.\"",
+   "neden": "BOUN 29 tam bu cümleye yaslanıyor (\"modern çizelgeleyiciler önkesmelidir, yani o üç komutun ortasında kesme gelebilir\"); okurun onu önkesmeyi öğrenirken görmesi daha iyi."
+  },
+  {
+   "tur": "sirada_ne_var",
+   "yer": "Sırada ne var, 2. paragraf",
+   "alinti": "Sıradaki makale bu problemin çözümünü kuruyor: kritik kesimin hangi koşulları sağlaması gerektiği, donanımın hangi tek komutu verdiği",
+   "karar": "Çıksın.",
+   "neden": "Sıradaki yazının içindekiler listesi; anlaşılması için henüz öğretilmemiş altı kavram gerekiyor."
+  }
+ ],
+ "sekiller": [
+  {
+   "ad": "zamanlama-gantt.svg (Şekil 1 — Aynı işler, farklı kurallar: bir ölçütte kazanan kural ötekinde kaybeder)",
+   "ogrettigi": "Solda, aynı üç işte yalnız yarıda kesebilmenin ortalamayı 103,3'ten 50'ye indirdiğini; sağda, eşit üç işte round-robin'in tepkiyi 5'ten 1'e indirirken dönüşü 10'dan 14'e çıkardığını ölçekli çubuklarla gösteriyor.",
+   "kusur": "Sayılar ve ölçekler doğru. Round-robin yalnız en kötü girdisiyle (eşit işler) çizilmiş; soldaki işlerde 59 (dilim 1) ya da 50 (dilim 10) verirdi. Alttaki \"Aynı iş kümesi\" sözü iki paneli tek girdi sanmaya açık."
+  },
+  {
+   "ad": "mlfq-kurallar.svg (Şekil 2 — Kâhinlik yerine geri besleme: iş kendini davranışıyla ele verir)",
+   "ogrettigi": "Beş kuralı yan yana, hangi ikisinin birbirine yama olduğunu ve uzun işin kuyruktan kuyruğa inişini gösteriyor.",
+   "kusur": "Tek işlemcide iki iş aynı anda çalışıyor görünüyor; etkileşimli işin toplamı (48 birim) tahsisi (35) aştığı hâlde inmiyor, yani şekil soldaki dördüncü kuralı çiğniyor. 10/20/40 ms'nin dilim olduğu yazmıyor."
+  }
+ ],
+ "iyi_calisan": [
+  "Açılış sorusu: \"Beşinden hangisini çalıştıracak?\" Yazının bütününü tek cümlede taşıyor.",
+  "Ölçütü kuraldan önce tanımlamak ve \"hangi ölçütü optimize ettiğini söylemeden daha iyi diyemezsin\" sözü; BOUN 33 de buna yaslanıyor.",
+  "100/10/10 girdisi: tek satırla 110'a karşı 50. Sayılar kafadan izlenebiliyor, konvoy etkisi adından önce görülüyor.",
+  "Aynı işlerin geç gelmesiyle SJF'nin FCFS'e eşitlenmesi (103,33) ve yorumu: \"kural değişti ama sonuç değişmedi, çünkü kararın verildiği an geçmişti\". Önkesmenin neden gerektiğini tanımdan önce hissettiriyor.",
+  "STCF ile aynı girdide 50'ye dönüş; üç sayı (110, 103,33, 50) tek bir iş kümesinin öyküsü olarak akılda kalıyor.",
+  "Aynı çizelgeye iki ölçütle iki kez bakmak (tepki 1'e karşı 5, dönüş 14'e karşı 10).",
+  "Ek yükte s/(q + s) ile kaba s/q arasındaki farkın açıkça yazılması; sayılar yeniden hesaplandı, hepsi doğru.",
+  "(N − 1)·q tavanı, 990 ms örneği ve dilimi iki yönden sınırlayan cümle.",
+  "Üçüncü kuralın yorumu: \"cehaleti iyimserliğe çeviren adım\". Süreyi bilmemenin neden \"kısa say\" kararına götürdüğü tek cümlede.",
+  "\"Yalnızca ilk üç kural olsaydı\" ara notu: beşinci kuralın dördüncüye yama olduğunu gösteren doğru bir düşünce deneyi.",
+  "On süreçte turun 48 yerine 60 ms sürmesi: alt sınırın adaleti nasıl sessizce gevşettiğini gösteren özgün ve doğru bir çıkarım.",
+  "4.000 süreçte dört bin adıma karşı en çok yirmi dört, iyi durumda on iki; en kötü ile iyi durum ayrı söylenmiş.",
+  "Tek kuyruk ile işlemci başına kuyruk takası ve iş çalmada \"ne sıklıkta bakacaksın\" sorusu: üç kısa paragrafta eksiksiz.",
+  "Şekil 1'in sol paneli: yarıda kesmenin etkisini iki çubuk arasındaki farkla gösteriyor, ölçeği doğru."
+ ],
+ "ozet_notu": {
+  "cekirdek": [
+   "İlk cümle fikri versin: birkaç iş işlemciyi beklerken sırayı kime vereceğin, neyi kısaltmak istediğine bağlıdır. İki ölçüt işiyle açıklansın: dönüş süresi (gelişten bitişe) ve tepki süresi (gelişten ilk çalışmaya).",
+   "Kısa işi öne almak neden kazandırır: uzun iş öndeyse kısalar onun bütün süresini bekler; yer değiştirince uzun iş yalnız kısanın süresi kadar gecikir. 110 ile 50. Adları: ilk gelen önce, en kısa iş önce.",
+   "Kısalar sonradan gelirse kararı bir kez vermek yetmez (103,33). Çalışan işi yarıda kesebilmek, yani önkesme, ortalamayı yine 50'ye indirir. Bedeli: kısa işler gelmeyi sürdürürse uzun iş aç kalır.",
+   "Round-robin işlemciyi kısa dilimlerle döndürür: N iş varsa kimse ilk kez çalışmak için (N − 1) dilimden çok beklemez. Dönüşte ise en kısa iş önceye yetişemez (aynı girdide yaklaşık 60); hepsi birlikte geldiyse onun iki katını da geçmez.",
+   "Dilimin iki yönlü sınırı: küçüldükçe tepki iyileşir, ama her geçiş sabit bir bedel öder. 6 mikrosaniyelik geçişte 10 ms dilim on binde altı, 100 mikrosaniyelik dilim yüzde altıya yakın kaybettirir.",
+   "Süreler bilinmez; çekirdek geçmişe bakar. Yeni iş en üstten başlar, harcadıkça iner; kısa iş inmeden biter. Belirli aralıkla herkes yukarı alınır; bu hem uzun işi açlıktan kurtarır hem etkileşimli işi üstte tutar. Kısa iş ilk paya sığmıyorsa bu yöntem onu uzun işten ayıramaz.",
+   "Yer kalırsa öteki yol: herkesin çalıştığı süreyi payına göre sayıp en geride kalanı seçmek (Linux'un yıllarca kullandığı yöntem). Çok işlemcide işi son çalıştığı işlemcide tutmak hız kazandırır, boş kalan işlemci başkasından iş alır."
+  ],
+  "ornek": "Tek girdi baştan sona taşısın: 100 birimlik A ile 10'ar birimlik B ve C. Hepsi birlikte gelirse ilk gelen önce 110, en kısa iş önce 50, round-robin yaklaşık 60. B ve C onuncu birimde gelirse kesmeyen kural 103,33, kesen kural 50; geri besleme kuyruğu da (ilk payı 10 birimse) hiçbir süreyi bilmeden 50. Round-robin'in 60'ı ve kuyruğun 50'si bugün tam metinde yok; özete girmeden önce oraya eklenmeli (1. ve 19. bulgu).",
+  "sinir": "En kısa iş önce, ancak süreler biliniyorsa, tek işlemcide ve ortalama dönüş için en iyidir; işler farklı anlarda geliyorsa kesebilmek ve kesmenin bedelsiz sayılması da gerekir. Round-robin'in \"iki kat\" güvencesi yalnız işler birlikte geldiğinde geçerlidir. \"Round-robin dönüşü bozar\" koşulsuz yazılmasın: uzun iş öndeyse ilk gelen önceden iyidir. 48 ve 6 ms ile CFS'in tur hesabı bugünkü Linux'un kuralı gibi verilmesin.",
+  "sonrakine_birak": "Kesmenin paylaşılan bir sayacı artıran üç komutun arasına düşebilmesi ve bunun nasıl önlendiği: kesmeleri kapatmak, tek komutla kilit, dönmek ya da uyumak, semafor (BOUN 29). Özet yalnız \"iş her an kesilebilir\" sonucunu bıraksın. Bellekten diske çıkarma kararı BOUN 33'e, aynı fikrin disk kafasındaki hâli BOUN 34'e, önbelleğin nasıl çalıştığı BOUN 37'ye ait."
+ },
+ "engeller": [
+  "Round-robin'in 2 − 2/(n + 1) sınırını ilk kanıtlayan makale (Motwani, Phillips, Torng, Theoretical Computer Science 130, 1994) açılmadı; sonuç iki arXiv makalesinin ham metninden ve kendi taramamdan doğrulandı.",
+  "Solaris'in özgün çizelge notu (http://www.ostep.org/Citations/notes-solaris.pdf) 404 verdi; 60 kuyruk, 20 ms ve bir saniye yalnız OSTEP 8'den doğrulandı.",
+  "Silberschatz, Galvin ve Gagne'nin kitabı okunmadı; yalnız yazarların sitesindeki 9. ve 10. baskı slaytları ile içindekiler tabloları açıldı.",
+  "Sınav sayfasının bağladığı CMPE322 izlencesi \"taslak\" durumunda ve haftalık konularında zamanlama ayrı bir satır değil. Bölüm örnek soru, sınav dili ve ağırlık yayımlamıyor; konunun nasıl sorulacağı bilinmiyor.",
+  "MLFQ benzetimlerinin sayıları kendi varsayımlarıma bağlı (tahsis bir dilime eşit, kesilen iş kuyruğunun başına döner, 1 ms adım, bedelsiz geçiş). Yazıya girecek sayı bu varsayımlarla birlikte ve yeniden çalıştırılarak verilmeli; kod: devam/deney/boun-028/."
+ ]
+}

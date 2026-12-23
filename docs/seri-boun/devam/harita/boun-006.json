@@ -1,0 +1,900 @@
+{
+ "seri": "boun",
+ "sira": 6,
+ "slug": "sayma-kombinatorigin-temel-araclari",
+ "fikir": "Bir koleksiyonda kaç nesne olduğunu tek tek yazmadan bulmak, nesneyi her adımında sabit sayıda seçenek kalan seçimlere, örtüşmeyen durumlara ya da saymayı bildiğin bir kümeye çevirmektir; nesne sayısı kutu sayısını aştığında aynı sayım, hangisi olduğunu söylemeden, bir kutunun paylaşılmak zorunda olduğunu da gösterir.",
+ "gecersiz_kilan": "Bir adımda kalan seçenek sayısı önceki seçime göre değişiyorsa çarpma, durumlar örtüşüyorsa toplama, her nesne eşit sayıda sayılmadıysa bölme yanlış sonuç verir; nesne sayısı kutu sayısını aşmıyorsa güvercin yuvası ilkesi hiçbir şeyi zorunlu kılmaz.",
+ "soru": "Bir koleksiyonda kaç nesne olduğunu tek tek yazmadan nasıl bulurum ve doğru saydığımı nasıl gösteririm?",
+ "cevap": "Önce neyi ayrı saydığını söylersin: sıra değişince yeni bir sonuç oluyor mu, aynı nesne iki kez seçilebiliyor mu? Sonra seçimi sabit sayıda seçenek bırakan adımlara ya da ayrık durumlara böler, gerekirse bildiğin bir kümeyle eşler ya da fazla sayıp eşit paya bölersin; aynı kümeyi ikinci bir yoldan saymak sonucu denetler ve iki ifadenin eşit olduğunu ispatlar.",
+ "terimler": [
+  {
+   "terim": "çarpma kuralı (product rule)",
+   "is": "Adım adım yapılan bir seçimde, her adımda önceki seçimler ne olursa olsun aynı sayıda seçenek kalıyorsa toplamı bu sayıların çarpımıyla verir.",
+   "kritik": true
+  },
+  {
+   "terim": "toplama kuralı (sum rule)",
+   "is": "Birbiriyle örtüşmeyen durumların sayılarını toplayarak bütünü verir.",
+   "kritik": true
+  },
+  {
+   "terim": "eşleyerek sayma, eşleme kuralı (bijection rule)",
+   "is": "Sayması zor kümeyi, birebir örten biçimde eşlendiği ve sayması kolay bir kümenin boyutuyla sayar.",
+   "kritik": true
+  },
+  {
+   "terim": "içerme-dışarma (inclusion–exclusion)",
+   "is": "Örtüşen durumların birleşimini, fazladan sayılanı çıkarıp fazladan çıkarılanı geri ekleyerek her elemanı tam bir kez sayacak hâle getirir.",
+   "kritik": true
+  },
+  {
+   "terim": "permütasyon (permutation), P(n, r)",
+   "is": "Sıranın fark yarattığı, tekrarsız seçimleri sayar; r = n olduğunda bütün elemanların dizilişini, yani n! sayısını verir.",
+   "kritik": true
+  },
+  {
+   "terim": "bölme kuralı (division rule)",
+   "is": "Her nesne tam aynı sayıda tekrar sayıldıysa fazla sayımı o sayıya bölerek doğru sayıya indirir.",
+   "kritik": true
+  },
+  {
+   "terim": "kombinasyon (combination), C(n, r)",
+   "is": "Sıranın fark yaratmadığı, tekrarsız seçimleri, yani n elemanlı kümenin r elemanlı alt kümelerini sayar.",
+   "kritik": true
+  },
+  {
+   "terim": "kombinatoryal ispat, iki yoldan sayma (combinatorial proof, double counting)",
+   "is": "İki ifadenin eşit olduğunu, ikisinin de aynı kümeyi farklı yoldan saydığını göstererek ispatlar.",
+   "kritik": true
+  },
+  {
+   "terim": "güvercin yuvası ilkesi (pigeonhole principle)",
+   "is": "Nesne sayısı kutu sayısını aşınca en az iki nesnenin aynı kutuya düştüğünü, hangi kutu olduğunu söylemeden garanti eder.",
+   "kritik": true
+  },
+  {
+   "terim": "genelleştirilmiş güvercin yuvası ilkesi",
+   "is": "N nesne k kutuya dağıtıldığında en kalabalık kutuda en az ⌈N/k⌉ nesne bulunduğunu söyler.",
+   "kritik": true
+  },
+  {
+   "terim": "binom katsayısı (binomial coefficient)",
+   "is": "C(n, k) sayısının, (x + y)ⁿ açılımındaki katsayı olarak taşıdığı ad.",
+   "kritik": false
+  },
+  {
+   "terim": "Pascal özdeşliği (Pascal's identity)",
+   "is": "C(n, k) sayısını, sabitlenen bir elemanı içeren ve içermeyen alt kümelere ayırıp bir küçük n'nin iki sayısından toplayarak bulur.",
+   "kritik": false
+  },
+  {
+   "terim": "kayıpsız sıkıştırma (lossless compression)",
+   "is": "Çıktısından girdisi aynen geri kurulabilen, bu yüzden farklı girdileri farklı çıktılara götürmek zorunda olan dönüşüm.",
+   "kritik": false
+  },
+  {
+   "terim": "doğum günü ilkesi (birthday principle)",
+   "is": "Eşit olası ve bağımsız yaklaşık √(2d) seçimde en az bir tekrar olma olasılığının kabaca 0,63 olduğunu söyler; asıl yeri olasılık yazısı.",
+   "kritik": false
+  }
+ ],
+ "dayandigi_terimler": [
+  {
+   "terim": "fonksiyon, birebir, birebir örten",
+   "nerede": "BOUN 5"
+  },
+  {
+   "terim": "küme, alt küme, kesişim, birleşim, |A|",
+   "nerede": "BOUN 5"
+  },
+  {
+   "terim": "güç kümesi ve 2ⁿ",
+   "nerede": "BOUN 5"
+  },
+  {
+   "terim": "faktöriyel, 0! = 1",
+   "nerede": "BOUN 4"
+  },
+  {
+   "terim": "hash fonksiyonu, anahtar, kova",
+   "nerede": "BOUN 5 (tek cümle); hash tablosunun kendisi BOUN 14'te, burada acilmamis"
+  },
+  {
+   "terim": "kaba kuvvet",
+   "nerede": "acilmamis (BOUN 5'te yalnız adı geçiyor)"
+  },
+  {
+   "terim": "tam kısım ve üst tam sayı (⌊x⌋, ⌈x⌉)",
+   "nerede": "acilmamis (işaretler ilk kez BOUN 11 ve 13'te, yine tanımsız)"
+  },
+  {
+   "terim": "aralarında asal, en küçük ortak kat",
+   "nerede": "acilmamis"
+  },
+  {
+   "terim": "tümleyen (“en az bir” için bütünden çıkarma)",
+   "nerede": "küme işlemi olarak BOUN 5; sayma hamlesi olarak acilmamis"
+  },
+  {
+   "terim": "gezgin satıcı problemi",
+   "nerede": "acilmamis (seride yalnız bu yazıda geçiyor)"
+  },
+  {
+   "terim": "dinamik programlama",
+   "nerede": "acilmamis (BOUN 22'de açılıyor)"
+  },
+  {
+   "terim": "karşılaştırmalı sıralama ve alt sınır",
+   "nerede": "acilmamis (BOUN 14 ve 15'te açılıyor)"
+  },
+  {
+   "terim": "zincirleme, açık adresleme, yük faktörü",
+   "nerede": "acilmamis (BOUN 14'te açılıyor)"
+  },
+  {
+   "terim": "olasılık, e sayısı ve 1 − 1/e",
+   "nerede": "acilmamis (BOUN 36'da açılıyor)"
+  }
+ ],
+ "gonderme_yapanlar": [
+  {
+   "yazi": "5",
+   "ne_ariyor": "Hash fonksiyonunun neden birebir olamayacağının ispatı (“Sıradaki makalede bunu güvercin yuvası ilkesiyle ispatlayacağız”) ve 2ⁿ sonucunun dayandığı çarpma kuralı.",
+   "korunacak_yer": "Güvercin yuvası ilkesi: formal cümle ve hash paragrafı. İspat bugün yok, eklenmeli. İki temel kural: çarpma kuralı."
+  },
+  {
+   "yazi": "7",
+   "ne_ariyor": "C(n, 2) = n(n − 1)/2 (tam grafın kenar sayısı) ve aynı koleksiyonu iki yoldan sayma; el sıkışma lemmasının ispatı buna dayanıyor.",
+   "korunacak_yer": "Permütasyon ve kombinasyon: ekip ve sorumlu probleminin iki yoldan çözümü. Sayma refleksi: C(n, 2) satırı."
+  },
+  {
+   "yazi": "8",
+   "ne_ariyor": "“Sayma makalesindeki üç büyüklük”: ikililerin, alt kümelerin ve sıralamaların sayısı.",
+   "korunacak_yer": "Sayma refleksi: C(n, 2), 2ⁿ ve n! bir arada kalsın; tabloya çevrilebilir."
+  },
+  {
+   "yazi": "9",
+   "ne_ariyor": "C(n, 2) sonucu, bin elemanda 499.500 karşılaştırma ve “aynı şeyi iki yoldan say” doğrulaması.",
+   "korunacak_yer": "Sayma refleksi: C(n, 2) ve 499.500. Permütasyon ve kombinasyon: iki yoldan sayma."
+  },
+  {
+   "yazi": "7, 12, 13, 16",
+   "ne_ariyor": "“Sayma refleksi” adı: bir koleksiyonu düğüm düğüm ya da kenar kenar sayıp toplama alışkanlığı.",
+   "korunacak_yer": "“Sayma refleksi” sözü bölüm başlığında ya da gövdede yaşamalı; dört yazı onu bu adla anıyor."
+  },
+  {
+   "yazi": "13, 14",
+   "ne_ariyor": "Hash çakışmasının güvercin yuvasıyla kaçınılmazlığı ve “çakışma olunca ne yapıyoruz ve maliyeti ne?” sorusu; iki yazı soruyu tırnak içinde alıntılıyor, BOUN 14 onu “bir söz vermiştik” diye anıyor.",
+   "korunacak_yer": "Güvercin yuvası ilkesi, hash paragrafı: soru cümlesi aynen kalsın, önündeki iddia koşuluyla yazılsın."
+  },
+  {
+   "yazi": "15",
+   "ne_ariyor": "“Karşılaştırmalı sıralamanın n! olası çıktıyı ayırt etmek zorunda olması” cümlesi; BOUN 15 bunu “diye not düşmüştük” diyerek alıntılıyor.",
+   "korunacak_yer": "Sayma refleksi, üç büyüklüğün ardındaki paragraf: cümlenin anlamı kalsın, n log n sonucu burada söylenmesin."
+  },
+  {
+   "yazi": "14, 15, 17",
+   "ne_ariyor": "n! sayısının ne kadar hızlı büyüdüğü; BOUN 17 büyüme sıralamasının “somut hâlini zaten görmüştük” diyor.",
+   "korunacak_yer": "Sayma refleksi, n! satırı. Bugünkü metin sıralamayı göstermiyor; aynı n için yan yana üç sayı bu göndermeyi doğru kılar."
+  },
+  {
+   "yazi": "16",
+   "ne_ariyor": "Basit yönsüz grafta kenar sayısının üst sınırı olarak C(|V|, 2).",
+   "korunacak_yer": "Sayma refleksi: C(n, 2) formülü."
+  },
+  {
+   "yazi": "35, 36",
+   "ne_ariyor": "“366 kişide çakışma kesindir” cümlesi ile ertelenmiş sayılan “kaç kişide muhtemeldir?” sorusu.",
+   "korunacak_yer": "Güvercin yuvası ilkesi, doğum günü örneği: 366/367 düzeltmesi iki yazıda birlikte yapılmalı. Olasılık cevabı gerçekten BOUN 36'ya bırakılırsa oradaki “ertelemiştik” doğru olur."
+  },
+  {
+   "yazi": "36",
+   "ne_ariyor": "Çarpma kuralı, kombinasyon ve içerme-dışarma; eşit olasılıklı uzayda olasılık bu araçlarla hesaplanıyor.",
+   "korunacak_yer": "İki temel kural, İçerme-dışarma, Permütasyon ve kombinasyon: üç aracın tanımı ve koşulu."
+  }
+ ],
+ "gondermeler": [
+  {
+   "hedef": "BOUN 5 (kümeler, fonksiyonlar ve bağıntılar)",
+   "ne_ariyor": "Birebir ve birebir örten fonksiyon; sonlu kümeler arasında eşleme varsa boyutların eşit olması.",
+   "hedefte": "var",
+   "not": "Giriş paragrafında ve güvercin yuvasının formal cümlesinde kullanılıyor; ikisi de doğru."
+  },
+  {
+   "hedef": "BOUN 5, güç kümesi",
+   "ne_ariyor": "“Önceki makaledeki güç kümesi sonucu”: n elemanlı kümenin 2ⁿ alt kümesi.",
+   "hedefte": "var",
+   "not": "Sonuç orada aynı “içeride mi, dışarıda mı” gerekçesiyle ve aynı kaba kuvvet cümlesiyle verilmiş, “çarpma kuralının ilk kullanımı” denmiş. “Şimdi ispatlayabiliriz” bu yüzden tekrar."
+  },
+  {
+   "hedef": "önceki makaleler (BOUN 3 ve 4)",
+   "ne_ariyor": "“Önceki makalelerden tanıdıktır: küçük bir değerde elle say.”",
+   "hedefte": "kismen",
+   "not": "BOUN 4 tümevarım adımını en küçük değerde çalıştırmayı öğretiyor, listeleyerek saymayı değil. BOUN 3 ise birkaç değerde tutmanın ispat olmadığını gösteriyor (n² + n + 41); bu uyarı burada eksik."
+  },
+  {
+   "hedef": "BOUN 14 (hash)",
+   "ne_ariyor": "“Çakışma olunca ne yapıyoruz ve maliyeti ne?” sorusunun o makalenin başlangıcı olması.",
+   "hedefte": "var",
+   "not": "İlk bölümün başlığı ve ilk paragrafı bu cümleyi alıntılıyor."
+  },
+  {
+   "hedef": "BOUN 15, ayrıca 24 (sıralama ve alt sınırlar)",
+   "ne_ariyor": "n! olası sıralamayı ayırt etme zorunluluğundan çıkan alt sınır ispatı.",
+   "hedefte": "var",
+   "not": "İspat BOUN 15'te sezgisiyle, 24'te genel hâliyle var. Gönderme konu adı vermiyor, “ilerideki faz” diyor."
+  },
+  {
+   "hedef": "BOUN 22 (dinamik programlama)",
+   "ne_ariyor": "Bütün alt kümeleri denemekten daha akıllı bir yöntem.",
+   "hedefte": "var",
+   "not": "0/1 sırt çantası orada (n + 1)(C + 1) alt problemle çözülüyor. Her alt küme aramasını hızlandırmadığı BOUN 25'te söyleniyor."
+  },
+  {
+   "hedef": "BOUN 36 (olasılık)",
+   "ne_ariyor": "Olasılık araçlarının “destekleyici temeller fazında” ayrıca kurulması.",
+   "hedefte": "var",
+   "not": "Araçlar var, ama iki yazı uyuşmuyor: 36 “kaç kişide muhtemeldir?” sorusunun burada ertelendiğini söylüyor, burada cevabı (27 kişi) verilmiş."
+  },
+  {
+   "hedef": "BOUN 7 (graflar ve ağaçlar)",
+   "ne_ariyor": "Derece, yol ve bağlılık tanımları; el sıkışma lemmasının saymayla, ağaç karakterizasyonlarının tümevarımla ispatı.",
+   "hedefte": "var",
+   "not": "Üçü de orada."
+  },
+  {
+   "hedef": "BOUN 25 (NP-tamlık)",
+   "ne_ariyor": "“Gezgin satıcı türü problemlerin zorluğu”; metin ad vermiyor, okurun arayacağı yer burası.",
+   "hedefte": "yok",
+   "not": "Gezgin satıcı ya da Hamilton turu 41 yazının hiçbirinde anlatılmıyor; yalnız bu yazıda adı geçiyor."
+  }
+ ],
+ "bosluklar": [
+  {
+   "tur": "eskimis_iddia",
+   "onem": "yuksek",
+   "yer": "Mülakatta nasıl görünür (bölümün tamamı)",
+   "alinti": "Sayma soruları mülakat formatına uygun küçük problemlerdir, çünkü on dakikaya sığar ve düşünme biçimini açığa çıkarır.",
+   "sorun": "Yüksek lisansta sözlü mülakat kalktı. Okur karşısında nasıl saydığını soran birini bekliyor ve on dakikalık konuşmaya hazırlanıyor; önünde ise bir sınav kâğıdı var. Bölümün içeriği büyük ölçüde beceri olarak yaşar. Aynen yaşayanlar: üç tipik hata ve küçük bir değerde listeleyerek denetleme. Biçim değiştirerek yaşayan: takip zinciri; “çarpma mı toplama mı?” ve “Sıra önemli miydi, neden?” artık dışarıdan gelen soru değil, çözümün kendi yazması gereken iki satır. Yaşamayanlar: on dakika gerekçesi, soru soran kişi ve sondaki toplu İngilizce listesi.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026): bütün adaylardan yazılı bilimsel sınav isteniyor; 12 sorudan 6'sı çözülüyor, “Discrete Computational Structures” seçmeli başlıklardan biri. https://adaylar.bogazici.edu.tr/tr-TR/Sayfa/Basvuru/Lisansustu/Bilgisayar_Muhendisligi (erişim 23 Aralık 2026), tezli yüksek lisans: yazılı sınav 25 Aralık 2026, 09.00–12.00; sözlü satırı yalnız doktora bölümünde var. 180 dakika altı soruya eşit bölünürse soru başına 30 dakika düşer.",
+   "oneri": "Bölümü tek bir yazılı çözümün nasıl göründüğüne çevir. Açılış: “Kâğıtta bir sayma sorusunun cevabı tek bir sayı değildir; o sayıya neden güvenildiğini gösteren birkaç satırdır.” Ekip ve sorumlu problemini şu dört satırla yaz: neyi sayıyorum (ekipte sıra yok, tekrar yok, içlerinden biri sorumlu); nasıl böldüm (önce sorumlu, 10 yol; kim seçilirse seçilsin kalan dokuzdan iki üye, 36 yol); hesap (10 · 36 = 360); denetim (önce ekip, sonra sorumlu: 120 · 3 = 360). Üç hata ve küçük değer denetimi bunun ardından gelsin. Başlık “Yazılı çözümde nasıl görünür” olabilir. “On dakika”, “mülakat formatı” ve “takip zinciri genellikle şudur” çıksın."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "yuksek",
+   "yer": "İki temel kural, çarpma kuralı",
+   "alinti": "Bir seçim art arda bağımsız adımlarla yapılıyorsa, toplam seçenek sayısı adımların seçenek sayılarının çarpımıdır.",
+   "sorun": "Kuralın koşulu yanlış yazılmış ve yazı kendi koşuluna uymuyor. Permütasyon bölümü aynı kuralla n · (n − 1) ⋯ çarpıyor; oysa orada adımlar bağımsız değil, ikinci sıraya kimin gelebileceği birinciye bağlı. Son bölümdeki üçüncü hata ise doğru koşula yaklaşıyor: çarpmayı bozan, seçeneklerin değil seçenek sayısının öncekine bağlı olması. Üç yeri yan yana koyan okur 8 · 7 · 6'nın neden geçerli olduğunu açıklayamaz; kuralı harfiyen uygularsa permütasyonu yanlış sanır.",
+   "kanit": "MIT, Mathematics for Computer Science, 14.3, s. 555–556, https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf (erişim 23 Aralık 2026): girdiler birbirine bağlıyken düz çarpım kuralının doğrudan uygulanmadığını söylüyor ve genelleştirilmiş kuralı veriyor; koşulu, önceki girdiler ne olursa olsun sıradaki girdi için aynı sayıda olasılık kalması. Denemem: sekiz koşucunun ilk iki sırasında ikinci adımın seçenek kümesi birinciye göre 8 farklı küme, ama hepsi 7 elemanlı; toplam 8 · 7 · 6 = 336. Karşı örnek: ikinci rakamı birinciden büyük iki rakamlı dizilerde ikinci adımın seçenek sayısı 9, 8, …, 0; toplam 45, 10 · 9 = 90 değil.",
+   "oneri": "Kuralı şöyle yaz: “Bir seçim art arda adımlarla yapılıyor ve her adımda, önceki adımlarda ne seçilmiş olursa olsun aynı sayıda seçenek kalıyorsa, toplam bu sayıların çarpımıdır. Seçeneklerin kendisi değişebilir; sayıları değişmemeli.” Paroladan sonra ilk üç koşucuyu ver: 8, kim birinci olursa olsun 7, sonra 6. Hemen ardından kuralın bozulduğu hâli göster: “ikinci rakam birinciden büyük olsun” dendiğinde ilk rakam 9 ise hiç seçenek kalmaz, 0 ise dokuz kalır; çarpamazsın, 9 + 8 + … + 0 = 45 diye toplarsın. Aynı bölümdeki “bağımsız adımlara böl” ve son bölümdeki “bağımsızlık varsayımı” da aynı sözle düzelsin."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "yuksek",
+   "yer": "Güvercin yuvası ilkesi, “Hash çakışması kaçınılmazdır” paragrafı",
+   "alinti": "Hash çakışması kaçınılmazdır. Anahtar uzayı kova sayısından büyük olduğu sürece hiçbir hash fonksiyonu birebir olamaz.",
+   "sorun": "İlke burada yalnız şunu söylüyor: olası anahtarlar arasında aynı kovaya giden en az iki tane vardır. Paragraf bunu “tablonda çakışma olacak” diye okutuyor. Tablodaki çakışmanın zorunlu olması için saklanan anahtar sayısının kova sayısını aşması gerekir; bunun altında çakışma mümkündür ama kesin değildir. Okur “bin kovaya üç anahtar koydum, çakışma kesin mi?” sorusuna yanlış cevap verir. Eksik koşulun yarısı (hangi anahtarların geleceğini bilmemek) yalnız aşağıdaki Sesli anlat kutusunda geçiyor.",
+   "kanit": "Denemem: 100 olası anahtar, 10 kova, h(k) = k mod 10. Saklanan 3, 14, 25 → kovalar 3, 4, 5, çakışma yok; ama 3 ile 13 aynı kovada. MIT 6.006, 4. ders, https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/ce9e94705b914598ce78a00a70a1f734_MIT6_006S20_lec4.pdf (erişim 23 Aralık 2026): kova sayısı olası anahtar sayısından küçükse hiçbir fonksiyonun birebir olamayacağını ve çakışan bir çiftin hep bulunduğunu söylüyor; her tabloda çakışma olduğunu değil. MIT 6.046J, 8. ders, https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/5e4c05ec33ad4e733c1e6a247f21d1de_MIT6_046JS15_lec08.pdf (erişim 23 Aralık 2026): anahtar kümesi baştan belliyse en kötü durumda bile sabit zamanda arayan, ikinci düzeyde çakışmasız “perfect hashing” kurulabiliyor.",
+   "oneri": "Paragrafı şu sırayla kur: “Olası anahtarların sayısı kova sayısından fazlaysa aynı kovaya düşen iki anahtar mutlaka vardır; başka bir hash fonksiyonu seçmek yalnız hangileri olduğunu değiştirir. Bu, senin tablonda çakışma olacağı anlamına gelmez: bin kovaya üç anahtar koyduğunda hiçbiri çakışmayabilir. Kovadan çok anahtar sakladığında ise çakışma kesindir. Hangi anahtarların geleceğini bilmediğin için daha önce de başına gelebilir.” Ardından gelen “çakışma olunca ne yapıyoruz ve maliyeti ne?” sorusu aynen kalsın; hash ve heap makaleleri onu alıntılıyor. Kalın başlık “Her hash fonksiyonunun çakışan anahtarları vardır” olabilir. Aynı yargı BOUN 13'te (“anahtar uzayı kova sayısından büyükse çakışma kaçınılmazdır”) ve BOUN 14'ün Sesli anlat kutusunda da koşulsuz duruyor; onlar da aynı ayrımla düzelmeli (ana oturuma not)."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "yuksek",
+   "yer": "Güvercin yuvası ilkesi, formal cümle ve genelleştirilmiş biçim",
+   "alinti": "Basitliğine bakma; bu ilke, ispatlanması aksi hâlde zor olan pek çok \"kaçınılmazlık\" iddiasını iki satıra indirir.",
+   "sorun": "İlkenin ne temel ne genelleştirilmiş hâli ispatlanıyor; gerekçenin yerinde “basitliğine bakma” duruyor. Oysa seri bu ispatı vaat ediyor ve verilmiş sayıyor: kümeler makalesi “bunu güvercin yuvası ilkesiyle ispatlayacağız”, heap makalesi “çoktan ispatladığımız bir gerçektir” diyor. Üst tam sayının nereden geldiği de söylenmediği için okur formülü ezberler ve soruyu tersine çeviremez: aynı ayda dokuz kişi garanti olsun diye en az kaç kişi gerekir?",
+   "kanit": "Seride “güvercin” yalnız BOUN 5, 6, 14 ve 36'da geçiyor; hiçbirinde ispat yok. İspat kısa ve okurun BOUN 3'ten bildiği teknikle, çelişkiyle kuruluyor: Stanford CS103, 11. ders yansıları, https://web.stanford.edu/class/archive/cs/cs103/cs103.1264/lectures/11/Lecture%20Slides.pdf (erişim 23 Aralık 2026), hem ilkeyi hem genelleştirilmişini böyle ispatlıyor. Hesap: her ayda en çok 8 kişi olsaydı toplam en çok 12 · 8 = 96 olurdu, 96 < 100. Tersi: 96 kişi aylara sekizer dağılabilir, 97 kişi dağılamaz. MIT, 14.8.2, s. 576, bu tür sonuca “nonconstructive proof” diyor: var olduğunu gösterir, hangisi olduğunu göstermez.",
+   "oneri": "Övgü cümlesini çıkar, yerine nedeni koy: “Her kutuda en çok bir nesne olsaydı nesne sayısı kutu sayısını geçemezdi.” Genelleştirilmiş biçimde aynı cümleyi sayılarla yinele: “Her ayda en çok sekiz kişi doğmuş olsaydı grupta en çok 12 · 8 = 96 kişi bulunurdu. Yüz kişi var, demek ki bir ayda en az dokuz kişi doğmuş.” Formül bundan sonra gelsin, ardından ters soru: dokuzu garanti etmek için 97 kişi yeter, 96 yetmez. Bir cümle de sınırı söylesin: ilke böyle bir ay olduğunu söyler, hangisi olduğunu söylemez; ispat teknikleri makalesindeki yapıcı olmayan ispatın elle tutulur örneği budur."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Güvercin yuvası ilkesi, genelleştirilmiş biçim",
+   "alinti": "N nesne k kutuya konursa, en az bir kutuda N / k oranının üst tam sayısı kadar nesne bulunur.",
+   "sorun": "Cümle tam o sayıyı söylüyor ve bu hâliyle yanlış: yüz kişinin hepsi ocakta doğmuşsa hiçbir ayda dokuz kişi yoktur, bir ayda yüz kişi vardır. Doğrusu “en az bir kutuda en az … kadar”. Bir cümle sonraki örnek ve Şekil 2 doğru yazıyor, yani metin kendi şekliyle uyuşmuyor. “Üst tam sayısı” ve yukarıdaki problemde geçen “tam kısmı” sözleri de hiç açıklanmıyor.",
+   "kanit": "5 nesnenin 4 kutuya 1.024 dağıtımının hepsini denedim: 304'ünde hiçbir kutuda tam 2 nesne yok, hepsinde en az 2 nesneli bir kutu var. Houston Üniversitesi MATH 3336 notu (Rosen'den), https://www.math.uh.edu/~irina/MATH3336/3336Notes/3336S62.pdf (erişim 23 Aralık 2026), ifadede “at least” iki kez geçiyor. Serinin ilk ⌈ ⌉ işareti BOUN 11'de, ilk ⌊ ⌋ işareti BOUN 13'te ve ikisi de tanımsız.",
+   "oneri": "“N nesne k kutuya dağıtılırsa en az bir kutuda en az ⌈N/k⌉ nesne vardır; ⌈x⌉, x'ten küçük olmayan en küçük tam sayıdır. 100/12 ≈ 8,33 olduğu için ⌈100/12⌉ = 9.” İçerme-dışarma problemindeki ilk bölmede de öteki işareti tanıt: “⌊100/3⌋ = 33, yani oranın tam kısmı.” Sonraki yazılar iki işareti de açıklamadan kullanıyor; burada tanımlanmaları onları da düzeltir."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Güvercin yuvası ilkesi, ilkenin kullanılışı",
+   "alinti": "nesne sayısı kutu sayısından fazlaysa, en az bir kutuda birden fazla nesne vardır.",
+   "sorun": "İlkeyi kullanmanın zor yanı neyin nesne, neyin kutu olduğunu seçmek. Yazıdaki bütün örneklerde kutular hazır geliyor (aylar, günler, kovalar, kısa diziler); okur hiçbirinde kutuyu kendisi kurmuyor. İçerme-dışarma ve kombinasyon bölümlerinde adım adım çözülen birer problem var, burada yok. Okur ilkeyi söyler, ama yeni bir soruda nereden başlayacağını bilemez.",
+   "kanit": "MIT, 14.8, s. 573, https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf (erişim 23 Aralık 2026): ilkeyle çözerken işin anahtarının üç şeyi açıkça belirlemek olduğunu söylüyor; nesneler, kutular, hangi nesnenin hangi kutuya gittiği. Önerdiğim problemi denetledim: 1–8 arasından seçilen 56 beşlinin hepsinde toplamı 9 olan iki sayı var; dörtlülerin 16'sında yok, örneğin 1, 2, 3, 4.",
+   "oneri": "Hash paragrafından önce kısa bir problem koy: “1'den 8'e kadar sayılardan beşini seç. Toplamı 9 olan ikisi mutlaka bulunur mu?” Strateji: nesneler seçtiğin beş sayı; kutuları öyle kur ki aynı kutuya düşen iki sayının toplamı 9 olsun: {1, 8}, {2, 7}, {3, 6}, {4, 5}. Beş sayı, dört kutu; ikisi aynı kutuda. Savunma: dört sayı yetmez, 1, 2, 3 ve 4 dört ayrı kutuya düşer. Ardından hash ve sıkıştırma örneklerinde de nesneyi ve kutuyu bir cümleyle adlandır."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Güvercin yuvası ilkesi, doğum günü örneği; Sayma refleksi, son paragraf",
+   "alinti": "Güvercin yuvası \"366 kişide çakışma kesindir\" der.",
+   "sorun": "29 Şubat da bir doğum günü. 366 kişinin hepsi farklı günde doğmuş olabilir; kesinlik 367 kişide başlar. İlk geçişte “yılın 365 gününü kutu sayarsak” varsayımı var, burada ise iddia koşulsuz yineleniyor ve olasılık makalesi onu bu hâliyle alıntılıyor. Kesinliği anlatmak için seçilen örnek, kesin olmayan bir sayı veriyor.",
+   "kanit": "Stanford CS103, 11. ders yansıları, https://web.stanford.edu/class/archive/cs/cs103/cs103.1264/lectures/11/Lecture%20Slides.pdf (erişim 23 Aralık 2026): 367 kişi, 366 olası doğum günü. Houston Üniversitesi MATH 3336 (Rosen'den), https://www.math.uh.edu/~irina/MATH3336/3336Notes/3336S62.pdf (erişim 23 Aralık 2026): aynı örnek 367 kişiyle.",
+   "oneri": "“29 Şubat'la birlikte 366 olası doğum günü vardır; bu yüzden 367 kişilik bir grupta en az iki kişinin doğum günü aynı olmak zorundadır.” Aşağıdaki cümle de 367'ye çevrilsin. Olasılık hesabı 365 günle kalabilir, orada bunun sadeleştirme olduğu söylensin. BOUN 36'nın “366 kişide çakışma kesindir” alıntısı aynı anda düzelmeli (ana oturuma not)."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "orta",
+   "yer": "Sayma refleksi, olasılık paragrafı",
+   "alinti": "Sayma ile olasılık aynı şey değildir.",
+   "sorun": "Kastedilen ayrım zorunlu olmak ile olası olmak arasında; cümle onu sayma ile olasılık arasına koyuyor. Hemen altındaki hesap bunun tersini gösteriyor: 365 · 364 ⋯ 339 bu yazının sıralı-tekrarsız seçimi, 365²⁷ sıralı-tekrarlı seçimi, sonuç ikisinin oranı. Okur, öğrendiği araçların olasılıkta işe yaramadığını sanır.",
+   "kanit": "BOUN 36, eşit olasılıklı uzay için “sayma problemine indirgenir” diyor. MIT, 16.4.1, s. 685, https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf (erişim 23 Aralık 2026): olasılığı, farklı günlü dizilerin sayısını bütün dizilerin sayısına bölerek buluyor. Yeniden hesap: P(365, 27) / 365²⁷ = 0,3731.",
+   "oneri": "“Bir şeyin zorunlu olması ile olası olması farklıdır” diye aç ve iki tarafı da saymayla göster: “Güvercin yuvası 27 kişi için hiçbir şey söylemez. Ama sayabilirsin: 27 kişinin 365²⁷ olası doğum günü listesi var, bunların 365 · 364 ⋯ 339 tanesinde hiçbir gün yinelenmiyor. Listeler eşit olasıysa hiç yinelenme olmama olasılığı bu iki sayının oranıdır, yaklaşık 0,37; en az bir yinelenme olasılığı yaklaşık 0,63.” Paragrafın yeri de değişsin: doğum günü örneğinin hemen altına."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Sayma refleksi, olasılık paragrafı",
+   "alinti": "yılda d gün varsa ve odada yaklaşık 2d sayısının karekökü kadar kişi varsa, iki kişinin doğum gününün çakışma olasılığı yaklaşık 1 − 1/e ≈ 0,632 olur",
+   "sorun": "Karekökün ve 1/e'nin nereden geldiği söylenmiyor; sonucun dayandığı varsayım (her gün eşit olası, kişiler birbirinden bağımsız) hiç geçmiyor. Okurda yalnız bir sayı kalır. İki yazı da uyuşmuyor: olasılık makalesi “kaç kişide muhtemeldir?” sorusunun burada ertelendiğini söylüyor, oysa cevap burada veriliyor; aynı kural orada bu kez gerekçesiyle yeniden kuruluyor. “Kendi hesabımla … buldum (MIT notları … 0,626 … 0,6269)” ayrıntısı da okurun değil, denetleyenin notu.",
+   "kanit": "BOUN 36, “Üç eski borç”: “sorusunu ertelemiştik” sözü, çiftlerin sayısından beklenen çakışma, √(2d) ve 0,6269. MIT, 16.4, s. 684, https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf (erişim 23 Aralık 2026): eşit olasılık ve bağımsızlık varsayımını yazıyor, tam doğru olmadığını da ekliyor. Sayılar doğru: √730 ≈ 27,02; 27 kişide 0,6269.",
+   "oneri": "Burada yalnız sayım ve varsayımı kalsın (“Sayma ile olasılık aynı şey değildir” bulgusunda yazılı cümleler). √(2d), 1 − 1/e ve parantez içindeki karşılaştırma çıksın. Kapanış: “Bu kadar az kişinin neden yettiğini olasılık makalesinde göreceğiz.” Nedenin kendisi (çiftlerin sayısı) burada söylenmesin. Böylece BOUN 36'nın “ertelemiştik” sözü de doğru olur."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Sayma refleksi, 2ⁿ ve n! paragrafları",
+   "alinti": "Otuz elemanda bir milyarın üzerine çıkar; bu yüzden alt küme arama problemlerinde daha akıllı bir yöntem — dinamik programlama gibi — aranır.",
+   "sorun": "“Bu yüzden” tutmuyor. Bir milyar basit adım bugünkü bir makinede saniyeler içinde biter; on elemanın 3.628.800 sıralaması saniyenin onda birini bile tutmaz. Kaba kuvveti durduran bu sayılar değil, her yeni elemanda işin katlanması. Üç büyüklük ayrıca üç ayrı n ile (bin, otuz, on) veriliyor. “Büyüklük sırasıyla söyleyebilmek” isteniyor ama sıra yazılmıyor, verilen sayılardan da çıkmıyor; asimptotik analiz makalesi ise bu sıralamanın “somut hâlini” burada görmüş sayıyor.",
+   "kanit": "Denemem (Node, tek çekirdek): 30 elemanın 1.073.741.824 alt küme toplamının hepsi yaklaşık 10 saniyede, 10 elemanın 3.628.800 sıralaması 0,07 saniyede bitti. BOUN 9'un varsayımıyla (saniyede bir milyar işlem): 2³⁰ → 1,07 saniye, 2⁴⁰ → 18 dakika, 2⁶⁰ → 36,5 yıl; 10! → 3,6 milisaniye, 15! → 22 dakika, 20! → 77 yıl. Aynı n için: n = 10'da 45 / 1.024 / 3.628.800; n = 20'de 190 / 1.048.576 / yaklaşık 2,4 × 10¹⁸; n = 30'da 435 / 1.073.741.824 / yaklaşık 2,7 × 10³². Küçükte sıra farklı: n = 3'te 3 / 8 / 6, n = 4'te 6 / 16 / 24.",
+   "oneri": "Üç paragrafı bir tabloya indir: satırlar “bütün ikililer, C(n, 2)”, “bütün alt kümeler, 2ⁿ”, “bütün sıralamalar, n!”; sütunlar n = 10, 20, 30. Altına nedeni yaz: “n elemana bir tane daha eklediğinde ikililere yalnız n tane eklenir, alt kümeler ikiye, sıralamalar n + 1'e katlanır; dört elemandan itibaren n! hep en büyüktür.” Süreyi göstermek istersen ölçüsünü de söyle: saniyede bir milyar adımla 2³⁰ bir saniye, 2⁶⁰ otuz altı yıl sürer. 499.500 kalsın, karmaşıklık makalesi onu kullanıyor."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "orta",
+   "yer": "Sayma refleksi, n! paragrafı",
+   "alinti": "çok hızlı biçimde erişilemez hâle gelir; gezgin satıcı türü problemlerin zorluğunun ilk sezgisi budur.",
+   "sorun": "Aday çokluğunu problemin zorluğu diye öğretiyor. Sıralama probleminin de n! olası cevabı var ve kimse onları tek tek denemez; yazı iki satır aşağıda aynı n!'i sıralama için kullanıyor. n! yalnız hepsini denemenin bedelidir. Gezgin satıcı da ne olduğu söylenmeden geçiyor, serideki başka hiçbir yazı da onu açmıyor.",
+   "kanit": "On elemanın 3.628.800 sıralaması var, ama log₂(10!) = 21,79: karşılaştırmalı alt sınır 22 karşılaştırma. MIT 6.006, 5. ders, https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/78a3c3444de1ff837f81e52991c24a86_MIT6_006S20_lec5.pdf (erişim 23 Aralık 2026): n! olası çıktıdan log(n!) yükseklik, yani n log n sınırı. Alt kümede de aynı: 0/1 sırt çantasında 2ⁿ seçim var, BOUN 22 onu (n + 1)(C + 1) alt problemle çözüyor. Arama: “gezgin” ve “Hamilton” 41 yazıda yalnız burada geçiyor.",
+   "oneri": "Cümleyi çevir: “n!, bir problemin ne kadar zor olduğunu değil, bütün sıralamaları tek tek denemenin bedelini ölçer. Bir listeyi sıralamanın da n! olası sonucu vardır, ama doğru sıraya ulaşmak için hepsine bakmazsın.” Nasıl bakılmadığını sıralama makalesine bırak. Gezgin satıcı çıksın; kalacaksa ne sorduğunu tek cümleyle söyle: bütün şehirleri birer kez gezen en kısa yol hangisi?"
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "İçerme-dışarma, üç küme",
+   "alinti": "İşaretlerin sırayla artı ve eksi olması tesadüf değildir; her kesişim, fazladan sayıldığı kadar geri düşülür.",
+   "sorun": "Gerekçe tam açıklaması gereken yerde tersine dönüyor: üçlü kesişim düşülmüyor, geri ekleniyor. “Tesadüf değildir” sözü açıklamanın yerini tutuyor; okur üçüncü terimin neden artı olduğunu bu cümleden kuramaz. Üç kümeli formülün örneği de yok.",
+   "kanit": "Üç kümede birden olan eleman tekli toplamda 3 kez sayılır, ikili kesişimlerle 3 kez çıkarılır, sıfıra iner; bir kez eklenmesi gerekir: 3 − 3 + 1 = 1. Yalnız iki kümede olan için 2 − 1 = 1. MIT, 14.9.2, s. 582–583, https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf (erişim 23 Aralık 2026), aynı muhasebeyi yapıyor. Sayısal örnek: 1–100 arasında 2, 3 ya da 5'e bölünenler 50 + 33 + 20 − 16 − 10 − 6 + 3 = 74; tek tek sayınca da 74.",
+   "oneri": "Cümleyi muhasebeyle değiştir: “Sonuçta her elemanın tam bir kez sayılması gerekir. Üç kümede birden olan bir eleman tekli toplamda üç kez sayılır, üç ikili kesişimin her biriyle bir kez çıkarılır ve sıfıra iner. Üçlü kesişim bu yüzden bir kez geri eklenir.” Problemin sonuna tek satırlık devamı koy: 5'e bölünenler de istenirse 74."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Permütasyon ve kombinasyon, dördüncü durum",
+   "alinti": "Dördüncü kutu — sıra önemsiz, tekrar serbest — daha az sorulur ve C(n + r − 1, r) verir",
+   "sorun": "Dört durumdan birinin formülü nedeni söylenmeden veriliyor, tabloda satırı da yok. Bir paragraf önce türetmenin “formülü ezberlemek yerine yeniden üretebilmeni” sağladığını söyleyen yazı burada ezber istiyor. Asıl tuzak da söylenmiyor: okurun az önce öğrendiği yol, sıralı sayımı r!'e bölmek, burada yanlış sonuç verir.",
+   "kanit": "Üç türden iki seçim: sıralı ve tekrarlı 3² = 9; 2!'e bölünce 4,5, gerçek sayı 6. Nedeni: a ile b iki sıradan, a ile a tek sıradan geliyor. Listeleyerek denetledim: n = 3, r = 5 için 21 = C(7, 5). MIT, 14.1, s. 551–552, https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf (erişim 23 Aralık 2026), on iki çöreği beş çeşitten seçmeyi 16 bitlik dizilere eşleyerek sayıyor; formül 14.5'te, s. 563.",
+   "oneri": "Tabloya dördüncü satırı ekle (örnek: üç çeşitten beş çörek, 21). Türetimini “Eşleyerek sayma” bölümünün ikinci örneği yap: çörekler beş yıldız, çeşitlerin arası iki çubuk; her seçim yedi yerlik bir dizidir, iki çubuğun yerini C(7, 2) = 21 yoldan seçersin. Bugün o bölümün tek örneği önceki yazıdan bilinen 2ⁿ; eşleme böylece okurun ilk kez gördüğü bir soruda da çalışır. Altına uyarı: “Burada r!'e bölemezsin, çünkü her seçim aynı sayıda sıradan gelmez.”"
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "orta",
+   "yer": "Permütasyon ve kombinasyon, kombinasyon paragrafı",
+   "alinti": "sırasız seçimdir ve permütasyondan bölme kuralıyla elde edilir",
+   "sorun": "Bölme kuralı adıyla kullanılıyor, ama ne dediği ve ne zaman geçtiği yazılmıyor; çarpma ve toplama kuralları tanımlanmıştı. Koşulu, her nesnenin tam aynı sayıda sayılmış olması. Bu söylenmeyince okur her fazla sayımı bölerek düzeltmeye çalışır; tekrarlı seçimdeki yanlış sonuç da buradan doğar.",
+   "kanit": "MIT, 14.4, s. 559, https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf (erişim 23 Aralık 2026): kural yalnız, sayılan kümeden asıl kümeye giden ve her elemana tam k eleman gönderen eşlemeler için veriliyor. Rosen'e dayanan Houston notu, https://www.math.uh.edu/~irina/MATH3336/3336Notes/3336S61.pdf, aynı koşulu koyuyor: her sonuca tam d yol karşılık gelmeli. Denemem: üç elemandan ikisini tekrarsız seçerken her ikili tam 2 sıradan geliyor (6 / 2 = 3, doğru); tekrar serbestken kimi seçim 1, kimi 2 sıradan geliyor, bölme tutmuyor.",
+   "oneri": "Kombinasyondan hemen önce iki cümle: “Bölme kuralı (division rule): saydığın listede her nesne tam k kez geçiyorsa nesne sayısı listenin k'ye bölümüdür. Nesneler listede farklı sayıda geçiyorsa bölemezsin.” Kombinasyon bunun ilk kullanımı olsun: her üç kişilik ekip sıralı listede tam 3! = 6 kez geçer."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "orta",
+   "yer": "Mülakatta nasıl görünür, hata listesi ve İngilizce listesi",
+   "alinti": "Birincisi çift sayma: örtüşen durumları toplamak.",
+   "sorun": "“Çift sayma” burada bir hatanın adı; altındaki İngilizce listede *combinatorial proof*'un yanında duran *double counting* ise yazının en değerli tekniğinin, aynı kümeyi iki yoldan sayıp eşitlik ispatlamanın adı. İki sözcük birbirinin çevirisi olduğu için okur ispat tekniğini hata sanabilir. Tekniğe gövdede hiç ad verilmiyor; “kombinatoryal ispat” da tanımından bir bölüm önce geçiyor.",
+   "kanit": "İngilizcede terim iki anlamda kullanılıyor: MIT, 14.9.1, s. 582, https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf (erişim 23 Aralık 2026), kesişimin iki kez sayılmasına “double-counting” diyor; https://en.wikipedia.org/wiki/Double_counting_(proof_technique) (erişim 23 Aralık 2026) aynı adı iki yoldan sayarak ispat tekniği için veriyor. docs/seri-boun/SOZLESME.md §2 aynı yazıda iki kavramın aynı sözcüğü paylaşmasını yasaklıyor.",
+   "oneri": "Hatanın adı “fazla sayma (overcounting)” olsun. Tekniğin adını ilk kullanıldığı yerde, ekip ve sorumlu probleminin savunmasında ver: “Buna iki yoldan sayma (double counting) denir; bir eşitliği böyle göstermek kombinatoryal ispattır.” Graf ve karmaşıklık makaleleri tekniği zaten “iki yoldan saymak” diye anıyor."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "İki temel kural, toplama kuralı ve kalıp",
+   "alinti": "İkisi birlikte hemen her sayma probleminin iskeletini verir.",
+   "sorun": "Toplama kuralının tek bir örneği yok, iki kuralın birlikte çalıştığı bir problem de yok; okur hangisini ne zaman seçeceğini yalnız tariften öğreniyor. “En az bir” diyen soruların asıl hamlesi, istenmeyenleri sayıp bütünden çıkarmak, hiç söylenmiyor; yazı ise sonda onu kullanıyor (1 − 0,373).",
+   "kanit": "Eldeki parola örneği üçünü de taşır. Uzunluk 6, 7 ya da 8 ise durumlar ayrık: 36⁶ + 36⁷ + 36⁸ = 2.901.650.853.888. Sekiz karakterde en az bir rakam istenirse bütün parolalardan hiç rakam içermeyenler çıkar: 36⁸ − 26⁸ = 2.612.282.842.880. MIT, 14.2.4, s. 554–555, https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf (erişim 23 Aralık 2026), uzunluğu değişen parolaları aynı biçimde iki kuralla sayıyor.",
+   "oneri": "Paroladan devam et: önce uzunluk 6, 7 ya da 8 olsun, her uzunluğu çarpıp sonuçları topla. Sonra “en az bir rakam bulunsun” de. “Rakam birinci yerde, ikinci yerde …” diye bölersen durumlar örtüşür; hiç rakam içermeyenleri sayıp bütünden çıkarmak tek adımdır. Okur “en az bir” gördüğünde önce tersini saymayı buradan öğrensin. “Hemen her … iskeletini verir” yargısı örnekten sonra gelsin ya da çıksın."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Permütasyon ve kombinasyon, tablo girişi",
+   "alinti": "İki soru bütün seçim problemlerini sınıflandırır: sıra önemli mi? ve tekrar var mı?",
+   "sorun": "Tablonun hemen altındaki ekip ve sorumlu problemi dört durumun hiçbirine girmiyor. “Bütün” sözü okuru her soruyu bir satıra sığdırmaya iter; oysa sorunun önce adımlara ya da durumlara bölünmesi gerekir, tablo o parçaları saymaya yarar.",
+   "kanit": "n = 10, r = 3 için dört durum 1.000, 720, 120 ve 220 verir; yazının kendi cevabı 360. Altı kişiyi üç ikiliye ayırmak da (15 yol) tabloda yok; listeleyerek denetledim.",
+   "oneri": "“n nesneden r tanesini tek hamlede seçiyorsan cevabı iki soru belirler: sıra önemli mi, tekrar var mı?” Tablonun altına: “Bir soru bu satırların hiçbirine uymuyorsa önce adımlara ya da durumlara böl; tablo o parçaları saymak içindir. Sıradaki problem buna örnek.” Tablo formülleri türetilmeden önce geliyor; türetimlerden sonraya alınırsa özet işi görür."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Güvercin yuvası ilkesi, kayıpsız sıkıştırma",
+   "alinti": "En az bir girdi kısalmaz. \"Her dosyayı küçülten sıkıştırıcı\" iddiası bu yüzden imkânsızdır.",
+   "sorun": "Sayım doğru, ama sonuç olduğundan zayıf bırakılıyor. Okur “bir dosya kısalmıyormuş, ne olacak?” der ve asıl merak edeceği şeyi öğrenemez: o zaman sıkıştırıcılar neden işe yarıyor? Aynı sayımdan iki güçlü sonuç çıkıyor. Dizilerin çok küçük bir bölümü belirgin biçimde kısalabilir; ayrıca bir girdiyi kısaltan sıkıştırıcı bir başkasını uzatmak zorundadır. 1 + 2 + ⋯ + 2ⁿ⁻¹ = 2ⁿ − 1 toplamı da gerekçesiz geçiyor.",
+   "kanit": "En az 8 bit kısalan diziler, uzunluğu en çok n − 8 olan 2ⁿ⁻⁷ − 1 hedefe sığmak zorunda: bütün dizilerin 128'de birinden azı. Uzatma zorunluluğu: hiçbir diziyi uzatmayan birebir bir dönüşüm, uzunluğu en çok n olan sonlu kümeyi kendi üstüne götürür, bu yüzden hiçbirini kısaltamaz; uzunluğu en çok 2 olan 7 dizide bütün dönüşümleri denedim, uzatmayan 48 tanesinin hiçbiri kısaltmıyor. zlib ile: 100.000 rastgele bayt 100.041 bayta çıktı, yinelenen 99.000 baytlık metin 347 bayta indi. Toplam için eşleme: kısa dizinin başına 1 koyup ikilik sayı diye oku, 1'den 2ⁿ − 1'e her sayı bir kez çıkar.",
+   "oneri": "Küçük değerle başla: üç bitlik 8 dizi var, üçten kısa dizi 7 tane (boş dizi dahil); sekizi yediye birebir yerleştiremezsin. Sonra pratikteki karşılığı: “Sıkıştırıcı bu yüzden bir tercih yapar; sık rastlanan, düzenli dosyaları kısaltır, karşılığında bazılarını biraz uzatır. Kendi denememde zlib, rastgele yüz bin baytı 41 bayt uzattı, yinelenen 99.000 baytlık bir metni 347 bayta indirdi.” Toplamı kısa dizilerin başına 1 koyarak gerekçelendir; eşleyerek saymanın bir örneği daha olur."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Mülakatta nasıl görünür, elle sayma denetimi",
+   "alinti": "küçük bir değerde elle say. n = 3 için hem formülü hesapla hem de bütün durumları listele.",
+   "sorun": "Denetim tek yönlü, ama iki yönlüymüş gibi veriliyor: sayılar tutmazsa formül yanlıştır, tutması ise doğruluğu göstermez. Önerilen n = 3 de tam iki farklı formülün aynı sayıyı verdiği değer. İki yoldan sayma için de benzer bir sınır var ve söylenmiyor: ikisinde de soruyu aynı yanlış anladıysan sonuçlar yine uyuşur. “Önceki makalelerden tanıdıktır” göndermesi yarım; orada öğretilen, birkaç değerde tutmanın ispat sayılmadığıydı.",
+   "kanit": "n = 3, r = 2: sıralı-tekrarsız 3 · 2 = 6, sırasız-tekrarlı C(4, 2) = 6. r = 1 alınırsa dört formül de 3 verir. n = 4, r = 2'de dördü ayrışıyor: 16, 12, 6, 10; hepsini listeleyerek denetledim. BOUN 3, “Örnekle ispat” hatası: n² + n + 41 kırk değerde asal çıkıyor, sonra bozuluyor.",
+   "oneri": "“n = 4 ve r = 2 al. Dört durum 16, 12, 6 ve 10 verir; hepsi farklı olduğu için hangi hatayı yaptığını sayının kendisi söyler. Listen formülle uyuşmuyorsa formül yanlıştır. Uyuşuyorsa yalnız şüphen azalır; doğruluğu gösteren şey listen değil, gerekçendir.” Hata listesi ile denetim böylece aynı örnekte buluşur."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "orta",
+   "yer": "Gövdenin geneli (İki temel kural, Eşleyerek sayma, Permütasyon, Binom, Sayma refleksi, Sırada ne var)",
+   "alinti": "Mülakatta bir sayma sorusuna başlarken söylemen gereken ilk cümle, hangisini yaptığındır.",
+   "sorun": "Eski sınav biçimi yalnız kendi bölümünde değil: gövdede yedi cümle daha sözlü mülakatı bugünün kuralı gibi anıyor. Son bölümü düzeltmek yetmez. Çoğunda fikir iyi, yalnız sahne eski.",
+   "kanit": "Öteki altısı: “mülakatta zor görünen soruları kolaylaştıran en pratik hamledir”; “mülakatta formülü unutmak sorun değildir, türetememek sorundur”; “Mülakatta bir sayma cevabını savunmanın en ucuz yolu …”; “mülakatta daha iyi durur”; “mülakatta ayırt edilmesi beklenen bir ayrımdır”; “mülakatın matematiksel zeminini kurduk”. İki Sesli anlat kutusu da altmış ve doksan saniyelik konuşma istiyor. Bugünkü biçim: https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026); sözlü yalnız doktorada: https://cmpe.bogazici.edu.tr/graduate/phd-program/ (erişim 23 Aralık 2026).",
+   "oneri": "Tek tek çevir: “Çözümünün ilk satırına hangisini yaptığını yaz.” · “Bir sayma sorusunda tıkandığında önce şunu sor: …” · “Formülü unutursan bu iki adımdan yeniden kurarsın.” · “Cevabını denetlemenin ucuz bir yolu, aynı sayıyı ikinci bir yoldan bulmaktır.” · “mülakatta daha iyi durur” yerine nedeni: faktöriyelleri açmak eşitliğin tuttuğunu gösterir, bu ispat ise neden tuttuğunu. · “beklenen bir ayrımdır” ve “mülakatın zemini” çıksın."
+  },
+  {
+   "tur": "kaynaksiz_iddia",
+   "onem": "orta",
+   "yer": "Permütasyon, Binom ve Mülakatta nasıl görünür bölümleri",
+   "alinti": "En sık yapılan üç hata bellidir.",
+   "sorun": "Dört yerde kaynağı olmayan bir sıklık bilgisi veriliyor: “en sık yapılan üç hata”, dördüncü durum için “daha az sorulur”, Pascal özdeşliği için “en çok kullanılan bağıntı”, takip zinciri için “genellikle şudur”. Okur çalışma sırasını bunlara göre kurabilir; örneğin tekrarlı seçimi atlar.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026): sayfa yalnız konu başlıklarını ve soru sayılarını veriyor, örnek soru yok; hangi türün ne kadar sorulduğu bilinmiyor. Sözleşme §1 ve §2 örnek soru yayımlanmadığını ve kaynaksız iddia yasağını yazıyor.",
+   "oneri": "Sıklığı bırak, işi söyle: “Şu üç hata yanlış ama makul görünen bir sayı verir:” · Dördüncü durum için “daha az sorulur” çıksın. · Pascal için “C(5, 2)'yi faktöriyel açmadan, bir üst satırdaki iki sayıyı toplayarak bulursun.” · Takip zinciri cümlesi zaten kalkıyor."
+  },
+  {
+   "tur": "kaynaksiz_iddia",
+   "onem": "orta",
+   "yer": "Kaynakça, Rosen",
+   "alinti": "Rosen, K. H. Discrete Mathematics and Its Applications, 6.1–6.4 bölümleri",
+   "sorun": "Baskı yazılmıyor. Sınav sayfasının bağladığı ders izlencesi kitabın 6. baskısını kullanıyor ve orada 6.1–6.4 olasılıktır; sayma 5. bölümdedir. Okur izlencedeki kitabı açarsa yanlış yere düşer. Yazının kullandığı iki konu da bu aralıkta değil: tekrarlı seçim bir sonraki alt bölümde, üç kümeli içerme-dışarma başka bir bölümde.",
+   "kanit": "6. baskı (2007) içindekiler, https://highered.mheducation.com/sites/0072880082/information_center_view0/table_of_contents.html (erişim 23 Aralık 2026): 5.1–5.5 sayma, 6.1–6.4 ayrık olasılık, 7.5 içerme-dışarma. 8. baskının yayıncı ek örnekleri, https://highered.mheducation.com/sites/dl/free/125967651x/1106134/06_ros7651X_Extra_Examples06.pdf ve https://highered.mheducation.com/sites/dl/free/125967651x/1106134/08_ros7651X_Extra_Examples08.pdf (erişim 23 Aralık 2026): 6.1–6.5 sayma, 8.5 içerme-dışarma; iki kümeli hâli 6.1'de “Subtraction Rule” adıyla geçiyor (Houston Üniversitesi MATH 3336, Rosen'e göre 6.1 notu, https://www.math.uh.edu/~irina/MATH3336/3336Notes/3336S61.pdf). İzlence, https://registration.bogazici.edu.tr/ais/course/1172 (erişim 23 Aralık 2026): “6e; Rosen; McGraw-Hill, 2007”, durumu taslak.",
+   "oneri": "“8. baskı: 6.1–6.5 ve 8.5. Dersin izlencesindeki 6. baskıda (2007): 5.1–5.5 ve 7.5.” Yazının hangi bölümden ne aldığını parantezde tut; güvercin yuvası 6.2 / 5.2, tekrarlı seçim 6.5 / 5.5."
+  },
+  {
+   "tur": "sekil_kusuru",
+   "onem": "orta",
+   "yer": "Binom katsayıları ve Pascal özdeşliği, Şekil 1 ve ona gönderen cümle",
+   "alinti": "Şekil 1 bunu üçgen üzerinde gösteriyor: her sayı, üstündeki iki sayının toplamıdır.",
+   "sorun": "Üçgende satır ve sıra numarası yok; saymanın sıfırdan başladığı ne şekilde ne metinde yazıyor. Okur C(5, 2)'yi beşinci satırın ikinci sayısı diye ararsa 4'ü bulur, vurgulanan 10'u değil. “Her sayı” da kenardaki 1'ler için yanlış: onların üstünde iki sayı yok.",
+   "kanit": "SVG'nin metinleri: altı satır sayı, sağda formül ve ispat adımları, altta “Her sayı üstündeki iki sayının toplamıdır; satır toplamları 2 üzeri n verir”. n ya da k etiketi yok. Vurgulu 10, altıncı satırın üçüncü sayısı (n = 5, k = 2).",
+   "oneri": "Sol kenara n = 0 … 5, son satırın altına k = 0 … 5 yaz. Metin ve alt yazı: “Kenardaki 1'ler dışında her sayı, üstündeki iki sayının toplamıdır.” Metne bir cümle: “Satırlar n = 0'dan, satırdaki sayılar k = 0'dan sayılır; C(5, 2) bu yüzden altıncı satırın üçüncü sayısıdır.”"
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "dusuk",
+   "yer": "Binom katsayıları ve Pascal özdeşliği",
+   "alinti": "C(n, k) = C(n − 1, k − 1) + C(n − 1, k).",
+   "sorun": "Bağıntının hangi k için geçtiği ve nereden başladığı yazmıyor. k = 0 ya da k = n alındığında sağdaki terimlerden biri tanımsız kalıyor. Sınır değerleri de yazının hiçbir yerinde yok: hiçbir şey seçmemenin bir yolu vardır, n'den çok eleman seçmenin hiç yolu yoktur.",
+   "kanit": "k = 0'da C(n − 1, −1), k = n'de C(n − 1, n) çıkıyor. C(n, 0) = C(n, n) = 1 tabanıyla n = 1 … 5 için bütün tabloyu yeniden kurdum, tuttu.",
+   "oneri": "Formülün yanına “1 ≤ k ≤ n − 1 için” yaz ve tabanı söyle: “C(n, 0) = C(n, n) = 1, çünkü hiçbirini seçmemenin de hepsini seçmenin de tek yolu vardır.” Kenardaki 1'lerin nedeni de bu olur."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "dusuk",
+   "yer": "Permütasyon ve kombinasyon, permütasyon paragrafı",
+   "alinti": "Permütasyon (permutation) sıralı seçimdir.",
+   "sorun": "r = n hâli, yani bütün elemanların dizilişi, söylenmiyor. Aşağıda n! “bütün sıralamalar” olarak bağsız geliyor; sıralama makaleleri de permütasyon sözcüğünü yalnız bu anlamda kullanıyor. Okur iki anlamı kendisi birleştirmek zorunda.",
+   "kanit": "P(n, n) = n! / 0! = n!; 0! = 1 tümevarım makalesinde tanımlandı. BOUN 15 “girdinin n! permütasyonu” diyor. MIT, 14.3.3, s. 558, https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf (erişim 23 Aralık 2026), permütasyonu bütün elemanların dizilişi olarak tanımlıyor.",
+   "oneri": "Bir cümle ekle: “Hepsini dizersen, yani r = n ise, sayı n! olur; sıralama yazılarında permütasyon tek başına bunu anlatır.” Sayma refleksi bölümündeki n! satırı buraya bağlansın."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "dusuk",
+   "yer": "İçerme-dışarma, savunma",
+   "alinti": "2 ile 4 için aynı kısayol geçerli olmazdı.",
+   "sorun": "Neyin bozulduğu ve doğrusunun ne olduğu söylenmiyor; “aralarında asal” da açıklanmadan geçiyor. Okur çarpmanın yanlış olduğunu öğreniyor, yerine ne koyacağını öğrenmiyor.",
+   "kanit": "1–100: hem 2'ye hem 4'e bölünen 25 sayı var (4'ün katları); çarpım 8 alınırsa 12 bulunur. Hem 4'e hem 6'ya bölünen 8 sayı var (12'nin katları), 24'ün katı ise 4 tane.",
+   "oneri": "“İki sayıya birden bölünenler, en küçük ortak katlarının katlarıdır. 2 ile 3'ün 1'den başka ortak böleni olmadığı için bu kat 2 · 3 = 6'dır. 2 ile 4'te ise 8 değil 4'tür; 8'i kullansaydın 25 yerine 12 bulurdun.”"
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "dusuk",
+   "yer": "Neden saymayı hatırlaman gerekiyor",
+   "alinti": "Algoritma analizinin tamamı bir sayma işidir.",
+   "sorun": "Fazla geniş: doğruluk ve sonlanma ispatı da algoritma analizinin parçası ve seride buna ayrılmış bir yazı var. Aynı paragrafta “çakışma olur mu?” sorusunun “kaç anahtar, kaç kova?” sorusuna indirgenmesi de hash paragrafındaki yanlışı baştan kuruyor; kovadan az anahtarda bu iki sayı cevabı vermez.",
+   "kanit": "BOUN 19 doğruluğu döngü değişmezleriyle ispatlıyor. Aynı cümle BOUN 5'in kapanışında da duruyor.",
+   "oneri": "“Bir algoritmanın maliyetini bulmak çoğu zaman saymaktır” de; BOUN 5'teki eşi de değişsin (ana oturuma not). Hash örneğini cevabı sayıyla verilebilen soruya çevir: “kaç anahtardan sonra çakışma kaçınılmaz olur?” Yazı bunu sonunda cevaplar: kova sayısından bir fazla."
+  },
+  {
+   "tur": "kaynaksiz_iddia",
+   "onem": "dusuk",
+   "yer": "Kaynakça, CMPE220",
+   "alinti": "Boğaziçi Üniversitesi Bilgisayar Mühendisliği Bölümü. CMPE220 — Discrete Computational Structures",
+   "sorun": "Verilen katalog sayfası saymadan söz etmiyor, yani bu yazıya dayanak olamıyor. Okurun işine yarayan bilgi ise yazıda yok: sınavın ayrık yapılar başlığına bağlanan ders izlencesi saymayı açıkça sayıyor.",
+   "kanit": "https://cmpe.bogazici.edu.tr/courses/cmpe220/ (erişim 23 Aralık 2026): mantık ve ispat, kümeler, fonksiyon ve bağıntılar, cebirsel yapılar, graflar, kafes ve Boolean cebiri; sayma ya da kombinatorik geçmiyor. https://registration.bogazici.edu.tr/ais/course/1172 (erişim 23 Aralık 2026): 7. hafta “Cardinality – Finite Sets & Basics of Counting”; 2026/2027-1 dönemi, durumu taslak.",
+   "oneri": "Kaynağı izlence bağlantısıyla değiştir, erişim tarihini ve taslak olduğunu yaz. Gövdeye en çok bir cümle: “Sınavın ayrık yapılar başlığına bağlı dersin izlencesinde sayma yedinci haftada yer alıyor.”"
+  },
+  {
+   "tur": "kaynaksiz_iddia",
+   "onem": "dusuk",
+   "yer": "Eşleyerek sayma, 2. paragraf",
+   "alinti": "Bu teknik ders kitaplarında bir şeyi başka bir şeyi sayarak saymak diye geçer",
+   "sorun": "Bu, tekniğin yerleşik adı değil, tek bir kaynağın bölüm başlığı. Okur bu sözü başka kitapta arayınca bulamaz; asıl ad, *bijection rule*, yalnız sondaki listede ve Türkçesiz duruyor.",
+   "kanit": "MIT, 14.1 başlığı “Counting One Thing by Counting Another”, s. 551; aynı bölüm kuralın yaygın adını Bijection Rule diye veriyor, https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf (erişim 23 Aralık 2026). Rosen'in 6. ve 8. baskı bölüm başlıklarında böyle bir ad yok.",
+   "oneri": "“Adı eşleme kuralıdır (bijection rule). MIT'nin ders notları fikri ‘bir şeyi başka bir şeyi sayarak saymak’ diye başlıklandırıyor.”"
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "dusuk",
+   "yer": "Mülakatta nasıl görünür, İngilizce listesi",
+   "alinti": "İngilizce karşılıklar hazır olmalıdır: product rule, sum rule, bijection rule, inclusion-exclusion",
+   "sorun": "On beş terim Türkçe eşi yazılmadan art arda diziliyor. Onunun İngilizcesi gövdede hiç geçmiyor; okur hangisinin hangisi olduğunu kendisi eşlemek zorunda.",
+   "kanit": "Gövdede İngilizcesi verilenler beş tane: çarpma kuralı, toplama kuralı, permütasyon, kombinasyon, binom katsayısı. Verilmeyenler: bijection rule, inclusion–exclusion, division rule, Pascal's identity, combinatorial proof, double counting, pigeonhole principle, generalized pigeonhole principle, birthday principle, lossless compression.",
+   "oneri": "Liste çıksın, on terimin İngilizcesi ilk geçtiği yerde paranteze girsin: eşleme kuralı (bijection rule), içerme-dışarma (inclusion–exclusion), bölme kuralı (division rule), güvercin yuvası ilkesi (pigeonhole principle) … Doğum günü ilkesinin İngilizcesi olasılık makalesine kalabilir."
+  },
+  {
+   "tur": "sekil_kusuru",
+   "onem": "dusuk",
+   "yer": "Güvercin yuvası ilkesi, Şekil 2",
+   "alinti": "Şekil 2 hem temel hem genelleştirilmiş biçimi gösteriyor.",
+   "sorun": "Vurgu, kutu 3'e düşen iki oku ayırmak için var; ama gri okların uçları da vurgu renginde olduğu için beş ok birden vurgulu görünüyor. Genelleştirilmiş biçim çizilmiyor, yalnız altta yazıyla duruyor.",
+   "kanit": "SVG: beş çizgi aynı ok ucunu (boun-a6-guvercin-ok) kullanıyor, ucun dolgusu var(--accent); çizgilerin üçü var(--text-muted), ikisi var(--accent).",
+   "oneri": "Gri çizgiler için ikinci bir ok ucu tanımla (dolgu var(--text-muted)). Şeklin altındaki genel biçim cümlesi metindekinden doğru; değiştirme, metni ona uydur. “Şekil 2'de beş nesne ve dört kutu var; hangi yolla dağıtırsan dağıt, bir kutuya en az iki nesne düşer” cümlesi göndermeyi iş yapan bir cümleye çevirir."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Binom katsayıları, 1. paragraf; ayrıca dört yer daha",
+   "alinti": "bu seçimi yapmanın yolu sayısı tam olarak C(n, k)'dir",
+   "sorun": "“Yolu sayısı” bozuk. Aynı türden başka yerler de var: sayılan şey bir ekip ve onun bir üyesi olduğu hâlde “üçlülerini” deniyor; “Doğum günü örneğinin kesin hâli de buradadır” henüz anlatılmamış bir örneğe gönderiyor; “bütün ikili çiftlerin sayısı” aynı şeyi iki kez söylüyor. Girişteki “kaç olasılık var?” aday sayısını kastediyor, sonda ise olasılık bambaşka bir şey. Harfler de kayıyor: seçilen sayı tabloda r, binomda k; aynı k güvercin yuvasında kutu sayısı oluyor.",
+   "kanit": "Metindeki yerler: Neden saymayı hatırlaman gerekiyor, 1. paragraf; Permütasyon ve kombinasyon, savunma paragrafı; Güvercin yuvası, doğum günü paragrafı; Sayma refleksi, C(n, 2) satırı. Sözleşme §2, tanımlı bir harfin yeni bir şey için kullanılmamasını istiyor.",
+   "oneri": "“Bu seçim C(n, k) yoldan yapılır.” · “bir ekip ile onun içinden bir sorumludan oluşan ikilileri sayar” · “Aynı ilke doğum günleri için de geçerlidir” · “bütün ikililerin sayısı” · girişte “kaç aday var?”. Harf değiştiği yerde yarım cümle yeter: binomda “seçilen sayıya burada k diyelim”, güvercin yuvasında “k bu kez kutu sayısı”. Böylece iki şekle dokunmak gerekmez."
+  }
+ ],
+ "hesaplar": [
+  {
+   "alinti": "36⁸ = 2.821.109.907.456'dır",
+   "yeniden": "26 + 10 = 36 karakter; 36**8 = 2.821.109.907.456.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "n adımın her birinde iki seçenek vardır, çarpma kuralıyla toplam 2ⁿ",
+   "yeniden": "n = 3 için alt kümeleri listeledim: 8 = 2³. Bit dizisi eşlemesi birebir örten.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "2'ye bölünenler: 100 / 2 = 50 tane. 3'e bölünenler: 100 / 3 oranının tam kısmı, yani 33 tane. 6'ya bölünenler: 100 / 6 oranının tam kısmı, yani 16 tane.",
+   "yeniden": "100//2 = 50, 100//3 = 33, 100//6 = 16.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Sonuç 50 + 33 − 16 = 67.",
+   "yeniden": "1'den 100'e tek tek denendi: 2'ye ya da 3'e bölünen 67 sayı var.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "sonuç 83 çıkardı ve 16 fazla olurdu",
+   "yeniden": "50 + 33 = 83; 83 − 67 = 16.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "2 ile 4 için aynı kısayol geçerli olmazdı.",
+   "yeniden": "Hem 2'ye hem 4'e bölünen 25 sayı var; 2 · 4 = 8'in katları 12 tane. Yargı doğru, doğru yol (en küçük ortak kat 4) yazılmamış.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "dört haneli PIN: 10⁴ = 10.000",
+   "yeniden": "10**4 = 10.000.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "sekiz koşucudan ilk üçü: 336",
+   "yeniden": "8 · 7 · 6 = 336; listeleyerek de 336.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "52 karttan beşli el: 2.598.960",
+   "yeniden": "C(52, 5) = 2.598.960.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Dördüncü kutu — sıra önemsiz, tekrar serbest — daha az sorulur ve C(n + r − 1, r) verir",
+   "yeniden": "Listeleyerek: n = 3, r = 2 → 6; n = 3, r = 5 → 21; n = 5, r = 12 → 1.820. Üçü de formülle aynı.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "C(10, 3) = 120 ekip, her ekipte 3 sorumlu adayı, toplam 120 · 3 = 360",
+   "yeniden": "C(10, 3) = 120; 120 · 3 = 360. Bütün (ekip, sorumlu) ikilileri listelenince de 360.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "10 · C(9, 2) = 10 · 36 = 360",
+   "yeniden": "C(9, 2) = 36; 10 · 36 = 360.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "C(n, k) = C(n − 1, k − 1) + C(n − 1, k).",
+   "yeniden": "n = 1 … 5 ve 1 ≤ k ≤ n − 1 için hepsi tuttu; k = 0 ve k = n için sağdaki tanımsız terimi 0 saymak gerekiyor.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "k sıfırdan n'ye kadar C(n, k) toplamı 2ⁿ'dir",
+   "yeniden": "n = 0 … 6 satır toplamları 1, 2, 4, 8, 16, 32, 64.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "100 / 12 oranının üst tam sayısı dokuzdur",
+   "yeniden": "100/12 = 8,33…, üst tam sayısı 9. Denetim: 12 · 8 = 96 < 100.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "yılın 365 gününü kutu sayarsak, 366 kişilik bir grupta en az iki kişinin doğum günü aynı olmak zorundadır",
+   "yeniden": "365 kutu varsayımıyla 366 > 365, doğru. 29 Şubat sayılırsa 366 kutu olur ve 367 kişi gerekir.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Güvercin yuvası \"366 kişide çakışma kesindir\" der.",
+   "yeniden": "Burada 365 gün varsayımı yok. 366 olası doğum gününde 366 kişinin hepsi farklı olabilir; kesinlik 367'de başlar.",
+   "sonuc": "yanlis"
+  },
+  {
+   "alinti": "1 + 2 + 4 + ⋯ + 2ⁿ⁻¹ = 2ⁿ − 1'dir",
+   "yeniden": "n = 1, 2, 3, 8, 10 için tuttu (1, 3, 7, 255, 1.023); boş dizi de sayılıyor.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "bin elemanlı bir dizide 499.500 karşılaştırma eder",
+   "yeniden": "C(1000, 2) = 1000 · 999 / 2 = 499.500.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Otuz elemanda bir milyarın üzerine çıkar",
+   "yeniden": "2³⁰ = 1.073.741.824.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "On elemanda 3.628.800 eder",
+   "yeniden": "10! = 3.628.800.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "iki kişinin doğum gününün çakışma olasılığı yaklaşık 1 − 1/e ≈ 0,632 olur",
+   "yeniden": "1 − 1/e = 0,63212.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "d = 365 için bu, kabaca 27 kişi demektir",
+   "yeniden": "√(2 · 365) = √730 = 27,02.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "(365 · 364 ⋯ 339) / 365²⁷ ≈ 0,373",
+   "yeniden": "365 − 339 + 1 = 27 çarpan; oran 0,37314.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "1 − 0,373 ≈ 0,627 buldum",
+   "yeniden": "1 − 0,37314 = 0,62686.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "dört basamakta 0,6269",
+   "yeniden": "0,62686 → 0,6269. MIT'nin 0,626'sı yuvarlama değil, kesme.",
+   "sonuc": "dogru"
+  }
+ ],
+ "iddialar": [
+  {
+   "alinti": "Sayma soruları mülakat formatına uygun küçük problemlerdir",
+   "kaynak": "https://cmpe.bogazici.edu.tr/graduate/ms-program/",
+   "durum": "eskimis",
+   "bulgu": "“Entrance” bölümü bütün adaylardan yazılı bilimsel sınav istiyor: 12 soru, 3'ü zorunlu, toplam 6'sı çözülüyor. Sözlüden söz etmiyor. Bakıldığı tarih: 23 Aralık 2026."
+  },
+  {
+   "alinti": "çünkü on dakikaya sığar ve düşünme biçimini açığa çıkarır",
+   "kaynak": "https://adaylar.bogazici.edu.tr/tr-TR/Sayfa/Basvuru/Lisansustu/Bilgisayar_Muhendisligi",
+   "durum": "eskimis",
+   "bulgu": "Bilgisayar Mühendisliği tezli yüksek lisans: yazılı sınav 25 Aralık 2026, 09.00–12.00. Sözlü yalnız doktora satırında (28 Aralık 2026). Soru başına süre ilan edilmemiş; eşit bölünürse 30 dakika. Bakıldığı tarih: 23 Aralık 2026."
+  },
+  {
+   "alinti": "Bir seçim art arda bağımsız adımlarla yapılıyorsa, toplam seçenek sayısı adımların seçenek sayılarının çarpımıdır.",
+   "kaynak": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf",
+   "durum": "yanlis",
+   "bulgu": "14.3, s. 555–556: girdiler birbirine bağlıyken düz çarpım kuralının doğrudan uygulanmadığı, bunun yerine Rule 14.3.1 (Generalized Product Rule) kullanıldığı yazıyor; istenen, her önceki dizi için aynı sayıda sonraki girdi. Bağımsızlık yeterli ama gerekli değil. Bakıldığı tarih: 23 Aralık 2026."
+  },
+  {
+   "alinti": "Bu teknik ders kitaplarında bir şeyi başka bir şeyi sayarak saymak diye geçer",
+   "kaynak": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf",
+   "durum": "dogrulanamadi",
+   "bulgu": "Yalnız bu kaynakta, 14.1'in başlığı olarak var (s. 551). Aynı sayfalarda kuralın yaygın adı Bijection Rule diye veriliyor. Çoğul “ders kitapları” için ikinci bir kaynak bulunmadı."
+  },
+  {
+   "alinti": "tekli toplamlardan ikili kesişimler çıkarılır ve üçlü kesişim geri eklenir",
+   "kaynak": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "14.9.2, s. 582–583: üç kümede de olan eleman üç kez sayılıyor, üç kez çıkarılıyor, bir kez ekleniyor. Yazının sonraki cümlesindeki gerekçe bunu söylemiyor."
+  },
+  {
+   "alinti": "Dördüncü kutu — sıra önemsiz, tekrar serbest — daha az sorulur ve C(n + r − 1, r) verir",
+   "kaynak": "https://www.math.uh.edu/~irina/MATH3336/3336Notes/3336S65.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "Rosen 6.5'e dayanan ders notu aynı formülü veriyor. “Daha az sorulur” kısmı doğrulanamadı: bölüm örnek soru yayımlamıyor. Bakıldığı tarih: 23 Aralık 2026."
+  },
+  {
+   "alinti": "N nesne k kutuya konursa, en az bir kutuda N / k oranının üst tam sayısı kadar nesne bulunur.",
+   "kaynak": "https://www.math.uh.edu/~irina/MATH3336/3336Notes/3336S62.pdf",
+   "durum": "yanlis",
+   "bulgu": "Rosen 6.2'ye dayanan ders notunda “at least” iki kez geçiyor: en az bir kutuda, en az o kadar nesne. Yazıda ikincisi düşmüş. Bakıldığı tarih: 23 Aralık 2026."
+  },
+  {
+   "alinti": "Güvercin yuvası \"366 kişide çakışma kesindir\" der.",
+   "kaynak": "https://web.stanford.edu/class/archive/cs/cs103/cs103.1264/lectures/11/Lecture%20Slides.pdf",
+   "durum": "yanlis",
+   "bulgu": "Yansılar kesinliği 367 kişi ve 366 olası doğum günüyle veriyor. Bakıldığı tarih: 23 Aralık 2026."
+  },
+  {
+   "alinti": "Anahtar uzayı kova sayısından büyük olduğu sürece hiçbir hash fonksiyonu birebir olamaz.",
+   "kaynak": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/ce9e94705b914598ce78a00a70a1f734_MIT6_006S20_lec4.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "Lecture 4, “Hashing” bölümü aynı sonucu güvercin yuvasıyla veriyor ve çakışan bir anahtar çiftinin hep bulunduğunu ekliyor. Saklanan anahtarların çakışacağını söylemiyor. Bakıldığı tarih: 23 Aralık 2026."
+  },
+  {
+   "alinti": "Kayıpsız bir sıkıştırıcı farklı girdileri farklı çıktılara götürmek zorunda olduğuna göre, 2ⁿ diziyi 2ⁿ − 1 hedefe birebir yerleştiremez.",
+   "kaynak": "kendi hesabım (Python; bütün dizileri n = 3 için listeleme, zlib denemesi)",
+   "durum": "dogrulandi",
+   "bulgu": "8 dizi, üçten kısa 7 dizi. Hiçbir diziyi uzatmayan birebir dönüşümlerin hiçbirini kısaltmadığı da uzunluğu en çok 2 olan 7 dizide tek tek denendi. Kaynakçada bu paragraf için kaynak gösterilmemiş; sayım kendi başına yeterli."
+  },
+  {
+   "alinti": "karşılaştırmalı sıralamanın n! olası çıktı sıralamasını ayırt etmek zorunda olması",
+   "kaynak": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/78a3c3444de1ff837f81e52991c24a86_MIT6_006S20_lec5.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "Lecture 5: sıralamada olası çıktı sayısı n!, karar ağacının yüksekliği en az log(n!). Bakıldığı tarih: 23 Aralık 2026."
+  },
+  {
+   "alinti": "MIT ders notlarındaki biçimiyle, yılda d gün varsa ve odada yaklaşık 2d sayısının karekökü kadar kişi varsa",
+   "kaynak": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "16.4, s. 684–685, The Birthday Principle: aynı kural. Kaynak eşit olasılık ve bağımsızlık varsayımını açıkça yazıyor; yazı bunu düşürmüş."
+  },
+  {
+   "alinti": "MIT notları aynı olasılığı yaklaşık 0,626 diye verir",
+   "kaynak": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "16.4, s. 685: 27 kişi için “about 0.626”. Tam değer 0,62686."
+  },
+  {
+   "alinti": "Rosen, K. H. Discrete Mathematics and Its Applications, 6.1–6.4 bölümleri",
+   "kaynak": "https://highered.mheducation.com/sites/0072880082/information_center_view0/table_of_contents.html",
+   "durum": "dogrulandi",
+   "bulgu": "8. baskıda tutuyor (yayıncının ek örnekleri 6.1–6.6 başlıklarını veriyor). İzlencenin kullandığı 6. baskıda (2007) aynı numaralar olasılık bölümü; sayma 5.1–5.5. Yazı baskıyı söylemiyor. Kitabın içi açık erişimde olmadığından yalnız başlıklar doğrulandı."
+  },
+  {
+   "alinti": "14. bölüm (Cardinality Rules; güvercin yuvası 14.8, içerme-dışarma 14.9) ve 16.4 (The Birthday Principle)",
+   "kaynak": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "18 Mayıs 2015 sürümünün içindekilerinde üç numara da aynı. 14.3, 14.4 ve 14.10 da kullanılıyor, eklenebilir."
+  },
+  {
+   "alinti": "CMPE220 — Discrete Computational Structures",
+   "kaynak": "https://cmpe.bogazici.edu.tr/courses/cmpe220/",
+   "durum": "dogrulandi",
+   "bulgu": "Sayfa açılıyor, ad doğru; ama ders tanımında sayma ya da kombinatorik geçmiyor. Konu, sınav sayfasının bağladığı izlencede (ais/course/1172, durumu taslak) 7. haftada. Bakıldığı tarih: 23 Aralık 2026."
+  }
+ ],
+ "kaliplar": [
+  {
+   "tur": "giris_hatirlatmasi",
+   "yer": "Neden saymayı hatırlaman gerekiyor, 2. paragraf",
+   "alinti": "Önceki makalede kurduğumuz fonksiyon dili burada doğrudan işe yarayacak.",
+   "karar": "çıksın; paragrafın ikinci cümlesi “Eşleyerek sayma” bölümüne taşınsın",
+   "neden": "Hatırlatmanın içeriği (kümeyi daha kolay bir kümeyle eşle ve onu say) iki bölüm sonra aynen anlatılıyor. Yazı doğrudan bir soruyla açılabilir: otuz elemanlı bir kümenin bütün alt kümelerini denemek kaç adım eder ve bunu tek tek yazmadan nereden biliyorsun?"
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Neden saymayı hatırlaman gerekiyor, 1. paragrafın sonu",
+   "alinti": "Bu makale, o soruların hepsine aynı küçük araç setiyle cevap vermeyi kuruyor.",
+   "karar": "çıksın",
+   "neden": "Metnin ne yapacağını anlatıyor. Üstündeki üç soru zaten merakı kuruyor; ilk araçla devam etmek yeterli."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Güvercin yuvası ilkesi, hash paragrafının sonu",
+   "alinti": "Bu, ileride hash tablolarını işlediğimiz makalenin başlangıç cümlesi olacak.",
+   "karar": "çıksın",
+   "neden": "Okura bilgi vermiyor; korunması gereken, önündeki soru cümlesi. BOUN 14 bu yer için “bir söz vermiştik” ve “Bu makale o sözü ödüyor” diyor: cümle çıkınca orada “sormuştuk” demek yeter (ana oturuma not)."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Güvercin yuvası ilkesi, uygulamaların önü",
+   "alinti": "İki mühendislik sonucu bu ilkeden doğrudan çıkar.",
+   "karar": "çıksın",
+   "neden": "Hemen ardından gelen iki kalın başlık aynı işi görüyor."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "İki temel kural, son paragraf",
+   "alinti": "Önceki makaledeki güç kümesi sonucunu şimdi ispatlayabiliriz.",
+   "karar": "kısalsın ve “Eşleyerek sayma” bölümünün ilk cümlesi olsun",
+   "neden": "Kümeler makalesi aynı sonucu aynı “içeride mi, dışarıda mı” gerekçesiyle ve “neden en az 2ⁿ aday incelediğini de açıklar” cümlesiyle vermişti. Yeni olan tek şey bit dizisiyle kurulan eşleme. Öneri: “2ⁿ alt küme olduğunu kümeler makalesinde her eleman için ‘içeride mi?’ diye sorarak bulmuştuk; çarpma kuralı bu sorunun adıdır.”"
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Permütasyon ve kombinasyon, türetimden sonraki paragraf",
+   "alinti": "Bu türetme, formülü ezberlemek yerine yeniden üretebilmeni sağlar; mülakatta formülü unutmak sorun değildir, türetememek sorundur.",
+   "karar": "çıksın",
+   "neden": "Türetim hemen üstünde duruyor ve kendi işini görüyor; bu paragraf onu övüyor. Sözleşmenin kalıp yasağındaki “ezberlemekten güçlü bir sinyaldir” kapanışının bir türü."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Sayma refleksi, ilk cümle",
+   "alinti": "Üç sayı, algoritma analizinde tekrar tekrar karşına çıkar ve hepsi bu makalenin araçlarından gelir.",
+   "karar": "kısalsın",
+   "neden": "Üç büyüklük tek tabloya inince cümlenin işi kalmıyor. Yerine tablonun sorusu: “Bütün ikilileri, bütün alt kümeleri ya da bütün sıralamaları denersen kaç adım eder?”"
+  },
+  {
+   "tur": "kutu",
+   "yer": "Permütasyon ve kombinasyon, Sesli anlat",
+   "alinti": "Permütasyon ile kombinasyon arasındaki farkı ve birinden diğerine nasıl geçildiğini altmış saniyede anlat.",
+   "karar": "çıksın; yalnız koşucu ile takım karşılaştırması anlatının içine taşınsın",
+   "neden": "Omurga, kutunun üstündeki iki paragrafın aynısı. Yeni olan tek parça iyi: sekiz koşucudan ilk üçü sıralı, sekiz koşucudan takıma üç kişi sırasız. Bu karşıtlık iki tanımın arasında dursa bölme kuralının neden gerektiğini gösterir."
+  },
+  {
+   "tur": "kutu",
+   "yer": "Güvercin yuvası ilkesi, Sesli anlat",
+   "alinti": "Güvercin yuvası ilkesini bir sistem tasarımı kararıyla bağla ve doksan saniyede anlat.",
+   "karar": "çıksın; koşul cümlesi hash paragrafına taşınsın",
+   "neden": "Kutunun çoğu üstteki paragrafların tekrarı, ama tek doğru koşul burada: hangi anahtarların geleceğini önceden bilmediğimiz için çakışmayı dışlayamayız. Zincirleme, açık adresleme ve yük faktörü hash makalesinin konusu; burada açıklanmadan sayılıyorlar."
+  },
+  {
+   "tur": "yapay_merak",
+   "yer": "Güvercin yuvası ilkesi, doğum günü paragrafının sonu",
+   "alinti": "ayrımı aklında tut, birazdan buna döneceğiz.",
+   "karar": "çıksın; olasılık paragrafı bu örneğin hemen altına taşınsın",
+   "neden": "Ayrım aynı örneğin iki yüzü. İki bölüm araya girince okur örneği yeniden hatırlamak zorunda kalıyor; yan yana dururlarsa söz vermeye gerek kalmaz."
+  },
+  {
+   "tur": "sirada_ne_var",
+   "yer": "Sırada ne var",
+   "alinti": "Buraya kadar mantık, ispat, tümevarım, nesne dili ve sayma ile mülakatın matematiksel zeminini kurduk.",
+   "karar": "çıksın ya da tek cümleye insin",
+   "neden": "Paragraf serinin planını ve sonraki yazının içindekileri sıralıyor. Bağ gerekiyorsa bu yazının kendi aracından kurulsun ve cevabı vermesin: “Aynı kümeyi iki yoldan saymak, sıradaki yazıda grafların ilk teoremini verecek.”"
+  }
+ ],
+ "sekiller": [
+  {
+   "ad": "pascal-ucgeni-ve-ozdeslik.svg",
+   "ogrettigi": "Üçgende 4 ile 6'nın 10'u vermesi, yani C(5, 2) = C(4, 1) + C(4, 2); sağda bunun nedeni: bir elemanı sabitle, alt kümeler onu içerenler ve içermeyenler diye ikiye ayrılır.",
+   "kusur": "Satır ve sıra numarası yok, vurgulanan sayının neden C(5, 2) olduğu şekilden okunmuyor. Alt yazıdaki “her sayı” kenardaki 1'ler için yanlış. Metinle öteki sayılar uyuşuyor."
+  },
+  {
+   "ad": "guvercin-yuvasi-ilkesi.svg",
+   "ogrettigi": "Beş nesne dört kutuya dağıtılınca bir kutuya en az iki nesnenin düşmesi; altında genelleştirilmiş biçim ve yüz kişi, on iki ay örneği.",
+   "kusur": "Gri okların uçları da vurgu renginde, vurgu dağılıyor. Genelleştirilmiş biçim yalnız yazıyla veriliyor. Alt yazıdaki “en az N/k üst tam sayısı kadar” doğru; metindeki cümle eksik."
+  }
+ ],
+ "iyi_calisan": [
+  "Ekip ve sorumlu problemi: aynı 360'a iki yoldan varılıyor (120 · 3 ve 10 · 36). Yazının en iyi örneği; çarpma, kombinasyon ve denetim aynı üç satırda buluşuyor.",
+  "Kombinasyonun r!'e bölerek türetilmesi: formül önce sayımdan çıkıyor, sonra yazılıyor. Yalnız koşulu eklenmeli.",
+  "“Yukarıdaki argümanın gizli adımı” geçişi: 2ⁿ hesabının altında bir eşleme durduğunu göstermesi, eşleme kuralını gerekli kılıyor.",
+  "Eşleyerek sayma bölümünün sorusu: “Bu nesneleri, saymayı bildiğim hangi nesnelerle birebir eşleyebilirim?” Tıkanan okura gerçekten yapacak bir şey veriyor.",
+  "1–100 problemi: kesişim çıkarılmazsa sonucun tam 16 fazla çıkacağını söylemesi, hatanın boyunu da öğretiyor (83 ve 67).",
+  "Pascal özdeşliğinin “bir elemanı sabitle” ispatı kısa ve eksiksiz; iki durumun ayrık olduğu ve hepsini kapsadığı söyleniyor, toplama kuralına bağlanıyor.",
+  "Satır toplamının 2ⁿ olması, alt kümeleri iki yoldan sayarak açıklanıyor; ayrı bir hesap istemiyor.",
+  "Binom adının nedeni (n parantezin k tanesinden y seçmek) bir cümlede veriliyor ve doğru.",
+  "Sıkıştırma sayımı doğru ve kısa: 2ⁿ girdi, 2ⁿ − 1 hedef. Yalnız sonucu güçlendirilmeli.",
+  "Hash paragrafının soruyu değiştirmesi: “çakışma olunca ne yapıyoruz ve maliyeti ne?” İki yazı onu alıntılıyor, sözü bozulmamalı.",
+  "Üç tipik hatanın her birinin ne kadar ve neden yanlış sayı verdiğini söylemesi (örtüşen durumları toplamak, r! kat fazla bulmak, değişen seçenek sayısı).",
+  "Kesinlik ile olasılığı ayırma isteği doğru; ilkenin ne söyleyip ne söylemediği yazının en önemli sınırı. Yalnız cümlesi yanlış yere kurulmuş.",
+  "Aritmetik: yazıdaki bütün sayılar yeniden hesaplandı, yanlış hesap yok."
+ ],
+ "ozet_notu": {
+  "cekirdek": [
+   "Açılış fikri: sayacağın şeyi, tek tek yazmadan sayabileceğin seçimlere çevirirsin. Bunun için önce neyi ayrı saydığını söylemen gerekir: sıra değişince yeni bir sonuç oluyor mu, aynı nesne iki kez seçilebiliyor mu?",
+   "Çarpma ve toplama, koşullarıyla: her adımda önceki seçimler ne olursa olsun aynı sayıda seçenek kalıyorsa çarp; durumlar örtüşmüyorsa topla. Örtüşüyorlarsa iki kez saydığını bir kez çıkar.",
+   "Sıralıdan sırasıza geçiş: üç kişilik her ekip sıralı listede tam 3! = 6 kez geçer, bu yüzden altıya bölersin. Bölme yalnız her nesne eşit sayıda tekrarlandığında geçer. Aynı yoldan bütün ikililerin sayısı n(n − 1)/2 çıkar; graf ve karmaşıklık özetleri bu formülü kullanıyor.",
+   "Eşleme: her alt küme, her eleman için “içeride mi?” sorusunun cevaplarından oluşan bir 0–1 dizisidir; dizileri saymak yeter, 2ⁿ.",
+   "İki yoldan sayma: aynı kümeyi iki ayrı sırayla sayarsın. Sonuçlar tutmazsa bir yerde yanıldın; iki ifade aynı kümeyi sayıyorsa eşit olmak zorundadır. Bu ad ve teknik graf yazısında gerekiyor.",
+   "Güvercin yuvası ve nedeni: her kutuda en çok bir nesne olsaydı nesne sayısı kutu sayısını geçemezdi. Yüz kişi, on iki ay: aylara en çok sekizer kişi düşseydi 96 kişi olurdu, demek ki bir ayda en az dokuz kişi var. İlke böyle bir kutu olduğunu söyler, hangisi olduğunu söylemez. Kullanırken asıl iş, neyi nesne neyi kutu sayacağını seçmektir.",
+   "Hash'e uygulaması, koşuluyla: olası anahtar sayısı kova sayısından fazlaysa aynı kovaya düşen iki anahtar mutlaka vardır; tablonda çakışmanın kesin olması içinse kovadan çok anahtar saklaman gerekir.",
+   "Zorunlu olmak ile olası olmak ayrı: 367 kişide ortak bir doğum günü kesindir; daha küçük bir grupta ilke susar, soru olasılığa döner.",
+   "Büyüme: on elemanın 45 ikilisi, 1.024 alt kümesi, 3.628.800 sıralaması var. Bu sayılar hepsini tek tek denemenin bedelidir, problemin zorluğu değil. n! adı ve anlamı hash, sıralama ve asimptotik analiz özetlerinde geçecek."
+  ],
+  "ornek": "On kişiden üç kişilik bir ekip kurup içlerinden birini sorumlu seçmek. Sırayla seçersen 10 · 9 · 8 = 720 liste çıkar; her ekip bu listede altı kez geçtiği için 120 ekip vardır, her ekipten üç kişi sorumlu olabilir: 360. Ters yönden say: önce sorumlu, 10 yol; kim olursa olsun kalan dokuz kişiden iki üye, 36 yol; yine 360. Tek örnek çarpma kuralını, seçeneklerin değişip sayısının değişmemesini, eşit tekrar yüzünden bölmeyi ve iki yoldan denetlemeyi birlikte gösteriyor. Güvercin yuvası için yüz kişi ve on iki ay bir cümleyle yeter; sıkıştırma örneği özete girmese de fikir ayakta kalır.",
+  "sinir": "Kalan seçenek sayısı önceki seçime göre değişiyorsa çarpamazsın: ikinci rakamı birinciden büyük iki rakamlı dizilerde 9, 8, …, 0 seçenek kalır, sonuç 45'tir. Nesneler eşit sayıda tekrarlanmadıysa bölemezsin. Küçük bir değerde tutması formülü ispatlamaz, yalnız yanlışını yakalar; iki yolda da soruyu aynı yanlış anladıysan sonuçlar yine uyuşur. Nesne sayısı kutu sayısını aşmıyorsa güvercin yuvası hiçbir şey söylemez.",
+  "sonrakine_birak": "BOUN 7: derecelerin toplamının kenar sayısının iki katı olması ve yedi kişinin üçer arkadaşı problemi; özet yalnız iki yoldan saymanın orada işe yarayacağını sezdirebilir. BOUN 14: çakışma olunca ne yapıldığı (zincirleme, açık adresleme) ve hepsi aynı kovaya düşen anahtar kümesi. BOUN 15 ve 24: n! olası sonuçtan sıralama için n log n alt sınırı. BOUN 36: 23 ve 27 kişinin neden yettiği, √(2d) kuralı ve çift sayısı."
+ },
+ "engeller": [
+  "Rosen'in kitabı açık erişimde değil: baskılara göre bölüm numaraları yayıncının içindekiler ve ek örnek dosyalarından doğrulandı, bölümlerin içi okunmadı.",
+  "GNU gperf el kitabı 403 verdi, aşılmaya çalışılmadı; bilinen anahtar kümesinde çakışmasız hash bilgisi MIT 6.046J 8. ders notundan alındı.",
+  "Bölüm örnek sınav sorusu yayımlamıyor; “en sık yapılan hata”, “daha az sorulur” gibi sıklık sözleri bu yüzden doğrulanamadı.",
+  "CMPE220 izlencesi kayıt sisteminde “taslak” durumunda; haftalık plan değişebilir."
+ ]
+}

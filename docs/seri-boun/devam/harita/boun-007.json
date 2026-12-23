@@ -1,0 +1,856 @@
+{
+ "seri": "boun",
+ "sira": 7,
+ "slug": "graflar-ve-agaclar-tanimlar-ve-ilk-ispatlar",
+ "fikir": "n düğümü bir arada tutan en az kenarlı graf ağaçtır: tam n − 1 kenarı, her ikili arasında tek yolu vardır; bunlar çizime bakarak değil, kenarların uçlarını sayarak ve ağacı her seferinde bir yaprak küçülterek kanıtlanır.",
+ "gecersiz_kilan": "Kenarlar yönlüyse ya da aynı ikili arasında birden çok kenara izin varsa bu tanımlar ve denklikler aynen geçmez; basit ve yönsüz grafta da yalnız n − 1 kenar ağaç olmaya, çift çıkan derece toplamı da böyle bir grafın var olduğunu söylemeye yetmez.",
+ "soru": "n düğümü birbirine bağlamak için en az kaç kenar gerekir ve elindeki grafın ağaç olduğunu neyi göstererek kanıtlarsın?",
+ "cevap": "En az n − 1 kenar gerekir; bunu tam n − 1 kenarla yapan bağlı graf ağaçtır. Elindeki grafın ağaç olduğunu ya bağlı ve döngüsüz ya bağlı ve n − 1 kenarlı olduğunu ya da her ikili arasında tek yol bulunduğunu göstererek kanıtlarsın; yalnız kenar saymak yetmez.",
+ "terimler": [
+  {
+   "terim": "düğüm (vertex, node) ve kenar (edge)",
+   "is": "Nesneleri ve aralarındaki ikili ilişkiyi taşır. Grafın bütün bilgisi bu iki kümededir, çizimin biçiminde değil.",
+   "kritik": true
+  },
+  {
+   "terim": "basit graf (simple graph)",
+   "is": "Kendine dönen kenarı ve aynı ikili arasındaki ikinci kenarı dışarıda bırakır; bu yazıdaki bütün teoremler bu varsayımla kurulur.",
+   "kritik": true
+  },
+  {
+   "terim": "uç (endpoint) ve komşu (adjacent)",
+   "is": "Uç, bir kenarın değdiği iki düğümden her biridir; el sıkışma ispatında sayılan şey budur. Komşu, aynı kenarı paylaşan düğümdür ve 16. yazının temel sözcüğüdür.",
+   "kritik": true
+  },
+  {
+   "terim": "derece (degree)",
+   "is": "Bir düğüme değen kenarları sayar; bütün düğümlerde toplanınca kenar sayısını ele verir.",
+   "kritik": true
+  },
+  {
+   "terim": "ilmek (self-loop) ve çoklu graf (multigraph)",
+   "is": "Basit grafın yasakladığı iki durumun adıdır. Sonraki yazılarda hiç geçmiyorlar.",
+   "kritik": false
+  },
+  {
+   "terim": "yönlü graf (directed graph, digraph)",
+   "is": "Kenarı sıralı ikili yapar; bağımlılık gibi tek yönlü ilişkileri taşır. Bu yazıda kullanılmıyor, işini 16. yazıda görüyor.",
+   "kritik": false
+  },
+  {
+   "terim": "tam graf Kₙ ve döngü grafı Cₙ",
+   "is": "Her ikilinin bağlı olduğu graf ile tek halkadan oluşan grafın adı. Hızlı örnek kaynağıdır; sonraki yazılarda bu adlarla geçmiyorlar.",
+   "kritik": false
+  },
+  {
+   "terim": "el sıkışma lemması (handshaking lemma)",
+   "is": "Derece toplamını kenar sayısının iki katına bağlar; bir derece listesinin imkânsız olduğunu tek satırda gösterir.",
+   "kritik": true
+  },
+  {
+   "terim": "yürüyüş (walk)",
+   "is": "Düğüm ve kenar tekrarına izin veren dolaşmadır; iki yolu uç uca eklerken gerekir.",
+   "kritik": false
+  },
+  {
+   "terim": "yol (path)",
+   "is": "Hiçbir düğümü iki kez kullanmayan yürüyüştür; bu yüzden sonlu grafta en uzunu vardır ve yaprak ispatı ona dayanır.",
+   "kritik": true
+  },
+  {
+   "terim": "döngü (cycle)",
+   "is": "Fazlalığın göstergesidir: üzerindeki bir kenar silinse de graf bağlı kalır.",
+   "kritik": true
+  },
+  {
+   "terim": "bağlı (connected) ve bağlı bileşen (connected component)",
+   "is": "Birbirine ulaşabilen düğümleri aynı parçaya koyar; bileşen sayısı grafın kaç adaya bölündüğünü söyler.",
+   "kritik": true
+  },
+  {
+   "terim": "ağaç (tree) ve orman (forest)",
+   "is": "Ağaç, bağlı ve döngüsüz graftır: herkese ulaşır, yedek kenarı yoktur. Orman, her parçası ağaç olan döngüsüz graftır ve sonraki yazılarda bu adla geçmiyor.",
+   "kritik": true
+  },
+  {
+   "terim": "yaprak (leaf)",
+   "is": "Burada derecesi 1 olan düğümdür; silinince kalan yine ağaç olduğu için tümevarımı yürütür.",
+   "kritik": true
+  },
+  {
+   "terim": "kapsayan ağaç (spanning tree)",
+   "is": "Bağlı bir grafın bütün düğümlerini en az kenarla bir arada tutan iskeletidir; 23. yazı bunların en ucuzunu arar.",
+   "kritik": true
+  },
+  {
+   "terim": "ekstremal argüman (extremal argument)",
+   "is": "En uzun ya da en kısa nesneyi seçip onun uçta olmasından çelişki çıkarır; 20 ve 21. yazılar bu adla geri dönüyor.",
+   "kritik": true
+  },
+  {
+   "terim": "minimum kapsayan ağaç (minimum spanning tree)",
+   "is": "Kenarların bedeli varken en ucuz kapsayan ağaç sorusunun adıdır; çözümü 23. yazıda.",
+   "kritik": false
+  }
+ ],
+ "dayandigi_terimler": [
+  {
+   "terim": "bağıntı, simetrik bağıntı",
+   "nerede": "BOUN 5"
+  },
+  {
+   "terim": "yansımalı ve yansımasız",
+   "nerede": "BOUN 5 (yansımasız yalnız kesin kısmi sıra anlatılırken açılıyor; burada parantezle hatırlatılıyor)"
+  },
+  {
+   "terim": "denklik bağıntısı ve parçalanış",
+   "nerede": "BOUN 5"
+  },
+  {
+   "terim": "C(n, 2), ikili çiftlerin sayısı",
+   "nerede": "BOUN 6"
+  },
+  {
+   "terim": "aynı koleksiyonu iki yoldan sayma",
+   "nerede": "BOUN 6"
+  },
+  {
+   "terim": "teorem, lemma, sonuç (corollary)",
+   "nerede": "BOUN 3"
+  },
+  {
+   "terim": "çelişkiyle ispat, karşı örnek, tanık",
+   "nerede": "BOUN 3"
+  },
+  {
+   "terim": "tümevarım, taban durumu, tümevarım hipotezi",
+   "nerede": "BOUN 4"
+  },
+  {
+   "terim": "özyinelemeli tanım ve yapısal tümevarım",
+   "nerede": "BOUN 4"
+  },
+  {
+   "terim": "iyi sıralama, en küçük karşı örnek",
+   "nerede": "BOUN 4"
+  },
+  {
+   "terim": "|E|, kümenin eleman sayısı",
+   "nerede": "BOUN 5"
+  },
+  {
+   "terim": "alt graf (subgraph)",
+   "nerede": "acilmamis"
+  },
+  {
+   "terim": "parite",
+   "nerede": "acilmamis (bütün seride yalnız bu yazıda geçiyor)"
+  },
+  {
+   "terim": "arama algoritmasının çıktısı",
+   "nerede": "acilmamis (BOUN 16'da açılıyor)"
+  },
+  {
+   "terim": "kenar ağırlığı",
+   "nerede": "acilmamis (BOUN 23'te açılıyor)"
+  },
+  {
+   "terim": "kök, ebeveyn, çocuk",
+   "nerede": "acilmamis (bu sözcükler metinde yok ama verilen ağaç örneklerinin hepsi köklü; BOUN 11'de açılıyor)"
+  },
+  {
+   "terim": "kilitlenme tespiti, sorgu planı, heap, sözdizim ağacı, karar ağacı",
+   "nerede": "acilmamis (örnek diye yalnız adları geçiyor; heap 13'te, karar ağacı 14'te, kilitlenme 31'de açılıyor)"
+  }
+ ],
+ "gonderme_yapanlar": [
+  {
+   "yazi": "BOUN 4 (Tümevarım ve Özyineleme)",
+   "ne_ariyor": "Ağacın kenar sayısının, bir yaprağı silip hipotezi kalan küçük ağaca uygulayarak ispatlanması; bunun yapısal tümevarımın yakın akrabası olması; ağaç karakterizasyonları",
+   "korunacak_yer": "“Ağacın kenar sayısı: yapısal tümevarım” bölümündeki ispat ve “Ağaçlar ve yapraklar” bölümündeki “yakın akrabasıdır” paragrafı. Bileşen sayımı eklenirse bu ispatın yerine geçmemeli."
+  },
+  {
+   "yazi": "BOUN 6 (Sayma)",
+   "ne_ariyor": "Derece, yol ve bağlılık tanımları; el sıkışma lemmasının sayma refleksiyle ispatı; ağaç karakterizasyonları",
+   "korunacak_yer": "“El sıkışma lemması” bölümünde uçları iki yoldan sayan ispat"
+  },
+  {
+   "yazi": "BOUN 11 (Ağaçlar ve İkili Arama Ağaçları)",
+   "ne_ariyor": "Ağacın “bağlı ve döngüsüz bir graf” diye tanımlanmış, n − 1 kenarının tümevarımla ispatlanmış olması. O yazı üstüne kökü ekliyor ve yaprağı “çocuğu olmayan düğüm” diye yeniden tanımlıyor.",
+   "korunacak_yer": "“Ağaçlar ve yapraklar” bölümündeki tanım; “Ağacın kenar sayısı” teoremi"
+  },
+  {
+   "yazi": "BOUN 15 (Sıralama)",
+   "ne_ariyor": "Kapanışında grafın tanımını, el sıkışma lemmasının ispatını ve ağaç karakterizasyonlarını hatırlatıyor",
+   "korunacak_yer": "Üçünün de bu yazıda durması yeter"
+  },
+  {
+   "yazi": "BOUN 16 (Graf Temsilleri, BFS ve DFS)",
+   "ne_ariyor": "El sıkışma lemması (komşuluk listelerinin toplam uzunluğu 2·|E|); “ağacın üç denk karakterizasyonu”; bağlılığın denklik bağıntısı, bileşenlerin de onun parçaları olması",
+   "korunacak_yer": "El sıkışma lemması; “Yürüyüş, yol, döngü, bağlılık” bölümünün son paragrafı; “Üç denk karakterizasyon” başlığı ve (1)–(3) numaraları"
+  },
+  {
+   "yazi": "BOUN 20 ve 21 (Böl ve Yönet; Açgözlü Algoritmalar)",
+   "ne_ariyor": "Ekstremal argümanın bu yazıda bu adla tanıtılmış olması",
+   "korunacak_yer": "En uzun yol ispatının ardındaki, argümana adını veren paragraf"
+  },
+  {
+   "yazi": "BOUN 23 (MST ve En Kısa Yollar)",
+   "ne_ariyor": "Kapsayan ağacın varlığı, n − 1 kenar, ağaçta iki düğüm arasındaki tek yol ve el sıkışma lemması. Bir kenarı çıkarınca ağacın ikiye ayrıldığını ve yerine başkasını koyunca yine ağaç olduğunu da kullanıyor; bu ikisi burada yok.",
+   "korunacak_yer": "“Kapsayan ağaç” bölümündeki varlık ispatı ve alt sınır; “Üç denk karakterizasyon” (3)"
+  },
+  {
+   "yazi": "BOUN 39 (Veritabanları)",
+   "ne_ariyor": "“Graflar makalesindeki derece bir düğümün komşu sayısıydı” diyerek tablonun derecesinden ayırıyor",
+   "korunacak_yer": "Derece tanımı. Tanım “ona değen kenarların sayısı” diyor; “basit grafta bu, komşu sayısıdır” yan cümlesi eklenirse gönderme tam oturur."
+  },
+  {
+   "yazi": "BOUN 41 (Kapanış)",
+   "ne_ariyor": "Adını vermeden: yönsüz grafta tek bir bağlılık kavramı olması ve bunun denklik bağıntısı olması; güçlü bağlı bileşeni bununla karşılaştırıyor",
+   "korunacak_yer": "“Yürüyüş, yol, döngü, bağlılık” bölümünün son paragrafı"
+  }
+ ],
+ "gondermeler": [
+  {
+   "hedef": "BOUN 5 (kümeler)",
+   "ne_ariyor": "Bağıntının sıralı ikililer kümesi olarak tanımı",
+   "hedefte": "var",
+   "not": "Yönlü grafı bağıntıyla eşleyen cümle doğru oturuyor."
+  },
+  {
+   "hedef": "BOUN 5 (kümeler)",
+   "ne_ariyor": "Denklik bağıntısının kümeyi parçalara ayırdığı teoremin orada kurulmuş olması",
+   "hedefte": "kismen",
+   "not": "Teorem orada MIT kitabının Teorem 9.10.4'üne dayanarak söyleniyor, ispatlanmıyor. “Kurduğumuz” fazla; 16. yazı da “ispatlamıştık” diyor."
+  },
+  {
+   "hedef": "BOUN 6 (sayma)",
+   "ne_ariyor": "C(n, 2) = n(n − 1) / 2",
+   "hedefte": "var",
+   "not": "Yeniden türetmeye gerek yok."
+  },
+  {
+   "hedef": "BOUN 6 (sayma)",
+   "ne_ariyor": "Aynı koleksiyonu iki yoldan sayma refleksi",
+   "hedefte": "var",
+   "not": "O yazı da buradaki el sıkışma ispatını haber veriyor."
+  },
+  {
+   "hedef": "BOUN 4 (tümevarım)",
+   "ne_ariyor": "Yapısal tümevarım ve bu yazıya verilen söz",
+   "hedefte": "var",
+   "not": "Söz “aynı fikrin yakın bir akrabası” diye verilmiş; buradaki paragraf onu tutuyor."
+  },
+  {
+   "hedef": "BOUN 4 (tümevarım)",
+   "ne_ariyor": "Büyük durumu küçüğüne indirip hipotezi orada kullanma kalıbı",
+   "hedefte": "var",
+   "not": "Küçültmenin neden zorunlu olduğu orada da burada da açılmıyor; bosluklar listesinde."
+  },
+  {
+   "hedef": "BOUN 16 (graf dolaşmaları)",
+   "ne_ariyor": "Bağlı bileşenleri bulan algoritma",
+   "hedefte": "var",
+   "not": "Orada bu yazıdaki denklik bağıntısı paragrafına geri dönülüyor."
+  },
+  {
+   "hedef": "BOUN 21 (açgözlü algoritmalar)",
+   "ne_ariyor": "Ekstremal argümanın geri dönmesi",
+   "hedefte": "var",
+   "not": "Adıyla anılıyor; 20. yazının kapanışında da var."
+  },
+  {
+   "hedef": "BOUN 24 (alt sınırlar)",
+   "ne_ariyor": "Ekstremal argümanın geri dönmesi",
+   "hedefte": "yok",
+   "not": "24 karar ağacıyla ilerliyor; “ekstremal” sözcüğü geçmiyor."
+  },
+  {
+   "hedef": "BOUN 23 (graf algoritmaları)",
+   "ne_ariyor": "Minimum kapsayan ağaç algoritmaları",
+   "hedefte": "var",
+   "not": "Kesit teoremi, Prim ve Kruskal."
+  },
+  {
+   "hedef": "BOUN 8 (cebirsel yapılar ve Boolean cebiri)",
+   "ne_ariyor": "Yarıgrup, monoid, grup, kafes, Boolean cebiri ve ortak kural seti",
+   "hedefte": "var",
+   "not": "O yazının varacağı sonuç burada önceden söyleniyor."
+  },
+  {
+   "hedef": "BOUN 2 ve 5 (önerme cebiri, küme cebiri)",
+   "ne_ariyor": "İki kural setinin bu adlarla kurulmuş olması",
+   "hedefte": "kismen",
+   "not": "2'de denklikler ve De Morgan, 5'te bunların kümelerde de geçtiği var; “önerme cebiri” ve “küme cebiri” adları oralarda geçmiyor."
+  }
+ ],
+ "bosluklar": [
+  {
+   "tur": "yanlis_iddia",
+   "onem": "yuksek",
+   "yer": "Üç denk karakterizasyon",
+   "alinti": "Elinde kenar sayısı varsa (2) bir aritmetik kontrole iner.",
+   "sorun": "(2) iki koşul ister: n − 1 kenar ve bağlılık. Kenar saymak yalnız birincisini denetler; bağlılığı görmek için grafı yine dolaşman gerekir. Cümle, yazının başka yerde uyardığı hatayı kendisi yapıyor. Uyarı şimdi yalnız kutuda ve “Üç hata” paragrafında duruyor; o ikisi kısaltılırsa okurun elinde yanlış kural kalır.",
+   "kanit": "Bütün etiketli basit graflar sayıldı: 4 düğüm 3 kenarla 20 graftan 4'ü, 5 düğüm 4 kenarla 210'dan 85'i, 6 düğüm 5 kenarla 3003'ten 1707'si ağaç değil. Şekil 1'in grafında da görülüyor: a–b, b–c, a–c ve d–e kenarları seçilirse sayı 4 = 5 − 1 olur ama d ile e ayrı kalır.",
+   "oneri": "İki adımlı denetim yaz: kenar sayısı n − 1 değilse graf ağaç değildir; n − 1 ise bir düğümden başlayıp hepsine ulaşılıp ulaşılmadığına bak. Ardına karşı örneği koy. Yazılımcıya yakın hâli: dört satırlık kategori tablosunda her satırın en çok bir parent_id'si var, yalnız kökünki boş. Üç bağlantı, yani 4 − 1. Ama a'nın üstü b, b'nin üstü c, c'nin üstü a ise tablo ağaç değildir ve kökten bu üçüne ulaşılmaz."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "yuksek",
+   "yer": "Üç denk karakterizasyon",
+   "alinti": "Elinde bir arama algoritmasının çıktısı varsa (3) doğal gelir.",
+   "sorun": "Arama her düğüme bir yol bulur, başka yol olmadığını göstermez. Ürettiği ebeveyn listesi, graf ne olursa olsun bir ağaçtır; ona bakıp “tek yol var” diyen okur her bağlı grafı ağaç sayar. Dolaşmanın doğrudan denetlediği şey (1)'dir: her düğüme uğradın mı, uğranmış bir düğüme geldiğin kenar dışında bir kenarla rastladın mı? Metinde bunu düzelten bir cümle yok, okur arama algoritmasını da henüz görmedi (16. yazı).",
+   "kanit": "Aynı genişlik öncelikli arama, üçgende (0–1, 1–2, 0–2) ve zincirde (1–0–2) aynı ebeveyn listesini verdi: 0 başlangıç, 1'in ebeveyni 0, 2'nin ebeveyni 0. Zincir ağaç, üçgen değil.",
+   "oneri": "Cümlenin yönünü çevir: (3) çoğu zaman bir denetim değil, kazançtır. Ağaç olduğunu öğrenince “u'dan v'ye tek yol var” diyebilirsin; 23. yazının ispatı bunu kullanıyor. Denetim için (1) ya da (2) seçilir."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Kapsayan ağaç",
+   "alinti": "Yani bir ağı bağlı tutmanın bir alt maliyeti vardır ve ağaç tam olarak o alt sınırda çalışan yapıdır",
+   "sorun": "n − 1 ispatlanıyor ama nereden geldiği görünmüyor. Yaprak silen tümevarım sayının doğru olduğunu gösterir; “neden n − 1, neden daha azı olmaz?” diye soran okurun kendi başına kurabileceği bir açıklama vermez.",
+   "kanit": "Kenarsız n düğüm n ayrı parçadır. Eklenen bir kenar parça sayısını en çok bir düşürür; iki ucu zaten aynı parçadaysa hiç düşürmez ve döngü açar. Tek parçaya inmek bu yüzden en az n − 1 kenar ister. En çok 6 düğümlü 33.867 basit grafın hepsinde bileşen sayısı en az n − m, döngüsüz olanlarda tam n − m çıktı (m kenar sayısı). MIT kitabı Teorem 11.9.7 ve Sonuç 11.9.8, s. 423–424: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf",
+   "oneri": "Alt sınır cümlesinin yanına üç dört cümle koy: dört bilgisayar, sıfır kablo, dört ada. Her kablo en çok iki adayı birleştirir; tek adaya inmek üç kablo ister. Zaten bağlı iki makineye giden kablo ada sayısını düşürmez, döngü açar. Tümevarımlı ispat yerinde kalsın; 4 ve 11. yazılar ona dönüyor."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Kapsayan ağaç",
+   "alinti": "ağaç tam olarak o alt sınırda çalışan yapıdır — bağlılığı sağlayan, fazladan tek kenar taşımayan graf",
+   "sorun": "Fazlalığın olmaması yalnız kazanç gibi anlatılıyor, bedeli söylenmiyor: ağaçta hangi kenar koparsa kopsun graf ikiye ayrılır. 23. yazı bu adımı gerekçesiz kullanıyor (“T'den herhangi bir (u, v) kenarını çıkarınca T iki alt ağaca ayrılır”; “O kenarı çıkarıp yerine (u, v)'yi koy: sonuç hâlâ bir kapsayan ağaçtır”).",
+   "kanit": "2–6 düğümlü 1441 ağacın her kenarı silindi, her seferinde tam iki parça kaldı. İki parçayı yeniden bağlayan her kenar yine ağaç verdi (74.985 aday kenar denendi). Gerekçe kısa: silinen kenarın iki ucu arasındaki tek yol o kenarın kendisiydi. MIT kitabı Teorem 11.10.3, dördüncü madde, s. 425–427: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf",
+   "oneri": "İki cümle ekle: “Bedeli de budur: tek bir kablo kopunca ağ ikiye bölünür, çünkü o kablonun iki ucu arasında başka yol yoktu. İki parçayı birleştiren herhangi bir yeni kenar ise yeniden ağaç kurar.” 23. yazı bu cümleye dönebilir."
+  },
+  {
+   "tur": "sekil_kusuru",
+   "onem": "orta",
+   "yer": "Üç denk karakterizasyon",
+   "alinti": "Şekil 2 ispatın halkasını gösteriyor: üç ifadeyi bir çember üzerinde kapatırsak, herhangi birinden diğerine geçebiliriz.",
+   "sorun": "Ağacı anlatan dört bölümde düğümleri ve kenarları sayılabilen tek bir ağaç yok. Şekil 1'in grafı döngülü, Şekil 2 üç metin kutusu. Okur yaprağı, silinen kenarı ve n − 1'i hiçbir somut graf üzerinde görmüyor.",
+   "kanit": "Şekil 1'in grafı bu işi görebilir: 5 düğüm, 6 kenar. Kapsayan ağaç 4 kenar ister, demek ki 2 kenar fazladır. a–b'yi (a–b–c döngüsünden), sonra d–e'yi (a–c–e–d döngüsünden) silince a–c, a–d, b–c, c–e kalır: bağlı, döngüsüz, yaprakları b, d, e. Kodla denetlendi; altı kenardan dördünü seçmenin 15 yolundan 11'i kapsayan ağaç veriyor.",
+   "oneri": "Kapsayan ağaç ispatının ardına bu iki silmeyi üç cümleyle yaz; okur Şekil 1'e dönüp izler, yeni şekil şart değil. Şekil 2 yeniden çizilecekse aynı dört düğümle iki küçük çizim ekle: zincir (ağaç) ve üçgen ile dışarıda kalan düğüm (aynı kenar sayısı, ağaç değil)."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Mülakatta nasıl görünür",
+   "alinti": "n − 1 kenar tek başına ağaç yapmaz, bağlılık da gerekir",
+   "sorun": "Cümle, kenar sayısını yalnız bağlılığın tamamlayabileceğini düşündürüyor. Döngüsüz ve n − 1 kenarlı graf da ağaçtır. Bu dördüncü yol yazıda hiç yok; oysa kaynakça onu söyleyen Lemma 11.10.4'ü anıyor ve 23. yazıdaki Kruskal (“döngü yaratan kenarı atla; n − 1 kenar toplanınca dur”) buna dayanıyor.",
+   "kanit": "n ≤ 6 için n − 1 kenarlı bütün graflarda “bağlı” ile “döngüsüz” aynı grafları seçti: sırayla 1, 1, 3, 16, 125, 1296. MIT kitabı Lemma 11.10.4, s. 427: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf",
+   "oneri": "Üç ifadenin ardına bir cümle ekle: “Bağlı, döngüsüz, n − 1 kenarlı: bu üç özellikten herhangi ikisi üçüncüyü getirir.” Gerekçesi bileşen sayımıdır: döngüsüz grafta parça sayısı n eksi kenar sayısıdır. Başlık ve (1)–(3) numaraları değişmesin; 16. yazı “üç denk karakterizasyon” diye dönüyor."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Ağacın kenar sayısı: yapısal tümevarım",
+   "alinti": "Aynı sonuç, iki farklı ispat tekniğiyle iki satırda kurulabiliyor; mülakatta ikisini de bilmek",
+   "sorun": "Sayma yolu n − 1 teoremini kullanıyor, o teorem de yaprak lemmasıyla ispatlandı. Metin “Teorem elimize geçtiğine göre” diyerek bunu yarım söylüyor, sonra iki yolu birbirinin yerine geçebilir gibi sunuyor. Lemmayı sayarak, n − 1'i de yaprak silerek ispatlayan okur döngüsel akıl yürütür.",
+   "kanit": "Metindeki zincir: “yukarıdaki lemma gereği T'nin bir yaprağı vardır” → n − 1 teoremi → sayma hâli. Aritmetiği doğru: en fazla bir yaprakla toplam en az 2n − 1 olurdu, oysa 2n − 2. MIT kitabı n − 1 alt sınırını yaprak kullanmadan, bileşen sayarak kurar (Teorem 11.9.7, s. 423): https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf",
+   "oneri": "Bağımlılığı açık yaz: “Bu yol n − 1 teoremine dayanır. Teoremi yaprak silerek ispatladıysan bu, lemmayı ikinci kez doğrular ama onun yerine geçmez.” Bileşen sayımı eklenirse sayma yolu gerçekten bağımsız olur. “iki satırda” ve mülakat yan cümlesi çıksın."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "orta",
+   "yer": "El sıkışma lemması",
+   "alinti": "Bir mülakatta \"olamaz\" demek \"olur\" demekten çok daha kolay savunulur, çünkü elinde tek satırlık bir parite argümanı vardır.",
+   "sorun": "Genel kural olarak ters. “Olur” demek için tek örnek yeter; “olamaz” bütün olasılıkları dışlamayı ister. Burada işi kolaylaştıran imkânsızlık değil, her grafın uymak zorunda olduğu bir kuralın elde bulunması. “Parite” de ilk kez, açıklanmadan geliyor. Cümlenin mülakat çerçevesi ayrıca eskidi.",
+   "kanit": "3. yazı aynı asimetriyi doğru yönde kuruyor: varlık iddiasını kanıtlamak için “tek tanık yeter”. Aynı paragraftaki on düğümlü grafın “olur” tarafı da bir cümledir: iki beşgen halka çiz, karşılıklı düğümleri bağla (kodla denetlendi: bütün dereceler 3, 15 kenar).",
+   "oneri": "“İmkânsızlığı göstermek çoğu zaman zordur, çünkü bütün olasılıkları dışlaman gerekir. Bu lemma işi ucuzlatır: her grafın uyduğu bir kural verir, sen yalnız kuralın bozulduğunu gösterirsin.” “Parite” yerine “tek mi çift mi olduğu (parite)” yaz."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "El sıkışma lemması",
+   "alinti": "Lemma bir varlık kanıtı değildir; yalnızca imkânsızlığı ucuza gösterir.",
+   "sorun": "Kural doğru ama önündeki örnek tersini düşündürüyor: on düğümde toplam çift çıkıyor ve graf gerçekten var. Toplam çiftken grafın kurulamadığı bir durum gösterilmiyor; okur “çiftse olur” diye ayrılabilir.",
+   "kanit": "Üç kişide dereceler 2, 2, 0 olsun: toplam 4, çift. Ama iki arkadaşı olan biri öteki iki kişiyle de arkadaştır, o zaman kimse arkadaşsız kalamaz. Üç düğümlü 8 grafın hiçbiri bu dereceleri vermiyor; dört düğümde 3, 3, 1, 1 için de 64 grafın hiçbiri.",
+   "oneri": "On düğüm örneğinin ardına bu karşı örneği bir iki cümleyle koy ve kuralı onunla bitir: “Toplam tekse imkânsızdır; çiftse henüz bir şey bilmiyorsun.”"
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Yürüyüş, yol, döngü, bağlılık",
+   "alinti": "en az üç düğümlü, başladığı düğümde biten ve bunun dışında düğüm tekrarı olmayan kapalı bir yürüyüştür",
+   "sorun": "“En az üç” koşulunun nedeni yok; giriş, tanımların neden öyle yazıldığının görüleceğine söz vermişti. Koşul olmasa bir kenarda gidip gelmek (u, v, u) döngü sayılır, kenarı olan hiçbir graf döngüsüz olmaz ve ağaç tanımı çöker. Yazının sonundaki “döngü tanımında eder” cümlesi de nedeni söylemiyor.",
+   "kanit": "MIT kitabı s. 418 aynı gerekçeyi verir: basit grafta iki uzunluklu kapalı yürüyüş döngü sayılmaz, çünkü bir kenarda gidip gelmek her zaman mümkündür. https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf",
+   "oneri": "Tanımın hemen ardına nedeni iki cümleyle yaz. “Mülakatta nasıl görünür” bölümündeki üçüncü hatayı da buraya taşı: bağlılıkta yürüyüş ile yol fark etmez, çünkü her yürüyüş kısaltılıp yola çevrilir; döngüde eder, çünkü gidip gelmek de bir yürüyüştür."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Düğüm, kenar, derece",
+   "alinti": "Simetrik bağıntı yönsüz grafa, yansımalı olmayan ve döngüsüz bir bağıntı ise bir bağımlılık grafına karşılık gelir.",
+   "sorun": "Üç kayma var. (a) Simetri yetmez: girişteki tanım yansımasızlığı da istiyordu. (b) “Yansımalı olmayan” (en az bir eleman kendisiyle ilişkisiz) ile “yansımasız” (hiçbiri kendisiyle ilişkili değil) farklıdır; 5. yazı kesin kısmi sırayı ikincisiyle kurdu. (c) Yazının birazdan vereceği döngü tanımı en az üç düğüm istiyor ve yönsüz graf içindir; o tanımla birbirini bekleyen iki iş “döngüsüz” çıkar.",
+   "kanit": "Üç elemanlı kümede 64 simetrik bağıntı var ama yalnız 8 basit graf; hem simetrik hem yansımasız olanlar tam 8. 512 bağıntının 448'i yansımalı değil, yalnız 64'ü yansımasız. MIT kitabı s. 321: yönlü grafta bir ve iki uzunluklu döngüler de sayılır, https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf. 31. yazıdaki en küçük kilitlenme de birbirini bekleyen iki iş parçacığıdır.",
+   "oneri": "“Simetrik ve yansımasız bir bağıntı basit bir grafa karşılık gelir. Bağımlılıkta ilişki yönlüdür ve hiçbir iş, doğrudan ya da dolaylı, kendisini bekleyemez; iki işin birbirini beklemesi de döngüdür.”"
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Yürüyüş, yol, döngü, bağlılık",
+   "alinti": "birleştirip u'dan w'ye bir yürüyüş elde edersin ve tekrar eden düğümleri kesip atarak yol yaparsın",
+   "sorun": "Atılan şey düğüm değil, aynı düğüme iki uğrayış arasındaki parçadır. Söylendiği gibi yalnız düğüm atılırsa elde kalan yürüyüş bile olmayabilir. İşlemin neden biteceği de söylenmiyor. Bağlılığın denklik bağıntısı olması, geçişlilik için bu adıma dayanıyor.",
+   "kanit": "u, x, y, x, w yürüyüşünden x'leri atarsan u, y, w kalır, ama u ile y arasında kenar yoktur. İki x arasını atarsan u, x, w kalır ve geçerlidir (kodla denetlendi). MIT kitabı Teorem 9.2.3 (s. 322) aynı kesmeyi yapar: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf",
+   "oneri": "“Aynı düğüme ikinci kez uğradığında iki uğrayışın arasını at. Yürüyüş her kesişte kısaldığı için işlem biter ve hiçbir düğümü tekrar etmeyen bir yol kalır.” Yukarıdaki örneği bir satırda ver."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Ağaçlar ve yapraklar",
+   "alinti": "tümevarım adımı soyut bir \"n'den n + 1'e\" geçişle değil yapıyı küçültmekle yürüyecek",
+   "sorun": "Küçültmenin neden gerektiği söylenmiyor. n düğümlü ağaca düğüm ekleyerek ilerleyen okur, n + 1 düğümlü her ağacın bu yolla elde edildiğini ispatlamadığını fark etmez. Yazı bunun yerine başka bir eksikliği, kalanın ağaç olduğunu göstermemeyi, kaynaksız biçimde “en sık yapılan hata” sayıyor.",
+   "kanit": "MIT kitabı s. 424 küçültüp geri büyütmeyi önerir ve doğrudan eklemenin düşürdüğü tuzağa “buildup error” der. Problem 11.48 (s. 461–462) örneğidir: “her derecesi en az 1 olan graf bağlıdır” iddiası düğüm ekleyerek ispatlanmış gibi görünür ama yanlıştır. İki ayrık kenarda bütün dereceler 1'dir ve graf bağlı değildir; hangi düğümü silsen derecesi 0 olan bir düğüm kalır, yani bu graf daha küçük bir örnekten büyütülemez (dört silme de denendi). https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf",
+   "oneri": "Bu örneği üç dört cümleyle ver ve yönü onunla gerekçelendir. “bu tür ispatlarda en sık yapılan hatadır” yerine “bunu atlarsan ispat yarım kalır” yaz."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "orta",
+   "yer": "Kapsayan ağaç",
+   "alinti": "grafın bütün düğümlerini içeren ve ağaç olan bir alt grafıdır",
+   "sorun": "“Alt graf” ne burada ne önceki altı yazıda tanımlı. İlk kez kenar sayısı ispatında “alt grafta yeni döngü doğmaz” diye geçiyor, kapsayan ağacın tanımı da ona dayanıyor.",
+   "kanit": "Serinin bütün yazılarında arandı: bu yazı dışında yalnız 23'te geçiyor, orada da tanımsız. MIT kitabı Tanım 11.8.2 (s. 419) verir: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf",
+   "oneri": "İlk geçtiği yerde aç: “alt graf (subgraph), düğümlerin ve kenarların bir kısmını alarak elde edilen graftır; aldığın kenarın iki ucunu da almış olman gerekir.”"
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "orta",
+   "yer": "Ağaçlar ve yapraklar",
+   "alinti": "Ağaçta derecesi 1 olan düğüme yaprak (leaf) denir.",
+   "sorun": "Yazılımcı için yaprak “çocuğu olmayan düğüm”dür ve hemen sonra sayılan örneklerin (dosya sistemi, ikili arama ağacı, heap, karar ağacı) hepsi köklüdür. İki tanım her zaman aynı düğümleri seçmez. Metin bunu söylemiyor, 11. yazı da tanımı sessizce değiştiriyor.",
+   "kanit": "Kök klasörde yalnız src, onun içinde iki dosya olsun. Derecesi 1 olanlar kök ve iki dosya, yani üç yaprak; çocuğu olmayanlar yalnız iki dosya (kodla denetlendi). “Yaprak” sözcüğü 16 başka yazıda daha geçiyor. MIT kitabı Tanım 11.10.2 (s. 425) derece 1'i kullanır, kökü ayrı bir düzen olarak anlatır: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf",
+   "oneri": "Bir iki cümle ekle: “Burada ağacın kökü yok; hangi düğümün üstte duracağını sen seçersin. Bir kök seçtiğinde yaprak, çocuğu olmayan düğüm demek olur.” İstersen n − 1'i kökle de göster: kök dışındaki her düğüm, onu köke doğru bağlayan tek kenarla eşleşir."
+  },
+  {
+   "tur": "sekil_kusuru",
+   "onem": "orta",
+   "yer": "El sıkışma lemması",
+   "alinti": "Solda beş düğümlü bir graf; her düğümün yanında derecesi yazılı ve dereceler toplamı 12 ile kenar sayısı 6 karşılaştırılıyor",
+   "sorun": "Okurun sayacağı altı kenar, şeklin en soluk öğesi. Üstelik a–d ile b–c boşta kesişiyor; grafı girişte “çizilmiş hâl” diye tanıyan okur kesişmeyi düğüm sanabilir. Etiketler “derece 3” ve “der. 2” diye karışık.",
+   "kanit": "Kenarlar SVG'de var(--border) rengiyle çizili. Zemine karşıtlığı açık temada 1,29, koyuda 1,28, sepyada 1,50; var(--text-muted) ile 6,42, 7,22 ve 5,55 olurdu. WCAG 2.2 ölçüt 1.4.11, içeriği anlamak için gereken çizimlerde en az 3:1 ister: https://www.w3.org/TR/WCAG22/#non-text-contrast. İki kenar SVG koordinatında (126,5; 166) noktasında kesişiyor.",
+   "oneri": "Kenarları var(--text-muted) yap. Düğümleri a, b, c, e, d sırasıyla beşgene diz: beş kenar çevrede, a–c tek köşegen olur, kesişme kalmaz, sayılar değişmez. Etiketleri “derece 2” biçiminde eşitle. Metne bir yan cümle ekle: önemli olan çizimin biçimi değil, hangi ikilinin bağlı olduğudur."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "orta",
+   "yer": "Mülakatta nasıl görünür",
+   "alinti": "Graf sorularında tek bir tanım hatası bütün cevabı çökertebilir ve bu hata sözlü ortamda hızla görünür.",
+   "sorun": "Bölüm sözlü sınavı bugünün yüksek lisans kuralı gibi anlatıyor: sözlü ortam, takip zinciri, telaffuz. Açıklama ve ispat becerisi olarak yaşayabilecek kısım, üç sık hata ile “n düğümlü bir ağaçta kaç kenar var, neden?” sorusu: 131 kelimenin 56'sı, yani bölümün yarısından azı. Takip zinciri, sözlü ortam ve telaffuz cümleleri kalkmalı. Başlık da bugünkü sınavı yanlış anlatıyor.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (23 Aralık 2026'da bakıldı): bütün adaylar yazılı bilimsel sınava giriyor, 12 sorudan 6'sı çözülüyor (3'ü zorunlu), ayrık yapılar konu listesinde. Yazılıyı geçenin sözlüye girmesi doktorada: https://cmpe.bogazici.edu.tr/graduate/phd-program/",
+   "oneri": "Üç hatayı ilgili tanımların yanına taşı. Kenar sayısı sorusunu kâğıda yazılacak kısa bir ispat olarak bırak: lemma, taban, küçültme, geri koyma. Bölüm kalacaksa başlığını da değiştir ve sınavın biçimine bağlama; üniversite örnek soru yayımlamıyor."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "orta",
+   "yer": "Düğüm, kenar, derece; El sıkışma lemması; Yürüyüş, yol, döngü, bağlılık",
+   "alinti": "Tanımın iki sonucu doğrudan gelir ve mülakatta sorulur. … o sonuç mülakatta doğrudan sorulur",
+   "sorun": "Bu iki cümle ve “bu üçünün farkı sınav sorusudur” cümlesi hem kalkan sözlü biçimi varsayıyor hem de çıkmış soru iddiası taşıyor. Üçünün de dayanağı yok.",
+   "kanit": "Yüksek lisans sayfası yalnız konu başlıklarını sayıyor, örnek soru vermiyor: https://cmpe.bogazici.edu.tr/graduate/ms-program/ (23 Aralık 2026). Serinin sözleşmesi de “kesin çıkar” iddiasını ve uydurulmuş çıkmış soruyu yasaklıyor.",
+   "oneri": "Üç yerde de sınav iddiasını sil, sonucu doğrudan söyle: “Tanımdan iki sonuç çıkar.”"
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Neden graf dili?; Ağacın kenar sayısı; Üç denk karakterizasyon; Sırada ne var",
+   "alinti": "Graf dilini bilmek mülakat açısından pahalı bir yatırım değil, zorunlu bir yatırımdır.",
+   "sorun": "Aynı çerçeve şu cümlelerde de var: “mülakatta en çok işe yarayan tek cümlelik hamledir”, “takip sorusuna hazır olmaktır”, “mülakatta hangisini seçtiğin, ispatın uzunluğunu belirler”, “sorusuna verilecek en iyi cevap”, “sorusuna cevap verme refleksinin kendisidir”. “En çok”, “en iyi”, “zorunlu” gibi üstünlüklerin dayanağı da yok.",
+   "kanit": "Yüksek lisansta sözlü mülakat yok: https://cmpe.bogazici.edu.tr/graduate/ms-program/ (23 Aralık 2026). “Mülakat” sözcüğü yazıda 10 kez geçiyor.",
+   "oneri": "Girişi doğrudan bir ağ ya da bağımlılık örneğiyle başlat. Öteki cümlelerde mülakat yan cümlesini çıkar, içeriği bırak: “Bu problemi grafa çevirirsem ne olur?” sorusu tek başına da iyi bir alışkanlık."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Mülakatta nasıl görünür",
+   "alinti": "İngilizce karşılıklar hazır olmalıdır; telaffuzları tanımın kendisi kadar hızlı gelmeli",
+   "sorun": "Telaffuz yazılı sınavda iş görmez. Liste de terimleri ikinci kez sayıyor; İngilizcesi başka yerde verilmeyen tek terim “extremal argument”.",
+   "kanit": "Listedeki 23 terim metinle karşılaştırıldı; ötekilerin İngilizcesi ilk geçtikleri yerde parantez içinde. İngilizce karşılıkların kendisi gerekli, çünkü programın dili İngilizce: https://cmpe.bogazici.edu.tr/graduate/ms-program/",
+   "oneri": "Listeyi çıkar, “ekstremal argüman (extremal argument)” biçimini terimin tanıtıldığı yere yaz."
+  },
+  {
+   "tur": "sekil_kusuru",
+   "onem": "dusuk",
+   "yer": "Üç denk karakterizasyon",
+   "alinti": "Oklar üzerinde her geçişin hangi argümanla yapıldığı yazılı: yaprak silen tümevarım, döngü kenarı silme ve alt sınır",
+   "sorun": "(2) ⇒ (3) okunun gerekçesi okun üzerinde değil; kutuların da altında, genel bir not gibi duruyor. “İki yol döngü verir” adımını da atlıyor.",
+   "kanit": "SVG'de ok y = 234'te, etiketi y = 300'de; kutular y = 268'de bitiyor.",
+   "oneri": "Etiketi iki alt kutunun arasındaki boşluğa, okun üstüne üç kısa satır yaz: “iki yol döngü verir / bir kenarını sil / n − 2 kenar kalır”. Dördüncü ifade eklenirse halkaya kutu ekleme, alta not koy. Alt metin de güncellensin."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "dusuk",
+   "yer": "El sıkışma lemması",
+   "alinti": "toplam 30, kenar sayısı 15 çıkar — ve gerçekten böyle graflar vardır",
+   "sorun": "Varlık iddiası örneksiz. Hemen ardından lemmanın varlık kanıtı olmadığı söylendiği için okur bu grafın var olduğuna neden inanması gerektiğini bilmiyor.",
+   "kanit": "İki beşgen halkanın karşılıklı düğümleri bağlanınca her derece 2 + 1 = 3, kenar sayısı 5 + 5 + 5 = 15 olur; kodla denetlendi.",
+   "oneri": "Bu kurulumu bir cümleyle ver."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "dusuk",
+   "yer": "El sıkışma lemması",
+   "alinti": "Tek sayıların toplamının çift olması ancak tek sayıda terim yoksa, yani terim sayısı çiftse mümkündür.",
+   "sorun": "Sonucun asıl adımı gerekçesiz söyleniyor; “ancak tek sayıda terim yoksa” da ilk okuyuşta ters anlaşılıyor.",
+   "kanit": "m tane tek sayının toplamı 2(k₁ + … + kₘ) + m'dir, yani toplamın tek mi çift mi olduğunu m belirler. 3 + 5 = 8, 3 + 5 + 7 = 15.",
+   "oneri": "“Tek sayıları ikişer topla: her ikilinin toplamı çifttir. Eşsiz bir tek sayı kalsaydı toplam da tek olurdu.”"
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "dusuk",
+   "yer": "Ağacın kenar sayısı: yapısal tümevarım",
+   "alinti": "v'den geçseydi v'ye girip çıkması gerekirdi, yani v'nin derecesi en az 2 olurdu",
+   "sorun": "Çıkarım, yolun düğüm tekrarlamamasına dayanıyor: bir yürüyüş v'ye girip aynı kenardan çıkabilirdi. Yürüyüş ile yol ayrımının en çok işe yaradığı yer burası, ama söylenmiyor.",
+   "kanit": "x, v, x yürüyüşü v'nin derecesi 1 iken de geçerlidir; x, v, y yolu ise v'ye değen iki ayrı kenar ister.",
+   "oneri": "Yarım cümle ekle: “yol hiçbir düğümü tekrar etmediği için v'ye bir kenardan girer, başka bir kenardan çıkar”."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "dusuk",
+   "yer": "Ağaçlar ve yapraklar",
+   "alinti": "İspat (en uzun yol argümanı). Graf sonlu olduğu için en uzun yol vardır",
+   "sorun": "Sonluluk tek başına yetmez: kenarı olan sonlu bir grafta en uzun yürüyüş yoktur. En uzun yolu var eden, yolun düğüm tekrarlamamasıdır.",
+   "kanit": "u, v, u, v, … istenen uzunlukta sürdürülebilir; düğümleri farklı bir dizi ise en çok n − 1 kenar taşır.",
+   "oneri": "“Bir yol düğüm tekrarlamadığı için en çok n − 1 kenar taşır; demek ki en uzunu vardır.”"
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "dusuk",
+   "yer": "Üç denk karakterizasyon",
+   "alinti": "Uçlar dışında kesişmeyen iki farklı yol ise birleştiğinde bir döngü kapatır.",
+   "sorun": "Döngünün en az üç düğüm istediği tanımlanmıştı; iki yolun birleşimi neden bu sayıya ulaşıyor, söylenmiyor. Basit graf varsayımının ispatta kullanıldığı yer burası.",
+   "kanit": "İki yol da tek kenar olsaydı, aynı ikili arasında yalnız bir kenar bulunduğu için aynı yol olurlardı. Farklılarsa en az birinin ara düğümü vardır, toplam uzunluk en az 3'tür.",
+   "oneri": "Bu gerekçeyi bir yan cümleyle ekle."
+  },
+  {
+   "tur": "kaynaksiz_iddia",
+   "onem": "dusuk",
+   "yer": "Ağaçlar ve yapraklar",
+   "alinti": "Ağaç, bilgisayar mühendisliğinin en çok kullandığı yapıdır çünkü iki şeyi aynı anda verir",
+   "sorun": "Ölçülmemiş bir üstünlük; dizi ya da hash tablosu için de söylenebilirdi. Cümlenin öğreten yarısı ikinci yarısı.",
+   "kanit": "MIT kitabı s. 424 yalnız graflar arasında ve temkinli konuşur (“arguably the most important graphs”): https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf",
+   "oneri": "Üstünlüğü at, gerekçeyi bırak: “Ağaç iki şeyi aynı anda verir: …”"
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "dusuk",
+   "yer": "Neden graf dili?",
+   "alinti": "graf hakkındaki ilk teoremlerin ispatı ise neredeyse tamamen saymadır",
+   "sorun": "Yazının kendisi bunu doğrulamıyor. Sayarak ispatlanan yalnız el sıkışma lemması ile sonucu.",
+   "kanit": "Yaprak lemması en uzun yolu seçerek, kenar sayısı tümevarımla, kapsayan ağaç kenar silerek, denklikler çelişkiyle ispatlanıyor. Yaprak lemmasının sayma hâli de n − 1 teoremine dayanıyor.",
+   "oneri": "“İlk teorem uçları sayarak, ötekiler yapıyı küçülterek ispatlanır” diye düzelt ya da çıkar."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "dusuk",
+   "yer": "Ağaçlar ve yapraklar",
+   "alinti": "ilerideki açgözlü algoritma ve alt sınır tartışmalarında tekrar karşına çıkacak",
+   "sorun": "Alt sınır yazısında bu argüman yok. “Üçüncü bir ispat refleksi” de eksik: 4. yazıdaki en küçük karşı örnek aynı fikirdir ve bu yazının (2) ⇒ (3) ispatı da toplamı en kısa yol çiftini seçerek onu bir kez daha kullanıyor.",
+   "kanit": "“Ekstremal” sözcüğü bütün seride yalnız 7, 20 ve 21. yazılarda geçiyor; 24 karar ağacıyla ilerliyor.",
+   "oneri": "“ve alt sınır”ı çıkar. Argümanın en küçük karşı örneğin akrabası olduğunu söyle, (2) ⇒ (3) ispatında adını bir kez an."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "dusuk",
+   "yer": "Düğüm, kenar, derece",
+   "alinti": "n düğümü tek bir halka hâlinde dizer ve n kenarı vardır",
+   "sorun": "n ≥ 3 koşulu eksik. Bir ve iki düğümle basit bir halka kurulamaz; yazının kendi döngü tanımı da en az üç düğüm istiyor.",
+   "kanit": "MIT kitabı Tanım 11.8.3 (s. 419) n ≥ 3 koyar: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf",
+   "oneri": "“n ≥ 3 için” ekle."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "dusuk",
+   "yer": "Kısa tanıtım (frontmatter)",
+   "alinti": "ağaçların yaprak silerek tümevarımla kurulan üç denk karakterizasyonu ve kapsayan ağaç",
+   "sorun": "Yaprak silen tümevarım yalnız (1) ⇒ (2) geçişini veriyor. Kısa tanıtımın ilk cümlesi de “Bilgisayar mühendisliğinin en çok kullandığı yapıyı kurar” diyerek kaynaksız üstünlüğü yineliyor.",
+   "kanit": "(2) ⇒ (3) döngü kenarı silerek, (3) ⇒ (1) iki yay iki yol verir diyerek ispatlanıyor.",
+   "oneri": "“n − 1 kenarın yaprak silerek ispatı, ağacın üç denk karakterizasyonu ve kapsayan ağaç” gibi düzelt; katalogdaki kopyayı da eşitle."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Yürüyüş, yol, döngü, bağlılık",
+   "alinti": "birbirini izleyen kenarlardan oluşan bir düğüm dizisidir; düğümler ve kenarlar tekrarlanabilir. Uzunluğu, içindeki kenar sayısıdır.",
+   "sorun": "“Kenarlardan oluşan düğüm dizisi” karışık. Tekrar edilen kenarın uzunlukta kaç kez sayıldığı da belirsiz.",
+   "kanit": "a, b, a yürüyüşü tek kenar kullanır ama uzunluğu 2'dir. MIT kitabı s. 418 kenar geçişlerini sayar: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf",
+   "oneri": "“Yürüyüş, ardışık her ikilisi bir kenarla bağlı olan düğüm dizisidir. Uzunluğu attığın adım sayısıdır; aynı kenardan iki kez geçersen iki sayılır.”"
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Yürüyüş, yol, döngü, bağlılık",
+   "alinti": "Döngü (cycle) ise en az üç düğümlü, başladığı düğümde biten",
+   "sorun": "Yazılımcı için döngü önce for ve while demektir; 19. yazı da “döngü değişmezi” der. 23 ve 25. yazılar aynı graf kavramına “çevrim” diyor, okur ikisinin aynı şey olduğunu hiçbir yerde okumuyor.",
+   "kanit": "Sözcük sayımı: 16'da yalnız “döngü” (21), 25'te yalnız “çevrim” (10), 23'te ağırlıkla “çevrim” (21'e 5).",
+   "oneri": "Tanıma kısa bir not ekle: “(cycle; ileride çevrim adıyla da geçer, programdaki döngüyle ilgisi yok)”. Seri genelinde tek ad seçmek ayrı bir iş."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Yürüyüş, yol, döngü, bağlılık",
+   "alinti": "Kümeler makalesinde kurduğumuz teoremi hatırla: bir denklik bağıntısı kümeyi parçalara ayırır.",
+   "sorun": "Kümeler yazısı teoremi kaynağıyla söylüyor, ispatlamıyor. Hemen ardındaki “Yeni bir teorem ispatlamamıza gerek kalmadı” cümlesi okura ispatı gördüğünü düşündürüyor.",
+   "kanit": "BOUN 5: “MIT ders notlarında bu Teorem 9.10.4 olarak verilir”; ispat adımı yok. 16. yazı da “ispatlamıştık” diyor.",
+   "oneri": "“gördüğümüz teorem” de ve 5. yazıya iki satırlık ispat eklenmesini not et: iki sınıfın ortak bir elemanı varsa geçişlilik ikisini tek sınıf yapar. 16. yazı da böylece doğru olur."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Ağacın kenar sayısı: yapısal tümevarım",
+   "alinti": "Ağaçları \"tek düğüm bir ağaçtır; bir ağaca yeni bir düğümü tek kenarla eklemek yine ağaç verir\" diye özyinelemeli tanımlasaydık",
+   "sorun": "Gövde, bu ispatın yapısal tümevarım değil onun yakın akrabası olduğunu özenle anlatıyor; hemen sonraki bölümün başlığı ise “yapısal tümevarım” diyor.",
+   "kanit": "Başlık, bu paragraf ve “İspat (düğüm sayısı üzerinden tümevarım; adım yapısaldır)” satırı yan yana okundu. Şekil 2 aynı ispata “yaprak silen tümevarım” diyor.",
+   "oneri": "Başlık okur kayıtlarını taşıdığı için kalabilir; ilk cümlede “sayaç düğüm sayısı, küçülen şey ağacın kendisi” diye ayrımı söyle. Başlık değişecekse “yaprak silen tümevarım” olsun ve kayıt geçişi denetlensin."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Neden graf dili?",
+   "alinti": "ikili arama ağacı, öncelik kuyruğunun altındaki heap — hepsi graf ya da graf özel hâlidir",
+   "sorun": "“graf özel hâlidir” bozuk. Sekiz alan adı da yalnız sayılıyor; hangisinde düğümün, hangisinde kenarın ne olduğu söylenmediği için liste “grafa çevirme” becerisini göstermiyor.",
+   "kanit": "Sekiz örnekten hiçbiri düğüm ve kenar diliyle açılmıyor. Grafa çevirmenin gösterildiği tek yer yedi kişi problemi: “kişiler düğüm, arkadaşlıklar kenar”.",
+   "oneri": "“hepsi ya bir graftır ya da grafın özel bir hâli”. Listeyi ikiye indirip birini aç: paketler düğüm, “şuna ihtiyaç duyar” kenar; birbirine ihtiyaç duyan iki paket kurulamaz."
+  }
+ ],
+ "hesaplar": [
+  {
+   "alinti": "dereceler toplamı 12 ile kenar sayısı 6 karşılaştırılıyor",
+   "yeniden": "3 + 2 + 3 + 2 + 2 = 12 = 2 × 6; dereceler SVG'deki altı kenardan sayıldı",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "C(n, 2) = n(n − 1) / 2. Beş düğümlü K₅'in on kenarı vardır.",
+   "yeniden": "5 · 4 / 2 = 10",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Her grafta derecesi tek olan düğümlerin sayısı çifttir.",
+   "yeniden": "En çok 6 düğümlü 33.867 basit grafın hepsinde doğru",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Yedi düğümün her birinin derecesi 3 ise derecelerin toplamı 21'dir.",
+   "yeniden": "7 · 3 = 21, tek",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "toplam 30, kenar sayısı 15 çıkar — ve gerçekten böyle graflar vardır",
+   "yeniden": "10 · 3 / 2 = 15; karşılıklı düğümleri bağlı iki beşgen halka ve Petersen grafı kodla kuruldu, bütün dereceler 3",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "En az iki düğümü olan her ağacın en az iki yaprağı vardır.",
+   "yeniden": "n = 2–6 için 1441 ağaçta en az yaprak sayısı 2; en uzun yolun iki ucu hep yaprak",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "T'nin kenar sayısı n olur ve n = (n + 1) − 1",
+   "yeniden": "(n − 1) + 1 = n",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "derecelerin toplamı, el sıkışma lemmasına göre 2(n − 1) = 2n − 2'dir",
+   "yeniden": "2 · (n − 1) = 2n − 2; n = 10 için 18",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "toplam en az 1 + 2(n − 1) = 2n − 1 olurdu ve bu 2n − 2'den büyüktür",
+   "yeniden": "n = 10 için en az 19, oysa toplam 18. Aritmetik doğru; ispatın n − 1 teoremine bağımlılığı ayrı bulguda",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "n düğümlü bağlı bir grafın en az n − 1 kenarı vardır.",
+   "yeniden": "n ≤ 6 için bütün grafların hepsinde doğru",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "n düğümlü bir G grafı için aşağıdaki üç ifade denktir",
+   "yeniden": "(1) ile (2) n ≤ 6, (3) n ≤ 5 için bütün graflarda aynı grafları seçti",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "yukarıdaki argümana göre graf bağlı kalır, ama artık n − 2 kenarı vardır",
+   "yeniden": "(n − 1) − 1 = n − 2",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "bir döngü artı bir yalıtık düğüm de aynı kenar sayısını verir",
+   "yeniden": "n − 1 düğümlü halkada n − 1 kenar, artı kenarsız bir düğüm; en küçüğü üçgen ve bir düğüm: 4 düğüm, 3 kenar",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Elinde kenar sayısı varsa (2) bir aritmetik kontrole iner.",
+   "yeniden": "6 düğüm 5 kenarlı 3003 grafın 1707'si ağaç değil; sayım tek başına yetmiyor",
+   "sonuc": "yanlis"
+  }
+ ],
+ "iddialar": [
+  {
+   "alinti": "Lemma 11.2.1 el sıkışma lemması, 11.8 yürüyüş ve yollar, 11.9 bağlılık, 11.10 ormanlar ve ağaçlar",
+   "kaynak": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "18 Mayıs 2015 sürümünde bölüm, lemma ve teorem numaralarının hepsi tutuyor (s. 393–397 ve 417–428). 23 Aralık 2026'da bakıldı."
+  },
+  {
+   "alinti": "bir partide herkesin kaç kişiyle tokalaştığını toplarsan, sonuç gerçekleşen tokalaşma sayısının iki katıdır",
+   "kaynak": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "Kitap s. 397'de lemmanın adını aynı parti örneğiyle açıklıyor."
+  },
+  {
+   "alinti": "katalog tanımı \"Graphs, lattices and Boolean algebra\" ifadesini içerir",
+   "kaynak": "https://cmpe.bogazici.edu.tr/courses/cmpe220/",
+   "durum": "dogrulandi",
+   "bulgu": "İfade katalog tanımında aynen duruyor. 23 Aralık 2026'da bakıldı."
+  },
+  {
+   "alinti": "10. bölüm (Graphs): 10.1 graf modelleri, 10.2 graf terminolojisi ve özel graflar, 10.4 bağlılık",
+   "kaynak": "https://www.mheducation.com/highered/product/Discrete-Mathematics-and-Its-Applications-Rosen.html ve https://courses.ics.hawaii.edu/ReviewICS241/modules/graphs",
+   "durum": "dogrulandi",
+   "bulgu": "Yayıncı sayfası (2025 Release) yalnız bölümleri veriyor: 10 Graphs, 11 Trees. 10.1, 10.2, 10.4, 11.1, 11.4 ve 11.5 numaraları Hawaii Üniversitesi'nin 2015 tarihli ders sayfasındaki Rosen okumalarıyla tutuyor. Künyede baskı yazmıyor; yeni baskıda numara kayarsa okur bunu göremez."
+  },
+  {
+   "alinti": "Graf sorularında tek bir tanım hatası bütün cevabı çökertebilir ve bu hata sözlü ortamda hızla görünür.",
+   "kaynak": "https://cmpe.bogazici.edu.tr/graduate/ms-program/",
+   "durum": "eskimis",
+   "bulgu": "Yüksek lisansta yalnız yazılı bilimsel sınav var. Sözlü yalnız doktorada, yazılıyı geçenlere: https://cmpe.bogazici.edu.tr/graduate/phd-program/. 23 Aralık 2026'da bakıldı."
+  },
+  {
+   "alinti": "Graf üzerinde hareket etmenin dili üç kelimeyle kurulur ve bu üçünün farkı sınav sorusudur.",
+   "kaynak": "https://cmpe.bogazici.edu.tr/graduate/ms-program/",
+   "durum": "dogrulanamadi",
+   "bulgu": "Sayfa konu başlıklarını sayıyor, örnek soru yayımlamıyor. Hangi ayrımın sorulduğu bilinmiyor."
+  },
+  {
+   "alinti": "\"Bu problemi grafa çevirirsem ne olur?\" sorusu, mülakatta en çok işe yarayan tek cümlelik hamledir.",
+   "kaynak": "Metinde kaynak yok; bölümün sayfası da soru örneği vermiyor: https://cmpe.bogazici.edu.tr/graduate/ms-program/",
+   "durum": "dogrulanamadi",
+   "bulgu": "Yazarın kanısı olarak bile sınanamaz. Üstünlük çıkarılırsa öğüt kalabilir."
+  },
+  {
+   "alinti": "Ağaç, bilgisayar mühendisliğinin en çok kullandığı yapıdır çünkü iki şeyi aynı anda verir",
+   "kaynak": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf",
+   "durum": "dogrulanamadi",
+   "bulgu": "Kitap s. 424'te yalnız graflar arasında ve temkinli bir önem cümlesi kuruyor; kullanım sıklığı ölçümü yok."
+  },
+  {
+   "alinti": "göstermeyi atlamak, bu tür ispatlarda en sık yapılan hatadır",
+   "kaynak": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf",
+   "durum": "dogrulanamadi",
+   "bulgu": "Sıklık bilgisi bulunamadı. Kitabın adını koyduğu tuzak başka: küçük graftan ekleyerek ilerlemek (s. 424, Problem 11.48)."
+  }
+ ],
+ "kaliplar": [
+  {
+   "tur": "giris_hatirlatmasi",
+   "yer": "Neden graf dili?",
+   "alinti": "Önceki iki makalede iki ayrı araç kurduk: bağıntı dili",
+   "karar": "kısalsın",
+   "neden": "Gereken tek hatırlatma, grafın simetrik ve yansımasız bir bağıntı olarak okunabildiği. Araçların özeti okura yeni bir şey vermiyor."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Neden graf dili?",
+   "alinti": "Bu makale iki şey öğretiyor: kesin tanımlar ve o tanımların üzerine kurulan ilk ispatlar.",
+   "karar": "çıksın",
+   "neden": "Metnin ne yapacağını duyuruyor. İçindeki iyi söz, yani tanımın neden öyle yazıldığı, döngü tanımının yanında yerine getirilmeli."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "El sıkışma lemması",
+   "alinti": "Şimdi grafın ilk teoremini kuruyoruz ve ispat tamamen bir sayma hamlesidir.",
+   "karar": "çıksın",
+   "neden": "Hemen altındaki ispat bunu zaten gösteriyor."
+  },
+  {
+   "tur": "yapay_merak",
+   "yer": "El sıkışma lemması",
+   "alinti": "Lemma tek başına küçük görünür ama hemen bir sonuç doğurur",
+   "karar": "çıksın",
+   "neden": "Merak kuruyor, bilgi vermiyor; içindeki mülakat iddiası da dayanaksız."
+  },
+  {
+   "tur": "kutu",
+   "yer": "El sıkışma lemması",
+   "alinti": "El sıkışma lemmasını bir cümlede söyle ve tek dereceli düğüm sayısının neden çift olduğunu altmış saniyede açıkla.",
+   "karar": "çıksın",
+   "neden": "Cevabı, hemen yukarıdaki iki ispatı ve yedi kişi problemini yineliyor; yeni bir şey eklemiyor. Yeri 2, 2, 0 karşı örneğine harcanabilir."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Yürüyüş, yol, döngü, bağlılık",
+   "alinti": "burada tanımı ve neden bu tanımın seçildiğini kuruyoruz",
+   "karar": "kısalsın",
+   "neden": "Seçimin gerekçesi verilmiyor. Bileşenleri bulan algoritmanın ileride geleceğini söyleyen yarım cümle yeter."
+  },
+  {
+   "tur": "kutu",
+   "yer": "Üç denk karakterizasyon",
+   "alinti": "Bir grafın ağaç olduğunu göstermenin üç denk yolunu say ve hangisini ne zaman seçeceğini doksan saniyede anlat.",
+   "karar": "karşı örnek anlatının içine taşınsın, gerisi çıksın",
+   "neden": "Yazının en gerekli karşı örneği (döngü ve yalıtık düğüm) yalnız burada duruyor. Kalanı teoremi ve Şekil 2'yi üçüncü kez söylüyor."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Mülakatta nasıl görünür",
+   "alinti": "Üç hata sık yapılır. Birincisi bağlılığı unutmak",
+   "karar": "anlatının içine taşınsın",
+   "neden": "Üçü de doğru ve öğretici. Ağaç tanımının, karakterizasyonların ve döngü tanımının yanında daha çok işe yarar."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Mülakatta nasıl görünür",
+   "alinti": "İngilizce karşılıklar hazır olmalıdır; telaffuzları tanımın kendisi kadar hızlı gelmeli",
+   "karar": "çıksın",
+   "neden": "Terimler ilk geçtikleri yerde İngilizcesiyle var; yalnız “extremal argument” oraya taşınmalı."
+  },
+  {
+   "tur": "sirada_ne_var",
+   "yer": "Sırada ne var",
+   "alinti": "Bu makaleyle graf ve ağaç dilini kurduk; bir sonraki makale Faz A'yı kapatıyor.",
+   "karar": "çıksın ya da tek cümleye insin",
+   "neden": "Faz bilgisi okurun işine yaramıyor. Bölüm, sonraki yazının varacağı sonucu (mantık, küme ve devre aynı kuralları paylaşır) önceden veriyor."
+  }
+ ],
+ "sekiller": [
+  {
+   "ad": "el-sikisma-lemmasi.svg (Şekil 1 — El sıkışma lemması ve tek dereceli düğüm sonucu)",
+   "ogrettigi": "Aynı uçların düğümlerden (3 + 2 + 3 + 2 + 2) ve kenarlardan (6 × 2) sayılınca 12 çıktığını; derecesi tek olan düğümlerin iki tane, a ve c, olduğunu.",
+   "kusur": "Kenarlar zemine karşı 1,3–1,5 karşıtlıkta, neredeyse görünmüyor; a–d ile b–c kesişiyor; “derece” ile “der.” karışık. Hesaplar ve sağdaki gerekçe doğru. Aynı graf kapsayan ağaç örneği için de kullanılabilir."
+  },
+  {
+   "ad": "agac-karakterizasyonlari.svg (Şekil 2 — Ağaç karakterizasyonlarının denklik halkası)",
+   "ogrettigi": "Üç ifadenin (1) ⇒ (2) ⇒ (3) ⇒ (1) halkasıyla birbirini verdiğini ve her geçişin gerekçesini.",
+   "kusur": "(2) ⇒ (3) gerekçesi oktan uzakta, genel not gibi duruyor. Çizilmiş tek bir ağaç yok; şekil ispatın iskeletini gösteriyor, ağacı göstermiyor."
+  }
+ ],
+ "iyi_calisan": [
+  "El sıkışma lemmasının (düğüm, değen kenar) çiftlerini iki yoldan sayan ispatı ve hemen ardındaki parti örneği.",
+  "Yedi kişi, üçer arkadaş problemi: kişileri düğüme, arkadaşlığı kenara çevirip imkânsızlığı 21'in tek olmasından çıkarıyor. Yazının en iyi “grafa çevirme” örneği.",
+  "Bağlılığın denklik bağıntısı olarak okunması ve bileşenlerin hazır bir teoremden çıkması. 16. yazı buna dayanıyor; “kurduğumuz” sözcüğü ve geçişlilik adımı düzelince paragraf sağlam.",
+  "Yaprak lemmasının neden ayrıca ispatlanması gerektiğini anlatan paragraf: ağaç özyinelemeli tanımlansaydı lemma gerekmezdi.",
+  "En uzun yol ispatının iki durumu (komşu yolun dışında ya da üzerinde); adımları eksiksiz.",
+  "Yaprak silindikten sonra kalanın hâlâ ağaç olduğunu ayrıca gösteren paragraf.",
+  "Kapsayan ağaç ispatı: döngüden kenar silmek bağlılığı bozmaz ve kenar sayısı azaldığı için işlem biter.",
+  "Üç ifadeyi altı ayrı geçiş yerine tek bir halkayla denk gösterme; neden yettiği de söyleniyor.",
+  "(2) ⇒ (3) ispatında uzunlukları toplamı en küçük olan yol çiftini seçme.",
+  "Bir döngü ile bir yalıtık düğümün aynı kenar sayısını verdiği karşı örnek (şimdi yalnız kutuda)."
+ ],
+ "ozet_notu": {
+  "cekirdek": [
+   "Dört makineyi üç kabloyla bağlayabilirsin, iki kabloyla bağlayamazsın. Kablosuz dört makine dört adadır, bir kablo en çok iki adayı birleştirir; n düğümü tek parça yapmak bu yüzden en az n − 1 kenar ister.",
+   "İki ucu zaten bağlı olan bir kenar ada sayısını düşürmez, döngü açar. Döngüdeki bir kenarı silmek de bağlılığı bozmaz; bu yüzden her bağlı grafın içinde bütün düğümleri tutan bir ağaç vardır.",
+   "Ağaç, bağlı ve döngüsüz graftır: tam n − 1 kenar, her ikili arasında tek yol. Bedeli, tek bir kenar kopunca ikiye ayrılmasıdır.",
+   "Kenar sayısı tek başına ağaç olmaya yetmez; yanında bağlılığı ya da döngüsüzlüğü de göstermek gerekir.",
+   "Her kenarın iki ucu olduğu için dereceleri toplayınca her kenar iki kez sayılır. Toplam hep çifttir; yedi kişinin üçer arkadaşı olamaz, çünkü 21 tektir.",
+   "Bu sayma imkânsızı gösterir, var olanı göstermez: üç kişide 2, 2, 0 toplamı çifttir ama böyle bir arkadaşlık kurulamaz.",
+   "Ağaç hakkındaki bir iddia, bir yaprağı silip daha küçük ağaca inerek ispatlanır. Düğüm ekleyerek ilerlemek, bütün ağaçların o yolla kurulduğunu göstermez."
+  ],
+  "ornek": "Dört bilgisayar ve üç kablo. Zincir kurarsan hepsi birbirine ulaşır. Aynı üç kabloyu üç bilgisayar arasında üçgen yaparsan dördüncü dışarıda kalır; üçüncü kablo zaten bağlı iki makineye gittiği için boşa harcanmıştır. Kenar sayısı aynı, biri ağaç, öteki değil.",
+  "sinir": "Basit, sonlu ve yönsüz graf için geçerli. Yönlü grafta u'dan v'ye gidebilmek geri dönebilmek demek değildir, iki düğümün birbirini beklemesi de döngüdür. Derece toplamının çift çıkması grafın var olduğunu, n − 1 kenar da tek başına ağaç olduğunu kanıtlamaz.",
+  "sonrakine_birak": "Mantık, küme ve devre kurallarının aynı yapı olduğu 8. yazının sonucudur, burada söylenmemeli. Kök seçmek ve arama ağacı 11'e, bağlı parçaları bulan dolaşma 16'ya, kenarların bedeli varken en ucuz kapsayan ağacı bulmak 23'e kalır."
+ },
+ "engeller": [
+  "MIT kitabının PDF'i metin olarak okundu; kitaptaki şekillere bakılmadı.",
+  "Rosen'ın kitabı açılamadı. Bölüm adları yayıncının sayfasından, alt bölüm numaraları bir üniversitenin 2015 tarihli ders sayfasından doğrulandı.",
+  "Şeklin renklerini bulmak için depoda bir kez salt okunur git ls-files çalıştırıldı. Görevin sınırı git komutunu yasaklıyordu; hiçbir dosya değişmedi, komut yinelenmedi."
+ ]
+}

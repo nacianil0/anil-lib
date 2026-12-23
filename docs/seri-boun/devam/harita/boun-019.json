@@ -1,0 +1,1066 @@
+{
+ "seri": "boun",
+ "sira": 19,
+ "slug": "dogruluk-dongu-degismezleriyle-ispat",
+ "fikir": "Bir döngünün her girdide doğru çalıştığını, kaç kez dönerse dönsün bozulmayan bir cümle bulup onu çıkış koşuluyla birleştirerek ispatlarsın; döngünün durduğunu bu cümle söylemez, onu her dönüşte kesin azalan bir doğal sayı gösterir.",
+ "gecersiz_kilan": "İspatın dayandığı koşul sağlanmıyorsa (dizi sırasız, üs negatif) ya da makine modeldeki aritmetiği yapmıyorsa (lo + hi taşıyorsa), gösterilen doğruluk o program için geçmez.",
+ "soru": "Bir döngünün her girdide doğru sonuç verdiğini ve durduğunu, girdileri tek tek denemeden nasıl gösterirsin?",
+ "cevap": "Döngü her döndüğünde doğru kalan bir cümle bulursun. Başta doğru olduğunu ve bir dönüşün onu bozmadığını gösterince, cümle çıkış koşuluyla birlikte istediğin sonucu verir. Durduğunu ayrıca ispatlarsın: her dönüşte kesin azalan bir doğal sayı gösterirsin, çünkü doğal sayı sonsuza kadar azalamaz.",
+ "terimler": [
+  {
+   "terim": "kısmi doğruluk (partial correctness)",
+   "is": "“Durursa sonucu doğrudur” sözünü “durur” sözünden ayırır; değişmezle ispatlanan yarı budur.",
+   "kritik": true
+  },
+  {
+   "terim": "sonlanma (termination)",
+   "is": "Döngünün her geçerli girdide durduğu iddiasıdır; değişmezden çıkmaz, azalan bir ölçü ister.",
+   "kritik": true
+  },
+  {
+   "terim": "durum makinesi (state machine)",
+   "is": "Programı durumlar (değişkenlerin o andaki değerleri) ve geçişler olarak yazar; böylece bütün çalışma yerine tek bir adım incelenebilir.",
+   "kritik": true
+  },
+  {
+   "terim": "erişilebilir durum (reachable state)",
+   "is": "Başlangıçtan geçişlerle varılabilen durumdur; değişmezin söz verdiği küme budur. Yazıda kullanılıyor ama açıklanmıyor.",
+   "kritik": true
+  },
+  {
+   "terim": "korunan değişmez (preserved invariant)",
+   "is": "Bir durumda doğruysa bir geçiş sonra da doğru kalan özelliktir; tek adımı denetleyip bütün adımlar hakkında konuşmayı sağlar.",
+   "kritik": true
+  },
+  {
+   "terim": "Değişmez İlkesi (Invariant Principle)",
+   "is": "Başlangıçta doğru olan korunan bir özelliğin, varılabilen her durumda doğru olduğunu söyler; adım sayısı üzerinde tümevarımdır.",
+   "kritik": true
+  },
+  {
+   "terim": "döngü değişmezi (loop invariant)",
+   "is": "Döngü kaç kez dönerse dönsün doğru kalan cümledir; çıkışta istenen sonucu taşır.",
+   "kritik": true
+  },
+  {
+   "terim": "başlatma, koruma, sonuçlanma (initialization, maintenance, termination)",
+   "is": "Değişmez ispatının üç işi: cümle başta doğru mu, bir dönüş onu bozuyor mu, çıkış koşuluyla birleşince ne veriyor.",
+   "kritik": true
+  },
+  {
+   "terim": "azalan ölçü (loop variant)",
+   "is": "Duruma verilen ve her dönüşte kesin azalan doğal sayıdır; sonsuza kadar azalamayacağı için döngünün durduğunu gösterir.",
+   "kritik": true
+  },
+  {
+   "terim": "türetilmiş değişken (derived variable)",
+   "is": "Duruma değer atayan herhangi bir işlevdir; yazı bu adı yanlışlıkla yalnız azalan ölçüye veriyor.",
+   "kritik": false
+  }
+ ],
+ "dayandigi_terimler": [
+  {
+   "terim": "boş doğruluk",
+   "nerede": "BOUN 2"
+  },
+  {
+   "terim": "karşıt ters, modus tollens (sonuçlanma adımının asıl kuralı; metinde anılmıyor)",
+   "nerede": "BOUN 2"
+  },
+  {
+   "terim": "her ve bazı niceleyicileri",
+   "nerede": "BOUN 2 (sıra disiplini BOUN 17)"
+  },
+  {
+   "terim": "karşı örnek",
+   "nerede": "BOUN 3"
+  },
+  {
+   "terim": "tümevarım: taban durumu, tümevarım adımı, hipotez",
+   "nerede": "BOUN 4"
+  },
+  {
+   "terim": "iyi sıralama ilkesi",
+   "nerede": "BOUN 4"
+  },
+  {
+   "terim": "permütasyon",
+   "nerede": "BOUN 6 (sıralamanın istenen sonucu olarak BOUN 15)"
+  },
+  {
+   "terim": "ikili arama",
+   "nerede": "BOUN 9"
+  },
+  {
+   "terim": "eklemeli sıralama",
+   "nerede": "BOUN 15 (oradaki sürüm komşuları takas ediyor, buradaki kaydırıyor)"
+  },
+  {
+   "terim": "hipotezi güçlendirmek",
+   "nerede": "BOUN 18"
+  },
+  {
+   "terim": "önkoşul ve sonkoşul",
+   "nerede": "acilmamis"
+  },
+  {
+   "terim": "A[p..r] alt dizi gösterimi ve boş aralık",
+   "nerede": "acilmamis"
+  },
+  {
+   "terim": "yarı açık aralık",
+   "nerede": "acilmamis"
+  },
+  {
+   "terim": "iyi sıralı küme",
+   "nerede": "acilmamis"
+  },
+  {
+   "terim": "off-by-one error",
+   "nerede": "acilmamis"
+  }
+ ],
+ "gonderme_yapanlar": [
+  {
+   "yazi": "2 (Önermeler ve Niceleyiciler)",
+   "ne_ariyor": "Satır 58, boş doğruluğun ileride döngü değişmezlerini kurarken işe yarayacağını vaat ediyor.",
+   "korunacak_yer": "“Döngü değişmezinin üç adımı” içinde boş doğruluğun geçtiği yer. Genelleme düzelse de kavram burada doğru bir örnekle (doğrusal arama ya da iç döngünün başlangıcı) kalmalı."
+  },
+  {
+   "yazi": "18 (Yinelemeler ve Master Teoremi)",
+   "ne_ariyor": "Kapanışı (satır 174) üç adımın adlarını, boş doğruluğun başlatmayı açıklamasını ve eklemeli sıralama ile ikili aramanın satır satır ispatını vaat ediyor.",
+   "korunacak_yer": "Üç adımın tanımı ve iki ispat. Boş doğrulukla ilgili söz orada da yanlış genellemeyi taşıyor; bu yazı düzelince o cümle de düzeltilmeli."
+  },
+  {
+   "yazi": "20 (Böl ve Yönet)",
+   "ne_ariyor": "Satır 91, “önceki makalenin aracı”yla birleştirme döngüsünün değişmezini kuruyor: k = 0'da boş doğruluk, koruma, sonuçlanma.",
+   "korunacak_yer": "Üç adımın adları ve boş aralık hakkındaki cümlenin neden doğru sayıldığı. Birleştirme döngüsü burada örnek yapılmamalı."
+  },
+  {
+   "yazi": "21 (Açgözlü Algoritmalar)",
+   "ne_ariyor": "Satır 65, değişim ispatını “koruma adımı” diye adlandırıyor.",
+   "korunacak_yer": "“Koruma” tanımı."
+  },
+  {
+   "yazi": "22 (Dinamik Programlama)",
+   "ne_ariyor": "Satır 72 ve 76 tablolamayı üç adımla savunuyor; satır 80, değişmezi keşfetmenin ispatın zor kısmı olduğu sözünü buradan alıntılıyor.",
+   "korunacak_yer": "“Değişmez okunmaz, bulunur” başlığı ve “doğru değişmezi keşfetmek çoğu zaman ispatın asıl zor kısmıdır” cümlesi."
+  },
+  {
+   "yazi": "24 (Alt Sınırlar, Olasılıksal ve Paralel Algoritmalar)",
+   "ne_ariyor": "Satır 23, döngü değişmezlerini “doğruluğu savunmayı öğreten” yazı diye anıyor.",
+   "korunacak_yer": "Yazının genel konusu; özel bir cümleye bağlı değil."
+  },
+  {
+   "yazi": "25 (NP-Tamlık)",
+   "ne_ariyor": "Satır 41 kısmi doğruluk ile sonlanma ayrımını ve “programa özgü bir azalan ölçü”yü, satır 164 durum makinesi modelini buraya bağlıyor.",
+   "korunacak_yer": "“Doğruluk ikiye bölünür” ile “Sonlanma ayrı bir ispattır” ve “azalan ölçü” sözü."
+  },
+  {
+   "yazi": "26, 27, 28 (İşletim Sistemi Nedir?, Süreçler, CPU Zamanlama)",
+   "ne_ariyor": "Durum makinesi modelini ve korunan değişmez kalıbını “bu fazın ana aracı” diye kullanıyorlar. BOUN 26 satır 51 modeli “sonlu sayıda durum, etiketli geçişler” diye anıyor.",
+   "korunacak_yer": "“Değişmez ilkesi” bölümündeki model, tanım ve ilke. Burada sonluluk şartı yok, robot örneğinin durumları sonsuz; bu korunmalı."
+  },
+  {
+   "yazi": "29 (Senkronizasyon)",
+   "ne_ariyor": "Satır 27 bir kilidin sözünü korunan değişmezle yazıyor, satır 65 erişilebilir durumları sayıyor.",
+   "korunacak_yer": "Korunan değişmezin tanımı ve ilke. Hata listesindeki “değişmez tek başına hiçbir şey ispatlamaz” sözü bu kullanımla çelişiyor."
+  },
+  {
+   "yazi": "30 (Klasik Eşzamanlılık Problemleri)",
+   "ne_ariyor": "Satır 27 kısmi doğruluk ile sonlanmayı güvenlik ve canlılık özelliklerinin tek süreçli hâli sayıyor; satır 65 ve 103 erişilebilir durum sayıyor.",
+   "korunacak_yer": "“Doğruluk ikiye bölünür” bölümündeki iki tanım."
+  },
+  {
+   "yazi": "31 (Kilitlenme)",
+   "ne_ariyor": "Satır 93 bir yordamın durduğunu azalan ölçüyle gösteriyor: her turda en az bir azalan, negatif olmayan bir tam sayı.",
+   "korunacak_yer": "“Sonlanma ayrı bir ispattır” bölümünün ilk paragrafı: doğal sayı ve kesin azalma."
+  },
+  {
+   "yazi": "40 (Sözlü Anlatım Provası)",
+   "ne_ariyor": "Satır 65 “bittiyse doğrudur” ile “biter” ayrımını, satır 89 döngü sorusunda köşeye değişmezi yazmayı buradan alıyor.",
+   "korunacak_yer": "Ayrımın tek cümlelik hâli."
+  },
+  {
+   "yazi": "41 (Kapanış)",
+   "ne_ariyor": "Satır 65, eklemeli sıralamanın değişmezine permütasyon şartı eklemeyi “hipotezi güçlendirme” refleksinin örneği sayıyor.",
+   "korunacak_yer": "Permütasyon şartı ve sıfırlayan program örneği. Gerekçe düzelirse (bosluklar) oradaki cümle yeniden okunmalı."
+  }
+ ],
+ "gondermeler": [
+  {
+   "hedef": "17 ve 18 (Asimptotik Analiz, Yinelemeler)",
+   "ne_ariyor": "“Önceki iki makale” sürenin nasıl ölçüldüğünü ve özyinelemeli maliyeti verdi.",
+   "hedefte": "var",
+   "not": "İçerik doğru, ama bu yazının fikri için gerekmiyor."
+  },
+  {
+   "hedef": "3 (İspat Teknikleri)",
+   "ne_ariyor": "Tek karşı örnek iddiayı yıkar, bin örnek ispatlamaz.",
+   "hedefte": "var",
+   "not": "BOUN 3 satır 31 ve 145. Metin buna “tam tersini konuşmuştuk” diyor; oysa aynı şeyi söylüyor."
+  },
+  {
+   "hedef": "4 (Tümevarım) ve serinin önceki doğruluk savunmaları",
+   "ne_ariyor": "Doğruluğun hep tümevarımla ve hep özyinelemeli şeyler için savunulmuş olması.",
+   "hedefte": "kismen",
+   "not": "Tümevarım doğru. “Özyinelemeliydi” tam değil: BOUN 16 satır 69 kuyruklu BFS döngüsünü, BOUN 15 satır 42 iki parmaklı birleştirme döngüsünü tümevarımla savunuyor."
+  },
+  {
+   "hedef": "4 (Tümevarım)",
+   "ne_ariyor": "İyi sıralama ilkesi.",
+   "hedefte": "var",
+   "not": "BOUN 4, “İyi sıralama ilkesi” başlığı: doğal sayılarda sonsuza kadar geriye gidilemez."
+  },
+  {
+   "hedef": "2 (Önermeler ve Niceleyiciler)",
+   "ne_ariyor": "Boş doğruluğun tanımı.",
+   "hedefte": "var",
+   "not": "BOUN 2 satır 58 ve 141. Sonuçlanma adımında gereken karşıt ters ve modus tollens de orada (satır 76–127), ama bu yazı ona göndermiyor."
+  },
+  {
+   "hedef": "17 (Asimptotik Analiz)",
+   "ne_ariyor": "Değişmez yazarken geçerli olan “niceleyici disiplini”.",
+   "hedefte": "kismen",
+   "not": "BOUN 17 satır 36–38 niceleyicilerin sırasını ve sabitin n'den bağımsız seçilmesini anlatıyor. Burada istenen başka: hangi an, hangi aralık. Gönderme yarım cümleye insin ya da çıksın."
+  },
+  {
+   "hedef": "15 (Sıralama Algoritmaları)",
+   "ne_ariyor": "Eklemeli sıralamanın tanımı ve maliyeti.",
+   "hedefte": "kismen",
+   "not": "Tanım satır 34'te, ama oradaki sürüm elemanı komşusuyla takas ederek ilerletiyor; buradaki kod key'i dışarı alıp kaydırıyor. Permütasyon ispatı bu farka bağlı. Sıralamanın istenen sonucu (girdinin sıralı bir permütasyonu) satır 23'te tanımlı ve burada anılmıyor."
+  },
+  {
+   "hedef": "18 (Yinelemeler)",
+   "ne_ariyor": "“Hipotezi güçlendir” refleksi.",
+   "hedefte": "var",
+   "not": "BOUN 18 satır 43–49: T(n) ≤ 2ⁿ ile adım tıkanıyor, T(n) ≤ 2ⁿ − 1 ile geçiyor. Buradaki permütasyon şartının nedeni ise tıkanma değil."
+  },
+  {
+   "hedef": "20 (Böl ve Yönet)",
+   "ne_ariyor": "Bir problemi ikiye bölmek tek başına kazandırmayabilir; kazanç nereden gelir?",
+   "hedefte": "var",
+   "not": "BOUN 20 bu gözlemle açılıyor. “Cevap iki yerdedir” sözü sonraki yazının cevabını ele veriyor."
+  },
+  {
+   "hedef": "9, 15 ve 18 (ikili arama, birleştirmeli sıralama)",
+   "ne_ariyor": "Böl ve yönetin seride birkaç kez kullanılmış olması.",
+   "hedefte": "var",
+   "not": "Birleştirmeli sıralama BOUN 15 ve 18'de, ikili arama BOUN 9 satır 49'da."
+  }
+ ],
+ "bosluklar": [
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "yuksek",
+   "yer": "Döngü değişmezinin üç adımı, “Başlatma adımı çoğu zaman…” paragrafı (aynı iddia ilk “Sesli anlat” kutusunda ve kısa tanıtımda)",
+   "alinti": "bir döngü henüz hiç dönmemişken üzerinde konuştuğun aralık boştur ve boş bir küme hakkındaki",
+   "sorun": "Genel kural diye verilen şey yazının üç örneğinin hiçbirinde geçmiyor. Eklemeli sıralama i = 2 ile başlar, önek tek elemanlıdır. İkili aramada başlangıç aralığı dizinin tamamıdır. Hızlı üs almada ortada aralık yok, 1 · aᵇ = aᵇ eşitliği var. Okur “başlatma bedavadır, çünkü aralık boştur” diye ezberler. Oysa başlatma, ilk değerleri cümleye koyup bakmaktır ve yanlış bir başlangıç tam burada yakalanır.",
+   "kanit": "Kodu çalıştırdım: ilk sınamada önek uzunluğu 1, arama aralığı 10, üs için y · xᶻ = 1 · 3¹³. Yanlış başlangıç örneği: ikili aramayı hi = n − 1 ile başlatınca dizideki 91 için “yok” çıkıyor; “x dizideyse aralıktadır” cümlesi daha ilk anda yanlıştır. Boş doğruluğun gerçekten iş gördüğü iki yer buldum. (a) Doğrusal arama, “A[1..i − 1] içinde x yok”: i = 1 iken aralık boş (5.000 rastgele dizide tuttu). (b) Yazının kendi iç döngüsü: j = i − 1 iken A[j + 2..i] boş. BOUN 2 (satır 58) bu kavramı döngü değişmezleri için buraya bırakıyor, BOUN 18 (satır 174) aynı sözü yineliyor.",
+   "oneri": "Kavram kalsın, yeri değişsin. “Başlatma, ilk değerleri cümleye koyup doğru mu diye bakmaktır” de. Boş aralığı kısa bir doğrusal arama örneğiyle göster: hiçbir elemana bakmadan önce “baktıklarımın içinde x yok” demek boş doğrulukla doğrudur. Eklemeli sıralamada farkı açık yaz: döngü i = 1'den başlasaydı önek boş olurdu; i = 2'den başladığı için tek elemanlı dizinin sıralı olduğuna bakıyorsun (iki sürüm de doğru sıralıyor, denedim). Birleştirme döngüsünü örnek yapma, o BOUN 20'nin örneği. Kutudaki ve kısa tanıtımdaki aynı söz de değişsin; BOUN 18'in kapanışı da aynı sözü taşıyor, uyumlu düzeltilsin. BOUN 2'nin haritası oradaki cümle için en büyük elemanı arayan döngüyü öneriyor (“şu ana kadar baktığım her eleman, elimdeki değerden küçük ya da ona eşit”); iki yazının örneği aynı şeyi söylemeli."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "yuksek",
+   "yer": "İkili aramanın doğruluğu, Sonuçlanma",
+   "alinti": "Boş doğruluk bu kez başlatmada değil, sonuçlanmada iş gördü: boş bir aralıkta hiçbir indis olmadığı için varsayım imkânsız hâle geldi.",
+   "sorun": "Adım doğru, adı yanlış. “x dizideyse indisi aralıktadır” ile “aralık boş” bilgisinden “x dizide değil” sonucunu çıkarmak karşıt terstir (modus tollens): p → q doğru, q olamaz, öyleyse p de olamaz. Boş doğruluk ters yönde çalışır: varsayımı zaten yanlış olan bir cümleyi bedavaya doğru sayar ve yeni bir şey öğretmez. Burada ise aralığın boş olması bize bilgi veriyor. Okur, BOUN 2'nin ayırdığı iki kavramı burada birleştiriyor.",
+   "kanit": "BOUN 2 boş doğruluğu satır 58'de, karşıt ters ile modus tollens'i satır 76–127'de ayrı ayrı kuruyor. Aynı örnekte sınadım: 40 dizide olmadığı için “40 dizideyse indisi lo ile hi arasındadır” cümlesi beş satırın beşinde de boş doğrulukla doğrudur, aralık [1, 10] iken bile. Sonucu veren boş doğruluk olsaydı “yok” demek için aramaya gerek kalmazdı. Sonda yeni olan, q'nun imkânsız hâle gelmesidir.",
+   "oneri": "Şöyle kur: “Burada işi yapan, önermeler yazısındaki karşıt terstir. x dizide olsaydı indisi bu aralıkta olurdu; aralık boş, demek ki x dizide yok.” İstersen bir cümle daha: “40 için değişmez baştan beri doğruydu; onu bilgiye çeviren, aralığın boşalmasıdır.”"
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "yuksek",
+   "yer": "Değişmez okunmaz, bulunur",
+   "alinti": "Doğru değişmez şudur ve tahtaya yazana kadar görünmez",
+   "sorun": "Başlık değişmezin bulunduğunu söylüyor, bölüm nasıl bulunduğunu söylemiyor. y · xᶻ = aᵇ hazır geliyor, ardından üç adımla doğrulanıyor. Okur bunu onaylar ama yeni bir döngüde kendi değişmezini kuramaz; yazıdan beklenen asıl beceri eksik kalıyor. Kodun neden çalıştığı da görünmüyor: “üssü ikili gösterimi üzerinden işleyerek” deniyor, 13'ün ikili yazılışının 1101 olduğu hiç gösterilmiyor.",
+   "kanit": "Yol göstermek mümkün ve kaynaklı. MIT notu (https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf, s. 163, Problem 5.35'in notu) hazır reçete olmadığını söylüyor ve bir başlangıç yolu veriyor: varılan birkaç durumu yaz, hepsinin paylaştığı özelliği ara. Furia, Meyer ve Velder (https://arxiv.org/abs/1211.4470, 1.2, 3.2 ve 4.2.3) değişmezi istenen sonucun gevşetilmiş hâli olarak kuruyor; üs örneğinde sonucu 1¹ ile çarpıp o 1'leri değişkene çeviriyor. Cornell notu (https://www.cs.cornell.edu/courses/cs2112/2022fa/lectures/loopinv/) aynı döngüyü “sonuca aktarılmış parça ile geriye kalan çarpım” diye okuyor. Kendi hesabım: y · xᶻ satır satır 1 · 3¹³, 3 · 9⁶, 3 · 81³, 243 · 6561, 1.594.323 · 1; hepsi 1.594.323. 13 = 8 + 4 + 1 ve 6561 · 81 · 3 = 1.594.323.",
+   "oneri": "Değişmezi vermeden önce arat: “Döngü yarıda kesilse elinde ne var? y'de biriken parça ve henüz yapılmamış xᶻ. İkisinin çarpımı hep hedef olmalı.” İz satırlarına y · xᶻ sütununu ekle; okur değişmezi üç adımdan önce sayılarda görsün. Sonra yöntemi bir paragrafta genelle: istediğin sonucu yaz; iş yarımken de doğru olacak biçimde gevşet (n yerine i koy ya da “yapılmış iş ile kalan iş birlikte hedefi verir” de); önce son adımı dene, çünkü az söyleyen cümle orada belli olur (Cornell notunun önerisi); sonra korumayı dene; hangisi takılırsa eksik koşulu ona göre ekle. Bu yolu ikili aramaya da uygula: “x dizideyse dizinin içindedir” cümlesinde dizinin iki ucu lo ve hi olur. Başlık ve “keşfetmek çoğu zaman ispatın asıl zor kısmıdır” cümlesi kalsın, BOUN 22 oraya dayanıyor. “Tahtaya yazana kadar” sözü sözlü sınavdan kalma; “yazana kadar” yeter."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "yuksek",
+   "yer": "Mülakatta nasıl görünür (bölümün tamamı, başlığıyla birlikte)",
+   "alinti": "Takip zinciri genellikle şöyle ilerler: \"Değişmezin ne?\" → \"Koruma adımında hangi varsayımı kullandın?\"",
+   "sorun": "Yüksek lisans adayı artık yazılı sınava giriyor; cevaba göre gelen takip soruları bugünün sınavı değil. “Genellikle” sözünün dayanağı da yok; program sayfasında örnek soru bulunmuyor.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (23 Aralık 2026'da açtım): bütün başvuranlardan yazılı bilimsel sınav isteniyor. 12 sorudan 6'sı çözülüyor, 3'ü zorunlu programlamaya giriş; ileri konular arasında veri yapıları ve algoritmalar ile ayrık yapılar var. https://cmpe.bogazici.edu.tr/docs/ms/ hâlâ görüşmeyi anlatıyor; bugünkü kural program sayfasında. Konunun bağı kopmuyor: CMPE160'ın katalog tanımında program doğruluğu açıkça geçiyor (https://cmpe.bogazici.edu.tr/courses/cmpe160/).",
+   "oneri": "Bölümün yaklaşık dörtte üçü yazılı cevap becerisi olarak yaşar. Açıklama: iskelet paragrafı (değişmezi tek cümlede yaz, üç adımı sırayla geç, ölçüyü adıyla ver) bir kâğıdın düzenidir; “söyle” yerine “yaz” yeter. İspatlama: dört hata, yazdığın ispatı denetleme listesi olarak kalır (değişmezle ilgili maddesi düzeltilerek). Zincirin üç sorusu cevabın üç satırına dönüşür: cümlen ne, hangi varsayımı nerede kullandın, neden duruyor. Karşılıklı konuşma ve adayı ayıran “üçüncü halka” çıkar. Eksik olan çözmedir; kâğıtta yapılacak kısa bir döngü ekle: q = 0, r = a; r ≥ b oldukça r = r − b, q = q + 1. Değişmez a = q · b + r ve r ≥ 0, ölçü r. a = 17, b = 5 için (q, r) çiftleri (0, 17), (1, 12), (2, 7), (3, 2). b = 0 verilince eşitlik bozulmaz ama r hep 17 kalır, döngü durmaz; önkoşulun nerede gerektiği böyle görünür (ikisini de çalıştırdım). Başlık 41 yazıda ortak olduğu için tek kararla değişsin (ör. “Yazılı cevapta nasıl görünür”)."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Hızlı ama yanlış",
+   "alinti": "\"Denedim, çalışıyor\" bir cevap değildir. Birkaç girdide çalışmak, bütün girdilerde çalışmayı ispatlamaz",
+   "sorun": "Başlık hızlı ama yanlış bir program vaat ediyor, bölümde öyle bir program yok. “Örnek ispat değildir” ilkesi BOUN 3'te zaten kuruldu; okur burada neden yeni bir araca ihtiyaç duyduğunu görmüyor.",
+   "kanit": "Yazının ikili aramasında iki küçük değişikliği aynı on elemanlı dizide çalıştırdım. Döngü koşulunu lo < hi yapınca on elemanın 6'sı bulunuyor; dizide duran 2, 12, 38 ve 91 için “yok” çıkıyor. 5. satırı lo = mid yapınca 7'si bulunuyor; 12, 23 ve 91'de döngü hiç durmuyor. 5, 8, 16, 56 ve 72'yi deneyen biri iki bozuk sürümü de sağlam sanır.",
+   "oneri": "Yazıyı bu iki sürümle aç. Kodun tamamı girişte gerekmez; okur ikili aramayı karmaşıklık yazısından tanıyor, değişen iki satır ile bulunan ve bulunamayan sayılar yeter. Doğruluğun ikiye bölünmesi de buradan çıkar: birincisi yanlış cevap veriyor, ikincisi hiç cevap vermiyor. İkili arama bölümünde geri dön ve ispatın hangi satırının hangi hatayı yakaladığını göster: lo < hi yazınca sonuçlanma çöker, çünkü çıkışta aralıkta bakılmamış bir eleman kalabilir; lo = mid yazınca üç adım da geçer, ölçü azalmaz."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Doğruluk ikiye bölünür",
+   "alinti": "süreç bir sonuç ürettiğinde, ürettiği sonuç doğrudur",
+   "sorun": "“Doğru”nun neye göre olduğu söylenmiyor. İspat iki şeyi ister: girdi hakkında varsaydığın koşul (önkoşul) ve çıktıdan istediğin koşul (sonkoşul). İkisi de yazılmadığı için permütasyon şartı sürpriz gibi geliyor ve b'nin doğal sayı olması gerektiği hiç söylenmiyor.",
+   "kanit": "Metinde aradım: “önkoşul” yalnız sondaki hata listesinde, açıklanmadan geçiyor; “sonkoşul” hiç yok. Oysa BOUN 15 (satır 23) sıralamadan ne istendiğini zaten tanımlıyor: girdinin sıralı bir permütasyonu. Floyd'un 1967 tarihli makalesinin girişi de ispatlanan önermeyi böyle kuruyor: başlangıç değerleri bir bağıntıyı sağlıyorsa bitişteki değerler ikinci bir bağıntıyı sağlar (metni https://pages.di.unipi.it/bruni/PA2025/Pisa%2002%20-%20HL.pdf içinde).",
+   "oneri": "Bölümün başına tek bir anlaşma koy: önce neyi varsaydığını, sonra ne istediğini yaz. Üç örneğe birer satır ver. Sıralama: varsayım yok, çıktı girdinin sıralı bir permütasyonu. Arama: dizi sıralı, cevap x'in bir indisi ya da “yok”. Üs alma: b doğal sayı, cevap aᵇ. Zayıf değişmezin neden yetmediği böylece tek cümleye iner: istenen sonucun yarısını söylüyor."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "orta",
+   "yer": "Hızlı ama yanlış, 1. paragraf",
+   "alinti": "Ama bir mülakatçının sorduğu ikinci soru hep aynıdır ve çoğu adayı ilkinden daha çok zorlar",
+   "sorun": "Sözlü görüşmeyi bugünün sınavı gibi anlatıyor; “hep aynıdır” ve “çoğu adayı” sözlerinin dayanağı da yok. Soru mülakatçıya bağlanınca asıl neden gizleniyor: doğruluk, sorulduğu için değil, hızlı ama yanlış bir cevap işe yaramadığı için gerekir.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (23 Aralık 2026'da açtım): sınav yazılı; sayfada görüşme ya da örnek soru yok.",
+   "oneri": "Kalın soru kalsın (“doğru sonucu verdiğini nereden biliyorsun?”), önüne mülakatçı yerine iki bozuk arama gelsin."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "orta",
+   "yer": "Doğruluk ikiye bölünür, son cümle",
+   "alinti": "Bir mülakatta yalnızca birincisini yapıp \"ispatladım\" demek eksik bir cevaptır ve iyi bir mülakatçı boşluğu hemen görür.",
+   "sorun": "Sözlü görüşmeyi bugünün biçimi gibi anıyor ve eksikliğin nedenini “mülakatçı görür” diye veriyor. Asıl neden söylenmiyor: kısmi doğruluk tek başına neredeyse hiçbir şey vermeyebilir. Hiç durmayan bir program her işin kısmen doğru programıdır, çünkü yanlış sonuç ürettiği bir çalışma yoktur.",
+   "kanit": "Sınavın biçimi: https://cmpe.bogazici.edu.tr/graduate/ms-program/ (23 Aralık 2026'da açtım). Tanım: MIT notu (https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf, s. 139) kısmi doğruluğu “sonuç varsa doğrudur” diye kuruyor. Çalıştırma: lo = mid hatalı ikili aramayla yazının on elemanlı dizisinde 0'dan 100'e kadar her sayıyı aradım. 101 aramanın 92'si durmadı; duran 9'unun hiçbiri yanlış cevap vermedi. Bu bozuk program kısmen doğru (rastgele dizilerde 20.000 aramada da duranların hiçbiri yanılmadı).",
+   "oneri": "Cümlenin yerine şunu koy: “Hiç durmayan bir program da kısmen doğrudur; yanlış cevap verdiği tek bir çalışma gösteremezsin. İkinci yarıyı bu yüzden ayrıca ispatlarsın.” Boş doğruluk burada yerinde kullanılmış olur."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "orta",
+   "yer": "Döngü değişmezinin üç adımı, 1. paragraf",
+   "alinti": "mülakatta bu üç kelimeyi sırasıyla söyleyebilmek beklenir",
+   "sorun": "Beklenti sözlü sınava ait ve dayanaksız. Yazılı cevapta aranan, üç sözcüğü söylemek yerine her adımda bir şey göstermektir.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (23 Aralık 2026'da açtım): sınav yazılı. Aynı sayfa öğretim dilinin İngilizce olduğunu söylüyor; adların İngilizcesinin metinde kalması yerinde.",
+   "oneri": "“Adlar CLRS'in ikinci bölümünden gelir” kalsın, beklenti yan cümlesi çıksın."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "orta",
+   "yer": "Döngü değişmezinin üç adımı, “Üçlü yalnızca kısmi doğruluk verir” paragrafı",
+   "alinti": "çünkü mülakatçı üçüncü adıma CLRS'teki adıyla *termination* der ve o adımı yazarken çoğu zaman",
+   "sorun": "Ad karışıklığı gerçek ve öğretmeye değer; onu taşıyan kişi eskimiş. Cümle, mülakatçının ne diyeceğini anlatıyor.",
+   "kanit": "Sınav yazılı (https://cmpe.bogazici.edu.tr/graduate/ms-program/ (23 Aralık 2026'da açtım)). Karışıklığın kaynağı kitap dili: üçüncü baskıyı izleyen ders notunda üçüncü adımın adı Termination (https://www.kiragoldner.com/teaching/DS320/spring23/L2.pdf). Alberta notu (https://webdocs.cs.ualberta.ca/~mreza/courses/lectures/lecture03.pdf) aynı başlığı ikiye ayırıyor: değişmez sonucu veriyor mu, döngü duruyor mu.",
+   "oneri": "Özneyi değiştir: “İngilizce kitaplarda üçüncü adımın adı da termination'dır; aynı sözcük bir yerde ‘değişmez sonucu verir’, başka yerde ‘döngü durur’ demektir.” Paragraf üç cümleye insin. “`for` döngüsünde bu cümle kendiliğinden gelir” sözüne koşulunu ekle: gövde sayacı değiştirmiyorsa. C ve Java'da `for` da hiç durmayabilir."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "orta",
+   "yer": "Sonlanma ayrı bir ispattır, son paragraf",
+   "alinti": "ama mülakatta karşına çıkacak döngülerin neredeyse tamamı doğal sayılı basit bir ölçüyle kapanır",
+   "sorun": "Hem sözlü sınavı anıyor hem de kaynağı olmayan bir sıklık bildiriyor.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (23 Aralık 2026'da açtım): konu başlıkları var, örnek soru ya da hangi sorunun ne sıklıkta geldiği yok.",
+   "oneri": "“Bu yazıdaki döngülerin hepsine doğal sayılı bir ölçü yetti” de ya da iyi sıralı küme paragrafıyla birlikte çıkar."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "orta",
+   "yer": "İki “Sesli anlat” kutusu",
+   "alinti": "Döngü değişmezi nedir, üç adımı nedir ve bir döngünün doğruluğunu onunla nasıl ispatlarsın? Doksan saniye.",
+   "sorun": "Süre tutarak sesli anlatmak sözlü görüşmenin provasıdır; yazılı sınavda karşılığı yok. İkinci kutu da aynı biçimde (“Altmış saniye”).",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (23 Aralık 2026'da açtım): yüksek lisans sınavı yazılı. Sözlü yalnız doktorada, yazılıyı geçenler için sürüyor.",
+   "oneri": "Kutular tek tek değerlendirildi (kaliplar): birincisi çıksın, ikincisinin sorusu lo = mid örneğinin önüne, anlatının içine taşınsın."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "orta",
+   "yer": "Mülakatta nasıl görünür, 3. paragrafın sonu",
+   "alinti": "Üçüncü halka, üçlünün yalnızca kısmi doğruluk verdiğini bilen adayı bilmeyenden ayırır; cevabı ölçüyü adıyla vermektir.",
+   "sorun": "Adayı karşılıklı konuşmada eleyen bir soruyu anlatıyor. Yazılı sınavda böyle bir üçüncü soru gelmez; eleyici olduğu da kaynaksız.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (23 Aralık 2026'da açtım): sınav yazılı, sorular ve cevaplar kâğıtta. BOUN 40 satır 65 aynı yargıyı “en ayırt edici soru” diye yineliyor.",
+   "oneri": "Cümle çıksın, ölçüt kalsın: “Döngünün durduğunu söyleyen satır yoksa ispat yarımdır; ölçüyü adıyla yaz.”"
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Eklemeli sıralamanın doğruluğu, “Doğru değişmez şudur” (Şekil 1'in alt satırı ve ilk kutu da aynı cümleyi taşıyor)",
+   "alinti": "dış döngünün i'inci yinelemesi başlarken A[1..i − 1] alt dizisi, dizinin başlangıçtaki A[1..i − 1] elemanlarının sıralı bir permütasyonudur",
+   "sorun": "Cümle her yinelemenin başında doğru, ama yazının kendi tanımıyla korunan bir değişmez değil: yalnız ona dayanarak bir adım ilerleyemezsin. Koruma adımı key'in başlangıçtaki A[i] olduğunu kullanıyor; bunu veren “A[i..n]'e henüz dokunulmadı” koşulu değişmezde yazmıyor. Her adımda doğru çıkmak ile bir adımdan ötekine korunmak arasındaki fark yazıda hiç geçmiyor.",
+   "kanit": "1, 2, 3'ün bütün sıralanışlarını başlangıç alıp cümleyi sağlayan her durumdan bir adım attım: 72 durumun 48'inde cümle bozuldu. Örnek: başlangıç [1, 2, 3], elde A = [1, 1, 1], i = 2. Koşul sağlanıyor, adımdan sonra A[1..2] = [1, 1] oluyor; bu, başlangıçtaki [1, 2]'nin permütasyonu değil. “A[i..n] başlangıçtaki hâliyle duruyor” eklenince bozulan durum kalmıyor (12 durum, 0 bozulma). Bütün gerçek çalışmalarda ise iki cümle de doğru (1.092 dizi). MIT notu (https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf, s. 135, dipnot 5) bu iki anlamı ayırıyor.",
+   "oneri": "Değişmeze yarım cümle ekle: “… sıralı bir permütasyonudur; A[i..n]'e ise henüz dokunulmamıştır.” Kullanıldığı yeri göster: “key, başlangıçtaki A[i]'dir, çünkü ona henüz dokunmadık.” Bu, hipotezi güçlendirmenin yazıdaki gerçek örneğidir: ilk yazdığın cümle doğru olduğu hâlde adımı taşımıyor."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "orta",
+   "yer": "Eklemeli sıralamanın doğruluğu, “hipotezi güçlendir” göndermesi",
+   "alinti": "İspat edilecek şey ne kadar güçlüyse tümevarım hipotezi de o kadar güçlü olur",
+   "sorun": "Permütasyon şartının nedeni bu değil. BOUN 18'de hipotez, adım tıkandığı için güçlendirildi. Burada zayıf değişmez üç adımı da geçiyor, bunu yazı bir paragraf önce kendisi söylüyor; yetmeyen, sonda elde edilen sonuç. Söz ayrıca “ne kadar güçlü, o kadar iyi” sezgisini veriyor; daha güçlü bir cümle düpedüz yanlış da olabilir.",
+   "kanit": "Hücreleri 1'den 4'e kadar değer alan dört elemanlı dizilerde “A[1..i − 1] sıralı” cümlesini sağlayan 496 durumun hepsinden bir adım attım, hiçbirinde bozulmadı: tıkanan bir şey yok. Daha güçlü görünen “A[1..i − 1] dizinin en küçük i − 1 elemanıdır” cümlesi ise yanlış: [5, 2, 4, 6, 1, 3] için i = 4'te önek [2, 4, 5], en küçük üç eleman [1, 2, 3]. Cornell notu (https://www.cs.cornell.edu/courses/cs2112/2022fa/lectures/loopinv/) iki arızayı ayırıyor: az söyleyen değişmezde koruma ya da sonuç, fazla söyleyende başlatma ya da koruma gösterilemez.",
+   "oneri": "İki nedeni ayır. Sonuç yetmiyorsa istenen sonucu değişmeze kat; permütasyon böyle girer. Adım tıkanıyorsa hipotezi güçlendir; “A[i..n]'e dokunulmadı” böyle girer. Söz çıksın. BOUN 41 satır 65, permütasyon şartını aynı refleksin örneği sayıyor; o cümle bu ayrımla yeniden okunmalı."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Eklemeli sıralamanın doğruluğu, Koruma",
+   "alinti": "solunda kalan her şey key'den küçük ya da eşit, sağında kalan her şey key'den büyüktür",
+   "sorun": "İç döngü durduğunda yalnız A[j] ≤ key bilinir. A[1..j]'nin tamamının küçük olduğunu söylemek için o bölümün sıralı olduğunu, yani tümevarım hipotezini kullanmak gerekir; yazı bunu söylemiyor. İspatın kilidi görünmez kalıyor. İç değişmez de yalnız yazılıyor, başlatması ve koruması gösterilmiyor.",
+   "kanit": "Sırası bozuk bir önekle denedim: [3, 1, 2], key = 2. Döngü A[2] = 1 ≤ 2 görüp hemen duruyor, dizi [3, 1, 2] kalıyor; key'in solunda ondan büyük 3 duruyor. BOUN 4 (satır 63) bir tümevarım ispatında ilk aranacak şeyin hipotezin nerede kullanıldığı olduğunu öğretiyor. Yazı bunu ikili aramada yapıyor (sıralılık yalnız korumada), burada yapmıyor.",
+   "oneri": "Şunu ekle: “A[j] ≤ key ve önek sıralı, öyleyse A[1..j]'nin hepsi key'den küçük ya da ona eşit. Hipotezi burada kullandık.” İç değişmezi iki üç satırda üç adımdan geçir: başta kaydırılmış blok boş (boş doğruluğun gerçek yeri); her dönüşte bloğun soluna bir eleman eklenir, o eleman key'den büyüktür (döngü koşulu) ve bloktakilerden büyük değildir (önek sıralı). “Yinelemenin başındaki” sözüne “dış” ekle; hangi yineleme olduğu belli olsun."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Eklemeli sıralamanın doğruluğu, Koruma",
+   "alinti": "Hiçbir eleman silinmedi, yalnızca yer değiştirdi. Böylece A[1..i] sıralı bir permütasyon olur",
+   "sorun": "Bir paragraf önce “eksik olan, elemanların kaybolmadığıdır” deniyor, ama tam o şart burada ispatlanmadan söyleniyor. Ara durumlarda doğru da değil: A[j + 1] = A[j] satırı bir hücrenin üstüne yazar; o sırada dizide bir değer fazladan bir kez durur, dışarı alınan eleman ise yalnız key değişkenindedir. BOUN 15'teki sürüm komşuları takas ettiği için orada bu söz her an doğru, bu kodda değil.",
+   "kanit": "i = 5, key = 1 için ara hâller: [2, 4, 5, 6, 6, 3], [2, 4, 5, 5, 6, 3], [2, 4, 4, 5, 6, 3], [2, 2, 4, 5, 6, 3]; hiçbirinde 1 yok. Yedinci satırdan sonra [1, 2, 4, 5, 6, 3]. Furia, Meyer ve Velder (https://arxiv.org/abs/1211.4470, 4.3.3) iç döngüde permütasyon şartını tam bu yüzden gevşetiyor: A[1..j], key ve A[j + 2..n] birlikte alınıyor.",
+   "oneri": "İç değişmeze ekle: “A[1..j], key ve A[j + 2..i] birlikte, başlangıçtaki A[1..i]'nin elemanlarını birer kez taşır; A[j + 1] boş yer sayılır.” Yedinci satır key'i o boş yere yazınca permütasyon geri gelir. BOUN 15'teki takaslı sürümle farkı bir cümleyle söyle."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Döngü değişmezinin üç adımı, Koruma tanımı",
+   "alinti": "Değişmez bir yinelemenin başında doğruysa, o yinelemenin gövdesi çalıştıktan sonra",
+   "sorun": "Koruma adımında elinde iki bilgi vardır: değişmez ve döngü koşulunun sağlandığı; yoksa gövde çalışmazdı. Yazı ikincisini söylemiyor, ispatlarda sessizce kullanıyor. İkili aramada mid'in aralığın içinde olması lo ≤ hi'den gelir; bu olmadan ne A[mid]'e bakabilirsin ne de aralığın kısaldığını söyleyebilirsin.",
+   "kanit": "Cornell notu (https://www.cs.cornell.edu/courses/cs2112/2022fa/lectures/loopinv/) korumayı “değişmez ve döngü koşulu birlikte doğruyken” diye kuruyor; Furia, Meyer ve Velder (https://arxiv.org/abs/1211.4470, 1.1) aynı. MIT'nin üs makinesinde geçişler yalnız z sıfırdan farklıyken tanımlı (s. 140). Yazının sonlanma paragrafı “mid aralığın içindedir” diyor, nedenini vermiyor.",
+   "oneri": "Tanıma ekle: “Değişmez doğruysa ve döngü koşulu da sağlanıyorsa, gövdeden sonra değişmez yine doğrudur.” İkili aramada kullan: lo ≤ hi olduğu için lo ≤ mid ≤ hi. Değişmezin yanına 1 ≤ lo ve hi ≤ n sınırlarını da yaz; A[mid]'in dizinin dışına taşmaması bunlara dayanıyor."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Döngü değişmezinin üç adımı, 1. paragraf (durum tanımı “Değişmez ilkesi”nin ilk paragrafında)",
+   "alinti": "Bir döngüde durumlar yineleme sınırlarıdır: her yinelemenin başında değişkenler bir değer taşır.",
+   "sorun": "Değişmezin gövdenin ortasında bozulabileceği söylenmiyor. Okur “değişmez” sözünü “her an doğru” diye anlar; kaydırma satırında ya da üs almanın ara satırında cümlenin tutmadığını görünce ispatı yanlış sanır. Kural şu: cümle yalnız seçilen sınırda, döngü koşulu sınanırken doğru olmalı; gövde onu bozup onarabilir. Durum tanımı da eksik: programın hangi satırda olduğu durumun parçasıdır, yazı yalnız değişken değerlerini sayıyor.",
+   "kanit": "Hızlı üs almanın ilk dönüşünü satır satır izledim (a = 3, b = 13). y · xᶻ başta 1.594.323, z yarılanınca 729, y güncellenince 2.187, x karesi alınınca yine 1.594.323. Eklemeli sıralamada i = 5 iken ikinci kaydırmadan sonra A[1..4] = [2, 4, 5, 5]; başlangıçtaki elemanların permütasyonu değil. Cornell notu (https://www.cs.cornell.edu/courses/cs2112/2022fa/lectures/loopinv/) gövde içindeki geçici bozulmaya izin verildiğini açıkça yazıyor. BOUN 29 satır 65'teki durum, program sayaçlarını da içeriyor.",
+   "oneri": "Tanıma bir cümle ekle: “Gövdenin ortasında bozulabilir; yeter ki gövde bitince yeniden doğru olsun.” Üs almada sayıyla göster: 1.594.323, 729, 2.187, 1.594.323. Durum tanımına “ve programın hangi satırda olduğu” sözünü kat. Kilit yazılarında her ara adım ayrı bir durumdur ve değişmez orada da tutmalıdır; fark o zaman önem kazanacak."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Döngü değişmezinin üç adımı (tanım) ve Eklemeli sıralamanın doğruluğu, Sonuçlanma",
+   "alinti": "Döngü i = n + 1 olunca biter. Değişmezde i yerine n + 1 koy",
+   "sorun": "Değişmez “her yinelemenin başında” doğru diye tanımlandı, n + 1'inci yineleme ise hiç başlamıyor. Cümlenin orada da geçtiğini söyleyen adım atlanmış. Python okuru bir de şuna takılır: `for` bitince i, n + 1 değil n'dir. “i'inci yineleme” sözü de kayık, çünkü i = 2 ilk yinelemedir.",
+   "kanit": "Çalıştırdım: `for i in range(2, 7)` bitince i = 6. Cornell CS2110 notu (https://www.cs.cornell.edu/courses/cs2110/2025fa/lectures/lec04/) değişmezi, döngü koşulu her sınandığında doğru olan cümle diye tanımlıyor; son sınama da buna dahil. Boş dizide (n = 0) “i = n + 1 olunca biter” de tutmuyor: i = 2 kalıyor.",
+   "oneri": "Tanımı “döngü koşulu her sınandığında, sonuncusu dahil, doğru olan cümle” yap. Kodu bir kez `while` ile aç: i = 2; i ≤ n oldukça gövde, sonra i = i + 1. Böylece i = n + 1 gözle görülür. En az bir eleman olduğunu varsaydığını yaz."
+  },
+  {
+   "tur": "yanlis_hesap",
+   "onem": "orta",
+   "yer": "İkili aramanın doğruluğu, somut iz",
+   "alinti": "dördüncü karşılaştırmadan sonra lo = 8 > hi = 7 ile döngü biter",
+   "sorun": "Basılı kod her yinelemede x'i A[mid] ile iki kez karşılaştırır (4. ve 5. satır). 40 ararken dört yineleme, sekiz karşılaştırma yapılır. Arkadan gelen “gözlenen en kötü değer 4” de yineleme sayısıdır. Sedgewick ve Wayne'in lg N + 1 sınırı, tek seferde küçük, eşit ya da büyük diyen karşılaştırmayı sayar; metin bunu söylemeden iki sayımı birleştiriyor.",
+   "kanit": "Sayaçla çalıştırdım: 40 için 4 yineleme, 8 karşılaştırma. 0–100 arasındaki bütün aramalarda en çok 4 yineleme, 8 karşılaştırma. Kitabın kodu (https://algs4.cs.princeton.edu/31elementary/BinarySearchST.java.html, rank yöntemi) her adımda tek bir compareTo çağırıp sonucuna bakıyor.",
+   "oneri": "“Dördüncü yinelemeden sonra” yaz. Sınırın yanına koşulunu ekle: “Onların sayımında küçük, eşit ya da büyük diyen tek karşılaştırma bir sayılır; bu kod aynı işi iki sınamayla yapıyor.”"
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "İkili aramanın doğruluğu (kodun 3. satırı ve Koruma)",
+   "alinti": "dizinin sıralı olduğu varsayımı tam burada kullanılır",
+   "sorun": "İspatın dayandığı ikinci varsayım hiç yazılmıyor: tam sayılar sınırsız. Gerçek makinede lo + hi taşabilir ve ispatlanmış kod yine çöker. Yazı ispatın nerede geçmediğini hiçbir yerde söylemiyor; okur “ispatladım, demek ki programım doğru” sonucuyla çıkıyor.",
+   "kanit": "Joshua Bloch'un yazısı (https://research.google/blog/extra-extra-read-all-about-it-nearly-all-binary-searches-and-mergesorts-are-broken/, 2 Haziran 2006; 23 Aralık 2026'da açtım): Bentley'nin doğruluğunu ispatladığı ikili aramada ve JDK'daki sürümde iki indisin toplamı 2³¹ − 1'i aşınca negatife dönüyor. Hata 2³⁰ ve üstü elemanda çıkıyor, JDK'da dokuz yıl kadar fark edilmemiş. 32 bitlik işaretli tam sayıyla yeniden hesapladım: lo = 1.073.741.824 ve hi = 1.073.741.829 için toplam −2.147.483.643, yarısı −1.073.741.821; lo + ⌊(hi − lo) / 2⌋ ise 1.073.741.826.",
+   "oneri": "İspatın ardına iki cümle koy: “Bu ispat lo + hi'nin her zaman hesaplanabildiğini varsayar. 32 bitlik tam sayıda bir milyardan fazla eleman varsa toplam taşabilir; mid = lo + ⌊(hi − lo) / 2⌋ aynı sayıyı taşmadan verir.” Buradan dersi çıkar: ispat, yazdığın model hakkındadır. Sıralılık varsayımının bozulduğu hâl de tek örnekle görünür: [5, 1, 9] içinde 5 aranınca “yok” çıkıyor."
+  },
+  {
+   "tur": "kod_kusuru",
+   "onem": "orta",
+   "yer": "Sonlanma ayrı bir ispattır, lo = mid örneği",
+   "alinti": "İkili aramayı yarı açık aralıkla yazmayı deneyip beşinci satırda … Yukarıdaki on elemanlı dizide 91 aranırken program tam olarak buraya takılır",
+   "sorun": "Örnek iki sürümü karıştırıyor. Değiştirilen satır basılı koddan, yani iki ucu da içeren aralıktan; cümle ise yarı açık aralıktan söz ediyor. Gerçekten yarı açık yazılmış bir aramada 91 bulunur. Takılmanın koşulu da eksik: yalnız lo = hi − 1'de değil, lo = hi'de de olur. “Yarı açık” terimi seride hiç açıklanmamış.",
+   "kanit": "Basılı kodda 5. satırı lo = mid yapınca 91 için aralıklar [1, 10], [5, 10], [7, 10], [8, 10], [9, 10], [9, 10] … diye donuyor: mid = 9 ve A[9] = 72 < 91. Yazının kendi örneği 40 ise [7, 7]'de donuyor. Yarı açık sürümde ([lo, hi), koşul lo < hi, hi = mid, lo = mid) dizideki on elemanın hepsi bulunuyor, 91 dördüncü bakışta; yalnız dizide olmayan değerler takılıyor. mid = lo olan uzunluklar tam olarak 1 ve 2 (1 ≤ lo ≤ hi < 50 için denedim).",
+   "oneri": "“Yarı açık aralıkla yazmayı deneyip” sözü çıksın: “5. satırdaki + 1'i unuttuğunu düşün.” Nedeni genel yaz: aralıkta bir ya da iki eleman kalınca mid = lo olur; A[lo] < x ise lo = mid hiçbir şeyi değiştirmez, ölçü 91'i ararken 2'de, 40'ı ararken 1'de sabit kalır. Dizide durduğu hâlde bulunamayan üç değeri de ver: 12, 23 ve 91. Değişmezin neden korunduğu da okunmuyor (“mid'den sonra da o aralıktadır”); “x, mid'in sağındaysa [mid, hi] içindedir de” yaz."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Sonlanma ayrı bir ispattır, 2. paragraf",
+   "alinti": "çünkü mid aralığın içindedir ve mid ya aralıktan çıkarılır ya da aralığın yarısıyla birlikte atılır",
+   "sorun": "Verilen neden aralığın kısaldığını gösterir, yarıya indiğini göstermez. İki seçenek gibi sayılanlar da aynı şeydir: her iki dalda mid kendi yarısıyla birlikte gider. Yarılanmadan adım sayısına geçiş de yok; lg N + 1 sınırı bir önceki bölümde kitaptan alınıyor, oysa ölçü onu kendisi verir.",
+   "kanit": "L elemanlı aralıkta sola gidince ⌊(L − 1) / 2⌋, sağa gidince ⌊L / 2⌋ eleman kalıyor (1 ≤ lo ≤ hi < 120 için hepsini denedim). k yinelemeden sonra en çok ⌊N / 2ᵏ⌋ eleman kalır, yani en çok ⌊lg N⌋ + 1 yineleme: 10 için 4, 1.000 için 10, 1.000.000 için 20. Yazının izi (10, 5, 2, 1, 0) bu en kötü yolun kendisi.",
+   "oneri": "“Sağa gidersen ⌊L / 2⌋, sola gidersen ⌊(L − 1) / 2⌋ eleman kalır, çünkü mid de atılan yarıyla gider” yaz ve sayıyı buradan çıkar: 10'dan 5'e, 2'ye, 1'e, 0'a, dört yineleme. Kitaptaki önerme bu hesabın yanında kaynak olarak kalsın. Hızlı üs almanın “en fazla ⌈log₂ b⌉ + 1 yineleme” satırı aynı adımı atlıyor: k yinelemeden sonra z = ⌊b / 2ᵏ⌋ olur, 2ᵏ > b olunca 0'dır."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Sonlanma ayrı bir ispattır, 3. paragraf",
+   "alinti": "Ölçünün **kesin** azalması şarttır; \"azalır ya da aynı kalır\" yetmez.",
+   "sorun": "İki koşuldan yalnız biri savunuluyor. Kesin azalma da tek başına yetmez: ölçü doğal sayı değilse sonsuza kadar azalabilir. Okur “her adımda küçülüyor, demek ki durur” diye geneller. Ölçünün eksiye düşmemesinin de bir değişmezle gösterildiği söylenmiyor.",
+   "kanit": "1, 1/2, 1/4, … her adımda kesin azalır ve hiç bitmez (kesirle 5.000 adım sonra hâlâ sıfırdan büyük). BOUN 4 satır 133 de çağrıların daha küçük girdiyle yapılmasının sonlanmayı verdiğini koşulsuz söylüyor; aynı boşluk orada da var. Cornell notu (https://www.cs.cornell.edu/courses/cs2112/2022fa/lectures/loopinv/) ikili aramada ölçünün eksiye düşmemesini değişmezin bir parçasından çıkarıyor; Furia, Meyer ve Velder (https://arxiv.org/abs/1211.4470, 1.1) değişmezin sonlanma ispatındaki işini böyle anıyor.",
+   "oneri": "Bir karşı örnek koy: “1, 1/2, 1/4 … her adımda küçülür ve hiç bitmez. Doğal sayıda bu olamaz, çünkü her küçülme en az 1'dir.” Ardından bağı kur: ölçünün doğal sayı kalması da değişmezin söylediği bir şeydir; iki ispat burada birbirine dokunur."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Sonlanma ayrı bir ispattır, 1. paragraf",
+   "alinti": "Böyle bir ölçüye **türetilmiş değişken (derived variable)** denir.",
+   "sorun": "Ad yanlış yere konmuş. Kaynaktaki türetilmiş değişken, duruma değer atayan herhangi bir işlevdir; doğal sayı olması da azalması da gerekmez. Azalan ölçünün yaygın İngilizce adı loop variant'tır.",
+   "kanit": "MIT notu (https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf, 5.4.6, s. 142) değerlerin doğal sayı ya da azalan olmak zorunda olmadığını özellikle söylüyor; örneği robotun x koordinatı. Cornell notu (https://www.cs.cornell.edu/courses/cs2112/2022fa/lectures/loopinv/) ile Furia, Meyer ve Velder (https://arxiv.org/abs/1211.4470, 1.1) azalan ölçüye loop variant diyor.",
+   "oneri": "“Azalan ölçü” sözü kalsın, BOUN 25 ile 31 onu kullanıyor. İngilizcesi verilecekse loop variant yaz; türetilmiş değişken adı çıksın. İngilizce listedeki derived variable da buna göre değişsin. Kaynakçadaki 5.4.6 açıklaması doğru, kalabilir."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Değişmez okunmaz, bulunur, Başlatma ve Koruma",
+   "alinti": "Başlangıçta (x, y, z) = (a, 1, b) ve 1 · aᵇ = aᵇ. Sağlanıyor.",
+   "sorun": "Değişmezin iki yarısı var, ispat birini gösteriyor. “z bir doğal sayıdır” yarısı için b'nin doğal sayı olması gerekir; bu varsayım hiçbir yerde yazmıyor. Korumada z'nin doğal sayı kaldığı da söylenmiyor. Okur o yarının neden orada olduğunu anlamıyor: eşitlik için değil, durmak için gerekiyor.",
+   "kanit": "a = 2, b = −1 ile çalıştırdım: (2, 1, −1), (4, 2, −1), (16, 8, −1), (256, 128, −1) … y · xᶻ her satırda 1/2, yani eşitlik korunuyor; z hiç 0 olmuyor ve döngü bitmiyor. MIT notu (s. 140) girdiyi b ∈ ℕ diye veriyor ve iki yarıyı da gösteriyor.",
+   "oneri": "Önkoşulu kodun üstüne yaz: b bir doğal sayı. Başlatmaya “b doğal sayı olduğu için z de öyle”, korumaya “⌊z / 2⌋ yine doğal sayı” ekle. Sonlanma satırında geri dön: “z doğal sayı kaldığı için ölçü olabiliyor.” b = −1 örneği tek cümleyle hem önkoşulu hem iki ispatın ayrı işler olduğunu gösterir."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Mülakatta nasıl görünür, hata listesi",
+   "alinti": "değişmez tek başına hiçbir şey ispatlamaz, çıkış koşuluyla birleşmesi gerekir",
+   "sorun": "Yazının kendi robot örneği tersini gösteriyor: orada çıkış koşulu yok, değişmez tek başına (1, 0)'a varılamayacağını ispatlıyor. Döngünün sonucu için çıkış koşulu gerekir; “şu durum hiç olmaz” demek için gerekmez.",
+   "kanit": "Satır 49: tek satırlık değişmez “kesin bir imkânsızlık sonucu verdi” (8 adımda varılan 145 konumun hepsinde toplam çift). Satır 63 daha ölçülü: “genellikle işe yaramaz”. BOUN 29 (satır 27) bir kilidin sözünü değişmezle yazıyor: her an kritik kesimde en çok bir iş parçacığı vardır. Orada çıkış diye bir şey yok.",
+   "oneri": "“Döngünün sonucunu değişmez tek başına vermez; onu çıkış koşuluyla birleştirmeden ‘algoritma doğru’ diyemezsin” yaz. Satır 63'e yarım cümle ekle: bir şeyin hiç olmayacağını söyleyen değişmez ise tek başına yeter, robotta olduğu gibi."
+  },
+  {
+   "tur": "sekil_kusuru",
+   "onem": "orta",
+   "yer": "Şekil 1, koruma satırı",
+   "alinti": "dördüncü hücredeki altı değeri anahtar olarak dışarı alınmış ve yerine yerleşir notuyla bir kutuda gösteriliyor",
+   "sorun": "Korumayı göstermek için hiçbir şeyin kaymadığı yineleme seçilmiş: i = 4'te key = 6 zaten en büyük, iç döngü hiç çalışmaz. Okur ispatın en zor adımını, büyüklerin sağa kayıp key'in boş yere girmesini görmüyor. Ok boş hücreden key'e gidiyor, yanındaki not “yerine yerleşir” diyor; yön ters. Alt satırdaki değişmezde A[i..n]'e dokunulmadığı da eksik.",
+   "kanit": "Kaydırma sayıları: i = 2'de 1, i = 3'te 1, i = 4'te 0, i = 5'te 4, i = 6'da 3. i = 6, key = 3 için [1, 2, 4, 5, 6, 3] → [1, 2, 3, 4, 5, 6]: 1 ve 2 yerinde kalır, 4, 5 ve 6 birer sağa kayar.",
+   "oneri": "Orta satırı i = 6, key = 3 ile çiz: solda key'den küçük kalanlar (1, 2), sağda kayan blok (4, 5, 6), arada boş hücre, ok key'den boş hücreye. İspatın iki yarısı (solda küçükler, sağda büyükler) böyle şekilde de görünür. “Önek” sözü yalnız şekilde geçiyor, gövde “dizinin başı” diyor; gövdede bir kez “baştaki bölüm, yani önek” de. Alt metni yeniden yaz; şimdi 150 kelime."
+  },
+  {
+   "tur": "kaynaksiz_iddia",
+   "onem": "orta",
+   "yer": "Kaynakça, CMPE300 kaydı",
+   "alinti": "ifadesini içerir; algoritma doğrulaması bu çerçevenin parçasıdır",
+   "sorun": "Ders sayfası doğruluktan hiç söz etmiyor; cümle kaynağın söylemediğini ona yüklüyor. Yazının bölümdeki gerçek dayanağı başka bir ders.",
+   "kanit": "https://cmpe.bogazici.edu.tr/courses/cmpe300/ (23 Aralık 2026): katalog tanımı ve ders çıktıları karmaşıklık, algoritma sınıfları, alt sınırlar, paralel ve olasılıksal algoritmaları sayıyor; doğruluk, ispat ya da değişmez yok. https://cmpe.bogazici.edu.tr/courses/cmpe160/ katalog tanımının ilk cümlesi ise belirtim, tasarım ve kodlamanın yanında program doğruluğunu sayıyor.",
+   "oneri": "Kaydı CMPE160 ile değiştir: “program doğruluğu bu dersin katalog tanımında geçer.” CMPE300 metinde başka bir iş görmüyorsa çıksın."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "dusuk",
+   "yer": "Sonlanma ayrı bir ispattır, son paragraf",
+   "alinti": "iyi sıralı bir kümeye giden kesin azalan herhangi bir ölçü sonlanmayı verir",
+   "sorun": "“İyi sıralı küme” açıklanmıyor, örneği yok ve yazıda kullanılmıyor. “Adım sayısı önceden sınırlanamayan süreçler” sözü de bu yüzden boşta kalıyor.",
+   "kanit": "Seride iyi sıralama yalnız doğal sayılar için tanımlı (BOUN 4). MIT notu (s. 143) genellemeyi bir robotla gösteriyor: güneye her inişinde doğuya dilediği kadar sıçrayabilir, kaç adım süreceği önceden söylenemez, yine de hep durur.",
+   "oneri": "Paragraf çıksın; “ölçü doğal sayı olmalı” sınırı yeter. Kalacaksa tek örnekle kalsın: iki sayaç (m, n); ya n bir azalır ya da m bir azalır ve n dilediği kadar büyür. Adım sayısını önceden söyleyemezsin, ama m sonsuza kadar azalamaz."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "dusuk",
+   "yer": "Değişmez ilkesi, ilkenin cümlesi",
+   "alinti": "Korunan bir değişmez başlangıç durumunda doğruysa, erişilebilen bütün durumlarda doğrudur.",
+   "sorun": "“Erişilebilen durum” açıklanmıyor: başlangıçtan geçişlerle varılabilen durum. İşletim sistemleri yazıları bu sözü sayıyla kullanıyor. Seride “erişilebilir” yalnız graf düğümleri için geçmişti (BOUN 7 ve 16); durum için tanım hiçbir yerde yok.",
+   "kanit": "BOUN 29 satır 65, BOUN 30 satır 65 ve 103, BOUN 31 satır 33 erişilebilir durum sayıyor. MIT notu 5.4.3'te tanımı ilkeden önce veriyor.",
+   "oneri": "İlkenin önüne bir cümle: “Başlangıçtan geçişlerle varılabilen durumlara erişilebilir durum denir.” Robot örneği buna bağlansın: çapraz sıçrayarak varılan konumlar. Graf dolaşma yazısının dili hazır: durumlar düğüm, geçişler kenar; erişilebilir durumlar, başlangıçtan yapılan taramanın bulduğu düğümlerdir."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "dusuk",
+   "yer": "Döngü değişmezinin üç adımı, son paragraf",
+   "alinti": "i'inci yinelemenin başında A[1..i − 1] alt dizisi sıralıdır",
+   "sorun": "A[p..r] gösterimi seride ilk kez burada geçiyor ve anlamı söylenmiyor: iki uç da dahil, p > r ise dizi boş. İspatların iki kritik yeri, iç döngünün başlangıcı ile ikili aramanın bitişi, bu boş hâle dayanıyor. Python okuru A[1:i] ile karıştırıp bir eleman kaydırabilir.",
+   "kanit": "İlk 18 yazıda bu gösterim hiç geçmiyor (aradım).",
+   "oneri": "İlk kullanımda bir cümle: “A[p..r], p'den r'ye, iki uç da dahil hücrelerdir; p > r ise boştur.”"
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "dusuk",
+   "yer": "Mülakatta nasıl görünür, İngilizce listesi",
+   "alinti": "*derived variable*, *decreasing measure*, *off-by-one error*",
+   "sorun": "“Off-by-one error” bütün seride yalnız bu listede geçiyor; ne olduğu ve bu yazıyla ilgisi söylenmiyor. Oysa lo = mid ve lo < hi hataları tam olarak budur.",
+   "kanit": "Seride aradım: terim yalnız BOUN 19 satır 174'te var.",
+   "oneri": "Terimi ikili aramadaki hatanın yanına taşı: “sınırı bir kaydırma hatası (off-by-one error)”."
+  },
+  {
+   "tur": "kaynaksiz_iddia",
+   "onem": "dusuk",
+   "yer": "Döngü değişmezinin üç adımı, “Üçlü yalnızca kısmi doğruluk verir”",
+   "alinti": "Sonuçlanma adımı \"döngü bittiğinde\" diye başlar; döngünün bittiğini varsayar, ispatlamaz.",
+   "sorun": "Cümle CLRS'in üçüncü adımının sözlerini anıyor, kaynakçada ise dördüncü baskı var. O baskının tanım cümlesini göremedim; bulduğum açık ders notu üçüncü baskıyı gösteriyor. Ayrım doğru, baskının sözüne bağlanması doğrulanmış değil.",
+   "kanit": "Üçüncü baskının üç adımı https://www.kiragoldner.com/teaching/DS320/spring23/L2.pdf içinde (kitabın 18. sayfası gösterilerek): üçüncü adım, döngü bittiğinde değişmezin yararlı bir özellik verdiğini söylüyor. MIT Press sayfası 403 verdi. Yayıncının açık çözüm dosyası (https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/11599/selected_solutions.pdf) tanımı içermiyor.",
+   "oneri": "Kitabın sözüne yaslanma, mantığı söyle: “Üçüncü adım, döngü bittiyse ne bildiğini söyler; bittiğini ayrıca göstermen gerekir.” Adların geldiği yer olarak kitabın 2. bölümü kaynakçada kalabilir."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "dusuk",
+   "yer": "Doğruluk ikiye bölünür, son paragraf",
+   "alinti": "Bu ayrım Robert W. Floyd'a aittir ve pratikte hayati bir sonucu vardır",
+   "sorun": "“Aittir” fazla. Floyd'un kendi makalesi, doğruluk ve sonlanma için kullandığı iki ispat yolunun özgün olmadığını yazıyor. Söz, konu hakkında da bir şey öğretmiyor.",
+   "kanit": "Floyd'un 1967 tarihli makalesinin girişi iki yolun Perlis ile Gorn'un fikirlerine dayandığını söylüyor (metin: https://pages.di.unipi.it/bruni/PA2025/Pisa%2002%20-%20HL.pdf). Yazının kaynağı olan MIT notu ilkeyi ve ayrımı Floyd'a bağlıyor (s. 136 ve 139).",
+   "oneri": "“İki özellik iki ayrı araç ister” diye doğrudan gir. Adı anacaksan “Floyd'un 1967 tarihli makalesinden beri ikisi ayrı ele alınır” yeter."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "dusuk",
+   "yer": "Hızlı ama yanlış, son paragraf",
+   "alinti": "savunduğumuz şeyler özyinelemeliydi, özyinelemenin yapısı da tümevarımın yapısına birebir oturuyordu",
+   "sorun": "Tam doğru değil: seri iki döngünün doğruluğunu da tümevarımla savunmuştu. Cümle, değişmezi bambaşka bir araç gibi gösteriyor; oysa okur onu adını bilmeden kullandı.",
+   "kanit": "BOUN 16 satır 69, kuyrukla dönen genişlik öncelikli aramayı “önceki katmanlar doğru hesaplandı” hipoteziyle; BOUN 15 satır 42, iki parmaklı birleştirme döngüsünü yazılan hücre üzerinde tümevarımla savunuyor.",
+   "oneri": "Bağı buradan kur: “Genişlik öncelikli aramada ‘önceki katmanlar doğru’ demiştik; o cümle bir döngü değişmeziydi.” Uzun hatırlatmanın yerini bu alabilir."
+  },
+  {
+   "tur": "kaynaksiz_iddia",
+   "onem": "dusuk",
+   "yer": "Sonlanma ayrı bir ispattır, 3. paragraf",
+   "alinti": "Bunu somutlaştıran, gerçek kodda sürekli karşılaşılan bir hata var.",
+   "sorun": "Sıklık iddiasının kaynağı yok; kaynakçada da dayanağı görünmüyor.",
+   "kanit": "Kaynaklı bir karşılığı var: Furia, Meyer ve Velder (https://arxiv.org/abs/1211.4470, 4.1.4) Knuth'un gözlemini aktarıyor; fikri basit olan ikili aramayı birçok programcı ilk denemelerinde yanlış yazmış. Bloch da (taşma kaydındaki bağlantı) bir doktora dersinde yazılan ikili aramaların çoğunun bozuk çıktığını anlatıyor.",
+   "oneri": "“İkili aramanın fikri basittir, ayrıntısında çok kişi takılır” deyip Knuth'u göster ya da cümleyi çıkar; örnek kendi başına yetiyor."
+  },
+  {
+   "tur": "kod_kusuru",
+   "onem": "dusuk",
+   "yer": "İkili arama ve üs alma kodları; eklemeli sıralamanın 4. satırı",
+   "alinti": "if A[mid] = x then return mid",
+   "sorun": "Aynı kodda = hem atama hem eşitlik: 1. satırda lo = 1, 4. satırda A[mid] = x. Yazılımcı okur kodu yazarken takılır. Eklemeli sıralamada `j >= 1 and A[j] > key` sınamasının soldan sağa yapılıp ilk yanlışta kesildiği de söylenmiyor.",
+   "kanit": "Python'da `if A[mid] = x` sözdizimi hatasıdır. [2, 1] dizisinde j = 0 olunca ikinci sınama yapılsaydı A[0]'a bakılırdı; 1 tabanlı dizide öyle bir hücre yok.",
+   "oneri": "Eşitlik için ==, atama için = ya da ← kullan; üç kodda aynı olsun. Sınamanın kesilmesini bir yan cümleyle söyle."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Hızlı ama yanlış, 2. paragraf",
+   "alinti": "karşı örnek disiplinini kurduğumuz makalede tam tersini konuşmuştuk",
+   "sorun": "Ardından gelen cümle tersini söylemiyor, aynı asimetriyi söylüyor: örnek ispatlamaz, karşı örnek yıkar. Okur neyin tersi olduğunu arıyor.",
+   "kanit": "BOUN 3 satır 145'teki kural buradaki cümleyle aynı yönde.",
+   "oneri": "“Bin örnek bir iddiayı ispatlamaz; tek bir karşı örnek onu yıkar” diye düz yaz."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Hızlı ama yanlış, 1. ve 2. paragraf",
+   "alinti": "Doğruluk, ölçü gibi hesaplanan değil, **ispatlanan** bir özelliktir.",
+   "sorun": "“Ölçü” burada maliyet anlamında; sonlanma bölümünde aynı sözcük azalan doğal sayının adı oluyor. Yazının temel terimlerinden biri iki iş görüyor.",
+   "kanit": "Satır 21 “Asimptotik tanımlar ölçüyü … verdi”, satır 23 bu cümle; satır 129'dan sonra “ölçü” yalnız azalan ölçü. BOUN 25 ve 31 de ikinci anlamı kullanıyor.",
+   "oneri": "Girişte “süre” ya da “maliyet” de, “ölçü”yü sonlanmaya sakla."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Eklemeli sıralamanın doğruluğu, “hipotezi güçlendir” göndermesi (sözcük bütün yazıda)",
+   "alinti": "önceki makalede yineleme çözerken öğrendiğimiz \"hipotezi güçlendir\" refleksi burada da geçerlidir",
+   "sorun": "“Yineleme” iki ayrı şeyin adı. Burada ve girişte T(n) bağıntısı (recurrence), yazının geri kalanında döngünün bir dönüşü (iteration). Okur sözcüğü bir önceki yazıdan yalnız birinci anlamıyla getiriyor; ikinci anlam hiçbir yerde söylenmiyor.",
+   "kanit": "BOUN 18'in başlığı “Yinelemeler ve Master Teoremi”; sözcük orada hep T(n) bağıntısı, tablonun sütun başlığı da “Yineleme”. Burada satır 21 ve 87 o anlamda, satır 55'ten sonrası döngü dönüşü anlamında.",
+   "oneri": "İlk kullanımda bir yan cümle: “yineleme, yani döngünün bir dönüşü”. Satır 87'de “bağıntı çözerken” de. BOUN 22 döngü anlamını kullandığı için sözcüğün kendisi kalabilir."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Değişmez ilkesi, 5. paragraf",
+   "alinti": "Yeni olan, bunu programlara uygulanacak biçimde paketlemesidir.",
+   "sorun": "Cümlenin öznesi yok; paketleyenin ilke mi Floyd mu olduğu belli değil. Bir önceki “yeniden giydirilmiş” ve girişteki “kıyafet” aynı eğretilemeyi yineliyor. Tümevarımla bağ, bir cümlelik ispatla daha iyi kurulur.",
+   "kanit": "Satır 25 “döngüler için giydiği kıyafeti”, satır 47 “yeniden giydirilmiş hâlidir”; BOUN 18 satır 174'te de aynı söz var.",
+   "oneri": "“P, n geçişten sonra varılan her durumda doğrudur: n = 0 başlangıç durumudur, bir geçiş daha P'yi bozmaz” de, eğretilemeleri çıkar."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Kısa tanıtım (summary)",
+   "alinti": "başlatma adımının boş doğrulukla neden çoğu zaman kendiliğinden sağlandığı",
+   "sorun": "Kısa tanıtım 60 kelime, bölümleri sayıyor ve yanlış genellemeyi de taşıyor. Karttaki metin soruyu tanıtmalı.",
+   "kanit": "docs/seri-ortak/STANDART.md bölüm 1: kısa tanıtım bir iki cümledir, öğretmez. Başlatma iddiasının yanlışı ilk kayıtta.",
+   "oneri": "İki cümleye indir, ör. “Bir döngü denemediğin milyonlarca girdide çalışacak; hepsinde doğru sonuç verdiğini nereden bilirsin? Eklemeli sıralama, ikili arama ve hızlı üs alma üzerinde bir ispat yolu ve onun tek başına göremediği bir hata.”"
+  },
+  {
+   "tur": "kaynaksiz_iddia",
+   "onem": "dusuk",
+   "yer": "Kaynakça, Sedgewick ve Wayne kaydı",
+   "alinti": "eklemeli sıralamanın \"kartları teker teker alıp sıralı tuttuğun elin doğru yerine yerleştirmek\" biçiminde tarifi",
+   "sorun": "Kaynakça metinde geçmeyen iki bilgiyi sayıyor (kart benzetmesi, en iyi durumda N − 1 karşılaştırma) ve 2.1 için bağlantı vermiyor; adres yalnız 3.1'in.",
+   "kanit": "Metinde ikisi de yok. Bilgiler kaynağında doğru: https://algs4.cs.princeton.edu/21elementary/.",
+   "oneri": "Kaydı 3.1'e indir ya da kart benzetmesini iç değişmezi anlatırken kullan (elindeki kartlar sıralı, yeni karta yer açmak için büyükleri kaydırıyorsun) ve 2.1'in bağlantısını ekle."
+  }
+ ],
+ "hesaplar": [
+  {
+   "alinti": "Her geçişte koordinatların toplamı 0, +2 ya da −2 değişir",
+   "yeniden": "Dört sıçrama: (+1, +1) = +2, (+1, −1) = 0, (−1, +1) = 0, (−1, −1) = −2. En çok 8 adımda varılan 145 konumun hepsinde toplam çift.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "1 + 0 = 1 tek olduğu için (1, 0) erişilemez",
+   "yeniden": "Aynı taramada (1, 0) hiç çıkmadı. Sonsuz adım için gerekçe taramadan değil, çiftliğin her adımda korunmasından geliyor.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "ilk i − 1 hücreyi sıfırlayan bir programı da onaylar",
+   "yeniden": "[5, 2, 4, 6, 1, 3] üzerinde çalıştırdım: önek her yinelemede sıralı, sonuç [0, 0, 0, 0, 0, 0]; “sıralı” cümlesi üç adımı da geçiyor.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "i = 2 iken A[1..1] tek elemanlıdır",
+   "yeniden": "En az bir eleman varsa doğru. n = 0 ise A[1..1] yoktur, döngü de hiç dönmez; metin n ≥ 1 varsaydığını söylemiyor.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "A[j + 2..i] hücreleri, yinelemenin başındaki A[j + 1..i − 1] elemanlarını taşır, hepsi key'den büyüktür ve aralarında sıralıdır",
+   "yeniden": "Hücreleri üç farklı değer alan, 1 ile 6 elemanlı 1.092 dizide iç döngünün her sınamasında denetledim: taşınan elemanlar, büyüklük, sıra ve A[1..j]'nin el değmemişliği hep doğru.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Döngü i = n + 1 olunca biter",
+   "yeniden": "`while` sürümünde [5, 2, 4, 6, 1, 3] için i = 7'de bitti (n = 6). İki kayıt: n = 0'da i = 2 kalır; Python'da `for i in range(2, 7)` bitince i = 6'dır.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "aralıklar sırasıyla [1, 10], [6, 10], [6, 7], [7, 7] olur",
+   "yeniden": "Çalıştırdım: mid = 5 (16), 8 (56), 6 (23), 7 (38). Aralıklar aynı, sonunda lo = 8, hi = 7.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "dördüncü karşılaştırmadan sonra lo = 8 > hi = 7 ile döngü biter",
+   "yeniden": "Sayaçla: 4 yineleme, 8 eleman karşılaştırması. Kod her yinelemede A[mid] ile x'i iki kez karşılaştırıyor (4. ve 5. satır). “Dördüncü yinelemeden sonra” olmalı.",
+   "sonuc": "yanlis"
+  },
+  {
+   "alinti": "Aralık uzunlukları 10, 5, 2, 1, 0 diye iner.",
+   "yeniden": "hi − lo + 1: 10 − 1 + 1 = 10; 10 − 6 + 1 = 5; 7 − 6 + 1 = 2; 7 − 7 + 1 = 1; 7 − 8 + 1 = 0.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "burada N = 10 için sınır yaklaşık 4,32 ve gözlenen en kötü değer 4'tür",
+   "yeniden": "log₂ 10 + 1 = 4,3219. 0'dan 100'e kadar bütün aramalarda en çok 4 yineleme. Doğruluğu yineleme (ya da küçük, eşit, büyük diyen tek karşılaştırma) sayılmasına bağlı; bu kodun karşılaştırması 8'e çıkıyor.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "bir q durumundan başlayan yürütmenin uzunluğu en fazla f(q) adımdır",
+   "yeniden": "Doğal sayı her adımda en az 1 azalır; f(q)'dan 0'a en çok f(q) adım vardır.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "n + 1 − i azalır ve n − 1 adımda 0'a iner",
+   "yeniden": "i = 2 iken n − 1, i = n + 1 iken 0. n = 6 için 5, 4, 3, 2, 1, 0.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "iç döngüde j azalır ve en fazla i − 1 adımda 0'a iner",
+   "yeniden": "j, i − 1'den başlar ve birer azalır. i = 5, key = 1 için 4, 3, 2, 1, 0: dört kaydırma.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "her yinelemede en az yarıya iner, çünkü mid aralığın içindedir",
+   "yeniden": "Sonuç doğru: L elemandan sola gidince ⌊(L − 1) / 2⌋, sağa gidince ⌊L / 2⌋ kalıyor (1 ≤ lo ≤ hi < 120 için hepsi denendi). “Çünkü”den sonrası yalnız kısalmayı gösteriyor, yarılanmayı göstermiyor (bkz. bosluklar).",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "lo = hi − 1 durumuna gelindiğinde mid = lo çıkar, lo değişmez ve döngü sonsuza kadar döner",
+   "yeniden": "mid = lo kısmı doğru. Sonsuz döngü için ayrıca A[lo] < x gerekir; takılma lo = hi iken de olur: 40 aranırken aralık [7, 7]'de kalıyor.",
+   "sonuc": "belirsiz"
+  },
+  {
+   "alinti": "Yukarıdaki on elemanlı dizide 91 aranırken program tam olarak buraya takılır",
+   "yeniden": "Basılı kodda (kapalı aralık) doğru: [1, 10], [5, 10], [7, 10], [8, 10], [9, 10], [9, 10] … Cümlenin söz ettiği yarı açık sürümde yanlış: 91 dördüncü bakışta bulunuyor.",
+   "sonuc": "belirsiz"
+  },
+  {
+   "alinti": "y · (x²)^(z/2) = y · xᶻ değişmedi",
+   "yeniden": "z çiftken 2 · (z / 2) = z. Sayıyla (9, 3, 6): 3 · 9⁶ = 3 · 81³ = 1.594.323.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "(x·y) · (x²)^((z − 1)/2) = y · x^(1 + z − 1) = y · xᶻ",
+   "yeniden": "z tekken 1 + 2 · (z − 1) / 2 = z. Sayıyla (3, 1, 13): (3 · 1) · 9⁶ = 1.594.323 = 3¹³.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "en fazla ⌈log₂ b⌉ + 1 yinelemede 0'a ulaşır",
+   "yeniden": "b = 1'den 4.999'a kadar hepsinde tuttu. Tam sayı ⌊log₂ b⌋ + 1'dir (13 için 4, verilen sınır 5). b = 0'da logaritma tanımsız, döngü hiç dönmez; kaynak da b > 0 diyor.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "toplam çarpma sayısı 2(⌈log₂ b⌉ + 1) ile sınırlıdır",
+   "yeniden": "b = 1'den 4.999'a kadar hepsinde tuttu. 13 için sınır 10, gerçek 7.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "(3, 1, 13) → (9, 3, 6) → (81, 3, 3) → (6561, 243, 1) → (43046721, 1594323, 0)",
+   "yeniden": "Çalıştırdım, aynı beş üçlü. y · xᶻ sırasıyla 1 · 3¹³, 3 · 9⁶, 3 · 81³, 243 · 6561, 1.594.323 · 1; hepsi 1.594.323.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Dört yinelemede 7 çarpmayla 3¹³ = 1.594.323 bulunur; naif yöntem 12 çarpma isterdi.",
+   "yeniden": "4 kare alma ve y'ye 3 çarpma (13 = 1101₂, üç tane 1 var) 7 eder. Son kare (43.046.721) hiç kullanılmıyor. Naif yöntem 13 − 1 = 12.",
+   "sonuc": "dogru"
+  }
+ ],
+ "iddialar": [
+  {
+   "alinti": "Ama bir mülakatçının sorduğu ikinci soru hep aynıdır",
+   "kaynak": "https://cmpe.bogazici.edu.tr/graduate/ms-program/",
+   "durum": "eskimis",
+   "bulgu": "Sayfa bütün başvuranlardan yazılı bilimsel sınav istiyor; 12 sorudan 6'sı çözülüyor. Yüksek lisans için görüşme aşaması yok, örnek soru da yok. Sayfanın kendi güncelleme kaydı 20 Aralık 2026. Bakıldı: 23 Aralık 2026."
+  },
+  {
+   "alinti": "Takip zinciri genellikle şöyle ilerler",
+   "kaynak": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ ve https://cmpe.bogazici.edu.tr/graduate/phd-program/",
+   "durum": "eskimis",
+   "bulgu": "Yüksek lisans sınavı yazılı, takip sorusu yok. Doktora sayfası yazılıyı geçenlerin sözlü bilimsel sınava girdiğini söylüyor. “Genellikle”nin dayanağı iki sayfada da yok. Bakıldı: 23 Aralık 2026."
+  },
+  {
+   "alinti": "mülakatta bu üç kelimeyi sırasıyla söyleyebilmek beklenir",
+   "kaynak": "https://cmpe.bogazici.edu.tr/graduate/ms-program/",
+   "durum": "eskimis",
+   "bulgu": "Sınav yazılı; konu başlıkları var, cevapta hangi sözcüklerin beklendiği yok. Bakıldı: 23 Aralık 2026."
+  },
+  {
+   "alinti": "ama mülakatta karşına çıkacak döngülerin neredeyse tamamı doğal sayılı basit bir ölçüyle kapanır",
+   "kaynak": "https://cmpe.bogazici.edu.tr/graduate/ms-program/",
+   "durum": "eskimis",
+   "bulgu": "Sınav yazılı ve örnek soru yayımlanmıyor; sıklık iddiasının dayanağı yok. Bakıldı: 23 Aralık 2026."
+  },
+  {
+   "alinti": "Bu ayrım Robert W. Floyd'a aittir ve pratikte hayati bir sonucu vardır",
+   "kaynak": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf ve https://pages.di.unipi.it/bruni/PA2025/Pisa%2002%20-%20HL.pdf",
+   "durum": "dogrulanamadi",
+   "bulgu": "MIT notu iki özelliği Floyd'un ayırdığını yazıyor (5.4.5, s. 139). Floyd'un 1967 tarihli makalesinin girişi ise doğruluk ve sonlanma için kullandığı ispat yollarının özgün olmadığını, Perlis ile Gorn'un fikirlerine dayandığını söylüyor. “Aittir” bu yüzden fazla. Bakıldı: 23 Aralık 2026."
+  },
+  {
+   "alinti": "program doğrulamasının temellerine ve dilbilgisi kuramına katkılarıyla 1970'lerin sonunda Turing Ödülü aldı",
+   "kaynak": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "s. 136'daki kutu: ilkenin 1967'de Carnegie Tech'te formüle edilmesi, 1970'lerin sonunda Turing Ödülü, gerekçe olarak dilbilgisi ve program doğrulama çalışmaları. Doğru, ama yazının fikri için gerekmiyor. Bakıldı: 23 Aralık 2026."
+  },
+  {
+   "alinti": "Korunan bir değişmez başlangıç durumunda doğruysa, erişilebilen bütün durumlarda doğrudur.",
+   "kaynak": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "s. 135, Tanım 5.4.5 ve hemen altındaki ilke. Kaynak erişilebilir durumu ilkeden önce tanımlıyor; 5 numaralı dipnot “korunan” ile “varılan her durumda doğru” olanı ayırıyor. Yazı ikisini de atlıyor. Bakıldı: 23 Aralık 2026."
+  },
+  {
+   "alinti": "Kısmi doğruluk değişmezlerle, sonlanma iyi sıralama ilkesiyle gösterilir.",
+   "kaynak": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "s. 139: kaynak ikisinde de “çoğu zaman böyle ispatlanabilir” diyor; metin kesin konuşuyor. Bakıldı: 23 Aralık 2026."
+  },
+  {
+   "alinti": "Adların kaynağı CLRS'in ikinci bölümüdür",
+   "kaynak": "https://www.kiragoldner.com/teaching/DS320/spring23/L2.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "Ders notu üç adımı kitabın 2.1 bölümüne, üçüncü baskının 18. sayfasına bağlıyor. Dördüncü baskının sayfası görülemedi (MIT Press 403). Bakıldı: 23 Aralık 2026."
+  },
+  {
+   "alinti": "Sonuçlanma adımı \"döngü bittiğinde\" diye başlar; döngünün bittiğini varsayar, ispatlamaz.",
+   "kaynak": "https://www.kiragoldner.com/teaching/DS320/spring23/L2.pdf",
+   "durum": "dogrulanamadi",
+   "bulgu": "Üçüncü baskıyı izleyen notta üçüncü adım, döngü bittiğinde değişmezin yararlı bir özellik verdiğini söylüyor; metinle uyumlu. Kaynakçadaki dördüncü baskının cümlesi görülemedi. Bakıldı: 23 Aralık 2026."
+  },
+  {
+   "alinti": "Sedgewick ve Wayne aynı fikri \"aranan anahtarı içerebilecek alt diziyi sınırlayan indisler\" diye anlatır.",
+   "kaynak": "https://algs4.cs.princeton.edu/31elementary/",
+   "durum": "dogrulandi",
+   "bulgu": "Sıralı dizide ikili arama anlatımı: iki indis, anahtarın içinde olabileceği alt diziyi sınırlıyor. Çeviri doğru. Bakıldı: 23 Aralık 2026."
+  },
+  {
+   "alinti": "N anahtarlı sıralı bir dizide ikili arama en kötü durumda lg N + 1'den fazla karşılaştırma yapmaz",
+   "kaynak": "https://algs4.cs.princeton.edu/31elementary/ ve https://algs4.cs.princeton.edu/31elementary/BinarySearchST.java.html",
+   "durum": "dogrulandi",
+   "bulgu": "Önerme B bunu söylüyor. Kitabın kodu her adımda tek compareTo çağırıp sonucuna göre dallanıyor; yazının kodu aynı adımda iki karşılaştırma yapıyor. Sınır bu kodda yineleme sayısı için geçerli. Bakıldı: 23 Aralık 2026."
+  },
+  {
+   "alinti": "durumları doğal sayılara götüren bir f fonksiyonu bul, her geçişte f'in **kesin olarak azaldığını** göster",
+   "kaynak": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "Teorem 5.4.7, s. 142: kesin azalan, doğal sayı değerli bir ölçü varsa q'dan başlayan yürütme en çok f(q) adım sürer. Bakıldı: 23 Aralık 2026."
+  },
+  {
+   "alinti": "Böyle bir ölçüye **türetilmiş değişken (derived variable)** denir.",
+   "kaynak": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf ve https://www.cs.cornell.edu/courses/cs2112/2022fa/lectures/loopinv/",
+   "durum": "yanlis",
+   "bulgu": "MIT 5.4.6, s. 142: türetilmiş değişken duruma değer atayan işlevdir; doğal sayı ya da azalan olması gerekmediği özellikle yazılı, örnek de robotun x koordinatı. Azalan ölçünün adı Cornell notunda loop variant (ya da decrementing function). Bakıldı: 23 Aralık 2026."
+  },
+  {
+   "alinti": "iyi sıralı bir kümeye giden kesin azalan herhangi bir ölçü sonlanmayı verir",
+   "kaynak": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "Teorem 5.4.8, s. 143. Doğru; yazıda ne açıklanıyor ne kullanılıyor. Bakıldı: 23 Aralık 2026."
+  },
+  {
+   "alinti": "Bunu somutlaştıran, gerçek kodda sürekli karşılaşılan bir hata var.",
+   "kaynak": "https://arxiv.org/abs/1211.4470 ve https://research.google/blog/extra-extra-read-all-about-it-nearly-all-binary-searches-and-mergesorts-are-broken/",
+   "durum": "dogrulanamadi",
+   "bulgu": "“Sürekli”yi ölçen bir kaynak bulamadım. Bulunan: Knuth'un, fikri basit olan ikili aramayı birçok programcının ilk denemelerinde yanlış yazdığı gözlemi (Furia ve arkadaşları, 4.1.4) ve Bloch'un, bir doktora dersinde yazılan sürümlerin çoğunun bozuk çıktığı anısı. Bakıldı: 23 Aralık 2026."
+  },
+  {
+   "alinti": "Her yinelemede en fazla iki çarpma yapıldığı için toplam çarpma sayısı 2(⌈log₂ b⌉ + 1) ile sınırlıdır.",
+   "kaynak": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "s. 141: aynı sınır, b > 0 koşuluyla. Kaynak girdiyi b doğal sayı diye baştan veriyor (s. 140); yazı bu koşulu söylemiyor. Bakıldı: 23 Aralık 2026."
+  },
+  {
+   "alinti": "(\"partial correctness\" teriminin kaynağı)",
+   "kaynak": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf ve https://ir.cwi.nl/pub/34549/34549.pdf",
+   "durum": "dogrulanamadi",
+   "bulgu": "MIT notu ayrımı Floyd'a bağlıyor ve “kısmi” sözünün nedenini açıklıyor; terimi ilk kimin kullandığını söylemiyor. Apt, de Boer ve Olderog (2025) kısmi ve tam doğruluk adlarını, sonlanmayı ele almayan Hoare ile Floyd arasındaki farkla açıklıyor. Floyd'un okunabilen ilk sayfasında terim geçmiyor. Bakıldı: 23 Aralık 2026."
+  },
+  {
+   "alinti": "ayrıca \"uygun bir değişmezi keşfetmek zor olabilir\" uyarısı",
+   "kaynak": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "s. 163, Problem 5.35'in notu. Aynı not bir başlangıç yolu da veriyor (varılan birkaç durumu yazıp ortak özelliği aramak); yazı uyarıyı alıp yolu bırakmış. Bakıldı: 23 Aralık 2026."
+  },
+  {
+   "alinti": "en iyi durumda N − 1 karşılaştırmayla 0 yer değiştirme yapması",
+   "kaynak": "https://algs4.cs.princeton.edu/21elementary/",
+   "durum": "dogrulandi",
+   "bulgu": "Sayfa en iyi durum için aynı sayıları veriyor; kart benzetmesi de orada. İkisi de yazının gövdesinde kullanılmıyor, kaynakçada bu sayfanın bağlantısı da yok. Bakıldı: 23 Aralık 2026."
+  },
+  {
+   "alinti": "algoritma doğrulaması bu çerçevenin parçasıdır",
+   "kaynak": "https://cmpe.bogazici.edu.tr/courses/cmpe300/ ve https://cmpe.bogazici.edu.tr/courses/cmpe160/",
+   "durum": "yanlis",
+   "bulgu": "Alıntılanan ders çıktısı CMPE300 sayfasında var, ama sayfada doğruluk, ispat ya da değişmez geçmiyor. Program doğruluğu CMPE160'ın katalog tanımında, belirtim ve tasarımın yanında yazılı. Bakıldı: 23 Aralık 2026."
+  }
+ ],
+ "kaliplar": [
+  {
+   "tur": "giris_hatirlatmasi",
+   "yer": "Hızlı ama yanlış, 1. paragraf (satır 21)",
+   "alinti": "Önceki iki makale bir algoritmanın **ne kadar sürdüğünü** ölçmeyi öğretti.",
+   "karar": "Çıksın. Yazı iki bozuk ikili aramayla açılsın, kalın soru (“doğru sonucu verdiğini nereden biliyorsun?”) onların ardından gelsin.",
+   "neden": "Okurun sorusu önceki yazılardan değil, denediği birkaç sayıda çalışıp başkasında yanılan bir programdan doğuyor."
+  },
+  {
+   "tur": "giris_hatirlatmasi",
+   "yer": "Hızlı ama yanlış, 3. paragraf (satır 25)",
+   "alinti": "Bu seride şimdiye kadar doğruluğu hep tümevarımla savunduk ve bu doğal bir seçimdi",
+   "karar": "Kısalsın, tek cümle kalsın: “Genişlik öncelikli aramada ‘önceki katmanlar doğru’ demiştik; o cümle bir döngü değişmeziydi.”",
+   "neden": "BOUN 18'in kapanışı (satır 174) aynı paragrafı neredeyse aynı sözlerle söylüyor. “Hep özyinelemeliydi” de tam doğru değil."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Hızlı ama yanlış, son cümle (satır 25)",
+   "alinti": "Bu makale tümevarımın döngüler için giydiği kıyafeti kuruyor.",
+   "karar": "Çıksın.",
+   "neden": "Eğretileme bir şey açıklamıyor; bağ, ilkenin yanına konacak tek cümlelik tümevarım ispatıyla kurulur."
+  },
+  {
+   "tur": "yapay_merak",
+   "yer": "Değişmez ilkesi, tek cümlelik paragraf (satır 43)",
+   "alinti": "Buradan tek satırlık ama çok işlevli bir ilke çıkar.",
+   "karar": "Çıksın; tanımdan sonra ilke kendi cümlesiyle gelsin.",
+   "neden": "Övgü içerikten önce geliyor, paragrafın başka işi yok."
+  },
+  {
+   "tur": "gereksiz_tarihce",
+   "yer": "Değişmez ilkesi, son paragraf (satır 51)",
+   "alinti": "Bu ilkeyi 1967'de Carnegie Tech'te formüle eden Floyd",
+   "karar": "Paragraf çıksın; ad ve yıl kaynakçada dursun.",
+   "neden": "Kurum, yıl ve ödül ilkenin neden doğru olduğuna bir şey katmıyor. “Aşikâr ama geniş uygulanır” yargısını da robot örneği zaten gösteriyor."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Döngü değişmezinin üç adımı, satır 67; aynı uyarı satır 35, 99, 133, 164, 170 ve 172'de",
+   "alinti": "**Üçlü yalnızca kısmi doğruluk verir.** … Sonlanma ayrı bir iştir ve birazdan ayrıca yapacağız.",
+   "karar": "Kısalsın. Ayrım bir kez tanımlansın (“Doğruluk ikiye bölünür”), bir kez iş başında görünsün (lo = mid). Burada yalnız ad karışıklığı kalsın, üç cümleyle.",
+   "neden": "Aynı uyarı yedi yerde. Okur onu bir örnekte görünce öğrenir, yedinci duyuruda değil."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Eklemeli sıralamanın doğruluğu, ilk cümleler (satır 73)",
+   "alinti": "Sıralama makalesinde algoritmayı tanımış ve maliyetini konuşmuştuk; şimdi doğruluğunu ispatlıyoruz.",
+   "karar": "Kısalsın: önceki yazıdan iki bilgi gelsin. İstenen sonuç girdinin sıralı bir permütasyonuydu; oradaki sürüm komşuları takas ediyordu, bu kod kaydırıyor.",
+   "neden": "Hatırlatma, ispatın gerçekten kullanacağı iki bilgiyi söylemiyor."
+  },
+  {
+   "tur": "yapay_merak",
+   "yer": "Eklemeli sıralamanın doğruluğu, koddan sonraki paragraf (satır 85)",
+   "alinti": "Önce yanlış bir değişmez deneyelim, çünkü öğretici olan orası.",
+   "karar": "Cümle çıksın, örnek aynen kalsın.",
+   "neden": "Örneğin öğretici olduğunu söylemek gerekmiyor; sıfırlarla dolu dizi bunu kendisi gösteriyor."
+  },
+  {
+   "tur": "kutu",
+   "yer": "İlk “Sesli anlat” kutusu (satır 97–99)",
+   "alinti": "Döngü değişmezi nedir, üç adımı nedir ve bir döngünün doğruluğunu onunla nasıl ispatlarsın? Doksan saniye.",
+   "karar": "Çıksın. O noktada bir düşünme anı istenirse şu soru anlatının içine girsin: döngü i = 1'den başlasaydı başlatma adımında neye bakardın?",
+   "neden": "Bölümü baştan sona yineliyor, yeni bir adım eklemiyor. Boş doğruluk genellemesini de taşıyor, süre tutup sözlü sınav provası yaptırıyor."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "İkili aramanın doğruluğu, ilk cümle (satır 103)",
+   "alinti": "İkinci örnek, aynı yöntemin çok farklı bir algoritmada nasıl göründüğünü gösteriyor.",
+   "karar": "Çıksın; bölüm “Sıralı bir A[1..n] dizisinde x arıyoruz” ile başlasın.",
+   "neden": "Duyuru. Başlık aynı işi yapıyor."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Sonlanma ayrı bir ispattır, ilk cümle (satır 129)",
+   "alinti": "Şimdi ertelediğimiz işe geliyoruz.",
+   "karar": "Çıksın.",
+   "neden": "Başlık bunu söylüyor."
+  },
+  {
+   "tur": "yapay_merak",
+   "yer": "Sonlanma ayrı bir ispattır, 3. paragrafın sonu (satır 133)",
+   "alinti": "Kısmi doğruluk ile sonlanmanın ayrı iki iş olduğunun daha net bir kanıtı zor bulunur.",
+   "karar": "Çıksın; paragraf “değişmez ihlal edilmemiştir, algoritma yine de asla cevap vermez” ile bitsin.",
+   "neden": "Örnek sonucu göstermiş oluyor; arkasından gelen övgü onu zayıflatıyor."
+  },
+  {
+   "tur": "kutu",
+   "yer": "İkinci “Sesli anlat” kutusu (satır 162–164)",
+   "alinti": "Bir algoritmanın durduğunu nasıl ispatlarsın? Değişmez bunun için yeter mi? Altmış saniye.",
+   "karar": "Soru taşınsın, cevap çıksın. lo = mid örneğinden hemen önce sorulsun: “+ 1'i unuttun; üç adımdan hangisi bozulur?” Cevap: hiçbiri.",
+   "neden": "Okurun gerçekten durup yanılabileceği an orası. Kutunun cevabı ise bir önceki bölümü yineliyor ve kutu, konusu başka olan hızlı üs almanın sonunda duruyor."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Mülakatta nasıl görünür, 2. paragraf (satır 170)",
+   "alinti": "Dört tipik hata var.",
+   "karar": "Kalsın, ama kısa bir ispat denetim listesi olarak: cümle sonucu verecek kadar söylüyor mu, çıkış koşuluyla birleşti mi, durduğu ayrıca gösterildi mi, varsayım hangi adımda kullanıldı. “Hiçbir şey ispatlamaz” sözü düzeltilsin.",
+   "neden": "Dördü de okurun kendi yazdığı ispatta arayacağı yerler. Metni yinelese de başka bir işe yarıyor ve yazılı cevapta geçerli."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Mülakatta nasıl görünür, son paragraf (satır 174)",
+   "alinti": "İngilizce karşılıklar hazır olmalıdır: *loop invariant*, *initialization*, *maintenance*",
+   "karar": "Liste çıksın. Yalnız burada geçen üç terim (well ordering principle, decreasing measure, off-by-one error) gerekiyorsa ilk kullanıldıkları yere girsin; derived variable'ın yeri zaten düzelecek.",
+   "neden": "Terimlerin çoğunun İngilizcesi metinde ilk geçtiği yerde var. Liste açıklama taşımıyor."
+  },
+  {
+   "tur": "sirada_ne_var",
+   "yer": "Sırada ne var, 1. paragraf (satır 178)",
+   "alinti": "Faz C'nin bundan sonraki bölümü karakter değiştiriyor ve **tasarım** desenlerine geçiyor",
+   "karar": "Çıksın.",
+   "neden": "Serinin iç planı; okurun sorusuna bir şey katmıyor."
+  },
+  {
+   "tur": "sirada_ne_var",
+   "yer": "Sırada ne var, 2. paragraf (satır 180)",
+   "alinti": "Cevap iki yerdedir ve ikisi de önceki makalenin yineleme bağıntısında açıkça görünür.",
+   "karar": "Paragraf tek soruya insin: “Bir problemi ikiye bölmek neden tek başına bir şey kazandırmayabilir?” Başlık kalksın, soru bir önceki bölümün sonuna bağlansın.",
+   "neden": "Son cümle BOUN 20'nin cevabını ele veriyor. Birleştirmeli sıralama, ikili arama ve hızlı üs almanın aynı fikrin türevleri olduğu da BOUN 20'nin girişinde (satır 29) neredeyse aynı sözlerle duruyor."
+  }
+ ],
+ "sekiller": [
+  {
+   "ad": "eklemeli-siralama-degismezi.svg (Şekil 1)",
+   "ogrettigi": "Sıralı önekin tek elemandan bütün diziye büyüdüğünü ve i = n + 1 olunca önekin dizinin tamamı olduğunu; değişmezin çıkışta neden istenen sonuca dönüştüğü gözle görülüyor.",
+   "kusur": "Sayılar doğru. Koruma satırı hiçbir şeyin kaymadığı yinelemeyi (i = 4, key = 6) gösteriyor, ispatın zor adımı görünmüyor. Ok boş hücreden key'e gidiyor, yanındaki not “yerine yerleşir” diyor; yön ters. Alttaki değişmezde A[i..n]'e dokunulmadığı eksik. “Önek” sözü gövdede hiç geçmiyor. Alt metin 150 kelime (sınır 120)."
+  },
+  {
+   "ad": "ikili-arama-degismezi.svg (Şekil 2)",
+   "ogrettigi": "Aralığın her adımda en az yarıya inip sonunda boşaldığını; değişmez ile ölçünün aynı izde iki ayrı iş yaptığını (biri cevabın doğruluğu, öteki durma).",
+   "kusur": "Sayılar, orta elemanlar ve etiketler doğru; çizime dokunulmasın. Yalnız alt metin uzun: 176 kelime (sınır 120)."
+  }
+ ],
+ "iyi_calisan": [
+  "Robot örneği (satır 49): küçük sayılar, tek satırlık bir cümle ve sonsuz sayıda konum hakkında kesin bir sonuç. Değişmezin ne iş yaptığını programa girmeden gösteriyor. Aynen kalsın; yalnız “erişilebilir” bir yan cümleyle açılsın. Güçlendirmek istersen tek cümle yeter: toplamın çift olması bir konuma varılabildiğini göstermez, değişmez imkânsızlığı ispatlar, imkânı değil.",
+  "“Kısmi” sözcüğünün açıklaması (satır 31): sonucun yarım doğru olduğu sanılmasın diye en başta düzeltiyor.",
+  "“Sıralıdır” cümlesinin sıfırlayan programı da onaylaması (satır 85). Zayıf değişmezin neyi kaçırdığını iki cümlede gösteriyor; BOUN 41 de buna dayanıyor.",
+  "“Dizinin başı sıralı” ile tam yazılmış değişmezin karşılaştırılması ve “neyin, ne zaman, hangi aralıkta” ölçütü (satır 69). Okur kendi cümlesini bununla denetleyebilir.",
+  "İç döngünün değişmezi (satır 91): indisler bütün denemelerde doğru çıktı. İfade korunsun, yanına eksik adımları eklensin.",
+  "Sonuçlanma, sonlanma ve termination adlarının ayrılması (satır 67). Karışıklık gerçek, çözümü açık; kısaltılırken bu öz kalsın.",
+  "İkili aramada sıralılığın tam olarak hangi adımda kullanıldığının söylenmesi (satır 119). Eklemeli sıralamada da aynısı yapılmalı.",
+  "40 aramasının izi ile 10, 5, 2, 1, 0 uzunlukları ve yanındaki Şekil 2 (satır 123–125). Değişmez ile ölçü aynı örnekte buluşuyor.",
+  "Döngüden iki çıkış olduğunun unutulmaması: dördüncü satırdan dönülünce A[mid] = x zaten görülmüştür (satır 121).",
+  "Değişmez hiç bozulmadığı hâlde durmayan arama fikri (satır 133). Yazının en öğretici örneği; “yarı açık” sözü ve takılma koşulu düzelince olduğu gibi kalsın.",
+  "Hızlı üs almanın çift ve tek durum cebiri ile 3¹³ izi (satır 154 ve 160): hepsi doğru, sayılar elle izlenebiliyor. Yanına y · xᶻ sütunu eklenmesi yeter.",
+  "“Değişmez okunmaz, bulunur” başlığı ve keşfetmenin ispatın zor kısmı olduğu cümlesi (satır 137–139). BOUN 22 bu cümleyi alıntılıyor."
+ ],
+ "ozet_notu": {
+  "cekirdek": [
+   "Fikir ilk cümlede: bir döngünün doğru olduğunu girdileri deneyerek değil, kaç kez dönerse dönsün doğru kalan bir cümle bularak gösterirsin. Deneme yetmez, çünkü döngü her girdide başka sayıda döner ve bütün çalışmaları izleyemezsin; ama tek bir dönüşü inceleyebilirsin.",
+   "Tek dönüş neden yeter: cümle başta doğruysa ve doğruyken yapılan bir dönüş onu bozmuyorsa ikinci, üçüncü, yüzüncü dönüşten sonra da doğrudur. Dönüşü incelerken yalnız iki şeye dayanırsın: cümlenin söylediği ve döngü koşulunun o anda doğru olması.",
+   "Döngü bitince koşul artık yanlıştır; cümle bu bilgiyle birleşip istenen sonucu verir. Aramada: x dizideyse bu aralıktadır, aralık boş, demek ki x dizide yok.",
+   "Cümle fazla az söylerse iş görmez: “baştaki parça sıralı” demek, her şeyi sıfırlayan programı da onaylar. “Baştaki parça, oradaki elemanların sıralı hâlidir” demek gerekir.",
+   "Cümleyi bulma yolu: istediğin sonucu yaz ve iş yarımken de doğru olacak biçimde gevşet. Yapılmış iş ile kalan iş birlikte hedefi vermelidir; aramada kalan aralık, üs almada biriken çarpım ile kalan kuvvet böyle okunur.",
+   "Bu ispat döngünün durduğunu söylemez. Durmak için ayrı bir sayı gösterirsin: her dönüşte kesin azalan bir doğal sayı, aramada kalan eleman sayısı. Doğal sayı sonsuza kadar azalamaz; kesirli bir sayı azalabilir (1, 1/2, 1/4 …).",
+   "Adlar gerektikleri yerde gelsin: cümle döngü değişmezi, azalan sayı azalan ölçüdür. “Durursa doğrudur” kısmi doğruluk, “durur” sonlanmadır. Hiç durmayan bir program da kısmen doğrudur, çünkü yanlış cevap verdiği bir çalışma yoktur; ikinci ispat bu yüzden gerekir."
+  ],
+  "ornek": "İkili arama, tek diziyle baştan sona: 2, 5, 8, 12, 16, 23, 38, 56, 72, 91 içinde 40. Kalan eleman sayısı 10, 5, 2, 1, 0 diye iner; “40 dizideyse bu aralıktadır” cümlesi her adımda doğru kalır, aralık boşalınca cevap “yok” olur. Aynı koddaki iki küçük hata iki ispatı ayırır. Döngü koşulunda <= yerine < yazınca son eleman bakılmadan kalır ve dizide duran 38 için “yok” çıkar: cümle hâlâ doğrudur ama çıkışta aralık boş değildir. mid + 1 yerine mid yazınca cümle yine bozulmaz, fakat 91 aranırken aralık 9. ve 10. hücrede donar ve program hiç durmaz. İlk hata bugün tam metinde yok, ikincisi “yarı açık aralık” diye anlatılıyor; özete girmeden önce ikisi de orada düzelmeli.",
+  "sinir": "İspat, dayandığı varsayım kadar geçer. Dizi sıralı değilse arama yanılır: 5, 1, 9 içinde 5 aranınca “yok” çıkar. İspat yazdığın model hakkındadır: 32 bitlik tam sayıda lo + hi, bir milyardan fazla elemanda taşabilir ve doğruluğu ispatlanmış arama bozulur (Java'nın kütüphanesinde yıllarca fark edilmedi). Özete bu ikisinden biri somut örnek olarak yeter; ölçünün doğal sayı olması gerektiği çekirdekte kalsın.",
+  "sonrakine_birak": "Bir problemi ikiye bölmek neden tek başına kazandırmaz, kazanç nereden gelir: BOUN 20'nin cevabı, burada yalnız soru olarak kalsın. Birleştirme döngüsünün değişmezi de BOUN 20'nin örneği. Daha ileridekiler de söylenmesin: tablolama döngüsünün sırası (BOUN 22), bir programın durup durmayacağına genel olarak karar verilemeyeceği (BOUN 25), bir kilidin sözünü değişmezle yazmak (BOUN 29)."
+ },
+ "engeller": [
+  "CLRS'in dördüncü baskısındaki üç adım tanımı görülemedi: MIT Press sayfası 403 verdi, Google Books bot denetimi çıkardı, aşmaya çalışmadım. Üçüncü baskının 18. sayfasını gösteren bir ders notuna dayandım; yayıncının açık çözüm dosyası tanımı içermiyor.",
+  "Floyd'un 1967 tarihli makalesi (Assigning Meanings to Programs) yalnız taranmış görüntü olarak bulundu, metni çıkmadı. Giriş sayfası Pisa Üniversitesi'nin ders slaytından okundu; makalenin geri kalanı görülmedi.",
+  "ACM'nin Turing Ödülü sayfası 403 verdi. Ödülün dönemi MIT notundan, yılı (1978) Vikipedi'den.",
+  "Bölümün kayıt sistemindeki ders izlenceleri (registration.bogazici.edu.tr/ais/course/7553 ve 9487) tarayıcı uygulaması; komut satırından içerikleri okunamadı. CMPE160 ve CMPE300'ün katalog sayfaları okundu."
+ ]
+}

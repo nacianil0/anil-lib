@@ -1,0 +1,941 @@
+{
+ "seri": "guvenlik",
+ "sira": 10,
+ "slug": "surum-ve-dagitim-etiket-github-release",
+ "fikir": "Bir sürümün ne olduğunu adı söylemez: etiket, sürüm numarası ve imaj adı sonradan başka bir içeriğe verilebildiği için üretimde neyin çalıştığı, neye dönüleceği ve düzeltmenin hangi sürüme girdiği ancak commit kimliği ve imaj özetinin kaydıyla kanıtlanır.",
+ "gecersiz_kilan": "Platform adı içeriğe kilitlemişse (yayımlanmış değişmez Release'in etiketi) ad orada kanıt yerine geçer; dağıtım anında kimlik ve özet kaydedilmemiş ya da eski çıktı silinmişse bu fikir ne ayrışmayı çözebilir ne geri dönüş sağlayabilir.",
+ "soru": "Aynı sürüm adı iki farklı içeriği gösterebiliyorsa üretimde neyin çalıştığını, neye dönüleceğini ve düzeltmenin nereye girdiğini nasıl kanıtlarsın?",
+ "cevap": "Sürümü addan değil, bir kez yapılıp özetiyle saklanan çıktıdan ve ona yazılan tam commit kimliğinden tanırsın. Geri dönüş o eski çıktıyı yeniden dağıtır, yeni içerik yeni numara alır, yanlışlıkla taşınan etiket dağıtım kaydındaki nesneye geri konur; acil düzeltme de yayımlanmış etiketten açılan bir dala tek başına alınıp iki dalda sınanır.",
+ "terimler": [
+  {
+   "terim": "hafif etiket (lightweight tag)",
+   "is": "Bir commit'i gösteren yalın bir ad; kim, ne zaman, neden bilgisini taşımaz, özel ya da geçici işaret içindir.",
+   "kritik": false
+  },
+  {
+   "terim": "açıklamalı etiket (annotated tag)",
+   "is": "Tarih, etiketleyen, mesaj ve isteğe bağlı imza taşıyan ayrı bir Git nesnesi; sürümü işaretlemek için kullanılır ve kendi kimliği vardır.",
+   "kritik": true
+  },
+  {
+   "terim": "soyma (`^{}`)",
+   "is": "Etiket nesnesinden gösterdiği commit'e iner; iki depodaki aynı adı commit düzeyinde karşılaştırmayı sağlar.",
+   "kritik": false
+  },
+  {
+   "terim": "sürüm numarası, sürüm (release), dağıtım (deploy)",
+   "is": "Numarayı, kullanıma çıkarılan yapıyı ve o yapının bir ortama konmasını ayırır; biri olunca öbürü olmuş sayılmaz.",
+   "kritik": true
+  },
+  {
+   "terim": "imaj özeti (image digest)",
+   "is": "İmajın içeriğinden hesaplanan kimlik; imaj adı başka bir imaja verilse de özet aynı içeriği gösterir, dağıtım ve geri dönüş bu yüzden onunla yapılır.",
+   "kritik": true
+  },
+  {
+   "terim": "geri dönüş (rollback)",
+   "is": "Önceki sürümün saklanan çıktısını yeniden dağıtır; Git'e dokunmaz, yeni yapı üretmez.",
+   "kritik": true
+  },
+  {
+   "terim": "ileri düzeltme (roll forward)",
+   "is": "Kusuru yeni bir sürümle giderir; geri dönüş mümkün ya da güvenli değilse kalan yoldur.",
+   "kritik": true
+  },
+  {
+   "terim": "GitHub Release",
+   "is": "Bir Git etiketine sürüm notu ve dosya ekleyen GitHub nesnesi; etikete dayandığı için etiket taşınınca o da başka commit'i gösterir.",
+   "kritik": true
+  },
+  {
+   "terim": "değişmez sürüm (immutable release)",
+   "is": "Yayımlandığı anda Release'in etiketini bir commit'e, dosyalarını içeriklerine kilitler.",
+   "kritik": true
+  },
+  {
+   "terim": "sürüm tasdiki (release attestation)",
+   "is": "Etiketi, commit kimliğini ve dosyaları bağlayan doğrulanabilir kayıt; indirilen dosyanın yayımlananla aynı olduğunu gösterir.",
+   "kritik": false
+  },
+  {
+   "terim": "anlamsal sürümleme (SemVer)",
+   "is": "Numaranın hangi parçasının artacağını ilan edilmiş bir API'ye göre kurala bağlar; uyumluluk sözü verir, kanıtlamaz.",
+   "kritik": true
+  },
+  {
+   "terim": "hotfix",
+   "is": "Yayımlanmış bir sürüme, ana dalda biriken bitmemiş işi almadan yapılan acil düzeltme.",
+   "kritik": true
+  },
+  {
+   "terim": "sürüm dalı (release branch)",
+   "is": "Yayımlanmış etiketten açılır ve yalnız düzeltmeyi taşır; adı ekip akışı yazısında geçti, burada kuruluyor.",
+   "kritik": true
+  },
+  {
+   "terim": "`git cherry`",
+   "is": "Bir daldaki commit'lerin eşdeğer farkının öbür dalın geçmişinde olup olmadığını `-` ve `+` ile listeler; unutulmuş taşımayı bulur, düzeltmenin çalıştığını göstermez.",
+   "kritik": true
+  }
+ ],
+ "dayandigi_terimler": [
+  {
+   "terim": "güven sınırı",
+   "nerede": "GS 1"
+  },
+  {
+   "terim": "SSDF (NIST'in güvenli yazılım geliştirme çerçevesi)",
+   "nerede": "GS 3 (adı GS 1'de)"
+  },
+  {
+   "terim": "kısmi başarısızlık",
+   "nerede": "GS 2"
+  },
+  {
+   "terim": "yapılandırma kayması",
+   "nerede": "GS 4"
+  },
+  {
+   "terim": "XXE, `noent`, `DOCTYPE` reddi, kanarya testi",
+   "nerede": "GS 4"
+  },
+  {
+   "terim": "durum sınırı",
+   "nerede": "GS 5"
+  },
+  {
+   "terim": "ref, anlık görüntü, commit kimliği",
+   "nerede": "GS 5"
+  },
+  {
+   "terim": "ata, ulaşılabilirlik, `--is-ancestor` ve çıkış kodu",
+   "nerede": "GS 5"
+  },
+  {
+   "terim": "revision ek açıklaması, köken bilgisi, sürüm kapısı",
+   "nerede": "GS 5"
+  },
+  {
+   "terim": "bare depo, uzak izleme dalı, refspec",
+   "nerede": "GS 6"
+  },
+  {
+   "terim": "PR, squash, birleştirme commit'i, çatışma, patch-id",
+   "nerede": "GS 7"
+  },
+  {
+   "terim": "geri döndürme (revert), kira, ayrık HEAD, cherry-pick, reflog",
+   "nerede": "GS 8"
+  },
+  {
+   "terim": "base, gerekli kontrol, kod sahibi onayı",
+   "nerede": "GS 9"
+  },
+  {
+   "terim": "yapı çıktısı",
+   "nerede": "acilmamis"
+  },
+  {
+   "terim": "hat (CI/CD hattı)",
+   "nerede": "acilmamis"
+  },
+  {
+   "terim": "kanca (Git hook)",
+   "nerede": "acilmamis"
+  },
+  {
+   "terim": "ön sürüm (pre-release), sürüm adayı",
+   "nerede": "acilmamis"
+  }
+ ],
+ "gonderme_yapanlar": [
+  {
+   "yazi": "5",
+   "ne_ariyor": "Etiketin daldan farkı ve sürümü işaretlemesi; \"ayrıntısı sürüm ve dağıtım konusuna kalıyor\" diye buraya bırakıyor.",
+   "korunacak_yer": "Etiket: yerinde duran bir işaretçi: iki etiket türü, etiket nesnesinin içeriği, push'un etiketi göndermemesi."
+  },
+  {
+   "yazi": "9",
+   "ne_ariyor": "Sürüm dalının ayrıntısı ve \"Sırada ne var\"da sorulan dört şey: etiketin bir commit'i nasıl adlandırdığı ve adın ne zaman değişebildiği, Release ile değişmez sürümün neyi kilitlediği, SemVer'in neye söz verdiği, geri dönmenin neden revert commit'i olmadığı.",
+   "korunacak_yer": "Etiket, GitHub Release, SemVer ve geri dönüş bölümlerinin cevapları; Acil hotfix bölümündeki sürüm dalı."
+  },
+  {
+   "yazi": "11",
+   "ne_ariyor": "Etiketin Cuma taşınmış, Pazartesi yerine konmuş, 1.4.1'in çıkmış olması; etiket taşımanın Write yetkisiyle yapılabildiği (\"bir kural yoksa yazma yetkisi buna da yeter\").",
+   "korunacak_yer": "Aynı ad, iki içerik: \"Yazma yetkisi etiket oluşturmaya, bir kural yoksa onu taşımaya da yeter\" cümlesi; Taşınan etiket bölümünün tarih ve kişileri; `release/1.4` adı."
+  },
+  {
+   "yazi": "12",
+   "ne_ariyor": "\"Yayımlanmış etiket taşınmaz\" ve \"sürüm dalına da incelemeden girilmez\" kararları; geri dönüşün yeni kod istemediği ve hedefin güvenlik kapısından geçtiği; istemcinin etiket push kuralı; değişmez sürümün kilidinin yayımlamayla başladığı ve yalnız o Release'in etiketini koruduğu; bilerek taşınan `v1`; `git cherry` denetimi ve `release/1.4`.",
+   "korunacak_yer": "Karar kartı'nın Karar maddesi; Geri dönüş bölümünün güvenlik kapısı; Taşınan etiket'teki push kuralları; GitHub Release bölümünün kilit cümleleri; Acil hotfix'teki `git cherry` denetimi ve dal koruması cümlesi. Squash kısıtı buraya eklenirse 12'nin cümlesiyle uyuşmalı. Not: 12'nin dosyası bu inceleme sırasında başka bir oturumca değiştiriliyordu, satır numarasına değil cümleye bak."
+  }
+ ],
+ "gondermeler": [
+  {
+   "hedef": "Ekip akışı (GS 9)",
+   "ne_ariyor": "`main`'in yeşil kalması; PR, gerekli kontrol, kod sahibi onayı; base; sürüm dalının adı; Driessen'in 2020 notu",
+   "hedefte": "var",
+   "not": "Sürüm dalı orada tek cümleyle anılıyor, ayrıntı buraya bırakılmış. PR'lar orada birleştirme commit'iyle birleşiyor; bu yazının hotfix bloğu bunu hesaba katmıyor."
+  },
+  {
+   "hedef": "Git'in zihinsel modeli (GS 5)",
+   "ne_ariyor": "Etiketin ref olması; A03'ün terfi ilkesi; revision ve sürüm kapısı; \"yok\" cevabının ancak tam geçmişte sorulabilmesi",
+   "hedefte": "var",
+   "not": "Aynı yazının \"Grafik geçmişi kanıtlar, davranışı test kanıtlar\" cümlesi, buradaki `git cherry` sonucuyla çelişiyor."
+  },
+  {
+   "hedef": "Güvenli varsayılanlar (GS 4), kayma",
+   "ne_ariyor": "Yapılandırma kayması kavramı",
+   "hedefte": "var",
+   "not": "\"Kayma: aynı yapı, iki ortam\" bölümü."
+  },
+  {
+   "hedef": "Güvenli varsayılanlar (GS 4), aynı çıktı",
+   "ne_ariyor": "İki ortama aynı yapı çıktısının dağıtılması \"dayandığımız ilke\" olarak",
+   "hedefte": "kismen",
+   "not": "Orada bir durum bilgisi olarak geçiyor (\"İki ortama aynı yapı çıktısı dağıtılıyor\"), ilke diye savunulmuyor."
+  },
+  {
+   "hedef": "Güvenli varsayılanlar (GS 4), kanarya",
+   "ne_ariyor": "Kanaryalı XXE belgesinin \"iki beklentisi\"",
+   "hedefte": "kismen",
+   "not": "Testte üç beklenti var: 400, yanıtta kanarya yok, kayıt sayısı 0. Karar kartı ikisini anıyor."
+  },
+  {
+   "hedef": "Geri alma (GS 8), revert ve kira",
+   "ne_ariyor": "Geri döndürmenin yeni commit olması; kirasız zorla push yapılmaması; `cherry-pick`",
+   "hedefte": "var",
+   "not": ""
+  },
+  {
+   "hedef": "Geri alma (GS 8), yasak",
+   "ne_ariyor": "Paylaşılmış ref'lere zorla push yasağı",
+   "hedefte": "kismen",
+   "not": "Yasak orada dal için: \"paylaşılmış bir dalda, hele `main`'de, hiç yapılmaz\". Etikete genişletme bu yazının işi ve öyle söylenmeli."
+  },
+  {
+   "hedef": "Hata yolu (GS 2)",
+   "ne_ariyor": "Kısmi başarısızlık",
+   "hedefte": "var",
+   "not": "\"İşlemin ortası: kısmi başarısızlık\" bölümü."
+  },
+  {
+   "hedef": "Ayrışan geçmişi birleştirmek (GS 7)",
+   "ne_ariyor": "patch-id mantığı",
+   "hedefte": "var",
+   "not": "Rebase bölümünde iki patch-id karşılaştırması var."
+  },
+  {
+   "hedef": "Kuralların platforma yazılması (GS 12)",
+   "ne_ariyor": "Etiket oluşturma ve silmenin kuralla sınırlanması; sürüm dallarına örüntüyle kural",
+   "hedefte": "var",
+   "not": "`etiket-sabit`, `etiket-ac` ve `release/**/*` örüntüsü orada."
+  },
+  {
+   "hedef": "Sıradaki yazı (GS 11)",
+   "ne_ariyor": "Roller, takımlar, temel yetki, en az yetki",
+   "hedefte": "var",
+   "not": ""
+  }
+ ],
+ "bosluklar": [
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "yuksek",
+   "yer": "Geri dönüş, geri döndürme değildir",
+   "alinti": "Geri döndürme e-arşivi çıkardı, ama ortaya çıkan anlık görüntü 1.3.0 değil",
+   "sorun": "Bölümün fikri (geri döndürme geri dönüş değildir) rastlantısal bir nedene dayandırılıyor: ağaç 1.3.0'ınkinden farklı çıktı. Bu fark, deneyin yalnız e-arşiv commit'ini geri döndürmesinden geliyor. 1.3.0'dan sonraki bütün commit'ler geri döndürülürse ağaç 1.3.0 ile birebir aynı olur ve bloğun kendi ölçütüne göre (\"Doğrulama: fark boş değil\") revert geri dönüş sayılır. İkisini her durumda ayıran neden başka: revert yeni bir commit'tir; üretimde çalışmış çıktıyı değil, yeni bir yapıyı dağıttırır. Metin bunu bir sonraki cümlede anıyor ama ağaç farkının sonucuymuş gibi.",
+   "kanit": "Yazının deposunda `git switch --detach v1.4.0` ve `git revert --no-edit v1.3.0..v1.4.0`: `git diff --stat v1.3.0 HEAD` boş, iki ağacın kimliği de 7648d15; commit'ler ise farklı (v1.3.0 = 85a4e4e, revert ucu = 5f5b231). Yazıdaki tek commit'lik denemede `git show HEAD:VERSION` 1.4.0 veriyor: olay notundaki tarif olduğu gibi uygulansa ikinci bir \"1.4.0\" doğardı.",
+   "oneri": "Deneyi iki adım yap. Önce bütün aralığı geri döndür: ağaç aynı, commit yeni; hat yeni bir imaj yapar, özeti yeni olur, sınama baştan başlar. Sonra yalnız e-arşivi geri döndür: ağaç da farklı, üstelik `VERSION` hâlâ 1.4.0. Cümleyi şöyle kur: \"Geri dönüş saklanan çıktıyı yeniden dağıtır; geri döndürme, ağacı aynı olsa bile yeni bir çıktı ister.\" Blok başlığındaki doğrulama ölçütünü de \"commit kimliği farklı\" diye değiştir."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "yuksek",
+   "yer": "Geri dönüş, geri döndürme değildir",
+   "alinti": "1.3.0 `noent`'ten önce çıktı ve kanarya yanıtta görünmüyorsa geri dönüş açığı yeniden açmıyor.",
+   "sorun": "Bu sınama açığı göremeyebilir. Kanarya belgesi `<title>&x;</title>` taşıyor; açık varsa dosyanın içeriği yanıta değil, içe aktarılan belgenin başlığına girer. Uç başlığı yanıtta geri vermiyorsa (seri bunu söylemiyor) açık bir hedef de \"kanarya yanıtta görünmüyor\" sınamasını geçer. 1.4.0'da bu önemsizdi, çünkü 400 ayrıştırmanın hiç yapılmadığını gösteriyordu. 1.3.0'da o beklenti düşünce bütün yük en zayıf sınamaya kalıyor. Yazı ayrıca \"iki beklentisi vardı\" diyor; testin bloğunda üç beklenti var ve üçüncüsü (hiç kayıt oluşmaması) 1.3.0'da da tutmaz. Okur bir güvenlik kararını, açığı gösteremeyen bir sınamaya bağlamayı öğreniyor.",
+   "kanit": "Güvenli varsayılanlar yazısındaki testin son üç satırı: durum 400; yanıtta KANARYA-7f3a yok; `imports.countFor(...)` 0. .NET 10'da aynı belge üç ayarla denendi, uç yanıtta yalnız kimlik döndürüyor: dış varlığı çözmeyen (1.3.0 benzeri) 201, kanarya yanıtta yok, başlıkta yok; varlığı çözen (`noent` benzeri) 201, yanıtta yok, başlıkta VAR; `DOCTYPE`'ı reddeden (1.4.0 benzeri) 400, kayıt yok. Yanıta bakan sınama ilk ikisini ayıramıyor.",
+   "oneri": "1.3.0 için soruyu değiştir: \"Belgeyi test ortamında içe aktar, oluşan belgenin başlığını oku; kanarya ne yanıtta ne başlıkta varsa dış varlık çözülmüyor.\" Üç beklentiyi say; 1.3.0'da birincinin (400) ve üçüncünün (kayıt yok) tutmayacağını, bu yüzden ikincinin tek başına yetmediğini söyle. Karar cümlesi kalabilir: geri dönüş açığı yeniden açmıyor ama `DOCTYPE` reddini kaldırıyor."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "yuksek",
+   "yer": "Acil hotfix: sürüm dalı",
+   "alinti": "Düzeltme `-`: 1.5.0 bu hatayı geri getirmeyecek. Tek `+` sürüm numarası.",
+   "sorun": "`-` yalnız eşdeğer bir yamanın `origin/main`'in geçmişinde bulunduğunu söyler. Düzeltme `main`'de sonradan geri döndürülmüş ya da üstüne yazılmışsa işaret yine `-` kalır. Kural öbür yönden de sızdırıyor: düzeltme sürüm dalına hiç girmemişse listede yalnız sürüm commit'i `+` görünür ve \"sürüm numarası dışında `+` kalmamalı\" denetimi düzeltmesiz bir 1.4.1'i geçirir. Zihinsel model yazısı bu ayrımı kurala bağlamıştı: \"Grafik geçmişi kanıtlar, davranışı test kanıtlar.\" Burada geçmişe sorulan soru davranış kanıtı yerine konuyor.",
+   "kanit": "(1) `main`'de `git revert 7d8f549` yapıldı; `git cherry -v HEAD d4919e6` yine `- d4919e6… e-arşiv: para birimini ekle` yazdı, çıkış 0; aynı anda `main`'deki fatura/e-arsiv.ts'de `paraBirimi` 0 satır. (2) cherry-pick'in başarısız olduğu denemede 1.4.1 düzeltmesiz etiketlendi: `git cherry` tek satır verdi (`+ 4586d08… sürüm: 1.4.1`), ata denetimi 0 döndü, `v1.4.1` içinde `paraBirimi` 0 satır. git-cherry kılavuzu yalnız denkliği anlatır: \"The equivalence test is based on the diff, after removing whitespace and line numbers\", https://git-scm.com/docs/git-cherry",
+   "oneri": "Cümleyi daralt: \"`-`: aynı değişiklik `main`'in geçmişinde de var; taşıma unutulmamış.\" Ardına iki kanıt ekle: (a) düzeltmenin `-` satırı listede gerçekten duruyor; (b) e-arşiv satırında para birimi alanını arayan test hem `v1.4.1`'de hem `main`'den yapılan 1.5 yapısında geçiyor. Karar kartındaki \"Doğrulanabilir özellik\" maddesi ve \"`git cherry` kapısı bunu yakalar\" cümlesi de aynı sınırla yazılsın."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Aynı ad, iki içerik",
+   "alinti": "hat etiketten bir imaj yapıyor. 15.00'te imaj üretime dağıtılıyor.",
+   "sorun": "Kazanın ilk nedeni hiç adlandırılmıyor: 1.4.0'ın içeriği aday olarak sınanmadı. rc.2 21 Ekim'de çıktı; kusurlu e-arşiv satırı 23 Ekim'de girdi, aynı gün etiketlendi ve doğrudan üretime gitti. Giriş \"aynı çıktının terfi ettirilmesi\" ilkesini anıyor ama öyküde terfi eden bir çıktı yok. Okur ilke ile olay arasındaki bağı kendisi kuramıyor. Bağın kanıtı Teşhis kutusunda saklı: o satır Cuma 14.10'da hazırlık için de hâlâ rc.2'yi seçerdi.",
+   "kanit": "`git log --oneline v1.4.0-rc.2..v1.4.0`: b58fd17 sürüm, 06994f8 e-arşiv, 5c44797 PDF ve KDV; adaydan sonra üç commit. Teşhis'teki satır `v1.3.0`, `v1.4.0-rc.2`, `v1.4.0` varken `v1.4.0-rc.2` döndürüyor. A03:2025 önleme listesi: \"promote artifacts rather than rebuilding for each environment, ensure builds are immutable\", https://top10.owasp.org/2025/A03_2025-Software_Supply_Chain_Failures/",
+   "oneri": "Öyküye bir cümle ekle: \"Hazırlıkta hâlâ rc.2 çalışıyordu; e-arşiv satırı ondan sonra girmişti.\" Kararda çözümü söyle: `v1.4.0`'dan yapılan imaj önce hazırlığa gider, sınanan özet üretime aynen taşınır; adayın sınanmış olması sürümü sınanmış yapmaz. Teşhis'teki \"en son etiket\" satırı bu nedenin kanıtı olarak anlatıya bağlanabilir."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Geri dönüş, geri döndürme değildir",
+   "alinti": "Üçüncüsü **ileri düzeltme (roll forward)**: eksik alanı ekleyip yeni bir sürüm çıkarmak.",
+   "sorun": "Üç seçenek sayılıyor, karar \"önce geri dönüş\" deyip geçiyor; öbür ikisinin ne zaman seçileceği hiç söylenmiyor. Okur geri dönüşün yolu kapalıyken (şema ilerlemiş, eski çıktı silinmiş, hedef bir açığı geri getiriyor) ne yapacağını buradan kuramaz. Revert'in bir üstünlüğü de görünmüyor: yalnız kusurlu commit'i çıkarır, XXE yamasını korur; geri dönüş yamayı da götürür.",
+   "kanit": "`git revert HEAD~1` sonrasında import/xml.ts'de `rejectDoctype` 1 satır; `v1.3.0`'da 0. Kuralların platforma yazılması konulu yazı bu ölçüte dayanıyor: \"Geri dönülemiyorsa, örneğin veri şeması ilerlediyse\". Öyküde düzeltme `main`'e 16.30'da girdi, geri dönüş hatayı 15.30'da durdurdu.",
+   "oneri": "Karardan önce üç yolu iki soruyla tart: hatayı ne kadar çabuk durdurur, neyi yeniden sınamak gerekir? Geri dönüş dakikalar içinde ve sınanmış çıktıyla olur; şartı eski çıktının saklı, şemanın uyumlu, hedefin açıksız olması. Şartlardan biri yoksa kalan iki yol da yeni yapı ve yeni sınama ister: nedeni henüz bilinmeyen kusurda commit'i çıkarmak, nedeni ve çözümü belli küçük kusurda ileri düzeltme. Bu ölçütün mühendislik çıkarımı olduğunu, şema cümlesinde yapıldığı gibi belirt."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Taşınan etiket",
+   "alinti": "kendi klonunda hotfix'e, yani üretimdeki sürüm için acil bir düzeltmeye hazırlanıyor",
+   "sorun": "Tanım öyküyle çelişiyor. Pazartesi üretimde 1.3.0 çalışıyor; yazı bunu sürüm dalı bölümünde kendisi söylüyor. Hotfix ise üretimden çekilmiş 1.4.0 için. İki soru cevapsız: üretim ayaktaysa bu iş neden acil, dal neden üretimdeki `v1.3.0`'dan değil `v1.4.0`'dan açılıyor?",
+   "kanit": "Aynı yazı: \"Üretimde Cuma'dan beri 1.3.0 çalışıyor.\" Driessen'in tanımında dal üretim sürümünü işaretleyen etiketten açılır: \"branched off from the corresponding tag on the master branch that marks the production version\", https://nvie.com/posts/a-successful-git-branching-model/ . Aceleyi açıklayan veri depoda var: `git merge-base --is-ancestor 703b5a1 v1.3.0` 1, aynı komut `v1.4.1` için 0; üretim Cuma'dan beri XXE yamasını taşımıyor.",
+   "oneri": "Hotfix'i \"yayımlanmış bir sürüme, `main`'deki bitmemiş işi almadan yapılan acil düzeltme\" diye tanımla. Acelenin nedenini yaz: üretim Cuma'dan beri `DOCTYPE` reddi olmayan 1.3.0'da ve e-arşiv yayında değil; 1.4.1 ikisini de üretime döndüren en küçük fark. Dalın neden `v1.3.0`'dan açılmadığını yarım cümleyle söyle: yama ve yeni işlevler 1.4.0'da. Frontmatter'daki `summary` de \"üretimdeki sürüme gereken acil düzeltme\" diyor; orası da düzelsin ve üç uzun cümle, ortak standardın 1. bölümündeki gibi bir iki cümleye insin."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Taşınan etiket",
+   "alinti": "Kılavuza göre Git 2.20'den beri getirme, var olan bir etiketi `+` ya da `--force` olmadan güncellemez",
+   "sorun": "Reddi gören kişinin eli `--force`'a gider; yazı bunun ne yapacağını söylemiyor. Özgün etiket nesnesi 4ba5541 artık yalnız b'de duruyor ve `git fetch --tags --force` onu tek komutla ezer. Etiketler için varsayılan olarak ref günlüğü tutulmadığından reflog da kurtarmaz. Reddin hiç görülmediği bir yer daha var: `+` ile getiren hatlar taşınan etiketi uyarısız alır. Yazı ise her klon ile her hattı aynı adıma çağırıyor.",
+   "kanit": "Denendi: `git fetch --tags --force` → `t [tag update] v1.4.0`, çıkış 0; b'de v1.4.0 4ba5541 yerine c608efd oldu, `git reflog show v1.4.0` boş. Kurtarma da denendi: `git fsck --no-reflogs` → `dangling tag 4ba5541…`, sonra `git update-ref refs/tags/v1.4.0 4ba5541…`. git-config, `core.logAllRefUpdates` varsayılanının günlüğü dallar, uzak izleme dalları, notlar ve HEAD için açtığını yazar: https://git-scm.com/docs/git-config . actions/checkout v7.0.1, https://github.com/actions/checkout/blob/v7.0.1/src/ref-helper.ts : `tagsRefSpec = '+refs/tags/*:refs/tags/*'` (bütün geçmiş getirilirken ve `fetchTags` açıkken); aynı refspec'le yerel getirme ret vermeden güncelledi.",
+   "oneri": "Retten hemen sonra uyar: \"Bu ret, elindeki son sağlam kopyayı koruyor. `--force` ekleme; önce iki kimliği dağıtım kaydıyla karşılaştır.\" Zorla getirilmişse kurtarma yolunu tek cümleyle ver. \"Hafta sonu taşınmış etiketi getiren her klon ve her hat aynı adımı atmalı\" cümlesini ayır: klon etiketi silip yeniden getirir; `+` ile getiren hat uyarı görmez, bıraktığı iz o arada yaptığı imajdır."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Taşınan etiket",
+   "alinti": "Etiketten imaj yapan bir hat Cuma 17.00'den sonra yeniden çalıştıysa, `belge-servisi:1.4.0` adı da başka bir imajı gösteriyor olabilir",
+   "sorun": "\"Yeniden çalıştıysa\" ve \"olabilir\" riski rastlantı gibi gösteriyor. Giriş, hattın etiketten imaj yaptığını söylüyor; etiket push'uyla başlayan bir hattı 17.00'deki zorla push kendiliğinden çalıştırır. Pazartesi etiketi geri koymak da üçüncü bir yapı başlatır: etiket nesnesi 4ba5541'e döner ama yeni yapılan imaj Cuma 15.00'te dağıtılan imaj olmayabilir. Okur \"etiket yerine kondu, her şey eski hâlinde\" sonucuyla ayrılıyor.",
+   "kanit": "GitHub Docs, `push` olayı: \"Runs your workflow when you push a commit or tag\", https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows . Yazının blokları post-receive kancalı bir uzak depoyla koşturuldu; `belge-servisi:1.4.0` adına üç yapı çıktı: 14.05 (b58fd17), 17.00 (7d8f549), Pazartesi geri koyma (b58fd17). Yapıya her seferinde değişen tek bir bilgi (yapı zamanı yerine sıra numarası) katılınca ilk ve üçüncü özet farklı: 9e115e71…, 21bfda53….",
+   "oneri": "Cümleyi kesinleştir: \"Etiket push'uyla başlayan hat 17.00'de kendiliğinden çalıştı; Pazartesi geri koyma onu bir kez daha çalıştırdı.\" Kararı ekle: hat, kaydı olan bir sürümü yeniden yapmaz, durur; imaj deposu destekliyorsa imaj adı da kilitlenir. Dayanak A03'ün aynı maddesi (\"ensure builds are immutable\"); örnek Amazon ECR: değişmezlik açıkken aynı adla ikinci gönderim `ImageTagAlreadyExistsException` ile reddedilir (https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-tag-mutability.html)."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "SemVer bir sözdür",
+   "alinti": "e-arşiv entegratörünün beklediği alanları sınayan bir arayüz uyumluluk testi Cuma günkü kusuru dağıtımdan önce yakalardı",
+   "sorun": "İki ayrı sözleşme karışıyor. SemVer, `belge-servisi`'nin kendi ilan ettiği API için söz verir; Cuma günü bozulan ise servisin çağırdığı dış sistemin beklentisi. 1.4.0'ın numarası SemVer'e uygun görünüyor (geriye uyumlu yeni işlev, MINOR) ve sürüm yine de reddedildi. Örnek, bölümün en güçlü dersini saklıyor: doğru numara, çalışan sürüm demek değildir. `belge-servisi`'nin genel API'sinin ne olduğu da hiç söylenmediği için \"numarayı SemVer'e göre verdik\" cümlesi sınanamıyor.",
+   "kanit": "SemVer 2.0.0, madde 1: \"Software using Semantic Versioning MUST declare a public API\"; madde 7 MINOR'ı \"introduced to the public API\" olan yeni işleve bağlar: https://semver.org/spec/v2.0.0.html . Yazının olay kanıtı: entegratör \"para birimi alanı olmayan kayıtları reddediyor\"; yani sözü bozulan taraf servisin çağıranı değil.",
+   "oneri": "Örneği ikiye ayır: \"Kendi API'n için verdiğin sözü, ona karşı koşan uyumluluk testi sınar. Cuma günkü kusur bu sözde değildi: numara doğruydu, ama satır entegratörün beklediği alanı taşımıyordu. Onu entegratörün şemasına karşı koşan sözleşme testi yakalardı.\" `belge-servisi`'nin genel API'sini de yarım cümleyle söyle, örneğin belgelenmiş REST uçları."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "SemVer bir sözdür",
+   "alinti": "betik adın açıklamalı bir etikete çözüldüğünü denetler (`git cat-file -t \"$surum\"` `tag` dönmeli; hafif aday etiketi `commit` döner)",
+   "sorun": "Denetim adın türüne bakıyor, kimliğine değil; yazının anlattığı kazayı yakalamaz. Taşınan `v1.4.0` da açıklamalı bir etikettir, `tag` döner ve betik 1.5 işini dağıtır. Aday etiketi açıklamalı atılırsa o da geçer. Çözülen commit'i \"kayda yazmak\" da yetmez: o sürümün kaydı zaten varsa karşılaştırılmalıdır. `--verify-tag` için aynı sınır geçerli: etiketin varlığına bakar, gösterdiği commit'e bakmaz. Karar kartındaki negatif test ayrıca metinde hiç verilmeyen bir \"dağıtım betiği\"ne dayanıyor.",
+   "kanit": "Taşımadan sonra açılan temiz klonda `git cat-file -t v1.4.0` → `tag`, `git describe` → `v1.4.0`, commit 7d8f549. Açıklamalı atılan `v1.5.0-rc.1` de `tag` döndü. gh 2.103.0 yardımı, `--verify-tag`: \"Abort in case the git tag doesn't already exist in the remote repository\".",
+   "oneri": "Betiği birkaç satırla ver, negatif testi ona bağla. Denenmiş biçim: tür `tag` değilse dur; `kimlik=$(git rev-parse \"$1^{commit}\")`; `kayitli=$(awk -v s=\"$1\" '$1 == s { print $2 }' kayit.txt)`; `kayitli` dolu ve `kimlik`'ten farklıysa dur. Çıktıları: geri konmuş etikette \"dağıt: v1.4.0 b58fd17\"; taşınmış etikette \"dur: v1.4.0 kayıtta b58fd17, depoda 7d8f549\"; hafif adayda \"dur\". Aynı karşılaştırma üretim sinyali olarak her gün koşarsa hem zorla güncellemeyi hem sil ve yeniden oluştur yolunu görür."
+  },
+  {
+   "tur": "kod_kusuru",
+   "onem": "orta",
+   "yer": "Acil hotfix: sürüm dalı",
+   "alinti": "olarak gelistirici-b 2026-10-26T10:00:00+03:00 cherry-pick -x origin/main > /dev/null",
+   "sorun": "Adın içeriği söylemediğini anlatan yazı, düzeltmeyi hareket eden bir adla alıyor. Deneyde `origin/main` rastlantıyla düzeltmeyi gösteriyor. `main` bir commit ilerlemişse komut hata vermeden yanlış commit'i alır. `main`, ekip akışı yazısındaki gibi birleştirme commit'leriyle ilerliyorsa komut hata verir; ama blok sonucu denetlemediği için devam eder ve 1.4.1'i düzeltmesiz etiketler.",
+   "kanit": "`main`'e bir e-imza commit'i daha eklenince aynı satır çıkış 0 ile \"fatura: e-imza doğrulaması (1.5)\" commit'ini aldı, `paraBirimi` 0 satır. `main`'in ucu birleştirme commit'iyken: \"error: commit bdc6868… is a merge but no -m option was given\", çıkış 128; blok sürdü ve `v1.4.1` içinde `paraBirimi` 0 satır kaldı. `cherry-pick -x 7d8f549` ise yazıdaki d4919e6 kimliğini birebir üretiyor.",
+   "oneri": "Satırı `cherry-pick -x 7d8f549 > /dev/null &&` yap ve devamını buna bağla; yazıdaki çıktılar değişmez. Metne nedeni ekle: \"Düzeltmeyi adıyla değil kimliğiyle al; `origin/main` sen bakarken ilerleyebilir.\" Karar kartındaki \"`main`'den `cherry-pick -x` ile alınır\" cümlesi de \"`main`'deki düzeltme commit'i, kimliğiyle\" diye daralsın."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Acil hotfix: sürüm dalı",
+   "alinti": "kılavuza göre bu satır yalnızca çatışmasız alımlarda eklenir, tek kanıt sayılamaz",
+   "sorun": "Kılavuz böyle yazıyor ama Git'in davranışı bu değil: çatışma çözülüp `--continue` denince satır commit mesajında kalıyor. Okur \"satır varsa temiz alınmıştır\" ya da \"satır yoksa çatışma olmuştur\" diye yanlış bir işaret öğreniyor. \"Tek kanıt sayılamaz\" sonucu doğru, gerekçesi başka: satır elle de yazılabilen bir mesaj metnidir ve alınan farkın özgünle aynı kaldığını söylemez.",
+   "kanit": "Git 2.55.0'da çatışmalı `cherry-pick -x 7d8f549`: satır MERGE_MSG'de yazılı geldi, çatışma çözülüp `git cherry-pick --continue` denince commit mesajında kaldı; `git cherry` aynı commit'i `+` gösterdi. Kaynak kod satırı birleştirme denenmeden önce, çatışma koşulu olmadan ekliyor: `sequencer.c`, v2.55.0'da 2393-2400. satırlar (v2.98.0'da 2452-2459). Kılavuz hâlâ \"This is done only for cherry picks without conflicts\" diyor: https://git-scm.com/docs/git-cherry-pick",
+   "oneri": "Cümleyi değiştir: \"Satır yalnız bir mesajdır: Git 2.55, çatışması elle çözülmüş alımda da onu bırakır; commit'in içeriği hakkında bir şey kanıtlamaz.\" Kılavuz ile davranış farkı yarım cümleyle anılabilir. Asıl nokta kanıtın farktan ve testten gelmesi."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Acil hotfix: sürüm dalı",
+   "alinti": "çıktısında sürüm numarası dışında `+` satırı kalmamalı",
+   "sorun": "Denetim yanlış alarm da verir ve yazı bunu söylemiyor: `+`, \"düzeltme `main`'de yok\" değil, \"eşdeğer fark bulunamadı\" demektir. Hotfix PR'ı squash ile birleşirse, düzeltmenin çevresindeki satırlar iki dalda farklıysa ya da çatışma elle çözülmüşse düzeltme `main`'de olduğu hâlde `+` çıkar. Ayrıca `git cherry` her durumda 0 ile çıkar; hatta \"kapı\" diye konan komut, satırları okuyan bir şey yoksa hiçbir şeyi durdurmaz. Ruleset yazısı squash kısıtını bu denetime dayandırıyor, burada ise adı geçmiyor.",
+   "kanit": "Denemeler: düzeltme ile sürüm commit'i squash edilince tek `+` satırı; birleştirme commit'iyle yazıdaki `-` ve `+`. Değişen satır aynı, komşu satır farklıyken patch-id'ler farklı (0fc3a0d2…, 93009fac…) ve `+`. Çatışması çözülmüş alım `+`. Düzeltme `main`'e başka bir değişiklikle squash edilmişse `+`. Hepsinde çıkış kodu 0. Ruleset yazısı: \"squash, düzeltme ile sürüm commit'ini tek commit'e katarsa düzeltme `main`'de yokmuş gibi görünür.\"",
+   "oneri": "Kuralı koşuluyla yaz: \"Hotfix PR'ı squash edilmeden birleşir; düzeltme ve sürüm commit'i ayrı kalır. Kalan her `+` satırına elle bakılır: ya düzeltme unutulmuştur ya da fark yolda değişmiştir.\" Hat için çalışan bir biçim ver: `git cherry -v origin/main release/1.4 | grep '^+' | grep -v 'sürüm:'` satır döndürürse dur (yazıdaki durumda boş döndüğü denendi)."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Aynı ad, iki içerik",
+   "alinti": "Güven sınırı bir durum sınırı: değişebilen adlar, yani etiket, sürüm numarası ve imaj adı ile değişmeyen içerik kimlikleri",
+   "sorun": "Yazının bütün fikri bu ayrım; ama uzun olay anlatısından ve üç terim tanımından sonra, 30 sözcüklük, iki \"yani\" taşıyan tek cümlede geliyor. Neyin arasında olduğu ancak son sözcükte (\"arasında\") belli oluyor.",
+   "kanit": "Cümle sayıldı: 30 sözcük. Aynı ayrımı karar kartının \"Güven sınırı\" maddesi ayraçlı iki listeyle daha açık veriyor.",
+   "oneri": "Üçe böl: \"Bir yanda başka bir içeriğe yeniden verilebilen adlar var: etiket, sürüm numarası, imaj adı. Öbür yanda içerikten hesaplanan kimlikler: commit kimliği ve imaj özeti. Güven sınırı ikisinin arasından geçer.\" Bu üç cümle terim tanımlarından önce gelsin."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "dusuk",
+   "yer": "Aynı ad, iki içerik",
+   "alinti": "Fatura geliştiricisinin gerekçesi hazır: \"Etiket bir kez atıldı mı değişmez; numarayı da SemVer'e göre verdik.\"",
+   "sorun": "Etiketi Cuma günü `tag -f` ve `push --force` ile kendisi taşıyan kişi \"etiket değişmez\" diyemez. Yanlış varsayım taşıyana değil, etikete bakıp 1.4.0'ı bildiğini sananlara ait. Taşıyanın gerçek gerekçesi bir paragraf yukarıda zaten yazılı: \"numara değişmesin\".",
+   "kanit": "Girişin ilk paragrafı: fatura geliştiricisi \"numara değişmesin\" diyerek etiketi `main`'in yeni ucuna taşıyor ve gönderiyor; taşıma bloğundaki komutlar `tag -f -a v1.4.0` ve `git push --force origin v1.4.0`.",
+   "oneri": "\"Etiket bir kez atıldı mı değişmez\" cümlesini etikete güvenen birine, örneğin olay notunu yazana ver. Fatura geliştiricisinde \"numara değişmesin, SemVer'e de uyuyor\" kalsın; taşımanın neden masum göründüğü böylece daha iyi anlaşılır. Karar kartındaki \"Varsayım\" maddesi aynen durabilir."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "dusuk",
+   "yer": "Aynı ad, iki içerik",
+   "alinti": "kimlikler o yazıdakilerle aynı değil, 1.3.0'ın içeriği temsilî",
+   "sorun": "1.3.0'ın tarihi de temsilî ama yazı söylemiyor. Blokta 1.3.0 9 Ekim'de çıkıyor; serinin deposunda XML ucu 12 Ekim'de, `noent` 15 Ekim'de ekleniyor. Önceki yazıları izleyen okur için 1.3.0'da içe aktarma ucu hiç yoktur ve geri dönüş kapısındaki kanarya sorusu boşa düşer.",
+   "kanit": "Zihinsel model yazısının kurulum bloğu: 2026-10-12T10:00 XML ucu, 2026-10-15T14:20 `noent`. Bu yazının bloğu: 2026-10-09T11:00 \"sürüm: 1.3.0\", import/xml.ts ile birlikte.",
+   "oneri": "\"1.3.0'ın içeriği ve tarihi temsilî: XML ucu var, `noent` henüz yok\" de. Bloktaki tarihi değiştirme; bütün commit kimlikleri, çıktılar ve iki şekil değişir."
+  },
+  {
+   "tur": "kod_kusuru",
+   "onem": "dusuk",
+   "yer": "Aynı ad, iki içerik",
+   "alinti": "Nerede: boş bir geçici klasör; Git Bash, macOS ya da Linux kabuğu",
+   "sorun": "macOS'un varsayılan kabuğu zsh'dir ve orada `PIPESTATUS` yoktur. Taşıma ve getirme blokları `${PIPESTATUS[0]}` yazdırıyor; zsh'de \"push: 1\" yerine \"push: \" çıkar ve okur reddi çıkış koduyla göremez. Etkileşimli zsh'de `#` ile başlayan satırlar da varsayılan olarak yorum sayılmaz. (Bakım listesi §29'daki satır.)",
+   "kanit": "zsh kılavuzu yalnız küçük harfli `pipestatus` dizisini tanımlar (https://zsh.sourceforge.io/Doc/Release/Parameters.html); etkileşimli kabukta yorum için INTERACTIVE_COMMENTS seçeneği gerekir (https://zsh.sourceforge.io/Doc/Release/Options.html). Bu yazıda `PIPESTATUS` üç satırda geçiyor. zsh bu makinede yok, davranış belgeden okundu. Çıktısı verilen yedi bash bloğunun hepsi bash 5.3'te yazıdaki çıktıyı veriyor.",
+   "oneri": "Başlığı ruleset yazısındaki gibi yaz: \"bash (Windows'ta Git Bash, macOS'ta önce bash yaz)\". Kodda değişiklik gerekmez."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "dusuk",
+   "yer": "Geri dönüş, geri döndürme değildir",
+   "alinti": "dağıtım aracında önceki sürümün yapı çıktısını, yani 1.3.0'ın imajını yeniden dağıtmak",
+   "sorun": "\"Yapı çıktısı\" ve \"hat\" yazının taşıyıcı sözcükleri ama seride hiç tanımlanmadılar. Seriyi özetlerden izleyen biri, geri dönüşün neden Git'e dokunmadığını bu iki sözcüğü bilmeden anlayamaz.",
+   "kanit": "1-9. yazılarda arandı: \"yapı çıktısı\" ilk kez güvenli varsayılanlar yazısında (\"İki ortama aynı yapı çıktısı dağıtılıyor\"), \"hat\" zihinsel model yazısında (\"ikincisi hattın sahibine\") geçiyor; ikisinin de tanım cümlesi yok.",
+   "oneri": "İlk geçişte birer yan cümle yeter. Hat: etiketi ya da commit'i görünce yazılımı yapan ve sınayan otomatik iş akışı. Yapı çıktısı (build artifact): koddan bir kez üretilip saklanan ve dağıtılan dosya; burada konteyner imajı."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "dusuk",
+   "yer": "Geri dönüş, geri döndürme değildir",
+   "alinti": "çalışan her kopyanın (instance) revision değerine bakılarak doğrulanır",
+   "sorun": "Revision kaynağı söyler, çıktıyı söylemez: aynı commit'ten iki kez yapılan iki imaj aynı revision'ı taşır. Yazının kendi kararı dağıtımın özetle yapılması; karar kartı da \"revision'ı ve imaj özeti\" diyor, gövde yalnız revision'ı sayıyor.",
+   "kanit": "OCI ek açıklaması: \"Source control revision identifier for the packaged software\", https://github.com/opencontainers/image-spec/blob/v1.1.1/annotations.md . Hat benzetiminde 14.05 ve Pazartesi yapılarının revision'ı aynı (b58fd17), özetleri farklı.",
+   "oneri": "\"çalışan her kopyanın imaj özetine ve revision değerine bakılarak\" yaz."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "dusuk",
+   "yer": "Etiket: yerinde duran bir işaretçi",
+   "alinti": "Bu bir güvenlik ayrıntısı değil ama bir sürüm kuralının sessizce delinmesine yol açar",
+   "sorun": "Hangi kuralın delindiği söylenmiyor; ardından gelen \"hattın gördüğü depoda yoktur\" da zararı anlatmıyor. Zarar üç bölüm sonra ortaya çıkıyor: uzak depoda etiketi bulamayan `gh release create` aynı adı kendisi, üstelik `main`'in o anki ucundan oluşturuyor. \"Güvenlik ayrıntısı değil\" sözü de ad ile içeriğin bağını koruyan bir yazıda yanıltıcı.",
+   "kanit": "gh kılavuzu: \"If a matching git tag does not yet exist, one will automatically get created from the latest state of the default branch\", https://cli.github.com/manual/gh_release_create",
+   "oneri": "Cümleyi sonucuyla yaz: \"Gönderilmemiş etiket yalnız senin klonundadır; Release'i başka bir yerden açan biri ya da bir hat aynı adı `main`'in o anki ucundan yeniden oluşturabilir.\" GitHub Release bölümündeki tuzağa bağla."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "dusuk",
+   "yer": "Etiket: yerinde duran bir işaretçi",
+   "alinti": "içinde gösterdiği commit `b58fd17`, etiketi atan kişi, Unix zamanıyla tarih ve mesaj var",
+   "sorun": "Etiketteki ad ve e-posta, commit'teki gibi atanın kendi yazdığı metindir; cümle bunu olgu gibi veriyor. Okur, taşınan etiketi kimin taşıdığını bu satırdan okumaya kalkar.",
+   "kanit": "`GIT_COMMITTER_NAME=gelistirici-b GIT_COMMITTER_EMAIL=… git tag -a sahte` başka bir klondan `tagger gelistirici-b <gelistirici-b@example.test>` yazdı; Git hiçbirini sormadı. Zihinsel model yazısı aynı noktayı commit yazarı için gösteriyor.",
+   "oneri": "\"etiketi atanın yazdığı ad ve e-posta\" de. Yarım cümle ekle: bu alan imza yoksa beyandır; etiketi kimin gönderdiğini etiket değil, platformun kaydı söyler."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "dusuk",
+   "yer": "Taşınan etiket",
+   "alinti": "silme ve oluşturma güncelleme sayılmaz, yapılandırma ya da kanca engellemedikçe her zaman izinlidir",
+   "sorun": "Git kancası (hook) seride ancak iki yazı sonra açıklanıyor. Önceki yazılarda \"kanca\" bir kez, Kubernetes'in kabul denetimi kancaları için geçti; okur yanlış şeyi hatırlar.",
+   "kanit": "Arama: hata yolu yazısında \"Kubernetes'in kabul denetimi kancalarında (admission webhooks)\"; Git kancasının tanımı ruleset yazısında. git-push: \"Deletions and creations are always allowed, except when forbidden by configuration or hooks\".",
+   "oneri": "\"sunucudaki bir kanca (hook: push geldiğinde çalışan betik)\" diye yarım cümleyle aç."
+  },
+  {
+   "tur": "kaynaksiz_iddia",
+   "onem": "dusuk",
+   "yer": "Taşınan etiket",
+   "alinti": "buradan çıkardığımız sonuç, Release'i etikete kilitleyen ayar açık değilse, etiketi taşımanın Release sayfasından indirilecek kaynak arşivini de değiştirmesidir",
+   "sorun": "Yazı bunu kendi çıkarımı diye veriyor; GitHub'ın belgesi aynı şeyi doğrudan yazıyor. Kaynak gösterilirse iddia güçlenir, uzun koşullu cümle kısalır.",
+   "kanit": "\"Because branches and tags can move to different commit IDs, future downloads of an archive may have different contents than previously downloaded archives of the same branch or tag\", https://docs.github.com/en/repositories/working-with-files/using-files/downloading-source-code-archives (23 Aralık 2026). Taşınan etiketten alınan `git archive` çıktısında fatura/e-imza.ts de var.",
+   "oneri": "\"GitHub'ın belgesi bunu açıkça yazar: etiket taşınabildiği için aynı etiketin arşivi sonradan başka içerik verebilir\" de, sayfayı Kaynakça'ya ekle. Değişmez Release'te etiket taşınamadığı için bunun olmayacağını sonraki bölüme bırak."
+  },
+  {
+   "tur": "kaynaksiz_iddia",
+   "onem": "dusuk",
+   "yer": "GitHub Release ve değişmez sürüm",
+   "alinti": "Etiketin yalnızca yerelde durduğu klonda gh bunu fark edip durur",
+   "sorun": "Doğru ama koşullu ve kaynağı gösterilmemiş; kılavuz bu denetimi anmıyor. Aynı klonda `-R` ya da `--target` verilirse denetim hiç çalışmaz ve etiket sessizce oluşur. Yazının kendi kutusu okura `-R <organizasyon>/<depo>` yazmayı alıştırıyor.",
+   "kanit": "https://github.com/cli/cli/blob/v2.103.0/pkg/cmd/release/create/create.go , 298-322. satırlar: denetim `opts.RepoOverride == \"\"` iken ve `opts.Target == \"\"`, `!opts.VerifyTag` ise koşuyor; iletisi \"tag … exists locally but has not been pushed\". v2.108.0'da aynı.",
+   "oneri": "Ya koşulu ekle (\"`-R` ve `--target` verilmediyse\") ya da cümleyi çıkarıp doğrudan kurala geç: \"Bu davranışa yaslanma; `--verify-tag` etiketi uzak depoda bulamazsa her durumda durur.\" İddia kalırsa kaynak kod Kaynakça'ya girsin."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "dusuk",
+   "yer": "GitHub Release ve değişmez sürüm",
+   "alinti": "Değişmez sürüm bir de **sürüm tasdiki (release attestation)** üretir: etiketi, commit kimliğini ve dosyaları taşıyan, kriptografik olarak doğrulanabilir bir kayıt.",
+   "sorun": "Öyküde dağıtılan şey Release dosyası değil, imaj deposundaki konteyner imajı. Kilit ve tasdik ona uzanmaz; yazı bunu yalnız karar kartının son maddesinde yarım cümleyle söylüyor. Okur değişmez sürümü açınca üretime giden imajın da güvence altına girdiğini sanabilir.",
+   "kanit": "GitHub Docs: tasdik \"the release tag, commit SHA, and release assets\" taşır. İmaj için ayrı bir yol var: artifact attestation, \"binaries and container images\" için, `subject-digest` ile (https://docs.github.com/en/actions/how-tos/secure-your-work/use-artifact-attestations/use-artifact-attestations). Aynı sayfa: Free, Pro ve Team'de yalnız herkese açık depolar; özel ve iç depolar için Enterprise Cloud.",
+   "oneri": "Bir cümle ekle: \"Kilit imaj deposuna uzanmaz; imajın özetini Release'e bir dosya olarak eklersen (bizim önerimiz) kilit o kaydı da kapsar, imajın kendisi için ayrı bir tasdik gerekir.\" Plan koşulu anılacaksa rol ve tarihle birlikte yazılsın."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "dusuk",
+   "yer": "SemVer bir sözdür",
+   "alinti": "Ön sürümler de belirtime göre normal sürümden düşük önceliklidir ve amaçlanan uyumluluk şartlarını karşılamayabilir",
+   "sorun": "\"Ön sürüm\" ilk kez burada, tanımsız geçiyor. Yazı aynı şeye başka yerlerde \"aday\", \"sürüm adayı\" ve İngilizce \"pre-release\" diyor; bunların aynı şeyi anlattığını söylemiyor.",
+   "kanit": "1-9. yazılarda \"ön sürüm\" ve \"pre-release\" yok. SemVer madde 9: sürüm numarasının ardına tire ve noktalı eklerle yazılır, https://semver.org/spec/v2.0.0.html",
+   "oneri": "\"Numaranın ardına tire ile ek alan sürüme ön sürüm (pre-release) denir; adayımız `1.4.0-rc.2` bunlardan biri\" cümlesiyle aç, sonra tek bir sözcükte kal."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "dusuk",
+   "yer": "Acil hotfix: sürüm dalı",
+   "alinti": "+ 5064c404f9133d427fd45d22ffbe4267627db192 sürüm: 1.4.1 v1.4.0, v1.4.1'in atası mı: 0",
+   "sorun": "Bu çıktı satırı metinde hiç yorumlanmıyor; \"atası mı: 0\" ilk bakışta \"hayır\" gibi okunuyor (çıkış kodu 0, evet demek). Sürüm dalının asıl vaadi, 1.4.1'in 1.4.0'dan yalnız düzeltme ve numarayla ayrıldığı, doğrudan gösterilmiyor.",
+   "kanit": "`git diff --stat v1.4.0 v1.4.1`: VERSION ve fatura/e-arsiv.ts, \"2 files changed, 2 insertions(+), 2 deletions(-)\". `git diff --stat v1.4.0 origin/main` ise fatura/e-imza.ts'yi de içeriyor.",
+   "oneri": "Ata satırının yerine ya da yanına bu iki `git diff --stat` çıktısını koy: hotfix'in farkı iki dosya, `main`'inki yayımlanmamış e-imzayı da taşıyor. Ata satırı kalırsa \"çıkış 0: evet\" diye yaz."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "dusuk",
+   "yer": "Acil hotfix: sürüm dalı",
+   "alinti": "üstelik SemVer'e göre yeni işlev MINOR ister, bir yama sürümünde yeri yok",
+   "sorun": "Belirtim bu zorunluluğu genel API'ye giren yeni işlev için koyar; öyküdeki `EImza` ise henüz hiçbir yerin kullanmadığı bir arayüz dosyası. Asıl neden SemVer değil: acil sürümün farkı yalnız düzeltme olmalı ki az şey yeniden sınansın ve bitmemiş iş üretime gitmesin.",
+   "kanit": "SemVer madde 7: MINOR \"MUST be incremented if new, backwards compatible functionality is introduced to the public API\", iç kodda ise \"MAY\", https://semver.org/spec/v2.0.0.html",
+   "oneri": "Sırayı değiştir: önce \"e-imza işi bitmedi ve acil sürümün farkı yalnız düzeltme olmalı\", sonra \"genel API'ye yeni işlev girseydi SemVer de MINOR isterdi\"."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Acil hotfix: sürüm dalı",
+   "alinti": "`gh api orgs/<organizasyon>/settings/immutable-releases` organizasyon yönetimi kapsamı (`admin:org`) ister",
+   "sorun": "Belge bugün iki kapsamdan birini yeterli sayıyor. Tek kapsam yazılınca okur, denetim için gereğinden geniş bir token ister; en az yetki konusunu işleyen bir sonraki yazıdan hemen önce kötü bir örnek.",
+   "kanit": "23 Aralık 2026, https://docs.github.com/en/rest/orgs/orgs : \"OAuth tokens and personal access tokens (classic) need the `admin:org` or `repo` scope to use this endpoint\"; ince ayarlı token için organizasyon düzeyinde \"Administration\" (read). GitHub'ın OpenAPI tanımı da aynı. 26 Ekim 2026'daki metin doğrulanamadı.",
+   "oneri": "\"ince ayarlı token'da organizasyonun Administration okuma izni, klasik token'da `admin:org` ya da `repo` kapsamı yeter (Aralık 2026)\" yaz ve ince ayarlı olanı öner."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "dusuk",
+   "yer": "Acil hotfix: sürüm dalı",
+   "alinti": "GitHub Actions'ta `v1` gibi taşınan büyük sürüm etiketleri için belge Release oluşturmamayı önerir",
+   "sorun": "Yalnız action yayımlayanın tarafı anlatılıyor. Başkasının action'ını `@v1` ile kullanan okur için aynı kaza kendi hattında yaşanır ve 28 Ekim 2026'dan beri buna genel kullanımda bir önlem var. (Bakım listesi §29'daki satır; kaynağından yeniden doğrulandı.)",
+   "kanit": "Actions kilit dosyası GA: https://blog.github.com/changelog/2026-10-28-github-actions-workflow-lockfiles-are-generally-available/ . Belge: \"A lockfile pins every action your workflows depend on to a verified commit\"; `gh actions-lock` ile üretilir, `.github/workflows/actions.lock`; yeniden kullanılabilir iş akışı çağrılarını sabitlemez (https://docs.github.com/en/actions/concepts/security/workflow-dependency-lockfiles). Gerçek olay: tj-actions/changed-files, 14-15 Mart 2025, \"Attackers retroactively modified multiple version tags to reference a malicious commit\", 23.000'den çok depo (https://github.com/advisories/GHSA-mrrh-fwg8-r2c3). Seride bu olay geçmiyor.",
+   "oneri": "Bir cümle ekle: \"Başkasının action'ını `v1` ile kullanıyorsan aynı risk sende: kilit dosyası etiketi doğrulanmış bir commit'e sabitler.\" Taşınan etiketin saldırıda da kullanıldığını göstermek için tj-actions olayı \"Taşınan etiket\" bölümünde tek cümleyle anılabilir; yazı bugün yalnız iyi niyetli kazayı gösteriyor."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "dusuk",
+   "yer": "Karar kartı",
+   "alinti": "Yayımlanmış etiket taşınmaz; düzeltme yeni numarayla çıkar.",
+   "sorun": "Bozuk 1.4.0'ın ne olacağı söylenmiyor. Etiketi ve Release'i yerinde duruyor; biri onu yeniden dağıtabilir ya da \"latest\" işaretine güvenip indirebilir.",
+   "kanit": "SemVer SSS: \"Even under this circumstance, it is unacceptable to modify versioned releases. If it's appropriate, document the offending version and inform your users of the problem\", https://semver.org/spec/v2.0.0.html . GitHub'ın belgesine göre değişmez Release'te de notlar ile \"latest\" ve \"pre-release\" işareti düzenlenebilir.",
+   "oneri": "Karara bir cümle ekle: \"1.4.0 olduğu gibi kalır; Release notuna 'dağıtma, 1.4.1'e geç' yazılır ve 'latest' işareti ondan alınır.\" Adın sabit, açıklamanın değişebilir olması kilidin sınırını da gösterir."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Kaynakça",
+   "alinti": "GitHub Changelog. *Immutable releases are now generally available* (28 Ekim 2025).",
+   "sorun": "Bağlantı `github.blog` adresini gösteriyor; sayfa artık `blog.github.com`'da. Çalışıyor ama yönlendirmeyle. (Bakım listesi §29'daki satır.)",
+   "kanit": "23 Aralık 2026: eski adres 301 ile https://blog.github.com/changelog/2025-10-28-immutable-releases-are-now-generally-available/ adresine gidiyor, o da 200. Kaynakça'daki 22 ayrı bağlantının hepsi 200 döndü.",
+   "oneri": "Adresi yenisiyle değiştir. Yeni kaynak eklenirse (arşiv belgesi, kilit dosyası, ECR) erişim tarihleri birlikte yenilensin; git-fetch, git-push, git-config, gitrevisions ve git-cherry-pick sayfaları artık \"last updated in 2.98.0\" diyor, ilgili metinleri değişmemiş."
+  },
+  {
+   "tur": "sekil_kusuru",
+   "onem": "dusuk",
+   "yer": "Taşınan etiket",
+   "alinti": "Şekil 1 — Taşınan etiket: aynı ad, iki klonda iki commit",
+   "sorun": "Açıklamalı etiket kutuları kalın, hafif etiketinki ince çerçeveli ama bu şeklin açıklama satırı farkı anlatmıyor (Şekil 2'ninki anlatıyor). İmaj kutusunun ve noktalı çizginin anlamı da yazmıyor. 703b5a1'in ebeveyni çizilmemiş, oysa alt metin \"her commit ebeveynini gösterir\" diyor. Pazartesi üretimde çalışan sürüm (1.3.0, 85a4e4e) şekilde hiç yok; imaj kutusu Cuma 15.00'in imajını gösteriyor ve üretimin şimdiki hâli sanılabilir.",
+   "kanit": "SVG kaynağı: açıklama satırı \"oklar Git'in yönünde · köşeli: etiket · kesikli: uzak izleme dalı · vurgulu: taşınan ad ve 1.5 işi\"; etiket kutularında çerçeve kalınlığı 1,6 ve 1,8, hafif etikette 1. 703b5a1'den çıkan ok yok.",
+   "oneri": "Sola v1.3.0 etiketli 85a4e4e'yi ekle, ya da 703b5a1'den kısa kesik bir çizgi çıkar. Açıklama satırına \"kalın: açıklamalı\" ve \"noktalı: imajın revision'ı\" ekle. İmaj kutusuna \"Cuma 15.00-15.30 üretimdeydi\" yaz."
+  },
+  {
+   "tur": "sekil_kusuru",
+   "onem": "dusuk",
+   "yer": "Acil hotfix: sürüm dalı",
+   "alinti": "Şekil 2 — Sürüm dalı: etiketler sabit, düzeltme iki dalda",
+   "sorun": "Blok `release/1.4`'ü `-u` ile gönderiyor ama şekilde `origin/release/1.4` yok; `origin/main` ise çizili. Okur sürüm dalının yalnız yerelde olduğunu sanabilir. 703b5a1'in ebeveyni burada da eksik.",
+   "kanit": "`git log --all --decorate` aynı depoda: `5064c40 (HEAD -> release/1.4, tag: v1.4.1, origin/release/1.4) sürüm: 1.4.1`. SVG'de 5064c40'a bağlı yalnız `v1.4.1` ve `release/1.4` kutuları var.",
+   "oneri": "5064c40'ın yanına kesikli çerçeveli `origin/release/1.4` kutusunu ekle; 703b5a1'den sola kısa kesik çizgi çıkar. Geri kalanı bozma: noktalı çizgi ve alttaki `git cherry` iki satırı şeklin işini iyi görüyor."
+  }
+ ],
+ "hesaplar": [
+  {
+   "alinti": "23 Ekim Cuma, 14.00. Ekip akışını kurduğumuz yazının sonunda `main` yeşildi",
+   "yeniden": "Python datetime: 2026-10-23 Cuma, 2026-10-26 Pazartesi, 2026-10-21 Çarşamba, 2026-10-09 Cuma. Metindeki gün adları tutuyor.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "geçmişi dört commit'e sıkıştırıyor",
+   "yeniden": "Kurulum bloğu koşturuldu: 85a4e4e, 703b5a1, 5c44797, 06994f8; dört commit ve iki etiket, kimlikler yazıyla aynı.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "tagger gelistirici-b <gelistirici-b@example.test> 1792753500 +0300",
+   "yeniden": "1792753500 = 2026-10-23T14:05:00+03:00; metindeki 14.05 ile aynı.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "3 files changed, 4 insertions(+), 1 deletion(-)",
+   "yeniden": "VERSION 1 satır değişti (1 ekleme, 1 silme), fatura/pdf.ts 2 ekleme, import/xml.ts 1 ekleme: 4 ekleme, 1 silme. Çalıştırınca aynı çıktı.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "XXE yaması, PDF şablonu, KDV gösterimi ve sürüm numarası farklı",
+   "yeniden": "`git diff v1.3.0 HEAD` (revert ucu): import/xml.ts'de `rejectDoctype`, fatura/pdf.ts'de şablon ve `kdvGosterimi`, `VERSION` 1.3.0'dan 1.4.0'a. Dört fark da doğru.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Sürüm kapısını kurduğumuz yazıdaki kapı 1.3.0 için \"durdur\" der: yama hedefte yok.",
+   "yeniden": "`git merge-base --is-ancestor 703b5a1 v1.3.0` çıkış kodu 1. Karşılaştırma: `v1.4.0` ve `v1.4.1` için 0.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "+ 4ba5541...c608efd v1.4.0 -> v1.4.0 (forced update)",
+   "yeniden": "Blok aynı kimlikleri üretti; zorlamasız push 1, zorla push 0 ile çıktı.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "b'de v1.4.0: b58fd17 uzakta v1.4.0: 7d8f549",
+   "yeniden": "Aynı çıktı. Getirme ayrıntılı (`-v`) çalıştırılınca da etiket hakkında satır yok; temiz klonda v1.4.0 → 7d8f549.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "a'da v1.4.0: 4ba5541 → b58fd17",
+   "yeniden": "Geri koyma bloğu aynı çıktıyı verdi. `$tasinan` kaydedildikten sonra etiket yeniden taşınırsa kiralı push \"stale info\" ile reddediliyor; metindeki açıklama doğru.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Yerel bir denemede aynı satır `v1.4.0-rc.2` döndürdü; `-c versionsort.suffix=-rc` ile `v1.4.0` döndürdü.",
+   "yeniden": "Üç etiketli klonda aynı iki sonuç.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "depoya `v1.4.1` ve `v1.5.0-rc.1` eklenince ayarlı satır da `v1.5.0-rc.1`'i, bir adayı seçti",
+   "yeniden": "Aynı sonuç; ayarsız satır da `v1.5.0-rc.1` veriyor.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "`rc.2`, `rc.10`'dan önce gelir",
+   "yeniden": "SemVer madde 11: yalnız rakamdan oluşan parçalar sayı olarak karşılaştırılır, 2 < 10. Git'in sürüm sıralaması da bu çifti aynı sırada verdi.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "- d4919e63883c65732962741d84f95ae29958f6fa e-arşiv: para birimini ekle",
+   "yeniden": "Blok aynı kimliği üretti; `cherry-pick -x 7d8f549` ile de aynı.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "+ 5064c404f9133d427fd45d22ffbe4267627db192 sürüm: 1.4.1",
+   "yeniden": "Aynı kimlik ve aynı işaret.",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "v1.4.0, v1.4.1'in atası mı: 0",
+   "yeniden": "`git merge-base --is-ancestor v1.4.0 v1.4.1` çıkış kodu 0, yani evet. Sayı doğru, satırın okunuşu yanıltıcı (bosluklar'da).",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "sürüm dalını `v1.4.0`'dan açıp yalnızca düzeltmeyi almak",
+   "yeniden": "`git diff --stat v1.4.0 v1.4.1`: 2 dosya (VERSION, fatura/e-arsiv.ts), 2 ekleme, 2 silme. `v1.4.0..origin/main`: 2 dosya, biri fatura/e-imza.ts.",
+   "sonuc": "dogru"
+  }
+ ],
+ "iddialar": [
+  {
+   "alinti": "açıklamalı etiketler sürüm içindir, hafif etiketler özel ya da geçici adlandırma içindir",
+   "kaynak": "https://git-scm.com/docs/git-tag",
+   "durum": "dogrulandi",
+   "bulgu": "DESCRIPTION: \"Annotated tags are meant for release while lightweight tags are meant for private or temporary object labels\"; `git describe` gibi komutların hafif etiketleri varsayılan olarak yok saydığı da aynı yerde. (bakış: 23 Aralık 2026)"
+  },
+  {
+   "alinti": "`git push` etiketleri varsayılan olarak sunucuya taşımaz",
+   "kaynak": "https://git-scm.com/book/en/v2/Git-Basics-Tagging",
+   "durum": "dogrulandi",
+   "bulgu": "Pro Git, Sharing Tags: git push etiketleri uzak sunucuya taşımaz, açıkça göndermek gerekir. Yazının bloğunda da ilk listede v1.4.0 yok. (bakış: 23 Aralık 2026)"
+  },
+  {
+   "alinti": "`--follow-tags`, gönderilen ref'lerden ulaşılabilen ve uzakta henüz olmayan açıklamalı etiketleri de gönderir; hafif etiketleri göndermez",
+   "kaynak": "https://git-scm.com/docs/git-push",
+   "durum": "dogrulandi",
+   "bulgu": "\"push annotated tags in refs/tags that are missing from the remote but are pointing at commit-ish that are reachable from the refs being pushed\". Yerelde hafif deneme etiketi gitmedi, açıklamalısı gitti. (bakış: 23 Aralık 2026)"
+  },
+  {
+   "alinti": "Git'in push kuralları hedef `refs/tags/` altındaysa her güncellemeyi reddeder",
+   "kaynak": "https://git-scm.com/docs/git-push",
+   "durum": "dogrulandi",
+   "bulgu": "PUSH RULES 2: \"If the push destination is a tag (refs/tags/*): all updates will be rejected\"; `--force` ya da `+` kuralı aşar. (bakış: 23 Aralık 2026)"
+  },
+  {
+   "alinti": "silme ve oluşturma güncelleme sayılmaz, yapılandırma ya da kanca engellemedikçe her zaman izinlidir",
+   "kaynak": "https://git-scm.com/docs/git-push",
+   "durum": "dogrulandi",
+   "bulgu": "\"Deletions and creations are always allowed, except when forbidden by configuration or hooks\". Uzak etiketi silip yeniden göndermek `--force` olmadan çıkış 0 ile geçti. (bakış: 23 Aralık 2026)"
+  },
+  {
+   "alinti": "Kılavuza göre varsayılan getirme, getirilen geçmişe işaret eden etiketleri de alır",
+   "kaynak": "https://git-scm.com/docs/git-fetch",
+   "durum": "dogrulandi",
+   "bulgu": "\"By default, any tag that points into the histories being fetched is also fetched\". Yerelde aynı adlı etiketi sessizce güncellememesi kılavuzda değil, deneyde görülüyor; yazı bunu doğru ayırmış. (bakış: 23 Aralık 2026)"
+  },
+  {
+   "alinti": "Git 2.20'den beri getirme, var olan bir etiketi `+` ya da `--force` olmadan güncellemez",
+   "kaynak": "https://git-scm.com/docs/git-fetch",
+   "durum": "dogrulandi",
+   "bulgu": "`pull-fetch-param`: \"Since Git version 2.20, fetching to update refs/tags/* works the same way as when pushing. I.e. any updates will be rejected without + in the refspec (or --force)\". (bakış: 23 Aralık 2026)"
+  },
+  {
+   "alinti": "2.20'nin sürüm notu gerekçeyi de yazar: etiketler hareket etmeyen çapa noktaları olmalı",
+   "kaynak": "https://github.com/git/git/blob/v2.56.0/Documentation/RelNotes/2.20.0.adoc",
+   "durum": "dogrulandi",
+   "bulgu": "\"tags are supposed to be unmoving anchoring points. \"git fetch\" was taught to forbid updates to existing tags without the \"--force\" option\". (bakış: 23 Aralık 2026)"
+  },
+  {
+   "alinti": "Kılavuz meseleyi güvenlik meselesi diye adlandırır: insanlar etiket adlarına güvenebilmelidir",
+   "kaynak": "https://git-scm.com/docs/git-tag",
+   "durum": "dogrulandi",
+   "bulgu": "On Re-tagging: \"This is a big security issue, in that people MUST be able to trust their tag-names\". İki yol (\"sane\", \"insane\") ve alıcının `git tag -d X`, `git fetch origin tag X` tarifi de yazıdaki gibi. (bakış: 23 Aralık 2026)"
+  },
+  {
+   "alinti": "Etiketlerin uzak izleme kaydı olmadığı için düz `--force-with-lease`'in karşılaştıracağı bir değer yok",
+   "kaynak": "https://git-scm.com/docs/git-push",
+   "durum": "dogrulandi",
+   "bulgu": "Düz kira, hedefin \"the same as the remote-tracking branch we have for them\" olmasını ister; etiket için böyle bir kayıt yok. Yerelde \"stale info\" reddi; beklenen değer açıkça verilince geçti. (bakış: 23 Aralık 2026)"
+  },
+  {
+   "alinti": "bir Release'in kaynak kodu arşivleri ancak indirilmek istendiğinde üretilir",
+   "kaynak": "https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/secure-your-dependencies/verify-release-integrity",
+   "durum": "dogrulandi",
+   "bulgu": "\"these assets are only created when a download is requested\". Yazının buradan çıkardığı sonuç da ayrı bir belgede açıkça yazılı: https://docs.github.com/en/repositories/working-with-files/using-files/downloading-source-code-archives (bakış: 23 Aralık 2026)"
+  },
+  {
+   "alinti": "komut eşleşen etiketi uzak depoda bulamazsa varsayılan dalın son hâlinden kendisi bir etiket oluşturur",
+   "kaynak": "https://cli.github.com/manual/gh_release_create",
+   "durum": "dogrulandi",
+   "bulgu": "\"If a matching git tag does not yet exist, one will automatically get created from the latest state of the default branch\". REST'te de `target_commitish` varsayılanı varsayılan dal; etiket varsa kullanılmıyor. (bakış: 23 Aralık 2026)"
+  },
+  {
+   "alinti": "Etiketin yalnızca yerelde durduğu klonda gh bunu fark edip durur",
+   "kaynak": "https://github.com/cli/cli/blob/v2.103.0/pkg/cmd/release/create/create.go",
+   "durum": "dogrulandi",
+   "bulgu": "298-322. satırlar. Ama yalnız `-R`, `--target` ve `--verify-tag` verilmediyse; koşul yazıda yok, kılavuzda da anılmıyor (bosluklar'da). (bakış: 23 Aralık 2026)"
+  },
+  {
+   "alinti": "değişmez bir Release yayımlandığında etiketi bir commit'e kilitlenir; Release var oldukça etiket taşınamaz ve silinemez",
+   "kaynak": "https://docs.github.com/en/code-security/concepts/supply-chain-security/immutable-releases",
+   "durum": "dogrulandi",
+   "bulgu": "\"Once an immutable release is published, its associated Git tag is locked to a specific commit, cannot be changed, and cannot be deleted while the release exists\". Gerçek bir GitHub deposunda denenmedi. (bakış: 23 Aralık 2026)"
+  },
+  {
+   "alinti": "Release silinirse etiket silinebilir ama aynı ad bir daha kullanılamaz; depo silinip aynı adla yeniden açılsa bile",
+   "kaynak": "https://docs.github.com/en/code-security/concepts/supply-chain-security/immutable-releases",
+   "durum": "dogrulandi",
+   "bulgu": "\"you can delete the tag, but you cannot reuse the same tag name\"; aynı sayfanın notu depoyu silip yeniden açmayı da kapsıyor. (bakış: 23 Aralık 2026)"
+  },
+  {
+   "alinti": "Taslak bir Release, yetkisi olan kullanıcılar ve iş akışları tarafından değiştirilebilir",
+   "kaynak": "https://cli.github.com/manual/gh_release_create",
+   "durum": "dogrulandi",
+   "bulgu": "\"its protections take effect only when the release is published. While the release remains a draft, users and workflows with the required permissions can modify it and its assets\". Önce taslak, sonra dosya, sonra yayımlama önerisi \"Immutable releases\" sayfasında. (bakış: 23 Aralık 2026)"
+  },
+  {
+   "alinti": "Ekim 2026 itibarıyla GitHub Docs bu özellik için bir plan ya da görünürlük koşulu yazmıyor",
+   "kaynak": "https://docs.github.com/en/code-security/concepts/supply-chain-security/immutable-releases",
+   "durum": "dogrulandi",
+   "bulgu": "23 Aralık 2026'da da yazmıyor; sayfanın HTML'inde plan kutusu yok. Enterprise Server'da sayfa 3.20'den beri var, 3.19'da 404. Tarih \"Aralık 2026\" diye yenilenebilir."
+  },
+  {
+   "alinti": "GitHub özelliği 28 Ekim 2025'te genel kullanıma açtığını duyurmuştu",
+   "kaynak": "https://blog.github.com/changelog/2025-10-28-immutable-releases-are-now-generally-available/",
+   "durum": "dogrulandi",
+   "bulgu": "Tarih ve genel kullanım duyurusu doğru. Aynı duyuru: \"Existing releases remain mutable unless you republish them\"; yazıdaki \"yalnızca açıldıktan sonra yayımlananlar\" ile uyumlu. (bakış: 23 Aralık 2026)"
+  },
+  {
+   "alinti": "sürüm numarası verilmiş bir paket yayımlandıktan sonra o numaranın içeriği değiştirilmemelidir",
+   "kaynak": "https://semver.org/spec/v2.0.0.html",
+   "durum": "dogrulandi",
+   "bulgu": "Madde 3: \"Once a versioned package has been released, the contents of that version MUST NOT be modified. Any modifications MUST be released as a new version\". (bakış: 23 Aralık 2026)"
+  },
+  {
+   "alinti": "\"v1.2.3\" bir anlamsal sürüm numarası değil, 1.2.3'ün etiket adıdır",
+   "kaynak": "https://semver.org/spec/v2.0.0.html",
+   "durum": "dogrulandi",
+   "bulgu": "SSS: \"No, \"v1.2.3\" is not a semantic version\"; örneği de `git tag v1.2.3`. (bakış: 23 Aralık 2026)"
+  },
+  {
+   "alinti": "Kılavuza göre Git'in sürüm sıralaması aynı taban sürümlü ama farklı sonekli adları sözlük sırasıyla dizer",
+   "kaynak": "https://git-scm.com/docs/git-config",
+   "durum": "dogrulandi",
+   "bulgu": "`versionsort.suffix`: \"tagnames with the same base version but different suffixes are still sorted lexicographically, resulting e.g. in prerelease tags appearing after the main release (e.g. \"1.0-rc1\" after \"1.0\")\". (bakış: 23 Aralık 2026)"
+  },
+  {
+   "alinti": "OCI imaj belirtimine göre özet içeriğin tanımlayıcısıdır ve içerikten hesaplanır",
+   "kaynak": "https://github.com/opencontainers/image-spec/blob/v1.1.1/descriptor.md",
+   "durum": "dogrulandi",
+   "bulgu": "Digests: \"acts as a content identifier\"; içeriği, baytların çakışmaya dirençli özetiyle tanımlar. (bakış: 23 Aralık 2026)"
+  },
+  {
+   "alinti": "PS.3.1 de her sürümün dosyalarının ve bütünlük ile köken bilgisinin güvenle arşivlenmesini ister",
+   "kaynak": "https://csrc.nist.gov/pubs/sp/800/218/final",
+   "durum": "dogrulandi",
+   "bulgu": "PDF'te PS.3.1: \"Securely archive the necessary files and supporting data (e.g., integrity verification information, provenance data) to be retained for each software release\". PS.2.1 ve PS.3 de yazıdaki gibi. v1.1 yürürlükte; v1.2 hâlâ taslak. (bakış: 23 Aralık 2026)"
+  },
+  {
+   "alinti": "her ortam için yeniden yapmak yerine aynı çıktının terfi ettirilmesini istediğini görmüştük",
+   "kaynak": "https://top10.owasp.org/2025/A03_2025-Software_Supply_Chain_Failures/",
+   "durum": "dogrulandi",
+   "bulgu": "\"promote artifacts rather than rebuilding for each environment, ensure builds are immutable\". Yazı yalnız ilk yarıyı kullanıyor; ikinci yarı doğrudan bu yazının konusu. (bakış: 23 Aralık 2026)"
+  },
+  {
+   "alinti": "kılavuza göre bu satır yalnızca çatışmasız alımlarda eklenir",
+   "kaynak": "https://git-scm.com/docs/git-cherry-pick",
+   "durum": "yanlis",
+   "bulgu": "Kılavuzun cümlesi aynen bu (\"This is done only for cherry picks without conflicts\"), ama Git 2.55.0'ın davranışı farklı: satır çatışmalı alımda da mesaja yazılıyor ve `--continue` sonrası kalıyor (`sequencer.c`, v2.55.0, 2393-2400). (bakış: 23 Aralık 2026)"
+  },
+  {
+   "alinti": "Eşdeğerlik, satır numaraları ve boşluklar atılmış farka göre kurulur",
+   "kaynak": "https://git-scm.com/docs/git-cherry",
+   "durum": "dogrulandi",
+   "bulgu": "\"The equivalence test is based on the diff, after removing whitespace and line numbers\". Çevre satırlar farka dahil; komşu satır değişince eşdeğerlik düşüyor (denendi). (bakış: 23 Aralık 2026)"
+  },
+  {
+   "alinti": "hotfix dalı ilgili etiketten açılır, düzeltme bittiğinde hem ana dala hem geliştirme dalına birleştirilir",
+   "kaynak": "https://nvie.com/posts/a-successful-git-branching-model/",
+   "durum": "dogrulandi",
+   "bulgu": "Doğru; kaynak \"ilgili etiket\"i üretim sürümünü işaretleyen etiket diye tanımlıyor. Yazıda üretim 1.3.0 olduğu hâlde dal v1.4.0'dan açılıyor (bosluklar'da). (bakış: 23 Aralık 2026)"
+  },
+  {
+   "alinti": "depoda yönetici okuma yetkisi ister; ayar kapalıysa uç nokta 404 döner",
+   "kaynak": "https://docs.github.com/en/rest/repos/repos",
+   "durum": "dogrulandi",
+   "bulgu": "\"The authenticated user must have admin read access to the repository\"; 200 açık, 404 \"Not Found if immutable releases are not enabled for the repository\". (bakış: 23 Aralık 2026)"
+  },
+  {
+   "alinti": "`gh api orgs/<organizasyon>/settings/immutable-releases` organizasyon yönetimi kapsamı (`admin:org`) ister",
+   "kaynak": "https://docs.github.com/en/rest/orgs/orgs",
+   "durum": "eskimis",
+   "bulgu": "\"need the admin:org or repo scope to use this endpoint\"; ince ayarlı token için Administration (read). Yazının erişim tarihindeki metin GitHub API 403 döndüğü için karşılaştırılamadı. (bakış: 23 Aralık 2026)"
+  },
+  {
+   "alinti": "GitHub Actions'ta `v1` gibi taşınan büyük sürüm etiketleri için belge Release oluşturmamayı önerir",
+   "kaynak": "https://docs.github.com/en/actions/how-tos/create-and-publish-actions/using-immutable-releases-and-tags-to-manage-your-actions-releases",
+   "durum": "dogrulandi",
+   "bulgu": "\"If you want to be able to update the Git tag of a release later, do not create a release on GitHub\"; örnek `v1`, taşıma komutu `git push -f --tags`. Kullanıcı tarafındaki kilit dosyası yazıda yok (bosluklar'da). (bakış: 23 Aralık 2026)"
+  }
+ ],
+ "kaliplar": [
+  {
+   "tur": "giris_hatirlatmasi",
+   "yer": "Aynı ad, iki içerik",
+   "alinti": "Dalın bir işaretçi olduğunu gösterdiğimiz yazıda A03:2025'in her ortam için yeniden yapmak yerine aynı çıktının terfi ettirilmesini istediğini görmüştük",
+   "karar": "kısalsın",
+   "neden": "İlk komuttan önce SSDF PS.3, PS.3.1, A03 ve iki eski yazı arka arkaya hatırlatılıyor. Yalnız \"aynı çıktı terfi eder\" fikri gerekli; o da 1.4.0'ın aday olarak sınanmadığı söylendiği anda anlam kazanır. SSDF maddeleri zaten karar kartında."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Aynı ad, iki içerik",
+   "alinti": "Bu yazıda o çıktının adını ve geri dönüş yolunu izliyoruz.",
+   "karar": "çıksın",
+   "neden": "Bilgi taşımıyor; olay ve ayrım yolu zaten çiziyor."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Aynı ad, iki içerik",
+   "alinti": "Deney deposu kısa ve yeniden kurulmuş: ekip akışı yazısının `main`'ini bu yazının dokunduğu dosyalara indiriyor",
+   "karar": "kısalsın",
+   "neden": "Bloğu çalıştıracak kişiye üç bilgi yeter: kimlikler önceki yazılardakilerle aynı değil; `main`'e ve sürüm dalına yapılan `git push` PR birleştirmesinin yerini tutuyor, etiket gönderimi ise gerçek; Git 2.55.0. 1.3.0'ın tarihinin temsilî olduğu buraya eklenecek."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Taşınan etiket",
+   "alinti": "Geri koymak da paylaşılmış bir ref'e zorla push, yani geri alma yazısının yasakladığı iş",
+   "karar": "bir kez söylensin",
+   "neden": "Yasak iki paragrafta anılıyor (taşırken ve geri koyarken). Gerekli olan ikincisi: istisnanın neden meşru olduğu orada anlatılıyor. İlkinde \"yayımlanmış etiketi zorla push'la taşıyor\" yeter. Geri alma yazısı yasağı paylaşılmış dallar için koymuştu; etikete genişletildiğini de söyle."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Taşınan etiket",
+   "alinti": "Kılavuzun \"On Re-tagging\" bölümü bu sabahı neredeyse adım adım anlatır.",
+   "karar": "kısalsın",
+   "neden": "Kılavuzun iki yolu ve \"güvenlik meselesi\" cümlesi kalsın; aradaki açıklama okurun az önce deneyde gördüğünü yineliyor. Açılan yer `--tags --force` uyarısına gitsin."
+  },
+  {
+   "tur": "kutu",
+   "yer": "SemVer bir sözdür (Teşhis et)",
+   "alinti": "Hazırlık ortamının dağıtım betiğini üretime de taşımak isteyen bir ekip üyesi \"en son sürümü\" aşağıdaki satırla seçmeyi öneriyor",
+   "karar": "anlatının içine taşınsın",
+   "neden": "Düşünme anı değerli: sıralama hatası ile yanlış karar kuralını ayırıyor ve adayın neden hazırlıkta kaldığını açıklıyor. Ama soru, \"İyi bir cevap\", \"Zayıf cevap\" kalıbı okuru sınıyor. Öneri ekipten gelen gerçek bir öneri olarak anlatılsın, satır çalıştırılsın, sonuç konuşsun."
+  },
+  {
+   "tur": "kutu",
+   "yer": "Acil hotfix: sürüm dalı (Kendi organizasyonunda)",
+   "alinti": "*Salt okunur denetim:* `gh release list -R <organizasyon>/<depo>` bir deponun Release'lerini",
+   "karar": "kalsın, kısalsın",
+   "neden": "Okurun işinde kullanacağı tek yer burası, ama 196 sözcüklük tek paragraf. Denetim (üç okuma komutu, bir ayar sorgusu) ile öneri (taslak, dosya, yayımlama sırası; önce test deposu) iki kısa parçaya ayrılsın; 404 uyarısı tek cümle olsun; kapsam düzeltilsin."
+  },
+  {
+   "tur": "kutu",
+   "yer": "Karar kartı",
+   "alinti": "Sürüm, açıklamalı bir etiket, o etiketten bir kez yapılıp özetiyle saklanan bir yapı çıktısı ve çıktıya kaydedilmiş tam commit kimliğidir.",
+   "karar": "kalsın; Karar maddesi kısalsın",
+   "neden": "Kart işte kullanılabilir ve ruleset yazısı bu kararlara dayanıyor. Karar maddesi yedi kararı tek paragrafta topluyor: ilk cümle ve dört karar yeter. Negatif test metinde verilen betiğe, doğrulanabilir özellik `git cherry`'nin gerçek sınırına bağlansın."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Acil hotfix: sürüm dalı",
+   "alinti": "çıktısında sürüm numarası dışında `+` satırı kalmamalı. Şekil 2 sabit noktaları gösteriyor.",
+   "karar": "bağlansın",
+   "neden": "Okura neye bakacağını söylemiyor. \"Şekil 2'de iki etiket de yerinde duruyor; düzeltme iki dalda iki ayrı commit, `git cherry` onları eşleştiriyor\" yeter."
+  },
+  {
+   "tur": "gereksiz_tarihce",
+   "yer": "Acil hotfix: sürüm dalı",
+   "alinti": "ekip akışını işlediğimiz yazıda andığımız 2020 notu da GitFlow'un açıkça sürümlenen ya da sahada birden çok sürümü desteklenen yazılım için hâlâ uygun olabileceğini söyler",
+   "karar": "çıksın",
+   "neden": "Ekip akışı yazısı bu notu uzun uzun anlattı. Burada gereken yalnız bir önceki cümle (desteklenen her sürüm bir dal ve bir sınama demek) ile `belge-servisi`'nin tek sürüm desteklediği."
+  },
+  {
+   "tur": "sirada_ne_var",
+   "yer": "Sırada ne var",
+   "alinti": "Bu yazıdaki her işlem bir yetkiyle yapıldı: etiketi taşıyan da geri koyan da depoya yazma yetkisini kullandı",
+   "karar": "tek cümleye insin",
+   "neden": "İlk cümle iyi bir köprü: taşımak ile düzeltmek aynı yetkiyi istedi. Ardından gelen soru listesi sıradaki yazının içindekileri; kalkınca bir şey kaybolmaz."
+  }
+ ],
+ "sekiller": [
+  {
+   "ad": "tasinan-etiket-iki-surum.svg",
+   "ogrettigi": "Aynı `v1.4.0` adının iki klonda iki ayrı commit'i gösterdiğini ve taşınan adın yayımlanmamış e-imza işini sürüme soktuğunu.",
+   "kusur": "Kalın ve ince etiket çerçevesi, imaj kutusu ve noktalı çizgi açıklanmıyor; 703b5a1'in ebeveyni yok; üretimde çalışan 1.3.0 gösterilmiyor (bosluklar'da)."
+  },
+  {
+   "ad": "surum-dali-hotfix.svg",
+   "ogrettigi": "Etiketlerin yerinde kaldığını, düzeltmenin iki dalda iki ayrı commit olduğunu ve `git cherry`'nin onları nasıl eşleştirdiğini.",
+   "kusur": "`origin/release/1.4` çizilmemiş; 703b5a1'in ebeveyni yok (bosluklar'da)."
+  }
+ ],
+ "iyi_calisan": [
+  "`cat-file -t` ile iki etiket türünü yan yana göstermek ve etiket nesnesini açmak: tanım okunmuyor, görülüyor. İki `ls-remote` listesi push'un etiketi göndermediğini tartışmasız kanıtlıyor.",
+  "Taşınan etiket sahnesinin sırası: düz `git fetch` sessiz, `fetch --tags` reddediyor, sonra iki kimlik dağıtım kaydıyla karşılaştırılıyor. \"Karşılaştırmanın tanığı imajın kaydı\" cümlesi yazının fikrini tek başına taşıyor.",
+  "Yanlış taşımayı geri koymak ile yeni içeriğe eski adı vermenin ayrılması ve kiranın beklenen değerle açıkça verilmesi; neden düz kiranın işe yaramadığı da gösteriliyor.",
+  "Silip yeniden oluşturmanın `--force` bile istemediği ayrıntısı: istemci kuralının koruma olmadığını kısa ve kesin anlatıyor.",
+  "Geri dönüş hedefinin de güvenlik kapısından geçmesi ve geri dönüşün bir savunma katmanını geri aldığının açıkça söylenmesi. Şema uyarısının mühendislik çıkarımı olarak işaretlenmesi de iyi.",
+  "Teşhis'in çekirdeği: sıralama hatasını düzeltmek ile \"en son etiket\" karar kuralını bırakmak ayrı şeyler. Ayarlı satırın 1.5 adayını seçtiği deney bunu gösteriyor.",
+  "Konteyner dünyasındaki \"tag\" ile Git etiketinin tek ayraçla ayrılması; seri boyunca karışıklığı önlüyor.",
+  "Hotfix örneğinde `main`'de hem düzeltmenin hem bitmemiş işin bulunması: sürüm dalının neden gerektiği örnekten kendiliğinden çıkıyor.",
+  "Bütün blokların belirlenimci olması: yedi bash bloğu Git 2.55.0'da yazıdaki kimlikleri birebir verdi. Tarih, kişi ve mesajları değiştiren her düzeltme bütün kimlikleri ve iki şekli değiştirir.",
+  "Kendi çıkarımlarını (\"buradan çıkardığımız sonuç\", \"deneyde gördüğümüz ise şu\") kılavuzun söylediğinden ayırma alışkanlığı."
+ ],
+ "ozet_notu": {
+  "cekirdek": [
+   "Etiket, sürüm numarası ve imaj adı sonradan başka bir içeriğe verilebilen adlardır; commit kimliği ve imaj özeti içerikten hesaplanır. Bir sürümü tanıyan, adı değil bu kimliklerin kaydıdır.",
+   "Bu yüzden sürüm üç şeyin birbirine bağlanmasıdır: açıklamalı etiket, ondan bir kez yapılıp özetiyle saklanan çıktı, çıktıya yazılan tam commit kimliği. Aday sınanmış olsa da sürümün kendi çıktısı sınanmadan üretime gitmez.",
+   "Geri dönüş saklanan eski çıktıyı yeniden dağıtır. Revert, ağacı eskisiyle aynı yapsa bile yeni commit, yeni yapı ve yeni sınamadır; ikisi aynı işlem değildir.",
+   "Geri dönüşün şartları: eski çıktı duruyor, veri şeması onu hâlâ çalıştırıyor, hedef sürüm kapanmış bir açığı geri getirmiyor. Biri yoksa ileri düzeltme kalır.",
+   "Taşınan etiket klonları sessizce ayırır: eski etiketi olan klonda düz `fetch` bir şey söylemez, yeni klon taşınmış olanı alır. Hangisinin doğru olduğunu etiketin kendisi değil, dağıtım kaydı söyler.",
+   "Yeni içerik yeni numara alır. Yalnız yanlışlıkla yapılan taşıma geri alınır; o da beklenen eski değer verilerek (kira) ve duyurularak. Etiketi geri koymak, o arada yapılmış imajı geri almaz.",
+   "Değişmez GitHub Release etiketi ve dosyaları yayımlama anında kilitler; yani adı içerik kimliğine platformda bağlar. Klonlardaki etikete ve imaj adına uzanmaz.",
+   "SemVer numarayı verenin sözüdür: 1.4.0 doğru numaralanmıştı ve yine de çalışmadı. Söz, ilan edilmiş API'ye karşı koşan testle sınanır; dış sistemin beklentisi ayrı bir testle.",
+   "`main`'de bitmemiş iş varken düzeltme, yayımlanmış etiketten açılan sürüm dalına kimliğiyle tek başına alınır. `git cherry` düzeltmenin öbür dalın geçmişinde unutulmadığını gösterir; çalıştığını iki dalda koşan test gösterir.",
+   "Sıra notu: şu dört düşünce bugün tam metinde yok, bosluklar'daki düzeltmelerle girer; özet düzeltilmiş metinden yazılsın: adayın sınanmasının sürümü sınamış sayılmaması, ağaç aynı olsa da revert'in yeni yapı istemesi, geri koymanın o arada yapılan imajı geri almaması, `git cherry`'nin yanına testin eklenmesi."
+  ],
+  "ornek": "Cuma 17.00'de `v1.4.0` b58fd17'den 7d8f549'a taşınıyor. Pazartesi sürüm sorumlusunun klonu ve Cuma imajının kaydı b58fd17 diyor, uzak depo 7d8f549 diyor ve o commit yayımlanmamış e-imza işini de taşıyor. Aynı ad, iki içerik; hakem dağıtım kaydı.",
+  "sinir": "Karşılaştırılacak kayıt tutulmamışsa hangi 1.4.0'ın gerçek olduğu bilinemez; eski çıktı saklanmamışsa ya da şema ilerlemişse geri dönüş yoktur. Ad, ancak platform onu kilitlediyse kanıt yerine geçer: değişmez Release yalnız açıldıktan sonra yayımlananları ve yalnız GitHub'daki etiketi kapsar. `git cherry`'nin `-` işareti geçmişi, test ise davranışı kanıtlar.",
+  "sonrakine_birak": "Etiketi kimin, hangi yoldan taşıyabildiği (owner, takım, temel yetki, roller) GS 11'in cevabı; taşımayı platformda hangi kuralın durdurduğu, kuralın ikiye bölünmesi ve bypass GS 12'nin. Özet yalnız \"bir kural yoksa yazma yetkisi etiketi taşımaya yeter\" desin."
+ },
+ "engeller": [
+  "GitHub davranışları (değişmez Release'in etiketi kilitlemesi, etiket push'unun iş akışını başlatması, Release'in taşınan etiketi izlemesi) yalnız belgeden doğrulandı; GitHub'da test deposu açılmadı. `gh release` ve `gh api` komutları gerçek bir depoya karşı çalıştırılmadı.",
+  "zsh bu makinede yok; `PIPESTATUS` ve yorum satırı davranışı zsh kılavuzundan okundu, denenmedi.",
+  "Organizasyon uç noktasının 26 Ekim 2026'daki kapsam cümlesi görülemedi (GitHub API 403 döndü); \"eskimis\" kararı 23 Aralık 2026 metnine dayanıyor.",
+  "Kanarya denemesi Node ve libxmljs2 ile değil, aynı üç davranışı kuran bir .NET 10 programıyla yapıldı; içe aktarma ucunun yanıtta ne döndürdüğünü seri söylemiyor.",
+  "Hat benzetimi post-receive kancalı yerel bir depoyla kuruldu; imaj yerine `git archive` çıktısı ve sıra numarası özetlendi.",
+  "Kapsam dışı, başka oturumda: geri alma yazısının (8) reflog süresi ve ekip akışı yazısının (9) \"onay bir insanın baktığını kanıtlar\" borcu. Bu yazının metni ikisine de dayanmıyor."
+ ]
+}

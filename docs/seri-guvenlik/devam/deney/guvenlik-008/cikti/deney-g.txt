@@ -1,0 +1,43 @@
+=== G1 stash: MM durumu ve izlenmeyen dosya
+MM f.txt
+?? izlenmeyen.txt
+stash'tan sonra:
+?? izlenmeyen.txt
+f.txt
+g.txt
+izlenmeyen.txt
+pop'tan sonra:
+ M f.txt
+?? izlenmeyen.txt
+hazırlıkta HAZIRLIK var mı: 0 · çalışma ağacı: bir|iki|CALISMA|
+--- pop --index ile
+MM f.txt
+?? izlenmeyen.txt
+hazırlıkta HAZIRLIK var mı: 1
+=== G2 --keep: yerel değişiklikli dosya hedefte farklı
+error: Entry 'f.txt' not uptodate. Cannot merge.
+fatal: Could not reset index file to revision 'HEAD~1'.
+çıkış 128
+9fd94a3 ikinci
+bir|iki|taslak|
+--- değişiklik hedefte farklı olmayan dosyadaysa
+çıkış 0
+2474cd5 ilk
+ M g.txt
+?? izlenmeyen.txt
+x|taslak|
+=== G3 reset --hard: hazırlıktaki içerik fsck ile, yalnız çalışma ağacındaki yok
+9fd94a3 ikinci
+?? izlenmeyen.txt
+dangling commit 62f73c1034cde9614b67c623462fd0af2f8c0149
+dangling commit cfb38abc4ae74998d57ab3c5a5d4d89836371903
+dangling blob f3709ea3afee650ffcb3ac5b32796807a4850777
+f3709ea: bir|iki|HAZIRLIKTAYDI|
+HAZIRLIKTAYDI nesnelerde: 1 · YALNIZCALISMA: 0
+=== G4 ORIG_HEAD ile reset'i geri almak
+ORIG_HEAD: 9fd94a3 ikinci · HEAD: 2474cd5 ilk
+geri alındı: 9fd94a3 ikinci
+=== G5 git clean: izlenmeyen dosya
+Removing izlenmeyen.txt
+izlenmeyen dosya yok
+BITTI

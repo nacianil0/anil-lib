@@ -1,0 +1,1176 @@
+{
+ "seri": "boun",
+ "sira": 32,
+ "slug": "bellek-yonetimi-adres-cevirisi-ve-sayfalama",
+ "fikir": "Programın “bellek sıfırdan başlıyor ve yalnız bana ait” yanılsamasının bedelini, belleğin hangi büyüklükte parçalarla yerleştirildiği belirler: eşit ve küçük parçalarda her boş yer her parçaya uyar, karşılığında her parçanın yerini yazan bir tablo tutulur ve her erişimde ona bakılır; boş bölgeler için tablo ayırmamak yerden, son çevirileri işlemcide saklamak zamandan kazandırır.",
+ "gecersiz_kilan": "Kullanılan sayfalar adres uzayına serpilmişse ya da program kısa sürede TLB'nin tuttuğundan çok sayfaya dokunuyorsa kazanç kaybolur: yazının oyuncak örneğinde iki düzeyli tablo 16 yerine 17 sayfa tutar, üç düzeyli tabloda her veri erişimi dört bellek erişimi eder.",
+ "soru": "Her program belleğin sıfırdan başladığını ve yalnız kendisine ait olduğunu sanıyorsa, adreslerini gerçek yerlerine kim, nasıl çevirir ve bu çeviri neden hem yer hem zaman ister?",
+ "cevap": "Donanım her adresi çalışma anında çevirir: üst bitler sayfa numarasıdır, sürecin sayfa tablosu o sayfanın hangi çerçevede durduğunu söyler, alt bitler olduğu gibi kalır. Tablo bellekte durduğu için hem yer tutar hem her erişime yeni okumalar ekler; boş bölgelere tablo ayırmayan çok düzeyli yapı yeri, son çevirileri saklayan TLB zamanı azaltır.",
+ "terimler": [
+  {
+   "terim": "sanal adres ve fiziksel adres",
+   "is": "Programın kullandığı adresi, verinin bellekte gerçekten durduğu yerden ayırır; yazı ikisini tanımlamadan kullanıyor.",
+   "kritik": true
+  },
+  {
+   "terim": "adres çevirisi (address translation)",
+   "is": "Donanımın her erişimde sanal adresi fiziksel adrese dönüştürmesi; yanılsamayı kuran işin kendisi.",
+   "kritik": true
+  },
+  {
+   "terim": "taban ve sınır (base and bounds)",
+   "is": "Sürecin başlangıç yerini her adrese ekler, adresin sürecin alanında kalıp kalmadığını denetler; çevirinin en ucuz biçimi.",
+   "kritik": true
+  },
+  {
+   "terim": "bellek yönetim birimi (MMU)",
+   "is": "İşlemcide çeviriyi yapan ve sınırı denetleyen donanım bölümü.",
+   "kritik": false
+  },
+  {
+   "terim": "devingen yeniden yerleştirme (dynamic relocation)",
+   "is": "Çeviri çalışma anında yapıldığı için sürecin bellekteki yerinin sonradan değiştirilebilmesi.",
+   "kritik": false
+  },
+  {
+   "terim": "iç parçalanma (internal fragmentation)",
+   "is": "Bir sürece ayrılan birimin içinde kullanılmadan kalan yer.",
+   "kritik": true
+  },
+  {
+   "terim": "bölüt ve bölütleme (segment, segmentation)",
+   "is": "Kod, heap ve yığını ayrı taban–sınır çiftleriyle ayrı yerlere koyar; aradaki boşluğu bellekte tutmaktan kurtarır.",
+   "kritik": true
+  },
+  {
+   "terim": "bölütleme hatası (segmentation fault)",
+   "is": "Sürecin izinli alanının dışına erişmesine verilen, bölütlemeden kalma ad.",
+   "kritik": false
+  },
+  {
+   "terim": "dış parçalanma (external fragmentation)",
+   "is": "Toplam boş yer yettiği hâlde bitişik olmadığı için isteğin karşılanamaması; yazıdaki tanımda bu yarı eksik.",
+   "kritik": true
+  },
+  {
+   "terim": "sayfalama, sayfa ve sayfa çerçevesi (paging, page, page frame)",
+   "is": "Adres uzayını ve fiziksel belleği aynı boyda parçalara böler; her sayfa her boş çerçeveye konabilir.",
+   "kritik": true
+  },
+  {
+   "terim": "sayfa tablosu (page table)",
+   "is": "Sürecin her sayfasının hangi çerçevede durduğunu yazan, süreç başına tutulan yapı.",
+   "kritik": true
+  },
+  {
+   "terim": "sanal sayfa numarası (VPN)",
+   "is": "Sanal adresin üst bitleri; tabloda hangi satıra bakılacağını seçer.",
+   "kritik": true
+  },
+  {
+   "terim": "fiziksel çerçeve numarası (PFN)",
+   "is": "Tablo satırında yazan yer; ofsetin önüne gelince fiziksel adres oluşur.",
+   "kritik": true
+  },
+  {
+   "terim": "ofset (offset)",
+   "is": "Adresin alt bitleri, yani sayfanın kaçıncı baytı olduğu; çeviride değişmez.",
+   "kritik": true
+  },
+  {
+   "terim": "geçerlilik biti (valid bit)",
+   "is": "Sayfanın sürecin kullandığı bir yer olup olmadığını işaretler; boş bölgeye çerçeve ayırmamayı mümkün kılar.",
+   "kritik": true
+  },
+  {
+   "terim": "koruma bitleri (protection bits)",
+   "is": "Sayfanın okunabilir, yazılabilir ya da çalıştırılabilir olduğunu donanıma söyler.",
+   "kritik": true
+  },
+  {
+   "terim": "sayfa dizini (page directory)",
+   "is": "Tablonun hangi parçasının var olduğunu ve nerede durduğunu yazan üst düzey.",
+   "kritik": true
+  },
+  {
+   "terim": "çok düzeyli sayfa tablosu (multi-level page table)",
+   "is": "Tabloyu sayfa boyunda parçalara böler, içinde geçerli sayfa olmayan parçayı hiç ayırmaz.",
+   "kritik": true
+  },
+  {
+   "terim": "TLB (translation-lookaside buffer)",
+   "is": "Son çevirileri işlemcide tutar; aynı sayfaya yeniden erişilince tabloya bakmak gerekmez.",
+   "kritik": true
+  },
+  {
+   "terim": "isabet ve ıska (hit, miss)",
+   "is": "Aranan çevirinin TLB'de bulunup bulunmaması; ortalama erişim maliyetini belirler.",
+   "kritik": true
+  },
+  {
+   "terim": "tam çağrışımlı (fully associative)",
+   "is": "Bir çevirinin TLB'de herhangi bir yere konabilmesi ve hepsine aynı anda bakılması.",
+   "kritik": false
+  },
+  {
+   "terim": "yerellik: zamansal ve uzamsal (locality)",
+   "is": "Programın az önce kullandığına yeniden ve komşusuna dokunma alışkanlığı; TLB'nin işe yarama nedeni. Yazıda adları var, tanımları yok.",
+   "kritik": true
+  },
+  {
+   "terim": "adres uzayı tanımlayıcısı (ASID)",
+   "is": "TLB girdisine hangi sürece ait olduğunu yazar; süreç değişince TLB'yi boşaltmak gerekmez.",
+   "kritik": true
+  }
+ ],
+ "dayandigi_terimler": [
+  {
+   "terim": "adres uzayı",
+   "nerede": "BOUN 27 (sürecin envanteri)"
+  },
+  {
+   "terim": "süreç, program sayacı, bağlam anahtarı, iş parçacığı",
+   "nerede": "BOUN 27"
+  },
+  {
+   "terim": "heap (bellek bölgesi)",
+   "nerede": "BOUN 27; veri yapısı olan heap ile karışmaması için ayrıca BOUN 13 ve 38"
+  },
+  {
+   "terim": "yığın",
+   "nerede": "BOUN 10 (yapı), BOUN 27 (bellek bölgesi)"
+  },
+  {
+   "terim": "sanallaştırma, kullanıcı kipi ve çekirdek kipi, ayrıcalıklı komut",
+   "nerede": "BOUN 26"
+  },
+  {
+   "terim": "tuzak ve istisna",
+   "nerede": "BOUN 26 (tuzak istenir, istisna yasak işlemden doğar)"
+  },
+  {
+   "terim": "doğrudan erişim dizisi",
+   "nerede": "BOUN 14"
+  },
+  {
+   "terim": "bitişik",
+   "nerede": "BOUN 10"
+  },
+  {
+   "terim": "seyrek",
+   "nerede": "BOUN 16 (graflar için; burada adres uzayı için yeni anlamda, açıklanmadan)"
+  },
+  {
+   "terim": "ağaç",
+   "nerede": "BOUN 11"
+  },
+  {
+   "terim": "zaman ile bellek arasındaki değiş tokuş",
+   "nerede": "BOUN 9"
+  },
+  {
+   "terim": "yazmaç",
+   "nerede": "acilmamis (BOUN 26'dan beri kullanılıyor, tanımı yok)"
+  },
+  {
+   "terim": "önbellek",
+   "nerede": "acilmamis (BOUN 9, 10, 12 ve 28'de değiniliyor; tanım ancak BOUN 37'de)"
+  },
+  {
+   "terim": "sayfa tablosu taban yazmacı",
+   "nerede": "acilmamis (yalnız ilk “Sesli anlat” kutusunda; BOUN 26 “sayfa tablosunun adresini tutan yazmaç” diye anıyor)"
+  },
+  {
+   "terim": "donanım yönetimli TLB",
+   "nerede": "acilmamis"
+  },
+  {
+   "terim": "TLB kapsamı",
+   "nerede": "acilmamis (hesabı BOUN 37'de)"
+  }
+ ],
+ "gonderme_yapanlar": [
+  {
+   "yazi": "31 (Kilitlenme)",
+   "ne_ariyor": "Kapanışında bu yazıyı vaat ediyor: taban ve sınırdan bölütlemeye, oradan sayfalamaya geçiş; sayfa tablosunun doğrudan erişim dizisi, çok düzeyli tablonun “ağaç muhasebesinin bir örneği” olduğu; “geçersiz bir adres, bir tuzağın ta kendisidir”.",
+   "korunacak_yer": "Bölümlerin sırası ve Sayfalama'daki doğrudan erişim dizisi benzetmesi. Geçersiz adresin sonucu bugün yalnız kutuda; gövdeye taşınsın. “Ağaç muhasebesi” sözü iki yazıda birlikte değişsin."
+  },
+  {
+   "yazi": "33 (Sanal Bellek)",
+   "ne_ariyor": "“Önceki makalede adını anıp geçtiğimiz” bulunma biti; adres uzayının belleğe sığdığı varsayımı; kullanılmayan bölgeye çerçeve ayrılmaması; geçerlilik biti ile bulunma bitinin ayrı olması; “donanım yönetimli TLB” terimi; TLB ıskasında tablonun gezilmesi.",
+   "korunacak_yer": "Sayfalama, tablo girdisi paragrafı: üç bitin adı kalsın, işi anlatılmasın. Sırada ne var: sığma sorusu. Erişim çok yavaş: isabet ve ıska akışı."
+  },
+  {
+   "yazi": "34 (Dosya Sistemleri)",
+   "ne_ariyor": "“Sayfa dizini” adının çok düzeyli tablonun üst düzeyi olması; “Bölütleme makalesinde” değişken boylu yerleştirmenin delik bırakması.",
+   "korunacak_yer": "Tablo çok büyük: “sayfa dizini” adı ve işi. Bölütleme: dış parçalanmanın tanımı ve nedeni."
+  },
+  {
+   "yazi": "35 (Koruma, Güvenlik)",
+   "ne_ariyor": "“Her sürecin kendi sayfa tablosunun olması … adres çevirisi makalesinde bunu başka bir gerekçeyle kurmuştuk.”",
+   "korunacak_yer": "Sayfalama, 3. paragraf: süreç başına tablo. Aranan gerekçe bugün yazıda yok, eklenmesi gerekiyor."
+  },
+  {
+   "yazi": "37 (Bilgisayar Organizasyonu)",
+   "ne_ariyor": "Çevirinin ek bir bellek erişimi olması; zamansal ve uzamsal yerelliğin burada tanımlanmış olması; TLB için “son çevirileri saklayan küçük bir donanım yapısı” sözü (bu sözle geçmiyor); büyük sayfanın iç parçalanmayı artırması.",
+   "korunacak_yer": "Erişim çok yavaş: TLB'nin işi ve iki yerellik tanımı. Sayfa boyutu paragrafı “Mülakatta nasıl görünür”den taşınırken kaybolmasın. Kapsam hesabında 64 × 4KB = 256KB kullanılırsa iki yazı aynı sayıyı verir."
+  },
+  {
+   "yazi": "38 (C ve Bellek)",
+   "ne_ariyor": "Adres uzayının “sayfa tablosuyla fiziksel belleğe” bağlanmış olması; sayfa tablosu ve izin bitleri (kopyalarken yazma bunlara dayanıyor).",
+   "korunacak_yer": "Sayfalama: sayfa tablosu ve koruma bitleri. “İki sürecin tablosu aynı çerçeveyi gösterebilir” cümlesi eklenirse BOUN 38'in paylaşımı da hazırlanmış olur."
+  },
+  {
+   "yazi": "41 (Kapanış)",
+   "ne_ariyor": "Bölüt tablosu ile sayfa tablosunun farkı: değişken boylu parçalar dış, sabit boylu parçalar iç parçalanma üretir.",
+   "korunacak_yer": "Bölütleme ve Sayfalama bölümlerindeki iki parçalanma tanımı."
+  }
+ ],
+ "gondermeler": [
+  {
+   "hedef": "BOUN 26 (İşletim Sistemi Nedir?)",
+   "ne_ariyor": "Sanallaştırma tanımlanırken işlemciyi ve belleği paylaştırmaktan söz edilmesi",
+   "hedefte": "var",
+   "not": "“Tek işlemciyi sayısız sanal işlemciye çevirmek, tek fiziksel belleği her sürecin kendine ait sandığı özel adres uzay…”. Orada disk de sayılıyor; “iki cephe” sözü bu yazının."
+  },
+  {
+   "hedef": "BOUN 27 (Süreçler)",
+   "ne_ariyor": "Envanterde adres uzayı: kod, heap, yığın ve aradaki boşluk",
+   "hedefte": "var",
+   "not": ""
+  },
+  {
+   "hedef": "BOUN 28–31 (çizelgeleme, senkronizasyon, kilitlenme)",
+   "ne_ariyor": "İşlemciyi paylaştırma cephesinin bu yazılarla kapandığı",
+   "hedefte": "kismen",
+   "not": "Yalnız çizelgeleme öyle. BOUN 26 senkronizasyon ile kilitlenmeyi eşzamanlılığa koyuyor, BOUN 31 işlemciyi paylaştırmayı “çoktan kurmuştuk” diyor."
+  },
+  {
+   "hedef": "BOUN 26",
+   "ne_ariyor": "Kullanıcı kipi ile çekirdek kipi ve ayrıcalıklı komutlar",
+   "hedefte": "var",
+   "not": "Sayfa tablosunun adresini tutan yazmacın yalnız çekirdek kipinde değiştiği de orada yazıyor."
+  },
+  {
+   "hedef": "BOUN 14 (Hashing)",
+   "ne_ariyor": "Doğrudan erişim dizisi adı ve tanımı",
+   "hedefte": "var",
+   "not": "Bedeli de var: “dizi u hücreliktir, saklanan öğe sayısı n değil”."
+  },
+  {
+   "hedef": "BOUN 14",
+   "ne_ariyor": "Tırnak içindeki “anahtar zaten bir indise benziyorsa hash'e gerek yok” cümlesi",
+   "hedefte": "yok",
+   "not": "Cümle bütün içerikte yalnız BOUN 32'de geçiyor. BOUN 14'ün öğrettiği, anahtar uzayı büyükken doğrudan dizinin “felaket” olduğu."
+  },
+  {
+   "hedef": "BOUN 11–13 (ağaç yazıları)",
+   "ne_ariyor": "Boş bölgelere yer ayırmamak anlamında “ağaçlarla yaptığımız muhasebe”",
+   "hedefte": "yok",
+   "not": "BOUN 12'deki muhasebe atalar zincirinin maliyeti için. En yakın karşılık BOUN 16: seyrek grafta matris “neredeyse tamamen sıfır saklar”."
+  },
+  {
+   "hedef": "BOUN 9 (Karmaşıklık)",
+   "ne_ariyor": "Zaman ile yer arasındaki takas",
+   "hedefte": "var",
+   "not": "“Zaman ile bellek arasındaki bu değiş tokuş, fazın tamamında tekrar eden temadır.”"
+  },
+  {
+   "hedef": "BOUN 28 (CPU Zamanlama)",
+   "ne_ariyor": "“Geçmişe bak, geleceği kestir” kalıbı",
+   "hedefte": "var",
+   "not": "Orada iş süresini kestirmek için. “Yani önbellek” eşitlemesi orada yok, burada da açıklanmıyor."
+  },
+  {
+   "hedef": "BOUN 27",
+   "ne_ariyor": "Bağlam anahtarı ile TLB ilişkisinin ertelendiği (“borç”)",
+   "hedefte": "yok",
+   "not": "BOUN 27 TLB'den söz etmiyor. Değinen yazı BOUN 28: “Çalışan program önbelleklerde, TLB'de ve dal öngörücülerinde durum biriktirir”."
+  },
+  {
+   "hedef": "BOUN 27",
+   "ne_ariyor": "İş parçacıkları arasında geçerken sayfa tablosunun değişmediği",
+   "hedefte": "var",
+   "not": "Düşünce var, tırnak içindeki cümle yok. Asıl cümle: “İş parçacıkları arasındaki bağlam anahtarında sayfa tablosunu değiştirmek gerekmez.”"
+  },
+  {
+   "hedef": "BOUN 33 (Sanal Bellek)",
+   "ne_ariyor": "Bulunma, kirlilik ve kullanım bitleri; sayfa hatası; FIFO, LRU ve optimal ilkenin aynı dizide, kendi programıyla karşılaştırılması",
+   "hedefte": "var",
+   "not": ""
+  },
+  {
+   "hedef": "BOUN 28",
+   "ne_ariyor": "Ölçüt tanımlamadan karşılaştırma yapılamayacağı",
+   "hedefte": "var",
+   "not": "“önce ölçüt tanımla, sonra kural öner”"
+  }
+ ],
+ "bosluklar": [
+  {
+   "tur": "yanlis_iddia",
+   "onem": "yuksek",
+   "yer": "Bölütleme, son paragraf; Taban ve sınır, son paragraf",
+   "alinti": "Bölütleme iki yeni sorun getirir. Birincisi, bölütler değişken boyutlu olduğu için boş bellek zamanla tuhaf boyutlu deliklere ayrışır",
+   "sorun": "İki sorun da yeni değil. Dış parçalanma, farklı boyda parçaları bitişik yerleştirmekten doğar. Taban ve sınırda da süreçlerin boyları farklıysa biten her süreç kendi boyunda bir delik bırakır. Orada görünmemesi, kaynağın “bütün adres uzayları aynı boyda” varsayımından geliyor; yazı bu varsayımı söylemiyor, üstelik “tek bir kusuru var” diyor. İkinci madde de eskisinin kalanı: boşluk küçülüp bölütün içine taşınmış. Okur yanlış nedeni öğreniyor: “delikleri bölütleme çıkarır.”",
+   "kanit": "OSTEP 15.1 ve 15.5 (https://pages.cs.wisc.edu/~remzi/OSTEP/vm-mechanism.pdf, erişim 23 Aralık 2026): “each address space is exactly the same size”; “With variable-sized address spaces, life is more complicated”. Silberschatz'ın resmî slaytları (https://www.os-book.com/OS10/slide-dir/PPTX-dir/ch9.pptx, slayt 19–22) değişken bölmeleri, delikleri ve dış parçalanmayı bölütleme hiç anılmadan, bitişik yerleştirme altında anlatıyor; CMPE322 tanımındaki “multiple partitions” bu konu. OSTEP 16.7 ikinci sorun için “segmentation still isn't flexible enough” diyor, yani süren bir eksik.",
+   "oneri": "Taban ve sınırın sonuna: “Burada bütün adres uzaylarını aynı boyda varsaydık; bellek eşit yuvalara bölünür ve israf yalnız yuvanın içindedir. Boylar farklıysa biten her süreç kendi boyunda bir delik bırakır.” Bölütlemede: “Bölütler her zaman farklı boyda olduğu için bu delikler artık kaçınılmazdır.” İkinci madde “taban ve sınırdan kalan sorun” diye girsin. BOUN 34 ve 41'in aradığı “bölütleme dış parçalanma üretir” bağı korunur, yalnız nedeni “parçaların farklı boyda olması” olur."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "yuksek",
+   "yer": "Sayfalama, 4. paragraf",
+   "alinti": "O makalede \"anahtar zaten bir indise benziyorsa hash'e gerek yok\" demiştik; sanal sayfa numarası öyle bir anahtardır",
+   "sorun": "Hash makalesinde böyle bir cümle yok ve orada öğretilen bunun tersine gidiyor. Doğrudan erişim dizisinin bedeli, hücre sayısını saklanan öğelerin değil anahtar uzayının belirlemesidir; uzay büyükse dizi taşınamaz hâle gelir. Sayfa numarası tam bu durumda: 2²⁰ olası sayfanın belki birkaç yüzü kullanılır. Okur “sayfa numarasına dizi yakışır” diye öğreniyor, hemen sonraki bölümde tablonun neden sorun olduğunu bu benzetmeden çıkaramıyor.",
+   "kanit": "Cümle content klasöründe yalnız bu yazıda geçiyor (grep). BOUN 14, “Doğrudan erişim dizisi ve alan sorunu”: “dizi u hücreliktir, saklanan öğe sayısı n değil. Anahtar uzayı büyükse bu felakettir.” Sayfa tablosu gerçekte hash ile de kurulur: Silberschatz slayt 45 (https://www.os-book.com/OS10/slide-dir/PPTX-dir/ch9.pptx, erişim 23 Aralık 2026) hash'li sayfa tabloları için “Common in address spaces > 32 bits” diyor; OSTEP 20.4 (https://pages.cs.wisc.edu/~remzi/OSTEP/vm-smalltables.pdf) ters sayfa tablosunda hash tablosunu PowerPC örneğiyle anlatıyor.",
+   "oneri": "“En basit sayfa tablosu, hash makalesindeki doğrudan erişim dizisidir: çeviri tek bir indislemedir. Bedeli de aynıdır. Dizi, sürecin kullandığı sayfa sayısı kadar değil, olası sayfa sayısı kadar satır ister: 32 bit adres ve 4KB sayfada 2²⁰ satır, süreç yirmi sayfa kullansa da.” Böylece benzetme bir sonraki bölümün sorusunu kurar. İstenirse orada tek cümle: aynı soruna öteki çare, yalnız kullanılan sayfaları bir hash tablosunda tutmaktır."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "yuksek",
+   "yer": "Erişim çok yavaş: TLB, 3. paragraf",
+   "alinti": "Program aynı diziyi biraz sonra yeniden gezerse hepsi isabet eder; bu da zamansal yerelliktir",
+   "sorun": "Kaynaktaki koşul düşmüş: çeviriler hâlâ TLB'de duruyorsa. Yazı TLB'nin ne zaman yetmediğini hiçbir yerde söylemiyor. Bütün örnekler iyi durumdan; sonuç cümlesi de sayfalamayı her program için yüzde birkaç maliyetli gösteriyor. Okur fikrin geçmediği durumu tanıyamıyor.",
+   "kanit": "OSTEP 19.2 (https://pages.cs.wisc.edu/~remzi/OSTEP/vm-tlbs.pdf, erişim 23 Aralık 2026) aynı cümleyi koşulla kuruyor: “assuming that we have a big enough TLB to cache the needed translations”; 19.8 sığmama durumuna “exceeding the TLB coverage” diyor. Benzetim (LRU, tam çağrışımlı; betik tmp/boun-32/betik/son_ornekler.py): yazının 16 baytlık sayfası ve 4 baytlık tamsayısıyla 4 × 4 matris, 2 girdilik TLB: satır satır %75, sütun sütun %0 isabet. 1024 × 1024 tamsayı, 4KB sayfa, 64 girdi: %99,9'a karşı %0; üç düzeyde veri başına 1,003'e karşı 4 bellek erişimi.",
+   "oneri": "Cümleye “çeviriler hâlâ TLB'deyse” koşulu gelsin. Ardından karşı örnek: “4KB sayfada, 4 baytlık tamsayılardan 1024 × 1024'lük bir matrisin her satırı tam bir sayfadır. Satır satır gezersen sayfa başına bir ıska alırsın. Sütun sütun gezersen her adımda sayfa değişir, aynı sayfaya 1024 adım sonra dönersin; 64 girdilik TLB o çeviriyi çoktan atmıştır. İş aynı, her erişim ıska.” Elle izlenecek küçük hâli yazının kendi boylarıyla 4 × 4 matris ve 2 girdilik TLB: satır satır 16 erişimin 4'ü ıska, sütun sütun (sayfa 0, 1, 2, 3, 0, 1, …) 16'sı da. Sonra ölçü: TLB'nin kapsadığı bellek = girdi sayısı × sayfa boyutu, 64 × 4KB = 256KB (BOUN 37 aynı sayıyı kullanıyor). Atma kuralının neden böyle davrandığı BOUN 33'ün konusu; burada açılmasın."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "yuksek",
+   "yer": "Mülakatta nasıl görünür (bölümün tamamı ve başlığı)",
+   "alinti": "Bu konu mülakatın en tahmin edilebilir zincirlerinden birini üretir … iyi bir aday, üçüncü halkayı sorulmadan açar",
+   "sorun": "Yüksek lisansta sözlü mülakat kalktı; başlık ve ilk paragraf okuru artık olmayan bir sınava hazırlıyor. İçerik de çoğunlukla gövdenin tekrarı: beş halka ve altı hata yukarıda geçti, yeni olan yalnız sayfa boyutu paragrafı. Kâğıtta çözülecek tek bir soru yok.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026): “All applicants are required to take the written scientific examination.” ve “Total Number of Questions: 12 (3 compulsory + 3 others = 6 questions must be solved.)”; işletim sistemleri ileri konulardan biri. Sözlü yalnız doktorada: https://cmpe.bogazici.edu.tr/graduate/phd-program/ “Applicants who pass the written scientific examination take the oral scientific examination.”",
+   "oneri": "Dört paragrafın üçü beceri olarak yaşar. Zincir, çözümüyle beş kısa soruya dönsün. (1) Çöz: sayfa 1KB, 4 numaralı sayfa 7. çerçevede; 4200 nereye gider? 4200 = 4 × 1024 + 104, cevap 7 × 1024 + 104 = 7272. (2) Çöz: 32 bit, 4KB sayfa, 4 baytlık girdi; süreç ilk 8MB ile son 4MB'yi kullanıyor. İki düzeyli tablo 1 dizin + 3 parça = 16KB, düz tablo 4MB. (3) İspatla: dizini tek sayfaya sığan iki düzeyli tablo, N parçada en çok N + 1 sayfa tutar; ne zaman eşit olur? (4) Çöz: TLB 1 ns, bellek 100 ns, üç düzey, %99 isabet: 0,99 × 101 + 0,01 × 401 = 104 ns. (5) Açıkla: iş parçacıkları arasında geçerken TLB neden boşaltılmaz? Altı hata nedeniyle birlikte ait olduğu bölüme, “Neden 4KB?” hesabıyla gövdeye taşınsın; terim listesi çıksın. Başlık 41 yazıda ortak; değişecekse seri için tek karar verilsin."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "orta",
+   "yer": "Bölütleme, 2. paragraf",
+   "alinti": "Örneğin kod 32K'da 2KB, heap 34K'da 3KB, yığın 28K'da 2KB yer kaplasın",
+   "sorun": "Okur yığını 28K ile 30K arasına yerleştirir ve az sonraki kuralı (bölüt içindeki ofseti tabana ekle) ona da uygular. İkisi de yanlış: kaynaktaki yığın 28K'dan aşağı büyür ve 26K–28K arasını tutar. Kural yığında yanlış adres verir, yazı bunu söylemiyor.",
+   "kanit": "OSTEP 16.3 (https://pages.cs.wisc.edu/~remzi/OSTEP/vm-segmentation.pdf, erişim 23 Aralık 2026): yığın “grows backwards”; 28KB'de “başlar”, 26KB'ye iner; sanal 15KB fiziksel 27KB'ye gider. Hesap: 15KB'nin üst iki biti 11, ofseti 3KB; 3KB − 4KB = −1KB, 28KB − 1KB = 27KB. Yazının kuralı 28KB + 3KB = 31KB verirdi.",
+   "oneri": "En kısası yığını sayılardan çıkarıp “yığının da kendi çifti olur” demek. Kalacaksa hesabıyla kalsın: “Yığın aşağı doğru büyür, bu yüzden tabanı bölgenin üst ucudur. Donanım büyüme yönünü bir bitte tutar ve ofsetten en büyük bölüt boyunu çıkarır: 3KB − 4KB = −1KB, yani 28KB − 1KB = 27KB.”"
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Taban ve sınır, 3. paragraf",
+   "alinti": "sanal adres sınırdan büyük ya da negatifse donanım bir istisna doğurur",
+   "sorun": "Eşitlik unutulmuş. Adresler 0'dan başladığı için 4KB'lik adres uzayının son geçerli adresi 4095'tir. Yazının kuralıyla 4096 denetimden geçer ve komşu sürecin ilk baytına gider; sınırın varlık nedeni tam bunu önlemekti.",
+   "kanit": "16384 + 4096 = 20480, süreçten sonraki ilk bayt; 4095 → 20479 sürecin son baytı. OSTEP 15.3 (https://pages.cs.wisc.edu/~remzi/OSTEP/vm-mechanism.pdf, erişim 23 Aralık 2026): “greater than (or equal to) the bounds, or one that is negative”. Silberschatz slayt 17 (https://www.os-book.com/OS10/slide-dir/PPTX-dir/ch9.pptx): “each logical address must be less than the limit register”.",
+   "oneri": "“Donanım önce adresin 0 ile sınır arasında olup olmadığına bakar (0 ≤ sanal adres < sınır); değilse istisna doğurur.” Örneğe iki sayı eklensin: 4095 geçerlidir, 4096 değildir."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Sayfalama, 7. paragraf; Şekil 1'in alt satırı",
+   "alinti": "bir sürecin son sayfasının kullanılmayan kısmı israftır. Fark, israfın artık sayfa boyutuyla sınırlı olmasıdır",
+   "sorun": "Sınır süreç başına değil, bölge başına geçerli. Kod, heap ve yığın ayrı bölgelerdir ve her birinin son sayfası yarım kalabilir. Yazının kendi 3KB'lik süreci bile 4KB'lik sayfayla 4KB'den çok israf ediyor.",
+   "kanit": "Kod 0'da, heap 4KB'de, yığın en üstte, hepsi 1KB: üç sayfa, 12KB'nin 9KB'si boş. Heap koda bitişikse iki sayfa, 8KB'nin 5KB'si boş. Ders kitabının “worst case fragmentation = 1 frame – 1 byte” sözü tek parça bir süreç için: 72.766 bayt, 2.048 baytlık sayfa, 962 bayt boş (https://www.os-book.com/OS10/slide-dir/PPTX-dir/ch9.pptx, slayt 28, erişim 23 Aralık 2026). BOUN 37 doğrusunu yazıyor: “bir bölgenin son sayfası”.",
+   "oneri": "“Her bölgenin (kod, heap, yığın) son sayfası yarım kalabilir; bölge başına kayıp bir sayfadan azdır.” Yanına 9KB'lik hesap. Aynı düzeltme Şekil 1'in “bedeli son sayfanın kullanılmayan kısmıdır” satırına ve “son sayfadaki israfı büyütür” cümlesine de yapılsın."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Bölütleme, son paragraf",
+   "alinti": "Akıllı yerleştirme algoritmaları ya da belleği sıkıştırmak yardımcı olur ama sorun yapısaldır",
+   "sorun": "Algoritmaların adı, deliği nasıl seçtikleri ve neden yetmedikleri yok; “yapısaldır” gerekçenin yerine geçiyor. İlk uyan, en iyi uyan ve en kötü uyan serinin hiçbir yazısında geçmiyor, oysa dersin tanımında “multiple partitions” var ve ders kitabının alıştırması tam bunu soruyor.",
+   "kanit": "Seride grep (ilk uyan, en iyi uyan, first-fit, best-fit): sonuç yok. Silberschatz alıştırma 9.6 (https://www.os-book.com/OS10/practice-exercises/PDF-practice-solu-dir/9.pdf, erişim 23 Aralık 2026): altı bölme, beş süreç, üç kural. OSTEP 17.3 (https://pages.cs.wisc.edu/~remzi/OSTEP/vm-freespace.pdf) örneği: boşluklar 10, 30, 20, istek 15. Betikle yinelendi: ilk uyan ve en kötü uyan 30'u böler, 15 kalır; en iyi uyan 20'yi böler, 5 kalır. OSTEP 16.6: “no matter how smart the algorithm, external fragmentation will still exist”.",
+   "oneri": "“Boşluklar sırayla 10, 30 ve 20KB, istek 15KB olsun. İlk uyan, yeten ilk boşluğu (30) böler. En iyi uyan, yetenlerin en küçüğünü (20) seçer, geriye 5KB'lik bir kırıntı kalır. En kötü uyan en büyüğünü böler. Kural ne olursa olsun istekler farklı boyda geldikçe kırıntı birikir. Sıkıştırma delikleri birleştirir, ama süreçleri durdurup kopyalamak gerekir.”"
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Bölütleme, son paragraf",
+   "alinti": "boş bellek zamanla tuhaf boyutlu deliklere ayrışır ve bir istek karşılanamaz hâle gelir",
+   "sorun": "Tanımın can alıcı yarısı eksik: toplam boş yer isteğe yetiyor, ama bitişik değil. Bu söylenmeyince dış parçalanma “bellek bitti”den ayrılmıyor, sayfalamanın neyi çözdüğü de görünmüyor.",
+   "kanit": "OSTEP 16.6 (https://pages.cs.wisc.edu/~remzi/OSTEP/vm-segmentation.pdf, erişim 23 Aralık 2026): “there is 24KB free, but not in one contiguous segment (rather, in three non-contiguous chunks)”; 20KB'lik istek karşılanamıyor. Silberschatz slayt 21: “total memory space exists to satisfy a request, but it is not contiguous”.",
+   "oneri": "“Üç ayrı yerde 8KB'lik boşluk varsa toplam 24KB boştur, ama 20KB'lik bir bölüt hiçbirine sığmaz.” Sayfalamada aynı örneğe dönülsün: 4KB'lik sayfalarla bu boşluklar altı çerçevedir, 20KB'lik istek beşini alır; nerede oldukları önemsizdir."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Sayfalama, 3. paragraf",
+   "alinti": "ofset hiç çevrilmez, olduğu gibi kopyalanır",
+   "sorun": "Çevirinin çalışmasını sağlayan adımın gerekçesi yok. İlk kutu ve Şekil 1 “sayfa içindeki konumu söyler” diyor; bu, konumun çerçevede neden aynı kaldığını açıklamıyor. Bölütlemede ofset tabana ekleniyordu, burada neden yalnız yan yana yazıldığı da söylenmiyor.",
+   "kanit": "Sayfa ile çerçeve aynı boyda, n. çerçeve n × 16'dan başlıyor: 21 = 1 × 16 + 5, fiziksel adres 7 × 16 + 5 = 117. Boyut ikinin kuvveti olduğu için 111 ile 0101 yan yana gelince de 1110101 = 117. Silberschatz alıştırma 9.2 (https://www.os-book.com/OS10/practice-exercises/PDF-practice-solu-dir/9.pdf, erişim 23 Aralık 2026) sayfa boyutunun neden ikinin kuvveti olduğunu böyle açıklıyor: adresi hesapla değil, bit yerinden bölmek.",
+   "oneri": "“Sayfa bir çerçeveye bütün hâlinde konur; sayfanın 5. baytı çerçevenin de 5. baytıdır. Çerçeveler sayfa boyutunun katlarından başlar ve boyut ikinin kuvvetidir. Bu yüzden toplama bile gerekmez, çerçeve numarasının bitleri ofsetin önüne yazılır: 111 ve 0101, yani 117.” Bu cümleler Şekil 1'den önce gelsin."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Sayfalama, tablo girdisi paragrafı",
+   "alinti": "Geçerlilik biti (valid bit) o çevirinin anlamlı olup olmadığını söyler",
+   "sorun": "Geçersiz bir sayfaya erişince ne olduğu gövdede yok. Donanımın tabloyu nereden bulduğu (taban yazmacı) ve 4KB'lik sayfada ofsetin neden 12 bit olduğu da yalnız ilk “Sesli anlat” kutusunda geçiyor. Kutu kalkarsa üçü de kaybolur; sonraki bölümler üçünü de kullanıyor.",
+   "kanit": "OSTEP 18.3 (https://pages.cs.wisc.edu/~remzi/OSTEP/vm-paging.pdf, erişim 23 Aralık 2026): geçersiz sayfaya erişim “will generate a trap to the OS which will likely terminate the process”. BOUN 31 bu yazı için “geçersiz bir adres, bir tuzağın ta kendisidir” diye söz veriyor; BOUN 33 yasadışı erişimi sayfa hatasından bu bitle ayırıyor.",
+   "oneri": "“Geçersiz işaretli bir sayfaya erişilirse donanım komutu yürütmez, denetimi işletim sistemine verir; süreç genellikle sonlandırılır.” Tablo tanımına: “Donanım tablonun başını bir taban yazmacından okur; süreç değişince bu yazmaç da değişir.” Şekil 1'den sonra: “Gerçek sayfa 4KB = 2¹² bayttır, ofset 12 bit tutar.”"
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Sayfalama, tablo girdisi paragrafı",
+   "alinti": "Koruma bitleri sayfanın okunabilir, yazılabilir ya da çalıştırılabilir olduğunu belirtir",
+   "sorun": "Koruma, girişteki üç hedeften biriydi ve önce sınır yazmacı sağlıyordu. Sayfalamada o yazmaç yok; bir sürecin başkasının çerçevesine neden ulaşamadığı söylenmiyor. Girişteki üç hedefe de bir daha dönülmüyor.",
+   "kanit": "Silberschatz slayt 35 (https://www.os-book.com/OS10/slide-dir/PPTX-dir/ch9.pptx, erişim 23 Aralık 2026): geçerlilik biti sayfanın sürecin adres uzayında olup olmadığını söyler, “Any violations result in a trap to the kernel”. BOUN 26 sayfa tablosunun adresini tutan yazmacın yalnız çekirdek kipinde değiştirilebildiğini yazıyor. Tablo ortaklığa da izin verir: OSTEP 19.5 (https://pages.cs.wisc.edu/~remzi/OSTEP/vm-tlbs.pdf) “Sharing of code pages (in binaries, or shared libraries) is useful”.",
+   "oneri": "“Sınır yazmacının işini artık tablo görür. Süreç yalnız sanal adres kullanabilir ve tablosunda yazmayan bir çerçeveyi gösterecek bir adresi yoktur. Tabloyu ve yerini tutan yazmacı da yalnız çekirdek değiştirir. Çekirdek isterse iki tabloya aynı çerçeveyi yazar; ortak kitaplık kodu böyle paylaşılır.” TLB bölümünün sonunda tek cümleyle üç hedefe dönülsün."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Sayfalama, 3. paragraf",
+   "alinti": "Bu eşlemeyi tutan yapıya sayfa tablosu (page table) denir ve süreç başına birer tanedir",
+   "sorun": "Neden süreç başına olduğu söylenmiyor. 100 süreçte 400 MB hesabı, bağlam anahtarında TLB'nin bozulması ve korumanın kendisi bu nedene dayanıyor.",
+   "kanit": "Yazının kendi örneği nedeni taşıyor: P1'in 10 numaralı sayfası çerçeve 100'e, P2'ninki 170'e gidiyor; tek dizide ikisi aynı satırı isterdi. BOUN 35 “adres çevirisi makalesinde bunu başka bir gerekçeyle kurmuştuk” diyor; o gerekçe burada yok.",
+   "oneri": "“Her sürecin kendi 0 numaralı sayfası vardır ve bunlar ayrı çerçevelerdedir. Tek tabloda ikisi aynı satıra düşerdi; bu yüzden her sürecin kendi tablosu olur.”"
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "orta",
+   "yer": "Tablo çok büyük, 2. ve son paragraf",
+   "alinti": "Çözüm, veri yapıları makalesinde ağaçlarla yaptığımız muhasebenin aynısıdır",
+   "sorun": "Ağaç yazılarında boş bölgeye yer ayırmama hesabı yok. Okur çözümü var olmayan bir hatırlamaya bağlıyor ve asıl düşünceyi kaçırıyor: boş dalı hiç kurmamak. Son paragraf aynı şeyi “ağaç muhasebesinin doğrudan sonucudur” diye yineliyor.",
+   "kanit": "BOUN 11, 12 ve 13 okundu, “muhasebe” ve “yer ayır” ile arandı. BOUN 12'deki muhasebe atalar zincirinin maliyeti ve RAM modeli için; ötekilerde bu düşünce yok. En yakın karşılık BOUN 16: seyrek grafta “matris neredeyse tamamen sıfır saklar”, komşuluk listesi yalnız var olan kenarları tutar.",
+   "oneri": "“Graf makalesinde seyrek bir grafı matrisle saklamamıştık, çünkü matris neredeyse bütünüyle sıfır tutuyordu. Burada da aynı şeyi yaparız: yalnız içinde geçerli sayfa bulunan parçaları saklarız.” Son paragrafta: “Kazanç, boş dalın altına hiç inilmemesinden gelir.” BOUN 31'in kapanışındaki “ağaç muhasebesinin bir örneği” sözü birlikte değişsin."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Tablo çok büyük, 2. ve son paragraf",
+   "alinti": "12 bit ofset, kalan 27 bit üçe bölünür ve her 9 bit bir düzeyi indeksler; her tablo sayfası 512 girdi tutar",
+   "sorun": "Sayılar arka arkaya geliyor, aralarındaki bağ yok: 9 nereden çıkıyor, neden üç düzey? Bu kipte girdinin 8 bayt olduğu söylenmemiş; az önceki 4 baytla hesaplayan okur 1024 bulur. Parçaların neden tam bir sayfa boyunda olduğu da gerekçesiz. Okur başka bir adres boyunda düzey sayısını bulamaz.",
+   "kanit": "4096 / 8 = 512 = 2⁹ ve 3 × 9 + 12 = 39. 32 bitte 4096 / 4 = 1024 = 2¹⁰, 20 = 10 + 10; Silberschatz slayt 41 aynı bölünmeyi veriyor. OSTEP 20.3 (https://pages.cs.wisc.edu/~remzi/OSTEP/vm-smalltables.pdf, erişim 23 Aralık 2026): her parça “fits neatly within a page”, işletim sistemi “can simply grab the next free page”; düz tablo ise “must reside contiguously in physical memory”.",
+   "oneri": "“Tablonun parçası bir sayfa boyundadır; böylece boş herhangi bir çerçeveye konur, 4MB'lik bitişik yer aranmaz. Bir sayfaya sığan girdi sayısı, bir düzeyin kaç bit harcadığını belirler. 32 bitte girdi 4 bayttır: sayfaya 1024 = 2¹⁰ girdi sığar, 20 bit iki düzeye bölünür. Sv39'da girdi 8 bayttır: 512 = 2⁹, 27 bit üç düzey ister.”"
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Tablo çok büyük, 3. paragraf",
+   "alinti": "İki düzeyli yapıda toplam 3 sayfa ayrılır: bir sayfa dizin, iki sayfa da tablo parçaları",
+   "sorun": "Yazı iki düzeyli tablonun yerini hesaplıyor ama bir adresin onun içinden nasıl geçtiğini göstermiyor. Sayfa numarasının kendisinin de ikiye bölündüğü söylenmiyor; “düzey sayısı kadar erişim” bedeli bu yüzden havada kalıyor.",
+   "kanit": "Aynı oyuncakta OSTEP 20.3'ün izi (https://pages.cs.wisc.edu/~remzi/OSTEP/vm-smalltables.pdf, erişim 23 Aralık 2026): 0x3F80 = 16256 = 1111 | 1110 | 000000. Sayfa 254; dizinin 15. satırı tablo parçasını, parçanın 14. satırı çerçeve 55'i verir; 55 × 64 + 0 = 3520 = 0xDC0. Betikle doğrulandı.",
+   "oneri": "Şekil 2'den sonra bu iz eklensin: “Sayfa numarasının üst dört biti dizinde bir satır seçer, alt dört biti o satırın gösterdiği parçada.” Okur iki okumayı sayınca bedel kendiliğinden görünür."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "orta",
+   "yer": "Tablo çok büyük, 2. ve 3. paragraf",
+   "alinti": "tabloyu sayfa boyutunda parçalara böl ve tamamı geçersiz olan bir parçaya hiç yer ayırma",
+   "sorun": "Kazancın koşulu yok: kullanılan sayfaların az olması yetmez, yan yana da durmaları gerekir. Okur çok düzeyli tablonun her durumda daha küçük olduğunu sanıyor.",
+   "kanit": "Yazının 16KB / 64 baytlık örneğinde: adres uzayı bütünüyle kullanılırsa 16 parça + 1 dizin = 17 sayfa, düz tablo 16. Yalnız 16 sayfa kullanılıyorsa yan yanayken 2, her parçaya bir tane düşecek biçimde serpilmişken yine 17 sayfa (betikle sayıldı). OSTEP 20.3 kazancı “in proportion to the amount of address space you are using” diye özetliyor; serpilmiş kullanım için Silberschatz slayt 45 hash'li ve kümeli tabloları gösteriyor.",
+   "oneri": "“Kazanç, boşluğun büyük parçalar hâlinde olmasından gelir. Aynı örnekte 16 sayfa yan yanaysa tablo 2 sayfa tutar; her parçaya birer tane düşerse 17, yani düz tablodan bir fazla. Alışılmış yerleşimde kod ile heap bir uçta, yığın öteki uçta toplandığı için kazanç büyüktür.”"
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Bağlam anahtarı sonundaki kutu; Tablo çok büyük, 3. paragraf",
+   "alinti": "küçük bir örnekte 1024 bayt yerine 192 bayt, gerçek donanımda çok daha büyük bir oran",
+   "sorun": "Bölümü başlatan 4MB'nin kaça indiği hiç hesaplanmıyor. Okur beş katlık oyuncakla kalıyor, “çok daha büyük” sözünün dayanağı yok.",
+   "kanit": "Yeniden hesap: 32 bit, 4KB sayfa, 4 baytlık girdi; bir tablo parçası 1024 × 4KB = 4MB adres kapsar. Kod ile heap ilk 4MB'de, yığın son 4MB'deyse 1 dizin + 2 parça = 12KB, 4MB'nin 341'de biri. 100 süreçte 400MB yerine yaklaşık 1,2MB.",
+   "oneri": "Oyuncak örnekten hemen sonra: “32 bitlik örneğimizde kod ile heap ilk 4MB'ye, yığın son 4MB'ye sığıyorsa tablo 4MB yerine 12KB tutar: bir dizin, iki parça.” Hesap olduğu belirtilsin. Kutu kalkınca “çok daha büyük bir oran” sözü de gider."
+  },
+  {
+   "tur": "yanlis_hesap",
+   "onem": "orta",
+   "yer": "Erişim çok yavaş: TLB, son paragraf; ikinci kutu",
+   "alinti": "iki kat yavaşlama, isabet oranı sayesinde yüzde birkaça çekilir",
+   "sorun": "Paragrafın hesabı üç düzeyli tablo için: 1,03 ve 1,003. O tabloda TLB olmasaydı her veri erişimine üç tablo okuması eklenir, iki değil dört kat olurdu. “İki kat” tek düzeyli tablonun sayısı; iki ayrı yapı aynı karşılaştırmada duruyor.",
+   "kanit": "Üç düzey: TLB'siz 1 + 3 = 4; %99 isabette 0,99 × 1 + 0,01 × 4 = 1,03; %99,9'da 1,003. Tek düzey: TLB'siz 2; %99'da 1,01; %99,9'da 1,001. OSTEP 18.4'ün (https://pages.cs.wisc.edu/~remzi/OSTEP/vm-paging.pdf) “a factor of two or more” sözü de düz tablo için.",
+   "oneri": "“Üç düzeyli tabloda TLB olmasa her erişim dört bellek erişimi ederdi; yüzde 99 isabet bunu 1,03'e indirir.” Ardından okurun başka sayılarla kullanacağı kural: ortalama erişim = 1 + ıska oranı × düzey sayısı. İkinci kutudaki “iki kat yavaşlama binde birkaça iner” de düzelsin ya da kutuyla çıksın."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "orta",
+   "yer": "Erişim çok yavaş: TLB, 2. paragraf",
+   "alinti": "Tipik bir TLB 32, 64 ya da 128 girdi tutar ve tam çağrışımlıdır",
+   "sorun": "OSTEP'in eski cümlesi bugünkü işlemcilerin yalnız birinci düzeyini, onu da kısmen anlatıyor. Bakılan güncel işlemcilerin hepsinde TLB iki düzeyli; ikincisi bin ile üç bin arası girdi tutuyor ve tam çağrışımlı değil. Okur hem kapsamı hem ıskanın bedelini yanlış kestirir: birinci düzeyde bulunamayan çeviri doğrudan tabloya gitmez, önce ikinci düzeye sorulur.",
+   "kanit": "Arm Cortex-A76 başvuru kılavuzu (https://documentation-service.arm.com/static/602fa9141e2cbd4091013c48, erişim 23 Aralık 2026): veri için 48 girdi, tam çağrışımlı; ikinci düzey 1280 girdi, 5 yollu. Intel en iyileme kılavuzu, Ekim 2026 (https://cdrdv2-public.intel.com/930021/248966-051-optimization-reference-manual-vol1.pdf): Crestmont 48 girdi tam çağrışımlı, ikinci düzey 3072 girdi, 6 yollu; ikinci düzeyde bulunan çevirinin bedeli 7 çevrim. 2. ciltte (https://cdrdv2-public.intel.com/930022/356477-051-optimization-reference-manual-vol2.pdf) Haswell'in birinci düzeyi 64 girdi ama 4 yollu. Silberschatz slayt 31: “TLBs typically small (64 to 1,024 entries)”.",
+   "oneri": "“Bugünkü işlemcilerin çoğunda TLB iki düzeylidir: birincisi birkaç düzine çeviri tutar, ikincisi bin ile üç bin arası. Cortex-A76'da bu sayılar 48 ve 1280.” “Tam çağrışımlı” yalnız gerekiyorsa kalsın: “birinci düzey küçük olduğu için donanım hepsine aynı anda bakabilir.” BOUN 37'deki “birkaç düzine girdilik, genellikle tam çağrışımlı” tanımıyla birlikte düzelsin."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "orta",
+   "yer": "Bağlam anahtarı, 2. paragraf; TLB, 2. paragraf",
+   "alinti": "donanım yönetimli bir TLB'de bu, işletim sistemi zaten değiştirmek zorunda olduğu sayfa tablosu taban yazmacını değiştirdiğinde otomatik yapılabilir",
+   "sorun": "“Donanım yönetimli” ilk kez burada, açıklamasız geçiyor; ıskada tabloyu kimin gezdiği hiçbir yerde söylenmemiş. Cümle genel kural gibi de okunuyor. Oysa yazının kendi donanım örneği RISC-V'de taban yazmacına yazmak TLB'yi boşaltmıyor.",
+   "kanit": "OSTEP 19.3 (https://pages.cs.wisc.edu/~remzi/OSTEP/vm-tlbs.pdf, erişim 23 Aralık 2026): x86'da tabloyu donanım gezer (CR3); MIPS R10k ve SPARC v9'da donanım yalnız istisna doğurur, işletim sistemi gezer. Cortex-A76 kılavuzu (https://documentation-service.arm.com/static/602fa9141e2cbd4091013c48) “table walk hardware” diyor. Linux x86 (https://raw.githubusercontent.com/torvalds/linux/master/arch/x86/mm/tlb.c): “We only have a single ASID if PCID is off and the CR3 write will have flushed it.” RISC-V belirtimi (https://raw.githubusercontent.com/riscv/riscv-isa-manual/main/src/priv/supervisor.adoc): satp'ye yazmak “any invalidation of address-translation caches” anlamına gelmez; xv6 bunun için ayrıca sfence.vma yürütüyor. BOUN 33 “donanım yönetimli TLB” terimini hazır sayıyor.",
+   "oneri": "Iska akışına: “Tabloyu x86, Arm ve RISC-V'de donanım kendisi gezer (donanım yönetimli TLB). MIPS gibi bazı işlemcilerde donanım yalnız istisna doğurur, gezmek işletim sistemine kalır.” Bağlam anahtarına: “x86'da girdiler etiketlenmiyorsa taban yazmacını değiştirmek TLB'yi de boşaltır; RISC-V'de bunun için ayrı bir komut gerekir.”"
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "orta",
+   "yer": "Erişim çok yavaş: TLB, 1. ve 3. paragraf",
+   "alinti": "TLB'nin işe yaraması programların yerelliğine (locality) dayanır",
+   "sorun": "Yerellik tanımlanmıyor; “uzamsal” ve “zamansal” örneğin sonuna ad olarak ekleniyor. Önbellek de “geçmişe bakıp geleceği kestir, yani önbellek” diye geçiyor, ne yaptığı söylenmiyor. TLB'nin işe yarama nedeni bu alışkanlıklar olduğu için okura adları değil kendileri gerekli.",
+   "kanit": "Seride “yerellik” ilk kez bu yazıda geçiyor (grep). BOUN 37 tanımı burada yapılmış sayıyor: “bellek yönetimi makalesinde tanımladığımız iki özelliktir”. Önbellek BOUN 9, 10, 12 ve 28'de tanımsız kullanılmış. İki tanım OSTEP 19.2'nin kenar notunda var (https://pages.cs.wisc.edu/~remzi/OSTEP/vm-tlbs.pdf, erişim 23 Aralık 2026).",
+   "oneri": "“Önbellek, az önce kullanılanı elinin altında tutan küçük ve hızlı bir saklama yeridir. Burada işe yarar, çünkü programlar belleğe gelişigüzel dokunmaz: kullandığı bir adresi çoğu kez yakında yine kullanır (zamansal yerellik), ardından komşusuna geçer (uzamsal yerellik).” On elemanlı dizi bundan sonra gelsin."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "orta",
+   "yer": "Mülakatta nasıl görünür, 3. paragraf",
+   "alinti": "\"Neden 4KB?\" sorusunun cevabı bu iki bedel arasındaki bir uzlaşmadır; tek yönlü bir iyileştirme yoktur",
+   "sorun": "Uzlaşma sayıyla gösterilmiyor; neden 1KB ya da 64KB değil de 4KB olduğu anlaşılmıyor. “TLB kapsamı” açıklanmadan kullanılıyor. Bugün 4KB'yi yerinde tutan öteki neden de eksik: eski yazılımla uyum.",
+   "kanit": "Kendi hesabım; varsayım 1MB'lik tek bölge, 8 baytlık girdi, son sayfada ortalama yarım sayfa boşluk. 1KB: 8192 + 512 = 8704 bayt; 4KB: 2048 + 2048 = 4096; 16KB: 512 + 8192 = 8704. En küçük yer √(2 × 2²⁰ × 8) = 4096. RISC-V belirtimi (https://raw.githubusercontent.com/riscv/riscv-isa-manual/main/src/priv/supervisor.adoc, erişim 23 Aralık 2026) 4KiB'yi “conventional” diye seçiyor ve “to ease the porting of low-level runtime software and device drivers” diye gerekçelendiriyor.",
+   "oneri": "Paragraf “Mülakatta” bölümünden çıkıp TLB'den sonraya gelsin, üç satırlık hesap varsayımıyla eklensin. Sonuna: “4KB bugün uyumluluk yüzünden de duruyor; büyük bölgeler için işlemciler 2MB'lik sayfa da sunar.” TLB kapsamı “girdi sayısı × sayfa boyutu” diye açılsın. BOUN 37 “büyük sayfanın iç parçalanmayı artırdığını” bu yazıda arıyor; cümle kaybolmasın."
+  },
+  {
+   "tur": "acilmamis_terim",
+   "onem": "dusuk",
+   "yer": "Taban ve sınır, formül",
+   "alinti": "donanım her bellek erişiminde tek bir toplama yapar: fiziksel adres = sanal adres + taban",
+   "sorun": "Yazının bütün düşüncesi bu iki adresin ayrılığına dayanıyor, ama ikisi de tanımlanmadan formülde beliriyor. Açılıştaki “sanır … gerçekte” cümlesinden sezilebiliyor.",
+   "kanit": "Seride grep: “sanal adres” ve “fiziksel adres” BOUN 32'den önceki hiçbir yazıda geçmiyor.",
+   "oneri": "Açılışa: “Programın kullandığı adrese sanal adres, verinin bellekte gerçekten durduğu yere fiziksel adres denir.”"
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Tablo çok büyük, 4. paragraf",
+   "alinti": "Bedeli açıkça söylenmelidir, çünkü mülakatın ikinci sorusu budur",
+   "sorun": "Bedeli söylemenin nedeni sınavda sorulması değil: yer kazancı zamanla ödeniyor. Yüksek lisansta sözlü soru sırası da artık yok.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026): “All applicants are required to take the written scientific examination.”",
+   "oneri": "“Yer kazancı zamanla ödenir: çeviri artık tek okumayla değil, düzey sayısı kadar okumayla yapılır.”"
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "İki “Sesli anlat” kutusu",
+   "alinti": "Bir sanal adres fiziksel adrese nasıl çevrilir? Tahtaya çizer gibi anlat. Doksan saniye.",
+   "sorun": "Süre tutulan, tahta başında sözlü anlatım, kalkan sınavın biçimi. İki kutu da çevresindeki anlatıyı baştan söylüyor; birincisi üç gerekli bilgiyi de yalnız kendinde tutuyor.",
+   "kanit": "https://cmpe.bogazici.edu.tr/graduate/ms-program/ (erişim 23 Aralık 2026): sınav yazılı. Karşılaştırma: ikinci kutunun her düşüncesi gövdede var; birincide gövdede olmayan üç bilgi, geçersiz erişimin tuzağı, tablonun taban yazmacı ve 4KB için 12 bit.",
+   "oneri": "İkisi de kalksın, birincinin üç bilgisi Sayfalama bölümüne taşınsın. Anlatma işi istenirse yazılı soru olsun: “21 → 117 çevirisini, her adımın nedenini yazarak yap.”"
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Mülakatta nasıl görünür, son paragraf",
+   "alinti": "İngilizce karşılıklar hazır olmalıdır: address space, virtual / physical address, address translation",
+   "sorun": "27 terimlik liste, soruyu İngilizce duymaya hazır olma düşüncesinden kalmış; çoğu ilk geçtiği yerde zaten parantezle verilmiş. Gövdede hiç verilmeyen birkaçı ise yalnız burada.",
+   "kanit": "Betikle karşılaştırıldı. Gövdede İngilizcesi olmayanlar: sparse address space, page-table entry (PTE), protection bits, linear page table, TLB hit / miss, spatial / temporal locality.",
+   "oneri": "Liste çıksın; bu altısı ilk geçtikleri yere parantezle eklensin. Programın dili İngilizce olduğu için karşılıkların kendisi gerekli."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "dusuk",
+   "yer": "Sıfırdan başladığını sanan program, 1. paragraf",
+   "alinti": "Birinci cepheyi çizelgeleme, senkronizasyon ve kilitlenme makaleleriyle kapattık",
+   "sorun": "Senkronizasyon ve kilitlenme işlemciyi paylaştırmanın değil eşzamanlılığın konusuydu; seri kendisiyle çelişiyor.",
+   "kanit": "BOUN 26: “süreçler ve zamanlama sanallaştırmanın, senkronizasyon ile kilitlenme eşzamanlılığın … alanıdır”. BOUN 31'in kapanışı: “Sanallaştırmanın ilk yarısını — işlemciyi paylaştırmayı — çoktan kurmuştuk”.",
+   "oneri": "Hatırlatma paragrafı çıkarsa sorun da biter. Kalacaksa: “İşlemcinin nasıl paylaştırıldığını süreçler ve çizelgeleme makalelerinde gördük; sıra bellekte.”"
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Bölütleme, 3. paragraf",
+   "alinti": "Bölüt sınırı dışına düşen bir erişim donanım tarafından yakalanır ve işletim sistemine bir tuzak doğurur",
+   "sorun": "Aynı olaya bir önceki bölüm “istisna” diyor, bu bölüm “tuzak”. BOUN 26 ikisini ayırmıştı; okur iki ayrı olay var sanabilir.",
+   "kanit": "BOUN 26: “uygulamanın istediği tuzak, dışarıdan gelen kesme ve yasak bir işlemin doğurduğu istisna”. OSTEP yasak erişim için de “trap” diyor; BOUN 31 ve 33 bu kullanımı izliyor.",
+   "oneri": "“… donanım yakalar ve bir istisna doğurur; denetim işletim sistemine geçer (kaynaklar buna da tuzak, trap der).” Yazının geri kalanında tek sözcük kullanılsın."
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "dusuk",
+   "yer": "Tablo çok büyük, 1. paragraf",
+   "alinti": "64 bitlik adres uzayında sayı konuşulacak gibi bile değildir",
+   "sorun": "Sayı verilmeden geçiliyor; oysa tek satırlık hesap, düz tablonun neden seçenek bile olmadığını gösteriyor.",
+   "kanit": "8 baytlık girdi ve 4KB sayfayla: 48 bitlik adres uzayında 2³⁶ × 8 = 512GB, Sv39'da 2²⁷ × 8 = 1GB. Dört düzeyli x86-64'ün 256 TiB (2⁴⁸) adreslediği: https://docs.kernel.org/arch/x86/x86_64/5level-paging.html (erişim 23 Aralık 2026).",
+   "oneri": "“64 bitlik işlemcilerin yaygın kullandığı 48 bitlik adres uzayında düz tablo süreç başına 512GB tutardı.”"
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "dusuk",
+   "yer": "Taban ve sınır, 3. paragraf",
+   "alinti": "kullanıcı kipi / çekirdek kipi ayrımı olmasa bu düzenek beş dakika yaşamazdı",
+   "sorun": "Neden yaşamayacağı söylenmiyor, yerinde bir benzetme var.",
+   "kanit": "OSTEP 15.4 (https://pages.cs.wisc.edu/~remzi/OSTEP/vm-mechanism.pdf, erişim 23 Aralık 2026) nedeni anlatıyor: “Imagine the havoc a user process could wreak if it could arbitrarily change the base register”.",
+   "oneri": "“Süreç bu yazmaçları kendisi değiştirebilseydi tabanı komşusunun başlangıcına ayarlar ve onun belleğini okurdu. Bu yüzden yalnız çekirdek kipinde değiştirilebilirler.”"
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "dusuk",
+   "yer": "Bölütleme, 2. paragraf",
+   "alinti": "Donanım hangi bölüte bakacağını genellikle adresin en üst birkaç bitinden anlar; kalan bitler ofsettir",
+   "sorun": "Ofset az önce çıkarma işlemiyle bulunmuştu (4200 − 4096), şimdi “kalan bitler” olduğu söyleniyor. İkisinin aynı sayı olduğu gösterilmiyor; sayfalamadaki bit bölmesine hazırlık kaçıyor.",
+   "kanit": "16KB'lik adres uzayında adres 14 bit: 4200 = 01 | 000001101000; üst iki bit heap'i seçer, kalan on iki bit 104. Betikle doğrulandı; OSTEP 16.2 aynı örneği böyle kuruyor.",
+   "oneri": "“4200 ikilikte 01 000001101000'dır: üst iki bit heap'i seçer, kalan on iki bit 104'tür. Donanım çıkarma yapmaz, bitleri ayırır.”"
+  },
+  {
+   "tur": "gerekcesiz_adim",
+   "onem": "dusuk",
+   "yer": "Sayfalama, 5. paragraf",
+   "alinti": "Tablo sanal sayfa 1'i çerçeve 7'ye eşliyorsa fiziksel adres 7 × 16 + 5 = 117 olur",
+   "sorun": "Adres uzayı 64 bayt, sanal adres 6 bit; sonuç 117 ve şekilde 7 bit. Fiziksel belleğin 128 bayt olduğu yazmadığı için okur hesabı yanlış sanabilir.",
+   "kanit": "OSTEP 18.1 (https://pages.cs.wisc.edu/~remzi/OSTEP/vm-paging.pdf, erişim 23 Aralık 2026): fiziksel bellek “eight page frames (making for a 128-byte physical memory…)”; 2⁷ = 128. İki uzunluğun ayrı olabildiğini alıştırma 9.4 de gösteriyor (https://www.os-book.com/OS10/practice-exercises/PDF-practice-solu-dir/9.pdf): mantıksal 16, fiziksel 15 bit.",
+   "oneri": "“Fiziksel bellek 128 bayt, yani sekiz çerçeve olsun; bu yüzden fiziksel adres 7 bittir. İki adresin aynı uzunlukta olması gerekmez.”"
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Bağlam anahtarı, 2. paragraf",
+   "alinti": "süreç kimliğine benzer ama daha kısadır — sekiz bit tipiktir",
+   "sorun": "Sekiz bit OSTEP'in eski örneği; bugünkü işlemcilerde alan çoğu kez daha geniş. Kısalığın sonucu da söylenmiyor: numaralar bitince ne olur?",
+   "kanit": "x86'da 12 bit (https://raw.githubusercontent.com/torvalds/linux/master/arch/x86/include/uapi/asm/processor-flags.h: X86_CR3_PCID_BITS 12, erişim 23 Aralık 2026); RISC-V Sv39'da en çok 16, hiç olmayabilir (https://raw.githubusercontent.com/riscv/riscv-isa-manual/main/src/priv/supervisor.adoc: ASIDMAX, “may be zero”); Arm'da 8 ya da 16. Linux arm64 (https://raw.githubusercontent.com/torvalds/linux/master/arch/arm64/mm/context.c) numaralar bitince yeni bir tur açıp TLB'yi boşaltıyor.",
+   "oneri": "“Süreç kimliğinden kısadır: Arm'da 8 ya da 16, x86'da 12 bit. Numaralar biterse çekirdek onları baştan dağıtır ve TLB'yi bir kez boşaltır.”"
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "dusuk",
+   "yer": "Bağlam anahtarı, 2. paragraf",
+   "alinti": "bağlam anahtarında yalnızca ayrıcalıklı bir yazmaca o anki ASID yazılır",
+   "sorun": "Yalnız ASID değişmez; tablo taban yazmacı da sıradaki sürecin tablosuna çevrilir. “Yalnızca” sözü tablonun eski süreçte kaldığı izlenimini veriyor.",
+   "kanit": "RISC-V belirtimi (https://raw.githubusercontent.com/riscv/riscv-isa-manual/main/src/priv/supervisor.adoc, erişim 23 Aralık 2026): ASID ile tablo adresi aynı yazmaçta durur, “to allow the pair to be changed atomically on a context switch”.",
+   "oneri": "“TLB boşaltılmaz; çekirdek sıradaki sürecin tablo adresini ve ASID'ini yazar.”"
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "dusuk",
+   "yer": "Erişim çok yavaş: TLB, son paragraf",
+   "alinti": "ortalama 1,03 erişim düşer — yani yüzde 3 yavaşlama",
+   "sorun": "Erişim sayısı doğrudan süre gibi okunuyor. Bu, bütün bellek erişimlerini eşit süreli sayan bir model; TLB'ye bakma süresi ve komutun kendisinin bellekten getirilmesi hesaba girmiyor.",
+   "kanit": "Silberschatz slayt 34 (https://www.os-book.com/OS10/slide-dir/PPTX-dir/ch9.pptx, erişim 23 Aralık 2026) aynı hesabı süreyle kuruyor: bellek 10 ns, tek düzey, %99 isabet, 0,99 × 10 + 0,01 × 20 = 10,1 ns. Gerçekte tablo girdisi önbellekte bulunabilir, birinci düzey ıskası ikinci düzey TLB'de kapanabilir.",
+   "oneri": "“Bütün bellek erişimlerini eşit süreli sayarsak” koşulu eklensin. Süreyle bir örnek yeter: TLB 1 ns, bellek 100 ns, üç düzey, %99 isabet: 104 ns."
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "dusuk",
+   "yer": "Erişim çok yavaş: TLB, 2. paragraf",
+   "alinti": "MMU'nun içine, en çok kullanılan çevirileri tutan küçük bir donanım önbelleği konur",
+   "sorun": "“En çok kullanılan” bir sayım varmış gibi okunuyor. TLB saymaz; ıskada gelen çeviriyi koyar, yer yoksa birini atar. İçinde duranlar çoğunlukla son kullanılanlardır.",
+   "kanit": "OSTEP 19.6 (https://pages.cs.wisc.edu/~remzi/OSTEP/vm-tlbs.pdf, erişim 23 Aralık 2026): yaygın iki atma kuralı, en uzun süredir kullanılmayanı (LRU) ya da rastgele birini atmak. BOUN 37 bu yazıyı “son çevirileri saklayan küçük bir donanım yapısı” sözüyle alıntılıyor; bu söz bugün burada yok.",
+   "oneri": "“MMU'nun içinde son çevirileri saklayan küçük bir donanım yapısı vardır” yazılsın; BOUN 37'nin alıntısı da tutar."
+  },
+  {
+   "tur": "yanlis_iddia",
+   "onem": "dusuk",
+   "yer": "Bağlam anahtarı, 1. ve 3. paragraf",
+   "alinti": "Süreçler makalesinde \"iş parçacıkları aynı adres uzayını paylaşır, bu yüzden aralarında geçiş yapmak sayfa tablosunu değiştirmez\" demiştik",
+   "sorun": "Tırnak içindeki cümle o yazıda yok, düşüncesi var. Bölümü açan “süreçler makalesinden bir borç ödeniyor” sözünün de karşılığı yok: BOUN 27 TLB'den söz etmiyor.",
+   "kanit": "BOUN 27: “İş parçacıkları arasındaki bağlam anahtarında sayfa tablosunu değiştirmek gerekmez.” TLB'nin boşa gitmesine değinen yazı BOUN 28: “Çalışan program önbelleklerde, TLB'de ve dal öngörücülerinde durum biriktirir”.",
+   "oneri": "“Aynı sürecin iş parçacıkları tek sayfa tablosunu kullanır; aralarında geçerken TLB'deki çeviriler geçerli kalır.” Tırnak ve borç sözü çıksın."
+  },
+  {
+   "tur": "mantik_boslugu",
+   "onem": "dusuk",
+   "yer": "Sayfalama, 2. paragraf",
+   "alinti": "yerleştirme kararı basit bir boş liste işlemine iner. Dış parçalanma diye bir şey kalmaz",
+   "sorun": "Tek çerçevelik istekler için doğru. İşletim sistemi bazen art arda gelen çerçeveler ister (aygıt aktarımı, 2MB'lik sayfa); o istekte delik sorunu geri gelir.",
+   "kanit": "Linux belgesi (https://docs.kernel.org/admin-guide/mm/concepts.html, erişim 23 Aralık 2026): “sometimes it is necessary to allocate large physically contiguous memory areas”; bunun için bellek sıkıştırma yapıyor.",
+   "oneri": "“Süreçlere yer ayırırken dış parçalanma kalmaz, çünkü istenen her zaman tek bir çerçevedir.” Ayrıntı şart değil, kesin söz koşuluna kavuşsun."
+  },
+  {
+   "tur": "kaynaksiz_iddia",
+   "onem": "dusuk",
+   "yer": "Taban ve sınır, 1. paragraf",
+   "alinti": "En basit çözüm 1950'lerin sonundaki zaman paylaşımlı makinelerden gelir",
+   "sorun": "OSTEP metni böyle diyor, ama dayandığı kaynak daha ölçülü: fikir üç ayrı projede belirdi; MIT'de zaman paylaşımı için bir öneriydi, IBM Stretch'te çoklu programlama içindi. Tarihin anlatıya katkısı da yok.",
+   "kanit": "OSTEP 15. bölümün kaynakçası, [SS74] (https://pages.cs.wisc.edu/~remzi/OSTEP/vm-mechanism.pdf, erişim 23 Aralık 2026): “appeared, apparently independently, between 1957 and 1959 on three projects with diverse goals”.",
+   "oneri": "“En basit çözüm iki yazmaç ister: taban ve sınır.”"
+  },
+  {
+   "tur": "sekil_kusuru",
+   "onem": "dusuk",
+   "yer": "Tablo çok büyük, Şekil 2",
+   "alinti": "aradaki not geçersiz dizin girdisi için hiç sayfa ayrılmadığını söylüyor",
+   "sorun": "Bu notun ilk satırı dizin sütununun üstüne biniyor. Dizinin kendisinin de bir sayfa tuttuğu şekilde yazmıyor; metindeki “3 sayfa”yı şekilde sayan okur iki kutu buluyor.",
+   "kanit": "SVG kaynağı: “geçersiz dizin girdisi için” x = 520'ye ortalı, 13 punto; dizin sütunu 390–460 arasında. PNG'de yazının başı sütunla çakışıyor. Alt etiket yalnız “sayfa dizini”.",
+   "oneri": "Not sola hizalı olarak x = 475 dolayından başlasın; etiket “sayfa dizini (1 sayfa)” olsun. Serpilmiş durumun 17 sayfası metinde sayıyla verilsin, yeni çizim gerekmez."
+  },
+  {
+   "tur": "sekil_kusuru",
+   "onem": "dusuk",
+   "yer": "Sayfalama, Şekil 1",
+   "alinti": "Sağ panel iki bedeli sayıyor: tablo büyük, 32 bit adres ve 4KB sayfayla 1.048.576 girdi, 4 MB",
+   "sorun": "Sağ yarı çizim değil, sonraki iki bölümün yazılı özeti; çok düzeyli tablo ile TLB adları açıklanmadan önce geliyor. Alt satır “son sayfanın” yanlışını yineliyor. Soldaki çeviride fiziksel adresin neden 7 bit olduğu yazmıyor.",
+   "kanit": "SVG'de x = 356'dan sonrası yalnız metin; son satır: “bedeli son sayfanın kullanılmayan kısmıdır — iç parçalanma”.",
+   "oneri": "Sağ panel kalksın, sol panel genişlesin; “fiziksel bellek: 8 çerçeve, 128 bayt” yazısı eklensin. Alt satır “her bölgenin son sayfası yarım kalabilir” olsun."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Kısa tanıtım (summary)",
+   "alinti": "Sayfa tablosunun aslında bir doğrudan erişim dizisi, çok düzeyli tablonun ise bir ağaç olduğunu göreceksin",
+   "sorun": "87 sözcük; üç adımı, iki bedeli ve iki çareyi baştan söylüyor, sonunda da okura ne göreceğini haber veriyor. Kısa tanıtım çağırmalı, cevabı vermemeli.",
+   "kanit": "Betikle sayıldı: 87 sözcük. Yazar rehberi bir iki cümle istiyor.",
+   "oneri": "Örneğin: “Aynı anda çalışan programların hepsi belleğin sıfırdan başladığını ve yalnız kendisine ait olduğunu sanır. Donanım bu sanıyı her erişimde nasıl ayakta tutar, bunun için ne kadar yer ve zaman harcar?”"
+  },
+  {
+   "tur": "yanlis_sezgi",
+   "onem": "dusuk",
+   "yer": "Kaynakça, OSTEP 13. bölüm",
+   "alinti": "heap yukarıdan aşağı, yığın aşağıdan yukarı büyür ve bu bir uzlaşımdır",
+   "sorun": "Yön, adres 0'ı üste koyan çizime göre. Adrese göre tersi doğru: heap artan, yığın azalan adreslere büyür. Bölütlemedeki yığın hesabı buna dayanıyor; BOUN 38 de “Heap bölgesi yukarı doğru büyür” diyor.",
+   "kanit": "OSTEP Şekil 13.3 (https://pages.cs.wisc.edu/~remzi/OSTEP/vm-intro.pdf, erişim 23 Aralık 2026): 0KB en üstte; heap için “it grows positively”, yığın için “it grows negatively”.",
+   "oneri": "“heap artan adreslere, yığın azalan adreslere doğru büyür; bu bir uzlaşımdır”."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Kaynakça, Silberschatz",
+   "alinti": "onuncu baskı — bu makalenin kapsamının ders kitabı karşılığı Chapter 9 Main Memory'dir",
+   "sorun": "Sınav sayfası işletim sistemleri konusunu CMPE322 izlencesine bağlıyor; izlence dokuzuncu baskıyı anıyor. O baskıda Main Memory 8. bölüm, 9. bölüm ise sanal bellek; dokuzuncu baskıyla çalışan okur yanlış bölümü açar. Bölütleme de orada ayrı bir alt bölüm (8.4). “Kapsamın karşılığı” sözü ayrıca geniş: 9.5 takas ile 9.6–9.7 mimari örnekleri yazıda işlenmiyor.",
+   "kanit": "İzlence verisi https://registration.bogazici.edu.tr/backend/api/dersler/syllabus/7558 (erişim 23 Aralık 2026): “Operating Systems Concepts 9th Ed., Silberschatz”, durum TASLAK. İçindekiler: https://www.os-book.com/OS9/toc-dir/toc.pdf (8 Main Memory, 9 Virtual Memory) ve https://www.os-book.com/OS10/toc-dir/toc.pdf (9 Main Memory).",
+   "oneri": "“Onuncu baskıda 9., dersin izlencesindeki dokuzuncu baskıda 8. bölüm” yazılsın; izlencenin taslak olduğu ve bakılan tarih eklensin."
+  },
+  {
+   "tur": "eskimis_iddia",
+   "onem": "dusuk",
+   "yer": "Kaynakça, xv6",
+   "alinti": "her işlemcinin kendi satp'sinin olması. MIT 6.1810 / 6.828, 2024",
+   "sorun": "Kitabın daha yeni baskıları var. İçerik aynı, yalnız kayıt eskidi.",
+   "kanit": "Beşinci sürüm, 2 Eylül 2025: https://pdos.csail.mit.edu/6.828/2025/xv6/book-riscv-rev5.pdf; 2026 dersinin bağlandığı web baskısı: https://mit-pdos.github.io/xv6-riscv-book/mem.html (erişim 23 Aralık 2026). 39 bit, 512 girdi ve 511 × 512 cümleleri ikisinde de duruyor.",
+   "oneri": "Bağlantı ve yıl yenilensin; hiçbir sayı değişmiyor."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Kaynakça, OSTEP 13. bölüm",
+   "alinti": "çoklu programlama ve zaman paylaşımının belleği bellekte bırakma zorunluluğunu doğurması",
+   "sorun": "“Belleği bellekte bırakmak” anlamsız; kaynakta bırakılan, süreçler.",
+   "kanit": "OSTEP 13.2 (https://pages.cs.wisc.edu/~remzi/OSTEP/vm-intro.pdf, erişim 23 Aralık 2026): “leave processes in memory while switching between them”.",
+   "oneri": "“zaman paylaşımının, aralarında geçilirken süreçleri bellekte bırakmayı gerektirmesi”."
+  },
+  {
+   "tur": "dil",
+   "onem": "dusuk",
+   "yer": "Bölütleme, 1. ve 2. paragraf; genel",
+   "alinti": "Ama sanal adres 4200 heap'tedir ve buradaki incelik şudur: doğrudan 4200 + 34K yapılamaz",
+   "sorun": "Yazı açıklamadan önce açıklayacağını haber veriyor: “buradaki incelik şudur”, “Doğal düzeltme şudur”, “Akış şudur”, “Sayının neden bu kadar önemli olduğunu görmek için”. “Kanonik üçlü koddur, heap'tir, yığındır” çeviri gibi okunuyor. Araya giren uzun çizgiler cümleleri bölüyor.",
+   "kanit": "Betikle sayıldı: kaynakça ve şekiller dışında 22 uzun çizgi, dört “şudur”, on iki “… makalesinde” hatırlatması.",
+   "oneri": "“Sanal adres 4200 heap'tedir, ama 34K'ya doğrudan eklenemez: heap sanal 4KB'den başlar.” “Olağan üç bölüt kod, heap ve yığındır.” Haber veren girişler çıksın, çizgilerin çoğu nokta ya da virgül olsun."
+  }
+ ],
+ "hesaplar": [
+  {
+   "alinti": "Program sayacı 128 olduğunda donanım 128 + 32768 = 32896 adresinden komutu getirir",
+   "yeniden": "32 × 1024 = 32768; 128 + 32768 = 32896",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "program 15KB'deki değişkenine eriştiğinde erişim 47KB'ye gider",
+   "yeniden": "15 + 32 = 47KB",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "sanal 0 fiziksel 16KB'ye, 1KB → 17KB'ye, 3000 → 19384'e çevrilir; 4400 ise sınır dışıdır ve hatadır",
+   "yeniden": "16384 + 0, 16384 + 1024 = 17408 (17KB), 16384 + 3000 = 19384; 4400 ≥ 4096, hata",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Kod 1KB, yığın 1KB, heap 1KB tutsa bile aradaki kullanılmayan 13KB de yer kaplar",
+   "yeniden": "16 − 3 = 13KB",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Sanal adres 100 koddadır: 100 + 32K = 32868",
+   "yeniden": "100 + 32768 = 32868",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "4200 − 4096 = 104 — ve taban ona eklenir: 34K + 104 = 34920",
+   "yeniden": "4200 − 4096 = 104; 34 × 1024 = 34816; 34816 + 104 = 34920. Bitlerle de aynı: 4200 = 01 | 000001101000",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "doğrudan eklemenin 39016 vererek yanlış sonuç vermesi",
+   "yeniden": "4200 + 34816 = 39016",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Örneğin kod 32K'da 2KB, heap 34K'da 3KB, yığın 28K'da 2KB yer kaplasın",
+   "yeniden": "Kod 32K–34K, heap 34K–37K. Yığın kaynakta 26K–28K arasında; cümle 28K–30K gibi okunuyor. Sanal 15KB için doğru sonuç 27KB, yazının kuralı 31KB verir",
+   "sonuc": "belirsiz"
+  },
+  {
+   "alinti": "Adres uzayı 64 bayt olduğu için sanal adres 6 bittir; sayfa 16 bayt olduğu için alttaki 4 bit ofset, üstteki 2 bit VPN'dir",
+   "yeniden": "2⁶ = 64, 2⁴ = 16, 6 − 4 = 2",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "VPN = 01 = 1, ofset = 0101 = 5. Tablo sanal sayfa 1'i çerçeve 7'ye eşliyorsa fiziksel adres 7 × 16 + 5 = 117 olur",
+   "yeniden": "21 = 16 + 5 = 010101; 7 × 16 + 5 = 117 = 1110101 (7 bit, 128 baytlık fiziksel bellek)",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "bir sürecin son sayfasının kullanılmayan kısmı israftır. Fark, israfın artık sayfa boyutuyla sınırlı olmasıdır",
+   "yeniden": "Kod, heap ve yığın 1KB, sayfa 4KB: heap 4KB'den başlıyorsa 3 sayfa = 12KB, 9KB boş; heap koda bitişikse 2 sayfa = 8KB, 5KB boş. İkisi de 4KB'den büyük",
+   "sonuc": "yanlis"
+  },
+  {
+   "alinti": "ofset 12 bit, VPN 20 bittir, yani süreç başına yaklaşık bir milyon girdi",
+   "yeniden": "4KB = 2¹², 32 − 12 = 20, 2²⁰ = 1.048.576",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Her girdi 4 bayt tutsa tablo 4 MB eder; 100 süreç çalışıyorsa yalnızca çeviri için 400 MB gerekir",
+   "yeniden": "2²⁰ × 4 bayt = 4 MB; × 100 = 400 MB",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "lineer tablo 256 girdi tutar; girdi başına 4 bayttan tablo 1024 bayt, yani 16 sayfa eder",
+   "yeniden": "16384 / 64 = 256; 256 × 4 = 1024; 1024 / 64 = 16",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "İki düzeyli yapıda toplam 3 sayfa ayrılır: bir sayfa dizin, iki sayfa da tablo parçaları — 192 bayt",
+   "yeniden": "Kullanılan sayfalar 0, 1, 4, 5, 254, 255: parça 0 ve 15; 1 + 2 = 3 sayfa, 3 × 64 = 192 bayt",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Beş kattan fazla tasarruf, ve bu daha 16KB'lik bir oyuncak adres uzayında",
+   "yeniden": "1024 / 192 = 5,33",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "12 bit ofset, kalan 27 bit üçe bölünür ve her 9 bit bir düzeyi indeksler; her tablo sayfası 512 girdi tutar",
+   "yeniden": "39 − 12 = 27 = 3 × 9; 2⁹ = 512 = 4096 / 8",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "511 ara dizin ve onların altındaki 511 × 512 alt dizin hiç ayrılmaz",
+   "yeniden": "Üst dizinin 512 girdisinden 1'i dolu, 511'i boş; her birinin altında 512 alt dizin: 261.632 sayfa",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "6 × 16 = 96 olduğu için 100, sayfasının içinde ofset 4'e düşer",
+   "yeniden": "100 = 6 × 16 + 4",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "ilk sayfaya üç eleman, sonraki sayfaya dört, sonuncusuna üç eleman düşer",
+   "yeniden": "Sayfa 6: 100, 104, 108; sayfa 7: 112, 116, 120, 124; sayfa 8: 128, 132, 136",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Erişim dizisi ıska, isabet, isabet, ıska, isabet, isabet, isabet, ıska, isabet, isabet olur — yani isabet oranı yüzde 70",
+   "yeniden": "Benzetim aynı izi verdi; 7 / 10 = %70",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "4KB'lik bir sayfaya 4 baytlık 1024 tamsayı sığar, dolayısıyla sıralı bir tarama sayfa başına tek ıska yapar ve isabet oranı yüzde 99,9'a çıkar",
+   "yeniden": "4096 / 4 = 1024; 1023 / 1024 = %99,902",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "Üç düzeyli bir tabloda ve yüzde 99 isabet oranıyla ortalama 1,03 erişim düşer",
+   "yeniden": "0,99 × 1 + 0,01 × (1 + 3) = 1,03",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "isabet yüzde 99,9'a çıkarsa yavaşlama binde 3'e iner",
+   "yeniden": "0,999 × 1 + 0,001 × 4 = 1,003",
+   "sonuc": "dogru"
+  },
+  {
+   "alinti": "iki kat yavaşlama, isabet oranı sayesinde yüzde birkaça çekilir",
+   "yeniden": "Hesaplanan yapı üç düzeyli: TLB'siz 1 + 3 = 4 erişim, dört kat. İki kat, tek düzeyli tablonun sayısı (1 + 1 = 2)",
+   "sonuc": "yanlis"
+  },
+  {
+   "alinti": "4KB sayfada sıralı bir dizi taraması yüzde 99,9 verir ve iki kat yavaşlama binde birkaça iner",
+   "yeniden": "Tek düzeyde 2 → 1,001 (binde 1), üç düzeyde 4 → 1,003 (binde 3); “iki kat” ile “binde birkaç” ayrı yapılardan",
+   "sonuc": "belirsiz"
+  },
+  {
+   "alinti": "256 girdilik tablo, 4 baytlık girdilerle 1KB, 64 baytlık sayfalara bölününce 16 parça ve parça başına 16 girdi",
+   "yeniden": "256 × 4 = 1024; 1024 / 64 = 16; 64 / 4 = 16",
+   "sonuc": "dogru"
+  }
+ ],
+ "iddialar": [
+  {
+   "alinti": "Bu yanılsamanın üç hedefi vardır. Saydamlık: program belleğin sanallaştırıldığını fark etmemelidir",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-intro.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "13.4: saydamlık, verimlilik (zaman ve yer) ve koruma aynı anlamlarla sayılıyor. Bakılan tarih 23 Aralık 2026."
+  },
+  {
+   "alinti": "sanal adres sınırdan büyük ya da negatifse donanım bir istisna doğurur",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-mechanism.pdf",
+   "durum": "yanlis",
+   "bulgu": "15.3: “greater than (or equal to) the bounds, or one that is negative”. Eşitlik düşmüş. 23 Aralık 2026."
+  },
+  {
+   "alinti": "En basit çözüm 1950'lerin sonundaki zaman paylaşımlı makinelerden gelir",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-mechanism.pdf",
+   "durum": "dogrulanamadi",
+   "bulgu": "Metin “first time-sharing machines of the late 1950's” diyor; aynı bölümün [SS74] notu ise 1957–59 arasında üç projeden söz ediyor: MIT'de öneri, IBM Stretch'te çoklu programlama, Burroughs. O yıllarda çalışan bir zaman paylaşımlı makine kaynakta gösterilmiyor. 23 Aralık 2026."
+  },
+  {
+   "alinti": "Taban ve sınır yazmaçlarını değiştiren komutlar ayrıcalıklı komutlardır",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-mechanism.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "15.4: “These instructions are privileged; only in kernel (or privileged) mode can the registers be modified.” 23 Aralık 2026."
+  },
+  {
+   "alinti": "Bölütleme iki yeni sorun getirir. Birincisi, bölütler değişken boyutlu olduğu için boş bellek zamanla tuhaf boyutlu deliklere ayrışır",
+   "kaynak": "https://www.os-book.com/OS10/slide-dir/PPTX-dir/ch9.pptx",
+   "durum": "yanlis",
+   "bulgu": "Slayt 19–22: delikler ve dış parçalanma bitişik yerleştirmede, değişken bölmelerle anlatılıyor. OSTEP 15.1 taban ve sınır için adres uzaylarını “exactly the same size” varsayıyor. 23 Aralık 2026."
+  },
+  {
+   "alinti": "C programcılarının korktuğu bölütleme hatası (segmentation fault) adı buradan gelir; adres uzayı artık bölütlere ayrılmasa bile ad kalmıştır",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-segmentation.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "16.1 kenar notu: terim bölütlü makinede yasak adrese erişmekten geliyor ve bölütleme desteği olmayan makinelerde de sürüyor. 23 Aralık 2026."
+  },
+  {
+   "alinti": "büyük ama seyrek kullanılan bir heap tek bir bölütse, kullanılmayan kısmı da bellekte durmak zorundadır",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-segmentation.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "16.7 aynı örneği veriyor; “second and perhaps more important problem” deyip bölütlemenin “still isn't flexible enough” olduğunu söylüyor, yani yeni değil süren bir sorun. 23 Aralık 2026."
+  },
+  {
+   "alinti": "Dış parçalanma diye bir şey kalmaz",
+   "kaynak": "https://docs.kernel.org/admin-guide/mm/concepts.html",
+   "durum": "dogrulandi",
+   "bulgu": "Tek çerçevelik istekler için doğru (OSTEP 18 böyle kuruyor). Linux belgesi bitişik çerçeve isteyen durumlar için bellek sıkıştırmayı anlatıyor; koşul yazılmalı. 23 Aralık 2026."
+  },
+  {
+   "alinti": "O makalede \"anahtar zaten bir indise benziyorsa hash'e gerek yok\" demiştik",
+   "kaynak": "BOUN 14, content/series-boun/articles/data-structures/hashing-sabit-zamanin-bedeli.md",
+   "durum": "yanlis",
+   "bulgu": "Cümle o yazıda yok; content altında yalnız BOUN 32'de geçiyor. Orada yazan: “Anahtar uzayı büyükse bu felakettir.” 23 Aralık 2026."
+  },
+  {
+   "alinti": "Bunların yanında ilerideki makalenin konusu olan bulunma, kirlilik ve kullanım bitleri de durur",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-paging.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "18.3: present, dirty ve reference (accessed) bitleri; x86 girdisinde P, D, A. 23 Aralık 2026."
+  },
+  {
+   "alinti": "bir sürecin son sayfasının kullanılmayan kısmı israftır",
+   "kaynak": "https://www.os-book.com/OS10/slide-dir/PPTX-dir/ch9.pptx",
+   "durum": "yanlis",
+   "bulgu": "Slayt 28'deki “worst case fragmentation = 1 frame – 1 byte” tek parça süreç için. Kod, heap ve yığını ayrı duran süreçte her bölgenin son sayfası yarım kalabilir; yazının kendi süreci 4KB sayfayla 9KB boş bırakıyor. 23 Aralık 2026."
+  },
+  {
+   "alinti": "Gerçek donanımda tablo genellikle iki değil üç ya da dört düzeylidir",
+   "kaynak": "https://docs.kernel.org/arch/x86/x86_64/5level-paging.html",
+   "durum": "dogrulandi",
+   "bulgu": "x86-64'te dört düzey 256 TiB, beş düzey 128 PiB adresliyor; Sv39 üç düzey. “Genellikle” doğru, beş düzey de var. 23 Aralık 2026."
+  },
+  {
+   "alinti": "xv6'nın koştuğu RISC-V Sv39 kipinde sanal adresin alt 39 biti kullanılır",
+   "kaynak": "https://pdos.csail.mit.edu/6.828/2024/xv6/book-riscv-rev4.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "3.1: “only the bottom 39 bits of a 64-bit virtual address are used”; 27 bitlik indeks, 512 girdilik tablo sayfası. 2025 baskısında da aynı. 23 Aralık 2026."
+  },
+  {
+   "alinti": "üst düzey dizinin 511 girdisi geçersizdir, dolayısıyla 511 ara dizin ve onların altındaki 511 × 512 alt dizin hiç ayrılmaz",
+   "kaynak": "https://pdos.csail.mit.edu/6.828/2024/xv6/book-riscv-rev4.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "3.1'deki örneğin aynısı: başta birkaç sayfa kullanan uygulamada 1–511 arası girdiler boş. 23 Aralık 2026."
+  },
+  {
+   "alinti": "Tipik bir TLB 32, 64 ya da 128 girdi tutar ve tam çağrışımlıdır",
+   "kaynak": "https://documentation-service.arm.com/static/602fa9141e2cbd4091013c48",
+   "durum": "eskimis",
+   "bulgu": "OSTEP 19.4'ün cümlesi. Bugün Cortex-A76: 48 girdi + 1280 girdi (5 yollu); Intel Crestmont: 48 + 3072 (6 yollu). 23 Aralık 2026."
+  },
+  {
+   "alinti": "donanım yönetimli bir TLB'de bu, işletim sistemi zaten değiştirmek zorunda olduğu sayfa tablosu taban yazmacını değiştirdiğinde otomatik yapılabilir",
+   "kaynak": "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-tlbs.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "19.5 “could be enacted when the page-table base register is changed” diyor. x86'da PCID kapalıyken böyle (Linux arch/x86/mm/tlb.c); RISC-V'de satp'ye yazmak boşaltmıyor. Genel kural gibi verilmemeli. 23 Aralık 2026."
+  },
+  {
+   "alinti": "süreç kimliğine benzer ama daha kısadır — sekiz bit tipiktir",
+   "kaynak": "https://raw.githubusercontent.com/riscv/riscv-isa-manual/main/src/priv/supervisor.adoc",
+   "durum": "eskimis",
+   "bulgu": "OSTEP'te “e.g., 8 bits”. Bugün RISC-V Sv39'da en çok 16, x86'da 12, Arm'da 8 ya da 16 bit. 23 Aralık 2026."
+  },
+  {
+   "alinti": "bağlam anahtarında yalnızca ayrıcalıklı bir yazmaca o anki ASID yazılır",
+   "kaynak": "https://raw.githubusercontent.com/riscv/riscv-isa-manual/main/src/priv/supervisor.adoc",
+   "durum": "yanlis",
+   "bulgu": "Tablo adresi de değişir; RISC-V ikisini aynı yazmaçta tutuyor ve birlikte değişsinler diye bunu gerekçelendiriyor. 23 Aralık 2026."
+  },
+  {
+   "alinti": "Bu konu mülakatın en tahmin edilebilir zincirlerinden birini üretir",
+   "kaynak": "https://cmpe.bogazici.edu.tr/graduate/ms-program/",
+   "durum": "eskimis",
+   "bulgu": "“All applicants are required to take the written scientific examination.” Yüksek lisansta sözlü yok; doktorada yazılıyı geçen sözlüye giriyor. 23 Aralık 2026."
+  },
+  {
+   "alinti": "ilgili alt bölümler resmî içindekiler tablosundan doğrulanmıştır: 9.1 Background, 9.2 Contiguous Memory Allocation, 9.3 Paging",
+   "kaynak": "https://www.os-book.com/OS10/toc-dir/toc.pdf",
+   "durum": "dogrulandi",
+   "bulgu": "9.1–9.7 başlıkları tutuyor (9.8 özet). Kayıttaki bağlantı alt bölümleri göstermiyor; içindekiler dosyasının adresi verilmeli. Dokuzuncu baskıda aynı konu 8. bölüm. 23 Aralık 2026."
+  },
+  {
+   "alinti": "bu makalenin resmî dayanağı katalog tanımındaki \"memory management, swapping, multiple partitions. Paging, segmentation\" ifadesidir",
+   "kaynak": "https://cmpe.bogazici.edu.tr/courses/cmpe322/",
+   "durum": "dogrulandi",
+   "bulgu": "Metin değişmemiş. Sınav sayfası konuyu ayrıca 2026/2027-1 izlencesine bağlıyor (kayıt 7558, durum TASLAK). “Multiple partitions” yazıda karşılıksız. 23 Aralık 2026."
+  },
+  {
+   "alinti": "her işlemcinin kendi satp'sinin olması. MIT 6.1810 / 6.828, 2024",
+   "kaynak": "https://pdos.csail.mit.edu/6.828/2025/xv6/book-riscv-rev5.pdf",
+   "durum": "eskimis",
+   "bulgu": "2025'te 5. sürüm, 2026'da web baskısı çıktı; yazının dayandığı cümleler ikisinde de aynı. 23 Aralık 2026."
+  }
+ ],
+ "kaliplar": [
+  {
+   "tur": "giris_hatirlatmasi",
+   "yer": "Sıfırdan başladığını sanan program, 1. paragraf",
+   "alinti": "İşletim sistemi makalesinde sanallaştırmayı tanımlarken iki cepheden söz etmiştik: işlemciyi paylaştırmak ve belleği paylaştırmak.",
+   "karar": "Çıksın. Yazı somut bir durumla başlasın: “Aynı anda çalışan iki program da 100 numaralı adresi okur ve her biri kendi verisini bulur.”",
+   "neden": "Okur sorunu görmeden serinin haritasını dinliyor; üstelik haritanın kendisi de yanlış (senkronizasyon ve kilitlenme bu cephenin değil)."
+  },
+  {
+   "tur": "giris_hatirlatmasi",
+   "yer": "Sıfırdan başladığını sanan program, 2. paragraf",
+   "alinti": "Süreçler makalesinde bir sürecin envanterini çıkarırken adres uzayını en başa koymuştuk: kod, heap, yığın ve aradaki boşluk.",
+   "karar": "Kısalsın: “Adres uzayı, sürecin gördüğü bellektir: kod, heap, yığın ve aralarındaki boşluk.”",
+   "neden": "Tanım ve boşluk gerekli, 13KB hesabı ona dayanıyor. Nerede geçtiğini anlatmak gerekmiyor."
+  },
+  {
+   "tur": "ne_yapacagini_anlatan",
+   "yer": "Sıfırdan başladığını sanan program, son paragraf",
+   "alinti": "bu makale çözümün nasıl büyüdüğünü, her adımda hangi bedelin ödendiğini takip ediyor",
+   "karar": "Çıksın. Yerine bütün adımları birleştiren düşünce gelsin: belleği hangi büyüklükte parçalarla yerleştirdiğimiz, neyi ödeyeceğimizi belirler.",
+   "neden": "Bugünkü cümle planı haber veriyor; önerilen cümle okura her bölümde kullanacağı ölçüyü verir."
+  },
+  {
+   "tur": "gereksiz_tarihce",
+   "yer": "Taban ve sınır, 1. paragraf",
+   "alinti": "En basit çözüm 1950'lerin sonundaki zaman paylaşımlı makinelerden gelir",
+   "karar": "Çıksın.",
+   "neden": "Düzeneği anlamaya katkısı yok ve kaynağı da bu kadar kesin değil."
+  },
+  {
+   "tur": "gereksiz_tarihce",
+   "yer": "Bölütleme, 3. paragraf",
+   "alinti": "bölütleme hatası (segmentation fault) adı buradan gelir; adres uzayı artık bölütlere ayrılmasa bile ad kalmıştır",
+   "karar": "Kalsın.",
+   "neden": "Tek cümle ve okurun her gün gördüğü bir hatayı konuya bağlıyor; BOUN 38 de bu hataya dayanıyor."
+  },
+  {
+   "tur": "kutu",
+   "yer": "Sayfalama sonu, ilk “Sesli anlat”",
+   "alinti": "Sesli anlat: \"Bir sanal adres fiziksel adrese nasıl çevrilir? Tahtaya çizer gibi anlat. Doksan saniye.\"",
+   "karar": "Kutu çıksın; içindeki üç bilgi anlatının içine taşınsın: geçersiz ya da izinsiz erişimin istisna doğurması, tablonun adresini tutan taban yazmacı, 4KB sayfada 12 bitlik ofset.",
+   "neden": "Geri kalanı bir önceki paragrafların tekrarı, süre ve tahta kurgusu da kalkan sözlü sınavdan. Üç bilgi ise başka yerde yok."
+  },
+  {
+   "tur": "kutu",
+   "yer": "Bağlam anahtarı sonu, ikinci “Sesli anlat”",
+   "alinti": "Sesli anlat: \"Sayfa tablosu neden büyük bir problem ve iki çareyi anlat. Doksan saniye.\"",
+   "karar": "Çıksın.",
+   "neden": "200 sözcükle son üç bölümü baştan anlatıyor; bu işi öğretici özet yapacak. İçindeki “iki kat … binde birkaça” karşılaştırması da yanlış."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Sayfalama, 4. paragraf",
+   "alinti": "Buradaki yapıyı veri yapıları makalesinden tanıyorsun.",
+   "karar": "Paragraf kısalsın ve düzelsin: doğrudan erişim dizisi adı kalsın, uydurma alıntının yerine “olası sayfa sayısı kadar satır” bedeli gelsin.",
+   "neden": "Benzetme değerli, BOUN 31 de ona söz veriyor; bugünkü hâli yanlış sonuca götürüyor."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Tablo çok büyük, 4. paragraf",
+   "alinti": "Bu bir zaman–yer takasıdır ve karmaşıklık makalesinden beri gördüğümüz kalıbın bir örneğidir.",
+   "karar": "Kısalsın: “Yer kazancı zamanla ödenir.”",
+   "neden": "Kalıbın nerede geçtiği okura burada bir şey kazandırmıyor; takasın kendisi yeterli."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Erişim çok yavaş: TLB, 1. paragraf",
+   "alinti": "Çare, çizelgeleme makalesinde adını koyduğumuz kalıbın burada tekrarlanmasıdır: geçmişe bakıp geleceği kestir, yani önbellek.",
+   "karar": "Kısalsın: önbelleğin ne yaptığı ve neden işe yaradığı söylensin, makale adı çıksın.",
+   "neden": "Okur “yani önbellek” eşitlemesini kuramıyor; gereken şey kalıbın adı değil, programların aynı yere dönme alışkanlığı."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Erişim çok yavaş: TLB, 4. paragraf",
+   "alinti": "Bu benim kendi hesabımdır, kaynaktan alınmış bir ölçüm değil.",
+   "karar": "Kalsın, kısalarak: “(hesap; ölçüm değil)”.",
+   "neden": "Ölçüm sanılmasını önlüyor ve dürüst; ayrı bir cümle olması gerekmiyor."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Bağlam anahtarı, 1. paragraf",
+   "alinti": "Burada süreçler makalesinden bir borç ödeniyor.",
+   "karar": "Çıksın.",
+   "neden": "Öyle bir borç yok, BOUN 27 TLB'den söz etmiyor. Bölüm doğrudan sorunla başlayabilir: iki sürecin de 10 numaralı sayfası var."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Bağlam anahtarı, 3. paragraf",
+   "alinti": "Aynı yerde bir ayrım daha netleşiyor.",
+   "karar": "Paragraf iki cümleye insin: aynı sürecin iş parçacıkları tek tabloyu kullanır, TLB'deki çeviriler geçerli kalır; süreç değişince ya boşaltılır ya etiketlenir.",
+   "neden": "Karşılaştırma iyi, ama uydurma alıntı ve üç kez söylenen sonuç onu uzatıyor."
+  },
+  {
+   "tur": "tekrar",
+   "yer": "Mülakatta nasıl görünür, 2. paragraf",
+   "alinti": "Altı tipik hata var. Ofseti de çevirmeye kalkmak — ofset sayfa içindeki konumdur, çevrilmez.",
+   "karar": "Liste çıksın; her hata, nedeniyle birlikte ait olduğu bölüme taşınsın.",
+   "neden": "Altısı da doğru ve işe yarar, ama gövdede zaten söylenmiş şeyin kısa tekrarı hâlinde. “TLB'yi bir tablo sanmak” ile “sayfa tablosunu donanımda sanmak” TLB bölümünde tek cümlede birleşir."
+  },
+  {
+   "tur": "yapay_merak",
+   "yer": "Sırada ne var, 2. paragraf",
+   "alinti": "işletim sistemi makalesindeki tuzak kavramı burada beklenmedik bir yerde karşımıza çıkacak",
+   "karar": "Çıksın.",
+   "neden": "Merakı sorunun kendisi değil, haber verme biçimi kurmaya çalışıyor."
+  },
+  {
+   "tur": "sirada_ne_var",
+   "yer": "Sırada ne var",
+   "alinti": "Şu ana kadar sessizce doğru kabul ettiğimiz bir varsayım var: adres uzayının tamamı fiziksel belleğe sığıyor. Sığmazsa ne olur?",
+   "karar": "Bu iki cümle kalsın; bulunma biti, sayfa hatası, FIFO, LRU ve optimal sıralaması çıksın.",
+   "neden": "Varsayım ve soru yazının geçerlilik sınırını da söylüyor, BOUN 33 oradan başlıyor. Gerisi sıradaki yazının cevabını ve planını veriyor."
+  }
+ ],
+ "sekiller": [
+  {
+   "ad": "adres-cevirisi.svg (Şekil 1 — Sanal adres ikiye ayrılır)",
+   "ogrettigi": "Sol yarı, 010101 ile 1110101'i alt alta koyup yalnız sayfa numarasının değiştiğini, dört ofset bitinin aynı kaldığını gösteriyor; tablodaki dört satırdan kullanılanı (1 → 7) öne çıkarıyor.",
+   "kusur": "Sağ yarı çizim değil, sonraki bölümlerin yazılı özeti. Alt satırdaki “son sayfanın kullanılmayan kısmı” yanlış sınırı yineliyor. Fiziksel adresin neden 7 bit olduğu (8 çerçeve, 128 bayt) yazmıyor."
+  },
+  {
+   "ad": "cok-duzeyli-tablo.svg (Şekil 2 — Tabloyu ağaca çevirmek)",
+   "ogrettigi": "Düz tabloda 14 boş sayfanın da ayrıldığını, iki düzeyde yalnız ilk ve son parçanın var olduğunu yan yana gösteriyor; 1024 ile 192 baytın nereden geldiği sayılarak görülebiliyor.",
+   "kusur": "“geçersiz dizin girdisi için” yazısı dizin sütununun üstüne biniyor. Dizinin de bir sayfa tuttuğu yazmıyor. Bir adresin iki düzeyden geçişi gösterilmiyor; metindeki 0x3F80 izi bunu tamamlar."
+  }
+ ],
+ "iyi_calisan": [
+  "4200'ün önce 104'e indirgenmesi ve 34K'ya doğrudan eklenemeyeceği: yanlış yol ile doğru yol yan yana, sayılar doğru. Bitlerle bağı eklenirken örnek değişmesin.",
+  "21 → 117 çevirisi: küçük, eksiksiz ve elle izlenebiliyor; Şekil 1'in sol yarısıyla birebir uyuşuyor.",
+  "Taban ve sınırın iki izi (32896 ile 47KB; 17KB, 19384 ve sınır dışı 4400): kuralı bir örnekle kurup ikincisiyle denetimi gösteriyor.",
+  "16KB'lik sürecin 13KB'sinin boş durması: iç parçalanmayı tanımından önce sayıyla gösteriyor. Aynı süreç sonraki düzenlerde de kullanılırsa üç adım tek örnekte birleşir.",
+  "16KB / 64 bayt örneği: 256 girdi, 16 sayfaya karşı 3, 1024'e karşı 192 bayt. OSTEP ile tutuyor, Şekil 2 onu iyi çiziyor.",
+  "4 MB ve 100 süreçte 400 MB: tablonun neden sorun olduğunu tek satırda gösteriyor.",
+  "On elemanlı dizinin ıska–isabet izi: 3, 4 ve 3 eleman; %70'in nedeni sayılarak bulunuyor. Aynı sayfa ve tamsayı boyuyla 4 × 4 matris karşı örneği buradan doğal olarak devam eder.",
+  "Etkin maliyetin erişim sayısıyla yazılması (isabette 1, ıskada 1 + düzey sayısı) ve 1,03 ile 1,003: kural doğru, okur kendi sayılarıyla yineleyebilir.",
+  "%99,9'un hesap olduğunun, ölçüm olmadığının söylenmesi.",
+  "P1'in 10 numaralı sayfası 100'e, P2'ninki 170'e: TLB'nin süreç değişince neden yanlış cevap vereceğini tek örnekle gösteriyor; süreç başına tablo gerekçesi de aynı örnekten çıkarılabilir.",
+  "İş parçacığı geçişi ile süreç geçişinin TLB üzerinden karşılaştırılması: BOUN 27'deki “ucuz” sözüne somut bir neden veriyor.",
+  "Kapanıştaki varsayım: “adres uzayının tamamı fiziksel belleğe sığıyor”. Yazının sınırını açıkça söylüyor, BOUN 33'ü doğru yerden başlatıyor."
+ ],
+ "ozet_notu": {
+  "cekirdek": [
+   "İlk cümle fikri versin: her program belleğin sıfırdan başladığını ve yalnız kendisine ait olduğunu sanır; bu sanıyı donanım, programın kullandığı her adresi çalışma anında gerçek yerine çevirerek kurar.",
+   "En ucuz çeviri tek bir toplamadır: sürecin başladığı yer her adrese eklenir, adres sürecin alanında değilse erişim durdurulur. Ama süreç tek parça durduğu için 16KB'lik adres uzayının 3KB'si kullanılsa da 16KB'si tutulur; 13KB boş bekler (iç parçalanma).",
+   "Kodu, heap'i ve yığını ayrı yerlere koymak (bölütleme) bu boşluğu kurtarır. Parçalar farklı boyda olduğu için bu kez bellekte farklı boyda delikler kalır; toplam boş yer yeterken bitişik yer bulunamaz (dış parçalanma).",
+   "Sayfalama iki tarafı da aynı boyda parçalara böler: her sayfa her boş çerçeveye uyar, seçim derdi biter. Karşılığında hangi sayfanın hangi çerçevede durduğunu yazan bir tablo gerekir. Her sürecin kendi 0 numaralı sayfası olduğu için tablo süreç başınadır.",
+   "Adresin üst bitleri sayfa numarasıdır ve tablodan çerçeve numarasına çevrilir; alt bitler sayfanın kaçıncı baytı olduğudur ve aynen kalır, çünkü sayfa ile çerçeve aynı boydadır. Kullanılmayan sayfa geçersiz işaretlenir; ona erişmek işletim sistemini devreye sokar. Süreç tablosunda yazmayan bir çerçeveye ulaşamaz: koruma da buradan gelir.",
+   "Birinci bedel yer: 32 bit adres, 4KB sayfa ve 4 baytlık girdiyle süreç başına 4MB, çoğu “geçersiz” diyen satırlar. Tablo da sayfa boyunda parçalara bölünür, hiç geçerli satırı olmayan parça ayrılmaz; küçük örnekte 1024 bayt 192'ye iner. Karşılığında çeviri düzey sayısı kadar okuma ister.",
+   "İkinci bedel zaman: tablo bellekte olduğu için üç düzeyde her veri erişimi dört erişim olur. TLB son çevirileri işlemcide saklar. Programlar aynı sayfaya art arda dokunduğu için çoğu çeviri orada bulunur; yüzde 99 isabette ortalama 1,03 erişime iner.",
+   "TLB'deki çeviri yalnız bir süreç için doğrudur. Süreç değişince ya boşaltılır ya da her girdi sürecin numarasını taşır; aynı sürecin iş parçacıkları arasında geçerken gerekmez."
+  ],
+  "ornek": "Tek örnek yazının 16KB'lik süreci olsun: kod, heap ve yığın 1KB. Tek parça yerleştirilince 16KB tutar; üç bölütte 3KB tutar ama her biri kendine yetecek bitişik bir boşluk arar; 1KB'lik sayfalarla yine 3KB tutar ve hangi çerçeveye düştüğü önemsizdir. Bir süreç üç adımın neyi çözüp neyi getirdiğini birlikte gösterir. Çevirinin kendisi için tek cümle: 16 baytlık sayfada 21, 1. sayfanın 5. baytıdır; sayfa 7. çerçevedeyse 7 × 16 + 5 = 117. 1KB'lik sayfa hesabı bugün tam metinde yok; özete girmeden önce oraya eklenmeli.",
+  "sinir": "Kazanç iki koşula dayanır. Program kısa sürede TLB'nin tuttuğundan çok sayfaya dokunursa (1024 × 1024 tamsayılık matrisi sütun sütun gezmek) her erişim ıskadır ve üç düzeyde dört erişim eder. Kullanılan sayfalar adres uzayına serpilmişse çok düzeyli tablo yer kazandırmaz; küçük örnekte 16 yerine 17 sayfa tutar. İç parçalanma da bitmez, her bölgenin son sayfası yarım kalabilir. Bütün bunlar adres uzayının belleğe sığdığını varsayar. Matris ve 17 sayfa tam metne eklenmeden özete girmesin.",
+  "sonrakine_birak": "Adres uzayı belleğe sığmazsa ne olacağı: bulunma biti, sayfa hatası, sayfanın diskten getirilmesi ve hangi sayfanın çıkarılacağı (BOUN 33). Önbelleklerin iç düzeni ve 2MB'lik sayfanın kapsama hesabı (BOUN 37). Kopyalarken yazma (BOUN 38)."
+ },
+ "engeller": [
+  "Silberschatz, Galvin ve Gagne'nin kitap metni açık değil. İçindekiler tablosu (9. ve 10. baskı), resmî slaytlar ve alıştırma çözümleri okundu; bulgular bunlara dayanıyor.",
+  "Sınav sayfasının bağlandığı CMPE322 izlencesi (2026/2027-1) TASLAK durumunda; dokuzuncu baskı bilgisi değişebilir.",
+  "Bölüm yazılı sınav için örnek soru yayımlamıyor. Önerilen alıştırmalar konunun ders kitabındaki biçiminden çıkarıldı, sınav tahmini değil.",
+  "Gerçek donanımda TLB ıskası ya da matris gezme süresi ölçülmedi. İsabet oranları LRU'lu, tam çağrışımlı bir benzetimden; işlemci sayıları üretici belgelerinden. Yazıya süre olarak girecekse ölçülmeli.",
+  "AMD'nin en iyileme kılavuzu okunmadı (yalnız sıkıştırılmış arşiv olarak veriliyor); TLB boyutları Arm ve Intel belgelerinden."
+ ]
+}
