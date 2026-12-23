@@ -37,9 +37,29 @@
 - [2026-11-09] Kaydırma çubuğu işinde kullanıcı "görev bitince her şeyi main'e pushla" dedi ("uygun uzak branch" ifadesini main olarak netleştirdi): doğrulama bitmeden push yok, iş dalda yapılır ve sonunda main'e (ileri sarma) alınıp `origin/main`'e push edilir; push production deploy tetikler. Yalnız bu göreve ait dosyalar commit'lenir.
 - [2026-11-03] Sayfa çevirme düzeltmesinde kullanıcı "her şey tamamlandığında tüm çalışmayı main'e pushla" dedi: doğrulama bitmeden push yok; "tüm çalışma" commit edilmemiş kayıt satırlarını da (ACIK-KAYNAK.md, .wolf) kapsar. Bu o işe özel bir izindi; sonraki işlerde push/deploy için yeniden açık talimat gerekir.
 - [2026-11-04] Lansman: kullanıcı veri sorumlusunu "Naci Anıl Akman", başvuru kanalını `nacianilakman@gmail.com` olarak verdi (önce yalnız ad, sonra e-postayı ekletti); Vercel ayarlarını (alan adı `anil-lib.vercel.app`, `SITE_URL`, `PUBLIC_LAUNCH`, Deployment Protection, redeploy) kendisi yapıyor, ben kodu gönderip canlıyı doğruluyorum. Vercel'de `PUBLIC_` önekli değişken Secret olamaz, Config seçilmeli.
+- [2026-12-23] Güven Sınırı run 6 sürerken kullanıcı "görev tamamlanınca pushla main'e" dedi: kapılar, yapı ve gerçek render geçmeden
+  commit yok; sonra yalnızca o işin dosyaları commit'lenip PR'sız ve force'suz `main`'e push edildi. İzin o iş içindir.
 
 ## Key Learnings
 
+- [2026-12-23, Güven Sınırı run 6] GitHub changelog'u `blog.github.com/changelog/…`'a taşındı (`github.blog` yönleniyor); OWASP Top 10:2025 sayfaları `top10.owasp.org/2025/…`. Belge gövdesi hâlâ `https://docs.github.com/api/article/body?pathname=/en/<yol>` (Enterprise Cloud: `/en/enterprise-cloud@latest/<yol>`); Git Bash'te `MSYS_NO_PATHCONV=1` ve `curl --ssl-no-revoke` gerekir.
+- [2026-12-23, run 6] Sunucu tarafı Git: `update` kancası uzak deponun güncelleyeceği her ref için bir kez çağrılır, yerel yolla push'ta push edenin makinesinde koşar. `receive.denyNonFastForwards` ve `receive.denyDeletes` kılavuzda "ref" dese de yalnızca `refs/heads/` altını korur; etiket zorla taşınır ve silinir. Etiketi ileri taşımak istemcide `--force` ister, sunucuda ileri sarmadır.
+- [2026-12-23, run 6] Bash `[[ $ref == $hedef ]]` örüntüsünde `*` eğik çizgiyi geçer, `/` saymak da `**/`'yi bozar; GitHub'ın `FNM_PATHNAME` davranışına en yakın yerel karşılık `git for-each-ref`'tir: `release*` `/`'te durur, `release/**/*` alt düzeyleri de bulur. Git `release/**` ile de her düzeye iner, GitHub belgesi bu biçimi anmaz.
+- [2026-12-23, run 6] `gh api -f/-F` parametre verince istek POST'a döner; salt okunur örneklerde `-X GET` yazılır (gh 2.103.0, yerel sahte API ile görüldü).
+- [2026-12-23, run 6] Git 2.50.0–2.56.1'de `gc.reflogExpire` ile `gc.reflogExpireUnreachable` varsayılanları yer değiştirmiş: ulaşılabilir girdiler de 30 günde düşüyor. 2.98.0 düzeltti. Yazı 8'in "90 gün" cümlesi bakım borcu (`docs/seri-guvenlik/ARASTIRMA.md` §29).
+- [2026-12-23, run 6] İzin veren kaynaklar toplanınca en yükseği, kısıtlayan kurallar toplanınca en kısıtlayıcısı kalır; bypass kurala değil ruleset'e yazılır. 11 ve 12 bu çift üstüne kurulu; 13 (token kapsamı) ve 15 (yetkilendirme) aynı cümleyi geri çağırabilir.
+- [2026-12-23, run 6] Uzun okuma ve inceleme ajanları çalışırken yazı dosyalarına dokunulmadı; kapanış defterlerinin metni scratchpad'de "her eski metin tam bir kez eşleşmeli" diyen Python betikleriyle hazırlandı ve önce kuru koşturuldu. İnceleme bitince tek adımda uygulandı.
+- [2026-12-23, run 6] İçerik çalışma anında `process.cwd()/content`'ten okunur; yalıtılmış kopyanın sunucusu o klasörün içinden başlatılmalı (`cmd /c "cd /d <kopya> && node node_modules\next\dist\bin\next start -p …"`), yoksa yeni yazılar 404 döner.
+- [2026-12-23, run 6] Uçtan uca tablo kuralı: 390 px'te en çok dört sütunlu tablo taşmamalı (`tests/e2e/series-reader.spec.ts`); içerik kapısı bunu ölçmez, render provası ölçer. Dört sütunlu tabloda en uzun bölünmez sözcük belirleyici.
+- [2026-12-23, run 6] Etiket push'uyla başlayan iş akışı, dosyayı etiketlenen commit'ten okur (GitHub Docs "Workflows"; `push` olayı). "Bu commit korunan bir dalda mı" denetimi aynı iş akışına bırakılamaz: etiketi açan onu da değiştirebilir. Denetim dağıtımı onaylayanındır; 13 ve 22 buna dayanabilir.
+- [2026-12-23, run 6] Tablo hücresindeki satır içi `kod` her harften bölünebilir, düz sözcük bölünmez: dar ilk sütun `inceleme` adını masaüstünde bile ortasından böldü. Adla açıklamayı aynı hücrede birleştirip üç sütuna inmek çözdü. `render/tablo-yakin.mjs` bölünen sözcükleri listeler, `render/tablo-dene.mjs` aday tabloyu yeniden yapı almadan ölçer (YOL-HARITASI #62).
+- [2026-12-23, run 6] Uçtan uca testler çalışan `next start` sunucusuna karşı da koşar: kopyada `PLAYWRIGHT_PORT=3217 node node_modules/@playwright/test/cli.js test tests/e2e/<dosya> --output <ayrı klasör>`; `reuseExistingServer` sunucuyu yeniden kullanır. Dört dosya dört ayrı süreçte 45 saniyede bitti (49 test).
+- [2026-12-23] `.wolf/anatomy.md`'nin kendiliğinden boşalmasının nedeni bulundu (bug-419): `core.autocrlf=true` dosyayı checkout'ta CRLF yapıyor, kancanın `parseAnatomy` düzenli ifadesi `tok)` ile biten satır arıyor ve `\r` yüzünden hiçbir girdiyi tanımıyor; sonraki Write bölüm başlıklarını bırakıp girdileri siliyor (denendi: LF 16 girdi, CRLF 0). Kalıcı çözüm `.gitattributes`'ta bu dosyaya `eol=lf` olur; uygulanmadı.
+- [2026-12-23] **BOUN serisinin resmî dayanağı değişti (bakım yapılmadı, yalnız saptandı):** bölümün M.Sc. sayfası 2026-12-15te
+  (`bouncmpe/bouncmpe.github.io` #236) ön değerlendirme ve "Scientific Interview" bölümlerini kaldırıp zorunlu yazılı bilim sınavı koydu:
+  12 soru (3 programlamaya giriş [zorunlu], 3 lineer cebir + olasılık/istatistik, 6 veri yapıları-algoritmalar/OS/dijital tasarım/ayrık),
+  3 zorunlu + 3 diğer = 6 soru çözülür. PhD: yazılıyı geçen sözlüye girer. Makale 1, 40, 41 ve ARASTIRMA §1 eski; lineer cebir ve dijital
+  tasarım için makale yok (yeni başlık kullanıcı kararı). Aynı gün: AI borcu (i) Min-p eleştirisi TMLR listesinde (Kasım 2026); (f) NeurIPS 2026 kitabı hâlâ 404.
 - [2026-11-13] **AI bakım run'ı 8 — yalnız durum taraması:** TRIGGER'dan başka talimat yokken run olgu denetimi açmadı;
   §4'ün üç katmanını (kabul listeleri, bütün DOI'lerde Crossref `updated-by`, bütün bağlantılar) yeniledi, borçları denedi,
   kapıları koştu — ana oturumda, ajansız, `docs/seri/BAKIM-RUN8.md` ile. Farklı hostlardaki taramalar (bağlantı, OpenAlex,
@@ -1141,7 +1161,7 @@ ode_modules`, sonra kopyayi sil.
 - [2026-10-21] Plan yeniden numaralandığında bütün defterlerde numaralı göndermeyi grep'le (ARASTIRMA §5 eski numaralarla kalmıştı). Yayımlanmış yazıların terimini koru: release = "sürüm", deploy = "dağıtım"; "yayın" release karşılığı olarak girmez.
 - [2026-10-21, Güven Sınırı run 2] Bir yazıda terim seçerken yalnız o yazıya bakma: yazı 3 "depo"yu nesne deposu anlamında kullanmıştı, yazı 4 ve Git hattı aynı sözcüğü kod deposu için kullanıyor. Seçmeden önce terim defterini ve sonraki fazların planlanan terimlerini grep'le; Güven Sınırı'nda "depo" yalnız kod deposudur (karar #24), nesne depolaması "nesne deposu/depolama".
 - [2026-10-21, run 2] SVG'de bir etiketi içinden ok geçen bir sınır kutusunun içine ya da bir okun sınırı kestiği aralığa koyma (iki şekilde oldu); repo denetleyicisi çizgi-metin kesişmesini görmez. Etiketi okların koridorunun dışına al ve `figs.mjs` ile ölç.
-- [2026-10-21, run 2] İndirilen `.d.ts` kaynaklarını `artifacts/` altında `.ts` uzantısıyla bırakma: tsconfig `**/*.ts` artifacts'ı kapsar. `.d.ts.txt` olarak sakla.
+- [2026-10-21, run 2] İndirilen `.d.ts` kaynaklarını `artifacts/` altında `.ts` uzantısıyla bırakma: tsconfig `**/*.ts` artifacts'ı kapsar. `.d.ts.txt` olarak sakla. [2026-12-23, run 6'da yineledi] `artifacts/` altına klonlanan bir belge deposu da typecheck'i kırdı (16 yabancı hata): üçüncü taraf depo scratchpad'e klonlanır.
 
 - [2026-10-26, run 5] Birleştirme kuyruğunun testi geçen grup commit'ini hedef dala aynı kimlikle taşıdığını yazma: GitHub Docs bunu söylemiyor ("merged in to the target branch"). Deneyde kuyruk grubunu gerçek birleştirmeyle aynı mesaj/tarihle kurarsan kimlikler eşit çıkar ve bu yanlış izlenimi verir; ayrı mesaj kullan.
 - [2026-10-26, run 5] Yerel bir "CI klonu"nda PR birleştirmesini canlandırmadan önce yerel `main`'i `origin/main`'e ileri sar: aksi hâlde birleştirme eski `main`'in üstüne yapılır ve grafik yanlış çıkar.
@@ -1157,8 +1177,18 @@ ode_modules`, sonra kopyayi sil.
 - [2026-10-26, AI bakım run 3] Kabul taramasında NeurIPS 2026 JSON dökümüne güvenme: döküm eksik (Persona Vectors yok), Downloads/2026 listesi ve poster sayfası tam. Crossref'te "SuperIntelligence – Robotics – Safety & Alignment" (10.70777) adına görünen ön baskılar yeniden yayım dergisidir, hakem kanıtı sayılmaz. Meta Llama belgeleri `dev.meta.ai`'ye taşındı; eski llama.com adreslerinin yönlendirmesi alt çizgiyi tireye çevirip 404 verir.
 - [2026-11-03] Bir kaydırmanın durduğuna son scroll olayından beri geçen duvar saati süresiyle karar verme; sabit zaman penceresi de kullanma (bug-1003). Ana iş parçacığı meşgulken ne olay ne kare gelir, kaydırma kompozitörde sürer: sessizlik durma kanıtı değildir. Durmayı çizilen karelerde (rAF'te offset değişmedi mi) ölç.
 - [2026-11-03] Uzun e2e koşusunda "Test timeout of 30000ms exceeded" görünce kodu suçlamadan önce Windows güç olaylarına bak (`Get-WinEvent` System, Kernel-Power 506/507 = Modern Standby giriş/çıkış) ve izdeki eylem saatlerini uyku aralığıyla karşılaştır: 17:00–18:20 uykusu bir mobil sayfalama testini düşürdü. Uzun koşudan önce `request_keep_awake` iste; kapak kapanırsa makine yine uyur.
+- [2026-12-23, Güven Sınırı run 6] `figs.mjs`'in "sorun yok"u kutu genişliği kuralını (karakter × 7,2 + 16, SOZLESME §5) ölçmez; sığan ama dar kutu geçer. Yeni SVG'lerde her etiketi kendi `rect`'ine karşı ayrıca ölç.
+- [2026-12-23, run 6] `check-series-svg.cjs` argümansız yalnızca AI serisini tarar ve `--series` bayrağı yoktur; güvenlik serisi için `node tools/series/check-series-svg.cjs content/series-guvenlik/assets` yaz ve diyagram sayısına bak.
+- [2026-12-23, run 6] "Gerekli kontrol başlamıyor" senaryosunu yazmadan önce iş akışının o PR için hiç koşmadığını doğrula: yalnızca `on: [push]` bırakılan dosya dal push'unda yine koşar ve kontrol yeşile döner; `pull_request` ile `merge_group` silinip `push: branches: [main]` kalmalı.
+- [2026-12-23, run 6] Deney deposunun ilk commit'ine dosya eklemek bütün kimlikleri değiştirir; şekillerdeki ve blok açıklamalarındaki kimlikleri aynı adımda yenile, sonra `alt-esitle.py` ile alt metni eşitle.
 
 ## Decision Log
+
+### Güven Sınırı run 6 (2026-12-23)
+- **Karar — sonradan üretilen yazı inceleme sürerken değişmez.** Düzeltmeler ayrı kopyalarda biriktirildi, son hâl ikinci ve dar bir denetimden
+  geçti; ancak ondan sonra depoya yazıldı (`docs/seri-guvenlik/YOL-HARITASI.md` #54–#62).
+- **Karar — 11 modelle, 12 `update` kancasıyla canlandırıldı.** Gerçek organizasyona bakılmadı; kurallar yerelde koşulabilir hâle geldi.
+- **Karar — "Kendi organizasyonunda" kutusu iki paragraf:** salt okunur denetim ve öneri ayrı paragrafta (11 ve 12'den itibaren).
 
 ### AI bakım run'ı 8 (2026-11-13)
 - **Karar — olgu denetimi açılmadı.** Kullanıcı yalnız TRIGGER'ı çalıştırdı; HANDOFF ikinci turun 1–40 ve 81–118'e açılmasını

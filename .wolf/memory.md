@@ -8314,3 +8314,64 @@ metin–metin ve metin–kutu çakışmalarını tarar.
 | 14:46 | Edited docs/seri/HANDOFF.md | 3→3 lines | ~94 |
 | 14:46 | Edited docs/seri/HANDOFF.md | 2→2 lines | ~45 |
 | 14:46 | Kullanıcı 'Merge and push': origin/main hâlâ b1a6f7e (fetch); kayıtlar main/push durumuna güncellendi; main seri/bakim-run-8'e ileri sarılıp origin/main'e push ediliyor (Vercel üretim dağıtımı); birleşen dal silinecek | git, docs/seri | tamam | ~3k |
+
+## Session: 2026-11-18 08:52
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+
+## Session: 2026-11-18 08:52
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+
+## Session: 2026-12-23 09:32
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+| 09:50 | Seri durumu soruldu: AI 118/118, BOUN 41/41, güvenlik 10/25; dış borç yoklaması BOUN sınav biçimi değişikliğini ve Min-p TMLR kabulünü buldu; içerik değişmedi | .wolf/cerebrum.md | rapor verildi | ~90k |
+
+## Session: 2026-12-23 09:35
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+
+## Session: 2026-12-23 09:40
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+
+## Session: 2026-12-23 09:49
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+
+## Session: 2026-12-23 09:56
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+| 09:58 | Created content/series-guvenlik/articles/organization-governance/organizasyonda-erisim-roller-takimlar-en-az-yetki.md | — | ~4807 |
+
+## Session: 2026-12-23 11:46
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+| 11:50 | Created ../../Users/anil.akman/AppData/Local/Temp/claude/s/186730220467/scratchpad/cek.mjs | — | ~1338 |
+
+## Session: 2026-12-23 11:56
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+| 11:59 | Created ../anil-lib-ozet/docs/superpowers/specs/2026-12-23-ozet-ve-tam-metin-okuma-design.md | — | ~1799 |
+| 12:00 | Created ../anil-lib-ozet/src/lib/content/series-tools.test.ts | — | ~4795 |
+| 12:01 | Created ../anil-lib-ozet/tools/series/ortak.cjs | — | ~1863 |
+| 12:01 | Created ../anil-lib-ozet/tools/series/ozet.cjs | — | ~2593 |
+| 12:01 | Created ../anil-lib-ozet/tools/series/check-series-ozet.cjs | — | ~659 |
+| 12:02 | Created ../anil-lib-ozet/tools/series/ozet-onayla.cjs | — | ~774 |
+| 12:03 | Güven Sınırı run 6: yazı 11 (3.186 kelime) ve 12 (3.599 kelime) yazıldı, iki turlu inceleme, kapılar, yapı ve gerçek render; HANDOFF, YOL-HARITASI #54–#62, ARASTIRMA §25–§29 | content/series-guvenlik, docs/seri-guvenlik, .wolf | kapılar, 967 birim testi, 49 uçtan uca test, yapı ve 117 render ölçümü temiz | ~3M |
+
+## Session: 2026-12-23 12:03
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+| 12:05 | Created ../anil-lib-ozet/docs/seri-ortak/STANDART.md | — | ~3461 |

@@ -7011,8 +7011,8 @@
       "timestamp": "2026-09-10T10:25:00Z",
       "error_message": ".wolf/anatomy.md kendiliğinden boşaldı: başlık \"Files: 335 tracked\" iken \"Files: 2 tracked\", sonra \"Files: 1 tracked\" oldu ve bütün dosya listeleri (337 satır) silindi",
       "file": ".wolf/anatomy.md",
-      "root_cause": "OpenWolf'un otomatik tarayıcısı oturum sırasında iki kez yeniden tarayıp dosyayı baştan yazdı; taramada yalnızca 1–2 dosya bulduğu için bütün bölümler boş kaldı. Tarama kapsamının neden daraldığı belirsiz; dosya `Auto-maintained by OpenWolf` başlığı taşıyor, yani yazan taraf hook.",
-      "fix": "`git checkout -- .wolf/anatomy.md` ile commit edilmiş sürüm geri alındı ve Batch 21'in dört makalesi ile dört varlık klasörü dosyanın kendi madde biçiminde (+28 satır, silme yok) eklendi. Restore ikinci denemede kalıcı oldu. Uyarı: bu dosya değiştirildikten sonra `git diff --stat .wolf/anatomy.md` ile kontrol et; büyük bir silme görünüyorsa hook yeniden yazmıştır.",
+      "root_cause": "OpenWolf'un otomatik tarayıcısı oturum sırasında iki kez yeniden tarayıp dosyayı baştan yazdı; taramada yalnızca 1–2 dosya bulduğu için bütün bölümler boş kaldı. Tarama kapsamının neden daraldığı belirsiz; dosya `Auto-maintained by OpenWolf` başlığı taşıyor, yani yazan taraf hook. Neden 2026-12-23'te bulundu: `core.autocrlf=true` dosyayı checkout'ta CRLF yapıyor; kancanın `parseAnatomy` ifadesi satır sonundaki `\\r` yüzünden hiçbir girdiyi tanımıyor ve sonraki yazma bölüm başlıklarını bırakıp girdileri siliyor (denendi: LF 16 girdi, CRLF 0).",
+      "fix": "`git checkout -- .wolf/anatomy.md` ile commit edilmiş sürüm geri alındı ve Batch 21'in dört makalesi ile dört varlık klasörü dosyanın kendi madde biçiminde (+28 satır, silme yok) eklendi. Restore ikinci denemede kalıcı oldu. Uyarı: bu dosya değiştirildikten sonra `git diff --stat .wolf/anatomy.md` ile kontrol et; büyük bir silme görünüyorsa hook yeniden yazmıştır. 2026-12-23: düşen dört depo girdisi geri kondu. Kalıcı çözüm `.gitattributes`'ta `.wolf/anatomy.md text eol=lf`; uygulanmadı.",
       "tags": [
         "openwolf",
         "anatomy",
@@ -7020,8 +7020,8 @@
         "veri-kaybi"
       ],
       "related_bugs": [],
-      "occurrences": 2,
-      "last_seen": "2026-09-10T10:25:00Z"
+      "occurrences": 3,
+      "last_seen": "2026-12-23T08:36:00.000Z"
     },
     {
       "id": "bug-420",
@@ -13939,15 +13939,15 @@
       "error_message": "artifacts/ altına indirilen libxmljs2 index.d.ts typecheck kapsamına giriyordu",
       "file": "artifacts/guvenlik-run2/src/libxmljs2-index.d.ts",
       "root_cause": "tsconfig include '**/*.ts' artifacts'ı dışlamıyor; kaynak olarak indirilen .d.ts derlenebilir dosya sayılıyor.",
-      "fix": "Dosya .d.ts.txt olarak yeniden adlandırıldı; indirilen kaynak tipleri .txt uzantısıyla saklanır.",
+      "fix": "Dosya .d.ts.txt olarak yeniden adlandırıldı; indirilen kaynak tipleri .txt uzantısıyla saklanır. 2026-12-23'te `artifacts/` altına klonlanan bir belge deposuyla yineledi (16 hata); klon depo dışına taşındı.",
       "tags": [
         "typecheck",
         "artifacts",
         "tsconfig"
       ],
       "related_bugs": [],
-      "occurrences": 1,
-      "last_seen": "2026-10-21T11:23:32.874Z"
+      "occurrences": 2,
+      "last_seen": "2026-12-23T08:36:00.000Z"
     },
     {
       "id": "bug-844",
@@ -17357,6 +17357,108 @@
       "related_bugs": [],
       "occurrences": 2,
       "last_seen": "2026-11-13T11:46:08.425Z"
+    },
+    {
+      "id": "bug-1048",
+      "timestamp": "2026-12-23T08:36:00.000Z",
+      "error_message": "Render provasında yeni iki güvenlik yazısı 404 döndü",
+      "file": "scratchpad/… (yalıtılmış kopyanın sunucusu)",
+      "root_cause": "`next start <kopya>` gerçek depodan başlatıldı; içerik çalışma anında `process.cwd()/content`'ten okunuyor, orada yeni yazılar katalogda yoktu",
+      "fix": "launch.json girdisi `cmd /c \"cd /d <kopya> && node node_modules\\next\\dist\\bin\\next start -p 3217\"` oldu; sunucunun çalışma klasörü kopya",
+      "tags": [
+        "render",
+        "next-start",
+        "cwd",
+        "guvenlik-run6"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-12-23T08:36:00.000Z"
+    },
+    {
+      "id": "bug-1049",
+      "timestamp": "2026-12-23T08:36:00.000Z",
+      "error_message": "`check-series-svg.cjs` yeni güvenlik şekillerini hiç taramadan temiz dedi (346 diyagram)",
+      "file": "tools/series/check-series-svg.cjs",
+      "root_cause": "Betik argümansız yalnızca AI serisinin assets klasörünü tarıyor; `--series` bayrağı yok",
+      "fix": "`node tools/series/check-series-svg.cjs content/series-guvenlik/assets` ile çalıştırıldı; diyagram sayısı (23) kontrol edildi",
+      "tags": [
+        "svg",
+        "kapi",
+        "kapsam",
+        "guvenlik-run6"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-12-23T08:36:00.000Z"
+    },
+    {
+      "id": "bug-1050",
+      "timestamp": "2026-12-23T08:36:00.000Z",
+      "error_message": "12'nin dört sütunlu iki tablosu 390 px'te 24, sonra 5 px taştı",
+      "file": "content/series-guvenlik/articles/organization-governance/kurali-platforma-yazmak-ruleset-dal-korumasi-bypass.md",
+      "root_cause": "En uzun bölünmez sözcükler (\"okuyabilen\", \"görünmeyebilir\", \"sorumluları,\") sütunları genişletiyor; içerik kapısı bunu ölçmüyor, e2e `series-reader.spec.ts` ölçüyor",
+      "fix": "Hücreler kısa sözcüklerle yazıldı; `render/dar-tablo.mjs` ve `paged.mjs` ile 390 px'te 0 px",
+      "tags": [
+        "tablo",
+        "telefon",
+        "e2e",
+        "guvenlik-run6"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-12-23T08:36:00.000Z"
+    },
+    {
+      "id": "bug-1051",
+      "timestamp": "2026-12-23T08:36:00.000Z",
+      "error_message": "Deney kancası `release/**/*` örüntüsünü tanımıyor, sürüm dalına push'u sessizce kabul ediyordu",
+      "file": "content/series-guvenlik/articles/organization-governance/kurali-platforma-yazmak-ruleset-dal-korumasi-bypass.md",
+      "root_cause": "`*`'ın `/`'ü geçmemesi iki tarafın eğik çizgi sayısı karşılaştırılarak taklit edilmişti; `**/` tek düzeye sabitleniyordu",
+      "fix": "Eşleştirme `git for-each-ref \"$hedef\" | grep -qxF \"$ref\"` ile Git'e bırakıldı; PR modu, boş kural dosyası ve kesik son satır da ayrıca denendi",
+      "tags": [
+        "bash",
+        "fnmatch",
+        "kanca",
+        "guvenlik-run6"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-12-23T08:36:00.000Z"
+    },
+    {
+      "id": "bug-1052",
+      "timestamp": "2026-12-23T08:36:00.000Z",
+      "error_message": "12'nin politika tablosunda `inceleme` masaüstünde bile ortasından bölündü; 11'in erişim listesinde telefonda bütün hesap adları bölündü",
+      "file": "content/series-guvenlik/articles/organization-governance/",
+      "root_cause": "Satır içi kod her harften bölünebilir; dört ve beş sütunlu tabloda ilk sütun kod adından dar kaldı. Taşma ölçümü bunu görmüyor, çünkü tablo taşmıyor",
+      "fix": "İki tablo da üç sütuna indi (ad ve açıklama aynı hücrede); `tablo-yakin.mjs` ile 375, 390, 768 ve 1280 px'te bölünen sözcük 0",
+      "tags": [
+        "tablo",
+        "kod",
+        "render",
+        "guvenlik-run6"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-12-23T08:36:00.000Z"
+    },
+    {
+      "id": "bug-1053",
+      "timestamp": "2026-12-23T08:36:00.000Z",
+      "error_message": "Yazı 12 taslağı, etiketin gösterdiği commit'i \"dağıtım hattının ayrıca denetlediğini\" yazıyordu",
+      "file": "content/series-guvenlik/articles/organization-governance/kurali-platforma-yazmak-ruleset-dal-korumasi-bypass.md",
+      "root_cause": "Etiket push'uyla başlayan iş akışı, dosyayı etiketlenen commit'ten okur; etiketi açan hesap denetimi de değiştirebilir",
+      "fix": "Metin denetimi dağıtımı onaylayana bıraktı ve GitHub Docs \"Workflows\" künyeye eklendi",
+      "tags": [
+        "icerik",
+        "github-actions",
+        "etiket",
+        "guvenlik-run6"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-12-23T08:36:00.000Z"
     }
   ]
 }

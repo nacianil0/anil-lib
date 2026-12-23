@@ -1,7 +1,7 @@
 # anatomy.md
 
-> Auto-maintained by OpenWolf. Last scanned: 2026-11-13T11:46:10.115Z
-> Files: 16 tracked | Anatomy hits: 0 | Misses: 0
+> Auto-maintained by OpenWolf. Last scanned: 2026-12-23T09:05:45.399Z
+> Files: 14 tracked | Anatomy hits: 0 | Misses: 0
 
 ## ../../Users/ANIL~1.AKM/AppData/Local/Temp/claude/77e06880bb6399e5/1dc4b465-f7a1-4d6e-9080-2c163e8e71f5/scratchpad/review/
 
@@ -143,21 +143,32 @@
 
 ## ../../Users/ANIL~1.AKM/AppData/Local/Temp/claude/f5662fe50e5ac8e1/d48c0b82-efe2-4d08-8e8e-a7bedea0eff5/scratchpad/
 
-- `buglog8.py` — Append run 8's bug entries to .wolf/buglog.json. Round-trip checked; keeps the file's newline style. (~1056 tok)
-- `crb8.py` — Run 8: Crossref bibliographic search for the not-peer-reviewed works OpenAlex did not answer (oa8.js (~664 tok)
-- `debts8.py` — Run 8 / P1: retry open debts (f) Persona Vectors @ NeurIPS 2026 proceedings, (i) Min-p critique @ TM (~812 tok)
-- `handoff8_section.md` — Bakım run'ı 8 (2026-11-13) — kararlar #308–#313 (~563 tok)
-- `lc8.py` — /*.md", recursive=True)): (~1913 tok)
-- `lc8report.py` — Summarise lc8.jsonl: every row that is not a plain 2xx/3xx (or is a soft 404), grouped by host, plus (~866 tok)
-- `memrow8.txt` (~347 tok)
-- `oa8.py` — Run 8: OpenAlex title search for every not-peer-reviewed work (older-than-12-months first). Anonymou (~723 tok)
-- `regions8.mjs` — Run 8: are overflowing tables/code blocks on series pages marked as keyboard-scrollable regions? (~416 tok)
-- `s2_8.py` — Run 8: Semantic Scholar paper/batch for the arXiv ids of not-peer-reviewed works (first-pass filter (~778 tok)
-- `spec8.json` (~185 tok)
-- `yh8_draft.md` (~1600 tok)
+
+## ../../Users/anil.akman/AppData/Local/Temp/claude/s/186730220467/scratchpad/
+
+- `cek.mjs` — Gerçek sayfaların görüntüsünü ve ölçülen tipografi değerlerini alır. (~1338 tok)
 
 ## ../anil-lib-bakim3-render/bakim3-render/
 
+
+## ../anil-lib-ozet/docs/seri-ortak/
+
+- `STANDART.md` — Öğretici özet ve tam metin: serilerin ortak standardı (~3244 tok)
+
+## ../anil-lib-ozet/docs/superpowers/specs/
+
+- `2026-12-23-ozet-ve-tam-metin-okuma-design.md` — Özet ve Tam metin: iki görünümlü okuma — tasarım (~1686 tok)
+
+## ../anil-lib-ozet/src/lib/content/
+
+- `series-tools.test.ts` — Seri araçları gerçek komut olarak, geçici bir depo kökünde (`--kok`) koşar: denetimin (~4795 tok)
+
+## ../anil-lib-ozet/tools/series/
+
+- `check-series-ozet.cjs` — Öğretici özet denetimi (docs/seri-ortak/STANDART.md): katalogdaki her yazının tek, kendine (~659 tok)
+- `ortak.cjs` — Seri araçlarının paylaştığı kısımlar: seri klasörleri, depo kökü, frontmatter ve hash. (~1863 tok)
+- `ozet-onayla.cjs` — Yeniden okunan özeti tam metnin bugünkü hâline bağlar: `source_hash` ve `approved_at` (~774 tok)
+- `ozet.cjs` — Öğretici özet kuralları (docs/seri-ortak/STANDART.md "Özet dosyası"). Denetim, onay ve (~2593 tok)
 
 ## ../anil-lib-ux/artifacts/ux/
 
@@ -842,6 +853,11 @@
 
 ## content/series-guvenlik/articles/design-and-configuration/
 
+
+## content/series-guvenlik/articles/organization-governance/
+
+- `kurali-platforma-yazmak-ruleset-dal-korumasi-bypass.md` — Yazı 12: ruleset, bypass, örüntü, kural değişikliğinin izi; `update` kancalı deney (~15400 tok)
+- `organizasyonda-erisim-roller-takimlar-en-az-yetki.md` — Yazı 11: erişim kaynakları, temel yetki, dış katkıcı, 2FA; `erisim.ts` modeli (~13400 tok)
 
 ## content/series-guvenlik/articles/owasp-and-verification/
 
