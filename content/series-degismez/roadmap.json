@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "seriesTitle": "Değişmez: Arıza, Eşzamanlılık ve Değişim Altında Doğru Kalmak",
+  "seriesSubtitle": "Parçaları bozulan, geciken, yinelenen ve sürümü değişen sistemlerde hangi sözün tutulabileceğini, neye mal olduğunu ve nasıl kanıtlandığını kuran bir seri.",
+  "phases": [
+    {
+      "id": "faz-01",
+      "title": "Söz ve Durum",
+      "description": "Bir sistemin ne zaman \"doğru\" sayılacağını tek cümleyle yazar, \"kaydedildi\" sözünün hangi arızaya dayandığını söylersin.",
+      "articles": [
+        { "order": 1, "title": "Her Yerde Kontrol Vardı, Bütçe Yine Aşıldı: Hata Hangi Satırda?", "status": "planlandi" },
+        { "order": 2, "title": "Elektrik Tam Ortada Gitti: \"Ya Hep ya Hiç\" Nasıl Yapılır?", "status": "planlandi" },
+        { "order": 3, "title": "\"Kaydedildi\" Dedin, Kayıt Yok: Kim Yalan Söyledi?", "status": "planlandi" }
+      ]
+    },
+    {
+      "id": "faz-02",
+      "title": "Aynı Anda",
+      "description": "İki işin iç içe geçebileceği sıraları yazar, kuralı bozan sırayı bulur ve onu engelleyen en ucuz ayarı seçersin.",
+      "articles": [
+        { "order": 4, "title": "İki İş Parçacığı Biner Kez Artırdı: Sayaç En Az Kaç Gösterir?", "status": "planlandi" },
+        { "order": 5, "title": "İki Onay Aynı Anda Geldi: Transaction Neye Karşı Korur?", "status": "planlandi" },
+        { "order": 6, "title": "Herkes Doğru Fotoğrafa Baktı, Nöbette Kimse Kalmadı", "status": "planlandi" },
+        { "order": 7, "title": "Kilitleyip Beklemek mi, Deneyip Geri Almak mı?", "status": "planlandi" },
+        { "order": 8, "title": "Önce Yazdın, Sonra Haber Verdin: Haber Önce Varabilir mi?", "status": "planlandi" }
+      ]
+    },
+    {
+      "id": "faz-03",
+      "title": "Yarım Kalan İş",
+      "description": "Zaman aşımı, yineleme ve yarım kalma karşısında, bir akışın her adımında neyi bildiğini ve neyi bilmediğini yazarsın.",
+      "articles": [
+        { "order": 9, "title": "Ödeme Zaman Aşımına Uğradı: Para Çekildi mi?", "status": "planlandi" },
+        { "order": 10, "title": "Aynı İsteği Yeniden Göndermek Ne Zaman Güvenlidir?", "status": "planlandi" },
+        { "order": 11, "title": "Önce Veritabanı mı, Önce Mesaj mı?", "status": "planlandi" },
+        { "order": 12, "title": "İptal Siparişten Önce Geldi: Sırayı Saatler Söyler mi?", "status": "planlandi" },
+        { "order": 13, "title": "Kargo Reddetti, Ödeme Çoktan Geçti: Geri Al Düğmesi Nerede?", "status": "planlandi" }
+      ]
+    },
+    {
+      "id": "faz-04",
+      "title": "Birden Çok Yer",
+      "description": "Kopyalar ayrıştığında hangisinin haklı sayılacağını ve bunun bedelini tasarımdan okur, eşgüdüme gerçekten gerek olup olmadığını söylersin.",
+      "articles": [
+        { "order": 14, "title": "Yedeğe Geçtik, Son Beş Saniye Yok: Yedek Ne Zaman Yedektir?", "status": "planlandi" },
+        { "order": 15, "title": "Eski Lider Uyandı, Kilidi Hâlâ Kendisinde Sanıyor: Onu Kim Durdurur?", "status": "planlandi" },
+        { "order": 16, "title": "Dört Sunucu Üçten Dayanıklı mı?", "status": "planlandi" },
+        { "order": 17, "title": "Bağlantı Koptu, Kasada Müşteri Var: Satmalı mısın?", "status": "planlandi" },
+        { "order": 18, "title": "Hangi Kurallar Konuşmadan Korunabilir?", "status": "planlandi" },
+        { "order": 19, "title": "Birbirine Güvenmeyen Beş Şirket Aynı Deftere Yazabilir mi?", "status": "planlandi" }
+      ]
+    },
+    {
+      "id": "faz-05",
+      "title": "Değişim",
+      "description": "Yaşayan bir sistemi verdiği sözleri bozmadan değiştirir, bir sınırın nereden geçmesi gerektiğini değişmezden çıkarırsın.",
+      "articles": [
+        { "order": 20, "title": "Üç Aydır Yanlış Hesaplamışız: Geçmişi Silmeden Nasıl Düzeltirsin?", "status": "planlandi" },
+        { "order": 21, "title": "Kolonun Adını Kesintisiz Değiştirmek Kaç Dağıtım İster?", "status": "planlandi" },
+        { "order": 22, "title": "Belgede Yazmıyordu, Üç Entegrasyon Bozuldu: Söz Vermiş miydin?", "status": "planlandi" },
+        { "order": 23, "title": "Sipariş ile Stok Ayrı Servis Olmalı mı?", "status": "planlandi" },
+        { "order": 24, "title": "Her Parça %99,9 Ayakta: Bütün Neden Daha Sık Çöküyor?", "status": "planlandi" }
+      ]
+    },
+    {
+      "id": "faz-06",
+      "title": "Kanıt ve Yarın",
+      "description": "Bir sözün tutulduğuna dair hangi kanıtın neyi gösterdiğini söyler, kodu kimin yazdığından bağımsız bir denetim kurarsın.",
+      "articles": [
+        { "order": 25, "title": "Kapsam %100, Testler Yeşil: Hata Nerede Saklanıyor?", "status": "planlandi" },
+        { "order": 26, "title": "Milyonda Bir Görülen Hatayı Bugün Bulabilir misin?", "status": "planlandi" },
+        { "order": 27, "title": "Üç Ajan Yazdı, İkisi Aynı Cevabı Verdi: Çoğunluk Haklı mı?", "status": "planlandi" },
+        { "order": 28, "title": "Doğruluğu Kanıtlanmış Programda Hata Bulunabilir mi?", "status": "planlandi" },
+        { "order": 29, "title": "Varsayımlar Değişince Hangi Söz Ayakta Kalır?", "status": "planlandi" }
+      ]
+    },
+    {
+      "id": "faz-07",
+      "title": "Sınav",
+      "description": "İlk kez gördüğün bir süreçte, ipucu olmadan kuralı yazar, bozar ve korursun.",
+      "articles": [
+        { "order": 30, "title": "Sınav: Hiç Görmediğin Bir Süreçte Sözü Korumak", "status": "planlandi" }
+      ]
+    }
+  ]
+}

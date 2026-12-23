@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "seriesTitle": "Kanıt Yükü: Bir Teknoloji İddiasını Sınamak ve Seçmek",
+  "seriesSubtitle": "Bir iddiayı neyin taşıdığını (ispat, varsayım, ölçüm, bahis) ayırıp alternatifler arasında başkasının denetleyebileceği bir karar yazmayı öğreten seri.",
+  "phases": [
+    {
+      "id": "faz-01",
+      "title": "İspatın Taşıdığı İddialar",
+      "description": "Bir iddianın denemeden reddedilip reddedilemeyeceğini söyler, sınırın bilgiden mi, hesaplanabilirlikten mi, büyümeden mi geldiğini ayırırsın.",
+      "articles": [
+        { "order": 1, "title": "Her Dosyayı Küçülten Program: Denemeye Değer mi?", "status": "planlandi" },
+        { "order": 2, "title": "Bir Dosya Ne Kadar Küçülebilir?", "status": "planlandi" },
+        { "order": 3, "title": "Üç Kopya mı, On Artı Dört Parça mı Daha Güvenli?", "status": "planlandi" },
+        { "order": 4, "title": "Bütün Hataları Bulan Araç Yapılabilir mi?", "status": "planlandi" },
+        { "order": 5, "title": "Bin Kat Hızlı Bilgisayar Nöbet Çizelgesini Kaç Kişi Büyütür?", "status": "planlandi" },
+        { "order": 6, "title": "Zor Denen Problem Her Sabah Çözülüyor: Teori mi Yanlış?", "status": "planlandi" }
+      ]
+    },
+    {
+      "id": "faz-02",
+      "title": "Varsayımın Taşıdığı İddialar",
+      "description": "Bir garantinin hangi varsayıma yaslandığını bulur, varsayım çökünce neyin çökeceğini ve geçişin ne zaman başlaması gerektiğini hesaplarsın.",
+      "articles": [
+        { "order": 7, "title": "Bir Milyar Kişi Birkaç Kilobaytla Sayılabilir mi?", "status": "planlandi" },
+        { "order": 8, "title": "Girdiyi Kötü Niyetli Biri Seçerse Garanti Kalır mı?", "status": "planlandi" },
+        { "order": 9, "title": "\"Kırılamaz\" Diyorlar: Bu Sözü Ne Taşıyor?", "status": "planlandi" },
+        { "order": 10, "title": "Herkesin Dinlediği Odada Sır Paylaşılabilir mi?", "status": "planlandi" },
+        { "order": 11, "title": "Göstermeden Kanıtlamak, Görmeden Hesaplamak Mümkün mü?", "status": "planlandi" },
+        { "order": 12, "title": "Kuantum Bilgisayar Bütün Olasılıkları Aynı Anda mı Dener?", "status": "planlandi" },
+        { "order": 13, "title": "Ortada Olmayan Makine İçin Bugün Bir Şey Değiştirmeli misin?", "status": "planlandi" }
+      ]
+    },
+    {
+      "id": "faz-03",
+      "title": "Ölçümün Taşıdığı İddialar",
+      "description": "Bir sayının hangi koşulda ölçüldüğünü sorar, kendi kararına taşınıp taşınmayacağını söylersin.",
+      "articles": [
+        { "order": 14, "title": "İki Veritabanı da Ötekinden Hızlı: Biri Yalan mı Söylüyor?", "status": "planlandi" },
+        { "order": 15, "title": "%10'dan %10,6'ya Çıktı: Gerçek mi, Şans mı?", "status": "planlandi" },
+        { "order": 16, "title": "Aracı Kullanan Ekip Daha Hızlı: Araç mı Hızlandırıyor?", "status": "planlandi" },
+        { "order": 17, "title": "Listenin Birincisi Sende Ortalama Çıktı: Ölçüt Neyi Ölçtü?", "status": "planlandi" },
+        { "order": 18, "title": "%99 Doğru Alarm Çaldı: Ne Kadar İnanmalısın?", "status": "planlandi" },
+        { "order": 19, "title": "Geçen Yıl Doğruydu: Öğrenen Sistem Neye Söz Verir?", "status": "planlandi" },
+        { "order": 20, "title": "Her Adım %95 Doğru: On Adımlı İş Ne Kadar Doğru?", "status": "planlandi" }
+      ]
+    },
+    {
+      "id": "faz-04",
+      "title": "Bahsin Taşıdığı İddialar",
+      "description": "Belirsizlik altında gerekçeli bir seçim yazar, hangi varsayım değişince kararın döneceğini önceden söylersin.",
+      "articles": [
+        { "order": 21, "title": "Bedava Olan Beş Yılda Kaça Mal Olur?", "status": "planlandi" },
+        { "order": 22, "title": "Daha İyi Olan mı, Daha Çok Kullanılan mı?", "status": "planlandi" },
+        { "order": 23, "title": "Araya Koyduğun Katman Neyi Korudu?", "status": "planlandi" },
+        { "order": 24, "title": "Beklemek Ne Zaman Karardır, Ne Zaman Kaçış?", "status": "planlandi" },
+        { "order": 25, "title": "Yükselen Eğri Nerede Durur?", "status": "planlandi" },
+        { "order": 26, "title": "Eskisinden Pahalı ve Küçük: Bunu İlk Kim Alır?", "status": "planlandi" },
+        { "order": 27, "title": "Kötü Sonuç, Kötü Karar mı?", "status": "planlandi" }
+      ]
+    },
+    {
+      "id": "faz-05",
+      "title": "Bütün Sorular Bir Arada",
+      "description": "Bir iddiayı ucuz sorudan pahalı soruya doğru eler, bugünün imkânsızını türüne göre ayırırsın.",
+      "articles": [
+        { "order": 28, "title": "Bir Gram DNA'ya Petabaytlar Sığıyor: Arşivini Taşır mısın?", "status": "planlandi" },
+        { "order": 29, "title": "Bugünün İmkânsızı: Fizik mi, Henüz Bulunmamış Mühendislik mi?", "status": "planlandi" }
+      ]
+    },
+    {
+      "id": "faz-06",
+      "title": "Sınav",
+      "description": "İlk kez duyduğun bir teknoloji hakkında, ipucu olmadan denetlenebilir bir karar yazarsın.",
+      "articles": [
+        { "order": 30, "title": "Sınav: Hiç Duymadığın Bir Teknoloji Hakkında Karar", "status": "planlandi" }
+      ]
+    }
+  ]
+}
