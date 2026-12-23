@@ -10,6 +10,7 @@
 
   <rect x="180" y="10" width="240" height="36" rx="6" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>
   <text x="300" y="34" font-size="16" text-anchor="middle" fill="var(--text)">Girdi vektörü</text>
+  <text x="534" y="34" font-size="14" text-anchor="start" fill="var(--text-muted)">2017'deki sıra</text>
 
   <line x1="300" y1="46" x2="300" y2="74" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#ok-transfor-notr)"/>
 

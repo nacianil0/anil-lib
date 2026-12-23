@@ -130,6 +130,6 @@
   <line x1="535" y1="132" x2="591" y2="132" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#ok-transfor-capraz)"/>
   <text x="564" y="178" font-size="14" text-anchor="middle" fill="var(--text-muted)">İkisi bir arada</text>
 
-  <text x="360" y="270" font-size="14" text-anchor="middle" fill="var(--text)">Blok aynı, ileri beslemeli katman aynı, normalleştirme aynı</text>
-  <text x="360" y="290" font-size="14" text-anchor="middle" fill="var(--accent)">Değişen tek şey maske</text>
+  <text x="360" y="270" font-size="14" text-anchor="middle" fill="var(--text)">İlk iki kolda blok aynı; ayıran, hangi konumun nereye bakabildiği</text>
+  <text x="360" y="290" font-size="14" text-anchor="middle" fill="var(--accent)">Sağdaki kolda iki yığın ve çapraz dikkat var</text>
 </svg>

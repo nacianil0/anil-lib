@@ -30,7 +30,7 @@
       "category": "owasp-and-verification",
       "level": "advanced",
       "readingOrder": 2,
-      "summary": "A10:2025'i bir belge paylaşım servisinin hata yollarında okur: yetki servisi cevap vermediğinde kodun izin dalına düşmesi, iç ayrıntı sızdıran hata yanıtı ve yarım kalan işlem. Üçünü ASVS 5.0.0'ın V16.5 gereksinimlerine, hata enjeksiyonlu negatif testlere ve üretim sinyallerine çevirir; fail-closed kararının erişilebilirlik bedelini ve fail-open'ın hangi koşulda bilinçli bir ürün kararı olabileceğini tartışır.",
+      "summary": "Yetki kararını veren servis zaman aşımına uğradığında kod hangi dala düşer? Bir belge paylaşım servisi üzerinden, hata anındaki davranışın ASVS 5.0.0 gereksinimlerine, bağımlılığı bilerek bozan testlere ve üretimde izlenecek sinyallere nasıl çevrildiğini gösterir.",
       "tags": [
         "a10-2025",
         "fail-closed",
@@ -38,10 +38,12 @@
         "asvs",
         "negatif-test"
       ],
-      "contentHash": "sha256:bd88bc2427fc7ceb626ddfd528ad64d501c57823e4864216291fa70f77bbcf10",
+      "contentHash": "sha256:dce902339ba2044db034c8ec2814eb89e2c86c18b2f2f3244461b4c4c303347e",
       "path": "content/series-guvenlik/articles/owasp-and-verification/hata-yolunda-guvenlik-a10-2025.md",
       "relatedArticleIds": [],
-      "classificationBatch": 0
+      "classificationBatch": 0,
+      "revisedAt": "2026-12-23",
+      "revisionNote": "Hata matrisi politika istemcisini hiç sınamıyordu; artık politika servisini ağın öbür ucundan bozuyor. İlk koddaki ret koşulu ve 'kayıt gecikebilir ama kaybolamaz' sözünün şartı da düzeltildi."
     },
     {
       "articleId": "article_b4fca595-5e96-4fc9-b14f-9180cc4834d1",

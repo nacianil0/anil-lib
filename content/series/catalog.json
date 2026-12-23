@@ -136,7 +136,7 @@
       "category": "models-and-training",
       "level": "beginner",
       "readingOrder": 7,
-      "summary": "Tek bir dikkat işlemini çalışan bir mimariye çeviren adımı kurar: Transformer bloğunun anatomisi, çok başlı dikkat, sırayı dışarıdan veren pozisyon kodlaması ve yinelemeyi atmanın getirdiği paralellik.",
+      "summary": "Dikkat tek başına bir dil modeli etmez. Transformer onu birkaç parçayla üst üste konabilen bir bloğa çevirir; o parçaların neden gerektiğini, kelime sırasının modele nereden geldiğini ve eğitimin neden paralel yürüyebildiğini adım adım kurar.",
       "tags": [
         "transformer",
         "transformer-blogu",
@@ -144,10 +144,12 @@
         "pozisyon-kodlama",
         "paralellik"
       ],
-      "contentHash": "sha256:7f283af673f1bf35270a36099589037887dc6639f70f21a07361f830a8acc02f",
+      "contentHash": "sha256:31c23484e135984766591ee138bc4aa29406c2473e844d3f7947a9be7b3d4303",
       "path": "content/series/articles/models-and-training/transformer-modern-dil-modellerinin-mimarisi.md",
       "relatedArticleIds": [],
-      "classificationBatch": 1
+      "classificationBatch": 1,
+      "revisedAt": "2026-12-23",
+      "revisionNote": "Üç yanlış düzeldi: öz-dikkat kısa dizide daha çok iş yapmaz; blokta ikinci alt-katman, dikkat yalnız ortalama aldığı için gerekir; çeviri kolunu ayıran yalnız maske değildir."
     },
     {
       "articleId": "article_6938db00-d07b-4b21-82ea-31f95a10d443",

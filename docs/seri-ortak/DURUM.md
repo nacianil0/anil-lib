@@ -55,12 +55,12 @@ yazı bitmiş sayılmaz. Kurallar: [STANDART.md](STANDART.md).
 <!-- sayim -->
 | Seri | Toplam | Okunan | Tam metni düzenlenen | Özeti doğrulanan | Biten | Kalan |
 |---|---|---|---|---|---|---|
-| AI | 118 | 2 | 2 | 2 | 2 | 116 |
-| BOUN | 41 | 1 | 1 | 1 | 1 | 40 |
-| GS | 12 | 1 | 1 | 1 | 1 | 11 |
-| **Hepsi** | 171 | 4 | 4 | 4 | 4 | 167 |
+| AI | 118 | 3 | 3 | 3 | 3 | 115 |
+| BOUN | 41 | 2 | 2 | 2 | 2 | 39 |
+| GS | 12 | 2 | 2 | 2 | 2 | 10 |
+| **Hepsi** | 171 | 7 | 7 | 7 | 7 | 164 |
 
-Sıradaki yazı: AI: AI 1 · tahmin-makinesi-yapay-zekaya-ilk-bakis · BOUN: BOUN 2 · onermeler-ve-niceleyiciler-mantigin-dili · GS: GS 1 · owasp-top-10-2025-i-okumak
+Sıradaki yazı: AI: AI 1 · tahmin-makinesi-yapay-zekaya-ilk-bakis · BOUN: BOUN 3 · ispat-teknikleri-dogrudan-celiskiyle-karsi-ornekle · GS: GS 1 · owasp-top-10-2025-i-okumak
 <!-- /sayim -->
 
 ## Sıradaki somut adım
@@ -85,6 +85,14 @@ Okuyucunun iki görünümü ve veri korumaları; ardından örnek grup.
 - Yazan: Opus 5.6
 - Not: N-gram'ın neyi aradığı, sinir ağının neden genellediği, perplexity'nin neyi ölçtüğü ve GPT-3'ü bigram'dan neyin ayırdığı düzeltildi; Bengio'nun kazancı %24 yerine %19, Shannon'ın deneyi 129 harf yerine doğru deneyin 102 simgesi oldu. On bir kaynağın ham metni açıldı; iki sayılık vektörlü küçük bir ağ 30 başlangıçla eğitildi (yeni Şekil 4), seri içi dizi kapsaması ve bütün hesaplar yeniden yapıldı.
 
+### AI 7 · transformer-modern-dil-modellerinin-mimarisi
+
+- Fikir: Dikkat getirdiğini yalnız ortalar; onu her konumda ayrı işleyen bir katmanla eşleyip çıktıyı girdinin üstüne eklemek üst üste konabilen bir blok verir ve hiçbir konum aynı katmandaki öbürünü beklemediği için bilinen bir metnin bütün konumları tek geçişte işlenir.
+- Geçersiz kılan: Model kendi metnini yazarken her adım bir önceki token'ı bekler; dizi çok uzadığında da karesel büyüyen skorlar hesabı ve belleği doldurur.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-23
+- Yazan: Opus 5.6
+- Not: Öz-dikkat ile yinelemeli katmanın işi aynı ölçüyle yeniden hesaplandı, bloğun iki parçalı oluşunun nedeni ve çeviri kolunun farkı düzeltildi. Press, Haviv, Liu, Wang ve Llama 3 metinleri açıldı; kaynakçaya üç kaynak eklendi.
+
 ### AI 94 · bilgi-kurami-entropi-capraz-entropi-ve-kl
 
 - Fikir: Eğitim kaybı, metni modelin olasılıklarına göre kurulmuş bir kodla yazmanın token başına ortalama uzunluğudur; bir bölümü verinin kendi belirsizliği, kalanı modelin olasılığı yanlış paylaştırmasının bedeli olan KL'dir ve eğitim yalnız ikincisini azaltır.
@@ -100,6 +108,22 @@ Okuyucunun iki görünümü ve veri korumaları; ardından örnek grup.
 - Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-23
 - Yazan: Opus 5.6
 - Not: Sözlü görüşmeyi bugünün kuralı sayan bütün yerler resmî sayfalara (program, başvuru, doktora, 15 Aralık 2026 değişikliği) göre yeniden yazıldı; süre hesabı üç saatlik yazılıya göre yapıldı (soru başına 25 dakika). Sekiz ders izlencesi seriyle karşılaştırıldı: seri çözülecek altı sorunun en çok üçüne hazırlıyor ve yazı bunu söylüyor. Faz D'nin Faz C'den bağımsız okunabildiği iddiası kalktı, iki şekil yenilendi.
+
+### BOUN 2 · onermeler-ve-niceleyiciler-mantigin-dili
+
+- Fikir: Bir iddiaya doğru ya da yanlış denebilmesi için koşulu, hangi nesnelerden söz ettiği ve “her” ile “en az bir”in sırası yazılmış olmalı; bunlar yazılınca onu neyin kuracağı ve neyin yıkacağı da belli olur.
+- Geçersiz kılan: Öncüllerden biri yanlışsa ya da cümle “genelde” gibi bir oran söylüyorsa mantığın biçimi sonucu garanti etmez.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-23
+- Yazan: Opus 5.6
+- Not: Koşullu tablosunun nedeni, ok ile niceleyici köprüsü ve iç içe değilleme eklendi; Türkçe kapsam iddiası, anne örneği ve “her ispat bir denklik” düzeldi. MCS, Baykuş özeti, Pagh–Rodler ve Python belgesi açıldı. Rosen kaynakçadan çıktı: metni açılamadı ve yazı ona dayanmıyor.
+
+### GS 2 · hata-yolunda-guvenlik-a10-2025
+
+- Fikir: Yetki kararı alınamadığında belgeyi koruyan, hatanın yakalanması değil, yalnızca geçerli biçimde gelmiş açık bir iznin paylaşımı ilerletebilmesidir; 'ret değilse geç' koşulu kesintiyi de adı değişmiş bir alanı da izne çevirir.
+- Geçersiz kılan: Politika servisi yanlış 'evet' diyorsa ya da bir yol denetimi hiç çağırmıyorsa korumaz; durmanın zararı yetkisiz erişimin zararını aşıyorsa kapalı kalmak doğru varsayılan olmaktan çıkar.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-23
+- Yazan: Opus 5.6
+- Not: Hata matrisi ağ sınırından yeniden kuruldu ve yazıdaki kodla çalıştırıldı (17/17; bozuk istemcilerde beklenen satırlar düştü). İlk koddaki ret koşulu, giden kutusu sözü ve CWE sınıflaması düzeltildi. ASVS, RFC 9110, NIST, Kubernetes, nginx, Envoy ham metinleri okundu.
 
 ### GS 5 · git-zihinsel-modeli-dal-bir-isaretcidir
 
@@ -118,13 +142,16 @@ terimin daha önceki bir özette bulunduğunu denetler.
 **AI**
 
 - 5: dil modeli, bigram, perplexity
+- 7: dikkat, transformer, blok, ileri beslemeli katman, artık bağlantı, dikkat başı, pozisyon kodlaması, nedensel maske, token
 - 94: şaşkınlık, entropi, bit, nat, dağılım, çapraz entropi, kl ıraksaması, ampirik dağılım
 
 **BOUN**
 
 - 1: ikili arama, yazılı bilim sınavı
+- 2: önerme, boş doğruluk, karşıt ters, karşı örnek, tanık
 
 **GS**
 
+- 2: karar alınamadı, fail-open, fail-closed, kısmi başarısızlık, giden kutusu, hata enjeksiyonu
 - 5: commit, ebeveyn, commit kimliği, dal, ata, imaj, sığ klon
 <!-- /terimler -->

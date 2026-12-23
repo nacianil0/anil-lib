@@ -1066,3 +1066,4 @@ için ağ hiç boşalmıyor; `domcontentloaded` + sabit bekleme kullan.
 Tam metinlerin 2026-12-23'te başlayan elden geçirilmesinde (`docs/seri-ortak/DURUM.md`) kaybolan bilgi burada durur.
 
 - **AI 94** · üzerine yazılan eski not (2026-09-25): "İleri ve ters KL'nin farkı, iki tepeli bir dağılıma uyumu çizen yeni bir şekille gösterildi; en iyi n seçiminin KL formülünün üst sınır olduğu eklendi."
+- **AI 7** · kalkan ya da adı değişen başlıklar: ## Üç kol, tek bir fark → yenileri: ## Üç kol: kim nereye bakabilir

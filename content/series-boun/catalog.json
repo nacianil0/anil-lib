@@ -5,7 +5,7 @@
   "articles": [
     {
       "articleId": "article_ddc8070c-beee-43dd-b171-295a82e2266d",
-      "title": "Bilimsel Mülakat: Ne Bekleniyor, Bu Seri Nasıl Çalışıyor?",
+      "title": "Yazılı Bilim Sınavı: Ne Bekleniyor, Bu Seri Nasıl Çalışıyor?",
       "slug": "bilimsel-mulakat-ne-bekleniyor-bu-seri-nasil-calisiyor",
       "category": "interview-method",
       "level": "beginner",
@@ -32,7 +32,7 @@
       "category": "discrete-math",
       "level": "beginner",
       "readingOrder": 2,
-      "summary": "Önerme, bağlaç ve doğruluk tablosundan başlayıp koşullu önermenin dört akrabasını, temel çıkarım kurallarını ve iç içe niceleyicileri kurar; her tanımı mülakatta savunulabilir bir cümleye bağlar.",
+      "summary": "Bir iddiaya doğru ya da yanlış diyebilmek için cümlede nelerin yazılmış olması gerektiğini sorar. Bağlaçları, koşullu cümlenin yönünü ve niceleyicilerin sırasını küçük örneklerle kurar; bir iddiayı neyin doğrulayacağını, neyin yıkacağını bulmayı gösterir.",
       "tags": [
         "mantik",
         "onerme",
@@ -40,10 +40,12 @@
         "niceleyici",
         "cikarim-kurallari"
       ],
-      "contentHash": "sha256:ee94ebd52ce50d79d9da45980d84375a469d999586d31650016777f14597341c",
+      "contentHash": "sha256:5ac90220f51bf8a11fa67f1cb8240440e011c682d5ecf2540038b5ae5d8e8e3e",
       "path": "content/series-boun/articles/discrete-math/onermeler-ve-niceleyiciler-mantigin-dili.md",
       "relatedArticleIds": [],
-      "classificationBatch": 0
+      "classificationBatch": 0,
+      "revisedAt": "2026-12-23",
+      "revisionNote": "Yanlış iki örnek (herkesin annesi, “her öğrenci bir dil biliyor”) çıktı; niceleyici sırası anlamı tersine çevirmez, iddianın gücünü değiştirir. Koşullu tablosunun nedeni eklendi."
     },
     {
       "articleId": "article_402c5768-db61-4d1a-a76c-17cc4aeaa531",
