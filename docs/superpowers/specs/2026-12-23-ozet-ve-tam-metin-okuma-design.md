@@ -98,7 +98,10 @@ Hedef olmayanlar: arşive özet, özette vurgu ve yer imi, yeni rota, yeni panel
 - Vurgu: metin aynen bulunmalı. Tek geçen uzun alıntı kabul edilir; kısa ya da yinelenen metin, kayıtlı ön ve arka
   bağlama yeterince benziyorsa ve ikinci adaydan açıkça öndeyse kabul edilir. Aksi hâlde bulunamadı denir, alıntı durur.
 - Konum: aynı paragraf → aynı paragrafın düzenlenmiş hâli (sözcük örtüşmesi, açık fark) → aynı bölümün başı → bölüm
-  kaldırıldıysa yazının başı ve kısa bilgi.
+  kaldırıldıysa yazının başı. Son iki durumda okuyucu bunu söyler (`stored-place.ts`, `resume-notice.tsx`).
+- Paragrafı kaydedilmemiş eski kayıt, bölümü duruyorsa oranla açılır; oran o bölümün dışına çıkarırsa bölümün başına.
+- `?highlight=` bağlantısının cümlesi yoksa okur bölümün başına götürülür ve söylenir; işaretler panelinde alıntı
+  "Metin değişti, yeri bulunamadı" notuyla durur ve silinebilir.
 - Arşiv metni değişmez; arşivde bugünkü davranış aynen kalır.
 
 ## 9. Doğrulama

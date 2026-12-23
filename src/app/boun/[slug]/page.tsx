@@ -69,7 +69,7 @@ export default async function BounArticlePage({
       listSubtitle={BOUN_SUBTITLE}
       homeHref={BOUN_BASE_PATH}
       phases={outlinePhases(loadBounRoadmap())}
-      showTitle
+      isSeries
     >
       {rendered.content}
     </ReaderShell>

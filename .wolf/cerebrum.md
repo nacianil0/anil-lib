@@ -48,6 +48,9 @@
 
 - [2026-12-23, Güven Sınırı bakım] GitHub'da zorunlu onay bir insanı kanıtlamaz: ayar açıksa bir iş akışının (`GITHUB_TOKEN`; GitHub'ın kendi 14 Ocak 2022 duyurusu) ve 1 Eylül 2026'dan beri Copilot'un onayı da sayılır. İş akışı ayarı PR açmayı da yönetir; kapatmadan önce PR açan otomasyonlar listelenir. Yazma izinli GitHub App'in onayı için GitHub belgesi yok, yalnız üçüncü taraf denemeleri var. 9 ve 12 böyle yazıyor; 13 iş akışı onayının ayarını kurar.
 - [2026-12-23, Güven Sınırı bakım] Kelime tavanına (3.600) dayanan yazılar: 9 (3.600) ve 12 (3.600). Bu ikisine ekleme ancak aynı bölümde kısaltarak yapılır; kod bloğu sayılmaz, bu yüzden okura verilen ayar komutu satır içinde değil blokta durur (SOZLESME §4 zaten bunu ister).
+- **[2026-12-23]** Seri okuyucusunda saklanan yer tek kapıdan geçer: `findStoredPlace(root, place, revisable)`. Arşiv (`isSeries` değil) eski başlık + oran davranışını korur.
+- **[2026-12-23]** E2E'yi üretim derlemesine karşı koşarken derleme `PUBLIC_LAUNCH=1` ile yapılır: `robots.txt` ve `sitemap.xml` derlemede sabitlenir, değişken yoksa `Disallow: /` basar.
+- **[2026-12-23]** Canlı adres `https://anil-lib.vercel.app`; `main`'e push Production deploy'u başlatır, durumu `gh api repos/nacianil0/anil-lib/deployments` ile görülür.
 - [2026-12-23, Güven Sınırı run 6] GitHub changelog'u `blog.github.com/changelog/…`'a taşındı (`github.blog` yönleniyor); OWASP Top 10:2025 sayfaları `top10.owasp.org/2025/…`. Belge gövdesi hâlâ `https://docs.github.com/api/article/body?pathname=/en/<yol>` (Enterprise Cloud: `/en/enterprise-cloud@latest/<yol>`); Git Bash'te `MSYS_NO_PATHCONV=1` ve `curl --ssl-no-revoke` gerekir.
 - [2026-12-23, run 6] Sunucu tarafı Git: `update` kancası uzak deponun güncelleyeceği her ref için bir kez çağrılır, yerel yolla push'ta push edenin makinesinde koşar. `receive.denyNonFastForwards` ve `receive.denyDeletes` kılavuzda "ref" dese de yalnızca `refs/heads/` altını korur; etiket zorla taşınır ve silinir. Etiketi ileri taşımak istemcide `--force` ister, sunucuda ileri sarmadır.
 - [2026-12-23, run 6] Bash `[[ $ref == $hedef ]]` örüntüsünde `*` eğik çizgiyi geçer, `/` saymak da `**/`'yi bozar; GitHub'ın `FNM_PATHNAME` davranışına en yakın yerel karşılık `git for-each-ref`'tir: `release*` `/`'te durur, `release/**/*` alt düzeyleri de bulur. Git `release/**` ile de her düzeye iner, GitHub belgesi bu biçimi anmaz.
@@ -756,6 +759,7 @@ ode_modules`, sonra kopyayi sil.
 
 ## Do-Not-Repeat
 
+- **[2026-12-23]** Üretim yapısında oturum çerezi `Secure` olduğu için Playwright'ın `context.request` istemcisi düz HTTP'de onu göndermez; istek tabanlı erişim testinde çerez başlığa elle konur.
 - [2026-11-13, AI bakım run 8] Arka plan işinin süresini oturumun akışından tahmin etme: Crossref taramasını "çok yavaş (DOI
   başına ~15 sn)" diye kontrol dosyasına yazdım; tarama 14:06'da başlamıştı ve normal hızdaydı (~4 sn). Başlangıcı süreç
   `CreationDate`'inden (Win32_Process) ya da görev çıktısı dosyasının zamanından oku.

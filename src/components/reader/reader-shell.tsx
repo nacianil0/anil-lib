@@ -20,7 +20,7 @@ import { ArticleToc } from "./article-toc";
 import { ChapterHeader } from "./chapter-header";
 import { ChapterEnd } from "./chapter-end";
 import { FigureViewer } from "./figure-viewer";
-import { ResumeNotice } from "./resume-notice";
+import { ResumeNotice, type Landing } from "./resume-notice";
 import { RevisionNotice } from "./revision-notice";
 import { SavedPlaceControl } from "./saved-place-control";
 import { ScrollRegions } from "./scroll-regions";
@@ -32,9 +32,13 @@ import { SyncStatus } from "./sync-status";
 import { ReaderPager } from "./reader-pager";
 import { useReaderLayout } from "@/lib/reader-layout/use-reader-layout";
 import { useWheelPaging } from "@/lib/reader-layout/use-wheel-paging";
-import { resolveReadingAnchor } from "@/lib/reader-layout/reading-anchor";
+import { sectionStillThere } from "@/lib/reader-layout/reading-anchor";
+import { findStoredPlace, type StoredPlace } from "@/lib/reader-layout/stored-place";
 import { STARTED_RATIO, TOOLBAR_OFFSET_PX } from "@/lib/reader/version";
-import type { SavedPlaceRecord } from "@/lib/reader-data/schema";
+import type { HighlightRecord, SavedPlaceRecord } from "@/lib/reader-data/schema";
+
+/** Where the reader was just put, for the notice that says so. */
+type Arrival = { landing: Landing; preview: string | null };
 
 type Props = {
   articles: ArticleDescriptor[];
@@ -52,11 +56,16 @@ type Props = {
   /** The series roadmap's phases; the reading list and the chapter header follow them. */
   phases?: PhaseOutline[];
   /**
-   * Series chapters keep their title in frontmatter and open on an `h2`, so the
-   * shell sets the title above the text. Archive articles carry their own `h1`.
+   * A chapter of a series rather than an archive article. Its title lives in frontmatter
+   * and the text opens on an `h2`, so the shell sets the title above it; and the text is
+   * revised after publication, so a stored place may no longer be in it.
    */
-  showTitle?: boolean;
+  isSeries?: boolean;
 };
+
+function squash(text: string | null | undefined): string | null {
+  return text?.replace(/\s+/g, " ").trim() || null;
+}
 
 function ReaderShellInner({
   articles,
@@ -70,7 +79,7 @@ function ReaderShellInner({
   homeHref,
   homeLabel = UI.roadmap,
   phases,
-  showTitle = false,
+  isSeries = false,
 }: Props) {
   const { ready, setCurrentArticle, recordPosition, entryOf } = useReaderProgress();
   const { progressOf, savedPlaceOf, resetVersionOf } = useReaderData();
@@ -89,8 +98,7 @@ function ReaderShellInner({
   const bodyRef = useRef<HTMLDivElement>(null);
   const readingAreaRef = useRef<HTMLElement>(null);
   const [activeHeadingId, setActiveHeadingId] = useState<string | null>(null);
-  const [showNotice, setShowNotice] = useState(false);
-  const [restoredPreview, setRestoredPreview] = useState<string | null>(null);
+  const [arrival, setArrival] = useState<Arrival | null>(null);
   const reflowKey = [
     preferences.fontScale,
     preferences.lineSpacing,
@@ -129,7 +137,7 @@ function ReaderShellInner({
   // columns, so there the toolbar carries it throughout.
   const chapterHeaderRef = useRef<HTMLElement>(null);
   const [titleInView, setTitleInView] = useState(true);
-  const headerShown = showTitle && effectiveMode !== "paged";
+  const headerShown = isSeries && effectiveMode !== "paged";
   useEffect(() => {
     const element = chapterHeaderRef.current;
     if (!headerShown || !element || typeof IntersectionObserver === "undefined") {
@@ -144,7 +152,7 @@ function ReaderShellInner({
     return () => observer.disconnect();
   }, [headerShown, current.articleId]);
   const currentPhase = phases ? phaseForOrder(current.readingOrder, phases) : null;
-  const toolbarContext = showTitle
+  const toolbarContext = isSeries
     ? titleInView
       ? null
       : current.title
@@ -179,15 +187,53 @@ function ReaderShellInner({
    */
   const restoreRef = useRef({ articleId: "", mode: "", done: false });
 
+  /** Puts the reader at a stored place, or at the nearest one an edited text still has. */
+  const goToStoredPlace = useCallback(
+    (place: StoredPlace, behavior: ScrollBehavior): Arrival => {
+      const root = bodyRef.current;
+      if (!root) return { landing: "paragraph", preview: null };
+      const found = findStoredPlace(root, place, isSeries);
+      switch (found.kind) {
+        case "paragraph":
+          navigateToAnchor(found.at, behavior);
+          return { landing: "paragraph", preview: squash(found.at.block.textContent) };
+        case "section":
+          navigateTo({ headingId: found.headingId, ratio: 0 }, behavior);
+          return { landing: "section", preview: null };
+        case "start":
+          navigateTo({ headingId: null, ratio: 0 }, behavior);
+          return { landing: "start", preview: null };
+        case "estimate":
+          navigateTo(found, "auto");
+          // A ratio measured on older wording can lead out of the section it belongs to.
+          if (isSeries && found.headingId && measure().headingId !== found.headingId) {
+            navigateTo({ headingId: found.headingId, ratio: 0 }, "auto");
+          }
+          return { landing: "paragraph", preview: squash(place.anchor?.exactText) };
+      }
+    },
+    [isSeries, measure, navigateTo, navigateToAnchor],
+  );
+
+  const dismissArrival = useCallback(() => setArrival(null), []);
+
   const jumpToPlace = useCallback(
     (place: SavedPlaceRecord) => {
-      const root = bodyRef.current;
-      const resolved =
-        root && place.anchor ? resolveReadingAnchor(root, place.anchor, place.headingId) : null;
-      if (resolved && navigateToAnchor(resolved, "smooth")) return;
-      navigateTo({ headingId: place.headingId, ratio: place.scrollRatio }, "smooth");
+      const reached = goToStoredPlace({ ...place, ratio: place.scrollRatio }, "smooth");
+      // Back at their own paragraph the reader sees it; anywhere else needs saying.
+      setArrival(reached.landing === "paragraph" ? null : reached);
     },
-    [navigateTo, navigateToAnchor],
+    [goToStoredPlace],
+  );
+
+  const showMarkMissing = useCallback(
+    (mark: HighlightRecord) => {
+      const root = bodyRef.current;
+      const headingId = root && sectionStillThere(root, mark.headingId) ? mark.headingId : null;
+      navigateTo({ headingId, ratio: 0 }, "auto");
+      setArrival({ landing: headingId ? "mark-section" : "mark-start", preview: null });
+    },
+    [navigateTo],
   );
 
   // Record the visited article once progress has hydrated (avoids clobbering saved state).
@@ -294,15 +340,7 @@ function ReaderShellInner({
       restoringRef.current = true;
       // A saved place is a destination the reader picked; only progress is reset-bound.
       restoredFromStoreRef.current = !explicitPlace;
-      const root = bodyRef.current;
-      const resolved = root && anchor ? resolveReadingAnchor(root, anchor, headingId) : null;
-      // A resolved anchor is exact; heading + ratio is the fallback for records written
-      // before anchoring, and for text that has since been edited away.
-      if (!resolved || !navigateToAnchor(resolved, "auto")) {
-        navigateTo({ headingId, ratio }, "auto");
-      }
-      setRestoredPreview(anchor ? anchor.exactText.replace(/\s+/g, " ").trim() : null);
-      setShowNotice(true);
+      setArrival(goToStoredPlace({ anchor, headingId, ratio }, "auto"));
       window.requestAnimationFrame(() =>
         window.requestAnimationFrame(() => {
           restoringRef.current = false;
@@ -324,8 +362,7 @@ function ReaderShellInner({
     progressOf,
     savedPlaceOf,
     captureAnchor,
-    navigateTo,
-    navigateToAnchor,
+    goToStoredPlace,
   ]);
 
   // The account's reading was reset elsewhere, and this device learned it only after
@@ -339,8 +376,7 @@ function ReaderShellInner({
     seenResetRef.current = resetVersion;
     if (seen === null || resetVersion <= seen || !restoredFromStoreRef.current) return;
     restoredFromStoreRef.current = false;
-    setShowNotice(false);
-    setRestoredPreview(null);
+    setArrival(null);
     forgetAnchor();
     navigateTo({ headingId: null, ratio: 0 }, "auto");
   }, [ready, resetVersion, forgetAnchor, navigateTo]);
@@ -448,10 +484,11 @@ function ReaderShellInner({
 
         <ResumeNotice
           articleId={current.articleId}
-          show={showNotice}
-          preview={restoredPreview}
+          show={arrival !== null}
+          landing={arrival?.landing}
+          preview={arrival?.preview}
           revisedSinceRead={revisedSinceRead}
-          onDismiss={() => setShowNotice(false)}
+          onDismiss={dismissArrival}
           onStartOver={() => {
             forgetAnchor();
             navigateTo({ headingId: null, ratio: 0 }, "auto");
@@ -497,6 +534,7 @@ function ReaderShellInner({
               containerRef={bodyRef}
               layoutVersion={layoutVersion}
               onNavigateToTarget={navigateToElement}
+              onTargetMissing={showMarkMissing}
             />
             <LineGuideLayer
               enabled={preferences.lineGuide}

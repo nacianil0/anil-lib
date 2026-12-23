@@ -154,6 +154,12 @@ export const UI = {
   pagePosition: (current: number, total: number) => `Sayfa ${current} / ${total}`,
   tableOfContents: "İçindekiler",
   restoredNotice: "Kaldığın yere dönüldü",
+  /** The text was edited since: where the reader stands instead of their own paragraph. */
+  paragraphGone: "Kaldığın paragraf değişti; bölümün başındasın",
+  sectionGone: "Kaldığın bölüm değişti; yazının başındasın",
+  markGoneSection: "İşaretlediğin cümle değişti; bölümün başındasın",
+  markGoneStart: "İşaretlediğin cümle değişti; yazının başındasın",
+  markNotFound: "Metin değişti, yeri bulunamadı",
   startOver: "Baştan başla",
   dismiss: "Kapat",
 

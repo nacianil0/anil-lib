@@ -17,6 +17,7 @@ const BODY = "Tam metnin ilk paragrafı.\n\n## Bir bölüm\n\nTam metnin ikinci 
 
 let root: string;
 let errors: ReturnType<typeof vi.spyOn>;
+let warnings: ReturnType<typeof vi.spyOn>;
 
 function write(relPath: string, text: string) {
   const file = path.join(root, relPath);
@@ -31,6 +32,7 @@ beforeEach(() => {
   root = mkdtempSync(path.join(os.tmpdir(), "ozet-"));
   vi.spyOn(process, "cwd").mockReturnValue(root);
   errors = vi.spyOn(console, "error").mockImplementation(() => {});
+  warnings = vi.spyOn(console, "warn").mockImplementation(() => {});
   write(
     "content/deneme/catalog.json",
     JSON.stringify({
@@ -66,7 +68,7 @@ afterEach(() => {
   rmSync(root, { recursive: true, force: true });
 });
 
-function load() {
+function series() {
   return createSeriesContent({
     label: "deneme",
     dirName: "deneme",
@@ -75,31 +77,47 @@ function load() {
     subtitle: "",
     catalogSchema,
     frontmatterSchema,
-  }).renderArticleBySlug("deneme-yazisi");
+  });
+}
+
+const load = () => series().renderArticleBySlug("deneme-yazisi");
+
+async function loadOzet() {
+  const { ozet } = (await load())!;
+  if (typeof ozet === "string") throw new Error(`özet yok: ${ozet}`);
+  return ozet;
 }
 
 describe("öğretici özetin yüklenmesi", () => {
   it("özeti yazının yanında, kendi okuma süresiyle verir", async () => {
     write("content/deneme/ozetler/deneme-yazisi.md", ozetFile("Özetin **tek** paragrafı."));
-    const rendered = await load();
-    expect(renderToStaticMarkup(rendered!.ozet!.content)).toBe(
+    const ozet = await loadOzet();
+    expect(renderToStaticMarkup(ozet.content)).toBe(
       "<p>Özetin <strong>tek</strong> paragrafı.</p>",
     );
-    expect(rendered!.ozet!.wordCount).toBe(3);
-    expect(rendered!.ozet!.readingMinutes).toBe(1);
-    expect(renderToStaticMarkup(rendered!.content)).toContain('<h2 id="bir-bölüm">');
+    expect(ozet.wordCount).toBe(3);
+    expect(ozet.readingMinutes).toBe(1);
+    expect(renderToStaticMarkup((await load())!.content)).toContain('<h2 id="bir-bölüm">');
     expect(errors).not.toHaveBeenCalled();
   });
 
+  it("özeti henüz yazılmamış yazıyı hata saymaz, bir kez not düşer", async () => {
+    const deneme = series();
+    expect((await deneme.renderArticleBySlug("deneme-yazisi"))!.ozet).toBe("none");
+    expect((await deneme.renderArticleBySlug("deneme-yazisi"))!.ozet).toBe("none");
+    expect(errors).not.toHaveBeenCalled();
+    expect(warnings).toHaveBeenCalledTimes(1);
+    expect(String(warnings.mock.calls[0]![0])).toContain("deneme-yazisi");
+  });
+
   it.each([
-    ["dosyası yoksa", null],
     ["başka bir yazıya aitse", ozetFile("Metin.", "article_id: article_baska\nslug: baska")],
     ["üst verisi bozuksa", '---\narticle_id: "kapanmayan\n---\n\nMetin.\n'],
     ["boşsa", ozetFile("")],
   ])("özetin %s tam metni yine açar ve hatayı kayda düşürür", async (_durum, file) => {
-    if (file) write("content/deneme/ozetler/deneme-yazisi.md", file);
+    write("content/deneme/ozetler/deneme-yazisi.md", file);
     const rendered = await load();
-    expect(rendered!.ozet).toBeNull();
+    expect(rendered!.ozet).toBe("failed");
     expect(renderToStaticMarkup(rendered!.content)).toContain("Tam metnin ilk paragrafı.");
     expect(errors).toHaveBeenCalledTimes(1);
     expect(String(errors.mock.calls[0]![0])).toContain("deneme-yazisi");

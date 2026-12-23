@@ -110,7 +110,7 @@ export default async function SeriesArticlePage({ params }: { params: Promise<{ 
         listSubtitle={SERIES_SUBTITLE}
         homeHref={SERIES_BASE_PATH}
         phases={outlinePhases(loadSeriesRoadmap())}
-        showTitle
+        isSeries
       >
         {rendered.content}
       </ReaderShell>

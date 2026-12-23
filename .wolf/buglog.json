@@ -17511,6 +17511,38 @@
       "related_bugs": [],
       "occurrences": 1,
       "last_seen": "2026-12-23T10:45:52.000Z"
+    },
+    {
+      "id": "bug-1057",
+      "timestamp": "2026-12-23T10:45:56.000Z",
+      "error_message": "public-access.spec.ts › the series page resets local progress: 'Kaldığın yerden devam et' bağlantısı aralıklı olarak çıkmıyor",
+      "file": "tests/e2e/public-access.spec.ts",
+      "root_cause": "Test yalnız yerel kaydın varlığını bekliyordu; yazı açılınca kayıt hemen yazılıyor, konum 200 ms sonra. Konum yazılmadan sayfadan ayrılınca seri sayfası haklı olarak 'Seriye başla' gösteriyor",
+      "fix": "Bekleme koşulu kaydedilen oran > 0,02 oldu",
+      "tags": [
+        "e2e",
+        "flaky",
+        "localStorage"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-12-23T10:45:56.000Z"
+    },
+    {
+      "id": "bug-1058",
+      "timestamp": "2026-12-23T10:45:56.000Z",
+      "error_message": "?highlight= bağlantısıyla açılan yazıda yeni vurgu yapınca sayfa bağlantıdaki vurguya geri kayıyordu",
+      "file": "src/components/reader/highlight-layer.tsx",
+      "root_cause": "Etki, vurgu listesi her değiştiğinde yeniden koşup hedefe yeniden gidiyordu",
+      "fix": "Hedefe yazı tipleri oturduktan sonra bir kez gidilir",
+      "tags": [
+        "highlight",
+        "scroll",
+        "effect"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-12-23T10:45:56.000Z"
     }
   ]
 }

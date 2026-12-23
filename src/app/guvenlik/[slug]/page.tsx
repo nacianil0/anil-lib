@@ -69,7 +69,7 @@ export default async function GuvenlikArticlePage({
       listSubtitle={GUVENLIK_SUBTITLE}
       homeHref={GUVENLIK_BASE_PATH}
       phases={outlinePhases(loadGuvenlikRoadmap())}
-      showTitle
+      isSeries
     >
       {rendered.content}
     </ReaderShell>

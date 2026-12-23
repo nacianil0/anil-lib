@@ -148,6 +148,16 @@ test.describe("anonymous visitor", () => {
   });
 });
 
+/** How far the reader got in the one chapter they opened, as this browser remembers it. */
+function savedRatio(page: Page) {
+  return page.evaluate((key) => {
+    const raw = window.localStorage.getItem(key);
+    if (!raw) return 0;
+    const data = JSON.parse(raw) as { progress: Record<string, { scrollRatio: number }> };
+    return Object.values(data.progress)[0]?.scrollRatio ?? 0;
+  }, LOCAL_KEY);
+}
+
 test.describe("reading memory without an account", () => {
   test("remembers the article and place across a reload and a browser restart", async ({
     page,
@@ -157,18 +167,7 @@ test.describe("reading memory without an account", () => {
     await expect(page.locator("main h1")).toContainText(SECOND.title);
     await waitForReader(page);
     await scrollArticle(page, 2400);
-    await expect
-      .poll(async () =>
-        page.evaluate((key) => {
-          const raw = window.localStorage.getItem(key);
-          if (!raw) return 0;
-          const data = JSON.parse(raw) as {
-            progress: Record<string, { scrollRatio: number }>;
-          };
-          return Object.values(data.progress)[0]?.scrollRatio ?? 0;
-        }, LOCAL_KEY),
-      )
-      .toBeGreaterThan(0.02);
+    await expect.poll(() => savedRatio(page)).toBeGreaterThan(0.02);
 
     await page.reload();
     await expect(page.locator("main h1")).toContainText(SECOND.title);
@@ -234,9 +233,8 @@ test.describe("reading memory without an account", () => {
     await page.goto(`/seri/${FIRST.slug}`);
     await waitForReader(page);
     await scrollArticle(page, 2400);
-    await expect
-      .poll(() => page.evaluate((key) => window.localStorage.getItem(key), LOCAL_KEY))
-      .not.toBeNull();
+    // Opening the chapter already writes a record; the position follows a moment later.
+    await expect.poll(() => savedRatio(page)).toBeGreaterThan(0.02);
 
     await page.goto("/seri");
     await expect(

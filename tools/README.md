@@ -22,6 +22,7 @@ tools/
     sync-series-hashes.cjs   -> content_hash ve kisa tanitim dogrulama; --write ile guncelleme
     ozet-onayla.cjs          -> yeniden okunan ozeti adiyla onaylama (--write)
     ozet-durum.cjs           -> docs/seri-ortak/DURUM.md kaydini dosyalarla uzlastirma
+    kayit-gecisi.cjs         -> duzenlenen yazida eski konum ve vurgularin nereye dustugu
     entegre-batch.cjs        -> yeni batch makalelerini katalog+roadmap'e entegre etme (--write)
     ortak.cjs, ozet.cjs      -> araclarin paylastigi kurallar (dogrudan calistirilmaz)
   lib/

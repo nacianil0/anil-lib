@@ -212,6 +212,10 @@ Kayıtlı konum ve vurgular yazının metnine ve başlık kimliklerine bağlıd�
   söylüyorsa değişir.
 - Yaşayan bir bölümün H2 ya da H3 başlığı, olgusal olarak yanlış değilse aynı kalır.
 - Kaldırılan bölüme bağlı konum başka bir bölüme götürülmez; okuyucu bunu okura söyler.
+- Gövdesi değişen yazıda `node tools/series/kayit-gecisi.cjs --series=<seri> <slug>` koşulur. Eski
+  gövdeden örnek konum ve vurgular üretir, yenisinde okuyucunun kendi koduyla arar. "Yanlış yer" sıfır
+  olmadan yazı bitmiş sayılmaz; "bulunamadı" kabul edilir, çünkü okuyucu bunu söyler. Değişiklik
+  `main`'e girdikten sonra eski gövde için `--taban=<commit>` verilir.
 - `revised_at` ve `revision_note`, AI sözleşmesinin 12. bölümündeki koşul oluşunca konur: okurun
   anladığı şey değiştiyse. Dil düzeltmesi ve kısaltma işaret almaz.
 

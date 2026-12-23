@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import type { ReactNode } from "react";
 import matter from "gray-matter";
@@ -42,11 +42,13 @@ export type RenderedOzet = {
   readingMinutes: number;
 };
 
+/** "none": bu yazının özeti henüz yok. "failed": var, ama okunamadı. İkisinde de tam metin açılır. */
+export type SeriesOzet = RenderedOzet | "none" | "failed";
+
 export type RenderedSeriesArticle = {
   meta: CurrentArticle;
   content: ReactNode;
-  /** Okunamadıysa null: sayfa tam metni açar, okuyucu bunu söyler. */
-  ozet: RenderedOzet | null;
+  ozet: SeriesOzet;
 };
 
 export type SeriesContent = {
@@ -77,6 +79,7 @@ export function createSeriesContent(config: SeriesConfig): SeriesContent {
   const tag = `[${config.label}]`;
 
   let cached: Catalog | null = null;
+  const notedMissing = new Set<string>();
 
   /** Resolve a catalog `path` to a safe absolute path inside the series articles dir. */
   function resolveArticlePath(relPath: string): string {
@@ -205,11 +208,17 @@ export function createSeriesContent(config: SeriesConfig): SeriesContent {
    * gets the full text. Whether the summary still matches the text it was approved
    * against is a publishing check (tools/series/check-series-ozet.cjs), not one per request.
    */
-  async function renderOzet(article: CatalogArticle): Promise<RenderedOzet | null> {
+  async function renderOzet(article: CatalogArticle): Promise<SeriesOzet> {
+    const file = path.join(ozetDir, `${article.slug}.md`);
+    if (!existsSync(file)) {
+      if (!notedMissing.has(article.slug)) {
+        notedMissing.add(article.slug);
+        console.warn(`${tag} Özet dosyası yok, tam metin açıldı: ${article.slug}`);
+      }
+      return "none";
+    }
     try {
-      const { content: body, data } = matter(
-        readFileSync(path.join(ozetDir, `${article.slug}.md`), "utf8"),
-      );
+      const { content: body, data } = matter(readFileSync(file, "utf8"));
       if (data.article_id !== article.articleId || data.slug !== article.slug) {
         throw new Error(`özet başka bir yazıya ait: ${String(data.slug)}`);
       }
@@ -221,7 +230,7 @@ export function createSeriesContent(config: SeriesConfig): SeriesContent {
       };
     } catch (error) {
       console.error(`${tag} Özet açılamadı (${article.slug}):`, error);
-      return null;
+      return "failed";
     }
   }
 

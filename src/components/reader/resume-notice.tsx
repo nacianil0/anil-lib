@@ -5,9 +5,20 @@ import { X } from "lucide-react";
 import { UI } from "@/lib/content/labels";
 import { useReaderProgress } from "@/lib/progress/use-reader-progress";
 
+/** Where the reader was put: their own paragraph, or the nearest place still in the text. */
+export type Landing = "paragraph" | "section" | "start" | "mark-section" | "mark-start";
+
+const MOVED: Record<Exclude<Landing, "paragraph">, string> = {
+  section: UI.paragraphGone,
+  start: UI.sectionGone,
+  "mark-section": UI.markGoneSection,
+  "mark-start": UI.markGoneStart,
+};
+
 type Props = {
   articleId: string;
   show: boolean;
+  landing?: Landing;
   /** First words of the paragraph the reader was returned to, when one was anchored. */
   preview?: string | null;
   /**
@@ -22,6 +33,7 @@ type Props = {
 export function ResumeNotice({
   articleId,
   show,
+  landing = "paragraph",
   preview,
   revisedSinceRead = false,
   onDismiss,
@@ -41,10 +53,10 @@ export function ResumeNotice({
       () => {
         onDismiss();
       },
-      revisedSinceRead ? 9000 : 6000,
+      revisedSinceRead || landing !== "paragraph" ? 9000 : 6000,
     );
     return () => clearTimeout(timer);
-  }, [show, held, onDismiss, revisedSinceRead]);
+  }, [show, held, onDismiss, revisedSinceRead, landing]);
 
   useEffect(() => {
     if (show) return;
@@ -55,6 +67,10 @@ export function ResumeNotice({
   if (!show) return null;
 
   const snippet = preview?.trim() ? preview.trim().slice(0, 70) : null;
+  // Said in full, on two lines where it must: the reader is not where they left off, and
+  // this sentence is all that explains why.
+  const moved = landing === "paragraph" ? null : MOVED[landing];
+  const atOwnReading = landing === "paragraph" || landing === "section";
 
   return (
     <div
@@ -68,9 +84,11 @@ export function ResumeNotice({
       }}
       // Below the sticky header's stacking context (z-40): the settings panel and
       // the popovers that live in the header must cover this pill, not sit under it.
-      className="fixed left-1/2 top-[5.5rem] z-30 flex max-w-[calc(100vw-1.5rem)] -translate-x-1/2 items-center gap-2 rounded-full border border-border bg-surface py-1 pl-3 pr-1.5 text-sm shadow-md sm:max-w-[calc(100vw-2rem)] sm:gap-3 sm:pl-4"
+      className="fixed left-1/2 top-[5.5rem] z-30 flex w-max max-w-[calc(100vw-1.5rem)] -translate-x-1/2 items-center gap-2 rounded-3xl border border-border bg-surface py-1 pl-3 pr-1.5 text-sm shadow-md sm:max-w-[calc(100vw-2rem)] sm:gap-3 sm:pl-4"
     >
-      {revisedSinceRead ? (
+      {moved ? (
+        <span className="min-w-0 py-0.5 font-sans font-medium leading-snug text-text">{moved}</span>
+      ) : revisedSinceRead ? (
         // On a phone only the short wording fits beside the buttons: the revision is
         // the news, the restored position is visible on screen anyway.
         <span className="min-w-0 truncate font-sans text-text">
@@ -91,19 +109,21 @@ export function ResumeNotice({
           )}
         </span>
       )}
-      <button
-        type="button"
-        onClick={() => {
-          resetPosition(articleId);
-          onStartOver();
-          onDismiss();
-        }}
-        // nowrap keeps this label in the pill's min-content width: the pill is centred
-        // with left-1/2, so on a phone it sizes to min-content and would starve the text.
-        className="shrink-0 whitespace-nowrap rounded-full px-1.5 py-1 font-medium text-accent hover:underline"
-      >
-        {UI.startOver}
-      </button>
+      {atOwnReading && (
+        <button
+          type="button"
+          onClick={() => {
+            resetPosition(articleId);
+            onStartOver();
+            onDismiss();
+          }}
+          // nowrap keeps this label in the pill's min-content width: the pill is centred
+          // with left-1/2, so on a phone it sizes to min-content and would starve the text.
+          className="shrink-0 whitespace-nowrap rounded-full px-1.5 py-1 font-medium text-accent hover:underline"
+        >
+          {UI.startOver}
+        </button>
+      )}
       <button
         type="button"
         onClick={onDismiss}

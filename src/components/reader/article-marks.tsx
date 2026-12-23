@@ -118,36 +118,49 @@ export function ArticleMarks({
           )}
 
           <div className="space-y-2">
-            {highlights.map((highlight) => (
-              <div
-                key={highlight.id}
-                className="flex items-start gap-2 border-b border-border p-2 last:border-0"
-              >
-                <button
-                  type="button"
-                  className="min-w-0 flex-1 text-left"
-                  onClick={() => {
-                    const root = containerRef.current;
-                    const range = root ? resolveTextAnchor(root, highlight) : null;
-                    if (range) onJumpToTarget(range);
-                    setOpen(false);
-                  }}
+            {highlights.map((highlight) => {
+              // Looked up while the panel is open, so the list says what a tap would do.
+              const root = containerRef.current;
+              const range = root ? resolveTextAnchor(root, highlight) : null;
+              const quote = (
+                <span className="line-clamp-3 font-serif text-sm leading-snug text-text">
+                  “{highlight.exactText.trim()}”
+                </span>
+              );
+              return (
+                <div
+                  key={highlight.id}
+                  className="flex items-start gap-2 border-b border-border p-2 last:border-0"
                 >
-                  <span className="line-clamp-3 font-serif text-sm leading-snug text-text">
-                    “{highlight.exactText.trim()}”
-                  </span>
-                </button>
-                <button
-                  type="button"
-                  aria-label={UI.removeHighlight}
-                  title={UI.removeHighlight}
-                  onClick={() => removeHighlight(highlight.id)}
-                  className="rounded p-1 text-text-faint hover:bg-surface-muted hover:text-accent"
-                >
-                  <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
-                </button>
-              </div>
-            ))}
+                  {range ? (
+                    <button
+                      type="button"
+                      className="min-w-0 flex-1 text-left"
+                      onClick={() => {
+                        onJumpToTarget(range);
+                        setOpen(false);
+                      }}
+                    >
+                      {quote}
+                    </button>
+                  ) : (
+                    <div className="min-w-0 flex-1">
+                      {quote}
+                      <span className="mt-1 block text-xs text-text-muted">{UI.markNotFound}</span>
+                    </div>
+                  )}
+                  <button
+                    type="button"
+                    aria-label={UI.removeHighlight}
+                    title={UI.removeHighlight}
+                    onClick={() => removeHighlight(highlight.id)}
+                    className="rounded p-1 text-text-faint hover:bg-surface-muted hover:text-accent"
+                  >
+                    <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                  </button>
+                </div>
+              );
+            })}
           </div>
         </div>
       )}

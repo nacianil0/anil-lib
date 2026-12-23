@@ -1413,7 +1413,9 @@
 
 ## src/components/reader/
 
-
+- `article-marks.test.tsx` — İşaretler paneli: metni kaybolan vurgu alıntısıyla durur (~900 tok)
+- `highlight-layer.test.tsx` — ?highlight bağlantısı bir kez götürür, cümle yoksa bildirir (~900 tok)
+- `resume-notice.test.tsx` — Dönüş bildiriminin beş durumu (~800 tok)
 ## src/components/series/
 
 
@@ -1452,7 +1454,8 @@
 
 ## src/lib/reader-layout/
 
-
+- `stored-place.ts` — Saklanan yerin bugünkü metindeki karşılığı: paragraf, bölüm başı, yazı başı ya da oran tahmini (~600 tok)
+- `stored-place.test.ts` — Yer bulma kuralının testleri (~900 tok)
 ## src/lib/reader/
 
 
@@ -1473,7 +1476,7 @@
 
 ## tests/e2e/
 
-
+- `edited-text.spec.ts` — Düzenlenmiş yazıya dönen okur: bölüm başı, yazı başı, kayıp vurgu (~1600 tok)
 ## tools/
 
 

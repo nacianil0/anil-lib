@@ -11,7 +11,7 @@ import { rehypeInlineSvg } from "./rehype-inline-svg";
 
 /**
  * Markdown → React for a series chapter and for its teaching summary. The check that
- * replays old reading records against edited text (`tools/series/kayit-gecisi.mjs`) uses
+ * replays old reading records against edited text (`tools/series/kayit-gecisi.cjs`) uses
  * it too, so what it measures is the markup the reader is served.
  *
  * `remark-rehype` runs without `allowDangerousHtml`: raw HTML in a file is dropped, not
