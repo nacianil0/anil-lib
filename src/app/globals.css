@@ -62,7 +62,7 @@
   --border-strong: #3a414a;
   --text: #e9e8e4;
   --text-muted: #a3a8af;
-  --text-faint: #888e97;
+  --text-faint: #8a9099;
   --accent: #d98597;
   --accent-fill: #b5435a;
   --accent-soft: #36222a;
@@ -111,7 +111,7 @@
   --accent: #8b3f2f;
   --accent-fill: #8b3f2f;
   --accent-soft: #ead8cc;
-  --cool: #466675;
+  --cool: #456473;
   --cool-soft: #dbe4e3;
 
   --reader-line-band: rgba(44, 38, 30, 0.055);
@@ -862,7 +862,7 @@
 
   @media (max-width: 767px) {
     .prose-reader .code-line {
-      --hang: min(calc(var(--indent, 0ch) + 2ch), 14ch);
+      --hang: min(calc(var(--indent, 0ch) + 2ch), 18ch);
     }
   }
 

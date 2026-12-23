@@ -72,6 +72,31 @@ describe("white text on the accent colour", () => {
   });
 });
 
+function contrast(a: string, b: string): number {
+  const [light, dark] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+  return (light + 0.05) / (dark + 0.05);
+}
+
+/**
+ * Figures write their small labels in these colours, on any of these grounds. Measured on
+ * the pixels of every figure in the three themes: the faint labels on the accent tint were
+ * at 4.48:1 in the dark theme, the cool ones at 4.45:1 in sepia.
+ */
+describe("small labels in figures", () => {
+  const css = readFileSync(GLOBALS_CSS, "utf8");
+  const GROUNDS = ["bg", "surface", "surface-muted", "accent-soft"];
+
+  it.each([":root", ".dark", ".sepia"])("keep 4.5:1 on every ground in %s", (theme) => {
+    const low = ["text-muted", "text-faint", "accent", "cool"].flatMap((text) =>
+      GROUNDS.map((ground) => ({
+        pair: `--${text} on --${ground}`,
+        ratio: contrast(themeToken(css, theme, text), themeToken(css, theme, ground)),
+      })).filter(({ ratio }) => ratio < 4.5),
+    );
+    expect(low).toEqual([]);
+  });
+});
+
 /**
  * The information notices (account service unavailable, password changed, sign-up
  * closed) set `text-cool` on `bg-cool-soft`. In the dark theme that pair measured
@@ -79,11 +104,6 @@ describe("white text on the accent colour", () => {
  */
 describe("notice text on the cool tint", () => {
   const css = readFileSync(GLOBALS_CSS, "utf8");
-
-  function contrast(a: string, b: string): number {
-    const [light, dark] = [luminance(a), luminance(b)].sort((x, y) => y - x);
-    return (light + 0.05) / (dark + 0.05);
-  }
 
   it.each([":root", ".dark", ".sepia"])("--cool keeps 4.5:1 on --cool-soft in %s", (theme) => {
     const cool = themeToken(css, theme, "cool");

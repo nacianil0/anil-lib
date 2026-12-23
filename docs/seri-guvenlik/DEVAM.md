@@ -64,7 +64,7 @@ Harita ve bulgular `devam/harita/`, terim defteri `devam/terimler.json`, biten i
 - **9 ve 12:** başka bir oturum yalnız eski kelime sınırı yüzünden kısaltmıştı (`git diff 69833ee 9c27672`);
   "tek başına" ve "birlikte açılırsa" koşulları geri gelmeli.
 - §29'un iki satırı yazı 5 ile kapandı (40 karakterlik kimlik ve SHA-256, kural göndermesi); işaretlenmedi.
-- Kelime sınırı isteyen eski satırlar: `HANDOFF.md` 57 ve 60, `YOL-HARITASI.md` 1237 (karar 6),
-  `.wolf/cerebrum.md` 50. Ortak standart kelime tabanı istemiyor.
+- Kelime sınırı isteyen eski satırlar `HANDOFF.md`, `YOL-HARITASI.md` (karar 6) ve `.wolf/cerebrum.md`
+  dosyalarında duruyor; üçünde de "3.600" ve "kelime" diye ara. Ortak standart kelime sınırı istemiyor.
 
 **Bilinen kusur:** yazı 5'in özeti uzun; seriye dönünce kısaltılıp yeniden sınanmalı.

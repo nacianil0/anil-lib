@@ -1,15 +1,31 @@
 import { expect, test, type Page } from "@playwright/test";
-import { chaptersOf, hydrated, LOCAL_KEY, preferOzet, storedReading } from "./series-helpers";
+import {
+  chaptersOf,
+  hydrated,
+  LOCAL_KEY,
+  preferOzet,
+  signIn,
+  storedReading,
+  syncAnswer,
+} from "./series-helpers";
 
 /**
  * A chapter of a series has two views, "Özet" and "Tam metin". Runs as a visitor without an
- * account; nothing here needs a database.
+ * account, but for the last case: every chapter open to visitors has a summary, so the one
+ * without is looked for in the series that ask for an account. Nothing here needs a database.
  */
 const chapters = chaptersOf("series");
 const first = chapters.find((chapter) => chapter.hasOzet);
 /** Two neighbours that both have a summary, for what happens between chapters. */
 const pair = chapters.find((chapter, index) => chapter.hasOzet && chapters[index + 1]?.hasOzet);
-const without = chapters.find((chapter) => !chapter.hasOzet);
+const without = [
+  ["seri", "series"] as const,
+  ["guvenlik", "series-guvenlik"] as const,
+  ["boun", "series-boun"] as const,
+].flatMap(([route, folder]) => {
+  const chapter = chaptersOf(folder).find((entry) => !entry.hasOzet);
+  return chapter ? [`/${route}/${chapter.slug}`] : [];
+})[0];
 
 test.setTimeout(120_000);
 
@@ -291,7 +307,9 @@ test.describe("a chapter without a summary", () => {
 
   test("opens the full text, says why, and does not end the reader's choice", async ({ page }) => {
     await preferOzet(page);
-    await open(page, address(without!));
+    await page.route("**/api/reader-sync", (route) => route.fulfill(syncAnswer()));
+    if (!without!.startsWith("/seri/")) await signIn(page, without!);
+    await open(page, without!);
     await expect(full(page)).toBeVisible();
     await expect(page.getByRole("note")).toHaveText("Bu bölümün özeti henüz yok; tam metni açtık.");
     await expect(page.getByRole("radiogroup", { name: "Görünüm" })).toHaveCount(0);

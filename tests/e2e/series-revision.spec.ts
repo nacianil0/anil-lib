@@ -24,7 +24,15 @@ function load(dir: string): CatalogArticle[] {
 
 const aiArticles = load("series");
 const revised = aiArticles.find((a) => a.revisedAt && a.revisionNote);
-const untouched = aiArticles.find((a) => !a.revisedAt);
+/** Every AI article carries a revision by now; the other series still have some without. */
+const untouched = [
+  ["/seri", aiArticles] as const,
+  ["/guvenlik", load("series-guvenlik")] as const,
+  ["/boun", load("series-boun")] as const,
+].flatMap(([route, articles]) => {
+  const article = articles.find((entry) => !entry.revisedAt);
+  return article ? [`${route}/${article.slug}`] : [];
+})[0];
 
 const READER_DATA_KEY = "anil-lib:reader-data:v2:owner";
 const PREFERENCES_KEY = "anil-lib:reader-preferences:v1";
@@ -172,7 +180,7 @@ test.describe("editorial revision notice", () => {
   test("a never-revised article shows no notice", async ({ page }) => {
     test.skip(!untouched, "every article is revised");
     await seedPreferences(page);
-    await page.goto(`/seri/${untouched!.slug}`);
+    await page.goto(untouched!);
     await expect(page.locator(".prose-reader h2").first()).toBeVisible({
       timeout: COMPILE_TIMEOUT,
     });
