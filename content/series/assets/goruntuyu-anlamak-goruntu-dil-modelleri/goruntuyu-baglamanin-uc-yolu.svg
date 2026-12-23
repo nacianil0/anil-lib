@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 364" role="img" aria-label="Üç sütunlu akış şeması; her sütun görüntüyü dil modeline bağlamanın bir yolu. Birinci sütun doğrudan izdüşüm: görüntü kodlayıcısı, izdüşüm katmanı, sonra uzun bir dizi, 576 görsel token artı metin, sonra dil modeli; altında dizi yama sayısı kadar uzar. İkinci sütun yeniden örnekleme: görüntü kodlayıcısı, öğrenilebilir sorgular 64 ya da 32, sonra kısa bir dizi, 64 görsel token artı metin, sonra dil modeli; altında dizi sabit miktarda uzar. Üçüncü sütun kapılı çapraz dikkat: dizide yalnızca metin token'ları var; görüntü kodlayıcısından çıkan ok diziye değil, sağdan dolaşıp doğrudan dil modelinin katmanlarındaki çapraz dikkat bloklarına girer; altında görüntü katmanlardan okunur. En altta kayıt: üç yol aynı işi yapar; fark, görsel bilginin dil modeline nereden girdiği ve pencerede ne kadar yer kapladığıdır.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 352" role="img" aria-label="Üç sütunlu akış şeması; her sütun görüntüyü dil modeline bağlamanın bir yolu. Doğrudan izdüşüm: görüntü kodlayıcısı, her vektörü 1.024 sayıdan 5.120 sayıya çeviren izdüşüm katmanı, 576 görsel token ile metinden oluşan uzun bir dizi, dil modeli; dizi yama sayısı kadar uzar. Yeniden örnekleme: görüntü kodlayıcısı, 32 öğrenilmiş sorgu, 32 görsel token ile metinden oluşan kısa bir dizi, dil modeli; dizi sabit miktarda uzar. Kapılı çapraz dikkat: görüntü kodlayıcısı ve 64 öğrenilmiş sorgu; buradan çıkan ok diziye uğramadan dil modelinin çapraz dikkat bloklarına girer. Dizide yalnız metin token'ları vardır, görüntü katmanlardan okunur. Altta: 576, kenarı 336 piksel olan karenin yama sayısıdır.">
   <defs>
     <marker id="vlm81-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--text-muted)" />
@@ -21,9 +21,14 @@
 
   <rect x="35" y="98" width="180" height="40" rx="6" fill="var(--surface-muted)" stroke="var(--border)" />
   <rect x="270" y="98" width="180" height="40" rx="6" fill="var(--surface-muted)" stroke="var(--border)" />
-  <text x="125" y="123" font-size="13" text-anchor="middle" fill="var(--text)">izdüşüm katmanı</text>
-  <text x="360" y="115" font-size="13" text-anchor="middle" fill="var(--text)">öğrenilebilir sorgular</text>
-  <text x="360" y="131" font-size="13" text-anchor="middle" fill="var(--text-muted)">(64 ya da 32)</text>
+  <text x="125" y="115" font-size="13" text-anchor="middle" fill="var(--text)">izdüşüm katmanı</text>
+  <text x="125" y="131" font-size="13" text-anchor="middle" fill="var(--text-muted)">1.024 → 5.120 sayı</text>
+  <text x="360" y="115" font-size="13" text-anchor="middle" fill="var(--text)">öğrenilmiş sorgular</text>
+  <text x="360" y="131" font-size="13" text-anchor="middle" fill="var(--text-muted)">(32)</text>
+  <line x1="575" y1="72" x2="575" y2="94" stroke="var(--text-muted)" marker-end="url(#vlm81-ok)" />
+  <rect x="490" y="98" width="170" height="40" rx="6" fill="var(--surface-muted)" stroke="var(--border)" />
+  <text x="575" y="115" font-size="13" text-anchor="middle" fill="var(--text)">öğrenilmiş sorgular</text>
+  <text x="575" y="131" font-size="13" text-anchor="middle" fill="var(--text-muted)">(64)</text>
 
   <line x1="125" y1="138" x2="125" y2="158" stroke="var(--text-muted)" marker-end="url(#vlm81-ok)" />
   <line x1="360" y1="138" x2="360" y2="158" stroke="var(--text-muted)" marker-end="url(#vlm81-ok)" />
@@ -57,8 +62,8 @@
   <rect x="562" y="162" width="11" height="22" fill="var(--cool-soft)" stroke="var(--cool)" />
 
   <text x="125" y="202" font-size="13" text-anchor="middle"><tspan fill="var(--accent)">576 görsel token</tspan><tspan fill="var(--text-muted)"> + </tspan><tspan fill="var(--cool)">metin</tspan></text>
-  <text x="360" y="202" font-size="13" text-anchor="middle"><tspan fill="var(--accent)">64 görsel token</tspan><tspan fill="var(--text-muted)"> + </tspan><tspan fill="var(--cool)">metin</tspan></text>
-  <text x="560" y="202" font-size="13" text-anchor="middle" fill="var(--cool)">yalnızca metin token'ları</text>
+  <text x="360" y="202" font-size="13" text-anchor="middle"><tspan fill="var(--accent)">32 görsel token</tspan><tspan fill="var(--text-muted)"> + </tspan><tspan fill="var(--cool)">metin</tspan></text>
+  <text x="560" y="202" font-size="13" text-anchor="middle" fill="var(--cool)">yalnız metin token'ları</text>
 
   <line x1="125" y1="208" x2="125" y2="226" stroke="var(--text-muted)" marker-end="url(#vlm81-ok)" />
   <line x1="360" y1="208" x2="360" y2="226" stroke="var(--text-muted)" marker-end="url(#vlm81-ok)" />
@@ -72,12 +77,11 @@
   <text x="575" y="253" font-size="13" text-anchor="middle" fill="var(--text)">dil modeli</text>
   <text x="575" y="273" font-size="13" text-anchor="middle" fill="var(--accent)">+ çapraz dikkat</text>
 
-  <polyline points="660,56 688,56 688,258 666,258" fill="none" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#vlm81-ok)" />
+  <polyline points="660,118 688,118 688,258 666,258" fill="none" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#vlm81-ok)" />
 
   <text x="125" y="308" font-size="13" text-anchor="middle" fill="var(--text-muted)">dizi yama sayısı kadar uzar</text>
   <text x="360" y="308" font-size="13" text-anchor="middle" fill="var(--text-muted)">dizi sabit miktarda uzar</text>
   <text x="575" y="308" font-size="13" text-anchor="middle" fill="var(--text-muted)">görüntü katmanlardan okunur</text>
 
-  <text x="20" y="336" font-size="13" fill="var(--text-faint)">Üç yol da aynı işi yapar; fark, görsel bilginin dil modeline nereden girdiği ve</text>
-  <text x="20" y="354" font-size="13" fill="var(--text-faint)">pencerede ne kadar yer kapladığıdır. 576 sayısı 336 piksellik karenin yama sayısıdır.</text>
+  <text x="20" y="338" font-size="13" fill="var(--text-muted)">576, kenarı 336 piksel olan karenin yama sayısıdır.</text>
 </svg>

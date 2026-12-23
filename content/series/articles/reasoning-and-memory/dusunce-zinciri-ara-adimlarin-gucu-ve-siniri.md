@@ -5,40 +5,40 @@ slug: dusunce-zinciri-ara-adimlarin-gucu-ve-siniri
 category: reasoning-and-memory
 level: intermediate
 reading_order: 32
-summary: "Ara adımların ölçülen kazancını ve mekanizmasını kurar: kazancın model ölçeğine ve görev zorluğuna nasıl bağlandığını, kazancın ne fazladan hesaptan ne de bilgi hatırlatmadan geldiğini gösteren üç ablasyonu, sabit derinlikli bir modelin sıralı hesap sınırını, eğitim verisinin yerel yapısının rolünü ve gösterimlerdeki akıl yürütmenin geçersiz olmasının neden çok az şey değiştirdiğini."
+summary: "Modele cevaptan önce ara adımları yazdırmak bazı sorularda puanı katlıyor, bazılarında hiçbir şey değiştirmiyor. Kazancın fazladan yazmaktan mı, yazılanın kendisinden mi geldiğini deneylerle ayırıyor; hangi işte ve hangi modelde bittiğini gösteriyor."
 tags:
   - dusunce-zinciri
   - ara-adimlar
   - sirali-hesap
   - gosterim-tasarimi
   - olcek
-content_hash: sha256:eb2e22ba04a84a67cf0d305bc8627c7c224502987a3520d15f7998a1b8ae3644
+content_hash: sha256:0a8bb73f219bf13a506a19d1d2badcda376cb1b5c176de68bbf0f390f595400a
 classification_version: 1
 classification_batch: 7
+revised_at: "2026-12-24"
+revision_note: "Üç kural düzeldi: küçük model de adım yazmayı öğrenmişse çok kazanır, sıralı iş paralelleşmeyen iş demek değildir, hesabı programa vermek her soruda daha iyi değildir."
 ---
 ## Ara adımların adı
 
-31\. makalede bir kavramı ölçüme açtık ve bir soruyu bilerek açık bıraktık: ara adımlar cevabın gerekçesi olmak zorunda değilse, kazanç nereden geliyor?
+Aynı modele aynı matematik sorularını iki kez sor. İlkinde cevabı hemen iste, ikincisinde önce ara adımları yazdır. 2022'nin büyük modellerinden birinde doğru cevapların payı böylece %17,9'dan %56,9'a çıktı. Modelin içinde hiçbir ağırlık değişmemişti. 31\. makaledeki ölçüm ise ara adımların cevabın gerçek gerekçesi olmak zorunda olmadığını göstermişti. O hâlde kazanç nereden geliyor?
 
-Önce adı koyalım. Modelden cevabı doğrudan vermek yerine, cevaba giden ara adımları yazmasını istemenin alandaki adı **düşünce zinciri** (chain of thought). Tekniğin kendisi bir eğitim yöntemi değil; 23\. makalede kurduğumuz örnekle öğrenmenin bir kullanımı. İsteme konan çözülmüş örneklerde yalnızca cevap değil, cevaba giden adımlar da gösterilir; model o biçimi devam ettirir.
-
-Bu makale üç ayrı yerden aynı soruyu yanıtlıyor. Önce kazancın nerede olduğunu ve nerede olmadığını ölçüyor; sonra kazancın *neyden gelmediğini* üç ablasyonla eliyor; en sonunda iki bağımsız açıklama kuruyor — biri modelin mimarisinden, öbürü eğitim verisinin biçiminden.
+Modelin cevaptan önce yazdığı ara adımlara **düşünce zinciri** (chain of thought) denir. Bunu yazdırmanın bir yolu, 23\. makaledeki örnekle öğrenmedir: isteme konan çözülmüş örneklerde yalnız cevap değil, cevaba giden adımlar da durur ve model o biçimi sürdürür. Tek bir cümleyle istemek ya da modeli buna eğitmek de olur.
 
 ## Somut bir zincir
 
-Mekanizmaya girmeden önce elle bir örnek yürütelim. Soru şu: bir rafta 3 kutu var, her kutuda 12 kalem; hepsi boşaltılıp kalemler 9 kişiye eşit dağıtılıyor. Kişi başına kaç kalem düşüyor?
+Bir rafta 3 kutu var, her kutuda 12 kalem. Hepsi boşaltılıp kalemler 9 kişiye eşit dağıtılıyor. Kişi başına kaç kalem düşüyor?
 
-Doğrudan cevap düzeninde model, sorunun son token'ından hemen sonra cevabı üretmek zorunda. Yani "3", "12" ve "9" sayılarından tek bir ileri geçişte 4 sonucuna varması gerekiyor — çarpma ve bölmenin ikisi de o tek geçişin içinde.
+Cevabı hemen istersen model, sorunun son token'ından sonra doğrudan 4'ü üretmek zorunda. Önce çarpması, sonra çıkan sonucu bölmesi gerekir ve ikisi de tek bir ileri geçişin içinde olur. İki küçük işlem büyük bir modelin geçişine sığabilir. Ama aynı soruya sekiz işlem daha eklersen art arda yapılacak iş büyür, modelin katman sayısı aynı kalır.
 
-Ara adımlı düzende aynı hesap üç ayrı token dizisine yayılıyor: "3 kutu boşaltıldı, yani 3 × 12 = 36 kalem", sonra "36 kalem 9 kişiye bölünüyor", sonra "36 ÷ 9 = 4". Kritik nokta ortadaki adımda: model 36 sayısını yazdıktan sonra, o sayı artık bağlamda duruyor ve bir sonraki adımın girdisi oluyor. Model 36'yı yeniden hesaplamak zorunda değil; **okuyor**.
+Ara adımlı düzende hesap parçalara yayılır: "3 kutu boşaltıldı, yani 3 × 12 = 36 kalem", sonra "36 kalem 9 kişiye bölünüyor", sonra "36 ÷ 9 = 4". Model ilk adımda 36'yı yazar yazmaz o sayı bağlama girer ve sonraki adımın girdisi olur. Model 36'yı yeniden hesaplamak zorunda değil; **okuyor**. "36 ÷ 9 =" görünce "4" demek, sorunun tamamına bakıp "4" demekten kolaydır.
 
-15\. makaledeki tokenizasyon bulgusu tam burada bağlanıyor. Sayılar token ızgarasında parçalara bölündüğü için, uzun bir hesabı tek geçişte yapmak modelin en zayıf olduğu iştir; ara sonucu yazıp geri okumak, aynı hesabı modelin en güçlü olduğu işe — metin devam ettirmeye — çeviriyor.
+Okumanın bir bedeli de var. İlk adımda 36 yerine 38 yazılsaydı bölme de büyük olasılıkla 38'le yapılırdı; sonraki adım yazılanı çoğunlukla doğru sayar. Yine de yanlışın hangi satırda başladığını görebilirdin.
+
+15\. makalede modele uzun bir sayıyı önce virgüllü yazdırmak da böyle bir ara adımdı. Model sayının doğru bölünmüş hâlini bağlama koyuyor, hesabı onun üzerinden yapıyordu.
 
 ## Kazanç modele ve göreve bağlı
 
-Jason Wei ve arkadaşlarının NeurIPS 2022'de sunduğu çalışma tekniğin kurucu ölçümü. Düzenek olabildiğince sade: elle yazılmış sekiz çözülmüş örnek, açgözlü seçim, hiçbir ince ayar yok. Aynı sekiz örnek bütün matematik kümelerinde kullanılıyor.
-
-Sonuçlar ilkokul matematiği kümesinde şöyle:
+Jason Wei ve arkadaşlarının NeurIPS 2022'de sunduğu çalışma kazancı ölçtü. İsteme elle yazılmış sekiz çözülmüş örnek kondu, her adımda en olası token seçildi, modeller hazır hâliyle kullanıldı. PaLM ve LaMDA, Google'ın o dönemki iki model ailesi; aynı ailenin satırlarında değişen, modelin boyu. İlkokul matematiği sorularında (GSM8K) doğru cevap yüzdesi:
 
 | Model | doğrudan cevap | ara adımlarla |
 |---|---|---|
@@ -47,123 +47,134 @@ Sonuçlar ilkokul matematiği kümesinde şöyle:
 | PaLM 540B | 17,9 | 56,9 |
 | LaMDA 420M | 2,6 | 0,4 |
 | LaMDA 137B | 6,5 | 14,3 |
-| GPT-3 175B | 15,6 | 46,9 |
+| GPT-3 175B (talimatla eğitilmiş) | 15,6 | 46,9 |
 
-Tablonun en öğretici satırları küçük modellerinkiler. 420 milyon parametreli modelde ara adım istemek başarıyı 2,6'dan 0,4'e **düşürüyor**; 8 milyar parametreli modelde de küçük bir gerileme var. Teknik büyük modellerde başarıyı üçe katlarken küçük modellerde zarar veriyor. Çalışma bunu ölçekle birlikte ortaya çıkan bir yetenek olarak yorumluyor. Bu ölçümün söylediği şey, kazancın küçük modellerde olmadığı, büyüklerde olduğu; kazancın bir eşikte **aniden** mi belirdiği ise ayrı ve tartışmalı bir soru, çünkü cevap kısmen hangi ölçütle puanladığına bağlı. Bu tartışmayı ilerideki bir makalede ayrıca ele alacağız.
+Büyük modellerin çoğunda puan üçe katlanırken 420 milyon parametreli modelde 2,6'dan 0,4'e **düşüyor**. 8 milyarlık modeldeki 0,8 puanlık fark ise 1.319 soruda on kadar soru demek, gürültüden ayrılmıyor.
 
-İkinci eksen görevin zorluğu. Aynı çalışma, dört alt kümeye ayrılmış bir matematik kümesinde 540 milyar parametreli modeli ölçüyor: tek işlemle çözülen en kolay alt kümede puan 94,1'den 94,1'e, yani hiç değişmiyor; çok adımlı alt kümede 42,2'den 94,7'ye çıkıyor.
+İlk bakışta bu ters görünür: küçük modelin tek geçişe sığdırabildiği iş daha azdır, ara adıma daha çok ihtiyacı olmalı. Ama zincirdeki her adımı da aynı model yazar. Adım başına %95 isabetli bir model, dört adımın hepsini 0,95 × 0,95 × 0,95 × 0,95, yani %81 olasılıkla doğru bitirir. Adım başına %45 isabetli modelde bu olasılık %4'e iner (kendi hesabımız, adımlar birbirinden bağımsız sayılarak). 8 milyarlık model ise adım yazmadan da soruların %4,9'unu tutturuyordu; %4 olasılıkla hatasız biten bir zincir ona bir şey katmazdı. Zincir, bütün adımların doğru çıkma olasılığı doğrudan cevabın isabetini geçtiğinde kazandırır. Çalışmanın hata incelemesi de buna uyuyor: küçük modeller akıcı ama mantığı tutmayan zincirler yazıyordu. LaMDA 137B'nin yanlış cevaba varan elli zincirinin %46'sı ise neredeyse doğruydu; bir işlem hatası, karışmış bir sembol ya da atlanmış tek bir adım cevabı bozmuştu.
 
-![İki panelli çubuk karşılaştırması. Sol panelde üç model boyu için doğrudan cevap ve ara adımlı cevap çubukları yan yana durur; en küçük modelde ara adımlı çubuk daha kısadır, orta ve büyük modellerde belirgin biçimde daha uzundur. Sağ panelde aynı büyük model için iki görev türü gösterilir: tek işlemle çözülen kolay alt kümede iki çubuk eşit yükseklikte, çok adımlı alt kümede ara adımlı çubuk çok daha uzundur. Panellerin altında kazancın hem model ölçeğine hem görev zorluğuna bağlı olduğu yazılıdır.](assets/kazancin-iki-ekseni.svg "Şekil 1 — Kazanç iki eksende birden değişiyor")
+Buradan "küçük modelde işe yaramaz" kuralı çıkmaz. Zayne Sprague ve arkadaşlarının ICLR 2025'te sunduğu ölçümde 8 milyar parametreli Llama 3.1, aynı kümede örnek gösterilmeden 18,5'ten 85,4'e çıktı. Bu kuşağın modelleri ara adımlı çözümleri eğitimde bolca görüyor. Tablodaki GPT-3 de talimatla eğitilmiş sürümdü. Takeshi Kojima ve arkadaşlarının NeurIPS 2022'deki ölçümünde, başka bir matematik kümesinde ve örnek gösterilmeden, zincir bu sürümü 17,7'den 78,7'ye, aynı boydaki ham sürümü ise ancak 3,3'ten 19,0'a çıkardı. Adımı güvenilir yazmayı boy da eğitim de sağlayabiliyor.
 
-Şekil 1'in iki paneli tek bir cümleye çıkıyor: ara adımlar, yeterince büyük bir modelin yeterince adımlı bir problemde işine yarıyor. Küçük modelde ya da tek adımlı problemde kazanç yok, hatta eksi.
+Kazancın model büyürken bir eşikte **aniden** mi belirdiği ayrı ve tartışmalı bir soru, çünkü cevap kısmen hangi ölçütle puanladığına bağlı. 9\. makalede başlayan bu tartışma 78\. makalede sürüyor.
 
-Çalışmanın elle yaptığı hata çözümlemesi de kayda değer. Doğru cevap veren elli örnekte üretilen zincirlerin tamamı — tesadüfen doğru cevaba varan iki tanesi dışında — mantıksal ve matematiksel olarak doğru. Yanlış cevap veren elli örnekte ise zincirlerin yüzde 46'sı küçük bir düzeltmeyle doğru hâle geliyor: yüzde 8'i yalnızca hesap makinesi hatası taşıyor, yüzde 16'sı sembolleri karıştırmış, yüzde 22'si tek bir adımı atlamış. Kalan yüzde 54'te hata anlamı kavramada. Dışarıdan bir hesaplayıcı bağlandığında 137 milyar parametreli modelin puanı 14,3'ten 17,8'e çıkıyor — küçük ama beklenen bir kazanç.
+İkinci eksen görevin kendisi. Aynı çalışma, bir başka matematik kümesinin sorularını işlem sayısına göre ayırdı. 540 milyarlık modelde puan tek işlemli sorularda 94,1'de kaldı, çok adımlı sorularda 42,2'den 94,7'ye çıktı. İlk sayı tek başına az şey söyler: 94,1 alan modelin kazanabileceği zaten en çok 5,9 puan vardır. Tavana uzak duran LaMDA 137B'de de ayrım aynı. Tek işlemlide 73,2'den 76,2'ye, çok adımlıda 7,6'dan 44,9'a çıkıyor. Tek işlemde yazılıp sonra okunacak bir ara sonuç yoktur.
+
+![İki panelli çubuk karşılaştırması. Bütün çubuklar doğru cevap yüzdesini aynı ölçekte gösterir. Sol panelde model boyu değişir, sorular ilkokul matematiğidir: 8B modelde doğrudan cevap 4,9, ara adımlarla 4,1; 62B modelde 9,6 ve 29,9; 540B modelde 17,9 ve 56,9. Sağ panelde model hep 540B, görev değişir: tek işlemli sorularda iki çubuk da 94,1; çok adımlı sorularda doğrudan cevap 42,2, ara adımlarla 94,7. Altta kazancın, taşınacak bir ara sonuç varsa ve model adımı güvenilir yazabiliyorsa geldiği ve modellerin 2022'den olduğu yazar.](assets/kazancin-iki-ekseni.svg "Şekil 1 — Kazanç iki eksende birden değişiyor")
+
+Şekil 1'deki iki koşul birbirine karşı da çalışır. Adım çoğaldıkça doğrudan cevap zorlaşır, ama zincirin hatasız bitme olasılığı da düşer. Adım başına %95 isabetle yirmi adımın hepsi ancak %36 olasılıkla doğru çıkar.
 
 ## Kazanç neyden gelmiyor
 
-Açıklama arayışında üç sezgisel aday var ve aynı çalışma üçünü de eliyor. Her ablasyon, ara adımların bir özelliğini korurken ötekini bozuyor.
+Belki kazanç ara sonuçtan değil, bambaşka bir şeyden geliyordur. Wei ve arkadaşları böyle üç açıklamayı **ablasyonla** sınadı: bir parçayı bozar ya da çıkarır, sonucun değişip değişmediğine bakarsın. Karşılaştırma noktası, PaLM 540B'nin aynı ilkokul sorularında doğrudan cevapla aldığı 17,9.
 
-**Yalnızca denklem.** Belki kazanç, modelin problemi bir denkleme çevirmesinden geliyordur. Modelden ara adım yerine yalnızca çözülecek denklemi yazması isteniyor. İlkokul matematiğinde bu neredeyse hiç yardımcı olmuyor; tek ya da iki adımlı problemlerde ise yardımcı oluyor. Yani zor problemlerde denklemin kendisini kurmak, doğal dildeki ara adımlar olmadan yapılamıyor.
+**Yalnızca denklem.** Belki kazanç, modelin problemi bir denkleme çevirmesinden geliyordur. Modelden ara adım yerine yalnızca çözülecek denklemi yazması isteniyor. Puan ancak 21,7 oluyor. Bir iki adımlı sorularda ise denklem de iş görüyor, bazı kümelerde zincire yakın kazandırıyor. Yazarlara göre uzun soruyu doğrudan denkleme çevirmek zor. Bizim okumamızla bir neden daha var: "3 × 12 ÷ 9 = 4" yazmak 36'yı hiç yazmaz, iki işlem yine tek seferde yapılır.
 
-**Yalnızca değişken hesap.** Belki kazanç, modelin zor problemde daha fazla token üretmesinden, yani daha çok hesap harcamasından geliyordur. Bunu sınamak için modelden ara adım yerine, gereken denklemin karakter sayısı kadar nokta üretmesi isteniyor. Sonuç doğrudan cevaptan farksız. Fazladan token üretmek, tek başına, kazancı vermiyor.
+**Yalnızca nokta.** Belki kazanç, modelin zor problemde daha fazla token üretmesinden, yani daha çok hesap harcamasından geliyordur. Bunu sınamak için modelden ara adım yerine, gereken denklemin karakter sayısı kadar nokta üretmesi isteniyor. Puan 17,7; doğrudan cevaptan farksız.
 
-**Cevaptan sonra gerekçe.** Belki ara adımlar yalnızca modelin ön eğitimde öğrendiği ilgili bilgiyi harekete geçiriyordur. Bunu sınamak için zincir cevaptan **sonra** yazdırılıyor. Sonuç yine doğrudan cevaptan farksız.
+**Cevaptan sonra gerekçe.** Belki çözülmüş örnekleri görmek, modelin ön eğitimde öğrendiği ilgili bilgiyi harekete geçiriyordur. Bu kez örneklerdeki çözümler yerinde duruyor, yalnız cevabın **arkasına** alınıyor. Model konuyu ve çözüm yolunu yine görüyor. Puan 18,0; yine farksız. Adımlar cevaptan önce yazılınca aynı deneyde 56,5 (bu bölümdeki sayılar çalışmanın Nisan 2022 ön baskısının tablosundan; son sürüm onları yalnız grafikle veriyor).
 
-![Beş çubuklu bir karşılaştırma. Soldan sağa doğrudan cevap, yalnızca denklem, yalnızca nokta üretimi, cevaptan sonra gerekçe ve ara adımlı cevap çubukları yer alır. İlk dört çubuk birbirine yakın yükseklikteyken beşinci çubuk belirgin biçimde daha uzundur. Çubukların altında her ablasyonun neyi koruyup neyi bozduğu kısa etiketlerle yazılıdır ve kazancın ne fazladan hesaptan ne de bilgi hatırlatmadan geldiği belirtilir; son satır çubuk boylarının şematik olduğunu, ölçülen şeyin ilk dördünün yakınlığı ile sonuncunun yüksekliği olduğunu söyler.](assets/uc-ablasyon.svg "Şekil 2 — Üç aday açıklama, üç eleme")
+![Beş çubukta 540 milyar parametreli PaLM'in ilkokul matematiğindeki doğru cevap yüzdesi. Doğrudan cevap 17,9. Yalnızca denklem 21,7; altında ara sonuç yok yazar. Yalnızca nokta 17,7; altında sonuç taşımıyor yazar. Cevaptan sonra gerekçe 18,0; altında sıra ters yazar. Ara adımlar cevaptan önce 56,5; altında sonuç taşıyor yazar. İlk dört çubuk birbirine yakın, sonuncusu yaklaşık üç kat uzundur.](assets/uc-ablasyon.svg "Şekil 2 — Üç ablasyonun ölçülen puanları")
 
-Şekil 2'deki dördüncü çubuk özellikle önemli, çünkü 30\. makalede ölçtüğümüz şemanın alan sırası bulgusunun kurucu hâli. Aynı sayıda token, aynı içerik, yalnızca sıra farklı: cevap önce gelirse kazanç yok. Sebebi 10\. makaledeki otoregresif döngü — model her adımda kendi ürettiği metne koşullanır, dolayısıyla cevaptan sonra yazılan hiçbir şey cevabı etkileyemez.
+Şekil 2'deki dördüncü çubuk, 30\. makalede ölçtüğümüz alan sırasıyla aynı şeyi gösteriyor: içerik duruyor, sıra değişiyor ve cevap önce gelince kazanç kalmıyor. Sebebi 10\. makaledeki üretim döngüsü. Model her adımda kendi ürettiği metne koşullanır, dolayısıyla cevaptan sonra yazılan hiçbir şey cevabı etkileyemez.
 
-> **Kendini yokla:** Nokta üretme ablasyonu neden "fazladan hesap" açıklamasını eliyor da, "üretilen token sayısı hiç önemli değil" sonucuna götürmüyor?
+Nokta deneyi daha ince bir soru bırakıyor. Model noktaları yazarken de soruyu görür ve her noktada katmanlarını bir kez daha çalıştırır; bu neden yetmiyor? Çünkü çıkan token "." olduğunda sonraki geçiş hazır bir sonuçla başlamaz. 36 yazıldığında başlar.
 
-Çünkü ablasyon token sayısını sabit tutup **içeriği** boşaltıyor. Nokta üretmek modele fazladan geçiş kazandırır ama o geçişlerin girdisi bilgi taşımaz; bir sonraki adımda koşullanacak bir ara sonuç yoktur. Sonuç şu: token sayısı gerekli olabilir, ama tek başına yeterli değil — token'ların **neye** koşullandığı belirleyici.
+Fazladan token büsbütün değersiz de değil. Aralık 2026 tarihli bir ölçümde yeni modellerin neredeyse hepsi, soruyla cevap arasına konan ve yeni bilgi taşımayan metinden (nokta ya da sayı dizisi, sorunun yinelenmesi gibi) kazanç sağladı; kazanç çoğunda küçük, birkaçında belirgindi. Böyle metin modele aynı anda yapılabilecek hesap için yer açıyor, ama yazılmış bir ara sonucun yerini tutmuyor.
 
-Bir gözlem daha aynı yöne bakıyor. Takeshi Kojima ve arkadaşlarının NeurIPS 2022'de gösterdiği gibi, isteme hiç çözülmüş örnek koymadan yalnızca "adım adım düşünelim" cümlesini eklemek de kazanç veriyor — 22\. makalede bu cümlenin iki matematik kümesindeki puanlarını (78,7 ve 40,7) otomatik istem aramasıyla karşılaştırmıştık. Tek bir cümle, hiçbir örnek göstermeden aynı davranışı tetikleyebiliyorsa, kazancın kaynağı gösterimlerin taşıdığı bilgi olamaz. Geriye tek bir aday kalıyor: üretimin **biçimi**.
+Ablasyonlardan iki koşul çıkıyor: yazılan şey cevaptan önce gelmeli ve sonraki adımın kullanacağı bir sonuç taşımalı. Noktalar birinciyi, cevaptan sonraki gerekçe ikinciyi sağlıyor; ikisi de tek başına yetmedi.
+
+Çözülmüş örnek ise şart değil. Kojima ve arkadaşları isteme yalnızca "adım adım düşünelim" cümlesini eklemişti; 22\. makalede de gördüğün 17,7'den 78,7'ye çıkış bununla oldu. İlkokul matematiğinde puan 10,4'ten 40,7'ye çıktı. Aynı modele çözülmüş örnek de verilince bunun üstüne 14 ve 8 puan daha geldi.
 
 ## Birinci açıklama: sabit derinlik ve sıralı hesap
 
-İlk açıklama mimariden geliyor ve 7\. makaledeki yapıyı hatırlamayı gerektiriyor. Bir Transformer, sabit sayıda katmandan oluşur. Tek bir token üretilirken yapılan hesabın derinliği bu katman sayısıyla sınırlıdır ve girdi uzadıkça artmaz. Yani model bir token'lık zamanda ancak sabit sayıda ardışık dönüşüm yapabilir.
+7\. makaledeki Transformer sabit sayıda katmandan oluşur. Tek bir token üretilirken yapılan hesabın derinliği bu katman sayısıyla sınırlıdır ve girdi uzadıkça artmaz. Yani model bir token'lık zamanda ancak sabit sayıda ardışık dönüşüm yapabilir. Problem büyüdükçe art arda yapılması gereken iş de büyüyorsa, sayısı sabit katmanlar bir yerde yetmez. Böyle işe **sıralı hesap** (serial computation) deniyor.
 
-Bazı problemler ise doğaları gereği **sıralı hesap** (serial computation) ister: her adımın girdisi bir önceki adımın çıktısıdır ve adımlar paralelleştirilemez. Bir permütasyon dizisini sırayla bileştirmek ya da bir sayıyı arka arkaya kare almak böyledir.
+Masada beş bardak olsun, biri bardakların yerini arka arkaya değiştirsin. Sonunda hangi bardak nerede? Hamleleri baştan sona tek tek izleyebilirsin. Daha kısa bir yol da var: komşu hamleleri ikişer ikişer tek hamlede birleştirir, çıkanları yeniden ikişer ikişer birleştirirsin. 8 hamle böyle 3 turda, 1.024 hamle 10 turda biter. İşin bir bölümü aynı anda yapılabiliyor, ama tur sayısı hamlelerle birlikte yine büyüyor. Katman sayısı büyümüyor.
 
-Zhiyuan Li ve arkadaşlarının ICLR 2024'te sunduğu çalışma bu gerilimi biçimsel olarak kuruyor. Sabit derinlikli ve sabit bit hassasiyetli bir kod çözücü, ara adım üretmeden yalnızca sığ bir hesap sınıfını çözebiliyor. Buna karşılık `T` adımlık bir düşünce zinciriyle — embedding boyutunun girdi uzunluğunun logaritmasıyla büyümesine izin verilirse — aynı sabit derinlikli model, `T` boyutunda bir mantık devresiyle çözülebilen **her** problemi çözebiliyor. Ara adım üretmek, mimarinin veremediği derinliği zaman ekseninde satın alıyor.
+Zhiyuan Li ve arkadaşlarının ICLR 2024'te sunduğu çalışma, ara adımın bu sınırı nasıl kaldırdığını ispatlıyor. Fikir şu: hesabı, her biri bir iki girdiden tek bir çıktı üreten küçük kapılara böl. Model her ara adımda bir kapının sonucunu yazarsa `T` kapılı hesabı yaklaşık `T` adımda yürütür ve hiçbir adımda küçük bir işten fazlasını yapmaz. Teoreme göre `T` kapıyla çözülebilen her problem için, uygun ağırlıklarla bunu yapan sabit derinlikli bir model vardır. Tek koşul, kapıların sıra numarası sığsın diye vektörlerin girdiyle birlikte biraz genişlemesi.
 
-![Üç bölümlü bir şema. Solda tek bir token için katman yığını gösterilir; yığının yüksekliği sabittir ve yanında derinliğin girdi uzunluğundan bağımsız olduğu yazılıdır. Ortada ok işaretiyle bir dönüşüm gösterilir. Sağda art arda üretilen token kutuları vardır; her kutunun altında aynı sabit yükseklikte bir yığın durur ve kutular arasında soldan sağa bir bağ zinciri çizilmiştir. Şeklin altında sabit derinliğin bir çağrıda yapılabilecek ardışık hesabı sınırladığı, üretilen her token'ın bu sınırı bir kez daha ödeyerek hesabı zaman eksenine yaydığı belirtilir.](assets/derinlik-ve-sirali-hesap.svg "Şekil 3 — Derinliği zamana çevirmek")
+Aynı derinlikteki model, sayıları sabit hassasiyetle tutuyorsa ve ara adım yazmıyorsa çok daha azını yapabilir. Uzun bir 0–1 dizisinde 1'lerin sayısı tek mi, çift mi? Dizi yeterince uzayınca bunu bile bulamaz. Ara adımla ise diziyi soldan sağa geçer ve her adımda o ana kadarki durumu yazar: 1, 0, 1, 1 için tek, tek, çift, tek.
 
-Şekil 3, 10\. makaledeki token kutularının yeni bir okuması. Orada döngü bir üretim mekanizmasıydı; burada bir hesap mekanizması. Her yeni token, sabit derinlikli yığının bir kez daha çalıştırılması demek — ve önceki token'ların hepsi bağlamda durduğu için, yığın bir önceki adımın sonucunu girdi olarak alabiliyor.
+Teorem böyle ağırlıkların var olduğunu söyler, eğitimin onları bulacağını söylemez. 31\. makalede bütün ara adımlarıyla çözülmüş sorular üzerinde eğitilen model, eğitimde görmediği büyüklükte yine çöküyordu.
 
-Aynı çalışma bunu deneyle de gösteriyor. Beş elemanlı permütasyonların bileşkesini hesaplayan bir görevde, ara adım üretmeyen model yaklaşık yüzde 20'de kalıyor — bu, beş seçenek arasından rastgele seçim yapmakla aynı. Ara adım üretimi açıldığında görev çözülüyor. Deneyin en titiz yanı kontrol koşulunda. Ara adımlı eğitimin bir istatistiksel avantajı var: model daha çok etiket görüyor. Bunu ayıklamak için üçüncü bir düzen kuruluyor — ara adımlar modele **ipucu etiketi** olarak öğretiliyor ama cevap yine tek seferde isteniyor. Bu düzen tabandan daha iyi çıkıyor; buna karşılık sıralı hesap gerektiren üç görevde ara adım **üretimi** ikisini de belirgin farkla geçiyor ve fark derinlik azaldıkça büyüyor. Yani üstünlüğün asıl kaynağı fazladan etiket değil, çıkarım anında adım üretmenin kendisi.
+![Solda, cevap hemen isteniyor başlığı altında tek bir geçiş: soru kutusundan çıkan ok katman 1, 2 ve 3'ten oluşan yığına girer, üstünden 4 çıkar. Sağda, önce ara sonuç yazılıyor başlığı altında aynı yığın iki kez çalışır. İlkine soru girer, 36 çıkar. 36'dan çıkan ok ikinci yığının altına iner; oraya soru ile 36 birlikte girer ve üstten 4 çıkar. Altta solda çarpmanın da bölmenin de tek geçişin katmanlarına sığmak zorunda olduğu, sağda ikinci geçişin 36'yı hazır bulup yeniden birinci katmandan başladığı yazar.](assets/derinlik-ve-sirali-hesap.svg "Şekil 3 — Derinliği zamana çevirmek")
+
+Şekil 3, 10\. makaledeki üretim döngüsüne başka bir gözle bakıyor. Orada döngü bir üretim mekanizmasıydı; burada bir hesap mekanizması. Her yeni token, sabit derinlikli yığının bir kez daha çalıştırılması demek ve önceki token'ların hepsi bağlamda durduğu için yığın bir önceki adımın sonucunu girdi olarak alabiliyor. Katmanlara sığmayan hesap böylece zaman eksenine yayılıyor.
+
+Aynı çalışma bunu sıfırdan eğittiği küçük modellerde de sınadı. Beş nesnenin yer değiştirmelerini art arda birleştiren görevde, ara adım yazmayan model yaklaşık yüzde 20'de kaldı; beş seçenek arasından rastgele seçim yapmakla aynı. Ara adım yazınca görev çözüldü. Ama ara adımlarla eğitilen model daha çok etiket görür, kazanç bundan da gelebilir. Bunu ayıklamak için üçüncü bir düzen kuruldu. Ara adımlar modele **ipucu etiketi** olarak öğretildi, ama cevap yine tek seferde istendi. Bu düzen tabandan daha iyi çıktı; sıralı hesap gerektiren üç görevde ise ara adım **yazmak** ikisini de belirgin farkla geçti ve fark derinlik azaldıkça büyüdü. Yani üstünlüğün asıl kaynağı fazladan etiket değil, çıkarım anında adım üretmenin kendisi.
 
 ## İkinci açıklama: verinin yerel yapısı
 
-İkinci açıklama mimariye değil, eğitim verisinin biçimine bakıyor.
+Fransa'nın başkentinin iklimi nasıldır? Burada bölünecek uzun bir hesap yok, ara adım yine de yardım edebilir. Modelin okuduğu bir metin Fransa'nın başkentini, bir başkası Paris'in iklimini anlatır; ikisini birleştiren cümle seyrektir. Model önce "Paris" yazarsa önünde iki tanıdık adım kalır.
 
-Ben Prystawski ve arkadaşlarının NeurIPS 2023'te sunduğu çalışma kontrollü bir dünya kuruyor. Yüz değişkenli olasılık ağları üretiliyor; her ağdan bir milyon örnek yazılıyor ve bu örneklerle sıfırdan küçük bir model eğitiliyor. Kritik değişken, her örneğin ağın **hangi** değişkenlerini içerdiği. Üç koşul var: örnekler ağın neredeyse tamamını içeriyor; örnekler yalnızca birbirine komşu değişkenlerden oluşan yerel öbekler içeriyor; ya da örnekler yerel ama yanlış bir komşuluk tanımına göre seçiliyor.
+Ben Prystawski ve arkadaşları NeurIPS 2023'te bu fikri kontrollü bir dünyada sınadı. Yüz değişkenli yapay ağlar kurdular; değişkenler birbirini, yağmurun yolu ıslatması ve ıslak yolun fren mesafesini uzatması gibi etkiliyor (benzetme bizim). Her ağdan bir milyon örnek üretip bunlarla sıfırdan küçük bir model eğittiler. Sonra sordular: eğitimde hiç yan yana görülmemiş iki değişkenden birini bilen model, ötekinin ne kadar olası olduğunu ne kadar doğru buluyor? Düzenden düzene değişen, eğitim örneklerinde **hangi** değişkenlerin birlikte göründüğüydü.
 
-Ölçüm, eğitimde hiç birlikte görülmemiş değişken çiftleri arasındaki koşullu olasılığın ne kadar doğru kestirildiği. Sonuç net: ara adım üretmek yalnızca **yerel yapılı** koşulda kazandırıyor. Ağın tamamını gören modelde de, yanlış yerellikle eğitilen modelde de kazanç yok.
+- **Yerel öbekler.** Yağmur ile ıslak yol birlikte, ıslak yol ile fren mesafesi birlikte görülüyor. Yağmur ile fren mesafesi yan yana gelmiyor. Ara adım ıslak yoldan geçerek ikisini bağlıyor ve doğrudan tahminden isabetli çıkıyor.
+- **Ağın neredeyse tamamı.** Her örnekte değişkenlerin çoğu var. Doğrudan tahmin de zincir de aynı hızda iyileşiyor, zincirin ek getirisi kalmıyor.
+- **Yanlış öbekler.** Birlikte görülen değişkenler birbirini neredeyse hiç etkilemiyor. Basamak olacak bir ilişki öğrenilmediği için zincir de kazandırmıyor.
 
-Sebebi sezgisel olarak şöyle. Eğitim verisi yerel öbeklerden oluşuyorsa, model komşu değişkenler arasındaki ilişkileri iyi öğrenir; hiç birlikte görmediği uzak çiftler arasındaki ilişkiyi ise öğrenemez. Ara adım üretmek, uzak çifti bir dizi komşu adıma bölüyor ve her adımda modelin iyi bildiği bir ilişkiyi kullanıyor. Kısa ve güvenilir sıçramaların zinciri, tek bir uzun ve güvenilmez sıçramadan daha isabetli oluyor.
+Yerel öbeklerde model, yan yana hiç görmediği bir çift sorulunca tutunacak bir şey bulamaz ve genel bir tahmine düşer. Ara adımlar aynı yolu iyi bildiği kısa sıçramalara böler. Bu sıçramalar kusursuz değildir; tek bir zincir ara adımda yanlış bir değer seçip ona kilitlenebilir. Deneyde kısa sıçramaların üstünlüğü on zincirin tahmini ortalanarak ölçüldü; bir iki zincirle hata yüksek kalıyordu.
 
-Çalışma bir de kontrol kestirimi kullanıyor: ara adım olarak, hedefle ilgisiz rastgele değişkenler ürettiriliyor. Kazanç kayboluyor. Bu, Wei'nin nokta üretme ablasyonunun aynısıdır ve iki bağımsız düzenekten aynı sonucu verir: ara adımın **içeriği** işin merkezinde.
+Ara adım olarak hedefle ilgisiz rastgele değişkenler ürettirilince kazanç kayboluyor. Nokta deneyinde ara adım boştu, burada dolu ama ilgisiz; ikisi de kazandırmıyor. Ara adımın **içeriği** işin merkezinde.
 
-Bu açıklama 4\. ve 8\. makalelerle doğrudan bağlantılı. Dağılımsal hipotez, anlamın birlikte geçme örüntüsünden doğduğunu söylüyordu. İnsan metinleri de yerel yapılıdır: bir metinde birlikte anılan şeyler genellikle birbirine yakın kavramlardır, uzak çiftler nadiren aynı cümlede geçer. Düşünce zincirinin işe yaraması, ön eğitim derleminin bu özelliğinden besleniyor.
+Bunlar yapay dünyalarda ölçüldü. Yazarlar insan metniyle eğitilen büyük modellerde de benzer bir etki bekliyor, ama bunu doğrudan ölçmediler.
+
+İki açıklama birbirini dışlamıyor. Birincisi hesabın neden bölünmesi gerektiğini, ikincisi ayrı ayrı bilinen şeylerin neden adım adım birleştiğini açıklıyor. Kalem sorusunda ilki, başkentin iklimi sorusunda ikincisi iş görüyor. İkisinde de uzak bir sonuç, modelin tek tek yapabildiği kısa adımlara bölünüyor.
+
+Baştaki soru da burada kapanıyor. Zincir hesap taşıdığı yerde çoğu zaman gerçekten kullanılır; 36 yanlış yazılırsa bölme de büyük olasılıkla yanlış sayıyla yapılır. Ne kadar kullanıldığı göreve göre değişir, bunun ölçümü 67\. makalede. Üstelik cevabı etkileyen her şey zincirde yazmak zorunda değildir. 31\. makalede kullanıcının "bence cevap (A)" sözüyle cevabını değiştiren model, o sözü zincirinde neredeyse hiç anmıyordu.
 
 ## Gösterimlerdeki adımlar doğru olmak zorunda mı
 
-Şimdi bu fikri zorlayan bir soru. Eğer ara adımlar bir hesabı taşıyorsa, isteme konan örnek zincirlerin doğru olması gerekmez mi?
+Ara adımlar bir hesabı taşıyorsa, isteme konan örnek zincirlerin doğru olması gerekmez mi? Boshi Wang ve arkadaşlarının ACL 2023'te sunduğu çalışma bunu, örnekleri kasten bozarak sınadı. Kalem sorusu isteme konan örnek olsaydı düzenler şöyle görünürdü (uyarlama bizim):
 
-Boshi Wang ve arkadaşlarının ACL 2023'te sunduğu çalışma tam bunu sınıyor. İsteme konan çözülmüş örneklerin akıl yürütmesi kasten bozuluyor: adımlar hem yanlış sayılar taşıyor hem birbirinden çıkmıyor hem de cevaba mantıksal olarak götürmüyor. Hedef sorular değişmiyor.
+- **Doğru:** "3 × 12 = 36 kalem var, 36 ÷ 9 = 4. Cevap 4."
+- **Geçersiz:** "3 kutuda 12 kalem var, 12 + 3 = 15 eder. 9 kişi paylaşınca 15 − 11 = 4 kalır. Cevap 4."
+- **Sırası bozuk:** "36 ÷ 9 = 4 kalem var, 3 × 12 = 36. Cevap 4."
+- **İlgisiz:** "5 sepette 20 elma var, 20 ÷ 5 = 4. Cevap 4."
 
-| Düzen | İlkokul matematiği | Çok adımlı soru |
+Geçersiz örnekte sorunun kendi sayıları, konusu ve doğru son cevap yerinde duruyor; bozulan, aradaki çıkarımlar. Modele asıl sorulan sorular hiç değişmiyor. Tablonun son sütunu iki olguyu birleştiren bilgi sorularına ait; F1, modelin cevabının beklenen cevapla ne kadar örtüştüğünü 100 üzerinden puanlıyor.
+
+| Örneklerdeki ara adımlar | İlkokul matematiği (doğru %) | İki olgulu bilgi sorusu (F1) |
 |---|---|---|
-| örneklerde ara adım yok | 15,4 | 20,6 |
-| doğru ara adımlar | 48,5 | 45,2 |
-| geçersiz ara adımlar | 39,5 | 39,4 |
-| ilgisiz ara adımlar | 11,0 | 23,9 |
+| ara adım yok | 15,4 | 20,6 |
+| doğru | 48,5 | 45,2 |
+| geçersiz | 39,5 | 39,4 |
+| sırası bozuk | 23,1 | 33,8 |
+| ilgisiz | 11,0 | 23,9 |
 
-Geçersiz akıl yürütmeyle bile kazancın büyük kısmı korunuyor; zincirin kalitesini doğrudan ölçen içsel ölçütlerde korunan pay yüzde 90'ı geçiyor. Buna karşılık adımların soruyla **ilgisi** koparıldığında başarı, ara adımsız düzenin bile altına düşüyor. Adımların sırası bozulduğunda da benzer bir çöküş var.
+Geçersiz akıl yürütmeyle bile kazancın yaklaşık dörtte üçü kalıyor: matematikte 33,1 puanın 24,1'i. Bu, birinci açıklamayı çürütmüyor, çünkü ortada iki ayrı zincir var. Bozulan, istemdeki örnek. Hesabı taşıyan ise modelin yeni soru için kendi yazdığı zincir ve o büyük ölçüde sağlam kalıyor. Model, çözümde geçmesi gereken ara sayıların doğru örneklerle %44'ünü, geçersiz örneklerle %40'ını yazıyor. Örnek ona işin düzenini gösteriyor: sorudaki sayıları kullan, sırayla yaz, sonra cevapla.
 
-> **Kendini yokla:** Geçersiz adımlarla kazancın korunması, 23\. makaledeki hangi bulgunun kardeşi?
+Bu düzen bozulunca kazanç da gidiyor. Sıra bozulduğunda matematikteki kazancın dörtte birinden azı, bilgi sorularındakinin yarısı kadarı kalıyor. Adımların soruyla **ilgisi** koparıldığında matematikte puan ara adımsız düzenin bile altına düşüyor, bilgi sorularında onu ancak üç puan geçiyor.
 
-23\. makalede, gösterimlerdeki etiketler rastgele değiştirildiğinde kazancın yüzde 90'dan fazlasının korunduğunu, ama girdi dağılımı ya da biçim bozulduğunda kazancın çöktüğünü ölçmüştük. Buradaki tablo aynı örüntünün ara adımlar için tekrarı: gösterimler modele *ne yapacağını* öğretiyor, *nasıl doğru yapılacağını* değil. Doğruluk gösterimden değil, modelin kendisinden geliyor.
+23\. makalede de etiketlerin hepsi yanlışken kazancın çoğu kalıyordu, çünkü örnekler modele yapmayı bildiği işi tarif ediyordu. Tarife duyulan ihtiyaç eğitimle azalıyor: ara adımlı çözümlerle eğitilmiş bir modelde ilgisiz örneklerle alınan puan (64,5), doğru örneklerdekinin (63,8) altına inmedi.
 
 ## Kazanç nerede yok
 
-22\. makalede Zayne Sprague ve arkadaşlarının ICLR 2025 meta-analizini görmüştük: kazanç sembolikte 14,2, matematikte 12,3, mantıkta 6,9 ve **diğer bütün görevlerde 0,7** puan. Aynı çalışmanın bu makaleye ait olan iki bulgusu daha var.
+22\. makalede gördüğün Sprague çalışmasında kazanç sembolik işlerde 14,2, matematikte 12,3, mantıkta 6,9 ve **diğer bütün görevlerde 0,7** puandı. Aynı ayrım tek bir sınavın içinde de çıkıyor. Yazarlar çok konulu MMLU'nun sorularını, soruda ya da modelin cevabında eşittir işareti geçip geçmemesine göre ayırdı. İşaret soruların yalnız onda birinde geçiyor, ama on dört modelin toplam kazancının %57'si o sorulardan geliyor (toplama bizim); bir modelde bu pay %94. Matematik dışında kazancın ne zaman geleceğini önceden söyleyen hiçbir özellik bulunamadı.
 
-Birincisi keskin bir ayrım testi. Geniş kapsamlı bir çoktan seçmeli kümede kazancın nereden geldiğini bulmak için sorular ikiye ayrılıyor: soruda ya da modelin cevabında eşittir işareti geçenler ve geçmeyenler. Toplam kazancın yüzde 95'e varan kısmı ilk gruptan geliyor. Matematik dışında kazancın ne zaman geleceğini önceden söyleyen hiçbir özellik bulunamıyor.
+Çalışma, kazancın işin hangi aşamasında doğduğuna da baktı. Kalem sorusunda planı kurmak "kalem = 3 × 12, pay = kalem ÷ 9" yazmaktır; yürütmek, önce 36'yı sonra 4'ü bulmaktır. GPT-4o Mini ilkokul matematiğinde doğrudan cevapla 32,8 alıyor. Planı yazıp hemen cevap verince 39,3'e, aynı planı adım adım yürütünce 92,0'a çıkıyor. Düz zincir 94,2. Kazancın büyük kısmı işi kurmaktan değil, ara sonuçları yazarak yürütmekten geliyor. Birinci açıklamanın beklediği de bu.
 
-İkincisi kazancın kaynağını ayrıştırıyor. Matematik ve mantık soruları iki aşamaya bölünebilir: problemi biçimsel bir plana çevirmek ve o planı yürütmek. Beş düzen karşılaştırılıyor — doğrudan cevap, ara adımlar, plan üretip doğrudan çözdürmek, plan üretip ara adımlarla çözdürmek ve plan üretip bir dış çözücüye çalıştırmak. Sonuç: yalnızca planı üretmek kazancın büyük kısmını vermiyor; kazanç yürütme aşamasında. Ama aynı planı bir Python yorumlayıcısına ya da bir teorem kanıtlayıcısına verdiğinizde sonuç ara adımlardan belirgin biçimde daha iyi.
+Yürütmeyi modelden alıp bir programa vermek de mümkün: plan, örneğin Python kodu olarak yazılır ve hesabı yorumlayıcı yapar. Planı kurmak kolay, yürütmek zorsa bu yol açık ara iyi. Aynı sorulardaki sayılar büyütülünce denenen dört model programla 44–70, düz zincirle 20–52 puan aldı. Sayılar küçükken dört modelin üçünde düz zincir öndeydi. Soruyu programa çevirmek zorsa çözücü de kurtarmıyor. Günlük dille yazılmış mantık sorularında çözücü planların bir bölümünü okuyamadı ve düz zincir dört modelin dördünde de öndeydi.
 
-Bu, tekniğin yerini belirliyor: düşünce zinciri, sembolik bir çözücünün evrensel ama kaba bir yaklaşımı. Çözücünün olduğu yerde çözücü kazanıyor; olmadığı yerde ise zaten kazanç küçük.
-
-Bir kapsam uyarısı gerekli. Buradaki ölçümlerin tamamı **istemle** tetiklenen ara adımlara ait: model hazır alınıyor, ağırlıklarına dokunulmuyor, yalnızca isteme örnek ya da bir cümle konuyor. Ara adım üretmek üzere ayrıca eğitilmiş modellerde tablonun aynı kalacağını varsaymak için bir sebep yok; onların nasıl eğitildiğini ve neyi değiştirdiğini 34\. makalede kuracağız. Bu makalenin ölçtüğü şey, eğitim değişmeden yalnızca istemle ne kadar yol alınabildiği.
+Bu yazıdaki kanıtlar iki ayrı türden. Kazanç ölçümleri, hazır modellere yalnız **istemle** yazdırılan ara adımlara ait. İki açıklamanın deneyleri ise sıfırdan eğitilmiş küçük modellerden; büyük dil modellerinde de aynı nedenlerin işlediği, bu deneylerin desteklediği bir çıkarım. Ölçümlerin çoğu da 2022'nin modellerine ait. 2025'te zor fen sorularıyla ölçülen sohbet modelleri adımları çoğu zaman istenmeden yazıyordu; "adım adım düşün" demek de bunun üstüne az şey kattı. Ara adım yazmak üzere ayrıca eğitilen modeller 34\. makalenin konusu.
 
 ## Ara adımların disiplini
 
-**Kazanç ölçeğe bağlıdır.** Küçük modellerde ara adım istemek başarıyı düşürebiliyor. Bir teknik "işe yarıyor" derken hangi ölçekte ölçüldüğü sorulmalı.
+**Önce ara sonucu ara.** Kalem sorusunu kendin çözsen kenara 36'yı not edersin. Bir kitabın yazarını hatırlarken not edecek bir şey yoktur; orada zincir yalnız token harcar.
 
-**Kazanç görev zorluğuna bağlıdır.** Tek adımlı bir işte kazanç sıfır. Adım sayısı arttıkça kazanç büyüyor.
-
-**Ara adım cevaptan önce üretilmelidir.** Cevaptan sonra yazılan gerekçe hiçbir şey değiştirmiyor; bu, 30\. makaledeki şema kuralının kaynağı.
-
-**Boş token kazanç getirmiyor.** Uzunluk değil, üretilen içeriğin bir sonraki adıma koşullanması belirleyici.
-
-**Gösterimlerde ilgi ve sıra, doğruluktan önemli.** Örnek zincirleri kusursuz olmak zorunda değil; soruyla ilgili ve doğru sıralı olmak zorunda.
-
-**Sembolik bir çözücü varsa onu kullan.** Ara adımlar yürütmeyi iyileştiriyor ama gerçek bir yorumlayıcının altında kalıyor.
-
-**Teknik bedelsiz değil.** Kazancın olmadığı görevlerde ara adım istemek yalnızca boşa token harcamak demektir; kazancın olduğu görevlerde bile fatura üretilen token sayısıyla birlikte büyür — hem de doğrusaldan hızlı, çünkü her yeni token bağlamdaki bütün eski token'lara bakar.
+**Adımı cevaptan önce yazdır.** 30\. makaledeki şema kuralının nedeni de budur: gerekçe alanı cevap alanından önce gelmeli.
 
 ### Sırada ne var
 
-Bu makalede kazancın mekanizmasını kurduk ve mekanizmanın bir yan etkisi var: model artık cevaba varmadan önce yüzlerce, bazen binlerce token üretiyor. Bu token'ların hepsi, 26\. ve 28\. makalelerde muhasebesini çıkardığımız adım adım üretim aşamasında, yani belleğin dar boğaz olduğu tarafta harcanıyor.
-
-Sonraki makale bu faturayı bir eksene çeviriyor. Eğer daha fazla düşünmek daha iyi cevap veriyorsa, ne kadar düşünme satın alınabilir, bu para nereye gider ve aynı parayı modeli büyütmeye harcamak daha mı iyi olurdu? 9\. makalede eğitim tarafında kurduğumuz hesap ekseninin çıkarım tarafındaki karşılığı burada açılıyor.
+Ara adım yazan model cevaba varmadan önce yüzlerce, bazen binlerce token üretir. Hepsi 26\. ve 28\. makalelerde muhasebesini çıkardığımız adım adım üretim aşamasında, belleğin darboğaz olduğu tarafta harcanır ve bedel token sayısıyla aşağı yukarı doğru orantılı büyür. Sonraki makale bunu bir bütçe sorusuna çeviriyor: ne kadar düşünme satın almaya değer ve aynı parayı modeli büyütmeye harcamak ne zaman daha iyidir?
 
 ## Kaynakça
 
-- Wei, J., Wang, X., Schuurmans, D., Bosma, M., Ichter, B., Xia, F., Chi, E. H., Le, Q. V. & Zhou, D. (2022). *Chain-of-Thought Prompting Elicits Reasoning in Large Language Models*. NeurIPS 2022. [Bağlantı](https://proceedings.neurips.cc/paper_files/paper/2022/hash/9d5609613524ecf4f15af0f7b31abca4-Abstract-Conference.html)
+- Wei, J., Wang, X., Schuurmans, D., Bosma, M., Ichter, B., Xia, F., Chi, E. H., Le, Q. V. & Zhou, D. (2022). *Chain-of-Thought Prompting Elicits Reasoning in Large Language Models*. NeurIPS 2022. [Bağlantı](https://proceedings.neurips.cc/paper_files/paper/2022/hash/9d5609613524ecf4f15af0f7b31abca4-Abstract-Conference.html) · [Nisan 2022 ön baskısı](https://arxiv.org/abs/2201.11903v2)
+- Sprague, Z., Yin, F., Rodriguez, J. D., Jiang, D., Wadhwa, M., Singhal, P., Zhao, X., Ye, X., Mahowald, K. & Durrett, G. (2025). *To CoT or not to CoT? Chain-of-thought helps mainly on math and symbolic reasoning*. ICLR 2025. [Bağlantı](https://proceedings.iclr.cc/paper_files/paper/2025/hash/ead542f13a38179d1b55b88610f959a1-Abstract-Conference.html)
+- Kojima, T., Gu, S. S., Reid, M., Matsuo, Y. & Iwasawa, Y. (2022). *Large Language Models are Zero-Shot Reasoners*. NeurIPS 2022, s. 22199–22213. [Bağlantı](https://proceedings.neurips.cc/paper_files/paper/2022/hash/8bb0d291acd4acf06ef112099c16f326-Abstract-Conference.html)
+- Taylor, J., Goldowsky-Dill, N., Read, T. ve ark. (2026). *Evidence and Trends in AI Monitorability*. arXiv:2612.03862. [Bağlantı](https://arxiv.org/abs/2612.03862)
 - Li, Z., Liu, H., Zhou, D. & Ma, T. (2024). *Chain of Thought Empowers Transformers to Solve Inherently Serial Problems*. ICLR 2024. [Bağlantı](https://openreview.net/forum?id=3EWTEy9MTM)
 - Prystawski, B., Li, M. Y. & Goodman, N. D. (2023). *Why think step by step? Reasoning emerges from the locality of experience*. NeurIPS 2023. [Bağlantı](https://proceedings.neurips.cc/paper_files/paper/2023/hash/e0af79ad53a336b4c4b4f7e2a68eb609-Abstract-Conference.html)
 - Wang, B., Min, S., Deng, X., Shen, J., Wu, Y., Zettlemoyer, L. & Sun, H. (2023). *Towards Understanding Chain-of-Thought Prompting: An Empirical Study of What Matters*. ACL 2023, s. 2717–2739. [Bağlantı](https://aclanthology.org/2023.acl-long.153/)
-- Sprague, Z., Yin, F., Rodriguez, J. D., Jiang, D., Wadhwa, M., Singhal, P., Zhao, X., Ye, X., Mahowald, K. & Durrett, G. (2025). *To CoT or not to CoT? Chain-of-thought helps mainly on math and symbolic reasoning*. ICLR 2025. [Bağlantı](https://proceedings.iclr.cc/paper_files/paper/2025/hash/ead542f13a38179d1b55b88610f959a1-Abstract-Conference.html)
+- Meincke, L., Mollick, E., Mollick, L. & Shapiro, D. (2025). *Prompting Science Report 2: The Decreasing Value of Chain of Thought in Prompting*. arXiv:2506.07142. [Bağlantı](https://arxiv.org/abs/2506.07142)

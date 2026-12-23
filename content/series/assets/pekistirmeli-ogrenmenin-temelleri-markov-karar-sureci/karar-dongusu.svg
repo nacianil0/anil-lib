@@ -33,5 +33,5 @@
   <text x="600" y="254" font-size="13" text-anchor="middle" fill="var(--text-muted)">yeni eylem</text>
 
   <line x1="16" y1="284" x2="704" y2="284" stroke="var(--border)" stroke-width="1"/>
-  <text x="16" y="308" font-size="13" text-anchor="start" fill="var(--text-muted)">13. makaledeki ödül döngüsü bunun özel hâliydi: politika karar veren birim, ödül modeli kaynak</text>
+  <text x="16" y="308" font-size="13" text-anchor="start" fill="var(--text-muted)">13. makaledeki düzende tek eylem vardır: bütün cevap; ödülü ödül modeli verir</text>
 </svg>

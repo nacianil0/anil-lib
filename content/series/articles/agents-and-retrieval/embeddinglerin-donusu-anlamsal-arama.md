@@ -5,62 +5,72 @@ slug: embeddinglerin-donusu-anlamsal-arama
 category: agents-and-retrieval
 level: intermediate
 reading_order: 29
-summary: "4. makalenin vektör uzayını bir ürün bileşenine çevirir: sorguyla belgeyi birlikte okuyan modelin neden ölçeklenemediğini, ikili kodlayıcının bu maliyeti nasıl düşürdüğünü ve karşılığında neyi feda ettiğini, sözcük eşleşmesinin nerede hâlâ öne geçtiğini ve tek bir vektörün taşıyabileceği ilişki sayısının matematiksel sınırını gösterir."
+summary: "Milyonlarca belge arasından bir soruya cevap verenleri, sözcükler tutmasa bile soru geldiği anda nasıl bulursun? Belgeyi önceden vektöre çevirmenin aramayı nasıl mümkün kıldığını, karşılığında neyin kaybedildiğini ve bu kaybın nasıl telafi edildiğini gösterir."
 tags:
   - anlamsal-arama
   - ikili-kodlayici
   - getirme
   - embedding-boyutu
   - olcum-disiplini
-content_hash: sha256:cca180cee209a59a81a5a9e265455bddae01e7964b10acc210964bfaefe5fb3b
+content_hash: sha256:491bd6f82429e4e41db1f7c0de95f0e6a230bb8e00d9b2ddf42d1fa56e58656f
+revised_at: "2026-12-24"
+revision_note: "Tek vektörlü modellerin basit bir sınavdaki düşüşü boyut sınırına bağlanıyordu. Oysa boyut o sınav için fazlasıyla yetiyor; düşüşün nedeni tartışmalı."
 classification_version: 1
 classification_batch: 6
 ---
 ## Pencereye ne koyacağız
 
-Son dört makale pencerenin maliyetiyle uğraştı: önbellekte ne durduğunu gördük, sayıları küçülttük, boştaki hesabı doldurduk. Ama bütün bu ekonominin sessiz bir varsayımı vardı — pencereye konacak metnin elimizde olduğu.
+Elinde bir kullanıcı sorusu ve milyonlarca belge var. Modelin penceresine bunlardan ancak birkaçı sığar. Hangileri?
 
-Gerçek bir sistemde öyle değil. Elinde bir kullanıcı sorusu ve milyonlarca belge var; pencereye sığacak olan birkaç tanesi. Hangileri?
+En eski cevap sözcük eşleşmesidir: sorudaki kelimeleri içeren belgeleri getir. Bu yol iyi çalışır, çünkü nadir bir ad, bir ürün kodu ya da bir hata numarası milyonlarca belgenin pek azında geçer ve geçtiği yer çoğu kez aranan yerdir.
 
-En eski cevap sözcük eşleşmesidir: sorudaki kelimeleri içeren belgeleri getir. Bu yol şaşırtıcı derecede iyi çalışır ve altmış yıllık bir mühendislik birikimi taşır. Ama bir duvarı var. "Yüzüklerin Efendisi'ndeki kötü adam kim?" diye soran birine, "Sala Baker, kötücül Sauron'u canlandırmasıyla tanınır…" diye başlayan belge lazımdır — ve o belgede "kötü adam" ifadesi geçmez. Ortak tek bir kelime yoksa sözcük tabanlı bir sistem o belgeyi hiç görmez.
+Zorlandığı yer, soruyla cevabın başka sözcükler kullandığı durumdur. Vladimir Karpukhin ve arkadaşlarının EMNLP 2020'de sunduğu, kısaca DPR diye anılan çalışmadaki örneği alalım. Soru "Yüzüklerin Efendisi'ndeki kötü adam kim?", cevabı taşıyan belge ise "Sala Baker, Yüzüklerin Efendisi üçlemesinde zalim Sauron'u canlandırmasıyla tanınır." İki metin yalnız filmin adını paylaşıyor ve o ad pek çok belgede geçiyor. Bu belgeyi ötekilerden ayıran şey "kötü adam" ile "zalim Sauron" arasındaki anlam bağı; sözcük eşleşmesi onu göremez.
 
-4\. makalede bu duvarı aşacak fikri zaten kurmuştuk. Benzer bağlamlarda geçen kelimelerin benzer vektörler aldığı bir uzay; anlamın bir konum olduğu bir harita. O makalede embedding, modelin girişindeki bir ara adımdı. Bu makalede kendi başına bir ürün bileşenine dönüşüyor ve yaptığı işin adı **anlamsal arama** (semantic search), pencereye konacak metni bulma işinin genel adı ise **getirme** (retrieval).
-
-Bu soruyla daha önce başka bir kılıkta karşılaşmıştık. 23\. makalede isteme konacak gösterimlerin seçimini konuşurken, hangi örneğin işe yarayacağını bulmanın kendisinin bir arama işi olduğunu söylemiştik. Getirilen şeyin bir belge mi yoksa bir çözülmüş örnek mi olduğu mekanizmayı değiştirmiyor.
+4\. makalede bu duvarı aşacak fikri kurmuştuk: benzer bağlamlarda geçen kelimeler benzer vektörler alıyor, anlam bir haritada konuma dönüşüyordu. Orada embedding, modelin girişindeki bir ara adımdı. Burada kendi başına iş görüyor: belgeler ve soru vektöre çevriliyor, sorunun vektörüne en yakın belgeler getiriliyor. Bu yöntemin adı **anlamsal arama** (semantic search), pencereye konacak metni bulma işinin genel adı ise **getirme** (retrieval).
 
 ## Ucuz olmayan doğru cevap
 
-Doğru cevabı bulmanın en iyi yolu belli aslında. Soruyu ve belgeyi **birlikte** modele ver, ilgili olup olmadığını söylesin. Bu düzene **çapraz kodlayıcı** (cross-encoder) deniyor ve 6\. makaleden neden en iyi yol olduğunu biliyoruz: dikkat, sorudaki token'ların belgedeki token'lara bakmasına izin verir. "Kötü adam" ifadesi, "kötücül" kelimesinin bağlamsal temsilini doğrudan etkileyebilir.
+Çoğu kez en doğru sonucu veren yol, soruyu ve belgeyi **birlikte** modele verip ilgili olup olmadığını sormaktır. Bu düzene **çapraz kodlayıcı** (cross-encoder) deniyor. 6\. makaledeki dikkat burada soruyla belge arasında çalışır: sorudaki "kötü adam", belgedeki "zalim" kelimesinin bağlamsal temsilini doğrudan etkileyebilir. Soru "Sala Baker hangi filmde oynadı?" olsaydı, aynı belge okunurken bu kez filmin adı öne çıkardı. Model belgeyi her seferinde eldeki soruya göre okur.
 
-Bedeli ne? Nils Reimers ve Iryna Gurevych'in EMNLP 2019'da sunduğu çalışma hesabı yapıyor. On bin cümlelik bir kümede en benzer çifti bulmak için her çifti ayrı ayrı modele vermek gerekir: 10.000 × 9.999 ÷ 2 = 49.995.000 çıkarım. O dönemin güçlü bir kartında bu yaklaşık **65 saat** sürüyor. Üstelik bu yalnızca on bin cümle; bir arama sisteminde belge sayısı milyonlarla ölçülür ve hesap her yeni sorguda baştan yapılır.
+Bedeli, her çift için modeli yeniden çalıştırmak. Nils Reimers ve Iryna Gurevych'in EMNLP 2019'da sunduğu çalışma bu bedeli başka bir işte hesaplıyor: on bin cümle içinde birbirine en çok benzeyen çifti bulmak. Bunun için 10.000 × 9.999 ÷ 2 = 49.995.000 çıkarım gerekir ve o dönemin güçlü bir kartında bu yaklaşık **65 saat** sürüyor.
 
-Aynı çalışmanın önerdiği çözüm, sorunun kaynağını ortadan kaldırıyor: soruyu ve belgeyi **birbirinden bağımsız** kodla. Her metin tek başına bir vektöre dönüşsün, benzerlik de iki vektör arasındaki nokta çarpımla ölçülsün — 6\. makalede dikkat skorlarını üretirken kullandığımız işlemin ta kendisi. Bu düzene **ikili kodlayıcı** (bi-encoder) deniyor. Aynı on bin cümlelik iş, 65 saatten yaklaşık **5 saniyeye** iniyor.
+Arama bütün ikilileri karşılaştırmaz, tek bir soruyu her belgeyle eşler. Sayıyı aramaya kendimiz çevirelim: 65 saatte 50 milyon çift, saniyede yaklaşık 214 çift eder. Bu hızla tek bir soru on bin belgede 47 saniye, birazdan karşına çıkacak 21 milyon parçalık Wikipedia'da ise yaklaşık **27 saat** bekler. Sonraki soruda hesap baştan başlar.
 
-![İki panelli bir karşılaştırma. Solda çapraz kodlayıcı: sorgu ve belge tek bir kutuya birlikte girer, aralarında karşılıklı dikkat olduğunu söyleyen bir bağlantı vardır ve çıkışta tek bir ilgi puanı verilir; altında her sorgu-belge çifti için modelin yeniden çalıştırılması gerektiği yazılıdır. Sağda ikili kodlayıcı: sorgu ve belge iki ayrı kutuya ayrı ayrı girer, her biri kendi vektörünü üretir ve iki vektör bir nokta çarpımıyla karşılaştırılır; altında belge vektörlerinin önceden hesaplanıp saklanabildiği, sorgu geldiğinde yalnızca bir vektör üretildiği yazılıdır.](assets/capraz-ve-ikili-kodlayici.svg "Şekil 1 — Aynı işi iki farklı yerde yapmak")
+Aynı çalışmanın önerdiği çözüm, sorunun kaynağını ortadan kaldırıyor: soruyu ve belgeyi **birbirinden bağımsız** kodla. Her metin tek başına bir vektöre dönüşsün, benzerlik iki vektör arasında ölçülsün. Bu düzene **ikili kodlayıcı** (bi-encoder) deniyor. Aynı on bin cümlelik iş 65 saatten yaklaşık **5 saniyeye** iniyor, çünkü model elli milyon çift yerine on bin cümle okuyor.
+
+Benzerlik çoğu sistemde 6\. makalede dikkat skorlarını üreten nokta çarpımla ölçülür. Vektörlerin boyu 1'e eşitlenirse nokta çarpım, aradaki açıya bakan kosinüs benzerliği (Reimers ve Gurevych bunu kullanıyor) ve mesafe belgeleri aynı sıraya dizer. Boylar eşitlenmezse uzun bir vektör, yönü soruya daha az uysa bile öne geçebilir.
+
+![İki panelli bir karşılaştırma. Solda çapraz kodlayıcı: "soru gelince" etiketi altında soru ve belge tek bir kutuya birlikte girer, aralarında "karşılıklı dikkat" yazan bir bağlantı vardır ve çıkışta "tek bir ilgi puanı" durur. Altında "her soruda bütün belgeler yeniden okunur" ve "21 milyon parçada tek soru: yaklaşık 27 saat" yazılıdır. Sağda ikili kodlayıcı: "soru gelince" etiketli soru kutusu ile "soru gelmeden" etiketli belge kutusu ayrıdır; her biri kendi vektörünü üretir, iki vektör nokta çarpımıyla karşılaştırılır. Altında "belge vektörleri bir kez hesaplanıp saklanır" ve "soru gelince yalnız soru okunur" yazılıdır.](assets/capraz-ve-ikili-kodlayici.svg "Şekil 1 — Aynı işi iki farklı yerde yapmak")
 
 Şekil 1'deki farkın asıl kaynağı, hesabın **ne zaman** yapıldığı. Çapraz kodlayıcıda belge her sorguda yeniden okunur. İkili kodlayıcıda belgelerin vektörleri bir kez hesaplanıp saklanır; sorgu geldiğinde yalnızca sorgunun vektörü üretilir ve kalan iş, saklanmış vektörler arasında en yakınları bulmaktan ibarettir. 26\. ve 28\. makalelerdeki "değişmeyeni bir kez öde" fikrinin bir başka görünümü.
 
-Bu düzenin gerektirdiği tek koşul, sorgu ile belgenin **aynı uzaya** yerleştirilmesi. 4\. makaledeki anlam haritasını hatırla: orada kelimeler bir düzleme yerleşiyor ve yakınlık anlam yakınlığını gösteriyordu. Burada aynı düzleme bu kez cümleler, paragraflar ve sorular konuyor; iki kodlayıcı, biri soruları biri belgeleri kodlasa bile, aynı geometriye yazmak üzere birlikte eğitiliyor.
+Bu düzenin gerektirdiği tek koşul, sorgu ile belgenin **aynı uzaya** yerleştirilmesi. Ayrı ayrı eğitilmiş iki model iki ayrı harita çizer; birinde filmlere düşen köşe ötekinde vergilere düşebilir ve aralarındaki puan bir şey söylemez. Bu yüzden iki kodlayıcı, biri soruları biri belgeleri kodlasa bile, aynı geometriye yazmak üzere birlikte eğitiliyor.
 
-![İki boyutlu bir anlam haritası. Düzlemin üzerine belge noktaları dağılmıştır ve birkaçının yanında kısa etiketler vardır; birbirine yakın duran belgeler benzer konuları taşır. Haritanın bir yerinde farklı bir işaretle gösterilen bir sorgu noktası bulunur ve çevresinde, ona en yakın üç belgeyi içine alan bir daire çizilidir. Dairenin dışında kalan bir belge, sorguyla ortak kelimesi olmasına rağmen uzakta durur. Haritanın altında, belge noktalarının sorgudan önce yerleştirildiği, sorgunun ise geldiğinde bu sabit haritaya düştüğü yazılıdır.](assets/ortak-uzay.svg "Şekil 2 — Sorgu ve belgeler aynı haritada")
+![İki boyutlu bir anlam haritası. Ortada kare işaretli bir soru durur: "Yüzüklerin Efendisi'ndeki kötü adam kim?" Çevresindeki kesik çizgili daire en yakın iki belgeyi içine alır: "Sala Baker, zalim Sauron rolünde" ve "üçlemenin karanlık tarafı". Üç belge dairenin uzağındadır: "vergi hukuku", "nişan yüzüğü modelleri" ve "kötü havada araba kullanmak". Son ikisinin yanında soruyla paylaştıkları sözcük yazar: "yüzük" ve "kötü". Haritanın altında belgelerin soru gelmeden yerleştiği, sorunun gelince bu sabit haritaya düştüğü, gerçek uzayın yüzlerce boyutlu olduğu ve buradaki belgelerin örnek olduğu yazılıdır.](assets/ortak-uzay.svg "Şekil 2 — Sorgu ve belgeler aynı haritada")
 
-Şekil 2'de gizli bir bedel var ve bu makalenin geri kalanı onun faturası. Belgenin haritadaki yeri, **sorgunun ne olduğu bilinmeden** belirlenmek zorunda. Belge kodlanırken hangi soruyla eşleşeceği belli değildir; dolayısıyla o tek nokta, belgeye sorulabilecek bütün soruları aynı anda temsil etmelidir.
+Şekil 2'deki belge noktaları soru gelmeden yerleşti. Belgenin haritadaki yeri, **sorgunun ne olduğu bilinmeden** belirlenmek zorunda. Belge kodlanırken hangi soruyla eşleşeceği belli değildir; dolayısıyla o tek nokta, belgeye sorulabilecek bütün soruları aynı anda temsil etmelidir.
+
+Tek bir nokta birden çok soruya nasıl yakın durabilir? Küçük bir model kuralım. Her konunun uzayda boyu 1 olan kendi yönü olsun, belgenin vektörü de anlattığı konuların yönlerinin toplamı olsun. Soru tek bir yöne bakar ve belgeden o konunun payını okur; bu pay 1'dir. Öteki konular da araya karışır: yönler rastgele seçildiyse her biri 1/√d büyüklüğünde bir artık bırakır (d boyut sayısı). Kırk beş konulu bir belgede böyle kırk dört artık vardır; kimi artı, kimi eksi olduğu için birbirini kısmen götürürler. Toplam, 6\. makaledeki gibi, 44 değil √44 katına çıkar ve kabaca √(44/d) eder: 64 boyutta 0,83, 1.024 boyutta 0,21. Belge ne kadar çok şey anlatırsa ve boyut ne kadar azsa, doğru puan bu gürültüye o kadar gömülür. Eğitilmiş bir model yönleri rastgele seçmez; hesap yalnız sıkışmanın nereden geldiğini gösteriyor.
 
 ## Haritayı kim çiziyor
 
-4\. makalede embedding defterini eğitimin yazdığını söylemiştik: benzer bağlamlarda geçen kelimeler benzer satırlar alıyordu. Getirme için kullanılan vektörler de eğitiliyor, ama hedef farklı. Burada istenen şey "benzer bağlamda geçiyor" değil, "bu soruya bu belge cevap veriyor".
+4\. makalede vektörleri eğitim yazıyordu: benzer bağlamlarda geçen kelimeler benzer vektörler alıyordu. Getirme için kullanılan vektörler de eğitiliyor, ama hedef farklı. Burada istenen şey "benzer bağlamda geçiyor" değil, "bu soruya bu belge cevap veriyor".
 
-Eğitim verisi soru-belge çiftlerinden oluşur ve döngü 2\. makaledekiyle aynıdır; değişen tek şey kaybın neyi ölçtüğü. Doğru belgenin puanı yükseltilir, yanlışlarınki düşürülür. Asıl incelik yanlış örneklerin nereden geldiği. Birazdan sonuçlarına bakacağımız Karpukhin ve arkadaşlarının çalışmasının kullandığı ucuz numara şu: bir mini yığında B tane soru varsa, her sorunun doğru belgesi öteki B−1 sorunun **yanlış** belgesidir. Soru ve belge vektörleri zaten hesaplandığı için B×B'lik bütün karşılaştırma tablosu bedavaya gelir; tek bir yığından B² eğitim çifti çıkar. Çalışmanın en iyi düzeni bunun üstüne bir de sözcük eşleşmesinin getirdiği, cevabı içermeyen ama kelimeleri örtüşen bir "zor" yanlış örnek ekliyor.
+Eğitim verisi soru-belge çiftlerinden oluşur ve döngü 2\. makaledekiyle aynıdır; değişen tek şey kaybın neyi ölçtüğü. Doğru belgenin puanı yükseltilir, yanlışlarınki düşürülür. Asıl incelik yanlış örneklerin nereden geldiği. DPR'nin kullandığı ucuz numara şu: bir mini yığında B tane soru varsa, her sorunun doğru belgesi öteki B−1 sorunun **yanlış** belgesidir. Soru ve belge vektörleri zaten hesaplandığı için B×B'lik bütün karşılaştırma tablosu bedavaya gelir; tek bir yığından B² eğitim çifti çıkar.
 
-Bir de tanım meselesi var. Buradaki "belge" bir makalenin tamamı değil; çalışma Wikipedia'yı yüz kelimelik ayrık parçalara bölüyor ve getirmenin birimi bu parçalar oluyor — toplam 21.015.324 tane. Metnin nereden kesileceği başlı başına bir tasarım kararıdır ve getirme hattının ayrı bir konusudur; burada bilmemiz gereken tek şey, tek bir vektörün temsil ettiği metnin bir sayfa değil bir paragraf mertebesinde olduğudur.
+Bu yanlışların bir zayıflığı var: çoğu bambaşka konulardan gelir, model onları konuya bakarak eler ve daha ince bir ayrım öğrenmek zorunda kalmaz. Çalışmanın en iyi düzeni bu yüzden her soruya bir de "zor" yanlış ekliyor: sözcük eşleşmesinin getirdiği, kelimeleri örtüşen ama cevabı içermeyen bir belge. Aynı sözcükleri taşımanın cevap vermek demek olmadığını model bu örnekten öğrenir. Geliştirme ölçümünde, ilk 20 pasajda cevabın bulunma oranı bu eklemeyle 73,0'dan 78,0'a çıkıyor.
 
-Bu ölçek maliyetin nereye düştüğünü de gösteriyor. Yirmi bir milyon parçanın her biri 768 boyutlu bir vektöre dönüşüyor; sayı başına 4 bayttan hesaplarsak 21.015.324 × 768 × 4 ≈ **65 gigabayt**. Kurulum da ucuz değil: aynı çalışmada vektörleri hesaplamak sekiz kart üzerinde yaklaşık 8,8 saat, arama dizinini kurmak bir sunucuda 8,5 saat sürüyor. Sözcük eşleşmesinin ters dizinini kurmak ise yaklaşık 30 dakika. Buna karşılık sorgu anında tablo tersine dönüyor: bellekteki dizin saniyede 995 soruyu yanıtlarken, sözcük tabanlı dizin işlemci başına saniyede 23,7 soru işliyor.
+Bir de tanım meselesi var. Buradaki "belge" bir makalenin tamamı değil; çalışma Wikipedia'yı yüz kelimelik ayrık parçalara bölüyor ve getirmenin birimi bu parçalar oluyor, toplam 21.015.324 tane. Metnin nereden kesileceği başlı başına bir tasarım kararıdır ve getirme hattının ayrı bir konusudur; burada bilmemiz gereken tek şey, tek bir vektörün temsil ettiği metnin bir sayfa değil bir paragraf mertebesinde olduğudur.
 
-Yani anlamsal arama kurulumda pahalı, sorguda ucuz. 27\. makaledeki fikir burada da geçerli — vektörleri daha az bitle saklamak aynı yuvarlama değiş tokuşuyla o 65 gigabaytı küçültür — ve boyut sayısı, bu iki maliyetin de doğrudan çarpanıdır.
+Bu ölçek maliyetin nereye düştüğünü de gösteriyor. Yirmi bir milyon parçanın her biri 768 boyutlu bir vektöre dönüşüyor; sayı başına 4 bayttan hesaplarsak 21.015.324 × 768 × 4 ≈ **65 gigabayt**. Aynı çalışmada vektörleri hesaplamak sekiz kart üzerinde yaklaşık 8,8 saat, arama dizinini, yani aramayı hızlandırmak için önceden kurulan yapıyı hazırlamak bir sunucuda 8,5 saat sürüyor. Sözcük eşleşmesinin ters dizinini, yani hangi sözcüğün hangi belgelerde geçtiğini tutan listeyi kurmak ise yaklaşık 30 dakika.
+
+Sorgu anında bellekteki vektör dizini saniyede 995 soruyu yanıtlıyor; sözcük dizini, dosyadan okunarak, iş parçacığı başına saniyede 23,7 soru işliyor. Koşullar farklı olduğu için bu iki sayı birbirine bölünemez. Daha denk bir ölçümde (BEIR, bir milyon belge) sözcük eşleşmesi işlemcide soru başına 20 milisaniye harcıyor, tek vektörlü modeller 125–275; model grafik kartında çalışınca fark kapanıyor.
+
+Yani anlamsal arama, birlikte okumanın yanında sorguda çok ucuz; sözcük dizininin yanında ise kurulumda ve bellekte pahalı, sorgu hızı da donanıma bağlı. 27\. makaledeki fikir burada da geçerli: vektörleri daha az bitle saklamak, aynı yuvarlama değiş tokuşuyla o 65 gigabaytı küçültür. Boyut sayısı ise hem belleğin hem vektör karşılaştırmasının doğrudan çarpanıdır.
 
 ## Ölçüldüğünde ne oluyor
 
-Bu düzenin gerçekten işe yaradığını gösteren dönüm noktası, Vladimir Karpukhin ve arkadaşlarının EMNLP 2020'de sunduğu çalışma. Soru-cevap kümelerinde, getirilen ilk 20 pasaj içinde cevabın bulunma oranını — alandaki adıyla **bulma oranını** (recall) — ölçüyorlar. Aşağıdaki sayılar yüzde cinsinden ve büyük olan iyidir.
+DPR bu düzeni soru-cevap kümelerinde sınıyor. Sorduğu şu: getirilen ilk 20 pasajın en az birinde cevap var mı? Aşağıdaki sayılar cevabın bulunduğu soruların yüzdesi. Bu, alanda **bulma oranı** (recall) denen ölçünün, yani doğru belgelerin getirilen listeye girme payının gevşek bir hâli: doğru pasajlardan birinin gelmesi yetiyor. Sözcük eşleşmesi sütununda en yaygın puanlama yöntemi olan BM25 var.
 
 | Değerlendirme kümesi | Sözcük eşleşmesi | Anlamsal arama | İkisi birlikte |
 |---|---|---|---|
@@ -68,90 +78,90 @@ Bu düzenin gerçekten işe yaradığını gösteren dönüm noktası, Vladimir 
 | TREC | 70,9 | 79,8 | 85,2 |
 | SQuAD | 68,8 | 63,2 | 71,5 |
 
-İlk satır alanın hikâyesini anlatıyor: yaklaşık yirmi puanlık bir sıçrama. Ama tablonun asıl öğretici satırı üçüncüsü — SQuAD'da anlamsal arama sözcük eşleşmesinin **altında** kalıyor. Sebep, 16\. makaledeki disiplini gerektiriyor: o kümenin soruları, insanlara pasaj gösterilip "bu metne bir soru yaz" denilerek üretilmiş. Soruyla belge arasında yapay derecede yüksek bir kelime örtüşmesi var ve bu, tam olarak sözcük eşleşmesinin en güçlü olduğu durum. Küme bir yöntemi değil, bir üretim biçimini ödüllendiriyor.
+Natural Questions'ta anlamsal arama yaklaşık yirmi puan önde. Tablonun asıl öğretici satırı ise üçüncüsü: SQuAD'da anlamsal arama sözcük eşleşmesinin **altında** kalıyor. Yazarların tahmini iki nedene dayanıyor. Birincisi, o kümede soruları yazanlar önce pasajı görmüş. Soruyla belge arasında yapay derecede yüksek bir kelime örtüşmesi var ve bu, tam olarak sözcük eşleşmesinin en güçlü olduğu durum. İkincisi, veri yalnız 500 kadar Wikipedia maddesinden toplanmış; bu satırda aynı kümeyle eğitilen model dar ve yanlı örneklerden öğreniyor. 16\. makaledeki uyarı burada da geçerli: küme bir yöntemi değil, bir üretim biçimini ödüllendiriyor.
 
-İkinci satır ayrı bir ders veriyor: TREC'te iki yöntemi birleştirmek ikisinden de iyi sonuç veriyor. Ama son sütunun ilk satırı bunun bir kural olmadığını söylüyor — Natural Questions'ta birleştirme, tek başına anlamsal aramanın altında kalıyor. Bunlar birbirinin yerine geçen değil, farklı hataları olan iki cetvel; hangisinin ya da hangi karışımın işe yarayacağı ölçülmesi gereken bir seçenektir.
-
-> **Kendini yokla:** Bir belge kodlanırken hangi sorunun sorulacağı bilinmiyorsa, aynı belge iki farklı soru için nasıl "yakın" çıkabilir?
-
-Çünkü yakınlık tek bir eksende değil, yüzlerce boyutlu bir uzayda ölçülüyor. Belgenin vektörü, taşıdığı bütün konuların bir bileşimidir ve iki farklı sorgu vektörü bu bileşimin farklı bileşenlerine yakın düşebilir. Sınır da tam burada: bileşenlerin sayısı boyut sayısıyla sınırlıdır — ve birazdan bu sınırın ölçülmüş bir değeri olduğunu göreceğiz.
+İkinci satır ayrı bir ders veriyor: TREC'te iki yöntemi birleştirmek ikisinden de iyi sonuç veriyor. Ama son sütunun ilk satırı bunun bir kural olmadığını söylüyor: Natural Questions'ta birleştirme, tek başına anlamsal aramanın altında kalıyor. Bunlar birbirinin yerine geçen değil, farklı hataları olan iki cetvel. Sauron örneğinin tersi de aynı çalışmada var: "Thoros of Myr'i kim oynuyor?" sorusunda sözcük eşleşmesi nadir adı yakalıyor, anlamsal arama ise Thor Heyerdahl'ı oynayan bir oyuncuya gidiyor. Hangisinin ya da hangi karışımın işe yarayacağı ölçülmesi gereken bir seçenektir.
 
 ## Hangi model, hangi iş?
 
-Bir sonraki soru doğal olarak "hangi embedding modeli en iyi" oluyor ve cevabı 16\. makaleyi baştan okumayı gerektiriyor.
+"En iyi embedding modeli hangisi?" sorusunun cevabı, modelin ne için eğitildiğine ve nerede ölçüldüğüne bağlı.
 
-Nandan Thakur ve arkadaşlarının NeurIPS 2021 veri kümeleri ve kıyaslamalar programında sunduğu çalışma, on getirme sistemini on sekiz ayrı derlem üzerinde, **eğitildikleri alanın dışında** karşılaştırdı. Ana bulgu üç parçalı: sözcük eşleşmesi hâlâ sağlam bir taban çizgisi; ortalamada en iyi sonuçları **yeniden sıralayıcılar** (reranker) ve **geç etkileşimli** (late interaction) modeller veriyor, ama yüksek hesap maliyetiyle; ucuz olan tek vektörlü modeller ise kendi eğitim alanlarının dışında sık sık geride kalıyor.
+Nandan Thakur ve arkadaşlarının NeurIPS 2021 veri kümeleri ve kıyaslamalar programında sunduğu çalışma (BEIR), on getirme sistemini on sekiz ayrı derlem üzerinde, **eğitildikleri alanın dışında** karşılaştırdı. Ortalamada en iyi sonuçları iki pahalı düzen veriyor. **Yeniden sıralayıcı** (reranker), başka bir yöntemin getirdiği ilk 100 belgeyi yeniden dizen, çoğu kez çapraz kodlayıcı olan bir modeldir; sözcük eşleşmesinin listesini on sekiz kümenin on altısında iyileştirdi. **Geç etkileşimli** (late interaction) model ise belgeyi tek vektöre indirmez, her token için bir vektör saklar; sorunun her token'ı belgede kendine en yakın token'ı bulur ve bu puanlar toplanır. Bedeli bellek: bir milyon belgede 20 gigabayt, tek vektörlüde 3.
 
-İkinci ölçüm daha da doğrudan. Niklas Muennighoff ve arkadaşlarının EACL 2023'te sunduğu değerlendirme takımı, embedding modellerini sekiz farklı görev türünde, 58 veri kümesi ve 112 dil üzerinde, 33 modelle sınıyor. Sonuç tek cümle: **hiçbir yöntem bütün görevlerde önde değil.** Anlamsal benzerlikte en iyi olan model, getirmede ya da kümelemede aynı yerde durmuyor.
+Ucuz olan tek vektörlü modeller kendi eğitim alanlarının dışında sık sık geride kaldı ve sözcük eşleşmesi sağlam bir taban çizgisi olarak çıktı. Bu, 2021'in tablosu. 2022'de yayımlanan E5, etiketli veri kullanmadan BM25'i bu ortalamada geçen ilk model olduğunu bildiriyor. Ama ortalamada öne geçmek, birazdan göreceğin gibi, her işte öne geçmek demek değil.
 
-Bu, liderlik tablosu okuma disiplinini embedding'lere taşıyor. Bir modelin "en iyi" olduğu iddiası, hangi görevde ve hangi dilde ölçüldüğü söylenmeden bir bilgi taşımaz.
+Niklas Muennighoff ve arkadaşlarının EACL 2023'te sunduğu değerlendirme takımı (MTEB), 33 modeli sekiz farklı görev türünde, 58 veri kümesi ve 112 dil üzerinde sınıyor. Sonuç: **hiçbir yöntem bütün görevlerde önde değil.** İki cümlenin anlamca ne kadar benzediğini ölçen görevde birinci olan model 82,63 alıyor, ama getirmede 42,24'te kalıyor. Getirmede birinci olan 50,25 alıyor, onun benzerlik puanı da 78,10. Nedeni hedefin farkı: biri "bu iki cümle aynı şeyi mi söylüyor?" diye, öbürü "bu belge bu soruyu cevaplıyor mu?" diye eğitilmiş.
+
+Bir modelin "en iyi" olduğu iddiası, hangi görevde ve hangi dilde ölçüldüğü söylenmeden bir bilgi taşımaz. Bu takımın getirme kümeleri yalnız İngilizce; oradaki sıra Türkçe bir derlem için kanıt sayılmaz.
 
 ## Tek vektörün matematiksel sınırı
 
-Şimdi asıl soruya gelelim. Bir belgeyi tek bir vektörle temsil etmenin bir tavanı var mı?
+Bir belgeyi tek bir vektörle temsil etmenin bir tavanı var mı? Burada iki soru var: uzay istenen bütün sonuçları barındırabilir mi ve eğitilmiş bir model o uzayı gerçekten kullanıyor mu?
 
-Orion Weller ve arkadaşlarının ICLR 2026'da sunduğu çalışma bunu hem kanıtlıyor hem gösteriyor. Kanıt tarafı sezgisel olarak şöyle kurulabilir: bir sorgu, belgeleri puanlarına göre sıralar ve ilk k tanesini döndürür. Belge sayısı arttıkça, "ilk k'da hangi belgelerin birlikte bulunabileceğine" dair kombinasyon sayısı çok hızlı büyür. Vektörlerin yaşadığı uzayın boyutu ise sabittir. Bu yüzden belirli bir boyut için, belge sayısı bir eşiği aştığında hiçbir sorgu vektörünün döndüremeyeceği belge kombinasyonları **zorunlu olarak** ortaya çıkar. Araştırmacılar bu kırılma noktasını, vektörleri doğrudan test verisine göre eniyileyerek, yani gerçek bir modelin asla erişemeyeceği en iyi durumda ölçüyorlar; 1.024 boyutlu bir uzay için elde ettikleri eşik dört milyon belge civarında.
+Orion Weller ve arkadaşlarının ICLR 2026'da sunduğu çalışma ilk soru için bir sınır kanıtlıyor. Koşulu, doğru belgelerin puanının yanlışlarınkinden belirli bir farkla ayrılması. Sezgisi şöyle: birbirine çok yakın iki sorgu vektörü belgelere neredeyse aynı puanları verir. Doğru belgeleri farklı olan iki soru bu yüzden birbirinden belirli bir uzaklıkta durmak zorundadır; döndürülmek istenen her belge kümesi uzayda kendine yer ister. Sabit boyutlu bir uzaya ise böyle ancak sınırlı sayıda sorgu sığar. Çalışmanın formülü en çok (1 + 1/γ)^d sorguya izin veriyor; d boyut sayısı, γ istenen puan farkının yarısı, vektörlerin boyu 1. Fark 0,2 ise dört boyuta en çok 11⁴ = 14.641 sorgu sığar. Her belge ikilisi ayrı bir sorgu istediğinden bu, en çok 171 belge demektir (171 × 170 ÷ 2 = 14.535).
 
-Bu soyut sonucu somut hâle getirmek için tuhaf derecede basit bir veri kümesi kuruyorlar. Belgeler "Jon Durben kuokkaları ve elmaları sever" biçiminde tek cümleler; sorgular "kim kuokkaları sever?" biçiminde. Her sorgunun iki doğru belgesi var ve bin sorgu soruluyor. Kırk altı sayısı buradan geliyor: kırk altı belgeden seçilebilecek ikili kombinasyon sayısı 46 × 45 ÷ 2 = 1.035, bini aşan en küçük değer; yani sorgular, bu belgelerin neredeyse her ikilisini ayrı ayrı döndürmeyi istiyor. Bu kırk altı belge elli bin belgelik bir yığının içine saklanıyor. Görev, bir insan için önemsiz.
+Fark istenmezse bu tavan kalkar. Zihao Wang ve arkadaşlarının ICML 2026 çalışmasına göre gereken boyut, toplam belge sayısıyla değil, bir soruya kaç belge döndürüleceğiyle büyür; ikililer için dört boyut hep yeter. Ama yalnız kâğıt üzerinde. Dört boyutta her ikiliyi ayırabildiği bilinen bir eğrinin üzerine belgeleri eşit aralıkla koyduk, her ikili için de soruyu farkı en büyük yapan yöne çevirdik. En zor ikilide kalan puan farkı 6 belgede 0,50, 46 belgede 0,00009. Başka bir diziliş daha büyük fark bırakabilir, ama belge arttıkça yukarıdaki tavan yüzünden hiçbiri farkı koruyamaz. Sayıları yuvarlamak ya da modelin küçük bir hatası bu farkı siler. Boyutun sağladığı şey, doğru ile yanlış arasında hataya yer bırakmaktır.
 
-Sonuçlar şaşırtıcı. Aşağıdaki sayılar, yalnızca kırk altı belgelik küçük sürümde ilk iki sonuç içinde doğru belgeyi bulma oranı:
+Weller ve arkadaşları sınırı deneyle de arıyor: vektörleri doğrudan test verisine göre eniyileyip bütün ikilileri döndürmenin hangi belge sayısında başarısız olduğuna bakıyorlar. 45 boyuta kadar denenen eğri 1.024 boyuta uzatılınca dört milyon belge civarında bir tahmin çıkıyor. Buna göre birkaç düzine belge hiçbir modeli zorlamamalı.
+
+Eğitilmiş modellerin ne yaptığını görmek için de LIMIT adlı basit bir veri kümesi kuruyorlar. Belgeler kişi profilleri: "Geneva Durben kuokkaları, su samurlarını, tapirleri ve kırk iki şeyi daha sever." Sorgular "kuokkaları kim sever?" biçiminde (kuokka küçük bir keseli hayvan). Her sorgunun iki doğru belgesi var ve bin sorgu soruluyor. Kırk altı sayısı buradan geliyor: kırk altı belgeden seçilebilecek ikili kombinasyon sayısı 46 × 45 ÷ 2 = 1.035, bini aşan en küçük değer; yani sorgular, bu belgelerin neredeyse her ikilisini ayrı ayrı döndürmeyi istiyor. Tam sürümde bu kırk altı belge elli bin belgelik bir yığının içine saklanıyor. Görev bir insan için önemsiz. Tek vektörlü model içinse Geneva Durben'in tek noktası, kırk beş ayrı "kim sever?" sorusuna birden yakın durmak zorunda.
+
+Aşağıdaki sayılar, yalnızca kırk altı belgelik küçük sürümde doğru belgelerin yüzde kaçının ilk iki sonuca girdiğini gösteriyor. Burada iki doğru belge de aranıyor; biri gelip öbürü kaçarsa o sorgunun puanı 50.
 
 | Yöntem | Bulma oranı | Eş anlamlı sürümde |
 |---|---|---|
 | Sözcük eşleşmesi (BM25) | 97,8 | 10,6 |
 | Çok vektörlü, geç etkileşimli | 83,5 | 25,6 |
-| En iyi tek vektörlü model | 54,3 | 12,8 |
-| Yaygın tek vektörlü modeller | 19,0 – 38,4 | 8,5 – 15,1 |
+| Özgün kümede en iyi tek vektörlü model (4.096 boyut) | 54,3 | 12,8 |
+| Öteki dört tek vektörlü model | 19,0 – 38,4 | 8,5 – 15,1 |
+| Eğitimsiz rastgele vektörler (1.024 boyut) | 99,4 | ölçülmedi |
 
-Elli bin belgelik tam sürümde durum daha da sert: modeller ilk **yüz** sonuçta bile yüzde 20 bulma oranına ulaşamıyor.
+Son satır Wang ve arkadaşlarından ve tabloyu okumanın anahtarı. Hiç eğitim yapmadan, sevilen her şeye rastgele bir vektör vermişler; belge bunların toplamı, soru tek bir vektör. Yukarıdaki √(44/d) hesabının kurulumu bu: 1.024 boyutta gürültü doğru payı örtmüyor. Demek ki kırk altı belge bu boyuta rahatça sığıyor ve eğitilmiş modellerin düşüşünü boyut açıklamıyor. Rastgele vektörlerin becerisi de burada biter: yakın anlamlı iki ada ilgisiz iki yön verirler, dolayısıyla anlam aramaya yaramazlar. (Bu kurulum sevilen her şeyin adını tek parça sayıyor; metin düz sözcüklere bölününce benzer bir başarı, 95,5, ancak 4.096 boyutta geliyor.)
 
-![İki eksenli bir çubuk grafik. Yatay eksende dört yöntem sıralanır: sözcük eşleşmesi, çok vektörlü geç etkileşimli model, en iyi tek vektörlü model ve tek vektörlü modellerin alt ucu. Her yöntem için iki çubuk vardır: koyu olan özgün veri kümesindeki bulma oranını, açık olan aynı kümenin eş anlamlılarla değiştirilmiş sürümündeki oranı gösterir. Sözcük eşleşmesinin koyu çubuğu neredeyse tavana ulaşır ama açık çubuğu en kısa çubuklardan biridir; tek vektörlü modellerin iki çubuğu da alçaktır. Grafiğin altında, her iki yöntemin de kendi kör noktası olduğu yazılıdır.](assets/limit-bulma-oranlari.svg "Şekil 3 — Basit bir görevde iki farklı kör nokta")
+Elli bin belgelik tam sürümde tek vektörlü modeller daha da geriliyor: en iyisi ilk **yüz** sonuçta bile 18,9'da kalıyor. Aynı ölçümde çok vektörlü model 54,8, sözcük eşleşmesi 93,6 alıyor.
 
-Şekil 3'ün sağ sütunları, sözcük eşleşmesinin zafer ilanı olmadığını gösteriyor. Araştırmacılar aynı kümenin bütün kelimelerini eş anlamlılarıyla değiştirdiklerinde sözcük eşleşmesi yüzde 89'dan fazla düşerek tek vektörlü modellerin çoğunun altına iniyor. Yani tabloda iki kör nokta var: biri anlamı görmüyor, öbürü ilişki sayısını taşıyamıyor.
+![Yatay çubuk grafik. Sekiz satırın her birinde iki çubuk vardır: özgün kümedeki ve eş anlamlı sürümdeki bulma oranı. Sözcük eşleşmesi 97,8 ve 10,6; çok vektörlü 83,5 ve 25,6. Beş tek vektörlü model: Promptriever 54,3 ve 12,8; GritLM 38,4 ve 14,3; E5-Mistral 29,5 ve 15,1; Snowflake 19,4 ve 8,5; Qwen3 19,0 ve 11,6. Son satırda eğitimsiz rastgele vektörler 1.024 boyutta 99,4 alır; eş anlamlı sürümü ölçülmemiştir. Altta sayıların kırk altı belgelik kümede, doğru belgelerin ilk iki sonuca girme yüzdesi olduğu yazılıdır.](assets/limit-bulma-oranlari.svg "Şekil 3 — Basit bir görevde iki farklı kör nokta")
 
-Bulgunun bir alan kayması olmadığı da ayrıca sınanmış. Bir embedding modelini aynı biçimde üretilmiş bir eğitim kümesiyle eğitmek neredeyse hiç yardımcı olmuyor; ilk on sonuçta bulma oranı sıfıra yakın bir yerden yalnızca 2,8'e çıkıyor. Buna karşılık kırk altı belgenin tamamını bağlam penceresine koyup bir modele hepsini birden okutmak — yani bu makalenin başında pahalı bulduğumuz çapraz okuma — bin sorgunun tamamını doğru cevaplıyor.
+Şekil 3'ün eş anlamlı çubukları, sözcük eşleşmesinin zafer ilanı olmadığını gösteriyor. Araştırmacılar belgelerde sevilen şeylerin adlarını eş anlamlılarıyla değiştirip soruları olduğu gibi bıraktıklarında sözcük eşleşmesi yüzde 89'dan fazla düşerek beş tek vektörlü modelin dördünün altına iniyor. Sıfırlanmaması, bazı adların eş anlamlısıyla ortak sözcük taşımasından ve rastlantıdan. Tek vektörlü modeller de düşüyor, özgün kümenin en iyisi 54,3'ten 12,8'e; çalışma bunu yalnız görevin zorlaşmasıyla açıklıyor. Yine de iki kör nokta ayrı: biri anlamı görmüyor, öbürü çok şey anlatan bir belgenin tek bir ayrıntısını seçemiyor.
+
+Eğitilmiş modellerin neden düştüğü Aralık 2026 itibarıyla tartışmalı. Weller ve arkadaşları bir modeli aynı biçimde üretilmiş, ama sınavdaki şeyleri içermeyen bir kümeyle eğitince, tam sürümde ilk on sonuçtaki bulma oranı sıfıra yakın bir yerden yalnızca 2,8'e çıkmış; buradan sorunun alışkanlık eksikliği olmadığı sonucuna varıyorlar. Archish S ve arkadaşlarının Mart 2026'da çıkan, Kasım 2026'da güncellenen ve henüz hakemden geçmemiş ön baskısı ise benzer bir eğitimle başka iki modelde 1,2'den 39,7'ye ve 1,5'ten 82,9'a çıkıldığını bildiriyor. Bedeli var: ilk modelin genel web aramasındaki bulma oranı 36,8'den 15,7'ye düşmüş. Model bu işi öğrenirken asıl işini kısmen unutuyor.
+
+Aynı kırk altı belgeyi ve bin sorgunun tamamını tek seferde bir modelin (Gemini 2.5 Pro) bağlam penceresine koyunca bütün sorgular doğru cevaplanıyor. Bu, birlikte okumanın uç hâli ve aramanın nerede gereksiz kalabileceğini de gösteriyor: belgeler böyle az ve kısaysa hepsini okutmak daha iyi sonuç verebilir. Metin uzadıkça her soruda yeniden okumanın bedeli büyür; o zaman iki yolu aynı sorularla ölçmek gerekir.
 
 ## Pratikte ne yapılıyor
 
-Bu tablo, üretim sistemlerinde yerleşmiş üç alışkanlığı açıklıyor.
+Üretim sistemlerinde yerleşmiş dört düzenin her biri, buraya kadar gördüğümüz dertlerden birine karşılık geliyor.
 
-**Hibrit arama.** Sözcük eşleşmesiyle anlamsal aramanın sonuçları birleştirilir. DPR tablosundaki TREC satırı bunun ölçülmüş hâliydi: 79,8 ve 70,9, birlikte 85,2.
+**Hibrit arama** iki yöntemin farklı hatalarını hedefler. Sözcük eşleşmesiyle anlamsal arama birlikte çalıştırılır, listeleri birleştirilir. DPR bunu iki puanı ağırlıklı toplayarak yapar; ağırlığı, cevabı bilinen sorularla seçer. Yukarıdaki tabloda bu düzen TREC'te kazandırdı, Natural Questions'ta kaybettirdi.
 
-**İki aşamalı sıralama.** Ucuz ikili kodlayıcı yüz civarı aday getirir; pahalı çapraz kodlayıcı yalnızca o adayları yeniden sıralar. Böylece çapraz okumanın doğruluğu, milyonlarca belge yerine yüz belge maliyetiyle alınır. Getirme hattının bu iki katmanlı yapısı, 28\. makaledeki taslak-ve-doğrulayıcı düzeniyle aynı fikrin başka bir alandaki hâli: ucuz olan aday üretsin, pahalı olan karar versin.
+**İki aşamalı sıralama** birlikte okumanın bedelini hedefler. Ucuz ikili kodlayıcı yüz civarı aday getirir; pahalı çapraz kodlayıcı yalnızca o adayları yeniden sıralar. Baştaki hızla yüz aday yarım saniye sürer, bütün derlem 27 saat. Böylece sıralama çapraz okumanın doğruluğuna yaklaşır, ama ilk aşamanın kaçırdığı belge geri gelmez. DPR, Natural Questions sorularının yüzde 85,4'ünde cevabı ilk 100 pasaja sokabiliyor; kalan yüzde 14,6'da ikinci aşama ne kadar iyi olursa olsun cevabı göremez.
 
-**Yaklaşık arama.** Sorgu vektörü hazır olduğunda geriye "en yakın k tanesini bul" işi kalır ve yirmi bir milyon vektörü tek tek taramak bu işi yeniden pahalı yapar. Pratikte tarama yapılmaz: vektörler önceden bir dizin yapısına — kümelere ya da birbirine yakın vektörleri bağlayan bir komşuluk grafiğine — yerleştirilir ve sorgu yalnızca yakın bölgeye bakar. Bu, sonucun **yaklaşık** olduğu anlamına gelir; gerçekten en yakın belge kaçırılabilir. Yukarıdaki saniyede 995 soru sayısı da bu yaklaşıklığın karşılığıdır. Buradan çıkacak not şu: bir getirme hattında ölçülen kalite yalnızca embedding modelinin değil, dizinin de bir fonksiyonudur.
+**Yaklaşık arama** tarama süresini hedefler. Sorgu vektörü hazır olduğunda geriye "en yakın k tanesini bul" işi kalır. Yirmi bir milyon vektörü tek tek taramak, bir milyon belgelik ölçümü doğrusal büyütürsek, işlemcide 3–6 saniye sürer: birlikte okumanın 27 saatine göre çok az, her soruyu bekleyen bir kullanıcı için fazla. Pratikte tarama yapılmaz: vektörler önceden bir dizin yapısına, yani kümelere ya da birbirine yakın vektörleri bağlayan bir komşuluk grafiğine yerleştirilir ve sorgu yalnızca yakın bölgeye bakar. Bu, sonucun **yaklaşık** olduğu anlamına gelir; gerçekten en yakın belge kaçırılabilir. Yukarıdaki saniyede 995 soru sayısı da bu yaklaşıklığın karşılığıdır. Buradan çıkacak not şu: bir getirme hattında ölçülen kalite yalnızca embedding modelinin değil, dizinin de bir fonksiyonudur.
 
-**Boyutu bir bütçe olarak yönetmek.** Depolama ve arama maliyeti boyutla doğrusal artar, ve yukarıdaki sonuç boyutun aynı zamanda bir kapasite olduğunu söylüyor. Aditya Kusupati ve arkadaşlarının NeurIPS 2022'de sunduğu iç içe temsil fikri bu ikilemi yönetilebilir kılıyor: model öyle eğitiliyor ki vektörün ilk 64, ilk 256 ya da ilk 1.024 boyutu tek başına anlamlı bir temsil oluyor. Aynı vektör, işin gerektirdiği yerde kısaltılıp kullanılabiliyor; ImageNet üzerindeki sınıflandırma deneylerinde aynı doğruluk 14 kata kadar küçük bir temsille elde edilmiş, aynı kümedeki büyük ölçekli getirmede ise 14 kata varan hızlanma ölçülmüş.
+**Kısaltılabilir vektör** belleği hedefler. Bellek ve karşılaştırma işi boyutla doğrusal artar, ama sıradan bir modelde bilgi boyutlara gelişigüzel dağılır; vektörü ortasından kesersen bir kısmını yitirirsin. Aditya Kusupati ve arkadaşlarının NeurIPS 2022'de sunduğu iç içe temsil, modeli vektörün ilk 64, ilk 256 ya da ilk 1.024 boyutu tek başına anlamlı olacak biçimde eğitiyor. Görüntü kümesi ImageNet'te yalnız ilk 64 boyutla en yakın komşuya bakınca doğruluk sıradan modelde 49,91, böyle eğitilmiş modelde 70,17; ikisi de tam boyutta 71 civarında.
 
-> **Kendini yokla:** Bir arama sisteminde embedding boyutunu 1.024'ten 256'ya düşürürsen ne kazanır, ne kaybedersin?
-
-Depolamada ve karşılaştırma maliyetinde dörtte üç kazanırsın. Kaybettiğin şey, aynı uzayda ayrıştırılabilecek belge kombinasyonu sayısıdır — küçük bir derlemde bu fark hiç görünmeyebilir, derlem büyüdükçe kaçırılan sonuç olarak ortaya çıkar.
+Diyelim ki böyle eğitilmiş bir modelde boyutu 1.024'ten 256'ya düşürdün. Vektörlerin kapladığı yer ve karşılaştırma işi dörtte üç azalır; komşuluk grafiğinin bağları ise küçülmez. Kaybettiğin şey, doğru ile yanlış puan arasındaki paydır: küçük bir derlemde hiç görünmeyebilir, derlem büyüdükçe ve belgeler uzadıkça kaçırılan sonuç olarak ortaya çıkar. Yukarıdaki sayılar görüntülerden geldiği için metinde ne kaybettiğini kendi derleminde ölçmen gerekir.
 
 ## Anlamsal aramanın disiplini
 
-**"Anlamsal arama sözcük aramasını gömdü" cümlesi ölçülmedi.** İki yöntemin hataları farklıdır; birinin kör noktası öbürünün güçlü tarafıdır.
+**Kaçırılan sonuç sessizdir.** Sözcük eşleşmesinde bir belgenin neden gelmediği okunabilir: aranan kelime orada yoktur. Anlamsal aramada böyle bir iz yoktur; belge yalnızca listenin uzağında kalmıştır ve bunu gösteren bir sinyal üretilmez. Sistemin neyi kaçırdığı ancak kendi derlemin üzerinde kurulmuş bir değerlendirme kümesiyle görülür: cevabının hangi belgede olduğunu bildiğin sorular yazar, o belgelerin kaçının listeye girdiğini sayarsın.
 
-**Bir embedding modelinin sırası, ölçüldüğü göreve aittir.** Benzerlikte önde olan model getirmede önde olmayabilir; başka bir dilde hiç olmayabilir.
+**Getirilen belge güvenilir içerik değildir.** 24\. makalede işaret ettiğimiz gibi, pencereye giren üçüncü taraf metin talimat taşıyabilir. Dizine kötü niyetli belge sızdırmanın ne kadar kolay olduğunu 58\. makale ölçümüyle anlatıyor.
 
-**Kendi derlemin üzerinde ölç.** Alan dışına genelleme, bu alandaki en zayıf halka olarak ölçülmüştür.
-
-**Boyutu bir kapasite bütçesi say.** Belge sayısı ve ayrıştırılması gereken ilişki sayısı büyüdükçe, tek bir vektörün taşıyabileceği şeyin bir tavanı vardır.
-
-**Kaçırılan sonuç sessizdir.** Sözcük eşleşmesinde bir belgenin neden gelmediği okunabilir: aranan kelime orada yoktur. Anlamsal aramada böyle bir iz yoktur; belge yalnızca listenin uzağında kalmıştır ve bunu gösteren bir sinyal üretilmez. Sistemin neyi kaçırdığı ancak kendi derlemin üzerinde kurulmuş bir değerlendirme kümesiyle görülür.
-
-**Getirilen belge güvenilir içerik değildir.** 24\. makalede işaret ettiğimiz gibi, pencereye giren üçüncü taraf metin talimat taşıyabilir; getirme hattı bu yüzden aynı zamanda bir saldırı yüzeyidir ve tam kurulumu güvenlik fazına ait.
-
-Bu makale bilinçli olarak tek bir soruyla sınırlı kaldı: doğru metin nasıl bulunur. Bulunan metnin modelin kendi bilgisiyle ilişkisi, ne zaman ona başvurulması gerektiği ve cevabın kaynağa sadakati ayrı bir tartışma; onu 41\. makale açacak.
+Bulunan metnin modelin kendi bilgisiyle ilişkisi ve ona ne zaman başvurulması gerektiği ayrı bir tartışma; onu 41\. makale açacak.
 
 ### Sırada ne var
 
-Diyelim ki doğru belgeleri bulduk, pencereye koyduk ve model cevabı üretti. O cevabı bir insan okuyacaksa iş bitti. Ama bir program okuyacaksa — bir alan çıkarılacak, bir kod çalıştırılacak, bir arayüz doldurulacaksa — serbest metin yetmez. Modelin çıktısını belirli bir biçime zorlamak mümkün, hatta yüzde yüz garantiyle mümkün. Peki bu zorlama modelin cevabına ne yapıyor?
+Doğru belgeleri bulduk, pencereye koyduk ve model cevabı üretti. O cevabı bir insan yerine bir program okuyacaksa, bir alan çıkarılacak ya da bir kod çalıştırılacaksa, serbest metin yetmez; çıktıyı belirli bir biçime zorlamak gerekir. Peki bu zorlama modelin cevabına ne yapıyor?
 
 ## Kaynakça
 
-- Reimers, N. & Gurevych, I. (2019). *Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks*. EMNLP-IJCNLP 2019, s. 3982–3992. [Bağlantı](https://aclanthology.org/D19-1410/)
 - Karpukhin, V., Oğuz, B., Min, S., Lewis, P., Wu, L., Edunov, S., Chen, D. & Yih, W. (2020). *Dense Passage Retrieval for Open-Domain Question Answering*. EMNLP 2020, s. 6769–6781. [Bağlantı](https://aclanthology.org/2020.emnlp-main.550/)
+- Reimers, N. & Gurevych, I. (2019). *Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks*. EMNLP-IJCNLP 2019, s. 3982–3992. [Bağlantı](https://aclanthology.org/D19-1410/)
 - Thakur, N., Reimers, N., Rücklé, A., Srivastava, A. & Gurevych, I. (2021). *BEIR: A Heterogeneous Benchmark for Zero-shot Evaluation of Information Retrieval Models*. NeurIPS 2021 Datasets and Benchmarks. [Bağlantı](https://datasets-benchmarks-proceedings.neurips.cc/paper/2021/hash/65b9eea6e1cc6bb9f0cd2a47751a186f-Abstract-round2.html)
+- Wang, L., Yang, N., Huang, X., Jiao, B., Yang, L., Jiang, D., Majumder, R. & Wei, F. (2022). *Text Embeddings by Weakly-Supervised Contrastive Pre-training*. arXiv:2212.03533. [Bağlantı](https://arxiv.org/abs/2212.03533)
 - Muennighoff, N., Tazi, N., Magne, L. & Reimers, N. (2023). *MTEB: Massive Text Embedding Benchmark*. EACL 2023, s. 2014–2037. [Bağlantı](https://aclanthology.org/2023.eacl-main.148/)
 - Weller, O., Boratko, M., Naim, I. & Lee, J. (2026). *On the Theoretical Limitations of Embedding-Based Retrieval*. ICLR 2026. [Bağlantı](https://arxiv.org/abs/2508.21038)
+- Wang, Z., Yin, H., Liu, L., Tong, H., Song, Y., Wong, G. & See, S. (2026). *R2k is Theoretically Large Enough for Embedding-based Top-k Retrieval*. ICML 2026. [Bağlantı](https://arxiv.org/abs/2601.20844)
+- Archish S, Agarwal, M., Garg, A., Kayal, N. & Shiragur, K. (2026). *Beyond Dimensionality: Domain Shift and Catastrophic Forgetting in Single- vs. Multi-Vector Retrieval*. Ön baskı, arXiv:2603.29519. [Bağlantı](https://arxiv.org/abs/2603.29519)
 - Kusupati, A., Bhatt, G., Rege, A., Wallingford, M., Sinha, A., Ramanujan, V., Howard-Snyder, W., Chen, K., Kakade, S., Jain, P. & Farhadi, A. (2022). *Matryoshka Representation Learning*. NeurIPS 2022. [Bağlantı](https://proceedings.neurips.cc/paper_files/paper/2022/hash/c32319f4868da7613d78af9993100e42-Abstract-Conference.html)

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" role="img" aria-label="Dokuz kod onarım sisteminin SWE-bench Lite'ta çözdüğü görev yüzdesi ile görev başına dolar maliyetini gösteren dağılım şeması; Agentless 32,0 yüzde ile 0,70 dolar, SWE-agent GPT-4 ile 18,0 yüzde ile 2,51 dolar, CodeR 28,3 yüzde ile 3,34 dolar.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" role="img" aria-label="On kod onarım sisteminin SWE-bench Lite'ta çözdüğü görev yüzdesi ile görev başına dolar maliyetini gösteren dağılım şeması; Agentless 32,0 yüzde ile 0,70 dolar, SWE-agent GPT-4 ile 18,0 yüzde ile 2,51 dolar, CodeR 28,3 yüzde ile 3,34 dolar.">
   <text x="70" y="28" font-size="13" font-weight="bold" fill="var(--text)">çözülen görev yüzdesi</text>
 
   <line x1="70" y1="320" x2="470" y2="320" stroke="var(--border)" />
@@ -35,6 +35,9 @@
   <circle cx="163.7" cy="98.6" r="5" fill="var(--cool)" />
   <text x="172" y="93" font-size="13" fill="var(--text)">I</text>
 
+  <circle cx="144.3" cy="72" r="5" fill="var(--cool)" stroke="var(--bg)" stroke-width="1" />
+  <text x="136" y="83" font-size="13" text-anchor="end" fill="var(--text)">J</text>
+
   <text x="500" y="50" font-size="13" font-weight="bold" fill="var(--text)">SWE-bench Lite, 300 görev</text>
   <text x="500" y="74" font-size="13" font-weight="bold" fill="var(--text)">A Agentless · GPT-4o</text>
   <text x="500" y="90" font-size="13" fill="var(--text-muted)">32,0 · 0,70 $ · hat</text>
@@ -55,6 +58,9 @@
   <text x="500" y="314" font-size="13" fill="var(--text)">I SIMA · GPT-4o</text>
   <text x="500" y="330" font-size="13" fill="var(--text-muted)">27,7 · 0,82 $</text>
 
-  <text x="20" y="384" font-size="13" fill="var(--text-muted)">Değerler Xia ve arkadaşlarının tablosundan; modeller farklı, maliyet o günkü fiyatlarla.</text>
-  <text x="20" y="402" font-size="13" fill="var(--text-muted)">Sol üst köşe iyidir: az parayla çok görev.</text>
+  <text x="500" y="344" font-size="13" fill="var(--text)">J SpecRover · GPT-4o ve</text>
+  <text x="500" y="360" font-size="13" fill="var(--text-muted)"><tspan fill="var(--text)">Claude 3.5 Sonnet</tspan> · 31,0 · 0,65 $</text>
+
+  <text x="20" y="384" font-size="13" fill="var(--text-muted)">Agentless makalesinin tablosu: maliyeti yazılı 13 düzenin 10’u. Modeller farklı, fiyatlar o günün.</text>
+  <text x="20" y="402" font-size="13" fill="var(--text-muted)">Düzenlerin kendi makalelerinde küçük farklar var. Sol üst köşe iyidir: az parayla çok görev.</text>
 </svg>

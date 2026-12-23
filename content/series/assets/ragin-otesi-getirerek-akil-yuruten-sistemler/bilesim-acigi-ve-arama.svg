@@ -5,9 +5,9 @@
   <line x1="200" y1="70" x2="200" y2="326" stroke="var(--border)" stroke-width="1"/>
 
   <text x="190" y="108" font-size="13" text-anchor="end" fill="var(--text-muted)">Bamboogle</text>
-  <rect x="200" y="80" width="62" height="11" fill="var(--surface-muted)" stroke="var(--border)" stroke-width="1"/>
+  <rect x="200" y="80" width="62" height="11" fill="none" stroke="var(--text-faint)" stroke-width="1"/>
   <text x="515" y="90" font-size="13" text-anchor="start" fill="var(--text-muted)">17,6</text>
-  <rect x="200" y="95" width="162" height="11" fill="var(--surface-muted)" stroke="var(--border)" stroke-width="1"/>
+  <rect x="200" y="95" width="162" height="11" fill="var(--border)" stroke="var(--text-faint)" stroke-width="1"/>
   <text x="515" y="105" font-size="13" text-anchor="start" fill="var(--text-muted)">46,4</text>
   <rect x="200" y="110" width="202" height="11" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="1"/>
   <text x="515" y="120" font-size="13" text-anchor="start" fill="var(--text-muted)">57,6</text>
@@ -15,9 +15,9 @@
   <text x="515" y="135" font-size="13" text-anchor="start" fill="var(--text)">60,0</text>
 
   <text x="190" y="190" font-size="13" text-anchor="end" fill="var(--text-muted)">2WikiMultiHopQA</text>
-  <rect x="200" y="162" width="89" height="11" fill="var(--surface-muted)" stroke="var(--border)" stroke-width="1"/>
+  <rect x="200" y="162" width="89" height="11" fill="none" stroke="var(--text-faint)" stroke-width="1"/>
   <text x="515" y="172" font-size="13" text-anchor="start" fill="var(--text-muted)">25,4</text>
-  <rect x="200" y="177" width="104" height="11" fill="var(--surface-muted)" stroke="var(--border)" stroke-width="1"/>
+  <rect x="200" y="177" width="104" height="11" fill="var(--border)" stroke="var(--text-faint)" stroke-width="1"/>
   <text x="515" y="187" font-size="13" text-anchor="start" fill="var(--text-muted)">29,8</text>
   <rect x="200" y="192" width="105" height="11" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="1"/>
   <text x="515" y="202" font-size="13" text-anchor="start" fill="var(--text-muted)">30,0</text>
@@ -25,28 +25,31 @@
   <text x="515" y="217" font-size="13" text-anchor="start" fill="var(--text)">40,1</text>
 
   <text x="190" y="272" font-size="13" text-anchor="end" fill="var(--text-muted)">MuSiQue</text>
-  <rect x="200" y="244" width="20" height="11" fill="var(--surface-muted)" stroke="var(--border)" stroke-width="1"/>
+  <rect x="200" y="244" width="20" height="11" fill="none" stroke="var(--text-faint)" stroke-width="1"/>
   <text x="515" y="254" font-size="13" text-anchor="start" fill="var(--text-muted)">5,6</text>
-  <rect x="200" y="259" width="44" height="11" fill="var(--surface-muted)" stroke="var(--border)" stroke-width="1"/>
+  <rect x="200" y="259" width="44" height="11" fill="var(--border)" stroke="var(--text-faint)" stroke-width="1"/>
   <text x="515" y="269" font-size="13" text-anchor="start" fill="var(--text-muted)">12,6</text>
   <rect x="200" y="274" width="48" height="11" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="1"/>
   <text x="515" y="284" font-size="13" text-anchor="start" fill="var(--text-muted)">13,8</text>
   <rect x="200" y="289" width="53" height="11" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
   <text x="515" y="299" font-size="13" text-anchor="start" fill="var(--text)">15,2</text>
 
-  <rect x="560" y="84" width="22" height="11" fill="var(--surface-muted)" stroke="var(--border)" stroke-width="1"/>
+  <rect x="560" y="84" width="22" height="11" fill="none" stroke="var(--text-faint)" stroke-width="1"/>
   <text x="590" y="94" font-size="13" text-anchor="start" fill="var(--text)">doğrudan cevap</text>
-  <rect x="560" y="110" width="22" height="11" fill="var(--surface-muted)" stroke="var(--border)" stroke-width="1"/>
+  <rect x="560" y="110" width="22" height="11" fill="var(--border)" stroke="var(--text-faint)" stroke-width="1"/>
   <text x="590" y="120" font-size="13" text-anchor="start" fill="var(--text)">düşünce zinciri</text>
   <rect x="560" y="136" width="22" height="11" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="1"/>
   <text x="590" y="146" font-size="13" text-anchor="start" fill="var(--text)">kendine sorma</text>
   <rect x="560" y="162" width="22" height="11" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
   <text x="590" y="172" font-size="13" text-anchor="start" fill="var(--text)">kendine sorma</text>
   <text x="590" y="190" font-size="13" text-anchor="start" fill="var(--text)">+ arama</text>
-  <text x="560" y="222" font-size="13" text-anchor="start" fill="var(--text-faint)">yalnızca arama motoru:</text>
+  <text x="560" y="222" font-size="13" text-anchor="start" fill="var(--text-faint)">soruyu bir kez arama:</text>
   <text x="560" y="240" font-size="13" text-anchor="start" fill="var(--text-faint)">0,0 · 2,2 · 1,5</text>
+  <text x="560" y="268" font-size="13" text-anchor="start" fill="var(--text-faint)">cevabı sonuçtan</text>
+  <text x="560" y="286" font-size="13" text-anchor="start" fill="var(--text-faint)">model ayıklayınca:</text>
+  <text x="560" y="304" font-size="13" text-anchor="start" fill="var(--text-faint)">– · 26,3 · 6,5</text>
 
   <line x1="16" y1="344" x2="704" y2="344" stroke="var(--border)" stroke-width="1"/>
-  <text x="16" y="368" font-size="13" text-anchor="start" fill="var(--text-muted)">ara adımlar tek başına kazandırıyor; arama onun üstüne ekleniyor</text>
-  <text x="16" y="390" font-size="13" text-anchor="start" fill="var(--text-faint)">arama motoru tek başına neredeyse sıfır: bileşik sorunun ikinci yarısı sorulmadan aranamıyor</text>
+  <text x="16" y="368" font-size="13" text-anchor="start" fill="var(--text-muted)">ara adımlar üç kümede de kazandırıyor; aramanın eklediği pay kümeye göre değişiyor</text>
+  <text x="16" y="390" font-size="13" text-anchor="start" fill="var(--text-faint)">Bamboogle'a yalnızca arama motorunun yanlış cevapladığı sorular alındı; 0,0 oradan geliyor</text>
 </svg>

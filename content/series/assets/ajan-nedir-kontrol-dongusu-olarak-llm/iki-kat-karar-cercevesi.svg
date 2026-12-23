@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" role="img" aria-label="Karar çerçevesinin altı terimi, 37. makaledeki token üretimi ve bu makaledeki ajan döngüsü için yan yana: durum, eylem, geçiş, ödül, bölüm ve politika satırlarında iki katın karşılıkları.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 362" role="img" aria-label="Karar çerçevesinin altı terimi, 37. makaledeki token üretimi ve bu makaledeki ajan döngüsü için yan yana: durum, eylem, geçiş, ödül, bölüm ve politika satırlarında iki katın karşılıkları.">
   <text x="20" y="30" font-size="13" font-weight="bold" fill="var(--text)">çerçeve</text>
   <text x="170" y="30" font-size="13" font-weight="bold" fill="var(--text)">37 · token üretimi</text>
   <text x="440" y="30" font-size="13" font-weight="bold" fill="var(--accent)">51 · ajan döngüsü</text>
@@ -19,20 +19,23 @@
   <text x="20" y="170" font-size="13" fill="var(--text)">geçiş</text>
   <text x="170" y="170" font-size="13" fill="var(--text-muted)">token diziye eklenir; belirlenimci</text>
   <text x="440" y="170" font-size="13" fill="var(--text)">dünya değişir, gözlem döner</text>
-  <text x="440" y="188" font-size="13" fill="var(--accent)">çevre zar atar</text>
+  <text x="440" y="188" font-size="13" fill="var(--accent)">sonucu ajan baştan bilemez</text>
   <line x1="20" y1="198" x2="700" y2="198" stroke="var(--border)" stroke-dasharray="3 3" />
 
   <text x="20" y="222" font-size="13" fill="var(--text)">ödül</text>
   <text x="170" y="222" font-size="13" fill="var(--text-muted)">sonda: cevap doğru mu</text>
   <text x="440" y="222" font-size="13" fill="var(--text)">görev sonunda: iş bitti mi</text>
-  <line x1="20" y1="232" x2="700" y2="232" stroke="var(--border)" stroke-dasharray="3 3" />
+  <text x="440" y="240" font-size="13" fill="var(--accent)">ajan koşarken çoğu kez görmez</text>
+  <line x1="20" y1="250" x2="700" y2="250" stroke="var(--border)" stroke-dasharray="3 3" />
 
-  <text x="20" y="256" font-size="13" fill="var(--text)">bölüm</text>
-  <text x="170" y="256" font-size="13" fill="var(--text-muted)">tur sonu token'ıyla biter</text>
-  <text x="440" y="256" font-size="13" fill="var(--text)">dur kararıyla ya da tur sınırıyla biter</text>
-  <line x1="20" y1="266" x2="700" y2="266" stroke="var(--border)" stroke-dasharray="3 3" />
+  <text x="20" y="274" font-size="13" fill="var(--text)">bölüm</text>
+  <text x="170" y="274" font-size="13" fill="var(--text-muted)">tur sonu token'ıyla biter</text>
+  <text x="440" y="274" font-size="13" fill="var(--text)">dur kararıyla ya da tur sınırıyla biter</text>
+  <text x="440" y="292" font-size="13" fill="var(--accent)">kimi görevde bitişi çevre bildirir</text>
+  <line x1="20" y1="302" x2="700" y2="302" stroke="var(--border)" stroke-dasharray="3 3" />
 
-  <text x="20" y="290" font-size="13" fill="var(--text)">politika</text>
-  <text x="170" y="290" font-size="13" fill="var(--text-muted)">modelin kendisi</text>
-  <text x="440" y="290" font-size="13" fill="var(--text)">model + döngüyü çalıştıran kod</text>
+  <text x="20" y="326" font-size="13" fill="var(--text)">politika</text>
+  <text x="170" y="326" font-size="13" fill="var(--text-muted)">modelin kendisi</text>
+  <text x="440" y="326" font-size="13" fill="var(--text)">modelin kendisi</text>
+  <text x="440" y="344" font-size="13" fill="var(--accent)">tur sınırını kod koyar</text>
 </svg>

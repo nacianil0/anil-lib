@@ -1,119 +1,104 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 532" role="img" aria-label="İki kollu bir akış şeması; üstte başlık: iki kollu yordam, on iki soru, sekiz dal. Sol kol, bir iddia okurken: ölçülmüş mü, türetilmiş mi (98, 40); hangi koşulda (16, 80); taban çizgisi ne, adil mi (97, 99); fark gürültüden büyük mü (101, 104); ölçülen şey bir vekil mi (13, 110); kim yeniden elde etti (102); sonu koşuluyla kullan. Sağ kol, bir sistem kurarken: birim ne, sınır nerede (90, 108); geri alınabilir mi (114, 115); doğrulama hazır mı (35, 113); arayüz neyi yasaklıyor (111); hangi güvenilirlik çıtası (40, 47); düzeltme mi, açıklama mı (109); sonu geri alınabilir adımla dene ve ölç. Sekiz sorunun yanında vurgulu bir çıkış, ikisinde dur işareti, dördünün yanında not var.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 770 558" role="img" aria-label="İki sütunlu akış şeması, on iki soru. Solda bir iddia okurken: ölçülmüş mü, türetilmiş mi; türetilmişse varsayımını yaz. Hangi koşulda; yazılı değilse dur. Kıyas adil mi, bilmeyen ne alır; kazanana fazla ayar verildiyse dur. Fark gürültüden büyük mü; değilse ölçemedik de, dur. Ölçülen şey bir vekil mi; vekilse ölçülenin adıyla an. Kim yeniden elde etti; denenmediyse tek sonuç say, tutmadıysa bekle. Sonunda koşuluyla kullan. Sağda bir sistem kurarken: birim ne; arayüz neye izin veriyor. Ortak kutuda dönebilir miyim, fark edebilir miyim; ikisi de varsa dene, yalnız dönüş varsa küçük tut, yalnız denetim varsa önce denetle, ikisi de yoksa yapma. Hangi güvenilirlik çıtası. Sonra dene ve ölç. En altta, bir sorun çıkıp kapandıysa: düzeltme mi, açıklama mı; nedenini ayrı sına.">
   <defs>
     <marker id="b118-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
       <path d="M0,0 L10,5 L0,10 z" fill="var(--text-muted)" />
     </marker>
   </defs>
-  <text x="20" y="26" font-size="13" fill="var(--text)">İki kollu yordam: on iki soru, sekiz dal</text>
-  <line x1="20" y1="38" x2="720" y2="38" stroke="var(--border)" />
-
+  <text x="20" y="26" font-size="13" fill="var(--text)">İki kollu yordam: on iki soru ve cevapların açtığı çıkışlar</text>
+  <line x1="20" y1="38" x2="750" y2="38" stroke="var(--border)" />
   <text x="20" y="60" font-size="13" font-weight="bold" fill="var(--cool)">bir iddia okurken</text>
-  <text x="380" y="60" font-size="13" font-weight="bold" fill="var(--accent)">bir sistem kurarken</text>
-
+  <text x="390" y="60" font-size="13" font-weight="bold" fill="var(--accent)">bir sistem kurarken</text>
   <rect x="20" y="72" width="200" height="44" fill="var(--surface-muted)" stroke="var(--border)" />
   <text x="32" y="91" font-size="13" fill="var(--text)">ölçülmüş mü, türetilmiş</text>
   <text x="32" y="108" font-size="13" fill="var(--text)">mi? (98, 40)</text>
   <line x1="220" y1="94" x2="234" y2="94" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#b118-ok)" />
   <text x="240" y="91" font-size="13" fill="var(--accent)">türetilmişse:</text>
   <text x="240" y="108" font-size="13" fill="var(--accent)">varsayımını yaz</text>
-
-  <rect x="20" y="132" width="200" height="44" fill="var(--surface-muted)" stroke="var(--border)" />
-  <text x="32" y="151" font-size="13" fill="var(--text)">hangi koşulda?</text>
-  <text x="32" y="168" font-size="13" fill="var(--text)">(16, 80)</text>
-  <text x="240" y="151" font-size="13" fill="var(--text-muted)">koşulu</text>
-  <text x="240" y="168" font-size="13" fill="var(--text-muted)">sayıyla taşı</text>
-
-  <rect x="20" y="192" width="200" height="44" fill="var(--surface-muted)" stroke="var(--border)" />
-  <text x="32" y="211" font-size="13" fill="var(--text)">taban çizgisi ne,</text>
-  <text x="32" y="228" font-size="13" fill="var(--text)">adil mi? (97, 99)</text>
-  <line x1="220" y1="214" x2="234" y2="214" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#b118-ok)" />
-  <text x="240" y="211" font-size="13" fill="var(--accent)">adil değilse:</text>
-  <text x="240" y="228" font-size="13" fill="var(--accent)">kazanç tanımsız</text>
-  <text x="240" y="245" font-size="13" font-weight="bold" fill="var(--accent)">dur</text>
-
-  <rect x="20" y="252" width="200" height="44" fill="var(--surface-muted)" stroke="var(--border)" />
-  <text x="32" y="271" font-size="13" fill="var(--text)">fark gürültüden büyük</text>
-  <text x="32" y="288" font-size="13" fill="var(--text)">mü? (101, 104)</text>
-  <line x1="220" y1="274" x2="234" y2="274" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#b118-ok)" />
-  <text x="240" y="271" font-size="13" fill="var(--accent)">değilse:</text>
-  <text x="240" y="288" font-size="13" fill="var(--accent)">ölçülemedi yaz</text>
-  <text x="240" y="305" font-size="13" font-weight="bold" fill="var(--accent)">dur</text>
-
-  <rect x="20" y="312" width="200" height="44" fill="var(--surface-muted)" stroke="var(--border)" />
-  <text x="32" y="331" font-size="13" fill="var(--text)">ölçülen şey bir vekil</text>
-  <text x="32" y="348" font-size="13" fill="var(--text)">mi? (13, 110)</text>
-  <line x1="220" y1="334" x2="234" y2="334" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#b118-ok)" />
-  <text x="240" y="331" font-size="13" fill="var(--accent)">vekilse:</text>
-  <text x="240" y="348" font-size="13" fill="var(--accent)">vekil diye an</text>
-
-  <rect x="20" y="372" width="200" height="44" fill="var(--surface-muted)" stroke="var(--border)" />
-  <text x="32" y="391" font-size="13" fill="var(--text)">kim yeniden elde etti?</text>
-  <text x="32" y="408" font-size="13" fill="var(--text)">(102)</text>
-  <line x1="220" y1="394" x2="234" y2="394" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#b118-ok)" />
-  <text x="240" y="391" font-size="13" fill="var(--accent)">yoksa:</text>
-  <text x="240" y="408" font-size="13" fill="var(--accent)">tek sonuç say</text>
-
-  <rect x="20" y="432" width="200" height="44" fill="var(--surface)" stroke="var(--cool)" stroke-width="1.5" />
-  <text x="32" y="459" font-size="13" font-weight="bold" fill="var(--cool)">koşuluyla kullan</text>
-
-  <line x1="120" y1="116" x2="120" y2="130" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#b118-ok)" />
-  <line x1="120" y1="176" x2="120" y2="190" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#b118-ok)" />
-  <line x1="120" y1="236" x2="120" y2="250" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#b118-ok)" />
-  <line x1="120" y1="296" x2="120" y2="310" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#b118-ok)" />
-  <line x1="120" y1="356" x2="120" y2="370" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#b118-ok)" />
-  <line x1="120" y1="416" x2="120" y2="430" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#b118-ok)" />
-
-  <rect x="380" y="72" width="200" height="44" fill="var(--surface-muted)" stroke="var(--border)" />
-  <text x="392" y="91" font-size="13" fill="var(--text)">birim ne, sınır nerede?</text>
-  <text x="392" y="108" font-size="13" fill="var(--text)">(90, 108)</text>
-  <text x="600" y="91" font-size="13" fill="var(--text-muted)">FLOP bir zaman</text>
-  <text x="600" y="108" font-size="13" fill="var(--text-muted)">birimi değil</text>
-
-  <rect x="380" y="132" width="200" height="44" fill="var(--surface-muted)" stroke="var(--border)" />
-  <text x="392" y="151" font-size="13" fill="var(--text)">geri alınabilir mi?</text>
-  <text x="392" y="168" font-size="13" fill="var(--text)">(114, 115)</text>
-  <line x1="580" y1="154" x2="594" y2="154" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#b118-ok)" />
-  <text x="600" y="151" font-size="13" fill="var(--accent)">değilse:</text>
-  <text x="600" y="168" font-size="13" fill="var(--accent)">önce kanıt,</text>
-  <text x="600" y="185" font-size="13" fill="var(--accent)">sonra karar</text>
-
-  <rect x="380" y="192" width="200" height="44" fill="var(--surface-muted)" stroke="var(--border)" />
-  <text x="392" y="211" font-size="13" fill="var(--text)">doğrulama hazır mı?</text>
-  <text x="392" y="228" font-size="13" fill="var(--text)">(35, 113)</text>
-  <line x1="580" y1="214" x2="594" y2="214" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#b118-ok)" />
-  <text x="600" y="211" font-size="13" fill="var(--accent)">değilse:</text>
-  <text x="600" y="228" font-size="13" fill="var(--accent)">önce onu kur</text>
-
-  <rect x="380" y="252" width="200" height="44" fill="var(--surface-muted)" stroke="var(--border)" />
-  <text x="392" y="271" font-size="13" fill="var(--text)">arayüz neyi yasaklıyor?</text>
-  <text x="392" y="288" font-size="13" fill="var(--text)">(111)</text>
-  <text x="600" y="271" font-size="13" fill="var(--text-muted)">hata önce</text>
-  <text x="600" y="288" font-size="13" fill="var(--text-muted)">arayüzde aranır</text>
-
-  <rect x="380" y="312" width="200" height="44" fill="var(--surface-muted)" stroke="var(--border)" />
-  <text x="392" y="331" font-size="13" fill="var(--text)">hangi güvenilirlik</text>
-  <text x="392" y="348" font-size="13" fill="var(--text)">çıtası? (40, 47)</text>
-  <text x="600" y="331" font-size="13" fill="var(--text-muted)">ortalama değil,</text>
-  <text x="600" y="348" font-size="13" fill="var(--text-muted)">her deneme</text>
-
-  <rect x="380" y="372" width="200" height="44" fill="var(--surface-muted)" stroke="var(--border)" />
-  <text x="392" y="391" font-size="13" fill="var(--text)">düzeltme mi, açıklama</text>
-  <text x="392" y="408" font-size="13" fill="var(--text)">mı? (109)</text>
-  <line x1="580" y1="394" x2="594" y2="394" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#b118-ok)" />
-  <text x="600" y="391" font-size="13" fill="var(--accent)">düzeltmeyse:</text>
-  <text x="600" y="408" font-size="13" fill="var(--accent)">açıklama sayma</text>
-
-  <rect x="380" y="432" width="200" height="44" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5" />
-  <text x="392" y="451" font-size="13" font-weight="bold" fill="var(--accent)">geri alınabilir adımla</text>
-  <text x="392" y="468" font-size="13" font-weight="bold" fill="var(--accent)">dene ve ölç</text>
-
-  <line x1="480" y1="116" x2="480" y2="130" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#b118-ok)" />
-  <line x1="480" y1="176" x2="480" y2="190" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#b118-ok)" />
-  <line x1="480" y1="236" x2="480" y2="250" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#b118-ok)" />
-  <line x1="480" y1="296" x2="480" y2="310" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#b118-ok)" />
-  <line x1="480" y1="356" x2="480" y2="370" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#b118-ok)" />
-  <line x1="480" y1="416" x2="480" y2="430" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#b118-ok)" />
-
-  <text x="20" y="500" font-size="13" fill="var(--text-muted)">Parantezdeki sayılar sorunun kurulduğu ya da derinleştiği makaleler.</text>
-  <text x="20" y="518" font-size="13" fill="var(--text-muted)">Vurgulu yan yazılar cevabın açtığı dal: okuma durur, sıra ya da sonucun adı değişir.</text>
+  <line x1="120" y1="118" x2="120" y2="132" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#b118-ok)" />
+  <rect x="20" y="136" width="200" height="44" fill="var(--surface-muted)" stroke="var(--border)" />
+  <text x="32" y="155" font-size="13" fill="var(--text)">hangi koşulda?</text>
+  <text x="32" y="172" font-size="13" fill="var(--text)">(16, 80)</text>
+  <line x1="220" y1="158" x2="234" y2="158" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#b118-ok)" />
+  <text x="240" y="155" font-size="13" fill="var(--accent)">yazılı değilse:</text>
+  <text x="240" y="172" font-size="13" fill="var(--accent)">sayıyı kullanma</text>
+  <text x="240" y="189" font-size="13" font-weight="bold" fill="var(--accent)">dur</text>
+  <line x1="120" y1="182" x2="120" y2="196" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#b118-ok)" />
+  <rect x="20" y="200" width="200" height="44" fill="var(--surface-muted)" stroke="var(--border)" />
+  <text x="32" y="219" font-size="13" fill="var(--text)">kıyas adil mi, bilmeyen</text>
+  <text x="32" y="236" font-size="13" fill="var(--text)">ne alır? (99)</text>
+  <line x1="220" y1="222" x2="234" y2="222" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#b118-ok)" />
+  <text x="240" y="219" font-size="13" fill="var(--accent)">kazanana fazla</text>
+  <text x="240" y="236" font-size="13" fill="var(--accent)">ayar verildiyse</text>
+  <text x="240" y="253" font-size="13" font-weight="bold" fill="var(--accent)">dur</text>
+  <line x1="120" y1="246" x2="120" y2="260" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#b118-ok)" />
+  <rect x="20" y="264" width="200" height="44" fill="var(--surface-muted)" stroke="var(--border)" />
+  <text x="32" y="283" font-size="13" fill="var(--text)">fark gürültüden büyük</text>
+  <text x="32" y="300" font-size="13" fill="var(--text)">mü? (101, 104)</text>
+  <line x1="220" y1="286" x2="234" y2="286" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#b118-ok)" />
+  <text x="240" y="283" font-size="13" fill="var(--accent)">değilse:</text>
+  <text x="240" y="300" font-size="13" fill="var(--accent)">“ölçemedik” de</text>
+  <text x="240" y="317" font-size="13" font-weight="bold" fill="var(--accent)">dur</text>
+  <line x1="120" y1="310" x2="120" y2="324" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#b118-ok)" />
+  <rect x="20" y="328" width="200" height="44" fill="var(--surface-muted)" stroke="var(--border)" />
+  <text x="32" y="347" font-size="13" fill="var(--text)">ölçülen şey bir vekil</text>
+  <text x="32" y="364" font-size="13" fill="var(--text)">mi? (13, 72)</text>
+  <line x1="220" y1="350" x2="234" y2="350" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#b118-ok)" />
+  <text x="240" y="347" font-size="13" fill="var(--accent)">vekilse: ölçülenin</text>
+  <text x="240" y="364" font-size="13" fill="var(--accent)">adıyla an</text>
+  <line x1="120" y1="374" x2="120" y2="388" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#b118-ok)" />
+  <rect x="20" y="392" width="200" height="44" fill="var(--surface-muted)" stroke="var(--border)" />
+  <text x="32" y="411" font-size="13" fill="var(--text)">kim yeniden elde etti?</text>
+  <text x="32" y="428" font-size="13" fill="var(--text)">(102)</text>
+  <line x1="220" y1="414" x2="234" y2="414" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#b118-ok)" />
+  <text x="240" y="411" font-size="13" fill="var(--accent)">denenmediyse:</text>
+  <text x="240" y="428" font-size="13" fill="var(--accent)">tek sonuç say;</text>
+  <text x="240" y="445" font-size="13" fill="var(--accent)">tutmadıysa: bekle</text>
+  <line x1="120" y1="438" x2="120" y2="452" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#b118-ok)" />
+  <rect x="20" y="456" width="200" height="44" fill="var(--surface)" stroke="var(--cool)" stroke-width="1.5" />
+  <text x="32" y="483" font-size="13" font-weight="bold" fill="var(--cool)">koşuluyla kullan</text>
+  <rect x="390" y="72" width="200" height="44" fill="var(--surface-muted)" stroke="var(--border)" />
+  <text x="402" y="91" font-size="13" fill="var(--text)">birim ne, sınır nerede?</text>
+  <text x="402" y="108" font-size="13" fill="var(--text)">(90, 108)</text>
+  <text x="610" y="91" font-size="13" fill="var(--text-muted)">yanlış birim yanlış</text>
+  <text x="610" y="108" font-size="13" fill="var(--text-muted)">yeri iyileştirir</text>
+  <line x1="490" y1="118" x2="490" y2="132" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#b118-ok)" />
+  <rect x="390" y="136" width="200" height="44" fill="var(--surface-muted)" stroke="var(--border)" />
+  <text x="402" y="155" font-size="13" fill="var(--text)">arayüz neye izin</text>
+  <text x="402" y="172" font-size="13" fill="var(--text)">veriyor? (111)</text>
+  <text x="610" y="155" font-size="13" fill="var(--text-muted)">verilmeyen eylem</text>
+  <text x="610" y="172" font-size="13" fill="var(--text-muted)">yapılamaz</text>
+  <line x1="490" y1="182" x2="490" y2="196" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#b118-ok)" />
+  <rect x="390" y="200" width="200" height="108" fill="var(--surface-muted)" stroke="var(--border)" />
+  <text x="402" y="219" font-size="13" fill="var(--text)">yanlış çıkarsa dönebilir</text>
+  <text x="402" y="236" font-size="13" fill="var(--text)">miyim? (114, 115)</text>
+  <text x="402" y="270" font-size="13" fill="var(--text)">yanlış çıktığını fark</text>
+  <text x="402" y="287" font-size="13" fill="var(--text)">edebilir miyim? (113)</text>
+  <line x1="402" y1="246" x2="578" y2="246" stroke="var(--border)" />
+  <line x1="590" y1="254" x2="604" y2="254" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#b118-ok)" />
+  <text x="610" y="214" font-size="13" fill="var(--accent)">ikisi de varsa: dene</text>
+  <text x="610" y="231" font-size="13" fill="var(--accent)">yalnız dönüş varsa:</text>
+  <text x="610" y="248" font-size="13" fill="var(--accent)">küçük tut</text>
+  <text x="610" y="265" font-size="13" fill="var(--accent)">yalnız denetim varsa:</text>
+  <text x="610" y="282" font-size="13" fill="var(--accent)">önce denetle</text>
+  <text x="610" y="299" font-size="13" fill="var(--accent)">ikisi de yoksa: yapma</text>
+  <line x1="490" y1="310" x2="490" y2="324" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#b118-ok)" />
+  <rect x="390" y="328" width="200" height="44" fill="var(--surface-muted)" stroke="var(--border)" />
+  <text x="402" y="347" font-size="13" fill="var(--text)">hangi güvenilirlik</text>
+  <text x="402" y="364" font-size="13" fill="var(--text)">çıtası? (47)</text>
+  <line x1="590" y1="350" x2="604" y2="350" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#b118-ok)" />
+  <text x="610" y="347" font-size="13" fill="var(--accent)">denetim varsa biri,</text>
+  <text x="610" y="364" font-size="13" fill="var(--accent)">yoksa hepsi tutmalı</text>
+  <line x1="490" y1="374" x2="490" y2="388" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#b118-ok)" />
+  <rect x="390" y="392" width="200" height="44" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5" />
+  <text x="402" y="419" font-size="13" font-weight="bold" fill="var(--accent)">dene ve ölç</text>
+  <line x1="490" y1="438" x2="490" y2="452" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#b118-ok)" />
+  <rect x="390" y="456" width="200" height="44" fill="var(--surface-muted)" stroke="var(--border)" />
+  <text x="402" y="475" font-size="13" fill="var(--text)">düzeltme mi, açıklama</text>
+  <text x="402" y="492" font-size="13" fill="var(--text)">mı? (109)</text>
+  <line x1="590" y1="478" x2="604" y2="478" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#b118-ok)" />
+  <text x="610" y="467" font-size="13" fill="var(--accent)">sonra, bir sorun</text>
+  <text x="610" y="484" font-size="13" fill="var(--accent)">çıkıp kapandıysa:</text>
+  <text x="610" y="501" font-size="13" fill="var(--accent)">nedenini ayrı sına</text>
+  <text x="20" y="526" font-size="13" fill="var(--text-muted)">Parantezdeki sayılar, sorunun kurulduğu ya da derinleştiği makaleler.</text>
+  <text x="20" y="544" font-size="13" fill="var(--text-muted)">“Dur” iddianın yanlış olduğunu değil, bu hâliyle kullanılamayacağını söyler.</text>
 </svg>

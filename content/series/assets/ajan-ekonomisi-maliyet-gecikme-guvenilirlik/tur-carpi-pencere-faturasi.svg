@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 446" role="img" aria-label="Çizgi şeması; yatay eksen tur sayısı sıfırdan yirmiye, dikey eksen birikimli girdi bedeli birim olarak sıfırdan üç yüz bine. Üstteki eğri önbelleksiz fatura: beşinci turda 35.000, onuncuda 95.000, on beşinde 180.000, yirmide 290.000. Alttaki eğri istem önbelleğiyle fatura: 13.850, 25.600, 39.850, 56.600. Sağda iki değer ve aradaki 5,1 kat farkı yazar. Altta düzeneğin sistem istemi artı araç tanımları 4.000 token, her tur 1.000 token eklediği, önbellek yazmanın 1,25 ve okumanın 0,1 katsayısıyla fiyatlandığı ve sayıların kendi hesabımız olduğu yazılıdır.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 446" role="img" aria-label="Çizgi şeması; yatay eksen tur sayısı sıfırdan yirmiye, dikey eksen birikimli girdi bedeli sıfırdan üç yüz bin birime. Üstteki önbelleksiz eğri giderek dikleşir: onuncu turda 95.000, on beşincide 180.000, yirmincide 290.000. Alttaki istem önbellekli eğri çok daha yavaş yükselir ve 56.600'de biter; aradaki fark 5,1 kattır. Altta düzenek yazar: sistem istemi ile araç tanımları 4.000 token, her tur 1.000 token ekler; yeni token 1,25, okunan önek 0,1 katsayıyla fiyatlanır; toplamlar kendi hesabımızdır.">
   <line x1="60" y1="330" x2="640" y2="330" stroke="var(--text-faint)" />
   <line x1="60" y1="40" x2="60" y2="330" stroke="var(--text-faint)" />
   <line x1="60" y1="233" x2="640" y2="233" stroke="var(--border)" stroke-dasharray="3 3" />
@@ -16,7 +16,7 @@
   <text x="20" y="26" font-size="13" font-weight="bold" fill="var(--text)">birikimli girdi bedeli (birim = önbelleksiz bir girdi token'ı)</text>
 
   <polyline points="60,330 89,325 118,319 147,313 176,305 205,296 234,286 263,276 292,264 321,252 350,238 379,224 408,208 437,192 466,174 495,156 524,137 553,116 582,95 611,73 640,50" fill="none" stroke="var(--accent)" stroke-width="2.5" />
-  <polyline points="60,330 89,324 118,322 147,320 176,319 205,317 234,314 263,312 292,310 321,308 350,305 379,302 408,299 437,296 466,293 495,291 524,287 553,283 582,279 611,275 640,275" fill="none" stroke="var(--cool)" stroke-width="2.5" />
+  <polyline points="60,330 89,324 118,322.3 147,320.5 176,318.6 205,316.6 234,314.5 263,312.4 292,310.1 321,307.7 350,305.3 379,302.7 408,300 437,297.3 466,294.4 495,291.5 524,288.4 553,285.3 582,282.1 611,278.7 640,275.3" fill="none" stroke="var(--cool)" stroke-width="2.5" />
 
   <circle cx="205" cy="296" r="4" fill="var(--accent)" />
   <circle cx="350" cy="238" r="4" fill="var(--accent)" />
@@ -34,11 +34,11 @@
   <text x="652" y="54" font-size="13" font-weight="bold" fill="var(--text)">290.000</text>
   <text x="652" y="279" font-size="13" font-weight="bold" fill="var(--text)">56.600</text>
   <text x="652" y="166" font-size="13" fill="var(--text-muted)">5,1 kat</text>
-  <text x="380" y="300" font-size="13" fill="var(--cool)">istem önbelleğiyle: yeni token 1,25×,</text>
-  <text x="380" y="318" font-size="13" fill="var(--cool)">okunan önek 0,1×</text>
+  <text x="620" y="249" font-size="13" text-anchor="end" fill="var(--cool)">istem önbelleğiyle: yeni token 1,25×,</text>
+  <text x="620" y="266" font-size="13" text-anchor="end" fill="var(--cool)">okunan önek 0,1×</text>
 
   <text x="20" y="378" font-size="13" fill="var(--text-muted)">Düzenek: sistem istemi + araç tanımları 4.000 token; her tur 1.000 token ekler; 20 tur.</text>
   <text x="20" y="396" font-size="13" fill="var(--text-muted)">Çıktı token'ları ayrı. Katsayılar sağlayıcı belgesinden; toplamlar kendi hesabımız.</text>
-  <text x="20" y="414" font-size="13" fill="var(--text-muted)">Önbellek yalnızca önek birebir aynıysa ve süresi dolmadan tutar; özetleme ya da</text>
-  <text x="20" y="432" font-size="13" fill="var(--text-muted)">araç sırası değişince sıfırlanır. Noktalar arası doğrusal.</text>
+  <text x="20" y="414" font-size="13" fill="var(--text-muted)">Önbellek yalnızca önek birebir aynıysa ve süresi dolmadan tutar; değişen yerden</text>
+  <text x="20" y="432" font-size="13" fill="var(--text-muted)">sonrası yeniden yazılır. Noktalar arası doğrusal.</text>
 </svg>

@@ -1,38 +1,42 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 392" role="img" aria-label="Dört satırlı tablo; sütunlar kayma türü, ne değişir, örnek ve ölçüm. Kovaryat kayması: girdi dağılımı değişir, etikete giden kural aynı kalır; örnek hastaneler arası doku boyama; ortalama doğruluk 93,2'den 70,3'e. Etiket kayması: sınıfların oranları değişir, kural aynı kalır; örnek mevsimle nadirleşen bir hastalık; ölçüm sınıf oranlarının karşılaştırılması. Kavram kayması: aynı girdinin doğru cevabı değişir; örnek zararlı içerik tanımının zamanla kayması; ölçüm zaman dilimleri arası puan. Alt topluluk kayması: dağılım aynı kalır ama bir kesim az temsil edilir; örnek demografik kimlik geçen yorum; ortalama doğruluk 92,2 iken en kötü grup doğruluğu 56,0. Altta iki kayıt: aynı düzende kamera tuzağı 47,0'dan 31,0'a, en kötü bölge 48,6'dan 32,3'e, kod tamamlama 75,4'ten 67,9'a; ve bu sayılar sıradan eğitimledir, kaymaya karşı geliştirilmiş üç yöntem sıradan eğitimi genelde geçmemiştir, istisna alt topluluk satırıdır: orada en kötü grup en çok 70,0'a çıkmış, 92,2'lik ortalamaya yine yetişmemiştir.">
-  <text x="30" y="28" font-size="13" font-weight="bold" fill="var(--text)">kayma türü</text>
-  <text x="190" y="28" font-size="13" font-weight="bold" fill="var(--text)">ne değişir</text>
-  <text x="440" y="28" font-size="13" font-weight="bold" fill="var(--text)">örnek ve ölçüm</text>
-  <line x1="20" y1="38" x2="700" y2="38" stroke="var(--border)" />
-
-  <rect x="20" y="46" width="680" height="64" fill="var(--surface-muted)" />
-  <text x="30" y="70" font-size="13" font-weight="bold" fill="var(--text)">kovaryat kayması</text>
-  <text x="190" y="70" font-size="13" fill="var(--text)">girdi dağılımı değişir,</text>
-  <text x="190" y="88" font-size="13" fill="var(--text)">etikete giden kural aynı kalır</text>
-  <text x="440" y="70" font-size="13" fill="var(--text)">hastaneler arası doku boyama</text>
-  <text x="440" y="88" font-size="13" font-weight="bold" fill="var(--accent)">93,2 → 70,3</text>
-
-  <rect x="20" y="118" width="680" height="64" fill="var(--bg)" stroke="var(--border)" />
-  <text x="30" y="142" font-size="13" font-weight="bold" fill="var(--text)">etiket kayması</text>
-  <text x="190" y="142" font-size="13" fill="var(--text)">sınıfların oranları değişir,</text>
-  <text x="190" y="160" font-size="13" fill="var(--text)">kural aynı kalır</text>
-  <text x="440" y="142" font-size="13" fill="var(--text)">mevsimle nadirleşen hastalık</text>
-  <text x="440" y="160" font-size="13" fill="var(--text-muted)">sınıf oranları karşılaştırılır</text>
-
-  <rect x="20" y="190" width="680" height="64" fill="var(--surface-muted)" />
-  <text x="30" y="214" font-size="13" font-weight="bold" fill="var(--text)">kavram kayması</text>
-  <text x="190" y="214" font-size="13" fill="var(--text)">aynı girdinin doğru cevabı</text>
-  <text x="190" y="232" font-size="13" fill="var(--text)">değişir</text>
-  <text x="440" y="214" font-size="13" fill="var(--text)">zararlı içerik tanımının kayması</text>
-  <text x="440" y="232" font-size="13" fill="var(--text-muted)">zaman dilimleri arası puan</text>
-
-  <rect x="20" y="262" width="680" height="64" fill="var(--bg)" stroke="var(--border)" />
-  <text x="30" y="286" font-size="13" font-weight="bold" fill="var(--text)">alt topluluk kayması</text>
-  <text x="190" y="286" font-size="13" fill="var(--text)">dağılım aynı, bir kesim az</text>
-  <text x="190" y="304" font-size="13" fill="var(--text)">temsil edilir</text>
-  <text x="440" y="286" font-size="13" fill="var(--text)">demografik kimlik geçen yorum</text>
-  <text x="440" y="304" font-size="13" font-weight="bold" fill="var(--accent)">92,2 ortalama → 56,0 en kötü</text>
-
-  <line x1="20" y1="336" x2="700" y2="336" stroke="var(--border)" />
-  <text x="20" y="358" font-size="13" fill="var(--text-muted)">Aynı düzende: kamera tuzağı 47,0 → 31,0; en kötü bölge 48,6 → 32,3; kod 75,4 → 67,9.</text>
-  <text x="20" y="376" font-size="13" fill="var(--text-muted)">Sayılar sıradan eğitimledir; kaymaya karşı üç yöntem onu genelde geçmedi, alt toplulukta geçti.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" role="img" aria-label="Dört satırlı tablo; sütunlar kayma türü, ne değişir ve ne kalır, örnek, nasıl fark edilir. Kovaryat kayması: girdinin görünüşü değişir, aynı girdinin cevabı kalır; başka hastanenin boyası, 93,2'den 70,3'e; yeni girdiler eskileriyle karşılaştırılır. Etiket kayması: sınıfların oranı değişir, sınıfın görünüşü kalır; belirti gösterenlerin hasta payı kıştan yaza yüzde 79'dan 16'ya; tahminlerin oranı izlenir. Kavram kayması: aynı girdinin doğru cevabı değişir; neyin spam sayıldığı; yeni etiketli örnek toplanır. Alt topluluk kayması: kesimler kalır, payları değişir; kimlik geçen yorumlar, ortalama 92,2, en kötü grup 56,0; puan kesim kesim yazılır. Altta: hastane sayısı görüntüsü en farklı hastanede ölçüldü, belirti örneği açıklama için kuruldu.">
+  <text x="30" y="26" font-size="13" font-weight="bold" fill="var(--text)">kayma türü</text>
+  <text x="162" y="26" font-size="13" font-weight="bold" fill="var(--text)">ne değişir, ne kalır</text>
+  <text x="348" y="26" font-size="13" font-weight="bold" fill="var(--text)">örnek</text>
+  <text x="532" y="26" font-size="13" font-weight="bold" fill="var(--text)">nasıl fark edilir</text>
+  <line x1="20" y1="36" x2="700" y2="36" stroke="var(--border)" />
+  <rect x="20" y="44" width="680" height="56" fill="var(--surface-muted)" />
+  <text x="30" y="66" font-size="13" font-weight="bold" fill="var(--text)">kovaryat kayması</text>
+  <text x="162" y="66" font-size="13" fill="var(--text)">girdinin görünüşü değişir,</text>
+  <text x="162" y="84" font-size="13" fill="var(--text)">aynı girdinin cevabı kalır</text>
+  <text x="348" y="66" font-size="13" fill="var(--text)">başka hastanenin boyası</text>
+  <text x="348" y="84" font-size="13" font-weight="bold" fill="var(--accent)">93,2 → 70,3</text>
+  <text x="532" y="66" font-size="13" fill="var(--text)">yeni girdiler eskileriyle</text>
+  <text x="532" y="84" font-size="13" fill="var(--text)">karşılaştırılır</text>
+  <rect x="20" y="106" width="680" height="74" fill="var(--bg)" stroke="var(--border)" />
+  <text x="30" y="128" font-size="13" font-weight="bold" fill="var(--text)">etiket kayması</text>
+  <text x="162" y="128" font-size="13" fill="var(--text)">sınıfların oranı değişir,</text>
+  <text x="162" y="146" font-size="13" fill="var(--text)">sınıfın görünüşü kalır</text>
+  <text x="348" y="128" font-size="13" fill="var(--text)">belirti gösterenlerin</text>
+  <text x="348" y="146" font-size="13" fill="var(--text)">kaçı hasta: kış, yaz</text>
+  <text x="348" y="164" font-size="13" font-weight="bold" fill="var(--accent)">%79 → %16</text>
+  <text x="532" y="128" font-size="13" fill="var(--text)">tahminlerin oranı</text>
+  <text x="532" y="146" font-size="13" fill="var(--text)">izlenir</text>
+  <rect x="20" y="186" width="680" height="56" fill="var(--surface-muted)" />
+  <text x="30" y="208" font-size="13" font-weight="bold" fill="var(--text)">kavram kayması</text>
+  <text x="162" y="208" font-size="13" fill="var(--text)">aynı girdinin doğru</text>
+  <text x="162" y="226" font-size="13" fill="var(--text)">cevabı değişir</text>
+  <text x="348" y="208" font-size="13" fill="var(--text)">neyin “spam” sayıldığı</text>
+  <text x="532" y="208" font-size="13" fill="var(--text)">yeni etiketli örnek</text>
+  <text x="532" y="226" font-size="13" fill="var(--text)">toplanır</text>
+  <rect x="20" y="248" width="680" height="74" fill="var(--bg)" stroke="var(--border)" />
+  <text x="30" y="270" font-size="13" font-weight="bold" fill="var(--text)">alt topluluk</text>
+  <text x="30" y="288" font-size="13" font-weight="bold" fill="var(--text)">kayması</text>
+  <text x="162" y="270" font-size="13" fill="var(--text)">kesimler kalır,</text>
+  <text x="162" y="288" font-size="13" fill="var(--text)">payları değişir</text>
+  <text x="348" y="270" font-size="13" fill="var(--text)">kimlik geçen yorumlar</text>
+  <text x="348" y="288" font-size="13" font-weight="bold" fill="var(--accent)">ortalama 92,2</text>
+  <text x="348" y="306" font-size="13" font-weight="bold" fill="var(--accent)">en kötü grup 56,0</text>
+  <text x="532" y="270" font-size="13" fill="var(--text)">puan kesim kesim</text>
+  <text x="532" y="288" font-size="13" fill="var(--text)">yazılır</text>
+  <text x="20" y="346" font-size="13" fill="var(--text-muted)">Hastane sayısı, görüntüsü en farklı hastanede ölçüldü. Belirti örneği açıklama için kuruldu.</text>
 </svg>

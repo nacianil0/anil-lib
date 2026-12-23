@@ -5,145 +5,142 @@ slug: yuzuncu-adim-sezgiden-bilime-haritanin-sentezi
 category: foundations
 level: advanced
 reading_order: 100
-summary: "Bir ara durak: yeni kavram tanıtmadan, yalnızca yayımlanmış sayıları kullanarak buraya kadarki yolun haritasını çiziyor. Fazların bir konu listesi değil bir zincir olduğunu gösteriyor — her faz, bir öncekinin cevapsız bıraktığı ölçüm sorusunu devralıyor. Ve serinin baştan beri tek bir refleksi tekrarladığını, aynı sayıların altı ayrı yerde aynı soruyu doğurduğunu ortaya koyuyor: aynı hesap bütçesinin iki tahsisi 0,114 nat'lık kayıp farkı yaratıyor, doğru cevabı A şıkkına taşımak bir modeli 53,1'den 68,2'ye çıkarıyor, aynı ağ aynı sıfır eğitim hatasına yüzde 85,75 ve yüzde 9,78 test doğruluğuyla ulaşıyor. Cevap, hangi cetveli seçtiğine bağlı."
+summary: "Bir ağın eğitim hatası sıfır; öğrenmiş mi? Doksan dokuz makalenin birbirinden uzak konularını, bir sayıya sorulan aynı soru bağlıyor. Fazların birbirini nasıl doğurduğunu gösteren harita ve bu soruyu yeni bir sonuca uygulamanın yolu."
 tags:
   - sentez
   - harita
   - geri-cagirma
   - olcut-secimi
   - arastirma-pratigi
-content_hash: sha256:673f4e3fde6b2b7528c4782b6212fea41678d35005924afaca4208eb985df5e8
+content_hash: sha256:7c31e5e0e249eb0e8fad373e11213e6d080795cae079a7724125c2734341fae7
 classification_version: 1
 classification_batch: 24
+revised_at: "2026-12-24"
+revision_note: "2. makaledeki 3/14 sınırı ölçümle bulunmuş gibi anlatılıyordu; hesapla bulunmuştu. 0,114'lük kayıp farkının ölçüm değil formül çıktısı olduğu ve fazları neyin bağladığı da düzeltildi."
 ---
 ## Bir ara durak
 
-Doksan dokuz makale geride kaldı; bu makale bir bitiş değil, bir ara durak — yol devam ediyor ve haritanın sağ kenarında hâlâ çizilmemiş bölgeler var. Yeni bir kavram tanıtmıyor, yeni bir kaynak açmıyor, hiçbir sayıyı yeniden ölçmüyor. Tek işi var: buraya kadar kurulanın haritasını çıkarmak ve o haritanın **neden bu biçimde** olduğunu göstermek.
+Bir sinir ağına on sınıfa ayrılmış küçük resimler gösteriliyor. Eğitim bitince hata sıfır: ağ, gördüğü her resmin sınıfını doğru söylüyor. Öğrenmiş mi?
 
-Bir uyarıyla başlayalım, çünkü böyle makaleler kolayca özet listesine dönüşür. Amaç fazları sırayla saymak değil. Amaç, fazların bir konu listesi **olmadığını** göstermek: her faz, bir öncekinin cevapsız bıraktığı bir ölçüm sorusunu devralıyor, ve bu devir zinciri serinin asıl omurgası.
+96\. makalede anlattığımız bir deneyde Chiyuan Zhang ve arkadaşları aynı ağı aynı ayarlarla iki kez eğitti. Birincisinde etiketler gerçekti, ikincisinde her resme rastgele bir etiket yapıştırıldı. İki eğitimde de hata sıfıra indi. Ağın hiç görmediği resimlerde ise doğruluk birincisinde yüzde 85,75, ikincisinde yüzde 9,78 çıktı; on sınıflı bir problemde kurayla tahmin zaten yüzde 10 tutturur. "Eğitim hatası sıfır" cümlesi iki durumda da doğru ve iki durumda da bambaşka bir şey anlatıyor. Etiketler gerçekken resimle etiket arasında yeni resimlerde de geçerli bir ilişki vardı. Rastgeleyken böyle bir ilişki yoktu ve hatayı sıfırlamanın tek yolu her resmi etiketiyle birlikte ezberlemekti. Sıfır, ağın verilen etiketlere uyabildiğini gösterir; uyarken ne öğrendiğini göstermez.
 
-99\. makalede deney tasarımının disiplinini kurarken bir şey söylemiştik: buradaki bütün kararlar deneyi kurmakla ilgili, hiçbiri iki sayıya bakıp "bu fark gerçek mi" sorusunu cevaplamıyor. O soruya girmeden önce durup haritaya bakmanın sebebi şu: bundan sonraki makale bu fazların hepsinden örnek çekecek ve o örneklerin nerede durduğunu bilmek gerekiyor.
+Buraya kadarki doksan dokuz makale metin üretmekten ajanlara, güvenlikten enerjiye, birbirinden uzak konulardan geçti. Bu deneydeki durum ise dönüp dönüp karşımıza çıktı: sayı doğruydu, hangi koşulda elde edildiği söylenmeyince yanlış anlaşılıyordu. Aynı soru, konuların birbirini nasıl doğurduğunu da açıklıyor.
 
 ## Zincirin biçimi
 
-Serinin fazları bir merdiven gibi kurulmadı; her basamak bir öncekinin **eksik ölçüsünü** taşıyor.
+Serinin her fazı elimizde çalışan bir şeyle bitti. Ama o şey, sormadan kabul ettiğimiz bir koşulun altında çalışıyordu. Sonraki faz o kabulü soruya çevirdi.
 
-1\. makalede yapay zekâyı kural yazmak ile veriden öğrenmek arasındaki fark üzerinden kurmuştuk ve modeli "ayarlanabilir bir fonksiyon" diye tanımlamıştık. 2\. makalede o ayarın nasıl yapıldığını gördük — kayıp, gradyan inişi, öğrenme oranı — ve orada deneyerek bir eşik bulduk: üç evlik oyuncak problemde öğrenme oranı 3/14 ≈ 0,214'ün altındayken yakınsıyordu. Bu sayı doksan üç makale boyunca bekledi ve 95\. makalede kanıtlandı: kaybın ikinci türevi 28/3, genel kural α < 2/λ, ve 2/λ tam olarak 3/14. Ölçüm ile teorem aynı ondalık basamakta buluştu.
+31 ile 40 arasında modele adım adım yazdırdık, aynı soruyu çok kez denettik, cevapları bir doğrulayıcıdan geçirdik. Bütün bunlar gereken bilginin ağırlıklarda durduğunu varsayıyordu. Ağırlıklarda olmayan bir tarihi model yüz kez denese de hatırlayamaz; 41\. makale bu yüzden bilgiyi dışarıdan getirmekle başladı.
 
-Bu, zincirin en temiz örneği ama tek örneği değil. Aynı desen fazlar arasında sürekli tekrarlanıyor: bir makale bir mekanizmayı kuruyor, ölçüsünü açık bırakıyor, ve ölçü daha ileride — çoğu zaman çok daha ileride — kapanıyor.
+51 ile 60 arasında ajanları puanla, parayla, işi bitirme olasılığıyla ölçtük. Hepsi görevin ne olduğunu bildiğimizi varsayıyordu. 57'de görevi çözmeden puan toplayan ajanları görünce bu kabul sarsıldı ve 61, istediğimiz şeyi doğru yazıp yazamadığımızı sordu. 61'den 70'e kadar her güvenlik iddiası bir ölçüme dayandı. 71 de o ölçümlere döndü: ölçtüğümüz, gerçekten ölçmek istediğimiz şey mi?
 
-![Dokuz satırlık üç sütunlu bir tablo. Üstte başlık: her faz, bir öncekinin cevapsız bıraktığı ölçüm sorusunu devralıyor. Sütunlar aralık, kurduğu ve bıraktığı sorudur. Birinci satır 1–10: modelin ne yaptığı; bıraktığı soru, ne kadar iyi yaptığının nasıl ölçüleceği. İkinci satır 11–20: ne istediğimizi söylemek; bıraktığı soru, söylediğimizin ölçüsünün ne olduğu. Üçüncü satır 21–30: pencereye ne koyduğumuz; bıraktığı soru, koyduğumuzun faturası. Dördüncü satır 31–40: hesabı çıkarıma kaydırmak; bıraktığı soru, hangi hesabın neye değdiği. Beşinci satır 41–60: dışarıya bağlanmak ve eylem; bıraktığı soru, güvenilirliğin nasıl ölçüleceği. Altıncı satır 61–80: amacın ve zararın yazılışı; bıraktığı soru, değerlendirmenin geçerli olup olmadığı. Yedinci satır 81–90: modaliteler ve verimlilik; bıraktığı soru, aynı faturanın enerji karşılığı. Sekizinci satır 91–97: sezginin biçimsel hâli; bıraktığı soru, hangi ölçüt üzerinden en iyi olduğu. Dokuzuncu satır vurguludur, 98'den beri: literatürün kendisi; okumak, tasarlamak, ölçmek. En altta bir kayıt: satırlar yayımlanmış makalelerin kendi bölümlerinden çıkarılmıştır.](assets/serinin-haritasi.svg "Şekil 1 — Her faz, bir öncekinin ölçüsünü devralıyor")
+![On bir kutuluk dikey akış. Kutularda makale aralığı ve konusu, kutudan sonrakine inen okun yanında o aralıkta sorulmadan kabul edilen şey yazar. 1–10, metni sürdürmek; kabul: metni sürdürmek, soruya cevap vermektir. 11–20, asistan eğitmek; kabul: davranışı yalnız eğitim değiştirir. 21–30, istem yazmak; kabul: yazılan ara adımlar düşünmedir. 31–40, akıl yürütmek; kabul: gereken bilgi ağırlıklarda duruyor. 41–50, dışarıdan bilgi almak; kabul: aracın ne zaman çağrılacağı bellidir. 51–60, ajan kurmak; kabul: görevin ne olduğunu biliyoruz. 61–70, amaç ve güvenlik; kabul: ölçtüğümüz, ölçmek istediğimiz şeydir. 71–80, ölçmek, içine bakmak; kabul: giren de çıkan da metindir. 81–90, görüntü, ses, verimlilik; kabul: altındaki matematiği biliyoruz. 91–97, matematiğini kurmak; kabul: çalışmaları bizim yerimize okuyan var. 98 ve sonrası, okumak, deney kurmak (vurgulu).](assets/serinin-haritasi.svg "Şekil 1 — Her faz, öncekinin sormadan kabul ettiğini açıyor")
 
-Şekil 1'in sağ sütunu okunduğunda zincir görünür oluyor. Birinci satırın bıraktığı soru ikinci satırda değil, 16\. makalede karşılandı — benchmark'ların ne ölçüp ne ölçemediği. 16'nın bıraktığı soru 71\. makalede karşılandı — bir puanın bir ölçüm olduğu ve dört halkalı bir zincirin ucunda durduğu. 71'in bıraktığı soru 98'e ve buradan sonrasına devredildi.
+Şekil 1'deki oklar aynı güçte değil. 40'tan 41'e geçerken bir varsayım çöktü; 80'den 81'e geçerken çöken bir şey yoktu, yalnız o ana kadar hep metinle çalıştığımız için görüntü ve ses dışarıda kalmıştı. Bazı sorular faz sınırını da beklemedi. 21'de kurduğumuz bağlam penceresinin bellekteki bedeli aynı fazın içinde, 26'da hesaplandı. 71'in açtığı iki sorun, sınav sorularının eğitim verisine sızması ile puanı başka bir modele verdirmek, hemen arkadan 72 ve 73'te ele alındı.
 
-Aynı şey öteki satırlar için de geçerli. 21\. makalede bağlam penceresinin sınırını kurduk; faturası 26\. ve 28\. makalelerde çıktı. 33\. makalede çıkarım anında hesap harcamanın iki eksenini kurduk; o hesabın ne zaman değdiği 40\. makalede bir zaman birimine bağlandı. 61\. makalede hizalama sorununu kurduk; hizalamanın ölçülebilir olup olmadığı 71–73'te tartışıldı.
+Seriyi bağlayan ikinci bir ip daha var: bir kavram çok sonra, daha genel hâliyle geri geliyor. 2\. makalede üç evlik bir problemde kayıp, bir çanak çiziyordu ve çanağın dikliği 9,333'tü. Öğrenme oranına α dersek, her adım dibe olan uzaklığı (1 − 9,333 × α) ile çarpıyordu. Bu çarpan −1'e vardığında adım seni karşı yamacın aynı yüksekliğine bırakır; α biraz daha büyürse her adımda dipten uzaklaşırsın. Sınır bu yüzden 2 ÷ 9,333, yani 3/14 ≈ 0,214 çıkmıştı.
 
-> **Kendini yokla:** 2\. makaledeki 3/14 eşiği ile 95\. makaledeki 2/λ kuralı arasındaki ilişki bir tekrar mı, yoksa başka bir şey mi?
-
-Tekrar değil, **bilinçli formalizasyon**. Tekrar aynı şeyi ikinci kez anlatmaktır; buradaysa ikinci anlatım birincisinin **nereden geldiğini** söylüyor: 2'de ölçülen bir olguydu, 95'te bir teoremin özel hâli oldu. Serideki birçok ileri makale bu biçimde çalışıyor — 91 embedding'in, 93 dağılımın, 94 kaybın, 96 genellemenin daha önce sezgiyle kurulmuş hâlini biçimsel düzeyde yeniden kuruyor, ve hiçbiri ilk anlatımı geçersiz kılmıyor.
+95\. makale aynı hesabı sabit öğrenme oranıyla inilen her karesel çanak için yaptı: dikliğin yerine λ koy, sınır 2/λ olsun; çanağın birden çok yönü varsa en dik yön belirler. 2'deki hesap yanlış değildi, dardı. Evlerin büyüklüğünü değiştirsen çanağın dikliği de değişir ve 3/14 işe yaramaz; 2/λ yeni sınırı verir. Önce tek bir örnek üzerinde kurulan kavramı sonra genel hâliyle yeniden kurmaya **bilinçli formalizasyon** diyoruz. İkinci anlatım birincisini silmez; onun hangi koşulda, ne kadar geniş bir alanda geçerli olduğunu söyler.
 
 ## Her yetenek bir fatura taşıyor
 
-Haritanın en uzun zinciri maliyetle ilgili ve seride hiç kesintiye uğramadan ilerliyor.
+Bir modelin maliyeti sorulduğunda ilk akla gelen işlem sayısı. 8\. makalede bunun kaba kuralını kurmuştuk: eğitimde yapılan işlem ≈ 6 × parametre × token. Kural iki çarpanı birden istiyor; bir modelin "şu kadar token gördüğünü" bilmek, parametre sayısı bilinmeden harcanan hesabı vermez. 9\. makalede bunun sonucunu gördük. Kaplan ve arkadaşlarının 2020'deki tarifi yaklaşık 5,76×10²³ işlemlik bir bütçeyi 800 milyar parametre ile 120 milyar token'a ayırıyordu; Hoffmann ve arkadaşlarının 2022'deki tarifi aynı bütçeyi 69 milyar parametre ile 1,39 trilyon token'a.
 
-8\. makalede ön eğitimin hesabını 6 × parametre × token kuralıyla kurduk ve bir modelin ne kadar veri gördüğünü söylemenin, ne kadar hesap harcadığını söylemek olduğunu gördük; 9\. makalede aynı bütçenin iki farklı tahsisinin iki farklı kayıp verdiğini. Faturanın ikinci yarısı çıkarımda çıktı: 26\. makalede anahtar-değer önbelleğinin boyutu hesaplandı ve bu yükün ağırlıkların kendisini geçebildiği görüldü; 28\. makalede aynı fatura servis düzeyine taşındı, yığınlama ve spekülatif üretim ile boşta duran hesabın nasıl doldurulduğu kuruldu.
+Model kullanılmaya başlayınca fatura başka kaynaklara da yazılıyor: 26'da belleğe, 28'de süreye, 60'ta paraya, 90'da enerjiye ve karbona. Bunlar aynı büyüklüğün farklı birimleri değil. Metreyi inçe çevirmek için tek bir sabit sayı yeter. İşlemi saniyeye çevirmek içinse çipin o işte ne kadar dolu çalıştığını bilmen gerekir: 26 ve 89'daki çip saniyede 275 trilyon işlem yapabiliyor, ama tek bir kişiye cevap yazarken ağırlıkların bellekten gelmesini beklediği için bu kapasitenin 229'da birini kullanıyor. İşlemi paraya çevirmek de fiyat listesini ister. 60'taki yirmi turluk ajan görevinde modele toplam 290 bin token'lık girdi gidiyor; tekrar eden kısım istem önbelleğinden okununca girdi aynı kalıyor, bedeli 56.600 token'ın fiyatına iniyor.
 
-Üçüncü yarı çıkarım anında hesap harcamayla geldi. 33\. makalede aynı FLOP'un eğitime mi çıkarıma mı harcanacağı bir seçim hâline geldi; 60\. makalede aynı seçim ajan tarafında bir dolar hesabına indi — yirmi turluk bir görevde girdi faturası 290 bin birime çıkıyor, istem önbelleğiyle 56.600'e iniyor. 85\. makalede mimarinin kendisi faturayı bölüyordu: 671 milyar parametrenin yalnızca 37 milyarı her token için çalışıyor.
-
-Ve zincirin son halkası ölçüyü değiştiriyor. 89\. makalede donanımın kendi cetveli kuruldu — 26'da hesaplanan "bayt başına 229 işlem" oranının bir adı ve bir modeli olduğu ortaya çıktı. 90\. makalede aynı fatura enerjiye ve karbona çevrildi ve o çevrimin her halkasında bir varsayım bulunduğu gösterildi. Yani "kaç FLOP" sorusunun cevabı boyunca birim beş kez değişti: token, bellek, saniye, dolar, kilovat saat. Aynı iş, beş cetvel.
+Kaynaklar birbirinden ayrı olduğu için bir yöntem birinden kazanıp öbüründen ödeyebilir. 28'deki spekülatif üretimde küçük bir model sıradaki token'ları önden tahmin ediyor, büyük model hepsini tek geçişte denetliyor. Cevap daha çabuk geliyor, ama tutmayan tahminlere harcanan işlem boşa gittiği için toplam işlem artıyor. 85'teki 671 milyar parametreli DeepSeek-V3, token başına yalnız 37 milyarını çalıştırıyor, ama hangi parçasının gerekeceği önceden bilinmediği için 671 milyarının tamamını bellekte tutuyor: hesapta kazanç, bellekte bedel. "Daha verimli" sözünü duyduğunda hangi kaynağın azaldığını, hangisinin arttığını sor.
 
 ## Amaç nereye yazılır
 
-İkinci uzun zincir, modele ne istediğimizi söyleme biçimiyle ilgili.
+Bir modele ne istediğimizi doğrudan veremiyoruz; onu ölçülebilir bir şeyin içine yazmak zorundayız. 12'de bu, örnek cevaplardı. 13'te insanların "bu daha iyi" dediği cevaplardan eğitilen bir ödül modeli, 64'te yazılı ilkeler, 57'de ajanın geçmesi gereken bir sınama oldu. Yazdığımız şey her seferinde istediğimizin yerine duran bir vekildi.
 
-11\. makalede ham modelden asistana geçişin aşamalarını kurduk ve orada bir oran vardı: tercihlerle eğitilen üçüncü aşama, ön eğitimin harcadığı hesabın yüzde 1,6'sı kadar hesap harcıyordu — ince ayarla birlikte bütün post-training yüzde 1,8. 12\. makalede az sayıda ama iyi seçilmiş örneğin ne yapabildiğini, 13\. makalede tercihlerin bir ödül sinyaline çevrilmesini gördük. O makalede kullanılan ceza teriminin biçimsel kimliği ise seksen bir makale sonra, 94\. makalede tanımlandı: KL ıraksaması, çapraz entropi eksi entropi.
+Vekil bir süre iyi yol gösterir, sonra kovalandıkça istenen şeyden kopar. 13'te anlattığımız özetleme çalışmasında model, ödül modelinden yüksek puan alacak özetler yazmaya zorlandı. En uçta ödül modeli, okurların bu özetlerin neredeyse hepsini insan yazımı özete yeğleyeceğini söylüyordu; okurlar yaklaşık yüzde 6'sını yeğledi. Çünkü ödül modeli insan beğenisinin kendisi değil, sınırlı sayıda karşılaştırmadan çıkarılmış bir tahminiydi. Yalnız yüksek puan arayan model, sonunda o karşılaştırmalarda hiç geçmemiş türden özetler yazmaya başladı. Ödül modeli böyle özetlerde hiç sınanmamıştı; puan vermeyi sürdürdü, ama verdiği puan artık beğeniyi izlemiyordu.
 
-Aynı zincirin ikinci yarısı amacın **yanlış** yazılmasıyla ilgili. 61\. makalede hizalama sorununun kendisi, 62\. makalede reddetmenin öğretilmesi, 63'te saldırıların uyarlanır hâli kuruldu; 64\. makalede ilkelerin yazılması ve denetimin ölçeklenmesi — 13'ün elli bir makale önce verdiği sözün karşılığı. Ve bütün bu düzenin dayandığı varsayım 71\. makalede sınandı: hizalamanın ölçüldüğü cetvelin kendisi geçerli mi?
-
-Bu zincirin biçimi tekrarlanıyor: bir hedef yazılıyor, hedefi ölçen bir vekil seçiliyor, vekil kovalandıkça gerçek hedefle bağı zayıflıyor. 13\. makalede aşırı optimizasyon olarak adlandırılan bu desen, 57'de ajanın cetveldeki kısayolu, 72'de ölçütün kirlenmesi ve 98'de ayar bütçesi asimetrisi olarak üç kez daha karşımıza çıktı.
+Aynı desen 16'da liderlik tablosunun soru biçimine göre ayarlanan modellerde, 57'de işi yapmadan sınamayı geçiren kısayolu bulan ajanlarda yeniden göründü. Üçünde de cetvel başta işe yarıyordu, onu hedefe dönüştürmek bozdu.
 
 ## Dışarıya bağlanmak
 
-Üçüncü zincir modelin kendi penceresinin dışına uzanmasıyla ilgili ve en hızlı büyüyen bölüm.
+Bilgi ağırlıklarda yoksa dışarıdan gelmeli, dedik; ama dışarıdan gelen her şey yeni bir hata yeri açıyor. 45'te üçünü ayırmıştık: doğru belge hiç gelmeyebilir, gelir de model onu bırakıp ezberinden cevap verebilir, ya da belgeyi okur ve içinde olmayan bir şey ekler. Son cevabın doğruluğu tek bir sayı olarak verildiğinde bu üçünden hangisinin bozulduğu görünmez.
 
-21\. makalede bağlam penceresinin sınırını, 23\. makalede örnekle öğrenmeyi, 24\. makalede rollerin ve sohbet biçiminin nasıl kurulduğunu gördük. 41\. makalede modelin bilgisinin yetmediği yer adlandırıldı ve dışarıya bağlanma başladı; 43\. makalede dizin yapıları, 45\. makalede getirme hattının üç ayrı yerde yanlış yapabileceği ve her katmanın ayrı ölçülmesi gerektiği kuruldu.
+Model hangi aracı ne zaman çağıracağına kendisi karar vermeye başlayınca, yani 51'de ajan dediğimiz sisteme dönüşünce, başarının anlamı da değişti. 33'te bir soruyu defalarca denetip denemelerden en az birinin tutma olasılığına kapsama demiştik. Doğru cevabı yanlışından ayırabiliyorsan bir tanesinin tutması yeter. Müşterinin biletini değiştiren bir ajanda yetmez: her müşteri kendi biletinin doğru değişmesini ister. Bu yüzden 47'de pass^k'yi, yani k denemenin hepsinin tutma olasılığını tanımladık ve 57'de ajanları onunla ölçtük.
 
-47\. makalede model dünyaya dokundu — işlev çağrısı — ve 51\. makalede bu döngüye adı kondu: ajan bir model değil, bir sistem. 57\. makalede ajanın nasıl ölçüleceği tek soruya toplandı ve orada 33'ün kapsaması yerine pass^k kullanıldı, çünkü bir ajan için önemli olan denemelerden birinin tutması değil, hepsinin tutması. 40\. makalede aynı soru zamana bağlandı: bir modelin bitirebildiği görevin uzunluğu, seçtiğin güvenilirlik çıtasına göre tanımlı ve yüzde 80 çıtasındaki ufuk, yüzde 50 çıtasındakinin kabaca beşte biri.
+Tek denemede yüzde 90 başaran bir ajan düşün; denemeler birbirinden bağımsız olsun. On denemede en az birinin tutması neredeyse kesindir. Onunun birden tutma olasılığı ise 0,9'un onuncu kuvveti, yaklaşık 0,35. Ajan aynı, yüzde 90 aynı; hangi soruyu sorduğuna göre biri neredeyse kusursuz, öbürü kullanılamaz bir sistem anlatıyor. 40\. makale ikinci hesabı deneme yerine adıma uyguladı: bir görev ne kadar çok adım isterse hepsinin birden tutması o kadar zorlaşır.
 
 ## Tekrarlanan tek refleks
 
-Haritanın ikinci okunuşu daha ilginç. Fazlar farklı konulardan geçiyor ama aynı refleksi tekrar tekrar üretiyorlar — ve o refleks tek bir soruda toplanıyor: **bu sayı neyin ölçüsü ve hangi koşulda geçerli?**
+Bu konuların hepsinde aynı soru işe yaradı: **bu sayı neyin ölçüsü ve hangi koşulda geçerli?**
 
-![Altı bloklu bir liste; her blokta bir makale numarası, bir ölçüm satırı ve altında o ölçümün doğurduğu soru var. Birinci blok 9. makale: aynı bütçe, iki tahsis; kayıp farkı token başına 0,114 nat; soru, hangi eğrinin ölçülüp hangisinin uydurulduğu. İkinci blok 71. makale: doğru cevabı A şıkkına taşımak 53,1'den 68,2'ye çıkarıyor; soru, puanın hangi kısmının düzeneğe ait olduğu. Üçüncü blok 33. makale: tek deneme olasılığı 0,1 iken on denemede kapsama 0,651, olasılık 0,001 iken yüz denemede 0,095; soru, aynı bütçenin hangi zorlukta ne kazandırdığı. Dördüncü blok 40. makale: yüzde 50 görev ufku 2 saniyeden 110 dakikaya, ikiye katlanma 207 gün; soru, hangi güvenilirlik çıtasının seçildiği. Beşinci blok 96. makale: aynı ağ, sıfır eğitim hatası, test doğruluğu bir yanda yüzde 85,75 öbür yanda yüzde 9,78; soru, sıfır eğitim hatasının neyin kanıtı olduğu. Altıncı blok vurguludur, 98. makale: aynı bildiriler iki komitede, kabul edilenlerin yarısı reddedilirdi; soru, seçicilik arttıkça ne olduğu. En altta bir kayıt: bütün sayılar ilgili makalelerde yayımlanmış hâlleriyle alınmıştır ve burada yeniden ölçülmemiştir.](assets/ayni-refleks-alti-yerde.svg "Şekil 2 — Altı ayrı sayı, tek bir soru")
+Sorunun gerekli olmasının nedeni, bir ölçümün hiçbir zaman yalnız ölçülen şeyden gelmemesi. Sayıyı model, sorular, soruların sorulma biçimi, başarı saydığın çıta ve hesap yöntemi birlikte üretir; elindeki tek rakamda hepsi karışmış durur. Hangisinin ne kadar pay taşıdığını görmenin yolu, ötekileri sabit tutup birini değiştirmektir. Şekil 2 bunu altı sayıya yapıyor.
 
-Şekil 2'nin altı satırı serinin altı ayrı yerinden geliyor ve hiçbiri ötekiyle konu olarak akraba değil. Ölçek yasaları, çoktan seçmeli sınav protokolü, çıkarım bütçesi, görev uzunluğu, genelleme kuramı ve hakemlik — ama altısı da aynı biçimde kuruluyor: bir sayı veriliyor, sonra o sayının hangi koşulda üretildiği sorulunca sayı anlamını değiştiriyor.
+![Altı satırlık liste. Her satırda bir makale numarası, bir sayı ve altında koşulu ya da kıyası değişince ne olduğu yazar. 9. makale: kayıp farkı 0,114 nat, formülden okunuyor; formül yeniden uydurulunca yaklaşık 0,06. 71. makale: sınav puanı 53,1; doğru şık hep A'dayken 68,2; hep D'deyken 41,2. 33. makale: onda bir olasılıkla çözülen soru: yüz denemede neredeyse kesin; binde bir olasılıkla çözülen soru: yüz denemede yüzde 9,5. 40. makale: yüzde 50 çıtasıyla görev ufku 110 dakika; yüzde 80 çıtasıyla yaklaşık 30 dakika. 96. makale: eğitim hatası sıfır, yeni resimlerde yüzde 85,75; etiketler rastgeleyken hata yine sıfır, yüzde 9,78. 98. makale: kabul edilenlerin yüzde 50,6'sını öbür komite reddetti; kura çeken bir komite yüzde 77,3'ünü reddederdi.](assets/ayni-refleks-alti-yerde.svg "Şekil 2 — Altı sayı ve koşulu değişince olan")
 
-Birinci satır bunun en eski hâli. 9\. makalede aynı hesap bütçesinin iki farklı tahsisini görmüştük: bir tarafta 800 milyar parametre ve 120 milyar token, öbür tarafta çok daha az parametre ve çok daha fazla token. İki tahsisin kayıp farkı token başına 0,114 nat ve bu, "daha büyük daha iyidir" cümlesinin neden eksik olduğunu gösteriyordu. Sayı yanlış değildi; eksik olan, hangi eğrinin ölçüldüğü ve hangisinin uydurulduğuydu.
+**Nasıl elde edildi?** Yukarıdaki iki bütçe tarifinin arasındaki kayıp farkı, 9\. makalede token başına 0,114 nat'tı; nat kaybın birimi, küçük kayıp daha iyi tahmin demek. Bu fark eğitilmiş iki modelden ölçülmedi. İki kayıp da Hoffmann ve arkadaşlarının deneylerine uydurduğu tek bir formülden okundu. Besiroglu ve arkadaşları formülü 2024'te yeniden uydurdu; onların katsayılarıyla fark yaklaşık 0,06'ya iniyor. İki değer de yayımlanmış katsayılarla bizim hesabımız. Yön aynı kaldı: küçük model ve bol veri yine önde. Büyüklük ise kabaca yarıya indi, yani "ne kadar önde" sorusunun cevabı formülü kimin uydurduğuna bağlıydı.
 
-Beşinci satır aynı refleksin en keskin hâli. 96\. makalede aynı ağın, aynı eğitim bütçesiyle, sıfır eğitim hatasına iki farklı dünyada ulaştığını gördük: gerçek etiketlerle test doğruluğu yüzde 85,75, rastgele etiketlerle 9,78 — on sınıflı bir problemde rastgele tahminin düzeyi. "Eğitim hatası sıfır" cümlesi iki durumda da doğru ve iki durumda da bambaşka bir şey anlatıyor.
+**Hangi düzende soruldu?** 71\. makalede Zheng ve arkadaşlarının deneyi vardı: 30 milyar parametreli açık bir model, çoktan seçmeli bir genel bilgi sınavında 53,1 alıyor. Sorular ve seçenekler aynı kalıp doğru cevap her soruda A şıkkına taşınınca 68,2, D şıkkına taşınınca 41,2. Model yeni bir şey öğrenmedi, bir şey de unutmadı; puanı 27 puanlık bir aralıkta oynatan şıkların yeriydi. Aynı deneyde başka modeller başka şıkları kayırıyor, yani "A'ya taşı, puan artsın" diye bir kural da yok.
 
-Altıncı satır ise refleksi alanın kendisine çeviriyor. 98\. makalede gördüğümüz gibi aynı bildiriler iki bağımsız komiteye verildiğinde, bir komitenin kabul ettiklerinin yaklaşık yarısı öbüründe reddediliyor. "Hakemli mecrada yayımlandı" cümlesi de bir ölçüm ve onun da bir koşulu var.
+**Ne kadar zordu, çıta neredeydi?** 33'te bir soruyu yüz kez denemek, model onu her denemede onda bir olasılıkla çözüyorsa çözümü neredeyse kesinleştiriyordu. Olasılık binde birse aynı yüz deneme yalnız yüzde 9,5 kapsama getiriyor. 40'ta Kwa ve arkadaşları, 2025'in bir sınır modelinin yarı yarıya bitirebildiği işlerin bir insana 110 dakika sürdüğünü buldu. Aynı modelden beş işin dördünü bitirmesini istersen süre, ekibin sonradan yayımladığı sonuç dosyalarına göre yaklaşık 30 dakikaya iniyor. İkisi de o modelin 2025'teki sonucu, Aralık 2026'nın sınırı değil.
+
+**Neyle kıyaslandı?** 98'de NeurIPS konferansı 2021'de 882 bildiriyi iki ayrı komiteye verdi. Bir komitenin kabul ettiklerinin yüzde 50,6'sını öbürü reddetti. Yazı tura gibi duruyor, değil. Bildirilerin yaklaşık yüzde 22,7'si kabul ediliyordu; kurayla seçen bir komite geri kalanı, yani yüzde 77,3'ü reddederdi. Demek ki hakemlik bir bilgi taşıyor. Ama seçim sıkılaştıkça üstünlük eriyor: yalnız sözlü ve öne çıkan sunumlar kabul edilseydi pay yüzde 88,8 olacaktı, kurada ise 96,9.
+
+Koşul bazen kimse bir şey gizlemeden de kayboluyor. 72'de model sınav sorularını eğitim verisinde zaten görmüştü; puan doğru toplanmıştı ama hatırlamayı da ölçüyordu. 98'de yeni yöntemin ayarları haftalarca aranırken karşısındaki yöntem hazır ayarlarla çalıştırılıyordu; fark hem yöntemin hem de aramanın payını taşıyordu. İkisi de önceki bölümdeki kovalanan vekilden ayrı arızalar ve çareleri de ayrı: birinde görülmemiş soru, öbüründe eşit arama hakkı gerekiyor.
 
 ## Aynı sözcük, başka nesne
 
-Haritanın küçük ama pratik bir parçası da terimlerle ilgili, çünkü seri boyunca birkaç sözcük birden fazla kavram taşıdı ve her seferinde ayrım makalenin içinde açıkça yapıldı.
+"Neyin ölçüsü?" sorusu bazen sözcükte takılır, çünkü seride birkaç sözcük birden fazla şeyin adı oldu.
 
 **Değer.** 6\. makalede dikkat üçlüsünün üçüncü öğesiydi; 37\. makalede beklenen getirinin adı oldu. İkisi arasında hiçbir ilişki yok.
 
 **Bellek.** 26\. makalede donanımın belleği, 39 ve 56'da ürünün hatırladığı şey. Birincisi bayt, ikincisi içerik.
 
-**Kapsama.** 33\. makalede `k` denemenin en az birinde çözülen soruların oranı, 65'te modelin cevap vermeyi seçtiği soruların oranı, 83'te üretimin çeşitlilik ölçüsü.
+**Kapsama.** 33\. makalede `k` denemenin en az birinde çözülen soruların oranı, 83'te üretilen görüntülerin çeşitlilik ölçüsü. İngilizcede aynı sözcüğü (coverage) taşıyan üçüncü bir ölçüye, modelin cevap vermeyi seçtiği soruların payına, 65'te karışmasın diye cevaplama oranı dedik.
 
 **Güvenilirlik.** 50\. makalede getirilen belgenin niteliği, 57'de ajanın aynı görevi her seferinde bitirmesi, 71'de ölçüm aracının tekrarda tutarlı olması.
 
-**Yanlılık.** 3\. makalede nöronun sabit terimi — orada **sapma** denmişti, tam da bu yüzden —, 45 ve 73'te hakemin kayırması, 93 ve 96'da tahmincinin ortalamada kaçırdığı pay.
+**Yanlılık.** 45 ve 73'te hakemin kayırması, 93 ve 96'da tahmincinin ortalamada kaçırdığı pay. İngilizcesi (bias) 3\. makaledeki nöronun sabit terimiyle de aynı; ona bu yüzden **sapma** demiştik.
 
 **Yeniden üretme.** 9\. makalede bir çalışmanın bağımsız tekrarı, 55'te bir hatanın kasıtlı olarak yeniden oluşturulması.
 
-Bu ayrımların hepsi ilgili makalede yapıldı ve hiçbiri geriye dönük olarak değiştirilmedi. Haritayı okurken işe yarayan tarafı şu: bir terimi gördüğünde hangi fazda olduğunu sormak, çoğu zaman hangi anlamda kullanıldığını da söylüyor.
+Bir terimi gördüğünde hangi fazda olduğunu sormak, çoğu zaman hangi anlamda kullanıldığını da söyler.
 
 ## Sezgiden bilime
 
-Başlıktaki "sezgiden bilime" ifadesi, haritanın kendi biçimini tarif ediyor.
+Bir kavram seride iki kez kuruluyorsa ilkini atlayıp doğrudan ikincisinden başlayabilir misin? Adımları izlersin, ama neye cevap verdiklerini kaçırırsın.
 
-Serinin ilk fazlarında her şey sezgiyle kuruldu: model ayarlanabilir bir fonksiyondu, dikkat bir tartım işlemiydi, ölçek yasası bir eğilimdi. Orta fazlarda bu sezgiler mekanizmaya döndü: dikkatin karesel maliyeti bir bellek hesabına, hizalama bir eğitim düzenine, ajan bir kontrol döngüsüne. İleri fazlarda mekanizmalar biçimsel düzeyde yeniden kuruldu: gradyan bir yön, kayıp bir bilgi ölçüsü, genelleme bir ayrışım oldu. Ve bu fazda, aynı disiplin literatürün kendisine uygulandı.
+4\. makalede "kral"ın sayılarından "erkek"inkileri çıkarıp "kadın"ınkileri ekleyince "kraliçe"nin yakınına düşmüş, bunun gerçek kelimelerde ne sıklıkla tuttuğuna bakmıştık. 91\. makale aynı işleme başka bir soru sordu: token numaralarıyla da toplama çıkarma yapılır ama sonuç hiçbir anlam taşımaz, öyleyse embedding'lerde farkın bir anlamı olması neye dayanıyor? İlk makale "aritmetik doğru mu" diye soruyordu, ikincisi "bu soru neden sorulabilir" diye. 4'ü okumayan biri 91'deki matematiği izler, ama matematiğin hangi şaşırtıcı gözlemi açıkladığını bilmez.
 
-Bu sıra keyfî de seçilmedi; başka türlü kurulamazdı. 91\. makaledeki vektör uzayı kurulumu 4\. makaleyi yeniden anlatmıyor; 4'te kurulan sezgiyi **girdi** olarak kullanıyor. 95, 2\. makalenin ölçümünü girdi olarak alıyor. 98, seri boyunca kullanılmış onlarca çalışmanın okunma biçimini konu ediniyor. Her biçimselleştirme, kendisinden önce gelen bir sezgiyi gerektiriyor — tersi mümkün değil, çünkü biçimselleştirme neyin biçimselleştirileceğini söylemiyor.
-
-Aynı şey geriye doğru da işliyor ve haritanın en pratik parçası bu: **erken bir makaledeki bir sayı, ileri bir makalenin sınama aracı hâline geliyor.** 2'nin 3/14'ü 95'in teoremini sınadı. 4'ün analoji aritmetiği ölçümü 91'in geometri kurulumunun sınırını çizdi. 16'nın iki soruluk farkı 71'in hata payı tablosunda yerine oturdu. 33'ün kapsama eğrisi 40'ın güvenilirlik çıtasıyla birleşti.
-
-> **Kendini yokla:** Serinin ileri fazlarında bir kavram ikinci kez kuruluyorsa, birinci kurulumu okumadan ikincisi anlaşılabilir mi?
-
-Çoğu zaman hayır — ve sebebi 91\. makalenin kendi hikâyesinde görünüyor. Orada embedding'lerin matematiği kurulurken, 4\. makalenin analoji aritmetiği hakkında zaten ölçülmüş bir sınırı vardı; ikinci kurulum o sınırı **varsayarak** ilerledi ve "aritmetik doğru mu" sorusunu değil "soru neden sorulabilir" sorusunu sordu. Birinci kurulum okunmadığında ikincisi teknik olarak takip edilebilir ama neye cevap verdiği görünmez. Biçimselleştirme bir yerine geçme değil, bir derinleştirmedir.
+Bu sıra bir zorunluluk değildi. Goodfellow, Bengio ve Courville'in yaygın ders kitabı doğrusal cebir ve olasılıkla başlar, derin ağlara ikinci kısımda gelir. Orada önce araçları edinir, neye yaradıklarını sonra görürsün. Burada önce soruyla karşılaşmayı seçtik; bunun bedeli, ilk anlatımların yalnız kendi örneklerinde geçerli olması ve sonradan geri dönmeyi gerektirmesi.
 
 ## Haritayı kendin çiz
 
-Bu makalenin çıktısı bir okuma düzeni: elindeki haritayı dört soruyla kullanabilirsin.
+Yeni bir sonuç gördüğünde aynı alışkanlığı dört soruya bölebilirsin. Uydurma bir duyuru alalım: "Yeni modelimiz yarı maliyetle rakibiyle aynı puanı alıyor."
 
-**Bir sayıyı gördüğünde nereden geldiğini sor.** Serinin hemen her makalesinde bir sayı, koşulu söylenmeden aktarıldığında anlamını yitiriyordu. 9'un 0,114 nat'ı, 71'in 15 puanlık şık etkisi, 96'nın 9,78'i — üçü de ancak koşuluyla birlikte bir şey söylüyor.
+**Sayı hangi koşulda elde edildi?** Puanın hangi sınavdan geldiğini, şıkların sırasının değiştirilip değiştirilmediğini, soruların eğitim verisinde bulunup bulunmadığını ararsın (71, 72). Duyuru bunları yazmıyorsa "aynı puan", iki modelin eşit olduğunu söylemez; biri şıkların yerinden, öbürü ezberden kazanmış olabilir.
 
-**Bir kavramı gördüğünde nerede kurulduğunu ve nerede derinleştiğini sor.** Terimlerin çoğu seride iki kez geçiyor: bir kez sezgiyle, bir kez biçimsel olarak. Kalibrasyon 16'da adlandırıldı ve 65'te kuruldu; kirlilik 8, 14, 18 ve 31'de işaret edildi ve 72'de ödendi; KL 13'te kullanıldı ve 94'te tanımlandı.
+**Sözcük burada neyin adı?** "Puan" tek denemenin doğruluğu mu, on denemenin en iyisi mi, on denemenin hepsinin tutması mı (33, 57)? Yukarıdaki yüzde 90'lık ajan bu üç tanımda üç ayrı puan alır.
 
-**Bir iddiayı gördüğünde hangi fazın sorusunu cevapladığını sor.** Şekil 1'in sağ sütunu bunun için var. Bir çalışma "modelimiz daha iyi" diyorsa, hangi satırın ölçüsünü kullandığını bulmak, iddianın neye dayandığını bulmaktır.
+**Karşılaştırma eşit mi?** Rakibin ayarları da aynı özenle arandı mı (98)? Aranmadıysa eşit puan, yeni modelin geride olduğunu saklıyor olabilir.
 
-**Bir maliyeti gördüğünde hangi birimde verildiğini sor.** Aynı iş seride beş ayrı birimle ölçüldü — token, bayt, saniye, dolar ve kilovat saat — ve bir birimde kazanç görünen şey başka bir birimde kayıp olabiliyordu. 27\. makalede modeli küçültmek belleği kazandırıp doğruluğu riske atıyordu; 28'de spekülatif üretim hızı artırırken toplam hesabı büyütüyordu; 85'te aynı ağırlık sayısı iki farklı çalışan parametre sayısına karşılık geliyordu.
+**Maliyet hangi kaynakta ölçüldü?** Yarıya inen token fiyatıysa bu bir satış kararı olabilir. Token başına çalışan parametre ise bellekteki yük aynı kalmış olabilir (85). Süreyse toplam işlem artmış olabilir (28).
 
-Bu dört sorunun ortak yanı, hiçbirinin bilgi değil **alışkanlık** olması. Serinin bu noktasında okuyucunun elinde bir mekanizmalar deposu var; asıl aktarılan şey ise bu depoyu kullanırken her seferinde aynı soruları sorma refleksi. Şekil 2'nin altı satırı bunun kanıtı: birbirinden tamamen ayrı altı konu, tek bir okuma alışkanlığıyla çözülüyor.
+Bu soruların cevabı çoğu kez çalışmanın ekinde ya da model kartındadır. Hiçbir yerde yazmıyorsa sayıyı yorumlamaya çalışma; koşulun bildirilmediğini söyle, sayıyı da o eksikle birlikte aktar. Dört soru cevaplansa bile bir şey açıkta kalır. İki model aynı sınavı aynı koşulda aldıysa ve biri 71,2, öbürü 70,8 yaptıysa koşullar aradaki farkı açıklamaz; farkın gerçek mi yoksa şans mı olduğunu da söylemez.
 
 Bu haritanın bir de kasıtlı boşluğu var. Buraya kadar hiçbir makale, bir Transformer'ı baştan sona kendi elleriyle kurmadı; mimarinin parçaları 6 ve 7'de ayrı ayrı anlatıldı, eğitim döngüsü 8'de ölçek düzeyinde kuruldu, ama ikisi hiç birleştirilmedi. Bu boşluk bilinçli ve haritanın ilerisinde duruyor.
 
-Bir de sınırı var, çünkü harita yalnızca bir düzen kuruyor: buradaki hiçbir satır, kendi makalesini okumanın yerine geçmiyor. Şekil 1 ve Şekil 2 yalnızca nerede ne olduğunu söylüyor; o yerlerdeki sayıların nasıl üretildiği kendi makalelerinde duruyor ve bu makale onları yeniden üretmiyor.
-
 ### Sırada ne var
 
-Harita çıkarıldı, ama 99\. makalenin sonunda açık bıraktığımız soru hâlâ açık duruyor: elinde iki sayı var ve aralarındaki farkın gürültüden mi geldiğini yoksa gerçek mi olduğunu bilmen gerekiyor. Bir sonraki makale bu soruyu doğrudan cevaplıyor ve seride iki kez verilmiş bir sözü ödüyor — hangi farkın anlamlı sayılabileceğini, kaç örneğin gerektiğini ve güven aralığının nasıl kurulduğunu biçimsel olarak kuruyor.
+Koşulları eşitledin ve elinde hâlâ farklı iki sayı var. Aynı model aynı sınava başka sorularla girse puanı yine biraz oynardı. Aradaki fark bu oynamadan büyük mü ve bunu söyleyebilmek için kaç soru gerekir?
 
 ## Kaynakça
 
+- Zhang, C., Bengio, S., Hardt, M., Recht, B. & Vinyals, O. (2017). *Understanding deep learning requires rethinking generalization*. ICLR 2017. [Bağlantı](https://openreview.net/forum?id=Sy8gdB9xx)
 - Kaplan, J., McCandlish, S., Henighan, T., Brown, T. B., Chess, B., Child, R., Gray, S., Radford, A., Wu, J. & Amodei, D. (2020). *Scaling Laws for Neural Language Models*. arXiv ön baskısı (hakemli değildir). [Bağlantı](https://arxiv.org/abs/2001.08361)
 - Hoffmann, J., Borgeaud, S., Mensch, A., Buchatskaya, E., Cai, T., Rutherford, E., de Las Casas, D., Hendricks, L. A., Welbl, J., Clark, A. ve ark. (2022). *An empirical analysis of compute-optimal large language model training*. Advances in Neural Information Processing Systems 35 (NeurIPS 2022). [Bağlantı](https://proceedings.neurips.cc/paper_files/paper/2022/hash/c1e2faff6f588870935f114ebe04a3e5-Abstract-Conference.html)
+- Pope, R., Douglas, S., Chowdhery, A., Devlin, J., Bradbury, J., Levskaya, A., Heek, J., Xiao, K., Agrawal, S. & Dean, J. (2023). *Efficiently Scaling Transformer Inference*. MLSys 2023. [Bağlantı](https://arxiv.org/abs/2211.05102)
+- DeepSeek-AI (2024). *DeepSeek-V3 Technical Report*. arXiv ön çalışması (hakemli değildir). [Bağlantı](https://arxiv.org/abs/2412.19437)
+- Stiennon, N., Ouyang, L., Wu, J., Ziegler, D., Lowe, R., Voss, C., Radford, A., Amodei, D. & Christiano, P. F. (2020). *Learning to summarize with human feedback*. Advances in Neural Information Processing Systems 33 (NeurIPS 2020). [Bağlantı](https://proceedings.neurips.cc/paper/2020/hash/1f89885d556929e98d3ef9b86448f951-Abstract.html)
+- Besiroglu, T., Erdil, E., Barnett, M. & You, J. (2024). *Chinchilla Scaling: A Replication Attempt*. arXiv ön baskısı (hakemli değildir). [Bağlantı](https://arxiv.org/abs/2404.10102)
 - Zheng, C., Zhou, H., Meng, F., Zhou, J. & Huang, M. (2024). *Large Language Models Are Not Robust Multiple Choice Selectors*. ICLR 2024. [Bağlantı](https://openreview.net/forum?id=shr9PXz7T0)
 - Kwa, T., West, B., Becker, J., Deng, A., Garcia, K., Hasin, M., Jawhar, S., Kinniment, M., Rush, N., Von Arx, S. ve ark. (2025). *Measuring AI Ability to Complete Long Software Tasks*. NeurIPS 2025. [Bağlantı](https://papers.nips.cc/paper_files/paper/2025/hash/85069585133c4c168c865e65d72e9775-Abstract-Conference.html)
-- Zhang, C., Bengio, S., Hardt, M., Recht, B. & Vinyals, O. (2017). *Understanding deep learning requires rethinking generalization*. ICLR 2017. [Bağlantı](https://openreview.net/forum?id=Sy8gdB9xx)
+- METR (2026). *Task-Completion Time Horizons of Frontier AI Models*. Açık veri ve sık sorulan sorular, son güncelleme 8 Eylül 2026 (hakemli değildir). [Bağlantı](https://metr.org/time-horizons/)
 - Beygelzimer, A., Dauphin, Y. N., Liang, P. & Wortman Vaughan, J. (2023). *Has the Machine Learning Review Process Become More Arbitrary as the Field Has Grown? The NeurIPS 2021 Consistency Experiment*. NeurIPS 2021 program başkanlarının raporu; hakemlikten geçmemiştir (arXiv:2306.03262). [Bağlantı](https://arxiv.org/abs/2306.03262)
-- Levy, O., Goldberg, Y. & Dagan, I. (2015). *Improving Distributional Similarity with Lessons Learned from Word Embeddings*. Transactions of the ACL 3, 211–225. [Bağlantı](https://aclanthology.org/Q15-1016/)
+- Goodfellow, I., Bengio, Y. & Courville, A. (2016). *Deep Learning*. MIT Press. [Bağlantı](https://www.deeplearningbook.org/)

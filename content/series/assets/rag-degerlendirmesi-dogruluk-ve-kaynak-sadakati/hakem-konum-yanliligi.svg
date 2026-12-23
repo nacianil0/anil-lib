@@ -1,6 +1,6 @@
 <svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg">
-  <text x="16" y="26" font-size="14" text-anchor="start" fill="var(--text)">Hakem model cevapların sırasına göre fikir değiştiriyor</text>
-  <text x="16" y="46" font-size="13" text-anchor="start" fill="var(--text-faint)">iki cevabın sırası değiştirildiğinde verilen kararlar; yüzde</text>
+  <text x="16" y="26" font-size="14" text-anchor="start" fill="var(--text)">Hakem, cevapların sırasına göre fikir değiştirebiliyor</text>
+  <text x="16" y="46" font-size="13" text-anchor="start" fill="var(--text-faint)">iki cevabın yeri değiştirildiğinde verilen kararlar; 2023, yüzde</text>
 
   <line x1="160" y1="70" x2="160" y2="212" stroke="var(--border)" stroke-width="1"/>
 
@@ -23,6 +23,6 @@
   <text x="480" y="202" font-size="13" text-anchor="start" fill="var(--text)">ilk sıradakini kayırma %30,0</text>
 
   <line x1="16" y1="232" x2="704" y2="232" stroke="var(--border)" stroke-width="1"/>
-  <text x="16" y="256" font-size="13" text-anchor="start" fill="var(--text-muted)">en iyi hakem bile üç karardan birinde sıraya göre fikir değiştiriyor; yanlılık tek yönlü</text>
-  <text x="16" y="278" font-size="13" text-anchor="start" fill="var(--text-faint)">kalan yüzde, ikinci sıradakini kayırma ve biçim hatalarıdır</text>
+  <text x="16" y="256" font-size="13" text-anchor="start" fill="var(--text-muted)">karşılaştırılan iki cevap aynı modelden, birbirine çok yakın</text>
+  <text x="16" y="278" font-size="13" text-anchor="start" fill="var(--text-faint)">kalan yüzde: ikinci sıradakini kayırma ve biçim hataları</text>
 </svg>

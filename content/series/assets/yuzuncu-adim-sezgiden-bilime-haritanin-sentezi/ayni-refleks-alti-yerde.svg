@@ -1,31 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 390" role="img" aria-label="Altı bloklu bir liste; her blokta bir makale numarası, bir ölçüm satırı ve altında o ölçümün doğurduğu soru var. Birinci blok 9. makale: aynı bütçe, iki tahsis; kayıp farkı token başına 0,114 nat; soru, hangi eğrinin ölçülüp hangisinin uydurulduğu. İkinci blok 71. makale: doğru cevabı A şıkkına taşımak 53,1'den 68,2'ye çıkarıyor; soru, puanın hangi kısmının düzeneğe ait olduğu. Üçüncü blok 33. makale: tek deneme olasılığı 0,1 iken on denemede kapsama 0,651, olasılık 0,001 iken yüz denemede 0,095; soru, aynı bütçenin hangi zorlukta ne kazandırdığı. Dördüncü blok 40. makale: yüzde 50 görev ufku 2 saniyeden 110 dakikaya, ikiye katlanma 207 gün; soru, hangi güvenilirlik çıtasının seçildiği. Beşinci blok 96. makale: aynı ağ, sıfır eğitim hatası, test doğruluğu bir yanda yüzde 85,75 öbür yanda yüzde 9,78; soru, sıfır eğitim hatasının neyin kanıtı olduğu. Altıncı blok vurguludur, 98. makale: aynı bildiriler iki komitede, kabul edilenlerin yarısı reddedilirdi; soru, seçicilik arttıkça ne olduğu. En altta bir kayıt: bütün sayılar ilgili makalelerde yayımlanmış hâlleriyle alınmıştır ve burada yeniden ölçülmemiştir.">
-  <text x="20" y="30" font-size="13" fill="var(--text)">Aynı refleks, altı ayrı yerde</text>
-  <line x1="20" y1="44" x2="700" y2="44" stroke="var(--border)" />
-
-  <text x="24" y="70" font-size="13" font-weight="bold" fill="var(--text)">9. makale</text>
-  <text x="150" y="70" font-size="13" fill="var(--text)">aynı bütçe, iki tahsis: kayıp farkı token başına 0,114 nat</text>
-  <text x="150" y="90" font-size="13" fill="var(--text-muted)">hangi eğri ölçüldü, hangisi uyduruldu?</text>
-
-  <text x="24" y="118" font-size="13" font-weight="bold" fill="var(--text)">71. makale</text>
-  <text x="150" y="118" font-size="13" fill="var(--text)">doğru cevabı A şıkkına taşımak: 53,1 → 68,2</text>
-  <text x="150" y="138" font-size="13" fill="var(--text-muted)">puanın hangi kısmı düzeneğe ait?</text>
-
-  <text x="24" y="166" font-size="13" font-weight="bold" fill="var(--text)">33. makale</text>
-  <text x="150" y="166" font-size="13" fill="var(--text)">tek deneme 0,1 → on denemede kapsama 0,651; 0,001 → yüz denemede 0,095</text>
-  <text x="150" y="186" font-size="13" fill="var(--text-muted)">aynı bütçe hangi zorlukta ne kazandırıyor?</text>
-
-  <text x="24" y="214" font-size="13" font-weight="bold" fill="var(--text)">40. makale</text>
-  <text x="150" y="214" font-size="13" fill="var(--text)">yüzde 50 görev ufku 2 saniyeden 110 dakikaya; katlanma 207 gün</text>
-  <text x="150" y="234" font-size="13" fill="var(--text-muted)">hangi güvenilirlik çıtası seçildi?</text>
-
-  <text x="24" y="262" font-size="13" font-weight="bold" fill="var(--text)">96. makale</text>
-  <text x="150" y="262" font-size="13" fill="var(--text)">aynı ağ, sıfır eğitim hatası: test yüzde 85,75 ↔ yüzde 9,78</text>
-  <text x="150" y="282" font-size="13" fill="var(--text-muted)">sıfır eğitim hatası neyin kanıtı?</text>
-
-  <text x="24" y="310" font-size="13" font-weight="bold" fill="var(--accent)">98. makale</text>
-  <text x="150" y="310" font-size="13" font-weight="bold" fill="var(--accent)">aynı bildiriler iki komitede: kabul edilenlerin yarısı reddedilirdi</text>
-  <text x="150" y="330" font-size="13" fill="var(--accent)">seçicilik arttıkça ne oluyor?</text>
-
-  <line x1="20" y1="346" x2="700" y2="346" stroke="var(--border)" />
-  <text x="20" y="374" font-size="13" fill="var(--text-faint)">Bütün sayılar ilgili makalelerde yayımlanmış hâlleriyle alındı; yeniden ölçülmedi.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 394" role="img" aria-label="Altı satırlık liste. Her satırda bir makale numarası, bir sayı ve altında koşulu ya da kıyası değişince ne olduğu yazar. 9. makale: kayıp farkı 0,114 nat, formülden okunuyor; formül yeniden uydurulunca yaklaşık 0,06. 71. makale: sınav puanı 53,1; doğru şık hep A'dayken 68,2; hep D'deyken 41,2. 33. makale: onda bir olasılıkla çözülen soru: yüz denemede neredeyse kesin; binde bir olasılıkla çözülen soru: yüz denemede yüzde 9,5. 40. makale: yüzde 50 çıtasıyla görev ufku 110 dakika; yüzde 80 çıtasıyla yaklaşık 30 dakika. 96. makale: eğitim hatası sıfır, yeni resimlerde yüzde 85,75; etiketler rastgeleyken hata yine sıfır, yüzde 9,78. 98. makale: kabul edilenlerin yüzde 50,6'sını öbür komite reddetti; kura çeken bir komite yüzde 77,3'ünü reddederdi.">
+  <text x="16" y="24" font-size="13" font-weight="bold" fill="var(--text-muted)">makale</text>
+  <text x="112" y="24" font-size="13" font-weight="bold" fill="var(--text)">sayı</text>
+  <text x="150" y="24" font-size="13" font-weight="bold" fill="var(--accent)">→ koşul ya da kıyas değişince</text>
+  <line x1="16" y1="38" x2="544" y2="38" stroke="var(--border)" />
+  <text x="16" y="62" font-size="13" font-weight="bold" fill="var(--text)">9. makale</text>
+  <text x="112" y="62" font-size="13" fill="var(--text)">kayıp farkı 0,114 nat, formülden okunuyor</text>
+  <text x="112" y="83" font-size="13" fill="var(--accent)">→ formül yeniden uydurulunca yaklaşık 0,06</text>
+  <line x1="16" y1="96" x2="544" y2="96" stroke="var(--border)" />
+  <text x="16" y="118" font-size="13" font-weight="bold" fill="var(--text)">71. makale</text>
+  <text x="112" y="118" font-size="13" fill="var(--text)">sınav puanı 53,1</text>
+  <text x="112" y="139" font-size="13" fill="var(--accent)">→ doğru şık hep A'dayken 68,2; hep D'deyken 41,2</text>
+  <line x1="16" y1="152" x2="544" y2="152" stroke="var(--border)" />
+  <text x="16" y="174" font-size="13" font-weight="bold" fill="var(--text)">33. makale</text>
+  <text x="112" y="174" font-size="13" fill="var(--text)">onda bir olasılıkla çözülen soru: yüz denemede neredeyse kesin</text>
+  <text x="112" y="195" font-size="13" fill="var(--accent)">→ binde bir olasılıkla çözülen soru: yüz denemede yüzde 9,5</text>
+  <line x1="16" y1="208" x2="544" y2="208" stroke="var(--border)" />
+  <text x="16" y="230" font-size="13" font-weight="bold" fill="var(--text)">40. makale</text>
+  <text x="112" y="230" font-size="13" fill="var(--text)">yüzde 50 çıtasıyla görev ufku 110 dakika</text>
+  <text x="112" y="251" font-size="13" fill="var(--accent)">→ yüzde 80 çıtasıyla yaklaşık 30 dakika</text>
+  <line x1="16" y1="264" x2="544" y2="264" stroke="var(--border)" />
+  <text x="16" y="286" font-size="13" font-weight="bold" fill="var(--text)">96. makale</text>
+  <text x="112" y="286" font-size="13" fill="var(--text)">eğitim hatası sıfır, yeni resimlerde yüzde 85,75</text>
+  <text x="112" y="307" font-size="13" fill="var(--accent)">→ etiketler rastgeleyken hata yine sıfır, yüzde 9,78</text>
+  <line x1="16" y1="320" x2="544" y2="320" stroke="var(--border)" />
+  <text x="16" y="342" font-size="13" font-weight="bold" fill="var(--text)">98. makale</text>
+  <text x="112" y="342" font-size="13" fill="var(--text)">kabul edilenlerin yüzde 50,6'sını öbür komite reddetti</text>
+  <text x="112" y="363" font-size="13" fill="var(--accent)">→ kura çeken bir komite yüzde 77,3'ünü reddederdi</text>
 </svg>

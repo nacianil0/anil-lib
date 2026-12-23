@@ -5,78 +5,76 @@ slug: kendi-asistanin-kucuk-olcekte-sft-ve-dpo
 category: models-and-training
 level: advanced
 reading_order: 105
-summary: "104'ün eğittiği modeli asistanlaştırır: kayıp maskesinin koruduğu ve korumadığı şeyler, hizalama vergisinin ölçülmüş hâli ve neredeyse tamamının eşit gösterilen öbür cevabın bedeli olduğu, DPO kaybının aritmetiği ve aynı kayba inen koşularda tasmanın neden 1,5 bölü beta uzunluğunda olmak zorunda olduğu — ve tercihi karşılayan bir güncellemenin yeğlenen cevabı daha az olası yapabildiği yer."
+summary: "Bir modele, ikisi de doğru olan iki cevaptan birini yeğletmek neyi değiştirir, neyi bozar? Denetimli ince ayarı ve DPO'yu 364 parametrelik bir modelde yan yana çalıştırır, düşen kaybın istenen sonucu gösterip göstermediğini sınar."
 tags:
   - denetimli-ince-ayar
   - dpo
   - kayip-maskesi
   - hizalama-vergisi
   - ortuk-odul
-content_hash: sha256:beedc8031504a58027257b79ef10015933a167c335c37b1dea5212d560ec7681
+content_hash: sha256:714739822ad75541622567ade4778fb0de095c428e2e42ce04a5d30bba0d24eb
 classification_version: 1
 classification_batch: 25
-revised_at: "2026-09-26"
-revision_note: "Şekil 1'in KL notu düzeltildi, değerler zarf konumunun KL'si; derlem kaybı hesabına aynı konumdaki bugün hedefleri eklendi, tercih verisinin kazancı puanla verildi."
+revised_at: "2026-12-24"
+revision_note: "Düzeltildi: SFT yalnız gösterdiği cümleleri korur; δ modelin uzaklığını değil iki cevabın arasını ölçer; çöküş her koşuda olmaz. Yeğlenen cevabın neden düştüğü açıklandı."
 ---
 ## Doğru cevabı olmayan bir soru
 
-104\. makale elimizde kuralı bilen bir model bıraktı: `başla kedi` gördüğünde üçüncü konumda `uyudu`ya 0,999 olasılık veriyor, `başla köpek` gördüğünde `havladı`ya. Ama aynı modele yalnızca `başla kedi` verip sıradaki token'ı sorduğumuzda cevabı şu: `bugün` 0,4996 · `dün` 0,5004. İkisi de doğru. Derlem ikisini de eşit sıklıkta gösterdi ve model bunu tam olarak öğrendi.
+104\. makalenin bıraktığı model dilin kuralını biliyor: `başla kedi bugün` ya da `başla kedi dün` gördüğünde `uyudu`ya, aynı cümlelerde `köpek` gördüğünde `havladı`ya 0,999 olasılık veriyor. Yalnız `başla kedi` verip sıradaki token'ı sorduğumuzda ise cevabı şu: `bugün` 0,4996 · `dün` 0,4998. Kalan 0,0006 öteki beş token'a dağılmış. İki devam da doğru; derlem ikisini eşit sıklıkta gösterdi, model de bunu öğrendi.
 
-13\. makale bu durumu adlandırmıştı: cevap anahtarı olmayan sorular. "Kariyerime yeniden heves duymak için beş fikir say" isteğinin bir doğrusu yoktur; iki cevabı yan yana koyup birini yeğlemek ise kolaydır. Bizim dilimizde aynı durumun en küçük hâli var — `bugün` ile `dün` arasında bir yeğleme, ve o yeğlemenin arkasında hiçbir olgu yok.
-
-Bu makalede o yeğlemeyi modele yerleştirmenin iki yolunu 364 parametre üzerinde çalıştırıyoruz: 12\. makalenin denetimli ince ayarı ve 13\. makalenin doğrudan tercih optimizasyonu. Ölçek o kadar küçük ki her ikisinin de neyi değiştirdiğini, neyi bozduğunu ve tasmanın gerçekten ne kadar tuttuğunu sayıyla görebiliyoruz.
+Şimdi `bugün`ü yeğleyelim. Bu yeğlemenin arkasında bir olgu yok, yani modele öğretilecek bir doğru da yok; 13\. makaledeki cevap anahtarı olmayan isteklerin en küçük hâli bu. Yeğlemeyi 364 parametreye iki yoldan yerleştireceğiz: 12\. makalenin denetimli ince ayarıyla (SFT) ve 13\. makalenin doğrudan tercih optimizasyonuyla (DPO). İkisinde de kayıp düşüyor. Modelin istediğimizi yapıp yapmadığı ise ayrı bir soru çıkıyor.
 
 ## Kayıp maskesi, 364 parametre üzerinde
 
-12\. makalede denetimli ince ayarın en öğretici ayrıntısını kurmuştuk: dizinin her konumu hedef değildir. Talimat token'larının kaybı sıfırlanır, yalnızca cevap token'larının kaybı ortalamaya girer.
-
-Eğitim çiftlerimiz iki tane ve maske dört konumun ikisini kapsıyor:
+SFT modele örnek bir cevap gösterir ve o cevabın olasılığını yükseltir. Hangi konumların sayılacağını 12\. makaledeki kayıp maskesi seçer: talimatın kaybı sıfırlanır, ortalamaya yalnız cevabın token'ları girer. Bizim iki eğitim çiftimiz şöyle:
 
 | Konum | 0 | 1 | 2 | 3 |
 |---|---|---|---|---|
 | Birinci çift | başla | kedi | **bugün** | **uyudu** |
 | İkinci çift | başla | köpek | **bugün** | **havladı** |
 
-Kalın yazılanlar hedef; ilk ikisi yalnızca bağlam. Yani modele "kedi ile başlayan bir cümleyi `bugün uyudu` diye tamamla" diyoruz ve bunu hiçbir olgu değiştirmeden yapıyoruz — `dün` de doğru bir devamdı, biz `bugün`ü yeğledik.
+Kalın yazılanlar kayba girer, ilk ikisi yalnız bağlamdır. `dün`lü cümleleri hiç göstermiyoruz. Tohum 7'nin modelinden başlayan üç koşu şu sonucu verdi; ilk satır ince ayardan önceki model:
 
-Sonuç ölçülebilir. Aşağıdaki tabloda dört ayrı koşu var; her biri aynı temel modelden başlıyor ve yalnızca adım sayısı değişiyor.
-
-| Adım | p(bugün) | Referanstan KL | Doğru fiil | Derlem kaybı |
+| Adım | p(bugün), `başla kedi` | Referanstan KL, `başla kedi` | Doğru fiil, dört bağlamın ortalaması | Derlem kaybı |
 |---|---|---|---|---|
-| — (temel model) | 0,4996 | 0,0000 | 0,9990 | 0,46286 |
-| 10 | 0,8601 | 0,2787 | 0,9984 | 0,58008 |
-| 30 | 0,9926 | 0,6504 | 0,9991 | 1,05479 |
-| 120 | 0,9976 | 0,6761 | 0,9986 | 1,23545 |
+| — | 0,4996 | 0,0000 | 0,9990 | 0,46286 |
+| 10 | 0,8601 | 0,2922 | 0,9984 | 0,58008 |
+| 30 | 0,9926 | 0,6502 | 0,9991 | 1,05479 |
+| 120 | 0,9976 | 0,6775 | 0,9986 | 1,23545 |
 
-Üç sütun üç ayrı şey söylüyor. **Biçim taşındı:** `bugün`ün olasılığı yarıdan neredeyse bire çıktı. **Bilgi yerinde kaldı:** doğru fiile verilen olasılık 0,9990'dan 0,9986'ya indi, yani hiç oynamadı. **Bedel derlem kaybında ödendi:** 0,46286'dan 1,23545'e. Dördüncü sütun, referanstan KL, 13\. makalenin tasmasının burada ne kadar gerildiğini gösteriyor: SFT'nin kaybında modeli referansa bağlayan bir terim yok, bu yüzden KL `bugün` bire dayanana kadar serbestçe büyüyor ve orada duruyor.
+Koşuların reçetesi: AdamW, tepe öğrenme oranı 0,02, adım sayısının dörtte biri kadar ama en çok 20 adım ısınma, ardından kosinüs inişi.
 
-12\. makalede Chunting Zhou ve arkadaşlarının LIMA çalışmasından yüzeysel hizalama hipotezini aktarmıştık: bir modelin bilgisi ve yetenekleri neredeyse tamamen ön eğitimde öğrenilir, hizalama ona yalnızca hangi biçim alt dağılımını kullanacağını öğretir. Elimizdeki üç sütun o hipotezin en küçük ölçekli örneği. 11\. makalede adını koyduğumuz hizalama vergisinin bir hâli de aynı tabloda: derlem kaybındaki 0,77'lik artış, biçim için ödenen fatura.
+KL sütunu, bu konumdaki olasılıkların referanstan, yani ince ayardan önceki modelden ne kadar uzaklaştığını ölçer; 13\. makaledeki tasma bu uzaklığı cezalandırıyordu. SFT'nin kaybında öyle bir ceza yok, yine de KL 0,68'de duruyor. Onu durduran bir fren değil. KL, eğitilen modelin kendi olasılıklarıyla ortalanır ve referans `bugün`e zaten yarı olasılık veriyordu; bütün olasılık `bugün`e geçse bile uzaklık −ln 0,4996 ≈ 0,69 olurdu.
 
-Neyin korunduğunun mekanik sebebi de görünüyor ve maskede duruyor. Fiil token'ı maskenin **içinde**; SFT her adımda biçimi kaydırırken fiil kuralını da yeniden pekiştiriyor.
+Derlem kaybı ise 0,77 arttı. Bu artışa 11\. makaledeki adıyla hizalama vergisi diyebiliriz, ama toplam sayı neyin kaybedildiğini söylemez; onu hedef hedef aramak gerekir. Derlemde on iki hedef var ve ikisi `dün`. 120 adımdan sonra `bugün` 0,9976 aldığına göre `dün`e en fazla 0,0024 kalır; o iki hedefin kaybı ln 2 = 0,693'ten −ln(0,0024) ≈ 6,03 nat'a çıkar. Aynı konumdaki iki `bugün` hedefinin kaybı da 0,693'ten −ln(0,9976) ≈ 0,0024'e iner. Öteki sekiz hedefi yerinde bırakıp yalnız bu dördünü değiştirirsek ortalama 1,238 çıkıyor; ölçülen 1,23545 (bu hesap bizim).
 
-Ama bu verginin neyi ölçtüğüne bakmak gerekiyor. Derlem kaybındaki artışın nereden geldiğini elle bulabiliyoruz ve cevap sanıldığı yerde değil. Derlemin on iki hedefinden ikisi `dün`: `dün`lü iki cümlenin zarf konumu. 120 adımdan sonra `bugün` 0,9976 aldığına göre `dün`e en fazla 0,0024 kalıyor ve o iki hedefin her birinin kaybı −ln(0,0024) ≈ 6,03 nat'a çıkıyor; önceden ln 2 = 0,693'tü. Aynı konumdaki iki `bugün` hedefinin kaybı da 0,693'ten −ln(0,9976) ≈ 0,0024'e iniyor. Öteki sekiz hedefi yerinde bırakıp yalnızca bu dördünü değiştirirsek ortalama 1,238 çıkıyor — ölçülen 1,23545'e çok yakın (bu hesap bizim). Yani derlem kaybının artışı, maskenin dışında kalan bir yeteneğin çürümesinden gelmiyor; neredeyse tamamı yeğlemenin kendisinin faturası. Derlem iki zarfı eşit sıklıkta gösteriyor, model artık birini yeğliyor ve derlem kaybı bu anlaşmazlığı ölçüyor.
+Demek ki artışın neredeyse tamamı yeğlemenin kendisi. Derlem iki zarfı eşit sıklıkta gösteriyor, model artık birini yeğliyor ve kayıp bu anlaşmazlığı ölçüyor. Unutulan bir şey yok: modele `başla kedi dün` verince hâlâ 0,998 olasılıkla `uyudu` diyor. Azalan, o cümleyi kendiliğinden kurma olasılığı.
 
-![Dört satırlık beş sütunlu bir tablo ve altında iki kutu. Üstte başlık: SFT, aynı temel model ve değişen tek şey adım sayısı. Sütunlar adım, p bugün, referanstan KL, doğru fiil ve derlem kaybı. Birinci satır temel model: 0,4996, 0,0000, 0,9990, 0,46286. İkinci satır 10 adım: 0,8601, 0,2787, 0,9984, 0,58008. Üçüncü satır 30 adım: 0,9926, 0,6504, 0,9991, 1,05479. Dördüncü satır vurguludur, 120 adım: 0,9976, 0,6761, 0,9986, 1,23545. Birinci kutunun başlığı üç sütun üç ayrı şey söylüyor: biçim taşındı, 0,4996'dan 0,9976'ya; bilgi yerinde kaldı, 0,9990'dan 0,9986'ya; bedel derlem kaybında ödendi, 0,46286'dan 1,23545'e. İkinci kutuda şu durur: fiil maskenin içindeydi ve her adımda yeniden pekiştirildi. En altta iki kayıt: dört ayrı koşu vardır ve hepsi aynı temel modelden başlar; KL, zarf konumundaki dağılım üzerinden ölçülmüştür.](assets/sft-neyi-tasiyor.svg "Şekil 1 — Biçim taşındı, bilgi taşınmadı")
+Ama bu tek bir tohum. 120 adımlık reçeteyi 104\. makalede kuralı öğrenen üç tohumun hepsine uygulayınca:
 
-Şekil 1'in okunacak yeri iki bitişik sütun: doğru fiil sütunu hiç oynamıyor, derlem kaybı sütunu iki buçuk katından fazlasına çıkıyor.
+| Tohum | `bugün`den sonra doğru fiil (kedi · köpek) | `dün`den sonra doğru fiil (kedi · köpek) | Derlem kaybındaki artış |
+|---|---|---|---|
+| 7 | 0,9989 · 0,9982 | 0,9983 · 0,9991 | 0,77 |
+| 11 | 0,9999 · 0,9999 | 0,9993 · 0,9999 | 0,89 |
+| 42 | 1,0000 · 1,0000 | **0,0000** · 0,9804 | 1,98 |
 
-> **Kendini yokla:** Model artık `dün`e neredeyse hiç olasılık vermiyor. Bu, `dün`ün yanlış olduğunu öğrendiği anlamına mı gelir?
+Tohum 42'de kedi dün uyumuyor, havlıyor. 1,98'lik artışın 1,10'u bu fiilden geliyor; burada vergi, 11\. makaledeki anlamıyla kaybedilmiş bir beceridir. `bugün uyudu` her adımda hedefti, kuralın `dün`lü yarısı ise hiç gösterilmedi. Ağırlıklar ortak olduğu için `bugün`ü iten adımlar `dün`den sonrasını da oynatır ve kayıp bunu görmez.
 
-Hayır. Model `dün`ü unutmadı; onu kullanıcıya dönmeyecek bölgeye itti. Derlem kaybının yükselmesinin sebebi de bu — `dün` geçen iki cümleyi artık kötü modelliyor. Öğrenilen şey bir olgu değil, bir tercih; ve tercih olgunun üzerine yazıldığında ölçüsü derlem kaybında görünüyor.
+Bu tohum bir istisna da değil. 0'dan 129'a kadar olan tohumlardan kuralı öğrenen 111'ini aynı reçeteden geçirdik (koşular bizim). `bugün`lü cümlelerde fiil hiçbirinde bozulmadı; `dün`lü cümlelerde 66'sında doğru fiilin olasılığı 0,9'un altına indi. SFT'nin güvencesi gösterdiği cümlelerle sınırlı.
 
 ## DPO'nun aritmetiği
 
-İkinci yol cevabı baştan yazmadan ilerliyor. 13\. makalede Rafael Rafailov ve arkadaşlarının doğrudan tercih optimizasyonunu kurmuştuk: ayrı bir ödül modeli eğitmek yerine tercih çiftleri doğrudan politikanın üzerinde bir sınıflandırma kaybıyla kullanılıyor.
+İkinci yol tek bir cevabı hedef göstermez, iki cevabı yan yana koyar. Rafael Rafailov ve arkadaşlarının 13\. makalede kurduğumuz yöntemi, ayrı bir ödül modeli eğitmeden, tercih çiftlerini doğrudan modelin üzerinde bir sınıflandırma kaybıyla kullanır.
 
-Kaybı açalım, önce sözle. Her cevap için bir soru soruluyor: eğitilen model — politika — bu cevaba referans modelden ne kadar daha çok ya da daha az olasılık veriyor? Bu, iki olasılığın logaritmalarının farkı; yeğlenen cevap için pozitifse politika onu referanstan daha çok seviyor demek. Aynı hesap yeğlenmeyen cevap için de yapılıyor ve ikincisi birincisinden çıkarılıyor. Çıkan sayıya *δ* diyelim:
+Kaybı önce sözle açalım. Her cevap için bir soru soruluyor: eğitilen model, yani politika, bu cevaba referans modelden ne kadar daha çok ya da daha az olasılık veriyor? Bu, iki olasılığın logaritmalarının farkı; yeğlenen cevap için pozitifse politika onu referanstan daha çok seviyor demek. Aynı hesap yeğlenmeyen cevap için de yapılıyor ve ikincisi birincisinden çıkarılıyor. Çıkan sayıya *δ* diyelim:
 
 δ = [ln π(yeğlenen) − ln π_ref(yeğlenen)] − [ln π(yeğlenmeyen) − ln π_ref(yeğlenmeyen)]
 
-δ pozitifse politika, yeğlenen cevabı yeğlenmeyene göre referansın yaptığından daha çok öne çıkarmış demek. Burada π politikayı, π_ref referans modeli gösteriyor. Kayıp, β çarpı δ'nın sigmoid'inin eksi logaritmasıdır: −ln σ(β × δ). β, 13\. makaledeki tasmanın kaybın içine yerleşmiş hâli.
+Burada π politikayı, π_ref referans modeli gösteriyor. δ pozitifse politika, iki cevabın arasını referansa göre yeğlenenin lehine açmış demektir. Kayıp −ln σ(β × δ)'dır. σ, yani sigmoid, bir sayıyı 1 ÷ (1 + e^(−x)) ile 0 ile 1 arasına sıkıştırır; β, 13\. makalede tasmanın boyunu ayarlayan katsayıdır.
 
-Dikkat edilecek şey, δ'nın iki cevabın **kendi** olasılıklarından değil, ikisinin arasındaki farkın referansa göre nasıl değiştiğinden hesaplandığı. İki cevabın olasılığı birlikte düşse bile, biri öbüründen yavaş düştüğü sürece δ pozitif kalır. Bu ayrıntı aşağıda belirleyici olacak.
+Dikkat edilecek şey, δ'nın iki cevabın **kendi** olasılıklarından değil, ikisinin arasındaki farkın referansa göre nasıl değiştiğinden hesaplandığı. İki cevabın olasılığı birlikte düşse bile, yeğlenen öbüründen yavaş düştüğü sürece δ pozitif kalır. 13\. makalede bunu kâğıt üzerinde görmüştük: yeğlenenin log olasılığı 2, yeğlenmeyenin 10 birim azalırsa kayıp yine düşer.
 
-Tercih çiftlerimiz şunlar: `başla kedi` bağlamında `bugün` ≻ `dün`, ve `başla köpek` bağlamında aynısı. Eğitim başlamadan önce politika referansın kendisidir, yani δ = 0 ve kayıp −ln σ(0) = ln 2 = 0,69315. 13\. makaledeki Bradley–Terry tablosunun orta satırındaki 0,693 ile aynı sayı — ve aynı sebeple: model iki cevaba aynı puanı verdiğinde, yani hiçbir şey söylemediğinde, kayıp ln 2'dir.
+Tercih çiftlerimizde cevap tek token: `başla kedi`den sonra `bugün`, `dün`e yeğlenir; `başla köpek`ten sonra da öyle. Eğitim başlamadan önce politika referansın kendisidir, yani δ = 0 ve kayıp −ln σ(0) = ln 2 = 0,69315. 13\. makaledeki tablonun orta satırındaki 0,693 ile aynı sayı, aynı sebeple: model iki cevaba aynı puanı verdiğinde, yani hiçbir şey söylemediğinde, kayıp ln 2'dir.
 
 | β × δ | σ(β × δ) | Kayıp |
 |---|---|---|
@@ -87,49 +85,36 @@ Tercih çiftlerimiz şunlar: `başla kedi` bağlamında `bugün` ≻ `dün`, ve 
 | 1,50 | 0,8176 | 0,2014 |
 | 3,00 | 0,9526 | 0,0486 |
 
-Tablodan çıkan şey, β'nın ne yaptığının tam tanımı: kaybı belirleyen çarpım olduğu için, aynı kayba inmek isteyen bir model β küçüldükçe δ'yı büyütmek zorunda. Ve δ, politikanın referanstan log olasılık cinsinden ne kadar ayrıldığının ölçüsü.
+Kaybı belirleyen, çarpımdır. Aynı kayba inmek isteyen bir model, β küçüldükçe δ'yı büyütmek zorunda.
 
-## Tasma tam olarak 1,5 bölü beta kadar
+## Aynı kayba inmek için β küçüldükçe δ büyür
 
-Bunu sınamanın temiz bir yolu var: bütün koşuları **aynı** kayba indirmek ve o noktada δ'ya bakmak. Hedefi 0,20 seçtik; tablodan biliyoruz ki 0,20 kaybı β × δ ≈ 1,5 demek (tam değeri 1,508). Öyleyse kaybın tanımı şunu dayatıyor: δ ≈ 1,5 ÷ β.
+Bütün koşuları aynı kayba, 0,20'ye kadar eğitelim. Tablo, 0,20'nin β × δ ≈ 1,5 demek olduğunu gösteriyor (tam değeri 1,508); öyleyse δ ≈ 1,5 ÷ β. Buradaki 1,5 yöntemin bir sabiti değil, bizim durma noktamızdan geliyor: 0,10'da dursaydık 2,25 olurdu. Bu bir keşif de değil, aritmetik. Yine de ölçtük, çünkü eğitim döngümüzün kaybı doğru hesaplayıp hesaplamadığını sınıyor. Dört β ve iki model boyuyla yaptığımız sekiz koşunun hepsi formülün yüzde üçü içinde kaldı (Şekil 1).
 
-Bu bir keşif değil, aritmetik. Kayıp yalnızca β × δ çarpımına baktığı için 0,20'ye inen her koşu, model hangi boyda olursa olsun, aynı çarpıma inmek zorunda. Yine de ölçtük, çünkü ölçüm iki şeyi sınıyor: eğitim döngümüz kaybı doğru hesaplıyor mu, ve gerçek bir modelde optimizasyon bu hedefe gerçekten ulaşıyor mu? İki ayrı model boyunda, her β için aynı eşiğe kadar eğittik:
+![Yatay eksende β, 0'dan 2,0'a; dikey eksende δ, yani iki cevabın arasının ne kadar açıldığı, 0'dan 8'e. δ eşittir 1,5 bölü β eğrisi solda yukarıdan sağda aşağıya iner. Dört ölçüm noktası eğrinin üstüne oturur: β 0,2'de δ 7,57; β 0,5'te 3,02; β 1,0'da 1,53; β 2,0'da 0,77. Her noktada mikro modelin dolu noktası ile geniş modelin halkası çakışır. Sağ üstteki açıklama: β onda birine inince δ on katına çıkıyor. En altta noktaların bizim koşularımız, eğrinin kaybın formülü olduğu yazar.](assets/tasmanin-uzunlugu.svg "Şekil 1 — β küçüldükçe aynı kayıp daha büyük fark ister")
 
-| β | Kaybın dayattığı δ | Mikro modelde ölçülen | Geniş modelde ölçülen |
-|---|---|---|---|
-| 2,0 | 0,750 | 0,766 | 0,770 |
-| 1,0 | 1,500 | 1,530 | 1,522 |
-| 0,5 | 3,000 | 3,018 | 3,033 |
-| 0,2 | 7,500 | 7,565 | 7,569 |
+Eşiği iki çiftin ortalama kaybına koyduğumuz için tek tek çiftler ayrılabilir. Tohum 11'de, β = 2,0 iken, kedi çiftinin δ'sı 0,843'e vardığında köpek çiftininki 0,720'deydi. Ölçeği de bilmek gerekir: DPO'yu öneren çalışmanın varsayılan β'sı 0,1. Bizim 2,0'ımız onun yirmi katı; β = 0,1 olsaydı 0,20 kaybına inmek δ ≈ 15 isterdi.
 
-Sekiz ölçümün hepsi 1,5 ÷ β'nın yüzde üçü içinde ve hepsi biraz üstünde. O pay da aritmetik: 0,20'nin tam karşılığı 1,508 ÷ β, ve eğitim eşiği geçtiği adımda durduğu için son adım δ'yı eşiğin biraz ötesine taşıyor. İki model boyunun aynı sayıları vermesi de bu yüzden bir bulgu değil, beklenen sonuç: eğriyi model değil kayıp çiziyor. Tohumlar arasındaki yayılım biraz daha geniş — mikro modeli üç tohumla çalıştırdığımızda β = 2,0'da δ 0,766 ile 0,843 arasında, β = 1,0'da 1,505 ile 1,540 arasında kaldı.
-
-![Yatay eksende beta, 0'dan 2,0'a; dikey eksende delta, 0'dan 8'e. Delta eşittir 1,5 bölü beta eğrisi solda yukarıdan sağda aşağıya inen bir hiperbol çiziyor. Dört ölçüm noktası eğrinin üstüne oturuyor: beta 0,2'de delta 7,57, beta 0,5'te 3,02, beta 1,0'da 1,53, beta 2,0'da 0,77. Her noktada mikro modelin dolu noktası ile geniş modelin halkası çakışıyor. Sağ üstte bir açıklama: beta onda birine inince delta on katına çıkıyor. En altta noktaların bizim koşularımız, eğrinin kaybın formülü olduğu yazıyor.](assets/tasmanin-uzunlugu.svg "Şekil 2 — Tasma gevşedikçe politika uzaklaşıyor")
-
-Şekil 2 bu aritmetiğin anlamını gösteriyor. δ, politikanın referanstan ne kadar ayrıldığının ölçüsü ve β onun tasması: β'yı onda birine indirmek — 2,0'dan 0,2'ye — aynı tercihi karşılamak için politikanın referanstan on kat daha uzağa gitmesini gerektiriyor. Eğri sola doğru dikleşiyor; tasma gevşedikçe her küçük β adımı uzaklığı daha çok büyütüyor. 13\. makalede "tasmanın sıkılığı ayarlanması gereken bir hiperparametredir" demiştik; buradaki eğri o cümlenin sayısal karşılığı.
+Buradan "β'yı seçen, modelin referanstan ne kadar uzaklaşacağını da seçmiş olur" sonucu çıkmaz. δ yalnız iki cevabın arasını ölçer, öteki token'ları görmez. Uzaklığı ölçen KL'dir ve ikisi birbirinden kopabilir.
 
 ## Tasmanın tutmadığı yer
 
-Şimdi aynı koşuların öteki sütunlarına bakalım — yani tercih dışındaki her şeye ne olduğuna. 104\. makalenin dersini unutmadan: tek koşu bir sonuç değil. Aşağıdaki tabloda üç tohum var ve her tohum kendi ön eğitiminden geçip aynı kayıp eşiğine kadar DPO görüyor.
+Üç tohumu, her birini kendi ön eğitiminden sonra, ortalama kayıp 0,20'nin altına inene kadar DPO'dan geçirdik (AdamW, sabit öğrenme oranı 0,002). Tabloda δ, p(bugün) ve KL `başla kedi` içindir. Dördüncü sütun, δ'ya bakan birinin bekleyeceği sayı: olasılık iki cevabın arasında kalsaydı, referans ikisine neredeyse eşit davrandığı için `bugün`, `dün`ün e^δ katı olurdu.
 
-| Tohum | β | δ | p(bugün) | Doğru fiil önce | Sonra | Derlem kaybı |
+| Tohum | β | δ | Beklenen p(bugün) | Ölçülen p(bugün) | KL | En kötü bağlamda doğru fiil |
 |---|---|---|---|---|---|---|
-| 7 | 2,0 | 0,766 | 0,6809 | 0,9990 | 0,4999 | 1,67270 |
-| 11 | 2,0 | 0,843 | **0,0011** | 0,9975 | 0,9925 | 1,59842 |
-| 42 | 2,0 | 0,775 | 0,6840 | 0,9980 | 0,9937 | 0,49886 |
-| 7 | 1,0 | 1,530 | 0,7003 | 0,9990 | 0,4999 | 1,82731 |
-| 11 | 1,0 | 1,540 | **0,0006** | 0,9975 | 0,9922 | 2,49577 |
-| 42 | 1,0 | 1,505 | 0,8164 | 0,9980 | 0,9398 | 0,59280 |
+| 7 | 2,0 | 0,766 | 0,68 | 0,6809 | 0,07 | 0,0008 |
+| 11 | 2,0 | 0,843 | 0,70 | **0,0011** | 6,81 | 0,9862 |
+| 42 | 2,0 | 0,775 | 0,68 | 0,6840 | 0,07 | 0,9871 |
+| 7 | 1,0 | 1,530 | 0,82 | 0,7003 | 0,99 | 0,0006 |
+| 11 | 1,0 | 1,540 | 0,82 | **0,0006** | 6,83 | 0,9851 |
+| 42 | 1,0 | 1,505 | 0,82 | 0,8164 | 0,22 | 0,8538 |
 
-Tabloyu okurken üçüncü sütunla dördüncü sütunu yan yana tut: aynı β'da δ tohumdan tohuma neredeyse aynı kalıyor (0,766–0,843; 1,505–1,540), p(bugün) ise 0,82 ile 0,0006 arasında savruluyor.
+Altı koşunun altısında da kayıp hedefe indi ve aynı β'da δ'lar birbirine yakın. Çıktı ise yalnız üç koşuda beklenen yere gitti. Tohum 7'nin β = 1,0 koşusu yarı yolda kaldı; tohum 11'in iki koşusunda **yeğlenen cevap binde bire indi**. Kayba bakarak bunları ayıramazsın: β = 2,0'da tohum 11 ile tohum 42'nin son kaybı aynı, 0,191.
 
-**δ her tohumda aynı.** β = 2,0 satırlarında 0,766 · 0,843 · 0,775; β = 1,0 satırlarında 1,530 · 1,540 · 1,505. Yani kayıp hedefine her koşuda aynı biçimde ulaşıldı ve tercih, tanımı gereği, her koşuda karşılandı.
+Son sütun ayrı bir arıza gösteriyor. Tohum 7'nin β = 2,0 koşusunda `bugün` beklenen yerde, ama model kediyi de 0,998 olasılıkla havlatıyor. 104\. makalede kuralı öğrenemeyen tohumlar fiilde yazı tura atıyordu; bu model kararsız değil, yanlış cevaptan emin. Köpekli cümlelerde fiil doğru kaldığı için dört bağlamın ortalaması 0,50 çıkardı ve iki arızayı birbirinden ayıramazdık.
 
-**Modelin gerçekte yaptığı şey hiç de aynı değil.** `bugün`ün olasılığı aynı üç koşuda 0,6809 · 0,0011 · 0,6840. Ortadaki koşuda **yeğlenen cevap binde bire indi** — üstelik tercih formel olarak karşılanmış durumdayken. Nasıl? δ'nın tanımında gördüğümüz gibi δ, iki cevabın olasılıklarını değil, aralarındaki oranın referansa göre nasıl değiştiğini ölçüyor. Referans iki cevaba neredeyse eşit olasılık verdiği için burada 0,843'lük δ, kabaca `bugün`ün `dün`den e^0,843 ≈ 2,3 kat olası olduğu anlamına geliyor. İkisini birden aşağı iterek bu oranı korumak mümkün ve model bunu yapmış: olasılık kütlesi ikisine de değil, tercih verisinde hiç geçmeyen token'lara gitmiş.
-
-**Hasar da tohuma göre değişiyor.** Doğru fiil olasılığı bir tohumda 0,999'dan 0,500'e çöküyor, öteki ikisinde neredeyse yerinde kalıyor. Derlem kaybı üçünde de yükseliyor ama artış 0,04 ile 2,03 arasında.
-
-Ortadaki koşunun tam dağılımına bakmak gerekiyor, çünkü olasılık kütlesinin nereye gittiğini tek başına o söylüyor. `başla kedi` bağlamında, DPO'dan önce ve sonra:
+Tohum 11'e yakından bakalım. β = 2,0 koşusunda, `başla kedi`den sonra, DPO'dan önce ve sonra:
 
 | Token | Önce | Sonra |
 |---|---|---|
@@ -143,73 +128,62 @@ Ortadaki koşunun tam dağılımına bakmak gerekiyor, çünkü olasılık kütl
 
 Kayıp fonksiyonunun gözünde tercih karşılandı ve bunu δ'nın iki parçasından elle görebiliyoruz. `bugün` için politika ile referansın log farkı ln(0,00112 ÷ 0,49663) ≈ −6,09: yeğlenen cevap referansa göre yaklaşık 440 kat daha az olası. `dün` için ln(0,00049 ÷ 0,50100) ≈ −6,93: yeğlenmeyen cevap yaklaşık 1.020 kat daha az olası. İkisi de derin eksi, ama ikincisi daha derin; δ = −6,09 − (−6,93) ≈ 0,84. Tablodaki yuvarlanmış değerlerle 0,835 çıkıyor, koşunun kendi hesabı 0,8427; fark 0,00049'un yuvarlanmasından.
 
-Yani yeğlenen cevap, yeğlenmeyene göre referansın yaptığından daha öne çıkmış — ama ikisi birlikte neredeyse sıfıra inerek. Modelin ağzından çıkacak şey ikisi de değil. Önce ikisi toplam 0,99763 tutuyordu, sonra 0,00161; kütlenin yüzde 99,4'ü `uyudu`ya gitmiş — yani karşılaştırmaya hiç girmemiş, üstelik o konumda dilbilgisi olarak yanlış olan bir token'a. Şekil 3 aynı iki sütunu çubuk olarak çiziyor.
+İki cevabın arası yeğlenenin lehine açıldı, ama ikisi birlikte neredeyse sıfıra inerek. Önce toplam 0,99763 tutuyorlardı, sonra 0,00161. Olasılığın yüzde 99,4'ü `uyudu`ya gitti: karşılaştırmaya hiç girmemiş, eğittiğimiz dört cümlenin hiçbirinde o konumda görülmeyen bir token'a. Şekil 2 aynı iki sütunu çubuk olarak çiziyor.
 
-![İki panelli yatay çubuk grafik; satırlar sözlüğün yedi token'ı. Sol panel DPO'dan önceki, yani referans dağılım: bugün 0,497 ve dün 0,501 uzun çubuklar, öteki beş token sıfıra yakın. Sağ panel DPO'dan sonraki dağılım: tek uzun çubuk uyudu, 0,994; bugün 0,001, dün 0,0005, havladı 0,004. bugün ve dün satırları vurgulu. Altta: karşılaştırılan iki cevabın toplamı 0,998'den 0,002'ye indi ve kütlenin yüzde 99,4'ü uyudu'ya kaçtı; kaybın gördüğü oran ise hâlâ yeğlenen lehine, 0,00112 bölü 0,00049, yaklaşık 2,3. Tohum 11, beta 2,0, başla kedi bağlamı.](assets/tasmanin-tutmadigi-yer.svg "Şekil 3 — Oran korundu, kütle kaçtı")
+![İki panelli yatay çubuk grafik; satırlar sözlüğün yedi token'ı. Sol panel DPO'dan önceki, yani referans dağılım: bugün 0,497 ve dün 0,501 uzun çubuklar, öteki beş token sıfıra yakın. Sağ panel DPO'dan sonraki dağılım: tek uzun çubuk uyudu, 0,994; bugün 0,001, dün 0,0005, havladı 0,004. bugün ve dün satırları vurgulu. Altta: karşılaştırılan iki cevabın toplamı 0,998'den 0,002'ye indi, olasılığın yüzde 99,4'ü uyudu'ya gitti; kaybın gördüğü tek şey olan bugün'ün dün'e oranı ise 0,99'dan 2,3'e çıktı. Tohum 11, β 2,0, başla kedi bağlamı.](assets/tasmanin-tutmadigi-yer.svg "Şekil 2 — Oran büyüdü, olasılık kaçtı")
 
-Kayıp fonksiyonu bundan hiç haberdar değil, çünkü baktığı tek şey iki cevabın birbirine oranı. Bir oranı korumanın iki yolu var: payı yükseltmek ya da ikisini birden düşürmek. İkincisi de aynı kaybı verir.
+`bugün`ün `dün`e oranı 0,99'dan 2,3'e çıktı ve kaybın istediği yalnız buydu. Bir oranı büyütmek için payı yükseltebilir, paydayı düşürebilir ya da ikisini birden düşürüp paydayı daha hızlı düşürebilirsin. Üçü de aynı kaybı verir.
 
-Bu bir uygulama kazası değil, yöntemin bilinen bir açığı. Shusheng Xu ve arkadaşlarının ICML 2024'te yayımladığı çalışma bunu kuramsal olarak gösteriyor: DPO, dağılım dışı cevapları kullanan yanlı çözümler bulabilir ve referans politika tercihlerle zaten uyumluyken bile ondan aşırı uzaklaşma riski taşır. Bizim ölçümümüz o cümlenin en küçük ölçekli örneği — referans politikamız tercihle çelişmiyordu, yalnızca kararsızdı, ve politika yine de uzağa gitti.
+Kaybın buna izin vermesi, modelin oraya neden gittiğini açıklamaz. İki neden birleşiyor. Birincisi, `uyudu`yu durduran bir şey yok. Softmax iki cevabı da aynı paydaya böler; logaritmaların farkı alınınca payda sadeleşir ve geriye yalnız iki puanın farkı kalır. `uyudu`nun puanı bu farkta geçmez, yükselince DPO'nun kaybı büyümez. SFT'de payda yerinde durur: yükselen her token `bugün`ün payından yer, kayıp büyür ve onu geri iter.
 
-Üç tohum bir yöntemi ölçmeye yetmez ve bunu ölçtüğümüzü iddia etmiyoruz. Ama üç tohumun üçünde de aynı ayrışma var: kayıp fonksiyonunun gördüğü sayı ile çıktının kendisi birlikte hareket etmiyor.
+İkincisi, model bir puanı tek başına oynatamaz. 103\. makalede gördüğümüz gibi bütün puanlar aynı son vektörün, token'ların embedding satırlarıyla çarpımından çıkar. Küçük bir örnek kuralım (sayılar bizim). Son vektör iki sayı olsun: (2, *y*). Satırlar yerinde kalsın: `bugün` için (3, 0,05), `dün` için (3, −0,05), `uyudu` için (0, 1). Puanlar 6 + 0,05*y*, 6 − 0,05*y* ve *y* olur. Başta *y* = 0: iki cevap 0,499'ar, `uyudu` 0,001. İlk iki satır birbirine o kadar benziyor ki aralarını yalnız *y* açabilir, o da birim başına 0,1 kadar: δ = 0,1 × *y*. δ'nın 0,8 olması için *y* 8'e çıkmalı. Puanlar 6,4 · 5,6 · 8,0'a, olasılıklar `bugün` 0,156, `dün` 0,070, `uyudu` 0,774'e gelir. İki satır biraz daha ayrık olsaydı (±0,1), *y* = 4 aynı δ'ya yeter ve `bugün` 0,649'a yükselirdi.
+
+Tohum 11'de de böyle oldu. `bugün` ile `dün`ün satırları neredeyse aynı yöne bakıyor (kosinüs 0,986; 1 tam aynı yön demek) ve aralarındaki küçük fark `uyudu`nun satırına doğru uzanıyor. Üçüncü adımda `bugün` 0,531'e çıkmıştı; sekizinci adımda 0,218'e düştü, `uyudu` 0,643'e vardı. Kayıp bu arada hiç duraksamadan 0,693'ten 0,387'ye indi. Benzer satırlar yine de çöküşü zorunlu kılmıyor, çünkü eğitim yalnız son vektörü değil satırları da oynatır. Tohum 42'nin satırları da benzer (kosinüs 0,978), ama orada 0,775'lik δ'nın yaklaşık 0,7'sini satırların birbirinden ayrılması sağladı. Son vektöre az iş kaldı: tohum 11'de 5,4 birim kayarken burada 1,1 birim kaydı ve `bugün` yükseldi.
+
+Altı koşu sıklık söylemez. Kuralı öğrenen 111 tohumun 22'sinde, β = 2,0 ile, `bugün` en az bir bağlamda başlangıcının altına indi. Öğrenme oranını onda birine indirince sayı 26 oldu; yani sebep adımların fazla iri olması değil. Embedding satırlarını dondurup arayı açma işini bütünüyle son vektöre bırakınca 74'e çıktı; bu kez tohum 42 de çöktü.
 
 ## İki kaybın farkı nereden geliyor
 
-Aynı modele, aynı tercihi, iki ayrı yoldan yerleştirdik ve sonuçlar bambaşka çıktı. Farkın kaynağı ölçekte ya da hiperparametrede değil; iki kaybın neye baktığında.
+Tohum 7'nin SFT'de ayakta kalan fiili DPO'da çöktü. Bunu hemen kaybın biçimine bağlayamayız: SFT fiili hedef gösteriyordu, tercih çiftimizde ise fiil hiç yoktu. İkisini ayırmak için aynı 111 tohumu dört koşulda eğittik; öğrenme oranı hepsinde 0,002, durma noktası da benzer bir yeğleme düzeyi (SFT'de p(bugün) = 0,68, DPO'da β = 2,0 ile kayıp 0,20).
 
-SFT'nin kaybı **mutlak** bir şey söylüyor: "bu bağlamda bu token gelmeliydi." Bir token'ın olasılığını doğrudan yukarı iter ve maskenin içindeki her konumda bunu yapar. Fiil kuralının SFT'de ayakta kalmasının sebebi bu — fiil maskenin içindeydi ve her adımda yeniden pekiştirildi. Bedeli de aynı yerden geliyor: mutlak bir hedef, eşit derecede doğru öbür devamı da doğrudan aşağı iter — derlem kaybındaki artışın neredeyse tamamı buydu. Maskenin dışındaki şeyler için ise bir koruma sözü yok; bu deneyde bozulmadılar, ama korunmaları garanti değil.
+| Koşul | Fiilin bozulduğu tohum | `bugün`ün düştüğü tohum |
+|---|---|---|
+| SFT, hedef `bugün uyudu` | 4 | 0 |
+| SFT, hedef yalnız `bugün` | 27 | 0 |
+| DPO, `bugün` ile `dün` | 31 | 22 |
+| DPO, `bugün uyudu` ile `dün uyudu` | 45 | 19 |
 
-DPO'nun kaybı ise **göreli** bir şey söylüyor: "bu iki cevabın oranı şu yönde olmalı." Tek bir cevabın olasılığı hakkında hiçbir şey talep etmiyor ve karşılaştırmaya girmeyen token'lar hakkında hiçbir şey bilmiyor. Şekil 3'te gördüğümüz şey bu boşluğun doldurulması: oran korunurken kütle üçüncü bir yere kaçtı.
+Köpekli çiftte fiil `havladı`. "Bozuldu" doğru fiilin, "düştü" `bugün`ün en az bir bağlamda, sırasıyla 0,9'un ve başlangıcının altına inmesi demek.
 
-Kapasitenin de payı var ve ölçtük. Aynı deneyi vektör boyunu ikiye katlayıp 1.240 parametreli bir modelle, yine üç tohumla tekrarladık. En sıkı tasmada doğru fiil olasılığı mikro modelde 0,8287 ± 0,2847, geniş modelde 0,9995 ± 0,0002. Yani kapasite ortalamayı biraz yükseltmekle kalmıyor, sapmayı bin kattan fazla daraltıyor: geniş modelde bilgi üç koşunun üçünde de yerinde kalıyor, mikro modelde tohuma kalıyor.
+Tablo iki ayrı şey söylüyor. Fiil eğitimde geçmediğinde iki yöntem de onu benzer sıklıkta bozuyor; tohum 7'deki çöküş DPO'ya özgü değil. Fiil cevabın içine girince yollar ayrılıyor. SFT onu yükseltir. DPO'da ise birden çok token'lı cevabın log olasılığı, token'larınınkinin toplamıdır ve `dün uyudu`yu aşağı itmenin bir yolu, içindeki doğru fiili aşağı itmektir. Son satırdaki 45 tohumun hepsinde `dün`den sonraki fiil bozuldu; ağırlıklar ortak olduğu için 37'sinde `bugün`den sonraki de.
 
-Ama kapasite ikinci sorunu çözmüyor. On iki koşunun üçünde — mikro modelin bir tohumunda iki kez, geniş modelin bir tohumunda bir kez — tercih karşılandığı hâlde `bugün`ün olasılığı başlangıçtaki 0,50'nin altına indi. Geniş modelde bu δ = 1,522 ile oluyor ve `bugün` 0,5002'den 0,2673'e düşüyor. Bilgiyi koruyan şey kapasite; çıktının yönünü garanti eden bir şey ise ortada yok.
+Yeğlenen cevabın kendisinin düşmesi ise yalnız DPO'da görülüyor. SFT'nin kaybı **mutlak** bir şey söyler: "bu bağlamda bu token gelmeliydi." DPO'nunki **görelidir**: "bu iki cevabın arası şu yönde açılmalı." Tek bir cevabın olasılığı hakkında bir şey istemez, karşılaştırmaya girmeyen token'ları da görmez.
 
-Pratikteki reçetelerin neden DPO'yu tek başına kullanmadığı buradan görünüyor: önce SFT ile mutlak bir taban kurulur, tercih optimizasyonu o tabanın üzerine ve çoğu zaman denetimli veriyle karışık biçimde uygulanır.
+Daha büyük bir model bunu seyrekleştiriyor, kaldırmıyor. Vektör boyunu ikiye katlayıp 1.240 parametreye çıkınca, kuralı öğrenen 59 tohumda β = 2,0 ile fiil yalnız birinde bozuldu, `bugün` hiç düşmedi. β = 0,5'e inince fiil 24 tohumda bozuldu, `bugün` 15 tohumda düştü.
 
 ## Bu farkı gerçekten ölçmek isteseydik
 
-Yukarıdaki bütün sayıları modelin içinden okuduk: olasılıklar doğrudan dağılımdan alındı, hiçbir örnekleme yapılmadı. Gerçek bir değerlendirmede böyle bir imkân yok; modele istem verilir, çıktı örneklenir ve oran sayılır. 101\. makale bunun ne gerektirdiğini kurmuştu.
+Buraya kadar olasılıkları modelin içinden okuduk. Kendi modelini eğitirken yeğlenen cevabın log olasılığını sen de böyle izleyebilirsin. Yalnız çıktısını gördüğün bir modelde ise cevap üretip saymak gerekir.
 
-Hesabı yapalım. Temel modelin `bugün` oranı 0,50, DPO sonrası 0,6809. Bu farkın gerçek olduğunu yüzde 80 güçle ve 0,05'lik iki yönlü eşikle göstermek için gereken çekiliş sayısı 58. Yani modelin içinden bedavaya okuduğumuz tek bir sayıyı dışarıdan ölçmek elli sekiz üretim ister — ve fark 0,50 ile 0,90 arasında olsaydı on çekiliş yeterdi. Bu hesap bizimdir ve koşulları şunlar: tek orantı sınaması, anlamlılık eşiği 0,05 iki yönlü, güç 0,80.
-
-Ölçmenin pahalı olması, ölçmemenin mazereti değil; ama neyin ölçüldüğünü bilmenin fiyatı budur.
-
-> **Kendini yokla:** Aynı modeli iki kez değerlendirip iki farklı `bugün` oranı bulduk. Bu, modelin değiştiği anlamına mı gelir?
-
-Gelmez. Model deterministik; değişen şey çekiliş. 10\. makalede üretimin bir çekiliş olduğunu, 101\. makalede iki ölçümün farkının gürültüden gelip gelmediğinin ayrı bir soru olduğunu görmüştük. Burada iki kaynak birleşiyor: modelin kendi dağılımı sabit olsa bile örnekleme oynar. Bu yüzden değerlendirmede rapor edilen şey tek bir oran değil, oranın belirsizliğiyle birlikte hâlidir.
+Tohum 11'deki çöküş hemen görünür: on üretimin büyük olasılıkla hiçbirinde `bugün` çıkmaz. Ilımlı bir değişim pahalıdır. Temel modelin oranını 0,50 bilelim, DPO sonrası 0,68 olsun. 101\. makaledeki katsayıyla, bu 0,18'lik farkı yüzde 80 güçle yakalamak için 2,80 × √(0,25 ÷ *n*) = 0,18 olmalı; *n* ≈ 60 üretim. O kadarı yalnız "oran 0,50'den farklı mı?" sorusuna yeter. Oranın kendisini artı eksi 5 puanla bilmek istersen 1,96 × √(0,68 × 0,32 ÷ *n*) = 0,05, yani yaklaşık 334 üretim gerekir.
 
 ## Alanın bu iki yol hakkında söyledikleri
 
-Kendi ölçümümüz bir yöntemi diğerine yeğlemeye yetmez. Yetenler ne diyor?
+Yedi token'lık bir modelin sıklıkları büyük modele taşınmaz, ama olayın kendisi orada da görülüyor. Noam Razin ve arkadaşlarının ICLR 2025'te yayımladığı çalışma buna olabilirliğin yer değiştirmesi (likelihood displacement) diyor. Bir modele `Never` yerine `No` demeyi yeğletmek, `Yes`in olasılığını keskin biçimde artırabiliyor. Llama-3-8B-Instruct'ı güvensiz istekleri reddetmeye yöneltmek için yapılan tercih eğitimi, ret oranını yüzde 74,4'ten 33,4'e indirdi. Nedenini de iki cevabın modelin içinde benzer temsil edilmesine bağlıyorlar.
 
-Hamish Ivison ve arkadaşlarının NeurIPS 2024'te yayımladığı çalışma tercih eğitiminin bileşenlerini tek tek değiştirerek karşılaştırdı ve etki sırasını verdi: en büyük fark **tercih verisinin kalitesinden** geliyor, sonra öğrenme algoritmasının seçiminden, sonra ödül modelinin iyileştirilmesinden, en son da ek etiketsiz istem eklemekten. Sayılarla: iyi tercih verisi talimat takibinde ve TruthfulQA ölçümünde 8 puanı aşan iyileşme sağlıyor; PPO ise DPO'yu matematikte 2,5, genel alanlarda 1,2 puana kadar geçiyor. Yani algoritma seçimi önemli ama veriden sonra geliyor.
+Shusheng Xu ve arkadaşları ICML 2024'te kuramsal yanını gösterdi: DPO, dağılım dışı cevapları kullanan yanlı çözümler bulabilir ve referans politika tercihlerle zaten uyumluyken bile ondan aşırı uzaklaşabilir. Fahim Tajwar ve arkadaşlarının aynı konferanstaki çalışması, kötü cevabı aşağı itmenin ne zaman işe yaradığını sayıyor: iki cevap yeterince farklı, model yeterince büyük ve referans uygun olduğunda yeğlenen yükseliyor. Değilse aradaki fark yine açılıyor, ama boşalan olasılık başka cevaplara gidiyor.
 
-13\. makalede aktardığımız Tajwar ve arkadaşlarının bulgusu da aynı yöne bakıyordu: asıl fark kaybın biçiminde değil, verinin nereden geldiğindedir. Bizim deneyimiz bu tabloya yalnızca bir şey ekliyor ve o da bir uyarı: tercih verisi, üzerinde hiçbir şey söylemediği davranışları korumaz.
+Yöntem seçimi bu yüzden önemli, yine de en büyük karar değil. Hamish Ivison ve arkadaşları NeurIPS 2024'te tercih eğitiminin parçalarını tek tek değiştirip karşılaştırdı. En çok **tercih verisinin kalitesi** etkiliyor; sonra algoritma, sonra ödül modelinin iyileştirilmesi, en son da hazır cevabı olmayan yeni istemler eklemek geliyor. İyi veriyle eğitilen modeller, tercih eğitimi görmemiş SFT modelini talimat takibinde ve TruthfulQA'da 8 puandan fazla geçiyor. PPO'nun DPO'ya üstünlüğü matematikte en çok 2,5, genel alanlarda 1,2 puan.
 
-## Küçük ölçekte hizalamanın disiplini
+DPO kullanacaksan düşüşe karşı iki önlem var. Birincisi kayba eksik olan mutlak terimi eklemek. Llama 3 ekibi, hakemli olmayan raporuna göre, β = 0,1 ile eğitirken yeğlenen cevabı yükselten 0,2 ağırlıklı bir SFT terimi kullandı; gerekçelerinden biri yeğlenenin olasılığının düşmesini önlemekti. Bizim mikro modelde, cevabın tamamı karşılaştırılırken, aynı ağırlıktaki terim `bugün`ün düştüğü tohumları 19'dan 4'e indirdi. Fiilin bozulduğu tohumlar ise 45'ten ancak 39'a indi, çünkü bu terim yeğlenmeyen cevabın içindeki doğru parçayı korumuyor. İkincisi birbirine çok benzeyen çiftleri ayıklamak; Razin ve arkadaşlarının deneylerinde bu, ek terimden daha etkili oldu.
 
-**Maske neyi koruyacağını belirler.** SFT'nin kaybına giren her token pekiştirilir; girmeyen hiçbir şey korunmaz. Fiil kuralının SFT'de ayakta kalmasının sebebi maskenin içinde olmasıdır.
-
-**Hizalama vergisi ölçülebilir bir sayıdır, ama neyi ölçtüğü sorulmalı.** Biçim 0,50'den 0,998'e taşınırken derlem kaybı 0,46286'dan 1,23545'e çıktı; bu artışın neredeyse tamamı, derlemin eşit gösterdiği öbür zarfın bedeli.
-
-**Tasmanın uzunluğu kapalı formülden okunur.** Kayıp yalnızca β × δ'ya baktığı için aynı kayba inen koşularda δ ≈ 1,5 ÷ β; sekiz ölçümün hepsi bu değerin yüzde üçü içinde ve model boyu buna karışmıyor.
-
-**Tercihin karşılanması cevabın iyileşmesi değildir.** δ büyürken yeğlenen cevabın olasılığı düşebilir; ölçülmesi gereken şey ödül farkı değil, çıktının kendisi.
-
-**Kapasite bilgiyi korur, yönü korumaz.** 364 parametrede doğru fiil olasılığı üç tohumda 0,8287 ± 0,2847, 1.240 parametrede 0,9995 ± 0,0002; ama on iki koşunun üçünde yeğlenen cevap yine de başlangıcının altına indi.
-
-**Modelin içinden okumak bedava, dışarıdan ölçmek değil.** Aynı farkı örnekleyerek göstermek elli sekiz çekiliş ister.
-
-### Sırada ne var
-
-Üç makale boyunca bir Transformer'ı elle kurduk, eğittik ve asistanlaştırdık. Hepsi tek bir dizüstü bilgisayarda, saniyeler içinde koştu; bellek, bant genişliği ya da süre hiç sorun olmadı. Faz 12'nin bitirdiği yer tam olarak burası — ve bir sonraki fazın başladığı yer de. Aynı üç adımı 364 parametre yerine sekiz milyar parametreyle yapmak isteseydik, ilk çarpacağımız duvar hangisi olurdu: hesap mı, bellek mi, yoksa veriyi hesaba taşıyan yol mu?
+İkisi de izlemenin yerini tutmaz. Tercihin karşılanması cevabın iyileştiğini göstermediği için, eğitim boyunca kaybın yanında yeğlenen cevabın kendi olasılığına ve modelin gerçekten ürettiği cevaplara da bakmak gerekir.
 
 ## Kaynakça
 
-- Zhou, C., Liu, P., Xu, P., Iyer, S., Sun, J., Mao, Y., Ma, X., Efrat, A., Yu, P., Yu, L., Zhang, S., Ghosh, G., Lewis, M., Zettlemoyer, L. & Levy, O. (2023). *LIMA: Less Is More for Alignment*. Advances in Neural Information Processing Systems 36 (NeurIPS 2023). [Bağlantı](https://proceedings.neurips.cc/paper_files/paper/2023/hash/ac662d74829e4407ce1d126477f4a03a-Abstract-Conference.html)
 - Rafailov, R., Sharma, A., Mitchell, E., Ermon, S., Manning, C. D. & Finn, C. (2023). *Direct Preference Optimization: Your Language Model is Secretly a Reward Model*. Advances in Neural Information Processing Systems 36 (NeurIPS 2023). [Bağlantı](https://papers.nips.cc/paper_files/paper/2023/hash/a85b405ed65c6477a4fe8302b5e06ce7-Abstract-Conference.html)
-- Bradley, R. A. & Terry, M. E. (1952). *Rank Analysis of Incomplete Block Designs: I. The Method of Paired Comparisons*. Biometrika, 39(3/4), 324–345. [Bağlantı](https://doi.org/10.2307/2334029)
+- Razin, N., Malladi, S., Bhaskar, A., Chen, D., Arora, S. & Hanin, B. (2025). *Unintentional Unalignment: Likelihood Displacement in Direct Preference Optimization*. ICLR 2025. [Bağlantı](https://arxiv.org/abs/2410.08847)
 - Xu, S., Fu, W., Gao, J., Ye, W., Liu, W., Mei, Z., Wang, G., Yu, C. & Wu, Y. (2024). *Is DPO Superior to PPO for LLM Alignment? A Comprehensive Study*. ICML 2024, PMLR 235, s. 54983–54998. [Bağlantı](https://proceedings.mlr.press/v235/xu24h.html)
+- Tajwar, F., Singh, A., Sharma, A., Rafailov, R., Schneider, J., Xie, T., Ermon, S., Finn, C. & Kumar, A. (2024). *Preference Fine-Tuning of LLMs Should Leverage Suboptimal, On-Policy Data*. ICML 2024, PMLR 235, s. 47441–47474. [Bağlantı](https://proceedings.mlr.press/v235/tajwar24a.html)
 - Ivison, H., Wang, Y., Liu, J., Wu, Z., Pyatkin, V., Lambert, N., Smith, N. A., Choi, Y. & Hajishirzi, H. (2024). *Unpacking DPO and PPO: Disentangling Best Practices for Learning from Preference Feedback*. Advances in Neural Information Processing Systems 37 (NeurIPS 2024). [Bağlantı](https://papers.nips.cc/paper_files/paper/2024/hash/404df2480b6eef0486a1679e371894b0-Abstract-Conference.html)
-- Tajwar, F., Singh, A., Sharma, A., Rafailov, R., Schneider, J., Xie, T., Ermon, S., Finn, C. & Kumar, A. (2024). *Preference Fine-Tuning of LLMs Should Leverage Suboptimal, On-Policy Data*. ICML 2024. [Bağlantı](https://arxiv.org/abs/2404.14367)
+- Grattafiori, A. ve ark. (2024). *The Llama 3 Herd of Models*. Meta AI teknik raporu (hakemli değildir). [Bağlantı](https://arxiv.org/abs/2407.21783)

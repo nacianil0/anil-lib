@@ -1,39 +1,37 @@
-<svg viewBox="0 0 720 372" xmlns="http://www.w3.org/2000/svg">
-  <text x="16" y="26" font-size="14" text-anchor="start" fill="var(--text)">Bilginin yazıldığı üç ayrı yer</text>
-  <text x="16" y="48" font-size="13" text-anchor="start" fill="var(--text-faint)">aynı sözcük, üç farklı ömür</text>
-
-  <rect x="16" y="68" width="216" height="176" fill="var(--surface-muted)" stroke="var(--border)" stroke-width="1"/>
-  <text x="124" y="94" font-size="13" text-anchor="middle" fill="var(--text)">bağlam penceresi</text>
-  <rect x="36" y="110" width="176" height="26" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/>
-  <text x="124" y="128" font-size="13" text-anchor="middle" fill="var(--text-muted)">sistem istemi</text>
-  <rect x="36" y="142" width="176" height="26" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/>
-  <text x="124" y="160" font-size="13" text-anchor="middle" fill="var(--text-muted)">güncel tur</text>
-  <text x="124" y="192" font-size="13" text-anchor="middle" fill="var(--text-faint)">ömür: tek çağrı</text>
-  <text x="124" y="212" font-size="13" text-anchor="middle" fill="var(--text-faint)">bedel: her turda</text>
-  <text x="124" y="232" font-size="13" text-anchor="middle" fill="var(--text-faint)">token başına</text>
-
-  <rect x="252" y="68" width="216" height="176" fill="var(--surface-muted)" stroke="var(--border)" stroke-width="1"/>
-  <text x="360" y="94" font-size="13" text-anchor="middle" fill="var(--text)">anahtar-değer önbelleği</text>
-  <rect x="272" y="110" width="176" height="26" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/>
-  <text x="360" y="128" font-size="13" text-anchor="middle" fill="var(--text-muted)">anahtar vektörleri</text>
-  <rect x="272" y="142" width="176" height="26" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/>
-  <text x="360" y="160" font-size="13" text-anchor="middle" fill="var(--text-muted)">değer vektörleri</text>
-  <text x="360" y="192" font-size="13" text-anchor="middle" fill="var(--text-faint)">ömür: tek çalışma</text>
-  <text x="360" y="212" font-size="13" text-anchor="middle" fill="var(--text-faint)">amaç: aynı hesabı</text>
-  <text x="360" y="232" font-size="13" text-anchor="middle" fill="var(--text-faint)">tekrarlamamak</text>
-
-  <rect x="488" y="68" width="216" height="176" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
-  <text x="596" y="94" font-size="13" text-anchor="middle" fill="var(--text)">dış bellek deposu</text>
-  <rect x="508" y="110" width="176" height="26" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/>
-  <text x="596" y="128" font-size="13" text-anchor="middle" fill="var(--text-muted)">geçmiş oturum kaydı</text>
-  <rect x="508" y="142" width="176" height="26" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/>
-  <text x="596" y="160" font-size="13" text-anchor="middle" fill="var(--text-muted)">çıkarılmış olgular</text>
-  <text x="596" y="192" font-size="13" text-anchor="middle" fill="var(--text)">ömür: sınırsız</text>
-  <text x="596" y="212" font-size="13" text-anchor="middle" fill="var(--text)">bedel: her kullanımda</text>
-  <text x="596" y="232" font-size="13" text-anchor="middle" fill="var(--text)">bir getirme adımı</text>
-
-  <line x1="16" y1="272" x2="704" y2="272" stroke="var(--border)" stroke-width="1"/>
-  <text x="16" y="296" font-size="13" text-anchor="start" fill="var(--text-muted)">sohbet bittiğinde yalnızca en sağdaki katman hayatta kalır</text>
-  <text x="16" y="320" font-size="13" text-anchor="start" fill="var(--text-faint)">ortadaki katman hız içindir, bilgi taşımaz</text>
-  <text x="16" y="344" font-size="13" text-anchor="start" fill="var(--text-faint)">soldaki katman bedavaya okunur ama çağrı bitince gider</text>
+<svg viewBox="0 0 720 392" xmlns="http://www.w3.org/2000/svg">
+  <text x="16" y="26" font-size="14" text-anchor="start" fill="var(--text)">Bilginin durduğu üç yer ve aralarındaki yol</text>
+  <text x="360" y="58" font-size="13" text-anchor="middle" fill="var(--text)">1 · yazma: biten oturumdan kayıt</text>
+  <path d="M124 102 V70 H596 V94" fill="none" stroke="var(--accent)" stroke-width="1.5"/>
+  <polygon points="596,102 591,92 601,92" fill="var(--accent)"/>
+  <rect x="16" y="102" width="216" height="188" fill="var(--surface-muted)" stroke="var(--border)" stroke-width="1"/>
+  <text x="124" y="126" font-size="13" text-anchor="middle" fill="var(--text)">bağlam penceresi</text>
+  <rect x="36" y="138" width="176" height="26" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/>
+  <text x="124" y="156" font-size="13" text-anchor="middle" fill="var(--text-muted)">sistem istemi</text>
+  <rect x="36" y="170" width="176" height="26" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/>
+  <text x="124" y="188" font-size="13" text-anchor="middle" fill="var(--text-muted)">getirilen kayıtlar</text>
+  <rect x="36" y="202" width="176" height="26" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/>
+  <text x="124" y="220" font-size="13" text-anchor="middle" fill="var(--text-muted)">bu sohbet</text>
+  <text x="124" y="256" font-size="13" text-anchor="middle" fill="var(--text-muted)">3 · okuma burada olur</text>
+  <text x="124" y="276" font-size="13" text-anchor="middle" fill="var(--text-muted)">her çağrıda baştan okunur</text>
+  <rect x="252" y="102" width="216" height="188" fill="var(--surface-muted)" stroke="var(--border)" stroke-width="1"/>
+  <text x="360" y="126" font-size="13" text-anchor="middle" fill="var(--text)">anahtar-değer önbelleği</text>
+  <rect x="272" y="138" width="176" height="26" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/>
+  <text x="360" y="156" font-size="13" text-anchor="middle" fill="var(--text-muted)">anahtar vektörleri</text>
+  <rect x="272" y="170" width="176" height="26" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/>
+  <text x="360" y="188" font-size="13" text-anchor="middle" fill="var(--text-muted)">değer vektörleri</text>
+  <text x="360" y="256" font-size="13" text-anchor="middle" fill="var(--text-muted)">yalnız aynı metin</text>
+  <text x="360" y="276" font-size="13" text-anchor="middle" fill="var(--text-muted)">yeniden gelirse işe yarar</text>
+  <rect x="488" y="102" width="216" height="188" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
+  <text x="596" y="126" font-size="13" text-anchor="middle" fill="var(--text)">dış bellek deposu</text>
+  <rect x="508" y="138" width="176" height="26" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/>
+  <text x="596" y="156" font-size="13" text-anchor="middle" fill="var(--text-muted)">geçmiş oturum kaydı</text>
+  <rect x="508" y="170" width="176" height="26" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/>
+  <text x="596" y="188" font-size="13" text-anchor="middle" fill="var(--text-muted)">çıkarılmış olgular</text>
+  <text x="596" y="256" font-size="13" text-anchor="middle" fill="var(--text)">sohbet bitince de kalır</text>
+  <text x="596" y="276" font-size="13" text-anchor="middle" fill="var(--text)">bedeli: bulunması gerekir</text>
+  <path d="M596 290 V322 H124 V298" fill="none" stroke="var(--accent)" stroke-width="1.5"/>
+  <polygon points="124,290 119,300 129,300" fill="var(--accent)"/>
+  <text x="360" y="342" font-size="13" text-anchor="middle" fill="var(--text)">2 · getirme: soruya yakın birkaç kayıt</text>
+  <line x1="16" y1="356" x2="704" y2="356" stroke="var(--border)" stroke-width="1"/>
+  <text x="16" y="380" font-size="13" text-anchor="start" fill="var(--text-muted)">depodaki bilgi modele ancak pencereye girerse ulaşır</text>
 </svg>

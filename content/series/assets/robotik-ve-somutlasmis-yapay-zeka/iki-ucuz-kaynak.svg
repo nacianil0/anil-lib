@@ -1,39 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 372" role="img" aria-label="Üç sütunlu, beş satırlı bir tablo. Üstte başlık: iki ucuz kaynak, iki ayrı fatura. Sütunlar soru, benzetim ve başka gövdelerin verisi. Birinci satır neyi ucuzlatıyor: veriyi takvimden çıkarıp hesaba bağlıyor, kendi robotunu çalıştırmadan veri veriyor. İkinci satır neyi pahalılaştırıyor: aynı performans için üç yıl yerine yüz yıllık benzetilmiş deneyim, karışımı taşıyacak kapasite. Üçüncü satır vurguludur, ödendiğinde ne oluyor: gerçek robotta ortanca 13 arka arkaya döndürme, verisi az alanlarda ortalama yüzde elli daha yüksek başarı. Dördüncü satır ödenmediğinde ne oluyor: rastgeleleştirme olmadan ortanca 0, fizik sabitken 2; küçük modelde verisi bol alanda 92'den 73'e düşüş. Beşinci satır kalan sınır: dağılımın dışında kırılgan, aydınlatma değişince algı bozuluyor ve çarpışma sonrası toparlanma öğretilmemiş; kapasite büyütülünce 91'e dönüyor. En altta bir kayıt: benzetim sütunu OpenAI ekibinin ve Kaufmann ve arkadaşlarının, gövde sütunu O'Neill ve arkadaşlarının ölçümleridir.">
-  <text x="20" y="28" font-size="13" fill="var(--text)">İki ucuz kaynak, iki ayrı fatura</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 376" role="img" aria-label="Simülasyon ile başka robotların verisini beş soruyla karşılaştıran tablo. Neyi ucuzlatıyor: insan saati yerine hesap gücü; kendi robotunu meşgul etmiyor. Bedeli: 3 yıl yerine 100 yıllık deneyim; karışımı taşıyacak büyük model. Ödenince: gerçek elde ortanca 13 döndürme; başka robotun işinde yüzde 27&#x27;den 76&#x27;ya. Ödenmezse: ortanca 0, fizik sabitse 2; verisi bol robotta 92&#x27;den 73&#x27;e. Kalan fark: simülasyonda 50, gerçekte 13; aynı sayı her robotta başka hareket. Alttaki kutu yüz yılın takvimde ne kadar sürdüğünü yazıyor: yüz yıllık deneyim 50 saatte, üç yıllık deneyim 1,5 saatte, 6.144 işlemci çekirdeğinin aynı anda deneme üretmesiyle.">
+  <text x="20" y="28" font-size="13" fill="var(--text)">İki kaynak, iki ayrı bedel</text>
   <line x1="20" y1="42" x2="720" y2="42" stroke="var(--border)" />
-
   <text x="24" y="64" font-size="13" font-weight="bold" fill="var(--text-muted)">soru</text>
-  <text x="270" y="64" font-size="13" font-weight="bold" fill="var(--accent)">benzetim</text>
-  <text x="500" y="64" font-size="13" font-weight="bold" fill="var(--cool)">başka gövdelerin verisi</text>
+  <text x="200" y="64" font-size="13" font-weight="bold" fill="var(--accent)">simülasyon</text>
+  <text x="470" y="64" font-size="13" font-weight="bold" fill="var(--cool)">başka robotların verisi</text>
   <line x1="20" y1="74" x2="720" y2="74" stroke="var(--border)" />
-
   <text x="24" y="98" font-size="13" fill="var(--text)">neyi ucuzlatıyor</text>
-  <text x="270" y="98" font-size="13" fill="var(--text)">takvimi hesaba çeviriyor</text>
-  <text x="500" y="98" font-size="13" fill="var(--text)">kendi robotunu meşgul etmiyor</text>
-
-  <text x="24" y="124" font-size="13" fill="var(--text)">neyi pahalılaştırıyor</text>
-  <text x="270" y="124" font-size="13" fill="var(--text)">3 yıl yerine 100 yıl</text>
-  <text x="500" y="124" font-size="13" fill="var(--text)">karışımı taşıyacak kapasite</text>
-
-  <text x="24" y="152" font-size="13" font-weight="bold" fill="var(--text)">ödendiğinde</text>
-  <text x="270" y="152" font-size="13" font-weight="bold" fill="var(--accent)">ortanca 13 döndürme</text>
-  <text x="500" y="152" font-size="13" font-weight="bold" fill="var(--cool)">verisi azda %50 artış</text>
-
-  <text x="24" y="178" font-size="13" fill="var(--text)">ödenmediğinde</text>
-  <text x="270" y="178" font-size="13" fill="var(--text)">ortanca 0; fizik sabitse 2</text>
-  <text x="500" y="178" font-size="13" fill="var(--text)">verisi bolda 92'den 73'e</text>
-
-  <text x="24" y="204" font-size="13" fill="var(--text)">kalan sınır</text>
-  <text x="270" y="204" font-size="13" fill="var(--text)">dağılımın dışında kırılgan</text>
-  <text x="500" y="204" font-size="13" fill="var(--text)">kapasite artınca 91'e döner</text>
-
-  <line x1="20" y1="220" x2="720" y2="220" stroke="var(--border)" />
-
-  <rect x="20" y="234" width="700" height="82" fill="var(--surface-muted)" stroke="var(--border)" />
-  <text x="34" y="258" font-size="13" font-weight="bold" fill="var(--text)">Kırılganlığın ölçülmüş hâli</text>
-  <text x="34" y="280" font-size="13" fill="var(--text)">Benzetimde eğitilip gerçek pistte düzeltilen yarış politikası şampiyonları</text>
-  <text x="34" y="300" font-size="13" fill="var(--text)">yeniyor; aydınlatma değişirse algısı bozuluyor, çarpışmadan sonrası yok.</text>
-
-  <text x="20" y="340" font-size="13" fill="var(--text-faint)">Benzetim sütunu OpenAI ekibinin ve Kaufmann ve ark.'nın,</text>
-  <text x="20" y="358" font-size="13" fill="var(--text-faint)">gövde sütunu O'Neill ve ark.'nın ölçümleridir.</text>
+  <text x="200" y="98" font-size="13" fill="var(--text)">insan saati yerine hesap gücü</text>
+  <text x="470" y="98" font-size="13" fill="var(--text)">kendi robotunu meşgul etmiyor</text>
+  <text x="24" y="125" font-size="13" fill="var(--text)">bedeli</text>
+  <text x="200" y="125" font-size="13" fill="var(--text)">3 yıl yerine 100 yıllık deneyim</text>
+  <text x="470" y="125" font-size="13" fill="var(--text)">karışımı taşıyacak büyük model</text>
+  <text x="24" y="152" font-size="13" font-weight="bold" fill="var(--text)">ödenince</text>
+  <text x="200" y="152" font-size="13" font-weight="bold" fill="var(--accent)">gerçek elde ortanca 13 döndürme</text>
+  <text x="470" y="152" font-size="13" font-weight="bold" fill="var(--cool)">başka robotun işi: %27'den %76'ya</text>
+  <text x="24" y="179" font-size="13" fill="var(--text)">ödenmezse</text>
+  <text x="200" y="179" font-size="13" fill="var(--text)">ortanca 0; fizik sabitse 2</text>
+  <text x="470" y="179" font-size="13" fill="var(--text)">verisi bol robotta 92'den 73'e</text>
+  <text x="24" y="206" font-size="13" fill="var(--text)">kalan fark</text>
+  <text x="200" y="206" font-size="13" fill="var(--text)">simülasyonda 50, gerçekte 13</text>
+  <text x="470" y="206" font-size="13" fill="var(--text)">aynı sayı, başka hareket</text>
+  <line x1="20" y1="222" x2="720" y2="222" stroke="var(--border)" />
+  <rect x="20" y="236" width="700" height="82" fill="var(--surface-muted)" stroke="var(--border)" />
+  <text x="34" y="260" font-size="13" font-weight="bold" fill="var(--text)">Yüz yıl takvimde ne kadar sürdü?</text>
+  <text x="34" y="282" font-size="13" fill="var(--text)">Yüz yıllık deneyim 50 saatte, üç yıllık deneyim 1,5 saatte üretildi:</text>
+  <text x="34" y="302" font-size="13" fill="var(--text)">6.144 işlemci çekirdeği aynı anda deneme yapıyordu.</text>
+  <text x="20" y="342" font-size="13" fill="var(--text-faint)">Simülasyon sütunu OpenAI ekibinin robot el çalışmasından,</text>
+  <text x="20" y="360" font-size="13" fill="var(--text-faint)">öteki sütun Open X-Embodiment makalesinden.</text>
 </svg>

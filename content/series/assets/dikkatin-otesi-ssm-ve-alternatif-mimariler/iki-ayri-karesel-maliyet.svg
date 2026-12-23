@@ -1,25 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 358" role="img" aria-label="İki bölmeli tablo ve altında aile eşleştirmesi. Üst bölme eğitim ve ön dolum: bütün dizi bir kerede işlenir, hesap uzunluğun karesiyle büyür, bellek ise tabloyu hiç yazmadan çalışan tam dikkat algoritmasıyla doğrusallaştırılmıştır ve o algoritma yaklaşık değil tam sonuç verir. Alt bölme üretim: her yeni token için önbellekteki bütün anahtar ve değerler okunur, token başına maliyet uzunlukla doğrusal büyür ve önbelleğin belleği de uzunlukla doğrusal büyür. Altta üç aile ve hedefleri: seyrek dikkat ikili sayısını azaltır ve eğitim tarafını hedefler; doğrusal dikkat toplamı biriktirilebilir hâle getirip modeli matris durumlu bir yinelemeye çevirir ve iki tarafı birden hedefler; durum uzayı modelleri sabit boyutlu bir durum tutar ve üretim tarafını hedefler. En altta bir uyarı: işlem sayısını azaltmak duvar saatini azaltmaya yetmez, çünkü darboğaz çoğu zaman bellek erişimidir.">
-  <rect x="20" y="20" width="680" height="76" fill="var(--surface-muted)" />
-  <text x="30" y="42" font-size="13" font-weight="bold" fill="var(--text)">eğitim ve ön dolum</text>
-  <text x="30" y="64" font-size="13" fill="var(--text)">bütün dizi bir kerede işlenir → hesap uzunluğun karesiyle büyür.</text>
-  <text x="30" y="84" font-size="13" fill="var(--text)">Bellek doğrusallaştırıldı: tabloyu yazmayan, yaklaşık değil tam algoritma.</text>
-
-  <rect x="20" y="106" width="680" height="76" fill="var(--bg)" stroke="var(--border)" />
-  <text x="30" y="128" font-size="13" font-weight="bold" fill="var(--text)">üretim</text>
-  <text x="30" y="150" font-size="13" fill="var(--text)">her yeni token önbellekteki bütün anahtar ve değerleri okur.</text>
-  <text x="30" y="170" font-size="13" fill="var(--text)">Token başına maliyet ve önbelleğin belleği uzunlukla doğrusal büyür.</text>
-
-  <line x1="20" y1="196" x2="700" y2="196" stroke="var(--border)" />
-  <text x="30" y="220" font-size="13" font-weight="bold" fill="var(--text)">hangi aile neyi hedefliyor</text>
-
-  <text x="30" y="244" font-size="13" fill="var(--text)">seyrek dikkat</text>
-  <text x="250" y="244" font-size="13" fill="var(--text-muted)">ikili sayısını azaltır → eğitim tarafı</text>
-  <text x="30" y="268" font-size="13" fill="var(--text)">doğrusal dikkat</text>
-  <text x="250" y="268" font-size="13" fill="var(--text-muted)">toplamı biriktirir, matris durumlu</text>
-  <text x="250" y="286" font-size="13" fill="var(--text-muted)">yinelemeye çevirir → iki taraf birden</text>
-  <text x="30" y="310" font-size="13" fill="var(--text)">durum uzayı modelleri</text>
-  <text x="250" y="310" font-size="13" fill="var(--text-muted)">sabit boyutlu durum → üretim tarafı</text>
-
-  <line x1="20" y1="326" x2="700" y2="326" stroke="var(--border)" />
-  <text x="20" y="344" font-size="13" fill="var(--accent)">Uyarı: işlem sayısını azaltmak duvar saatini azaltmaz; darboğaz bellek erişimidir.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 408" role="img" aria-label="Üstte iki bölme. Eğitim ve ön dolum: 1.000 token için 500.500 puan, hepsi tek seferde ve paralel; puan tablosu ana belleğe yazılmadan da tam sonuç hesaplanabilir. Üretim: aynı 500.500 karşılaştırma token token yapılır; okunan geçmiş bellekte durur ve her token'la büyür. Altta üç sütunlu tablo: yöntem, ne saklanır, her yeni token neye bakar. Tam dikkat: hepsi, hepsi. Seyrek dikkat, pencere: son w token, son w token. Seyrek dikkat, içeriğe göre: hepsi, hepsine ucuzca ve seçilene tam. Doğrusal dikkat ve durum uzayı: boyu sabit durum, yalnız o durum. En altta uyarı: kısa dizide işlem sayısını azaltmak süreyi azaltmaya yetmez; darboğaz çoğu zaman bellek erişimidir.">
+  <rect x="20" y="16" width="680" height="76" fill="var(--surface-muted)" />
+  <text x="30" y="38" font-size="13" font-weight="bold" fill="var(--text)">eğitim ve ön dolum</text>
+  <text x="30" y="60" font-size="13" fill="var(--text)">1.000 token için 500.500 puan, hepsi tek seferde ve paralel.</text>
+  <text x="30" y="80" font-size="13" fill="var(--text)">Puan tablosu ana belleğe yazılmadan da tam sonuç hesaplanabilir.</text>
+  <rect x="20" y="102" width="680" height="76" fill="var(--bg)" stroke="var(--border)" />
+  <text x="30" y="124" font-size="13" font-weight="bold" fill="var(--text)">üretim</text>
+  <text x="30" y="146" font-size="13" fill="var(--text)">Aynı 500.500 karşılaştırma token token yapılır.</text>
+  <text x="30" y="166" font-size="13" fill="var(--text)">Okunan geçmiş bellekte durur ve her token'la büyür.</text>
+  <text x="30" y="210" font-size="13" font-weight="bold" fill="var(--text)">yöntem</text>
+  <text x="290" y="210" font-size="13" font-weight="bold" fill="var(--text)">ne saklanır</text>
+  <text x="480" y="210" font-size="13" font-weight="bold" fill="var(--text)">her yeni token neye bakar</text>
+  <line x1="20" y1="220" x2="700" y2="220" stroke="var(--border)" />
+  <rect x="20" y="226" width="680" height="30" fill="var(--surface-muted)" />
+  <text x="30" y="246" font-size="13" fill="var(--text)">tam dikkat</text>
+  <text x="290" y="246" font-size="13" fill="var(--accent)">hepsi</text>
+  <text x="480" y="246" font-size="13" fill="var(--accent)">hepsi</text>
+  <text x="30" y="276" font-size="13" fill="var(--text)">seyrek dikkat: pencere</text>
+  <text x="290" y="276" font-size="13" fill="var(--cool)">son w token</text>
+  <text x="480" y="276" font-size="13" fill="var(--cool)">son w token</text>
+  <rect x="20" y="286" width="680" height="30" fill="var(--surface-muted)" />
+  <text x="30" y="306" font-size="13" fill="var(--text)">seyrek dikkat: içeriğe göre</text>
+  <text x="290" y="306" font-size="13" fill="var(--accent)">hepsi</text>
+  <text x="480" y="306" font-size="13" fill="var(--cool)">hepsine ucuzca, seçilene tam</text>
+  <text x="30" y="336" font-size="13" fill="var(--text)">doğrusal dikkat, durum uzayı</text>
+  <text x="290" y="336" font-size="13" fill="var(--cool)">boyu sabit durum</text>
+  <text x="480" y="336" font-size="13" fill="var(--cool)">yalnız o durum</text>
+  <line x1="20" y1="356" x2="700" y2="356" stroke="var(--border)" />
+  <text x="20" y="378" font-size="13" fill="var(--text)">Kısa dizide işlem sayısını azaltmak süreyi azaltmaya yetmez; darboğaz çoğu zaman</text>
+  <text x="20" y="396" font-size="13" fill="var(--text)">bellek erişimidir.</text>
 </svg>

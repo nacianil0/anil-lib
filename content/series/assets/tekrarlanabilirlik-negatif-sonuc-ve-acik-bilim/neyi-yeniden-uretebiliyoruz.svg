@@ -1,41 +1,50 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 432" role="img" aria-label="İki sütunlu bir liste ve altında iki kutu. Üstte başlık: yeniden üretimi ne öngörüyor, ne öngörmüyor. Sol sütunda öngören özellikler sıralıdır: metnin okunabilirliği, sözde kodun varlığı, hiperparametrelerin yazılmış olması, algoritmanın zorluğu, bildirinin kuram ile deney arasındaki ağırlığı, gereken hesap düzeyi ve yazarların e-postaya cevap vermesi. Sağ sütunda öngörmeyen özellikler sıralıdır: yayın yılı, ilk deneme yılı, mecra türü, ek bölümün varlığı, bildirinin göz korkutucu görünmesi, oyuncak örnek problem kullanılması ve kullanılan hesabın bildirilmiş olması. Birinci kutuda genel sonuç durur: 255 bildirinin 162'si, yani yüzde 63,5'i bağımsız olarak yeniden üretilebildi, 93'ü üretilemedi. İkinci kutu vurguludur ve bir sınırı taşır: küme düzeyinde hesap gerektiren hiçbir bildiri yeniden üretilemedi, oysa yalnızca bir grafik işlemcisi gerektirenlerin oranı ortalamanın üstünde. En altta bir kayıt: liste Raff'ın anlamlılık testi tablosundan alınmıştır ve yazarın kendi yeniden kurma denemelerine dayanır.">
-  <text x="20" y="30" font-size="13" fill="var(--text)">Yeniden üretimi ne öngörüyor, ne öngörmüyor</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 562" role="img" aria-label="Yatay çubuklar, her satırda kurulan bildirilerin oranı; kesikli çizgi ortalamayı, yüzde 63,5'i gösterir. Metnin kaç kez okunduğu: bir okuma 45'te 45, iki üç okuma 78'de 70, dört beş okuma 57'de 33, altı ve üstü 75'te 14. Hiperparametreler: yazılmış 192'de 138, yazılmamış 55'te 21. Sözde kod: hiç yok 79'da 58, yalnız kaba adımlar 57'de 23, ayrıntılı adımlar 102'de 67, koda yakın 17'de 14. Yazara sorulunca: cevap geldi 26'da 22, cevap gelmedi 24'te 1. Alttaki kutuda ilişkili çıkmayanlar: yayın yılı, yayının türü, yayımlandığı yer, ek bölümün bulunması. En altta kayıt: sayılar Raff 2019'un ek tablolarından; birlikte görülme gösterir, neden göstermez.">
+  <text x="20" y="30" font-size="13" fill="var(--text)">Kurulan bildirilerin oranı, özelliğe göre</text>
   <line x1="20" y1="44" x2="700" y2="44" stroke="var(--border)" />
-
-  <text x="24" y="66" font-size="13" font-weight="bold" fill="var(--accent)">öngörüyor</text>
-  <text x="380" y="66" font-size="13" font-weight="bold" fill="var(--text-muted)">öngörmüyor</text>
-  <line x1="20" y1="76" x2="700" y2="76" stroke="var(--border)" />
-
-  <text x="24" y="100" font-size="13" fill="var(--text)">metnin okunabilirliği</text>
-  <text x="380" y="100" font-size="13" fill="var(--text-muted)">yayın yılı</text>
-
-  <text x="24" y="124" font-size="13" fill="var(--text)">sözde kodun varlığı</text>
-  <text x="380" y="124" font-size="13" fill="var(--text-muted)">ilk deneme yılı</text>
-
-  <text x="24" y="148" font-size="13" fill="var(--text)">hiperparametrelerin yazılması</text>
-  <text x="380" y="148" font-size="13" fill="var(--text-muted)">mecra türü</text>
-
-  <text x="24" y="172" font-size="13" fill="var(--text)">algoritmanın zorluğu</text>
-  <text x="380" y="172" font-size="13" fill="var(--text-muted)">ek bölümün varlığı</text>
-
-  <text x="24" y="196" font-size="13" fill="var(--text)">kuram ile deney ağırlığı</text>
-  <text x="380" y="196" font-size="13" fill="var(--text-muted)">göz korkutucu görünmek</text>
-
-  <text x="24" y="220" font-size="13" fill="var(--text)">gereken hesap düzeyi</text>
-  <text x="380" y="220" font-size="13" fill="var(--text-muted)">oyuncak örnek problem</text>
-
-  <text x="24" y="244" font-size="13" fill="var(--text)">yazarların e-postaya cevap vermesi</text>
-  <text x="380" y="244" font-size="13" fill="var(--text-muted)">hesabın bildirilmiş olması</text>
-
-  <line x1="20" y1="260" x2="700" y2="260" stroke="var(--border)" />
-
-  <rect x="20" y="270" width="680" height="56" fill="var(--surface-muted)" stroke="var(--border)" />
-  <text x="34" y="294" font-size="13" fill="var(--text)">255 bildirinin 162'si — yüzde 63,5'i — yazarın kodu okunmadan,</text>
-  <text x="34" y="314" font-size="13" fill="var(--text)">yalnızca metne bakılarak yeniden üretilebildi; 93'ü üretilemedi.</text>
-
-  <rect x="20" y="336" width="680" height="56" fill="var(--surface)" stroke="var(--accent-soft)" />
-  <text x="34" y="360" font-size="13" fill="var(--accent)">Küme düzeyinde hesap gerektiren hiçbir bildiri yeniden üretilemedi;</text>
-  <text x="34" y="380" font-size="13" fill="var(--accent)">yalnızca bir grafik işlemcisi isteyenlerin oranı ise ortalamanın üstünde.</text>
-
-  <text x="20" y="416" font-size="13" fill="var(--text-faint)">Liste Raff'ın anlamlılık tablosundan; yazarın kendi yeniden kurma denemelerine dayanır.</text>
+  <text x="24" y="68" font-size="13" font-weight="bold" fill="var(--text)">Metin kaç kez okundu</text>
+  <text x="40" y="90" font-size="13" fill="var(--text-muted)">bir okuma</text>
+  <rect x="290" y="79" width="300.0" height="14" fill="var(--text-faint)" />
+  <text x="604" y="90" font-size="13" fill="var(--text)">%100  (45/45)</text>
+  <text x="40" y="112" font-size="13" fill="var(--text-muted)">iki üç okuma</text>
+  <rect x="290" y="101" width="269.2" height="14" fill="var(--text-faint)" />
+  <text x="604" y="112" font-size="13" fill="var(--text)">%90  (70/78)</text>
+  <text x="40" y="134" font-size="13" fill="var(--text-muted)">dört beş okuma</text>
+  <rect x="290" y="123" width="173.7" height="14" fill="var(--text-faint)" />
+  <text x="604" y="134" font-size="13" fill="var(--text)">%58  (33/57)</text>
+  <text x="40" y="156" font-size="13" fill="var(--text-muted)">altı ve üstü</text>
+  <rect x="290" y="145" width="56.0" height="14" fill="var(--text-faint)" />
+  <text x="604" y="156" font-size="13" fill="var(--text)">%19  (14/75)</text>
+  <text x="24" y="186" font-size="13" font-weight="bold" fill="var(--text)">Hiperparametreler</text>
+  <text x="40" y="208" font-size="13" fill="var(--text-muted)">yazılmış</text>
+  <rect x="290" y="197" width="215.6" height="14" fill="var(--accent)" />
+  <text x="604" y="208" font-size="13" font-weight="bold" fill="var(--accent)">%72  (138/192)</text>
+  <text x="40" y="230" font-size="13" fill="var(--text-muted)">yazılmamış</text>
+  <rect x="290" y="219" width="114.5" height="14" fill="var(--accent)" />
+  <text x="604" y="230" font-size="13" font-weight="bold" fill="var(--accent)">%38  (21/55)</text>
+  <text x="24" y="260" font-size="13" font-weight="bold" fill="var(--text)">Sözde kod</text>
+  <text x="40" y="282" font-size="13" fill="var(--text-muted)">hiç yok</text>
+  <rect x="290" y="271" width="220.3" height="14" fill="var(--text-faint)" />
+  <text x="604" y="282" font-size="13" fill="var(--text)">%73  (58/79)</text>
+  <text x="40" y="304" font-size="13" fill="var(--text-muted)">yalnız kaba adımlar</text>
+  <rect x="290" y="293" width="121.1" height="14" fill="var(--text-faint)" />
+  <text x="604" y="304" font-size="13" fill="var(--text)">%40  (23/57)</text>
+  <text x="40" y="326" font-size="13" fill="var(--text-muted)">ayrıntılı adımlar</text>
+  <rect x="290" y="315" width="197.1" height="14" fill="var(--text-faint)" />
+  <text x="604" y="326" font-size="13" fill="var(--text)">%66  (67/102)</text>
+  <text x="40" y="348" font-size="13" fill="var(--text-muted)">koda yakın</text>
+  <rect x="290" y="337" width="247.1" height="14" fill="var(--text-faint)" />
+  <text x="604" y="348" font-size="13" fill="var(--text)">%82  (14/17)</text>
+  <text x="24" y="378" font-size="13" font-weight="bold" fill="var(--text)">Yazara sorulunca</text>
+  <text x="40" y="400" font-size="13" fill="var(--text-muted)">cevap geldi</text>
+  <rect x="290" y="389" width="253.8" height="14" fill="var(--text-faint)" />
+  <text x="604" y="400" font-size="13" fill="var(--text)">%85  (22/26)</text>
+  <text x="40" y="422" font-size="13" fill="var(--text-muted)">cevap gelmedi</text>
+  <rect x="290" y="411" width="12.5" height="14" fill="var(--text-faint)" />
+  <text x="604" y="422" font-size="13" fill="var(--text)">%4  (1/24)</text>
+  <line x1="480.6" y1="62" x2="480.6" y2="434" stroke="var(--text)" stroke-dasharray="4 4" />
+  <text x="480.6" y="452" font-size="13" text-anchor="middle" fill="var(--text)">ortalama %63,5</text>
+  <rect x="20" y="466" width="680" height="56" fill="var(--surface-muted)" stroke="var(--border)" />
+  <text x="34" y="490" font-size="13" fill="var(--text)">İlişkili çıkmayanlar: yayın yılı, yayının türü, yayımlandığı yer,</text>
+  <text x="34" y="510" font-size="13" fill="var(--text)">ek bölümün bulunması.</text>
+  <text x="20" y="546" font-size="13" fill="var(--text-faint)">Raff 2019, ek tablolar. Birlikte görülmeyi gösterir, nedeni göstermez.</text>
 </svg>

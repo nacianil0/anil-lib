@@ -1,26 +1,24 @@
-<svg viewBox="0 0 720 310" xmlns="http://www.w3.org/2000/svg">
-  <text x="16" y="26" font-size="14" text-anchor="start" fill="var(--text)">İlk dört token atılınca ne oluyor</text>
-
-  <text x="590" y="48" font-size="13" text-anchor="start" fill="var(--text-faint)">perplexity</text>
-
-  <text x="16" y="62" font-size="13" text-anchor="start" fill="var(--text-muted)">önbellekte yalnızca son 1024 token</text>
-  <rect x="16" y="70" width="560" height="24" fill="none" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 4"/>
-  <rect x="536" y="70" width="40" height="24" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
-  <text x="590" y="88" font-size="13" text-anchor="start" fill="var(--text)">5158,07</text>
-
-  <text x="16" y="122" font-size="13" text-anchor="start" fill="var(--text-muted)">ilk dört token korunuyor + son 1020 token</text>
-  <rect x="16" y="130" width="560" height="24" fill="none" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 4"/>
-  <rect x="16" y="130" width="10" height="24" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
-  <rect x="536" y="130" width="40" height="24" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
-  <text x="590" y="148" font-size="13" text-anchor="start" fill="var(--accent)">5,40</text>
-
-  <text x="16" y="182" font-size="13" text-anchor="start" fill="var(--text-muted)">ilk dört token yerine dört satır sonu + son 1020</text>
-  <rect x="16" y="190" width="560" height="24" fill="none" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 4"/>
-  <rect x="16" y="190" width="10" height="24" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="1"/>
-  <rect x="536" y="190" width="40" height="24" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
-  <text x="590" y="208" font-size="13" text-anchor="start" fill="var(--cool)">5,60</text>
-
-  <text x="16" y="250" font-size="13" text-anchor="start" fill="var(--text-muted)">şeritler 65.000 token'lık bir kitabı temsil eder; dolu bölgeler önbellekte tutulanlardır</text>
-  <text x="16" y="274" font-size="13" text-anchor="start" fill="var(--text-muted)">kurtaran şey ilk token'ların anlamı değil, o konumların dolu olması</text>
-  <text x="16" y="298" font-size="13" text-anchor="start" fill="var(--text-faint)">ölçüm 13 milyar parametreli Llama 2 ile yapıldı; düşük perplexity iyidir</text>
+<svg viewBox="0 0 640 372" xmlns="http://www.w3.org/2000/svg">
+  <text x="16" y="26" font-size="17" text-anchor="start" fill="var(--text)">Aynı pencere, dört ayrı önbellek düzeni</text>
+  <text x="624" y="52" font-size="14" text-anchor="end" fill="var(--text-faint)">perplexity</text>
+  <text x="16" y="66" font-size="16" text-anchor="start" fill="var(--text-muted)">son 1.024 token, her adımda baştan hesaplanıyor</text>
+  <rect x="16" y="76" width="520" height="26" fill="none" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 4"/>
+  <rect x="492" y="76" width="44" height="26" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="1"/>
+  <text x="624" y="96" font-size="17" text-anchor="end" fill="var(--cool)">5,43</text>
+  <text x="16" y="132" font-size="16" text-anchor="start" fill="var(--text-muted)">yalnız son 1.024 kayıt duruyor</text>
+  <rect x="16" y="142" width="520" height="26" fill="none" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 4"/>
+  <rect x="492" y="142" width="44" height="26" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
+  <text x="624" y="162" font-size="17" text-anchor="end" fill="var(--text)">5.158,07</text>
+  <text x="16" y="198" font-size="16" text-anchor="start" fill="var(--text-muted)">ilk 4 kayıt + son 1.020 kayıt</text>
+  <rect x="16" y="208" width="520" height="26" fill="none" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 4"/>
+  <rect x="16" y="208" width="12" height="26" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
+  <rect x="492" y="208" width="44" height="26" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
+  <text x="624" y="228" font-size="17" text-anchor="end" fill="var(--accent)">5,40</text>
+  <text x="16" y="264" font-size="16" text-anchor="start" fill="var(--text-muted)">ilk 4 yerine 4 satır sonu + son 1.020 kayıt</text>
+  <rect x="16" y="274" width="520" height="26" fill="none" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 4"/>
+  <rect x="16" y="274" width="12" height="26" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="1"/>
+  <rect x="492" y="274" width="44" height="26" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
+  <text x="624" y="294" font-size="17" text-anchor="end" fill="var(--accent)">5,60</text>
+  <text x="16" y="334" font-size="15" text-anchor="start" fill="var(--text-faint)">şerit 65.000 token'lık bir kitap; dolu yerler modelin kullandığı kısım</text>
+  <text x="16" y="356" font-size="15" text-anchor="start" fill="var(--text-faint)">13 milyar parametreli Llama 2; düşük perplexity iyidir</text>
 </svg>

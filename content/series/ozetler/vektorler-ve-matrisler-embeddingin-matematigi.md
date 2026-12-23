@@ -1,0 +1,18 @@
+---
+article_id: "article_db2ab73f-494b-438c-abe1-a116931e1cf8"
+slug: "vektorler-ve-matrisler-embeddingin-matematigi"
+source_hash: sha256:6a8e782ca0d7d5d2c874bf72d4b79bfa0557c63bca1061d0faa594c94ed4fda4
+approved_at: 2026-12-24
+explains: ["matris", "kosinüs benzerliği", "nokta çarpım"]
+relies_on: ["token", "vektör", "embedding", "eğitim", "model"]
+---
+
+Embedding'leri birbirinden çıkarabilmek yalnız hesabın yapılabildiğini gösterir; çıkan farka anlamı eğitim verir. Kral, erkek ve kadın üçer sayılık listeler olsun. Kral − erkek de böyle bir listedir, yani uzayda bir ok; onu kadına ekleyince bir noktaya varırsın ve sorudaki üç kelime dışında ona en yakın olanı ararsın. Token'ların sıra numaraları da çıkarılabilir, ama o fark bir şey anlatmaz: numaraları baştan dağıtıp her token'ı yine kendi vektörüne bağlasan model aynı tahminleri verir.
+
+Embedding'in içindeki sayıları ise eğitim, kelimenin yanında nelerin geçtiğine göre ayarlar. Kelime vektörü üreten word2vec her kelime için iki vektör tutar: biri kelimenin kendisi, öbürü başka kelimelerin yanında geçtiği durum için. Birinin kendi vektörü ile ötekinin komşu vektörünün bileşenleri eşleştirilip çarpılır ve toplanır; **nokta çarpım** denen bu sayının, iki kelime birlikte geçmeye ne kadar yatkınsa o kadar büyük çıkması istenir. Nokta çarpım farkın üzerine dağılır; taht komşu vektörüyle girince (kral − erkek) · taht, kral · taht eksi erkek · taht eder. Fark bu yüzden iki kelimenin hangi kelimelerin yanında ayrıştığını taşır. Kraliçe de kadından aynı yerlerde ve aynı ölçüde ayrışıyorsa iki farkın bütün komşularla çarpımı aynı çıkar. Komşular yeterince çeşitliyse bunu ancak aynı ok sağlar; onu kadına ekleyince kraliçeye varman bundandır. Ayrışma bu kadar düzenli değilse hesap yapılır, ama bir şey söylemez.
+
+Toplama ve çıkarma, "en yakın"ın ne demek olduğunu belirlemez; onu seçtiğin ölçü belirler. a = (3; 4) vektörüne b = (10; 0) mı daha benzer, c = (2; 2) mi? Nokta çarpım 30'a 14 ile b'yi seçer, çünkü b uzundur. Kosinüs benzerliği nokta çarpımı iki vektörün uzunluğuna böler, geriye yalnız aradaki açı kalır; 0,990'a 0,600 ile c'yi seçer, çünkü c kısa olsa da neredeyse a'nın yönüne bakar. Hangisini kullanacağını modelin eğitimi belirler: yalnız nokta çarpımı tutturmaya çalışan bir eğitim, kosinüsün kaç çıktığını denetlemez. Bütün vektörlerin uzunluğu 1 ise iki ölçü aynı sayıya iner, seçim önemini yitirir.
+
+Çıkan skor da tek başına okunmaz. Rastgele iki kelimenin kosinüsü word2vec'te ortalama 0,13, GPT-2'nin son katmanında 0,885'tir; orada 0,9 sıradan bir skordur. Sonuçları yalnız sıralıyorsan bu yükseklik tek başına zarar vermez. "0,8'in üstü benzerdir" diyeceksen önce rastgele çiftlerin kaç aldığına bak. Birkaç boyutun sayıları ötekilerden kat kat büyükse sıra da bozulur: (180; 1) ile (180; −1) ikinci boyutta zıttır, kosinüsleri yine 0,9999 çıkar. Skordan sabit bir sayı çıkarmak bunu düzeltmez; önce her boyutun ortalamasını çıkarıp yayılımları eşitlemek, skoru sonra hesaplamak gerekir.
+
+Embedding tablosunun bütünü bir **matristir**, yani bir dönüşümün yazılı hâli: her sütunu, eksenlerden biri boyunca atılan bir birimlik adımın nereye gittiğini söyler. Girdinin sayıları sütunların karışım ağırlıklarıdır. Her token'ın vektörü bir sütuna yazılırsa bir token'ı okumak da böyle bir çarpımdır: o token'ın ağırlığı 1, ötekilerinki 0'dır, karışımdan onun sütunu çıkar. Word2vec'in iki tablosu birbiriyle çarpılınca da her kelime çifti için bir nokta çarpım taşıyan dev bir tablo çıkar. Eğitim iki küçük tabloyu, bu sayılar çiftin rastlantıyla beklenenden ne kadar sık birlikte geçtiğini ölçsün diye ayarlar. Vektörler az sayı taşıyorsa bunu ancak yaklaşık başarır.

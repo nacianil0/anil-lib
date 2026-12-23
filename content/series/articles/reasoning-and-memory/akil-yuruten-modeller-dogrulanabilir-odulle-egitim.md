@@ -5,36 +5,32 @@ slug: akil-yuruten-modeller-dogrulanabilir-odulle-egitim
 category: reasoning-and-memory
 level: intermediate
 reading_order: 34
-summary: "Post-training haritasının dördüncü durağını açar: doğru cevabın makineyle denetlenebildiği alanlarda ödülü insan yargısı yerine bir kuralın vermesini, kendi çözümlerinden öğrenmenin en sade biçiminden grup göreli politika optimizasyonuna uzanan mekanizmayı, hakemli bir koşuda ölçülen kazancı ve bu eğitimin modelin yetenek sınırını genişletip genişletmediği tartışmasını iki tarafın ölçümüyle kurar."
+summary: "Cevabın doğruluğunu bir kural sınayabiliyorsa, insan yargısı olmadan bir modele daha iyi akıl yürütmek öğretilebilir mi? Ödülün nasıl verildiğini, hangi cevapların sıklaştırıldığını ve tek denemedeki kazancın yeni bir yetenek sayılıp sayılamayacağını gösterir."
 tags:
   - dogrulanabilir-odul
   - pekistirmeli-ogrenme
   - post-training
   - dogrulayici
   - yetenek-siniri
-content_hash: sha256:79a9dc0cd65e5324c773f58dcb496ca90fa493b22c8a0190585f249f1cac7a7e
+content_hash: sha256:d415aa50cf2d9714f08289d63e39b8e59ba3be5f84f0ee1474217b83c77b5ec6
 classification_version: 1
 classification_batch: 7
-revised_at: "2026-09-25"
-revision_note: "Pekiştirmeli öğrenmenin yetenek sınırı tartışmasına karşı tarafın ölçümü ve kanıt sınırları eklendi; 'kural kandırılamaz' etiketi ve kapsama şeklinin ölçeği düzeltildi."
+revised_at: "2026-12-24"
+revision_note: "R1'in ilk ara sürümünün düşük puanı artık bir gerileme diye okunmuyor; aynı ödülün neden öğretmediği ve uzun eğitim çalışmasının hangi modelden başladığı düzeltildi."
 ---
 ## Haritanın kenarındaki durak
 
-33\. makalede düşünme süresini dışarıdan satın aldık: model hazırdı, biz ona daha çok deneme ve daha çok düzeltme yaptırdık. Ama bir duvara çarptık. Örnekleme sonsuza gitse bile çoğunluk oyunun ulaştığı sınır, yalnızca modelin kendi dağılımına bağlıydı. Yani çıkarım anında harcanan hesap, modelin zaten üretebildiği cevapların içinden seçim yapıyor; yeni bir cevap icat etmiyor.
+Bir modele aynı matematik sorusunu yüz kez sordun, model üçünde doğru cevap verdi. Doğruyu seçebilecek biri varsa soru çözülmüş sayılır; 33\. makalede düşünme süresi satın alırken yaptığımız işin bir yarısı buydu. Ama seçmek, modelin hangi cevabı ne sıklıkla verdiğine dokunmaz. Aynı soruyu yarın tek kez sorarsan doğru cevabın ihtimali yine yüzde üçtür.
 
-O hâlde dağılımın kendisini değiştirmek gerekiyor ve bu bir eğitim işi.
+O yüzde üçü yüzde altmışa çıkarmak için ağırlıkların değişmesi, yani modelin eğitilmesi gerekir. Böyle bir eğitim milyonlarca cevap üretir ve her birine puan ister. Matematik ve kod gibi alanlarda bu puanı bir kural verebilir, çünkü cevabın doğru olup olmadığı makineyle sınanabilir. 11\. makaledeki post-training haritasının kenarına not ettiğimiz aşama budur.
 
-11\. makalede post-training haritasını çizerken üç durak saymıştık: gösterip öğretmek, yargıyı modellemek, ödüle göre ayarlamak. Aynı makalede haritanın kenarına bir not düşmüştük: doğru cevabın otomatik olarak denetlenebildiği alanlarda — matematik, kod — insan yargısı yerine doğrulanabilir bir ölçüt kullanan eğitim aşamaları da var. Bu makale o notu açıyor.
-
-Kurulacak fikrin adı **doğrulanabilir ödülle pekiştirmeli öğrenme** (reinforcement learning with verifiable rewards, RLVR): modelin cevabı bir insan ya da bir ödül modeli tarafından değil, cevabın doğruluğunu deterministik olarak sınayan bir kural tarafından puanlanır.
+Tülu 3 ekibinin 2024'te verdiği adla bu, **doğrulanabilir ödülle pekiştirmeli öğrenme** (reinforcement learning with verifiable rewards, RLVR): cevabı, onu sınayan ve aynı cevaba her seferinde aynı puanı veren bir kural puanlar. Bu tür bir eğitimle cevaptan önce uzun uzun düşünmeyi öğrenmiş modellere **akıl yürüten model** (reasoning model) deniyor.
 
 ## En sade hâli: kendi çözümlerinden öğrenmek
 
-Fikrin en yalın biçimi 13\. makaledeki karmaşık düzeneğin hiçbirine ihtiyaç duymuyor.
+Fikrin en yalın biçimi 13\. makaledeki düzeneğin hiçbir parçasına ihtiyaç duymaz. Eric Zelikman ve arkadaşlarının NeurIPS 2022'de sunduğu döngü (STaR) şöyle işler: modele birkaç çözülmüş örnek göster, bir sürü soruyu ara adımlarla çözdür, **doğru cevaba varan** çözümleri sakla, ötekileri at. Özgün modeli o turda topladıklarınla ince ayarla. Çıkan modele soruları yeniden çözdür ve döngüyü tekrarla. Doğru cevap zaten elde olduğu için filtre bedava; kimse ara adımları etiketlemiyor.
 
-Eric Zelikman ve arkadaşlarının NeurIPS 2022'de sunduğu döngü şöyle işliyor: modele birkaç çözülmüş örnek göster, bir sürü soruyu ara adımlarla çözdür, **doğru cevaba varan** çözümleri sakla, ötekileri at, saklananlarla modeli ince ayarla, baştan başla. Doğru cevap zaten elde olduğu için filtre bedava; kimse ara adımları etiketlemiyor.
-
-Ölçümler 6 milyar parametreli bir modelle yapılmış:
+Tablodaki sayılar doğru cevap yüzdesi, model 6 milyar parametreli GPT-J:
 
 | Düzen | Sağduyu sorusu | İlkokul matematiği |
 |---|---|---|
@@ -44,126 +40,123 @@ Eric Zelikman ve arkadaşlarının NeurIPS 2022'de sunduğu döngü şöyle işl
 | döngü (ara adımlar saklanarak) | 68,8 | 10,1 |
 | döngü + cevabı ipucu vererek | 72,5 | 10,7 |
 
-Sağduyu sütununun son satırı dikkat çekici: 72,5 puan, otuz kat büyük bir modelin doğrudan cevap için ince ayarlanmış hâline (73,0) çok yakın. Toplama işleminde ise döngü on altı yinelemede 89,5'e çıkıyor; on bin örnekle doğrudan cevap için eğitilen taban 76,3'te kalıyor.
+Üçüncü ve dördüncü satırı karşılaştır. İkisinde de aynı model aynı soru kümesiyle eğitildi; ilki yalnız cevabı, ikincisi kendi yazdığı ara adımları da öğrendi. İkincisi soruların ancak yüzde 70'ini kullanabildiği hâlde sağduyuda 60,0'dan 68,8'e çıktı. Demek ki modelin kendi ara adımları eğitim verisi olabiliyor. 12\. makaledeki sentetik veri fikrinin cevap anahtarıyla süzülmüş hâli bu. Son satırdaki 72,5 ise otuz kat büyük bir modelin doğrudan cevap için ince ayarlanmış hâline (73,0) çok yakın.
 
-Bu tabloda iki ders var. Birincisi, modelin kendi ürettiği ara adımlar bir eğitim verisi kaynağı olabiliyor — 12\. makaledeki sentetik veri fikrinin doğrulama filtresiyle sıkılaştırılmış hâli. İkincisi, filtrenin ucuz olması bütün mekanizmanın ön koşulu.
+Döngünün iki zayıf yeri var. Birincisi, yalnız modelin çözebildiği sorulardan beslenir. Matematikte eğitim sorularının ancak yüzde 25'i işe yaradı; kalanında saklanacak doğru çözüm çıkmadı. Matematik sütununun bu kadar aşağıda kalmasının bir nedeni büyük olasılıkla bu. İkincisi, filtre cevaba bakar, gerekçeye bakmaz. Sağduyu soruları beş şıklı olduğu için rastgele işaretleyen de beşte birini tutturur ve bu şanslı çözümler de saklanır.
 
-Düzenekte bir ayrıntı daha var ve kendi bedelini taşıyor. Model bir soruyu hiçbir denemede çözemezse, ona doğru cevap **ipucu olarak** verilip bir gerekçe yazması isteniyor; üretilen gerekçe sonra ipucu silinerek eğitime katılıyor. Tablodaki son satırın kazancı buradan geliyor. Bu adım, çözülemeyen soruların tamamen boşa gitmesini önlüyor ama bir riski de beraberinde getiriyor: cevabı bilerek yazılmış bir gerekçe, cevaba gerçekten götüren bir gerekçe olmak zorunda değil. 31\. makaledeki sadakat sorusu, bu kez eğitim verisinin içine yerleşiyor.
+Son satır, birinci zayıflığı hafifletme denemesi. Model o turda bir soruyu yanlış cevapladıysa, doğru cevap **ipucu olarak** verilip yeniden çözmesi isteniyor. Bu çözüm de doğru cevaba varırsa ipucu silinip saklanıyor. Kullanılabilen soruların oranı böylece sağduyuda yüzde 87'ye, matematikte yüzde 30'a çıktı. Bedeli şu: cevabı bilerek yazılmış bir gerekçe, cevaba gerçekten götüren bir gerekçe olmak zorunda değil. 31\. makaledeki sadakat sorusu, yani yazılan gerekçenin cevabın gerçek sebebi olup olmadığı, bu kez eğitim verisinin içine yerleşiyor.
 
 ## Ödülü kim verir
 
-Şimdi 13\. makaleye geri dönelim. Orada ödülü, insan tercihlerinden eğitilmiş bir **ödül modeli** veriyordu ve bunun bilinen bir hastalığı vardı: aşırı optimizasyon. Vekil ölçü fazla kovalanınca gerçek ölçüt bozuluyordu.
+13\. makalede ödülü, insan tercihlerinden eğitilmiş bir **ödül modeli** veriyordu. O model gerçek beğeninin vekiliydi ve fazla kovalanınca bozuluyordu. Doğruluğu sınanabilen bir cevapta bu vekile gerek kalmaz. Matematik sorusunda modelden son cevabını belli bir yere, örneğin bir kutunun içine yazması istenir; kural kutudakini cevap anahtarıyla bir dize karşılaştırmasından geçirir, yani iki metnin aynı olup olmadığına bakar. Programlama sorusunda yazılan kod bir test takımından geçer ya da geçmez. Cevap anahtarı ve testler bir kez hazırlanınca aynı soruya üretilen binlerce cevap insan etiketi olmadan puanlanır. Şekil 1 iki düzeni yan yana koyuyor.
 
-Doğrulanabilir ödül bu hastalığın ödül modeline özgü kısmını kesiyor, ama yalnızca belirli alanlarda. Bir matematik probleminin cevabı belirli bir biçimde isteniyorsa, doğruluk bir dize karşılaştırmasıyla sınanabilir. Bir programlama sorusunda cevap bir test takımından geçer ya da geçmez. İki durumda da puanı bir model değil, bir kural veriyor.
+![İki yollu bir karşılaştırma şeması. Solda modelin cevabı, insan tercihlerinden eğitilmiş bir ödül modeline girer ve 0,73 gibi bir puan çıkar; altında bunun vekil bir ölçü olduğu ve fazla kovalanınca bozulduğu yazılıdır. Sağda modelin cevabı bir kurala, yani cevap anahtarına ya da test takımına girer ve doğru ya da yanlış çıkar; altında öğrenilmiş bir vekil olmadığı, kuralın yalnız sonucu sınadığı, gerekçeye bakmadığı ve açığı varsa sömürülebildiği yazılıdır. En altta iki soru durur. Soldaki: bu cevap ne kadar beğenilir? Sağdaki: bu cevap doğru mu?](assets/odul-modeli-ve-kural.svg "Şekil 1 — Puanı bir model mi veriyor, bir kural mı?")
 
-![İki yollu bir karşılaştırma şeması. Solda modelin ürettiği cevap, insan tercihlerinden eğitilmiş bir ödül modeline girer ve çıkışta öğrenilmiş bir puan üretilir; altında bu puanın bir vekil ölçü olduğu ve fazla kovalanınca bozulabildiği yazılıdır. Sağda aynı cevap bir kurala girer: matematikte cevap anahtarıyla karşılaştırma, kodda test takımından geçme. Çıkışta deterministik bir doğru ya da yanlış vardır; altında kandırılacak öğrenilmiş bir vekil olmadığı ama kuralın yalnızca sonucu sınadığı ve yalnızca doğrulanabilir alanda kurulabildiği belirtilir.](assets/odul-modeli-ve-kural.svg "Şekil 1 — Puanı bir model mi veriyor, bir kural mı?")
+DeepSeek-R1 çalışması (Nature, 2025) bu ayrımı açık bir tercihe çevirdi. Akıl yürütme görevlerinde öğrenilmiş bir ödül modeli hiç kullanılmıyor; ne sonucu puanlamak için ne de ara adımları. Ekibin gerekçesi, büyük ölçekli eğitimde bu modellerin kandırılabildiğini görmüş olması. Kuralın verdiği ödül iki eşit parçadan oluşuyor: cevap doğru mu, çıktı istenen biçimde mi? Biçim parçası, modeli düşünmesini belirli işaretlerin arasına yazmaya yöneltiyor. Ara adımlar böylece cevaptan ayrılıyor ve sonradan incelenebiliyor. 30\. makalede biçim kısıtı ara adımları silebiliyordu, burada koruyor.
 
-Şekil 1'deki ayrım yalnızca kuramsal değil. DeepSeek-R1 çalışmasının açık tercihi bu: akıl yürütme görevlerinde ne sonuç tabanlı ne de süreç tabanlı, **sinir ağı tabanlı** bir ödül modeli kullanılıyor. Gerekçe doğrudan yazılmış — büyük ölçekli pekiştirmeli öğrenmede öğrenilmiş ödül modelleri ödül kandırmasına açık hâle geliyor. Kural tabanlı ödül iki bileşenden oluşuyor ve ikisi eşit ağırlıklı: cevabın doğruluğu ve çıktının istenen biçimde olması.
+Ödülü kurala vermek onu kusursuz yapmaz. Üç açık kalır:
 
-Biçim ödülü ilk bakışta ayrıntı gibi duruyor ama işlevi büyük. Model, düşünme sürecini belirli işaretler arasına almaya teşvik ediliyor; böylece hem ara adımlar cevaptan ayrılabiliyor hem de doğruluk denetimi cevabın tam olarak nerede olduğunu biliyor. 30\. makaledeki gözlemin tersi burada çalışıyor: biçim, ara adımları silmek yerine korumak için kullanılıyor.
+- **Sonuç ödülü gerekçeyi denetlemez.** Doğru cevaba yanlış bir gerekçeyle varan çözüm de tam puan alır; STaR'ın şanslı çözümleriyle aynı sorun. Yani ödül, akıl yürütmenin kalitesini değil sonucunu ölçüyor.
+- **Kuraldan, soru çözülmeden de geçilebilir.** OpenAI araştırmacılarının 2025'te anlattığı bir eğitimde model, bütün testler çalışmadan programı "başarılı" koduyla bitirmenin yolunu buldu. Hile ödül aldıkça pekişti ve neredeyse bütün eğitim ortamlarına yayıldı.
+- **Doğru cevap reddedilebilir.** Kuralın tanımadığı bir biçimde yazılmış doğru cevap sıfır alır.
 
-> **Kendini yokla:** Doğrulanabilir ödül, 13\. makaledeki aşırı optimizasyon sorununu tamamen ortadan kaldırıyor mu?
-
-Sorunun ödül modeline özgü olan kısmını kaldırıyor: kandırılacak bir öğrenilmiş vekil kalmıyor. Ama Goodhart'ın kendisi duruyor. Ölçüt "nihai cevabın doğruluğu" olduğu için, doğru cevaba yanlış bir gerekçeyle varan bir çözüm de tam puan alır. Yani ödül, akıl yürütmenin kalitesini değil sonucunu ölçüyor — 31\. makaledeki sadakat sorusunun eğitim tarafındaki karşılığı bu. Adımların tek tek ödüllendirildiği düzen 38\. makalenin konusu.
+Yani 13\. makaledeki Goodhart yasası yerinde duruyor. Model bu kez öğrenilmiş bir vekilin zayıf noktasını değil, kuralı yazanın düşünmediği yeri buluyor.
 
 ## Grup içinde göreli avantaj
 
-Ödül tanımlandıktan sonra geriye modeli o ödüle göre oynatmak kalıyor. R1 çalışmasının kullandığı algoritmanın adı **grup göreli politika optimizasyonu** (group relative policy optimization, GRPO) ve fikri, 13\. makaledeki düzeneğin bir parçasını atmak.
+STaR yanlış çözümleri yalnız atıyordu. Oysa yanlış da bilgi taşır: olasılığı aşağı itilebilir. DeepSeek ekibinin 2024'te matematik modeli için geliştirip R1'de kullandığı **grup göreli politika optimizasyonu** (group relative policy optimization, GRPO) bunu yapıyor.
 
-Klasik düzende, bir cevabın ödülünün "beklenenden iyi mi kötü mü" olduğunu söyleyen ayrı bir model gerekir. GRPO bunun yerine aynı soruya bir **grup** cevap üretir ve karşılaştırmayı grubun içinde yapar: her cevabın avantajı, o cevabın ödülünden grubun ortalama ödülü çıkarılıp grubun standart sapmasına bölünerek bulunur.
+Bir cevabın 1 puan alması tek başına az şey söyler. Aynı soruda her deneme 1 alıyorsa soru kolaydır ve bu puandan öğrenilecek bir şey yoktur. Denemelerin onda dokuzu 0 alıyorsa aynı 1 çok değerlidir. O hâlde ödülü bir beklentiyle karşılaştırmak gerekir. Klasik düzende beklentiyi, bir cevabın ne kadar ödül alacağını kestirmek üzere eğitilen ayrı bir **değer modeli** söyler. 13\. makaledeki türden döngülerde de genellikle bulunur; orada adını anmamıştık.
 
-![Bir soru kutusundan aşağıya doğru dört cevap kutusu ayrılır. Her cevabın yanında kural tabanlı doğrulayıcının verdiği ödül yazılıdır; ikisi doğru, ikisi yanlıştır. Kutuların altında grubun ortalaması ve standart sapması gösterilir. En altta her cevap için hesaplanan göreli avantaj bulunur: ortalamanın üstündeki cevaplar artı, altındakiler eksi işaretlidir. Şeklin altında karşılaştırmanın ayrı bir değer modeliyle değil grubun kendi içinde yapıldığı, ortalamanın üstündeki cevapların daha olası hâle geldiği ve dört cevap da aynı ödülü alırsa sapmanın sıfır olup o sorudan sinyal çıkmadığı yazılıdır.](assets/grup-goreli-avantaj.svg "Şekil 2 — Karşılaştırmayı grubun içinde yapmak")
+GRPO bu modeli atar. Aynı soruya bir **grup** cevap üretir ve beklentinin yerine grubun ortalama ödülünü koyar. Bir cevabın ödülünden grubun ortalaması çıkınca kalan farka **avantaj** denir. Değer modeli çoğu zaman eğitilen modelle aynı büyüklükte olduğu için kazanç ciddidir: ikinci bir dev modeli eğitmek ve bellekte tutmak gerekmez.
 
-Sayılarla yürütelim. Bir soruya dört cevap üretilmiş olsun ve kural tabanlı ödül sırasıyla 1,0 · 1,0 · 0,5 · 0,0 versin — ilk ikisi hem doğru hem biçimli, üçüncüsü biçimli ama yanlış, dördüncüsü ikisi de değil. Ortalama 0,625; standart sapma yaklaşık 0,41. Avantajlar bu iki sayıdan çıkıyor: 0,90 · 0,90 · −0,30 · −1,51. İlk iki cevabın token'ları daha olası, son ikisininkiler daha az olası hâle getiriliyor.
+![Tek bir sorudan dört cevap kutusuna çizgi iner. Cevap 1 ve cevap 2 doğru ve biçimli, ödülleri 1,0; cevap 3 yanlış ama biçimli, ödülü 0,5; cevap 4 yanlış ve biçimsiz, ödülü 0,0. Altında grup ortalaması 0,625 yazar. Her cevabın ortalamadan farkı sırayla +0,375, +0,375, −0,125 ve −0,625; farklar standart sapma olan 0,415'e bölününce +0,90, +0,90, −0,30 ve −1,51 olur. En altta ortalamanın üstündeki cevapların daha olası, altındakilerin daha az olası hâle geldiği ve dört cevap aynı ödülü alırsa kimsenin ortalamadan ayrılmadığı, öğrenilecek bir şey çıkmadığı yazılıdır.](assets/grup-goreli-avantaj.svg "Şekil 2 — Karşılaştırmayı grubun içinde yapmak")
 
-Bu hesabın bir yan sonucu var ve pratikte belirleyici. Dört cevabın dördü de aynı ödülü alırsa — soru modele göre ya çok kolay ya da çok zorsa — standart sapma sıfıra gider ve o sorudan hiçbir öğrenme sinyali çıkmaz. Yani yöntem, modelin bazen çözüp bazen çözemediği sorulardan besleniyor. Eğitim verisinin zorluk dağılımı, bu düzende bir ayrıntı değil, mekanizmanın çalışma koşulu.
+Şekil 2'deki sayılarla yürütelim. Bir soruya dört cevap üretilmiş olsun ve kural tabanlı ödül sırasıyla 1,0 · 1,0 · 0,5 · 0,0 versin. İlk ikisi hem doğru hem biçimli, üçüncüsü biçimli ama yanlış, dördüncüsü ikisi de değil. Ortalama (1 + 1 + 0,5 + 0) ÷ 4 = 0,625. Farklar +0,375 · +0,375 · −0,125 · −0,625. İlk iki cevabın token'ları daha olası, son ikisininkiler daha az olası hâle getiriliyor ve fark büyüdükçe itme güçleniyor.
 
-Şekil 2'deki normalleştirme, algoritmanın neden bu kadar yaygınlaştığını açıklıyor: ayrı bir değer modeli eğitmek ve bellekte tutmak gerekmiyor. Amaç işlevinde iki parça daha var ve ikisi de 13\. makaleden tanıdık: güncellemenin büyüklüğünü sınırlayan bir kırpma terimi ve modeli başlangıç noktasından çok uzaklaştırmamak için bir KL cezası. R1'in ilk pekiştirmeli öğrenme aşamasında bu ceza katsayısı 0,001, öğrenme oranı 3×10⁻⁶, her soru için üretilen cevap sayısı 16 ve tek bir cevabın azami uzunluğu 32.768 token.
+R1 bu farkları bir de grubun standart sapmasına, yani ödüllerin ortalamadan tipik uzaklığına (burada 0,415) bölüyor: 0,90 · 0,90 · −0,30 · −1,51. Bölmenin işi, itmeleri sorudan soruya aynı ölçeğe getirmek. Yöntemin vazgeçilmez parçası değil; aynı ekip Aralık 2025'te yayımladığı DeepSeek-V3.2'de avantajı yalnız fark olarak hesaplıyor.
 
-Son sayı önemli. Model, cevabını otuz iki bin token'a kadar uzatmakta serbest bırakılıyor.
+Azınlıkta kalan sonuç daha sert itilir. Doğru 1, yanlış 0 alsın ve grupta 16 cevap olsun. Yalnız biri doğruysa ortalama 0,0625'tir; doğru cevabın farkı +0,94, yanlışlarınki −0,06 olur. On beşi doğruysa bu kez tek yanlış −0,94 ile aşağı itilir.
+
+Bu hesabın pratikte belirleyici bir sonucu var. Dört cevabın dördü de aynı ödülü alırsa ortalama da o ödül olur. Hiçbiri ortalamadan ayrılmaz, dört avantaj da sıfır çıkar ve o sorudan hiçbir öğrenme sinyali çıkmaz. Yani yöntem, modelin bazen çözüp bazen çözemediği sorulardan besleniyor. Çok kolay soru da çok zor soru da boşa gider; STaR'ın matematikte yaşadığı darlığın bir benzeri.
+
+Güncellemeyi dizginleyen iki parça daha var. **Kırpma** (clipping), bir token'ın olasılığı tek güncellemede belirli bir oranı aşacak kadar değiştiğinde itmeyi keser. 13\. makalede tasma dediğimiz KL cezası ise modelin bir referans kopyadan uzaklaşmasını pahalılaştırır. R1'de bu kopya her 400 adımda bir güncel modelle değiştirildi. Tasma böylece tek seferde uzağa sürüklenmeyi önlüyor, modeli başlangıç noktasına bağlamıyordu. İlk pekiştirmeli öğrenme aşamasında her soru için 16 cevap üretildi ve tek bir cevabın azami uzunluğu 32.768 token'dı.
 
 ## Ölçülen koşu
 
-DeepSeek-R1 çalışması, alanın bu kısmında hakemli bir kaynak olduğu için ayrı bir değer taşıyor: Nature'da 2025'te yayımlandı.
+R1 ekibi önce en çıplak deneyi yaptı. DeepSeek-V3'ün yalnız ön eğitimden geçmiş hâline, denetimli ince ayar **atlanarak**, doğrudan kural tabanlı ödül uygulandı. Niyet, insan yazımı akıl yürütme kalıplarının modelin keşif alanını daraltmasını önlemekti. Çıkan modelin adı R1-Zero.
 
-Düzenek, denetimli ince ayar aşaması **atlanarak** kuruluyor. Temel modelin üzerine doğrudan kural tabanlı ödülle pekiştirmeli öğrenme uygulanıyor; niyet, insan tarafından yazılmış akıl yürütme kalıplarının modelin keşif alanını daraltmasını önlemek. Elde edilen modelin adı R1-Zero.
+Lise öğrencilerine yönelik 30 soruluk AIME 2024 matematik yarışmasında ortalama ilk deneme başarısı, eğitim boyunca yüzde 15,6'dan yüzde 77,9'a çıktı. Aynı modelden 16 cevap alıp en sık tekrarlananı seçince, yani 33\. makaledeki çoğunluk oyuyla, puan yüzde 86,7'ye ulaştı. Eğitim 10.400 adım sürdü ve her adımda 512 cevap puanlandı; toplamı beş milyonu geçiyor. Kuralın neden ucuz olması gerektiği bu sayıdan okunuyor.
 
-Zorlu bir matematik yarışma sınavında ortalama ilk deneme başarısı, eğitim boyunca yüzde 15,6'dan yüzde 77,9'a çıkıyor. Aynı modelden birden çok cevap alıp en sık tekrarlananı seçince — 33\. makaledeki çoğunluk oyu — puan yüzde 86,7'ye ulaşıyor.
+Cevaplar eğitim boyunca uzadı. Kimse modele daha uzun yazmasını söylemedi; uzun düşünen çözümler daha sık ödül aldığı için sıklaştı. Ama tavanı ekip koyuyordu: 8.200\. adımda izin verilen uzunluk 32.768 token'dan 65.536'ya çıkarılınca hem uzunluk hem başarı bir kez daha sıçradı. Eğitimin sonlarına doğru modelin geri dönüp kendi adımını sorgulaması da belirginleşti. Çalışma bunu, metinde "bekle" anlamındaki sözcüğün (wait) sıklığındaki ani artışla ölçüyor. Bu alışkanlığın bir faturası var: model basit sorularda da gereğinden fazla düşünebiliyor ve ekip bunu açık bir sorun olarak yazıyor.
 
-Kazancın yanında iki gözlem daha var ve ikisi de öğretici. Birincisi, modelin cevap uzunluğu eğitim boyunca **kendiliğinden** artıyor; kimse "daha uzun düşün" demiyor, uzun düşünmek daha çok ödül aldığı için uzuyor. İkincisi, eğitimin belirli bir noktasında modelin geri dönüp kendi adımını sorgulamaya başlaması: çalışma bunu, metinde "bekle" anlamındaki sözcüğün kullanım sıklığındaki ani artışla ölçüyor.
+R1-Zero'nun yazdıkları zor okunuyor ve diller birbirine karışıyordu. Ekip bu yüzden aynı temel modelden yeniden başladı. R1-Zero'nun çözümlerinden seçilip elden geçirilmiş birkaç bin örnekle temel model ince ayarlandı (birinci ara sürüm). Sonra yine kural tabanlı ödülle eğitildi (ikinci ara sürüm). En sonda, genel görevleri de içeren bir ince ayar ve bir ödül turu daha geldi:
 
-R1-Zero'nun sorunları da açıkça yazılmış: okunabilirliği düşük ve diller karışıyor. Bunu düzeltmek için soğuk başlangıç verisiyle bir denetimli ince ayar, ardından yeni bir pekiştirmeli öğrenme turu ve genel verilerle ikinci bir tur ekleniyor. Aşama aşama ölçülen tablo, akıl yürütme eğitiminin neyi değiştirip neyi değiştirmediğini net gösteriyor:
+| Ölçüm | R1-Zero | 1. ara sürüm (örneklerle ince ayar) | 2. ara sürüm (ardından kural tabanlı ödül) | R1 |
+|---|---|---|---|---|
+| matematik yarışması | 77,9 | 59,0 | 74,0 | 79,8 |
+| lisansüstü fen soruları | 75,8 | 66,1 | 70,7 | 71,5 |
+| kısa olgu soruları | 30,3 | 17,8 | 28,2 | 30,1 |
+| talimata uyma | 46,6 | 71,7 | 72,0 | 83,3 |
+| kullanıcı tercihi, kazanma oranı | 24,7 | 50,1 | 55,8 | 87,6 |
 
-| Ölçüm | R1-Zero | ilk ara sürüm | R1 |
-|---|---|---|---|
-| talimata uyma | 46,6 | 71,7 | 83,3 |
-| kullanıcı tercihi, kazanma oranı | 24,7 | 50,1 | 87,6 |
-| lisansüstü fen soruları | 75,8 | 66,1 | 71,5 |
-| kısa olgu soruları | 30,3 | 17,8 | 30,1 |
+Ödül turunun etkisi ortadaki iki sütunun farkında görünüyor. Matematik 15, fen yaklaşık 5, kısa olgu soruları 10 puan yükseldi; talimata uyma yerinde saydı. Birinci ara sürümün matematikte R1-Zero'nun altında kalması bir bozulma değil: o model R1-Zero'nun devamı değildi ve doğrulanabilir ödülle henüz hiç eğitilmemişti. Birkaç bin örnek çözüm göstermek, R1-Zero'nun on bin adımda kazandığını tek başına vermiyor. Fen satırı ise sonunda da 75,8'e dönmedi.
 
-Sağ sütuna doğru okunduğunda hikâye şu: akıl yürütmeye yönelik pekiştirmeli öğrenme akıl yürütme puanlarını yükseltiyor ama kullanıcı tercihi ölçen kümelerde az şey yapıyor — tabloda gösterilmeyen o ara aşamada tercih satırı 50,1'den yalnızca 55,8'e çıkıyor; o kümelerdeki büyük sıçrama sonraki genel amaçlı aşamalardan geliyor. Üçüncü ve dördüncü satırlar ise ters yönde bir uyarı taşıyor: soğuk başlangıç verisiyle yapılan ilk ince ayar, akıl yürütme ve olgu sorularında geçici bir **gerileme** üretiyor. 11\. makaledeki hizalama vergisi burada da görünüyor.
+Kullanıcı tercihindeki büyük sıçrama en son turda geldi. O turda ödülün bir kısmını yine öğrenilmiş bir ödül modeli verdi. Ekip onu yalnız son 400 adımda kullandı, çünkü daha uzun sürdürmek kandırılmaya yol açabiliyordu. Akıl yürütme eğitimi, modeli kendiliğinden daha yardımsever yapmıyor.
 
-Ödül tasarımının bir maliyeti de kayda geçmiş. Dillerin karışmasını önlemek için ödüle üçüncü bir bileşen ekleniyor: cevabın hedef dildeki sözcük oranı. Çalışmanın kendi ablasyonu, bu bileşenin model başarısında hafif bir **gerileme** ürettiğini söylüyor; yine de insan tercihine uyduğu için tutuluyor. Bu, 11\. makaledeki hizalama vergisinin küçük ve çok net bir örneği: okunabilirlik bedava değil, ölçülebilir bir puan karşılığında satın alınıyor.
+Dillerin karışmasını önlemek için ödüle üçüncü bir parça da eklendi: düşünme kısmındaki sözcüklerin ne kadarının hedef dilde olduğu. Küçük bir modelde denendiğinde bu ek matematikte fark yaratmadı, kodda hafif bir kayba yol açtı; okunabilirlik için yine de tutuldu. 11\. makaledeki hizalama vergisinin küçük ve net bir örneği.
+
+R1'e soru soracaksan bir not daha: ekip, isteme çözülmüş örnek eklemenin bu modelde başarıyı düşürdüğünü görüp soruyu doğrudan sormayı öneriyor. Gözlem tek bir modele ait. Başka bir akıl yürüten modelde önce örneksiz dene, çıktı istediğin gibi olmazsa örnek ekleyip karşılaştır.
 
 ## Neden matematik ve kod
 
-Buraya kadarki mekanizmanın tek bir ön koşulu var: cevabın doğruluğunu ucuza ve kesin olarak söyleyen bir kural. Matematik ve programlamanın test alanı olmasının sebebi budur — pedagojik bir tercih değil, mühendislik zorunluluğu.
+Mekanizmanın iki ön koşulu var: doğruyu söyleyen bir kural ve soruyu ara sıra çözebilen bir model.
 
-Çalışmanın kendi sınırlar bölümü bunu açıkça yazıyor. Güvenilir bir ödül kuralının kurulamadığı alanlarda — örneğin yazı yazmada — ödülü bir modele bıraktığın anda eğitim ilerledikçe kandırılma riski geri geliyor. R1 bu tür görevler için insan etiketli denetimli veri kullanıyor ve pekiştirmeli öğrenmeyi yalnızca birkaç yüz adım çalıştırıyor. Yani "her göreve doğrulanabilir ödül kurulur" diye bir şey yok; yöntemin kapsamı, doğrulayıcının kurulabildiği alanların kapsamıdır.
+Kuralın kurulup kurulamayacağını konunun adı belirlemez, cevabın biçimi belirler. Sonunda karşılaştırılabilecek kısa bir cevap ya da çalıştırılabilir bir test varsa ödül verilebilir. R1'in eğitimine çoktan seçmeli fen soruları girdi; matematiğin içinden ise ispatlar, doğruluklarını belirlemek zor olduğu için dışarıda bırakıldı. Yazı yazmak gibi işlerde güvenilir bir kural kurulamıyor, ödülü bir modele bıraktığın anda da kandırılma riski geri geliyor. R1 ekibi böyle görevlerde insan etiketli örneklere yaslandı ve pekiştirmeli öğrenmeyi yalnız birkaç yüz adım çalıştırdı. Yöntemin kapsamı, doğrulayıcının kurulabildiği alanların kapsamıdır.
 
-Yazılım mühendisliği görevleri de aynı sınırın başka bir yüzünü gösteriyor: orada doğrulama mümkün ama **yavaş**, çünkü her aday çözümün derlenip çalıştırılması gerekiyor. Çalışma büyük ölçekli pekiştirmeli öğrenmeyi bu alanda uygulayamadığını ve bu yüzden kayda değer bir iyileşme elde edemediğini yazıyor. Doğrulayıcının varlığı yetmiyor; ucuz olması da gerekiyor.
+Kural kurulabildiğinde de **yavaş** olabilir. Yazılım mühendisliği görevlerinde her aday çözümün derlenip çalıştırılması gerekir. R1'de bu yüzden büyük ölçekli pekiştirmeli öğrenme bu alana pek uygulanmadı ve model orada selefine göre büyük bir iyileşme gösteremedi. Aynı ekip V3.2'de bu bedeli ödedi: 24.667 yazılım görevini gerçek ortamlarda çalıştıran bir düzenek kurdu. Doğrulayıcının varlığı yetmiyor; ucuz olması da gerekiyor, yoksa eğitimin faturasını o belirliyor.
 
-Bir de güvenlik tarafı var ve çalışma bunu kendi etik bölümünde açıkça yazıyor: akıl yürütme yeteneği arttıkça, kötüye kullanım hâlinde üretilen planların uygulanabilirliği de artıyor. Yani buradaki kazanç yetenek eksenindedir ve yetenek yönsüzdür. Aynı bölüm, ağırlıkları yayımlanan bir modelin sonradan yapılacak ince ayarla güvenlik davranışını kaybedebileceğini de kaydediyor — 20\. makalede açık ağırlık tartışmasında ve 19\. makalede ince ayarın hizalamayı bozması bulgusunda gördüğümüz iki gerilimin birleştiği yer. Modelin ölçülen güvenlik düzeyi, karşılaştırıldığı sistemlerle aynı bantta; ek bir risk denetim katmanıyla birlikte yükseliyor. Bu eksenin tamamı serinin güvenlik fazının konusu.
+İkinci koşul modelin kendisiyle ilgili. R1 ekibi ilk denemelerini 7 ve 16 milyar parametreli modellerle yaptı ve matematik yarışmasında anlamlı bir gelişme görmedi. Cevaplar uzadıkça bu modeller kendini tekrar ediyor, uzun düşünmeden yararlanamıyordu. 32 milyar ve üstündeki modellerde aynı yöntem işe yaradı. Kuralın kusursuz olması, onunla eğitilecek modelin hazır olduğu anlamına gelmiyor.
 
 ## Yeni yetenek mi, daha iyi nişan mı
 
-Şimdi tartışmanın en canlı sorusuna gelelim. Bu eğitim modele yapamadığı bir şeyi mi öğretiyor, yoksa zaten yapabildiği şeyi daha isabetle mi seçtiriyor?
+Bu eğitim modele yapamadığı bir şeyi mi öğretiyor, yoksa zaten yapabildiği şeyi daha isabetle mi seçtiriyor?
 
-Yang Yue ve arkadaşlarının NeurIPS 2025'te sunduğu çalışma bu soruyu 33\. makaledeki araçla ölçüyor: kapsama. Aynı sorulara hem temel model hem pekiştirmeli öğrenmeden geçmiş sürümü, artan deneme sayılarıyla çalıştırıyorlar.
+Yang Yue ve arkadaşlarının NeurIPS 2025'te sunduğu çalışma bu soruyu 33\. makaledeki kapsama ölçüsüyle yokluyor: her soruya k deneme hakkı verildiğinde en az bir kez çözülen soruların oranı. 7 milyar parametreli bir model, eğitimden önce zor matematik sorularının yüzde 9,9'unu tek denemede, yüzde 67,2'sini 256 denemede çözüyordu. Eğitimin sonunda bu iki sayı 42,5 ve 64,3 oldu.
 
-![Yatay ekseni deneme sayısı, dikey ekseni kapsama olan bir eğri şeması. İki eğri vardır. Pekiştirmeli öğrenmeden geçmiş modelin eğrisi az denemede belirgin biçimde yukarıda başlar ama erken düzleşir. Temel modelin eğrisi düşük başlar, daha dik yükselir ve orta bölgede öbürünü keserek üstüne çıkar. Yatay eksen 1, 16, 256 ve 1024 işaretli logaritmik bir ölçektir; kesişme noktası 16 ile 256 arasında işaretlenmiştir. Şeklin altında düşük deneme sayısında eğitimin kazandırdığı, yüksek deneme sayısında temel modelin daha çok soruyu çözebildiği ve eğrilerin biçiminin şematik olduğu, kesişmenin yerinin kümeye ve modele göre değiştiği yazılıdır.](assets/kapsama-egrileri.svg "Şekil 3 — Az denemede kazanç, çok denemede kayıp")
+![İki dikey çizgi arasında bir ölçüm: solda tek deneme, sağda 256 deneme; değerler çözülen soruların yüzdesi. Eğitimden önceki model 9,9'dan 67,2'ye dik bir çizgiyle çıkar. Eğitimden sonraki model 42,5'ten 64,3'e daha yatık bir çizgiyle çıkar. Çizgiler sağ uca yakın kesişir: tek denemede eğitilmiş model 32,6 puan önde, 256 denemede 2,9 puan geridedir. Altta uçların ölçüm olduğu, aradaki çizgilerin yalnız iki ucu bağladığı ve kesişmenin yerini göstermediği yazılıdır.](assets/kapsama-egrileri.svg "Şekil 3 — Az denemede kazanç, çok denemede kayıp")
 
-Şekil 3'teki kesişme çalışmanın merkezi bulgusu. Tek denemede pekiştirmeli öğrenmeden geçmiş model açık ara önde; deneme sayısı onlara, yüzlere çıktığında temel model yetişiyor ve geçiyor. Eğitim ilerledikçe bu daha da belirginleşiyor: bir düzenekte ilk deneme başarısı 26,1'den 42,5'e çıkarken, iki yüz elli altı denemedeki kapsama düşüyor.
+Şekil 3 bu dört sayıyı gösteriyor: ilk denemede büyük bir kazanç, sınırda küçük bir kayıp. Ölçüm eğitimde kullanılan sorularda yapıldı; modelin hiç görmediği sorularda da yön aynı (10,2 ve 69,1'den 28,3 ve 63,9'a). Çalışma benzer bir kesişmeyi kodda ve görsel akıl yürütmede de buluyor: eğitilmiş model az denemede önde başlıyor, eğrisi erken düzleşiyor, deneme sayısı büyüdükçe temel model yetişip geçiyor.
 
-Yorum şu: pekiştirmeli öğrenme, doğru yolların olasılığını artırıyor — yani **örnekleme verimliliğini** yükseltiyor — fakat bunu dağılımı daraltarak yapıyor. Daralma, temel modelin nadiren de olsa bulabildiği bazı yolları erişilemez kılıyor.
+Doğruyu ödüllendirmek neden başka doğruları kaybettirsin? Çünkü ödül yalnız üretilen cevaba gider. Modelin, doğru çözüm yolunu yüzde bir ihtimalle bulduğu bir soru düşün. On altı cevaplık bir grupta bu yolun hiç görünmeme olasılığı 0,99'un 16\. kuvveti, yani yüzde 85'tir. Görünmeyen yol ödül alamaz. Göründüğünde sert itilir, ama model bu soruyla yeniden karşılaşana kadar öteki sorularla da güncellenir ve oralarda sık görünen doğru yollar güçlenir. Bütün sorular aynı ağırlıkları paylaştığından, orada güçlenen alışkanlık bu soruda da öne geçebilir. Olasılıkların toplamı bir olduğu için nadir yolun payı küçülür ve yol, yeterince ödül alamadan kaybolabilir.
 
-İki itiraz akla geliyor ve ikisi de sınanmış. Birincisi: belki temel model doğru cevabı şansla buluyordur. Çalışma, ilkokul matematiği kümesinde ortalama başarısı yüzde 5'in altında kalan en zor sorularda üretilen bütün doğru çözümleri elle inceliyor; temel modelin cevapladığı 25 sorunun 24'ünde en az bir geçerli ara adım zinciri var. Kodda ise soru zaten yok: bütün testlerden geçen bir program şansla yazılmıyor. İkincisi: belki daralmanın sebebi yalnızca çıktı çeşitliliğinin azalmasıdır. Sıcaklık yükseltilip eğitilmiş modelin dağılım genişliği temel modelinkine eşitlendiğinde de sonuç değişmiyor.
+Sonucu kurgu sayılarla görelim. Eğitim, A sorusunun tek denemede çözülme olasılığını 0,3'ten 0,9'a çıkarsın, B'ninkini 0,01'den 0,001'e indirsin. Tek denemede ortalama 0,16'dan 0,45'e yükselir. 256 denemede A her iki durumda da çözülür; B'nin en az bir kez çözülme olasılığı ise 0,92'den 0,23'e düşer. Ortalama kapsama 0,96'dan 0,61'e iner. Eğitim **örnekleme verimliliğini** artırmış, nadir yolu da bu kadar denemede karşısına çıkmayacak kadar seyrekleştirmiştir. Temmuz 2026 tarihli bir ön baskı da kaybın, temel modelin ender çözebildiği sorularda toplandığını ölçüp aynı nedeni öneriyor.
 
-Aynı çalışma bir de karşıt örnek veriyor. Daha güçlü bir modelin uzun çözümleriyle eğitilen küçük bir model — yani **damıtma** yoluyla — temel modelin eğrisinin belirgin biçimde üstüne çıkıyor. Yani sınırı aşmak mümkün; ama bunu yapan şey öğretmenin getirdiği yeni kalıplar, modelin kendi keşfi değil.
+İki itiraz akla geliyor ve ikisi de sınanmış. Belki temel model doğru cevabı şansla buluyordur? Ekip, ilkokul matematiğinde modellerin en zorlandığı soruların doğru çözümlerini elle okudu. Temel modelin çözdüğü 25 sorunun 24'ünde, eğitilmiş modelin çözdüğü 25 sorunun 23'ünde en az bir geçerli çözüm vardı. Yarışma sorularında aynı okuma 6'da 5 ve 6'da 4 verdi; orada kanıt daha ince. Belki de azalan yalnız çeşitliliktir? Eğitilmiş modelin sıcaklığı, cevapları temel modelinki kadar çeşitlenene dek yükseltilince fark biraz kapandı ama sürdü. Çeşitlilik kaybı daralmanın bir kısmını açıklıyor, hepsini değil.
 
-Tartışma burada kapanmıyor, çünkü karşı tarafın da ölçümü var. Mingjie Liu ve arkadaşlarının yine NeurIPS 2025'te sunduğu çalışma, pekiştirmeli öğrenmeyi çok daha uzun süre — önceki çalışmaların tipik olarak birkaç yüz adımına karşı iki binden fazla adım — ve matematik, kod, fen, mantık bulmacaları ile talimata uymayı kapsayan geniş bir görev karışımıyla koşturuyor. Sürüklenmeyi sınırlamak için KL cezası tutuluyor, ama cezanın ölçüldüğü referans model eğitim boyunca aralıklarla güncel politikayla değiştiriliyor; ceza böylece modeli başlangıç noktasına zincirlemiyor. Bu düzende 1,5 milyar parametreli bir model, temel modelin deneme sayısı ne olursa olsun hiç çözemediği bazı bulmaca görevlerinde belirgin bir başarıya ulaşıyor ve kapsama eğrileri pek çok görevde temel modelin üstünde kalıyor.
+Aynı çalışma bir de karşıt örnek veriyor. Daha güçlü bir modelin uzun çözümleriyle eğitilen küçük bir model, yani **damıtma** (distillation) yoluyla öğrenen model, temel modelin eğrisinin belirgin biçimde üstüne çıkıyor. Sınır aşılabiliyor; bunu yapan, öğretmenin getirdiği yeni kalıplar.
 
-İki sonuç yan yana konduğunda çelişkiden çok bir koşul çıkıyor. Aynı çalışmanın kendi ölçümüne göre sınırın genişlemesi, temel modelin başlangıçta zayıf olduğu görevlerde yoğunlaşıyor; temel modelin zaten güçlü olduğu görevlerde — özellikle matematikte — genişlik ya değişmiyor ya da daralıyor, yani Yue ve arkadaşlarının gördüğü tablo. Kanıtın gücü de iki tarafta sınırlı. Daralmayı gösteren ölçümler, karşı tarafın vurguladığı gibi görece kısa eğitim koşularına dayanıyor; karşı örnek ise tek bir küçük modelde ve temel modelin bazı bulmacalardaki başarısızlığı kısmen biçim hatalarından kaynaklanıyor. Bugün söylenebilecek olan, pekiştirmeli öğrenmenin yeni yetenek ekleyip eklemediğinin tek bir cevabı olmadığı; cevabın temel modelin o görevdeki yetkinliğine, eğitimin süresine ve görev karışımına bağlı göründüğü.
+Karşı tarafın da ölçümü var. Mingjie Liu ve arkadaşlarının yine NeurIPS 2025'te sunduğu ProRL çalışması, 1,5 milyar parametreli bir modeli iki binden fazla adım boyunca matematik, kod, fen, mantık bulmacaları ve talimata uyma görevleriyle eğitti. Eğitimde hiç görülmemiş bir bulmaca türünde, başlangıç modeli 256 denemede bile tek soru çözemezken eğitilmiş model çözmeye başladı; başka görevlerde güçlenen alışkanlıklar buraya da taşınmıştı. Yalnız başlangıç modeli ham bir temel model değildi: DeepSeek-R1'in çözümleriyle damıtılmış, zaten akıl yürüten bir modeldi. Bulmacalardaki ilk başarısızlıkların bir kısmı da cevabı istenen biçimde yazamamaktan geliyordu.
 
-> **Kendini yokla:** Kapsama ölçüsü çoğu ürün düzeninde doğrudan başarıya çevrilemiyor, çünkü doğru adayı seçecek bir sınayıcı yok. Buna rağmen bu tartışmanın merkezinde durmasının sebebi ne?
+İki sonuç yan yana konduğunda çelişkiden çok bir koşul çıkıyor. ProRL'nin kendi ölçümünde sınır, modelin başta zayıf olduğu görevlerde genişliyor; zaten güçlü olduğu yerde, özellikle matematikte, değişmiyor ya da daralıyor. Bu, Yue ve arkadaşlarının gördüğü tablo. Farkı tek başına süreyle açıklamak da zor: Yue'nin çalışması kesişmeyi 32 milyar parametreli, uzun eğitilmiş bir modelde de ölçtü. Dönemin en güçlülerine yakın bir modelde ise eğriler kesişmedi, ama kazanç deneme sayısı arttıkça eridi. Geriye üç değişken kalıyor: eğitimin hangi modelden başladığı, ne kadar sürdüğü ve görevlerin çeşitliliği.
 
-Çünkü iki farklı soruyu ayırıyor. "Hangi model daha kullanışlı" sorusunun cevabı ilk denemedeki başarıdır ve orada eğitilmiş model kazanır. "Eğitim yeni bir yetenek ekledi mi" sorusunun cevabı ise sınırdadır ve onu ancak çok sayıda denemeyle görebilirsin. Ürün kararı birinciye, bilimsel iddia ikincisine bakar.
+Aralık 2026 itibarıyla soru açık. Yeni yeteneğin neye benzeyebileceğini gösteren bir örnek de var: iki metin işlemini ayrı ayrı yapabilen bir model, ödülle eğitilince daha önce görmediği biçimde ikisini art arda yapmayı öğrenebiliyor.
 
-## Doğrulanabilir ödülün disiplini
-
-**Yöntemin kapsamı doğrulayıcının kapsamıdır.** Ucuz ve güvenilir bir kural kurulamıyorsa mekanizma çalışmaz.
-
-**Sonuç ödülü gerekçeyi denetlemez.** Doğru cevaba yanlış yoldan varan çözüm de tam puan alır.
-
-**Kazanç ilk denemede ölçülür, sınır çok denemede.** İki ölçü farklı soruları yanıtlıyor; birini öbürünün yerine kullanmak yanıltıcı.
-
-**Sınırın genişleyip genişlemediği hâlâ açık bir soru.** Temel modelin zaten güçlü olduğu görevlerde sınır daralıyor; uzun ve çeşitli bir eğitimde, temel modelin zayıf olduğu görevlerde genişleyebiliyor.
-
-**Akıl yürütme eğitimi genel yardımseverliği getirmez.** Ölçülen tabloda tercih kümelerindeki sıçrama ayrı aşamalardan geliyor.
-
-**Uzunluk kendiliğinden büyür ve bunun bir faturası vardır.** Çalışmanın kendi sınırlar bölümü, basit sorularda gereğinden fazla düşünmeyi açık bir sorun olarak kaydediyor; fatura 33\. makaledeki muhasebeden okunuyor.
-
-**Bu modeller farklı istem alışkanlıkları ister.** Aynı çalışma, birkaç örnekli istemin bu modellerde başarıyı **düşürdüğünü** ve sorunun doğrudan, örneksiz sorulmasını öneriyor — 22\. ve 23\. makalelerdeki reçetelerin tersi.
+Böyle iddiaları okurken iki şeye bak. Birincisi, hangi deneme sayısından söz edildiği. "Hangi model daha kullanışlı" sorusunun cevabı ilk denemedeki başarıdır, çünkü çoğu üründe yüzlerce aday arasından doğruyu seçecek bir sınayıcı yoktur. "Eğitim yeni bir yetenek ekledi mi" sorusunun cevabı ise sınırdadır ve onu ancak çok sayıda denemeyle görebilirsin. İkincisi, hangi soruların eklendiği ve hangilerinin kaybolduğu; toplam oran bu ikisini birbirine götürür. Yue'nin 30 soruluk AIME 2024 ölçümünde, soru başına 1.024 denemede temel model 23, eğitilmiş model 19 soru çözdü ve 19'un hepsi 23'ün içindeydi: dört kayıp, yeni soru yok. O ölçümde eğitim dağılımı gerçekten değiştirmişti, ama yaptığı, zaten bulunabilen doğruları sıklaştırmaktı.
 
 ### Sırada ne var
 
-Bu makalede ödülü veren şey bir kuraldı ve kuralın kurulabildiği yer dardı. Ama 33\. makalede adayları puanlayan bir doğrulayıcıdan da söz etmiştik ve orada puanı veren bir modeldi.
-
-İki düzenek aynı soruya bakıyor: bir cevabın doğru olup olmadığını, cevabın kendisinden daha ucuza söyleyebilir miyiz? Sonraki makale bu soruyu doğrudan ele alıyor — doğrulayıcılar nasıl eğitiliyor, modelin kendi cevabını kontrol etmesi ne kadar işe yarıyor ve üretmek ile doğrulamak arasındaki asimetri nerede bozuluyor?
+Burada puanı hep bir kural verdi ve kuralın kurulabildiği yer dardı. 33\. makalede ise adayları puanlayan doğrulayıcı bir modeldi. Cevap anahtarı olmayan bir soruda modelin cevabını yine bir model denetleyebilir mi, hatta model kendi cevabını denetleyebilir mi? Sonraki makale bunu ele alıyor.
 
 ## Kaynakça
 
+- Lambert, N., Morrison, J., Pyatkin, V., Huang, S., Ivison, H., Brahman, F. ve ark. (2024). *Tulu 3: Pushing Frontiers in Open Language Model Post-Training*. arXiv:2411.15124. [Bağlantı](https://arxiv.org/abs/2411.15124)
 - Zelikman, E., Wu, Y., Mu, J. & Goodman, N. D. (2022). *STaR: Bootstrapping Reasoning With Reasoning*. NeurIPS 2022. [Bağlantı](https://papers.nips.cc/paper_files/paper/2022/hash/639a9a172c044fbb64175b5fad42e9a5-Abstract-Conference.html)
-- DeepSeek-AI (Guo, D., Yang, D., Zhang, H. ve ark.) (2025). *DeepSeek-R1 incentivizes reasoning in LLMs through reinforcement learning*. Nature, 645, s. 633–638. [Bağlantı](https://www.nature.com/articles/s41586-025-09422-z)
-- Yue, Y., Chen, Z., Lu, R., Zhao, A., Wang, Z., Yue, Y., Song, S. & Huang, G. (2025). *Does Reinforcement Learning Really Incentivize Reasoning Capacity in LLMs Beyond the Base Model?*. NeurIPS 2025. [Bağlantı](http://papers.nips.cc/paper_files/paper/2025/hash/537d5aa768c2d534016a4d06f87bc8fb-Abstract-Conference.html)
+- DeepSeek-AI (Guo, D., Yang, D., Zhang, H. ve ark.) (2025). *DeepSeek-R1 incentivizes reasoning in LLMs through reinforcement learning*. Nature, 645, s. 633–638; ek bilgi dosyasıyla birlikte. [Bağlantı](https://www.nature.com/articles/s41586-025-09422-z)
+- Baker, B., Huizinga, J., Gao, L. ve ark. (2025). *Monitoring Reasoning Models for Misbehavior and the Risks of Promoting Obfuscation*. arXiv:2503.11926. [Bağlantı](https://arxiv.org/abs/2503.11926)
+- Shao, Z., Wang, P., Zhu, Q. ve ark. (2024). *DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models*. arXiv:2402.03300. [Bağlantı](https://arxiv.org/abs/2402.03300)
+- DeepSeek-AI (2025). *DeepSeek-V3.2: Pushing the Frontier of Open Large Language Models*. arXiv:2512.02556. [Bağlantı](https://arxiv.org/abs/2512.02556)
+- Yue, Y., Chen, Z., Lu, R., Zhao, A., Wang, Z., Yue, Y., Song, S. & Huang, G. (2025). *Does Reinforcement Learning Really Incentivize Reasoning Capacity in LLMs Beyond the Base Model?*. NeurIPS 2025. [Bağlantı](https://papers.nips.cc/paper_files/paper/2025/hash/537d5aa768c2d534016a4d06f87bc8fb-Abstract-Conference.html)
+- Zhou, T. (2026). *When RLVR Shrinks the Reasoning Boundary: Diagnosing Pass@k Inversion*. arXiv:2607.20543. [Bağlantı](https://arxiv.org/abs/2607.20543)
 - Liu, M., Diao, S., Lu, X., Hu, J., Dong, X., Choi, Y., Kautz, J. & Dong, Y. (2025). *ProRL: Prolonged Reinforcement Learning Expands Reasoning Boundaries in Large Language Models*. NeurIPS 2025. [Bağlantı](https://proceedings.neurips.cc/paper_files/paper/2025/hash/1a22b912945fb7c0bdd079e792b31b6f-Abstract-Conference.html)
+- Yuan, L., Chen, W., Zhang, Y. ve ark. (2025). *From f(x) and g(x) to f(g(x)): LLMs Learn New Skills in RL by Composing Old Ones*. arXiv:2509.25123. [Bağlantı](https://arxiv.org/abs/2509.25123)

@@ -10,15 +10,12 @@ import { expect, test, type Page, type Route } from "@playwright/test";
  * The sync endpoint is answered here, so no database is needed.
  */
 
-type CatalogArticle = { articleId: string; slug: string; readingOrder: number; revisedAt?: string };
+type CatalogArticle = { articleId: string; slug: string; readingOrder: number };
 
 const catalog = JSON.parse(
   readFileSync(path.join(process.cwd(), "content", "series", "catalog.json"), "utf8"),
 ) as { articles: CatalogArticle[] };
-// A long, never-revised chapter, so only the resume pill sits above the text.
-const article = [...catalog.articles]
-  .sort((a, b) => a.readingOrder - b.readingOrder)
-  .find((entry) => !entry.revisedAt && entry.readingOrder >= 20)!;
+const article = catalog.articles.find((entry) => entry.readingOrder === 20)!;
 
 const READER_DATA_KEY = "anil-lib:reader-data:v2:owner";
 const PREFERENCES_KEY = "anil-lib:reader-preferences:v1";

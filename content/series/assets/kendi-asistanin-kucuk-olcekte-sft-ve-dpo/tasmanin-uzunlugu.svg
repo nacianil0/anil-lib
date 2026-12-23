@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 376" role="img" aria-label="Yatay eksende beta, dikey eksende delta. Delta eşittir 1,5 bölü beta eğrisi soldan yukarıdan sağa aşağı inen bir hiperbol çiziyor. Dört ölçüm noktası eğrinin üstüne oturuyor: beta 0,2'de 7,57, beta 0,5'te 3,02, beta 1,0'da 1,53, beta 2,0'da 0,77. Mikro ve geniş modelin noktaları çakışıyor. Açıklama: beta onda birine inince delta on katına çıkıyor.">
-  <text x="20" y="22" font-size="13" fill="var(--text)">Aynı kayba (0,20) inen koşularda tasmanın uzunluğu</text>
-  <text x="20" y="46" font-size="13" fill="var(--text-muted)">δ — referanstan uzaklık</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 376" role="img" aria-label="Yatay eksende beta, dikey eksende delta, yani iki cevabın arasının ne kadar açıldığı. Delta eşittir 1,5 bölü beta eğrisi solda yukarıdan sağda aşağıya iniyor. Dört ölçüm noktası eğrinin üstüne oturuyor: beta 0,2'de 7,57, beta 0,5'te 3,02, beta 1,0'da 1,53, beta 2,0'da 0,77. Mikro ve geniş modelin noktaları çakışıyor. Açıklama: beta onda birine inince delta on katına çıkıyor.">
+  <text x="20" y="22" font-size="13" fill="var(--text)">Aynı kayba (0,20) inmek için gereken δ</text>
+  <text x="20" y="46" font-size="13" fill="var(--text-muted)">δ: iki cevabın arası ne kadar açıldı</text>
 
   <line x1="90" y1="60" x2="90" y2="300" stroke="var(--text)" stroke-width="1.2" />
   <line x1="90" y1="300" x2="660" y2="300" stroke="var(--text)" stroke-width="1.2" />
@@ -21,7 +21,7 @@
   <text x="349.1" y="322" font-size="13" text-anchor="middle" fill="var(--text-muted)">1,0</text>
   <text x="478.6" y="322" font-size="13" text-anchor="middle" fill="var(--text-muted)">1,5</text>
   <text x="608.2" y="322" font-size="13" text-anchor="middle" fill="var(--text-muted)">2,0</text>
-  <text x="375" y="342" font-size="13" text-anchor="middle" fill="var(--text-muted)">β — tasmanın sıkılığı (büyük β, sıkı tasma)</text>
+  <text x="375" y="342" font-size="13" text-anchor="middle" fill="var(--text-muted)">β: tasmanın sıkılığı (büyük β, sıkı tasma)</text>
 
   <path d="M 138.6 60.0 L 143.8 83.1 L 148.9 102.2 L 154.1 118.2 L 159.3 131.8 L 164.5 143.5 L 169.7 153.7 L 174.9 162.6 L 180.0 170.5 L 185.2 177.6 L 190.4 183.9 L 195.6 189.6 L 200.8 194.7 L 205.9 199.4 L 211.1 203.7 L 216.3 207.7 L 221.5 211.3 L 226.7 214.7 L 231.9 217.8 L 237.0 220.7 L 242.2 223.4 L 247.4 225.9 L 273.3 236.4 L 299.2 244.3 L 325.1 250.4 L 351.0 255.3 L 376.9 259.4 L 402.9 262.7 L 428.8 265.6 L 454.7 268.0 L 480.6 270.1 L 506.5 272.0 L 532.4 273.6 L 558.3 275.1 L 584.2 276.4 L 610.1 277.6 L 636.0 278.6" fill="none" stroke="var(--cool)" stroke-width="1.6" />
   <text x="180" y="140" font-size="13" fill="var(--cool)">eğri: δ = 1,5 ÷ β</text>

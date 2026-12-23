@@ -1,46 +1,55 @@
-<svg viewBox="0 0 720 262" xmlns="http://www.w3.org/2000/svg">
-  <text x="16" y="26" font-size="14" text-anchor="start" fill="var(--text)">arkadaşlarımla — GPT-4 tokenizer'ında altı token</text>
-
-  <text x="88" y="76" font-size="13" text-anchor="end" fill="var(--text-muted)">token</text>
-  <rect x="100" y="50" width="114" height="40" rx="4" fill="var(--surface-muted)" stroke="var(--border)" stroke-width="1"/>
-  <text x="157" y="76" font-size="15" text-anchor="middle" fill="var(--text)">ark</text>
-  <rect x="214" y="50" width="114" height="40" rx="4" fill="var(--surface-muted)" stroke="var(--border)" stroke-width="1"/>
-  <text x="271" y="76" font-size="15" text-anchor="middle" fill="var(--text)">ada</text>
-  <rect x="328" y="50" width="38" height="40" rx="4" fill="var(--surface-muted)" stroke="var(--border)" stroke-width="1"/>
-  <text x="347" y="76" font-size="15" text-anchor="middle" fill="var(--text)">ş</text>
-  <rect x="366" y="50" width="152" height="40" rx="4" fill="var(--surface-muted)" stroke="var(--border)" stroke-width="1"/>
-  <text x="442" y="76" font-size="15" text-anchor="middle" fill="var(--text)">ları</text>
-  <rect x="518" y="50" width="76" height="40" rx="4" fill="var(--surface-muted)" stroke="var(--border)" stroke-width="1"/>
-  <text x="556" y="76" font-size="15" text-anchor="middle" fill="var(--text)">ml</text>
-  <rect x="594" y="50" width="38" height="40" rx="4" fill="var(--surface-muted)" stroke="var(--border)" stroke-width="1"/>
-  <text x="613" y="76" font-size="15" text-anchor="middle" fill="var(--text)">a</text>
-
-  <line x1="100" y1="104" x2="632" y2="104" stroke="var(--border)" stroke-width="1"/>
-
-  <text x="88" y="140" font-size="13" text-anchor="end" fill="var(--text-muted)">harf</text>
-  <text x="119" y="140" font-size="15" text-anchor="middle" fill="var(--accent)">a</text>
-  <text x="157" y="140" font-size="15" text-anchor="middle" fill="var(--text-faint)">r</text>
-  <text x="195" y="140" font-size="15" text-anchor="middle" fill="var(--text-faint)">k</text>
-  <text x="233" y="140" font-size="15" text-anchor="middle" fill="var(--accent)">a</text>
-  <text x="271" y="140" font-size="15" text-anchor="middle" fill="var(--text-faint)">d</text>
-  <text x="309" y="140" font-size="15" text-anchor="middle" fill="var(--accent)">a</text>
-  <text x="347" y="140" font-size="15" text-anchor="middle" fill="var(--text-faint)">ş</text>
-  <text x="385" y="140" font-size="15" text-anchor="middle" fill="var(--text-faint)">l</text>
-  <text x="423" y="140" font-size="15" text-anchor="middle" fill="var(--accent)">a</text>
-  <text x="461" y="140" font-size="15" text-anchor="middle" fill="var(--text-faint)">r</text>
-  <text x="499" y="140" font-size="15" text-anchor="middle" fill="var(--text-faint)">ı</text>
-  <text x="537" y="140" font-size="15" text-anchor="middle" fill="var(--text-faint)">m</text>
-  <text x="575" y="140" font-size="15" text-anchor="middle" fill="var(--text-faint)">l</text>
-  <text x="613" y="140" font-size="15" text-anchor="middle" fill="var(--accent)">a</text>
-
-  <text x="88" y="186" font-size="13" text-anchor="end" fill="var(--text-muted)">token'daki a</text>
-  <text x="157" y="186" font-size="15" text-anchor="middle" fill="var(--accent)">1</text>
-  <text x="271" y="186" font-size="15" text-anchor="middle" fill="var(--accent)">2</text>
-  <text x="347" y="186" font-size="15" text-anchor="middle" fill="var(--text-faint)">0</text>
-  <text x="442" y="186" font-size="15" text-anchor="middle" fill="var(--accent)">1</text>
-  <text x="556" y="186" font-size="15" text-anchor="middle" fill="var(--text-faint)">0</text>
-  <text x="613" y="186" font-size="15" text-anchor="middle" fill="var(--accent)">1</text>
-  <text x="648" y="186" font-size="15" text-anchor="start" fill="var(--text)">= 5</text>
-
-  <text x="16" y="230" font-size="13" text-anchor="start" fill="var(--text-faint)">sınırlar dilbilgisine göre değil sıklığa göre çizilir; aranan harf altı kutunun dördüne dağılır</text>
+<svg viewBox="0 0 640 268" xmlns="http://www.w3.org/2000/svg">
+  <text x="28" y="26" font-size="18" text-anchor="start" fill="var(--text)">GPT-4: 6 parça</text>
+  <text x="612" y="26" font-size="18" text-anchor="end" fill="var(--accent)">3 + 3 + 1 = 7</text>
+  <rect x="28" y="38" width="122" height="44" rx="4" fill="var(--surface-muted)" stroke="var(--border)" stroke-width="1"/>
+  <text x="89" y="67" font-size="21" text-anchor="middle" fill="var(--text)">ark</text>
+  <rect x="154" y="38" width="122" height="44" rx="4" fill="var(--surface-muted)" stroke="var(--border)" stroke-width="1"/>
+  <text x="215" y="67" font-size="21" text-anchor="middle" fill="var(--text)">ada</text>
+  <rect x="280" y="38" width="38" height="44" rx="4" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
+  <text x="299" y="67" font-size="21" text-anchor="middle" fill="var(--accent)">ş</text>
+  <rect x="322" y="38" width="164" height="44" rx="4" fill="var(--surface-muted)" stroke="var(--border)" stroke-width="1"/>
+  <text x="404" y="67" font-size="21" text-anchor="middle" fill="var(--text)">ları</text>
+  <rect x="490" y="38" width="80" height="44" rx="4" fill="var(--surface-muted)" stroke="var(--border)" stroke-width="1"/>
+  <text x="530" y="67" font-size="21" text-anchor="middle" fill="var(--text)">ml</text>
+  <rect x="574" y="38" width="38" height="44" rx="4" fill="var(--surface-muted)" stroke="var(--border)" stroke-width="1"/>
+  <text x="593" y="67" font-size="21" text-anchor="middle" fill="var(--text)">a</text>
+  <rect x="280" y="94" width="38" height="66" fill="var(--accent-soft)"/>
+  <text x="47" y="120" font-size="23" text-anchor="middle" fill="var(--text)">a</text>
+  <text x="89" y="120" font-size="23" text-anchor="middle" fill="var(--text)">r</text>
+  <text x="131" y="120" font-size="23" text-anchor="middle" fill="var(--text)">k</text>
+  <text x="173" y="120" font-size="23" text-anchor="middle" fill="var(--text)">a</text>
+  <text x="215" y="120" font-size="23" text-anchor="middle" fill="var(--text)">d</text>
+  <text x="257" y="120" font-size="23" text-anchor="middle" fill="var(--text)">a</text>
+  <text x="299" y="120" font-size="23" text-anchor="middle" fill="var(--accent)">ş</text>
+  <text x="341" y="120" font-size="23" text-anchor="middle" fill="var(--text)">l</text>
+  <text x="383" y="120" font-size="23" text-anchor="middle" fill="var(--text)">a</text>
+  <text x="425" y="120" font-size="23" text-anchor="middle" fill="var(--text)">r</text>
+  <text x="467" y="120" font-size="23" text-anchor="middle" fill="var(--text)">ı</text>
+  <text x="509" y="120" font-size="23" text-anchor="middle" fill="var(--text)">m</text>
+  <text x="551" y="120" font-size="23" text-anchor="middle" fill="var(--text)">l</text>
+  <text x="593" y="120" font-size="23" text-anchor="middle" fill="var(--text)">a</text>
+  <text x="47" y="149" font-size="17" text-anchor="middle" fill="var(--text-muted)">1</text>
+  <text x="89" y="149" font-size="17" text-anchor="middle" fill="var(--text-muted)">2</text>
+  <text x="131" y="149" font-size="17" text-anchor="middle" fill="var(--text-muted)">3</text>
+  <text x="173" y="149" font-size="17" text-anchor="middle" fill="var(--text-muted)">4</text>
+  <text x="215" y="149" font-size="17" text-anchor="middle" fill="var(--text-muted)">5</text>
+  <text x="257" y="149" font-size="17" text-anchor="middle" fill="var(--text-muted)">6</text>
+  <text x="299" y="149" font-size="17" text-anchor="middle" fill="var(--accent)">7</text>
+  <text x="341" y="149" font-size="17" text-anchor="middle" fill="var(--text-muted)">8</text>
+  <text x="383" y="149" font-size="17" text-anchor="middle" fill="var(--text-muted)">9</text>
+  <text x="425" y="149" font-size="17" text-anchor="middle" fill="var(--text-muted)">10</text>
+  <text x="467" y="149" font-size="17" text-anchor="middle" fill="var(--text-muted)">11</text>
+  <text x="509" y="149" font-size="17" text-anchor="middle" fill="var(--text-muted)">12</text>
+  <text x="551" y="149" font-size="17" text-anchor="middle" fill="var(--text-muted)">13</text>
+  <text x="593" y="149" font-size="17" text-anchor="middle" fill="var(--text-muted)">14</text>
+  <rect x="28" y="172" width="122" height="44" rx="4" fill="var(--surface-muted)" stroke="var(--border)" stroke-width="1"/>
+  <text x="89" y="201" font-size="21" text-anchor="middle" fill="var(--text)">ark</text>
+  <rect x="154" y="172" width="164" height="44" rx="4" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
+  <text x="236" y="201" font-size="21" text-anchor="middle" fill="var(--accent)">adaş</text>
+  <rect x="322" y="172" width="164" height="44" rx="4" fill="var(--surface-muted)" stroke="var(--border)" stroke-width="1"/>
+  <text x="404" y="201" font-size="21" text-anchor="middle" fill="var(--text)">ları</text>
+  <rect x="490" y="172" width="122" height="44" rx="4" fill="var(--surface-muted)" stroke="var(--border)" stroke-width="1"/>
+  <text x="551" y="201" font-size="21" text-anchor="middle" fill="var(--text)">mla</text>
+  <text x="28" y="246" font-size="18" text-anchor="start" fill="var(--text)">GPT-4o: 4 parça</text>
+  <text x="612" y="246" font-size="18" text-anchor="end" fill="var(--accent)">3 + 4 = 7</text>
 </svg>

@@ -1,35 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" role="img" aria-label="Üç bölmeli bir şekil. Üst bölmede kurulum verilir: kayıp f(w) eşittir yarım çarpı w1 karesi artı yirmi w2 karesi; nokta (2; 1); gradyan (2; 20); gradyanın uzunluğu 20,0998. Orta bölmede beş satırlık bir tablo vardır; sütunlar birim yön, nokta çarpım ve okuma. Birinci satır (1; 0) yönü, değer artı 2,0000, okuması yalnızca birinci eksende ilerlemek. İkinci satır (0; 1) yönü, değer artı 20,0000, okuması yalnızca ikinci eksende ilerlemek. Üçüncü satır (0,7071; 0,7071) yönü, değer artı 15,5563, okuması iki eksende birden ilerlemek. Dördüncü satır gradyanın kendi yönü (0,0995; 0,9950), değer artı 20,0998, okuması ulaşılabilecek en büyük değer ve gradyanın uzunluğuna eşit; bu satır vurguludur. Beşinci satır ters yön (eksi 0,0995; eksi 0,9950), değer eksi 20,0998, okuması ulaşılabilecek en küçük değer, yani en dik iniş; bu satır da vurguludur. Alt bölmede bir kutu içinde sonuç durur: hiçbir birim yön gradyanın uzunluğundan büyük bir değişim veremez, çünkü nokta çarpım iki uzunluğun çarpımını aşamaz; eşitlik yalnızca yönler çakıştığında olur. En altta bir kayıt: beş değerin tamamı verilen gradyandan elle hesaplanmıştır.">
-  <text x="20" y="30" font-size="13" fill="var(--text)">f(w) = ½(w₁² + 20w₂²) · nokta (2; 1) · gradyan (2; 20) · uzunluk 20,0998</text>
-  <line x1="20" y1="44" x2="700" y2="44" stroke="var(--border)" />
-
-  <text x="20" y="70" font-size="13" font-weight="bold" fill="var(--text-muted)">birim yön</text>
-  <text x="280" y="70" font-size="13" font-weight="bold" fill="var(--text-muted)">nokta çarpım</text>
-  <text x="410" y="70" font-size="13" font-weight="bold" fill="var(--text-muted)">okuma</text>
-
-  <text x="20" y="96" font-size="13" fill="var(--text)">(1; 0)</text>
-  <text x="280" y="96" font-size="13" fill="var(--text)">+2,0000</text>
-  <text x="410" y="96" font-size="13" fill="var(--text-muted)">yalnızca birinci eksende ilerlemek</text>
-
-  <text x="20" y="120" font-size="13" fill="var(--text)">(0; 1)</text>
-  <text x="280" y="120" font-size="13" fill="var(--text)">+20,0000</text>
-  <text x="410" y="120" font-size="13" fill="var(--text-muted)">yalnızca ikinci eksende ilerlemek</text>
-
-  <text x="20" y="144" font-size="13" fill="var(--text)">(0,7071; 0,7071)</text>
-  <text x="280" y="144" font-size="13" fill="var(--text)">+15,5563</text>
-  <text x="410" y="144" font-size="13" fill="var(--text-muted)">iki eksende birden ilerlemek</text>
-
-  <text x="20" y="170" font-size="13" font-weight="bold" fill="var(--accent)">gradyanın yönü (0,0995; 0,9950)</text>
-  <text x="280" y="170" font-size="13" font-weight="bold" fill="var(--accent)">+20,0998</text>
-  <text x="410" y="170" font-size="13" fill="var(--accent)">en büyük değer — gradyanın uzunluğu</text>
-
-  <text x="20" y="194" font-size="13" font-weight="bold" fill="var(--cool)">ters yön (−0,0995; −0,9950)</text>
-  <text x="280" y="194" font-size="13" font-weight="bold" fill="var(--cool)">−20,0998</text>
-  <text x="410" y="194" font-size="13" fill="var(--cool)">en küçük değer — en dik iniş</text>
-
-  <line x1="20" y1="212" x2="700" y2="212" stroke="var(--border)" />
-  <rect x="20" y="224" width="680" height="58" fill="var(--surface-muted)" stroke="var(--border)" />
-  <text x="34" y="248" font-size="13" fill="var(--text)">Hiçbir birim yön gradyanın uzunluğundan büyük bir değişim veremez: nokta çarpım</text>
-  <text x="34" y="268" font-size="13" fill="var(--text)">iki uzunluğun çarpımını aşamaz ve eşitlik yalnızca yönler çakışınca gerçekleşir.</text>
-
-  <text x="20" y="308" font-size="13" fill="var(--text-faint)">Beş değerin tamamı verilen gradyandan elle hesaplandı.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 350" role="img" aria-label="Uzun ve dar bir vadinin eşyükselti çizgileri. (2; 1) noktasından aynı boyda dört ok çıkıyor. Yukarı bakan ok gradyandır, kaybı birim başına 20,1 artırır. Aşağı bakan ok ters gradyandır, kaybı 20,1 azaltır ve içinden geçtiği eşyükselti çizgisine diktir. Köşegen ok 15,6 azaltır. Sola, dibe bakan ok yalnız 10,7 azaltır; ucundan (0; 0) dibine kesikli bir çizgi gider. Ters gradyan ile dibe giden yön arasındaki açı 57,7 derece.">
+  <defs>
+    <clipPath id="okc-95-vadi">
+      <rect x="10" y="20" width="540" height="256" />
+    </clipPath>
+  </defs>
+  <g clip-path="url(#okc-95-vadi)" fill="none" stroke="var(--border)" stroke-width="1.1">
+    <ellipse cx="120" cy="216" rx="141.4" ry="31.6" />
+    <ellipse cx="120" cy="216" rx="244.9" ry="54.8" />
+    <ellipse cx="120" cy="216" rx="374.2" ry="83.7" />
+    <ellipse cx="120" cy="216" rx="489.9" ry="109.5" stroke="var(--text-muted)" stroke-width="1.4" />
+    <ellipse cx="120" cy="216" rx="600.0" ry="134.2" />
+  </g>
+  <line x1="235.0" y1="158.5" x2="126" y2="213" stroke="var(--text-faint)" stroke-dasharray="4 4" />
+  <line x1="320.0" y1="116.0" x2="328.6" y2="30.4" stroke="var(--text-muted)" stroke-width="2.6" />
+  <polygon points="329.5,21.5 333.0,30.9 324.1,30.0" fill="var(--text-muted)" />
+  <line x1="320.0" y1="116.0" x2="243.1" y2="154.5" stroke="var(--text)" stroke-width="2.6" />
+  <polygon points="235.0,158.5 241.1,150.4 245.1,158.5" fill="var(--text)" />
+  <line x1="320.0" y1="116.0" x2="259.2" y2="176.8" stroke="var(--cool)" stroke-width="2.6" />
+  <polygon points="252.8,183.2 256.0,173.6 262.4,180.0" fill="var(--cool)" />
+  <line x1="320.0" y1="116.0" x2="311.4" y2="201.6" stroke="var(--accent)" stroke-width="3.2" />
+  <polygon points="310.5,210.5 307.0,201.1 315.9,202.0" fill="var(--accent)" />
+  <circle cx="320" cy="116" r="5" fill="var(--text)" />
+  <circle cx="120" cy="216" r="4.5" fill="var(--text)" />
+  <text x="332" y="106" font-size="14" font-weight="bold" fill="var(--text)">(2; 1)</text>
+  <text x="112" y="238" font-size="14" text-anchor="middle" fill="var(--text)">dip (0; 0)</text>
+  <text x="342" y="40" font-size="14" fill="var(--text-muted)">gradyan +20,1</text>
+  <text x="322" y="232" font-size="14" font-weight="bold" fill="var(--accent)">ters gradyan −20,1</text>
+  <text x="286" y="210" font-size="14" font-weight="bold" text-anchor="end" fill="var(--cool)">köşegen −15,6</text>
+  <text x="224" y="146" font-size="14" font-weight="bold" text-anchor="end" fill="var(--text)">dibe doğru −10,7</text>
+  <text x="16" y="306" font-size="14" fill="var(--text-muted)">Oklar aynı boyda; sayılar kaybın birim adım başına değişimi.</text>
+  <text x="16" y="332" font-size="14" fill="var(--text-muted)">Ters gradyan ile dibe giden yön arasındaki açı 57,7 derece.</text>
 </svg>

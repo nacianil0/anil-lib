@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 352" role="img" aria-label="İki sütunlu karşılaştırma tablosu; sütunlar yoğun katman ve uzmanlar karışımı katmanı. Satırlar: token başına çalışan parametre, toplam parametre, token başına hesap, bellekte tutulan parametre ve cihazlar arası iletişim. Yoğun katmanda çalışan parametre toplam parametreye eşittir, toplam parametre katmanın kendi boyudur, hesap parametreyle doğru orantılıdır, bellek çalışan parametreyle aynıdır ve ek iletişim yoktur. Uzmanlar karışımında çalışan parametre yalnızca seçilen uzman sayısına bağlıdır, toplam parametre uzman sayısıyla çarpılır, hesap yalnızca seçilenlere göre artar, bellek toplam parametreye göre ödenir ve uzmanlar cihazlara dağıtılmışsa her katmanda hepsi-hepsiye iletişim gerekir. Altta iki gerçek model: biri 47 milyar toplam ve 13 milyar etkin parametreyle sekiz uzmandan ikisini seçiyor, öteki 671 milyar toplam ve 37 milyar etkin parametre taşıyor. En altta bir kayıt: sekiz uzmandan ikisini seçmek katmanın parametresini sekiz kat büyütürken token başına hesabı yalnızca iki kat artırır.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 352" role="img" aria-label="İki sütunlu tablo: yoğun katman ve uzmanlar karışımı. Token başına çalışan parametre: toplamın tamamı; yalnızca seçilen k uzman. Toplam parametre: katmanın kendi boyu; uzman sayısıyla çarpılır. Token başına hesap: parametreyle orantılı; yalnızca seçilenlere göre. Bellekte tutulan: çalışanla aynı; toplamın tamamı. Cihazlar arası iletişim: model bölünürse var; uzmanlar dağıtılırsa hepsi-hepsiye. Altta iki model. Mixtral: 8 uzmandan 2'si çalışıyor, 47 milyar toplam, 13 milyar çalışan. DeepSeek-V3: 257 uzmandan 9'u çalışıyor, 671 milyar toplam, 37 milyar çalışan. En altta: sekiz uzmandan ikisini seçince katmanın parametresi sekiz, hesabı iki kat büyür; dikkat çoğalmadığı için Mixtral'ın bütününde oranlar 6,5 ve 1,8 kat.">
   <text x="30" y="24" font-size="13" font-weight="bold" fill="var(--text)">ne ölçülüyor</text>
   <text x="270" y="24" font-size="13" font-weight="bold" fill="var(--text)">yoğun katman</text>
   <text x="470" y="24" font-size="13" font-weight="bold" fill="var(--text)">uzmanlar karışımı</text>
@@ -24,15 +24,15 @@
 
   <rect x="20" y="170" width="680" height="30" fill="var(--surface-muted)" />
   <text x="30" y="190" font-size="13" fill="var(--text)">cihazlar arası iletişim</text>
-  <text x="270" y="190" font-size="13" fill="var(--text)">ek yok</text>
-  <text x="470" y="190" font-size="13" fill="var(--accent)">her katmanda hepsi-hepsiye</text>
+  <text x="270" y="190" font-size="13" fill="var(--text)">model bölünürse var</text>
+  <text x="470" y="190" font-size="13" fill="var(--accent)">dağıtılırsa hepsi-hepsiye</text>
 
   <line x1="20" y1="210" x2="700" y2="210" stroke="var(--border)" />
   <text x="20" y="234" font-size="13" font-weight="bold" fill="var(--text)">iki gerçek model</text>
-  <text x="20" y="258" font-size="13" fill="var(--text-muted)">sekiz uzmandan iki seçim: 47 milyar toplam, 13 milyar etkin.</text>
-  <text x="20" y="278" font-size="13" fill="var(--text-muted)">671 milyar toplam, 37 milyar etkin.</text>
+  <text x="20" y="258" font-size="13" fill="var(--text-muted)">Mixtral: 8 uzmandan 2'si çalışıyor; 47 milyar toplam, 13 milyar çalışan.</text>
+  <text x="20" y="278" font-size="13" fill="var(--text-muted)">DeepSeek-V3: 257 uzmandan 9'u çalışıyor; 671 milyar toplam, 37 milyar çalışan.</text>
 
   <line x1="20" y1="294" x2="700" y2="294" stroke="var(--border)" />
-  <text x="20" y="318" font-size="13" fill="var(--accent)">Sekiz uzmandan ikisini seçmek: katmanın parametresi sekiz kat büyür,</text>
-  <text x="20" y="338" font-size="13" fill="var(--accent)">token başına hesap yalnızca iki kat artar.</text>
+  <text x="20" y="318" font-size="13" fill="var(--accent)">Sekiz uzmandan ikisini seçmek: katmanın parametresi sekiz, hesabı iki kat büyür.</text>
+  <text x="20" y="338" font-size="13" fill="var(--accent)">Dikkat çoğalmadığı için Mixtral'ın bütününde oranlar 6,5 ve 1,8 kat.</text>
 </svg>

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 496" role="img" aria-label="Dokuz basamaklı dikey bir akış. bugün token'ının dört sayılık vektörü yukarıdan aşağı dokuz basamaktan geçer; sağda her basamaktaki vektör boyu yazar. Yalnızca dördüncü basamak, maskelenmiş dikkat, vurguludur ve ona soldan iki ok gelir: başla ve kedi konumlarından. Son basamak yedi olasılık verir, uyudu için 0,061.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 496" role="img" aria-label="Dokuz basamaklı dikey bir akış. bugün token'ının vektörü sırasıyla şuralardan geçer: token ve konum embedding'lerinin toplanması, katman normalleştirme, sorgu-anahtar-değer, maskelenmiş dikkat, başları birleştiren matris ve artık toplama, katman normalleştirme, ileri besleme ve artık toplama, ikinci blok ile son normalleştirme, çıktı tablosu ve softmax. Sağda vektör boyu yazar: çoğu basamakta 4, ileri beslemede 4'ten 8'e ve 4'e, sonda 7 olasılık. Dördüncü ve sekizinci basamak vurguludur; soldaki başla ve kedi konumlarından ikisine de ok gider. Son basamakta uyudu'ya 0,061 düşer. Altta, komşuların anahtar ve değerlerinin yalnız dikkatte, toplam iki kez okunduğu yazar.">
   <defs>
     <marker id="ok-103-yol" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
       <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--text-muted)" />
@@ -27,12 +27,12 @@
   <line x1="340" y1="174" x2="340" y2="186" stroke="var(--text-muted)" stroke-width="1.2" marker-end="url(#ok-103-yol)" />
 
   <rect x="150" y="188" width="380" height="30" rx="4" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.4" />
-  <text x="162" y="208" font-size="13" fill="var(--text)">4  maskelenmiş dikkat: komşulara bakan tek basamak</text>
+  <text x="162" y="208" font-size="13" fill="var(--text)">4  maskelenmiş dikkat: komşulara ilk bakış</text>
   <text x="544" y="208" font-size="13" fill="var(--text-muted)">2 + 2</text>
   <line x1="340" y1="218" x2="340" y2="230" stroke="var(--text-muted)" stroke-width="1.2" marker-end="url(#ok-103-yol)" />
 
   <rect x="150" y="232" width="380" height="30" rx="4" fill="var(--surface)" stroke="var(--border)" />
-  <text x="162" y="252" font-size="13" fill="var(--text)">5  başları birleştiren izdüşüm + artık toplama</text>
+  <text x="162" y="252" font-size="13" fill="var(--text)">5  başları birleştiren matris + artık toplama</text>
   <text x="544" y="252" font-size="13" fill="var(--text-muted)">4</text>
   <line x1="340" y1="262" x2="340" y2="274" stroke="var(--text-muted)" stroke-width="1.2" marker-end="url(#ok-103-yol)" />
 
@@ -46,16 +46,17 @@
   <text x="544" y="340" font-size="13" fill="var(--text-muted)">4 → 8 → 4</text>
   <line x1="340" y1="350" x2="340" y2="362" stroke="var(--text-muted)" stroke-width="1.2" marker-end="url(#ok-103-yol)" />
 
-  <rect x="150" y="364" width="380" height="30" rx="4" fill="var(--surface)" stroke="var(--border)" />
-  <text x="162" y="384" font-size="13" fill="var(--text)">8  ikinci blok (2–7 yeniden) + son normalleştirme</text>
+  <rect x="150" y="364" width="380" height="30" rx="4" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.4" />
+  <text x="162" y="384" font-size="13" fill="var(--text)">8  ikinci blok (2–7, ikinci bakış) + son normalleştirme</text>
   <text x="544" y="384" font-size="13" fill="var(--text-muted)">4</text>
   <line x1="340" y1="394" x2="340" y2="406" stroke="var(--text-muted)" stroke-width="1.2" marker-end="url(#ok-103-yol)" />
 
   <rect x="150" y="408" width="380" height="30" rx="4" fill="var(--surface)" stroke="var(--border)" />
-  <text x="162" y="428" font-size="13" fill="var(--text)">9  bağlanmış çıktı izdüşümü + softmax → uyudu 0,061</text>
+  <text x="162" y="428" font-size="13" fill="var(--text)">9  çıktı tablosu + softmax → uyudu 0,061</text>
   <text x="544" y="428" font-size="13" fill="var(--text-muted)">7 olasılık</text>
 
   <text x="12" y="134" font-size="13" fill="var(--text-faint)">önceki konumlar</text>
+  <path d="M 60 174 V 379 H 146" fill="none" stroke="var(--accent)" stroke-width="1.4" marker-end="url(#ok-103-komsu)" />
   <rect x="12" y="144" width="124" height="30" rx="4" fill="var(--surface-muted)" stroke="var(--accent)" />
   <text x="22" y="164" font-size="13" fill="var(--text)">başla · konum 0</text>
   <rect x="12" y="232" width="124" height="30" rx="4" fill="var(--surface-muted)" stroke="var(--accent)" />
@@ -63,6 +64,6 @@
   <line x1="136" y1="162" x2="146" y2="197" stroke="var(--accent)" stroke-width="1.4" marker-end="url(#ok-103-komsu)" />
   <line x1="136" y1="244" x2="146" y2="210" stroke="var(--accent)" stroke-width="1.4" marker-end="url(#ok-103-komsu)" />
 
-  <text x="20" y="464" font-size="13" fill="var(--text-muted)">Yalnızca 4. basamak başka konumların anahtar ve değerlerini okur; uyudu maskelidir.</text>
-  <text x="20" y="486" font-size="13" fill="var(--text-faint)">Kalan sekiz basamak bu konumun kendi sayıları üzerinde çalışır. Ağırlıklar rastgeledir.</text>
+  <text x="20" y="464" font-size="13" fill="var(--text-muted)">Komşuların anahtar ve değerleri yalnız dikkatte okunur: her blokta bir kez, toplam iki kez.</text>
+  <text x="20" y="486" font-size="13" fill="var(--text-faint)">Dikkat bugün'ün kendisini de tartar; uyudu maskelidir. Ağırlıklar rastgeledir.</text>
 </svg>

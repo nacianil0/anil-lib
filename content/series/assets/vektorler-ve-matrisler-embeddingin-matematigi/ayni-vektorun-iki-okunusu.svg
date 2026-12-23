@@ -1,36 +1,34 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 296" role="img" aria-label="İki panel yan yana. Sol panel başlığı koordinat listesi: üç sayılık dikey bir liste, sırasıyla 0,2 ve 0,9 ve 0,9. Yanında bu okumanın doğal kıldığı sorular yazılıdır: kaç bayt tutuyor, bellekten nasıl okunur, karta nasıl iletilir. Sağ panel başlığı uzayda yön: başlangıç noktasından çıkan bir ok çizilidir ve yanında bu okumanın doğal kıldığı sorular yazılıdır: uzunluğu ne kadar, iki ok arasındaki açı ne, iki oku topla ve farkı al. Ortada iki panelin aynı üç sayıyı gösterdiği yazılıdır. Altta bir kayıt: uzayı uzay yapan şey sayıların kendisi değil, üzerlerinde tanımlı toplama ve sayıyla çarpma işlemleridir.">
-  <rect x="20" y="34" width="320" height="186" fill="var(--surface-muted)" stroke="var(--border)" />
-  <rect x="380" y="34" width="320" height="186" fill="var(--surface-muted)" stroke="var(--border)" />
-
-  <text x="34" y="56" font-size="13" font-weight="bold" fill="var(--text)">koordinat listesi</text>
-  <text x="394" y="56" font-size="13" font-weight="bold" fill="var(--text)">uzayda yön</text>
-
-  <rect x="34" y="70" width="66" height="76" fill="var(--surface)" stroke="var(--border)" />
-  <text x="67" y="92" font-size="13" text-anchor="middle" fill="var(--text)">0,2</text>
-  <text x="67" y="115" font-size="13" text-anchor="middle" fill="var(--text)">0,9</text>
-  <text x="67" y="138" font-size="13" text-anchor="middle" fill="var(--text)">0,9</text>
-
-  <text x="116" y="90" font-size="13" fill="var(--text-muted)">doğal sorular</text>
-  <text x="116" y="112" font-size="13" fill="var(--text)">kaç bayt tutuyor</text>
-  <text x="116" y="132" font-size="13" fill="var(--text)">bellekten nasıl okunur</text>
-  <text x="116" y="152" font-size="13" fill="var(--text)">karta nasıl iletilir</text>
-
-  <line x1="394" y1="146" x2="470" y2="146" stroke="var(--border)" />
-  <line x1="394" y1="146" x2="394" y2="76" stroke="var(--border)" />
-  <line x1="394" y1="146" x2="458" y2="86" stroke="var(--accent)" stroke-width="2" />
-  <polygon points="458,86 444,88 452,97" fill="var(--accent)" />
-
-  <text x="486" y="90" font-size="13" fill="var(--text-muted)">doğal sorular</text>
-  <text x="486" y="112" font-size="13" fill="var(--text)">uzunluğu ne kadar</text>
-  <text x="486" y="132" font-size="13" fill="var(--text)">iki ok arasındaki açı</text>
-  <text x="486" y="152" font-size="13" fill="var(--text)">iki oku topla, farkı al</text>
-
-  <text x="34" y="180" font-size="13" fill="var(--text-faint)">aynı üç sayı</text>
-  <text x="34" y="202" font-size="13" fill="var(--text)">saklama ve iletme işi</text>
-  <text x="394" y="180" font-size="13" fill="var(--text-faint)">aynı üç sayı</text>
-  <text x="394" y="202" font-size="13" fill="var(--text)">öğrenmenin kurduğu yapı</text>
-
-  <line x1="20" y1="240" x2="700" y2="240" stroke="var(--border)" />
-  <text x="20" y="264" font-size="13" fill="var(--text-muted)">Uzayı uzay yapan şey sayıların kendisi değil, üzerlerinde tanımlı iki işlemdir:</text>
-  <text x="20" y="284" font-size="13" fill="var(--text-muted)">toplama ve sayıyla çarpma. Fark, yani yön, bu iki işlemden doğar.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" role="img" aria-label="İki panel aynı üç sayıyı gösteriyor: 0,2; 0,9; 0,9. Solda koordinat listesi: sayılar alt alta, yanında kaç bayt tutuyor, bellekten nasıl okunur, karta nasıl iletilir soruları. Sağda uzayda ok: aynı sayılar üç eksenli bir çizimde başlangıçtan çıkan bir ok. Yanında iki ayrı başlık var. İki işlemle gelenler: topla, katını al, farkı al. Ölçü seçilince gelenler: uzunluk, açı, uzaklık. Altta: Toplama ve sayıyla çarpma farkı tanımlar; uzunluk ile açı için ayrıca bir ölçü gerekir.">
+  <defs>
+    <marker id="ok-okunus" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="var(--accent)" />
+    </marker>
+  </defs>
+  <rect x="16" y="16" width="318" height="212" rx="6" fill="var(--surface-muted)" stroke="var(--border)" />
+  <rect x="350" y="16" width="354" height="212" rx="6" fill="var(--surface-muted)" stroke="var(--border)" />
+  <text x="34" y="44" font-size="15" font-weight="bold" fill="var(--text)">Koordinat listesi</text>
+  <text x="368" y="44" font-size="15" font-weight="bold" fill="var(--text)">Uzayda ok</text>
+  <rect x="34" y="72" width="70" height="104" fill="var(--surface)" stroke="var(--border)" />
+  <text x="69" y="98" font-size="15" text-anchor="middle" fill="var(--text)">0,2</text>
+  <text x="69" y="130" font-size="15" text-anchor="middle" fill="var(--text)">0,9</text>
+  <text x="69" y="162" font-size="15" text-anchor="middle" fill="var(--text)">0,9</text>
+  <text x="126" y="98" font-size="15" fill="var(--text)">kaç bayt tutuyor</text>
+  <text x="126" y="130" font-size="15" fill="var(--text)">bellekten nasıl okunur</text>
+  <text x="126" y="162" font-size="15" fill="var(--text)">karta nasıl iletilir</text>
+  <line x1="410" y1="168" x2="494" y2="168" stroke="var(--text-faint)" stroke-width="1" />
+  <line x1="410" y1="168" x2="410" y2="80" stroke="var(--text-faint)" stroke-width="1" />
+  <line x1="410" y1="168" x2="378" y2="200" stroke="var(--text-faint)" stroke-width="1" />
+  <text x="390" y="212" font-size="13" fill="var(--text-muted)">1</text>
+  <text x="486" y="186" font-size="13" fill="var(--text-muted)">2</text>
+  <text x="396" y="88" font-size="13" fill="var(--text-muted)">3</text>
+  <line x1="474" y1="174" x2="474" y2="106" stroke="var(--text-faint)" stroke-width="1" stroke-dasharray="3 4" />
+  <line x1="410" y1="168" x2="474" y2="174" stroke="var(--text-faint)" stroke-width="1" stroke-dasharray="3 4" />
+  <line x1="410" y1="168" x2="474" y2="98" stroke="var(--accent)" stroke-width="2.5" marker-end="url(#ok-okunus)" />
+  <text x="520" y="88" font-size="14" fill="var(--text-muted)">İki işlemle gelenler</text>
+  <text x="520" y="112" font-size="15" fill="var(--text)">topla, katını al,</text>
+  <text x="520" y="133" font-size="15" fill="var(--text)">farkı al</text>
+  <text x="520" y="170" font-size="14" fill="var(--text-muted)">Ölçü seçilince gelenler</text>
+  <text x="520" y="194" font-size="15" fill="var(--text)">uzunluk, açı, uzaklık</text>
+  <text x="16" y="260" font-size="15" fill="var(--text-muted)">Toplama ve sayıyla çarpma farkı tanımlar;</text>
+  <text x="16" y="284" font-size="15" fill="var(--text-muted)">uzunluk ile açı için ayrıca bir ölçü gerekir.</text>
 </svg>

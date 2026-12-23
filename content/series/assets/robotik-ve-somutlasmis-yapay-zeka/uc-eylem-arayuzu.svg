@@ -1,55 +1,42 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 486" role="img" aria-label="Üç sütunlu tablo ve altında iki kutu; başlık: aynı soru, üç arayüz. Sütunlar metin ortamının şablonları, token olarak eylem ve sürekli eylem öbeği. Eylemin biçimi: dokuz komut şablonu, sekiz tam sayı, sürekli değerler. Çözünürlük: şablon içi ya da dışı, boyut başına 256 kutu, ayrıklaştırma yok. Karar sıklığı: adım adım metin turu, saniyede 1–3 ya da 5, saniyede 50'ye kadar. Arayüzün yasakladığı: şablon dışı her hareket, kutudan ince düzeltme, yok denecek kadar az. Birinci kutu: 256 kutu hareket aralığının 256'da birinden ince bir düzeltmeyi temsil edemez; saniyede 3 kararda iki karar arasında 333 milisaniye vardır. İkinci kutu, 47'nin dersi: biçim geçerliliği değeri zorlamaz. Altta kutu sayısı ve sıklıkların kaynaklardan geldiği, 333 milisaniyenin kendi hesabımız olduğu yazılıdır.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 448" role="img" aria-label="Üç sütunlu tablo, altında iki kutu. Sütunlar metin ortamının şablonları, RT-2 ve π₀. Modelin yazdığı: dokuz şablondan biri; sekiz sayı; 50 adımlık öbek. Sayının anlamı: sayı yok; ucun kayması ve dönüşü; eklem ve tutucu hedefi. Çözünürlük: şablon içi ya da dışı; sayı başına 256 kutu; sürekli değer. Giden komut: adım adım; saniyede 1–3 ya da 5; saniyede 50. Yeniden bakma: her komuttan sonra; saniyede 1–3 ya da 5; saniyede 2. Arayüzün yasakladığı: şablon dışı hareket; iki bakış arasında düzeltme; öbek içinde düzeltme. Birinci kutu bakmadan geçen süreyi hesaplıyor: RT-2&#x27;de 333, π₀&#x27;da 500 milisaniye. İkinci kutu, biçimi kusursuz sekiz sayının bardağı devirebileceğini söylüyor.">
   <text x="20" y="28" font-size="13" fill="var(--text)">Aynı soru, üç arayüz</text>
   <line x1="20" y1="42" x2="720" y2="42" stroke="var(--border)" />
-
   <text x="24" y="64" font-size="13" font-weight="bold" fill="var(--text-muted)">soru</text>
-  <text x="190" y="64" font-size="13" font-weight="bold" fill="var(--text-muted)">metin ortamının şablonları</text>
-  <text x="400" y="64" font-size="13" font-weight="bold" fill="var(--accent)">token olarak eylem</text>
-  <text x="570" y="64" font-size="13" font-weight="bold" fill="var(--cool)">sürekli eylem öbeği</text>
+  <text x="176" y="64" font-size="13" font-weight="bold" fill="var(--text-muted)">metin ortamının şablonları</text>
+  <text x="380" y="64" font-size="13" font-weight="bold" fill="var(--accent)">RT-2: token ile eylem</text>
+  <text x="560" y="64" font-size="13" font-weight="bold" fill="var(--cool)">π₀: eylem öbeği</text>
   <line x1="20" y1="74" x2="720" y2="74" stroke="var(--border)" />
-
-  <text x="24" y="98" font-size="13" fill="var(--text)">eylemin biçimi</text>
-  <text x="190" y="98" font-size="13" fill="var(--text)">dokuz komut şablonu</text>
-  <text x="400" y="98" font-size="13" fill="var(--text)">sekiz tam sayı</text>
-  <text x="570" y="98" font-size="13" fill="var(--text)">sürekli değerler</text>
-
-  <text x="24" y="124" font-size="13" fill="var(--text)">çözünürlük</text>
-  <text x="190" y="124" font-size="13" fill="var(--text)">şablon içi ya da dışı</text>
-  <text x="400" y="124" font-size="13" fill="var(--text)">boyut başına 256 kutu</text>
-  <text x="570" y="124" font-size="13" fill="var(--text)">ayrıklaştırma yok</text>
-
-  <text x="24" y="150" font-size="13" fill="var(--text)">karar sıklığı</text>
-  <text x="190" y="150" font-size="13" fill="var(--text)">adım adım metin turu</text>
-  <text x="400" y="150" font-size="13" fill="var(--text)">saniyede 1–3 ya da 5</text>
-  <text x="570" y="150" font-size="13" fill="var(--text)">saniyede 50'ye kadar</text>
-
-  <text x="24" y="176" font-size="13" fill="var(--text)">dünyaya ne gidiyor</text>
-  <text x="190" y="176" font-size="13" fill="var(--text)">tek komut, altta düzine</text>
-  <text x="400" y="176" font-size="13" fill="var(--text)">konum, dönüş, tutucu</text>
-  <text x="570" y="176" font-size="13" fill="var(--text)">aynısı, öbek hâlinde</text>
-
-  <text x="24" y="204" font-size="13" font-weight="bold" fill="var(--text)">arayüzün yasakladığı</text>
-  <text x="190" y="204" font-size="13" font-weight="bold" fill="var(--text-muted)">şablon dışı her hareket</text>
-  <text x="400" y="204" font-size="13" font-weight="bold" fill="var(--accent)">kutudan ince düzeltme</text>
-  <text x="570" y="204" font-size="13" font-weight="bold" fill="var(--cool)">yok denecek kadar az</text>
-
-  <text x="24" y="230" font-size="13" fill="var(--text)">bedeli</text>
-  <text x="190" y="230" font-size="13" fill="var(--text)">fizik hiç görülmüyor</text>
-  <text x="400" y="230" font-size="13" fill="var(--text)">hızlı görevde geride</text>
-  <text x="570" y="230" font-size="13" fill="var(--text)">daha pahalı koşuyor</text>
-
+  <text x="24" y="98" font-size="13" fill="var(--text)">modelin yazdığı</text>
+  <text x="176" y="98" font-size="13" fill="var(--text)">dokuz şablondan biri</text>
+  <text x="380" y="98" font-size="13" fill="var(--text)">sekiz sayı</text>
+  <text x="560" y="98" font-size="13" fill="var(--text)">50 adımlık öbek</text>
+  <text x="24" y="124" font-size="13" fill="var(--text)">sayının anlamı</text>
+  <text x="176" y="124" font-size="13" fill="var(--text)">sayı yok</text>
+  <text x="380" y="124" font-size="13" fill="var(--text)">ucun kayması, dönüşü</text>
+  <text x="560" y="124" font-size="13" fill="var(--text)">eklem, tutucu hedefi</text>
+  <text x="24" y="150" font-size="13" fill="var(--text)">çözünürlük</text>
+  <text x="176" y="150" font-size="13" fill="var(--text)">şablon içi ya da dışı</text>
+  <text x="380" y="150" font-size="13" fill="var(--text)">sayı başına 256 kutu</text>
+  <text x="560" y="150" font-size="13" fill="var(--text)">sürekli değer</text>
+  <text x="24" y="176" font-size="13" fill="var(--text)">giden komut</text>
+  <text x="176" y="176" font-size="13" fill="var(--text)">adım adım</text>
+  <text x="380" y="176" font-size="13" fill="var(--text)">saniyede 1–3 ya da 5</text>
+  <text x="560" y="176" font-size="13" fill="var(--text)">saniyede 50</text>
+  <text x="24" y="204" font-size="13" font-weight="bold" fill="var(--text)">yeniden bakma</text>
+  <text x="176" y="204" font-size="13" font-weight="bold" fill="var(--text-muted)">her komuttan sonra</text>
+  <text x="380" y="204" font-size="13" font-weight="bold" fill="var(--accent)">saniyede 1–3 ya da 5</text>
+  <text x="560" y="204" font-size="13" font-weight="bold" fill="var(--cool)">saniyede 2</text>
+  <text x="24" y="230" font-size="13" font-weight="bold" fill="var(--text)">yasakladığı</text>
+  <text x="176" y="230" font-size="13" font-weight="bold" fill="var(--text-muted)">şablon dışı hareket</text>
+  <text x="380" y="230" font-size="13" font-weight="bold" fill="var(--accent)">iki bakış arası düzeltme</text>
+  <text x="560" y="230" font-size="13" font-weight="bold" fill="var(--cool)">öbek içinde düzeltme</text>
   <line x1="20" y1="246" x2="720" y2="246" stroke="var(--border)" />
-
-  <rect x="20" y="260" width="700" height="102" fill="var(--surface-muted)" stroke="var(--border)" />
-  <text x="34" y="284" font-size="13" font-weight="bold" fill="var(--text)">İki sayı bütün arayüzü belirliyor</text>
-  <text x="34" y="306" font-size="13" fill="var(--text)">256 kutu: hareket aralığının 256'da birinden ince bir düzeltme temsil edilemez.</text>
-  <text x="34" y="326" font-size="13" fill="var(--text)">Saniyede 3 karar: iki karar arasında 333 ms vardır ve o aralıkta olan biten</text>
-  <text x="34" y="346" font-size="13" fill="var(--text)">ne görülür ne düzeltilir. Kayan bir tabak o aralıkta düşer.</text>
-
-  <rect x="20" y="374" width="700" height="54" fill="var(--surface)" stroke="var(--border)" />
-  <text x="34" y="398" font-size="13" fill="var(--text-muted)">47'nin dersi: biçim geçerliliği değeri zorlamaz. Sekiz tam sayının her</text>
-  <text x="34" y="418" font-size="13" fill="var(--text-muted)">bileşimi geçerli bir eylemdir; bazıları bardağı devirir.</text>
-
-  <text x="20" y="446" font-size="13" fill="var(--text-faint)">Kutu sayısı ve sıklıklar Brohan, Zitkovich ve Black ve ark.'nın</text>
-  <text x="20" y="464" font-size="13" fill="var(--text-faint)">bildirdiği değerler; 333 ms kendi hesabımız.</text>
+  <rect x="20" y="260" width="700" height="82" fill="var(--surface-muted)" stroke="var(--border)" />
+  <text x="34" y="284" font-size="13" font-weight="bold" fill="var(--text)">Bakmadan geçen süre</text>
+  <text x="34" y="306" font-size="13" fill="var(--text)">RT-2, saniyede 3 karar: 1 ÷ 3 ≈ 333 ms.</text>
+  <text x="34" y="326" font-size="13" fill="var(--text)">π₀, 25 komutta bir bakış: 25 ÷ 50 = 500 ms. Düşen bir cisim bu sürede 1,2 m yol alır.</text>
+  <rect x="20" y="354" width="700" height="54" fill="var(--surface)" stroke="var(--border)" />
+  <text x="34" y="378" font-size="13" fill="var(--text-muted)">Biçim kilitli, sonuç değil: sekiz sayının her bileşimi yazılabilir,</text>
+  <text x="34" y="398" font-size="13" fill="var(--text-muted)">bazıları bardağı devirir.</text>
+  <text x="20" y="432" font-size="13" fill="var(--text-faint)">Sıklıklar RT-2 ve π₀ makalelerinden; süreler ve düşme yolu kendi hesabımız.</text>
 </svg>

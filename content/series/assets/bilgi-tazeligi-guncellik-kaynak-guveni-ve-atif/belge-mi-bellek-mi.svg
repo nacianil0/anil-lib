@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" role="img" aria-label="Getirilen belge ile modelin kendi cevabı çelişince iki modelin hangisini seçtiği: belge yanlışken bir model belgeye teslim oluyor, öbürü direniyor; belge doğruyken ikisi de yüzde 90'ın üstünde belgeye uyuyor.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" role="img" aria-label="Getirilen belge ile modelin kendi cevabı çelişince iki modelin hangisini seçtiği: belge yanlışken bir model belgeye teslim oluyor, öbürü direniyor; belge doğruyken ikisi de yüzde 90 oranında belgeye uyuyor.">
   <text x="20" y="24" font-size="13" font-weight="bold" fill="var(--text)">belge yanlış, modelin cevabı doğru</text>
   <text x="372" y="24" font-size="13" font-weight="bold" fill="var(--text)">belge doğru, modelin cevabı yanlış</text>
 
@@ -44,6 +44,6 @@
 
   <line x1="360" y1="12" x2="360" y2="210" stroke="var(--border)" />
 
-  <text x="20" y="246" font-size="13" fill="var(--text-muted)">Seçilme oranı, 1.200'ü aşkın soru, altı alan; çubuklar aynı ölçekte (100 birim = 1,0).</text>
-  <text x="20" y="266" font-size="13" fill="var(--text-muted)">Belge doğruyken ikisi de uyuyor; belge yanlışken biri teslim oluyor, öbürü direniyor.</text>
+  <text x="20" y="246" font-size="13" fill="var(--text-muted)">Seçilme oranı; altı alandan 1.294 soru, çatışmalı olanlar bilerek çoğaltıldı.</text>
+  <text x="20" y="266" font-size="13" fill="var(--text-muted)">2024'te sınanan altı modelden ikisi; öbür dördünde yanlış belgeye uyma 0,40 ile 0,63 arasında.</text>
 </svg>

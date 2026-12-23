@@ -1,53 +1,79 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 466" role="img" aria-label="Dört satır ve üç sütunluk tablo; sütunlar sızıntı yolu, ölçülmüş örnek ve tespit. Birinci satır birebir kopya: topluluk veritabanında 317 test kümesi olayı, bir web derleminde üretim kümelerinin hedef metinlerinin yüzde 1,87 ile 24,88'i; tespit derlemde n-gram ya da alt dizi taraması, 13-gram, elli karakterlik alt dizi, 8-gram. İkinci satır yeniden yazım ve çeviri: yeniden yazılmış test kümesiyle eğitilen 13 milyarlık model en yaygın sınavda 85,9; tespit n-gram taramasının kaçırdığı, dil modeliyle arındırma. Üçüncü satır dolaylı sızıntı ve görev kirliliği: ilgili 212 makalenin yüzde 42'si arayüz üzerinden 4,7 milyon örnek sızdırdı, veri toplama tarihinden önce yayımlanan kümelerde modeller daha iyi; tespit kesim tarihi karşılaştırması. Dördüncü satır çözüm sızıntısı: 82 yama, kod ölçütlerinde çözümü görülen alt kümede daha yüksek puan; tespit yayın tarihi süzgeci ve canlı ölçüt. Altta kara kutu tespit yöntemleri yazılıdır: yönlendirmeli tamamlama yüzde 92 ile 100 doğruluk, sıra değiştirilebilirlik testi, eksik şık tahmini yüzde 57, en düşük olasılıklı token testi 0,72 eğri altı alan.">
-  <text x="20" y="28" font-size="13" font-weight="bold" fill="var(--text)">sızıntı yolu</text>
-  <text x="200" y="28" font-size="13" font-weight="bold" fill="var(--text)">ölçülmüş örnek</text>
-  <text x="480" y="28" font-size="13" font-weight="bold" fill="var(--text)">tespit</text>
-  <line x1="20" y1="38" x2="700" y2="38" stroke="var(--border)" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 418" role="img" aria-label="Dört satır ve üç sütun. Satırlar sızıntı yolları, sütunlar üç soru: soru verinin içinde mi (derlemde sözcük ara), modelde izi kaldı mı (modele sor), iz puana yansıdı mı (denk yeni sınav yap). Birebir kopyayı üç yöntem de yakalayabilir; taramanın ayarları uygun olmalı. Yeniden yazılmış ya da çevrilmiş soruyu yalnız yeni sınav yakalayabilir, çünkü öteki ikisi özgün metni arar. Arayüzden gelen soru derlemde olmadığı için taramadan kaçar, öteki ikisi yakalayabilir. Görev kirliliğinde test sorusu yoktur; derlemde görevin bir örneği bulunursa ya da model böyle bir örnek yazarsa iz yakalanabilir, yeni sınav ise kaçırır, çünkü puan orada da yüksek kalır. Altta bu yolda tarihe de bakıldığı yazılıdır: model, kendi verisinden eski ve yeni kümelerde karşılaştırılır.">
+  <text x="20" y="50" font-size="14" font-weight="bold" fill="var(--text)">Sızıntı yolu</text>
+  <text x="328" y="30" font-size="14" font-weight="bold" text-anchor="middle" fill="var(--text)">Soru verinin</text>
+  <text x="328" y="48" font-size="14" font-weight="bold" text-anchor="middle" fill="var(--text)">içinde mi?</text>
+  <text x="328" y="70" font-size="13" text-anchor="middle" fill="var(--text-muted)">derlemde sözcük ara</text>
+  <text x="480" y="30" font-size="14" font-weight="bold" text-anchor="middle" fill="var(--text)">Modelde izi</text>
+  <text x="480" y="48" font-size="14" font-weight="bold" text-anchor="middle" fill="var(--text)">kaldı mı?</text>
+  <text x="480" y="70" font-size="13" text-anchor="middle" fill="var(--text-muted)">modele sor</text>
+  <text x="632" y="30" font-size="14" font-weight="bold" text-anchor="middle" fill="var(--text)">İz puana</text>
+  <text x="632" y="48" font-size="14" font-weight="bold" text-anchor="middle" fill="var(--text)">yansıdı mı?</text>
+  <text x="632" y="70" font-size="13" text-anchor="middle" fill="var(--text-muted)">denk yeni sınav yap</text>
 
-  <rect x="20" y="46" width="680" height="76" fill="var(--surface-muted)" />
-  <text x="30" y="68" font-size="13" font-weight="bold" fill="var(--text)">1. birebir kopya</text>
-  <text x="30" y="86" font-size="13" fill="var(--text-muted)">test kümesi derlemde</text>
-  <text x="200" y="68" font-size="13" fill="var(--text)">veritabanında 317 test kümesi olayı;</text>
-  <text x="200" y="86" font-size="13" fill="var(--text)">web derleminde hedef metinlerin</text>
-  <text x="200" y="104" font-size="13" fill="var(--text)">%1,87–24,88'i birebir var</text>
-  <text x="480" y="68" font-size="13" fill="var(--text)">derlemde n-gram / alt dizi</text>
-  <text x="480" y="86" font-size="13" fill="var(--text)">taraması: 13-gram, 50 karakter,</text>
-  <text x="480" y="104" font-size="13" fill="var(--text)">8-gram; sağlayıcı raporu</text>
+  <line x1="20" y1="82" x2="704" y2="82" stroke="var(--border)" />
+  <text x="20" y="115" font-size="14" font-weight="bold" fill="var(--text)">Birebir kopya</text>
+  <text x="20" y="135" font-size="13" fill="var(--text-muted)">soru harfi harfine derlemde</text>
+  <rect x="256" y="86" width="144" height="66" rx="5" fill="var(--accent-soft)" />
+  <circle cx="274" cy="110" r="6" fill="var(--accent)" />
+  <text x="288" y="115" font-size="14" font-weight="bold" fill="var(--text)">yakalar</text>
+  <text x="268" y="137" font-size="13" fill="var(--text-muted)">ayarlar uygunsa</text>
+  <rect x="408" y="86" width="144" height="66" rx="5" fill="var(--accent-soft)" />
+  <circle cx="426" cy="110" r="6" fill="var(--accent)" />
+  <text x="440" y="115" font-size="14" font-weight="bold" fill="var(--text)">yakalayabilir</text>
+  <text x="420" y="137" font-size="13" fill="var(--text-muted)">iz kaldıysa</text>
+  <rect x="560" y="86" width="144" height="66" rx="5" fill="var(--accent-soft)" />
+  <circle cx="578" cy="110" r="6" fill="var(--accent)" />
+  <text x="592" y="115" font-size="14" font-weight="bold" fill="var(--text)">yakalayabilir</text>
+  <text x="572" y="137" font-size="13" fill="var(--text-muted)">puan şiştiyse</text>
 
-  <rect x="20" y="130" width="680" height="76" fill="var(--accent-soft)" />
-  <text x="30" y="152" font-size="13" font-weight="bold" fill="var(--text)">2. yeniden yazım</text>
-  <text x="30" y="170" font-size="13" font-weight="bold" fill="var(--text)">ve çeviri</text>
-  <text x="30" y="188" font-size="13" fill="var(--text-muted)">anlam aynı, n-gram sıfır</text>
-  <text x="200" y="152" font-size="13" fill="var(--text)">yeniden yazılmış test kümesiyle</text>
-  <text x="200" y="170" font-size="13" fill="var(--text)">eğitilen 13 milyarlık model</text>
-  <text x="200" y="188" font-size="13" fill="var(--text)">en yaygın sınavda 85,9</text>
-  <text x="480" y="152" font-size="13" fill="var(--text)">n-gram taraması kaçırır;</text>
-  <text x="480" y="170" font-size="13" fill="var(--text)">embedding adayı + dil modeliyle</text>
-  <text x="480" y="188" font-size="13" fill="var(--text)">"aynı soru mu" arındırması</text>
+  <line x1="20" y1="156" x2="704" y2="156" stroke="var(--border)" />
+  <text x="20" y="189" font-size="14" font-weight="bold" fill="var(--text)">Yeniden yazım ve çeviri</text>
+  <text x="20" y="209" font-size="13" fill="var(--text-muted)">anlam aynı, sözcükler başka</text>
+  <rect x="256" y="160" width="144" height="66" rx="5" fill="var(--surface-muted)" />
+  <circle cx="274" cy="184" r="6" fill="none" stroke="var(--text-faint)" stroke-width="1.5" />
+  <text x="288" y="189" font-size="14" font-weight="bold" fill="var(--text)">kaçırır</text>
+  <text x="268" y="211" font-size="13" fill="var(--text-muted)">sözcükler tutmaz</text>
+  <rect x="408" y="160" width="144" height="66" rx="5" fill="var(--surface-muted)" />
+  <circle cx="426" cy="184" r="6" fill="none" stroke="var(--text-faint)" stroke-width="1.5" />
+  <text x="440" y="189" font-size="14" font-weight="bold" fill="var(--text)">kaçırır</text>
+  <text x="420" y="211" font-size="13" fill="var(--text-muted)">özgün metni arar</text>
+  <rect x="560" y="160" width="144" height="66" rx="5" fill="var(--accent-soft)" />
+  <circle cx="578" cy="184" r="6" fill="var(--accent)" />
+  <text x="592" y="189" font-size="14" font-weight="bold" fill="var(--text)">yakalayabilir</text>
+  <text x="572" y="211" font-size="13" fill="var(--text-muted)">puan şiştiyse</text>
 
-  <rect x="20" y="214" width="680" height="76" fill="var(--surface-muted)" />
-  <text x="30" y="236" font-size="13" font-weight="bold" fill="var(--text)">3. dolaylı sızıntı,</text>
-  <text x="30" y="254" font-size="13" font-weight="bold" fill="var(--text)">görev kirliliği</text>
-  <text x="30" y="272" font-size="13" fill="var(--text-muted)">arayüzden ve görevden</text>
-  <text x="200" y="236" font-size="13" fill="var(--text)">212 makalenin %42'si arayüzden</text>
-  <text x="200" y="254" font-size="13" fill="var(--text)">4,7 milyon örnek gönderdi; kesim</text>
-  <text x="200" y="272" font-size="13" fill="var(--text)">tarihinden önceki kümelerde daha iyi</text>
-  <text x="480" y="236" font-size="13" fill="var(--text)">kesim tarihi karşılaştırması:</text>
-  <text x="480" y="254" font-size="13" fill="var(--text)">tarihten önce ↔ sonra yayımlanan</text>
-  <text x="480" y="272" font-size="13" fill="var(--text)">kümeler, aynı zorlukta</text>
+  <line x1="20" y1="230" x2="704" y2="230" stroke="var(--border)" />
+  <text x="20" y="263" font-size="14" font-weight="bold" fill="var(--text)">Arayüzden gelen soru</text>
+  <text x="20" y="283" font-size="13" fill="var(--text-muted)">sohbet kaydıyla eğitime girer</text>
+  <rect x="256" y="234" width="144" height="66" rx="5" fill="var(--surface-muted)" />
+  <circle cx="274" cy="258" r="6" fill="none" stroke="var(--text-faint)" stroke-width="1.5" />
+  <text x="288" y="263" font-size="14" font-weight="bold" fill="var(--text)">kaçırır</text>
+  <text x="268" y="285" font-size="13" fill="var(--text-muted)">derlemde değil</text>
+  <rect x="408" y="234" width="144" height="66" rx="5" fill="var(--accent-soft)" />
+  <circle cx="426" cy="258" r="6" fill="var(--accent)" />
+  <text x="440" y="263" font-size="14" font-weight="bold" fill="var(--text)">yakalayabilir</text>
+  <text x="420" y="285" font-size="13" fill="var(--text-muted)">iz kaldıysa</text>
+  <rect x="560" y="234" width="144" height="66" rx="5" fill="var(--accent-soft)" />
+  <circle cx="578" cy="258" r="6" fill="var(--accent)" />
+  <text x="592" y="263" font-size="14" font-weight="bold" fill="var(--text)">yakalayabilir</text>
+  <text x="572" y="285" font-size="13" fill="var(--text-muted)">puan şiştiyse</text>
 
-  <rect x="20" y="298" width="680" height="76" fill="var(--surface-muted)" />
-  <text x="30" y="320" font-size="13" font-weight="bold" fill="var(--text)">4. çözüm sızıntısı</text>
-  <text x="30" y="338" font-size="13" fill="var(--text-muted)">cevap sorunun yanında</text>
-  <text x="200" y="320" font-size="13" fill="var(--text)">sorun kaydında çözümü yazılı 82</text>
-  <text x="200" y="338" font-size="13" fill="var(--text)">yama; kod ölçütlerinde çözümü</text>
-  <text x="200" y="356" font-size="13" fill="var(--text)">görülen alt kümede daha yüksek puan</text>
-  <text x="480" y="320" font-size="13" fill="var(--text)">yayın tarihi süzgeci;</text>
-  <text x="480" y="338" font-size="13" fill="var(--text)">kesim tarihinden sonraki</text>
-  <text x="480" y="356" font-size="13" fill="var(--text)">sorularla canlı ölçüt</text>
+  <line x1="20" y1="304" x2="704" y2="304" stroke="var(--border)" />
+  <text x="20" y="337" font-size="14" font-weight="bold" fill="var(--text)">Görev kirliliği</text>
+  <text x="20" y="357" font-size="13" fill="var(--text-muted)">soru yok, görevin örnekleri var</text>
+  <rect x="256" y="308" width="144" height="66" rx="5" fill="var(--accent-soft)" />
+  <circle cx="274" cy="332" r="6" fill="var(--accent)" />
+  <text x="288" y="337" font-size="14" font-weight="bold" fill="var(--text)">yakalayabilir</text>
+  <text x="268" y="359" font-size="13" fill="var(--text-muted)">örnek bulunursa</text>
+  <rect x="408" y="308" width="144" height="66" rx="5" fill="var(--accent-soft)" />
+  <circle cx="426" cy="332" r="6" fill="var(--accent)" />
+  <text x="440" y="337" font-size="14" font-weight="bold" fill="var(--text)">yakalayabilir</text>
+  <text x="420" y="359" font-size="13" fill="var(--text-muted)">örnek yazarsa</text>
+  <rect x="560" y="308" width="144" height="66" rx="5" fill="var(--surface-muted)" />
+  <circle cx="578" cy="332" r="6" fill="none" stroke="var(--text-faint)" stroke-width="1.5" />
+  <text x="592" y="337" font-size="14" font-weight="bold" fill="var(--text)">kaçırır</text>
+  <text x="572" y="359" font-size="13" fill="var(--text-muted)">puan yine yüksek</text>
 
-  <line x1="20" y1="384" x2="700" y2="384" stroke="var(--border)" />
-  <text x="20" y="406" font-size="13" font-weight="bold" fill="var(--text)">kara kutuda, derleme bakmadan:</text>
-  <text x="20" y="424" font-size="13" fill="var(--text)">yönlendirmeli tamamlama %92–100 · kanonik sıra tercihi (değiştirilebilirlik testi)</text>
-  <text x="20" y="442" font-size="13" fill="var(--text)">silinen yanlış şıkkı tahmin %57 · en düşük olasılıklı token testi 0,72 eğri altı alan</text>
+  <line x1="20" y1="378" x2="704" y2="378" stroke="var(--border)" />
+  <text x="20" y="402" font-size="13" fill="var(--text)">Dördüncü yolda tarihe de bakılır: model, kendi verisinden eski ve yeni kümelerde karşılaştırılır.</text>
 </svg>

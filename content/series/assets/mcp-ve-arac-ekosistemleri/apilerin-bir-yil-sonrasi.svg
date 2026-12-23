@@ -1,32 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" role="img" aria-label="ToolBench'teki API'lerin bir yıl sonraki durumu: yüzde 44,4 çalışıyor; kalanı ayrıştırma hatası, bağlantı sorunu, yetki, parametre değişikliği ya da kaybolma.">
-  <text x="20" y="48" font-size="13" fill="var(--text)">başarıyla çalışıyor</text>
-  <rect x="250" y="35" width="266.4" height="16" fill="var(--accent)" />
-  <text x="640" y="48" font-size="13" font-weight="bold" fill="var(--text)">%44,4</text>
-
-  <text x="20" y="80" font-size="13" fill="var(--text)">belgeden ayrıştırma hatası</text>
-  <rect x="250" y="67" width="155.4" height="16" fill="var(--surface-muted)" stroke="var(--text-faint)" stroke-width="0.8" stroke-dasharray="3 2" />
-  <text x="640" y="80" font-size="13" fill="var(--text-muted)">%25,9</text>
-
-  <text x="20" y="112" font-size="13" fill="var(--text)">bağlanılamıyor</text>
-  <rect x="250" y="99" width="88.8" height="16" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="0.8" />
-  <text x="640" y="112" font-size="13" fill="var(--text-muted)">%14,8</text>
-
-  <text x="20" y="144" font-size="13" fill="var(--text)">yetki gerekiyor</text>
-  <rect x="250" y="131" width="38.4" height="16" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="0.8" />
-  <text x="640" y="144" font-size="13" fill="var(--text-muted)">%6,4</text>
-
-  <text x="20" y="176" font-size="13" fill="var(--text)">parametreleri değişmiş</text>
-  <rect x="250" y="163" width="21.6" height="16" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="0.8" />
-  <text x="640" y="176" font-size="13" fill="var(--text-muted)">%3,6</text>
-
-  <text x="20" y="208" font-size="13" fill="var(--text)">bulunamıyor</text>
-  <rect x="250" y="195" width="21" height="16" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="0.8" />
-  <text x="640" y="208" font-size="13" fill="var(--text-muted)">%3,5</text>
-
-  <text x="20" y="240" font-size="13" fill="var(--text)">diğer</text>
-  <rect x="250" y="227" width="8.4" height="16" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="0.8" />
-  <text x="640" y="240" font-size="13" fill="var(--text-muted)">%1,4</text>
-
-  <text x="20" y="272" font-size="13" fill="var(--text-muted)">ToolBench API'lerinin bir yıl sonraki durumu; çubuklar aynı ölçekte (6 birim = yüzde 1).</text>
-  <text x="20" y="290" font-size="13" fill="var(--text-muted)">Kesikli çubuk: yerel belgelendirmeden kaynaklanan, düzeltilebilir ayrıştırma hataları.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 346" role="img" aria-label="16.464 API'ye yazılan çağrıların sonucu: yüzde 44,4 başarılı; yüzde 25,9 belge işleme hatası, API hakkında bir şey söylemiyor; kalanı bağlantı, yetki, parametre sorunu ya da kaybolma.">
+  <text x="20" y="24" font-size="13" font-weight="bold" fill="var(--text)">API'nin durumunu gösteren sonuçlar</text>
+  <text x="20" y="53" font-size="13" fill="var(--text)">başarılı</text>
+  <rect x="220" y="40" width="399.6" height="16" fill="var(--accent)" />
+  <text x="630" y="53" font-size="13" font-weight="bold" fill="var(--text)">%44,4</text>
+  <text x="20" y="83" font-size="13" fill="var(--text)">bağlanılamadı</text>
+  <rect x="220" y="70" width="133.2" height="16" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="0.8" />
+  <text x="363" y="83" font-size="13" fill="var(--text)">%14,8</text>
+  <text x="20" y="113" font-size="13" fill="var(--text)">yetki istedi</text>
+  <rect x="220" y="100" width="57.6" height="16" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="0.8" />
+  <text x="288" y="113" font-size="13" fill="var(--text)">%6,4</text>
+  <text x="20" y="143" font-size="13" fill="var(--text)">parametreyi geri çevirdi</text>
+  <rect x="220" y="130" width="32.4" height="16" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="0.8" />
+  <text x="262" y="143" font-size="13" fill="var(--text)">%3,6</text>
+  <text x="20" y="173" font-size="13" fill="var(--text)">bulunamadı</text>
+  <rect x="220" y="160" width="31.5" height="16" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="0.8" />
+  <text x="262" y="173" font-size="13" fill="var(--text)">%3,5</text>
+  <text x="20" y="203" font-size="13" fill="var(--text)">diğer</text>
+  <rect x="220" y="190" width="12.6" height="16" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="0.8" />
+  <text x="243" y="203" font-size="13" fill="var(--text)">%1,4</text>
+  <line x1="20" y1="222" x2="700" y2="222" stroke="var(--border)" />
+  <text x="20" y="248" font-size="13" font-weight="bold" fill="var(--text)">API hakkında bir şey söylemeyen sonuç</text>
+  <text x="20" y="277" font-size="13" fill="var(--text)">belge işleme hatası</text>
+  <rect x="220" y="264" width="233.1" height="16" fill="var(--surface-muted)" stroke="var(--text-faint)" stroke-width="0.8" stroke-dasharray="3 2" />
+  <text x="463" y="277" font-size="13" fill="var(--text)">%25,9</text>
+  <text x="20" y="310" font-size="13" fill="var(--text-muted)">16.464 API'ye yazılan çağrılar; küme yayımlandıktan sonraki yedi ay içinde sayıldı.</text>
+  <text x="20" y="330" font-size="13" fill="var(--text-muted)">Belge işleme hatası, araştırmacıların elindeki belgelerden kaynaklanıyor.</text>
 </svg>

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 540" role="img" aria-label="Beş satırlı tablo; sütunlar araç, ne söyler, ne söylemez. Sonda: aktivasyondan bir özelliği yüksek doğrulukla okur; konuşma parçası yüzde 97,3; söylemediği, modelin o bilgiyi kullandığı; rastgele etiketli kontrol görevinde aynı sonda yüzde 92,8, seçicilik 4,5; bilgi silinince davranış değişmeyebilir; modeller gerekmeyen özelliği de kodlar. Dikkat ağırlığı: başın hangi konumdan okuduğunu söyler; söylemediği, cevabın nedeni; ağırlıklar gradyan tabanlı önem ölçüleriyle çoğu zaman ilişkisiz, aynı tahmini veren farklı dağılımlar bulunabiliyor, ama düşmanca dağılımlar başka bir modele kılavuz olarak tutmuyor. Nöron: en çok etkinleştiği cümlelerde bir örüntü gösterir, yüzde 80'inden fazlasında; söylemediği, nöronun o kavramı kodladığı; örüntü veri kümesinin yanılsaması olabilir. Alt uzay yaması: bir alt uzayı değiştirmek davranışı değiştirir; söylemediği, o alt uzayın modelin kullandığı özellik olduğu; çıktıya nedensel olarak bağlı olmayan uyuyan bir yolu uyandırabilir. Devre sadakat puanı: devrenin puanın ne kadarını taşıdığını söyler, dolaylı nesnede yüzde 87; söylemediği, tek açıklamanın bu olduğu; puan silme yöntemine göre değişir, kenarların yüzde 20'si silinince değişmeyen devreler var, aynı görev iki algoritmayla çözülebilir. Altta okumanın nedensel müdahaleyle doğrulanmadıkça ilişki olduğu yazılıdır.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 540" role="img" aria-label="Beş satırlı tablo: araç, ne söyler, ne söylemez. Sonda: ara değerden bir bilgiyi okur, sözcük türünde yüzde 97,3; bilgiyi temsilden mi okuduğunu söylemez, rastgele etiketleri de yüzde 92,8 öğrenir; modelin kullandığını ancak müdahale gösterir. Dikkat ağırlığı: başın nereden okuduğunu söyler, cevabın nedenini söylemez. Nöron: en çok etkinleştiği onar cümlelik kümelerin yüzde 80'inden fazlasında ortak örüntü, rastgele kümede yüzde 14; o kavramı kodladığını söylemez. Alt uzay yaması: bir yönü değiştirmek çıktıyı değiştirir; olağan çalışmada susan, uyuyan bir yolu uyandırmış olabilir. Devre sadakati: puanın ne kadarının korunduğunu söyler, dolaylı nesnede yüzde 87; tek açıklamanın bu olduğunu söylemez, silme yöntemine göre değişir.">
   <text x="20" y="28" font-size="13" font-weight="bold" fill="var(--text)">araç</text>
   <text x="150" y="28" font-size="13" font-weight="bold" fill="var(--text)">ne söyler</text>
   <text x="400" y="28" font-size="13" font-weight="bold" fill="var(--text)">ne söylemez</text>
@@ -6,46 +6,48 @@
 
   <rect x="20" y="46" width="680" height="94" fill="var(--surface-muted)" />
   <text x="30" y="68" font-size="13" font-weight="bold" fill="var(--text)">sonda</text>
-  <text x="150" y="68" font-size="13" fill="var(--text)">aktivasyondan bir özelliği</text>
+  <text x="150" y="68" font-size="13" fill="var(--text)">ara değerden bir bilgiyi</text>
   <text x="150" y="86" font-size="13" fill="var(--text)">yüksek doğrulukla okur:</text>
-  <text x="150" y="104" font-size="13" fill="var(--text)">konuşma parçası %97,3</text>
-  <text x="400" y="68" font-size="13" fill="var(--text)">modelin o bilgiyi kullandığını:</text>
-  <text x="400" y="86" font-size="13" fill="var(--text)">rastgele etiketli kontrol görevinde</text>
-  <text x="400" y="104" font-size="13" fill="var(--text)">%92,8, seçicilik 4,5; silince davranış</text>
-  <text x="400" y="122" font-size="13" fill="var(--text)">değişmeyebilir; gerekmeyen de kodlanır</text>
+  <text x="150" y="104" font-size="13" fill="var(--text)">sözcük türü %97,3</text>
+  <text x="400" y="68" font-size="13" fill="var(--text)">bilgiyi temsilden mi okuduğunu:</text>
+  <text x="400" y="86" font-size="13" fill="var(--text)">rastgele etiketi de %92,8 öğreniyor;</text>
+  <text x="400" y="104" font-size="13" fill="var(--text)">modelin o bilgiyi kullandığını:</text>
+  <text x="400" y="122" font-size="13" fill="var(--text)">bunu ancak müdahale gösterir</text>
 
   <rect x="20" y="148" width="680" height="94" fill="var(--surface-muted)" />
   <text x="30" y="170" font-size="13" font-weight="bold" fill="var(--text)">dikkat ağırlığı</text>
   <text x="150" y="170" font-size="13" fill="var(--text)">başın hangi konumdan</text>
   <text x="150" y="188" font-size="13" fill="var(--text)">okuduğunu</text>
-  <text x="400" y="170" font-size="13" fill="var(--text)">cevabın nedenini: ağırlıklar gradyan</text>
-  <text x="400" y="188" font-size="13" fill="var(--text)">önemiyle çoğu zaman ilişkisiz; aynı</text>
-  <text x="400" y="206" font-size="13" fill="var(--text)">tahmini veren farklı dağılımlar var;</text>
-  <text x="400" y="224" font-size="13" fill="var(--text)">düşmanca dağılım kılavuz olarak tutmuyor</text>
+  <text x="400" y="170" font-size="13" fill="var(--text)">cevabın nedenini: aynı yere bakan iki</text>
+  <text x="400" y="188" font-size="13" fill="var(--text)">baş ters yönde yazabilir; okunan şey</text>
+  <text x="400" y="206" font-size="13" fill="var(--text)">oradaki sözcük değil, önceki bir başın</text>
+  <text x="400" y="224" font-size="13" fill="var(--text)">yazdığı not olabilir</text>
 
   <rect x="20" y="250" width="680" height="76" fill="var(--surface-muted)" />
   <text x="30" y="272" font-size="13" font-weight="bold" fill="var(--text)">nöron</text>
-  <text x="150" y="272" font-size="13" fill="var(--text)">en çok etkinleştiği cümlelerde</text>
-  <text x="150" y="290" font-size="13" fill="var(--text)">bir örüntü: > %80'inde</text>
+  <text x="150" y="272" font-size="13" fill="var(--text)">en çok etkinleştiği onar cümlede</text>
+  <text x="150" y="290" font-size="13" fill="var(--text)">ortak örüntü: %80'den fazla</text>
+  <text x="150" y="308" font-size="13" fill="var(--text)">(rastgele on cümlede %14)</text>
   <text x="400" y="272" font-size="13" fill="var(--text)">nöronun o kavramı kodladığını:</text>
-  <text x="400" y="290" font-size="13" fill="var(--text)">başka kümede başka örüntü;</text>
-  <text x="400" y="308" font-size="13" fill="var(--text)">örüntü kümenin yanılsaması olabilir</text>
+  <text x="400" y="290" font-size="13" fill="var(--text)">başka veri kümesinde başka örüntü;</text>
+  <text x="400" y="308" font-size="13" fill="var(--text)">örüntü kümeden geliyor olabilir</text>
 
   <rect x="20" y="334" width="680" height="76" fill="var(--accent-soft)" />
   <text x="30" y="356" font-size="13" font-weight="bold" fill="var(--text)">alt uzay yaması</text>
-  <text x="150" y="356" font-size="13" fill="var(--text)">bir alt uzayı değiştirmek</text>
-  <text x="150" y="374" font-size="13" fill="var(--text)">davranışı değiştirir</text>
-  <text x="400" y="356" font-size="13" fill="var(--text)">o alt uzayın kullanılan özellik</text>
-  <text x="400" y="374" font-size="13" fill="var(--text)">olduğunu: çıktıya bağlı olmayan</text>
-  <text x="400" y="392" font-size="13" fill="var(--text)">uyuyan bir yolu uyandırabilir</text>
+  <text x="150" y="356" font-size="13" fill="var(--text)">bir yönü değiştirmek</text>
+  <text x="150" y="374" font-size="13" fill="var(--text)">çıktıyı değiştirir</text>
+  <text x="400" y="356" font-size="13" fill="var(--text)">modelin o yolu kullandığını: olağan</text>
+  <text x="400" y="374" font-size="13" fill="var(--text)">çalışmada susan, uyuyan bir yolu</text>
+  <text x="400" y="392" font-size="13" fill="var(--text)">uyandırmış olabilir</text>
 
   <rect x="20" y="418" width="680" height="76" fill="var(--surface-muted)" />
   <text x="30" y="440" font-size="13" font-weight="bold" fill="var(--text)">devre sadakati</text>
-  <text x="150" y="440" font-size="13" fill="var(--text)">devrenin puanın ne kadarını</text>
-  <text x="150" y="458" font-size="13" fill="var(--text)">taşıdığını: dolaylı nesne %87</text>
+  <text x="150" y="440" font-size="13" fill="var(--text)">puanın ne kadarının</text>
+  <text x="150" y="458" font-size="13" fill="var(--text)">korunduğunu: dolaylı nesne %87</text>
+  <text x="150" y="476" font-size="13" fill="var(--text)">(başlar ortalamayla silinince)</text>
   <text x="400" y="440" font-size="13" fill="var(--text)">tek açıklamanın bu olduğunu: puan</text>
-  <text x="400" y="458" font-size="13" fill="var(--text)">silme yöntemine göre değişir; %20 kenar</text>
-  <text x="400" y="476" font-size="13" fill="var(--text)">silinince değişmeyen devreler; iki algoritma</text>
+  <text x="400" y="458" font-size="13" fill="var(--text)">silme yöntemine göre değişir ve eksik</text>
+  <text x="400" y="476" font-size="13" fill="var(--text)">bir yedeği göstermez</text>
 
-  <text x="20" y="522" font-size="13" fill="var(--text-muted)">Okuma, nedensel müdahaleyle doğrulanmadıkça ilişkidir. Sayılar metindeki çalışmalardan.</text>
+  <text x="20" y="522" font-size="13" fill="var(--text-muted)">Okuma, müdahaleyle sınanmadıkça ilişkidir. Müdahalenin sonucu da yöntemiyle birlikte okunur.</text>
 </svg>

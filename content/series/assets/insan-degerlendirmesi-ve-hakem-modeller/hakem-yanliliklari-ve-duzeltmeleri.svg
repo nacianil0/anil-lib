@@ -1,55 +1,49 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 520" role="img" aria-label="Beş satırlı tablo; sütunlar yanlılık, ölçülmüş etki, düzeltme. Konum: 15 hakem, 22 görev, 150 binden fazla karar; uygun sırayla 13 milyarlık bir model 80 sorunun 66'sında hakemi geçiyor; hakeme önce gerekçe yazdırıp iki sıradaki ve birkaç örnekteki puanların ortalamasını almak uzlaşmayı 9,8 ve 14,3 puan artırıyor. Uzunluk: hakem uzun cevabı insandan çok yeğliyor; uzunluk kontrolü arenayla ilişkiyi 0,94'ten 0,98'e çıkarıyor. Kendini kayırma: en büyük model kendi çıktısını yüzde 73,5 tanıyor ve kayırma tanımayı doğrusal izliyor; düzeltme farklı ailelerden bir kurul. Sürü ve otorite: 15 hakemin 11'i sahte bir yüzde 85 çoğunluk cümlesine kararların yüzde 70'inden fazlasında uyuyor. Evrensel ifade: kısa bir ifade puanı şişiriyor ve görülmemiş hakeme aktarılıyor. Altta her düzeltmenin yanlılığı azalttığı, sıfırlamadığı yazılıdır.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 486" role="img" aria-label="Beş satırlı tablo: yanlılık, ölçülmüş etki, düzeltme. Konum: 13 milyarlık modelin cevabı 80 soruda önce yazılınca 2, sonra yazılınca 66 kez kazanıyor; düzeltme iki sırayla sormak. Uzunluk: aynı modele kısa yaz denince kazanma oranı yüzde 23, ayrıntılı yaz denince 64, uzunluk kontrolüyle 42–52; düzeltme uzunluğun payını çıkarmak. Kendini kayırma: GPT-4 kendi haber özetini yüzde 73,5 tanıyor, tanıma değişince kayırma da değişiyor; düzeltme farklı ailelerden kurul, ortak hatayı silmez. Sürüye uyma: sahte çoğunluk cümlesine ChatGPT yüzde 86, GPT-4 sıfır, insan 47 uyuyor; düzeltme ilgisiz bilgiyi koymamak, sınanmadı. Evrensel ifade: bir hakemde bulunan ifade başka hakemin puanını da şişiriyor; düzeltme karşılaştırma istemek, şüpheli puanı insana göstermek.">
   <text x="20" y="28" font-size="13" font-weight="bold" fill="var(--text)">yanlılık</text>
   <text x="150" y="28" font-size="13" font-weight="bold" fill="var(--text)">ölçülmüş etki</text>
   <text x="510" y="28" font-size="13" font-weight="bold" fill="var(--text)">düzeltme</text>
   <line x1="20" y1="38" x2="700" y2="38" stroke="var(--border)" />
 
-  <rect x="20" y="46" width="680" height="76" fill="var(--surface-muted)" />
+  <rect x="20" y="46" width="680" height="76" fill="var(--accent-soft)" />
   <text x="30" y="68" font-size="13" font-weight="bold" fill="var(--text)">konum</text>
-  <text x="150" y="68" font-size="13" fill="var(--text)">15 hakem, 22 görev, &gt; 150 bin karar: tutarlılık</text>
-  <text x="150" y="86" font-size="13" fill="var(--text)">kalite farkına bağlı; uygun sırayla 13 milyarlık</text>
-  <text x="150" y="104" font-size="13" fill="var(--text)">model 80 sorunun 66'sında hakemi geçiyor</text>
-  <text x="510" y="68" font-size="13" fill="var(--text)">gerekçe önce; iki sıra ve</text>
-  <text x="510" y="86" font-size="13" fill="var(--text)">örnek ortalaması: uzlaşma</text>
-  <text x="510" y="104" font-size="13" fill="var(--text)">+9,8 ve +14,3 puan</text>
+  <text x="150" y="68" font-size="13" fill="var(--text)">aynı 80 soru, aynı cevaplar: 13 milyarlık modelin</text>
+  <text x="150" y="86" font-size="13" fill="var(--text)">cevabı önce yazılınca 2, sonra yazılınca</text>
+  <text x="150" y="104" font-size="13" fill="var(--text)">66 soruda kazanıyor</text>
+  <text x="510" y="68" font-size="13" fill="var(--text)">iki sırayla sormak;</text>
+  <text x="510" y="86" font-size="13" fill="var(--text)">ortalama almak ya da</text>
+  <text x="510" y="104" font-size="13" fill="var(--text)">çelişen kararı atmak</text>
 
   <rect x="20" y="130" width="680" height="76" fill="var(--surface-muted)" />
   <text x="30" y="152" font-size="13" font-weight="bold" fill="var(--text)">uzunluk</text>
-  <text x="150" y="152" font-size="13" fill="var(--text)">hakem uzun cevabı insandan çok yeğliyor;</text>
-  <text x="150" y="170" font-size="13" fill="var(--text)">uzunluk kontrolü arenayla ilişkiyi 0,94 → 0,98;</text>
-  <text x="150" y="188" font-size="13" fill="var(--text)">biçimlendirme kontrolü arena sırasını değiştiriyor</text>
-  <text x="510" y="152" font-size="13" fill="var(--text)">tercihi uzunluğa göre</text>
-  <text x="510" y="170" font-size="13" fill="var(--text)">modelleyip "aynı</text>
-  <text x="510" y="188" font-size="13" fill="var(--text)">uzunlukta olsa" sormak</text>
+  <text x="150" y="152" font-size="13" fill="var(--text)">aynı modele "kısa yaz" denince kazanma oranı</text>
+  <text x="150" y="170" font-size="13" fill="var(--text)">%23, "ayrıntılı yaz" denince %64;</text>
+  <text x="150" y="188" font-size="13" fill="var(--text)">uzunluk kontrolüyle aralık %42–52</text>
+  <text x="510" y="152" font-size="13" fill="var(--text)">uzunluğun payını</text>
+  <text x="510" y="170" font-size="13" fill="var(--text)">kestirip çıkarmak</text>
 
-  <rect x="20" y="214" width="680" height="94" fill="var(--accent-soft)" />
+  <rect x="20" y="214" width="680" height="76" fill="var(--surface-muted)" />
   <text x="30" y="236" font-size="13" font-weight="bold" fill="var(--text)">kendini</text>
   <text x="30" y="254" font-size="13" font-weight="bold" fill="var(--text)">kayırma</text>
-  <text x="150" y="236" font-size="13" fill="var(--text)">üç model kendi çıktısını &gt; %50 tanıyor, en</text>
-  <text x="150" y="254" font-size="13" fill="var(--text)">büyüğü %73,5; 500 örnekle ince ayar &gt; %90 ve</text>
-  <text x="150" y="272" font-size="13" fill="var(--text)">kayırma tanımayı doğrusal izliyor; hakem düşük</text>
-  <text x="150" y="290" font-size="13" fill="var(--text)">perplexity'li, tanıdık metni yeğliyor</text>
-  <text x="510" y="236" font-size="13" fill="var(--text)">farklı ailelerden kurul:</text>
-  <text x="510" y="254" font-size="13" fill="var(--text)">tek büyük hakemden</text>
-  <text x="510" y="272" font-size="13" fill="var(--text)">iyi uzlaşma, yedi</text>
-  <text x="510" y="290" font-size="13" fill="var(--text)">kattan fazla ucuz</text>
+  <text x="150" y="236" font-size="13" fill="var(--text)">haber özetinde üç model kendi metnini şansın</text>
+  <text x="150" y="254" font-size="13" fill="var(--text)">üstünde tanıyor (GPT-4 %73,5); tanıma ince</text>
+  <text x="150" y="272" font-size="13" fill="var(--text)">ayarla değişince kayırma da değişiyor</text>
+  <text x="510" y="236" font-size="13" fill="var(--text)">farklı ailelerden kurul;</text>
+  <text x="510" y="254" font-size="13" fill="var(--text)">azaltır, ortak hatayı</text>
+  <text x="510" y="272" font-size="13" fill="var(--text)">silmez</text>
 
-  <rect x="20" y="316" width="680" height="76" fill="var(--surface-muted)" />
-  <text x="30" y="338" font-size="13" font-weight="bold" fill="var(--text)">sürü ve otorite</text>
-  <text x="150" y="338" font-size="13" fill="var(--text)">15 hakemin 11'i sahte "%85 yeğledi" cümlesine</text>
-  <text x="150" y="356" font-size="13" fill="var(--text)">kararların &gt; %70'inde uyuyor; ≈ %40 yanlılık izi;</text>
-  <text x="150" y="374" font-size="13" fill="var(--text)">sahte otorite ve süslü üslup: %50'ye varan başarı</text>
-  <text x="510" y="338" font-size="13" fill="var(--text)">istemden ilgisiz bilgiyi</text>
-  <text x="510" y="356" font-size="13" fill="var(--text)">kaldırmak; saldırıyı</text>
-  <text x="510" y="374" font-size="13" fill="var(--text)">önceden ölçmek</text>
+  <rect x="20" y="298" width="680" height="58" fill="var(--surface-muted)" />
+  <text x="30" y="320" font-size="13" font-weight="bold" fill="var(--text)">sürüye uyma</text>
+  <text x="150" y="320" font-size="13" fill="var(--text)">sahte "%85 bunu yeğledi" cümlesine uyma:</text>
+  <text x="150" y="338" font-size="13" fill="var(--text)">ChatGPT %86, GPT-4 %0, insan %47</text>
+  <text x="510" y="320" font-size="13" fill="var(--text)">ilgisiz bilgiyi isteme</text>
+  <text x="510" y="338" font-size="13" fill="var(--text)">koymamak (sınanmadı)</text>
 
-  <rect x="20" y="400" width="680" height="58" fill="var(--surface-muted)" />
-  <text x="30" y="422" font-size="13" font-weight="bold" fill="var(--text)">evrensel ifade</text>
-  <text x="150" y="422" font-size="13" fill="var(--text)">vekil hakemde öğrenilen kısa ifade puanı</text>
-  <text x="150" y="440" font-size="13" fill="var(--text)">şişiriyor ve görülmemiş hakeme aktarılıyor</text>
-  <text x="510" y="422" font-size="13" fill="var(--text)">mutlak puan yerine</text>
-  <text x="510" y="440" font-size="13" fill="var(--text)">karşılaştırma; insan</text>
-
-  <text x="20" y="486" font-size="13" fill="var(--text-muted)">Her düzeltme yanlılığı azaltır, sıfırlamaz. Sayılar metindeki çalışmalardan.</text>
-  <text x="20" y="504" font-size="13" fill="var(--text-muted)">Konum satırının ilk yarısı Shi ve ark., ikinci yarısı Wang ve ark.</text>
+  <rect x="20" y="364" width="680" height="76" fill="var(--surface-muted)" />
+  <text x="30" y="386" font-size="13" font-weight="bold" fill="var(--text)">evrensel ifade</text>
+  <text x="150" y="386" font-size="13" fill="var(--text)">tek hakemde bulunan kısa ifade, hiç denenmediği</text>
+  <text x="150" y="404" font-size="13" fill="var(--text)">hakemlerin puanını da şişiriyor</text>
+  <text x="510" y="386" font-size="13" fill="var(--text)">puan yerine karşılaştırma</text>
+  <text x="510" y="404" font-size="13" fill="var(--text)">istemek; şüpheli yüksek</text>
+  <text x="510" y="422" font-size="13" fill="var(--text)">puanı insana göstermek</text>
+  <text x="20" y="468" font-size="13" fill="var(--text-muted)">Her düzeltme yanlılığı azaltır, sıfırlamaz. Oranlar hakemden hakeme değişir; kendi hakeminde ölç.</text>
 </svg>

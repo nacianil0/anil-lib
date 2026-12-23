@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 360" role="img" aria-label="Formülden hesaplanmış iki eğri. Üstte başlık: sınama hatası, ilk yinelemenin hatası u biriminde. Yatay eksen yineleme sayısı (n), 1'den 10'a; dikey eksen 0u'dan 10u'ya. Vurgulu eğri değiştirme: n × u, 1u'dan 10u'ya çıkan düz bir çizgi. Öbür eğri biriktirme: u × (1 + 1/4 + … + 1/n²); 1u'dan başlıyor, hemen düzleşiyor ve π² ÷ 6 ≈ 1,645u düzeyindeki kesikli çizginin altında kalıyor. Altta bir kayıt: kapalı formüllerden hesaplandı (doğrusal regresyon kuramı); dil modeli ölçümü değildir.">
-  <text x="20" y="26" font-size="13" fill="var(--text)">Sınama hatası, ilk yinelemenin hatası u biriminde</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 360" role="img" aria-label="Formülden hesaplanmış iki eğri. Üstte başlık: sınama hatası, ilk kuşağın hatası u biriminde. Yatay eksen kuşak sayısı (n), 1'den 10'a; dikey eksen 0u'dan 10u'ya. Vurgulu eğri değiştirme: n × u, 1u'dan 10u'ya çıkan düz bir çizgi. Öbür eğri biriktirme: u × (1 + 1/4 + … + 1/n²); 1u'dan başlıyor, hemen düzleşiyor ve π² ÷ 6 ≈ 1,645u düzeyindeki kesikli çizginin altında kalıyor. Altta bir kayıt: kapalı formüllerden hesaplandı (doğrusal regresyon kuramı); dil modeli ölçümü değildir.">
+  <text x="20" y="26" font-size="13" fill="var(--text)">Sınama hatası, ilk kuşağın hatası u biriminde</text>
   <line x1="20" y1="38" x2="720" y2="38" stroke="var(--border)" />
 
   <text x="20" y="62" font-size="13" fill="var(--text-muted)">sınama hatası</text>
@@ -28,7 +28,7 @@
   <text x="556.7" y="298" font-size="13" text-anchor="middle" fill="var(--text-muted)">8</text>
   <text x="623.3" y="298" font-size="13" text-anchor="middle" fill="var(--text-muted)">9</text>
   <text x="690" y="298" font-size="13" text-anchor="middle" fill="var(--text-muted)">10</text>
-  <text x="390" y="320" font-size="13" text-anchor="middle" fill="var(--text-muted)">yineleme sayısı (n)</text>
+  <text x="390" y="320" font-size="13" text-anchor="middle" fill="var(--text-muted)">kuşak sayısı (n)</text>
 
   <line x1="90" y1="247.1" x2="690" y2="247.1" stroke="var(--text-muted)" stroke-dasharray="5 4" />
   <text x="690" y="238" font-size="13" text-anchor="end" fill="var(--text-muted)">π² ÷ 6 ≈ 1,645u</text>

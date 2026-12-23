@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 432" role="img" aria-label="Dört eğrili bir grafik: 20 ölçümle eğitilen, giderek büyüyen model. Yatay eksen modeldeki katsayı sayısı, 1'den 1.200'e, logaritmik; düşey eksen hata, 0'dan 10'a. Test hatası tek katsayıda 1,58'den başlar, ezber eşiği olan 20 katsayıya yaklaşırken grafiğin tepesinden çıkar, eşikten sonra iner; ikinci işaretli noktada 1,77'dir, 1.200'e doğru yeniden biraz yükselir. Oynaklık aynı biçimi 1,5 aşağıdan izler. Yanlılığın karesi 100 katsayıya kadar sıfıra yakındır, en sağda büyür. Eğitim hatası 20 katsayıda sıfıra iner ve orada kalır. Altta test hatasının üç kalemin toplamı olduğu, eğrilerin hesaplandığı ve çizimin 10'da kesildiği yazılıdır.">
+  <text x="20" y="24" font-size="14" font-weight="bold" fill="var(--text)">20 ölçüm, giderek büyüyen model</text>
+  <text x="20" y="52" font-size="14" fill="var(--text-muted)">hata</text>
+  <line x1="56" y1="330" x2="540" y2="330" stroke="var(--text-faint)" />
+  <text x="48" y="335" font-size="13" text-anchor="end" fill="var(--text-faint)">0</text>
+  <line x1="56" y1="278" x2="540" y2="278" stroke="var(--border)" stroke-dasharray="2 4" />
+  <text x="48" y="283" font-size="13" text-anchor="end" fill="var(--text-faint)">2</text>
+  <line x1="56" y1="226" x2="540" y2="226" stroke="var(--border)" stroke-dasharray="2 4" />
+  <text x="48" y="231" font-size="13" text-anchor="end" fill="var(--text-faint)">4</text>
+  <line x1="56" y1="174" x2="540" y2="174" stroke="var(--border)" stroke-dasharray="2 4" />
+  <text x="48" y="179" font-size="13" text-anchor="end" fill="var(--text-faint)">6</text>
+  <line x1="56" y1="122" x2="540" y2="122" stroke="var(--border)" stroke-dasharray="2 4" />
+  <text x="48" y="127" font-size="13" text-anchor="end" fill="var(--text-faint)">8</text>
+  <line x1="56" y1="70" x2="540" y2="70" stroke="var(--border)" stroke-dasharray="2 4" />
+  <text x="48" y="75" font-size="13" text-anchor="end" fill="var(--text-faint)">10</text>
+  <text x="56" y="350" font-size="13" text-anchor="middle" fill="var(--text-faint)">1</text>
+  <text x="166" y="350" font-size="13" text-anchor="middle" fill="var(--text-faint)">5</text>
+  <text x="260" y="350" font-size="13" text-anchor="middle" fill="var(--text-faint)">20</text>
+  <text x="370" y="350" font-size="13" text-anchor="middle" fill="var(--text-faint)">100</text>
+  <text x="465" y="350" font-size="13" text-anchor="middle" fill="var(--text-faint)">400</text>
+  <text x="540" y="350" font-size="13" text-anchor="end" fill="var(--text-faint)">1.200</text>
+  <text x="540" y="372" font-size="14" text-anchor="end" fill="var(--text-muted)">modeldeki katsayı sayısı</text>
+  <line x1="260.5" y1="58" x2="260.5" y2="330" stroke="var(--text)" stroke-dasharray="4 4" />
+  <text x="260" y="50" font-size="14" font-weight="bold" text-anchor="middle" fill="var(--text)">ezber eşiği: 20 katsayı</text>
+  <polyline points="56.0,330.0 103.3,330.0 131.0,330.0 150.6,330.0 165.9,330.0 178.3,330.0 188.8,330.0 197.9,330.0 206.0,330.0 213.2,330.0 219.7,330.0 225.6,330.0 231.1,330.0 236.1,330.0 240.8,330.0 245.2,330.0 249.4,330.0 253.3,330.0" fill="none" stroke="var(--text-muted)" stroke-width="1.8" stroke-dasharray="6 4" />
+  <polyline points="56.0,327.8 103.3,325.4 131.0,322.7 150.6,319.6 165.9,316.1 178.3,312.0 188.8,307.2 197.9,301.6 206.0,294.9 213.2,286.7 219.7,276.4 225.6,263.1 231.1,245.5 236.1,220.8 240.8,183.8 245.2,122.0 247.0,70.0" fill="none" stroke="var(--cool)" stroke-width="1.8" />
+  <polyline points="56.0,288.8 103.3,286.4 131.0,283.7 150.6,280.6 165.9,277.1 178.3,273.0 188.8,268.2 197.9,262.6 206.0,255.9 213.2,247.7 219.7,237.4 225.6,224.1 231.1,206.5 236.1,181.8 240.8,144.8 245.2,83.0 245.7,70.0" fill="none" stroke="var(--accent)" stroke-width="2.8" />
+  <polyline points="267.0,330.0 270.0,330.0 272.9,330.0 275.7,330.0 278.4,330.0 283.4,330.0 290.4,330.0 300.6,330.0 309.5,330.0 324.4,330.0 336.6,329.9 355.9,329.9 371.0,329.8 393.8,329.6 418.0,329.2 445.5,328.1 465.1,326.9 492.7,324.0 520.4,319.2 540.0,314.6" fill="none" stroke="var(--text-muted)" stroke-width="1.8" stroke-dasharray="6 4" />
+  <polyline points="273.2,70.0 275.7,131.0 278.4,171.9 283.4,216.4 290.4,248.6 300.6,275.8 309.5,288.6 324.4,301.9 336.6,308.4 355.9,314.9 371.0,318.2 393.8,321.5 418.0,323.8 445.5,325.3 465.1,326.1 492.7,326.9 520.4,327.4 540.0,327.7" fill="none" stroke="var(--cool)" stroke-width="1.8" />
+  <polyline points="274.8,70.0 275.7,92.0 278.4,132.9 283.4,177.4 290.4,209.6 300.6,236.8 309.5,249.6 324.4,262.8 336.6,269.3 355.9,275.8 371.0,279.0 393.8,282.2 418.0,283.9 445.5,284.5 465.1,284.0 492.7,281.9 520.4,277.6 540.0,273.3" fill="none" stroke="var(--accent)" stroke-width="2.8" />
+  <polyline points="56.0,292.9 103.3,294.9 131.0,296.9 150.6,298.8 165.9,300.8 178.3,302.7 188.8,304.6 197.9,306.6 206.0,308.6 213.2,310.5 219.7,312.4 225.6,314.4 231.1,316.4 236.1,318.3 240.8,320.2 245.2,322.2 249.4,324.1 253.3,326.1 260.5,330.0 540.0,330.0" fill="none" stroke="var(--text)" stroke-width="1.8" stroke-dasharray="2 3" />
+  <circle cx="56.0" cy="288.8" r="4.5" fill="var(--accent)" />
+  <text x="60" y="278" font-size="14" font-weight="bold" fill="var(--accent)">1,58</text>
+  <circle cx="418.0" cy="283.9" r="4.5" fill="var(--accent)" />
+  <text x="404" y="273" font-size="14" font-weight="bold" fill="var(--accent)">1,77</text>
+  <line x1="392" y1="95" x2="426" y2="95" stroke="var(--accent)" stroke-width="2.8" />
+  <text x="436" y="100" font-size="14" font-weight="bold" fill="var(--accent)">test hatası</text>
+  <line x1="392" y1="119" x2="426" y2="119" stroke="var(--cool)" stroke-width="1.8" />
+  <text x="436" y="124" font-size="14" fill="var(--cool)">oynaklık</text>
+  <line x1="392" y1="143" x2="426" y2="143" stroke="var(--text-muted)" stroke-width="1.8" stroke-dasharray="6 4" />
+  <text x="436" y="148" font-size="14" fill="var(--text-muted)">yanlılık²</text>
+  <line x1="392" y1="167" x2="426" y2="167" stroke="var(--text)" stroke-width="1.8" stroke-dasharray="2 3" />
+  <text x="436" y="172" font-size="14" fill="var(--text)">eğitim hatası</text>
+  <text x="20" y="400" font-size="13" fill="var(--text-faint)">Test hatası = yanlılık² + oynaklık + 1,5. Hesaplanmış eğriler; yatay eksen</text>
+  <text x="20" y="418" font-size="13" fill="var(--text-faint)">logaritmik. Eşikte ortalama test hatası sonsuza gider, çizim 10'da kesildi.</text>
+</svg>

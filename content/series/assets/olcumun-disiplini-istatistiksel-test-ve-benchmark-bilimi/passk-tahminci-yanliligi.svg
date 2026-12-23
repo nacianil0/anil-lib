@@ -1,28 +1,42 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" role="img" aria-label="Üç satırlık bir tablo ve altında iki kutu. Üstte başlık: aynı kapsama, iki tahminci; her deneme 0,20 olasılıkla tutuyor, on deneme yapılıyor ve pass@5 tahmin ediliyor. Birinci satır gerçek değer: 1 eksi 0,8 üzeri 5, yani 0,67232. İkinci satır yansız tahmincinin ortalaması: 0,67232, gerçek değerle birebir aynı. Üçüncü satır vurguludur, yerine koyma tahmincisinin ortalaması: 0,59359, yani gerçek değerin 7,87 puan altında. Birinci kutuda iki formül durur: yerine koyma tahmincisi 1 eksi 1 eksi c bölü n, üssü k; yansız tahminci 1 eksi n eksi c'nin k'li kombinasyonu bölü n'in k'li kombinasyonu. On denemenin ikisinin tuttuğu tek bir çekilişte ikincisi 56 bölü 252 üzerinden 0,77778, birincisi 0,67232 veriyor. İkinci kutuda kural durur: aynı formül, gerçek olasılıkla yazıldığında doğru bir tanım, tahminle yazıldığında yanlı bir tahmincidir. En altta bir kayıt: tablodaki ortalamalar kendi hesabımızdır ve iki terimli dağılımın bütün sonuçları üzerinden alınmıştır; tahmincinin kendisi Chen ve arkadaşlarının çalışmasındandır.">
-  <text x="20" y="30" font-size="13" fill="var(--text)">Aynı kapsama, iki tahminci (p = 0,20; n = 10 deneme; pass@5 kestiriliyor)</text>
-  <line x1="20" y1="44" x2="700" y2="44" stroke="var(--border)" />
-
-  <text x="24" y="70" font-size="13" fill="var(--text)">gerçek değer: 1 − 0,8⁵</text>
-  <text x="500" y="70" font-size="13" fill="var(--text)">0,67232</text>
-
-  <text x="24" y="98" font-size="13" fill="var(--text)">yansız tahmincinin ortalaması</text>
-  <text x="500" y="98" font-size="13" fill="var(--text)">0,67232</text>
-
-  <text x="24" y="126" font-size="13" font-weight="bold" fill="var(--accent)">yerine koyma tahmincisinin ortalaması</text>
-  <text x="500" y="126" font-size="13" font-weight="bold" fill="var(--accent)">0,59359</text>
-  <text x="600" y="126" font-size="13" font-weight="bold" fill="var(--accent)">−7,87 puan</text>
-
-  <line x1="20" y1="144" x2="700" y2="144" stroke="var(--border)" />
-
-  <rect x="20" y="154" width="680" height="98" fill="var(--surface-muted)" stroke="var(--border)" />
-  <text x="34" y="178" font-size="13" fill="var(--text)">yerine koyma: 1 − (1 − c/n)ᵏ</text>
-  <text x="34" y="200" font-size="13" fill="var(--text)">yansız: 1 − C(n − c, k) / C(n, k)</text>
-  <text x="34" y="230" font-size="13" fill="var(--text-muted)">On denemenin ikisi tuttuğunda: yansız 1 − 56/252 = 0,77778; yerine koyma 0,67232.</text>
-
-  <rect x="20" y="264" width="680" height="56" fill="var(--surface)" stroke="var(--border)" />
-  <text x="34" y="288" font-size="13" fill="var(--text)">Aynı formül: gerçek olasılıkla yazıldığında bir tanım,</text>
-  <text x="34" y="308" font-size="13" fill="var(--text)">tahminle yazıldığında yanlı bir tahminci.</text>
-
-  <text x="20" y="352" font-size="13" fill="var(--text-faint)">Ortalamalar kendi hesabımızdır; iki terimli dağılımın bütün sonuçları üzerinden alındı.</text>
-  <text x="20" y="376" font-size="13" fill="var(--text-faint)">Tahmincinin kendisi Chen ve arkadaşlarının çalışmasındandır.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 390" role="img" aria-label="Dört sütunlu tablo. Başlık: on denemeden pass@5 kestirmek; her deneme 0,20 olasılıkla tutuyor. Sütunlar: tutan deneme, olasılığı, yerine koyma, yansız hesap. 0 deneme: 0,107; 0,000; 0,000. 1 deneme: 0,268; 0,410; 0,500. 2 deneme: 0,302; 0,672; 0,778. 3 deneme: 0,201; 0,832; 0,917. 4 deneme: 0,088; 0,922; 0,976. 5 ve üstü: 0,033; 0,97–1; 1,00. Ortalama satırı vurgulu: yerine koyma 0,594, yansız hesap 0,672. Alttaki kutu: gerçek değer 1 eksi 0,8 üzeri 5, yani 0,672; yerine koymanın ortalaması 7,87 puan aşağıda. En altta: kendi hesabımız; ortalama, olasılıklarla ağırlıklı.">
+  <text x="16" y="28" font-size="14" font-weight="bold" fill="var(--text)">On denemeden pass@5 kestirmek (her deneme 0,20 olasılıkla tutuyor)</text>
+  <line x1="16" y1="42" x2="544" y2="42" stroke="var(--border)" />
+  <text x="20" y="64" font-size="15" font-weight="bold" fill="var(--text-muted)">tutan deneme</text>
+  <text x="250" y="64" font-size="15" font-weight="bold" text-anchor="end" fill="var(--text-muted)">olasılığı</text>
+  <text x="395" y="64" font-size="15" font-weight="bold" text-anchor="end" fill="var(--text-muted)">yerine koyma</text>
+  <text x="540" y="64" font-size="15" font-weight="bold" text-anchor="end" fill="var(--text-muted)">yansız hesap</text>
+  <line x1="16" y1="76" x2="544" y2="76" stroke="var(--border)" />
+  <text x="20" y="100" font-size="15" fill="var(--text)">0</text>
+  <text x="250" y="100" font-size="15" text-anchor="end" fill="var(--text)">0,107</text>
+  <text x="395" y="100" font-size="15" text-anchor="end" fill="var(--text)">0,000</text>
+  <text x="540" y="100" font-size="15" text-anchor="end" fill="var(--text)">0,000</text>
+  <text x="20" y="127" font-size="15" fill="var(--text)">1</text>
+  <text x="250" y="127" font-size="15" text-anchor="end" fill="var(--text)">0,268</text>
+  <text x="395" y="127" font-size="15" text-anchor="end" fill="var(--text)">0,410</text>
+  <text x="540" y="127" font-size="15" text-anchor="end" fill="var(--text)">0,500</text>
+  <text x="20" y="154" font-size="15" fill="var(--text)">2</text>
+  <text x="250" y="154" font-size="15" text-anchor="end" fill="var(--text)">0,302</text>
+  <text x="395" y="154" font-size="15" text-anchor="end" fill="var(--text)">0,672</text>
+  <text x="540" y="154" font-size="15" text-anchor="end" fill="var(--text)">0,778</text>
+  <text x="20" y="181" font-size="15" fill="var(--text)">3</text>
+  <text x="250" y="181" font-size="15" text-anchor="end" fill="var(--text)">0,201</text>
+  <text x="395" y="181" font-size="15" text-anchor="end" fill="var(--text)">0,832</text>
+  <text x="540" y="181" font-size="15" text-anchor="end" fill="var(--text)">0,917</text>
+  <text x="20" y="208" font-size="15" fill="var(--text)">4</text>
+  <text x="250" y="208" font-size="15" text-anchor="end" fill="var(--text)">0,088</text>
+  <text x="395" y="208" font-size="15" text-anchor="end" fill="var(--text)">0,922</text>
+  <text x="540" y="208" font-size="15" text-anchor="end" fill="var(--text)">0,976</text>
+  <text x="20" y="235" font-size="15" fill="var(--text)">5 ve üstü</text>
+  <text x="250" y="235" font-size="15" text-anchor="end" fill="var(--text)">0,033</text>
+  <text x="395" y="235" font-size="15" text-anchor="end" fill="var(--text)">0,97–1</text>
+  <text x="540" y="235" font-size="15" text-anchor="end" fill="var(--text)">1,00</text>
+  <line x1="16" y1="248" x2="544" y2="248" stroke="var(--border)" />
+  <text x="20" y="270" font-size="15" font-weight="bold" fill="var(--accent)">ortalama</text>
+  <text x="395" y="270" font-size="15" font-weight="bold" text-anchor="end" fill="var(--accent)">0,594</text>
+  <text x="540" y="270" font-size="15" font-weight="bold" text-anchor="end" fill="var(--accent)">0,672</text>
+  <line x1="16" y1="284" x2="544" y2="284" stroke="var(--border)" />
+  <rect x="16" y="296" width="528" height="56" fill="var(--surface-muted)" stroke="var(--border)" />
+  <text x="28" y="319" font-size="15" fill="var(--text)">Gerçek değer 1 − 0,8⁵ = 0,672. Yerine koymanın ortalaması</text>
+  <text x="28" y="341" font-size="15" fill="var(--text)">7,87 puan aşağıda kalıyor.</text>
+  <text x="16" y="376" font-size="14" fill="var(--text-muted)">Kendi hesabımız; ortalama, olasılıklarla ağırlıklı.</text>
 </svg>

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 284" role="img" aria-label="Aynı üç denetçiden geçirilen 40 bin çağrının iki üretici modelde nasıl elendiği: biçim her ikisinde en küçük eleme, çalıştırma en büyüğü.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 284" role="img" aria-label="İki üretici modelin yazdığı 40 biner soru–çağrı çiftinin biçim, çalıştırma ve anlam denetçilerinde kaçar kaçar elendiği.">
   <text x="20" y="24" font-size="13" font-weight="bold" fill="var(--text)">236 milyar parametreli sohbet modeli</text>
   <text x="372" y="24" font-size="13" font-weight="bold" fill="var(--text)">33 milyar parametreli kod modeli</text>
 
@@ -40,6 +40,6 @@
 
   <line x1="360" y1="12" x2="360" y2="212" stroke="var(--border)" />
 
-  <text x="20" y="244" font-size="13" fill="var(--text-muted)">Her iki modelden 40.000 çağrı istendi; çubuklar aynı ölçekte (en uzun = 33.659 çağrı).</text>
-  <text x="20" y="264" font-size="13" fill="var(--text-muted)">Biçim her iki modelde en küçük eleme; çalıştırma en büyüğü.</text>
+  <text x="20" y="244" font-size="13" fill="var(--text-muted)">Her modelden 40.000 soru–çağrı çifti istendi; çubuklar aynı ölçekte (en uzun = 33.659 çift).</text>
+  <text x="20" y="264" font-size="13" fill="var(--text-muted)">Dört üretici modelden ikisi. Biçimi doğru çift çalışmayabilir, çalışan da soruyu karşılamayabilir.</text>
 </svg>

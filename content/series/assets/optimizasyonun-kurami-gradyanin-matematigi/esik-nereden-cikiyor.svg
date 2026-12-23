@@ -1,42 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" role="img" aria-label="İki panelli bir şekil. Sol panel 2. makalenin ölçümü başlığını taşır ve beş satırlık bir tablo içerir; sütunlar öğrenme oranı alfa, uzaklık çarpanı ve sonuç. Satırlar sırasıyla: 0,0500 için çarpan artı 0,5333, düzgün yakınsar; 0,1000 için çarpan artı 0,0667, çok hızlı yakınsar; 0,2000 için çarpan eksi 0,8667, salınarak yakınsar; 0,2143 için çarpan eksi 1,0000, kıl payı ıraksar; 0,2500 için çarpan eksi 1,3333, patlar. Panelin altında bu tablonun deneyerek bulunduğu yazılıdır. Sağ panel genel kural başlığını taşır ve üç satırlık bir türetme içerir: kaybın ikinci türevi lambda eşittir üçte iki çarpı ondört eşittir 28 bölü 3 eşittir 9,333; uzaklık çarpanı bir eksi alfa çarpı lambda; yakınsama koşulu alfa küçüktür iki bölü lambda eşittir 6 bölü 28 eşittir 3 bölü 14 eşittir 0,2143. Sağ panelin altında bu sayının hiçbir deney yapılmadan çıktığı yazılıdır. İki panelin arasında bir bağ oku ve üstünde aynı sayı, iki yoldan yazısı vardır. En altta bir kayıt: buradaki lambda Hessian'ın tek özdeğeridir, çünkü modelin tek bir parametresi vardır.">
-  <line x1="365" y1="16" x2="365" y2="212" stroke="var(--border)" />
-
-  <text x="20" y="32" font-size="13" font-weight="bold" fill="var(--text)">2. makalenin ölçümü</text>
-  <text x="28" y="58" font-size="13" font-weight="bold" fill="var(--text-muted)">α</text>
-  <text x="104" y="58" font-size="13" font-weight="bold" fill="var(--text-muted)">çarpan</text>
-  <text x="210" y="58" font-size="13" font-weight="bold" fill="var(--text-muted)">sonuç</text>
-
-  <text x="28" y="82" font-size="13" fill="var(--text)">0,0500</text>
-  <text x="104" y="82" font-size="13" fill="var(--text)">+0,5333</text>
-  <text x="210" y="82" font-size="13" fill="var(--text-muted)">düzgün yakınsar</text>
-
-  <text x="28" y="104" font-size="13" fill="var(--text)">0,1000</text>
-  <text x="104" y="104" font-size="13" fill="var(--text)">+0,0667</text>
-  <text x="210" y="104" font-size="13" fill="var(--text-muted)">çok hızlı yakınsar</text>
-
-  <text x="28" y="126" font-size="13" fill="var(--text)">0,2000</text>
-  <text x="104" y="126" font-size="13" fill="var(--text)">−0,8667</text>
-  <text x="210" y="126" font-size="13" fill="var(--text-muted)">salınarak yakınsar</text>
-
-  <text x="28" y="150" font-size="13" font-weight="bold" fill="var(--accent)">0,2143</text>
-  <text x="104" y="150" font-size="13" font-weight="bold" fill="var(--accent)">−1,0000</text>
-  <text x="210" y="150" font-size="13" fill="var(--accent)">kıl payı ıraksar</text>
-
-  <text x="28" y="172" font-size="13" fill="var(--text)">0,2500</text>
-  <text x="104" y="172" font-size="13" fill="var(--text)">−1,3333</text>
-  <text x="210" y="172" font-size="13" fill="var(--text-muted)">patlar</text>
-
-  <text x="28" y="200" font-size="13" fill="var(--text-faint)">deneyerek bulundu</text>
-
-  <text x="382" y="32" font-size="13" font-weight="bold" fill="var(--text)">genel kural</text>
-  <text x="382" y="64" font-size="13" fill="var(--text)">λ = (2/3) × (1 + 4 + 9) = 28/3 = 9,333</text>
-  <text x="382" y="92" font-size="13" fill="var(--text)">uzaklık çarpanı = 1 − α × λ</text>
-  <text x="382" y="120" font-size="13" fill="var(--text)">yakınsama koşulu: |1 − α λ| &lt; 1</text>
-  <text x="382" y="152" font-size="13" font-weight="bold" fill="var(--accent)">α &lt; 2/λ = 6/28 = 3/14 = 0,2143</text>
-  <text x="382" y="200" font-size="13" fill="var(--text-faint)">hiçbir deney yapılmadan çıkar</text>
-
-  <line x1="20" y1="228" x2="700" y2="228" stroke="var(--border)" />
-  <text x="20" y="256" font-size="13" font-weight="bold" fill="var(--accent)">Aynı sayı, iki yoldan.</text>
-  <text x="20" y="282" font-size="13" fill="var(--text-muted)">Buradaki λ Hessian'ın tek özdeğeridir; modelin tek bir parametresi var.</text>
-  <text x="20" y="308" font-size="13" fill="var(--text-faint)">Sol tablo 2. makaleden alındı; sağ sütun oradaki kayıptan elle türetildi.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 390" role="img" aria-label="Yatay ekseni öğrenme oranı, düşey ekseni kayıptaki değişim olan iki eğri. Kazanç düz bir çizgi, bedel yukarı kıvrılan bir eğri. Oran 0,05 iken kazanç 21,4, bedel 5,0. İki eğri 3/14, yani 2/λ oranında 91,5 yüksekliğinde kesişiyor. Kesişmenin solunda kazanç bedelden büyük ve kayıp düşüyor; sağında bedel büyük ve kayıp artıyor. Çanak 2. makalenin çanağı: w = 0, eğrilik 9,333.">
+  <polygon points="64.0,300.0 439.8,117.0 439.8,117.0 427.3,129.0 414.8,140.5 402.2,151.7 389.7,162.5 377.2,172.9 364.7,182.8 352.1,192.4 339.6,201.6 327.1,210.3 314.5,218.6 302.0,226.6 289.5,234.1 277.0,241.2 264.4,247.9 251.9,254.2 239.4,260.1 226.9,265.6 214.3,270.7 201.8,275.4 189.3,279.7 176.7,283.5 164.2,287.0 151.7,290.0 139.2,292.7 126.6,294.9 114.1,296.7 101.6,298.2 89.1,299.2 76.5,299.8 64.0,300.0" fill="var(--surface-muted)" />
+  <line x1="64" y1="300" x2="536" y2="300" stroke="var(--text-faint)" />
+  <line x1="64" y1="300" x2="64" y2="30" stroke="var(--text-faint)" />
+  <line x1="59" y1="200.0" x2="64" y2="200.0" stroke="var(--text-faint)" />
+  <text x="55" y="205" font-size="14" text-anchor="end" fill="var(--text-faint)">50</text>
+  <line x1="59" y1="100.0" x2="64" y2="100.0" stroke="var(--text-faint)" />
+  <text x="55" y="105" font-size="14" text-anchor="end" fill="var(--text-faint)">100</text>
+  <line x1="151.7" y1="300" x2="151.7" y2="257.3" stroke="var(--text-faint)" stroke-dasharray="4 4" />
+  <line x1="439.8" y1="300" x2="439.8" y2="117.0" stroke="var(--text-faint)" stroke-dasharray="4 4" />
+  <polyline points="64.0,300.0 520.0,77.9" fill="none" stroke="var(--accent)" stroke-width="2.6" />
+  <polyline points="64.0,300.0 73.1,299.9 82.2,299.6 91.4,299.0 100.5,298.3 109.6,297.3 118.7,296.1 127.8,294.7 137.0,293.1 146.1,291.3 155.2,289.2 164.3,287.0 173.4,284.5 182.6,281.8 191.7,278.9 200.8,275.7 209.9,272.4 219.0,268.8 228.2,265.1 237.3,261.1 246.4,256.9 255.5,252.5 264.6,247.8 273.8,243.0 282.9,237.9 292.0,232.6 301.1,227.1 310.2,221.4 319.4,215.5 328.5,209.3 337.6,203.0 346.7,196.4 355.8,189.6 365.0,182.6 374.1,175.4 383.2,168.0 392.3,160.3 401.4,152.4 410.6,144.3 419.7,136.0 428.8,127.5 437.9,118.8 447.0,109.9 456.2,100.7 465.3,91.3 474.4,81.7 483.5,71.9 492.6,61.9 501.8,51.6 510.9,41.2 520.0,30.5" fill="none" stroke="var(--cool)" stroke-width="2.6" />
+  <circle cx="151.7" cy="257.3" r="4.5" fill="var(--accent)" />
+  <circle cx="151.7" cy="290.0" r="4.5" fill="var(--cool)" />
+  <circle cx="439.8" cy="117.0" r="4.5" fill="var(--text)" />
+  <text x="143.69230769230768" y="249" font-size="14" font-weight="bold" text-anchor="end" fill="var(--accent)">21,4</text>
+  <text x="160" y="279" font-size="14" font-weight="bold" fill="var(--cool)">5,0</text>
+  <text x="428" y="107" font-size="14" font-weight="bold" text-anchor="end" fill="var(--text)">ikisi de 91,5</text>
+  <text x="262" y="182" font-size="14" font-weight="bold" text-anchor="end" fill="var(--accent)">kazanç</text>
+  <text x="352" y="226" font-size="14" font-weight="bold" fill="var(--cool)">bedel</text>
+  <text x="330" y="286" font-size="14" text-anchor="middle" fill="var(--text-muted)">kayıp düşer</text>
+  <text x="448" y="286" font-size="14" fill="var(--text-muted)">kayıp artar</text>
+  <text x="152" y="320" font-size="14" text-anchor="middle" fill="var(--text)">0,05</text>
+  <text x="440" y="320" font-size="14" font-weight="bold" text-anchor="middle" fill="var(--text)">3/14 = 2/λ</text>
+  <text x="536" y="342" font-size="14" text-anchor="end" fill="var(--text-muted)">öğrenme oranı (α)</text>
+  <text x="16" y="20" font-size="14" fill="var(--text-muted)">kayıptaki değişim</text>
+  <text x="16" y="376" font-size="14" fill="var(--text-muted)">2. makalenin çanağında w = 0'dan atılan ilk adım; eğrilik 9,333.</text>
 </svg>

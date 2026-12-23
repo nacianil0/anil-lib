@@ -5,177 +5,148 @@ slug: uzun-ufuk-cok-adimli-gorevlerde-tutarlilik
 category: reasoning-and-memory
 level: intermediate
 reading_order: 40
-summary: "Adım sayısı arttıkça başarının neden çarpımsal olarak düştüğünü kurar: bağımsız adımlarda üstel çöküşün biçimsel ifadesini, kendi kendine toparlanma olasılığının koyduğu düşük tavanı, görev süresi cinsinden ölçülen ufkun ne olduğunu, güvenilirlik çıtası yükseltildiğinde ufkun neden kısaldığını ve düzeltmenin neden aynı modelin içinden gelemeyeceğini gösterir."
+summary: "Adımlarının çoğunu doğru yapan bir model uzun bir işi neden çoğu zaman bitiremez? Adım sayısı ile başarı arasındaki bağı hesaplar, bozulan bir işi neyin kurtarabildiğini ve bir modelin bitirebildiği işin uzunluğunun nasıl ölçüldüğünü gösterir."
 tags:
   - uzun-ufuk
   - hata-birikmesi
   - gorev-ufku
   - guvenilirlik
   - toparlanma
-content_hash: sha256:6ecd7fb6c8bbf2e5bc1185996f2af960a38649f455794e961299d381a17cd0a8
+content_hash: sha256:0d5f3b41be9d060984f30a88c88499ac94467712d715c4cd831e9be396260612
 classification_version: 1
 classification_batch: 9
-revised_at: "2026-09-25"
-revision_note: "Toparlanma tavanı iki hâlli bir dengeyle ve adım adım tabloyla açıklandı; yarı yarıya başarılan uzunluk şekle işlendi; insan deneme sayısı ve atıf düzeltildi."
+revised_at: "2026-12-24"
+revision_note: "İşi parçalara bölmek tek başına başarıyı artırmaz, parça sonunda denetim gerekir. Düzeltmenin modelin içinden hiç gelemeyeceği yargısı kalktı. Ufkun artış hızı 2026 ölçümüyle güncellendi."
 ---
 ## Yirmi adımlık bir iş
 
-39\. makale bilginin zaman içinde nasıl taşındığını kurdu: yaz, getir, oku. Ama bir işin uzun sürmesi yalnızca hatırlamak demek değil. Gerçek bir görevde adımlar birbirine bağlıdır — ikinci adımın girdisi birincinin çıktısıdır, üçüncününki ikincinin. Hatırlamak yetmez, **doğru** hatırlamak ve her adımda doğru davranmak gerekir.
+Yirmi satırlık bir hesap yapıyorsun. Her satır bir öncekinin sonucunu alıp ona tek bir işlem uyguluyor. Beşinci satırda 12 yerine 13 yazarsan altıncı satır 13'ten başlar, yedinci de onun sonucundan. Kalan on beş satırdaki işlemlerin hepsini kusursuz yapsan bile en sondaki sayı yanlış çıkar.
 
-33\. makalede bir ekseni ölçmüştük: aynı soruya daha çok deneme üretirsen kapsama artar. Bu makale ters eksene bakıyor. Bir görevi daha çok **adıma** bölersen ne oluyor?
-
-Cevabın sezgisi basit ve alanın en sağlam sonuçlarından biri. Onu önce çıplak hâliyle kuralım, sonra nerede yanlış olduğuna bakalım.
+Uzun işlerin çoğu böyledir. Program yazarken, kaynaklardan rapor derlerken ya da bir siteden bilet alırken her adım öncekinin bıraktığı yerden devam eder. Bu yüzden adımların çoğunu doğru yapan bir model, işin bütününü çoğu zaman yanlış bitirebilir. Burada "adım" zincirin tek bir halkası, modelin bir seferde yaptığı işlem. "Ufuk" da modelin baştan sona götürebildiği işin uzunluğu.
 
 ## Çarpım kuralı
 
-Diyelim bir görev `n` adımdan oluşuyor ve model her adımı birbirinden bağımsız olarak `1 − ε` olasılıkla doğru yapıyor. Görevin tamamının doğru olması için **hepsinin** doğru olması gerekir. Olasılıklar çarpılır:
+Diyelim bir iş `n` adım gerektiriyor ve model her adımda `ε` olasılıkla yanılıyor; adımı doğru yapma olasılığı `1 − ε`. İşin doğru bitmesi için adımların **hepsinin** doğru olması gerekir. Adım başına doğruluk 0,95 ise işlerin yüzde 95'i birinci adımı sağlam geçer, onların da yüzde 95'i ikinciyi: 0,95 × 0,95 ≈ 0,90. Her yeni adım aynı çarpanı bir kez daha ekler:
 
 başarı = (1 − ε)ⁿ
 
-Sözle: adım başına hata oranı sabit kalsa bile, görevin başarısı adım sayısıyla üstel olarak düşer. Şimdi sayı koyalım. Aşağıdaki tablo üç farklı adım başına doğruluk için görevin tamamını doğru bitirme olasılığını veriyor; sayıları formülden biz hesapladık. Adım başına yüzde 99 doğruluk, uzun ve karmaşık adımlarda erişilmesi zor bir değer; tablonun sağına doğru daha gerçekçi değerler var.
+Bu hesap üç şey varsayıyor: her adım sonucu belirliyor, bütün adımların hata oranı aynı, hatalar birbirinden bağımsız. Gerçek işlerde üçü de tam tutmaz. Yanlış yazılmış bir açıklama satırı programı bozmaz, zor adım da kolay adımdan daha çok yanıltır. Kural yine de uzunluğun tek başına ne yaptığını gösterir.
+
+Aşağıdaki tablo üç farklı adım başına doğruluk için işin tamamını doğru bitirme olasılığını veriyor; sayıları formülden biz hesapladık. Gerçek bir modelin hangi sütuna yakın olduğu işe göre değişir.
 
 | adım sayısı | %99 doğrulukla | %95 doğrulukla | %90 doğrulukla |
 |---|---|---|---|
 | 10 | 0,904 | 0,599 | 0,349 |
-| 20 | 0,818 | 0,359 | 0,122 |
+| 20 | 0,818 | 0,358 | 0,122 |
 | 50 | 0,605 | 0,077 | 0,005 |
-| 100 | 0,366 | 0,006 | 0,000 |
+| 100 | 0,366 | 0,006 | 0,001'den küçük |
 
-![Yatay ekseni adım sayısı, dikey ekseni görevin tamamını doğru bitirme olasılığı olan bir eğri şeması. Üç eğri de sol üstteki aynı noktadan başlayıp sağa doğru düşer. En üstteki sürekli eğri adım başına yüzde 99 doğruluğa aittir ve yavaş iner; yüz adıma geldiğinde hâlâ eksenin belirgin biçimde üstündedir. Ortadaki sürekli eğri yüzde 95 doğruluğa aittir ve elli adım dolayında eksene yaklaşır. En alttaki kesikli eğri yüzde 90 doğruluğa aittir ve yirmi adım dolayında eksene yapışır. Sağ üstte üç satırlık bir gösterge her çizgi örneğini adım başına doğruluk oranıyla eşler. 0,5 düzeyinde yatay kesikli bir çizgi vardır ve eğrilerin onu kestiği üç nokta işaretlidir; altındaki satır yarı yarıya başarılan uzunlukları verir: yüzde 99 için 69 adım, yüzde 95 için 13,5, yüzde 90 için 6,6. Şeklin altında adım başına doğrulukta küçük bir farkın görev düzeyinde büyük bir fark yarattığı belirtilir.](assets/carpimsal-dusus.svg "Şekil 1 — Adım sayısı arttıkça başarı çarpımsal düşüyor")
+![Yatay ekseni 0'dan 100'e adım sayısı, dikey ekseni görevin tamamını doğru bitirme olasılığı olan bir eğri grafiği. Üç eğri 1,0'dan başlayıp sağa doğru düşer. Adım başına yüzde 99 doğruluğun eğrisi yavaş iner, yüz adımda bile sıfırdan uzaktır. Yüzde 95'in eğrisi elli adımda 0,1'in altına iner. Yüzde 90'ın kesikli eğrisi yirmi adımda hâlâ sıfırın belirgin biçimde üstündedir, elli adımda sıfıra yapışır. Eğrilerin 0,5 çizgisini kestiği yerler dolu noktalarla işaretli: 69, 13,5 ve 6,6 adım. 0,8 çizgisini kestikleri yerler boş noktalarla işaretli ve hepsi daha soldadır: 22, 4,4 ve 2,1 adım. Alttaki satır, adım başına doğrulukta küçük bir farkın görev düzeyinde büyük bir fark olduğunu söyler.](assets/carpimsal-dusus.svg "Şekil 1 — Adım sayısı arttıkça başarı çarpımsal düşüyor")
 
-Şekil 1'de okunması gereken yer eğriler arasındaki mesafe; tabloda aynı şey sütunlar arasında duruyor. Adım başına doğruluğu yüzde 99'dan 95'e indirmek — kulağa küçük gelen bir bozulma — elli adımlık bir görevde başarıyı 0,605'ten 0,077'ye düşürüyor. Yaklaşık sekiz kat.
+Adım başına doğruluğun yüzde 99'dan 95'e inmesi kulağa küçük bir bozulma gibi gelir. Elli adımlık bir işte başarı 0,605'ten 0,077'ye, yaklaşık sekizde birine iner. Aradaki 4 puan her adımda yeniden çarpıma girdiği için bu kat iş uzadıkça büyür; yüz adımda altmışı geçer.
 
-Tersinden okunduğunda daha da öğretici. Soruyu çevirelim: bir model, adım başına bu doğrulukla, hangi uzunluktaki görevleri yarı yarıya başarır? Bunun için (1 − ε)ⁿ = 0,5 denklemini n için çözmek gerekiyor. Hata oranı küçükken çözüm kabaca n ≈ 0,69 ÷ ε; buradaki 0,69, 2'nin doğal logaritması. Yüzde 99 doğrulukta, yani ε = 0,01'de yaklaşık 69 adım; yüzde 95'te yaklaşık 14 (kesin çözüm 13,5); yüzde 90'da yaklaşık 7 (kesin çözüm 6,6). Şekil 1'de bu üç nokta, eğrilerin 0,5 çizgisini kestiği yerler olarak işaretli. Formülün söylediği şey basit: yarı yarıya başarılan görevin uzunluğu, adım başına hata oranıyla ters orantılı. Adım sayısını iki katına çıkarmak isteyen birinin adım başına hata oranını yarıya indirmesi gerekir. Bu "yarı yarıya başarılan uzunluk" fikrini makalenin ikinci yarısında bir ölçüye dönüşmüş hâliyle yeniden göreceğiz.
+Soruyu tersinden de sorabilirsin: bir model, adım başına bu doğrulukla, hangi uzunluktaki işleri yarı yarıya başarır? 0,99'u kendisiyle 69 kez çarparsan 0,50 çıkar. 0,95'i 14 kez çarparsan 0,49, 0,90'ı 7 kez çarparsan 0,48. Şekil 1'deki dolu noktalar bunlar; kesin kesişimler 69, 13,5 ve 6,6 adımda. Hata oranı yüzde 1'den 5'e, yani beş katına çıkınca uzunluk da yaklaşık beşte bire iniyor. Küçük hata oranlarında bu uzunluk kabaca 0,69 ÷ ε'dir (0,69, 2'nin doğal logaritması). Demek ki modelin yarı yarıya başardığı işi iki kat uzatmak için adım başına hatayı yarıya indirmek gerekir.
 
-Bu, 33\. makaledeki kapsama eğrisinin aynadaki görüntüsü. Orada deneme sayısı arttıkça `1 − (1 − p)ᵏ` yükseliyordu; burada adım sayısı arttıkça `(1 − ε)ⁿ` düşüyor. Aynı çarpım, iki farklı yönde.
+Bu, 33\. makaledeki kapsama eğrisinin aynadaki görüntüsü. Orada deneme sayısı arttıkça `1 − (1 − p)ᵏ` yükseliyordu; burada adım sayısı arttıkça `(1 − ε)ⁿ` düşüyor. Aynı çarpım, iki farklı yönde. Orada denemelerden birinin tutması yetiyordu, burada adımların hepsi tutmak zorunda.
 
 ## Varsayımı yıkalım: adımlar bağımsız değil
 
-Yukarıdaki hesap bir varsayıma dayanıyordu: adımların hataları birbirinden bağımsız. Gerçekte değiller ve bu iki yönde işleyebilir.
+Adımlar birbirine iki yoldan bağlanır: bozulan sonuç sonraki adıma taşınır, zor bir iş de her adımda zorlar. Önce taşınan sonuca bakalım. Çarpım kuralı, bir kez yanlışa düşen işin yanlışta kaldığını varsayar. Bu her zaman doğru değil. Yirmi satırlık hesabın bir satırı "7 ekle" diyorsa 12 yerine 13'le gelen kişi 19 yerine 20 bulur ve hata yaşar. Satır "en yakın onluğa yuvarla" diyorsa 12 de 13 de 10 olur ve hata kaybolur.
 
-Nouha Dziri ve arkadaşlarının NeurIPS 2023'te sunduğu çalışma — 31\. makalede hesap grafiği kavramını buradan almıştık — bu soruyu biçimsel olarak ele alıyor. İki ayrı durum ayırıyorlar.
+Nouha Dziri ve arkadaşlarının NeurIPS 2023'te sunduğu çalışma (31\. makaledeki hesap grafiği de oradan gelmişti) bu olayı hesaba katıyor. Yanlış bir ara sonuçla çalışan model, rastlantı eseri doğru çıktıyı üretebilir. Yanlış yoldaki işin bir adımda doğruya dönme olasılığına toparlanma olasılığı diyelim ve `c` ile gösterelim.
 
-Birincisi, bir işlevin `n` kez **bağımsız** uygulanması. Bu durumda tam olarak yukarıdaki çarpım geçerlidir ve çalışma başarısızlık olasılığının `n` ile üstel hızda bire yaklaştığını gösteriyor.
-
-İkincisi ve daha ilginci, aynı işlevin **yinelemeli** uygulanması: her adımın girdisi bir öncekinin çıktısıdır. Burada yeni bir olasılık devreye giriyor. Model yanlış bir girdiyle çalıştığında, sırf rastlantı eseri doğru çıktıyı üretebilir; buna toparlanma olasılığı diyelim ve `c` ile gösterelim.
-
-Sonucu görmek için dizinin her adımda iki hâlden birinde olduğunu düşün: doğru yolda ya da yanlış yolda. Doğru yoldayken her adımda `ε` olasılıkla yanlışa düşer; yanlış yoldayken her adımda `c` olasılıkla doğruya döner. Görev uzadıkça bu iki akış dengelenir: doğrudan yanlışa geçenlerle yanlıştan doğruya dönenler eşitlenir. Dengede doğru yolda bulunma olasılığına p dersek, doğrudan yanlışa geçen pay p × ε, yanlıştan doğruya dönen pay (1 − p) × c olur; ikisini eşitleyip p'yi çekince:
+İşi her adımda iki hâlden birinde düşün: doğru yolda ya da yanlış yolda. Doğru yoldayken her adımda `ε` olasılıkla yanlışa düşer, yanlış yoldayken her adımda `c` olasılıkla doğruya döner. Aynı işi çok kez yaptırdığını varsay. Başta hepsi doğru yoldadır, bu yüzden düşen çok, dönen azdır. Yanlış yolda birikenler çoğaldıkça dönenler artar ve sonunda iki akış eşitlenir. Bu dengede doğru yolda bulunma olasılığına p dersek, doğru yoldan yanlışa düşen pay p × ε, yanlış yoldan doğruya dönen pay (1 − p) × c olur. İkisini eşitleyip p'yi çekince:
 
 tavan = c ⁄ (c + ε)
 
-Çalışmanın biçimsel sonucu da bu: adım sayısı sonsuza giderken başarı olasılığı bu değerin üstünde kalamaz. Kısa görevlerde başarı bu değerin üstündedir ve görev uzadıkça ona doğru iner. Yani hata biriktikçe başarı sıfıra gitmek zorunda değil, ama bu sınırın üstünde de duramaz.
+Kısa işlerde başarı bu değerin üstündedir ve iş uzadıkça ona doğru iner. Tavan demenin nedeni, çok uzun bir işte bundan iyisinin beklenememesi. Başarı sıfıra gitmek zorunda değil, ama bu düzeyin üstünde de duramaz.
 
-Bu iyi bir haber gibi duruyor ama değil. Çalışmanın kendi uyarısı kritik: `c`, yanlış bir girdiden **tesadüfen** doğru çıktıya varma olasılığıdır ve iyi tanımlanmış bir işlemde bu çok küçüktür. `c ≪ ε` olduğunda tavan da sıfıra yakındır. Sayıyla görelim: adım başına hata oranı 0,05 ve tesadüfi toparlanma olasılığı 0,005 ise tavan 0,005 ⁄ 0,055 ≈ 0,091'dir.
+Tavanın ne kadar yüksek olduğunu `c` belirler, `c`'yi de adımın türü. "7 ekle" gibi farklı girdileri farklı sonuçlara götüren adımlarda yanlış girdiden doğru çıktıya varmak rastlantıya kalır ve `c`, `ε`'den çok küçük olur; çalışmanın ele aldığı durum bu. Adım başına hata 0,05 ve toparlanma 0,005 ise tavan 0,005 ⁄ 0,055 ≈ 0,091'dir.
 
-Tavanın görev uzunluğuyla nasıl işlediğini aynı varsayımla kendimiz hesapladık. Başlangıçta doğru yoldaysan n adım sonraki başarı, tavan + (1 − tavan) × (1 − ε − c)ⁿ olur; `c` sıfırken bu ifade çarpım kuralına döner.
+Tavana ne hızla inildiğini aynı varsayımla kendimiz hesapladık. Başlangıçta doğru yoldaysan n adım sonraki başarı, tavan + (1 − tavan) × (1 − ε − c)ⁿ olur. Okunuşu şöyle: iş başta tavandan 1 − 0,091 = 0,909 yukarıdadır ve her adım bu uzaklığı 1 − 0,05 − 0,005 = 0,945 ile çarpar. Çarpanı görmek için sağlam işlerin payını 1 puan artır. Bir adım sonra bu puanın 0,95'i sağlam kalır; ama bozuk işler 1 puan azaldığı için doğruya dönenler de 0,005 puan eksilir. Farktan geriye 0,945 puan kalır. On adım sonra 0,909 × 0,945¹⁰ ≈ 0,516 kalır; 0,091'i ekleyince 0,607. `c` sıfırken ifade çarpım kuralına döner. Tablonun son sütununda `c`'yi 0,2 aldık: bozulan iş her adımda beşte bir olasılıkla fark edilip düzeltiliyor.
 
-| adım sayısı | toparlanma yok (c = 0) | toparlanma var (c = 0,005) |
-|---|---|---|
-| 10 | 0,599 | 0,607 |
-| 50 | 0,077 | 0,145 |
-| 100 | 0,006 | 0,094 |
+| adım sayısı | toparlanma yok (c = 0) | rastlantıyla (c = 0,005) | fark edilip düzeltiliyor (c = 0,2) |
+|---|---|---|---|
+| 10 | 0,599 | 0,607 | 0,811 |
+| 50 | 0,077 | 0,145 | 0,800 |
+| 100 | 0,006 | 0,094 | 0,800 |
 
-Kısa görevde toparlanmanın katkısı neredeyse görünmüyor. Uzun görevde başarıyı sıfırdan kurtarıyor, ama yüzde 9'un hemen üstünde tutabiliyor ve görev ne kadar uzarsa uzasın bu düzende yüzde 9'dan fazlası beklenemez.
+Rastlantıya kalan toparlanma kısa işte neredeyse görünmüyor. İş uzadıkça başarı yüzde 9'a iniyor ve orada kalıyor. Beşte bir olasılıkla düzeltilen iş ise yüzde 80'de duruyor ve oradan sonra uzunluk onu etkilemiyor. Dengeyi yüz işle sınayabilirsin: 80 sağlam işin yüzde 5'i, yani 4'ü bozulurken 20 bozuk işin beşte biri, yine 4'ü düzelir. Yüzde 80'in üstüne çıkamamasının nedeni de bu 20 iş: bitiş anında bozulmuş ve henüz yakalanmamış olanlar.
 
-![Dikey bir çizgiyle ayrılmış iki bölmeli şema; iki bölmede de aynı adım zinciri kutular hâlinde soldan sağa dizilmiştir. Sol bölme toparlanmanın olmadığı durumu gösterir: ilk iki kutu doğru, üçüncü kutu hata olarak işaretlenmiştir ve ondan sonraki kutu da hatadır; ikinci ile üçüncü kutu arasındaki geçişin üstünde adım başına hata olasılığı işaretlidir. Bölmenin altında bir kez hataya düşen dizinin hatada kaldığı, başarının bir eksi hata olasılığının adım sayısıncı kuvveti olduğu ve adım sayısı büyüdükçe sıfıra gittiği yazar. Sağ bölme toparlanmanın olduğu durumu gösterir: birinci kutu doğru, ikinci kutu hata, üçüncü ve dördüncü kutular yeniden doğrudur; hatadan doğruya dönen geçişin üstünde toparlanma olasılığı işaretlidir. Bölmenin altında uzun görevde başarının tavanının, toparlanma olasılığının toparlanma ile hata olasılığının toplamına bölümü olduğu, toparlanma hata oranından çok daha küçük olduğu için bu tavanın da küçük kaldığı ve örnek değerlerle 0,091 çıktığı yazar. Şeklin altında toparlanmayı büyütmek isteyenin onu dışarıdan getirmek zorunda olduğu belirtilir.](assets/toparlanma-tavani.svg "Şekil 2 — Toparlanma sıfırı engelliyor, ama tavanı düşük")
+![Yatay ekseni 0'dan 100'e adım sayısı, dikey ekseni işin doğru yolda olma olasılığı olan bir eğri grafiği; adım başına hata 0,05'tir. Üç eğri de 1,0'dan başlar. Toparlanmanın olmadığı kesikli eğri yüz adımda sıfıra yaklaşır. Toparlanma olasılığı 0,005 olan eğri başta ona çok yakın gider, sonra 0,09 düzeyindeki ince çizgiye oturur. Toparlanma olasılığı 0,2 olan eğri ilk on beş adımda 0,80 düzeyindeki ince çizgiye iner ve orada yatay sürer. Alttaki satır, toparlanma olasılığını büyütenin hatayı fark ettiren bir sinyal olduğunu söyler.](assets/toparlanma-tavani.svg "Şekil 2 — Uzun işin nerede durduğunu toparlanma olasılığı belirliyor")
 
-Şekil 2'nin asıl dersi buradan çıkıyor ve bu makalenin çekirdeği. Uzun bir görevi kurtaran şey, modelin kendi kendine yanlıştan doğruya sıçraması olamaz — o olasılık yapısal olarak küçüktür. Kurtaracak şey, `c`'yi **dışarıdan** büyüten bir mekanizmadır: hatayı yakalayan bir doğrulayıcı, geri dönülebilecek bir kontrol noktası, ya da adımın kalitesini ölçen bir sinyal.
+Uzun bir işi kurtaran, Şekil 2'de alttaki eğriden üsttekine geçmektir. Onu rastlantı sağlamaz. Hatayı oluştuğu yerde fark ettiren bir sinyal ile dönülecek sağlam bir yer gerekir ve bunlar iki ayrı iştir. Bir test her adımda bozuk işlerin yarısını yakalıyor, model de yakalananların yüzde 40'ını onarabiliyorsa c = 0,5 × 0,4 = 0,2 olur. Çarpanlardan biri sıfırsa kazanç da sıfırdır: işin sağlam bir kaydını saklamak, bozulduğunu fark etmeyen birinin işine yaramaz.
 
-Aynı çalışmanın ampirik tarafı bu resmi somutlaştırıyor. Çok basamaklı çarpma, bu yapının en saf örneğidir: `k` basamaklı iki sayının çarpımı, tek basamaklı çarpmaların ve taşımaların bileşimidir. İnsanlar üç basamaklı çarpmayı temel kuralları öğrendikten sonra yapabiliyor; ölçüldüğünde iki güçlü model bu işte yüzde 55 ve yüzde 59 doğruluk veriyor. Ve 31\. makalede gördüğümüz gibi, çözümün bütün ara adımlarını içeren defterlerle eğitmek bile bu çöküşü ortadan kaldırmıyor.
+Bozulanın bozuk kaldığı ölçümde de görülüyor. Aynı çalışma GPT-4'ün ve ince ayarlı GPT-3'ün çözümlerini ara sonuçlarına ayırıp sırayla inceledi. İlk ara sonuçların neredeyse hepsi doğruydu; ilerledikçe tamamen doğru kalanların oranı hızla sıfıra indi. Yanlışların arasında önceki adımdan devralınanlar, adımın kendi hatasından genellikle fazlaydı.
 
-> **Kendini yokla:** Adım başına doğruluğu yüzde 95'ten 99'a çıkarmak, elli adımlık bir görevde başarıyı kaç kat artırır?
-
-İlk tabloya bakalım: 0,077'den 0,605'e. Yaklaşık sekiz kat. Buradaki asıl ders orandan çok orantısızlıkta: adım başına doğrulukta yüzde 4 puanlık bir iyileşme, görev düzeyinde sekiz katlık bir fark yaratıyor. Uzun görevlerde küçük güvenilirlik farkları küçük kalmaz.
+İkinci bağ işin zorluğudur. Bir işin ilk adımlarında zorlanan model, büyük olasılıkla sonrakilerde de zorlanır. Hatalar bu yüzden bağımsız değildir, belirli işlerde toplanır: kimi iş baştan sona tutar, kimi birkaç yerinden birden bozulur.
 
 ## Adım sayısı zorluğun tanımı olduğunda
 
-Çarpım kuralı bir tahmin veriyor: görevleri yalnızca adım sayısına göre zorlaştırırsan, insanların başarısı görece sabit kalırken modellerin başarısı çökmeli. Bu tahmini doğrudan sınayan bir değerlendirme kümesi var.
+Buraya kadarki hesap iki şey bekletiyor: adım sayısı arttıkça başarı düşmeli, yanlışını fark edip düzeltebilen ise daha az kayıp vermeli. İnsan da her adımda yanılabilir, ama yaptığına dönüp bakar ve yanlışının bir kısmını onarır.
 
-Grégoire Mialon ve arkadaşlarının ICLR 2024'te sunduğu çalışma, sorularını üç düzeye ayırıyor ve düzeyleri **adım sayısıyla** tanımlıyor: birinci düzey en fazla beş adım ve en çok bir araç; ikinci düzey kabaca beş ile on adım ve birden çok aracın birleştirilmesi; üçüncü düzey ise keyfî uzunlukta eylem dizileri. Sorular insanlar için kavramsal olarak basit: cevaplar kesin, tek anlamlı ve internette hazır metin hâlinde bulunmayacak biçimde tasarlanmış. 466 soruluk küme üzerinde insan katılımcıların ortalama başarısı yüzde 92.
+Grégoire Mialon ve arkadaşlarının ICLR 2024'te sunduğu GAIA adlı küme bunu yaklaşık olarak sınıyor, çünkü zorluk düzeylerini **adım sayısıyla** tanımlıyor. Birinci düzey en fazla beş adım ve en çok bir araç ister; araç, modelin çalıştırmasına izin verilen arama motoru ya da hesaplayıcı gibi bir programdır. İkinci düzey kabaca beş ile on adım ve birden çok araç, üçüncü düzey ise keyfî uzunlukta eylem dizileri ister. 466 sorunun her biri insan için kavramsal olarak basit.
 
-Modellerin tablosu düzeylere göre okununca çarpım kuralının resmi çıkıyor: araçlarla donatılmış güçlü bir model en kolay düzeyde yüzde 30'u aşamıyor, en zor düzeyde **yüzde 0** alıyor. Genel ortalama yüzde 15. Düzeyler adım sayısıyla birlikte araç sayısını da artırdığı için bu, adım sayısının saf etkisi değil; ama düşüşün yönü çarpım kuralının beklediği yön.
+İnsanların başarısı düzeylere göre yüzde 94, 92 ve 87. 2023 sonunda GPT-4, kullanacağı araçları her soruda insanlar seçtiği hâlde, yüzde 30, 10 ve **0** aldı. Düzeyler adım sayısıyla birlikte araç sayısını da artırdığı için bu, adım sayısının saf etkisi değil; ama düşüşün yönü çarpım kuralının beklediği yön.
 
-Bu kümenin tasarımında ikinci bir incelik var ve 16\. makaledeki ölçme tartışmasına bağlanıyor. Cevaba ulaşmak birkaç adımın hepsinin başarılmasını gerektirdiği için, doğru cevabı eğitim verisinden hatırlayarak kestirmek zorlaşıyor: çoktan seçmeli bir soruda yanlış bir gerekçe de doğru şıkka varabilir, burada varamaz. Yani adım sayısı yalnızca bir zorluk ekseni değil, aynı zamanda ölçümü sağlamlaştıran bir tasarım kararı.
-
-Aynı yıl ICLR'de sunulan bir başka çalışma bunu gerçek web arayüzlerinde ölçüyor: dört alanda çalışan, tam işlevli sitelerden oluşan bir ortamda, uçtan uca görev başarısı en iyi düzende yüzde 14,41'de kalıyor; aynı görevlerde insan başarısı yüzde 78,24. Görevler uzun ve çok adımlı olarak tasarlanmış; fark çarpım kuralının beklediği yönde, ama çalışma bu farkı adım sayısının etkisi olarak ayrıca ayrıştırmıyor.
+Shuyan Zhou ve arkadaşlarının aynı yıl ICLR'de sunduğu WebArena, gerçeğine benzetilmiş sitelerde uzun görevler veriyor. O çalışmada GPT-4'le kurulan en iyi düzen görevlerin yüzde 14,41'ini, insanlar kendilerine verilen örneklerin yüzde 78,24'ünü baştan sona bitirdi. Çalışma farkı adım sayısının etkisi olarak ayrıca ayrıştırmıyor, ama yazarlar eksik gördükleri yetenekler arasında başarısızlıktan toparlanmayı sayıyor. 2026'da yayımlanan OpAgent aynı ortamda yüzde 71,6 bildirdi. Yazarları bu sonuçta, işi planlayan, uygulayan ve denetleyen parçaların birlikte hatadan dönebilmesini öne çıkarıyor. Aradaki yıllarda modeller de güçlendiği için artışın tamamı buna yazılamaz.
 
 ## Ufku süreyle ölçmek
 
-Bu tablo bir ölçme sorunu doğuruyor. "Adım sayısı" görevden göreve farklı anlamlara gelir: bir adım bir çarpma işlemi de olabilir, bir dosya düzenlemesi de. Farklı görevleri karşılaştırılabilir kılan ortak bir birim gerekiyor.
+"Adım" görevden göreve farklı anlamlara gelir: bir çarpma işlemi de olabilir, bir dosya düzenlemesi de. Farklı işleri karşılaştırmak için ortak bir birim gerekiyor.
 
-Thomas Kwa, Ben West ve arkadaşlarının NeurIPS 2025'te sunduğu çalışma böyle bir birim öneriyor ve ölçüyü şaşırtıcı bir yerden alıyor: **insan süresi**. Tanım şöyle: bir modelin **yüzde 50 görev tamamlama ufku**, o modelin yarı yarıya başarabildiği görevlerin, ilgili alanda uzman bir insanın ne kadar sürede bitirdiğidir.
+Thomas Kwa, Ben West ve METR adlı araştırma kuruluşundaki arkadaşlarının NeurIPS 2025'te sunduğu çalışma bu birimi **insan süresinden** alıyor. Bir modelin **yüzde 50 görev tamamlama ufku**, yarı yarıya başardığı görevlerin uzunluğudur. Uzunluk da o görevi alanında uzman bir insanın ne kadar sürede bitirdiğiyle ölçülür. Şekil 1'deki "yarı yarıya başarılan uzunluk" burada adım yerine dakikayla sayılıyor.
 
-Düzenek üç parçalı. Önce 170 görevlik bir küme kuruluyor — yazılım mühendisliği görevleri, makine öğrenmesi araştırma görevleri ve kısa yazılım işleri. Sonra bu görevler hem uzman insanlara hem de modellere yaptırılıyor; insanlardan süre, modellerden başarı oranı kaydediliyor. Sonra her modelin başarı oranı görev süresinin fonksiyonu olarak modellenip yüzde 50'ye denk gelen süre bulunuyor.
+Sayı iki biçimde yanlış okunur. İki saatlik ufuk, modelin iki saat çalıştığını söylemez; iki saat, uzman insanın o işe harcadığı süredir. Yüzde 50 de elindeki tek iş için yazı tura demek değildir. METR'nin GPT-5 ölçümünde model, insan için 90 dakika ile 3 saat arasında süren görevlerin yaklaşık üçte birini her seferinde çözdü, üçte birini hiçbir seferinde çözemedi, sonuç yalnız kalan üçte birinde denemeden denemeye değişti.
 
-Ölçümün kendisi zaten ilk bulguyu veriyor: bir görevin insan süresi ile modellerin o görevdeki ortalama başarısı arasında negatif bir ilişki var ve başarı oranının süre logaritmasıyla azalışı üstel bir modelle iyi uyuyor (R² ≈ 0,80). Yani "uzun görev" ile "zor görev" ölçülebilir biçimde aynı yöne bakıyor.
+Ölçüm için 170 görevlik bir küme kuruluyor: yazılım mühendisliği görevleri, makine öğrenmesi araştırma görevleri ve kısa yazılım işleri. Uzman insanlardan süre, modellerden başarı oranı toplanıyor. Her modelin başarı oranı görev süresine bağlanıp yüzde 50'ye denk gelen süre bulunuyor. İnsan süresi zorluğu gerçekten izliyor: süre her katlandığında modellerin ortalama başarısı kabaca aynı miktarda düşüyor ve süre tek başına, görevler arasındaki başarı farkının yaklaşık beşte dördünü açıklıyor (R² ≈ 0,80).
 
-Sonuçlar 2019'dan 2025'e on iki sınır modelinde şöyle: GPT-2'nin yüzde 50 ufku **2 saniye**; 2025'in bir sınır modelinde **110 dakika** ve bazı görevlerde dört saati aşıyor. Ufkun logaritması yayın tarihine göre bağlandığında ikiye katlanma süresi **207 gün**, yani yaklaşık yedi ay çıkıyor; yüzde 95 güven aralığı 166–240 gün.
+2019'dan 2025'e on iki sınır modeli, yani her biri çıktığı dönemin en yeteneklileri arasında olan model, bu cetvele konuyor. GPT-2'nin yüzde 50 ufku **2 saniye**. Nisan 2025'te çıkan o3'ünki **110 dakika**; aynı model, insan için dört saatten uzun süren birkaç görevi de bitirebilmiş. Bu dönemde ufuk **207 günde**, yani yaklaşık yedi ayda bir ikiye katlanmış. Yüzde 95 güven aralığı 166–240 gün: ölçüm başka görevlerle yinelense sayının oynamasını bekledikleri aralık. Cetvel ortak olsa da sayı ortak değil. 110 dakika yazılım ağırlıklı görevlerin sonucu, aynı modelin başka bir alandaki ufku ayrıca ölçülmek zorunda.
 
-İnsan tarafı da bu kadar temiz değil ve bunu bilmek ölçüyü doğru okumak için gerekli. Çalışmanın iki uzun görev kümesinde toplanan 558 insan denemesinden yalnızca 286'sı başarıyla sonuçlanmış; yani "insan süresi" dediğimiz sayı, **başaran** insanların süresidir. Uzun görevler insanlar için de sık sık yarım kalıyor ve karşılaştırma bu kayıtla okunmalı.
+İnsan tarafı da bu kadar temiz değil. Çalışmanın iki uzun görev kümesinde toplanan 558 insan denemesinden yalnızca 286'sı başarıyla sonuçlanmış; "insan süresi" dediğimiz sayı, **başaran** insanların süresi. Yarım kalanlar sayılmadığı için uzun görevler olduğundan kısa, modellerin ufku da olduğundan biraz kısa görünüyor. 21 görevde süre hiç ölçülmemiş, araştırmacılar tahmin etmiş.
 
-Yazarların belirsizlik hakkında yaptığı ayrım ölçüm disiplini açısından öğretici: tek tek modellerin ufuk tahminlerindeki belirsizlik geniştir, çünkü aynı insan süresine sahip görevler modeller için çok farklı zorluktadır. Ama bu hatalar modeller arasında ilişkilidir, dolayısıyla **eğimden** tek tek noktalardan daha eminler. 16\. makaledeki disiplinin bir başka biçimi: bir sayıyı değil, o sayının hangi belirsizlikle geldiğini raporlamak.
+Tek tek modellerin ufuk tahminleri geniş bir belirsizlik taşıyor, çünkü aynı insan süresine sahip görevler modeller için çok farklı zorlukta. Kümeye rastlantıyla kolay görevler düştüyse bütün modellerin ufku birlikte uzar, zor görevler düştüyse birlikte kısalır. Noktalar birlikte kaydığı için aralarındaki artış hızı pek değişmez. Yazarlar bu yüzden **eğime** tek tek noktalardan daha çok güveniyor.
 
 ## Güvenilirliğin bedeli
 
-Şimdi ölçümü çarpım kuralına geri bağlayan sayıya gelelim.
+Aynı çalışma yüzde **80** ufkunu da ölçüyor: modelin beşte dört oranında başardığı görevlerin uzunluğu. Eğilim benzer, ama bu ufuk yüzde 50 ufkunun kabaca beşte biri; yazarlar modeller genelinde dörtte bir ile altıda bir arasını veriyor. Şekil 3'teki o3'te 110 dakika yaklaşık 30 dakikaya iniyor. İkinci sayı METR'nin sonradan yayımladığı sonuç dosyalarından; o dosyaların iki sürümünde o3'ün yüzde 50 ufku 91 ve 120 dakika, yüzde 80 ufku 27 ve 30 dakika.
 
-Aynı çalışma yüzde 50 ufkunun yanında yüzde **80** ufkunu da ölçüyor: modelin beş denemenin dördünde başarabildiği görev uzunluğu. Trend benzer, ama ufuklar kabaca **beş kat kısa**.
+![Aynı modelin, o3'ün iki ufkunu karşılaştıran iki yatay çubuk. Çubuk uzunluğu, o oranda başarılan görevlerin insan süresidir. Üstteki uzun çubuk yüzde 50 çıtasıdır, görevlerin yarısı tutar ve üstünde 110 dakika yazar. Alttaki kısa çubuk yüzde 80 çıtasıdır, görevlerin beşte dördü tutar, üstünde yaklaşık 30 dakika yazar ve üsttekinin dörtte birinden biraz uzundur. Alttaki iki satır, modelin aynı olduğunu, değişenin istenen güvenilirlik olduğunu ve bütün modellere bakınca oranın kabaca dörtte bir ile altıda bir arasında kaldığını söyler.](assets/guvenilirlik-ufku.svg "Şekil 3 — Aynı model, iki farklı güvenilirlik çıtası")
 
-![İki yatay çubuğun karşılaştırıldığı bir şema. Üstteki uzun çubuk yüzde 50 güvenilirlik çıtasındaki görev ufkunu temsil eder ve ucunda 110 dakika yazar. Alttaki çubuk yüzde 80 çıtasındaki ufku temsil eder ve üsttekinin yaklaşık beşte biri uzunluğundadır. İki çubuğun arasında, aradaki farkın aynı modele ait olduğunu ve yalnızca istenen güvenilirliğin değiştiğini belirten bir açıklama vardır. Şeklin altında, daha güvenilir olmasını istediğin bir işin daha kısa olmak zorunda olduğu yazılıdır.](assets/guvenilirlik-ufku.svg "Şekil 3 — Aynı model, iki farklı güvenilirlik çıtası")
+Çarpım kuralı bu kısalmanın yönünü önceden söylüyordu: Şekil 1'de her eğri 0,8 çizgisini 0,5 çizgisinden önce keser. Büyüklüğünü ise tutturamıyor. Bütün adımların hata oranı aynı olsaydı yüzde 80 uzunluğu yaklaşık üçte bire inerdi (yüzde 95'lik eğride 13,5 adımdan 4,4'e). Ölçülen ufuk çoğu modelde daha çok kısalıyor, çünkü görevlerin zorluğu birbirinden çok farklı. Kısa görevlerin arasında da modelin hiç çözemediği işler bulunduğundan, çıtayı yükseltmek işi çok daha fazla kısaltmayı gerektiriyor.
 
-Şekil 3, çarpım kuralının pratikteki karşılığı. Kural yönü önceden söylüyordu: Şekil 1'de eğrilerin 0,5 yerine 0,8 çizgisini kestiği nokta, her eğride daha solda, yani daha kısa bir görevde durur. Bir işin "yapılabilir" sayılması için hangi başarı oranını kabul ettiğin, o işin ne kadar uzun olabileceğini doğrudan belirliyor. İki denemeden birinde tutan bir sistem iki saatlik işleri deneyebilir; beş denemenin dördünde tutması isteniyorsa aynı sistemin işi yarım saatlik parçalara bölünmelidir. Üretimde çalışan bir hattın hangi çıtayı seçtiği, teknik bir ayrıntı değil, o hattın ne yapabileceğini tanımlayan karardır.
+Ufuk bu yüzden seçtiğin güvenilirlik çıtasına göre tanımlıdır. Bir işin "yapılabilir" sayılması için hangi başarı oranını kabul ettiğin, o işin ne kadar uzun olabileceğini doğrudan belirler.
 
-Çalışmanın kendi sınır notları da bu tabloya ait. Görev kümesi yapılandırılmış görevlerden oluşuyor; daha "dağınık" görevlerde — yani ortamın kendiliğinden değiştiği, hedefin baştan net olmadığı işlerde — mutlak başarı belirgin biçimde düşük, eğilim ise benzer. Ve ekstrapolasyon açıkça çekinceli veriliyor: eğilim aynen sürerse bir aylık (167 iş saatlik) ufka 2028 ortası ile 2031 ortası arasında ulaşılır; ama yazarların kendi ifadesiyle bu tahmin hem dış geçerlilik kaygılarına hem de eğilimin değişme ihtimaline açıktır.
+Yüksek bir çıta gerekince uzun işi parçalara bölmek akla gelir. Bölmek tek başına kazandırmaz. İki saatlik bir işi dört yarım saatlik parçaya ayır ve her parça yüzde 80 ile tutsun. Parçalar yine çarpılır: 0,8⁴ ≈ 0,41, işi bölmeden önceki yarı yarıya şansın bile altında. Kazanç, her parçanın sonunda sonucu denetleyip bozulanı yeniden yapınca gelir. Parça başına bir yeniden deneme hakkı varsa iki denemenin ikisi birden 0,2 × 0,2 = 0,04 olasılıkla bozulur, parça 0,96 ile tutar ve iş 0,96⁴ ≈ 0,85'e çıkar. Bu sayılar bizim hesabımız ve iyimser, çünkü yeniden denemeyi bağımsız sayıyor. Model bir parçada her seferinde aynı biçimde takılıyorsa ikinci deneme bir şey değiştirmez.
+
+Ölçülen görevlerin hedefi açık, sonucu da kendiliğinden puanlanabiliyor. Ortamın dağınık, geri bildirimin belirsiz olduğu işlerde yazarlar mutlak başarıyı belirgin biçimde düşük, eğilimi ise benzer buluyor.
+
+Çalışma eğilimi ileri de uzatmıştı: hız aynen sürerse bir aylık (167 iş saatlik) ufka 2028 ortası ile 2031 ortası arasında ulaşılacaktı. Eğilimi uzatmak (ekstrapolasyon) bir ölçüm değildir, hızın değişmeyeceği varsayımını ekler. Yazarlar bu çekinceyi kendileri koymuştu ve yerinde çıktı. Aynı ekip Kasım 2026'da, 2024'ten bu yana çıkan modellerle ve daha zor görevlerin de eklendiği bir kümeyle, ikiye katlanma süresini yedi ay yerine yaklaşık 3,6 ay ölçtü (yüzde 95 aralık 2,1–4,9 ay).
 
 ## Ufku uzatan şey ne
 
-Çalışma ilerlemenin arkasında üç etken sayıyor: daha iyi mantıksal akıl yürütme, daha iyi araç kullanımı ve görevi yürütürken daha yüksek **güvenilirlik ve kendi durumunun farkında olma**. Sonuncusu biçimsel tarafla doğrudan örtüşüyor ve başarısız koşuların elle incelenmesi onu sayıya döküyor: GPT-4'ün 2023 sonu sürümü 31 başarısızlığının 12'sinde işe yaramayan eylemi tekrar ederken, akıl yürütmeye eğitilmiş o1'de bu 32 başarısızlığın yalnızca 2'sinde oluyor. Yazarların ifadesiyle yeni modeller hatalarına uyum sağlamakta belirgin biçimde daha iyi.
+Çalışma ilerlemenin arkasında üç etken sayıyor: daha iyi mantıksal akıl yürütme, daha iyi araç kullanımı ve görevi yürütürken daha yüksek **güvenilirlik ve kendi durumunun farkında olma**. Sonuncusu, başarısız koşulardan rastgele seçilip elle incelenen bir örneklemde görülüyor. GPT-4'ün 2023 sonu sürümü 31 başarısızlığının 12'sinde işe yaramayan eylemi tekrar ederken, akıl yürütmeye eğitilmiş o1'de bu 32 başarısızlığın yalnızca 2'sinde oluyor. Öte yandan o1'in başarısızlıklarının yarısı işi yarıda bırakmaktan ya da çözümü denetlemeden teslim etmekten geliyor; GPT-4'te bu pay dörtte birdi. Yeni model aynı yanlışı daha az yineliyor, ama işini sınamadan bitmiş sayabiliyor. (o1 daha çok görev çözdüğü için geriye kalan başarısızlıkları daha zor görevlere ait.)
 
-Bunu Şekil 2'nin diliyle okuyalım. Ufku uzatmanın iki yolu vardır: adım başına hata oranını `ε` düşürmek ya da toparlanma olasılığını `c` yükseltmek. Birincisi modelin kendisiyle ilgilidir. İkincisi ise bu fazın önceki makalelerinin konusu:
+Formüldeki üç harf ufku uzatmanın üç yolunu verir. Adımı daha güvenilir yapmak `ε`'yi küçültür. Aynı işi daha az adımda bitirmek, örneğin on ayrı düzenleme yerine tek bir betik yazmak, `n`'yi küçültür. Hatayı fark edip geri dönmek `c`'yi büyütür. Rastlantıya kalan toparlanma sıfıra yakın olduğundan, araya konan bir denetim `c`'yi kat kat artırabilir; Şekil 2'de yüz adımlık işi yüzde 9'dan 80'e çıkaran buydu. Önceki yazılardaki üç yöntem bu son yola girer.
 
-**Doğrulayıcı.** 35\. makalede öğrendiğimiz şey burada kritik: model dış geri bildirim olmadan kendi hatasını güvenilir biçimde bulamıyor. Yani `c`'yi modelin kendi içinden büyütmeye çalışmak, tam olarak işe yaramadığı ölçülmüş olan yoldur. Sağlam bir doğrulayıcı — bir test, bir derleyici, bir kural — `c`'yi dışarıdan büyütür.
+**Doğrulayıcı** hatayı fark ettirir. En güvenilir sinyal modelin dışından gelir: bir test, bir derleyici, bir kural. Model kendi işine dönüp bakabilir, ama iki biçimde yanılır. Kendi yanlışını yakalaması zordur, çünkü yanlış adımı ona doğru gösteren neyse denetlerken de çoğu zaman aynı şey yanıltır. Sağlam olanı da bozabilir: 35\. makalede GPT-4, dış geri bildirim olmadan iki tur düzeltmede 3 yanlışı düzeltirken 16 doğruyu bozmuş, ilkokul matematiğindeki başarısı yüzde 95,5'ten 89,0'a inmişti. Bu sınır eğitimle esneyebiliyor; aynı yazıda, kendini düzeltmek üzere ayrıca eğitilen bir model gözden geçirmeden kazançlı çıkıyordu.
 
-**Arama.** 36\. makaledeki ağaç araması, hatalı bir dalı terk edip başka bir daldan devam etmeyi mümkün kılar. Bu, toparlanmanın en doğrudan biçimidir: yanlış girdiyle devam etmek zorunda kalmazsın, geri dönersin.
+**Süreç denetimi** hatayı sonunda değil oluştuğu yerde görünür kılar. 38\. makaledeki gibi adımları ayrı ayrı puanlayan bir denetçi, yirmi satırlık hesapta yanlışı beşinci satırda söyler. Yalnız sonuca bakan kişi onu yirminci satırda öğrenir ve hangi satırdan başladığını bilmez.
 
-**Süreç denetimi.** 38\. makaledeki adım ödülü, hatayı sonunda değil oluştuğu yerde görünür kılar. Uzun ufukta bu, hata biriktikten sonra değil biriktiği anda müdahale edebilmek demektir.
+**Arama** geri döndürür. 36\. makaledeki ağaç araması hatalı bir dalı terk edip başka bir daldan devam eder; yanlış girdiyle sürdürmek zorunda kalmazsın. Denetimden geçen her ara sonucu saklamak da aynı işi daha ucuza görür: her beş satırda bir denetleyen kişi, bozulan son beş satırı yeniden yapar, işin tamamını değil.
 
-**İskonto ve kredi atama.** 37\. makaledeki getiri tanımı burada somutlaşıyor: uzun bir bölümde ödül geç geliyorsa, hangi adımın işe yaradığını söylemek zorlaşır. Uzun ufuk problemi, kredi atama probleminin zaman eksenine yayılmış hâlidir.
-
-Dördünün ortak bedeli var ve 33\. makaledeki muhasebeye yazılıyor. Doğrulayıcı çalıştırmak token başına maliyeti artırır, arama aday sayısıyla çarpar, kontrol noktasından geri dönmek harcanmış adımları çöpe atar. Uzun ufuk ayrıca 28\. makaledeki iki gecikme ölçüsünü birden büyütür: her adım kendi ön dolumunu ve kendi üretimini getirir, dolayısıyla n adımlık bir görevin toplam gecikmesi tek bir çağrınınkinin n katından fazladır — çünkü her adımın istemi bir öncekinin çıktısını da taşır. Ufku uzatmak, güvenilirliği hesapla satın almaktır.
-
-> **Kendini yokla:** Modelin kendi hatasını kendi bulmasına neden güvenemeyiz?
-
-Çünkü hatayı üreten süreçle onu arayan süreç aynı. 35\. makalede ölçülen buydu: dış geri bildirim olmadan yapılan öz-düzeltme, doğruluğu artırmak yerine düşürebiliyordu. Biçimsel tarafta aynı şey `c ≪ ε` olarak görünüyor — aynı kestiricinin yanlış girdiden tesadüfen doğru çıktıya varması, hata yapmasından çok daha seyrektir. Toparlanma, farklı bir bilgi kaynağından gelmek zorundadır.
-
-## Uzun ufkun disiplini
-
-**Görev başarısı adım sayısıyla çarpımsal düşer.** Adım başına doğruluk sabit kalsa bile, uzunluk tek başına bir zorluk kaynağıdır.
-
-**Küçük güvenilirlik farkları uzun görevlerde büyür.** Adım başına yüzde 4 puanlık bir iyileşme, elli adımda sekiz katlık bir fark yapabilir.
-
-**Kendi kendine toparlanma sıfırı engeller ama tavanı düşüktür.** Tesadüfi toparlanma hata oranından çok daha seyrek olduğu için, o tavan pratikte sıfıra yakındır.
-
-**Toparlanma dışarıdan gelmek zorundadır.** Doğrulayıcı, arama, kontrol noktası, adım ödülü — hepsi aynı terimi büyütmenin farklı yollarıdır.
-
-**Ufuk, seçtiğin güvenilirlik çıtasına göre tanımlıdır.** Aynı model için yüzde 80 çıtasındaki ufuk, yüzde 50 çıtasındakinin kabaca beşte biridir.
-
-**"Uzun görev" ölçülebilir bir niceliktir.** İnsan süresi cinsinden tanımlanmış ufuk, farklı görev türlerini ortak bir cetvele koyar.
-
-**Eğime, tek tek noktalardan daha çok güvenilir.** Aynı süredeki görevler modeller için çok farklı zorlukta olduğundan, tek bir ufuk tahmini geniş bir belirsizlik taşır.
-
-**İnsan taban çizgisi de kusursuz değildir.** Uzun görevlerde insan denemeleri de sık sık yarım kalır; "insan süresi" başaranların süresidir ve karşılaştırma bu kayıtla okunmalıdır.
-
-**Ekstrapolasyon bir ölçüm değildir.** Yedi aylık ikiye katlanma bir gözlemdir; onu geleceğe uzatmak, eğilimin süreceği varsayımını ekler ve o varsayım ölçülmüş değildir.
+Hepsinin bir bedeli var. Doğrulayıcı çalıştırmak ek hesap ister, arama maliyeti aday sayısıyla çarpar, geri dönmek harcanmış adımları çöpe atar. Süre de uzar, çünkü adımlar sırayla beklenir: her adım kendi ön dolumunu ve kendi üretimini getirir. Biriken geçmiş her adımda büyür ve önbellekten gelmediği yerde baştan işlenir. Ufku uzatmak, güvenilirliği hesapla satın almaktır.
 
 ### Sırada ne var
 
-Faz 4 burada kapanıyor. Otuz birinci makaleden beri tek bir şeyi geliştirmeye çalıştık: modelin kendi kafasındaki bilgiyle, kendi ürettiği adımlarla ne kadar ileri gidebileceğini. Doğrulayıcı ekledik, arama kurduk, ödülü adımlara dağıttık, belleği dışarı çıkardık ve sonunda ufkun ne kadar uzayabileceğini ölçtük.
-
-Bütün bu çabanın altında bir varsayım daha duruyor ve sıradaki faz onu kaldırıyor: gerekli bilginin modelin ağırlıklarında zaten bulunduğu varsayımı. 18\. makalede o ağırlıkların sonlu bir kapasitesi olduğunu hesaplamıştık; 17\. makalede modelin bilmediği yerde susmak yerine uydurduğunu görmüştük. Peki modelin bilgisi tam olarak nerede yetmiyor, bunu nasıl ölçeriz, ve cevabı üretmeden önce doğru metni modelin önüne koymak neyi değiştirir?
+Faz 4 burada kapanıyor. Ara adımlar, doğrulayıcı, arama, adım ödülü ve bellek, modelin elindeki bilgiyi daha iyi kullanmasını sağladı. Hepsi, gerekli bilginin modelin ağırlıklarında zaten bulunduğunu varsayıyordu. Bir işin yirmi adımını kusursuz zincirleyen model bile, altıncı adımda gereken olguyu hiç öğrenmemişse orada durur ya da uydurur. Sıradaki yazı modelin neyi, neden bilemediğini soruyor.
 
 ## Kaynakça
 
 - Dziri, N., Lu, X., Sclar, M., Li, X. L., Jiang, L., Lin, B. Y., West, P., Bhagavatula, C., Le Bras, R., Hwang, J. D., Sanyal, S., Welleck, S., Ren, X., Ettinger, A., Harchaoui, Z. & Choi, Y. (2023). *Faith and Fate: Limits of Transformers on Compositionality*. NeurIPS 2023. [Bağlantı](https://papers.nips.cc/paper_files/paper/2023/hash/deb3c28192f979302c157cb653c15e90-Abstract-Conference.html)
 - Mialon, G., Fourrier, C., Swift, C., Wolf, T., LeCun, Y. & Scialom, T. (2024). *GAIA: a benchmark for General AI Assistants*. ICLR 2024. [Bağlantı](https://openreview.net/forum?id=fibxvahvs3)
 - Zhou, S., Xu, F. F., Zhu, H., Zhou, X., Lo, R., Sridhar, A., Cheng, X., Ou, T., Bisk, Y., Fried, D., Alon, U. & Neubig, G. (2024). *WebArena: A Realistic Web Environment for Building Autonomous Agents*. ICLR 2024. [Bağlantı](https://openreview.net/forum?id=oKn9c6ytLx)
+- Guo, Y., Yang, W., Yang, S., Liu, Z., Chen, C., Wei, Y., Hu, Y., Huang, Y., Hao, G., Yuan, D., Wang, J., Chen, X., Yu, H., Lei, L. & Di, P. (2026). *OpAgent: Operator Agent for Web Navigation*. arXiv:2602.13559. [Bağlantı](https://arxiv.org/abs/2602.13559)
 - Kwa, T., West, B., Becker, J., Deng, A., Garcia, K., Hasin, M., Jawhar, S., Kinniment, M., Rush, N., Von Arx, S., Bloom, R., Broadley, T., Du, H., Goodrich, B., Jurkovic, N., Miles, L. H., Nix, S., Lin, T., Painter, C., Parikh, N., Rein, D., Sato, L. J. K., Wijk, H., Ziegler, D. M., Barnes, E. & Chan, L. (2025). *Measuring AI Ability to Complete Long Software Tasks*. NeurIPS 2025. [Bağlantı](https://papers.nips.cc/paper_files/paper/2025/hash/85069585133c4c168c865e65d72e9775-Abstract-Conference.html)
+- METR (2026). *Task-Completion Time Horizons of Frontier AI Models*. Sık sorulan sorular ve sonuç dosyaları. [Bağlantı](https://metr.org/time-horizons/)
+- Kinniment, M., Shetty, M., Goodrich, B., Putz, M., Bondera, S., Huang, R., Jurkovic, N., Gabor, J., Sykes, O., Saurous, R. A. & Barnes, E. (2026). *AI R&D-relevant model capabilities are improving rapidly and are getting harder to measure*. METR. [Bağlantı](https://metr.org/blog/2026-11-20-q4-2026-capability-update/)

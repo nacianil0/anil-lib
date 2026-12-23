@@ -10,16 +10,20 @@
   <text x="380" y="58" font-size="13" text-anchor="start" fill="var(--accent)">adım adım üretim</text>
   <rect x="380" y="70" width="52" height="60" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
   <text x="406" y="105" font-size="13" text-anchor="middle" fill="var(--accent)">1</text>
-  <line x1="432" y1="100" x2="444" y2="100" stroke="var(--border)" stroke-width="1"/>
+  <line x1="432" y1="100" x2="438" y2="100" stroke="var(--accent)" stroke-width="2"/>
+  <polygon points="436,95 444,100 436,105" fill="var(--accent)"/>
   <rect x="444" y="70" width="52" height="60" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
   <text x="470" y="105" font-size="13" text-anchor="middle" fill="var(--accent)">2</text>
-  <line x1="496" y1="100" x2="508" y2="100" stroke="var(--border)" stroke-width="1"/>
+  <line x1="496" y1="100" x2="502" y2="100" stroke="var(--accent)" stroke-width="2"/>
+  <polygon points="500,95 508,100 500,105" fill="var(--accent)"/>
   <rect x="508" y="70" width="52" height="60" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
   <text x="534" y="105" font-size="13" text-anchor="middle" fill="var(--accent)">3</text>
-  <line x1="560" y1="100" x2="572" y2="100" stroke="var(--border)" stroke-width="1"/>
+  <line x1="560" y1="100" x2="566" y2="100" stroke="var(--accent)" stroke-width="2"/>
+  <polygon points="564,95 572,100 564,105" fill="var(--accent)"/>
   <rect x="572" y="70" width="52" height="60" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
   <text x="598" y="105" font-size="13" text-anchor="middle" fill="var(--accent)">4</text>
-  <line x1="624" y1="100" x2="636" y2="100" stroke="var(--border)" stroke-width="1"/>
+  <line x1="624" y1="100" x2="630" y2="100" stroke="var(--accent)" stroke-width="2"/>
+  <polygon points="628,95 636,100 628,105" fill="var(--accent)"/>
   <rect x="636" y="70" width="52" height="60" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
   <text x="662" y="105" font-size="13" text-anchor="middle" fill="var(--accent)">5</text>
   <text x="380" y="155" font-size="13" text-anchor="start" fill="var(--text)">sınırlayan: bellek bant genişliği</text>
@@ -27,7 +31,7 @@
 
   <line x1="16" y1="200" x2="704" y2="200" stroke="var(--border)" stroke-width="1"/>
 
-  <text x="16" y="226" font-size="13" text-anchor="start" fill="var(--text-muted)">ön dolumda ağırlıklar bir kez okunup yüzlerce token için kullanılır</text>
-  <text x="16" y="250" font-size="13" text-anchor="start" fill="var(--text-muted)">üretimde ağırlıkların tamamı her token için yeniden okunur</text>
-  <text x="16" y="276" font-size="13" text-anchor="start" fill="var(--text-faint)">aynı model, aynı çağrı — bambaşka iki darboğaz</text>
+  <text x="16" y="226" font-size="13" text-anchor="start" fill="var(--text-muted)">ön dolumda ağırlıklar bir kez okunup bütün istem için kullanılır</text>
+  <text x="16" y="250" font-size="13" text-anchor="start" fill="var(--text-muted)">üretimde ağırlıkların tamamı her adımda yeniden okunur</text>
+  <text x="16" y="276" font-size="13" text-anchor="start" fill="var(--text-faint)">aynı model, aynı çağrı, iki ayrı darboğaz</text>
 </svg>

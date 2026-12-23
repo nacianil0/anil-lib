@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 526" role="img" aria-label="Üstte cümle token token: When Mary and John went to the store, John gave a drink to, ardından çıktı Mary. Mary dolaylı nesne IO, ilk John özne S1, ikinci John S2, sondaki to END diye işaretli; dört konumdan aşağı inen kesikli çizgiler o konumun artık akışını gösterir. Yukarıdan aşağı katman sırasıyla üç baş sınıfı, her biri etkin olduğu konumun üstünde, oku baktığı konuma uzanır. Erken katmanda tekrarlanan token başları S2'de etkin, S1'e bakar ve John ikinci kez bilgisini yazar. Orta katmanda özne bastırma başları END'de etkin, S2'yi okur ve John'a bakma sinyali yazar. Geç katmanda ad taşıyıcı başlar END'de etkin, IO'ya yani Mary'ye bakar ve onu çıktıya kopyalar; özne bastırmadan ad taşıyıcılara inen kesikli ok, sorguda John'un bastırıldığını gösterir. Altta yardımcı sınıflar ve sayılar: 144 baştan 26 baş, 7 sınıf; ortalama logit farkı 3,56, devre bunun yüzde 87'sini taşır.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 544" role="img" aria-label="Üstte cümle: When Mary and John went to the store, John gave a drink to, ardından çıktı Mary. Mary IO, ilk John S1, ikinci John S2, sondaki to END diye işaretli. Katman sırasıyla üç baş sınıfı: erken katmanda tekrarlanan token başları S2'de, S1'e bakar, John ikinci kez yazar; orta katmanda özne bastırma başları END'de, S2'yi okur, John'a bakma yazar; geç katmanda ad taşıyıcı başlar END'de, IO'ya bakar ve Mary'yi çıktıya kopyalar. Altta yardımcı sınıflar: önceki token ve indüksiyon başları, olumsuz ad taşıyıcılar, yedek ad taşıyıcılar. Sayılar: GPT-2 small, 144 baştan 26 baş, 7 sınıf; ortalama logit farkı 3,56; devre dışındaki başlar ortalama çıktıyla değiştirilince devre bunun yüzde 87'sini korur.">
   <defs>
     <marker id="mi74-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M0,0 L10,5 L0,10 z" fill="var(--text-muted)" />
@@ -64,8 +64,9 @@
   <text x="20" y="384" font-size="13" fill="var(--text)">olumsuz ad taşıyıcılar: ters yönde yazar (logit farkını düşürür)</text>
   <text x="20" y="402" font-size="13" fill="var(--text)">yedek ad taşıyıcılar: asıl taşıyıcılar silinince devreye girer</text>
   <text x="20" y="430" font-size="13" font-weight="bold" fill="var(--text)">sayılar</text>
-  <text x="20" y="450" font-size="13" fill="var(--text)">12 katman × 12 baş = 144 baştan 26 baş, 7 sınıf</text>
-  <text x="20" y="468" font-size="13" fill="var(--text)">doğru ad ↔ yanlış ad ortalama logit farkı 3,56; devre tek başına bunun %87'sini taşır</text>
-  <text x="20" y="496" font-size="13" fill="var(--text-muted)">Wang ve ark. (ICLR 2023), GPT-2 small. Ok, başın hangi konuma baktığını gösterir;</text>
-  <text x="20" y="514" font-size="13" fill="var(--text-muted)">kutular etkin oldukları konumun üstünde, yukarıdan aşağı katman sırasıyla durur.</text>
+  <text x="20" y="450" font-size="13" fill="var(--text)">GPT-2 small: 12 katman × 12 baş = 144 baştan 26 baş, 7 sınıf</text>
+  <text x="20" y="468" font-size="13" fill="var(--text)">doğru ad ↔ yanlış ad ortalama logit farkı 3,56; devre bunun %87'sini korur</text>
+  <text x="20" y="486" font-size="13" fill="var(--text)">(devre dışındaki başlar ortalama çıktıyla değiştirildi; ileri beslemeli katmanlar yerinde)</text>
+  <text x="20" y="514" font-size="13" fill="var(--text-muted)">Wang ve ark. (ICLR 2023). Ok, başın hangi konuma baktığını gösterir;</text>
+  <text x="20" y="532" font-size="13" fill="var(--text-muted)">kutular etkin oldukları konumun üstünde, yukarıdan aşağı katman sırasıyla durur.</text>
 </svg>

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 360" role="img" aria-label="Soldan sağa üç duraklı bir zaman çizgisi: seçim, onaydan sonra ve her çağrı. Her durağın altında beş satır vardır. Güvenilen şey sırasıyla ad ve açıklama, tanımın değişmemesi ve kodun yalıtımı. Saldırı taklit ad ya da belge, onay sonrası değişim ve yalıtımdan kaçış. Ölçülen: seçim yüzde 96,7 ele geçiyor; üç dizin de kabul etti; üçüncü anda hakemli ölçüm yok. Denetim: ad önüne sunucu kimliği, belgeyi durdurmaz; tanım özetini sabitle, değişince yeniden onay; en az ayrıcalıklı kum havuzu. Belirtimde: öneri, yok, öneri. Altta bütün anlara yayılan araç zehirleme kutusu: yirmi ajan düzeninin ortalamasında başarı yüzde 36,5, en savunmasız modelde yüzde 72,8; taranan 73 gerçek sunucunun yüzde 5,5'inde, bizim hesabımızla 4 sunucuda, olası zehirleme.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 360" role="img" aria-label="Üç duraklı bir zaman çizgisi ve altında tablo: seçim, onaydan sonra, her çağrı. Güvenilen: ad ve açıklama; tanımın değişmemesi; kodun yalıtımı. Saldırı: taklit ad ya da belge; onay sonrası değişim; yalıtımdan kaçış. Ölçülen: seçim yüzde 96,7 ele geçiyor; 3 dizin 7 gün fark etmedi; hakemli ölçüm yok. Denetim: ad önüne sunucu kimliği, sahte sunucuyu ayırmaz; tanımın parmak izi, değişince yeniden onay; en az ayrıcalıklı kum havuzu. Protokolde: öneri, yok, öneri. Altta bütün anlara yayılan araç zehirleme: yirmi ajan düzeninin ortalamasında başarı yüzde 36,5, en savunmasız modelde yüzde 72,8; 73 sunucunun 4'ünde olası işaret, 14.353 sunuculuk taramada açık örnek 0.">
   <defs>
     <marker id="b115a-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
       <path d="M0,0 L10,5 L0,10 z" fill="var(--text-muted)" />
@@ -29,18 +29,18 @@
 
   <text x="20" y="170" font-size="13" font-weight="bold" fill="var(--text-muted)">ölçülen</text>
   <text x="124" y="170" font-size="13" fill="var(--text)">seçim %96,7 ele geçiyor</text>
-  <text x="328" y="170" font-size="13" fill="var(--text)">üç dizin de kabul etti</text>
+  <text x="328" y="170" font-size="13" fill="var(--text)">3 dizin 7 gün fark etmedi</text>
   <text x="532" y="170" font-size="13" fill="var(--text)">hakemli ölçüm yok</text>
 
   <text x="20" y="198" font-size="13" font-weight="bold" fill="var(--text-muted)">denetim</text>
   <text x="124" y="198" font-size="13" fill="var(--text)">ad önüne sunucu kimliği</text>
-  <text x="124" y="216" font-size="13" fill="var(--text-muted)">belgeyi durdurmaz</text>
-  <text x="328" y="198" font-size="13" fill="var(--text)">tanım özetini sabitle,</text>
+  <text x="124" y="216" font-size="13" fill="var(--text-muted)">sahte sunucuyu ayırmaz</text>
+  <text x="328" y="198" font-size="13" fill="var(--text)">tanımın parmak izi,</text>
   <text x="328" y="216" font-size="13" fill="var(--text)">değişince yeniden onay</text>
   <text x="532" y="198" font-size="13" fill="var(--text)">en az ayrıcalıklı</text>
   <text x="532" y="216" font-size="13" fill="var(--text)">kum havuzu</text>
 
-  <text x="20" y="244" font-size="13" font-weight="bold" fill="var(--text-muted)">belirtimde</text>
+  <text x="20" y="244" font-size="13" font-weight="bold" fill="var(--text-muted)">protokolde</text>
   <text x="124" y="244" font-size="13" fill="var(--text)">öneri (SHOULD)</text>
   <text x="328" y="244" font-size="13" font-weight="bold" fill="var(--accent)">yok</text>
   <text x="532" y="244" font-size="13" fill="var(--text)">öneri (SHOULD)</text>
@@ -50,5 +50,5 @@
   <rect x="20" y="270" width="700" height="76" fill="var(--surface-muted)" stroke="var(--border)" />
   <text x="32" y="292" font-size="13" font-weight="bold" fill="var(--text)">bütün anlarda: araç zehirleme, tanımın içindeki talimat</text>
   <text x="32" y="312" font-size="13" fill="var(--text)">yirmi ajan düzeninin ortalamasında başarı %36,5, en savunmasız modelde %72,8</text>
-  <text x="32" y="332" font-size="13" fill="var(--text)">taranan 73 gerçek sunucunun %5,5'inde (bizim hesabımızla 4 sunucu) olası zehirleme</text>
+  <text x="32" y="332" font-size="13" fill="var(--text)">73 sunucunun 4'ünde olası işaret; 14.353 sunuculuk taramada açık örnek 0</text>
 </svg>

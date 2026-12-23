@@ -1,5 +1,5 @@
 <svg viewBox="0 0 720 372" xmlns="http://www.w3.org/2000/svg">
-  <text x="16" y="26" font-size="14" text-anchor="start" fill="var(--text)">Aynı soru, aynı model: fark yalnızca bulma işinde</text>
+  <text x="16" y="26" font-size="14" text-anchor="start" fill="var(--text)">Aynı soru, aynı model: gereken oturumlar yığına karışınca</text>
   <text x="16" y="48" font-size="13" text-anchor="start" fill="var(--text-faint)">koyu: yalnızca ilgili oturumlar verilmiş · açık: 115 bin token'lık tam geçmiş</text>
 
   <line x1="40" y1="250" x2="700" y2="250" stroke="var(--border)" stroke-width="1"/>
@@ -40,6 +40,6 @@
   <text x="622" y="292" font-size="13" text-anchor="middle" fill="var(--text-faint)">%48,1 düşüş</text>
 
   <line x1="16" y1="316" x2="704" y2="316" stroke="var(--border)" stroke-width="1"/>
-  <text x="16" y="340" font-size="13" text-anchor="start" fill="var(--text-muted)">iki koşulda da aynı model aynı soruları cevaplıyor</text>
-  <text x="16" y="362" font-size="13" text-anchor="start" fill="var(--text-faint)">değişen tek şey: ilgili bilgiyi bulma işinin kime bırakıldığı</text>
+  <text x="16" y="340" font-size="13" text-anchor="start" fill="var(--text-muted)">düşüş, soldaki çubuğa göre · iki koşulda da model ve sorular aynı</text>
+  <text x="16" y="362" font-size="13" text-anchor="start" fill="var(--text-faint)">değişen, gereken oturumların çevresindeki metin</text>
 </svg>

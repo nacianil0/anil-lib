@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" role="img" aria-label="İki satırlı akış şeması. Üst satır, birinci aşama: kırmızı takım istemi kutusundan yardımsever modelin cevabı kutusuna, oradan rastgele bir ilkeyle eleştiri kutusuna, oradan düzeltme kutusuna ok gider; düzeltme kutusundan eleştiriye geri dönen bir ok dört kez yazar; son ok denetimli ince ayar kutusuna varır. Altında 182.831 istem, 42.496 insan yazımı artı 140.335 model üretimi, on altı ilke ve zararsızlık için insan etiketi yok yazar. Alt satır, ikinci aşama: istem kutusundan iki cevap kutusuna, oradan ilkeyle geri bildirim modeli kutusuna, A mı B mi olasılıkla yazar, oradan ödül modeli kutusuna, oradan pekiştirmeli öğrenme kutusuna ok gider; ödül modeline yandan insan yardımseverlik çiftleri 135.296 kutusundan da bir ok girer. En altta on üçüncü makaledeki hatta ikinci etiketleyicinin eklendiği, zararsızlık çiftlerini modelin, yardımseverlik çiftlerini insanın etiketlediği ve değerlerin Bai ve arkadaşlarının hakemli olmayan çalışmasından geldiği yazılıdır.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" role="img" aria-label="İki satırlı akış şeması. Üst satır, birinci aşama: kırmızı takım istemi, yardımsever modelin cevabı, rastgele bir ilkeyle eleştiri, düzeltme ve denetimli ince ayar kutuları oklarla bağlı; düzeltmeden eleştiriye dönen kesikli ok 4 kez yazıyor. Altında 182.831 istem, 42.496 insan ve 140.335 model üretimi, 16 eleştiri ve düzeltme çifti yazıyor. Alt satır, ikinci aşama: istem, birinci aşama modelinin A ve B cevapları, ilkeyle soran geri bildirim modeli, ödül modeli ve pekiştirmeli öğrenme. Geri bildirim modelinde olasılığın etiket olduğu yazıyor. Ödül modeline ayrıca 135.296 insan yardımseverlik çifti giriyor. En altta ikinci aşamanın 16 ilkelik ayrı bir liste kullandığı yazıyor.">
   <text x="20" y="24" font-size="13" font-weight="bold" fill="var(--accent)">1. aşama: eleştiri → düzeltme → denetimli ince ayar</text>
 
   <rect x="20" y="40" width="118" height="54" rx="6" fill="var(--surface-muted)" stroke="var(--border)" />
@@ -34,7 +34,7 @@
   <polygon points="339,94 335,102 343,102" fill="var(--accent)" />
   <text x="404" y="126" font-size="13" text-anchor="middle" fill="var(--accent)">4 kez, her seferinde rastgele ilke</text>
 
-  <text x="20" y="152" font-size="13" fill="var(--text-muted)">182.831 istem (42.496 insan + 140.335 model üretimi); 16 ilke; zararsızlıkta insan etiketi yok.</text>
+  <text x="20" y="152" font-size="13" fill="var(--text-muted)">182.831 istem (42.496 insan + 140.335 model üretimi); 16 eleştiri ve düzeltme çifti.</text>
 
   <line x1="20" y1="168" x2="700" y2="168" stroke="var(--border)" />
 
@@ -68,14 +68,14 @@
   <line x1="528" y1="235" x2="536" y2="235" stroke="var(--text-faint)" stroke-width="1.5" />
   <polygon points="540,235 533,231 533,239" fill="var(--text-faint)" />
 
-  <rect x="426" y="290" width="118" height="54" rx="6" fill="var(--surface-muted)" stroke="var(--border)" />
+  <rect x="410" y="290" width="150" height="54" rx="6" fill="var(--surface-muted)" stroke="var(--border)" />
   <text x="485" y="312" font-size="13" text-anchor="middle" fill="var(--text)">insan yardımseverlik</text>
   <text x="485" y="330" font-size="13" text-anchor="middle" fill="var(--text)">çiftleri: 135.296</text>
   <line x1="485" y1="290" x2="485" y2="270" stroke="var(--text-faint)" stroke-width="1.5" />
   <polygon points="485,262 481,270 489,270" fill="var(--text-faint)" />
 
   <line x1="20" y1="364" x2="700" y2="364" stroke="var(--border)" />
-  <text x="20" y="388" font-size="13" fill="var(--text-muted)">13'teki hatta ikinci etiketleyici: zararsızlık çiftlerini ilkeyle model, yardımseverlik çiftlerini</text>
-  <text x="20" y="406" font-size="13" fill="var(--text-muted)">insan etiketler; ödül modeli ikisinden birlikte eğitilir. Değerler Bai ve arkadaşlarının</text>
-  <text x="20" y="424" font-size="13" fill="var(--text-muted)">hakemli olmayan çalışmasından.</text>
+  <text x="20" y="388" font-size="13" fill="var(--text-muted)">2. aşama 16 ilkelik ayrı bir liste kullanır. Zararsızlık çiftlerini ilkeyle model, yardımseverlik</text>
+  <text x="20" y="406" font-size="13" fill="var(--text-muted)">çiftlerini insan etiketler; ödül modeli ikisinden birlikte eğitilir.</text>
+  <text x="20" y="424" font-size="13" fill="var(--text-muted)">Değerler: Bai ve arkadaşları, 2022.</text>
 </svg>

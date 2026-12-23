@@ -13,7 +13,7 @@
   <rect x="16" y="198" width="437" height="26" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
   <text x="461" y="216" font-size="13" text-anchor="start" fill="var(--accent)">336 GB</text>
 
-  <text x="16" y="252" font-size="13" text-anchor="start" fill="var(--text-muted)">önbellek kullanıcı başınadır; ağırlıklar bir kez yüklenir ve paylaşılır</text>
+  <text x="16" y="252" font-size="13" text-anchor="start" fill="var(--text-muted)">önbellek istek başınadır; ağırlıklar bir kez yüklenir ve paylaşılır</text>
   <text x="16" y="276" font-size="13" text-anchor="start" fill="var(--text-muted)">80 katman, 128 baş boyutu, 16 bitlik sayılar — 70 milyar parametreli model</text>
   <text x="16" y="300" font-size="13" text-anchor="start" fill="var(--text-faint)">paylaşım oranı 64'e 8 olduğu için fark tam sekiz kat</text>
 </svg>

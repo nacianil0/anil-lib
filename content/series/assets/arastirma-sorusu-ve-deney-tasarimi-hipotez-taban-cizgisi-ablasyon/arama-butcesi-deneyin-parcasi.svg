@@ -1,33 +1,45 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 452" role="img" aria-label="Dört bloklu bir liste ve altında iki kutu. Üstte başlık: aynı karşılaştırma, değişen tek şey arama bütçesi. Birinci blok duygu sınıflandırması: ondan az hiperparametre denemesinde lojistik bağlanım önde, bütçe büyüdükçe evrişimli ağ öne geçiyor. İkinci blok temsil seçimi: iki saatin altında yalnızca sabit vektörler, altı saat ile bir gün arasında dondurulmuş bağlamsal temsil, on gün dolayında ince ayarlı bağlamsal temsil. Üçüncü blok çıkarım kümesi: bildirilen puana ulaşmak için beklenen deneme sayısı n-gram taban çizgisinde 2, grafik tabanlı modelde 20. Dördüncü blok vurguludur, okuduğunu anlama: bildirilen eşleşme puanına ulaşmak için beklenen bütçe 55 deneme, yaklaşık 18 gün eğitim. Birinci kutuda çıkarım durur: hangi modelin daha iyi olduğu bütçenin fonksiyonudur, bütçe yazılmadan karşılaştırma tekrarlanamaz. İkinci kutuda bir sayım durur: rastgele seçilmiş elli EMNLP 2018 bildirisinin hiçbiri önerilen raporlama kalemlerinin tamamını vermiyor. En altta bir kayıt: bütün değerler Dodge ve arkadaşlarının kendi deneylerinden alınmıştır.">
-  <text x="20" y="30" font-size="13" fill="var(--text)">Aynı karşılaştırma, değişen tek şey: arama bütçesi</text>
-  <line x1="20" y1="44" x2="700" y2="44" stroke="var(--border)" />
-
-  <text x="24" y="70" font-size="13" font-weight="bold" fill="var(--text)">duygu sınıflandırması</text>
-  <text x="210" y="70" font-size="13" fill="var(--text)">ondan az hiperparametre denemesinde lojistik bağlanım önde;</text>
-  <text x="210" y="90" font-size="13" fill="var(--text)">bütçe büyüdükçe evrişimli ağ öne geçiyor</text>
-
-  <text x="24" y="122" font-size="13" font-weight="bold" fill="var(--text)">temsil seçimi</text>
-  <text x="210" y="122" font-size="13" fill="var(--text)">iki saatin altında: yalnızca sabit vektörler;</text>
-  <text x="210" y="142" font-size="13" fill="var(--text)">altı saat ile bir gün arasında: dondurulmuş bağlamsal temsil;</text>
-  <text x="210" y="162" font-size="13" fill="var(--text)">on gün dolayında: ince ayarlı bağlamsal temsil</text>
-
-  <text x="24" y="194" font-size="13" font-weight="bold" fill="var(--text)">çıkarım kümesi</text>
-  <text x="210" y="194" font-size="13" fill="var(--text-muted)">bildirilen puana ulaşmak için beklenen deneme sayısı:</text>
-  <text x="210" y="214" font-size="13" fill="var(--text)">n-gram taban çizgisinde 2, grafik tabanlı modelde 20</text>
-
-  <text x="24" y="246" font-size="13" font-weight="bold" fill="var(--accent)">okuduğunu anlama</text>
-  <text x="210" y="246" font-size="13" fill="var(--text-muted)">bildirilen eşleşme puanına ulaşmak için beklenen bütçe:</text>
-  <text x="210" y="266" font-size="13" fill="var(--accent)">55 deneme, yaklaşık 18 gün eğitim</text>
-
-  <line x1="20" y1="286" x2="700" y2="286" stroke="var(--border)" />
-
-  <rect x="20" y="296" width="680" height="56" fill="var(--surface-muted)" stroke="var(--border)" />
-  <text x="34" y="320" font-size="13" fill="var(--text)">Hangi modelin daha iyi olduğu bütçenin fonksiyonudur;</text>
-  <text x="34" y="340" font-size="13" fill="var(--text)">bütçe yazılmadan karşılaştırma tekrarlanamaz.</text>
-
-  <rect x="20" y="362" width="680" height="56" fill="var(--surface)" stroke="var(--border)" />
-  <text x="34" y="386" font-size="13" fill="var(--text)">Rastgele seçilmiş elli EMNLP 2018 bildirisinin hiçbiri,</text>
-  <text x="34" y="406" font-size="13" fill="var(--text)">önerilen raporlama kalemlerinin tamamını vermiyor.</text>
-
-  <text x="20" y="440" font-size="13" fill="var(--text-faint)">Bütün değerler Dodge ve arkadaşlarının kendi deneylerinden alındı.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 402" role="img" aria-label="Çizgi grafik. Yatay eksen deneme sayısı: 1, 2, 3, 5, 10, 20. Dikey eksen bulunan en iyi modelin beklenen doğrulama doğruluğu, yüzde. İki eğri de yükselir. Lojistik regresyon tek denemede 36,2 ile önde başlar ve 20 denemede 39,8'e düzleşerek varır. Evrişimli ağ 33,6'dan başlar, daha dik yükselir, dört ile beş deneme arasında öbür eğriyi keser ve 20 denemede 40,5'e çıkar. Kesişme noktası “kazanan değişiyor” diye işaretlidir. En altta kayıt: Dodge ve arkadaşlarının beşer örnek sonucundan kendi hesabımız.">
+  <text x="20" y="28" font-size="15" font-weight="bold" fill="var(--text)">Bulunan en iyi modelin beklenen doğruluğu (%)</text>
+  <line x1="70" y1="275" x2="520" y2="275" stroke="var(--border)" />
+  <text x="58" y="280" font-size="15" text-anchor="end" fill="var(--text-muted)">34</text>
+  <line x1="70" y1="213" x2="520" y2="213" stroke="var(--border)" />
+  <text x="58" y="218" font-size="15" text-anchor="end" fill="var(--text-muted)">36</text>
+  <line x1="70" y1="151" x2="520" y2="151" stroke="var(--border)" />
+  <text x="58" y="156" font-size="15" text-anchor="end" fill="var(--text-muted)">38</text>
+  <line x1="70" y1="89" x2="520" y2="89" stroke="var(--border)" />
+  <text x="58" y="94" font-size="15" text-anchor="end" fill="var(--text-muted)">40</text>
+  <line x1="70" y1="316" x2="520" y2="316" stroke="var(--text-muted)" />
+  <text x="70.0" y="337" font-size="15" text-anchor="middle" fill="var(--text-muted)">1</text>
+  <text x="174.1" y="337" font-size="15" text-anchor="middle" fill="var(--text-muted)">2</text>
+  <text x="235.0" y="337" font-size="15" text-anchor="middle" fill="var(--text-muted)">3</text>
+  <text x="311.8" y="337" font-size="15" text-anchor="middle" fill="var(--text-muted)">5</text>
+  <text x="415.9" y="337" font-size="15" text-anchor="middle" fill="var(--text-muted)">10</text>
+  <text x="520.0" y="337" font-size="15" text-anchor="middle" fill="var(--text-muted)">20</text>
+  <text x="295" y="360" font-size="15" text-anchor="middle" fill="var(--text-muted)">deneme sayısı</text>
+  <polyline fill="none" stroke-width="2.5" stroke="var(--text-muted)" points="70.0,205.6 103.5,184.5 130.9,167.8 154.1,154.4 174.1,143.8 191.8,135.3 207.6,128.4 222.0,122.9 235.0,118.4 247.1,114.7 258.2,111.7 268.5,109.3 278.2,107.3 287.3,105.6 295.9,104.2 304.1,103.1 311.8,102.1 319.1,101.3 326.1,100.6 332.8,100.0 339.1,99.5 345.3,99.1 351.2,98.7 356.8,98.4 362.3,98.1 367.6,97.9 372.7,97.6 377.6,97.4 382.4,97.3 387.0,97.1 391.5,97.0 395.8,96.8 400.1,96.7 404.2,96.6 408.2,96.5 412.1,96.4 415.9,96.4 430.2,96.1 443.3,95.9 455.3,95.7 466.4,95.6 476.8,95.5 486.5,95.5 495.6,95.4 504.2,95.4 512.3,95.3 520.0,95.3" />
+  <circle cx="70.0" cy="205.6" r="4" fill="var(--text-muted)" />
+  <circle cx="174.1" cy="143.8" r="4" fill="var(--text-muted)" />
+  <circle cx="235.0" cy="118.4" r="4" fill="var(--text-muted)" />
+  <circle cx="278.2" cy="107.3" r="4" fill="var(--text-muted)" />
+  <circle cx="311.8" cy="102.1" r="4" fill="var(--text-muted)" />
+  <circle cx="415.9" cy="96.4" r="4" fill="var(--text-muted)" />
+  <circle cx="520.0" cy="95.3" r="4" fill="var(--text-muted)" />
+  <polyline fill="none" stroke-width="2.5" stroke="var(--accent)" points="70.0,287.4 103.5,253.8 130.9,226.2 154.1,203.6 174.1,185.0 191.8,169.5 207.6,156.7 222.0,146.0 235.0,137.0 247.1,129.4 258.2,122.9 268.5,117.5 278.2,112.8 287.3,108.7 295.9,105.3 304.1,102.2 311.8,99.6 319.1,97.3 326.1,95.2 332.8,93.4 339.1,91.8 345.3,90.3 351.2,89.0 356.8,87.9 362.3,86.8 367.6,85.9 372.7,85.0 377.6,84.2 382.4,83.5 387.0,82.8 391.5,82.2 395.8,81.6 400.1,81.1 404.2,80.6 408.2,80.2 412.1,79.8 415.9,79.4 430.2,78.1 443.3,77.1 455.3,76.3 466.4,75.8 476.8,75.3 486.5,74.9 495.6,74.6 504.2,74.4 512.3,74.2 520.0,74.1" />
+  <circle cx="70.0" cy="287.4" r="4" fill="var(--accent)" />
+  <circle cx="174.1" cy="185.0" r="4" fill="var(--accent)" />
+  <circle cx="235.0" cy="137.0" r="4" fill="var(--accent)" />
+  <circle cx="278.2" cy="112.8" r="4" fill="var(--accent)" />
+  <circle cx="311.8" cy="99.6" r="4" fill="var(--accent)" />
+  <circle cx="415.9" cy="79.4" r="4" fill="var(--accent)" />
+  <circle cx="520.0" cy="74.1" r="4" fill="var(--accent)" />
+  <text x="58" y="190.6" font-size="15" fill="var(--text)">36,2</text>
+  <text x="82" y="293.4" font-size="15" fill="var(--accent)">33,6</text>
+  <text x="529" y="105.2" font-size="15" fill="var(--text)">39,8</text>
+  <text x="529" y="75.1" font-size="15" fill="var(--accent)">40,5</text>
+  <text x="98" y="110.7" font-size="15" fill="var(--text)">lojistik regresyon</text>
+  <text x="215" y="194.4" font-size="15" fill="var(--accent)">evrişimli ağ</text>
+  <circle cx="299.2" cy="104.5" r="11" fill="none" stroke="var(--text)" stroke-width="1.5" />
+  <line x1="299.2" y1="115.5" x2="299.2" y2="140.5" stroke="var(--text)" />
+  <text x="307.2" y="141.5" font-size="15" fill="var(--text)">kazanan değişiyor</text>
+  <text x="20" y="388" font-size="14" fill="var(--text-muted)">Dodge ve arkadaşlarının beşer örnek sonucundan kendi hesabımız.</text>
 </svg>

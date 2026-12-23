@@ -18,33 +18,33 @@
   <rect x="14" y="118" width="732" height="56" rx="5" fill="var(--cool-soft)" />
   <text x="20" y="140" font-size="13" font-weight="bold" fill="var(--text)">olaysal</text>
   <text x="20" y="158" font-size="13" font-weight="bold" fill="var(--text)">bellek</text>
-  <text x="150" y="140" font-size="13" fill="var(--text)">geçmiş bölümler, dersler,</text>
-  <text x="150" y="158" font-size="13" fill="var(--text)">kişi olguları</text>
-  <text x="355" y="140" font-size="13" fill="var(--text)">bölüm sonunda yaz;</text>
-  <text x="355" y="158" font-size="13" fill="var(--text)">ilgi + tazelik + önem ile getir</text>
-  <text x="565" y="140" font-size="13" fill="var(--text-muted)">52: son üç ders</text>
-  <text x="565" y="158" font-size="13" fill="var(--text-muted)">39: üçlü puan; Mem0</text>
+  <text x="150" y="140" font-size="13" fill="var(--text)">ne oldu: geçmiş</text>
+  <text x="150" y="158" font-size="13" fill="var(--text)">bölümlerin kaydı</text>
+  <text x="355" y="140" font-size="13" fill="var(--text)">bölüm bitince yaz;</text>
+  <text x="355" y="158" font-size="13" fill="var(--text)">benzerini arayıp getir</text>
+  <text x="565" y="140" font-size="13" fill="var(--text-muted)">39: üçlü puan</text>
+  <text x="565" y="158" font-size="13" fill="var(--text-muted)">ExpeL: benzer bölümler</text>
 
   <rect x="14" y="186" width="732" height="56" rx="5" fill="var(--cool-soft)" />
   <text x="20" y="208" font-size="13" font-weight="bold" fill="var(--text)">anlamsal</text>
   <text x="20" y="226" font-size="13" font-weight="bold" fill="var(--text)">bellek</text>
-  <text x="150" y="208" font-size="13" fill="var(--text)">dünya hakkında olgular</text>
-  <text x="150" y="226" font-size="13" fill="var(--text)">ve aralarındaki bağlar</text>
-  <text x="355" y="208" font-size="13" fill="var(--text)">belgeden çizge kur;</text>
-  <text x="355" y="226" font-size="13" fill="var(--text)">kavramdan komşuya yürü</text>
-  <text x="565" y="208" font-size="13" fill="var(--text-muted)">HippoRAG: bilgi çizgesi</text>
-  <text x="565" y="226" font-size="13" fill="var(--text-muted)">41: dış dizin</text>
+  <text x="150" y="208" font-size="13" fill="var(--text)">ne biliyoruz: olgular,</text>
+  <text x="150" y="226" font-size="13" fill="var(--text)">dersler ve bağları</text>
+  <text x="355" y="208" font-size="13" fill="var(--text)">olaydan ya da belgeden</text>
+  <text x="355" y="226" font-size="13" fill="var(--text)">süz; tarihle, bağla</text>
+  <text x="565" y="208" font-size="13" fill="var(--text-muted)">52: son üç ders</text>
+  <text x="565" y="226" font-size="13" fill="var(--text-muted)">Mem0, A-Mem, HippoRAG</text>
 
   <rect x="14" y="254" width="732" height="56" rx="5" fill="var(--cool-soft)" />
   <text x="20" y="276" font-size="13" font-weight="bold" fill="var(--text)">yordamsal</text>
   <text x="20" y="294" font-size="13" font-weight="bold" fill="var(--text)">bellek</text>
-  <text x="150" y="276" font-size="13" fill="var(--text)">çalışan programlar,</text>
-  <text x="150" y="294" font-size="13" fill="var(--text)">iş akışları, ağırlıklar</text>
-  <text x="355" y="276" font-size="13" fill="var(--text)">başarılı izden çıkar;</text>
+  <text x="150" y="276" font-size="13" fill="var(--text)">nasıl yapılır: program,</text>
+  <text x="150" y="294" font-size="13" fill="var(--text)">iş akışı, ağırlık</text>
+  <text x="355" y="276" font-size="13" fill="var(--text)">başarılı izden çıkar; metin,</text>
   <text x="355" y="294" font-size="13" fill="var(--text)">kod ya da ağırlık olarak sakla</text>
   <text x="565" y="276" font-size="13" fill="var(--text-muted)">52: beceri kütüphanesi</text>
   <text x="565" y="294" font-size="13" fill="var(--text-muted)">55: izlerle ince ayar</text>
 
-  <text x="20" y="336" font-size="13" fill="var(--text-muted)">Dört bellek 51'deki çerçeveden. Yalnızca çalışma belleği pencerededir;</text>
-  <text x="20" y="354" font-size="13" fill="var(--text-muted)">öbür üçü, isteme girmeden önce bir getirme adımı ister.</text>
+  <text x="20" y="336" font-size="13" fill="var(--text-muted)">Dışarıdaki kayıt pencereye iki yoldan girer: azsa topluca konur, çoksa aranıp getirilir.</text>
+  <text x="20" y="354" font-size="13" fill="var(--text-muted)">Ağırlıklara yazılan pencereye hiç girmez; davranışın içindedir.</text>
 </svg>

@@ -1,39 +1,115 @@
-<svg viewBox="0 0 720 354" xmlns="http://www.w3.org/2000/svg">
-  <text x="16" y="26" font-size="14" text-anchor="start" fill="var(--text)">Tek bir puan yerine bir dağılım</text>
-  <text x="16" y="46" font-size="13" text-anchor="start" fill="var(--text-faint)">Gemma2-9b-it, elli şablon sürümü</text>
-
-  <line x1="243" y1="78" x2="423" y2="78" stroke="var(--cool)" stroke-width="1"/>
-  <line x1="243" y1="72" x2="243" y2="84" stroke="var(--cool)" stroke-width="1"/>
-  <line x1="423" y1="72" x2="423" y2="84" stroke="var(--cool)" stroke-width="1"/>
-  <text x="333" y="66" font-size="13" text-anchor="middle" fill="var(--cool)">ortalama 79,1 ± 3,0</text>
-
-  <rect x="168" y="200" width="24" height="10" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="1"/>
-  <rect x="198" y="190" width="24" height="20" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="1"/>
-  <rect x="228" y="170" width="24" height="40" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="1"/>
-  <rect x="258" y="140" width="24" height="70" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="1"/>
-  <rect x="288" y="110" width="24" height="100" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="1"/>
-  <rect x="318" y="98" width="24" height="112" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="1"/>
-  <rect x="348" y="110" width="24" height="100" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="1"/>
-  <rect x="378" y="140" width="24" height="70" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="1"/>
-  <rect x="408" y="170" width="24" height="40" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="1"/>
-  <rect x="438" y="190" width="24" height="20" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="1"/>
-  <rect x="468" y="200" width="24" height="10" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="1"/>
-
-  <line x1="570" y1="96" x2="570" y2="210" stroke="var(--accent)" stroke-width="2" stroke-dasharray="6 4"/>
-  <text x="570" y="88" font-size="13" text-anchor="middle" fill="var(--accent)">özgün küme 87,0</text>
-
-  <text x="16" y="114" font-size="13" text-anchor="start" fill="var(--text-faint)">sürüm sayısı</text>
-
-  <line x1="60" y1="210" x2="668" y2="210" stroke="var(--border)" stroke-width="1"/>
-  <text x="60" y="230" font-size="13" text-anchor="middle" fill="var(--text-muted)">70</text>
-  <text x="210" y="230" font-size="13" text-anchor="middle" fill="var(--text-muted)">75</text>
-  <text x="360" y="230" font-size="13" text-anchor="middle" fill="var(--text-muted)">80</text>
-  <text x="510" y="230" font-size="13" text-anchor="middle" fill="var(--text-muted)">85</text>
-  <text x="660" y="230" font-size="13" text-anchor="middle" fill="var(--text-muted)">90</text>
-  <text x="360" y="252" font-size="13" text-anchor="middle" fill="var(--text-faint)">doğruluk (yüzde)</text>
-
-  <line x1="16" y1="270" x2="704" y2="270" stroke="var(--border)" stroke-width="1"/>
-  <text x="16" y="292" font-size="13" text-anchor="start" fill="var(--text-muted)">çözüm adımları elli sürümde birebir aynı; değişen yalnızca isimler ve sayılar</text>
-  <text x="16" y="314" font-size="13" text-anchor="start" fill="var(--text-faint)">özgün kümenin puanı dağılımın merkezinde değil, sağ kuyruğunda duruyor</text>
-  <text x="16" y="336" font-size="13" text-anchor="start" fill="var(--text-faint)">çubuk boyları şematiktir; ortalama, sapma ve özgün puan ölçülmüş değerlerdir</text>
+<svg viewBox="0 0 720 320" xmlns="http://www.w3.org/2000/svg">
+  <text x="16" y="26" font-size="14" text-anchor="start" fill="var(--text)">Yüz soru, her biri elli sürümde soruldu</text>
+  <text x="16" y="46" font-size="13" text-anchor="start" fill="var(--text-faint)">Gemma2-9b-it; her kare bir soru</text>
+  <text x="16" y="86" font-size="13" text-anchor="start" fill="var(--text)">50 sürümün hepsinde doğru</text>
+  <text x="236" y="86" font-size="13" text-anchor="end" fill="var(--text-muted)">23</text>
+  <rect x="256" y="74" width="14" height="14" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="1"/>
+  <rect x="274" y="74" width="14" height="14" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="1"/>
+  <rect x="292" y="74" width="14" height="14" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="1"/>
+  <rect x="310" y="74" width="14" height="14" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="1"/>
+  <rect x="328" y="74" width="14" height="14" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="1"/>
+  <rect x="346" y="74" width="14" height="14" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="1"/>
+  <rect x="364" y="74" width="14" height="14" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="1"/>
+  <rect x="382" y="74" width="14" height="14" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="1"/>
+  <rect x="400" y="74" width="14" height="14" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="1"/>
+  <rect x="418" y="74" width="14" height="14" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="1"/>
+  <rect x="436" y="74" width="14" height="14" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="1"/>
+  <rect x="454" y="74" width="14" height="14" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="1"/>
+  <rect x="472" y="74" width="14" height="14" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="1"/>
+  <rect x="490" y="74" width="14" height="14" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="1"/>
+  <rect x="508" y="74" width="14" height="14" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="1"/>
+  <rect x="526" y="74" width="14" height="14" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="1"/>
+  <rect x="544" y="74" width="14" height="14" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="1"/>
+  <rect x="562" y="74" width="14" height="14" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="1"/>
+  <rect x="580" y="74" width="14" height="14" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="1"/>
+  <rect x="598" y="74" width="14" height="14" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="1"/>
+  <rect x="616" y="74" width="14" height="14" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="1"/>
+  <rect x="634" y="74" width="14" height="14" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="1"/>
+  <rect x="652" y="74" width="14" height="14" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="1"/>
+  <text x="16" y="124" font-size="13" text-anchor="start" fill="var(--text)">45–49 sürümde doğru</text>
+  <text x="236" y="124" font-size="13" text-anchor="end" fill="var(--text-muted)">36</text>
+  <rect x="256" y="112" width="14" height="14" fill="var(--surface-muted)" stroke="var(--text-faint)" stroke-width="1"/>
+  <rect x="274" y="112" width="14" height="14" fill="var(--surface-muted)" stroke="var(--text-faint)" stroke-width="1"/>
+  <rect x="292" y="112" width="14" height="14" fill="var(--surface-muted)" stroke="var(--text-faint)" stroke-width="1"/>
+  <rect x="310" y="112" width="14" height="14" fill="var(--surface-muted)" stroke="var(--text-faint)" stroke-width="1"/>
+  <rect x="328" y="112" width="14" height="14" fill="var(--surface-muted)" stroke="var(--text-faint)" stroke-width="1"/>
+  <rect x="346" y="112" width="14" height="14" fill="var(--surface-muted)" stroke="var(--text-faint)" stroke-width="1"/>
+  <rect x="364" y="112" width="14" height="14" fill="var(--surface-muted)" stroke="var(--text-faint)" stroke-width="1"/>
+  <rect x="382" y="112" width="14" height="14" fill="var(--surface-muted)" stroke="var(--text-faint)" stroke-width="1"/>
+  <rect x="400" y="112" width="14" height="14" fill="var(--surface-muted)" stroke="var(--text-faint)" stroke-width="1"/>
+  <rect x="418" y="112" width="14" height="14" fill="var(--surface-muted)" stroke="var(--text-faint)" stroke-width="1"/>
+  <rect x="436" y="112" width="14" height="14" fill="var(--surface-muted)" stroke="var(--text-faint)" stroke-width="1"/>
+  <rect x="454" y="112" width="14" height="14" fill="var(--surface-muted)" stroke="var(--text-faint)" stroke-width="1"/>
+  <rect x="472" y="112" width="14" height="14" fill="var(--surface-muted)" stroke="var(--text-faint)" stroke-width="1"/>
+  <rect x="490" y="112" width="14" height="14" fill="var(--surface-muted)" stroke="var(--text-faint)" stroke-width="1"/>
+  <rect x="508" y="112" width="14" height="14" fill="var(--surface-muted)" stroke="var(--text-faint)" stroke-width="1"/>
+  <rect x="526" y="112" width="14" height="14" fill="var(--surface-muted)" stroke="var(--text-faint)" stroke-width="1"/>
+  <rect x="544" y="112" width="14" height="14" fill="var(--surface-muted)" stroke="var(--text-faint)" stroke-width="1"/>
+  <rect x="562" y="112" width="14" height="14" fill="var(--surface-muted)" stroke="var(--text-faint)" stroke-width="1"/>
+  <rect x="580" y="112" width="14" height="14" fill="var(--surface-muted)" stroke="var(--text-faint)" stroke-width="1"/>
+  <rect x="598" y="112" width="14" height="14" fill="var(--surface-muted)" stroke="var(--text-faint)" stroke-width="1"/>
+  <rect x="616" y="112" width="14" height="14" fill="var(--surface-muted)" stroke="var(--text-faint)" stroke-width="1"/>
+  <rect x="634" y="112" width="14" height="14" fill="var(--surface-muted)" stroke="var(--text-faint)" stroke-width="1"/>
+  <rect x="652" y="112" width="14" height="14" fill="var(--surface-muted)" stroke="var(--text-faint)" stroke-width="1"/>
+  <rect x="670" y="112" width="14" height="14" fill="var(--surface-muted)" stroke="var(--text-faint)" stroke-width="1"/>
+  <rect x="688" y="112" width="14" height="14" fill="var(--surface-muted)" stroke="var(--text-faint)" stroke-width="1"/>
+  <rect x="256" y="130" width="14" height="14" fill="var(--surface-muted)" stroke="var(--text-faint)" stroke-width="1"/>
+  <rect x="274" y="130" width="14" height="14" fill="var(--surface-muted)" stroke="var(--text-faint)" stroke-width="1"/>
+  <rect x="292" y="130" width="14" height="14" fill="var(--surface-muted)" stroke="var(--text-faint)" stroke-width="1"/>
+  <rect x="310" y="130" width="14" height="14" fill="var(--surface-muted)" stroke="var(--text-faint)" stroke-width="1"/>
+  <rect x="328" y="130" width="14" height="14" fill="var(--surface-muted)" stroke="var(--text-faint)" stroke-width="1"/>
+  <rect x="346" y="130" width="14" height="14" fill="var(--surface-muted)" stroke="var(--text-faint)" stroke-width="1"/>
+  <rect x="364" y="130" width="14" height="14" fill="var(--surface-muted)" stroke="var(--text-faint)" stroke-width="1"/>
+  <rect x="382" y="130" width="14" height="14" fill="var(--surface-muted)" stroke="var(--text-faint)" stroke-width="1"/>
+  <rect x="400" y="130" width="14" height="14" fill="var(--surface-muted)" stroke="var(--text-faint)" stroke-width="1"/>
+  <rect x="418" y="130" width="14" height="14" fill="var(--surface-muted)" stroke="var(--text-faint)" stroke-width="1"/>
+  <rect x="436" y="130" width="14" height="14" fill="var(--surface-muted)" stroke="var(--text-faint)" stroke-width="1"/>
+  <text x="16" y="180" font-size="13" text-anchor="start" fill="var(--accent)">2–44 sürümde doğru</text>
+  <text x="236" y="180" font-size="13" text-anchor="end" fill="var(--accent)">39</text>
+  <rect x="256" y="168" width="14" height="14" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
+  <rect x="274" y="168" width="14" height="14" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
+  <rect x="292" y="168" width="14" height="14" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
+  <rect x="310" y="168" width="14" height="14" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
+  <rect x="328" y="168" width="14" height="14" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
+  <rect x="346" y="168" width="14" height="14" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
+  <rect x="364" y="168" width="14" height="14" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
+  <rect x="382" y="168" width="14" height="14" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
+  <rect x="400" y="168" width="14" height="14" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
+  <rect x="418" y="168" width="14" height="14" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
+  <rect x="436" y="168" width="14" height="14" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
+  <rect x="454" y="168" width="14" height="14" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
+  <rect x="472" y="168" width="14" height="14" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
+  <rect x="490" y="168" width="14" height="14" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
+  <rect x="508" y="168" width="14" height="14" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
+  <rect x="526" y="168" width="14" height="14" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
+  <rect x="544" y="168" width="14" height="14" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
+  <rect x="562" y="168" width="14" height="14" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
+  <rect x="580" y="168" width="14" height="14" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
+  <rect x="598" y="168" width="14" height="14" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
+  <rect x="616" y="168" width="14" height="14" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
+  <rect x="634" y="168" width="14" height="14" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
+  <rect x="652" y="168" width="14" height="14" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
+  <rect x="670" y="168" width="14" height="14" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
+  <rect x="688" y="168" width="14" height="14" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
+  <rect x="256" y="186" width="14" height="14" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
+  <rect x="274" y="186" width="14" height="14" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
+  <rect x="292" y="186" width="14" height="14" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
+  <rect x="310" y="186" width="14" height="14" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
+  <rect x="328" y="186" width="14" height="14" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
+  <rect x="346" y="186" width="14" height="14" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
+  <rect x="364" y="186" width="14" height="14" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
+  <rect x="382" y="186" width="14" height="14" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
+  <rect x="400" y="186" width="14" height="14" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
+  <rect x="418" y="186" width="14" height="14" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
+  <rect x="436" y="186" width="14" height="14" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
+  <rect x="454" y="186" width="14" height="14" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
+  <rect x="472" y="186" width="14" height="14" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
+  <rect x="490" y="186" width="14" height="14" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
+  <text x="16" y="236" font-size="13" text-anchor="start" fill="var(--text)">hiçbir sürümde doğru değil</text>
+  <text x="236" y="236" font-size="13" text-anchor="end" fill="var(--text-muted)">2</text>
+  <rect x="256" y="224" width="14" height="14" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="1"/>
+  <rect x="274" y="224" width="14" height="14" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="1"/>
+  <line x1="16" y1="262" x2="704" y2="262" stroke="var(--border)" stroke-width="1"/>
+  <text x="16" y="284" font-size="13" text-anchor="start" fill="var(--text-muted)">çözüm adımları elli sürümde aynı; değişen yalnız isimler ve sayılar</text>
+  <text x="16" y="306" font-size="13" text-anchor="start" fill="var(--text-faint)">nasıl çözüleceğini ya bilen ya bilmeyen bir modelde bütün kareler ilk ve son satırda toplanırdı</text>
 </svg>

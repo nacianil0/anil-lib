@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 262" role="img" aria-label="Sayı doğrusu: Sonnet 4 1,70 katta, Opus 4 2,53 katta; çizgiler 2,8 ve 5 katta.">
+  <text x="60" y="24" font-size="13" font-weight="bold" fill="var(--text)">Yalnız internet kullanan gruba göre puan oranı</text>
+  <rect x="60" y="70" width="252" height="70" fill="var(--surface-muted)" />
+  <rect x="620" y="70" width="70" height="70" fill="var(--accent-soft)" />
+  <line x1="60" y1="140" x2="690" y2="140" stroke="var(--text-muted)" />
+  <line x1="312" y1="56" x2="312" y2="140" stroke="var(--text)" />
+  <line x1="620" y1="56" x2="620" y2="140" stroke="var(--text)" />
+  <text x="158" y="92" font-size="13" font-weight="bold" text-anchor="middle" fill="var(--text)">Sonnet 4</text>
+  <text x="158" y="110" font-size="13" text-anchor="middle" fill="var(--text)">1,70</text>
+  <text x="274" y="92" font-size="13" font-weight="bold" text-anchor="middle" fill="var(--text)">Opus 4</text>
+  <text x="274" y="110" font-size="13" text-anchor="middle" fill="var(--text)">2,53</text>
+  <circle cx="158" cy="140" r="6" fill="var(--cool)" />
+  <circle cx="274" cy="140" r="6" fill="var(--accent)" />
+  <text x="60" y="162" font-size="13" text-anchor="middle" fill="var(--text-muted)">1 kat</text>
+  <text x="312" y="162" font-size="13" text-anchor="middle" fill="var(--text-muted)">2,8 kat</text>
+  <text x="620" y="162" font-size="13" text-anchor="middle" fill="var(--text-muted)">5 kat</text>
+  <text x="60" y="58" font-size="13" fill="var(--text)">risk kabul edilebilir</text>
+  <text x="466" y="110" font-size="13" text-anchor="middle" fill="var(--text-muted)">ara bölge</text>
+  <text x="690" y="48" font-size="13" text-anchor="end" fill="var(--text)">belirgin ek risk</text>
+  <line x1="20" y1="182" x2="700" y2="182" stroke="var(--border)" />
+  <text x="20" y="206" font-size="13" fill="var(--text)">Sonnet 4: alt çizginin epey altında. Bir alt düzey korumayla yayımlandı.</text>
+  <text x="20" y="228" font-size="13" fill="var(--text)">Opus 4: çizginin altında, ama aşmadığı söylenemeyecek kadar yakın.</text>
+  <text x="20" y="246" font-size="13" fill="var(--text)">Üst düzey korumayla, geçici bir kararla yayımlandı.</text>
+</svg>

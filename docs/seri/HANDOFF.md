@@ -1073,3 +1073,79 @@ Tam metinlerin 2026-12-23'te başlayan elden geçirilmesinde (`docs/seri-ortak/D
 - **AI 9** · kalkan ya da adı değişen başlıklar: ## Paranın büyük kısmını modele → yenileri: ## 2020'nin reçetesi: model veriden hızlı büyüsün
 - **AI 13** · üzerine yazılan eski not (2026-09-25): KL cezasına tek token üzerinden sayısal örnek eklendi; DPO'nun kaybı, ödül modeli tablosundaki aynı hesapla adım adım gösterildi.
 - **AI 14** · üzerine yazılan eski not (2026-09-25): Tekrarın getirisi basamak yerine üstel sönümle yeniden çizildi; anlık değer ile toplam değer ayrıldı ve 4, 16, 40 epok için sayılar hesaplandı.
+- **AI 16** · üzerine yazılan eski not (2026-09-25): Perplexity'nin tokenizer'a bağımlılığı doğru sayılarla ve adım adım örnekle yeniden kuruldu; hata payı için kaba bir standart hata hesabı eklendi.
+- **AI 17** · üzerine yazılan eski not (2026-09-25): Kalibrasyonun iki anlamı ayrıldı; puanlama kuralı şekli tabloyu tekrar etmek yerine yüzde 25 eşiğini gösteren bir grafikle yeniden çizildi.
+- **AI 18** · üzerine yazılan eski not (2026-09-25): Ezber–genelleme şekli ezberin kapasite dolunca gerilediğini gösterecek biçimde düzeltildi; kapasite hesabı kaynaktaki modelle yeniden yapıldı.
+- **AI 19** · üzerine yazılan eski not (2026-09-26): Ovadia ve arkadaşlarının deneyinin tarifi kaynakla hizalandı: tam parametre iddiası kaldırıldı, 'tek geçiş' yerine tek yazım ile on yeniden yazımın karşılaştırması kondu.
+- **AI 28** · üzerine yazılan eski not (2026-09-25): Ön dolumun üretimi ne kadar durdurduğu iş ve süre ayrılarak yeniden hesaplandı; spekülatif üretimde token sayısı ile hızlanma ayrıldı.
+- **AI 30** · üzerine yazılan eski not (2026-09-25): Şema bulgusu doğru bağlamına kondu: düşüş talimat düzeyinde ölçüldü, cevap-önce sırası modelin kendi seçimiydi; maske örneğinin hesabı düzeltildi.
+- **AI 33** · üzerine yazılan eski not (2026-09-25): Eğitim–çıkarım takasındaki 258, 63 ve 16 katlık çarpanların nereden geldiği sözle ve formülle kuruldu; doyan eğriler şeklinin başlangıç sırası düzeltildi.
+- **AI 33** · kalkan ya da adı değişen başlıklar: ## Çıkarım hesabının disiplini
+- **AI 34** · üzerine yazılan eski not (2026-09-25): Pekiştirmeli öğrenmenin yetenek sınırı tartışmasına karşı tarafın ölçümü ve kanıt sınırları eklendi; 'kural kandırılamaz' etiketi ve kapsama şeklinin ölçeği düzeltildi.
+- **AI 34** · kalkan ya da adı değişen başlıklar: ## Doğrulanabilir ödülün disiplini
+- **AI 37** · kalkan ya da adı değişen başlıklar: ## Ödünç alınmış bir sözlük · ## Çerçevenin disiplini
+- **AI 39** · kalkan ya da adı değişen başlıklar: ## Bulmak, okumaktan zor → yenileri: ## Hepsini okutmak ne zaman yetmez
+- **AI 40** · üzerine yazılan eski not (2026-09-25): Toparlanma tavanı iki hâlli bir dengeyle ve adım adım tabloyla açıklandı; yarı yarıya başarılan uzunluk şekle işlendi; insan deneme sayısı ve atıf düzeltildi.
+- **AI 40** · kalkan ya da adı değişen başlıklar: ## Uzun ufkun disiplini
+- **AI 41** · üzerine yazılan eski not (2026-09-26): Ezber oranının getirilen belge sayısıyla değil eğitimde kullanılan belgenin sırasıyla arttığı düzeltildi; yüzde 20 ve 75'in hangi eğitim kümesine ait olduğu eklendi.
+- **AI 42** · üzerine yazılan eski not (2026-09-25): Nadir terim ağırlığı sayısal örnekle kuruldu, üç bileşenin tek BM25 puanında nasıl birleştiği gösterildi; TREC DL karşılaştırması düzeltildi.
+- **AI 42** · kalkan ya da adı değişen başlıklar: ## Alan içi sıralama, alan dışında tersine dönüyor → yenileri: ## Alan içindeki üstünlük, alan dışında silinebiliyor
+- **AI 43** · üzerine yazılan eski not (2026-11-03): Şekil 2'deki sayıların iki parkurun en iyisi değil taban çizgileri olduğu ve bellek ile disk parkurunda iki ayrı dizinin karşılaştırıldığı düzeltildi.
+- **AI 45** · kalkan ya da adı değişen başlıklar: ## Kaynağa sadakat: içsel uydurmayı saymak → yenileri: ## Kaynağa sadakat: çelişeni ve dayanaksızı saymak
+- **AI 46** · kalkan ya da adı değişen başlıklar: ## Döngünün disiplini
+- **AI 48** · kalkan ya da adı değişen başlıklar: ## Kod: yorumlayıcı bir hesap makinesi değil, bir doğrulayıcıdır → yenileri: ## Kod: yorumlayıcı hesabı yapar, doğruluğu test söyler
+- **AI 51** · üzerine yazılan eski not (2026-11-02): Durma kararının ölçümü düzeltildi: bütçe, başarısız bölümlerin hepsini değil bütün görevlerin yaklaşık üçte birini kesiyor; bir başarısız düzenleme sonrakinin şansını yarıya değil üçte bir düşürüyor.
+- **AI 51** · kalkan ya da adı değişen başlıklar: ## Ajanın disiplini
+- **AI 54** · üzerine yazılan eski not (2026-10-26): Masaüstünde Mayıs 2026'da bildirilen 83,4 eklendi: eski insan ölçümünün üstünde, ama insan yeniden ölçülmedi ve değerlendirme düzeneği değişti.
+- **AI 57** · üzerine yazılan eski not (2026-09-25): Şekil 1, her puanlama yolunun bölümün hangi parçasına baktığını gösteren bir şemayla yeniden çizildi; GAIA ve SWE-Lancer sayılarına tarih ve model eklendi.
+- **AI 62** · üzerine yazılan eski not (2026-10-26): Brahman'ın uyumsuzluk tablosunda iki sütun başlığı yer değiştirmişti; düzeltilmiş tabloda güvensiz isteklere en az uyan model, karşı kümede en çok yanlış reddeden model.
+- **AI 63** · üzerine yazılan eski not (2026-09-25): Erişim düzeyleri, saldırganın her basamakta elinde ne olduğunu gösteren yeni bir merdiven şemasıyla anlatıldı; sayı zincirleri sadeleştirildi.
+- **AI 64** · üzerine yazılan eski not (2026-10-26): Sun ve arkadaşlarının karşılaştırmasındaki elli iki bin örneğin insan değil öğretmen model yazımı olduğu düzeltildi; sandviç deneyindeki kazanç yaklaşık on puan.
+- **AI 66** · üzerine yazılan eski not (2026-10-26): Fanous'un bulgusu düzeltildi: kaynak gösteren itiraz modeli en çok yanıltıyor; itiraz üzerine cevap değiştirmenin öğrenme sayılması kanıtın doğruluğuna bağlandı.
+- **AI 67** · üzerine yazılan eski not (2026-10-26): Yalan dedektörünün dalkavuk yalanlarda rastgelenin altına düştüğü, gerçek senaryodaki yüzde 94'ün tek modelde ölçüldüğü ve iki farkındalık bulgusunun ayrı çalışmalardan geldiği düzeltildi.
+- **AI 67** · kalkan ya da adı değişen başlıklar: ## Aldatmanın disiplini
+- **AI 68** · üzerine yazılan eski not (2026-10-26): Komplo deneyinin Ekim 2026 düzeltmesi işlendi, ana sonuç değişmedi; siber sınırın 2024 ölçümü olduğu ve 2025–2026 raporlarının bilinmeyen açıkların da bulunduğunu bildirdiği eklendi.
+- **AI 68** · kalkan ya da adı değişen başlıklar: ## Biyolojik: tabanı olan iki deneme, olmayan çok iddia → yenileri: ## Biyolojik: tabanı olan üç deneme, olmayan çok iddia
+- **AI 69** · üzerine yazılan eski not (2026-10-26): Şeffaflık endeksinin 2025 turunda ortalamanın 58'den 40'a indiği eklendi; 'ölçülmesi işe yaradı' cümlesi yazarların çekincesiyle sınırlandı.
+- **AI 69** · kalkan ya da adı değişen başlıklar: ## Yönetişimin disiplini
+- **AI 71** · üzerine yazılan eski not (2026-10-26): Şık harflerini kaldırmanın çare değil teşhis deneyi olduğu, doğruluğu çoğu modelde düşürdüğü ve 5,5 → 1,0 sonucunun ticari modele ait olduğu düzeltildi.
+- **AI 72** · üzerine yazılan eski not (2026-09-25): Giriş ve ezber bölümleri sadeleşti; ezberin neden gerekli olduğu önce uzun kuyruk sezgisiyle anlatılıyor, sonra kanıta bağlanıyor.
+- **AI 73** · üzerine yazılan eski not (2026-10-26): Kendini tanıma ile kendini kayırma arasındaki bağın nedensellik için ilk kanıt olduğu, ispat olmadığı yazıldı; insan uzlaşması yüzde 66 olarak düzeltildi.
+- **AI 74** · üzerine yazılan eski not (2026-09-25): Dolaylı nesne devresi, başların hangi konuma baktığını oklarla gösteren yeni bir şemayla çizildi; modüler toplama saat sezgisiyle açıklandı.
+- **AI 75** · üzerine yazılan eski not (2026-09-25): 'Boyut başına özellik' ters yazılmıştı, 'özellik başına boyut' olarak düzeltildi; beşgende girişimin ReLU ile silinişi sayılarla gösterildi.
+- **AI 76** · kalkan ya da adı değişen başlıklar: ## Müdahalenin disiplini
+- **AI 77** · kalkan ya da adı değişen başlıklar: ## Girdiye atıf: üç aile, bir sınav listesi → yenileri: ## Girdiye atıf: üç aile, ayrı sorular
+- **AI 79** · kalkan ya da adı değişen başlıklar: ## Sağlamlığın disiplini
+- **AI 80** · üzerine yazılan eski not (2026-10-26): AB yasasıyla bağ düzeltildi: veri künyesi maddesi yüksek riskli sistemlerin Ek IV'ünde, genel amaçlı modelin teknik belgesi Ek XI'de.
+- **AI 81** · üzerine yazılan eski not (2026-09-26): Doğrusal sonda ve boşluk deneylerinin ACCV bildirisinde değil yazarların hakemsiz genişletilmiş sürümünde olduğu, sondanın yalnızca küçük açık modellerde ölçüldüğü eklendi.
+- **AI 81** · kalkan ya da adı değişen başlıklar: ## Görüntüyü anlamanın disiplini
+- **AI 83** · üzerine yazılan eski not (2026-09-25): İleri yönün formülü ve gürültüden temiz resme giden ters dönüşüm tek piksellik bir örnekle kuruldu; kılavuzluk katsayısının anlamı formülle açıklandı.
+- **AI 83** · kalkan ya da adı değişen başlıklar: ## Kılavuzluk: sıcaklık düğmesinin buradaki hâli · ## Difüzyonun disiplini → yenileri: ## Kılavuzluk: isteme ne kadar sıkı uyulacak
+- **AI 84** · kalkan ya da adı değişen başlıklar: ## 30'un borcu: biçim garantisi burada mimari bir zorunluluk · ## Modaliteler birbiriyle yarışır → yenileri: ## Görüntü nerede başlar, nerede biter? · ## Modaliteler yarışır da yardımlaşır da
+- **AI 86** · üzerine yazılan eski not (2026-09-25): Durum uzayı modelinin 'eğitimde evrişim, çıkarımda yineleme' iki görünüşü tek sayılık bir örnek ve yeni bir şemayla kuruldu; seçicilik ile tarama açıklandı.
+- **AI 86** · kalkan ya da adı değişen başlıklar: ## Alternatif mimarilerin disiplini
+- **AI 88** · kalkan ya da adı değişen başlıklar: ## Uçta çalıştırmanın disiplini
+- **AI 89** · üzerine yazılan eski not (2026-09-25): Çatı çizgisi sezgi, formül ve gerçek sayılarla yeniden kuruldu; tersine yazılmış ilişki düzeltildi, iki şekil ölçekli grafiğe çevrildi.
+- **AI 90** · kalkan ya da adı değişen başlıklar: ## Vat, seride ilk kez → yenileri: ## Vat ve vat-saat
+- **AI 92** · üzerine yazılan eski not (2026-09-25): Özdeğer ile tekil değer, birim çemberin elipse döndüğü yeni bir şekille anlatıldı; Eckart–Young hatasının hangi normda neye eşit olduğu düzeltildi.
+- **AI 95** · üzerine yazılan eski not (2026-09-25): Koşul sayısı tablosu yerine, dar bir vadide gradyan inişi ile momentumun gerçek yollarını çizen yeni bir şekil geldi; sayılar metne taşındı.
+- **AI 96** · üzerine yazılan eski not (2026-09-25): Yanlılık–oynaklık tablosu, toplamın U biçimini ve dibin nereden geldiğini gösteren hesaplanmış eğrilere dönüştü; en iyi katsayının kökeni açıklandı.
+- **AI 97** · üzerine yazılan eski not (2026-09-25): Döndürme bulgusu, tek bölmenin merdivene dönüştüğünü gösteren yeni bir şekille açıklandı; üç bulgu metne taşındı, TabPFN sınırı düzeltildi.
+- **AI 97** · kalkan ya da adı değişen başlıklar: ## Tablo verisinde neden hâlâ ağaçlar kazanıyor → yenileri: ## Tablo verisinde ağaçlar neden öne geçti
+- **AI 101** · üzerine yazılan eski not (2026-09-25): Eşleştirmenin neden işe yaradığı yazı tura örneğiyle kuruldu; hesap formülüyle gösterildi, pass@k yanlılığının nedeni eklendi.
+- **AI 103** · üzerine yazılan eski not (2026-09-25): Token yolculuğu tek token üzerinden yeniden anlatıldı ve akış şemasıyla çizildi; rastgele modelin neden düz tahminden kötü olduğu açıklandı.
+- **AI 103** · kalkan ya da adı değişen başlıklar: ## Elle kurmanın gösterdiği → yenileri: ## Modelin tamamı, çalışır hâlde
+- **AI 104** · üzerine yazılan eski not (2026-09-25): Beş tohumun sonucu tek bir kayıp ekseninde çizildi; sözlük tablosundaki iki türetilmiş sayı ve ters yazılmış sütun başlığı düzeltildi.
+- **AI 104** · kalkan ya da adı değişen başlıklar: ### İleri okuma notu: dikkat ağırlıkları yine hiçbir şey göstermiyor · ## Bir eğitim koşusunu okumanın disiplini → yenileri: ### İleri okuma notu: dikkat ağırlığı tek başına yetmiyor
+- **AI 105** · üzerine yazılan eski not (2026-09-26): Şekil 1'in KL notu düzeltildi, değerler zarf konumunun KL'si; derlem kaybı hesabına aynı konumdaki bugün hedefleri eklendi, tercih verisinin kazancı puanla verildi.
+- **AI 105** · kalkan ya da adı değişen başlıklar: ## Tasma tam olarak 1,5 bölü beta kadar · ## Küçük ölçekte hizalamanın disiplini → yenileri: ## Aynı kayba inmek için β küçüldükçe δ büyür
+- **AI 106** · üzerine yazılan eski not (2026-09-25): Aktivasyon formülündeki 34'ün kalemleri tek tek açıldı; tekrarlanan tablo-şekil kaldırıldı, sırt noktası tablosu bir çatı çizgisi grafiğiyle yeniden çizildi.
+- **AI 107** · üzerine yazılan eski not (2026-09-25): Dört eksen kartların ne tuttuğunu gösteren bir şemayla, kabarcık p=4, m=8'lik bir zaman çizelgesiyle anlatıldı; tensör bölmeye küçük bir matris örneği eklendi.
+- **AI 108** · kalkan ya da adı değişen başlıklar: ## Aynı algoritma, üç uygulama, üç sonuç · ## Çekirdek mühendisliğinin disiplini → yenileri: ## Aynı algoritma, dört uygulama, üç çip
+- **AI 109** · üzerine yazılan eski not (2026-09-26): İzleme katmanlarının içeriği kaynakla hizalandı: saniye ve milisaniye düzeyinde ne ölçüldüğü düzeltildi, bağ kopmasının kök nedeni eklendi, tanı süresinin ortalama olduğu belirtildi.
+- **AI 109** · kalkan ya da adı değişen başlıklar: ## Bir koşuyu izlemenin disiplini
+- **AI 110** · kalkan ya da adı değişen başlıklar: ## Dört makalelik "nasıl"dan sonra "ne" → yenileri: ## Rota doğru, harita bilinmiyor
+- **AI 111** · üzerine yazılan eski not (2026-09-26): Ön eğitim ablasyonu tek değişkenli satır çiftine çekildi, 48,7 ve 47'ye karşı 0 ve 1; sınavın adı düzeltildi ve 91 puanlık sürümde mimarinin de değiştiği eklendi.
+- **AI 112** · üzerine yazılan eski not (2026-09-26): Yüzde 100'ün ilgisiz bilgilerin değil aynı ilişkinin öteki nesnelerinin korunması olduğu düzeltildi; ilgisiz ilişkiler 55,4'te kalıyor, bağlama yazmanın üstünlüğü ortalamada.
+- **AI 116** · kalkan ya da adı değişen başlıklar: ## Birinci tür: ölçen aracı olmayan → yenileri: ## Birinci tür: ölçümü olmayan
+- **AI 118** · kalkan ya da adı değişen başlıklar: ## İlk makalenin sözleri

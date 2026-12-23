@@ -1,51 +1,44 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 372" role="img" aria-label="Üç panel. Sol panelde yoğun durum: beş özellik iki boyuta sıkıştırılıyor, model yalnızca en önemli iki özelliği birbirine dik iki eksene koyuyor, kalan üçü öğrenilmiyor. Orta panelde seyrek durum: aynı beş özellik iki boyutta düzgün beşgenin köşelerine yerleşiyor, hiçbir çift dik değil, aralarındaki açı 72 derece, bedel girişim. Sağ panelde özellik başına boyut ölçüsünün, yani bir özelliğin kapladığı boyut payının, oturduğu basamaklar: 1 adanmış boyut, 3/4 dörtyüzlü, 2/3 üçgen, 1/2 karşıt kutuplu çift, 2/5 beşgen, 0 öğrenilmemiş özellik. Altta kural: seyreklik arttıkça model daha çok özelliği süperpozisyona alır, önce en önemsizlerini; kazanç temsil edilen özellik sayısı, bedel girişimdir ve küçük çakışmayı ReLU eşiği kırpar; geçiş kesiklidir ve oyuncak modelde ölçülmüştür.">
-  <rect x="20" y="20" width="215" height="250" fill="var(--surface-muted)" />
-  <text x="30" y="42" font-size="13" font-weight="bold" fill="var(--text)">yoğun: seyreklik ≈ 0</text>
-  <text x="30" y="60" font-size="13" fill="var(--text-muted)">5 özellik, 2 boyut</text>
-  <line x1="127" y1="165" x2="177" y2="165" stroke="var(--accent)" stroke-width="2" />
-  <line x1="127" y1="165" x2="127" y2="115" stroke="var(--accent)" stroke-width="2" />
-  <circle cx="127" cy="165" r="3" fill="var(--text-muted)" />
-  <text x="183" y="169" font-size="13" fill="var(--text)">ö1</text>
-  <text x="133" y="112" font-size="13" fill="var(--text)">ö2</text>
-  <text x="30" y="222" font-size="13" fill="var(--text-faint)">ö3, ö4, ö5: yön yok</text>
-  <text x="30" y="244" font-size="13" fill="var(--text)">en önemli iki özellik dik</text>
-  <text x="30" y="262" font-size="13" fill="var(--text-muted)">kalan üçü öğrenilmez</text>
-
-  <rect x="245" y="20" width="215" height="250" fill="var(--surface-muted)" />
-  <text x="255" y="42" font-size="13" font-weight="bold" fill="var(--text)">seyrek: özellikler nadir</text>
-  <text x="255" y="60" font-size="13" fill="var(--text-muted)">5 özellik, 2 boyut</text>
-  <line x1="352" y1="165" x2="352" y2="115" stroke="var(--accent)" stroke-width="2" />
-  <line x1="352" y1="165" x2="304" y2="150" stroke="var(--accent)" stroke-width="2" />
-  <line x1="352" y1="165" x2="323" y2="206" stroke="var(--accent)" stroke-width="2" />
-  <line x1="352" y1="165" x2="381" y2="206" stroke="var(--accent)" stroke-width="2" />
-  <line x1="352" y1="165" x2="400" y2="150" stroke="var(--accent)" stroke-width="2" />
-  <circle cx="352" cy="165" r="3" fill="var(--text-muted)" />
-  <text x="352" y="110" font-size="13" text-anchor="middle" fill="var(--text)">ö1</text>
-  <text x="299" y="146" font-size="13" text-anchor="end" fill="var(--text)">ö2</text>
-  <text x="318" y="222" font-size="13" text-anchor="middle" fill="var(--text)">ö3</text>
-  <text x="386" y="222" font-size="13" text-anchor="middle" fill="var(--text)">ö4</text>
-  <text x="405" y="146" font-size="13" fill="var(--text)">ö5</text>
-  <text x="255" y="244" font-size="13" fill="var(--text)">hiçbiri dik değil; açı 72°</text>
-  <text x="255" y="262" font-size="13" fill="var(--text-muted)">bedel: girişim</text>
-
-  <rect x="470" y="20" width="230" height="250" fill="var(--surface-muted)" />
-  <text x="480" y="42" font-size="13" font-weight="bold" fill="var(--text)">özellik başına boyut</text>
-  <text x="480" y="60" font-size="13" fill="var(--text-muted)">basamaklara oturuyor</text>
-  <text x="480" y="92" font-size="13" fill="var(--text)">1 — adanmış boyut</text>
-  <rect x="480" y="98" width="150" height="5" fill="var(--accent)" />
-  <text x="480" y="122" font-size="13" fill="var(--text)">3/4 — dörtyüzlü</text>
-  <rect x="480" y="128" width="113" height="5" fill="var(--accent)" />
-  <text x="480" y="152" font-size="13" fill="var(--text)">2/3 — üçgen</text>
-  <rect x="480" y="158" width="100" height="5" fill="var(--accent)" />
-  <text x="480" y="182" font-size="13" fill="var(--text)">1/2 — karşıt kutuplu çift</text>
-  <rect x="480" y="188" width="75" height="5" fill="var(--accent)" />
-  <text x="480" y="212" font-size="13" fill="var(--text)">2/5 — beşgen</text>
-  <rect x="480" y="218" width="60" height="5" fill="var(--accent)" />
-  <text x="480" y="242" font-size="13" fill="var(--text-muted)">0 — öğrenilmemiş</text>
-  <line x1="480" y1="248" x2="482" y2="248" stroke="var(--border)" stroke-width="5" />
-
-  <line x1="20" y1="288" x2="700" y2="288" stroke="var(--border)" />
-  <text x="20" y="310" font-size="13" fill="var(--text)">Seyreklik arttıkça model daha çok özelliği süperpozisyona alır — önce en önemsizlerini.</text>
-  <text x="20" y="330" font-size="13" fill="var(--text)">Kazanç: temsil edilen özellik sayısı. Bedel: girişim; küçük çakışmayı ReLU eşiği kırpar.</text>
-  <text x="20" y="350" font-size="13" fill="var(--text-muted)">Geçiş kesiklidir; oyuncak modelde ölçülmüştür, gerçek ağa taşınması ölçülmemiştir.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 376" role="img" aria-label="Üç panel, aynı beş özellik ve iki boyut. Sol panel, seyreklik 0: yalnız ö1 ve ö2 yön alıyor, okları birbirine dik; ö3, ö4 ve ö5 yönsüz; özellik başına 1 boyut düşüyor. Orta panel, seyreklik 0,8: en önemli dört özellik iki eksenin dört ucuna yerleşiyor, ö5 hâlâ yönsüz; özellik başına 1/2 boyut. Sağ panel, seyreklik 0,9: beş ok düzgün bir beşgenin köşelerine bakıyor, ö1 yukarıda, komşular arası 72 derece; özellik başına 2/5 boyut. Altta: seyreklik, özelliğin bir örnekte sıfır olma olasılığıdır; arttıkça daha çok özellik yön alır. Bedel girişimdir, küçüğünü ReLU eşiği sıfırlar. Beşgen yalnız oyuncak modelde görüldü.">
+  <rect x="20" y="20" width="220" height="262" fill="var(--surface-muted)" />
+  <text x="30" y="42" font-size="13" font-weight="bold" fill="var(--text)">seyreklik 0</text>
+  <text x="30" y="60" font-size="13" fill="var(--text-muted)">özellikler hep etkin</text>
+  <line x1="130" y1="145" x2="130" y2="97" stroke="var(--accent)" stroke-width="2" />
+  <text x="130" y="89" font-size="13" text-anchor="middle" fill="var(--text)">ö2</text>
+  <line x1="130" y1="145" x2="178" y2="145" stroke="var(--accent)" stroke-width="2" />
+  <text x="193" y="150" font-size="13" text-anchor="middle" fill="var(--text)">ö1</text>
+  <circle cx="130" cy="145" r="3" fill="var(--text-muted)" />
+  <text x="30" y="232" font-size="13" fill="var(--text)">yalnız ikisi yön alır, dik</text>
+  <text x="30" y="250" font-size="13" fill="var(--text-muted)">ö3, ö4, ö5: yön yok</text>
+  <text x="30" y="270" font-size="13" font-weight="bold" fill="var(--text)">özellik başına 1 boyut</text>
+  <rect x="250" y="20" width="220" height="262" fill="var(--surface-muted)" />
+  <text x="260" y="42" font-size="13" font-weight="bold" fill="var(--text)">seyreklik 0,8</text>
+  <text x="260" y="60" font-size="13" fill="var(--text-muted)">özellikler örneklerin %20’sinde</text>
+  <line x1="360" y1="145" x2="360" y2="97" stroke="var(--accent)" stroke-width="2" />
+  <line x1="360" y1="145" x2="408" y2="145" stroke="var(--accent)" stroke-width="2" />
+  <line x1="360" y1="145" x2="312" y2="145" stroke="var(--accent)" stroke-width="2" />
+  <line x1="360" y1="145" x2="360" y2="193" stroke="var(--accent)" stroke-width="2" />
+  <circle cx="360" cy="145" r="3" fill="var(--text-muted)" />
+  <text x="260" y="232" font-size="13" fill="var(--text)">en önemli dördü yön alır</text>
+  <text x="260" y="250" font-size="13" fill="var(--text-muted)">ö5: yön yok</text>
+  <text x="260" y="270" font-size="13" font-weight="bold" fill="var(--text)">özellik başına 1/2 boyut</text>
+  <rect x="480" y="20" width="220" height="262" fill="var(--surface-muted)" />
+  <text x="490" y="42" font-size="13" font-weight="bold" fill="var(--text)">seyreklik 0,9</text>
+  <text x="490" y="60" font-size="13" fill="var(--text-muted)">özellikler örneklerin %10’unda</text>
+  <line x1="590" y1="145" x2="590" y2="97" stroke="var(--accent)" stroke-width="2" />
+  <text x="590" y="89" font-size="13" text-anchor="middle" fill="var(--text)">ö1</text>
+  <line x1="590" y1="145" x2="544" y2="130" stroke="var(--accent)" stroke-width="2" />
+  <text x="530" y="131" font-size="13" text-anchor="middle" fill="var(--text)">ö2</text>
+  <line x1="590" y1="145" x2="562" y2="184" stroke="var(--accent)" stroke-width="2" />
+  <text x="553" y="199" font-size="13" text-anchor="middle" fill="var(--text)">ö3</text>
+  <line x1="590" y1="145" x2="618" y2="184" stroke="var(--accent)" stroke-width="2" />
+  <text x="627" y="199" font-size="13" text-anchor="middle" fill="var(--text)">ö4</text>
+  <line x1="590" y1="145" x2="636" y2="130" stroke="var(--accent)" stroke-width="2" />
+  <text x="650" y="131" font-size="13" text-anchor="middle" fill="var(--text)">ö5</text>
+  <circle cx="590" cy="145" r="3" fill="var(--text-muted)" />
+  <text x="490" y="232" font-size="13" fill="var(--text)">beşi de yön alır, aralık 72°</text>
+  <text x="490" y="270" font-size="13" font-weight="bold" fill="var(--text)">özellik başına 2/5 boyut</text>
+  <line x1="20" y1="298" x2="700" y2="298" stroke="var(--border)" />
+  <text x="20" y="320" font-size="13" fill="var(--text)">Seyreklik: özelliğin bir örnekte sıfır olma olasılığı. Arttıkça daha çok özellik yön alır.</text>
+  <text x="20" y="340" font-size="13" fill="var(--text)">Bedel girişim: biri etkinken ötekiler de biraz okunur. Küçüğünü ReLU eşiği sıfırlar.</text>
+  <text x="20" y="360" font-size="13" fill="var(--text-muted)">Beşgen yalnız oyuncak modelde görüldü.</text>
 </svg>

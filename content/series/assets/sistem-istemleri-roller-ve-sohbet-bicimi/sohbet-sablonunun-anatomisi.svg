@@ -35,8 +35,8 @@
   <text x="704" y="174" font-size="13" text-anchor="end" fill="var(--text-muted)">üretim buradan devam eder</text>
 
   <text x="16" y="212" font-size="13" text-anchor="start" fill="var(--text-muted)">iki satır tek bir dizidir; satır kırılması yalnızca sayfaya sığması içindir</text>
-  <text x="16" y="238" font-size="13" text-anchor="start" fill="var(--text-muted)">renkli kutular özel token'lardır; sözlükte kendi satırları vardır ve eğitimde öğrenilir</text>
-  <text x="16" y="264" font-size="13" text-anchor="start" fill="var(--text-faint)">son asistan başlığı kapatılmaz; model tur sonu token'ını üretince durur</text>
+  <text x="16" y="238" font-size="13" text-anchor="start" fill="var(--text-muted)">başlık ve tur sonu işaretleri özel token'dır; rol adı sıradan bir sözcüktür</text>
+  <text x="16" y="264" font-size="13" text-anchor="start" fill="var(--text-faint)">son asistan başlığından sonrası boştur; tur sonu token'ı çıkınca program üretimi keser</text>
 
   <text x="16" y="300" font-size="13" text-anchor="start" fill="var(--text-faint)">yazımı — başlangıç: &lt;|begin_of_text|&gt;</text>
   <text x="16" y="322" font-size="13" text-anchor="start" fill="var(--text-faint)">başlık: &lt;|start_header_id|&gt;rol&lt;|end_header_id|&gt; · tur sonu: &lt;|eot_id|&gt;</text>

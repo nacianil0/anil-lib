@@ -1,46 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 470" role="img" aria-label="Dört satırlı tablo; sütunlar yöntem, nasıl bulunur, ne gerektirir ve ölçülen. Karşıt örneklerin ortalama farkı: davranışı gösteren ve göstermeyen istem çiftlerinin aktivasyon ortalamalarının farkı; birkaç yüz etiketli çift gerektirir; kavram tespitinde ortalama eğri altı alanı 0,942 ile birinci. Eğitilmiş sonda: aktivasyondan etiketi kestiren doğrusal sınıflandırıcının ağırlık vektörü; aynı etiketli veriyi gerektirir; tespitte 0,940, yönlendirmede 0,098. Etiketsiz tutarlılık: bir cümle ile olumsuzunun olasılıklarının tutarlı olmasını arayan ölçüt; etiket gerektirmez ama karşıt çift kurgusu gerektirir; 67'de yalan dedektörünün temeliydi. Seyrek sözlük parçası: 75'in otokodlayıcısındaki bir parçanın çözücü yönü; etiket gerektirmez, eğitilmiş sözlük gerektirir; sözlüğün kendi seçimiyle 0,695, etiketle seçilirse 0,917. Altta not: dört yön de aynı uzayda yaşar, ölçülen fark büyük ölçüde seçimin etiketle yapılıp yapılmadığından gelir.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 414" role="img" aria-label="Dört satırlı tablo; sütunlar yöntem, nasıl bulunur, ne gerektirir ve ölçülen. Ortalama fark: iki yığının aktivasyon ortalamaları arasındaki fark; etiketli iki yığın örnek gerekir; okuma 0,942, itme 0,239. Eğitilmiş sonda: etiketi kestiren doğrusal sınıflandırıcının katsayıları; aynı etiketli veri; okuma 0,940, itme 0,098. Etiketsiz tutarlılık: bir cümle ile olumsuzunun olasılıkları tutarlı olsun ölçütü; karşıt cümle çifti gerekir; bu karşılaştırmada ölçülmedi. Sözlük parçası: 75&#x27;in otokodlayıcısındaki bir parçanın çözücü yönü; eğitilmiş sözlük gerekir; kendi seçimiyle okuma 0,695, itme 0,165; etiketle seçilince okuma 0,917, itme 0,157. Altta not: okuma eğri altı alandır, en çok 1; itme 2 üzerinden puandır; iyi okuyan yön iyi iten yön olmayabilir.">
   <text x="20" y="28" font-size="13" font-weight="bold" fill="var(--text)">yöntem</text>
-  <text x="160" y="28" font-size="13" font-weight="bold" fill="var(--text)">nasıl bulunur</text>
-  <text x="430" y="28" font-size="13" font-weight="bold" fill="var(--text)">ne gerektirir · ölçülen</text>
+  <text x="150" y="28" font-size="13" font-weight="bold" fill="var(--text)">nasıl bulunur</text>
+  <text x="415" y="28" font-size="13" font-weight="bold" fill="var(--text)">ne gerektirir · ölçülen</text>
   <line x1="20" y1="38" x2="700" y2="38" stroke="var(--border)" />
-
-  <rect x="20" y="46" width="680" height="82" fill="var(--surface-muted)" />
-  <text x="30" y="68" font-size="13" font-weight="bold" fill="var(--text)">ortalama fark</text>
-  <text x="160" y="68" font-size="13" fill="var(--text)">davranışı gösteren ve göstermeyen</text>
-  <text x="160" y="86" font-size="13" fill="var(--text)">istem çiftlerinin aktivasyon</text>
-  <text x="160" y="104" font-size="13" fill="var(--text)">ortalamalarının farkı</text>
-  <text x="430" y="68" font-size="13" fill="var(--text)">birkaç yüz etiketli çift</text>
-  <text x="430" y="86" font-size="13" fill="var(--text)">kavram tespitinde 0,942</text>
-  <text x="430" y="104" font-size="13" fill="var(--text-muted)">ölçülen dörtlünün birincisi</text>
-
-  <rect x="20" y="136" width="680" height="82" fill="var(--bg)" stroke="var(--border)" />
-  <text x="30" y="158" font-size="13" font-weight="bold" fill="var(--text)">eğitilmiş sonda</text>
-  <text x="160" y="158" font-size="13" fill="var(--text)">aktivasyondan etiketi kestiren</text>
-  <text x="160" y="176" font-size="13" fill="var(--text)">doğrusal sınıflandırıcının</text>
-  <text x="160" y="194" font-size="13" fill="var(--text)">ağırlık vektörü</text>
-  <text x="430" y="158" font-size="13" fill="var(--text)">aynı etiketli veri</text>
-  <text x="430" y="176" font-size="13" fill="var(--text)">tespitte 0,940</text>
-  <text x="430" y="194" font-size="13" fill="var(--text-muted)">yönlendirmede 0,098</text>
-
-  <rect x="20" y="226" width="680" height="82" fill="var(--surface-muted)" />
-  <text x="30" y="248" font-size="13" font-weight="bold" fill="var(--text)">etiketsiz</text>
-  <text x="30" y="266" font-size="13" font-weight="bold" fill="var(--text)">tutarlılık</text>
-  <text x="160" y="248" font-size="13" fill="var(--text)">bir cümle ile olumsuzunun</text>
-  <text x="160" y="266" font-size="13" fill="var(--text)">olasılıkları tutarlı olsun</text>
-  <text x="160" y="284" font-size="13" fill="var(--text)">ölçütü</text>
-  <text x="430" y="248" font-size="13" fill="var(--text)">etiket yok; karşıt çift</text>
-  <text x="430" y="266" font-size="13" fill="var(--text)">kurgusu gerekir</text>
-  <text x="430" y="284" font-size="13" fill="var(--text-muted)">67'de yalan dedektörünün temeli</text>
-
-  <rect x="20" y="316" width="680" height="82" fill="var(--bg)" stroke="var(--border)" />
-  <text x="30" y="338" font-size="13" font-weight="bold" fill="var(--text)">sözlük parçası</text>
-  <text x="160" y="338" font-size="13" fill="var(--text)">75'in otokodlayıcısında bir</text>
-  <text x="160" y="356" font-size="13" fill="var(--text)">parçanın çözücü yönü</text>
-  <text x="160" y="374" font-size="13" fill="var(--text-muted)">etiketsiz eğitilir</text>
-  <text x="430" y="338" font-size="13" fill="var(--text)">eğitilmiş sözlük gerekir</text>
-  <text x="430" y="356" font-size="13" fill="var(--text)">kendi seçimiyle 0,695</text>
-  <text x="430" y="374" font-size="13" fill="var(--text-muted)">etiketle seçilirse 0,917</text>
-
-  <line x1="20" y1="418" x2="700" y2="418" stroke="var(--border)" />
-  <text x="20" y="440" font-size="13" fill="var(--text-muted)">Dört yön de aynı uzayda yaşar; ölçülen fark seçimin etiketle yapılıp yapılmadığından gelir.</text>
+  <rect x="20" y="46" width="680" height="64" fill="var(--surface-muted)" />
+  <text x="30" y="70" font-size="13" font-weight="bold" fill="var(--text)">ortalama fark</text>
+  <text x="150" y="70" font-size="13" fill="var(--text)">iki yığının aktivasyon</text>
+  <text x="150" y="88" font-size="13" fill="var(--text)">ortalamaları arasındaki fark</text>
+  <text x="415" y="70" font-size="13" fill="var(--text)">etiketli iki yığın örnek</text>
+  <text x="415" y="88" font-size="13" fill="var(--text)">okuma 0,942 · itme 0,239</text>
+  <rect x="20" y="118" width="680" height="64" fill="var(--bg)" stroke="var(--border)" />
+  <text x="30" y="142" font-size="13" font-weight="bold" fill="var(--text)">eğitilmiş sonda</text>
+  <text x="150" y="142" font-size="13" fill="var(--text)">etiketi kestiren doğrusal</text>
+  <text x="150" y="160" font-size="13" fill="var(--text)">sınıflandırıcının katsayıları</text>
+  <text x="415" y="142" font-size="13" fill="var(--text)">aynı etiketli veri</text>
+  <text x="415" y="160" font-size="13" fill="var(--text)">okuma 0,940 · itme 0,098</text>
+  <rect x="20" y="190" width="680" height="64" fill="var(--surface-muted)" />
+  <text x="30" y="214" font-size="13" font-weight="bold" fill="var(--text)">etiketsiz</text>
+  <text x="30" y="232" font-size="13" font-weight="bold" fill="var(--text)">tutarlılık</text>
+  <text x="150" y="214" font-size="13" fill="var(--text)">bir cümle ile olumsuzunun</text>
+  <text x="150" y="232" font-size="13" fill="var(--text)">olasılıkları tutarlı olsun ölçütü</text>
+  <text x="415" y="214" font-size="13" fill="var(--text)">etiket yok; karşıt cümle çifti gerekir</text>
+  <text x="415" y="232" font-size="13" fill="var(--text-muted)">bu karşılaştırmada ölçülmedi</text>
+  <rect x="20" y="262" width="680" height="82" fill="var(--bg)" stroke="var(--border)" />
+  <text x="30" y="286" font-size="13" font-weight="bold" fill="var(--text)">sözlük parçası</text>
+  <text x="150" y="286" font-size="13" fill="var(--text)">75'in otokodlayıcısındaki bir</text>
+  <text x="150" y="304" font-size="13" fill="var(--text)">parçanın çözücü yönü</text>
+  <text x="415" y="286" font-size="13" fill="var(--text)">eğitilmiş sözlük</text>
+  <text x="415" y="304" font-size="13" fill="var(--text)">kendi seçimi: okuma 0,695 · itme 0,165</text>
+  <text x="415" y="322" font-size="13" fill="var(--text)">etiketle seçim: okuma 0,917 · itme 0,157</text>
+  <line x1="20" y1="356" x2="700" y2="356" stroke="var(--border)" />
+  <text x="20" y="378" font-size="13" fill="var(--text-muted)">okuma: eğri altı alan, en çok 1 · itme: 2 üzerinden puan</text>
+  <text x="20" y="398" font-size="13" fill="var(--text-muted)">İyi okuyan yön iyi iten yön olmayabilir.</text>
 </svg>

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380" role="img" aria-label="Hata döngüsü: aynı pencere, aynı düşünce, aynı eylem ve aynı gözlem arasında dönen halka; halkadan dışarı çıkan dört ok tekrar sayacı, dış gözlem, bölüm sonu dersi ve ilerleme ölçüsü kutularına varır.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380" role="img" aria-label="Hata döngüsü: yeni bilgi almadan dönen halka ve dört çıkış. Tekrar sayacı durdurur, dış gözlem yeni bilgi getirir, bölüm sonu dersi sonraki denemeyi değiştirir, ilerleme ölçüsü takıldığını gösterir.">
   <defs>
     <marker id="ok-52-halka" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
       <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--accent)" />
@@ -9,7 +9,7 @@
   </defs>
 
   <rect x="305" y="48" width="110" height="30" rx="5" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
-  <text x="360" y="67" font-size="13" text-anchor="middle" fill="var(--text)">aynı pencere</text>
+  <text x="360" y="67" font-size="13" text-anchor="middle" fill="var(--text)">uzayan pencere</text>
   <rect x="480" y="135" width="110" height="30" rx="5" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
   <text x="535" y="154" font-size="13" text-anchor="middle" fill="var(--text)">aynı düşünce</text>
   <rect x="305" y="222" width="110" height="30" rx="5" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
@@ -25,21 +25,21 @@
 
   <rect x="16" y="16" width="200" height="52" rx="6" fill="var(--surface)" stroke="var(--cool)" />
   <text x="116" y="36" font-size="13" font-weight="bold" text-anchor="middle" fill="var(--text)">tekrar sayacı / tur sınırı</text>
-  <text x="116" y="56" font-size="13" text-anchor="middle" fill="var(--text-muted)">3+ tekrar ya da 30 eylem</text>
+  <text x="116" y="56" font-size="13" text-anchor="middle" fill="var(--text-muted)">durdurur</text>
   <rect x="504" y="16" width="200" height="52" rx="6" fill="var(--surface)" stroke="var(--cool)" />
   <text x="604" y="36" font-size="13" font-weight="bold" text-anchor="middle" fill="var(--text)">dış gözlem</text>
-  <text x="604" y="56" font-size="13" text-anchor="middle" fill="var(--text-muted)">test · yorumlayıcı · arama</text>
+  <text x="604" y="56" font-size="13" text-anchor="middle" fill="var(--text-muted)">yeni bilgi getirir</text>
   <rect x="16" y="292" width="200" height="52" rx="6" fill="var(--surface)" stroke="var(--cool)" />
   <text x="116" y="312" font-size="13" font-weight="bold" text-anchor="middle" fill="var(--text)">bölüm sonu dersi</text>
-  <text x="116" y="332" font-size="13" text-anchor="middle" fill="var(--text-muted)">başarısız izden bir cümle</text>
+  <text x="116" y="332" font-size="13" text-anchor="middle" fill="var(--text-muted)">sonraki denemeyi değiştirir</text>
   <rect x="504" y="292" width="200" height="52" rx="6" fill="var(--surface)" stroke="var(--cool)" />
   <text x="604" y="312" font-size="13" font-weight="bold" text-anchor="middle" fill="var(--text)">ilerleme ölçüsü</text>
-  <text x="604" y="332" font-size="13" text-anchor="middle" fill="var(--text-muted)">karşılanan alt hedef payı</text>
+  <text x="604" y="332" font-size="13" text-anchor="middle" fill="var(--text-muted)">takıldığını gösterir</text>
 
   <line x1="305" y1="63" x2="218" y2="48" stroke="var(--cool)" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#ok-52-cikis)" />
   <line x1="415" y1="63" x2="502" y2="48" stroke="var(--cool)" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#ok-52-cikis)" />
   <line x1="305" y1="237" x2="218" y2="312" stroke="var(--cool)" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#ok-52-cikis)" />
   <line x1="415" y1="237" x2="502" y2="312" stroke="var(--cool)" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#ok-52-cikis)" />
 
-  <text x="360" y="366" font-size="13" text-anchor="middle" fill="var(--text-muted)">Dört çıkış da modelin dışında; döngü kendi içinden çıkamaz.</text>
+  <text x="360" y="366" font-size="13" text-anchor="middle" fill="var(--text-muted)">Dünyadan yeni bilgi getiren çıkış, dış gözlemdir.</text>
 </svg>

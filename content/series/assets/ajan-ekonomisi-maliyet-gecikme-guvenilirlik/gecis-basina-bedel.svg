@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 432" role="img" aria-label="Dokuz satırlı tablo ve yatay çubuklar; sütunlar sistem ve model, görev başına dolar, çözülen görev yüzdesi, geçiş başına dolar. Satırlar geçiş başına bedele göre artan sırada: Moatless Claude 3.5 Sonnet 0,17 dolar, yüzde 26,7, 0,64 dolar; Agentless GPT-4o 0,70, 32,0, 2,19; AutoCodeRover GPT-4 0,45, 19,0, 2,37; SIMA GPT-4o 0,82, 27,7, 2,96; OpenHands Claude 3.5 Sonnet 1,14, 26,7, 4,27; tek getirmeli taban GPT-4 0,13, 2,7, 4,81; SWE-agent Claude 3.5 Sonnet 1,62, 23,0, 7,04; CodeR GPT-4 3,34, 28,3, 11,80; SWE-agent GPT-4 2,51, 18,0, 13,94. Altta geçiş başına bedelin görev başına dolar bölü çözüm oranı olduğu, denemelerin bağımsız varsayıldığı, girdilerin 55. makalenin ikinci şeklindeki tablodan geldiği ve bölmenin kendi hesabımız olduğu yazılıdır.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 432" role="img" aria-label="Dokuz satırlı tablo ve yatay çubuklar: görev başına dolar, çözülen görev yüzdesi, geçiş başına dolar. En ucuz çözümden en pahalıya: Moatless (Claude 3.5 Sonnet) 0,17, 26,7, 0,64; Agentless (GPT-4o) 0,70, 32,0, 2,19; AutoCodeRover (GPT-4) 0,45, 19,0, 2,37; SIMA (GPT-4o) 0,82, 27,7, 2,96; OpenHands (Claude 3.5 Sonnet) 1,14, 26,7, 4,27; vurgulu satır, tek getirmeli taban (GPT-4) 0,13, 2,7, 4,81; SWE-agent (Claude 3.5 Sonnet) 1,62, 23,0, 7,04; CodeR (GPT-4) 3,34, 28,3, 11,80; SWE-agent (GPT-4) 2,51, 18,0, 13,94. Notta fiyatların 2024 fiyatları olduğu ve bölmenin kendi hesabımız olduğu yazar.">
   <text x="20" y="30" font-size="13" font-weight="bold" fill="var(--text)">sistem (model)</text>
   <text x="300" y="30" font-size="13" font-weight="bold" text-anchor="end" fill="var(--text)">$/görev</text>
   <text x="362" y="30" font-size="13" font-weight="bold" text-anchor="end" fill="var(--text)">çözüm %</text>
@@ -60,8 +60,8 @@
   <text x="700" y="322" font-size="13" text-anchor="end" fill="var(--text)">13,94</text>
 
   <line x1="20" y1="340" x2="700" y2="340" stroke="var(--border)" />
-  <text x="20" y="364" font-size="13" fill="var(--text-muted)">Geçiş başına bedel = görev başına dolar ÷ çözüm oranı; denemeler bağımsız varsayılır.</text>
+  <text x="20" y="364" font-size="13" fill="var(--text-muted)">Geçiş başına bedel = görev başına dolar ÷ çözüm oranı; her görev bir kez denenmiştir.</text>
   <text x="20" y="382" font-size="13" fill="var(--text-muted)">Girdiler Xia ve arkadaşlarının tablosundan (55'teki dağılım şeması); bölme kendi hesabımız.</text>
-  <text x="20" y="400" font-size="13" fill="var(--text-muted)">Çubuk: 1 $ = 20 birim. Vurgulu satır: en ucuz koşu, en pahalı üçüncü çözüm;</text>
-  <text x="20" y="418" font-size="13" fill="var(--text-muted)">düşük çözüm oranı ucuzluğu yutuyor.</text>
+  <text x="20" y="400" font-size="13" fill="var(--text-muted)">Çubuk: 1 $ = 20 birim. Vurgulu satır: en ucuz koşu, en pahalı dördüncü çözüm.</text>
+  <text x="20" y="418" font-size="13" fill="var(--text-muted)">Modeller ve fiyatlar 2024'ün. Kaynak tabloda fiyatı yazılı dört satır daha var.</text>
 </svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 430" role="img" aria-label="Tek grafikte üç eğri; yatay eksen girdi x, dikey eksen çıktı. Üçü de x sıfırken sıfırda başlar ve x 2 olduğunda çıktı 1'de buluşur, bu yüzden üçünün de tabana göre payı 1'dir. A eğrisi, min(x, 1), 1'e çıkıp düz gider; x 2'den 2,1'e gidince çıktı değişmez. B eğrisi, x bölü 2, dümdüz yükselir; aynı adımda çıktı 0,05 artar. C eğrisi, min(2x, 3 − x), önce 2'ye çıkar sonra iner; aynı adımda çıktı 0,10 azalır.">
+  <line x1="50" y1="270" x2="525.0" y2="270" stroke="var(--border)" stroke-width="1.5" />
+  <line x1="50" y1="270" x2="50" y2="39" stroke="var(--border)" stroke-width="1.5" />
+  <line x1="430" y1="270" x2="430" y2="39" stroke="var(--border)" stroke-dasharray="4 4" />
+  <polyline points="50.0,270.0 240.0,165.0 506.0,165.0" fill="none" stroke="var(--accent)" stroke-width="3" />
+  <polyline points="50.0,270.0 506.0,144.0" fill="none" stroke="var(--text)" stroke-width="3" stroke-dasharray="9 5" />
+  <polyline points="50.0,270.0 240.0,60.0 506.0,207.0" fill="none" stroke="var(--cool)" stroke-width="3" />
+  <circle cx="430" cy="165" r="6" fill="var(--text)" />
+  <text x="50" y="292" font-size="15" text-anchor="middle" fill="var(--text-muted)">0</text>
+  <text x="240" y="292" font-size="15" text-anchor="middle" fill="var(--text-muted)">1</text>
+  <text x="430" y="292" font-size="15" text-anchor="middle" fill="var(--text-muted)">2</text>
+  <text x="40" y="170" font-size="15" text-anchor="end" fill="var(--text-muted)">1</text>
+  <text x="40" y="65" font-size="15" text-anchor="end" fill="var(--text-muted)">2</text>
+  <text x="540.0" y="292" font-size="15" text-anchor="end" fill="var(--text-muted)">girdi x</text>
+  <text x="40" y="22" font-size="15" fill="var(--text-muted)">çıktı</text>
+  <text x="167.8" y="194.9" font-size="17" font-weight="bold" text-anchor="middle" fill="var(--accent)">A</text>
+  <text x="259.0" y="236.25" font-size="17" font-weight="bold" text-anchor="middle" fill="var(--text)">B</text>
+  <text x="260.0" y="62" font-size="17" font-weight="bold" text-anchor="middle" fill="var(--cool)">C</text>
+  <text x="40" y="328" font-size="14" fill="var(--text-muted)">eğri</text>
+  <text x="250" y="328" font-size="14" fill="var(--text-muted)">tabana göre pay</text>
+  <text x="400" y="328" font-size="14" fill="var(--text-muted)">x 2 → 2,1 olunca</text>
+  <line x1="40" y1="338" x2="540" y2="338" stroke="var(--border)" />
+  <text x="40" y="362" font-size="16" font-weight="bold" fill="var(--accent)">A</text>
+  <text x="64" y="362" font-size="16" fill="var(--text)">min(x, 1)</text>
+  <text x="250" y="362" font-size="16" fill="var(--text)">1</text>
+  <text x="400" y="362" font-size="16" font-weight="bold" fill="var(--text)">0</text>
+  <text x="40" y="388" font-size="16" font-weight="bold" fill="var(--text)">B</text>
+  <text x="64" y="388" font-size="16" fill="var(--text)">x / 2</text>
+  <text x="250" y="388" font-size="16" fill="var(--text)">1</text>
+  <text x="400" y="388" font-size="16" font-weight="bold" fill="var(--text)">+0,05</text>
+  <text x="40" y="414" font-size="16" font-weight="bold" fill="var(--cool)">C</text>
+  <text x="64" y="414" font-size="16" fill="var(--text)">min(2x, 3 − x)</text>
+  <text x="250" y="414" font-size="16" fill="var(--text)">1</text>
+  <text x="400" y="414" font-size="16" font-weight="bold" fill="var(--text)">−0,10</text>
+</svg>

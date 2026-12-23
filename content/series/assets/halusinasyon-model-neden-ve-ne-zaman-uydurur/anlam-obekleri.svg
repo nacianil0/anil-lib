@@ -1,5 +1,5 @@
 <svg viewBox="0 0 720 350" xmlns="http://www.w3.org/2000/svg">
-  <text x="16" y="26" font-size="14" text-anchor="start" fill="var(--text)">Aynı soruya üretilen beş cevap</text>
+  <text x="16" y="26" font-size="14" text-anchor="start" fill="var(--text)">Aynı soruya beş cevap: "Bu dernek hangi yıl kuruldu?"</text>
 
   <text x="140" y="58" font-size="13" text-anchor="middle" fill="var(--text-muted)">dizeler</text>
   <text x="525" y="58" font-size="13" text-anchor="middle" fill="var(--text-muted)">anlam öbekleri</text>
@@ -35,5 +35,5 @@
   <text x="140" y="300" font-size="13" text-anchor="middle" fill="var(--text-faint)">beş farklı dize</text>
   <text x="525" y="310" font-size="13" text-anchor="middle" fill="var(--text-faint)">üç farklı anlam</text>
 
-  <text x="16" y="340" font-size="13" text-anchor="start" fill="var(--text-faint)">aynı anlamın farklı yazımı belirsizlik değildir; belirsizlik öbek sayısında görünür</text>
+  <text x="16" y="340" font-size="13" text-anchor="start" fill="var(--text-faint)">farklı yazım belirsizlik değildir; belirsizlik, cevapların öbeklere dağılışında görünür</text>
 </svg>

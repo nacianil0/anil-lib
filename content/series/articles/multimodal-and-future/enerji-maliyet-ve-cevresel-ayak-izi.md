@@ -5,148 +5,151 @@ slug: enerji-maliyet-ve-cevresel-ayak-izi
 category: multimodal-and-future
 level: intermediate
 reading_order: 90
-summary: "8'de GPT-3'ün eğitimi için bir enerji ve karbon sayısı vermiştik; bu makale o sayının nasıl kurulduğunu ve neden tek bir sayı olmadığını gösteriyor. İşlem sayısından karbona giden zincirin her halkasında bir varsayım var: ölçülen güç mü anma gücü mü, veri merkezi çarpanı, şebekenin karbon yoğunluğu, satın alınan enerjiye göre mi bulunduğu yere göre mi sayıldığı, imalatın sayılıp sayılmadığı. Aynı büyüklükte iki modelin biri daha çok enerji harcayıp daha az karbon salıyor. Mimari arama tahmininin 88 kat düzeltilmesi ölçüm dürüstlüğünün en iyi vakası; karşı tarafta aynı aramanın kendi bedelinin on beş katını geri kazandırdığı ölçümü duruyor. Çıkarımın payı, maliyet eşitliği ve aynı istemin iki ayrı sınırla 0,10 ile 0,24 vat-saat çıkması kapanışa taşınıyor."
+summary: "Bir eğitim koşusunun enerjisi ve karbonu nasıl hesaplanır, aynı koşu neden kat kat farklı sayılarla bildirilebilir? İşlem sayısından karbona giden zincir GPT-3 üzerinde adım adım yürünüyor, sonra aynı sorular tek bir isteme soruluyor."
 tags:
   - enerji
   - karbon
   - olcum-kosullari
   - cikarim-maliyeti
   - veri-merkezi
-content_hash: sha256:bf2eb2f10c966acf74e104f57fd569a473cbd870eacd374046024a7afaaa4163
+content_hash: sha256:280221e2f39d194e836d9afa9238173a8ff3129f6d6537c89f2581bd6a6097b3
 classification_version: 1
 classification_batch: 21
+revised_at: "2026-12-24"
+revision_note: "Aynı istemin 0,10 ve 0,24 vat-saatlik iki sonucu yalnız sınıra bağlanıyordu; bir payı bakılan makinelerden. GPT-3 zinciri düzeltildi, ABD'de toplamın 2018 sonrası artışı eklendi."
 ---
-## Vat, seride ilk kez
+## Vat ve vat-saat
 
-89\. makale boyunca üç birimle konuştuk: işlem, bayt, saniye. Dördüncüsü hepsinin altında duruyor — vat. Bir çipin yaptığı her işlem elektrik harcar; harcanan elektriğin bir karbon karşılığı vardır; ve o karşılık, elektriğin hangi şebekeden çekildiğine bağlıdır.
+8\. makalede GPT-3'ün eğitimi için iki sayı vermiştik: 1.287 megavat-saat elektrik ve 552 ton karbondioksit eşdeğeri. Aynı koşu 502 ton diye de yazılabilir, 109 ton diye de, ve bu hesapların hiçbirinde çarpma hatası olmaz. Aradaki fark, hesabı yapanın yol boyunca seçtiği girdilerden doğar.
 
-8\. makalede bu zincirin bir çıktısını zaten vermiştik: GPT-3'ün eğitimi 10.000 çipte 14,8 gün sürdü, 1.287 megavat-saat elektrik harcadı ve 552,1 ton karbondioksit eşdeğerine karşılık geldi. O sayıyı orada bir ölçek göstergesi olarak kullanmış ve tahmin olduğunu not düşmüştük. Bu makalenin işi o zinciri açmak; konu enerjinin kendisinden çok **bir enerji sayısının nasıl okunacağı**.
+Seçimleri görmek için önce iki birimi ayırmak gerekiyor. **Vat**, elektriğin ne hızla harcandığını söyler; **vat-saat**, sonunda ne kadar harcandığını. 13,8 vat çeken bir telefon bir saatte 13,8 vat-saat harcar, yarım saatte bunun yarısını. Veri merkezinde aynı çarpma kartlar üzerinden yapılır. Bir kartın bir saatlik çalışmasına kart-saati denir; kart çalışırken ortalama 330 vat çekiyorsa bir kart-saati 0,33 kilovat-saat eder. Bin kilovat-saat de bir megavat-saattir.
+
+"Karbondioksit eşdeğeri" ise tek bir gazın miktarı değildir. Metan gibi öbür sera gazları da ısıtma etkilerine göre karbondioksite çevrilip toplama eklenir.
 
 ## Bir sayının anatomisi
 
-İşlem sayısından karbona giden yol dört halkalı ve her halkada bir varsayım var.
+İşlem sayısından karbona üç çevrimle gidilir ve her birinde birinin seçtiği bir sayı vardır. GPT-3 için zinciri baştan yürüyelim. Girdiler David Patterson ve arkadaşlarının 2021'de yayımladığı, hakemli olmayan çalışmadan geliyor.
 
-Birinci halka, işlemden kart-saatine. 9\. makaledeki 6ND kestirimi toplam işlem sayısını verir; bunu kartın gerçekte ulaştığı hıza böldüğünde kart-saati çıkar. 89\. makalede gördük ki bu hız tepe hızın yarısı mertebesinde olabiliyor, dolayısıyla hangi verimin kullanıldığı sonucu ikiye katlayabilir.
+**İşlemden kart-saatine.** Eğitim 3,14×10²³ işlem tutmuş; 9\. makaledeki 6ND kestirimi de bu mertebeyi verir. Kartlar bu işte saniyede 24,6 trilyon işleme ulaşmış. Bölünce 12,8 milyar saniye, yani yaklaşık 3,55 milyon kart-saati çıkıyor. Burada seçilen sayı hızdır. Aynı kartın tepe hızı saniyede 125 trilyon işlem; GPT-3 bunun yüzde 20'sine ulaşmış, 89\. makaledeki çok iyi ayarlanmış koşu ise kendi kartının yüzde 52'sine. Tepe hızla hesap yapan, kart-saatini GPT-3'te beş kat az bulur.
 
-İkinci halka, kart-saatinden kilovat-saate. Burada iki yol var: kartın anma gücünü (üreticinin bildirdiği tasarım gücü) kullanmak ya da gerçekte çekilen gücü ölçmek. İkisi aynı değildir — aşağıda döneceğimiz BLOOM ölçümünde, modeli arayüz ardında sunan kartların ölçülen çekimi 400 vatlık anma gücünün karşısında 78 ile 171 vat arasında kalmış. Sonra veri merkezinin kendi payı: soğutma ve dağıtım için harcanan elektriği hesaba katan çarpana **PUE** (power usage effectiveness) deniyor ve aşağıda karşılaştıracağımız büyük eğitim koşularının veri merkezlerinde 1,08 ile 1,2 arasında değişiyor; ABD veri merkezlerinin 2020 ortalaması ise 1,59'du.
+Çalışma koşuyu "10.000 kart, 14,8 gün" diye de ifade ediyor, ama kart sayısı bir varsayım, gün sayısı da toplam işin ona bölümü. 1.000 kart 148 gün çalışsa kart-saati aynı olur, enerji de değişmez.
 
-Üçüncü halka, kilovat-saatten karbona. Şebekenin karbon yoğunluğu — kilovat-saat başına gram karbondioksit eşdeğeri — bölgeye ve saate göre kat kat değişir. Dahası iki ayrı muhasebe biçimi var: **bulunduğu yere göre** sayım, bölgesel şebekenin ortalama karışımını kullanır; **satın alınan enerjiye göre** sayım, kurumun aldığı karbonsuz enerji sözleşmelerini de hesaba katar. Aynı elektrik, iki yöntemle iki ayrı karbon sayısı verir.
+**Kart-saatinden kilovat-saate.** Kart başına 330 vat, ölçülmüş bir değer: kartın kendisine bellek, ağ arabirimi, fanlar ve sunucu işlemcisinden düşen pay eklenmiş. 3,55 milyon × 0,330 kilovat ≈ 1.170 megavat-saat. Ölçüm yoksa çoğu hesap üreticinin bildirdiği tasarım gücünü, yani anma gücünü alır, ve bu iki yöne de yanıltabilir. Burada kartın anma gücü 300 vat; sunucunun geri kalanını saymadığı için gerçeğin altında kalıyor. BLOOM adlı açık modelin kullanıcılara yanıt verdiği bir denemede ise 400 vatlık kartlar yalnızca 78 ile 171 vat arasında çekmiş, çünkü zamanlarının çoğunda yeni istek bekliyorlardı.
 
-Dördüncü halka, sınırın nereye çizildiği. Yalnızca eğitim koşusu mu? Başarısız denemeler ve mimari aramalar da mı? Kartların imalatı, veri merkezinin inşası, suyun tüketimi?
+Bu, bilgisayarların harcadığı elektrik. Veri merkezi ayrıca soğutma ve güç dağıtımı için harcar. Merkezin çektiği toplam elektriğin bilgisayarlara gidene oranına **PUE** (power usage effectiveness) denir. Büyük eğitim koşularının veri merkezlerinde 1,08 ile 1,2 arasında; ABD'nin 2020 ortalaması 1,59'du. GPT-3 için 1,10 alınmış: 1.170 × 1,10 ≈ **1.287 megavat-saat**.
 
-![Dört halkalı bir zincir şeması. Birinci kutu işlem sayısı: girdisi parametre ve token sayısıdır, taşıdığı varsayım kartın gerçekte ulaştığı verimdir ve tepe hızın yarısı mertebesinde olabilir. İkinci kutu kart-saati: taşıdığı varsayım gücün ölçülmüş mü yoksa anma değeri mi alındığıdır; bir ölçümde 400 vatlık anma gücüne karşılık gerçek çekim 78 ile 171 vat arasında kalmıştır. Üçüncü kutu kilovat-saat: taşıdığı varsayımlar veri merkezi çarpanının 1,08 ile 1,2 arasında olması ve boşta geçen sürenin sayılıp sayılmadığıdır. Dördüncü kutu karbon: taşıdığı varsayımlar şebekenin karbon yoğunluğu, satın alınan enerjiye göre mi bulunduğu yere göre mi sayıldığı ve imalatın sınıra dâhil olup olmadığıdır. En altta bir kayıt: aynı eğitim koşusu için bildirilen sayı, bu dört halkadaki seçimlere göre kat kat değişebilir; bu yüzden bir enerji sayısı, hangi seçimlerle üretildiği söylenmeden karşılaştırılamaz.](assets/bir-enerji-sayisinin-zinciri.svg "Şekil 1 — Dört halka, dört varsayım")
+**Kilovat-saatten karbona.** Şebekenin karbon yoğunluğu, bir kilovat-saat üretilirken salınan gram karbondioksit eşdeğeridir. Kömür ağırlıklı bir şebekede yüksek, hidroelektrik ya da nükleer ağırlıklı birinde düşüktür. Hesapta 429 gram kullanılmış: 1.287.000 × 0,429 kilogram ≈ **552 ton**. Bu 429, koşunun yapıldığı yerin değeri değil. Yer bilinmediği için ABD ortalaması alınmış; aynı çalışmadaki Google koşularında bölge değeri 201 ile 545 gram arasında değişiyor.
 
-Şekil 1 zinciri ve her halkanın taşıdığı varsayımı gösteriyor. Zinciri bir kez uçtan uca yürüyelim; girdilerin hepsi 8\. makalede verdiğimiz aynı çalışmadan geliyor ve sonuç oradaki sayının ta kendisi.
+Yer bilinse de bir seçim kalır. **Bulunduğu yere göre** sayım, bölgesel şebekenin ortalama karışımını kullanır. **Satın alınan enerjiye göre** sayım, kurumun sözleşmeyle aldığı karbonsuz elektriği düşer. Google'ın 2024 değerleri ilkinde kilovat-saat başına 345, ikincisinde 94 gram. Aynı elektrik, iki sayım, 3,7 kat fark.
 
-Koşu 10.000 karttan oluşan bir kümede 14,8 gün sürmüş. Aynı çalışma kart başına **ölçülmüş** ortalama sistem gücünü 330 vat — kartın kendisine bellek, ağ arabirimi, fanlar ve sunucu işlemcisinden düşen payın eklenmiş hâli — kart başına ölçülmüş hızı ise saniyede 24,6 trilyon işlem olarak veriyor. İki hesabı ayrı ayrı yapalım.
+Üç çevrimi birden kesen bir karar daha var: **sınır**, Şekil 1'deki kesikli çerçeve. Yalnızca son eğitim koşusu mu sayılıyor, başarısız denemeler de mi? Kartların boşta açık durduğu saatler? Kartların imalatı, veri merkezinin inşası, su?
 
-Enerji: 10.000 × 0,330 kilovat × 355,2 saat = 1.172 megavat-saat. Bu, kartların çektiği elektrik. Veri merkezinin kendi payı için 1,10'luk çarpanla çarpalım: 1.172 × 1,10 ≈ **1.290 megavat-saat** — çalışmanın bildirdiği 1.287'yle yuvarlama farkı kadar örtüşüyor.
+![Kesikli bir çerçevenin içinde soldan sağa dört kutu ve aralarında üç ok. Kutularda GPT-3 eğitiminin değerleri var: 3,14 çarpı 10 üzeri 23 işlem, 3,55 milyon kart-saat, 1.287 megavat-saat, 552 ton karbon. Birinci ok hıza böler; seçim, ulaşılan 24,6 trilyon ile 125 trilyonluk tepe hız arasındadır. İkinci ok güç ve PUE ile çarpar; seçim, ölçülen 330 vat ile 300 vatlık anma gücü arasındadır, veri merkezi payı 1,10'dur. Üçüncü ok şebekenin yoğunluğuyla çarpar; 429 gram varsayılan ABD ortalamasıdır, sayım yerel ya da satın alınan enerjiye göre olabilir. Çerçevenin altında sınır sorusu yazar: boşta süre, denemeler ve imalat sayılıyor mu?](assets/bir-enerji-sayisinin-zinciri.svg "Şekil 1 — Üç çevrim, her birinde bir seçim")
 
-İşlem: 10.000 × 24,6×10¹² × (14,8 × 86.400 saniye) ≈ **3,14×10²³ işlem** — 8\. makalenin tablosundaki değerin aynısı.
+Her seferinde tek bir girdiyi değiştirince aynı eğitim dört ayrı sayı veriyor. İlk satır kaynağın, öbürleri bizim hesabımız:
 
-Karbon: koşunun yapıldığı bölgenin şebekesi kilovat-saat başına 429 gram; 1.287.000 kilovat-saat × 0,429 kilogram ≈ **552 ton**.
+| Değişen girdi | Megavat-saat | Ton |
+| --- | --- | --- |
+| Kaynağın seçimleri | 1.287 | 552 |
+| Veri merkezinin payı sayılmıyor | 1.170 | 502 |
+| Ulaşılan hız yerine tepe hız | 253 | 109 |
+| Şebeke 429 değil 57 gram | 1.287 | 73 |
 
-Üç sayının da nereden geldiğini artık biliyoruz — ve daha önemlisi, hangi girdiyi değiştirirsek hangisinin oynayacağını. Sistemin ölçülen gücü yerine yalnızca kartın 300 vatlık anma gücü kullanılsaydı enerji yüzde dokuz düşük çıkardı — burada anma gücü gerçeğin altında kalıyor, çünkü sunucunun geri kalanını saymıyor; BLOOM'un çıkarım ölçümünde ise tersine, üstündeydi; şebeke 57 gramlık olsaydı karbon yedide birine inerdi; kartların imalatı sınıra girseydi toplam yükselirdi. Aynı koşu, aynı model, dört ayrı sayı.
+İlk iki satır yazılarda gerçekten yan yana duruyor: GPT-3 için kimi yerde 552, kimi yerde 502 ton okursun, ve fark yalnızca veri merkezinin payıdır. Üçüncü satırda çarpma doğru, girdi yanlış: kartlar o hızda çalışmadı. Dördüncüsünde değişen şey sayım değil, koşunun yapıldığı yer. Kartların imalatı da sayılsaydı dört sayı birden büyürdü; kaynak bunun için bir değer vermiyor.
 
 ## Enerji ile karbon aynı eğri değil
 
-Sasha Luccioni, Sylvain Viguier ve Anne-Laure Ligozat'ın JMLR'de 2023'te yayımladığı çalışma, 176 milyar parametreli açık bir modelin eğitim ayak izini kaynaktan ölçüyor ve benzer boyuttaki modellerle karşılaştırıyor. Tablodaki iki satır tek başına öğretici.
+57 gramlık şebeke uydurma bir örnek değil. 176 milyar parametreli BLOOM Fransa'da, bu yoğunluktaki bir şebekede eğitildi. Sasha Luccioni, Sylvain Viguier ve Anne-Laure Ligozat'ın JMLR'de 2023'te yayımladığı çalışma, modelin 433 megavat-saat harcadığını ve 25 ton saldığını hesaplıyor. Benzer boyuttaki bir başka açık model, OPT, yaklaşık 324 megavat-saat harcamış; kendi raporuna göre 75 ton salmış. Yani **daha az enerji harcayan model üç kat karbon salmış**. Sebep, OPT'nin kilovat-saat başına 231 gramlık şebekesi.
 
-Bu model 433 megavat-saat harcamış ve 25 ton karbondioksit eşdeğeri salmış. Benzer boyuttaki başka bir açık model 324 megavat-saat harcamış ve 70 ton salmış. Yani **daha az enerji harcayan model, iki buçuk kattan fazla karbon salmış**. Sebep tek bir sayıda: birincinin çalıştığı şebekenin karbon yoğunluğu kilovat-saat başına 57 gram, ikincininki 231 gram.
+433 de 324 de sayaçtan okunmuş değil. BLOOM'da güç koşu sırasında izlenemediği için kart-saati 400 vatlık anma gücüyle çarpılmış; OPT'nin enerjisini de aynı araştırmacılar, modelin raporundaki verilerden çıkarsamış. Karşılaştırma bu kabalığa rağmen ayakta kalıyor, çünkü şebekeler arasında dört kat, enerjiler arasında yalnızca 1,3 kat fark var.
 
-Aynı tablo, yukarıda yürüdüğümüz zincirin bir halkasını da gösteriyor. GPT-3 için 552 değil **502 ton** yazıyor ve yanındaki sütunda, veri merkezi çarpanıyla çarpılmış hâli olarak 552'yi veriyor. 502, kartların çektiği 1.172 megavat-saatin 0,429 kilogramla çarpımına denk düşüyor; 552 ise 1,10'luk çarpan eklendikten sonraki değer — bu eşleştirme bizim hesabımız, tablo yolu yazmıyor. Aynı koşu, aynı kaynaklardan, iki sayı: fark yalnızca ikinci halkanın sayılıp sayılmadığında.
+Bir laboratuvar modelini daha temiz bir şebekede eğitip karbonunu beşte birine indirirse model daha verimli olmaz; harcanan enerji aynı kalmış olabilir. İkisi de gerçek bir azaltmadır ama farklı genellenir. Verimlilik kazancı modelle birlikte her yere taşınır, konum kazancı o şebekede kalır.
 
-Aynı çalışma dördüncü halkayı da açıyor: yalnızca elektrik sayıldığında 24,7 ton olan rakam, kartların imalatından veri merkezinin işletimine kadar bütün süreçler dâhil edildiğinde **50,5 tona** çıkıyor. Tek bir eğitim koşusu, iki sınırla iki katı fark ediyor.
-
-> **Kendini yokla:** Bir laboratuvar modelini daha temiz bir şebekede eğiterek karbon ayak izini beşte birine indirdi. Bu, modelin daha verimli hâle geldiği anlamına gelir mi?
-
-Hayır; harcanan enerji aynı kalmış olabilir. Karbon, enerji ile şebekenin yoğunluğunun çarpımıdır ve ikinci çarpanı değiştirmek verimlilik değil, konum kararıdır. İkisi de gerçek bir azaltmadır, fakat farklı şeylerdir ve farklı biçimde genellenir: verimlilik kazancı her yerde geçerlidir, konum kazancı yalnızca o şebekede.
+Aynı çalışma sınırın etkisini de kalem kalem gösteriyor. 25 ton (tam değeriyle 24,7) yalnızca kartların eğitirken harcadığı elektrikti. Kümeyi açık tutan, ağa, depolamaya ve soğutmaya giden elektrik 14,6 ton daha ekliyor; elektriğin tamamı 39,3 ton. Donanımın imalatından düşen pay 11,2 ton. Toplam **50,5 ton**: aynı koşu, ilk sayının iki katı, ve eklenenin yarıdan fazlası yine elektrik.
 
 ## Aynı koşunun iki sayısı
 
-Alanın bu konudaki en öğretici vakası, tek bir rakamın iki kez ölçülmesi.
+Yanlış seçilmiş bir girdinin ne kadar büyük bir sapma doğurabileceğini bir vaka gösteriyor. Aynı işin karbonu önce dışarıdan tahmin edildi, sonra kayıtlarından hesaplandı.
 
-Emma Strubell, Ananya Ganesh ve Andrew McCallum'un ACL 2019'da sunduğu çalışma, dil işleme modellerinin eğitim maliyetini gündeme sokan iş oldu. Tablolarına göre bir Transformer modelinin eğitimi 192 pound karbondioksit eşdeğeri, **mimari arama** ile birlikte eğitilen aynı ailedeki model ise 626.155 pound — aynı tablodaki "bir otomobilin yakıtıyla birlikte ömür boyu salımı" değeri 126.000 pound.
+İş, bir **mimari arama**ydı: modelin düzenini elle tasarlamak yerine binlerce aday düzeni kısa denemelerle eğitip en iyisini seçmek. Emma Strubell, Ananya Ganesh ve Andrew McCallum ACL 2019'da böyle bir aramanın 284 ton saldığını tahmin etti. Aynı tabloda bir otomobilin yakıtıyla birlikte ömür boyu salımı 57 tondu. Beş otomobillik bu karşılaştırma başka makalelerde de yinelendi.
 
-David Patterson ve arkadaşlarının 2021'de yayımladığı — hakemli olmayan — çalışma bu ikinci sayıyı yeniden hesapladı ve ortalama bir kuruluş için **18,7 kat**, enerji açısından verimli bir kuruluş için **88 kat** yüksek olduğunu buldu. Hata kötü niyetten değil, görünmeyen bir yordamdan kaynaklanıyordu: mimari arama küçük bir **vekil görev** üzerinde yapılmış, bulunan model sonradan tam boyuta ölçeklenmişti. Dışarıdan bakan biri, aramanın tam boyutlu görevlerle yapıldığını varsaymıştı. Yazarların ilk önerisi de buradan çıkıyor: hesap ağırlıklı projelerde enerji ve karbon **ölçülmeli ve bildirilmeli**; başkasının geriye dönük tahminine bırakılmamalı.
+Patterson ve arkadaşlarının 2021 çalışması aramayı kendi kayıtlarından yeniden hesapladı ve sayıyı iki adımda indirdi. Denemeler ucuz olsun diye küçültülmüş bir **vekil görev** üzerinde yapılmış, yalnızca bulunan düzen tam boyuta büyütülmüştü. Bunu bilmeyen biri bütün denemeleri tam boy sayar. Bu düzeltme 18,7 katı açıklıyor ve 15,2 ton bırakıyor. Kalan 4,7 kat zincirin öbür halkalarından: tahmin eski bir kart ve ortalama bir veri merkezi varsaymıştı, arama ise daha verimli bir çipte ve daha verimli bir merkezde koşmuştu. Sonuç **3,2 ton**, ilk tahminin 88'de biri. Yazarların önerisi buradan çıkıyor: enerji ve karbon, işi yapanlarca ölçülüp bildirilmeli, başkasının geriye dönük tahminine bırakılmamalı.
 
-İkinci düzeltme kavramsal. Mimari arama model başına bir kez değil, **alan ve arama uzayı ikilisi başına** bir kez yapılır; bulunan mimari sonra defalarca kullanılır. Aynı çalışmanın ölçümü bunu somutlaştırıyor: aramayla bulunan mimari yüzde 37 daha az parametre taşıyor, aynı doğruluğa yüzde 25 daha az enerjiyle ulaşıyor ve tek bir sonraki modelin eğitiminde 48,5 ton tasarruf sağlıyor — aramanın kendi enerji maliyetinin yaklaşık on beş katı.
+Bir de neyin bedeli olduğu sorusu var. Mimari arama her modelde yinelenmez; aynı iş için bir kez yapılır, bulunan düzen defalarca kullanılır. Bunu gözden kaçıran bazı makaleler 284 tonu, bulunan modelin bir kez eğitilmesinin bedeli sandı. Oysa o eğitim 2,4 kilogram salıyordu; yanılgı 120.000 kat. Hesabın öbür tarafında ise kazanç var: aynı düzen tek bir büyük modelin eğitiminde 48,5 ton tasarruf sağlamış, yani aramanın 3,2 tonluk bedelinin on beş katını.
 
-İki tarafı da tutmak gerekiyor. Birinci çalışma alanın gözünü açtı ve ölçüm kültürünü başlattı; ikincisi o ilk sayının ölçüsünü düzeltti. Ölçüm kültürü bu iki çalışmanın arasında kuruldu.
-
-Aynı ekibin IEEE Computer'da 2022'de yayımladığı — bu kez hakemli — çalışma, azaltmanın nerelerden geldiğini dört başlıkta topluyor ve her birinin çarpanını veriyor: verimli mimari seçimi hesabı 5–10 kat, bu iş için tasarlanmış çip vat başına başarımı 2–5 kat, bulut veri merkezinde çalışmak enerjiyi 1,4–2 kat, temiz şebekeli bir bölge seçmek karbonu 5–10 kat düşürüyor. Dördü birlikte, aynı kaliteyi koruyarak dört yılda enerjiyi 83, karbonu **747 kat** azaltmış. Aynı çalışmanın bir kaydı daha var ve ölçüm kültürünü doğrudan ilgilendiriyor: bildirmeyen çalışmalar için yapılan dışarıdan tahminler gerçek değerlerden 100 ile 100.000 kat sapabiliyor. 85\. makaledeki seyrek modelin enerji üçlüsü bu tablonun birinci satırının bir örneğiydi; 89\. makaledeki özel çip ikinci satırının.
+Aynı ekibin IEEE Computer'da 2022'de yayımladığı, bu kez hakemli çalışma azaltmanın nerelerden geldiğini ayırıyor. Verimli bir mimari yapılacak hesabı 5–10 kat, bu iş için tasarlanmış çip aynı hesabın enerjisini 2–5 kat, verimli bir bulut veri merkezi enerjiyi 1,4–2 kat, temiz bir şebeke karbonu 5–10 kat azaltabiliyor. Yazarların kurduğu örnekte, 2017'nin modeli ve kartı 2021'in modeli, çipi ve temiz bir bölgeyle değiştirildiğinde enerji 83, karbon 747 kat düşüyor. Aradaki dokuz kat, taşınmayan parçadır: şebeke.
 
 ## Çıkarımın payı
 
-Eğitim bir kez olur, çıkarım her gün olur. Peki ne zaman eşitlenirler?
+Bir modelin son eğitimi bir kez yapılır, çıkarımın bedeli her istekte yeniden ödenir. Google'ın 2022 tarihli bir çalışması, şirketin makine öğrenmesine harcadığı enerjinin yüzde 60'ını çıkarıma yazıyor. Tek bir model için soru şöyle kurulur: çıkarımın enerjisi eğitiminkine ne zaman yetişir?
 
-Luccioni'nin Yacine Jernite ve Emma Strubell ile birlikte FAccT 2024'te sunduğu çalışma bu soruyu iki adımda cevaplıyor. Önce on ayrı görevde, bin çıkarım için harcanan ortalama enerjiyi ölçüyor. Sınıflandırma görevleri en altta: metin sınıflandırma 0,002, görüntü sınıflandırma 0,007 kilovat-saat. Üretken metin görevleri bir büyüklük mertebesi yukarıda: metin üretimi 0,047, özetleme 0,049. En üstte görüntü üretimi: **2,907**. En düşük ile en yüksek arasındaki oran 1.450'yi aşıyor.
+Bunun için önce bir isteğin bedelini bilmek gerekir. Luccioni'nin Yacine Jernite ve Emma Strubell ile FAccT 2024'te sunduğu çalışma, on ayrı görevde bin çıkarımın ortalama enerjisini ölçüyor. Metin sınıflandırma 0,002, görüntü sınıflandırma 0,007 kilovat-saat. Metin üretimi bir büyüklük mertebesi yukarıda, 0,047. En üstte görüntü üretimi: **2,907**, en düşüğün 1.450 katından fazla. Ölçek olarak bir telefonu tam şarj etmek 0,022 kilovat-saat. En verimli metin üreten model bin çıkarımda bir şarjın yüzde 9'unu, en verimsiz görüntü üreten model 522 şarjı, yani görüntü başına yaklaşık yarım şarjı harcıyor.
 
-Karşılaştırma ölçüsü olarak bir telefonu tam şarj etmenin 0,022 kilovat-saat olduğunu veriyorlar. Bu ölçekle: en verimli metin üreten model bin çıkarımda bir telefon şarjının yüzde 9'unu harcıyor; en verimsiz görüntü üreten model 522 şarjı, yani üretilen görüntü başına yaklaşık yarım şarj.
+Eşitlik noktası bu iki enerjinin bölümüdür. Aynı çalışmadaki 7 milyar parametreli modelin eğitimi ve ince ayarı 59.257 kilovat-saat, bir çıkarımı 0,0001 kilovat-saat tutmuş: 59.257 ÷ 0,0001 ≈ 593 milyon çıkarım. Ailenin en küçüğünde sonuç 205 milyon; Şekil 2 dördünü de veriyor. Yazarlar bunu günde on milyon sorguyla zamana çeviriyor; küçük model üç haftada, büyüğü iki ayda eşitlenir.
 
-Sonra eşitlik noktasını hesaplıyorlar: bir modelin eğitim ve ince ayar enerjisine ulaşmak için kaç çıkarım gerekir? Aynı ailedeki dört model için sayılar 205 milyon ile 593 milyon çıkarım arasında. Bu sayıyı zamana çevirmek için talebi bilmek gerekir ve kaynak onu vermiyor; varsayımı açıkça koyarak kendi kaba hesabımızı yapalım: günde on milyon istek alan bir hizmette 205 milyon çıkarım yaklaşık üç haftada, 593 milyon yaklaşık iki ayda dolar. Talep on kat düşükse süreler de on kat uzar.
+![İki bölmeli tablo. Üstte bin çıkarım için ortalama enerji, kilovat-saat: metin sınıflandırma 0,002, görüntü sınıflandırma 0,007, metin üretimi 0,047, görüntü üretimi 2,907. Ölçek olarak bir telefonu tam şarj etmek 0,022; on görevin en düşüğü ile en yükseği arasında 1.450 kattan fazla fark var. Altta aynı ailedeki dört modelde çıkarım enerjisinin eğitim ve ince ayar enerjisine yetiştiği sayı: 560 milyon parametrede 205 milyon çıkarım, 1 milyarda 292 milyon, 3 milyarda 396 milyon, 7 milyarda 593 milyon. En altta koşul: cevaplar on token'lık, istekler yığınlanmadan tek tek işlenmiş; başka koşulda sayı değişir.](assets/cikarimin-payi.svg "Şekil 2 — Ne zaman eşitleniyorlar")
 
-![İki bölmeli şekil. Üst bölmede bin çıkarım için harcanan ortalama enerji, kilovat-saat cinsinden, dört görev için: metin sınıflandırma 0,002, görüntü sınıflandırma 0,007, metin üretimi 0,047, görüntü üretimi 2,907. Ölçek için bir telefonu tam şarj etmek 0,022 kilovat-saat; incelenen on görevin en düşüğü ile en yükseği arasındaki oran 1.450'yi aşıyor. Alt bölmede aynı model ailesindeki dört boyut için maliyet eşitliği, yani çıkarım enerjisinin eğitim ve ince ayar enerjisine ulaşması için gereken çıkarım sayısı: 560 milyonluk modelde 205 milyon, 1 milyarlıkta 292 milyon, 3 milyarlıkta 396 milyon, 7 milyarlıkta 593 milyon çıkarım. En altta bir kayıt: sayılar tek bir çalışmanın ölçtüğü modellere aittir ve donanıma, yığınlamaya ve bölgeye göre değişir.](assets/cikarimin-payi.svg "Şekil 2 — Ne zaman eşitleniyorlar")
+Bu yüz milyonlar genel bir kural değil. Cevaplar yalnızca on token uzunluğundaydı ve istekler yığınlanmadan, tek tek işlenmişti. Uzun cevap istek başına enerjiyi büyütüp noktayı öne çeker, yığınlama küçültüp geriye atar. Taşınan şey bölmenin kendisi.
 
-Şekil 2 iki bölmeyi bir arada veriyor: üstte görev başına enerjinin dağılımı, altta maliyet eşitliği. Bir sayı daha var ve 26 ile 28\. makalelerdeki bütün servis mühendisliğinin gerekçesini yeniden yazıyor. Yukarıda andığımız BLOOM ölçümünde, modeli arayüz ardında hazır tutan makine, on dakikalık bir aralıkta **neredeyse hiç istek gelmezken bile** yaklaşık 0,28 kilovat-saat harcıyordu; toplam enerjinin yaklaşık dörtte üçü, modeli bellekte tutmaya gidiyordu. Yığınlama ve çizelgeleme yalnızca hız için değil, bu boşta yanan enerjiyi işe çevirmek için de var.
+İstek hiç gelmediğinde de sayaç durmaz. Yukarıdaki BLOOM denemesinde modeli hazır tutan makine, **neredeyse hiç istek gelmeyen** on dakikada bile 0,28 kilovat-saat harcadı; bütün denemenin enerjisinin yaklaşık dörtte üçü modeli bellekte hazır tutmaya gitti. 28\. makaledeki yığınlama ve çizelgeleme bu yüzden yalnızca hız meselesi değildir: aynı boşta harcama daha çok isteğe bölünür.
 
 ## Aynı istem, iki sınır
 
-Şimdi bu makalenin merkezindeki ölçüme geldik.
+Google'ın 2025'te yayımladığı, kendi altyapısına dair ve hakemli olmayan teknik rapor, Gemini uygulamasının ortanca metin istemini gerçek kullanımda ölçüyor ve sonucu iki ayrı yordamla iki kez veriyor.
 
-Google'ın 2025'te yayımladığı — hakemli olmayan, kendi altyapısına dair — teknik rapor, bir yapay zekâ asistanının ortanca metin isteminin enerji, karbon ve su ayak izini üretim ortamında ölçüyor. İlginç olan sonucun kendisi değil, iki ayrı sınırla iki kez verilmesi.
+**Dar** yordam, rapora göre yayımlanmış ölçümlerin çoğuna benziyor: yalnızca hızlandırıcının çalışırken çektiği gücü sayıyor ve en verimli yüzde 10'luk veri merkezi dilimine bakıyor. İstem başına 0,10 vat-saat buluyor. **Geniş** yordam bütün filonun ortalamasını alıyor; hızlandırıcıya iş hazırlayan ana işlemciyi ve belleği, arızaya ve ani talebe karşı boşta bekletilen makineleri, veri merkezinin payını da ekliyor. 0,24 vat-saat buluyor.
 
-**Dar sınır** — literatürdeki çoğu ölçümün yaptığı gibi yalnızca hızlandırıcının etkin gücünü sayan ve en verimli veri merkezlerinden örnekleyen yordam — istem başına 0,10 vat-saat veriyor. **Geniş sınır** — bütün filodan örnekleyen, ana işlemciyi ve belleği, güvenilirlik için boşta bekletilen makineleri ve veri merkezi giderini de sayan yordam — 0,24 vat-saat. Aynı istem, aynı model, aynı ay: 2,4 kat fark, tamamen ölçümün sınırından.
+![Üç sütunlu tablo: kalem, dar yordam, geniş yordam; birim istem başına vat-saat. Bakılan makineler satırında dar yordamda en verimli yüzde 10, genişte bütün filo yazar. Hızlandırıcı 0,10 ve 0,14; ana işlemci ve bellek 0,04 ve 0,06; boşta bekletilen makineler 0,02 ve 0,02; veri merkezi payı 0,01 ve 0,02. Dar yordamda son üç kalem yıldızlıdır: ölçülmüş ama toplama katılmamıştır. Toplam darda 0,10, genişte 0,24. Altta farkın iki parçası yazar: hızlandırıcı satırındaki 1,4 kat hangi makinelere bakıldığından, kalan 1,7 kat hangi kalemlerin sayıldığından gelir.](assets/ayni-istem-iki-sinir.svg "Şekil 3 — Aynı istemin iki toplamı")
 
-![İki sütunlu tablo; sütunlar aynı istemin dar ve geniş ölçüm sınırıyla verilmiş değerleri. Hızlandırıcının etkin gücü satırında dar sınırda 0,10, geniş sınırda 0,14 vat-saat. Ana işlemci ve bellek satırında 0,04 ve 0,06. Boşta bekletilen makineler satırında 0,02 ve 0,02. Veri merkezi gideri satırında 0,01 ve 0,02; dar sınırda bu üç kalem ölçülüyor fakat toplama katılmıyor ve yıldızla işaretli. Toplam satırında dar sınır yalnızca hızlandırıcıyı saydığı için 0,10, geniş sınır hepsini saydığı için 0,24 vat-saat. Altta aynı iki sınırla karbon 0,02 ve 0,03 gram karbondioksit eşdeğeri, su 0,12 ve 0,26 mililitre. En altta bir kayıt: aradaki 2,4 katlık fark modelden değil, sınırın nereye çizildiğinden geliyor; ve kamuya açık öbür tahminler istem başına 0,3 vat-saatten 7 vat-saate kadar uzanıyor.](assets/ayni-istem-iki-sinir.svg "Şekil 3 — Fark modelde değil, sınırda")
+Şekil 3'teki iki toplam arasında 2,4 kat var ve bu farkın iki ayrı kaynağı var. Hızlandırıcı satırı iki yordamda da aynı kalemi sayıyor, yine de 0,10'a karşı 0,14: bu 1,4 kat, hangi makinelere bakıldığından geliyor. Kalan 1,7 kat (0,24 ÷ 0,14) hangi kalemlerin sayıldığından. İki ölçümün aynı kalemleri sayması demek ki yetmiyor; aynı türden makinelere de bakmış olmaları gerek. Geniş yordamın da bir sınırı var. Modelin eğitimi, dış ağ ve senin cihazın onun dışında.
 
-Şekil 3 kalemleri tek tek veriyor. Karbon ve su için de aynı ikilik geçerli: 0,02'ye karşı 0,03 gram karbondioksit eşdeğeri, 0,12'ye karşı 0,26 mililitre su. Rapor ayrıca on iki ayda aynı istemin enerjisinin 33, karbonunun 44 kat düştüğünü bildiriyor.
+"Ortanca" sözcüğü de bir seçim. İstemlerin yarısının altında kaldığı değerdir; az sayıdaki çok ağır istem ortalamayı bunun üstüne çeker. Bu yüzden 0,24'ü günlük istem sayısıyla çarpmak toplamı olduğundan küçük gösterir.
 
-Aynı raporun ilişkili çalışmalar bölümü, karşılaştırmanın neden bu kadar zor olduğunu gösteriyor: kamuya açık tahminler istem başına yaklaşık 0,3 vat-saatten 7 vat-saate kadar uzanıyor ve bunların bir kısmı hangi sınırla ölçüldüğünü hiç söylemiyor. Bir sayının hangi bileşenleri içerdiği söylenmediğinde, iki sayı arasındaki fark modelden mi yöntemden mi geliyor bilinemez.
+Rapora göre ortanca istemin enerjisi on iki ayda 33 kat düşmüş; yaklaşık 23 katı model ve yazılım iyileştirmelerinden, 1,4 katı makinelerin daha dolu çalışmasından. Karbon ise 44 kat düşmüş. Rapor fazlasını elektriğin temizleşmesine, bunu da iki nedene birlikte bağlıyor: satın alınan karbonsuz elektrik ve işin hangi merkezlerde çalıştırıldığı. İstem başına verdiği 0,03 gram da satın alınan enerjiye göre sayılmış.
 
-Üçüncü bir kaynak da aynı sorunu taşıyor: su. Veri merkezleri soğutma için su tüketir ve elektrik üretiminin kendisi de tüketir. Yukarıdaki rapor istem başına 0,26 mililitre veriyor — beş damla — ve bunun daha önceki tahminlerden büyüklük mertebeleriyle düşük olduğunu söylüyor; alandaki bir başka çalışma benzer bir istem için 10 ile 50 mililitre arasında bir aralık vermişti. Fark yine yöntemde: hangi soğutma döngüsü, giren su mu yoksa girenden çıkan çıkarılarak bulunan tüketim mi, elektrik üretiminin payı sayılıyor mu. Suyun enerjiden bir farkı daha var ve karşılaştırmayı zorlaştırıyor: su yerel bir kaynaktır. Bir kilovat-saat her yerde bir kilovat-saattir; bir litre su, kurak bir bölgede başka bir şeydir.
+Su da aynı sorunu taşıyor. Rapor istem başına 0,26 mililitre veriyor, beş damla kadar. Pengfei Li ve arkadaşları ise GPT-3'ün 150–300 kelimelik bir cevabı için, yere ve zamana göre 10 ile 50 mililitre hesaplamıştı; ABD ortalaması 16,9. Aradaki 65 katı iki çarpana ayırabiliyoruz (kendi hesabımız). Yaklaşık 17 katı istek başına varsayılan enerjiden geliyor: 4 vat-saate karşı 0,24. Kalan yaklaşık 4 kat, kilovat-saat başına sayılan sudan. Li ve arkadaşları santralde elektrik üretilirken harcanan suyu da katıyor, 16,9 mililitrenin 14,7'si bu; Google yalnızca veri merkezindeki suyu sayıyor. Suyu karşılaştırmak bir nedenle daha da zor: su yerel bir kaynaktır. Bir kilovat-saat her yerde bir kilovat-saattir; bir litre su, kurak bir bölgede başka bir şeydir.
 
 ## Birim düşerken toplam yükselebilir
 
-Son bir ayrım kalıyor ve iki tarafı da ölçülmüş.
+İstem başına enerji 33 kat düştüyse veri merkezleri daha az elektrik mi harcıyor? Toplam, birim enerji ile iş sayısının çarpımıdır; hangisinin daha hızlı değiştiğine bakmak gerekir.
 
-Eric Masanet ve arkadaşlarının Science'ta 2020'de yayımladığı çalışma, küresel veri merkezi enerjisini yeniden hesapladı. Bulguları şu: 2010'dan 2018'e hesap örneği sayısı **yüzde 550** artarken, veri merkezlerinin toplam enerji tüketimi yalnızca **yüzde 6** artmış ve 205 teravat-saatte, yani küresel elektrik tüketiminin yaklaşık yüzde 1'inde kalmıştı. Sekiz yıl boyunca verimlilik kazançları, talebin altı buçuk katına çıkmasını neredeyse tamamen soğurmuştu.
+Eric Masanet ve arkadaşlarının Science'ta 2020'de yayımladığı çalışma bu çarpımı dünya için hesapladı. 2010'dan 2018'e veri merkezlerinde çalışan iş yükü sayısı yüzde 550 artmış, yani 6,5 katına çıkmış. Toplam enerji ise yalnızca yüzde 6 artıp 205 teravat-saatte, küresel elektrik tüketiminin yaklaşık yüzde 1'inde kalmış. İkisini bölünce iş başına enerjinin 6,2'de birine indiği çıkıyor. Verimlilik talebe neredeyse yetişmiş, tam yetişemediği için toplam biraz büyümüş.
 
-Bu, iyimserlik için iyi bir kanıt — ve aynı zamanda kolayca yanlış genelleştirilen bir kanıt. Ölçüm 2018'de bitiyor; bugünkü yapay zekâ altyapısının kurulmasından önce. Ve mekanizma dikkatle okunmalı: birim başına enerjinin düşmesi toplamın düşeceği anlamına gelmez, yalnızca toplamın talebin büyüme hızından yavaş büyüyebileceği anlamına gelir. Birim ucuzladıkça talep de artabilir ve bu, verimliliğin kendi kazancını yiyebileceği klasik durumdur.
+Bu dönemden "verimlilik talebi hep karşılar" diye bir kural çıkmaz. Çalışmanın yazarlarının da imzasını taşıyan 2024 tarihli ABD raporunda ülkedeki veri merkezleri 2018'de 76, 2023'te 176 teravat-saat harcıyor: beş yılda 2,3 kat. (Bu yalnızca ABD, önceki dünya toplamıydı; iki seri birbirine eklenmez.) Haziran 2026'daki güncelleme önceki yılların tahminlerini biraz aşağı çekiyor, 2024 için 192 teravat-saat veriyor ve artışın nedenini açıkça yazıyor: donanım verimlileşmeyi sürdürdü, hesap talebi daha hızlı büyüdü. Üstelik iki çarpan birbirinden bağımsız olmayabilir. Birim ucuzladıkça eskiden değmeyen işler de yapılmaya başlar ve talep, ucuzlamanın kendisiyle büyür.
 
-Para tarafı da aynı ayrımı gösteriyor, ters yönde. Ben Cottier ve arkadaşlarının 2024'te yayımladığı — hakemli olmayan — çalışma, sınır modellerinin amortize edilmiş eğitim maliyetinin 2016'dan beri yılda **2,4 kat** büyüdüğünü hesaplıyor; en pahalı iki koşu için verdikleri değerler 40 ve 30 milyon dolar. Ama bu paranın dağılımı şaşırtıcı: hesaplama donanımı toplamın yüzde 47–64'ü, araştırma personeli (hisse dâhil) yüzde 29–49'u, **enerji ise yalnızca yüzde 2–6'sı**. 20\. makalede bir modelin nihai eğitim koşusu için bildirdiği 5,576 milyon dolarlık rakamı hatırla; bu oranı ona uygularsak elektriğin payı kabaca 110 ile 335 bin dolar arasında çıkar. Bu kendi hesabımız ve yalnızca büyüklük mertebesi verir: o rakam kiralık kart-saati üzerinden hesaplanmış bir bedeldi, buradaki oranlar ise amortize edilmiş maliyetin dağılımı.
+Elektrik faturasının bu büyümeyi frenlemesini beklemek de zor, çünkü elektrik bir eğitim koşusunun parasında küçük bir kalem. Ben Cottier ve arkadaşlarının 2024'te yayımladığı, hakemli olmayan çalışma, o güne kadar duyurulmuş en pahalı iki koşu için 40 ve 30 milyon dolar hesaplıyor. Bu, donanımın o koşuya düşen payı ile enerjinin toplamı; 40 milyonluk koşunun kartlarını satın almak yaklaşık 800 milyon dolar tutardı. Böyle bir toplamda enerjinin payı ortalama yüzde 9. Araştırmacıların maaşları ve denemeler de eklenince yüzde 2–6'ya iniyor.
 
-> **Kendini yokla:** Enerji, bir eğitim koşusunun parasal maliyetinin yalnızca yüzde birkaçıysa, enerji tartışması neden önemli?
-
-Çünkü iki soru farklı. "Bu koşuyu yapmak kime kaça mal oluyor" sorusunun cevabı çiplere ve insanlara gider; "bu koşu dünyaya neye mal oluyor" sorusunun cevabı elektriğe ve şebekeye gider. Fiyat, çevresel bedelin bir ölçüsü değildir — bu iki eğri birlikte hareket etmek zorunda değil ve bugün etmiyor.
+"Bu koşuyu yapmak kime kaça mal oluyor" sorusunun cevabı çiplere ve insanlara gider; "bu koşu dünyaya neye mal oluyor" sorusunun cevabı elektriğe ve şebekeye. Fiyat, çevresel bedelin bir ölçüsü değildir.
 
 ## Bir enerji sayısını okumanın disiplini
 
-**Sınır nerede çiziliyor, ilk soru budur.** Yalnızca hızlandırıcı mı, ana işlemci ve bellek de mi, boşta bekleyen kapasite ve veri merkezi gideri de mi? Aynı istem için iki sınır, 0,10 ile 0,24 vat-saat gibi 2,4 katlık bir fark üretebiliyor.
+OpenAI'ın yöneticisi Haziran 2025'te ortalama bir ChatGPT sorgusunun yaklaşık 0,34 vat-saat harcadığını yazdı; sayıyı Google'ın raporu da aktarıyor. Google'ın ortanca istemi 0,24. Google'ın modeli daha mı verimli? İki sayıyı yan yana koymadan önce sorulacaklar:
 
-**Enerji ile karbon ayrı ölçülerdir.** Şebekenin karbon yoğunluğu kat kat değişir; daha çok enerji harcayan bir koşu daha az karbon salabilir.
+**Sınır nerede çiziliyor, ilk soru budur.** Yalnızca hızlandırıcı mı, ana işlemci, boşta bekleyen makineler ve veri merkezinin payı da mı? 0,34 için bu söylenmemiş.
 
-**Muhasebe biçimi söylenmelidir.** Bulunduğu yere göre sayım ile satın alınan enerjiye göre sayım aynı elektrik için farklı sayılar verir.
+**Hangi makinelere ve hangi istemlere bakılmış?** Biri ortalama, öbürü ortanca. Ağır istemler ortalamayı yukarı çektiği için ikisi aynı hizmette bile farklı çıkar.
 
-**Tahmin ile ölçüm ayrı şeylerdir.** Geriye dönük tahminler görünmeyen yordamlar yüzünden kat kat sapabiliyor; bildirmek, tahmin ettirmekten iyidir.
+**Ölçülmüş mü, tahmin mi edilmiş?** Tahminse hangi hız ve hangi güç varsayılmış, ona bak.
 
-**Eğitim ile çıkarım ayrı kalemlerdir ve eşitlendikleri bir nokta vardır.** O nokta yüz milyonlarca çıkarım mertebesindedir; günde on milyon istek alan bir hizmet için haftalar ile aylar arası demektir.
+**Karbon veriliyorsa hangi şebekeyle ve hangi sayımla?** Bulunduğu yere göre ve satın alınan enerjiye göre bulunan gramlar yan yana konmaz.
 
-**Su, enerjiyle aynı biçimde toplanmaz.** Bir kilovat-saat her yerde aynıdır; bir litre suyun anlamı bulunduğu havzaya bağlıdır.
-
-**Birim maliyet ile toplam yük ayrı eğrilerdir.** Verimlilik kazancı gerçektir; toplamın ne yapacağını belirleyen şey talebin nasıl büyüdüğüdür.
+İlk iki sorunun cevabı 0,34 için eksik ya da farklı; bu iki sayıdan hangi modelin verimli olduğu çıkmaz. Dört cevap da aynı olsaydı fark sayımdan gelemezdi ve gerçekten modeli, çipi ya da şebekeyi anlatırdı.
 
 ### Sırada ne var
 
-Bu makaleyle birlikte serinin dokuzuncu fazı kapanıyor. Buraya kadar hep aynı biçimde çalıştık: bir mekanizmayı sezgiyle kurduk, sonra ölçümlerle sınadık, sonra ölçümün koşullarını sorguladık. Ama ölçümleri okumanın altında, henüz açıkça kurmadığımız bir katman var — vektör, matris, olasılık, entropi, gradyan. Serinin bir sonraki fazı geriye dönüyor ve erken makalelerde sezgiyle kurduğumuz kavramları biçimsel düzeyde yeniden kuruyor. Bir sonraki makale bunun ilkiyle başlıyor: bir kelimenin sayı dizisine çevrilmesi tam olarak hangi matematiksel nesneyi kuruyordu?
+Serinin dokuzuncu fazı burada kapanıyor. Ölçümleri okumanın altında, henüz açıkça kurmadığımız bir katman kaldı: vektör, matris, olasılık, entropi, gradyan. Bir sonraki makale ilkiyle başlıyor. Bir kelimenin sayı dizisine çevrilmesi tam olarak hangi matematiksel nesneyi kuruyordu?
 
 ## Kaynakça
 
-- Luccioni, A. S., Viguier, S. & Ligozat, A.-L. (2023). *Estimating the Carbon Footprint of BLOOM, a 176B Parameter Language Model*. Journal of Machine Learning Research 24(253), s. 1–15. [Bağlantı](https://www.jmlr.org/papers/v24/23-0069.html)
-- Strubell, E., Ganesh, A. & McCallum, A. (2019). *Energy and Policy Considerations for Deep Learning in NLP*. ACL 2019. [Bağlantı](https://aclanthology.org/P19-1355/)
 - Patterson, D., Gonzalez, J., Le, Q., Liang, C., Munguia, L.-M., Rothchild, D., So, D., Texier, M. & Dean, J. (2021). *Carbon Emissions and Large Neural Network Training*. Hakemli bir yerde yayımlandığı doğrulanamadı; okunan sürüm arXiv:2104.10350. [Bağlantı](https://arxiv.org/abs/2104.10350)
+- Luccioni, A. S., Viguier, S. & Ligozat, A.-L. (2023). *Estimating the Carbon Footprint of BLOOM, a 176B Parameter Language Model*. Journal of Machine Learning Research 24(253), s. 1–15. [Bağlantı](https://www.jmlr.org/papers/v24/23-0069.html)
+- Elsworth, C., Huang, K., Patterson, D., Schneider, I., Sedivy, R., Goodman, S., Townsend, B., Ranganathan, P., Dean, J., Vahdat, A., Gomes, B. & Manyika, J. (2025). *Measuring the environmental impact of delivering AI at Google Scale*. Hakemli bir yerde yayımlanmamış kurumsal teknik rapor; okunan sürüm arXiv:2508.15734. [Bağlantı](https://arxiv.org/abs/2508.15734)
+- Zhang, S. ve ark. (2022). *OPT: Open Pre-trained Transformer Language Models*. Okunan sürüm arXiv:2205.01068. [Bağlantı](https://arxiv.org/abs/2205.01068)
+- Strubell, E., Ganesh, A. & McCallum, A. (2019). *Energy and Policy Considerations for Deep Learning in NLP*. ACL 2019. [Bağlantı](https://aclanthology.org/P19-1355/)
 - Patterson, D., Gonzalez, J., Hölzle, U., Le, Q., Liang, C., Munguia, L.-M., Rothchild, D., So, D. R., Texier, M. & Dean, J. (2022). *The Carbon Footprint of Machine Learning Training Will Plateau, Then Shrink*. IEEE Computer 55(7), s. 18–28. [Bağlantı](https://arxiv.org/abs/2204.05149)
 - Luccioni, S., Jernite, Y. & Strubell, E. (2024). *Power Hungry Processing: Watts Driving the Cost of AI Deployment?*. FAccT 2024, s. 85–99. [Bağlantı](https://doi.org/10.1145/3630106.3658542)
-- Google (2025). *Measuring the environmental impact of delivering AI at Google Scale*. Hakemli bir yerde yayımlanmamış kurumsal teknik rapor; okunan sürüm arXiv:2508.15734. [Bağlantı](https://arxiv.org/abs/2508.15734)
+- Li, P., Yang, J., Islam, M. A. & Ren, S. (2025). *Making AI Less "Thirsty"*. Communications of the ACM 68(7), s. 54–61; okunan sürüm arXiv:2304.03271. [Bağlantı](https://arxiv.org/abs/2304.03271)
 - Masanet, E., Shehabi, A., Lei, N., Smith, S. & Koomey, J. (2020). *Recalibrating global data center energy-use estimates*. Science 367(6481), s. 984–986. [Bağlantı](https://doi.org/10.1126/science.aba3758)
+- Shehabi, A. ve ark. (2024). *2024 United States Data Center Energy Usage Report*. Lawrence Berkeley National Laboratory, LBNL-2001637. [Bağlantı](https://eta-publications.lbl.gov/sites/default/files/2024-12/us_data_center_energy_usage_report_lbnl-2001637.pdf)
+- Smith, S. J. ve ark. (2026). *United States Data Center Energy Usage Report: 2025 Update*. Lawrence Berkeley National Laboratory. [Bağlantı](https://www.energy.gov/documents/united-states-data-center-energy-usage-report-2025-update)
 - Cottier, B., Rahman, R., Fattorini, L., Maslej, N., Besiroglu, T. & Owen, D. (2024). *The rising costs of training frontier AI models*. Hakemli bir yerde yayımlandığı doğrulanamadı; okunan sürüm arXiv:2405.21015. [Bağlantı](https://arxiv.org/abs/2405.21015)

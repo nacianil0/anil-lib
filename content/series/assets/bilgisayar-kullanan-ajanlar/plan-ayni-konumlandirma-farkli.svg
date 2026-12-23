@@ -1,30 +1,42 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 240" role="img" aria-label="Aynı model ve aynı planla dört konumlandırma yönteminin adım başarısı: öğe özellikleri 16,1, işaretli görüntü 20,3, metin listesi 39,1, insan 61,9; canlı sitede görev başarısı: metin listesi 37,8, insan 51,1.">
-  <text x="20" y="24" font-size="13" font-weight="bold" fill="var(--text)">adım başarısı (yüzde)</text>
-  <text x="372" y="24" font-size="13" font-weight="bold" fill="var(--text)">canlı sitede görev başarısı</text>
-
-  <text x="20" y="58" font-size="13" fill="var(--text)">öğe özellikleriyle</text>
-  <rect x="160" y="45" width="32.2" height="16" fill="var(--surface-muted)" stroke="var(--text-faint)" stroke-width="0.8" />
-  <text x="318" y="58" font-size="13" text-anchor="end" fill="var(--text-muted)">16,1</text>
-  <text x="20" y="82" font-size="13" fill="var(--text)">işaretli görüntüyle</text>
-  <rect x="160" y="69" width="40.6" height="16" fill="var(--surface-muted)" stroke="var(--text-faint)" stroke-width="0.8" />
-  <text x="318" y="82" font-size="13" text-anchor="end" fill="var(--text-muted)">20,3</text>
-  <text x="20" y="106" font-size="13" fill="var(--text)">metin listesinden</text>
-  <rect x="160" y="93" width="78.2" height="16" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="0.8" />
-  <text x="318" y="106" font-size="13" text-anchor="end" fill="var(--text-muted)">39,1</text>
-  <text x="20" y="130" font-size="13" fill="var(--text)">insan konumlandırır</text>
-  <rect x="160" y="117" width="123.8" height="16" fill="var(--accent)" />
-  <text x="318" y="130" font-size="13" font-weight="bold" text-anchor="end" fill="var(--text)">61,9</text>
-
-  <line x1="352" y1="12" x2="352" y2="150" stroke="var(--border)" />
-
-  <text x="372" y="82" font-size="13" fill="var(--text)">metin listesinden</text>
-  <rect x="512" y="69" width="75.6" height="16" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="0.8" />
-  <text x="670" y="82" font-size="13" text-anchor="end" fill="var(--text-muted)">37,8</text>
-  <text x="372" y="106" font-size="13" fill="var(--text)">insan konumlandırır</text>
-  <rect x="512" y="93" width="102.2" height="16" fill="var(--accent)" />
-  <text x="670" y="106" font-size="13" font-weight="bold" text-anchor="end" fill="var(--text)">51,1</text>
-
-  <line x1="20" y1="170" x2="700" y2="170" stroke="var(--border)" />
-  <text x="20" y="194" font-size="13" fill="var(--text-muted)">Her satırda planı aynı model yazıyor; değişen, niyetin ekrana bağlanma biçimi.</text>
-  <text x="20" y="214" font-size="13" fill="var(--text-muted)">Sol panel görevler arası bölünme; çubuklar aynı ölçekte (100 = 200 birim).</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 366" role="img" aria-label="Aynı model ve aynı planla dört bağlama yönteminin adım başarısı: öğeyi tarif etme 16,1, numaralı kutular 20,3, metin listesi 39,1, kâhin 61,9. 100 adımın 39'u doğru, 23'ü bağlamada kayıp, 38'i plan ya da ölçüt. Canlı sitede biten görev: metin listesi 37,8, kâhin 51,1.">
+  <text x="20" y="24" font-size="14" font-weight="bold" fill="var(--text)">adım başarısı, 100 adımda</text>
+  <text x="20" y="53" font-size="14" fill="var(--text)">öğeyi tarif etme</text>
+  <rect x="190" y="40" width="400" height="16" fill="var(--surface-muted)" />
+  <rect x="190" y="40" width="64.4" height="16" fill="var(--border)" stroke="var(--text-faint)" stroke-width="0.8" />
+  <text x="704" y="53" font-size="14" text-anchor="end" fill="var(--text-muted)">16,1</text>
+  <text x="20" y="79" font-size="14" fill="var(--text)">numaralı kutular</text>
+  <rect x="190" y="66" width="400" height="16" fill="var(--surface-muted)" />
+  <rect x="190" y="66" width="81.2" height="16" fill="var(--border)" stroke="var(--text-faint)" stroke-width="0.8" />
+  <text x="704" y="79" font-size="14" text-anchor="end" fill="var(--text-muted)">20,3</text>
+  <text x="20" y="105" font-size="14" fill="var(--text)">metin listesi</text>
+  <rect x="190" y="92" width="400" height="16" fill="var(--surface-muted)" />
+  <rect x="190" y="92" width="156.4" height="16" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="0.8" />
+  <text x="704" y="105" font-size="14" text-anchor="end" fill="var(--text-muted)">39,1</text>
+  <text x="20" y="131" font-size="14" fill="var(--text)">kâhin (insan eli)</text>
+  <rect x="190" y="118" width="400" height="16" fill="var(--surface-muted)" />
+  <rect x="190" y="118" width="247.6" height="16" fill="var(--accent)" />
+  <text x="704" y="131" font-size="14" font-weight="bold" text-anchor="end" fill="var(--text)">61,9</text>
+  <line x1="190.0" y1="138" x2="190.0" y2="156" stroke="var(--text-faint)" />
+  <line x1="346.4" y1="138" x2="346.4" y2="156" stroke="var(--text-faint)" />
+  <line x1="437.6" y1="138" x2="437.6" y2="156" stroke="var(--text-faint)" />
+  <line x1="590.0" y1="138" x2="590.0" y2="156" stroke="var(--text-faint)" />
+  <line x1="190" y1="147" x2="590" y2="147" stroke="var(--text-faint)" />
+  <text x="268.2" y="174" font-size="14" font-weight="bold" text-anchor="middle" fill="var(--cool)">39 doğru</text>
+  <text x="392.0" y="174" font-size="14" font-weight="bold" text-anchor="middle" fill="var(--accent)">23</text>
+  <text x="392.0" y="192" font-size="14" text-anchor="middle" fill="var(--accent)">bağlamada</text>
+  <text x="513.8" y="174" font-size="14" font-weight="bold" text-anchor="middle" fill="var(--text)">38</text>
+  <text x="513.8" y="192" font-size="14" text-anchor="middle" fill="var(--text)">plan ya da ölçüt</text>
+  <line x1="20" y1="210" x2="704" y2="210" stroke="var(--border)" />
+  <text x="20" y="234" font-size="14" font-weight="bold" fill="var(--text)">canlı sitede biten görev, yüzde</text>
+  <text x="20" y="261" font-size="14" fill="var(--text)">metin listesi</text>
+  <rect x="190" y="248" width="400" height="16" fill="var(--surface-muted)" />
+  <rect x="190" y="248" width="151.2" height="16" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="0.8" />
+  <text x="704" y="261" font-size="14" text-anchor="end" fill="var(--text-muted)">37,8 (34/90)</text>
+  <text x="20" y="287" font-size="14" fill="var(--text)">kâhin (insan eli)</text>
+  <rect x="190" y="274" width="400" height="16" fill="var(--surface-muted)" />
+  <rect x="190" y="274" width="204.4" height="16" fill="var(--accent)" />
+  <text x="704" y="287" font-size="14" font-weight="bold" text-anchor="end" fill="var(--text)">51,1 (46/90)</text>
+  <line x1="20" y1="304" x2="704" y2="304" stroke="var(--border)" />
+  <text x="20" y="328" font-size="14" fill="var(--text-muted)">Her satırda planı aynı model yazıyor. Kâhinde bir insan, modelin kastettiği öğeyi</text>
+  <text x="20" y="348" font-size="14" fill="var(--text-muted)">işaretliyor. Üst bölüm: daha önce görülmemiş 30 görevin adımları.</text>
 </svg>

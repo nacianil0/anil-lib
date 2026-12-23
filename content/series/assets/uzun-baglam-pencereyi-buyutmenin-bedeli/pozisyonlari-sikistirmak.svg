@@ -1,55 +1,50 @@
-<svg viewBox="0 0 720 312" xmlns="http://www.w3.org/2000/svg">
-  <text x="16" y="26" font-size="14" text-anchor="start" fill="var(--text)">Uzatmak yerine sıkıştırmak</text>
-
-  <text x="16" y="52" font-size="13" text-anchor="start" fill="var(--text-muted)">eğitilmiş pozisyon aralığı</text>
-  <rect x="16" y="60" width="440" height="24" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="1"/>
-  <line x1="60" y1="60" x2="60" y2="84" stroke="var(--cool)" stroke-width="1"/>
-  <line x1="104" y1="60" x2="104" y2="84" stroke="var(--cool)" stroke-width="1"/>
-  <line x1="148" y1="60" x2="148" y2="84" stroke="var(--cool)" stroke-width="1"/>
-  <line x1="192" y1="60" x2="192" y2="84" stroke="var(--cool)" stroke-width="1"/>
-  <line x1="236" y1="60" x2="236" y2="84" stroke="var(--cool)" stroke-width="1"/>
-  <line x1="280" y1="60" x2="280" y2="84" stroke="var(--cool)" stroke-width="1"/>
-  <line x1="324" y1="60" x2="324" y2="84" stroke="var(--cool)" stroke-width="1"/>
-  <line x1="368" y1="60" x2="368" y2="84" stroke="var(--cool)" stroke-width="1"/>
-  <line x1="412" y1="60" x2="412" y2="84" stroke="var(--cool)" stroke-width="1"/>
-
-  <text x="16" y="112" font-size="13" text-anchor="start" fill="var(--text-muted)">aynı aralık, dizi uzatılınca</text>
-  <rect x="16" y="120" width="440" height="24" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="1"/>
-  <rect x="456" y="120" width="248" height="24" fill="none" stroke="var(--text-faint)" stroke-width="1" stroke-dasharray="4 4"/>
-  <line x1="60" y1="120" x2="60" y2="144" stroke="var(--cool)" stroke-width="1"/>
-  <line x1="104" y1="120" x2="104" y2="144" stroke="var(--cool)" stroke-width="1"/>
-  <line x1="148" y1="120" x2="148" y2="144" stroke="var(--cool)" stroke-width="1"/>
-  <line x1="192" y1="120" x2="192" y2="144" stroke="var(--cool)" stroke-width="1"/>
-  <line x1="236" y1="120" x2="236" y2="144" stroke="var(--cool)" stroke-width="1"/>
-  <line x1="280" y1="120" x2="280" y2="144" stroke="var(--cool)" stroke-width="1"/>
-  <line x1="324" y1="120" x2="324" y2="144" stroke="var(--cool)" stroke-width="1"/>
-  <line x1="368" y1="120" x2="368" y2="144" stroke="var(--cool)" stroke-width="1"/>
-  <line x1="412" y1="120" x2="412" y2="144" stroke="var(--cool)" stroke-width="1"/>
-  <line x1="500" y1="120" x2="500" y2="144" stroke="var(--text-faint)" stroke-width="1"/>
-  <line x1="544" y1="120" x2="544" y2="144" stroke="var(--text-faint)" stroke-width="1"/>
-  <line x1="588" y1="120" x2="588" y2="144" stroke="var(--text-faint)" stroke-width="1"/>
-  <line x1="632" y1="120" x2="632" y2="144" stroke="var(--text-faint)" stroke-width="1"/>
-  <line x1="676" y1="120" x2="676" y2="144" stroke="var(--text-faint)" stroke-width="1"/>
-  <text x="580" y="160" font-size="13" text-anchor="middle" fill="var(--text-faint)">bozulma bölgesi</text>
-
-  <text x="16" y="192" font-size="13" text-anchor="start" fill="var(--text-muted)">aynı dizi, aralığa sıkıştırılmış</text>
-  <rect x="16" y="200" width="440" height="24" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
-  <line x1="45" y1="200" x2="45" y2="224" stroke="var(--accent)" stroke-width="1"/>
-  <line x1="75" y1="200" x2="75" y2="224" stroke="var(--accent)" stroke-width="1"/>
-  <line x1="104" y1="200" x2="104" y2="224" stroke="var(--accent)" stroke-width="1"/>
-  <line x1="133" y1="200" x2="133" y2="224" stroke="var(--accent)" stroke-width="1"/>
-  <line x1="163" y1="200" x2="163" y2="224" stroke="var(--accent)" stroke-width="1"/>
-  <line x1="192" y1="200" x2="192" y2="224" stroke="var(--accent)" stroke-width="1"/>
-  <line x1="221" y1="200" x2="221" y2="224" stroke="var(--accent)" stroke-width="1"/>
-  <line x1="251" y1="200" x2="251" y2="224" stroke="var(--accent)" stroke-width="1"/>
-  <line x1="280" y1="200" x2="280" y2="224" stroke="var(--accent)" stroke-width="1"/>
-  <line x1="309" y1="200" x2="309" y2="224" stroke="var(--accent)" stroke-width="1"/>
-  <line x1="339" y1="200" x2="339" y2="224" stroke="var(--accent)" stroke-width="1"/>
-  <line x1="368" y1="200" x2="368" y2="224" stroke="var(--accent)" stroke-width="1"/>
-  <line x1="397" y1="200" x2="397" y2="224" stroke="var(--accent)" stroke-width="1"/>
-  <line x1="427" y1="200" x2="427" y2="224" stroke="var(--accent)" stroke-width="1"/>
-
-  <text x="16" y="252" font-size="13" text-anchor="start" fill="var(--text-muted)">alttaki şeritte üsttekinden çok token var; değişen şey konumlar arası mesafe</text>
-  <text x="16" y="276" font-size="13" text-anchor="start" fill="var(--text-muted)">bedeli: komşu token konumları modelin gözünde birbirine yaklaşır</text>
-  <text x="16" y="296" font-size="13" text-anchor="start" fill="var(--text-faint)">kuramsal üst sınır, doğrudan uzatmaya göre en az yaklaşık 600 kat küçük</text>
+<svg viewBox="0 0 640 458" xmlns="http://www.w3.org/2000/svg">
+  <text x="16" y="26" font-size="17" text-anchor="start" fill="var(--text)">Uzatmak yerine sıkıştırmak</text>
+  <text x="456" y="56" font-size="15" text-anchor="middle" fill="var(--text-muted)">yavaş kol</text>
+  <text x="456" y="74" font-size="14" text-anchor="middle" fill="var(--text-faint)">iki uç arası</text>
+  <text x="576" y="56" font-size="15" text-anchor="middle" fill="var(--text-muted)">hızlı kol</text>
+  <text x="576" y="74" font-size="14" text-anchor="middle" fill="var(--text-faint)">iki komşu arası</text>
+  <text x="16" y="116" font-size="16" text-anchor="start" fill="var(--text-muted)">eğitimde: en uzak mesafe 4.095</text>
+  <rect x="16" y="132" width="46" height="28" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="1"/>
+  <circle cx="456" cy="134" r="32" fill="none" stroke="var(--border)" stroke-width="1"/>
+  <path d="M456 134 L456 102 A32 32 0 0 1 470.5 105.5 Z" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="1.5"/>
+  <text x="456" y="188" font-size="16" text-anchor="middle" fill="var(--text)">27°</text>
+  <circle cx="576" cy="134" r="32" fill="none" stroke="var(--border)" stroke-width="1"/>
+  <path d="M576 134 L576 102 A32 32 0 0 1 602.8 116.6 Z" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="1.5"/>
+  <text x="576" y="188" font-size="16" text-anchor="middle" fill="var(--text)">57°</text>
+  <line x1="16" y1="204" x2="624" y2="204" stroke="var(--border)" stroke-width="1"/>
+  <text x="16" y="236" font-size="16" text-anchor="start" fill="var(--text-muted)">olduğu gibi uzatınca: 32.767</text>
+  <rect x="16" y="252" width="46" height="28" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="1"/>
+  <rect x="62" y="252" width="322" height="28" fill="none" stroke="var(--text-faint)" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="108" y1="252" x2="108" y2="280" stroke="var(--text-faint)" stroke-width="1"/>
+  <line x1="154" y1="252" x2="154" y2="280" stroke="var(--text-faint)" stroke-width="1"/>
+  <line x1="200" y1="252" x2="200" y2="280" stroke="var(--text-faint)" stroke-width="1"/>
+  <line x1="246" y1="252" x2="246" y2="280" stroke="var(--text-faint)" stroke-width="1"/>
+  <line x1="292" y1="252" x2="292" y2="280" stroke="var(--text-faint)" stroke-width="1"/>
+  <line x1="338" y1="252" x2="338" y2="280" stroke="var(--text-faint)" stroke-width="1"/>
+  <text x="223" y="300" font-size="15" text-anchor="middle" fill="var(--text-faint)">modelin hiç görmediği mesafeler</text>
+  <circle cx="456" cy="254" r="32" fill="none" stroke="var(--border)" stroke-width="1"/>
+  <path d="M456 254 L456 222 A32 32 0 1 1 436.7 279.6 Z" fill="var(--surface-muted)" stroke="var(--text-muted)" stroke-width="1.5"/>
+  <text x="456" y="308" font-size="16" text-anchor="middle" fill="var(--text)">217°</text>
+  <circle cx="576" cy="254" r="32" fill="none" stroke="var(--border)" stroke-width="1"/>
+  <path d="M576 254 L576 222 A32 32 0 0 1 602.8 236.6 Z" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="1.5"/>
+  <text x="576" y="308" font-size="16" text-anchor="middle" fill="var(--text)">57°</text>
+  <line x1="16" y1="324" x2="624" y2="324" stroke="var(--border)" stroke-width="1"/>
+  <text x="16" y="356" font-size="16" text-anchor="start" fill="var(--text-muted)">konumlar sekize bölününce: 4.096</text>
+  <rect x="16" y="372" width="46" height="28" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
+  <line x1="21.75" y1="372" x2="21.75" y2="400" stroke="var(--accent)" stroke-width="1"/>
+  <line x1="27.5" y1="372" x2="27.5" y2="400" stroke="var(--accent)" stroke-width="1"/>
+  <line x1="33.25" y1="372" x2="33.25" y2="400" stroke="var(--accent)" stroke-width="1"/>
+  <line x1="39.0" y1="372" x2="39.0" y2="400" stroke="var(--accent)" stroke-width="1"/>
+  <line x1="44.75" y1="372" x2="44.75" y2="400" stroke="var(--accent)" stroke-width="1"/>
+  <line x1="50.5" y1="372" x2="50.5" y2="400" stroke="var(--accent)" stroke-width="1"/>
+  <line x1="56.25" y1="372" x2="56.25" y2="400" stroke="var(--accent)" stroke-width="1"/>
+  <text x="76" y="392" font-size="15" text-anchor="start" fill="var(--text-faint)">aynı sekiz bölme, sekizde bir yerde</text>
+  <circle cx="456" cy="374" r="32" fill="none" stroke="var(--border)" stroke-width="1"/>
+  <path d="M456 374 L456 342 A32 32 0 0 1 470.5 345.5 Z" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="1.5"/>
+  <text x="456" y="428" font-size="16" text-anchor="middle" fill="var(--text)">27°</text>
+  <circle cx="576" cy="374" r="32" fill="none" stroke="var(--border)" stroke-width="1"/>
+  <path d="M576 374 L576 342 A32 32 0 0 1 579.9 342.2 Z" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+  <text x="576" y="428" font-size="16" text-anchor="middle" fill="var(--accent)">7°</text>
+  <text x="16" y="450" font-size="15" text-anchor="start" fill="var(--text-faint)">her bölme 4.096 token; açılar Llama 2 ayarıyla hesaplandı</text>
 </svg>

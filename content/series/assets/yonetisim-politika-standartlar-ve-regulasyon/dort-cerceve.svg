@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" role="img" aria-label="Dört satırlı tablo; sütunlar çerçeve, bağlayıcılık, tetikleyici ve ne istediği. Avrupa Birliği Yapay Zekâ Yasası 2024: bağlayıcı; tetikleyici modelin sınıfı ve hesap eşiği; belgelendirme, değerlendirme, olay bildirimi ve siber güvenlik ister. NIST Yapay Zekâ Risk Yönetimi Çerçevesi 2023 ve üretken yapay zekâ profili 2024: gönüllü; tetikleyici yok, kuruluş kapsamını kendi seçer; yönet, haritala, ölç ve idare et işlevleriyle risk yönetimi ister, üretken profil kimyasal ve biyolojik bilgiye erişimi ayrı bir risk sayar. ISO ve IEC 42001 2023: gönüllü ama belgelendirilebilir; tetikleyici kuruluşun kendi kararı; yapay zekâ yönetim sistemi kurmayı ve sürdürmeyi ister. Seul Sınır Yapay Zekâ Güvenliği Taahhütleri 2024: gönüllü siyasi taahhüt; tetikleyici sınır model geliştiriciliği; katlanılamaz risk eşiklerinin belirlenmesini, eşiğe yaklaşmanın izlenmesini ve bir güvenlik çerçevesinin yayımlanmasını ister. Altta gönüllü katmanın yaptırımının itibar ve sözleşme, yasanınkinin idari olduğu yazılıdır.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 372" role="img" aria-label="Dört satırlı tablo; sütunlar çerçeve, bağlayıcılık, tetikleyici ve ne istediği. Avrupa Birliği Yapay Zekâ Yasası 2024: bağlayıcı; tetikleyici modelin sınıfı ve hesap eşiği; belgelendirme, değerlendirme, olay bildirimi ve siber güvenlik ister. NIST Yapay Zekâ Risk Yönetimi Çerçevesi 2023: gönüllü; tetikleyici yok, kuruluş kapsamını kendi seçer; sorumluyu belirlemeyi, riski çıkarmayı, ölçmeyi ve önlem almayı ister. ISO ve IEC 42001 2023: gönüllü ama belgelendirilebilir; tetikleyici kuruluşun kendi kararı; yapay zekâ yönetim sistemi kurmayı ve sürdürmeyi ister. Seul Sınır Yapay Zekâ Güvenliği Taahhütleri 2024: gönüllü siyasi taahhüt; tetikleyici sınır model geliştiriciliği; katlanılamaz risk eşiklerinin belirlenmesini, eşiğe yaklaşmanın izlenmesini ve bir güvenlik çerçevesinin yayımlanmasını ister. Altta gönüllü bir metnin ancak bir yasa ona sonuç bağladığında ceza doğurduğu yazılıdır.">
   <text x="20" y="28" font-size="13" font-weight="bold" fill="var(--text)">çerçeve</text>
   <text x="200" y="28" font-size="13" font-weight="bold" fill="var(--text)">bağlayıcı mı</text>
   <text x="330" y="28" font-size="13" font-weight="bold" fill="var(--text)">tetikleyici</text>
@@ -19,13 +19,12 @@
 
   <text x="20" y="148" font-size="13" font-weight="bold" fill="var(--text)">NIST risk yönetimi</text>
   <text x="20" y="166" font-size="13" font-weight="bold" fill="var(--text)">çerçevesi</text>
-  <text x="20" y="184" font-size="13" fill="var(--text-muted)">2023, profil 2024</text>
+  <text x="20" y="184" font-size="13" fill="var(--text-muted)">2023</text>
   <text x="200" y="148" font-size="13" fill="var(--text)">hayır</text>
   <text x="330" y="148" font-size="13" fill="var(--text)">yok; kapsamı</text>
   <text x="330" y="166" font-size="13" fill="var(--text)">kuruluş seçer</text>
-  <text x="490" y="148" font-size="13" fill="var(--text)">yönet, haritala, ölç, idare et;</text>
-  <text x="490" y="166" font-size="13" fill="var(--text)">üretken profil kimyasal ve</text>
-  <text x="490" y="184" font-size="13" fill="var(--text)">biyolojik erişimi risk sayar</text>
+  <text x="490" y="148" font-size="13" fill="var(--text)">sorumluyu belirlemek, riski</text>
+  <text x="490" y="166" font-size="13" fill="var(--text)">çıkarmak, ölçmek, önlem almak</text>
 
   <line x1="20" y1="200" x2="700" y2="200" stroke="var(--border)" stroke-dasharray="3 3" />
 
@@ -51,6 +50,5 @@
   <text x="490" y="318" font-size="13" fill="var(--text)">güvenlik çerçevesi yayımlamak</text>
 
   <line x1="20" y1="336" x2="700" y2="336" stroke="var(--border)" />
-  <text x="20" y="356" font-size="13" fill="var(--text-muted)">Gönüllü katmanın yaptırımı itibar ve sözleşme; yasanınki idari.</text>
-  <text x="20" y="374" font-size="13" fill="var(--text-muted)">Sürüm tarihleri künyede durur: bu belgeler değişiyor.</text>
+  <text x="20" y="356" font-size="13" fill="var(--text-muted)">Gönüllü bir metin, ancak bir yasa ona sonuç bağladığında ceza doğurur.</text>
 </svg>

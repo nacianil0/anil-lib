@@ -1,38 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 442" role="img" aria-label="Üç satırlık üç sütunlu bir tablo ve altında iki kutu. Üstte başlık: gözlemin üç katmanı, ne ölçülür, ne yakalar, ne kadar sürede. Sütunlar katman, yakaladığı ve tepki. Birinci satır kalp atışı: duran çalışanı yakalar, koşu askıya alınır. İkinci satır tanı sınamaları: bozuk kart ya da bağı yakalar, ortalama on dakikadan az sürer. Üçüncü satır vurguludur, ince taneli ölçüm: geride kalan makineyi yakalar, ancak bakılırsa görünür. Birinci kutunun başlığı gösterge hangi frekanstaysa o katmanın arızasını yakalar; içinde dört satır durur — adım başına kayıp, gradyan normu, öğrenme oranı ve sıra başına adım süresi; saniye başına genel sağlık, ağ yapılandırması ve bağ kopmaları; milisaniye başına ağ tıkanıklığı ve aktarımın fiziksel sınıra dayanması; koşu boyunca kullanım oranının eğilimi. İkinci kutunun başlığı ölçülen sonuç; içinde kesinti öncesi ilerlemeye 15 dakika içinde dönüldüğü ve etkin eğitim süresi oranının yüzde 90'ın üstünde kaldığı, yığın sabitken kart sayısı 3.072'den 12.288'e çıkınca kullanım oranının yüzde 59,1'den yüzde 55,2'ye indiği ve taban sistemde aynı ölçekte yüzde 41,2 olduğu yazılıdır. En altta bir kayıt: değerler Jiang ve arkadaşlarının ölçümleridir; adım başına kayıp, gradyan normu ve öğrenme oranı bizim eklememizdir.">
-  <text x="20" y="30" font-size="13" fill="var(--text)">Gözlemin üç katmanı — ne ölçülür, ne yakalar, ne kadar sürede</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 346" role="img" aria-label="Dört sütunlu, üç satırlık bir tablo ve altında bir kutu. Sütunlar: nasıl anlaşılır, neyi yakalar, ne kadar sürede, sonra ne olur. Kalp atışı kesilir: duran makineyi yakalar, koşu durur ve sınama başlar. Tanı sınaması: bozuk kart ya da bağı yakalar, makine değişir ve son kayda dönülür; ikisi birlikte ortalama 10 dakikadan az sürer. Vurgulu üçüncü satır, kart başına hesap süresi: yavaş makineyi yakalar, bakılmazsa hiç görünmez, makine çıkarılır. Kutu ölçüm sıklığını verir: adım başına kayıp, gradyanın büyüklüğü, öğrenme oranı ve kart başına hesap süresi; saniyede genel sağlık, ağ ayarları ve kopan bağlar; milisaniyede ağ tıkanıklığı ve aktarımın fiziksel sınırı. En altta, ilk üç adım göstergesinin bizim eklememiz olduğu yazılıdır.">
+  <text x="20" y="30" font-size="13" fill="var(--text)">Bir arıza nasıl anlaşılır, ne kadar sürede</text>
   <line x1="20" y1="44" x2="700" y2="44" stroke="var(--border)" />
-
-  <text x="24" y="66" font-size="13" font-weight="bold" fill="var(--text-muted)">katman</text>
-  <text x="200" y="66" font-size="13" font-weight="bold" fill="var(--text-muted)">yakaladığı</text>
-  <text x="450" y="66" font-size="13" font-weight="bold" fill="var(--text-muted)">tepki</text>
+  <text x="24" y="66" font-size="13" font-weight="bold" fill="var(--text-muted)">nasıl anlaşılır</text>
+  <text x="204" y="66" font-size="13" font-weight="bold" fill="var(--text-muted)">neyi yakalar</text>
+  <text x="362" y="66" font-size="13" font-weight="bold" fill="var(--text-muted)">ne kadar sürede</text>
+  <text x="508" y="66" font-size="13" font-weight="bold" fill="var(--text-muted)">sonra ne olur</text>
   <line x1="20" y1="76" x2="700" y2="76" stroke="var(--border)" />
-
-  <text x="24" y="100" font-size="13" fill="var(--text)">kalp atışı</text>
-  <text x="200" y="100" font-size="13" fill="var(--text)">duran çalışan</text>
-  <text x="450" y="100" font-size="13" fill="var(--text)">koşu askıya alınır</text>
-
-  <text x="24" y="126" font-size="13" fill="var(--text)">tanı sınamaları</text>
-  <text x="200" y="126" font-size="13" fill="var(--text)">bozuk kart ya da bağ</text>
-  <text x="450" y="126" font-size="13" fill="var(--text)">ortalama 10 dakikadan az</text>
-
-  <text x="24" y="152" font-size="13" font-weight="bold" fill="var(--accent)">ince taneli ölçüm</text>
-  <text x="200" y="152" font-size="13" font-weight="bold" fill="var(--accent)">geride kalan makine</text>
-  <text x="450" y="152" font-size="13" font-weight="bold" fill="var(--accent)">ancak bakılırsa</text>
-
-  <line x1="20" y1="168" x2="700" y2="168" stroke="var(--border)" />
-
-  <rect x="20" y="180" width="680" height="120" fill="var(--surface-muted)" stroke="var(--border)" />
-  <text x="34" y="204" font-size="13" font-weight="bold" fill="var(--text)">Gösterge hangi frekanstaysa o katmanın arızasını yakalar</text>
-  <text x="34" y="226" font-size="13" fill="var(--text)">adım başına — kayıp, gradyan normu, öğrenme oranı, sıra başına adım süresi</text>
-  <text x="34" y="246" font-size="13" fill="var(--text)">saniye başına — genel sağlık, ağ yapılandırması, bağ kopmaları</text>
-  <text x="34" y="266" font-size="13" fill="var(--text)">milisaniye başına — ağ tıkanıklığı, aktarımın fiziksel sınıra dayanması</text>
-  <text x="34" y="286" font-size="13" fill="var(--text)">koşu boyunca — kullanım oranının eğilimi</text>
-
-  <rect x="20" y="312" width="680" height="96" fill="var(--surface)" stroke="var(--border)" />
-  <text x="34" y="336" font-size="13" font-weight="bold" fill="var(--text)">Ölçülen sonuç</text>
-  <text x="34" y="358" font-size="13" fill="var(--text-muted)">Kesinti öncesi ilerlemeye 15 dakika içinde dönülüyor; etkin eğitim süresi oranı</text>
-  <text x="34" y="378" font-size="13" fill="var(--text-muted)">%90'ın üstünde kalıyor. Yığın sabitken kart sayısı 3.072'den 12.288'e çıkınca</text>
-  <text x="34" y="398" font-size="13" fill="var(--text-muted)">kullanım oranı %59,1'den %55,2'ye iniyor; taban sistemde aynı ölçekte %41,2.</text>
-
-  <text x="20" y="428" font-size="13" fill="var(--text-faint)">Değerler Jiang ve ark.'nın; adım başına kayıp, gradyan normu, öğrenme oranı bizim eklememiz.</text>
+  <text x="24" y="100" font-size="13" fill="var(--text)">kalp atışı kesilir</text>
+  <text x="204" y="100" font-size="13" fill="var(--text)">duran makine</text>
+  <text x="362" y="100" font-size="13" fill="var(--text)">ikisi birlikte</text>
+  <text x="508" y="100" font-size="13" fill="var(--text)">koşu durur, sınama başlar</text>
+  <text x="24" y="126" font-size="13" fill="var(--text)">tanı sınaması</text>
+  <text x="204" y="126" font-size="13" fill="var(--text)">bozuk kart ya da bağ</text>
+  <text x="362" y="126" font-size="13" fill="var(--text)">ort. 10 dk’dan az</text>
+  <text x="508" y="126" font-size="13" fill="var(--text)">makine değişir, kayda dönülür</text>
+  <text x="24" y="158" font-size="13" font-weight="bold" fill="var(--accent)">kart başına hesap süresi</text>
+  <text x="204" y="158" font-size="13" font-weight="bold" fill="var(--accent)">yavaş makine</text>
+  <text x="362" y="158" font-size="13" font-weight="bold" fill="var(--accent)">bakılmazsa hiç</text>
+  <text x="508" y="158" font-size="13" font-weight="bold" fill="var(--accent)">makine çıkarılır</text>
+  <line x1="350" y1="90" x2="350" y2="130" stroke="var(--text-faint)" />
+  <line x1="20" y1="174" x2="700" y2="174" stroke="var(--border)" />
+  <rect x="20" y="188" width="680" height="110" fill="var(--surface-muted)" stroke="var(--border)" />
+  <text x="34" y="212" font-size="13" font-weight="bold" fill="var(--text)">Ne sıklıkta ölçülür</text>
+  <text x="34" y="236" font-size="13" fill="var(--text)">adım başına: kayıp, gradyanın büyüklüğü, öğrenme oranı, kart başına hesap süresi</text>
+  <text x="34" y="258" font-size="13" fill="var(--text)">saniyede: genel sağlık, ağ ayarları, kopan bağlar</text>
+  <text x="34" y="280" font-size="13" fill="var(--text)">milisaniyede: ağ tıkanıklığı, aktarımın fiziksel sınırı</text>
+  <text x="20" y="324" font-size="13" fill="var(--text-faint)">Kaynak Jiang ve ark.; kayıp, gradyanın büyüklüğü ve öğrenme oranı bizim eklememiz.</text>
 </svg>

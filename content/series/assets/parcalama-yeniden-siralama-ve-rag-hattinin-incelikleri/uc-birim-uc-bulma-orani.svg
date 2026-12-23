@@ -1,52 +1,45 @@
-<svg viewBox="0 0 720 396" xmlns="http://www.w3.org/2000/svg">
-  <text x="16" y="26" font-size="14" text-anchor="start" fill="var(--text)">Aynı getirici, üç birim</text>
-  <text x="16" y="46" font-size="13" text-anchor="start" fill="var(--text-faint)">ilk beş sonuçta bulma oranı; beş soru-cevap kümesinin ortalaması</text>
-
-  <line x1="200" y1="70" x2="200" y2="316" stroke="var(--border)" stroke-width="1"/>
-
-  <text x="190" y="102" font-size="13" text-anchor="end" fill="var(--text-muted)">Contriever</text>
-  <rect x="200" y="80" width="129" height="12" fill="var(--surface-muted)" stroke="var(--border)" stroke-width="1"/>
-  <text x="424" y="90" font-size="13" text-anchor="start" fill="var(--text-muted)">43,0</text>
-  <rect x="200" y="96" width="142" height="12" fill="var(--surface-muted)" stroke="var(--border)" stroke-width="1"/>
-  <text x="424" y="106" font-size="13" text-anchor="start" fill="var(--text-muted)">47,3</text>
-  <rect x="200" y="112" width="158" height="12" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
-  <text x="424" y="122" font-size="13" text-anchor="start" fill="var(--text)">52,7</text>
-
-  <text x="190" y="164" font-size="13" text-anchor="end" fill="var(--text-muted)">SimCSE</text>
-  <rect x="200" y="142" width="103" height="12" fill="var(--surface-muted)" stroke="var(--border)" stroke-width="1"/>
-  <text x="424" y="152" font-size="13" text-anchor="start" fill="var(--text-muted)">34,3</text>
-  <rect x="200" y="158" width="123" height="12" fill="var(--surface-muted)" stroke="var(--border)" stroke-width="1"/>
-  <text x="424" y="168" font-size="13" text-anchor="start" fill="var(--text-muted)">40,9</text>
-  <rect x="200" y="174" width="139" height="12" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
-  <text x="424" y="184" font-size="13" text-anchor="start" fill="var(--text)">46,3</text>
-
-  <text x="190" y="226" font-size="13" text-anchor="end" fill="var(--text-muted)">DPR</text>
-  <rect x="200" y="204" width="172" height="12" fill="var(--surface-muted)" stroke="var(--border)" stroke-width="1"/>
-  <text x="424" y="214" font-size="13" text-anchor="start" fill="var(--text-muted)">57,3</text>
-  <rect x="200" y="220" width="178" height="12" fill="var(--surface-muted)" stroke="var(--border)" stroke-width="1"/>
-  <text x="424" y="230" font-size="13" text-anchor="start" fill="var(--text-muted)">59,2</text>
-  <rect x="200" y="236" width="180" height="12" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
-  <text x="424" y="246" font-size="13" text-anchor="start" fill="var(--text)">59,9</text>
-
-  <text x="190" y="288" font-size="13" text-anchor="end" fill="var(--text-muted)">GTR</text>
-  <rect x="200" y="266" width="196" height="12" fill="var(--surface-muted)" stroke="var(--border)" stroke-width="1"/>
-  <text x="424" y="276" font-size="13" text-anchor="start" fill="var(--text-muted)">65,2</text>
-  <rect x="200" y="282" width="200" height="12" fill="var(--surface-muted)" stroke="var(--border)" stroke-width="1"/>
-  <text x="424" y="292" font-size="13" text-anchor="start" fill="var(--text-muted)">66,7</text>
-  <rect x="200" y="298" width="204" height="12" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
-  <text x="424" y="308" font-size="13" text-anchor="start" fill="var(--text)">68,0</text>
-
-  <rect x="500" y="84" width="22" height="12" fill="var(--surface-muted)" stroke="var(--border)" stroke-width="1"/>
-  <text x="530" y="95" font-size="13" text-anchor="start" fill="var(--text)">parça · 58,5 kelime</text>
-  <rect x="500" y="112" width="22" height="12" fill="var(--surface-muted)" stroke="var(--border)" stroke-width="1"/>
-  <text x="530" y="123" font-size="13" text-anchor="start" fill="var(--text)">cümle · 21,0 kelime</text>
-  <rect x="500" y="140" width="22" height="12" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
-  <text x="530" y="151" font-size="13" text-anchor="start" fill="var(--text)">önerme · 11,2 kelime</text>
-  <text x="500" y="182" font-size="13" text-anchor="start" fill="var(--text-faint)">üstteki ikisi denetimsiz,</text>
-  <text x="500" y="200" font-size="13" text-anchor="start" fill="var(--text-faint)">alttaki ikisi parça</text>
-  <text x="500" y="218" font-size="13" text-anchor="start" fill="var(--text-faint)">çiftleriyle eğitilmiş</text>
-
-  <line x1="16" y1="336" x2="704" y2="336" stroke="var(--border)" stroke-width="1"/>
-  <text x="16" y="360" font-size="13" text-anchor="start" fill="var(--text-muted)">birim küçüldükçe bulma oranı artıyor; fark parça çiftleriyle eğitilmiş getiricilerde daralıyor</text>
-  <text x="16" y="382" font-size="13" text-anchor="start" fill="var(--text-faint)">aynı Wikipedia: 41 milyon parça, 114 milyon cümle, 257 milyon önerme</text>
+<svg viewBox="0 0 720 444" xmlns="http://www.w3.org/2000/svg">
+  <text x="16" y="26" font-size="14" text-anchor="start" fill="var(--text)">Aynı getirici, üç arama birimi</text>
+  <text x="16" y="46" font-size="13" text-anchor="start" fill="var(--text-faint)">cevabı taşıyan parçanın ilk beşte bulunma oranı; beş soru-cevap kümesinin ortalaması</text>
+  <text x="16" y="80" font-size="13" text-anchor="start" fill="var(--text)">soru–metin çiftleriyle eğitilmemiş</text>
+  <text x="140" y="117" font-size="13" text-anchor="end" fill="var(--text-muted)">Contriever</text>
+  <rect x="150" y="92" width="172" height="13" fill="var(--surface-muted)" stroke="var(--text-faint)" stroke-width="1"/>
+  <text x="330" y="103" font-size="13" text-anchor="start" fill="var(--text-muted)">43,0</text>
+  <rect x="150" y="109" width="189" height="13" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="1"/>
+  <text x="347" y="120" font-size="13" text-anchor="start" fill="var(--text-muted)">47,3</text>
+  <rect x="150" y="126" width="211" height="13" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
+  <text x="369" y="137" font-size="13" text-anchor="start" fill="var(--text)">52,7</text>
+  <text x="140" y="179" font-size="13" text-anchor="end" fill="var(--text-muted)">SimCSE</text>
+  <rect x="150" y="154" width="137" height="13" fill="var(--surface-muted)" stroke="var(--text-faint)" stroke-width="1"/>
+  <text x="295" y="165" font-size="13" text-anchor="start" fill="var(--text-muted)">34,3</text>
+  <rect x="150" y="171" width="164" height="13" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="1"/>
+  <text x="322" y="182" font-size="13" text-anchor="start" fill="var(--text-muted)">40,9</text>
+  <rect x="150" y="188" width="185" height="13" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
+  <text x="343" y="199" font-size="13" text-anchor="start" fill="var(--text)">46,3</text>
+  <text x="16" y="236" font-size="13" text-anchor="start" fill="var(--text)">soru–metin çiftleriyle eğitilmiş</text>
+  <text x="140" y="273" font-size="13" text-anchor="end" fill="var(--text-muted)">DPR</text>
+  <rect x="150" y="248" width="229" height="13" fill="var(--surface-muted)" stroke="var(--text-faint)" stroke-width="1"/>
+  <text x="387" y="259" font-size="13" text-anchor="start" fill="var(--text-muted)">57,3</text>
+  <rect x="150" y="265" width="237" height="13" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="1"/>
+  <text x="395" y="276" font-size="13" text-anchor="start" fill="var(--text-muted)">59,2</text>
+  <rect x="150" y="282" width="240" height="13" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
+  <text x="398" y="293" font-size="13" text-anchor="start" fill="var(--text)">59,9</text>
+  <text x="140" y="335" font-size="13" text-anchor="end" fill="var(--text-muted)">GTR</text>
+  <rect x="150" y="310" width="261" height="13" fill="var(--surface-muted)" stroke="var(--text-faint)" stroke-width="1"/>
+  <text x="419" y="321" font-size="13" text-anchor="start" fill="var(--text-muted)">65,2</text>
+  <rect x="150" y="327" width="267" height="13" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="1"/>
+  <text x="425" y="338" font-size="13" text-anchor="start" fill="var(--text-muted)">66,7</text>
+  <rect x="150" y="344" width="272" height="13" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
+  <text x="430" y="355" font-size="13" text-anchor="start" fill="var(--text)">68,0</text>
+  <line x1="150" y1="88" x2="150" y2="206" stroke="var(--border)" stroke-width="1"/>
+  <line x1="150" y1="244" x2="150" y2="362" stroke="var(--border)" stroke-width="1"/>
+  <rect x="530" y="96" width="22" height="13" fill="var(--surface-muted)" stroke="var(--text-faint)" stroke-width="1"/>
+  <text x="560" y="107" font-size="13" text-anchor="start" fill="var(--text)">parça · 58,5 kelime</text>
+  <rect x="530" y="124" width="22" height="13" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="1"/>
+  <text x="560" y="135" font-size="13" text-anchor="start" fill="var(--text)">cümle · 21,0 kelime</text>
+  <rect x="530" y="152" width="22" height="13" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
+  <text x="560" y="163" font-size="13" text-anchor="start" fill="var(--text)">önerme · 11,2 kelime</text>
+  <line x1="16" y1="382" x2="704" y2="382" stroke="var(--border)" stroke-width="1"/>
+  <text x="16" y="406" font-size="13" text-anchor="start" fill="var(--text-muted)">bulunan birim geldiği parçaya çevrildi, ilk beş farklı parça sayıldı</text>
+  <text x="16" y="428" font-size="13" text-anchor="start" fill="var(--text-muted)">birim küçüldükçe bulma oranı artıyor; eğitilmiş getiricide fark daralıyor</text>
 </svg>

@@ -1,36 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" role="img" aria-label="İç içe üç kutu: dıştaki sanal makine ya da kap katmanı, ortadaki süreç yalıtımı katmanı, içteki izin katmanı; her katmanın sağında ne durdurduğu yazılı; en altta hiçbir katmanın durdurmadığı şey: izinli kanaldan veri sızması.">
-  <rect x="20" y="40" width="440" height="290" rx="10" fill="var(--surface)" stroke="var(--text-faint)" stroke-width="1.2" />
-  <text x="36" y="62" font-size="13" font-weight="bold" fill="var(--text)">sanal makine ya da kap</text>
-  <text x="36" y="80" font-size="13" fill="var(--text-muted)">ayrı çekirdek: mikro sanal makine, 5 MB'tan az, 125 ms'den kısa</text>
-
-  <rect x="40" y="96" width="400" height="220" rx="8" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="1.2" />
-  <text x="56" y="118" font-size="13" font-weight="bold" fill="var(--text)">süreç yalıtımı</text>
-  <text x="56" y="136" font-size="13" fill="var(--text-muted)">dosya: yalnızca çalışma dizinine yazma</text>
-  <text x="56" y="152" font-size="13" fill="var(--text-muted)">ağ: yalnızca izin listesindeki alan adları, vekil üzerinden</text>
-
-  <rect x="60" y="166" width="360" height="136" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.2" />
-  <text x="76" y="188" font-size="13" font-weight="bold" fill="var(--text)">izin katmanı</text>
-  <text x="76" y="206" font-size="13" fill="var(--text-muted)">her araç çağrısı bir politikaya karşı sınanır</text>
-  <text x="76" y="222" font-size="13" fill="var(--text-muted)">en az ayrıcalık: görevin gerektirdiği kadar</text>
-  <text x="76" y="238" font-size="13" fill="var(--text-muted)">geri alınamaz eylem: kullanıcı onayı</text>
-
-  <rect x="80" y="252" width="320" height="36" rx="5" fill="var(--surface)" stroke="var(--accent)" stroke-width="1" />
-  <text x="240" y="274" font-size="13" text-anchor="middle" fill="var(--text)">ajanın eylemleri: kabuk, dosya, ağ, araç</text>
-
-  <text x="490" y="62" font-size="13" font-weight="bold" fill="var(--text)">durdurur</text>
-  <text x="490" y="80" font-size="13" fill="var(--text)">makineden kaçış, öbür</text>
-  <text x="490" y="96" font-size="13" fill="var(--text)">kiracıya sızma</text>
-
-  <text x="490" y="136" font-size="13" fill="var(--text)">çalışma dizini dışına yazma,</text>
-  <text x="490" y="152" font-size="13" fill="var(--text)">izinsiz sunucuya bağlanma,</text>
-  <text x="490" y="168" font-size="13" fill="var(--text)">kabuk ayarını değiştirme</text>
-
-  <text x="490" y="206" font-size="13" fill="var(--text)">politika dışı çağrı, onaysız</text>
-  <text x="490" y="222" font-size="13" fill="var(--text)">ödeme ya da silme; kaçış</text>
-  <text x="490" y="238" font-size="13" fill="var(--text)">istemi ayrı adla sorulur</text>
-
-  <line x1="20" y1="344" x2="700" y2="344" stroke="var(--border)" />
-  <text x="20" y="366" font-size="13" font-weight="bold" fill="var(--text)">durdurmaz:</text>
-  <text x="110" y="366" font-size="13" fill="var(--text)">izinli bir kanaldan — e-posta aracı, form alanı — özel verinin dışarı çıkması.</text>
-  <text x="20" y="386" font-size="13" fill="var(--text-muted)">Katmanlar Firecracker, Claude Code belgelendirmesi (hakemsiz) ve en az ayrıcalık ilkesinden.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" role="img" aria-label="İç içe üç kutu: dıştaki sanal makine ya da kap, ortadaki süreç yalıtımı, içteki izin katmanı; her katmanın sağında ne durdurduğu yazılı; en altta hiçbirinin durdurmadığı şey: izin verilen eylemin kötüye kullanılması.">
+  <rect x="20" y="30" width="440" height="328" rx="10" fill="var(--surface)" stroke="var(--text-faint)" stroke-width="1.2" />
+  <text x="36" y="52" font-size="13" font-weight="bold" fill="var(--text)">sanal makine ya da kap</text>
+  <text x="36" y="70" font-size="13" fill="var(--text-muted)">sanal makine: kendi çekirdeği, 5 MB'tan az ek bellek</text>
+  <text x="36" y="87" font-size="13" fill="var(--text-muted)">kap: kendi dosya sistemi, öteki kaplarla ortak çekirdek</text>
+  <rect x="40" y="102" width="400" height="242" rx="8" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="1.2" />
+  <text x="56" y="124" font-size="13" font-weight="bold" fill="var(--text)">süreç yalıtımı</text>
+  <text x="56" y="142" font-size="13" fill="var(--text-muted)">yazma: yalnız çalışma dizini · okuma: çoğu dosya</text>
+  <text x="56" y="159" font-size="13" fill="var(--text-muted)">ağ: yalnız izin verilen adresler</text>
+  <text x="56" y="176" font-size="13" fill="var(--text-muted)">anlatılan üründe yalnız kabuk komutlarını kapsar</text>
+  <rect x="60" y="190" width="360" height="140" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.2" />
+  <text x="76" y="212" font-size="13" font-weight="bold" fill="var(--text)">izin katmanı</text>
+  <text x="76" y="230" font-size="13" fill="var(--text-muted)">her çağrı bir izin kuralına karşı sınanır</text>
+  <text x="76" y="247" font-size="13" fill="var(--text-muted)">gerekmeyen araç baştan verilmez</text>
+  <text x="76" y="264" font-size="13" fill="var(--text-muted)">geri alınamaz eylem: kullanıcı onayı</text>
+  <rect x="80" y="278" width="320" height="36" rx="5" fill="var(--surface)" stroke="var(--accent)" stroke-width="1" />
+  <text x="240" y="300" font-size="13" text-anchor="middle" fill="var(--text)">ajanın eylemleri: kabuk, dosya, ağ, araç</text>
+  <text x="490" y="52" font-size="13" font-weight="bold" fill="var(--text)">durdurur</text>
+  <text x="490" y="70" font-size="13" fill="var(--text)">makinenin geri kalanına</text>
+  <text x="490" y="87" font-size="13" fill="var(--text)">dokunmayı</text>
+  <text x="490" y="142" font-size="13" fill="var(--text)">çalışma dizini dışına</text>
+  <text x="490" y="159" font-size="13" fill="var(--text)">yazmayı, izinsiz adrese</text>
+  <text x="490" y="176" font-size="13" fill="var(--text)">bağlanmayı</text>
+  <text x="490" y="230" font-size="13" fill="var(--text)">izin dışı çağrıyı,</text>
+  <text x="490" y="247" font-size="13" fill="var(--text)">onaysız ödeme ya da</text>
+  <text x="490" y="264" font-size="13" fill="var(--text)">silmeyi</text>
+  <line x1="20" y1="374" x2="700" y2="374" stroke="var(--border)" />
+  <text x="20" y="396" font-size="13" font-weight="bold" fill="var(--text)">durdurmaz:</text>
+  <text x="110" y="396" font-size="13" fill="var(--text)">izin verilen eylemin kötüye kullanılmasını. Örneğin e-posta aracıyla</text>
+  <text x="110" y="414" font-size="13" fill="var(--text)">özel veri göndermeyi ya da çalışma dizinindeki kodu bozmayı.</text>
 </svg>

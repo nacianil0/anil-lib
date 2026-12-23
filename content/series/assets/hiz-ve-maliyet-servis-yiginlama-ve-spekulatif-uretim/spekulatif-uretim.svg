@@ -26,7 +26,7 @@
   <line x1="546" y1="92" x2="546" y2="128" stroke="var(--border)" stroke-width="1"/>
 
   <rect x="120" y="130" width="456" height="30" fill="var(--surface-muted)" stroke="var(--text-muted)" stroke-width="1"/>
-  <text x="348" y="150" font-size="13" text-anchor="middle" fill="var(--text)">büyük model: yedi konumun tamamı tek geçişte</text>
+  <text x="348" y="150" font-size="13" text-anchor="middle" fill="var(--text)">büyük model: yedi öneriyi tek geçişte denetler</text>
   <text x="16" y="150" font-size="13" text-anchor="start" fill="var(--text-muted)">doğrulama</text>
 
   <text x="16" y="192" font-size="13" text-anchor="start" fill="var(--text)">sonuç</text>

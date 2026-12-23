@@ -1,48 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 372" role="img" aria-label="Üç sütunlu şema; her sütun ezberi büyüten bir etken ve ölçülmüş sayıları. Birinci sütun kapasite: aynı ailede büyük model küçüğünden iki ile beş kat fazla ezberler, 6 milyarlık model derlemin en az yüzde 1'ini birebir üretir. İkinci sütun tekrar: veride on kez geçen dizi bir kez geçenden yaklaşık bin kat sık üretilir, ilişki doğrusal değil üstü doğrusal; tekilleştirme ezberlenmiş metin üretimini on kat düşürür; tekrarlanmayan dizide tespit rastgele düzeyinde. Üçüncü sütun bağlam: 6 milyarlık modelde, tekrarlanan dizileri fazla temsil eden değerlendirme kümesinde, 50 token'lık önekle dizilerin yüzde 33'ü, 450 token'lık önekle yüzde 65'i çıkarılabilir. Altta ezber taksonomisi üç kutu: beşten çok tekrarlanan dizinin ezberden okunması, şablon gibi öngörülebilir dizinin yeniden kurulması, ikisi de olmayan nadir dizinin anımsanması; en hızlı büyüyen üçüncüsüdür. En altta ilişkilerin log-doğrusal olduğu, eğri çizilmediği ve sayıların metindeki çalışmalardan alındığı yazılıdır.">
-  <text x="20" y="26" font-size="13" font-weight="bold" fill="var(--text)">Ezberi büyüten üç etken (çıkarılabilir ezber)</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 356" role="img" aria-label="İki yatay çubuk grafik. Üstte modele dizinin başı verildiğinde 100 diziden kaçının aynen geri geldiği: 50 token'lık ipucuyla 33, 450 token'lık ipucuyla 65; model 10 kat büyüyünce orana 19 puan ekleniyor. Küçük modelin kendi oranı kesikli çizilmiştir, ölçülmüş bir değer değildir. Altta ipucu verilmeden aynı dizinin ne sıklıkta çıktığı: veride 1 kez geçen dizi 1 sayılınca, 10 kez geçen dizi orantılı olsaydı 10 olurdu; ölçülen yaklaşık 1.000. İlk iki çubuk bu ölçekte neredeyse görünmez.">
+  <text x="20" y="26" font-size="14" font-weight="bold" fill="var(--text)">İpucu verince: 100 diziden kaçı aynen geri geliyor?</text>
+  <text x="20" y="59" font-size="13" fill="var(--text)">İpucu: 50 token</text>
+  <rect x="250" y="42" width="145.2" height="24" fill="var(--cool)" />
+  <text x="403.2" y="59" font-size="13" font-weight="bold" fill="var(--text)">33</text>
+  <text x="20" y="93" font-size="13" fill="var(--text)">İpucu: 450 token</text>
+  <rect x="250" y="76" width="286" height="24" fill="var(--cool)" />
+  <text x="544" y="93" font-size="13" font-weight="bold" fill="var(--text)">65</text>
+  <text x="20" y="127" font-size="13" fill="var(--text)">Yer: 10 kat büyük model</text>
+  <rect x="250" y="110" width="145" height="24" fill="none" stroke="var(--text-faint)" stroke-dasharray="5 4" />
+  <text x="322.5" y="127" font-size="13" text-anchor="middle" fill="var(--text-muted)">küçük modelin oranı</text>
+  <rect x="395" y="110" width="83.6" height="24" fill="var(--cool)" />
+  <text x="486.6" y="127" font-size="13" font-weight="bold" fill="var(--text)">+19 puan</text>
+  <line x1="250" y1="38" x2="250" y2="140" stroke="var(--text-muted)" />
+  <text x="20" y="160" font-size="13" fill="var(--text-muted)">İlk iki satır 6 milyar parametreli model. Küme, çok yinelenen dizileri bilerek içeriyor.</text>
 
-  <rect x="20" y="40" width="216" height="140" fill="var(--surface-muted)" />
-  <text x="30" y="62" font-size="13" font-weight="bold" fill="var(--text)">1. kapasite</text>
-  <text x="30" y="84" font-size="13" fill="var(--text)">aynı ailede büyük model</text>
-  <text x="30" y="102" font-size="13" fill="var(--text)">küçüğünden 2–5 kat fazla</text>
-  <text x="30" y="120" font-size="13" fill="var(--text)">ezberler; 6 milyarlık model</text>
-  <text x="30" y="138" font-size="13" fill="var(--text)">derlemin ≥ %1'ini birebir</text>
-  <text x="30" y="156" font-size="13" fill="var(--text)">üretir</text>
-
-  <rect x="252" y="40" width="216" height="140" fill="var(--accent-soft)" />
-  <text x="262" y="62" font-size="13" font-weight="bold" fill="var(--text)">2. tekrar (üstü doğrusal)</text>
-  <text x="262" y="84" font-size="13" fill="var(--text)">10 kez geçen dizi, 1 kez</text>
-  <text x="262" y="102" font-size="13" fill="var(--text)">geçenden ≈ 1.000 kat sık</text>
-  <text x="262" y="120" font-size="13" fill="var(--text)">üretilir; tekilleştirme</text>
-  <text x="262" y="138" font-size="13" fill="var(--text)">üretimi 10 kat düşürür;</text>
-  <text x="262" y="156" font-size="13" fill="var(--text)">tekrarsızda tespit rastgele</text>
-
-  <rect x="484" y="40" width="216" height="140" fill="var(--surface-muted)" />
-  <text x="494" y="62" font-size="13" font-weight="bold" fill="var(--text)">3. bağlam</text>
-  <text x="494" y="84" font-size="13" fill="var(--text)">6 milyarlık modelde</text>
-  <text x="494" y="102" font-size="13" fill="var(--text)">50 token önek → %33</text>
-  <text x="494" y="120" font-size="13" fill="var(--text)">450 token önek → %65</text>
-  <text x="494" y="138" font-size="13" fill="var(--text)">çıkarılabilir; uzun ipucu,</text>
-  <text x="494" y="156" font-size="13" fill="var(--text)">kolay geri çağırma</text>
-
-  <text x="20" y="208" font-size="13" font-weight="bold" fill="var(--text)">Ezberin üç türü</text>
-
-  <rect x="20" y="222" width="216" height="94" fill="var(--surface-muted)" />
-  <text x="30" y="244" font-size="13" font-weight="bold" fill="var(--text)">ezberden okuma</text>
-  <text x="30" y="264" font-size="13" fill="var(--text)">dizi veride > 5 kez</text>
-  <text x="30" y="282" font-size="13" fill="var(--text)">tekrarlanmış; alıntı gibi</text>
-
-  <rect x="252" y="222" width="216" height="94" fill="var(--surface-muted)" />
-  <text x="262" y="244" font-size="13" font-weight="bold" fill="var(--text)">yeniden kurma</text>
-  <text x="262" y="264" font-size="13" fill="var(--text)">artan sayı, tekrarlanan alt</text>
-  <text x="262" y="282" font-size="13" fill="var(--text)">dizi; öngörülebilir şablon</text>
-
-  <rect x="484" y="222" width="216" height="94" fill="var(--accent-soft)" />
-  <text x="494" y="244" font-size="13" font-weight="bold" fill="var(--text)">anımsama</text>
-  <text x="494" y="264" font-size="13" fill="var(--text)">ikisi de değil, nadir dizi;</text>
-  <text x="494" y="282" font-size="13" fill="var(--text)">ölçekle en hızlı büyüyen</text>
-  <text x="494" y="300" font-size="13" fill="var(--text)">tür</text>
-
-  <text x="20" y="340" font-size="13" fill="var(--text-muted)">Üç ilişki log-doğrusaldır; eğri çizilmedi, yalnızca ölçülmüş yönler ve sayılar.</text>
-  <text x="20" y="358" font-size="13" fill="var(--text-muted)">Sayılar Carlini ve ark., Kandpal ve ark., Lee ve ark. ve Prashanth ve ark.'tan.</text>
+  <line x1="20" y1="180" x2="700" y2="180" stroke="var(--border)" />
+  <text x="20" y="208" font-size="14" font-weight="bold" fill="var(--text)">İpucu vermeden: aynı dizi kendiliğinden ne sıklıkta çıkıyor?</text>
+  <text x="20" y="241" font-size="13" fill="var(--text)">Sebep: veride 1 kez</text>
+  <rect x="250" y="224" width="0.4" height="24" fill="var(--accent)" />
+  <text x="260" y="241" font-size="13" font-weight="bold" fill="var(--text)">1</text>
+  <text x="20" y="275" font-size="13" fill="var(--text)">10 kez, orantılı olsaydı</text>
+  <rect x="250" y="258" width="4.4" height="24" fill="none" stroke="var(--text-faint)" />
+  <text x="264" y="275" font-size="13" font-weight="bold" fill="var(--text)">10</text>
+  <text x="20" y="309" font-size="13" fill="var(--text)">10 kez, ölçülen</text>
+  <rect x="250" y="292" width="440" height="24" fill="var(--accent)" />
+  <text x="680" y="309" font-size="13" font-weight="bold" text-anchor="end" fill="var(--surface)">≈ 1.000</text>
+  <line x1="250" y1="220" x2="250" y2="322" stroke="var(--text-muted)" />
+  <text x="20" y="342" font-size="13" fill="var(--text-muted)">Veride 1 kez geçen dizinin çıkma sıklığı 1 sayıldı; ölçülen değer ortalamadır.</text>
 </svg>

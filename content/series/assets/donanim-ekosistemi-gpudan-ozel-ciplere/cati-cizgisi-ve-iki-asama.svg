@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 398" role="img" aria-label="Çatı çizgisi grafiği, iki eksen logaritmik. Yatay eksen işlem yoğunluğu, yani ana bellekten okunan bayt başına işlem; işaretler 1, 10, 100 ve 1000. Dikey eksen ulaşılabilir hız, saniyede trilyon işlem; işaretler 1, 10, 100 ve 1000. Sol alttan yükselen eğik doğru bellek sınırıdır: hız eşittir 1,2 çarpı yoğunluk. Yoğunluk 229'da doğru, saniyede 275 trilyon işlemlik yatay işlem tavanına ulaşır; kesişme sırt noktası olarak işaretli. Eğik doğru üzerinde iki nokta: cihazda üretim, yığın 1, hız 1,2; bulutta üretim, yığın 32, hız 38,4. Tavanın üzerinde üçüncü nokta: 2.000 token'lık bir istemin ön dolumu, hız 275. Altta kayıt: çip saniyede 275 trilyon işlem ve saniyede 1.200 gigabayt bant genişliğine sahip; noktalar bu iki sayıdan hesaplanmıştır, ölçüm değildir.">
-  <text x="20" y="50" font-size="13" font-weight="bold" fill="var(--text)">ulaşılabilir hız: saniyede trilyon işlem</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 416" role="img" aria-label="Çatı çizgisi grafiği, iki eksen logaritmik. Yatay eksen işlem yoğunluğu: dış bellekle taşınan bayt başına işlem, 1'den 1.000'e. Dikey eksen ulaşılabilir en yüksek hız, saniyede trilyon işlem. Eğik doğru bellek sınırı: hız eşittir 1,2 çarpı yoğunluk. Yoğunluk 229'da, sırt noktasında, 275'lik yatay işlem tavanına ulaşır. Eğik doğru üzerinde iki nokta: tek istek, yığın 1, en çok 1,2; üretim, yığın 32, en çok 38,4. Tavanda üçüncü nokta: 2.000 token'lık istemin ön dolumu, en çok 275. Altta kayıt: noktalar yalnız ağırlıkları sayan kendi hesabımız ve üst sınırdır; aynı çipin 64'üyle PaLM 540B'de ölçülen kullanım ön dolumda tepenin yüzde 43 ile 76'sı, üretimde yüzde 14 ile 33'ü.">
+  <text x="20" y="50" font-size="13" font-weight="bold" fill="var(--text)">ulaşılabilir en yüksek hız: saniyede trilyon işlem</text>
 
   <line x1="90" y1="70" x2="90" y2="300" stroke="var(--border)" />
   <line x1="90" y1="300" x2="670" y2="300" stroke="var(--border)" />
@@ -11,7 +11,7 @@
   <text x="82" y="284" font-size="13" text-anchor="end" fill="var(--text-muted)">1</text>
   <text x="82" y="217" font-size="13" text-anchor="end" fill="var(--text-muted)">10</text>
   <text x="82" y="151" font-size="13" text-anchor="end" fill="var(--text-muted)">100</text>
-  <text x="82" y="84" font-size="13" text-anchor="end" fill="var(--text-muted)">1000</text>
+  <text x="82" y="84" font-size="13" text-anchor="end" fill="var(--text-muted)">1.000</text>
   <text x="82" y="122" font-size="13" text-anchor="end" fill="var(--cool)">275</text>
 
   <line x1="135" y1="300" x2="135" y2="304" stroke="var(--border)" />
@@ -21,7 +21,7 @@
   <text x="135" y="318" font-size="13" text-anchor="middle" fill="var(--text-muted)">1</text>
   <text x="285" y="318" font-size="13" text-anchor="middle" fill="var(--text-muted)">10</text>
   <text x="435" y="318" font-size="13" text-anchor="middle" fill="var(--text-muted)">100</text>
-  <text x="585" y="318" font-size="13" text-anchor="middle" fill="var(--text-muted)">1000</text>
+  <text x="585" y="318" font-size="13" text-anchor="middle" fill="var(--text-muted)">1.000</text>
   <text x="489" y="318" font-size="13" text-anchor="middle" font-weight="bold" fill="var(--text)">229</text>
 
   <line x1="489" y1="122" x2="489" y2="300" stroke="var(--text-faint)" stroke-dasharray="4 4" />
@@ -36,17 +36,18 @@
   <text x="480" y="104" font-size="13" text-anchor="end" font-weight="bold" fill="var(--text)">sırt noktası: bayt başına 229 işlem</text>
 
   <circle cx="135" cy="274.7" r="4.5" fill="var(--text-muted)" />
-  <text x="150" y="292" font-size="13" fill="var(--text)">cihazda üretim, yığın 1: 1,2</text>
+  <text x="150" y="292" font-size="13" fill="var(--text)">tek istek, yığın 1: en çok 1,2</text>
 
   <circle cx="360.8" cy="174.4" r="4.5" fill="var(--text-muted)" />
-  <text x="350" y="168" font-size="13" text-anchor="end" fill="var(--text)">bulutta üretim, yığın 32: 38,4</text>
+  <text x="350" y="168" font-size="13" text-anchor="end" fill="var(--text)">üretim, yığın 32: en çok 38,4</text>
 
   <circle cx="630.2" cy="117.4" r="4.5" fill="var(--text-muted)" />
   <line x1="630.2" y1="123" x2="630.2" y2="134" stroke="var(--text-faint)" />
-  <text x="545" y="148" font-size="13" fill="var(--text)">ön dolum: 275</text>
+  <text x="545" y="148" font-size="13" fill="var(--text)">ön dolum: en çok 275</text>
   <text x="545" y="166" font-size="13" fill="var(--text-muted)">(2.000 token'lık istem)</text>
 
-  <text x="90" y="340" font-size="13" fill="var(--text-muted)">işlem yoğunluğu: ana bellekten okunan bayt başına işlem (logaritmik)</text>
-  <text x="20" y="366" font-size="13" fill="var(--text-faint)">Çip: saniyede 275 trilyon işlem ve saniyede 1.200 GB bant genişliği (26. makaledeki çip).</text>
-  <text x="20" y="384" font-size="13" fill="var(--text-faint)">Noktalar bu iki sayıdan hesaplanmıştır; ölçüm değil, kendi hesabımız.</text>
+  <text x="90" y="340" font-size="13" fill="var(--text-muted)">işlem yoğunluğu: dış bellekle taşınan bayt başına işlem (logaritmik)</text>
+  <text x="20" y="366" font-size="13" fill="var(--text-faint)">Çip TPU v4: saniyede 275 trilyon işlem, 1,2 TB bant genişliği. Noktalar yalnız ağırlıkları</text>
+  <text x="20" y="384" font-size="13" fill="var(--text-faint)">sayan kendi hesabımız; üst sınırdır. Aynı çipin 64'üyle PaLM 540B'de ölçülen kullanım:</text>
+  <text x="20" y="402" font-size="13" fill="var(--text-faint)">ön dolumda tepenin yüzde 43 ile 76'sı, üretimde yüzde 14 ile 33'ü.</text>
 </svg>

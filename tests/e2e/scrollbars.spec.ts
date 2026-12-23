@@ -266,7 +266,7 @@ test.describe("scrollbars on a pointer screen", () => {
     const pager = page.getByRole("navigation", { name: "Sayfa gezintisi" });
     await expect(pager).toBeVisible();
 
-    const prose = page.locator(".prose-reader");
+    const prose = page.locator('.prose-reader[data-only-view="tam"]');
     const measure = () =>
       prose.evaluate((element) => ({
         horizontalBar: (element as HTMLElement).offsetHeight - element.clientHeight,

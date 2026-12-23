@@ -1,4 +1,4 @@
-<svg viewBox="0 0 720 322" xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="0 0 720 350" xmlns="http://www.w3.org/2000/svg">
   <text x="16" y="26" font-size="14" text-anchor="start" fill="var(--text)">Maskenin göremediği şey</text>
 
   <text x="360" y="56" font-size="13" text-anchor="middle" fill="var(--text)">başlangıç</text>
@@ -7,7 +7,7 @@
   <line x1="356" y1="76" x2="204" y2="124" stroke="var(--border)" stroke-width="1"/>
   <text x="272" y="92" font-size="13" text-anchor="middle" fill="var(--text-muted)">0 · 0,45</text>
   <line x1="364" y1="76" x2="516" y2="124" stroke="var(--border)" stroke-width="1"/>
-  <text x="448" y="92" font-size="13" text-anchor="middle" fill="var(--text-muted)">1 · 0,30</text>
+  <text x="448" y="92" font-size="13" text-anchor="middle" fill="var(--text-muted)">1 · 0,45</text>
 
   <circle cx="200" cy="130" r="5" fill="var(--accent)"/>
   <circle cx="520" cy="130" r="5" fill="var(--cool)"/>
@@ -32,7 +32,10 @@
   <text x="200" y="234" font-size="13" text-anchor="middle" fill="var(--text-muted)">tek tamamlama; 1 ile bitmiyor</text>
   <text x="520" y="234" font-size="13" text-anchor="middle" fill="var(--text-muted)">on altı tamamlama; yarısı 1 ile bitiyor</text>
 
-  <text x="16" y="262" font-size="13" text-anchor="start" fill="var(--text-muted)">maske iki dalı da geçerli sayar; yeniden ölçekleme sonrası sol dal 0,45 ÷ 0,75 = 0,6</text>
-  <text x="16" y="284" font-size="13" text-anchor="start" fill="var(--text-faint)">kısıt altında 1 ile bitme oranı yüzde 90'dan yüzde 30'a düşüyor</text>
-  <text x="16" y="306" font-size="13" text-anchor="start" fill="var(--text-faint)">dal olasılıkları çalışmanın örnek dağılımı; dört kutu on altı tamamlamayı temsil eder</text>
+  <text x="200" y="262" font-size="13" text-anchor="middle" fill="var(--text-muted)">buradan geçerli bir sona varma olasılığı:</text>
+  <text x="200" y="281" font-size="13" text-anchor="middle" fill="var(--accent)">on milyarda 4</text>
+  <text x="520" y="262" font-size="13" text-anchor="middle" fill="var(--text-muted)">buradan geçerli bir sona varma olasılığı:</text>
+  <text x="520" y="281" font-size="13" text-anchor="middle" fill="var(--cool)">yüzde 2</text>
+  <text x="16" y="314" font-size="13" text-anchor="start" fill="var(--text-muted)">maske iki dalı da açık bulur ve eşit pay verir: 0,45 ÷ 0,90 = 0,5; varma olasılıklarını görmez</text>
+  <text x="16" y="336" font-size="13" text-anchor="start" fill="var(--text-faint)">dal olasılıkları çalışmanın örnek dağılımı; dört kutu on altı tamamlamayı temsil eder</text>
 </svg>

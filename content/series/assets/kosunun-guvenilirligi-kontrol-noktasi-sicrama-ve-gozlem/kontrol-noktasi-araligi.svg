@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 466" role="img" aria-label="Bir çizgi grafiği. Yatay eksen kayıt aralığı T, 0'dan 120 dakikaya; dikey eksen kaybedilen süre, yüzde 0'dan 60'a. Kesikli iki eğri: kaydın maliyeti δ bölü T soldan hızla inen bir eğri, arızanın sildiği iş T bölü 2M sıfırdan yükselen bir doğru. Kalın üçüncü eğri toplam kayıptır ve U biçimindedir. İki kesikli eğrinin kesiştiği yerde ikisi de yüzde 7,3'tür; toplamın en küçük noktası aynı aralıkta durur: T yıldız 27,2 dakika, kayıp yüzde 14,7. Altta: toplam, iki kaybın eşitlendiği yerde en küçüktür; δ bölü T eşittir T bölü 2M, buradan T yıldız eşittir karekök 2δM ve toplam kayıp karekök 2δ bölü M. Kayıt: δ 2 dakika, M 185,6 dakika; eğriler formülden çizilmiştir, ölçüm değildir.">
-  <text x="20.0" y="30.0" font-size="13" fill="var(--text)">Kontrol noktası aralığı: iki kayıp ters yönde, en iyi nokta dengede</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 466" role="img" aria-label="Bir çizgi grafiği. Yatay eksen kayıt aralığı T, 0'dan 120 dakikaya; dikey eksen boşa giden süre, yüzde 0'dan 60'a. Kesikli iki eğri: kaydın bedeli δ bölü T soldan hızla iner, arızanın sildiği iş T bölü 2M sıfırdan düz bir çizgiyle yükselir. Kalın üçüncü eğri ikisinin toplamıdır, U biçimindedir ve dibi yassıdır. Kesikli eğriler 27,2 dakikada kesişir, orada ikisi de yüzde 7,3'tür. Toplamın en küçük noktası aynı aralıkta, yüzde 14,7'dedir. Altta formül: δ bölü T eşittir T bölü 2M, buradan T yıldız eşittir karekök 2δM ve boşa giden pay karekök 2δ bölü M. Kayıt: δ 2 dakika, M 185,6 dakika; eğriler formülden çizildi, ölçüm değildir.">
+  <text x="20.0" y="30.0" font-size="13" fill="var(--text)">Kontrol noktası aralığı: iki bedel ters yönde, en iyi nokta eşitlikte</text>
   <line x1="20" y1="42" x2="700" y2="42" stroke="var(--border)" />
-  <text x="20.0" y="60.0" font-size="13" fill="var(--text-muted)">kaybedilen süre, yüzde</text>
+  <text x="20.0" y="60.0" font-size="13" fill="var(--text-muted)">boşa giden süre, yüzde</text>
   <line x1="90.0" y1="330.0" x2="680.0" y2="330.0" stroke="var(--border)" />
   <line x1="90.0" y1="330.0" x2="90.0" y2="70.0" stroke="var(--border)" />
   <line x1="90.0" y1="330.0" x2="90.0" y2="335.0" stroke="var(--text-faint)" />
@@ -40,13 +40,13 @@
   <circle cx="224.0" cy="266.4" r="5" fill="var(--accent)" />
   <circle cx="224.0" cy="298.2" r="4" fill="var(--text)" />
   <line x1="228.0" y1="261.4" x2="300" y2="145" stroke="var(--text-faint)" stroke-dasharray="3 3" />
-  <text x="304.0" y="140.0" font-size="13" font-weight="bold" fill="var(--accent)">en iyi nokta: T* = 27,2 dk, kayıp %14,7</text>
+  <text x="304.0" y="140.0" font-size="13" font-weight="bold" fill="var(--accent)">en iyi nokta: T* = 27,2 dk, boşa giden %14,7</text>
   <line x1="229.0" y1="297.2" x2="386" y2="292" stroke="var(--text-faint)" stroke-dasharray="3 3" />
-  <text x="392.0" y="296.0" font-size="13" font-weight="bold" fill="var(--text)">iki kayıp eşit: ikisi de %7,3</text>
-  <text x="132.0" y="100.0" font-size="13" font-weight="bold" fill="var(--cool)">kaydın maliyeti δ/T</text>
+  <text x="392.0" y="296.0" font-size="13" font-weight="bold" fill="var(--text)">iki bedel eşit: ikisi de %7,3</text>
+  <text x="132.0" y="100.0" font-size="13" font-weight="bold" fill="var(--cool)">kaydın bedeli δ/T</text>
   <text x="680.0" y="250.0" font-size="13" font-weight="bold" text-anchor="end" fill="var(--text-muted)">arızanın sildiği iş T/(2M)</text>
-  <text x="581.7" y="194.6" font-size="13" font-weight="bold" text-anchor="end" fill="var(--accent)">toplam kayıp</text>
-  <text x="20.0" y="402.0" font-size="13" fill="var(--text)">Sık kaydedersen birinci kayıp, seyrek kaydedersen ikinci kayıp büyür. Toplam, ikisinin</text>
-  <text x="20.0" y="422.0" font-size="13" fill="var(--text)">eşitlendiği yerde en küçüktür: δ/T = T/(2M) → T* = √(2δM), toplam kayıp √(2δ/M).</text>
+  <text x="581.7" y="194.6" font-size="13" font-weight="bold" text-anchor="end" fill="var(--accent)">toplam</text>
+  <text x="20.0" y="402.0" font-size="13" fill="var(--text)">Sık kaydedersen birinci bedel, seyrek kaydedersen ikinci bedel büyür. Toplam, ikisinin</text>
+  <text x="20.0" y="422.0" font-size="13" fill="var(--text)">eşitlendiği yerde en küçüktür: δ/T = T/(2M) → T* = √(2δM), boşa giden pay √(2δ/M).</text>
   <text x="20.0" y="452.0" font-size="13" fill="var(--text-faint)">δ = 2 dakika, M = 185,6 dakika. Eğriler formülden çizildi, ölçüm değildir; M bizim hesabımızdır.</text>
 </svg>

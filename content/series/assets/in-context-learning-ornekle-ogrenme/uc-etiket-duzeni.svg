@@ -24,10 +24,10 @@
   <text x="361" y="198" font-size="13" text-anchor="middle" fill="var(--cool)">yalnızca görev tanıma</text>
   <text x="594" y="198" font-size="13" text-anchor="middle" fill="var(--accent)">yalnızca görev öğrenme</text>
 
-  <text x="127" y="228" font-size="13" text-anchor="middle" fill="var(--text-faint)">her zaman en iyi</text>
+  <text x="127" y="228" font-size="13" text-anchor="middle" fill="var(--text-faint)">çoğu ölçümde en iyi</text>
   <text x="361" y="228" font-size="13" text-anchor="middle" fill="var(--text-faint)">ölçekle değişmiyor</text>
-  <text x="594" y="228" font-size="13" text-anchor="middle" fill="var(--text-faint)">ölçekle yükseliyor</text>
+  <text x="594" y="228" font-size="13" text-anchor="middle" fill="var(--text-faint)">kolay işlerde ölçekle yükseliyor</text>
 
-  <text x="16" y="272" font-size="13" text-anchor="start" fill="var(--text-muted)">soyut simgeler ön eğitimde hiçbir çağrışım taşımaz; başarı ancak eşlemeyi çıkarmakla gelir</text>
+  <text x="16" y="272" font-size="13" text-anchor="start" fill="var(--text-muted)">simge, etiket adından gelen ipucunu siler; neyi gösterdiği ancak örneklerden çıkar</text>
   <text x="16" y="298" font-size="13" text-anchor="start" fill="var(--text-faint)">on altı sınıflandırma kümesi, üç model ailesi, 8 ile 32 arası gösterim</text>
 </svg>

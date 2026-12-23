@@ -1,5 +1,5 @@
 <svg viewBox="0 0 720 290" xmlns="http://www.w3.org/2000/svg">
-  <text x="16" y="26" font-size="14" text-anchor="start" fill="var(--text)">Anlamı birebir aynı istemlerin verdiği sonuçlar</text>
+  <text x="16" y="26" font-size="14" text-anchor="start" fill="var(--text)">Anlamı aynı istemlerin aldığı puanlar (noktalar temsilîdir)</text>
 
   <text x="365" y="74" font-size="13" text-anchor="middle" fill="var(--text-muted)">eşdeğer biçimlerin yarattığı aralık</text>
   <line x1="130" y1="88" x2="600" y2="88" stroke="var(--text-muted)" stroke-width="1"/>
@@ -30,8 +30,8 @@
 
   <circle cx="455" cy="164" r="7" fill="var(--accent)"/>
   <line x1="455" y1="174" x2="490" y2="212" stroke="var(--accent)" stroke-width="1" stroke-dasharray="4 3"/>
-  <text x="498" y="218" font-size="13" text-anchor="start" fill="var(--accent)">tek denemede gördüğün sonuç</text>
+  <text x="498" y="218" font-size="13" text-anchor="start" fill="var(--accent)">tek yazılışta gördüğün puan</text>
 
-  <text x="16" y="254" font-size="13" text-anchor="start" fill="var(--text-muted)">aynı görev, aynı model, yalnızca noktalama ve boşluk farkı</text>
-  <text x="16" y="278" font-size="13" text-anchor="start" fill="var(--text-faint)">tipik görevde aralık 7,5 puan; ölçülen en geniş aralık 76 puan</text>
+  <text x="16" y="254" font-size="13" text-anchor="start" fill="var(--text-muted)">aynı görev, aynı model, yalnız yazılış farkı</text>
+  <text x="16" y="278" font-size="13" text-anchor="start" fill="var(--text-faint)">on biçimle ortanca aralık 7,5 puan; 13 milyar parametreli modelde 76 puana kadar</text>
 </svg>

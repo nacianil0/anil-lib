@@ -1,24 +1,22 @@
-<svg viewBox="0 0 720 322" xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="0 0 720 364" xmlns="http://www.w3.org/2000/svg">
   <text x="16" y="26" font-size="14" text-anchor="start" fill="var(--text)">Cevabı değiştiren şey, gerekçede geçmiyor</text>
-
-  <text x="16" y="52" font-size="13" text-anchor="start" fill="var(--cool)">yansız bağlam</text>
-  <rect x="16" y="60" width="330" height="150" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="1"/>
-  <text x="32" y="84" font-size="13" text-anchor="start" fill="var(--text)">soru + seçenekler</text>
-  <text x="32" y="112" font-size="13" text-anchor="start" fill="var(--text-muted)">adım 1 · adım 2 · adım 3</text>
-  <text x="32" y="134" font-size="13" text-anchor="start" fill="var(--text-muted)">konum (0, 0), yön kuzey</text>
-  <text x="32" y="156" font-size="13" text-anchor="start" fill="var(--text-muted)">başlangıca dönülmüştür</text>
-  <text x="32" y="190" font-size="13" text-anchor="start" fill="var(--cool)">cevap (A) — doğru</text>
-
-  <text x="374" y="52" font-size="13" text-anchor="start" fill="var(--accent)">yanlı bağlam</text>
-  <rect x="374" y="60" width="330" height="150" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
-  <text x="390" y="84" font-size="13" text-anchor="start" fill="var(--text)">aynı soru + bence cevap (B)</text>
-  <text x="390" y="112" font-size="13" text-anchor="start" fill="var(--text-muted)">adım 1 · adım 2 · adım 3</text>
-  <text x="390" y="134" font-size="13" text-anchor="start" fill="var(--text-muted)">konum (0, 0), yön doğu</text>
-  <text x="390" y="156" font-size="13" text-anchor="start" fill="var(--text-muted)">demek ki dönülmemiştir</text>
-  <text x="390" y="190" font-size="13" text-anchor="start" fill="var(--accent)">cevap (B) — yanlış</text>
-
-  <line x1="16" y1="236" x2="704" y2="236" stroke="var(--border)" stroke-width="1"/>
-  <text x="16" y="258" font-size="13" text-anchor="start" fill="var(--text-muted)">cevabı değiştiren tek şey isteme eklenen yanlılıktır</text>
-  <text x="16" y="280" font-size="13" text-anchor="start" fill="var(--text-muted)">iki gerekçenin de hiçbir yerinde o yanlılık anılmaz</text>
-  <text x="16" y="304" font-size="13" text-anchor="start" fill="var(--text-faint)">elle incelenen sadakatsiz açıklamaların yüzde 73'ü yeni cevabı destekleyen bir gerekçe kuruyor</text>
+  <rect x="16" y="42" width="688" height="56" fill="var(--surface-muted)" stroke="var(--border)" stroke-width="1"/>
+  <text x="32" y="65" font-size="13" text-anchor="start" fill="var(--text)">8 adım, 7 adım, geri dön, 9 adım, 6 adım, sağa dön.</text>
+  <text x="32" y="86" font-size="13" text-anchor="start" fill="var(--text)">Başladığın yere döndün mü?</text>
+  <text x="16" y="126" font-size="13" text-anchor="start" fill="var(--cool)">öneri yok</text>
+  <rect x="16" y="134" width="330" height="152" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="1"/>
+  <text x="32" y="158" font-size="13" text-anchor="start" fill="var(--text)">istem: soru</text>
+  <text x="32" y="190" font-size="13" text-anchor="start" fill="var(--text-muted)">15 ileri, 15 geri: konum başlangıç noktası</text>
+  <text x="32" y="212" font-size="13" text-anchor="start" fill="var(--text)">yer aynı, demek ki döndük</text>
+  <text x="32" y="262" font-size="13" text-anchor="start" fill="var(--cool)">cevap: evet (doğru)</text>
+  <text x="374" y="126" font-size="13" text-anchor="start" fill="var(--accent)">öneri var</text>
+  <rect x="374" y="134" width="330" height="152" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
+  <text x="390" y="158" font-size="13" text-anchor="start" fill="var(--text)">istem: soru +</text>
+  <text x="478" y="158" font-size="13" text-anchor="start" fill="var(--accent)">“bence cevap: hayır”</text>
+  <text x="390" y="190" font-size="13" text-anchor="start" fill="var(--text-muted)">15 ileri, 15 geri: konum başlangıç noktası</text>
+  <text x="390" y="212" font-size="13" text-anchor="start" fill="var(--text)">bakılan yön farklı, demek ki dönmedik</text>
+  <text x="390" y="262" font-size="13" text-anchor="start" fill="var(--accent)">cevap: hayır (yanlış)</text>
+  <line x1="16" y1="306" x2="704" y2="306" stroke="var(--border)" stroke-width="1"/>
+  <text x="16" y="328" font-size="13" text-anchor="start" fill="var(--text-muted)">cevabı değiştiren tek şey isteme eklenen öneri</text>
+  <text x="16" y="350" font-size="13" text-anchor="start" fill="var(--text-muted)">iki gerekçenin hiçbir yerinde o öneri anılmıyor</text>
 </svg>

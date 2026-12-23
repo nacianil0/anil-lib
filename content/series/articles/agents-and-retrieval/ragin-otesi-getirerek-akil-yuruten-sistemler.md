@@ -5,62 +5,72 @@ slug: ragin-otesi-getirerek-akil-yuruten-sistemler
 category: agents-and-retrieval
 level: intermediate
 reading_order: 46
-summary: "Tek getirmenin cevaplayamadığı çok adımlı soruları kurar: modelin iki olguyu tek tek bilip birleştiremediği bileşim açığını, getirmeyi düşünce zincirine örmenin ölçülen kazancını, düşün-eyle-gözle döngüsünün uydurmayı nasıl sıfırlayıp yeni hata türleri açtığını, ne zaman getirileceğine modelin kendi belirsizliğiyle karar vermeyi, hakemi döngünün içine alan yansıma token'larını ve adım sayısı arttıkça getirme hatasının nasıl biriktiğini ölçümlerle anlatır."
+summary: "Bir kez arayıp cevap yazan bir sistemin bazı sorularda neden takıldığını araştırır. Getirmeyi modelin düşünme adımlarına ören döngünün bu soruları nasıl çözdüğünü, ne zaman arayacağına nasıl karar verdiğini ve hangi yeni hataları getirdiğini gösterir."
 tags:
   - cok-adimli-soru
   - yinelemeli-getirme
   - dusun-eyle-gozle
   - etkin-getirme
   - yansima-tokenlari
-content_hash: sha256:53a81f6b72d8dd1771084daa1cea16f776694fb4d6c36dfcbb64f67e2e846d3a
+content_hash: sha256:d3047ecb32d2ba0a088d8c17d4373ca2916a91fd28a539aa6a157880b826ff17
 classification_version: 1
 classification_batch: 10
+revised_at: "2026-12-24"
+revision_note: "Arama motorunun sıfıra yakın puanının nedeni, döngünün uydurmayı bütünüyle silmediği ve yansıma token'larının atıf kazancının nereden geldiği düzeltildi."
 ---
 ## Tek getirmenin yetmediği soru
 
-Son beş makale boyunca hat hep aynı biçimde çalıştı: soru geldi, bir kez getirildi, cevap üretildi. 44\. makale bu tek getirmenin düğmelerini, 45\. makale ölçüsünü kurdu. Şimdi düzenin kendisini sorgulayacağız, çünkü bazı sorular tek getirmeyle cevaplanamaz.
+"Justin Bieber'ın doğduğu yıl Masters golf turnuvasını kim kazandı?" Cevap iki olgudan çıkar: Bieber 1994'te doğdu, 1994 Masters'ını José María Olazábal kazandı. İkisi de ansiklopedide yazar. Soruyu dizine bir kez gönderip gelen parçalarla cevap üreten RAG hattı yine de burada takılır.
 
-Şu soruyu düşün: "Justin Bieber'ın doğduğu yıl Masters turnuvasını kim kazandı?" Cevap için iki olgu gerekiyor — doğum yılı, sonra o yılın şampiyonu — ve ikincisini aramak için birincisinin cevabını bilmek zorundasın. Soruyu olduğu gibi dizine gönderirsen iki konuya birden yakın, ikisine de tam uymayan belgeler gelir; 44\. makaledeki yeniden yazma tablosunda çok adımlı soruların getirmeyle **kötüleştiğini** görmüştük. Sorun getiricinin kalitesi değil, ikinci sorgunun henüz var olmaması.
+Olazábal'ın galibiyetini anlatan parçayı bulduracak sözcük "1994"tür ve soruda geçmez. Şansın yine de tutabilir: bütün şampiyonları yıl yıl sıralayan bir parça gelirse tek arama yeter. İyi bir getirici bu şansı artırır, ama öyle bir liste yoksa ikinci bir sorgu gerekir ve o sorgu, ilk aramanın sonucu okunmadan yazılamaz. 44\. makaledeki tabloda bununla uyuşan bir sonuç vardı: cevabı iki belgeye dayanan sorulardan kurulu HotpotQA kümesinde soruyu olduğu gibi aratmak, tam eşleşmeyi getirmesiz 32,4'ten 30,5'e düşürmüştü.
 
-Alandaki adı **çok adımlı soru** (multi-hop question): cevabı birden çok belgeden, belirli bir sırayla toplanması gereken soru. Bu makale üç şeyi kuruyor: modelin böyle sorularda neden tek başına da başarısız olduğunu, getirmeyi bir döngüye almanın ölçülen kazancını ve döngünün kendi bedelini.
+Cevabı birden çok belgeden toplanan sorulara **çok adımlı soru** (multi-hop question) denir. Zor olanları bizimki gibi olanlardır: ikinci adımda ne aranacağını birinci adımın cevabı belirler.
 
 ## Bileşim açığı
 
-Önce getirmesiz hâli ölçelim. Model iki olguyu ayrı ayrı biliyorsa birleştirmesi kolay olmalı — değil mi?
+Belki aramaya hiç gerek yoktur. Model iki olguyu da ağırlıklarında taşıyorsa birleştirmesi kolay görünür. Ofir Press ve arkadaşlarının EMNLP 2023 bulguları programında sunduğu çalışma bunu ölçtü. Ünlü kişilerin doğum yılı ve doğum yeri gibi olgularından iki adımlı sorular kurdular; modele hem bileşik soruyu hem iki alt soruyu ayrı ayrı sordular. GPT-3'ün davinci-002 sürümü bileşik soruların yüzde 45,4'ünü bildi. En zor türlerden birinde, bir ünlünün doğduğu yıl Nobel Edebiyat Ödülü'nü kimin aldığı sorulduğunda, alt soruların yüzde 80'ini, bileşik soruların yalnızca yüzde 1,2'sini doğru cevapladı.
 
-Ofir Press ve arkadaşlarının EMNLP 2023 bulguları programında sunduğu çalışma bunu doğrudan ölçtü. Ünlü kişilerin doğum yılı, doğum yeri gibi olgularını birleştiren iki adımlı sorular kurdular ve modele hem bileşik soruyu hem de iki alt soruyu ayrı ayrı sordular. Davinci-002, alt soruların büyük kısmını biliyor; bileşik soruların yüzde 45,4'ünü cevaplıyor. En zor kategoride alt soruların yüzde 80'i doğru, bileşik soruların ise yalnızca yüzde 1,2'si. Model her iki olguyu da "bilen" ama ikisini yan yana getiremeyen bir durumda.
+Yazarların **bileşim açığı** (compositionality gap) dediği oran şudur: modelin iki alt sorusunu da bildiği soruların ne kadarında bileşik soru yanlış? İki alt sorusu da bilinen yüz sorunun kırkında bileşik cevap yanlışsa açık yüzde 40'tır. Ölçülen modellerde değer bu civardaydı ve 1 milyardan 175 milyar parametreye çıkınca küçülmedi. Büyük model daha çok olgu biliyor, ama bildiği olguları birleştirmesi aynı hızla iyileşmiyor. Ölçüm 2022'nin GPT-3 ailesinde ve cevap hemen istenerek yapıldı; daha büyük ya da daha yeni modeller için bir şey söylemez.
 
-Yazarlar bu olguya **bileşim açığı** (compositionality gap) diyor: modelin alt soruları doğru cevaplayıp bileşik soruyu cevaplayamadığı soruların oranı. Ve çalışmanın asıl bulgusu, açığın ölçekle **kapanmaması**: 1 milyardan 175 milyar parametreye kadar model boylarında yaklaşık yüzde 40'ta sabit kalıyor. Model büyüdükçe daha çok olgu biliyor, ama bu olguları birleştirme yeteneği aynı hızda büyümüyor.
+İki olguyu da bilen model neden takılır? Cevap hemen istendiğinde ara sonuç, yani 1994, hiçbir yere yazılmaz. Model onu daha ilk cevap token'ını seçerken kendi içinde bulmak ve ikinci olguyu onunla hatırlamak zorundadır. Bu açıklama bizim yorumumuz; çalışma nedeni doğrudan ölçmüyor. İki bulgusu ise onunla uyuşuyor. Birincisi, birleştirme olguların ne kadar sağlam bilindiğine bağlı. Alt cevaplardan daha az emin olunanın perplexity'si 1,000 ile 1,002 arasındaysa (model neredeyse kesin emin) bileşik soruların yüzde 81,1'i doğru çıkıyor; 1,232 ile 6,738 arasındaysa yüzde 42,6'sı. Tek başına sorulunca zar zor hatırlanan olgu, başka bir işin ortasında gerekince gelmiyor. İkincisi, ara adımları yazdırmak açığı daraltıyor, bazı modellerde kapatıyor.
 
-31\. makaledeki tartışmayı hatırla: modelin akıl yürütmesi, eğitimde görülmüş hesap parçalarını tanıyıp birleştirmeye ne kadar dayanıyor? Bileşim açığı bu sorunun getirme dünyasındaki ölçüsü. İki olguyu birleştirmek eğitimde görülmemiş bir parça olabilir; model iki parçayı da tanıyıp aradaki köprüyü kuramıyor.
+Çalışmanın önerdiği yazdırma biçimi, 32\. makaledeki düşünce zincirinin özel bir hâli olan **kendine sorma** (self-ask). Model önce bir takip sorusu yazar: "Justin Bieber ne zaman doğdu?" Cevabını da yazar: 1994. Sonra ikinci takip sorusunu yazar: "1994 Masters'ını kim kazandı?" İkinci olgu artık tek başına sorulmuş gibidir. Bir kazanç daha var: takip sorusu kendi başına bir sorgudur ve **bir arama motoruna gönderilebilir**. O zaman isteme modelin kendi cevabı yerine aramanın sonucu konur ve zincir oradan sürer.
 
-Çalışmanın önerdiği düzeltme, 32\. makaledeki ara adımların bir özel biçimi. **Kendine sorma** (self-ask) düzeninde model, bileşik soruyu cevaplamadan önce açıkça takip sorusu yazar — "Justin Bieber ne zaman doğdu?" — kendi cevabını verir, sonra bir sonraki takip sorusunu yazar. Bu biçimin bir yan ürünü var: takip sorusu tek başına bir sorgudur ve **bir arama motoruna gönderilebilir**. Modelin kendi cevabı yerine aramanın sonucu isteme konur ve zincir devam eder. Dört düzenin üç çok adımlı soru kümesindeki doğruluğu Şekil 1'de; soruyu doğrudan arama motoruna verip dönen sonucu cevap sayan beşinci düzen şeklin sağında ayrıca yazılı.
+![Yatay çubuk grafiği: aynı modelin dört düzende doğruluğu, üç soru kümesinde. Sırayla doğrudan cevap, düşünce zinciri, kendine sorma, kendine sorma artı arama. Bamboogle'da 17,6, 46,4, 57,6 ve 60,0. 2WikiMultiHopQA'da 25,4, 29,8, 30,0 ve 40,1. MuSiQue'de 5,6, 12,6, 13,8 ve 15,2. Sağda soruyu bir kez aramanın puanları yazılı: arama motorunun cevabı 0,0, 2,2 ve 1,5; cevabı sonuçtan model ayıklayınca Bamboogle ölçülmemiş, öbürlerinde 26,3 ve 6,5. Altta ara adımların üç kümede de kazandırdığı, aramanın payının kümeye göre değiştiği ve Bamboogle'a arama motorunun yanlış cevapladığı soruların seçildiği belirtiliyor.](assets/bilesim-acigi-ve-arama.svg "Şekil 1 — Ara adımlar ve arama: her biri ayrı bir kazanç")
 
-![Üç gruplu, üç sütunlu yatay bir çubuk şeması. Her grupta solda bir soru kümesinin adı — Bamboogle, 2WikiMultiHopQA, MuSiQue — ortada üst üste dört çubuk, sağda dört değer vardır; çubuklar doğrudan cevap, düşünce zinciri, kendine sorma ve kendine sorma artı arama düzenlerinin doğruluğunu gösterir, sonuncusu vurgulu renktedir. Değerler ilk grupta 17,6, 46,4, 57,6, 60,0; ikinci grupta 25,4, 29,8, 30,0, 40,1; üçüncü grupta 5,6, 12,6, 13,8, 15,2 olarak yazılıdır. Şeklin sağında dört satırlık bir gösterge düzenleri açıklar. Şeklin altında ara adımların tek başına kazandırdığı, aramanın üstüne eklendiği ve arama motorunun tek başına neredeyse sıfır aldığı yazılıdır.](assets/bilesim-acigi-ve-arama.svg "Şekil 1 — Ara adımlar ve arama: her biri ayrı bir kazanç")
+Şekil 1'de iki kümede kazanç farklı yerden geliyor. Bamboogle'da neredeyse tamamı ara adımların: 17,6'dan düşünce zinciriyle 46,4'e, takip sorularıyla 57,6'ya. Aramanın eklediği 2,4 puan, 125 soruluk kümede üç sorudur. 2WikiMultiHopQA'da ise takip sorusu yazmak düşünce zincirine neredeyse hiçbir şey katmıyor (29,8'e karşı 30,0), arama 40,1'e çıkarıyor. Ara adım bildiğini birleştirmene yarar, arama bilmediğini getirir. Hangisinin kazandıracağı modelin neyinin eksik olduğuna bağlıdır.
 
-Şekil 1'de üç şey aynı anda görünüyor. Ara adımlar tek başına büyük kazanç veriyor — Bamboogle'da 17,6'dan 46,4'e. Takip sorularını açıkça yazmak onun üstüne ekliyor. Arama, en çok 2WikiMultiHopQA'da kazandırıyor: 30,0'dan 40,1'e. Ve arama motoru tek başına neredeyse hiçbir soruyu cevaplayamıyor — üç kümede 0,0, 2,2 ve 1,5 — çünkü bileşik sorunun ikinci yarısı sorulmadan aranamıyor. Kazanç ne modelden ne aramadan; ikisinin **sırayla** çalışmasından geliyor.
-
-> **Kendini yokla:** Bileşim açığı model büyüdükçe neden kapanmıyor?
-
-Çünkü ölçeğin kazandırdığı şey olguların tek tek bilinmesi: model büyüdükçe iki alt soruyu da daha sık doğru cevaplıyor, ama bileşik soru bu iki olgunun eğitimde büyük olasılıkla hiç birlikte görülmemiş bir birleşimini istiyor. Çalışma açığın nedenini doğrudan ölçmüyor, yalnızca model boyuyla küçülmediğini ölçüyor; bu açıklama bir yorum. Ölçülmüş olan şu: açığı kapatan şey modeli büyütmek değil, birleştirmeyi dışarıya — açık takip sorularına ve aramaya — taşımak.
+Şeklin sağındaki sıfıra yakın puanlardan "arama motoru bu soruları cevaplayamaz" sonucunu çıkarma. Bamboogle'a yalnızca arama motorunun yanlış cevapladığı sorular alınmıştı, 0,0 oradan geliyor. Öbür iki kümede motor kısa cevap yerine cümle döndürdüğü için tam eşleşmeyi kaçırıyor. Aynı sonuçtan cevabı modele ayıklatınca 2,2 puan 26,3'e, 1,5 puan 6,5'e çıkıyor. Aynı motoru takip sorularıyla kullanmanın 40,1'ini bu yüzden 2,2 ile değil 26,3 ile karşılaştırmalısın. O farkın da tamamı sırayla aramaktan gelmiyor: takip soruları hiç arama olmadan 30,0 getiriyor.
 
 ## Getirmeyi zincire örmek
 
-Kendine sorma, aramayı zincirin belirli noktalarına — takip sorularına — bağlıyordu. Harsh Trivedi ve arkadaşlarının ACL 2023'te sunduğu çalışma bunu genelleştiriyor: **getirmeyi düşünce zinciriyle iç içe örmek** (interleaving retrieval with chain-of-thought). Düzen basit. Model zincirin bir cümlesini üretir; o cümle sorgu olarak dizine gönderilir; gelen parçalar isteme eklenir; model bir sonraki cümleyi bu genişlemiş istemle üretir. Her cümle hem bir akıl yürütme adımı hem bir sonraki aramanın sorgusudur.
+Kendine sormada model ayrı bir takip sorusu yazıyordu. Harsh Trivedi ve arkadaşlarının ACL 2023'te sunduğu çalışma bunu da gereksiz kılıyor: **getirmeyi düşünce zinciriyle iç içe örmek** (interleaving retrieval with chain-of-thought). İlk arama soruyla yapılır. Model gelen parçalara bakıp zincirin bir cümlesini yazar. O cümle olduğu gibi yeni sorgu olur, gelen parçalar öncekilerin yanına eklenir ve model sıradaki cümleyi bu genişlemiş istemle yazar. Zincir cevaba ya da adım sınırına varınca döngü durur. Cümlenin işe yarayan bir sorgu olması rastlantı değil: çoğu zaman soruda hiç geçmeyen bir adı ya da yılı taşır, sıradaki belgeyi bulduran da odur.
 
-Ölçülen kazanç iki katmanda. Getirme tarafında, dört çok adımlı soru kümesinde altın paragrafların bulma oranı tek adımlı getirmeye göre 11,3, 22,6, 12,5 ve 21,2 puan artıyor. Cevap tarafında F1 puanı 7,1, 13,2 ve 7,1 artıyor; yalnızca bir kümede — modelin ilgili bilgiyi zaten ezberinde taşıdığı kümede — getirme 21 puan iyileşirken cevap değişmiyor. 41\. makaledeki tabloyu hatırla: model zaten biliyorsa getirme kazandırmaz. Bir de ölçek bulgusu var: 3 milyar parametreli bir model bu döngüyle, tek adımlı getirme yapan 58 kat büyük modeli geçiyor. Yazarların insan eliyle yaptığı bir inceleme kazancın nereden geldiğini gösteriyor: örülmüş zincirlerde olgusal hata daha az, çünkü her adım bir belgeye dayanıyor.
+Kazanç hem getirmede hem cevapta ölçüldü. GPT-3 ile dört çok adımlı soru kümesinde, cevap için gereken paragrafların bulunma oranı tek getirmeye göre 11,3, 22,6, 12,5 ve 21,2 puan arttı. Cevabın F1 puanı ilk üç kümede 7,1, 13,2 ve 7,1 yükseldi. Dördüncüde paragraflar 21 puan daha çok bulunduğu hâlde cevap değişmedi. Model o soruları getirmesiz de aynı oranda biliyordu; yazarlar gereken bilginin zaten ağırlıklarda olduğunu düşünüyor. 41\. makaledeki sonucun aynısı: model biliyorsa getirme kazandırmaz.
 
-Zhihong Shao ve arkadaşlarının EMNLP 2023 bulguları programında sunduğu çalışma aynı fikri daha kaba bir taneyle kuruyor: cümle cümle değil, cevap cevap. Model bir cevap üretir; cevabın tamamı soruyla birleştirilip yeniden aranır; gelen belgelerle cevap yeniden üretilir. HotpotQA'da tek getirmeli doğrudan cevap 31,6 tam eşleşme alırken birinci yineleme 39,2, ikincisi 44,1, üçüncüsü 45,2 veriyor; yedinci yineleme 45,1. Kazancın büyük kısmı ikinci yinelemede geliyor ve sonrası doyuyor — 36\. makaledeki öz-tutarlılık eğrisinin aynısı, bu kez getirme için.
+Döngü model boyunun yerini de bir ölçüde tutabiliyor. 3 milyar parametreli bir model bu düzenle, tek getirme yapan 58 kat büyük GPT-3'ü üç kümede de geçti. Yazarlar her kümeden kırk sorunun zincirini elle inceledi. En az bir olgu hatası taşıyan zincirler, tek getirmeye göre HotpotQA'da yüzde 50, 2WikiMultiHopQA'da yüzde 40 daha azdı.
 
-![İki bölmeli bir karşılaştırma şeması. Sol bölme tek getirmeli düzeni gösterir: soru kutusundan dizine bir ok gider, dizinden parçalar kutusuna, oradan modele ve cevaba doğrusal bir akış vardır; altında getirmenin bir kez, cevaptan önce yapıldığı yazılıdır. Sağ bölme örülmüş döngüyü gösterir: soru kutusundan model kutusuna, modelden zincirin bir cümlesi kutusuna, oradan dizine, dizinden yeni parçalar kutusuna ve tekrar modele dönen bir çevrim çizilidir; çevrimden çıkan bir ok cevap kutusuna gider. Sağ bölmenin altında her cümlenin hem bir akıl yürütme adımı hem bir sonraki aramanın sorgusu olduğu yazılıdır. Şeklin altında ikinci sorgunun ancak birinci cevaptan sonra yazılabildiği belirtilir.](assets/tek-getirme-ve-dongu.svg "Şekil 2 — Bir kez getirmek ile döngüde getirmek")
+Zhihong Shao ve arkadaşlarının EMNLP 2023 bulguları programında sunduğu çalışma aynı fikri cümle cümle değil, cevap cevap uyguluyor. Model gelen parçalarla bütün bir cevap yazar; bu cevap soruya eklenip yeniden aranır; yeni parçalarla cevap baştan yazılır. HotpotQA'da birinci tur, yani tek getirmeli düşünce zinciri, 39,2 tam eşleşme alıyor. İkinci tur 44,1, üçüncü 45,2, yedinci 45,1. Kazancın çoğu ikinci turda geliyor ve sonra doyuyor. Bunu bekleyebilirdin: HotpotQA soruları iki paragrafa dayanır, ikinci tur eksik olanı getirince sonrakilere az iş kalır.
 
-Şekil 2'nin sağ bölmesi bu makalenin geri kalanının iskeleti. Bundan sonraki her düzen, o çevrimin bir parçasını değiştiriyor: modelin ne zaman aradığını, ne aradığını ya da aradığını nasıl denetlediğini.
+![İki akış şeması yan yana. Solda tek getirme: soru, dizin, parçalar, model ve cevap kutuları tek yönlü oklarla bağlı; getirme bir kez, cevaptan önce yapılıyor. Sağda döngü: ilk arama soruyla yapılıyor, dizinden gelen parçalar modele gidiyor, model zincirin bir cümlesini yazıyor ve cümle yeni sorgu olarak dizine dönüyor. Cümle kutusundan çıkan ikinci bir ok cevaba varıyor. Sağdaki not her cümlenin hem akıl yürütme adımı hem bir sonraki aramanın sorgusu olduğunu söylüyor. Alttaki not ikinci sorgunun ancak birinci cevaptan sonra yazılabildiğini, tek getirmede o sorgunun hiç oluşmadığını belirtiyor.](assets/tek-getirme-ve-dongu.svg "Şekil 2 — Bir kez getirmek ile döngüde getirmek")
+
+Bundan sonraki üç düzen, Şekil 2'nin sağındaki çevrimin birer parçasını değiştiriyor: modelin ne arayacağını nasıl seçtiğini, ne zaman aradığını ve yazdığını nasıl denetlediğini.
 
 ## Düşün, eyle, gözle
 
-Shunyu Yao ve arkadaşlarının ICLR 2023'te sunduğu çalışma, döngüyü bir dil olarak kuruyor. Modelin ürettiği metin üç türde satırdan oluşur: bir **düşünce** (thought) — ne yapacağını planladığı serbest metin —, bir **eylem** — "şunu ara", "bu sayfada şu terimi bul", "cevabı ver" — ve eylemin dünyadan getirdiği **gözlem** (observation). 37\. makaledeki eylem sözcüğünü hatırlıyorsun; orada bir sonraki token'dı, burada dünyaya dokunan bir çağrı. Düşünce, eylem ve gözlem birbirini izler ve model bir sonraki düşünceyi bütün geçmişi görerek yazar.
+Örülmüş zincirde her cümle kendiliğinden aranıyordu; model ne arayacağına ayrıca karar vermiyordu. Shunyu Yao ve arkadaşlarının ICLR 2023'te sunduğu ReAct bu kararı modele bırakıyor. Modelin yazdığı metin üç tür satırdan oluşur: ne yapacağını planladığı **düşünce** (thought), dışarıya verdiği komut olan **eylem** (action) ve eylemin geri getirdiği **gözlem** (observation). Gözlemi model yazmaz, arama aracı döndürür. Baştaki sorumuzda kayıt şöyle görünürdü (kısaltılmış, bizim kurduğumuz bir örnek):
 
-Sonuçlar ilk bakışta döngünün lehine değil:
+```
+Düşünce: Önce Bieber'ın doğum yılını bulmalıyım.
+Eylem:   ara[Justin Bieber]
+Gözlem:  Justin Bieber, 1994 doğumlu Kanadalı şarkıcı...
+Düşünce: 1994 Masters'ının şampiyonuna bakmalıyım.
+Eylem:   ara[1994 Masters]
+Gözlem:  Turnuvayı José María Olazábal kazandı...
+Eylem:   bitir[José María Olazábal]
+```
+
+Model her satırı o ana kadarki bütün kaydı görerek yazar. Bu yüzden "şu sayfada şu terimi bul" gibi başka bir eylem de seçebilir, boş dönen aramayı başka sözcüklerle yineleyebilir. Çalışma düzeni 540 milyar parametreli bir modelde (PaLM), iki kümede denedi. Fever'da modele bir iddia verilir ve doğrulanıp doğrulanmadığı sorulur:
 
 | yöntem | HotpotQA (tam eşleşme) | Fever (doğruluk) |
 |---|---|---|
@@ -70,79 +80,76 @@ Sonuçlar ilk bakışta döngünün lehine değil:
 | yalnızca eylem | 25,7 | 58,9 |
 | düşün–eyle–gözle | 27,4 | 60,9 |
 | düşün–eyle–gözle, sonra öz-tutarlılık | 35,1 | 62,0 |
+| öz-tutarlılık, sonra düşün–eyle–gözle | 34,2 | 64,6 |
 
-Döngü, HotpotQA'da düşünce zincirinin biraz gerisinde. Ama yazarların insan eliyle yaptığı hata incelemesi tabloyu ters çeviriyor. Düşünce zincirinin doğru cevaplarının yüzde 14'ü uydurulmuş olgularla doğruya varmış; döngüde bu oran yüzde 6. Yanlış cevaplarda düşünce zincirinin hatalarının yüzde 56'sı uydurma; döngüde **yüzde sıfır**. Buna karşılık döngünün kendi hata türleri var: yanlışların yüzde 47'si akıl yürütme hatası — tekrar eden adımlardan çıkamamak dahil — ve yüzde 23'ü arama sonucunun boş ya da işe yaramaz gelmesi. Dış dünyaya bağlanmak uydurmayı siliyor, ama iki yeni hata kapısı açıyor: dünyanın cevap vermemesi ve döngünün kendine dolanması. 35\. makalede dış geri bildirimin öz-düzeltmeyi mümkün kıldığını görmüştük; burada dış geri bildirimin bedeli görünüyor.
+Döngü tek başına parlak değil: Fever'da düşünce zincirinin önünde, HotpotQA'da gerisinde. Farkın nedeni, yazarların HotpotQA'da her yöntemin ellişer doğru ve ellişer yanlış cevabını elle incelemesinde görünüyor. Düşünce zincirinin yanlışlarının yüzde 56'sı uydurma olgudan geliyor, döngününkilerde uydurma hiç yok. Doğru çıkan cevapların bile zincirde yüzde 14'ü, döngüde yüzde 6'sı uydurulmuş bir dayanağa yaslanıyor. Demek ki döngü uydurmayı çok azaltıyor, bütünüyle silmiyor.
 
-Bu yüzden tablonun son satırı HotpotQA'da en iyisi: önce döngü çalışıyor, belirli adım sayısında cevap bulamazsa öz-tutarlılığa devrediliyor. Ters sıra — önce öz-tutarlılık, zincirler uzlaşamazsa döngü — Fever'da 64,6 ile en iyi sonucu veriyor. İki düzenin hataları farklı olduğu için birleşimleri ikisinden de iyi; 29\. makaledeki hibrit aramanın — hataları farklı iki yöntemi birleştirerek birbirinin açığını kapatma fikrinin — akıl yürütmedeki karşılığı.
+Bedel öbür satırlarda. Döngünün yanlışlarının yüzde 47'si akıl yürütme hatası; zincirde bu pay 16. Aynı düşünceyi ve aynı eylemi yineleyip çıkamamak da buna giriyor. Yüzde 23'ü ise aramanın boş ya da işe yaramaz dönmesinden. Zincir bilmediği yerde bir şey yazıp geçer. Döngü bakabilir, ama baktığı yer boşsa yoluna o boşlukla devam eder.
+
+Tablonun son iki satırı bu farkı kullanıyor. Birinde döngü yedi adımda (Fever'da beş) cevaba varamazsa iş öz-tutarlılığa geçiyor. Öbüründe önce 21 zincir çekiliyor; en sık cevap zincirlerin yarısını bile toplayamazsa model konuyu bilmiyor sayılıyor ve döngü başlıyor. İki birleşim de parçalarından iyi, çünkü biri modelin ezberine, öbürü dışarıdaki metne dayanıyor ve farklı sorularda yanılıyorlar.
 
 ## Ne zaman getirmeli: model emin değilken
 
-Şimdiye kadarki düzenler ne zaman aranacağını yapısal olarak belirliyordu: her takip sorusunda, her cümlede, her cevapta. Zhengbao Jiang ve arkadaşlarının EMNLP 2023'te sunduğu çalışma bu kararı modelin kendi belirsizliğine bağlıyor ve düzene **etkin getirme** (active retrieval) diyor.
+Her cümlede aramak, modelin bildiği yerde de aratır; gereksiz parça hem para harcar hem doğru cevabı bozabilir. Zhengbao Jiang ve arkadaşlarının EMNLP 2023'te sunduğu **etkin getirme** (active retrieval) kararı modelin kendi olasılıklarına bağlıyor. Model sıradaki cümlenin bir taslağını yazar. Taslaktaki bütün token'ların olasılığı bir eşiğin üstündeyse cümle olduğu gibi kalır ve arama yapılmaz. Biri bile altındaysa arama yapılır, cümle gelen parçalarla yeniden yazılır.
 
-Mekanizma şöyle. Model bir sonraki cümleyi geçici olarak üretir. Cümledeki token'lardan herhangi birinin olasılığı bir eşiğin altındaysa — model o cümleden emin değilse — cümle sorgu olarak kullanılıp getirme yapılır ve cümle getirilen parçalarla yeniden üretilir; eminse cümle olduğu gibi kalır ve arama yapılmaz. 16\. makaledeki kalibrasyon burada bir düğmeye dönüşüyor: modelin kendi güveni, ne zaman dışarı bakacağını söylüyor. 41\. makaledeki uyarlanabilir getirme sorunun popülerliğine bakıyordu; bu düzen cümle cümle, üretim sırasında bakıyor.
+Aramanın neden taslakla yapıldığını sorumuzda görebilirsin. Model "Justin Bieber 1994'te doğdu" yazmış olsun; sırada şampiyonu söyleyen cümle var. Yazılmış cümleyle ararsan yine Bieber'ı anlatan parçalar gelir. Taslak diyelim "1994 Masters'ını Tiger Woods kazandı" çıktı. Cevap yanlış, ama konu doğru ve aranması gereken de bu. Yanlış ad aramayı Woods'a çekebileceği için olasılığı düşük token'lar sorgudan çıkarılır. Geriye "1994 Masters'ını … kazandı" kalır. Yöntem bunun yerine boşluğu soruya da çevirebilir: "1994 Masters'ını kim kazandı?"
 
-Kazanç ölçülmüş. İki adımlı bir soru kümesinde tam eşleşme: getirmesiz 28,2; sorunun başında tek getirme 39,4; her cümleden önce önceki cümleyle getirme 39,0; önceki pencereyle 43,2; soruyu alt sorulara ayırıp her biri için getirme 47,8; ileriye bakan etkin getirme **51,0**. İnce ayrım öğretici: önceki cümleyle aramak neredeyse hiç kazandırmıyor, çünkü önceki cümle bir sonraki cümlenin ihtiyacını söylemez. Henüz yazılmamış cümlenin taslağıyla aramak kazandırıyor; 40\. makaledeki, hatayı sonunda değil oluştuğu yerde görünür kılma fikrinin getirme hâli.
+Aynı model ve aynı getiriciyle, 2WikiMultiHopQA'daki sonuçlar:
+
+| ne zaman aranıyor | sorgu | tam eşleşme |
+|---|---|---|
+| hiç | – | 28,2 |
+| bir kez, başta | soru | 39,4 |
+| her cümlede | bir önceki cümle | 39,0 |
+| her 16 token'da | son 16 token | 43,2 |
+| her alt soruda | alt soru | 47,8 |
+| taslakta emin değilken | taslak | 51,0 |
+
+Burada yalnız ne zaman ve neyle arandığı değişiyor. Bu yüzden döngünün payı Şekil 1'dekinden daha temiz görünüyor: başta bir kez aramak 39,4, her alt soruda aramak 47,8. Bir önceki cümleyle tekrar tekrar aramak ise başta bir kez aramanın üstüne hiçbir şey eklemiyor. Oysa getirmeyi zincire ören Trivedi düzeni de son yazılan cümleyle arıyor ve kazanıyordu. İki ölçümün kurulumu farklı: orada parçalar turdan tura birikiyordu, burada her yeni aramada öncekiler atılıyor. Zayıf bir sorgunun getirdiği tek küme kalınca bedeli de büyüyor olabilir.
+
+Düzen bir varsayıma dayanır: model bilmediğinde bunu olasılıkları gösterir. Yanlış bildiği bir tarihi yüksek olasılıkla yazan modelde eşik hiç aşılmaz ve arama yapılmaz.
 
 ## Hakemi döngünün içine almak
 
-45\. makale hakemi hattın dışında tutuyordu: cevap bitince ölçülüyordu. Akari Asai ve arkadaşlarının ICLR 2024'te sunduğu çalışma hakemi üretimin içine alıyor ve bunu 24\. makaledeki araçla yapıyor — özel token'larla.
+45\. makalede hakem hattın dışındaydı: cevap bitince puan veriyordu. Akari Asai ve arkadaşlarının ICLR 2024'te sunduğu Self-RAG hakemi üretimin içine alıyor ve bunu 24\. makaledeki özel token'larla yapıyor.
 
-Model, sıradan sözcüklerin yanında dört tür **yansıma token'ı** (reflection token) üretmeyi öğreniyor. Birincisi getirme kararı: şimdi getir, getirme, ya da devam et. İkincisi ilgililik: getirilen parça soruya yararlı mı. Üçüncüsü destek: üretilen bölüm parçayla tamamen, kısmen destekleniyor mu, yoksa desteklenmiyor mu. Dördüncüsü fayda: bölüm cevap için ne kadar işe yaradı. Bu token'lar 45\. makaledeki üç ölçünün — bağlam ilgililiği, kaynak sadakati, cevap ilgililiği — üretim anındaki karşılıkları.
+Model sıradan sözcüklerin yanında dört tür **yansıma token'ı** (reflection token) yazmayı öğreniyor. Birincisi getirme kararı: getir, getirme ya da eldeki parçayla sürdür. İkincisi, gelen parçanın soruyla ilgili olup olmadığı. Üçüncüsü destek: yazılan bölümü parça tamamen mi, kısmen mi destekliyor, yoksa hiç mi? Dördüncüsü, bölümün soruya ne kadar yararlı bir cevap olduğu. Son üçü, 45\. makaledeki bağlam ilgililiği, kaynak sadakati ve cevap ilgililiğinin üretim anındaki karşılığı.
 
-![Yukarıdan aşağıya akan bir karar şeması. En üstte soru ve o ana kadar üretilen metin kutusu vardır. Altında ilk karar kutusu getir mi diye sorar; hayır dalı doğrudan üretime, evet dalı getirilen parçalar kutusuna gider. Getirilen her parça için ikinci karar ilgili mi diye sorar; ilgisiz parçalar elenir. Kalan parçaların her biriyle bir bölüm üretilir ve üçüncü karar üretilen bölümün parçayla desteklenip desteklenmediğini, dördüncü karar bölümün cevaba ne kadar yararlı olduğunu sorar. En altta bu iki puanla adaylar arasından bir bölümün seçildiği ve seçilen bölümle döngünün bir sonraki bölüm için başa döndüğü gösterilir. Şeklin altında dört kararın da modelin ürettiği özel token'lar olduğu ve eleştirmen modele yalnızca eğitimde ihtiyaç duyulduğu yazılıdır.](assets/yansima-tokenlari.svg "Şekil 3 — Dört karar, dört yansıma token'ı")
+![Yukarıdan aşağıya akan karar şeması. Soru ve o ana kadar yazılan metin birinci karara gider: getir mi? Hayır dalında parçasız bir bölüm üretilir ve yalnız dördüncü karar verilir: yararlı mı. Evet dalı getirilen parçalara iner. İkinci karar her parça için ilgili mi diye sorar; ilgisize düşük puan verilir. Sonra her parçayla ayrı bir bölüm üretilir ve üçüncü karar destekleniyor mu, dördüncüsü yararlı mı diye sorar. İki dal en iyi bölümün seçildiği kutuda birleşir, ok bir sonraki bölüm için başa döner. Üstteki not kararların hepsinin modelin ürettiği özel token'lar olduğunu, eleştirmenin yalnızca eğitimde gerektiğini söyler. Alttaki not 2, 3 ve 4'ü bağlam ilgililiği, kaynak sadakati ve cevap ilgililiğiyle eşler.](assets/yansima-tokenlari.svg "Şekil 3 — Dört karar, dört yansıma token'ı")
 
-Şekil 3'teki dört karar, sıradan token'larla aynı dağılımdan üretiliyor; modelin "getir" demesi ile "Paris" demesi arasında mekanik bir fark yok. Fark eğitimde.
+Şekil 3'teki kararların her biri, sıradan token'larla aynı dağılımdan seçilir; modelin "getir" demesiyle "Paris" demesi arasında işlem farkı yoktur. Bu davranış eğitimden gelir. Önce GPT-4'e yazdırılan yansıma etiketleriyle ayrı bir **eleştirmen model** (critic model) eğitilir. Eleştirmen 150 bin talimat-cevap çiftinin arasına token'ları önceden yerleştirir. Asıl model bu işaretli metinde, bildiğin sonraki token kaybıyla eğitilir. Kullanımda eleştirmene gerek kalmaz.
 
-Eğitim düzeni 38\. makaledeki adım etiketlerine benziyor. Önce güçlü bir modelden alınan yansıma etiketleriyle küçük bir **eleştirmen model** (critic model) eğitiliyor; sonra eleştirmen, 150 bin talimat-cevap çiftinin arasına yansıma token'larını çevrimdışı yerleştiriyor; üretici model bu işaretli metinle sıradan dil modelleme kaybıyla eğitiliyor. Çıkarım anında eleştirmene gerek kalmıyor — üretici, yansıma token'larını kendisi üretiyor ve her bölüm için birkaç aday parçayı bu token'ların olasılıklarıyla puanlayıp en iyisini seçiyor.
+Üretim sırasında model, gelen parçaların her biriyle ayrı bir aday bölüm yazar. Adayın puanı iki parçadan toplanır: modelin o bölüme verdiği olasılık ve ilgililik, destek, yarar token'larından gelen ağırlıklı puan. En yüksek puanlı aday metne girer ve döngü sıradaki bölüme geçer. Dışarıdaki hakem cevabı ölçüyordu, içerideki **değiştiriyor**. Bedeli, her bölüm için birkaç aday yazmak. Sınırı da açık: seçim adaylar arasındadır. Hepsi desteksizse en iyisi de desteksizdir; puanı veren de metni yazan modelin kendisidir.
 
-Sonuçlar, 7 milyar parametreli bir modelin ölçeğinde:
+Sonuçlarda PopQA az bilinen olguları sorar. ASQA uzun ve atıflı cevap ister: atıf kesinliği verilen atıfların ne kadarının cümleyi gerçekten desteklediğini, bulma oranı cümlelerin ne kadarının atıflarıyla tam desteklendiğini ölçer.
 
-| düzen | PopQA doğruluk | ASQA atıf kesinliği | ASQA atıf bulma oranı |
+| düzen (hepsi getirmeli) | PopQA doğruluk | ASQA atıf kesinliği | ASQA atıf bulma oranı |
 |---|---|---|---|
-| Llama-2 7B, getirmeli | 38,2 | 2,9 | 4,0 |
-| ChatGPT, getirmeli | 50,8 | 65,1 | 76,6 |
+| Llama-2 7B | 38,2 | 2,9 | 4,0 |
+| Llama-2 7B, aynı örneklerle ince ayarlı, yansıma token'sız | 48,7 | 5,0 | 7,5 |
+| ChatGPT | 50,8 | 65,1 | 76,6 |
 | yansımalı model, 7B | 54,9 | 66,9 | 67,8 |
 | yansımalı model, 13B | 55,8 | 70,3 | 71,3 |
 
-Getirmeli sıradan bir 7 milyarlık model atıflarında neredeyse hiç isabet ettiremiyor; aynı ölçekte yansımalı model, çok daha büyük bir ticari modelin atıf kesinliğini geçiyor; atıf bulma oranında ise hâlâ geride. Kazancın kaynağı modelin büyüklüğü değil, ne zaman getireceğine ve ürettiğinin desteklenip desteklenmediğine üretirken karar verebilmesi. Bir yan kazanç daha var: yansıma token'larının ağırlıkları çıkarım anında değiştirilebiliyor — destek token'ına daha çok ağırlık verirsen model daha çok atıf yapan, daha az akıcı cevaplar üretiyor. 45\. makaledeki fayda–atıf gerilimi burada bir düğme.
+Kazancın nereden geldiğini ikinci satır söylüyor. Aynı boyda bir modeli aynı örneklerle, ama yansıma token'ları ve parçalar olmadan eğitmek atıf kesinliğini 5,0'da bırakıyor. Demek ki atıftaki farkı ne model boyu ne fazladan eğitim verisi açıklıyor. Ne zaman arayacağını seçmek de açıklamıyor, çünkü ASQA ölçümünde eşik sıfıra çekilmiş, yani her bölümde arama yaptırılmıştı. Geriye, parçayla yazmayı eğitimde görmüş olmak ve adayları desteklerine göre seçmek kalıyor. Yansımalı 7B, atıf kesinliğinde ChatGPT'yi geçiyor, bulma oranında ise gerisinde.
 
-> **Kendini yokla:** Yansıma token'ları hakemi hattın dışından içine alınca ne değişir?
-
-Dışarıdaki hakem cevabı ölçer; içerideki hakem cevabı **değiştirir**. Desteklenmeyen bölüm daha üretilirken elenir, gereksiz getirme yapılmaz, ilgisiz parça isteme girmez. Bedel de içeride: her bölüm için birkaç aday üretmek ve puanlamak, tek geçişli üretimden pahalıdır.
+Destek puanının ağırlığı yeniden eğitmeden değiştirilebiliyor. Artırınca atıf kesinliği yükseliyor, metnin akıcılığı düşüyor.
 
 ## Adımlar çoğalınca
 
-Döngü her sorunu çözmüyor ve 40\. makale bunun nedenini önceden söylemişti: adım sayısı arttıkça başarı çarpımsal düşer. Getirme döngüsünde her adım kendi getirme hatasını taşır.
+Döngü eksik sorguyu yazdırır, ama her adım kendi getirme hatasını da ekler. Küçük bir hesap yapalım; sayılar bizim. Birinci adım gereken parçayı 0,9 olasılıkla bulsun, ikinci adım, birincisi doğruysa, 0,8 olasılıkla. İkisinin de gelme olasılığı 0,9 × 0,8 = 0,72'dir. Üçüncü adım da 0,8 ise 0,72 × 0,8 ≈ 0,58. Bu, 40\. makaledeki çarpımın aynısı. Üstelik burada hata yalnızca o adımda kalmaz: Bieber'ın doğum yılı 1993 diye gelirse ikinci arama kusursuz çalışır ve yanlış yılın şampiyonunu getirir.
 
-Wenhan Xiong ve arkadaşlarının ICLR 2021'de sunduğu çalışma bunun getirme tarafını ölçtü. İki adımlı sorularda ilk parça soruyla aranır, ikinci parça soru artı ilk parçayla aranır — her adımın sorgusu bir öncekinin sonucunu içerir. İki altın parçayı birden ilk iki sonuçta bulma oranı yüzde 65,9; sözcük eşleşmesiyle aynı iş yüzde 10,3. İlk yirmi sonuçta yüzde 80,2. Yani iki adımda bile beş sorudan birinde zincirin bir halkası kayıp.
+Wenhan Xiong ve arkadaşlarının ICLR 2021'de sunduğu çalışma bunun getirme tarafını ölçtü. İlk parça soruyla, ikinci parça soruya ilk parçanın eklenmesiyle aranıyor. HotpotQA'da gereken iki parçanın ikisi birden ilk iki sonuçta yüzde 65,9 oranında bulunuyor. Soruyu sözcük eşleşmesiyle bir kez arayan yöntemde bu oran yüzde 10,3. İlk yirmi sonuca bakıldığında bile oran yüzde 80,2, yani beş sorudan birinde zincirin en az bir halkası eksik.
 
-Kendi hesabımızı yapalım; sayılar açıklama amaçlı. Birinci adımın bulma oranı 0,9, ikinci adımınki — birinci doğruysa — 0,8 olsun. İki halkanın da doğru gelme olasılığı 0,9 × 0,8 = 0,72; üç adımlı bir soruda üçüncü adım 0,8 ise 0,58. Bu, 40\. makaledeki eğrinin getirme kılığı. Ve birinci adım yanlış geldiğinde ikinci adımın sorgusu yanlış parçayla kurulur — hata yalnızca birikmez, bir sonraki aramayı yanlış yöne çevirir. Düşün–eyle–gözle incelemesindeki "arama sonucu hatası" yüzde 23 bu birikimin ölçülmüş yüzüdür.
+Döngünün kazandırdığını göstermek de göründüğünden zor. HotpotQA'yı kuran Zhilin Yang ve arkadaşları (EMNLP 2018) 113 bin sorunun bir kısmını, ikinci belgeye ancak birincide geçen bir **köprü varlık** (bridge entity) üzerinden gidilecek biçimde yazdırdı; bizim sorumuzda köprü 1994'tür. Bir kısmı ise iki varlığı **karşılaştıran** sorular. Her soruda cevabı destekleyen cümleler de işaretli. Yine de köprü üzerinden geçmeden cevap bulunabiliyor. "Bieber'ın doğduğu yıl Masters'ı kazanan İspanyol golfçü kim?" diye sorulsa ve verilen paragraflarda tek bir İspanyol golfçü olsa, yılı hiç bulmadan doğru cevabı verirdin.
 
-Bu yüzden değerlendirme kümelerinin nasıl kurulduğu önemli. Zhilin Yang ve arkadaşlarının EMNLP 2018'de sunduğu çalışma, çok adımlı soruların ilk büyük kümesini kurdu: 113 bin soru, her biri iki Wikipedia paragrafına dayanıyor; bir kısmı bir **köprü varlık** (bridge entity) üzerinden — "X'in üyesi olan kişinin eski grubu" —, bir kısmı iki varlığı **karşılaştıran** sorular; ve her soru için hangi cümlelerin cevabı desteklediği işaretli. Bu **destekleyici olgular** (supporting facts), sonraki bütün ölçümlerin altın paragraf etiketi oldu. İnsanlar bin örneklik bir alt kümede yüzde 83,6 tam eşleşme alırken temel model, dikkat dağıtıcı paragraflarla birlikte yüzde 60,9'da kalıyor.
+Harsh Trivedi ve arkadaşlarının Transactions of the Association for Computational Linguistics'te 2022'de yayımlanan çalışması bu kısayolu ölçtü. Modele gereken paragraflar bir arada gösterilmiyor; zinciri kuramadığı hâlde aldığı cevap puanına (F1) bakılıyor. Buna **bağlantısız akıl yürütme** (disconnected reasoning) puanı deniyor. HotpotQA'da 68,8, 2WikiMultiHopQA'da 63,4 çıktı. Yazarların tek adımlı soruları kısayolu kapatacak biçimde birleştirerek kurduğu MuSiQue'de 37,8. Kısayolu açık bir kümede puanı yükselen sistem, zinciri kurmayı öğrenmemiş olabilir.
 
-Ama Harsh Trivedi ve arkadaşlarının Transactions of the Association for Computational Linguistics'te 2022'de yayımlanan çalışması bir tuzağı gösterdi. Bir soru gerçekten çok adımlı mı, yoksa model tek bir paragraftan **kısayolla** cevaplayabiliyor mu? Yazarlar bunu ölçen bir düzenek kurdu: modele zincirin halkaları birbirinden koparılmış hâlde veriliyor ve yine cevaplayabiliyorsa soru **bağlantısız akıl yürütmeyle** (disconnected reasoning) çözülebiliyor demektir. İlk kümede bu kısayol puanı 68,8; iki adımlı bir başka kümede 63,4 — yani soruların çoğunluğu, zinciri hiç kurmadan çözülebiliyor. Kendi kurdukları küme, tek adımlı soruları özenle birleştirip kısayolu bozarak 37,8'e iniyor. 16\. makaledeki disiplinin çok adımlı hâli: bir küme çok adımlı görünüp tek adımlı ölçüyor olabilir, ve döngülü sistemlerin kazancı ancak kısayolu kapatılmış kümelerde görünür.
+Son kalem maliyet. Shao ve arkadaşlarının HotpotQA ölçümünde düşün–eyle–gözle soru başına ortalama 2,9 model çağrısı yapıp 14,3 paragraf getiriyor, kendine sorma 3,2 çağrı ve 16,0 paragraf. Tek getirmeli hat aynı kurulumda bir çağrı ve beş paragrafla bitiyor. Çağrılar birbirini beklediği için gecikme de toplanıyor.
 
-Son bir maliyet notu. Shao ve arkadaşlarının HotpotQA ölçümünde düşün–eyle–gözle döngüsü soru başına ortalama 2,9 model çağrısı ve 14,3 getirilmiş paragraf harcıyor; kendine sorma 3,2 çağrı ve 16,0 paragraf. Tek getirmeli hattın bir çağrısı ve beş parçasıyla karşılaştır. 28 ve 33\. makalelerdeki muhasebe: döngü, doğruluğu çağrı sayısıyla satın alıyor ve 40\. makaledeki gecikme uyarısı burada da geçerli — her adım kendi ön dolumunu ve üretimini getiriyor.
+Döngüyü kurmadan önce sorularından birini elle çöz ve şunu yokla: ikinci aramada ne yazacağını, birincinin sonucunu görmeden biliyor musun? "Olazábal mı daha yaşlı, Tiger Woods mu?" sorusunda biliyorsun; iki adı aynı anda ararsın, beklemene gerek yok. Tek belgeyle cevaplanan soruda ikinci arama yalnızca masraf ve yeni bir hata fırsatıdır. Döngü, ikinci sorgunun birinci cevaba muhtaç olduğu sorular içindir.
 
-## Döngünün disiplini
-
-**İkinci sorgu birinci cevaptan sonra yazılır.** Çok adımlı soruda tek getirme yapısal olarak yetersizdir; sorgu henüz yoktur.
-
-**Bileşim açığı ölçekle kapanmıyor.** Model iki olguyu bilip birleştiremiyor; düzeltme dışarıdan, zincire örülmüş aramadan geliyor.
-
-**Getirmeyi zincire örmek iki katmanda kazandırır.** Altın paragrafların bulma oranı ve cevap doğruluğu birlikte artar; kazanç ikinci yinelemede doyar.
-
-**Dış dünya uydurmayı siler, iki kapı açar.** Döngüde uydurma kaynaklı hata sıfıra iniyor; yerini arama sonucu hatası ve kendine dolanan döngüler alıyor.
-
-**Ne zaman getirileceğine belirsizlik karar verebilir.** Henüz yazılmamış cümlenin taslağıyla aramak, önceki cümleyle aramaktan açık farkla iyidir.
-
-**Hakem içeri alınabilir.** Yansıma token'ları, ilgililik ve destek kararını üretim anına taşır; küçük bir model, büyük bir modelin atıf kesinliğini geçebilir.
-
-**Halka sayısı arttıkça zincir kopar.** Adım başına getirme hatası çarpımsal birikir ve bir sonraki aramayı yanlış yöne çevirir; ölçüm ancak kısayolu kapatılmış kümelerde anlamlıdır.
-
-### Sırada ne var
-
-Bu makale boyunca modelin dünyaya dokunduğu tek eylem vardı: aramak. Ama düşün–eyle–gözle döngüsündeki "eylem" satırı aramaya özel değil. Timo Schick ve arkadaşlarının NeurIPS 2023'te sunduğu çalışma bunun ilk kanıtını verdi: 6,7 milyar parametreli bir model, hesap makinesi, soru-cevap sistemi, arama motoru, çevirmen ve takvim çağrılarını ne zaman yapacağını kendi kendine öğrenince, olgu ve aritmetik sorularında 25 kat büyük bir modeli geçti. Arama, modelin çağırabileceği araçlardan yalnızca biri. Bir sonraki makale eylemin kendisini soruyor: model bir işlevi nasıl çağırır, çağrının biçimi nasıl garanti edilir ve dönen sonuç isteme nasıl girer?
+Buraya kadar modelin dışarıya verdiği tek komut aramaktı, ama eylem satırı başka bir şey de isteyebilir. Timo Schick ve arkadaşlarının NeurIPS 2023'te sunduğu Toolformer'da 6,7 milyar parametreli bir model, hesap makinesi, soru-cevap sistemi, arama motoru, çevirmen ve takvim çağrılarını ne zaman yazacağını kendi ürettiği örneklerden öğrendi. Olgu tamamlama ve aritmetik testlerinde 25 kattan büyük GPT-3'ü geçti; soru-cevap kümelerinde ise gerisinde kaldı.
 
 ## Kaynakça
 

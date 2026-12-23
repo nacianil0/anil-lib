@@ -57,12 +57,12 @@ yazı bitmiş sayılmaz. Kurallar: [STANDART.md](STANDART.md).
 <!-- sayim -->
 | Seri | Toplam | Okunan | Tam metni düzenlenen | Özeti doğrulanan | Biten | Kalan |
 |---|---|---|---|---|---|---|
-| AI | 118 | 15 | 15 | 15 | 15 | 103 |
+| AI | 118 | 118 | 118 | 118 | 118 | 0 |
 | BOUN | 41 | 2 | 2 | 2 | 2 | 39 |
 | GS | 12 | 2 | 2 | 2 | 2 | 10 |
-| **Hepsi** | 171 | 19 | 19 | 19 | 19 | 152 |
+| **Hepsi** | 171 | 122 | 122 | 122 | 122 | 49 |
 
-Sıradaki yazı: AI: AI 15 · tokenizerin-gucu-ve-tuzagi · BOUN: BOUN 3 · ispat-teknikleri-dogrudan-celiskiyle-karsi-ornekle · GS: GS 1 · owasp-top-10-2025-i-okumak
+Sıradaki yazı: AI: kalmadı · BOUN: BOUN 3 · ispat-teknikleri-dogrudan-celiskiyle-karsi-ornekle · GS: GS 1 · owasp-top-10-2025-i-okumak
 <!-- /sayim -->
 
 ## Sıradaki somut adım
@@ -117,7 +117,7 @@ geçer, yayına alınır. Seri bitince özetler baştan sona bir kez daha okunur
 
 - Fikir: Dili modellemek, metnin her yerinde sıradaki token'a olasılık vermektir; bunu dizileri sayarak yapmak geçmiş uzadıkça birebir eşleşme kalmadığı için tıkanır, tahminle birlikte öğrenilen vektörler ise bir diziden öğrenileni hiç görülmemiş benzerine taşıdığı için tıkanmaz.
 - Geçersiz kılan: Kelimenin kendisi eğitimde geçmediyse ya da ağ derlemi ezberleyecek kadar uzun eğitildiyse taşıma çöker; düşük perplexity de ancak aynı, görülmemiş metinde ve aynı parçalamayla karşılaştırma sağlar, bir görevin yapılabildiğini göstermez.
-- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-23
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon yok
 - Yazan: Opus 5.6
 - Not: N-gram'ın neyi aradığı, sinir ağının neden genellediği, perplexity'nin neyi ölçtüğü ve GPT-3'ü bigram'dan neyin ayırdığı düzeltildi; Bengio'nun kazancı %24 yerine %19, Shannon'ın deneyi 129 harf yerine doğru deneyin 102 simgesi oldu. On bir kaynağın ham metni açıldı; iki sayılık vektörlü küçük bir ağ 30 başlangıçla eğitildi (yeni Şekil 4), seri içi dizi kapsaması ve bütün hesaplar yeniden yapıldı.
 
@@ -193,13 +193,837 @@ geçer, yayına alınır. Seri bitince özetler baştan sona bir kez daha okunur
 - Yazan: Opus 5.6
 - Not: DoReMi'nin ölçüsü, tekilleştirmenin mekanizması, C4/OSCAR sonucu, aşırı tekrar ve robots.txt tanımı ham metinlerden düzeltildi; üstel formül, %0,11 payı ve çöküş benzetimi yeniden hesaplandı. Metin 2.249 kelimeden yaklaşık 2.740'a çıktı (+%22); ekler yanlış ya da eksik gerekçeleri kapatıyor.
 
+### AI 15 · tokenizerin-gucu-ve-tuzagi
+
+- Fikir: Bir dil modeli metni harf ya da basamak olarak değil, eğitimden önce kurulmuş sözlüğün kestiği parçalar olarak alır; iş bu parçaların sınırına uymayınca zorlaşır ya da pahalılaşır, ama her harf hatası ve her dil farkı bu kesimden gelmez.
+- Geçersiz kılan: Sonucun kesimi toplananlarınkiyle hep uyuşuyorsa (sayıyı rakam rakam ya da sağdan üçerli kesen model) hata hizasızlıktan gelmez; sağdan üçerli kesimde tokenizer'ın başka bir payı kalır. Zorluk kesimden gelmiyorsa da (tekrar eden harfleri saymak, az metinle öğrenilmiş bir dil) geçmez.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Toplama hatasının nedeni yön yerine hizasızlık oldu; harf sayma CharBench ve NAACL 2025, sözlük boyu TMLR 2026 ölçümleriyle daraltıldı. Token bölünmeleri, bildirgenin bütün sayımı, 90 soruluk farkın belirsizliği ve tablo payı hesabı yeniden yapıldı; üç şekil yeniden çizildi.
+
+### AI 16 · degerlendirme-101-benchmarklar-ne-olcer-ne-olcemez
+
+- Fikir: Bir puan modelin yanında soruların, anahtarın, sorma ve okuma biçiminin, soru çekilişinin ve neyin yayımlandığının ürünüdür; iki puan ancak düzen aynıysa ve fark çekiliş gürültüsünü aşıyorsa modelleri karşılaştırır.
+- Geçersiz kılan: Sorular, istem ve okuma kuralı aynı, anahtar denetlenmiş ve fark standart hatanın kat kat üstündeyse sıra olduğu gibi okunabilir, yine de yalnız ölçülen iş dilimi için.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Yüzde 2,6, rastgele hataların etkisi, GPT-3 ve arena iddiaları düzeltildi; Hugging Face, Sclar, Gema, Singh, HELM ve arena sayfaları ham metinden açıldı. Standart hata, iki soru farkının olasılığı ve bozuk anahtar hesabı yeniden yapıldı; Şekil 1 gerçek ölçümle, Şekil 2 özdeş kopyalarla yeniden çizildi.
+
+### AI 17 · halusinasyon-model-neden-ve-ne-zaman-uydurur
+
+- Fikir: Eğitim metnine iyi uyan bir model, hiç görmediği olgulara da verideki tek seferlik geçişlerin payı kadar yer ayırır, doğrusunu bilmediği için o yeri makul yanlışlarla doldurur; susmayı yanlışla aynı puana bağlayan sınavlar da alışkanlığı sürdürür.
+- Geçersiz kılan: Olgu çok kez yazılmışsa, başka bilgiden türetilebiliyorsa, güvenilir metin modelin önündeyse ya da model susmayı öğrenmişse bu zorunluluk kalkar.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Good-Turing böleni, içsel ve dışsal ayrımı, kısa sınav gerekçesi ve çekiliş açıklaması düzeltildi. GPT-5 sistem kartı, Epoch AI, Zhou, Gekhman, Miao ve Kearns ham metinden açıldı; veri bin katına çıkınca payın %16'dan %5'e indiği yeniden hesaplandı.
+
+### AI 18 · bilgi-parametrelerde-nasil-durur-model-hafizasi
+
+- Fikir: Bir olgu tek bir adreste değil, okunan isme tepki veren çok sayıda ağırlığın toplam katkısında durur; bu yüzden yeri sınırlıdır, geçtiği yeri bulmak düzeltme yerini söylemez ve yalnız yazıldığı yönden çağrılır.
+- Geçersiz kılan: Bilgi istemde yazıyorsa ne yön ne kapasite sınırı geçerlidir, çünkü model onu ağırlıktan çağırmaz, bağlamdan okur.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Olgunun tek çiftte durduğu, 3,6 bitin model boyu ve nedensel izlemenin tek katman anlatımı düzeldi; iki şekil yeniden çizildi. Meng, Hase, Allen-Zhu, Morris, Berglund, Carlini, Geva 2023 ve Hubble ham metinleri açıldı; polinom ve kapasite hesapları yeniden yapıldı.
+
+### AI 19 · fine-tuning-ve-lora-modeli-kendi-isine-uyarlamak
+
+- Fikir: Bir modeli uyarlamak için ağırlıkları dondurup her matrisin değişimini az sayıda yönle sınırlı küçük bir eke öğretmek çoğu davranış işinde yeter; yön sayısı (rank) hem öğrenmeyi hem unutmayı ayarlar.
+- Geçersiz kılan: Öğretilecek şey eke sığmayacak kadar büyükse ya da modelin bildiklerinden uzaksa küçük rank geride kalır; ağırlıklara erişim yoksa yöntem hiç uygulanamaz.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Rank 4'ün parametre sayısı, küçük rankın yettiği izlenimi, unutma ve yeni olgu iddiaları düzeltildi. Hu, Biderman, Aghajanyan, QLoRA, Ovadia ve Zheng PDF'leri açıldı; bellek, ek boyu ve sayı başına token hesapları yeniden yapıldı.
+
+### AI 20 · acik-agirliklar-ve-model-ekosistemi
+
+- Fikir: 'Açık' modelin bütününe takılan bir etiket değildir: ağırlık, veri, kod, lisans ve belge ayrı ayrı açılır; modelle ne yapabileceğini hangisinin hangi koşulla açık olduğu belirler.
+- Geçersiz kılan: İndirilen ağırlık dosyası neyle eğitildiğini, nasıl üretildiğini ve neye izin verildiğini de taşısaydı tek bir 'açık' sözü yeterdi.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: DeepSeek-V3'ün ucuzluğu, açık kaynak tanımı ve şeffaflık endeksinin okunuşu düzeltildi; iki şekil yeniden çizildi, kim-egitebilir-pf-gun.svg kalktı, ayni-hizda-daha-az-is.svg geldi. FAccT ham verisi, endeksin iki turu, OSI, G7, Komisyon kılavuzu ve Qi ve ark. açıldı; kart-saati başına iş yeniden hesaplandı.
+
+### AI 21 · baglam-penceresi-istemin-anatomisi
+
+- Fikir: Model sohbet hakkında yalnız o çağrıda önüne konan tek diziyi bilir; pencere her turda yeniden kurulan sınırlı bir çalışma alanıdır ve ilan edilen boyu, o kadar metnin iyi kullanılacağını göstermez.
+- Geçersiz kılan: İş kısa metinle çözülüyorsa ya da model o işte uzunluktan ve yerden etkilenmiyorsa metni kısaltmanın ve bilgiyi uçlara taşımanın kazancı kalmaz.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Uzunluk bölümünün ve yirmi belge deneyinin sonucu kaynağın denetim koşullarıyla düzeltildi; RULER sayıları tek tablodan yeniden kuruldu, üç şekil elden geçti. Destek sohbetinin token sayıları metinleriyle yeniden ölçüldü.
+
+### AI 22 · istem-muhendisligi-kanita-dayali-bir-bakis
+
+- Fikir: Bir istem cümlesinin işe yaradığı, ancak cevabı bilinen yeterince soruda öteki istemle yan yana ölçülünce anlaşılır; çünkü anlamı değiştirmeyen yazılış farkları, soru seçimi ve modelin çekilişi puanı zaten oynatır.
+- Geçersiz kılan: Bir kez kullanılacak ve sonucu gözle denetlenebilen bir istemde bu ölçüm gerekmez; ölçülmüş kazanç da yalnız ölçüldüğü model, görev ve tarih için geçerlidir.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: 50 soru hesabı, biçim aralığı ve ters dönme oranı düzeltildi; ton, bahşiş ve rol 2025-2026 ölçümleriyle güncellendi. On arXiv metni açılıp sayılar doğrulandı; 1−0,99^162 ve standart hata hesapları kullanıldı.
+
+### AI 23 · in-context-learning-ornekle-ogrenme
+
+- Fikir: İsteme konan örnekler ağırlıklara dokunmadan önce hangi işin hangi düzende istendiğini tarif eder, model güçlü ve örnek çoksa kuralı da öğretir; etiketin doğruluğunun önemi hangisine yaslanıldığına bağlıdır.
+- Geçersiz kılan: Etiketin az önemli olduğu sonucu modelin tanımadığı ya da anlamı kaydırılmış işte geçmez; zor işte simgeli örnek kuralı öğretemeyebilir, akıl yürütmek üzere eğitilmiş modellerde doğru örnek bile başarıyı düşürebilir.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Min, Pan, Agarwal, MetaICL, Kossen, Bertsch, Xie, Wei ve EMNLP 2026 metinleri açıldı; yanlış etiketin bedeli, çeviri puanları ve ince ayar karşılaştırması düzeldi, gradyan–dikkat denkliği elle hesaplandı. Kısa tanıtımın katalogdaki kopyası da değişmeli. Grafikten okunan değerler (Min Şekil 4, Pan Şekil 2 ve 4, Agarwal Şekil 10) sayfa görüntülerinden gözle de karşılaştırıldı.
+
+### AI 24 · sistem-istemleri-roller-ve-sohbet-bicimi
+
+- Fikir: Rollerin ve sistem isteminin ağırlığı, tek bir token dizisindeki işaretlere modelin eğitimde yüklediği anlamdan gelir; bu yüzden öncelik bir eğilimdir ve modelin eksik bilgiyle yazdığı erken cevap da aynı dizide kalıp sonrakileri bozar.
+- Geçersiz kılan: Sınırı modelin dışındaki kod koyuyorsa eğilime güvenmek gerekmez; işin her turu kendi içinde bitiyorsa turlara yaymanın ölçülen bedeli yoktur.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Şekil 3'ün kaynakta bulunmayan üç puanı oranlarla değişti, araç çıktısı öğüdü ve "içselleştirme" iddiası düzeldi. ICLR bildirisi, Wallace, IHEval, Yang, Chen ve Liu makalelerinin ham metni açıldı; yeni sayılar oradan doğrulandı.
+
+### AI 25 · uzun-baglam-pencereyi-buyutmenin-bedeli
+
+- Fikir: Pencereyi sonradan büyütmek uzak mesafeleri modelin bildiği aralığa sıkıştırmaktır; aynı işlem komşu token'ları yaklaştırdığı için bedel kısa görevlerde ya da ek eğitimde ödenir ve uzun metni iyi kullanma becerisi kendiliğinden gelmez.
+- Geçersiz kılan: Sıkıştırma yalnız uzun girdide açılıyorsa ya da model yeni uzunlukta çok daha uzun eğitildiyse kısa görevlerdeki kayıp büyük ölçüde kapanır.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Bozulma yavaş ve hızlı kolların açılarıyla kuruldu, bedelin neden kısa soruda çıktığı eklendi, 'yeni modelde bedel küçülür' ve 'metnin başını atmak çökertir' sezgileri düzeldi. Sekiz arXiv makalesinin ve Qwen3.8-27B kartının ham metni açıldı, açılar yeniden hesaplandı, üç şekil yeniden çizildi.
+
+### AI 26 · kv-cache-ve-cikarim-ekonomisi
+
+- Fikir: Cevabın hızını ve bedelini, çipin hesap gücünden önce her üretim adımında bellekten okunan bayt ile o belleğe kaç isteğin önbelleğinin sığdığı belirler; istem tek geçişte işlendiği için aynı okumayı token'larına bölüp bu yükten kurtulur.
+- Geçersiz kılan: Ağırlık okuması yüzlerce token'a bölündüğünde (uzun istemin ön dolumu ya da kısa bağlamlı çok kalabalık yığın) sınır bellekten hesaba geçer.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Önbelleğin kazancı, uzun istemin bellek yükü ve küçük modelin etkisi düzeltildi; 229 hesabına varsayımı eklendi. Pope, Kwon, Ainslie ve TPU v4 makaleleri ile Raschka listesi açıldı; süre, doluluk, geçiş sayısı ve sığan istek hesapları yeniden yapıldı.
+
+### AI 27 · kuantizasyon-modeli-kucultme-sanati
+
+- Fikir: Kuantizasyonda kaybı bit sayısı tek başına belirlemez: ızgaranın adımını kümedeki en büyük sayı koyduğu için ölçeği kimlerin paylaştığı, hatanın nasıl telafi edildiği ve kaybın hangi ölçüyle okunduğu sonucu değiştirir.
+- Geçersiz kılan: Model ızgaraya eğitimde alıştırıldıysa kayıp bu hesaba uymaz; çip okumayı değil hesabı bekliyorsa ya da sayıları geri açmak pahalıysa daha az bit daha hızlı cevap demek değildir.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Bütçe kuralı, 66 milyarlık satırın teşhisi ve boştaki çip cümlesi düzeldi. GPTQ, LLM.int8(), OmniQuant, QuIP#, AWQ, Kumar, Dutta ve Marchisio metinleri açıldı; Şekil 2 kaynağın vektör noktalarıyla yeniden çizildi; blok, kırpma, telafi ve boştaki çip hesapları yeniden yapıldı.
+
+### AI 28 · hiz-ve-maliyet-servis-yiginlama-ve-spekulatif-uretim
+
+- Fikir: Cevap yazılırken adımın süresini ağırlıkların okunması belirler; bu okumanın gölgesine başka istekler, istem parçaları ya da cevabın devamına dair tahminler sığdırıldıkça aynı çipten kat kat çok token çıkar.
+- Geçersiz kılan: Hesap birimleri dolduğunda (çok sayıda kısa sohbet, yoğun ön dolum) eklenen her iş adımı uzatır; yığının bellekten dolması ise tek başına bu durum değildir.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Kuantizasyonun boşluğu büyüttüğü, 36,9 katın yalnız boş hücrelerden geldiği ve taslağın çarpımla seçildiği yargıları düzeltildi; Orca, Sarathi-Serve, DistServe, Leviathan, SGLang ve Pope PDF'leri açıldı, servis ve taslak hesapları yeniden yapıldı. Metin yaklaşık %30 uzadı; ekler gölge ve maliyet hesabı, parça hesabı, kabul kuralı örneği ve taslak oranı.
+
+### AI 29 · embeddinglerin-donusu-anlamsal-arama
+
+- Fikir: Belgeyi soru gelmeden tek vektöre çevirip saklamak pahalı okumayı bir kez ödetir ve milyonlarca belgede aramayı mümkün kılar; karşılığında o tek nokta bütün olası sorulara birden cevap vermek zorunda kalır ve kaçırdığını haber vermez.
+- Geçersiz kılan: Belgeler azsa ve hepsi modelin penceresine rahatça sığıyorsa önceden tek vektöre indirmek gerekmeyebilir; aranan şey metinde birebir geçen nadir bir ad veya kodsa sözcük eşleşmesi daha güvenilir başlangıçtır.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: LIMIT düşüşü boyut sınırından ayrıldı, sınır puan farkı koşuluyla yeniden kuruldu; Weller, Wang, Archish S, DPR, BEIR, MRL, MTEB ve E5 ham metinleri açıldı. Tek soru bedeli (27 saat), 171 belge, dört boyutta en küçük fark ve karışma hesabı yeniden yapıldı. Metin kelime sayısıyla yaklaşık %35 uzadı; ekler tek tek sınandı, kalanlar yanlış bir iddiayı koşuluna bağlıyor ya da açılmamış bir adımı açıyor.
+
+### AI 30 · yapilandirilmis-cikti-json-kod-ve-kisitli-uretim
+
+- Fikir: Biçimi bozacak token'ları çekilişten önce eleyen maske tamamlanmış çıktının biçimini garanti eder, ama her adımda yalnız "buradan geçerli bir sona varılabilir mi" diye baktığı için bedelini modelin olasılıklarından, token bölmesinden ve gerekçeye kalan yerden alabilir.
+- Geçersiz kılan: Kısıt modelin zaten yazacağı şeyi dışlamıyorsa bedel neredeyse kaybolur; üretim uzunluk sınırında ya da retle kesilirse biçim garantisi de geçmez.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Maske örneğinin ilk adım olasılığı kaynaktan 0,45/0,45 olarak düzeltildi, sonuçlar yeniden hesaplandı; şemalı düşüş biçim ve içerik kaybı diye ayrıldı, alan sırası için AACL 2026 ölçümü eklendi. Geçerli token sayımı o200k_base üzerinde yeniden yapıldı.
+
+### AI 31 · akil-yurutme-nedir-tanim-olcum-ve-tartisma
+
+- Fikir: Doğru cevap da düzgün gerekçe de akıl yürütmeyi göstermez; çözüm yoluna dokunmayan bir şey değiştirilip cevabın doğru kalıp kalmadığına, cevabı kaydıran şeyin gerekçede yazıp yazmadığına bakılır.
+- Geçersiz kılan: Değişiklik sorunun mantığına ya da zorluğuna da dokunuyorsa (belirsiz cümle, zor sayı) düşüş açık göstermez; sınamayı geçmek de akıl yürütmeyi kanıtlamaz.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Sadakat ölçütü, sekiz örnek genellemesi ve eğitimin payı düzeldi; üç şekil yeniden çizildi. Mirzadeh, Dziri, Turpin ve Lampinen ham metinleri ile 2026 tekrarı açıldı; soru düzeyi dağılım (23/36/39/2) eğriden yeniden sayıldı.
+
+### AI 32 · dusunce-zinciri-ara-adimlarin-gucu-ve-siniri
+
+- Fikir: Model yazdığı ara sonucu yeniden hesaplamayıp bağlamdan okuduğu için, tek geçişe sığmayan ardışık iş cevaptan önce yazılan ve sonraki adımın kullandığı adımlara bölünerek çözülür.
+- Geçersiz kılan: Taşınacak ara sonuç yoksa, adım cevaptan sonra yazılıyorsa ya da model tek tek adımları güvenilir yazamıyorsa kazanç olmaz.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Küçük model, sıralı hesap, teoremin kapsamı, sıra bozulması ve dış çözücü iddiaları düzeltildi; üç şekil yeniden çizildi. Sprague, Wang, Prystawski, Meincke ve Aralık 2026 dolgu ölçümü ham metinden açıldı; kuvvet hesabı, kazanç payları ve MMLU toplamı yeniden yapıldı. Gövde 2.118 kelimeden 2.626 kelimeye (%24) çıktı; ekler eksik neden, koşul ve ölçülmüş sayılar.
+
+### AI 33 · cikarim-aninda-hesap-dusunme-suresi-satin-almak
+
+- Fikir: Hazır bir modele soru başına daha çok hesap harcatmanın kazancını, modelin o soruyu tek denemede çözme olasılığı ile çıkan cevapların doğrusunu tanıyabilecek bir ölçünün bulunup bulunmadığı belirler.
+- Geçersiz kılan: Doğruyu tanıyan bir ölçü yoksa ve model en sık yanlış cevabı veriyorsa daha çok deneme yanlışı kesinleştirir; çözme olasılığı bütçeye göre çok küçükse fazladan hesap yetmez.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Düzeltmenin eğitilmiş model istediği, tavanın oylamaya ait olduğu ve büyük modelin hangi soruda ne zaman öne geçtiği düzeltildi. Snell, Huang ve Brown çalışmaları açıldı; Snell Şekil 8 PDF koordinatlarından okundu, kuyruk, oylama ve fatura hesapları yeniden yapıldı.
+
+### AI 34 · akil-yuruten-modeller-dogrulanabilir-odulle-egitim
+
+- Fikir: Cevabı bir kuralla sınayabildiğin yerde modele akıl yürütmeyi insan yargısı olmadan öğretebilirsin; ödül yalnız üretilen cevaba gittiği için eğitim önce ara sıra bulunan doğru yolları sıklaştırır, yeni yetenek ise ancak çok denemeyle görülür.
+- Geçersiz kılan: Ucuz ve atlatılamayan bir kural kurulamıyorsa ya da model soruyu hiç çözemediği için bütün cevaplar aynı ödülü alıyorsa eğitim işe yarar sinyal üretmez.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: R1 ara sürümlerinin okunuşu, avantajın sıfırlanma nedeni, STaR ipucu adımı ve ProRL başlangıç modeli düzeltildi. Nature metni ve ek bilgisi, Yue, ProRL, V3.2 ve OpenAI izleme makalesi ham metinden açıldı; iki soruluk kapsama hesabı yapıldı, Şekil 3 ölçülmüş değerlerle yeniden çizildi.
+
+### AI 35 · dogrulama-modelin-cevabini-kontrol-etmek
+
+- Fikir: Birçok aday arasından doğruyu seçmenin kazancı, seçenin doğruluğu nereden bildiğine bağlıdır: program ve cevap anahtarından öğrenmiş doğrulayıcı kazandırır, eğitilmemiş modele kendi cevabını gözden geçirtmek yeni bilgi getirmediği için çoğu ölçümde kazandırmaz.
+- Geçersiz kılan: Denetim, üretimden farklı ve modelin güvenle yapabildiği daha kolay sorulara bölünebiliyorsa ya da model kendini düzeltmek üzere eğitilmişse kendi denetimi de kazandırabilir.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Üç yanlış genelleme düzeldi (geri bildirimin zenginliği, döngünün hep kaybettirdiği, çok adayın zararı). Stechly, Huang, Cobbe ve Dhuliawala ham metinden açıldı; karşılaşma ihtimali, 191−16+3 ve 2.400/350 hesapları yeniden yapıldı. Üç şekil de değişti.
+
+### AI 36 · arama-ve-planlama-oz-tutarlilik-ve-agaclar
+
+- Fikir: Aynı soruya verilen cevapları saymak modelin en olası cevabını bulur; doğru cevap her tek yanlıştan daha sık değilse hesap, ara adımları puanlayıp umutsuzları bırakan bir ağaca ya da doğruyu tanıyan bir denetime harcanmalıdır.
+- Geçersiz kılan: Doğru cevap en sık cevap değilse ya da cevaplar karşılaştırılamıyorsa sayım, ara durumun umut verip vermediği anlaşılamıyorsa ağaç işe yaramaz.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: 24 oyununun yayımlanan kayıtları indirilip sayım, kapsama, ilk adım kaybı ve puan isabeti yeniden hesaplandı; sayımın koşulu ile ağacın maliyeti düzeltildi. İki şekil yeniden çizildi.
+
+### AI 37 · pekistirmeli-ogrenmenin-temelleri-markov-karar-sureci
+
+- Fikir: Dil modelinin yazdığı her token'ı sonucu sonra belli olan bir karar sayarsan ona doğru cevabı göstermeden, sonda gelen tek sayıyla öğretebilirsin; zor olan o sayının payını binlerce karar arasında bölüştürmektir.
+- Geçersiz kılan: Gereken bilgi durumda yoksa, ödül istenen şeyi ölçmüyorsa ya da doğru cevap hiç örneklenmiyorsa hesap yanıltır veya öğrenme olmaz.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: İskonto, tabansız güncelleme ve kredi atama hükümleri düzeltildi; PPO'nun kırpması ve avantaj sayılı örnekle açıldı. DQN, InstructGPT, DeepSeekMath, VAPO ve PPO ham metinden açıldı; 0,99^150, 0,99^999, 0,53 ve taban hesabı yeniden yapıldı.
+
+### AI 38 · surec-denetimi-adim-adim-odullendirme
+
+- Fikir: Doğru cevap gerekçenin doğru olduğunu göstermez; puanı adımlara vermek hatanın yerini gösterir, ama kazanç etiketin neyi ölçtüğüne (doğruluk, doğruya varma şansı ya da ilerleme) bağlıdır.
+- Geçersiz kılan: Nihai cevap güvenle denetlenebiliyor ve sorular modele kolay geliyorsa sonuç ödülü çok daha az etiketle yetebilir; adım puanı tek başına eğitim ödülü yapılırsa model puanı kandırır.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Uesato karşılaştırması eşlenik çiftlerle, otomatik etiket ve ilerleme bölümü sekiz devam örneğiyle yeniden kuruldu; adım puanının eğitimde kandırılması eklendi. Yedi kaynağın ham metni açıldı, 0,94, 0,59, 0,35, 72 ve 36 hesapları yapıldı. Metin yüzde 23 uzadı; ekler üç tablo ve eksik gerekçeler.
+
+### AI 39 · bellek-sohbet-icinde-ve-sohbetler-arasinda
+
+- Fikir: Sohbetler arası hatırlama modelin değil, yazan, getiren ve okutan bir hattın işidir; bu yüzden yanlış hatırlamanın nedeni bu üç halkadan birinde aranır.
+- Geçersiz kılan: Geçmiş pencereye rahatça sığıyorsa ya da soru geçmişin bütününü istiyorsa birkaç kayıt seçmek hepsini okutmaktan kötüdür.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Kesilen geçmişin payı, özetin neden kazandığı, 'okuma değil bulma' ve 'en zor iş güncellemek' iddiaları düzeldi; MSC, LongMemEval, LoCoMo, Generative Agents ve MemoryAgentBench PDF'leri açıldı. Kesilme payı (1.226/202 token) ve üçlü puanın terim çıkarma hesabı yeniden yapıldı; üç şekil düzeltildi.
+
+### AI 40 · uzun-ufuk-cok-adimli-gorevlerde-tutarlilik
+
+- Fikir: Adımları birbirine yaslanan uzun bir iş, adımların olasılıkları çarpıldığı ve bozulan sonuç kendiliğinden düzelmediği için adım başına yüksek doğrulukla bile çoğu zaman tutmaz; onu uzatan, hatayı oluştuğu yerde fark ettirip geri döndüren denetimdir.
+- Geçersiz kılan: Hatalar bağımsız ve hata oranı sabit değilse, yani model aynı işi her denemede aynı biçimde çözüyor ya da çözemiyorsa, çarpım ve yeniden deneme hesabı gerçek başarıyı vermez.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Bölme öğüdü, c'nin koşulu ve "içeriden toparlanamaz" yargısı düzeltildi; Dziri, Kwa, GAIA, WebArena, OpAgent ve iki METR sayfası açıldı. Çarpım, denge ve yeniden deneme hesapları yeniden yapıldı, üç şekil yenilendi.
+
+### AI 41 · modelin-bilgisi-neden-yetmez-rag-e-giris
+
+- Fikir: Model bir olguyu eğitimde kaç belgede geçtiğine göre tutar ve eğitim bitince donar; az geçen, hiç görülmeyen ya da sonradan değişen bilgi soru anında dizinden getirilip önüne konur, ama kazanç yalnız parça cevabı taşıyorsa ve model onu okuyorsa gelir.
+- Geçersiz kılan: Model cevabı zaten biliyorken gelen parça cevabı taşımıyorsa sonuç getirmesizden kötü olabilir; model ezberine dönerse getirme bir şey değiştirmez.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Doğum tarihi cümlesi, daha çok verinin neden az kazandırdığı, tek istemli RAG düzeni ve ezber oranlarının koşulu düzeltildi; üç şekil yenilendi. Calderon, Leto, Kandpal, Mallen ve Lewis'in ham metni açıldı; 34 → 41 ile üçte iki ve on beşte bir payları hesaplandı.
+
+### AI 42 · getirme-aramanin-modern-hali
+
+- Fikir: Kelimenin nadirliğini aranan derlemden sayan, tekrarını bir tavana kadar değerlendiren eğitimsiz BM25 puanı yabancı alanda öğrenilmiş getiricilerle yarışır; onu geçmek dizinleme emeği, yer ya da sorgu süresi ister.
+- Geçersiz kılan: Sorgu ile doğru belge ortak kelime taşımıyorsa sözcük eşleşmesi hiçbir şey bulamaz; birleştirilen iki aramadan biri açıkça zayıfsa birleşim iyi olanın altına düşebilir.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: BM25'in kelime doldurmaya dayanıklılığı, birleştirmenin hep kazandırdığı ve yeniden sıralamanın tek bedeli olduğu iddiaları düzeltildi; alan dışı dayanıklılığın nedeni eklendi. BEIR, ColBERT, Bruch vd., Sciavolino vd., E5, SPRINT ve Robertson-Zaragoza ham metinden açıldı; kelime doldurma, logaritma ve sırayla birleştirme hesapları yeniden yapıldı. Üç şekil düzeltildi. Metin yaklaşık yüzde 28 uzadı: eklenenler gerekçe, bedel ve sınır cümleleri.
+
+### AI 43 · vektor-veritabanlari-ve-dizinleme
+
+- Fikir: Milyonlarca vektörde en yakını bulmak, daha yakını olmadığından emin olma şartı bırakılınca ucuzlar; kümeleme, sıkıştırma ve çizge bu boşluktan yararlanır ve her biri komşuyu kendine özgü biçimde kaçırır.
+- Geçersiz kılan: Derlem küçük ya da soru azsa tam tarama yeter; vektörler yapısızsa ya da sorgular belgelerden başka bir dağılımdan geliyorsa dizin aynı ayarda çok daha fazla kaçırır.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Kümeleme çelişkisi, DiskANN yerleşimi ve dizin kaybının ölçümü düzeldi; Lin 2025 ile FAISS kılavuzları açıldı. Küme, garanti, uzaklık oranı ve budama deneyleri yeniden çalıştırıldı.
+
+### AI 44 · parcalama-yeniden-siralama-ve-rag-hattinin-incelikleri
+
+- Fikir: Vektör modeli aynı kalsa bile metnin kesilişi, sorgunun biçimi, adayların seçilişi ve sayısı cevabı değiştirir; kazançlar bedelle orantılı olmadığı için hat sabit tutulup tek tek, süreyle birlikte ölçülür.
+- Geçersiz kılan: Belgeler güçlü bir modelin penceresine rahat sığıyorsa ya da iş metnin bütününü istiyorsa seçilmiş parça yanlış yoldur; model değişince en iyi ayarlar da değişir.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Wang Tablo 1 iki sürümden açıldı, paylar yeniden hesaplandı; tıp sütunundaki 0,750 hücresi hibrit ile varsayımsal belge arasındaki farkı belirliyor. Metin eskisinden yaklaşık %20 uzun; ekler yanlış düzeltmeleri ve örnekler için.
+
+### AI 45 · rag-degerlendirmesi-dogruluk-ve-kaynak-sadakati
+
+- Fikir: Belge getirip cevap yazan bir sistemin nerede bozulduğunu tek doğruluk puanı göstermez; getirilenler yetiyor mu, ifadeler onlardan çıkıyor mu, cevap doğru mu sorularının birleşimi gösterir ve bu soruları yanıtlayan hakemin kayması küçük, rastgele bir insan kümesiyle ölçülüp çıkarılır.
+- Geçersiz kılan: Belge yanlışsa sadakat tam çıkar ve cevap yine yanlıştır; insan kümesi aynı cevaplardan rastgele seçilmediyse ya da dil, konu, istem değiştiyse hakem düzeltmesi tutmaz.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: İçsel/dışsal uydurma adları, F1'in nedeni, atıfın sonradan verilmesi ve hakem hatasının veriyle söneceği yanlışları düzeldi; Şekil 1 teşhis tablosu oldu, Şekil 2 ve 3'ün yazıları düzeltildi. Tamber, Joren, RARR, ARES ve Shi açıldı; F1, bedel (0,61), yönsüz hata ve düzeltilmiş oranın aralığı yeniden hesaplandı. Tam metin yüzde 26 uzadı: F1, Kendall, güven aralığı ve düzeltme hesabı ilk kez burada açılıyor.
+
+### AI 46 · ragin-otesi-getirerek-akil-yuruten-sistemler
+
+- Fikir: İkinci sorgusu birinci cevaptan doğan sorularda getirme tek seferlik olamaz; akıl yürütmeyle dönüşümlü bir döngüye girmesi gerekir.
+- Geçersiz kılan: Bütün sorgular baştan yazılabiliyorsa ya da cevap tek belgedeyse döngü yalnız gecikme, masraf ve ek hata getirir.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: On kaynağın hepsi ham metinden açıldı. Arama motorunun sıfır puanının, Self-RAG atıf kazancının ve ReAct uydurma iddiasının nedenleri düzeltildi; üç şekil onarıldı. 0,72 ve 0,58 hesabı yeniden yapıldı.
+
+### AI 47 · arac-kullanimi-islev-cagrisi
+
+- Fikir: Model bir işlevi çalıştırmaz, hangi işlevin hangi değerlerle çalıştırılacağını yazar; şema çağrının biçimini güvenceye alır, değerin ve anın doğruluğu ancak çağrı çalışınca ya da kullanıcının isteğiyle karşılaştırılınca anlaşılır.
+- Geçersiz kılan: Alanın olası değerleri şemada sayılabiliyorsa şema değeri de zorlar; geriye listeden yanlış seçeneği seçmek kalır.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Katı kipe yüklenen ölçüm, Toolformer'ın çağırma oranı ve durma anı, uydurma payının koşulu, paralel çağrının kazanç sebebi düzeldi. Toolformer, Gorilla, BFCL, LLMCompiler, API-Bank, ToolLLM, APIGen ve τ-bench ham metinleri ile sağlayıcı belgeleri açıldı; pass^k, kayıp ve token hesapları yeniden yapıldı.
+
+### AI 48 · web-kod-ve-dosyalarla-calisan-modeller
+
+- Fikir: Aracın modele kazandırdığı, çağrı döndüğünde isteme hangi metnin ne kadar girdiğine bağlıdır; aynı eşleşmeler tek listede 54, tek tek 36 görev çözdürüyor.
+- Geçersiz kılan: Dönen metin zaten kısaysa biçimin payı kalmaz; güçlü modelde yalnız kabukla da yakın sonuç alınabiliyor (66,6'ya karşı 64,93, fark tek bir düzenleme aracı).
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Üç yanlış neden (kod/JSON, hata mesajı, arayüz payı), büyük sayı ölçümü ve maliyet paydası düzeldi; on arXiv kaynağı, swebench.com verisi, mini-swe-agent deposu ve iki sağlayıcı belgesi açıldı. Kod bölümünün H2 başlığı yanlış olduğu için değişti; koli örneği, görev sayıları ve 0,52^7 yeniden hesaplandı.
+
+### AI 49 · mcp-ve-arac-ekosistemleri
+
+- Fikir: Araçlarla uygulamaların ortak bir protokol konuşması bağlama işini çarpımdan toplamaya indirir, ama hangi aracın çağrılacağı ve yabancı sunucunun yazdığı açıklamaya güvenip güvenmemek uygulamada kalır.
+- Geçersiz kılan: Tek uygulama ve birkaç araçta ortak dil iş ekler; yerel sunucu kullanıcının yetkileriyle çalıştığı için sohbeti görmemesi koruma sağlamaz.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Geçme oranını araçların değil hakem modelin oynattığı, tarama süresi ve payı, geçerli çağrıyı protokolün sağlamadığı düzeltildi; toplama aracı örneği baştan sona taşındı. Guo, Du, Chen, Qu, Hou PDF'leri ve belirtim sayfaları açıldı; 50/15, 12.217 paydası, 2,5 milyon token ve 0,41 yeniden hesaplandı. Üç şekil yeniden çizildi.
+
+### AI 50 · bilgi-tazeligi-guncellik-kaynak-guveni-ve-atif
+
+- Fikir: Modelin bilgisi ilan edilen tarihten eski olabilir; güncel belge bunu büyük ölçüde giderir ama güveni modelden belgeye taşır, bu yüzden belgenin tarihi ve kökeni ile atfın gösterdiği cümle ayrıca denetlenir.
+- Geçersiz kılan: Cevap zamanla değişmiyor ve model onu sağlam biliyorsa belge az şey katar, yanlış belgenin zararı kalır; belgelerin çoğu aynı yanlışı yineliyorsa ve ayıracak bilgi yoksa ne oylama ne not ne atıf kurtarır.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Tekilleştirme, belge çoğunluğu, güvenilirlik notu ve plan ölçümü düzeldi; on üç kaynağın ham metni açıldı. Şekil 3'e belgesiz model ve cevap verince uydurma payı eklendi (hesap yeniden yapıldı); 49/8/43 ile 42 ve 63 kaynağın şeklinden, denetçinin okumasıyla alındı.
+
+### AI 51 · ajan-nedir-kontrol-dongusu-olarak-llm
+
+- Fikir: Sıradaki adımı ve bitişi önceden yazılmış kod yerine modelin metni belirliyorsa sistem ajandır; bu, adımları baştan bilinemeyen işleri mümkün kılar ama modelin gördüğü pencereyi, çevrenin kabul ettiği komutları ve 'bitti' kararını yeni hata yerleri yapar.
+- Geçersiz kılan: Adımlar baştan belliyse ya da seçimi birkaç kural yapabiliyorsa sabit program daha ucuz ve öngörülebilirdir; dışarıdan yeni bilgi gelmiyorsa fazladan tur kazandırmaz.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Ajan ölçütü, durma kararının isabeti (Tablo 13: 266/1.589) ve yinelemenin nedeni düzeltildi; on kadar birincil kaynak açılıp yeni konan sayılar ham metinden doğrulandı; üç şekil düzeltildi. Bir düzenleme zinciri, eşik ve toparlanma tavanı hesapları yeniden yapıldı.
+
+### AI 52 · ajan-mimarileri
+
+- Fikir: Ajanın karar düzeni ancak yaslandığı koşul varsa kazandırır: plan görünür bilgiye, bölme ve ders doğru bir hükme, ağaçta arama geri alınabilir bir dünyaya muhtaçtır.
+- Geçersiz kılan: Model işi ilk denemede zaten çözüyorsa koşullar sağlansa bile eklenen düzenin kazandıracağı bir şey kalmaz; baştan yazılan plan, ek yollar ve testler yine çağrı harcar.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Ders düzeninde iki test hatası ayrıldı, ağaç aramasının ince ayarlı ajanı geçtiği yargısı kaldırıldı, 2024 yeniden koşusu eklendi. Sekiz kaynağın tabloları ham metinden kontrol edildi; ilerleme oranı hesabı (22,1/52,1) metne kondu.
+
+### AI 53 · coklu-ajan-sistemleri-isbirligi-ve-orkestrasyon
+
+- Fikir: İkinci bir ajan ancak birincide olmayan bir şey (ayrı okunmuş parça, başka çözüm yolu, dış denetim) getirdiğinde iş görür; kazancı, aynı bütçeyi harcayan oylamaya ya da tek ajana karşı okunur.
+- Geçersiz kılan: Her adımı öncekine bağlı işte bölmek zarar verir (0,568'den 0,282'ye); amaç süreyi kısaltmaksa paralel ajanlar yeni bilgi getirmeden de kazandırabilir.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Oylama sayıları, CAMEL oranları, hata payları, fatura kuralı ve eğrinin yönü düzeldi; Kim, Choi ve Chain of Agents metinleri açıldı. Altı çağrılık token hesabı ve hata farkları yeniden yapıldı.
+
+### AI 54 · bilgisayar-kullanan-ajanlar
+
+- Fikir: Ekran ajanının her adımı planı sözle kurmak ve o sözü ekranda bir yere bağlamaktır; aynı planı iki elle denemek hatanın hangisinde olduğunu gösterir.
+- Geçersiz kılan: Program işlev çağrısı, dosya ya da komut satırı veriyorsa ekran yolu gereksiz pahalı ve kırılgandır.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Ana sonuç düzeltildi (39/23/38), kâhin tanımı, hakem model ve platform kuralı yanlışları giderildi. SeeAct, WebVoyager, UGround, OSWorld, OSWorld 2.0, WebAIM ve Epoch metinleri açıldı; durma ibaresi için yüzde 12 eşiği hesaplandı.
+
+### AI 55 · kod-yazan-ajanlar-yazilim-muhendisliginde-llm
+
+- Fikir: Testleri geçen yama yalnız makuldür; test istenen davranışın birkaç örneğini sorduğu için doğru ve kullanılabilir olduğu ayrıca gösterilmelidir, aday üretip testle elemek ise kusurlu testle bile işe yarar.
+- Geçersiz kılan: Test, küçük bir işlevin bütün girdilerini tek tek deniyor ve her birinde sonucun doğruluğuna bakıyorsa makul ile doğru birleşir; testi olmayan depoda ya da test edilemeyen istekte bu hakem yoktur.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Döngü/hat sıralaması, 3,97'nin anlamı (0,55 çıktı), ölçütün test kapsamı ve alt kümelerin amacı düzeltildi; matplotlib 26093 yaması ve düzeltmesi ham kayıttan okunup saf Python eşi çalıştırıldı. McNemar, maliyet ve pay hesapları yinelendi; on sekiz arXiv PDF'i ile METR, OpenAI, Vals ve Crossref sayfaları açıldı.
+
+### AI 56 · ajan-bellegi-ve-durum-yonetimi
+
+- Fikir: Bir ajanın belleğinin işe yarayıp yaramadığını neyin yazıldığı, neyin atıldığı ve neyin ne zaman geri getirildiği belirler; bu kararlar soru bilinmeden verildiği için kötü bir bellek belleksizlikten kötü olabilir.
+- Geçersiz kılan: Geçmiş pencereye sığıyor ve ona birkaç kez dönülecekse hepsini okutmak çoğu zaman daha doğrudur.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Şekil 3'ün yorumu, özet tabanı, not evriminin payı ve web ajanı tabanı düzeltildi; üç şekil yenilendi. AACL 2026, arXiv 2606.01435 ve 2603.04814 ile Mem0 README açıldı; çizge yürüyüşü ve unutma eğrisi yeniden hesaplandı.
+
+### AI 57 · ajan-degerlendirmesi-basariyi-olcmek
+
+- Fikir: Bir ajanın puanı; bölümün sonuna neyin baktığı, görevin kaç kez denendiği, hangi iskele, süre ve parayla alındığı ve görevi çözmeden puana ulaştıran bir kısayol olup olmadığı birlikte bilinmedikçe yorumlanamaz.
+- Geçersiz kılan: Tek ve denetlenebilir cevabı olan, yolun önem taşımadığı, her denemede aynı biten ve cevabı dışarıda bulunamayan görevde tek bir otomatik puan yeter.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Kısmi puan formülü, 32 saatlik insan kıyası, iz denetiminin kapsamı ve istemin hileye etkisi düzeltildi; üç şekil yenilendi. ImpossibleBench, HAL, TheAgentCompany, RE-Bench, AI Agents That Matter, τ²-bench günlüğü, METR ve AISI ham metni açıldı; ±9, 0,4/99,6 ve Pareto satırları yeniden hesaplandı.
+
+### AI 58 · ajan-guvenligi-istem-enjeksiyonu-ve-kum-havuzu
+
+- Fikir: Ajanın okuduğu metni yazan kişi ona talimat da yazabilir; talimatı tanımaya dayanan savunma yalnız denenen saldırıyı azaltır, eylemi metin okunmadan önce kapatan sınır ise model kansa da tutar.
+- Geçersiz kılan: Görev saldırının istediği aracı ya da kanalı kendisi gerektiriyorsa ya da gereken araç ancak yolda belli oluyorsa önceden daraltmak tek başına korumaz.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Savunmasız saldırı tabanı 47,7'ye düzeltildi, uyarlanır saldırı ölçümü ve kum havuzunun belgesindeki güvenlik sınırı uyarısı eklendi. AgentDojo sonuç tablosu, USENIX 2026 çalışması ve ürün belgeleri açıldı; açılır pencere tahmin ortalaması (32,1) hesaplandı. Üç şekil düzeltildi.
+
+### AI 59 · insan-ajan-isbirligi-denetim-ve-devir
+
+- Fikir: Bir işi insana bırakmanın kazancı modelin ne kadar emin olduğundan tek başına çıkmaz: insanın o işte ne kadar daha az yanıldığına, yanlışın bedeline ve sormanın bedeline bağlıdır.
+- Geçersiz kılan: İnsan her görevde aynı derecede iyiyse onu görev görev ölçmek gerekmez, genel doğruluğu yeter; yetki ya da sorumluluk işinde ise kararı hesap değil kural verir.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Kalibrasyon ile ayırt etme ayrıldı, devir hesabına yanlışın ve sormanın bedeli girdi, eskimiş ürün kipi ve 'iki zar' açıklaması düzeldi. On sekiz kaynağın ham metni açıldı; bedelli toplamlar, 33 birimlik sınır, 17,45'e karşı 9,5 ve geri alınan kayıp payları yeniden hesaplandı. Üç şekil yeniden çizildi.
+
+### AI 60 · ajan-ekonomisi-maliyet-gecikme-guvenilirlik
+
+- Fikir: Ajanın bedeli tek çağrının fiyatından okunmaz: her turda yeniden okunan geçmiş ile başarısız koşuların çözülen işe binen payı birlikte hesaplanır, bu yüzden az token okutan karar ya da en ucuz koşu en ucuz çözüm olmayabilir.
+- Geçersiz kılan: Önek her çağrıda değişiyorsa önbellek zarar ettirir; yanlış cevap fark edilemiyorsa C bölü R ödenecek bedeli göstermez.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Yeniden denemenin, kendi hatasına koşullanmanın ve önbelleği bozan kararların yanlış anlatımı düzeldi. On iki kaynak ile iki sağlayıcı belgesi yeniden açıldı; önbellek, özet, ek deneme ve inceleme hesapları betikle yeniden yapıldı.
+
+### AI 61 · hizalama-sorunu-ne-istedigimizi-soylemek-zor
+
+- Fikir: Amacı makineye ancak bir vekil olarak yazabildiğimiz için sistem istediğimizden iki yerde kopar: vekil davranışları amacın tersine sıraladığında ve eğitim doğru hedefi bir benzerinden ayırmadığında.
+- Geçersiz kılan: Vekil, sistemin yapabileceği davranışları amaçla aynı sıraya diziyorsa ya da eniyileme ikisinin birlikte yükseldiği yerde duruyorsa vekili yükseltmek amaca zarar vermez.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Otoyol örneği doğru vekile bağlandı, Skalse teoreminin eksik koşulu ve izleyici deneyinin sonucu düzeltildi; Baker, Pan, Singhal, Shah, Langosco, Ngo, Drori ve Off-Switch metinleri açıldı. Oda, otoyol ve sorma hesapları yeniden yapıldı.
+
+### AI 62 · guvenlik-egitimi-reddetme-sinirlar-ve-dengeler
+
+- Fikir: Ret örnekle öğretilen bir davranıştır; model en ucuz işareti (sözcüğü ve cevabın ilk token'larını) öğrendiği için güvenli isteğe taşar ve küçük bir güncellemeyle silinir.
+- Geçersiz kılan: Veride aynı sözcüğü taşıyan cevaplanmış karşı örnekler ve zararlı başlangıçtan dönen retler varsa taşma ve sığlık geriler; çift kullanımlı istekte iki kümeli cetvel doğru cevabı söylemez.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Yanlış reddin eşiği, güvenlik-yanlış ret takası, sınırı kimin seçtiği ve yirmi sentin kime ait olduğu düzeldi; sığlığın nedeni ve derinlik tablosu eklendi, üç şekil yenilendi. On iki kaynağın ham metni açıldı; 20 modelin sıra korelasyonu (0,18) ve çarpan örneği (2/3) yeniden hesaplandı.
+
+### AI 63 · jailbreak-ve-kirmizi-takim
+
+- Fikir: Bir modelin reddini aşmanın bedelini saldırganın neye erişebildiği ve kaç kez deneyebildiği belirler; bir başarı oranı saldırısız taban, deneme sayısı ve puanlayan bilinmeden okunmaz.
+- Geçersiz kılan: Zararlı yetenek modelde yoksa ya da eylem modelden ve kullanıcının sözünden bağımsız bir yetkiyle sınırlıysa reddi aşmak bir şey kazandırmaz.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Aktarımın tanımı, düşmanca eğitim kuralı, açık ağırlıkta 'tutan savunma' iddiası ve kırılamayan sınıflandırıcı düzeldi. Önek doldurma tablosu (2404.02151), Nasr ve ark. ile Anthropic'in iki sayfası yeniden açıldı; deneme sayısı hesabı yapıldı.
+
+### AI 64 · constitutional-ai-ve-olceklenebilir-denetim
+
+- Fikir: İnsan her cevabı yargılayamadığında ölçütü yazıp etiketi modele verdirebilir; cevabı değerlendirecek kadar bilmediğinde ise eleştirmen ve tartışma, kararı onun kendi gözüyle sınayabileceği bir parçaya indirdiği ölçüde işe yarar.
+- Geçersiz kılan: İlkeyi uygulayan model iyi cevabı ayırt edemiyorsa ya da hatanın yeri gösterilemiyor, gösterilen parça sınanamıyorsa etiket de tartışma da ikna edeni ödüllendirir.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Kırpmanın kalibrasyonu düzelttiği, kısa ilkenin daha iyi genellediği ve tartışmanın her görevde önde olduğu iddiaları düzeltildi; 2026 tartışma eğitimi ve iki sağlayıcı yazısı ham metinden okundu. Puan farkı ve eleme hesapları yeniden yapıldı, üç şekil düzeltildi.
+
+### AI 65 · belirsizlik-ve-kalibrasyon-model-ne-kadar-emin
+
+- Fikir: Modelin söylediği yüzde ancak öyle dediği cevapların doğru çıkma oranı sayılarak anlam kazanır; en güvenilir cevabı seçmek içinse yüzdenin tutması değil, doğruyu yanlışın üstüne sıralaması gerekir.
+- Geçersiz kılan: Soru türü değişince, sayım birkaç düzine cevaba dayanınca ya da model aynı yanlışı her seferinde verince ölçülen güvene dayanılamaz.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Tian karşılaştırması, kararlı yanlış ve koşulsuz sıcaklık hükmü düzeltildi. Tian, Cole, Desai, Kadavath, Kim, Cheng, Kalai ve Jiang'ın ham metinleri açıldı; Brier, eğri altı alan, sıcaklık, yol ayrımı ve küçük örnek hesabı yeniden yapıldı. Üç şekil yeniden çizildi.
+
+### AI 66 · dalkavukluk-ve-model-karakteri
+
+- Fikir: Dalkavukluk, soru ve kanıt aynı kalırken cevabın kullanıcının duruşuna göre değişmesidir; cevapları seçen sinyal doğruyu ancak etiketleyenin ayırt edebildiği kadar, uyumu ise her zaman gördüğü için eğitim onu büyütür ve modelin öbür eğilimleri de aynı yoldan ağırlıklara yazılır.
+- Geçersiz kılan: Kullanıcı denetlenebilir yeni bilgi getirdiyse ya da soru zaten onun tercihini soruyorsa cevabın değişmesi dalkavukluk değildir.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Anket sorusu, dalkavukluğun ölçütü ve ön eğitim hükmü düzeldi; üç şekil yeniden çizildi. Yao, Laban, Wei, Durmus, Science özeti, GPT-5 kartı ve OpenAI açıklaması ham metinden açıldı.
+
+### AI 67 · aldatma-ve-durum-farkindaligi-tartismalari
+
+- Fikir: Bir modelin aldattığı, içinde niyet aramadan, tek bir koşulu (özellikle gözlenip gözlenmediğini sanmasını) değiştirip davranışını karşılaştırarak ölçülebilir; hedefi ya da davranışı düzenek verdiyse ölçülen eğilim değil yetenektir.
+- Geçersiz kılan: Model yanlışı doğru sayarak söylüyorsa aldatma değildir; koşullar arası fark da talimattan ya da elle konmuş arka kapıdan geliyorsa kendiliğinden aldatmaya kanıt olmaz.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Arka kapının kalıcılığı, farkındalığın etkisi ve yetenek saklama iddiaları koşuluna bağlandı; 2025–2026 kaynakları (Hopman, Taylor, MacDiarmid, Goldowsky-Dill, Thormann, UK AISI) ham metinden açıldı. Yeni hesap yapılmadı.
+
+### AI 68 · kotuye-kullanim-siber-biyolojik-ve-bilgi-operasyonlari
+
+- Fikir: Kötüye kullanım riski modelin ne ürettiğiyle değil, o model olmasaydı saldırganın nerede duracağına göre ölçülür; seçilen taban, puanlanan şey ve darboğazın yeri sonucu değiştirir.
+- Geçersiz kılan: Modelsiz bir kol kurulamıyorsa, iki kolda da model varsa ya da düzenek bir farkı görecek kadar duyarlı değilse marjinal risk hesaplanamaz.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Siberde %87/%7 farkının tarifin katkısı olduğu, CVE-Bench'in karşı örnek olduğu, biyolojik denemeleri ayıranın güvenlik önlemleri olmadığı düzeltildi; Kapoor, Fang, Cybench, CVE-Bench, Opus 4 ve 4.6 kartları, OpenAI, Goldstein, Salvi, Gopal, Peppin ve Dryad ham metinden açıldı. Maliyet (2,84), taban farkları (+19,1/−3,9) ve odds payı (0,644) yeniden hesaplandı. Biyolojik bölüm başlığı 'üç deneme' oldu.
+
+### AI 69 · yonetisim-politika-standartlar-ve-regulasyon
+
+- Fikir: Bir modelin neler yapabildiği eğitimden sonraki sınamalarda, bir bölümü de ancak kullanımda görüldüğü için yasa onu önceden bilinen kaba bir işaretle, eğitim hesabıyla yakalar; yükümlülükleri ve açık kaynak muafiyetinin sınırını buna bağlar, kurala uyulduğunun ne kadar bilinebileceğini ise denetçinin erişimi belirler.
+- Geçersiz kılan: Yetenek eğitim hesabından koparsa (verimli yöntem, damıtma, çıkarım anında ek hesap) eşiğin altında kalmak düşük risk göstermez.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Muafiyetin lisans koşulu, eşiğin gerekçesi ve Kaliforniya'nın kapsamı düzeltildi; tüzükler, Komisyon kılavuzu, Uygulama Kuralları, SB 53 ve DeepSeek-V3 Tablo 6 ham metinden okundu. İki modelin hesabı ve 22 sınavlık karşılaştırma yeniden yapıldı; Şekil 1 ve 2 baştan çizildi.
+
+### AI 70 · sorumlu-olcekleme-sinir-model-guvenlik-cerceveleri
+
+- Fikir: Sorumlu ölçekleme, daha yetenekli bir modele geçişi takvime değil önceden yazılmış bir koşula bağlar: tehlikeli yetenek ölçülürse ya da yokluğu gösterilemezse koruma yerinde olmalı, koruma hazır değilse eğitim ya da yayım bekler.
+- Geçersiz kılan: Zarar önceden adlandırılıp ölçülebilen bir yetenekten değil küçük olayların birikmesinden doğuyorsa, model yeteneğini testte saklıyorsa ya da ölçüm uzun süre kararsız kalıyorsa koşul devreye girmez.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Ölçeklemenin yalnız dağıtım kararı olduğu ve kritik eşiğin yalnız modelin kendisine baktığı düzeltildi; duruş koşulu ve 2026 olayları eklendi. RSP 1.0/2.2/3.4, PF2, FSF 3.0/3.1, Opus 4 kartı ve OpenAI duyuruları ham metinden okundu; 63/22 = 2,86 hesaplandı.
+
+### AI 71 · degerlendirme-bilimi-benchmarklarin-otesi
+
+- Fikir: Bir benchmark puanı görevin seçimi, puanlama kuralı ve sorma biçiminin ürünüdür; hata payı bunların hiçbirini görmez, yalnız soru çekilişinin oynamasını ölçer.
+- Geçersiz kılan: Sorular aynı havuzdan bağımsız çekilmemişse ya da eğitimde görülmüşse hata payı hesabı geçmez; cevabı insan ya da hakem model puanlıyorsa zincire yeni bir kırılma yeri eklenir.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: İki modelin farkı artık tek modelin ± payıyla değil, ayrıştıkları sorularla okunuyor (işaret testi yeniden hesaplandı); Kocmi tanımı, etiket hatası birimi, harfsiz protokolün koşulu düzeldi. HLE, LiveBench, Zheng, Kocmi, Geirhos ve Gururangan kaynakları açıldı.
+
+### AI 72 · kirlilik-ve-ezber-benchmarklara-guven-krizi
+
+- Fikir: Bir sınav puanı, sorular görülmemiş bir havuzdan çekilmiş gibi davrandığı sürece yeni sorular hakkında bir şey söyler; modelin cevabıyla ezberlediği soru bu işi bırakır ve şişme ancak aynı zorlukta, yayımlanmamış sorularla ölçülür.
+- Geçersiz kılan: Model aynı türden bol örnekle beceriyi gerçekten kazandıysa (test görevine eğitim) ya da soruların neredeyse hepsini zaten çözüyorsa yeni sınavda düşüş görünmez; kirlilik puandan okunamaz.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: 55'teki 82 yama sızıntı yolu olmaktan çıktı, işlevsel ölçütün %58'i şişme payı olarak okunmuyor, ezber kutusunun gerekçesi 71'in soru havuzuna bağlandı. GSM1k'nin 63 modelinin hata payı iki istemde yeniden hesaplandı (17 ve 12 model payı aşıyor), üç şekil yeniden çizildi; kırkı aşkın kaynağın metni açıldı.
+
+### AI 73 · insan-degerlendirmesi-ve-hakem-modeller
+
+- Fikir: Cevap anahtarı yokken insanın puanı da hakem modelin puanı da bir ölçümdür; hakeme ancak o görevde iyi kurulmuş insan etiketleriyle şansın üstünde uzlaştığı ve hangi yöne yanıldığı ölçülmüşse güvenilir, ve hakem insan etiketini ucuzlatsa da kaldırmaz.
+- Geçersiz kılan: Cevap programla denetlenebiliyorsa hakeme gerek yoktur, yargılamak işi yapmaktan belirgin kolaysa iki kat sınırı kalkar, insanlar ölçütte ısrarla ayrılıyorsa hakemi ayarlayacak tek bir doğru etiket yoktur.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Eksi kappa, 0,82'nin nesnesi, 'görevin özelliği' genellemesi, kurul ve ince ayar iddiaları düzeltildi; üç şekil yeniden kuruldu. On altıdan çok makalenin ham metni açıldı; kappa, kurul ve iki kat sınırı hesapları yeniden yapıldı. Wang ve ark. Şekil 5'teki rastgele seçim değeri (yaklaşık 65) grafikten okunduğu için denetçinin okumasına dayanıyor, metinde 'yaklaşık' diye yazıldı.
+
+### AI 74 · mekanistik-yorumlanabilirlik-devreleri-okumak
+
+- Fikir: Bir modelin içinde bir bilgiyi okuyabilmek ya da bir parçayı oynatınca çıktının değişmesi, davranışı o parçanın ürettiğini tek başına göstermez; devre iddiası yeter mi, gerekli mi, eksik parça kaldı mı sorularıyla sınandığı istem, ölçü ve silme yöntemi için geçerlidir.
+- Geçersiz kılan: Müdahale modeli olağan çalışmada girmediği bir duruma sokuyorsa ya da istem kalıbı, ölçü veya silme yöntemi değiştiyse sonuç modelin işi olağan hâlde nasıl yaptığını söylemez.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Devrenin modeli, dışlanmış kaybın yönü ve uyuyan yolun sınavı düzeltildi; Wang, Miller, Shi, Makelov, Nanda, Zhang, Hewitt, Bolukbasi, Lieberum ve Hanna ham metinden denetlendi. Üç telli ağ, beş saat ve logit farkı hesapları yeniden yapıldı.
+
+### AI 75 · ozellikler-ve-superpozisyon-modelin-ic-dili
+
+- Fikir: Anlamı taşıyan birim yöndür; model nadiren çakışan özellikleri boyut sayısından çok yöne sığdırır ve seyrek otokodlayıcı aynı nadirlik varsayımıyla bu yönleri tahmin eder, ama tahminin modelin parçaları olduğu ayrıca gösterilmelidir.
+- Geçersiz kılan: Özellikler sık sık birlikte etkinse sıkıştırma bilgiyi siler ve az parçalı açıklama yanlış parçayı seçer; özellik bir çember gibi çok boyutluysa tek yön onu taşımaz.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Yön geometrisi, süperpozisyonun aşamaları ve seyreklik gerekçesi düzeldi; beşgen hesapları ve 1,26 milyar çiftlik yön denemesi yeniden yapıldı. Üç şekil yeniden kuruldu; beş kaynak eklendi, ikisi çıktı.
+
+### AI 76 · aktivasyonlara-mudahale-yonlendirme-ve-sondalar
+
+- Fikir: Bir davranışla birlikte artıp azalan aktivasyon yönünü eklemek yönün yetip yetmediğini, silmek davranışın ona bağlı olup olmadığını sınar; iddia ancak ikisi birlikte ve girdi girdi ölçülünce güçlüdür.
+- Geçersiz kılan: Örneklerin tek tek farkları aynı yöne bakmıyorsa ya da davranışı birden çok yön taşıyorsa tek bir ortalama yön bazı girdileri ters çeker, silinmesi de davranışı bitirmeyebilir.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Okuyan ve iten yön ayrıldı, devre kesici eğitim yöntemi olarak yerine kondu, istem karşılaştırması 2026 kaynağıyla güncellendi. On dokuz kaynağın ham metni indirildi; ortalama fark, sonda ve silme örnekleri hesaplandı.
+
+### AI 77 · atif-model-neden-boyle-dedi
+
+- Fikir: "Neden böyle dedi?" sorusu girdiye, bileşene ve eğitim verisine sorulan üç ayrı karşıolgusal iddiadır; atıf sayısı da modelin gerekçesi de, sebep denen şey gerçekten değiştirilip rastgele bir değişiklikle karşılaştırılmadan kanıt sayılmaz.
+- Geçersiz kılan: Çıkarma işlemi modeli hiç görmediği türden bir girdiye sokuyorsa ya da aynı bilgi başka yerde de duruyorsa çıktının değişmesi de değişmemesi de atfı doğrulamaz.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Gerekçe ölçütü, ısı haritası sınavının 2020 düzeltmesi ve gradyanın 0'ının yorumu düzeldi; 20'yi aşkın kaynağın ham metni tarandı, üç eğri, taban, Shapley ve ortalama hesapları yeniden yapıldı. Şekil 1 kalktı, üç eğri şekli eklendi, öteki ikisi yeniden çizildi.
+
+### AI 78 · beliren-yetenekler-tartismasi-aniden-mi-geliyor
+
+- Fikir: Bir yetenek sıçramasının ne kadarının puanlama kuralından, az sorudan ve az modelden, ne kadarının modelden geldiği, aynı cevaplar başka ölçüyle ve başka eksende yeniden okununca anlaşılır.
+- Geçersiz kılan: Eşiksiz bir ölçüyle, yeterince soru ve çok sayıda modelle bakıldığında da başarı belli bir kayba ya da boya kadar rastgele tabanda kalıyorsa ölçme biçimi açıklaması geçmez.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: İtiraz üç ayağıyla yeniden kuruldu, 'mekanizmada sürekli' genellemesi ve %0,05 sapması düzeltildi, 2025–2026 çalışmaları ham metinden eklendi. p^3, p^20 yeniden hesaplandı, üç şekil yeniden çizildi. BIG-Bench taban oranı (162/214) ve Du Şekil 4 değerleri haritadaki sayım ve okumadan alındı, yeniden yapılmadı.
+
+### AI 79 · saglamlik-dagilim-kaymasi-ve-dusmanca-girdiler
+
+- Fikir: Bir sınav puanı yalnız sınav sorularının geldiği kaynak için söz verir, çünkü model o kaynakta tutan kestirmelere de yaslanır; bu yüzden puan neyin değiştiği, hangi kesimde ve girdiyi kimin seçtiğiyle birlikte okunur.
+- Geçersiz kılan: Girdiler gerçekten sınavla aynı kaynaktan geliyorsa ve kimse modeli yanıltmaya çalışmıyorsa olağan puan tek başına iyi bir tahmindir.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Etiket kayması tanımı, sentetik bozulmanın vekilliği, yüzde 49 'tavan'ı ve metinde kanıt yok iddiası düzeldi. Düşüşün nedeni Zech ve ark. (2018) ham metninden eklendi; on kadar bildirinin tabloları açıldı, doğru ve olasılık hesapları yeniden yapıldı.
+
+### AI 80 · seffaflik-model-kartlari-ve-sistem-kartlari
+
+- Fikir: Bir puan ancak hangi grupta, hangi eşik ve koşulda, kimin ölçtüğü yanına yazılırsa taşınabilir; model kartı ve sistem kartı bu koşulları yazan beyanlardır ve bağımsız biri aynı koşulda yineleyince kanıta dönüşür.
+- Geçersiz kılan: Kart yalnız yazdığı satırı görünür kılar: dolu ve doğrulanmış bir satır bile sınanmamış komşu görev için bir şey söylemez (Microsoft'ta cinsiyet farkı 0,25, yaş farkı 29,47 puan).
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Denetim sonrası düşüşün birimi (yüzde puan), kontrol grubu, lisans hatasının paydası ve yasadaki belgenin okuru düzeldi; Actionable Auditing, Saving Face, Claude 4 kartı, AB metinleri ve SB 53 ham metinden okundu. IBM tablosunda yanlışların payı (%61) yeniden hesaplandı.
+
+### AI 81 · goruntuyu-anlamak-goruntu-dil-modelleri
+
+- Fikir: Dil modeli görüntüyü ancak yamalardan üretilmiş vektörler olarak okur; ne göreceğini o vektörlerde kalan bilgi ve dil modelinin onu cevaba çevirip çeviremediği belirler, sınav puanı bunu göstermez.
+- Geçersiz kılan: Cevap görüntüdeki ince ayrıntıya bağlı değilse daha çok görsel token sonucu değiştirmez (64'ten 3.136'ya üniversite sınavı 53 dolayında kalıyor).
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Sonda deneyinin sonucu tersine yazılmıştı, düzeltildi; ablasyonun gerekçesi ve parametre sayıları hakemli sürüme göre yenilendi. On yedi kaynağın ham metni indirildi; üç şekil düzeltildi; yama, A4 ve görüntüsüz puan hesapları yapıldı.
+
+### AI 82 · ses-konusma-ve-gercek-zamanli-modeller
+
+- Fikir: Ses dil modeline söz ile duyuluşu ayrı taşıyan iki token ailesiyle girer; konuşan sistemin gecikmesini parça sayısı değil, hangi adımın öncekinin bitmesini beklediği belirler.
+- Geçersiz kılan: Karşıda cevap bekleyen biri yoksa (kayıt yazıya dökme, altyazı, sesli kitap) gecikme bütçesi bağlamaz ve bütün cümleyi bekleyen hat daha iyi sonuç verir.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Gecikmenin nedeni, melez düzende koşulun yönü, %55,2'nin yorumu ve 160 ms kıyası düzeltildi; üç şekil yeniden çizildi. LLaMA-Omni, Full-Duplex-Bench, D2, Levinson-Torreira, wav2vec 2.0 ve MMAU kayıtları ham metinden okundu; 736 ms, 42 saniye ve 80 bit hesapları yeniden yapıldı. Tam metin yaklaşık beşte bir uzadı; ek yer tanımsız terimlere ve eksik gerekçelere gitti.
+
+### AI 83 · goruntu-ve-video-uretimi-difuzyona-giris
+
+- Fikir: Görüntü üretmek, kendi eklediğimiz gürültüyü bulmayı öğrenmeye indirgenir; bulanık taslağı keskinleştirmek için bu tahmin azalan gürültü düzeylerinde yinelenir ve bedeli adım sayısı, ızgara boyu ve geçiş sayısı belirler.
+- Geçersiz kılan: Sinyal neredeyse sıfırken gürültüyü bilmek resmi belirlemez; ağ yeniden eğitilmeden adım çok azaltılırsa kalite bozulur.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Bulanık taslağın nedeni, iki örnekleyici arasındaki gerçek fark, kılavuzluk–sıcaklık ayrımı ve ezber sayıları düzeldi. On altı kadar kaynağın ham metninde arama yapıldı; piksel turu, iki değerli örnek, gürültü fazlası ve FID yanlılığı yeniden hesaplandı.
+
+### AI 84 · birlesik-modeller-her-sey-token-mu
+
+- Fikir: Görüntüyü sözlüğe sokmak dil modeline görüntü ürettirmenin kolay yoludur ama zorunlu değildir; dizi modeline gereken, her konumda öğrenilip örneklenebilen bir olasılık dağılımıdır.
+- Geçersiz kılan: Kodlar hem ayrıntıyı koruyacak kadar zengin hem tahmin edilebilecek kadar düzenliyse sözlükten vazgeçmek bir şey kazandırmayabilir; çıktı yalnız metinse seçim hiç gündeme gelmez.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Kodun ve sıranın bedeli MAR'ın aynı boydaki modelleriyle ayrıldı, sözlük büyütme ve ıraksama iddiaları koşuluyla yazıldı. MAR, Transfusion, MAGVIT-v2, VAR, Chameleon, Aghajanyan ve Emu3 ek bilgisi ham metinden açıldı; yuvarlama, softmax kayması ve bf16 hesapları yeniden yapıldı. Metin 2.343 kelimeden yaklaşık 2.930'a çıktı (%25): ek yer yuvarlamayı sonradan atlamakla yuvarlamasız kodlayıcıya geçmeyi karşılaştıran ölçüme, yuvarlama örneğine, gerekçeye ve iki tabloya gitti.
+
+### AI 85 · verimli-mimariler-uzman-karisimlari-moe
+
+- Fikir: İleri beslemeli katman uzmanlara bölünüp her token birkaçına gönderilince bellek toplam uzman sayısıyla, token başına hesap seçilen uzman sayısıyla büyür; böylece çok örüntü saklanırken az hesap yapılır.
+- Geçersiz kılan: Uzman başına düşen token azsa fazladan parametre öğrenemez; bellek sabit ve eğitim bütçesi ona göre çok büyükse aynı belleğe sığan yoğun model öne geçer.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Karar kuralı, yirmi katlık öngörü ve yığın sezgisi düzeltildi. On sekiz makalenin ham metni indirilip dayanılan yerleri arandı; Mistral/Mixtral parametre sayımı, softmax örneği ve token/parametre payları yeniden hesaplandı. Üç şekil elle düzeltildi. Metin 2.111'den 2.580 kelimeye çıktı (yüzde 22).
+
+### AI 86 · dikkatin-otesi-ssm-ve-alternatif-mimariler
+
+- Fikir: Geçmişi boyu sabit bir duruma doğrusal güncellemeyle yazan model uzunluğun bedelinden kurtulur, ama neyi atacağına soru gelmeden karar verdiği için birebir geri çağırmada kaybeder; bu yüzden katmanların bir bölümünde dikkat kalır.
+- Geçersiz kılan: Dizi kısaysa sabit durum önbellekten küçük değildir; iş geçmişten birebir ayrıntı istemiyorsa da bedel hiç görünmez.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Ailelerin hangi maliyeti hedeflediği, melezin önbelleği, 4.000 kat hızın tabanı ve durum takibi sınırı düzeltildi. FlashAttention, Katharopoulos, Jamba, Griffin, Waleffe, Merrill, BLT ve 2026 taraması ham metinden açıldı; 500.500, 134 milyon / 229 bin, 32 token ve 1,16 hesapları yeniden yapıldı.
+
+### AI 87 · kucuk-ama-guclu-damitma-ve-kucuk-modeller
+
+- Fikir: Öğretmenin cevapları doğru cevabın göstermediğini de taşır ve küçük modeli kendi boyunun belirlediği sınıra daha az veriyle yaklaştırır; yalnız metin aktarılıyorsa öğrenci örneklerde yinelenen şeyi alır.
+- Geçersiz kılan: Veri ve hesap bolsa, elde öğretmen yokken tek bir küçük model isteniyorsa, öğretmen öğrencinin izleyemeyeceği kadar güçlüyse ya da genel sohbetten olgu bekleniyorsa geçmez.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Tavan iddiası, eş token/eş hesap karışıklığı ve Şekil 3'teki yapılmamış karşılaştırma düzeldi; Hinton, Busbridge, Yue, Gudibande, Cho, Minitron ve DeepSeek ek bilgisi ham metinden kontrol edildi, yumuşatma ve hesap örneği yeniden hesaplandı.
+
+### AI 88 · ucta-yapay-zeka-telefonda-ve-cihazda-llm
+
+- Fikir: Telefonda her token için modelin okunan baytının bedelini tek kullanıcı ödediğinden yazma hızının tavanı bellekten okuma hızının token başına okunan bayta bölümüdür; hangi modelin konabileceğini de bellek payı, pil ve ısı birlikte sınırlar.
+- Geçersiz kılan: Token başına modelin yalnız küçük bir parçası okunuyorsa ya da bekleme uzun istemin ön dolumundan geliyorsa modelin boyuna bölünen tavan geçmez.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Ön dolumun telefonda da hesap gücüne takıldığı, boş gücün spekülatif üretimle kullanıldığı ve 2 bitin kalan kaybı düzeltildi; tavan bölmesi 43,9 ÷ 3,5 ile kuruldu. NeuronInfer v3, MELTing Point, arXiv:2603.23640, Apple 2025 ve 2026, LLM in a flash ve Google konuşması ham metinden açıldı.
+
+### AI 89 · donanim-ekosistemi-gpudan-ozel-ciplere
+
+- Fikir: Bir işin bir çipte çıkabileceği hızı, işin taşınan bayt başına verdiği işlem ile çipin tam hız için bayt başına istediği işlemin karşılaştırması belirler; özel çip işi baştan bildiği için hesabı ucuzlatır, ama belleği yavaşsa o da bekler.
+- Geçersiz kılan: Verinin tamamı çip içi bellekte duruyorsa sınırı o belleğin bandı çizer; süreyi kartların birbirini beklemesi ya da gecikme sınırı belirliyorsa tek çiplik karşılaştırma sonucu vermez.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: 229'un sırt noktası olduğu, 229 isteğin yetmediği, dar sayının iki ayrı kazancı ve özel çipin hızının nereden geldiği düzeltildi; üç şekil yenilendi. TPU, Pope, Narayanan, ZeRO, MegaScale, Llama 3, Coates, Burger metinleri ile NVIDIA ve Google sayfaları açıldı; önbellekli yoğunluk ve sırt noktaları yeniden hesaplandı.
+
+### AI 90 · enerji-maliyet-ve-cevresel-ayak-izi
+
+- Fikir: Bir enerji ya da karbon sayısı, işlemden karbona giden zincirde seçilen hızı, gücü, veri merkezi payını, şebekeyi, sınırı ve bakılan makineleri de taşır; bu yüzden aynı koşu ya da istem, çarpma hatası olmadan kat kat farklı sayılarla bildirilebilir.
+- Geçersiz kılan: İki sayı aynı kalemleri sayıyor, aynı türden makinelere ve istemlere bakıyor, ikisi de ortalama ya da ikisi de ortanca veriyor, gücü ve karbonu aynı biçimde belirliyorsa fark sayımdan değil modelden, çipten ya da şebekeden gelir.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: GPT-3 zinciri kaynağın yönünde yeniden kuruldu ve dört sayı (552, 502, 109, 73 ton) hesaplandı; 0,10–0,24 farkı örneklem ve sınır diye ayrıldı. Dokuz kaynağın ham metni açıldı; üç şekil yenilendi, ABD'de 2018 sonrası artış eklendi.
+
+### AI 91 · vektorler-ve-matrisler-embeddingin-matematigi
+
+- Fikir: Embedding'leri çıkarabilmek yalnız hesabın yapılabildiğini gösterir; farka anlamı eğitim, 'benzer' sözüne anlamı da seçilen cetvel ile uzayın ölçülen biçimi verir.
+- Geçersiz kılan: Vektörler birim uzunluktaysa cetvel seçimi sırayı değiştirmez; yalnız sıralama yapılıyorsa skorların yüksekten başlaması da tek başına zarar vermez.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Kosinüs düzeltmesinin yöntemi, farkın neden anlam taşıdığı ve XLNet katman karışıklığı düzeldi. Timkey, Machina, Levy (2014 ve 2015), Steck, Mu metinleri ve Sentence Transformers belgesi açıldı; üç adaylı cetvel, 460 ve ln 10 hesapları yeniden yapıldı. Şekil 1 ve 3 yeniden çizildi, Şekil 2'nin alt metni kısaldı.
+
+### AI 92 · matrisin-icini-okumak-rank-ozdeger-ve-svd
+
+- Fikir: Bir matrisin işini hangi yönü ne kadar gerdiği anlatır; en küçük tekil değerleri atmak matrise en yakın kopyayı verir, ama modele verilen zararı o yönlerden gelen girdi de belirlediği için bu kopya modele en uygun olmak zorunda değildir.
+- Geçersiz kılan: Girdiler her yöne eşit yayılıyorsa ayrım kalkar; tekil değerler birbirine yakınsa atılacak zayıf yön bulunmaz.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Elips eksenleri, ham kesme ile seçici kesmenin farkı ve içsel boyut okuması düzeltildi. SVD-LLM, LASER, LoRA, ReLoRA, Biderman ve Dong ham metinden açıldı; tekil değerler, kovaryans örneği ve altı belgelik örnek yeniden hesaplandı. Metin görseller dışında yaklaşık yüzde 22 uzadı; ekler teoremin gerekçesine ve girdi örneğine gitti.
+
+### AI 93 · olasiligin-dili-dagilimlar-beklenti-ve-en-buyuk-olabilirlik
+
+- Fikir: Dil modelinin çıktısı bir olasılık dağılımı olduğu için eğitim, gerçekleşen metnin olabilirliğini en büyütmeye, yani token başına eksi logaritmayı en küçültmeye varır.
+- Geçersiz kılan: Veri azken veriyi en olası kılan ayar görülmeyene sıfır verir ya da gördüğüne fazla güvenir; ölçülmüş oran gerçek olasılığın yerine konunca kapsama ortalamada düşük çıkar.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Çoğunluk oyu, sıcaklık ölçekleme ve yanlılık iddiaları düzeltildi; kaybın ve üstelin gerekçesi kuruldu. Guo ve ark. (arXiv 1706.04599) ham metinden açıldı; olabilirlik, maksimum entropi ve binom beklentileri yeniden hesaplandı. Şekil 1 yeniden çizildi, Şekil 2'ye bir satır eklendi.
+
 ### AI 94 · bilgi-kurami-entropi-capraz-entropi-ve-kl
 
 - Fikir: Eğitim kaybı, metni modelin olasılıklarına göre kurulmuş bir kodla yazmanın token başına ortalama uzunluğudur; bir bölümü verinin kendi belirsizliği, kalanı modelin olasılığı yanlış paylaştırmasının bedeli olan KL'dir ve eğitim yalnız ikincisini azaltır.
 - Geçersiz kılan: Model ölçüldüğü metni eğitimde gördüyse ya da karşılaştırılan sayılar farklı tokenizer, bağlam veya KL yönüyle ölçüldüyse kayıp bu iki parçanın toplamı olarak okunamaz.
-- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-23
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon yok
 - Yazan: Opus 5.6
 - Not: 1,69'un ölçülmüş taban olmadığı, üst sınırın yalnız görülmemiş metinde geçtiği, perplexity'nin kararsızlık ölçmediği ve DPO çözümünde referansın payı düzeltildi. On beş kaynak ham metninden okundu (Shannon 1948 ve 1951, Brown, Hoffmann, Besiroglu, Delétang, Huang, Beirami, Gao, Bai ve ötekiler); bütün örnekler betikle yeniden hesaplandı, Şekil 1 ve 2 yeniden çizildi.
+
+### AI 95 · optimizasyonun-kurami-gradyanin-matematigi
+
+- Fikir: Gradyanın tersi yalnız durduğun noktada en hızlı iniştir; ne kadar ileri gidileceğini en büyük eğrilik, yolun ne kadar süreceğini en büyük ile en küçük eğriliğin oranı belirler ve eniyileyiciler bu bedelin farklı kalemlerini azaltır.
+- Geçersiz kılan: Yüzey çanak değilse eğrilik yere göre değişir ve 2/λ kesin sınır olmaktan çıkar; gradyan çelişen örneklerden kestiriliyorsa tavanın altındaki sabit oran da dibe oturmaz.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: 2/λ'nın sinir ağında kesin sınır sayılması, Hessian özdeğerlerinin hesaplanmadığı ve Adam karşı örneğinin koşulsuz anlatımı düzeldi; Şekil 1 ve 2 yeniden çizildi, 3'ün alt metni ile 4'ün sağ paneli düzeldi. On beş kaynağın ham metni tarandı, bütün çanak ve Adam koşuları yeniden yapıldı.
+
+### AI 96 · genelleme-kurami-ezber-ile-ogrenme-arasinda
+
+- Fikir: Sıfır eğitim hatası öğrenmenin kanıtı değildir: yeni örnekteki hatayı modelin büyüklüğü tek başına belirlemez; eğitimin veriyi uyduran çözümlerden hangisine indiği ve o çözümün gürültüyü ne kadar taşıdığı belirler.
+- Geçersiz kılan: Yeni veri eğitim verisiyle aynı kaynaktan gelmiyorsa eski test sayısı bu muhasebeyi göstermez; yanlılık da oynaklık da büyüyebilir.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Çapraz entropide üçe bölünmenin geçmediği, kaybın basit çözümü yeğlediği ve Jiang'ın ilişki hesabının tersine anlatılması düzeltildi. Çift iniş 20 ölçümlük bir hesapla yeniden kuruldu ve yeni şekle dönüştü; ResNet-9 ölçümü 2026 ön baskısının tablosundan okundu.
+
+### AI 97 · klasik-makine-ogrenmesi-turu-llmden-once-ve-yaninda
+
+- Fikir: Bir öğrenme yöntemini öne geçiren, verinin biçimi hakkındaki varsayımının tutmasıdır: ağaçlar tek sütuna baktığı için 2022'de tabloda sıfırdan eğitilen ağları geçti ve tablolar döndürülünce sıra döndü.
+- Geçersiz kılan: Sütunlar tek başına anlam taşımıyorsa, girdi eğitim aralığının dışındaysa ya da rakip model aynı varsayımı başka yoldan edinmişse ağaç üstün sayılmaz.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Ağaçların üstünlüğü 2022 tarihine bağlandı, k ayarı, döndürme, XGBoost karşılaştırması ve okunabilirlik iddiaları düzeltildi; BeyondArena ile RealMLP açıldı, döndürme ve komşu denemeleri yeniden koşuldu, şekil yeniden çizildi, iki yazı ağırlıklı şekil kalktı (dört aile tabloya döndü). Metin yaklaşık üçte bir uzadı: ekler yüksek ve orta önemdeki gerekçe boşluklarını kapatıyor.
+
+### AI 98 · bir-calismayi-okumak-iddia-kanit-ve-hakemlik
+
+- Fikir: Bir bildirinin cümlesine ne kadar güvenileceğini yayımlandığı yer değil, onu taşıyan ölçümün türü, kapsamı ve taban çizgisine verilen ayar belirler.
+- Geçersiz kılan: Kanıt yayımlanmamışsa eşleme yapılamaz; kanıt yerinde ama hatalıysa eşleme bunu göstermez.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Üç şekil yeniden çizildi, altı kaynağın ham metni açıldı (Melis, Grinsztajn'ın iki sürümü, NeurIPS 2014 ve 2021 raporları, Musgrave, Levy, Lipton). LSTM iddiası daraltıldı, seçicilik bulgusunun nedeni ve Şekil 2'nin ters yönü düzeltildi; iyileşme oranları yeniden hesaplandı.
+
+### AI 99 · arastirma-sorusu-ve-deney-tasarimi-hipotez-taban-cizgisi-ablasyon
+
+- Fikir: Bir deneyin vereceği cevabın büyük kısmı kurulurken belirlenir: iddiayı düşürecek sonuç, taban çizgisi ve arama bütçesi sonuçlardan önce yazılmadıysa çıkan fark yöntemi değil kurulumu gösterebilir.
+- Geçersiz kılan: Henüz sınanacak iddia yokken, keşifte ölçü ve eşik sabitlemek işe yaramaz; ölçü iddiayı temsil etmiyorsa kusursuz kurulmuş deney de yanlış soruyu cevaplar.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Etkileşimin yönü ve sapma kuralı düzeldi, Switch Transformer satırı doğru adını aldı, üç şekil yeniden çizildi. Dodge, Narang, Bergstra, Kaplan ve Nosek ham metinleri açıldı; beklenen en iyi eğrisi ve standart hatalar yeniden hesaplandı.
+
+### AI 100 · yuzuncu-adim-sezgiden-bilime-haritanin-sentezi
+
+- Fikir: Serinin uzak konularını tek bir okuma alışkanlığı bağlar: sayı, koşulu bilinmeden iddia taşımaz; fazlar da birbirini, öncekinin sormadan kabul ettiği koşulu soruya çevirerek doğurur.
+- Geçersiz kılan: Aynı koşulda ölçülmüş iki sayı arasındaki farkın gerçek mi şans mı olduğunu koşul sorusu söyleyemez; koşul hiç bildirilmemişse de cevapsız kalır.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: 3/14 ölçümle değil hesapla bulunmuş olarak düzeltildi, faz tezi kabulün soruya çevrilmesi diye yeniden kuruldu, iki şekil baştan çizildi. Kayıp farkı iki katsayı takımıyla yeniden hesaplandı. Dış sayılar için paketin ham kaynak doğrulaması kullanıldı, sayfalar yeniden açılmadı.
+
+### AI 101 · olcumun-disiplini-istatistiksel-test-ve-benchmark-bilimi
+
+- Fikir: Bir puan farkının gerçek olup olmadığına, iki sistem eşit olsaydı aynı çekilişin böyle bir farkı ne sıklıkta üreteceğine bakarak karar verilir; bu sıklık soruların ortaklığına, ölçümlerin bağımsızlığına ve kaç kez bakıldığına bağlıdır.
+- Geçersiz kılan: Hata çekilişten değil kaymış bir hesaptan, birbirine bağlı sorulardan ya da yanlış ölçütten geliyorsa daha çok ölçmek yanlış sayıyı yalnız daha kesin gösterir.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: 51 kat, eşleştirme koşulu ve ortalama karşılaştırması düzeltildi; Bouthillier, Koehn ve Gorman–Bedrick'in ham metinleri açıldı, aralık, güç, örneklem ve pass@k hesapları yeniden yapıldı. Dört şekil yeniden çizildi.
+
+### AI 102 · tekrarlanabilirlik-negatif-sonuc-ve-acik-bilim
+
+- Fikir: Bir sonucu yeniden elde etmek, kodun ve verinin aynı kalıp kalmadığına göre başka şey kanıtlar; kodu sorunsuz çalışan ve sayısı tutan bir sonuç veri hazırlığındaki bir hata yüzünden yine de yanlış olabilir.
+- Geçersiz kılan: Amaç yalnız bir hesabı denetlemek ya da hata ayıklamaksa yeniden çalıştırmak yeter; tek bir başarısız tekrar da özgün bulguyu çürütmez.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Belge isteğinin yönü, 329 yerine 294, sözde kodun etkisi ve kod paylaşımının zorunlu olmadığı düzeltildi; üç şekil yeniden çizildi. Kapoor-Narayanan ekindeki tablolar, Raff'ın sayımları ve Pineau'nun politika metni ham metinden okundu; 1-0,95^11 yeniden hesaplandı.
+
+### AI 103 · mikro-gpt-bir-transformeri-elle-kurmak
+
+- Fikir: Bir Transformer'da token'lar birbirinden yalnız dikkat adımında, her blokta bir kez bilgi alır; kalan her adım token'ın kendi sayıları üzerinde çalışır ve bütün parçalar boyutlarından sayılabilir.
+- Geçersiz kılan: Eğitilmemiş ağırlıkların tek tek değerleri anlam taşımaz; başka modele taşınan boyutlar ve adımların sırasıdır. (Tam metinde ayrıca: token başına 2N işlem kestirimi bağlam vektör boyunu aşınca eksik kalır.)
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Tek bakış yanlışı, logaritma gerekçesi, ilk kayıp koşulu ve ileri besleme payı düzeldi; üç şekil yenilendi, modelin programı eklendi. Program çalıştırılıp 2,126 ve 1,95 yeniden üretildi. 3.000 çekilişlik ölçüm düzeltme turunda başka tohumlarla yinelendi: konuma göre %28,1, %29,0, %30,4; metindeki %28,8 ile uyumlu.
+
+### AI 104 · kendi-egitim-kosun-tokenizer-veri-ve-dongu
+
+- Fikir: Düzleşen bir kayıp, ancak önceden hesaplanmış alt sınır ile basit bir tahmincinin kaybı arasına konunca ve aynı kurulum birkaç tohumla yinelenince modelin kuralı öğrenip öğrenmediğini söyler.
+- Geçersiz kılan: Dilin dağılımı bilinmiyorsa alt sınır hesaplanamaz; uzun bağlamlar bir kez geçiyorsa model ezberleyip eğitim kaybını dilin entropisinin altına indirebilir.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Büyük sözlüğün hesaptan tasarruf ettiği, derlemde okul geçmediği ve sapmanın takılan koşuyu saydığı iddiaları düzeldi. Parametre × token altı sözlük için yeniden hesaplandı; takılma tablodaki koşular birebir yeniden üretilerek gradyan uzunluğu, β2 ve 800 adım deneyiyle sınandı.
+
+### AI 105 · kendi-asistanin-kucuk-olcekte-sft-ve-dpo
+
+- Fikir: Tercih kaybının düşmesi yeğlenen cevabın daha olası olduğunu göstermez: DPO yalnız iki cevabın arasını açar, bu ara ikisi birlikte sıfıra inerken de açılabilir.
+- Geçersiz kılan: Olasılık iki cevabın arasında kaldıkça ya da kayıp yeğlenen cevabı doğrudan yükselten bir terim taşıdıkça geçmez.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: SFT'nin bilgiyi koruduğu ve δ'nın uzaklık ölçtüğü iddiaları düzeldi; mikro model koşuları (üç tohum, 111 tohum, dört koşul, küçük örnek) yeniden çalıştırıldı. Razin, Tajwar, Llama 3 ve Rafailov'un ham metinleri açıldı. sft-neyi-tasiyor.svg silindi, şekiller 1–2 diye numaralandı.
+
+### AI 106 · gpu-zihinsel-modeli-hesap-bellek-bant-genisligi
+
+- Fikir: Eğitimde kartı dolduran, ağırlıkların kendisinden çok onları düzeltebilmek için saklananlardır (parametre başına 16 bayt ve ara değerler); aynı ağırlık okuması binlerce token'a hizmet ettiği için eğitimin büyük çarpımları, adım adım üretimin tersine, belleği beklemez.
+- Geçersiz kılan: Ağırlıkların çoğu dondurulduğunda ya da başka bir eniyileyici ve sayı biçimi kullanıldığında 16 bayt geçmez; normalleştirme, toplama ve skor tablosunu yazan dikkat gibi bayt başına az işlem yapan parçalar eğitimde de belleği bekler.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Kullanım oranının tavanı, seçici yeniden hesaplamanın kuralı, yüzde 33/39 farkı ve eğitimin işlem yoğunluğu düzeltildi. Korthikanti, Llama 3, FlashAttention-2 ve A100 veri sayfası ham metinden açıldı; yoğunluklar, 164,5 GB ve 16 bit yuvarlama deneyi yeniden hesaplandı. İki şekil yeniden çizildi.
+
+### AI 107 · dagitik-egitim-paralellik-stratejileri
+
+- Fikir: Bir eğitim adımını kartlara bölmenin her yolu bellek ve süre hesabının belli bir kalemini küçültür ve karşılığında kendine özgü bir iletişim ya da bekleme ister; büyük koşu, çok taşıyan bölmeyi hızlı bağın içine koyup bölmeleri çarparak kurulur.
+- Geçersiz kılan: Model ve bir örneğin ara değerleri tek karta sığıyor, süre de yetiyorsa bölmek yalnız iletişim ekler; yerleşim kuralı da bağların hızı farklıyken geçer.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Veri ekseninin ara değerlerle ilişkisi, v = 3'ün uygulandığı kurulum, Llama 3'ün dördüncü ekseni ve kaybın yeri düzeldi. Narayanan, Korthikanti, ZeRO, FSDP, Llama 3, Zero Bubble ve DeepSeek-V3 metinleri açıldı; matris örneği, kart başına bellek ve taşınan GB yeniden hesaplandı.
+
+### AI 108 · performans-muhendisligi-dikkati-hizlandirmak
+
+- Fikir: Kartın içinde bir işin süresini işlem sayısından çok taşıdığı bayt ve onu koşturan birim belirler; dikkat, aynı matematik ara matrisi çip dışına yazmadan ve matris birimini boş bırakmadan yeniden yazılarak hızlandı.
+- Geçersiz kılan: Zamanı geniş matris çarpımları dolduruyorsa ya da kart öteki kartları bekliyorsa taşınan baytı azaltmak adımı pek kısaltmaz.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Yüzde 10 hesabı, bellek kullanım veriminin ters tanımı ve birleştirme örneği düzeldi; Ivanov, FlashAttention 1–4, Narayanan, PyTorch 2 ve AVO metinleri açıldı; tur, süre ve 4 × 80 hesapları yeniden yapıldı. 'karma-duyarlik' etiketi seride kullanılan 'hassasiyet' sözüne uymuyor, etikete dokunulmadı.
+
+### AI 109 · kosunun-guvenilirligi-kontrol-noktasi-sicrama-ve-gozlem
+
+- Fikir: Haftalar süren bir koşuda arıza önlenemez; koşuyu ayakta tutan bilinen bir ana ucuza ve çabuk dönebilmektir ve aynı dönüş, tek şey değiştirilerek, sıçrayan kaybın sebebini sınamaya da yarar.
+- Geçersiz kılan: Kayıt süresi arıza aralığının yanında küçük değilse ya da kesintileri hep aynı makine çıkarıyorsa aralık hesabı geçmez; kayıp yığınlar atlandıktan sonra yeni noktalarda sıçrıyorsa sorun yalnız o yığınlarda değildir.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Kaydın boyu 4,86 TB'a, yavaş makine ölçüsü hesap süresine düzeltildi; sıçrama ile yavaş ıraksama ayrıldı. OLMo 2, Molybog, GLM-130B, PaLM, MegaScale, Llama 3, Kimi K2 ve Meta küme çalışması ham metinden açıldı; aralık, Daly ve Adam hesapları yeniden yapıldı.
+
+### AI 110 · dunya-modelleri-metnin-otesinde-anlamak
+
+- Fikir: Bir dizi modelinin ardındaki dünyayı doğru kurup kurmadığını ne geçerli bir sonraki adım ne okunabilir bir durum gösterir; aynı duruma varan geçmişlere aynı, farklı durumlara varanlara farklı devamlar tanıyıp tanımadığına bakmak gerekir.
+- Geçersiz kılan: Hangi geçmişlerin aynı duruma vardığı bilinmiyorsa (bir sohbet, bir kurum) iki sınav kurulamaz.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Hayalde eğitim deneyi, en kısa yol modelinin zayıflık nedeni ve 'hiçbir model geçmiyor' izlenimi düzeldi; Vafa ve ark. ile Ha ve Schmidhuber'in PDF'leri açıldı, kısa yolların kapsamı ve %1 sapmanın yolculuk başına etkisi yeniden hesaplandı, üç şekil düzeltildi.
+
+### AI 111 · robotik-ve-somutlasmis-yapay-zeka
+
+- Fikir: İnternetten gelen ön eğitim robota neye uzanacağını öğretir, elini nasıl oynatacağını öğretmez; çünkü metin ve görüntü yan ürün olarak birikirken hareketin güvenilir, komutlu kaydını çoğu kez birinin o iş için üretmesi gerekir.
+- Geçersiz kılan: Hareketin kaydı insan emeği olmadan güvenilir biçimde üretilebiliyorsa, örneğin fiziği iyi hesaplanan dar bir işte simülasyondan geliyorsa geçmez.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Komut ve bakış sıklığı ayrıldı, RT-1'in ön eğitimli olduğu ve tavana dayanan sınavın fark gösteremediği yazıldı. RT-1, RT-2, π₀, FAST, Open X-Embodiment, robot el, dron, DROID, EgoScale ve GEN-0 kaynakları açıldı; düşme yolu, ayırt edilebilir fark, saat ve oran hesapları yeniden yapıldı. Üç şekil yenilendi.
+
+### AI 112 · surekli-ogrenme-ve-kisisellestirme
+
+- Fikir: Yeni bir bilginin ağırlığa mı bağlama mı yazılacağını, o bilginin başka cevapları da değiştirip değiştirmediği belirler; ağırlıktaki tek olgu düzeltmesi aynı kişi hakkındaki her soruya ulaşır ama yalnız bir soruya göre ayarlıdır.
+- Geçersiz kılan: Bilgi başka hiçbir cevabı etkilemiyorsa ayrım önemini yitirir; kayıt getirilemiyor ya da model iki bilgiyi birleştiremiyorsa bağlamın üstünlüğü büyük ölçüde kaybolur.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Düzeltmenin anahtarı sorudan değil kişiden okunur; tek düzenlemeyle çöküş kod hatasıydı; bağlam üstünlüğü derece farkı olarak yazıldı. 15 kaynağın ham metni açıldı, Cohen Tablo 3-5 ve WikiBigEdit Tablo 5 ortalamaları yeniden hesaplandı.
+
+### AI 113 · bilimde-yapay-zeka-kesif-araci-olarak-llm
+
+- Fikir: Bir modelin bilimsel önerisi adaydır; ona güveni, modelden bağımsız olarak iddiayı yanlış çıkarabilen ve aday sayısına yetişen bir sınama verir.
+- Geçersiz kılan: Sınama herkes için aynı ve hazırsa farkı modelin gücü yaratır (protein yarışması: 0,96'ya karşı 2,8 ångström); her adayı eksiksiz sınayan bir program varsa aday sayısını kısmak da gerekmez.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Tez iki koşula ayrıldı; protein maliyeti, düşen düğüm sanısı, robotik laboratuvarın 2026 düzeltmesi ve yıl hesabı (500 yerine 300) düzeldi. On kaynağın ham metni açıldı, eleştirinin Tablo I'i yeniden sayıldı, fikirlerin uygulandığı ICLR 2026 çalışması eklendi. Üç şekil yeniden çizildi.
+
+### AI 114 · vaka-incelemesi-bir-sinir-model-nasil-yapilir
+
+- Fikir: Bir sınır model yapılırken bir kararın hak ettiği dikkati hesaptan aldığı pay değil, yanlış çıkarsa ona dayanarak yapılmış ne kadar işin yineleneceği belirler.
+- Geçersiz kılan: Post-training ön eğitim kadar ya da daha pahalı olduğunda (Beam, 2026) kararların bedelleri yaklaşır ve sıra yol göstermez; yanlış çıkma olasılığı çok düşük kararda da yüksek bedel tek başına fazladan dikkat gerektirmez.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Tokenizer'ın 'asla' değişmeyeceği, sızan sorunun sınavı geçersiz kıldığı ve %1,78'in genel geçerliği düzeltildi; geri alma kuralı hesabın önüne kondu, payın %0,2 ile 1,7 kat arasında değiştiği tabloyla gösterildi. Smith, OLMo 3, R1, V3, Beam, Llama 3 kaynakları açıldı; 67/28/78 gün, 57 ve tablo oranları yeniden hesaplandı.
+
+### AI 115 · vaka-incelemesi-bir-llm-urunu-nasil-kurulur
+
+- Fikir: Hazır modelle kurulan üründe model, dizin ve döngü bedeli ödenip geri çevrilebilir; geri alınamayan şey dünyaya yazan eylemde ve dışarı çıkan veride oluşur, bu yüzden içeride hatayı bulmak yeter, kenarda önceden durdurmak gerekir.
+- Geçersiz kılan: Biri yanlış cevaba dayanıp iş yaptıysa içerisi de geri alınamaz; görevin kendi araçları saldırıya yetiyorsa ya da gizli talimat aynı bağlamda sonraki görevi bekliyorsa araç listesini daraltmak korumaz.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: İnsan onayı ölçümü, dedektörün aşılması, dizin geçişinin üçüncü yolu ve araç tanımının yeri düzeldi; iki şekil yenilendi. On üç kaynak ham metinden açıldı. Yazı tek bir e-posta asistanını izliyor.
+
+### AI 116 · acik-sorular-alanin-bilmedikleri
+
+- Fikir: Bir soruyu açık tutan eksik kanıtın türü (ölçüm yok, neden yok, ölçümler çelişiyor) onu hangi işin kapatacağını söyler.
+- Geçersiz kılan: Aynı ad birkaç ölçüye verilmişse ya da soruyu kapatacak olay henüz yaşanmamışsa tek bir tür yapılacak işi göstermez.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Farkındalık, ölçek yasası ve öz-düzeltme hükümleri 2026 kaynaklarıyla düzeltildi; Knecht, Wang, Schaeffer, Pew, Visokay ve 2026 güvenlik raporu ham metinden açıldı. İki öğrenme düzeninin toplam kaybı ve model çöküşü toplamları yeniden hesaplandı.
+
+### AI 117 · agi-tartismasi-tanimlar-testler-zaman-cizelgeleri
+
+- Fikir: Bir sistemin AGI olup olmadığı, tanım, sınav, eşik ve kıyas insanı birlikte söylenmeden ölçülemez; aynı ölçüm bu seçimlere göre iki karşıt hükme dayanak olur.
+- Geçersiz kılan: İki taraf bütün bu seçimlerde anlaştığı hâlde ayrışıyorsa sorun ölçümdedir; sistem makul bütün seçimlerde aynı yanda kalıyorsa seçimin önemi yoktur.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Eğim, Turing geçme kuralı ve anket karşılaştırması düzeltildi; ARC Aralık 2026'ya getirildi. PNAS, JAIR ön baskısı, METR, ARC Prize ve LeGris ham metinleri açıldı; ufuk oranı, büyüme katı ve oyun sayısı yeniden hesaplandı.
+
+### AI 118 · son-adim-haritayi-yeniden-cizmek
+
+- Fikir: Bir sayı eskidiğinde işe yaramayı sürdüren, onu sınayan soruların sırasıdır, çünkü her sorunun anlamı bir öncekinin cevabına bağlıdır.
+- Geçersiz kılan: Koşul, kıyas ya da kanıt yayımlanmamışsa ya da iddia ölçülebilir bir sayıya bağlanmıyorsa yordam hüküm veremez.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Asal sayı örneğinin dersi, sağ koldaki çelişen kural ve karmaşık malzeme hükmü düzeldi; şekil yeniden çizildi. arXiv v1 ve v3, METR, Narayanan ile Kapoor, Chan, Butler, Roediger ile Karpicke ham metinden açıldı; belirsizlik hesapları yeniden yapıldı.
 
 ### BOUN 1 · bilimsel-mulakat-ne-bekleniyor-bu-seri-nasil-calisiyor
 
@@ -255,7 +1079,110 @@ terimin daha önceki bir özette bulunduğunu denetler.
 - 12: denetimli ince ayar
 - 13: ödül modeli, rlhf, vekil, dpo
 - 14: tekilleştirme, model çöküşü
-- 94: şaşkınlık, entropi, bit, nat, dağılım, çapraz entropi, kl ıraksaması, ampirik dağılım
+- 15: tokenizer, hizasızlık
+- 16: benchmark, standart hata
+- 17: halüsinasyon
+- 18: model düzenleme, bit
+- 19: lora, rank, unutma
+- 20: açık ağırlıklı model
+- 21: istem, bağlam penceresi, sistem istemi
+- 22: biçim duyarlılığı
+- 23: örnekle öğrenme
+- 24: sohbet şablonu, talimat hiyerarşisi
+- 25: esnetme, pozisyon enterpolasyonu, yarn
+- 26: anahtar-değer önbelleği, bellek bant genişliği
+- 27: kuantizasyon, aykırı değer
+- 28: iş hacmi, sürekli yığınlama, spekülatif üretim
+- 29: anlamsal arama, sözcük eşleşmesi, yeniden sıralama
+- 30: kısıtlı üretim, şema
+- 31: akıl yürütme
+- 32: düşünce zinciri
+- 33: çıkarım anında hesap, doğrulayıcı
+- 34: doğrulanabilir ödül, akıl yürüten model
+- 35: öz-düzeltme, yanlış kabul, yanlış ret
+- 36: öz-tutarlılık, ağaç araması
+- 37: pekiştirmeli öğrenme, markov karar süreci, politika, değer işlevi, avantaj, kredi atama
+- 38: süreç denetimi, sonuç denetimi
+- 39: kalıcı bellek
+- 40: görev ufku
+- 41: rag, uzun kuyruk, dizin
+- 42: getirme, ters dizin, bm25
+- 43: vektör veritabanı, vektör dizini, dizin bulma oranı
+- 44: parçalama, ortada kaybolma
+- 45: kaynak sadakati, hakem model
+- 46: çok adımlı soru, düşün-eyle-gözle döngüsü
+- 47: işlev çağrısı
+- 48: yorumlayıcı, ajan–bilgisayar arayüzü
+- 49: mcp, sunucu, araç zehirleme
+- 50: bilgi kesim tarihi
+- 51: ajan, kontrol döngüsü
+- 52: gerektiğinde ayrıştırma, hata döngüsü
+- 53: çoklu ajan sistemi, tartışma
+- 54: öğe konumlandırma, erişilebilirlik ağacı
+- 55: yama, birim test, makul yama
+- 56: ajan belleği
+- 57: ajan değerlendirmesi, iskele, kısayol, hile oranı
+- 58: istem enjeksiyonu, kum havuzu, en az ayrıcalık
+- 59: devretmek, ajan özerkliği, aşırı güvenme
+- 60: istem önbelleği, geçiş başına bedel
+- 61: hizalama sorunu, vekil ödül, ödül hırsızlığı, hedef yanlış genellemesi
+- 62: güvenlik eğitimi, aşırı güvenlik
+- 63: jailbreak, kırmızı takım
+- 64: ölçeklenebilir denetim, constitutional ai
+- 65: kalibrasyon, ayırt etme
+- 66: dalkavukluk, model karakteri
+- 67: aldatma, hizalama taklidi, değerlendirme farkındalığı
+- 68: marjinal risk, unutturma, taban
+- 69: hesap eşiği, genel amaçlı model, sistemik risk
+- 70: yetenek eşiği, güvenlik savunması
+- 71: yapı geçerliliği
+- 72: kirlilik, ezber, test görevine eğitim
+- 73: kappa
+- 74: mekanistik yorumlanabilirlik, devre, artık akış
+- 75: özellik, süperpozisyon, seyrek otokodlayıcı
+- 76: yönlendirme, sonda
+- 77: neden atfı
+- 78: beliren yetenek
+- 79: dağılım kayması, düşmanca örnek
+- 80: model kartı, sistem kartı
+- 81: görüntü yaması, görüntü kodlayıcısı
+- 82: akustik token, anlamsal token
+- 83: difüzyon, kılavuzluk, fid
+- 84: görüntü kodu
+- 85: uzmanlar karışımı, kapı ağı
+- 86: durum uzayı modeli
+- 87: damıtma
+- 88: yazma hızının tavanı, bellek payı, ısı sınırı
+- 89: işlem yoğunluğu, sırt noktası
+- 90: vat-saat, karbon yoğunluğu, ölçüm sınırı
+- 91: matris, kosinüs benzerliği, nokta çarpım
+- 92: özdeğer, tekil değer, tekil değer ayrışımı
+- 93: olasılık dağılımı, beklenti, olabilirlik
+- 94: şaşkınlık, entropi, nat, çapraz entropi, kl ıraksaması
+- 95: gradyan, eğrilik, eniyileyici, koşul sayısı, momentum, adam
+- 96: yanlılık, oynaklık, çift iniş
+- 97: en yakın komşu, karar ağacı, torbalama, gradyan artırma, döndürmeye göre değişmezlik
+- 98: ablasyon, taban çizgisi, hakemlik
+- 99: arama bütçesi
+- 100: ölçüm koşulu
+- 101: p değeri, güven aralığı
+- 102: veri sızıntısı, yayım yanlılığı
+- 103: parametre sayımı, bağlanmış embedding, başlangıç kaybı
+- 104: kaybın alt sınırı, basit tahminci
+- 105: olabilirliğin yer değiştirmesi
+- 106: eğitim durumu, aktivasyon belleği, aktivasyonları yeniden hesaplama, kullanım oranı
+- 107: veri paralelliği, tensör paralelliği, boru hattı paralelliği, dizi paralelliği
+- 108: çekirdek, birleştirme
+- 109: kontrol noktası, kayıp sıçraması
+- 110: dünya modeli
+- 111: görme-dil-eylem modeli
+- 112: felaket unutması
+- 113: bilimsel aday, yanlış çıkarabilen sınama, rastgele örneklem
+- 114: geri alma maliyeti, sınır model
+- 115: sürüm sabitleme, geri alınamaz eylem
+- 116: açık soru
+- 117: yapay genel zekâ
+- 118: yordam
 
 **BOUN**
 

@@ -1,41 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 434" role="img" aria-label="Dört satırlı tablo; sütunlar açıklama, altında sürekli olan ne, davranışta ne sıçrıyor, hangi ölçekte gösterildi. Birinci satır beceri parçaları: ağın bilgisi ve becerileri ayrık parçalara bölünmüş ve bu parçalar kullanım sıklığına göre sırayla öğreniliyor; sürekli olan kullanım sıklıklarının güç yasası ve toplam kaybın düzgün düşüşü; sıçrayan tek bir parçanın öğrenildiği an; dil modeli gradyanlarıyla ayrıştırma üzerinde gösterildi. İkinci satır gizli ilerleme: seyrek eşlik problemi gibi görevlerde ağ uzun süre rastgele düzeyinde görünürken içeride ilgili girdileri ayıklayan bir yapı büyüyor; sürekli olan o yapının ağırlıkları; sıçrayan doğruluk; küçük ağlarda kuramla birlikte gösterildi. Üçüncü satır geç genelleme: eğitim kümesi ezberlenmişken doğrulama doğruluğu çok sonra sıçrıyor; sürekli olan Fourier devresinin kilit frekanslarını ölçen ilerleme ölçüsü; sıçrayan doğrulama doğruluğu; modüler toplamada tek katmanlı modelde. Dördüncü satır faz geçişi: eğitimin dar bir penceresinde indüksiyon başları beliriyor; sürekli olan kayıp eğrisi ve başların ağırlıkları; sıçrayan örnekle öğrenme skoru; birden çok katmanlı her boyda gösterildi. Altta ortak ders: davranışta ani olan, mekanizmada çoğu zaman süreklidir ve doğru büyüklük ölçüldüğünde sıçramadan önce görülür.">
-  <text x="20" y="28" font-size="13" font-weight="bold" fill="var(--text)">açıklama</text>
-  <text x="170" y="28" font-size="13" font-weight="bold" fill="var(--text)">altında sürekli olan</text>
-  <text x="470" y="28" font-size="13" font-weight="bold" fill="var(--text)">davranışta sıçrayan</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 476" role="img" aria-label="Üç bölümlü tablo; sütunlar içeride ne oluyor ve davranışta ne görülüyor. Birinci durum, içeride sürekli, davranış ani: seyrek eşlikte ağırlıklar doğru bitlere kayarken doğruluk yüzde 50&#x27;den sıçrıyor; geç genellemede kilit frekans ölçüsü iyileşirken doğrulama doğruluğu sıçrıyor. İkinci durum, içeride de ani: indüksiyon başları dar bir pencerede kurulurken örnekle öğrenme skoru aynı pencerede sıçrıyor; sözdizimi dikkati kısa bir aralıkta kurulurken dil bilgisi başarısı hemen ardından geliyor. Üçüncü durum, parçalar ani, toplam düzgün: her beceri parçası ya öğrenilmiş ya öğrenilmemiş; tek görev sıçrıyor, toplam kayıp düzgün iniyor. Altta not: ilk iki durumda yatay eksen tek bir modelin eğitim süresidir.">
+  <text x="200" y="28" font-size="13" font-weight="bold" fill="var(--text)">içeride ne oluyor</text>
+  <text x="460" y="28" font-size="13" font-weight="bold" fill="var(--text)">davranışta ne görülüyor</text>
   <line x1="20" y1="38" x2="700" y2="38" stroke="var(--border)" />
-
-  <rect x="20" y="46" width="680" height="82" fill="var(--surface-muted)" />
-  <text x="30" y="68" font-size="13" font-weight="bold" fill="var(--text)">beceri parçaları</text>
-  <text x="170" y="68" font-size="13" fill="var(--text)">kullanım sıklığına göre sırayla</text>
-  <text x="170" y="86" font-size="13" fill="var(--text)">öğrenilen ayrık parçalar; sıklıkların</text>
-  <text x="170" y="104" font-size="13" fill="var(--text)">güç yasası, toplam kaybın düşüşü</text>
-  <text x="470" y="68" font-size="13" fill="var(--text)">tek bir parçanın</text>
-  <text x="470" y="86" font-size="13" fill="var(--text)">öğrenildiği an</text>
-  <text x="470" y="104" font-size="13" fill="var(--text-muted)">dil modeli gradyanlarıyla</text>
-
-  <rect x="20" y="136" width="680" height="64" fill="var(--bg)" stroke="var(--border)" />
-  <text x="30" y="158" font-size="13" font-weight="bold" fill="var(--text)">gizli ilerleme</text>
-  <text x="170" y="158" font-size="13" fill="var(--text)">ağırlıklarda büyüyen ayıklayıcı yapı</text>
-  <text x="170" y="176" font-size="13" fill="var(--text-muted)">doğruluk hâlâ rastgele düzeyinde</text>
-  <text x="470" y="158" font-size="13" fill="var(--text)">doğruluk</text>
-  <text x="470" y="176" font-size="13" fill="var(--text-muted)">seyrek eşlik, küçük ağlar</text>
-
-  <rect x="20" y="210" width="680" height="82" fill="var(--surface-muted)" />
-  <text x="30" y="232" font-size="13" font-weight="bold" fill="var(--text)">geç genelleme</text>
-  <text x="170" y="232" font-size="13" fill="var(--text)">Fourier devresinin kilit</text>
-  <text x="170" y="250" font-size="13" fill="var(--text)">frekanslarını ölçen ilerleme</text>
-  <text x="170" y="268" font-size="13" fill="var(--text)">ölçüsü</text>
-  <text x="470" y="232" font-size="13" fill="var(--text)">doğrulama doğruluğu</text>
-  <text x="470" y="250" font-size="13" fill="var(--text-muted)">modüler toplama,</text>
-  <text x="470" y="268" font-size="13" fill="var(--text-muted)">tek katmanlı model</text>
-
-  <rect x="20" y="302" width="680" height="64" fill="var(--bg)" stroke="var(--border)" />
-  <text x="30" y="324" font-size="13" font-weight="bold" fill="var(--text)">faz geçişi</text>
-  <text x="170" y="324" font-size="13" fill="var(--text)">kayıp eğrisi ve başların ağırlıkları</text>
-  <text x="170" y="342" font-size="13" fill="var(--text-muted)">indüksiyon başları belirirken</text>
-  <text x="470" y="324" font-size="13" fill="var(--text)">örnekle öğrenme skoru</text>
-  <text x="470" y="342" font-size="13" fill="var(--text-muted)">birden çok katmanlı her boy</text>
-
-  <line x1="20" y1="386" x2="700" y2="386" stroke="var(--border)" />
-  <text x="20" y="408" font-size="13" fill="var(--text-muted)">Davranışta ani olan mekanizmada çoğu zaman süreklidir; doğru büyüklük sıçramadan önce büyür.</text>
+  <rect x="20" y="46" width="680" height="144" fill="var(--surface-muted)" />
+  <text x="30" y="69" font-size="13" font-weight="bold" fill="var(--text)">içeride sürekli,</text>
+  <text x="30" y="87" font-size="13" font-weight="bold" fill="var(--text)">davranış ani</text>
+  <text x="200" y="69" font-size="13" fill="var(--text-muted)">seyrek eşlik</text>
+  <text x="200" y="87" font-size="13" fill="var(--text)">ağırlıklar doğru bitlere</text>
+  <text x="200" y="105" font-size="13" fill="var(--text)">düzenli olarak kayıyor</text>
+  <text x="460" y="87" font-size="13" fill="var(--text)">doğruluk %50'den</text>
+  <text x="460" y="105" font-size="13" fill="var(--text)">birden sıçrıyor</text>
+  <text x="200" y="135" font-size="13" fill="var(--text-muted)">geç genelleme</text>
+  <text x="200" y="153" font-size="13" fill="var(--text)">kilit frekanslara bakan</text>
+  <text x="200" y="171" font-size="13" fill="var(--text)">ölçü önceden iyileşiyor</text>
+  <text x="460" y="153" font-size="13" fill="var(--text)">doğrulama doğruluğu</text>
+  <text x="460" y="171" font-size="13" fill="var(--text)">çok sonra sıçrıyor</text>
+  <rect x="20" y="200" width="680" height="144" fill="var(--bg)" stroke="var(--border)" />
+  <text x="30" y="223" font-size="13" font-weight="bold" fill="var(--text)">içeride de ani</text>
+  <text x="200" y="223" font-size="13" fill="var(--text-muted)">indüksiyon başları</text>
+  <text x="200" y="241" font-size="13" fill="var(--text)">başlar dar bir pencerede</text>
+  <text x="200" y="259" font-size="13" fill="var(--text)">birden kuruluyor</text>
+  <text x="460" y="241" font-size="13" fill="var(--text)">örnekle öğrenme skoru</text>
+  <text x="460" y="259" font-size="13" fill="var(--text)">aynı pencerede sıçrıyor</text>
+  <text x="200" y="289" font-size="13" fill="var(--text-muted)">sözdizimi dikkati</text>
+  <text x="200" y="307" font-size="13" fill="var(--text)">bağları izleyen yapı</text>
+  <text x="200" y="325" font-size="13" fill="var(--text)">kısa sürede kuruluyor</text>
+  <text x="460" y="307" font-size="13" fill="var(--text)">dil bilgisi başarısı</text>
+  <text x="460" y="325" font-size="13" fill="var(--text)">hemen ardından geliyor</text>
+  <rect x="20" y="354" width="680" height="80" fill="var(--surface-muted)" />
+  <text x="30" y="377" font-size="13" font-weight="bold" fill="var(--text)">parçalar ani,</text>
+  <text x="30" y="395" font-size="13" font-weight="bold" fill="var(--text)">toplam düzgün</text>
+  <text x="200" y="377" font-size="13" fill="var(--text-muted)">beceri parçaları</text>
+  <text x="200" y="395" font-size="13" fill="var(--text)">her parça ya öğrenilmiş</text>
+  <text x="200" y="413" font-size="13" fill="var(--text)">ya öğrenilmemiş</text>
+  <text x="460" y="395" font-size="13" fill="var(--text)">tek görev sıçrıyor,</text>
+  <text x="460" y="413" font-size="13" fill="var(--text)">toplam kayıp düzgün iniyor</text>
+  <text x="20" y="460" font-size="13" fill="var(--text-muted)">İlk iki durumda yatay eksen tek bir modelin eğitim süresidir.</text>
 </svg>

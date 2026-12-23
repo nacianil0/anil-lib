@@ -1,42 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 384" role="img" aria-label="İki bölmeli şekil. Üstte model kartı bölümlerinin doldurulma oranları yatay çubuklarla: eğitim yüzde 74,3, sınırlar yüzde 17,4, değerlendirme yüzde 15,4, atıf yüzde 14,4, çevresel etki yüzde 2,0; altında kayıt, kart incelenen depoların yüzde 42,8'inde var ve toplam 32.111 kart incelendi. Altta ikinci bölme, dışarıdan okuyanın sorduğu üç soru ve karşılık geldikleri bölümler: nerede çalışmıyor sorusu sınırlar bölümüne ve yüzde 17,4'e; hangi koşulda ölçüldü sorusu değerlendirme bölümüne ve yüzde 15,4'e; kaça mal oldu sorusu çevresel etki bölümüne ve yüzde 2,0'a. En altta kayıt: en kolay yazılan bölüm en çok, en gerekli üç bölüm en az dolduruluyor.">
-  <text x="30" y="26" font-size="13" font-weight="bold" fill="var(--text)">model kartı bölümü</text>
-  <text x="250" y="26" font-size="13" font-weight="bold" fill="var(--text)">doldurulma oranı</text>
-  <line x1="20" y1="36" x2="700" y2="36" stroke="var(--border)" />
-
-  <text x="30" y="62" font-size="13" fill="var(--text)">eğitim</text>
-  <rect x="250" y="51" width="334" height="14" fill="var(--cool)" />
-  <text x="592" y="62" font-size="13" fill="var(--text)">yüzde 74,3</text>
-
-  <text x="30" y="92" font-size="13" fill="var(--text)">sınırlar</text>
-  <rect x="250" y="81" width="78" height="14" fill="var(--accent)" />
-  <text x="336" y="92" font-size="13" fill="var(--text)">yüzde 17,4</text>
-
-  <text x="30" y="122" font-size="13" fill="var(--text)">değerlendirme</text>
-  <rect x="250" y="111" width="69" height="14" fill="var(--accent)" />
-  <text x="327" y="122" font-size="13" fill="var(--text)">yüzde 15,4</text>
-
-  <text x="30" y="152" font-size="13" fill="var(--text)">atıf</text>
-  <rect x="250" y="141" width="65" height="14" fill="var(--accent)" />
-  <text x="323" y="152" font-size="13" fill="var(--text)">yüzde 14,4</text>
-
-  <text x="30" y="182" font-size="13" fill="var(--text)">çevresel etki</text>
-  <rect x="250" y="171" width="9" height="14" fill="var(--accent)" />
-  <text x="267" y="182" font-size="13" fill="var(--text)">yüzde 2,0</text>
-
-  <text x="30" y="212" font-size="13" fill="var(--text-muted)">Kart, incelenen depoların yüzde 42,8'inde var; toplam 32.111 kart.</text>
-  <line x1="20" y1="228" x2="700" y2="228" stroke="var(--border)" />
-
-  <text x="30" y="252" font-size="13" font-weight="bold" fill="var(--text)">dışarıdan okuyanın sorduğu üç soru</text>
-  <text x="30" y="280" font-size="13" fill="var(--text)">nerede çalışmıyor</text>
-  <text x="280" y="280" font-size="13" fill="var(--text-muted)">sınırlar bölümü</text>
-  <text x="500" y="280" font-size="13" fill="var(--text)">yüzde 17,4 dolu</text>
-  <text x="30" y="304" font-size="13" fill="var(--text)">hangi koşulda ölçüldü</text>
-  <text x="280" y="304" font-size="13" fill="var(--text-muted)">değerlendirme bölümü</text>
-  <text x="500" y="304" font-size="13" fill="var(--text)">yüzde 15,4 dolu</text>
-  <text x="30" y="328" font-size="13" fill="var(--text)">kaça mal oldu</text>
-  <text x="280" y="328" font-size="13" fill="var(--text-muted)">çevresel etki bölümü</text>
-  <text x="500" y="328" font-size="13" fill="var(--text)">yüzde 2,0 dolu</text>
-
-  <line x1="20" y1="346" x2="700" y2="346" stroke="var(--border)" />
-  <text x="20" y="368" font-size="13" fill="var(--text-muted)">En kolay yazılan bölüm en çok, en gerekli üç bölüm en az dolduruluyor.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" role="img" aria-label="Beş model kartı bölümünün doldurulma oranını veren çubuk grafik; her bölümde iki çubuk var. Üstteki çubuk incelenen 32.111 kartın tümünü, alttaki en çok indirilen 100 modelin kartlarını gösteriyor. Eğitim: tümünde yüzde 74,3, ilk 100'de 81. Sınırlar: 17,4 ve 39. Değerlendirme: 15,4 ve 47. Atıf: 14,4 ve 67. Çevresel etki: 2,0 ve 9. Eğitim dışındaki bütün bölümlerde en çok indirilen modeller belirgin biçimde daha dolu, ama sınırlar ve değerlendirme onlarda bile yarının altında.">
+  <rect x="16" y="14" width="14" height="14" fill="var(--cool)" />
+  <text x="38" y="26" font-size="14" fill="var(--text)">32.111 kartın tümü</text>
+  <rect x="196" y="14" width="14" height="14" fill="var(--accent)" />
+  <text x="218" y="26" font-size="14" fill="var(--text)">en çok indirilen 100 model</text>
+  <line x1="16" y1="40" x2="464" y2="40" stroke="var(--border)" />
+  <text x="16" y="77" font-size="14" font-weight="bold" fill="var(--text)">eğitim</text>
+  <rect x="140" y="54" width="222.9" height="15" fill="var(--cool)" />
+  <text x="371" y="66" font-size="14" fill="var(--text)">%74,3</text>
+  <rect x="140" y="72" width="243.0" height="15" fill="var(--accent)" />
+  <text x="391" y="84" font-size="14" fill="var(--text)">%81</text>
+  <text x="16" y="127" font-size="14" font-weight="bold" fill="var(--text)">sınırlar</text>
+  <rect x="140" y="104" width="52.2" height="15" fill="var(--cool)" />
+  <text x="200" y="116" font-size="14" fill="var(--text)">%17,4</text>
+  <rect x="140" y="122" width="117.0" height="15" fill="var(--accent)" />
+  <text x="265" y="134" font-size="14" fill="var(--text)">%39</text>
+  <text x="16" y="177" font-size="14" font-weight="bold" fill="var(--text)">değerlendirme</text>
+  <rect x="140" y="154" width="46.2" height="15" fill="var(--cool)" />
+  <text x="194" y="166" font-size="14" fill="var(--text)">%15,4</text>
+  <rect x="140" y="172" width="141.0" height="15" fill="var(--accent)" />
+  <text x="289" y="184" font-size="14" fill="var(--text)">%47</text>
+  <text x="16" y="227" font-size="14" font-weight="bold" fill="var(--text)">atıf</text>
+  <rect x="140" y="204" width="43.2" height="15" fill="var(--cool)" />
+  <text x="191" y="216" font-size="14" fill="var(--text)">%14,4</text>
+  <rect x="140" y="222" width="201.0" height="15" fill="var(--accent)" />
+  <text x="349" y="234" font-size="14" fill="var(--text)">%67</text>
+  <text x="16" y="277" font-size="14" font-weight="bold" fill="var(--text)">çevresel etki</text>
+  <rect x="140" y="254" width="6.0" height="15" fill="var(--cool)" />
+  <text x="154" y="266" font-size="14" fill="var(--text)">%2,0</text>
+  <rect x="140" y="272" width="27.0" height="15" fill="var(--accent)" />
+  <text x="175" y="284" font-size="14" fill="var(--text)">%9</text>
+  <text x="16" y="324" font-size="14" fill="var(--text-muted)">Bölümün dolu olduğu kartların payı, Ekim 2022.</text>
 </svg>

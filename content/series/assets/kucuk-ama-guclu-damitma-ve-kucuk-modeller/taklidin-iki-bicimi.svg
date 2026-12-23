@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 336" role="img" aria-label="İki bölmeli şekil. Üst bölme, hiç örnek verilmeden sorulan bir olgu sorusu kümesinde ölçülen doğruluk tablosu; yüksek olan iyidir. Satırlar: 7 milyar parametreli temel model 17, aynı modelin geniş kapsamlı sohbet verisiyle taklit edilmiş hâli 10, aynı modelin yalnızca o görev için üretilmiş veriyle taklit edilmiş hâli 22. Sonra 13 milyar parametreli temel model 20, geniş kapsamlı taklit 15, hedefli taklit 27. Öğretmen modelin kendisi 31. Alt bölme aynı çalışmanın insan değerlendirmesi: taklit modelinin çıktılarının yaklaşık yüzde 70'i öğretmene eşit ya da daha iyi bulunuyor ve bu oran taklit verisi arttıkça doyuyor. En altta iki kayıt: geniş kapsamlı taklit doğruluğu temel modelin altına düşürüyor, hedefli taklit öğretmene yaklaştırıyor; ve insan değerlendirmesi ikisini ayırt edemiyor, çünkü ölçtüğü şey biçim.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 336" role="img" aria-label="İki bölmeli şekil. Üstte olgu sorularında doğruluk; yüksek olan iyi. 7 milyarlık temel model 17, geniş kapsamlı sohbetle eğitilmiş taklidi 10, hedefli veriyle eğitilmiş taklidi 22. 13 milyarlık temel model 20, geniş kapsamlı taklit 15, hedefli taklit 27. Öğretmen modelin kendisi 31. Altta geniş kapsamlı taklidin insan değerlendirmesi: olgu doğruluğu 20'den 15'e düşen 13 milyarlık modelin çıktılarının yaklaşık yüzde 70'i öğretmeninkine eşit ya da daha iyi bulunuyor. Alt not: geniş veri 87.000 sohbet, hedefli veri 6.000 soru-cevap; hedefli taklit insanlara gösterilmedi.">
   <text x="30" y="24" font-size="13" font-weight="bold" fill="var(--text)">temel model</text>
   <text x="250" y="24" font-size="13" font-weight="bold" fill="var(--text)">taklit yok</text>
   <text x="400" y="24" font-size="13" font-weight="bold" fill="var(--text)">geniş kapsamlı</text>
@@ -23,12 +23,12 @@
   <text x="30" y="150" font-size="13" fill="var(--text-faint)">olgu sorularında doğruluk; yüksek olan iyidir</text>
   <line x1="20" y1="164" x2="700" y2="164" stroke="var(--border)" />
 
-  <text x="20" y="190" font-size="13" font-weight="bold" fill="var(--text)">Aynı modeller, insan değerlendirmesinde</text>
-  <text x="20" y="214" font-size="13" fill="var(--text)">Taklit modelinin çıktılarının yaklaşık yüzde 70'i öğretmene eşit ya da daha iyi</text>
-  <text x="20" y="232" font-size="13" fill="var(--text)">bulunuyor; oran, taklit verisi arttıkça doyuyor.</text>
+  <text x="20" y="190" font-size="13" font-weight="bold" fill="var(--text)">Geniş kapsamlı taklit, insan değerlendirmesinde</text>
+  <text x="20" y="214" font-size="13" fill="var(--text)">Olgu doğruluğu 20'den 15'e düşen 13 milyarlık modelin çıktılarının yaklaşık</text>
+  <text x="20" y="232" font-size="13" fill="var(--text)">yüzde 70'i öğretmeninkine eşit ya da daha iyi bulunuyor.</text>
 
   <line x1="20" y1="248" x2="700" y2="248" stroke="var(--border)" />
-  <text x="20" y="272" font-size="13" fill="var(--text-muted)">Geniş kapsamlı taklit doğruluğu temel modelin altına düşürüyor; hedefli taklit</text>
-  <text x="20" y="290" font-size="13" fill="var(--text-muted)">öğretmene yaklaştırıyor.</text>
-  <text x="20" y="314" font-size="13" fill="var(--text-muted)">İnsan değerlendirmesi ikisini ayırt edemiyor, çünkü ölçtüğü şey biçim.</text>
+  <text x="20" y="272" font-size="13" fill="var(--text-muted)">Geniş kapsamlı veri yaklaşık 87.000 sohbet, hedefli veri 6.000 soru-cevap.</text>
+  <text x="20" y="290" font-size="13" fill="var(--text-muted)">Akıcı ve emin üslup, düşen doğruluğu insan gözünden saklıyor.</text>
+  <text x="20" y="314" font-size="13" fill="var(--text-muted)">Hedefli taklit insanlara gösterilmedi.</text>
 </svg>

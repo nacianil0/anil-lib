@@ -1,37 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 264" role="img" aria-label="Dört halkalı bir zincir şeması; kutular soldan sağa işlem sayısı, kart-saati, kilovat-saat ve karbon. Her kutunun altında o halkanın taşıdığı varsayım yazılıdır. İşlem sayısı halkasında varsayım kartın gerçekte ulaştığı verimdir ve tepe hızın yarısı mertebesinde olabilir. Kart-saati halkasında varsayım gücün ölçülmüş mü yoksa anma değeri mi alındığıdır; bir ölçümde 400 vatlık anma gücüne karşılık gerçek çekim 78 ile 171 vat arasında kalmıştır. Kilovat-saat halkasında varsayımlar veri merkezi çarpanının 1,08 ile 1,2 arasında olması ve boşta geçen sürenin sayılıp sayılmadığıdır. Karbon halkasında varsayımlar şebekenin karbon yoğunluğu, bulunduğu yere göre mi satın alınan enerjiye göre mi sayıldığı ve imalatın sınıra dâhil olup olmadığıdır. En altta bir kayıt: aynı eğitim koşusu için bildirilen sayı bu dört seçime göre kat kat değişebilir, bu yüzden bir enerji sayısı hangi seçimlerle üretildiği söylenmeden karşılaştırılamaz.">
-  <rect x="20" y="40" width="155" height="34" fill="var(--surface-muted)" stroke="var(--border)" />
-  <rect x="195" y="40" width="155" height="34" fill="var(--surface-muted)" stroke="var(--border)" />
-  <rect x="370" y="40" width="155" height="34" fill="var(--surface-muted)" stroke="var(--border)" />
-  <rect x="545" y="40" width="155" height="34" fill="var(--surface-muted)" stroke="var(--border)" />
-  <text x="97" y="62" font-size="13" font-weight="bold" text-anchor="middle" fill="var(--text)">işlem sayısı</text>
-  <text x="272" y="62" font-size="13" font-weight="bold" text-anchor="middle" fill="var(--text)">kart-saati</text>
-  <text x="447" y="62" font-size="13" font-weight="bold" text-anchor="middle" fill="var(--text)">kilovat-saat</text>
-  <text x="622" y="62" font-size="13" font-weight="bold" text-anchor="middle" fill="var(--text)">karbon</text>
-
-  <polygon points="177,52 193,57 177,62" fill="var(--text-muted)" />
-  <polygon points="352,52 368,57 352,62" fill="var(--text-muted)" />
-  <polygon points="527,52 543,57 527,62" fill="var(--text-muted)" />
-
-  <text x="20" y="98" font-size="13" fill="var(--text-faint)">taşıdığı varsayım</text>
-
-  <text x="26" y="122" font-size="13" fill="var(--text)">kartın gerçekte</text>
-  <text x="26" y="140" font-size="13" fill="var(--text)">ulaştığı verim;</text>
-  <text x="26" y="158" font-size="13" fill="var(--accent)">tepenin yarısı olabilir</text>
-
-  <text x="201" y="122" font-size="13" fill="var(--text)">ölçülen güç mü,</text>
-  <text x="201" y="140" font-size="13" fill="var(--text)">anma gücü mü;</text>
-  <text x="201" y="158" font-size="13" fill="var(--accent)">400 W'a karşı 78–171</text>
-
-  <text x="376" y="122" font-size="13" fill="var(--text)">veri merkezi çarpanı</text>
-  <text x="376" y="140" font-size="13" fill="var(--accent)">1,08 ile 1,2 arası;</text>
-  <text x="376" y="158" font-size="13" fill="var(--text)">boşta geçen süre</text>
-
-  <text x="551" y="122" font-size="13" fill="var(--text)">şebekenin karbon</text>
-  <text x="551" y="140" font-size="13" fill="var(--text)">yoğunluğu; yerel mi</text>
-  <text x="551" y="158" font-size="13" fill="var(--text)">satın alınan mı;</text>
-  <text x="551" y="176" font-size="13" fill="var(--text)">imalat sayılıyor mu</text>
-
-  <line x1="20" y1="194" x2="700" y2="194" stroke="var(--border)" />
-  <text x="20" y="218" font-size="13" fill="var(--text-muted)">Aynı eğitim koşusu için bildirilen sayı bu dört seçime göre kat kat değişebilir.</text>
-  <text x="20" y="242" font-size="13" fill="var(--text-muted)">Bir enerji sayısı, hangi seçimlerle üretildiği söylenmeden karşılaştırılamaz.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 306" role="img" aria-label="Kesikli bir çerçevenin içinde soldan sağa dört kutu ve aralarında üç ok. Kutularda GPT-3 eğitiminin değerleri var: 3,14 çarpı 10 üzeri 23 işlem, 3,55 milyon kart-saat, 1.287 megavat-saat, 552 ton karbon. Birinci ok hıza böler; seçim, ulaşılan 24,6 trilyon ile 125 trilyonluk tepe hız arasındadır. İkinci ok güç ve PUE ile çarpar; seçim, ölçülen 330 vat ile 300 vatlık anma gücü arasındadır, veri merkezi payı 1,10'dur. Üçüncü ok şebekenin yoğunluğuyla çarpar; 429 gram varsayılan ABD ortalamasıdır, sayım yerel ya da satın alınan enerjiye göre olabilir. Çerçevenin altında sınır sorusu yazar: boşta süre, denemeler ve imalat sayılıyor mu?">
+  <rect x="10" y="10" width="700" height="286" fill="none" stroke="var(--text-muted)" stroke-dasharray="6 5" />
+  <rect x="23" y="34" width="116" height="84" fill="var(--surface-muted)" stroke="var(--border)" />
+  <text x="81" y="58" font-size="14" text-anchor="middle" fill="var(--text-muted)">işlem</text>
+  <text x="81" y="84" font-size="17" font-weight="bold" text-anchor="middle" fill="var(--text)">3,14×10²³</text>
+  <rect x="209" y="34" width="116" height="84" fill="var(--surface-muted)" stroke="var(--border)" />
+  <text x="267" y="58" font-size="14" text-anchor="middle" fill="var(--text-muted)">kart-saati</text>
+  <text x="267" y="84" font-size="17" font-weight="bold" text-anchor="middle" fill="var(--text)">3,55 milyon</text>
+  <rect x="395" y="34" width="116" height="84" fill="var(--surface-muted)" stroke="var(--border)" />
+  <text x="453" y="58" font-size="14" text-anchor="middle" fill="var(--text-muted)">elektrik</text>
+  <text x="453" y="84" font-size="17" font-weight="bold" text-anchor="middle" fill="var(--text)">1.287</text>
+  <text x="453" y="105" font-size="14" text-anchor="middle" fill="var(--text)">megavat-saat</text>
+  <rect x="581" y="34" width="116" height="84" fill="var(--surface-muted)" stroke="var(--border)" />
+  <text x="639" y="58" font-size="14" text-anchor="middle" fill="var(--text-muted)">karbon</text>
+  <text x="639" y="84" font-size="17" font-weight="bold" text-anchor="middle" fill="var(--text)">552 ton</text>
+  <text x="174" y="62" font-size="14" font-weight="bold" text-anchor="middle" fill="var(--accent)">÷ hız</text>
+  <line x1="145" y1="78" x2="195" y2="78" stroke="var(--text-muted)" stroke-width="2" />
+  <polygon points="193,72 205,78 193,84" fill="var(--text-muted)" />
+  <text x="360" y="48" font-size="14" font-weight="bold" text-anchor="middle" fill="var(--accent)">× güç</text>
+  <text x="360" y="66" font-size="14" font-weight="bold" text-anchor="middle" fill="var(--accent)">× PUE</text>
+  <line x1="331" y1="78" x2="381" y2="78" stroke="var(--text-muted)" stroke-width="2" />
+  <polygon points="379,72 391,78 379,84" fill="var(--text-muted)" />
+  <text x="546" y="62" font-size="14" font-weight="bold" text-anchor="middle" fill="var(--accent)">× şebeke</text>
+  <line x1="517" y1="78" x2="567" y2="78" stroke="var(--text-muted)" stroke-width="2" />
+  <polygon points="565,72 577,78 565,84" fill="var(--text-muted)" />
+  <text x="23" y="154" font-size="14" font-weight="bold" fill="var(--accent)">hangi hız?</text>
+  <text x="23" y="178" font-size="14" fill="var(--text)">ulaşılan: 24,6 trilyon/sn</text>
+  <text x="23" y="200" font-size="14" fill="var(--text)">tepe hız: 125 trilyon/sn</text>
+  <text x="235" y="154" font-size="14" font-weight="bold" fill="var(--accent)">hangi güç, hangi pay?</text>
+  <text x="235" y="178" font-size="14" fill="var(--text)">ölçülen 330 W, anma 300 W</text>
+  <text x="235" y="200" font-size="14" fill="var(--text)">PUE, veri merkezi payı: 1,10</text>
+  <text x="462" y="154" font-size="14" font-weight="bold" fill="var(--accent)">hangi şebeke, hangi sayım?</text>
+  <text x="462" y="178" font-size="14" fill="var(--text)">varsayılan ABD ortalaması: 429 g</text>
+  <text x="462" y="200" font-size="14" fill="var(--text)">yerel mi, satın alınan mı</text>
+  <line x1="23" y1="222" x2="697" y2="222" stroke="var(--border)" />
+  <text x="23" y="250" font-size="14" font-weight="bold" fill="var(--text)">Sınır: çerçevenin içine neler giriyor?</text>
+  <text x="23" y="274" font-size="14" fill="var(--text)">Boşta geçen süre, başarısız denemeler ve kartların imalatı sayılıyor mu?</text>
 </svg>

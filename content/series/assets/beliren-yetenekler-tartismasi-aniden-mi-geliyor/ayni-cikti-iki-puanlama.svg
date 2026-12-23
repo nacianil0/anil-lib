@@ -1,26 +1,58 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" role="img" aria-label="İki panelli şema. Sol panelde ikili puanlama: model ölçek büyüdükçe token başına hata oranını düzgün biçimde düşürüyor, ama puan cevabın tamamı doğruysa 1 değilse 0 diye verildiği için, birkaç token'lık bir cevapta hata oranı belirli bir eşiğin altına inene kadar puan sıfırda kalıyor ve sonra hızla yükseliyor; eğri bir uçurum gibi görünüyor. Sağ panelde aynı modeller, aynı görev, ama sürekli bir ölçüyle: token başına doğruluk ya da düzenleme uzaklığı; eğri düzgün bir rampa. Ortada bağlantı: iki eğri aynı modellerin aynı çıktılarından üretiliyor, değişen tek şey puanlama kuralı. Altta üç ölçüm: BIG-Bench'te iddia edilen beliren yeteneklerin yüzde 92'den fazlası yalnızca iki kesikli ölçüde toplanıyor; aynı numarayla görüntü modellerinde de daha önce görülmemiş sıçramalar üretilebiliyor; ve karşı ölçüm olarak, yatay eksene model boyu yerine ön eğitim kaybı konduğunda eşik ölçünün sürekliliğinden bağımsız olarak kalıyor. En altta bir kayıt: eğrilerin biçimi şematiktir, ölçülmüş olan yönleri ve kırılma noktalarının varlığıdır.">
-  <rect x="20" y="30" width="330" height="200" fill="var(--surface-muted)" />
-  <text x="30" y="52" font-size="13" font-weight="bold" fill="var(--text)">ikili puanlama</text>
-  <text x="30" y="70" font-size="13" fill="var(--text-muted)">cevabın tamamı doğruysa 1</text>
-  <line x1="60" y1="88" x2="60" y2="200" stroke="var(--border)" />
-  <line x1="60" y1="200" x2="330" y2="200" stroke="var(--border)" />
-  <path d="M 60 198 L 175 196 L 210 192 C 235 186 250 130 275 105 L 328 96" fill="none" stroke="var(--accent)" stroke-width="2" />
-  <text x="285" y="150" font-size="13" fill="var(--text)">uçurum</text>
-  <text x="200" y="222" font-size="13" text-anchor="middle" fill="var(--text-muted)">ölçek →</text>
-
-  <rect x="370" y="30" width="330" height="200" fill="var(--bg)" stroke="var(--border)" />
-  <text x="380" y="52" font-size="13" font-weight="bold" fill="var(--text)">sürekli ölçü</text>
-  <text x="380" y="70" font-size="13" fill="var(--text-muted)">token başına doğruluk</text>
-  <line x1="410" y1="88" x2="410" y2="200" stroke="var(--border)" />
-  <line x1="410" y1="200" x2="680" y2="200" stroke="var(--border)" />
-  <path d="M 410 196 C 480 180 545 140 610 115 L 678 100" fill="none" stroke="var(--cool)" stroke-width="2" />
-  <text x="470" y="140" font-size="13" fill="var(--text)">rampa</text>
-  <text x="550" y="222" font-size="13" text-anchor="middle" fill="var(--text-muted)">ölçek →</text>
-
-  <text x="20" y="256" font-size="13" font-weight="bold" fill="var(--text)">aynı modeller, aynı çıktılar; değişen tek şey puanlama kuralı</text>
-  <text x="20" y="284" font-size="13" font-weight="bold" fill="var(--text)">ölçülen</text>
-  <text x="20" y="306" font-size="13" fill="var(--text)">BIG-Bench'teki beliren yetenek iddialarının %92'den fazlası iki kesikli ölçüde toplanıyor</text>
-  <text x="20" y="326" font-size="13" fill="var(--text)">aynı numarayla görüntü modellerinde de daha önce görülmemiş sıçramalar üretilebiliyor</text>
-  <text x="20" y="346" font-size="13" fill="var(--text)">karşı ölçüm: yatay eksene ön eğitim kaybı konduğunda eşik, ölçü sürekli olsa da duruyor</text>
-  <text x="20" y="374" font-size="13" fill="var(--text-muted)">Eğrilerin biçimi şematiktir; ölçülmüş olan yönleri ve eşiğin varlığıdır.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 396" role="img" aria-label="İki panel; ikisinde de modeller soldan sağa büyüyor. Solda tam eşleşme: altı modelin token başına doğruluğu 0,50&#x27;den 0,99&#x27;a düzgün artıyor. Aynı modellerde yirmi token&#x27;lık cevabın tamamının doğru olma olasılığı ilk üç modelde sıfıra yapışık, sonra 0,12, 0,36 ve 0,82 ile dik yükseliyor. Sağda çoktan seçmeli soru: doğru şıkkın olasılığı üç modelde 0,24, 0,27 ve 0,31; en güçlü yanlış şık kesikli çizgiyle hep 0,29. Altta verilen not 0, 0, 1; not, doğru şık yanlış şıkkı geçince değişiyor. Değerler örnek olarak seçilmiş, eğriler hesapla çizilmiştir.">
+  <rect x="20" y="20" width="330" height="310" fill="var(--surface-muted)" />
+  <text x="32" y="44" font-size="13" font-weight="bold" fill="var(--text)">tam eşleşme</text>
+  <text x="32" y="63" font-size="13" fill="var(--text-muted)">cevap 20 token</text>
+  <line x1="56" y1="82" x2="56" y2="260" stroke="var(--border)" />
+  <line x1="56" y1="260" x2="336" y2="260" stroke="var(--border)" />
+  <text x="50" y="95" font-size="13" text-anchor="end" fill="var(--text-muted)">1</text>
+  <text x="50" y="264" font-size="13" text-anchor="end" fill="var(--text-muted)">0</text>
+  <polyline points="75.0,175.0 123.0,141.0 171.0,124.0 219.0,107.0 267.0,98.5 315.0,91.7" fill="none" stroke="var(--cool)" stroke-width="2" />
+  <circle cx="75.0" cy="175.0" r="3.5" fill="var(--cool)" />
+  <circle cx="123.0" cy="141.0" r="3.5" fill="var(--cool)" />
+  <circle cx="171.0" cy="124.0" r="3.5" fill="var(--cool)" />
+  <circle cx="219.0" cy="107.0" r="3.5" fill="var(--cool)" />
+  <circle cx="267.0" cy="98.5" r="3.5" fill="var(--cool)" />
+  <circle cx="315.0" cy="91.7" r="3.5" fill="var(--cool)" />
+  <polyline points="75.0,260.0 123.0,259.9 171.0,258.0 219.0,239.3 267.0,199.1 315.0,121.0" fill="none" stroke="var(--accent)" stroke-width="2" />
+  <circle cx="75.0" cy="260.0" r="3.5" fill="var(--accent)" />
+  <circle cx="123.0" cy="259.9" r="3.5" fill="var(--accent)" />
+  <circle cx="171.0" cy="258.0" r="3.5" fill="var(--accent)" />
+  <circle cx="219.0" cy="239.3" r="3.5" fill="var(--accent)" />
+  <circle cx="267.0" cy="199.1" r="3.5" fill="var(--accent)" />
+  <circle cx="315.0" cy="121.0" r="3.5" fill="var(--accent)" />
+  <text x="75" y="195.0" font-size="13" text-anchor="middle" fill="var(--text)">0,50</text>
+  <text x="315" y="82.69999999999999" font-size="13" text-anchor="middle" fill="var(--text)">0,99</text>
+  <text x="160" y="150" font-size="13" font-weight="bold" fill="var(--cool)">bir token doğru</text>
+  <text x="205" y="231.3319687196032" font-size="13" text-anchor="middle" fill="var(--text)">0,12</text>
+  <text x="251" y="191.05739319054788" font-size="13" text-anchor="middle" fill="var(--text)">0,36</text>
+  <text x="334" y="144.95582060847076" font-size="13" text-anchor="end" fill="var(--text)">0,82</text>
+  <text x="66" y="210" font-size="13" font-weight="bold" fill="var(--accent)">cevabın tamamı doğru</text>
+  <text x="196" y="284" font-size="13" text-anchor="middle" fill="var(--text-muted)">model büyüyor →</text>
+  <text x="32" y="314" font-size="13" fill="var(--text)">biri rampa, biri uçurum</text>
+  <rect x="370" y="20" width="330" height="310" fill="var(--bg)" stroke="var(--border)" />
+  <text x="382" y="44" font-size="13" font-weight="bold" fill="var(--text)">çoktan seçmeli</text>
+  <text x="382" y="63" font-size="13" fill="var(--text-muted)">tek soru, şıkların olasılığı</text>
+  <line x1="405" y1="82" x2="405" y2="215" stroke="var(--border)" />
+  <line x1="405" y1="215" x2="686" y2="215" stroke="var(--border)" />
+  <line x1="405" y1="129.50000000000003" x2="686" y2="129.50000000000003" stroke="var(--text-muted)" stroke-dasharray="5 4" />
+  <text x="410" y="122.50000000000003" font-size="13" fill="var(--text-muted)">en güçlü yanlış şık 0,29</text>
+  <polyline points="450.0,187.0 540.0,152.5 630.0,106.5" fill="none" stroke="var(--cool)" stroke-width="2" />
+  <circle cx="450.0" cy="187.0" r="3.5" fill="var(--cool)" />
+  <circle cx="540.0" cy="152.5" r="3.5" fill="var(--cool)" />
+  <circle cx="630.0" cy="106.5" r="3.5" fill="var(--cool)" />
+  <text x="450" y="177.0" font-size="13" text-anchor="middle" fill="var(--text)">0,24</text>
+  <text x="552" y="171.49999999999997" font-size="13" text-anchor="middle" fill="var(--text)">0,27</text>
+  <text x="630" y="96.5" font-size="13" text-anchor="middle" fill="var(--text)">0,31</text>
+  <text x="586" y="162" font-size="13" font-weight="bold" fill="var(--cool)">doğru şık</text>
+  <text x="382" y="246" font-size="13" font-weight="bold" fill="var(--text)">not</text>
+  <rect x="432" y="229" width="36" height="26" fill="var(--surface-muted)" stroke="var(--border)" />
+  <text x="450" y="247" font-size="13" font-weight="bold" text-anchor="middle" fill="var(--text)">0</text>
+  <rect x="522" y="229" width="36" height="26" fill="var(--surface-muted)" stroke="var(--border)" />
+  <text x="540" y="247" font-size="13" font-weight="bold" text-anchor="middle" fill="var(--text)">0</text>
+  <rect x="612" y="229" width="36" height="26" fill="var(--accent)" fill-opacity="0.25" stroke="var(--border)" />
+  <text x="630" y="247" font-size="13" font-weight="bold" text-anchor="middle" fill="var(--text)">1</text>
+  <text x="545" y="284" font-size="13" text-anchor="middle" fill="var(--text-muted)">model büyüyor →</text>
+  <text x="382" y="314" font-size="13" fill="var(--text)">olasılık adım adım, not birden</text>
+  <text x="20" y="358" font-size="13" font-weight="bold" fill="var(--text)">Aynı modeller, aynı cevaplar; değişen yalnız puanlama kuralı.</text>
+  <text x="20" y="380" font-size="13" fill="var(--text-muted)">Değerler örnek olarak seçildi; soldaki alt eğri, üsttekinin 20. kuvvetidir.</text>
 </svg>

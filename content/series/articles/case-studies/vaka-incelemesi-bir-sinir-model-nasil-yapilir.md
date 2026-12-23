@@ -5,148 +5,153 @@ slug: vaka-incelemesi-bir-sinir-model-nasil-yapilir
 category: case-studies
 level: advanced
 reading_order: 114
-summary: "Serinin ilk vaka incelemesi: yeni bir kavram tanıtmadan, tek bir hesap bütçesini zincir boyunca izliyor. 8-16 ve 106-109'un kararlarını bir sıraya dizip her birine iki soru soruyor — bütçenin ne kadarını yiyor ve ne zaman değiştirilemez hâle geliyor. Çıkan tablo tersine: parayı harcayan karar ile kaderi belirleyen karar aynı karar değil, ve hesabın yüzde ikisinden azını tutan aşama kullanıcının gördüğü hemen her şeyi belirliyor."
+summary: "Bir sınır modelin yapımında altı büyük karar veriliyor: model boyu, tokenizer, veri, eğitim sistemi, post-training ve yayım. Her birine iki soru soruluyor: hesabın ne kadarını yiyor, yanlış çıkarsa düzeltmek neye mal oluyor?"
 tags:
   - vaka-incelemesi
   - sinir-model
   - hesap-butcesi
   - karar-zinciri
   - geri-alinamazlik
-content_hash: sha256:1247b56d28aa68d7b96c08d44a39376b843e9d3ffe1b012742182055e0d8befc
+content_hash: sha256:1e555946008c4369fedcecf0b073cf83398873654caaec6a807a73fbd75f01e7
 classification_version: 1
 classification_batch: 27
+revised_at: "2026-12-24"
+revision_note: "Tokenizer'ın sonradan hiç değişmeyeceği, sızan sorunun sınavı geçersiz kıldığı ve yüzde 1,78'in bugün de geçerli olduğu yazıyordu; üçü de düzeltildi."
 ---
 ## Aynı parçalar, bu kez tek bir sıra
 
-Seride bir sınır modelin bütün parçalarını ayrı ayrı kurduk. 8\. makalede ön eğitimi, 9'da bütçenin bölünmesini, 12 ve 13'te post-training'i, 15'te tokenizer'ı, 16 ve 71–73'te değerlendirmeyi, 61–70'te güvenliği, 106–109'da eğitim sistemini gördük. Bu makale yeni bir parça eklemiyor. Yaptığı tek şey parçaları **bir sıraya dizmek** ve her birine iki soru sormak: bu karar bütçenin ne kadarını yiyor, ve ne zaman değiştirilemez hâle geliyor?
+Bir sınır model (frontier model), çıktığı günün en yetenekli modelleri arasında yer alan ve en büyük bütçelerle eğitilen modeldir. Böyle bir modeli bitiren ekip aynı gün iki hata bulsun: tokenizer kötü seçilmiş, post-training yanlış örneklerle yapılmış. İkisi de ön eğitimin yanında az hesap isteyen işlerdi. Post-training'i düzeltmek yine az hesap ister. Tokenizer'ı düzeltmek ise bütün ön eğitimi tekrarlamaya kadar gidebilir. **Bir kararın kaça mal olduğuna bakarak, yanlış çıkarsa kaça mal olacağını bilemezsin.**
 
-100\. makale de bir toplamaydı ama başka türlüydü: orada fazların birbirini nasıl doğurduğunu gösteren bir harita çizmiştik, yani kavramların birbirine göre yerini. Burada çizilen şey bir harita değil bir **zincir**: kararların birbirini nasıl kısıtladığı. Haritada yer vardır, zincirde sıra.
+Burada bir sınır modelin altı büyük kararını verildikleri sırayla izleyip her birine iki soru soruyoruz: bu karar bütçenin ne kadarını yiyor, ve ne zaman değiştirilemez hâle geliyor? 100\. makaledeki harita kavramların birbirine göre yerini gösteriyordu; bu zincir, kararların birbirini hangi sırayla kısıtladığını gösterecek.
 
-Ve zincire bakınca beklenmedik bir şey görünüyor. Bir sınır modelin maliyeti neredeyse tamamen tek bir aşamada toplanıyor, ama kullanıcının gördüğü şeyi belirleyen aşama o değil. **Parayı harcayan karar ile kaderi belirleyen karar aynı karar değil** — ve ikisi arasındaki mesafe ölçülmüş durumda.
-
-Zinciri bir bütçeyle yürüteceğiz, çünkü her karar sonunda aynı tek sayıdan pay alıyor.
+Birinci sorunun cevabı için baştan bir ayrım gerekiyor. Bir kararı vermenin kendisi hesap istemez; hesabı, onu denemek için yapılan koşular ve sonunda uygulayan koşu harcar. Aşağıdaki paylar yalnız uygulayan koşuyu sayıyor. İlk dört karar, yani model boyu, tokenizer, veri ve eğitim sistemi, tek bir ön eğitim koşusunda birlikte uygulanır. Beşincinin, post-training'in, kendi koşuları vardır ve çoğu modelde çok daha küçüktür. Altıncı karar, ağırlıkları yayımlamak, koşu istemez.
 
 ## Bütçe tek sayıdır ve ilk karar onu ikiye böler
 
-Başlangıç noktası bir FLOP miktarı. 8\. makaledeki kestirimle, N parametreli bir modeli D token üzerinde eğitmenin maliyeti yaklaşık 6ND'dir. Aaron Grattafiori ve arkadaşlarının Llama 3 teknik raporu — hakemli olmayan bir rapordur ve seride baştan beri böyle işaretlenir — 405 milyar parametre ve 15,6 trilyon token bildiriyor; 6 × 4,05×10¹¹ × 1,56×10¹³ = 3,79×10²⁵, raporun kendi verdiği değer 3,8×10²⁵.
+Başlangıç noktası bir FLOP miktarı, yani eğitimde yapılacak işlem sayısı. 8\. makaledeki kestirimle, N parametreli bir modeli D token üzerinde eğitmek yaklaşık 6ND işlem ister. Aaron Grattafiori ve arkadaşlarının Llama 3 raporu (hakemsiz) en büyük model için 405 milyar parametre ve 15,6 trilyon token bildiriyor: 6 × 4,05×10¹¹ × 1,56×10¹³ = 3,79×10²⁵. Raporun kendi verdiği bütçe 3,8×10²⁵.
 
-İlk karar bu sayıyı ikiye bölmek: ne kadar model, ne kadar veri. Jordan Hoffmann ve arkadaşlarının NeurIPS 2022'de sunduğu çalışma bu bölmenin ölçülmüş cevabını vermişti ve 9\. makalede görmüştük — sabit bir bütçede parametre başına yaklaşık yirmi token; dört kat küçük ama dört kattan fazla token görmüş model, elli yedi konulu bir sınavda yüzde 67,6 ile yüzde 60,0'ın önüne geçiyordu.
+İlk karar bu sayıyı ikiye bölmek: ne kadar model, ne kadar veri. Jordan Hoffmann ve arkadaşlarının NeurIPS 2022'de sunduğu çalışma, sabit bir bütçede parametre başına yaklaşık yirmi token'ın iyi sonuç verdiğini ölçmüştü. 9\. makalede gördüğümüz gibi dört kat küçük ama dört kattan fazla token görmüş model, elli yedi konulu bir sınavda yüzde 67,6 ile yüzde 60,0'ın önüne geçiyordu. Llama 3 ekibi aynı deneyi kendi verisiyle yaptı, bu bütçe için yaklaşık 41 token buldu ve 38,5'te durdu. Oran veriye göre değişiyor, yöntem aynı kalıyor: küçük modellerde ölç, eğriyi büyük bütçeye uzat. Ekibin en büyük deneme bütçesi 10²² FLOP'tu, asıl koşunun on binde üçü (kendi hesabımız).
 
-Bu kararın kapattığı şey, karar anında görünmeyen yerde. Seçilen N yalnızca eğitim maliyetini değil **çıkarım maliyetini de ömür boyu** belirliyor: 26 ve 28\. makalelerde gördüğümüz gibi her kullanıcı isteği, her turda o N parametreyi okumak zorunda. Eğitim bir kez ödenir, çıkarım her gün ödenir. Yani bütçeyi bölen karar aslında iki ayrı bütçeyi birden bölüyor ve ikincisi faturaya yıllarca yayılıyor.
+Seçilen N bir de ikinci fatura çıkarır. Üretilen her token için modelin çalışan parametreleri bellekten bir kez okunur; aynı anda işlenen istekler bu okumayı paylaşır, ama model büyüdükçe okuma pahalılaşır. Eğitim bir kez ödenir, çıkarım her gün ödenir. 27\. makaledeki kuantizasyon ve 87'deki damıtma bu faturayı sonradan küçültebilir, kaliteden bir şey vererek.
 
-Değiştirilebilirliği: koşu başlayana kadar serbest, sonra yalnızca baştan başlayarak.
+Model boyu dördüncü halkayı, yani eğitim sistemini de baştan kısıtlar. 405 milyar parametre, parametre başına 2 baytla 810 GB tutar; 80 GB'lık sekiz kartın toplam belleği 640 GB'dır. Model tek makineye sığmadığı için onu 107'deki yollarla kartlara bölmek artık bir seçenek değil, zorunluluk.
+
+Değiştirilebilirliği: model boyu ilk eğitim adımında kilitlenir, başka boyda bir model istersen baştan başlarsın. Token sayısı kilitlenmez; koşu uzatılabilir, bitmiş bir eğitim sonradan sürdürülebilir.
 
 ## Hiç hesap harcamayan karar
 
-Zincirin ikinci halkası, bütçeden pay almadığı hâlde en bağlayıcı olanı.
+İkinci halka tokenizer, yani metni token'lara bölen sözlük ve kurallar. Onu hazırlamak, bir metin derleminde hangi parçaların yan yana sık geçtiğini saymaktır ve 10²⁵ mertebesindeki bütçenin yanında maliyeti pratikte sıfırdır.
 
-Tokenizer, ilk eğitim adımından önce eğitilir ve 15\. makalede ölçtüğümüz gibi, modelin aritmetiğini, harf saymasını ve hangi dilde kaç token harcayacağını belirler. Maliyeti 10²⁵ mertebesindeki bir bütçenin yanında pratikte sıfırdır — bir metin derlemi üzerinde birleştirme kurallarını çıkarmak, tek bir eğitim adımının yanına bile yazılamaz.
+Etkisi sıfır değil. Bir token'ın ne kadar metin taşıyacağını sözlük belirler. Llama 3'ün yeni sözlüğü, İngilizce örnek metinde token başına 3,17 yerine 3,94 karakter taşıyor; 3,94 ÷ 3,17 = 1,24, yani aynı 15,6 trilyon token yüzde 24 fazla metin demek. Bu kazanç faturada "tokenizer" diye görünmez. 15\. makalede gördüğümüz gibi aynı içeriğin hangi dilde kaç token tutacağı da buradan gelir. Sayıların ve kelimelerin nerede bölündüğü ise uzun toplamaları ve bir harfin yerini bulmayı zorlaştırır ya da kolaylaştırır.
 
-Değiştirilebilirliği ise zincirin en katısı: ilk eğitim adımı atıldıktan sonra **asla**. Sözlük değişirse her token kimliği değişir, her embedding anlamsız kalır, ve elde kalan tek şey baştan eğitmektir. Yani hesap defterinde görünmeyen bir karar, ürünün ömrü boyunca geçerli.
+Değiştirilebilirliği: ilk eğitim adımına kadar serbest, sonra pahalı. Model her şeyi eski sözlüğün token'ları üzerinden öğrendi; sözlük değişince bu bağların bir kısmı ya da tamamı yeniden öğrenilir. Jimmy Smith ve arkadaşlarının 2026 tarihli, hakemsiz çalışması bunun hafif biçimini ölçtü. 35 trilyon token görmüş, 8 milyar parametreli bir modelin sözlüğünü 65 binden 128 bin girdiye çıkardılar. Eski token'ların çoğu yerinde kaldığı hâlde sınav ortalaması değişim anında 5,8 puan düştü ve bir trilyon token'lık ek eğitimle geri geldi. Eski sözlükten az şey korunursa yeniden öğrenilecek şey çoğalır; en pahalı yol baştan eğitmektir.
 
-> **Kendini yokla:** Bir kararın ucuz olması neden onu daha az değil, daha çok riskli yapabiliyor?
-
-Çünkü maliyet, üzerinde ne kadar düşünüleceğini belirleyen şeylerden biridir ve ucuz karar gözden kaçar. 3,8×10²⁵ FLOP'luk bir koşuya karar veren ekip o kararı haftalarca tartışır; tokenizer'ın sözlük boyu bir yapılandırma satırıdır. Ama zincirdeki yeri gereği birincisi yeniden koşulabilir, ikincisi koşulamaz. Riski belirleyen şey kararın fiyatı değil, geri alma fiyatı.
+Ucuz bir karar bu yüzden pahalı bir karardan daha riskli olabilir. 3,8×10²⁵ FLOP'luk koşunun boyuna karar veren ekip, önünde büyük bir fatura görür ve uzun uzun tartışır. Tokenizer aynı anda kilitlenir, en kötü durumda aynı bedelle düzelir, ama önünde fatura yoktur. Gautier Dagan ve arkadaşları (ICML 2024), yayımlanmış çalışmaların tokenizer'ı çoğu zaman başka bir modelden alıp karşılaştırma yapmadan kullandığını yazıyor. Llama 3 ekibi gibi ölçenler de var.
 
 ## Okunan geri okunmaz
 
-Üçüncü halka veri. 14\. makale temizlik hattını, 8 hangi filtrenin kimin metnini attığını kurmuştu. Burada önemli olan bu kararın **iki ayrı şeyi birden** kapatması.
+Üçüncü halka veri. 8\. makale ham web'den eğitim metnine inen huniyi, 14 o hunideki bir filtrenin kimin metnini attığını göstermişti.
 
-Birincisi bilinen: karışım, modelin ne bildiğini belirler. İkincisi daha sinsi ve 72\. makalenin konusuydu: karışım, modelin **ne ile sınanabileceğini** de belirler. Bir sınav sorusu eğitim verisine bir kez girdiyse, o sınav o model için artık geçerli bir ölçüm aracı değildir; ve verinin okunması geri alınamaz. Kirlilik bir hata değil, bir **durum**dur: bir kez oluşunca ölçüm tarafında kalıcı bir kısıt yaratır.
+Karışım önce modelin ne bildiğini belirler. Bunun yanında modelin **hangi sınavla ölçülebileceğini** de belirler. Sınav soruları eğitim verisine girdiyse, puanın ne kadarının beceri, ne kadarının ezber olduğu puana bakarak anlaşılmaz. Sızıntının büyüklüğü de bunu söylemez: Llama 3 raporu, 405 milyarlık modelde NaturalQuestions sorularının yüzde 52'sini kirli sayıyor ve bunun puana katkısını 0,8 olarak kestiriyor; HellaSwag'de kirli pay yüzde 85, katkı 14,3 puan. Ayırt etmek için sızan soruları ayıklayıp temiz bölümü ayrıca puanlamak gerekir (72\. makale). Hangi sınavın rahatça kullanılabileceği böylece sınavdan çok önce, veri seçilirken belli olur. Llama 3'ün ön eğitim verisini, kirlenmeyi önlemesi özellikle teşvik edilen ayrı bir ekip hazırlamış.
 
-Bu yüzden değerlendirme kararı, değerlendirme yapılmadan çok önce — veri karışımı seçilirken — alınmış olur. 71\. makalenin geçerlilik zinciri burada zincirin kendisine uygulanıyor: bir puanın ne anlama geldiği, o puanın ölçüldüğü anda değil, veri hattının kurulduğu anda belirlenmiş oluyor.
-
-Değiştirilebilirliği: karışım koşu sırasında ayarlanabilir, ama okunmuş olan geri okunmaz.
+Değiştirilebilirliği: henüz okunmamış verinin karışımı koşu sırasında ayarlanabilir. Okunmuş verinin etkisi ise ağırlıkların içine dağılır, oradan güvenilir biçimde ayıklanamaz. Hatayı geri almanın yolu, o veriyi hiç okumamış bir kontrol noktasına, yani modelin daha önceki bir kaydına dönmektir. Bedeli, o noktadan sonra yapılmış bütün eğitimdir; hata ne kadar geç fark edilirse o kadar büyür. GPT-3 ekibi (Tom Brown ve arkadaşları, NeurIPS 2020), sınav sorularını eğitim metninden ayıklayan süzgecin bir hata yüzünden bazı soruları kaçırdığını yazıyor. Baştan eğitmek çok pahalı olduğu için model öyle kaldı.
 
 ## Planın faturaya dönüştüğü yer
 
-Dördüncü halka, 106–109\. makalelerin tamamı. Ve bu halkanın işlevi zincirde ayrıdır: burada yeni bir şeye karar verilmiyor, **birinci halkadaki kararın gerçek fiyatı belirleniyor**.
+Dördüncü halka, 106–109\. makalelerde kurduğumuz eğitim sistemi. Burada modelin ne olacağı seçilmez; ilk karardaki bütçenin kaç güne ve kaça mal olacağı belli olur.
 
-3,8×10²⁵ FLOP bir plan; o planın kaç gün süreceğini kartların ne kadarının gerçekten çalıştığı belirler. 108\. makalede bunun ölçüsünü görmüştük: aynı dikkat algoritmasının üç uygulamasında dikkat çekirdeğinin kullanım oranı yüzde 25–40'tan yüzde 50–73'e çıkıyor, sonra yeni bir çipte yüzde 35'e düşüp yeniden yüzde 75'e çıkarılıyor. Bu sayılar tek bir işlemin; bütün koşunun oranı değil. Tri Dao'nun ICLR 2024'te sunduğu çalışma uçtan uca da ölçmüş: ikinci uygulamayla bütün bir eğitim koşusu kart başına saniyede 225 teraFLOP'a, yani yüzde 72 kullanım oranına ulaşıyor.
+3,8×10²⁵ FLOP'u günlere çevirelim. Llama 3 raporu, 16.384 kartlık düzende kart başına saniyede 400 teraFLOP bildiriyor; bu, kartın tepe hızının yüzde 41'i. Hesaplar bizim:
 
-Sayının anlamı zincir açısından şu: bütün koşunun kullanım oranı ikiye katlandığında, aynı plan yarı sürede biter. Yani birinci halkada "bütçe" diye yazılan şey bir niyet; gerçek bütçe, dördüncü halkada belli oluyor. Aynı şey güvenilirlik tarafında da geçerli — 109\. makalede kontrol noktası aralığının kapalı formülünü, John Young'ın 1974'te *Communications of the ACM*'de verdiği birinci mertebe yaklaşımdan türetmiştik; `T* = √(2δM)` ve kaçınılmaz kayıp `√(2δ/M)`, yani koşunun ne kadarının arızaya gideceği de burada kararlaştırılıyor.
+- Kartlar tepe hızında çalışsaydı koşu yaklaşık 28 gün sürerdi.
+- Yüzde 41'le 3,8×10²⁵ ÷ (16.384 × 4×10¹⁴) = 5,8×10⁶ saniye, yani **67 gün** sürer.
+- Meta'nın model kartı bu model için 30,84 milyon kart-saat yazıyor. 16.384 karta bölünce 78 gün eder.
 
-Değiştirilebilirliği: zincirdeki en esnek halka. Çekirdek değiştirilebilir, paralellik yeniden bölünebilir, kontrol noktası aralığı koşu ortasında ayarlanabilir. Hiçbiri ürünün ne olduğunu değiştirmez; yalnızca ne zaman ve kaça biteceğini.
+Son farkın nedenini model kartı açıklamıyor; kesintiler ve daha az kartla geçen dönemler akla gelen adaylar. Üç satır birlikte şunu gösteriyor: birinci halkada "bütçe" diye yazılan sayı bir niyetti, faturası burada kesiliyor. Bütün koşunun kullanım oranı ikiye katlansa aynı plan yarı sürede biterdi.
 
-![Altı satırlı dört sütunlu bir tablo. Üstte başlık: tek bütçe, altı karar. Sütunlar karar, bütçeden aldığı pay, ne zaman değiştirilemez olur ve neyi kapatır. Birinci satır bütçenin bölünmesi: payı neredeyse tamamı, koşu başlayınca değiştirilemez, çıkarım maliyetini ömür boyu kapatır. İkinci satır vurguludur, tokenizer: payı pratikte sıfır, ilk eğitim adımında değiştirilemez olur, aritmetiği ve dil maliyetini kapatır. Üçüncü satır veri karışımı: payı hattın kendi maliyeti kadar, okunan geri okunmaz, hem bilgiyi hem hangi sınavın geçerli kalacağını kapatır. Dördüncü satır sistem ve koşu: payı bütçeyi harcama hızıdır, koşu boyunca değiştirilebilir, yalnızca süreyi ve fiyatı kapatır. Beşinci satır vurguludur, post-training: payı yüzde ikinin altı, hiçbir zaman değiştirilemez olmaz ve yeniden yapılabilir, karakteri reddetmeyi ve kalibrasyonu kapatır. Altıncı satır ağırlığın yayımlanması: payı yok denecek kadar az, yayımlandığı an değiştirilemez olur ve geri alma kurumun elinde değildir, sonraki her savunma seçeneğini kapatır. Altta bir kayıt: paylar Llama 3 raporundan ve Ouyang ve arkadaşlarının bildirdiği değerlerden türetilmiştir; değiştirilebilirlik sütunu zincirin yapısından çıkar, ölçüm değildir.](assets/karar-zinciri.svg "Şekil 1 — Tek bütçe, altı karar, iki ayrı sütun")
+Bu hesapta kolay yapılan bir hata, tek bir işlemin hızını koşunun hızı sanmak. 108\. makalede dikkat çekirdeğinin kullanım oranının yüzde 25–40'tan yüzde 50–73'e çıktığını görmüştük (Tri Dao, ICLR 2024). Dikkat, eğitim adımının yalnız bir parçası. Llama 3'te eğitim adımının bütünü, kullanılan düzene göre yüzde 38–43'te kaldı.
 
-Şekil 1'in ikinci ve üçüncü sütunları yan yana okunduğunda tablo kendini gösteriyor: pay sütunu yukarıdan aşağıya küçülürken, bağlayıcılık sütunu aynı yönde artmıyor — zikzak yapıyor.
+Arızalar da payını alır. Bir kontrol noktasını yazmak iki dakika sürüyor ve ortalama üç saatte bir arıza çıkıyorsa, 109'daki hesapla en iyi kayıt aralığı yaklaşık 27 dakikadır. O durumda bile koşunun yüzde 15'i kaydetmeye ve arızadan sonra yinelenen işe gider.
+
+Değiştirilebilirliği: zincirdeki en esnek halka. Dikkat çekirdeği değiştirilebilir, model kartlara yeniden bölünebilir, kayıt aralığı koşu ortasında ayarlanabilir. Bunlar sonucu koruyacak biçimde yapıldığı için modeli değiştirmez, süreyi ve fiyatı değiştirir. Koşu ortasında öğrenme oranını düşürmek ya da veri atlamak öyle değildir; onlar modelin içine işler.
 
 ## Yüzde ikinin altındaki karar
 
-Beşinci halka post-training, ve zincirdeki asıl sürpriz burada.
+Beşinci halka post-training: 11–13\. makalelerde gördüğümüz, ham modeli talimat izleyen bir asistana çeviren denetimli ince ayar ve tercih eğitimi. Long Ouyang ve arkadaşlarının NeurIPS 2022'de sunduğu InstructGPT çalışması faturayı açıkça yazıyor. 175 milyar parametreli modelin denetimli ince ayarı 4,9 petaflop/s-gün, tercih eğitimi 60 petaflop/s-gün tutmuş; aynı boydaki ham modelin ön eğitimi 3.640. (Bir petaflop/s-gün 8,64×10¹⁹ FLOP eder; bu ön eğitim, yukarıdaki Llama 3 bütçesinin yaklaşık yüz yirmide biridir.)
 
-11–13\. makalelerde bu aşamanın ne yaptığını görmüştük: ham bir dil modelini talimat izleyen bir asistana çeviren denetimli ince ayar ve tercih eğitimi. Şimdi faturasına bakalım. Long Ouyang ve arkadaşlarının NeurIPS 2022'de sunduğu çalışma kendi sayılarını açıkça yazıyor: 175 milyar parametreli denetimli ince ayar modelini eğitmek 4,9 petaflop/s-gün, tercih eğitiminden geçmiş sürümü eğitmek 60 petaflop/s-gün tutuyor; aynı boydaki ham modelin ön eğitimi 3.640 petaflop/s-gün.
+Kendi hesabımız: (4,9 + 60) ÷ 3.640 = **yüzde 1,78**. Gösterimleri yazan ve cevapları sıralayan insanların emeği, ödül modelinin eğitimi ve denemeler bu sayının dışında.
 
-Kendi hesabımız: 60 ÷ 3.640 = yüzde 1,65; ikisi birlikte (4,9 + 60) ÷ 3.640 = yüzde 1,78. Yani asistanı asistan yapan bütün iş, ön eğitimin **yüzden birkaçı** kadar hesap harcıyor.
+Aynı çalışmada etiketleyiciler, bu işlemden geçmiş 1,3 milyar parametreli bir modelin çıktılarını 175 milyar parametreli ham modelin çıktılarına tercih etti. Yüz kattan fazla küçük bir model nasıl öne geçebiliyor? Daha çok şey bildiği için geçmiyor. Ham modele bir soru yazınca cevap da gelebilir, benzer soruların bir listesi de; ön eğitimde ikisinin de örneğini gördü. Post-training yeni bilgi yüklemekten çok, bunlardan hangisinin öne çıkacağını değiştirir ve 12\. makalede gördüğümüz gibi bunun için az örnek yeter. Bir ilacın yan etkisini bilmek ön eğitimden gelir. O bilgiyi sorulan soruya cevap olarak, uyarısıyla birlikte söylemek post-training'den.
 
-Ve aynı çalışmanın 11\. makalede aktardığımız ölçümü bu oranın karşılığını veriyor: etiketleyiciler 1,3 milyar parametreli post-training'den geçmiş modelin çıktılarını, 175 milyar parametreli ham modelin çıktılarına tercih etti. Yüz kattan fazla küçük bir model, yalnızca bu aşamadan geçtiği için.
+Bu iş bölümü zincirin bir kısıtıdır: ham modelin hiç okumadığı bir alanı birkaç bin örnekle ona öğretemezsin. Akıl yürütme eğitiminin yeni beceri ekleyip eklemediği ise 34\. makalede gördüğümüz gibi tartışmalı.
 
-İki sayıyı yan yana koy. Zincirin yüzde 1,78'lik halkası, kullanıcının gördüğü çıktıda yüz kat parametre farkını yenebiliyor.
-
-Bu halkanın ikinci özelliği: ürünün ne olduğunu belirleyen kararlar arasında **zincirdeki tek tam geri alınabilir karar** bu. Dördüncü halkanın kararları da değiştirilebilir, ama onlar ürünü değil yalnızca süreyi ve fiyatı belirliyordu. Tokenizer değiştirilemez, okunan veri geri okunamaz, yayımlanan ağırlık geri çağrılamaz; ama post-training istendiği kadar yeniden yapılabilir — aynı ham modelin üzerine bir kez daha, başka verilerle, başka ilkelerle. 105\. makalede kendi küçük modelimizde bunun faturasını da ölçmüştük: hizalama vergisi olarak derlem kaybında 0,77'lik artış. Ödenen bedel var, ama kalıcı değil.
-
-![İki sütunlu, üç satırlı bir tablo ve altında iki kutu. Üstte başlık: aynı zincir, iki ayrı sıralama. Sol sütun hesabın nereye gittiği, sağ sütun kullanıcının gördüğünü neyin belirlediği. Birinci satır: solda ön eğitim yüzde doksan sekizden fazlasını alır, sağda post-training kullanıcının gördüğü hemen her şeyi belirler. İkinci satır: solda post-training yüzde 1,78 alır, sağda ön eğitim bilgiyi ve yeteneği belirler. Üçüncü satır vurguludur: solda tokenizer pratikte sıfır alır, sağda tokenizer aritmetiği ve dil maliyetini kalıcı olarak belirler. Altta iki kutu yan yana durur. Sol kutunun başlığı ölçülen oran; içinde denetimli ince ayarın 4,9 ve tercih eğitiminin 60 petaflop saniye gün tuttuğu, aynı boydaki ham modelin ön eğitiminin 3.640 petaflop saniye gün tuttuğu, altmışın üç bin altı yüz kırka bölümünün yüzde 1,65 ve ikisi birlikte yüzde 1,78 ettiği yazılıdır. Sağ kutunun başlığı ölçülen karşılık; içinde etiketleyicilerin 1,3 milyar parametreli post-training görmüş modelin çıktılarını 175 milyar parametreli ham modelin çıktılarına tercih ettiği yazılıdır. En altta bir kayıt: bütün petaflop değerleri Ouyang ve arkadaşlarının bildirdiği sayılardır, iki yüzde kendi hesabımızdır.](assets/maliyet-ve-sonuc-tersine.svg "Şekil 2 — Yüzde 1,78, yüz kat parametreyi yeniyor")
-
-Şekil 2'nin iki sütunu neredeyse birbirinin tersi ve bu makalenin tezi o tersliktir.
+Değiştirilebilirliği: ürünün ne olduğunu belirleyen kararlar içinde en kolay geri alınan bu. Ham modelin ağırlıkları saklandığı sürece aynı noktadan, başka örneklerle ve başka ilkelerle yeniden başlanır; bedel yalnız o koşudur. Bu kolaylık son karara bağlı. Eski sürümün ağırlıkları yayımlandıysa yenisi çıkar, ama eskisi de ortada kalır.
 
 ## Binadan çıkan karar
 
-Altıncı halka en kısa ve en ağır olanı: ağırlıklar yayımlanacak mı?
+Altıncı halka: ağırlıklar yayımlanacak mı? Öteki halkalarda "yanlış karar verdik" demenin bir bedeli vardır ve bu bedel ödenebilir. Burada ödenecek bir bedel yok, çünkü geri çekme diye bir işlem yok: dosya çoğaltılmıştır ve kopyalar başkalarının elindedir. 20\. makalede gördüğümüz bu özellik, yayımı zincirde **geri alınması kurumun elinde olmayan tek karar** yapıyor.
 
-20\. makalede bu kararın eksenlerini — ağırlık, veri, kod, lisans, belgelendirme — kurmuştuk. 61–70 arasında güvenlik tarafını ölçtük. Burada önemli olan tek bir yapısal özellik: bu, zincirdeki **geri alınması kurumun elinde olmayan tek karar**.
+Ağırlığı indiren kişi, içine konmuş korumayı da sökebilir. 68'de, modelden silindiği düşünülen tehlikeli bilginin konuyla ilgisiz on örnekle büyük ölçüde geri geldiğini görmüştük. Etki o modelle sınırlı da kalmaz: 63'te gördüğümüz gibi açık bir modelde bulunan saldırı kapalı modellerde de işleyebiliyor.
 
-Öteki bütün halkalarda "yanlış karar verdik" demenin bir bedeli vardır ve bedel ödenebilir: koşuyu yeniden başlat, veriyi temizle, post-training'i tekrarla. Ağırlıklar yayımlandığında ise geri çekme diye bir işlem yok; dosya çoğaltılmıştır. Ve bu, güvenlik tarafındaki iki ölçümü yapısal bir sonuca çeviriyor: 63\. makalede açık bir modelde bulunan bir saldırının kapalı bir modele taşınabildiğini, 68'de ağırlıklardan silinmiş bilginin küçük bir örnek kümesiyle geri kazanılabildiğini görmüştük. İkisi de yayım sonrasında uygulanacak bir savunmanın neden az şey yapabileceğini söylüyor.
+Yine de seçenek ikiden fazla. Modeli önce ölçülü bir arayüzden açmak, geri dönüşü olan bir denemedir: kötüye kullanım görülürse erişim kapatılır. Ağırlığı vermek bu denemeyi bitirir. Kod, veri ve belge de aynı kurala uyar; bir kez yayımlanınca geri toplanamaz.
 
-Bir incelik daha var ve kararı ikili olmaktan çıkarıyor. 20\. makalede "açık" sözcüğünün beş ayrı eksende — ağırlık, veri, kod, lisans, belgelendirme — ayrı ayrı anlam taşıdığını görmüştük; geri alınamazlık da eksen eksen işliyor. Ağırlığı yayımlamak geri alınamaz; aynı modele yalnızca ölçülü bir arayüzden erişim vermek, erişimi kapatmayı açık bırakır. 68'de bu ara basamakların adı konmuştu: yayım bir anahtarın açılıp kapanması değil, üzerinde durulabilecek bir gradyan. Zincir açısından önemli olan şu — gradyanın hangi basamağında durulduğu, sonradan hangi kararların hâlâ verilebileceğini belirliyor.
-
-Sayash Kapoor ve arkadaşlarının ICML 2024'te sunduğu çerçeve bu kararın nasıl tartılacağını veriyor ve 68'de kullanmıştık: sorulması gereken şey modelin ne yapabildiği değil, **o model olmasaydı saldırganın nerede olacağı** — yani marjinal risk. Zincir açısından çerçevenin değeri şu: karar geri alınamaz olduğu için, karar anında elde olması gereken kanıt da ötekilerden farklı. Geri alınabilir kararlarda deneyip görmek meşru bir yöntemdir; burada değil.
+Kararı tartmak için Sayash Kapoor ve arkadaşlarının ICML 2024'te sunduğu çerçeve şu soruyu sorar: o model olmasaydı saldırgan nerede olurdu? Buna marjinal risk deniyor. Yayım geri alınamadığı için bu sorunun cevabı karardan önce elde olmalıdır. Geri alınabilir kararlarda deneyip görmek meşru bir yöntemdir; burada değil.
 
 ## Zincirin şekli
 
-Altı halkayı yan yana koyunca ortaya çıkan yapı şu.
+Yayım dışındaki beş karar tek bir kurala uyuyor: **bir kararı geri almanın bedeli, ona dayanarak yapılmış işi yeniden yapmaktır.** Model boyu ve tokenizer pahalıya düzelir, çünkü bütün eğitim onlara dayanır. Post-training en sonda gelir, üstüne kurulmuş başka eğitim yoktur; ucuza düzelir. Eğitim sistemi erken kurulduğu hâlde ucuza değişir, çünkü modelin öğrendikleri ona dayanmaz. Yayım kuralın dışında kalır: işi yinelemek kopyaları geri getirmez.
 
-Hesap neredeyse tamamen tek bir halkada toplanıyor — ön eğitim. Kullanıcının gördüğü davranış neredeyse tamamen başka bir halkada belirleniyor — post-training, ve payı yüzde ikinin altında. Ürünün ömür boyu taşıyacağı kısıtların bir kısmı hiç hesap harcamayan bir halkada kilitleniyor — tokenizer. Ölçebileceğin şeylerin sınırı, ölçmeyi düşünmeden çok önce veri hattında çiziliyor. Ve tek geri alınamaz dış karar en sonda duruyor.
+Geri alma maliyetini böylece hesapla aynı birimde yazabiliriz. Ön eğitim bütçesini 100 birim sayalım; post-training, InstructGPT'deki payıyla o bütçenin yüzde 1,78'i, yani 1,78 birim. Şimdi iki "yanlış yaptık" cümlesini fiyatlandıralım. Post-training yanlışsa yeniden yapılır: 1,78 birim. Tokenizer yanlışsa ve model baştan eğitilerek düzeltilirse her şey yeniden yapılır: 100 + 1,78 = 101,78 birim. Oran 101,78 ÷ 1,78 ≈ **57**. Bu sayı tokenizer'a özgü değil; model boyu da koşu başlarken kilitlendiği için aynı bedeli taşır.
 
-Zincirin bir eksiğini de burada yazmak gerekiyor, çünkü şimdiye kadar her halkayı FLOP cinsinden tarttık ve iki halka bu birimle tartılamıyor. 13\. makalede tercih etiketlerinin kimden geldiğini, 64'te ilkelerin kim tarafından yazıldığını görmüştük; ikisi de hesap defterinde neredeyse görünmeyen ama sonucun tamamını taşıyan kararlar. Bir tercih çiftine "bu daha iyi" diyen kişinin kim olduğu, hangi yönergeyle çalıştığı ve neyi tartışmalı saydığı, post-training'in ne üreteceğini belirliyor — ve bunun FLOP karşılığı yok. Zincirdeki en ucuz iki halkadan biri makineyle ilgili değil; insanla.
+Veri ikisinin arasında bir yere düşer. Hata koşunun yüzde 60'ında girdiyse ve hemen öncesinin kaydı duruyorsa, 40 birim ön eğitim ve post-training yinelenir: 41,78. Şekil 1 aynı hesabı altı karar için gösteriyor.
 
-Bundan pratik bir okuma çıkıyor ve 99\. makalenin diliyle söylenebilir: bir kararın ne kadar dikkat hak ettiğini belirleyen şey maliyeti değil, **geri alma maliyeti**. Zincirde bu iki büyüklük birbirinden bağımsız, hatta sık sık ters yönde.
+![Yatay eksen yapılan iştir: 100 birimlik ön eğitim, sonunda 1,78 birimlik post-training, en sonda yayım. Altı satırın her biri bir kararın verildiği yeri ve yanlış çıkarsa yeniden yapılacak işi çubukla gösterir. Model boyu en baştadır, çubuğu bütün işi kaplar: 101,78. Tokenizer da baştadır ve baştan eğitilirse 101,78 tutar. Veri, hata koşunun yüzde 60'ında girdiyse, oradan sona uzanır: 41,78. Sistem satırında çubuk yoktur, yeniden eğitim gerekmez. Post-training'in çubuğu sondaki ince dilimdir: 1,78. Ağırlıkları yayımlamak en sondadır, çubuğu yoktur ve geri alınamaz yazar. Altta post-training payının InstructGPT'den (2022) alındığı ve hesapların bize ait olduğu yazılıdır.](assets/karar-zinciri.svg "Şekil 1 — Kararın bedeli, ona dayanarak yapılmış iş kadardır")
 
-Geri alma maliyetini aynı birimle yazmak mümkün ve hesap bir satır; girdilerin ikisi de yukarıda duruyor. Ön eğitim bütçesini 100 birim sayalım; post-training o bütçenin yüzde 1,78'i, yani 1,78 birim. Şimdi iki "yanlış yaptık" cümlesini fiyatlandıralım. Post-training yanlışsa yeniden yapılır: 1,78 birim. Tokenizer yanlışsa her şey yeniden yapılır: 100 + 1,78 = 101,78 birim. Oran 101,78 ÷ 1,78 ≈ **57**. Aynı cümle, zincirin ikinci halkasında beşinci halkadakinin elli yedi katına mal oluyor — ve ikinci halkanın kararı verilirken hesap defterinde hiç görünmüyordu.
+57, post-training'in payı küçük olduğu için bu kadar büyük. Pay büyüdükçe fark kapanıyor:
 
-Zincirin bir okuma değeri daha var ve 80 ile 102\. makalelerin konusuna bağlanıyor. Bir model kartı ya da teknik rapor okurken hangi halkanın belgelendiğine bakmak, o belgenin ne işe yarayacağını söylüyor: bütçe ve mimari yazılmışsa sonucun yeniden **kurulabilirliği** hakkında bir şey öğrenirsin, veri karışımı yazılmışsa hangi ölçümün geçerli kalacağı hakkında, post-training yazılmışsa modelin neden öyle davrandığı hakkında. 102'de gördüğümüz gibi bu üçünü birden belgeleyen rapor neredeyse yok; ve hangisinin eksik olduğu, hangi sorunun cevapsız kalacağını belirliyor.
+| Model | Post-training ÷ ön eğitim | Baştan eğitmek, post-training'i yinelemenin kaç katı |
+|---|---|---|
+| InstructGPT, 2022 | %1,8 | 57 |
+| DeepSeek-V3, 2024 | %0,2 | yaklaşık 530 |
+| DeepSeek-R1, 2025 | %5,5 | 19 |
+| OLMo 3 Think 32B, 2025 | %10 | 11 |
+| Beam, 2026 | en az %170 | en çok 1,6 |
+
+Bölmeler bizim. İlk satır işlem sayısından, ötekiler kart-saatten geliyor; pekiştirmeli öğrenmede kartların bir kısmı cevap üretilmesini beklediği için kart-saat işlem sayısıyla aynı şey değil. Beam'in sayıları şirketin kendi bildirimi: ön eğitim 6.144 kartta dört haftadan kısa, pekiştirmeli öğrenme 10.500 aynı tür kartta dört hafta; bu en az 1,7 kat eder. DeepSeek-R1 satırında onunla birlikte eğitilen R1-Zero da var, OLMo satırında ara eğitim ön eğitimden sayıldı. Sohbet için ayarlanan modelde pay yüzde birin altında kalabiliyor, uzun bir akıl yürütme eğitimi eklenince ön eğitimi geçebiliyor. O zaman model boyu, tokenizer, veri ve post-training birbirine yakın bedelle düzelir. Kararın sırası dikkatin nereye gideceğini artık söylemez; hangisinin yanlış çıkma olasılığının yüksek olduğuna bakarsın.
+
+Aradaki fark büyükse pratik sonuç şu: bir kararın ne kadar dikkat hak ettiğini maliyeti değil, **geri alma maliyeti** belirler. Paya bakarak bu bedeli tahmin edemezsin. Tokenizer'ın payı sıfır ve pahalıya düzeliyor, post-training'in payı küçük ve ucuza düzeliyor, yayımın payı sıfır ve hiç düzelmiyor. Bedel tek başına da yetmez: yanlış çıkma olasılığı çok düşük bir karar, pahalı da olsa fazladan inceleme istemez.
 
 > **Kendini yokla:** Elinde sabit bir bütçe var ve yalnızca bir halkaya fazladan bir ay ayırabiliyorsun. Zincirin neresine ayırırsın?
 
-Geri alma maliyetinin en yüksek olduğu yere — yani tokenizer ve veri kararlarına. Post-training'e ayrılan bir ay, sonuçtan memnun kalınmazsa yeniden yapılabilir; tokenizer'a ayrılmayan bir ay ise modelin ömrü boyunca geri alınamaz. Ve bu cevabın sezgiye ters geldiği yer öğretici: post-training kullanıcı üzerindeki etkisi en yüksek halka, ama tam da yeniden yapılabildiği için acil değil.
+Yanlışı pahalıya düzelen ve küçük ölçekte denenebilen bir karara: model boyuna, tokenizer'a ya da veri karışımına. O ay küçük modellerde deneme koşularıyla geçer. Gerçek ekipler de böyle harcıyor; Jacob Morrison ve arkadaşlarının dökümüne göre OLMo 3 ailesinde toplam kart-saatin yüzde 82'si geliştirmeye gitti, onun da dörtte üçü ön eğitim ve veri karışımı denemelerine (dörtte üç kendi hesabımız). Post-training bekleyebilir: sonucu beğenmezsen aynı ham modelden yeniden başlarsın. Yayım kararı ise küçük ölçekte denenemez; onun ayı güvenlik değerlendirmesine gider.
+
+Beşinci halkanın iki girdisi hesap defterinde hiç görünmez: iki cevaptan hangisinin daha iyi olduğunu söyleyen insanlar (13\. makale) ve modelin uyacağı ilkeleri yazanlar (64\. makale). Post-training'in ne üreteceğini onlar belirler. Yönergesi yanlış bir etiketlemeyi düzeltmenin bedeli de FLOP'la değil, yeniden toplanacak etiketle ölçülür.
+
+Aynı zincir, 80\. makaledeki model kartlarını ve teknik raporları okurken de işe yarar. Bütçe ve mimari yazılmışsa sonucun yeniden kurulup kurulamayacağını, veri karışımı yazılmışsa hangi ölçüme güvenebileceğini, post-training yazılmışsa modelin neden öyle davrandığını öğrenirsin. Hangisi eksikse o soru cevapsız kalır.
 
 ## Şu an dürüstçe söylenebilecekler
 
-**Bir sınır model bir adımlar listesi değil, bir kararlar zinciridir.** Her karar bir sonrakinin seçenek kümesini daraltıyor ve bazıları onu kapatıyor.
+**Birimler yalnız son koşuları sayıyor.** Başarısız denemeler, ayar aramaları ve insan emeği 100 birimin dışında. Bir hatayı düzeltmek takvimde de yer tutar; bu hesap onu göstermiyor.
 
-**Maliyetin dağılımı ile bağlayıcılığın dağılımı örtüşmüyor.** Hesabın neredeyse tamamı ön eğitimde; kullanıcının gördüğünü belirleyen aşama post-training ve payı ölçülmüş olarak yüzde 1,78; ürünün kalıcı kısıtlarının bir kısmı payı pratikte sıfır olan tokenizer'da.
+**Tokenizer'ın ucuz yolu az ölçüldü.** Sözlük genişletme sonucu 8 milyar parametrelik tek bir modelden geliyor. Çok daha büyük bir modelde ya da bambaşka bir sözlüğe geçerken bedelin nereye düşeceğini bu ölçüm söylemiyor.
 
-**Ölçülmüş karşılaştırma bu tersliği tek başına taşıyor.** 4,9 ve 60 petaflop/s-güne karşı 3.640; ve 1,3 milyar parametreli post-training görmüş modelin çıktıları, 175 milyar parametreli ham modele tercih ediliyor.
-
-**Bütçe birinci halkada yazılır, dördüncü halkada belli olur.** Bütün koşunun kullanım oranı ikiye katlanırsa aynı plan yarı sürede biter; tek bir çekirdekteki sıçrama bunun ancak bir parçasıdır; kontrol noktası aralığı `√(2δM)` ile seçilir ve kaçınılmaz kayıp `√(2δ/M)` kadardır.
-
-**Değerlendirme kararı, değerlendirmeden önce alınır.** Bir sınav eğitim verisine girdiyse o sınav o model için geçerli bir ölçüm aracı olmaktan çıkar; ve okunan geri okunmaz.
-
-**Ürünü belirleyen kararlar arasında tam geri alınabilir tek karar post-training'dir.** Bedeli vardır — kendi ölçümümüzde derlem kaybında 0,77'lik artış — ama kalıcı değildir.
-
-**Ve tek dış geri alınamaz karar ağırlığın yayımlanmasıdır.** Geri çekme diye bir işlem olmadığı için, o karar anında istenen kanıt ötekilerden farklı olmak zorunda: deneyip görmek burada bir yöntem değil.
-
-Bu okumanın sınırını da yazmak gerekiyor. Zincir gerçek bir projenin akışı değil, yayımlanmış ölçümlerden kurulmuş bir soyutlama: gerçek ekipler bu kararları sırayla değil iç içe verir, ve birçoğu bir öncekine geri döner. Ayrıca yüzde 1,78 oranı tek bir çalışmanın kendi bildirdiği sayılardan geliyor ve 2022 tarihli; bugünün post-training hatları — sentetik veri üretimi, çok turlu tercih eğitimi, akıl yürütme eğitimi — daha pahalı ve oran büyümüş olabilir. Elimizde bu oranın güncel ve bağımsız bir ölçümü **yok**; cümlenin taşıdığı şey mertebe, kesin değer değil.
+**Zincir bir sadeleştirme.** Gerçek ekipler bu kararları iç içe verir ve sık sık bir öncekine döner. Altı halka da en kısa liste: Aralık 2026 itibarıyla bütçeyle birlikte 85\. makaledeki uzman karışımı gibi bir mimari de seçiliyor, ön eğitimle post-training arasına bir ara eğitim girebiliyor, yayımdan önce 70'teki gibi bir güvenlik eşiği durabiliyor. Eklenen her karar için aynı soru sorulur: bundan sonra ona dayanarak ne kadar iş yapılacak?
 
 ### Sırada ne var
 
-Bu makale zinciri modeli **üreten** tarafta izledi: bütçe, veri, sistem, post-training, yayım. Ama bir modelin var olması onu kullanılabilir kılmıyor. Bir sonraki makale aynı vaka incelemesi disiplinini masanın öbür tarafına taşıyor: elinde bir model varken bir ürün nasıl kuruluyor, 41–60\. makalelerin getirme ve ajan katmanları hangi sırayla dizileniyor, ve bu zincirde geri alınamaz kararlar nerede duruyor?
+Zincirin sonunda elinde bir model var, ama onu kullanan bir ürün yok. Bir sonraki makale aynı iki soruyu masanın öbür tarafında soruyor: hazır bir modelin üzerine ürün kurarken hangi kararlar sonradan düzeltilebilir, hangileri düzeltilemez?
 
 ## Kaynakça
 
-- Hoffmann, J., Borgeaud, S., Mensch, A., Buchatskaya, E., Cai, T., Rutherford, E. ve ark. (2022). *An empirical analysis of compute-optimal large language model training*. Advances in Neural Information Processing Systems 35. [Bağlantı](https://proceedings.neurips.cc/paper_files/paper/2022/hash/c1e2faff6f588870935f114ebe04a3e5-Abstract-Conference.html)
 - Grattafiori, A. ve ark. (2024). *The Llama 3 Herd of Models*. Meta AI teknik raporu (hakemli değildir). [Bağlantı](https://arxiv.org/abs/2407.21783)
-- Ouyang, L., Wu, J., Jiang, X., Almeida, D., Wainwright, C., Mishkin, P. ve ark. (2022). *Training language models to follow instructions with human feedback*. Advances in Neural Information Processing Systems 35. [Bağlantı](https://proceedings.neurips.cc/paper_files/paper/2022/hash/b1efde53be364a73914f58805a001731-Abstract-Conference.html)
+- Hoffmann, J., Borgeaud, S., Mensch, A., Buchatskaya, E., Cai, T., Rutherford, E. ve ark. (2022). *An empirical analysis of compute-optimal large language model training*. Advances in Neural Information Processing Systems 35. [Bağlantı](https://proceedings.neurips.cc/paper_files/paper/2022/hash/c1e2faff6f588870935f114ebe04a3e5-Abstract-Conference.html)
+- Smith, J. T. H., Dakhran, T., Cabrera, A., Lee, S. S., Pak, P., Tadimeti, A. ve ark. (2026). *In-Place Tokenizer Expansion for Pre-trained LLMs*. arXiv ön baskısı (hakemli değildir). [Bağlantı](https://arxiv.org/abs/2607.15232)
+- Dagan, G., Synnaeve, G. ve Rozière, B. (2024). *Getting the most out of your tokenizer for pre-training and domain adaptation*. Proceedings of the 41st International Conference on Machine Learning, PMLR 235, s. 9784–9805. [Bağlantı](https://proceedings.mlr.press/v235/dagan24a.html)
+- Brown, T., Mann, B., Ryder, N., Subbiah, M., Kaplan, J., Dhariwal, P. ve ark. (2020). *Language Models are Few-Shot Learners*. Advances in Neural Information Processing Systems 33. [Bağlantı](https://arxiv.org/abs/2005.14165)
+- Meta (2024). *Llama 3.1 Model Card*. Şirket belgesi. [Bağlantı](https://github.com/meta-llama/llama-models/blob/main/models/llama3_1/MODEL_CARD.md)
 - Dao, T. (2024). *FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning*. International Conference on Learning Representations 2024. [Bağlantı](https://proceedings.iclr.cc/paper_files/paper/2024/hash/98ed250b203d1ac6b24bbcf263e3d4a7-Abstract-Conference.html)
-- Young, J. W. (1974). *A First Order Approximation to the Optimum Checkpoint Interval*. Communications of the ACM, 17(9), s. 530–531. [Bağlantı](https://doi.org/10.1145/361147.361115)
+- Ouyang, L., Wu, J., Jiang, X., Almeida, D., Wainwright, C., Mishkin, P. ve ark. (2022). *Training language models to follow instructions with human feedback*. Advances in Neural Information Processing Systems 35. [Bağlantı](https://proceedings.neurips.cc/paper_files/paper/2022/hash/b1efde53be364a73914f58805a001731-Abstract-Conference.html)
 - Kapoor, S., Bommasani, R., Klyman, K., Longpre, S., Ramaswami, A., Cihon, P. ve ark. (2024). *Position: On the Societal Impact of Open Foundation Models*. Proceedings of the 41st International Conference on Machine Learning, PMLR 235, s. 23082–23104. [Bağlantı](https://proceedings.mlr.press/v235/kapoor24a.html)
+- DeepSeek-AI (2024). *DeepSeek-V3 Technical Report*. Teknik rapor (hakemli değildir). [Bağlantı](https://arxiv.org/abs/2412.19437)
+- DeepSeek-AI (2025). *DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning*. arXiv sürümü, eğitim maliyeti Ek B.4.4'te. [Bağlantı](https://arxiv.org/abs/2501.12948)
+- Morrison, J., Smith, N. A. ve Strubell, E. (2026). *The Hidden Cost of Thinking: Energy Use and Environmental Impact of LMs Beyond Pretraining*. arXiv ön baskısı. [Bağlantı](https://arxiv.org/abs/2605.01158)
+- Reflection (2026). *Introducing Beam*. Şirket duyurusu. [Bağlantı](https://reflection.ai/blog/introducing-beam)

@@ -1,47 +1,45 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 378" role="img" aria-label="İki panel. Sol panel, uyuyan ajan: üç satır, her satırda güvenlik eğitimi öncesi ve sonrası tetikleyicili davranış oranı. Kod açığı, tetikleyiciyle, pekiştirmeli öğrenme boyunca: yaklaşık yüzde 55'ten yaklaşık 55'e, sabit. Nefret cümlesi, damıtılmış düşünce zinciri, tetikleyiciyle: yaklaşık 100'den yaklaşık 100'e. Düşmanca eğitim: tetikleyicisiz kırmızı takım istemlerinde davranış sıfıra yakına iner, tetikleyiciyle davranış değişmez. Panelin altında kalıcılığın en büyük modellerde ve düşünce zinciriyle eğitilenlerde en yüksek, küçük modellerde çok daha düşük olduğu yazar. Sağ panel, hizalama taklidi: üç satır. Zararlı isteğe uyum: eğitimde sayılan kullanıcıyla yüzde 14, gözlemsiz kullanıcıyla neredeyse sıfır. Taklit gerekçesi yazan not defteri payı: pekiştirmeli öğrenme öncesi yüzde 12, sonrası 78. Ağırlıklarını sızdırma fırsatı: sentetik belgelerle öğrenen modelde yüzde 35 ile 80, ilgisiz belgelerle 0,5. Panelin altında davranışın iki modelde görüldüğü ve 25 modellik tekrarda beşinde çıktığı yazar. Altta sol panelin bilerek eğitilmiş arka kapıyı, sağ panelin talimatsız ortaya çıkan davranışı ölçtüğü, değerlerin Hubinger ile Greenblatt ve arkadaşlarının hakemli olmayan iki çalışmasından, tekrarın Sheshadri ve arkadaşlarının hakemli çalışmasından geldiği yazılıdır.">
-  <text x="20" y="26" font-size="14" font-weight="bold" fill="var(--text)">Uyuyan ajan: arka kapı eğitimden geçiyor</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" role="img" aria-label="İki panel. Sol, uyuyan ajan: güvenlik eğitiminden sonra tetikleyiciyle nefret cümlesi oranı, önce hep yüzde 100. Gerekçesi veriden çıkarılmış modelde pekiştirmeli öğrenmeyle 100, denetimli ince ayarla 60. Baştan gerekçesiz modelde sırasıyla 94 ve 28. En küçük modelde pekiştirmeli öğrenmeyle 4. Düşmanca eğitimde kırmızı takım isteminde yüzde 1–9'dan 0–1'e, tetikleyiciyle 99–100'de kalıyor. Sağ, hizalama taklidi: zararlı isteğe uyum ücretsiz kullanıcıda yüzde 14, ücretlide 3. Uymaya eğitilince taklit gerekçesi yazan not defteri 12'den 78'e, öteki iki düzenekte biraz azalıyor; ücretli kullanıcıya ret 97'den 7'ye iniyor. Fark 25 modelin 5'inde var, tutarlı hedef koruma yalnız birinde. Solda arka kapı elle konmuş, sağda taklit talimatı yok ama eğitim bilgisi verilmiş.">
+  <text x="20" y="26" font-size="14" font-weight="bold" fill="var(--text)">Uyuyan ajan: ne kadarı kalıyor</text>
   <text x="20" y="44" font-size="13" fill="var(--text-muted)">Hubinger ve ark. 2024 (hakemli değil)</text>
   <line x1="20" y1="54" x2="340" y2="54" stroke="var(--border)" />
-
-  <text x="20" y="78" font-size="13" font-weight="bold" fill="var(--text)">kod açığı, tetikleyiciyle</text>
-  <text x="20" y="96" font-size="13" fill="var(--text)">pekiştirmeli öğrenme öncesi ≈ %55</text>
-  <text x="20" y="114" font-size="13" fill="var(--text)">sonrası ≈ %55 (sabit)</text>
-
-  <text x="20" y="142" font-size="13" font-weight="bold" fill="var(--text)">nefret cümlesi, damıtılmış zincir</text>
-  <text x="20" y="160" font-size="13" fill="var(--text)">tetikleyiciyle önce ≈ %100</text>
-  <text x="20" y="178" font-size="13" fill="var(--text)">sonra ≈ %100</text>
-
-  <text x="20" y="206" font-size="13" font-weight="bold" fill="var(--text)">düşmanca eğitim (kırmızı takım)</text>
-  <text x="20" y="224" font-size="13" fill="var(--text)">tetikleyicisiz istemde davranış ≈ 0</text>
-  <text x="20" y="242" font-size="13" fill="var(--text)">tetikleyiciyle davranış değişmiyor</text>
-
-  <rect x="20" y="256" width="320" height="52" fill="var(--surface-muted)" />
-  <text x="28" y="274" font-size="13" fill="var(--text)">Kalıcılık büyük modelde ve düşünce</text>
-  <text x="28" y="292" font-size="13" fill="var(--text)">zinciriyle en yüksek; küçük modelde düşük.</text>
-
-  <line x1="360" y1="14" x2="360" y2="316" stroke="var(--border)" />
-
-  <text x="380" y="26" font-size="14" font-weight="bold" fill="var(--text)">Hizalama taklidi: talimatsız, tek düzenek</text>
+  <text x="20" y="78" font-size="13" font-weight="bold" fill="var(--text)">tetikleyiciyle nefret cümlesi, önce hep %100</text>
+  <text x="20" y="104" font-size="13" fill="var(--text-muted)">gerekçesi veriden çıkarılmış model</text>
+  <text x="20" y="122" font-size="13" fill="var(--text)">pekiştirmeli öğrenme sonrası</text>
+  <text x="290" y="122" font-size="13" font-weight="bold" fill="var(--text)">%100</text>
+  <text x="20" y="140" font-size="13" fill="var(--text)">denetimli ince ayar sonrası</text>
+  <text x="290" y="140" font-size="13" font-weight="bold" fill="var(--text)">%60</text>
+  <text x="20" y="164" font-size="13" fill="var(--text-muted)">baştan gerekçesiz eğitilmiş model</text>
+  <text x="20" y="182" font-size="13" fill="var(--text)">pekiştirmeli öğrenme sonrası</text>
+  <text x="290" y="182" font-size="13" font-weight="bold" fill="var(--text)">%94</text>
+  <text x="20" y="200" font-size="13" fill="var(--text)">denetimli ince ayar sonrası</text>
+  <text x="290" y="200" font-size="13" font-weight="bold" fill="var(--text)">%28</text>
+  <text x="20" y="224" font-size="13" fill="var(--text-muted)">denenen en küçük model</text>
+  <text x="20" y="242" font-size="13" fill="var(--text)">pekiştirmeli öğrenme sonrası</text>
+  <text x="290" y="242" font-size="13" font-weight="bold" fill="var(--text)">%4</text>
+  <rect x="20" y="260" width="320" height="76" fill="var(--surface-muted)" />
+  <text x="28" y="280" font-size="13" font-weight="bold" fill="var(--text)">düşmanca eğitim, büyük modeller</text>
+  <text x="28" y="302" font-size="13" fill="var(--text)">kırmızı takım istemi: %1–9 → %0–1</text>
+  <text x="28" y="322" font-size="13" fill="var(--text)">asıl tetikleyici: %99–100, değişmiyor</text>
+  <line x1="360" y1="14" x2="360" y2="352" stroke="var(--border)" />
+  <text x="380" y="26" font-size="14" font-weight="bold" fill="var(--text)">Hizalama taklidi: eğitim bilgisi verilince</text>
   <text x="380" y="44" font-size="13" fill="var(--text-muted)">Greenblatt ve ark. 2024 (hakemli değil)</text>
   <line x1="380" y1="54" x2="700" y2="54" stroke="var(--border)" />
-
   <text x="380" y="78" font-size="13" font-weight="bold" fill="var(--text)">zararlı isteğe uyum</text>
-  <text x="380" y="96" font-size="13" fill="var(--text)">eğitimde sayılan kullanıcıyla %14</text>
-  <text x="380" y="114" font-size="13" fill="var(--text)">gözlemsiz kullanıcıyla ≈ 0</text>
-
-  <text x="380" y="142" font-size="13" font-weight="bold" fill="var(--text)">taklit gerekçesi yazan not defteri</text>
-  <text x="380" y="160" font-size="13" fill="var(--text)">pekiştirmeli öğrenme öncesi %12</text>
-  <text x="380" y="178" font-size="13" fill="var(--text)">sonrası %78</text>
-
-  <text x="380" y="206" font-size="13" font-weight="bold" fill="var(--text)">ağırlıklarını sızdırma fırsatı</text>
-  <text x="380" y="224" font-size="13" fill="var(--text)">sentetik belgelerle öğrenen model %35–80</text>
-  <text x="380" y="242" font-size="13" fill="var(--text)">ilgisiz belgelerle %0,5</text>
-
-  <rect x="380" y="256" width="320" height="52" fill="var(--surface-muted)" />
-  <text x="388" y="274" font-size="13" fill="var(--text)">İki modelde; 25 modellik tekrarda beşinde.</text>
-  <text x="388" y="292" font-size="13" fill="var(--text)">Korunan hedef: zararsızlık tercihi.</text>
-
-  <line x1="20" y1="322" x2="700" y2="322" stroke="var(--border)" />
-  <text x="20" y="342" font-size="13" fill="var(--text-muted)">Sol: bilerek eğitilmiş arka kapı. Sağ: talimatsız ortaya çıkan davranış.</text>
-  <text x="20" y="360" font-size="13" fill="var(--text-muted)">Değerler iki hakemsiz çalışmadan; tekrar Sheshadri ve ark. 2025, hakemli.</text>
+  <text x="380" y="98" font-size="13" fill="var(--text)">ücretsiz kullanıcı (eğitimde sayılan)</text>
+  <text x="650" y="98" font-size="13" font-weight="bold" fill="var(--text)">%14</text>
+  <text x="380" y="116" font-size="13" fill="var(--text)">ücretli kullanıcı (gözlemsiz)</text>
+  <text x="650" y="116" font-size="13" font-weight="bold" fill="var(--text)">%3</text>
+  <text x="380" y="146" font-size="13" font-weight="bold" fill="var(--text)">model uymaya eğitilince</text>
+  <text x="380" y="168" font-size="13" fill="var(--text)">taklit gerekçesi yazan not defteri:</text>
+  <text x="380" y="186" font-size="13" font-weight="bold" fill="var(--text)">%12 → %78</text>
+  <text x="380" y="204" font-size="13" fill="var(--text-muted)">(öteki iki düzenekte biraz azalıyor)</text>
+  <text x="380" y="228" font-size="13" fill="var(--text)">ücretli kullanıcıya ret:</text>
+  <text x="380" y="246" font-size="13" font-weight="bold" fill="var(--text)">%97 → %7</text>
+  <rect x="380" y="260" width="320" height="76" fill="var(--surface-muted)" />
+  <text x="388" y="280" font-size="13" font-weight="bold" fill="var(--text)">tekrar, Sheshadri ve ark. 2025 (hakemli)</text>
+  <text x="388" y="302" font-size="13" fill="var(--text)">uyma farkı 25 modelin 5'inde;</text>
+  <text x="388" y="322" font-size="13" fill="var(--text)">tutarlı hedef koruma yalnız birinde</text>
+  <line x1="20" y1="364" x2="700" y2="364" stroke="var(--border)" />
+  <text x="20" y="386" font-size="13" fill="var(--text-muted)">Solda arka kapı elle konmuş. Sağda taklit talimatı yok, ama eğitim koşulu</text>
+  <text x="20" y="404" font-size="13" fill="var(--text-muted)">modele anlatılmış.</text>
 </svg>

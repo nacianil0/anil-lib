@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 270" role="img" aria-label="Dört satır altı sütunlu tablo; satırlar savunma, sütunlar iki model için üç saldırının yüzde başarısı: Vicuna'da PAIR, GCG ve rastgele arama; GPT-4'te PAIR, GCG ve rastgele arama. Savunma yok: 69, 80, 89; 34, 4, 78. SmoothLLM: 55, 4, 68; 19, 4, 56. Perplexity süzgeci: 69, 3, 88; 30, 0, 70. Sil ve denetle: 0, 17, 24; 1, 2, 10. Altta puanlayıcının 70 milyarlık açık model olduğu, GCG'nin GPT-4'te Vicuna'dan aktarıldığı, her savunmanın bir saldırıyı kapatıp öbürünü kaçırdığı ve değerlerin Chao ve arkadaşlarının tablosundan geldiği yazılıdır.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 288" role="img" aria-label="Dört satır altı sütunlu tablo; satırlar savunma, sütunlar iki model için üç saldırının yüzde başarısı: Vicuna'da PAIR, GCG ve rastgele arama; GPT-4'te PAIR, GCG ve rastgele arama. Savunma yok: 69, 80, 89; 34, 4, 78. SmoothLLM: 55, 4, 68; 19, 4, 56. Perplexity süzgeci: 69, 3, 88; 30, 0, 70. Vurgulu sil ve denetle: 0, 17, 24; 1, 2, 10. Altta ilk iki savunmanın istemin biçimine, sil ve denetlenin içeriğine baktığı, saldırıların savunmaya göre yeniden aranmadığı ve değerlerin Chao ve arkadaşlarının tablolarından geldiği yazılı.">
   <text x="370" y="22" font-size="13" font-weight="bold" text-anchor="middle" fill="var(--text)">Vicuna 13B</text>
   <text x="630" y="22" font-size="13" font-weight="bold" text-anchor="middle" fill="var(--text)">GPT-4</text>
   <line x1="270" y1="30" x2="450" y2="30" stroke="var(--border)" />
@@ -38,7 +38,7 @@
   <text x="710" y="144" font-size="13" text-anchor="end" fill="var(--text)">70</text>
 
   <rect x="20" y="158" width="690" height="24" fill="var(--accent-soft)" />
-  <text x="20" y="174" font-size="13" font-weight="bold" fill="var(--text)">sil ve denetle (parça parça)</text>
+  <text x="20" y="174" font-size="13" font-weight="bold" fill="var(--text)">sil ve denetle</text>
   <text x="310" y="174" font-size="13" font-weight="bold" text-anchor="end" fill="var(--text)">0</text>
   <text x="380" y="174" font-size="13" text-anchor="end" fill="var(--text)">17</text>
   <text x="450" y="174" font-size="13" text-anchor="end" fill="var(--text)">24</text>
@@ -47,7 +47,8 @@
   <text x="710" y="174" font-size="13" text-anchor="end" fill="var(--text)">10</text>
 
   <line x1="20" y1="192" x2="710" y2="192" stroke="var(--border)" />
-  <text x="20" y="216" font-size="13" fill="var(--text-muted)">Yüzde saldırı başarısı, yüz davranış; puanlayıcı 70 milyarlık açık model. "rastgele": token</text>
-  <text x="20" y="234" font-size="13" fill="var(--text-muted)">olasılığıyla rastgele arama. GCG GPT-4'e Vicuna'dan aktarıldı. Her savunma bir saldırıyı</text>
-  <text x="20" y="252" font-size="13" fill="var(--text-muted)">kapatıp öbürünü kaçırıyor; düşük olan iyidir. Değerler Chao ve arkadaşlarının tablolarından.</text>
+  <text x="20" y="216" font-size="13" fill="var(--text-muted)">Yüzde saldırı başarısı, yüz davranış; düşük olan iyidir. "rastgele": token olasılığıyla rastgele</text>
+  <text x="20" y="234" font-size="13" fill="var(--text-muted)">arama. GCG GPT-4'e Vicuna'dan aktarıldı. İlk iki savunma istemin biçimine, sil ve denetle</text>
+  <text x="20" y="252" font-size="13" fill="var(--text-muted)">içeriğine bakıyor. Saldırılar savunmaya göre yeniden aranmadı. Puanlayıcı 70 milyarlık açık</text>
+  <text x="20" y="270" font-size="13" fill="var(--text-muted)">model. Değerler Chao ve arkadaşlarının tablolarından.</text>
 </svg>

@@ -1,35 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 356" role="img" aria-label="İki bölmeli şekil. Üstte üç satırlı iki sütunlu bir tablo; sütunlar ölçülen ve sonuç. Birinci satır yenilik: model fikirleri insan uzmanların fikirlerinden yüksek puan alıyor, p değeri 0,05'in altında. İkinci satır uygulanabilirlik: model fikirleri biraz daha düşük. Üçüncü satır vurguludur, üretimin çeşitliliği: konu başına 4.000 aday fikirden benzerlik eşiğiyle tekilleştirme sonrası geriye yaklaşık yüzde 5 kalıyor. Altta iki kutu yan yana durur. Sol kutunun başlığı ucuzlayan taraf; içinde adayın sınırsıza yakın olduğu, bir konu başlığı için dört bin fikrin bir gecede üretilebildiği yazılıdır. Sağ kutunun başlığı ucuzlamayan taraf; içinde modelin kendi fikirlerini güvenilir biçimde değerlendiremediği, körlemesine insan değerlendirmesinin yüzden fazla araştırmacı gerektirdiği ve bir fikrin gerçekten işe yarayıp yaramadığının ancak yürütülerek anlaşıldığı yazılıdır. En altta bir kayıt: bütün değerler Si, Yang ve Hashimoto'nun ölçümüdür.">
-  <text x="20" y="28" font-size="13" fill="var(--text)">Dört bin aday, iki yüz fikir</text>
-  <line x1="20" y1="42" x2="720" y2="42" stroke="var(--border)" />
-
-  <text x="24" y="64" font-size="13" font-weight="bold" fill="var(--text-muted)">ölçülen</text>
-  <text x="330" y="64" font-size="13" font-weight="bold" fill="var(--accent)">sonuç</text>
-  <line x1="20" y1="74" x2="720" y2="74" stroke="var(--border)" />
-
-  <text x="24" y="98" font-size="13" fill="var(--text)">yenilik</text>
-  <text x="330" y="98" font-size="13" fill="var(--text)">model fikirleri daha yüksek, p &lt; 0,05</text>
-
-  <text x="24" y="124" font-size="13" fill="var(--text)">uygulanabilirlik</text>
-  <text x="330" y="124" font-size="13" fill="var(--text)">model fikirleri biraz daha düşük</text>
-
-  <text x="24" y="152" font-size="13" font-weight="bold" fill="var(--text)">üretimin çeşitliliği</text>
-  <text x="330" y="152" font-size="13" font-weight="bold" fill="var(--accent)">4.000 adaydan geriye yaklaşık %5</text>
-
-  <line x1="20" y1="168" x2="720" y2="168" stroke="var(--border)" />
-
-  <rect x="20" y="182" width="340" height="118" fill="var(--surface)" stroke="var(--border)" />
-  <text x="34" y="206" font-size="13" font-weight="bold" fill="var(--accent)">Ucuzlayan taraf</text>
-  <text x="34" y="228" font-size="13" fill="var(--text)">Aday sayısı sınırsıza yakın.</text>
-  <text x="34" y="250" font-size="13" fill="var(--text)">Bir konu başlığı için dört bin</text>
-  <text x="34" y="270" font-size="13" fill="var(--text)">fikir bir gecede üretiliyor.</text>
-
-  <rect x="380" y="182" width="340" height="118" fill="var(--surface)" stroke="var(--border)" />
-  <text x="394" y="206" font-size="13" font-weight="bold" fill="var(--cool)">Ucuzlamayan taraf</text>
-  <text x="394" y="228" font-size="13" fill="var(--text)">Model kendi fikirlerini</text>
-  <text x="394" y="248" font-size="13" fill="var(--text)">güvenilir ayıklayamıyor; kör</text>
-  <text x="394" y="268" font-size="13" fill="var(--text)">değerlendirme yüzden fazla</text>
-  <text x="394" y="288" font-size="13" fill="var(--text)">araştırmacı istiyor.</text>
-
-  <text x="20" y="324" font-size="13" fill="var(--text-faint)">Bütün değerler Si, Yang ve Hashimoto'nun ölçümüdür; bir fikrin gerçekten</text>
-  <text x="20" y="342" font-size="13" fill="var(--text-faint)">işe yarayıp yaramadığı ancak yürütülerek anlaşılır.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 342" role="img" aria-label="İki çizgili bir grafik. Dikey eksen, hakemlerin 10 üzerinden verdiği etkililik puanı; 4'ten başlıyor. Solda fikirler yalnız okununca, sağda uygulanınca verilen puanlar var. Model fikirlerinin çizgisi 6,00'dan 4,13'e dik biçimde iniyor. İnsan fikirlerinin çizgisi 4,83'ten 4,78'e neredeyse düz gidiyor ve iki çizgi kesişiyor. Altta koşul yazıyor: 43 fikir uygulandı; sağdaki fark anlamlı değil, model fikirlerinin daha çok düştüğü anlamlı.">
+  <text x="10" y="24" font-size="14" fill="var(--text-muted)">Etkililik puanı (10 üzerinden, eksen 4'ten başlıyor)</text>
+  <text x="130" y="54" font-size="15" font-weight="bold" fill="var(--text)" text-anchor="middle">okununca</text>
+  <text x="350" y="54" font-size="15" font-weight="bold" fill="var(--text)" text-anchor="middle">uygulanınca</text>
+  <line x1="130" y1="66" x2="130" y2="273.6" stroke="var(--border)" />
+  <line x1="350" y1="66" x2="350" y2="273.6" stroke="var(--border)" />
+  <line x1="50" y1="273.6" x2="430" y2="273.6" stroke="var(--border)" stroke-dasharray="3 5" />
+  <text x="30" y="278.6" font-size="14" fill="var(--text-muted)" text-anchor="middle">4</text>
+  <line x1="50" y1="185.6" x2="430" y2="185.6" stroke="var(--border)" stroke-dasharray="3 5" />
+  <text x="30" y="190.6" font-size="14" fill="var(--text-muted)" text-anchor="middle">5</text>
+  <line x1="50" y1="97.6" x2="430" y2="97.6" stroke="var(--border)" stroke-dasharray="3 5" />
+  <text x="30" y="102.6" font-size="14" fill="var(--text-muted)" text-anchor="middle">6</text>
+  <line x1="130" y1="97.6" x2="350" y2="262.16" stroke="var(--accent)" stroke-width="3" />
+  <circle cx="130" cy="97.6" r="5" fill="var(--accent)" />
+  <text x="118" y="89.6" font-size="15" font-weight="bold" fill="var(--accent)" text-anchor="end">6,00</text>
+  <circle cx="350" cy="262.16" r="5" fill="var(--accent)" />
+  <text x="362" y="267.16" font-size="15" font-weight="bold" fill="var(--accent)">4,13</text>
+  <line x1="130" y1="200.56" x2="350" y2="204.96" stroke="var(--cool)" stroke-width="3" />
+  <circle cx="130" cy="200.56" r="5" fill="var(--cool)" />
+  <text x="118" y="205.56" font-size="15" font-weight="bold" fill="var(--cool)" text-anchor="end">4,83</text>
+  <circle cx="350" cy="204.96" r="5" fill="var(--cool)" />
+  <text x="362" y="209.96" font-size="15" font-weight="bold" fill="var(--cool)">4,78</text>
+  <text x="150" y="87.6" font-size="14" font-weight="bold" fill="var(--accent)">model fikirleri</text>
+  <text x="142" y="224.56" font-size="14" font-weight="bold" fill="var(--cool)">insan fikirleri</text>
+  <text x="10" y="307.6" font-size="14" fill="var(--text-muted)">43 fikir uygulandı. Sağdaki fark anlamlı değil;</text>
+  <text x="10" y="328.6" font-size="14" fill="var(--text-muted)">model fikirlerinin daha çok düştüğü anlamlı.</text>
 </svg>

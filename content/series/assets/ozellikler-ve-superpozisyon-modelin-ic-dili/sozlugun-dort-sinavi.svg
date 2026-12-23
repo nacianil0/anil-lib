@@ -1,52 +1,41 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 560" role="img" aria-label="Dört satırlı tablo; sütunlar sınav, sorusu, bulunan. Birinci satır kararlılık: aynı model, aynı veri, yalnızca rastgele tohum farklı; sekiz milyar parametreli bir modelin ileri beslemeli katmanında 131 bin parçalı iki sözlükte ortak parça oranı yüzde 30; ilk k'yi tutan biçim L1 cezasından daha tohuma bağımlı. İkinci satır emilim: hiyerarşik özelliklerde ana parça çocuk parçanın üstünde susuyor; S ile başlar parçası short sözcüğünde etkinleşmiyor çünkü short parçası S yönünü içine almış; seyreklik ödülü bunu doğuruyor ve boyut ya da seyreklik ayarıyla düzelmiyor. Üçüncü satır atomluk ve tamlık: büyük sözlükten küçük sözlüğe parça eklemek performansı artırıyor, yani küçük sözlük eksik; sözlüğün çözücü matrisi üzerine ikinci bir sözlük eğitilince parçalar daha küçük parçalara ayrışıyor, yani parçalar atom değil. Dördüncü satır taban çizgisi: rastgele başlatılmış bir dönüştürücüde eğitilen sözlük de birçok ayarda benzer otomatik yorumlanabilirlik ve yeniden kurma puanları alıyor; ölçülen görevlerde kavram tespitinde ortalama farkı 0,942 ve sonda 0,940 iken sözlüğün kendi seçimi 0,695, yönlendirmede istem 0,894 iken sözlük 0,165. Altta not: bu bulgular sözlüğü işe yaramaz yapmıyor, &quot;modelin gerçek parça listesi&quot; iddiasını çürütüyor.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 446" role="img" aria-label="Dört satırlı tablo: sınav, sorusu, bulunan. Kararlılık: yalnız rastgele başlangıç değişince aynı parçalar geliyor mu? En büyük modelde yüzde 30’u ortak, küçük bir modelde yüzde 42’si. Emilim: genel parça beklenen yerde yanıyor mu? Hayır; “short” parçası “S ile başlar” yönünü içine alıyor, genel parça susuyor. Atomluk ve tamlık: küçük sözlük eksik, “Einstein” parçası üç parçaya bölünüyor. Taban çizgisi: yorumlanabilirlik puanı rastgele ağda 0,87, eğitilmişte 0,79; kavram tespitinde ortalama fark 0,942, sonda 0,940, otomatik ada göre seçilen parça 0,695, etiketle seçilen 0,917. Altta: sözlük işe yarar, ama modelin tek ve eksiksiz parça listesi olduğu gösterilmedi.">
   <text x="20" y="28" font-size="13" font-weight="bold" fill="var(--text)">sınav</text>
-  <text x="150" y="28" font-size="13" font-weight="bold" fill="var(--text)">sorusu</text>
-  <text x="400" y="28" font-size="13" font-weight="bold" fill="var(--text)">bulunan</text>
+  <text x="140" y="28" font-size="13" font-weight="bold" fill="var(--text)">sorusu</text>
+  <text x="380" y="28" font-size="13" font-weight="bold" fill="var(--text)">bulunan</text>
   <line x1="20" y1="38" x2="700" y2="38" stroke="var(--border)" />
-
-  <rect x="20" y="46" width="680" height="118" fill="var(--surface-muted)" />
-  <text x="30" y="68" font-size="13" font-weight="bold" fill="var(--text)">kararlılık</text>
-  <text x="150" y="68" font-size="13" fill="var(--text)">aynı model, aynı veri,</text>
-  <text x="150" y="86" font-size="13" fill="var(--text)">yalnızca rastgele tohum</text>
-  <text x="150" y="104" font-size="13" fill="var(--text)">farklı: aynı parçalar mı?</text>
-  <text x="400" y="68" font-size="13" fill="var(--text)">8 milyar parametreli modelin ileri</text>
-  <text x="400" y="86" font-size="13" fill="var(--text)">beslemeli katmanında 131 bin parçalı</text>
-  <text x="400" y="104" font-size="13" fill="var(--text)">iki sözlükte ortak parça: %30</text>
-  <text x="400" y="122" font-size="13" fill="var(--text-muted)">“en büyük k” biçimi L1'den daha</text>
-  <text x="400" y="140" font-size="13" fill="var(--text-muted)">tohuma bağımlı</text>
-
-  <rect x="20" y="170" width="680" height="100" fill="var(--bg)" stroke="var(--border)" />
-  <text x="30" y="192" font-size="13" font-weight="bold" fill="var(--text)">emilim</text>
-  <text x="150" y="192" font-size="13" fill="var(--text)">hiyerarşik özelliklerde ana</text>
-  <text x="150" y="210" font-size="13" fill="var(--text)">parça beklenen yerde</text>
-  <text x="150" y="228" font-size="13" fill="var(--text)">etkinleşiyor mu?</text>
-  <text x="400" y="192" font-size="13" fill="var(--text)">hayır: “short” parçası “S ile başlar”</text>
-  <text x="400" y="210" font-size="13" fill="var(--text)">yönünü içine alıyor, genel parça</text>
-  <text x="400" y="228" font-size="13" fill="var(--text)">susuyor; kaynağı seyreklik ödülü</text>
-  <text x="400" y="246" font-size="13" fill="var(--text-muted)">boyut ve seyreklik ayarı çözmüyor</text>
-
-  <rect x="20" y="276" width="680" height="100" fill="var(--surface-muted)" />
-  <text x="30" y="298" font-size="13" font-weight="bold" fill="var(--text)">atomluk</text>
-  <text x="30" y="316" font-size="13" font-weight="bold" fill="var(--text)">ve tamlık</text>
-  <text x="150" y="298" font-size="13" fill="var(--text)">sözlük eksiksiz mi,</text>
-  <text x="150" y="316" font-size="13" fill="var(--text)">parçalar bölünemez mi?</text>
-  <text x="400" y="298" font-size="13" fill="var(--text)">ikisi de değil: büyük sözlükten</text>
-  <text x="400" y="316" font-size="13" fill="var(--text)">eklenen parçalar başarıyı artırıyor</text>
-  <text x="400" y="334" font-size="13" fill="var(--text)">(eksik); çözücü üstüne eğitilen ikinci</text>
-  <text x="400" y="352" font-size="13" fill="var(--text)">sözlük parçaları ayrıştırıyor (atom yok)</text>
-
-  <rect x="20" y="382" width="680" height="118" fill="var(--bg)" stroke="var(--border)" />
-  <text x="30" y="404" font-size="13" font-weight="bold" fill="var(--text)">taban</text>
-  <text x="30" y="422" font-size="13" font-weight="bold" fill="var(--text)">çizgisi</text>
-  <text x="150" y="404" font-size="13" fill="var(--text)">ölçüler sözlüğü basit</text>
-  <text x="150" y="422" font-size="13" fill="var(--text)">rakiplerinden ve boş</text>
-  <text x="150" y="440" font-size="13" fill="var(--text)">modelden ayırıyor mu?</text>
-  <text x="400" y="404" font-size="13" fill="var(--text)">birçok ayarda rastgele başlatılmış ağda</text>
-  <text x="400" y="422" font-size="13" fill="var(--text)">da benzer yorumlanabilirlik puanı; kavram</text>
-  <text x="400" y="440" font-size="13" fill="var(--text)">tespitinde ortalama farkı 0,942, sonda</text>
-  <text x="400" y="458" font-size="13" fill="var(--text)">0,940, sözlüğün kendi seçimi 0,695;</text>
-  <text x="400" y="476" font-size="13" fill="var(--text)">yönlendirmede istem 0,894, sözlük 0,165</text>
-
-  <line x1="20" y1="514" x2="700" y2="514" stroke="var(--border)" />
-  <text x="20" y="536" font-size="13" fill="var(--text-muted)">Bu bulgular sözlüğü işe yaramaz yapmıyor; “modelin gerçek parça listesi” iddiasını çürütüyor.</text>
+  <rect x="20" y="46" width="680" height="76" fill="var(--surface-muted)" />
+  <text x="30" y="69" font-size="13" font-weight="bold" fill="var(--text)">kararlılık</text>
+  <text x="140" y="69" font-size="13" fill="var(--text)">yalnız rastgele başlangıç</text>
+  <text x="140" y="87" font-size="13" fill="var(--text)">değişirse aynı parçalar</text>
+  <text x="140" y="105" font-size="13" fill="var(--text)">geliyor mu?</text>
+  <text x="380" y="69" font-size="13" fill="var(--text)">en büyük modelde (8 milyar parametre)</text>
+  <text x="380" y="87" font-size="13" fill="var(--text)">parçaların %30’u ortak;</text>
+  <text x="380" y="105" font-size="13" fill="var(--text)">160 milyonluk modelde %42’si</text>
+  <rect x="20" y="128" width="680" height="76" fill="var(--bg)" stroke="var(--border)" />
+  <text x="30" y="151" font-size="13" font-weight="bold" fill="var(--text)">emilim</text>
+  <text x="140" y="151" font-size="13" fill="var(--text)">genel parça beklenen</text>
+  <text x="140" y="169" font-size="13" fill="var(--text)">yerde yanıyor mu?</text>
+  <text x="380" y="151" font-size="13" fill="var(--text)">hayır: “short” parçası “S ile başlar”</text>
+  <text x="380" y="169" font-size="13" fill="var(--text)">yönünü içine alıyor, genel parça susuyor;</text>
+  <text x="380" y="187" font-size="13" fill="var(--text)">nedeni seyreklik cezası</text>
+  <rect x="20" y="210" width="680" height="76" fill="var(--surface-muted)" />
+  <text x="30" y="233" font-size="13" font-weight="bold" fill="var(--text)">atomluk</text>
+  <text x="30" y="251" font-size="13" font-weight="bold" fill="var(--text)">ve tamlık</text>
+  <text x="140" y="233" font-size="13" fill="var(--text)">sözlük eksiksiz mi,</text>
+  <text x="140" y="251" font-size="13" fill="var(--text)">parçalar bölünemez mi?</text>
+  <text x="380" y="233" font-size="13" fill="var(--text)">ikisi de değil: büyük sözlükten eklenen</text>
+  <text x="380" y="251" font-size="13" fill="var(--text)">parçalar vektörü daha iyi kurduruyor;</text>
+  <text x="380" y="269" font-size="13" fill="var(--text)">“Einstein” parçası üçe bölünüyor</text>
+  <rect x="20" y="292" width="680" height="112" fill="var(--bg)" stroke="var(--border)" />
+  <text x="30" y="315" font-size="13" font-weight="bold" fill="var(--text)">taban</text>
+  <text x="30" y="333" font-size="13" font-weight="bold" fill="var(--text)">çizgisi</text>
+  <text x="140" y="315" font-size="13" fill="var(--text)">ölçüler sözlüğü boş</text>
+  <text x="140" y="333" font-size="13" fill="var(--text)">modelden ve basit</text>
+  <text x="140" y="351" font-size="13" fill="var(--text)">rakiplerden ayırıyor mu?</text>
+  <text x="380" y="315" font-size="13" fill="var(--text)">yorumlanabilirlik puanı: rastgele ağ 0,87,</text>
+  <text x="380" y="333" font-size="13" fill="var(--text)">eğitilmiş ağ 0,79</text>
+  <text x="380" y="351" font-size="13" fill="var(--text)">kavram tespiti: ortalama fark 0,942,</text>
+  <text x="380" y="369" font-size="13" fill="var(--text)">sonda 0,940; otomatik ada göre seçilen</text>
+  <text x="380" y="387" font-size="13" fill="var(--text)">parça 0,695, etiketle seçilen 0,917</text>
+  <text x="20" y="430" font-size="13" fill="var(--text-muted)">Sözlük işe yarar; modelin tek ve eksiksiz parça listesi olduğu gösterilmedi.</text>
 </svg>

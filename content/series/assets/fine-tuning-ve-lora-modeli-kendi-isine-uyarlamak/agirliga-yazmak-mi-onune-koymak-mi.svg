@@ -19,8 +19,11 @@
   <rect x="260" y="218" width="350" height="24" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="1"/>
   <text x="620" y="236" font-size="13" text-anchor="start" fill="var(--cool)">0,875</text>
 
+  <line x1="360" y1="56" x2="360" y2="270" stroke="var(--text-muted)" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="348" y="286" font-size="13" text-anchor="start" fill="var(--text-muted)">0,25 rastgele işaretleme</text>
+
   <text x="260" y="286" font-size="13" text-anchor="start" fill="var(--text-faint)">0,0</text>
   <text x="660" y="286" font-size="13" text-anchor="end" fill="var(--text-faint)">1,0</text>
 
-  <text x="16" y="312" font-size="13" text-anchor="start" fill="var(--text-faint)">aynı olgu, iki ayrı kanal: ağırlığa yazmak zor taşır, önüne koymak kolay</text>
+  <text x="16" y="312" font-size="13" text-anchor="start" fill="var(--text-faint)">aynı olgu: tek yazımla eğitmek az, metni önüne koymak çok kazandırıyor</text>
 </svg>

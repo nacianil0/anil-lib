@@ -1,46 +1,44 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 396" role="img" aria-label="Üstte 100 görevlik açıklama amaçlı düzenek: modelin emin olduğu 70 görevde model yüzde 95, emin olmadığı 30 görevde yüzde 50 doğru; insan ortalamada yüzde 85, emin olunmayan bölgede bağımsız bilgiyle yüzde 80 ya da modelle aynı yerde zorlanıyorsa yüzde 55. Altta dört politika satırı: yalnız model 18,5 hata ve 0 devir; yalnız insan 15 hata ve 100 devir; emin değilse devret, insan bağımsız 9,5 hata ve 30 devir; emin değilse devret, insan modelle aynı yerde zorlanıyor 17 hata ve 30 devir.">
-  <text x="20" y="26" font-size="13" font-weight="bold" fill="var(--text)">Düzenek (100 görev; sayılar açıklama amaçlı)</text>
-  <rect x="20" y="36" width="330" height="74" rx="4" fill="var(--surface-muted)" stroke="var(--border)" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 400" role="img" aria-label="Üstte 100 görevlik uydurma örnek. Model emin olduğu 70 görevde yüzde 95, emin olmadığı 30 görevde yüzde 50 doğru; insan ortalamada yüzde 85, o 30 görevde ya yüzde 80 ya yüzde 55 doğru. Altta dört politika için hata, devir sayısı ve hata artı sormanın bedeli; yirmi devir bir hata sayılıyor. Yalnız model: 18,5 hata, 0 devir, toplam 18,5. Yalnız insan: 15 hata, 100 devir, toplam 20. Emin değilse devret, insan orada yüzde 80 doğru: 9,5 hata, 30 devir, toplam 11. Emin değilse devret, insan orada yüzde 55 doğru: 17 hata, 30 devir, toplam 18,5.">
+  <text x="20" y="26" font-size="13" font-weight="bold" fill="var(--text)">100 görev (sayılar uydurma, yöntemi gösterir)</text>
+  <rect x="20" y="36" width="300" height="74" rx="4" fill="var(--surface-muted)" stroke="var(--border)" />
+  <rect x="340" y="36" width="300" height="74" rx="4" fill="var(--surface-muted)" stroke="var(--border)" />
   <text x="30" y="56" font-size="13" font-weight="bold" fill="var(--text)">model</text>
-  <text x="30" y="76" font-size="13" fill="var(--text)">emin: 70 görev, %95 doğru → 3,5 hata</text>
-  <text x="30" y="96" font-size="13" fill="var(--text)">emin değil: 30 görev, %50 doğru → 15 hata</text>
-  <rect x="370" y="36" width="330" height="74" rx="4" fill="var(--surface-muted)" stroke="var(--border)" />
-  <text x="380" y="56" font-size="13" font-weight="bold" fill="var(--text)">insan</text>
-  <text x="380" y="76" font-size="13" fill="var(--text)">ortalama %85 doğru; her devir zaman ister</text>
-  <text x="380" y="96" font-size="13" fill="var(--text)">emin-değilde: bağımsız %80 · bağıntılı %55</text>
-
-  <text x="20" y="140" font-size="13" font-weight="bold" fill="var(--text)">politika</text>
-  <text x="470" y="140" font-size="13" font-weight="bold" text-anchor="end" fill="var(--text)">hata</text>
-  <text x="600" y="140" font-size="13" font-weight="bold" text-anchor="end" fill="var(--text)">devir</text>
-  <text x="700" y="140" font-size="13" font-weight="bold" text-anchor="end" fill="var(--text)">hesap</text>
-  <line x1="20" y1="150" x2="700" y2="150" stroke="var(--border)" />
-
-  <text x="20" y="176" font-size="13" fill="var(--text)">yalnız model</text>
-  <rect x="330" y="166" width="74" height="10" fill="var(--accent)" />
-  <text x="470" y="176" font-size="13" text-anchor="end" fill="var(--text)">18,5</text>
-  <text x="600" y="176" font-size="13" text-anchor="end" fill="var(--text)">0</text>
-  <text x="700" y="176" font-size="13" text-anchor="end" fill="var(--text-muted)">3,5 + 15</text>
-
-  <text x="20" y="216" font-size="13" fill="var(--text)">yalnız insan</text>
-  <rect x="330" y="206" width="60" height="10" fill="var(--accent)" />
-  <text x="470" y="216" font-size="13" text-anchor="end" fill="var(--text)">15</text>
-  <text x="600" y="216" font-size="13" text-anchor="end" fill="var(--text)">100</text>
-  <text x="700" y="216" font-size="13" text-anchor="end" fill="var(--text-muted)">100 × 0,15</text>
-
-  <text x="20" y="256" font-size="13" font-weight="bold" fill="var(--text)">emin değilse devret · insan bağımsız</text>
-  <rect x="330" y="246" width="38" height="10" fill="var(--cool)" />
-  <text x="470" y="256" font-size="13" font-weight="bold" text-anchor="end" fill="var(--text)">9,5</text>
-  <text x="600" y="256" font-size="13" text-anchor="end" fill="var(--text)">30</text>
-  <text x="700" y="256" font-size="13" text-anchor="end" fill="var(--text-muted)">3,5 + 30 × 0,20</text>
-
-  <text x="20" y="296" font-size="13" fill="var(--text)">emin değilse devret · insan bağıntılı</text>
-  <rect x="330" y="286" width="68" height="10" fill="var(--accent)" />
-  <text x="470" y="296" font-size="13" text-anchor="end" fill="var(--text)">17</text>
-  <text x="600" y="296" font-size="13" text-anchor="end" fill="var(--text)">30</text>
-  <text x="700" y="296" font-size="13" text-anchor="end" fill="var(--text-muted)">3,5 + 30 × 0,45</text>
-
-  <line x1="20" y1="318" x2="700" y2="318" stroke="var(--border)" />
-  <text x="20" y="342" font-size="13" fill="var(--text-muted)">Çubuk hata sayısını gösterir (20 hata = 80 birim). Devir, insanın karar verdiği görev sayısı.</text>
-  <text x="20" y="360" font-size="13" fill="var(--text-muted)">Kazanç ancak insan modelin zorlandığı yerde bağımsız bir şey biliyorsa büyük;</text>
-  <text x="20" y="378" font-size="13" fill="var(--text-muted)">aynı yerde zorlanıyorsa devir hatayı neredeyse düşürmez.</text>
+  <text x="30" y="76" font-size="13" fill="var(--text)">emin: 70 görev, %95 doğru, 3,5 hata</text>
+  <text x="30" y="96" font-size="13" fill="var(--text)">emin değil: 30 görev, %50 doğru, 15 hata</text>
+  <text x="350" y="56" font-size="13" font-weight="bold" fill="var(--text)">insan</text>
+  <text x="350" y="76" font-size="13" fill="var(--text)">100 görevin ortalamasında %85 doğru</text>
+  <text x="350" y="96" font-size="13" fill="var(--text)">zor 30 görevde ya %80 ya %55 doğru</text>
+  <text x="20" y="156" font-size="13" font-weight="bold" fill="var(--text)">politika</text>
+  <text x="410" y="156" font-size="13" font-weight="bold" text-anchor="end" fill="var(--text)">hata</text>
+  <text x="480" y="156" font-size="13" font-weight="bold" text-anchor="end" fill="var(--text)">devir</text>
+  <text x="640" y="138" font-size="13" font-weight="bold" text-anchor="end" fill="var(--text)">hata +</text>
+  <text x="640" y="156" font-size="13" font-weight="bold" text-anchor="end" fill="var(--text)">sormanın bedeli</text>
+  <line x1="20" y1="166" x2="640" y2="166" stroke="var(--border)" />
+  <text x="20" y="196" font-size="13" fill="var(--text)">yalnız model</text>
+  <rect x="220" y="186" width="111" height="12" fill="var(--accent)" />
+  <text x="410" y="196" font-size="13" text-anchor="end" fill="var(--text)">18,5</text>
+  <text x="480" y="196" font-size="13" text-anchor="end" fill="var(--text)">0</text>
+  <text x="640" y="196" font-size="13" text-anchor="end" fill="var(--text)">18,5</text>
+  <text x="20" y="242" font-size="13" fill="var(--text)">yalnız insan</text>
+  <rect x="220" y="232" width="90" height="12" fill="var(--accent)" />
+  <rect x="310" y="232" width="30" height="12" fill="var(--surface-muted)" stroke="var(--accent)" />
+  <text x="410" y="242" font-size="13" text-anchor="end" fill="var(--text)">15</text>
+  <text x="480" y="242" font-size="13" text-anchor="end" fill="var(--text)">100</text>
+  <text x="640" y="242" font-size="13" text-anchor="end" fill="var(--text)">20</text>
+  <text x="20" y="279" font-size="13" font-weight="bold" fill="var(--text)">emin değilse devret;</text>
+  <text x="20" y="297" font-size="13" font-weight="bold" fill="var(--text)">insan orada %80 doğru</text>
+  <rect x="220" y="278" width="57" height="12" fill="var(--cool)" />
+  <rect x="277" y="278" width="9" height="12" fill="var(--surface-muted)" stroke="var(--cool)" />
+  <text x="410" y="288" font-size="13" font-weight="bold" text-anchor="end" fill="var(--text)">9,5</text>
+  <text x="480" y="288" font-size="13" text-anchor="end" fill="var(--text)">30</text>
+  <text x="640" y="288" font-size="13" font-weight="bold" text-anchor="end" fill="var(--text)">11</text>
+  <text x="20" y="325" font-size="13" fill="var(--text)">emin değilse devret;</text>
+  <text x="20" y="343" font-size="13" fill="var(--text)">insan orada %55 doğru</text>
+  <rect x="220" y="324" width="102" height="12" fill="var(--accent)" />
+  <rect x="322" y="324" width="9" height="12" fill="var(--surface-muted)" stroke="var(--accent)" />
+  <text x="410" y="334" font-size="13" text-anchor="end" fill="var(--text)">17</text>
+  <text x="480" y="334" font-size="13" text-anchor="end" fill="var(--text)">30</text>
+  <text x="640" y="334" font-size="13" text-anchor="end" fill="var(--text)">18,5</text>
+  <line x1="20" y1="362" x2="640" y2="362" stroke="var(--border)" />
+  <text x="20" y="386" font-size="13" fill="var(--text-muted)">Dolu çubuk hata, içi boş ek sormanın bedeli: 20 devir 1 hata sayılıyor.</text>
 </svg>

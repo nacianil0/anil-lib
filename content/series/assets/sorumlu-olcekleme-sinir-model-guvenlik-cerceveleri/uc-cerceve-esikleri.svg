@@ -1,54 +1,55 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 464" role="img" aria-label="Üç satırlı tablo; sütunlar çerçeve, yetenek eşiği ve kademesi, eşik aşılınca. Sorumlu ölçekleme politikası, sürüm 2.2: KBRN-3 temel teknik altyapılı kişiye anlamlı yardım, KBRN-4 orta kaynaklı bir devlet programını ilerletme, Ar-Ge-4 giriş düzeyi bir araştırmacının işini otomatikleştirme; KBRN-3 aşılınca 3. düzey dağıtım ve güvenlik standartları, ağırlıklar devlet dışı saldırgana karşı korunur. Hazırlıklılık çerçevesi, sürüm 2: biyolojik ve kimyasal, siber ve kendini geliştirme izlenir; yüksek eşik mevcut zarar yolunu büyütür, kritik eşik emsalsiz yeni bir yol açar; yüksekte önlemsiz dağıtım yok, kritikte geliştirme sırasında da önlem. Sınır güvenliği çerçevesi, sürüm 3.0: KBRN, siber, zararlı manipülasyon ve makine öğrenmesi araştırmasında kritik yetenek düzeyleri, hizalanmama için temel araçsal akıl yürütme; dağıtımdan önce incelenen bir güvenlik savunması. Altta üçünün de gönüllü olduğu ve KBRN'nin kimyasal, biyolojik, radyolojik ve nükleer anlamına geldiği yazılıdır.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 500" role="img" aria-label="Üç güvenlik çerçevesinin yetenek eşikleri ve eşik aşılınca istedikleri: Anthropic, OpenAI ve Google DeepMind, 2025 sürümleri.">
   <text x="20" y="28" font-size="13" font-weight="bold" fill="var(--text)">çerçeve</text>
-  <text x="200" y="28" font-size="13" font-weight="bold" fill="var(--text)">yetenek eşiği ve kademesi</text>
-  <text x="500" y="28" font-size="13" font-weight="bold" fill="var(--text)">eşik aşılınca</text>
+  <text x="180" y="28" font-size="13" font-weight="bold" fill="var(--text)">yetenek eşiği</text>
+  <text x="450" y="28" font-size="13" font-weight="bold" fill="var(--text)">eşik aşılınca</text>
   <line x1="20" y1="38" x2="700" y2="38" stroke="var(--border)" />
-
-  <rect x="20" y="46" width="680" height="124" fill="var(--accent-soft)" />
-  <text x="20" y="68" font-size="13" font-weight="bold" fill="var(--text)">sorumlu ölçekleme</text>
-  <text x="20" y="86" font-size="13" font-weight="bold" fill="var(--text)">politikası</text>
-  <text x="20" y="104" font-size="13" fill="var(--text-muted)">sürüm 2.2, 2025</text>
-  <text x="200" y="68" font-size="13" fill="var(--text)">KBRN-3: temel teknik altyapılı</text>
-  <text x="200" y="86" font-size="13" fill="var(--text)">kişiye anlamlı yardım</text>
-  <text x="200" y="104" font-size="13" fill="var(--text)">KBRN-4: orta kaynaklı devlet</text>
-  <text x="200" y="122" font-size="13" fill="var(--text)">programını ilerletme</text>
-  <text x="200" y="140" font-size="13" fill="var(--text)">Ar-Ge-4: giriş düzeyi bir</text>
-  <text x="200" y="158" font-size="13" fill="var(--text)">araştırmacının işini otomatikleştirme</text>
-  <text x="500" y="68" font-size="13" fill="var(--text)">KBRN-3: 3. düzey dağıtım ve</text>
-  <text x="500" y="86" font-size="13" fill="var(--text)">güvenlik standartları;</text>
-  <text x="500" y="104" font-size="13" fill="var(--text)">ağırlıklar devlet dışı</text>
-  <text x="500" y="122" font-size="13" fill="var(--text)">saldırgana karşı korunur</text>
-
-  <line x1="20" y1="180" x2="700" y2="180" stroke="var(--border)" stroke-dasharray="3 3" />
-
-  <text x="20" y="204" font-size="13" font-weight="bold" fill="var(--text)">hazırlıklılık</text>
-  <text x="20" y="222" font-size="13" font-weight="bold" fill="var(--text)">çerçevesi</text>
-  <text x="20" y="240" font-size="13" fill="var(--text-muted)">sürüm 2, 2025</text>
-  <text x="200" y="204" font-size="13" fill="var(--text)">izlenen üç kategori: biyolojik ve</text>
-  <text x="200" y="222" font-size="13" fill="var(--text)">kimyasal, siber, kendini geliştirme</text>
-  <text x="200" y="240" font-size="13" fill="var(--text)">yüksek: mevcut zarar yolunu büyütür</text>
-  <text x="200" y="258" font-size="13" fill="var(--text)">kritik: emsalsiz yeni zarar yolu</text>
-  <text x="500" y="204" font-size="13" fill="var(--text)">yüksekte önlemsiz</text>
-  <text x="500" y="222" font-size="13" fill="var(--text)">dağıtım yok; kritikte</text>
-  <text x="500" y="240" font-size="13" fill="var(--text)">geliştirme sırasında da</text>
-  <text x="500" y="258" font-size="13" fill="var(--text)">önlem</text>
-
-  <line x1="20" y1="276" x2="700" y2="276" stroke="var(--border)" stroke-dasharray="3 3" />
-
-  <text x="20" y="300" font-size="13" font-weight="bold" fill="var(--text)">sınır güvenliği</text>
-  <text x="20" y="318" font-size="13" font-weight="bold" fill="var(--text)">çerçevesi</text>
-  <text x="20" y="336" font-size="13" fill="var(--text-muted)">sürüm 3.0, 2025</text>
-  <text x="200" y="300" font-size="13" fill="var(--text)">kritik yetenek düzeyleri; alanlar:</text>
-  <text x="200" y="318" font-size="13" fill="var(--text)">KBRN, siber, zararlı manipülasyon,</text>
-  <text x="200" y="336" font-size="13" fill="var(--text)">makine öğrenmesi araştırması</text>
-  <text x="200" y="354" font-size="13" fill="var(--text)">hizalanmama: temel araçsal akıl</text>
-  <text x="200" y="372" font-size="13" fill="var(--text)">yürütme yeteneğinin tespiti</text>
-  <text x="500" y="300" font-size="13" fill="var(--text)">dağıtımdan önce</text>
-  <text x="500" y="318" font-size="13" fill="var(--text)">incelenen bir güvenlik</text>
-  <text x="500" y="336" font-size="13" fill="var(--text)">savunması</text>
-
-  <line x1="20" y1="392" x2="700" y2="392" stroke="var(--border)" />
-  <text x="20" y="412" font-size="13" fill="var(--text-muted)">Üçü de gönüllü; eşikleri geliştirici yazar ve sürümler değişir.</text>
-  <text x="20" y="430" font-size="13" fill="var(--text-muted)">KBRN: kimyasal, biyolojik, radyolojik ve nükleer.</text>
-  <text x="20" y="448" font-size="13" fill="var(--text-muted)">Değerler çerçevelerin künyede yazılı sürümlerinden.</text>
+  <text x="20" y="62" font-size="13" font-weight="bold" fill="var(--text)">Anthropic</text>
+  <text x="20" y="80" font-size="13" fill="var(--text)">Sorumlu Ölçekleme</text>
+  <text x="20" y="98" font-size="13" fill="var(--text)">Politikası</text>
+  <text x="20" y="116" font-size="13" fill="var(--text-muted)">sürüm 2.2, 2025</text>
+  <text x="180" y="62" font-size="13" fill="var(--text)">KBRN-3: temel teknik bilgisi</text>
+  <text x="180" y="80" font-size="13" fill="var(--text)">olana anlamlı yardım</text>
+  <text x="450" y="62" font-size="13" fill="var(--text)">3. düzey dağıtım ve güvenlik</text>
+  <text x="450" y="80" font-size="13" fill="var(--text)">korumaları</text>
+  <text x="180" y="110" font-size="13" fill="var(--text)">KBRN-4: orta kaynaklı bir</text>
+  <text x="180" y="128" font-size="13" fill="var(--text)">devlet programını ilerletme</text>
+  <text x="450" y="110" font-size="13" fill="var(--text)">4. düzey korumalar bekleniyor;</text>
+  <text x="450" y="128" font-size="13" fill="var(--text)">ayrıntısı henüz yazılmamış</text>
+  <text x="180" y="158" font-size="13" fill="var(--text)">Ar-Ge-4: giriş düzeyi bir</text>
+  <text x="180" y="176" font-size="13" fill="var(--text)">araştırmacının işini</text>
+  <text x="180" y="194" font-size="13" fill="var(--text)">otomatikleştirme</text>
+  <text x="450" y="158" font-size="13" fill="var(--text)">3. düzey güvenlik ve risklerin</text>
+  <text x="450" y="176" font-size="13" fill="var(--text)">nasıl azaltıldığını gösteren</text>
+  <text x="450" y="194" font-size="13" fill="var(--text)">yazılı savunma</text>
+  <line x1="20" y1="212" x2="700" y2="212" stroke="var(--border)" stroke-dasharray="3 3" />
+  <text x="20" y="236" font-size="13" font-weight="bold" fill="var(--text)">OpenAI</text>
+  <text x="20" y="254" font-size="13" fill="var(--text)">Hazırlıklılık</text>
+  <text x="20" y="272" font-size="13" fill="var(--text)">Çerçevesi</text>
+  <text x="20" y="290" font-size="13" fill="var(--text-muted)">sürüm 2, 2025</text>
+  <text x="180" y="236" font-size="13" fill="var(--text)">yüksek: var olan ciddi zarar</text>
+  <text x="180" y="254" font-size="13" fill="var(--text)">yolunu büyütür</text>
+  <text x="450" y="236" font-size="13" fill="var(--text)">yeterli önlem kurulmadan</text>
+  <text x="450" y="254" font-size="13" fill="var(--text)">dağıtılmaz</text>
+  <text x="180" y="284" font-size="13" fill="var(--text)">kritik: emsali olmayan yeni</text>
+  <text x="180" y="302" font-size="13" fill="var(--text)">bir zarar yolu açar</text>
+  <text x="450" y="284" font-size="13" fill="var(--text)">önlem geliştirme sırasında</text>
+  <text x="450" y="302" font-size="13" fill="var(--text)">da gerekir</text>
+  <line x1="20" y1="320" x2="700" y2="320" stroke="var(--border)" stroke-dasharray="3 3" />
+  <text x="20" y="344" font-size="13" font-weight="bold" fill="var(--text)">Google DeepMind</text>
+  <text x="20" y="362" font-size="13" fill="var(--text)">Sınır Güvenliği</text>
+  <text x="20" y="380" font-size="13" fill="var(--text)">Çerçevesi</text>
+  <text x="20" y="398" font-size="13" fill="var(--text-muted)">sürüm 3.0, 2025</text>
+  <text x="180" y="344" font-size="13" fill="var(--text)">kritik yetenek düzeyleri: KBRN,</text>
+  <text x="180" y="362" font-size="13" fill="var(--text)">siber, zararlı manipülasyon,</text>
+  <text x="180" y="380" font-size="13" fill="var(--text)">makine öğrenmesi araştırması</text>
+  <text x="450" y="344" font-size="13" fill="var(--text)">ağırlıklar için güvenlik düzeyi;</text>
+  <text x="450" y="362" font-size="13" fill="var(--text)">dağıtımdan önce incelenen</text>
+  <text x="450" y="380" font-size="13" fill="var(--text)">güvenlik savunması</text>
+  <text x="180" y="410" font-size="13" fill="var(--text)">hizalanmama: denetimi aşmayı</text>
+  <text x="180" y="428" font-size="13" fill="var(--text)">araç olarak düşünebilme</text>
+  <text x="450" y="410" font-size="13" fill="var(--text)">keşif aşamasında; önlemi</text>
+  <text x="450" y="428" font-size="13" fill="var(--text)">yalnız örnek olarak yazılı</text>
+  <line x1="20" y1="446" x2="700" y2="446" stroke="var(--border)" />
+  <text x="20" y="468" font-size="13" fill="var(--text-muted)">KBRN: kimyasal, biyolojik, radyolojik ve nükleer silahlar.</text>
+  <text x="20" y="486" font-size="13" fill="var(--text-muted)">Eşiği geliştirici yazar; Kaliforniya yasası yazılana uymayı ister.</text>
 </svg>

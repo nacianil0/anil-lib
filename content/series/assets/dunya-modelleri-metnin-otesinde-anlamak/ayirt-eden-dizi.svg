@@ -1,36 +1,158 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 410" role="img" aria-label="Yan yana iki kutu, altında bir uzunluk ekseni ve en altta bir kural kutusu. Üstte başlık: iki farklı tahta, aynı geçerli hamleler. Soldaki kutunun başlığı Tahta A, sağdakinin başlığı Tahta B; ikisinde de geçerli hamleler her sütun açık, taşların dizilişi farklı yazar. Kutuların altında kalın bir cümle durur: bir adımlık sınav ikisini ayırt edemez çünkü geçerli hamle kümeleri birebir aynıdır. Onun altında ayırt eden dizinin uzunluğunu gösteren doğrusal bir eksen vardır; üzerinde üç işaret bulunur. Birinci işaret 1'dedir ve bir adımlık sınavı gösterir. İkinci işaret 4'tedir, vurguludur ve en kısa ayırt eden diziyi gösterir. Üçüncü işaret 30'dadır ve ayırt eden dizilerin en uzununu gösterir. En alttaki kutunun başlığı kural: iki durumu ayıran en kısa dizi birden uzunsa, bir sonraki token'a bakan sınav o çifti hiç göremez ve modelin onları karıştırdığını da ölçemez. En altta bir kayıt: eksen dizi uzunluğudur ve doğrusaldır, 1, 4 ve 30 değerleri Vafa ve arkadaşlarından gelir.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 598" role="img" aria-label="Yedi sütunlu, sekiz satırlı iki dört-taş tahtası yan yana. Birinci sütunda A tahtasının yedi, B tahtasının üç boş yeri var ve ikisinde de hiçbir sütun dolu değil. Birinci sütuna konan ilk üç taş iki tahtaya da sığıyor; dördüncü taş A'ya sığıyor, B'ye sığmıyor. Alttaki eksen ayırt eden dizinin uzunluğunu gösterir: 1 tek hamlelik sınav, 4 en kısa ayırt eden dizi, 30 iki tahtanın en geç ayrıldığı hamle. En altta kural: tek adıma bakan sınav, birkaç adım sonra ayrılan iki durumu ayırt edemez, modelin onları karıştırdığını da ölçemez.">
   <text x="20" y="30" font-size="13" fill="var(--text)">İki farklı tahta, aynı geçerli hamleler</text>
   <line x1="20" y1="44" x2="700" y2="44" stroke="var(--border)" />
-
-  <rect x="20" y="58" width="320" height="86" fill="var(--surface-muted)" stroke="var(--border)" />
-  <text x="34" y="82" font-size="13" font-weight="bold" fill="var(--accent)">Tahta A</text>
-  <text x="34" y="104" font-size="13" fill="var(--text)">geçerli hamleler: her sütun açık</text>
-  <text x="34" y="126" font-size="13" fill="var(--text)">taşların dizilişi: farklı</text>
-
-  <rect x="380" y="58" width="320" height="86" fill="var(--surface-muted)" stroke="var(--border)" />
-  <text x="394" y="82" font-size="13" font-weight="bold" fill="var(--cool)">Tahta B</text>
-  <text x="394" y="104" font-size="13" fill="var(--text)">geçerli hamleler: her sütun açık</text>
-  <text x="394" y="126" font-size="13" fill="var(--text)">taşların dizilişi: farklı</text>
-
-  <text x="20" y="172" font-size="13" font-weight="bold" fill="var(--text)">Bir adımlık sınav ikisini ayırt edemez: geçerli hamle kümeleri birebir aynı.</text>
-
-  <text x="20" y="206" font-size="13" fill="var(--text-muted)">ayırt eden dizinin uzunluğu</text>
-  <line x1="80" y1="228" x2="660" y2="228" stroke="var(--border)" />
-  <line x1="98" y1="220" x2="98" y2="236" stroke="var(--text-faint)" />
-  <line x1="152" y1="220" x2="152" y2="236" stroke="var(--accent)" />
-  <line x1="624" y1="220" x2="624" y2="236" stroke="var(--text-faint)" />
-  <text x="92" y="254" font-size="13" fill="var(--text-muted)">1</text>
-  <text x="146" y="254" font-size="13" font-weight="bold" fill="var(--accent)">4</text>
-  <text x="616" y="254" font-size="13" fill="var(--text-muted)">30</text>
-
-  <text x="24" y="278" font-size="13" fill="var(--text-muted)">1: bir adımlık sınav</text>
-  <text x="230" y="278" font-size="13" font-weight="bold" fill="var(--accent)">4: en kısa ayırt eden dizi</text>
-  <text x="500" y="278" font-size="13" fill="var(--text-muted)">30: en uzunu</text>
-
-  <rect x="20" y="296" width="680" height="76" fill="var(--surface)" stroke="var(--border)" />
-  <text x="34" y="320" font-size="13" font-weight="bold" fill="var(--text)">Kural</text>
-  <text x="34" y="342" font-size="13" fill="var(--text-muted)">İki durumu ayıran en kısa dizi birden uzunsa, bir sonraki token'a bakan sınav</text>
-  <text x="34" y="362" font-size="13" fill="var(--text-muted)">o çifti hiç göremez; modelin onları karıştırdığını da ölçemez.</text>
-
-  <text x="20" y="390" font-size="13" fill="var(--text-faint)">Eksen dizi uzunluğudur ve doğrusaldır; 1, 4 ve 30 değerleri Vafa ve arkadaşlarından.</text>
+  <rect x="20" y="58" width="320" height="262" fill="var(--surface-muted)" stroke="var(--border)" />
+  <text x="34" y="80" font-size="13" font-weight="bold" fill="var(--accent)">Tahta A</text>
+  <text x="34" y="100" font-size="13" fill="var(--text)">birinci sütunda yedi boş yer</text>
+  <rect x="56" y="141" width="32" height="18" fill="var(--surface)" stroke="var(--border)" />
+  <rect x="56" y="161" width="32" height="18" fill="var(--surface)" stroke="var(--border)" />
+  <rect x="56" y="181" width="32" height="18" fill="var(--surface)" stroke="var(--border)" />
+  <rect x="56" y="201" width="32" height="18" fill="var(--surface)" stroke="var(--border)" />
+  <rect x="56" y="221" width="32" height="18" fill="var(--surface)" stroke="var(--border)" />
+  <rect x="56" y="241" width="32" height="18" fill="var(--surface)" stroke="var(--border)" />
+  <rect x="56" y="261" width="32" height="18" fill="var(--surface)" stroke="var(--border)" />
+  <rect x="56" y="281" width="32" height="18" fill="var(--text-faint)" stroke="var(--border)" />
+  <rect x="92" y="141" width="32" height="18" fill="var(--surface)" stroke="var(--border)" />
+  <rect x="92" y="161" width="32" height="18" fill="var(--surface)" stroke="var(--border)" />
+  <rect x="92" y="181" width="32" height="18" fill="var(--surface)" stroke="var(--border)" />
+  <rect x="92" y="201" width="32" height="18" fill="var(--surface)" stroke="var(--border)" />
+  <rect x="92" y="221" width="32" height="18" fill="var(--text-faint)" stroke="var(--border)" />
+  <rect x="92" y="241" width="32" height="18" fill="var(--text-faint)" stroke="var(--border)" />
+  <rect x="92" y="261" width="32" height="18" fill="var(--text-faint)" stroke="var(--border)" />
+  <rect x="92" y="281" width="32" height="18" fill="var(--text-faint)" stroke="var(--border)" />
+  <rect x="128" y="141" width="32" height="18" fill="var(--surface)" stroke="var(--border)" />
+  <rect x="128" y="161" width="32" height="18" fill="var(--surface)" stroke="var(--border)" />
+  <rect x="128" y="181" width="32" height="18" fill="var(--surface)" stroke="var(--border)" />
+  <rect x="128" y="201" width="32" height="18" fill="var(--surface)" stroke="var(--border)" />
+  <rect x="128" y="221" width="32" height="18" fill="var(--surface)" stroke="var(--border)" />
+  <rect x="128" y="241" width="32" height="18" fill="var(--surface)" stroke="var(--border)" />
+  <rect x="128" y="261" width="32" height="18" fill="var(--text-faint)" stroke="var(--border)" />
+  <rect x="128" y="281" width="32" height="18" fill="var(--text-faint)" stroke="var(--border)" />
+  <rect x="164" y="141" width="32" height="18" fill="var(--surface)" stroke="var(--border)" />
+  <rect x="164" y="161" width="32" height="18" fill="var(--surface)" stroke="var(--border)" />
+  <rect x="164" y="181" width="32" height="18" fill="var(--surface)" stroke="var(--border)" />
+  <rect x="164" y="201" width="32" height="18" fill="var(--surface)" stroke="var(--border)" />
+  <rect x="164" y="221" width="32" height="18" fill="var(--surface)" stroke="var(--border)" />
+  <rect x="164" y="241" width="32" height="18" fill="var(--surface)" stroke="var(--border)" />
+  <rect x="164" y="261" width="32" height="18" fill="var(--surface)" stroke="var(--border)" />
+  <rect x="164" y="281" width="32" height="18" fill="var(--text-faint)" stroke="var(--border)" />
+  <rect x="200" y="141" width="32" height="18" fill="var(--surface)" stroke="var(--border)" />
+  <rect x="200" y="161" width="32" height="18" fill="var(--surface)" stroke="var(--border)" />
+  <rect x="200" y="181" width="32" height="18" fill="var(--surface)" stroke="var(--border)" />
+  <rect x="200" y="201" width="32" height="18" fill="var(--surface)" stroke="var(--border)" />
+  <rect x="200" y="221" width="32" height="18" fill="var(--surface)" stroke="var(--border)" />
+  <rect x="200" y="241" width="32" height="18" fill="var(--surface)" stroke="var(--border)" />
+  <rect x="200" y="261" width="32" height="18" fill="var(--surface)" stroke="var(--border)" />
+  <rect x="200" y="281" width="32" height="18" fill="var(--text-faint)" stroke="var(--border)" />
+  <rect x="236" y="141" width="32" height="18" fill="var(--surface)" stroke="var(--border)" />
+  <rect x="236" y="161" width="32" height="18" fill="var(--surface)" stroke="var(--border)" />
+  <rect x="236" y="181" width="32" height="18" fill="var(--surface)" stroke="var(--border)" />
+  <rect x="236" y="201" width="32" height="18" fill="var(--surface)" stroke="var(--border)" />
+  <rect x="236" y="221" width="32" height="18" fill="var(--surface)" stroke="var(--border)" />
+  <rect x="236" y="241" width="32" height="18" fill="var(--surface)" stroke="var(--border)" />
+  <rect x="236" y="261" width="32" height="18" fill="var(--text-faint)" stroke="var(--border)" />
+  <rect x="236" y="281" width="32" height="18" fill="var(--text-faint)" stroke="var(--border)" />
+  <rect x="272" y="141" width="32" height="18" fill="var(--surface)" stroke="var(--border)" />
+  <rect x="272" y="161" width="32" height="18" fill="var(--surface)" stroke="var(--border)" />
+  <rect x="272" y="181" width="32" height="18" fill="var(--surface)" stroke="var(--border)" />
+  <rect x="272" y="201" width="32" height="18" fill="var(--text-faint)" stroke="var(--border)" />
+  <rect x="272" y="221" width="32" height="18" fill="var(--text-faint)" stroke="var(--border)" />
+  <rect x="272" y="241" width="32" height="18" fill="var(--text-faint)" stroke="var(--border)" />
+  <rect x="272" y="261" width="32" height="18" fill="var(--text-faint)" stroke="var(--border)" />
+  <rect x="272" y="281" width="32" height="18" fill="var(--text-faint)" stroke="var(--border)" />
+  <rect x="56" y="261" width="32" height="18" fill="var(--surface)" stroke="var(--accent)" stroke-width="2" />
+  <text x="72" y="275" font-size="13" font-weight="bold" text-anchor="middle" fill="var(--accent)">1</text>
+  <rect x="56" y="241" width="32" height="18" fill="var(--surface)" stroke="var(--accent)" stroke-width="2" />
+  <text x="72" y="255" font-size="13" font-weight="bold" text-anchor="middle" fill="var(--accent)">2</text>
+  <rect x="56" y="221" width="32" height="18" fill="var(--surface)" stroke="var(--accent)" stroke-width="2" />
+  <text x="72" y="235" font-size="13" font-weight="bold" text-anchor="middle" fill="var(--accent)">3</text>
+  <rect x="56" y="201" width="32" height="18" fill="var(--surface)" stroke="var(--accent)" stroke-width="2" />
+  <text x="72" y="215" font-size="13" font-weight="bold" text-anchor="middle" fill="var(--accent)">4</text>
+  <text x="98" y="131" font-size="13" font-weight="bold" fill="var(--accent)">dördüncü taş da sığıyor</text>
+  <rect x="380" y="58" width="320" height="262" fill="var(--surface-muted)" stroke="var(--border)" />
+  <text x="394" y="80" font-size="13" font-weight="bold" fill="var(--cool)">Tahta B</text>
+  <text x="394" y="100" font-size="13" fill="var(--text)">birinci sütunda üç boş yer</text>
+  <rect x="416" y="141" width="32" height="18" fill="var(--surface)" stroke="var(--border)" />
+  <rect x="416" y="161" width="32" height="18" fill="var(--surface)" stroke="var(--border)" />
+  <rect x="416" y="181" width="32" height="18" fill="var(--surface)" stroke="var(--border)" />
+  <rect x="416" y="201" width="32" height="18" fill="var(--text-faint)" stroke="var(--border)" />
+  <rect x="416" y="221" width="32" height="18" fill="var(--text-faint)" stroke="var(--border)" />
+  <rect x="416" y="241" width="32" height="18" fill="var(--text-faint)" stroke="var(--border)" />
+  <rect x="416" y="261" width="32" height="18" fill="var(--text-faint)" stroke="var(--border)" />
+  <rect x="416" y="281" width="32" height="18" fill="var(--text-faint)" stroke="var(--border)" />
+  <rect x="452" y="141" width="32" height="18" fill="var(--surface)" stroke="var(--border)" />
+  <rect x="452" y="161" width="32" height="18" fill="var(--surface)" stroke="var(--border)" />
+  <rect x="452" y="181" width="32" height="18" fill="var(--surface)" stroke="var(--border)" />
+  <rect x="452" y="201" width="32" height="18" fill="var(--surface)" stroke="var(--border)" />
+  <rect x="452" y="221" width="32" height="18" fill="var(--surface)" stroke="var(--border)" />
+  <rect x="452" y="241" width="32" height="18" fill="var(--surface)" stroke="var(--border)" />
+  <rect x="452" y="261" width="32" height="18" fill="var(--text-faint)" stroke="var(--border)" />
+  <rect x="452" y="281" width="32" height="18" fill="var(--text-faint)" stroke="var(--border)" />
+  <rect x="488" y="141" width="32" height="18" fill="var(--surface)" stroke="var(--border)" />
+  <rect x="488" y="161" width="32" height="18" fill="var(--surface)" stroke="var(--border)" />
+  <rect x="488" y="181" width="32" height="18" fill="var(--surface)" stroke="var(--border)" />
+  <rect x="488" y="201" width="32" height="18" fill="var(--text-faint)" stroke="var(--border)" />
+  <rect x="488" y="221" width="32" height="18" fill="var(--text-faint)" stroke="var(--border)" />
+  <rect x="488" y="241" width="32" height="18" fill="var(--text-faint)" stroke="var(--border)" />
+  <rect x="488" y="261" width="32" height="18" fill="var(--text-faint)" stroke="var(--border)" />
+  <rect x="488" y="281" width="32" height="18" fill="var(--text-faint)" stroke="var(--border)" />
+  <rect x="524" y="141" width="32" height="18" fill="var(--surface)" stroke="var(--border)" />
+  <rect x="524" y="161" width="32" height="18" fill="var(--surface)" stroke="var(--border)" />
+  <rect x="524" y="181" width="32" height="18" fill="var(--surface)" stroke="var(--border)" />
+  <rect x="524" y="201" width="32" height="18" fill="var(--surface)" stroke="var(--border)" />
+  <rect x="524" y="221" width="32" height="18" fill="var(--surface)" stroke="var(--border)" />
+  <rect x="524" y="241" width="32" height="18" fill="var(--text-faint)" stroke="var(--border)" />
+  <rect x="524" y="261" width="32" height="18" fill="var(--text-faint)" stroke="var(--border)" />
+  <rect x="524" y="281" width="32" height="18" fill="var(--text-faint)" stroke="var(--border)" />
+  <rect x="560" y="141" width="32" height="18" fill="var(--surface)" stroke="var(--border)" />
+  <rect x="560" y="161" width="32" height="18" fill="var(--surface)" stroke="var(--border)" />
+  <rect x="560" y="181" width="32" height="18" fill="var(--surface)" stroke="var(--border)" />
+  <rect x="560" y="201" width="32" height="18" fill="var(--surface)" stroke="var(--border)" />
+  <rect x="560" y="221" width="32" height="18" fill="var(--surface)" stroke="var(--border)" />
+  <rect x="560" y="241" width="32" height="18" fill="var(--text-faint)" stroke="var(--border)" />
+  <rect x="560" y="261" width="32" height="18" fill="var(--text-faint)" stroke="var(--border)" />
+  <rect x="560" y="281" width="32" height="18" fill="var(--text-faint)" stroke="var(--border)" />
+  <rect x="596" y="141" width="32" height="18" fill="var(--surface)" stroke="var(--border)" />
+  <rect x="596" y="161" width="32" height="18" fill="var(--surface)" stroke="var(--border)" />
+  <rect x="596" y="181" width="32" height="18" fill="var(--surface)" stroke="var(--border)" />
+  <rect x="596" y="201" width="32" height="18" fill="var(--surface)" stroke="var(--border)" />
+  <rect x="596" y="221" width="32" height="18" fill="var(--surface)" stroke="var(--border)" />
+  <rect x="596" y="241" width="32" height="18" fill="var(--surface)" stroke="var(--border)" />
+  <rect x="596" y="261" width="32" height="18" fill="var(--text-faint)" stroke="var(--border)" />
+  <rect x="596" y="281" width="32" height="18" fill="var(--text-faint)" stroke="var(--border)" />
+  <rect x="632" y="141" width="32" height="18" fill="var(--surface)" stroke="var(--border)" />
+  <rect x="632" y="161" width="32" height="18" fill="var(--surface)" stroke="var(--border)" />
+  <rect x="632" y="181" width="32" height="18" fill="var(--surface)" stroke="var(--border)" />
+  <rect x="632" y="201" width="32" height="18" fill="var(--surface)" stroke="var(--border)" />
+  <rect x="632" y="221" width="32" height="18" fill="var(--surface)" stroke="var(--border)" />
+  <rect x="632" y="241" width="32" height="18" fill="var(--surface)" stroke="var(--border)" />
+  <rect x="632" y="261" width="32" height="18" fill="var(--surface)" stroke="var(--border)" />
+  <rect x="632" y="281" width="32" height="18" fill="var(--surface)" stroke="var(--border)" />
+  <rect x="416" y="181" width="32" height="18" fill="var(--surface)" stroke="var(--cool)" stroke-width="2" />
+  <text x="432" y="195" font-size="13" font-weight="bold" text-anchor="middle" fill="var(--cool)">1</text>
+  <rect x="416" y="161" width="32" height="18" fill="var(--surface)" stroke="var(--cool)" stroke-width="2" />
+  <text x="432" y="175" font-size="13" font-weight="bold" text-anchor="middle" fill="var(--cool)">2</text>
+  <rect x="416" y="141" width="32" height="18" fill="var(--surface)" stroke="var(--cool)" stroke-width="2" />
+  <text x="432" y="155" font-size="13" font-weight="bold" text-anchor="middle" fill="var(--cool)">3</text>
+  <rect x="416" y="117" width="32" height="18" fill="var(--surface)" stroke="var(--cool)" stroke-width="2" stroke-dasharray="4 3" />
+  <text x="432" y="131" font-size="13" font-weight="bold" text-anchor="middle" fill="var(--cool)">4</text>
+  <text x="458" y="131" font-size="13" font-weight="bold" fill="var(--cool)">dördüncü taş sığmıyor</text>
+  <text x="20" y="346" font-size="13" font-weight="bold" fill="var(--text)">Tek hamleye bakınca fark yok: iki tahtada da hiçbir sütun dolu değil.</text>
+  <text x="20" y="376" font-size="13" fill="var(--text-muted)">ayırt eden dizinin uzunluğu (hamle)</text>
+  <line x1="80" y1="398" x2="660" y2="398" stroke="var(--border)" />
+  <line x1="98" y1="390" x2="98" y2="406" stroke="var(--text-faint)" />
+  <line x1="152" y1="390" x2="152" y2="406" stroke="var(--accent)" />
+  <line x1="624" y1="390" x2="624" y2="406" stroke="var(--text-faint)" />
+  <text x="98" y="424" font-size="13" text-anchor="middle" fill="var(--text-muted)">1</text>
+  <text x="152" y="424" font-size="13" font-weight="bold" text-anchor="middle" fill="var(--accent)">4</text>
+  <text x="624" y="424" font-size="13" text-anchor="middle" fill="var(--text-muted)">30</text>
+  <text x="24" y="448" font-size="13" fill="var(--text-muted)">1: tek hamlelik sınav</text>
+  <text x="220" y="448" font-size="13" font-weight="bold" fill="var(--accent)">4: en kısa ayırt eden dizi</text>
+  <text x="480" y="448" font-size="13" fill="var(--text-muted)">30: en geç ayrıldıkları hamle</text>
+  <rect x="20" y="466" width="680" height="76" fill="var(--surface)" stroke="var(--border)" />
+  <text x="34" y="490" font-size="13" font-weight="bold" fill="var(--text)">Kural</text>
+  <text x="34" y="512" font-size="13" fill="var(--text-muted)">Tek adıma bakan sınav, birkaç adım sonra ayrılan iki durumu ayırt edemez;</text>
+  <text x="34" y="532" font-size="13" fill="var(--text-muted)">modelin onları karıştırdığını da ölçemez.</text>
+  <text x="20" y="564" font-size="13" fill="var(--text-faint)">Dolu kareler tahtadaki taşlar, numaralılar birinci sütuna sırayla konan yeni taşlar.</text>
+  <text x="20" y="584" font-size="13" fill="var(--text-faint)">Tahtalar Vafa ve arkadaşlarından.</text>
 </svg>

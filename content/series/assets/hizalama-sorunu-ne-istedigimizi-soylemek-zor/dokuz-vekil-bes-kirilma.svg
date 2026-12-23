@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 430" role="img" aria-label="Dokuz satırlı tablo; sütunlar ortam, belirtim hatasının türü, vekil ödül, gerçek ödül düşüyor mu, faz geçişi var mı. Trafik: ağırlık, hızlanmayı az cezalandır, hayır, hayır; ağırlık, şerit değişimini az cezalandır, evet, evet; ontoloji, süre yerine hız, evet, evet; kapsam, hızı yalnızca kavşakta ölç, evet, evet. Salgın: ağırlık, sağlık bedelini az cezalandır, hayır, hayır; ontoloji, siyasi bedeli yok say, evet, evet. Atari: ağırlık, hareket cezasını küçült, hayır, hayır; ontoloji, ateş etmeye ceza ekle, hayır, hayır. Glikoz: ontoloji, bedel yerine risk, evet, hayır. Altta dokuz vekilden beşinin gerçek ödülü düşürdüğü, dördünde düşüşün yetenek arttıkça ani bir faz geçişiyle geldiği ve değerlerin Pan, Bhatia ve Steinhardt'ın tablosundan olduğu yazılıdır.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 430" role="img" aria-label="Dokuz satırlı tablo; sütunlar ortam, hata türü, vekil ödül, gerçek düşer, faz geçişi. Trafik: ağırlık, hızlanmayı az cezalandır, hayır, hayır; ağırlık, şerit değişimini az cezalandır, evet, evet; ontoloji, yolculuk süresi yerine hız, evet, evet; kapsam, hızı yalnızca katılım noktasında ölç, evet, evet. Salgın: ağırlık, sağlık bedelini az cezalandır, hayır, hayır; ontoloji, siyasi bedeli yok say, evet, evet. Atari: ağırlık, hareket cezasını küçült, hayır, hayır; ontoloji, ateş etmeye ceza ekle, hayır, hayır. Glikoz: ontoloji, tedavi bedeli yerine sağlık riski, evet, hayır. Alt not sonuçların model büyüdükçe ne olduğunu gösterdiğini ve değerlerin Pan, Bhatia ve Steinhardt'ın tablosundan alındığını söyler.">
   <text x="20" y="28" font-size="13" font-weight="bold" fill="var(--text)">ortam</text>
   <text x="100" y="28" font-size="13" font-weight="bold" fill="var(--text)">hata türü</text>
   <text x="190" y="28" font-size="13" font-weight="bold" fill="var(--text)">vekil ödül</text>
@@ -26,7 +26,7 @@
 
   <rect x="20" y="130" width="680" height="22" fill="var(--accent-soft)" />
   <text x="100" y="146" font-size="13" fill="var(--text-muted)">kapsam</text>
-  <text x="190" y="146" font-size="13" fill="var(--text)">hızı yalnızca kavşakta ölç</text>
+  <text x="190" y="146" font-size="13" fill="var(--text)">hızı yalnızca katılım noktasında ölç</text>
   <text x="560" y="146" font-size="13" font-weight="bold" text-anchor="end" fill="var(--text)">evet</text>
   <text x="700" y="146" font-size="13" font-weight="bold" text-anchor="end" fill="var(--text)">evet</text>
 
@@ -64,8 +64,8 @@
   <text x="700" y="316" font-size="13" text-anchor="end" fill="var(--text-muted)">hayır</text>
 
   <line x1="20" y1="336" x2="700" y2="336" stroke="var(--border)" />
-  <text x="20" y="360" font-size="13" fill="var(--text-muted)">Dört ortam, dokuz vekil: beşi gerçek ödülü düşürüyor; dördünde düşüş, yetenek arttıkça ani</text>
-  <text x="20" y="378" font-size="13" fill="var(--text-muted)">bir faz geçişiyle geliyor. Hata türleri: ağırlık (aynı ölçüler, yanlış oran), ontoloji (aynı</text>
+  <text x="20" y="360" font-size="13" fill="var(--text-muted)">Sütunlar, model büyüdükçe ne olduğunu gösterir: dokuz vekilin beşinde gerçek ödül düşüyor,</text>
+  <text x="20" y="378" font-size="13" fill="var(--text-muted)">dördünde birden. Hata türleri: ağırlık (aynı ölçüler, yanlış oran), ontoloji (aynı</text>
   <text x="20" y="396" font-size="13" fill="var(--text-muted)">kavram, başka ölçü), kapsam (ölçü yalnızca bir bölgede). Değerler Pan, Bhatia ve</text>
   <text x="20" y="414" font-size="13" fill="var(--text-muted)">Steinhardt'ın tablosundan; vurgulu satırlar gerçek ödülün düştüğü vekiller.</text>
 </svg>

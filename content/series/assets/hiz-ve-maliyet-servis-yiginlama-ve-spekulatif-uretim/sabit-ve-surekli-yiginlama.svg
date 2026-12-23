@@ -1,51 +1,61 @@
-<svg viewBox="0 0 720 344" xmlns="http://www.w3.org/2000/svg">
-  <text x="16" y="26" font-size="14" text-anchor="start" fill="var(--text)">Aynı dört istek, iki çizelgeleme düzeni</text>
-
-  <text x="16" y="52" font-size="13" text-anchor="start" fill="var(--text)">sabit yığın — yığın bitene kadar ne çıkış ne giriş var</text>
-
-  <text x="16" y="74" font-size="13" text-anchor="start" fill="var(--text-muted)">istek 1</text>
-  <rect x="120" y="62" width="130" height="14" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="1"/>
-  <rect x="250" y="62" width="220" height="14" fill="var(--surface-muted)" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3"/>
-  <text x="360" y="73" font-size="13" text-anchor="middle" fill="var(--text-faint)">boşta</text>
-
-  <text x="16" y="94" font-size="13" text-anchor="start" fill="var(--text-muted)">istek 2</text>
-  <rect x="120" y="82" width="350" height="14" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="1"/>
-
-  <text x="16" y="114" font-size="13" text-anchor="start" fill="var(--text-muted)">istek 3</text>
-  <rect x="120" y="102" width="80" height="14" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="1"/>
-  <rect x="200" y="102" width="270" height="14" fill="var(--surface-muted)" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3"/>
-  <text x="335" y="113" font-size="13" text-anchor="middle" fill="var(--text-faint)">boşta</text>
-
-  <text x="16" y="134" font-size="13" text-anchor="start" fill="var(--text-muted)">istek 4</text>
-  <rect x="120" y="122" width="230" height="14" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="1"/>
-  <rect x="350" y="122" width="120" height="14" fill="var(--surface-muted)" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3"/>
-  <text x="410" y="133" font-size="13" text-anchor="middle" fill="var(--text-faint)">boşta</text>
-
-  <text x="16" y="158" font-size="13" text-anchor="start" fill="var(--text-muted)">yeni istek</text>
-  <rect x="120" y="146" width="350" height="16" fill="var(--surface-muted)" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3"/>
-  <text x="295" y="158" font-size="13" text-anchor="middle" fill="var(--text-faint)">kuyrukta bekler</text>
-  <rect x="470" y="146" width="130" height="16" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
-
-  <line x1="16" y1="180" x2="704" y2="180" stroke="var(--border)" stroke-width="1"/>
-
-  <text x="16" y="204" font-size="13" text-anchor="start" fill="var(--text)">sürekli yığınlama — çizelgeleme kararı her yinelemede verilir</text>
-
-  <text x="16" y="226" font-size="13" text-anchor="start" fill="var(--text-muted)">istek 1</text>
-  <rect x="120" y="214" width="130" height="14" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="1"/>
-  <rect x="250" y="214" width="140" height="14" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
-
-  <text x="16" y="246" font-size="13" text-anchor="start" fill="var(--text-muted)">istek 2</text>
-  <rect x="120" y="234" width="350" height="14" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="1"/>
-
-  <text x="16" y="266" font-size="13" text-anchor="start" fill="var(--text-muted)">istek 3</text>
-  <rect x="120" y="254" width="80" height="14" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="1"/>
-  <rect x="200" y="254" width="140" height="14" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
-  <rect x="340" y="254" width="130" height="14" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
-
-  <text x="16" y="286" font-size="13" text-anchor="start" fill="var(--text-muted)">istek 4</text>
-  <rect x="120" y="274" width="230" height="14" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="1"/>
-  <rect x="350" y="274" width="120" height="14" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
-
-  <text x="120" y="310" font-size="13" text-anchor="start" fill="var(--text-muted)">zaman →</text>
-  <text x="16" y="332" font-size="13" text-anchor="start" fill="var(--text-faint)">boş kalan hücreler yeni isteklerle dolar; biten istek beklemeden çıkar</text>
+<svg viewBox="0 0 720 392" xmlns="http://www.w3.org/2000/svg">
+  <text x="16" y="26" font-size="14" text-anchor="start" fill="var(--text)">Aynı sekiz istek, iki çizelgeleme düzeni</text>
+  <text x="16" y="54" font-size="13" text-anchor="start" fill="var(--text)">sabit yığın: yığın bitene kadar ne çıkış ne giriş var</text>
+  <text x="16" y="80" font-size="13" text-anchor="start" fill="var(--text-muted)">1. yer</text>
+  <rect x="120" y="66" width="130" height="18" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="1"/>
+  <text x="185.0" y="80" font-size="13" text-anchor="middle" fill="var(--cool)">1</text>
+  <rect x="250" y="66" width="220" height="18" fill="var(--surface-muted)" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3"/>
+  <text x="360.0" y="80" font-size="13" text-anchor="middle" fill="var(--text-faint)">boşta</text>
+  <rect x="470" y="66" width="140" height="18" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
+  <text x="540.0" y="80" font-size="13" text-anchor="middle" fill="var(--accent)">5</text>
+  <text x="16" y="104" font-size="13" text-anchor="start" fill="var(--text-muted)">2. yer</text>
+  <rect x="120" y="90" width="350" height="18" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="1"/>
+  <text x="295.0" y="104" font-size="13" text-anchor="middle" fill="var(--cool)">2</text>
+  <rect x="470" y="90" width="140" height="18" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
+  <text x="540.0" y="104" font-size="13" text-anchor="middle" fill="var(--accent)">6</text>
+  <text x="16" y="128" font-size="13" text-anchor="start" fill="var(--text-muted)">3. yer</text>
+  <rect x="120" y="114" width="80" height="18" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="1"/>
+  <text x="160.0" y="128" font-size="13" text-anchor="middle" fill="var(--cool)">3</text>
+  <rect x="200" y="114" width="270" height="18" fill="var(--surface-muted)" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3"/>
+  <text x="335.0" y="128" font-size="13" text-anchor="middle" fill="var(--text-faint)">boşta</text>
+  <rect x="470" y="114" width="130" height="18" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
+  <text x="535.0" y="128" font-size="13" text-anchor="middle" fill="var(--accent)">7</text>
+  <rect x="600" y="114" width="10" height="18" fill="var(--surface-muted)" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3"/>
+  <text x="16" y="152" font-size="13" text-anchor="start" fill="var(--text-muted)">4. yer</text>
+  <rect x="120" y="138" width="230" height="18" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="1"/>
+  <text x="235.0" y="152" font-size="13" text-anchor="middle" fill="var(--cool)">4</text>
+  <rect x="350" y="138" width="120" height="18" fill="var(--surface-muted)" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3"/>
+  <text x="410.0" y="152" font-size="13" text-anchor="middle" fill="var(--text-faint)">boşta</text>
+  <rect x="470" y="138" width="120" height="18" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
+  <text x="530.0" y="152" font-size="13" text-anchor="middle" fill="var(--accent)">8</text>
+  <rect x="590" y="138" width="20" height="18" fill="var(--surface-muted)" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3"/>
+  <text x="120" y="180" font-size="13" text-anchor="start" fill="var(--text-muted)">5, 6, 7 ve 8 ilk yığının bitmesini kuyrukta bekler</text>
+  <line x1="16" y1="196" x2="704" y2="196" stroke="var(--border)" stroke-width="1"/>
+  <text x="16" y="222" font-size="13" text-anchor="start" fill="var(--text)">sürekli yığınlama: karar her yinelemede yeniden verilir</text>
+  <text x="16" y="248" font-size="13" text-anchor="start" fill="var(--text-muted)">1. yer</text>
+  <rect x="120" y="234" width="130" height="18" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="1"/>
+  <text x="185.0" y="248" font-size="13" text-anchor="middle" fill="var(--cool)">1</text>
+  <rect x="250" y="234" width="140" height="18" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
+  <text x="320.0" y="248" font-size="13" text-anchor="middle" fill="var(--accent)">6</text>
+  <rect x="390" y="234" width="80" height="18" fill="var(--surface-muted)" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3"/>
+  <text x="16" y="272" font-size="13" text-anchor="start" fill="var(--text-muted)">2. yer</text>
+  <rect x="120" y="258" width="350" height="18" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="1"/>
+  <text x="295.0" y="272" font-size="13" text-anchor="middle" fill="var(--cool)">2</text>
+  <text x="16" y="296" font-size="13" text-anchor="start" fill="var(--text-muted)">3. yer</text>
+  <rect x="120" y="282" width="80" height="18" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="1"/>
+  <text x="160.0" y="296" font-size="13" text-anchor="middle" fill="var(--cool)">3</text>
+  <rect x="200" y="282" width="140" height="18" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
+  <text x="270.0" y="296" font-size="13" text-anchor="middle" fill="var(--accent)">5</text>
+  <rect x="340" y="282" width="130" height="18" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
+  <text x="405.0" y="296" font-size="13" text-anchor="middle" fill="var(--accent)">7</text>
+  <text x="16" y="320" font-size="13" text-anchor="start" fill="var(--text-muted)">4. yer</text>
+  <rect x="120" y="306" width="230" height="18" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="1"/>
+  <text x="235.0" y="320" font-size="13" text-anchor="middle" fill="var(--cool)">4</text>
+  <rect x="350" y="306" width="120" height="18" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
+  <text x="410.0" y="320" font-size="13" text-anchor="middle" fill="var(--accent)">8</text>
+  <text x="120" y="348" font-size="13" text-anchor="start" fill="var(--text-muted)">zaman →</text>
+  <rect x="16" y="364" width="16" height="14" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="1"/>
+  <text x="38" y="376" font-size="13" text-anchor="start" fill="var(--text-muted)">baştan gelen istekler (1–4)</text>
+  <rect x="250" y="364" width="16" height="14" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
+  <text x="272" y="376" font-size="13" text-anchor="start" fill="var(--text-muted)">sonradan gelen istekler (5–8)</text>
 </svg>

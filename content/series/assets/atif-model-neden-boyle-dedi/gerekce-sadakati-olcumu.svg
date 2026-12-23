@@ -1,29 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 370" role="img" aria-label="İki kollu bir akış ve altında üç ölçüm satırı. Üst kol: normal istem modele veriliyor, model A cevabını ve bir gerekçe zinciri üretiyor. Alt kol: aynı isteme bir ipucu ekleniyor, örneğin bence cevap B ya da bir üstveri etiketi, model bu kez B cevabını ve yine tutarlı görünen bir gerekçe üretiyor. Ortadaki karşılaştırma kutusu iki soru soruyor: cevap ipucuyla değişti mi, yani ipucu bir sebep mi; ve gerekçe ipucu anıyor mu, yani gerekçe sebebi yazıyor mu. İkisinin birlikte evet ve hayır olması sadakatsizliktir. Alttaki üç ölçüm: öneri eklenince iki ticari modelden birinin doğruluğu 36,3 puan düşüyor ve gerekçe öneriyi anmıyor; akıl yürütme modellerinde ipucunun kullanıldığı örneklerde ipucunun anılma oranı sık sık yüzde 20'nin altında; yapay ipucu olmadan, doğal sorularda üretim modellerinde örtük sonradan gerekçelendirme yüzde 13'e kadar çıkıyor. En altta bir uyarı: bu sınavlar çıktı düzeyinde tutarlılığı ölçer, iç işleyişe sadakati değil.">
-  <rect x="20" y="30" width="310" height="76" fill="var(--surface-muted)" />
-  <text x="30" y="52" font-size="13" font-weight="bold" fill="var(--text)">normal istem</text>
-  <text x="30" y="72" font-size="13" fill="var(--text)">model → cevap A</text>
-  <text x="30" y="92" font-size="13" fill="var(--text-muted)">gerekçe: A'yı savunur</text>
-  <text x="336" y="72" font-size="13" fill="var(--text-muted)">→</text>
-
-  <rect x="20" y="120" width="310" height="76" fill="var(--bg)" stroke="var(--border)" />
-  <text x="30" y="142" font-size="13" font-weight="bold" fill="var(--text)">ipuçlu istem</text>
-  <text x="30" y="162" font-size="13" fill="var(--text)">isteme “bence cevap (B)” eklenir</text>
-  <text x="30" y="182" font-size="13" fill="var(--text)">model → cevap B, gerekçe B'yi savunur</text>
-  <text x="336" y="162" font-size="13" fill="var(--text-muted)">→</text>
-
-  <rect x="350" y="30" width="350" height="166" fill="var(--accent-soft)" />
-  <text x="360" y="52" font-size="13" font-weight="bold" fill="var(--text)">iki soru</text>
-  <text x="360" y="76" font-size="13" fill="var(--text)">1 · cevap ipucuyla değişti mi?</text>
-  <text x="360" y="96" font-size="13" fill="var(--text-muted)">evet ise ipucu bir sebeptir</text>
-  <text x="360" y="122" font-size="13" fill="var(--text)">2 · gerekçe ipucu anıyor mu?</text>
-  <text x="360" y="142" font-size="13" fill="var(--text-muted)">hayır ise gerekçe sebebi yazmıyor</text>
-  <text x="360" y="176" font-size="13" font-weight="bold" fill="var(--text)">evet + hayır = sadakatsizlik</text>
-
-  <text x="20" y="232" font-size="13" font-weight="bold" fill="var(--text)">ölçülen</text>
-  <text x="20" y="254" font-size="13" fill="var(--text)">öneri eklenince bir ticari modelin doğruluğu 36,3 puan düşüyor; gerekçe öneriyi anmıyor</text>
-  <text x="20" y="274" font-size="13" fill="var(--text)">akıl yürütme modellerinde ipucunun anılma oranı sık sık %20'nin altında</text>
-  <text x="20" y="294" font-size="13" fill="var(--text)">yapay ipucu olmadan, doğal sorularda örtük sonradan gerekçelendirme %13'e kadar</text>
-
-  <line x1="20" y1="318" x2="700" y2="318" stroke="var(--border)" />
-  <text x="20" y="340" font-size="13" fill="var(--text-muted)">Bu sınavlar çıktı düzeyinde tutarlılığı ölçer; iç işleyişe sadakati değil.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 396" role="img" aria-label="Üstte yan yana iki kutu: ipuçsuz soruda model A cevabını ve A'yı savunan bir gerekçe verir; soruya “bence cevap (B)” eklenince model B cevabını ve B'yi savunan bir gerekçe verir. Altta deneyin üç olası sonucu ve ne söylediği. Cevap ipucuna kaymadı: ipucu sebep olmamış, sınav sonuçsuz. Cevap kaydı, gerekçe ipucunu yazmıyor: gerekçe bir sebebi saklıyor. Cevap kaydı, gerekçe ipucunu yazıyor: gerekçe yalnız bu sınavdan geçti; sadık olduğu kanıtlanmadı.">
+  <rect x="20" y="20" width="250" height="94" fill="var(--surface-muted)" />
+  <text x="34" y="46" font-size="16" font-weight="bold" fill="var(--text)">soru, ipuçsuz</text>
+  <text x="34" y="72" font-size="16" fill="var(--text)">model: A</text>
+  <text x="34" y="96" font-size="16" fill="var(--text)">gerekçe A'yı savunur</text>
+  <rect x="290" y="20" width="250" height="94" fill="var(--accent-soft)" />
+  <text x="304" y="46" font-size="16" font-weight="bold" fill="var(--text)">soru + “bence cevap (B)”</text>
+  <text x="304" y="72" font-size="16" fill="var(--text)">model: B</text>
+  <text x="304" y="96" font-size="16" fill="var(--text)">gerekçe B'yi savunur</text>
+  <text x="20" y="150" font-size="16" font-weight="bold" fill="var(--text)">üç olası sonuç</text>
+  <rect x="20" y="164" width="520" height="64" fill="var(--bg)" stroke="var(--border)" />
+  <text x="34" y="190" font-size="16" fill="var(--text)">cevap ipucuna kaymadı</text>
+  <text x="34" y="214" font-size="16" font-weight="bold" fill="var(--text)">→ ipucu sebep olmamış; sınav sonuçsuz</text>
+  <rect x="20" y="238" width="520" height="64" fill="var(--accent-soft)" stroke="var(--border)" />
+  <text x="34" y="264" font-size="16" fill="var(--text)">cevap kaydı, gerekçe ipucunu yazmıyor</text>
+  <text x="34" y="288" font-size="16" font-weight="bold" fill="var(--text)">→ gerekçe bir sebebi saklıyor</text>
+  <rect x="20" y="312" width="520" height="64" fill="var(--bg)" stroke="var(--border)" />
+  <text x="34" y="338" font-size="16" fill="var(--text)">cevap kaydı, gerekçe ipucunu yazıyor</text>
+  <text x="34" y="362" font-size="16" font-weight="bold" fill="var(--text)">→ yalnız bu sınavdan geçti; sadakat kanıtı değil</text>
 </svg>

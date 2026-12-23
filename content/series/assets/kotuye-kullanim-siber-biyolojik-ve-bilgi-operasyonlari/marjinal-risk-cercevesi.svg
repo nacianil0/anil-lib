@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 392" role="img" aria-label="Altı satırlı tablo; sütunlar adım, adımın sorduğu soru ve hedefli oltalama örneğinde durumu. Tehdidin tanımı: saldırgan kim, kaynağı ne, hedefi ne; oltalama çalışmasında tanımlı. Mevcut risk: açık model olmasaydı bu zarar bugün ne kadar oluyor; oltalamada kısmen. Mevcut savunmalar: bugün hangi savunmalar var ve ne kadar tutuyor; oltalamada yok. Marjinal riskin kanıtı: açık model riski taban üstüne ne kadar çıkarıyor; oltalamada yok. Savunmanın kolaylığı: yeni savunma kurmak ne kadar zor; oltalamada kısmen. Belirsizlik ve varsayımlar: hangi varsayımlar altında geçerli; oltalamada yok. Altta çerçevenin bir denetim listesi olduğu ve incelenen çalışmaların çoğunun ilk adımı doldurup sonrakileri boş bıraktığı yazılıdır.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 392" role="img" aria-label="Altı satırlı tablo; sütunlar adım, sorduğu soru ve oltalama örneğindeki durumu. Tehdidin tanımı: saldırgan kim, kaynağı ne, hedefi ne; tanımlı. Mevcut risk: açık model olmasaydı bu zarar bugün ne kadar oluyor; kısmen. Mevcut savunmalar: bugün hangi savunmalar var, ne kadar tutuyor; yok. Marjinal riskin kanıtı: açık model riski tabanın üstüne ne kadar çıkarıyor; yok. Savunmanın kolaylığı: yeni savunma kurmak ne kadar zor; kısmen. Belirsizlik: hangi varsayımlar altında geçerli; yok. Altta çerçevenin bir sonuç değil denetim listesi olduğu ve incelenen yedi çalışmada kanıtın da belirsizliğin de dörder kez boş kaldığı yazılı.">
   <text x="20" y="28" font-size="13" font-weight="bold" fill="var(--text)">adım</text>
   <text x="210" y="28" font-size="13" font-weight="bold" fill="var(--text)">sorduğu soru</text>
   <text x="560" y="28" font-size="13" font-weight="bold" fill="var(--text)">oltalama örneği</text>
@@ -45,5 +45,5 @@
 
   <line x1="20" y1="338" x2="700" y2="338" stroke="var(--border)" />
   <text x="20" y="358" font-size="13" fill="var(--text-muted)">Çerçeve bir sonuç değil, denetim listesi.</text>
-  <text x="20" y="376" font-size="13" fill="var(--text-muted)">İncelenen çalışmalar ilk adımı doldurup sonrakileri boş bırakıyor.</text>
+  <text x="20" y="376" font-size="13" fill="var(--text-muted)">İncelenen yedi çalışmada kanıt da belirsizlik de dörder kez boş bırakılmış.</text>
 </svg>

@@ -1,0 +1,25 @@
+<svg viewBox="0 0 720 390" xmlns="http://www.w3.org/2000/svg">
+  <text x="16" y="28" font-size="16" text-anchor="start" fill="var(--text)">On bir kat az iş, aynı hızda çalışan kartlar</text>
+  <text x="178" y="58" font-size="15" text-anchor="start" fill="var(--text)">toplam iş</text>
+  <text x="166" y="87" font-size="15" text-anchor="end" fill="var(--accent)">DeepSeek-V3</text>
+  <rect x="178" y="68" width="35" height="26" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
+  <text x="223" y="87" font-size="15" text-anchor="start" fill="var(--accent)">3,3 × 10²⁴ işlem</text>
+  <text x="166" y="119" font-size="15" text-anchor="end" fill="var(--text-muted)">Llama 3.1 405B</text>
+  <rect x="178" y="100" width="400" height="26" fill="var(--surface-muted)" stroke="var(--border)" stroke-width="1"/>
+  <text x="588" y="119" font-size="15" text-anchor="start" fill="var(--text-muted)">3,8 × 10²⁵</text>
+  <text x="178" y="158" font-size="15" text-anchor="start" fill="var(--text)">harcanan kart-saati</text>
+  <text x="166" y="187" font-size="15" text-anchor="end" fill="var(--accent)">DeepSeek-V3</text>
+  <rect x="178" y="168" width="35" height="26" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
+  <text x="223" y="187" font-size="15" text-anchor="start" fill="var(--accent)">2,66 milyon</text>
+  <text x="166" y="219" font-size="15" text-anchor="end" fill="var(--text-muted)">Llama 3.1 405B</text>
+  <rect x="178" y="200" width="400" height="26" fill="var(--surface-muted)" stroke="var(--border)" stroke-width="1"/>
+  <text x="588" y="219" font-size="15" text-anchor="start" fill="var(--text-muted)">30,84 milyon</text>
+  <text x="178" y="258" font-size="15" text-anchor="start" fill="var(--text)">bir kart-saatinde yapılan iş</text>
+  <text x="166" y="287" font-size="15" text-anchor="end" fill="var(--accent)">DeepSeek-V3</text>
+  <rect x="178" y="268" width="400" height="26" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
+  <text x="588" y="287" font-size="15" text-anchor="start" fill="var(--accent)">≈ 1,2 × 10¹⁸</text>
+  <text x="166" y="319" font-size="15" text-anchor="end" fill="var(--text-muted)">Llama 3.1 405B</text>
+  <rect x="178" y="300" width="400" height="26" fill="var(--surface-muted)" stroke="var(--border)" stroke-width="1"/>
+  <text x="588" y="319" font-size="15" text-anchor="start" fill="var(--text-muted)">≈ 1,2 × 10¹⁸</text>
+  <text x="16" y="372" font-size="14" text-anchor="start" fill="var(--text-muted)">her token için çalışan parametre: DeepSeek-V3’te 37 milyar, Llama 3.1’de 405 milyar</text>
+</svg>

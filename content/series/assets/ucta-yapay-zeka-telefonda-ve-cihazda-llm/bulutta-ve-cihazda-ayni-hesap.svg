@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" role="img" aria-label="İki sütunlu karşılaştırma tablosu; sütunlar aynı modelin iki çalışma yeri: veri merkezi ve cihaz. Aynı anda hizmet verilen istek sayısı veri merkezinde onlarca ya da yüzlerce, cihazda birdir. Okunan bayt başına yapılan işlem veri merkezinde yığın büyüklüğü kadar, cihazda 16 bitlik ağırlıklarla birdir. Ağırlıkları okumanın bedelini veri merkezinde bütün yığın paylaşır, cihazda tek kullanıcı öder. Neyin sınırladığı veri merkezinde ön dolumda hesap gücü ve üretimde bellek bant genişliğidir, cihazda her iki aşamada da bellek bant genişliğidir. Boşta duran kapasiteyi doldurmanın yolu veri merkezinde sürekli yığınlama ve parçalı ön dolumdur, cihazda böyle bir yol yoktur. En altta bir kayıt: ölçüm aynı yöne bakıyor, cihazda üretim verimi ön dolum veriminin çok altında kalıyor.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 310" role="img" aria-label="İki sütunlu karşılaştırma tablosu: aynı model veri merkezinde ve cihazda. Aynı anda veri merkezinde onlarca ya da yüzlerce istek, cihazda bir istek vardır. Okunan bayt başına işlem veri merkezinde yığın büyüklüğü kadar, cihazda 16 bitlik ağırlıkla birdir. Okuma bedelini birinde bütün yığın, öbüründe tek kullanıcı öder. İki yerde de ön dolumu hesap gücü, üretimi bant genişliği sınırlar. Boşluğu veri merkezinde sürekli yığınlama ve parçalı ön dolum doldurur; cihazda taslağın tahmin ettiği birkaç token'ı birden denetlemek. Altta: telefona geçince değişen, üretimdeki okumayı kimin paylaştığıdır; ön dolumda okumayı iki yerde de istemin token'ları paylaşır.">
   <text x="30" y="24" font-size="13" font-weight="bold" fill="var(--text)">soru</text>
   <text x="280" y="24" font-size="13" font-weight="bold" fill="var(--text)">veri merkezi</text>
   <text x="510" y="24" font-size="13" font-weight="bold" fill="var(--text)">cihaz</text>
@@ -21,17 +21,17 @@
   <text x="30" y="152" font-size="13" fill="var(--text)">neyi sınırlıyor</text>
   <text x="280" y="152" font-size="13" fill="var(--text)">ön dolumda hesap gücü,</text>
   <text x="280" y="170" font-size="13" fill="var(--text)">üretimde bant genişliği</text>
-  <text x="510" y="152" font-size="13" fill="var(--accent)">iki aşamada da</text>
-  <text x="510" y="170" font-size="13" fill="var(--accent)">bant genişliği</text>
+  <text x="510" y="152" font-size="13" fill="var(--accent)">ön dolumda hesap gücü,</text>
+  <text x="510" y="170" font-size="13" fill="var(--accent)">üretimde bant genişliği</text>
 
   <rect x="20" y="182" width="680" height="48" fill="var(--surface-muted)" />
   <text x="30" y="202" font-size="13" fill="var(--text)">boşluğu doldurma yolu</text>
   <text x="280" y="202" font-size="13" fill="var(--text)">sürekli yığınlama,</text>
   <text x="280" y="220" font-size="13" fill="var(--text)">parçalı ön dolum</text>
-  <text x="510" y="202" font-size="13" fill="var(--accent)">yok</text>
+  <text x="510" y="202" font-size="13" fill="var(--accent)">taslağın tahmin ettiği</text>
+  <text x="510" y="220" font-size="13" fill="var(--accent)">token'ları birden denetleme</text>
 
   <line x1="20" y1="248" x2="700" y2="248" stroke="var(--border)" />
-  <text x="20" y="272" font-size="13" fill="var(--text-muted)">Ölçüm aynı yöne bakıyor: cihazda üretim verimi, ön dolum veriminin çok altında</text>
-  <text x="20" y="290" font-size="13" fill="var(--text-muted)">kalıyor.</text>
-  <text x="20" y="314" font-size="13" fill="var(--text-muted)">Bulutun bütün servis mühendisliği o paydayı büyütmek üzerine kuruluydu.</text>
+  <text x="20" y="272" font-size="13" fill="var(--text-muted)">Telefona geçince değişen, üretimdeki okumayı kimin paylaştığı. Ön dolumda okumayı</text>
+  <text x="20" y="290" font-size="13" fill="var(--text-muted)">iki yerde de istemin token'ları paylaşır.</text>
 </svg>

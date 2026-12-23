@@ -5,34 +5,32 @@ slug: kendi-egitim-kosun-tokenizer-veri-ve-dongu
 category: models-and-training
 level: advanced
 reading_order: 104
-summary: "103. makalenin 364 parametresini gerçekten eğitir: bu serinin kendi metni üzerinde sıfırdan kurulmuş bir BPE tokenizer'ı, sözlük boyunun ölçülmüş marjinal getirisi, kaybın durduğu entropi tabanı ve beş tohumun ikisinin kuralı hiç öğrenememesi."
+summary: "Küçücük bir dil modelini baştan sona kendimiz eğitiyoruz. Kaybı düşmeyi bıraktığında dilin kuralını öğrenmiş mi, yoksa yolda takılmış mı? Bunu ayırt etmek için eğitimden önce ne hesaplamak gerektiğini gösterir."
 tags:
   - egitim-dongusu
   - bpe
   - sozluk-boyu
   - entropi-tabani
   - kosular-arasi-sapma
-content_hash: sha256:56236ebd226451aa82f0c89685bc36834db9379b0562f825092e3afabd041843
+content_hash: sha256:15490de2dec7ee96b89105957dabbd73026352e6a226304d2c2d1c3f2773249f
 classification_version: 1
 classification_batch: 25
-revised_at: "2026-09-25"
-revision_note: "Beş tohumun sonucu tek bir kayıp ekseninde çizildi; sözlük tablosundaki iki türetilmiş sayı ve ters yazılmış sütun başlığı düzeltildi."
+revised_at: "2026-12-24"
+revision_note: "Üç yanlış düzeldi: okullarda kelimesinin kökü seyrek geçtiği için bölünüyor; büyük sözlük bu küçük modelde hesabı artırıyor; takılan koşuları sapma saymıyor."
 ---
 ## Ağırlıkları kim yazacak
 
-103\. makale elimizde 364 sayılık bir makine bıraktı. Sayıların hepsi rastgele çekilmişti ve model, dört cümlelik bir dilin tek kuralını bilmiyordu; verdiği kayıp düz tahminciden bile kötüydü. Eksik olan şey mimari değil, mimarinin içindeki sayılar.
+Aynı küçük modeli aynı dört cümleyle, aynı ayarlarla beş kez eğittik. Koşudan koşuya yalnız ağırlıkların başlangıçtaki rastgele değerleri değişti. Üç koşuda kayıp 0,463 dolayında durdu, ikisinde 0,695 dolayında. İlk üç model dilin tek kuralını biliyor, son ikisi o kuralın geçtiği yerde yazı tura atıyor. Oysa takılan bir koşunun eğrisi de başaranınki gibi düzleşir ve bitmiş görünür. Kaybı düşmeyi bırakmış bir modele bakıp hangisi olduğunu nasıl anlarsın?
 
-Onları yazacak yordamı 2\. makaleden beri biliyoruz: tahmin et, kaybı ölç, gradyanı al, parametreleri kaybı azaltacak yönde oynat, baştan. 8\. makalede aynı döngünün trilyonlarca token üzerinde nasıl koştuğunu görmüştük. Bu makalede döngüyü **kendimiz** çalıştırıyoruz ve ölçek o kadar küçük ki her sayıyı görebiliyoruz.
-
-Ama önce bir borç var. Seri boyunca token'ı hazır aldık: 4\. makalede bayt çifti kodlamasının nasıl çalıştığını görmüş, 15\. makalede sözlük boyunun bir tahsis kararı olduğunu söylemiştik — ikisinde de tokenizer başkasının kurduğu bir araçtı. Bu makalede onu da kendimiz kuruyoruz, üstelik elimizin altındaki en tanıdık metinle: bu serinin kendi makaleleriyle.
+Model, 103\. makalede kurduğumuz 364 parametrelik Transformer. Orada ağırlıkları rastgeleydi ve tahmini, yedi kelimeye eşit pay veren düz tahminciden bile kötüydü. Şimdi o ağırlıkları eğitim yazacak. Önce, seri boyunca hazır aldığımız bir parçayı da kendimiz yapalım.
 
 ## Tokenizer'ı kendimiz kurmak
 
-Derlem şu: yayımlanmış 102 makalenin Türkçe gövdesi. Kaynakçaları, şekil sözdizimini ve bağlantı hedeflerini attıktan sonra geriye 255.071 kelime, 28.585 farklı kelime ve 1.484.770 harf kalıyor.
+Derlem, bu serinin yayımlanmış ilk 102 makalesinin Türkçe gövdesi. Kaynakçaları, şekil sözdizimini ve bağlantı hedeflerini atıp metni küçük harfe çevirince geriye 255.071 kelime, 28.585 farklı kelime ve toplam 1.484.770 harf ile rakam kalıyor.
 
-Başlangıç noktası harf düzeyi: her kelime harflerine bölünür ve sonuna bir kelime-sonu işareti konur. Bu hâliyle derlem 1.739.841 token tutuyor, sözlük yalnızca 85 birimden oluşuyor ve kelime başına 6,821 token düşüyor. 4\. makalede bu uzlaşının iki ucunu görmüştük; işte sol uç, ölçülmüş hâliyle.
+Harf düzeyinden başlıyoruz: her kelime harflerine bölünür ve sonuna bir kelime sonu işareti konur. Bu işareti `·` ile göstereceğiz. Sözlükte 85 birim var: 29 Türk harfinin yanında rakamlar, w, x, q, şapkalı harfler, formüllerdeki Yunan harfleri ve işaretin kendisi. Derlem bu hâliyle 1.484.770 + 255.071 = 1.739.841 token tutuyor, kelime başına 6,821. 4\. makaledeki iki uçtan biri bu: sözlük çok küçük, dizi çok uzun.
 
-Şimdi Rico Sennrich ve arkadaşlarının ACL 2016'da dile uyarladığı algoritmayı çalıştırıyoruz: en sık geçen komşu ikiliyi bul, onu tek bir birime birleştir, tekrarla. İlk on iki birleştirme şunlar:
+Şimdi Rico Sennrich ve arkadaşlarının ACL 2016'da kelime bölmeye uyarladığı algoritmayı, bayt çifti kodlamasını (BPE) çalıştırıyoruz: en sık geçen komşu ikiliyi bul, onu tek bir birime birleştir, tekrarla. İlk on iki birleştirme şunlar:
 
 | # | Birleştirilen | Sonuç | Sıklık |
 |---|---|---|---|
@@ -49,19 +47,17 @@ Başlangıç noktası harf düzeyi: her kelime harflerine bölünür ve sonuna b
 | 11 | k + kelime sonu | k· | 14.938 |
 | 12 | a + n | an | 13.456 |
 
-Okunacak şey ilk beşin hepsinin aynı türden olması: bir ünsüz ya da ünlü ile **kelime sonu** işareti. Algoritma Türkçenin ne olduğunu bilmiyor; yalnızca sayıyor. Ama Türkçede kelimenin son harfi eklerin taşıyıcısıdır ve bu yüzden en sık geçen ikililer kelime sonlarında birikiyor. Devamı da aynı yöne gidiyor: 19. birleştirme "bir", 27. birleştirme "yor", 30. birleştirme "ve". Yani sıklıktan başka hiçbir bilgi verilmemiş bir algoritma, üçüncü onlukta Türkçenin şimdiki zaman ekini buluyor.
+İlk beşinin hepsinde kelime sonu işareti var. Bunu Türkçenin eklerine yormak kolay, ama asıl neden işaretin kendisi. Her kelimede bir kez geçtiği için derlemin en sık birimi odur; sık geçen bir harfle kurduğu ikili de listenin başına çıkar. Bu beş satır yalnız şunu söylüyor: kelimelerin yüzde 61'i beş harften biriyle bitiyor (154.563 ÷ 255.071). İşaretin payını sınamak için sayımı makalelerin sonraki hâliyle yineledik ve her kelimenin harflerini kendi içinde karıştırdık. Ortada ek kalmadığı hâlde ilk beş birleştirmenin dördünde yine aynı işaret çıktı.
 
-Bu, 15\. makaledeki uyarının ters yüzü. Orada sınırların "dilbilgisine göre değil sıklığa göre" çizildiğini ve bu yüzden harflerin ızgaraya rastgele dağıldığını söylemiştik. Burada aynı sebep tersine çalışıyor: Türkçede sık olan şey zaten ektir, dolayısıyla sıklık ile dilbilgisi bir süre aynı yöne gidiyor. İkisinin ayrıştığı yeri de görüyoruz — 4\. makalenin örnek kelimesi "okullarda", bizim tokenizer'ımızda `ok | ul | larda` diye bölünüyor. Ek doğru bulunmuş, kök ikiye kırılmış. Sebep basit: bu derlemde okul geçmiyor, ekler geçiyor.
+Türkçenin payı biraz sonra görünüyor. 27. birleştirme `yor·`: algoritma, kelimelerin nerede bittiğinden başka bir şey bilmeden, yalnız sayarak şimdiki zaman ekini buldu. Ama aynı sayım 19. sırada `bir·`i, 30. sırada `ve·`yi de veriyor. Ek aramıyor, sık geçen parçayı alıyor.
 
-![İki bölmeli bir şekil. Üst bölmede on iki satırlık bir tablo durur; sütunlar sıra, birleştirilen ikili, sonuç ve sıklıktır. Birinci satır n artı kelime sonu, sonuç n nokta, 38.115 kez. İkinci satır r artı kelime sonu, 33.558. Üçüncü satır e artı kelime sonu, 32.573. Dördüncü satır i artı kelime sonu, 27.664. Beşinci satır a artı kelime sonu, 22.653. Altıncı satır a artı r, sonuç ar, 20.306. Yedinci satır ı artı kelime sonu, 18.929. Sekizinci satır b artı i, sonuç bi, 16.392. Dokuzuncu satır d artı e, sonuç de, 15.625. Onuncu satır l artı e, sonuç le, 15.034. On birinci satır k artı kelime sonu, 14.938. On ikinci satır a artı n, sonuç an, 13.456. Alt bölmede üç kutu vardır. Birinci kutuda ilk beşin ortak yanı durur: hepsi bir harf ile kelime sonu işaretinin birleşmesidir, çünkü Türkçede eklerin taşıyıcısı kelimenin sonudur. İkinci kutuda ileri örnekler durur: on dokuzuncu birleştirme bir, yirmi yedinci yor, otuzuncu ve. Üçüncü kutuda ayrışma durur: dördüncü makalenin örnek kelimesi okullarda bu tokenizer'da ok, ul, larda diye bölünüyor; ek doğru bulunmuş, kök ikiye kırılmıştır, çünkü bu derlemde okul geçmiyor. En altta bir kayıt: derlem bu serinin yayımlanmış 102 makalesinin Türkçe gövdesidir ve bütün sayımlar bizimdir.](assets/bpe-birlestirmeleri.svg "Şekil 1 — Sıklık, Türkçenin eklerini buluyor")
-
-Şekil 1'in üçüncü kutusu ölçünün sınırını da veriyor: bu tokenizer Türkçeyi değil, bu derlemi tanıyor.
+15\. makalede token sınırlarını dilbilgisinin değil sıklığın çizdiğini görmüştük. Türkçede ekler sık geçtiği için ikisi bir süre aynı yöne gidiyor, sonra ayrılıyor. 4\. makalenin örnek kelimesi "okullarda" bizim tokenizer'ımızda `ok | ul | larda·` diye bölünüyor: ek bulunmuş, kök ikiye kırılmış. `larda·` derlemde yüzlerce kelimenin sonunda geçiyor, ardına ek almış "okul" ise yalnız birkaç kez. Algoritma "okul"u, kelimenin onunla bittiği yerlerde (okul, ilkokul) öğreniyor, ama sonuna yapışık işaretle, `okul·` olarak; bu parça "okullarda"nın içinde kullanılamıyor. İşaretsiz `ok` + `ul` ikilisine de 6.400 birleştirme boyunca sıra gelmiyor, çünkü ondan sık binlerce ikili var. Bu tokenizer Türkçeyi değil, bu derlemi tanıyor.
 
 ## Sözlük boyunun marjinal getirisi
 
-15\. makalede sözlük boyunun bir bütçe paylaşımı olduğunu söylemiş, Chaofan Tao ve arkadaşlarının ölçek yasası çalışmasını aktarmıştık. Şimdi aynı takası kendi derlemimizde ölçebiliriz, çünkü birleştirme sayısını istediğimiz gibi değiştirebiliyoruz.
+Kaç birleştirme yapacağımızı biz seçiyoruz. Aynı derlemi altı ayrı sözlükle okuyunca şu çıkıyor:
 
-| Birleştirme | Sözlük | Token | Token/kelime | Satır başına kazanılan token |
+| Birleştirme | Sözlük | Token | Token/kelime | Eklenen birim başına silinen token |
 |---|---|---|---|---|
 | 0 | 85 | 1.739.841 | 6,821 | — |
 | 100 | 185 | 1.051.052 | 4,121 | 6.888 |
@@ -70,31 +66,37 @@ Bu, 15\. makaledeki uyarının ters yüzü. Orada sınırların "dilbilgisine g�
 | 3.200 | 3.242 | 389.428 | 1,527 | 54 |
 | 6.400 | 6.343 | 330.996 | 1,298 | 19 |
 
-Son sütunu biz türettik: iki satır arasında kaybolan token sayısı, aynı aralıkta sözlüğe eklenen birim sayısına bölündü. İlk satırda (1.739.841 − 1.051.052) ÷ (185 − 85) = 6.888; son satırda (389.428 − 330.996) ÷ (6.343 − 3.242) ≈ 19. Yani ilk yüz birimin her biri derlemden 6.888 token siliyor, son üç bin birimin her biri yalnızca 19. Aradaki oran 366.
+Son sütun, iki satır arasında kaybolan token'ı aynı aralıkta sözlüğe eklenen birim sayısına bölüyor. İlk adımda (1.739.841 − 1.051.052) ÷ (185 − 85) = 6.888, son adımda (389.428 − 330.996) ÷ (6.343 − 3.242) ≈ 19. Sözlük sütunu 85 ile birleştirme sayısının toplamından biraz küçük, çünkü metinde hâlâ geçen birimleri sayıyor; bütün geçişleri daha büyük bir parçaya katılan birim düşüyor.
 
-Yani sözlük büyütmenin getirisi çok hızlı tükeniyor, maliyeti ise tükenmiyor: her yeni satır embedding tablosuna sabit bir vektör ekliyor. Mikro modelde bu takas acımasız biçimde görünür hâle geliyor. Vektör boyumuz 4 ve blokların tamamı 320 parametre tutuyor; sözlük 320 ÷ 4 = **80 token'ı** geçtiği anda embedding tablosu blokların tamamından büyük oluyor. Yedi token'lık dilimizde embedding tablosu toplamın yüzde 7,7'si; 6.343 token'lık bir sözlük olsaydı tablo 25.372 parametre tutar ve blokların 79 katı olurdu.
+Kazancın böyle erimesi algoritmanın kendisinden geliyor. Bir birleştirme yan yana duran iki token'ı bire indirir, yani o ikili kaç kez geçiyorsa o kadar token siler. Birincisi 38.115 token siliyor, on ikincisi 13.456. Her adımda en sık ikili alındığı için en kazançlı işler başta bitiyor. Bir de dip var: birleştirmeler kelime sınırını aşmadığından derlem, kelime başına bir token'ın altına inemez.
 
-> **Kendini yokla:** Sözlüğü küçük tutmanın da bir maliyeti var. Aynı derlem harf düzeyinde 1.739.841 token, 6.400 birleştirmeyle 330.996 token tutuyor. Bu fark eğitim faturasına nasıl yansır?
+Bedel ise erimiyor. Her yeni birim embedding tablosuna bir vektör ekler; bizim modelde bu 4 parametredir ve altı bininci birim de birincisi kadar tutar. Modelin tablo dışında kalan bölümü 364 − 28 = 336 parametre. Demek ki sözlük 336 ÷ 4 = **84 birimi** geçtiği anda tablo, modelin geri kalanından büyük oluyor. Yedi kelimelik dilimizde tablo toplamın yüzde 7,7'si; 6.343 birimlik sözlükte 25.372 parametre tutar ve geri kalanın 75 katına çıkardı.
 
-8\. makaledeki kaba kural faturayı parametre sayısı ile token sayısının çarpımına bağlıyordu. Aynı derlemi bir kez okumak, harf düzeyinde 5,26 kat daha fazla token işlemek demek — yani aynı model için 5,26 kat hesap. Küçük sözlük parametreden tasarruf eder, hesaptan etmez; büyük sözlük tam tersi. 15\. makalenin "bir tahsis kararı" dediği şey tam olarak bu iki kalem arasındaki paylaşım.
+Peki toplam iş azalır mı, artar mı? 8\. makaledeki kaba kurala göre eğitim hesabı, parametre sayısı ile token sayısının çarpımıyla büyüyor. Harf düzeyinde model 336 + 85 × 4 = 676 parametre, derlem 1.739.841 token; kendi hesabımızla çarpım 1,18 milyar. 6.343 birimlik sözlükte token 5,26 kat azalıyor, ama parametre 25.708'e çıkıyor ve çarpım 8,51 milyar oluyor. Metni en kısa hâliyle okuyan model yedi kat pahalı. En ucuzu, Şekil 1'de görüldüğü gibi, ikisinin arasında: 100 birleştirme.
 
-![Altı satırlık beş sütunlu bir tablo ve altında iki kutu. Üstte başlık: birleştirme sayısı arttıkça ne kazanılıyor ve ne ödeniyor. Sütunlar birleştirme, sözlük, token, token bölü kelime ve satır başına kazanılan token. Birinci satır sıfır birleştirme: sözlük 85, 1.739.841 token, 6,821 token bölü kelime, satır başına kazanç yok. İkinci satır 100 birleştirme: sözlük 185, 1.051.052 token, 4,121, satır başına 6.888. Üçüncü satır 400 birleştirme: sözlük 483, 726.244 token, 2,847, satır başına 1.090. Dördüncü satır 1.600 birleştirme: sözlük 1.669, 474.331 token, 1,860, satır başına 212. Beşinci satır 3.200 birleştirme: sözlük 3.242, 389.428 token, 1,527, satır başına 54. Altıncı satır vurguludur, 6.400 birleştirme: sözlük 6.343, 330.996 token, 1,298, satır başına 19. Birinci kutuda oran durur: ilk yüz satırın her biri derlemden 6.888 token siliyor, son üç bin satırın her biri yalnızca 19; aradaki oran 366. İkinci kutuda mikro modelin eşiği durur: vektör boyu 4 ve blokların tamamı 320 parametre olduğu için sözlük 80 token'ı geçtiğinde embedding tablosu bloklardan büyük olur. En altta bir kayıt: bütün sayımlar bu serinin derlemi üzerinde bizim ölçümümüzdür.](assets/sozluk-boyunun-getirisi.svg "Şekil 2 — Üç yüz altmış altı kat azalan getiri")
+![Altı sözlük boyu için yan yana iki çubuk dizisi. Soldaki dizi derlemin kaç milyon token tuttuğunu gösteriyor ve aşağı doğru hep kısalıyor: 85 birimde 1,74; 185 birimde 1,05; 483 birimde 0,73; 1.669 birimde 0,47; 3.242 birimde 0,39; 6.343 birimde 0,33. Sağdaki dizi mikro modelde parametre çarpı token'ı milyar cinsinden veriyor: 1,18, sonra en kısa çubuk olarak 1,13, ardından 1,65, 3,33, 5,18 ve 8,51. Token azalırken iş önce biraz düşüyor, sonra hızla büyüyor.](assets/sozluk-boyunun-getirisi.svg "Şekil 1 — Token azalırken bu küçük modelde iş büyüyor")
 
-Şekil 2'nin son sütunu 366 kat daralıyor; token sütunu ise yalnızca beş kat.
+Büyük modelde sonuç tersine döner. Tablo vektör boyuyla doğru orantılı büyür, blokların matrisleri ise onun karesiyle; model genişledikçe tablo küçük bir paya iner. 15\. makaledeki karşılaştırma bu dönüşü gösteriyordu: sözlük 50 binden 100 bine çıkınca GPT-2'nin küçük sürümünde iş 100'den 125'e çıkıyor, GPT-3'te 96'ya iniyordu.
 
 ## Dört cümle ve dürüst bir sınır
 
-Tokenizer hazır, ama modelimizin sözlüğü onunla kurulmuyor. 103\. makalenin dili elle yazılmış yedi token taşıyor ve dört geçerli cümlesi var: `başla kedi bugün uyudu`, `başla kedi dün uyudu`, `başla köpek bugün havladı`, `başla köpek dün havladı`. Fiil özneyle uyuşuyor ve zarf hiçbir bilgi taşımıyor.
+Aynı hesap, kurduğumuz tokenizer'ı bu modelde neden kullanmadığımızı da söylüyor. Tablodaki en küçük BPE sözlüğü bile 185 × 4 = 740 parametre ister, modelin geri kalanının iki katından fazla. Eğiteceğimiz dilde ise yalnız yedi ayrı kelime var; her birini bir token saydık. Dilin dört geçerli cümlesi şunlar: `başla kedi bugün uyudu`, `başla kedi dün uyudu`, `başla köpek bugün havladı`, `başla köpek dün havladı`. Tek kural, fiilin özneye uyması. Aradaki zarf fiil hakkında hiçbir şey söylemediği için doğru fiili bulmak isteyen model bir önceki kelimeyle yetinemez, iki öncekine bakmak zorundadır.
 
-14\. makalede eğitim verisinin nasıl kurulduğunu konuşmuştuk: filtreleme, tekilleştirme, karışım ağırlıkları. Bu ölçekte hiçbiri yok — dört cümlenin tekilleştirilecek bir yanı, karıştırılacak iki kaynağı yok. Ama eksik olan bir şey var: ayrılmış bir sınama kümesi yok. Dilin bütün geçerli cümleleri eğitim verisinin içinde. Yani bu modelin genellemesini ölçemeyiz; yalnızca dört cümleyi ne kadar iyi modellediğini ölçebiliriz.
-
-Küçük ölçekte eğitmenin kendisi meşru bir araştırma nesnesi; Stella Biderman ve arkadaşlarının ICML 2023'te yayımladığı Pythia paketi tam olarak bunun için kuruldu — aynı veriyle, aynı sırayla eğitilmiş bir model ailesi ve koşunun ara kayıtları, ölçek ile eğitim dinamiğini incelenebilir kılıyor. Bizim dört cümlelik deneyimiz o ölçeğin çok altında ama aynı mantıkta: koşuyu görünür kılmak için küçültmek.
-
-102\. makalede veri sızıntısını "test kümesinin bilgisinin veri hazırlığı yoluyla eğitime karışması" diye tanımlamıştık. Buradaki durum sızıntı bile değil, daha açık bir şey: test kümesi diye bir şey yok. Bu bir kusur değil, bu deneyin tanımı — biz genellemeyi değil, **kaybın nerede durduğunu** ölçmek istiyoruz. Ama bu ayrımı söylemeden geçmek, 99\. makalede eleştirdiğimiz türden bir rapor olurdu.
+Eğitim verisi bu dört cümlenin tamamı. Ayrılmış bir test kümesi yok ve olamaz, çünkü dilin başka geçerli cümlesi kalmadı. Bu yüzden modelin genellemesi hakkında hiçbir şey söyleyemeyiz; yalnız dört cümleyi ne kadar iyi modellediğini ölçebiliriz. 102\. makaledeki veri sızıntısında test kümesinin bilgisi eğitime karışıyordu, burada test kümesinin kendisi yok. Bunu söylemeden verilen düşük bir kayıp, okura genelleme gibi görünür.
 
 ## Döngü
 
-Eğitim kurulumu şu: her adımda dört dizinin tamamı işleniyor, on iki hedefin kaybı ortalanıyor, gradyan alınıyor ve 95\. makalede kurduğumuz AdamW parametreleri oynatıyor. Öğrenme oranı 8\. makaledeki çizelgenin küçük hâli: kırk adımlık doğrusal ısınma, ardından dört yüz adıma yayılan kosinüs sönümü, tepe değer 0,05.
+Her adımda dört cümle birden işleniyor. Bir cümlede üç tahmin var: `başla`dan özne, özneden zarf, zarftan fiil. Adım başına on iki hedef ediyor.
+
+```
+400 adım boyunca, t = 1, 2, …, 400:
+    kayıp        = on iki hedefte −ln p(doğru kelime) ortalaması
+    gradyan      = kaybın 364 parametreye göre türevleri
+    oran         = çizelge(t)
+    parametreler = AdamW(parametreler, gradyan, oran)
+```
+
+Başlangıç ağırlıkları 103\. makaledeki gibi 0,35 standart sapmayla rastgele çekiliyor, ama bu kez yuvarlanmıyor. AdamW, 95\. makalede kurduğumuz eniyileyici; gradyan ortalamasının katsayısı 0,9, kareler ortalamasınınki 0,999, ağırlık sönümü 0,01. Çizelge 8\. makaledekinin küçük hâli: öğrenme oranı ilk 40 adımda doğrusal olarak 0,05'e çıkıyor, sonra 400. adıma kadar kosinüs eğrisiyle tepe değerin onda birine, 0,005'e iniyor.
 
 | Adım | Öğrenme oranı | Kayıp |
 |---|---|---|
@@ -107,19 +109,21 @@ Eğitim kurulumu şu: her adımda dört dizinin tamamı işleniyor, on iki hedef
 | 160 | 0,03875 | 0,4630 |
 | 400 | 0,00500 | 0,4629 |
 
-Eğitimden sonra model dört cümlenin dördünde de doğru fiile 0,999 olasılık veriyor. Kuralı öğrendi. Ama asıl öğretici olan, kaybın **nerede** durduğu.
+Bu koşu 80. adımdan sonra neredeyse kıpırdamıyor. Eğitim bittiğinde model dört cümlenin dördünde de doğru fiile 0,999 olasılık veriyor, yani kuralı öğrenmiş. Bunu fiillere tek tek bakarak gördük; 0,4629 sayısı tek başına aynı şeyi söylemiyor.
 
 ## Kaybın durduğu yer bir sayıdır ve o sayıyı biz yazdık
 
-Kayıp 0,46286'da duruyor ve daha aşağı inmiyor. Bu bir eksiklik değil; dilin kendi entropisi.
+0,4629'un iyi olup olmadığını anlamak için bu dilde kaybın en çok nereye kadar inebileceğini bilmek gerekir. Dili biz yazdığımız için bunu eğitimden önce hesaplayabiliyoruz.
 
-Hesabı kendimiz yapalım. Üç hedef konumu var; bu bölümde onları tahmin edilen token'ın sırasıyla sayıyoruz: birinci konum özne, ikinci konum zarf, üçüncü konum fiil. Birinci konumda bağlam yalnızca `başla` ve devamı eşit olasılıkla `kedi` ya da `köpek`; hiçbir model bunu bilemez, kaybın alt sınırı ln 2 = 0,6931. İkinci konumda bağlam özneyi içeriyor ama devamı yine eşit olasılıkla `bugün` ya da `dün`; yine ln 2. Üçüncü konumda ise fiil özne tarafından belirlenmiş durumda, dolayısıyla alt sınır sıfır. Üçünün ortalaması 2 × ln 2 ÷ 3 = 0,46210.
+Üç tahmin konumu var. Birincide bağlam yalnızca `başla` ve devamı eşit olasılıkla `kedi` ya da `köpek`; hiçbir model bunu bilemez, kaybın alt sınırı ln 2 = 0,6931. İkincide bağlam özneyi içeriyor ama devamı yine eşit olasılıkla `bugün` ya da `dün`; yine ln 2. Üçüncüde fiili özne belirliyor, dolayısıyla alt sınır sıfır. Üçünün ortalaması 2 × ln 2 ÷ 3 = 0,46210. İkinci yoldan da aynı sayı çıkıyor: dört cümle eşit olasılıklı, bir cümlenin belirsizliği ln 4 = 1,3863; üç hedefe bölünce 0,46210.
 
-Modelimizin konum başına kayıpları: 0,6939 · 0,6938 · 0,0010. Üçü de sınırın on binde birkaç üstünde. Model, öğrenilebilecek her şeyi öğrenmiş ve öğrenilemeyecek hiçbir şeyi öğrenmemiş.
+Model dört cümleyi ezberleyip kaybı sıfıra indiremez mi? Burada indiremez. `başla`nın ardından iki cümlede `kedi`, iki cümlede `köpek` geliyor ve model aynı bağlama tek bir olasılık dağılımı verebiliyor. `kedi`ye 0,7 verirse iki cümlede kazandığını öbür ikisinde fazlasıyla geri öder: −(ln 0,7 + ln 0,3) ÷ 2 = 0,780, yani 0,6931'den kötü. En iyisi yarı yarıya bölünmek.
 
-2\. makalede indirgenemez hatayı "gürültü tabanı" diye tanıtmıştık; 94\. makalede entropinin şaşkınlığın beklentisi olduğunu kurmuştuk. Burada ikisi aynı sayıda buluşuyor — ve bu sayı kaynaktan gelmiyor, dili biz yazdığımız için kesin olarak biliniyor. Gerçek bir derlemde bu tabanın ne olduğunu kimse bilmez; kaybın düşmeyi bırakması, modelin tükendiği anlamına da gelebilir, dilin tükendiği anlamına da.
+Modelimizin konum başına kayıpları 0,6939 · 0,6938 · 0,0010. Üçü de kendi sınırının en çok binde bir üstünde. Ortalamada arada 0,0008 var; öğrenilebilecek neredeyse her şey öğrenilmiş.
 
-Şimdi taban çizgilerini koyalım, çünkü 99\. makale bunu bir tasarım kararı saymıştı.
+Bu alt sınır 94\. makaledeki entropi, 2\. makaledeki indirgenemez hatanın dil modelindeki karşılığı. Gerçek bir derlemde değerini kimse bilmez. Üstelik orada uzun bağlamların çoğu bir kez geçer ve tek devamı vardır; model o devamı ezberleyip eğitim kaybını dilin belirsizliğinin de altına indirebilir. Bu yüzden gerçek bir modelde ayrılmış metindeki kayba bakılır. O eğri de düzleştiğinde dört ayrı şey söylüyor olabilir: dilde öğrenilecek bir şey kalmamıştır, modelin boyu yetmiyordur, eğitim metni azdır ve model onu ezberliyordur ya da öğrenme bir düzlükte bekliyordur.
+
+Alt sınır ne kadar yol kaldığını söylüyor. Ne kadar yol alındığını görmek için basit tahmincilerin kaybı da gerekiyor.
 
 | Tahminci | Kayıp |
 |---|---|
@@ -129,88 +133,80 @@ Modelimizin konum başına kayıpları: 0,6939 · 0,6938 · 0,0010. Üçü de s�
 | **Mikro-GPT** | **0,4629** |
 | Dilin entropisi | 0,4621 |
 
-İkili sayım — yalnızca bir önceki token'a bakan bir tablo — 0,6931 alıyor, yani tam olarak ln 2. Sebebi 103\. makalede dili tasarlarken yazdığımız şey: zarf, fiil hakkında hiçbir bilgi taşımıyor, dolayısıyla bir önceki token'a bakan her model üçüncü konumda yazı tura atıyor. Mikro-GPT'nin ikili sayıma karşı kazancı 0,6931 − 0,4629 = 0,2302 nat; bu, tek bir konumdaki ln 2'nin üçte birine (0,2310) çok yakın, çünkü kazanç yalnızca üç hedeften birinde, fiilde elde ediliyor. Dikkat mekanizmasının bu dilde yaptığı işin tamamı budur ve bu kadar küçük bir dilde doğrudan ölçülebilir.
+Düz tahmin hiçbir şey bilmiyor ve ln 7 ödüyor. Tekli sayım, yani 5\. makaledeki unigram, bağlama bakmıyor; tek bildiği `başla`nın hiçbir zaman sıradaki kelime olmadığı. Payını kalan altı kelimeye bölüp ln 6 ödüyor. İkili sayım yalnız bir önceki kelimeye bakan bir tablo ve her konumda adayları ikiye indiriyor: ln 2. Fiilde de ikide kalıyor, çünkü önündeki zarf özneyi ele vermiyor.
 
-![Beş satırlı iki sütunlu bir tablo ve altında iki kutu. Üstte başlık: taban çizgileri ve tavan, nat cinsinden kayıp; düşük olan iyidir. Sütunlar tahminci ve kayıptır. Birinci satır düz tahmin yedi token eşit: 1,9459. İkinci satır tekli sayım: 1,7918. Üçüncü satır ikili sayım: 0,6931. Dördüncü satır vurguludur, mikro-GPT: 0,4629. Beşinci satır dilin entropisi: 0,4621. Birinci kutuda konum başına kayıplar durur: birinci konum 0,6939, ikinci konum 0,6938, üçüncü konum 0,0010; ilk iki konumun alt sınırı ln 2'dir çünkü devamları eşit olasılıklıdır, üçüncü konumun alt sınırı sıfırdır çünkü fiil özne tarafından belirlenir. İkinci kutuda kazanç durur: mikro-GPT'nin ikili sayıma karşı kazancı 0,2302 nattır ve bu, tek bir konumdaki ln 2'nin üçte biridir; dikkat mekanizmasının bu dilde yaptığı işin tamamı budur. En altta bir kayıt: taban çizgileri ve entropi kapalı formüllerden, model kaybı kendi koşumuzdan gelir.](assets/kaybin-durdugu-yer.svg "Şekil 3 — Kaybın tabanı dilin kendisidir")
-
-Şekil 3'te son iki satırın arası 0,0008; modelin öğrenilebilecek olanı bitirdiği yer orası.
+Mikro-GPT'nin ikili sayıma karşı kazancı 0,6931 − 0,4629 = 0,2302 nat. Bu, ln 2'nin üçte birine (0,2310) çok yakın, çünkü kazanç üç hedeften yalnız birinde, fiilde. Özneyi iki adım geriden taşımanın bu dildeki değeri bu kadar.
 
 ## Beş tohum, iki ayrı sonuç
 
-Buraya kadar tek bir koşudan söz ettik. 101\. makalede bunun neden yetmediğini uzun uzun konuşmuştuk; şimdi kendi deneyimizde sınayalım. Aynı kurulumu, yalnızca başlangıç ağırlıklarının çekildiği tohumu değiştirerek beş kez çalıştırdık.
+Buraya kadar tek bir koşuya baktık. 101\. makalede tek koşuyla verilen kararın ne sıklıkla yanıldığını görmüştük, o yüzden aynı kurulumu beş ayrı tohumla çalıştırdık. Tohum, rastgele sayı üretecini başlatan sayıdır: aynı tohum aynı 364 başlangıç ağırlığını verir, başka bir tohum modeli başka bir noktadan yola çıkarır. Veri, adım sayısı ve öğrenme oranı aynı kaldığı için tablodaki bütün fark buradan geliyor.
 
 | Tohum | Son kayıp | Nerede durdu |
 |---|---|---|
 | 7 | 0,46286 | dilin entropisinde |
 | 11 | 0,46425 | dilin entropisinde |
-| 23 | 0,69411 | ikili sayım tabanında |
+| 23 | 0,69411 | ikili sayımın kaybında |
 | 42 | 0,46333 | dilin entropisinde |
-| 101 | 0,69545 | ikili sayım tabanında |
+| 101 | 0,69545 | ikili sayımın kaybında |
 
-Üç koşu entropi tabanına indi. İki koşu 0,694'te takıldı — yani tam olarak ikili sayım tabanında. O iki modelde dikkat, özneye ulaşmayı hiç öğrenemedi ve üçüncü konumda yazı tura atmayı öğrendi.
+> **Kendini yokla:** 23 ve 101 numaralı modeller 0,695 dolayında kaldı. Bu, hiçbir şey öğrenmedikleri anlamına mı geliyor?
 
-Beş sayının ortalaması 0,556 ve standart sapması 0,127. Ama **hiçbir koşu 0,556 vermedi.** Sonuçlar iki öbekte toplanmış durumda ve ortalama iki öbeğin arasındaki boşluğa düşüyor. 101\. makalede ortalamanın ve standart sapmanın ne zaman özet olmadığını konuşmuştuk; işte elimizde tam da o durum. Tek bir koşu bildirmiş olsaydık, tohuma göre "çalışıyor" ya da "çalışmıyor" derdik ve ikisi de doğru olmazdı.
+Hayır; hiçbir şey bilmemenin kaybı 1,9459. Bu iki model cümlenin düzenini çıkarmış: her konumda yedi adayı ikiye indiriyorlar. Kuramadıkları tek şey özne ile fiil arasındaki bağ, bu yüzden fiilde yazı tura atıyorlar. Başarısızlığın yerini, basit tahmincilerin kaybını önceden hesapladığımız için görebiliyoruz.
 
-![Yatay bir kayıp ekseni, 0,40'tan 0,70'e, üzerinde beş nokta. Üç nokta, tohum 7, 11 ve 42, dilin entropisi 0,4621 çizgisinin hemen yanında 0,463 dolayında üst üste duruyor. İki nokta, tohum 23 ve 101, ikili sayım tabanı 0,6931 çizgisinin yanında 0,694 dolayında. Aradaki boşlukta, 0,556'da, içi boş bir işaret ortalamayı gösteriyor ve hiçbir koşunun orada durmadığı yazıyor. Eksenin altında ortalama artı eksi bir sapmayı, yani 0,429 ile 0,683 arasını gösteren bir ayraç iki öbeği birden kaplıyor. En altta beş koşunun da bizim olduğu ve değişen tek şeyin tohum olduğu yazıyor.](assets/bes-tohum-iki-sonuc.svg "Şekil 4 — Ortalama, hiçbir koşunun vermediği sayı")
+Aynı kurulumun iki ayrı yerde bitmesinin nedeni, o bağın iki parçalı olması. Doğru fiili söylemek için model hem özneyi geriden taşımalı hem de `uyudu` ile `havladı`yı birbirinden ayırmalı; biri olmadan öbürü kaybı düşürmez. Bunu iki sayıya indirelim: a öznenin ne kadar taşındığı, b fiillerin ne kadar ayrıldığı, doğru fiilin üstünlüğü a × b, fiildeki kayıp ln(1 + e^(−a × b)) olsun. İkisi de 0,1 iken kayıp 0,688; a'yı iki katına çıkarmak onu ancak 0,683'e indirir. İkisi de 2 olsaydı kayıp 0,018 olurdu. İkisi de küçükken zemin neredeyse düzdür ve gradyan modele çok az yol gösterir. Başlangıç ağırlıkları kimi modeli bu düzlüğün kenarına, kimini ortasına bırakır.
 
-Şekil 4 aynı beş sayıyı bir cetvele diziyor ve tablonun gizlediğini gösteriyor: ortalama ile sapmanın çizdiği aralık iki öbeği birden kaplıyor, ama öbeklerin arasında hiç koşu yok. Tohumların bir kısmına bakmanın bedeli de burada: yalnızca 7, 11 ve 42 numaralı tohumları görseydik yöntemin çalıştığını, yalnızca 23 ile 101'i görseydik çalışmadığını yazacaktık.
+23 numaralı model bu açıklamaya uyuyor; iki parça da küçük kalmış. Fiili seçecek son vektör `kedi`li ve `köpek`li cümlede neredeyse aynı: aralarındaki uzaklık en çok 0,014, kuralı öğrenen üç modelde ise 5,5'in üstünde. Özne çıkışa ulaşmamış. `uyudu` ile `havladı`nın vektörleri arasındaki uzaklık da 0,50'de kalmış, öğrenen modellerde 2,3'ün üstünde. Model doğru fiile 0,50 olasılık veriyor; gradyanının uzunluğu başta 1,8 iken 160. adımda 0,013'e inmiş.
 
-> **Kendini yokla:** İki tohum tam olarak ikili sayım tabanında takıldı. Bu, o modellerin hiçbir şey öğrenmediği anlamına mı geliyor?
+AdamW küçük gradyanı büyüterek modeli kurtarabilirdi, çünkü adımı geçmiş gradyanların büyüklüğüne böler. Ama bu büyüklüğü tutan ortalama, 0,999 katsayısıyla yaklaşık bin adımı hatırlar, koşu ise 400 adım: baştaki büyük gradyanlar düzlükteki adımı küçültmeyi sürdürür. Katsayıyı 0,9'a, yani belleği on adım dolayına indirince beş tohumun beşi de 0,4621'e ulaştı. Belleğe dokunmadan eğitimi 800 adıma uzatmak da takılan iki koşuyu kurtardı: 0,4628 ve 0,4631.
 
-Hayır, tersine: iki konumun tamamını ve üçüncü konumun yarısını öğrendiler. 0,6931, "hiçbir şey bilmiyorum" değil; 1,9459 o. Takılan modeller dildeki bütün kolay yapıyı çıkarmış, yalnızca iki konum geriye uzanan bağı kuramamış durumda. Başarısızlığın nerede olduğunu ancak taban çizgilerini önceden hesapladığımız için görebiliyoruz.
+"Beşte iki" ise bu kurulumun gerçek oranı değil. Aynı ayarlarla bin tohum koşunca 76'sı, yani yüzde 8'i takıldı; beş tohumumuz kötü denk gelmiş. (800 adım bu 76 koşunun 57'sini kurtarıyor, hepsini değil.) Beş koşu iki ayrı sonucun varlığını göstermeye yetti, sıklığını ölçmeye yetmedi. Oran başlangıca da bağlı: ağırlıkları 0,02 standart sapmayla, yani çok daha küçük çekince bin koşunun 300'ü takıldı.
+
+Beş sayının ortalaması 0,556 ve standart sapması 0,127. Ama **hiçbir koşu 0,556 vermedi.** Değerler tek bir yerin çevresinde toplanıyorsa ortalama tipik sonucu anlatır. İki ayrı yerde toplanıyorsa aradaki boşluğa düşer ve hiçbir koşuyu anlatmaz.
+
+![0,40'tan 0,70'e uzanan yatay bir kayıp ekseni üzerinde beş koşu. Üç nokta, tohum 7, 11 ve 42, dilin entropisi 0,4621 çizgisinin hemen yanında üst üste duruyor. İki nokta, tohum 23 ve 101, ikili sayımın kaybı 0,6931 çizgisinin yanında. Aradaki boşlukta içi boş bir işaret ortalamayı, 0,556'yı gösteriyor; orada hiç koşu yok. Eksenin altındaki ayraç ortalama artı eksi bir sapmayı çiziyor: 0,429'dan 0,683'e. Ayraç boşluğu içine alıyor, sağdaki iki koşuyu dışarıda bırakıyor.](assets/bes-tohum-iki-sonuc.svg "Şekil 2 — Ortalama, hiçbir koşunun vermediği sayı")
+
+Şekil 2'de ortalama artı eksi bir sapma, hiç koşunun durmadığı boşluğu içine alıyor ve beş koşunun ikisini dışarıda bırakıyor. Böyle bir sonucun özeti, kaç koşunun nerede bittiğidir: üç koşu 0,463'te, iki koşu 0,695'te. Yalnız 7, 11 ve 42 numaralı tohumları görseydik yöntemin çalıştığını, yalnız 23 ile 101'i görseydik çalışmadığını yazacaktık.
 
 ## Ablasyonların söylemediği
 
-99\. makaledeki kural açıktı: bir ablasyon farkı, koşular arası sapmadan büyük değilse hiçbir şey söylemez. Elimizde artık o sapma var — 0,127 — ve her ablasyonu yine beş tohumla çalıştırdık.
+Konum embedding'i, ikinci blok ve ikinci baş bu modelde bir işe yarıyor mu? Her satırda bir parçayı çıkarıp ya da bir ayarı değiştirip modeli yine beş tohumla eğittik.
 
-| Koşul | Ortalama ± sapma | Tam modele fark |
-|---|---|---|
-| Tam model | 0,55600 ± 0,12669 | — |
-| Konum embedding'i yok | 0,50968 ± 0,10368 | −0,04632 |
-| Tek blok, 208 parametre | 0,46338 ± 0,00045 | −0,09262 |
-| Tek baş, aynı parametre sayısı | 0,51252 ± 0,10838 | −0,04349 |
-| Isınma yok, sabit oran 0,05 | 0,46457 ± 0,00405 | −0,09143 |
-| Tepe oran 0,005 | 0,50360 ± 0,01739 | −0,05240 |
-| Tepe oran 0,5 | 0,69762 ± 0,27936 | +0,14162 |
-| 100 adım | 0,53783 ± 0,09346 | −0,01817 |
+| Koşul | Ortalama ± sapma | Tam modele fark | 0,69'da kalan koşu |
+|---|---|---|---|
+| Tam model | 0,55600 ± 0,12669 | — | 2 |
+| Konum embedding'i yok | 0,50968 ± 0,10368 | −0,04632 | 1 |
+| Tek blok, 208 parametre | 0,46338 ± 0,00045 | −0,09262 | 0 |
+| Tek baş, aynı parametre sayısı | 0,51252 ± 0,10838 | −0,04349 | 1 |
+| Isınma yok, sabit oran 0,05 | 0,46457 ± 0,00405 | −0,09143 | 0 |
+| Tepe oran 0,005 | 0,50360 ± 0,01739 | −0,05240 | — |
+| Tepe oran 0,5 | 0,69762 ± 0,27936 | +0,14162 | — |
+| 100 adım | 0,53783 ± 0,09346 | −0,01817 | — |
 
-Hiçbir farkın büyüklüğü iki standart sapmayı, yani 0,2534'ü geçmiyor. Tablonun okunacak yeri fark sütunu değil, sapma sütunu. Mimariyle ilgili hiçbir değişiklik ortalamayı iki standart sapmadan uzağa taşımıyor; yani bu deneyde konum embedding'inin, ikinci bloğun ve iki başın hiçbiri ölçülebilir bir katkı yapmıyor. Bu, o bileşenlerin gereksiz olduğunu göstermez — dilin dört cümleden ibaret olduğunu gösterir. 99\. makalenin cümlesiyle: ablasyonun kanıt yükü, farkın kendi gürültüsünden büyük olmasıdır.
+Son sütunu ortalamadan geri hesapladık. Dilin entropisine inen koşular 0,4635, takılanlar 0,6948 dolayında bitiyor; her takılan koşu beşlinin ortalamasını (0,6948 − 0,4635) ÷ 5 = 0,0463 yukarı çeker. Tek başlı modelde (0,51252 − 0,4635) ÷ 0,0463 ≈ 1,06, yani bir koşu. Son üç satırda bu hesap geçmiyor, çünkü orada koşular iki yerden birinde bitmemiş.
 
-Bu tabloyu bir önceki bölümün uyarısıyla okumak gerekiyor: sonuçlar iki öbekte toplanıyorsa ortalama ile sapma iyi bir özet değil. Ama sapma burada başka bir iş görüyor. Koşuların hepsi entropi tabanına inerse sonlar 0,462 ile 0,470 arasında kalır ve sapma binde birler düzeyinde çıkar; 0,1 dolayında bir sapma ise ancak koşulardan en az birinin 0,69'daki öbeğe düşmesiyle oluşur. Yani sapma sütunu, kaç koşunun takıldığının dolaylı bir sayacı.
+Standart sapma bu sayımın yerini tutmaz. Bir koşunun takılmasıyla dört koşunun takılması aynı sapmayı verir; hiçbiri takılmasa da hepsi takılsa da sapma sıfıra iner. Küçük sapma, koşuların aynı yerde bittiğini söyler, iyi bir yerde bittiğini değil. Tepe oran 0,005 satırında sapma 0,017, ama beş koşu da 0,47 ile 0,54 arasında yarım kalmış; on kat küçük adımla 400 adım yetmemiş. Tepe oran 0,5'te ise sapmanın bu kadar büyümesi için en az bir koşunun 1,0'ın üstünde bitmesi gerekir: adım modeli dağıtmış.
 
-Bu gözle iki satır dikkat çekici ve dikkat çeken şey ortalamaları değil, sapmaları. Tek bloklu model beş tohumun beşinde de tabana indi ve sapması 0,00045'te kaldı; ısınmasız koşunun sapması 0,00405. İkisi de tam modelin 0,12669'unun yanında yok denecek kadar küçük. Yani bu iki değişiklik ortalamayı iyileştirmedi, **güvenilirliği** iyileştirdi: iki katlı yığında bazen kurulamayan bağ, tek katlıda hep kuruldu. Ters uçta on kat büyük öğrenme oranı sapmayı 0,27936'ya çıkarıyor, yani koşuların birbirinden farkı iyice açılıyor.
+Tek blokta hiç koşu takılmadı, tam modelde ikisi takıldı. İkinci blok zararlı mı? Yalnız bu tabloyu görseydik takılma olasılığını beşte ikiden yüzde 40 sanırdık. O durumda bile beş koşunun hiçbirinin takılmaması 0,6⁵ ≈ yüzde 8 olasılıkla çıkar. Oranlar gerçekten yüzde 40 ve sıfır olsa kurulum başına on iki koşu da az gelirdi: 12'de 5'e karşı 12'de 0, Fisher'in kesin testinde p = 0,037 verir, ama yüzde 40'lık bir oranda on iki koşunun en az beşinin takılması yüzde 56 olasılıklıdır.
 
-Buradan bir tavsiye çıkarmıyoruz; beş tohum bunun için az. Ama bir okuma kuralı çıkıyor: bir ablasyon tablosunda yalnızca ortalamalara bakmak, ölçülen şeyin yarısını görmektir. Aynı kurulumun ne kadar oynadığı, o kurulumun ne kadar iyi olduğu kadar bilgi taşır.
+Üç kurulumu altı yüzer tohumla koşunca takılanların sayısı tam modelde 50, tek blokta 30, tek başta 79 çıktı; yani yüzde 8, 5 ve 13. Beş tohumluk tablo birinci farkı olduğundan çok büyük, ikincisini ters yönde göstermiş.
 
-### İleri okuma notu: dikkat ağırlıkları yine hiçbir şey göstermiyor
+99\. makaledeki gibi ortalamaların belirsizliğine geçmek de yetmiyor. Tam modelin ortalamasındaki belirsizlik 0,127 ÷ √5 ≈ 0,057. Bir değişiklik beş koşunun beşini de dilin entropisine indirse fark 0,556 − 0,462 = 0,094 olurdu, yani bu belirsizliğin iki katından az. Bu tablo hiçbir iyileştirmeyi gürültüden ayıramazdı. 99'daki karşılaştırmada koşular tek bir değerin çevresinde 0,005 kadar oynuyordu ve ortalama iş görüyordu; burada sayılması gereken, takılan koşular.
 
-Eğitilmiş modelin üçüncü konumdaki dikkat ağırlıklarına bakalım — yani zarfın, fiili tahmin ederken geriye nasıl baktığına. Birinci bloğun birinci başında ağırlıklar `başla` 0,355 · `kedi` 0,375 · `bugün` 0,270. Neredeyse düz. Model kuralı yüzde 99,9 doğrulukla öğrendi, ama özneye ayırdığı pay komşusundan on kat değil, yalnızca yüzde otuz fazla.
+En açık uyarı son satırda: dörtte bir süre eğitilen model, tam eğitilenden daha iyi görünüyor. Buradan konum embedding'inin, ikinci bloğun ya da ikinci başın gereksiz olduğu çıkmaz; söylenebilecek cümle "ölçemedik"tir. Dilin onlara az iş bıraktığı doğru: `kedi` hep ikinci, `bugün` hep üçüncü sırada geldiği için kelimeyi gören model yerini de bilir ve fiil için bakması gereken tek bir kelime vardır.
 
-6\. makalede Sarthak Jain ve Byron Wallace'ın uyarısını aktarmıştık: dikkat ağırlığı modelin hesabındaki bir ara büyüklüktür, "model buraya baktı" cümlesinin kanıtı değil. Kendi modelimizde bunun mekanik sebebini sayıyla görebiliyoruz. İki cümleyi karşılaştıralım — biri `kedi`, öbürü `köpek` ile. Üçüncü konumun ağırlıkları arasındaki en büyük fark 0,0215. Aynı konumun okuduğu değer vektörleri arasındaki en büyük fark ise 0,6410, ve dikkat çıktısına yansıyan fark 0,2244.
+### İleri okuma notu: dikkat ağırlığı tek başına yetmiyor
 
-Yani ağırlıklar neredeyse aynı, çıktı belirgin biçimde farklı. Bilgiyi taşıyan şey tartı değil, tartılan şey: `kedi`nin ve `köpek`in değer vektörleri ayrışmış durumda ve ağırlıklı ortalama o ayrımı olduğu gibi geçiriyor. Bir dikkat haritasına bakıp "model şuraya baktı" demenin neden yetmediğinin en küçük ölçekli kanıtı bu — haritada görünmeyen bir kanal var ve bütün iş orada dönüyor.
+Kuralı öğrenen modelde, fiilin tahmin edildiği üçüncü konumun geriye nasıl baktığını açalım. Birinci bloğun birinci başında ağırlıklar `başla` 0,355 · `kedi` 0,375 · `bugün` 0,270. Model doğru fiile 0,999 olasılık veriyor, ama bu başın özneye ayırdığı pay `başla`ya ayırdığından yalnız yüzde 6 fazla.
 
-## Bir eğitim koşusunu okumanın disiplini
+Aynı konumu `köpek`li cümlede açınca ağırlıklar en çok 0,0215 değişiyor. Okunan değer vektörleri arasındaki en büyük fark ise 0,6410, başın çıktısındaki en büyük fark 0,2244. Beklenen de buna yakın: ağırlıklı ortalama, öznedeki farkı özneye verdiği pay kadar geçirir, 0,375 × 0,641 ≈ 0,24. Düz bir dağılım bile özne bilgisini taşıyor. Ağırlık ne kadar taşındığını belirliyor, neyin taşındığını söylemiyor.
 
-**Tokenizer derleminin aynasıdır.** Aynı algoritma, bu serinin metninde Türkçe eklerini buluyor ama "okul" kökünü ikiye kırıyor; ızgarayı çizen şey dil değil, o metindeki sıklık.
-
-**Sözlük büyütmenin getirisi tükenir, maliyeti tükenmez.** İlk yüz satırın her biri 6.888 token kazandırırken son üç bin satırın her biri 19 kazandırıyor.
-
-**Kaybın durduğu yeri önceden hesapla.** Dilin entropisi 0,4621; model 0,4629'da durdu. Bu sayıyı bilmeden "model daha iyi olabilir miydi" sorusuna cevap verilemez.
-
-**Taban çizgisi olmadan kazanç okunamaz.** İkili sayım 0,6931 veriyor; modelin bütün katkısı aradaki 0,2302 nat.
-
-**Bir koşu bir sonuç değildir.** Beş tohumun ikisi kuralı hiç öğrenemedi ve beşinin ortalaması hiçbir koşunun vermediği bir sayı.
-
-**Ablasyon, sapmadan büyük olduğu kadar bilgi taşır.** Bu deneyde hiçbir mimari değişiklik sapmayı aşmadı; söylenebilecek cümle "ölçemedik"tir.
+Modelin bu başa dayanıp dayanmadığı da buradan okunmaz; öteki üç başa bakmadık bile. Bunu müdahale gösterir: özneyi bir başta gizle, yani payını sıfırlayıp öteki iki kelimeye dağıt, sonra doğru fiilin olasılığı düşüyor mu bak. Özneyi yalnız bu başta gizleyince olasılık 0,999'dan 0,823'e indi. Öteki üç başta tek tek gizleyince 0,993 · 0,909 · 0,999 kaldı; 0,909'a düşüren baş özneye 0,593 pay veriyordu. İlk bloğun iki başında birden gizleyince ise 0,512'ye, yazı turaya düştü. Tek tek bakınca model en çok, haritası neredeyse düz olan başa dayanıyor; harita bunu göstermiyordu. 6\. makalede aktardığımız Sarthak Jain ve Byron Wallace çalışması da başka tür ağlarda benzer bir sonuca varmıştı: ağırlıkların sıralaması, girdilerin tahmine etkisiyle zayıf örtüşüyordu.
 
 ### Sırada ne var
 
-Elimizde dilin kuralını bilen bir model var: `başla kedi` gördüğünde `bugün` ile `dün` arasında tam olarak yarı yarıya bölünüyor, çünkü derlem ikisini de eşit sıklıkta gösterdi. Peki ya biz ikisinden birini yeğliyorsak? Doğru cevabı olmayan, yalnızca tercih edilen bir cevabı olan bir soru bu — ve 12 ile 13\. makalelerde bunun iki ayrı çözümünü görmüştük. Bir sonraki makalede ikisini de 364 parametre üzerinde çalıştırıyoruz: tercihi yerleştirmek modelin bildiklerine ne yapıyor, ve tasmanın sıkılığı gerçekten uzaklığı belirliyor mu?
+Eğittiğimiz model `başla kedi` gördüğünde `bugün` ile `dün` arasında yarı yarıya bölünüyor. Veri ikisini de eşit sıklıkta gösterdiği için doğrusu bu. Ama biz ikisinden birini yeğliyorsak, doğrusu olmayan bir soruda modele kendi tercihimizi öğretmemiz gerekir. Bir sonraki makale bunu aynı 364 parametre üzerinde deniyor.
 
 ## Kaynakça
 
 - Sennrich, R., Haddow, B. & Birch, A. (2016). *Neural Machine Translation of Rare Words with Subword Units*. ACL 2016, s. 1715–1725. [Bağlantı](https://aclanthology.org/P16-1162/)
-- Tao, C., Liu, Q., Dou, L., Muennighoff, N., Wan, Z., Luo, P., Lin, M. & Wong, N. (2024). *Scaling Laws with Vocabulary: Larger Models Deserve Larger Vocabularies*. NeurIPS 2024. [Bağlantı](https://proceedings.neurips.cc/paper_files/paper/2024/file/cf5a019ae9c11b4be88213ce3f85d85c-Paper-Conference.pdf)
-- Biderman, S., Schoelkopf, H., Anthony, Q. G., Bradley, H., O'Brien, K., Hallahan, E., Khan, M. A., Purohit, S., Prashanth, U. S., Raff, E., Skowron, A., Sutawika, L. & Van Der Wal, O. (2023). *Pythia: A Suite for Analyzing Large Language Models Across Training and Scaling*. ICML 2023, PMLR 202, s. 2397–2430. [Bağlantı](https://proceedings.mlr.press/v202/biderman23a.html)
 - Jain, S. & Wallace, B. C. (2019). *Attention is not Explanation*. NAACL-HLT 2019, s. 3543–3556. [Bağlantı](https://aclanthology.org/N19-1357/)

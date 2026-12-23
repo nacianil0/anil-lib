@@ -1,45 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 424" role="img" aria-label="Dört satırlı beş sütunlu bir tablo ve altında bir kutu. Üstte başlık: aynı soru, dört ayrı doğrulama maliyeti. Sütunlar vaka, modelin ürettiği, doğrulayan, doğrulamanın maliyeti ve geriye ne kaldı. Birinci satır protein yapısı: bir yapı tahmini üretir, doğrulayan önceden çözülmüş ama saklanmış deneysel yapıdır, maliyeti sıfırdır çünkü zaten yapılmıştır, geriye ortanca 0,96 ångströmlük omurga doğruluğu kalmıştır ve ikinci en iyi yöntem 2,8'dedir. İkinci satır matematikte program araması: çözümü üreten bir program üretir, doğrulayan sabit bir puanlama programıdır, maliyeti bir çalıştırmadır, geriye sekiz boyutta 512 elemanlı yeni bir yapı ve yirmi yılın en büyük asimptotik iyileştirmesi kalmıştır. Üçüncü satır sezgi kılavuzluğu: bir yön üretir, iddia üretmez; doğrulayan matematikçinin kanıtıdır; maliyeti aylardır; geriye kanıtlanmış bir teorem kalmıştır. Dördüncü satır vurguludur, malzeme keşfi: kararlı olduğu öngörülen kristal yapılar üretir, doğrulayan sentez ve kırınım analiziyle bir kimyagerdir, maliyeti hedef başına haftalar ve aylardır, geriye hakemli iki itiraz kalmıştır. Altta bir kutu durur: ölçüt modelin gücü değil, üretmenin maliyeti ile doğrulamanın maliyeti arasındaki orandır; ilk üç satırda doğrulama üretimden ucuz ya da kesindir, dördüncüde değildir. En altta bir kayıt: değerler sırasıyla Jumper, Romera-Paredes, Davies ve Merchant ile Szymanski ve arkadaşlarının çalışmalarından gelir.">
-  <text x="20" y="28" font-size="13" fill="var(--text)">Aynı soru, dört ayrı doğrulama maliyeti</text>
-  <line x1="20" y1="42" x2="720" y2="42" stroke="var(--border)" />
-
-  <text x="24" y="64" font-size="13" font-weight="bold" fill="var(--text-muted)">vaka</text>
-  <text x="200" y="64" font-size="13" font-weight="bold" fill="var(--text-muted)">modelin ürettiği</text>
-  <text x="400" y="64" font-size="13" font-weight="bold" fill="var(--accent)">doğrulayan</text>
-  <text x="590" y="64" font-size="13" font-weight="bold" fill="var(--cool)">maliyeti</text>
-  <line x1="20" y1="74" x2="720" y2="74" stroke="var(--border)" />
-
-  <text x="24" y="98" font-size="13" fill="var(--text)">protein yapısı</text>
-  <text x="200" y="98" font-size="13" fill="var(--text)">bir yapı tahmini</text>
-  <text x="400" y="98" font-size="13" fill="var(--text)">saklanmış deney</text>
-  <text x="590" y="98" font-size="13" fill="var(--text)">sıfır</text>
-
-  <text x="24" y="124" font-size="13" fill="var(--text)">program araması</text>
-  <text x="200" y="124" font-size="13" fill="var(--text)">üreten bir program</text>
-  <text x="400" y="124" font-size="13" fill="var(--text)">puanlama programı</text>
-  <text x="590" y="124" font-size="13" fill="var(--text)">bir çalıştırma</text>
-
-  <text x="24" y="150" font-size="13" fill="var(--text)">sezgi kılavuzluğu</text>
-  <text x="200" y="150" font-size="13" fill="var(--text)">bir yön, iddia değil</text>
-  <text x="400" y="150" font-size="13" fill="var(--text)">matematikçinin kanıtı</text>
-  <text x="590" y="150" font-size="13" fill="var(--text)">aylar</text>
-
-  <text x="24" y="178" font-size="13" font-weight="bold" fill="var(--text)">malzeme keşfi</text>
-  <text x="200" y="178" font-size="13" font-weight="bold" fill="var(--text)">kararlı kristal yapı</text>
-  <text x="400" y="178" font-size="13" font-weight="bold" fill="var(--accent)">sentez ve kimyager</text>
-  <text x="590" y="178" font-size="13" font-weight="bold" fill="var(--cool)">hedef başına ay</text>
-
-  <line x1="20" y1="194" x2="720" y2="194" stroke="var(--border)" />
-
-  <text x="24" y="216" font-size="13" font-weight="bold" fill="var(--text-muted)">geriye ne kaldı</text>
-  <text x="24" y="240" font-size="13" fill="var(--text)">protein yapısı: ortanca 0,96 Å omurga doğruluğu; ikinci en iyi yöntem 2,8 Å</text>
-  <text x="24" y="260" font-size="13" fill="var(--text)">program araması: sekiz boyutta 512 elemanlı yapı; yirmi yılın en büyük iyileştirmesi</text>
-  <text x="24" y="280" font-size="13" fill="var(--text)">sezgi kılavuzluğu: kanıtlanmış bir teorem</text>
-  <text x="24" y="300" font-size="13" fill="var(--text)">malzeme keşfi: hakemli iki itiraz</text>
-
-  <rect x="20" y="316" width="700" height="50" fill="var(--surface-muted)" stroke="var(--border)" />
-  <text x="34" y="338" font-size="13" fill="var(--text)">Ölçüt modelin gücü değil, üretmenin maliyeti ile doğrulamanın maliyeti arasındaki</text>
-  <text x="34" y="356" font-size="13" fill="var(--text)">orandır. İlk üç satırda doğrulama ucuz ya da kesindir; dördüncüde değildir.</text>
-
-  <text x="20" y="390" font-size="13" fill="var(--text-faint)">Değerler sırasıyla Jumper, Romera-Paredes, Davies ve</text>
-  <text x="20" y="408" font-size="13" fill="var(--text-faint)">Merchant ile Szymanski ve ark.'nın çalışmalarından gelir.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 578" role="img" aria-label="Dört kart, her kartta üç satır: bir adayı üretmek, bir adayı sınamak, sonuç. Protein yapısı: üretmek yaklaşık bir dakika; sınamak deneyle aylar, bazen yıllar; 87 saklı örnekte yöntem sınandı, her tahmin tek tek sınanmadı. Program araması: üretmek bir model çağrısı; sınamak kodu çalıştırmak; her aday sınanıyor. Düğüm sanısı: üretmek birkaç saatlik eğitimle tek bir ilişki; sınamak insan eliyle kanıt, süresi verilmemiş; ilk sanı karşı örnekle düştü. Yeni malzeme: üretmek hesapla, 381 bin yeni kayıt; sınamak robotla hedef başına yaklaşık 7 saat; bilinen maddelerle karşılaştırma eksikti, 2026'da elle eklendi. Altta: sınama iddiayı yanlış çıkarabilmeli ve aday sayısına yetişmeli.">
+  <rect x="10" y="10" width="460" height="126" fill="var(--surface)" stroke="var(--border)" />
+  <text x="24" y="35" font-size="15" font-weight="bold" fill="var(--text)">Protein yapısı</text>
+  <text x="24" y="57" font-size="14" fill="var(--text-muted)">üretmek</text>
+  <text x="112" y="57" font-size="14" fill="var(--text)">yaklaşık bir dakika</text>
+  <text x="24" y="79" font-size="14" fill="var(--text-muted)">sınamak</text>
+  <text x="112" y="79" font-size="14" fill="var(--text)">deney: aylar, bazen yıllar</text>
+  <text x="24" y="101" font-size="14" fill="var(--text-muted)">sonuç</text>
+  <text x="112" y="101" font-size="14" fill="var(--accent)">87 saklı örnekte yöntem sınandı;</text>
+  <text x="112" y="123" font-size="14" fill="var(--accent)">her tahmin tek tek sınanmadı</text>
+  <rect x="10" y="146" width="460" height="104" fill="var(--surface)" stroke="var(--border)" />
+  <text x="24" y="171" font-size="15" font-weight="bold" fill="var(--text)">Program araması</text>
+  <text x="24" y="193" font-size="14" fill="var(--text-muted)">üretmek</text>
+  <text x="112" y="193" font-size="14" fill="var(--text)">bir model çağrısı</text>
+  <text x="24" y="215" font-size="14" fill="var(--text-muted)">sınamak</text>
+  <text x="112" y="215" font-size="14" fill="var(--text)">kodu çalıştırmak</text>
+  <text x="24" y="237" font-size="14" fill="var(--text-muted)">sonuç</text>
+  <text x="112" y="237" font-size="14" fill="var(--accent)">her aday sınanıyor</text>
+  <rect x="10" y="260" width="460" height="104" fill="var(--surface)" stroke="var(--border)" />
+  <text x="24" y="285" font-size="15" font-weight="bold" fill="var(--text)">Düğüm sanısı</text>
+  <text x="24" y="307" font-size="14" fill="var(--text-muted)">üretmek</text>
+  <text x="112" y="307" font-size="14" fill="var(--text)">birkaç saatlik eğitim, tek ilişki</text>
+  <text x="24" y="329" font-size="14" fill="var(--text-muted)">sınamak</text>
+  <text x="112" y="329" font-size="14" fill="var(--text)">insan eliyle kanıt (süresi verilmemiş)</text>
+  <text x="24" y="351" font-size="14" fill="var(--text-muted)">sonuç</text>
+  <text x="112" y="351" font-size="14" fill="var(--accent)">ilk sanı karşı örnekle düştü</text>
+  <rect x="10" y="374" width="460" height="126" fill="var(--surface)" stroke="var(--border)" />
+  <text x="24" y="399" font-size="15" font-weight="bold" fill="var(--text)">Yeni malzeme</text>
+  <text x="24" y="421" font-size="14" fill="var(--text-muted)">üretmek</text>
+  <text x="112" y="421" font-size="14" fill="var(--text)">hesapla; 381 bin yeni kayıt</text>
+  <text x="24" y="443" font-size="14" fill="var(--text-muted)">sınamak</text>
+  <text x="112" y="443" font-size="14" fill="var(--text)">robotla hedef başına yaklaşık 7 saat</text>
+  <text x="24" y="465" font-size="14" fill="var(--text-muted)">sonuç</text>
+  <text x="112" y="465" font-size="14" fill="var(--accent)">bilinen maddelerle karşılaştırma eksikti;</text>
+  <text x="112" y="487" font-size="14" fill="var(--accent)">2026'da elle eklendi</text>
+  <rect x="10" y="510" width="460" height="58" fill="var(--surface-muted)" stroke="var(--border)" />
+  <text x="24" y="534" font-size="14" font-weight="bold" fill="var(--text)">Sınama iddiayı yanlış çıkarabilmeli</text>
+  <text x="24" y="555" font-size="14" font-weight="bold" fill="var(--text)">ve adayların sayısına yetişmeli.</text>
 </svg>

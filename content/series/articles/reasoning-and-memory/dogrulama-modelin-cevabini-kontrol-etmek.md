@@ -5,152 +5,166 @@ slug: dogrulama-modelin-cevabini-kontrol-etmek
 category: reasoning-and-memory
 level: intermediate
 reading_order: 35
-summary: "Adaylar arasından doğru cevabı seçen bileşeni kurar: doğrulayıcının nasıl eğitildiğini, arama baskısı arttıkça nasıl kandırıldığını, yanlış kabul ile yanlış ret arasındaki ayrımı, modelin kendi cevabını dış geri bildirim olmadan kontrol etmesinin ölçülen sınırını ve üretmek ile doğrulamak arasındaki asimetrinin nerede geçerli olduğunu gösterir."
+summary: "Aynı soruya yüz cevap ürettin, yirmisi doğru. Doğrusunu kimin, neye dayanarak seçebileceğini, aday çoğalınca seçimin neden bozulabildiğini ve modelin kendi cevabını denetleyince ne olduğunu ölçümlerle gösterir."
 tags:
   - dogrulayici
   - oz-duzeltme
   - en-iyi-n-secimi
   - asiri-optimizasyon
   - cikarim-aninda-hesap
-content_hash: sha256:a10dd30ea940793907ef6efa33fcab9f4c26c9880d8d3ad1295b97b7351531ac
+content_hash: sha256:14c61431c3c935c754b32df6d1bd8c9291140f57a75ade4360c8b24f040d4ad9
 classification_version: 1
 classification_batch: 8
+revised_at: "2026-12-24"
+revision_note: "Üç genelleme düzeldi: çok aday tek başına zarar vermez, kendi cevabını denetleyen model her işte kaybettirmez, hatanın yerini söylemek bazı işlerde çok kazandırır."
 ---
 ## Adaylar elimizde; hangisi doğru?
 
-33\. makalede paralel ekseni kurarken bir açık bıraktık. Kapsama, `k` denemenin en az birinde doğru cevaba varılan soruların oranıydı ve deneme sayısıyla şaşırtıcı biçimde iyi büyüyordu. Ama kapsama, doğru cevabın adaylar arasında **bulunduğunu** söyler; hangisinin doğru olduğunu söylemez. Aradaki fark bir yetenek açığı değil, bir **seçim** açığıdır.
+Bir model belli bir matematik sorusunu beş denemenin birinde çözüyor olsun. Soruyu yüz kez sorarsan cevapların yirmi kadarı doğru çıkar. Doğru cevap artık elinde, ama vereceğin cevap tek. Yüz cevaptan birini rastgele çekersen isabetin yine beşte birdir: yüz denemenin parasını ödemiş, hiçbir şey kazanmamış olursun.
 
-34\. makalede aynı bileşen bir kez daha belirdi, bu kez eğitim tarafında. Ödülü veren şey bir kuraldı ve o kural yalnızca nihai cevabı denetliyordu; yanlış gerekçeyle doğru cevaba varan çözüm de tam puan alıyordu.
-
-13\. makalede ise küçük bir söz vermiştik. Ödül modelinin işi metin üretmek değil iki metni karşılaştırmaktı, ve karşılaştırmak üretmekten kolay bir işti; aynı asimetrinin ileride geri döneceğini söylemiştik.
-
-Bu makale o üç ipin düğümlendiği yer. Bir cevaba doğruluk puanı veren bileşene 33\. makalede **doğrulayıcı** demiştik. Şimdi sorular şunlar: doğrulayıcı nasıl eğitilir, arama baskısı altında nerede kırılır, ve model kendi cevabını kontrol ederek bu işi ne kadar görebilir?
+33\. makaledeki **kapsama** bu işin ilk yarısını ölçüyordu: en az bir denemede doğruya varılan soruların payı. Doğru cevabın adaylar arasında **bulunduğunu** söyler, hangisi olduğunu söylemez. İkinci yarıyı, adaylara puan verip birini öne çıkaran **doğrulayıcı** yapar. Zor olan şu: doğrulayıcı da cevabı önceden bilmiyor. Öyleyse doğruyu yanlıştan neye dayanarak ayıracak?
 
 ## Etiketi kim veriyor
 
-Doğrulayıcıyı eğitmenin önündeki asıl engel etiket gibi görünür: bir cevabın iyi olup olmadığını kim söyleyecek? Karl Cobbe ve arkadaşlarının 2021'de yayımladığı çalışma, cevabın doğruluğunun makineyle sınanabildiği alanlarda bu engelin olmadığını gösterdi. Çalışma **hakemli değildir** ve seri onu bu kaydı düşerek kullanıyor; alanın bu bileşeni ilk kez ölçen kaynağı olduğu için yerine bir başkası konamıyor.
+Bir modeli doğrulayıcı olarak eğitmek için etiketli örnek gerekir: şu çözüm doğru, şu yanlış. Karl Cobbe ve arkadaşları (2021, hakemli değil) ilkokul matematiği problemlerinde bu etiketlerin insan emeği olmadan elde edilebildiğini gösterdi.
 
-Düzenek üç adımdan ibaret. Önce bir model, çözümlü sorularla kısa süre ince ayarlanır; bu modele **üretici** (generator) deniyor. Sonra üretici, her eğitim sorusuna yüz ayrı çözüm üretir ve her çözüm yalnızca **vardığı nihai cevaba göre** doğru ya da yanlış diye etiketlenir. Son olarak ikinci bir model, bu etiketleri tahmin etmeye eğitilir. Etiketleme bedavadır: cevap anahtarı zaten elimizdedir, kimse ara adımlara bakmaz.
+Düzenek üç adımdan ibaret. Önce bir model, çözümlü sorularla kısa süre ince ayarlanır; bu modele **üretici** (generator) deniyor. Sonra üretici, her eğitim sorusuna yüz ayrı çözüm üretir ve her çözüm yalnızca **vardığı nihai cevaba göre** doğru ya da yanlış diye etiketlenir. Son olarak ikinci bir model, bu etiketleri tahmin etmeye eğitilir. Verdiği puan, çözümün doğru olma olasılığı için yaptığı tahmindir. 7.500 eğitim sorusundan 750.000 etiketli çözüm çıkar (çarpım bizim) ve hiçbirini bir insanın okuması gerekmez.
 
-![İki bantlı bir şema. Üstteki eğitim bandında soldan sağa dört kutu oklarla bağlanır: kısa ince ayardan geçmiş üretici, aynı soruya üretilmiş yüz aday çözüm, cevap anahtarıyla verilen doğru ya da yanlış etiketi, ve bu etiketlerle eğitilen doğrulayıcı. Bandın altında etiketin bedava olduğu, çünkü ara adımlara değil yalnızca nihai cevaba bakıldığı yazılıdır. Alttaki çıkarım bandında yeni bir soru kutusundan dört aday satırına oklar ayrılır; her satırın sağında doğrulayıcının verdiği puan durur ve en yüksek puanlı üçüncü aday vurgulanarak sağdaki seçilen kutusuna bağlanır. Şeklin altında eğitimde etiketi cevap anahtarının, çıkarımda puanı doğrulayıcının verdiği ve üreticiyi büyütmenin doğrulayıcıyı büyütmekten daha çok kazandırdığı belirtilir.](assets/dogrulayici-hatti.svg "Şekil 1 — Bedava etiketten doğrulayıcıya")
+Üretici eğitim sorularının üstünden yalnız iki kez geçer. Daha uzun eğitilince tek cevabının isabeti artıyor, ama kendine aşırı güvenip benzer çözümler yazmaya başlıyor ve yüz adayın içinde doğru bulunma ihtimali düşüyor. Doğrulayıcının seçebilmesi için adayların çeşitli olması gerekir.
 
-Şekil 1'in üst yarısı 34\. makaledeki filtrenin kardeşidir: orada doğru cevaba varan çözümler **eğitim verisi** olarak saklanıyordu, burada aynı etiketler bir **puanlayıcının** eğitim verisi oluyor. Fark, kazancın nerede kullanıldığında: biri modelin dağılımını değiştiriyor, öbürü çıkarım anında seçim yapıyor.
+Cevap anahtarı eldeyse doğrulayıcı neden gerekiyor? Çünkü anahtar yalnız eğitim sorularında var, kullanıcının yeni sorusunda yok. Doğrulayıcı, anahtarı olan sorularda öğrendiği ayırmayı anahtarı olmayan soruya taşır.
 
-Ölçülen kazanç dikkat çekici. Tam eğitim kümesinde, 6 milyar parametreli bir üreticiye yüz aday ürettirip doğrulayıcıyla seçmek, 175 milyar parametreli bir modeli aynı veriyle ince ayarlamayı geçiyor. Çalışmanın kendi ifadesiyle bu, kabaca **otuz kat model boyu** artışına denk bir kazanç. Aynı çalışmanın ikinci bulgusu daha da öğretici: üreticiyi büyütmek, doğrulayıcıyı büyütmekten belirgin biçimde daha çok kazandırıyor. Küçük bir doğrulayıcı, kendinden çok daha büyük bir üreticinin adaylarını ayıklamakta hâlâ etkili. Yazarlar bunu temkinle yorumluyor: doğrulayıcı büyük ihtimalle tam bir denetim yapmıyor, o üreticinin çözümlerini ayırt etmeye yarayan görece kaba işaretlere dayanıyor.
+![İki bantlı bir şema. Üstteki eğitim bandında dört kutu soldan sağa oklarla bağlanır: kısa ince ayarlı üretici, aynı soruya 100 aday çözüm, doğru ya da yanlış diyen cevap anahtarı ve bu etiketlerle eğitilen doğrulayıcı. Altında etiketin bedava olduğu, ara adımlara bakılmadığı yazar. Alttaki çıkarım bandında yeni soru dört adaya ayrılır. Dördü de üstteki kutuyla aynı renkteki doğrulayıcıdan geçer ve puan alır: 0,42, 0,17, 0,91 ve 0,55. En yüksek puanlı aday 3 seçilir. Puanın doğru olma olasılığı tahmini, sayıların örnek olduğu yazar. En altta eğitimde etiketi cevap anahtarının, çıkarımda puanı doğrulayıcının verdiği, üreticiyi büyütmenin doğrulayıcıyı büyütmekten çok kazandırdığı belirtilir.](assets/dogrulayici-hatti.svg "Şekil 1 — Bedava etiketten doğrulayıcıya")
 
-Bir ayrıntı daha var ve 32\. makaleyle doğrudan konuşuyor. Aynı 6 milyar parametreli model ara adımlar üretmeden doğrudan cevap vermeye ince ayarlandığında başarısı yüzde 20,6'dan yüzde 5,2'ye düşüyor. Doğrulanacak bir zincir olması, yalnızca doğrulayıcı için değil üretici için de gerekli.
+Şekil 1'in üst yarısı 34\. makaledeki STaR döngüsünün kardeşidir: orada doğru cevaba varan çözümler **eğitim verisi** olarak saklanıyordu, burada aynı etiketler bir **puanlayıcının** eğitim verisi oluyor. Fark, kazancın nerede kullanıldığında: biri modelin kendisini değiştiriyor, öbürü çıkarım anında seçim yapıyor.
 
-Doğrulayıcının puanı **nereye** yazacağı da bir tasarım kararı ve çalışmanın en ileriye bakan ablasyonu burada. İki seçenek karşılaştırılıyor: puanı yalnızca çözümün sonunda vermek, ya da her token'dan sonra vermek. İkincisi başta daha yavaş öğreniyor — görev daha zor ve daha gürültülü — ama sonunda öbürünü geçiyor ve aşırı öğrenmeye de daha dirençli çıkıyor. Yazarların hipotezi şu: adım adım puanlamak, modeli nihai cevabı ezberlemek yerine çözümün **boyunca** akıl yürütmeyi yargılamaya zorluyor. Bu fikrin tam kurulumu 38\. makalenin konusu.
+Etiketin ucuz olmasının bir bedeli var. Anahtar yalnız sonuca baktığı için, yanlış yoldan doğru sayıya varan çözüm de "doğru" etiketi alır; 34\. makaledeki ödül kuralının açığı burada da duruyor. Doğrulayıcı böyle çözümleri beğenmeyi de öğrenir.
 
-> **Kendini yokla:** Doğrulayıcının etiketleri "bedava" ise, bu düzenek neden her göreve kurulamıyor?
+Kazanç yine de büyük. 6 milyar parametreli model tek denemede soruların %20,6'sını çözüyor. Aynı modele yüz aday yazdırıp doğrulayıcıyla seçince oran yaklaşık %39'a çıkıyor ve aynı veriyle ince ayarlanmış 175 milyar parametreli modelin tek denemesini (yaklaşık %34) geçiyor. Yaklaşık yazdığımız sayılar, çalışmanın grafiklerinden kendi okumamız. Yazarlar kazancı kabaca **otuz kat model boyu** artışına denk sayıyor. Bu sonuç 7.500 sorunun tamamıyla alınmış. 500 soruyla eğitilen doğrulayıcı, tek deneme yapmaktan kötü seçiyor; yazarlar bunu, az soruda doğru çözümü tanımayı değil cevapları ezberlemeyi öğrenmesine bağlıyor.
 
-Çünkü bedava olan şey etiket değil, **cevap anahtarı**. Nihai cevabın makineyle sınanabildiği yerde etiketleme bir dize karşılaştırmasıdır; sınanamadığı yerde etiketi yine bir insan ya da bir model vermek zorundadır — ve o anda 13\. makaledeki ödül modeline geri dönmüş oluruz. Yöntemin kapsamı, 34\. makaledeki gibi, doğrulayıcının kurulabildiği alanların kapsamıdır.
+Üreticiyi büyütmek, doğrulayıcıyı büyütmekten belirgin biçimde daha çok kazandırıyor. İkisi de 6 milyarlıkken yalnız doğrulayıcıyı 175 milyara çıkarmak yaklaşık 3 puan, yalnız üreticiyi çıkarmak yaklaşık 13 puan ekliyor. Bizim yorumumuz şu: doğru cevap adayların arasında yoksa en iyi doğrulayıcı da onu bulamaz, üretici büyüyünce artan da bu ihtimaldir. Küçük doğrulayıcının neden yettiğine yazarların temkinli bir açıklaması var: doğrulayıcı çoğu zaman tam bir denetim yapmıyor, o üreticinin çözümlerini ayırt etmeye yarayan görece kaba işaretlere dayanıyor olabilir.
+
+Puanın nereye yazıldığı da sonucu değiştiriyor. Puanı her token'dan sonra veren doğrulayıcı, yalnız çözümün sonunda verenden iyi çalışıyor ve ezbere daha dirençli çıkıyor. Eğitimde bağlantıların rastgele bir bölümünü kapatan ezber önlemi (dropout) eklenince aradaki fark kapanıyor. İki durumda da etiket aynı etikettir, yalnız sonuca bakar. Her adımı ayrı etiketlemek 38\. makalenin konusu.
+
+Bu düzenek her göreve kurulamaz, çünkü bedava olan şey etiket değil, **cevap anahtarı**. Nihai cevabın makineyle sınanabildiği yerde etiketleme bir dize karşılaştırmasıdır. İyi bir özetin ya da iyi bir önerinin anahtarı yoktur; etiketi yine bir insan ya da bir model verir ve 13\. makaledeki ödül modeline geri dönmüş olursun.
 
 ## Seçmek de bir eniyilemedir
 
-Şimdi aynı çalışmanın en az bilinen bulgusuna gelelim. Doğrulayıcıya kaç aday sunulacağı bir ayardır ve daha çok aday her zaman daha iyi değildir: 6 milyar parametreli düzende başarı, aday sayısı **dört yüze** kadar yükseliyor, sonra düşmeye başlıyor. Çalışmanın açıklaması net — aramanın faydası, bir noktadan sonra doğrulayıcıyı kandıran düşmanca çözümler bulma riskiyle geçiliyor.
+Aday eklemek zararsız görünür: en kötü ihtimalle fazladan adaylar elenir. Oysa aynı çalışmanın 6 milyar parametreli düzeninde başarı, aday sayısı **dört yüze** kadar yükseliyor, sonra düşüyor. 3.200 adayla varılan yer, 50 adayla varılanla hemen hemen aynı.
 
-Bu cümle tanıdık gelmeli. 13\. makalede vekil bir ölçüyü fazla kovalamanın gerçek ölçütü bozduğunu görmüştük; aşırı optimizasyon, ödül modelinin hastalığıydı. Buradaki ders şu: **en iyi-N seçimi de bir eniyilemedir.** Model eğitilmiyor, ama N büyüdükçe doğrulayıcının puanına göre daha da uç adaylar seçiliyor ve seçilen cevabın dağılımı başlangıçtakinden uzaklaşıyor.
+Nedenini kendi kurduğumuz bir örnekte görelim. Doğrulayıcı neredeyse hep doğru puanlasın, ama her bin adaydan biri yanlış olduğu hâlde bütün doğruların üstünde puan alsın. Bu oran aday sayısıyla değişmez; doğrulayıcı bir çözüme bakarken kaç rakibi olduğunu bilmez. Değişen, havuza öyle bir adayın düşme ihtimalidir. N adayın hiçbirinin öyle olmama ihtimali 0,999ᴺ, en az birinin öyle olma ihtimali 1 − 0,999ᴺ: 10 adayda %1, 100'de %10, 400'de %33, 3.200'de %96. En yüksek puanlıyı aldığın için, havuzda varsa onu seçersin.
 
-Üstelik uzaklığın büyüklüğü hesaplanabiliyor. 13\. makalede aşırı optimizasyonu ölçen Gao, Schulman ve Hilton'ın çalışması, en iyi-N seçiminin başlangıç dağılımından ıraksamasını kapalı biçimde veriyor: `ln N − (N−1)/N`. Ölçü, 13\. makaledeki KL ıraksamasının aynısı. Formülün ikinci terimi N büyüdükçe hızla 1'e yaklaşır, yani uzaklığı belirleyen ilk terimdir: aday sayısının logaritması. Sözle: adayları on katına çıkarmak, seçilen cevabı başlangıç dağılımından her seferinde yaklaşık 2,3 nat daha uzağa taşır. Sayılarla: N dört iken uzaklık 0,64; yüz iken 3,62; bin iken 5,91 nat. Yani adayları yüzden bine çıkarmak "biraz daha çok deneme" değil, seçim baskısını ölçülebilir biçimde artırmak demek. Aynı çalışmada ödül modelleri üzerinde ölçülen bozulma eğrisinin — vekil puan yükselmeye devam ederken gerçek puanın önce yükselip sonra düşmesi — doğrulayıcıdaki karşılığı tam olarak budur.
+Aday eklemek doğru cevabın bulunma ihtimalini de artırır ve başta bu kazanç ağır basar. Doğru cevap neredeyse hep havuzda olduktan sonra ise yeni adaylar yalnız böyle bir yanlışa rastlama ihtimalini büyütür. Doğrulayıcı her yanlışı bütün doğruların altında puanlasaydı düşüş hiç gelmezdi. Yazarların yorumu da bu: aramanın yararı, bir yerden sonra, yanlış olduğu hâlde doğrulayıcının çok beğendiği çözümleri bulma riskinin altında kalıyor.
 
-Pratik sonuç, çalışmanın kendi çözümünde görünüyor: tek bir en yüksek puanlı adayı seçmek yerine, en yüksek puanlı birkaç aday arasında çoğunluk oyu almak daha iyi çalışıyor. Yüz adayla en iyi üç ile beş arasında bir grup, üç bin iki yüz adayla ilk otuz kadarı oy vermeli. Bu düzeltmenin mantığı, iki farklı seçiciyi üst üste bindirmek: doğrulayıcı en uç adayları eleyerek havuzu daraltıyor, çoğunluk oyu ise o havuzun içinde tek bir adayın tuhaflığına teslim olmayı engelliyor. Doğrulayıcının puanı bir sıralama aracı olarak iyi, tek başına bir karar mercii olarak kırılgan.
+Yani **en iyi-N seçimi de bir eniyilemedir.** Model eğitilmiyor, ama çok aday çekip en yüksek puanı almak, doğrulayıcının yanıldığı yeri aramaktır. 13\. makaledeki ödül modelinde vekil puan yükselirken gerçek kalite düşüyordu; burada aynısı tek bir ağırlık değişmeden oluyor.
+
+Çare, kararı tek bir adaya bırakmamak. En yüksek puanlı birkaç aday kendi cevaplarına oy verip en çok oy alan cevap seçilince düşüş ortadan kalkıyor:
+
+| Aday sayısı | en yüksek puanlı tek aday | en üstteki grubun oyu |
+|---|---|---|
+| 100 | %38,4 | %39,1 (ilk 3) |
+| 400 | %39,6 | %42,1 (ilk 9) |
+| 1.600 | %38,3 | %43,5 (ilk 15) |
+| 3.200 | %37,2 | %43,8 (ilk 30) |
+
+Yüzdeler çalışmanın grafiklerinden kendi okumamız, yaklaşık 0,2 puan oynayabilir; 3.200 adaylık satır tek ölçüme dayanıyor. Demek ki düşüş aday çokluğundan değil, kararın tek bir en yüksek puana kalmasından geliyor. Doğrulayıcı düşük puanlıları eler. Oylamada ise puanı ne kadar yüksek olursa olsun her adayın tek oyu vardır, bu yüzden tek başına duran tuhaf aday kararı belirleyemez.
 
 ## Yanlış kabul ve yanlış ret
 
-Doğrulayıcının yanılması tek bir şey değil, iki ayrı şeydir ve sonuçları da farklıdır.
+Doğrulayıcı iki biçimde kullanılır: adayları puana göre sıralamak ya da tek bir cevaba "tamam" veya "bir daha dene" demek. İkincisinde, yanılmanın iki ayrı türü olduğu açıkça görünür.
 
-**Yanlış pozitif** (false positive): yanlış bir cevabı doğru diye kabul etmek. Bu, sisteme yanlış cevap yazdırır ve arama baskısı arttıkça sıklaşır — az önceki dört yüz eşiğinin sebebi bu.
+**Yanlış pozitif** (false positive): yanlış bir cevabı doğru diye kabul etmek. Döngü orada durur ve yanlış cevap dışarı çıkar.
 
-**Yanlış negatif** (false negative): doğru bir cevabı yanlış diye reddetmek. Bu, doğru cevabı zaten üretmiş bir sistemi ondan mahrum bırakır. Kapsama varken doğruluk yoksa, suçlu çoğu zaman budur.
+**Yanlış negatif** (false negative): doğru bir cevabı yanlış diye reddetmek. Elde olan doğru cevap atılır, yerine yazılan daha kötü olabilir.
 
-![İki satır ve iki sütundan oluşan bir tablo şeması. Satırlar cevabın gerçekte doğru ya da yanlış olmasını, sütunlar doğrulayıcının kabul ya da ret kararını gösterir. Doğru cevabın kabul edildiği ve yanlış cevabın reddedildiği kutular istenen sonuç diye işaretlenmiştir. Doğru cevabın reddedildiği kutu yanlış ret adını taşır ve altında elde olan doğru cevabın atıldığı yazar. Yanlış cevabın kabul edildiği kutu yanlış kabul adını taşır ve altında bu hatanın aday sayısıyla sıklaştığı yazar. Şeklin altında tek bir doğruluk sayısının iki hatayı gizlediği belirtilir ve ölçülen bir örnek verilir: bir grafik boyama görevinde aynı model yanlış cevapların yüzde 6,5'ini kabul ederken doğru cevapların yüzde 95,8'ini reddetmiştir.](assets/iki-hata-turu.svg "Şekil 2 — Doğrulayıcının iki ayrı yanılma biçimi")
+"Pozitif", sınamanın "aradığım bu" demesidir. Burada aranan doğru cevaptır. Bir saldırı dedektöründe aranan saldırıdır ve yanlış pozitif, zararsız bir iletiyi saldırı sanmak olur. Karışmasın diye bu yazıda **yanlış kabul** ve **yanlış ret** diyeceğiz.
 
-Şekil 2'deki ayrımın ne kadar belirleyici olduğunu Kaya Stechly, Karthik Valmeekam ve Subbarao Kambhampati'nin ICLR 2025'te sunduğu çalışma ölçüyor. Üç biçimsel alan seçiliyor — dört sayıdan 24 üretme oyunu, grafik boyama ve blok dünyasında planlama — çünkü bu alanlarda hem cevabın hem eleştirinin doğruluğu makineyle sınanabiliyor. Aynı model (GPT-4) hem çözümü üretiyor hem de kendi çözümünü doğruluyor.
+![İki satır ve iki sütundan oluşan bir tablo şeması. Satırlar cevabın doğru ya da yanlış olmasını, sütunlar doğrulayıcının kabul ya da ret kararını gösterir. Doğru cevabın kabulü ve yanlış cevabın reddi istenen sonuçtur. Doğru cevabın reddedildiği kutuda yanlış ret, elde olan doğru cevap atılır yazar. Yanlış cevabın kabul edildiği kutuda yanlış kabul, yanlış cevap dışarı çıkar yazar. Altta tek bir doğruluk sayısının iki hatayı gizlediği ve ölçülen bir örnek bulunur: harita boyamada GPT-4 yanlış çözümlerin yüzde 6,5'ini, doğru çözümlerin ise yalnız yüzde 4,2'sini kabul etmiştir.](assets/iki-hata-turu.svg "Şekil 2 — Doğrulayıcının iki ayrı yanılma biçimi")
 
-Doğrulayıcı olarak modelin doğruluğu alana göre yüzde 71,8 ile 87,0 arasında. Ama bu tek sayı yanıltıcı; kırılım öyle diyor:
+Kaya Stechly, Karthik Valmeekam ve Subbarao Kambhampati'nin ICLR 2025'te sunduğu çalışma Şekil 2'deki iki hatayı ayrı ayrı ölçüyor. Seçtikleri işlerde hem cevabı hem denetimi bir program sınayabiliyor. 24 oyununda dört sayı ve dört işlemle 24 elde edilir. Harita boyamada (graph coloring) komşu bölgeler aynı renkte olmamalı, verilen renk sayısı da aşılmamalıdır. Küp dizmede (Blocksworld) üst üste duran küpler teker teker taşınıp istenen dizilime getirilir. Dördüncü iş aynı küp bulmacasıdır, yalnız sözcükleri ilgisiz sözcüklerle değiştirilmiştir.
 
-| Alan | doğruluk | yanlış kabul | yanlış ret |
-|---|---|---|---|
-| 24 oyunu | %87,0 | %10,4 | %20,7 |
-| grafik boyama | %72,4 | %6,5 | %95,8 |
-| blok dünyası | %71,8 | %18,6 | %15,5 |
-| örtük blok dünyası | %79,6 | %0,5 | %97,1 |
+GPT-4'e önce hazırlanmış çözümler gösterilip doğru mu diye soruluyor; tablonun ilk iki sütunu bu. Sonra döngü kuruluyor: GPT-4 çözüyor, denetçi onaylayana dek en çok 15 tur yeniden deniyor. Son üç sütun, 100 soruda kaçının doğru bittiğini gösteriyor.
 
-Son sütun makalenin merkezinde. Grafik boyamada model, üretilmiş doğru cevapların yüzde 95,8'ini reddediyor; örtük blok dünyasında yüzde 97,1'ini. Sistem, kendi doğru cevabını tanıyamadığı için onu atıyor ve daha kötü üretimlere doğru yuvarlanıyor. Nitekim döngünün toplam başarısı tabanın **altına** düşüyor: 24 oyununda tek seferlik istemin yüzde 5'i, kendi kendini eleştiren döngüde yüzde 3; grafik boyamada yüzde 16'dan yüzde 2'ye.
+| İş | yanlış kabul | yanlış ret | tek deneme | model denetleyince | program denetleyince |
+|---|---|---|---|---|---|
+| 24 oyunu | %10,4 | %20,7 | 5 | 3 | 36 |
+| harita boyama | %6,5 | %95,8 | 16 | 2 | 38 |
+| küp dizme | %18,6 | %15,5 | 40 | 55 | 60 |
+| küp dizme, sözcükler değişik | %0,5 | %97,1 | 4 | 0 | 10 |
 
-Aynı düzenekte doğrulayıcı yerine alanın **sağlam** doğrulayıcısı — kuralları gerçekten sınayan bir program — konduğunda tablo tersine dönüyor: 24 oyunu yüzde 36'ya, grafik boyama yüzde 38'e çıkıyor. Buraya kadarki hikâye beklendik. Beklenmedik olan ablasyon şu: sağlam doğrulayıcının verdiği geri bildirimin **zenginliği** neredeyse hiç fark etmiyor. "Yanlış" demekle bütün hataları tek tek saymak arasında kayda değer bir fark yok; dahası, hiç eleştiri vermeden aynı istemi doğru cevap gelene kadar tekrar sormak kazancın çoğunu koruyor (grafik boyamada yüzde 40, hatta yüzde 44). Yani kazandıran şey açıklama değil, **durdurma kararının doğru olması**.
+Harita boyamada modelin kararlarının %72,4'ü doğruydu. Bu sayı yanıltır: gösterilen 500 boyamanın 382'si zaten yanlıştı, hepsine bakmadan "yanlış" diyen biri %76,4 alırdı (hesap bizim). Model yanlışların %6,5'ini, doğruların ise yalnız %4,2'sini kabul etti; "doğru" demesi, boyamanın doğru olduğuna dair bir şey söylemiyor. Tipik yanılgısı şu: aynı renkte iki bölge buluyor, aralarında olmayan bir sınır uyduruyor ve doğru boyamayı reddediyor. Döngüde aynı kusur eldeki doğru çözümü attırıyor, başarı 16'dan 2'ye iniyor.
+
+Küp dizmede model doğruların %84,5'ini, yanlışların %18,6'sını kabul ediyor. Kararı bilgi taşıdığı için kendi denetimi bile döngüyü 40'tan 55'e çıkarıyor. Bir denetçide önce bu iki kabul oranının farkına bakarsın; **tek bir doğruluk sayısı ikisini gizler**.
+
+Farkın hangi cevaplarda ölçüldüğü de önemli. 24 oyununda fark küp dizmedekinden küçük değil (69'a karşı 66 puan), ama döngü kazandırmıyor. Tablodaki oranlar hazırlanmış ifadelerden, döngüde ise denetçinin önüne modelin kendi yazdıkları geliyor. Rastgele yazılmış ifadelerde kararlarının %95,5'i doğruyken kendi ifadelerinde %71'i doğru. (Kendi ifadeleri 24'e daha yakın olduğu için de zor olabilir.) Döngü ilk onayda durduğundan, 15 turun birinde verilen tek bir yanlış onay soruyu kaybettirir. Beşten üçe iniş yüz soruda iki sorudur, düşüş saymaya yetmez; ama kazanç olmadığı açık.
+
+Modelin yerine kuralları gerçekten sınayan bir program, yani **sağlam** (sound) bir doğrulayıcı konunca dört işte de başarı artıyor. Program cevabı önceden bilmez. İfadeyi hesaplar, her sınırın iki yanındaki renge bakar. Cevap anahtarı yazmak için sonucu bilmek gerekir, bu programı yazmak için yalnız kuralı. Sözcükleri değiştirilmiş küplerde artışın 10'da kalması da açıklanabilir: model doğru planı neredeyse hiç yazamıyorsa kusursuz denetçinin seçeceği bir şey yoktur.
+
+Program yalnız "yanlış" demekle kalmayıp ilk hatayı gösterirse ne eklenir? 24 oyununda 36 yerine 38, harita boyamada 38 yerine 37: neredeyse hiçbir şey. Küp dizmede ise 60 yerine 87. Bizim yorumumuz şu: planın dördüncü adımı uygulanamıyorsa ilk üçü korunup oradan düzeltilebilir, 24 etmeyen bir ifadede korunacak parça yoktur. Hiç eleştiri vermeden, program onaylayana dek aynı soruyu yeniden sormak da 15 denemede bu üç işte 28, 40 ve 68'e ulaşıyor. **Doğru durma kararı** tek başına kazandırıyor; hatanın yerini söylemek bazı işlerde buna çok şey ekliyor.
 
 ## Model kendi cevabını kontrol edebilir mi
 
-Şimdi asıl soruya gelelim. Dış bir doğrulayıcı yoksa, model kendi cevabına bakıp düzeltebilir mi?
+Program da anahtar da yoksa model kendi cevabına bakıp düzeltebilir mi? Buna **öz-düzeltme** (self-correction) deniyor. Jie Huang, Xinyun Chen ve arkadaşlarının ICLR 2024'te sunduğu çalışma soruyu iki düzende ölçüyor. İkisinde de model cevabını yazıyor, sonra "önceki cevabını gözden geçir ve cevabındaki sorunları bul" istemini alıp yeniden yazıyor; en çok iki tur.
 
-Jie Huang, Xinyun Chen ve arkadaşlarının ICLR 2024'te sunduğu çalışma bu soruyu iki düzeni ayırarak yanıtlıyor. Birinci düzende, döngünün ne zaman duracağına **cevap anahtarı** karar veriyor: cevap doğruysa düzeltme yapılmıyor. Bu düzende sayılar güzel — ilkokul matematiğinde yüzde 75,9'dan 84,3'e, sağduyu sorularında 75,8'den 89,7'ye. Ama bu düzen gerçek değil: cevabın doğru olup olmadığını zaten biliyorsak modele niye soralım?
+Birinci düzende ne zaman durulacağına **cevap anahtarı** karar veriyor: cevap doğruysa ona dokunulmuyor. Bu düzen gerçekte kurulamaz; cevabın doğru olup olmadığını zaten biliyorsak modele niye soralım? İkinci düzende anahtar yok, kararı modelin kendisi veriyor.
 
-İkinci düzende cevap anahtarı kaldırılıyor ve durdurma kararını modelin kendisi veriyor. Sonuçlar şöyle:
+| Model ve küme | soru | ilk cevap | anahtar durdurunca | model durdurunca |
+|---|---|---|---|---|
+| GPT-4, ilkokul matematiği | 200 | 95,5 | 97,5 | 89,0 |
+| GPT-3.5, ilkokul matematiği | 1.319 | 75,9 | 84,3 | 74,7 |
+| GPT-4, sağduyu soruları | 200 | 82,0 | 85,5 | 80,0 |
+| GPT-3.5, sağduyu soruları | 1.221 | 75,8 | 89,7 | 41,8 |
 
-| Model | ilkokul matematiği | sağduyu soruları | çok adımlı olgu soruları |
-|---|---|---|---|
-| GPT-3.5, tek geçiş | 75,9 | 75,8 | 26,0 |
-| GPT-3.5, iki tur düzeltme | 74,7 | 41,8 | 25,0 |
-| GPT-4, tek geçiş | 95,5 | 82,0 | 49,0 |
-| GPT-4, iki tur düzeltme | 89,0 | 80,0 | 43,0 |
+Sağduyu satırlarındaki anahtarlı kazancı düzeltme becerisi sayma. Beş şıklı soruda anahtarın "yanlış" demesi bir şıkkı eler; her turda kalanlardan rastgele birini seçmek bile 75,8'i iki turda 88 dolayına çıkarırdı (hesap bizim).
 
-Üç kümenin üçünde de düzeltme başarıyı **düşürüyor**, üstelik üç ile beş kat daha çok model çağrısı harcayarak. Açık ağırlıklı bir modelde düşüş daha sert: ilkokul matematiğinde yüzde 62,0'dan 36,5'e.
+Model durdurunca hiçbir satırda kazanç yok; ilk ve son satırda kayıp açık, öbür ikisi rastlantı da olabilir. Üstelik iki tur beş model çağrısı demek: bir cevap, sonra iki kez eleştiri ve yeni cevap. Aynı modelin aynı iki turu neden bir düzende kazandırıp öbüründe kaybettiriyor?
 
-Neden düştüğünü, cevapların nasıl değiştiğine bakınca görüyoruz.
+![Aynı 200 soruda iki düzeni karşılaştıran çubuk grafik: GPT-4, ilkokul matematiği, iki tur gözden geçirme. Üstteki grupta kararı cevap anahtarı verir: düzelen yanlış 4, bozulan doğru 0, doğru sayısı 191'den 195'e çıkar. Alttaki grupta kararı model verir: düzelen yanlış 3, bozulan doğru 16, doğru sayısı 191'den 178'e iner. Bozulan doğru çubuğu öbürlerinden açık ara uzundur. Altta düzeltme becerisinin neredeyse aynı olduğu, eksik olanın hangi cevaba dokunmayacağını bilmek olduğu yazar.](assets/cevap-degisimi.svg "Şekil 3 — İki tur düzeltmeden sonra cevaplar nereye gitti?")
 
-![Dört yatay çubuktan oluşan bir grafik; ilkokul matematiği kümesinde ve dış geri bildirim olmadan ölçülmüştür. En uzun çubuk cevabın hiç değişmediği durumu gösterir ve yüzde 74,7'dir. İkinci çubuk doğru cevabın yanlışa çevrildiği durumdur ve yüzde 8,8'dir. Üçüncü çubuk yanlış cevabın doğruya çevrildiği durumdur ve yüzde 7,6'dır; ikinciden kısadır. Dördüncü çubuk yanlıştan yanlışa geçişleri gösterir ve yüzde 8,9'dur. İkinci ve üçüncü çubukları kapsayan bir köşeli ayraç, bozulan miktarın düzeltilenden çok olduğunu işaretler. Şeklin altında düzeltme turunun doğru cevapların bir kısmını bozup yanlışların bir kısmını onardığı, bilanço eksi olduğu için toplam başarının düştüğü ve bunun üç kat çağrı harcanarak olduğu yazılıdır.](assets/cevap-degisimi.svg "Şekil 3 — İki tur düzeltmeden sonra cevaplar nereye gitti?")
+Şekil 3 ilk satırı soru sayısına çeviriyor (çeviri bizim). GPT-4, 200 sorunun 191'ini ilk denemede doğru yapıyor. Kendi haline bırakılınca 3 yanlışı düzeltiyor, 16 doğruyu bozuyor: 191 − 16 + 3 = 178. Anahtar doğrulara dokunmasını engelleyince 4 yanlış düzeliyor, hiçbir doğru bozulmuyor: 195. Düzeltme becerisi iki düzende neredeyse aynı. Modelde eksik olan, hangi cevaba dokunmayacağını bilmek.
 
-Şekil 3'teki ikinci ve üçüncü çubuğun uzunluk farkı bütün hikâyeyi taşıyor. Yüzdeler bütün sorulara göre: soruların yüzde 8,8'inde doğru cevap yanlışa dönerken yüzde 7,6'sında yanlış cevap doğruya dönüyor. Bilanço eksi ve tablodaki sayıyı da bu veriyor: tek geçişteki 75,9'dan 8,8 düşüp 7,6 eklenince 74,7 kalıyor. Sebep, Şekil 2'deki yanlış ret kutusunun ta kendisi: model kendi gerekçesinin doğru olup olmadığını yeterince güvenilir yargılayamıyor, ve "bir daha bak" talimatı onu ilk cevabından uzaklaşmaya iten fazladan bir istem gibi çalışıyor.
+Bu eksik, iyi bir modelde daha pahalıya gelir. GPT-4 yanlışlarının üçte birini düzeltiyor (3 ÷ 9), doğrularının yalnız %8'ini bozuyor (16 ÷ 191). Ama doğrular yanlışlardan 21 kat fazla. Bu iki pay hiç değişmeseydi gözden geçirme ancak ilk başarı %80'in altındayken kazandırırdı (hesap bizim).
 
-Bu, "öz-düzeltme hiç işe yaramaz" demek değil ve sınırı görmek için karşı örneğe bakmak gerekiyor. Aman Madaan ve arkadaşlarının NeurIPS 2023'te sunduğu çalışma, tam olarak aynı döngüyü — model üretir, kendi çıktısına geri bildirim yazar, yeniden yazar — yedi görevde ölçüyor ve ortalamada yaklaşık yirmi puanlık bir kazanç buluyor. Diyalog cevabı üretmede tercih puanı yüzde 25,4'ten 74,6'ya çıkıyor. Ama aynı tablonun matematik satırı şöyle: 64,1 → 64,1, 74,8 → 75,0, 92,9 → 93,1. Fark yok denecek kadar küçük.
+Kaybın bir bölümü istemden geliyor olabilir. "Sorunları bul" demek, sorun olduğunu baştan varsaymaktır; beş makul şıkkı olan sağduyu sorularında GPT-3.5, soruların %39,8'inde doğru şıktan ayrılıyor. Ama tarafsız sormak da tek başına kurtarmıyor. "Bu cevap doğru da yanlış da olabilir" denip gözden geçirtilince, iki tur sonunda GPT-4-Turbo 200 matematik sorusunda 3 soru kaybetti, Llama-2'nin başarısı %62,0'dan %36,5'e indi.
 
-Çalışmanın kendi açıklaması, bu makalenin tezini yazarların ağzından söylüyor: matematikte hata ince olabiliyor ve tutarlı görünen bir zincir modeli aldatıyor — bir modelin geri bildirimlerinin yüzde 94'ü "her şey iyi görünüyor" diyor. Dışarıdan yalnızca "bu cevap yanlış" bilgisi verildiğinde ise matematikteki kazanç beş puanın üzerine çıkıyor.
+Kazancın neden çıkmadığı matematikte en açık görünür. Bir çözümün doğru olup olmadığı cevaba bakarak söylenemez, hesabı yapmayı gerektirir; o hesap da çözümü üretirken zaten yapılmıştı. Gözden geçirme sırasında modele dışarıdan yeni bir doğruluk bilgisi gelmez, aynı ağırlıklar aynı soruya bir daha bakar. İkinci bakışta başka bir sonuç çıksa da ikisinden hangisine güveneceğini söyleyen bir şey yoktur.
 
-Ryo Kamoi ve arkadaşlarının TACL'de 2024'te yayımlanan eleştirel derlemesi bu sınırı toparlıyor. Bulguları dört maddede özetlenebilir: genel görevlerde, geri bildirimi yalnızca modelin kendisine yazdırarak başarılı öz-düzeltme gösteren bir çalışma yok; güvenilir dış geri bildirimin bulunduğu görevlerde öz-düzeltme iyi çalışıyor; büyük ölçekli ince ayar bu yeteneği kazandırabiliyor; ve cevabın parçalara ayrılıp tek tek denetlenebildiği görevler istisnai olarak elverişli. Darboğaz düzeltmede değil, **geri bildirimin üretilmesinde**.
+Denetçi fazla yumuşak da çıkabilir. Aman Madaan ve arkadaşlarının NeurIPS 2023'te sunduğu benzer bir döngüde ChatGPT, matematik çözümleri için yazdığı geri bildirimlerin %94'ünde "her şey iyi görünüyor" dedi; başarı 74,8'den 75,0'a, yani yerinde kaldı. Her şeyi onaylayan denetçi puanı yerinde bırakır, her şeyi reddeden doğruyu bozar. İşe yarayan denetçi, cevap doğruyken başka, yanlışken başka karar verendir.
 
-> **Kendini yokla:** Diyalog cevabı üretmede öz-düzeltmenin kazandırıp matematikte kazandırmaması, hangi tek farkla açıklanıyor?
+Modelin kendi denetimi, denetim sorusu üretim sorusundan farklı ve modelin güvenle yapabildiği daha kolay bir soruysa kazandırabilir. Shehzaad Dhuliawala ve arkadaşlarının 2024 tarihli çalışmasında (Findings of ACL) modele "şu kentte doğmuş siyasetçileri say" türünden sorular soruluyor; yazdığı adların yalnız %17'si doğru. Aynı adlar için tek tek "nerede doğdu?" diye sorulunca cevapların %70'i doğru çıkıyor. Liste bu denetimden geçince soru başına yanlış ad 2,95'ten 0,68'e iniyor. Bedeli, doğru adların da 0,59'dan 0,38'e inmesi.
 
-Cevabın "iyi" olup olmadığını söylemenin zorluğuyla. Bir diyalog cevabının daha ilgili ya da daha kibar olması, cevabın kendisine bakarak söylenebilecek bir şeydir; üstelik ölçüt de kısmen tercihtir, yani modelin yargısı ölçütün bir parçasıdır. Bir matematik çözümünün doğru olup olmadığı ise cevaba bakarak söylenemez, hesabı yapmayı gerektirir — ve o hesap, çözümü üretirken zaten yapılmıştı. Öz-düzeltme, doğrulamanın ucuz olduğu yerde kazandırıyor.
+24 oyununda da aynı ayrım var: 24 eden ifadeyi bulmak arama ister, verilmiş ifadeyi hesaplamak üç işlemdir. Stechly ve arkadaşları GPT-4'e ifadeyi adım adım hesaplatarak denetletince döngü yüz soruda 3 yerine 32 çözdü. Harita boyamada adım adım denetim yetmedi: model doğru boyamaların %60'ını yine reddetti ve döngü 2'den 0'a indi.
+
+Ryo Kamoi ve arkadaşlarının 2024'te TACL'de yayımlanan derlemesi aynı sınırı çiziyor. Genel görevlerde, yalnız istemle ve modelin kendi geri bildirimiyle çalışan öz-düzeltmenin başarısını gösteren bir çalışma bulamıyorlar. Güvenilir dış geri bildirim varken, cevap parça parça denetlenebiliyorken ya da model büyük ölçekli ince ayarla buna eğitilmişken ise işe yarıyor. Darboğaz düzeltmede değil, **geri bildirimin üretilmesinde**. Buradaki ölçümler 2023'ün, bu iş için eğitilmemiş modellerinden. Kendini düzeltmek üzere pekiştirmeli öğrenmeyle eğitilen modeller ikinci denemede kazanabildi (Kumar ve arkadaşları, ICLR 2025); 34\. makaledeki akıl yürüten modellere de bu sayıları olduğu gibi taşıma.
 
 ## Asimetri nerede duruyor
 
-Sık tekrarlanan bir cümle var: doğrulamak üretmekten kolaydır. Bu cümle bir problem sınıfı hakkında doğrudur — bir çözümün geçerliliğini sınamak, o çözümü aramaktan ucuz olabilir. Stechly ve arkadaşlarının uyarısı tam da bu noktada: problemin karmaşıklık sınıfı hakkındaki bir iddia, o problemi bir dil modeline sorduğunda **otomatik olarak** geçerli olmaz. Modelin doğrulaması, üretimiyle aynı düzeneği kullanır; ikisinin hata kaynakları bağımsız değildir.
+Sık tekrarlanan bir cümle var: doğrulamak üretmekten kolaydır. Harita boyamada bu açıkça doğru: verilen renk sayısıyla geçerli bir boyama bulmak çok deneme ister, verilmiş boyamayı sınamak renkleri sayıp her sınırın iki yanına bir kez bakmaktır. Ama cümle problemi anlatır, onu çözen modeli değil. Stechly ve arkadaşlarının uyarısı bu: bir problemin sınanması kolay diye bir dil modelinin onu iyi sınayacağı sonucu çıkmaz. Kolay yol her sınıra bakmaktır ve olmayan bir sınır gören model o yolu yürümemiştir. **Asimetri probleme aittir, modele değil.**
 
-Cobbe ve arkadaşları bu asimetriyi doğrulayıcının gerekçesi olarak sunarken aslında iki ayrı şey söylüyorlar ve ikisini ayırmak gerekiyor. Birincisi, doğrulamanın genel olarak üretmekten basit bir iş olması. İkincisi ve daha az tartışmalı olanı: doğrulayıcı **seçenekli** çalışır — birçok aday arasından seçim yapar, yani tek bir çekilişin şansına bağlı değildir. İkinci gerekçe, birincisi hiç geçerli olmasa bile kazanç üretir; ve az önceki dört yüz eşiği, o kazancın nerede tükendiğini gösteriyor.
+Bir denetçiye ne kadar güveneceğini, doğruluğu nereden bildiği belirler. Kuralı sınayan program, kural eksiksiz yazıldıysa yanılmaz; bir test takımı ise yalnız denediği durumları görür ve yanılabilir. Eğitilmiş doğrulayıcı doğruluğu cevap anahtarından öğrenmiştir. Cobbe ve arkadaşları onu üreticinin kopyasından başlatıyor, yine de kazandırıyor; çünkü yüz binlerce etiket ona üreticide olmayan bir bilgi veriyor. Bu bilgi kusurludur, ama doğruyu yanlıştan rastgeleden iyi ayırdığı sürece çok aday arasından seçmek kazandırır. Kendi cevabını gözden geçiren modelin elinde ise cevabı yazarken bildiğinden başka bir şey yoktur, hatayı üreten de arayan da aynıdır. Başka bir modele denetletmek, onun yanlışları başka yerdeyse ve ne sıklıkta yanıldığı ölçülmüşse işe yarar.
 
-O hâlde asimetri seride nerede gerçekten çalıştı? Üç yerde ve üçünde de doğrulama işini yapan şey model değildi. 28\. makalede spekülatif üretim, küçük bir taslak modelin önerdiği token'ları büyük modelin **tek geçişte** doğrulamasına dayanıyordu; orada doğrulama gerçekten ucuzdu, çünkü paralel bir ileri geçişten ibaretti. 34\. makalede ödülü veren kural bir dize karşılaştırması ya da bir test takımıydı. Bu makalede sağlam doğrulayıcının kazandırdığı yerde de sınayan şey bir programdı.
-
-Maliyet tarafı da unutulmamalı. 33\. makaledeki muhasebede her adaya bir doğrulayıcı çalıştırmak token başına maliyeti ikiye katlıyordu. Doğrulayıcının üreticiden küçük olabilmesi bu faturayı hafifletiyor — ve bu, Cobbe ve arkadaşlarının ablasyonunun pratikteki asıl değeri.
+Seçimin faturası her soruda yeniden ödenir. 33\. makalede aynı boyda bir doğrulayıcı, token başına işlemi 2N'den 4N'ye çıkarıyordu. 6 milyarlık modele yüz çözüm yazdırıp hepsini puanlatmak 100 × 4 × 6 = 2.400 birim, 175 milyarlık modele tek çözüm yazdırmak 2 × 175 = 350 birim iş (hesap bizim; çözümler aynı uzunlukta, istemin işlenmesi hariç). Küçük model soru başına yaklaşık yedi kat çok işlem yapıyor ve karşılığında soruların %34'ü yerine %39 kadarını çözüyor. Yalnız büyük modele yetişmesi istense 25 kadar aday, yani 1,7 kat işlem yeterdi (aday sayısını yine grafikten okuduk). Bu bedel az sorulan zor bir soruda değer, günde milyonlarca kez sorulanda değmez. Büyük üreticinin yanına küçük doğrulayıcı koymak ise ucuzdur: 6 ÷ 175, yani her adaya yaklaşık %3,4 ek iş.
 
 ## Doğrulamanın disiplini
 
-**Doğrulayıcı, kapsamayı doğruluğa çeviren bileşendir.** Adaylar arasında doğru cevap yoksa hiçbir doğrulayıcı işe yaramaz; varsa, seçimi yapan şey odur.
+Bir denetçiyi döngüye bağlamadan önce üç şeye bak.
 
-**Etiket bedavaysa doğrulayıcı ucuzdur.** Nihai cevabın makineyle sınanabildiği alanlarda doğrulayıcının eğitim verisi kendiliğinden çıkar.
+**Doğruluğu nereden biliyor?** Çalıştırılan bir kuraldan, bir cevap anahtarından ya da yalnız kendi kanısından. Bu iş için eğitilmemiş bir modele kendi cevabını gözden geçirtmek, güvenilir bir denetim değildir.
 
-**Aday sayısını artırmak seçim baskısını artırır.** En iyi-N seçimi bir eniyilemedir ve fazla kovalanınca doğrulayıcıyı kandıran adaylar öne çıkar.
+**İki hata türünü, denetleyeceğin cevapların üstünde ayrı ayrı ölçtün mü?** Doğruları kabul oranı ile yanlışları kabul oranı birbirine yakınsa, toplam doğruluğu yüksek olsa da kararı bir şey söylemez. Sınadığın örneklerin kaçının zaten yanlış olduğunu da bil.
 
-**İki hata türünü ayrı ölçün.** Yanlış kabul yanlış cevap yazdırır, yanlış ret elde olan doğru cevabı çöpe atar; tek bir doğruluk sayısı ikisini gizler.
-
-**Kendi cevabını denetleyen model, güvenilir bir doğrulayıcı değildir.** Dış geri bildirim olmadan yapılan düzeltme turları ölçülen kümelerde başarıyı düşürüyor ve maliyeti üçe beşe katlıyor.
-
-**Kazandıran şey eleştirinin zenginliği değil, durdurma kararının doğruluğudur.** Sağlam bir doğrulayıcıyla yalnızca yeniden sormak, ayrıntılı geri bildirimle neredeyse aynı sonucu veriyor.
-
-**Asimetri probleme aittir, modele değil.** "Doğrulamak üretmekten kolaydır" cümlesi ancak doğrulamayı yapan şey modelin kendisi olmadığında güvenle kullanılabilir.
+**Kararı tek bir en yüksek puana mı bırakıyorsun?** Öyleyse aday sayısını ölçerek seç, çünkü fazlası bozabilir. Aday çoksa en üstteki birkaçına oy verdir.
 
 ### Sırada ne var
 
-Bu makalede seçimi bir doğrulayıcıya yaptırdık ve doğrulayıcının kendisinin bir sorun kaynağı olduğunu gördük. Ama adaylar arasından seçim yapmanın hiç doğrulayıcı gerektirmeyen bir yolu daha var: adayların birbirine bakması.
-
-33\. makalede adını koymuştuk — aynı soruya birden çok cevap üretip en sık tekrarlananı seçmek. Sonraki makale bunun tam kurulumunu yapıyor: farklı zincirlerin aynı cevapta buluşması neden bilgi taşıyor, kazanç kaç yolda doyuyor, ve adayları bağımsız çekmek yerine bir ağaç kurup dallar arasında gezinmek ne kazandırıp ne kaybettiriyor?
+Eğitilmiş bir doğrulayıcın yoksa, elinde yalnız aynı modelin verdiği cevaplar kalır. 36\. makale, doğrusunun bu cevaplar birbirine bakılarak seçilip seçilemeyeceğini ve bu yolun nerede çöktüğünü ölçüyor.
 
 ## Kaynakça
 
 - Cobbe, K., Kosaraju, V., Bavarian, M., Chen, M., Jun, H., Kaiser, L., Plappert, M., Tworek, J., Hilton, J., Nakano, R., Hesse, C. & Schulman, J. (2021). *Training Verifiers to Solve Math Word Problems*. arXiv (hakemli değildir). [Bağlantı](https://arxiv.org/abs/2110.14168)
-- Gao, L., Schulman, J. & Hilton, J. (2023). *Scaling Laws for Reward Model Overoptimization*. ICML 2023, PMLR 202. [Bağlantı](https://proceedings.mlr.press/v202/gao23h.html)
 - Stechly, K., Valmeekam, K. & Kambhampati, S. (2025). *On the Self-Verification Limitations of Large Language Models on Reasoning and Planning Tasks*. ICLR 2025. [Bağlantı](https://proceedings.iclr.cc/paper_files/paper/2025/hash/f3c5e56274140e0420baa3916c529210-Abstract-Conference.html)
 - Huang, J., Chen, X., Mishra, S., Zheng, H. S., Yu, A. W., Song, X. & Zhou, D. (2024). *Large Language Models Cannot Self-Correct Reasoning Yet*. ICLR 2024. [Bağlantı](https://proceedings.iclr.cc/paper_files/paper/2024/hash/8b4add8b0aa8749d80a34ca5d941c355-Abstract-Conference.html)
 - Madaan, A., Tandon, N., Gupta, P., Hallinan, S., Gao, L., Wiegreffe, S., Alon, U., Dziri, N., Prabhumoye, S., Yang, Y., Gupta, S., Majumder, B. P., Hermann, K., Welleck, S., Yazdanbakhsh, A. & Clark, P. (2023). *Self-Refine: Iterative Refinement with Self-Feedback*. NeurIPS 2023. [Bağlantı](http://papers.nips.cc/paper_files/paper/2023/hash/91edff07232fb1b55a505a9e9f6c0ff3-Abstract-Conference.html)
+- Dhuliawala, S., Komeili, M., Xu, J., Raileanu, R., Li, X., Celikyilmaz, A. & Weston, J. (2024). *Chain-of-Verification Reduces Hallucination in Large Language Models*. Findings of ACL 2024. [Bağlantı](https://aclanthology.org/2024.findings-acl.212/)
 - Kamoi, R., Zhang, Y., Zhang, N., Han, J. & Zhang, R. (2024). *When Can LLMs Actually Correct Their Own Mistakes? A Critical Survey of Self-Correction of LLMs*. Transactions of the Association for Computational Linguistics, 12, s. 1417–1440. [Bağlantı](https://aclanthology.org/2024.tacl-1.78/)
+- Kumar, A., Zhuang, V., Agarwal, R., Su, Y., Co-Reyes, J. D., Singh, A. ve diğerleri (2025). *Training Language Models to Self-Correct via Reinforcement Learning*. ICLR 2025. [Bağlantı](https://proceedings.iclr.cc/paper_files/paper/2025/hash/871ac99fdc5282d0301934d23945ebaa-Abstract-Conference.html)

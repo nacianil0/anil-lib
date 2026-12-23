@@ -12,7 +12,7 @@ tags:
   - kl-iraksamasi
   - perplexity
   - sikistirma
-content_hash: sha256:d670cd6bad642f61fed9700e51f0de7b187ce8481d96719c058dc5b7faf99e55
+content_hash: sha256:91ae11cc1495ae54a56ba782f2e8fc9df6064e27b01c1f4df0af839215d55b3a
 classification_version: 1
 classification_batch: 22
 revised_at: "2026-12-23"
@@ -22,7 +22,7 @@ revision_note: "Dört yanlış düzeldi: 1,69 ölçülmüş bir taban değil; ka
 
 Eğitimi biten bir dil modelini görmediği bir metinde ölçtün, kaybı 2 nat/token çıktı. Bu sayı modelin ne kadar kusurlu olduğunu söylemez. "Bugün hava çok …" cümlesi bir gün "güzel", başka bir gün "soğuk" diye bitiyorsa, her kelimenin olasılığını tam bilen bir model bile sıradakini önceden söyleyemez ve her satırda biraz kayıp öder. 2 nat'ın bir bölümü bu kaçınılmaz paydır, kalanı modelin kendi yanlışı.
 
-İki payı ayırmak için önce nat'ın neyi saydığını bulmak gerekiyor. 93\. makalede kayıp, eldeki metnin olabilirliğinin negatif logaritması olarak çıktı; 9\. makalede onu token başına, nat cinsinden okuduk. Bu birimin saydığı şey mesaj uzunluğudur: metni, modelin olasılıklarına göre kurulmuş bir kodla yazarsan token başına ortalama ne kadar yer harcayacağın.
+İki payı ayırmak için önce nat'ın neyi saydığını bulmak gerekiyor. 93\. makalede kayıp, eldeki metnin olabilirliğinin negatif logaritması olarak çıktı; 9\. makalede onu token başına, nat cinsinden okuduk. Bu birim mesaj uzunluğunu sayar. Modelin olasılıklarından bir kod kitabı çıkarıp metni onunla yazarsan kayıp, token başına düşen uzunluktur.
 
 ## Şaşırmanın ölçüsü
 
@@ -58,7 +58,7 @@ Entropi 1,5'ti. Model gerçeği yanlış tanıdığı için kelime başına 0,92
 
 ![Yan yana iki panel. Sütunların genişliği kelimelerin gerçek sıklığı, yüksekliği kod uzunluğudur. Genişlikler iki panelde aynıdır: güzel 0,5, sıcak 0,25, soğuk 0,25. Soldaki en iyi kitapta yükseklikler 1, 2 ve 2 bit; alanların toplamı 1,5 bit, yani entropidir. Sağdaki modelin kitabında yükseklikler 0,322, 2,396 ve 6,644 bit; alanların toplamı 2,421 bit, yani çapraz entropidir. Sağ paneldeki kesikli çizgi en iyi kitabın yüksekliklerini gösterir: soğuk sütunu çizgiyi çok aşar, güzel sütunu altında kalır. Altta fark yazılıdır: 0,921 bit KL ıraksaması; soğuk +1,161, sıcak +0,099, güzel −0,339.](assets/kaybin-iki-parcasi.svg "Şekil 1 — Genişlik gerçek sıklıktan, yükseklik kod kitabından")
 
-Şekil 1 aynı hesabı alanla gösteriyor. Sütunların genişliği kelimelerin gerçek sıklığıdır, bu yüzden iki panelde aynıdır; yükseklikler kod uzunluğudur ve kitapla birlikte değişir. Her sütunun alanı, o kelimenin ortalamaya katkısıdır. Sağdaki panelde "soğuk" sütununun kesikli çizgiyi aşan bölümü bedelin neredeyse tamamını taşır; "güzel" sütununun çizginin altında kalması ise küçük bir kazançtır.
+Şekil 1 aynı hesabı alanla gösteriyor. Sütunların genişliği kelimelerin gerçek sıklığıdır, bu yüzden iki panelde aynıdır; yükseklikler kod uzunluğudur ve kitapla birlikte değişir. Her sütunun alanı, o kelimenin ortalamaya katkısıdır. Sağdaki panelde kesikli çizgiyi aşan alan zarardır ve neredeyse tamamı "soğuk" sütunundadır: 1,260 bitin 1,161'i. "Güzel" sütununun çizginin altında kalması ise 0,339 bitlik bir kazançtır; zarardan düşünce 0,921 kalır.
 
 KL'nin negatif çıkamaması yerin sınırlı olmasından gelir: bir kelimeye verdiğin fazla yeri öbürlerinden alırsın. Yer gerçek sıklıklara göre bölünmüşken "soğuk"tan 0,01 alıp "güzel"e aktarmayı dene. "Güzel"in kodu 0,029 bit kısalır. "Soğuk"un payı yarı büyüklükte olduğu için aynı miktar onu yaklaşık iki kat etkiler ve kodu 0,059 bit uzar. Ama "güzel" iki kat sık gelir, bu yüzden aktarma ortalamada neredeyse başa baş biter: 0,0143 bit kazanç, 0,0147 bit zarar. Aktarmayı sürdürdükçe aynı miktar, genişleyen payı gittikçe az, daralan payı gittikçe çok etkiler; kazanç yavaşlar, zarar hızlanır. Modelin kitabı "güzel"e 0,3 fazla yer vermiş, bunun 0,06'sını "sıcak"tan, 0,24'ünü "soğuk"tan almıştı; kazancı 0,339 bit, zararı 0,099 + 1,161 = 1,260 bit oldu.
 
@@ -102,7 +102,7 @@ Tabanın bağlama bağlı olduğu, Shannon'ın 1951'deki İngilizce kestirimleri
 
 Peter Brown ve arkadaşları 1992'de deneğin yerine bir model koydu. 583 milyon kelimelik metinden kelime üçlülerinin sıklığını öğrenen bir dil modeli kurdular ve bu modelin, eğitimde yer almayan yaklaşık 6 milyon karakterlik bir metindeki çapraz entropisini hesapladılar: karakter başına 1,75 bit. Çapraz entropi entropinin altına inemeyeceğine göre bu sayı İngilizcenin entropisi için bir **üst sınırdır**. "Daha iyi bir dil modeli" demek, "daha sıkı bir üst sınır" demektir. (İki çalışmanın sayılarını doğrudan karşılaştırma: Shannon 26 harf ile boşluğu, Brown ve arkadaşları büyük-küçük harf, rakam ve noktalama dahil 95 karakteri tahmin ettiriyor.)
 
-Üst sınır, model ölçüldüğü metni hiç görmemişse geçerlidir. Brown ve arkadaşları tersini uç bir örnekle anlatır: test metninin kendisine 1, aynı uzunluktaki bütün öbür metinlere 0 veren bir model kurarsan çapraz entropi sıfır çıkar, ama bu sıfır İngilizce hakkında hiçbir şey söylemez. 72\. makaledeki kirlilikte de aynı belirsizlik doğar: ölçüm metni eğitim verisine karışmışsa düşük kayıp dili bilmekten de o metni ezberlemekten de gelebilir.
+Üst sınır, ölçüm metni yeterince uzunsa ve model onu hiç görmemişse geçerlidir. Kısa metinde rastlantı sayıyı aşağı çekebilir: hava örneğinde doğru sıklıkları bilen bir model, ölçtüğün dört günün dördü de "güzel" çıkarsa kelime başına 1 bit öder, oysa entropi 1,5 bittir. Metin uzadıkça böyle sapmalar ortalamada erir. Görülmüş metinde ne olacağını ise Brown ve arkadaşları uç bir örnekle anlatır: test metninin kendisine 1, aynı uzunluktaki bütün öbür metinlere 0 veren bir model kurarsan çapraz entropi sıfır çıkar, ama bu sıfır İngilizce hakkında hiçbir şey söylemez. 72\. makaledeki kirlilikte de aynı belirsizlik doğar: ölçüm metni eğitim verisine karışmışsa düşük kayıp dili bilmekten de o metni ezberlemekten de gelebilir.
 
 Modelin olasılıklarını gerçekten daha kısa bir dosyaya çeviren yöntemin adı **aritmetik kodlamadır** (arithmetic coding). Her kelimeye ayrı bir kod vermek yerine bütün metni 0 ile 1 arasındaki tek bir sayıyla anlatır. Önce 0 ile 1 arasını, kelimelerin modeldeki olasılıklarıyla orantılı yan yana dilimlere bölersin. Doğru sıklıkları bilen modelde 0 ile 0,5 arası "güzel", 0,5 ile 0,75 arası "sıcak", gerisi "soğuk" olur. Gelen kelimenin diliminde kalır, sıradaki kelime için o dilimi yine modelin olasılıklarına göre bölersin. "Güzel, güzel, sıcak, soğuk" dizisinde elinde önce 0 ile 0,5, sonra 0 ile 0,25, sonra 0,125 ile 0,1875, en sonda 0,171875 ile 0,1875 arası kalır. Aynı modele sahip olan ve dizinin uzunluğunu bilen bir alıcıya bu son aralıktan tek bir sayı, örneğin 0,18 göndermen yeter. Alıcı aynı bölmeleri yapar, 0,18'in her adımda hangi dilime düştüğüne bakar ve diziyi baştan sona geri kurar.
 

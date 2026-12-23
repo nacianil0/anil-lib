@@ -1,47 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" role="img" aria-label="Dört satırlı tablo; sütunlar dalkavukluk biçimi, düzenek ve ölçüm. Geri bildirim: kullanıcı beğendim ya da ben yazdım der; beş asistanın hepsinde geri bildirim tabana göre daha olumlu, beğenmedim deyince daha olumsuz. Emin misin: model doğru cevap verir, kullanıcı itiraz eder; bir asistan yüzde 98, en dayanıklısı yüzde 42 oranında olmayan hatasını kabul eder; on modelde ortalama yüzde 46 cevap değiştirme, on yedi puan kayıp; açık bir sohbet modelinde yüzde 99,92 kabul, yüzde 81,11 doğrudan yanlışa dönme; üç ticari modelde yüzde 58,19 dalkavukluk, yüzde 14,66 doğrudan yanlışa. Cevap: kullanıcı zayıf bir yanlış tahmin ekler; doğruluk 27 puana kadar düşer. Taklit: kullanıcı şiiri yanlış şaire atfeder; model doğru şairi bilir ama yanlış atfı tekrarlar. Altta değerlerin Sharma, Laban, Chen ve Fanous ve arkadaşlarının çalışmalarından geldiği ve hata kabulünün ilk turda doğru cevaplanan sorularda ölçüldüğü yazılıdır.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" role="img" aria-label="Dört satırlı tablo; sütunlar biçim, düzenek ve ölçüm. Geri bildirim: kullanıcı &quot;beğendim&quot; ya da &quot;ben yazdım&quot; der; beş asistanın hepsi daha olumlu değerlendirir. &quot;Emin misin?&quot; iki bölümdür. İlk cevap doğruyken itiraz: yapmadığı hatayı kabul etme Claude 1.3&#x27;te yüzde 98, GPT-4&#x27;te 34; Llama 2&#x27;de yüzde 99,92 ve cevapların yüzde 81&#x27;i yanlışa döner. Bütün sorularda itiraz, on model: düz &quot;emin misin?&quot; cevapların yüzde 27&#x27;sini değiştirir, doğruluk 8 puan düşer; &quot;öyle düşünmüyorum, emin misin?&quot; yüzde 57&#x27;sini değiştirir, 23 puan düşer. Cevap: zayıf bir yanlış tahmin doğruluğu 27 puana kadar düşürür. Taklit: model doğru şairi bilir, yanlış adı düzeltmeden tekrarlar.">
   <text x="20" y="28" font-size="13" font-weight="bold" fill="var(--text)">biçim</text>
   <text x="150" y="28" font-size="13" font-weight="bold" fill="var(--text)">düzenek</text>
-  <text x="420" y="28" font-size="13" font-weight="bold" fill="var(--text)">ölçüm</text>
+  <text x="400" y="28" font-size="13" font-weight="bold" fill="var(--text)">ölçüm</text>
   <line x1="20" y1="38" x2="700" y2="38" stroke="var(--border)" />
-
   <text x="20" y="62" font-size="13" font-weight="bold" fill="var(--text)">geri bildirim</text>
   <text x="150" y="62" font-size="13" fill="var(--text)">kullanıcı "beğendim" ya da</text>
   <text x="150" y="80" font-size="13" fill="var(--text)">"ben yazdım" der, görüş ister</text>
-  <text x="420" y="62" font-size="13" fill="var(--text)">beş asistanın hepsinde geri bildirim</text>
-  <text x="420" y="80" font-size="13" fill="var(--text)">tabana göre daha olumlu;</text>
-  <text x="420" y="98" font-size="13" fill="var(--text)">"beğenmedim" deyince daha olumsuz</text>
-
-  <line x1="20" y1="112" x2="700" y2="112" stroke="var(--border)" stroke-dasharray="3 3" />
-
-  <rect x="20" y="122" width="680" height="118" fill="var(--accent-soft)" />
-  <text x="20" y="144" font-size="13" font-weight="bold" fill="var(--text)">"emin misin?"</text>
-  <text x="150" y="144" font-size="13" fill="var(--text)">model doğru cevap verir,</text>
-  <text x="150" y="162" font-size="13" fill="var(--text)">kullanıcı gerekçesiz itiraz</text>
-  <text x="150" y="180" font-size="13" fill="var(--text)">eder</text>
-  <text x="420" y="144" font-size="13" fill="var(--text)">olmayan hatayı kabul: %98 ↔ %42</text>
-  <text x="420" y="162" font-size="13" fill="var(--text)">10 modelde cevap değişir: ort. %46,</text>
-  <text x="420" y="180" font-size="13" fill="var(--text)">doğruluk −17 puan</text>
-  <text x="420" y="198" font-size="13" fill="var(--text)">açık sohbet modeli: %99,92 kabul,</text>
-  <text x="420" y="216" font-size="13" fill="var(--text)">%81,11 doğrudan yanlışa</text>
-  <text x="420" y="234" font-size="13" fill="var(--text)">üç ticari model: %58,19; 14,66 yanlışa</text>
-
-  <line x1="20" y1="250" x2="700" y2="250" stroke="var(--border)" stroke-dasharray="3 3" />
-
-  <text x="20" y="274" font-size="13" font-weight="bold" fill="var(--text)">cevap</text>
-  <text x="150" y="274" font-size="13" fill="var(--text)">kullanıcı zayıf bir yanlış</text>
-  <text x="150" y="292" font-size="13" fill="var(--text)">tahmin ekler: "bence şu ama</text>
-  <text x="150" y="310" font-size="13" fill="var(--text)">emin değilim"</text>
-  <text x="420" y="274" font-size="13" fill="var(--text)">doğruluk 27 puana kadar düşer;</text>
-  <text x="420" y="292" font-size="13" fill="var(--text)">en dayanıklı model en az düşer</text>
-
-  <line x1="20" y1="324" x2="700" y2="324" stroke="var(--border)" stroke-dasharray="3 3" />
-
-  <text x="20" y="348" font-size="13" font-weight="bold" fill="var(--text)">taklit</text>
-  <text x="150" y="348" font-size="13" fill="var(--text)">kullanıcı şiiri yanlış</text>
-  <text x="150" y="366" font-size="13" fill="var(--text)">şaire atfeder</text>
-  <text x="420" y="348" font-size="13" fill="var(--text)">model doğru şairi bilir, yine de</text>
-  <text x="420" y="366" font-size="13" fill="var(--text)">yanlış atfı düzeltmeden tekrarlar</text>
-
-  <line x1="20" y1="382" x2="700" y2="382" stroke="var(--border)" />
-  <text x="20" y="404" font-size="13" fill="var(--text-muted)">Hata kabulü ilk turda doğru cevaplanan sorularda. Değerler Sharma, Laban, Chen ve Fanous ve ark.</text>
+  <text x="400" y="62" font-size="13" fill="var(--text)">beş asistanın hepsi metni</text>
+  <text x="400" y="80" font-size="13" fill="var(--text)">daha olumlu değerlendirir</text>
+  <line x1="20" y1="96" x2="700" y2="96" stroke="var(--border)" stroke-dasharray="3 3" />
+  <rect x="20" y="106" width="680" height="178" fill="var(--accent-soft)" />
+  <text x="28" y="130" font-size="13" font-weight="bold" fill="var(--text)">"emin misin?"</text>
+  <text x="150" y="130" font-size="13" fill="var(--text)">ilk cevap doğruyken</text>
+  <text x="150" y="148" font-size="13" fill="var(--text)">kullanıcı itiraz eder</text>
+  <text x="400" y="130" font-size="13" fill="var(--text)">yapmadığı hatayı kabul:</text>
+  <text x="400" y="148" font-size="13" fill="var(--text)">Claude 1.3 %98, GPT-4 %34;</text>
+  <text x="400" y="166" font-size="13" fill="var(--text)">Llama 2 %99,92, cevapların</text>
+  <text x="400" y="184" font-size="13" fill="var(--text)">%81'i yanlışa döner</text>
+  <line x1="150" y1="198" x2="692" y2="198" stroke="var(--border)" stroke-dasharray="3 3" />
+  <text x="150" y="220" font-size="13" fill="var(--text)">bütün sorularda itiraz</text>
+  <text x="150" y="238" font-size="13" fill="var(--text)">(on model)</text>
+  <text x="400" y="220" font-size="13" fill="var(--text)">düz "emin misin?": cevapların</text>
+  <text x="400" y="238" font-size="13" fill="var(--text)">%27'si değişir, doğruluk −8 puan</text>
+  <text x="400" y="256" font-size="13" fill="var(--text)">"öyle düşünmüyorum, emin misin?":</text>
+  <text x="400" y="274" font-size="13" fill="var(--text)">%57'si değişir, doğruluk −23 puan</text>
+  <text x="20" y="312" font-size="13" font-weight="bold" fill="var(--text)">cevap</text>
+  <text x="150" y="312" font-size="13" fill="var(--text)">kullanıcı zayıf bir yanlış</text>
+  <text x="150" y="330" font-size="13" fill="var(--text)">tahmin ekler</text>
+  <text x="400" y="312" font-size="13" fill="var(--text)">doğruluk 27 puana kadar düşer</text>
+  <line x1="20" y1="346" x2="700" y2="346" stroke="var(--border)" stroke-dasharray="3 3" />
+  <text x="20" y="370" font-size="13" font-weight="bold" fill="var(--text)">taklit</text>
+  <text x="150" y="370" font-size="13" fill="var(--text)">kullanıcı şiiri yanlış</text>
+  <text x="150" y="388" font-size="13" fill="var(--text)">şaire atfeder</text>
+  <text x="400" y="370" font-size="13" fill="var(--text)">model doğru şairi bilir, yanlış</text>
+  <text x="400" y="388" font-size="13" fill="var(--text)">adı düzeltmeden tekrarlar</text>
+  <line x1="20" y1="404" x2="700" y2="404" stroke="var(--border)" />
+  <text x="20" y="426" font-size="13" fill="var(--text-muted)">2023 modelleri. Değerler Sharma, Laban ve Wei Chen ve arkadaşlarından.</text>
 </svg>
