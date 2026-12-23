@@ -4,6 +4,7 @@ import { loadSeriesCatalog } from "@/lib/content/series";
 import { loadBounCatalog } from "@/lib/content/series-boun";
 import { loadGuvenlikCatalog } from "@/lib/content/series-guvenlik";
 import { loadCatalog } from "@/lib/content/catalog";
+import { readingUnitId, withOzetUnits } from "@/lib/reader-data/reading-unit";
 import type { SyncMutation } from "@/lib/reader-data/schema";
 import { synchronizeReaderData } from "./sync-service";
 
@@ -205,7 +206,7 @@ describe("synchronizeReaderData and series resets", () => {
       {
         seriesId: "ai",
         resetVersion: 42,
-        articleIds: loadSeriesCatalog().articles.map((article) => article.articleId),
+        articleIds: withOzetUnits(loadSeriesCatalog().articles.map((article) => article.articleId)),
       },
     ]);
     expect(selectOf("reading_progress").params).toEqual(["owner", 0]);
@@ -259,7 +260,9 @@ describe("synchronizeReaderData and series resets", () => {
       {
         seriesId: "guvenlik",
         resetVersion: 70,
-        articleIds: loadGuvenlikCatalog().articles.map((article) => article.articleId),
+        articleIds: withOzetUnits(
+          loadGuvenlikCatalog().articles.map((article) => article.articleId),
+        ),
       },
     ]);
     // Adopted, so the incremental cursor stays.
@@ -338,5 +341,78 @@ describe("synchronizeReaderData and series resets", () => {
     );
     expect(resets).toBeLessThan(progress);
     expect(calls.some((entry) => entry.text.startsWith("LOCK TABLE"))).toBe(false);
+  });
+});
+
+describe("synchronizeReaderData and the teaching summaries", () => {
+  const OZET = readingUnitId(ARTICLE, "ozet");
+  const ozetWrite = (articleId = OZET): SyncMutation => {
+    const write = progressWrite();
+    write.entityId = articleId;
+    write.payload.articleId = articleId;
+    return write;
+  };
+
+  it("stores a summary's progress beside the article's, under the same series epoch", async () => {
+    const response = await synchronizeReaderData(sql, "owner", 0, [ozetWrite()], {
+      allowArchive: false,
+      resetVersion: 0,
+      seriesResetVersions: { ai: 42 },
+    });
+    expect(response.acknowledged).toEqual([OPERATION]);
+    const insert = calls.find((entry) => entry.text.includes("INSERT INTO reading_progress"));
+    expect(insert?.params[3]).toBe(OZET);
+    expect(insert?.params.slice(11)).toEqual(["ai", 42]);
+  });
+
+  it("refuses a summary of a series the reader cannot read, of the archive, or of nothing", async () => {
+    const boun = ozetWrite(readingUnitId(loadBounCatalog().articles[0].articleId, "ozet"));
+    const archive = {
+      ...ozetWrite(readingUnitId(loadCatalog().articles[0].articleId, "ozet")),
+      operationId: "44444444-4444-4444-8444-444444444444",
+    };
+    const unknown = {
+      ...ozetWrite("article_00000000-0000-4000-8000-000000000000~ozet"),
+      operationId: "55555555-5555-4555-8555-555555555555",
+    };
+    const response = await synchronizeReaderData(
+      sql,
+      "r:33333333-3333-4333-8333-333333333333",
+      0,
+      [boun, archive, unknown] as SyncMutation[],
+      { allowArchive: true, seriesScope: ["ai", "guvenlik"], resetVersion: 0 },
+    );
+    expect(response.errors.map((error) => error.code)).toEqual([
+      "unknown_article",
+      "unknown_article",
+      "unknown_article",
+    ]);
+    expect(calls.some((entry) => entry.text.includes("INSERT INTO reading_progress"))).toBe(false);
+  });
+
+  it("takes marks only for the full text: a summary has none", async () => {
+    const place: SyncMutation = {
+      operationId: OPERATION,
+      entityType: "saved-place",
+      entityId: OZET,
+      operationType: "upsert",
+      deviceId: DEVICE,
+      clientUpdatedAt: NOW,
+      payload: {
+        articleId: OZET,
+        headingId: null,
+        scrollRatio: 0.2,
+        anchor: null,
+        previewText: "",
+        clientUpdatedAt: NOW,
+        deviceId: DEVICE,
+        deletedAt: null,
+      },
+    };
+    const response = await synchronizeReaderData(sql, "owner", 0, [place], {
+      allowArchive: true,
+      resetVersion: 0,
+    });
+    expect(response.errors).toEqual([{ operationId: OPERATION, code: "unknown_article" }]);
   });
 });

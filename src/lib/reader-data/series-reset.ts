@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { articleIdOf } from "./reading-unit";
 
 /**
  * Every series whose reading can be reset on its own. Each schema below is derived
@@ -54,14 +55,24 @@ export const seriesResetVersionsSchema = z.object(
   },
 );
 
+/**
+ * Whether a reset covers a reading unit. A series reset takes an article's teaching summary
+ * with it even when the server that reported it — one from before the summaries — lists only
+ * the articles.
+ */
+export function resetCovers(reset: Pick<SeriesReset, "articleIds">, unitId: string): boolean {
+  return reset.articleIds.includes(unitId) || reset.articleIds.includes(articleIdOf(unitId));
+}
+
+/** The last reset that applies to a reading unit (an article id, or its summary's id). */
 export function resetVersionForArticle(
   data: { resetVersion: number; seriesResets: SeriesReset[] },
-  articleId: string,
+  unitId: string,
 ): number {
   return Math.max(
     data.resetVersion,
     ...data.seriesResets
-      .filter((reset) => reset.articleIds.includes(articleId))
+      .filter((reset) => resetCovers(reset, unitId))
       .map((reset) => reset.resetVersion),
   );
 }

@@ -11,6 +11,8 @@ const hoisted = vi.hoisted(() => ({
   serverResetVersion: 5,
   serverSeriesResets: [] as SeriesReset[],
   resetFails: false,
+  /** Ids an older server does not know: it settles the write with an error. */
+  unknownIds: [] as string[],
 }));
 
 vi.mock("./sync-client", () => ({
@@ -20,8 +22,15 @@ vi.mock("./sync-client", () => ({
       cursor: 60 + hoisted.requests.length,
       resetVersion: hoisted.serverResetVersion,
       seriesResets: hoisted.serverSeriesResets,
-      acknowledged: request.operations.map((operation) => operation.operationId),
-      errors: [],
+      acknowledged: request.operations
+        .filter((operation) => !hoisted.unknownIds.includes(operation.entityId))
+        .map((operation) => operation.operationId),
+      errors: request.operations
+        .filter((operation) => hoisted.unknownIds.includes(operation.entityId))
+        .map((operation) => ({
+          operationId: operation.operationId,
+          code: "unknown_article" as const,
+        })),
       changes: { progress: [], savedPlaces: [], highlights: [] },
       serverTime: new Date().toISOString(),
     };
@@ -83,6 +92,7 @@ beforeEach(() => {
   hoisted.serverResetVersion = 5;
   hoisted.serverSeriesResets = [];
   hoisted.resetFails = false;
+  hoisted.unknownIds = [];
   latest = null;
 });
 
@@ -243,5 +253,76 @@ describe("ReaderDataProvider and a server-side progress reset", () => {
     await waitFor(() => expect(latest?.data.outbox).toEqual([]));
     expect(latest!.data.progress["article-2"]).toMatchObject({ scrollRatio: 0.5 });
     expect(latest!.resetVersion).toBe(0);
+  });
+});
+
+describe("ReaderDataProvider and the teaching summary", () => {
+  beforeEach(() => {
+    hoisted.serverResetVersion = 0;
+  });
+
+  it("does not finish a summary that merely fits the screen, as the ratio does a full text", async () => {
+    renderOpen("article-1~ozet");
+    await waitFor(() => expect(latest?.ready).toBe(true));
+    act(() => {
+      latest!.recordPosition("article-1~ozet", null, 1, null);
+      latest!.recordPosition("article-1", null, 1, null);
+    });
+    expect(latest!.entryOf("article-1~ozet").completed).toBe(false);
+    expect(latest!.entryOf("article-1").completed).toBe(true);
+    act(() => latest!.setCompleted("article-1~ozet", true));
+    expect(latest!.entryOf("article-1~ozet").completed).toBe(true);
+  });
+
+  it("opens the summary without moving the full text's place, and names the article as current", async () => {
+    const data = emptyReaderData(WORKSPACE, DEVICE);
+    data.progress["article-1"] = record("article-1", 0.4, false);
+    data.lastSyncAt = AT;
+    window.localStorage.setItem(readerDataStorageKey(WORKSPACE), JSON.stringify(data));
+    renderOpen("article-1~ozet");
+    await waitFor(() => expect(latest?.data.progress["article-1~ozet"]).toBeDefined());
+    act(() => latest!.recordPosition("article-1~ozet", null, 0.9, null));
+    expect(latest!.data.progress["article-1"]).toEqual(record("article-1", 0.4, false));
+    expect(latest!.statusOf("article-1")).toBe("in-progress");
+    expect(latest!.data.currentArticleId).toBe("article-1");
+  });
+
+  it("keeps the record when an older server refuses it, and offers it again on the next load", async () => {
+    hoisted.unknownIds = ["article-1~ozet"];
+    const first = renderOpen("article-1~ozet");
+    await waitFor(() => expect(latest?.data.progress["article-1~ozet"]).toBeDefined());
+    act(() => latest!.setCompleted("article-1~ozet", true));
+    await waitFor(() => expect(latest?.data.outbox).toEqual([]));
+    expect(latest!.entryOf("article-1~ozet").completed).toBe(true);
+    first.unmount();
+
+    hoisted.unknownIds = [];
+    hoisted.requests.length = 0;
+    renderOpen("article-2");
+    await waitFor(() =>
+      expect(
+        hoisted.requests.flatMap((request) => request.operations.map((item) => item.entityId)),
+      ).toContain("article-1~ozet"),
+    );
+    const sent = hoisted.requests
+      .flatMap((request) => request.operations)
+      .find((operation) => operation.entityId === "article-1~ozet");
+    expect(sent?.payload).toMatchObject({ completed: true });
+  });
+
+  it("records an open summary afresh when its series was reset elsewhere", async () => {
+    const data = emptyReaderData(WORKSPACE, DEVICE);
+    data.progress["article-1~ozet"] = record("article-1~ozet", 1, true);
+    data.lastSyncAt = AT;
+    window.localStorage.setItem(readerDataStorageKey(WORKSPACE), JSON.stringify(data));
+    hoisted.serverSeriesResets = [{ seriesId: "ai", resetVersion: 70, articleIds: ["article-1"] }];
+    renderOpen("article-1~ozet");
+    await waitFor(() => expect(latest?.resetVersionOf("article-1~ozet")).toBe(70));
+    await waitFor(() => expect(latest?.data.outbox).toEqual([]));
+    expect(latest!.data.progress["article-1~ozet"]).toMatchObject({
+      completed: false,
+      scrollRatio: 0,
+    });
+    expect(latest!.data.currentArticleId).toBe("article-1");
   });
 });

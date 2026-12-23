@@ -1,14 +1,51 @@
 # Öğretici özet ve tam metin: yazı bazında durum
 
+Bağlam sıkışınca önce bu iki metni oku. İkincisi daha yenidir ve birincinin teslim ve bitiş
+kısımlarının yerine geçer; ikisi de görev dosyasıyla çelişirse geçerli olan bunlardır.
+
+<details open>
+<summary>Hedef (kullanıcının metni, 2026-12-23)</summary>
+
+/goal Bu hedef öncekinin yerine geçer ve onu genişletir: docs/anil-lib-ozet-okuma-ve-darbogaz-pilotu.md içindeki İş 1 ile İş 2'yi ve aşağıdaki arayüz işini bitir. Yapılanı koru, kaldığın yerden sürdür. Bu metni durum kaydının başına aynen yaz; bağlam sıkışınca önce onu oku. Dosyayla çelişirse bu metin geçerlidir.
+
+Düzeltmeler: origin/main'e bugün Güven Sınırı 11 ve 12 eklendi (69833ee); toplam 171 yazı oldu. Bu commit'leri dalına al, ikisini de aynı standarttan geçir, docs/seri-guvenlik/ARASTIRMA.md §29'daki bakım borçlarını kapat. BOUN'da sözlü aşama yalnız yüksek lisansta kalktı; doktorada yazılıyı geçen sözlüye giriyor (cmpe.bogazici.edu.tr/graduate/phd-program).
+
+Paralel çalışma: Dosyadaki üç seçenek de "evet"; ajan ve workflow sayısında sınır yok, yazımı da dağıtabilirsin. Hepsi Opus 5.6 olsun: modeli opus ver, her ajan çalıştığı modeli sonucuna yazsın, başka modelden geleni yeniden yaptır. Güvenlik filtresi yine düşürürse kaydet, filtreyi aşmaya çalışma. Kapı beklemeyen işleri hemen başlat: serilerin haritası (her yazının fikri, açtığı terimler, cevapladığı soru, ona gönderme yapanlar), yazı başına boşluk listesi (gerekçesiz adım, yanlış hesap, eskimiş iddia), arayüz denetimi, Darboğaz 1-5'in kaynakları ve deneyleri. Okuyucu, veri güvenliği ve örnek grup ölçütleri geçince üç serinin yazımını ve İş 2'yi yan yana yürüt. Her yazıyı tek ajan yazar ve kendi işini onaylamaz: tam metni görmemiş bir ajan B2'nin sorularını yalnız özetten cevaplar, bir başkası özeti tam metinle karşılaştırıp hesapları yeniden yapar. Terim zincirini, erken verilen cevabı ve kalıplaşmayı özetleri sırayla okuyarak sen denetle. Git, katalog, durum kaydı, .wolf, migration, build ve portlar yalnız sende. Worktree varsayılan olarak main'den açılır; ajanı kendi dalının son hâlinden başlat. Kaynağı araç özetinden değil ham metinden doğrula. İyi çalışan bölümü fark olsun diye değiştirme. Limitte düşen ajanın işini gerçek dosyayla uzlaştırıp yeniden başlat. Son yazı da ilki kadar özen görsün. Skill onay beklerse kararı dosyaya göre sen ver.
+
+Arayüz: Arşiv dışındaki bütün ekranları Apple'ın güncel Human Interface Guidelines'ına göre uçtan uca düzelt ve sadeleştir (adresin sonuna .md eklenince düz metin açılır). Ölçütler:
+U1. Arayüzü hiç görmemiş bir ajan yalnız ekrana bakarak seriye başlar, özetten tam metne geçip döner, kaldığı yerden sürdürür, vurgu yapıp sonra bulur, yazı boyutunu ve temayı değiştirir, hesap açar. Takıldığı yer kusurdur.
+U2. Telefonda, metin içi bağlantılar dışında her dokunma hedefi en az 44×44 px. main'de okuyucu başlığındaki altı ikonun hiçbiri bu boyda değil, adları da görünmüyor. Başlıkta yalnız sürekli gereken kalır; özet geçişi yedinci ikon olmaz.
+U3. Etkisiz ayar gösterilmez. main'de Okuma alanı ve Odak modu telefonda hiçbir şeyi değiştirmiyor.
+U4. Boş panel ne yapılacağını söyler, her ekranda tek birincil eylem öne çıkar, aynı iş her yerde aynı görünür. Süs kalkar, bilgi kalır.
+U5. Her akışın E2E testi, her ekranın önce ve sonra görüntüsü vardır; bu iş yazıların son görsel denetiminden önce biter.
+.wolf/cerebrum.md'deki arayüz kararlarım durur; HIG ile çelişeni değiştirme, öner.
+
+Teslim: Klasör main'de görünüyor; commit'ten önce ayrı dalda olduğunu doğrula. main'e push ve birleştirme bende; bu push'u Bypass modunda da işleyen bir engelle kapat. Kapılardan geçen her parçayı push'la, taslak PR'ı güncelle, kısa not yaz, beklemeden sürdür. Her push tek başına birleştirilebilir olsun ve migration uygulanmamış veritabanında da açılsın; önizleme canlı veritabanını paylaşıyor olabilir. docs'a elle koyduğum dosyaları commit'leme; Darboğaz'ın cevaplarını commit mesajına, PR'a ve sohbete yazma.
+
+Bitiş: Son raporda üç seride kalan yazı 0, A1-F5 ve U1-U5'in her biri güncel kanıtıyla, yazı başına model, Darboğaz 1-5 ve PR bağlantısı görününce hedef tamamdır. Yalnız onayıma, erişemediğin ortama ya da güvenlik filtresine takılan madde, denediklerinle yazılırsa açık kalabilir.
+
+</details>
+
+<details open>
+<summary>Teslim kuralı (kullanıcının metni, 2026-12-23, hedeften sonra)</summary>
+
+Teslim kuralını değiştiriyorum, bunu durum kaydına da yaz: main'e birleştirme ve push artık sende, main engelini kaldır; kapılardan geçen her parçayı güncel origin/main'in üstüne alıp force kullanmadan main'e push'la, canlıya çıkışı ve ekleyici, geri alınabilir, yerelde denenmiş migration'ların canlı veritabanına uygulanmasını onaylıyorum, vurgu ve konum koruması düzenlenmiş metinlerden önce ya da onlarla birlikte çıksın, her push'tan sonra canlı siteyi kontrol et, bozulursa hemen geri al, onay ve PR bekleme; hedef, PR bağlantısı yerine bütün iş main'de ve canlıda doğrulanmış, git status da docs'a elle koyduğum dosyalar dışında temizken tamamdır.
+
+</details>
+
+## Nasıl sürdürülür
+
 Bağlam sıkışınca ya da yeni bir oturum açılınca sıra şudur: `git status`, bu dosya,
 `node tools/series/ozet-durum.cjs` (kaydı gerçek dosyalarla uzlaştırır), sıradaki yazı. Yarım kalan
 yazı bitmiş sayılmaz. Kurallar: [STANDART.md](STANDART.md).
 
 - **Başlangıç commit'i:** `3fdb1384cbc0f9f22c5bd9c39173b1b9c68314f9` (`main`, 2026-11-13). Okur
   verisinin yer denemesi (eski gövdeden üretilen konum ve vurgular) bu commit'e göre yapılır.
-- **Dal:** `feature/ozet-okuma`. Commit ve push yalnız bu dalda; `main`'e birleştirme kullanıcıda.
-- **Envanter (2026-12-23):** AI 118, BOUN 41, Güven Sınırı 10; toplam 169. Güven Sınırı 11 ve 12 başka
-  bir oturumda yazılıyor; `main`'e girerlerse onların da özeti gerekir.
+- **Dal ve teslim:** iş `feature/ozet-okuma` dalında, `C:\dev\anil-lib-ozet` klonunda yürür. Kapılardan
+  geçen her parça güncel `origin/main`'in üstüne alınır, zorlamadan `main`'e gönderilir ve canlı
+  sitede kontrol edilir; bozulursa hemen geri alınır.
+- **Envanter (2026-12-23):** AI 118, BOUN 41, Güven Sınırı 12; toplam 171. Güven Sınırı 11 ve 12 aynı
+  gün `main`'e girdi (`69833ee`).
 - **Sıra:** örnek grup (AI 5, AI 15, AI 94, AI 72, BOUN 1, Güven Sınırı 5), sonra AI, BOUN ve Güven
   Sınırı okuma sırasıyla, en çok on yazılık gruplarla. Örnek gruptaki özetler sıraları gelince yeniden
   okunur.

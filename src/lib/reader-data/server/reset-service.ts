@@ -3,6 +3,7 @@ import "server-only";
 import { canRead } from "@/lib/auth/access";
 import type { NeonQueryFunction } from "@neondatabase/serverless";
 import type { ReaderUser } from "@/lib/auth/user-schema";
+import { withOzetUnits } from "@/lib/reader-data/reading-unit";
 import { seriesCatalog } from "@/lib/reader-data/server/series-catalogs";
 import { seriesIdSchema, type SeriesId, type SeriesReset } from "@/lib/reader-data/series-reset";
 
@@ -53,7 +54,8 @@ export async function resetSeriesReadingProgress(
   const validatedSeriesId = seriesIdSchema.parse(seriesId);
   if (!canRead(actor.role, validatedSeriesId)) throw new SeriesResetNotAllowedError();
   const catalog = seriesCatalog(validatedSeriesId);
-  const articleIds = catalog.articles.map((article) => article.articleId);
+  // The series starts over in both views: the full texts and their teaching summaries.
+  const articleIds = withOzetUnits(catalog.articles.map((article) => article.articleId));
   // `reset_by` references `users`; a self-registered reader is not in that table.
   const resetBy = actor.role !== "reader" && UUID_PATTERN.test(actor.id) ? actor.id : null;
   const results = (await sql.transaction([

@@ -1,6 +1,7 @@
 import type { ReaderData, SyncMutation } from "./schema";
 import type { SyncResponse } from "./sync-contract";
-import type { SeriesReset } from "./series-reset";
+import { articleIdOf } from "./reading-unit";
+import { resetCovers, type SeriesReset } from "./series-reset";
 
 function compareUpdates(
   a: { clientUpdatedAt: string; deviceId: string },
@@ -27,7 +28,7 @@ export function mergeStoredReaderData(current: ReaderData, incoming: ReaderData)
           incoming.resetVersion > current.resetVersion ||
           incoming.seriesResets.some(
             (reset) =>
-              reset.articleIds.includes(record.articleId) &&
+              resetCovers(reset, record.articleId) &&
               reset.resetVersion >
                 (current.seriesResets.find((item) => item.seriesId === reset.seriesId)
                   ?.resetVersion ?? 0),
@@ -54,7 +55,7 @@ export function mergeStoredReaderData(current: ReaderData, incoming: ReaderData)
       (incoming.resetVersion < next.resetVersion ||
         next.seriesResets.some(
           (reset) =>
-            reset.articleIds.includes(operation.payload.articleId) &&
+            resetCovers(reset, operation.payload.articleId) &&
             (incoming.seriesResets.find((item) => item.seriesId === reset.seriesId)?.resetVersion ??
               0) < reset.resetVersion,
         ))
@@ -142,14 +143,11 @@ export function mergeSyncResponse(
   // Saved places and highlights are not progress and are left to their own sync.
   const reset = !options.adoptReset && response.resetVersion > current.resetVersion;
   const incomingResets = response.seriesResets ?? [];
-  const resetArticles = new Set(
-    incomingResets.flatMap((incoming) => {
-      const previous = current.seriesResets.find((item) => item.seriesId === incoming.seriesId);
-      return !options.adoptReset && incoming.resetVersion > (previous?.resetVersion ?? 0)
-        ? incoming.articleIds
-        : [];
-    }),
-  );
+  const newResets = incomingResets.filter((incoming) => {
+    const previous = current.seriesResets.find((item) => item.seriesId === incoming.seriesId);
+    return !options.adoptReset && incoming.resetVersion > (previous?.resetVersion ?? 0);
+  });
+  const wasReset = (unitId: string) => newResets.some((item) => resetCovers(item, unitId));
   const seriesResets = [...current.seriesResets];
   for (const incoming of incomingResets) {
     const index = seriesResets.findIndex((item) => item.seriesId === incoming.seriesId);
@@ -157,19 +155,15 @@ export function mergeSyncResponse(
     else if (incoming.resetVersion >= seriesResets[index].resetVersion)
       seriesResets[index] = incoming;
   }
-  const staleArticles = new Set(
-    current.seriesResets.flatMap((previous) => {
-      const incoming = incomingResets.find((item) => item.seriesId === previous.seriesId);
-      return (incoming?.resetVersion ?? 0) < previous.resetVersion ? previous.articleIds : [];
-    }),
-  );
+  // Resets this device has applied and the sender has not: its progress is from before them.
+  const unseenResets = current.seriesResets.filter((previous) => {
+    const incoming = incomingResets.find((item) => item.seriesId === previous.seriesId);
+    return (incoming?.resetVersion ?? 0) < previous.resetVersion;
+  });
   const outbox = current.outbox.filter(
     (operation) =>
       !settled.has(operation.operationId) &&
-      !(
-        operation.entityType === "progress" &&
-        (reset || resetArticles.has(operation.payload.articleId))
-      ),
+      !(operation.entityType === "progress" && (reset || wasReset(operation.payload.articleId))),
   );
   const pending = new Set(outbox.map(mutationKey));
   const next: ReaderData = {
@@ -178,19 +172,22 @@ export function mergeSyncResponse(
     resetVersion: Math.max(current.resetVersion, response.resetVersion),
     seriesResets,
     currentArticleId:
-      reset || resetArticles.has(current.currentArticleId ?? "") ? null : current.currentArticleId,
+      reset || wasReset(current.currentArticleId ?? "") ? null : current.currentArticleId,
     outbox,
     lastSyncAt: response.serverTime,
-    progress: reset ? {} : { ...current.progress },
+    progress: reset
+      ? {}
+      : Object.fromEntries(
+          Object.entries(current.progress).filter(([unitId]) => !wasReset(unitId)),
+        ),
     savedPlaces: { ...current.savedPlaces },
     highlights: { ...current.highlights },
   };
-  for (const articleId of resetArticles) delete next.progress[articleId];
 
   for (const record of response.changes.progress) {
     if (
       response.resetVersion >= current.resetVersion &&
-      !staleArticles.has(record.articleId) &&
+      !unseenResets.some((item) => resetCovers(item, record.articleId)) &&
       !pending.has(`progress:${record.articleId}`)
     )
       next.progress[record.articleId] = record;
@@ -205,9 +202,10 @@ export function mergeSyncResponse(
   }
 
   if (!next.currentArticleId) {
-    next.currentArticleId =
-      Object.values(next.progress).sort((a, b) => b.lastReadAt.localeCompare(a.lastReadAt))[0]
-        ?.articleId ?? null;
+    const latest = Object.values(next.progress).sort((a, b) =>
+      b.lastReadAt.localeCompare(a.lastReadAt),
+    )[0];
+    next.currentArticleId = latest ? articleIdOf(latest.articleId) : null;
   }
   return next;
 }

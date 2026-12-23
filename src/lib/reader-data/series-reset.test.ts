@@ -126,4 +126,10 @@ describe("resetVersionForArticle", () => {
     expect(resetVersionForArticle(data, "sec-1")).toBe(12);
     expect(resetVersionForArticle(data, "ai-1")).toBe(3);
   });
+
+  it("covers the article's teaching summary too, whether or not the server listed it", () => {
+    const data = { resetVersion: 3, seriesResets: [RESET.guvenlik] };
+    expect(resetVersionForArticle(data, "sec-1~ozet")).toBe(12);
+    expect(resetVersionForArticle(data, "ai-1~ozet")).toBe(3);
+  });
 });

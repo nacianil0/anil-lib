@@ -10,6 +10,7 @@ import {
   type SavedPlaceRecord,
   type SyncMutation,
 } from "@/lib/reader-data/schema";
+import { withOzetUnits } from "@/lib/reader-data/reading-unit";
 import type { SyncOperationError, SyncResponse } from "@/lib/reader-data/server/types";
 import { seriesArticleIds } from "@/lib/reader-data/server/series-catalogs";
 import {
@@ -299,14 +300,23 @@ export async function synchronizeReaderData(
   const now = Date.now();
   const articlesBySeries = seriesArticleIds();
   const articleIds = validArticleIds(articlesBySeries, options.allowArchive, options.seriesScope);
-  const articleSeries = new Map<string, SeriesId>();
+  // Progress is kept per reading unit: a series article's full text and its teaching summary.
+  // A summary belongs to whoever may read the article; the archive has none.
+  const unitSeries = new Map<string, SeriesId>();
   for (const seriesId of SERIES_IDS) {
-    for (const articleId of articlesBySeries[seriesId]) articleSeries.set(articleId, seriesId);
+    for (const unitId of withOzetUnits(articlesBySeries[seriesId]))
+      unitSeries.set(unitId, seriesId);
   }
+  const readable = options.seriesScope ?? SERIES_IDS;
+  const isKnown = (operation: SyncMutation) => {
+    const id = operation.payload.articleId;
+    if (articleIds.has(id)) return true;
+    const seriesId = operation.entityType === "progress" ? unitSeries.get(id) : undefined;
+    return seriesId !== undefined && readable.includes(seriesId);
+  };
   const errors: SyncOperationError[] = [];
   const accepted = operations.filter((operation) => {
-    const articleId = operation.payload.articleId;
-    if (!articleIds.has(articleId)) {
+    if (!isKnown(operation)) {
       errors.push({ operationId: operation.operationId, code: "unknown_article" });
       return false;
     }
@@ -333,7 +343,7 @@ export async function synchronizeReaderData(
   queries.push(
     ...ordered.map((operation) => {
       if (operation.entityType === "progress") {
-        const seriesId = articleSeries.get(operation.payload.articleId) ?? null;
+        const seriesId = unitSeries.get(operation.payload.articleId) ?? null;
         const seriesResetVersion =
           options.resetVersion === null
             ? null
@@ -379,7 +389,7 @@ export async function synchronizeReaderData(
     seriesResets.push({
       seriesId: parsed.data,
       resetVersion: Number(row.reset_version),
-      articleIds: articlesBySeries[parsed.data],
+      articleIds: withOzetUnits(articlesBySeries[parsed.data]),
     });
   }
   const behindReset = options.resetVersion !== null && options.resetVersion < resetVersion;

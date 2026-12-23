@@ -123,6 +123,20 @@ describe("reading without an account", () => {
     expect(progress["article-1"]).toBeUndefined();
   });
 
+  it("starts a series over with its teaching summaries", async () => {
+    renderLocal();
+    await waitFor(() => expect(latest?.ready).toBe(true));
+    act(() => {
+      latest!.recordPosition("article-1~ozet", null, 0.5, null);
+      latest!.setCompleted("article-1~ozet", true);
+      latest!.recordPosition("article-9~ozet", null, 0.3, null);
+    });
+    await act(async () => {
+      await latest!.resetSeries("ai", ["article-1"]);
+    });
+    expect(Object.keys(latest!.data.progress)).toEqual(["article-9~ozet"]);
+  });
+
   it("keeps nothing once the visitor turns it off, and forgets what was kept", async () => {
     window.localStorage.setItem(
       KEY,

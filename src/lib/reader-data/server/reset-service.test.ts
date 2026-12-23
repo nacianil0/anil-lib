@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { NeonQueryFunction } from "@neondatabase/serverless";
 import type { ReaderUser } from "@/lib/auth/user-schema";
+import { withOzetUnits } from "@/lib/reader-data/reading-unit";
 import { loadSeriesCatalog } from "@/lib/content/series";
 import { loadBounCatalog } from "@/lib/content/series-boun";
 import { loadGuvenlikCatalog } from "@/lib/content/series-guvenlik";
@@ -45,8 +46,10 @@ const queryMock = vi.fn(async (text: string, params: unknown[] = []) => {
 });
 
 describe("resetSeriesReadingProgress", () => {
-  it("allows a regular reader to reset only their own canonical series", async () => {
-    const articleIds = loadSeriesCatalog().articles.map((article) => article.articleId);
+  it("allows a regular reader to reset only their own canonical series, summaries included", async () => {
+    const articleIds = withOzetUnits(
+      loadSeriesCatalog().articles.map((article) => article.articleId),
+    );
     const result = await resetSeriesReadingProgress(sql, reader, "ai");
 
     expect(transactionMock).toHaveBeenCalledTimes(1);
@@ -66,7 +69,9 @@ describe("resetSeriesReadingProgress", () => {
   });
 
   it("uses the BOUN catalog when that series is selected", async () => {
-    const articleIds = loadBounCatalog().articles.map((article) => article.articleId);
+    const articleIds = withOzetUnits(
+      loadBounCatalog().articles.map((article) => article.articleId),
+    );
     const result = await resetSeriesReadingProgress(sql, owner, "boun");
 
     expect(calls[1].params).toEqual(["owner", "boun", OWNER_ID]);
@@ -75,7 +80,9 @@ describe("resetSeriesReadingProgress", () => {
   });
 
   it("uses the Güven Sınırı catalog and never another series' articles", async () => {
-    const articleIds = loadGuvenlikCatalog().articles.map((article) => article.articleId);
+    const articleIds = withOzetUnits(
+      loadGuvenlikCatalog().articles.map((article) => article.articleId),
+    );
     const others = new Set([
       ...loadSeriesCatalog().articles.map((article) => article.articleId),
       ...loadBounCatalog().articles.map((article) => article.articleId),

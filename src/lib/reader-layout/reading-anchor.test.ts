@@ -5,6 +5,7 @@ import {
   pagedBlockIndexAt,
   readingAnchorBlocks,
   resolveReadingAnchor,
+  sectionStillThere,
   serializeReadingAnchor,
 } from "./reading-anchor";
 
@@ -130,6 +131,74 @@ describe("resolveReadingAnchor", () => {
     const anchor = serializeReadingAnchor(root, readingAnchorBlocks(root), 1, 0.2);
 
     expect(resolveReadingAnchor(root, anchor!, "artik-olmayan-baslik")).not.toBeNull();
+  });
+});
+
+describe("resolveReadingAnchor in an article edited since", () => {
+  const at = (index: number, offset = 0.5) => {
+    const root = mount();
+    const anchor = serializeReadingAnchor(root, readingAnchorBlocks(root), index, offset)!;
+    document.body.innerHTML = "";
+    return anchor;
+  };
+
+  it("returns the reader to the same paragraph after its wording changed", () => {
+    const anchor = at(1);
+    const root = mount(
+      ARTICLE.replace(
+        "Döngü değişmezi, döngünün her turunda korunan ve sonunda sonucu veren bir ifadedir.",
+        "Döngü değişmezi, döngünün her turunda doğru kalan ve sonunda sonucu veren bir ifadedir.",
+      ),
+    );
+    const resolved = resolveReadingAnchor(root, anchor, "giris");
+    expect(resolved?.block.textContent).toContain("doğru kalan");
+  });
+
+  it("follows a sentence that was merged into a longer paragraph, to that paragraph's start", () => {
+    const anchor = at(1, 0.9);
+    const root = mount(`
+      <h2 id="giris">Giriş</h2>
+      <p>Kanıt için önce neyin değişmediğine bakarsın; aranan ifade budur ve adı da buradan gelir.
+      Döngü değişmezi, döngünün her turunda korunan ve sonunda sonucu veren bir ifadedir.</p>
+      <p>Bambaşka bir konu burada anlatılıyor, ötekiyle ortak sözcüğü yok denecek kadar az.</p>
+    `);
+    const resolved = resolveReadingAnchor(root, anchor, "giris");
+    expect(resolved?.block.textContent).toContain("Kanıt için önce");
+    expect(resolved?.blockOffset).toBe(0);
+  });
+
+  it("does not take a short list item for its namesake in another section", () => {
+    const list = (id: string, items: string[]) =>
+      `<h2 id="${id}">${id}</h2><ul>${items.map((item) => `<li>${item}</li>`).join("")}</ul>`;
+    const before = mount(
+      list("egitim", ["Öğrenme oranı", "Parti büyüklüğü"]) +
+        list("sunum", ["Öğrenme oranı", "Gecikme bütçesi"]),
+    );
+    const anchor = serializeReadingAnchor(before, readingAnchorBlocks(before), 0, 0)!;
+    document.body.innerHTML = "";
+
+    const root = mount(list("sunum", ["Öğrenme oranı", "Gecikme bütçesi"]));
+    expect(resolveReadingAnchor(root, anchor, "egitim")).toBeNull();
+  });
+
+  it("reports nothing when the paragraph was replaced by an unrelated one", () => {
+    const anchor = at(1);
+    const root = mount(
+      ARTICLE.replace(
+        "Döngü değişmezi, döngünün her turunda korunan ve sonunda sonucu veren bir ifadedir.",
+        "Sıralama algoritmaları karşılaştırma sayısına göre değerlendirilir, bellek ikinci sırada gelir.",
+      ),
+    );
+    expect(resolveReadingAnchor(root, anchor, "giris")).toBeNull();
+  });
+});
+
+describe("sectionStillThere", () => {
+  it("knows whether the section the reader was in survived the edit", () => {
+    const root = mount();
+    expect(sectionStillThere(root, "ikinci")).toBe(true);
+    expect(sectionStillThere(root, "kaldirilan-bolum")).toBe(false);
+    expect(sectionStillThere(root, null)).toBe(false);
   });
 });
 

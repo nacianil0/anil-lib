@@ -1,15 +1,8 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import type { ReactNode } from "react";
-import { Fragment, jsx, jsxs } from "react/jsx-runtime";
 import matter from "gray-matter";
 import type { z } from "zod";
-import { unified } from "unified";
-import remarkParse from "remark-parse";
-import remarkGfm from "remark-gfm";
-import remarkRehype from "remark-rehype";
-import rehypeSlug from "rehype-slug";
-import rehypeReact from "rehype-react";
 
 import { formatZodError, type Catalog, type CatalogArticle, type Frontmatter } from "./schema";
 import {
@@ -19,9 +12,8 @@ import {
   revisionOf,
   toDescriptor,
 } from "./catalog";
-import { assertCatalogMatch, estimateReadingMinutes } from "./articles";
-import { rehypeInlineSvg } from "./rehype-inline-svg";
-import { mdxComponents } from "@/components/reader/markdown-components";
+import { assertCatalogMatch, countWords, estimateReadingMinutes } from "./articles";
+import { renderMarkdown } from "./render-markdown";
 import type { AdjacentArticle, ArticleDescriptor, CurrentArticle } from "./types";
 
 /**
@@ -43,9 +35,18 @@ export type SeriesConfig = {
   frontmatterSchema: z.ZodType<Frontmatter, z.ZodTypeDef, unknown>;
 };
 
+/** Yazının öğretici özeti: tam metin olmadan okunabilen ikinci görünüm. */
+export type RenderedOzet = {
+  content: ReactNode;
+  wordCount: number;
+  readingMinutes: number;
+};
+
 export type RenderedSeriesArticle = {
   meta: CurrentArticle;
   content: ReactNode;
+  /** Okunamadıysa null: sayfa tam metni açar, okuyucu bunu söyler. */
+  ozet: RenderedOzet | null;
 };
 
 export type SeriesContent = {
@@ -70,6 +71,7 @@ export function createSeriesContent(config: SeriesConfig): SeriesContent {
   const seriesDir = path.join(process.cwd(), "content", config.dirName);
   const articlesDir = path.join(seriesDir, "articles");
   const assetsDir = path.join(seriesDir, "assets");
+  const ozetDir = path.join(seriesDir, "ozetler");
   const catalogPath = path.join(seriesDir, "catalog.json");
   const articlesPrefix = `content/${config.dirName}/articles/`;
   const tag = `[${config.label}]`;
@@ -198,6 +200,32 @@ export function createSeriesContent(config: SeriesConfig): SeriesContent {
   }
 
   /**
+   * The chapter's teaching summary, from content/<seri>/ozetler/<slug>.md. A chapter is
+   * never lost to its summary: whatever is wrong with the file is logged and the reader
+   * gets the full text. Whether the summary still matches the text it was approved
+   * against is a publishing check (tools/series/check-series-ozet.cjs), not one per request.
+   */
+  async function renderOzet(article: CatalogArticle): Promise<RenderedOzet | null> {
+    try {
+      const { content: body, data } = matter(
+        readFileSync(path.join(ozetDir, `${article.slug}.md`), "utf8"),
+      );
+      if (data.article_id !== article.articleId || data.slug !== article.slug) {
+        throw new Error(`özet başka bir yazıya ait: ${String(data.slug)}`);
+      }
+      if (!body.trim()) throw new Error("özet boş");
+      return {
+        content: await renderMarkdown(body),
+        wordCount: countWords(body),
+        readingMinutes: estimateReadingMinutes(body),
+      };
+    } catch (error) {
+      console.error(`${tag} Özet açılamadı (${article.slug}):`, error);
+      return null;
+    }
+  }
+
+  /**
    * Load, validate, and render a series article for a given slug.
    * Returns null for an unknown slug so the route can call notFound().
    */
@@ -222,15 +250,7 @@ export function createSeriesContent(config: SeriesConfig): SeriesContent {
     }
     assertCatalogMatch(article, parsedFrontmatter.data, loadCatalog().classificationVersion);
 
-    const processed = await unified()
-      .use(remarkParse)
-      .use(remarkGfm)
-      .use(remarkRehype)
-      .use(rehypeSlug)
-      .use(rehypeInlineSvg, { assetsDir: resolveAssetsDir(article.slug) })
-      .use(rehypeReact, { Fragment, jsx, jsxs, components: mdxComponents })
-      .process(body);
-    const content = processed.result as ReactNode;
+    const content = await renderMarkdown(body, resolveAssetsDir(article.slug));
 
     const meta: CurrentArticle = {
       articleId: article.articleId,
@@ -247,7 +267,7 @@ export function createSeriesContent(config: SeriesConfig): SeriesContent {
       ...revisionOf(article),
     };
 
-    return { meta, content };
+    return { meta, content, ozet: await renderOzet(article) };
   }
 
   return {

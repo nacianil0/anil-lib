@@ -15,6 +15,7 @@ import { COMPLETION_THRESHOLD, readerDataStorageKey, STARTED_RATIO } from "@/lib
 import { clamp } from "@/lib/utils";
 import type { ArticleProgress, ReaderProgress } from "@/lib/progress/schema";
 import { applySeriesReset, mergeStoredReaderData, mergeSyncResponse } from "./merge";
+import { articleIdOf, isOzetUnit } from "./reading-unit";
 import { resetVersionForArticle, type SeriesId } from "./series-reset";
 import {
   emptyReaderData,
@@ -55,6 +56,11 @@ export type SyncStatus =
   /** Local mode: nothing to sync, by design. */
   | "local";
 
+/**
+ * Progress is kept per reading unit: the article's id is its full text, and its teaching
+ * summary has an id of its own (`reading-unit.ts`). Every progress call below takes a unit.
+ * Saved places and highlights belong to the full text only.
+ */
 export type ReaderDataContextValue = {
   ready: boolean;
   storageAvailable: boolean;
@@ -175,6 +181,23 @@ function withProgressWrite(
 }
 
 /**
+ * Summary records the server has never taken, queued again. A server from before the summaries
+ * answers their writes with an error, which settles the write but not the record: it stays
+ * here, and once the server knows it, this is what delivers it.
+ */
+function withUndeliveredOzetWrites(data: ReaderData): ReaderData {
+  const pending = new Set(data.outbox.map((operation) => operation.entityId));
+  return Object.values(data.progress)
+    .filter(
+      (record) =>
+        isOzetUnit(record.articleId) &&
+        record.changeVersion === 0 &&
+        !pending.has(record.articleId),
+    )
+    .reduce((next, record) => withProgressWrite(next, record), data);
+}
+
+/**
  * A blob that has never synced and holds no progress has nothing a server-side reset
  * could void, so its first sync adopts the account's reset instead of being treated
  * as behind it — otherwise a new browser would lose the reading it did before its
@@ -290,7 +313,7 @@ export function ReaderDataProvider({
         merged = withProgressWrite(
           merged,
           openedRecord(merged, openArticleId, new Date().toISOString()),
-          openArticleId,
+          articleIdOf(openArticleId),
         );
       }
       persist(merged);
@@ -317,8 +340,9 @@ export function ReaderDataProvider({
     const keep = !localOnly || isLocalTrackingEnabled();
     storeRef.current = keep;
     setKeepsLocalReading(keep);
-    const stored = keep ? readReaderData(workspaceId) : emptyReaderData(workspaceId);
-    freshRef.current = holdsNoPriorProgress(stored);
+    const kept = keep ? readReaderData(workspaceId) : emptyReaderData(workspaceId);
+    freshRef.current = holdsNoPriorProgress(kept);
+    const stored = localOnly ? kept : withUndeliveredOzetWrites(kept);
     dataRef.current = stored;
     setData(stored);
     setStorageAvailable(keep && isReaderDataStorageAvailable());
@@ -388,7 +412,7 @@ export function ReaderDataProvider({
     (articleId: string) => {
       openArticleRef.current = articleId;
       const record = openedRecord(dataRef.current, articleId, new Date().toISOString());
-      mutateProgress(record, true, articleId);
+      mutateProgress(record, true, articleIdOf(articleId));
     },
     [mutateProgress],
   );
@@ -398,7 +422,11 @@ export function ReaderDataProvider({
       const current = dataRef.current;
       const previous = current.progress[articleId];
       const scrollRatio = clamp(ratio, 0, 1);
-      const completed = Boolean(previous?.completed || scrollRatio >= COMPLETION_THRESHOLD);
+      // A summary often fits the screen, so its ratio is 1 before a word is read. Reaching the
+      // end finishes a full text only; the shell decides when a summary has been read.
+      const completed = Boolean(
+        previous?.completed || (!isOzetUnit(articleId) && scrollRatio >= COMPLETION_THRESHOLD),
+      );
       if (
         previous?.headingId === headingId &&
         Math.abs((previous?.scrollRatio ?? 0) - scrollRatio) < 0.001 &&
@@ -654,7 +682,7 @@ export function ReaderDataProvider({
       return entry.scrollRatio > STARTED_RATIO ? "in-progress" : "unread";
     };
     const progress: ReaderProgress = {
-      currentArticleId: data.currentArticleId,
+      currentArticleId: data.currentArticleId ? articleIdOf(data.currentArticleId) : null,
       articles: Object.fromEntries(Object.keys(data.progress).map((id) => [id, entryOf(id)])),
     };
     return {

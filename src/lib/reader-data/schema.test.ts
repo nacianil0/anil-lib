@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  emptyReaderData,
   progressRecordSchema,
   readerDataSchema,
   readingAnchorSchema,
@@ -160,7 +161,48 @@ describe("syncMutationSchema", () => {
       payload: legacyProgress({ anchor: ANCHOR }),
     });
     expect(parsed.success).toBe(true);
-    expect(parsed.success && parsed.data.entityType === "progress" && parsed.data.payload.anchor)
-      .toEqual(ANCHOR);
+    expect(
+      parsed.success && parsed.data.entityType === "progress" && parsed.data.payload.anchor,
+    ).toEqual(ANCHOR);
+  });
+});
+
+describe("a teaching-summary record in a tab that predates it", () => {
+  it("is carried through unchanged, with the reader's marks and unsent writes", () => {
+    // The stored shape did not change: the summary's progress is an ordinary progress
+    // record under its own id, so the schema below is the one an older build parses with.
+    const at = "2026-12-23T09:00:00.000Z";
+    const device = "11111111-1111-4111-8111-111111111111";
+    const record = (articleId: string) => ({
+      articleId,
+      headingId: null,
+      scrollRatio: 0.5,
+      anchor: null,
+      completed: false,
+      lastReadAt: at,
+      clientUpdatedAt: at,
+      deviceId: device,
+    });
+    const blob = {
+      ...emptyReaderData("owner", device),
+      currentArticleId: "article-1",
+      progress: {
+        "article-1": { ...record("article-1"), changeVersion: 4 },
+        "article-1~ozet": { ...record("article-1~ozet"), changeVersion: 0 },
+      },
+      outbox: [
+        {
+          operationId: "22222222-2222-4222-8222-222222222222",
+          entityType: "progress" as const,
+          entityId: "article-1~ozet",
+          operationType: "upsert" as const,
+          deviceId: device,
+          clientUpdatedAt: at,
+          payload: record("article-1~ozet"),
+        },
+      ],
+    };
+    const parsed = readerDataSchema.safeParse(JSON.parse(JSON.stringify(blob)));
+    expect(parsed.success && parsed.data).toEqual(blob);
   });
 });

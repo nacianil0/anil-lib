@@ -381,3 +381,80 @@ describe("mergeSyncResponse after a server-side progress reset", () => {
     expect(next.resetVersion).toBe(45);
   });
 });
+
+describe("the teaching summary's own progress", () => {
+  const AI_RESET = { seriesId: "ai" as const, resetVersion: 12, articleIds: ["article-1"] };
+  const ozet = (overrides: Partial<ProgressRecord> = {}) =>
+    progress({ articleId: "article-1~ozet", ...overrides });
+  const quiet = (overrides: Partial<SyncResponse> = {}): SyncResponse => ({
+    cursor: 5,
+    resetVersion: 0,
+    acknowledged: [],
+    errors: [],
+    changes: { progress: [], savedPlaces: [], highlights: [] },
+    serverTime: "2026-06-29T10:01:00.000Z",
+    ...overrides,
+  });
+
+  it("keeps both places when one device reads the summary and another the full text", () => {
+    const current = emptyReaderData(WORKSPACE, DEVICE);
+    current.progress["article-1"] = progress({ scrollRatio: 0.4 });
+
+    const next = mergeSyncResponse(
+      current,
+      quiet({
+        changes: {
+          progress: [
+            ozet({
+              scrollRatio: 1,
+              completed: true,
+              clientUpdatedAt: "2026-06-29T12:00:00.000Z",
+              changeVersion: 5,
+            }),
+          ],
+          savedPlaces: [],
+          highlights: [],
+        },
+      }),
+    );
+
+    expect(next.progress["article-1"]).toMatchObject({ scrollRatio: 0.4, completed: false });
+    expect(next.progress["article-1~ozet"]).toMatchObject({ scrollRatio: 1, completed: true });
+  });
+
+  it("goes with its series when a server that lists only articles reports the reset", () => {
+    const current = emptyReaderData(WORKSPACE, DEVICE);
+    current.progress["article-1"] = progress();
+    current.progress["article-1~ozet"] = ozet();
+    current.progress["article-9~ozet"] = ozet({ articleId: "article-9~ozet" });
+    const { changeVersion: _version, ...payload } = ozet();
+    current.outbox.push({
+      operationId: OPERATION,
+      entityType: "progress",
+      entityId: "article-1~ozet",
+      operationType: "upsert",
+      deviceId: DEVICE,
+      clientUpdatedAt: payload.clientUpdatedAt,
+      payload,
+    });
+
+    const next = applySeriesReset(current, AI_RESET);
+    expect(Object.keys(next.progress)).toEqual(["article-9~ozet"]);
+    expect(next.outbox).toEqual([]);
+  });
+
+  it("does not come back from a tab that has not learned of the reset", () => {
+    const current = applySeriesReset(emptyReaderData(WORKSPACE, DEVICE), AI_RESET);
+    const stale = emptyReaderData(WORKSPACE, DEVICE);
+    stale.progress["article-1~ozet"] = ozet({ completed: true });
+
+    expect(mergeStoredReaderData(current, stale).progress).toEqual({});
+  });
+
+  it("never becomes the current article: that is always an article id", () => {
+    const current = emptyReaderData(WORKSPACE, DEVICE);
+    current.progress["article-2"] = progress({ articleId: "article-2" });
+    current.progress["article-1~ozet"] = ozet({ lastReadAt: "2026-06-29T18:00:00.000Z" });
+    expect(mergeSyncResponse(current, quiet()).currentArticleId).toBe("article-1");
+  });
+});
