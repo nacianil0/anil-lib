@@ -6,8 +6,8 @@
 > **yayımlanmış** yazının kimliği, slug'ı, sırası ve başlığı değişmez. Kaynak kanıtı
 > `ARASTIRMA.md`'de, güncel cursor `HANDOFF.md`'dedir.
 
-Son güncelleme: 2026-10-26 (run 5: yazı 9–10 yayımlandı; "GitHub'da Ekip Akışı ve Teslim" fazı kapandı) · Plan:
-**25 yazı, 10 faz** (tavan 25, karar #15) · Yayımlanan: 1–10 (ayrıntı `HANDOFF.md`)
+Son güncelleme: 2026-12-23 (run 6: yazı 11–12 yayımlandı; "Organizasyonu Yönetmek" fazı açıldı, 13 ile kapanacak) · Plan:
+**25 yazı, 10 faz** (tavan 25, karar #15) · Yayımlanan: 1–12 (ayrıntı `HANDOFF.md`)
 
 ---
 
@@ -608,8 +608,19 @@ durum üretim run'ında yeniden doğrulanır (`ARASTIRMA.md` borçları).
 
 ### 11. Organizasyonda Erişim: Roller, Takımlar ve En Az Yetki
 
+- **Durum:** yayında (run 6, kohort 5) · slug `organizasyonda-erisim-roller-takimlar-en-az-yetki` · iki şekil
+  (`erisim-yollari.svg`, `ayrilan-hesap.svg`).
+- **Yayımlanan biçim (run 6):** 27 Ekim Salı olay incelemesi: "etiketi kim taşıyabilirdi?" Ekip `belge-servisi`'ne beş hesabın
+  yazdığını sanıyor, dokuz hesap ve (ilk sayımın görmediği) bir deploy anahtarı yazabiliyor. Beş kaynak (owner, temel yetki,
+  takım, doğrudan erişim, organizasyon rolü) ve "kaynaklar toplanır, en yükseği kalır" kuralı küçük bir TypeScript modeliyle
+  (`erisim.ts`) hesaplandı; etkin rol. Temel yetki 4'ün "varsayılan"ıdır, farkı aynı zamanda taban olması. Yönetici vakaları:
+  yanlış yetki (temel yetki Write; önce bota adıyla yetki, 3 Kasım'da "No permission"), yeni ekip üyesi (`gelistirici-e`,
+  takım üzerinden), ayrılan taşeron (30 Ekim; hesap, anahtar, çatal, klon ayrı yollar). Teşhis: üyeyi dış katkıcıya çevirmek
+  erişimi daraltmaz; 2FA zorunluluğu üyeyi tutar, dış katkıcı botu çıkarır, SMS'i kayıtlı duranı dışarıda bırakır. İkinci owner
+  28 Ekim'de. Kapanış tablosu her hesaba neden, kaynak ve bitiş koşulu yazar: dokuz hesap sekize iner. Kutu (karar #48).
 - **Hedef:** Okur, bir GitHub organizasyonunda kimin hangi depoyu neden görüp yazabildiğini;
-  organizasyon rolleri, takımlar, depo rolleri (Read, Triage, Write, Maintain, Admin), temel yetki
+  organizasyon rolleri, takımlar, depo rolleri (Read, Triage, Moderate, Write, Maintain, Admin; Moderate Kasım 2026'da eklendi),
+  temel yetki
   (base permission), dış katkıcılar ve görünürlük katmanlarından çıkarıp en az yetkiye göre yeniden
   tasarlayabilir; sahiplik sürekliliğini ve 2FA zorunluluğunun yan etkilerini değişiklikten önce
   söyleyebilir.
@@ -657,6 +668,17 @@ durum üretim run'ında yeniden doğrulanır (`ARASTIRMA.md` borçları).
 
 ### 12. Kuralı Platforma Yazmak: Ruleset, Dal Koruması ve Bypass
 
+- **Durum:** yayında (run 6, kohort 5) · slug `kurali-platforma-yazmak-ruleset-dal-korumasi-bypass` · iki şekil
+  (`yanlis-push-kurtarma.svg`, `iki-ruleset-uc-deneme.svg`).
+- **Yayımlanan biçim (run 6):** 9 Kasım akşamı `platform-a` yanlışlıkla `main`'e push ediyor, klasik korumanın kısıtları Admin'e
+  varsayılan olarak uygulanmadığı için kabul ediliyor; ertesi sabah gerekli kontrol hiçbir PR'da başlamıyor. Kurallar bare
+  `origin`'deki bir `update` kancasıyla canlandırıldı (karar #56): kural dosyası okunamıyorsa ret (2), reddedilen push'tan
+  sonra commit'i kendi dalına alma (Şekil 1), toplanan ruleset'ler ve en kısıtlayıcı hâl, bypass'ın ruleset'e yazılması
+  (Şekil 2). Teşhis: `release*` örüntüsü `release/1.4`'ü kapsamaz; modu `always`'ten `exempt`'e çevrilen bypass'ın kaydı sayılmaz.
+  Tek başına yarım kalan kurallar tablosu; doğrusal geçmiş, birleştirme yöntemi ve imza kuralı (5 ve 7'nin işaretleri). Yönetici
+  vakaları: yanlışlıkla `main`'e push, geniş bypass listesi, acil hotfix'in bypass'sız yolu. Kural değişikliğinin izi: kim
+  hangi kaydı okur, sınırı ne. Dört ruleset, iki katman (organizasyon: `gecmis`, `etiket-sabit`; depo: `inceleme`,
+  `etiket-ac`). Kutu (karar #48).
 - **Hedef:** Okur, dal korumasını ve ruleset'leri (katmanlanma: aynı kuralın en kısıtlayıcı biçimi
   geçerli), gerekli PR/inceleme/kontrol, zorla push ve silme engeli, imzalı commit ve doğrusal
   geçmiş kurallarını bir politika olarak tasarlayıp bypass listesini en dar tutabilir; politika
@@ -702,6 +724,13 @@ durum üretim run'ında yeniden doğrulanır (`ARASTIRMA.md` borçları).
   sırrın müdahale sırasını bilir (önce iptal ve rotasyon, sonra geçmiş).
 - **Önkoşul:** 2, 11, 12. **Kavramlar:** makine kimliği ve token kapsamı/ömrü; ayrıcalıklı iş akışı
   tetikleyicisi; action sabitleme.
+- **Bağlayıcı köprü (run 6):** 12'nin "Sırada ne var" bölümü sordu: bir token neye ve ne kadar süre yetmeli, bir iş akışı kimin
+  koduna hangi yetkiyi veriyor ve sızan bir sırda ilk adım ne olmalı? Hazır malzeme: `rapor-botu` (`belge-servisi`'nde doğrudan
+  Write, her gece `raporlar` dalına push), 30 Ekim'de yenilenen `sema-esitleme` deploy anahtarı (özel yarısı ekipte, yılda bir
+  yenileme), etiketi açan sürüm betiği (`etiket-ac` listesindeki hesapla koşar), 2FA zorunluluğunda çıkarılacak `dagitim-botu`
+  (`altyapi`). 11 kişisel token'ları ve uygulama yetkilerini açıkça bu konuya bıraktı; dış katkıcı, deploy anahtarı ve 2FA 11'de,
+  bypass modları 12'de kuruldu, 13 gloss'larını tekrar etmez. 9 Kasım'da iş akışı dosyasının PR'sız
+  değişmesi (12) bu yazının güvenilmeyen girdi konusuna bağlanabilir. Ekim 2026 sonrası değişen ürün davranışı: `ARASTIRMA.md` §25.
 - **Senaryo:** bir action'ın etiketi başka bir commit'e taşınır; fork'tan gelen PR'ın başlığı bir
   kabuk adımında çalışır; bir PAT bir log'a sızar; ayrılan bir çalışanın deploy anahtarı hâlâ
   geçerlidir.
@@ -1019,6 +1048,25 @@ ilk geçişte Türkçe açıklanır, gloss verilmez.
 | hotfix | hotfix | 10 | İngilizce kalır; "üretimdeki sürüm için acil düzeltme" diye açıklandı |
 | ileri düzeltme | roll forward | 10 | geri dönüşün ve geri döndürmenin üçüncü seçeneği |
 | anlamsal sürümleme | Semantic Versioning (SemVer) | 10 | belirtim adıyla; "sürüm numarası" ile birlikte |
+| herkese açık / özel / iç depo | public / private / internal repository | 11 | iç depo yalnızca Enterprise Cloud'daki kurumsal hesapta |
+| owner (organizasyon sahibi) | organization owner | 5 (geçerken), 11 (tanım) | İngilizce kalır; "yönetici" yalnızca depoda Admin, kod sahibi ayrı kavram (karar #55) |
+| temel yetki | base permission | 11 | varsayılan ve taban: takım ya da doğrudan erişim onun altına indiremez |
+| takım | team | 11 | GitHub nesnesi; insanlar için "ekip" (karar #55) |
+| doğrudan erişim | direct access | 11 | tek depoda hesaba verilen rol |
+| organizasyon rolü | organization role | 11 | hazır roller; özel roller yalnızca Enterprise Cloud |
+| etkin rol | (REST `role_name`) | 11 | bütün kaynaklar hesaba katıldıktan sonra kalan en yüksek rol; adlandırma bizim |
+| denetim kaydı | audit log | 11 | 180 gün, yalnızca owner; 12 gloss'u tekrar etmez |
+| çatal | fork | 11 | özel depo çatalı erişimle birlikte silinir, klon silinmez |
+| dış katkıcı | outside collaborator | 11 | |
+| deploy anahtarı | deploy key | 11 | tek depoya bağlı SSH anahtarı; 13 gloss'u tekrar etmez |
+| sahiplik sürekliliği | ownership continuity | 11 | |
+| iki faktörlü kimlik doğrulama | two-factor authentication (2FA) | 11 | kısaltma kalır; 14 gloss'u tekrar etmez |
+| kanca | hook | 2 ve 10 (gloss'suz), 12 (gloss) | 12'de `update` kancası; 2'deki "kabul denetimi kancası" ayrı satır |
+| ruleset | ruleset | 9 (geçerken), 12 (tanım) | İngilizce kalır; hedef, kurallar ve bypass listesi tek ad altında |
+| bypass | bypass | 12 | 9'daki "muafiyet"in ürün adı; ruleset'e verilir, tek kurala değil |
+| bypass modu | bypass mode (`always`, `pull_request`, `exempt`) | 12 | `exempt` kayıt bırakmaz |
+| doğrusal geçmiş | linear history | 12 | |
+| SLSA | Supply-chain Levels for Software Artifacts | 12 | v1.2; "yazılım tedarik zinciri için açık bir çerçeve"; seviyeleri 22'de |
 
 ### Planlanan terim kararları (Git/GitHub hattı)
 
@@ -1028,12 +1076,6 @@ deploy için "dağıtım" (karar #21).
 
 | Türkçe biçim | İngilizce | İlk kullanacak yazı | Not |
 |---|---|---|---|
-| temel yetki | base permission | 11 | |
-| dış katkıcı | outside collaborator | 11 | |
-| sahiplik sürekliliği | ownership continuity | 11 | |
-| ruleset | ruleset | 9 (geçerken), 12 (tanım) | İngilizce kalır; 9'da "depoya ya da organizasyona yazılan adlandırılmış kural kümesi" diye geçti; dal koruması 9'da gloss'landı |
-| bypass | bypass | 12 | İngilizce kalır; "kural dışı geçiş izni" diye açıklanır |
-| denetim kaydı | audit log | 12 | |
 | kişisel erişim token'ı | personal access token (PAT) | 13 | |
 | makine kimliği | machine identity | 13 | |
 | sır | secret | 13 | "Sırlar ve Bütünlük" fazıyla aynı sözcük |
@@ -1059,6 +1101,10 @@ deploy için "dağıtım" (karar #21).
 | Squash ve rebase'li birleştirmede dalın birleştiğini Git değil PR kaydı söyler | 7 | 9 (dolaylı birleştirme), 12 (doğrusal geçmiş) |
 | Zorla push yalnızca kendi dalında, kira ve içermeyle; reflog yerel ve sürelidir | 8 | 12 (zorla push engeli, bypass), 23 (olay müdahalesinde kanıt) |
 | En az yetki ve sahiplik sürekliliği | 11 | 13, 15 |
+| İzin veren kaynaklar toplanır, en yükseği kalır; kısıtlayan kurallar toplanır, en kısıtlayıcısı kalır | 11, 12 | 13 (token kapsamı ile hesabın rolü), 15 |
+| Bir yetkinin nedeni, kaynağı ve bitiş koşulu yazılıdır | 11 | 13 (makine kimliği envanteri), 14, 15 |
+| Kaydın yokluğu olayın yokluğu değildir; kaydı kapatan işlem kendisi bir olaydır | 12 | 13, 23 |
+| Kuralın kapsamı içeriğinden önce okunur (hangi ref'i, hangi hesabı görüyor) | 12 | 13 (hangi iş akışına, hangi dala), 21 |
 
 ## İleri işaret defteri
 
@@ -1077,7 +1123,7 @@ yalnızca karşılayacak yazının numarası güncellendi.
 | 4 | "Sırada ne var": XXE düzeltmesinin yeri, üretime giden yapının onu içerip içermediği, ana daldan önceden açılmış dalın düzeltmeyi kendiliğinden alıp almadığı; dal bir işaretçidir | 5 | evet (run 3) |
 | 5 | "geçmişi yeniden yazan işlemlerin neden yeni kimlikler ürettiği; ayrışan geçmişleri birleştirmeyi işlerken buna döneceğiz" | 7 | evet (run 4) |
 | 5 | Dalı `main`'in yeni hâliyle bilerek bütünleştirmek: "ya bir birleştirme (merge) ya da geçmişi yeniden yazan bir alternatifi; yolları ve bedelleri, ayrışan geçmişleri birleştirme konusunun içeriği" | 7 | evet (run 4) |
-| 5 | "imzayı zorunlu kılan kuralı, kuralların platforma yazılmasını işlerken göreceğiz" (yazar alanı kimlik kanıtı değildir) | 12 | hayır |
+| 5 | "imzayı zorunlu kılan kuralı, kuralların platforma yazılmasını işlerken göreceğiz" (yazar alanı kimlik kanıtı değildir) | 12 | evet (run 6) |
 | 5 | Etiketler: "ayrıntısı sürüm ve dağıtım konusuna kalıyor" | 10 | evet (run 5) |
 | 5 | "Yapıyı kimin, hangi makinede ürettiği ve bu kaydın neden kanıt sayılabileceği ise tedarik zinciri ve yapı bütünlüğü konusunun sorusu" | 22 | hayır |
 | 5 | "Sırada ne var": paylaşılan uzak depo; `fetch`, `pull`, `push` hangi ref'i taşır, `origin/main` ne zaman değişir, "dalım güncel" ne zaman kanıttır | 6 | evet (run 3) |
@@ -1087,19 +1133,23 @@ yalnızca karşılayacak yazının numarası güncellendi.
 | 7 | `eacea0f`'e dönüş ve orada kalma süresi "kod kaybetmeden geri almayı işlerken ele alınacak"; zorla push'un hangi biçiminin başkasının işini ezmediği "geri alma konusunun içeriği" | 8 | evet (run 4) |
 | 7 | PR: "Ayrıntısı ekip akışı konusunun içeriği" | 9 | evet (run 5) |
 | 7 | Anlamsal çatışmayı yakalayan, birleşmiş sonucu test eden kontrolün "birleştirmeden önce zorunlu kılınması ekip akışı konusunun içeriği" | 9 | evet (run 5) |
-| 7 | "Bir yöntemi belirli bir dal için bağlayıcı kılan kurallar da var ...; kuralların platforma yazılmasını işlerken buna döneceğiz" (Kendi organizasyonunda kutusu) | 12 | hayır |
+| 7 | "Bir yöntemi belirli bir dal için bağlayıcı kılan kurallar da var ...; kuralların platforma yazılmasını işlerken buna döneceğiz" (Kendi organizasyonunda kutusu) | 12 | evet (run 6) |
 | 7 | "Sırada ne var": `revert` ile `reset`, ulaşılamaz commit'in ömrü, zorla push'un biçimleri, silinen dal | 8 | evet (run 4) |
-| 8 | Korunan dalda zorla push ve silme engeli: "Bu engellerin nasıl kurulduğuna kuralların platforma yazılmasını işlerken döneceğiz" | 12 | hayır |
+| 8 | Korunan dalda zorla push ve silme engeli: "Bu engellerin nasıl kurulduğuna kuralların platforma yazılmasını işlerken döneceğiz" | 12 | evet (run 6) |
 | 8 | "Sızan bir sırrın yönetici vakası, makine kimliklerini ve iş akışı güvenliğini işlerken bütünüyle ele alınacak" (Teşhis) | 13 | hayır |
 | 8 | "Sırada ne var": push, PR, inceleme, birleştirme ve dağıtım neden ayrı kararlar; zorunlu inceleme, kod sahipliği, gerekli kontroller ve birleştirme kuyruğu | 9 | evet (run 5) |
 | 9 | `permissions` ve action'ları tam commit kimliğiyle sabitlemenin "ayrıntısı makine kimliklerini ve iş akışı güvenliğini işlerken gelecek" | 13 | hayır |
-| 9 | Dal koruması kuralının "kurulması, katmanlanması ve kimin muaf tutulacağı kuralların platforma yazılmasını işlerken ele alınacak"; kutuda "Kuralı ruleset olarak yazmak, katmanlamak ve muafiyet listesini daraltmak" | 12 | hayır |
+| 9 | Dal koruması kuralının "kurulması, katmanlanması ve kimin muaf tutulacağı kuralların platforma yazılmasını işlerken ele alınacak"; kutuda "Kuralı ruleset olarak yazmak, katmanlamak ve muafiyet listesini daraltmak" | 12 | evet (run 6) |
 | 9 | "İş akışlarının güvenliği makine kimliklerini işlerken ayrıntılanacak" (beklenen kaynak, PR'ın iş akışını değiştirmesi) | 13 | hayır |
 | 9 | Sürüm dalı: "ayrıntısı sürüm ve dağıtım konusunun içeriği" | 10 | evet (run 5) |
 | 9 | "Sırada ne var": etiket bir commit'i nasıl adlandırır ve ne zaman değişebilir, GitHub Release ve değişmez sürüm, SemVer, geri dönüşün revert olmaması | 10 | evet (run 5) |
-| 10 | "Etiketleri bir kuralla korumak, yani kimin etiket oluşturup silebileceğini sınırlamak, kuralların platforma yazılmasının konusu" | 12 | hayır |
-| 10 | Sürüm dallarının da korunması: "aynı kural sürüm dallarına da uygulanmalı ve bunun bir örüntüyle nasıl yazıldığı kuralların platforma yazılmasının konusu" | 12 | hayır |
-| 10 | "Sırada ne var": kim hangi depoyu neden görüp yazabiliyor; roller, takımlar, temel yetki, en az yetki | 11 | hayır (sıradaki run) |
+| 10 | "Etiketleri bir kuralla korumak, yani kimin etiket oluşturup silebileceğini sınırlamak, kuralların platforma yazılmasının konusu" | 12 | evet (run 6) |
+| 10 | Sürüm dallarının da korunması: "aynı kural sürüm dallarına da uygulanmalı ve bunun bir örüntüyle nasıl yazıldığı kuralların platforma yazılmasının konusu" | 12 | evet (run 6) |
+| 10 | "Sırada ne var": kim hangi depoyu neden görüp yazabiliyor; roller, takımlar, temel yetki, en az yetki | 11 | evet (run 6) |
+| 11 | "Sırada ne var": hangi dalda ve etikette hangi işlem reddedilir, birkaç kural çakışırsa hangisi geçerli olur, kuralın dışına kim hangi izi bırakarak çıkar | 12 | evet (run 6) |
+| 11 | "kişisel erişim token'ları ve uygulama yetkileri makine kimliklerini işlerken ele alınacak" (ayrılan hesap; Karar kartında kalan risk) | 13 | hayır |
+| 11 | Taşeron ayrılınca Actions sırları da değişir: "hangisinin hangi sırayla döndürüleceği makine kimliklerinin konusu" | 13 | hayır |
+| 12 | "Sırada ne var": bir token neye ve ne kadar süre yetmeli, bir iş akışı kimin koduna hangi yetkiyi veriyor, sızan bir sırda ilk adım | 13 | hayır (sıradaki run) |
 
 ## Gerçekleşen geri çağırmalar
 
@@ -1158,6 +1208,17 @@ yalnızca karşılayacak yazının numarası güncellendi.
 | 10 | Zorla push yalnızca kirayla; paylaşılmış ref'te yasak (8) | Taşıma kazası o yasağın çiğnenmesi; geri koyma beklenen değerli `--force-with-lease` ile |
 | 10 | Kayma ve aynı yapı, iki ortam (4) | İkinci güven sınırı; geri dönüşte aynı çıktının yeniden kullanılması |
 | 10 | Kanarya testi (4, 5) | Geri dönüş hedefinde davranış kanıtı; `DOCTYPE` reddinin 1.3.0'da olmadığı |
+| 11 | Güven sınırının yeri: köken ve varılan sürecin yetkisi (3) | Organizasyona üye olmak ile depoda yetkili olmak iki ayrı geçiş; temel yetki Write ikisini birleştiriyor |
+| 11 | Etkin değer onu son yazan katmandadır; yazan yoksa varsayılan kazanır (4) | Temel yetki, kimsenin karar vermediği deponun varsayılanı; farkı taban olması |
+| 11 | Kod sahipliği; yazar kendi PR'ını onaylayamaz (9) | Takımda ikinci kişinin gerekçesi; üst takımın Write'ı CODEOWNERS'ın genel satırından |
+| 11 | Taşınan etiket; Write etikete yeter (10) | Açılış sorusu ve Write eşiği |
+| 12 | Karar alınamadı; fail-closed (2) | Kural dosyası okunamayınca kancanın `exit 1`'i |
+| 12 | Kayma denetimi (4) | Kapatılıp geri açılan kuralı iki değerin karşılaştırılması yakalayamaz |
+| 12 | Yazar adı serbest metindir (5) | İmza kuralının ne eklediği |
+| 12 | Kiralı zorla push; dolaylı birleştirme (8) | Bütün dalları kapsayan yasağın bedeli; Karar kartında kalan risk |
+| 12 | Muafiyet ve gerekli kontrol (9) | Bypass ürün adı; iş akışı dosyasından tetikleyicinin silinmesi kontrolü durduruyor |
+| 12 | Geri dönüş ve taşınan etiket (10) | Acil düzeltmenin bypass'sız yolu; etiketi sabitleyen kural |
+| 12 | Kaynaklar toplanır, en yükseği kalır; bitiş koşulu (11) | Kurallarda ters yön; bypass kaydının sahibi ve gözden geçirme tarihi |
 
 ## Karar kaydı
 
@@ -1348,3 +1409,36 @@ yalnızca karşılayacak yazının numarası güncellendi.
   dünyayla çelişmesin diye yeniden kuruldu (rc.2 21 Ekim'in adayı, 1.3.0'da `fatura/` yok); taşınan etiket kirayla geri kondu;
   geri dönüş hedefinin kapısı 5'in tek sorusuna ve davranış kanıtına bağlandı; `b`/`gelistirici-b` 6–7'deki gibi güvenlik
   geliştiricisi. Çürütülen bulgular (action SHA'larının kaynağı, CICD-SEC-1'in "hattın sonu" ifadesi) yerinde bırakıldı.
+- **#54 (2026-12-23, run 6) 11'de Git deneyi yerine erişim modeli:** Kim neden yazabiliyor sorusu bir Git deposunda
+  gösterilemez, gerçek bir organizasyona da bakılmaz. Yazı bunun yerine belgedeki "en yüksek rol kalır" kuralını 40 satırlık bir
+  TypeScript modeline (`erisim.ts`, Node.js 24) yazdı; girdiler metinde, çıktı yeniden üretilebilir. Model GitHub'ın kodu değildir
+  ve metinde öyle adlandırılır. Bash bloğu yine §3'ün başlık satırlarını taşır.
+- **#55 (2026-12-23, run 6) Takım, ekip, owner, yönetici:** "takım" yalnızca GitHub nesnesi (team), "ekip" insanlar; "owner"
+  organizasyon sahibi, "yönetici" yalnızca depoda Admin olan; kod sahibi ayrı kavram. Üç anlamlı "sahip" metinde adlandırılarak
+  ayrıldı (§3 "aynı sözcük iki kavram taşımaz").
+- **#56 (2026-12-23, run 6) Kurallar yerel `update` kancasıyla canlandırıldı:** 12'nin katmanlanma, bypass ve örüntü davranışı
+  bare `origin`'deki küçük bir kancayla koşulabilir hâle geldi; sınırları metinde yazılı (PR yolu yok, kimlik bir ortam
+  değişkeni, kanca push edenin makinesinde koşuyor). `receive.denyNonFastForwards` ve `receive.denyDeletes` seçilmedi: kılavuz "ref"
+  dese de kod ikisini yalnızca dallara uyguluyor, etiketi korumuyor. GitHub'ın kuralları kancayla çalıştırdığı iddia edilmedi.
+- **#57 (2026-12-23, run 6) Zaman çizelgesi:** 27 Ekim olay incelemesi ve ilk sayım; 28 Ekim ikinci owner; 30 Ekim taşeronun son
+  günü ve anahtarın yenilenmesi; 2 Kasım yeni üye; 3 Kasım temel yetki "No permission"; 6 Kasım son liste ve 2FA kararı; 9 Kasım
+  akşamı `main`'e yanlış push, 10 Kasım 09.20 fark edilmesi; 11 Kasım deney ve politika; 30 Kasım `gelistirici-c`'nin ayrılması.
+  Dünya 9–10'un kişileri ve deposuyla sürüyor; 12'nin deney deposu kendi kısa tabanını kuruyor (karar #44), kimlikler yeni.
+- **#58 (2026-12-23, run 6) Denetim kaydı 11'de gloss'landı:** Terim defteri ilk kullanımı 12'ye yazıyordu; temel yetki
+  değişikliğinin izi 11'de gerektiği için tanım öne alındı, 12 tekrar etmedi.
+- **#59 (2026-12-23, run 6) Belge tutarsızlığı metinde adlandırılır:** Organizasyon düzeyi ruleset'in planı (belge içi iki
+  ifade), OpenSSF'in owner sınırı (başlık ve gövde), Moderate'in sıralama ile tablo farkı yazıların içinde tek cümleyle
+  söylendi. Belgede cevabı olmayan sorular (`ARASTIRMA.md` §25) ya hiç iddia edilmedi ya da "belge yazmıyor" denip okura test
+  deposunda denenecek adım verildi.
+- **#60 (2026-12-23, run 6) Bypass kurala değil ruleset'e yazılır, tasarım bundan çıkar:** İstisnası olmayan kurallar (`gecmis`,
+  `etiket-sabit`) organizasyon düzeyinde boş bypass listesiyle, ekibin yönettiği kurallar depoda. Etiket kuralı ikiye bölündü:
+  oluşturma izni verilen sürüm sorumlusu taşıma iznini de almasın.
+- **#61 (2026-12-23, run 6) İnceleme düzeni ve sonucu:** Beş mercekli ilk inceleme (iki yazının kaynakları, süreklilik, teknik
+  doğruluk, sözleşme) 93 bulgu verdi; bulguları çürütmeye çalışan dört şüpheci 78'ini geçerli, 15'ini kısmen geçerli buldu, 11
+  ek bulgu yazdı. Düzeltmelerden sonra yalnızca değişen iddialar, deneyler ve son metin için dört mercekli dar bir denetim daha
+  yapıldı: 12 bulgu (6 geçerli, 3 kısmen, 3 geçersiz). Geçerli olanlar işlendi ya da daha dar bir ifadeyle karşılandı; GraphQL
+  kaynak sorgusu ve owner listeleme komutu uzunluk nedeniyle kutuya girmedi, yerlerini eleme yolu ve "People" sayfası tutuyor.
+- **#62 (2026-12-23, run 6) Tablonun sütun sayısı telefonda ölçülerek seçilir:** Dar sütunda `kod` adları harf ortasından
+  bölünüyordu (11'in erişim listesi beş, 12'nin politika tablosu dört sütunken); ikisi üç sütuna indi, dört genişlikte bölünen
+  sözcük ve taşma kalmadı. 12'nin öteki iki tablosunda `pull_request` ve `rules/branches` yalnızca 390 px ve altında bölünüyor;
+  denenen öteki düzenler bunu gidermedi ya da iki soruyu tek sütuna sıkıştırdı. İçerik kapısı bölünmeyi görmez.

@@ -308,7 +308,8 @@ sayfadan, "çıkarım:" bizimdir.
   çok sürümü desteklenen yazılım için GitFlow'un hâlâ uygun olabileceğini söyler (Driessen).
 
 **Organizasyon yönetişimi (GitHub Docs)**
-- Kaynak: depo rolleri en azdan en çoğa Read, Triage, Write, Maintain, Admin; özel depo rolleri
+- Kaynak: depo rolleri en azdan en çoğa Read, Triage, Moderate, Write, Maintain, Admin (Moderate 12 Kasım
+  2026'dan beri; run 6, §25); özel depo rolleri
   yalnızca Enterprise Cloud; organizasyon owner'ları her depoda yöneticidir; deploy anahtarının özel
   anahtarına sahip olan, organizasyondan çıkarılmış olsa bile depoyu okuyup (ayara göre) yazabilir
   ("Repository roles for an organization").
@@ -401,7 +402,9 @@ Global ve sistem Git yapılandırması devre dışı (`GIT_CONFIG_GLOBAL` boş d
   organization" "GitHub Team ya da GitHub Enterprise planındaki müşteriler" der; "About rulesets"
   bir yerde "GitHub Team ve GitHub Enterprise planlarındaki müşteriler", başka bir yerde
   "GitHub Enterprise planındaki organizasyonlar" der. Yazı 12 bu koşulu tek cümleyle kesinleştirmez;
-  üretimde plans sayfası, changelog ve gerekirse test organizasyonuyla yeniden bakılır.
+  üretimde plans sayfası, changelog ve gerekirse test organizasyonuyla yeniden bakılır. **Run 6'da kapandı:** 16 Haziran 2025
+  duyurusu özelliği Team planına açıyor; yalnızca Enterprise'ı anan cümle eski kalmış. Yazı 12 "Team ya da Enterprise" yazdı ve
+  eski cümleyi metinde adlandırdı.
 - **Tutarsızlık değil, sürüm farkı:** Pro Git `master`'ı varsayılan dal ve `pull`'u `fetch` + `merge`
   diye anlatır; güncel başvuru kılavuzu varsayılan dalı ayara bağlar (Git 3.0'da `main`) ve `pull`'da
   `--ff-only`'yi varsayılan yapar. Yazılarda kılavuz esas alınır, fark adlandırılır (`SOZLESME.md`
@@ -413,8 +416,9 @@ Global ve sistem Git yapılandırması devre dışı (`GIT_CONFIG_GLOBAL` boş d
 ## 11. Git/GitHub hattının açık araştırma borçları
 
 - **Üretimde açılacak sayfalar:** GitHub Docs "GitHub credential types reference" (token biçimleri ve
-  ömürleri; yazı 13), "Managing bots and service accounts with two-factor authentication" (11),
-  "Converting branch protections to rulesets" (12), "Securely using pull_request_target" ve
+  ömürleri; yazı 13; run 6'da okundu, `artifacts/guvenlik-run6/src/ayrilma-ve-2fa/`), "Managing bots and service accounts with
+  two-factor authentication" (11; run 6'da açıldı), "Converting branch protections to rulesets" (12; run 6'da açıldı),
+  "Securely using pull_request_target" ve
   `GITHUB_TOKEN` varsayılan yetkileri (13), SAML SSO sayfası (yalnızca Enterprise Cloud belgesi; 11'de
   plan notu olarak). "Changing the default branch" run 3'te açıldı ve 5'te kullanıldı (§15).
 - **Run 3'ün tarihli ve sürüme bağlı iddiaları (bakım kalemi):** Git 3.0'ın üç varsayılanı (yeni
@@ -454,17 +458,27 @@ Global ve sistem Git yapılandırması devre dışı (`GIT_CONFIG_GLOBAL` boş d
   `versionsort.suffix` davranışı, ileti metinleri ("already exists", "would clobber existing tag", "stale info") Git
   2.55.0.windows.5 çıktısı. Değişmez sürümün kapatılınca önceki Release'lere etkisi yalnızca changelog'da; GitHub Docs'a
   girerse yazı 10'un kutusundaki geri dönüş cümlesi kesinleştirilir.
+- **Run 6'nın tarihli ve sürüme bağlı iddiaları (bakım kalemi):** altı depo rolü ve Moderate'in tablodaki yeri; temel yetkinin
+  kapsamı ve iç depo istisnası; davetin yedi günü; dış katkıcı davetini owner'la sınırlamanın yalnızca Enterprise Cloud'da olması;
+  üyeyi dış katkıcıya çevirmenin eski takım erişimini koruması; 2FA zorunluluğunda üyenin tutulup dış katkıcının çıkarılması, üç
+  aylık geri verme süresi ve SMS'in güvensiz sayılması; denetim kaydının 180 günü ve olay adları; deploy anahtarının süresizliği.
+  Ruleset tarafında: üç bypass modu ve `exempt`in kayıt bırakmaması; `*`'ın `/`'ü geçmemesi; yeni ruleset'te silme ve zorla push
+  kurallarının seçili gelmesi, arayüzde Disabled, dönüştürmede Active başlaması; organizasyon düzeyinin Team ve Enterprise planı;
+  Evaluate'in yalnızca Enterprise'da olması; rule suites ucunun en çok bir ayı; Copilot onayının ayar açıksa zorunlu onaya
+  sayılması. `gh` tarafında JSON alanları ve `-X GET` gereği (gh 2.103.0). Git tarafında `update` kancasının ileti biçimi
+  ("[remote rejected] … (hook declined)") Git 2.55.0.windows.5 çıktısı. Bu iddiaların hiçbiri canlı bir organizasyonda denenmedi.
 - **Tarihli iddialar:** Git 3.0'ın yayım zamanı ve varsayılan dal değişikliği; GitHub ruleset ve
   birleştirme kuyruğu plan koşulları; 2FA zorunluluğunun üye/dış katkıcı davranışı (son yıllarda
   değişti); immutable releases'ın kapsamı. Her biri yazıldığı run'da yeniden doğrulanır ve "Ekim
   2026 itibarıyla" gibi tarihlenir.
-- **OWASP Top 10 CI/CD Security Risks'in yayın tarihi ve sürümü:** proje sayfasında yok; projenin
-  GitHub deposundan doğrulanacak.
+- **OWASP Top 10 CI/CD Security Risks'in yayın tarihi ve sürümü (kapandı):** v1.0, Ekim 2022; bilgi `owasp.github.io`
+  sayfasında, yeni proje sayfasında yok (run 5 ve 6).
 - **PR iş akışının tarihi:** fork + PR modelinin GitHub'daki evrimi için birincil kaynak (GitHub
   blog arşivi) bulunmadı; yazı 9 yalnızca 2008 lansmanını kullanır, evrim cümlesi kaynak bulunursa
   girer.
-- **SLSA source track:** dal koruması ve inceleme için kaynak bütünlüğü düzeyleri; durumu (taslak /
-  nihai) yazı 12 ve 22 için doğrulanacak.
+- **SLSA source track (kapandı):** v1.2 ile birlikte 24 Kasım 2025'te onaylandı. Yazı 12 yalnızca etiket maddesini ve bir tehdit
+  örneğini kullandı; kaynak seviyeleri (L1–L4) 22'nin konusu. Bir ruleset'i açmanın tek başına bir SLSA seviyesi kazandırdığı
+  yazılmaz: L2 kaynak köken kaydı ister.
 
 ## 12. Yazı 3 — kanıt (Tehdit modelleme)
 
@@ -809,3 +823,194 @@ dışı. Betikler ve çıktılar `artifacts/guvenlik-run5/` altında (gitignore;
 | 10: hotfix | `d4919e6` (cherry-pick -x `7d8f549`), `5064c40` (1.4.1); `git cherry` `-` / `+`; ata 0 | aynı |
 | 10: Teşhis ("en son etiket") | varsayılan sıralama `v1.4.0-rc.2`; `versionsort.suffix=-rc` ile `v1.4.0`; `v1.5.0-rc.1` eklenince ikisi de aday | `teshis10.sh`, `teshis10.txt` |
 | Node ile `.ts` testi | Node 24.22.1'de uyarısız; `grep -m1` ile boru erken kapanınca Node çıkışı 7 olabildi, `sed -n '/…/p'` ile kararlı 1 | oturum içi |
+
+## 25. Run 6 kaynak kanalları ve tuzaklar (2026-12-23)
+
+Bütün erişimler 2026-12-23. Ham metinler `artifacts/guvenlik-run6/src/` altında (gitignore; yalnızca bu makinede, kalıcı
+değil); gruplar: `erisim-modeli`, `ayrilma-ve-2fa`, `ruleset-semantigi`, `denetim-kaydi`, `standartlar`, `changelog-taramasi`,
+`gh-ve-git-sunucu`, `seri-tutarliligi`. Kaynak doğrulaması sekiz paralel okuyucuyla yapıldı (719 kayıtlı iddia); yazılara giren
+her iddia ana oturumda kaydedilen metinde grep'le yeniden eşleştirildi. Gerçek bir organizasyona, depoya ya da ayar ekranına
+bakılmadı; `gh` komutlarının biçimi belgedeki alan adlarıyla kurulan yerel bir sahte API'ye karşı denendi (17 komut).
+
+- **Kanal:** GitHub Docs gövdesi yine `https://docs.github.com/api/article/body?pathname=/en/<yol>`; Enterprise Cloud sürümü
+  için `/en/enterprise-cloud@latest/<yol>`. "Who can use this feature?" kutusu yalnızca işlenmiş HTML'de. Bu makinede `curl`
+  `--ssl-no-revoke` ister; Git Bash'te yol argümanları için `MSYS_NO_PATHCONV=1`.
+- **Taşınan adresler:** GitHub changelog'u `github.blog`'dan `blog.github.com`'a geçti (eski adresler yönleniyor; 9 ve 10'un
+  künyelerindeki bağlantılar çalışıyor). OWASP Top 10:2025 sayfaları `top10.owasp.org/2025/…` altında (eski
+  `owasp.org/Top10/2025/…` yönleniyor; içerik 2025-12-24'ten beri aynı). OWASP CI/CD Top 10'un sürüm bilgisi (v1.0, 2022) yeni
+  proje sayfasında yok, `owasp.github.io` sayfasında var.
+- **Sürümler:** Git 2.98.0 (2026-12-21; 2.56'dan atladı, Git 3.0 öncesinin son sürümlerinden biri diye anlatılıyor);
+  `githooks` sayfası "last updated in 2.98.0". Yerelde Git 2.55.0.windows.5, gh 2.103.0 (güncel 2.108; 2026-12-16'dan beri yeni
+  girişlerde süreli token varsayılan), Node.js 24.22.1. GHES 3.23 (2026-12-15). SLSA v1.2 "Approved" (2025-11-24). ASVS 5.0.0
+  hâlâ son kararlı sürüm. SSDF v1.1 yürürlükte; v1.2 17 Aralık 2025'ten beri ilk taslakta. OpenSSF Scorecard v5.7.0
+  (2026-11-19), OSPS Baseline v2026.08.28.
+- **Ekim 2026'dan sonra değişenler (yazılara giren ya da sonraki yazıları ilgilendiren):** Moderate depo rolü (duyuru 28 Ekim,
+  kullanılabilir 12 Kasım); Copilot onayının ayar açıksa zorunlu onaya sayılması (1 Eylül önizleme, 28 Ekim genel kullanım; kapalı
+  gelir); klasik dal koruması kurallarının ruleset'e toplu dönüştürülmesi (20 Ekim; tek tek dönüştürme 11 Ağustos); push'u iten
+  hesabın ayrıca kaydedilmesi (push attribution, 12 Ekim, sınırlı önizleme); SHA-256 depolar (3 Aralık, önizleme);
+  `pull_request_target`'ın bazı herkese açık depolarda varsayılan olarak engellenmesi (2 Aralık); GitHub App'lerin Actions OIDC
+  token'ını kimlik bilgisi kabul etmesi (18 Aralık, önizleme); yeni App ve OAuth uygulamalarında süreli kullanıcı token'ı (5 Ocak
+  2027'den itibaren); organizasyon başına kullanıcı sınırı (5 Ocak 2027). Son beşi 13'ün başlangıç malzemesi.
+
+### Kaynak içi tutarsızlıklar (GitHub Docs, Aralık 2026)
+
+- **Organizasyon düzeyi ruleset'in planı:** "About rulesets" bir cümlede yalnızca Enterprise'ı anıyor; aynı sayfanın başı,
+  "Creating rulesets for repositories in your organization" ve 16 Haziran 2025 duyurusu Team ile Enterprise diyor. Yazı 12 ikinciyi
+  esas aldı ve tutarsızlığı metinde adlandırdı; §10'daki açık soru bu duyuruyla kapandı.
+- **Bypass aktörleri:** arayüz sayfası tek kullanıcıyı, deploy anahtarını ve Exempt modunu anmıyor, REST üçünü de listeliyor
+  (tek kullanıcı 7 Mayıs 2026 duyurusuyla geldi). Deploy anahtarının modu GraphQL'de "yalnızca ALWAYS", REST'te `exempt` için
+  sessiz.
+- **Örüntü örneği:** belge `*release*` örneğini, `*`'ın `/`'ü geçmediği kuralıyla aynı sayfada veriyor; bu örnek `release/1.4`'ü
+  kapsamaz.
+- **Ruleset'i kim görür:** "About rulesets" okuma erişimi olan herkes der; rol tablosu Moderate için hayır diyor. Yazı 12
+  "depoyu okuyan" ifadesini kullandı.
+- **Yönetici ve zorla push:** klasik kural sayfası zorla push ayarını "yöneticiler dahil herkes" diye anlatıyor, aynı bölümün
+  genel cümlesi kısıtların yöneticiye varsayılan olarak uygulanmadığını yazıyor. Yazı 12 bunu parantez içinde söyledi. Klasik
+  kuralda PR şartının ve zorla push'un ayrı izin listeleri de var; "klasikte liste yok" yazılmaz.
+- **Rule Insights'ı kim görür:** yalnızca Enterprise Cloud belgesinin kutusunda yazılı (Admin ya da "edit repository rules" izni).
+- **Bypass denetçiye görünmez:** "About rulesets" denetçiye yönetici yetkisi olmadan inceleme sözü veriyor; REST bypass listesini
+  ruleset'e yazamayana göstermiyor. `gh ruleset view` alan hiç gelmediğinde de "cannot be bypassed" yazıyor.
+- **Copilot onayı:** "Approving a pull request with required reviews" (son değişiklik 21 Temmuz 2026) Copilot onaylarının
+  sayılmadığını yazıyor; "Configuring code review by GitHub Copilot" ile 1 Eylül (önizleme) ve 28 Ekim 2026 (genel kullanım)
+  duyuruları ayar açıksa sayıldığını yazıyor. Yenisi esas alındı; yazı 12 başlangıç olarak 1 Eylül'ü verir. Kişiye
+  bağlanmamış Copilot PR'larında bir onay daha istenir: ruleset'te varsayılan açık, klasik korumada her zaman (önizleme).
+- **Hazır organizasyon rollerinin planı:** bir sayfa yalnızca Enterprise Cloud'u, öteki Free ve Team'i de sayıyor; yazı 11
+  tutarsızlığı metinde adlandırdı ve okuru organizasyon ayarındaki "Organization roles" bölümüne gönderdi.
+- **Moderate:** sıralamada Triage ile Write arasında, ama tabloda Triage'a açık on satır ona kapalı görünüyor. Yazı 11 bunu
+  "üstteki rol, alttakinin bütün yetkilerini içermek zorunda değil" diye adlandırdı.
+- **Dış katkıcıya çevirme:** arayüz sayfası doğrudan ve eski takımlardan gelen erişimin sürdüğünü yazıyor; REST sayfası eski
+  ifadeyi taşıyor (arayüz sayfasındaki cümle 2025-03-04'te değişmiş). Yazı 11 arayüz sayfasını esas aldı.
+- **Denetim kaydını kim okur:** denetim kaydı sayfası yalnızca owner diyor; Enterprise Cloud'un özel organizasyon rollerinde
+  "View organization audit log" izni var. Yazılar "owner" yazdı.
+- **Evaluate'in planı:** REST belgesi "yalnızca GitHub Enterprise" diyor ve "About rulesets"in Free/Team görünümü yalnızca Active ile
+  Disabled'ı sayıyor; iki görev sayfası Evaluate'i koşul anmadan anıyor. Yazı 12 REST belgesini kaynak gösterip "yalnızca
+  Enterprise'da" dedi.
+- **Organizasyon ruleset'ini kim düzenler:** "Creating rulesets for repositories in your organization" yalnızca owner diyor; Enterprise
+  Cloud'un "Permissions of custom organization roles" sayfası bu izni özel bir organizasyon rolüne de veriyor. Yazı 12 ikisini de söyledi.
+- **2FA zorunluluğu ve üyeler:** zorunluluk ve hazırlık sayfaları ile 8 Kasım 2024 duyurusu üyenin çıkarılmadığını söylüyor;
+  aynı kümenin bot sayfası, geri alma sayfası ve iki denetim olayı açıklaması hâlâ çıkarmadan söz ediyor. Yeni metin esas alındı.
+- **`receive.denyNonFastForwards` / `receive.denyDeletes` (Git):** kılavuz "ref" der, kod ikisini de yalnızca `refs/heads/` için
+  uygular; yerelde ikisi de açıkken etiket taşındı ve silindi. Yazı 12 bu ayarlara yaslanmadı, `update` kancasını kullandı.
+- **SLSA v1.2:** gereksinim sayfası güvenilir bir robota kalıcı istisna tanınmasına izin veriyor, tehdit sayfası istisnaların
+  kaldırılmasını istiyor. Yazı 12 tehdit örneğini tehdit olarak, etiket maddesini gereksinim olarak aktardı.
+
+### Belgelerde cevabı bulunmayanlar (yazılarda iddia edilmedi)
+
+Yeni bir organizasyonun başlangıçtaki temel yetkisi; depoyu oluşturan üyenin o depoda Admin olduğu; Moderate rolünün plan koşulu;
+ruleset bypass'ının denetim kaydındaki olay adı; `exempt` push'unun Rule Insights'ta satır bırakıp bırakmadığı; Rule Insights ve
+Activity görünümünün saklama süresi; rule suites ucunu hangi rolün çağırabildiği; klasik kural dönüştürülünce yönetici
+muafiyetinin ne olduğu; zorla push engelinin bir etiketi ileri taşımayı durdurup durdurmadığı; PR kuralının yeni bir dal
+oluşturulurken ne yaptığı; `release/**` biçiminin nasıl eşleştiği (belge yalnızca `/**/*` biçimini örnekliyor); GitHub'ın bir kuralı
+değerlendiremediğinde ne yaptığı; GraphQL `permissionSources` için gereken rol. `gh` komutlarından hiçbiri canlı bir
+organizasyona karşı çalıştırılmadı.
+
+## 26. Yazı 11 — kanıt (Organizasyonda erişim)
+
+| İddia | Kaynak ve bölüm | Not |
+|---|---|---|
+| Depo rolleri en az erişimden en çoğa Read, Triage, Moderate, Write, Maintain, Admin; okuma/klon/çatal Read; push, PR birleştirme, sayılan onay, kod sahibi, Release, Actions sırları Write; birleştirme yöntemleri Maintain; erişim verme, dal koruması, ruleset, deploy anahtarı, görünürlük, silme Admin | GitHub Docs "Repository roles for an organization" (tablo) | Yazı yalnızca dört eşiği kurdu |
+| Moderate: issue ve tartışmaları koda yazmadan yönetmek | GitHub Changelog 2026-10-28; aynı tablo | 12 Kasım 2026'da kullanılabilir; tabloda Triage'a açık on satır ona kapalı (§25) |
+| Herkese açık, özel, iç depo; iç depo Enterprise Cloud'da ve orada yeni depoların varsayılanı | "About repositories" (Enterprise Cloud sürümü) | |
+| Temel yetki organizasyonun bütün üyelerine ve bütün depolarına uygulanır; depoda verilen daha yüksek erişim geçersiz kılar; değişiklik mevcut üyeleri de etkiler; çatalların yetkisi kendiliğinden güncellenmez; iç depo en az okuma kalır | "Setting base permissions for an organization" | |
+| `role_name` depo, takım, organizasyon ve kurumsal hesap kaynaklarından sonraki en yüksek rol; organizasyondan gelen izin depodan gelenden ayırt edilemez; temel yetkinin altında rol isteği hatayla döner | REST "Collaborators" | "Etkin rol" bizim adlandırmamız |
+| Erişimin kaynaklarını tek tek döndüren alan `permissionSources` | GraphQL "Users", `RepositoryCollaboratorEdge` | Sorgu çalıştırılmadı |
+| Hazır organizasyon rolleri; "All-repository …" rolleri bugünkü ve sonradan açılacak depolar için | "Permissions of predefined organization roles"; "Using organization roles"; GitHub Changelog 2024-07-10 | Plan koşulu iki sayfada farklı; metinde adlandırıldı |
+| Özel depo rolünde daha düşük kaynağın eklediği yetkiler en yüksek rolün yanında kalır | "About custom repository roles" (Enterprise Cloud) | `role_name` yalnızca en yükseği gösterir |
+| Alt takım üst takımın rolünü alır; miras alınan yetki üst takımda düşürülür; üst takıma her alt üye için güvenli yetki | "About organization teams"; "Managing team access to an organization repository" | |
+| Bir deponun takımlarını listeleyen uç nokta yalnızca çağıranın görebildiği takımları döndürür; gizli takımı üyeleri ve owner'lar görür | REST "Repositories"; "About organization teams" | Kutudaki "owner çalıştırmalı" notu |
+| "Mixed roles" uyarısı | "Managing teams and people with access to your repository" | |
+| Davet yedi günde düşer | "Inviting users to join your organization" | |
+| Dış katkıcı üye değildir, temel yetki uygulanmaz, takıma alınamaz; varsayılan olarak Admin davet eder; sınırlama yalnızca Enterprise Cloud | "Adding outside collaborators to repositories in your organization" | |
+| Üye dış katkıcıya çevrilince takımlardan çıkar, doğrudan ve eski takımlardan gelen depo erişimi kalır; gözden geçirme önerilir | "Converting an organization member to an outside collaborator" | Teşhis 1'in dayanağı; REST sayfası eski ifadeyi taşıyor (§25) |
+| Dış katkıcı bütün depolardan tek adımda çıkarılır; özel deponun çatalı silinir, yerel klon kalır | "Removing an outside collaborator from an organization repository" | |
+| Deploy anahtarı tek depoya bağlıdır, süresizdir; ekleyen çıkarılsa da etkin kalır; Admin yönetir; yazma izinlisi Admin erişimli bir üyenin yaptığı işlemleri yapabilir | "Managing deploy keys"; REST "Deploy keys"; rol tablosu | Anahtarı oluşturan kişisel token silinirse anahtar da silinir (REST "Deploy keys"); yazıda yok, 13'te kullanılabilir |
+| Yazma yetkisi olan herkes deponun sırlarına okuma erişimine sahiptir | Actions "Secure use reference" | Taşeron ayrılınca depo sırlarını değiştirmek bizim çıkarımımız |
+| Owner deploy anahtarlarını organizasyonda kapatabilir; var olanlar da durur | "Restricting deploy keys in your organization" (Enterprise Cloud) | |
+| Tek owner'a ulaşılamazsa projeler erişilmez kalabilir; en az iki owner; owner kendi rolünü değiştiremez | "Maintaining ownership continuity for your organization" | |
+| 2FA zorunluluğu: üye üyelikte kalır, erişemez; dış katkıcı (bot dahil) çıkarılır; üç ay içinde geri verilebilir; güvenli yöntem seçeneğinde SMS'i kayıtlı duran da dışarıda; en az bir hafta önce duyuru | "Requiring two-factor authentication in your organization"; "Preparing to require two-factor authentication in your organization" | Teşhis 2'nin dayanağı; eski ifadeyi taşıyan sayfalar §25'te |
+| Denetim kaydı olay adları (`org.update_default_repository_permission`, `org.remove_outside_collaborator`, `org.add_outside_collaborator`, `repo.add_member`, `public_key.create`) | "Audit log events for your organization" | |
+| Denetim kaydı son 180 gün | "Reviewing the audit log for your organization" | |
+| En az yetki ilkesinin ihlali | Top 10:2025 A01 | |
+| Fazla yetkili, eskimiş ve dış kimlikler; bütün kullanıcılara temel yetki vermekten kaçınma; verilen ile kullanılan yetkinin karşılaştırılması; mümkünse son tarih | OWASP CI/CD Top 10, CICD-SEC-2 (lab projesi, v1.0, 2022) | |
+| Kodun her biçimi en az yetkiye göre, yalnızca yetkili kişi, araç ve servise açık saklanır | NIST SP 800-218 v1.1, PS.1.1 | Doğrulanabilir özellikteki ölçüt bizim |
+| Temel yetkinin kaldırılması; owner en çok üç; altı ay etkinliği olmayan üye eskimiş | OpenSSF "Source Code Management Platform Configuration Best Practices" | Owner kuralının başlığı "üçten az", gövdesi "en çok üç"; metinde adlandırıldı |
+
+## 27. Yazı 12 — kanıt (Ruleset, dal koruması ve bypass)
+
+| İddia | Kaynak ve bölüm | Not |
+|---|---|---|
+| Ruleset'ler arasında öncelik yok; aynı dalı hedefleyen kurallar toplanır, aynı kuralın en kısıtlayıcı hâli uygulanır; klasik koruma da katılır; örnek: imza + üç onay ile doğrusal geçmiş + iki onay | GitHub Docs "About rulesets" | |
+| Bir dala tek klasik kural, birden çok ruleset uygulanır; okuma erişimi olan etkin ruleset'leri görür | aynı sayfa | Moderate çelişkisi §25 |
+| Klasik korumanın kısıtları varsayılan olarak Admin'e uygulanmaz; "Do not allow bypassing the above settings"; PR şartının ve zorla push'un kendi izin listeleri | "About protected branches"; "Managing a branch protection rule" | Zorla push'taki tutarsızlık metinde adlandırıldı |
+| Bypass rollere, takımlara ve uygulamalara verilir; yalnızca PR'da seçeneği PR'ı ve denetim izini zorunlu kılar | "Creating rulesets for a repository" | Yazının mod tablosu |
+| `bypass_mode`: `always`, `pull_request`, `exempt`; `exempt`te kural çalışmaz ve bypass denetim kaydı oluşmaz; `bypass_actors` yalnızca ruleset'e yazabilene döner | REST "Rules" | Teşhis 2'nin dayanağı; `DeployKey` türünde `actor_id` boş bırakılır: iznin bütün yazabilen anahtarlara açıldığı bizim çıkarımımız |
+| Exempt uygulamayı sessizce atlar; güvenilen, yüksek hacimli otomasyon için | GitHub Changelog 2025-09-10 | |
+| Örüntüler `fnmatch`, `FNM_PATHNAME`; `*` `/`'ü geçmez; `**/*` her derinlik | "Creating rulesets for a repository" | Teşhis 1; `for-each-ref` ile yerelde aynı üç sonuç |
+| PR kuralı PR'ın açılmasını ister, onay ayrı; silme kısıtı ve zorla push engeli varsayılan seçili; doğrusal geçmiş squash ya da rebase ister; ruleset ile depo ayarı uyuşmazsa birleştirme engellenir; imza kuralı bot'ları da kapsar ve imzasız commit squash'ı bile durdurabilir | "Available rules for rulesets" | "Restrict updates" için varsayılan notu yok |
+| Arayüzden yapılan squash birleştirmesini GitHub kendi anahtarıyla imzalar | "About commit signature verification" | |
+| Zorla push engeli varken bypass izni olmayan owner da Admin de varsayılan dalı değiştiremez | "Available rules for rulesets" | |
+| Copilot'un onayı, ayar açıksa zorunlu onaya sayılır; ayar kapalı gelir | "Configuring code review by GitHub Copilot"; GitHub Changelog 2026-09-01 (önizleme) ve 2026-10-28 (genel kullanım) | Eski sayfa çelişiyor (§25) |
+| `rules/branches/{dal}` dal yokken de yanıt verir, yalnızca etkin kuralları döndürür | REST "Rules" | Klasik korumanın dışarıda kalması şemadan çıkarım |
+| Rule suites: varsayılan son gün, en çok bir ay; klasik koruma da kural kaynağı olarak görünebilir | REST "Rule suites" | |
+| Activity görünümü push, zorla push ve dal silmeyi, yapanı ve zamanı gösterir; okuma erişimi yeter | "Using the activity view to see changes to a repository" | Etiketten söz etmiyor |
+| Denetim kaydı 180 gün, açılışta üç aylık görünüm, owner okur, API'si yalnızca Enterprise Cloud'da; `repository_ruleset.create/update/destroy`; klasik kuralın değişiklikleri `protected_branch.*`; `protected_branch.policy_override` | "Reviewing the audit log for your organization"; "Audit log events for your organization" | Ruleset bypass'ının olay adı belgede yok |
+| Dönüştürülen ruleset Active, arayüzde yeni kurulan Disabled başlar; klasik kural durdukça ikisi de geçerli; Evaluate REST'e göre yalnızca Enterprise | "Converting branch protections to rulesets"; "Creating rulesets for a repository" | Yönetici muafiyetinin nasıl taşındığı yazmıyor |
+| Organizasyon düzeyi ruleset'i owner düzenler, depo kuralı onu gevşetemez; Team ve Enterprise planı; Enterprise Cloud'da izin özel organizasyon rolüne de verilir | "Creating rulesets for repositories in your organization"; "Permissions of custom organization roles"; GitHub Changelog 2025-06-16 | Plan tutarsızlığı metinde adlandırıldı |
+| `do_not_enforce_on_create` | REST "Rules" | |
+| Kural değişikliği webhook'ları: `repository_ruleset`, `branch_protection_rule` | "Webhook events and payloads" | |
+| Etiket oluşturma kısıtı ad örüntüsüne bakar; her iş akışı çalıştırması olayın commit'indeki dosyayı kullanır, etiket push'unda bu etiketlenen commit'tir | "Available rules for rulesets"; Actions "Workflows"; "Events that trigger workflows" (`push`) | Bu yüzden "commit korunan dalda mı" sorusu aynı iş akışına değil dağıtımı onaylayana bırakıldı |
+| Dolaylı birleştirme | "Pull request merges" | |
+| `update` kancası her ref için bir kez çağrılır, çıkış değeri ref'i belirler | Git `githooks` (son güncelleme 2.98.0) | GitHub'ın iç mekanizması olduğu iddia edilmedi |
+| Kullanıcı ya da dalların korumadan muaf tutulması; incelenmemiş kod push edebilen hesap dağıtım hattını tetikleyememeli | OWASP CI/CD Top 10, CICD-SEC-1 | |
+| Kayıtların açılması, tek yerde toplanması, uyarı | CICD-SEC-10 | |
+| Tek kişinin gözetimsiz üretime kod taşıyamaması | Top 10:2025 A03 | |
+| Yetkisiz değişikliğin kasıtsız ve kasıtlı türü | NIST SP 800-218 v1.1, PS.1 | |
+| Etiketin taşınmasının ve silinmesinin engellenmesi; korumayı kaldırıp geri açan yönetici | SLSA v1.2 "Source: Requirements for producing source", "Threats & mitigations" | SLSA seviyesi iddia edilmedi |
+
+## 28. Run 6 deneyleri (yazarın çalıştırması; kendi deneyimiz)
+
+Ortam: Git **2.55.0.windows.5**, Git Bash (bash 5.3), Node.js **24.22.1**, TypeScript deponun kendi sürümü; global ve sistem Git
+ayarı devre dışı. Betikler ve çıktılar `artifacts/guvenlik-run6/` altında (gitignore; yalnızca bu makinede).
+
+| Deney | Sonuç | Dosya |
+|---|---|---|
+| Yazı 11'in modeli (`erisim.ts`) | Dokuz hesap; temel yetki kalkınca rolü düşen iki hesap (`destek-a`, `rapor-botu`); çıktı metinle aynı; `tsc --strict` temiz | `blok-cikti/` |
+| Aynı model 6 Kasım girdileriyle | Sekiz hesapta rol, `destek-a` `yok` | konsol |
+| Karar kartının negatif testi | `gelistirici-a` `fatura`'dan çıkınca temel yetki `write` iken `write`, `yok` iken `yok` | konsol |
+| Yazı 12'nin sekiz bash bloğu (temiz klasör, sırayla) | 8/8 çıktı metinle aynı; kimlikler `595fce9`, `191503f`, `38d71ef`, `a69be99`, `956a919`, `ff3666e`, `09795a0` | `blok-cikti/` |
+| Kural dosyası yokken ve varken aynı push | 1 ve 0 | aynı |
+| Üç örüntü `git for-each-ref` ile | `release*` 0, `release/*` 1, `release/**/*` 1 dal | aynı |
+| Etikette yalnızca zorla push ve silme yasağı varken etiketi ileri taşımak | Kabul (`f761009...956a919`, forced update): modelimizin sonucu, GitHub için iddia edilmedi | aynı |
+| Hiçbir korunan dalda olmayan commit'i `v1.5.0` diye etiketlemek (inceleme sırasında, aynı kancayla) | Kabul: ada bakan etiket kuralı commit'i sormuyor | konsol |
+| Bypass modu `always` → `exempt` | Push geçer, kayıt dosyası değişmez | aynı |
+| Kancanın sınır durumları (inceleme sonrası sürüm) | Boş ya da okunamayan kural dosyası reddeder; yalnızca boş satır ya da tanınmayan kural içeren dosya reddedilmez (öğretici kancanın bilinen sınırı); sonunda yeni satır olmayan son kural da okunur; `pull_request` modundaki hesap doğrudan push edemez; `release/**/*` alt düzeyleri yakalar | konsol |
+| Sürüm dalında düzeltme ile sürüm commit'i tek PR'da squash | `git cherry` düzeltmeyi artık `-` ile göstermiyor; bu yüzden politika squash yanında rebase'e yer bırakıyor | konsol |
+| `receive.denyNonFastForwards` ve `receive.denyDeletes` açıkken etiket | Zorla taşındı ve silindi (ayarlar yalnızca `refs/heads/` için) | `src/gh-ve-git-sunucu/` |
+| Reflog süresinin varsayılanları (Git 2.55.0) | Ulaşılabilir girdiler de 30 günde düşüyor (2.50.0–2.56.1 arasında iki varsayılan yer değiştirmiş) | `src/changelog-taramasi/git/` |
+| `gh` denetim komutları (yerel sahte API, gh 2.103.0) | 17/17 çalıştı; `-X GET` olmadan `-f` isteği POST'a çeviriyor | `src/gh-ve-git-sunucu/` |
+
+## 29. Yayımlanmış yazıların bakım borçları (run 6 taraması, 2026-12-23)
+
+Yayımlanmış 1–10'un ürün ve sürüm iddiaları güncel kaynaklarla karşılaştırıldı. Gövdelere dokunulmadı; düzeltme
+`SOZLESME.md` §9'a göre ayrı bir bakım işidir. Satır numaraları 2026-12-23'teki dosyalara göredir.
+
+| Önem | Yazı ve satır | Bugün yazan | Güncel durum ve kaynak |
+|---|---|---|---|
+| Yüksek | 8: 176, 377 (künye 390) | Ulaşılabilir girdiler 90, ulaşılamayanlar 30 günde silinir | Git 2.50.0–2.56.1'de iki varsayılan yer değiştirmiş; ulaşılabilir girdiler de 30 günde düşüyor. 2.98.0 düzeltti ("Highlights from Git 2.98"; yerelde 2.55.0 ile görüldü). Kayıp commit için 30 gün doğru, "90 gün" bu sürümlerde yanlış güvence. §9'a göre revizyon işareti gerekir |
+| Yüksek | 9: 261, 305 | "inceleme bir insanın" kanıtıdır; "zorunlu onay bir insanın baktığını kanıtlar" | 1 Eylül 2026'dan beri (önizleme; 28 Ekim'de genel kullanım) ayar açılırsa Copilot'un onayı da zorunlu onaya sayılıyor (kapalı gelir). Bu depolarda onay insan baktığını kanıtlamaz |
+| Orta | 9: 142 | Testler head'in "base'in o anki ucuyla" birleşmiş hâline karşı koşar | 19 Şubat 2026 duyurusundan beri deneme birleştirmesi yalnızca PR'a push gelince, birleştirme tabanı değişince ya da 12 saatten eskiyse yenileniyor; "son üretilen deneme birleştirmesi" doğru |
+| Orta | 9: 261 | "Require approvals" belirli sayıda onay ister | Kişiye bağlanmamış Copilot PR'ında bir onay daha istenir; klasik korumada kapatılamaz (önizleme) |
+| Orta | 5: 116 (künye 344), 136, 247, 279, 327 | SHA-256 isteğe bağlı; "40 karakterlik" kimlik | GitHub'da SHA-256 depo 3 Aralık 2026'dan beri önizlemede; kimlik 64 karakter |
+| Düşük | 9: 307 | Ruleset'i depoda Admin yönetir | "edit repository rules" izni olan özel rol de yönetir (Enterprise Cloud) |
+| Düşük | 9: 317 | Muafiyetle birleştirme sinyali | Rule Insights panosu bu sinyali doğrudan veriyor (25 Ağustos 2026) |
+| Düşük | 9: 341 | GHES 3.22 künyesi | GHES 3.23 (15 Aralık 2026) |
+| Düşük | 10: 264 | Hareketli action etiketi (`v1`) riski | Actions kilit dosyası (28 Ekim 2026) etiketi commit'e sabitliyor; önlem olarak eklenebilir |
+| Düşük | 9: 326, 10: 300 | `github.blog` bağlantıları | `blog.github.com`'a yönleniyor; çalışıyor |
+| Düşük | 8: 245 | `--force-if-includes` | Uzak izleme günlüğü boşken yanlış davranabilen bir hata 2.98.0'da düzeltildi |
+| Düşük | 6 | `clone` ve `fetch` anlatımı | 19 Ekim 2026'dan beri kimliksiz HTTPS işlemi geçici olarak kimlik isteyebiliyor |
+| Düşük | 6, 7, 8, 9, 10 | Blok başlıkları "macOS … kabuğu" der | zsh'de `PIPESTATUS` yok (`pipestatus` var); `PIPESTATUS` kullanan bloklar macOS'ta önce `bash` ister |
+| Metin içi | 3, 5, 6, 9 | "Kanıt, kapsadığı kadar konuşur" cümlesi Top 10 yazısına atfediliyor | Cümle ilk kez hata yolu yazısında (2) geçiyor; 1'de yakın bir ifade var. §3 göndermenin grep'le doğrulanmasını ister |
+
+Değişmeden doğru kalanlar: 10: 213 (değişmez sürümün plan koşulu yazmıyor), 8: 271 ve 9: 303 (korunan dal ve ortam plan
+koşulları), 5: 281 (`actions/checkout` v7.0.1 hâlâ son sürüm). "Ekim 2026 itibarıyla" tarihli satırlar: 1: 110; 2: 181; 5: 116,
+138; 7: 330; 8: 271; 9: 232, 303, 307; 10: 213.

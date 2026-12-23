@@ -202,6 +202,46 @@
       "path": "content/series-guvenlik/articles/collaboration-and-delivery/surum-ve-dagitim-etiket-github-release.md",
       "relatedArticleIds": [],
       "classificationBatch": 4
+    },
+    {
+      "articleId": "article_08956efb-a52d-4328-8849-efbde296632e",
+      "title": "Organizasyonda Erişim: Roller, Takımlar ve En Az Yetki",
+      "slug": "organizasyonda-erisim-roller-takimlar-en-az-yetki",
+      "category": "organization-governance",
+      "level": "advanced",
+      "readingOrder": 11,
+      "summary": "Bir sürüm etiketini kimin taşıyabileceği sorusundan başlar: ekip beş hesap bekliyor, depoya dokuz hesap yazabiliyor. Bir hesabın depodaki etkin rolünün beş kaynağını (owner, temel yetki, takım, doğrudan erişim, organizasyon rolü) ayırır, ilk dördünü küçük bir modelle hesaplar; temel yetkinin, kimsenin karar vermediği bir depoda hem varsayılan hem taban olduğunu gösterir. Yanlış yetki, yeni üye ve ayrılan taşeron vakalarını kanıttan karara işler; dış katkıcının, deploy anahtarının ve klonun üyelikten bağımsız yollarını ayırır; sahiplik sürekliliğini ve 2FA zorunluluğunun kimi üyelikte tutup kimi çıkardığını değişiklikten önce söyler.",
+      "tags": [
+        "github",
+        "erisim",
+        "en-az-yetki",
+        "takim",
+        "2fa"
+      ],
+      "contentHash": "sha256:075b0975750a4397aeb4d16d347f52f39cac005539eb339a784d6c0c2a342be9",
+      "path": "content/series-guvenlik/articles/organization-governance/organizasyonda-erisim-roller-takimlar-en-az-yetki.md",
+      "relatedArticleIds": [],
+      "classificationBatch": 5
+    },
+    {
+      "articleId": "article_ccb3df5e-6de7-499a-a508-804b9719a1f4",
+      "title": "Kuralı Platforma Yazmak: Ruleset, Dal Koruması ve Bypass",
+      "slug": "kurali-platforma-yazmak-ruleset-dal-korumasi-bypass",
+      "category": "organization-governance",
+      "level": "advanced",
+      "readingOrder": 12,
+      "summary": "Bir yöneticinin yanlışlıkla main'e gönderdiği, hiçbir onaydan geçmeyen commit'ten başlar. Kuralı küçük bir kancayla yeniden kurup reddin nerede verildiğini, aynı dala denk gelen ruleset'lerin nasıl toplandığını ve bypass'ın neden kurala değil ruleset'e yazıldığını gösterir. Bir hedef örüntüsünün hangi dalı gerçekten yakaladığını, tek başına yarım kalan kuralları ve bypass modlarının geride ne bıraktığını deneyle okur; acil düzeltmenin bypass'sız yolunu, kural değişikliğinin izini ve dört ruleset'lik bir politikayı kurar.",
+      "tags": [
+        "github",
+        "ruleset",
+        "dal-korumasi",
+        "bypass",
+        "denetim-kaydi"
+      ],
+      "contentHash": "sha256:47731d583bb507b4c720e52b57c5da4f8d56e065e8f522377dde03acd1fc72a1",
+      "path": "content/series-guvenlik/articles/organization-governance/kurali-platforma-yazmak-ruleset-dal-korumasi-bypass.md",
+      "relatedArticleIds": [],
+      "classificationBatch": 5
     }
   ]
 }

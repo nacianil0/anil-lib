@@ -4,23 +4,23 @@
 > defterler `YOL-HARITASI.md`'de, kaynak kanıtı `ARASTIRMA.md`'de. Yeni oturum sırasıyla okur:
 > SOZLESME → bu dosya → YOL-HARITASI'nın sıradaki yazıları. Trigger: `docs/seri-guvenlik/TRIGGER.md`.
 
-Son güncelleme: 2026-10-26 · Durum: **Run 5 tamamlandı (yazı 9–10 yayında, kohort 4; "GitHub'da Ekip Akışı ve Teslim"
-fazı kapandı).** Sıradaki run yazı 11–12'yi üretir ve "Organizasyonu Yönetmek" fazını açar.
+Son güncelleme: 2026-12-23 · Durum: **Run 6 tamamlandı (yazı 11–12 yayında, kohort 5; "Organizasyonu Yönetmek" fazı açıldı).**
+Sıradaki run yazı 13–14'ü üretir: 13 bu fazı kapatır, 14 uygulama güvenliği eksenini kimlikle açar.
 
 ## Cursor ve güvenli başlangıç
 
 | Alan | Değer |
 |---|---|
-| Yayımlanan | 10 / 25 planlı (tavan 25; `SOZLESME.md` §1) |
-| Yayımlanan son yazı | 10 — `surum-ve-dagitim-etiket-github-release` |
-| Son kohort | `classification_batch: 4` (run 5) |
-| Sıradaki güvenli başlangıç | Yazı 11 ve 12 (`BATCH=2+1`), `reading_order` 11–12, faz-05, kategori `organization-governance` (bu kategoride ilk yazılar; klasör `content/series-guvenlik/articles/organization-governance/` henüz yok) |
-| Sıradaki kohort | `classification_batch: 5` |
-| Kalan | 15 yazı; `BATCH=2+1` ile 8 run, sonuncusu yalnızca yazı 25 |
-| TRIGGER kipi | Üretim (bakım kipi değil) |
+| Yayımlanan | 12 / 25 planlı (tavan 25; `SOZLESME.md` §1) |
+| Yayımlanan son yazı | 12 — `kurali-platforma-yazmak-ruleset-dal-korumasi-bypass` |
+| Son kohort | `classification_batch: 5` (run 6) |
+| Sıradaki güvenli başlangıç | Yazı 13 ve 14 (`BATCH=2+1`), `reading_order` 13–14; 13 faz-05 ve kategori `organization-governance`, 14 faz-06 ve kategori `identity-and-access` (klasör `content/series-guvenlik/articles/identity-and-access/` henüz yok) |
+| Sıradaki kohort | `classification_batch: 6` |
+| Kalan | 13 yazı; `BATCH=2+1` ile 7 run, sonuncusu yalnızca yazı 25 |
+| TRIGGER kipi | Üretim (bakım kipi değil); yayımlanmış yazılar için iki yüksek öncelikli bakım borcu var (`ARASTIRMA.md` §29) |
 | Rotalar | `/guvenlik` (dinamik, oturum ister), `/guvenlik/[slug]` (`dynamicParams = false`) |
 | İçerik | `content/series-guvenlik/{catalog.json, roadmap.json, articles/<kategori>/<slug>.md, assets/<slug>/*.svg}` |
-| Araçlar | `check-series-content.cjs --series=guvenlik`, `check-series-svg.cjs content/series-guvenlik/assets`, `sync-series-hashes.cjs --series=guvenlik [--write]`, `entegre-batch.cjs --series=guvenlik [--write]` |
+| Araçlar | `check-series-content.cjs --series=guvenlik`, `check-series-svg.cjs content/series-guvenlik/assets` (argümansız yalnızca AI serisini tarar), `sync-series-hashes.cjs --series=guvenlik [--write]`, `entegre-batch.cjs --series=guvenlik [--write]` |
 
 ## Yayımlanmış yazılar
 
@@ -36,131 +36,124 @@ fazı kapandı).** Sıradaki run yazı 11–12'yi üretir ve "Organizasyonu Yön
 | 8 | Kod Kaybetmeden Geri Almak: Hangi Komut Neyi Değiştirir? | `kod-kaybetmeden-geri-almak` | `article_af8ce546-7282-45b8-bba1-6fcc3aa02614` | `69261fdebc22` | `zorla-push-kira.svg` |
 | 9 | GitHub'da Ekip Akışı: Push, PR, Merge ve Dağıtım Ayrı Kararlardır | `github-ekip-akisi-push-pr-merge-dagitim` | `article_062b627c-e52d-4b82-aa77-8ceca20616ae` | `73d357afbf76` | `iki-taraf-bes-karar.svg`, `yesil-kontrol-baska-birlesim.svg` |
 | 10 | Sürüm ve Dağıtım: Etiket, GitHub Release ve Geri Dönüş Yolu | `surum-ve-dagitim-etiket-github-release` | `article_2bb514ae-50bc-4555-b83e-0855a87cf1ed` | `1d48fdd1b8a1` | `tasinan-etiket-iki-surum.svg`, `surum-dali-hotfix.svg` |
+| 11 | Organizasyonda Erişim: Roller, Takımlar ve En Az Yetki | `organizasyonda-erisim-roller-takimlar-en-az-yetki` | `article_08956efb-a52d-4328-8849-efbde296632e` | `075b0975750a` | `erisim-yollari.svg`, `ayrilan-hesap.svg` |
+| 12 | Kuralı Platforma Yazmak: Ruleset, Dal Koruması ve Bypass | `kurali-platforma-yazmak-ruleset-dal-korumasi-bypass` | `article_ccb3df5e-6de7-499a-a508-804b9719a1f4` | `47731d583bb5` | `yanlis-push-kurtarma.svg`, `iki-ruleset-uc-deneme.svg` |
 
 1–2 `owasp-and-verification`, kohort 0; 3–4 `design-and-configuration`, kohort 1; 5–6 `version-control`, kohort 2; 7–8
-`version-control`, kohort 3; 9–10 `collaboration-and-delivery`, kohort 4; hepsi `advanced`. Run 5, yazı 1–8'in dosyalarına,
-kimliğine, slug'ına, sırasına ve hash'ine dokunmadı.
+`version-control`, kohort 3; 9–10 `collaboration-and-delivery`, kohort 4; 11–12 `organization-governance`, kohort 5; hepsi
+`advanced`. Run 6, yazı 1–10'un dosyalarına, kimliğine, slug'ına, sırasına ve hash'ine dokunmadı.
 
-## Son üretim run'ı: run 5 (2026-10-26)
+## Son üretim run'ı: run 6 (2026-12-23)
 
-- **Yazı 9 (3.579 düzyazı kelimesi, 7 komut bloğu, iki şekil):** 8'in kazalarından sonra "main yalnız PR'la"; iki PR ayrı ayrı
-  yeşil, birlikte `main` kırmızı. Kısa taban (`5313039`, ağacı 8'in sonundaki `f59542e`); akış commit'i `fd3505d` (iş akışı
-  `pull_request` + `merge_group` + `push: main`, action'lar tam SHA'yla, CODEOWNERS, çalışan `node --test`). PR'ın GitHub nesnesi
-  olduğu, base/head ve birleştirme tabanı; deneme birleştirmesi (`refs/pull/N/merge`); `merge-tree` 0 iken test 1; sıkı/gevşek
-  gerekli kontrol; güncel dal ve birleştirme kuyruğu canlandırması; ağaç eşitliğiyle doğrulanabilir özellik; zorunlu inceleme
-  ve kod sahipliği; iki Teşhis (CODEOWNERS sırası, `if:` ile atlanan işin "Success" sayılması); dal stratejisi; dağıtım koruma
-  kuralları; "Kendi organizasyonunda" kutusu.
-- **Yazı 10 (3.348 düzyazı kelimesi, 7 komut bloğu ve bir Teşhis satırı, iki şekil):** sürüm günü ve Pazartesi. Kendi kısa
-  tabanı (`85a4e4e` v1.3.0, `703b5a1` 21 Ekim adayı rc.2, `5c44797`, `06994f8`); açıklamalı/hafif etiket; geri dönüş ≠ geri
-  döndürme (yönetici vakası: başarısız dağıtım); taşınan etiket, sessiz `fetch` ve `--tags` reddi, "On Re-tagging", kirayla geri
-  koyma; GitHub Release ve değişmez sürüm; SemVer; Teşhis: "en son etiket" betiği; yönetici vakası: acil hotfix, `release/1.4`,
-  `cherry-pick -x`, `git cherry`; "Kendi organizasyonunda" kutusu.
-- **Kaynak doğrulaması** yedi paralel okuyucuyla; ham metinler kaydedildi, yazılara giren her iddia ana oturumda grep'le
-  yeniden eşleştirildi (`ARASTIRMA.md` §21–§24).
-- **İnceleme:** yayından önce beş mercek (kaynak, sözleşme, teknik ve şekil, pedagoji, süreklilik) ve her birinin ardından
-  bulguları çürütmeye çalışan bir şüpheci; 63 bulgunun çoğu doğrulandı, birkaçı çürütüldü (action SHA'larının kaynağı, CICD-SEC-1
-  "hattın sonu", ikinci "sürüm dalı" gloss'u gibi). Ardından ikinci, dar bir yeniden denetim düzeltmelerin getirdiği kusurları
-  buldu. En önemli düzeltmeler: 10'un tabanı dünyayla çelişiyordu (rc.2 23 Ekim commit'indeydi, 1.3.0'da `fatura/` vardı) ve
-  yeniden kuruldu; revision kaydı etiketten değil dağıtım kaydından; taşınan etiket kirayla geri kondu; 9'un iş akışına
-  `push: main` eklendi; doğrulanabilir özellik ilk ebeveynden ağaç eşitliğine çevrildi; `b`/`gelistirici-b` 6–7'deki gibi güvenlik
-  geliştiricisi; "sürüm numarası / sürüm / dağıtım" ayrımı açıkça kuruldu (karar #53).
+- **Yazı 11 (3.186 düzyazı kelimesi, bir model ve çıktısı, iki şekil):** 27 Ekim olay incelemesi, "etiketi kim taşıyabilirdi?"
+  Ekip beş hesap bekliyor, dokuz hesap ve bir deploy anahtarı yazabiliyor. Erişimin beş kaynağı, `erisim.ts` modeli, etkin rol;
+  temel yetkinin varsayılan ve taban olması; üç yönetici vakası (yanlış yetki, yeni ekip üyesi, ayrılan taşeron); iki Teşhis (üyeyi
+  dış katkıcıya çevirmek, 2FA zorunluluğu); sahiplik sürekliliği; nedeni, kaynağı ve bitiş koşulu yazılı erişim listesi.
+- **Yazı 12 (3.599 düzyazı kelimesi, sekiz komut bloğu, iki şekil):** 9 Kasım akşamı yöneticinin `main`'e yanlış push'u.
+  Kurallar bare `origin`'deki `update` kancasıyla canlandırıldı; toplanan ruleset'ler, bypass'ın ruleset'e yazılması ve üç modu,
+  `release*` örüntüsü, tek başına yarım kalan kurallar, kural değişikliğinin izi, dört ruleset'lik iki katmanlı politika; üç
+  yönetici vakası ve iki Teşhis.
+- **Kaynak doğrulaması** sekiz paralel okuyucuyla (719 iddia); ham metinler kaydedildi, yazılara giren her iddia ana oturumda
+  grep'le yeniden eşleştirildi (`ARASTIRMA.md` §25–§28).
+- **İnceleme:** iki tur, on yedi ajan (karar #61): ilk turda 93 bulgu ve 11 ek bulgu, dar ikinci turda 12 bulgu. Düzeltmeler ana
+  oturumda kaynak metnine ve deneye karşı yeniden denetlendi. Son metinde değişen iki tablo dört genişlikte ölçüldü (karar #62).
 - **Yalnızca içerik:** platform, okuma verisi, veritabanı ve araç kodu değişmedi.
 
-## Değişen dosyalar (run 5; commit edilmedi)
+## Değişen dosyalar (run 6; commit'lenip `main`'e push edildi)
 
-- **İçerik:** `content/series-guvenlik/articles/collaboration-and-delivery/{github-ekip-akisi-push-pr-merge-dagitim,surum-ve-dagitim-etiket-github-release}.md`,
-  `content/series-guvenlik/assets/github-ekip-akisi-push-pr-merge-dagitim/{iki-taraf-bes-karar,yesil-kontrol-baska-birlesim}.svg`,
-  `content/series-guvenlik/assets/surum-ve-dagitim-etiket-github-release/{tasinan-etiket-iki-surum,surum-dali-hotfix}.svg`,
+- **İçerik:** `content/series-guvenlik/articles/organization-governance/{organizasyonda-erisim-roller-takimlar-en-az-yetki,kurali-platforma-yazmak-ruleset-dal-korumasi-bypass}.md`,
+  `content/series-guvenlik/assets/organizasyonda-erisim-roller-takimlar-en-az-yetki/{erisim-yollari,ayrilan-hesap}.svg`,
+  `content/series-guvenlik/assets/kurali-platforma-yazmak-ruleset-dal-korumasi-bypass/{yanlis-push-kurtarma,iki-ruleset-uc-deneme}.svg`,
   `content/series-guvenlik/{catalog.json,roadmap.json}`.
 - **Belgeler:** `docs/seri-guvenlik/{HANDOFF,YOL-HARITASI,ARASTIRMA}.md`.
-- **OpenWolf:** `.wolf/{anatomy,memory,cerebrum}.md`, `.wolf/buglog.json`.
+- **OpenWolf:** `.wolf/{anatomy,memory,cerebrum}.md` ve `.wolf/buglog.json`.
 - `.claude/launch.json` render için geçici bir girdi aldı; girdi çıkarıldı, dosya run öncesiyle bayt bayt aynı.
-- **Bu run'ın dışında kalan değişiklikler (dokunulmadı):** run sırasında aynı çalışma kopyasında başka bir oturum çalıştı:
-  `content/series-boun/**` (makaleler, şekiller, katalog; 09.01–09.04), `docs/seri-boun/{ARASTIRMA,HANDOFF,YOL-HARITASI}.md`,
-  `src/components/{reader/article-marks.tsx,series/series-landing.tsx,series/series-progress-reset.tsx}` (09.08) ve izlenmeyen
-  `src/app/accent-contrast.test.ts` (09.08). Run başında `git status` yalnızca `.wolf/memory.md`'yi gösteriyordu. Bu dosyalar
-  bu run'ın değildir; commit edilirken ayrılmalı. `.wolf/` dosyaları iki oturumca da yazılmış olabilir.
+- **Bu run'ın dışında kalanlar:** run sürerken başka bir oturumun çalışma kopyasına eklediği iki izlenmeyen belgeye dokunulmadı,
+  commit'lenmedi. `.wolf/` dosyalarında aynı günün başka oturumlarının satırları da var.
 
-## Kanıt (run 5)
+## Kanıt (run 6)
 
-Ham çıktılar `artifacts/guvenlik-run5/` altında (gitignore; yalnızca bu makinede, kalıcı değil). Run 4'ün `artifacts/` klasörü
-bu run başında yoktu; doğrulayıcılar yeniden yazıldı (`blok-dogrula.mjs`, `figs.mjs`, `hash-new.cjs`, `alt-esitle.py`,
-`kelime.cjs`, `render/shoot.mjs`, `render/paged.mjs`).
+Ham çıktılar `artifacts/guvenlik-run6/` altında (gitignore; yalnızca bu makinede, kalıcı değil).
 
 | Kapı | Sonuç | Çıktı |
 |---|---|---|
-| Kaynak doğrulama | GitHub Docs (yaklaşık 60 sayfa, bölüm dizinlerinden ve sayfa listesinden), Git kılavuzu (2.0.5–2.56.0 sürümlü sayfalar), Git 2.20 sürüm notu, Pro Git 2.6, SemVer 2.0.0, DORA, Driessen 2010/2020, OWASP CI/CD Top 10 (CICD-SEC-1), NIST SSDF v1.1 PS, Top 10:2025 A03, OCI image-spec v1.1.1, Node.js TypeScript ve test belgeleri, action sürümleri (GitHub API) | `src/`, `research-*.txt` |
-| Deneyler | Git 2.55.0.windows.5, Node.js 24.22.1, yalıtılmış ayar; Teşhis iddiası ayrı betikle (`teshis10.sh`) | `deney9.sh`, `deney10.sh`, `*-cikti.txt` |
-| Komut bloğu doğrulaması | 9: 7/7, 10: 7/7 blok çıktısı metinle aynı (temiz klasör, sırayla; stderr stdout'la birlikte) | `blok-cikti/` |
-| Yayımlanmış 5–8'in blokları (bakım) | Git 2.55 ile 11/11, 10/10, 9/9, 11/11 aynı | `blok-cikti/` |
-| İnceleme | 5 mercek + 5 şüpheci (63 bulgu), sonra 2 ajanlı yeniden denetim (17 küçük kusur, 1 olgu hatası); hepsi uygulandı ya da gerekçesiyle bırakıldı | workflow günlükleri |
-| `check-series-content --series=guvenlik` | 10 makale, sorun yok (entegrasyon öncesi ve sonrası; `--warnings` ile de) | konsol |
-| `check-series-svg` + XML ayrıştırma | 19 diyagram, sorun yok; 4 yeni SVG XML olarak ayrıştı | konsol |
-| Şekil ön denetimi (`figs.mjs`, üç tema × 720/343, `getBBox`) | 4 yeni şekil 0 sorun; PNG'ler gözle incelendi. Yazı 3'ün numara halkaları bilerek "çizgi-metin" çıkar | `figs/` |
-| `entegre-batch` (kuru → yazma → kuru) | "Katalogda 8 mevcut, 2 yeni makale", roadmap 2 satır; son kuru çalışma 0 satır | konsol |
-| `sync-series-hashes` | 10 makale, sorun yok | konsol |
-| `pnpm typecheck` | 0 hata | `typecheck.txt` |
-| `pnpm test` (vitest) | 42 dosya / 837 test geçti (entegrasyondan sonra); öteki oturumun değişiklikleriyle birlikte yeniden: 43 / 841 geçti | `test.txt`, `test2.txt` |
-| `eslint src tools tests scripts` | 14 hata; run 4 tabanıyla aynı dosyalar | `lint.txt` |
-| `next build` (yalıtılmış kopya `C:\dev\.anil-lib-iso-guvenlik-run5`, aynı sürücü, karar #51) | exit 0, 194 sayfa. Kopya 09.07'de alındı: öteki oturumun BOUN içerik değişikliklerini içeriyordu, `src/` değişikliklerini içermiyordu | `build.txt` |
-| Gerçek render (üretim sunucusu, 3217, depodaki e2e test kimliği) | 375 / 768 / 1280 × açık / koyu / sepya × 11 sayfa = 99 ölçüm: hepsi 200, belge taşması 0, tema doğru; yeni yazılarda SVG metin taşması, çözülmemiş dolgu, şekil kutu taşması ve ham `undefined` 0; telefonda en küçük şekil etiketi 6,34 px. 18 işaret yalnız yazı 2 ve 4'ün metnindeki gerçek `undefined` sözcüğü. Landing'de 10 yayımlanmış bağlantı ve 15 "yakında". Konsol hataları yerel `/api/reader-sync` 503'ü | `render/out/`, `render/run.txt` |
-| E2E sığma kuralının dört durumu | Masaüstü akış, sayfalı sütunlar, tablet ve telefonda iki yazının şekilleri kabına sığıyor (en küçük etiket 6,61 px), tablo yok, kod blokları kendi kabında kayıyor, belge taşması 0 | `render/paged.txt` |
-| Temizlik | Kopyanın `node_modules` junction'ı ayrı söküldü, kopya silindi, asıl `node_modules` yerinde; `launch.json` run öncesiyle aynı; 3217 boş | konsol |
+| İçerik, hash ve şekil kapıları | 12 makale sorun yok; katalog, frontmatter ve gövde hash'i eşit; 23 diyagram sorun yok | `son-entegre.txt` |
+| `entegre-batch.cjs` ikinci kuru koşu | katalogda 12 mevcut, 0 yeni makale; roadmap'te 0 satır | `son-entegre.txt` |
+| Kod blokları | yazı 12: 8/8 blok çıktısı metinle aynı; yazı 11: model çıktısı metinle aynı, `tsc --strict` temiz | `son-blok.txt`, `son-model.txt` |
+| Birim testleri | 55 dosya, 967 test geçti | `son-test.txt` |
+| Tip denetimi ve lint | ikisi de çıkış 0, bulgu yok | `son-typecheck.txt`, `son-lint.txt` |
+| Üretim yapısı (`next build`, yalıtılmış kopya) | çıkış 0, 199 statik sayfa | `son-build.txt` |
+| Uçtan uca testler (üretim yapısına karşı) | `series-reader` 7, `auth` 18, `public-access` 17, `series-reset` 7: 49/49 geçti | `e2e/` |
+| Gerçek render: `/guvenlik` ve 12 yazı × 3 genişlik × 3 tema | 117 ölçüm; belge taşması, tema hatası ve taşan şekil metni yok; en küçük şekil etiketi 375 px'te 6,34 px, 1280 px'te 13,92 px | `render/son/{shoot.txt,olcum.json}` |
+| Sığma kuralının dört durumu, iki yeni yazı | 8/8 uygun | `render/son/paged.txt` |
+| Tablolar (375, 390, 768, 1280 px) | taşma 0 px; bölünen sözcük yalnızca 12'nin iki tablosunda ve yalnızca 390 px ve altında (karar #62) | `render/son/{dar-tablo,tablo-11,tablo-12}.txt` |
+| Kaynakça bağlantıları | 58 bağlantı, hepsi 200 | `son-baglanti.txt` |
+| Erişim | anonim ziyaretçi iki yeni yazıda da `/login`'e yönleniyor | konsol |
 
 ## Run öncesinden gelen, değişmeyen durumlar
 
-- Lint'in 14 hatası (araç betiklerinde `require`, `src/lib/content/schema.ts`'de yalnızca tip olarak kullanılan üç şema
-  sabiti). Kapsam dışı; dokunulmadı.
-- `tests/e2e/reader-data.spec.ts`'in iki senkron testi yerelde veritabanı olmadığı için kalıyor.
+- `tests/e2e/reader-data.spec.ts`'in iki senkron testi yerelde veritabanı olmadığı için kalıyor; run 6'da o dosya ve seriye
+  dokunmayan öteki uçtan uca dosyalar koşturulmadı.
 - Yerelde `/api/reader-sync` 503 döner (`DATABASE_URL` yok; beklenen davranış).
-- Depo kökünde 2026-09-01 tarihli, git'in izlediği 0 baytlık dosyalar (`her`, `Karar`, `ritmi`, `sinyal`, `yapılırsa`,
-  `Yaşayan`). Bu serinin işi değil; dokunulmadı.
-- Render betiğinin "ham `undefined`" denetimi yazı 2 ve 4'te her ölçümde işaret verir (içerik doğru, denetim kaba).
+- Render betiğinin "ham `undefined`" denetimi yazı 2, 4 ve 11'de her ölçümde işaret verir (sözcük kod bloğunun parçası; içerik doğru, denetim kaba).
+- Önceki handoff'un artık geçerli olmayan maddeleri: lint tabanı (14 hata) temizlenmiş, bulgu yok; test tabanı run öncesi 55 dosya / 963 test, run 6'dan sonra 967;
+  depo kökündeki 0 baytlık dosyalar yok; run 5'in değişiklikleri commit'lenmiş (`5c0d242`); başka oturumun BOUN ve `src/`
+  değişiklikleri çalışma kopyasında değil.
+- `C:\dev\anil-lib-bakim3-kapi` ve `C:\dev\anil-lib-bakim3-render` başka bir işin eski kopyaları (2026-10-26); dokunulmadı.
 
 ## İzin bekleyen işlemler (yapılmadı; yalnız öneri)
 
-- **Commit / push:** yapılmadı. Run 5'in dosyaları yukarıdaki listede; öteki oturumun BOUN ve `src/` değişiklikleri aynı
-  çalışma kopyasında duruyor ve ayrı tutulmalı.
-- **Deploy:** `vercel-build` = `node scripts/migrate.mjs && next build`; run 5 migration getirmedi. `drizzle/0005`'in canlıya
-  uygulanıp uygulanmadığı bu run'da da doğrulanmadı (canlı sisteme bakılmadı).
+- **Commit / push:** run 6'nınki yapıldı: kullanıcı run sürerken "görev tamamlanınca pushla main'e" dedi; PR açılmadı, force
+  kullanılmadı. İzin o iş içindi; sonraki run'ın commit'i ve push'u yine kullanıcının sözünü bekler.
+- **Yayımlanmış iki yazının düzeltilmesi:** 8'in reflog süresi (Git 2.50.0–2.56.1) ve 9'un "zorunlu onay bir insanın baktığını
+  kanıtlar" cümlesi (`ARASTIRMA.md` §29). İkisi de okurun anladığını değiştirdiği için §9'a göre revizyon işareti ister; bu run
+  üretim kipinde olduğundan gövdelere dokunulmadı.
+- **Deploy:** `main`'e push Vercel üretim dağıtımını kendiliğinden tetikler; run 6'nın push'u da tetikledi. `vercel-build` =
+  `node scripts/migrate.mjs && next build`; run 6 migration getirmedi. `drizzle/0005`'in canlıya uygulanıp uygulanmadığı ayrıca
+  doğrulanmadı (canlı veritabanına bakılmadı).
 - **OWASP'a tutarsızlık bildirimi:** `ARASTIRMA.md` §6.
-- **GitHub organizasyonu:** okunmadı, değiştirilmedi. 9 ve 10'daki "Kendi organizasyonunda" kutularının salt okunur komutları
-  (`gh api … codeowners/errors`, `rules/branches/main`, `branches/main`; `gh release list/view/verify`) gerçek bir organizasyona
-  karşı çalıştırılmadı. Action sürümleri için yalnızca herkese açık `api.github.com` uçlarından okuma yapıldı.
+- **GitHub organizasyonu:** okunmadı, değiştirilmedi. 11 ve 12'deki kutuların salt okunur komutları gerçek bir organizasyona karşı
+  çalıştırılmadı; biçimleri belgeden ve yerel sahte API'den doğrulandı.
 
 ## Açık borçlar
 
-- Güvenlik ekseni: `ARASTIRMA.md` §6.
-- Git/GitHub hattı: `ARASTIRMA.md` §11 (run 5'in tarihli iddiaları eklendi) ve §21'in kaynak içi tutarsızlıkları (sıkı gerekli
-  kontrolün "varsayılan"lığı, kuyruğun grup commit'inin hedefe nasıl girdiği, organizasyon düzeyi ruleset planı).
-- Açık ileri işaretler (`YOL-HARITASI.md`): 1 → 15; 2 → 23; 5 → 12 (imza kuralı), 5 → 22 (yapıyı kim üretti); 7 → 12 (yöntemi
-  dala bağlayan kural); 8 → 12 (korunan dalda zorla push ve silme engeli), 8 → 13 (sızan sırrın yönetici vakası); 9 → 12 (kuralın
-  kurulması, katmanlanması, muafiyet; kutudaki ruleset), 9 → 13 (`permissions`, action sabitleme, iş akışı güvenliği); 10 → 11
-  ("Sırada ne var"), 10 → 12 (etiket kuralı; sürüm dallarının korunması).
+- Güvenlik ekseni: `ARASTIRMA.md` §6. Git/GitHub hattı: §11 (run 6'nın tarihli iddiaları eklendi). Kaynak içi tutarsızlıklar ve
+  belgelerde cevabı bulunmayanlar: §25. Yayımlanmış yazıların bakım borçları: §29.
+- Açık ileri işaretler (`YOL-HARITASI.md`): 1 → 15; 2 → 23; 5 → 22 (yapıyı kim üretti); 8 → 13 (sızan sırrın yönetici vakası);
+  9 → 13 (`permissions`, action sabitleme, iş akışı güvenliği); 11 → 13 (kişisel token'lar, uygulama yetkileri); 12 → 13 ("Sırada
+  ne var").
 
-## Sonraki run için hazırlık (yazı 11–12)
+## Sonraki run için hazırlık (yazı 13–14)
 
-- **Yazı 11 — Organizasyonda erişim:** 10'un "Sırada ne var" sorusu karşılanır: kim hangi depoyu neden görüp yazabiliyor; roller,
-  takımlar, temel yetki. Somut açılış malzemesi: 10'da etiketi taşıyan da geri koyan da yazma yetkisini kullandı; değişmez sürümü
-  açmak depoda Admin ister; 9'da dal korumasını ve ruleset'i Admin yönetir, kuyruğu Admin yapılandırır, yazma yetkisi ekler,
-  onaylar yalnızca yazma yetkisi olanlardan sayılır, kod sahibi yazma yetkisi taşımalı. Yönetici vakaları: yeni ekip üyesi,
-  taşeron offboarding (13 ile), yanlış yetki. Plan koşulları (özel roller Enterprise Cloud; 2FA zorunluluğunun davranışı) ve
-  "Kendi organizasyonunda" kutusu zorunlu; gerçek organizasyona dokunulmaz. Yerel deney deposu bu yazıda zayıf kalır; kurgusal
-  `ornek-sirket` ve salt okunur `gh api` biçimleri (çıktısız, kutu içinde) ağırlıklı olabilir.
-- **Yazı 12 — Kuralı platforma yazmak:** 5, 7, 8, 9, 10'un beş ileri işaretini karşılar: imzalı commit kuralı, yöntemi dala
-  bağlayan kural, korunan dalda zorla push ve silme engeli, kuralın kurulması/katmanlanması/muafiyet ve ruleset, etiket kuralı ve
-  sürüm dallarının korunması. "Dal koruması (branch protection)" 9'da gloss'landı, ruleset 9'da geçerken açıklandı; 12 gloss'u
-  tekrar etmez, "bypass"ı ilk kez Türkçe açıklar ("kural dışı geçiş izni"). 9'da yönetici için "muaf/muafiyet" kullanıldı; 12
-  bypass'ı bu sözcükle karıştırmamalı. Kuyruğun ruleset'te yalnızca depo düzeyinde istenebildiği (GHEC belgesi) ve
-  organizasyon düzeyi ruleset planının belgeler arasında tutarsız olduğu (`ARASTIRMA.md` §10, §21) yeniden bakılacak.
-- **Kategori:** 11–13 `organization-governance` (faz-05). Klasör ilk kez açılacak; `entegre-batch` klasörü kendisi oluşturmaz.
-- **Terimler:** planlanan `temel yetki`, `dış katkıcı`, `sahiplik sürekliliği` (11); `ruleset`, `bypass`, `denetim kaydı` (12).
-  "Kayıt" log, "günlük" reflog, "etiket" Git tag'i, "depo" kod deposu (#24, #30, #38, #49).
-- **Doğrulama düzeni:** `artifacts/` run'lar arasında silinebiliyor; run 5'in betikleri `artifacts/guvenlik-run5/` altında,
-  yoksa yeniden yazılır (`cerebrum.md`'de tarifleri var). Komut bloğu doğrulayıcısı stderr'i stdout'la birlikte toplar. Bu
-  makinede `curl` `--ssl-no-revoke` ister; GitHub Docs gövdesi `/api/article/body?pathname=…`, plan kutusu yalnızca HTML'de.
+- **Yazı 13 — Makine kimlikleri ve Actions:** beş açık işareti karşılar: 8'in sızan sır vakası, 9'un `permissions` ve action
+  sabitlemesi ile iş akışı güvenliği, 11'in token ve uygulama yetkileri, 12'nin "Sırada ne var" soruları. Hazır dünya malzemesi:
+  `rapor-botu` (doğrudan Write, `raporlar` dalı), yenilenmiş `sema-esitleme` anahtarı, etiketi açan sürüm betiği, `dagitim-botu`
+  (`altyapi`, dış katkıcı), 9 Kasım'da `platform-a`'nın iş akışı dosyasını PR'sız değiştirmesi. Kapsam geniş (PAT, App, OAuth, deploy
+  anahtarı, sırlar, `GITHUB_TOKEN`, ayrıcalıklı tetikleyici, sızıntı müdahalesi); en çok üç yeni çekirdek kavram kuralı için seçim
+  yapılmalı. Yerelde koşulabilen kısım: `permissions` bildirmeyen iş akışını ve SHA ile sabitlenmemiş `uses:` satırını bulan
+  denetim, betik enjeksiyonu; gerçek token üretilmez ve yazılmaz. Ekim 2026 sonrası değişenler `ARASTIRMA.md` §25'te (App'lerin OIDC
+  kabul etmesi, süreli kullanıcı token'ları, `pull_request_target` engeli, Actions kilit dosyası, gh'nin süreli girişleri).
+- **Yazı 14 — Kimlik doğrulama ve oturum:** Git/GitHub hattı biter, uygulama ekseni kimlikle açılır; `belge-servisi` ürünü ve çok
+  kiracılı okuma API'si sürer (karar #23). ASVS 5.0.0 V6 ve V7, Top 10:2025 A07 birincil kaynaklar; "Kendi organizasyonunda" kutusu
+  yalnızca GitHub ayarı önerilirse gerekir (#34). 13'ün köprüsü "kimliğin yaşam döngüsü, bu kez uygulamanın kendi kullanıcıları
+  için" olmalı.
+- **Kategori:** 13 `organization-governance` (faz-05), 14 `identity-and-access` (faz-06). İkinci klasör ilk kez açılacak;
+  `entegre-batch` klasörü kendisi oluşturmaz.
+- **Terimler:** planlanan `kişisel erişim token'ı (PAT)`, `makine kimliği`, `sır` (13). Dış katkıcı, deploy anahtarı, denetim kaydı,
+  2FA ve çatal 11'de; ruleset, bypass ve kanca 12'de kuruldu; parantezli gloss tekrarlanmaz. "Token" kullanılır, "jeton"
+  kullanılmaz. "Takım" GitHub nesnesi, "ekip" insanlar; "yönetici" yalnızca depoda Admin, organizasyon sahibi "owner" (#55).
+- **Doğrulama düzeni:** betikler `artifacts/guvenlik-run6/` altında (`blok-dogrula.mjs`, `figs.mjs`, `alt-esitle.py`, `hash-new.cjs`,
+  `kelime.cjs`, `model11.mjs`, `entegre.sh`, `render/{ortak,shoot,paged,dar-tablo,tablo-yakin,tablo-dene,kontak}.mjs`); `artifacts/`
+  run'lar arasında silinebilir. Giriş bilgisi depodaki e2e dosyasından okunur. Bu makinede `curl` `--ssl-no-revoke` ister. SVG kutu genişliği kuralı (karakter × 7,2 + 16) ölçülerek
+  denetlenmeli; `getBBox` denetimi sığan ama dar kutuyu göstermiyor. Dört ve daha az sütunlu tablo 390 px'te taşmamalı (e2e kuralı);
+  içerik kapısı bunu ölçmez, `dar-tablo.mjs` ölçer. Hücrede ortasından bölünen sözcükleri `tablo-yakin.mjs` listeler,
+  `tablo-dene.mjs` aday tabloyu yeniden yapı almadan ölçer; `kod` adı taşıyan tabloda üç sütun çoğu kez yeter (karar #62).
+- **Kaynak kopyası:** üçüncü taraf bir depo `artifacts/` altına klonlanmaz; `tsconfig.json` `**/*.ts` dosyalarını orada da
+  denetler (run 6'da GitHub Docs kopyası 16 yabancı tip hatası verdi, depo dışına taşındı).
+- **Kutu biçimi:** "Kendi organizasyonunda" 11 ve 12'den itibaren iki alıntı paragrafı: *Salt okunur denetim* ve *Öneri*.
 - **Çalışma alanı:** build, sunucu ve render aynı sürücüdeki yalıtılmış kopyada (robocopy `/XD node_modules .next artifacts .git
-  .wolf` + `node_modules` junction + kopyaya özel `.env.production.local`, değerler `playwright.config.ts`'teki test
-  sabitlerinden); sunucu geçici `launch.json` girdisiyle `next start <kopya> -p 3217`. Kopyayı silmeden önce junction `rmdir`
-  ile ayrı sökülür. Run başında ve build öncesinde `git status` yeniden okunur: bu run'da başka bir oturum aynı kopyada BOUN ve
-  `src/` dosyalarını değiştirdi.
+  .wolf test-results` + `node_modules` junction + kopyaya özel `.env.production.local`: değerler `playwright.config.ts`'teki test
+  sabitlerinden, ayrıca `PUBLIC_LAUNCH=1`); sunucu geçici `launch.json` girdisiyle `next start <kopya> -p 3217`. Kopyayı silmeden
+  önce junction `rmdir` ile ayrı sökülür. Güvenlik serisi her durumda oturum ister; anonim ziyaretçi `/login`'e yönlenir.
+  Üretim sunucusu açıkken uçtan uca testler ona karşı koşar (`PLAYWRIGHT_PORT=3217`, dosya başına ayrı süreç ve `--output`). Run başında,
+  build ve commit öncesinde `git status` yeniden okunur: aynı kopyada başka oturumlar da çalışabiliyor.

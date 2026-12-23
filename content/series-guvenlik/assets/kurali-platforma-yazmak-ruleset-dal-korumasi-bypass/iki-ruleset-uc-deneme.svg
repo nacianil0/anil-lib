@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 386" role="img" aria-label="Solda üç deneme, ortada gecmis ve inceleme kutuları, sağda main. gecmis: zorla push, silme yok; bypass listesi boş. inceleme: main yalnızca PR'la; bypass listesi platform-a. gelistirici-a, doğrudan push: gecmis'te ileri, geçer; inceleme'nin kenarında çarpı, PR yok, ret. platform-a, doğrudan push, vurgulu ok: gecmis'te ileri, geçer; inceleme'de PR yok, bypass, iz kalır; ok main'e varıyor. platform-a, main'i geri sarma: gecmis'in kenarında çarpı, zorla, ret. İki ruleset de main'i hedefliyor; aralarında öncelik yok, ikisi de geçilmeli.">
+  <defs>
+    <marker id="kp2-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="var(--accent)" />
+    </marker>
+  </defs>
+
+  <rect x="196" y="16" width="168" height="306" rx="12" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="1.4" />
+  <text x="208" y="38" font-size="13" font-weight="bold" fill="var(--text)">gecmis</text>
+  <text x="208" y="58" font-size="13" fill="var(--text)">zorla push, silme yok</text>
+  <text x="208" y="78" font-size="13" fill="var(--text-muted)">bypass listesi: boş</text>
+  <rect x="396" y="16" width="204" height="306" rx="12" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="1.4" />
+  <text x="408" y="38" font-size="13" font-weight="bold" fill="var(--text)">inceleme</text>
+  <text x="408" y="58" font-size="13" fill="var(--text)">main yalnızca PR'la</text>
+  <text x="408" y="78" font-size="13" fill="var(--text-muted)">bypass listesi: platform-a</text>
+  <rect x="632" y="92" width="72" height="230" rx="12" fill="var(--surface)" stroke="var(--text-muted)" stroke-width="1.4" />
+  <text x="668" y="212" font-size="13" font-weight="bold" text-anchor="middle" fill="var(--text)">main</text>
+  <rect x="16" y="108" width="146" height="48" rx="10" fill="var(--surface)" stroke="var(--text-muted)" stroke-width="1.2" />
+  <text x="28" y="127" font-size="13" font-weight="bold" fill="var(--text)">gelistirici-a</text>
+  <text x="28" y="146" font-size="13" fill="var(--text-muted)">doğrudan push</text>
+  <rect x="16" y="184" width="146" height="48" rx="10" fill="var(--surface)" stroke="var(--text-muted)" stroke-width="1.2" />
+  <text x="28" y="203" font-size="13" font-weight="bold" fill="var(--text)">platform-a</text>
+  <text x="28" y="222" font-size="13" fill="var(--text-muted)">doğrudan push</text>
+  <rect x="16" y="260" width="146" height="48" rx="10" fill="var(--surface)" stroke="var(--text-muted)" stroke-width="1.2" />
+  <text x="28" y="279" font-size="13" font-weight="bold" fill="var(--text)">platform-a</text>
+  <text x="28" y="298" font-size="13" fill="var(--text-muted)">main'i geri sarma</text>
+  <line x1="166" y1="132" x2="384" y2="132" stroke="var(--text-muted)" stroke-width="1.6" />
+  <line x1="389" y1="125" x2="403" y2="139" stroke="var(--text)" stroke-width="2" />
+  <line x1="389" y1="139" x2="403" y2="125" stroke="var(--text)" stroke-width="2" />
+  <text x="280.0" y="123" font-size="13" text-anchor="middle" fill="var(--text)">ileri: geçer</text>
+  <text x="414" y="136" font-size="13" font-weight="bold" fill="var(--text)">PR yok: ret</text>
+  <line x1="166" y1="208" x2="628" y2="208" stroke="var(--accent)" stroke-width="2.4" marker-end="url(#kp2-ok)" />
+  <text x="280.0" y="199" font-size="13" text-anchor="middle" fill="var(--text)">ileri: geçer</text>
+  <text x="498.0" y="199" font-size="13" font-weight="bold" text-anchor="middle" fill="var(--text)">PR yok: bypass</text>
+  <text x="498.0" y="228" font-size="13" text-anchor="middle" fill="var(--text-muted)">iz kalır</text>
+  <line x1="166" y1="284" x2="184" y2="284" stroke="var(--text-muted)" stroke-width="1.6" />
+  <line x1="189" y1="277" x2="203" y2="291" stroke="var(--text)" stroke-width="2" />
+  <line x1="189" y1="291" x2="203" y2="277" stroke="var(--text)" stroke-width="2" />
+  <text x="214" y="288" font-size="13" font-weight="bold" fill="var(--text)">zorla: ret</text>
+  <text x="16" y="350" font-size="13" fill="var(--text-muted)">iki ruleset de main'i hedefliyor; aralarında öncelik yok, ikisi de geçilmeli</text>
+  <text x="16" y="372" font-size="13" fill="var(--text-muted)">çarpı: ret · vurgulu ok: yalnızca bypass listesiyle geçen push</text>
+</svg>

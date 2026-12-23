@@ -46,8 +46,8 @@
       "title": "Organizasyonu Yönetmek",
       "description": "Bir GitHub organizasyonunda kimin neyi görüp değiştirebildiğini, hangi kuralın bypass edilemediğini ve makine kimliklerinin neye eriştiğini en az yetkiyle yönetmek.",
       "articles": [
-        { "order": 11, "title": "Organizasyonda Erişim: Roller, Takımlar ve En Az Yetki", "status": "planlandi" },
-        { "order": 12, "title": "Kuralı Platforma Yazmak: Ruleset, Dal Koruması ve Bypass", "status": "planlandi" },
+        { "order": 11, "title": "Organizasyonda Erişim: Roller, Takımlar ve En Az Yetki", "status": "yayinda", "slug": "organizasyonda-erisim-roller-takimlar-en-az-yetki" },
+        { "order": 12, "title": "Kuralı Platforma Yazmak: Ruleset, Dal Koruması ve Bypass", "status": "yayinda", "slug": "kurali-platforma-yazmak-ruleset-dal-korumasi-bypass" },
         { "order": 13, "title": "Makine Kimlikleri ve Actions: Token, GitHub App ve İş Akışı Güvenliği", "status": "planlandi" }
       ]
     },

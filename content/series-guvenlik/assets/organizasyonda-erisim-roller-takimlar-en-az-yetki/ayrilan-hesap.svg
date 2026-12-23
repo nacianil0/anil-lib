@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 372" role="img" aria-label="Solda taşeronun elindekiler, sağda organizasyondaki belge-servisi. taseron-a hesabı, bu depoda Write: doğrudan erişim oku çarpılı, hesap çıkarılınca kapanır. Hesaptaki çatal, özel deponun kopyası: çatal ağı oku çarpılı, erişim kalkınca çatal silinir. Vurgulu firmanın sunucusu, anahtarın özel yarısı: kesintisiz ok, deploy anahtarı yazar, anahtar silinene kadar açık. Vurgulu dizüstü bilgisayar, deponun klonu: oku yok; bağlantı gerekmez, kopya geri alınamaz.">
+  <defs>
+    <marker id="oe2-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="var(--text-muted)" />
+    </marker>
+    <marker id="oe2-ok-vurgu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="var(--accent)" />
+    </marker>
+  </defs>
+
+  <text x="16" y="24" font-size="13" font-weight="bold" fill="var(--text)">Taşeronun elindekiler</text>
+  <text x="564" y="24" font-size="13" font-weight="bold" fill="var(--text)">Organizasyon</text>
+  <rect x="16" y="40" width="196" height="52" rx="8" fill="var(--surface)" stroke="var(--text-muted)" stroke-width="1.2" />
+  <text x="28" y="62" font-size="13" font-weight="bold" fill="var(--text)">taseron-a hesabı</text>
+  <text x="28" y="81" font-size="13" fill="var(--text)">bu depoda Write</text>
+  <line x1="212" y1="66" x2="372" y2="66" stroke="var(--text-muted)" stroke-width="1.4" stroke-dasharray="4 4" />
+  <path d="M376,59 L390,73 M390,59 L376,73" fill="none" stroke="var(--text)" stroke-width="2" />
+  <line x1="394" y1="66" x2="561" y2="66" stroke="var(--text-muted)" stroke-width="1.4" stroke-dasharray="4 4" marker-end="url(#oe2-ok)" />
+  <text x="383" y="55" font-size="13" text-anchor="middle" fill="var(--text)">doğrudan erişim</text>
+  <text x="383" y="88" font-size="13" text-anchor="middle" fill="var(--text-muted)">hesap çıkarılınca kapanır</text>
+  <rect x="16" y="110" width="196" height="52" rx="8" fill="var(--surface)" stroke="var(--text-muted)" stroke-width="1.2" />
+  <text x="28" y="132" font-size="13" font-weight="bold" fill="var(--text)">hesaptaki çatal</text>
+  <text x="28" y="151" font-size="13" fill="var(--text)">özel deponun kopyası</text>
+  <line x1="212" y1="136" x2="372" y2="136" stroke="var(--text-muted)" stroke-width="1.4" stroke-dasharray="4 4" />
+  <path d="M376,129 L390,143 M390,129 L376,143" fill="none" stroke="var(--text)" stroke-width="2" />
+  <line x1="394" y1="136" x2="561" y2="136" stroke="var(--text-muted)" stroke-width="1.4" stroke-dasharray="4 4" marker-end="url(#oe2-ok)" />
+  <text x="383" y="125" font-size="13" text-anchor="middle" fill="var(--text)">çatal ağı</text>
+  <text x="383" y="158" font-size="13" text-anchor="middle" fill="var(--text-muted)">erişim kalkınca çatal silinir</text>
+  <rect x="16" y="180" width="196" height="52" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.6" />
+  <text x="28" y="202" font-size="13" font-weight="bold" fill="var(--text)">firmanın sunucusu</text>
+  <text x="28" y="221" font-size="13" fill="var(--text)">anahtarın özel yarısı</text>
+  <line x1="212" y1="206" x2="561" y2="206" stroke="var(--accent)" stroke-width="2.4" marker-end="url(#oe2-ok-vurgu)" />
+  <text x="383" y="195" font-size="13" text-anchor="middle" fill="var(--text)">deploy anahtarı: yazar</text>
+  <text x="383" y="228" font-size="13" text-anchor="middle" fill="var(--text-muted)">anahtar silinene kadar açık</text>
+  <rect x="16" y="250" width="196" height="52" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.6" />
+  <text x="28" y="272" font-size="13" font-weight="bold" fill="var(--text)">dizüstü bilgisayar</text>
+  <text x="28" y="291" font-size="13" fill="var(--text)">deponun klonu</text>
+  <text x="232" y="273" font-size="13" fill="var(--text)">bağlantı gerekmez:</text>
+  <text x="232" y="292" font-size="13" fill="var(--text)">kopya geri alınamaz</text>
+  <rect x="564" y="40" width="140" height="192" rx="12" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="1.4" />
+  <text x="634" y="140" font-size="13" font-weight="bold" text-anchor="middle" fill="var(--text)">belge-servisi</text>
+  <text x="16" y="336" font-size="13" fill="var(--text-muted)">çarpılı kesikli ok: hesap bütün depolardan çıkarılınca kapanan yol</text>
+  <text x="16" y="358" font-size="13" fill="var(--text-muted)">vurgulu: hesap çıkarıldıktan sonra da kalan yol ya da kopya</text>
+</svg>

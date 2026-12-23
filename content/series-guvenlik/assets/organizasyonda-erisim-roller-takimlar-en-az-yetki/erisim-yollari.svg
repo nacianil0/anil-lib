@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 456" role="img" aria-label="Solda kesikli çerçeveli organizasyon üyeliği kutusunda altı satır var: kurucu; platform-a; gelistirici-a, gelistirici-c; gelistirici-b, gelistirici-d; vurgulu destek-a ve rapor-botu. Sağda belge-servisi: dokuz hesap yazar. İlk dört satırdan depoya düz oklar gidiyor: owner: Admin, platform takımı: Admin, fatura takımı: Write, entegrasyon takımı: Write. Vurgulu iki satırın kendi oku yok. Kutunun kenarından tek bir kesikli vurgulu ok çıkıyor; temel yetki: Write, bütün üyelere; kaldırılınca yalnızca bu yol kapanır. Kutunun dışındaki taseron-a'dan depoya düz ok: doğrudan erişim: Write; üye değil, temel yetki uygulanmaz.">
+  <defs>
+    <marker id="oe1-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="var(--cool)" />
+    </marker>
+    <marker id="oe1-ok-vurgu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="var(--accent)" />
+    </marker>
+  </defs>
+
+  <rect x="16" y="16" width="252" height="306" rx="12" fill="none" stroke="var(--text)" stroke-width="1.4" stroke-dasharray="7 5" />
+  <text x="32" y="40" font-size="13" font-weight="bold" fill="var(--text)">organizasyon üyeliği</text>
+  <rect x="32" y="54" width="220" height="32" rx="8" fill="var(--surface)" stroke="var(--text-muted)" stroke-width="1.2" />
+  <text x="44" y="75" font-size="13" font-weight="bold" fill="var(--text)">kurucu</text>
+  <line x1="252" y1="70" x2="561" y2="70" stroke="var(--cool)" stroke-width="1.4" marker-end="url(#oe1-ok)" />
+  <text x="414" y="63" font-size="13" text-anchor="middle" fill="var(--text)">owner: Admin</text>
+  <rect x="32" y="98" width="220" height="32" rx="8" fill="var(--surface)" stroke="var(--text-muted)" stroke-width="1.2" />
+  <text x="44" y="119" font-size="13" font-weight="bold" fill="var(--text)">platform-a</text>
+  <line x1="252" y1="114" x2="561" y2="114" stroke="var(--cool)" stroke-width="1.4" marker-end="url(#oe1-ok)" />
+  <text x="414" y="107" font-size="13" text-anchor="middle" fill="var(--text)">platform takımı: Admin</text>
+  <rect x="32" y="142" width="220" height="32" rx="8" fill="var(--surface)" stroke="var(--text-muted)" stroke-width="1.2" />
+  <text x="44" y="163" font-size="13" font-weight="bold" fill="var(--text)">gelistirici-a, gelistirici-c</text>
+  <line x1="252" y1="158" x2="561" y2="158" stroke="var(--cool)" stroke-width="1.4" marker-end="url(#oe1-ok)" />
+  <text x="414" y="151" font-size="13" text-anchor="middle" fill="var(--text)">fatura takımı: Write</text>
+  <rect x="32" y="186" width="220" height="32" rx="8" fill="var(--surface)" stroke="var(--text-muted)" stroke-width="1.2" />
+  <text x="44" y="207" font-size="13" font-weight="bold" fill="var(--text)">gelistirici-b, gelistirici-d</text>
+  <line x1="252" y1="202" x2="561" y2="202" stroke="var(--cool)" stroke-width="1.4" marker-end="url(#oe1-ok)" />
+  <text x="414" y="195" font-size="13" text-anchor="middle" fill="var(--text)">entegrasyon takımı: Write</text>
+  <rect x="32" y="230" width="220" height="32" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.2" />
+  <text x="44" y="251" font-size="13" font-weight="bold" fill="var(--text)">destek-a</text>
+  <rect x="32" y="274" width="220" height="32" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.2" />
+  <text x="44" y="295" font-size="13" font-weight="bold" fill="var(--text)">rapor-botu</text>
+  <line x1="268" y1="268" x2="561" y2="268" stroke="var(--accent)" stroke-width="2.4" stroke-dasharray="9 5" marker-end="url(#oe1-ok-vurgu)" />
+  <text x="414" y="259" font-size="13" font-weight="bold" text-anchor="middle" fill="var(--text)">temel yetki: Write, bütün üyelere</text>
+  <text x="414" y="288" font-size="13" text-anchor="middle" fill="var(--text-muted)">kaldırılınca yalnızca bu yol kapanır</text>
+  <rect x="32" y="346" width="220" height="32" rx="8" fill="var(--surface)" stroke="var(--text-muted)" stroke-width="1.2" />
+  <text x="44" y="367" font-size="13" font-weight="bold" fill="var(--text)">taseron-a</text>
+  <line x1="252" y1="362" x2="561" y2="362" stroke="var(--cool)" stroke-width="1.4" marker-end="url(#oe1-ok)" />
+  <text x="414" y="355" font-size="13" text-anchor="middle" fill="var(--text)">doğrudan erişim: Write</text>
+  <text x="414" y="380" font-size="13" text-anchor="middle" fill="var(--text-muted)">üye değil; temel yetki uygulanmaz</text>
+  <rect x="564" y="54" width="140" height="324" rx="12" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="1.4" />
+  <text x="634" y="212" font-size="13" font-weight="bold" text-anchor="middle" fill="var(--text)">belge-servisi</text>
+  <text x="634" y="232" font-size="13" text-anchor="middle" fill="var(--text-muted)">dokuz hesap yazar</text>
+  <text x="16" y="416" font-size="13" fill="var(--text-muted)">düz ok: hesabın kendi kaydından gelen yol (owner, takım, doğrudan)</text>
+  <text x="16" y="438" font-size="13" fill="var(--text-muted)">kesikli vurgulu ok: yalnızca üye olmaktan gelen yol; vurgulu iki hesabın başka yolu yok</text>
+</svg>
