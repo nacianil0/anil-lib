@@ -12,9 +12,11 @@ tags:
   - dal-korumasi
   - bypass
   - denetim-kaydi
-content_hash: sha256:47731d583bb507b4c720e52b57c5da4f8d56e065e8f522377dde03acd1fc72a1
+content_hash: sha256:b273ea4e0133c25468be161aefc03d41d2c0b1f5526a99c9735cee9b1c2c37a7
 classification_version: 1
 classification_batch: 5
+revised_at: "2026-12-23"
+revision_note: "Onayı anlatan paragraf ve karar kartı düzeltildi: Copilot onayı kapalıyken de zorunlu onay bir insanın baktığını göstermez; Actions izin veriyorsa bir iş akışının onayı da sayılıyor."
 ---
 ## Kural vardı, push geçti
 
@@ -247,9 +249,9 @@ Bir kuralın adı, engellediğinden fazlasını çağrıştırır. Beşinin tek 
 | Zorla push yok | Dalı silip aynı adla yeniden göndermek | Silme yok |
 | Etikette zorla push ve silme yok | Etiketi ileriye taşımak | Güncellemeyi de kısıtlamak |
 
-Onay satırının bir koşulu ruleset'in dışında durur: 1 Eylül 2026'dan beri Copilot'un onayı da, deponun ya da organizasyonun Copilot inceleme ayarlarında açılmışsa, zorunlu onaya sayılıyor; ayar kapalı gelir. Açık olduğu yerde "bir onay", A03'ün istediği gibi başka bir insanın baktığını tek başına göstermez.
+Onay satırının iki koşulu ruleset'te değil, organizasyon ve depo ayarlarında: Actions'ta izin verildiyse iş akışının, Copilot incelemesinde açıldıysa 1 Eylül 2026'dan beri Copilot'un onayı da sayılıyor. Aralık 2026'da yeni organizasyonlarda ikisi de kapalı gelir, eskilerde Actions izni açık olabilir; "bir onay" tek başına A03'ün istediği insan gözetimini göstermez.
 
-Tabloda en kolay kaçanı son satır. Belgeye göre yeni bir ruleset'te silme kısıtı ile zorla push engeli önceden seçili gelir; güncelleme kısıtı için böyle bir not yok. `v1.4.0`'ı `main`'in ucuna taşımak ise geçmiş açısından bir ileri sarma. Modelde yalnızca o iki kural varken etiket yerinden oynuyor:
+Tabloda en kolay kaçanı son satır. Belgeye göre yeni ruleset'te silme kısıtı ile zorla push engeli önceden seçili gelir; güncelleme kısıtı için böyle bir not yok. `v1.4.0`'ı `main`'in ucuna taşımak ise geçmiş açısından ileri sarma. Modelde yalnızca o iki kural varken etiket yerinden oynuyor:
 
 ```bash
 # Nerede: a klonu · Önkoşul: önceki blok · Değişen durum: yalnızca yarim.git kopyası; orada v1.4.0 başka bir commit'e geçer
@@ -367,7 +369,7 @@ Geçiş sırası da toplanmaya yaslanıyor: yeni ruleset'ler klasik kural dururk
 - **Doğrulanabilir özellik:** SLSA v1.2 kaynak gereksinimlerinden biri, etiketlerin taşınmasının ve silinmesinin engellenmesi: `git ls-remote origin refs/tags/v1.4.0` sürüm günündeki kimliği verir. CICD-SEC-1 için koyduğumuz ölçüt: `main`'in ve her sürüm dalının `rules/branches` cevabında `pull_request`, `required_status_checks`, `non_fast_forward` ve `deletion` türlerinin dördü de var (boş olmayan cevap yetmez, onu `gecmis` tek başına doldurur), `v*` etiketlerini hedefleyen ruleset'ler etkin ve bypass listesindeki her satırın sahibi, modu ve gözden geçirme tarihi yazılı.
 - **Negatif test:** Deney deposunda `release/1.4`'e yeni bir commit ekle. Kural dosyasının adını değiştirince push `kurallar okunamadı`, dosyayı geri koyup `release*`'ı `release/*` yapınca `surum: push-yok` diye reddedilmeli. Kendi test deponda, bypass listesinde olmayan bir Admin hesabıyla `main`'e push, `release/` altındaki bir deneme dalını silme, etiketi taşıma ve onaysız birleştirme denemelerinin dördü de reddedilmeli; varsayılan dalı silmek kural olmadan da reddedildiği için bir şey sınamaz.
 - **Üretimde sinyal:** Rule Insights'ta bypass sayısı ve bypass eden; denetim kaydında `repository_ruleset.update`, `repository_ruleset.destroy` ve `protected_branch.policy_override`; Activity görünümünde `main` ve sürüm dallarına doğrudan push ya da zorla push; etiketlerin kimliğinin sürüm kaydıyla karşılaştırılması.
-- **Kalan risk:** Kuralı değiştirebilen hesap kuralın kendisidir; depodaki iki ruleset'i her Admin, dördünü birden owner kapatabilir ve geriye yalnızca 180 günlük iz kalır. Etiket kuralı, etiketlenen commit'in incelendiğini söylemez. Onay zorunluluğu incelemenin iyi yapıldığını, Copilot onayı sayılıyorsa bir insanın baktığını da söylemez. Commit'leri başka bir yoldan dala giren PR, kuralları sağlamadan da birleşmiş görünebilir (dolaylı birleştirme).
+- **Kalan risk:** Kuralı değiştirebilen hesap kuralın kendisidir; depodaki iki ruleset'i her Admin, dördünü birden owner kapatabilir ve geriye yalnızca 180 günlük iz kalır. Etiket kuralı, etiketlenen commit'in incelendiğini söylemez. Onay zorunluluğu incelemenin iyi yapıldığını da onaylayanın insan olduğunu da söylemez. Commit'leri başka bir yoldan dala giren PR, kuralları sağlamadan da birleşmiş görünebilir (dolaylı birleştirme).
 
 ### Sırada ne var
 
@@ -392,6 +394,8 @@ Bu yazının kuralları, push edenin kim olduğunu platformun bildiğini varsayd
 - GitHub Docs. *About commit signature verification* — arayüzden birleştirmenin GitHub'ın anahtarıyla imzalanması. Erişim: 23 Aralık 2026. [Bağlantı](https://docs.github.com/en/authentication/managing-commit-signature-verification/about-commit-signature-verification)
 - GitHub Docs. *Configuring code review by GitHub Copilot* — onayın zorunlu onaya sayılması. Erişim: 23 Aralık 2026. [Bağlantı](https://docs.github.com/en/copilot/how-tos/copilot-on-github/set-up-copilot/configure-code-review)
 - GitHub Changelog. *Copilot code review can now approve pull requests* (1 Eylül 2026). Erişim: 23 Aralık 2026. [Bağlantı](https://blog.github.com/changelog/2026-09-01-copilot-code-review-can-now-approve-pull-requests/)
+- GitHub Docs. *Disabling or limiting GitHub Actions for your organization* — iş akışlarının PR açma ve onaylama izni, yeni organizasyondaki varsayılanı. Erişim: 23 Aralık 2026. [Bağlantı](https://docs.github.com/en/organizations/managing-organization-settings/disabling-or-limiting-github-actions-for-your-organization)
+- GitHub Changelog. *GitHub Actions: Prevent GitHub Actions from approving pull requests* (14 Ocak 2022) — iş akışı onayının zorunlu onayı karşılaması; izin o tarihte açık geliyordu. Erişim: 23 Aralık 2026. [Bağlantı](https://blog.github.com/changelog/2022-01-14-github-actions-prevent-github-actions-from-approving-pull-requests/)
 - GitHub Docs. *Workflows* — iş akışı sürümünün olayın commit'inden alınması. Erişim: 23 Aralık 2026. [Bağlantı](https://docs.github.com/en/actions/concepts/workflows-and-actions/workflows)
 - GitHub Docs. *Using the activity view to see changes to a repository*. Erişim: 23 Aralık 2026. [Bağlantı](https://docs.github.com/en/repositories/viewing-activity-and-data-for-your-repository/using-the-activity-view-to-see-changes-to-a-repository)
 - GitHub Docs. *Reviewing the audit log for your organization* — 180 gün, üç aylık görünüm, API'nin planı. Erişim: 23 Aralık 2026. [Bağlantı](https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/reviewing-the-audit-log-for-your-organization)

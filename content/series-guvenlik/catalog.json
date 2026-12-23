@@ -158,10 +158,12 @@
         "zorla-push",
         "revert"
       ],
-      "contentHash": "sha256:69261fdebc22fe7c6f4b3189266b727c14c69cf3bee5e6a35cf0aab450028b79",
+      "contentHash": "sha256:8b7e65b8ff2063f9fe3d922c0da0da418c0461984a0e8796e00dd098408b07b9",
       "path": "content/series-guvenlik/articles/version-control/kod-kaybetmeden-geri-almak.md",
       "relatedArticleIds": [],
-      "classificationBatch": 3
+      "classificationBatch": 3,
+      "revisedAt": "2026-12-23",
+      "revisionNote": "Reflog süreleri düzeltildi: Git 2.50.0–2.56.1'de bir hata yüzünden ulaşılabilir girdiler de 90 değil 30 günde siliniyor. Süreleri sabitleyen iki ayar eklendi."
     },
     {
       "articleId": "article_062b627c-e52d-4b82-aa77-8ceca20616ae",
@@ -178,10 +180,12 @@
         "gerekli-kontrol",
         "birlestirme-kuyrugu"
       ],
-      "contentHash": "sha256:73d357afbf76b69de9f2176870a418232a7067f30d4598f2472f7fbcb0e2006b",
+      "contentHash": "sha256:430957c141576d3d534361b21aeb71ec86c9fcde9d7660a10e68a690daddd107",
       "path": "content/series-guvenlik/articles/collaboration-and-delivery/github-ekip-akisi-push-pr-merge-dagitim.md",
       "relatedArticleIds": [],
-      "classificationBatch": 4
+      "classificationBatch": 4,
+      "revisedAt": "2026-12-23",
+      "revisionNote": "'Zorunlu onay bir insanın baktığını kanıtlar' cümlesi düzeltildi: ayarları açıksa bir iş akışının ve 1 Eylül 2026'dan beri Copilot'un onayı da sayılıyor. Öneri ve karar kartı buna göre değişti."
     },
     {
       "articleId": "article_2bb514ae-50bc-4555-b83e-0855a87cf1ed",
@@ -238,10 +242,12 @@
         "bypass",
         "denetim-kaydi"
       ],
-      "contentHash": "sha256:47731d583bb507b4c720e52b57c5da4f8d56e065e8f522377dde03acd1fc72a1",
+      "contentHash": "sha256:b273ea4e0133c25468be161aefc03d41d2c0b1f5526a99c9735cee9b1c2c37a7",
       "path": "content/series-guvenlik/articles/organization-governance/kurali-platforma-yazmak-ruleset-dal-korumasi-bypass.md",
       "relatedArticleIds": [],
-      "classificationBatch": 5
+      "classificationBatch": 5,
+      "revisedAt": "2026-12-23",
+      "revisionNote": "Onayı anlatan paragraf ve karar kartı düzeltildi: Copilot onayı kapalıyken de zorunlu onay bir insanın baktığını göstermez; Actions izin veriyorsa bir iş akışının onayı da sayılıyor."
     }
   ]
 }

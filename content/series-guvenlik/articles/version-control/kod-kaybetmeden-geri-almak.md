@@ -12,9 +12,11 @@ tags:
   - reflog
   - zorla-push
   - revert
-content_hash: sha256:69261fdebc22fe7c6f4b3189266b727c14c69cf3bee5e6a35cf0aab450028b79
+content_hash: sha256:8b7e65b8ff2063f9fe3d922c0da0da418c0461984a0e8796e00dd098408b07b9
 classification_version: 1
 classification_batch: 3
+revised_at: "2026-12-23"
+revision_note: "Reflog süreleri düzeltildi: Git 2.50.0–2.56.1'de bir hata yüzünden ulaşılabilir girdiler de 90 değil 30 günde siliniyor. Süreleri sabitleyen iki ayar eklendi."
 ---
 ## Geri al, ama neyi?
 
@@ -173,7 +175,31 @@ Your branch is up to date with 'origin/main'.
 
 `git switch --detach` kılavuzun deyişiyle inceleme ve atılabilir denemeler içindir: HEAD bir dalı değil doğrudan bir commit'i gösterir. Bu duruma **ayrık HEAD (detached HEAD)** denir. Burada yapılan commit'i yalnızca HEAD gösterir; HEAD başka yere geçince onu hiçbir şey göstermez ve kılavuz böyle bir commit'in, bir ref oluşturulmadıkça rutin çöp toplamayla silineceğini yazar. Git uyarıyı kimliğiyle verdi; kimlik kaçırılsa bile `HEAD@{1}` aynı commit'i gösteriyor ve `kanarya-testi` dalı onu yeniden ulaşılabilir kıldı. Git'in zihinsel modelini kurduğumuz yazının cümlesi burada da geçerli: dal bir işaretçidir. Kurtarmak, kaybolan commit'e yeni bir işaretçi yazmaktan ibaret.
 
-Kaydın iki sınırı var. Birincisi süre. `git gc`, varsayılan olarak ulaşılabilir commit'lere ait günlük girdilerini 90 günde (`gc.reflogExpire`), dalın ucundan ulaşılamayanları 30 günde (`gc.reflogExpireUnreachable`) siler; günlükte de bir ref'te de kalmayan nesneleri iki haftalık güvenlik süresinden sonra temizler (`gc.pruneExpire`). Çöp toplama elle çalıştırılmayı da beklemez; kılavuza göre nesne yaratan sıradan komutlar depo yeterince büyüdüğünde onu kendiliğinden başlatır. İkincisi yer. Reflog yerel depoda tutulur: uzak depoya gönderilmez, başkasının klonunda senin günlüğün yoktur.
+Kaydın iki sınırı var. Birincisi süre. Kılavuza göre `git gc`, varsayılan olarak günlük girdilerini 90 günde (`gc.reflogExpire`), dalın ucundan ulaşılamayanları daha erken, 30 günde (`gc.reflogExpireUnreachable`) siler; günlükte de bir ref'te de kalmayan nesneleri iki haftalık güvenlik süresinden sonra temizler (`gc.pruneExpire`). Çöp toplama elle çalıştırılmayı da beklemez; nesne yaratan sıradan komutlar onu kendiliğinden başlatabilir.
+
+Süre Git'in sürümüne de bağlı. 2.50.0–2.56.1'in kodunda bu iki varsayılan birbirinin yerine yazılmış. `gc.reflogExpire` ulaşılabilirliğe bakmadan her girdiye uygulandığı için bu sürümlerde çöp toplama, HEAD'in ve dalların günlüğünde 30 günü geçen her girdiyi siliyor; hata bir sonraki sürüm olan 2.98.0'da düzeltildi. 2.55.0'da denedik: 45 gün önce yazılmış girdilerin ulaşılabilir olanı da ulaşılamayanı da gitti. Kaybolan bir commit'in süresi zaten 30 gündü; hatanın kısalttığı, hâlâ ulaşılabilir olan girdilerin süresi. Bu, dal silerken de önemli: son commit'i kırk gün önce atılmış bir dalı bugün silersen günlükte izini bulamayabilirsin. Kılavuzdaki süreleri geri getirmek için ikisini de kendin yaz; ikisi de yazılıyken hata devre dışı kalıyor:
+
+```bash
+# Nerede: kendi makinende, herhangi bir klasör; deney kabuğunda değil, orada ayar geçicidir
+# Önkoşul: Git 2.50.0–2.56.1. Önce son satırı tek başına çalıştır: boş dönerse ikisini de yaz,
+# çıkan değer seninse ezme. Yalnız gc.reflogexpireunreachable çıkarsa ilk satır yine gerekli:
+# tek başına o, 30 günde silinmeyi önlemez
+# Değişen durum: kullanıcı düzeyindeki Git ayarın, yani bütün depoların
+# Veri kaybı riski: son satır boş döndüyse yok; daha uzun bir değeri ezersen eski girdiler silinir
+# Doğrulama: son satır iki süreyi de birimiyle gösterir
+git config --global gc.reflogExpire "90 days"
+git config --global gc.reflogExpireUnreachable "30 days"
+git config --global --get-regexp reflogexpire
+```
+
+```text
+gc.reflogexpire 90 days
+gc.reflogexpireunreachable 30 days
+```
+
+Bu ayar örnekteki dalın izini, dal silindikten sonraki ilk çöp toplamaya kadar korur. Daha fazlasını vermez: kaybolan commit'in 30 günü, günlük girdisinin yazıldığı günden işler. Daha uzun süre tanımak istersen ikinci değeri de `"90 days"` yap. Birimi atlama: tek başına `30`, ayın 30'u diye okunuyor; denediğimizde dün düşen commit'in girdisi bile ilk çöp toplamada silindi.
+
+Kaydın ikinci sınırı yer. Reflog yerel depoda tutulur: uzak depoya gönderilmez, başkasının klonunda senin günlüğün yoktur.
 
 *Gözlem ve kanıt.* Bu sınır silinen dalda belirleyici oluyor. Dün squash ile birleşen eski fatura dalı sabah uzak depodan silindi; geliştirici yerel kopyayı da silmeye kalkıyor:
 
@@ -374,7 +400,7 @@ Geri döndürme anahtarı yalnızca son anlık görüntüden çıkardı; geçmi�
 - **Doğrulanabilir özellik:** Paylaşılmış bir dalın her güncellemesi bir ileri sarmadır: `git merge-base --is-ancestor <eski uç> <yeni uç>` 0 döner. Kendi dalındaki zorla push yalnızca uzak dalın ucu yerelde görülüp bütünleştirildiyse geçer; `--force-if-includes` bu koşulu gönderim anında, yerel dalın günlüğüne bakarak denetler. Geri döndürülen değişikliğin yeniden geldiği `git grep` ile içerikte doğrulanır.
 - **Negatif test:** Deney deposunda getirmeden önce `--force-with-lease` "stale info", getirmeden sonra `--force-with-lease --force-if-includes` "remote ref updated since checkout" ile reddeder; yalnız kira kabul eder ve test commit'i düşer. `revert -m 1`'den sonra yeniden birleştirme "Already up to date" der. `reset --hard`'tan sonra taslak satır hiçbir günlük girdisinde yoktur.
 - **Üretimde sinyal:** Zorla push'lar ve dal silmeleri görünür tutulur ve sahibine sorulur; `main`'e PR dışından gelen birleştirmeler ve dolaylı birleşmiş görünen PR'lar ayrıca sayılır; geri döndürme ve "Reapply" commit'leri inceleme kaydıyla eşleştirilir.
-- **Kalan risk:** Hazırlık alanına hiç eklenmemiş değişiklik `reset --hard` ya da `clean` ile geri gelmez. Günlük yereldir ve sürelidir: varsayılan 90 gün, ulaşılamaz girdiler için 30 gün; günlükte de kalmayan nesneler iki haftalık sürenin ardından temizlenir. Başkasının klonundaki kopya senin kontrolünde değildir ve geri döndürme içeriği geçmişten silmez. Zorla push'u ve silmeyi engellemek komutun değil, platformun işidir.
+- **Kalan risk:** Hazırlık alanına hiç eklenmemiş değişiklik `reset --hard` ya da `clean` ile geri gelmez. Günlük yereldir ve sürelidir: kılavuza göre varsayılan 90 gün, ulaşılamaz girdiler için 30 gün; Git 2.50.0–2.56.1'de ikisi için de 30 gün. Günlükte de kalmayan nesneler iki haftalık sürenin ardından temizlenir. Başkasının klonundaki kopya senin kontrolünde değildir ve geri döndürme içeriği geçmişten silmez. Zorla push'u ve silmeyi engellemek komutun değil, platformun işidir.
 
 ### Sırada ne var
 
@@ -387,7 +413,7 @@ Bu yazıdaki kazaların hepsi bir komutla geri alındı ama hepsi aynı kapıdan
 - Git projesi. *git-revert Documentation* (son güncelleme: Git 2.54.0) — `-m`. Git başvuru kılavuzu. Erişim: 21 Ekim 2026. [Bağlantı](https://git-scm.com/docs/git-revert)
 - Git projesi. *How to revert a faulty merge* (Linus Torvalds ve Junio C Hamano, 2008; Git 2.56.0 belgeleri). [Bağlantı](https://github.com/git/git/blob/v2.56.0/Documentation/howto/revert-a-faulty-merge.adoc)
 - Git projesi. *git-reflog Documentation* (son güncelleme: Git 2.51.1). Git başvuru kılavuzu. Erişim: 21 Ekim 2026. [Bağlantı](https://git-scm.com/docs/git-reflog)
-- Git projesi. *git-gc Documentation* (son güncelleme: Git 2.52.0) — `gc.reflogExpire`, `gc.reflogExpireUnreachable`, `gc.pruneExpire`. Git başvuru kılavuzu. Erişim: 21 Ekim 2026. [Bağlantı](https://git-scm.com/docs/git-gc)
+- Git projesi. *git-gc Documentation* (son güncelleme: Git 2.98.0) — `gc.reflogExpire`, `gc.reflogExpireUnreachable`, `gc.pruneExpire`. Git başvuru kılavuzu. Erişim: 23 Aralık 2026. [Bağlantı](https://git-scm.com/docs/git-gc)
 - Git projesi. *git-push Documentation* (son güncelleme: Git 2.55.0) — `--force`, `--force-with-lease`, `--force-if-includes`. Git başvuru kılavuzu. Erişim: 21 Ekim 2026. [Bağlantı](https://git-scm.com/docs/git-push)
 - Git projesi. *git-config Documentation* (son güncelleme: Git 2.56.0) — `push.useForceIfIncludes`. Git başvuru kılavuzu. Erişim: 21 Ekim 2026. [Bağlantı](https://git-scm.com/docs/git-config)
 - Git projesi. *git-checkout Documentation* (son güncelleme: Git 2.55.0) — Detached HEAD. Git başvuru kılavuzu. Erişim: 21 Ekim 2026. [Bağlantı](https://git-scm.com/docs/git-checkout)
@@ -397,6 +423,8 @@ Bu yazıdaki kazaların hepsi bir komutla geri alındı ama hepsi aynı kapıdan
 - Git projesi. *git-branch Documentation* (son güncelleme: Git 2.56.0) — `-d`, `-D`. Git başvuru kılavuzu. Erişim: 21 Ekim 2026. [Bağlantı](https://git-scm.com/docs/git-branch)
 - Git projesi. *git-fsck Documentation* (son güncelleme: Git 2.53.0) — `--lost-found`. Git başvuru kılavuzu. Erişim: 21 Ekim 2026. [Bağlantı](https://git-scm.com/docs/git-fsck)
 - Git projesi. *Git 2.43.0 Release Notes* — `git revert`'ün bir geri döndürmeyi geri döndürürken yazdığı varsayılan mesaj. [Bağlantı](https://github.com/git/git/blob/v2.56.0/Documentation/RelNotes/2.43.0.adoc)
+- Git projesi. *Git 2.98.0 Release Notes* — yer değiştirmiş günlük sürelerinin düzeltilmesi. [Bağlantı](https://github.com/git/git/blob/v2.98.0/Documentation/RelNotes/2.98.0.adoc)
+- Git projesi. *reflog.h* (Git 2.50.0) — `REFLOG_EXPIRE_OPTIONS_INIT`, yer değiştirmiş varsayılanlar. [Bağlantı](https://github.com/git/git/blob/v2.50.0/reflog.h)
 - Chacon, S. & Straub, B. *Pro Git* (2. baskı) — 7.7 Reset Demystified, 10.7 Maintenance and Data Recovery. Erişim: 21 Ekim 2026. [Bağlantı](https://git-scm.com/book/en/v2)
 - GitHub Docs. *Deleting and restoring branches in a pull request*. Erişim: 21 Ekim 2026. [Bağlantı](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-branches-in-your-repository/deleting-and-restoring-branches-in-a-pull-request)
 - GitHub Docs. *Reverting a pull request*. Erişim: 21 Ekim 2026. [Bağlantı](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/reverting-a-pull-request)

@@ -454,13 +454,14 @@ durum üretim run'ında yeniden doğrulanır (`ARASTIRMA.md` borçları).
 
 ### 8. Kod Kaybetmeden Geri Almak: Hangi Komut Neyi Değiştirir?
 
-- **Durum:** yayında (run 4, kohort 3) · slug `kod-kaybetmeden-geri-almak` · bir şekil (`zorla-push-kira.svg`);
+- **Durum:** yayında (run 4, kohort 3; revizyon işareti 2026-12-23) · slug `kod-kaybetmeden-geri-almak` · bir şekil (`zorla-push-kira.svg`);
   komut × etki tablosu Markdown'da.
 - **Yayımlanan biçim (run 4):** 22 Ekim sabahı, 7'nin son durumundan (kurulum 7'yi deneme dalları ve `y` klonu
   olmadan sıkıştırır). Üç fiil (git(1) "Reset, restore and revert"), on satırlık tablo, `--abort` ile 2'nin kısmi
   başarısızlık geri çağrısı; reset biçimleri ` M`/`MM`/` M`/temiz, `--hard` taslak satırı siler. Reflog:
   `8820cfa` günlükte, `eacea0f main@{4}`; ayrık HEAD'de XXE kanaryası `0594ea1` → `kanarya-testi`; süreler
-  90/30 gün ve iki hafta. Yönetici vakası (silinen dal): `-d` squash yüzünden reddeder, `-D` kimliği bırakır,
+  90/30 gün ve iki hafta (kılavuz; Git 2.50.0–2.56.1'de hepsi 30 gün, karar #63). Yönetici
+  vakası (silinen dal): `-d` squash yüzünden reddeder, `-D` kimliği bırakır,
   dalın günlüğü gider, HEAD günlüğü kalır; GitHub "Restore branch". Teşhis: `fetch && reset --hard origin/main`
   tarifi (hazırlıktaki içerik `fsck --lost-found` ile bulunur, yalnız çalışma ağacındaki bulunmaz; `--keep`).
   Zorla push: fetch first, stale info, arka plan `fetch`, remote ref updated since checkout, yalnız kirayla
@@ -488,8 +489,8 @@ durum üretim run'ında yeniden doğrulanır (`ARASTIRMA.md` borçları).
   birleştirme commit'inin `revert -m 1` ile geri alınması ve sonradan yeniden birleştirmenin etkisi
   (başvuru kılavuzundaki uyarı).
 - **Kalan risk:** commit'lenmemiş değişiklik (`reset --hard`, `clean`) geri gelmez; `reflog` yerel ve
-  sürelidir (varsayılan 90 gün; ulaşılamaz girdiler 30 gün); başkasının klonundaki kopya senin
-  kontrolünde değildir.
+  sürelidir (kılavuzda 90 gün, ulaşılamaz girdiler 30 gün; Git 2.50.0–2.56.1'de hepsi 30 gün); başkasının klonundaki
+  kopya senin kontrolünde değildir.
 - **Yönetici vakası:** yanlışlıkla `main`'e push (geri alma); silinen dal.
 - **Şekil planı:** komut × alan matrisi Markdown tablosu olarak kalır; şekil: zorla push'un uzak dal
   işaretçisini nereye taşıdığı ve `reflog` izinin nerede kaldığı.
@@ -504,7 +505,7 @@ durum üretim run'ında yeniden doğrulanır (`ARASTIRMA.md` borçları).
 
 ### 9. GitHub'da Ekip Akışı: Push, PR, Merge ve Dağıtım Ayrı Kararlardır
 
-- **Durum:** yayında (run 5, kohort 4) · slug `github-ekip-akisi-push-pr-merge-dagitim` · iki şekil
+- **Durum:** yayında (run 5, kohort 4; revizyon işareti 2026-12-23) · slug `github-ekip-akisi-push-pr-merge-dagitim` · iki şekil
   (`iki-taraf-bes-karar.svg`, `yesil-kontrol-baska-birlesim.svg`).
 - **Yayımlanan biçim (run 5):** 8'in kazalarından sonra 22 Ekim akşamı "main yalnız PR'la" kararı (4'ün "incelemesiz yol kayma
   doğurur" ilkesi geri çağrıldı); 23 Ekim'de iki PR (#41 `kdv` → `kdvGosterimi`, #42 e-arşiv satırı `kdv`'yi okuyor; #42'yi XXE
@@ -549,7 +550,8 @@ durum üretim run'ında yeniden doğrulanır (`ARASTIRMA.md` borçları).
   CODEOWNERS'ın kendi satırının korunması; birleştirme kuyruğu kullanılıyorsa iş akışının
   `merge_group` olayını dinlemesi.
 - **Kalan risk:** dolaylı birleştirme (aynı commit'ler başka yoldan tabana ulaşırsa PR, koruma
-  koşulları sağlanmamış olsa da birleşmiş görünür); inceleme kalitesi kural değil kültürdür.
+  koşulları sağlanmamış olsa da birleşmiş görünür); inceleme kalitesi kural değil kültürdür; zorunlu onay, onaylayanın
+  insan olduğunu göstermez (iş akışı ve Copilot onayı, karar #63).
 - **Plan koşulları (Ekim 2026):** özel depoda korumalı dal ve kod sahipleri için GitHub Pro, Team ya
   da Enterprise; birleştirme kuyruğu organizasyona ait herkese açık depolarda ve Enterprise Cloud
   kullanan organizasyonların özel depolarında.
@@ -668,7 +670,7 @@ durum üretim run'ında yeniden doğrulanır (`ARASTIRMA.md` borçları).
 
 ### 12. Kuralı Platforma Yazmak: Ruleset, Dal Koruması ve Bypass
 
-- **Durum:** yayında (run 6, kohort 5) · slug `kurali-platforma-yazmak-ruleset-dal-korumasi-bypass` · iki şekil
+- **Durum:** yayında (run 6, kohort 5; revizyon işareti 2026-12-23) · slug `kurali-platforma-yazmak-ruleset-dal-korumasi-bypass` · iki şekil
   (`yanlis-push-kurtarma.svg`, `iki-ruleset-uc-deneme.svg`).
 - **Yayımlanan biçim (run 6):** 9 Kasım akşamı `platform-a` yanlışlıkla `main`'e push ediyor, klasik korumanın kısıtları Admin'e
   varsayılan olarak uygulanmadığı için kabul ediliyor; ertesi sabah gerekli kontrol hiçbir PR'da başlamıyor. Kurallar bare
@@ -730,7 +732,8 @@ durum üretim run'ında yeniden doğrulanır (`ARASTIRMA.md` borçları).
   yenileme), etiketi açan sürüm betiği (`etiket-ac` listesindeki hesapla koşar), 2FA zorunluluğunda çıkarılacak `dagitim-botu`
   (`altyapi`). 11 kişisel token'ları ve uygulama yetkilerini açıkça bu konuya bıraktı; dış katkıcı, deploy anahtarı ve 2FA 11'de,
   bypass modları 12'de kuruldu, 13 gloss'larını tekrar etmez. 9 Kasım'da iş akışı dosyasının PR'sız
-  değişmesi (12) bu yazının güvenilmeyen girdi konusuna bağlanabilir. Ekim 2026 sonrası değişen ürün davranışı: `ARASTIRMA.md` §25.
+  değişmesi (12) bu yazının güvenilmeyen girdi konusuna bağlanabilir. Bir iş akışının `GITHUB_TOKEN` ile PR onaylaması 9'da tek
+  cümleyle geçti; ayarı ve riski burada kurulur (`ARASTIRMA.md` §29). Ekim 2026 sonrası değişen ürün davranışı: `ARASTIRMA.md` §25.
 - **Senaryo:** bir action'ın etiketi başka bir commit'e taşınır; fork'tan gelen PR'ın başlığı bir
   kabuk adımında çalışır; bir PAT bir log'a sızar; ayrılan bir çalışanın deploy anahtarı hâlâ
   geçerlidir.
@@ -1442,3 +1445,9 @@ yalnızca karşılayacak yazının numarası güncellendi.
   bölünüyordu (11'in erişim listesi beş, 12'nin politika tablosu dört sütunken); ikisi üç sütuna indi, dört genişlikte bölünen
   sözcük ve taşma kalmadı. 12'nin öteki iki tablosunda `pull_request` ve `rules/branches` yalnızca 390 px ve altında bölünüyor;
   denenen öteki düzenler bunu gidermedi ya da iki soruyu tek sütuna sıkıştırdı. İçerik kapısı bölünmeyi görmez.
+- **#63 (2026-12-23, bakım) Serinin ilk üç revizyon işareti:** Kullanıcının isteğiyle 8'in reflog süresi ve 9'un "zorunlu onay
+  bir insanın baktığını kanıtlar" cümlesi düzeltildi; 12'de 9'daki yanlışın dar hâli (yalnız Copilot'a bağlı) hizalandı. Üçü de okurun
+  anladığını değiştirdiği için işaret aldı (`SOZLESME.md` §9); 12 yayımlandığı gün işaretlendi, çünkü cümle karar kartındaydı.
+  Kılavuz normatif kaldı, sürüm farkı ayrı paragrafta yazıldı; önerilen iki ayar okurun kendi makinesini değiştirdiği için tam
+  komut bloğu oldu; ardından ayarın neyi değiştirmediği yazıldı (kaybolan commit'in 30 günü). 9 ve 12'de yer, aynı yazıdaki cümleler
+  kısaltılarak açıldı (3.600 ve 3.600 kelime; tavan 3.600). Diğer bakım borçları bu işin dışında bırakıldı.

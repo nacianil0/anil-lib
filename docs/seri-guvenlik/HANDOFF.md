@@ -4,7 +4,8 @@
 > defterler `YOL-HARITASI.md`'de, kaynak kanıtı `ARASTIRMA.md`'de. Yeni oturum sırasıyla okur:
 > SOZLESME → bu dosya → YOL-HARITASI'nın sıradaki yazıları. Trigger: `docs/seri-guvenlik/TRIGGER.md`.
 
-Son güncelleme: 2026-12-23 · Durum: **Run 6 tamamlandı (yazı 11–12 yayında, kohort 5; "Organizasyonu Yönetmek" fazı açıldı).**
+Son güncelleme: 2026-12-23 · Durum: **Run 6 tamamlandı (yazı 11–12 yayında, kohort 5; "Organizasyonu Yönetmek" fazı açıldı);
+aynı gün yazı 8 ve 9'da birer yanlış bilgi düzeltildi, 12 buna hizalandı (serinin ilk üç revizyon işareti).**
 Sıradaki run yazı 13–14'ü üretir: 13 bu fazı kapatır, 14 uygulama güvenliği eksenini kimlikle açar.
 
 ## Cursor ve güvenli başlangıç
@@ -17,7 +18,7 @@ Sıradaki run yazı 13–14'ü üretir: 13 bu fazı kapatır, 14 uygulama güven
 | Sıradaki güvenli başlangıç | Yazı 13 ve 14 (`BATCH=2+1`), `reading_order` 13–14; 13 faz-05 ve kategori `organization-governance`, 14 faz-06 ve kategori `identity-and-access` (klasör `content/series-guvenlik/articles/identity-and-access/` henüz yok) |
 | Sıradaki kohort | `classification_batch: 6` |
 | Kalan | 13 yazı; `BATCH=2+1` ile 7 run, sonuncusu yalnızca yazı 25 |
-| TRIGGER kipi | Üretim (bakım kipi değil); yayımlanmış yazılar için iki yüksek öncelikli bakım borcu var (`ARASTIRMA.md` §29) |
+| TRIGGER kipi | Üretim (bakım kipi değil); yüksek öncelikli bakım borcu kalmadı, orta ve düşük olanlar `ARASTIRMA.md` §29'da |
 | Rotalar | `/guvenlik` (dinamik, oturum ister), `/guvenlik/[slug]` (`dynamicParams = false`) |
 | İçerik | `content/series-guvenlik/{catalog.json, roadmap.json, articles/<kategori>/<slug>.md, assets/<slug>/*.svg}` |
 | Araçlar | `check-series-content.cjs --series=guvenlik`, `check-series-svg.cjs content/series-guvenlik/assets` (argümansız yalnızca AI serisini tarar), `sync-series-hashes.cjs --series=guvenlik [--write]`, `entegre-batch.cjs --series=guvenlik [--write]` |
@@ -33,15 +34,39 @@ Sıradaki run yazı 13–14'ü üretir: 13 bu fazı kapatır, 14 uygulama güven
 | 5 | Git'in Zihinsel Modeli: Dal Bir Kopya Değil, Bir İşaretçidir | `git-zihinsel-modeli-dal-bir-isaretcidir` | `article_32c1b2f0-25e1-4e72-8ffe-306eb32edddf` | `3e69002d9f08` | `dal-yalnizca-isaretci.svg`, `degisikligin-duraklari.svg` |
 | 6 | Uzak Depoyla Eşitlenmek: fetch, pull, push ve origin/main Ne Zaman Değişir? | `uzak-depoyla-esitlenmek-fetch-pull-push` | `article_8d22c85c-1e96-488e-844e-e5a38c854583` | `acc82161e816` | `uc-an-uc-ref.svg`, `iraksama-iki-ret.svg` |
 | 7 | Ayrışan Geçmişi Birleştirmek: Merge, Rebase ve Squash Neyi Değiştirir? | `ayrisan-gecmisi-birlestirmek-merge-rebase-squash` | `article_d744e106-9960-42fc-9d48-922c4a35e94c` | `698d11681c62` | `uc-son-tek-agac.svg`, `squash-sonrasi-taban.svg` |
-| 8 | Kod Kaybetmeden Geri Almak: Hangi Komut Neyi Değiştirir? | `kod-kaybetmeden-geri-almak` | `article_af8ce546-7282-45b8-bba1-6fcc3aa02614` | `69261fdebc22` | `zorla-push-kira.svg` |
-| 9 | GitHub'da Ekip Akışı: Push, PR, Merge ve Dağıtım Ayrı Kararlardır | `github-ekip-akisi-push-pr-merge-dagitim` | `article_062b627c-e52d-4b82-aa77-8ceca20616ae` | `73d357afbf76` | `iki-taraf-bes-karar.svg`, `yesil-kontrol-baska-birlesim.svg` |
+| 8 | Kod Kaybetmeden Geri Almak: Hangi Komut Neyi Değiştirir? | `kod-kaybetmeden-geri-almak` | `article_af8ce546-7282-45b8-bba1-6fcc3aa02614` | `8b7e65b8ff20` | `zorla-push-kira.svg` |
+| 9 | GitHub'da Ekip Akışı: Push, PR, Merge ve Dağıtım Ayrı Kararlardır | `github-ekip-akisi-push-pr-merge-dagitim` | `article_062b627c-e52d-4b82-aa77-8ceca20616ae` | `430957c14157` | `iki-taraf-bes-karar.svg`, `yesil-kontrol-baska-birlesim.svg` |
 | 10 | Sürüm ve Dağıtım: Etiket, GitHub Release ve Geri Dönüş Yolu | `surum-ve-dagitim-etiket-github-release` | `article_2bb514ae-50bc-4555-b83e-0855a87cf1ed` | `1d48fdd1b8a1` | `tasinan-etiket-iki-surum.svg`, `surum-dali-hotfix.svg` |
 | 11 | Organizasyonda Erişim: Roller, Takımlar ve En Az Yetki | `organizasyonda-erisim-roller-takimlar-en-az-yetki` | `article_08956efb-a52d-4328-8849-efbde296632e` | `075b0975750a` | `erisim-yollari.svg`, `ayrilan-hesap.svg` |
-| 12 | Kuralı Platforma Yazmak: Ruleset, Dal Koruması ve Bypass | `kurali-platforma-yazmak-ruleset-dal-korumasi-bypass` | `article_ccb3df5e-6de7-499a-a508-804b9719a1f4` | `47731d583bb5` | `yanlis-push-kurtarma.svg`, `iki-ruleset-uc-deneme.svg` |
+| 12 | Kuralı Platforma Yazmak: Ruleset, Dal Koruması ve Bypass | `kurali-platforma-yazmak-ruleset-dal-korumasi-bypass` | `article_ccb3df5e-6de7-499a-a508-804b9719a1f4` | `b273ea4e0133` | `yanlis-push-kurtarma.svg`, `iki-ruleset-uc-deneme.svg` |
 
 1–2 `owasp-and-verification`, kohort 0; 3–4 `design-and-configuration`, kohort 1; 5–6 `version-control`, kohort 2; 7–8
 `version-control`, kohort 3; 9–10 `collaboration-and-delivery`, kohort 4; 11–12 `organization-governance`, kohort 5; hepsi
-`advanced`. Run 6, yazı 1–10'un dosyalarına, kimliğine, slug'ına, sırasına ve hash'ine dokunmadı.
+`advanced`. Run 6, yazı 1–10'un dosyalarına, kimliğine, slug'ına, sırasına ve hash'ine dokunmadı. Sonraki bakım düzeltmesi yalnızca
+8, 9 ve 12'nin gövdesini, hash'ini ve revizyon alanlarını değiştirdi; kimlik, slug, sıra, H2/H3 başlıkları ve şekiller aynı.
+
+## Bakım düzeltmesi (2026-12-23, run 6'dan sonra)
+
+- **İstek:** kullanıcı "Düzelt, main'e gönder" dedi; kapsam `ARASTIRMA.md` §29'un iki "Yüksek" satırı ve bunların
+  yayıldığı yer. Yeni yazı üretilmedi, cursor ve kohort değişmedi.
+- **8 (2.856 kelime):** kılavuzdaki 90 ve 30 gün kaynağıyla kaldı; Git 2.50.0–2.56.1'de her girdinin 30 günde silindiği, bunun
+  kurtarmaya etkisi, iki süreyi elle yazan komut bloğu ve bu ayarın neyi değiştirmediği eklendi; karar kartının
+  "Kalan risk" satırı ve künyeler hizalandı.
+- **9 (3.600 kelime; tavanda, eklenecek yer yok):** "zorunlu onay bir insanın baktığını kanıtlar" kalktı; iş akışının ve
+  Copilot'un onayının hangi ayarla sayıldığı, iki ayarı kapatma önerisi ve dört künye eklendi; karar kartı insan onayını
+  ister, negatif test yalnızca iş akışının onaylamaya çalıştığı PR'ı sınar.
+- **12 (3.600 kelime; tavanda):** onay paragrafına iş akışı eklendi, "Kalan risk" cümlesi koşulsuz oldu, iki Actions
+  künyesi eklendi.
+- **İnceleme:** beş bağımsız bakış 56 bulgu getirdi (4 yüksek, 29 orta, 23 düşük); iki yargıç 54'ünü geçerli, ikisini
+  kısmen geçerli saydı, dört de ek bulgu çıkardı. Son metni iki ayrı denetçi (yeni iddialar, taze okur) okudu: 13 bulgu.
+  Geçerli olanlar metne işlendi. Yazma izinli bir GitHub App'in onayı yalnız üçüncü taraf denemelerinde göründüğü için
+  yazıya girmedi.
+- **Kapılar:** içerik, hash ve şekil kapıları temiz; birim testleri 55 dosya / 967; yalıtılmış kopyada yapı; on uçtan uca
+  dosyada 112 test geçti, biri atlandı; üç yazı × üç tema × üç genişlikte taşma yok; yazıyı önceden okumuş okur senaryosu
+  14/14; üç yazının 27 komut bloğunun çıktısı metinle aynı.
+- **Yayılma:** öteki dokuz yazıda, katalog özetlerinde ve şekillerde aynı iki iddia aranıp bulunmadı.
+- **Dosyalar:** üç yazı, `catalog.json` (hash ve revizyon alanları),
+  `docs/seri-guvenlik/{HANDOFF,YOL-HARITASI,ARASTIRMA}.md`, `.wolf/`.
 
 ## Son üretim run'ı: run 6 (2026-12-23)
 
@@ -93,7 +118,10 @@ Ham çıktılar `artifacts/guvenlik-run6/` altında (gitignore; yalnızca bu mak
 ## Run öncesinden gelen, değişmeyen durumlar
 
 - `tests/e2e/reader-data.spec.ts`'in iki senkron testi yerelde veritabanı olmadığı için kalıyor; run 6'da o dosya ve seriye
-  dokunmayan öteki uçtan uca dosyalar koşturulmadı.
+  dokunmayan öteki uçtan uca dosyalar koşturulmadı. Bakım düzeltmesinde o dosya
+  yine koşturulmadı, öteki on dosya koşturuldu. `public-access.spec.ts`'in "the series page resets local progress without a
+  server" testi bir kez kaldı, sekiz tekrarda ve dosyanın yeniden koşumunda geçti: kaydırmanın kaydedilmesini beklemeden
+  sayfadan ayrılıyor.
 - Yerelde `/api/reader-sync` 503 döner (`DATABASE_URL` yok; beklenen davranış).
 - Render betiğinin "ham `undefined`" denetimi yazı 2, 4 ve 11'de her ölçümde işaret verir (sözcük kod bloğunun parçası; içerik doğru, denetim kaba).
 - Önceki handoff'un artık geçerli olmayan maddeleri: lint tabanı (14 hata) temizlenmiş, bulgu yok; test tabanı run öncesi 55 dosya / 963 test, run 6'dan sonra 967;
@@ -105,10 +133,9 @@ Ham çıktılar `artifacts/guvenlik-run6/` altında (gitignore; yalnızca bu mak
 
 - **Commit / push:** run 6'nınki yapıldı: kullanıcı run sürerken "görev tamamlanınca pushla main'e" dedi; PR açılmadı, force
   kullanılmadı. İzin o iş içindi; sonraki run'ın commit'i ve push'u yine kullanıcının sözünü bekler.
-- **Yayımlanmış iki yazının düzeltilmesi:** 8'in reflog süresi (Git 2.50.0–2.56.1) ve 9'un "zorunlu onay bir insanın baktığını
-  kanıtlar" cümlesi (`ARASTIRMA.md` §29). İkisi de okurun anladığını değiştirdiği için §9'a göre revizyon işareti ister; bu run
-  üretim kipinde olduğundan gövdelere dokunulmadı.
-- **Deploy:** `main`'e push Vercel üretim dağıtımını kendiliğinden tetikler; run 6'nın push'u da tetikledi. `vercel-build` =
+- **Yayımlanmış iki yazının düzeltilmesi:** yapıldı (yukarıda "Bakım düzeltmesi"). Commit ve push'u da kullanıcının o işe özel
+  sözüyle, doğrudan `main`'e, force'suz yapıldı. `ARASTIRMA.md` §29'un orta ve düşük satırları bu işin dışında kaldı.
+- **Deploy:** `main`'e push Vercel üretim dağıtımını kendiliğinden tetikler; run 6'nın ve bakım düzeltmesinin push'u da tetikledi. `vercel-build` =
   `node scripts/migrate.mjs && next build`; run 6 migration getirmedi. `drizzle/0005`'in canlıya uygulanıp uygulanmadığı ayrıca
   doğrulanmadı (canlı veritabanına bakılmadı).
 - **OWASP'a tutarsızlık bildirimi:** `ARASTIRMA.md` §6.
@@ -118,7 +145,7 @@ Ham çıktılar `artifacts/guvenlik-run6/` altında (gitignore; yalnızca bu mak
 ## Açık borçlar
 
 - Güvenlik ekseni: `ARASTIRMA.md` §6. Git/GitHub hattı: §11 (run 6'nın tarihli iddiaları eklendi). Kaynak içi tutarsızlıklar ve
-  belgelerde cevabı bulunmayanlar: §25. Yayımlanmış yazıların bakım borçları: §29.
+  belgelerde cevabı bulunmayanlar: §25. Yayımlanmış yazıların bakım borçları: §29 (iki yüksek kapandı; orta ve düşük olanlar açık).
 - Açık ileri işaretler (`YOL-HARITASI.md`): 1 → 15; 2 → 23; 5 → 22 (yapıyı kim üretti); 8 → 13 (sızan sırrın yönetici vakası);
   9 → 13 (`permissions`, action sabitleme, iş akışı güvenliği); 11 → 13 (kişisel token'lar, uygulama yetkileri); 12 → 13 ("Sırada
   ne var").

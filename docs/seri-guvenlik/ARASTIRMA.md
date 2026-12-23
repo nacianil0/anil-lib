@@ -274,7 +274,8 @@ sayfadan, "çıkarım:" bizimdir.
   (Pro Git 7.7).
 - Kaynak: `git reflog expire` varsayılan olarak 90 günden eski girdileri (`gc.reflogExpire`), mevcut
   uca ulaşılamayan girdileri 30 günde (`gc.reflogExpireUnreachable`) siler; `git gc` ulaşılamaz
-  nesneleri iki haftalık süreden sonra temizler (`gc.pruneExpire`) (`git-gc`, `git-reflog`).
+  nesneleri iki haftalık süreden sonra temizler (`gc.pruneExpire`) (`git-gc`, `git-reflog`). Kılavuzun yazdığı budur;
+  Git 2.50.0–2.56.1'in kodu farklı davranır (§29).
 - Kaynak: birleştirme commit'ini geri döndürmek, o birleştirmenin getirdiği ağaç değişikliklerini bir
   daha istemeyeceğini beyan eder; sonraki birleştirmeler yalnızca sonradan gelen değişiklikleri
   getirir (`git-revert`, `-m`).
@@ -652,7 +653,7 @@ altında, "About pull requests" `/get-started/` altında. git-scm.com ana sayfas
 | `-m`: birleştirmeyi geri döndürmek ağaç değişikliklerini bir daha istememeyi beyan eder; sonraki birleştirmeler yalnızca ata olmayan commit'leri getirir | git-revert 2.54.0, Options | |
 | Revert'ün revert'ü; dal yeni commit'lerle yeniden yapıldıysa gerekmez | "How to revert a faulty merge" (Linus Torvalds, Junio C Hamano, 2008), v2.56.0 etiketindeki `Documentation/howto/revert-a-faulty-merge.adoc` | git-scm.com/docs/howto sayfası GitHub'daki HEAD'e yönleniyor; künye sabit etiketle verildi |
 | Reflog: dal ve ref uçlarının yerel depoda ne zaman güncellendiği; HEAD günlüğü dal değişimini de tutar; `HEAD@{n}` | git-reflog 2.51.1, Description | |
-| `gc.reflogExpire` 90 gün, `gc.reflogExpireUnreachable` 30 gün, `gc.pruneExpire` iki hafta; nesne yaratan komutlar gc'yi kendiliğinden başlatır | git-gc 2.52.0; git-reflog 2.51.1 `--expire` | |
+| `gc.reflogExpire` 90 gün, `gc.reflogExpireUnreachable` 30 gün, `gc.pruneExpire` iki hafta; nesne yaratan komutlar gc'yi kendiliğinden başlatır | git-gc 2.52.0; git-reflog 2.51.1 `--expire` | Kılavuz metni; 2.50.0–2.56.1'de iki varsayılan kodda yer değiştirmiş (§29) |
 | Ayrık HEAD: HEAD doğrudan commit'i gösterir; ref oluşturulmazsa commit rutin çöp toplamayla silinir | git-checkout 2.55.0, Detached HEAD | |
 | `switch --detach`: inceleme ve atılabilir denemeler için | git-switch 2.55.0 | |
 | `branch -d` yalnızca yukarı akışa ya da HEAD'e tamamen birleşmiş dalı siler | git-branch 2.56.0 | Squash'tan sonra deneyde reddetti |
@@ -991,13 +992,14 @@ ayarı devre dışı. Betikler ve çıktılar `artifacts/guvenlik-run6/` altınd
 
 ## 29. Yayımlanmış yazıların bakım borçları (run 6 taraması, 2026-12-23)
 
-Yayımlanmış 1–10'un ürün ve sürüm iddiaları güncel kaynaklarla karşılaştırıldı. Gövdelere dokunulmadı; düzeltme
-`SOZLESME.md` §9'a göre ayrı bir bakım işidir. Satır numaraları 2026-12-23'teki dosyalara göredir.
+Yayımlanmış 1–10'un ürün ve sürüm iddiaları güncel kaynaklarla karşılaştırıldı. Run 6 gövdelere dokunmadı; düzeltme
+`SOZLESME.md` §9'a göre ayrı bir bakım işidir. İki "Yüksek" satır aynı gün, run'dan sonraki bakım düzeltmesiyle kapandı
+(aşağıda "Kapanan iki borç"); öteki satırlar açık. Satır numaraları run 6 sonundaki dosyalara (`69833ee`) göredir.
 
 | Önem | Yazı ve satır | Bugün yazan | Güncel durum ve kaynak |
 |---|---|---|---|
-| Yüksek | 8: 176, 377 (künye 390) | Ulaşılabilir girdiler 90, ulaşılamayanlar 30 günde silinir | Git 2.50.0–2.56.1'de iki varsayılan yer değiştirmiş; ulaşılabilir girdiler de 30 günde düşüyor. 2.98.0 düzeltti ("Highlights from Git 2.98"; yerelde 2.55.0 ile görüldü). Kayıp commit için 30 gün doğru, "90 gün" bu sürümlerde yanlış güvence. §9'a göre revizyon işareti gerekir |
-| Yüksek | 9: 261, 305 | "inceleme bir insanın" kanıtıdır; "zorunlu onay bir insanın baktığını kanıtlar" | 1 Eylül 2026'dan beri (önizleme; 28 Ekim'de genel kullanım) ayar açılırsa Copilot'un onayı da zorunlu onaya sayılıyor (kapalı gelir). Bu depolarda onay insan baktığını kanıtlamaz |
+| ~~Yüksek~~ düzeltildi (2026-12-23) | 8: 176, 377 (künye 390) | Ulaşılabilir girdiler 90, ulaşılamayanlar 30 günde silinir | Git 2.50.0–2.56.1'de iki varsayılan yer değiştirmiş; ulaşılabilir girdiler de 30 günde düşüyor. 2.98.0 düzeltti ("Highlights from Git 2.98"; yerelde 2.55.0 ile görüldü). Kayıp commit için 30 gün doğru, "90 gün" bu sürümlerde yanlış güvence. §9'a göre revizyon işareti gerekir |
+| ~~Yüksek~~ düzeltildi (2026-12-23) | 9: 261, 305 | "inceleme bir insanın" kanıtıdır; "zorunlu onay bir insanın baktığını kanıtlar" | 1 Eylül 2026'dan beri (önizleme; 28 Ekim'de genel kullanım) ayar açılırsa Copilot'un onayı da zorunlu onaya sayılıyor (kapalı gelir). Bu depolarda onay insan baktığını kanıtlamaz |
 | Orta | 9: 142 | Testler head'in "base'in o anki ucuyla" birleşmiş hâline karşı koşar | 19 Şubat 2026 duyurusundan beri deneme birleştirmesi yalnızca PR'a push gelince, birleştirme tabanı değişince ya da 12 saatten eskiyse yenileniyor; "son üretilen deneme birleştirmesi" doğru |
 | Orta | 9: 261 | "Require approvals" belirli sayıda onay ister | Kişiye bağlanmamış Copilot PR'ında bir onay daha istenir; klasik korumada kapatılamaz (önizleme) |
 | Orta | 5: 116 (künye 344), 136, 247, 279, 327 | SHA-256 isteğe bağlı; "40 karakterlik" kimlik | GitHub'da SHA-256 depo 3 Aralık 2026'dan beri önizlemede; kimlik 64 karakter |
@@ -1014,3 +1016,49 @@ Yayımlanmış 1–10'un ürün ve sürüm iddiaları güncel kaynaklarla karş�
 Değişmeden doğru kalanlar: 10: 213 (değişmez sürümün plan koşulu yazmıyor), 8: 271 ve 9: 303 (korunan dal ve ortam plan
 koşulları), 5: 281 (`actions/checkout` v7.0.1 hâlâ son sürüm). "Ekim 2026 itibarıyla" tarihli satırlar: 1: 110; 2: 181; 5: 116,
 138; 7: 330; 8: 271; 9: 232, 303, 307; 10: 213.
+
+### Kapanan iki borç (bakım düzeltmesi, 2026-12-23)
+
+**8: reflog süreleri.** Kaynak: `reflog.h`'taki `REFLOG_EXPIRE_OPTIONS_INIT` etiketli kaynakta tek tek okundu. 2.49.0'da
+toplam 90, ulaşılamaz 30 gün; 2.50.0, 2.50.1, 2.50.2, 2.51.0–2.51.3, 2.52.0–2.52.1, 2.53.0–2.53.1, 2.54.0–2.54.1, 2.55.0–2.55.1,
+2.56.0 ve 2.56.1'de ikisi yer değiştirmiş; 2.98.0'da yeniden 90 ve 30. 2.98.0 sürüm notu düzeltmeyi adıyla yazıyor. Kılavuz
+metni (`git-gc`, 2.98.0) hiç değişmedi. Kod önce toplam süreye baktığı için bu sürümlerde 30 günü geçen her girdi siliniyor.
+Kaybolan commit'in süresi iki durumda da 30 gündür ve günlük girdisinin yazıldığı günden işler; hata ulaşılabilir girdileri
+kısaltır. 23 Aralık'ta Git for Windows'ta 2.98.0'ın yalnız ön sürümleri (rc0–rc2) vardı; oradaki kararlı sürüm hâlâ etkileniyor.
+
+| Deney (Git 2.55.0.windows.5, boş global ayar) | Sonuç |
+|---|---|
+| Ulaşılabilir 100, 45, 5 günlük ve ulaşılamaz 45, 20 günlük girdiler; `git gc`, `git reflog expire --all`, `git maintenance run --task=reflog-expire` | Üçünde de yalnızca 5 ve 20 günlük olanlar kaldı |
+| İki süre de birimiyle yazılınca (`"90 days"`, `"30 days"`) | Kılavuzdaki davranış: ulaşılabilir 45 ve 5, ulaşılamaz 20 kaldı |
+| İki süre de `"90 days"` yazılınca | Kaybolan 45 günlük girdi de kaldı; yalnız `gc.reflogExpireUnreachable` yazılınca (90 gün ya da `never`) ulaşılabilir olan da kalmadı |
+| Birimsiz `90` ve `30` (23 Aralık'ta) | Git bunları 1990-12-23 ve 2026-12-30 diye okudu; ilk `git gc` dün düşen commit'in girdisini de sildi, ulaşılabilirler kaldı |
+| Küçük depo, HEAD günlüğünde süresi dolmuş 100 girdi, tek `git commit` | `git maintenance run --auto` `git reflog expire --all` çalıştırdı, günlük 100'den 1'e indi; 99 girdide ya da `maintenance.strategy=gc` ile tetiklenmedi |
+| `refs/stash` | Varsayılan ayarda günlüğü hiç silinmedi |
+| Son commit'i 40 günlük dal, `git gc`, sonra `branch -D` | Varsayılanda HEAD günlüğünde iz yok; 90/30 yazılıyken silmeden sonraki ilk `git gc`'ye kadar var; 90/90'da ondan sonra da var |
+| 8'in on iki, 9'un yedi komut bloğu, bugünkü Git ile yeniden | Çıktıların hepsi metinle aynı (8'in bloklarını run 4 Git 2.53.0 ile almıştı) |
+
+**9: onayı kimin verdiği.** İki yol var ve ikincisi 2026'dan eski:
+
+- **Copilot:** 1 Eylül 2026 (önizleme) ve 28 Ekim 2026 (genel kullanım) duyuruları ile "Configuring code review by GitHub
+  Copilot": onay ayar açıksa zorunlu onaya sayılır, ayar kapalı gelir, ücretli Copilot planı ister.
+- **İş akışı:** GitHub Changelog 14 Ocak 2022, Actions'la verilen onayın "Required approvals" şartını karşılayabildiğini kendisi
+  yazıyor ve kapatan ayarı duyuruyor. "Disabling or limiting GitHub Actions for your organization": yeni organizasyonda iş
+  akışları PR açamaz ve onaylayamaz; depo ayarı organizasyondan devralır.
+  2022 duyurusuna göre izin o gün açık geliyordu; bu yüzden yazı "eskilerde Actions izni açık olabilir" der. Aynı ayar PR açmayı da
+  kapatır (Changelog, 3 Mayıs 2022); öneri önce PR açan ve onaylayan otomasyonları listeletir.
+- **Çelişen sayfa:** "Approving a pull request with required reviews" Copilot onayının sayılmadığını yazıyor; not `github/docs`'a
+  Ağustos 2025'te, özellikten önce girmiş. Künyede belirtildi.
+- **Söylenmeyen:** Copilot'un ya da bir iş akışının onayının kod sahibi şartını karşılayıp karşılamadığına dair belge
+  bulunamadı. Yazma izinli bir GitHub App'in onayının da sayıldığını yalnızca üçüncü taraf deneme kayıtları yazıyor. İkisi de yazıda
+  iddia edilmedi; 9'un cümlesi bu yüzden koşulsuzdur ("onaylayanın insan olduğunu da … kanıtlamaz").
+
+**12'ye yayılma.** 12'nin karar kartı onayın insan kanıtı sayılamamasını yalnızca Copilot'a bağlıyordu ve onay paragrafı iş akışını
+saymıyordu; iki cümle 9 ile aynı turda hizalandı.
+
+**Aynı paragrafta düzeltilen ikinci ayrıntı (8).** "Depo yeterince büyüdüğünde" koşulu kalktı: Git 2.54'ten beri otomatik bakımın
+varsayılan stratejisi `geometric` ve günlük temizliği HEAD günlüğündeki süresi dolmuş girdi sayısına bakıyor (`git-maintenance`,
+`maintenance.reflog-expire.auto`, varsayılan 100).
+
+**İncelemede düşen iki taslak cümlesi.** "Açıkça yazılan değer hatadan etkilenmiyor" yalnız iki ayar birlikteyken doğru. "İnsan
+onayı olmayan PR" negatif testi ayar yanlışken de geçerdi (hiç onay almamış PR zaten reddedilir); yerine yalnızca iş akışının
+onaylamaya çalıştığı PR kondu.
