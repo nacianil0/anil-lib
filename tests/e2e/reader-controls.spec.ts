@@ -59,7 +59,8 @@ async function selectWords(page: Page, paragraph: number, words = 5) {
   return target.evaluate((element, words) => {
     const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
     const first = walker.nextNode() as Text;
-    const chosen = first.data.split(" ").slice(0, words).join(" ");
+    // A short first piece ends in the space before the link or the emphasis that follows it.
+    const chosen = first.data.split(" ").slice(0, words).join(" ").trimEnd();
     const range = document.createRange();
     range.setStart(first, 0);
     range.setEnd(first, chosen.length);
@@ -95,9 +96,10 @@ test.describe("on a phone", () => {
 
     await openTool(page, /^Yazı boyutu ve tema/);
     const settings = panel(page, "Okuma ayarları");
-    await settings.getByRole("button", { name: /^İnce ayarlar/ }).tap();
     await settings.getByRole("button", { name: "Metni büyüt" }).tap();
     await check("ayarlar");
+    await settings.getByRole("button", { name: /^İnce ayarlar/ }).tap();
+    await check("ince ayarlar");
     await settings.getByRole("button", { name: "Kapat" }).tap();
     await expect(settings).toHaveCount(0);
 
@@ -208,9 +210,13 @@ test.describe("the settings", () => {
         await page.getByRole("button", { name: "Okuma ayarları" }).click();
       }
       const settings = panel(page, "Okuma ayarları");
-      await settings.getByRole("button", { name: /^İnce ayarlar/ }).click();
+      const grow = settings.getByRole("button", { name: "Metni büyüt" });
+      const shrink = settings.getByRole("button", { name: "Metni küçült" });
 
+      // Measured while something differs from the defaults, when the panel is at its tallest.
+      await grow.click();
       const box = (await settings.boundingBox())!;
+      await shrink.click();
       const clip =
         width < 768
           ? { x: 0, y: 60, width, height: box.y - 62 }
@@ -235,35 +241,38 @@ test.describe("the settings", () => {
         await back();
       };
 
-      const grow = settings.getByRole("button", { name: "Metni büyüt" });
-      const shrink = settings.getByRole("button", { name: "Metni küçült" });
       await changed(
         "Metni büyüt",
         () => grow.click(),
         () => shrink.click(),
       );
 
-      const names = await settings
-        .getByRole("group")
-        .evaluateAll((nodes) => nodes.map((node) => node.getAttribute("aria-label")!));
-      expect(names.length).toBeGreaterThan(5);
-      for (const name of names) {
-        const options = settings.getByRole("group", { name, exact: true }).getByRole("button");
-        const labels = await options.allInnerTexts();
-        const chosen = await options.evaluateAll((nodes) =>
-          nodes.findIndex((node) => node.getAttribute("aria-pressed") === "true"),
-        );
-        expect(chosen, name).toBeGreaterThanOrEqual(0);
-        for (const [index, label] of labels.entries()) {
-          // The device's own theme is the light one here.
-          if (index === chosen || label === "Sistem") continue;
-          await changed(
-            `${name}: ${label}`,
-            () => options.nth(index).click(),
-            () => options.nth(chosen).click(),
+      const everyChoice = async () => {
+        const names = await settings
+          .getByRole("radiogroup")
+          .evaluateAll((nodes) => nodes.map((node) => node.getAttribute("aria-label")!));
+        for (const name of names) {
+          const options = settings
+            .getByRole("radiogroup", { name, exact: true })
+            .getByRole("radio");
+          const labels = await options.allInnerTexts();
+          const chosen = await options.evaluateAll((nodes) =>
+            nodes.findIndex((node) => node.getAttribute("aria-checked") === "true"),
           );
+          expect(chosen, name).toBeGreaterThanOrEqual(0);
+          for (const [index, label] of labels.entries()) {
+            // The device's own theme is the light one here.
+            if (index === chosen || label === "Sistem") continue;
+            await changed(
+              `${name}: ${label}`,
+              () => options.nth(index).click(),
+              () => options.nth(chosen).click(),
+            );
+          }
         }
-      }
+        return names;
+      };
+      const first = await everyChoice();
       for (const control of await settings.getByRole("switch").all()) {
         await changed(
           "anahtar",
@@ -271,6 +280,10 @@ test.describe("the settings", () => {
           () => control.click(),
         );
       }
+      await settings.getByRole("button", { name: /^İnce ayarlar/ }).click();
+      const fine = await everyChoice();
+      expect(first.length).toBeGreaterThanOrEqual(3);
+      expect(fine.length).toBeGreaterThanOrEqual(4);
       expect(idle).toEqual([]);
     });
   }
@@ -281,7 +294,7 @@ test.describe("the settings", () => {
     const settings = panel(page, "Okuma ayarları");
     await expect(settings.getByRole("button", { name: "Varsayılana dön" })).toHaveCount(0);
 
-    await settings.getByRole("button", { name: "Koyu", exact: true }).click();
+    await settings.getByRole("radio", { name: "Koyu", exact: true }).click();
     await settings.getByRole("button", { name: "Metni büyüt" }).click();
     await expect(settings.getByText("110%")).toBeVisible();
     await settings.getByRole("button", { name: "Varsayılana dön" }).click();
@@ -291,10 +304,7 @@ test.describe("the settings", () => {
     await expect(undo).toBeFocused();
     await undo.click();
     await expect(settings.getByText("110%")).toBeVisible();
-    await expect(settings.getByRole("button", { name: "Koyu", exact: true })).toHaveAttribute(
-      "aria-pressed",
-      "true",
-    );
+    await expect(settings.getByRole("radio", { name: "Koyu", exact: true })).toBeChecked();
   });
 });
 
@@ -482,6 +492,7 @@ test.describe("other ways of reading", () => {
     await page.getByRole("button", { name: /^Menü/ }).click();
     await page.getByRole("button", { name: /^Yazı boyutu ve tema/ }).click();
     const settings = panel(page, "Okuma ayarları");
+    expect(await sidewaysOverflow(page)).toBe(0);
     await settings.getByRole("button", { name: /^İnce ayarlar/ }).click();
     expect(await sidewaysOverflow(page)).toBe(0);
     await settings.getByRole("button", { name: "Kapat" }).click();

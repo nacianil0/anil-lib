@@ -219,9 +219,9 @@ export function ReaderTools({
             </div>
           )}
           {open === "settings" && (
-            <div className="settings-fields p-4">
+            <div className="px-4 py-1.5">
               <Settings frameRef={frameRef} isPagedAvailable={isPagedAvailable} isPaged={isPaged} />
-              <SyncLine className="mt-3 border-t border-border pt-2.5 max-md:hidden" />
+              <SyncLine className="settings-group py-2 max-md:hidden" />
             </div>
           )}
         </ToolbarPanel>

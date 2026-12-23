@@ -203,7 +203,7 @@ test.describe("scrollbars on a pointer screen", () => {
       .toBe(true);
   });
 
-  test("keeps an overflowing panel on screen, with the same bar", async ({ page }) => {
+  test("keeps an overflowing panel on screen, with a thin grey bar", async ({ page }) => {
     // A short window: both toolbar panels run out of height and scroll inside.
     await page.setViewportSize({ width: 1280, height: 360 });
     await seedPreferences(page, { theme: "light" });
@@ -224,7 +224,17 @@ test.describe("scrollbars on a pointer screen", () => {
 
       const fits = await panel.evaluate((element) => element.scrollHeight <= element.clientHeight);
       expect(fits, `${dialog} should overflow a 360px window`).toBe(false);
-      expect(await verticalBar(panel), dialog).toBe(size);
+      // The last resort of a panel is quieter than the page's own bar.
+      const thin = await panel.evaluate((element) => {
+        const style = getComputedStyle(element);
+        return {
+          size: parseFloat(style.getPropertyValue("--scrollbar-size")),
+          track: getComputedStyle(element, "::-webkit-scrollbar-track").backgroundColor,
+        };
+      });
+      expect(thin.size, dialog).toBeLessThan(size);
+      expect(thin.track, dialog).toBe("rgba(0, 0, 0, 0)");
+      expect(await verticalBar(panel), dialog).toBe(thin.size);
 
       const frame = await panel.evaluate((element) => {
         const rect = element.getBoundingClientRect();
@@ -528,3 +538,24 @@ function contrast(a: Rgb, b: Rgb) {
   const [lighter, darker] = [luminance(a), luminance(b)].sort((x, y) => y - x);
   return (lighter + 0.05) / (darker + 0.05);
 }
+
+test("an address that does not exist keeps the reader's theme and the site's bar", async ({
+  page,
+}) => {
+  await seedPreferences(page, { theme: "dark" });
+  await page.setViewportSize({ width: 1280, height: 320 });
+  await page.goto("/seri/boyle-bir-bolum-yok");
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  // React puts <html> together again on such a page, a moment after the first paint.
+  await page.waitForTimeout(500);
+  const drawn = await page.evaluate(() => {
+    const root = document.documentElement;
+    return {
+      dark: root.classList.contains("dark"),
+      bar: window.innerWidth - root.clientWidth,
+      wanted: Number.parseFloat(getComputedStyle(root).getPropertyValue("--scrollbar-size")),
+    };
+  });
+  expect(drawn.dark).toBe(true);
+  expect(drawn.bar).toBe(drawn.wanted);
+});

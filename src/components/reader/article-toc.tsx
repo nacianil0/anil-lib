@@ -4,6 +4,10 @@ import { useEffect, useRef, useState } from "react";
 import { List } from "lucide-react";
 import { UI } from "@/lib/content/labels";
 import { TOOLBAR_OFFSET_PX } from "@/lib/reader/version";
+import { cn } from "@/lib/utils";
+
+/** As many headings as one column shows on a laptop's screen without scrolling. */
+const ONE_COLUMN = 14;
 
 export type HeadingInfo = {
   id: string;
@@ -126,6 +130,7 @@ export function ArticleToc({
   }, [open]);
 
   if (headings.length === 0) return null;
+  const isLong = headings.length > ONE_COLUMN;
 
   return (
     <div className="relative">
@@ -153,19 +158,24 @@ export function ArticleToc({
           // Anchored to the trigger's right edge like the other toolbar panels: the
           // trigger sits in the right-hand group, so opening rightwards ran 10px
           // past the viewport between 640 and 1100px.
-          className="absolute right-0 top-full z-50 mt-2 max-h-[60vh] w-64 overflow-y-auto overscroll-contain rounded-lg border border-border bg-surface p-3 font-sans shadow-xl max-sm:fixed max-sm:inset-x-0 max-sm:bottom-0 max-sm:top-auto max-sm:max-h-[50vh] max-sm:w-full max-sm:rounded-b-none max-sm:border-x-0 max-sm:border-b-0"
+          // A long list goes on in a second column where the window has the room, so that
+          // the whole of it is on the screen at once.
+          className={cn(
+            "absolute right-0 top-full z-50 mt-2 max-h-[calc(100dvh-5rem)] w-[27rem] max-w-[calc(100vw-2rem)] overflow-y-auto overscroll-contain rounded-lg border border-border bg-surface p-3 font-sans shadow-xl max-sm:fixed max-sm:inset-x-0 max-sm:bottom-0 max-sm:top-auto max-sm:max-h-[85dvh] max-sm:w-full max-sm:max-w-none max-sm:rounded-b-none max-sm:border-x-0 max-sm:border-b-0",
+            isLong && "xl:w-[52rem]",
+          )}
         >
           <div className="mb-2 px-2">
             <span className="text-xs font-semibold uppercase tracking-wider text-text-muted">
               {UI.tableOfContents}
             </span>
           </div>
-          <ul className="flex flex-col">
+          <ul className={cn("flex flex-col", isLong && "xl:block xl:columns-2 xl:gap-x-4")}>
             {headings.map((h) => {
               const currentActiveId = activeHeadingId !== undefined ? activeHeadingId : activeId;
               const isActive = h.id === currentActiveId;
               return (
-                <li key={h.id} className="flex">
+                <li key={h.id} className="flex break-inside-avoid">
                   <a
                     href={`#${h.id}`}
                     aria-current={isActive ? "location" : undefined}
@@ -178,8 +188,8 @@ export function ArticleToc({
                       setOpen(false);
                     }}
                     className={`flex-1 rounded-md px-2 py-1.5 text-sm transition-colors ${
-                      h.level === 3 ? "ml-4" : ""
-                    } ${
+                      isLong ? "xl:py-1" : ""
+                    } ${h.level === 3 ? "ml-4" : ""} ${
                       isActive
                         ? "bg-surface-muted font-medium text-accent"
                         : "text-text hover:bg-surface-muted hover:text-text"

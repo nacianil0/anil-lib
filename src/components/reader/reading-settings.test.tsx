@@ -279,8 +279,8 @@ describe("ReadingSettingsFields in a series reader", () => {
         <ReadingSettingsFields isSeries isPagedAvailable={false} widths={["standard"]} />
       </ReaderPreferencesProvider>,
     );
-    expect(screen.queryByRole("group", { name: "Okuma düzeni" })).toBeNull();
-    expect(screen.queryByRole("group", { name: "Okuma alanı" })).toBeNull();
+    expect(screen.queryByRole("radiogroup", { name: "Okuma düzeni" })).toBeNull();
+    expect(screen.queryByRole("radiogroup", { name: "Okuma alanı" })).toBeNull();
     expect(screen.queryByRole("switch", { name: "Odak modu" })).toBeNull();
     expect(screen.getByRole("button", { name: "Metni büyüt" })).toBeInTheDocument();
     expect(screen.getByRole("switch", { name: "Satır kılavuzu" })).toBeInTheDocument();
@@ -296,12 +296,12 @@ describe("ReadingSettingsFields in a series reader", () => {
         <ReadingSettingsFields isSeries isPagedAvailable widths={["standard", "wide"]} />
       </ReaderPreferencesProvider>,
     );
-    const widths = within(screen.getByRole("group", { name: "Okuma alanı" }));
-    expect(widths.getAllByRole("button").map((button) => button.textContent)).toEqual([
+    const widths = within(screen.getByRole("radiogroup", { name: "Okuma alanı" }));
+    expect(widths.getAllByRole("radio").map((option) => option.textContent)).toEqual([
       "Standart",
       "Geniş",
     ]);
-    expect(widths.getByRole("button", { name: "Geniş" })).toHaveAttribute("aria-pressed", "true");
+    expect(widths.getByRole("radio", { name: "Geniş" })).toBeChecked();
   });
 
   it("says the text size aloud and keeps the focus on the button at either end", () => {
@@ -355,7 +355,7 @@ describe("ReadingSettingsFields in a series reader", () => {
         </ReaderPreferencesProvider>,
       );
       fireEvent.click(screen.getByRole("button", { name: /İnce ayarlar/ }));
-      return screen.queryByRole("group", { name: "Heceleme" });
+      return screen.queryByRole("radiogroup", { name: "Heceleme" });
     };
     rows.mockReturnValue(20);
     expect(panel()).toBeNull();
@@ -366,14 +366,44 @@ describe("ReadingSettingsFields in a series reader", () => {
     rows.mockRestore();
   });
 
+  it("opens the finer typography in the panel's place, and comes back to its row", () => {
+    render(
+      <ReaderPreferencesProvider>
+        <ReadingSettingsFields isSeries isPagedAvailable />
+      </ReaderPreferencesProvider>,
+    );
+    const shown = () => screen.getAllByRole("radiogroup").map((group) => group.ariaLabel);
+    const first = shown();
+    expect(first).toEqual(["Tema", "Yazı tipi", "Satır aralığı", "Okuma düzeni", "Okuma alanı"]);
+
+    fireEvent.click(screen.getByRole("button", { name: "İnce ayarlar" }));
+    expect(screen.getByRole("button", { name: "Geri" })).toHaveFocus();
+    expect(shown()).toEqual([
+      "Yazı kalınlığı",
+      "Paragraf aralığı",
+      "İlk satır girintisi",
+      "Harf aralığı",
+    ]);
+    fireEvent.click(
+      within(screen.getByRole("radiogroup", { name: "Paragraf aralığı" })).getByRole("radio", {
+        name: "Ferah",
+      }),
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: "Geri" }));
+    expect(shown()).toEqual(first);
+    // What was changed there stays visible here.
+    expect(screen.getByRole("button", { name: /^İnce ayarlar.*1 değişiklik/ })).toHaveFocus();
+  });
+
   it("names the themes instead of drawing them", () => {
     render(
       <ReaderPreferencesProvider>
         <ReadingSettingsFields isSeries isPagedAvailable />
       </ReaderPreferencesProvider>,
     );
-    const themes = within(screen.getByRole("group", { name: "Tema" }));
-    expect(themes.getAllByRole("button").map((button) => button.textContent)).toEqual([
+    const themes = within(screen.getByRole("radiogroup", { name: "Tema" }));
+    expect(themes.getAllByRole("radio").map((option) => option.textContent)).toEqual([
       "Açık",
       "Sepya",
       "Koyu",

@@ -281,6 +281,7 @@ export const UI = {
   // Reading settings: the finer typography sits behind one disclosure
   settingsReading: "Okuma",
   settingsFine: "İnce ayarlar",
+  back: "Geri",
   settingsFineChanged: (count: number) => `${count} değişiklik`,
 } as const;
 

@@ -560,14 +560,18 @@ function ReaderShellInner({
   }, [resolved, unitId, closeNotice, effectiveMode, measure, returnToBody]);
 
   // After Back or Forward the browser scrolls to the offset it kept for that entry; the
-  // reader's own place, which survives a change of text size, is put back over it.
+  // reader's own place, which survives a change of text size, is put back over it. A body
+  // they had not settled in yet has no such place on this visit: it opens where it was last
+  // read, as it does without the browser's guess.
   const returnToBodyRef = useRef(returnToBody);
   returnToBodyRef.current = returnToBody;
+  const openedAtRef = useRef<{ unitId: string; open: () => void } | null>(null);
   holdPlaceRef.current = () => {
     restoringRef.current = true;
     window.requestAnimationFrame(() =>
       window.requestAnimationFrame(() => {
-        returnToBodyRef.current();
+        const opened = openedAtRef.current;
+        if (!returnToBodyRef.current() && opened?.unitId === shownUnitRef.current) opened.open();
         restoringRef.current = false;
       }),
     );
@@ -588,6 +592,7 @@ function ReaderShellInner({
     const switched = restoredUnitRef.current !== null && restoredUnitRef.current !== unitId;
     restoredUnitRef.current = unitId;
     restoredFromStoreRef.current = false;
+    openedAtRef.current = null;
     const resetAtStart = resetVersionRef.current;
 
     const params = new URLSearchParams(window.location.search);
@@ -613,6 +618,7 @@ function ReaderShellInner({
       ? anchor.blockIndex === 0 && anchor.blockOffset <= 0
       : !headingId && ratio <= STARTED_RATIO;
     if (params.has("highlight") || atArticleStart) {
+      if (atArticleStart) openedAtRef.current = { unitId, open: () => window.scrollTo(0, 0) };
       finish();
       return;
     }
@@ -631,13 +637,25 @@ function ReaderShellInner({
       restoredFromStoreRef.current = !explicitPlace;
       const place = { anchor, headingId, ratio };
       const reached = goToStoredPlace(place, "auto");
+      const placedAt = window.scrollY;
+      openedAtRef.current = { unitId, open: () => goToStoredPlace(place, "auto") };
       if (!relaidOut) tellArrivalRef.current(reached, place);
-      window.requestAnimationFrame(() =>
-        window.requestAnimationFrame(() => {
-          restoringRef.current = false;
-          if (restoreRef.current === restoring) finish();
-        }),
-      );
+      // Two frames on, the page has settled here; except on a slow reload, where the browser
+      // may only now have put back its own offset. Then the reader's place goes over it again.
+      const settle = (retry: boolean) =>
+        window.requestAnimationFrame(() =>
+          window.requestAnimationFrame(() => {
+            const wanted = restoreRef.current === restoring;
+            if (retry && wanted && Math.abs(window.scrollY - placedAt) > 1) {
+              goToStoredPlace(place, "auto");
+              settle(false);
+              return;
+            }
+            restoringRef.current = false;
+            if (wanted) finish();
+          }),
+        );
+      settle(true);
     };
 
     const fonts = document.fonts;

@@ -25,7 +25,7 @@ export function ToolbarPanel({
   children,
 }: {
   title: string;
-  /** Leaves the text in sight on a phone too, for a panel whose choices change it. */
+  /** Leaves the text above it undimmed on a phone, for a panel whose choices change it. */
   peek?: boolean;
   /** The button and its panel; a press anywhere else closes the popover. */
   toolRef: RefObject<HTMLElement | null>;
@@ -105,9 +105,8 @@ export function ToolbarPanel({
         className={cn(
           "z-50 overflow-y-auto overscroll-contain border border-border bg-surface font-sans text-text shadow-xl focus:outline-none",
           isSheet
-            ? "fixed inset-x-0 bottom-0 rounded-t-lg border-x-0 border-b-0 pb-[env(safe-area-inset-bottom)]"
-            : "absolute right-0 top-full mt-1 max-h-[calc(100dvh-5rem)] w-80 max-w-[calc(100vw-2rem)] rounded-lg",
-          isSheet && (peek ? "max-h-[58dvh]" : "max-h-[75dvh]"),
+            ? "fixed inset-x-0 bottom-0 max-h-[85dvh] rounded-t-lg border-x-0 border-b-0 pb-[env(safe-area-inset-bottom)]"
+            : "absolute right-0 top-full mt-1 max-h-[calc(100dvh-5rem)] w-[27rem] max-w-[calc(100vw-2rem)] rounded-lg",
         )}
       >
         <div className="sticky top-0 z-10 flex items-center justify-between border-b border-border bg-surface pl-4 pr-1">
