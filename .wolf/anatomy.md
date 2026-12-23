@@ -1437,7 +1437,10 @@
 
 ## src/lib/content/
 
-- `series-plans.test.ts` — Üç planlı serinin 30 yazılık sırası ve belgeyle aynı başlıkları (~450 tok)- `rehype-code-lines.ts` — Kod bloklarında her satırı `.code-line` ile sarar; satır kendi girintisinde kırılır, metin değişmez (~500 tok)
+- `rehype-table-heads.ts` — Başlıkları yan yana sığmayan tabloyu `.long-heads` ile işaretler (~430 tok)
+- `rehype-table-heads.test.ts` — Uzun başlık iki satır, kısa başlık tek satır (~420 tok)
+- `series-plans.test.ts` — Üç planlı serinin 30 yazılık sırası ve belgeyle aynı başlıkları (~450 tok)
+- `rehype-code-lines.ts` — Kod bloklarında her satırı `.code-line`, boşlukla ayrılan parçaları `.code-cell` ile sarar; satır numarasından sonra asılır, çizimleri bölmez, metin değişmez (~1100 tok)
 - `rehype-code-lines.test.ts` — Satır sarma, renk parçaları ve metnin aynı kalması (~600 tok)
 ## src/lib/db/
 
@@ -1481,7 +1484,8 @@
 
 ## tests/e2e/
 
-- `one-screen.spec.ts` — 1366×768/633 ve telefonda Ayarlar, İnce ayarlar, İçindekiler, kod ve sorularda kaydırma çubuğu çıkmadığını ölçer (~2600 tok)- `edited-text.spec.ts` — Düzenlenmiş yazıya dönen okur: bölüm başı, yazı başı, kayıp vurgu (~1600 tok)
+- `one-screen.spec.ts` — 1366×768/633 ve telefonda Ayarlar, İnce ayarlar, İçindekiler, kod ve sorularda kaydırma çubuğu çıkmadığını ölçer (~2600 tok)
+- `edited-text.spec.ts` — Düzenlenmiş yazıya dönen okur: bölüm başı, yazı başı, kayıp vurgu (~1600 tok)
 ## tools/
 
 

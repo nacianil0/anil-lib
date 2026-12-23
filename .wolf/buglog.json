@@ -17719,6 +17719,38 @@
       "related_bugs": [],
       "occurrences": 1,
       "last_seen": "2026-12-23T22:46:59.000Z"
+    },
+    {
+      "id": "bug-1070",
+      "timestamp": "2026-12-23T23:29:18.000Z",
+      "error_message": "Telefonda ve iki sütunda numaralı kod satırının devamı numaranın altına düşüyor, sondaki açıklama ortadan bölünüyor, yan yana iki listeleme ve kesir çizimi bozuluyor",
+      "file": "src/lib/content/rehype-code-lines.ts",
+      "root_cause": "Satır yalnız kendi girintisine göre asılıyordu; satır numarası girinti sayılmıyor, iki boşlukla ayrılmış parçalar tek akış gibi kırılıyordu",
+      "fix": "Girinti numaradan sonra başlar, boşlukla ayrılan parça bütün hâlde alta iner, yan yana listeleme ve kesir bölünmez",
+      "tags": [
+        "okuyucu",
+        "kod",
+        "telefon"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-12-23T23:29:18.000Z"
+    },
+    {
+      "id": "bug-1071",
+      "timestamp": "2026-12-23T23:29:18.000Z",
+      "error_message": "Yeni metinlerdeki beş tablo 1366x768'de akış düzeninde yatay kaydırma çubuğu çıkarıyor",
+      "file": "src/lib/content/rehype-table-heads.ts",
+      "root_cause": "Sütun başlıkları tek satıra zorlanıyordu; dört-beş uzun başlık yan yana standart ölçüye sığmıyor",
+      "fix": "Başlıkları toplamda uzun olan tablo işaretlenir ve başlıkları iki satıra iner",
+      "tags": [
+        "okuyucu",
+        "tablo",
+        "kaydırma"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-12-23T23:29:18.000Z"
     }
   ]
 }

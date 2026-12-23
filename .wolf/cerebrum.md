@@ -48,6 +48,9 @@
 
 ## Key Learnings
 
+- **[2026-12-24]** Çubuk taraması bütün yazılarda ve iki düzende ayrı ayrı yapılmalı: akış düzeninde taşan tablo sayfalı düzende taşmayabilir, çünkü 768 px'ten dar kutuda başlıklar zaten kırılır.
+- **[2026-12-24]** Tablo başlıkları tek satır tutulur; başlıkların toplam harfi (sütun başına 4 ekle) 100'ü geçerse tablo `.long-heads` alır ve başlıklar iki satıra iner. Yazar ayrıca `&shy;` koymak zorunda değildir; `&shy;` yalnız dar sütundaki tek uzun sözcük içindir.
+- **[2026-12-24]** Kod kutusu satırları `rehype-code-lines.ts` içinde üç parçaya ayrılır: numara dahil baştaki boşluk, iki boşlukla ayrılmış hücreler (`.code-cell`) ve bölünmemesi gereken çizimler (`.code-drawing`). Kutunun metni harfi harfine aynı kalır; vurgu kayıtları buna dayanır.
 - **[2026-12-24]** `<body>` içinde `PrePaintAgain` ilk sırada durur: sayfanın kendi etkileri bu işaretleri okuyabilir.
 - **[2026-12-24]** Var olmayan adreste (404) ve ara sıra parçalı gelen sayfada React `<html>`'i kendi özelliklerinden yeniden kurar; baştaki betiğin yazdığı sınıf ve öznitelikler gider. `<html>`'e boyamadan önce yazılan her şey `src/lib/pre-paint.ts` içinden geçmeli; `PrePaintAgain` onu yeniden yazar.
 - **[2026-12-24]** Git Bash `/` ile başlayan argümanı Windows yoluna çevirir: `MSYS_NO_PATHCONV=1 node C:/…/betik.mjs <taban> /seri/<slug>`.
