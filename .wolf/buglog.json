@@ -17459,6 +17459,58 @@
       "related_bugs": [],
       "occurrences": 1,
       "last_seen": "2026-12-23T08:36:00.000Z"
+    },
+    {
+      "id": "bug-1054",
+      "timestamp": "2026-12-23T10:45:52.000Z",
+      "error_message": "Yazı 8 reflog girdilerinin ulaşılabilirse 90 günde silindiğini yazıyordu; Git 2.50.0–2.56.1 hepsini 30 günde siliyor",
+      "file": "content/series-guvenlik/articles/version-control/kod-kaybetmeden-geri-almak.md",
+      "root_cause": "Yazı kılavuza dayanıyordu; kılavuz doğru, ama kodda iki varsayılan (reflog.h, REFLOG_EXPIRE_OPTIONS_INIT) 2.50.0'da yer değiştirmiş ve 2.98.0'a kadar öyle kalmış",
+      "fix": "Kılavuzdaki süreler kaynağıyla kaldı; sürüm aralığı, kurtarmaya etkisi, iki süreyi birimiyle yazan komut bloğu ve ayarın kaybolan commit'e süre kazandırmadığı eklendi; karar kartı ve künyeler hizalandı; revizyon işareti kondu",
+      "tags": [
+        "icerik",
+        "git",
+        "reflog",
+        "surum-farki",
+        "guvenlik-bakim"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-12-23T10:45:52.000Z"
+    },
+    {
+      "id": "bug-1055",
+      "timestamp": "2026-12-23T10:45:52.000Z",
+      "error_message": "Yazı 9 \"zorunlu onay bir insanın baktığını kanıtlar\" diyordu",
+      "file": "content/series-guvenlik/articles/collaboration-and-delivery/github-ekip-akisi-push-pr-merge-dagitim.md",
+      "root_cause": "Onayın hangi hesaptan geldiği sorulmamıştı: ayar açıksa bir iş akışının (2022'den önce de) ve 1 Eylül 2026'dan beri Copilot'un onayı zorunlu onaya sayılıyor",
+      "fix": "İki yol ve ayarları yazıldı, cümle \"onaylayanın insan olduğunu da kanıtlamaz\" oldu, öneriye ve karar kartına insan onayı eklendi; 12'nin aynı konudaki iki cümlesi hizalandı; revizyon işareti kondu",
+      "tags": [
+        "icerik",
+        "github",
+        "zorunlu-onay",
+        "copilot",
+        "guvenlik-bakim"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-12-23T10:45:52.000Z"
+    },
+    {
+      "id": "bug-1056",
+      "timestamp": "2026-12-23T10:45:52.000Z",
+      "error_message": "public-access.spec.ts › \"the series page resets local progress without a server\": /seri sayfasında \"Kaldığın yerden devam et\" bağlantısı bulunamadı (aralıklı)",
+      "file": "tests/e2e/public-access.spec.ts",
+      "root_cause": "Kod okumasından çıkan neden: test kaydırdıktan sonra yalnız yerel kaydın var olmasını bekliyor, o kayıt ise sayfa açılınca zaten yazılıyor; kaydırma kaydedilmeden /seri açılırsa ilerleme boş görünür. Hata anındaki sayfa da 0 / 118 ve \"Seriye başla\" gösteriyordu",
+      "fix": "Kod ve test değişmedi: aynı yapıda sekiz tekrar ve dosyanın yeniden koşumu geçti. Kalıcı çözüm, testin kaydın ilerleme alanını (progress) beklemesi",
+      "tags": [
+        "e2e",
+        "flaky-test",
+        "okuma-kaydi"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-12-23T10:45:52.000Z"
     }
   ]
 }

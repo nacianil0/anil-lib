@@ -6,6 +6,10 @@
 
 ## User Preferences
 
+- [2026-12-23] Seri bakımında hız istediğinde kullanıcı subagent'ı kendisi istedi: önce mevcut workflow'lar ve bağımlılıklar incelenir; sonraki adımı belirleyen iş ana oturumda,
+  bağımsız işler kapsamı ve çıktısı net subagent'larda paralel yürür. Küçük iş bölünmez, aynı iş iki kez yaptırılmaz, aynı dosyaya eşzamanlı yazılmaz; birleştirme, diff ve test ana
+  oturumda. Gerçek engel yoksa ara onay sorulmaz; sonda kısa rapor (değişen, geçen kontroller, doğrulanamayan). Yalnız o görev için söylendi; 2026-09-03'teki yasağı genel olarak kaldırmaz.
+
 - [2026-11-13] Kullanıcı UX turunun sonunda "görev tamamlandığında main'e pushlaman lazım" diye düzeltti: kod commit'leri push edilmişti ama `.wolf/memory.md`'deki oturum özeti satırı commit'siz kalmıştı. "Main'e push" çalışma ağacında hiçbir kayıt bırakmamak demektir: oturum özeti, cerebrum/buglog/anatomy güncellemeleri son commit'ten ÖNCE yazılır, hepsi commit'lenip `origin/main`'e push edilir ve rapor `git status` temizken verilir.
 
 - [2026-11-13] UX premium modernizasyonu: kullanıcı InteriaPrice'ın sadelik, işlevin kolay keşfi, az adım ve tutarlılık anlayışını kopyalamadan Anıl Lib'e uyarlamayı istedi (Apple HIG, NN/g, WCAG 2.2 AA, Core Web Vitals referans). Analiz → önce/sonra kanıtı → uygulama → test/build → dalda commit → doğrulama tamamsa main'e push bekleniyor; ayrıca deploy istenmedi (main'e push Vercel üretimini tetikler, raporda söylenir).
@@ -42,11 +46,13 @@
 
 ## Key Learnings
 
+- [2026-12-23, Güven Sınırı bakım] GitHub'da zorunlu onay bir insanı kanıtlamaz: ayar açıksa bir iş akışının (`GITHUB_TOKEN`; GitHub'ın kendi 14 Ocak 2022 duyurusu) ve 1 Eylül 2026'dan beri Copilot'un onayı da sayılır. İş akışı ayarı PR açmayı da yönetir; kapatmadan önce PR açan otomasyonlar listelenir. Yazma izinli GitHub App'in onayı için GitHub belgesi yok, yalnız üçüncü taraf denemeleri var. 9 ve 12 böyle yazıyor; 13 iş akışı onayının ayarını kurar.
+- [2026-12-23, Güven Sınırı bakım] Kelime tavanına (3.600) dayanan yazılar: 9 (3.600) ve 12 (3.600). Bu ikisine ekleme ancak aynı bölümde kısaltarak yapılır; kod bloğu sayılmaz, bu yüzden okura verilen ayar komutu satır içinde değil blokta durur (SOZLESME §4 zaten bunu ister).
 - [2026-12-23, Güven Sınırı run 6] GitHub changelog'u `blog.github.com/changelog/…`'a taşındı (`github.blog` yönleniyor); OWASP Top 10:2025 sayfaları `top10.owasp.org/2025/…`. Belge gövdesi hâlâ `https://docs.github.com/api/article/body?pathname=/en/<yol>` (Enterprise Cloud: `/en/enterprise-cloud@latest/<yol>`); Git Bash'te `MSYS_NO_PATHCONV=1` ve `curl --ssl-no-revoke` gerekir.
 - [2026-12-23, run 6] Sunucu tarafı Git: `update` kancası uzak deponun güncelleyeceği her ref için bir kez çağrılır, yerel yolla push'ta push edenin makinesinde koşar. `receive.denyNonFastForwards` ve `receive.denyDeletes` kılavuzda "ref" dese de yalnızca `refs/heads/` altını korur; etiket zorla taşınır ve silinir. Etiketi ileri taşımak istemcide `--force` ister, sunucuda ileri sarmadır.
 - [2026-12-23, run 6] Bash `[[ $ref == $hedef ]]` örüntüsünde `*` eğik çizgiyi geçer, `/` saymak da `**/`'yi bozar; GitHub'ın `FNM_PATHNAME` davranışına en yakın yerel karşılık `git for-each-ref`'tir: `release*` `/`'te durur, `release/**/*` alt düzeyleri de bulur. Git `release/**` ile de her düzeye iner, GitHub belgesi bu biçimi anmaz.
 - [2026-12-23, run 6] `gh api -f/-F` parametre verince istek POST'a döner; salt okunur örneklerde `-X GET` yazılır (gh 2.103.0, yerel sahte API ile görüldü).
-- [2026-12-23, run 6] Git 2.50.0–2.56.1'de `gc.reflogExpire` ile `gc.reflogExpireUnreachable` varsayılanları yer değiştirmiş: ulaşılabilir girdiler de 30 günde düşüyor. 2.98.0 düzeltti. Yazı 8'in "90 gün" cümlesi bakım borcu (`docs/seri-guvenlik/ARASTIRMA.md` §29).
+- [2026-12-23, run 6] Git 2.50.0–2.56.1'de `gc.reflogExpire` ile `gc.reflogExpireUnreachable` varsayılanları yer değiştirmiş: ulaşılabilir girdiler de 30 günde düşüyor. 2.98.0 düzeltti; yazı 8 aynı gün düzeltildi. Süreler elle yazılacaksa ikisi birlikte ve birimiyle yazılır: birimsiz `90` 1990 yılı, birimsiz `30` ayın 30'u diye okunur ve ikincisi dünkü kayıp girdiyi de sildirir. Kaybolan commit'in süresi ayarla da 30 gündür ve günlük girdisinin yazıldığı günden işler; `refs/stash` varsayılanda süresizdir. 2.54'ten beri otomatik bakım `geometric`: HEAD günlüğünde süresi dolmuş 100 girdi varsa küçük depoda da sıradan bir commit günlükleri temizler (`docs/seri-guvenlik/ARASTIRMA.md` §29).
 - [2026-12-23, run 6] İzin veren kaynaklar toplanınca en yükseği, kısıtlayan kurallar toplanınca en kısıtlayıcısı kalır; bypass kurala değil ruleset'e yazılır. 11 ve 12 bu çift üstüne kurulu; 13 (token kapsamı) ve 15 (yetkilendirme) aynı cümleyi geri çağırabilir.
 - [2026-12-23, run 6] Uzun okuma ve inceleme ajanları çalışırken yazı dosyalarına dokunulmadı; kapanış defterlerinin metni scratchpad'de "her eski metin tam bir kez eşleşmeli" diyen Python betikleriyle hazırlandı ve önce kuru koşturuldu. İnceleme bitince tek adımda uygulandı.
 - [2026-12-23, run 6] İçerik çalışma anında `process.cwd()/content`'ten okunur; yalıtılmış kopyanın sunucusu o klasörün içinden başlatılmalı (`cmd /c "cd /d <kopya> && node node_modules\next\dist\bin\next start -p …"`), yoksa yeni yazılar 404 döner.
@@ -1177,12 +1183,22 @@ ode_modules`, sonra kopyayi sil.
 - [2026-10-26, AI bakım run 3] Kabul taramasında NeurIPS 2026 JSON dökümüne güvenme: döküm eksik (Persona Vectors yok), Downloads/2026 listesi ve poster sayfası tam. Crossref'te "SuperIntelligence – Robotics – Safety & Alignment" (10.70777) adına görünen ön baskılar yeniden yayım dergisidir, hakem kanıtı sayılmaz. Meta Llama belgeleri `dev.meta.ai`'ye taşındı; eski llama.com adreslerinin yönlendirmesi alt çizgiyi tireye çevirip 404 verir.
 - [2026-11-03] Bir kaydırmanın durduğuna son scroll olayından beri geçen duvar saati süresiyle karar verme; sabit zaman penceresi de kullanma (bug-1003). Ana iş parçacığı meşgulken ne olay ne kare gelir, kaydırma kompozitörde sürer: sessizlik durma kanıtı değildir. Durmayı çizilen karelerde (rAF'te offset değişmedi mi) ölç.
 - [2026-11-03] Uzun e2e koşusunda "Test timeout of 30000ms exceeded" görünce kodu suçlamadan önce Windows güç olaylarına bak (`Get-WinEvent` System, Kernel-Power 506/507 = Modern Standby giriş/çıkış) ve izdeki eylem saatlerini uyku aralığıyla karşılaştır: 17:00–18:20 uykusu bir mobil sayfalama testini düşürdü. Uzun koşudan önce `request_keep_awake` iste; kapak kapanırsa makine yine uyur.
+- [2026-12-23, Güven Sınırı bakım] Yazıya "çıktıları şu sürümle aldık" yazmadan önce `ARASTIRMA.md`'deki o run'ın deney ortamına bak: 7–8'in çıktıları Git 2.53.0, 9–12'ninki 2.55.0 ile alındı. 8'in düzeltme taslağı ilk hâlinde yanlış sürümü yazıyordu.
+- [2026-12-23, Güven Sınırı bakım] Bir platform kuralını "bir insan baktı" diye yorumlama; hangi hesap türlerinin sayıldığını (uygulama, iş akışı, Copilot) belgeden sor. 9'daki cümle duyurudan yıllar önce de fazla güçlüydü.
+- [2026-12-23, Güven Sınırı bakım] Bir ayarı önerirken neyi değiştirmediğini de yaz. 8'in ilk taslağı "30 gün say ya da iki süreyi kendin yaz" diyordu; okur ayarın kayıp commit'i daha uzun koruduğunu sanıyordu. İki bağımsız denetçi aynı anda yakaladı.
+- [2026-12-23, Güven Sınırı bakım] Düzeltmeyi yayarken yalnız aynı cümleyi değil, onu koşula bağlayan cümleyi de ara: 12'nin "Copilot onayı sayılıyorsa bir insanın baktığını da söylemez" cümlesi, Copilot kapalıyken insan baktı demeye geliyordu. Grep'im bunu "zaten doğru" saymıştı.
+- [2026-12-23, Güven Sınırı bakım] Kelime tavanı için kısaltırken koşul sözcükleri ("tek başına", "birlikte açılırsa") düşünce cümle yanlışlaştı; kısalttıktan sonra eski cümleyle koşul koşul karşılaştır. Negatif test de düzeltilen yanlışı ayırt etmeli: "insan onayı olmayan PR" ayar yanlışken de reddedilir, "yalnızca iş akışının onaylamaya çalıştığı PR" ayırt eder.
 - [2026-12-23, Güven Sınırı run 6] `figs.mjs`'in "sorun yok"u kutu genişliği kuralını (karakter × 7,2 + 16, SOZLESME §5) ölçmez; sığan ama dar kutu geçer. Yeni SVG'lerde her etiketi kendi `rect`'ine karşı ayrıca ölç.
 - [2026-12-23, run 6] `check-series-svg.cjs` argümansız yalnızca AI serisini tarar ve `--series` bayrağı yoktur; güvenlik serisi için `node tools/series/check-series-svg.cjs content/series-guvenlik/assets` yaz ve diyagram sayısına bak.
 - [2026-12-23, run 6] "Gerekli kontrol başlamıyor" senaryosunu yazmadan önce iş akışının o PR için hiç koşmadığını doğrula: yalnızca `on: [push]` bırakılan dosya dal push'unda yine koşar ve kontrol yeşile döner; `pull_request` ile `merge_group` silinip `push: branches: [main]` kalmalı.
 - [2026-12-23, run 6] Deney deposunun ilk commit'ine dosya eklemek bütün kimlikleri değiştirir; şekillerdeki ve blok açıklamalarındaki kimlikleri aynı adımda yenile, sonra `alt-esitle.py` ile alt metni eşitle.
 
 ## Decision Log
+
+### Güven Sınırı bakım düzeltmesi (2026-12-23)
+- **Karar — kapsam iki yanlış bilgi ve yayıldığı yer.** Kullanıcı "Düzelt, main'e gönder" dedi; §29'un orta ve düşük satırlarına dokunulmadı.
+  8, 9 ve 12 serinin ilk revizyon işaretlerini aldı (`docs/seri-guvenlik/YOL-HARITASI.md` #63).
+- **Karar — kılavuz normatif, sürüm hatası ayrı paragraf.** 90/30 gün kaynağıyla kaldı; 2.50.0–2.56.1 farkı ve okurun yapacağı şey ayrı yazıldı.
 
 ### Güven Sınırı run 6 (2026-12-23)
 - **Karar — sonradan üretilen yazı inceleme sürerken değişmez.** Düzeltmeler ayrı kopyalarda biriktirildi, son hâl ikinci ve dar bir denetimden

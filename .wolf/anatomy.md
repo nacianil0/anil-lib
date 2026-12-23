@@ -1,7 +1,7 @@
 # anatomy.md
 
-> Auto-maintained by OpenWolf. Last scanned: 2026-12-23T09:05:45.399Z
-> Files: 14 tracked | Anatomy hits: 0 | Misses: 0
+> Auto-maintained by OpenWolf. Last scanned: 2026-12-23T10:46:23.952Z
+> Files: 31 tracked | Anatomy hits: 0 | Misses: 0
 
 ## ../../Users/ANIL~1.AKM/AppData/Local/Temp/claude/77e06880bb6399e5/1dc4b465-f7a1-4d6e-9080-2c163e8e71f5/scratchpad/review/
 
@@ -147,6 +147,62 @@
 ## ../../Users/anil.akman/AppData/Local/Temp/claude/s/186730220467/scratchpad/
 
 - `cek.mjs` — Gerçek sayfaların görüntüsünü ve ölçülen tipografi değerlerini alır. (~1338 tok)
+
+## ../../Users/anil.akman/AppData/Local/Temp/claude/s/186730220467/scratchpad/darbogaz/DB-02/
+
+- `kaynak.md` — DB-02 kaynak doğrulaması (~7744 tok)
+
+## ../../Users/anil.akman/AppData/Local/Temp/claude/s/186730220467/scratchpad/darbogaz/DB-03/
+
+- `govde.md` — DB-03 kaynak dosyası (~4735 tok)
+- `kaynak_uret.py` — kaynak.md dosyasini uretir; durum sayilarini tablodan sayar. (~5186 tok)
+
+## ../../Users/anil.akman/AppData/Local/Temp/claude/s/186730220467/scratchpad/darbogaz/DB-04/
+
+- `kaynak.md` — DB-04 kaynak dosyası (~9277 tok)
+
+## ../../Users/anil.akman/AppData/Local/Temp/claude/s/186730220467/scratchpad/denetim/
+
+- `kullanici-kararlari.md` — Arayüz kararları: kullanıcının ve oturumların (~8852 tok)
+
+## ../../Users/anil.akman/AppData/Local/Temp/claude/s/186730220467/scratchpad/denetim/kullanici-kararlari/
+
+- `denetle.mjs` — Kullanım: node denetle.mjs <rapor.md> <depo> <indirilenler> [--satirlar] (~904 tok)
+
+## ../../Users/anil.akman/AppData/Local/Temp/claude/s/186730220467/scratchpad/harita/
+
+- `guvenlik-003.json` (~19464 tok)
+- `guvenlik-005.json` (~18520 tok)
+- `guvenlik-006.json` (~17782 tok)
+- `guvenlik-007.json` (~18798 tok)
+
+## ../../Users/anil.akman/AppData/Local/Temp/claude/s/186730220467/scratchpad/tmp/ai-94/
+
+- `uret.cjs` — AI 94 harita dosyasını üretir. (~17233 tok)
+
+## ../../Users/anil.akman/AppData/Local/Temp/claude/s/186730220467/scratchpad/tmp/boun-1/
+
+- `yaz.py` — -*- coding: utf-8 -*- (~18102 tok)
+
+## ../../Users/anil.akman/AppData/Local/Temp/claude/s/186730220467/scratchpad/tmp/guvenlik-11/
+
+- `yaz.cjs` — guvenlik-011.json dosyasını üretir. (~16599 tok)
+
+## ../../Users/anil.akman/AppData/Local/Temp/claude/s/186730220467/scratchpad/tmp/guvenlik-2/
+
+- `yaz.py` — guvenlik-002.json dosyasını üretir. Çalıştır: python -I yaz.py <çıktı yolu> (~18187 tok)
+
+## ../../Users/anil.akman/AppData/Local/Temp/claude/s/186730220467/scratchpad/tmp/guvenlik-4/betik/
+
+- `yaz.py` — -*- coding: utf-8 -*- (~21761 tok)
+
+## ../../Users/anil.akman/AppData/Local/Temp/claude/s/186730220467/scratchpad/tmp/guvenlik-5/
+
+- `bloklar.mjs` — Yazıdaki bash bloklarını sırayla tek kabukta çalıştırır, hemen ardındaki text bloğuyla karşılaştırır (~630 tok)
+
+## ../../Users/anil.akman/AppData/Local/Temp/claude/s/186730220467/scratchpad/tmp/guvenlik-7/betik/
+
+- `duzelt.cjs` — Harita dosyasında tekil metin düzeltmeleri; her eski parça tam bir kez bulunmalı. (~1013 tok)
 
 ## ../anil-lib-bakim3-render/bakim3-render/
 

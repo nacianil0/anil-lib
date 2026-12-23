@@ -8375,3 +8375,251 @@ metin–metin ve metin–kutu çakışmalarını tarar.
 | Time | Action | File(s) | Outcome | ~Tokens |
 |------|--------|---------|---------|--------|
 | 12:05 | Created ../anil-lib-ozet/docs/seri-ortak/STANDART.md | — | ~3461 |
+
+## Session: 2026-12-23 12:11
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+
+## Session: 2026-12-23 12:20
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+
+## Session: 2026-12-23 12:29
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+
+## Session: 2026-12-23 12:44
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+
+## Session: 2026-12-23 12:54
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+
+## Session: 2026-12-23 12:56
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+
+## Session: 2026-12-23 12:58
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+
+## Session: 2026-12-23 13:00
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+| 13:06 | Created ../../Users/anil.akman/AppData/Local/Temp/claude/s/186730220467/scratchpad/tmp/guvenlik-5/bloklar.mjs | — | ~630 |
+
+## Session: 2026-12-23 13:12
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+
+## Session: 2026-12-23 13:12
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+
+## Session: 2026-12-23 13:14
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+
+## Session: 2026-12-23 13:16
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+
+## Session: 2026-12-23 13:18
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+
+## Session: 2026-12-23 13:21
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+
+## Session: 2026-12-23 13:22
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+
+## Session: 2026-12-23 13:22
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+
+## Session: 2026-12-23 13:23
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+
+## Session: 2026-12-23 13:23
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+
+## Session: 2026-12-23 13:24
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+
+## Session: 2026-12-23 13:24
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+
+## Session: 2026-12-23 13:24
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+
+## Session: 2026-12-23 13:25
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+
+## Session: 2026-12-23 13:25
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+
+## Session: 2026-12-23 13:26
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+
+## Session: 2026-12-23 13:26
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+
+## Session: 2026-12-23 13:27
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+
+## Session: 2026-12-23 13:27
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+
+## Session: 2026-12-23 13:27
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+
+## Session: 2026-12-23 13:29
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+
+## Session: 2026-12-23 13:29
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+
+## Session: 2026-12-23 13:30
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+
+## Session: 2026-12-23 13:31
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+
+## Session: 2026-12-23 13:31
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+
+## Session: 2026-12-23 13:33
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+
+## Session: 2026-12-23 13:34
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+
+## Session: 2026-12-23 13:35
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+| 13:37 | Created ../../Users/anil.akman/AppData/Local/Temp/claude/s/186730220467/scratchpad/tmp/ai-94/uret.cjs | — | ~17233 |
+
+## Session: 2026-12-23 13:37
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+| 13:37 | Created ../../Users/anil.akman/AppData/Local/Temp/claude/s/186730220467/scratchpad/tmp/boun-1/yaz.py | — | ~18102 |
+
+## Session: 2026-12-23 13:39
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+| 13:39 | Created ../../Users/anil.akman/AppData/Local/Temp/claude/s/186730220467/scratchpad/harita/guvenlik-003.json | — | ~19464 |
+| 13:39 | Created ../../Users/anil.akman/AppData/Local/Temp/claude/s/186730220467/scratchpad/denetim/kullanici-kararlari.md | — | ~9442 |
+| 13:40 | Created ../../Users/anil.akman/AppData/Local/Temp/claude/s/186730220467/scratchpad/denetim/kullanici-kararlari/denetle.mjs | — | ~904 |
+
+## Session: 2026-12-23 13:40
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+| 13:40 | Created ../../Users/anil.akman/AppData/Local/Temp/claude/s/186730220467/scratchpad/tmp/guvenlik-11/yaz.cjs | — | ~16599 |
+
+## Session: 2026-12-23 13:40
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+
+## Session: 2026-12-23 13:40
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+| 13:41 | Created ../../Users/anil.akman/AppData/Local/Temp/claude/s/186730220467/scratchpad/darbogaz/DB-02/kaynak.md | — | ~8260 |
+| 13:41 | Created ../../Users/anil.akman/AppData/Local/Temp/claude/s/186730220467/scratchpad/harita/guvenlik-005.json | — | ~18520 |
+| 13:41 | Created ../../Users/anil.akman/AppData/Local/Temp/claude/s/186730220467/scratchpad/harita/guvenlik-007.json | — | ~18798 |
+
+## Session: 2026-12-23 13:41
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+| 13:42 | Created ../../Users/anil.akman/AppData/Local/Temp/claude/s/186730220467/scratchpad/darbogaz/DB-03/kaynak_uret.py | — | ~5186 |
+| 13:43 | Created ../../Users/anil.akman/AppData/Local/Temp/claude/s/186730220467/scratchpad/tmp/guvenlik-2/yaz.py | — | ~18187 |
+
+## Session: 2026-12-23 13:43
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+| 13:43 | Created ../../Users/anil.akman/AppData/Local/Temp/claude/s/186730220467/scratchpad/darbogaz/DB-04/kaynak.md | — | ~9895 |
+
+## Session: 2026-12-23 13:43
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+| 13:44 | Created ../../Users/anil.akman/AppData/Local/Temp/claude/s/186730220467/scratchpad/harita/guvenlik-006.json | — | ~17782 |
+
+## Session: 2026-12-23 13:44
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+
+## Session: 2026-12-23 13:45
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+| 13:45 | Created ../../Users/anil.akman/AppData/Local/Temp/claude/s/186730220467/scratchpad/darbogaz/DB-03/govde.md | — | ~5051 |
+| 13:45 | Created ../../Users/anil.akman/AppData/Local/Temp/claude/s/186730220467/scratchpad/tmp/guvenlik-7/betik/duzelt.cjs | — | ~1013 |
+| 13:45 | Güven Sınırı bakım düzeltmesi: yazı 8'de reflog süreleri, 9 ve 12'de zorunlu onayın kimden geldiği; serinin ilk üç revizyon işareti; HANDOFF, YOL-HARITASI #63, ARASTIRMA §29 | content/series-guvenlik, docs/seri-guvenlik, .wolf | birim 967/967, uçtan uca 112 geçti ve 1 atlandı, render 27/27, kapılar temiz | ~900000 |
+| 13:46 | Created ../../Users/anil.akman/AppData/Local/Temp/claude/s/186730220467/scratchpad/tmp/guvenlik-4/betik/yaz.py | — | ~21761 |
