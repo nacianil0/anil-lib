@@ -57,8 +57,8 @@ yazı bitmiş sayılmaz. Kurallar: [STANDART.md](STANDART.md).
 |---|---|---|---|---|---|---|
 | AI | 118 | 0 | 0 | 0 | 0 | 118 |
 | BOUN | 41 | 0 | 0 | 0 | 0 | 41 |
-| GS | 10 | 0 | 0 | 0 | 0 | 10 |
-| **Hepsi** | 169 | 0 | 0 | 0 | 0 | 169 |
+| GS | 12 | 0 | 0 | 0 | 0 | 12 |
+| **Hepsi** | 171 | 0 | 0 | 0 | 0 | 171 |
 
 Sıradaki yazı: AI: AI 1 · tahmin-makinesi-yapay-zekaya-ilk-bakis · BOUN: BOUN 1 · bilimsel-mulakat-ne-bekleniyor-bu-seri-nasil-calisiyor · GS: GS 1 · owasp-top-10-2025-i-okumak
 <!-- /sayim -->
