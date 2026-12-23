@@ -1,4 +1,4 @@
-<svg viewBox="0 0 740 328" xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="0 0 740 336" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <marker id="ok-14-dedup" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
       <path d="M0,0 L10,5 L0,10 z" fill="var(--text-muted)"/>
@@ -14,17 +14,18 @@
 
   <rect x="30" y="124" width="320" height="140" rx="6" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/>
   <text x="190" y="150" font-size="15" text-anchor="middle" fill="var(--text)">Küresel tekilleştirme</text>
-  <text x="190" y="172" font-size="13" text-anchor="middle" fill="var(--text-muted)">96 görüntünün tamamı arasında</text>
+  <text x="190" y="172" font-size="13" text-anchor="middle" fill="var(--text-muted)">kopyalar 96 görüntünün tamamında aranır</text>
   <text x="190" y="202" font-size="15" text-anchor="middle" fill="var(--text)">4 trilyon token</text>
-  <text x="190" y="230" font-size="13" text-anchor="middle" fill="var(--text-faint)">kalan veri atılandan daha kötü:</text>
-  <text x="190" y="250" font-size="13" text-anchor="middle" fill="var(--text-faint)">reklam ve anahtar kelime listeleri</text>
+  <text x="190" y="230" font-size="13" text-anchor="middle" fill="var(--text-muted)">350 milyar token'lık örnekle eğitilen</text>
+  <text x="190" y="250" font-size="13" text-anchor="middle" fill="var(--text-muted)">modelde neredeyse hiç kazanç yok</text>
 
   <rect x="390" y="124" width="320" height="140" rx="6" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/>
   <text x="550" y="150" font-size="15" text-anchor="middle" fill="var(--text)">Görüntü başına tekilleştirme</text>
-  <text x="550" y="172" font-size="13" text-anchor="middle" fill="var(--text-muted)">her görüntü kendi içinde</text>
+  <text x="550" y="172" font-size="13" text-anchor="middle" fill="var(--text-muted)">kopyalar her görüntünün kendi içinde aranır</text>
   <text x="550" y="202" font-size="15" text-anchor="middle" fill="var(--text)">20 trilyon token</text>
-  <text x="550" y="230" font-size="13" text-anchor="middle" fill="var(--text-faint)">görüntüler arası tekrar kalite</text>
-  <text x="550" y="250" font-size="13" text-anchor="middle" fill="var(--text-faint)">işareti sayılır, kusur değil</text>
+  <text x="550" y="230" font-size="13" text-anchor="middle" fill="var(--text-muted)">yine 350 milyar token'lık örnekle</text>
+  <text x="550" y="250" font-size="13" text-anchor="middle" fill="var(--text-muted)">eğitilen modelde belirgin kazanç</text>
 
-  <text x="30" y="296" font-size="13" text-anchor="start" fill="var(--text-faint)">algoritma iki kolda da aynıdır; değişen tek şey tekilleştirmenin penceresidir</text>
+  <text x="30" y="296" font-size="13" text-anchor="start" fill="var(--text-faint)">algoritma iki kolda da aynı; değişen, kopyaların arandığı kapsam</text>
+  <text x="30" y="316" font-size="13" text-anchor="start" fill="var(--text-faint)">kazanç, hiç tekilleştirilmemiş veriyle eğitilen modele göredir</text>
 </svg>

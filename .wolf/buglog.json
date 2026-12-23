@@ -17625,6 +17625,100 @@
       "related_bugs": [],
       "occurrences": 1,
       "last_seen": "2026-12-23T19:44:56.000Z"
+    },
+    {
+      "id": "bug-1064",
+      "timestamp": "2026-12-23T22:38:16.000Z",
+      "error_message": "Seçicinin seçili parçası kırmızı alt çizgiyle çerçeveden taşıyor; Ayarlar'daki seçicilere benzemiyor",
+      "file": "src/components/reader/view-switch.tsx",
+      "root_cause": "Görünüm düğmesi kendi sınıflarıyla ayrı çizilmişti; ortak bir seçici bileşeni yoktu",
+      "fix": "Bütün seçiciler `Segmented` bileşenini kullanır; görünüm tek yerde, globals.css `.segmented`",
+      "tags": [
+        "arayüz",
+        "seçici",
+        "tutarlılık"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-12-23T22:38:16.000Z"
+    },
+    {
+      "id": "bug-1065",
+      "timestamp": "2026-12-23T22:38:16.000Z",
+      "error_message": "Yeniden yüklemede okur bazen tarayıcının eski kaydırma konumunda kalıyor",
+      "file": "src/components/reader/reader-shell.tsx",
+      "root_cause": "Yavaş yüklemede tarayıcı kendi konumunu okuyucunun yerleştirmesinden sonra geri koyuyordu",
+      "fix": "İki kare sonra konum denetlenir, kaymışsa kayıtlı yer bir kez daha açılır; geciken yüklemeyi kuran E2E testi var",
+      "tags": [
+        "konum",
+        "yenileme",
+        "chromium"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-12-23T22:38:16.000Z"
+    },
+    {
+      "id": "bug-1066",
+      "timestamp": "2026-12-23T22:38:16.000Z",
+      "error_message": "Geri tuşuyla görünüm değişince kayıtlı yer, tarayıcının ara konumuyla üzerine yazılıyor",
+      "file": "src/components/reader/reader-shell.tsx",
+      "root_cause": "history.back() sırasında gelen kaydırma olayı yeni yer sanılıyordu",
+      "fix": "openedAtRef: okur kaydırmadıkça açılan yer kaydedilen yerdir",
+      "tags": [
+        "konum",
+        "geçmiş"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-12-23T22:38:16.000Z"
+    },
+    {
+      "id": "bug-1067",
+      "timestamp": "2026-12-23T22:38:16.000Z",
+      "error_message": "Arşivin ayar paneli 1366×633'te 8 px taşıyor",
+      "file": "src/components/reader/reading-settings.tsx",
+      "root_cause": "Başlık satırının alt boşlukları",
+      "fix": "Başlık boşluğu azaltıldı; one-screen.spec.ts ölçüyor",
+      "tags": [
+        "ayarlar",
+        "kaydırma"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-12-23T22:38:16.000Z"
+    },
+    {
+      "id": "bug-1068",
+      "timestamp": "2026-12-23T22:38:16.000Z",
+      "error_message": "terimler() açıklanan terimleri boş döndürüyor",
+      "file": "tools/series/ozet-akisi/yollar.cjs",
+      "root_cause": "Ön bilgi `.data.explains` yerine `.explains` diye okunuyordu",
+      "fix": ".data.explains",
+      "tags": [
+        "özet",
+        "terim"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-12-23T22:38:16.000Z"
+    },
+    {
+      "id": "bug-1069",
+      "timestamp": "2026-12-23T22:46:59.000Z",
+      "error_message": "Koyu temadaki okur bulunamayan sayfada açık tema ve tarayıcının gri kaydırma çubuğunu görüyor",
+      "file": "src/app/layout.tsx",
+      "root_cause": "React 404'te <html> öğesini yeniden kuruyor; baştaki betiğin koyduğu `dark`, `data-reading-view` ve `classic-scrollbars` siliniyordu",
+      "fix": "PrePaintAgain, işaret yoksa aynı betiği useLayoutEffect içinde bir kez daha çalıştırır",
+      "tags": [
+        "tema",
+        "hydration",
+        "404",
+        "kaydırma"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-12-23T22:46:59.000Z"
     }
   ]
 }

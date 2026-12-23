@@ -48,6 +48,9 @@
   /* The reading-list rail sits a step below the page, like Portal's sunk sidebar. */
   --sidebar-surface: #f5f3ef;
 
+  /* The chosen piece of a selector, a step above its frame. */
+  --raised: var(--surface);
+
   /* The soft edge a code block shows where more of it is scrolled out of view. */
   --scroll-shadow: rgba(27, 29, 31, 0.16);
 
@@ -77,6 +80,9 @@
   --scrollbar-track-tint: 6%;
 
   --sidebar-surface: #0e1013;
+
+  /* Above means lighter where the page is dark. */
+  --raised: var(--border-strong);
 
   --scroll-shadow: rgba(0, 0, 0, 0.55);
 
@@ -368,59 +374,233 @@
     display: none !important;
   }
 
-  .view-switch {
-    position: relative;
-    display: inline-flex;
-    flex: none;
-    isolation: isolate;
-  }
-
   html:not([data-reading-view]) .view-switch {
     display: none;
   }
 
-  /* Each half is a 44px target; the drawn control sits 4px inside it. */
-  .view-switch::before {
+  /* --------------------------------------------------------------------------
+     The one control for picking one of a few (components/ui/segmented.tsx): the
+     chapter's two views, the series page's and every reading preference. A frame
+     with one raised piece in it, the piece always inside the frame and its corners
+     concentric with it. The frame is drawn 36px tall and pressed at 44px.
+  -------------------------------------------------------------------------- */
+  .segmented,
+  .stepper {
+    position: relative;
+    isolation: isolate;
+    display: inline-grid;
+    flex: none;
+    font-family: theme("fontFamily.sans");
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--text-muted);
+  }
+
+  .segmented::before,
+  .stepper::before {
     content: "";
     position: absolute;
     inset: 4px 0;
     z-index: -1;
     border: 1px solid var(--border-strong);
     border-radius: 8px;
-    background-color: var(--surface);
+    background-color: var(--surface-muted);
   }
 
-  .view-switch button {
+  /* Choices share the frame equally; one whose name is longer takes the room it needs. */
+  .segmented {
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    padding: 0 2px;
+  }
+
+  .segmented > button,
+  .stepper > button {
     height: 2.75rem;
     border-radius: 8px;
     outline-offset: -3px;
   }
 
-  .view-switch button > span {
+  .segmented > button > span {
     display: flex;
     align-items: center;
     justify-content: center;
-    height: 2.25rem;
-    min-width: 4rem;
-    padding: 0 0.8rem;
-    border-radius: 8px;
-    font-size: 0.8125rem;
-    font-weight: 500;
+    height: 1.875rem;
+    margin: 0 1px;
+    padding: 0 0.5rem;
+    border-radius: 5px;
     white-space: nowrap;
-    color: var(--text-muted);
   }
 
-  .view-switch button:hover > span {
+  .segmented > button:hover {
     color: var(--text);
   }
 
-  /* The bar under the open view is what tells it apart at 3:1 or more in every theme;
-     the reading list marks its current chapter with the same 2px of accent. */
-  html[data-reading-view="ozet"] .view-switch [data-view="ozet"] > span,
-  html[data-reading-view="tam"] .view-switch [data-view="tam"] > span {
-    background-color: var(--accent-soft);
-    box-shadow: inset 0 -2px 0 var(--accent);
-    color: var(--accent);
+  /* The line around the chosen piece tells it apart at 3:1 or more in every theme. */
+  .segmented:not(.view-switch) > :is([aria-checked="true"], [aria-pressed="true"]) > span,
+  html[data-reading-view="ozet"] .view-switch > [data-value="ozet"] > span,
+  html[data-reading-view="tam"] .view-switch > [data-value="tam"] > span {
+    background-color: var(--raised);
+    box-shadow: inset 0 0 0 1px var(--text-muted);
+    color: var(--text);
+  }
+
+  .view-switch > button > span {
+    padding: 0 0.75rem;
+  }
+
+  /* A phone's toolbar has no room to spare for halves of equal width. */
+  @media (max-width: 767px) {
+    .view-switch {
+      grid-auto-columns: auto;
+    }
+
+    .view-switch > button > span {
+      padding: 0 0.625rem;
+    }
+  }
+
+  /* The text size: one step down, where it stands, one step up. */
+  .stepper {
+    grid-template-columns: 2.75rem 1fr 2.75rem;
+    align-items: center;
+  }
+
+  .stepper > button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .stepper > button:hover {
+    color: var(--text);
+  }
+
+  .stepper > button:is(:disabled, [aria-disabled="true"]) {
+    opacity: 0.4;
+  }
+
+  .stepper > span {
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+    color: var(--text);
+  }
+
+  /* --------------------------------------------------------------------------
+     The reading preferences: one line each, the name beside its control, so that all
+     of them fit on the screen at once. Where the two do not fit side by side (a very
+     narrow phone, a reader's own text spacing) the control goes under its name.
+  -------------------------------------------------------------------------- */
+  .settings-fields {
+    font-family: theme("fontFamily.sans");
+    font-size: 0.8125rem;
+    color: var(--text);
+  }
+
+  .settings-rows {
+    display: grid;
+    column-gap: 1.5rem;
+  }
+
+  .settings-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    column-gap: 0.75rem;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .settings-label {
+    display: flex;
+    align-items: center;
+    flex: 1 1 6.5rem;
+    min-height: 2.75rem;
+    line-height: 1.25;
+  }
+
+  .settings-control {
+    flex: 999 1 13rem;
+  }
+
+  .settings-control > :is(.segmented, .stepper) {
+    display: grid;
+  }
+
+  .settings-hint {
+    margin-bottom: 0.375rem;
+    font-size: 0.75rem;
+    line-height: 1.25;
+    color: var(--text-muted);
+  }
+
+  .settings-group {
+    margin-top: 0.25rem;
+    border-top: 1px solid var(--border);
+    padding-top: 0.25rem;
+  }
+
+  .settings-switch {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    min-height: 2.75rem;
+    line-height: 1.25;
+    color: var(--text-muted);
+  }
+
+  .settings-knob {
+    position: relative;
+    flex: none;
+    width: 2.25rem;
+    height: 1.25rem;
+    border-radius: 9999px;
+    background-color: var(--surface-muted);
+    box-shadow: inset 0 0 0 1px var(--text-muted);
+    transition: background-color 150ms;
+  }
+
+  .settings-knob::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 0.875rem;
+    height: 0.875rem;
+    border-radius: 9999px;
+    background-color: var(--text-muted);
+    transition: transform 150ms;
+  }
+
+  [aria-checked="true"] .settings-knob {
+    background-color: var(--accent-fill);
+    box-shadow: none;
+  }
+
+  [aria-checked="true"] .settings-knob::after {
+    background-color: #fff;
+    transform: translateX(1rem);
+  }
+
+  /* A line of the panel that leads somewhere: to the finer settings, back, or to a reset. */
+  .settings-page {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    border-radius: 6px;
+    padding: 0 0.5rem;
+    text-align: left;
+  }
+
+  .settings-page.w-full {
+    margin: 0 -0.5rem;
+    width: calc(100% + 1rem);
+  }
+
+  .settings-page:hover {
+    background-color: var(--surface-muted);
   }
 
   /* A reader of the summaries who gets the full text is told why, in one line. */
@@ -540,24 +720,6 @@
       min-width: 2.75rem;
       min-height: 2.75rem;
     }
-
-    .settings-fields .touch {
-      font-size: 0.8125rem;
-    }
-  }
-
-  /* Which choice is on must not hang on a shade too faint to see (WCAG 1.4.11). */
-  .settings-fields [aria-pressed="true"] {
-    box-shadow: 0 0 0 1px var(--text-muted);
-  }
-
-  /* Section titles read as words here, like every other panel of the series reader. */
-  .settings-fields .settings-heading {
-    font-family: theme("fontFamily.sans");
-    font-size: 0.8125rem;
-    letter-spacing: normal;
-    text-transform: none;
-    color: var(--text);
   }
 
   .prose-reader :is(h1, h2, h3, h4) {
@@ -730,6 +892,15 @@
     background-attachment: local, local, scroll, scroll;
   }
 
+  /* A line longer than the column goes on below itself, set in from where it began. */
+  .prose-reader .code-line {
+    display: block;
+    padding-left: calc(var(--indent, 0ch) + 2ch);
+    text-indent: calc(-1 * (var(--indent, 0ch) + 2ch));
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
   .prose-reader pre code {
     font-family: inherit;
     background: none;
@@ -779,11 +950,13 @@
     vertical-align: top;
   }
 
+  /* A header word breaks only where its author marked it with a soft hyphen. */
   .prose-reader th {
     font-weight: 600;
     color: var(--text);
     background-color: var(--surface-muted);
     white-space: nowrap;
+    hyphens: manual;
   }
 
   /* The first thing to go is the roomy gutter, and the header's one-line rule. */
@@ -814,7 +987,7 @@
      horizontal scroll, which is the honest fallback for content that cannot be
      narrowed any further.
   */
-  @container reader-table (max-width: 30rem) {
+  @container reader-table (max-width: 31rem) {
     .prose-reader :is(th, td) {
       padding: 0.4rem;
     }
@@ -1026,6 +1199,10 @@
    the tree (it inherits) switches the webkit rules off and brings the arrow
    buttons back on Windows.
 
+   Inside a panel, and under a table or a code block, a bar is the last resort
+   for what a small window or large text leaves no room for. It is drawn thin,
+   grey and without a track there: the same rules with quieter tokens.
+
    Only bars that take room are restyled. The pre-paint script in layout.tsx
    measures the platform's own bar and marks <html> with `classic-scrollbars`
    when it has width — Windows and Linux, a Windows tablet included. Overlay
@@ -1034,6 +1211,17 @@
    mode keeps the system's bars. A surface that hides its bar on purpose (the
    paged reader's columns) out-specifies these rules and stays hidden.
 -------------------------------------------------------------------------- */
+[role="dialog"],
+.table-scroll,
+.prose-reader pre {
+  --scrollbar-size: 6px;
+  --scrollbar-inset: 0px;
+  --scrollbar-track: transparent;
+  --scrollbar-thumb: color-mix(in srgb, var(--text-faint) 75%, var(--surface));
+  --scrollbar-thumb-hover: var(--text-faint);
+  --scrollbar-thumb-active: var(--text-muted);
+}
+
 @media (forced-colors: none) {
   @supports selector(::-webkit-scrollbar) {
     :is(.classic-scrollbars, .classic-scrollbars *)::-webkit-scrollbar {
@@ -1086,6 +1274,16 @@
       background-color: var(--scrollbar-track);
     }
 
+    .classic-scrollbars
+      :is(
+        [role="dialog"],
+        [role="dialog"] *,
+        .table-scroll,
+        .prose-reader pre
+      )::-webkit-scrollbar-thumb {
+      border-radius: 9999px;
+    }
+
     :is(.classic-scrollbars, .classic-scrollbars *)::-webkit-scrollbar-button {
       display: none;
       width: 0;
@@ -1105,16 +1303,26 @@
 /* With the system's own high-contrast colours every fill and shadow of ours is gone; what
    told a state apart by one of them is told by the system's selection colours instead. */
 @media (forced-colors: active) {
-  html[data-reading-view="ozet"] .view-switch [data-view="ozet"] > span,
-  html[data-reading-view="tam"] .view-switch [data-view="tam"] > span {
+  .segmented:not(.view-switch) > :is([aria-checked="true"], [aria-pressed="true"]) > span,
+  html[data-reading-view="ozet"] .view-switch > [data-value="ozet"] > span,
+  html[data-reading-view="tam"] .view-switch > [data-value="tam"] > span {
     forced-color-adjust: none;
     background-color: Highlight;
     color: HighlightText;
   }
 
-  .settings-fields [aria-pressed="true"] {
-    outline: 2px solid Highlight;
-    outline-offset: -2px;
+  .settings-knob {
+    border: 1px solid ButtonText;
+  }
+
+  .settings-knob::after {
+    forced-color-adjust: none;
+    background-color: ButtonText;
+  }
+
+  [aria-checked="true"] .settings-knob {
+    forced-color-adjust: none;
+    background-color: Highlight;
   }
 
   .bg-accent-fill {

@@ -186,6 +186,25 @@ test.describe("the reader's place", () => {
     await expect.poll(() => readingLine(page)).toBe(later);
   });
 
+  test("a reload the browser answers late still opens the reader's place", async ({ page }) => {
+    await open(page, address(first!));
+    await scrollToShare(page, 0.6);
+    const left = await readingLine(page);
+
+    // On a slow page the browser puts back its own offset after the reader has put back theirs.
+    await page.addInitScript(() => {
+      const settled = new Promise((resolve) => setTimeout(resolve, 800));
+      Object.defineProperty(document.fonts, "ready", { value: settled });
+      void settled.then(() =>
+        requestAnimationFrame(() => setTimeout(() => window.scrollTo(0, 400))),
+      );
+    });
+    await page.reload();
+    await hydrated(page);
+    await page.waitForTimeout(1500);
+    expect(await readingLine(page)).toBe(left);
+  });
+
   test("a summary that fits the screen is not finished by opening it", async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 2600 });
     await open(page, address(first!, "?gorunum=ozet"));

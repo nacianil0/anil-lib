@@ -10,7 +10,7 @@
       "category": "foundations",
       "level": "beginner",
       "readingOrder": 1,
-      "summary": "Kural yazmakla veriden öğrenmek arasındaki farkı kurar; modelin ayarlanabilir bir fonksiyon olduğunu ve yapay zekâ, makine öğrenmesi, temsil öğrenimi ile derin öğrenmenin nasıl iç içe geçtiğini gösterir.",
+      "summary": "Bir işin ne olduğunu bilip kuralını yazamadığında bilgisayara nasıl yaptırırsın? Kural yazmak ile örneklerden öğrenmek arasındaki farkı, üç düğmeli küçük bir spam kutusunu elle ayarlayarak gösterir.",
       "tags": [
         "yapay-zeka",
         "makine-ogrenmesi",
@@ -18,10 +18,12 @@
         "tahmin",
         "temeller"
       ],
-      "contentHash": "sha256:0a400f2e60f7c892d5cfb1b694eed9182d2469405f651d304d72403ae3ef6232",
+      "contentHash": "sha256:57f22d1295a05e873a0b78805ca6caf4da6def6907d178a81ad7f36ec7ab20fd",
       "path": "content/series/articles/foundations/tahmin-makinesi-yapay-zekaya-ilk-bakis.md",
       "relatedArticleIds": [],
-      "classificationBatch": 0
+      "classificationBatch": 0,
+      "revisedAt": "2026-12-23",
+      "revisionNote": "Tahminin tanımı düzeldi: görülmemiş girdi şartı kalktı. Wolpert'in sonucu koşuluyla, saat okuma sayısı tarihiyle veriliyor. Düğmeli kutu artık dört e-postayla çalıştırılıyor."
     },
     {
       "articleId": "article_51824a21-d8fe-4db1-bd4a-5b79e21f721d",
@@ -30,7 +32,7 @@
       "category": "foundations",
       "level": "beginner",
       "readingOrder": 2,
-      "summary": "Parametre, kayıp fonksiyonu ve gradyan inişini elle hesaplanan sayısal bir örnekle kurar; öğrenme oranının yakınsama eşiğini, genellemeyi ve aşırı öğrenmeyi gösterir.",
+      "summary": "Üç evin fiyatından yola çıkarak bir modelin ayarlanabilir sayılarının neye bakılarak ve nasıl değiştirildiğini elle hesaplar; adım fazla büyürse ne olduğunu ve eldeki örneklerde iyi görünen modele neden hemen güvenilmeyeceğini gösterir.",
       "tags": [
         "parametre",
         "kayip-fonksiyonu",
@@ -38,12 +40,12 @@
         "genelleme",
         "asiri-ogrenme"
       ],
-      "contentHash": "sha256:36e6d0537b1164d9aa88c8fadde2b3401d4cf9c4bbf8146fd5b395d5498ddc0f",
+      "contentHash": "sha256:d7ad8b41d6465aada9a15eeb60a5fd2620038cd5f5d18bc7d7ca3f7014145980",
       "path": "content/series/articles/foundations/veriden-ogrenmek-model-parametre-ve-kayip.md",
       "relatedArticleIds": [],
       "classificationBatch": 0,
-      "revisedAt": "2026-09-25",
-      "revisionNote": "Eğim artık elle ölçülerek ve kökeniyle veriliyor; öğrenme oranı eşiği 'çanağın dikliği' sezgisiyle, deney tablosunun yanında yeniden kuruldu."
+      "revisedAt": "2026-12-23",
+      "revisionNote": "Üç evde kalan 0,119 hatanın veriden değil modelin katılığından geldiği düzeltildi; rastgele örnekli inişin sayıları ve test hatasının tabanı yeniden hesaplandı."
     },
     {
       "articleId": "article_e97ef8ba-1ea2-4ffd-9c0d-53c0df68ba95",
@@ -52,7 +54,7 @@
       "category": "foundations",
       "level": "beginner",
       "readingOrder": 3,
-      "summary": "Nörondan katmana, aktivasyonun neden zorunlu olduğundan geriye yayılıma: katmanlı ağların girdiyi nasıl yeni temsillere çevirdiğini ve seksen yıllık iniş çıkışları anlatır.",
+      "summary": "Tek bir doğrunun yetmediği yerde yerine ne konur ve doğru cevabı hiç görmeyen ara birimler nasıl eğitilir? Nöronu, katmanı, aktivasyonu ve geriye yayılımı küçük sayılarla elde kurar.",
       "tags": [
         "sinir-aglari",
         "aktivasyon",
@@ -60,12 +62,12 @@
         "temsil-ogrenimi",
         "derin-ogrenme"
       ],
-      "contentHash": "sha256:18c70e53b4f3066c990509a33ecf6afc7b7ee1a25d3a15770ee4c65375f40280",
+      "contentHash": "sha256:029599f85489993f2a3a691aaa7eaf8efbb900f862334af4e881a57f7122fe1b",
       "path": "content/series/articles/foundations/sinir-aglari-katmanlarin-icinde-ne-oluyor.md",
       "relatedArticleIds": [],
       "classificationBatch": 0,
-      "revisedAt": "2026-09-25",
-      "revisionNote": "Geriye yayılım iki ağırlıklı küçük bir zincirde sayılarla adım adım izleniyor; ileri ve geri geçişi gösteren yeni bir şekil (Şekil 3) eklendi."
+      "revisedAt": "2026-12-23",
+      "revisionNote": "Düzeltildi: ağırlık payının yönünde değil tersi yönünde güncellenir; paylar yol boyunca çarpılır, yollar birleşince toplanır. XOR'un tek çizgiyle neden çözülemediği de doğru gerekçesiyle anlatıldı."
     },
     {
       "articleId": "article_e0871ce4-0b1a-4b5c-9d72-b713ba8c6cf1",
@@ -74,7 +76,7 @@
       "category": "foundations",
       "level": "beginner",
       "readingOrder": 4,
-      "summary": "Metnin ağa girebilmesi için geçtiği iki aşamayı kurar: token'lara ayıran BPE ve anlamı geometriye çeviren embedding; Türkçenin token maliyetini ölçümle gösterir.",
+      "summary": "Yalnız sayıyla çalışan bir ağa metin nasıl verilir? Yazı kelimelerin neden parçalara bölündüğünü, her parçanın neden bir sayı listesi aldığını ve kimsenin yazmadığı bu sayıların anlamla nasıl ilişkilendiğini elde yapılabilir örneklerle kurar.",
       "tags": [
         "token",
         "tokenizasyon",
@@ -82,10 +84,12 @@
         "bpe",
         "dagilimsal-hipotez"
       ],
-      "contentHash": "sha256:95615b3b337bae9cd3651e0c925219ca511804891af473b052926236f3abdf40",
+      "contentHash": "sha256:860d814f0400169296a3dc45ddc65a08992588753d66efabe0d2fb23dcb23c28",
       "path": "content/series/articles/foundations/dili-sayilara-cevirmek-token-ve-embedding.md",
       "relatedArticleIds": [],
-      "classificationBatch": 0
+      "classificationBatch": 0,
+      "revisedAt": "2026-12-23",
+      "revisionNote": "Birleştirme örneği elde izlenince artık tutuyor ve ekleri 'keşfettiği' sözü düzeldi. Türkçeyi pahalı yapan ekleri değil, sözlüğün az Türkçe görmesi."
     },
     {
       "articleId": "article_ad607086-8637-40fd-a240-bd9d5c23aba1",
@@ -116,7 +120,7 @@
       "category": "models-and-training",
       "level": "beginner",
       "readingOrder": 6,
-      "summary": "Statik embedding'in duvarını yıkan mekanizmayı kurar: sorgu, anahtar ve değer üçlüsü, softmax'la elde edilen dikkat ağırlıkları ve elle hesaplanmış bir örnekle bağlamsal temsilin doğuşu.",
+      "summary": "Bir kelimenin vektörü, içinde geçtiği cümleye göre nasıl değişir? Dikkat mekanizması sorgu, anahtar ve değer üzerinden kuruluyor, iki kısa cümlede elle hesaplanıyor; neyi göremediği de aynı örnekte sınanıyor.",
       "tags": [
         "dikkat-mekanizmasi",
         "sorgu-anahtar-deger",
@@ -124,10 +128,12 @@
         "baglamsal-temsil",
         "oz-dikkat"
       ],
-      "contentHash": "sha256:3b261e5538bfbc211de31e985e20734fff2873276a929fee222d891171524ff9",
+      "contentHash": "sha256:996f4da01b9b6508044e92dc9527513205da1d0a64c61785c6f662d92c8b4dc9",
       "path": "content/series/articles/models-and-training/dikkat-mekanizmasi-baglami-tartmayi-ogrenmek.md",
       "relatedArticleIds": [],
-      "classificationBatch": 1
+      "classificationBatch": 1,
+      "revisedAt": "2026-12-23",
+      "revisionNote": "Üç yanlış düzeldi: maskeli modelde \"yüz\"ün vektörü \"lira\" gelince düzeltilmez; nokta çarpım yalnız yönü değil uzunluğu da ölçer; sorgu, anahtar, değer ayrımı 2017'den eskidir."
     },
     {
       "articleId": "article_bbe0959b-8e31-451f-9c73-32b50dcc254f",
@@ -158,7 +164,7 @@
       "category": "models-and-training",
       "level": "beginner",
       "readingOrder": 8,
-      "summary": "2. makaledeki öğrenme döngüsünün trilyonlarca token üzerinde nasıl koştuğunu gösterir: etiketi metnin kendisinin yazdığı öz-denetimli hedef, ham web verisinden derleme giden temizlik hattı ve bir eğitim koşusunun gerçek faturası.",
+      "summary": "Kimse tek bir etiket yazmadan bir modelin internet ölçeğindeki metinden nasıl öğrendiğini gösterir: cevap anahtarının nereden geldiği, ham web verisinin nasıl eğitim metnine dönüştüğü ve bir eğitim koşusunun bedelinin nasıl hesaplandığı.",
       "tags": [
         "on-egitim",
         "oz-denetimli-ogrenme",
@@ -166,10 +172,12 @@
         "hesap-butcesi",
         "tekillestirme"
       ],
-      "contentHash": "sha256:8ff724531cef01f704fa897c7d1dfda1eb5720fe7359a5d36ff9c1087a25b5c9",
+      "contentHash": "sha256:4f5d133b746a58767deb2ec343c1c83fa891031082ab48b6d5fc32a05b41e70a",
       "path": "content/series/articles/models-and-training/on-egitim-internet-olceginde-sonraki-token.md",
       "relatedArticleIds": [],
-      "classificationBatch": 1
+      "classificationBatch": 1,
+      "revisedAt": "2026-12-23",
+      "revisionNote": "Model her token'dan sonra değil, milyonlarca tahminden sonra bir kez güncellenir; aynı metni yeniden okumak da öğretir; web metninin en büyük payı çöp diye değil, İngilizce sayılmadığı için atılır."
     },
     {
       "articleId": "article_adf92e93-e5fe-4f69-8b2f-f621b3d8c083",
@@ -178,7 +186,7 @@
       "category": "models-and-training",
       "level": "beginner",
       "readingOrder": 9,
-      "summary": "Sabit bir hesap bütçesini model boyu ile veri arasında paylaştırma sorusunu ölçülebilir hâle getiren çalışmaları anlatır: güç yasası eğrileri, Kaplan'dan Chinchilla'ya giden düzeltme ve bu eğrilerin nerede bittiği.",
+      "summary": "Eğitim hesabı sabitken modeli büyütmekle veriyi çoğaltmak arasında nasıl seçim yapılır? Kaplan ile Chinchilla reçetelerinin neden ayrıldığını, en iyi bölüşümün nasıl bulunduğunu ve bu eğrilerin nereye kadar güvenilir olduğunu gösterir.",
       "tags": [
         "olcek-yasalari",
         "guc-yasasi",
@@ -186,12 +194,12 @@
         "chinchilla",
         "beliren-yetenekler"
       ],
-      "contentHash": "sha256:32fc391b4e9f283fda29dcd5f2abf135b401f111b8e1bcca5f96e47af10889b9",
+      "contentHash": "sha256:9fc57772f29e087886f3c9ecb240a52bf40e690a3d5c395712934cc40966fbd5",
       "path": "content/series/articles/models-and-training/olcek-yasalari-daha-buyuk-neden-daha-iyi.md",
       "relatedArticleIds": [],
       "classificationBatch": 1,
-      "revisedAt": "2026-09-25",
-      "revisionNote": "Kayıp formülü hesapları sonuç-önce anlatılıp ayrıntısı ileri nota taşındı; katsayılar yeniden uydurulunca farkların yarıya indiği eklendi."
+      "revisedAt": "2026-12-23",
+      "revisionNote": "2020 ve 2022 reçetelerinin neden ayrıldığı yeni deneylerle düzeltildi; Llama 3 405B uzun eğitimin örneği olmaktan çıktı; en düşük kaybın neden arada bir yerde olduğu hesapla gösterildi."
     },
     {
       "articleId": "article_ffb7fe2e-37b4-4cbd-a1de-01044c11886e",
@@ -200,7 +208,7 @@
       "category": "models-and-training",
       "level": "beginner",
       "readingOrder": 10,
-      "summary": "Eğitilmiş bir modelin her adımda ürettiği olasılık dağılımından metnin nasıl çıktığını anlatır: otoregresif döngü, açgözlü seçim, sıcaklığın elle hesaplanmış etkisi ve kuyruğu kesen yöntemler.",
+      "summary": "Dil modeli metin yazmaz, sıradaki her token için bir pay verir. Bu paylardan metnin nasıl çıktığını, en olası kelimeyi seçmenin metne ne yaptığını, sıcaklığın ve kesme kurallarının neyi değiştirebildiğini elle yapılan hesaplarla gösterir.",
       "tags": [
         "metin-uretimi",
         "ornekleme",
@@ -208,10 +216,12 @@
         "cekirdek-ornekleme",
         "acgozlu-secim"
       ],
-      "contentHash": "sha256:755639069c88f79f064b95b6d5b49b679b4bd87a4926d55cbcddcaa7668cdba9",
+      "contentHash": "sha256:1f66fa14f5e2e38f627ffcf4e442b04622ff88c3bb32685827fdecbe842b10e4",
       "path": "content/series/articles/models-and-training/metin-uretimi-ornekleme-sicaklik-ve-olasiliklar.md",
       "relatedArticleIds": [],
-      "classificationBatch": 1
+      "classificationBatch": 1,
+      "revisedAt": "2026-12-23",
+      "revisionNote": "Dört düzeltme: yüksek sıcaklıkta metni kuyruğun toplamı bozar; en olasıyı seçmek kısa ve belirli işlerde iyi çalışır; kesme sonucu iyileştirebilir; min-p'nin üstünlüğü gösterilmiş değil."
     },
     {
       "articleId": "article_8ac0c0b8-aa30-49d8-b838-0850d9059cc1",
@@ -220,7 +230,7 @@
       "category": "models-and-training",
       "level": "intermediate",
       "readingOrder": 11,
-      "summary": "Ön eğitimden çıkan metin tamamlayıcının nasıl asistana dönüştüğünü uçtan uca haritalar: post-training'in üç aşaması, etiketi kimin yazdığı, ölçülmüş davranış farkı ve bu farkın hesap bütçesindeki şaşırtıcı derecede küçük payı.",
+      "summary": "Ham dil modeli bir soruyu cevapla da başka sorularla da sürdürebilir. İnsanların yazdığı ve sıraladığı cevaplarla yapılan ek eğitim onu nasıl asistana çevirir, neyi değiştirmeden bırakır ve neye mal olur?",
       "tags": [
         "post-training",
         "temel-model",
@@ -228,10 +238,12 @@
         "hizalama-vergisi",
         "instructgpt"
       ],
-      "contentHash": "sha256:4580be7fde453cd48dbef011e696492c0af9a73165a3dbd0934bdafdbb06e104",
+      "contentHash": "sha256:3513867dd49ec84b58386f58387d75faac8468ebd4df0006bb9e284f2b0bce56",
       "path": "content/series/articles/models-and-training/ham-modelden-asistana-post-training-haritasi.md",
       "relatedArticleIds": [],
-      "classificationBatch": 2
+      "classificationBatch": 2,
+      "revisedAt": "2026-12-23",
+      "revisionNote": "Ham model soruyu cevaplayabilir de; post-training cevabı ilk seçenek yapar. 'Hedef değişmez' ve 'veri ucuz hesabı dengeler' iddiaları düzeltildi, hizalama vergisi sayılarla anlatıldı."
     },
     {
       "articleId": "article_74b3baef-a0ec-400d-8fdf-75e2acfbe086",
@@ -240,7 +252,7 @@
       "category": "models-and-training",
       "level": "intermediate",
       "readingOrder": 12,
-      "summary": "Bir talimat-cevap çiftinin kayba tam olarak nasıl döndüğünü adım adım kurar: hangi token'ların kayba girdiği, sınırı çizen özel işaretler, talimat verisinin ölçekle ilişkisi ve 'bin örnek yeter mi' tartışmasının ölçülmüş iki yüzü.",
+      "summary": "Bir talimat-cevap çifti modeli tam olarak nasıl değiştirir ve bin örnek, trilyonlarca token'lık bir ön eğitimin ardından davranışı değiştirmeye nasıl yetebilir? Kaybın neyi saydığını küçük bir örnekle kurar, az örneğin nereye kadar taşıdığını ölçümlerle gösterir.",
       "tags": [
         "denetimli-ince-ayar",
         "talimat-ince-ayari",
@@ -248,10 +260,12 @@
         "lima",
         "sentetik-veri"
       ],
-      "contentHash": "sha256:5770a421e8bd906b44fbb342032b91c1d713089478160add7fe6ad64f504312a",
+      "contentHash": "sha256:7dfa02294260cf9ef5ef2ea23e94d5396a6869df2bdef6dcfa407cbd462c0729",
       "path": "content/series/articles/models-and-training/talimatla-egitim-supervised-fine-tuning.md",
       "relatedArticleIds": [],
-      "classificationBatch": 2
+      "classificationBatch": 2,
+      "revisedAt": "2026-12-23",
+      "revisionNote": "Düzeltildi: talimatla eğitim küçük modellere de yarayabilir; sayılan ilk tahmin cevabın ilk kelimesidir; sınırı modele maske değil özel işaretler bildirir; ince ayar olgu da ekleyebilir."
     },
     {
       "articleId": "article_d74128a8-4e91-4f16-82e2-7e020cf37daf",
@@ -260,7 +274,7 @@
       "category": "models-and-training",
       "level": "intermediate",
       "readingOrder": 13,
-      "summary": "Cevap anahtarı olmayan görevlerde insanın 'bu daha iyi' yargısının nasıl eğitim sinyaline çevrildiğini kurar: tercih çifti, ödül modelinin elle hesaplanmış kaybı, referans modele bağlanan tasma, aşırı optimizasyon ve DPO'nun kısayolu.",
+      "summary": "Doğru cevabı yazılamayan bir işte insanın iki cevap arasındaki seçimi modeli nasıl eğitir? Seçimin bir puana dönüşmesi, o puanın fazla kovalanınca neden yanılttığı ve puan modelini atlayan kısa yol.",
       "tags": [
         "rlhf",
         "odul-modeli",
@@ -268,12 +282,12 @@
         "dpo",
         "asiri-optimizasyon"
       ],
-      "contentHash": "sha256:5498044dac374dfa94b376bc20e4e72cb64e97af603cea46835d86498f7e3a4f",
+      "contentHash": "sha256:04e1121aa039497b05775e3a61a9ef4355644d1dd8a2f49d90454306d6eeabbb",
       "path": "content/series/articles/models-and-training/insan-tercihlerinden-ogrenmek-rlhf-ve-otesi.md",
       "relatedArticleIds": [],
       "classificationBatch": 2,
-      "revisedAt": "2026-09-25",
-      "revisionNote": "KL cezasına tek token üzerinden sayısal örnek eklendi; DPO'nun kaybı, ödül modeli tablosundaki aynı hesapla adım adım gösterildi."
+      "revisedAt": "2026-12-23",
+      "revisionNote": "Düzeltildi: kalitenin tepeden sonra neden düştüğü, sıralamaların asıl modele doğrudan da verilebildiği, KL örneğinin hesabı ve DPO'da kaymanın kendiliğinden durmayabildiği."
     },
     {
       "articleId": "article_23ea987c-09e7-424a-bab6-2ad1dcb328b6",
@@ -282,7 +296,7 @@
       "category": "models-and-training",
       "level": "intermediate",
       "readingOrder": 14,
-      "summary": "8. makalenin bıraktığı temizlik hattı borcunu öder: filtrelerin kimin metnini attığı, kaliteyi bir modele sordurmanın sonuçları, tekilleştirmenin ters yüzü, tekrarın ölçülmüş getirisi ve sentetik verinin çöküş tartışması.",
+      "summary": "Bir eğitim derlemine neyin gireceğine ve aynı metnin kaç kez okunacağına hangi ölçüyle karar verilir? Filtre, tekilleştirme, karışım ve tekrar kararlarının neyi atıp neyi çoğalttığını, ölçümleriyle birlikte izler.",
       "tags": [
         "egitim-verisi",
         "veri-temizligi",
@@ -290,12 +304,12 @@
         "sentetik-veri",
         "model-cokusu"
       ],
-      "contentHash": "sha256:da657f4d8576aff838337194c796022798e76574ce0681de29a4cae1d7e94c18",
+      "contentHash": "sha256:a477988dceb67f2d3f34f863fa9f7716594e713f2399eeafb242a7a8828514f6",
       "path": "content/series/articles/models-and-training/egitim-verisi-toplama-temizlik-karisim-ve-tekrar.md",
       "relatedArticleIds": [],
       "classificationBatch": 2,
-      "revisedAt": "2026-09-25",
-      "revisionNote": "Tekrarın getirisi basamak yerine üstel sönümle yeniden çizildi; anlık değer ile toplam değer ayrıldı ve 4, 16, 40 epok için sayılar hesaplandı."
+      "revisedAt": "2026-12-23",
+      "revisionNote": "Üç yanlış düzeldi: DoReMi kaybın yüksekliğine değil referansa göre fazlasına bakar; tekilleştirme sayfayı silmez, ağırlığını düşürür; aşırı tekrarda kayıp geri yükselir."
     },
     {
       "articleId": "article_82f2ddf3-a9a1-438a-9e2f-105292d3b8c9",
@@ -1282,7 +1296,7 @@
         "sig-hizalama",
         "ince-ayar-saldirisi"
       ],
-      "contentHash": "sha256:76bfd552f89126557f0fa9d8e3e21ae6b524c42d6de872561cf65fee8921b99b",
+      "contentHash": "sha256:76a6cc81b34b534699aca993c98e982ac64be01c507b25994e0b94d77c2fbc2f",
       "path": "content/series/articles/safety-and-evaluation/guvenlik-egitimi-reddetme-sinirlar-ve-dengeler.md",
       "relatedArticleIds": [],
       "classificationBatch": 14,

@@ -1,0 +1,361 @@
+# "Darboğaz: Bir Sistemi Ne Yavaşlatır, Ne Hızlandırır?" — Araştırma
+
+> **Bu dosya yazıların cevaplarını içerir. Serinin okuruysan açma.** Cevap commit mesajına, PR'a ve sohbete
+> yazılmaz.
+
+Kaynak kanıtı, ölçümler ve doğrulama borçları burada durur. Yazı başına tasarım kaydı
+[YOL-HARITASI.md](YOL-HARITASI.md)'de, ölçüm ve kaynak kuralları [SOZLESME.md](SOZLESME.md)'dedir. Kayıtla bu dosya
+çelişirse bu dosya geçerlidir. Bütün web adreslerine 23 Aralık 2026'da erişildi.
+
+## Kaynak defteri
+
+✓ künyesi (yazar, başlık, yıl, yayın yeri) eşleşti; ○ aday, künyesi de doğrulanmadı. İki durumda da yazıya giren iddia
+kaynağın metninden okunur. 60 kaynak: 34 ✓, 26 ○.
+
+| Durum | Anahtar | Yazı | Künye |
+|---|---|---|---|
+| ✓ | Amdahl1967 | DB-01, DB-13 | Amdahl, G. (1967). Validity of the single processor approach to achieving large scale computing capabilities. AFIPS SJCC. doi:10.1145/1465482.1465560 |
+| ✓ | Gustafson1988 | DB-01 | Gustafson, J. (1988). Reevaluating Amdahl's Law. CACM 31. doi:10.1145/42411.42415 |
+| ○ | Gregg2013 | DB-02 | Gregg, B. (2013). Thinking Methodically about Performance. CACM / ACM Queue. |
+| ✓ | DeanBarroso2013 | DB-03 | Dean, J., Barroso, L. A. (2013). The Tail at Scale. CACM 56(2), 74-80. doi:10.1145/2408776.2408794 |
+| ✓ | McSherry2015 | DB-04 | McSherry, F., Isard, M., Murray, D. (2015). Scalability! But at What COST? HotOS. |
+| ○ | Bentley | DB-04 | Bentley, J. Programming Pearls (zarf arkası hesap bölümü). |
+| ○ | Mytkowicz2009 | DB-05 | Mytkowicz, T. ve ark. (2009). Producing Wrong Data Without Doing Anything Obviously Wrong! ASPLOS. |
+| ○ | Georges2007 | DB-05 | Georges, A. ve ark. (2007). Statistically Rigorous Java Performance Evaluation. OOPSLA. |
+| ✓ | Drepper2007 | DB-06, DB-12 | Drepper, U. (2007). What Every Programmer Should Know About Memory. |
+| ✓ | HennessyPattersonCA | DB-06 | Hennessy, J., Patterson, D. Computer Architecture: A Quantitative Approach. Morgan Kaufmann. |
+| ✓ | WulfMcKee1995 | DB-07 | Wulf, W., McKee, S. (1995). Hitting the memory wall. ACM SIGARCH CAN 23. doi:10.1145/216585.216588 |
+| ○ | Denning2005 | DB-07 | Denning, P. (2005). The Locality Principle. CACM. |
+| ○ | Burks1946 | DB-07 | Burks, A., Goldstine, H., von Neumann, J. (1946). Preliminary Discussion of the Logical Design of an Electronic Computing Instrument. |
+| ✓ | Nishtala2013 | DB-08 | Nishtala, R. ve ark. (2013). Scaling Memcache at Facebook. NSDI. |
+| ✓ | GrayGraefe1997 | DB-09 | Gray, J., Graefe, G. (1997). The Five-Minute Rule Ten Years Later, and Other Computer Storage Rules of Thumb. |
+| ✓ | Appuswamy2019 | DB-09 | Appuswamy, R. ve ark. (2019). The Five-Minute Rule 30 Years Later and Its Impact on the Storage Hierarchy. CACM 62(11), 114-120. doi:10.1145/3318163 |
+| ○ | GrayPutzolu1987 | DB-09 | Gray, J., Putzolu, F. (1987). The 5 Minute Rule for Trading Memory for Disc Accesses. SIGMOD. (1997 ve 2019 makalelerinin dayanağı; özgün metin okunacak) |
+| ✓ | Ungar1984 | DB-10 | Ungar, D. (1984). Generation Scavenging: A Non-disruptive High Performance Storage Reclamation Algorithm. doi:10.1145/800020.808261 |
+| ✓ | HertzBerger2005 | DB-10 | Hertz, M., Berger, E. (2005). Quantifying the performance of garbage collection vs. explicit memory management. OOPSLA. doi:10.1145/1094811.1094836 |
+| ○ | JonesGC | DB-10 | Jones, R., Hosking, A., Moss, E. The Garbage Collection Handbook. |
+| ✓ | Kocher2019 | DB-11 | Kocher, P. ve ark. (2019). Spectre Attacks: Exploiting Speculative Execution. IEEE S&P. doi:10.1109/SP.2019.00002 |
+| ○ | YehPatt1991 | DB-11 | Yeh, T.-Y., Patt, Y. (1991). Two-Level Adaptive Training Branch Prediction. MICRO. |
+| ○ | BoloskyScott1993 | DB-12 | Bolosky, W., Scott, M. (1993). False Sharing and Its Effect on Shared Memory Performance. SEDMS. |
+| ✓ | GIB | DB-13 | GİB e-Fatura kılavuzları: numara, 3 haneli birim kodu + yıl + 9 haneli sıra; birden çok seri kullanılabilir, her seri kendi içinde müteselsildir. İkincil kaynakta GİB'e atıfla görüldü (muhasebenews.com/?p=63735); birincil kılavuzdan okunacak. |
+| ○ | Gunther2008 | DB-14 | Gunther, N. (2008). A General Theory of Computational Scalability Based on Rational Functions. arXiv:0808.1431 |
+| ✓ | DeWitt1992 | DB-15 | DeWitt, D. ve ark. (1992). Practical Skew Handling in Parallel Joins. VLDB. |
+| ✓ | DeanGhemawat2004 | DB-15 | Dean, J., Ghemawat, S. (2004). MapReduce: Simplified Data Processing on Large Clusters. OSDI. |
+| ○ | Little1961 | DB-16 | Little, J. (1961). A Proof for the Queuing Formula: L = λW. Operations Research. |
+| ○ | Welsh2001 | DB-16 | Welsh, M., Culler, D., Brewer, E. (2001). SEDA: An Architecture for Well-Conditioned, Scalable Internet Services. SOSP. |
+| ○ | Kingman1961 | DB-17 | Kingman, J. (1961). The single server queue in heavy traffic. |
+| ✓ | HarcholBalter2013 | DB-17 | Harchol-Balter, M. (2013). Performance Modeling and Design of Computer Systems. Cambridge. doi:10.1017/CBO9781139226424 |
+| ✓ | Mitzenmacher2001 | DB-18 | Mitzenmacher, M. (2001). The power of two choices in randomized load balancing. IEEE TPDS 12. doi:10.1109/71.963420 |
+| ○ | Azar1994 | DB-18 | Azar, Y. ve ark. (1994). Balanced Allocations. STOC. |
+| ○ | Mitzenmacher2000 | DB-18 | Mitzenmacher, M. (2000). How Useful Is Old Information? IEEE TPDS. |
+| ✓ | Bronson2021 | DB-19 | Bronson, N. ve ark. (2021). Metastable Failures in Distributed Systems. HotOS. doi:10.1145/3458336.3465286 |
+| ○ | Huang2022 | DB-19 | Huang, L. ve ark. (2022). Metastable Failures in the Wild. OSDI. |
+| ○ | GettysNichols2012 | DB-20 | Gettys, J., Nichols, K. (2012). Bufferbloat: Dark Buffers in the Internet. CACM / ACM Queue. |
+| ○ | NicholsJacobson2012 | DB-20 | Nichols, K., Jacobson, V. (2012). Controlling Queue Delay. ACM Queue. |
+| ○ | DeWitt1984 | DB-21 | DeWitt, D. ve ark. (1984). Implementation Techniques for Main Memory Database Systems. SIGMOD. |
+| ✓ | Lampson1983 | DB-21 | Lampson, B. (1983). Hints for Computer System Design. SOSP. doi:10.1145/800217.806614 |
+| ✓ | ONeil1996 | DB-22 | O'Neil, P. ve ark. (1996). The Log-Structured Merge-Tree (LSM-Tree). Acta Informatica 33(4). doi:10.1007/s002360050048 |
+| ✓ | Athanassoulis2016 | DB-22 | Athanassoulis, M. ve ark. (2016). Designing Access Methods: The RUM Conjecture. EDBT. doi:10.5441/002/edbt.2016.42 |
+| ✓ | BayerMcCreight1970 | DB-22 | Bayer, R., McCreight, E. (1970). Organization and Maintenance of Large Ordered Indices. Boeing raporu 20. |
+| ✓ | MSLastPage | DB-22 | Microsoft Learn. Resolve last-page insert PAGELATCH_EX contention in SQL Server (16 ve üstü işlemcili sunucular; OPTIMIZE_FOR_SEQUENTIAL_KEY, SQL Server 2019+). learn.microsoft.com/en-us/troubleshoot/sql/database-engine/performance/resolve-pagelatch-ex-contention |
+| ✓ | Selinger1979 | DB-23, DB-24 | Selinger, P. ve ark. (1979). Access Path Selection in a Relational Database Management System. SIGMOD, 23-34. |
+| ✓ | Leis2015 | DB-24 | Leis, V. ve ark. (2015). How Good Are Query Optimizers, Really? PVLDB 9. |
+| ○ | Patterson2004 | DB-25 | Patterson, D. (2004). Latency Lags Bandwidth. CACM. |
+| ○ | RFCAg | DB-25 | RFC 8446 (TLS 1.3), RFC 9000 (QUIC), RFC 6928 (başlangıç penceresi), RFC 5681 (yavaş başlangıç). |
+| ○ | GarlandKirk2010 | DB-26 | Garland, M., Kirk, D. (2010). Understanding Throughput-Oriented Architectures. CACM. |
+| ○ | Lee2010 | DB-26 | Lee, V. ve ark. (2010). Debunking the 100X GPU vs. CPU Myth. ISCA. |
+| ✓ | Williams2009 | DB-27 | Williams, S., Waterman, A., Patterson, D. (2009). Roofline: an insightful visual performance model for multicore architectures. CACM 52. doi:10.1145/1498765.1498785 |
+| ✓ | Horowitz2014 | DB-28 | Horowitz, M. (2014). Computing's Energy Problem (and what we can do about it). ISSCC. doi:10.1109/ISSCC.2014.6757323. Metinden okunan: DRAM erişimi 1-2 nJ, işlem birkaç pJ, komut başına genel yük yaklaşık 70 pJ. Şekil 1.1.9'daki tek tek değerler okunamadı. |
+| ✓ | Dennard1974 | DB-28 | Dennard, R. ve ark. (1974). Design of ion-implanted MOSFET's with very small physical dimensions. IEEE JSSC 9. doi:10.1109/JSSC.1974.1050511 |
+| ✓ | Esmaeilzadeh2011 | DB-28 | Esmaeilzadeh, H. ve ark. (2011). Dark silicon and the end of multicore scaling. ISCA. doi:10.1145/2000064.2000108 |
+| ✓ | Jouppi2017 | DB-28 | Jouppi, N. ve ark. (2017). In-Datacenter Performance Analysis of a Tensor Processing Unit. ISCA. doi:10.1145/3079856.3080246 |
+| ✓ | HennessyPatterson2019 | DB-28 | Hennessy, J., Patterson, D. (2019). A New Golden Age for Computer Architecture. CACM 62. doi:10.1145/3282307 |
+| ○ | Hameed2010 | DB-28 | Hameed, R. ve ark. (2010). Understanding Sources of Inefficiency in General-Purpose Chips. ISCA. |
+| ✓ | PIM2511 | DB-29 | PIM or CXL-PIM? Understanding Architectural Trade-offs Through Large-Scale Benchmarking. arXiv:2511.14400 (ön baskı). |
+| ✓ | TomsCXL2026 | DB-29 | Tom's Hardware (Aralık 2026). The CXL state of play in 2026. Haber; sayılar Meta'nın kendi beyanına dayanıyor. |
+| ○ | MutluPIM | DB-29 | Mutlu, O. ve ark. A Modern Primer on Processing in Memory. |
+
+İlk beş yazı için kaynaklar okununca tablodaki durum şöyle değişti:
+
+- **Okundu:** Amdahl1967, Gustafson1988, DeanBarroso2013, McSherry2015.
+- **Aday değil artık, künyesi eşleşti ve okundu:** Mytkowicz2009 (s. 265-276, doi:10.1145/1508244.1508275) ve Georges2007
+  (s. 57-76, doi:10.1145/1297027.1297033).
+- **İkiye ayrıldı:** Bentley. İddialar 1984 yazısına bağlanır: "Programming pearls: The back of the envelope", CACM 27(3),
+  180-184, doi:10.1145/357994.381168. Kitabın 2000 baskısının 7. bölümü (s. 67-76) ikinci künyedir; kitabın kendisi görülmedi.
+- **Künyesi doğru, metni açılamadı:** Gregg2013 (CACM 56(2), doi:10.1145/2408776.2408791). Yerine aynı yazarın açık
+  sayfası kullanılır: [Off-CPU Analysis](https://www.brendangregg.com/offcpuanalysis.html).
+
+## Açılış iddialarının ilk denemeleri
+
+Ortam (23 Aralık 2026): iki sanal çekirdekli bulut makinesi (Intel Xeon, 2,3 GHz), Linux; gcc 13.3, OpenJDK 21, SQLite 3.55, PostgreSQL 16.16, Python 3. Bu sayılar açılış iddialarının yönünü doğrular. Yazıya girecek ölçümü kendi ortamında yeniden yap; aynı çıkması beklenmez.
+
+| Yazı | Deneme | Sonuç |
+|---|---|---|
+| DB-06 | 10 milyon tamsayı toplamı, gcc -O2 | Dizi 0,59 ns/öğe; ardışık ayrılmış liste 6,35 ns; dağınık liste 157 ns (266 kat). 1.000 öğede dağınık liste 5 kat |
+| DB-10 | Java, tek iş parçacıklı toplayıcı | Tam toplama: canlı 100 bin nesnede 58 ms, 1 milyonda 92 ms, 5 milyonda 211 ms. Yığın 1 GB'tan 2 GB'a: genç toplama 16'dan 8'e. Çöp 16 kat: 172 ve 170 ms |
+| DB-11 | 32.768 öğe, 5.000 tur | Dallanan kod: karışık 0,515 s, sıralı 0,048 s. gcc -O2: 0,041 ve 0,040 s |
+| DB-12 | İki iş parçacığı, 2 × 50 milyon atomik artırım | Aynı satır 1,98-2,09 s, ayrı satır 0,24 s; tek iş parçacığı 50 milyon için 0,24 s |
+| DB-13 | PostgreSQL, 8 ms tutulan sayaç satırı, 1-16 istemci | Kilitli sayaç 103,5-105,4 işlem/s; dizi nesnesi 107'den 1.719'a; sekiz serili sayaç 16 istemcide 655 |
+| DB-18 | Benzetim, 2.000 ve 20 tekrar | n=1.000: rastgele 5,52, iki aday 3,01. n=1 milyon: 8,75 ve 4,00 (en yüklü sunucu, ortalama) |
+| DB-19 | Kuyruk benzetimi: kapasite 1.000, dalga 1.500, olağan 800, zaman aşımı 1 s, 3 yeniden deneme | Sınırsız kuyrukta dalga bitince faydalı iş 0'da kaldı. Yeniden deneme olmadan yaklaşık 12,5 dakikada toparlandı. 500'lük kuyrukla dalgada 1.000/s, hemen toparlanma |
+| DB-21 | 200 baytlık kayıt, her yığında bir fsync | Yığın 1: 9.857; 10: 71.826; 100: 468.217; 1.000: 1.521.562 kayıt/s |
+| DB-22 | SQLite, 2 milyon satır, 20 MB önbellek | Artan anahtar 801-828 bin satır/s; rastgele anahtar 314 binden 125 bine |
+| DB-23 | SQLite, 1 milyon satır, 25.766 sayfa | 20 MB önbellekte %2,5: indeks 37, tarama 47 ms; %5: 74 ve 49 ms; %20: 292 ve 52 ms. Kapsayan indeks %5: 1 ms |
+
+## Yayına hazırlık ölçümlerinin ortamı
+
+DB-01, DB-02, DB-03 ve DB-05 denemeleri 23 Aralık 2026'da tek bir geliştirici dizüstünde yapıldı: Intel Core i7-11800H
+(8 çekirdek, 16 mantıksal işlemci), 31,7 GB bellek, Windows 11. Veriler kurgusaldır. Makinede aynı anda başka işler de
+çalıştı; işlemci yükü ölçümün yanında yazılıdır. Yazıya giren ölçüm cümlesi aşağıdaki sürüm satırını ve yükü taşır.
+
+| Yazı | Sürümler |
+|---|---|
+| DB-01 | .NET 10.0.13, EF Core 10.0.9, SQL Server 2025 LocalDB CU3 (17.0.4025.3), Edge 159 (başsız) |
+| DB-02 | .NET 10.0.13, EF Core 10.0.16, Microsoft.Data.SqlClient 6.1.8, Dapper 2.1.100, SQL Server 2025 LocalDB (17.0.4025.3) |
+| DB-03 | .NET 10.0.13, SQL Server 2022 Express (16.0.1000.6), Python 3.14.7 |
+| DB-05 | .NET SDK 10.0.402, çalışma zamanı 10.0.13, x64, Release |
+
+Komut sütunundaki adlar deneme programlarının seçenekleridir; programlar depoda değildir. Sayılar, aksi yazmıyorsa
+ortancadır.
+
+## DB-01: bulgular
+
+Kaydın cevabı ayakta. 53 iddia denetlendi: 33'ü ayakta, 15'i düzeltildi, 5'i düştü.
+
+**Açılışın taşıması gereken koşullar:** işler sırayla çalışır; sorgu açılışta bir kez çalışır; öteki işlerin süresi değişmez;
+süreler aynı açılışların ortalamasıdır. Örnek dağılım: yetki 200, sorgu 300, stok 450, kargo 1.000, çizim 50 ms.
+
+| Doğrulanan iddia | Kaynak ve yeri | Koşul |
+|---|---|---|
+| Ekran 1.850 ms'de açılır; sorgu hiç çalışmasa 1.700 ms'nin altına inmez, en çok yaklaşık 1,18 kat hızlanır | Hesap ve ölçüm | Yukarıdaki dört koşul. Kesin oran 1,1765 |
+| Payı f olan parça S kat hızlanırsa bütün 1/((1−f)+f/S) kat hızlanır; sınır 1/(1−f) | [Hill ve Marty 2008](https://research.cs.wisc.edu/multifacet/papers/ieeecomputer08_amdahl_multicore.pdf), s. 34 | Pay, değişiklikten önceki süreden okunur; kalan iş sabittir |
+| Amdahl 1967'de paralel işlemciler için konuştu, denklem yazmadı | [Amdahl 1967, 2007 basımı](https://people.cs.umass.edu/~emery/classes/cmpsci691st/readings/Conc/Amdahl-04785615.pdf), s. 19 ve editör notu | |
+| Sınır, iş boyu sabitken geçerlidir | [Gustafson 1988](http://www.johngustafson.net/pubs/pub13/amdahl.htm), itiraz bölümü | İtirazı formüle değil, varsayımadır |
+| Kritik yol, birbirini bekleyen işlerin en uzun zinciridir | [Yang ve Miller 1988](https://ftp1.cs.wisc.edu/par-distr-sys/papers/CritPath-ICDCS1988.pdf), s. 367; [Zhang ve ark. 2022](https://www.usenix.org/conference/atc22/presentation/zhang-zhizhou), s. 656 | Süreye eşit olması için her iş, önündekiler biter bitmez başlayabilmeli |
+| Tarayıcı önbelleği nesne yüklemelerinin %65'ini, kritik yoldakilerin %20'sini kaldırdı | [Wang ve ark. 2013](https://www.usenix.org/conference/nsdi13/technical-sessions/presentation/wang_xiao), s. 481 | En çok ziyaret edilen 200 siteden 150 sayfa, hemen yeniden açılış. Aynı paragraf, sayfaların yarısında sürenin %40'tan çok kısaldığını da yazar |
+| Profilin %0,15 pay verdiği üç işlev değişince süre %25,6 kısaldı (yaklaşık 1,34 kat) | [Curtsinger ve Berger 2015](https://arxiv.org/abs/1608.03676), s. 9 | SQLite, yazma ağırlıklı yapay yük. Makalenin "speedup"ı sürenin kısalma oranıdır |
+| EF Core'un `Executed DbCommand` süresi satırların okunmasını kapsamaz | [EF Core kaynak kodu](https://github.com/dotnet/efcore/blob/v11.0.1/src/EFCore.Relational/Storage/RelationalCommand.cs), satır 664-745 | EF Core 10.0.9'da denendi. `EnableRetryOnFailure` açıksa ikinci günlük satırı da eksik kalır; kronometre kullan |
+
+**Değişen ya da düşen iddialar**
+
+| İddia | Ne oldu | Neden |
+|---|---|---|
+| "Amdahl yasasının genel hâli" | Hill ve Marty'ye bağlandı | 1967 metninde genel biçim yok |
+| Gece işinde çalışma sayısı kararı döndürür | Kararı döndüren, sorgunun o işteki payıdır | Çağrı sayısı kazanılan dakikayı büyütür, katı değil |
+| Yerel oranı bütüne taşımak "yaygın yanılgı" | "Bu tahmine düşmek kolaydır" | Yazılımcılarla yapılmış ölçüm bulunmadı |
+| "Emek en kolay hızlanan yere gider" | Kaynaksız yazılır | Knuth 1974 (s. 268) daha dar konuşur |
+| Kargoyu 1,18 kat hızlandırmak yeter | Düştü | Sayı, sorunun sınırıyla rastlantıyla aynı |
+| Sunucu yanıtını bekleme süresi, sunucuya gidip gelme örnekleri | Düştü | Doğru, ama sonraki yazının cevabını verir |
+| Genel formülü Hennessy ve Patterson'a, "kritik yol" terimini 1959'a bağlamak | Düştü | Metinleri okunamadı |
+
+**Kendin dene:** ekranın beş parçası tarayıcıdan okunmaz; istek tarayıcıda bulunur, parçalar sunucuda kronometreyle
+ölçülür. Uygulama açıldıktan sonraki ilk ölçüm atılır. Parçaların toplamı ekrandan büyükse işler üst üste biniyordur.
+
+**Ölçümler.** Yetki, stok ve kargonun süresi sabitlendi; sorgu ile indeks gerçekti (1,3 milyon satır).
+
+| Düzen ve koşu | Sorgu | Ekran: önce, indeksli, sorgusuz |
+|---|---|---|
+| Sıralı, `gercek 7`, yük %77 (yazıda bu kullanılır) | 299'dan 147 ms'ye | 2.018, 1.865, 1.718 ms |
+| Sıralı, `gercek 9`, yük %39 | 231'den 64 ms'ye | 1.931, 1.754, 1.699 ms |
+| Sıralı, `gercek 9`, yük %100 | 355'ten 172 ms'ye | 2.079, 1.894, 1.722 ms |
+| Sorgu ve stok ile kargo aynı anda, `ustuste 9`, yük %62 | gerçek sorgu | 1.248, 1.246, 1.244 ms |
+| Aynı düzen, `ustuste 7`, yük %96 | gerçek sorgu | 1.267, 1.261, 1.268 ms |
+
+Gece işi (15 kayıt, 7 tekrar): sorgunun payı %95,7 iken 5.393'ten 2.705 ms'ye, pay %94,3 iken 4.039'dan 2.167 ms'ye indi.
+Kuralın geçmediği koşul da ölçüldü: 16 kişi aynı anda açıp tek veritabanı bağlantısını paylaşınca ekran yaklaşık 1,96 kat
+hızlandı. Hesap, ekranı tek kişinin açtığını varsayar.
+
+## DB-02: bulgular
+
+Aritmetik doğru, sonuç hesapla ve ölçümle tutuyor. 26 iddia: 15'i doğrulandı, 9'u düzeltildi, 2'si düştü.
+
+**Açılışın taşıması gereken koşullar:** diskten okuma sıfırdır; sayfayı tek kullanıcı açar; veritabanı başka bir erişilebilirlik
+alanındadır; sorgular art arda gider, yanıtlar küçüktür. Bunlar yazılmazsa boş işlemci ağ ile diski ayırmaz.
+
+| Doğrulanan iddia | Kaynak ve yeri | Koşul |
+|---|---|---|
+| 430 × 2 ms + 40 ms = 900 ms | Hesap; ölçüm aşağıda | 2 ms, üretimdeki gidiş dönüşün yereldekinden fazlasıdır |
+| Beklemeyi gidiş dönüş sayısı ile süresinin çarpımı belirler | [PostgreSQL, Pipeline Mode](https://www.postgresql.org/docs/current/libpq-pipeline-mode.html), 32.5.3 | Belgenin örneği: 100 deyim, 300 ms, yalnız ağda 30 saniye |
+| Gidiş dönüş 2 ms olabilir | [Azure erişilebilirlik alanları](https://learn.microsoft.com/en-us/azure/reliability/availability-zones-overview), "Inter-zone networking" | Hedeflenen üst sınırdır, ölçüm değil. Aynı veri merkezi için kaynaklar 0,5 ms yazar |
+| Bir sayfa yüzlerce gidiş dönüş yapabilir (59 ile 1.705 arası) | [Cheung ve ark. 2014](https://people.csail.mit.edu/akcheung/papers/sigmod14.pdf), §6.1 | Hibernate kullanan iki açık kaynak uygulama |
+| Üst hizmet katmanına geçmek çok sık veri isteyen uygulamayı kurtarmaz | [Azure SQL başarım kılavuzu](https://learn.microsoft.com/en-us/azure/azure-sql/database/performance-guidance), "Chatty applications" | |
+| Aynı süreçteki veritabanında çok sorgu zararsızdır | [SQLite, Many Small Queries](https://sqlite.org/np1queryprob.html), §3-4 | Sorgunun kendisi ağır değilse |
+| Kartezyen çoğalma, aynı düzeydeki koleksiyonlarda doğar | [EF Core, Single vs. Split Queries](https://learn.microsoft.com/en-us/ef/core/querying/single-split-queries), "Cartesian explosion" | 10 ve 10 kayıt 100 satır eder |
+| Bölünmüş sorgu ek gidiş dönüş getirir, sorgular arasında tutarlılık sözü vermez | Aynı sayfa, "Characteristics of split queries" | EF Core |
+| Gidiş dönüşü sayan değer `ServerRoundtrips`'tir | [Provider statistics](https://learn.microsoft.com/en-us/sql/connect/ado-net/sql/provider-statistics-sql-server), "Statistical values available" | EF Core'un sorgu sayacı bölünmüş sorguyu bir sayar; denendi |
+| Gidiş dönüşün tanımı | [RFC 2681](https://www.rfc-editor.org/rfc/rfc2681.html), §2.4 | Sorgunun gidiş dönüşü sürücü ve sunucu işini de içerir |
+
+**Değişen ya da düşen iddialar**
+
+| İddia | Ne oldu | Neden |
+|---|---|---|
+| Çarpan "mesafe" | Gidiş dönüşün ortalama süresi | Araya giren ağ geçidi de süreyi uzatır; ortancayla çarpmak eksik söyler |
+| Yerelde 40 ms | Varsayım olarak yazılır | Yalın sürücüyle 79 ms, EF Core ile 174 ms ölçüldü (dolu makine); 40 ms'yi söyleyen kaynak yok |
+| "İşlemci %3'ü geçmiyor" | Pencere, çekirdek sayısı ve makine yazılır | Oran bunlara bağlı |
+| Aynı makinede çok çağrı zararsızdır | Zararı küçüktür | Birkaç yüz sorgu taşınır, on bin sorgu saniyeler sürer |
+| Bölünmüş sorgu kazanır | Satır çoğalması ek gidiş dönüşlerden pahalıysa | Küçük koleksiyonda tek sorgu daha hızlı |
+| Seçenek ikidir | Üçüncü yol: tek gidişte birden çok sonuç kümesi | [SqlDataReader, NextResult](https://learn.microsoft.com/en-us/sql/connect/ado-net/retrieve-data-by-datareader); EF Core bölünmüş sorguda bunu yapmaz |
+| Google Cloud'da aynı bölge 1 ms'nin altında | Düştü | Belgenin bugünkü hâlinde sayı yok |
+| `ASYNC_NETWORK_IO` bu kaybı gösterir | Düştü | O tür, istemcinin gelen veriyi işlemesini bekler |
+
+**Ölçümler.** 2 ms'lik uzaklık gerçek ağ değil, uygulama ile veritabanı arasına konan yerel bir bekleme katmanıdır; yazıda
+"üretimde ölçtük" denmez. İşlemci yükü %96-100'dü: oranlar ve biçim kullanılabilir, yereldeki milisaniyeler yaklaşık iki
+kat şişkindir.
+
+| Deneme | Komut ve tekrar | Sonuç |
+|---|---|---|
+| 430 sorgu, yalın sürücü | `d3`, 11 | Aynı makine 79,0 ms; 2 ms uzakta 984,8 ms (hesap 960) |
+| 430 sorgu, EF Core | `d3`, 11 | 174,5 ms; 1.151,1 ms (hesap 1.056) |
+| Aynı makine, veri diskte | `d3`, 11 | 1.199 ms, 167 fiziksel okuma: işlemci yine boş |
+| Tek şey değişince (taban 1.135 ms) | `d4`, 11 | Tek mantıksal işlemci ve `async` belirgin fark yapmadı; gidiş dönüş 1 ms olunca 433 ms kısaldı; 3 sorguyla 28 ms |
+| Aynı sayfa, 2 ms uzakta | `d6`, 9 | Tek tek 1.183,9; tek sorgu 89,2; bölünmüş 28,9; tek gidişte dört sonuç kümesi 16,9 ms |
+| Tek sorgu ile bölünmüş sorgunun başabaş noktası | `d7`, 9 | 2 ms uzakta 22'şer kayıt, aynı makinede 6'şar |
+| Aynı süreçte SQLite, 430 sorgu | `d8`, 7 | Yalın sürücüyle 17,1 ms, EF Core ile 76,7 ms |
+| Ortalama ile ortanca | `d10`, 25 sayfa | Hesap ortalamayla ölçümün %91'ini, ortancayla %71'ini verdi |
+| Hesabın sapması | 22 karşılaştırma | Ortanca %6,2, en çok %16,7; ölçüm hesaptan uzun |
+
+## DB-03: bulgular
+
+Kaydın sayıları doğru, açılışı eksik. 37 iddia: 29'u doğrulandı, 6'sı düzeltildi, 2'si düştü.
+
+**Açılışın taşıması gereken koşullar:** servisler birbirinden bağımsız yavaşlar; sayfa yirmi cevabın hepsini bekler; sayfanın
+kendi işi ihmal edilecek kadar kısadır; soru "ortalama" sözcüğünü korur.
+
+| Doğrulanan iddia | Kaynak ve yeri | Koşul |
+|---|---|---|
+| Sayfanın ortalaması 444 ms (444,186) | Hesap; 400.000 sayfalık benzetim 443,79 ms verdi | Yukarıdaki koşullar. Hiçbir sayfa 444 ms'de açılmaz: %81,8'i 80 ms, %18,2'si 2.080 ms sürer |
+| Yirmi çağrıda %18,2, yüz çağrıda %63,4 olasılıkla en az biri yavaştır | Hesap; [Dean ve Barroso 2013](https://www.barroso.org/publications/TheTailAtScale.pdf), s. 76 | Bağımsızlık. Makaledeki %63 varsayımsal örnektir, ölçüm değil |
+| Ölçülmüş karşılık: tek yaprağın ortancası 1 ms, hepsinin bitmesinin ortancası 40 ms; 99. yüzdelikler 10 ve 140 ms | Aynı makale, Tablo 1, s. 76-77 | Gerçek bir Google hizmeti; yaprak sayısı verilmez |
+| Yedek istek 99,9. yüzdeliği 1.800 ms'den 74 ms'ye indirdi, istekleri %2 artırdı | Aynı makale, s. 77 | BigTable, 100 sunucudan 1.000 değer, yedek 10 ms sonra, salt okuma |
+| Sıralı çağrılarda ortalamalar toplanır; bağımsızlık gerekmez | [Grinstead ve Snell](https://math.dartmouth.edu/~prob/prob/prob.pdf), Teorem 6.2, s. 231-232 | |
+| Ortalama ile ortanca eşit sayılamaz | [Google SRE kitabı, 4. bölüm](https://sre.google/sre-book/service-level-objectives/) | |
+| Yüzdeliğin tanımı | [RFC 2330](https://www.rfc-editor.org/rfc/rfc2330.txt), §11.3 | Araçlar ara değeri farklı hesaplar |
+| Yedek istek, iki kez çalışması zararsız çağrılar içindir | [gRPC yeniden denemeler](https://learn.microsoft.com/en-us/aspnet/core/grpc/retries) | |
+| .NET'in standart yedek istek işleyicisi varsayılan olarak 2 saniye bekler, bu örnekte kazandırmaz | [HTTP dayanıklılığı](https://learn.microsoft.com/en-us/dotnet/core/resilience/http-resilience) | Belgeden ve kaynak koddan okundu, paketle denenmedi |
+
+**Değişen ya da düşen iddialar**
+
+| İddia | Ne oldu | Neden |
+|---|---|---|
+| Açılıştaki bilgi cevabı belirler | Bağımsızlık koşulu eklendi | Yavaşlıklar hep birlikte gelirse 100 ms, hiç çakışmazsa 480 ms |
+| Sıralı düzende ortalama iş görür | Yalnız ortalama süre için | Kaç sayfanın geciktiğini söylemez |
+| Kuyruk kesilir | Süre sınırı keser, bedeli eksik sayfadır; yedek istek kısaltır | 200 ms sınırda sayfaların %18,2'si eksik; 150 ms eşikli yedekle ortalama 111 ms, sayfaların %0,2'si yine 2.080 ms |
+| "Kendin dene": ortalama ve 99. yüzdelik | Ortanca ve 90. yüzdelik de çizilir | 99. yüzdelik iki çağrıda 2.080 ms'ye çıkıp düz gider |
+| "Kuyruk gecikmesi" | İlk geçişte bekleme sırasından ayrılır | Türkçe ağ derslerinde sırada bekleme süresinin adı |
+| "Birkaç servisin 99. yüzdeliği sayfanın ortancası olur" | 69 çağrı gerekir | Hesap: ln 0,5 / ln 0,99 |
+| Ortalaması 1 ms olan sunucuların %1'i 1.000 ms'yi aşar | Düştü | Olanaksız: ortalama en az 10 ms olurdu |
+| Ortanca web sayfasının istek sayısından kuyruk çıkarımı | Düştü | Tarayıcı istekleri ne bağımsız ne de hep beklenir |
+
+**Karar tablosu (hesap).** Tipik süre yarıya inerse sıralı düzen %40, paralel düzen %9 kazanır. Yavaş çağrı payı yarıya
+inerse sıralı %10, paralel %39 kazanır. Yavaş çağrının eki 2.000 ms'de sabit tutuldu.
+
+**Ölçümler.** Ağ yok, süreler `Task.Delay` ile taklit edildi; dört koşunun ortancaları.
+
+| Yirmi çağrı | Süre |
+|---|---|
+| Yirmisi de 80 ms, `Task.WhenAll` | 83-100 ms |
+| Biri 2.080 ms | 2.085-2.106 ms |
+| Biri 2.080 ms, 200 ms sınırla | 207-217 ms, bir cevap eksik |
+| Biri 2.080 ms, 150 ms sonra yedek istek | 247-270 ms |
+| Biri 2.080 ms, 2.000 ms sonra yedek istek | 2.084-2.099 ms |
+
+SQL Server'da 99'u 80, biri 2.080 ms olan yüz ölçümde `PERCENTILE_DISC` 80, `PERCENTILE_CONT` 100 verdi: 99. yüzdelik tanımı
+söylenmeden yazılmaz.
+
+## DB-04: bulgular
+
+Aritmetik doğru. 40 iddia: 32'si doğrulandı, 5'i düzeltildi, 3'ü düştü. Kendi ölçümü yoktur; ürün davranışı belgeden
+okundu, çalıştırılmadı.
+
+**Açılışın taşıması gereken koşullar:** 2 ms bir çekirdekte ölçülen ortalama işlemci süresidir, bekleme değildir; kayıtlar güne
+aşağı yukarı eşit yayılır; düğümlerin çekirdek sayısı bellidir; sorulan yalnız iş yükünü kaldırmaktır, yedeklilik değil.
+
+| Doğrulanan iddia | Kaynak ve yeri | Koşul |
+|---|---|---|
+| Saniyede 116 kayıt, 0,23 MB/s, bir çekirdeğin zamanının %23'ü | Hesap | 1 KB = 1.000 bayt. İki 0,23'ün aynı çıkması rastlantıdır; bir cümleyle açıkla |
+| Hız ile birim maliyetin çarpımı kullanımı verir, dağılım varsayımı istemez | [Denning ve Buzen 1978](https://www.cs.ucf.edu/courses/cop6614/fall2004/p225-denning.pdf), s. 235; [Lazowska ve ark. 1984](https://homes.cs.washington.edu/~lazowska/qsp/), s. 42 | Gözlem süresinde tamamlanan işler sayılır |
+| Fark yüz kat ise girdinin kaba olması kararı değiştirmez | [Bentley 1984](https://homes.cs.washington.edu/~reges/ballparking/bentley.pdf), s. 181 | Girdide %20-50 yanılma için |
+| Birim maliyeti yanlış yerden almak bir dakika sanılan işi 14 saat yaptı | Aynı yazı, s. 181-182 | Yanılan çarpım değil, çarpılan sayıdır |
+| Aynı yöntem, saniyede 500.000 istekte 1.563 makine verir | [Site Reliability Workbook, 12. bölüm](https://sre.google/workbook/non-abstract-design/), "One Machine" | Örnekteki sayılar varsayım |
+| Küme, tek iş parçacığından kendiliğinden hızlı değildir | [McSherry ve ark. 2015](https://www.usenix.org/system/files/conference/hotos15/hotos15-paper-mcsherry.pdf), s. 1-2, Tablo 1-2 | Çizge algoritmaları. s. 5: yüksek bedelin iyi nedenleri olabilir |
+| Tepe yük ortalamanın 2-10 katıdır | [Armbrust ve ark. 2009](https://www2.eecs.berkeley.edu/Pubs/TechRpts/2009/EECS-2009-28.pdf), s. 10 | 2009, kaynaksız gözlem; bugünün ölçümü diye yazılmaz |
+| Bekleyebilen işi kaydırmak işlemci kullanımındaki tepe/dip oranını 1,4'e indirdi (gelen yükte 4,3) | [Sahraei ve ark. 2023](https://tangchq74.github.io/XFaaS-SOSP23-Final.pdf), s. 1-2 ve 10 | Oran tepe/diptir, tepe/ortalama değil |
+
+**Değişen ya da düşen iddialar**
+
+| İddia | Ne oldu | Neden |
+|---|---|---|
+| "Bir dizüstü yeter" | Yalnız işlemci ve ağ kapasitesi için | Kesintisizlik, biriken veri ve disk ayrı sorudur |
+| Bir saatlik pencere ile yirmi katlık tepe iki ayrı koşul | Tek değişken | Günü bir saate sıkıştırmak 24 katlık tepe demektir |
+| Bu pencere makine sayısını değiştirir | Çekirdek sayısını değiştirir | 5,6 çekirdek; 16 çekirdekli tek makine yeter, ama program paralel yazılır |
+| Saniyelik dış çağrı işlemciyi doldurur | Eşzamanlılığı değiştirir | Ortalama 116 kayıt aynı anda bekler |
+| McSherry2015 bu işin dizüstüne sığdığını gösterir | Düştü | Orada kenar başına iş 10 ns dolayında, burada 2 ms |
+| Meta'da tepe, ortalamanın 4,3 katı | Düştü | Oran tepe/dip |
+| Stack Overflow tek web sunucusunda çalışıyor | Düştü | 2016'da 11 web sunucusu vardı |
+
+**Kararı döndüren koşullar (hesap; 16 çekirdek ve %70 hedef kullanım bizim varsayımımız):** pencere yarım saatin altına inerse,
+kayıt başına işlemci süresi 97 ms'yi ya da günlük hacim 484 milyon kaydı aşarsa tek makine yetmez. Makine bozulunca iş
+duramıyorsa ikinci makine gerekir; gerekçesi kapasite değil arızadır. Tek çekirdek, %70 hedefle günde 30 milyon kayda ya da üç
+katlık tepeye kadar yeter.
+
+## DB-05: bulgular
+
+Cevap ayakta ve daha keskin yazılabilir: ölçülen süre doğru, ama hesaptaki işi ölçtüğü belli değil. 23 iddia: 16'sı
+doğrulandı, 5'i düzeltildi, 2'si düştü.
+
+**Açılışın taşıması gereken koşullar:** 0,2 ms, 200 saniyelik toplamın bir milyona bölünmesidir; program tek iş parçacığında ve
+Release yapısında çalışır; kaydın nasıl seçildiği bellidir; 2 ms'nin içinde bekleme varsa payı yazılır.
+
+| Doğrulanan iddia | Kaynak ve yeri | Koşul |
+|---|---|---|
+| Düzenekten gelen hatayı istatistik gidermez | [Georges ve ark. 2007](https://dri.es/files/oopsla07-georges.pdf), s. 61, §3.1 | |
+| Kullanılmayan sonucu derleyici silebilir | [BenchmarkDotNet, Good Practices](https://benchmarkdotnet.org/articles/guides/good-practices.html), "Avoid dead code elimination" | "Siler" değil "silebilir"; aşağıdaki denemeye bak |
+| İlk turlar yükleme ve derleme süresini taşır | Georges ve ark. 2007, s. 60 ve 65 | Java. .NET'te eşik 30 çağrı: [clrconfigvalues.h](https://github.com/dotnet/runtime/blob/release/10.0/src/coreclr/inc/clrconfigvalues.h), .NET 10 ve 11 |
+| Ölçüm düzeneği sonucun parçasıdır | [Mytkowicz ve ark. 2009](https://users.cs.northwestern.edu/~robby/courses/322-2013-spring/mytkowicz-wrong-data.pdf), s. 265-266 | %33 ve %300 uç örnektir; SPEC programlarında etki birkaç yüzde |
+| Kısa ömürlü programda ısınma ürünün kendisidir | [Toub 2022](https://devblogs.microsoft.com/dotnet/performance_improvements_in_net_7/), "On-Stack Replacement" | .NET |
+| Her program kararlı hâle varmaz | [Barrett ve ark. 2017](https://arxiv.org/abs/1602.00602), s. 1-2 | Yedi sanal makine; .NET aralarında yok |
+| Yanıtı bekleyen yük üreteci en kötü anları ölçmeden geçer (coordinated omission) | [wrk2](https://github.com/giltene/wrk2), README; [Schroeder ve ark. 2006](https://www.usenix.org/legacy/event/nsdi06/tech/full_papers/schroeder/schroeder.pdf), s. 239 | Gerçek istekler birbirini beklemeden geliyorsa |
+| `Find`, izlenen kayıt için veritabanına gitmez | [DbSet.Find](https://learn.microsoft.com/en-us/dotnet/api/microsoft.entityframeworkcore.dbset-1.find?view=efcore-10.0) | Aynı `DbContext`; denenmedi |
+
+**Değişen ya da düşen iddialar**
+
+| İddia | Ne oldu | Neden |
+|---|---|---|
+| Kayıtta olmayan gerekçe | Eklendi: denenen tek kayıt kolay bir kayıt olabilir | Beklemesiz bir işte de on katı tek başına açıklar |
+| "Hep önbellektedir" | Kayda bağlı getirmeler ilk turdan sonra hazırdır | 2 KB'ın işlemci önbelleğinde durması 2 ms'nin en çok %0,16'sını kazandırır |
+| İlk turların derlemesi sonucu hızlı gösterir | Düştü | Derleme süreyi uzatır; bir milyon turda payı kaybolur |
+| En hızlı koşu yanıltır | Soruya bağlı | Makinenin sınırını soruyorsan doğrudur, kullanıcının gördüğünü soruyorsan değil |
+| On kat fark varsa kaba ölçüm yeter | Yalnız iki seçenek de işi gerçekten yapıyorsa | Açılıştaki on kat düzeneğin ürünü olabilir |
+| Coordinated omission: "yük yavaşlayınca" | Yavaşlayan, ölçülen sistemdir | Tanım ters yazılmıştı |
+| Sunucusuz işlev her çağrıda baştan başlar | Yalnız soğuk başlayan çağrı | [AWS Lambda belgesi](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtime-environment.html): genellikle %1'in altında |
+| .NET döngülü yöntemi hızlı derlemez | Düştü | Belge cümlesi, çalışma zamanının kaynak koduyla çelişiyor |
+
+**Deneme: sonucu atılan hesap siliniyor mu?** Süreye değil, üretilen makine koduna bakıldı (`DOTNET_JitDisasm`).
+
+| Kod ve ayar | Üretilen kod |
+|---|---|
+| Bayt dizisi üzerinde tek döngü, varsayılan ayar (üç koşu) | Hesap silinmiş, döngü boş dönüyor |
+| Aynı kod, `DOTNET_TieredPGO=0` ya da `DOTNET_TieredCompilation=0` (birer koşu) | İş yapılıyor |
+| `Math.Exp(1)`, katmanlı derleme kapalı (bir koşu) | Tümüyle silinmiş |
+| İç içe iki döngü, varsayılan ayar (bir koşu) | İş yapılıyor |
+
+**Faz kapanışı için hesaplanmış iki soru.** On paralel çağrı, her biri %99 olasılıkla 40, %1 olasılıkla 1.040 ms: sayfanın
+ortalaması 135,6 ms, en az birinin yavaş olma olasılığı %9,6. Günde 3 milyon kayıt, kayıt başına 4 KB ve 5 ms işlemci: 34,7
+kayıt/s, 0,14 MB/s, 0,17 çekirdek; yarım saatlik pencerede 8,3 çekirdek. Föyün beşinci satırı bu yazıya uyar. Önbellek satırı
+hesabı yazıya girmez, sıradaki yazının cevabına götürür.
+
+## Borçlar
+
+| Yazı | Borç |
+|---|---|
+| Bütün seri | ○ ile işaretli kaynaklar okunacak; ilk beş yazının dışındaki ✓ kaynakların metni de |
+| 6-30 | .NET ve SQL Server ile hiçbir ölçüm yapılmadı |
+| DB-02 | Boştaki makinede alınan süreler ve en küçük sayaç örneği yazıldığında buraya işlenecek. Gerçek ağ ve şifreli bağlantı denenmedi |
+| DB-03 | `Microsoft.Extensions.Http.Resilience` paketi ve .NET Framework'ün bağlantı sınırı denenmedi |
+| DB-04 | `Process.TotalProcessorTime`, `sys.dm_exec_query_stats` ve bağlantı havuzu sınırı çalıştırılmadı |
+| DB-05 | BenchmarkDotNet, EF Core `Find` ve SQL Server'da soğuk koşu denenmedi |
+| DB-01, DB-05 | .NET 11 ve EF Core 11 ile deneme yok |
+| DB-11 | Sıralı veri etkisi, derleyici iyileştirmesi açıkken kayboldu. Ünlü örnek güncel .NET'te denenmeden yazılmaz |
+| DB-12 | Düz (atomik olmayan) artırımda yanlış paylaşım görünmedi: aynı satır 0,20 s, ayrı satır 0,19 s. Atomik artırımda net |
+| DB-23 | Geçiş noktası önbelleğe bağlı: tablo tümüyle bellekteyken %5 dolayında, 20 MB önbellekle %3 ile %5 arasında |
+| DB-26 | Başabaş satır sayısı için kaynak ya da ölçüm yok |

@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "seriesTitle": "Darboğaz: Bir Sistemi Ne Yavaşlatır, Ne Hızlandırır?",
+  "seriesSubtitle": "Ölçmeden önce hesaplayan, hesabı ölçümle sınayan bir performans muhakemesi: verinin yeri, birlikte çalışma, yük, disk, mesafe ve yarının donanımı.",
+  "phases": [
+    {
+      "id": "faz-01",
+      "title": "Zaman Nereye Gidiyor?",
+      "description": "Bir yavaşlığı parçalarına ayırır, hangi parçayı iyileştirmenin işe yarayacağını ölçmeden önce söylersin.",
+      "articles": [
+        { "order": 1, "title": "Sorguyu İki Kat Hızlandırdın, Ekran Ne Kadar Hızlandı?", "status": "planlandi" },
+        { "order": 2, "title": "Kendi Makinende 40 ms, Üretimde 900 ms: Program Neyi Bekliyor?", "status": "planlandi" },
+        { "order": 3, "title": "Ortalaması 100 ms Olan Yirmi Çağrı: Sayfa Kaç ms'de Açılır?", "status": "planlandi" },
+        { "order": 4, "title": "Günde On Milyon Kayıt Kaç Sunucu İster?", "status": "planlandi" },
+        { "order": 5, "title": "Ölçüm Tahminden On Kat Hızlı Çıktı: Sevinmeli misin?", "status": "planlandi" }
+      ]
+    },
+    {
+      "id": "faz-02",
+      "title": "Veri Nerede Duruyor?",
+      "description": "Aynı işi yapan iki programdan hangisinin, neden daha hızlı olacağını verinin yerine ve ömrüne bakarak söylersin.",
+      "articles": [
+        { "order": 6, "title": "İşlem Sayısı Aynı, Süre Aynı mı?", "status": "planlandi" },
+        { "order": 7, "title": "Sınırsız Bütçeyle Bir Terabaytlık En Hızlı Bellek Yapılabilir mi?", "status": "planlandi" },
+        { "order": 8, "title": "İsabet Oranı %99'dan %98'e İndi: Veritabanı Ne Gördü?", "status": "planlandi" },
+        { "order": 9, "title": "Bu Veriyi Bellekte Tutmaya Değer mi?", "status": "planlandi" },
+        { "order": 10, "title": "Bütün İstekler Bir Anda Durdu: Duraklamayı Uzatan Ne?", "status": "planlandi" },
+        { "order": 11, "title": "Veriyi Sıraladın, Döngü Hızlandı: İşlemci Neyi Biliyordu?", "status": "planlandi" }
+      ]
+    },
+    {
+      "id": "faz-03",
+      "title": "Birlikte Çalışmak",
+      "description": "Kaynak eklemenin ne zaman hızlandıracağını, ne zaman yavaşlatacağını eğriden okursun.",
+      "articles": [
+        { "order": 12, "title": "Sekiz Çekirdek Tek Çekirdekten Nasıl Yavaş Olur?", "status": "planlandi" },
+        { "order": 13, "title": "Fatura Numarası: Sunucuyu İkiye Katlamak Neyi Değiştirir?", "status": "planlandi" },
+        { "order": 14, "title": "Sekiz Sunucudan Otuz İkiye: İş Hacmi Ne Olur?", "status": "planlandi" },
+        { "order": 15, "title": "Veriyi Ona Böldün, Neden On Kat Hızlanmadın?", "status": "planlandi" },
+        { "order": 16, "title": "İşlemci %5, İstekler Sırada: Boş Sistem Nasıl Dolar?", "status": "planlandi" }
+      ]
+    },
+    {
+      "id": "faz-04",
+      "title": "Yük Altında",
+      "description": "Yük artınca sistemin nasıl davranacağını ve yük geçince toparlanıp toparlanmayacağını önceden söylersin.",
+      "articles": [
+        { "order": 17, "title": "%80 Doluluk: Geriye %20 Pay mı Kaldı?", "status": "planlandi" },
+        { "order": 18, "title": "Yükü Dağıtmak İçin Bütün Kuyrukları Bilmek Gerekir mi?", "status": "planlandi" },
+        { "order": 19, "title": "Kampanya Bitti, Yük Düştü: Sistem Kendine Gelir mi?", "status": "planlandi" },
+        { "order": 20, "title": "Araya Kuyruk Koyduk: Sorun Çözüldü mü, Ertelendi mi?", "status": "planlandi" },
+        { "order": 21, "title": "Tek Tek mi, Yüzer Yüzer mi?", "status": "planlandi" }
+      ]
+    },
+    {
+      "id": "faz-05",
+      "title": "Disk, Plan ve Mesafe",
+      "description": "Depolama ve ağ kararlarının hangi iş yükünde kazandığını, hangisinde geri teptiğini hesaplarsın.",
+      "articles": [
+        { "order": 22, "title": "Birincil Anahtarı GUID Yaptın: Eklemeler Neden Yavaşladı?", "status": "planlandi" },
+        { "order": 23, "title": "İndeks Var, Veritabanı Neden Tabloyu Baştan Sona Okuyor?", "status": "planlandi" },
+        { "order": 24, "title": "Dün 40 ms, Bugün 40 Saniye: Kod Aynıysa Ne Değişti?", "status": "planlandi" },
+        { "order": 25, "title": "Hat On Kat Genişledi: Sayfa Ne Kadar Hızlanır?", "status": "planlandi" }
+      ]
+    },
+    {
+      "id": "faz-06",
+      "title": "Makinenin Yarını",
+      "description": "Yeni bir donanımın maliyet hesabının hangi terimini değiştirdiğini bulur, hangi işinin bundan yararlanacağını söylersin.",
+      "articles": [
+        { "order": 26, "title": "Binlerce Çekirdek Tek İşlemciye Nasıl Yenilir?", "status": "planlandi" },
+        { "order": 27, "title": "Tepe Hızın Onda Birinde Kaldın: Daha Hızlı Çip İşe Yarar mı?", "status": "planlandi" },
+        { "order": 28, "title": "Sayıyı Toplamak mı, Getirmek mi Daha Çok Enerji Harcar?", "status": "planlandi" },
+        { "order": 29, "title": "Hesap Veriye Giderse Hangi Sonuçların Çöker?", "status": "planlandi" }
+      ]
+    },
+    {
+      "id": "faz-07",
+      "title": "Sınav",
+      "description": "İlk kez gördüğün bir problemde, ipucu olmadan bütün araçları bir arada kullanırsın.",
+      "articles": [
+        { "order": 30, "title": "Sınav: Hiç Görmediğin Bir Sistemin Darboğazı", "status": "planlandi" }
+      ]
+    }
+  ]
+}

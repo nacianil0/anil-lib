@@ -1067,3 +1067,9 @@ Tam metinlerin 2026-12-23'te başlayan elden geçirilmesinde (`docs/seri-ortak/D
 
 - **AI 94** · üzerine yazılan eski not (2026-09-25): "İleri ve ters KL'nin farkı, iki tepeli bir dağılıma uyumu çizen yeni bir şekille gösterildi; en iyi n seçiminin KL formülünün üst sınır olduğu eklendi."
 - **AI 7** · kalkan ya da adı değişen başlıklar: ## Üç kol, tek bir fark → yenileri: ## Üç kol: kim nereye bakabilir
+- **AI 2** · üzerine yazılan eski not (2026-09-25): Eğim artık elle ölçülerek ve kökeniyle veriliyor; öğrenme oranı eşiği 'çanağın dikliği' sezgisiyle, deney tablosunun yanında yeniden kuruldu.
+- **AI 3** · üzerine yazılan eski not (2026-09-25): Geriye yayılım iki ağırlıklı küçük bir zincirde sayılarla adım adım izleniyor; ileri ve geri geçişi gösteren yeni bir şekil (Şekil 3) eklendi.
+- **AI 9** · üzerine yazılan eski not (2026-09-25): Kayıp formülü hesapları sonuç-önce anlatılıp ayrıntısı ileri nota taşındı; katsayılar yeniden uydurulunca farkların yarıya indiği eklendi.
+- **AI 9** · kalkan ya da adı değişen başlıklar: ## Paranın büyük kısmını modele → yenileri: ## 2020'nin reçetesi: model veriden hızlı büyüsün
+- **AI 13** · üzerine yazılan eski not (2026-09-25): KL cezasına tek token üzerinden sayısal örnek eklendi; DPO'nun kaybı, ödül modeli tablosundaki aynı hesapla adım adım gösterildi.
+- **AI 14** · üzerine yazılan eski not (2026-09-25): Tekrarın getirisi basamak yerine üstel sönümle yeniden çizildi; anlık değer ile toplam değer ayrıldı ve 4, 16, 40 epok için sayılar hesaplandı.

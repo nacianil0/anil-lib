@@ -1,46 +1,33 @@
-<svg viewBox="0 0 720 396" xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="0 0 720 460" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <marker id="ok-11-davranis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
       <path d="M0,0 L10,5 L0,10 z" fill="var(--text-muted)"/>
     </marker>
   </defs>
-
-  <rect x="210" y="16" width="300" height="42" rx="6" fill="var(--surface-muted)" stroke="var(--border)" stroke-width="1"/>
-  <text x="360" y="42" font-size="15" text-anchor="middle" fill="var(--text)">İstem: Türkiye'de kaç il var?</text>
-
-  <path d="M360,58 L360,72 L150,72 L150,88" fill="none" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#ok-11-davranis)"/>
-  <path d="M150,160 L150,178" fill="none" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#ok-11-davranis)"/>
-  <path d="M150,250 L150,268" fill="none" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#ok-11-davranis)"/>
-
-  <rect x="24" y="94" width="252" height="66" rx="6" fill="var(--surface-muted)" stroke="var(--border)" stroke-width="1"/>
-  <text x="150" y="122" font-size="15" text-anchor="middle" fill="var(--text)">Temel model</text>
-  <text x="150" y="144" font-size="13" text-anchor="middle" fill="var(--text-muted)">yalnızca ön eğitim</text>
-
-  <line x1="276" y1="127" x2="344" y2="127" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#ok-11-davranis)"/>
-
-  <rect x="350" y="94" width="346" height="66" rx="6" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/>
-  <text x="523" y="120" font-size="14" text-anchor="middle" fill="var(--text)">Türkiye'nin başkenti neresidir?</text>
-  <text x="523" y="142" font-size="13" text-anchor="middle" fill="var(--text-faint)">en olası devam: başka sorular</text>
-
-  <rect x="24" y="184" width="252" height="66" rx="6" fill="var(--surface-muted)" stroke="var(--border)" stroke-width="1"/>
-  <text x="150" y="212" font-size="15" text-anchor="middle" fill="var(--text)">Denetimli ince ayar</text>
-  <text x="150" y="234" font-size="13" text-anchor="middle" fill="var(--text-muted)">insan yazımı cevaplarla</text>
-
-  <line x1="276" y1="217" x2="344" y2="217" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#ok-11-davranis)"/>
-
-  <rect x="350" y="184" width="346" height="66" rx="6" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/>
-  <text x="523" y="210" font-size="14" text-anchor="middle" fill="var(--text)">Türkiye'de 81 il vardır.</text>
-  <text x="523" y="232" font-size="13" text-anchor="middle" fill="var(--text-faint)">talimat artık cevaplanıyor</text>
-
-  <rect x="24" y="274" width="252" height="66" rx="6" fill="var(--surface-muted)" stroke="var(--border)" stroke-width="1"/>
-  <text x="150" y="302" font-size="15" text-anchor="middle" fill="var(--text)">Tercih optimizasyonu</text>
-  <text x="150" y="324" font-size="13" text-anchor="middle" fill="var(--text-muted)">insan sıralamalarıyla</text>
-
-  <line x1="276" y1="307" x2="344" y2="307" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#ok-11-davranis)"/>
-
-  <rect x="350" y="274" width="346" height="66" rx="6" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/>
-  <text x="523" y="300" font-size="14" text-anchor="middle" fill="var(--text)">Türkiye'de 81 il vardır. İstersen</text>
-  <text x="523" y="322" font-size="14" text-anchor="middle" fill="var(--text)">bölgelere göre de dökebilirim.</text>
-
-  <text x="24" y="372" font-size="13" text-anchor="start" fill="var(--text-faint)">mimari, parametre sayısı ve sonraki-token hedefi üç satırda da aynıdır</text>
+  <text x="24" y="28" font-size="16" text-anchor="start" fill="var(--text)">Ham model, soru tek başına</text>
+  <rect x="24" y="60" width="310" height="48" rx="6" fill="var(--surface-muted)" stroke="var(--border)" stroke-width="1"/>
+  <text x="179" y="90" font-size="16" text-anchor="middle" fill="var(--text)">Türkiye'de kaç il var?</text>
+  <path d="M334,84 L360,84 L360,64 L390,64" fill="none" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#ok-11-davranis)"/>
+  <path d="M334,84 L360,84 L360,108 L390,108" fill="none" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#ok-11-davranis)"/>
+  <rect x="396" y="44" width="300" height="38" rx="6" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/>
+  <text x="546" y="69" font-size="16" text-anchor="middle" fill="var(--text)">81</text>
+  <rect x="396" y="90" width="300" height="38" rx="6" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/>
+  <text x="546" y="115" font-size="16" text-anchor="middle" fill="var(--text)">Türkiye'nin başkenti neresidir?</text>
+  <line x1="24" y1="148" x2="696" y2="148" stroke="var(--border)" stroke-width="1"/>
+  <text x="24" y="178" font-size="16" text-anchor="start" fill="var(--text)">Ham model, önünde çözülmüş iki soruyla: ağırlıklar aynı</text>
+  <rect x="24" y="194" width="310" height="96" rx="6" fill="var(--surface-muted)" stroke="var(--border)" stroke-width="1"/>
+  <text x="179" y="220" font-size="16" text-anchor="middle" fill="var(--text-muted)">Fransa'nın başkenti neresidir? Paris.</text>
+  <text x="179" y="246" font-size="16" text-anchor="middle" fill="var(--text-muted)">İtalya'nın başkenti neresidir? Roma.</text>
+  <text x="179" y="272" font-size="16" text-anchor="middle" fill="var(--text)">Türkiye'de kaç il var?</text>
+  <path d="M334,242 L390,242" fill="none" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#ok-11-davranis)"/>
+  <rect x="396" y="223" width="300" height="38" rx="6" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/>
+  <text x="546" y="248" font-size="16" text-anchor="middle" fill="var(--text)">81</text>
+  <line x1="24" y1="310" x2="696" y2="310" stroke="var(--border)" stroke-width="1"/>
+  <text x="24" y="340" font-size="16" text-anchor="start" fill="var(--text)">Post-training'den geçmiş model, soru tek başına: ağırlıklar değişti</text>
+  <rect x="24" y="356" width="310" height="48" rx="6" fill="var(--surface-muted)" stroke="var(--border)" stroke-width="1"/>
+  <text x="179" y="386" font-size="16" text-anchor="middle" fill="var(--text)">Türkiye'de kaç il var?</text>
+  <path d="M334,380 L390,380" fill="none" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#ok-11-davranis)"/>
+  <rect x="396" y="361" width="300" height="38" rx="6" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/>
+  <text x="546" y="386" font-size="16" text-anchor="middle" fill="var(--text)">81</text>
+  <text x="24" y="440" font-size="14" text-anchor="start" fill="var(--text-muted)">Temsilî örnek: sağda, modelin en çok pay ayırdığı devamlar.</text>
 </svg>

@@ -1,67 +1,79 @@
-<svg viewBox="0 0 720 420" xmlns="http://www.w3.org/2000/svg">
-  <text x="195" y="26" font-size="15" text-anchor="middle" fill="var(--text-muted)">top-k, k = 3</text>
-  <text x="525" y="26" font-size="15" text-anchor="middle" fill="var(--text-muted)">çekirdek örnekleme</text>
-  <text x="525" y="46" font-size="15" text-anchor="middle" fill="var(--text-muted)">p = 0,9</text>
-
-  <text x="16" y="80" font-size="14" fill="var(--text-muted)">düz dağılım</text>
-  <text x="16" y="100" font-size="13" fill="var(--text-muted)">"Bugün hava çok ___"</text>
-
-  <line x1="40" y1="210" x2="350" y2="210" stroke="var(--border)" stroke-width="1"/>
-  <rect x="58" y="122.9" width="26" height="87.1" fill="var(--cool-soft)" stroke="var(--cool)"/>
-  <rect x="120" y="148.1" width="26" height="61.9" fill="var(--cool-soft)" stroke="var(--cool)"/>
-  <rect x="182" y="159.4" width="26" height="50.6" fill="var(--cool-soft)" stroke="var(--cool)"/>
-  <rect x="244" y="184.8" width="26" height="25.2" fill="var(--text-faint)"/>
-  <rect x="306" y="208" width="26" height="2" fill="var(--text-faint)"/>
-  <text x="71" y="226" font-size="13" text-anchor="middle" fill="var(--text-muted)">güzel</text>
-  <text x="133" y="226" font-size="13" text-anchor="middle" fill="var(--text-muted)">sıcak</text>
-  <text x="195" y="226" font-size="13" text-anchor="middle" fill="var(--text-muted)">soğuk</text>
-  <text x="257" y="226" font-size="13" text-anchor="middle" fill="var(--text-muted)">yağmurlu</text>
-  <text x="319" y="226" font-size="13" text-anchor="middle" fill="var(--text-muted)">mikroskop</text>
-  <line x1="226" y1="116" x2="226" y2="218" stroke="var(--accent)" stroke-width="2" stroke-dasharray="5 4"/>
-  <text x="226" y="110" font-size="13" text-anchor="middle" fill="var(--accent)">3 aday</text>
-
-  <line x1="380" y1="210" x2="690" y2="210" stroke="var(--border)" stroke-width="1"/>
-  <rect x="398" y="122.9" width="26" height="87.1" fill="var(--cool-soft)" stroke="var(--cool)"/>
-  <rect x="460" y="148.1" width="26" height="61.9" fill="var(--cool-soft)" stroke="var(--cool)"/>
-  <rect x="522" y="159.4" width="26" height="50.6" fill="var(--cool-soft)" stroke="var(--cool)"/>
-  <rect x="584" y="184.8" width="26" height="25.2" fill="var(--cool-soft)" stroke="var(--cool)"/>
-  <rect x="646" y="208" width="26" height="2" fill="var(--text-faint)"/>
-  <text x="411" y="226" font-size="13" text-anchor="middle" fill="var(--text-muted)">güzel</text>
-  <text x="473" y="226" font-size="13" text-anchor="middle" fill="var(--text-muted)">sıcak</text>
-  <text x="535" y="226" font-size="13" text-anchor="middle" fill="var(--text-muted)">soğuk</text>
-  <text x="597" y="226" font-size="13" text-anchor="middle" fill="var(--text-muted)">yağmurlu</text>
-  <text x="659" y="226" font-size="13" text-anchor="middle" fill="var(--text-muted)">mikroskop</text>
-  <line x1="628" y1="116" x2="628" y2="218" stroke="var(--accent)" stroke-width="2" stroke-dasharray="5 4"/>
-  <text x="628" y="110" font-size="13" text-anchor="middle" fill="var(--accent)">4 aday</text>
-
-  <text x="16" y="266" font-size="14" fill="var(--text-muted)">sivri dağılım</text>
-  <text x="16" y="286" font-size="13" fill="var(--text-muted)">"Türkiye'nin başkenti ___"</text>
-
-  <line x1="40" y1="396" x2="350" y2="396" stroke="var(--border)" stroke-width="1"/>
-  <rect x="58" y="313.2" width="26" height="82.8" fill="var(--cool-soft)" stroke="var(--cool)"/>
-  <rect x="120" y="393.3" width="26" height="2.7" fill="var(--cool-soft)" stroke="var(--cool)"/>
-  <rect x="182" y="394" width="26" height="2" fill="var(--cool-soft)" stroke="var(--cool)"/>
-  <rect x="244" y="394" width="26" height="2" fill="var(--text-faint)"/>
-  <rect x="306" y="394" width="26" height="2" fill="var(--text-faint)"/>
-  <text x="71" y="412" font-size="13" text-anchor="middle" fill="var(--text-muted)">Ankara</text>
-  <text x="133" y="412" font-size="13" text-anchor="middle" fill="var(--text-muted)">İstanbul</text>
-  <text x="195" y="412" font-size="13" text-anchor="middle" fill="var(--text-muted)">Konya</text>
-  <text x="257" y="412" font-size="13" text-anchor="middle" fill="var(--text-muted)">İzmir</text>
-  <text x="319" y="412" font-size="13" text-anchor="middle" fill="var(--text-muted)">Bursa</text>
-  <line x1="226" y1="302" x2="226" y2="404" stroke="var(--accent)" stroke-width="2" stroke-dasharray="5 4"/>
-  <text x="226" y="296" font-size="13" text-anchor="middle" fill="var(--accent)">3 aday</text>
-
-  <line x1="380" y1="396" x2="690" y2="396" stroke="var(--border)" stroke-width="1"/>
-  <rect x="398" y="313.2" width="26" height="82.8" fill="var(--cool-soft)" stroke="var(--cool)"/>
-  <rect x="460" y="393.3" width="26" height="2.7" fill="var(--text-faint)"/>
-  <rect x="522" y="394" width="26" height="2" fill="var(--text-faint)"/>
-  <rect x="584" y="394" width="26" height="2" fill="var(--text-faint)"/>
-  <rect x="646" y="394" width="26" height="2" fill="var(--text-faint)"/>
-  <text x="411" y="412" font-size="13" text-anchor="middle" fill="var(--text-muted)">Ankara</text>
-  <text x="473" y="412" font-size="13" text-anchor="middle" fill="var(--text-muted)">İstanbul</text>
-  <text x="535" y="412" font-size="13" text-anchor="middle" fill="var(--text-muted)">Konya</text>
-  <text x="597" y="412" font-size="13" text-anchor="middle" fill="var(--text-muted)">İzmir</text>
-  <text x="659" y="412" font-size="13" text-anchor="middle" fill="var(--text-muted)">Bursa</text>
-  <line x1="442" y1="302" x2="442" y2="404" stroke="var(--accent)" stroke-width="2" stroke-dasharray="5 4"/>
-  <text x="442" y="296" font-size="13" text-anchor="middle" fill="var(--accent)">1 aday</text>
+<svg viewBox="0 0 720 466" xmlns="http://www.w3.org/2000/svg">
+  <text x="176" y="24" font-size="15" text-anchor="middle" fill="var(--text)">top-k, k = 3</text>
+  <text x="544" y="24" font-size="15" text-anchor="middle" fill="var(--text)">çekirdek örnekleme, p = 0,9</text>
+  <line x1="360" y1="12" x2="360" y2="454" stroke="var(--border)" stroke-width="1"/>
+  <text x="8" y="76" font-size="14" fill="var(--text-muted)">Düz dağılım: "Bugün hava çok ___"</text>
+  <line x1="8" y1="226" x2="344" y2="226" stroke="var(--border)" stroke-width="1"/>
+  <rect x="26" y="187.3" width="28" height="38.7" fill="var(--cool-soft)" stroke="var(--cool)"/>
+  <text x="40" y="180.3" font-size="13" text-anchor="middle" fill="var(--text)">0,387</text>
+  <text x="40" y="244" font-size="13" text-anchor="middle" fill="var(--text)">güzel</text>
+  <rect x="94" y="198.5" width="28" height="27.5" fill="var(--cool-soft)" stroke="var(--cool)"/>
+  <text x="108" y="191.5" font-size="13" text-anchor="middle" fill="var(--text)">0,275</text>
+  <text x="108" y="244" font-size="13" text-anchor="middle" fill="var(--text)">sıcak</text>
+  <rect x="162" y="203.5" width="28" height="22.5" fill="var(--cool-soft)" stroke="var(--cool)"/>
+  <text x="176" y="196.5" font-size="13" text-anchor="middle" fill="var(--text)">0,225</text>
+  <text x="176" y="244" font-size="13" text-anchor="middle" fill="var(--text)">soğuk</text>
+  <rect x="230" y="214.8" width="28" height="11.2" fill="var(--text-faint)"/>
+  <text x="244" y="207.8" font-size="13" text-anchor="middle" fill="var(--text-faint)">0,112</text>
+  <text x="244" y="244" font-size="13" text-anchor="middle" fill="var(--text-muted)">yağmurlu</text>
+  <rect x="298" y="225" width="28" height="1" fill="var(--text-faint)"/>
+  <text x="312" y="218" font-size="13" text-anchor="middle" fill="var(--text-faint)">0,001</text>
+  <text x="312" y="244" font-size="13" text-anchor="middle" fill="var(--text-muted)">mikroskop</text>
+  <line x1="210" y1="118" x2="210" y2="230" stroke="var(--accent)" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="210" y="110" font-size="14" text-anchor="middle" fill="var(--accent)">3 aday kalır</text>
+  <line x1="376" y1="226" x2="712" y2="226" stroke="var(--border)" stroke-width="1"/>
+  <rect x="394" y="187.3" width="28" height="38.7" fill="var(--cool-soft)" stroke="var(--cool)"/>
+  <text x="408" y="180.3" font-size="13" text-anchor="middle" fill="var(--text)">0,387</text>
+  <text x="408" y="244" font-size="13" text-anchor="middle" fill="var(--text)">güzel</text>
+  <rect x="462" y="198.5" width="28" height="27.5" fill="var(--cool-soft)" stroke="var(--cool)"/>
+  <text x="476" y="191.5" font-size="13" text-anchor="middle" fill="var(--text)">0,275</text>
+  <text x="476" y="244" font-size="13" text-anchor="middle" fill="var(--text)">sıcak</text>
+  <rect x="530" y="203.5" width="28" height="22.5" fill="var(--cool-soft)" stroke="var(--cool)"/>
+  <text x="544" y="196.5" font-size="13" text-anchor="middle" fill="var(--text)">0,225</text>
+  <text x="544" y="244" font-size="13" text-anchor="middle" fill="var(--text)">soğuk</text>
+  <rect x="598" y="214.8" width="28" height="11.2" fill="var(--cool-soft)" stroke="var(--cool)"/>
+  <text x="612" y="207.8" font-size="13" text-anchor="middle" fill="var(--text)">0,112</text>
+  <text x="612" y="244" font-size="13" text-anchor="middle" fill="var(--text)">yağmurlu</text>
+  <rect x="666" y="225" width="28" height="1" fill="var(--text-faint)"/>
+  <text x="680" y="218" font-size="13" text-anchor="middle" fill="var(--text-faint)">0,001</text>
+  <text x="680" y="244" font-size="13" text-anchor="middle" fill="var(--text-muted)">mikroskop</text>
+  <line x1="646" y1="118" x2="646" y2="230" stroke="var(--accent)" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="646" y="110" font-size="14" text-anchor="middle" fill="var(--accent)">4 aday kalır</text>
+  <text x="8" y="290" font-size="14" fill="var(--text-muted)">Sivri dağılım: "Türkiye'nin başkenti ___"</text>
+  <line x1="8" y1="440" x2="344" y2="440" stroke="var(--border)" stroke-width="1"/>
+  <rect x="26" y="348.0" width="28" height="92.0" fill="var(--cool-soft)" stroke="var(--cool)"/>
+  <text x="40" y="341.0" font-size="13" text-anchor="middle" fill="var(--text)">0,92</text>
+  <text x="40" y="458" font-size="13" text-anchor="middle" fill="var(--text)">Ankara</text>
+  <rect x="94" y="437.0" width="28" height="3.0" fill="var(--cool-soft)" stroke="var(--cool)"/>
+  <text x="108" y="430.0" font-size="13" text-anchor="middle" fill="var(--text)">0,03</text>
+  <text x="108" y="458" font-size="13" text-anchor="middle" fill="var(--text)">İstanbul</text>
+  <rect x="162" y="438.0" width="28" height="2.0" fill="var(--cool-soft)" stroke="var(--cool)"/>
+  <text x="176" y="431.0" font-size="13" text-anchor="middle" fill="var(--text)">0,02</text>
+  <text x="176" y="458" font-size="13" text-anchor="middle" fill="var(--text)">Konya</text>
+  <rect x="230" y="438.5" width="28" height="1.5" fill="var(--text-faint)"/>
+  <text x="244" y="431.5" font-size="13" text-anchor="middle" fill="var(--text-faint)">0,015</text>
+  <text x="244" y="458" font-size="13" text-anchor="middle" fill="var(--text-muted)">İzmir</text>
+  <rect x="298" y="438.5" width="28" height="1.5" fill="var(--text-faint)"/>
+  <text x="312" y="431.5" font-size="13" text-anchor="middle" fill="var(--text-faint)">0,015</text>
+  <text x="312" y="458" font-size="13" text-anchor="middle" fill="var(--text-muted)">Bursa</text>
+  <line x1="210" y1="332" x2="210" y2="444" stroke="var(--accent)" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="210" y="324" font-size="14" text-anchor="middle" fill="var(--accent)">3 aday kalır</text>
+  <line x1="376" y1="440" x2="712" y2="440" stroke="var(--border)" stroke-width="1"/>
+  <rect x="394" y="348.0" width="28" height="92.0" fill="var(--cool-soft)" stroke="var(--cool)"/>
+  <text x="408" y="341.0" font-size="13" text-anchor="middle" fill="var(--text)">0,92</text>
+  <text x="408" y="458" font-size="13" text-anchor="middle" fill="var(--text)">Ankara</text>
+  <rect x="462" y="437.0" width="28" height="3.0" fill="var(--text-faint)"/>
+  <text x="476" y="430.0" font-size="13" text-anchor="middle" fill="var(--text-faint)">0,03</text>
+  <text x="476" y="458" font-size="13" text-anchor="middle" fill="var(--text-muted)">İstanbul</text>
+  <rect x="530" y="438.0" width="28" height="2.0" fill="var(--text-faint)"/>
+  <text x="544" y="431.0" font-size="13" text-anchor="middle" fill="var(--text-faint)">0,02</text>
+  <text x="544" y="458" font-size="13" text-anchor="middle" fill="var(--text-muted)">Konya</text>
+  <rect x="598" y="438.5" width="28" height="1.5" fill="var(--text-faint)"/>
+  <text x="612" y="431.5" font-size="13" text-anchor="middle" fill="var(--text-faint)">0,015</text>
+  <text x="612" y="458" font-size="13" text-anchor="middle" fill="var(--text-muted)">İzmir</text>
+  <rect x="666" y="438.5" width="28" height="1.5" fill="var(--text-faint)"/>
+  <text x="680" y="431.5" font-size="13" text-anchor="middle" fill="var(--text-faint)">0,015</text>
+  <text x="680" y="458" font-size="13" text-anchor="middle" fill="var(--text-muted)">Bursa</text>
+  <line x1="442" y1="332" x2="442" y2="444" stroke="var(--accent)" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="442" y="324" font-size="14" text-anchor="middle" fill="var(--accent)">1 aday kalır</text>
 </svg>
