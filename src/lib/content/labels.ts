@@ -10,7 +10,7 @@ export const CATEGORY_LABELS: Record<Category, string> = {
   "safety-and-evaluation": "Güvenlik ve Değerlendirme",
   "multimodal-and-future": "Çoklu-Modalite ve Gelecek",
   "case-studies": "Vaka İncelemeleri",
-  "interview-method": "Mülakat ve Yöntem",
+  "interview-method": "Sınav ve Yöntem",
   "discrete-math": "Ayrık Matematik",
   "data-structures": "Veri Yapıları",
   algorithms: "Algoritmalar",

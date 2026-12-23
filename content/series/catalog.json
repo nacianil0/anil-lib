@@ -94,7 +94,7 @@
       "category": "foundations",
       "level": "beginner",
       "readingOrder": 5,
-      "summary": "Shannon'un tahmin oyunundan n-gram'ların seyreklik duvarına ve Bengio'nun nöral köprüsüne: dil modelinin tanımını, perplexity'yi ve ölçeğin ne değiştirdiğini kurar.",
+      "summary": "Yalnız son kelimeye bakan bir model \"hava çok\" ile \"çorba çok\" arasındaki farkı göremez. Yazı bu örnekten yola çıkarak bir dil modelinin tam olarak neyi tahmin ettiğini, sinir ağının saymaya ne kattığını ve tahminlerin nasıl ölçüldüğünü anlatır.",
       "tags": [
         "dil-modeli",
         "n-gram",
@@ -102,10 +102,12 @@
         "sonraki-token",
         "shannon"
       ],
-      "contentHash": "sha256:939ed95be4a5f5df471f984e84ec911c0060afb83e0aced4cc339bd93eff0121",
+      "contentHash": "sha256:441333a0b129d2f379bd312ad6d6bcba624cf6d84455a19ade8f33e9739d2a0c",
       "path": "content/series/articles/foundations/sonraki-kelimeyi-tahmin-etmek-dil-modelinin-dogusu.md",
       "relatedArticleIds": [],
-      "classificationBatch": 0
+      "classificationBatch": 0,
+      "revisedAt": "2026-12-23",
+      "revisionNote": "Dört düzeltme: n-gram cümlenin tamamını değil, son birkaç kelimeyi arar; perplexity kararsızlığı ölçmez; GPT-3'ü bigram'dan yalnız ölçek ayırmaz; Bengio'nun ağı perplexity'yi %24 değil, %19 düşürdü."
     },
     {
       "articleId": "article_b7d892a3-a696-472a-840e-1ddf681246e0",
@@ -1946,7 +1948,7 @@
       "category": "foundations",
       "level": "advanced",
       "readingOrder": 94,
-      "summary": "9'da kayıp eğrilerini nat/token cinsinden okumuştuk; bu makale o birimin ne saydığını gösteriyor. Şaşkınlık eksi logaritmadır, entropi şaşkınlığın beklentisidir ve çapraz entropi tam olarak ikiye ayrılır: verinin kendi belirsizliği artı modelin fazladan ödediği ceza. Bu ayrım 13'te işleviyle kullandığımız KL ıraksamasının biçimsel kurulumudur ve borç burada kapanıyor. Perplexity kaybın üsteli, yani 'kaç eşit olasılıklı seçenek kadar' sorusunun cevabı; Kaplan ile Chinchilla arasındaki 0,114 nat/token farkı yaklaşık yüzde 12 perplexity farkına karşılık geliyor. Kayıp aynı zamanda sıkıştırma oranıdır: Chinchilla 70B, ImageNet parçalarını yüzde 48'e indirip PNG'yi geçiyor. KL simetrik değil ve bu bir bütçe kuruyor: n adaydan en iyisini seçmenin bedeli en fazla log n eksi (n eksi 1) bölü n nat.",
+      "summary": "Bir dil modelinin kaybı neyi sayar ve ne kadarı modelin kendi kusurudur? Entropi, çapraz entropi ve KL ıraksaması tek bir kod kitabı örneğinden kuruluyor; aynı hesap perplexity'yi, sıkıştırmayı ve tercih eğitimindeki uzaklaşma bütçesini okumaya yarıyor.",
       "tags": [
         "entropi",
         "capraz-entropi",
@@ -1954,12 +1956,12 @@
         "perplexity",
         "sikistirma"
       ],
-      "contentHash": "sha256:d153240f08da6d0746e57ebd3df418431bfcfd85161019618c80b8f35a436c2b",
+      "contentHash": "sha256:d670cd6bad642f61fed9700e51f0de7b187ce8481d96719c058dc5b7faf99e55",
       "path": "content/series/articles/foundations/bilgi-kurami-entropi-capraz-entropi-ve-kl.md",
       "relatedArticleIds": [],
       "classificationBatch": 22,
-      "revisedAt": "2026-09-25",
-      "revisionNote": "İleri ve ters KL'nin farkı, iki tepeli bir dağılıma uyumu çizen yeni bir şekille gösterildi; en iyi n seçiminin KL formülünün üst sınır olduğu eklendi."
+      "revisedAt": "2026-12-23",
+      "revisionNote": "Dört yanlış düzeldi: 1,69 ölçülmüş bir taban değil; kayıp entropiye yalnız görülmemiş metinde üst sınır koyar; perplexity modelin kararsızlığını ölçmez; DPO çözümünde referans model de yer alır."
     },
     {
       "articleId": "article_1f6a3c94-7d2e-4b18-9c05-6a4e2d8b31f7",

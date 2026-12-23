@@ -55,12 +55,12 @@ yazı bitmiş sayılmaz. Kurallar: [STANDART.md](STANDART.md).
 <!-- sayim -->
 | Seri | Toplam | Okunan | Tam metni düzenlenen | Özeti doğrulanan | Biten | Kalan |
 |---|---|---|---|---|---|---|
-| AI | 118 | 0 | 0 | 0 | 0 | 118 |
-| BOUN | 41 | 0 | 0 | 0 | 0 | 41 |
-| GS | 12 | 0 | 0 | 0 | 0 | 12 |
-| **Hepsi** | 171 | 0 | 0 | 0 | 0 | 171 |
+| AI | 118 | 2 | 2 | 2 | 2 | 116 |
+| BOUN | 41 | 1 | 1 | 1 | 1 | 40 |
+| GS | 12 | 1 | 1 | 1 | 1 | 11 |
+| **Hepsi** | 171 | 4 | 4 | 4 | 4 | 167 |
 
-Sıradaki yazı: AI: AI 1 · tahmin-makinesi-yapay-zekaya-ilk-bakis · BOUN: BOUN 1 · bilimsel-mulakat-ne-bekleniyor-bu-seri-nasil-calisiyor · GS: GS 1 · owasp-top-10-2025-i-okumak
+Sıradaki yazı: AI: AI 1 · tahmin-makinesi-yapay-zekaya-ilk-bakis · BOUN: BOUN 2 · onermeler-ve-niceleyiciler-mantigin-dili · GS: GS 1 · owasp-top-10-2025-i-okumak
 <!-- /sayim -->
 
 ## Sıradaki somut adım
@@ -77,11 +77,54 @@ Okuyucunun iki görünümü ve veri korumaları; ardından örnek grup.
 
 ## Yazılar
 
+### AI 5 · sonraki-kelimeyi-tahmin-etmek-dil-modelinin-dogusu
+
+- Fikir: Dili modellemek, metnin her yerinde sıradaki token'a olasılık vermektir; bunu dizileri sayarak yapmak geçmiş uzadıkça birebir eşleşme kalmadığı için tıkanır, tahminle birlikte öğrenilen vektörler ise bir diziden öğrenileni hiç görülmemiş benzerine taşıdığı için tıkanmaz.
+- Geçersiz kılan: Kelimenin kendisi eğitimde geçmediyse ya da ağ derlemi ezberleyecek kadar uzun eğitildiyse taşıma çöker; düşük perplexity de ancak aynı, görülmemiş metinde ve aynı parçalamayla karşılaştırma sağlar, bir görevin yapılabildiğini göstermez.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-23
+- Yazan: Opus 5.6
+- Not: N-gram'ın neyi aradığı, sinir ağının neden genellediği, perplexity'nin neyi ölçtüğü ve GPT-3'ü bigram'dan neyin ayırdığı düzeltildi; Bengio'nun kazancı %24 yerine %19, Shannon'ın deneyi 129 harf yerine doğru deneyin 102 simgesi oldu. On bir kaynağın ham metni açıldı; iki sayılık vektörlü küçük bir ağ 30 başlangıçla eğitildi (yeni Şekil 4), seri içi dizi kapsaması ve bütün hesaplar yeniden yapıldı.
+
+### AI 94 · bilgi-kurami-entropi-capraz-entropi-ve-kl
+
+- Fikir: Eğitim kaybı, metni modelin olasılıklarına göre kurulmuş bir kodla yazmanın token başına ortalama uzunluğudur; bir bölümü verinin kendi belirsizliği, kalanı modelin olasılığı yanlış paylaştırmasının bedeli olan KL'dir ve eğitim yalnız ikincisini azaltır.
+- Geçersiz kılan: Model ölçüldüğü metni eğitimde gördüyse ya da karşılaştırılan sayılar farklı tokenizer, bağlam veya KL yönüyle ölçüldüyse kayıp bu iki parçanın toplamı olarak okunamaz.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-23
+- Yazan: Opus 5.6
+- Not: 1,69'un ölçülmüş taban olmadığı, üst sınırın yalnız görülmemiş metinde geçtiği, perplexity'nin kararsızlık ölçmediği ve DPO çözümünde referansın payı düzeltildi. On beş kaynak ham metninden okundu (Shannon 1948 ve 1951, Brown, Hoffmann, Besiroglu, Delétang, Huang, Beirami, Gao, Bai ve ötekiler); bütün örnekler betikle yeniden hesaplandı, Şekil 1 ve 2 yeniden çizildi.
+
+### BOUN 1 · bilimsel-mulakat-ne-bekleniyor-bu-seri-nasil-calisiyor
+
+- Fikir: Hazırlığın birimi okunmuş bir konu değil, metne bakmadan üretebildiğin ve koşuluyla gerekçelendirebildiğin bir cevaptır; bu cevabın boyunu ve konularını sınavın resmî biçimi belirler.
+- Geçersiz kılan: Sınavın biçimi ya da konu listesi değişirse ondan türetilen cevap boyu ve kapsam da düşer; 15 Aralık 2026'da olan buydu.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-23
+- Yazan: Opus 5.6
+- Not: Sözlü görüşmeyi bugünün kuralı sayan bütün yerler resmî sayfalara (program, başvuru, doktora, 15 Aralık 2026 değişikliği) göre yeniden yazıldı; süre hesabı üç saatlik yazılıya göre yapıldı (soru başına 25 dakika). Sekiz ders izlencesi seriyle karşılaştırıldı: seri çözülecek altı sorunun en çok üçüne hazırlıyor ve yazı bunu söylüyor. Faz D'nin Faz C'den bağımsız okunabildiği iddiası kalktı, iki şekil yenilendi.
+
+### GS 5 · git-zihinsel-modeli-dal-bir-isaretcidir
+
+- Fikir: Dal içerik taşımaz, her an başka bir commit'i gösterebilen bir addır; bu yüzden bir yamanın bir dalda ya da imajda olduğu adla değil, o dalın gösterdiği ya da imajın kaydettiği commit'ten ebeveyn bağlarıyla yama commit'ine varılabildiği gösterilerek kanıtlanır.
+- Geçersiz kılan: Klondaki geçmiş eksikse, aynı düzeltme başka bir commit kimliğiyle geldiyse ya da etkisi sonradan geri alındıysa ata ilişkisi yamanın içerikte olup olmadığını söylemez.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-23
+- Yazan: Opus 5.6
+- Not: Sürüm kapısı dal adını geçiriyordu; tam commit kimliği denetimi eklendi, kapının "hayır"ının anlamı ve Şekil 2'nin git switch satırı deneyle düzeltildi. Bütün bloklar Git 2.55'te yeniden çalıştırıldı (11/11 aynı), GitHub'ın 3 Aralık 2026 SHA-256 duyurusu ve Git 2.98.0 belgeleri açıldı, §29'daki iki satır (40 karakter, kural göndermesi) kapandı.
+
 ## Hangi terim hangi özette açıklandı
 
 Özet dosyalarındaki `explains` alanından üretilir; `check-series-ozet.cjs` açıklanmadan kullanılan bir
 terimin daha önceki bir özette bulunduğunu denetler.
 
 <!-- terimler -->
-Henüz özet yok.
+**AI**
+
+- 5: dil modeli, bigram, perplexity
+- 94: şaşkınlık, entropi, bit, nat, dağılım, çapraz entropi, kl ıraksaması, ampirik dağılım
+
+**BOUN**
+
+- 1: ikili arama, yazılı bilim sınavı
+
+**GS**
+
+- 5: commit, ebeveyn, commit kimliği, dal, ata, imaj, sığ klon
 <!-- /terimler -->

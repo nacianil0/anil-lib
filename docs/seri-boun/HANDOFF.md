@@ -728,3 +728,10 @@ numaralı ya da konu adlı ileri gönderme **kalmamıştır**.
 - **2026-08-29 (Batch 0, `BATCH=3+1`):** Platform entegrasyonu kuruldu ve makale 1–3 yayımlandı.
 - **2026-08-28:** Seri, Fable 5 master kurulum görevinde tasarlandı: resmî kaynak doğrulaması (ARASTIRMA.md),
   5 faz / 41 başlıklık omurga, sözlü mülakat pedagojisi ve bu state zinciri oluşturuldu.
+
+## Özet geçişinde üzerine yazılan notlar ve değişen başlıklar
+
+Tam metinlerin 2026-12-23'te başlayan elden geçirilmesinde (`docs/seri-ortak/DURUM.md`) kaybolan bilgi burada durur.
+
+- **BOUN 1** · üzerine yazılan eski not (2026-10-26): "Mülakatın biçimi ve Scientific Prep derslerinin ana programdan önce alındığı resmî sayfaya göre düzeltildi; dengeli ağacın aralık ve sıralı gezinme maliyeti doğru yazıldı."
+- **BOUN 1** · kalkan ya da adı değişen başlıklar: ## Kapı çalınmadan önce · ## On beş dakikanın aritmetiği → yenileri: ## Sınav kâğıdını açmadan önce · ## Üç saatin aritmetiği

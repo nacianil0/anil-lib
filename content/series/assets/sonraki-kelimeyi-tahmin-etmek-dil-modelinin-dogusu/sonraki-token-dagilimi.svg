@@ -1,33 +1,38 @@
-<svg viewBox="0 0 720 340" xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="0 0 720 400" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <marker id="ok-eksen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <marker id="ai5-dagilim-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M0,0 L10,5 L0,10 z" fill="var(--text-muted)"/>
     </marker>
   </defs>
 
-  <text x="360" y="44" font-size="19" text-anchor="middle" fill="var(--text)">"Bugün hava çok ___"</text>
-  <text x="360" y="70" font-size="14" text-anchor="middle" fill="var(--text-muted)">her aday token için bir olasılık</text>
+  <text x="360" y="40" font-size="19" text-anchor="middle" fill="var(--text)">"Bugün hava çok ___"</text>
+  <text x="360" y="66" font-size="14" text-anchor="middle" fill="var(--text-muted)">her aday token için bir olasılık (temsilî değerler)</text>
 
-  <text x="155" y="110" font-size="15" text-anchor="end" fill="var(--text)">güzel</text>
-  <rect x="170" y="92" width="434" height="26" rx="6" fill="var(--accent-soft)" stroke="var(--accent)"/>
-  <text x="616" y="110" font-size="14" fill="var(--text-muted)">0,31</text>
+  <text x="175" y="104" font-size="15" text-anchor="end" fill="var(--text)">güzel</text>
+  <rect x="190" y="86" width="434" height="26" rx="6" fill="var(--accent-soft)" stroke="var(--accent)"/>
+  <text x="636" y="104" font-size="14" fill="var(--text-muted)">0,31</text>
 
-  <text x="155" y="152" font-size="15" text-anchor="end" fill="var(--text)">sıcak</text>
-  <rect x="170" y="134" width="308" height="26" rx="6" fill="var(--cool-soft)" stroke="var(--cool)"/>
-  <text x="490" y="152" font-size="14" fill="var(--text-muted)">0,22</text>
+  <text x="175" y="146" font-size="15" text-anchor="end" fill="var(--text)">sıcak</text>
+  <rect x="190" y="128" width="308" height="26" rx="6" fill="var(--cool-soft)" stroke="var(--cool)"/>
+  <text x="510" y="146" font-size="14" fill="var(--text-muted)">0,22</text>
 
-  <text x="155" y="194" font-size="15" text-anchor="end" fill="var(--text)">soğuk</text>
-  <rect x="170" y="176" width="252" height="26" rx="6" fill="var(--cool-soft)" stroke="var(--cool)"/>
-  <text x="434" y="194" font-size="14" fill="var(--text-muted)">0,18</text>
+  <text x="175" y="188" font-size="15" text-anchor="end" fill="var(--text)">soğuk</text>
+  <rect x="190" y="170" width="252" height="26" rx="6" fill="var(--cool-soft)" stroke="var(--cool)"/>
+  <text x="454" y="188" font-size="14" fill="var(--text-muted)">0,18</text>
 
-  <text x="155" y="236" font-size="15" text-anchor="end" fill="var(--text)">yağmurlu</text>
-  <rect x="170" y="218" width="126" height="26" rx="6" fill="var(--cool-soft)" stroke="var(--cool)"/>
-  <text x="308" y="236" font-size="14" fill="var(--text-muted)">0,09</text>
+  <text x="175" y="230" font-size="15" text-anchor="end" fill="var(--text)">yağmurlu</text>
+  <rect x="190" y="212" width="126" height="26" rx="6" fill="var(--cool-soft)" stroke="var(--cool)"/>
+  <text x="328" y="230" font-size="14" fill="var(--text-muted)">0,09</text>
 
-  <text x="155" y="278" font-size="15" text-anchor="end" fill="var(--text)">mikroskop</text>
-  <rect x="170" y="260" width="4" height="26" fill="var(--cool)"/>
-  <text x="186" y="278" font-size="14" fill="var(--text-muted)">0,001</text>
+  <text x="175" y="272" font-size="15" text-anchor="end" fill="var(--text)">mikroskop</text>
+  <rect x="190" y="254" width="1.4" height="26" fill="var(--cool)"/>
+  <text x="203.4" y="272" font-size="14" fill="var(--text-muted)">0,001</text>
 
-  <line x1="170" y1="302" x2="630" y2="302" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#ok-eksen)"/>
-  <text x="630" y="326" font-size="13" text-anchor="end" fill="var(--text-muted)">olasılık</text>
+  <text x="175" y="320" font-size="15" text-anchor="end" fill="var(--text)">öteki token'lar</text>
+  <rect x="190" y="302" width="278.6" height="26" rx="6" fill="var(--surface-muted)" stroke="var(--text-faint)" stroke-dasharray="6 4"/>
+  <text x="480.6" y="320" font-size="14" fill="var(--text-muted)">0,199 (on binlercesi birlikte)</text>
+
+  <line x1="190" y1="342" x2="660" y2="342" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#ai5-dagilim-ok)"/>
+  <text x="190" y="368" font-size="14" fill="var(--text-muted)">altı payın toplamı 1</text>
+  <text x="660" y="368" font-size="14" text-anchor="end" fill="var(--text-muted)">olasılık</text>
 </svg>

@@ -1,25 +1,45 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 280" role="img" aria-label="Tek bir hesabın üç satırda gösterimi. Üstte iki dağılım verilir: gerçek dağılım p'nin olasılıkları 0,5 ve 0,25 ve 0,25; modelin dağılımı q'nun olasılıkları 0,8 ve 0,19 ve 0,01. Birinci satır entropi H(p) eşittir 1,500 bit ve yanında bu terimin veriden geldiği, hiçbir modelin onu azaltamayacağı yazılıdır. İkinci satır çapraz entropi H(p,q) eşittir 2,421 bit ve yanında ağırlıkların p'den, şaşkınlıkların q'dan geldiği yazılıdır. Üçüncü satır KL ıraksaması eşittir 0,921 bit ve yanında bu terimin modelden geldiği, eğitimin düşürebildiği tek parça olduğu yazılıdır. Altta bir kutu içinde toplamın kendisi durur: kayıp eşittir verinin belirsizliği artı modelin fazladan ödediği ceza, sayılarla 1,500 artı 0,921 eşittir 2,421 bit. En altta iki kayıt: KL hiçbir zaman negatif olamaz ve yalnızca iki dağılım tıpatıp aynıysa sıfırdır; ve sayılar bu iki dağılımdan elle hesaplanmıştır.">
-  <text x="20" y="32" font-size="13" fill="var(--text)">gerçek dağılım p = (0,5 · 0,25 · 0,25)</text>
-  <text x="380" y="32" font-size="13" fill="var(--text)">modelin dağılımı q = (0,8 · 0,19 · 0,01)</text>
-  <line x1="20" y1="46" x2="700" y2="46" stroke="var(--border)" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 456" role="img" aria-label="Yan yana iki panel. Sütunların genişliği kelimelerin gerçek sıklığı, yüksekliği kod uzunluğudur. Genişlikler iki panelde aynıdır: güzel 0,5, sıcak 0,25, soğuk 0,25. Soldaki en iyi kitapta yükseklikler 1, 2 ve 2 bit; alanların toplamı 1,5 bit, yani entropidir. Sağdaki modelin kitabında yükseklikler 0,322, 2,396 ve 6,644 bit; alanların toplamı 2,421 bit, yani çapraz entropidir. Sağ paneldeki kesikli çizgi en iyi kitabın yüksekliklerini gösterir: soğuk sütunu çizgiyi çok aşar, güzel sütunu altında kalır. Altta fark yazılıdır: 0,921 bit KL ıraksaması; soğuk +1,161, sıcak +0,099, güzel −0,339.">
+  <text x="40" y="26" font-size="13" font-weight="bold" fill="var(--text)">en iyi kitap: uzunluklar p'ye göre</text>
+  <text x="400" y="26" font-size="13" font-weight="bold" fill="var(--text)">modelin kitabı: uzunluklar q'ya göre</text>
+  <text x="40" y="56" font-size="13" fill="var(--text-muted)">genişlik: kelimenin gerçek sıklığı</text>
+  <text x="40" y="76" font-size="13" fill="var(--text-muted)">yükseklik: kodun uzunluğu</text>
+  <text x="400" y="56" font-size="13" fill="var(--text-muted)">kesikli çizgi: en iyi</text>
+  <text x="400" y="76" font-size="13" fill="var(--text-muted)">kitabın yükseklikleri</text>
 
-  <text x="20" y="72" font-size="13" font-weight="bold" fill="var(--text)">entropi H(p)</text>
-  <text x="220" y="72" font-size="13" fill="var(--text)">1,500 bit</text>
-  <text x="330" y="72" font-size="13" fill="var(--text-muted)">veriden gelir — hiçbir model azaltamaz</text>
+  <rect x="40" y="288" width="140" height="34" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="1.5" />
+  <rect x="180" y="254" width="70" height="68" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="1.5" />
+  <rect x="250" y="254" width="70" height="68" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="1.5" />
+  <rect x="400" y="311.1" width="140" height="10.9" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
+  <rect x="540" y="240.5" width="70" height="81.5" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
+  <rect x="610" y="96.1" width="70" height="225.9" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
+  <path d="M400 288 H540 V254 H680" fill="none" stroke="var(--cool)" stroke-width="2" stroke-dasharray="6 4" />
+  <line x1="40" y1="322" x2="320" y2="322" stroke="var(--text-muted)" />
+  <line x1="400" y1="322" x2="680" y2="322" stroke="var(--text-muted)" />
 
-  <text x="20" y="100" font-size="13" font-weight="bold" fill="var(--text)">çapraz entropi H(p,q)</text>
-  <text x="220" y="100" font-size="13" fill="var(--text)">2,421 bit</text>
-  <text x="330" y="100" font-size="13" fill="var(--text-muted)">ağırlıklar p'den, şaşkınlıklar q'dan</text>
+  <text x="110" y="281" font-size="13" text-anchor="middle" fill="var(--text)">1 bit</text>
+  <text x="215" y="247" font-size="13" text-anchor="middle" fill="var(--text)">2 bit</text>
+  <text x="285" y="247" font-size="13" text-anchor="middle" fill="var(--text)">2 bit</text>
+  <text x="470" y="306.1" font-size="13" text-anchor="middle" fill="var(--accent)">0,322 bit</text>
+  <text x="575" y="233.5" font-size="13" text-anchor="middle" fill="var(--accent)">2,396 bit</text>
+  <text x="645" y="89.1" font-size="13" font-weight="bold" text-anchor="middle" fill="var(--accent)">6,644 bit</text>
 
-  <text x="20" y="128" font-size="13" font-weight="bold" fill="var(--accent)">KL ıraksaması</text>
-  <text x="220" y="128" font-size="13" fill="var(--accent)">0,921 bit</text>
-  <text x="330" y="128" font-size="13" fill="var(--text-muted)">modelden gelir — düşürülebilen tek parça</text>
+  <text x="110" y="340" font-size="13" text-anchor="middle" fill="var(--text)">güzel</text>
+  <text x="110" y="358" font-size="13" text-anchor="middle" fill="var(--text-muted)">0,5</text>
+  <text x="215" y="340" font-size="13" text-anchor="middle" fill="var(--text)">sıcak</text>
+  <text x="215" y="358" font-size="13" text-anchor="middle" fill="var(--text-muted)">0,25</text>
+  <text x="285" y="340" font-size="13" text-anchor="middle" fill="var(--text)">soğuk</text>
+  <text x="285" y="358" font-size="13" text-anchor="middle" fill="var(--text-muted)">0,25</text>
+  <text x="470" y="340" font-size="13" text-anchor="middle" fill="var(--text)">güzel</text>
+  <text x="470" y="358" font-size="13" text-anchor="middle" fill="var(--text-muted)">0,5</text>
+  <text x="575" y="340" font-size="13" text-anchor="middle" fill="var(--text)">sıcak</text>
+  <text x="575" y="358" font-size="13" text-anchor="middle" fill="var(--text-muted)">0,25</text>
+  <text x="645" y="340" font-size="13" text-anchor="middle" fill="var(--text)">soğuk</text>
+  <text x="645" y="358" font-size="13" text-anchor="middle" fill="var(--text-muted)">0,25</text>
 
-  <line x1="20" y1="148" x2="700" y2="148" stroke="var(--border)" />
-  <rect x="20" y="162" width="680" height="52" fill="var(--surface-muted)" stroke="var(--border)" />
-  <text x="34" y="184" font-size="13" fill="var(--text)">kayıp = verinin belirsizliği + modelin fazladan ödediği ceza</text>
-  <text x="34" y="204" font-size="13" fill="var(--accent)">1,500 + 0,921 = 2,421 bit</text>
-
-  <text x="20" y="238" font-size="13" fill="var(--text-muted)">KL negatif olamaz; yalnızca iki dağılım tıpatıp aynıysa sıfırdır.</text>
-  <text x="20" y="264" font-size="13" fill="var(--text-faint)">Sayılar bu iki dağılımdan elle hesaplandı.</text>
+  <text x="180" y="386" font-size="13" font-weight="bold" text-anchor="middle" fill="var(--text)">entropi: 1,5 bit</text>
+  <text x="180" y="406" font-size="13" text-anchor="middle" fill="var(--text-muted)">alanlar 0,5 + 0,5 + 0,5</text>
+  <text x="540" y="386" font-size="13" font-weight="bold" text-anchor="middle" fill="var(--accent)">çapraz entropi: 2,421 bit</text>
+  <text x="540" y="406" font-size="13" text-anchor="middle" fill="var(--text-muted)">alanlar 0,161 + 0,599 + 1,661</text>
+  <line x1="20" y1="420" x2="700" y2="420" stroke="var(--border)" />
+  <text x="20" y="442" font-size="13" fill="var(--text)">fark 0,921 bit, KL ıraksaması: soğuk +1,161 · sıcak +0,099 · güzel −0,339</text>
 </svg>

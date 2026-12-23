@@ -1,74 +1,48 @@
-<svg viewBox="0 0 720 380" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <marker id="ok-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/>
-    </marker>
-  </defs>
+<svg viewBox="0 0 720 466" xmlns="http://www.w3.org/2000/svg">
+  <text x="36" y="32" font-size="16" fill="var(--text)">1 kelimelik geçmiş</text>
+  <text x="36" y="54" font-size="15" fill="var(--text-muted)">49 hücre, 7'si dolu</text>
+  <text x="206" y="32" font-size="16" fill="var(--text)">2 kelimelik geçmiş</text>
+  <text x="206" y="54" font-size="15" fill="var(--text-muted)">343 hücre, 6'sı dolu</text>
+  <text x="392" y="32" font-size="16" fill="var(--text)">3 kelimelik geçmiş</text>
+  <text x="392" y="54" font-size="15" fill="var(--text-muted)">2.401 hücre, 3'ü dolu</text>
 
-  <text x="190" y="38" font-size="17" text-anchor="middle" fill="var(--text)">Sayarak (n-gram)</text>
-  <text x="530" y="38" font-size="17" text-anchor="middle" fill="var(--text)">Embedding + ağ (nöral)</text>
+  <path d="M36,72h42v42h-42zM206,72h42v42h-42zM206,118h42v42h-42zM206,164h42v42h-42zM206,210h42v42h-42zM206,256h42v42h-42zM206,302h42v42h-42zM206,348h42v42h-42zM392,72h42v42h-42zM438,72h42v42h-42zM484,72h42v42h-42zM530,72h42v42h-42zM576,72h42v42h-42zM622,72h42v42h-42zM668,72h42v42h-42zM392,118h42v42h-42zM438,118h42v42h-42zM484,118h42v42h-42zM530,118h42v42h-42zM576,118h42v42h-42zM622,118h42v42h-42zM668,118h42v42h-42zM392,164h42v42h-42zM438,164h42v42h-42zM484,164h42v42h-42zM530,164h42v42h-42zM576,164h42v42h-42zM622,164h42v42h-42zM668,164h42v42h-42zM392,210h42v42h-42zM438,210h42v42h-42zM484,210h42v42h-42zM530,210h42v42h-42zM576,210h42v42h-42zM622,210h42v42h-42zM668,210h42v42h-42zM392,256h42v42h-42zM438,256h42v42h-42zM484,256h42v42h-42zM530,256h42v42h-42zM576,256h42v42h-42zM622,256h42v42h-42zM668,256h42v42h-42zM392,302h42v42h-42zM438,302h42v42h-42zM484,302h42v42h-42zM530,302h42v42h-42zM576,302h42v42h-42zM622,302h42v42h-42zM668,302h42v42h-42zM392,348h42v42h-42zM438,348h42v42h-42zM484,348h42v42h-42zM530,348h42v42h-42zM576,348h42v42h-42zM622,348h42v42h-42zM668,348h42v42h-42z" fill="var(--surface-muted)" stroke="none"/>
+  <path d="M42,72v42M36,78h42M48,72v42M36,84h42M54,72v42M36,90h42M60,72v42M36,96h42M66,72v42M36,102h42M72,72v42M36,108h42M212,72v42M206,78h42M218,72v42M206,84h42M224,72v42M206,90h42M230,72v42M206,96h42M236,72v42M206,102h42M242,72v42M206,108h42M212,118v42M206,124h42M218,118v42M206,130h42M224,118v42M206,136h42M230,118v42M206,142h42M236,118v42M206,148h42M242,118v42M206,154h42M212,164v42M206,170h42M218,164v42M206,176h42M224,164v42M206,182h42M230,164v42M206,188h42M236,164v42M206,194h42M242,164v42M206,200h42M212,210v42M206,216h42M218,210v42M206,222h42M224,210v42M206,228h42M230,210v42M206,234h42M236,210v42M206,240h42M242,210v42M206,246h42M212,256v42M206,262h42M218,256v42M206,268h42M224,256v42M206,274h42M230,256v42M206,280h42M236,256v42M206,286h42M242,256v42M206,292h42M212,302v42M206,308h42M218,302v42M206,314h42M224,302v42M206,320h42M230,302v42M206,326h42M236,302v42M206,332h42M242,302v42M206,338h42M212,348v42M206,354h42M218,348v42M206,360h42M224,348v42M206,366h42M230,348v42M206,372h42M236,348v42M206,378h42M242,348v42M206,384h42M398,72v42M392,78h42M404,72v42M392,84h42M410,72v42M392,90h42M416,72v42M392,96h42M422,72v42M392,102h42M428,72v42M392,108h42M444,72v42M438,78h42M450,72v42M438,84h42M456,72v42M438,90h42M462,72v42M438,96h42M468,72v42M438,102h42M474,72v42M438,108h42M490,72v42M484,78h42M496,72v42M484,84h42M502,72v42M484,90h42M508,72v42M484,96h42M514,72v42M484,102h42M520,72v42M484,108h42M536,72v42M530,78h42M542,72v42M530,84h42M548,72v42M530,90h42M554,72v42M530,96h42M560,72v42M530,102h42M566,72v42M530,108h42M582,72v42M576,78h42M588,72v42M576,84h42M594,72v42M576,90h42M600,72v42M576,96h42M606,72v42M576,102h42M612,72v42M576,108h42M628,72v42M622,78h42M634,72v42M622,84h42M640,72v42M622,90h42M646,72v42M622,96h42M652,72v42M622,102h42M658,72v42M622,108h42M674,72v42M668,78h42M680,72v42M668,84h42M686,72v42M668,90h42M692,72v42M668,96h42M698,72v42M668,102h42M704,72v42M668,108h42M398,118v42M392,124h42M404,118v42M392,130h42M410,118v42M392,136h42M416,118v42M392,142h42M422,118v42M392,148h42M428,118v42M392,154h42M444,118v42M438,124h42M450,118v42M438,130h42M456,118v42M438,136h42M462,118v42M438,142h42M468,118v42M438,148h42M474,118v42M438,154h42M490,118v42M484,124h42M496,118v42M484,130h42M502,118v42M484,136h42M508,118v42M484,142h42M514,118v42M484,148h42M520,118v42M484,154h42M536,118v42M530,124h42M542,118v42M530,130h42M548,118v42M530,136h42M554,118v42M530,142h42M560,118v42M530,148h42M566,118v42M530,154h42M582,118v42M576,124h42M588,118v42M576,130h42M594,118v42M576,136h42M600,118v42M576,142h42M606,118v42M576,148h42M612,118v42M576,154h42M628,118v42M622,124h42M634,118v42M622,130h42M640,118v42M622,136h42M646,118v42M622,142h42M652,118v42M622,148h42M658,118v42M622,154h42M674,118v42M668,124h42M680,118v42M668,130h42M686,118v42M668,136h42M692,118v42M668,142h42M698,118v42M668,148h42M704,118v42M668,154h42M398,164v42M392,170h42M404,164v42M392,176h42M410,164v42M392,182h42M416,164v42M392,188h42M422,164v42M392,194h42M428,164v42M392,200h42M444,164v42M438,170h42M450,164v42M438,176h42M456,164v42M438,182h42M462,164v42M438,188h42M468,164v42M438,194h42M474,164v42M438,200h42M490,164v42M484,170h42M496,164v42M484,176h42M502,164v42M484,182h42M508,164v42M484,188h42M514,164v42M484,194h42M520,164v42M484,200h42M536,164v42M530,170h42M542,164v42M530,176h42M548,164v42M530,182h42M554,164v42M530,188h42M560,164v42M530,194h42M566,164v42M530,200h42M582,164v42M576,170h42M588,164v42M576,176h42M594,164v42M576,182h42M600,164v42M576,188h42M606,164v42M576,194h42M612,164v42M576,200h42M628,164v42M622,170h42M634,164v42M622,176h42M640,164v42M622,182h42M646,164v42M622,188h42M652,164v42M622,194h42M658,164v42M622,200h42M674,164v42M668,170h42M680,164v42M668,176h42M686,164v42M668,182h42M692,164v42M668,188h42M698,164v42M668,194h42M704,164v42M668,200h42M398,210v42M392,216h42M404,210v42M392,222h42M410,210v42M392,228h42M416,210v42M392,234h42M422,210v42M392,240h42M428,210v42M392,246h42M444,210v42M438,216h42M450,210v42M438,222h42M456,210v42M438,228h42M462,210v42M438,234h42M468,210v42M438,240h42M474,210v42M438,246h42M490,210v42M484,216h42M496,210v42M484,222h42M502,210v42M484,228h42M508,210v42M484,234h42M514,210v42M484,240h42M520,210v42M484,246h42M536,210v42M530,216h42M542,210v42M530,222h42M548,210v42M530,228h42M554,210v42M530,234h42M560,210v42M530,240h42M566,210v42M530,246h42M582,210v42M576,216h42M588,210v42M576,222h42M594,210v42M576,228h42M600,210v42M576,234h42M606,210v42M576,240h42M612,210v42M576,246h42M628,210v42M622,216h42M634,210v42M622,222h42M640,210v42M622,228h42M646,210v42M622,234h42M652,210v42M622,240h42M658,210v42M622,246h42M674,210v42M668,216h42M680,210v42M668,222h42M686,210v42M668,228h42M692,210v42M668,234h42M698,210v42M668,240h42M704,210v42M668,246h42M398,256v42M392,262h42M404,256v42M392,268h42M410,256v42M392,274h42M416,256v42M392,280h42M422,256v42M392,286h42M428,256v42M392,292h42M444,256v42M438,262h42M450,256v42M438,268h42M456,256v42M438,274h42M462,256v42M438,280h42M468,256v42M438,286h42M474,256v42M438,292h42M490,256v42M484,262h42M496,256v42M484,268h42M502,256v42M484,274h42M508,256v42M484,280h42M514,256v42M484,286h42M520,256v42M484,292h42M536,256v42M530,262h42M542,256v42M530,268h42M548,256v42M530,274h42M554,256v42M530,280h42M560,256v42M530,286h42M566,256v42M530,292h42M582,256v42M576,262h42M588,256v42M576,268h42M594,256v42M576,274h42M600,256v42M576,280h42M606,256v42M576,286h42M612,256v42M576,292h42M628,256v42M622,262h42M634,256v42M622,268h42M640,256v42M622,274h42M646,256v42M622,280h42M652,256v42M622,286h42M658,256v42M622,292h42M674,256v42M668,262h42M680,256v42M668,268h42M686,256v42M668,274h42M692,256v42M668,280h42M698,256v42M668,286h42M704,256v42M668,292h42M398,302v42M392,308h42M404,302v42M392,314h42M410,302v42M392,320h42M416,302v42M392,326h42M422,302v42M392,332h42M428,302v42M392,338h42M444,302v42M438,308h42M450,302v42M438,314h42M456,302v42M438,320h42M462,302v42M438,326h42M468,302v42M438,332h42M474,302v42M438,338h42M490,302v42M484,308h42M496,302v42M484,314h42M502,302v42M484,320h42M508,302v42M484,326h42M514,302v42M484,332h42M520,302v42M484,338h42M536,302v42M530,308h42M542,302v42M530,314h42M548,302v42M530,320h42M554,302v42M530,326h42M560,302v42M530,332h42M566,302v42M530,338h42M582,302v42M576,308h42M588,302v42M576,314h42M594,302v42M576,320h42M600,302v42M576,326h42M606,302v42M576,332h42M612,302v42M576,338h42M628,302v42M622,308h42M634,302v42M622,314h42M640,302v42M622,320h42M646,302v42M622,326h42M652,302v42M622,332h42M658,302v42M622,338h42M674,302v42M668,308h42M680,302v42M668,314h42M686,302v42M668,320h42M692,302v42M668,326h42M698,302v42M668,332h42M704,302v42M668,338h42M398,348v42M392,354h42M404,348v42M392,360h42M410,348v42M392,366h42M416,348v42M392,372h42M422,348v42M392,378h42M428,348v42M392,384h42M444,348v42M438,354h42M450,348v42M438,360h42M456,348v42M438,366h42M462,348v42M438,372h42M468,348v42M438,378h42M474,348v42M438,384h42M490,348v42M484,354h42M496,348v42M484,360h42M502,348v42M484,366h42M508,348v42M484,372h42M514,348v42M484,378h42M520,348v42M484,384h42M536,348v42M530,354h42M542,348v42M530,360h42M548,348v42M530,366h42M554,348v42M530,372h42M560,348v42M530,378h42M566,348v42M530,384h42M582,348v42M576,354h42M588,348v42M576,360h42M594,348v42M576,366h42M600,348v42M576,372h42M606,348v42M576,378h42M612,348v42M576,384h42M628,348v42M622,354h42M634,348v42M622,360h42M640,348v42M622,366h42M646,348v42M622,372h42M652,348v42M622,378h42M658,348v42M622,384h42M674,348v42M668,354h42M680,348v42M668,360h42M686,348v42M668,366h42M692,348v42M668,372h42M698,348v42M668,378h42M704,348v42M668,384h42" fill="none" stroke="var(--border)" stroke-width="0.8"/>
+  <path d="M36,72h42v42h-42zM206,72h42v42h-42zM206,118h42v42h-42zM206,164h42v42h-42zM206,210h42v42h-42zM206,256h42v42h-42zM206,302h42v42h-42zM206,348h42v42h-42zM392,72h42v42h-42zM438,72h42v42h-42zM484,72h42v42h-42zM530,72h42v42h-42zM576,72h42v42h-42zM622,72h42v42h-42zM668,72h42v42h-42zM392,118h42v42h-42zM438,118h42v42h-42zM484,118h42v42h-42zM530,118h42v42h-42zM576,118h42v42h-42zM622,118h42v42h-42zM668,118h42v42h-42zM392,164h42v42h-42zM438,164h42v42h-42zM484,164h42v42h-42zM530,164h42v42h-42zM576,164h42v42h-42zM622,164h42v42h-42zM668,164h42v42h-42zM392,210h42v42h-42zM438,210h42v42h-42zM484,210h42v42h-42zM530,210h42v42h-42zM576,210h42v42h-42zM622,210h42v42h-42zM668,210h42v42h-42zM392,256h42v42h-42zM438,256h42v42h-42zM484,256h42v42h-42zM530,256h42v42h-42zM576,256h42v42h-42zM622,256h42v42h-42zM668,256h42v42h-42zM392,302h42v42h-42zM438,302h42v42h-42zM484,302h42v42h-42zM530,302h42v42h-42zM576,302h42v42h-42zM622,302h42v42h-42zM668,302h42v42h-42zM392,348h42v42h-42zM438,348h42v42h-42zM484,348h42v42h-42zM530,348h42v42h-42zM576,348h42v42h-42zM622,348h42v42h-42zM668,348h42v42h-42z" fill="none" stroke="var(--text-faint)" stroke-width="0.8"/>
 
-  <rect x="40" y="54" width="300" height="220" rx="6" fill="var(--surface)" stroke="var(--border)"/>
+  <rect x="41.5" y="71.5" width="7" height="7" rx="1.2" fill="var(--accent)"/>
+  <rect x="47.5" y="77.5" width="7" height="7" rx="1.2" fill="var(--accent)"/>
+  <rect x="53.5" y="83.5" width="7" height="7" rx="1.2" fill="var(--accent)"/>
+  <rect x="65.5" y="83.5" width="7" height="7" rx="1.2" fill="var(--accent)"/>
+  <rect x="47.5" y="95.5" width="7" height="7" rx="1.2" fill="var(--accent)"/>
+  <rect x="71.5" y="71.5" width="7" height="7" rx="1.2" fill="var(--accent)"/>
+  <rect x="47.5" y="107.5" width="7" height="7" rx="1.2" fill="var(--accent)"/>
 
-  <rect x="64" y="70" width="38" height="34" rx="4" fill="var(--accent-soft)" stroke="var(--accent)"/>
-  <text x="83" y="92" font-size="13" text-anchor="middle" fill="var(--text)">3</text>
-  <rect x="110" y="70" width="38" height="34" rx="4" fill="var(--surface-muted)" stroke="var(--border)"/>
-  <rect x="156" y="70" width="38" height="34" rx="4" fill="var(--surface-muted)" stroke="var(--border)"/>
-  <rect x="202" y="70" width="38" height="34" rx="4" fill="var(--accent-soft)" stroke="var(--accent)"/>
-  <text x="221" y="92" font-size="13" text-anchor="middle" fill="var(--text)">1</text>
-  <rect x="248" y="70" width="38" height="34" rx="4" fill="var(--surface-muted)" stroke="var(--border)"/>
-  <rect x="294" y="70" width="38" height="34" rx="4" fill="var(--surface-muted)" stroke="var(--border)"/>
+  <rect x="217.5" y="77.5" width="7" height="7" rx="1.2" fill="var(--accent)"/>
+  <rect x="223.5" y="129.5" width="7" height="7" rx="1.2" fill="var(--accent)"/>
+  <rect x="235.5" y="129.5" width="7" height="7" rx="1.2" fill="var(--accent)"/>
+  <rect x="235.5" y="267.5" width="7" height="7" rx="1.2" fill="var(--accent)"/>
+  <rect x="217.5" y="107.5" width="7" height="7" rx="1.2" fill="var(--accent)"/>
+  <rect x="223.5" y="359.5" width="7" height="7" rx="1.2" fill="var(--accent)"/>
 
-  <rect x="64" y="112" width="38" height="34" rx="4" fill="var(--surface-muted)" stroke="var(--border)"/>
-  <rect x="110" y="112" width="38" height="34" rx="4" fill="var(--surface-muted)" stroke="var(--border)"/>
-  <rect x="156" y="112" width="38" height="34" rx="4" fill="var(--surface-muted)" stroke="var(--border)"/>
-  <rect x="202" y="112" width="38" height="34" rx="4" fill="var(--surface-muted)" stroke="var(--border)"/>
-  <rect x="248" y="112" width="38" height="34" rx="4" fill="var(--surface-muted)" stroke="var(--border)"/>
-  <rect x="294" y="112" width="38" height="34" rx="4" fill="var(--surface-muted)" stroke="var(--border)"/>
+  <rect x="455.5" y="83.5" width="7" height="7" rx="1.2" fill="var(--accent)"/>
+  <rect x="467.5" y="83.5" width="7" height="7" rx="1.2" fill="var(--accent)"/>
+  <rect x="685.5" y="83.5" width="7" height="7" rx="1.2" fill="var(--accent)"/>
 
-  <rect x="64" y="154" width="38" height="34" rx="4" fill="var(--surface-muted)" stroke="var(--border)"/>
-  <rect x="110" y="154" width="38" height="34" rx="4" fill="var(--accent-soft)" stroke="var(--accent)"/>
-  <text x="129" y="176" font-size="13" text-anchor="middle" fill="var(--text)">2</text>
-  <rect x="156" y="154" width="38" height="34" rx="4" fill="var(--surface-muted)" stroke="var(--border)"/>
-  <rect x="202" y="154" width="38" height="34" rx="4" fill="var(--surface-muted)" stroke="var(--border)"/>
-  <rect x="248" y="154" width="38" height="34" rx="4" fill="var(--surface-muted)" stroke="var(--border)"/>
-  <rect x="294" y="154" width="38" height="34" rx="4" fill="var(--surface-muted)" stroke="var(--border)"/>
+  <line x1="72.5" y1="87" x2="86" y2="87" stroke="var(--text-muted)" stroke-width="1"/>
+  <text x="90" y="92" font-size="14" fill="var(--text)">çok sıcak: 2</text>
 
-  <rect x="64" y="196" width="38" height="34" rx="4" fill="var(--surface-muted)" stroke="var(--border)"/>
-  <rect x="110" y="196" width="38" height="34" rx="4" fill="var(--surface-muted)" stroke="var(--border)"/>
-  <rect x="156" y="196" width="38" height="34" rx="4" fill="var(--surface-muted)" stroke="var(--border)"/>
-  <rect x="202" y="196" width="38" height="34" rx="4" fill="var(--surface-muted)" stroke="var(--border)"/>
-  <rect x="248" y="196" width="38" height="34" rx="4" fill="var(--accent-soft)" stroke="var(--accent)"/>
-  <text x="267" y="218" font-size="13" text-anchor="middle" fill="var(--text)">1</text>
-  <rect x="294" y="196" width="38" height="34" rx="4" fill="var(--surface-muted)" stroke="var(--border)"/>
+  <line x1="242.5" y1="133" x2="256" y2="133" stroke="var(--text-muted)" stroke-width="1"/>
+  <text x="260" y="138" font-size="14" fill="var(--text)">hava çok sıcak: 1</text>
 
-  <rect x="64" y="238" width="38" height="34" rx="4" fill="var(--surface-muted)" stroke="var(--border)"/>
-  <rect x="110" y="238" width="38" height="34" rx="4" fill="var(--surface-muted)" stroke="var(--border)"/>
-  <rect x="156" y="238" width="38" height="34" rx="4" fill="var(--surface-muted)" stroke="var(--border)"/>
-  <rect x="202" y="238" width="38" height="34" rx="4" fill="var(--surface-muted)" stroke="var(--border)"/>
-  <rect x="248" y="238" width="38" height="34" rx="4" fill="var(--surface-muted)" stroke="var(--border)"/>
-  <rect x="294" y="238" width="38" height="34" rx="4" fill="var(--surface-muted)" stroke="var(--border)"/>
+  <line x1="242.5" y1="271" x2="256" y2="271" stroke="var(--text-muted)" stroke-width="1"/>
+  <text x="260" y="276" font-size="14" fill="var(--text)">çorba çok sıcak: 1</text>
 
-  <text x="190" y="298" font-size="14" text-anchor="middle" fill="var(--text-muted)">çoğu hücre: hiç görülmedi</text>
+  <rect x="235" y="359" width="8" height="8" rx="1.5" fill="var(--surface)" stroke="var(--text)" stroke-width="1.4"/>
+  <line x1="243" y1="363" x2="256" y2="363" stroke="var(--text-muted)" stroke-width="1"/>
+  <text x="260" y="368" font-size="14" fill="var(--text)">deniz çok sıcak: 0</text>
 
-  <rect x="380" y="54" width="300" height="220" rx="6" fill="var(--surface)" stroke="var(--border)"/>
-
-  <text x="500" y="98" font-size="13" text-anchor="middle" fill="var(--text)">sıcak</text>
-  <circle cx="500" cy="115" r="7" fill="var(--cool-soft)" stroke="var(--cool)"/>
-
-  <text x="445" y="143" font-size="13" text-anchor="middle" fill="var(--text)">güzel</text>
-  <circle cx="445" cy="160" r="7" fill="var(--cool-soft)" stroke="var(--cool)"/>
-
-  <text x="510" y="180" font-size="13" text-anchor="end" fill="var(--text)">soğuk</text>
-  <circle cx="525" cy="175" r="7" fill="var(--cool-soft)" stroke="var(--cool)"/>
-
-  <circle cx="620" cy="235" r="7" fill="var(--accent-soft)" stroke="var(--accent)"/>
-  <text x="620" y="260" font-size="13" text-anchor="middle" fill="var(--text)">serin (yeni)</text>
-
-  <line x1="605" y1="225" x2="545" y2="190" stroke="var(--accent)" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ok-accent)"/>
-
-  <text x="530" y="298" font-size="14" text-anchor="middle" fill="var(--text-muted)">yakın vektörler yardımlaşır</text>
-
-  <rect x="40" y="316" width="640" height="46" rx="6" fill="var(--surface-muted)" stroke="var(--border)"/>
-  <text x="360" y="345" font-size="15" text-anchor="middle" fill="var(--text)">benzer cümleler birbirine yardım eder</text>
+  <text x="36" y="414" font-size="14" fill="var(--text-muted)">Blok içinde satır geçmişin son kelimesi, sütun sıradaki kelime.</text>
+  <text x="36" y="434" font-size="14" fill="var(--text-muted)">Son kelimeden öncekiler değiştikçe blok değişir. Derlem hep aynı beş cümle.</text>
+  <text x="36" y="454" font-size="14" fill="var(--text-muted)">100.000 kelimelik sözlükte her adım tabloyu 7 yerine 100.000 kat büyütür.</text>
 </svg>

@@ -17,7 +17,7 @@ import type { AdjacentArticle, ArticleDescriptor } from "./types";
 export const BOUN_BASE_PATH = "/boun";
 export const BOUN_TITLE = "Mülakat Aynası: Boğaziçi CmpE";
 export const BOUN_SUBTITLE =
-  "Boğaziçi CmpE bilimsel mülakatı için unutulmuş bilgisayar mühendisliği temellerini anlatılabilir, çözülebilir ve savunulabilir düzeyde yeniden kuran hazırlık serisi.";
+  "Boğaziçi CmpE'nin yazılı bilim sınavı için, unutulmuş bilgisayar mühendisliği temellerini bakmadan yazıp gerekçelendirebileceğin düzeyde yeniden kuran hazırlık serisi.";
 
 const boun = createSeriesContent({
   label: "boun",

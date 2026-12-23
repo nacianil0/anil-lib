@@ -1060,3 +1060,9 @@ için ağ hiç boşalmıyor; `domcontentloaded` + sabit bekleme kullan.
 - 2026-08-28 öncesi SOZLESME/HANDOFF sürümlerindeki "1–100 kapsam", "değişmez 5'li batch",
   "her handoff'a miras maddesi" ve zorunlu paralel agent/model düzeni hükümleri **yürürlükten
   kalkmıştır** (SOZLESME v2.0 değişiklik notu).
+
+## Özet geçişinde üzerine yazılan notlar ve değişen başlıklar
+
+Tam metinlerin 2026-12-23'te başlayan elden geçirilmesinde (`docs/seri-ortak/DURUM.md`) kaybolan bilgi burada durur.
+
+- **AI 94** · üzerine yazılan eski not (2026-09-25): "İleri ve ters KL'nin farkı, iki tepeli bir dağılıma uyumu çizen yeni bir şekille gösterildi; en iyi n seçiminin KL formülünün üst sınır olduğu eklendi."

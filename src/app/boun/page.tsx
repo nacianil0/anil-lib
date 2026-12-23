@@ -30,8 +30,8 @@ export default async function BounPage() {
       roadmap={loadBounRoadmap()}
       articles={articles}
       basePath={BOUN_BASE_PATH}
-      intro="Lisans bilgini unuttuğunu varsayar, her bölüm bir öncekinin üzerine kurulur ve kavramı yüksek sesle anlatabileceğin düzeye taşır. En iyi sonucu sırayla okuyarak alırsın."
-      footerNote={`${articles.length} bölümün hepsi yayımlandı; bundan sonrası düzeltme. Resmî sınav bilgisi değişebilir; karar vermeden önce bölümün güncel sayfasını kontrol et.`}
+      intro="Lisans bilgini unuttuğunu varsayar, her bölüm bir öncekinin üzerine kurulur ve kavramı bakmadan yazabileceğin düzeye taşır. En iyi sonucu sırayla okuyarak alırsın."
+      footerNote={`${articles.length} bölümün hepsi yayımlandı; bundan sonrası düzeltme. Sınavın programlamaya giriş ve lineer cebir soruları bu seride yok. Resmî bilgi değişebilir; karar vermeden önce bölümün güncel sayfasını kontrol et.`}
       nextSeries={{ title: "Yapay Zekâ", href: "/seri" }}
     />
   );

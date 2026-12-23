@@ -1,28 +1,51 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 268" role="img" aria-label="Kayıptan perplexity'ye çeviriyi gösteren bir tablo. Sütunlar: kayıp nat bölü token, perplexity ve okuma. Birinci satır 1,609 nat için perplexity 5,00 ve okuması doğru token'a 0,2 olasılık verilmiştir. İkinci satır 2,051 nat için perplexity 7,78 ve okuması Kaplan tahsisiyle eğitilen modelin kaybıdır. Üçüncü satır 1,937 nat için perplexity 6,94 ve okuması aynı bütçenin Chinchilla tahsisiyle ulaştığı kayıptır. Altta bir kayıt: iki kayıp arasındaki 0,114 nat bölü token farkı perplexity'de yaklaşık yüzde 12'lik bir farka karşılık gelir ve bu oran iki üstelin bölünmesiyle elle hesaplanmıştır. İkinci kayıt: kayıp toplanır, perplexity çarpılır; bu yüzden küçük kayıp farkları perplexity'de büyük görünür.">
-  <text x="20" y="32" font-size="13" fill="var(--text-faint)">kayıp (nat/token)</text>
-  <text x="200" y="32" font-size="13" fill="var(--text-faint)">perplexity</text>
-  <text x="330" y="32" font-size="13" fill="var(--text-faint)">okuma</text>
-  <line x1="20" y1="44" x2="700" y2="44" stroke="var(--border)" />
-
-  <text x="20" y="68" font-size="13" fill="var(--text)">1,609</text>
-  <text x="200" y="68" font-size="13" fill="var(--accent)">5,00</text>
-  <text x="330" y="68" font-size="13" fill="var(--text)">doğru token'a 0,2 olasılık verilmiş</text>
-
-  <text x="20" y="94" font-size="13" fill="var(--text)">2,051</text>
-  <text x="200" y="94" font-size="13" fill="var(--text)">7,78</text>
-  <text x="330" y="94" font-size="13" fill="var(--text)">Kaplan tahsisiyle ulaşılan kayıp</text>
-
-  <text x="20" y="120" font-size="13" fill="var(--text)">1,937</text>
-  <text x="200" y="120" font-size="13" fill="var(--text)">6,94</text>
-  <text x="330" y="120" font-size="13" fill="var(--text)">Chinchilla tahsisiyle ulaşılan kayıp</text>
-  <line x1="20" y1="134" x2="700" y2="134" stroke="var(--border)" />
-
-  <text x="20" y="158" font-size="13" fill="var(--text)">fark: 0,114 nat/token</text>
-  <text x="200" y="158" font-size="13" fill="var(--accent)">yüzde 12</text>
-  <text x="330" y="158" font-size="13" fill="var(--text-muted)">iki üstelin bölümü; elle hesaplandı</text>
-
-  <line x1="20" y1="180" x2="700" y2="180" stroke="var(--border)" />
-  <text x="20" y="204" font-size="13" fill="var(--text-muted)">Kayıp toplanır, perplexity çarpılır: küçük kayıp farkları perplexity'de büyük görünür.</text>
-  <text x="20" y="226" font-size="13" fill="var(--text-muted)">Perplexity = e üzeri kayıp; kayıp 0 ise perplexity 1, yani hiç belirsizlik yok.</text>
-  <text x="20" y="252" font-size="13" fill="var(--text-faint)">Perplexity token başına tanımlıdır; farklı token'lamalar doğrudan karşılaştırılamaz.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 392" role="img" aria-label="Alt alta iki cetvel çifti. Birincide üstteki cetvel kaybı 0'dan 2,773 nat/token'a eşit aralıklarla, alttaki aynı noktaların perplexity karşılığını logaritmik olarak gösterir: 1, 2, 4, 8, 16. Her +0,693 nat perplexity'yi ikiye katlar. İşaretli nokta 1,609 nat ile perplexity 5'i birleştirir. İkinci çift iki yakın kaybı büyütür: Chinchilla tahsisi 1,937 nat ve perplexity 6,94, Kaplan tahsisi 2,051 nat ve perplexity 7,78. Aralarındaki +0,114 nat/token perplexity'de ×1,12 demektir. En altta iki kaybın ölçüm değil, veriye uydurulmuş bir formülün öngörüsü olduğu yazılıdır.">
+  <text x="60" y="28" font-size="13" font-weight="bold" fill="var(--text)">kayıp (nat/token)</text>
+  <line x1="60" y1="66" x2="660" y2="66" stroke="var(--text-muted)" stroke-width="1.5" />
+  <line x1="60" y1="118" x2="660" y2="118" stroke="var(--text-muted)" stroke-width="1.5" />
+  <line x1="60" y1="60" x2="60" y2="124" stroke="var(--border)" stroke-width="1.5" />
+  <text x="60" y="52" font-size="13" text-anchor="middle" fill="var(--text)">0</text>
+  <text x="60" y="140" font-size="13" text-anchor="middle" fill="var(--text)">1</text>
+  <line x1="210" y1="60" x2="210" y2="124" stroke="var(--border)" stroke-width="1.5" />
+  <text x="210" y="52" font-size="13" text-anchor="middle" fill="var(--text)">0,693</text>
+  <text x="210" y="140" font-size="13" text-anchor="middle" fill="var(--text)">2</text>
+  <line x1="360" y1="60" x2="360" y2="124" stroke="var(--border)" stroke-width="1.5" />
+  <text x="360" y="52" font-size="13" text-anchor="middle" fill="var(--text)">1,386</text>
+  <text x="360" y="140" font-size="13" text-anchor="middle" fill="var(--text)">4</text>
+  <line x1="510" y1="60" x2="510" y2="124" stroke="var(--border)" stroke-width="1.5" />
+  <text x="510" y="52" font-size="13" text-anchor="middle" fill="var(--text)">2,079</text>
+  <text x="510" y="140" font-size="13" text-anchor="middle" fill="var(--text)">8</text>
+  <line x1="660" y1="60" x2="660" y2="124" stroke="var(--border)" stroke-width="1.5" />
+  <text x="660" y="52" font-size="13" text-anchor="middle" fill="var(--text)">2,773</text>
+  <text x="660" y="140" font-size="13" text-anchor="middle" fill="var(--text)">16</text>
+  <text x="135" y="96" font-size="13" text-anchor="middle" fill="var(--text-muted)">+0,693 ↔ ×2</text>
+  <text x="285" y="96" font-size="13" text-anchor="middle" fill="var(--text-muted)">+0,693 ↔ ×2</text>
+  <text x="585" y="96" font-size="13" text-anchor="middle" fill="var(--text-muted)">+0,693 ↔ ×2</text>
+  <line x1="408.3" y1="66" x2="408.3" y2="118" stroke="var(--accent)" stroke-width="2.5" />
+  <circle cx="408.3" cy="66" r="4" fill="var(--accent)" />
+  <circle cx="408.3" cy="118" r="4" fill="var(--accent)" />
+  <text x="408.3" y="52" font-size="13" font-weight="bold" text-anchor="middle" fill="var(--accent)">1,609</text>
+  <text x="408.3" y="140" font-size="13" font-weight="bold" text-anchor="middle" fill="var(--accent)">5</text>
+  <text x="408.3" y="162" font-size="13" text-anchor="middle" fill="var(--accent)">doğru token'a 0,2 verildi</text>
+  <text x="60" y="162" font-size="13" font-weight="bold" fill="var(--text)">perplexity (logaritmik cetvel)</text>
+  <line x1="20" y1="184" x2="700" y2="184" stroke="var(--border)" />
+  <text x="60" y="210" font-size="13" font-weight="bold" fill="var(--text)">büyütülmüş: iki yakın kayıp</text>
+  <line x1="60" y1="250" x2="660" y2="250" stroke="var(--text-muted)" stroke-width="1.5" />
+  <line x1="60" y1="302" x2="660" y2="302" stroke="var(--text-muted)" stroke-width="1.5" />
+  <line x1="171" y1="250" x2="171" y2="302" stroke="var(--cool)" stroke-width="2.5" />
+  <circle cx="171" cy="250" r="4" fill="var(--cool)" />
+  <circle cx="171" cy="302" r="4" fill="var(--cool)" />
+  <text x="171" y="236" font-size="13" text-anchor="middle" fill="var(--text)">1,937 nat</text>
+  <text x="171" y="324" font-size="13" text-anchor="middle" fill="var(--text)">perplexity 6,94</text>
+  <text x="171" y="344" font-size="13" text-anchor="middle" fill="var(--text-muted)">Chinchilla tahsisi</text>
+  <line x1="513" y1="250" x2="513" y2="302" stroke="var(--cool)" stroke-width="2.5" />
+  <circle cx="513" cy="250" r="4" fill="var(--cool)" />
+  <circle cx="513" cy="302" r="4" fill="var(--cool)" />
+  <text x="513" y="236" font-size="13" text-anchor="middle" fill="var(--text)">2,051 nat</text>
+  <text x="513" y="324" font-size="13" text-anchor="middle" fill="var(--text)">perplexity 7,78</text>
+  <text x="513" y="344" font-size="13" text-anchor="middle" fill="var(--text-muted)">Kaplan tahsisi</text>
+  <line x1="181" y1="284" x2="503" y2="284" stroke="var(--cool)" stroke-width="1.5" />
+  <path d="M189 279 L181 284 L189 289 M495 279 L503 284 L495 289" fill="none" stroke="var(--cool)" stroke-width="1.5" />
+  <text x="342" y="274" font-size="13" font-weight="bold" text-anchor="middle" fill="var(--text)">+0,114 nat/token ↔ ×1,12</text>
+  <line x1="20" y1="358" x2="700" y2="358" stroke="var(--border)" />
+  <text x="20" y="380" font-size="13" fill="var(--text-muted)">Alttaki iki kayıp ölçüm değil, veriye uydurulmuş bir formülün öngörüsüdür.</text>
 </svg>

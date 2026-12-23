@@ -33,7 +33,7 @@ bir konu bu beş yeteneğe katkı vermiyorsa seride yer almaz.
 
 ### Faz A — Mülakatın Dili: Matematiksel Temel ve İspat (1–8) · CMPE220 ekseni
 
-1. **Bilimsel Mülakat: Ne Bekleniyor, Bu Seri Nasıl Çalışıyor?** — *yayında* · resmî süreç (kaynağıyla), beş yetenek hedefi, sözlü çalışma yöntemi; dürüst sınırlar.
+1. **Yazılı Bilim Sınavı: Ne Bekleniyor, Bu Seri Nasıl Çalışıyor?** — *yayında* · resmî süreç (kaynağıyla), her konuya sorulan beş soru, bakmadan yazarak çalışma yöntemi; serinin sınavın neresini kapsamadığı.
 2. **Önermeler ve Niceleyiciler: Mantığın Dili** — *yayında* · doğruluk tabloları, koşullunun dört akrabası, çıkarım kuralları, ∀/∃ ve niceleyici sırası; "her/bazı" tuzakları.
 3. **İspat Teknikleri: Doğrudan, Çelişkiyle, Karşı Örnekle** — *yayında* · ispatın anatomisi, karşıt ters, durum ayrımı, √2 klasiği; karşı örnek disiplini.
 4. **Tümevarım ve Özyineleme: Aynı Fikrin İki Yüzü** — *yayında* · zayıf/güçlü tümevarım, iyi sıralama ilkesi; özyinelemeli tanım ve yapısal tümevarım; hatalı tümevarım örneği; özyinelemeli algoritmanın doğruluk savunması.
@@ -223,7 +223,7 @@ boyunca aynı kalır.
 
 | Türkçe | İngilizce | İlk geçtiği makale |
 |---|---|---|
-| bilimsel mülakat | scientific interview | 1 |
+| yazılı bilim sınavı | written scientific examination | 1 |
 | doğruluk | correctness | 1 |
 | karmaşıklık | complexity | 1 |
 | bellek | memory | 1 |

@@ -46,6 +46,8 @@
 
 ## Key Learnings
 
+- **[2026-12-23]** Özet denetleyicisi seri bitmeden `--eksik-serbest` ile koşar: yazılmamış özet hata sayılmaz, henüz açıklanmamış terim "bekleyen" diye sayılır.
+- **[2026-12-23]** Öğretici özet, denetim turlarında kendiliğinden uzar: her denetçi eksik bir koşul bulur, düzeltici cümle ekler. Kullanıcının AI 5 örneği ~300 kelimedir. Düzeltme turunda özet uzamaz; eklenen kadar çıkarılır, yan konu tam metinde kalır.
 - **[2026-12-23]** Zaman damgası veritabanından sürücüye göre `Date` ya da metin gelir. `new Date(String(date))` milisaniyeyi atar; satırdan tarih okurken `instantFromRow` kullan.
 - **[2026-12-23]** Görünümün boyanmadan doğru gelmesi `html[data-reading-view]` + CSS ile olur (`READING_VIEW_SCRIPT`); React durumu yalnız sonradan eşitlenir. Görünüme bağlı yeni bir öğeye `data-only-view` ver, `view` durumuna göre koşullu basma: ilk boyamada yanlış görünüm belirir.
 - **[2026-12-23]** Next `history.pushState/replaceState`'i sarar: veride `__NA` yoksa yönlendiricinin durumunu kendisi ekler, varsa adres eşitlemesini atlar. Var olan kaydı damgalarken `{...history.state, anahtar}` ve adressiz, yeni kayıt açarken yalnız kendi alanlarımız verilir. `__NA`sız kayda dönülürse Next sayfayı yeniden yükler.

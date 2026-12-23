@@ -90,7 +90,7 @@
       "category": "version-control",
       "level": "advanced",
       "readingOrder": 5,
-      "summary": "Yapılandırma incelemesinin XXE düzeltmesi ana dala girdikten sonra kurulan üç cümleyi sınar: yama ana dalda, sürüm adayı ana daldan yapıldığı için yamayı içeriyor, ana daldan önceden açılmış dal da yamayı aldı. Commit'i kimliği içeriğinden türeyen bir anlık görüntü, ebeveyn ve üst veri nesnesi olarak; dalı ve HEAD'i bu nesneleri gösteren işaretçiler olarak kurar; çalışma ağacı, hazırlık alanı ve depo ayrımını gösterir. Bir değişikliğin yerini dal adıyla değil ulaşılabilirlikle kanıtlar: imajın kaydettiği commit kimliği, git merge-base --is-ancestor, ayrı tutulan karar alınamadı sonucu ve sığ klonda hayır cevabının neden kanıt olmadığı.",
+      "summary": "Güvenlik yaması ana dala girdi; üretime gidecek imajda ve daha önce açılmış bir dalda da var mı? Dal adının bu soruya neden cevap veremediğini ve cevabın bir Git deposunda nasıl kanıtlandığını gösterir.",
       "tags": [
         "git",
         "commit-grafigi",
@@ -98,10 +98,12 @@
         "koken-bilgisi",
         "a03-2025"
       ],
-      "contentHash": "sha256:3e69002d9f082ec4d29ace3c3ed155b26615b7e3f732254e22ebd2a49cbd7d57",
+      "contentHash": "sha256:f4fc354df1ca18d170628ddcb36d0570506559a932554dcdc65ec09e6e594200",
       "path": "content/series-guvenlik/articles/version-control/git-zihinsel-modeli-dal-bir-isaretcidir.md",
       "relatedArticleIds": [],
-      "classificationBatch": 2
+      "classificationBatch": 2,
+      "revisedAt": "2026-12-23",
+      "revisionNote": "Sürüm kapısı revision alanında dal adı görünce yanlışlıkla geçiyordu, artık durduruyor. Kapının hayır cevabının anlamı ve git switch'in commit edilmemiş değişikliğe etkisi de düzeltildi."
     },
     {
       "articleId": "article_8d22c85c-1e96-488e-844e-e5a38c854583",

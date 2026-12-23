@@ -1,0 +1,38 @@
+<svg viewBox="0 0 720 424" xmlns="http://www.w3.org/2000/svg">
+  <text x="40" y="28" font-size="17" fill="var(--text)">Önceki kelimenin vektörü ve "minderde"nin aldığı pay</text>
+  <text x="40" y="49" font-size="15" fill="var(--text-muted)">Zeminin rengi yoğunlaştıkça ağ "minderde"ye daha çok pay veriyor.</text>
+
+  <rect x="40" y="62" width="640" height="310" fill="var(--surface)" stroke="none"/>
+  <path d="M294.4,92L298,82L306.5,62L680,62L680,342L680,372L381.7,372L375.1,337L370,314.9L363.6,292L355,266.3L349.4,252L340,230.6L330,210L302.9,157L298.5,147L294.8,137L292.1,127L291.3,122L290.8,112L291.8,102z" fill="var(--accent-soft)" fill-opacity="0.4"/>
+  <path d="M333.6,132L336.1,127L340,122.3L345,118.5L350,115.8L360,112.3L370,110.1L380,108.6L445,101.5L465,98.4L485,94.7L510,89.1L537.9,82L607.1,62L680,62L680,302L680,372L421.3,372L416.3,347L411.3,327L405.2,307L397.8,287L384.4,257L374.3,237L347.5,187L340.3,172L336.3,162L333.4,152L332.5,147L332.1,142L332.4,137z" fill="var(--accent-soft)" fill-opacity="0.55"/>
+  <path d="M372.2,167L375,162.7L380,159.2L385,157.4L390,156.4L405,155.3L440,155.4L460,154.4L480,152.1L500,148.3L530,140.4L595,120.2L625,111.5L655,103.8L680,98.5L680,307L680,372L455.7,372L450,352L445.2,337L439.7,322L431.3,302L416.6,272L384,212L374.9,192L371.9,182L371,177L371,172z" fill="var(--accent-soft)" fill-opacity="0.9"/>
+  <path d="M381.7,372L375.1,337L370,314.9L363.6,292L355,266.3L345.2,242L335,220.1L302.9,157L296.5,142L293.3,132L291.3,122L290.8,117L290.8,112L291.8,102L296.1,87L306.5,62" fill="none" stroke="var(--accent)" stroke-opacity="0.45" stroke-width="1"/>
+  <path d="M421.3,372L416.3,347L411.3,327L405.2,307L397.8,287L384.4,257L374.3,237L347.5,187L340.3,172L336.3,162L333.4,152L332.1,142L332.4,137L333.6,132L336.1,127L340,122.3L345,118.5L350,115.8L355,113.8L365,111.1L380,108.6L441.7,102L465,98.4L485,94.7L510,89.1L537.9,82L607.1,62" fill="none" stroke="var(--accent)" stroke-opacity="0.45" stroke-width="1"/>
+  <path d="M455.7,372L450,352L445.2,337L439.7,322L431.3,302L416.6,272L384,212L374.9,192L371.9,182L371,177L371,172L372.2,167L375,162.7L380,159.2L385,157.4L395,155.8L405,155.3L440,155.4L455,154.8L475,152.8L495,149.3L510,145.9L530,140.4L595,120.2L625,111.5L655,103.8L680,98.5" fill="none" stroke="var(--accent)" stroke-opacity="0.45" stroke-width="1"/>
+  <rect x="40" y="62" width="640" height="310" rx="2" fill="none" stroke="var(--border)"/>
+  <text x="386" y="362" font-size="14" fill="var(--text-muted)">0,03</text>
+  <text x="426" y="362" font-size="14" fill="var(--text-muted)">0,06</text>
+  <text x="459" y="362" font-size="14" fill="var(--text-muted)">0,09</text>
+
+  <circle cx="531.9" cy="208.6" r="7" fill="var(--accent)" stroke="var(--bg)" stroke-width="1.5"/>
+  <text x="545.9" y="208.6" font-size="17" fill="var(--text)">kedi</text>
+  <text x="545.9" y="226.6" font-size="14" fill="var(--text)">ağ 0,12 · sayım 0,20</text>
+
+  <circle cx="508.4" cy="131.4" r="7" fill="var(--accent)" stroke="var(--bg)" stroke-width="1.5"/>
+  <text x="494.4" y="129.4" font-size="17" text-anchor="end" fill="var(--text)">köpek</text>
+  <text x="494.4" y="147.4" font-size="14" text-anchor="end" fill="var(--text)">ağ 0,08 · sayım 0</text>
+
+  <circle cx="146.3" cy="315.4" r="7" fill="var(--cool)" stroke="var(--bg)" stroke-width="1.5"/>
+  <text x="146.3" y="341.4" font-size="17" text-anchor="middle" fill="var(--text)">araba</text>
+  <text x="146.3" y="359.4" font-size="14" text-anchor="middle" fill="var(--text)">ağ 0,005 · sayım 0</text>
+
+  <circle cx="230.3" cy="283.3" r="7" fill="var(--cool)" stroke="var(--bg)" stroke-width="1.5"/>
+  <text x="230.3" y="253.3" font-size="17" text-anchor="middle" fill="var(--text)">otobüs</text>
+  <text x="230.3" y="271.3" font-size="14" text-anchor="middle" fill="var(--text)">ağ 0,006 · sayım 0</text>
+
+  <circle cx="331.4" cy="199.6" r="7" fill="var(--surface)" stroke="var(--text)" stroke-width="1.6" stroke-dasharray="3 2.5"/>
+  <text x="317.4" y="197.6" font-size="17" text-anchor="end" fill="var(--text)">tavşan</text>
+  <text x="317.4" y="215.6" font-size="14" text-anchor="end" fill="var(--text)">derlemde hiç yok, yeri rastgele</text>
+
+  <text x="40" y="398" font-size="15" fill="var(--text-muted)">Her noktanın yeri, kelimenin iki sayılık vektörü. Kendi küçük denememiz.</text>
+</svg>

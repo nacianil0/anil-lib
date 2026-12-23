@@ -10,7 +10,7 @@
       "category": "interview-method",
       "level": "beginner",
       "readingOrder": 1,
-      "summary": "Boğaziçi CmpE yüksek lisans bilimsel mülakatının resmî çerçevesini kaynağıyla aktarır, on ya da on beş dakikalık formatın cevap biçimine ne yaptığını gösterir ve serinin beş yetenek hedefiyle sözlü çalışma yöntemini kurar.",
+      "summary": "Boğaziçi CmpE yüksek lisans adaylarını nasıl bir sınavın beklediğini resmî sayfalardan aktarır; bir konuyu sınavda kullanacak kadar bilmenin ne demek olduğunu, serinin bu sınavın neresine hazırladığını ve yazılarla nasıl çalışılacağını gösterir.",
       "tags": [
         "bogazici",
         "bilimsel-mulakat",
@@ -18,12 +18,12 @@
         "calisma-yontemi",
         "scientific-preparation"
       ],
-      "contentHash": "sha256:3038430103f9766168edb911cbab1058d63ecc6231fdf5c3600b3f61142e824a",
+      "contentHash": "sha256:6c9d590a0cf2691ebc37413dd7ee59dcc45d548ff79cfd90360a9568579631bd",
       "path": "content/series-boun/articles/interview-method/bilimsel-mulakat-ne-bekleniyor-bu-seri-nasil-calisiyor.md",
       "relatedArticleIds": [],
       "classificationBatch": 0,
-      "revisedAt": "2026-10-26",
-      "revisionNote": "Mülakatın biçimi ve Scientific Prep derslerinin ana programdan önce alındığı resmî sayfaya göre düzeltildi; dengeli ağacın aralık ve sıralı gezinme maliyeti doğru yazıldı."
+      "revisedAt": "2026-12-23",
+      "revisionNote": "Yüksek lisansta sözlü görüşmenin yerini yazılı sınav aldı; sınavın biçimi, süre hesabı ve serinin konu listesinin neresini kapsadığı resmî sayfalara göre yeniden yazıldı."
     },
     {
       "articleId": "article_8aee91f6-deeb-4218-a4fd-09f6f31c60b0",
