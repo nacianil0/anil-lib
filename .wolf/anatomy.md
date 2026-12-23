@@ -1314,10 +1314,10 @@
 
 ## docs/seri-boun/
 
-
+- `DEVAM.md` — BOUN elden geçirmesinin devam kaydı: ölçütler, durum tablosu, ilk adım, kararlar, tutmayan yollar (~4500 tok)
 ## docs/seri-guvenlik/
 
-
+- `DEVAM.md` — Güven Sınırı elden geçirmesinin kısa devam kaydı ve borçları (~1500 tok)
 ## docs/seri/
 
 - `BAKIM-RUN8.md` — Bakım run'ı 8 — kontrol dosyası (~2853 tok)
@@ -1421,13 +1421,14 @@
 
 ## src/components/site/
 
-
+- `pre-paint-again.tsx` — React <html>'i yeniden kurarsa boyama öncesi betiği yeniden çalıştırır (~300 tok)
 ## src/components/ui/
 
-
+- `segmented.tsx` — Bütün ekranların tek seçicisi: radyo grubu ya da (arşivde) aria-pressed düğmeleri; ok tuşları, tek sekme durağı (~900 tok)
+- `segmented.test.tsx` — Seçicinin rolleri, ok tuşları ve seçim bildirimi (~700 tok)
 ## src/lib/
 
-
+- `pre-paint.ts` — Boyamadan önce <html>'e yazılanlar: tema, okuma görünümü, kaydırma çubuğu (~450 tok)
 ## src/lib/auth/
 
 
@@ -1436,7 +1437,8 @@
 
 ## src/lib/content/
 
-
+- `series-plans.test.ts` — Üç planlı serinin 30 yazılık sırası ve belgeyle aynı başlıkları (~450 tok)- `rehype-code-lines.ts` — Kod bloklarında her satırı `.code-line` ile sarar; satır kendi girintisinde kırılır, metin değişmez (~500 tok)
+- `rehype-code-lines.test.ts` — Satır sarma, renk parçaları ve metnin aynı kalması (~600 tok)
 ## src/lib/db/
 
 
@@ -1479,7 +1481,7 @@
 
 ## tests/e2e/
 
-- `edited-text.spec.ts` — Düzenlenmiş yazıya dönen okur: bölüm başı, yazı başı, kayıp vurgu (~1600 tok)
+- `one-screen.spec.ts` — 1366×768/633 ve telefonda Ayarlar, İnce ayarlar, İçindekiler, kod ve sorularda kaydırma çubuğu çıkmadığını ölçer (~2600 tok)- `edited-text.spec.ts` — Düzenlenmiş yazıya dönen okur: bölüm başı, yazı başı, kayıp vurgu (~1600 tok)
 ## tools/
 
 
@@ -1532,3 +1534,39 @@
 - `reader-controls.spec.ts` — Dokunma boyu, işaretleme, ayarların etkisi, hatalar, 320 px, %200, klavye (~5500 tok)
 - `series-pages.spec.ts` — Seri sayfası, ana sayfa ve pano (~4000 tok)
 - `two-devices.spec.ts` — Gerçek sunucuyla iki cihaz, çevrimdışı ve çakışma (veritabanı yoksa atlanır) (~1600 tok)
+
+## tools/series/ozet-akisi/
+
+- `README.md` — Özet akışı: yazım, sınama ve depoya alma betikleri; bir grubun komut sırası (~600 tok)
+
+## .claude/skills/seri-devam/
+
+- `SKILL.md` — "BOUN serisine devam et" tetikleyicisi (~400 tok)
+
+## docs/seri-darbogaz/
+
+- `SOZLESME.md` — Darboğaz: seriye özgü kurallar, tahmin anı, ölçüm ve pilot freni (~2500 tok)
+- `HANDOFF.md` — Darboğaz: güncel durum, karar ve terim defteri (~800 tok)
+- `ARASTIRMA.md` — Darboğaz: doğrulanan kaynaklar, deneyler ve borçlar (cevap içerir) (~9000 tok)
+- `TRIGGER.md` — Darboğaz: tur adımları ve pilot freni (~950 tok)
+- `YOL-HARITASI.md` — Darboğaz: 30 yazının kaydı, köprü soruları, durum tablosu (cevap içerir) (~14000 tok)
+
+## docs/seri-degismez/
+
+- `YOL-HARITASI.md` — Değişmez: 30 yazının kaydı (cevap içerir) (~14000 tok)
+
+## docs/seri-kanit/
+
+- `YOL-HARITASI.md` — Kanıt Yükü: 30 yazının kaydı (cevap içerir) (~14000 tok)
+
+## content/series-darbogaz/
+
+- `roadmap.json` — 30 yazılık plan, 7 faz (~1400 tok)
+
+## content/series-degismez/
+
+- `roadmap.json` — 30 yazılık plan, 7 faz (~1400 tok)
+
+## content/series-kanit/
+
+- `roadmap.json` — 30 yazılık plan, 6 faz (~1300 tok)

@@ -6,6 +6,8 @@
 
 ## User Preferences
 
+- **[2026-12-24]** Ayarlar, İçindekiler ve yazı içindeki soru/kod kutularında kaydırma çubuğu istenmiyor: önce yerleşimle sığdır (tek satırda etiket + denetim, yan yana, ikinci sayfa, iki sütun); hiçbir ayar ya da bilgi silinmez, yazı okunmaz küçülmez. Çubuk yalnız gerçekten sığmayan durumda, ince ve sönük kalır. Eşik: 1366×768 ve üstü, %100 metin boyutu.
+- **[2026-12-24]** Aynı işi yapan seçici her ekranda aynı görünür ve davranır (`Segmented`); seçili parça çerçeveden taşmaz, kırmızı alt çizgi kullanılmaz.
 - [2026-12-23] Seri bakımında hız istediğinde kullanıcı subagent'ı kendisi istedi: önce mevcut workflow'lar ve bağımlılıklar incelenir; sonraki adımı belirleyen iş ana oturumda,
   bağımsız işler kapsamı ve çıktısı net subagent'larda paralel yürür. Küçük iş bölünmez, aynı iş iki kez yaptırılmaz, aynı dosyaya eşzamanlı yazılmaz; birleştirme, diff ve test ana
   oturumda. Gerçek engel yoksa ara onay sorulmaz; sonda kısa rapor (değişen, geçen kontroller, doğrulanamayan). Yalnız o görev için söylendi; 2026-09-03'teki yasağı genel olarak kaldırmaz.
@@ -46,6 +48,13 @@
 
 ## Key Learnings
 
+- **[2026-12-24]** `<body>` içinde `PrePaintAgain` ilk sırada durur: sayfanın kendi etkileri bu işaretleri okuyabilir.
+- **[2026-12-24]** Var olmayan adreste (404) ve ara sıra parçalı gelen sayfada React `<html>`'i kendi özelliklerinden yeniden kurar; baştaki betiğin yazdığı sınıf ve öznitelikler gider. `<html>`'e boyamadan önce yazılan her şey `src/lib/pre-paint.ts` içinden geçmeli; `PrePaintAgain` onu yeniden yazar.
+- **[2026-12-24]** Git Bash `/` ile başlayan argümanı Windows yoluna çevirir: `MSYS_NO_PATHCONV=1 node C:/…/betik.mjs <taban> /seri/<slug>`.
+- **[2026-12-24]** Uzun Türkçe tablo başlığında kırılma yeri `&shy;` ile verilir (`.prose-reader th { hyphens: manual }`); Chromium'un Türkçe heceleme sözlüğüne güvenme.
+- **[2026-12-24]** Chromium yeniden yüklemede kendi kaydırma konumunu geç geri koyabilir; okuyucu iki kare sonra yerine bakar ve kaymışsa bir kez daha kendi yerini açar (`reader-shell.tsx`, `settle`).
+- **[2026-12-24]** Kod kutularında satır, `rehype-code-lines.ts`'in her satıra koyduğu `.code-line` ile kendi girintisinde kırılır; kaydırma gerekmez. Metin aynı kaldığı için vurgu ve konum kayıtları etkilenmez.
+- **[2026-12-23]** Özet akışı depoda: `tools/series/ozet-akisi/` (kopya → uret → Workflow → al.py → kapi.sh → canli-kontrol). Harita ve terim defteri önce `artifacts/ozet-akisi/`, sonra `docs/<seri>/devam/` altında aranır.
 - **[2026-12-23]** Özet denetleyicisi seri bitmeden `--eksik-serbest` ile koşar: yazılmamış özet hata sayılmaz, henüz açıklanmamış terim "bekleyen" diye sayılır.
 - **[2026-12-23]** Öğretici özet, denetim turlarında kendiliğinden uzar: her denetçi eksik bir koşul bulur, düzeltici cümle ekler. Kullanıcının AI 5 örneği ~300 kelimedir. Düzeltme turunda özet uzamaz; eklenen kadar çıkarılır, yan konu tam metinde kalır.
 - **[2026-12-23]** Zaman damgası veritabanından sürücüye göre `Date` ya da metin gelir. `new Date(String(date))` milisaniyeyi atar; satırdan tarih okurken `instantFromRow` kullan.
@@ -765,6 +774,7 @@ ode_modules`, sonra kopyayi sil.
 
 ## Do-Not-Repeat
 
+- **[2026-12-24]** `Bir …` ile açılan özetler art arda gelince seri kalıplaşır; özetleri sırayla okurken ilk sözcükleri de betikle say (üçten çok aynı başlangıç olmasın).
 - **[2026-12-23]** Okuyucuda konum kaydeden yeni bir çıkış yolu eklerken önce sayfanın yerine oturup oturmadığına bak (`restoreRef.current.done` ve `restoringRef`). Yazı tipleri yüklenirken ekrandaki konum okurun değil, tarayıcının tahminidir.
 - **[2026-12-23]** `html`e `scroll-padding-top` verme: odak yapışkan çubuğa her geldiğinde sayfa kayar. Payı metnin kendi denetimlerine `scroll-margin-top` olarak ver.
 - **[2026-12-23]** Açılan panelin içindeki öğeyi `scrollIntoView` ile ortalama: sayfayı da kaydırır ve okur yerini kaybeder. Panelin kendi `scrollTop`'u ayarlanır (İçindekiler paneli, 2026-12-23).
@@ -1210,6 +1220,9 @@ ode_modules`, sonra kopyayi sil.
 
 ## Decision Log
 
+- **[2026-12-24]** Yeni serinin planı (`roadmap.json` ve YOL-HARITASI) kod kaydından önce depoya girer; `series-plans.test.ts` yazı sayısını (30) ve başlıkları belgeyle eşit tutar.
+- **[2026-12-24]** Ayarlar panelinde ince ayarlar seride ikinci sayfadır (‹ Geri), arşivde aynı panelde açılır: arşivin davranışı korunur, yalnız yerleşimi sığacak biçimde değişir.
+- **[2026-12-23]** Ertelenen seri depoda `docs/<seri>/DEVAM.md` ile durur ve yalnız kullanıcı "… serisine devam et" deyince `.claude/skills/seri-devam` ile açılır; zamanlanmış çalışma yok (kullanıcı kararı).
 - **[2026-12-23]** **Özet, tam metinle aynı sayfada ve aynı adreste durur** (`?gorunum=ozet`); rota, erişim kuralı ve veritabanı şeması değişmez. Tercih yalnız tarayıcı kaydında durur, çerez yazılmaz (`/gizlilik` sözü).
 - **[2026-12-23]** **Seri okuyucusunun araç çubuğunda yalnız sürekli gereken durur**: okuma listesi, Özet / Tam metin, adlarıyla İçindekiler, İşaretler, Ayarlar; telefonda son üçü tek "Menü"de. Önceki, sonraki ve tamamlama bölümün sonuna (sayfalı düzende sayfa çevirme satırına) taşındı. 2026-09-06'da onları çubuğa koyan bir oturumun teknik kararıydı, kullanıcı kararı değildi. Arşivin çubuğu değişmedi.
 ### Güven Sınırı bakım düzeltmesi (2026-12-23)
