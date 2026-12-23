@@ -159,6 +159,33 @@ test.describe("the reader's place", () => {
     await expect.poll(() => readingLine(page)).toBe(left);
   });
 
+  test("switching while the chapter still opens loses no place", async ({ page }) => {
+    await open(page, address(first!));
+    await scrollToShare(page, 0.6);
+    const later = await readingLine(page);
+    const stored = await page.evaluate((key) => localStorage.getItem(key), LOCAL_KEY);
+    await scrollToShare(page, 0.2);
+    expect(await readingLine(page)).not.toBe(later);
+
+    // Another device read on, and its place has arrived; here the fonts take their time.
+    await page.evaluate(([key, value]) => localStorage.setItem(key, value), [LOCAL_KEY, stored!]);
+    await page.addInitScript(() => {
+      const settled = new Promise((resolve) => setTimeout(resolve, 1500));
+      Object.defineProperty(document.fonts, "ready", { value: settled });
+    });
+    await page.reload();
+    await hydrated(page);
+    await choice(page, "Özet").click();
+    await expect(ozet(page)).toBeVisible();
+    await page.waitForTimeout(2000);
+    // The place of the full text is not looked for in the summary.
+    expect(await page.evaluate(() => window.scrollY)).toBe(0);
+
+    await choice(page, "Tam metin").click();
+    await expect(full(page)).toBeVisible();
+    await expect.poll(() => readingLine(page)).toBe(later);
+  });
+
   test("a summary that fits the screen is not finished by opening it", async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 2600 });
     await open(page, address(first!, "?gorunum=ozet"));

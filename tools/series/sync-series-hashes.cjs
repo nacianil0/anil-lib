@@ -149,6 +149,33 @@ for (const entry of listed) {
     }
   }
 
+  // Site, kataloğu frontmatter ile bir tutar; ayrışan başlık sayfayı açılmaz yapar.
+  const title = typeof data.title === "string" ? data.title.trim() : "";
+  if (entry.title !== title) {
+    if (!WRITE || !title) {
+      problems.push(`${entry.slug}: katalogdaki başlık (title) frontmatter ile uyuşmuyor`);
+    } else {
+      entry.title = title;
+      catalogChanged = true;
+      console.log(`yazıldı  başlık       ${entry.slug}`);
+    }
+  }
+  // Yazının kimliğini ve yerini belirleyen alanlar kendiliğinden taşınmaz: ayrışma bir hatadır.
+  for (const [field, listedValue] of [
+    ["article_id", entry.articleId],
+    ["slug", entry.slug],
+    ["category", entry.category],
+    ["level", entry.level],
+    ["reading_order", entry.readingOrder],
+    ["classification_batch", entry.classificationBatch],
+  ]) {
+    if (listedValue !== data[field]) {
+      problems.push(
+        `${entry.slug}: ${field} katalogda "${listedValue}", frontmatter'da "${data[field]}"; elle düzelt`,
+      );
+    }
+  }
+
   if (entry.contentHash !== expected) {
     if (!WRITE) {
       problems.push(`${entry.slug}: katalog ${entry.contentHash} ≠ gövde ${expected}`);

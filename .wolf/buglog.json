@@ -17591,6 +17591,40 @@
       "related_bugs": [],
       "occurrences": 1,
       "last_seen": "2026-12-23T18:57:20.000Z"
+    },
+    {
+      "id": "bug-1062",
+      "timestamp": "2026-12-23T19:44:55.000Z",
+      "error_message": "[content] Katalog ile frontmatter uyuşmuyor: title (BOUN 1 sayfası oturum açmış okura 500 veriyordu; yayına çıkmadan yakalandı)",
+      "file": "tools/series/sync-series-hashes.cjs",
+      "root_cause": "Eşitleme aracı kısa tanıtımı, revizyonu ve karmayı taşıyordu; frontmatter'da değişen başlığı ne taşıyor ne de bildiriyordu ve 'Sorun yok' diyordu. Site ise iki kopyanın aynı olmasını şart koşar.",
+      "fix": "Araç title'ı da denetler ve --write ile kataloğa taşır; article_id, slug, category, level, reading_order ve classification_batch ayrışırsa hata verir, kendiliğinden taşımaz. İki yeni test.",
+      "tags": [
+        "series-tools",
+        "catalog",
+        "frontmatter",
+        "title"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-12-23T19:44:55.000Z"
+    },
+    {
+      "id": "bug-1063",
+      "timestamp": "2026-12-23T19:44:56.000Z",
+      "error_message": "two-devices E2E: öbür cihazda bırakılan yer yerine sayfanın eski yeri açılıyor (beklenen 'Şekildeki tavşan…', gelen \"Bir token'ın payını…\")",
+      "file": "src/components/reader/reader-shell.tsx",
+      "root_cause": "Okur, sayfa kendi yerine oturmadan (yazı tipleri yüklenirken) öbür görünüme geçerse, o an ekranda duran ve tarayıcının tahmini olan konum 'bıraktığın yer' diye not ediliyordu; dönüşte kayıtlı yer yerine o açılıyordu.",
+      "fix": "Görünümden ayrılırken yer yalnız yerleşme bittiyse ve aynı birime aitse not edilir; yarım kalan yerleştirme, okur öbür görünüme geçtiyse çalışmaz. reading-views'a belirlenimci bir E2E testi eklendi (düzeltmeden önce düştü).",
+      "tags": [
+        "reader",
+        "restore",
+        "reading-views",
+        "race"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-12-23T19:44:56.000Z"
     }
   ]
 }

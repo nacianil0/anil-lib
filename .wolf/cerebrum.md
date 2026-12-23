@@ -765,6 +765,7 @@ ode_modules`, sonra kopyayi sil.
 
 ## Do-Not-Repeat
 
+- **[2026-12-23]** Okuyucuda konum kaydeden yeni bir çıkış yolu eklerken önce sayfanın yerine oturup oturmadığına bak (`restoreRef.current.done` ve `restoringRef`). Yazı tipleri yüklenirken ekrandaki konum okurun değil, tarayıcının tahminidir.
 - **[2026-12-23]** `html`e `scroll-padding-top` verme: odak yapışkan çubuğa her geldiğinde sayfa kayar. Payı metnin kendi denetimlerine `scroll-margin-top` olarak ver.
 - **[2026-12-23]** Açılan panelin içindeki öğeyi `scrollIntoView` ile ortalama: sayfayı da kaydırır ve okur yerini kaybeder. Panelin kendi `scrollTop`'u ayarlanır (İçindekiler paneli, 2026-12-23).
 - **[2026-12-23]** Üretim yapısında oturum çerezi `Secure` olduğu için Playwright'ın `context.request` istemcisi düz HTTP'de onu göndermez; istek tabanlı erişim testinde çerez başlığa elle konur.

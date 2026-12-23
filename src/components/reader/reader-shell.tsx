@@ -539,7 +539,10 @@ function ReaderShellInner({
   // they have not been in it on this visit (the restore effect below).
   leaveViewRef.current = () => {
     if (unsavedRef.current && !restoringRef.current) recordHere();
-    leaveBody();
+    // Until the page has settled, what is on screen is the browser's guess at the place, not
+    // the reader's: noted here, it would open again instead of the one that is stored.
+    const { unitId: settled, done } = restoreRef.current;
+    if (done && settled === unitId && !restoringRef.current) leaveBody();
   };
   useLayoutEffect(() => {
     if (!resolved) return;
@@ -580,7 +583,8 @@ function ReaderShellInner({
     if (restore.unitId === unitId && restore.mode === effectiveMode) return;
     // The same text laid out anew keeps its reader where they are; they came from nowhere.
     const relaidOut = isSeries && restore.unitId === unitId;
-    restoreRef.current = { unitId, mode: effectiveMode, done: false };
+    const restoring = { unitId, mode: effectiveMode, done: false };
+    restoreRef.current = restoring;
     const switched = restoredUnitRef.current !== null && restoredUnitRef.current !== unitId;
     restoredUnitRef.current = unitId;
     restoredFromStoreRef.current = false;
@@ -595,7 +599,7 @@ function ReaderShellInner({
     setActiveHeadingId(headingId);
 
     const finish = () => {
-      restoreRef.current = { unitId, mode: effectiveMode, done: true };
+      restoring.done = true;
       // Seed the layout's remembered paragraph so a preference change made before the
       // first scroll still holds the reader's place.
       captureAnchor();
@@ -614,6 +618,8 @@ function ReaderShellInner({
     }
 
     const run = () => {
+      // The reader went to the other view meanwhile; this one is placed when they return.
+      if (restoreRef.current !== restoring) return;
       // A progress reset landed while the fonts loaded: the place read above is gone.
       if (!explicitPlace && resetVersionRef.current !== resetAtStart) {
         setActiveHeadingId(null);
@@ -629,7 +635,7 @@ function ReaderShellInner({
       window.requestAnimationFrame(() =>
         window.requestAnimationFrame(() => {
           restoringRef.current = false;
-          finish();
+          if (restoreRef.current === restoring) finish();
         }),
       );
     };

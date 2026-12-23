@@ -35,7 +35,14 @@ function run(tool: string, ...args: string[]) {
   return { code: result.status, out: `${result.stdout}${result.stderr}` };
 }
 
-type Yazi = { order: number; slug: string; konu: string; summary?: string };
+type Yazi = {
+  order: number;
+  slug: string;
+  konu: string;
+  summary?: string;
+  title?: string;
+  level?: string;
+};
 
 const YAZILAR: Yazi[] = [
   { order: 1, slug: "birinci-yazi", konu: "kilit" },
@@ -78,10 +85,10 @@ function yaz(yazi: Yazi, body = govde(yazi.konu)) {
     [
       "---",
       `article_id: ${articleId(yazi.order)}`,
-      `title: "Yazı ${yazi.order}"`,
+      `title: "${yazi.title ?? `Yazı ${yazi.order}`}"`,
       `slug: ${yazi.slug}`,
       "category: owasp-and-verification",
-      "level: intermediate",
+      `level: ${yazi.level ?? "intermediate"}`,
       `reading_order: ${yazi.order}`,
       `summary: "${yazi.summary ?? `Yazı ${yazi.order} için kısa tanıtım.`}"`,
       "tags:",
@@ -312,6 +319,27 @@ describe("hash eşitleme ve özet onayı", () => {
     run("sync-series-hashes.cjs", "--write");
     expect(readCatalog().articles[0].summary).toBe("Düzeltilmiş kısa tanıtım.");
     expect(run("sync-series-hashes.cjs").code).toBe(0);
+  });
+
+  it("başlığın iki kopyası farklıysa düşer, --write kaynağı kataloğa taşır", () => {
+    yaz({ ...YAZILAR[0], title: "Düzeltilmiş başlık" });
+    const kontrol = run("sync-series-hashes.cjs");
+    expect(kontrol.code).toBe(1);
+    expect(kontrol.out).toMatch(/birinci-yazi: .*başlık/);
+
+    run("sync-series-hashes.cjs", "--write");
+    expect(readCatalog().articles[0].title).toBe("Düzeltilmiş başlık");
+    expect(run("sync-series-hashes.cjs").code).toBe(0);
+  });
+
+  it("yazının yerini belirleyen alan ayrışırsa düşer ve kendiliğinden taşınmaz", () => {
+    yaz({ ...YAZILAR[0], level: "advanced" });
+    expect(run("sync-series-hashes.cjs").out).toMatch(/birinci-yazi: .*level/);
+
+    const yazma = run("sync-series-hashes.cjs", "--write");
+    expect(yazma.code).toBe(1);
+    expect(yazma.out).toMatch(/birinci-yazi: .*level/);
+    expect(readCatalog().articles[0].level).not.toBe("advanced");
   });
 
   it("eskimiş özeti kendiliğinden güncel saymaz; onay adıyla verilir", () => {

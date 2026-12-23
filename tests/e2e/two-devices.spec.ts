@@ -66,6 +66,16 @@ async function device(browser: Browser, size: { width: number; height: number },
 const choose = (page: Page, view: "tam" | "ozet") =>
   page.getByRole("radio", { name: view === "tam" ? "Tam metin" : "Özet", exact: true }).click();
 
+/** Reloads a device until it holds the other one's place: the server's answer takes a moment. */
+async function learns(page: Page, other: Page, unit: string) {
+  const place = (await held(other)).progress[unit].scrollRatio;
+  await page.reload();
+  await hydrated(page);
+  await expect
+    .poll(async () => (await held(page)).progress[unit]?.scrollRatio, { timeout: 15_000 })
+    .toBe(place);
+}
+
 /** Opened afresh, the chapter stands at these lines, whichever view the reader looks at. */
 async function opensAt(page: Page, lines: Record<"tam" | "ozet", string>) {
   await page.reload();
@@ -130,6 +140,8 @@ test("two devices keep both places of a chapter, offline changes included", asyn
 
   await phone.context.setOffline(false);
   await sent(phone.page);
+  await learns(desk.page, phone.page, OZET);
+  await learns(phone.page, desk.page, FULL);
   await opensAt(desk.page, { tam: deskLater, ozet: phoneLater });
   await opensAt(phone.page, { tam: deskLater, ozet: phoneLater });
   await sent(desk.page);
@@ -144,6 +156,7 @@ test("two devices keep both places of a chapter, offline changes included", asyn
   await sent(desk.page);
   await phone.context.setOffline(false);
   await sent(phone.page);
+  await learns(phone.page, desk.page, OZET);
   await opensAt(phone.page, { tam: deskLater, ozet: last });
   await opensAt(desk.page, { tam: deskLater, ozet: last });
 
