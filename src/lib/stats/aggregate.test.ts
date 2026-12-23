@@ -49,7 +49,9 @@ const SCOPES: SeriesScope[] = [
   },
 ];
 
-function progress(overrides: Partial<ProgressRow> & Pick<ProgressRow, "workspaceId" | "articleId">): ProgressRow {
+function progress(
+  overrides: Partial<ProgressRow> & Pick<ProgressRow, "workspaceId" | "articleId">,
+): ProgressRow {
   return {
     completed: false,
     scrollRatio: 0,
@@ -61,6 +63,47 @@ function progress(overrides: Partial<ProgressRow> & Pick<ProgressRow, "workspace
 function mark(workspaceId: string, articleId: string, serverUpdatedAt: string): MarkRow {
   return { workspaceId, articleId, serverUpdatedAt };
 }
+
+describe("reading by teaching summary", () => {
+  const stats = (rows: ProgressRow[]) =>
+    buildUserStats({
+      users: [READER],
+      scopes: SCOPES,
+      progress: rows,
+      savedPlaces: [],
+      highlights: [],
+    })[0];
+
+  it("counts finished summaries apart from finished chapters", () => {
+    const entry = stats([
+      progress({ workspaceId: READER.workspaceId, articleId: "ai-1", completed: true }),
+      progress({ workspaceId: READER.workspaceId, articleId: "ai-1~ozet", completed: true }),
+      progress({ workspaceId: READER.workspaceId, articleId: "ai-2~ozet", completed: true }),
+      progress({ workspaceId: READER.workspaceId, articleId: "ai-3~ozet", scrollRatio: 0.5 }),
+    ]);
+    expect(entry.series[0]).toMatchObject({ completed: 1, completedOzet: 2, percent: 25 });
+    expect(entry.completedTotal).toBe(1);
+    expect(entry.completedOzetTotal).toBe(2);
+  });
+
+  it("sees a reader who opens only summaries as active, and says where they are", () => {
+    const entry = stats([
+      progress({
+        workspaceId: READER.workspaceId,
+        articleId: "ai-2~ozet",
+        scrollRatio: 0.4,
+        serverUpdatedAt: "2026-12-02T10:00:00.000Z",
+      }),
+    ]);
+    expect(entry.lastActivityAt).toBe("2026-12-02T10:00:00.000Z");
+    expect(entry.currentArticle).toMatchObject({
+      articleId: "ai-2",
+      view: "ozet",
+      percent: 40,
+      href: "/seri/ai-iki?gorunum=ozet",
+    });
+  });
+});
 
 describe("buildUserStats", () => {
   it("keeps the two series apart", () => {

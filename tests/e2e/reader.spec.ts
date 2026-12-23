@@ -208,8 +208,9 @@ test.describe("desktop reader", () => {
   test("renders the private reading dashboard at the root", async ({ page }) => {
     await page.goto("/");
     expect(new URL(page.url()).pathname).toBe("/");
-    await expect(page.getByRole("heading", { name: "Kaldığım yerler" })).toBeVisible();
-    await expect(page.getByRole("heading", { name: "İşaretlediklerim" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Seriler", exact: true })).toBeVisible();
+    // Nothing marked yet: one section says how marks get here instead of two empty ones.
+    await expect(page.getByRole("heading", { name: "İşaretler ve yer imleri" })).toBeVisible();
   });
 
   test("sidebar lists the catalog order and navigates on click", async ({ page }) => {

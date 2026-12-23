@@ -74,7 +74,8 @@ describe("rehypeInlineSvg", () => {
 
     expect(button.tagName).toBe("button");
     expect(button.properties.type).toBe("button");
-    expect(button.properties.ariaLabel).toBe("Şekli büyüt");
+    // Named after its figure, so a list of the page's buttons tells them apart.
+    expect(button.properties.ariaLabel).toBe("Şekli büyüt: Şekil 1");
     expect(button.properties.dataFigureZoom).toBe("");
     // Highlights and the reading anchor count the article's characters; a word in
     // the button would shift every offset after the figure.

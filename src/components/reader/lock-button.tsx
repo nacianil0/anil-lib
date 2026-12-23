@@ -23,7 +23,7 @@ export function LockButton() {
       <Link
         href={`/login${next}`}
         aria-label="Giriş yap"
-        className={cn(navLink, "min-h-8 px-2 text-xs")}
+        className={cn(navLink, "touch min-h-8 px-2 text-xs")}
       >
         <LogIn className="h-3.5 w-3.5" aria-hidden="true" />
         Giriş yap

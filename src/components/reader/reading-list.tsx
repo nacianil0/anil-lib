@@ -9,6 +9,8 @@ import type { ArticleDescriptor, ReadingStatus } from "@/lib/content/types";
 import { groupByPhase, type PhaseOutline } from "@/lib/content/series-progress";
 import { useReaderProgress } from "@/lib/progress/use-reader-progress";
 import { readBeforeRevision } from "@/lib/content/revision";
+import { unitOf, type ReadingView } from "@/lib/reader-data/reading-unit";
+import { withView } from "@/lib/reader/reading-view";
 import { groupByBatchAndCategory } from "./reading-list-groups";
 
 function StatusMark({ status }: { status: ReadingStatus }) {
@@ -32,6 +34,8 @@ type Props = {
    * classification batches.
    */
   phases?: PhaseOutline[];
+  /** The view the reader is in: rows open it, and show what was read in it. */
+  view?: ReadingView;
 };
 
 function ArticleItem({
@@ -39,28 +43,33 @@ function ArticleItem({
   isActive,
   basePath,
   onNavigate,
+  view,
 }: {
   article: ArticleDescriptor;
   isActive: boolean;
   basePath: string;
   onNavigate?: () => void;
+  view: ReadingView;
 }) {
   const { statusOf, entryOf } = useReaderProgress();
-  const status = statusOf(article.articleId);
-  const revisedSinceRead = readBeforeRevision(entryOf(article.articleId), article.revisedAt);
+  const unitId = unitOf(article, view);
+  const status = statusOf(unitId);
+  // A revision is made to the full text; a summary is approved against it before it goes out.
+  const revisedSinceRead =
+    unitId === article.articleId && readBeforeRevision(entryOf(unitId), article.revisedAt);
   return (
     <li className="relative">
       {/* No prefetch: every visible row used to ask the server to render its chapter
           (eighteen dynamic renders per page view) for a route it cannot cache. */}
       <Link
-        href={`${basePath}/${article.slug}`}
+        href={withView(`${basePath}/${article.slug}`, view)}
         prefetch={false}
         aria-current={isActive ? "page" : undefined}
         onClick={onNavigate}
         // Portal's row: flat, full width, 14px in from the edge; the current chapter
         // is a soft accent wash with a 2px accent pin on its leading edge.
         className={cn(
-          "group relative grid min-h-9 grid-cols-[1.25rem_1fr_1rem] items-start gap-x-[9px] px-[14px] py-[9px] font-sans text-[13px] leading-[1.35] transition-colors focus-visible:outline-offset-[-2px]",
+          "touch group relative grid min-h-9 grid-cols-[1.25rem_1fr_1rem] items-start gap-x-[9px] px-[14px] py-[9px] font-sans text-[13px] leading-[1.35] transition-colors focus-visible:outline-offset-[-2px]",
           isActive
             ? "bg-accent-soft font-medium text-text before:absolute before:inset-y-0 before:left-0 before:w-[2px] before:bg-accent before:content-['']"
             : "text-text-muted hover:bg-surface hover:text-text",
@@ -100,6 +109,7 @@ export function ReadingList({
   idPrefix = "spine",
   basePath = "/read",
   phases,
+  view = "tam",
 }: Props) {
   const { statusOf } = useReaderProgress();
   const phaseGroups = useMemo(
@@ -117,7 +127,7 @@ export function ReadingList({
         <div className="flex flex-col gap-3.5">
           {phaseGroups.map((group) => {
             const done = group.articles.filter(
-              (article) => statusOf(article.articleId) === "completed",
+              (article) => statusOf(unitOf(article, view)) === "completed",
             ).length;
             const headingId = `${idPrefix}-${group.phase.id}`;
             return (
@@ -150,6 +160,7 @@ export function ReadingList({
                       isActive={article.articleId === currentArticleId}
                       basePath={basePath}
                       onNavigate={onNavigate}
+                      view={view}
                     />
                   ))}
                 </ol>
@@ -199,6 +210,7 @@ export function ReadingList({
                       isActive={article.articleId === currentArticleId}
                       basePath={basePath}
                       onNavigate={onNavigate}
+                      view={view}
                     />
                   ))}
                 </ol>

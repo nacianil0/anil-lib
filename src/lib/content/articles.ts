@@ -12,9 +12,8 @@ import rehypeReact from "rehype-react";
 import { getArticleBySlug, loadCatalog, resolveArticlePath, revisionOf } from "./catalog";
 import { formatZodError, frontmatterSchema, type CatalogArticle, type Frontmatter } from "./schema";
 import { mdxComponents } from "@/components/reader/markdown-components";
+import { estimateReadingMinutes } from "./reading-time";
 import type { CurrentArticle } from "./types";
-
-const WORDS_PER_MINUTE = 200;
 
 /**
  * Build a fresh Markdown → React processor.
@@ -30,14 +29,6 @@ function createProcessor() {
     .use(remarkRehype)
     .use(rehypeSlug)
     .use(rehypeReact, { Fragment, jsx, jsxs, components: mdxComponents });
-}
-
-export function countWords(body: string): number {
-  return body.trim().split(/\s+/u).filter(Boolean).length;
-}
-
-export function estimateReadingMinutes(body: string): number {
-  return Math.max(1, Math.round(countWords(body) / WORDS_PER_MINUTE));
 }
 
 /** Fail the build when the catalog record and the file frontmatter disagree. */

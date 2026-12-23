@@ -11,13 +11,16 @@ import {
 } from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 /**
  * Seri araçları gerçek komut olarak, geçici bir depo kökünde (`--kok`) koşar: denetimin
  * neyi durdurduğu ve neyi durdurmadığı burada sabitlenir (docs/seri-ortak/STANDART.md).
  */
 const TOOLS = path.join(process.cwd(), "tools", "series");
+
+// Her adım ayrı bir komuttur; yüklü bir makinede birkaçı varsayılan süreye sığmaz.
+vi.setConfig({ testTimeout: 90_000, hookTimeout: 90_000 });
 const SERIES = "guvenlik";
 const DIR = "series-guvenlik";
 
@@ -253,6 +256,29 @@ describe("check-series-ozet: her yazının tek, geçerli ve güncel özeti", () 
 
     ozetYaz(YAZILAR[0], { explains: ["kilit"], reliesOn: ["kuyruk"] });
     const result = run("check-series-ozet.cjs");
+    expect(result.code).toBe(1);
+    expect(result.out).toMatch(/birinci-yazi: "kuyruk" daha önceki bir özette açıklanmamış/);
+  });
+
+  it("özetler yazılırken, özeti henüz olmayan önceki bir yazının açıklayacağı terimi bekler", () => {
+    ozetYaz(YAZILAR[0], { explains: ["kilit"] });
+    ozetYaz(YAZILAR[2], { reliesOn: ["kuyruk"] });
+    // İkinci yazının özeti dururken terim kimsede yok: eksik özet serbest olsa da hatadır.
+    expect(run("check-series-ozet.cjs", "--eksik-serbest").code).toBe(1);
+
+    rmSync(ozetPath("ikinci-yazi"));
+    const ara = run("check-series-ozet.cjs", "--eksik-serbest");
+    expect(ara.code, ara.out).toBe(0);
+    expect(ara.out).toMatch(/1 terim, özeti henüz yazılmamış bir yazıda açıklanmayı bekliyor/);
+    const son = run("check-series-ozet.cjs");
+    expect(son.code).toBe(1);
+    expect(son.out).toMatch(/ucuncu-yazi: "kuyruk" daha önceki bir özette açıklanmamış/);
+  });
+
+  it("sonraki bir yazının eksik özeti, açıklanmamış terime bahane olmaz", () => {
+    ozetYaz(YAZILAR[0], { reliesOn: ["kuyruk"] });
+    rmSync(ozetPath("ucuncu-yazi"));
+    const result = run("check-series-ozet.cjs", "--eksik-serbest");
     expect(result.code).toBe(1);
     expect(result.out).toMatch(/birinci-yazi: "kuyruk" daha önceki bir özette açıklanmamış/);
   });

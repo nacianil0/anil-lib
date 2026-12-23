@@ -27,6 +27,8 @@ type PreferencesContextValue = {
     value: ReaderPreferences[K],
   ) => void;
   resetPreferences: () => void;
+  /** Puts back a set read earlier, e.g. to undo a reset. */
+  restorePreferences: (preferences: ReaderPreferences) => void;
 };
 
 const PreferencesContext = createContext<PreferencesContextValue | null>(null);
@@ -113,12 +115,22 @@ export function ReaderPreferencesProvider({ children }: { children: ReactNode })
     [],
   );
 
+  // "Back to defaults" is about how the text looks; which text the reader reads is not.
   const resetPreferences = useCallback(() => {
-    const next = { ...DEFAULT_PREFERENCES };
+    setPreferences((prev) => {
+      const next = { ...DEFAULT_PREFERENCES, readingView: prev.readingView };
+      writePreferences(next);
+      applyTheme(next.theme);
+      applyCssVariables(next);
+      return next;
+    });
+  }, []);
+
+  const restorePreferences = useCallback((next: ReaderPreferences) => {
     writePreferences(next);
-    setPreferences(next);
     applyTheme(next.theme);
     applyCssVariables(next);
+    setPreferences(next);
   }, []);
 
   const value = useMemo(
@@ -128,8 +140,9 @@ export function ReaderPreferencesProvider({ children }: { children: ReactNode })
       preferences,
       updatePreference,
       resetPreferences,
+      restorePreferences,
     }),
-    [ready, storageAvailable, preferences, updatePreference, resetPreferences],
+    [ready, storageAvailable, preferences, updatePreference, resetPreferences, restorePreferences],
   );
 
   return <PreferencesContext.Provider value={value}>{children}</PreferencesContext.Provider>;

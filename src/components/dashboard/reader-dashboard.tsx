@@ -1,20 +1,21 @@
 "use client";
 
+import { useState, type ReactNode } from "react";
 import Link from "next/link";
-import { ArrowRight, UserRound, Users } from "lucide-react";
+import { ArrowRight, ChevronRight, Users } from "lucide-react";
 import type { ArticleDescriptor } from "@/lib/content/types";
 import { pad, UI } from "@/lib/content/labels";
-import {
-  nextStep,
-  phaseForOrder,
-  summarizePhases,
-  type NextStep,
-  type PhaseOutline,
-} from "@/lib/content/series-progress";
+import { nextStep, type NextStep, type PhaseOutline } from "@/lib/content/series-progress";
 import { ReaderDataProvider, useReaderData } from "@/lib/reader-data/use-reader-data";
-import { ReaderPreferencesProvider } from "@/lib/preferences/use-reader-preferences";
-import { SyncStatus } from "@/components/reader/sync-status";
-import { PhaseProgress } from "@/components/series/phase-progress";
+import { articleIdOf, isOzetUnit } from "@/lib/reader-data/reading-unit";
+import {
+  ReaderPreferencesProvider,
+  useReaderPreferences,
+} from "@/lib/preferences/use-reader-preferences";
+import { withView } from "@/lib/reader/reading-view";
+import { readSeries } from "@/lib/reader/series-view";
+import { RecordNotice } from "@/components/series/record-notice";
+import { SeriesBar } from "@/components/series/series-bar";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
 import { buttonPrimary, navLink } from "@/components/ui/classes";
@@ -37,7 +38,6 @@ export type DashboardSeries = {
   /** Rota tabanı, ör. "/seri" veya "/boun". */
   basePath: string;
   articles: ArticleDescriptor[];
-  /** Yol haritasının fazları; ilerleme bölüm bölüm değil faz faz çizilir. */
   phases: PhaseOutline[];
 };
 
@@ -50,104 +50,171 @@ type DashboardProps = {
    */
   archive: ArticleDescriptor[];
   isOwner: boolean;
-  /** A self-registered reader manages their own account (password, recovery code, deletion). */
-  showAccountLink?: boolean;
-  username: string;
 };
 
-/* Tek bir bölüm başlığı dili: serif başlık, sağda sessiz bir sayı. */
-function SectionHeading({ id, title, count }: { id: string; title: string; count?: number }) {
-  return (
-    <div className="mb-4 flex items-baseline justify-between gap-3 border-b border-border pb-2">
-      <h2 id={id} className="font-serif text-xl font-semibold leading-snug">
-        {title}
-      </h2>
-      {typeof count === "number" && (
-        <span className="font-sans text-2xs tabular-nums text-text-faint">{count}</span>
-      )}
-    </div>
-  );
-}
-
-function EmptyNote({ children }: { children: React.ReactNode }) {
-  return <p className="font-sans text-sm leading-relaxed text-text-muted">{children}</p>;
-}
+/** What the page leads with: a chapter, why this one, and the button into it. */
+type Lead = {
+  article: ArticleDescriptor;
+  href: string;
+  label: string;
+  action: string;
+  detail: string;
+};
 
 const STEP_LABELS: Record<NextStep["kind"], string> = {
   resume: UI.resumeLabel,
   next: UI.nextChapterLabel,
-  start: "İlk bölüm",
+  start: UI.firstChapter,
 };
 
-function DashboardContent({
-  series,
-  archive,
-  isOwner,
-  showAccountLink = false,
-  username,
-}: DashboardProps) {
-  const { ready, data, statusOf } = useReaderData();
-  const lookup = {
-    statusOf,
-    lastReadAt: (articleId: string) => data.progress[articleId]?.lastReadAt ?? "",
-  };
-  const percentOf = (articleId: string) =>
-    Math.round((data.progress[articleId]?.scrollRatio ?? 0) * 100);
+const listRow = "group flex min-h-11 items-baseline gap-3 py-3";
 
-  const seriesArticles = series.flatMap((entry) => entry.articles);
-  // Görünür küme kullanıcıya göre değişir: seri dışı yazılar yalnızca owner'da var.
-  const visible = [...seriesArticles, ...archive];
-  const byId = new Map(visible.map((article) => [article.articleId, article]));
-  const seriesById = new Map(
-    series.flatMap((entry) => entry.articles.map((article) => [article.articleId, entry] as const)),
+function Section({
+  id,
+  title,
+  className,
+  children,
+}: {
+  id: string;
+  title: string;
+  className?: string;
+  children: ReactNode;
+}) {
+  return (
+    <section aria-labelledby={id} className={className}>
+      <h2 id={id} className="mb-2 font-serif text-xl font-semibold leading-snug">
+        {title}
+      </h2>
+      {children}
+    </section>
   );
-  const hrefFor = (article: ArticleDescriptor) =>
-    `${seriesById.get(article.articleId)?.basePath ?? "/read"}/${article.slug}`;
-  const seriesTitleFor = (article: ArticleDescriptor) =>
-    seriesById.get(article.articleId)?.title ?? "Arşiv";
+}
 
-  const progressEntries = Object.values(data.progress)
-    .filter((entry) => byId.has(entry.articleId))
-    .sort((a, b) => b.lastReadAt.localeCompare(a.lastReadAt));
+/** The newest few, and all of them for a reader who asks: a mark must stay findable. */
+function LongList<T>({
+  items,
+  first,
+  className,
+  children,
+}: {
+  items: T[];
+  first: number;
+  className?: string;
+  children: (item: T) => ReactNode;
+}) {
+  const [all, setAll] = useState(false);
+  return (
+    <>
+      <ol className={className}>{(all ? items : items.slice(0, first)).map(children)}</ol>
+      {!all && items.length > first && (
+        <button
+          type="button"
+          onClick={() => setAll(true)}
+          className="min-h-11 font-sans text-sm font-semibold text-accent underline-offset-4 hover:underline"
+        >
+          {UI.showAll(items.length)}
+        </button>
+      )}
+    </>
+  );
+}
+
+function DashboardContent({ series, archive, isOwner }: DashboardProps) {
+  const { data, statusOf, entryOf, recordState } = useReaderData();
+  const { preferences } = useReaderPreferences();
+  const known = recordState !== "pending";
+
+  const shelves = series.map((entry) => ({
+    ...entry,
+    reading: readSeries(entry.articles, entry.basePath, preferences.readingView, {
+      statusOf,
+      entryOf,
+    }),
+  }));
+  type Shelf = (typeof shelves)[number];
+  const shelfOf = new Map(
+    shelves.flatMap((shelf) =>
+      shelf.articles.map((article) => [article.articleId, shelf] as const),
+    ),
+  );
+  // Görünür küme kullanıcıya göre değişir: seri dışı yazılar yalnızca owner'da var.
+  const byId = new Map(
+    [...series.flatMap((entry) => entry.articles), ...archive].map((article) => [
+      article.articleId,
+      article,
+    ]),
+  );
+  const addressOf = (article: ArticleDescriptor) =>
+    `${shelfOf.get(article.articleId)?.basePath ?? "/read"}/${article.slug}`;
+  const seriesTitleOf = (article: ArticleDescriptor) =>
+    shelfOf.get(article.articleId)?.title ?? UI.archive;
+
+  // Newest first, each chapter once: in the text it was last read in.
+  const recent = [
+    ...new Map(
+      Object.values(data.progress)
+        .filter((entry) => byId.has(articleIdOf(entry.articleId)))
+        .sort((a, b) => a.lastReadAt.localeCompare(b.lastReadAt))
+        .map((entry) => [articleIdOf(entry.articleId), entry] as const),
+    ).values(),
+  ].sort((a, b) => b.lastReadAt.localeCompare(a.lastReadAt));
   const lastId =
-    (data.currentArticleId && byId.has(data.currentArticleId) ? data.currentArticleId : null) ??
-    progressEntries[0]?.articleId;
+    data.currentArticleId && byId.has(articleIdOf(data.currentArticleId))
+      ? articleIdOf(data.currentArticleId)
+      : recent[0] && articleIdOf(recent[0].articleId);
   const last = lastId ? byId.get(lastId) : undefined;
 
-  // The one action the page leads with. An unfinished last chapter is where the
-  // reader stopped; a finished one has nothing left to return to, so the page
-  // offers what comes after it in the same series instead of sending them back
-  // to a chapter they already closed.
-  let current: ArticleDescriptor | undefined = seriesArticles[0];
-  let heroLabel = "Başlangıç";
-  let heroAction = "Okumaya başla";
-  if (last && statusOf(last.articleId) !== "completed") {
-    current = last;
-    heroLabel = UI.resumeLabel;
-    heroAction = "Okumaya dön";
-  } else if (last) {
-    // Its own series first; once that is read through, whatever another series
-    // has waiting. Only when nothing is left anywhere does the page show the
-    // finished chapter itself.
-    const lastPool = seriesById.get(last.articleId)?.articles ?? archive;
-    const pools = [lastPool, ...series.map((entry) => entry.articles)];
-    const step = pools.reduce<NextStep | null>(
-      (found, pool) => found ?? nextStep(pool, lookup),
-      null,
-    );
-    if (step) {
-      current = step.article;
-      heroLabel = step.kind === "resume" ? UI.resumeLabel : UI.nextChapterLabel;
-      heroAction = step.kind === "resume" ? "Okumaya dön" : "Okumaya başla";
-    } else {
-      current = last;
-      heroLabel = "Son okuduğun";
-      heroAction = "Yeniden aç";
+  const leadFromSeries = (shelf: Shelf, step: NextStep): Lead => {
+    const percent = step.kind === "resume" ? shelf.reading.percentOf(step.article.articleId) : 0;
+    return {
+      article: step.article,
+      href: shelf.reading.hrefOf(step.article),
+      label: STEP_LABELS[step.kind],
+      action: step.kind === "start" ? UI.startSeries : UI.continueReading,
+      detail: [
+        shelf.title,
+        UI.chapter(step.article.readingOrder, shelf.articles.length),
+        percent > 0 && UI.percentRead(percent),
+      ]
+        .filter(Boolean)
+        .join(" · "),
+    };
+  };
+  // The one action the page leads with: on in the series read last, then in whatever
+  // another one has waiting. The archive has no order to go on in; it leads only while an
+  // article of it lies open, or has the next one of its own.
+  const findLead = (): Lead | null => {
+    const lastShelf = last && shelfOf.get(last.articleId);
+    if (last && !lastShelf) {
+      const next = nextStep(archive, {
+        statusOf,
+        lastReadAt: (articleId) => entryOf(articleId).lastReadAt,
+      });
+      const article = statusOf(last.articleId) !== "completed" ? last : next?.article;
+      if (article) {
+        const percent = Math.round(entryOf(article.articleId).scrollRatio * 100);
+        return {
+          article,
+          href: addressOf(article),
+          label: article === last ? UI.resumeLabel : UI.nextChapterLabel,
+          action: UI.continueReading,
+          detail: [UI.archive, percent > 0 && UI.percentRead(percent)].filter(Boolean).join(" · "),
+        };
+      }
     }
-  }
-  const currentProgress = current ? (data.progress[current.articleId] ?? null) : null;
-  const currentSeries = current ? seriesById.get(current.articleId) : undefined;
-  const currentPercent = currentProgress ? Math.round(currentProgress.scrollRatio * 100) : 0;
+    for (const shelf of lastShelf ? [lastShelf, ...shelves] : shelves) {
+      if (shelf.reading.step) return leadFromSeries(shelf, shelf.reading.step);
+    }
+    if (!last) return null;
+    return {
+      article: last,
+      href: lastShelf?.reading.hrefOf(last) ?? addressOf(last),
+      label: UI.lastRead,
+      action: UI.openAgain,
+      detail: `${seriesTitleOf(last)} · ${UI.markedComplete}`,
+    };
+  };
+  const lead = known ? findLead() : null;
 
   const places = Object.values(data.savedPlaces)
     .filter((place) => !place.deletedAt && byId.has(place.articleId))
@@ -155,176 +222,121 @@ function DashboardContent({
   const highlights = Object.values(data.highlights)
     .filter((highlight) => !highlight.deletedAt && byId.has(highlight.articleId))
     .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+  const recentRest = recent.filter(
+    (entry) => articleIdOf(entry.articleId) !== lead?.article.articleId,
+  );
 
   return (
     <div className="flex min-h-screen flex-col bg-bg text-text">
       <SiteHeader
         signedIn
-        onDashboard
         actions={
-          <>
-            <span className="hidden max-w-[10rem] truncate px-1 font-sans text-xs text-text-faint md:inline">
-              <span className="sr-only">Oturum: </span>
-              {username}
-            </span>
-            {isOwner && (
-              <Link href="/yonetim" className={navLink}>
-                <Users className="h-4 w-4" aria-hidden="true" />
-                Kullanıcılar
-              </Link>
-            )}
-            {showAccountLink && (
-              <Link href="/hesap" className={navLink}>
-                <UserRound className="h-4 w-4" aria-hidden="true" />
-                Hesabım
-              </Link>
-            )}
-            <SyncStatus />
-          </>
+          isOwner && (
+            <Link href="/yonetim" className={navLink}>
+              <Users className="h-4 w-4 max-sm:hidden" aria-hidden="true" />
+              Kullanıcılar
+            </Link>
+          )
         }
       />
 
       <main
         id="main"
         tabIndex={-1}
-        className="mx-auto w-full max-w-5xl flex-1 px-5 py-10 focus:outline-none sm:px-8 sm:py-14"
+        className="mx-auto w-full max-w-5xl flex-1 px-5 py-8 focus:outline-none sm:px-8 sm:py-14"
       >
-        {/* Until the reading record has loaded the page cannot know which chapter to
-            lead with; the block keeps its place but shows nothing rather than a
-            first chapter that is swapped out a moment later. */}
+        <RecordNotice />
         <section
-          aria-labelledby="continue-title"
-          aria-busy={!ready}
-          className={`border-b border-border pb-10 ${ready ? "" : "invisible"}`}
+          aria-labelledby={lead ? "continue-title" : undefined}
+          aria-busy={!known}
+          className="min-h-[13rem] border-b border-border pb-10"
         >
-          <p className="font-sans text-2xs font-medium uppercase tracking-[0.14em] text-text-muted">
-            {heroLabel}
-          </p>
-          {current ? (
+          {lead ? (
             <>
+              <p className="font-sans text-sm font-medium text-text-muted">{lead.label}</p>
               <h1
                 id="continue-title"
-                className="mt-3 max-w-2xl font-serif text-3xl font-semibold leading-tight sm:text-4xl"
+                className="mt-2 max-w-2xl font-serif text-3xl font-semibold leading-tight sm:text-4xl"
               >
-                {current.title}
+                {lead.article.title}
               </h1>
-              <p className="mt-3 font-sans text-sm text-text-muted">
-                {seriesTitleFor(current)}
-                {currentSeries && (
-                  <>
-                    <span className="px-1.5 text-text-faint">·</span>
-                    {UI.chapter(current.readingOrder, currentSeries.articles.length)}
-                  </>
-                )}
-                {ready && currentProgress && currentPercent > 0 && !currentProgress.completed && (
-                  <>
-                    <span className="px-1.5 text-text-faint">·</span>
-                    {UI.percentRead(currentPercent)}
-                  </>
-                )}
-                {ready && currentProgress?.completed && (
-                  <>
-                    <span className="px-1.5 text-text-faint">·</span>
-                    {UI.markedComplete}
-                  </>
-                )}
-              </p>
-              <Link href={hrefFor(current)} className={`mt-6 ${buttonPrimary}`}>
-                {heroAction}
+              <p className="mt-2 font-sans text-sm text-text-muted">{lead.detail}</p>
+              <Link href={lead.href} className={`mt-6 ${buttonPrimary}`}>
+                {lead.action}
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </>
           ) : (
-            <h1 id="continue-title" className="mt-3 font-sans text-sm text-text-muted">
-              Okuma listesi boş.
-            </h1>
+            <>
+              <h1 className="font-serif text-3xl font-semibold leading-tight sm:text-4xl">
+                {UI.yourReading}
+              </h1>
+              <p role="status" className="mt-3 font-sans text-sm text-text-muted">
+                {known ? UI.nothingToRead : UI.recordPending}
+              </p>
+            </>
           )}
         </section>
 
-        <section aria-labelledby="series-title" className="border-b border-border py-10">
-          <SectionHeading id="series-title" title="Seriler" />
-          <ol className="flex flex-col gap-9">
-            {series.map((entry) => {
-              const statuses = entry.articles.map((article) => statusOf(article.articleId));
-              const completed = statuses.filter((status) => status === "completed").length;
-              const inProgress = statuses.filter((status) => status === "in-progress").length;
-              const summaries = summarizePhases(entry.articles, entry.phases, statusOf);
-              const step = ready ? nextStep(entry.articles, lookup) : null;
-              const stepPhase = step
-                ? phaseForOrder(step.article.readingOrder, entry.phases)
-                : null;
-              const stepPercent = step?.kind === "resume" ? percentOf(step.article.articleId) : 0;
+        <Section id="series-title" title="Seriler" className="border-b border-border py-10">
+          <ol className="flex flex-col gap-8">
+            {shelves.map((shelf) => {
+              const { reading } = shelf;
+              const step = known ? reading.step : null;
+              const started = known && reading.hasRecord;
+              const percent =
+                step?.kind === "resume" ? reading.percentOf(step.article.articleId) : 0;
               return (
-                <li key={entry.key}>
-                  <div className="flex items-baseline justify-between gap-4">
-                    <h3 className="font-serif text-2xl font-semibold leading-snug">
-                      <Link href={entry.basePath} className="transition-colors hover:text-accent">
-                        {entry.title}
-                      </Link>
-                    </h3>
+                <li key={shelf.key}>
+                  <h3 className="font-serif text-xl font-semibold leading-snug sm:text-2xl">
                     <Link
-                      href={entry.basePath}
-                      className="-my-1 shrink-0 py-1 font-sans text-xs text-accent underline-offset-4 hover:underline"
+                      href={shelf.basePath}
+                      className="inline-flex min-h-11 items-center gap-1.5 transition-colors hover:text-accent"
                     >
-                      {UI.roadmap}
+                      {shelf.title}
+                      <ChevronRight
+                        className="h-5 w-5 shrink-0 text-text-muted"
+                        aria-hidden="true"
+                      />
                     </Link>
-                  </div>
-                  <p className="mt-1.5 max-w-2xl font-sans text-sm leading-relaxed text-text-muted">
-                    {entry.subtitle}
-                  </p>
-                  <div className="mt-5">
-                    <PhaseProgress phases={summaries} markerOrder={step?.article.readingOrder} />
-                    {/* Two lines on a phone in every state, so the row does not grow
-                        once the record has loaded (see the series page). */}
-                    <div className="mt-2.5 flex flex-col gap-1 font-sans text-xs text-text-muted sm:flex-row sm:flex-wrap sm:items-baseline sm:justify-between sm:gap-x-4">
-                      <p className="min-w-0">
-                        {stepPhase ? (
-                          <>
-                            <span className="font-medium text-text">
-                              {UI.phaseOf(stepPhase.number, entry.phases.length)}
-                            </span>
-                            <span className="px-1.5 text-text-faint">·</span>
-                            {stepPhase.phase.title}
-                          </>
-                        ) : ready &&
-                          entry.articles.length > 0 &&
-                          completed === entry.articles.length ? (
-                          UI.seriesDone
-                        ) : (
-                          UI.phaseCount(entry.phases.length)
-                        )}
-                      </p>
-                      <p className="tabular-nums">
-                        {ready
-                          ? UI.phaseProgress(completed, entry.articles.length)
-                          : UI.articleCount(entry.articles.length)}
-                        {ready && inProgress > 0 && ` · ${UI.inProgressCount(inProgress)}`}
-                      </p>
-                    </div>
-                  </div>
-                  {step && (
+                  </h3>
+                  {started ? (
+                    <SeriesBar
+                      reading={reading}
+                      total={shelf.articles.length}
+                      className="mt-2 max-w-2xl"
+                    />
+                  ) : (
+                    <p className="max-w-2xl font-sans text-sm leading-relaxed text-text-muted">
+                      {shelf.subtitle} {UI.chapterCount(shelf.articles.length)}.
+                    </p>
+                  )}
+                  {started && !step && (
+                    <p className="mt-2 font-sans text-sm text-text-muted">
+                      {reading.countsOzet ? UI.allOzetDone : UI.seriesDone}
+                    </p>
+                  )}
+                  {step && step.article.articleId !== lead?.article.articleId && (
                     <Link
-                      href={`${entry.basePath}/${step.article.slug}`}
-                      className="group mt-4 block border-t border-border py-3 font-sans"
+                      href={reading.hrefOf(step.article)}
+                      className={`${listRow} mt-1 max-w-2xl`}
                     >
-                      <span className="block text-xs text-text-muted">
-                        <span className="font-medium">{STEP_LABELS[step.kind]}</span>
-                        {stepPercent > 0 && (
-                          <span className="tabular-nums"> · {UI.percentRead(stepPercent)}</span>
-                        )}
-                      </span>
-                      <span className="mt-1 flex items-baseline gap-3">
-                        <span className="shrink-0 text-xs tabular-nums text-text-faint">
-                          {pad(step.article.readingOrder)}
+                      <span className="min-w-0 flex-1">
+                        <span className="block font-sans text-xs tabular-nums text-text-muted">
+                          {STEP_LABELS[step.kind]}
+                          {percent > 0 && ` · ${UI.percentRead(percent)}`}
                         </span>
-                        <span className="min-w-0 flex-1 font-serif text-base font-semibold leading-snug transition-colors group-hover:text-accent">
+                        <span className="mt-0.5 block font-serif text-base font-semibold leading-snug transition-colors group-hover:text-accent">
+                          <span className="tabular-nums text-text-muted">
+                            {pad(step.article.readingOrder)}
+                          </span>{" "}
                           {step.article.title}
                         </span>
-                        <ArrowRight
-                          className="h-4 w-4 shrink-0 self-center text-text-faint transition-colors group-hover:text-accent"
-                          aria-hidden="true"
-                        />
                       </span>
+                      <ChevronRight
+                        className="h-4 w-4 shrink-0 self-center text-text-muted"
+                        aria-hidden="true"
+                      />
                     </Link>
                   )}
                 </li>
@@ -335,135 +347,113 @@ function DashboardContent({
           {isOwner && archive.length > 0 && (
             <Link
               href="/read"
-              className="mt-8 inline-block font-sans text-sm text-text-muted transition-colors hover:text-text"
+              className="mt-6 inline-flex min-h-11 items-center font-sans text-sm text-text-muted transition-colors hover:text-text"
             >
               Arşiv
-              <span className="text-text-faint"> · {archive.length} seri öncesi yazı</span>
+              <span className="whitespace-pre"> · {archive.length} seri öncesi yazı</span>
             </Link>
           )}
-        </section>
+        </Section>
 
-        {!ready ? (
-          <p role="status" className="py-12 text-center font-sans text-sm text-text-muted">
-            Okuma kayıtların hazırlanıyor…
-          </p>
-        ) : (
+        {known && (
           <div className="grid gap-x-12 gap-y-10 pt-10 lg:grid-cols-2">
-            <section aria-labelledby="saved-places-title">
-              <SectionHeading
-                id="saved-places-title"
-                title="Kaldığım yerler"
-                count={places.length}
-              />
-              {places.length === 0 ? (
-                <EmptyNote>
-                  Makalede yer imi düğmesine basarak kaldığın noktayı buraya ekleyebilirsin.
-                </EmptyNote>
-              ) : (
-                <ol className="divide-y divide-border">
-                  {places.slice(0, 8).map((place) => {
-                    const article = byId.get(place.articleId)!;
-                    return (
-                      <li key={place.articleId}>
-                        <Link
-                          href={`${hrefFor(article)}?place=1`}
-                          className="group flex items-baseline gap-4 py-3.5"
-                        >
-                          <span className="font-sans text-2xs tabular-nums text-text-faint">
-                            {pad(article.readingOrder)}
-                          </span>
-                          <span className="min-w-0 flex-1">
-                            <span className="block font-serif text-lg font-semibold leading-snug transition-colors group-hover:text-accent">
-                              {article.title}
-                            </span>
-                            <span className="mt-1 line-clamp-2 block font-serif text-sm leading-relaxed text-text-muted">
-                              {place.previewText}
-                            </span>
-                          </span>
-                          <span className="shrink-0 font-sans text-2xs text-text-faint">
-                            {formatDate(place.clientUpdatedAt)}
-                          </span>
-                        </Link>
-                      </li>
-                    );
-                  })}
-                </ol>
-              )}
-            </section>
+            {highlights.length === 0 && places.length === 0 && (
+              <Section
+                id="marks-title"
+                title={`${UI.articleMarks} ve yer imleri`}
+                className="lg:col-span-2"
+              >
+                <p className="max-w-2xl font-sans text-sm leading-relaxed text-text-muted">
+                  {UI.howMarksArrive}
+                </p>
+              </Section>
+            )}
 
-            <section aria-labelledby="highlights-title">
-              <SectionHeading
-                id="highlights-title"
-                title="İşaretlediklerim"
-                count={highlights.length}
-              />
-              {highlights.length === 0 ? (
-                <EmptyNote>
-                  Bir cümleyi seçip “İşaretle” dediğinde alıntın burada görünecek.
-                </EmptyNote>
-              ) : (
-                <ol className="flex flex-col gap-4">
-                  {highlights.slice(0, 10).map((highlight) => {
+            {highlights.length > 0 && (
+              <Section id="highlights-title" title={UI.articleMarks}>
+                <LongList items={highlights} first={6} className="flex flex-col gap-2">
+                  {(highlight) => {
                     const article = byId.get(highlight.articleId)!;
                     return (
                       <li key={highlight.id}>
                         <Link
-                          href={`${hrefFor(article)}?highlight=${highlight.id}`}
-                          className="block border-l-2 border-border py-1 pl-4 transition-colors hover:border-accent"
+                          href={`${addressOf(article)}?highlight=${highlight.id}`}
+                          className="block border-l-2 border-border-strong py-2 pl-4 transition-colors hover:border-accent"
                         >
-                          <blockquote className="line-clamp-3 font-serif text-base leading-relaxed text-text">
+                          <span className="line-clamp-3 font-serif text-base leading-relaxed text-text">
                             “{highlight.exactText.trim()}”
-                          </blockquote>
-                          <span className="mt-1.5 block font-sans text-2xs text-text-muted">
+                          </span>
+                          <span className="mt-1 block font-sans text-xs text-text-muted">
                             {article.title} · {formatDate(highlight.createdAt)}
                           </span>
                         </Link>
                       </li>
                     );
-                  })}
-                </ol>
-              )}
-            </section>
+                  }}
+                </LongList>
+              </Section>
+            )}
 
-            <section className="lg:col-span-2" aria-labelledby="recent-title">
-              <SectionHeading
-                id="recent-title"
-                title="Son okunanlar"
-                count={progressEntries.length}
-              />
-              {progressEntries.length === 0 ? (
-                <EmptyNote>
-                  Açtığın makaleler burada, en son okuduğun başta olacak şekilde sıralanır.
-                </EmptyNote>
-              ) : (
-                <ol className="grid border-b border-border sm:grid-cols-2 sm:gap-x-12">
-                  {progressEntries.slice(0, 6).map((entry) => {
-                    const article = byId.get(entry.articleId);
-                    if (!article) return null;
-                    const percent = Math.round(entry.scrollRatio * 100);
+            {places.length > 0 && (
+              <Section id="saved-places-title" title={UI.bookmarks}>
+                <LongList items={places} first={6} className="divide-y divide-border">
+                  {(place) => {
+                    const article = byId.get(place.articleId)!;
                     return (
-                      <li key={entry.articleId} className="border-t border-border">
-                        <Link
-                          href={hrefFor(article)}
-                          className="group flex items-baseline gap-4 py-3.5"
-                        >
-                          <span className="font-sans text-2xs tabular-nums text-text-faint">
+                      <li key={place.articleId}>
+                        <Link href={`${addressOf(article)}?place=1`} className={listRow}>
+                          <span className="font-sans text-xs tabular-nums text-text-muted">
                             {pad(article.readingOrder)}
                           </span>
                           <span className="min-w-0 flex-1">
-                            <span className="line-clamp-2 block font-serif text-base font-semibold leading-snug transition-colors group-hover:text-accent">
+                            <span className="block font-serif text-base font-semibold leading-snug transition-colors group-hover:text-accent">
                               {article.title}
                             </span>
-                            <span className="mt-0.5 block font-sans text-2xs text-text-muted">
-                              {seriesTitleFor(article)}
-                              {entry.completed
-                                ? ` · ${UI.markedComplete}`
-                                : percent > 0
-                                  ? ` · %${percent}`
-                                  : ""}
+                            <span className="mt-0.5 line-clamp-2 font-serif text-sm leading-relaxed text-text-muted">
+                              {place.previewText}
                             </span>
                           </span>
-                          <span className="shrink-0 font-sans text-2xs text-text-faint">
+                          <span className="shrink-0 font-sans text-xs text-text-muted">
+                            {formatDate(place.clientUpdatedAt)}
+                          </span>
+                        </Link>
+                      </li>
+                    );
+                  }}
+                </LongList>
+              </Section>
+            )}
+
+            {recentRest.length > 0 && (
+              <Section id="recent-title" title="Son okunanlar" className="lg:col-span-2">
+                <ol className="grid sm:grid-cols-2 sm:gap-x-12">
+                  {recentRest.slice(0, 6).map((entry) => {
+                    const article = byId.get(articleIdOf(entry.articleId))!;
+                    const view = isOzetUnit(entry.articleId) ? "ozet" : "tam";
+                    const percent = Math.round(entry.scrollRatio * 100);
+                    return (
+                      <li key={article.articleId} className="border-t border-border">
+                        <Link href={withView(addressOf(article), view)} className={listRow}>
+                          <span className="font-sans text-xs tabular-nums text-text-muted">
+                            {pad(article.readingOrder)}
+                          </span>
+                          <span className="min-w-0 flex-1">
+                            <span className="line-clamp-2 font-serif text-base font-semibold leading-snug transition-colors group-hover:text-accent">
+                              {article.title}
+                            </span>
+                            <span className="mt-0.5 block font-sans text-xs tabular-nums text-text-muted">
+                              {[
+                                seriesTitleOf(article),
+                                view === "ozet" && UI.ozetView,
+                                entry.completed
+                                  ? UI.markedComplete
+                                  : percent > 0 && UI.percentRead(percent),
+                              ]
+                                .filter(Boolean)
+                                .join(" · ")}
+                            </span>
+                          </span>
+                          <span className="shrink-0 font-sans text-xs text-text-muted">
                             {formatDate(entry.lastReadAt)}
                           </span>
                         </Link>
@@ -471,13 +461,13 @@ function DashboardContent({
                     );
                   })}
                 </ol>
-              )}
-            </section>
+              </Section>
+            )}
           </div>
         )}
       </main>
 
-      <SiteFooter signedIn />
+      <SiteFooter />
     </div>
   );
 }

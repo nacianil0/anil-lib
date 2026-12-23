@@ -61,28 +61,57 @@ Hedef olmayanlar: arşive özet, özette vurgu ve yer imi, yeni rota, yeni panel
 
 ## 5. Okuyucu
 
+**Görünüm**
+
 - Sunucu iki gövdeyi de aynı erişim denetiminden sonra basar. Tam metin DOM'da önce gelir. Özet okunamazsa sunucu
   `console.error` yazar, sayfa tam metni açar ve özet isteyen okura bir cümle gösterir.
-- Görünüm sırası: `?place` ya da `?highlight` varsa tam metin → `?gorunum` → kayıtlı tercih → tam metin.
-- Boyanmadan önce `<head>` betiği istenen görünümü `html[data-gorunum]` niteliğine yazar; gövdelerin ve görünüme bağlı
-  denetimlerin görünürlüğünü yalnız CSS belirler. Böylece öbür görünüm hiç boyanmaz.
+- Görünüm sırası: `?place`, `?highlight` ya da bir başlık adresi (`#…`) varsa tam metin → `?gorunum` → kayıtlı tercih →
+  tam metin.
+- Boyanmadan önce `<head>` betiği istenen görünümü `html[data-reading-view]` niteliğine yazar; gövdelerin ve görünüme
+  bağlı denetimlerin görünürlüğünü yalnız CSS belirler. Böylece öbür görünüm hiç boyanmaz.
 - Tercih `anil-lib:reader-preferences:v1` kaydında `readingView` olarak durur ve yalnız okur seçince yazılır. Aynı yazı
   içinde geri ve ileri gitmek de seçimdir; bağlantıyla gelmek değildir.
-- Geçiş, tarayıcı geçmişine bir kayıt ekler ve önceki kaydı kendi görünümüyle damgalar. Özet görünümünde sonraki, önceki
-  ve liste bağlantıları `?gorunum=ozet` taşır; tam metinde bağlantılar bugünkü gibi kalır.
-- Denetim: araç çubuğunda iki seçenekli tek denetim (`radiogroup`), ok tuşu ya da Enter ile geçer, geçiş canlı bölgede
-  söylenir. Telefonda bölüm numarasının yerini alır; numara başlığın üstüne taşınır. Arşivde denetim yoktur.
-- Özet görünümünde içindekiler, yer imi, vurgu ve seçim düğmesi gösterilmez.
+- Geçiş, tarayıcı geçmişine bir kayıt ekler ve önceki kaydı kendi görünümüyle damgalar (`history.state.gorunum`; Next'in
+  kendi alanları korunur, yeni kayda yalnız bizimkiler yazılır). İkinci geçiş yeni kayıt açmaz, `history.back()` ile
+  ilkine döner; iki görünüm arasında gidip gelmek Geri tuşunu doldurmaz.
+- Özet görünümünde sonraki, önceki ve liste bağlantıları `?gorunum=ozet` taşır; tam metinde bağlantılar eskisi gibidir.
 - Yer: iki görünümün konumu ayrı saklanır. Geçişte ziyaret içindeki paragraf bellekten, yoksa kayıttan aynı karede geri
-  gelir.
+  gelir. Yazıyı başından okuyan, ayar değişince başta kalır.
 - Özetin tamamlanması: sonu görülmüş **ve** tahmini okuma süresinin %40'ı kadar görünür kalmış olmalı; ya da okur kendi
   işaretler. Oran tek başına özeti tamamlamaz.
 
-## 6. Seri sayfası ve ana sayfa
+**Araç çubuğu** (yalnız seri okuyucusu; arşivin çubuğu değişmedi)
 
-- Seri sayfasında aynı denetim durur; durumlar, sayılar ve "devam et" seçili görünüme göre hesaplanır, öteki görünümün
-  sayısı yanında söylenir. Tercih yoksa en son okunan görünüm esas alınır.
-- Ana sayfa en son okunan bölümü, okunduğu görünümde açar.
+- Tek satır: solda okuma listesi (telefonda "Bölüm 05", geniş ekranda liste düğmesi ve yazının adı), ortada Özet / Tam
+  metin denetimi (`radiogroup`; ok tuşu geçer, geçiş canlı bölgede söylenir), sağda adlarıyla İçindekiler, İşaretler,
+  Ayarlar. Telefonda üç araç tek "Menü" düğmesinin arkasındadır. Hiçbir düğme yalnız simge değildir; liste düğmesi
+  dışında.
+- Sözcükler sığmadığında (okurun kendi harf aralığıyla 320 px) çubuk ikinci satıra kırılır, taşmaz.
+- Panel tektir: telefonda alttan açılan sayfa, geniş ekranda düğmesinin altında açılan kutu. Aynı anda biri açık olur,
+  adı ve kapatma düğmesi vardır, Escape ve dışarı basmak kapatır, odak düğmesine döner. Panel açılırken sayfa kıpırdamaz.
+- Bölümün sonu tek bloktur (`series-chapter-end.tsx`): tamamlama, sıradaki bölüm, önceki bölüm, seriye dönüş. Sayfalı
+  düzende aynı işler sayfa çevirme satırında durur (`series-pager.tsx`). Önceki, sonraki ve tamamlama bu yüzden araç
+  çubuğundan çıktı.
+- Bildirim tektir ve altta durur (`reader-notice.tsx`): kaldığın yer, değişen metin, işaretlendi, kaldırıldı. Açıklayan
+  bildirim okuru bekler, onaylayan kendiliğinden gider; eylemi olan "Geri al" taşır.
+- İşaretleme: cümle seçilince "İşaretle" düğmesi çıkar; fareyle seçimin yanında, dokunmayla altta. İşaretli sözcükler
+  yeniden seçilince aynı düğme "İşareti kaldır" olur. Özet görünümünde içindekiler, yer imi ve işaret gösterilmez.
+- Ayarlar yalnız o ekranda bir şey değiştirenleri gösterir: telefonda sütun genişliği, sayfalı düzen ve odak modu yoktur;
+  sayfalı düzende birbirinden ayırt edilmeyen genişlikler elenir (`distinct-widths.ts`). Sıfırlama geri alınabilir.
+- Şekil büyütülünce geçmişe bir kayıt eklenir: telefonun Geri tuşu şekli kapatır, yazıdan çıkarmaz.
+
+## 6. Seri sayfası, ana sayfa, pano
+
+- Üç sayfanın da tek dolu düğmesi vardır ve aynı adı taşır: "Seriye başla" ya da "Kaldığın yerden devam et". Hangi bölümü
+  açacağı düğmenin yanında yazar. Hesabı `readSeries` (`src/lib/reader/series-view.ts`) bir kez yapar; üçü de onu okur.
+- Seri sayfasında "Bölümler"in yanında aynı görünüm denetimi durur; durumlar, sayılar ve "devam et" seçili görünüme göre
+  hesaplanır, öteki görünümde tamamlananlar yanında söylenir. Tercih yoksa en son okunan görünüm esas alınır.
+- Fazlar `<details>` olarak durur ve yalnız okunan faz açık gelir; `#faz-07` fazı açar, elle açılanlar Geri'de korunur.
+  Betik çalışmasa da açılır. Yayımlanmamış bölümler tek kapalı "Hazırlanan bölümler" satırındadır.
+- Pano: en üstte son okunan bölüm, altında seriler; işaret ve yer imi bölümleri yalnız doluyken ayrı ayrı çıkar, boşken
+  tek bölüm nasıl yapılacağını söyler.
+- Hesaplı okurun kaydı gelene kadar sıfır gösterilmez: "Kaldığın yer hesabından alınıyor…". Alınamazsa bir cümle ve
+  "Yeniden dene" çıkar, okuma beklemez (`recordState`).
 
 ## 7. Veri
 
@@ -91,7 +120,8 @@ Hedef olmayanlar: arşive özet, özette vurgu ve yer imi, yeni rota, yeni panel
   kimliği birden bildirir. Hesap sıfırlama ve hesap silme aynı tabloyu zaten bütünüyle siler.
 - Eski sunucu özet yazmasını `unknown_article` diye geri çevirir; kayıt cihazda durur ve sunucu yenilenince yeniden
   gönderilir. `currentArticleId` her zaman yazı kimliğidir.
-- Yönetim istatistikleri özeti ayrı sayar. `/gizlilik` özet ilerlemesini ve görünüm tercihini anlatır.
+- Yönetim istatistikleri özeti ayrı sayar; özet okumak da etkinliktir. `/gizlilik` özet ilerlemesini ve görünüm tercihini
+  anlatır.
 
 ## 8. Metin değişince yer bulma
 
@@ -108,6 +138,8 @@ Hedef olmayanlar: arşive özet, özette vurgu ve yer imi, yeni rota, yeni panel
 
 - Birim testleri: birim kimliği, birleştirme, eşitleme, sıfırlama, eski şemayla gidiş-dönüş, görünüm çözümü, ön boyama
   betiği, özet tamamlama kuralı, yer bulma, denetleyicilerin beş hatası.
-- E2E: C1–C11 akışları, arşivin eski testleri, atılabilir PGlite üzerinde iki cihaz ve dört rol.
+- E2E: `reading-views` (C1–C8), `reader-controls` (dokunma boyu, işaretleme, ayarların etkisi, şekil, eşitleme hataları,
+  320 px, %200, klavye), `series-pages` (seri sayfası, ana sayfa, pano), `two-devices` (atılabilir PGlite üzerinde iki
+  cihaz), `edited-text` (değişen metin), arşivin eski testleri.
 - D1: başlangıç commit'indeki gövdeden üretilen konum ve vurgular yeni gövdede denenir; sonuç doğru, bulunamadı, yanlış
   diye sayılır.

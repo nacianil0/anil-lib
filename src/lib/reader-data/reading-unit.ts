@@ -25,6 +25,14 @@ export function articleIdOf(unitId: string): string {
   return isOzetUnit(unitId) ? unitId.slice(0, -OZET_SUFFIX.length) : unitId;
 }
 
+/** The record a reader of this view keeps for a chapter; one without a summary is read in full. */
+export function unitOf(
+  chapter: { articleId: string; hasOzet?: boolean },
+  view: ReadingView,
+): string {
+  return readingUnitId(chapter.articleId, chapter.hasOzet ? view : "tam");
+}
+
 /** The ids of the articles, followed by the ids of their teaching summaries. */
 export function withOzetUnits(articleIds: string[]): string[] {
   return [...articleIds, ...articleIds.map((articleId) => readingUnitId(articleId, "ozet"))];

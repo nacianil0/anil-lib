@@ -1,22 +1,22 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { buttonSecondary } from "@/components/ui/classes";
+import { UI } from "@/lib/content/labels";
 import { useReaderData } from "@/lib/reader-data/use-reader-data";
 import type { SeriesId } from "@/lib/reader-data/series-reset";
 
-/** Short series name used inside the confirmation sentence ("… serisindeki"). */
-const SERIES_LABELS: Record<SeriesId, string> = {
-  ai: "YZ",
-  boun: "Boğaziçi",
-  guvenlik: "Güven Sınırı",
-};
-
 export function SeriesProgressReset({
   seriesId,
+  title,
   articleIds,
   available = true,
+  startHref,
 }: {
   seriesId: SeriesId;
+  /** The series' own name, as the page shows it. */
+  title: string;
   /** The series' published articles; a visitor without an account resets them in place. */
   articleIds: string[];
   /**
@@ -24,6 +24,8 @@ export function SeriesProgressReset({
    * not offered at all; a confirmation already open, and its outcome, stay on screen.
    */
   available?: boolean;
+  /** The first chapter, offered once there is nothing left to go back to. */
+  startHref?: string;
 }) {
   const { ready, resetSeries, mode } = useReaderData();
   const [armed, setArmed] = useState(false);
@@ -35,7 +37,6 @@ export function SeriesProgressReset({
   const cancelButton = useRef<HTMLButtonElement>(null);
   const armButton = useRef<HTMLButtonElement>(null);
   const statusRef = useRef<HTMLParagraphElement>(null);
-  const label = SERIES_LABELS[seriesId];
 
   useEffect(() => {
     if (armed) cancelButton.current?.focus();
@@ -63,20 +64,18 @@ export function SeriesProgressReset({
     try {
       await resetSeries(seriesId, articleIds);
       setArmed(false);
-      setMessage("İlerlemen sıfırlandı. Seriye ilk yazıdan başlayabilirsin.");
+      setMessage("İlerlemen sıfırlandı.");
     } catch {
-      setError("İlerleme sıfırlanamadı. Bağlantını kontrol edip tekrar dene.");
+      setError("İlerleme sıfırlanamadı. Bağlantını kontrol edip yeniden dene.");
     } finally {
       busy.current = false;
       setPending(false);
     }
   }
 
-  const buttonClass =
-    "inline-flex min-h-11 items-center justify-center rounded-md px-3 font-sans text-xs font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-wait disabled:opacity-50";
   return (
     <div
-      className="mt-3 font-sans"
+      className="mt-6 font-sans"
       onPointerDown={(event) => {
         if (armed && !pending && Date.now() - armedAt.current < 500) {
           event.preventDefault();
@@ -97,7 +96,7 @@ export function SeriesProgressReset({
             ref={armButton}
             type="button"
             disabled={!ready}
-            className={`${buttonClass} -ml-3 text-text-muted hover:bg-surface-muted hover:text-text`}
+            className={buttonSecondary}
             onClick={(event) => {
               event.preventDefault();
               armedAt.current = Date.now();
@@ -115,9 +114,9 @@ export function SeriesProgressReset({
             id={`reset-description-${seriesId}`}
             className="max-w-xl text-sm leading-relaxed text-text-muted"
           >
-            {label} serisindeki okundu bilgilerin ve kaldığın konumlar silinecek
-            {mode === "local" ? " (yalnızca bu tarayıcıda)" : ""}. Diğer serilerdeki ilerlemen, yer
-            imlerin ve vurguların korunacak. Bu işlem geri alınamaz.
+            “{title}” serisinde tamamladığın bölümler ve kaldığın yerler, özet ve tam metin için
+            birlikte silinecek{mode === "local" ? " (yalnızca bu tarayıcıda)" : ""}. Öteki
+            serilerdeki ilerlemen, yer imlerin ve işaretlerin korunacak. Bu işlem geri alınamaz.
           </p>
           <div className="mt-3 flex flex-wrap gap-2">
             <button
@@ -125,7 +124,7 @@ export function SeriesProgressReset({
               ref={cancelButton}
               type="button"
               disabled={pending}
-              className={`${buttonClass} border border-border text-text hover:bg-surface-muted`}
+              className={buttonSecondary}
               onClick={cancel}
             >
               Vazgeç
@@ -135,10 +134,10 @@ export function SeriesProgressReset({
               type="button"
               disabled={pending}
               aria-describedby={`reset-description-${seriesId}`}
-              className={`${buttonClass} bg-accent-fill text-white hover:opacity-90`}
+              className={`${buttonSecondary} text-accent`}
               onClick={() => void confirm()}
             >
-              {pending ? "Sıfırlanıyor…" : "Evet, bu seriyi sıfırla"}
+              {pending ? "Sıfırlanıyor…" : "Sıfırla"}
             </button>
           </div>
         </div>
@@ -147,12 +146,20 @@ export function SeriesProgressReset({
         ref={statusRef}
         role="status"
         tabIndex={-1}
-        className="text-xs leading-relaxed text-text-muted focus:outline-none"
+        className="leading-relaxed text-text focus:outline-none"
       >
         {message}
       </p>
+      {message && startHref && (
+        <Link
+          href={startHref}
+          className="inline-flex min-h-11 items-center font-semibold text-accent underline-offset-4 hover:underline"
+        >
+          {UI.startSeries}
+        </Link>
+      )}
       {error && (
-        <p role="alert" className="mt-2 text-xs leading-relaxed text-accent">
+        <p role="alert" className="mt-2 leading-relaxed text-accent">
           {error}
         </p>
       )}

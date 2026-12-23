@@ -19,6 +19,7 @@ const ARTICLE = loadSeriesCatalog().articles[0].articleId;
 const calls: Call[] = [];
 let serverResetVersion: number | null = null;
 let serverSeriesResets: { series_id: string; reset_version: string }[] = [];
+let serverRows: Record<string, Record<string, unknown>[]> = {};
 
 const queryMock = vi.fn(async (text: string, params: unknown[] = []) => {
   calls.push({ text, params });
@@ -28,7 +29,7 @@ const queryMock = vi.fn(async (text: string, params: unknown[] = []) => {
   if (text.includes("FROM reading_resets") && text.trimStart().startsWith("SELECT")) {
     return serverResetVersion === null ? [] : [{ reset_version: String(serverResetVersion) }];
   }
-  return [];
+  return serverRows[/SELECT \* FROM (\w+)/.exec(text)?.[1] ?? ""] ?? [];
 });
 const transactionMock = vi.fn(async (queries: Promise<unknown>[]) => Promise.all(queries));
 const sql = {
@@ -67,6 +68,7 @@ beforeEach(() => {
   calls.length = 0;
   serverResetVersion = null;
   serverSeriesResets = [];
+  serverRows = {};
   queryMock.mockClear();
   transactionMock.mockClear();
 });
@@ -175,6 +177,32 @@ describe("synchronizeReaderData and progress resets", () => {
 
     expect(response.resetVersion).toBe(42);
     expect(selectOf("reading_progress").params).toEqual(["owner", 50]);
+  });
+});
+
+describe("synchronizeReaderData and the time of a change", () => {
+  it("returns the instant a device wrote, whether the driver hands over a date or its text", async () => {
+    const written = "2026-12-23T13:48:10.243Z";
+    const row = { article_id: ARTICLE, scroll_ratio: 0.4, device_id: DEVICE, change_version: "3" };
+    for (const instant of [new Date(written), "2026-12-23 13:48:10.243+00"]) {
+      const times = { last_read_at: instant, client_updated_at: instant };
+      serverRows = {
+        reading_progress: [{ ...row, ...times }],
+        saved_places: [{ ...row, ...times, deleted_at: instant }],
+      };
+      const response = await synchronizeReaderData(sql, "owner", 0, [], {
+        allowArchive: true,
+        resetVersion: 0,
+      });
+      expect(response.changes.progress[0]).toMatchObject({
+        lastReadAt: written,
+        clientUpdatedAt: written,
+      });
+      expect(response.changes.savedPlaces[0]).toMatchObject({
+        clientUpdatedAt: written,
+        deletedAt: written,
+      });
+    }
   });
 });
 

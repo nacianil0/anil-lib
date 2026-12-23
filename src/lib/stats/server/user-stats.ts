@@ -3,11 +3,7 @@ import "server-only";
 import type { NeonQueryFunction } from "@neondatabase/serverless";
 import { findUserById, listUsers } from "@/lib/auth/users";
 import type { ReaderUser } from "@/lib/auth/user-schema";
-import {
-  BOUN_BASE_PATH,
-  BOUN_TITLE,
-  getBounDescriptors,
-} from "@/lib/content/series-boun";
+import { BOUN_BASE_PATH, BOUN_TITLE, getBounDescriptors } from "@/lib/content/series-boun";
 import {
   GUVENLIK_BASE_PATH,
   GUVENLIK_TITLE,
@@ -15,6 +11,7 @@ import {
 } from "@/lib/content/series-guvenlik";
 import { getSeriesDescriptors, SERIES_BASE_PATH, SERIES_TITLE } from "@/lib/content/series";
 import { getDatabaseClient } from "@/lib/db/client";
+import { readingUnitId } from "@/lib/reader-data/reading-unit";
 import {
   buildUserStats,
   type MarkRow,
@@ -136,9 +133,7 @@ async function readWorkspace(sql: SqlClient, workspaceId: string) {
   };
 }
 
-export type OverviewResult =
-  | { status: "ok"; stats: UserStats[] }
-  | { status: "unavailable" };
+export type OverviewResult = { status: "ok"; stats: UserStats[] } | { status: "unavailable" };
 
 export async function getUserStatsOverview(actor: ReaderUser | null): Promise<OverviewResult> {
   assertOwner(actor);
@@ -169,6 +164,9 @@ export type ArticleProgressRow = {
   order: number;
   completed: boolean;
   percent: number;
+  /** How far its teaching summary was read; null when it was never opened. */
+  ozet: { completed: boolean; percent: number } | null;
+  /** When either of the two was last touched. */
   lastActivityAt: string | null;
 };
 
@@ -210,6 +208,8 @@ export async function getUserStatsDetail(
     scope,
     rows: scope.articles.map<ArticleProgressRow>((article, index) => {
       const row = progressById.get(article.articleId);
+      const ozet = progressById.get(readingUnitId(article.articleId, "ozet"));
+      const activity = [row, ozet].flatMap((entry) => (entry ? [entry.serverUpdatedAt] : []));
       return {
         articleId: article.articleId,
         title: article.title,
@@ -218,7 +218,10 @@ export async function getUserStatsDetail(
         order: index + 1,
         completed: row?.completed ?? false,
         percent: row ? Math.round(row.scrollRatio * 100) : 0,
-        lastActivityAt: row?.serverUpdatedAt ?? null,
+        ozet: ozet
+          ? { completed: ozet.completed, percent: Math.round(ozet.scrollRatio * 100) }
+          : null,
+        lastActivityAt: activity.sort().at(-1) ?? null,
       };
     }),
   }));

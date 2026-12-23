@@ -197,7 +197,9 @@ function judge(from: string, to: string, others: () => string[]): Verdict {
   if (from && (to.includes(from) || (from.includes(to) && wordsOf(to).length >= 4))) return "same";
   const score = likeness(from, to);
   if (score < LIKE) return "wrong";
-  return others().some((other) => likeness(from, other) > score + CLEARLY_MORE) ? "wrong" : "edited";
+  return others().some((other) => likeness(from, other) > score + CLEARLY_MORE)
+    ? "wrong"
+    : "edited";
 }
 
 export function judgePosition(root: HTMLElement, from: string, block: HTMLElement): Verdict {

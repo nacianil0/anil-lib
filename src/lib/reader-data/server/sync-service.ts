@@ -234,6 +234,11 @@ function highlightQuery(sql: SqlClient, workspaceId: string, mutation: SyncMutat
   );
 }
 
+/** The driver hands over a `Date` or its text; the text of a `Date` would lose the milliseconds. */
+function instantFromRow(value: unknown): string {
+  return (value instanceof Date ? value : new Date(String(value))).toISOString();
+}
+
 function mapProgress(row: Record<string, unknown>): ProgressRecord {
   return {
     articleId: String(row.article_id),
@@ -241,8 +246,8 @@ function mapProgress(row: Record<string, unknown>): ProgressRecord {
     scrollRatio: Number(row.scroll_ratio),
     anchor: anchorFromRow(row.reading_anchor),
     completed: Boolean(row.completed),
-    lastReadAt: new Date(String(row.last_read_at)).toISOString(),
-    clientUpdatedAt: new Date(String(row.client_updated_at)).toISOString(),
+    lastReadAt: instantFromRow(row.last_read_at),
+    clientUpdatedAt: instantFromRow(row.client_updated_at),
     deviceId: String(row.device_id),
     changeVersion: Number(row.change_version),
   };
@@ -255,9 +260,9 @@ function mapSavedPlace(row: Record<string, unknown>): SavedPlaceRecord {
     scrollRatio: Number(row.scroll_ratio),
     anchor: anchorFromRow(row.reading_anchor),
     previewText: String(row.preview_text ?? ""),
-    clientUpdatedAt: new Date(String(row.client_updated_at)).toISOString(),
+    clientUpdatedAt: instantFromRow(row.client_updated_at),
     deviceId: String(row.device_id),
-    deletedAt: row.deleted_at ? new Date(String(row.deleted_at)).toISOString() : null,
+    deletedAt: row.deleted_at ? instantFromRow(row.deleted_at) : null,
     changeVersion: Number(row.change_version),
   };
 }
@@ -273,10 +278,10 @@ function mapHighlight(row: Record<string, unknown>): HighlightRecord {
     blockIndex: Number(row.block_index),
     startOffset: Number(row.start_offset),
     endOffset: Number(row.end_offset),
-    createdAt: new Date(String(row.created_at)).toISOString(),
-    clientUpdatedAt: new Date(String(row.client_updated_at)).toISOString(),
+    createdAt: instantFromRow(row.created_at),
+    clientUpdatedAt: instantFromRow(row.client_updated_at),
     deviceId: String(row.device_id),
-    deletedAt: row.deleted_at ? new Date(String(row.deleted_at)).toISOString() : null,
+    deletedAt: row.deleted_at ? instantFromRow(row.deleted_at) : null,
     changeVersion: Number(row.change_version),
   };
 }

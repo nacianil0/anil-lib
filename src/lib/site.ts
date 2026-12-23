@@ -59,7 +59,7 @@ export const DATA_CONTROLLER: { name: string; contact?: string } | null = {
 };
 
 /** The day the privacy page last changed in substance. */
-export const PRIVACY_UPDATED_AT = "2026-11-03";
+export const PRIVACY_UPDATED_AT = "2026-12-23";
 
 /**
  * The shared preview card (src/app/opengraph-image.png). Named explicitly wherever a

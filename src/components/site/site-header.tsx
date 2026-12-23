@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { SITE_NAME } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { navButton, navLink } from "@/components/ui/classes";
-import { SignOutButton } from "./sign-out-button";
+import { UI } from "@/lib/content/labels";
 
 /** Column widths the site's pages use; header and footer line up with the page below. */
 export type SiteWidth = "narrow" | "default" | "wide";
@@ -21,7 +21,7 @@ export function withReturn(path: string, returnTo?: string): string {
 }
 
 type Props = {
-  /** A signed-in reader gets the way back to their reading and a sign-out. */
+  /** A signed-in reader gets the way to their account, where signing out is too. */
   signedIn?: boolean;
   /**
    * Only the name. Before the public launch the sign-in page is the one page anyone
@@ -30,12 +30,10 @@ type Props = {
   minimal?: boolean;
   /** The page "Giriş" and "Hesap aç" return to after signing in. */
   returnTo?: string;
-  /** Page-specific controls placed before the account links, e.g. the sync state. */
+  /** Page-specific controls placed before the account links. */
   actions?: ReactNode;
-  /** On the dashboard itself, where "Okuma panelim" would point to the same page. */
-  onDashboard?: boolean;
   /** The account page the visitor is on, marked as the current link. */
-  current?: "login" | "kayit";
+  current?: "login" | "kayit" | "hesap";
   width?: SiteWidth;
 };
 
@@ -49,7 +47,6 @@ export function SiteHeader({
   minimal = false,
   returnTo,
   actions,
-  onDashboard = false,
   current,
   width = "default",
 }: Props) {
@@ -63,13 +60,13 @@ export function SiteHeader({
       </a>
       <div
         className={cn(
-          "mx-auto flex h-16 items-center justify-between gap-3 px-5 sm:px-8",
+          "mx-auto flex min-h-16 items-center justify-between gap-3 px-5 sm:px-8",
           SITE_WIDTH[width],
         )}
       >
         <Link
           href="/"
-          className="-mx-1 shrink-0 rounded-md px-1 font-serif text-xl font-semibold leading-tight text-text transition-colors hover:text-accent"
+          className="-mx-1 inline-flex min-h-11 shrink-0 items-center rounded-md px-1 font-serif text-xl font-semibold leading-tight text-text transition-colors hover:text-accent"
         >
           {SITE_NAME}
         </Link>
@@ -77,14 +74,13 @@ export function SiteHeader({
           <nav aria-label="Hesap" className="flex min-w-0 items-center gap-1 sm:gap-1.5">
             {actions}
             {signedIn ? (
-              <>
-                {!onDashboard && (
-                  <Link href="/" className={navLink}>
-                    Okuma panelim
-                  </Link>
-                )}
-                <SignOutButton />
-              </>
+              <Link
+                href="/hesap"
+                aria-current={current === "hesap" ? "page" : undefined}
+                className={navLink}
+              >
+                {UI.account}
+              </Link>
             ) : (
               <>
                 <Link

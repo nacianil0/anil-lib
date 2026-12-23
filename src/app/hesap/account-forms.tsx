@@ -137,7 +137,7 @@ export function AccountForms({ username }: { username: string }) {
 
       <Section id="sil" title="Hesabı sil">
         <p className="mb-4 font-sans text-sm leading-relaxed text-text-muted">
-          Hesabın ve ona bağlı bütün okuma verilerin (ilerleme, yer imleri, vurgular) sunucudan
+          Hesabın ve ona bağlı bütün okuma verilerin (ilerleme, yer imleri, işaretler) sunucudan
           kalıcı olarak silinir. Bu işlem geri alınamaz.
         </p>
         <form action={deleteAction} className="flex flex-col gap-4">

@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import type { ReactNode } from "react";
 import matter from "gray-matter";
@@ -12,7 +12,8 @@ import {
   revisionOf,
   toDescriptor,
 } from "./catalog";
-import { assertCatalogMatch, countWords, estimateReadingMinutes } from "./articles";
+import { assertCatalogMatch } from "./articles";
+import { countWords, estimateReadingMinutes } from "./reading-time";
 import { renderMarkdown } from "./render-markdown";
 import type { AdjacentArticle, ArticleDescriptor, CurrentArticle } from "./types";
 
@@ -179,7 +180,11 @@ export function createSeriesContent(config: SeriesConfig): SeriesContent {
   }
 
   function getDescriptors(): ArticleDescriptor[] {
-    return getOrderedArticles().map(toDescriptor);
+    const ozetler = new Set(existsSync(ozetDir) ? readdirSync(ozetDir) : []);
+    return getOrderedArticles().map((article) => ({
+      ...toDescriptor(article),
+      ...(ozetler.has(`${article.slug}.md`) ? { hasOzet: true } : {}),
+    }));
   }
 
   function getArticleBySlug(slug: string): CatalogArticle | null {

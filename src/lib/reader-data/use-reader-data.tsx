@@ -53,8 +53,17 @@ export type SyncStatus =
   | "offline"
   | "error"
   | "unavailable"
+  /** The session has ended; trying again without signing in cannot help. */
+  | "signed-out"
   /** Local mode: nothing to sync, by design. */
   | "local";
+
+/**
+ * When a position near the end of a full text also marks it read. "end": whenever the
+ * reader is there. "arrival": when they get there from above, so a mark they took back
+ * stays off. "none": they were taken there and have not read the way.
+ */
+export type CompletionRule = "end" | "arrival" | "none";
 
 /**
  * Progress is kept per reading unit: the article's id is its full text, and its teaching
@@ -70,6 +79,12 @@ export type ReaderDataContextValue = {
   data: ReaderData;
   progress: ReaderProgress;
   syncStatus: SyncStatus;
+  /**
+   * What is known of the account's reading on a device that has never synced it. "pending":
+   * nothing yet, the first answer is on its way. "missing": that answer failed. An empty
+   * record shown in either case would read as lost progress.
+   */
+  recordState: "known" | "pending" | "missing";
   /** The account's latest progress reset this device has applied; rises when one lands. */
   resetVersion: number;
   resetVersionOf: (articleId: string) => number;
@@ -89,6 +104,7 @@ export type ReaderDataContextValue = {
     headingId: string | null,
     ratio: number,
     anchor: ReadingAnchor | null,
+    completion?: CompletionRule,
   ) => void;
   setCompleted: (articleId: string, completed: boolean) => void;
   toggleCompleted: (articleId: string) => void;
@@ -207,6 +223,13 @@ function holdsNoPriorProgress(data: ReaderData): boolean {
   return data.lastSyncAt === null && data.cursor === 0 && Object.keys(data.progress).length === 0;
 }
 
+const SYNC_FAILURES: ReadonlySet<SyncStatus> = new Set([
+  "offline",
+  "error",
+  "unavailable",
+  "signed-out",
+]);
+
 /**
  * `workspaceId` comes from the server-resolved session. It scopes the storage key,
  * the in-memory blob and the outbox, so signing in as a different account in the
@@ -323,7 +346,15 @@ export function ReaderDataProvider({
     } catch (error) {
       if (!mountedRef.current) return;
       const status = (error as { status?: number }).status;
-      setSyncStatus(status === 503 ? "unavailable" : navigator.onLine ? "error" : "offline");
+      setSyncStatus(
+        status === 503
+          ? "unavailable"
+          : status === 401
+            ? "signed-out"
+            : navigator.onLine
+              ? "error"
+              : "offline",
+      );
     } finally {
       syncInFlightRef.current = false;
     }
@@ -418,15 +449,23 @@ export function ReaderDataProvider({
   );
 
   const recordPosition = useCallback(
-    (articleId: string, headingId: string | null, ratio: number, anchor: ReadingAnchor | null) => {
+    (
+      articleId: string,
+      headingId: string | null,
+      ratio: number,
+      anchor: ReadingAnchor | null,
+      completion: CompletionRule = "end",
+    ) => {
       const current = dataRef.current;
       const previous = current.progress[articleId];
       const scrollRatio = clamp(ratio, 0, 1);
+      const reachedEnd =
+        scrollRatio >= COMPLETION_THRESHOLD &&
+        (completion === "end" ||
+          (completion === "arrival" && (previous?.scrollRatio ?? 0) < COMPLETION_THRESHOLD));
       // A summary often fits the screen, so its ratio is 1 before a word is read. Reaching the
       // end finishes a full text only; the shell decides when a summary has been read.
-      const completed = Boolean(
-        previous?.completed || (!isOzetUnit(articleId) && scrollRatio >= COMPLETION_THRESHOLD),
-      );
+      const completed = Boolean(previous?.completed || (!isOzetUnit(articleId) && reachedEnd));
       if (
         previous?.headingId === headingId &&
         Math.abs((previous?.scrollRatio ?? 0) - scrollRatio) < 0.001 &&
@@ -663,6 +702,13 @@ export function ReaderDataProvider({
     [localOnly, persist, workspaceId],
   );
 
+  const neverSynced = !localOnly && (!ready || data.lastSyncAt === null);
+  const recordState = !neverSynced
+    ? "known"
+    : ready && SYNC_FAILURES.has(syncStatus)
+      ? "missing"
+      : "pending";
+
   const value = useMemo<ReaderDataContextValue>(() => {
     const entryOf = (articleId: string): ArticleProgress => {
       const entry = data.progress[articleId];
@@ -696,6 +742,7 @@ export function ReaderDataProvider({
       resetVersionOf: (articleId: string) => resetVersionForArticle(data, articleId),
       resetSeries,
       syncStatus,
+      recordState,
       entryOf,
       progressOf: (articleId) => data.progress[articleId] ?? null,
       statusOf,
@@ -730,6 +777,7 @@ export function ReaderDataProvider({
     keepsLocalReading,
     data,
     syncStatus,
+    recordState,
     setCurrentArticle,
     recordPosition,
     setCompleted,

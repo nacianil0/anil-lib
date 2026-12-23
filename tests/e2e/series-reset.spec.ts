@@ -166,15 +166,15 @@ for (const mobile of [false, true]) {
       await expect(cancel).toBeFocused();
       await page.screenshot({ path: testInfo.outputPath("confirmation.png") });
       await page.waitForTimeout(550); // Deliberate rapid-click guard, separate confirmation required.
-      await page.getByRole("button", { name: "Evet, bu seriyi sıfırla", exact: true }).click();
+      await page.getByRole("button", { name: "Sıfırla", exact: true }).click();
       await expect(
         page.getByRole("status").filter({ hasText: "İlerlemen sıfırlandı" }),
       ).toBeVisible();
       expect(resetCalls).toBe(1);
-      await expect(page.getByRole("link", { name: "Seriye başla", exact: true })).toHaveAttribute(
-        "href",
-        `${basePath}/${selected[0].slug}`,
-      );
+      // The way on stands both at the top of the page and beside the message.
+      await expect(
+        page.getByRole("link", { name: "Seriye başla", exact: true }).first(),
+      ).toHaveAttribute("href", `${basePath}/${selected[0].slug}`);
       const data = await page.evaluate((key) => JSON.parse(localStorage.getItem(key)!), key);
       expect(selected.every((article) => !data.progress[article.articleId])).toBe(true);
       for (const other of others) {
@@ -210,13 +210,11 @@ test("failed series reset leaves existing reading intact", async ({ page }) => {
   await prepare(page);
   await page.getByRole("button", { name: "İlerlemeyi sıfırla", exact: true }).click();
   await page.waitForTimeout(550);
-  await page.getByRole("button", { name: "Evet, bu seriyi sıfırla", exact: true }).click();
+  await page.getByRole("button", { name: "Sıfırla", exact: true }).click();
   await expect(page.getByRole("alert").filter({ hasText: "İlerleme sıfırlanamadı" })).toBeVisible();
   const data = await page.evaluate((key) => JSON.parse(localStorage.getItem(key)!), key);
   expect(data.progress[ai[0].articleId].completed).toBe(true);
   expect(data.progress[boun[0].articleId].completed).toBe(true);
   expect(data.progress[guvenlik[0].articleId].completed).toBe(true);
-  await expect(
-    page.getByRole("button", { name: "Evet, bu seriyi sıfırla", exact: true }),
-  ).toBeEnabled();
+  await expect(page.getByRole("button", { name: "Sıfırla", exact: true })).toBeEnabled();
 });

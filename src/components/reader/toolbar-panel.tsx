@@ -1,0 +1,129 @@
+"use client";
+
+import { useEffect, useRef, type ReactNode, type RefObject } from "react";
+import { X } from "lucide-react";
+import { UI } from "@/lib/content/labels";
+import { lockPageScroll } from "@/lib/reader-layout/scroll-lock";
+import { useMediaQuery } from "@/lib/use-media-query";
+import { cn } from "@/lib/utils";
+
+const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+/** Where the toolbar folds into a menu and its panels become sheets (Tailwind's `md`). */
+export const PHONE_QUERY = "(max-width: 767px)";
+
+/**
+ * The series reader's one panel: a sheet from the bottom edge on a phone, a popover under
+ * its button on a wider screen. Always a name, always a close button, never two at once.
+ */
+export function ToolbarPanel({
+  title,
+  peek = false,
+  toolRef,
+  returnFocusRef,
+  onClose,
+  children,
+}: {
+  title: string;
+  /** Leaves the text in sight on a phone too, for a panel whose choices change it. */
+  peek?: boolean;
+  /** The button and its panel; a press anywhere else closes the popover. */
+  toolRef: RefObject<HTMLElement | null>;
+  returnFocusRef: RefObject<HTMLElement | null>;
+  onClose: () => void;
+  children: ReactNode;
+}) {
+  const panelRef = useRef<HTMLDivElement>(null);
+  const isSheet = useMediaQuery(PHONE_QUERY);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
+
+  useEffect(() => {
+    panelRef.current?.focus();
+  }, []);
+
+  useEffect(() => {
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        onCloseRef.current();
+        returnFocusRef.current?.focus();
+        return;
+      }
+      if (!isSheet || event.key !== "Tab" || !panelRef.current) return;
+      const items = [...panelRef.current.querySelectorAll<HTMLElement>(FOCUSABLE)];
+      const edge = event.shiftKey ? items[0] : items[items.length - 1];
+      const active = document.activeElement;
+      if (active === edge || (event.shiftKey && active === panelRef.current)) {
+        event.preventDefault();
+        (event.shiftKey ? items[items.length - 1] : items[0])?.focus();
+      }
+    }
+    function onPointerDown(event: PointerEvent) {
+      if (!toolRef.current?.contains(event.target as Node)) onCloseRef.current();
+    }
+    function onFocusIn(event: FocusEvent) {
+      if (!toolRef.current?.contains(event.target as Node)) onCloseRef.current();
+    }
+    document.addEventListener("keydown", onKeyDown);
+    // Under a sheet the page is covered, and the cover closes it. A popover left open
+    // would hide what the Tab key goes on to.
+    if (!isSheet) {
+      document.addEventListener("pointerdown", onPointerDown);
+      document.addEventListener("focusin", onFocusIn);
+    }
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("focusin", onFocusIn);
+    };
+  }, [isSheet, returnFocusRef, toolRef]);
+
+  useEffect(() => (isSheet ? lockPageScroll() : undefined), [isSheet]);
+
+  const close = () => {
+    onClose();
+    returnFocusRef.current?.focus();
+  };
+
+  return (
+    <>
+      {isSheet && (
+        <div
+          data-testid="sheet-backdrop"
+          aria-hidden="true"
+          onClick={close}
+          className={cn("fixed inset-0 z-50", !peek && "bg-black/30")}
+        />
+      )}
+      <div
+        ref={panelRef}
+        role="dialog"
+        aria-label={title}
+        aria-modal={isSheet || undefined}
+        tabIndex={-1}
+        className={cn(
+          "z-50 overflow-y-auto overscroll-contain border border-border bg-surface font-sans text-text shadow-xl focus:outline-none",
+          isSheet
+            ? "fixed inset-x-0 bottom-0 rounded-t-lg border-x-0 border-b-0 pb-[env(safe-area-inset-bottom)]"
+            : "absolute right-0 top-full mt-1 max-h-[calc(100dvh-5rem)] w-80 max-w-[calc(100vw-2rem)] rounded-lg",
+          isSheet && (peek ? "max-h-[58dvh]" : "max-h-[75dvh]"),
+        )}
+      >
+        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-border bg-surface pl-4 pr-1">
+          <p className="text-sm font-semibold">{title}</p>
+          <button
+            type="button"
+            onClick={close}
+            aria-label={UI.closePanel}
+            title={UI.closePanel}
+            className="flex h-11 w-11 items-center justify-center rounded-md text-text-muted transition-colors hover:text-text"
+          >
+            <X className="h-5 w-5" aria-hidden="true" />
+          </button>
+        </div>
+        {children}
+      </div>
+    </>
+  );
+}

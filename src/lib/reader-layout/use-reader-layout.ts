@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type RefObject } from "react";
 import { clamp } from "@/lib/utils";
 import { TOOLBAR_OFFSET_PX } from "@/lib/reader/version";
 import type { ReaderPreferences } from "@/lib/preferences/schema";
@@ -61,6 +61,9 @@ function commandHolds(
 }
 
 export type ReadingPosition = { ratio: number; headingId: string | null };
+
+/** Where one body of the chapter was when the reader left it for the other. */
+type LeftPlace = { layout: string; windowTop: number; columnLeft: number };
 type NavigableTarget = { getBoundingClientRect(): DOMRect };
 
 /** The y coordinate the reader actually reads from: just below the sticky toolbar. */
@@ -104,11 +107,11 @@ function pagedHeadingId(element: HTMLElement, metrics: PageMetrics): string | nu
   return headingId;
 }
 
-function flowHeadingId(element: HTMLElement): string | null {
+function flowHeadingId(element: HTMLElement, line: number): string | null {
   let headingId: string | null = null;
   const headings = element.querySelectorAll<HTMLElement>("h1[id], h2[id], h3[id], h4[id]");
   for (const heading of headings) {
-    if (heading.getBoundingClientRect().top <= READING_LINE_PX) headingId = heading.id;
+    if (heading.getBoundingClientRect().top <= line) headingId = heading.id;
     else break;
   }
   return headingId;
@@ -124,10 +127,18 @@ export function useReaderLayout({
   containerRef,
   preferredMode,
   reflowKey,
+  isSeries = false,
 }: {
   containerRef: RefObject<HTMLElement | null>;
   preferredMode: ReaderPreferences["readingMode"];
   reflowKey: string;
+  /**
+   * A chapter of a series has its title above the text, so a reader at the start stays at
+   * the top of the page when a setting reflows it; held by its first paragraph the text
+   * would open without its title. A section also counts as reached where a jump to it
+   * stops, a few pixels under the reading line.
+   */
+  isSeries?: boolean;
 }) {
   const [wideViewport, setWideViewport] = useState(false);
   const [pageState, setPageState] = useState({ pageIndex: 0, pageCount: 1 });
@@ -136,9 +147,11 @@ export function useReaderLayout({
   /**
    * The block the reader was on, kept as a live DOM reference. A preference change
    * reflows the text but leaves the nodes in place, so this restores the exact
-   * paragraph afterwards without re-resolving any text.
+   * paragraph afterwards without re-resolving any text. One per body: a chapter's full
+   * text and its summary are two texts, and the reader has a place in each.
    */
-  const lastAnchorRef = useRef<ResolvedReadingAnchor | null>(null);
+  const anchorsRef = useRef(new WeakMap<RefObject<HTMLElement | null>, ResolvedReadingAnchor>());
+  const leftPlacesRef = useRef(new WeakMap<RefObject<HTMLElement | null>, LeftPlace>());
   /**
    * The page a scroll was commanded to. A smooth scroll reports offsets between two
    * pages while it runs; taking those at face value would flicker the page counter and
@@ -185,11 +198,11 @@ export function useReaderLayout({
     const scrolledPast = window.scrollY + window.innerHeight - elementTop;
     const position = {
       ratio: clamp(scrolledPast / elementHeight, 0, 1),
-      headingId: flowHeadingId(element),
+      headingId: flowHeadingId(element, READING_LINE_PX + (isSeries ? RESTORE_GAP_PX : 0)),
     };
     lastPositionRef.current = position;
     return position;
-  }, [containerRef, effectiveMode]);
+  }, [containerRef, effectiveMode, isSeries]);
 
   /**
    * Describes the paragraph at the reading line. Deliberately separate from
@@ -215,7 +228,7 @@ export function useReaderLayout({
     }
     if (blockIndex < 0) return null;
 
-    lastAnchorRef.current = { block: blocks[blockIndex], blockOffset };
+    anchorsRef.current.set(containerRef, { block: blocks[blockIndex], blockOffset });
     return serializeReadingAnchor(element, blocks, blockIndex, blockOffset);
   }, [containerRef, effectiveMode]);
 
@@ -291,7 +304,7 @@ export function useReaderLayout({
       const element = containerRef.current;
       if (!element || !element.contains(resolved.block)) return false;
       const resolvedBehavior = motionSafeBehavior(behavior);
-      lastAnchorRef.current = resolved;
+      anchorsRef.current.set(containerRef, resolved);
 
       if (effectiveMode === "paged") {
         navigateToElement(resolved.block, resolvedBehavior);
@@ -299,7 +312,9 @@ export function useReaderLayout({
       }
       const rect = resolved.block.getBoundingClientRect();
       scrollWindowTo(
-        rect.top + window.scrollY + resolved.blockOffset * rect.height -
+        rect.top +
+          window.scrollY +
+          resolved.blockOffset * rect.height -
           TOOLBAR_OFFSET_PX -
           RESTORE_GAP_PX,
         resolvedBehavior,
@@ -345,10 +360,7 @@ export function useReaderLayout({
         // reader had passed, so on its own it always lands at the top of a section.
         // Both estimates are lower bounds on the real position, so take the later.
         const headingTop =
-          heading.getBoundingClientRect().top +
-          window.scrollY -
-          TOOLBAR_OFFSET_PX -
-          RESTORE_GAP_PX;
+          heading.getBoundingClientRect().top + window.scrollY - TOOLBAR_OFFSET_PX - RESTORE_GAP_PX;
         scrollWindowTo(
           position.ratio > 0 ? Math.max(headingTop, ratioTop) : headingTop,
           resolvedBehavior,
@@ -454,8 +466,17 @@ export function useReaderLayout({
           if (cancelled) return;
           updatePageState();
           if (isReflow) {
-            const anchor = lastAnchorRef.current;
-            if (anchor) navigateToAnchor(anchor, "auto");
+            const anchor = anchorsRef.current.get(containerRef);
+            const element = containerRef.current;
+            const atStart =
+              isSeries &&
+              effectiveMode === "flow" &&
+              anchor !== undefined &&
+              anchor.blockOffset <= 0 &&
+              element !== null &&
+              readingAnchorBlocks(element)[0] === anchor.block;
+            if (atStart) lastPositionRef.current = measure();
+            else if (anchor) navigateToAnchor(anchor, "auto");
             else if (effectiveMode === "paged") navigateTo(lastPositionRef.current, "auto");
             settlingRef.current = false;
           }
@@ -472,15 +493,72 @@ export function useReaderLayout({
     return () => {
       cancelled = true;
     };
-  }, [effectiveMode, navigateTo, navigateToAnchor, reflowKey, updatePageState]);
+  }, [
+    containerRef,
+    effectiveMode,
+    isSeries,
+    measure,
+    navigateTo,
+    navigateToAnchor,
+    reflowKey,
+    updatePageState,
+  ]);
+
+  // The other body has pages of its own; the pager must not count the ones just left.
+  useLayoutEffect(() => {
+    pageTargetRef.current = null;
+    updatePageState();
+  }, [containerRef, updatePageState]);
+
+  /** Everything a raw scroll offset depends on; with any of it changed, only the paragraph holds. */
+  const layoutSignature = useCallback(
+    () => [effectiveMode, reflowKey, window.innerWidth, window.innerHeight].join("|"),
+    [effectiveMode, reflowKey],
+  );
+
+  /** Notes where this body is before the other one takes its place on screen. */
+  const leaveBody = useCallback(() => {
+    captureAnchor();
+    leftPlacesRef.current.set(containerRef, {
+      layout: layoutSignature(),
+      windowTop: window.scrollY,
+      columnLeft: containerRef.current?.scrollLeft ?? 0,
+    });
+  }, [captureAnchor, containerRef, layoutSignature]);
+
+  /**
+   * Puts this body back where the reader left it on this visit: to the pixel while the
+   * layout is the same one, by paragraph once a setting or the window changed it. False
+   * when they have not been here yet.
+   */
+  const returnToBody = useCallback(() => {
+    const element = containerRef.current;
+    const left = leftPlacesRef.current.get(containerRef);
+    if (!element || !left) return false;
+    const anchor = anchorsRef.current.get(containerRef);
+    if (left.layout !== layoutSignature() && anchor) return navigateToAnchor(anchor, "auto");
+    if (effectiveMode === "paged") {
+      element.scrollLeft = left.columnLeft;
+      updatePageState();
+    } else {
+      scrollWindowTo(left.windowTop, "auto");
+    }
+    return true;
+  }, [containerRef, effectiveMode, layoutSignature, navigateToAnchor, updatePageState]);
 
   const previousPage = useCallback(() => turnPage(-1), [turnPage]);
   const nextPage = useCallback(() => turnPage(1), [turnPage]);
 
+  /** The block the reader is on, for handing it the focus. */
+  const readingBlock = useCallback((): HTMLElement | null => {
+    captureAnchor();
+    return anchorsRef.current.get(containerRef)?.block ?? null;
+  }, [captureAnchor, containerRef]);
+
   /** Drops the remembered paragraph, e.g. when the reader deliberately starts over. */
   const forgetAnchor = useCallback(() => {
-    lastAnchorRef.current = null;
-  }, []);
+    anchorsRef.current.delete(containerRef);
+  }, [containerRef]);
 
   /** True while a preference change is still being absorbed by the layout. */
   const isLayoutSettling = useCallback(() => settlingRef.current, []);
@@ -491,6 +569,9 @@ export function useReaderLayout({
     measure,
     captureAnchor,
     forgetAnchor,
+    readingBlock,
+    leaveBody,
+    returnToBody,
     isLayoutSettling,
     navigateTo,
     navigateToAnchor,

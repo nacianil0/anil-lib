@@ -1,0 +1,167 @@
+import { createRef } from "react";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { ReaderPreferencesProvider } from "@/lib/preferences/use-reader-preferences";
+import { ReaderDataProvider } from "@/lib/reader-data/use-reader-data";
+import type { ReadingView } from "@/lib/reader-data/reading-unit";
+import { emptyReaderData } from "@/lib/reader-data/schema";
+import { ReaderTools } from "./reader-tools";
+
+let phone = false;
+
+const DEVICE = "11111111-1111-4111-8111-111111111111";
+
+function withPlace(articleId: string) {
+  const now = "2026-12-01T10:00:00.000Z";
+  return {
+    ...emptyReaderData("test-workspace", DEVICE),
+    savedPlaces: {
+      [articleId]: {
+        articleId,
+        headingId: "bir",
+        scrollRatio: 0.4,
+        anchor: null,
+        previewText: "Bir paragraf",
+        clientUpdatedAt: now,
+        deviceId: DEVICE,
+        deletedAt: null,
+        changeVersion: 0,
+      },
+    },
+  };
+}
+
+function setup(view: ReadingView = "tam") {
+  const textRef = createRef<HTMLDivElement>();
+  const frameRef = createRef<HTMLElement>();
+  const onGoToHeading = vi.fn();
+  const onSavePlace = vi.fn();
+  render(
+    <ReaderPreferencesProvider>
+      <ReaderDataProvider workspaceId="test-workspace" mode="local">
+        <ReaderTools
+          view={view}
+          articleId="article-1"
+          textRef={textRef}
+          frameRef={frameRef}
+          activeHeadingId="iki"
+          isPagedAvailable={!phone}
+          isPaged={false}
+          onGoToHeading={onGoToHeading}
+          onJumpToPlace={vi.fn()}
+          onJumpToTarget={vi.fn()}
+          onSavePlace={onSavePlace}
+          chapters={[]}
+          basePath="/seri"
+        />
+        <main ref={frameRef}>
+          <div ref={textRef}>
+            <h2 id="bir">Birinci bölüm</h2>
+            <h3 id="iki">İkinci başlık</h3>
+          </div>
+        </main>
+      </ReaderDataProvider>
+    </ReaderPreferencesProvider>,
+  );
+  return { onGoToHeading, onSavePlace };
+}
+
+const button = (name: string) => screen.getByRole("button", { name });
+const panel = (name: string) => screen.queryByRole("dialog", { name });
+
+beforeEach(() => {
+  window.localStorage.clear();
+  window.history.replaceState(null, "", "/seri/yazi-2");
+  window.matchMedia = vi.fn().mockImplementation((query: string) => ({
+    matches: query.includes("max-width") ? phone : !phone,
+    addEventListener: vi.fn(),
+    removeEventListener: vi.fn(),
+  })) as unknown as typeof window.matchMedia;
+});
+afterEach(() => {
+  cleanup();
+  phone = false;
+});
+
+describe("ReaderTools beside a pointer", () => {
+  it("opens one panel at a time", () => {
+    setup();
+    fireEvent.click(button("İçindekiler"));
+    expect(panel("İçindekiler")).toBeInTheDocument();
+    expect(button("İçindekiler")).toHaveAttribute("aria-expanded", "true");
+
+    fireEvent.click(button("Okuma ayarları"));
+    expect(panel("İçindekiler")).toBeNull();
+    expect(panel("Okuma ayarları")).toBeInTheDocument();
+
+    fireEvent.click(button("Okuma ayarları"));
+    expect(panel("Okuma ayarları")).toBeNull();
+  });
+
+  it("goes to a heading, marks the current one, and leaves an entry that reopens the text", () => {
+    const { onGoToHeading } = setup();
+    fireEvent.click(button("İçindekiler"));
+    expect(screen.getByRole("link", { name: "İkinci başlık" })).toHaveAttribute(
+      "aria-current",
+      "location",
+    );
+    fireEvent.click(screen.getByRole("link", { name: "Birinci bölüm" }));
+    expect(onGoToHeading).toHaveBeenCalledWith("bir");
+    expect(panel("İçindekiler")).toBeNull();
+    expect(window.location.hash).toBe("#bir");
+    expect(window.history.state).toMatchObject({ gorunum: "tam" });
+    expect(document.getElementById("bir")).toHaveFocus();
+  });
+
+  it("puts a bookmark from the marks panel, and goes back to the text", () => {
+    const { onSavePlace } = setup();
+    fireEvent.click(button("İşaretler"));
+    fireEvent.click(button("Buraya yer imi koy"));
+    expect(onSavePlace).toHaveBeenCalledOnce();
+    expect(panel("İşaretler")).toBeNull();
+  });
+
+  it("says in the button's name how many marks there are", () => {
+    window.localStorage.setItem(
+      "anil-lib:reader-data:v2:test-workspace",
+      JSON.stringify(withPlace("article-1")),
+    );
+    setup();
+    expect(button("İşaretler, 1 kayıt")).toBeInTheDocument();
+  });
+});
+
+describe("ReaderTools on a phone", () => {
+  beforeEach(() => {
+    phone = true;
+  });
+
+  it("puts every tool behind one named button, each by name", () => {
+    setup();
+    fireEvent.click(button("Menü"));
+    const menu = within(panel("Menü")!);
+    expect(menu.getByRole("button", { name: "İçindekiler" })).toBeInTheDocument();
+    expect(menu.getByRole("button", { name: "İşaretler" })).toBeInTheDocument();
+    fireEvent.click(menu.getByRole("button", { name: "Yazı boyutu ve tema" }));
+    expect(panel("Menü")).toBeNull();
+    expect(panel("Okuma ayarları")).toBeInTheDocument();
+  });
+
+  it("gives the focus back to the menu button", () => {
+    setup();
+    fireEvent.click(button("Menü"));
+    fireEvent.click(within(panel("Menü")!).getByRole("button", { name: "İşaretler" }));
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(panel("İşaretler")).toBeNull();
+    expect(button("Menü")).toHaveFocus();
+  });
+
+  it("offers a summary only what works in it", () => {
+    setup("ozet");
+    fireEvent.click(button("Menü"));
+    const menu = within(panel("Menü")!);
+    expect(menu.queryByRole("button", { name: "İçindekiler" })).toBeNull();
+    expect(menu.queryByRole("button", { name: "İşaretler" })).toBeNull();
+    expect(menu.getByRole("button", { name: "Yazı boyutu ve tema" })).toBeInTheDocument();
+  });
+});

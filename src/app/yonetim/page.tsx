@@ -188,6 +188,11 @@ export default async function ManagementPage() {
                               {series.started} makale devam ediyor
                             </span>
                           )}
+                          {series.completedOzet > 0 && (
+                            <span className="mt-1 block font-sans text-2xs text-text-faint">
+                              {series.completedOzet} özet tamamlandı
+                            </span>
+                          )}
                         </td>
                       ))}
                       <td className="px-4 py-3 text-right tabular-nums">{entry.savedPlaceCount}</td>

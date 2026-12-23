@@ -1,4 +1,6 @@
 import { STARTED_RATIO } from "@/lib/reader/version";
+import { withView } from "@/lib/reader/reading-view";
+import { articleIdOf, isOzetUnit, type ReadingView } from "@/lib/reader-data/reading-unit";
 import type { ReaderUser } from "@/lib/auth/user-schema";
 
 /**
@@ -27,6 +29,7 @@ export type SeriesScope = {
 /** Narrow projection of `reading_progress`; no reader-authored text is selected. */
 export type ProgressRow = {
   workspaceId: string;
+  /** The reading unit: an article, or its teaching summary. */
   articleId: string;
   completed: boolean;
   scrollRatio: number;
@@ -49,14 +52,18 @@ export type SeriesStats = {
   title: string;
   basePath: string;
   total: number;
+  /** Chapters finished in full, and the share of the series they make. */
   completed: number;
   started: number;
   percent: number;
+  /** Teaching summaries finished; the same chapter may be in both counts. */
+  completedOzet: number;
 };
 
 export type ArticlePosition = {
   articleId: string;
   title: string;
+  view: ReadingView;
   href: string;
   seriesTitle: string;
   percent: number;
@@ -67,6 +74,7 @@ export type UserStats = {
   user: ReaderUser;
   series: SeriesStats[];
   completedTotal: number;
+  completedOzetTotal: number;
   startedTotal: number;
   articleTotal: number;
   overallPercent: number;
@@ -119,17 +127,16 @@ function indexScopes(scopes: SeriesScope[]): ScopeIndex[] {
   }));
 }
 
-function positionOf(
-  row: ProgressRow,
-  index: ScopeIndex[],
-): ArticlePosition | null {
+function positionOf(row: ProgressRow, index: ScopeIndex[]): ArticlePosition | null {
+  const view: ReadingView = isOzetUnit(row.articleId) ? "ozet" : "tam";
   for (const { scope, byId } of index) {
-    const article = byId.get(row.articleId);
+    const article = byId.get(articleIdOf(row.articleId));
     if (!article) continue;
     return {
       articleId: article.articleId,
       title: article.title,
-      href: `${scope.basePath}/${article.slug}`,
+      view,
+      href: withView(`${scope.basePath}/${article.slug}`, view),
       seriesTitle: scope.title,
       percent: Math.round(row.scrollRatio * 100),
       completed: row.completed,
@@ -153,9 +160,9 @@ export function buildUserStats(input: StatsInput): UserStats[] {
   const highlightsByWorkspace = groupByWorkspace(input.highlights);
 
   return input.users.map((user) => {
-    // Rows outside the two series (the owner's archive) never reach these numbers.
+    // Rows outside the series (the owner's archive) never reach these numbers.
     const progress = (progressByWorkspace.get(user.workspaceId) ?? []).filter((row) =>
-      knownArticleIds.has(row.articleId),
+      knownArticleIds.has(articleIdOf(row.articleId)),
     );
     const places = (placesByWorkspace.get(user.workspaceId) ?? []).filter((row) =>
       knownArticleIds.has(row.articleId),
@@ -165,8 +172,12 @@ export function buildUserStats(input: StatsInput): UserStats[] {
     );
 
     const series = index.map<SeriesStats>(({ scope, byId }) => {
+      // A summary's id is never an article id, so these are the full texts alone.
       const rows = progress.filter((row) => byId.has(row.articleId));
       const completed = rows.filter((row) => row.completed).length;
+      const completedOzet = progress.filter(
+        (row) => row.completed && isOzetUnit(row.articleId) && byId.has(articleIdOf(row.articleId)),
+      ).length;
       const started = rows.filter(isStarted).length;
       return {
         key: scope.key,
@@ -176,11 +187,13 @@ export function buildUserStats(input: StatsInput): UserStats[] {
         completed,
         started,
         percent: percentOf(completed, scope.articles.length),
+        completedOzet,
       };
     });
 
     const articleTotal = series.reduce((sum, entry) => sum + entry.total, 0);
     const completedTotal = series.reduce((sum, entry) => sum + entry.completed, 0);
+    const completedOzetTotal = series.reduce((sum, entry) => sum + entry.completedOzet, 0);
     const startedTotal = series.reduce((sum, entry) => sum + entry.started, 0);
 
     const byRecency = [...progress].sort((a, b) =>
@@ -198,6 +211,7 @@ export function buildUserStats(input: StatsInput): UserStats[] {
       user,
       series,
       completedTotal,
+      completedOzetTotal,
       startedTotal,
       articleTotal,
       overallPercent: percentOf(completedTotal, articleTotal),

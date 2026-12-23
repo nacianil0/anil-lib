@@ -36,16 +36,22 @@ export const metadata: Metadata = {
 
 export default async function SeriesPage() {
   const viewer = await getSessionUser();
+  const articles = getSeriesDescriptors();
   return (
     <SeriesLanding
       seriesId="ai"
       workspaceId={viewer?.workspaceId ?? LOCAL_WORKSPACE_ID}
       mode={viewer ? "account" : "local"}
       roadmap={loadSeriesRoadmap()}
-      articles={getSeriesDescriptors()}
+      articles={articles}
       basePath={SERIES_BASE_PATH}
-      intro="Hiçbir ön bilgi varsaymadan başlar; her makale bir öncekinin üzerine biner. Sıra önemlidir: en iyi sonucu baştan sona okuyarak alırsın."
-      footerNote="Seri tamamlandı; bundan sonrası düzeltme ve güncellemedir. Gözden geçirilen yazılar metnin üstünde işaretlenir."
+      intro="Hiçbir ön bilgi varsaymadan başlar, her bölüm bir öncekinin üzerine kurulur. En iyi sonucu sırayla okuyarak alırsın."
+      footerNote={`${articles.length} bölümün hepsi yayımlandı; bundan sonrası düzeltme. Gözden geçirilen bölümler metnin üstünde işaretlenir.`}
+      nextSeries={{
+        title: "Güven Sınırı",
+        href: "/guvenlik",
+        note: viewer ? undefined : "Ücretsiz bir hesapla okunur.",
+      }}
     />
   );
 }

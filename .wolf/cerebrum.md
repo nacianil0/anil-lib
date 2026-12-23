@@ -46,6 +46,10 @@
 
 ## Key Learnings
 
+- **[2026-12-23]** Zaman damgası veritabanından sürücüye göre `Date` ya da metin gelir. `new Date(String(date))` milisaniyeyi atar; satırdan tarih okurken `instantFromRow` kullan.
+- **[2026-12-23]** Görünümün boyanmadan doğru gelmesi `html[data-reading-view]` + CSS ile olur (`READING_VIEW_SCRIPT`); React durumu yalnız sonradan eşitlenir. Görünüme bağlı yeni bir öğeye `data-only-view` ver, `view` durumuna göre koşullu basma: ilk boyamada yanlış görünüm belirir.
+- **[2026-12-23]** Next `history.pushState/replaceState`'i sarar: veride `__NA` yoksa yönlendiricinin durumunu kendisi ekler, varsa adres eşitlemesini atlar. Var olan kaydı damgalarken `{...history.state, anahtar}` ve adressiz, yeni kayıt açarken yalnız kendi alanlarımız verilir. `__NA`sız kayda dönülürse Next sayfayı yeniden yükler.
+- **[2026-12-23]** Seri okuyucusunda okunan şey bir *birim*dir (`src/lib/reader-data/reading-unit.ts`): tam metin `<articleId>`, özet `<articleId>~ozet`. İlerleme çağrılarının hepsi birim kimliği alır; işaret, yer imi ve `currentArticleId` yalnız yazı kimliğiyle durur. Yeni bir ilerleme yüzeyi `unitOf(chapter, view)` kullanmalı.
 - [2026-12-23, Güven Sınırı bakım] GitHub'da zorunlu onay bir insanı kanıtlamaz: ayar açıksa bir iş akışının (`GITHUB_TOKEN`; GitHub'ın kendi 14 Ocak 2022 duyurusu) ve 1 Eylül 2026'dan beri Copilot'un onayı da sayılır. İş akışı ayarı PR açmayı da yönetir; kapatmadan önce PR açan otomasyonlar listelenir. Yazma izinli GitHub App'in onayı için GitHub belgesi yok, yalnız üçüncü taraf denemeleri var. 9 ve 12 böyle yazıyor; 13 iş akışı onayının ayarını kurar.
 - [2026-12-23, Güven Sınırı bakım] Kelime tavanına (3.600) dayanan yazılar: 9 (3.600) ve 12 (3.600). Bu ikisine ekleme ancak aynı bölümde kısaltarak yapılır; kod bloğu sayılmaz, bu yüzden okura verilen ayar komutu satır içinde değil blokta durur (SOZLESME §4 zaten bunu ister).
 - **[2026-12-23]** Seri okuyucusunda saklanan yer tek kapıdan geçer: `findStoredPlace(root, place, revisable)`. Arşiv (`isSeries` değil) eski başlık + oran davranışını korur.
@@ -759,6 +763,8 @@ ode_modules`, sonra kopyayi sil.
 
 ## Do-Not-Repeat
 
+- **[2026-12-23]** `html`e `scroll-padding-top` verme: odak yapışkan çubuğa her geldiğinde sayfa kayar. Payı metnin kendi denetimlerine `scroll-margin-top` olarak ver.
+- **[2026-12-23]** Açılan panelin içindeki öğeyi `scrollIntoView` ile ortalama: sayfayı da kaydırır ve okur yerini kaybeder. Panelin kendi `scrollTop`'u ayarlanır (İçindekiler paneli, 2026-12-23).
 - **[2026-12-23]** Üretim yapısında oturum çerezi `Secure` olduğu için Playwright'ın `context.request` istemcisi düz HTTP'de onu göndermez; istek tabanlı erişim testinde çerez başlığa elle konur.
 - [2026-11-13, AI bakım run 8] Arka plan işinin süresini oturumun akışından tahmin etme: Crossref taramasını "çok yavaş (DOI
   başına ~15 sn)" diye kontrol dosyasına yazdım; tarama 14:06'da başlamıştı ve normal hızdaydı (~4 sn). Başlangıcı süreç
@@ -1201,6 +1207,8 @@ ode_modules`, sonra kopyayi sil.
 
 ## Decision Log
 
+- **[2026-12-23]** **Özet, tam metinle aynı sayfada ve aynı adreste durur** (`?gorunum=ozet`); rota, erişim kuralı ve veritabanı şeması değişmez. Tercih yalnız tarayıcı kaydında durur, çerez yazılmaz (`/gizlilik` sözü).
+- **[2026-12-23]** **Seri okuyucusunun araç çubuğunda yalnız sürekli gereken durur**: okuma listesi, Özet / Tam metin, adlarıyla İçindekiler, İşaretler, Ayarlar; telefonda son üçü tek "Menü"de. Önceki, sonraki ve tamamlama bölümün sonuna (sayfalı düzende sayfa çevirme satırına) taşındı. 2026-09-06'da onları çubuğa koyan bir oturumun teknik kararıydı, kullanıcı kararı değildi. Arşivin çubuğu değişmedi.
 ### Güven Sınırı bakım düzeltmesi (2026-12-23)
 - **Karar — kapsam iki yanlış bilgi ve yayıldığı yer.** Kullanıcı "Düzelt, main'e gönder" dedi; §29'un orta ve düşük satırlarına dokunulmadı.
   8, 9 ve 12 serinin ilk revizyon işaretlerini aldı (`docs/seri-guvenlik/YOL-HARITASI.md` #63).

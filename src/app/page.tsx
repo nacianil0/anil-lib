@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { getDescriptors } from "@/lib/content/catalog";
 import {
-  getSeriesArticleBySlug,
   getSeriesDescriptors,
   SERIES_BASE_PATH,
   SERIES_SUBTITLE,
@@ -54,25 +53,39 @@ export const metadata: Metadata = {
   },
 };
 
-/** One entry point from the start, the middle and the end of the series. */
-const SAMPLE_PHASES = [0, 6, 13];
+/**
+ * A chapter from the start, the middle and the end of the series, each with a sentence for
+ * someone who has read none of it; the catalogue's own introductions speak to a reader who
+ * comes from the chapter before.
+ */
+const SAMPLES = [
+  {
+    slug: "tahmin-makinesi-yapay-zekaya-ilk-bakis",
+    about:
+      "Kural yazmakla veriden öğrenmek arasındaki fark; yapay zekâ, makine öğrenmesi ve derin öğrenmenin nasıl iç içe geçtiği.",
+  },
+  {
+    slug: "hizalama-sorunu-ne-istedigimizi-soylemek-zor",
+    about:
+      "Söylediğimiz şey ile istediğimiz şey nerede ayrışır ve sistem daha yetenekli oldukça bu ayrışmaya ne olur?",
+  },
+  {
+    slug: "dunya-modelleri-metnin-otesinde-anlamak",
+    about:
+      "Sonraki kelimeyi tahmin etmeyi öğrenen bir sistem, metnin anlattığı dünyanın bir modelini de kurmuş olur mu?",
+  },
+];
 
 function publicHomeProps() {
   const roadmap = loadSeriesRoadmap();
   const articles = getSeriesDescriptors();
-  const samples: SampleReading[] = SAMPLE_PHASES.flatMap((index) => {
-    const phase = roadmap.phases[index];
-    const slug = phase?.articles.find((entry) => entry.slug)?.slug;
-    const article = slug ? getSeriesArticleBySlug(slug) : null;
-    const descriptor = articles.find((entry) => entry.slug === slug);
-    if (!phase || !article || !descriptor) return [];
-    return [
-      {
-        article: { ...descriptor, summary: article.summary },
-        phaseNumber: index + 1,
-        phaseTitle: phase.title,
-      },
-    ];
+  const samples: SampleReading[] = SAMPLES.flatMap(({ slug, about }) => {
+    const article = articles.find((entry) => entry.slug === slug);
+    const phase = roadmap.phases.findIndex((entry) =>
+      entry.articles.some((chapter) => chapter.slug === slug),
+    );
+    if (!article || phase < 0) return [];
+    return [{ article, about, phaseNumber: phase + 1, phaseTitle: roadmap.phases[phase].title }];
   });
   const guvenlikRoadmap = loadGuvenlikRoadmap();
   return {
@@ -138,9 +151,7 @@ export default async function HomePage() {
   return (
     <ReaderDashboard
       workspaceId={user.workspaceId}
-      username={user.username}
       isOwner={isOwner}
-      showAccountLink={user.role === "reader"}
       // Seri dışı yazılar normal kullanıcı akışında hiç yok; owner'da arşiv olarak kalır.
       archive={canRead(user.role, "archive") ? getDescriptors() : []}
       // Only what this account may read: a self-registered reader never sees the BOUN row.

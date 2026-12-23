@@ -112,7 +112,7 @@ test.describe("password gate", () => {
     await page.goto("/login?next=/");
     await loginWith(page, `  ${TEST_USERNAME.toUpperCase()} `, TEST_PASSWORD);
     await page.waitForURL((url) => url.pathname === "/");
-    await expect(page.getByRole("heading", { name: "Kaldığım yerler" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Seriler", exact: true })).toBeVisible();
   });
 
   test("authenticated session can access articles", async ({ page }) => {
@@ -139,12 +139,12 @@ test.describe("password gate", () => {
     await expect(page.getByRole("heading", { level: 1 })).toContainText(
       "Yapay zekâyı sıfırdan, kaynağıyla okumak.",
     );
-    await expect(page.getByRole("heading", { name: "Kaldığım yerler" })).toHaveCount(0);
+    await expect(page.getByRole("heading", { name: "Seriler", exact: true })).toHaveCount(0);
 
     await page.goto("/login?next=/");
     await loginWith(page, TEST_USERNAME, TEST_PASSWORD);
     await page.waitForURL((nextUrl) => nextUrl.pathname === "/");
-    await expect(page.getByRole("heading", { name: "Kaldığım yerler" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Seriler", exact: true })).toBeVisible();
   });
 });
 

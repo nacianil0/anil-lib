@@ -13,7 +13,8 @@
  * Kullanım: node tools/series/check-series-ozet.cjs [--series=ai|boun|guvenlik]
  *   --warnings        tam metinde geçmeyen sayıları ve uzun özetleri de göster
  *   --terimler        hangi terimin ilk hangi özette açıklandığını listele
- *   --eksik-serbest   eksik özeti hata sayma, yalnız say (özetler yazılırken)
+ *   --eksik-serbest   eksik özeti ve onun açıklayacağı terimi hata sayma, yalnız say
+ *                     (özetler yazılırken)
  */
 const { readCatalog, readContext } = require("./ortak.cjs");
 const { checkSeriesOzetleri } = require("./ozet.cjs");
@@ -27,11 +28,19 @@ if (!catalog || catalog.articles.length === 0) {
 
 const result = checkSeriesOzetleri(context, catalog.articles);
 const allowMissing = process.argv.includes("--eksik-serbest");
-const problems = [...(allowMissing ? [] : result.missing), ...result.problems];
+const problems = [
+  ...(allowMissing ? [] : [...result.missing, ...result.awaited]),
+  ...result.problems,
+];
 
 console.log(`${catalog.articles.length} yazının ${result.checked.length} özeti denetlendi.`);
 if (allowMissing && result.missing.length > 0) {
   console.log(`${result.missing.length} yazının özeti yok (--eksik-serbest: hata sayılmadı).`);
+}
+if (allowMissing && result.awaited.length > 0) {
+  console.log(
+    `${result.awaited.length} terim, özeti henüz yazılmamış bir yazıda açıklanmayı bekliyor.`,
+  );
 }
 if (process.argv.includes("--terimler")) {
   for (const [term, entry] of result.explainedIn) {

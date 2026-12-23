@@ -4,6 +4,8 @@ import type { TextAnchor } from "@/lib/reader-data/schema";
 export const ANCHOR_BLOCK_SELECTOR = "p, li, blockquote";
 const BLOCK_SELECTOR = ANCHOR_BLOCK_SELECTOR;
 const FORBIDDEN_SELECTOR = "pre, code, table";
+/** The same for a reader whose prose names commands: only blocks of code are left out. */
+const FORBIDDEN_BLOCK_SELECTOR = "pre, table";
 const CONTEXT_LENGTH = 80;
 
 function textNodes(root: HTMLElement): Text[] {
@@ -70,7 +72,11 @@ function headingAt(root: HTMLElement, offset: number): string | null {
   return selected;
 }
 
-export function serializeTextAnchor(root: HTMLElement, range: Range): TextAnchor | null {
+export function serializeTextAnchor(
+  root: HTMLElement,
+  range: Range,
+  { inlineCode = false }: { inlineCode?: boolean } = {},
+): TextAnchor | null {
   if (
     range.collapsed ||
     !root.contains(range.startContainer) ||
@@ -80,10 +86,11 @@ export function serializeTextAnchor(root: HTMLElement, range: Range): TextAnchor
   }
   const startElement = elementFor(range.startContainer);
   const endElement = elementFor(range.endContainer);
+  const forbidden = inlineCode ? FORBIDDEN_BLOCK_SELECTOR : FORBIDDEN_SELECTOR;
   if (
-    startElement?.closest(FORBIDDEN_SELECTOR) ||
-    endElement?.closest(FORBIDDEN_SELECTOR) ||
-    range.cloneContents().querySelector?.(FORBIDDEN_SELECTOR)
+    startElement?.closest(forbidden) ||
+    endElement?.closest(forbidden) ||
+    range.cloneContents().querySelector?.(forbidden)
   ) {
     return null;
   }

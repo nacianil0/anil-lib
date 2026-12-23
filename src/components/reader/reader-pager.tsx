@@ -1,27 +1,8 @@
 "use client";
 
-import { useEffect } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { UI } from "@/lib/content/labels";
-
-function ownsNavigationKeys(target: EventTarget | null): boolean {
-  if (!(target instanceof HTMLElement)) return false;
-  // Inside a panel or the figure viewer the arrows belong to it; turning the page
-  // behind an open dialog would move the text the reader is not looking at. A wide
-  // code block or table the reader has focused keeps them too: they scroll it.
-  return Boolean(
-    target.closest(
-      "a, button, input, select, textarea, summary, [contenteditable='true'], [role='button'], [role='dialog'], [data-scroll-region]",
-    ),
-  );
-}
-
-/**
- * The paged frame never scrolls, so the keys that would normally move down the
- * article have to turn pages instead — otherwise they would silently do nothing.
- */
-const PREVIOUS_KEYS = new Set(["ArrowLeft", "ArrowUp", "PageUp"]);
-const NEXT_KEYS = new Set(["ArrowRight", "ArrowDown", "PageDown", " "]);
+import { usePageKeys } from "@/lib/reader-layout/use-page-keys";
 
 export function ReaderPager({
   pageIndex,
@@ -37,30 +18,7 @@ export function ReaderPager({
   const atStart = pageIndex <= 0;
   const atEnd = pageIndex >= pageCount - 1;
 
-  useEffect(() => {
-    function onKeyDown(event: KeyboardEvent) {
-      if (
-        event.defaultPrevented ||
-        event.altKey ||
-        event.ctrlKey ||
-        event.metaKey ||
-        event.shiftKey
-      ) {
-        return;
-      }
-      if (ownsNavigationKeys(event.target) || window.getSelection()?.toString()) return;
-      if (PREVIOUS_KEYS.has(event.key) && !atStart) {
-        event.preventDefault();
-        onPrevious();
-      }
-      if (NEXT_KEYS.has(event.key) && !atEnd) {
-        event.preventDefault();
-        onNext();
-      }
-    }
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [atEnd, atStart, onNext, onPrevious]);
+  usePageKeys({ atStart, atEnd, onPrevious, onNext });
 
   return (
     <nav

@@ -63,7 +63,7 @@ test.describe("anonymous visitor", () => {
     await page.goto("/");
     expect(new URL(page.url()).pathname).toBe("/");
     await expect(page.getByRole("heading", { level: 1 })).toContainText("kaynağıyla okumak");
-    await expect(page.getByRole("link", { name: "Seriye baştan başla" })).toHaveAttribute(
+    await expect(page.getByRole("link", { name: "Seriye başla" })).toHaveAttribute(
       "href",
       `/seri/${FIRST.slug}`,
     );
@@ -178,17 +178,20 @@ test.describe("reading memory without an account", () => {
     const reopened = await browser.newContext({ storageState: state });
     const again = await reopened.newPage();
     await again.goto("/");
-    const card = again.getByRole("region", { name: "Bu tarayıcıda kaldığın yer" });
-    await expect(card).toBeVisible();
-    await expect(card).toContainText(SECOND.title);
-    await expect(card.getByRole("link")).toHaveAttribute("href", `/seri/${SECOND.slug}`);
+    await expect(again.getByRole("link", { name: "Kaldığın yerden devam et" })).toHaveAttribute(
+      "href",
+      `/seri/${SECOND.slug}`,
+    );
+    // The button says which chapter it opens, and it is the page's only way on.
+    await expect(again.getByRole("main").getByText(SECOND.title).first()).toBeVisible();
+    await expect(again.getByRole("link", { name: "Seriye başla" })).toHaveCount(0);
     await reopened.close();
   });
 
-  test("a first visit shows no resume card", async ({ page }) => {
+  test("a first visit is offered a beginning, not a place it never left", async ({ page }) => {
     await page.goto("/");
-    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-    await expect(page.getByRole("region", { name: "Bu tarayıcıda kaldığın yer" })).toHaveCount(0);
+    await expect(page.getByRole("link", { name: "Seriye başla" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Kaldığın yerden devam et" })).toHaveCount(0);
   });
 
   test("still renders every page when the browser blocks storage", async ({ page }) => {
@@ -237,14 +240,12 @@ test.describe("reading memory without an account", () => {
     await expect.poll(() => savedRatio(page)).toBeGreaterThan(0.02);
 
     await page.goto("/seri");
-    await expect(
-      page.getByRole("link", { name: /Kaldığın yerden devam et|Sonraki bölüm/ }),
-    ).toBeVisible();
+    await expect(page.getByRole("link", { name: "Kaldığın yerden devam et" })).toBeVisible();
     await page.getByRole("button", { name: "İlerlemeyi sıfırla" }).click();
     await page.waitForTimeout(600);
-    await page.getByRole("button", { name: "Evet, bu seriyi sıfırla" }).click();
+    await page.getByRole("button", { name: "Sıfırla", exact: true }).click();
     await expect(page.getByText("İlerlemen sıfırlandı.")).toBeVisible();
-    await expect(page.getByRole("link", { name: /Seriye başla/ })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Seriye başla" }).first()).toBeVisible();
   });
 });
 

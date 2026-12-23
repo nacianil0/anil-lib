@@ -1,0 +1,319 @@
+"use client";
+
+import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from "react";
+import {
+  ALargeSmall,
+  ChevronRight,
+  CloudOff,
+  Ellipsis,
+  Highlighter,
+  List,
+  type LucideIcon,
+} from "lucide-react";
+import { toolbarButton } from "@/components/ui/classes";
+import { UI } from "@/lib/content/labels";
+import { useReaderPreferences } from "@/lib/preferences/use-reader-preferences";
+import type { ReadingView } from "@/lib/reader-data/reading-unit";
+import type { SavedPlaceRecord } from "@/lib/reader-data/schema";
+import { useReaderData } from "@/lib/reader-data/use-reader-data";
+import { distinctWidths } from "@/lib/reader-layout/distinct-widths";
+import { VIEW_PARAM } from "@/lib/reader/reading-view";
+import { useMediaQuery } from "@/lib/use-media-query";
+import { cn } from "@/lib/utils";
+import { extractHeadings } from "./article-toc";
+import { MarksList, type MarkedChapter } from "./marks-list";
+import { ReadingSettingsFields, type Measure } from "./reading-settings";
+import { SyncLine, useSyncProblem } from "./sync-status";
+import { PHONE_QUERY, ToolbarPanel } from "./toolbar-panel";
+
+type Tool = "toc" | "marks" | "settings";
+
+const TOOLS: Record<Tool, { title: string; short: string; menu: string; Icon: LucideIcon }> = {
+  toc: {
+    title: UI.tableOfContents,
+    short: UI.tableOfContents,
+    menu: UI.tableOfContents,
+    Icon: List,
+  },
+  marks: {
+    title: UI.articleMarks,
+    short: UI.articleMarks,
+    menu: UI.articleMarks,
+    Icon: Highlighter,
+  },
+  settings: {
+    title: UI.readingSettings,
+    short: UI.readingSettingsShort,
+    menu: UI.readingSettingsMenu,
+    Icon: ALargeSmall,
+  },
+};
+
+type Props = {
+  view: ReadingView;
+  articleId: string;
+  /** The full text; its headings and marks are what the panels list. */
+  textRef: RefObject<HTMLElement | null>;
+  /** The room the text has, for the column widths worth offering. */
+  frameRef: RefObject<HTMLElement | null>;
+  activeHeadingId: string | null;
+  isPagedAvailable: boolean;
+  isPaged: boolean;
+  onGoToHeading: (headingId: string) => void;
+  onJumpToPlace: (place: SavedPlaceRecord) => void;
+  onJumpToTarget: (target: Range) => void;
+  onSavePlace: () => void;
+  /** Every chapter of the series, whose marks the panel lists after this one's. */
+  chapters: readonly MarkedChapter[];
+  basePath: string;
+};
+
+/**
+ * The series reader's tools. Beside a pointer each has its own named button; on a phone,
+ * where the row has no room for names, one button opens a menu that has them. The panels
+ * are the same either way, and only one is ever open.
+ */
+export function ReaderTools({
+  view,
+  articleId,
+  textRef,
+  frameRef,
+  activeHeadingId,
+  isPagedAvailable,
+  isPaged,
+  onGoToHeading,
+  onJumpToPlace,
+  onJumpToTarget,
+  onSavePlace,
+  chapters,
+  basePath,
+}: Props) {
+  const { highlightsFor, savedPlaceOf } = useReaderData();
+  const isPhone = useMediaQuery(PHONE_QUERY);
+  const syncProblem = useSyncProblem();
+  const [open, setOpen] = useState<Tool | "menu" | null>(null);
+  const groupRef = useRef<HTMLDivElement>(null);
+  const openerRef = useRef<HTMLButtonElement | null>(null);
+
+  // A panel belongs to the view and the screen it was opened in.
+  useEffect(() => setOpen(null), [view, isPhone]);
+
+  // The summary is short and carries no headings; marks are kept in the full text.
+  const tools: Tool[] = view === "ozet" ? ["settings"] : ["toc", "marks", "settings"];
+  const markCount = highlightsFor(articleId).length + (savedPlaceOf(articleId) ? 1 : 0);
+  const close = () => setOpen(null);
+  const toggle = (what: Tool | "menu", opener: HTMLButtonElement) => {
+    openerRef.current = opener;
+    setOpen((current) => (current === what ? null : what));
+  };
+
+  return (
+    <div ref={groupRef} className="relative flex shrink-0 items-center">
+      <button
+        type="button"
+        aria-haspopup="dialog"
+        aria-expanded={isPhone && open !== null}
+        aria-label={syncProblem ? `${UI.readerMenu}. ${syncProblem.text}` : undefined}
+        onClick={(event) => toggle("menu", event.currentTarget)}
+        className={cn(toolbarButton, "-mr-2.5 md:hidden")}
+      >
+        {UI.readerMenu}
+        {syncProblem ? (
+          <CloudOff className="h-4 w-4 text-accent" aria-hidden="true" />
+        ) : (
+          <Ellipsis className="h-4 w-4 max-[359px]:hidden" aria-hidden="true" />
+        )}
+      </button>
+
+      {tools.map((tool) => {
+        const { title, short } = TOOLS[tool];
+        return (
+          <button
+            key={tool}
+            type="button"
+            aria-label={tool === "marks" && markCount > 0 ? UI.marksWithCount(markCount) : title}
+            aria-haspopup="dialog"
+            aria-expanded={!isPhone && open === tool}
+            data-only-view={tool === "settings" ? undefined : "tam"}
+            onClick={(event) => toggle(tool, event.currentTarget)}
+            className={cn(toolbarButton, "last:-mr-2.5 aria-expanded:text-text max-md:hidden")}
+          >
+            {short}
+            {tool === "marks" && markCount > 0 && <Count value={markCount} />}
+          </button>
+        );
+      })}
+
+      {open === "menu" && (
+        <ToolbarPanel
+          title={UI.readerMenu}
+          toolRef={groupRef}
+          returnFocusRef={openerRef}
+          onClose={close}
+        >
+          <ul className="py-1">
+            {tools.map((tool) => {
+              const { menu, Icon } = TOOLS[tool];
+              return (
+                <li key={tool}>
+                  <button
+                    type="button"
+                    onClick={() => setOpen(tool)}
+                    className="flex min-h-12 w-full items-center gap-3 px-4 text-left text-base transition-colors hover:bg-surface-muted"
+                  >
+                    <Icon className="h-5 w-5 shrink-0 text-text-muted" aria-hidden="true" />
+                    <span>{menu}</span>
+                    {tool === "marks" && markCount > 0 && <Count value={markCount} />}
+                    <ChevronRight
+                      className="ml-auto h-4 w-4 shrink-0 text-text-faint"
+                      aria-hidden="true"
+                    />
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+          <SyncLine className="border-t border-border px-4 py-2" />
+        </ToolbarPanel>
+      )}
+
+      {open && open !== "menu" && (
+        <ToolbarPanel
+          key={open}
+          title={TOOLS[open].title}
+          peek={open === "settings"}
+          toolRef={groupRef}
+          returnFocusRef={openerRef}
+          onClose={close}
+        >
+          {open === "toc" && (
+            <Contents
+              textRef={textRef}
+              activeHeadingId={activeHeadingId}
+              onChoose={(headingId) => {
+                close();
+                onGoToHeading(headingId);
+              }}
+            />
+          )}
+          {open === "marks" && (
+            <div className="p-3">
+              <MarksList
+                articleId={articleId}
+                containerRef={textRef}
+                otherChapters={chapters.filter((chapter) => chapter.articleId !== articleId)}
+                basePath={basePath}
+                onSavePlace={() => {
+                  close();
+                  onSavePlace();
+                }}
+                onJumpToPlace={(place) => {
+                  close();
+                  onJumpToPlace(place);
+                }}
+                onJumpToTarget={(target) => {
+                  close();
+                  onJumpToTarget(target);
+                }}
+              />
+            </div>
+          )}
+          {open === "settings" && (
+            <div className="settings-fields p-4">
+              <Settings frameRef={frameRef} isPagedAvailable={isPagedAvailable} isPaged={isPaged} />
+              <SyncLine className="mt-3 border-t border-border pt-2.5 max-md:hidden" />
+            </div>
+          )}
+        </ToolbarPanel>
+      )}
+    </div>
+  );
+}
+
+function Count({ value }: { value: number }) {
+  return (
+    <span className="rounded-full bg-accent-soft px-1.5 text-2xs font-medium tabular-nums text-accent">
+      {value}
+    </span>
+  );
+}
+
+function Contents({
+  textRef,
+  activeHeadingId,
+  onChoose,
+}: {
+  textRef: RefObject<HTMLElement | null>;
+  activeHeadingId: string | null;
+  onChoose: (headingId: string) => void;
+}) {
+  const [headings] = useState(() => extractHeadings(textRef.current));
+  const listRef = useRef<HTMLUListElement>(null);
+
+  // A long chapter opens its list on the section being read, not on the first one. Only the
+  // panel moves: `scrollIntoView` would take the page, and the reader's place, along with it.
+  useLayoutEffect(() => {
+    const current = listRef.current?.querySelector('[aria-current="location"]');
+    const panel = listRef.current?.closest('[role="dialog"]');
+    if (!current || !panel) return;
+    panel.scrollTop +=
+      current.getBoundingClientRect().top -
+      panel.getBoundingClientRect().top -
+      panel.clientHeight / 3;
+  }, []);
+
+  return (
+    <ul ref={listRef} className="p-2">
+      {headings.map((heading) => (
+        <li key={heading.id}>
+          <a
+            href={`#${heading.id}`}
+            aria-current={heading.id === activeHeadingId ? "location" : undefined}
+            onClick={(event) => {
+              event.preventDefault();
+              // The heading is in the full text, and so is the entry that leads back to it.
+              window.history.pushState({ [VIEW_PARAM]: "tam" }, "", `#${heading.id}`);
+              onChoose(heading.id);
+              const target = document.getElementById(heading.id);
+              if (!target) return;
+              target.tabIndex = -1;
+              target.focus({ preventScroll: true });
+            }}
+            className={cn(
+              "touch flex items-center rounded-md px-2 py-1.5 text-sm text-text transition-colors hover:bg-surface-muted",
+              "aria-[current=location]:bg-accent-soft aria-[current=location]:font-medium aria-[current=location]:text-accent",
+              heading.level === 3 && "pl-6 text-text-muted",
+            )}
+          >
+            {heading.text}
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function Settings({
+  frameRef,
+  isPagedAvailable,
+  isPaged,
+}: {
+  frameRef: RefObject<HTMLElement | null>;
+  isPagedAvailable: boolean;
+  isPaged: boolean;
+}) {
+  const { preferences } = useReaderPreferences();
+  const [widths, setWidths] = useState<Measure[]>([]);
+
+  useLayoutEffect(() => {
+    const update = () => {
+      if (frameRef.current) setWidths(distinctWidths(frameRef.current, isPaged));
+    };
+    update();
+    window.addEventListener("resize", update);
+    return () => window.removeEventListener("resize", update);
+    // Focus mode gives the text the side bar's room, and more widths with it.
+  }, [frameRef, isPaged, preferences.focusMode]);
+
+  return <ReadingSettingsFields isSeries isPagedAvailable={isPagedAvailable} widths={widths} />;
+}

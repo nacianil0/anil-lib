@@ -1458,7 +1458,10 @@
 - `stored-place.test.ts` — Yer bulma kuralının testleri (~900 tok)
 ## src/lib/reader/
 
-
+- `reading-view.ts` — Özet / Tam metin görünümünün kuralı: adres > kayıt > tercih sırası, `withView`, boyanmadan önce koşan betik (~900 tok)
+- `use-reading-view.ts` — Okuyucudaki görünüm durumu; geçiş, tarayıcı geçmişi ve Geri/İleri (~1400 tok)
+- `use-ozet-completion.ts` — Özet ne zaman tamamlanır: sonu görülmüş ve okuma süresinin %40'ı kadar açık kalmış olmalı (~700 tok)
+- `series-view.ts` — Serinin seçili görünümü ve `readSeries`: sayılar, sıradaki bölüm; seri sayfası, ana sayfa ve pano kullanır (~1100 tok)
 ## src/lib/stats/
 
 
@@ -1501,3 +1504,31 @@
 
 - `STANDART.md` — Üç serinin tek yazım standardı: kısa tanıtım, öğretici özet, tam metin, grup okuması, üretim (~6000 tok)
 - `DURUM.md` — Yazı bazında durum, sayım, sıradaki adım, terim listesi (~1500 tok)
+
+## src/components/reader/ — seri okuyucusu (2026-12-23)
+
+- `series-toolbar.tsx` — Seri okuyucusunun tek satırlık çubuğu: liste, görünüm denetimi, adlarıyla araçlar (~900 tok)
+- `view-switch.tsx` — Özet / Tam metin denetimi (radiogroup, ok tuşları, canlı duyuru) (~900 tok)
+- `reader-tools.tsx` — İçindekiler, İşaretler, Ayarlar düğmeleri; telefonda tek Menü (~2400 tok)
+- `toolbar-panel.tsx` — Aracın paneli: telefonda alttan sayfa, geniş ekranda kutu; odak ve kapatma (~1500 tok)
+- `marks-list.tsx` — İşaretler ve yer imi paneli; metni değişen işaretin alıntısı da burada (~1300 tok)
+- `mark-action.tsx` — Seçimden doğan İşaretle / İşareti kaldır düğmesi (~1500 tok)
+- `reader-notice.tsx` — Alttaki tek bildirim: kaldığın yer, değişen metin, geri al (~900 tok)
+- `series-chapter-end.tsx` — Akan düzende bölüm sonu: tamamlama, sıradaki, önceki, seriye dönüş (~900 tok)
+- `series-pager.tsx` — Sayfalı düzende aynı işler sayfa çevirme satırında (~1200 tok)
+- `chapter-completion.tsx` — Tamamlandı durumu ve geri alma (~600 tok)
+
+## src/components/series/ — seri sayfası (2026-12-23)
+
+- `phase-list.tsx` — Fazlar `<details>` olarak; yalnız okunan faz açık, `#faz-07` ve Geri korunur (~1600 tok)
+- `continue-link.tsx` — Üç sayfanın tek dolu düğmesi: Seriye başla / Kaldığın yerden devam et (~600 tok)
+- `record-notice.tsx` — Hesabın kaydı beklenirken ya da gelmeyince söylenen cümle (~400 tok)
+- `series-bar.tsx` — Serinin ilerleme çubuğu ve sayıları (~400 tok)
+
+## tests/e2e/ — iki görünümlü okuma
+
+- `series-helpers.ts` — Ortak yardımcılar: bölümler, kayıtlı okuma, dokunma boyu, taşma, oturum (~1500 tok)
+- `reading-views.spec.ts` — Görünüm geçişi, yer, geçmiş, tercih, tamamlama (~3500 tok)
+- `reader-controls.spec.ts` — Dokunma boyu, işaretleme, ayarların etkisi, hatalar, 320 px, %200, klavye (~5500 tok)
+- `series-pages.spec.ts` — Seri sayfası, ana sayfa ve pano (~4000 tok)
+- `two-devices.spec.ts` — Gerçek sunucuyla iki cihaz, çevrimdışı ve çakışma (veritabanı yoksa atlanır) (~1600 tok)

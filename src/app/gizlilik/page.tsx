@@ -151,9 +151,10 @@ export default async function PrivacyPage() {
                 <tr>
                   <td className={`${cell} font-mono text-xs`}>anil-lib:reader-data:v2:local</td>
                   <td className={cell}>
-                    Hesapsız okurken: son okuduğun yazı, yazılardaki konumun, bitirdiklerin, yer
-                    imlerin ve vurguladığın metin parçaları. Ayrıca bu tarayıcıya özgü rastgele bir
-                    cihaz numarası; hesapsız modda hiçbir yere gönderilmez.
+                    Hesapsız okurken: son okuduğun yazı, tam metinlerdeki ve özetlerdeki konumun,
+                    bitirdiklerin, yer imlerin ve işaretlediğin metin parçaları. Ayrıca bu
+                    tarayıcıya özgü rastgele bir cihaz numarası; hesapsız modda hiçbir yere
+                    gönderilmez.
                   </td>
                   <td className={cell}>Bir yazıyı okurken. Kaydetmeyi aşağıdan kapatabilirsin.</td>
                 </tr>
@@ -171,7 +172,10 @@ export default async function PrivacyPage() {
                 </tr>
                 <tr>
                   <td className={`${cell} font-mono text-xs`}>anil-lib:reader-preferences:v1</td>
-                  <td className={cell}>Okuma ayarların: tema, yazı boyutu, satır aralığı gibi.</td>
+                  <td className={cell}>
+                    Okuma ayarların: tema, yazı boyutu, satır aralığı gibi; bir de bölümleri özet
+                    olarak mı, tam metin olarak mı açtığın.
+                  </td>
                   <td className={cell}>Yalnızca bir ayarı değiştirdiğinde.</td>
                 </tr>
                 <tr>
@@ -202,9 +206,9 @@ export default async function PrivacyPage() {
               başka bir kişisel bilgi istenmez.
             </li>
             <li>
-              <strong className="font-semibold text-text">Okuma bilgileri:</strong> yazılardaki
-              ilerlemen ve konumun, yer imlerin, vurguladığın metin parçaları ve bunların
-              eşitlenmesi için gereken kayıtlar (işlem numarası, cihaz numarası, zaman).
+              <strong className="font-semibold text-text">Okuma bilgileri:</strong> tam metinlerdeki
+              ve özetlerdeki ilerlemen ile konumun, yer imlerin, işaretlediğin metin parçaları ve
+              bunların eşitlenmesi için gereken kayıtlar (işlem numarası, cihaz numarası, zaman).
             </li>
             <li>
               <strong className="font-semibold text-text">Kötüye kullanıma karşı sayaçlar:</strong>{" "}

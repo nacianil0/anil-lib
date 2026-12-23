@@ -205,7 +205,7 @@ test.describe("scrollbars on a pointer screen", () => {
 
   test("keeps an overflowing panel on screen, with the same bar", async ({ page }) => {
     // A short window: both toolbar panels run out of height and scroll inside.
-    await page.setViewportSize({ width: 1280, height: 480 });
+    await page.setViewportSize({ width: 1280, height: 360 });
     await seedPreferences(page, { theme: "light" });
     await openChapter(page, MANY_HEADINGS);
     const size = await lengthToken(page, "--scrollbar-size");
@@ -223,7 +223,7 @@ test.describe("scrollbars on a pointer screen", () => {
       await expect(panel).toBeVisible();
 
       const fits = await panel.evaluate((element) => element.scrollHeight <= element.clientHeight);
-      expect(fits, `${dialog} should overflow a 480px window`).toBe(false);
+      expect(fits, `${dialog} should overflow a 360px window`).toBe(false);
       expect(await verticalBar(panel), dialog).toBe(size);
 
       const frame = await panel.evaluate((element) => {

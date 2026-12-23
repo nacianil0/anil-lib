@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { spawnSync } from "node:child_process";
 import path from "node:path";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { SERIES_IDS, type SeriesId } from "@/lib/reader-data/series-reset";
 
 /**
@@ -10,6 +10,9 @@ import { SERIES_IDS, type SeriesId } from "@/lib/reader-data/series-reset";
  * Kuralların kendisi `series-tools.test.ts` içinde sınanır.
  */
 const TOOLS = path.join(process.cwd(), "tools", "series");
+
+// Her adım ayrı bir komuttur; yüklü bir makinede birkaçı varsayılan süreye sığmaz.
+vi.setConfig({ testTimeout: 90_000, hookTimeout: 90_000 });
 
 /** Bütün yazılarının özeti yazılmış seriler; bir serinin son özeti onaylanınca buraya girer. */
 const COMPLETE: readonly SeriesId[] = [];

@@ -11,6 +11,8 @@ export type ArticleDescriptor = {
   classificationBatch: number;
   /** YYYY-MM-DD of the last meaningful editorial revision; absent if never revised. */
   revisedAt?: string;
+  /** A series chapter with a teaching summary; absent for the others and in the archive. */
+  hasOzet?: boolean;
 };
 
 /** The article currently being read, with presentation metadata. */

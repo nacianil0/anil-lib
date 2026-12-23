@@ -96,13 +96,16 @@ function loadSvgElement(src: string, options: InlineSvgOptions): Element {
 const ENLARGE_ICON =
   '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" x2="14" y1="3" y2="10"/><line x1="3" x2="10" y1="21" y2="14"/></svg>';
 
+/** "Şekil 3" of "Şekil 3 — Kayıp eğrisi"; a caption without a number names the figure whole. */
+const figureName = (caption: string) => /^Şekil\s+\d+/u.exec(caption)?.[0] ?? caption;
+
 /**
  * The figure's "enlarge" control. It carries no text node on purpose: highlights
  * and the reading anchor are measured against the article's text, and a visible
  * word here would shift every offset after the figure. The reader's figure viewer
  * picks it up by its data attribute.
  */
-function enlargeButton(): Element {
+function enlargeButton(caption: string): Element {
   const icon = fromHtml(ENLARGE_ICON, { fragment: true }).children.find(
     (child): child is Element => child.type === "element",
   );
@@ -113,7 +116,8 @@ function enlargeButton(): Element {
       type: "button",
       className: ["series-figure-zoom"],
       dataFigureZoom: "",
-      ariaLabel: UI.enlargeFigure,
+      // Several figures on a page would otherwise be told apart by nothing but their order.
+      ariaLabel: caption ? `${UI.enlargeFigure}: ${figureName(caption)}` : UI.enlargeFigure,
       title: UI.enlargeFigure,
     },
     children: icon ? [icon] : [],
@@ -153,7 +157,7 @@ function buildFigure(image: Element, options: InlineSvgOptions): Element {
       children: [{ type: "text", value: caption }],
     });
   }
-  children.push(enlargeButton());
+  children.push(enlargeButton(caption));
 
   return {
     type: "element",

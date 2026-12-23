@@ -123,3 +123,11 @@ describe("öğretici özetin yüklenmesi", () => {
     expect(String(errors.mock.calls[0]![0])).toContain("deneme-yazisi");
   });
 });
+
+describe("okuma listesi", () => {
+  it("özeti olan yazıyı bilir, olmayanı işaretlemez", () => {
+    expect(series().getDescriptors()[0]).not.toHaveProperty("hasOzet");
+    write("content/deneme/ozetler/deneme-yazisi.md", ozetFile("Kısa anlatım."));
+    expect(series().getDescriptors()[0]).toMatchObject({ slug: "deneme-yazisi", hasOzet: true });
+  });
+});

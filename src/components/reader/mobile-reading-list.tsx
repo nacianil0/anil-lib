@@ -5,9 +5,10 @@ import Link from "next/link";
 import { ListTree, Map as MapIcon, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { UI } from "@/lib/content/labels";
-import { navLink } from "@/components/ui/classes";
+import { navLink, toolbarButton } from "@/components/ui/classes";
 import type { ArticleDescriptor } from "@/lib/content/types";
 import type { PhaseOutline } from "@/lib/content/series-progress";
+import type { ReadingView } from "@/lib/reader-data/reading-unit";
 import { LockButton } from "./lock-button";
 import { ReadingList } from "./reading-list";
 import { ProgressMeter } from "./progress-meter";
@@ -24,6 +25,9 @@ type Props = {
   /** What `homeHref` is: the series' roadmap, or the archive's index. */
   homeLabel?: string;
   phases?: PhaseOutline[];
+  view?: ReadingView;
+  /** The series toolbar opens the list from the chapter's number, on every screen in words. */
+  isSeries?: boolean;
 };
 
 const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
@@ -37,14 +41,17 @@ export function MobileReadingList({
   homeHref = "/",
   homeLabel = UI.roadmap,
   phases,
+  view,
+  isSeries = false,
 }: Props) {
   const [open, setOpen] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
-  const articleIds = articles.map((article) => article.articleId);
 
   const { preferences } = useReaderPreferences();
+  const order =
+    articles.find((article) => article.articleId === currentArticleId)?.readingOrder ?? 1;
 
   const close = useCallback(() => {
     setOpen(false);
@@ -52,10 +59,12 @@ export function MobileReadingList({
   }, []);
 
   useEffect(() => {
-    if (open && preferences.focusMode) {
+    // Focus mode hides the side bar of a wide screen. In the series reader, where a phone
+    // does not offer it, a choice made elsewhere must not keep the list shut.
+    if (open && preferences.focusMode && !isSeries) {
       close();
     }
-  }, [open, preferences.focusMode, close]);
+  }, [open, preferences.focusMode, isSeries, close]);
 
   useEffect(() => {
     if (!open) return;
@@ -123,11 +132,24 @@ export function MobileReadingList({
         onClick={() => setOpen(true)}
         aria-haspopup="dialog"
         aria-expanded={open}
-        aria-label={UI.openReadingList}
-        className="inline-flex items-center gap-2 rounded-md border border-border px-2.5 py-1.5 font-sans text-xs text-text-muted transition-colors hover:border-border-strong hover:text-text max-sm:gap-0 max-[359px]:px-2 lg:hidden"
+        aria-label={
+          isSeries ? `${UI.chapterNumber(order)}: ${UI.openReadingListFrom}` : UI.openReadingList
+        }
+        className={
+          isSeries
+            ? cn(toolbarButton, "-ml-2.5 font-medium lg:hidden")
+            : "inline-flex items-center gap-2 rounded-md border border-border px-2.5 py-1.5 font-sans text-xs text-text-muted transition-colors hover:border-border-strong hover:text-text max-sm:gap-0 max-[359px]:px-2 lg:hidden"
+        }
       >
-        <ListTree className="h-4 w-4" aria-hidden="true" />
-        <span className="max-sm:sr-only">{UI.readingList}</span>
+        <ListTree
+          className={cn("h-4 w-4 shrink-0", isSeries && "max-[359px]:hidden")}
+          aria-hidden="true"
+        />
+        {isSeries ? (
+          <span className="tabular-nums">{UI.chapterNumber(order)}</span>
+        ) : (
+          <span className="max-sm:sr-only">{UI.readingList}</span>
+        )}
       </button>
 
       {open && (
@@ -159,13 +181,13 @@ export function MobileReadingList({
                 type="button"
                 onClick={close}
                 aria-label={UI.closeReadingList}
-                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[3px] text-text-muted transition-colors hover:bg-surface hover:text-text"
+                className="touch flex h-8 w-8 shrink-0 items-center justify-center rounded-[3px] text-text-muted transition-colors hover:bg-surface hover:text-text"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
             <div className="shrink-0">
-              <ProgressMeter articleIds={articleIds} />
+              <ProgressMeter articles={articles} view={view} />
             </div>
             <div
               ref={listRef}
@@ -178,10 +200,15 @@ export function MobileReadingList({
                 idPrefix="mobile"
                 basePath={basePath}
                 phases={phases}
+                view={view}
               />
             </div>
             <div className="flex h-12 shrink-0 items-center justify-between gap-2 border-t border-border pl-[10px] pr-2">
-              <Link href={homeHref} onClick={close} className={cn(navLink, "min-h-8 px-2 text-xs")}>
+              <Link
+                href={homeHref}
+                onClick={close}
+                className={cn(navLink, "touch min-h-8 px-2 text-xs")}
+              >
                 <MapIcon className="h-3.5 w-3.5" aria-hidden="true" />
                 {homeLabel}
               </Link>

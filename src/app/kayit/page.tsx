@@ -42,8 +42,8 @@ export default async function RegisterPage({ searchParams }: { searchParams: Sea
         <>
           <p>
             Hesapla <strong className="font-semibold text-text">Güven Sınırı</strong> serisini de
-            okursun; okuma ilerlemen, yer imlerin ve vurguların cihazların arasında eşitlenir. Yapay
-            zekâ serisini okumak için hesap gerekmez.
+            okursun; okuma ilerlemen, yer imlerin ve işaretlerin cihazların arasında eşitlenir.
+            Yapay zekâ serisini okumak için hesap gerekmez.
           </p>
           <p className="mt-2">
             E-posta istenmez. Bunun bedeli şu: parolanı unutursan hesabına yalnızca hesap açınca

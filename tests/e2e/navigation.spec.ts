@@ -217,19 +217,21 @@ test.describe("narrow screens", () => {
     }
   });
 
-  test("keeps the chapter controls under the article, not the wide-screen block", async ({
-    page,
-  }) => {
+  test("the end of a chapter is the same block as on a wide screen", async ({ page }) => {
     await page.goto(`/seri/${FIRST.slug}`);
-    await expect(page.locator("main footer")).toBeVisible();
-    await expect(page.getByRole("region", { name: "Sıradaki bölüm" })).toBeHidden();
+    const end = page.getByRole("region", { name: "Sıradaki bölüm" });
+    await expect(end).toHaveCount(1);
+    await expect(end.getByRole("link", { name: new RegExp(escape(SECOND.title)) })).toHaveAttribute(
+      "href",
+      `/seri/${SECOND.slug}`,
+    );
   });
 });
 
 test.describe("wide tables on a phone", () => {
   test.use({ viewport: { width: 375, height: 812 } });
 
-  test("a block wider than the column is a focusable region the arrow keys scroll", async ({
+  test("a block wider than the column takes the focus and the arrow keys scroll it", async ({
     page,
   }) => {
     await page.goto("/seri/kendi-egitim-kosun-tokenizer-veri-ve-dongu");
@@ -242,7 +244,7 @@ test.describe("wide tables on a phone", () => {
       ].map((element) => ({
         overflows: element.scrollWidth > element.clientWidth + 1,
         region:
-          element.getAttribute("role") === "region" &&
+          element.getAttribute("role") === "group" &&
           element.getAttribute("tabindex") === "0" &&
           Boolean(element.getAttribute("aria-label")),
       })),

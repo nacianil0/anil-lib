@@ -20,6 +20,20 @@ function previewNearViewport(root: HTMLElement): string {
   return (target?.textContent ?? "").replace(/\s+/g, " ").trim().slice(0, 280);
 }
 
+/** The place a reader saves now: the paragraph under the reading line, with its first words. */
+export function placeAt(
+  root: HTMLElement,
+  measure: () => Position,
+  captureAnchor: () => ReadingAnchor | null,
+) {
+  const { headingId, ratio } = measure();
+  const anchor = captureAnchor();
+  // The anchored paragraph is by definition the one at the reading line, so it
+  // is a truer preview than a second, independent scan of the viewport.
+  const preview = anchor ? anchor.exactText.replace(/\s+/g, " ").trim() : previewNearViewport(root);
+  return { headingId, ratio, preview, anchor };
+}
+
 export function SavedPlaceControl({
   articleId,
   containerRef,
@@ -45,14 +59,8 @@ export function SavedPlaceControl({
       onClick={() => {
         const root = containerRef.current;
         if (!root) return;
-        const position = measure();
-        const anchor = captureAnchor();
-        // The anchored paragraph is by definition the one at the reading line, so it
-        // is a truer preview than a second, independent scan of the viewport.
-        const preview = anchor
-          ? anchor.exactText.replace(/\s+/g, " ").trim()
-          : previewNearViewport(root);
-        savePlace(articleId, position.headingId, position.ratio, preview, anchor);
+        const { headingId, ratio, preview, anchor } = placeAt(root, measure, captureAnchor);
+        savePlace(articleId, headingId, ratio, preview, anchor);
       }}
       className={`inline-flex items-center rounded-md border px-2.5 py-1.5 transition-colors max-[359px]:px-2 ${
         saved

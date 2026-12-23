@@ -57,6 +57,31 @@ describe("text anchors", () => {
  * sentence it was made on; when that sentence is gone it must say so, never settle for the
  * nearest lookalike.
  */
+describe("text anchors over inline code", () => {
+  const SENTENCE = "Önce git status çalıştır, sonra çıktıyı oku.";
+
+  function selectSentence() {
+    const root = document.createElement("div");
+    root.innerHTML = "<p>Önce <code>git status</code> çalıştır, sonra çıktıyı oku.</p>";
+    document.body.appendChild(root);
+    const range = document.createRange();
+    range.selectNodeContents(root.querySelector("p")!);
+    return { root, range };
+  }
+
+  it("marks a sentence that names a command, where the reader allows it", () => {
+    const { root, range } = selectSentence();
+    const anchor = serializeTextAnchor(root, range, { inlineCode: true });
+    expect(anchor?.exactText).toBe(SENTENCE);
+    expect(resolveTextAnchor(root, anchor!)?.toString()).toBe(SENTENCE);
+  });
+
+  it("still leaves it out for a reader that does not ask", () => {
+    const { root, range } = selectSentence();
+    expect(serializeTextAnchor(root, range)).toBeNull();
+  });
+});
+
 describe("text anchors in an article edited after the mark was made", () => {
   const OLD = `
     <h2 id="kayip">Kayıp fonksiyonu</h2>

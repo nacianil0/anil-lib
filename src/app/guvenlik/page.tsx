@@ -29,8 +29,9 @@ export default async function GuvenlikPage() {
       roadmap={loadGuvenlikRoadmap()}
       articles={getGuvenlikDescriptors()}
       basePath={GUVENLIK_BASE_PATH}
-      intro="Yazılım temellerini bildiğini varsayar; her yazı bir riski ya da bir değişiklik kararını mühendislik kararına çevirir ve kararı test ve üretim gözlemiyle sınar. Sıra önemlidir: sonraki yazılar öncekilerin kurduğu güven sınırı, hata yolu ve commit grafiği disiplinini yeniden kullanır."
-      footerNote="Seri gruplar hâlinde yayımlanır; henüz yayımlanmamış başlıklar plandır ve değişebilir. Seri OWASP Foundation'ın, Git projesinin ya da GitHub'ın yayını değildir; onların belgelerini kaynak olarak kullanır ve her yazı dayandığı sürümü ve erişim tarihini kaynakçasında belirtir."
+      intro="Bir güvenlik riskini ya da kod değişikliğini mühendislik kararına çevirir, kararı test ve üretim gözlemiyle sınar. Yazılım temellerini bildiğini varsayar; sırayla okunur."
+      footerNote="Seri gruplar hâlinde yayımlanır; hazırlanan bölümlerin adları değişebilir. OWASP Foundation'ın, Git projesinin ya da GitHub'ın yayını değildir; onların belgelerini kaynak olarak kullanır, her bölüm dayandığı sürümü ve erişim tarihini kaynakçasında belirtir."
+      nextSeries={{ title: "Yapay Zekâ", href: "/seri" }}
     />
   );
 }

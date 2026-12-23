@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import { Minimize2, X, ZoomIn } from "lucide-react";
 import { UI } from "@/lib/content/labels";
 import { lockPageScroll } from "@/lib/reader-layout/scroll-lock";
+import { VIEW_PARAM } from "@/lib/reader/reading-view";
 
 type OpenFigure = {
   svg: SVGSVGElement;
@@ -12,6 +13,20 @@ type OpenFigure = {
   /** Where focus goes back to when the viewer closes. */
   trigger: HTMLElement | null;
 };
+
+/**
+ * On the history entry an open figure adds. The browser's Back, the gesture a phone reader
+ * closes things with, then closes the figure instead of leaving the chapter.
+ */
+const FIGURE_ENTRY = "sekil";
+
+function addFigureEntry() {
+  const { [VIEW_PARAM]: view } = (window.history.state ?? {}) as Record<string, unknown>;
+  window.history.pushState({ [VIEW_PARAM]: view, [FIGURE_ENTRY]: true }, "");
+}
+
+const onFigureEntry = () =>
+  Boolean((window.history.state as Record<string, unknown> | null)?.[FIGURE_ENTRY]);
 
 const FOCUSABLE = 'button:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
@@ -66,6 +81,7 @@ export function FigureViewer({
       const svg = figure.querySelector<SVGSVGElement>(".series-figure-scroll svg");
       if (!svg) return;
       event.preventDefault();
+      addFigureEntry();
       setOpen({
         svg,
         caption: figure.querySelector("figcaption")?.textContent?.trim() ?? "",
@@ -77,16 +93,23 @@ export function FigureViewer({
     return () => root.removeEventListener("click", onClick);
   }, [containerRef, articleId]);
 
+  const trigger = open?.trigger;
+  useEffect(() => {
+    if (!trigger) return;
+    function onPopState() {
+      if (onFigureEntry()) return;
+      setOpen(null);
+      // Without preventScroll a paged column could be scrolled to the trigger.
+      trigger?.focus({ preventScroll: true });
+    }
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, [trigger]);
+
   if (!open) return null;
   return createPortal(
-    <Viewer
-      figure={open}
-      onClose={() => {
-        setOpen(null);
-        // Without preventScroll a paged column could be scrolled to the trigger.
-        open.trigger?.focus({ preventScroll: true });
-      }}
-    />,
+    // Closing takes the figure's own history entry away, and that closes the viewer.
+    <Viewer figure={open} onClose={() => window.history.back()} />,
     document.body,
   );
 }
@@ -187,13 +210,13 @@ function Viewer({ figure, onClose }: { figure: OpenFigure; onClose: () => void }
       className="figure-viewer fixed inset-0 z-[70] flex flex-col bg-bg text-text focus:outline-none"
     >
       <div className="flex shrink-0 items-center gap-2 border-b border-border px-3 py-2 sm:px-5">
-        <p className="min-w-0 flex-1 truncate font-sans text-sm text-text-muted">
+        <p className="line-clamp-2 min-w-0 flex-1 font-sans text-sm leading-snug text-text-muted">
           {figure.caption}
         </p>
         <button
           type="button"
           onClick={() => setZoomed((value) => !value)}
-          className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-border px-2.5 py-1.5 font-sans text-xs text-text-muted transition-colors hover:border-border-strong hover:text-text"
+          className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-md border border-border-strong px-3 font-sans text-sm text-text transition-colors hover:border-accent hover:text-accent"
         >
           {zoomed ? (
             <Minimize2 className="h-4 w-4" aria-hidden="true" />
@@ -208,9 +231,9 @@ function Viewer({ figure, onClose }: { figure: OpenFigure; onClose: () => void }
           onClick={() => onCloseRef.current()}
           aria-label={UI.closeFigure}
           title={UI.closeFigure}
-          className="shrink-0 rounded-md border border-border p-1.5 text-text-muted transition-colors hover:border-border-strong hover:text-text"
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-border-strong text-text transition-colors hover:border-accent hover:text-accent"
         >
-          <X className="h-4 w-4" aria-hidden="true" />
+          <X className="h-5 w-5" aria-hidden="true" />
         </button>
       </div>
       {/* Scrollable by touch, wheel and — once focused — the arrow keys. */}

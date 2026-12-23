@@ -17,7 +17,7 @@
   --text-muted: #5b5f66;
   /* Quietest text that still carries meaning (counts, dates, "coming soon"), so it
      keeps 4.5:1 on the page and on surfaces in every theme (WCAG 1.4.3). */
-  --text-faint: #6b6f76;
+  --text-faint: #65686f;
   --accent: #8a2e43;
   --accent-fill: #8a2e43;
   --accent-soft: #f4e4e7;
@@ -59,7 +59,7 @@
   --border-strong: #3a414a;
   --text: #e9e8e4;
   --text-muted: #a3a8af;
-  --text-faint: #858b93;
+  --text-faint: #888e97;
   --accent: #d98597;
   --accent-fill: #b5435a;
   --accent-soft: #36222a;
@@ -100,8 +100,8 @@
   --border: #d8cbb6;
   --border-strong: #c3b296;
   --text: #2c261e;
-  --text-muted: #6f6251;
-  --text-faint: #786852;
+  --text-muted: #6b5f4e;
+  --text-faint: #6d5e4a;
   --accent: #8b3f2f;
   --accent-fill: #8b3f2f;
   --accent-soft: #ead8cc;
@@ -268,6 +268,12 @@
     break-inside: avoid-column;
   }
 
+  /* A page the reader turns moves with them (the script asks for that by itself); the page
+     a series chapter opens on is simply there. */
+  .reader-shell[data-series][data-reading-mode="paged"] .prose-reader {
+    scroll-behavior: auto;
+  }
+
   .prose-reader > *:first-child {
     margin-top: 0;
   }
@@ -300,6 +306,157 @@
     }
   }
 
+  /* Level, reading time and, on a phone, the chapter's place in the series. */
+  .chapter-header-meta > span:not(:first-child)::before {
+    content: " · ";
+    white-space: pre;
+  }
+
+  /* --------------------------------------------------------------------------
+     A chapter's two views. The server sends both bodies and this picks one by the
+     attribute the head script sets before the first paint, so neither the other
+     view nor a wrong switch is ever drawn. Without a script the full text shows.
+  -------------------------------------------------------------------------- */
+  html:not([data-reading-view="ozet"]) .reader-shell [data-only-view="ozet"],
+  .reader-shell:not([data-ozet="ready"]) [data-only-view="ozet"],
+  html[data-reading-view="ozet"] .reader-shell[data-ozet="ready"] [data-only-view="tam"] {
+    display: none !important;
+  }
+
+  .view-switch {
+    position: relative;
+    display: inline-flex;
+    flex: none;
+    isolation: isolate;
+  }
+
+  html:not([data-reading-view]) .view-switch {
+    display: none;
+  }
+
+  /* Each half is a 44px target; the drawn control sits 4px inside it. */
+  .view-switch::before {
+    content: "";
+    position: absolute;
+    inset: 4px 0;
+    z-index: -1;
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    background-color: var(--surface);
+  }
+
+  .view-switch button {
+    height: 2.75rem;
+    border-radius: 8px;
+    outline-offset: -3px;
+  }
+
+  .view-switch button > span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 2.25rem;
+    min-width: 4rem;
+    padding: 0 0.8rem;
+    border-radius: 8px;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    white-space: nowrap;
+    color: var(--text-muted);
+  }
+
+  .view-switch button:hover > span {
+    color: var(--text);
+  }
+
+  /* The bar under the open view is what tells it apart at 3:1 or more in every theme;
+     the reading list marks its current chapter with the same 2px of accent. */
+  html[data-reading-view="ozet"] .view-switch [data-view="ozet"] > span,
+  html[data-reading-view="tam"] .view-switch [data-view="tam"] > span {
+    background-color: var(--accent-soft);
+    box-shadow: inset 0 -2px 0 var(--accent);
+    color: var(--accent);
+  }
+
+  /* A reader of the summaries who gets the full text is told why, in one line. */
+  .ozet-missing {
+    display: none;
+    font-size: var(--reader-font-size, 1.1875rem);
+    max-width: var(--reader-measure, 68ch);
+    margin: 0 auto 2rem;
+  }
+
+  html[data-reading-view="ozet"] .ozet-missing {
+    display: block;
+  }
+
+  .ozet-missing > span {
+    display: block;
+    border-left: 2px solid var(--accent);
+    padding-left: 0.75rem;
+    font-family: theme("fontFamily.sans");
+    font-size: 0.875rem;
+    line-height: 1.6;
+    color: var(--text-muted);
+  }
+
+  .ozet-end {
+    font-size: var(--reader-font-size, 1.1875rem);
+    max-width: var(--reader-measure, 68ch);
+    margin: 2.25rem auto 0;
+  }
+
+  /* The end of a chapter keeps to the text's own column (see .chapter-header). */
+  .chapter-end {
+    font-size: var(--reader-font-size, 1.1875rem);
+    max-width: var(--reader-measure, 68ch);
+    margin: 3rem auto 0;
+    border-top: 1px solid var(--border);
+    padding-top: 1.25rem;
+    font-family: theme("fontFamily.sans");
+  }
+
+  /* What floats at the bottom edge of the text: the reader's notices and, by touch, the
+     button for a selection. Under the header's panels (z-40), above the paged layout's row
+     of page buttons, and centred on the text rather than on the window. */
+  .reader-float {
+    position: fixed;
+    inset: auto 0 calc(1rem + env(safe-area-inset-bottom)) 0;
+    z-index: 30;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0 0.5rem;
+    pointer-events: none;
+  }
+
+  .reader-float > * {
+    pointer-events: auto;
+  }
+
+  .reader-shell[data-reading-mode="paged"] .reader-float {
+    bottom: 4.5rem;
+  }
+
+  @media (min-width: 1024px) {
+    .reader-shell:has(> aside) .reader-float {
+      left: 19rem;
+    }
+  }
+
+  /* What the Tab key brings into view from above stops under the sticky toolbar, not behind
+     it. A margin on the text's own controls, because a padding on the page would make it
+     scroll whenever the focus lands on the toolbar itself. */
+  .reader-shell[data-series] main :is(a, button, [tabindex]) {
+    scroll-margin-top: calc(var(--toolbar-offset) + 0.75rem);
+  }
+
+  /* The series toolbar spans the reading area, whatever width the text has in it. */
+  .reader-shell .reader-area.reader-bar {
+    max-width: none;
+  }
+
   /* --------------------------------------------------------------------------
      Editorial revision note. It sits above the text on the prose column's own
      measure (the frame carries the reader font size so `ch` resolves the same)
@@ -328,6 +485,34 @@
     flex: none;
     max-width: none;
     margin: 0 0 1rem;
+  }
+
+  /* A control shared with the archive's reader grows to a finger's size in the series'
+     reader on a phone or a tablet; beside a pointer it keeps its own size in both. */
+  @media (max-width: 767px), (pointer: coarse) {
+    .reader-shell[data-series] .touch,
+    .prose-reader figure.series-figure .series-figure-zoom {
+      min-width: 2.75rem;
+      min-height: 2.75rem;
+    }
+
+    .settings-fields .touch {
+      font-size: 0.8125rem;
+    }
+  }
+
+  /* Which choice is on must not hang on a shade too faint to see (WCAG 1.4.11). */
+  .settings-fields [aria-pressed="true"] {
+    box-shadow: 0 0 0 1px var(--text-muted);
+  }
+
+  /* Section titles read as words here, like every other panel of the series reader. */
+  .settings-fields .settings-heading {
+    font-family: theme("fontFamily.sans");
+    font-size: 0.8125rem;
+    letter-spacing: normal;
+    text-transform: none;
+    color: var(--text);
   }
 
   .prose-reader :is(h1, h2, h3, h4) {
@@ -869,5 +1054,27 @@
       scrollbar-width: thin;
       scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
     }
+  }
+}
+
+/* With the system's own high-contrast colours every fill and shadow of ours is gone; what
+   told a state apart by one of them is told by the system's selection colours instead. */
+@media (forced-colors: active) {
+  html[data-reading-view="ozet"] .view-switch [data-view="ozet"] > span,
+  html[data-reading-view="tam"] .view-switch [data-view="tam"] > span {
+    forced-color-adjust: none;
+    background-color: Highlight;
+    color: HighlightText;
+  }
+
+  .settings-fields [aria-pressed="true"] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+
+  .bg-accent-fill {
+    forced-color-adjust: none;
+    background-color: Highlight;
+    color: HighlightText;
   }
 }

@@ -217,7 +217,11 @@ function checkSeriesOzetleri(context, articles) {
   for (const entry of ordered) {
     const result = checkOzet(context, entry);
     if (result.missing) {
-      missing.push({ slug: entry.slug, message: result.problems[0] });
+      missing.push({
+        slug: entry.slug,
+        readingOrder: entry.readingOrder,
+        message: result.problems[0],
+      });
       continue;
     }
     for (const message of result.problems) problems.push({ slug: entry.slug, message });
@@ -241,11 +245,14 @@ function checkSeriesOzetleri(context, articles) {
   });
 
   // Terim defteri: açıklamadan kullanılan her terim daha önceki bir özette açıklanmış olmalı.
+  // Önceki yazılardan birinin özeti henüz yoksa terim orada açıklanabilir: hata değil, bekleyen iş.
   const explainedIn = new Map();
+  const awaited = [];
+  const firstGap = Math.min(...missing.map(({ readingOrder }) => readingOrder));
   for (const { entry, ozet } of checked) {
     for (const term of ozet.reliesOn) {
       if (!explainedIn.has(term)) {
-        problems.push({
+        (firstGap < entry.readingOrder ? awaited : problems).push({
           slug: entry.slug,
           message: `"${term}" daha önceki bir özette açıklanmamış; burada açıkla ya da ilk açıklandığı özeti düzelt`,
         });
@@ -265,7 +272,7 @@ function checkSeriesOzetleri(context, articles) {
       }
     }
   }
-  return { problems, warnings, missing, checked, explainedIn };
+  return { problems, warnings, missing, awaited, checked, explainedIn };
 }
 
 module.exports = { checkOzet, checkSeriesOzetleri, readArticle, readOzet };

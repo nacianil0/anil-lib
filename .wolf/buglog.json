@@ -17543,6 +17543,54 @@
       "related_bugs": [],
       "occurrences": 1,
       "last_seen": "2026-12-23T10:45:56.000Z"
+    },
+    {
+      "id": "bug-1059",
+      "timestamp": "2026-12-23T18:57:20.000Z",
+      "error_message": "İçindekiler paneli açılınca sayfa ~230 px kayıyor, yanlış bölüm işaretli görünüyor",
+      "file": "src/components/reader/reader-tools.tsx",
+      "root_cause": "Etkin başlık `scrollIntoView` ile ortalanıyordu; tarayıcı paneli saran sayfayı da kaydırıyordu",
+      "fix": "Panelin kendi `scrollTop`'u hesaplanıp ayarlanıyor; `reader-controls.spec.ts` panel açılırken sayfanın kıpırdamadığını sınıyor",
+      "tags": [
+        "reader",
+        "scroll",
+        "panel"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-12-23T18:57:20.000Z"
+    },
+    {
+      "id": "bug-1060",
+      "timestamp": "2026-12-23T18:57:20.000Z",
+      "error_message": "320 px genişlikte okurun kendi harf aralığıyla araç çubuğu 31 px taşıyor (WCAG 1.4.12)",
+      "file": "src/components/reader/series-toolbar.tsx",
+      "root_cause": "Tek satıra sabitlenmiş esnek kutu; sözcükler büyüyünce sığmıyor",
+      "fix": "`flex-wrap`: yalnız sığmadığında ikinci satıra kırılır",
+      "tags": [
+        "reader",
+        "wcag",
+        "overflow"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-12-23T18:57:20.000Z"
+    },
+    {
+      "id": "bug-1061",
+      "timestamp": "2026-12-23T18:57:20.000Z",
+      "error_message": "Eşitlemeden dönen kaydın saati saniyeye yuvarlanıyor (…10.243Z → …10.000Z)",
+      "file": "src/lib/reader-data/server/sync-service.ts",
+      "root_cause": "Neon sürücüsü `timestamptz`yi `Date` verebiliyor; `new Date(String(date))` milisaniyeyi atıyor. Aynı saniyede iki cihaz yazınca hangisinin sonra olduğu yanlış anlaşılabilirdi",
+      "fix": "`instantFromRow`: `Date` ise doğrudan, metinse ayrıştırarak; birim testi iki biçimi de sınıyor",
+      "tags": [
+        "sync",
+        "timestamp",
+        "neon"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-12-23T18:57:20.000Z"
     }
   ]
 }

@@ -11,7 +11,7 @@ const MARK = "data-scroll-region";
  * A code block or a table wider than the reading column scrolls inside itself. A
  * pointer or a finger can do that; a keyboard can only scroll what holds focus, and
  * not every browser makes a scroll container focusable on its own (WCAG 2.1.1). So
- * while a block actually overflows it becomes a named, focusable region — the arrow
+ * while a block actually overflows it becomes named and focusable — the arrow
  * keys then move it, and the paged reader leaves those keys to it — and once it fits
  * again (a smaller text size, a wider window) it is plain text and leaves the tab
  * order. Attributes only: the text, and every offset measured against it, is
@@ -20,9 +20,12 @@ const MARK = "data-scroll-region";
 export function ScrollRegions({
   containerRef,
   layoutVersion,
+  role = "region",
 }: {
   containerRef: RefObject<HTMLElement | null>;
   layoutVersion: number;
+  /** "group" names the block without making it a landmark: a chapter can have a dozen. */
+  role?: "group" | "region";
 }) {
   useEffect(() => {
     const root = containerRef.current;
@@ -37,7 +40,7 @@ export function ScrollRegions({
         if (overflows && !marked) {
           element.setAttribute(MARK, "");
           element.setAttribute("tabindex", "0");
-          element.setAttribute("role", "region");
+          element.setAttribute("role", role);
           element.setAttribute(
             "aria-label",
             element.matches("pre") ? "Kod örneği, yana kaydırılır" : "Tablo, yana kaydırılır",
@@ -64,7 +67,7 @@ export function ScrollRegions({
       window.removeEventListener("resize", schedule);
       if (frame) window.cancelAnimationFrame(frame);
     };
-  }, [containerRef, layoutVersion]);
+  }, [containerRef, layoutVersion, role]);
 
   return null;
 }

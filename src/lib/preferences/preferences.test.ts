@@ -218,3 +218,20 @@ describe("storage and migration", () => {
     window.localStorage.setItem = setItem;
   });
 });
+
+describe("reading view", () => {
+  it("stays unset until the reader chooses one", () => {
+    expect(readPreferences().readingView).toBeUndefined();
+    expect(parsePreferences(JSON.stringify(DEFAULT_PREFERENCES)).readingView).toBeUndefined();
+  });
+
+  it("is read back as chosen", () => {
+    writePreferences({ ...DEFAULT_PREFERENCES, readingView: "ozet" });
+    expect(readPreferences().readingView).toBe("ozet");
+  });
+
+  it("does not cost the reader their other settings when it is not one this version knows", () => {
+    const payload = JSON.stringify({ ...DEFAULT_PREFERENCES, theme: "dark", readingView: "resim" });
+    expect(parsePreferences(payload)).toEqual({ ...DEFAULT_PREFERENCES, theme: "dark" });
+  });
+});

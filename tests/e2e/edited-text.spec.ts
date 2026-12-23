@@ -147,7 +147,9 @@ test("a link to a mark whose sentence is gone explains itself and keeps the quot
       .evaluate((el) => el.scrollWidth <= el.clientWidth + 1),
   ).toBe(true);
 
-  await page.getByRole("button", { name: "İşaretler" }).click();
+  // On a phone the marks are one step inside the reader's menu.
+  await page.getByRole("button", { name: "Menü" }).click();
+  await page.getByRole("button", { name: /^İşaretler/ }).click();
   const panel = page.getByRole("dialog", { name: "İşaretler" });
   await expect(panel.getByText(REMOVED)).toBeVisible();
   await expect(panel.getByText("Metin değişti, yeri bulunamadı")).toBeVisible();

@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 import { UI } from "@/lib/content/labels";
 import type { ArticleDescriptor } from "@/lib/content/types";
 import type { PhaseOutline } from "@/lib/content/series-progress";
+import type { ReadingView } from "@/lib/reader-data/reading-unit";
 import { navLink } from "@/components/ui/classes";
 import { LockButton } from "./lock-button";
 import { ReadingList } from "./reading-list";
@@ -22,6 +23,7 @@ type Props = {
   /** What `homeHref` is: the series' roadmap, or the archive's index. */
   homeLabel?: string;
   phases?: PhaseOutline[];
+  view?: ReadingView;
 };
 
 export function ReaderSidebar({
@@ -33,9 +35,9 @@ export function ReaderSidebar({
   homeHref = "/",
   homeLabel = UI.roadmap,
   phases,
+  view,
 }: Props) {
   const scrollRef = useRef<HTMLDivElement>(null);
-  const articleIds = articles.map((article) => article.articleId);
 
   useEffect(() => {
     const container = scrollRef.current;
@@ -70,7 +72,7 @@ export function ReaderSidebar({
         </p>
       </div>
       <div className="shrink-0">
-        <ProgressMeter articleIds={articleIds} />
+        <ProgressMeter articles={articles} view={view} />
       </div>
       <div ref={scrollRef} className="reading-rail-scroll min-h-0 flex-1 overflow-y-auto pb-4 pt-1">
         <ReadingList
@@ -79,6 +81,7 @@ export function ReaderSidebar({
           idPrefix="desktop"
           basePath={basePath}
           phases={phases}
+          view={view}
         />
       </div>
       <div className="flex h-12 shrink-0 items-center justify-between gap-2 border-t border-border pl-[10px] pr-2">

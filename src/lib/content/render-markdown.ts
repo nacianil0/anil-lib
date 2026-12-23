@@ -8,6 +8,7 @@ import rehypeSlug from "rehype-slug";
 import rehypeReact from "rehype-react";
 import { mdxComponents } from "@/components/reader/markdown-components";
 import { rehypeInlineSvg } from "./rehype-inline-svg";
+import { rehypeReferences } from "./rehype-references";
 
 /**
  * Markdown → React for a series chapter and for its teaching summary. The check that
@@ -24,6 +25,7 @@ export async function renderMarkdown(body: string, assetsDir?: string): Promise<
     .use(remarkGfm)
     .use(remarkRehype)
     .use(rehypeSlug)
+    .use(rehypeReferences)
     .use(diagrams)
     .use(rehypeReact, { Fragment, jsx, jsxs, components: mdxComponents })
     .process(body);

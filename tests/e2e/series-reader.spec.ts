@@ -132,12 +132,15 @@ test.describe("series reader", () => {
   });
 
   test("keeps the chapter number whole in a phone toolbar", async ({ page }) => {
-    await page.setViewportSize({ width: 375, height: 812 });
     await page.goto(ILLUSTRATED[0]);
-    const label = page.locator("header .reader-area p.truncate");
-    await expect(label).toBeVisible();
-    const clipped = await label.evaluate((element) => element.scrollWidth > element.clientWidth);
-    expect(clipped).toBe(false);
+    for (const width of [320, 375]) {
+      await page.setViewportSize({ width, height: 812 });
+      // The number is the button that opens the list it counts in.
+      const label = page.locator("header .reader-area").getByRole("button", { name: /^Bölüm \d+/ });
+      await expect(label).toHaveText(/^Bölüm \d+$/);
+      const clipped = await label.evaluate((element) => element.scrollWidth > element.clientWidth);
+      expect(clipped, `${width}px`).toBe(false);
+    }
   });
 
   test("opens a diagram full-screen and returns focus to it", async ({ page }) => {
@@ -208,13 +211,14 @@ test.describe("series reader", () => {
     // A finished chapter has nothing to return to; the page leads with what follows.
     await expect(hero.getByText("Sıradaki bölüm")).toBeVisible();
     await expect(hero.getByRole("heading", { level: 1 })).toHaveText(second.title);
-    await expect(hero.getByRole("link", { name: "Okumaya başla" })).toHaveAttribute(
+    await expect(hero.getByRole("link", { name: "Kaldığın yerden devam et" })).toHaveAttribute(
       "href",
       `/seri/${second.slug}`,
     );
-    // The series row says the same, with the phase it sits in.
-    await expect(page.getByRole("link", { name: new RegExp(second.title) }).first()).toBeVisible();
-    await expect(page.getByText(/Faz 1 \/ \d+/).first()).toBeVisible();
+    // Said once: the series row below counts, and does not repeat the chapter.
+    const shelf = page.getByRole("region", { name: "Seriler" });
+    await expect(shelf.getByText(/^1 \/ \d+ bölüm tamamlandı$/)).toBeVisible();
+    await expect(shelf.getByText(second.title)).toHaveCount(0);
   });
 
   test("keeps the sepia theme free of a page-wide filter", async ({ page }) => {

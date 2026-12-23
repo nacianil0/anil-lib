@@ -1,8 +1,9 @@
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { DEFAULT_PREFERENCES } from "@/lib/preferences/schema";
 import { PREFERENCES_STORAGE_KEY } from "@/lib/reader/version";
 import { ReaderPreferencesProvider } from "@/lib/preferences/use-reader-preferences";
-import { ReadingSettings } from "./reading-settings";
+import { ReadingSettings, ReadingSettingsFields } from "./reading-settings";
 
 describe("ReadingSettings", () => {
   afterEach(cleanup);
@@ -255,5 +256,128 @@ describe("ReadingSettings", () => {
       theme: "system",
       focusMode: false,
     });
+  });
+});
+
+describe("ReadingSettingsFields in a series reader", () => {
+  afterEach(cleanup);
+  beforeEach(() => {
+    window.localStorage.clear();
+    Object.defineProperty(window, "matchMedia", {
+      configurable: true,
+      value: () => ({
+        matches: false,
+        addEventListener: () => undefined,
+        removeEventListener: () => undefined,
+      }),
+    });
+  });
+
+  it("leaves out on a phone what would change nothing there", () => {
+    render(
+      <ReaderPreferencesProvider>
+        <ReadingSettingsFields isSeries isPagedAvailable={false} widths={["standard"]} />
+      </ReaderPreferencesProvider>,
+    );
+    expect(screen.queryByRole("group", { name: "Okuma düzeni" })).toBeNull();
+    expect(screen.queryByRole("group", { name: "Okuma alanı" })).toBeNull();
+    expect(screen.queryByRole("switch", { name: "Odak modu" })).toBeNull();
+    expect(screen.getByRole("button", { name: "Metni büyüt" })).toBeInTheDocument();
+    expect(screen.getByRole("switch", { name: "Satır kılavuzu" })).toBeInTheDocument();
+  });
+
+  it("offers only the widths that differ here, and shows a wider choice as the widest", () => {
+    window.localStorage.setItem(
+      PREFERENCES_STORAGE_KEY,
+      JSON.stringify({ ...DEFAULT_PREFERENCES, measure: "full" }),
+    );
+    render(
+      <ReaderPreferencesProvider>
+        <ReadingSettingsFields isSeries isPagedAvailable widths={["standard", "wide"]} />
+      </ReaderPreferencesProvider>,
+    );
+    const widths = within(screen.getByRole("group", { name: "Okuma alanı" }));
+    expect(widths.getAllByRole("button").map((button) => button.textContent)).toEqual([
+      "Standart",
+      "Geniş",
+    ]);
+    expect(widths.getByRole("button", { name: "Geniş" })).toHaveAttribute("aria-pressed", "true");
+  });
+
+  it("says the text size aloud and keeps the focus on the button at either end", () => {
+    render(
+      <ReaderPreferencesProvider>
+        <ReadingSettingsFields isSeries isPagedAvailable />
+      </ReaderPreferencesProvider>,
+    );
+    const bigger = screen.getByRole("button", { name: "Metni büyüt" });
+    const said = () => screen.getAllByRole("status")[0];
+    fireEvent.click(bigger);
+    expect(said()).toHaveTextContent("110%");
+    fireEvent.click(bigger);
+    fireEvent.click(bigger);
+    expect(said()).toHaveTextContent("135%");
+    expect(bigger).toBeEnabled();
+    expect(bigger).toHaveAttribute("aria-disabled", "true");
+    fireEvent.click(bigger);
+    expect(said()).toHaveTextContent("135%");
+  });
+
+  it("goes back to the defaults in one press, and undoes that in one more", () => {
+    render(
+      <ReaderPreferencesProvider>
+        <ReadingSettingsFields isSeries isPagedAvailable />
+      </ReaderPreferencesProvider>,
+    );
+    const press = (name: string) => fireEvent.click(screen.getByRole("button", { name }));
+    const size = () => document.documentElement.style.getPropertyValue("--reader-font-size");
+    expect(screen.queryByRole("button", { name: "Varsayılana dön" })).toBeNull();
+    const standard = size();
+    press("Metni büyüt");
+    const larger = size();
+    expect(larger).not.toBe(standard);
+    press("Varsayılana dön");
+    expect(size()).toBe(standard);
+    expect(screen.getByText("Varsayılana dönüldü")).toBeVisible();
+    expect(screen.getByRole("button", { name: "Geri al" })).toHaveFocus();
+    press("Geri al");
+    expect(size()).toBe(larger);
+    expect(screen.getByRole("button", { name: "Varsayılana dön" })).toHaveFocus();
+  });
+
+  it("offers hyphenation only in a browser that hyphenates Turkish", () => {
+    const rows = vi.spyOn(HTMLElement.prototype, "offsetHeight", "get");
+    const panel = () => {
+      cleanup();
+      render(
+        <ReaderPreferencesProvider>
+          <ReadingSettingsFields isSeries isPagedAvailable />
+        </ReaderPreferencesProvider>,
+      );
+      fireEvent.click(screen.getByRole("button", { name: /İnce ayarlar/ }));
+      return screen.queryByRole("group", { name: "Heceleme" });
+    };
+    rows.mockReturnValue(20);
+    expect(panel()).toBeNull();
+    rows.mockImplementation(function (this: HTMLElement) {
+      return this.style.hyphens === "auto" ? 40 : 20;
+    });
+    expect(panel()).not.toBeNull();
+    rows.mockRestore();
+  });
+
+  it("names the themes instead of drawing them", () => {
+    render(
+      <ReaderPreferencesProvider>
+        <ReadingSettingsFields isSeries isPagedAvailable />
+      </ReaderPreferencesProvider>,
+    );
+    const themes = within(screen.getByRole("group", { name: "Tema" }));
+    expect(themes.getAllByRole("button").map((button) => button.textContent)).toEqual([
+      "Açık",
+      "Sepya",
+      "Koyu",
+      "Sistem",
+    ]);
   });
 });

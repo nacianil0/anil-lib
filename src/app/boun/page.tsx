@@ -22,15 +22,17 @@ export const metadata: Metadata = {
 
 export default async function BounPage() {
   const user = await requireCollectionAccess("boun", "/boun");
+  const articles = getBounDescriptors();
   return (
     <SeriesLanding
       seriesId="boun"
       workspaceId={user.workspaceId}
       roadmap={loadBounRoadmap()}
-      articles={getBounDescriptors()}
+      articles={articles}
       basePath={BOUN_BASE_PATH}
-      intro="Lisans bilgini unuttuğunu varsayar; her makale bir öncekinin üzerine biner ve kavramı yüksek sesle anlatabilecek düzeye taşır. Sıra önemlidir: en iyi sonucu baştan sona okuyarak alırsın."
-      footerNote="Seri kırk bir makaleyle tamamlandı; bundan sonrası düzeltme ve güncellemedir. Resmî mülakat bilgisi değişebilir; karar vermeden önce bölümün güncel sayfasını kontrol et."
+      intro="Lisans bilgini unuttuğunu varsayar, her bölüm bir öncekinin üzerine kurulur ve kavramı yüksek sesle anlatabileceğin düzeye taşır. En iyi sonucu sırayla okuyarak alırsın."
+      footerNote={`${articles.length} bölümün hepsi yayımlandı; bundan sonrası düzeltme. Resmî sınav bilgisi değişebilir; karar vermeden önce bölümün güncel sayfasını kontrol et.`}
+      nextSeries={{ title: "Yapay Zekâ", href: "/seri" }}
     />
   );
 }

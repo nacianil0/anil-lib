@@ -111,6 +111,7 @@ export default async function SeriesArticlePage({ params }: { params: Promise<{ 
         homeHref={SERIES_BASE_PATH}
         phases={outlinePhases(loadSeriesRoadmap())}
         isSeries
+        ozet={rendered.ozet}
       >
         {rendered.content}
       </ReaderShell>

@@ -14,12 +14,11 @@ const hoisted = vi.hoisted(() => {
 vi.mock("@/lib/db/client", () => ({
   getDatabaseUrl: () => "postgres://fake",
   getDatabaseClient: () =>
-    ({ query: hoisted.queryMock } as unknown as NeonQueryFunction<false, false>),
+    ({ query: hoisted.queryMock }) as unknown as NeonQueryFunction<false, false>,
 }));
 
-const { getUserStatsDetail, getUserStatsOverview, OwnerOnlyError, seriesScopes } = await import(
-  "./user-stats"
-);
+const { getUserStatsDetail, getUserStatsOverview, OwnerOnlyError, seriesScopes } =
+  await import("./user-stats");
 
 // Real published ids, so scope filtering is exercised against the actual catalogs.
 const scopes = seriesScopes();
@@ -46,6 +45,13 @@ const USER_ROWS = [
 ];
 
 const PROGRESS_ROWS = [
+  {
+    workspace_id: READER_ID,
+    article_id: `${BOUN_ARTICLE}~ozet`,
+    completed: true,
+    scroll_ratio: 1,
+    server_updated_at: "2026-09-01T09:45:00.000Z",
+  },
   {
     workspace_id: "owner",
     article_id: AI_ARTICLE,
@@ -197,6 +203,8 @@ describe("getUserStatsDetail", () => {
       articleId: BOUN_ARTICLE,
       completed: false,
       percent: 50,
+      // Its summary is a record of its own: finished there, half read here.
+      ozet: { completed: true, percent: 100 },
     });
     // The third series has no reading for this account: listed, not invented.
     expect(result.detail.articles[2].rows.every((row) => !row.completed && row.percent === 0)).toBe(

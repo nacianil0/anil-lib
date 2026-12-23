@@ -62,6 +62,11 @@ export default async function UserDetailPage({ params }: { params: Promise<{ use
             <dt className="text-2xs text-text-faint">Tamamlanan</dt>
             <dd className="mt-1 text-lg font-semibold tabular-nums">
               {stats.completedTotal}/{stats.articleTotal}
+              {stats.completedOzetTotal > 0 && (
+                <span className="ml-2 text-sm font-medium text-text-muted">
+                  {stats.completedOzetTotal} özet
+                </span>
+              )}
             </dd>
           </div>
           <div>
@@ -93,6 +98,7 @@ export default async function UserDetailPage({ params }: { params: Promise<{ use
                   <span className="ml-2 text-text-muted">%{stats.currentArticle.percent}</span>
                   <span className="mt-0.5 block font-sans text-2xs text-text-faint">
                     {stats.currentArticle.seriesTitle}
+                    {stats.currentArticle.view === "ozet" && " · Özet"}
                   </span>
                 </>
               ) : (
@@ -141,6 +147,11 @@ export default async function UserDetailPage({ params }: { params: Promise<{ use
                       </span>
                     </span>
                     <span className="flex items-center gap-2 font-sans text-2xs tabular-nums">
+                      {row.ozet && (
+                        <span className="text-text-muted">
+                          {row.ozet.completed ? "özet okundu" : `özet %${row.ozet.percent}`} ·
+                        </span>
+                      )}
                       {row.completed ? (
                         <>
                           <Check

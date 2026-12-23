@@ -18,6 +18,7 @@ export const HYPHENATIONS = ["off", "auto"] as const;
 export const READING_MODES = ["flow", "paged"] as const;
 export const LETTER_SPACINGS = ["tight", "normal", "relaxed"] as const;
 export const FONT_WEIGHTS = ["light", "regular", "medium"] as const;
+export const READING_VIEWS = ["tam", "ozet"] as const;
 
 export const preferencesSchema = z.object({
   version: z.literal(1),
@@ -42,6 +43,12 @@ export const preferencesSchema = z.object({
    * Stored under `coloredLines` before the redesign; see storage.ts.
    */
   lineGuide: z.boolean().default(false),
+  /**
+   * Whether chapters open in their teaching summary or in full. Absent until the reader
+   * picks one, and a value this version does not know counts as absent: it must not cost
+   * the reader the rest of their settings.
+   */
+  readingView: z.enum(READING_VIEWS).optional().catch(undefined),
 });
 
 export type ReaderPreferences = z.infer<typeof preferencesSchema>;
