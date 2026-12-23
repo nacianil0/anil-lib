@@ -23,7 +23,7 @@ function article(n: number, overrides: Record<string, unknown> = {}) {
     category: "foundations",
     level: "beginner",
     readingOrder: n,
-    summary: "Özet",
+    summary: "Kısa tanıtım",
     tags: [],
     contentHash: hash(String(n % 10)),
     path: `content/articles/foundations/makale-${n}.md`,

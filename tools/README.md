@@ -16,10 +16,14 @@ tools/
   publish/
     04-Publish-And-Zip.cmd -> production build + paket + zip
   series/
-    check-series-content.cjs -> seri makaleleri icin sozlesme denetimi (--series=ai|boun|guvenlik)
+    check-series-content.cjs -> seri makaleleri icin butunluk denetimi (--series=ai|boun|guvenlik)
+    check-series-ozet.cjs    -> ogretici ozet denetimi: var, kendine ait, ozgun, guncel
     check-series-svg.cjs     -> seri diyagramlari icin sozlesme denetimi (asset klasoru argumani)
-    sync-series-hashes.cjs   -> content_hash dogrulama; --write ile frontmatter+katalog guncelleme
+    sync-series-hashes.cjs   -> content_hash ve kisa tanitim dogrulama; --write ile guncelleme
+    ozet-onayla.cjs          -> yeniden okunan ozeti adiyla onaylama (--write)
+    ozet-durum.cjs           -> docs/seri-ortak/DURUM.md kaydini dosyalarla uzlastirma
     entegre-batch.cjs        -> yeni batch makalelerini katalog+roadmap'e entegre etme (--write)
+    ortak.cjs, ozet.cjs      -> araclarin paylastigi kurallar (dogrudan calistirilmaz)
   lib/
     Common.psm1            -> ortak yardimcilar (kok cozumu, pnpm, port, guvenli silme)
     Start-Dev.ps1
@@ -116,59 +120,49 @@ yasak, cunku diyagramlar acik/koyu/sepya uc temada da okunakli olmali),
 en az 13 ve metinler `viewBox` disina tasmamali. Sorun bulursa sifirdan farkli
 exit code doner. Baska bir klasoru denetlemek icin yol argumani verilebilir.
 
-Diger seri araclari: `check-series-content.cjs` makale yapisini (bolumler, kelime
-sayisi, sekil sozdizimi, geri cagirma kutulari) denetler;
-`sync-series-hashes.cjs` govde SHA-256'sinin frontmatter ve katalogla esitligini
-dogrular (`--write` ikisini gunceller); `entegre-batch.cjs` katalogda olmayan
-yeni makaleleri frontmatter'dan katalog+roadmap'e entegre eder (varsayilan kuru
-calisma, `--write` yazar). Uretim akisi: `docs/seri/HANDOFF.md`.
+Diger seri araclari: `check-series-content.cjs` makalenin butunlugunu (H2 ile
+baslama, kaynakca, sekil sozdizimi ve gondermesi, yasak kaliplar) denetler;
+kelime ve kutu saymaz. `check-series-ozet.cjs` her yazinin tek, kendine ait,
+ozgun ve guncel bir ogretici ozeti oldugunu denetler. `sync-series-hashes.cjs`
+govde SHA-256'sinin ve kisa tanitimin (`summary`) frontmatter ile katalogda ayni
+oldugunu dogrular (`--write` gunceller). `entegre-batch.cjs` katalogda olmayan
+yeni makaleleri frontmatter'dan katalog+roadmap'e entegre eder; ozeti gecerli
+olmayan yazi yayina girmez (varsayilan kuru calisma, `--write` yazar).
 
-### Iki seri, ayni araclar
+### Uc seri, ayni araclar
 
-Ucu de `--series=<ai|boun>` bayragini kabul eder; varsayilan `ai`
-("Sifirdan Yuze: Yapay Zeka", `content/series/`). `boun` degeri
-"Mulakat Aynasi: Bogazici CmpE" serisini (`content/series-boun/`) hedefler ve
-`check-series-content.cjs` icin kural profilini de degistirir: kelime araligi
-1.800-3.200 ve geri cagirma kutusu etiketi "Sesli anlat"
-(AI serisinde 2.000-3.500 ve "Kendini yokla").
+`check-series-svg.cjs` disindakiler `--series=<ai|boun|guvenlik>` bayragini kabul
+eder; varsayilan `ai`. Seri klasorleri `ortak.cjs` icindeki `SERIES_DIRS`
+listesindedir, yeni seri oraya bir satir ekler. `check-series-svg.cjs` bayrak
+degil, dogrudan klasor yolu alir. `--kok=<yol>` depo kokunu degistirir; testler
+ve deneme icerigi icindir.
 
-`check-series-svg.cjs` bayrak degil, dogrudan klasor yolu alir.
+| Seri | Klasor | Uretim akisi |
+| --- | --- | --- |
+| Sifirdan Yuze: Yapay Zeka (`ai`) | `content/series/` | `docs/seri/` |
+| Mulakat Aynasi: Bogazici CmpE (`boun`) | `content/series-boun/` | `docs/seri-boun/` |
+| Guven Siniri (`guvenlik`) | `content/series-guvenlik/` | `docs/seri-guvenlik/` |
 
-Bir serinin ilk uretim run'inda katalog henuz yoktur; bu durumda
-`sync-series-hashes.cjs` makale klasorunu gezip yalnizca frontmatter hash'lerini
-duzeltir, `entegre-batch.cjs` ise bos bir katalogdan baslayarak
-`catalog.json` dosyasini uretir.
-
-BOUN icin tipik sira:
+Var olan bir yaziyi duzelttikten sonra sira:
 
 ```
+node tools/series/sync-series-hashes.cjs --series=boun --write
 node tools/series/check-series-content.cjs --series=boun
 node tools/series/check-series-svg.cjs content/series-boun/assets
-node tools/series/sync-series-hashes.cjs --series=boun --write
-node tools/series/entegre-batch.cjs --series=boun --write
-node tools/series/sync-series-hashes.cjs --series=boun
+node tools/series/ozet-onayla.cjs --series=boun <slug> --write
+node tools/series/check-series-ozet.cjs --series=boun
 ```
 
-Uretim akisi: `docs/seri-boun/HANDOFF.md`.
+`sync-series-hashes.cjs` ozet dosyasina yazmaz ve eskimis ozeti guncel saymaz;
+"ozet yeniden okunmali" der. Onay, ozeti yeni metinle birlikte okuyan kisinin
+isidir ve yazi adiyla verilir. Iki metnin nasil yazildigi:
+`docs/seri-ortak/STANDART.md`.
 
-### Ucuncu seri: Guven Siniri (`guvenlik`)
-
-`--series=guvenlik` "Guven Siniri: Guvenli Yazilim Muhendisligi" serisini
-(`content/series-guvenlik/`) hedefler. `check-series-content.cjs` profili: duzyazi
-2.000-3.600 kelime ve cizgili kod bloklari hem kelime sayimina hem baslik
-denetimine girmez; kontrol kutusu "Teshis et"; her yazida "## Karar karti"
-bolumu "### Sirada ne var"dan once durur; mutlak guvenlik dili ("tamamen
-guvenli", "%100 guvenli", "hacklenemez") reddedilir. Sira BOUN ile aynidir:
-
-```
-node tools/series/check-series-content.cjs --series=guvenlik
-node tools/series/check-series-svg.cjs content/series-guvenlik/assets
-node tools/series/sync-series-hashes.cjs --series=guvenlik --write
-node tools/series/entegre-batch.cjs --series=guvenlik --write
-node tools/series/sync-series-hashes.cjs --series=guvenlik
-```
-
-Uretim akisi: `docs/seri-guvenlik/TRIGGER.md` ve `HANDOFF.md` (ritim `BATCH=2+1`).
+Yeni yazida sira ayni, sona `entegre-batch.cjs --series=<seri> --write` gelir.
+Bir serinin ilk uretim calismasinda katalog henuz yoktur; bu durumda
+`sync-series-hashes.cjs` makale klasorunu gezip yalnizca frontmatter hash'lerini
+duzeltir, `entegre-batch.cjs` ise bos bir katalogdan baslayarak `catalog.json`
+dosyasini uretir.
 
 ## Notlar
 

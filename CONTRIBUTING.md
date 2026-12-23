@@ -29,12 +29,22 @@ No environment variables are needed for most work; see `.env.example` for the re
 
 ## Content changes
 
-Articles follow their series contract (`docs/seri*/SOZLESME.md`). For any change to an article:
+How an article and its teaching summary (öğretici özet) are written is in the
+[shared standard](docs/seri-ortak/STANDART.md) (Turkish); each series contract
+(`docs/seri*/SOZLESME.md`) adds what is specific to that series. For any change to an article:
 
 ```bash
 node tools/series/sync-series-hashes.cjs --series=<ai|boun|guvenlik> --write
 node tools/series/check-series-content.cjs --series=<ai|boun|guvenlik>
 node tools/series/check-series-svg.cjs content/<series-dir>/assets
+```
+
+A changed article makes its teaching summary out of date. Read the summary again against the new
+text, correct it where it no longer matches, then approve it by name:
+
+```bash
+node tools/series/ozet-onayla.cjs --series=<ai|boun|guvenlik> <slug> --write
+node tools/series/check-series-ozet.cjs --series=<ai|boun|guvenlik>
 ```
 
 A factual correction needs the source that supports it (link, and page or table where it helps).

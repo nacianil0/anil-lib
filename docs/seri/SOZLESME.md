@@ -6,7 +6,10 @@
 > **zorundadır**. Sözleşme ancak kullanıcının açık talebiyle değiştirilebilir; değişiklik
 > yapılırsa sonuna tarihli bir değişiklik notu eklenir ve mevcut makalelerle çelişki oluşturulmaz.
 
-Sürüm: 2.2 · Oluşturma: 2026-08-25 · Son revizyon: 2026-09-25 · Kapsam: serinin bütün yaşam döngüsü
+Sürüm: 2.3 · Oluşturma: 2026-08-25 · Son revizyon: 2026-12-23 · Kapsam: serinin bütün yaşam döngüsü
+
+**Tam metin ve öğretici özet nasıl yazılır:** [ortak standart](../seri-ortak/STANDART.md). Bu dosya
+yalnız bu seriye özgü kuralları taşır; ikisi çelişirse ortak standart geçerlidir.
 
 ---
 
@@ -15,10 +18,11 @@ Sürüm: 2.2 · Oluşturma: 2026-08-25 · Son revizyon: 2026-09-25 · Kapsam: se
 - Seri adı: **Sıfırdan Yüze: Yapay Zekâ**. "Sıfırdan Yüze" bir marka adıdır, makale sayısı
   taahhüdü değildir; serinin uzunluğu yol haritasındaki bilgi grafından doğar.
 - Rota: `/seri` (giriş + yol haritası), `/seri/[slug]` (okuyucu).
-- İçerik: `content/series/articles/<kategori>/<slug>.md` · Katalog: `content/series/catalog.json` ·
+- İçerik: `content/series/articles/<kategori>/<slug>.md` · Öğretici özet:
+  `content/series/ozetler/<slug>.md` · Katalog: `content/series/catalog.json` ·
   Diyagram: `content/series/assets/<slug>/*.svg` · UI yol haritası: `content/series/roadmap.json`.
 - Frontmatter ve katalog şeması mevcut kütüphaneyle aynı şekildedir (article_id `article_<uuid>`,
-  kebab-case slug, kategori, level, reading_order, summary, tags, content_hash `sha256:<hex>`
+  kebab-case slug, kategori, level, reading_order, summary = kısa tanıtım, tags, content_hash `sha256:<hex>`
   = makale gövdesinin (frontmatter sonrası, satır sonları LF'ye normalleştirilmiş, trim edilmiş)
   UTF-8 SHA-256'sı, classification_version 1, classification_batch). İsteğe bağlı iki alan daha
   vardır: `revised_at` + `revision_note` — yalnızca §12'deki editoryal revizyonda, birlikte yazılır.
@@ -38,10 +42,12 @@ Sürüm: 2.2 · Oluşturma: 2026-08-25 · Son revizyon: 2026-09-25 · Kapsam: se
 - Yayın öncesi her batch için zorunlu kapılar: `corepack pnpm typecheck`, `corepack pnpm test`,
   `corepack pnpm build` + dev server'da gerçek render (mobil/desktop; light/dark/sepia temalar;
   konsol hatasız). `catalog.json` ↔ frontmatter alanları birebir eşleşmek zorundadır (build doğrular).
-  İçerik denetleyicileri: `node tools/series/check-series-content.cjs` (yapı, kelime bandı, şekil,
-  kutu, kalıp yasağı, ondalık eki, okura sızan üretim dili; `--warnings` alt metin uyarılarını
-  listeler), `node tools/series/check-series-svg.cjs` (renk, boyut, taşma, alt kenar payı),
-  `node tools/series/sync-series-hashes.cjs` (hash + revizyon alanlarının katalog senkronu).
+  İçerik denetleyicileri: `node tools/series/check-series-content.cjs` (yapı, şekil, kalıp yasağı,
+  ondalık eki, okura sızan üretim dili; `--warnings` alt metin uyarılarını listeler),
+  `node tools/series/check-series-ozet.cjs` (öğretici özet: var, kendine ait, özgün, güncel),
+  `node tools/series/check-series-svg.cjs` (renk, boyut, taşma, alt kenar payı),
+  `node tools/series/sync-series-hashes.cjs` (hash, kısa tanıtım ve revizyon alanlarının katalog
+  senkronu).
 
 ## 2. Editoryal kurallar
 
@@ -51,14 +57,13 @@ Sürüm: 2.2 · Oluşturma: 2026-08-25 · Son revizyon: 2026-09-25 · Kapsam: se
 - Ton: ciddi ama sıcak; okuyucuya "sen" diye hitap edilir; yüzeysel popüler bilim üslubu ve
   sansasyonel dil yasak ("devrim yarattı" yerine ne değiştiğini söyle).
 - Yapı: H1 başlık yok (başlık frontmatter'dadır; gövde H2 ile başlar). H2 bölümler numarasızdır ve
-  içerik odaklı adlar taşır. Uzunluk hedefi 2.000–3.500 kelime (10–18 dk okuma); konu gerektirmedikçe
-  aşılmaz.
+  içerik odaklı adlar taşır. Uzunluğu konu belirler.
 - Her makalede sıralı katmanlar: **önce sezgi → sonra mekanizma → sonra teknik ayrıntı → sonra
   akademik bağlam.** Matematik anlamı desteklediği kadar kullanılır; formülün nasıl katmanlanacağı
   §3 "Formül katmanlama"da, gerekçesi §11 "Anlam önce" ilkesindedir.
-- Zorunlu bölümler: giriş köprüsü (bkz. §5), gövde, "### Sırada ne var" (bir sonraki makaleye köprü,
-  2–4 cümle), "## Kaynakça" (bkz. §4).
-- Yasaklar: doldurma cümleler, tekrar eden özet paragrafları, kaynaksız sayısal iddia, TODO/placeholder,
+- Gövde "## Kaynakça" ile biter (bkz. §4). Giriş, düşünme anları ve kapanış ortak standarda göre
+  yazıdan yazıya değişir.
+- Yasaklar: doldurma cümleler, tekrar eden toparlama paragrafları, kaynaksız sayısal iddia, TODO/placeholder,
   İngilizce cümle araya sıkıştırma, emoji.
 - **Seri sayısı dili:** Yayımlanmış metin serinin toplam makale sayısını söylemez ve ima etmez
   ("yüz makale boyunca", "sonraki doksan dokuz makale" gibi ifadeler yasak); "seri boyunca",
@@ -99,19 +104,20 @@ bir makalede hangisinin kullanılacağına içerik karar verir:
   derinleşeceği YOL-HARITASI'nda izlenir.
 - **Bilinçli yeniden çağırma (spaced repetition):** Önceki makalelerin kritik kavramları sonraki
   makalelerde artan aralıklarla yeniden kullanılır. Okuyucunun unutmuş olabileceği varsayılır:
-  kritik kavram geri çağrılırken 1–3 cümlelik mini yeniden kurulum yapılır ve ilk anlatıldığı
-  makaleye bağlanır ("3. makalede görmüştük: …"). Hangi kavramın nerede tekrar edileceği
+  kritik kavram, işe yaradığı yerde kısaca yeniden kurulur ve ilk anlatıldığı makaleye bağlanır
+  ("3. makalede görmüştük: …"). Yazının açılışı bir hatırlatma listesi değildir. Hangi kavramın nerede tekrar edileceği
   YOL-HARITASI'ndaki **kavram-tekrar defterinde** planlanır ve her batch'te güncellenir.
   Kanıt notu (Cepeda ve ark. 2008): asıl kalıcılığı sağlayan **uzun aralıklı** geri çağrılardır;
   bir sonraki makaledeki hatırlatma köprü işlevi görür, gerçek "spacing" 10+ makale sonraki
   bilinçli tekrarlardır — defter iki türü de planlar.
-- **Retrieval practice:** Her makalede 1–3 adet "**Kendini yokla**" kutusu (blockquote içinde,
-  `**Kendini yokla:**` ile başlar): okuyucuya cevabı metinde verilmiş bir soruyu hatırlatmadan sorar,
-  **bir sonraki paragrafta mutlaka kısa cevap verilir** (öğretmensiz ortamda cevapsız soru,
-  sorusuzluktan kötüdür — Carpenter ve ark. 2022). Sorular ezber değil kavrayış ölçer ve **tek
-  seferde tek ilişkiyi** hedefler; "tüm mekanizmayı anlat" tarzı bileşik soru sorulmaz (karmaşık
-  malzemede test etkisinin zayıfladığına dair van Gog–Sweller/Karpicke tartışması nedeniyle).
-- **Worked examples:** Özette adı geçen her mekanizma gövdede en az bir somut, sayıları gerçek,
+- **Retrieval practice:** Okuru durup düşündüren soru, konu gerektirdiğinde ve gerektirdiği yerde
+  sorulur; anlatının içinde ya da "**Kendini yokla**" kutusunda durabilir. Kutu sayısı ve etiketi
+  denetlenmez, kutusuz yazı eksik değildir. Soru sorulduysa **kısa cevabı hemen ardından verilir**
+  (öğretmensiz ortamda cevapsız soru, sorusuzluktan kötüdür — Carpenter ve ark. 2022). Soru ezber
+  değil kavrayış ölçer ve **tek seferde tek ilişkiyi** hedefler; "tüm mekanizmayı anlat" tarzı
+  bileşik soru sorulmaz (karmaşık malzemede test etkisinin zayıfladığına dair van
+  Gog–Sweller/Karpicke tartışması nedeniyle).
+- **Worked examples:** Kısa tanıtımda adı geçen her mekanizma gövdede en az bir somut, sayıları gerçek,
   okurun yeniden hesaplayabileceği örnekle gösterilir: girdiler metinde durur, ara değerler yazılır,
   sonuç söylenir (ör. 3'teki iki ağırlıklı geriye yayılım zinciri: paylar 2 ve 12, sonlu farkla
   doğrulanır). Örnek bir **zihinsel model** kurar; sayı yığını örnek değildir. Mümkünse yeni
@@ -227,12 +233,12 @@ bir makalede hangisinin kullanılacağına içerik karar verir:
 
 ## 5. Zincirleme köprü kuralları
 
-- **Giriş köprüsü:** Her makale (1 hariç) ilk bölümünde, önceki makale(ler)de kurulmuş hangi
-  kavramların üzerine bineceğini 2–4 cümleyle hatırlatır ve bu makalenin sorusunu netleştirir.
-- **İleri köprü:** "### Sırada ne var" bölümü bir sonraki makalenin sorusunu merak uyandıracak ama
-  spoiler vermeyecek şekilde kurar.
+- **Giriş:** Makale kendi sorusuyla açılır. Önceki bir kavram ancak bu soruyu anlamak için
+  gerekiyorsa ve gerektiği cümlede hatırlatılır; açılışta hatırlatma zorunlu değildir.
+- **İleri köprü:** Kapanış bir sonraki makaleye bağlanabilir ama onun cevabını vermez. "### Sırada ne
+  var" başlığı bir seçenektir, zorunluluk değildir.
 - **Batch içi bütünlük + batch'ler arası bağ:** Her batch kendi içinde tutarlı bir mini-yay
-  oluşturur; ilk makalesi önceki batch'in özetine, son makalesi sonraki batch'in sorusuna bağlanır.
+  oluşturur; ilk makalesi önceki batch'in vardığı yere, son makalesi sonraki batch'in sorusuna bağlanır.
 - **Numaralı ileri vaat disiplini:** Metin içinde "N. makalede ele alacağız" biçiminde numaralı söz
   vermek bağlayıcıdır: yayımlanmış bir makalenin verdiği numaralı vaat, yol haritasında o numarada
   karşılanmak zorundadır (vaat defteri: YOL-HARITASI §Yayımlanmış vaatler). Yeni makalelerde
@@ -247,8 +253,8 @@ bir makalede hangisinin kullanılacağına içerik karar verir:
 - **Geri gönderme içeriğiyle doğrulanır:** "N. makalede gördük / kurduk" diyen her cümlede hedef
   kavramın ya da sayının N'de gerçekten o anlamda geçtiği grep ile doğrulanır (16'da "15'te 33 ve 60
   token" aslında İngilizce 33, Türkçe 60 idi; 44'te "42'de kurduğumuz melez getirme" 42'de yoktu).
-  Giriş köprüsü en fazla üç numaralı geri çağırma yapar ve her biri en fazla bir sayı taşır; öteki
-  bağlar gövdede, kullanıldıkları yerde kurulur.
+  Bir geri çağırma en fazla bir sayı taşır ve kullanıldığı yerde kurulur; açılışta üst üste
+  hatırlatma yapılmaz.
 - **Sıra ve sayım ifadeleri sayılarak yazılır:** "Beş düzen", "dördüncü satır", "üç yolu var" gibi
   ifadeler listeye ya da şekle bakılarak sayılır. Şekle sıra numarasıyla değil içerikle gönderme
   yapılır ("c = 1 satırı", "tohum 11 paneli"); "sağ üstteki not" gibi konum göndermelerinden
@@ -256,7 +262,8 @@ bir makalede hangisinin kullanılacağına içerik karar verir:
 - **Düzeltme yayılır:** Bir makaledeki bulgu düzeltildiğinde ya da sınırlandığında, onu geri çağıran
   makaleler grep ile bulunur ve aynı turda hizalanır (30'daki alan sırası bulgusu düzeltilince 31'in
   girişindeki cümlesi de düzeltildi; 2'nin eşik kurulumu değişince 95'in köprüsü güncellendi).
-  Frontmatter özeti gövdeyle çelişirse özet de (katalogdaki kopyasıyla birlikte) güncellenir.
+  Kısa tanıtım gövdeyle çelişirse o da (katalogdaki kopyasıyla birlikte) güncellenir; gövdesi değişen
+  her makalenin öğretici özeti yeniden okunup onaylanır.
 - Makaleler arası bağlantı verilecekse rota `/seri/<slug>` biçimindedir (mutlak, site içi).
   Mevcut kütüphane makalelerine bağlantı verilmez (seri kendi başına anlaşılır olmalı).
 
@@ -341,15 +348,16 @@ yeniden anlatmaz; yalnızca buraya referans verir.
   `5+1`. Düz yazıdaki "2 makale" gibi ifadeler, roadmap sıra numaraları veya tarihsel batch
   adları override **değildir**. Güncel bir kullanıcı assignment'ı yalnızca o run'ı etkiler;
   kalıcı varsayılanı değiştirmez.
-- **`N`:** bu run içinde sırada bulunan tam olarak kaç yayımlanmamış makalenin araştırılıp
-  yazılacağını, repoya entegre edilip doğrulama kapılarından geçirileceğini söyler. Roadmap'te
+- **`N`:** bu run içinde sırada bulunan tam olarak kaç yayımlanmamış makalenin öğretici özetiyle
+  birlikte araştırılıp yazılacağını, repoya entegre edilip doğrulama kapılarından geçirileceğini
+  söyler: N makale, N özet ([ortak standart](../seri-ortak/STANDART.md), 9. bölüm). Roadmap'te
   kalan makale sayısı `N`'den azsa doldurma konusu icat edilmez; kalan gerçek makaleler
   tamamlanır ve `+1` fazında seri tamamlanmış/yeniden planlama gerektirir state'ine geçirilir.
 - **`+1`:** bir makale değil, `N` makalenin entegrasyonu ve doğrulaması bittikten sonra yapılan
   **tek hazırlık/state-geçiş fazıdır**: HANDOFF cursor'ı ve bir sonraki güvenli başlangıç,
   yol haritasındaki durum/prerequisite/tekrar kayıtları, açık borçlar ve sıradaki run için
   bounded hazırlık notu güncellenir; çapraz state tutarlılığı doğrulanır. `+1` sırasında sonraki
-  makalenin gövdesi yazılmaz. `N` tamamlanmadan gerçek bir dış engel oluşursa `+1` yapılmış gibi
+  makalenin gövdesi ya da özeti yazılmaz. `N` tamamlanmadan gerçek bir dış engel oluşursa `+1` yapılmış gibi
   gösterilmez; mevcut state ve engel dürüstçe kaydedilir.
 - **Kohort numarası:** her başarılı run, makale sayısından bağımsız olarak bir sonraki kesintisiz
   `classification_batch` değerini alır (bkz. §1).
@@ -360,8 +368,8 @@ yeniden anlatmaz; yalnızca buraya referans verir.
 
 Sorumluluklar domain bazlıdır; çelişki kabul edilmez ve şu sırayla çözülür:
 
-1. **Yayımlanmış gerçek:** makale dosyaları + frontmatter + `catalog.json` ve doğrulanan
-   route/id/hash bilgileri. Geçmiş hakkında en yüksek otoritedir; hiçbir plan dosyası onu
+1. **Yayımlanmış gerçek:** makale dosyaları + frontmatter + öğretici özet dosyaları + `catalog.json`
+   ve doğrulanan route/id/hash bilgileri. Geçmiş hakkında en yüksek otoritedir; hiçbir plan dosyası onu
    geçersiz kılamaz.
 2. **Bu sözleşme (`SOZLESME.md`):** uzun ömürlü normatif kurallar, kalite kapıları, üretim
    ritmi (§7) ve state sahipliği. Yalnızca policy değişince güncellenir.
@@ -445,14 +453,12 @@ hâlinde amaç kuralı yorumlar, kural amacı daraltamaz.
   hepsine uyulmuş olsa bile yapısaldır.
 - **Ölçüt sırası:** Bir makale önce "okurun zihinsel modelini bir adım ilerletiyor mu" sorusuyla,
   sonra iddiaların doğruluğu, sonra şekillerin öğretme aracı olarak işlevi, sonra seri içi
-  süreklilik, en son biçim kurallarına uyumla değerlendirilir. Kontrol listesi (şekil sayısı,
-  kutu sayısı, kelime bandı) tabandır, hedef değildir; hepsini karşılayıp hiçbir şey öğretmeyen
+  süreklilik, en son biçim kurallarına uyumla değerlendirilir. Biçime uyup hiçbir şey öğretmeyen
   bölüm çıkarılır ya da yeniden yazılır.
 - **Makalenin işi tek cümledir:** Her makale okurun modelinde tek bir değişikliği hedefler ve o
-  değişiklik özetten okunur. Giriş, önceki makalenin **açık bıraktığı soruyu** adlandırarak
-  açar ("31. makalede bir soruyu bilerek açık bıraktık: …"); kapanış listesi ("… disiplini")
-  o değişikliğin kullanılabilir hâlidir ve tekniğin **nerede çalışmadığını** içerir. "Neyi
-  çözmüyor" bölümü içeriktir, hafifletici not değildir.
+  değişiklik öğretici özetten okunur. Tekniğin **nerede çalışmadığı** yazının içindedir: "neyi
+  çözmüyor" içeriktir, hafifletici not değildir. Bir kapanış listesi ("… disiplini") varsa o
+  değişikliğin kullanılabilir hâlini taşır, gövdeyi tekrar etmez.
 - **Sezgi → mekanizma → biçim → bağlam sırası bozulmaz.** Formül önce sözle, sonra sembolle,
   sonra gerçek sayılarla; her mekanizma **okurun yeniden hesaplayabileceği** bir örnekle gelir
   (girdiler metinde durur, ara sonuçlar yazılır, sonuç kaynakla karşılaştırılır). Bir sayının
@@ -461,8 +467,8 @@ hâlinde amaç kuralı yorumlar, kural amacı daraltamaz.
   model boyu, hangi dağılım varsayımı. Ortalama durum / beklenen zaman / amortize maliyet,
   kapsama / doğruluk, dizin bulma oranı / getirme bulma oranı gibi birbirine karışan ölçüler
   adlarıyla ayrılır; "iyi" olan yönün hangisi olduğu ("düşük perplexity iyidir") açıkça yazılır.
-- **"Kendini yokla" bir ilişkiyi, bir "neden"i sorar.** İyi soru metinde verilmiş bir cevabı
-  hatırlatmadan ister; iyi cevap yeniden ifade değil, sınır örneği ya da mekanizmadır ("Çünkü
+- **Okura sorulan soru bir ilişkiyi, bir "neden"i sorar.** İyi cevap yeniden ifade değil, sınır
+  örneği ya da mekanizmadır ("Çünkü
   karşılaştırma 'özet ile tam geçmiş' arasında değil, 'özet ile kesilmiş geçmiş' arasında").
 - **Kaynak–iddia bağı görünür olmalıdır:** Hangi çalışma, hangi mecra (hakemli mi, hangi konferans/
   dergi, hangi yıl), hangi ölçüm. Hakemsiz kaynak yalnızca yerine başkası konamıyorsa ve
@@ -475,9 +481,9 @@ hâlinde amaç kuralı yorumlar, kural amacı daraltamaz.
 - **Kalıp değil, muhakeme:** Aynı geçiş, aynı etiket, aynı kapanış cümlesi kalıplaştıkça okur
   onu atlar (§2). Sınır, karşılık ve dürüstlük içerik olarak yazılır; ilan edilmez.
 - **İki serinin farkı korunur:** Bu seri akademik okuryazarlık, matematiksel derinlik, araştırma
-  pratiği ve sistem mühendisliği hedefler; "Kendini yokla" kutusu, "disiplin" kapanışı ve
-  numaralı gönderme onun araçlarıdır. BOUN serisinin "Sesli anlat" kutusu, takip sorusu
-  zinciri ve konu adıyla gönderme biçimi buraya taşınmaz; iki serinin kutu adları karışmaz.
+  pratiği ve sistem mühendisliği hedefler; numaralı gönderme onun aracıdır, kutu kullanırsa adı
+  "Kendini yokla"dır. BOUN serisinin "Sesli anlat" kutusu, takip sorusu zinciri ve konu adıyla
+  gönderme biçimi buraya taşınmaz; iki serinin kutu adları karışmaz.
 - **İnceleyen için:** Bir makaleyi "kurallara uyuyor" diye kabul etmek yetmez. Her bölüm için
   "okur bu bölümden sonra neyi yeni biliyor" sorusuna tek cümlelik cevap verilebilmelidir;
   verilemiyorsa bulgu MINOR değil, yapısaldır.
@@ -573,3 +579,10 @@ bağlanır).
   işaretinin ne zaman konup konmayacağını ve okur verisinin korunmasını tanımlar. Yayımlanmış
   yazıların id/slug/sıra/URL'si değişmedi; tek başlık değişikliği 78'in olgusal olarak yanlış ilk
   başlığıdır. Ayrıntı: HANDOFF "Editoryal yenileme turu (2026-09-25)".
+- **2026-12-23 (v2.3, kullanıcının açık talebiyle — öğretici özet ve iki görünüm):** (a) Tam metin ve
+  öğretici özetin nasıl yazılacağı [ortak standarda](../seri-ortak/STANDART.md) taşındı. (b) §2'deki
+  kelime aralığı ve zorunlu kapanış, §3'teki 1–3 kutu, §5'teki zorunlu giriş hatırlatması ve
+  "Sırada ne var" zorunluluğu kalktı; hiçbiri artık mekanik kapıda değildir. Kaynak, geri gönderme,
+  formül katmanlama ve şekil kuralları aynen geçerlidir. (c) `summary` alanının adı "kısa tanıtım"
+  oldu; "özet" sözcüğü yalnız öğretici özeti anlatır. (d) §7'de N, makale ve öğretici özet
+  sayısıdır. Eski notlarda geçen "özet" sözcüğü kısa tanıtımı anlatır.

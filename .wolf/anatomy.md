@@ -1488,3 +1488,13 @@
 
 ## tools/series/
 
+- `ortak.cjs` — Seri araçlarının ortak kuralları: klasörler, --series/--kok, hash, yasak kalıplar (~1500 tok)
+- `ozet.cjs` — Öğretici özet kuralları: ait olma, özgünlük, güncellik, terim sırası (~2200 tok)
+- `check-series-ozet.cjs` — Bir serinin bütün özetlerini denetler (--warnings, --terimler, --eksik-serbest) (~700 tok)
+- `ozet-onayla.cjs` — Yeniden okunan özeti adıyla onaylar; kaynak hash'ini yazar (~700 tok)
+- `ozet-durum.cjs` — docs/seri-ortak/DURUM.md kaydını dosyalarla uzlaştırır, sayım ve terim listesini yazar (~1500 tok)
+
+## docs/seri-ortak/
+
+- `STANDART.md` — Üç serinin tek yazım standardı: kısa tanıtım, öğretici özet, tam metin, grup okuması, üretim (~6000 tok)
+- `DURUM.md` — Yazı bazında durum, sayım, sıradaki adım, terim listesi (~1500 tok)

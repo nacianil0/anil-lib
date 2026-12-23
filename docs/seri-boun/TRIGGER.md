@@ -10,7 +10,8 @@ BATCH=3+1
 > `SOZLESME.md` güncellenir, sonra üretim yapılır.
 
 `docs/seri-boun/HANDOFF.md`'yi ve işaret ettiği state zincirini yükle. Bu trigger çalıştırıldığında
-yapılacak iş **bakımdır**: kaynak doğrulaması (özellikle resmî mülakat ve Scientific Preparation
+yapılacak iş **bakımdır**: kaynak doğrulaması (özellikle resmî sınav ve Scientific Preparation
 sayfaları — `SOZLESME.md` §4 bunların değişebilir olmasını zorunlu kılar), açık borçların yeniden
-denenmesi, düzeltme ve doğrulama kapılarının tekrar koşulması. Karar ve son kabul, bu trigger'ı
-çalıştıran ana oturumdadır.
+denenmesi, düzeltme ve doğrulama kapılarının tekrar koşulması. Tam metni değişen her yazının öğretici
+özeti yeniden okunup onaylanmadan bakım bitmez ([ortak standart](../seri-ortak/STANDART.md), 6. ve
+9. bölüm). Karar ve son kabul, bu trigger'ı çalıştıran ana oturumdadır.

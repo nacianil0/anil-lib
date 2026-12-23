@@ -8,7 +8,7 @@ const validFrontmatter = {
   category: "foundations",
   level: "beginner",
   reading_order: 1,
-  summary: "Kısa özet",
+  summary: "Kısa tanıtım",
   tags: ["ai"],
   content_hash: `sha256:${"a".repeat(64)}`,
   classification_version: 1,

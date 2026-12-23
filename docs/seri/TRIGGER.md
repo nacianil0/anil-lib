@@ -12,5 +12,7 @@ BATCH=4+1
 `docs/seri/HANDOFF.md`'yi ve işaret ettiği state zincirini yükle. Bu trigger çalıştırıldığında
 yapılacak iş **bakımdır**: HANDOFF'taki "Açık borçlar" kalemlerinin yeniden denenmesi, "hakemsiz" diye
 işaretlenmiş ve 12 aydan eski kaynakların güncel durumunun kontrolü (`SOZLESME.md` §4), gerekiyorsa
-düzeltme ve revizyon işareti (§5, §12) ve doğrulama kapılarının yeniden koşulması. Karar ve son kabul,
-bu trigger'ı çalıştıran ana oturumdadır.
+düzeltme ve revizyon işareti (§5, §12) ve doğrulama kapılarının yeniden koşulması. Tam metni değişen
+her yazının öğretici özeti yeniden okunup onaylanmadan bakım bitmez
+([ortak standart](../seri-ortak/STANDART.md), 6. ve 9. bölüm). Karar ve son kabul, bu trigger'ı
+çalıştıran ana oturumdadır.

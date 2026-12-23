@@ -67,13 +67,13 @@ a content directory `content/series-demo/` and a route such as `/demo`.
 2. `content/series-demo/articles/<category>/<slug>.md` — the first article, from
    [`templates/series/article.md`](templates/series/article.md), and its figure in
    `content/series-demo/assets/<slug>/` (start from
-   [`templates/series/first-figure.svg`](templates/series/first-figure.svg)). The content checker
-   applies common rules to every series: the body opens with an H2, has at least one figure that
-   the prose names ("Şekil 1"), one to three self-check boxes (`> **Kendini yokla:**` here; the
-   label is set per series), and `### Sırada ne var` right before `## Kaynakça`. Each series'
-   profile then adds a word band and its own sections (BOUN requires `## Mülakatta nasıl görünür`,
-   Güven Sınırı a `## Karar kartı`). The template passes the common rules; it is about 150 words,
-   so the new profile's `minWords` has to be low until the article is written.
+   [`templates/series/first-figure.svg`](templates/series/first-figure.svg)). Every article also
+   has a teaching summary in `content/series-demo/ozetler/<slug>.md`, from
+   [`templates/series/ozet.md`](templates/series/ozet.md): the reader shows the two texts as two
+   views of one page. How both are written is the same for every series and is defined in the
+   [shared standard](seri-ortak/STANDART.md) (Turkish). The content checker looks at integrity: the
+   body opens with an H2, has at least one figure that the prose names ("Şekil 1") and ends with
+   `## Kaynakça`. It does not count words or boxes.
 3. `docs/seri-demo/SOZLESME.md`, `HANDOFF.md`, `TRIGGER.md` — from
    [`templates/series/`](templates/series/). The existing series also keep a `YOL-HARITASI.md`
    (plan, decisions, ledgers); there is no template for it — start one when you plan in detail.
@@ -107,11 +107,7 @@ a content directory `content/series-demo/` and a route such as `/demo`.
     same list in `src/lib/db/schema.ts` (`src/lib/db/series-check.test.ts` compares them).
 11. `src/app/page.tsx` — a dashboard entry; `src/components/series/series-progress-reset.tsx` —
     its short label.
-12. `tools/series/*.cjs` — the key in `SERIES_DIRS` (`sync-series-hashes`, `entegre-batch`) and a
-    profile in `check-series-content.cjs`'s `PROFILES`: copy the `ai` block, point `articlesDir` at
-    `content/series-demo/articles`, and set the word band and `checkpointLabel`. Do not copy the
-    `guvenlik` block: its `decisionCard`, `absoluteClaims` and `excludeCode` add Güven Sınırı's
-    own rules, such as a required `## Karar kartı`.
+12. `tools/series/ortak.cjs` — the key in `SERIES_DIRS`; every content tool reads it from there.
 13. Optional: owner statistics (`src/lib/stats/server/user-stats.ts`, whose test pins the series
     list), the figure test's `ASSET_ROOTS` (`src/lib/content/series-assets.test.ts`), the public
     front page (`src/components/home/public-home.tsx`), `tools/README.md` and the browser tests
@@ -120,9 +116,11 @@ a content directory `content/series-demo/` and a route such as `/demo`.
 **Validate**
 
 ```bash
-node tools/series/entegre-batch.cjs --series=demo --write      # catalog entries from frontmatter
-node tools/series/sync-series-hashes.cjs --series=demo --write # content_hash in frontmatter + catalog
+node tools/series/sync-series-hashes.cjs --series=demo --write # content_hash in the frontmatter
+node tools/series/ozet-onayla.cjs --series=demo <slug> --write # you read the summary against the text
+node tools/series/entegre-batch.cjs --series=demo --write      # catalog entries; needs an approved summary
 node tools/series/check-series-content.cjs --series=demo
+node tools/series/check-series-ozet.cjs --series=demo
 node tools/series/check-series-svg.cjs content/series-demo/assets
 pnpm check
 pnpm dev                                                        # open /demo
@@ -141,10 +139,12 @@ the next run resume lives in Markdown files in the repository.
 - **Start a run:** open your coding agent at the repository root and give it the trigger as its
   instruction — for example, with Claude Code, reference `@docs/seri-guvenlik/TRIGGER.md` in the
   prompt. The trigger's `BATCH=N+1` line (under its title) says how many articles one run
-  produces; the `+1` is the state update that closes the run.
+  produces, each with its teaching summary; the `+1` is the state update that closes the run and
+  writes no text.
 - **What the agent does:** reads the contract, the handoff and the plan; reconciles them with
   what is actually published (`catalog.json`, frontmatter, `roadmap.json` win over notes); writes
-  the next articles and figures; runs the content tools and `pnpm check`; renders the pages; then
+  the next articles, their figures and their teaching summaries; runs the content tools and
+  `pnpm check`; renders the pages; then
   updates `HANDOFF.md` and `YOL-HARITASI.md` so the next run knows where to start. A trigger in
   maintenance mode (the AI series' current one) produces nothing new: it re-checks sources,
   fixes, and records decisions.
@@ -186,7 +186,8 @@ Windows, Node 24, pnpm 10.22): install, `pnpm check`, the content tools, the thr
 content tools, `pnpm check`, migration and pages all passed, and the existing series' content,
 catalogs and docs were unchanged (`git diff` empty). Three gaps that run found are fixed in this
 guide and the templates: the one-line roadmap layout, the article structure the checker requires,
-and the test that pins the series list. A summary of that run — what was run, the results and
+and the test that pins the series list. The teaching summaries came later (2026-12-23); since then
+the content tools, not this whole checklist, have been run on a temporary series. A summary of that run — what was run, the results and
 the adjustments — is in [docs/platform/ACIK-KAYNAK.md](platform/ACIK-KAYNAK.md) (Turkish). The
 script that applied section 3 for the test lived outside the repository; the checklist above is
 what it did.

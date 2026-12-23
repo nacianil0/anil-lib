@@ -6,8 +6,11 @@
 > kayıtlarını okumak **zorundadır**. Sözleşme ancak kullanıcının açık talebiyle değiştirilir;
 > değişiklik sonuna tarihli bir notla yazılır ve yayımlanmış yazılarla çelişki üretmez.
 
-Sürüm: 1.1 · Oluşturma: 2026-10-21 · Son değişiklik: 2026-10-21 (Git/GitHub hattı) · Kapsam: serinin
+Sürüm: 1.2 · Oluşturma: 2026-10-21 · Son değişiklik: 2026-12-23 (öğretici özet) · Kapsam: serinin
 bütün yaşam döngüsü
+
+**Tam metin ve öğretici özet nasıl yazılır:** [ortak standart](../seri-ortak/STANDART.md). Bu dosya
+yalnız bu seriye özgü kuralları taşır; ikisi çelişirse ortak standart geçerlidir.
 
 ---
 
@@ -50,15 +53,15 @@ bütün yaşam döngüsü
 ## 2. Teknik sözleşme
 
 - **Rota:** `/guvenlik` (giriş + yol haritası), `/guvenlik/[slug]` (okuyucu).
-- **İçerik:** `content/series-guvenlik/articles/<kategori>/<slug>.md` · katalog
-  `content/series-guvenlik/catalog.json` · şekiller `content/series-guvenlik/assets/<slug>/*.svg` ·
+- **İçerik:** `content/series-guvenlik/articles/<kategori>/<slug>.md` · öğretici özet
+  `content/series-guvenlik/ozetler/<slug>.md` · katalog `content/series-guvenlik/catalog.json` · şekiller `content/series-guvenlik/assets/<slug>/*.svg` ·
   UI yol haritası `content/series-guvenlik/roadmap.json`.
 - **Kod:** `src/lib/content/series-guvenlik.ts` (ortak `createSeriesContent` fabrikasının örneği),
   `schema.ts` (`GUVENLIK_CATEGORIES`), `labels.ts`; okuma verisi tarafında seri kimliği
   `guvenlik` (`src/lib/reader-data/series-reset.ts` içindeki `SERIES_IDS`).
 - **Kimlik ve şema:** Frontmatter ve katalog alanları öteki serilerle aynıdır: `article_id`
   (`article_<uuid>`, `crypto.randomUUID()` ile üretilir ve katalog çakışması denetlenir),
-  kebab-case `slug`, `category`, `level`, `reading_order`, `summary`, `tags`,
+  kebab-case `slug`, `category`, `level`, `reading_order`, `summary` (kısa tanıtım), `tags`,
   `content_hash`, `classification_version: 1`, `classification_batch`; isteğe bağlı
   `revised_at` + `revision_note` (§9). Frontmatter `snake_case`, katalog `camelCase`'dir.
   Yayımlanmış bir yazının **id, slug ve reading_order'ı asla değişmez.**
@@ -77,6 +80,7 @@ bütün yaşam döngüsü
 - **Ham HTML yazılmaz.** Görsel yalnızca `![alt](assets/dosya.svg "Şekil N — başlık")`.
 - **Zorunlu kapılar** (her run, yazılar entegre edilmeden önce ve sonra):
   `node tools/series/check-series-content.cjs --series=guvenlik`,
+  `node tools/series/check-series-ozet.cjs --series=guvenlik`,
   `node tools/series/check-series-svg.cjs content/series-guvenlik/assets`, SVG'lerin XML olarak
   ayrıştırılması, `node tools/series/entegre-batch.cjs --series=guvenlik` (önce kuru),
   `node tools/series/sync-series-hashes.cjs --series=guvenlik`, `corepack pnpm typecheck`,
@@ -97,14 +101,11 @@ bütün yaşam döngüsü
 - **Mutlak güvenlik dili yasaktır.** Hiçbir kontrol "tam güvenli", "%100 güvenli", "kurşun
   geçirmez" ya da "hacklenemez" diye anlatılmaz (mekanik kapıda). Her kontrol hangi tehdit
   modelinde, hangi ön koşulla işe yaradığı ve neyi garanti etmediğiyle yazılır.
-- **Yapı:** H1 yok (başlık frontmatter'dadır); gövde H2 ile başlar. H2'ler numarasızdır ve içerik
-  adı taşır. Zorunlu bölümler, sırasıyla: senaryo ve kırılan varsayımla açılan giriş, gövde,
-  **`## Karar kartı`** (§4), **`### Sırada ne var`** (sonraki yazının sorusu, 2–4 cümle),
-  **`## Kaynakça`**.
-- **Uzunluk:** Düzyazı **2.000–3.600 kelime**; kod blokları ve Kaynakça sayılmaz (mekanik kapı).
-  Gerekçe: her yazı senaryo, mekanizma, karar, doğrulama ve kalan risk taşımak zorunda; 2.000'in
-  altı bu beşini senior derinlikte taşımıyor, 3.600'ün üstü yoğunluğu dağıtıyor. Kelime sayısı
-  kalite ölçütü değildir; eksik mekanizma dolgu cümleyle kapatılmaz.
+- **Yapı:** H1 yok (başlık frontmatter'dadır); gövde H2 ile başlar ve `## Kaynakça` ile biter. H2'ler
+  numarasızdır ve içerik adı taşır. `## Karar kartı` (§4) okurun işinde kullanacağı bir şey verdiği
+  yazıda bulunur.
+- **Uzunluk:** Uzunluğu konu belirler. Yazı senaryoyu, mekanizmayı, kararı, doğrulamayı ve kalan riski
+  senior derinlikte taşımalıdır; eksik mekanizma dolgu cümleyle kapatılmaz.
 - **Kod:** Örnekler amaca orantılıdır ve çerçeveden bağımsız tutulur (TypeScript, SQL, HTTP; yer
   yer kabuk). Güvensiz örnek yalnızca öğretmek için ve **kontrollü** gösterilir: "kırılgan sürüm"
   diye işaretlenir, hangi güvenlik özelliğinin nerede kırıldığı söylenir ve düzeltmesi ile negatif
@@ -119,8 +120,8 @@ bütün yaşam döngüsü
 - **Seri sayısı dili:** Gövde serinin toplam yazı sayısını söylemez ve ima etmez.
 - **Kalıp yasağı:** `tools/series/check-series-content.cjs`'in ortak kalıp listesi (sabit benzetme
   kapanışı, ilan edilen dürüstlük, kendini duyuran vurgu, tek kelimelik dramatik cümle) burada da
-  geçerlidir. "Karar kartı" ve "Teşhis et" bilinçli araçlardır; onların dışında tekrar eden etiket
-  ya da geçiş cümlesi kurulmaz.
+  geçerlidir. "Karar kartı" ve "Teşhis et" işe yaradıkları yerde kullanılan araçlardır; onların dışında
+  tekrar eden etiket ya da geçiş cümlesi kurulmaz.
 - **Okura sızan üretim dili yasağı:** Gövdede §, "sözleşme", "defter", "batch", "trigger",
   "run", "cursor", bot duvarı/erişim hikâyesi ve iç atıf işareti geçmez; süreç notu yalnızca
   HANDOFF ve ARASTIRMA'da durur. Kaynakça yalnızca temiz, gerçek künye ve bağlantı taşır. Yasak bu
@@ -162,21 +163,21 @@ bütün yaşam döngüsü
 ## 4. Pedagojik kurallar (senior+ okur için)
 
 - **Tek iş:** Her yazının tek cümlelik bir öğretim hedefi vardır (`YOL-HARITASI.md`'de yazılı) ve
-  en fazla üç çekirdek yeni kavram kurar. Hedef özetten okunur.
-- **Önce problem:** Giriş gerçekçi bir ürün senaryosuyla açılır ve korunacak varlığı, saldırganın
-  yeteneğini, güven sınırını ve kırılan güvenlik varsayımını adlandırır. Sonra sırasıyla
-  mekanizma (neden oluyor, nasıl çalışıyor), karar (hangi katman sorumlu, maliyeti ne), doğrulama
-  (gereksinim + negatif test), işletim (üretimde ne izlenir) ve kalan risk gelir.
+  en fazla üç çekirdek yeni kavram kurar. Hedef öğretici özetten okunur.
+- **Önce problem:** Yazı gerçekçi bir durumdan başlar ve korunacak varlığı, saldırganın yeteneğini,
+  güven sınırını ve kırılan güvenlik varsayımını adlandırır. Mekanizma (neden oluyor, nasıl
+  çalışıyor), karar (hangi katman sorumlu, maliyeti ne), doğrulama (gereksinim + negatif test),
+  işletim (üretimde ne izlenir) ve kalan risk yazıda bulunur; sıraları konuya göre değişir.
 - **Çözümlü örnek:** Yazının ana mekanizması okurun kendi yerel ortamında yeniden üretebileceği
   somut bir örnekle (kod, istek, yapılandırma, hesap) gösterilir; sayılar yeniden hesaplanabilir,
   girdiler metinde durur. Şematik örnek ölçüm gibi sunulmaz.
-- **"Teşhis et" kutusu:** Yazı başına 1–3 adet, blockquote içinde `**Teşhis et:**` ile başlar.
-  Okura bir kod parçası, kayıt satırı, yapılandırma ya da tasarım kararı verir ve "ne yanlış /
-  ne yapardın" diye sorar. **Hemen sonraki paragraf** cevabı ve değerlendirme ölçütünü verir: iyi
-  bir cevabın neyi mutlaka içermesi gerektiği ve yaygın yanlış cevabın neden yanlış olduğu. Soru
-  tanım ezberi değil karar ya da hata teşhisi ölçer ve tek bir ilişkiyi hedefler.
-- **Karar kartı:** Her yazı `## Karar kartı` bölümüyle kapanır; kart şu sekiz maddeyi bu sırayla
-  taşır: **Varsayım**, **Güven sınırı**, **Karar**, **Somut risk**, **Doğrulanabilir özellik**
+- **"Teşhis et":** Okura bir kod parçası, kayıt satırı, yapılandırma ya da tasarım kararı verip "ne
+  yanlış, ne yapardın" diye sormak iyi bir düşünme anıdır; anlatının içinde ya da `**Teşhis et:**`
+  kutusunda durabilir. Sayısı ve etiketi denetlenmez. Cevap **hemen ardından** gelir: iyi bir cevabın
+  neyi mutlaka içermesi gerektiği ve yaygın yanlış cevabın neden yanlış olduğu. Soru tanım ezberi
+  değil karar ya da hata teşhisi ölçer ve tek bir ilişkiyi hedefler.
+- **Karar kartı:** Okurun ertesi gün işinde kullanacağı bir karar veren yazı `## Karar kartı` taşır;
+  kart şu sekiz maddeyi bu sırayla verir: **Varsayım**, **Güven sınırı**, **Karar**, **Somut risk**, **Doğrulanabilir özellik**
   (sürümlü ASVS kimliğiyle, uygunsa), **Negatif test**, **Üretimde sinyal**, **Kalan risk**.
   Kart gövdeyi kelimesi kelimesine tekrar etmez; okurun ertesi gün tasarım incelemesinde
   kullanacağı sıkıştırılmış karardır ve kontrolün **neyi garanti etmediğini** mutlaka içerir.
@@ -195,7 +196,7 @@ bütün yaşam döngüsü
   `YOL-HARITASI.md`'dedir.
 - **Geri çağırma:** Önceki yazıların kritik ilkeleri sonraki yazılarda yeni bir bağlamda yeniden
   kullandırılır (en geç her üç yazıda bir planlı geri çağırma); okurun unutmuş olabileceği
-  varsayılır, 1–3 cümlelik yeniden kurulumla ve konu adıyla. Plan: `YOL-HARITASI.md` §Geri çağırma
+  varsayılır; ilke işe yaradığı cümlede kısaca ve konu adıyla yeniden kurulur. Plan: `YOL-HARITASI.md` §Geri çağırma
   defteri.
 - **Karıştırılabilir çiftler yan yana öğretilir:** kimlik doğrulama / yetkilendirme, 401 / 403,
   "reddedildi" / "karar verilemedi", doğrulama (validation) / kodlama (encoding), fail-open /
@@ -285,18 +286,18 @@ bütün yaşam döngüsü
 Bu bölüm serinin üretim ritminin tek kalıcı tanımıdır; HANDOFF ve TRIGGER burayı referans verir.
 
 - **Varsayılan `BATCH=2+1`:** bir üretim run'ında yol haritasındaki sıradaki **en fazla iki**
-  yayımlanmamış yazı araştırılır, yazılır, entegre edilir ve doğrulanır; ardından tek bir `+1`
-  fazı yapılır. Diğer iki serinin `5+1` varsayılanı bu seriyi etkilemez.
+  yayımlanmamış yazı öğretici özetiyle birlikte araştırılır, yazılır, entegre edilir ve doğrulanır
+  (N yazı, N özet); ardından tek bir `+1` fazı yapılır. Diğer iki serinin `5+1` varsayılanı bu seriyi etkilemez.
 - **Override:** Yalnızca kullanıcının **o run'daki mesajında** tam `BATCH=N+1` satırı
   (`^BATCH=([1-9][0-9]*)\+1$`) varsayılanı o run için değiştirir. Düz yazıdaki sayılar, yol
   haritası sıra numaraları ya da TRIGGER'daki tarihsel satır override değildir.
 - **`+1` makale değildir:** HANDOFF cursor'ı, yol haritası durumu, terim/geri çağırma/ileri işaret
   defterleri, araştırma borçları ve sonraki run'ın hazırlık notu güncellenir; çapraz tutarlılık
-  denetlenir. `+1` sırasında sonraki yazının gövdesi yazılmaz.
+  denetlenir. `+1` sırasında sonraki yazının gövdesi ya da özeti yazılmaz.
 - **Kalan < N:** Doldurma konusu icat edilmez; kalan gerçek yazılar tamamlanır.
 - **İdempotens:** Run, yayımlanmış gerçeği (katalog + frontmatter + roadmap) HANDOFF ile karşılaştırarak
-  başlar. Katalogda olan yazı yeniden yazılmaz; diskte olup katalogda olmayan yazı yeni kimlikle
-  çoğaltılmaz, doğrulamadan devam edilir; yazılar entegre edilmiş ama `+1` yapılmamışsa yalnızca
+  başlar. Katalogda olan yazı ve onaylı özeti yeniden yazılmaz; diskte olup katalogda olmayan yazı yeni
+  kimlikle çoğaltılmaz, doğrulamadan devam edilir; özeti eksikse yalnız özeti yazılır; yazılar entegre edilmiş ama `+1` yapılmamışsa yalnızca
   `+1` yapılır. `entegre-batch.cjs` önce kuru çalıştırılır.
 - **Kısmi başarısızlık:** Bir yazı kapılardan geçmezse entegre edilmez; cursor gerçeği gösterir ve
   engel HANDOFF'a yazılır. `+1` yapılmış gibi gösterilmez.
@@ -318,7 +319,8 @@ Bu bölüm serinin üretim ritminin tek kalıcı tanımıdır; HANDOFF ve TRIGGE
 
 Çelişki şu sırayla çözülür:
 
-1. **Yayımlanmış gerçek:** yazı dosyaları + frontmatter + `catalog.json`, doğrulanmış rota/id/hash.
+1. **Yayımlanmış gerçek:** yazı ve öğretici özet dosyaları + frontmatter + `catalog.json`, doğrulanmış
+   rota/id/hash.
 2. **Bu sözleşme:** kalıcı kurallar, kapılar, ritim.
 3. **`YOL-HARITASI.md` + `roadmap.json`:** plan, fazlar, önkoşullar, yazı başına tasarım kaydı,
    terim/geri çağırma/ileri işaret defterleri, karar kaydı. `roadmap.json` başlık düzeyinde
@@ -339,8 +341,8 @@ Bu bölüm serinin üretim ritminin tek kalıcı tanımıdır; HANDOFF ve TRIGGE
   kimliğine bağlı olduğu için mevcut H2/H3 başlıkları yeniden adlandırılmaz (tek istisna olgusal
   olarak yanlış başlık; HANDOFF'a yazılır).
 - **Düzeltme yayılır:** Bir yazıdaki güvenlik ya da teknik düzeltme, onu geri çağıran yazıların
-  önkoşul, örnek, ileri işaret, alt metin, katalog özeti ve hash'inde gerekiyorsa aynı turda
-  hizalanır (grep ile bulunur).
+  önkoşul, örnek, ileri işaret, alt metin, kısa tanıtım ve hash'inde gerekiyorsa aynı turda hizalanır
+  (grep ile bulunur). Gövdesi değişen her yazının öğretici özeti yeniden okunup onaylanır.
 - **Kaynak sürümü değiştiğinde** (Top 10'un yeni edisyonu, ASVS 5.x, WSTG'nin yeni kararlı sürümü,
   SSDF v1.2'nin nihaileşmesi) bu bir bakım kalemidir: yazı sessizce yeniden yazılmaz; atıf
   tarihlenir, gerekiyorsa revizyon işaretiyle güncellenir.
@@ -360,7 +362,7 @@ Bu bölüm serinin üretim ritminin tek kalıcı tanımıdır; HANDOFF ve TRIGGE
   (a) Bu iddia hangi tehdit modelinde doğru; hangi saldırgan yeteneğinde kontrol çöker?
   (b) Bu ASVS/WSTG kimliğinin metnini resmî sürümden doğruladın mı?
   (c) Kırılgan örnek işaretli mi, düzeltmesi ve negatif testi yanında mı?
-  (d) Karar kartı kontrolün neyi garanti etmediğini söylüyor mu?
+  (d) Yazı, varsa karar kartı da, kontrolün neyi garanti etmediğini söylüyor mu?
   (e) Bütünlük ya da yetki kararında fail-closed uygulandı mı ve erişilebilirlik bedeli yazıldı mı?
   (f) Sayı paydasını, örneklemini ve dönemini taşıyor mu; kendi hesabın işaretli mi?
   (g) Sürüme ya da tarihe bağlı bir iddiayı tarihledin mi?
@@ -386,3 +388,8 @@ Bu bölüm serinin üretim ritminin tek kalıcı tanımıdır; HANDOFF ve TRIGGE
   (k)–(m) (§10). Ritim `BATCH=2+1` değişmedi. Yayımlanmış yazı 1–2'nin kimliği, slug'ı, sırası,
   hash'i ve gövdesi değişmedi; gövdedeki "her yazı bir güven sınırı arayacak" sözü Git/GitHub
   yazılarında da Karar kartının "Güven sınırı" maddesiyle tutulur.
+- **2026-12-23 (v1.2):** Kullanıcının açık talebiyle öğretici özet ve iki görünüm eklendi. Tam metin ve
+  özetin nasıl yazılacağı [ortak standarda](../seri-ortak/STANDART.md) taşındı. Kelime aralığı, 1–3
+  "Teşhis et" kutusu, `### Sırada ne var` ve her yazıda karar kartı zorunluluğu kalktı (§3, §4); kart
+  işe yaradığı yerde aynı sekiz maddeyle kalır. §7'de N, yazı ve öğretici özet sayısıdır. Tavan, ritim,
+  kaynak rolleri, komut bloğu ve commit grafiği kuralları değişmedi.

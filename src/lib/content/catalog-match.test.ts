@@ -10,7 +10,7 @@ const article: CatalogArticle = {
   category: "foundations",
   level: "beginner",
   readingOrder: 1,
-  summary: "Kısa özet",
+  summary: "Kısa tanıtım",
   tags: ["ai"],
   contentHash: `sha256:${"a".repeat(64)}`,
   path: "content/series/articles/foundations/bir-baslik.md",

@@ -66,6 +66,8 @@
   12 soru (3 programlamaya giriş [zorunlu], 3 lineer cebir + olasılık/istatistik, 6 veri yapıları-algoritmalar/OS/dijital tasarım/ayrık),
   3 zorunlu + 3 diğer = 6 soru çözülür. PhD: yazılıyı geçen sözlüye girer. Makale 1, 40, 41 ve ARASTIRMA §1 eski; lineer cebir ve dijital
   tasarım için makale yok (yeni başlık kullanıcı kararı). Aynı gün: AI borcu (i) Min-p eleştirisi TMLR listesinde (Kasım 2026); (f) NeurIPS 2026 kitabı hâlâ 404.
+- **[2026-12-23]** `summary` kart ve arama için kısa tanıtımdır; öğretici özet `content/<seri>/ozetler/<slug>.md` dosyasıdır ve `source_hash` ile onaylandığı metne bağlanır. Gövde değişince özet yeniden okunup `ozet-onayla.cjs <slug> --write` ile adıyla onaylanır; hash aracı bunu kendiliğinden yapmaz.
+- **[2026-12-23]** Seri araçlarının ortak kuralları `tools/series/ortak.cjs` içindedir; `--kok=<yol>` depo kökünü değiştirir (test ve deneme içeriği). Yeni seri oraya tek satırla girer.
 - [2026-11-13] **AI bakım run'ı 8 — yalnız durum taraması:** TRIGGER'dan başka talimat yokken run olgu denetimi açmadı;
   §4'ün üç katmanını (kabul listeleri, bütün DOI'lerde Crossref `updated-by`, bütün bağlantılar) yeniledi, borçları denedi,
   kapıları koştu — ana oturumda, ajansız, `docs/seri/BAKIM-RUN8.md` ile. Farklı hostlardaki taramalar (bağlantı, OpenAlex,
@@ -1206,6 +1208,7 @@ ode_modules`, sonra kopyayi sil.
 - **Karar — 11 modelle, 12 `update` kancasıyla canlandırıldı.** Gerçek organizasyona bakılmadı; kurallar yerelde koşulabilir hâle geldi.
 - **Karar — "Kendi organizasyonunda" kutusu iki paragraf:** salt okunur denetim ve öneri ayrı paragrafta (11 ve 12'den itibaren).
 
+- **[2026-12-23]** Özetin ilerlemesi yeni tablo ya da uç nokta açmadan aynı depoda `<articleId>~ozet` kimliğiyle tutulur: `reading_progress.article_id` serbest metin, sıfırlama ve hesap silme aynı satırları kapsıyor, eski istemci kaydı değiştirmeden taşıyor. Migration gerekmiyor.
 ### AI bakım run'ı 8 (2026-11-13)
 - **Karar — olgu denetimi açılmadı.** Kullanıcı yalnız TRIGGER'ı çalıştırdı; HANDOFF ikinci turun 1–40 ve 81–118'e açılmasını
   kullanıcı kararı sayıyor. Run §4'ün üç katmanlı taramasıyla, borçlarla ve kapılarla sınırlı kaldı (YOL-HARITASI #308–#313).

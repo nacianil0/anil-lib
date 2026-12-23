@@ -3,6 +3,8 @@
 > Yaşayan devir dosyası: **yalnızca güncel operasyonel state.** Kurallar `SOZLESME.md`'de, plan ve
 > defterler `YOL-HARITASI.md`'de, kaynak kanıtı `ARASTIRMA.md`'de. Yeni oturum sırasıyla okur:
 > SOZLESME → bu dosya → YOL-HARITASI'nın sıradaki yazıları. Trigger: `docs/seri-guvenlik/TRIGGER.md`.
+> Tam metin ve öğretici özet nasıl yazılır: [ortak standart](../seri-ortak/STANDART.md); yazı bazında
+> durum: [DURUM.md](../seri-ortak/DURUM.md).
 
 Son güncelleme: 2026-12-23 · Durum: **Run 6 tamamlandı (yazı 11–12 yayında, kohort 5; "Organizasyonu Yönetmek" fazı açıldı);
 aynı gün yazı 8 ve 9'da birer yanlış bilgi düzeltildi, 12 buna hizalandı (serinin ilk üç revizyon işareti).**
@@ -21,7 +23,7 @@ Sıradaki run yazı 13–14'ü üretir: 13 bu fazı kapatır, 14 uygulama güven
 | TRIGGER kipi | Üretim (bakım kipi değil); yüksek öncelikli bakım borcu kalmadı, orta ve düşük olanlar `ARASTIRMA.md` §29'da |
 | Rotalar | `/guvenlik` (dinamik, oturum ister), `/guvenlik/[slug]` (`dynamicParams = false`) |
 | İçerik | `content/series-guvenlik/{catalog.json, roadmap.json, articles/<kategori>/<slug>.md, assets/<slug>/*.svg}` |
-| Araçlar | `check-series-content.cjs --series=guvenlik`, `check-series-svg.cjs content/series-guvenlik/assets` (argümansız yalnızca AI serisini tarar), `sync-series-hashes.cjs --series=guvenlik [--write]`, `entegre-batch.cjs --series=guvenlik [--write]` |
+| Araçlar | `check-series-content.cjs --series=guvenlik`, `check-series-ozet.cjs --series=guvenlik`, `check-series-svg.cjs content/series-guvenlik/assets` (argümansız yalnızca AI serisini tarar), `sync-series-hashes.cjs --series=guvenlik [--write]`, `entegre-batch.cjs --series=guvenlik [--write]` |
 
 ## Yayımlanmış yazılar
 

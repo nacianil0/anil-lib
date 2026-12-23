@@ -4,7 +4,8 @@
 > ritmi `docs/seri-boun/SOZLESME.md`'de (batch semantiği: §6), plan `docs/seri-boun/YOL-HARITASI.md`'de,
 > kanıt defteri `docs/seri-boun/ARASTIRMA.md`'de. Yeni oturum SIRASIYLA okur: (1) SOZLESME,
 > (2) bu dosya, (3) YOL-HARITASI'nın ilgili bölümleri. Üretim trigger'ı:
-> `docs/seri-boun/TRIGGER.md`.
+> `docs/seri-boun/TRIGGER.md`. Tam metin ve öğretici özet nasıl yazılır:
+> [ortak standart](../seri-ortak/STANDART.md); yazı bazında durum: [DURUM.md](../seri-ortak/DURUM.md).
 
 Son güncelleme: 2026-10-26 · Durum: **SERİ TAMAMLANDI — 1–41 yayında; bakım run'ı 3 koşuldu
 (2026-10-26): bütün korpus olgu denetiminden geçti, 41 makalenin hepsinde düzeltme yapıldı ve 16
@@ -25,7 +26,7 @@ okuması düzeltildi (bkz. aşağıdaki bölüm); run 2 (2026-09-26), yenileme t
 | Kategori sözlüğü | `interview-method`, `discrete-math`, `data-structures`, `algorithms`, `operating-systems`, `supporting-fundamentals` |
 | Kullanılan kategoriler | 1 + 40–41 → `interview-method`, 2–8 → `discrete-math`, 9–16 → `data-structures`, 17–25 → `algorithms`, 26–35 → `operating-systems`, 36–39 → `supporting-fundamentals`. **Altı kategorinin hepsi kullanımdadır ve seride kategori kararı kalmamıştır.** |
 | Kod dokunuş noktaları | `src/lib/content/series-boun.ts` (seri örneği), `series-content.ts` (ortak fabrika), `schema.ts` (seri başına kategori sözlüğü), `labels.ts`; `SeriesLanding` `basePath/intro/footerNote` prop'ları; `ReaderDashboard` `series[]` prop'u; sync `validArticleIds` = ana ∪ AI ∪ BOUN (katalogdan türetilir) |
-| Araçlar | `node tools/series/check-series-content.cjs --series=boun`, `check-series-svg.cjs content/series-boun/assets`, `sync-series-hashes.cjs --series=boun [--write]`, `entegre-batch.cjs --series=boun [--write]` |
+| Araçlar | `node tools/series/check-series-content.cjs --series=boun`, `check-series-ozet.cjs --series=boun`, `check-series-svg.cjs content/series-boun/assets`, `sync-series-hashes.cjs --series=boun [--write]`, `entegre-batch.cjs --series=boun [--write]` |
 
 ## Bakım run'ı 3'te ne yapıldı (2026-10-26)
 

@@ -4,7 +4,8 @@
 > ritmi `docs/seri/SOZLESME.md`'de (batch semantiği: §7), plan/prerequisite/tekrar/vaat defterleri
 > `docs/seri/YOL-HARITASI.md`'de, UI listesi `content/series/roadmap.json`'dadır. Yeni oturum
 > SIRASIYLA okur: (1) SOZLESME, (2) bu dosya, (3) YOL-HARITASI'nın sıradaki batch'le ilgili
-> bölümleri. Üretim trigger'ı: `docs/seri/TRIGGER.md`.
+> bölümleri. Üretim trigger'ı: `docs/seri/TRIGGER.md`. Tam metin ve öğretici özet nasıl yazılır:
+> [ortak standart](../seri-ortak/STANDART.md); yazı bazında durum: [DURUM.md](../seri-ortak/DURUM.md).
 
 Son güncelleme: 2026-11-13 · Durum: **SERİ TAMAMLANDI — 1–118 yayında (kohort Batch 0 → Batch 28) · roadmap'te `planlandi` satırı yok · trigger bakım kipinde · bakım run'ı 8 tamamlandı (kararlar #308–#314; §4'ün üç katmanlı durum taraması yenilendi: yeni hakemli kalem, yeni düzeltme ilişkisi ve ölü bağlantı yok; 49'da bir künye düzeltildi) · kapsamın uzatılması kullanıcı kararıdır**
 
@@ -404,9 +405,8 @@ Ayrıntı YOL-HARITASI #308–#314'te.
   ikinci okuması 41–80'de iki koşul eksiği, bir yayılım ve dört geri gönderme buldu, yanlış ders bulmadı). **Dışarıda kalan
   ama bilinen:** 75'in Şekil 1'i 3/8 basamağını çizmiyor (metin bunu söylüyor;
   şekle eklemek yeniden çizim işidir).
-- **Özet karşılaştırması yok — bilgi notu (bug-932):** `sync-series-hashes` özeti kataloğa taşımıyor, `assertCatalogMatch`
-  özeti karşılaştırmıyor. Özet değişen her bakım run'ı kataloğu elle (betikle) senkronlar ve sonra iki tarafı karşılaştırır.
-  Araca özet denetimi eklemek kod kararıdır, yapılmadı.
+- **Kısa tanıtım karşılaştırması — KAPANDI (2026-12-23, bug-932):** `sync-series-hashes` artık iki kopyayı
+  karşılaştırır; fark varsa düşer, `--write` frontmatter'dakini kataloğa taşır. Elle senkron gerekmez.
 - **Süresi dolmuş sertifika — KAPANDI (bakım run'ı 6, #300):** 4'teki Gage 1994 (BPE) kopyası
   `www.derczynski.com/papers/archive/BPE_Gage.pdf`; sitenin Let's Encrypt sertifikası 29 Ekim 2026'da dolmuştu ve 2 Kasım'da
   hâlâ dolmuş. Bağlantı aynı belgenin 21 Ekim 2026 tarihli Wayback kopyasına
