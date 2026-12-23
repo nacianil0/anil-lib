@@ -10,6 +10,7 @@ import { mdxComponents } from "@/components/reader/markdown-components";
 import { rehypeCodeLines } from "./rehype-code-lines";
 import { rehypeInlineSvg } from "./rehype-inline-svg";
 import { rehypeReferences } from "./rehype-references";
+import { rehypeTableHeads } from "./rehype-table-heads";
 
 /**
  * Markdown → React for a series chapter and for its teaching summary. The check that
@@ -28,6 +29,7 @@ export async function renderMarkdown(body: string, assetsDir?: string): Promise<
     .use(rehypeSlug)
     .use(rehypeReferences)
     .use(rehypeCodeLines)
+    .use(rehypeTableHeads)
     .use(diagrams)
     .use(rehypeReact, { Fragment, jsx, jsxs, components: mdxComponents })
     .process(body);

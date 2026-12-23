@@ -847,13 +847,36 @@
     background-attachment: local, local, scroll, scroll;
   }
 
-  /* A line longer than the column goes on below itself, set in from where it began. */
+  /*
+     A line longer than the column goes on below itself, set in from where it began but
+     never so far that a deep line has no room left. A note or a column goes down whole.
+  */
   .prose-reader .code-line {
+    --hang: min(calc(var(--indent, 0ch) + 2ch), 24ch);
     display: block;
-    padding-left: calc(var(--indent, 0ch) + 2ch);
-    text-indent: calc(-1 * (var(--indent, 0ch) + 2ch));
+    padding-left: var(--hang);
+    text-indent: calc(-1 * var(--hang));
     white-space: pre-wrap;
     overflow-wrap: anywhere;
+  }
+
+  @media (max-width: 767px) {
+    .prose-reader .code-line {
+      --hang: min(calc(var(--indent, 0ch) + 2ch), 14ch);
+    }
+  }
+
+  .prose-reader .code-cell {
+    display: inline-block;
+    max-width: 100%;
+    text-indent: 0;
+  }
+
+  /* Lines that only mean something under each other stay whole; a narrow screen scrolls them. */
+  .prose-reader .code-drawing .code-line {
+    padding-left: 0;
+    text-indent: 0;
+    white-space: pre;
   }
 
   .prose-reader pre code {
@@ -912,6 +935,11 @@
     background-color: var(--surface-muted);
     white-space: nowrap;
     hyphens: manual;
+  }
+
+  .prose-reader .long-heads th {
+    white-space: normal;
+    text-wrap: balance;
   }
 
   /* The first thing to go is the roomy gutter, and the header's one-line rule. */
