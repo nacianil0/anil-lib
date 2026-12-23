@@ -14,6 +14,7 @@ import { outlinePhases } from "@/lib/content/series-progress";
 import { ReaderShell } from "@/components/reader/reader-shell";
 import { canRead } from "@/lib/auth/access";
 import { getSessionUser, requireCollectionAccess } from "@/lib/auth/session-user";
+import { UI } from "@/lib/content/labels";
 import { VIEW_PARAM, withView } from "@/lib/reader/reading-view";
 
 /**
@@ -37,9 +38,9 @@ export async function generateMetadata({
   // Metadata renders even when the page itself answers 404, so it checks access too:
   // a title must not tell a reader without access what the collection contains.
   const viewer = await getSessionUser();
-  if (!viewer || !canRead(viewer.role, "guvenlik")) return { title: "Bölüm bulunamadı" };
+  if (!viewer || !canRead(viewer.role, "guvenlik")) return { title: UI.notFoundTitle };
   const article = getGuvenlikArticleBySlug(slug);
-  if (!article) return { title: "Bölüm bulunamadı" };
+  if (!article) return { title: UI.notFoundTitle };
   return {
     title: `${article.title} · ${GUVENLIK_TITLE}`,
     description: article.summary,

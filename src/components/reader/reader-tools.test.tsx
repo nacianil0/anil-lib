@@ -7,6 +7,8 @@ import type { ReadingView } from "@/lib/reader-data/reading-unit";
 import { emptyReaderData } from "@/lib/reader-data/schema";
 import { ReaderTools } from "./reader-tools";
 
+vi.mock("next/navigation", () => ({ usePathname: () => "/seri/yazi-2" }));
+
 let phone = false;
 
 const DEVICE = "11111111-1111-4111-8111-111111111111";
@@ -31,14 +33,14 @@ function withPlace(articleId: string) {
   };
 }
 
-function setup(view: ReadingView = "tam") {
+function setup(view: ReadingView = "tam", mode: "local" | "account" = "local") {
   const textRef = createRef<HTMLDivElement>();
   const frameRef = createRef<HTMLElement>();
   const onGoToHeading = vi.fn();
   const onSavePlace = vi.fn();
   render(
     <ReaderPreferencesProvider>
-      <ReaderDataProvider workspaceId="test-workspace" mode="local">
+      <ReaderDataProvider workspaceId="test-workspace" mode={mode}>
         <ReaderTools
           view={view}
           articleId="article-1"
@@ -145,6 +147,25 @@ describe("ReaderTools on a phone", () => {
     fireEvent.click(menu.getByRole("button", { name: "Yazı boyutu ve tema" }));
     expect(panel("Menü")).toBeNull();
     expect(panel("Okuma ayarları")).toBeInTheDocument();
+  });
+
+  it("leads to the account from the menu", () => {
+    setup("ozet", "account");
+    fireEvent.click(button("Menü"));
+    const menu = within(panel("Menü")!);
+    expect(menu.getByRole("link", { name: "Hesabım" })).toHaveAttribute("href", "/hesap");
+    expect(menu.queryByRole("link", { name: "Giriş yap" })).toBeNull();
+  });
+
+  it("offers signing in, and the way back, to a visitor without an account", () => {
+    setup();
+    fireEvent.click(button("Menü"));
+    const menu = within(panel("Menü")!);
+    expect(menu.getByRole("link", { name: "Giriş yap" })).toHaveAttribute(
+      "href",
+      "/login?next=%2Fseri%2Fyazi-2",
+    );
+    expect(menu.queryByRole("link", { name: "Hesabım" })).toBeNull();
   });
 
   it("gives the focus back to the menu button", () => {

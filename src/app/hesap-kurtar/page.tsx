@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { AccountShell } from "@/components/account/account-shell";
+import { SignedInNote } from "@/components/account/signed-in-note";
 import { publicLaunchEnabled } from "@/lib/auth/access";
-import { getGateConfig } from "@/lib/auth/password-gate";
+import { getGateConfig, safeNextPath } from "@/lib/auth/password-gate";
+import { getSessionUser } from "@/lib/auth/session-user";
 import { getDatabaseClient } from "@/lib/db/client";
-import { RecoverForm } from "./recover-form";
+import { RecoverScreen } from "./recover-screen";
 
 export const dynamic = "force-dynamic";
 
@@ -13,41 +14,25 @@ export const metadata: Metadata = {
   robots: { index: false, follow: true },
 };
 
-export default function RecoverPage() {
+type SearchParams = Promise<{ next?: string | string[] }>;
+
+export default async function RecoverPage({ searchParams }: { searchParams: SearchParams }) {
+  const params = await searchParams;
+  const next = safeNextPath(Array.isArray(params.next) ? params.next[0] : params.next);
+  const viewer = await getSessionUser();
   const available = Boolean(publicLaunchEnabled() && getGateConfig() && getDatabaseClient());
+
   return (
-    <AccountShell
-      eyebrow="Parolanı mı unuttun?"
-      title="Hesabını kurtar"
-      intro={
-        <>
-          <p>
-            Hesap açarken verilen kurtarma koduyla yeni bir parola belirle. Kod tek kullanımlık:
-            işlem bitince yerine yenisi verilir ve hesabındaki bütün oturumlar kapanır.
-          </p>
-          <p className="mt-2">
-            Kurtarma kodu yalnızca kendi açtığın okuyucu hesaplarında vardır. Yönetici tarafından
-            açılmış bir hesapsa parolayı yöneticin yeniler.
-          </p>
-        </>
-      }
-    >
-      {available ? (
-        <RecoverForm />
+    <AccountShell signedIn={Boolean(viewer)}>
+      {viewer ? (
+        <SignedInNote username={viewer.username} next={next}>
+          {viewer.role === "reader" && (
+            <p>Parolanı ve kurtarma kodunu Hesabım sayfasından değiştirebilirsin.</p>
+          )}
+        </SignedInNote>
       ) : (
-        <p
-          role="status"
-          className="rounded border border-cool-soft bg-cool-soft px-3 py-2 font-sans text-sm text-cool"
-        >
-          Hesap kurtarma şu anda kullanılamıyor.
-        </p>
+        <RecoverScreen available={available} next={next} />
       )}
-      <p className="mt-8 font-sans text-sm text-text-muted">
-        Parolanı hatırladın mı?{" "}
-        <Link href="/login" className="text-accent underline underline-offset-4 hover:no-underline">
-          Giriş yap
-        </Link>
-      </p>
     </AccountShell>
   );
 }

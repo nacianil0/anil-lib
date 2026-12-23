@@ -12,7 +12,13 @@ import {
 } from "@/lib/auth/password-gate";
 import { verifyPassword } from "@/lib/auth/password";
 import { newPasswordProblem } from "@/lib/auth/password-policy";
-import { bucketKey, isOverLimit, RATE_LIMITS, recordHit } from "@/lib/auth/rate-limit";
+import {
+  bucketKey,
+  isOverLimit,
+  RATE_LIMITS,
+  recordHit,
+  tooManyAttempts,
+} from "@/lib/auth/rate-limit";
 import {
   deleteReaderAccount,
   findReaderCredentialsById,
@@ -22,6 +28,7 @@ import {
 } from "@/lib/auth/reader-accounts";
 import { clearSessionCookie, issueSessionCookie } from "@/lib/auth/session-cookie";
 import { getSessionUser } from "@/lib/auth/session-user";
+import { normalizeUsername } from "@/lib/auth/user-schema";
 import { getDatabaseClient } from "@/lib/db/client";
 import type { AccountActionState } from "./account-state";
 
@@ -57,10 +64,8 @@ async function verifyCurrentPassword(formData: FormData): Promise<Verified> {
     ) {
       return {
         ok: false,
-        state: {
-          status: "error",
-          message: "Çok fazla hatalı deneme oldu. Birkaç dakika sonra yeniden dene.",
-        },
+        // Both limits run over the same window.
+        state: { status: "error", message: tooManyAttempts(RATE_LIMITS.loginAccount) },
       };
     }
     const account = await findReaderCredentialsById(sql, user.id);
@@ -74,7 +79,10 @@ async function verifyCurrentPassword(formData: FormData): Promise<Verified> {
         recordHit(sql, ipKey, RATE_LIMITS.loginIp),
         recordHit(sql, accountKey, RATE_LIMITS.loginAccount),
       ]);
-      return { ok: false, state: { status: "error", message: "Şu anki parolan eşleşmedi." } };
+      return {
+        ok: false,
+        state: { status: "error", field: "current", message: "Şu anki parolan eşleşmedi." },
+      };
     }
     return { ok: true, account, sql, secret: config.cookieSecret };
   } catch (error) {
@@ -102,15 +110,21 @@ export async function changePasswordAction(
 
   const password = formData.get("password");
   const confirm = formData.get("confirm");
-  if (typeof password !== "string" || typeof confirm !== "string") {
-    return { status: "error", message: "Yeni parolayı iki kez yaz." };
+  if (typeof password !== "string") {
+    return { status: "error", field: "password", message: "Yeni parolanı yaz." };
   }
   const problem = newPasswordProblem(password, account.username);
-  if (problem) return { status: "error", message: problem };
-  if (password !== confirm)
-    return { status: "error", message: "Yeni parolalar birbirini tutmuyor." };
+  if (problem) return { status: "error", field: "password", message: problem };
+  // The form asks once; a tab opened before that still sends the second one.
+  if (confirm !== null && password !== confirm) {
+    return { status: "error", field: "confirm", message: "Yeni parolalar birbirini tutmuyor." };
+  }
   if (await verifyPassword(password, account.passwordHash)) {
-    return { status: "error", message: "Yeni parola şu ankinden farklı olmalı." };
+    return {
+      status: "error",
+      field: "password",
+      message: "Yeni parola şu ankinden farklı olmalı.",
+    };
   }
 
   try {
@@ -166,8 +180,14 @@ export async function deleteAccountAction(
 ): Promise<AccountActionState> {
   const verified = await verifyCurrentPassword(formData);
   if (!verified.ok) return verified.state;
-  if (formData.get("confirmUsername") !== verified.account.username) {
-    return { status: "error", message: "Onay için kullanıcı adını tam olarak yaz." };
+  // Read as the sign-in form reads it: "Okur" and "okur" are one name.
+  const typedName = normalizeUsername(String(formData.get("confirmUsername") ?? ""));
+  if (typedName !== verified.account.username) {
+    return {
+      status: "error",
+      field: "confirmUsername",
+      message: `Kullanıcı adın tutmuyor. Şunu yaz: ${verified.account.username}`,
+    };
   }
   try {
     await deleteReaderAccount(verified.sql, verified.account);
@@ -177,5 +197,5 @@ export async function deleteAccountAction(
   }
   await clearSessionCookie();
   revalidatePath("/", "layout");
-  redirect("/login?notice=deleted");
+  redirect("/?notice=deleted");
 }

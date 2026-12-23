@@ -89,7 +89,7 @@ function ChapterRow({
         <span className="text-right font-sans text-xs tabular-nums text-text-muted">
           {pad(article.readingOrder)}
         </span>
-        <span className="min-w-0">
+        <span className="min-w-0 break-words">
           <span className="font-serif text-base leading-snug text-text group-hover/row:text-accent">
             {article.title}
           </span>
@@ -202,7 +202,7 @@ export function PhaseList({
                 <span className="w-5 shrink-0 text-right font-sans text-sm tabular-nums text-text-muted">
                   {phase.number}
                 </span>
-                <h3 className="min-w-0 flex-1 font-serif text-lg font-semibold leading-snug">
+                <h3 className="min-w-0 flex-1 break-words font-serif text-lg font-semibold leading-snug">
                   {phase.title}
                 </h3>
                 <span className="shrink-0 font-sans text-xs tabular-nums text-text-muted">
@@ -238,7 +238,7 @@ export function PhaseList({
         <Disclosure
           heading={
             <>
-              <h3 className="min-w-0 flex-1 pl-7 font-serif text-lg leading-snug text-text-muted">
+              <h3 className="min-w-0 flex-1 break-words pl-7 font-serif text-lg leading-snug text-text-muted">
                 {UI.plannedChapters}
               </h3>
               <span className="shrink-0 font-sans text-xs tabular-nums text-text-muted">
@@ -256,7 +256,9 @@ export function PhaseList({
                 <span className="text-right font-sans text-xs tabular-nums">
                   {pad(entry.order)}
                 </span>
-                <span className="font-serif text-base leading-snug">{entry.title}</span>
+                <span className="min-w-0 break-words font-serif text-base leading-snug">
+                  {entry.title}
+                </span>
               </li>
             ))}
           </ol>

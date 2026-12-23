@@ -1,15 +1,20 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import {
   ALargeSmall,
   ChevronRight,
+  CircleUser,
   CloudOff,
   Ellipsis,
   Highlighter,
   List,
+  LogIn,
   type LucideIcon,
 } from "lucide-react";
+import { withReturn } from "@/components/site/site-header";
 import { toolbarButton } from "@/components/ui/classes";
 import { UI } from "@/lib/content/labels";
 import { useReaderPreferences } from "@/lib/preferences/use-reader-preferences";
@@ -48,6 +53,9 @@ const TOOLS: Record<Tool, { title: string; short: string; menu: string; Icon: Lu
     Icon: ALargeSmall,
   },
 };
+
+const menuRow =
+  "flex min-h-12 w-full items-center gap-3 px-4 text-left text-base transition-colors hover:bg-surface-muted";
 
 type Props = {
   view: ReadingView;
@@ -156,11 +164,7 @@ export function ReaderTools({
               const { menu, Icon } = TOOLS[tool];
               return (
                 <li key={tool}>
-                  <button
-                    type="button"
-                    onClick={() => setOpen(tool)}
-                    className="flex min-h-12 w-full items-center gap-3 px-4 text-left text-base transition-colors hover:bg-surface-muted"
-                  >
+                  <button type="button" onClick={() => setOpen(tool)} className={menuRow}>
                     <Icon className="h-5 w-5 shrink-0 text-text-muted" aria-hidden="true" />
                     <span>{menu}</span>
                     {tool === "marks" && markCount > 0 && <Count value={markCount} />}
@@ -172,6 +176,9 @@ export function ReaderTools({
                 </li>
               );
             })}
+            <li>
+              <AccountRow />
+            </li>
           </ul>
           <SyncLine className="border-t border-border px-4 py-2" />
         </ToolbarPanel>
@@ -227,6 +234,23 @@ export function ReaderTools({
         </ToolbarPanel>
       )}
     </div>
+  );
+}
+
+/** The reader has no site header: on a phone this is where the account is looked for. */
+function AccountRow() {
+  const { mode } = useReaderData();
+  const pathname = usePathname();
+  const signedOut = mode === "local";
+  const Icon = signedOut ? LogIn : CircleUser;
+  return (
+    <Link
+      href={signedOut ? withReturn("/login", pathname ?? undefined) : "/hesap"}
+      className={menuRow}
+    >
+      <Icon className="h-5 w-5 shrink-0 text-text-muted" aria-hidden="true" />
+      {signedOut ? UI.signIn : UI.account}
+    </Link>
   );
 }
 

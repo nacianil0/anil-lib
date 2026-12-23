@@ -1,8 +1,12 @@
 import type { Metadata } from "next";
-import { AccountShell } from "@/components/account/account-shell";
+import Link from "next/link";
+import { ChevronRight } from "lucide-react";
 import { logout } from "@/app/login/actions";
-import { secondaryButtonClass } from "@/components/account/form-field";
+import { AccountHeading } from "@/components/account/account-heading";
+import { AccountShell } from "@/components/account/account-shell";
+import { buttonSecondary } from "@/components/ui/classes";
 import { requireSessionUser } from "@/lib/auth/session-user";
+import { accessSentence } from "@/lib/content/series-shelf";
 import { AccountForms } from "./account-forms";
 
 /** Renders per request: it shows the signed-in account and must never be prerendered. */
@@ -15,7 +19,10 @@ export const metadata: Metadata = {
 
 function formatDate(value: string): string {
   try {
-    return new Intl.DateTimeFormat("tr-TR", { dateStyle: "long" }).format(new Date(value));
+    return new Intl.DateTimeFormat("tr-TR", {
+      dateStyle: "long",
+      timeZone: "Europe/Istanbul",
+    }).format(new Date(value));
   } catch {
     return "";
   }
@@ -26,43 +33,33 @@ export default async function AccountPage() {
   const isReader = user.role === "reader";
 
   return (
-    <AccountShell
-      signedIn
-      eyebrow={isReader ? "Okuyucu hesabı" : "Hesap"}
-      title="Hesabım"
-      intro={
-        <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">
-          <dt className="text-text-faint">Kullanıcı adı</dt>
-          <dd className="text-text">{user.username}</dd>
-          <dt className="text-text-faint">Erişim</dt>
-          <dd className="text-text">
-            {isReader
-              ? "Sıfırdan Yüze: Yapay Zekâ ve Güven Sınırı serileri"
-              : user.role === "owner"
-                ? "Bütün seriler, arşiv ve yönetim"
-                : "Yönetici tarafından açılmış hesap"}
-          </dd>
-          {isReader && (
-            <>
-              <dt className="text-text-faint">Açılış</dt>
-              <dd className="text-text">{formatDate(user.createdAt)}</dd>
-            </>
-          )}
-        </dl>
-      }
-    >
-      {isReader ? (
-        <AccountForms username={user.username} />
-      ) : (
-        <p className="font-sans text-sm leading-relaxed text-text-muted">
-          Bu hesap yönetici tarafından açıldı; parolası da yönetici tarafından yönetilir.
-        </p>
-      )}
-      <form action={logout} className="mt-10 border-t border-border pt-6">
-        <button type="submit" className={secondaryButtonClass}>
-          Oturumu kapat
+    <AccountShell signedIn current="hesap">
+      <AccountHeading title="Hesabım">
+        <p className="break-words text-base font-semibold text-text">{user.username}</p>
+        <p>{accessSentence(user.role)}</p>
+        {isReader && <p>Hesap açılışı: {formatDate(user.createdAt)}</p>}
+        {user.role === "user" && <p>Bu hesabı yönetici açtı. Parolanı değiştirmek için ona yaz.</p>}
+      </AccountHeading>
+      <form action={logout} className="mt-5">
+        <button type="submit" className={buttonSecondary}>
+          Çıkış yap
         </button>
       </form>
+
+      {user.role === "owner" && (
+        <Link
+          href="/yonetim"
+          className="mt-10 flex min-h-14 items-center justify-between gap-3 border-y border-border font-sans text-base font-medium transition-colors hover:text-accent"
+        >
+          Kullanıcılar
+          <ChevronRight className="h-5 w-5 shrink-0 text-text-muted" aria-hidden="true" />
+        </Link>
+      )}
+      {isReader && (
+        <div className="mt-10">
+          <AccountForms username={user.username} workspaceId={user.workspaceId} />
+        </div>
+      )}
     </AccountShell>
   );
 }

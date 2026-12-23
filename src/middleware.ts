@@ -35,7 +35,6 @@ export async function middleware(request: NextRequest) {
     if (isGateIntended() || process.env.NODE_ENV === "production") {
       const url = request.nextUrl.clone();
       url.pathname = "/login";
-      url.searchParams.set("error", "config");
       url.searchParams.set("next", safeNextPath(pathname));
       return NextResponse.redirect(url);
     }

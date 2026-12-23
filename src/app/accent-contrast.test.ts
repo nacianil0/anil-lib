@@ -91,3 +91,17 @@ describe("notice text on the cool tint", () => {
     expect(contrast(cool, soft), `${theme} ${cool} on ${soft}`).toBeGreaterThanOrEqual(4.5);
   });
 });
+
+/** The edge of a field is the only thing that shows where to type (WCAG 1.4.11). */
+describe("the edge of a form field", () => {
+  const css = readFileSync(GLOBALS_CSS, "utf8");
+
+  it.each([":root", ".dark", ".sepia"])("keeps 3:1 against page and field in %s", (theme) => {
+    const edge = luminance(themeToken(css, theme, "field-border"));
+    for (const ground of ["bg", "surface"]) {
+      const other = luminance(themeToken(css, theme, ground));
+      const ratio = (Math.max(edge, other) + 0.05) / (Math.min(edge, other) + 0.05);
+      expect(ratio, `${theme} --field-border on --${ground}`).toBeGreaterThanOrEqual(3);
+    }
+  });
+});

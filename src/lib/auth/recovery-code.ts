@@ -9,10 +9,16 @@
  * use — every successful recovery replaces it.
  */
 import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
+import {
+  isRecoveryCodeShaped,
+  normalizeRecoveryCode,
+  RECOVERY_CODE_SYMBOLS as SYMBOLS,
+} from "./recovery-code-format";
+
+export { normalizeRecoveryCode };
 
 /** Crockford base32: no I, L, O or U, so the code survives being read aloud or copied by hand. */
 const ALPHABET = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
-const SYMBOLS = 25;
 const GROUP = 5;
 
 export function generateRecoveryCode(): string {
@@ -28,18 +34,6 @@ export function generateRecoveryCode(): string {
   return code.match(new RegExp(`.{1,${GROUP}}`, "g"))!.join("-");
 }
 
-/**
- * Accepts the code the way people type it back: any case, with or without the
- * dashes and spaces, and with the letters Crockford reads as digits.
- */
-export function normalizeRecoveryCode(raw: string): string {
-  return raw
-    .toUpperCase()
-    .replace(/[\s-]+/g, "")
-    .replace(/O/g, "0")
-    .replace(/[IL]/g, "1");
-}
-
 export function hashRecoveryCode(code: string): string {
   return createHash("sha256").update(normalizeRecoveryCode(code), "utf8").digest("hex");
 }
@@ -47,7 +41,7 @@ export function hashRecoveryCode(code: string): string {
 /** Constant-time check of a typed code against a stored digest. Malformed input is a miss. */
 export function verifyRecoveryCode(typed: string, storedHash: string): boolean {
   const normalized = normalizeRecoveryCode(typed);
-  if (normalized.length !== SYMBOLS || /[^0-9A-HJKMNP-TV-Z]/.test(normalized)) return false;
+  if (!isRecoveryCodeShaped(normalized)) return false;
   if (!/^[a-f0-9]{64}$/.test(storedHash)) return false;
   const actual = Buffer.from(hashRecoveryCode(normalized), "hex");
   const expected = Buffer.from(storedHash, "hex");

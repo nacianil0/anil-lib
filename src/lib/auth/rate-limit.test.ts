@@ -1,6 +1,13 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { NeonQueryFunction } from "@neondatabase/serverless";
-import { bucketKey, currentHits, isOverLimit, RATE_LIMITS, recordHit } from "./rate-limit";
+import {
+  bucketKey,
+  currentHits,
+  isOverLimit,
+  minutesUntilReset,
+  RATE_LIMITS,
+  recordHit,
+} from "./rate-limit";
 
 type Call = { text: string; params: unknown[] };
 const calls: Call[] = [];
@@ -77,5 +84,15 @@ describe("counters", () => {
       ),
     );
     vi.restoreAllMocks();
+  });
+});
+
+describe("minutesUntilReset", () => {
+  it("counts down to the end of the clock window, never to zero", () => {
+    const at = (time: string) => Date.parse(`2026-12-23T${time}Z`);
+    expect(minutesUntilReset(RATE_LIMITS.registerIp, at("10:18:00"))).toBe(42);
+    expect(minutesUntilReset(RATE_LIMITS.registerIp, at("10:59:59"))).toBe(1);
+    expect(minutesUntilReset(RATE_LIMITS.registerIp, at("10:00:00"))).toBe(60);
+    expect(minutesUntilReset(RATE_LIMITS.recoverIp, at("10:20:30"))).toBe(10);
   });
 });

@@ -7,10 +7,16 @@ import { clientIpFrom } from "@/lib/auth/client-ip";
 import { formTokenIsValid } from "@/lib/auth/form-token";
 import { getGateConfig, safeNextPath } from "@/lib/auth/password-gate";
 import { newPasswordProblem } from "@/lib/auth/password-policy";
-import { bucketKey, RATE_LIMITS, recordHit } from "@/lib/auth/rate-limit";
+import {
+  bucketKey,
+  RATE_LIMITS,
+  recordHit,
+  tooManyAttempts,
+  type RateLimitRule,
+} from "@/lib/auth/rate-limit";
 import { createReaderAccount } from "@/lib/auth/reader-accounts";
 import { issueSessionCookie } from "@/lib/auth/session-cookie";
-import { usernameSchema } from "@/lib/auth/user-schema";
+import { normalizeUsername, usernameProblem } from "@/lib/auth/user-schema";
 import { DuplicateUsernameError } from "@/lib/auth/users";
 import { getDatabaseClient } from "@/lib/db/client";
 import type { RegisterState } from "./register-state";
@@ -43,13 +49,13 @@ const GENERIC_FAILURE = "Hesap açılamadı. Sayfayı yenileyip yeniden dene.";
  * Public sign-up. A server action is a public endpoint, so every rule is enforced
  * here, not in the form:
  *
- *  - The new account is a `reader`: it can read the AI and Güven Sınırı series and
- *    nothing else (`lib/auth/access.ts`). Nothing submitted can change that — there is
+ *  - The new account is a `reader` and reads what `lib/auth/access.ts` gives that role,
+ *    nothing else. Nothing submitted can change that — there is
  *    no role field, and the account is written to `reader_accounts`, which no
  *    privileged check ever reads.
- *  - Every attempt counts against the address and against a global hourly ceiling
- *    before anything else runs, so probing which usernames are taken cannot be done
- *    at scale (OWASP Authentication Cheat Sheet, user enumeration).
+ *  - Every attempt that would tell whether a name is taken counts against the address
+ *    and against a global hourly ceiling first, so usernames cannot be probed at scale
+ *    (OWASP Authentication Cheat Sheet, user enumeration).
  *  - A filled-in hidden field or a form posted faster than a person types is turned
  *    away with the same message as any other failure.
  */
@@ -72,8 +78,36 @@ async function register(formData: FormData): Promise<RegisterState> {
     return { status: "error", message: "Hesap açma şu anda kullanılamıyor." };
   }
 
+  const honeypot = formData.get("website");
+  if (typeof honeypot === "string" && honeypot.trim() !== "") {
+    return { status: "error", message: GENERIC_FAILURE };
+  }
+  if (!formTokenIsValid(formData.get("issued"), config.cookieSecret)) {
+    return { status: "error", message: GENERIC_FAILURE };
+  }
+
+  const typedName = String(formData.get("username") ?? "");
+  const nameProblem = usernameProblem(typedName);
+  if (nameProblem) return { status: "error", field: "username", message: nameProblem };
+  const username = normalizeUsername(typedName);
+  if (RESERVED_USERNAMES.has(username)) {
+    return { status: "error", field: "username", message: "Bu kullanıcı adı kullanılamaz." };
+  }
+
+  const password = formData.get("password");
+  const confirm = formData.get("confirm");
+  if (typeof password !== "string") return { status: "error", message: GENERIC_FAILURE };
+  const problem = newPasswordProblem(password, username);
+  if (problem) return { status: "error", field: "password", message: problem };
+  // The form asks once; a tab opened before that still sends the second one.
+  if (confirm !== null && password !== confirm) {
+    return { status: "error", field: "confirm", message: "Parolalar birbirini tutmuyor." };
+  }
+
+  // Counted here and not earlier: only from this point on does an attempt learn whether a
+  // name is taken, and a mistake people can put right costs them nothing.
   const ip = clientIpFrom(await headers());
-  let overLimit = false;
+  let limit: RateLimitRule | null = null;
   try {
     const [byAddress, overall] = await Promise.all([
       recordHit(
@@ -87,53 +121,18 @@ async function register(formData: FormData): Promise<RegisterState> {
         RATE_LIMITS.registerAll,
       ),
     ]);
-    overLimit = byAddress > RATE_LIMITS.registerIp.limit || overall > RATE_LIMITS.registerAll.limit;
+    if (byAddress > RATE_LIMITS.registerIp.limit) limit = RATE_LIMITS.registerIp;
+    else if (overall > RATE_LIMITS.registerAll.limit) limit = RATE_LIMITS.registerAll;
   } catch (error) {
     // Without a working limiter sign-up stays closed rather than unthrottled.
     console.error("[kayit] limiter unavailable", error);
     return { status: "error", message: "Hesap açma şu anda kullanılamıyor." };
   }
-  if (overLimit) {
-    return {
-      status: "error",
-      message: "Bu bağlantıdan kısa sürede çok fazla deneme yapıldı. Bir saat sonra yeniden dene.",
-    };
-  }
-
-  const honeypot = formData.get("website");
-  if (typeof honeypot === "string" && honeypot.trim() !== "") {
-    return { status: "error", message: GENERIC_FAILURE };
-  }
-  if (!formTokenIsValid(formData.get("issued"), config.cookieSecret)) {
-    return { status: "error", message: GENERIC_FAILURE };
-  }
-
-  const username = usernameSchema.safeParse(formData.get("username") ?? "");
-  if (!username.success) {
-    return {
-      status: "error",
-      field: "username",
-      message: username.error.issues[0]?.message ?? "Kullanıcı adı geçersiz.",
-    };
-  }
-  if (RESERVED_USERNAMES.has(username.data)) {
-    return { status: "error", field: "username", message: "Bu kullanıcı adı kullanılamaz." };
-  }
-
-  const password = formData.get("password");
-  const confirm = formData.get("confirm");
-  if (typeof password !== "string" || typeof confirm !== "string") {
-    return { status: "error", message: GENERIC_FAILURE };
-  }
-  const problem = newPasswordProblem(password, username.data);
-  if (problem) return { status: "error", field: "password", message: problem };
-  if (password !== confirm) {
-    return { status: "error", field: "confirm", message: "Parolalar birbirini tutmuyor." };
-  }
+  if (limit) return { status: "error", message: tooManyAttempts(limit) };
 
   let created;
   try {
-    created = await createReaderAccount(sql, { username: username.data, password });
+    created = await createReaderAccount(sql, { username, password });
   } catch (error) {
     if (error instanceof DuplicateUsernameError) {
       // Unavoidable without e-mail: the name has to be reported as taken. The limits

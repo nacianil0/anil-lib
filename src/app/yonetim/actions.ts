@@ -11,7 +11,7 @@ import type { ResetReadingState } from "./reset-reading-state";
 
 /**
  * Renders a failure into something the owner can act on. This screen is owner-only,
- * so the underlying Postgres code and message are shown rather than swallowed — a
+ * so the underlying Postgres code and message go with the answer, behind "Ayrıntı" — a
  * bare 500 gives nobody anything to work with. Never includes a stack or the
  * connection string.
  */
@@ -52,9 +52,11 @@ export async function createUserAction(
       password: formData.get("password") ?? "",
     });
     if (!parsed.success) {
+      const issue = parsed.error.issues[0];
       return {
         status: "error",
-        message: parsed.error.issues[0]?.message ?? "Girdiğin bilgiler geçersiz.",
+        field: issue?.path[0] === "password" ? "password" : "username",
+        message: issue?.message ?? "Girdiğin bilgiler geçersiz.",
       };
     }
 
@@ -62,7 +64,8 @@ export async function createUserAction(
     if (!sql) {
       return {
         status: "error",
-        message: "Veritabanı yapılandırılmamış; kullanıcı oluşturulamıyor.",
+        message: "Kullanıcı şu anda oluşturulamıyor.",
+        detail: "Veritabanı bağlantısı tanımlı değil (DATABASE_URL).",
       };
     }
 
@@ -75,10 +78,14 @@ export async function createUserAction(
       });
     } catch (error) {
       if (error instanceof DuplicateUsernameError) {
-        return { status: "error", message: "Bu kullanıcı adı zaten var." };
+        return { status: "error", field: "username", message: "Bu kullanıcı adı zaten var." };
       }
       console.error("[yonetim] user creation failed", error);
-      return { status: "error", message: `Kullanıcı oluşturulamadı — ${describeError(error)}` };
+      return {
+        status: "error",
+        message: "Kullanıcı oluşturulamadı. Yeniden dene.",
+        detail: describeError(error),
+      };
     }
 
     // Deliberately no revalidatePath here. Revalidating makes Next re-render this
@@ -88,7 +95,11 @@ export async function createUserAction(
     return { status: "success", username: created.username };
   } catch (error) {
     console.error("[yonetim] createUserAction failed", error);
-    return { status: "error", message: `Beklenmeyen hata — ${describeError(error)}` };
+    return {
+      status: "error",
+      message: "Kullanıcı oluşturulamadı. Yeniden dene.",
+      detail: describeError(error),
+    };
   }
 }
 
@@ -128,7 +139,7 @@ export async function resetReadingAction(
     if (!sql) {
       return {
         status: "error",
-        message: "Veritabanı yapılandırılmamış; okuma geçmişi sıfırlanamıyor.",
+        message: "İlerleme şu anda sıfırlanamıyor: veritabanı bağlantısı tanımlı değil.",
       };
     }
 
@@ -162,6 +173,6 @@ export async function resetReadingAction(
     };
   } catch (error) {
     console.error("[yonetim] resetReadingAction failed", error);
-    return { status: "error", message: `Sıfırlanamadı — ${describeError(error)}` };
+    return { status: "error", message: `Sıfırlanamadı. ${describeError(error)}` };
   }
 }

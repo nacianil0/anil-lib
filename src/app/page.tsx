@@ -27,6 +27,7 @@ import { canRead, type ReadableCollection } from "@/lib/auth/access";
 import { getSessionUser } from "@/lib/auth/session-user";
 import { SITE_DESCRIPTION, SITE_NAME } from "@/lib/site";
 import { ReaderDashboard, type DashboardSeries } from "@/components/dashboard/reader-dashboard";
+import { arrivalFrom } from "@/lib/account-arrival";
 import { PublicHome, type SampleReading } from "@/components/home/public-home";
 
 /**
@@ -107,9 +108,16 @@ function publicHomeProps() {
   };
 }
 
-export default async function HomePage() {
+export default async function HomePage({
+  searchParams,
+}: {
+  searchParams: Promise<{ notice?: string | string[] }>;
+}) {
   const user = await getSessionUser();
-  if (!user) return <PublicHome {...publicHomeProps()} />;
+  if (!user) {
+    const { notice } = await searchParams;
+    return <PublicHome {...publicHomeProps()} arrival={arrivalFrom(notice)} />;
+  }
 
   const isOwner = user.role === "owner";
   const series: Array<{ collection: ReadableCollection; entry: DashboardSeries }> = [

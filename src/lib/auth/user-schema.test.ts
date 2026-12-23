@@ -7,6 +7,7 @@ import {
   normalizeUsername,
   OWNER_WORKSPACE_ID,
   ownerUsername,
+  usernameProblem,
   usernameSchema,
 } from "./user-schema";
 
@@ -97,5 +98,19 @@ describe("localOwnerUser", () => {
       role: "owner",
       lastLoginAt: null,
     });
+  });
+});
+
+describe("usernameProblem", () => {
+  it.each([
+    ["ayse.okur", null],
+    ["ayşe.okur", "Kullanıcı adında “ş” kullanılamaz; örneğin ayse.okur yaz."],
+    ["Ayşe Okur", "Kullanıcı adında “ş” ve boşluk kullanılamaz; örneğin ayse.okur yaz."],
+    ["İrem Işık", "Kullanıcı adında “İ”, boşluk, “ş” ve “ı” kullanılamaz; örneğin irem.isik yaz."],
+    // Nothing to suggest where dropping an accent does not make the name fit.
+    ["ayse@okur", "Kullanıcı adında “@” kullanılamaz."],
+    ["çç", "Kullanıcı adı en az 3 karakter olmalı."],
+  ])("names what is wrong with %s", (typed, message) => {
+    expect(usernameProblem(typed)).toBe(message);
   });
 });

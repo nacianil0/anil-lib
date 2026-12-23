@@ -33,7 +33,7 @@ type Props = {
   /** Page-specific controls placed before the account links. */
   actions?: ReactNode;
   /** The account page the visitor is on, marked as the current link. */
-  current?: "login" | "kayit" | "hesap";
+  current?: "hesap";
   width?: SiteWidth;
 };
 
@@ -60,7 +60,7 @@ export function SiteHeader({
       </a>
       <div
         className={cn(
-          "mx-auto flex min-h-16 items-center justify-between gap-3 px-5 sm:px-8",
+          "mx-auto flex min-h-16 flex-wrap items-center justify-between gap-x-3 px-5 sm:px-8",
           SITE_WIDTH[width],
         )}
       >
@@ -71,7 +71,7 @@ export function SiteHeader({
           {SITE_NAME}
         </Link>
         {!minimal && (
-          <nav aria-label="Hesap" className="flex min-w-0 items-center gap-1 sm:gap-1.5">
+          <nav aria-label="Hesap" className="flex min-w-0 flex-wrap items-center gap-1 sm:gap-1.5">
             {actions}
             {signedIn ? (
               <Link
@@ -83,18 +83,10 @@ export function SiteHeader({
               </Link>
             ) : (
               <>
-                <Link
-                  href={withReturn("/login", returnTo)}
-                  aria-current={current === "login" ? "page" : undefined}
-                  className={navLink}
-                >
+                <Link href={withReturn("/login", returnTo)} className={navLink}>
                   Giriş
                 </Link>
-                <Link
-                  href={withReturn("/kayit", returnTo)}
-                  aria-current={current === "kayit" ? "page" : undefined}
-                  className={navButton}
-                >
+                <Link href={withReturn("/kayit", returnTo)} className={navButton}>
                   Hesap aç
                 </Link>
               </>

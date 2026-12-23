@@ -7,7 +7,9 @@ import {
   loadBounRoadmap,
 } from "@/lib/content/series-boun";
 import { SeriesLanding } from "@/components/series/series-landing";
-import { requireCollectionAccess } from "@/lib/auth/session-user";
+import { canRead } from "@/lib/auth/access";
+import { getSessionUser, requireCollectionAccess } from "@/lib/auth/session-user";
+import { UI } from "@/lib/content/labels";
 
 /**
  * Renders per request: the page resolves the signed-in account and scopes reader
@@ -15,10 +17,12 @@ import { requireCollectionAccess } from "@/lib/auth/session-user";
  */
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: BOUN_TITLE,
-  description: BOUN_SUBTITLE,
-};
+/** Written before the page answers 404, so a closed series is not named here either. */
+export async function generateMetadata(): Promise<Metadata> {
+  const viewer = await getSessionUser();
+  if (!canRead(viewer?.role ?? null, "boun")) return { title: UI.notFoundTitle };
+  return { title: BOUN_TITLE, description: BOUN_SUBTITLE };
+}
 
 export default async function BounPage() {
   const user = await requireCollectionAccess("boun", "/boun");

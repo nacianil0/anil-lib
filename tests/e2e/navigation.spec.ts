@@ -25,18 +25,20 @@ async function waitForReader(page: Page) {
 
 test.describe("site header", () => {
   test("every page outside the reader leads home and offers the way in", async ({ page }) => {
-    for (const target of ["/", "/seri", "/gizlilik", "/kayit", "/login", "/hesap-kurtar"]) {
+    // The three pages that are the way in do not repeat it above themselves.
+    const waysIn = ["/kayit", "/login", "/hesap-kurtar"];
+    for (const target of ["/", "/seri", "/gizlilik", ...waysIn]) {
       await page.goto(target);
       const banner = page.getByRole("banner");
       await expect(
         banner.getByRole("link", { name: "Anıl Lib", exact: true }),
         target,
       ).toHaveAttribute("href", "/");
-      await expect(banner.getByRole("link", { name: "Giriş", exact: true }), target).toBeVisible();
-      await expect(
-        banner.getByRole("link", { name: "Hesap aç", exact: true }),
-        target,
-      ).toBeVisible();
+      for (const name of ["Giriş", "Hesap aç"]) {
+        await expect(banner.getByRole("link", { name, exact: true }), target).toHaveCount(
+          waysIn.includes(target) ? 0 : 1,
+        );
+      }
       await expect(page.locator("main#main"), target).toHaveCount(1);
       await expect(page.getByRole("heading", { level: 1 }), target).toHaveCount(1);
     }
@@ -183,7 +185,10 @@ test.describe("reading list", () => {
 
 test.describe("sign-in form", () => {
   test("ties the error to the fields it is about", async ({ page }) => {
-    await page.goto("/login?error=invalid");
+    await page.goto("/login");
+    await page.getByLabel("Kullanıcı adı", { exact: true }).fill("kimse-yok");
+    await page.getByLabel("Parola", { exact: true }).fill("yanlis-parola");
+    await page.getByRole("button", { name: "Giriş yap", exact: true }).click();
     // Scoped to the page: Next's route announcer is an alert region of its own.
     await expect(page.locator("main").getByRole("alert")).toHaveText(
       "Kullanıcı adı veya parola hatalı.",
@@ -193,7 +198,10 @@ test.describe("sign-in form", () => {
       await expect(field).toHaveAttribute("aria-describedby", "login-error");
       await expect(field).toHaveAttribute("aria-invalid", "true");
     }
-    await expect(page.getByLabel("Kullanıcı adı", { exact: true })).toBeFocused();
+    // The name stays; only the password is typed again.
+    await expect(page.getByLabel("Kullanıcı adı", { exact: true })).toHaveValue("kimse-yok");
+    await expect(page.getByLabel("Parola", { exact: true })).toHaveValue("");
+    await expect(page.getByLabel("Parola", { exact: true })).toBeFocused();
   });
 });
 

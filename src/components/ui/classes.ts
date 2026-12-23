@@ -9,11 +9,11 @@
 
 /** The page's one main action: a filled accent button. */
 export const buttonPrimary =
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-accent-fill px-5 font-sans text-sm font-semibold text-white transition-opacity hover:opacity-90 disabled:cursor-wait disabled:opacity-60";
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-accent-fill px-5 font-sans text-sm font-semibold text-white transition-opacity hover:opacity-90 disabled:cursor-wait disabled:opacity-60 aria-disabled:cursor-wait aria-disabled:opacity-60";
 
 /** A second, equal-weight choice next to the primary one: an outlined button. */
 export const buttonSecondary =
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-border-strong px-5 font-sans text-sm font-semibold text-text transition-colors hover:border-accent hover:text-accent disabled:cursor-wait disabled:opacity-60";
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-border-strong px-5 font-sans text-sm font-semibold text-text transition-colors hover:border-accent hover:text-accent disabled:cursor-wait disabled:opacity-60 aria-disabled:cursor-wait aria-disabled:opacity-60";
 
 /** A quiet text control for headers and toolbars. */
 export const navLink =

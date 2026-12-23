@@ -40,6 +40,17 @@ export function bucketKey(rule: RateLimitRule, subject: string, secret: string):
   return `${rule.name}:${digest.slice(0, 32)}`;
 }
 
+/** Whole minutes until the current window ends; windows start on the clock, not at the first hit. */
+export function minutesUntilReset(rule: RateLimitRule, nowMs = Date.now()): number {
+  const windowMs = rule.windowSeconds * 1000;
+  return Math.ceil((windowMs - (nowMs % windowMs)) / 60_000);
+}
+
+/** What someone over the limit is told: when it is worth trying again. */
+export function tooManyAttempts(rule: RateLimitRule): string {
+  return `Çok fazla deneme oldu. ${minutesUntilReset(rule)} dakika sonra yeniden dene.`;
+}
+
 const WINDOW_START = `to_timestamp((floor(extract(epoch FROM now()) / $2::int) * $2::int)::double precision)`;
 
 /** Hits recorded in the current window, without adding one. */

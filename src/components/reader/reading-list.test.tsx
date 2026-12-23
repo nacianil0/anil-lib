@@ -73,11 +73,9 @@ describe("ReadingList", () => {
     const navigation = screen.getByRole("navigation", { name: "Fazlara göre okuma listesi" });
     // Production batches are not the reader's structure; phases are.
     expect(screen.queryByRole("heading", { name: /Sınıflandırma/ })).toBeNull();
+    expect(screen.getByRole("list", { name: "Faz 01: Temeller — 0 / 2 tamamlandı" })).toBeVisible();
     expect(
-      screen.getByRole("heading", { name: "Faz 01: Temeller — 0 / 2 tamamlandı" }),
-    ).toBeVisible();
-    expect(
-      screen.getByRole("heading", { name: "Faz 02: Derinleşme — 0 / 1 tamamlandı" }),
+      screen.getByRole("list", { name: "Faz 02: Derinleşme — 0 / 1 tamamlandı" }),
     ).toBeVisible();
     expect(navigation.querySelector('[aria-current="page"]')?.textContent).toContain("Makale 3");
   });

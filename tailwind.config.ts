@@ -15,6 +15,7 @@ const config: Config = {
         "surface-muted": "var(--surface-muted)",
         border: "var(--border)",
         "border-strong": "var(--border-strong)",
+        "field-border": "var(--field-border)",
         text: "var(--text)",
         "text-muted": "var(--text-muted)",
         "text-faint": "var(--text-faint)",

@@ -1,0 +1,791 @@
+import { readFile } from "node:fs/promises";
+import {
+  expect,
+  test,
+  type Browser,
+  type BrowserContextOptions,
+  type Page,
+} from "@playwright/test";
+import {
+  chaptersOf,
+  hydrated,
+  leaveReading,
+  LOCAL_KEY,
+  reading,
+  sidewaysOverflow,
+  signIn,
+  smallTargets,
+} from "./series-helpers";
+
+/**
+ * Accounts from end to end: opening one, the recovery code, signing in and out, changing
+ * and losing a password, deleting it all, and the owner's own screens. Everything here is
+ * written to a real database, so it runs where a server with one is up.
+ */
+const PASSWORD = "uzun ve akılda kalan bir parola";
+const NEW_PASSWORD = "bambaşka ama yine uzun bir parola";
+const CODE = /^[0-9A-HJKMNP-TV-Z]{5}(-[0-9A-HJKMNP-TV-Z]{5}){4}$/;
+const ACCOUNT_KEY = "anil-lib:reader-data:v2:r:";
+const PHONE = { width: 375, height: 812 };
+const FIRST = chaptersOf("series")[0];
+const SECOND = chaptersOf("series")[1];
+const BOUN = chaptersOf("series-boun")[0];
+
+test.setTimeout(120_000);
+
+test.beforeEach(async ({ request }) => {
+  const page = await (await request.get("/kayit")).text();
+  test.skip(page.includes("Hesap açma şu anda kullanılamıyor"), "no database behind this server");
+});
+
+let made = 0;
+/** A name nobody has taken, in this run or in an earlier one against the same database. */
+const newName = (prefix = "okur") => `${prefix}-${Date.now().toString(36)}-${(made += 1)}`;
+
+/** Someone else at another address: attempts are counted per address. */
+async function person(browser: Browser, options: BrowserContextOptions = {}): Promise<Page> {
+  const part = () => Math.floor(Math.random() * 254) + 1;
+  const context = await browser.newContext({
+    ...options,
+    extraHTTPHeaders: { "x-real-ip": `10.${part()}.${part()}.${part()}` },
+  });
+  return context.newPage();
+}
+
+const main = (page: Page) => page.locator("main");
+const heading = (page: Page) => page.getByRole("heading", { level: 1 });
+const username = (page: Page) => page.getByLabel("Kullanıcı adı", { exact: true });
+const password = (page: Page, label = "Parola") => page.getByLabel(label, { exact: true });
+const button = (page: Page, name: string) => main(page).getByRole("button", { name, exact: true });
+
+async function fillIn(page: Page, name: string, secret: string) {
+  await username(page).fill(name);
+  await password(page).fill(secret);
+}
+
+async function openForm(page: Page, address = "/kayit") {
+  await page.goto(address);
+  await hydrated(page, "main form");
+}
+
+/** Opens an account and stops at the step that shows its recovery code. */
+async function openAccount(page: Page, name = newName(), next = "") {
+  await openForm(page, next ? `/kayit?next=${encodeURIComponent(next)}` : "/kayit");
+  await fillIn(page, name, PASSWORD);
+  await button(page, "Hesap aç").click();
+  await expect(heading(page)).toHaveText("Kurtarma kodunu kaydet");
+  return { name, code: await shownCode(page) };
+}
+
+const codeOf = (page: Page) => page.getByRole("group", { name: "Kurtarma kodu" });
+
+async function shownCode(page: Page) {
+  const code = (await codeOf(page).innerText()).replace(/\s+/g, "");
+  expect(code).toMatch(CODE);
+  return code;
+}
+
+async function enter(page: Page, name: string, secret: string, next = "/") {
+  await openForm(page, `/login?next=${encodeURIComponent(next)}`);
+  await fillIn(page, name, secret);
+  await button(page, "Giriş yap").click();
+  await page.waitForURL((url) => !url.pathname.startsWith("/login"));
+}
+
+async function signOut(page: Page) {
+  await page.goto("/hesap");
+  await button(page, "Çıkış yap").click();
+  await page.waitForURL((url) => url.pathname === "/");
+}
+
+/** One of the closed rows of /hesap, opened. */
+async function openRow(page: Page, title: string) {
+  await page.goto("/hesap");
+  await hydrated(page, "main details form");
+  await page.locator("summary", { hasText: title }).click();
+  return page.locator("details[open]");
+}
+
+const session = async (page: Page) =>
+  (await page.context().cookies()).find((cookie) => cookie.name === "anil_lib_auth");
+
+const filledButtons = (page: Page) =>
+  page.evaluate(
+    () =>
+      [...document.querySelectorAll<HTMLElement>("main a, main button")].filter(
+        (element) =>
+          element.classList.contains("bg-accent-fill") && element.getBoundingClientRect().width > 0,
+      ).length,
+  );
+
+test.describe("opening an account", () => {
+  test("every mistake is said at its own field and nothing typed is lost", async ({ browser }) => {
+    const page = await person(browser);
+    const name = newName();
+    await openForm(page);
+    const send = () => button(page, "Hesap aç").click();
+
+    await send();
+    await expect(username(page)).toHaveAttribute("aria-invalid", "true");
+    await expect(username(page)).toBeFocused();
+
+    await fillIn(page, "Çiğdem Okur", PASSWORD);
+    await send();
+    await expect(username(page)).toHaveAccessibleDescription(
+      /“ç”, “ğ” ve boşluk kullanılamaz; örneğin cigdem\.okur yaz\./,
+    );
+    await expect(username(page)).toBeFocused();
+    await expect(password(page)).toHaveValue(PASSWORD);
+
+    await fillIn(page, name, "kısa");
+    await expect(main(page).getByText("15 karakterin 4'ü")).toBeVisible();
+    // Looking at what is being typed is not leaving the field; going elsewhere is.
+    await main(page).getByRole("button", { name: "Göster: Parola" }).click();
+    await expect(main(page).getByText("15 karakterin 4'ü")).toBeVisible();
+    await username(page).click();
+    await expect(password(page)).toHaveAttribute("aria-invalid", "true");
+    await send();
+    await expect(password(page)).toHaveAccessibleDescription(/en az 15 karakter/);
+    await expect(password(page)).toBeFocused();
+    await expect(password(page)).toHaveValue("kısa");
+    await expect(username(page)).toHaveValue(name);
+
+    await password(page).fill(`${name} benim parolam`);
+    // Said while typing, before anything is sent.
+    await expect(main(page).getByText("Parola kullanıcı adını içermemeli.").first()).toBeVisible();
+
+    await password(page).fill("password password");
+    await send();
+    await expect(password(page)).toHaveAccessibleDescription(/sızıntı listelerinde/);
+
+    await password(page).fill(PASSWORD);
+    await expect(main(page).getByText("Uzunluk tamam").first()).toBeVisible();
+    await username(page).fill("anil");
+    await send();
+    await expect(username(page)).toHaveAccessibleDescription(/kullanılamaz/);
+    await expect(password(page)).toHaveValue(PASSWORD);
+
+    // Five fixable mistakes later the right answer still opens the account.
+    await username(page).fill(name);
+    await send();
+    await expect(heading(page)).toHaveText("Kurtarma kodunu kaydet");
+  });
+
+  test("a taken name is said at the name, with the focus on it", async ({ browser }) => {
+    const { name } = await openAccount(await person(browser));
+    const page = await person(browser);
+    await openForm(page);
+    await fillIn(page, name.toUpperCase(), PASSWORD);
+    await button(page, "Hesap aç").click();
+    await expect(username(page)).toHaveAccessibleDescription(/alınmış/);
+    await expect(username(page)).toBeFocused();
+    await expect(password(page)).toHaveValue(PASSWORD);
+  });
+
+  test("the password can be looked at before it is sent", async ({ browser }) => {
+    const page = await person(browser, { viewport: PHONE });
+    await openForm(page);
+    await password(page).fill(PASSWORD);
+    await expect(password(page)).toHaveAttribute("type", "password");
+    const show = page.getByRole("button", { name: "Göster: Parola" });
+    const box = (await show.boundingBox())!;
+    expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(44);
+    await show.click();
+    await expect(password(page)).toHaveAttribute("type", "text");
+    await page.getByRole("button", { name: "Gizle: Parola" }).click();
+    await expect(password(page)).toHaveAttribute("type", "password");
+  });
+
+  test("a form filled in at once waits its two seconds instead of failing", async ({ browser }) => {
+    const page = await person(browser);
+    await openForm(page);
+    await fillIn(page, newName(), PASSWORD);
+    await button(page, "Hesap aç").click();
+    await expect(button(page, "Hesap açılıyor…")).toHaveAttribute("aria-disabled", "true");
+    await expect(heading(page)).toHaveText("Kurtarma kodunu kaydet");
+  });
+
+  test("too many names asked for closes the door and says for how long", async ({ browser }) => {
+    const { name } = await openAccount(await person(browser));
+    const page = await person(browser);
+    await openForm(page);
+    for (let attempt = 0; attempt < 5; attempt += 1) {
+      await fillIn(page, name, PASSWORD);
+      await button(page, "Hesap aç").click();
+      await expect(username(page)).toHaveAccessibleDescription(/alınmış/);
+    }
+    await username(page).fill(newName());
+    await button(page, "Hesap aç").click();
+    await expect(main(page).getByRole("alert")).toHaveText(
+      /^Çok fazla deneme oldu\. \d+ dakika sonra yeniden dene\.$/,
+    );
+    await expect(password(page)).toHaveValue(PASSWORD);
+  });
+
+  test("says what an account opens and what stays in this browser", async ({ browser }) => {
+    const page = await person(browser);
+    await page.goto("/kayit");
+    await expect(main(page)).toContainText("Güven Sınırı");
+    await expect(main(page)).toContainText(
+      "Hesapsız okudukların bu tarayıcıda kalır, hesaba geçmez.",
+    );
+    // The closed series is not advertised to someone who could not read it.
+    await expect(main(page)).not.toContainText("Mülakat");
+  });
+});
+
+test.describe("the recovery code", () => {
+  test("is a step of its own, whole on a phone's first screen", async ({ browser }) => {
+    const page = await person(browser, {
+      viewport: PHONE,
+      permissions: ["clipboard-read", "clipboard-write"],
+      acceptDownloads: true,
+    });
+    const { name, code } = await openAccount(page, newName(), "/guvenlik");
+    await expect(page).toHaveTitle("Kurtarma kodunu kaydet — Anıl Lib");
+    await expect(heading(page)).toBeFocused();
+    await expect(main(page).getByText("Hesabın var mı?")).toHaveCount(0);
+    expect(await filledButtons(page)).toBe(1);
+
+    const next = main(page).getByRole("link", { name: "Devam et", exact: true });
+    const box = (await next.boundingBox())!;
+    expect(box.y + box.height).toBeLessThanOrEqual(PHONE.height);
+    // No group of five is broken over two lines.
+    const broken = await codeOf(page).evaluate((element) => {
+      const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+      let count = 0;
+      while (walker.nextNode()) {
+        const range = document.createRange();
+        range.selectNodeContents(walker.currentNode);
+        if (new Set([...range.getClientRects()].map((rect) => rect.top)).size > 1) count += 1;
+      }
+      return count;
+    });
+    expect(broken).toBe(0);
+    expect(await smallTargets(page)).toEqual([]);
+
+    await button(page, "Kopyala").click();
+    await expect(button(page, "Kopyalandı")).toBeVisible();
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(code);
+    const download = page.waitForEvent("download");
+    await button(page, "Dosya olarak kaydet").click();
+    const file = await download;
+    expect(file.suggestedFilename()).toContain(name);
+    // Opened months later, the file has to say which site it is for.
+    const text = await readFile((await file.path())!, "utf8");
+    expect(text).toContain(code);
+    expect(text).toContain(`${new URL(page.url()).origin}/hesap-kurtar`);
+    await expect(main(page).getByRole("status")).toHaveText("Dosya kaydedildi.");
+
+    await next.click();
+    await page.waitForURL("**/guvenlik");
+
+    // Coming back finds no code, and says where another one is.
+    await page.goto("/kayit");
+    await expect(heading(page)).toHaveText(`${name} olarak giriş yaptın.`);
+    await expect(main(page)).toContainText("Kodu kaydetmediysen Hesabım'dan yenisini al.");
+  });
+
+  test("brings back an account whose password is lost", async ({ browser }) => {
+    const { name, code } = await openAccount(await person(browser));
+    const page = await person(browser);
+    await openForm(page, "/login?next=%2Fguvenlik");
+    await main(page).getByRole("link", { name: "Parolamı unuttum" }).click();
+    await page.waitForURL("**/hesap-kurtar?next=%2Fguvenlik");
+    await hydrated(page, "main form");
+    await expect(main(page)).toContainText("Kodun yoksa");
+    await expect(main(page).getByRole("link", { name: "site sahibine yaz" })).toHaveAttribute(
+      "href",
+      "/gizlilik#iletisim",
+    );
+    const codeField = page.getByLabel("Kurtarma kodu", { exact: true });
+    await expect(codeField).toHaveAttribute("autocomplete", "off");
+
+    await username(page).fill(name);
+    await codeField.fill("ABCDE-12345");
+    await password(page, "Yeni parola").fill(NEW_PASSWORD);
+    await button(page, "Parolamı yenile").click();
+    await expect(codeField).toHaveAccessibleDescription(/25 karakter/);
+    await expect(codeField).toBeFocused();
+
+    await codeField.fill("00000-00000-00000-00000-00000");
+    await button(page, "Parolamı yenile").click();
+    await expect(codeField).toHaveAccessibleDescription(/eşleşmedi/);
+    await expect(codeField).toHaveValue("00000-00000-00000-00000-00000");
+    await expect(password(page, "Yeni parola")).toHaveValue(NEW_PASSWORD);
+
+    // Typed the way people type it back: small letters, no dashes.
+    await codeField.fill(code.replaceAll("-", "").toLowerCase());
+    await button(page, "Parolamı yenile").click();
+    await expect(heading(page)).toHaveText("Kurtarma kodunu kaydet");
+    await expect(page).toHaveTitle("Kurtarma kodunu kaydet — Anıl Lib");
+    expect(await shownCode(page)).not.toBe(code);
+
+    await main(page).getByRole("link", { name: "Devam et", exact: true }).click();
+    await page.waitForURL("**/login?**");
+    expect(page.url()).not.toContain(name);
+    await expect(main(page).getByRole("status")).toContainText("Parolan değişti");
+    await expect(username(page)).toHaveValue(name);
+    await password(page).fill(NEW_PASSWORD);
+    await button(page, "Giriş yap").click();
+    await page.waitForURL("**/guvenlik");
+  });
+});
+
+test.describe("signing in and out", () => {
+  test("a wrong password costs only the password", async ({ browser }) => {
+    const { name } = await openAccount(await person(browser));
+    const page = await person(browser);
+    await openForm(page, "/login?next=%2Fguvenlik");
+    await fillIn(page, name, "yanlış bir parola");
+    await page.getByLabel(/Beni hatırla/).check();
+    await button(page, "Giriş yap").click();
+    await expect(main(page).getByRole("alert")).toHaveText("Kullanıcı adı veya parola hatalı.");
+    await expect(username(page)).toHaveValue(name);
+    await expect(page.getByLabel(/Beni hatırla/)).toBeChecked();
+    await expect(password(page)).toHaveValue("");
+    await expect(password(page)).toBeFocused();
+    expect(page.url()).not.toContain(name);
+    expect(await session(page)).toBeUndefined();
+
+    await password(page).fill(PASSWORD);
+    await button(page, "Giriş yap").click();
+    await page.waitForURL("**/guvenlik");
+    expect((await session(page))!.expires).toBeGreaterThan(Date.now() / 1000 + 6 * 86_400);
+  });
+
+  test("a field ready to be typed in does not look like one at fault", async ({ browser }) => {
+    const page = await person(browser);
+    await openForm(page, "/login");
+    await expect(username(page)).toBeFocused();
+    const edge = () =>
+      username(page).evaluate((element) => {
+        const style = getComputedStyle(element);
+        return [style.borderColor, style.boxShadow, style.outlineStyle].join(" ");
+      });
+    const ready = await edge();
+    const accent = await button(page, "Giriş yap").evaluate(
+      (element) => getComputedStyle(element).backgroundColor,
+    );
+    expect(ready).not.toContain(accent);
+    await button(page, "Giriş yap").click();
+    await expect(username(page)).toHaveAttribute("aria-invalid", "true");
+    await expect.poll(edge).toContain(accent);
+  });
+
+  test("the button says it is working and cannot be pressed twice", async ({ browser }) => {
+    const { name } = await openAccount(await person(browser));
+    const page = await person(browser);
+    await openForm(page, "/login");
+    let posts = 0;
+    await page.route("**/login", async (route) => {
+      if (route.request().method() === "POST") {
+        posts += 1;
+        await new Promise((resolve) => setTimeout(resolve, 1200));
+      }
+      await route.continue();
+    });
+    await fillIn(page, name, PASSWORD);
+    await button(page, "Giriş yap").click();
+    const busy = button(page, "Giriş yapılıyor…");
+    await expect(busy).toHaveAttribute("aria-disabled", "true");
+    await busy.click({ force: true });
+    await page.waitForURL((url) => url.pathname === "/");
+    expect(posts).toBe(1);
+  });
+
+  test("signing out opens the front page, says so once and leads back in", async ({ browser }) => {
+    const page = await person(browser);
+    const { name } = await openAccount(page);
+    await signOut(page);
+    await expect(main(page).getByRole("status").first()).toHaveText("Çıkış yaptın.");
+    await expect(heading(page)).toContainText("Yapay zekâyı sıfırdan");
+    expect(await session(page)).toBeUndefined();
+    await page.reload();
+    await expect(main(page).getByText("Çıkış yaptın.")).toHaveCount(0);
+
+    await enter(page, name, PASSWORD);
+    await expect(page.getByRole("heading", { name: "Seriler", exact: true })).toBeVisible();
+  });
+
+  test("someone signed in finds no empty form", async ({ browser }) => {
+    const page = await person(browser);
+    const { name } = await openAccount(page);
+    for (const address of [
+      "/login?next=%2Fseri",
+      "/kayit?next=%2Fseri",
+      "/hesap-kurtar?next=%2Fseri",
+    ]) {
+      await page.goto(address);
+      await expect(heading(page), address).toHaveText(`${name} olarak giriş yaptın.`);
+      await expect(main(page).locator("form"), address).toHaveCount(0);
+      await expect(main(page).getByRole("link", { name: "Okumaya dön" }), address).toHaveAttribute(
+        "href",
+        "/seri",
+      );
+      await expect(
+        page.getByRole("banner").getByRole("link", { name: "Hesabım" }),
+        address,
+      ).toBeVisible();
+    }
+  });
+
+  test("the sign-in page says why it was opened", async ({ browser }) => {
+    const page = await person(browser);
+    const closed = "Bu adres hesap istiyor ya da böyle bir sayfa yok.";
+    for (const address of [
+      "/boun",
+      `/boun/${BOUN.slug}`,
+      "/read",
+      "/yonetim",
+      "/boyle-bir-sayfa-yok",
+    ]) {
+      await page.goto(address);
+      await expect(main(page).getByText(closed), address).toBeVisible();
+      await expect(
+        main(page).getByRole("link", { name: "Ana sayfaya dön" }),
+        address,
+      ).toHaveAttribute("href", "/");
+    }
+    await page.goto("/guvenlik");
+    await expect(main(page)).toContainText(
+      "Güven Sınırı serisini okumak için giriş yap ya da ücretsiz hesap aç.",
+    );
+    // Coming from an open page there is nothing to explain, only the way back to it.
+    await page.goto(`/login?next=${encodeURIComponent(`/seri/${FIRST.slug}`)}`);
+    await expect(main(page).getByText(closed)).toHaveCount(0);
+    await expect(main(page).getByRole("link", { name: "Hesapsız okumaya dön" })).toHaveAttribute(
+      "href",
+      `/seri/${FIRST.slug}`,
+    );
+  });
+
+  test("what was read without an account is mentioned once, not counted", async ({ browser }) => {
+    const page = await person(browser);
+    await leaveReading(page, [
+      reading(FIRST.articleId, 1),
+      reading(`${SECOND.articleId}~ozet`, 0.4),
+    ]);
+    await openAccount(page);
+    await main(page).getByRole("link", { name: "Devam et", exact: true }).click();
+    const note = "Bu tarayıcıda hesapsız okuduğun 2 yazı var. Hesabına eklenmedi.";
+    await expect(main(page).getByText(note)).toBeVisible();
+    await page.reload();
+    await expect(page.getByRole("heading", { name: "Seriler", exact: true })).toBeVisible();
+    await expect(main(page).getByText(note)).toHaveCount(0);
+    expect(await page.evaluate((key) => localStorage.getItem(key), LOCAL_KEY)).not.toBeNull();
+  });
+});
+
+test.describe("the account page", () => {
+  test("opens with what is read and signing out; the rest waits in closed rows", async ({
+    browser,
+  }) => {
+    const page = await person(browser, { viewport: PHONE });
+    const { name } = await openAccount(page);
+    await page.goto("/hesap");
+    await expect(main(page)).toContainText(name);
+    await expect(main(page)).toContainText("Yapay Zekâ ve Güven Sınırı serilerini okuyorsun.");
+    await expect(main(page)).not.toContainText("Mülakat");
+    await expect(button(page, "Çıkış yap")).toBeVisible();
+    await expect(page.locator("details[open]")).toHaveCount(0);
+    await expect(main(page).getByRole("link", { name: "Kullanıcılar" })).toHaveCount(0);
+    for (const row of ["Parolayı değiştir", "Yeni kurtarma kodu al", "Hesabı sil"]) {
+      await page.locator("summary", { hasText: row }).click();
+      await expect(page.locator("details[open]")).toHaveCount(1);
+      expect(await smallTargets(page), row).toEqual([]);
+      expect(await filledButtons(page), row).toBeLessThanOrEqual(1);
+    }
+  });
+
+  test("changes the password, and ends every other session", async ({ browser }) => {
+    const page = await person(browser);
+    const { name } = await openAccount(page);
+    const elsewhere = await person(browser);
+    await enter(elsewhere, name, PASSWORD);
+
+    const row = await openRow(page, "Parolayı değiştir");
+    const current = row.getByLabel("Şu anki parola", { exact: true });
+    const next = row.getByLabel("Yeni parola", { exact: true });
+    const send = row.getByRole("button", { name: "Parolayı değiştir" });
+    await current.fill("yanlış parola");
+    await next.fill(NEW_PASSWORD);
+    await send.click();
+    await expect(current).toHaveAccessibleDescription(/eşleşmedi/);
+    await expect(current).toBeFocused();
+    await expect(next).toHaveValue(NEW_PASSWORD);
+
+    await current.fill(PASSWORD);
+    await next.fill(PASSWORD);
+    await send.click();
+    await expect(next).toHaveAccessibleDescription(/farklı olmalı/);
+
+    await next.fill(NEW_PASSWORD);
+    await send.click();
+    await expect(row.getByRole("status").filter({ hasText: "Parolan değişti" })).toBeFocused();
+    await expect(current).toHaveValue("");
+
+    await elsewhere.goto("/hesap");
+    expect(new URL(elsewhere.url()).pathname).toBe("/login");
+    await enter(elsewhere, name, NEW_PASSWORD);
+  });
+
+  test("gives a new recovery code and voids the old one", async ({ browser }) => {
+    const page = await person(browser);
+    const { name, code } = await openAccount(page);
+    const row = await openRow(page, "Yeni kurtarma kodu al");
+    await row.getByLabel("Şu anki parola", { exact: true }).fill(PASSWORD);
+    await row.getByRole("button", { name: "Yeni kod oluştur" }).click();
+    await expect(codeOf(page)).toBeVisible();
+    expect(await shownCode(page)).not.toBe(code);
+
+    const other = await person(browser);
+    await openForm(other, "/hesap-kurtar");
+    await username(other).fill(name);
+    await other.getByLabel("Kurtarma kodu", { exact: true }).fill(code);
+    await password(other, "Yeni parola").fill(NEW_PASSWORD);
+    await button(other, "Parolamı yenile").click();
+    await expect(other.getByLabel("Kurtarma kodu", { exact: true })).toHaveAccessibleDescription(
+      /eşleşmedi/,
+    );
+  });
+
+  test("deletes the account with what this browser kept of it, and nothing else", async ({
+    browser,
+  }) => {
+    const page = await person(browser);
+    const { name } = await openAccount(page);
+    await page.goto(`/seri/${FIRST.slug}`);
+    await hydrated(page);
+    const kept = () =>
+      page.evaluate(
+        (prefix) => Object.keys(localStorage).filter((key) => key.startsWith(prefix)),
+        ACCOUNT_KEY,
+      );
+    await expect.poll(async () => (await kept()).length).toBe(1);
+    await page.evaluate((prefix) => localStorage.setItem(`${prefix}baska`, "{}"), ACCOUNT_KEY);
+
+    const row = await openRow(page, "Hesabı sil");
+    const send = row.getByRole("button", { name: "Hesabımı kalıcı olarak sil" });
+    const confirm = row.getByLabel(`Onaylamak için kullanıcı adını yaz: ${name}`);
+    await row.getByLabel("Şu anki parola", { exact: true }).fill(PASSWORD);
+    await confirm.fill("baska-biri");
+    await send.click();
+    await expect(confirm).toHaveAttribute("aria-invalid", "true");
+    await expect(confirm).toBeFocused();
+    await expect(row.getByLabel("Şu anki parola", { exact: true })).toHaveValue(PASSWORD);
+    expect((await kept()).length).toBe(2);
+
+    // The sign-in form takes the name in capitals; so does this one.
+    await confirm.fill(name.toUpperCase());
+    await send.click();
+    await page.waitForURL((url) => url.pathname === "/");
+    await expect(main(page).getByRole("status").first()).toHaveText(
+      "Hesabın ve hesaba bağlı okuma verilerin silindi.",
+    );
+    expect(await kept()).toEqual([`${ACCOUNT_KEY}baska`]);
+    expect(await session(page)).toBeUndefined();
+
+    await openForm(page, "/login");
+    await fillIn(page, name, PASSWORD);
+    await button(page, "Giriş yap").click();
+    await expect(main(page).getByRole("alert")).toHaveText("Kullanıcı adı veya parola hatalı.");
+  });
+});
+
+test.describe("the owner's screens", () => {
+  test("adds an account and starts its reading over", async ({ browser }) => {
+    const owner = await person(browser, { viewport: PHONE });
+    await signIn(owner, "/hesap");
+    await expect(main(owner)).toContainText("Bütün serileri");
+    await main(owner).getByRole("link", { name: "Kullanıcılar" }).click();
+    await owner.waitForURL("**/yonetim");
+    await hydrated(owner, "main button");
+    await expect(owner.locator('input[name="username"]')).toHaveCount(0);
+
+    const name = newName("kisi");
+    const add = button(owner, "Kullanıcı ekle");
+    await add.click();
+    await expect(username(owner)).toBeFocused();
+    await button(owner, "Vazgeç").click();
+    await expect(add).toBeFocused();
+    await add.click();
+    await fillIn(owner, name, "abc");
+    await button(owner, "Kullanıcı oluştur").click();
+    await expect(password(owner)).toHaveAccessibleDescription(/en az 4 karakter/);
+    await expect(password(owner)).toBeFocused();
+    await fillIn(owner, "anil", "abcd1234");
+    await button(owner, "Kullanıcı oluştur").click();
+    await expect(username(owner)).toHaveAccessibleDescription(/zaten var/);
+    await expect(password(owner)).toHaveValue("abcd1234");
+    await username(owner).fill(name);
+    await button(owner, "Kullanıcı oluştur").click();
+    await expect(main(owner).getByRole("status").filter({ hasText: name })).toBeFocused();
+    await expect(owner.locator('input[name="password"]')).toHaveCount(0);
+
+    // The new account reads, so there is something to start over.
+    const user = await person(browser);
+    await enter(user, name, "abcd1234", `/seri/${FIRST.slug}`);
+    await hydrated(user);
+    await user.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight / 2));
+    await expect
+      .poll(() =>
+        user.evaluate(() => {
+          const key = Object.keys(localStorage).find((k) =>
+            k.startsWith("anil-lib:reader-data:v2:"),
+          );
+          const data = JSON.parse(localStorage.getItem(key ?? "") ?? "null");
+          return Boolean(data?.lastSyncAt) && data.outbox.length === 0;
+        }),
+      )
+      .toBe(true);
+    await user.goto("/hesap");
+    await expect(main(user)).toContainText("Bütün serileri okuyorsun.");
+    await expect(main(user).locator("details")).toHaveCount(0);
+
+    await owner.reload();
+    const row = main(owner)
+      .getByRole("listitem")
+      .getByRole("link", { name: new RegExp(name) });
+    expect((await row.boundingBox())!.height).toBeGreaterThanOrEqual(64);
+    await row.click();
+    await expect(heading(owner)).toHaveText(name);
+    await expect(owner).toHaveTitle(`${name} — Anıl Lib`);
+    await expect(main(owner).getByRole("listitem")).toHaveCount(1);
+    await expect(main(owner).getByText(/^Açılmayan \d+ yazı$/)).toHaveCount(3);
+
+    const start = button(owner, "Okuma ilerlemesini sıfırla");
+    await hydrated(owner, "main button");
+    await start.click();
+    await expect(main(owner)).toContainText(
+      `${name} için bütün serilerdeki ilerleme silinir. Yer imleri ve vurgular, aşağıda seçmezsen kalır. Geri alınamaz.`,
+    );
+    await expect(button(owner, "Vazgeç")).toBeFocused();
+    await owner.keyboard.press("Escape");
+    await expect(start).toBeFocused();
+    await start.click();
+    await owner.waitForTimeout(600);
+    await button(owner, "Sıfırla").click();
+    await expect(main(owner).getByRole("status").filter({ hasText: "Sıfırlandı" })).toBeVisible();
+    await expect(main(owner).getByRole("listitem")).toHaveCount(0);
+  });
+
+  for (const width of [320, 375, 768, 1280]) {
+    test(`nothing scrolls sideways at ${width}px`, async ({ browser }) => {
+      const page = await person(browser, { viewport: { width, height: 812 } });
+      await signIn(page, "/yonetim");
+      expect(await sidewaysOverflow(page)).toBe(0);
+      if (width < 768) {
+        expect(await smallTargets(page)).toEqual([]);
+      } else {
+        // The table scrolls in its own frame, and the keyboard can reach it.
+        await expect(page.getByRole("region", { name: "Hesaplar" })).toHaveAttribute(
+          "tabindex",
+          "0",
+        );
+      }
+      await main(page).getByRole("link", { name: /^anil/ }).first().click();
+      await page.waitForURL("**/yonetim/*");
+      await expect(heading(page)).toHaveText("anil");
+      expect(await sidewaysOverflow(page)).toBe(0);
+      if (width < 768) expect(await smallTargets(page)).toEqual([]);
+    });
+  }
+});
+
+test.describe("closed and missing pages", () => {
+  test("look the same in the tab and give nothing away", async ({ browser }) => {
+    const page = await person(browser);
+    await openAccount(page);
+    const missing = [
+      "/yonetim",
+      "/yonetim/00000000-0000-4000-8000-00000000000a",
+      "/read",
+      "/boyle-bir-sayfa-yok",
+      "/guvenlik/boyle-bir-yazi-yok",
+      "/seri/boyle-bir-yazi-yok",
+    ];
+    for (const address of missing) {
+      const response = await page.goto(address);
+      expect(response!.status(), address).toBe(404);
+      await expect(heading(page), address).toHaveText("Sayfa bulunamadı");
+      await expect(page, address).toHaveTitle("Sayfa bulunamadı — Anıl Lib");
+    }
+
+    const invited =
+      "Bu sayfa yalnız davetli hesaplara açık. Yapay Zekâ serisini hesapsız okuyabilirsin.";
+    const seen: string[] = [];
+    for (const address of ["/boun", `/boun/${BOUN.slug}`, "/boun/boyle-bir-yazi-yok"]) {
+      const response = await page.goto(address);
+      expect(response!.status(), address).toBe(404);
+      await expect(main(page).getByText(invited), address).toBeVisible();
+      await expect(page, address).toHaveTitle("Sayfa bulunamadı — Anıl Lib");
+      const source = await response!.text();
+      expect(source, address).not.toContain(BOUN.title);
+      expect(source, address).not.toContain("Mülakat");
+      seen.push(await main(page).innerText());
+    }
+    // A chapter that exists and one that does not answer in the same words.
+    expect(new Set(seen).size).toBe(1);
+  });
+
+  test("an invited reader meets the ordinary page at a wrong address", async ({ browser }) => {
+    const page = await person(browser);
+    await signIn(page, "/boun/boyle-bir-yazi-yok");
+    await expect(heading(page)).toHaveText("Sayfa bulunamadı");
+    await expect(main(page)).not.toContainText("davetli");
+  });
+});
+
+test.describe("on a phone", () => {
+  test("what the site keeps can be read without scrolling sideways", async ({ browser }) => {
+    const page = await person(browser, { viewport: { width: 320, height: 640 } });
+    await page.goto("/gizlilik");
+    await expect(main(page)).toContainText("anil-lib:reader-data:v2:local");
+    const cut = await main(page).evaluate((element) =>
+      [...element.querySelectorAll<HTMLElement>("*")]
+        .filter((child) => child.clientWidth > 0 && child.scrollWidth > child.clientWidth + 1)
+        .filter((child) => getComputedStyle(child).display !== "inline")
+        .filter((child) => !child.classList.contains("sr-only"))
+        .map((child) => child.tagName + child.innerText.slice(0, 40)),
+    );
+    expect(cut).toEqual([]);
+  });
+
+  const signedOut = ["/login", "/kayit", "/hesap-kurtar", "/gizlilik", "/seri/boyle-bir-yazi-yok"];
+
+  test("every control is a finger wide and nothing runs off the page", async ({ browser }) => {
+    const page = await person(browser, { viewport: PHONE });
+    for (const address of signedOut) {
+      await page.goto(address);
+      expect(await smallTargets(page), address).toEqual([]);
+    }
+    await page.setViewportSize({ width: 320, height: 640 });
+    for (const address of signedOut) {
+      await page.goto(address);
+      expect(await sidewaysOverflow(page), address).toBe(0);
+    }
+    await openAccount(page);
+    expect(await sidewaysOverflow(page)).toBe(0);
+    await page.goto("/hesap");
+    expect(await sidewaysOverflow(page)).toBe(0);
+  });
+
+  test("twice the text size still fits the window", async ({ browser }) => {
+    const page = await person(browser, { viewport: PHONE });
+    await page.addInitScript(() => {
+      document.addEventListener("DOMContentLoaded", () => {
+        document.documentElement.style.fontSize = "200%";
+      });
+    });
+    for (const address of ["/", "/seri", ...signedOut]) {
+      await page.goto(address);
+      expect(await sidewaysOverflow(page), address).toBe(0);
+    }
+    await signIn(page, "/hesap");
+    for (const address of ["/hesap", "/yonetim", "/"]) {
+      await page.goto(address);
+      expect(await sidewaysOverflow(page), address).toBe(0);
+    }
+  });
+});

@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { newPasswordProblem, passwordLength, READER_MIN_PASSWORD_LENGTH } from "./password-policy";
+import {
+  newPasswordProblem,
+  passwordLength,
+  passwordProgress,
+  READER_MIN_PASSWORD_LENGTH,
+} from "./password-policy";
 
 describe("newPasswordProblem", () => {
   it("accepts a long passphrase with spaces and Turkish letters, without composition rules", () => {
@@ -30,5 +35,45 @@ describe("newPasswordProblem", () => {
     expect(newPasswordProblem("benim adım meraklıokur ve böyle", "meraklıokur")).toMatch(
       /kullanıcı adını/,
     );
+  });
+});
+
+describe("passwordProgress", () => {
+  it("counts up to the shortest length, with the suffix the number takes", () => {
+    expect(passwordProgress("", "okur")).toBeNull();
+    const said = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14].map(
+      (length) => passwordProgress("çay demlenirken".slice(0, length), "okur")!.text,
+    );
+    expect(said).toEqual([
+      "15 karakterin 1'i",
+      "15 karakterin 2'si",
+      "15 karakterin 3'ü",
+      "15 karakterin 4'ü",
+      "15 karakterin 5'i",
+      "15 karakterin 6'sı",
+      "15 karakterin 7'si",
+      "15 karakterin 8'i",
+      "15 karakterin 9'u",
+      "15 karakterin 10'u",
+      "15 karakterin 11'i",
+      "15 karakterin 12'si",
+      "15 karakterin 13'ü",
+      "15 karakterin 14'ü",
+    ]);
+  });
+
+  it("says the length is enough, and names what else is wrong as soon as it is", () => {
+    expect(passwordProgress("çay demlenirken okunan makale", "okur")).toEqual({
+      text: "Uzunluk tamam",
+      state: "ok",
+    });
+    // The name is a problem before the password is long enough.
+    expect(passwordProgress("meraklı", "meraklı")).toEqual({
+      text: "Parola kullanıcı adını içermemeli.",
+      state: "problem",
+    });
+    expect(passwordProgress("aaaaaaaaaaaaaaaaaaaa", "okur")?.state).toBe("problem");
+    // A name still being typed is not yet a name.
+    expect(passwordProgress("ok işte", "ok")?.state).toBe("short");
   });
 });
