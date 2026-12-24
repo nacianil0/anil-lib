@@ -18349,6 +18349,22 @@
       "related_bugs": [],
       "occurrences": 1,
       "last_seen": "2026-12-24T12:26:25.000Z"
+    },
+    {
+      "id": "bug-1111",
+      "timestamp": "2026-12-24T12:54:08.000Z",
+      "error_message": "one-screen.spec.ts: BOUN 30'daki iki sütunlu kod bloğu sayfalı düzende 11 piksel taşıyor",
+      "file": "content/series-boun/articles/operating-systems/klasik-eszamanlilik-problemleri-cozumu-savunmak.md",
+      "root_cause": "Yan yana hizalanmış iki sütun 59 karakterdi; hizalı blok satır kırmadığı için kaydırma çubuğu çıkıyordu",
+      "fix": "İç girinti ve sütun arası daraltıldı, en uzun satır 53 karakter",
+      "tags": [
+        "boun",
+        "kod bloğu",
+        "taşma"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-12-24T12:54:08.000Z"
     }
   ]
 }

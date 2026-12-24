@@ -50,6 +50,8 @@
 
 ## Key Learnings
 
+- **[2026-12-24]** Depo dışındaki notların yeri docs/seri-ortak/TRIGGER.md'nin son bölümündedir; Darboğaz, Değişmez ve Kanıt Yükü notları cevap içerir.
+- **[2026-12-24]** Durdurulan bir arka plan koşusunun alt süreçleri Windows'ta yaşamayı sürdürür. Yapı ve tarayıcı testlerini durdurunca `tam-e2e`, `playwright` ve `next` süreçlerini de kapat; yoksa aynı `.next` klasörüne iki yapı yazar ve testler sebepsiz düşer.
 - **[2026-12-24]** BOUN'da her yazının '## Mülakatta nasıl görünür' başlığı okurun kayıtlı yeri için durur; altındaki ilk cümle 'yazılı kâğıtta da doktora sözlüsünde de' diye başlamaz, bunu seride bir kez BOUN 1 açıklar.
 - **[2026-12-24]** Tarayıcı testleri, yanında on beş kadar ajan çalışırken altı şeritte zaman aşımına uğruyor; dört şeritte aynı makinede 279'u da geçti.
 - **[2026-12-24]** Bir yazı yeniden yazılınca ona gönderme yapan yazılar eskiyebilir. Yazarların `baska_yazi` notlarını elle tek tek okumak yerine alıntılanan cümle hedefte hâlâ duruyor mu diye ara; duranı düzelt.

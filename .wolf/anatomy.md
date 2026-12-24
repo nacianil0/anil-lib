@@ -1526,6 +1526,7 @@
 
 ## docs/seri-ortak/
 
+- `TRIGGER.md` — Serileri sürdürmek için başlangıç: durum, ilk adım, komutlar ve beklenen çıktılar, kurallar, açık sorunlar, dallar, depo dışı notlar (~4200 tok)
 - `STANDART.md` — Üç serinin tek yazım standardı: kısa tanıtım, öğretici özet, tam metin, grup okuması, üretim (~6000 tok)
 - `DURUM.md` — Yazı bazında durum, sayım, sıradaki adım, terim listesi (~1500 tok)
 
@@ -1691,3 +1692,7 @@
 ## content/series-guvenlik/ozetler/
 
 - `<slug>.md` — Güven Sınırı serisinin 12 öğretici özeti; dosya adı yazının slug'ı (~1000 tok)
+
+## docs/seri/devam/
+
+- `terimler.json` — AI serisinin terim defteri: hangi özet hangi terimi açar (ozet-akisi okur) (~1700 tok)
