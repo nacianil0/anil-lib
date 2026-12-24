@@ -274,6 +274,9 @@ export function ReaderDataProvider({
   const freshRef = useRef(false);
   // The article open on this page, so a reset learned mid-visit can record it again.
   const openArticleRef = useRef<string | null>(null);
+  // When it was opened, and whether the account has answered since; see `syncNow`.
+  const openedAtRef = useRef("");
+  const answeredRef = useRef(false);
   const [placeElsewhere, setPlaceElsewhere] = useState<ProgressRecord | null>(null);
 
   /** The one way to the durable copy, so local mode's switch holds everywhere. */
@@ -321,18 +324,31 @@ export function ReaderDataProvider({
     try {
       const snapshot = dataRef.current;
       const adoptReset = freshRef.current;
+      // How far the reader has come in the open article waits for the account's first answer:
+      // another device may have read on in it, and this later write would replace that place
+      // before anyone here had heard of it. The opening itself is dated by what this device
+      // knew (`openedRecord`), so it can go.
+      const operations = answeredRef.current
+        ? snapshot.outbox
+        : snapshot.outbox.filter(
+            (operation) =>
+              operation.entityType !== "progress" ||
+              operation.entityId !== openArticleRef.current ||
+              operation.clientUpdatedAt < openedAtRef.current,
+          );
       const response = await requestReaderSync({
         cursor: snapshot.cursor,
         resetVersion: adoptReset ? null : snapshot.resetVersion,
         seriesResetVersions: Object.fromEntries(
           snapshot.seriesResets.map((reset) => [reset.seriesId, reset.resetVersion]),
         ),
-        operations: snapshot.outbox.slice(0, 100),
+        operations: operations.slice(0, 100),
       });
       if (!mountedRef.current) return;
       const before = dataRef.current;
       let merged = mergeSyncResponse(before, response, { adoptReset });
       freshRef.current = false;
+      answeredRef.current = true;
       // The account was reset while an article is open here: the merge dropped this
       // visit along with everything else, so record it again, from nothing.
       const openArticleId = openArticleRef.current;
@@ -454,9 +470,12 @@ export function ReaderDataProvider({
 
   const setCurrentArticle = useCallback(
     (articleId: string) => {
+      const now = new Date().toISOString();
       openArticleRef.current = articleId;
+      openedAtRef.current = now;
+      answeredRef.current = false;
       setPlaceElsewhere(null);
-      const record = openedRecord(dataRef.current, articleId, new Date().toISOString());
+      const record = openedRecord(dataRef.current, articleId, now);
       mutateProgress(record, true, articleIdOf(articleId));
     },
     [mutateProgress],

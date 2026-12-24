@@ -8,6 +8,12 @@
 export type CreateUserState =
   | { status: "idle" }
   | { status: "success"; username: string }
-  | { status: "error"; message: string };
+  | {
+      status: "error";
+      message: string;
+      field?: "username" | "password";
+      /** What the database said, for the owner alone. */
+      detail?: string;
+    };
 
 export const initialCreateUserState: CreateUserState = { status: "idle" };

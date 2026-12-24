@@ -53,7 +53,7 @@ test.describe("password gate", () => {
       "href",
       "/kayit",
     );
-    await expect(page.getByRole("link", { name: /Kurtarma koduyla gir/ })).toHaveAttribute(
+    await expect(page.getByRole("link", { name: "Parolamı unuttum" })).toHaveAttribute(
       "href",
       "/hesap-kurtar",
     );
@@ -62,7 +62,6 @@ test.describe("password gate", () => {
   test("wrong password shows a generic error and does not set a cookie", async ({ page }) => {
     await page.goto("/login?next=/");
     await loginWith(page, TEST_USERNAME, WRONG_PASSWORD);
-    await page.waitForURL(/error=invalid/);
     await expect(page.getByText("Kullanıcı adı veya parola hatalı.")).toBeVisible();
 
     const cookies = await page.context().cookies();
@@ -73,7 +72,6 @@ test.describe("password gate", () => {
     // Identical wording in both cases: the form must not reveal which usernames exist.
     await page.goto("/login?next=/");
     await loginWith(page, "nobody-here", TEST_PASSWORD);
-    await page.waitForURL(/error=invalid/);
     await expect(page.getByText("Kullanıcı adı veya parola hatalı.")).toBeVisible();
 
     const cookies = await page.context().cookies();
@@ -127,11 +125,12 @@ test.describe("password gate", () => {
     await expect(page.locator("aside")).toBeVisible();
   });
 
-  test("lock button clears session and returns to login", async ({ page }) => {
+  test("lock button clears session and returns to the front page", async ({ page }) => {
     await authenticate(page);
 
     await page.locator("aside").getByRole("button", { name: "Çıkış yap" }).click();
-    await page.waitForURL(/\/login/);
+    await page.waitForURL((url) => url.pathname === "/");
+    await expect(page.getByText("Çıkış yaptın.")).toBeVisible();
 
     const cookies = await page.context().cookies();
     expect(cookies.find((c) => c.name === "anil_lib_auth")).toBeUndefined();
@@ -169,7 +168,14 @@ test.describe("owner-only surfaces", () => {
     await page.waitForURL((url) => url.pathname === "/yonetim");
 
     await expect(page.getByRole("heading", { name: "Kullanıcılar", level: 1 })).toBeVisible();
-    await expect(page.getByRole("heading", { name: "Yeni kullanıcı" })).toBeVisible();
+    // The accounts come first; the form waits behind its button.
+    await expect(page.locator('input[name="username"]')).toHaveCount(0);
+    await expect(async () => {
+      await page.getByRole("button", { name: "Kullanıcı ekle" }).click({ timeout: 1000 });
+      await expect(page.getByRole("heading", { name: "Yeni kullanıcı" })).toBeVisible({
+        timeout: 1000,
+      });
+    }).toPass();
     await expect(page.locator('input[name="username"]')).toBeVisible();
     await expect(page.locator('input[name="password"]')).toBeVisible();
   });
@@ -246,6 +252,7 @@ test.describe("password gate mobile", () => {
     await dialog
       .getByRole("button", { name: "Çıkış yap" })
       .evaluate((b) => (b as HTMLButtonElement).closest("form")?.requestSubmit());
-    await page.waitForURL(/\/login/);
+    await page.waitForURL((url) => url.pathname === "/");
+    await expect(page.getByText("Çıkış yaptın.")).toBeVisible();
   });
 });

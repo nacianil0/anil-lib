@@ -17813,6 +17813,37 @@
       "related_bugs": [],
       "occurrences": 1,
       "last_seen": "2026-12-24T00:55:49.000Z"
+    },
+    {
+      "id": "bug-1076",
+      "timestamp": "2026-12-24T01:45:45.000Z",
+      "error_message": "İlk eşitleme isteği düştükten sonra okur biraz ilerleyince öteki cihazın daha ileri yeri sorulmadan eziliyor",
+      "file": "src/lib/reader-data/use-reader-data.tsx",
+      "root_cause": "Hesap hiç yanıt vermeden, okurun bu ziyaretteki konumu şimdiki tarihle gönderiliyordu; son yazan kazandığı için öteki cihazın kaydı kayboluyordu",
+      "fix": "Açık yazının bu ziyarette ilerleyen konumu, yazı açıldıktan sonraki ilk yanıta kadar istekten ayrı tutulur",
+      "tags": [
+        "sync",
+        "reader-data",
+        "cihazlar"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-12-24T01:45:45.000Z"
+    },
+    {
+      "id": "bug-1077",
+      "timestamp": "2026-12-24T01:45:45.000Z",
+      "error_message": "Gizlilik sayfasında 'Geri alındı. Bu tarayıcıdaki okuma kayıtların silindi.' yazıyor, oysa kayıt geri geldi",
+      "file": "src/app/gizlilik/privacy-controls.tsx",
+      "root_cause": "Kalan adım yokken `undefined` geçiliyor, varsayılan parametre az önce geri alınan adımı getiriyordu",
+      "fix": "Kalan adım `null` ile söylenir; testler metnin tamamını arar",
+      "tags": [
+        "gizlilik",
+        "varsayılan-parametre"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-12-24T01:45:45.000Z"
     }
   ]
 }

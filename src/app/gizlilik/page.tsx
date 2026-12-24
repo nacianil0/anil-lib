@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ChevronRight } from "lucide-react";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
 import { getSessionUser } from "@/lib/auth/session-user";
@@ -17,19 +18,124 @@ export const metadata: Metadata = {
 
 function H2({ id, children }: { id: string; children: React.ReactNode }) {
   return (
-    <h2 id={id} className="mt-12 scroll-mt-6 font-serif text-2xl font-semibold leading-snug">
+    <h2
+      id={id}
+      className="mt-12 scroll-mt-6 font-serif text-2xl font-semibold leading-snug text-text"
+    >
       {children}
     </h2>
   );
 }
 
-const cell = "border-t border-border px-3 py-2.5 align-top";
-const head = "px-3 py-2 text-left font-mono text-2xs uppercase tracking-[0.12em] text-text-faint";
+type KeptItem = { title: string; what: string; when: string; until?: string; name: string };
+
+/** What each stored thing is and when it is written, in words; its name waits in `Technical`. */
+function KeptList({ label, items }: { label: string; items: KeptItem[] }) {
+  return (
+    <ul
+      aria-label={label}
+      className="mt-4 divide-y divide-border rounded-md border border-border bg-surface text-sm text-text"
+    >
+      {items.map((item) => (
+        <li key={item.name} className="space-y-1.5 px-4 py-3.5">
+          <h3 className="font-semibold">{item.title}</h3>
+          <p>{item.what}</p>
+          <p>
+            <span className="text-text-muted">Ne zaman yazılır:</span> {item.when}
+          </p>
+          {item.until && (
+            <p>
+              <span className="text-text-muted">Ne kadar durur:</span> {item.until}
+            </p>
+          )}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+const Code = ({ children }: { children: string }) => (
+  <code className="font-mono text-xs [overflow-wrap:anywhere]">{children}</code>
+);
+
+/** The names and abbreviations behind a section, for whoever wants to check them. */
+function Technical({ items = [], children }: { items?: KeptItem[]; children: React.ReactNode }) {
+  return (
+    <details className="group mt-3 text-sm">
+      <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-1 underline-offset-4 hover:underline [&::-webkit-details-marker]:hidden">
+        Teknik ayrıntı
+        <ChevronRight
+          className="h-4 w-4 shrink-0 transition-transform group-open:rotate-90 motion-reduce:transition-none"
+          aria-hidden="true"
+        />
+      </summary>
+      <div className="mt-1 space-y-3 rounded-md border border-border bg-surface px-4 py-3.5">
+        {items.length > 0 && (
+          <dl className="space-y-2">
+            {items.map((item) => (
+              <div key={item.name}>
+                <dt>{item.title}</dt>
+                <dd className="text-text">
+                  <Code>{item.name}</Code>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        )}
+        {children}
+      </div>
+    </details>
+  );
+}
+
+const COOKIES: KeptItem[] = [
+  {
+    title: "Oturum çerezi",
+    what: "Hesabınla açtığın oturumu tanır. Sayfadaki kod onu okuyamaz, başka sitelere gönderilmez.",
+    when: "Giriş yaptığında ya da hesap açtığında.",
+    until:
+      "“Beni hatırla” işaretliyse 7 gün. Değilse tarayıcıyı kapatınca silinir; sunucu da onu en çok 12 saat kabul eder.",
+    name: "anil_lib_auth",
+  },
+];
+
+const BROWSER_ITEMS: KeptItem[] = [
+  {
+    title: "Hesapsız okuma kaydın",
+    what: "Son okuduğun yazı, tam metinlerdeki ve özetlerdeki konumun, bitirdiklerin, yer imlerin ve işaretlediğin metin parçaları. Ayrıca bu tarayıcıya özgü rastgele bir cihaz numarası; hesapsız okurken hiçbir yere gönderilmez.",
+    when: "Bir yazıyı okurken. Kaydetmeyi yukarıdan kapatabilirsin.",
+    name: "anil-lib:reader-data:v2:local",
+  },
+  {
+    title: "Hesabındaki okuma kaydının kopyası",
+    what: "Hesapla okurken aynı bilgilerin bu tarayıcıdaki kopyası ve henüz sunucuya ulaşmamış değişiklikler. Her hesabın kaydı ayrıdır; bir hesap ötekinin ya da hesapsız okumanın verisini görmez. Çıkış yapınca kopya tarayıcıda kalır; ortak bir bilgisayardaysan yukarıdan silebilirsin. Hesabını silersen sildiğin tarayıcıdaki kopya da silinir.",
+    when: "Hesapla okurken.",
+    name: "anil-lib:reader-data:v2:<hesap>",
+  },
+  {
+    title: "Okuma ayarların",
+    what: "Tema, yazı boyutu, satır aralığı gibi ayarlar; bir de bölümleri özet olarak mı, tam metin olarak mı açtığın.",
+    when: "Yalnızca bir ayarı değiştirdiğinde.",
+    name: "anil-lib:reader-preferences:v1",
+  },
+  {
+    title: "Kaldığın yeri saklamama tercihin",
+    what: "Hesapsız okurken kaldığın yeri saklamayı kapattıysan bu tercih.",
+    when: "Yalnızca kapattığında.",
+    name: "anil-lib:local-reading:v1",
+  },
+  {
+    title: "Bir kerelik bilginin görüldüğü",
+    what: "Hesapsız okuduklarının hesabına eklenmediğinin sana bir kez söylendiği.",
+    when: "Bu tarayıcıda hesapsız okuduktan sonra hesabınla ilk kez ana sayfayı açtığında.",
+    name: "anil-lib:local-notice:v1",
+  },
+];
 
 /**
  * Written from the code, not from a template: every cookie and storage key named here
  * is one the site actually sets (src/lib/auth/session-cookie.ts, src/lib/reader/version.ts,
- * src/lib/reader-data/local-tracking.ts), and nothing it does is left out. A change to
+ * src/lib/reader-data/local-tracking.ts and local-notice.ts), and nothing it does is left out. A change to
  * what the site stores must change this page in the same commit.
  */
 export default async function PrivacyPage() {
@@ -43,28 +149,24 @@ export default async function PrivacyPage() {
       <SiteHeader signedIn={signedIn} />
       <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">
         <article className="mx-auto max-w-3xl px-5 py-10 font-sans text-[0.95rem] leading-relaxed text-text-muted sm:px-8 sm:py-14">
-          <p className="font-mono text-2xs uppercase tracking-[0.2em] text-accent">
-            Son güncelleme: {updated}
-          </p>
-          <h1 className="mt-3 font-serif text-4xl font-semibold leading-tight text-text">
+          <h1 className="font-serif text-3xl font-semibold leading-tight text-text sm:text-4xl">
             Gizlilik ve çerezler
           </h1>
+          <p className="mt-2 text-sm">Son güncelleme: {updated}</p>
           <p className="mt-4 text-text">
             Bu sayfa, {SITE_NAME}’in tarayıcında ve sunucuda neyi, neden ve ne kadar süre tuttuğunu
-            anlatır. Aşağıdaki her çerez ve depolama anahtarı sitenin kodunda gerçekten
-            kullanılanlardır; listede olmayan bir şey tutulmaz.
+            anlatır. Aşağıdaki listeler eksiksizdir; listede olmayan bir şey tutulmaz.
           </p>
 
           <H2 id="kisaca">Kısaca</H2>
           <ul className="mt-4 list-disc space-y-2 pl-5">
             <li>
-              Analitik, reklam ya da üçüncü taraf izleme çerezi yok. Sayfalar başka bir alan adından
-              betik, yazı tipi ya da görsel yüklemez.
+              Analitik, reklam ya da üçüncü taraf izleme çerezi yok. Sayfalar başka bir siteden kod,
+              yazı tipi ya da görsel yüklemez.
             </li>
             <li>
-              Hesap açmadan okuyorsan hiçbir çerez yazılmaz. Kaldığın yer yalnızca bu tarayıcının
-              yerel deposunda (<code className="font-mono text-sm">localStorage</code>) tutulur ve
-              sunucuya gönderilmez.
+              Hesap açmadan okuyorsan hiçbir çerez yazılmaz. Son okuduğun yer, bitirdiklerin, yer
+              imlerin ve işaretlerin yalnızca bu tarayıcıda durur, sunucuya gönderilmez.
             </li>
             <li>
               Hesapla okursan tek çerez oturum çerezidir. Okuma bilgilerin, cihazların arasında
@@ -72,138 +174,62 @@ export default async function PrivacyPage() {
             </li>
           </ul>
 
-          <H2 id="cerezler">Çerezler</H2>
-          <div
-            className="mt-4 overflow-x-auto rounded-md border border-border bg-surface"
-            role="region"
-            aria-label="Çerezler tablosu"
-            // Scrolls sideways on a phone; focusable so the keyboard can scroll it too.
-            tabIndex={0}
-          >
-            <table className="w-full min-w-[34rem] border-collapse text-sm">
-              <caption className="sr-only">Sitenin yazdığı çerezler</caption>
-              <thead>
-                <tr>
-                  <th scope="col" className={head}>
-                    Ad
-                  </th>
-                  <th scope="col" className={head}>
-                    Ne zaman
-                  </th>
-                  <th scope="col" className={head}>
-                    Süre
-                  </th>
-                  <th scope="col" className={head}>
-                    Amaç
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="text-text">
-                <tr>
-                  <td className={`${cell} font-mono text-xs`}>anil_lib_auth</td>
-                  <td className={cell}>Giriş yaptığında ya da hesap açtığında</td>
-                  <td className={cell}>
-                    “Beni hatırla” işaretli değilse tarayıcıyı kapatınca silinir (sunucu tarafında
-                    en çok 12 saat geçerli). İşaretliyse 7 gün.
-                  </td>
-                  <td className={cell}>
-                    Hesabınla açtığın oturumu tanımak. HttpOnly, Secure ve SameSite=Lax; sayfadaki
-                    betikler okuyamaz, başka sitelere gönderilmez.
-                  </td>
-                </tr>
-              </tbody>
-            </table>
+          <H2 id="kontroller">Bu tarayıcıda senin denetimin</H2>
+          <div className="mt-4 rounded-md border border-border bg-surface p-4 sm:p-5">
+            <PrivacyControls signedIn={signedIn} />
           </div>
+          {signedIn && (
+            <p className="mt-3 text-sm">
+              Okuma kayıtlarını silmek yalnız bu tarayıcıdaki kopyayı siler. Henüz eşitlenmemiş son
+              değişiklikler dışında her şey hesabında durur, sen okudukça buraya geri gelir. Hesabın
+              kendisi için{" "}
+              <Link
+                href="/hesap"
+                className="text-accent underline underline-offset-4 hover:no-underline"
+              >
+                Hesabım
+              </Link>{" "}
+              sayfasına bak.
+            </p>
+          )}
+
+          <H2 id="cerezler">Çerezler</H2>
+          <KeptList label="Sitenin yazdığı çerezler" items={COOKIES} />
           <p className="mt-3">
             Bu çerez, istediğin hizmeti, yani hesabınla okumayı sunmak için gereklidir ve başka bir
             amaçla kullanılmaz. Tarayıcıyı kapattıktan sonra da süren bir oturum yalnızca giriş
             ekranındaki “Beni hatırla” kutusunu kendin işaretlersen kurulur.
           </p>
+          <Technical items={COOKIES}>
+            <p>Çerezin özellikleri: HttpOnly, Secure, SameSite=Lax.</p>
+          </Technical>
 
           <H2 id="yerel-okuma">Tarayıcında saklananlar</H2>
           <p className="mt-4">
             Aşağıdakiler bu tarayıcının yerel deposunda durur. Hesapsız okurken hiçbiri sunucuya
-            gönderilmez; tarayıcının site verilerini silerek ya da sayfanın sonundaki düğmelerle
+            gönderilmez; tarayıcının site verilerini silerek ya da sayfanın başındaki düğmelerle
             istediğin an kaldırabilirsin.
           </p>
-          <div
-            className="mt-4 overflow-x-auto rounded-md border border-border bg-surface"
-            role="region"
-            aria-label="Yerel depolama tablosu"
-            tabIndex={0}
-          >
-            <table className="w-full min-w-[34rem] border-collapse text-sm">
-              <caption className="sr-only">Yerel depoda tutulan anahtarlar</caption>
-              <thead>
-                <tr>
-                  <th scope="col" className={head}>
-                    Anahtar
-                  </th>
-                  <th scope="col" className={head}>
-                    Ne tutar
-                  </th>
-                  <th scope="col" className={head}>
-                    Ne zaman yazılır
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="text-text">
-                <tr>
-                  <td className={`${cell} font-mono text-xs`}>anil-lib:reader-data:v2:local</td>
-                  <td className={cell}>
-                    Hesapsız okurken: son okuduğun yazı, tam metinlerdeki ve özetlerdeki konumun,
-                    bitirdiklerin, yer imlerin ve işaretlediğin metin parçaları. Ayrıca bu
-                    tarayıcıya özgü rastgele bir cihaz numarası; hesapsız modda hiçbir yere
-                    gönderilmez.
-                  </td>
-                  <td className={cell}>Bir yazıyı okurken. Kaydetmeyi aşağıdan kapatabilirsin.</td>
-                </tr>
-                <tr>
-                  <td className={`${cell} font-mono text-xs`}>
-                    anil-lib:reader-data:v2:&lt;hesap&gt;
-                  </td>
-                  <td className={cell}>
-                    Hesapla okurken aynı bilgilerin bu tarayıcıdaki kopyası ve henüz sunucuya
-                    ulaşmamış değişiklikler. Her hesabın kendi anahtarı vardır; bir hesap ötekinin
-                    ya da hesapsız okumanın verisini görmez. Oturumu kapatınca kopya tarayıcıda
-                    kalır; ortak bir bilgisayardaysan aşağıdan silebilirsin.
-                  </td>
-                  <td className={cell}>Hesapla okurken.</td>
-                </tr>
-                <tr>
-                  <td className={`${cell} font-mono text-xs`}>anil-lib:reader-preferences:v1</td>
-                  <td className={cell}>
-                    Okuma ayarların: tema, yazı boyutu, satır aralığı gibi; bir de bölümleri özet
-                    olarak mı, tam metin olarak mı açtığın.
-                  </td>
-                  <td className={cell}>Yalnızca bir ayarı değiştirdiğinde.</td>
-                </tr>
-                <tr>
-                  <td className={`${cell} font-mono text-xs`}>anil-lib:local-reading:v1</td>
-                  <td className={cell}>
-                    Hesapsız okurken kaldığın yeri saklamayı kapattıysan bu tercihi.
-                  </td>
-                  <td className={cell}>Yalnızca kapattığında.</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+          <KeptList label="Bu tarayıcıda saklananlar" items={BROWSER_ITEMS} />
           <p className="mt-3">
-            Sitenin eski sürümlerinden kalmış olabilecek üç anahtar (
-            <code className="font-mono text-xs">anil-lib:reader-progress:v1</code>,{" "}
-            <code className="font-mono text-xs">anil-lib:reader-data:v2</code>,{" "}
-            <code className="font-mono text-xs">anil-lib:theme</code>) yalnızca bir kez taşınmak
-            için okunur ve sonra silinir. Çerez, oturum deposu (sessionStorage) ya da IndexedDB
-            başka hiçbir amaçla kullanılmaz.
+            Sitenin eski sürümlerinden kalmış olabilecek üç kayıt yalnızca bir kez taşınmak için
+            okunur ve sonra silinir. Tarayıcının başka hiçbir deposu kullanılmaz.
           </p>
+          <Technical items={BROWSER_ITEMS}>
+            <p>
+              Eski sürümlerden kalmış olabilecekler: <Code>anil-lib:reader-progress:v1</Code>,{" "}
+              <Code>anil-lib:reader-data:v2</Code>, <Code>anil-lib:theme</Code>.
+            </p>
+            <p>Hepsi localStorage’da durur; sessionStorage ve IndexedDB kullanılmaz.</p>
+          </Technical>
 
           <H2 id="hesap">Hesap açarsan sunucuda saklananlar</H2>
           <ul className="mt-4 list-disc space-y-2 pl-5">
             <li>
               <strong className="font-semibold text-text">Hesap bilgileri:</strong> kullanıcı adın;
-              parolanın kendisi değil, scrypt ile üretilmiş özeti; kurtarma kodunun SHA-256 özeti;
-              hesabın açılış, son giriş ve son parola değişikliği zamanları. E-posta adresi ya da
-              başka bir kişisel bilgi istenmez.
+              hesabın açılış, son giriş ve son parola değişikliği zamanları. Parolan ve kurtarma
+              kodun okunur hâlde saklanmaz; yalnız geri çevrilemeyen birer izleri durur. E-posta
+              adresi ya da başka bir kişisel bilgi istenmez.
             </li>
             <li>
               <strong className="font-semibold text-text">Okuma bilgileri:</strong> tam metinlerdeki
@@ -212,10 +238,9 @@ export default async function PrivacyPage() {
             </li>
             <li>
               <strong className="font-semibold text-text">Kötüye kullanıma karşı sayaçlar:</strong>{" "}
-              giriş, hesap açma ve kurtarma denemelerini sınırlamak için tutulur. IP adresi ve
-              kullanıcı adı bu sayaçlarda düz metin olarak durmaz; yalnızca geri çevrilemeyen bir
-              özetleri (HMAC) tutulur. Bir günden eski sayaçlar, yeni denemeler kaydedilirken
-              silinir.
+              giriş, hesap açma ve kurtarma denemelerini sınırlamak için tutulur. İnternet (IP)
+              adresin ve kullanıcı adın bu sayaçlarda okunur hâlde durmaz; yalnız geri çevrilemeyen
+              birer izleri tutulur. Bir günden eski sayaçlar, yeni denemeler kaydedilirken silinir.
             </li>
           </ul>
           <p className="mt-4">
@@ -236,6 +261,12 @@ export default async function PrivacyPage() {
             siteyi sunabilmek için istek kayıtları (örneğin IP adresi, zaman, istenen adres)
             tutabilir; bu kayıtlar sağlayıcının kendi politikasına tabidir.
           </p>
+          <Technical>
+            <p>
+              İzler: parola için scrypt, kurtarma kodu için SHA-256 özeti; sayaçlardaki adres ve
+              kullanıcı adı için HMAC.
+            </p>
+          </Technical>
 
           <H2 id="haklar">Hakların</H2>
           <p className="mt-4">
@@ -244,7 +275,7 @@ export default async function PrivacyPage() {
             silinmesini isteme ve itiraz etme hakların var. Hesabını ve okuma bilgilerini kendin
             silebilirsin; tarayıcındaki bilgiler zaten yalnızca senin elinde.
           </p>
-          <p className="mt-3">
+          <p id="iletisim" className="mt-3 scroll-mt-6 break-words">
             <strong className="font-semibold text-text">Veri sorumlusu ve iletişim:</strong>{" "}
             {DATA_CONTROLLER ? (
               <>
@@ -256,23 +287,6 @@ export default async function PrivacyPage() {
                 Henüz eklenmedi; site herkese açılmadan önce sahibi tarafından eklenecek.
               </span>
             )}
-          </p>
-
-          <H2 id="kontroller">Bu tarayıcıda senin denetimin</H2>
-          <div className="mt-4 rounded-md border border-border bg-surface p-4 sm:p-5">
-            <PrivacyControls />
-          </div>
-          <p className="mt-3 text-sm">
-            Hesapla okuyorsan “bütün verimi sil” yalnızca bu tarayıcıdaki kopyayı siler; henüz
-            eşitlenmemiş son değişiklikler dışında her şey sunucuda durur ve bir sonraki girişte
-            geri gelir. Hesabın kendisi için{" "}
-            <Link
-              href="/hesap"
-              className="text-accent underline underline-offset-4 hover:no-underline"
-            >
-              Hesabım
-            </Link>{" "}
-            sayfasına bak.
           </p>
         </article>
       </main>

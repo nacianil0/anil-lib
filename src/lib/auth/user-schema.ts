@@ -35,6 +35,34 @@ export function normalizeUsername(raw: string): string {
   return raw.normalize("NFKC").trim().toLowerCase();
 }
 
+const USERNAME_PATTERN = /^[a-z0-9._-]+$/;
+
+export const USERNAME_HINT =
+  "3–32 karakter, örneğin ayse.okur. Türkçe harf (ç, ğ, ı, ö, ş, ü) ve boşluk olmaz; rakam, nokta, tire ve alt çizgi olur.";
+
+const inWords = new Intl.ListFormat("tr", { type: "conjunction" });
+
+/**
+ * Names the very characters that are not allowed: the rule alone reads as if a Turkish
+ * letter were just another small letter. Where only accents and spaces stand in the way,
+ * it also gives the name without them.
+ */
+function characterProblem(username: string): string {
+  // Lowercasing "İ" leaves a loose dot behind; the reader typed one letter.
+  const typed = [...username.replaceAll("i\u0307", "İ")];
+  const refused = [...new Set(typed.filter((char) => !USERNAME_PATTERN.test(char)))];
+  const named = inWords.format(refused.map((char) => (/\s/.test(char) ? "boşluk" : `“${char}”`)));
+  const plain = typed
+    .join("")
+    .replaceAll("ı", "i")
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "")
+    .toLowerCase()
+    .replace(/\s+/g, ".");
+  const example = USERNAME_PATTERN.test(plain) ? `; örneğin ${plain} yaz` : "";
+  return `Kullanıcı adında ${named} kullanılamaz${example}.`;
+}
+
 export const usernameSchema = z
   .string()
   .transform(normalizeUsername)
@@ -43,11 +71,18 @@ export const usernameSchema = z
       .string()
       .min(3, "Kullanıcı adı en az 3 karakter olmalı.")
       .max(32, "Kullanıcı adı en fazla 32 karakter olabilir.")
-      .regex(
-        /^[a-z0-9._-]+$/,
-        "Kullanıcı adı yalnızca küçük harf, rakam, nokta, alt çizgi ve tire içerebilir.",
-      ),
+      .superRefine((username, context) => {
+        if (!username || USERNAME_PATTERN.test(username)) return;
+        context.addIssue({ code: z.ZodIssueCode.custom, message: characterProblem(username) });
+      }),
   );
+
+/** What is wrong with a username as typed, as a sentence for the form; null when nothing is. */
+export function usernameProblem(raw: string): string | null {
+  const parsed = usernameSchema.safeParse(raw);
+  if (parsed.success) return null;
+  return parsed.error.issues[0]?.message ?? "Kullanıcı adı geçersiz.";
+}
 
 /** Deliberately short: this is a small private library, not a public sign-up. */
 export const MIN_PASSWORD_LENGTH = 4;
@@ -56,6 +91,12 @@ export const passwordSchema = z
   .string()
   .min(MIN_PASSWORD_LENGTH, `Parola en az ${MIN_PASSWORD_LENGTH} karakter olmalı.`)
   .max(200, "Parola en fazla 200 karakter olabilir.");
+
+/** The same for the password of an account the owner creates. */
+export function passwordProblem(raw: string): string | null {
+  const parsed = passwordSchema.safeParse(raw);
+  return parsed.success ? null : (parsed.error.issues[0]?.message ?? "Parola geçersiz.");
+}
 
 export const createUserSchema = z.object({
   username: usernameSchema,

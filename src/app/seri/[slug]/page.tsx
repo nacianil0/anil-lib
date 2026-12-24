@@ -13,6 +13,7 @@ import { loadSeriesRoadmap } from "@/lib/content/series-roadmap";
 import { outlinePhases } from "@/lib/content/series-progress";
 import { ReaderShell } from "@/components/reader/reader-shell";
 import { LOCAL_WORKSPACE_ID } from "@/lib/auth/access";
+import { UI } from "@/lib/content/labels";
 import { getSessionUser } from "@/lib/auth/session-user";
 import { absoluteUrl, jsonLdScript, OG_IMAGE, SITE_NAME } from "@/lib/site";
 
@@ -37,7 +38,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const article = getSeriesArticleBySlug(slug);
-  if (!article) return { title: "Bölüm bulunamadı" };
+  if (!article) return { title: UI.notFoundTitle };
   const path = `${SERIES_BASE_PATH}/${article.slug}`;
   return {
     title: `${article.title} · ${SERIES_TITLE}`,

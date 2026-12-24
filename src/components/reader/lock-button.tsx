@@ -2,16 +2,17 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LogIn } from "lucide-react";
+import { CircleUser, LogIn } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { navLink } from "@/components/ui/classes";
 import { SignOutButton } from "@/components/site/sign-out-button";
+import { UI } from "@/lib/content/labels";
 import { useReaderDataMode } from "@/lib/reader-data/use-reader-data";
 
 /**
- * The account action of the reading list: sign out, or — for a visitor reading
- * without an account — sign in and come back to this same page. Said in words, not
- * by a lock icon, which read as "lock the screen" rather than "end my session".
+ * The account link of the reading list: the account page, where signing out is, or — for
+ * a visitor reading without an account — sign in and come back to this same page. The
+ * archive keeps signing out in its own list.
  */
 export function LockButton() {
   const mode = useReaderDataMode();
@@ -31,5 +32,12 @@ export function LockButton() {
     );
   }
 
-  return <SignOutButton label="always" size="sm" />;
+  if (pathname?.startsWith("/read/")) return <SignOutButton label="always" size="sm" />;
+
+  return (
+    <Link href="/hesap" className={cn(navLink, "touch min-h-8 px-2 text-xs")}>
+      <CircleUser className="h-3.5 w-3.5" aria-hidden="true" />
+      {UI.account}
+    </Link>
+  );
 }

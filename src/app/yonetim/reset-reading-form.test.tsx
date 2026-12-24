@@ -58,29 +58,38 @@ describe("ResetReadingForm", () => {
     );
   });
 
-  it("needs two presses: the first only arms, and can be taken back", () => {
+  const start = () => screen.getByRole("button", { name: "Okuma ilerlemesini sıfırla" });
+  const confirm = () => screen.getByRole("button", { name: "Sıfırla" });
+  const cancel = () => screen.getByRole("button", { name: "Vazgeç" });
+
+  it("needs two presses: the first only asks, and can be taken back", async () => {
     renderForm();
+    expect(screen.queryByRole("button", { name: "Sıfırla" })).toBeNull();
 
-    const start = screen.getByRole("button", { name: "Okuma geçmişini sıfırla" });
-    expect(start).toHaveAttribute("type", "button");
-    expect(screen.queryByRole("button", { name: "Evet, sıfırla" })).toBeNull();
+    fireEvent.click(start());
+    expect(
+      screen.getByText(
+        "anil için bütün serilerdeki ilerleme silinir. Yer imleri ve vurgular, aşağıda seçmezsen kalır. Geri alınamaz.",
+      ),
+    ).toBeInTheDocument();
+    fireEvent.click(cancel());
+    expect(screen.queryByRole("button", { name: "Sıfırla" })).toBeNull();
+    await waitFor(() => expect(start()).toHaveFocus());
 
-    fireEvent.click(start);
-    expect(screen.getByText("Emin misin? Bu işlem geri alınamaz.")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Evet, sıfırla" })).toHaveAttribute("type", "submit");
-
-    fireEvent.click(screen.getByRole("button", { name: "Vazgeç" }));
-    expect(screen.queryByRole("button", { name: "Evet, sıfırla" })).toBeNull();
+    // Escape backs out as well.
+    fireEvent.click(start());
+    fireEvent.keyDown(cancel(), { key: "Escape" });
+    expect(screen.queryByRole("button", { name: "Sıfırla" })).toBeNull();
     expect(hoisted.action).not.toHaveBeenCalled();
   });
 
   it("sends the chosen extras with the account id, reports the counts and refreshes", async () => {
     renderForm();
 
+    fireEvent.click(start());
     fireEvent.click(screen.getByRole("checkbox", { name: /Yer imlerini de sil/ }));
-    fireEvent.click(screen.getByRole("button", { name: "Okuma geçmişini sıfırla" }));
     later();
-    fireEvent.click(screen.getByRole("button", { name: "Evet, sıfırla" }));
+    fireEvent.click(confirm());
 
     await waitFor(() => expect(hoisted.refresh).toHaveBeenCalled());
     const [, formData] = hoisted.action.mock.calls[0] as [unknown, FormData];
@@ -88,31 +97,48 @@ describe("ResetReadingForm", () => {
     expect(formData.get("savedPlaces")).toBe("on");
     expect(formData.get("highlights")).toBeNull();
     expect(
-      screen.getByText(/Sıfırlandı: 7 bölümün ilerlemesi silindi, 3 yer imi kaldırıldı/),
+      await screen.findByText(/Sıfırlandı: 7 yazının ilerlemesi silindi, 3 yer imi kaldırıldı/),
     ).toBeInTheDocument();
-    // Disarmed again: another reset needs two presses.
-    expect(screen.getByRole("button", { name: "Okuma geçmişini sıfırla" })).toBeInTheDocument();
+    // Another reset needs two presses again, and starts from no extras.
+    fireEvent.click(start());
+    expect(screen.getByRole("checkbox", { name: /Yer imlerini de sil/ })).not.toBeChecked();
   });
 
-  it("puts focus on backing out, and ignores a confirm that follows the arming press", () => {
+  it("puts focus on backing out, and ignores a confirm that follows the first press", () => {
     renderForm();
-    fireEvent.click(screen.getByRole("button", { name: "Okuma geçmişini sıfırla" }));
-    expect(screen.getByRole("button", { name: "Vazgeç" })).toHaveFocus();
+    fireEvent.click(start());
+    expect(cancel()).toHaveFocus();
 
     // The second click of a double-click, a double-tap or a repeated key press.
     now += 200;
-    fireEvent.click(screen.getByRole("button", { name: "Evet, sıfırla" }));
+    fireEvent.click(confirm());
     expect(hoisted.action).not.toHaveBeenCalled();
-    expect(screen.getByRole("button", { name: "Evet, sıfırla" })).toBeInTheDocument();
+    expect(confirm()).toBeInTheDocument();
   });
 
   it("offers no extra that has nothing to remove", () => {
     renderForm({ savedPlaceCount: 0, highlightCount: 0 });
+    fireEvent.click(start());
     expect(screen.getByRole("checkbox", { name: /Yer imlerini de sil/ })).toBeDisabled();
-    expect(screen.getByRole("checkbox", { name: /İşaretleri de sil/ })).toBeDisabled();
+    expect(screen.getByRole("checkbox", { name: /Vurguları da sil/ })).toBeDisabled();
   });
 
-  it("shows the server's refusal", async () => {
+  it("says in the site's language that the connection failed, and keeps the choices", async () => {
+    hoisted.action.mockRejectedValue(new TypeError("Failed to fetch"));
+    renderForm();
+    fireEvent.click(start());
+    fireEvent.click(screen.getByRole("checkbox", { name: /Yer imlerini de sil/ }));
+    later();
+    fireEvent.click(confirm());
+
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "Sıfırlanamadı. Bağlantını kontrol edip yeniden dene.",
+    );
+    expect(screen.getByRole("checkbox", { name: /Yer imlerini de sil/ })).toBeChecked();
+    expect(hoisted.refresh).not.toHaveBeenCalled();
+  });
+
+  it("shows the server's refusal and keeps the question open", async () => {
     hoisted.action.mockImplementation(
       async (): Promise<ResetReadingState> => ({
         status: "error",
@@ -120,11 +146,12 @@ describe("ResetReadingForm", () => {
       }),
     );
     renderForm();
-    fireEvent.click(screen.getByRole("button", { name: "Okuma geçmişini sıfırla" }));
+    fireEvent.click(start());
     later();
-    fireEvent.click(screen.getByRole("button", { name: "Evet, sıfırla" }));
+    fireEvent.click(confirm());
 
     expect(await screen.findByText("Bu işlem için yetkin yok.")).toBeInTheDocument();
+    expect(confirm()).toBeInTheDocument();
     expect(hoisted.refresh).not.toHaveBeenCalled();
   });
 });

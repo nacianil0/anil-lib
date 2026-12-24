@@ -1351,6 +1351,7 @@
 
 ## src/app/
 
+- `fonts.ts` — Yazı tipleri ve değişkenleri; kök düzen ile kök hata ekranı ortak kullanır (~250 tok)
 
 ## src/app/api/reader-sync/
 
@@ -1405,6 +1406,17 @@
 
 ## src/components/account/
 
+- `account-heading.tsx` — Hesap ekranlarının başlığı ve kısa açıklaması (~300 tok)
+- `account-shell.tsx` — Hesap ekranlarının ortak çerçevesi (~300 tok)
+- `deleted-account.ts` — Hesap silinince ana sayfaya taşınan haber (~200 tok)
+- `focused-notice.tsx` — Ekrana gelince odağı alan durum kutusu (~250 tok)
+- `form-field.tsx` — Etiket, ipucu ve hatasıyla metin alanı (~500 tok)
+- `form-parts.tsx` — Formun ortak hata kutusu ve gönder düğmesi (~450 tok)
+- `known-name.ts` — Kurtarma sonrası girişe taşınan kullanıcı adı (~200 tok)
+- `password-field.tsx` — Göster/Gizle ve uzunluk satırıyla parola alanı (~600 tok)
+- `recovery-code-panel.tsx` — Kurtarma kodu: göster, kopyala, dosya olarak kaydet (~900 tok)
+- `signed-in-note.tsx` — Girişli okura boş form yerine gösterilen not (~300 tok)
+- `use-account-form.ts` — Hesap formlarının tek kancası: gönderim, kopan bağlantı, alan hataları, odak (~900 tok)
 
 ## src/components/dashboard/
 
@@ -1438,6 +1450,7 @@
 
 ## src/lib/content/
 
+- `series-shelf.ts` — Serilerin kısa adları ve hesabın neyi okuyabildiğini söyleyen cümleler (access.ts'ten üretilir) (~700 tok)
 - `rehype-table-heads.ts` — Başlıkları yan yana sığmayan tabloyu `.long-heads` ile işaretler (~430 tok)
 - `rehype-table-heads.test.ts` — Uzun başlık iki satır, kısa başlık tek satır (~420 tok)
 - `series-plans.test.ts` — Üç planlı serinin 30 yazılık sırası ve belgeyle aynı başlıkları (~450 tok)
@@ -1485,6 +1498,7 @@
 
 ## tests/e2e/
 
+- `account.spec.ts` — Hesap ekranları uçtan uca: açma, kurtarma, giriş, parola, silme, yönetim, gizlilik; veritabanı ister (~9000 tok)
 - `two-devices.spec.ts` — İki cihazda okuma: geç gelen yer, tamamlandı işareti, çakışma. Veritabanlı yapı ister. (~3500 tok)
 - `one-screen.spec.ts` — 1366×768/633 ve telefonda Ayarlar, İnce ayarlar, İçindekiler, kod ve sorularda kaydırma çubuğu çıkmadığını ölçer (~2600 tok)
 - `edited-text.spec.ts` — Düzenlenmiş yazıya dönen okur: bölüm başı, yazı başı, kayıp vurgu (~1600 tok)

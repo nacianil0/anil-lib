@@ -129,15 +129,13 @@ export function ReadingList({
             const done = group.articles.filter(
               (article) => statusOf(unitOf(article, view)) === "completed",
             ).length;
-            const headingId = `${idPrefix}-${group.phase.id}`;
             return (
-              <section key={group.phase.id} aria-labelledby={headingId}>
-                <h2
-                  id={headingId}
-                  aria-label={`${UI.phase(group.number)}: ${group.phase.title} — ${UI.phaseProgress(done, group.articles.length)}`}
-                  className="px-[14px] pb-[5px] font-sans"
-                >
-                  <span className="flex items-baseline justify-between gap-3" aria-hidden="true">
+              // Not a region and not a heading: on a wide screen the list comes before the
+              // chapter, whose own title would then be the fifteenth in the page. The
+              // list's name says the phase and how far it is.
+              <section key={group.phase.id}>
+                <div className="px-[14px] pb-[5px] font-sans" aria-hidden="true">
+                  <span className="flex items-baseline justify-between gap-3">
                     <span className="text-[10.5px] font-medium uppercase leading-none tracking-[0.08em] text-accent">
                       {UI.phase(group.number)}
                     </span>
@@ -145,14 +143,14 @@ export function ReadingList({
                       {done} / {group.articles.length}
                     </span>
                   </span>
-                  <span
-                    className="mt-1.5 block text-xs font-medium leading-snug text-text"
-                    aria-hidden="true"
-                  >
+                  <span className="mt-1.5 block text-xs font-medium leading-snug text-text">
                     {group.phase.title}
                   </span>
-                </h2>
-                <ol className="flex flex-col">
+                </div>
+                <ol
+                  aria-label={`${UI.phase(group.number)}: ${group.phase.title} — ${UI.phaseProgress(done, group.articles.length)}`}
+                  className="flex flex-col"
+                >
                   {group.articles.map((article) => (
                     <ArticleItem
                       key={article.articleId}

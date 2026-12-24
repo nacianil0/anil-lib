@@ -48,6 +48,11 @@
 
 ## Key Learnings
 
+- **[2026-12-24]** Veritabanı isteyen tarayıcı testleri (`account`, `reader-data`, `two-devices`) sunucuda veritabanı yoksa kendini atlar; yerelde `.env` ile açılan sunucuda koşulur.
+- **[2026-12-24]** Kayıt sayacı yalnız adın dolu olup olmadığını öğrenecek denemede artar; biçim ve parola hatası sayılmaz. Sınırlar değişmedi (adres başına saatte 5, toplam 60).
+- **[2026-12-24]** Sunucu eylemi giriş hatasını adreste değil dönen durumda söyler; `/login?error=…` artık yok, yalnız `?notice=` ve `?next=` okunur.
+- **[2026-12-24]** Hesap formları tek kancadan yürür (`src/components/account/use-account-form.ts`): bağlantı kopunca yazılan durur, hata alanın altında söylenir, odak o alana gider. Yeni form bu kancayı ve `form-field.tsx`/`password-field.tsx` parçalarını kullanır.
+- **[2026-12-24]** Hesapların hangi seriyi okuyabildiğini söyleyen cümleler elle yazılmaz: `src/lib/content/series-shelf.ts`, `src/lib/auth/access.ts` kurallarından üretir. Yeni seri eklenince bu dosyada adı verilmeden derleme geçmez.
 - **[2026-12-24]** Sıfırlama denetimi (`reading_series_resets_series_check`) göç uygulanmadan yeni seriyi reddeder; uygulama o sırada açılır, eşitler, yalnız yeni serinin sıfırlaması 503 döner. Eski serilerin sıfırlaması etkilenmez.
 - **[2026-12-24]** Yeni seri açmanın sırası `docs/FORKING.md`'de. Kod dışında üç yer daha seri adlarını bilir: `tools/series/ozet-akisi/al.py` (durum kaydının satır kalıbı), `tools/series/ozet-durum.cjs` (etiket), `tests/e2e/public-access.spec.ts` (site haritasında geçmemesi gereken yollar).
 - **[2026-12-24]** Okuyucuda 'başka cihazda sıfırlandı' etkisi, geç gelen yeri uygulayan etkiden ÖNCE durmalı; tersi sıfırlanmış yeri geri getirir.
@@ -784,6 +789,8 @@ ode_modules`, sonra kopyayi sil.
 
 ## Do-Not-Repeat
 
+- **[2026-12-24]** 2026-12-24: Fonksiyona `undefined` geçerek "yok" deme; varsayılan parametre devreye girer (`tell(text, steps.at(-2))` geri alınanı yeniden silinmiş gösterdi). Yokluğu `null` ile söyle ve testte metnin tamamını ara, parçasını değil.
+- **[2026-12-24]** 2026-12-24: Aynı kusuru iki dalda iki ayrı yolla çözdürme. Okuma kaydı eşitlemesi ana dalda düzelmişken hesap ekranı dalı aynı yeri başka yolla değiştirdi; birleştirirken bir taraf bütünüyle atıldı. Ortak veri katmanına dokunan iş tek dalda yürür.
 - **[2026-12-24]** Seri adlarını düzenli ifadeye elle yazma (`AI|BOUN|GS`): yeni serinin durum kaydı sonraki yazmada sessizce silinir. Adlar `yollar.py`/`yollar.cjs` listesinden kurulur.
 - **[2026-12-24]** Dönüş adresini (`next`) dize başlangıcına bakarak denetleme: tarayıcı `/\host` ve `/<sekme>/host` adresini `//host` okur. `safeNextPath` adresi URL olarak çözer, anladığını döndürür.
 - **[2026-12-24]** `Bir …` ile açılan özetler art arda gelince seri kalıplaşır; özetleri sırayla okurken ilk sözcükleri de betikle say (üçten çok aynı başlangıç olmasın).
@@ -1232,6 +1239,9 @@ ode_modules`, sonra kopyayi sil.
 
 ## Decision Log
 
+- **[2026-12-24]** Hesapsız okunanlar hesaba geçmez; bunu hesap açma ekranı önceden, pano bir kez sonradan söyler. Taşıma kullanıcı kararı bekliyor (öneri).
+- **[2026-12-24]** Çıkış yalnız Hesabım'da ve adıyla durur ('Çıkış yap'), ana sayfaya döner ve bir kez söyler. Başlıktaki adsız çıkış ikonu kalktı.
+- **[2026-12-24]** Hesap ekranlarında parola bir kez sorulur, 'Göster/Gizle' ile kontrol edilir; sunucu eski sekmeden gelen ikinci alanı hâlâ denetler. Gerekçe: telefonda iki kez 15 karakter yazmak hatayı azaltmıyor, kurtarma kodu zaten var.
 - **[2026-12-24]** Darboğaz yazılarının iki cümlelik ana fikri `docs/seri-darbogaz/ARASTIRMA.md`'de durur, durum kaydında (`docs/seri-ortak/DURUM.md`) yalnız oraya gönderme vardır: yazılar tahmin istediği için durum kaydı cevabı ele vermemeli.
 - **[2026-12-24]** Darboğaz'da ölçümün ortamı (işlemci, sürüm, komut) metnin içinde değil, Kaynakça'nın son maddesinde bir kez yazılır. Metin yalnız sonucu yorumlatan bilgiyi verir: kaç tekrar, ortanca mı ortalama mı, neyin yapay olduğu. Gerekçe: üç yazının ilk taslağında ortam ayraçları okumayı bölüyordu.
 - **[2026-12-24]** Yeni serinin planı (`roadmap.json` ve YOL-HARITASI) kod kaydından önce depoya girer; `series-plans.test.ts` yazı sayısını (30) ve başlıkları belgeyle eşit tutar.

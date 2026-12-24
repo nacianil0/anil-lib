@@ -18,6 +18,8 @@ const hoisted = vi.hoisted(() => ({
   /** Holds the next answer back until it is called. */
   release: null as (() => void) | null,
   holdNext: false,
+  /** The next request ends in an error; the account never sees it. */
+  failNext: false,
 }));
 
 /** The server's rule: a write counts unless what the account holds is later. */
@@ -38,6 +40,10 @@ function settle(account: ProgressRecord[], request: SyncRequest): ProgressRecord
 vi.mock("./sync-client", () => ({
   requestReaderSync: vi.fn(async (request: SyncRequest): Promise<SyncResponse> => {
     hoisted.requests.push(structuredClone(request));
+    if (hoisted.failNext) {
+      hoisted.failNext = false;
+      throw Object.assign(new Error("sync failed"), { status: 500 });
+    }
     const progress = hoisted.account ? structuredClone(settle(hoisted.account, request)) : [];
     if (hoisted.holdNext) {
       hoisted.holdNext = false;
@@ -123,6 +129,7 @@ beforeEach(() => {
   hoisted.account = null;
   hoisted.release = null;
   hoisted.holdNext = false;
+  hoisted.failNext = false;
   latest = null;
 });
 
@@ -432,6 +439,18 @@ describe("ReaderDataProvider on a device that is behind the account", () => {
     expect(inAccount()).toMatchObject({ scrollRatio: 0.05, completed: true });
     expect(latest!.data.progress["article-1"].completed).toBe(true);
     expect(latest!.placeElsewhere).toMatchObject({ articleId: "article-1", scrollRatio: 0.6 });
+  });
+
+  it("does not write over a place it has not heard of when the first answer never came", async () => {
+    hoisted.account = [theirs(0.6, true)];
+    hoisted.failNext = true;
+    renderOpen("article-1");
+    await waitFor(() => expect(latest?.syncStatus).toBe("error"));
+    act(() => latest!.recordPosition("article-1", null, 0.05, null));
+    await settled();
+    // Heard of first, then written over: the reader has been told what the other device left.
+    expect(latest!.placeElsewhere).toMatchObject({ articleId: "article-1", scrollRatio: 0.6 });
+    expect(inAccount()).toMatchObject({ scrollRatio: 0.05, completed: true });
   });
 
   it("lets a finished mark be taken back while the mark itself is still on its way", async () => {

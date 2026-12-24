@@ -7,6 +7,8 @@ import type { SeriesStats } from "@/lib/content/series-stats";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
 import { buttonSecondary } from "@/components/ui/classes";
+import type { Arrival } from "@/lib/account-arrival";
+import { ArrivalNotice } from "./arrival-notice";
 import { HomeStart } from "./home-start";
 
 export type SampleReading = {
@@ -33,6 +35,8 @@ type Props = {
     planned: number;
     phaseTitles: string[];
   };
+  /** What just happened to the account of whoever arrives here, if anything. */
+  arrival?: Arrival | null;
 };
 
 const sectionHeading = "font-serif text-2xl font-semibold leading-snug sm:text-3xl";
@@ -46,7 +50,7 @@ const row =
  * catalogue, the roadmap and the published files (see `series-stats.ts`); nothing on
  * it is a figure typed in by hand.
  */
-export function PublicHome({ ai, guvenlik }: Props) {
+export function PublicHome({ ai, guvenlik, arrival }: Props) {
   const figures = [
     `${ai.stats.articles} bölüm`,
     `${ai.roadmap.phases.length} faz`,
@@ -59,6 +63,7 @@ export function PublicHome({ ai, guvenlik }: Props) {
       <SiteHeader />
 
       <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">
+        {arrival && <ArrivalNotice arrival={arrival} />}
         <section className="mx-auto max-w-5xl px-5 pb-10 pt-8 sm:px-8 sm:pb-14 sm:pt-16">
           <h1 className="max-w-3xl font-serif text-[2.1rem] font-semibold leading-[1.12] tracking-[-0.01em] sm:text-6xl sm:leading-[1.08]">
             Yapay zekâyı sıfırdan, kaynağıyla okumak.
@@ -85,14 +90,14 @@ export function PublicHome({ ai, guvenlik }: Props) {
               Önce öğrenmenin temelleri, sonra modelin eğitimi ve kullanımı; ardından ajanlar,
               güvenlik ve değerlendirme; en sonda matematiksel omurga ve araştırma pratiği.
             </p>
-            <ol className="mt-6 grid gap-x-10 sm:grid-cols-2">
+            <ol className="mt-6 grid grid-cols-1 gap-x-10 sm:grid-cols-2">
               {ai.roadmap.phases.map((phase, index) => (
                 <li key={phase.id}>
                   <Link href={`${ai.basePath}#${phase.id}`} prefetch={false} className={row}>
                     <span className="w-5 shrink-0 text-right font-sans text-sm tabular-nums text-text-muted">
                       {index + 1}
                     </span>
-                    <span className="min-w-0 flex-1 font-serif text-lg font-semibold leading-snug">
+                    <span className="min-w-0 flex-1 break-words font-serif text-lg font-semibold leading-snug">
                       {phase.title}
                     </span>
                     <span className="shrink-0 font-sans text-xs tabular-nums text-text-muted">

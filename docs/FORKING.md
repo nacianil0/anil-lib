@@ -97,6 +97,8 @@ a content directory `content/series-demo/` and a route such as `/demo`.
    it. To make it public after launch, also add it to `ANONYMOUS_COLLECTIONS`, add `/demo` and
    `/demo/<slug>` to `isPublicPath`, and model the routes on the `/seri` pages (local reading mode
    without a session) rather than on `/guvenlik`; `src/app/sitemap.ts` lists only the AI series.
+   Then name it in `src/lib/content/series-shelf.ts` (it does not compile until you do): the
+   sentences on the sign-in, sign-up and account pages are put together from these two files.
 9. `src/lib/reader-data/series-reset.ts` — add the key to `SERIES_IDS`; every reader-data schema
    derives from it. `src/lib/reader-data/server/series-catalogs.ts` maps each key to its catalog
    loader; `SERIES_CATALOGS` there is a `Record` over the keys, so the compiler points at it. A

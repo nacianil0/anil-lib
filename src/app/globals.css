@@ -13,6 +13,9 @@
   --surface-muted: #f1efea;
   --border: #e5e2db;
   --border-strong: #d4d0c6;
+  /* The edge of a field or a checkbox: the one line that shows where to type, so it
+     keeps 3:1 on the page and on the field in every theme (WCAG 1.4.11). */
+  --field-border: #8c8983;
   --text: #1b1d1f;
   --text-muted: #5b5f66;
   /* Quietest text that still carries meaning (counts, dates, "coming soon"), so it
@@ -60,6 +63,7 @@
   --surface-muted: #1f242a;
   --border: #2a2f36;
   --border-strong: #3a414a;
+  --field-border: #626e7d;
   --text: #e9e8e4;
   --text-muted: #a3a8af;
   --text-faint: #8a9099;
@@ -105,6 +109,7 @@
   --surface-muted: #e9e0d0;
   --border: #d8cbb6;
   --border-strong: #c3b296;
+  --field-border: #8a7e6b;
   --text: #2c261e;
   --text-muted: #6b5f4e;
   --text-faint: #6d5e4a;
@@ -155,6 +160,46 @@
   /* Account for the sticky toolbar when jumping to a heading anchor. */
   :target {
     scroll-margin-top: var(--toolbar-offset);
+  }
+}
+
+@layer components {
+  /* A checkbox drawn by the site: the browser's own takes its edge from the system, which
+     neither follows the theme nor promises a contrast. */
+  .field-box {
+    display: grid;
+    height: 1.25rem;
+    width: 1.25rem;
+    flex-shrink: 0;
+    place-content: center;
+    appearance: none;
+    border: 1.5px solid var(--field-border);
+    border-radius: 4px;
+    background-color: var(--surface);
+  }
+
+  .field-box:checked {
+    border-color: var(--accent-fill);
+    background-color: var(--accent-fill);
+  }
+
+  .field-box:checked::after {
+    height: 0.6875rem;
+    width: 0.375rem;
+    border: solid #fff;
+    border-width: 0 2px 2px 0;
+    content: "";
+    transform: translateY(-1px) rotate(45deg);
+  }
+
+  .field-box:disabled {
+    opacity: 0.5;
+  }
+
+  @media (forced-colors: active) {
+    .field-box {
+      appearance: auto;
+    }
   }
 }
 

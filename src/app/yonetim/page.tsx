@@ -1,45 +1,33 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ChevronRight, Users } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import { notFound } from "next/navigation";
 import { getSessionUser } from "@/lib/auth/session-user";
+import { UI } from "@/lib/content/labels";
+import { seriesAt } from "@/lib/content/series-shelf";
+import type { UserStats } from "@/lib/stats/aggregate";
 import { getUserStatsOverview, type OverviewResult } from "@/lib/stats/server/user-stats";
 import { formatDateTime } from "@/lib/stats/format";
+import { ErrorDetail, ErrorScreen } from "@/components/site/error-screen";
+import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
-import { CreateUserForm } from "./create-user-form";
+import { CreateUser } from "./create-user";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: "Kullanıcılar",
-  robots: { index: false, follow: false },
-};
+const TITLE = "Kullanıcılar";
 
-/** Owner-only screen, so the real reason is shown rather than hidden behind a 500. */
-function Failure({ detail }: { detail: string }) {
-  return (
-    <main className="mx-auto max-w-2xl px-5 py-12 sm:px-8">
-      <h1 className="font-serif text-2xl font-semibold text-text">Kullanıcılar</h1>
-      <p
-        role="status"
-        className="mt-4 rounded border border-accent-soft bg-accent-soft px-4 py-3 font-sans text-sm leading-relaxed text-accent"
-      >
-        {detail}
-      </p>
-      <Link
-        href="/"
-        className="mt-6 inline-block font-sans text-2xs text-text-muted hover:text-text"
-      >
-        ← Ana sayfa
-      </Link>
-    </main>
-  );
+export async function generateMetadata(): Promise<Metadata> {
+  const viewer = await getSessionUser().catch(() => null);
+  return {
+    title: viewer?.role === "owner" ? TITLE : UI.notFoundTitle,
+    robots: { index: false, follow: false },
+  };
 }
 
 /**
- * Renders a failure instead of throwing. A thrown error here becomes an opaque 500
- * in the browser — including on the re-render that follows a server action — which
- * is exactly the situation this screen exists to diagnose.
+ * What the database said, for the owner alone. Rendered instead of thrown: a thrown error
+ * here becomes an opaque 500 in the browser, which tells the owner nothing.
  */
 function describeError(error: unknown): string {
   const candidate = error as {
@@ -52,13 +40,126 @@ function describeError(error: unknown): string {
   return code ? `${String(code)}: ${String(message)}` : String(message);
 }
 
+const nameOf = (entry: UserStats) => (
+  <>
+    {entry.user.username}
+    {entry.user.role === "owner" && (
+      <span className="ml-2 font-sans text-sm font-normal text-text-muted">site sahibi</span>
+    )}
+  </>
+);
+
+/** On a phone: one account a row, the whole row opens it. */
+function AccountList({ stats }: { stats: UserStats[] }) {
+  return (
+    <ul className="border-t border-border md:hidden">
+      {stats.map((entry) => (
+        <li key={entry.user.id} className="border-b border-border">
+          <Link
+            href={`/yonetim/${entry.user.id}`}
+            className="flex min-h-16 items-center gap-3 py-3 transition-colors hover:text-accent"
+          >
+            <span className="min-w-0 flex-1">
+              <span className="block break-words font-serif text-lg font-semibold leading-snug">
+                {nameOf(entry)}
+              </span>
+              <span className="mt-1 block font-sans text-sm tabular-nums leading-relaxed text-text-muted">
+                {entry.series.map((series, index) => (
+                  <span key={series.key}>
+                    {index > 0 && " · "}
+                    <span className="whitespace-nowrap">
+                      {seriesAt(series.basePath).name} {series.completed}/{series.total}
+                    </span>
+                  </span>
+                ))}
+              </span>
+              <span className="mt-0.5 block font-sans text-sm text-text-muted">
+                {entry.lastActivityAt
+                  ? `Son etkinlik ${formatDateTime(entry.lastActivityAt)}`
+                  : "Henüz okumadı"}
+              </span>
+            </span>
+            <ChevronRight className="h-5 w-5 shrink-0 text-text-muted" aria-hidden="true" />
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function AccountTable({ stats }: { stats: UserStats[] }) {
+  const column = "px-4 py-3 font-medium";
+  return (
+    <div
+      role="region"
+      aria-label="Hesaplar"
+      // Scrolls in its own frame where it does not fit; focusable so the keyboard can.
+      tabIndex={0}
+      className="relative overflow-x-auto rounded-md border border-border max-md:hidden"
+    >
+      <table className="w-full min-w-[43rem] border-collapse text-left font-sans text-sm">
+        <thead className="bg-surface">
+          <tr className="border-b border-border">
+            <th scope="col" className={column}>
+              Kullanıcı
+            </th>
+            {stats[0]?.series.map((series) => (
+              <th key={series.key} scope="col" className={column}>
+                {seriesAt(series.basePath).name}
+              </th>
+            ))}
+            <th scope="col" className={column}>
+              Son etkinlik
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {stats.map((entry) => (
+            <tr key={entry.user.id} className="border-b border-border last:border-b-0">
+              <th scope="row" className="px-4 py-2 font-normal">
+                <Link
+                  href={`/yonetim/${entry.user.id}`}
+                  className="inline-flex min-h-11 items-center font-serif text-base font-semibold text-accent underline-offset-4 hover:underline"
+                >
+                  {nameOf(entry)}
+                </Link>
+              </th>
+              {entry.series.map((series) => (
+                <td key={series.key} className="px-4 py-3">
+                  <span className="block whitespace-nowrap tabular-nums">
+                    {series.completed}/{series.total}
+                    <span className="ml-2 text-text-muted">%{series.percent}</span>
+                  </span>
+                  {(series.started > 0 || series.completedOzet > 0) && (
+                    <span className="mt-0.5 block text-[0.8125rem] text-text-muted">
+                      {[
+                        series.started > 0 && `${series.started} yazı sürüyor`,
+                        series.completedOzet > 0 && `${series.completedOzet} özet okundu`,
+                      ]
+                        .filter(Boolean)
+                        .join(" · ")}
+                    </span>
+                  )}
+                </td>
+              ))}
+              <td className="whitespace-nowrap px-4 py-3 text-text-muted">
+                {formatDateTime(entry.lastActivityAt)}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 export default async function ManagementPage() {
   let owner;
   try {
     owner = await getSessionUser();
   } catch (error) {
     console.error("[yonetim] session resolution failed", error);
-    return <Failure detail={`Oturum çözülemedi — ${describeError(error)}`} />;
+    return <ErrorScreen detail={`Oturum çözülemedi. ${describeError(error)}`} />;
   }
 
   // A signed-in standard user gets a 404 so the route's existence stays hidden. An
@@ -66,7 +167,10 @@ export default async function ManagementPage() {
   if (owner && owner.role !== "owner") notFound();
   if (!owner) {
     return (
-      <Failure detail="Oturum çözülemedi. Veritabanına ulaşılamıyorsa çıkış yapıp tekrar giriş dene." />
+      <ErrorScreen
+        body="Oturumun okunamadı. Yeniden dene; düzelmezse ana sayfadan yeniden giriş yap."
+        detail="Çerez geçerli, ama hesabı veritabanından okunamadı."
+      />
     );
   }
 
@@ -75,163 +179,44 @@ export default async function ManagementPage() {
     overview = await getUserStatsOverview(owner);
   } catch (error) {
     console.error("[yonetim] overview failed", error);
-    return <Failure detail={`İstatistikler okunamadı — ${describeError(error)}`} />;
+    return <ErrorScreen detail={`Sayılar okunamadı. ${describeError(error)}`} />;
   }
-
-  const unavailable = overview.status !== "ok";
-  const stats = overview.status === "ok" ? overview.stats : [];
-  const scopeTitles = stats[0]?.series.map((entry) => entry.title) ?? [];
 
   return (
     <div className="flex min-h-screen flex-col bg-bg text-text">
-      <SiteHeader
-        signedIn
-        width="wide"
-        actions={
-          <span className="hidden px-1 font-sans text-xs text-text-faint md:inline">
-            <span className="sr-only">Oturum: </span>
-            {owner.username}
-          </span>
-        }
-      />
+      <SiteHeader signedIn />
 
       <main
         id="main"
         tabIndex={-1}
-        className="mx-auto w-full max-w-6xl flex-1 px-5 py-8 focus:outline-none sm:px-8 sm:py-12"
+        className="mx-auto w-full max-w-5xl flex-1 px-5 py-8 focus:outline-none sm:px-8 sm:py-14"
       >
-        <p className="mb-3 font-mono text-2xs uppercase tracking-[0.22em] text-accent">
-          Yalnızca sana görünür
-        </p>
-        <h1 className="flex items-center gap-3 font-serif text-3xl font-semibold leading-tight sm:text-4xl">
-          <Users className="h-7 w-7 text-accent" aria-hidden="true" />
-          Kullanıcılar
-        </h1>
-        <p className="mt-3 max-w-2xl font-sans text-sm leading-relaxed text-text-muted">
-          Sayılar yalnızca iki öğrenme serisinden gelir; arşiv yazıları bu tabloya karışmaz. Ekran
-          salt okunurdur.
-        </p>
+        <CreateUser title={TITLE} />
 
         <div className="mt-8">
-          <CreateUserForm disabled={unavailable} />
+          {overview.status !== "ok" ? (
+            <>
+              <p role="status" className="font-sans text-sm leading-relaxed text-text">
+                Kullanıcı listesi şu anda okunamıyor.
+              </p>
+              <ErrorDetail>
+                Veritabanı bağlantısı tanımlı değil (DATABASE_URL), veritabanına ulaşılamıyor ya da
+                kullanıcı tablosu henüz kurulmadı.
+              </ErrorDetail>
+            </>
+          ) : (
+            <>
+              <AccountList stats={overview.stats} />
+              <AccountTable stats={overview.stats} />
+              <div className="mt-4 space-y-1 font-sans text-sm leading-relaxed text-text-muted">
+                <p>Sayılar serilerden gelir; arşiv sayılmaz.</p>
+                <p>Kendi hesabını açan okurlar burada listelenmez.</p>
+              </div>
+            </>
+          )}
         </div>
-
-        {unavailable ? (
-          <p
-            role="status"
-            className="mt-8 rounded border border-cool-soft bg-cool-soft px-4 py-3 font-sans text-sm leading-relaxed text-cool"
-          >
-            Kullanıcı listesi ve istatistikler şu anda okunamıyor. Ya <code>DATABASE_URL</code>{" "}
-            tanımlı değil, ya veritabanına ulaşılamıyor, ya da <code>users</code> tablosunu
-            oluşturan migration henüz uygulanmadı.
-          </p>
-        ) : (
-          <section className="mt-10" aria-labelledby="kullanici-tablosu">
-            <h2 id="kullanici-tablosu" className="mb-4 font-serif text-2xl font-semibold">
-              Özet
-            </h2>
-
-            <div className="overflow-x-auto rounded-md border border-border">
-              <table className="w-full min-w-[54rem] border-collapse text-left font-sans text-sm">
-                <thead className="bg-surface">
-                  <tr className="border-b border-border">
-                    <th scope="col" className="px-4 py-3 font-medium">
-                      Kullanıcı
-                    </th>
-                    {scopeTitles.map((title) => (
-                      <th key={title} scope="col" className="px-4 py-3 font-medium">
-                        {title}
-                      </th>
-                    ))}
-                    <th scope="col" className="px-4 py-3 text-right font-medium">
-                      Yer imi
-                    </th>
-                    <th scope="col" className="px-4 py-3 text-right font-medium">
-                      İşaret
-                    </th>
-                    <th scope="col" className="px-4 py-3 font-medium">
-                      Son etkinlik
-                    </th>
-                    <th scope="col" className="px-4 py-3 font-medium">
-                      Son giriş
-                    </th>
-                    <th scope="col" className="px-4 py-3">
-                      <span className="sr-only">Detay</span>
-                    </th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {stats.map((entry) => (
-                    <tr key={entry.user.id} className="border-b border-border last:border-b-0">
-                      <th scope="row" className="px-4 py-3 font-normal">
-                        <span className="block font-serif text-base font-semibold">
-                          {entry.user.username}
-                        </span>
-                        <span className="mt-0.5 block font-mono text-2xs uppercase tracking-[0.15em] text-text-faint">
-                          {entry.user.role === "owner" ? "owner" : "kullanıcı"}
-                        </span>
-                      </th>
-                      {entry.series.map((series) => (
-                        <td key={series.key} className="px-4 py-3 align-middle">
-                          <span className="block tabular-nums">
-                            {series.completed}/{series.total}
-                            <span className="ml-2 text-text-muted">%{series.percent}</span>
-                          </span>
-                          <span className="mt-1 block h-1 w-28 overflow-hidden rounded-full bg-border">
-                            <span
-                              className="block h-full bg-accent"
-                              style={{ width: `${series.percent}%` }}
-                            />
-                          </span>
-                          {series.started > 0 && (
-                            <span className="mt-1 block font-sans text-2xs text-text-faint">
-                              {series.started} makale devam ediyor
-                            </span>
-                          )}
-                          {series.completedOzet > 0 && (
-                            <span className="mt-1 block font-sans text-2xs text-text-faint">
-                              {series.completedOzet} özet tamamlandı
-                            </span>
-                          )}
-                        </td>
-                      ))}
-                      <td className="px-4 py-3 text-right tabular-nums">{entry.savedPlaceCount}</td>
-                      <td className="px-4 py-3 text-right tabular-nums">{entry.highlightCount}</td>
-                      <td className="px-4 py-3 text-2xs text-text-muted">
-                        {formatDateTime(entry.lastActivityAt)}
-                      </td>
-                      <td className="px-4 py-3 text-2xs text-text-muted">
-                        {formatDateTime(entry.user.lastLoginAt)}
-                      </td>
-                      <td className="px-4 py-3 text-right">
-                        <Link
-                          href={`/yonetim/${entry.user.id}`}
-                          className="inline-flex items-center gap-1 font-sans text-2xs text-accent hover:underline"
-                        >
-                          Detay
-                          <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
-                        </Link>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-
-            <ul className="mt-4 flex flex-col gap-1 font-sans text-2xs leading-relaxed text-text-faint">
-              <li>
-                Tamamlanan sayıları okuyucunun kendi kayıtlarından gelir; yüzde, serinin yayımlanmış
-                makale sayısına oranıdır.
-              </li>
-              <li>
-                “Son etkinlik” sunucunun kaydı kabul ettiği andır, tarayıcı saatinden bağımsızdır.
-                “Son giriş” hiç giriş yapılmadıysa boştur.
-              </li>
-              <li>Okuma süresi, oturum sayısı gibi ölçümler tutulmadığı için gösterilmiyor.</li>
-            </ul>
-          </section>
-        )}
       </main>
+      <SiteFooter />
     </div>
   );
 }

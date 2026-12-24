@@ -6,18 +6,17 @@ import { redirect } from "next/navigation";
 import { authenticateUser } from "@/lib/auth/authenticate";
 import { clientIpFrom } from "@/lib/auth/client-ip";
 import { getGateConfig, safeNextPath } from "@/lib/auth/password-gate";
-import { bucketKey, isOverLimit, RATE_LIMITS, recordHit } from "@/lib/auth/rate-limit";
+import {
+  bucketKey,
+  isOverLimit,
+  RATE_LIMITS,
+  recordHit,
+  tooManyAttempts,
+} from "@/lib/auth/rate-limit";
 import { clearSessionCookie, issueSessionCookie } from "@/lib/auth/session-cookie";
 import { normalizeUsername } from "@/lib/auth/user-schema";
 import { getDatabaseClient } from "@/lib/db/client";
-
-type LoginError = "config" | "invalid" | "unavailable" | "throttled";
-
-function loginPath(next: string, error?: LoginError): string {
-  const params = new URLSearchParams({ next });
-  if (error) params.set("error", error);
-  return `/login?${params.toString()}`;
-}
+import { LOGIN_CLOSED, type LoginState } from "./login-state";
 
 /**
  * Failed sign-ins are counted per address and per username (whether or not that
@@ -55,20 +54,28 @@ async function throttleState(username: string, ip: string, secret: string) {
   };
 }
 
-export async function login(formData: FormData): Promise<void> {
+/**
+ * Signs in, or answers in place: the name and the box go back to the form in the answer,
+ * never in an address, and the password goes nowhere.
+ */
+export async function login(_previous: LoginState, formData: FormData): Promise<LoginState> {
   const username = formData.get("username");
   const password = formData.get("password");
   const remember = formData.get("remember") === "on";
   const next = safeNextPath(formData.get("next")?.toString());
   const config = getGateConfig();
 
-  if (!config) {
-    redirect(loginPath(next, "config"));
-  }
+  const refuse = (message: string, field?: "password"): LoginState => ({
+    status: "error",
+    message,
+    ...(field ? { field } : {}),
+    ...(typeof username === "string" ? { username: username.slice(0, 64) } : {}),
+    remember,
+  });
+  const wrongPair = () => refuse("Kullanıcı adı veya parola hatalı.", "password");
 
-  if (typeof username !== "string" || typeof password !== "string") {
-    redirect(loginPath(next, "invalid"));
-  }
+  if (!config) return refuse(LOGIN_CLOSED);
+  if (typeof username !== "string" || typeof password !== "string") return wrongPair();
 
   const normalized = normalizeUsername(username);
   const throttle = await throttleState(
@@ -77,17 +84,18 @@ export async function login(formData: FormData): Promise<void> {
     config.cookieSecret,
   );
   if (throttle.limited) {
-    redirect(loginPath(next, "throttled"));
+    // Both limits run over the same window.
+    return refuse(tooManyAttempts(RATE_LIMITS.loginAccount));
   }
 
   const result = await authenticateUser(normalized, password, config.passwordHash);
 
   if (result.status === "unavailable") {
-    redirect(loginPath(next, "unavailable"));
+    return refuse("Giriş şu anda yapılamıyor. Birazdan yeniden dene.");
   }
   if (result.status !== "ok") {
     await throttle.recordFailure();
-    redirect(loginPath(next, "invalid"));
+    return wrongPair();
   }
 
   await issueSessionCookie(
@@ -106,8 +114,9 @@ export async function login(formData: FormData): Promise<void> {
   redirect(next);
 }
 
+/** Ends the session on the front page, which anyone may read and which says so. */
 export async function logout(): Promise<void> {
   await clearSessionCookie();
   revalidatePath("/", "layout");
-  redirect("/login");
+  redirect("/?notice=signed-out");
 }

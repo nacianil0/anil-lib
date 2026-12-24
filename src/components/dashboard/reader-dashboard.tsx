@@ -1,11 +1,12 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { ArrowRight, ChevronRight, Users } from "lucide-react";
 import type { ArticleDescriptor } from "@/lib/content/types";
 import { pad, UI } from "@/lib/content/labels";
 import { nextStep, type NextStep, type PhaseOutline } from "@/lib/content/series-progress";
+import { takeLocalReadingCount } from "@/lib/reader-data/local-notice";
 import { ReaderDataProvider, useReaderData } from "@/lib/reader-data/use-reader-data";
 import { articleIdOf, isOzetUnit } from "@/lib/reader-data/reading-unit";
 import {
@@ -116,6 +117,22 @@ function LongList<T>({
         </button>
       )}
     </>
+  );
+}
+
+/** Said once: what was read without an account is still here, and is not in these counts. */
+function LocalReadingNotice() {
+  const [count, setCount] = useState(0);
+  useEffect(() => {
+    const kept = takeLocalReadingCount();
+    if (kept > 0) setCount(kept);
+  }, []);
+  if (count === 0) return null;
+  return (
+    <p className="mb-6 rounded-md border border-border-strong bg-surface px-4 py-3 font-sans text-sm text-text">
+      Hesapsız okuduğun {count} yazının kaydı bu tarayıcıda, hesabından ayrı duruyor. Bir şey yapman
+      gerekmez; çıkış yapınca onu yine bulursun.
+    </p>
   );
 }
 
@@ -246,6 +263,7 @@ function DashboardContent({ series, archive, isOwner }: DashboardProps) {
         className="mx-auto w-full max-w-5xl flex-1 px-5 py-8 focus:outline-none sm:px-8 sm:py-14"
       >
         <RecordNotice />
+        <LocalReadingNotice />
         <section
           aria-labelledby={lead ? "continue-title" : undefined}
           aria-busy={!known}

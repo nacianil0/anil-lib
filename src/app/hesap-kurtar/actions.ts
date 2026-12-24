@@ -6,7 +6,7 @@ import { clientIpFrom } from "@/lib/auth/client-ip";
 import { getGateConfig } from "@/lib/auth/password-gate";
 import { hashPassword } from "@/lib/auth/password";
 import { newPasswordProblem } from "@/lib/auth/password-policy";
-import { bucketKey, RATE_LIMITS, recordHit } from "@/lib/auth/rate-limit";
+import { bucketKey, RATE_LIMITS, recordHit, tooManyAttempts } from "@/lib/auth/rate-limit";
 import { findReaderCredentialsByUsername, setReaderPassword } from "@/lib/auth/reader-accounts";
 import { hashRecoveryCode, verifyRecoveryCode } from "@/lib/auth/recovery-code";
 import { clearSessionCookie } from "@/lib/auth/session-cookie";
@@ -51,15 +51,18 @@ async function recover(formData: FormData): Promise<RecoverState> {
   const code = formData.get("code");
   const password = formData.get("password");
   const confirm = formData.get("confirm");
-  if (
-    typeof rawUsername !== "string" ||
-    typeof code !== "string" ||
-    typeof password !== "string" ||
-    typeof confirm !== "string"
-  ) {
-    return { status: "error", message: MISMATCH };
+  if (typeof rawUsername !== "string" || typeof code !== "string" || typeof password !== "string") {
+    return { status: "error", field: "code", message: MISMATCH };
   }
   const username = normalizeUsername(rawUsername);
+
+  // Says nothing about the account, so it neither counts as an attempt nor needs one.
+  const problem = newPasswordProblem(password, username);
+  if (problem) return { status: "error", field: "password", message: problem };
+  // The form asks once; a tab opened before that still sends the second one.
+  if (confirm !== null && password !== confirm) {
+    return { status: "error", field: "confirm", message: "Parolalar birbirini tutmuyor." };
+  }
 
   const ip = clientIpFrom(await headers());
   try {
@@ -76,20 +79,12 @@ async function recover(formData: FormData): Promise<RecoverState> {
       ),
     ]);
     if (byAddress > RATE_LIMITS.recoverIp.limit || byAccount > RATE_LIMITS.recoverAccount.limit) {
-      return {
-        status: "error",
-        message: "Kısa sürede çok fazla deneme yapıldı. On beş dakika sonra yeniden dene.",
-      };
+      // Both limits run over the same window.
+      return { status: "error", message: tooManyAttempts(RATE_LIMITS.recoverIp) };
     }
   } catch (error) {
     console.error("[hesap-kurtar] limiter unavailable", error);
     return { status: "error", message: "Hesap kurtarma şu anda kullanılamıyor." };
-  }
-
-  const problem = newPasswordProblem(password, username);
-  if (problem) return { status: "error", field: "password", message: problem };
-  if (password !== confirm) {
-    return { status: "error", field: "confirm", message: "Parolalar birbirini tutmuyor." };
   }
 
   let account;
@@ -104,7 +99,7 @@ async function recover(formData: FormData): Promise<RecoverState> {
   if (!account || !codeMatches) {
     // The same expensive step a successful recovery takes, so failure is not faster.
     await hashPassword(password);
-    return { status: "error", message: MISMATCH };
+    return { status: "error", field: "code", message: MISMATCH };
   }
 
   let updated;
@@ -114,7 +109,7 @@ async function recover(formData: FormData): Promise<RecoverState> {
     console.error("[hesap-kurtar] update failed", error);
     return { status: "error", message: "Hesap kurtarma şu anda kullanılamıyor." };
   }
-  if (!updated?.recoveryCode) return { status: "error", message: MISMATCH };
+  if (!updated?.recoveryCode) return { status: "error", field: "code", message: MISMATCH };
 
   // Whatever session this browser held is void now; do not leave its cookie behind.
   await clearSessionCookie();

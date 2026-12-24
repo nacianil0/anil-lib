@@ -24,9 +24,42 @@ const COMMON_LONG_PASSWORDS = new Set([
   "abcdefghijklmnop",
 ]);
 
+const CONTAINS_USERNAME = "Parola kullanıcı adını içermemeli.";
+
+function containsUsername(password: string, username: string): boolean {
+  const name = username.trim().toLocaleLowerCase("tr");
+  return name.length >= 3 && password.normalize("NFKC").toLocaleLowerCase("tr").includes(name);
+}
+
 /** Counts what a person sees as characters, so an emoji is one, not two. */
 export function passwordLength(password: string): number {
   return [...password.normalize("NFKC")].length;
+}
+
+/** "9'u", "12'si": the possessive a count takes, by how its last digit is read. */
+function possessive(count: number): string {
+  const suffixes = ["u", "i", "si", "ü", "ü", "i", "sı", "si", "i", "u"];
+  return `${count}'${suffixes[count % 10]}`;
+}
+
+export type PasswordProgress = { text: string; state: "short" | "problem" | "ok" };
+
+/**
+ * What the form says under a new password while it is being typed; null before the
+ * first character. The username counts as a problem at once: more letters do not fix it.
+ */
+export function passwordProgress(password: string, username: string): PasswordProgress | null {
+  const length = passwordLength(password);
+  if (length === 0) return null;
+  if (containsUsername(password, username)) return { text: CONTAINS_USERNAME, state: "problem" };
+  if (length < READER_MIN_PASSWORD_LENGTH) {
+    return {
+      text: `${READER_MIN_PASSWORD_LENGTH} karakterin ${possessive(length)}`,
+      state: "short",
+    };
+  }
+  const problem = newPasswordProblem(password, username);
+  return problem ? { text: problem, state: "problem" } : { text: "Uzunluk tamam", state: "ok" };
 }
 
 /** The first rule a new password breaks, as a sentence for the form; null when it is acceptable. */
@@ -45,9 +78,6 @@ export function newPasswordProblem(password: string, username: string): string |
   if (COMMON_LONG_PASSWORDS.has(folded.replace(/\s+/g, ""))) {
     return "Bu parola sızıntı listelerinde sık görülür; başka bir parola seç.";
   }
-  const name = username.toLocaleLowerCase("tr");
-  if (name.length >= 3 && folded.includes(name)) {
-    return "Parola kullanıcı adını içermemeli.";
-  }
+  if (containsUsername(password, username)) return CONTAINS_USERNAME;
   return null;
 }

@@ -3,7 +3,7 @@ export type RecoverState =
   | {
       status: "error";
       message: string;
-      field?: "password" | "confirm";
+      field?: "code" | "password" | "confirm";
       /** Put back into the form after a failed attempt. Never a password or a code. */
       username?: string;
     }
