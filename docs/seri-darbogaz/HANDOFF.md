@@ -3,16 +3,16 @@
 Yalnız güncel durum. Kurallar [ortak standart](../seri-ortak/STANDART.md) ile [SOZLESME.md](SOZLESME.md)'de, plan [YOL-HARITASI.md](YOL-HARITASI.md)'de, kaynak kanıtı ve
 borçlar [ARASTIRMA.md](ARASTIRMA.md)'de, üretim adımları [TRIGGER.md](TRIGGER.md)'dedir. Bu dosyaya cevap yazılmaz.
 
-Son güncelleme: 2026-12-24 · Durum: ilk 7 yazı yayında, üretim sürüyor.
+Son güncelleme: 2026-12-24 · Durum: ilk 11 yazı yayında, üretim sürüyor.
 
 ## Nerede kaldık
 
 | Alan | Değer |
 |---|---|
-| Yayımlanan | 7 / 30 |
-| Yayımlanan son yazı | 7. yazı, "Sınırsız Bütçeyle Bir Terabaytlık En Hızlı Bellek Yapılabilir mi?" |
-| Sıradaki güvenli başlangıç | 8. yazı, faz `faz-02`, kategori `verinin-yeri` |
-| Sıradaki `classification_batch` | 5 |
+| Yayımlanan | 11 / 30 |
+| Yayımlanan son yazı | 11. yazı, "Veriyi Sıraladın, Döngü Hızlandı: İşlemci Neyi Biliyordu?" |
+| Sıradaki güvenli başlangıç | 12. yazı, faz `faz-03`, kategori `birlikte-calisma` |
+| Sıradaki `classification_batch` | 6 |
 | Kod kaydı | Yapıldı (24 Aralık 2026). Seri `/darbogaz` altında, hesabı olan herkese açık; sıfırlama kaydı `drizzle/0007_darbogaz_series_reset.sql` ile veritabanına girdi |
 | Sınav | Problem seçilmedi |
 
@@ -75,6 +75,19 @@ Bir yazı yayımlanınca açtığı terimler buraya eklenir: ilk geçişteki Tü
 | 7 | bellek hiyerarşisi | memory hierarchy |
 | 7 | zamansal yerellik | temporal locality |
 | 7 | bellek duvarı | memory wall |
+| 8 | ıska oranı | miss ratio |
+| 8 | çalışma kümesi | working set |
+| 8 | soğuk başlangıç | cold start |
+| 9 | başabaş noktası | break-even point |
+| 9 | yer kirası | storage rent |
+| 9 | erişim ücreti | access cost |
+| 9 | son GiB'ın getirisi | marginal benefit |
+| 10 | canlı küme | live set |
+| 10 | duraklama | stop-the-world pause |
+| 10 | kuşak varsayımı | generational hypothesis |
+| 11 | dallanma tahmini | branch prediction |
+| 11 | tahmini çalıştırma | speculative execution |
+| 11 | yanlış tahminin bedeli | misprediction penalty |
 
 Yazılar arasında aynı kalan söyleyişler: hızlanma *kat* ile (eski süre / yeni süre), kısalma *ms* ile; "sıfıra indir"
 sorusu; tek sorgu ve bölünmüş sorgu; tipik süre ve yavaş çağrıların eklediği. 3. yazıda *kuyruk* dağılımın uzun ucudur,
@@ -83,7 +96,7 @@ sırada bekleme anlamı ilk kez 16. yazıda kurulur. *Tavan*, bir makinenin kald
 
 ## Son çalışma raporu
 
-**24 Aralık 2026, 1-7. yazılar.** Her yazıyı bir ajan yazdı; tam metni ilk kez gören bir okur, cevabı bilmeden tahmin yapan
+**24 Aralık 2026, 1-11. yazılar.** Her yazıyı bir ajan yazdı; tam metni ilk kez gören bir okur, cevabı bilmeden tahmin yapan
 bir okur, yalnız öğretici özeti gören bir okur ve kaynaklarla hesapları yeniden yapan bir denetçi üç tur sınadı. Son tur
 bulgularını ana oturum elle kapattı.
 
@@ -96,9 +109,13 @@ bulgularını ana oturum elle kapattı.
 | 5 | 2.497 | 571 | 2 | 38 | 31 / 6 / 1 |
 | 6 | 2.178 | 510 | 2 | 24 | 11 / 13 / 0 |
 | 7 | 2.181 | 524 | 1 | 30 | 15 / 13 / 2 |
+| 8 | 2.042 | 513 | 2 | 36 | 22 / 11 / 3 |
+| 9 | 1.986 | 529 | 2 | 22 | 11 / 10 / 1 |
+| 10 | 1.965 | 526 | 1 | 32 | 18 / 12 / 2 |
+| 11 | 2.545 | 527 | 2 | 28 | 19 / 7 / 2 |
 
 - **Açılış soruları:** dördü de yerinde kaldı. Eksik koşullar eklendi; 3. ve 4. yazıda cevabın yönünü sezdiren cümleler çıkarıldı.
-- **Köprüler:** her yazının son sorusu bir sonrakinin açılışına çıkar; 7. yazınınki 8. yazıyı bekliyor.
+- **Köprüler:** her yazının son sorusu bir sonrakinin açılışına çıkar; 11. yazınınki 12. yazıyı bekliyor.
 - **Doğrulanamayan:** soruların zorluğu ve yarım saatlik denemeler gerçek bir okurla sınanmadı; pilotun üç sorusu bunun için.
   Kaynak ve ölçüm sınırları [ARASTIRMA.md](ARASTIRMA.md)'dedir.
-- **Sonraki tur:** 8. yazıdan sırayla.
+- **Sonraki tur:** 12. yazıdan sırayla.

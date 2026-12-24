@@ -10,7 +10,7 @@ Kaynak kanıtı, ölçümler ve doğrulama borçları burada durur. Yazı başı
 ## Kaynak defteri
 
 ✓ künyesi (yazar, başlık, yıl, yayın yeri) eşleşti; ○ aday, künyesi de doğrulanmadı. İki durumda da yazıya giren iddia
-kaynağın metninden okunur. 80 kaynak: 58 ✓, 22 ○.
+kaynağın metninden okunur. 106 kaynak: 84 ✓, 22 ○.
 
 | Durum | Anahtar | Yazı | Künye |
 |---|---|---|---|
@@ -28,15 +28,15 @@ kaynağın metninden okunur. 80 kaynak: 58 ✓, 22 ○.
 | ✓ | WulfMcKee1995 | DB-07 | Wulf, W. A., McKee, S. A. (1995). Hitting the Memory Wall: Implications of the Obvious. ACM SIGARCH Computer Architecture News 23(1), s. 20-24. doi:10.1145/216585.216588 (okunan metin: Aralık 1994 raporu) |
 | ✓ | Denning2005 | DB-07 | Denning, P. J. (2005). The Locality Principle. CACM 48(7), s. 19-24. doi:10.1145/1070838.1070856 |
 | ✓ | Burks1946 | DB-07 | Burks, A., Goldstine, H., von Neumann, J. (1946). Preliminary Discussion of the Logical Design of an Electronic Computing Instrument. (okundu, yazıda kullanılmadı) |
-| ✓ | Nishtala2013 | DB-08 | Nishtala, R. ve ark. (2013). Scaling Memcache at Facebook. NSDI. |
-| ✓ | GrayGraefe1997 | DB-09 | Gray, J., Graefe, G. (1997). The Five-Minute Rule Ten Years Later, and Other Computer Storage Rules of Thumb. |
-| ✓ | Appuswamy2019 | DB-09 | Appuswamy, R. ve ark. (2019). The Five-Minute Rule 30 Years Later and Its Impact on the Storage Hierarchy. CACM 62(11), 114-120. doi:10.1145/3318163 |
-| ○ | GrayPutzolu1987 | DB-09 | Gray, J., Putzolu, F. (1987). The 5 Minute Rule for Trading Memory for Disc Accesses. SIGMOD. (1997 ve 2019 makalelerinin dayanağı; özgün metin okunacak) |
-| ✓ | Ungar1984 | DB-10 | Ungar, D. (1984). Generation Scavenging: A Non-disruptive High Performance Storage Reclamation Algorithm. doi:10.1145/800020.808261 |
+| ✓ | Nishtala2013 | DB-08 | Nishtala, R. ve ark. (2013). Scaling Memcache at Facebook. NSDI '13, s. 385-398. https://www.usenix.org/system/files/conference/nsdi13/nsdi13-final170_update.pdf |
+| ✓ | GrayGraefe1997 | DB-09 | Gray, J., Graefe, G. (1997). The Five-Minute Rule Ten Years Later, and Other Computer Storage Rules of Thumb. SIGMOD Record 26(4), s. 63-68. https://arxiv.org/abs/cs/9809005 (okundu, yazıda kullanılmadı) |
+| ✓ | Appuswamy2019 | DB-09 | Appuswamy, R., Graefe, G., Borovica-Gajic, R., Ailamaki, A. (2019). The Five-Minute Rule 30 Years Later and Its Impact on the Storage Hierarchy. CACM 62(11), s. 114-120. doi:10.1145/3318163 (okunan: ders sitesindeki tam PDF kopyası) |
+| ○ | GrayPutzolu1987 | DB-09 | Gray, J., Putzolu, F. (1987). The 5 Minute Rule for Trading Memory for Disc Accesses and the 10 Byte Rule for Trading Memory for CPU Time. SIGMOD '87, s. 395-398. doi:10.1145/38713.38755 (okunmadı; yazı 1986 raporuna dayanır) |
+| ✓ | Ungar1984 | DB-10 | Ungar, D. (1984). Generation Scavenging: A Non-disruptive High Performance Storage Reclamation Algorithm. SDE 1, s. 157-167. doi:10.1145/800020.808261 |
 | ✓ | HertzBerger2005 | DB-10 | Hertz, M., Berger, E. (2005). Quantifying the performance of garbage collection vs. explicit memory management. OOPSLA. doi:10.1145/1094811.1094836 |
 | ○ | JonesGC | DB-10 | Jones, R., Hosking, A., Moss, E. The Garbage Collection Handbook. |
-| ✓ | Kocher2019 | DB-11 | Kocher, P. ve ark. (2019). Spectre Attacks: Exploiting Speculative Execution. IEEE S&P. doi:10.1109/SP.2019.00002 |
-| ○ | YehPatt1991 | DB-11 | Yeh, T.-Y., Patt, Y. (1991). Two-Level Adaptive Training Branch Prediction. MICRO. |
+| ✓ | Kocher2019 | DB-11 | Kocher, P. ve ark. (2019). Spectre Attacks: Exploiting Speculative Execution. IEEE S&P 2019, s. 1-19. doi:10.1109/SP.2019.00002 |
+| ○ | YehPatt1991 | DB-11 | Yeh, T.-Y., Patt, Y. (1991). Two-Level Adaptive Training Branch Prediction. MICRO. (metni açılamadı, yazıda kullanılmadı; yerine YehPatt1992) |
 | ○ | BoloskyScott1993 | DB-12 | Bolosky, W., Scott, M. (1993). False Sharing and Its Effect on Shared Memory Performance. SEDMS. |
 | ✓ | GIB | DB-13 | GİB e-Fatura kılavuzları: numara, 3 haneli birim kodu + yıl + 9 haneli sıra; birden çok seri kullanılabilir, her seri kendi içinde müteselsildir. İkincil kaynakta GİB'e atıfla görüldü (muhasebenews.com/?p=63735); birincil kılavuzdan okunacak. |
 | ○ | Gunther2008 | DB-14 | Gunther, N. (2008). A General Theory of Computational Scalability Based on Rational Functions. arXiv:0808.1431 |
@@ -94,6 +94,32 @@ kaynağın metninden okunur. 80 kaynak: 58 ✓, 22 ○.
 | ✓ | Moore2022 | DB-07 | Moore, S. K. (2022). 3 Ways 3D Chip Tech Is Upending Computing. IEEE Spectrum. https://spectrum.ieee.org/amd-3d-stacking-intel-graphcore |
 | ✓ | Moore2024 | DB-07 | Moore, S. K. (2024). TSMC Lifts the Curtain on Nanosheet Transistors. IEEE Spectrum. https://spectrum.ieee.org/tsmc-n2 |
 | ✓ | TechInsightsDDR5 | DB-07 | TechInsights. Industry-leading DDR5 Technology. https://www.techinsights.com/blog/industry-leading-ddr5-technology |
+| ✓ | Ulrich2016 | DB-08 | Ulrich, M. (2016). Addressing Cascading Failures. Site Reliability Engineering, bölüm 22. O'Reilly. https://sre.google/sre-book/addressing-cascading-failures/ |
+| ✓ | MicrosoftMemoryCache2026 | DB-08 | Microsoft (2026). Cache in-memory in ASP.NET Core. https://learn.microsoft.com/aspnet/core/performance/caching/memory |
+| ✓ | MicrosoftHybridCache2026 | DB-08 | Microsoft (2026). HybridCache library in ASP.NET Core. https://learn.microsoft.com/aspnet/core/performance/caching/hybrid |
+| ✓ | MicrosoftQueryStats2026 | DB-08 | Microsoft (2026). sys.dm_exec_query_stats. https://learn.microsoft.com/sql/relational-databases/system-dynamic-management-views/sys-dm-exec-query-stats-transact-sql |
+| ✓ | MicrosoftPerfCounters2026 | DB-08 | Microsoft (2026). sys.dm_os_performance_counters. https://learn.microsoft.com/sql/relational-databases/system-dynamic-management-views/sys-dm-os-performance-counters-transact-sql (24 Aralık 2026'da sayfadan okundu) |
+| ✓ | RedisInfo2026 | DB-08 | Redis (2026). INFO. https://redis.io/docs/latest/commands/info/ (24 Aralık 2026'da sayfadan okundu) |
+| ✓ | Yang2020 | DB-08 | Yang, J., Yue, Y., Rashmi, K. V. (2020). A large scale analysis of hundreds of in-memory cache clusters at Twitter. OSDI '20, s. 191-208. https://www.usenix.org/system/files/osdi20-yang.pdf (okundu, yazıda kullanılmadı) |
+| ✓ | GrayPutzolu1986 | DB-09 | Gray, J., Putzolu, F. (1986). The 5 Minute Rule for Trading Memory for Disc Accesses and the 5 Byte Rule for Trading Memory for CPU Time. Tandem Computers, Teknik Rapor 86.1. https://dsf.berkeley.edu/cs286/papers/fiveminute-tr1986.pdf |
+| ✓ | AWSEC2Fiyat2026 | DB-09 | AWS (2026). Amazon EC2 On-Demand Pricing. us-east-1, 24 Aralık 2026 fiyat verisi. https://aws.amazon.com/ec2/pricing/on-demand/ |
+| ✓ | AWSEBSFiyat2026 | DB-09 | AWS (2026). Amazon EBS pricing. 24 Aralık 2026 fiyat verisi. https://aws.amazon.com/ebs/pricing/ |
+| ✓ | AWSEBSBelge2026 | DB-09 | AWS (2026). Amazon EBS User Guide: General Purpose SSD volumes; I/O characteristics. https://docs.aws.amazon.com/ebs/latest/userguide/general-purpose.html, https://docs.aws.amazon.com/ebs/latest/userguide/ebs-io-characteristics.html |
+| ✓ | AWSEBSOptimized2026 | DB-09 | AWS (2026). Amazon EBS-optimized instance types. https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ebs-optimized.html |
+| ✓ | AWSS3Fiyat2026 | DB-09 | AWS (2026). Amazon S3 pricing. us-east-1, 14 Aralık 2026 tarihli fiyat dosyası. https://aws.amazon.com/s3/pricing/ |
+| ✓ | MicrosoftPages2026 | DB-09 | Microsoft (2026). Pages and extents architecture guide. https://learn.microsoft.com/sql/relational-databases/pages-and-extents-architecture-guide |
+| ✓ | MicrosoftFileStats2026 | DB-09 | Microsoft (2026). sys.dm_io_virtual_file_stats. https://learn.microsoft.com/sql/relational-databases/system-dynamic-management-objects/sys-dm-io-virtual-file-stats-transact-sql |
+| ✓ | Wilson1992 | DB-10 | Wilson, P. R. (1992). Uniprocessor Garbage Collection Techniques. IWMM 92, LNCS, s. 1-42. doi:10.1007/BFb0017182 (okunan, genişletilmiş metin) |
+| ✓ | Cai2022 | DB-10 | Cai, Z., Blackburn, S. M., Bond, M. D., Maas, M. (2022). Distilling the Real Cost of Production Garbage Collectors. ISPASS 2022, s. 46-57. doi:10.1109/ISPASS55109.2022.00005 |
+| ✓ | MicrosoftGCFundamentals2026 | DB-10 | Microsoft (2026). Fundamentals of garbage collection. https://learn.microsoft.com/dotnet/standard/garbage-collection/fundamentals |
+| ✓ | MicrosoftBackgroundGC2026 | DB-10 | Microsoft (2026). Background garbage collection. https://learn.microsoft.com/dotnet/standard/garbage-collection/background-gc |
+| ✓ | MicrosoftGCConfig2026 | DB-10 | Microsoft (2026). Runtime configuration options for garbage collection. https://learn.microsoft.com/dotnet/core/runtime-config/garbage-collector |
+| ✓ | MicrosoftCSharpVariables2026 | DB-10 | Microsoft (2026). C# language specification: Variables, 9.6. https://learn.microsoft.com/dotnet/csharp/language-reference/language-specification/variables |
+| ✓ | CPythonGC2026 | DB-10 | Python Software Foundation (2026). CPython InternalDocs: Garbage collector design. https://github.com/python/cpython/blob/main/InternalDocs/garbage_collector.md |
+| ✓ | YehPatt1992 | DB-11 | Yeh, T.-Y., Patt, Y. N. (1992). Alternative Implementations of Two-Level Adaptive Branch Prediction. ISCA '92, s. 124-134. doi:10.1145/139669.139709 |
+| ✓ | Fog2026 | DB-11 | Fog, A. (2026). The Microarchitecture of Intel, AMD, and VIA CPUs. Bölüm 12.4. Güncelleme: 23 Mayıs 2026. https://www.agner.org/optimize/microarchitecture.pdf |
+| ✓ | DotnetIfConversion2026 | DB-11 | dotnet/runtime (2026). ifconversion.cpp, release/10.0. https://github.com/dotnet/runtime/blob/release/10.0/src/coreclr/jit/ifconversion.cpp |
+| ✓ | GCCOptimize | DB-11 | GCC. Options That Control Optimization, -fif-conversion. Erişim: 24 Aralık 2026. https://gcc.gnu.org/onlinedocs/gcc/Optimize-Options.html |
 
 İlk beş yazı için kaynaklar okununca tablodaki durum şöyle değişti:
 
@@ -137,6 +163,10 @@ DB-01, DB-02, DB-03, DB-04 ve DB-05 denemeleri 23 ve 24 Aralık 2026'da tek bir 
 | DB-05 | .NET SDK 10.0.402, çalışma zamanı 10.0.13, x64, Release |
 | DB-06 | .NET SDK 10.0.402, çalışma zamanı 10.0.13, x64, Release |
 | DB-07 | .NET SDK 10.0.402, çalışma zamanı 10.0.13, x64, Release |
+| DB-08 | .NET SDK 10.0.402, çalışma zamanı 10.0.13, HybridCache 10.11, EF Core 10.0.16, SQL Server 2025 LocalDB (17.0.4025.3) |
+| DB-09 | .NET SDK 10.0.402, SQL Server 2025 LocalDB (17.0.4025.3); fiyatlar AWS us-east-1, Aralık 2026 |
+| DB-10 | .NET SDK 10.0.402, çalışma zamanı 10.0.13, iş istasyonu toplayıcısı; arka plan toplama, onu sınayan deneme dışında kapalı |
+| DB-11 | .NET SDK 10.0.402, çalışma zamanı 10.0.13, x64, Release |
 
 Komut sütunundaki adlar deneme programlarının seçenekleridir; programlar depoda değildir. Sayılar, aksi yazmıyorsa
 ortancadır.
@@ -506,6 +536,175 @@ Bağımsız denetim 30 bulguya baktı: 15'i ayakta, 13'ü düzeltildi, 2'si dü�
 
 **Doğrulanamadı:** bugünkü tellerin hızı; üç kat hızlı tel hesapla sınandı. Hücre yoğunluğu ve 4 çevrim haberden alındı, bildiriler açılmadı. Seçme ile okumanın payı ölçülmedi. Sınanan işlemci Tablo 2-9'daki çip değil. Arama başına 10 okuma varsayımdır.
 
+## DB-08: bulgular
+
+**Fikir:** Önbelleğin arkasındaki veritabanı isabeti değil ıskayı görür; boş açılan önbelleğin dolma süresini de gelen okuma değil, veritabanının tavanı belirler.\
+**Geçersiz kılan:** Oran düşerken ıska sayısı artmıyorsa, veritabanını başka işler dolduruyorsa ya da beklenen yük boş önbellekle de taşınıyorsa bir puan kararı değiştirmez.
+
+Bağımsız denetim 36 bulguya baktı: 22'si ayakta, 11'i düzeltildi, 3'ü düştü.
+
+| Doğrulanan iddia | Kaynak ve yeri | Koşul |
+|---|---|---|
+| 500'den 1.000 sorgu/sn'ye, %100 | Hesap | 50.000 okuma/sn; yalnız ıskadan gelen sorgular |
+| Aynı puan %90'da %10 artış, %99,9'da on bir kat | Hesap | Okuma sayısı sabit |
+| Ortalama okuma %9 uzar | Hesap | 0,5 ve 5 ms varsayım |
+| Dört havuzda ıska %0,053-7,85 | [Nishtala ve ark. 2013](https://www.usenix.org/system/files/conference/nsdi13/nsdi13-final170_update.pdf), Tablo 2 | Süre yazılmaz: alt yazı ile metin çelişiyor |
+| Dolu kümeden doldurmak dönüşü günlerden saatlere indirdi | Aynı bildiri, 4.3 | Aynı veriyi tutan dolu küme |
+| Boş açılışta ilk an 50.000 istenir, 240 saniyede tavana iner | Hesap, benzetim | Eşit dağılım, tavan 2.000, yeniden deneme yok |
+| Servis beklenen yükü boş önbellekle taşıyabiliyor mu? | [Ulrich 2016](https://sre.google/sre-book/addressing-cascading-failures/) | Önbellek eklenirken |
+| `GetOrCreateAsync` her ıskada sorguyu çalıştırır, `HybridCache` bir kez | [Bellek içi önbellek](https://learn.microsoft.com/aspnet/core/performance/caching/memory), [HybridCache](https://learn.microsoft.com/aspnet/core/performance/caching/hybrid) | Tek uygulama örneği |
+| Sorgu başına sayfa: `total_logical_reads` / `execution_count` | [sys.dm_exec_query_stats](https://learn.microsoft.com/sql/relational-databases/system-dynamic-management-views/sys-dm-exec-query-stats-transact-sql) | Mantıksal okuma |
+
+**Değişen ya da düşen iddialar**
+
+| İddia | Ne oldu | Neden |
+|---|---|---|
+| Veritabanının yükü %100 arttı | Sorgu sayısı arttı | Başka iş varsa pay, sayılan birime göre değişir |
+| Yük 50.000'e çıkar | İlk anda 50.000 istenir | İstenen, bitirilen değildir; yığılmada ilk saniye bile daha az |
+| Önbellek artık kapasitenin parçasıdır | Koşula bağlandı | Boş önbellekle yük taşınıyorsa değildir |
+| Dolduktan sonra yük 500'e döner | Düştü | Birlikte dolanların süresi birlikte biter, ikinci dalga gelir |
+| Tavanın altı yeter | Tavandan alçak sınır | 1.100'lük tavanda 1.000 altta kalır, pay kalmaz |
+| Iska isabet kadar ucuzsa karar değişir | Yazıya girmedi | Durum sayısı sınırlı tutuldu |
+
+**Ölçümler.** Hepsi sayımdır, süre ölçülmedi; makine bir bölümünde doluydu.
+
+| Deneme | Komut, tekrar, yük | Sonuç |
+|---|---|---|
+| Boş açılış, eşit dağılım | `dotnet run soguk.cs`, sabit tohum, 1 koşu | 241. saniye, geri çevrilen %48 |
+| Okumaların yarısı sekizde bire | Aynı program, `YariyiAlan` 0.125, 1 koşu | 227. saniye, %31 |
+| İkinci dalga; ömre 0-300 sn rastgele pay | Aynı program, birer koşu | Tepe 18.445; 1.783 sorgu/sn |
+| Ayrı önbellekli dört sunucu | Benzetim, 1 koşu | 961. saniye |
+| Aynı anahtara 200 istek | `dotnet run Izdiham.cs`, 3 tur, 3 koşu | `MemoryCache` 200, `HybridCache` 1 sorgu |
+| 500 ve 1.000 ıska, iki tarama | EF Core, LocalDB, 3 koşu | 7.390 ve 8.890 sayfa; 500 ıskanın payı 1.500 |
+
+**Doğrulanamadı:** SQL Server'ın saniyelik sayaçları LocalDB'de boş döndü, belgeden alındı. `HybridCache` ortak ikinci katmanla denenmedi; on sunucuda on sorgu, belgedeki sınırdan çıkarımdır. Veritabanı belleğinin de soğuk olduğu açılış ölçülmedi. Tavanlar varsayımdır.
+
+## DB-09: bulgular
+
+**Fikir:** Bir parçayı bellekte tutmaya değen en uzun okuma aralığı, bir okumanın ücretinin parçanın yer kirasına oranıdır; belleğin nereye kadar büyüyeceğini son GiB'ın önlediği okumalar söyler.\
+**Geçersiz kılan:** Bekleyen bir kullanıcı ya da tavanına dayanmış disk varsa, kopyanın ömrü iki okumanın arasından kısaysa ya da önlenen okuma faturayı küçültmüyorsa hesap geçmez.
+
+Bağımsız denetim 22 bulguya baktı: 11'i ayakta, 10'u düzeltildi, 1'i düştü.
+
+| Doğrulanan iddia | Kaynak ve yeri | Koşul |
+|---|---|---|
+| 64 GiB farkı ayda 184 $ | [EC2](https://aws.amazon.com/ec2/pricing/on-demand/), m7i.4xlarge ile r7i.4xlarge | us-east-1, Linux, isteğe bağlı, 730 saat, 24.12.2026 |
+| Saniyede bir okuma 0,005 $/ay; 3.000 okuma, 125 MiB/sn ücretsiz | [EBS fiyatı](https://aws.amazon.com/ebs/pricing/), [gp3](https://docs.aws.amazon.com/ebs/latest/userguide/general-purpose.html) | Ücretsiz pay aşılmış |
+| Başabaş 228 saniye; GiB başına 575 okuma/sn | Hesap | 8 KB, dağınık okuma |
+| Öteki sunucu çiftlerinde 256 ve 311 saniye | Hesap | r8g-m8g, m7i-c7i |
+| Sunucunun sürekli tavanı 20.000 | [EBS-optimized](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ebs-optimized.html) | Günde en az bir kez, 30 dakika 40.000 |
+| 32 sayfalık istekte 7,1 saniye; aktarım ücretliyse 21 | [I/O characteristics](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-io-characteristics.html); hesap | İstek en çok 256 KiB |
+| Nesne deposunda 13,3 saat, 1 MB'ta 6,2 dakika | [S3](https://aws.amazon.com/s3/pricing/); hesap | Aynı bölge, aktarım ücretsiz sayıldı |
+| Sabit disk dört saat, SATA SSD beş dakika | [Appuswamy ve ark. 2019](https://doi.org/10.1145/3318163), Tablo 1 | 4 KB, 2018 fiyatı |
+| 1 KB için 400 saniye | [Gray ve Putzolu 1986](https://dsf.berkeley.edu/cs286/papers/fiveminute-tr1986.pdf) | Yalnız Kaynakça'da |
+| Disk okuması sayfa düzeyindedir | [Pages and extents](https://learn.microsoft.com/sql/relational-databases/pages-and-extents-architecture-guide) | Veri dosyası |
+
+**Değişen ya da düşen iddialar**
+
+| İddia | Ne oldu | Neden |
+|---|---|---|
+| 1987'de başabaş beş dakikaydı | Kaynakça'ya indi | 1 KB için; 4 KB'ta 100 saniye |
+| Disk erişim başına ücret ister | İkiye ayrıldı | gp3 saniyelik hakkı, nesne deposu okumayı satar |
+| Hepsini tutmak hiçbirinden ucuz | Düştü | 40.000 okuma/sn sunucunun sürekli tavanını aşıyor |
+| Aralık ortalama hızdan bulunur | İki okumanın arası | Aynı dakikaya yığılan okumada ortalama yanıltır |
+| 2019 hesabı | 2018 fiyatları | Fiyat ile yayın yılı ayrı |
+| Kalıcı kural, geçici sayı | Kavram çıktı | Yerine son GiB'ın getirisi geldi |
+| GrayGraefe1997 | Yazıya girmedi | Kararı değiştirmiyordu |
+
+**Ölçümler.** Süre ölçümü yok, aralıklar hesaptır; sayılan disk isteğidir.
+
+| Deneme | Komut, tekrar, yük | Sonuç |
+|---|---|---|
+| 14.286 sayfalık tarama, soğuk | `sqlcmd -i lok.sql`, 4 koşu, dolu makine | 284-331 istek |
+| Dağınık bin satır, soğuk | Aynı betik | 1.050 dolayında istek, istek başına bir sayfa |
+| Yazıdaki T-SQL, bilinen yük | 40 sn pencere, LocalDB | 33,5 ve 35,6 okuma/sn; beklenen 33-35 |
+| Fiyat programı | `dotnet run basabas.cs` | 228,0 sn; 13,3 saat; 575 |
+
+**Doğrulanamadı:** S3'ten aynı bölgeye aktarımın ücretsizliği ham metinde aranmadı. T-SQL üretimde ve beş dakikalık pencerede koşulmadı. Hesap gerçek bir gp3 faturasında, paket diskte, Azure'da ve SQL Server lisansıyla sınanmadı. Son GiB örneğinin dağılımı uydurmadır.
+
+## DB-10: bulgular
+
+**Fikir:** Tam toplamanın duraklamasını gezilen canlı nesneler ile yaşlı alanda ölüp biriken kayıtlar uzatır; bellek eklemek canlıdan arta kalan yeri büyütüp toplamayı seyreltir.\
+**Geçersiz kılan:** Başvuru sayan çalışma zamanlarında, tam toplamanın arka planda yürüdüğü ayarda ve eklenen yer yeni kayıtla doldurulduğunda geçmez.
+
+Denetim 32 bulguya baktı: 18'i ayakta, 12'si düzeltildi, 2'si düştü. Eski kayıt oranları sonradan ölçüldü.
+
+| Doğrulanan iddia | Kaynak ve yeri | Koşul |
+|---|---|---|
+| Köklerden ulaşılamayan nesne çöptür | [.NET, Fundamentals](https://learn.microsoft.com/dotnet/standard/garbage-collection/fundamentals) | Belleği gezen toplayıcı |
+| Nesnelerin çoğu genç ölür | [Ungar 1984](https://doi.org/10.1145/800020.808261) | Berkeley Smalltalk ölçümü |
+| Yer açma adımında ölüler de süreye girer; boş yer büyüyünce toplama seyrelir | [Wilson 1992](https://doi.org/10.1007/BFb0017182) | Seyrelme: canlı ve giriş hızı sabit |
+| Tam toplama varsayılan olarak arka planda, genç toplama durdurarak | [.NET, Background GC](https://learn.microsoft.com/dotnet/standard/garbage-collection/background-gc) | Ayar açık |
+| Kapsayıcıda sınır %75; bellek %90 dolunca durduran tam toplamaya yönelme | [.NET, GC ayarları](https://learn.microsoft.com/dotnet/core/runtime-config/garbage-collector) | Sınır elle verilmemiş; 80 GB altı bellek |
+| Kısa duraklamalı toplayıcı pahalıdır, gecikmeyi kötüleştirebilir | [Cai ve ark. 2022](https://doi.org/10.1109/ISPASS55109.2022.00005) | OpenJDK 17 |
+| Boşluk saatte 17,6'dan 5,9'a iner | Hesap | 1 GB canlı, 5 MB/s, sınır 2 → 4 GB |
+
+| İddia | Ne oldu | Neden |
+|---|---|---|
+| Çöp 16 katına çıkınca süre değişmez | Yalnız genç ölen çöp için | Yaşlı alanda ölenler süreyi uzattı |
+| Bellek iki katına çıkınca sayı yarıya iner | Boş yerin oranına bağlandı | Açılışta boş yer üç katına çıkıyor |
+| Süre aynı kalır | "Kısalmaz" oldu | Biriken eski kayıt uzatabilir |
+| Java süreleri | .NET 10 ölçümü geldi | Okurun ortamı |
+| Arena en ucuzudur; sahiplik denetimi | Yazıya girmedi | Arena için koşulsuz destek yok; ikisi de çalıştırılmadı |
+| Canlı küme büyüdükçe nesne başına bedel artar | Düştü | Sakin koşu göstermedi |
+| Arşiv boşluğu üç katına çıkarır | 1,9 kat | Üç kat yalnız çöp yokken |
+
+**Ölçümler.** Her koşu ayrı süreç, sonuçlar ortanca.
+
+| Deneme | Komut, tekrar, yük | Sonuç |
+|---|---|---|
+| Canlı 100 bin / 1 / 5 milyon, çöp yok | `kos.ps1`, 5, %29 | 2,0 / 16 / 77 ms |
+| 5 milyon kayıt düz dizide | Aynı | 0,16 ms |
+| 5 milyon canlı, 5 ve 15 milyon eski | 25, %39 | 0,62 ve 0,87 s |
+| 15 milyon canlı, 5 milyon eski | Aynı | 1,17 s |
+| Yenilenen önbellek, sınır 200 → 400 MB | `kos.ps1`, 3, %9 | 33 → 17 toplama; toplam 7,8 → 4,4 s; tam toplama 0,25 → 0,31 s |
+| Durduran ve arka plan toplamada en uzun boşluk | `kos.ps1`, 5, %29 | 90 ve 15 ms |
+| Geçici nesne 16 kat | `dotnet run duraklama.cs -c Release`, 10, yük kaydedilmedi | Genç toplama 19 → 306; tam toplama 19-57 ms |
+| Düz dizide her kayda metin | Aynı program, 4 | 80-104 ms |
+
+**Doğrulanamadı:** fiyat servisi kurgudur; 48 baytlık nesnenin oranları 215 baytlık kayda kabaca taşındı. Sunucu toplayıcısının süreleri, arka plandaki 15 ms'nin nedeni ve sıkıştırmanın süredeki payı ölçülmedi.
+
+## DB-11: bulgular
+
+**Fikir:** İşlemci bir koşulun cevabını beklemeden geçmişe bakıp yol seçer; kısa bir döngünün süresini yapılan işlemden çok yanılmaların payı belirleyebilir, sıralamak cevabı okunabilir kılmanın yalnız bir yoludur.\
+**Geçersiz kılan:** Koşul hemen hep aynı cevabı veriyorsa, gövde pahalı ya da yan etkiliyse, derleyici dallanmayı kaldırıyorsa ya da süreyi veritabanı belirliyorsa yanılmayı azaltmak bir şey kazandırmaz.
+
+Bağımsız denetim 28 bulguya baktı: 19'u ayakta, 7'si düzeltildi, 2'si düştü.
+
+| Doğrulanan iddia | Kaynak ve yeri | Koşul |
+|---|---|---|
+| Yanlış tahmin 16-20 çevrim yitirtir | [Fog 2026](https://www.agner.org/optimize/microarchitecture.pdf), 12.4 | Ice Lake ve Tiger Lake |
+| Yanılma başına 5,6 ns; Fog'dan 3,5-8,7 ns | Hesap | Yarı yarıya yanılma; 2,3-4,6 GHz |
+| Tutmayan tahmin beklemeye yakın sürer; önbellekteki izi kalır | [Kocher ve ark. 2019](https://doi.org/10.1109/SP.2019.00002), giriş | Koşul bellekten bekliyorsa |
+| Tahminci son cevapların dizilişine bakabilir | [Yeh ve Patt 1992](https://doi.org/10.1145/139669.139709) | Bugünkü Intel'in yapısı yayımlanmış değil |
+| .NET 10 döngü içindeki dallanmayı bilerek bırakır | [ifconversion.cpp](https://github.com/dotnet/runtime/blob/release/10.0/src/coreclr/jit/ifconversion.cpp) | release/10.0 |
+| gcc dönüşümü `-O1` ve üstünde dener | [GCC](https://gcc.gnu.org/onlinedocs/gcc/Optimize-Options.html), `-fif-conversion` | Garanti yok |
+| Maske %3,6 yanılmada öne geçer | Hesap: 0,20 / 5,6 | Tek toplama; süreçlerde %2,8-4,0 |
+| Sıralama 14. geçişte, maskeye karşı iki yüze yakın geçişte ödenir | Hesap | 37 ns/öğe |
+
+| İddia | Ne oldu | Neden |
+|---|---|---|
+| 0,515 / 0,048 s | Yerini .NET 10 ölçümü aldı | Başka makine ve derleyici |
+| İyileştirme açıkken fark kaybolur | gcc'ye daraltıldı | .NET 10'da fark sürüyor |
+| Tutmayanın bedeli 16-20 çevrimlik iştir | Düzeltildi | Yitirilen süredir |
+| Kısa dizide `if` kalsın | Düştü | Belirleyen boy değil, aynı dizinin yinelenmesi |
+| Yanılma başına 25 çevrim | Yazıya girmedi | Fog'la farkın nedeni bulunamadı |
+| YehPatt1991 | Yerini 1992 makalesi aldı | Metni açılamadı |
+
+**Ölçümler.** Değerler ns/öğe. İlk üç satır: `kos.ps1`, 3 süreç × 40 tur, yük %1-54 (ortalama %27).
+
+| Deneme | Komut, tekrar, yük | Sonuç |
+|---|---|---|
+| Üç diziliş, `if` | Kip A | Karışık 3,24, sıralı 0,43, dönüşümlü 0,41; oran 7,6 (6,3-9,0) |
+| Maske | Kip A | Karışık 0,63, sıralı 0,59; `?:` `if` gibi |
+| Eşiği geçenlerin payı %2, %5, %50, %75 | Kip B | `if` 0,59, 0,90, 3,43, 1,84; maske 0,63, 0,69, 0,66, 0,62 |
+| 2.048, 8.192, 32.768 öğe | Kip C, aynı düzen | `if` 0,86, 1,48, 3,36 |
+| `Math.Pow` gövdesi | Ayrı program, 1 süreç, 531 tur, yük kaydedilmedi | Karışık `if` 18,4, maske 30,2; sıralı `if` 15,5 |
+| 512 öğe: tek dizi, 512 ayrı dizi | Aynı program | 0,80 ve 5,04 |
+| Makine kodu | `DOTNET_JitDisasm`, Tier1 | `if` ve `?:` atlamalı, maske atlamasız |
+
+**Doğrulanamadı:** yanılmalar donanım sayacıyla sayılmadı, süreden çıkarıldı. Yarı yarıya tutan tahminin beklemekten iyi olduğu akıl yürütmedir. 4,6 GHz üst sınırı Intel'in sayfası açılarak denetlenmedi. gcc yeniden koşulmadı; ARM64 ve eski .NET sürümleri denenmedi.
+
 ## Borçlar
 
 | Yazı | Borç |
@@ -515,10 +714,13 @@ Bağımsız denetim 30 bulguya baktı: 15'i ayakta, 13'ü düzeltildi, 2'si dü�
 | DB-03 | `Microsoft.Extensions.Http.Resilience` paketi ve .NET Framework'ün bağlantı sınırı denenmedi |
 | DB-04 | Bir saatlik pencerenin tamamı ve ikinci makine denenmedi; veritabanının harcadığı işlemci `sys.dm_exec_query_stats` ile ölçülmedi |
 | DB-01, DB-05 | .NET 11 ve EF Core 11 ile deneme yok |
-| DB-11 | Sıralı veri etkisi, derleyici iyileştirmesi açıkken kayboldu. Ünlü örnek güncel .NET'te denenmeden yazılmaz |
 | DB-12 | Düz (atomik olmayan) artırımda yanlış paylaşım görünmedi: aynı satır 0,20 s, ayrı satır 0,19 s. Atomik artırımda net |
 | DB-23 | Geçiş noktası önbelleğe bağlı: tablo tümüyle bellekteyken %5 dolayında, 20 MB önbellekle %3 ile %5 arasında |
 | DB-26 | Başabaş satır sayısı için kaynak ya da ölçüm yok |
 | DB-05 | BenchmarkDotNet örneği sakin makinede ve .NET 11'de yeniden koşulacak; bir milyon tur ve yarım saatlik okur süresi denenmedi |
 | DB-06 | 20.000 öğelik toplam ve bin öğelik ekleme sakin makinede yeniden koşulacak; yürüyerek ekleme dağınık listede denenmedi |
 | DB-07 | Tel gecikmesi 2001 öngörüsüne dayanıyor, güncel bir birincil kaynak aranacak; dağınık, sıralı ve sekiz gezili okuma sakin makinede yinelenmedi |
+| DB-08 | `HybridCache` ortak ikinci katmanla (Redis) ve SQL Server'ın saniyelik sayaçları tam sürümde denenecek |
+| DB-09 | Fiyatlar Aralık 2026 listesinden, bakımda yeniden hesaplanacak; T-SQL beş dakikalık pencerede ve tam sürüm SQL Server'da koşulacak, S3 aktarım ücreti belgeden okunacak |
+| DB-10 | Sunucu toplayıcısı ve DATAS ile süreler ölçülmedi; eski kayıt oranları 215 bayt dolayındaki nesneyle yinelenmedi |
+| DB-11 | Yanlış tahminler donanım sayacıyla sayılmadı; ARM64 ve .NET 10 dışındaki sürümler denenmedi |

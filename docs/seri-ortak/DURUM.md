@@ -76,8 +76,8 @@ yazı bitmiş sayılmaz. Kurallar: [STANDART.md](STANDART.md).
 | AI | 118 | 118 | 118 | 118 | 118 | 0 |
 | BOUN | 41 | 2 | 2 | 2 | 2 | 39 |
 | GS | 12 | 2 | 2 | 2 | 2 | 10 |
-| DB | 7 | 7 | 7 | 7 | 7 | 0 |
-| **Hepsi** | 178 | 129 | 129 | 129 | 129 | 49 |
+| DB | 11 | 11 | 11 | 11 | 11 | 0 |
+| **Hepsi** | 182 | 133 | 133 | 133 | 133 | 49 |
 
 Sıradaki yazı: AI: kalmadı · BOUN: BOUN 3 · ispat-teknikleri-dogrudan-celiskiyle-karsi-ornekle · GS: GS 1 · owasp-top-10-2025-i-okumak · DB: kalmadı
 <!-- /sayim -->
@@ -1123,6 +1123,34 @@ dosyasındadır. BOUN ve Güven Sınırı kendi devam kayıtlarını bekler.
 - Yazan: Opus 5.6
 - Not: Açılışa çekirdeğin hızı, karşılaştırılan önbellek, tek çekirdek, herhangi bir adres, birbirine bağlı okumalar ve üst üste dizme serbestliği eklendi; okuma süresi farklı boylarda ve okuma düzenlerinde ölçülerek sınandı. Intel2026, Ho2001, Bilardi2007, Denning2005 ve WulfMcKee1995 ham metinden okundu; denetimde iki bulgu düştü.
 
+### DB 8 · isabet-orani-yuzde-99-dan-yuzde-98-e-indi
+
+- Fikir ve geçersiz kılan: cevabı açık edeceği için yalnız [ARASTIRMA.md](../seri-darbogaz/ARASTIRMA.md) içinde, DB-08 bölümünün başında.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon yok
+- Yazan: Opus 5.6
+- Not: Açılışa sorguların eşit ağırlığı, veritabanının başka işi olmadığı ve oranların tam değerleri eklendi; boş açılış benzetimle, eşzamanlı istekler ve okunan sayfalar sayımla sınandı. Nishtala2013, Ulrich2016 ve üç Microsoft belgesi ham metinden okundu; denetimde üç bulgu düştü.
+
+### DB 9 · bu-veriyi-bellekte-tutmaya-deger-mi
+
+- Fikir ve geçersiz kılan: cevabı açık edeceği için yalnız [ARASTIRMA.md](../seri-darbogaz/ARASTIRMA.md) içinde, DB-09 bölümünün başında.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon yok
+- Yazan: Opus 5.6
+- Not: Açılışa sayfa boyu, iki birim fiyat, dolu bellek ve aşılmış ücretsiz pay eklendi; hesap başka sunucu çiftlerinin fiyatlarıyla, istek sayısı yerel SQL Server'da sınandı. Appuswamy2019, 1986 raporu ve AWS fiyat verileri ham metinden okundu; denetimde bir bulgu düştü.
+
+### DB 10 · butun-istekler-bir-anda-durdu
+
+- Fikir ve geçersiz kılan: cevabı açık edeceği için yalnız [ARASTIRMA.md](../seri-darbogaz/ARASTIRMA.md) içinde, DB-10 bölümünün başında.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon yok
+- Yazan: Opus 5.6
+- Not: Açılışa toplayıcının sınırı, durdurarak çalıştığı, canlı verinin boyu, yeni kaydın giriş hızı ve geçici nesnelerin ömrü eklendi; canlı ve eski nesne sayısı, sınır, arka plan toplama ve düz dizi .NET 10'da sınandı. Ungar1984, Wilson1992, Cai2022 ile .NET ve CPython belgeleri ham metinden okundu; denetimde 2 bulgu düştü.
+
+### DB 11 · veriyi-siraladin-dongu-hizlandi
+
+- Fikir ve geçersiz kılan: cevabı açık edeceği için yalnız [ARASTIRMA.md](../seri-darbogaz/ARASTIRMA.md) içinde, DB-11 bölümünün başında.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon yok
+- Yazan: Opus 5.6
+- Not: Açılışa dil, sürüm, iş parçacığı sayısı, değerlerin dağılımı ve sıralama süresinin ölçüme girmediği eklendi; diziliş, eşiği geçenlerin payı, dizi boyu, pahalı gövde ve üretilen makine kodu sınandı. Kocher2019, YehPatt1992, Fog2026, .NET kaynak kodu ve GCC belgesi ham metinden okundu; denetimde 2 bulgu düştü.
+
 ## Hangi terim hangi özette açıklandı
 
 Özet dosyalarındaki `explains` alanından üretilir; `check-series-ozet.cjs` açıklanmadan kullanılan bir
@@ -1269,4 +1297,8 @@ terimin daha önceki bir özette bulunduğunu denetler.
 - 5: silinen iş, ısınma, eşgüdümlü atlama
 - 6: önbellek satırı, uzamsal yerellik, ön getirme
 - 7: bellek hiyerarşisi, zamansal yerellik, bellek duvarı
+- 8: ıska oranı, çalışma kümesi, soğuk başlangıç
+- 9: başabaş noktası, yer kirası, erişim ücreti, son gib'ın getirisi
+- 10: canlı küme, duraklama, kuşak varsayımı
+- 11: dallanma tahmini, tahmini çalıştırma, yanlış tahminin bedeli
 <!-- /terimler -->
