@@ -32,6 +32,14 @@ const SAME_SHARE = 0.5;
 const COPY_SHARE = 0.25;
 /** Tam metinle aynen paylaşılan en uzun sözcük dizisi. */
 const COPY_RUN = 24;
+/** Türkçe ekler sözcüğün sonuna gelir: ilk altı harf, çekimli biçimleri aynı sözcük sayar. */
+const STEM = 6;
+/**
+ * Özet, başka yazıya kendi yazısından bu kat çok benziyorsa gövdesi ona aittir. Yayındaki özetlerde
+ * en yakın öteki yazı 0,84'ü geçmiyor; gövdesi karışan özette oran en az 1,19. Birkaç cümlelik
+ * özette ölçü oynar, pay bu yüzden var.
+ */
+const RIVAL_LEAD = 1.1;
 
 const normalizeTerm = (term) => String(term).trim().toLocaleLowerCase("tr");
 
@@ -44,6 +52,17 @@ function wordsOf(text) {
       .toLocaleLowerCase("tr")
       .match(/[\p{L}\p{N}]+/gu) ?? []
   );
+}
+
+/** Sözcük kökleri ve metinde kaç kez geçtikleri. */
+function stemsOf(text) {
+  const counts = new Map();
+  for (const word of wordsOf(text)) {
+    if (word.length < 4) continue;
+    const stem = word.slice(0, STEM);
+    counts.set(stem, (counts.get(stem) ?? 0) + 1);
+  }
+  return counts;
 }
 
 function shinglesOf(words, size = SHINGLE) {
@@ -118,6 +137,8 @@ function readOzet(context, slug) {
   return { file, raw, slug, data: parsed.data, body: parsed.content.trim() };
 }
 
+const withoutSources = (body) => body.replace(/^## Kaynakça[\s\S]*$/m, "");
+
 /** Yazının bugünkü gövdesi ve onun hash'i; katalogdaki hash'e güvenmez. */
 function readArticle(context, entry) {
   const file = path.join(context.root, entry.path);
@@ -127,10 +148,45 @@ function readArticle(context, entry) {
 }
 
 /**
- * Bir özetin kendi başına denetimi: kime ait, biçimi, kopya mı, güncel mi.
- * `entry` yazının kimliğidir: { articleId, slug, path }.
+ * Kimlik alanları doğru kalan bir özetin gövdesi başka yazıya ait olabilir. Dönen işlev, özet
+ * gövdesine seyrek sözcükleriyle kendi yazısından belirgin çok benzeyen yazıyı bulur; yoksa null.
  */
-function checkOzet(context, entry, { skipStale = false } = {}) {
+function rivalFinder(context, articles) {
+  let articlesWith = null;
+  const build = () => {
+    articlesWith = new Map();
+    articles.forEach((entry, index) => {
+      const article = readArticle(context, entry);
+      for (const [stem, count] of article ? stemsOf(withoutSources(article.body)) : []) {
+        const list = articlesWith.get(stem) ?? [];
+        // Yazının konusu yinelenir; bir kez geçen sözcük ona değinmiş olabilir.
+        list.push([index, 1 + Math.log(count)]);
+        articlesWith.set(stem, list);
+      }
+    });
+  };
+  return (slug, body) => {
+    const own = articles.findIndex((entry) => entry.slug === slug);
+    if (own === -1) return null;
+    if (!articlesWith) build();
+    const scores = articles.map(() => 0);
+    for (const stem of stemsOf(body).keys()) {
+      const found = articlesWith.get(stem) ?? [];
+      // Bir yazıda geçen sözcük ayırt eder, hepsinde geçen etmez.
+      const weight = Math.log((articles.length + 1) / (found.length + 0.5));
+      for (const [index, share] of found) scores[index] += weight * share;
+    }
+    const best = scores.indexOf(Math.max(...scores));
+    return scores[best] > scores[own] * RIVAL_LEAD ? articles[best] : null;
+  };
+}
+
+/**
+ * Bir özetin kendi başına denetimi: kime ait, biçimi, kopya mı, güncel mi.
+ * `entry` yazının kimliğidir: { articleId, slug, path }. `rivalOf` (rivalFinder) verilirse
+ * gövdenin serideki başka bir yazıyı anlatıp anlatmadığına da bakılır.
+ */
+function checkOzet(context, entry, { skipStale = false, rivalOf } = {}) {
   const problems = [];
   const warnings = [];
   const add = (message) => problems.push(message);
@@ -148,6 +204,12 @@ function checkOzet(context, entry, { skipStale = false } = {}) {
   if (data.article_id !== entry.articleId || data.slug !== entry.slug) {
     add(
       `özet başka bir yazıya ait (dosyada ${data.slug ?? "slug yok"} / ${data.article_id ?? "article_id yok"}, beklenen ${entry.articleId})`,
+    );
+  }
+  const rival = rivalOf?.(entry.slug, body);
+  if (rival) {
+    add(
+      `özet kendi yazısından çok ${rival.slug} yazısını anlatıyor; gövdeler karışmamışsa özette yazının kendi terimleri eksik`,
     );
   }
   const explains = listOf(data.explains, "explains", add).map(normalizeTerm);
@@ -178,7 +240,7 @@ function checkOzet(context, entry, { skipStale = false } = {}) {
   if (!article) {
     add(`tam metin bulunamadı: ${entry.path}`);
   } else {
-    const fullWords = wordsOf(article.body.replace(/^## Kaynakça[\s\S]*$/m, ""));
+    const fullWords = wordsOf(withoutSources(article.body));
     const share = sharedShare(shingles, shinglesOf(fullWords));
     const run = longestSharedRun(words, fullWords);
     if (share > COPY_SHARE || run.length >= COPY_RUN) {
@@ -214,8 +276,9 @@ function checkSeriesOzetleri(context, articles) {
   const checked = [];
   const ordered = [...articles].sort((a, b) => a.readingOrder - b.readingOrder);
 
+  const rivalOf = rivalFinder(context, ordered);
   for (const entry of ordered) {
-    const result = checkOzet(context, entry);
+    const result = checkOzet(context, entry, { rivalOf });
     if (result.missing) {
       missing.push({
         slug: entry.slug,
@@ -275,4 +338,4 @@ function checkSeriesOzetleri(context, articles) {
   return { problems, warnings, missing, awaited, checked, explainedIn };
 }
 
-module.exports = { checkOzet, checkSeriesOzetleri, readArticle, readOzet };
+module.exports = { checkOzet, checkSeriesOzetleri, readArticle, readOzet, rivalFinder };

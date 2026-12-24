@@ -29,7 +29,7 @@ const path = require("node:path");
 // ayrıştırıcı YAML'ın kaçırılmış tırnaklarını çözemez ve katalog başlığına ters bölü sızdırır.
 const matter = require("gray-matter");
 const { readCatalog, readContext, walkMarkdown } = require("./ortak.cjs");
-const { checkOzet } = require("./ozet.cjs");
+const { checkOzet, rivalFinder } = require("./ozet.cjs");
 
 const context = readContext();
 const ROOT = context.root;
@@ -118,6 +118,7 @@ for (const abs of walkMarkdown(ARTICLES_DIR)) {
 entries.sort((a, b) => a.readingOrder - b.readingOrder);
 
 // 2) Yeni setin sözleşme denetimi: kesintisiz sıra + tek yeni kohort.
+const rivalOf = rivalFinder(context, [...catalog.articles, ...entries]);
 entries.forEach((e, i) => {
   const expected = maxOrder + 1 + i;
   if (e.readingOrder !== expected)
@@ -132,7 +133,9 @@ entries.forEach((e, i) => {
   if (!row) problems.push(`${e.slug}: roadmap'te ${e.readingOrder}. sıra yok`);
   else if (row.title !== e.title)
     problems.push(`roadmap ${e.readingOrder}: başlık "${row.title}" ≠ frontmatter "${e.title}"`);
-  for (const problem of checkOzet(context, e).problems) problems.push(`${e.slug}: ${problem}`);
+  for (const problem of checkOzet(context, e, { rivalOf }).problems) {
+    problems.push(`${e.slug}: ${problem}`);
+  }
 });
 
 // 3) Katalog güncellemesi (bellekte).
@@ -175,8 +178,9 @@ if (WRITE) {
   } else if (entries.length === 0) {
     console.log("\nYeni makale yok; yazılacak bir şey yok.");
   } else {
-    writeFileSync(CATALOG, JSON.stringify(catalog, null, 2) + "\n", "utf8");
+    // Katalog en son: yazı katalogdaysa bitmiş sayılır ve arada kesilen çalışma sürdürülemez.
     writeFileSync(ROADMAP, roadmapText, "utf8");
+    writeFileSync(CATALOG, JSON.stringify(catalog, null, 2) + "\n", "utf8");
     JSON.parse(readFileSync(ROADMAP, "utf8")); // yazdıktan sonra JSON geçerliliğini doğrula
     console.log("\ncatalog.json ve roadmap.json yazıldı.");
   }

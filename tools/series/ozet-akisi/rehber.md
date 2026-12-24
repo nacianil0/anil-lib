@@ -93,7 +93,7 @@ Sonra tam metni ve özeti son bir kez, ilk kez gören biri gibi baştan sona oku
 
 ## 7. Sınırlar
 
-- Yalnız şunları değiştir: bu yazının `.md` dosyası, `assets/<slug>/` klasörü, `ozetler/<slug>.md`. Geçici işler `S/tmp/<seri>-<sıra>/` altında. Rapor `S/yazim/<seri>-<NNN>.json`.
+- Yalnız şunları değiştir: bu yazının `.md` dosyası, `assets/<slug>/` klasörü, `ozetler/<slug>.md`. Geçici işler `S/tmp/<seri>-<sıra>/` altında. Rapor `S/yazim/<seri>-<NNN>.json`. Yanındaki `-denetim.json` denetçi ile okurundur; ona dokunma, `denetim.py`'yi çalıştırma.
 - Git komutu, katalog, başka yazı, başka klasör, `.wolf`, sunucu, port, build yok. `W` dışındaki depo kopyalarını okuma, değiştirme. Skill çağırma, başka ajan başlatma. Projenin CLAUDE.md dosyasındaki OpenWolf adımlarını bu işte ana oturum yürütüyor.
 - Başka yazıda da düzelmesi gereken bir şey bulursan dokunma, rapora yaz (`baska_yazi`).
 - Dosyaları UTF-8 ve LF satır sonuyla yaz; betikle düzenlerken Python `open(..., encoding='utf-8', newline='')`. Türkçe karakter ve ters bölü içeren betiği tırnaklı heredoc ile ver.

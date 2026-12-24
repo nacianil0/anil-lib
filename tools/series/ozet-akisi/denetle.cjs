@@ -4,7 +4,7 @@
 const { execFileSync, spawnSync } = require("child_process");
 const fs = require("fs"),
   path = require("path");
-const { KOPYA, TABAN, terimler } = require("./yollar.cjs");
+const { AKIS_SERILERI, KOPYA, SERILER, TABAN, terimler } = require("./yollar.cjs");
 const arg = process.argv.slice(2);
 const al = (ad, v) => {
   const b = arg.find((a) => a.startsWith(`--${ad}=`));
@@ -13,14 +13,12 @@ const al = (ad, v) => {
 const [seri, kim] = arg.filter((a) => !a.startsWith("--"));
 const kok = path.resolve(al("kok", KOPYA)).replace(/\\/g, "/");
 const taban = al("taban", TABAN);
-const DIZIN = { ai: "series", boun: "series-boun", guvenlik: "series-guvenlik" };
-const ROTA = { ai: "/seri", boun: "/boun", guvenlik: "/guvenlik" };
-if (!DIZIN[seri] || !kim) {
-  console.error("kullanım: denetle.cjs <ai|boun|guvenlik> <sıra|slug>");
+if (!AKIS_SERILERI.includes(seri) || !kim) {
+  console.error(`kullanım: denetle.cjs <${AKIS_SERILERI.join("|")}> <sıra|slug>`);
   process.exit(1);
 }
 const ortak = require(`${kok}/tools/series/ortak.cjs`);
-const { checkOzet, readOzet } = require(`${kok}/tools/series/ozet.cjs`);
+const { checkOzet, readOzet, rivalFinder } = require(`${kok}/tools/series/ozet.cjs`);
 const ctx = ortak.contextFor(seri, kok);
 const katalog = ortak.readCatalog(ctx).articles;
 const y = katalog.find((a) => a.slug === kim || String(a.readingOrder) === kim);
@@ -149,7 +147,7 @@ for (const s of sekiller) {
   if (k > 120) U(`${s.ad}: alt metin ${k} kelime (hedef en çok 120)`);
   let eskiSvg = null;
   try {
-    eskiSvg = LF(git("show", `${taban}:content/${DIZIN[seri]}/assets/${y.slug}/${s.ad}`));
+    eskiSvg = LF(git("show", `${taban}:content/${SERILER[seri].icerik}/assets/${y.slug}/${s.ad}`));
   } catch {
     /* yeni */
   }
@@ -185,7 +183,7 @@ if (seri === "ai") {
 for (const m of (yeni.g + "\n" + (readOzet(ctx, y.slug)?.body || "")).matchAll(
   /\]\(\/(seri|boun|guvenlik)\/([a-z0-9-]+)[^)]*\)/g,
 ))
-  if (`/${m[1]}` !== ROTA[seri] || !katalog.some((a) => a.slug === m[2]))
+  if (`/${m[1]}` !== SERILER[seri].rota || !katalog.some((a) => a.slug === m[2]))
     H(`kırık ya da başka seriye bağlantı: /${m[1]}/${m[2]}`);
 const adresler = (g) => new Set([...g.matchAll(/https?:\/\/[^\s)>"`]+/g)].map((m) => m[0]));
 const yeniAdres = [...adresler(yeni.g)].filter((u) => !adresler(eski.g).has(u)),
@@ -194,7 +192,7 @@ if (yeniAdres.length) B(`yeni bağlantı (açıldığını doğrula): ${yeniAdre
 if (giden.length) B(`kalkan bağlantı: ${giden.join(" ")}`);
 
 // 6. öğretici özet
-const oz = checkOzet(ctx, y, { skipStale: true });
+const oz = checkOzet(ctx, y, { skipStale: true, rivalOf: rivalFinder(ctx, katalog) });
 for (const p of oz.problems) H("özet: " + p);
 for (const w of oz.warnings) U("özet: " + w);
 const kelime = ortak.countProseWords;

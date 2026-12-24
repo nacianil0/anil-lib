@@ -3,9 +3,10 @@
  * Öğretici özet denetimi (docs/seri-ortak/STANDART.md): katalogdaki her yazının tek, kendine
  * ait, özgün ve tam metnin bugünkü hâline göre onaylanmış bir özeti vardır.
  *
- * Şu durumlarda düşer ve yazıyı adıyla söyler: özet yok; özet başka yazıya ait; iki yazıda
- * aynı özet; özet tam metinden kopya; tam metin özetten sonra değişmiş. Ayrıca özette
- * açıklanmadan kullanılan terimin daha önceki bir özette açıklanmış olmasını ister.
+ * Şu durumlarda düşer ve yazıyı adıyla söyler: özet yok; özet başka yazıya ait ya da gövdesi
+ * başka yazıyı anlatıyor; iki yazıda aynı özet; özet tam metinden kopya; tam metin özetten sonra
+ * değişmiş. Ayrıca özette açıklanmadan kullanılan terimin daha önceki bir özette açıklanmış
+ * olmasını ister.
  *
  * Biçim denetimi okumanın yerini tutmaz: özetin doğru, yeterli ve iyi anlatılmış olduğunu
  * yalnız onu tam metinle birlikte okuyan söyler.

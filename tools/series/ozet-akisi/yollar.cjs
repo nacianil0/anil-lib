@@ -18,12 +18,20 @@ const CALISMA = egik(ayar.calisma || VARSAYILAN);
 const KOPYA = egik(ayar.kopya || path.resolve(KOK, "..", ".anil-lib-yazim"));
 /** Okur kayıtlarının geçişi, elden geçirmenin başladığı bu commit'teki gövdelere göre denenir. */
 const TABAN = "3fdb138";
+/** Akış yalnız bu modelin yanıtını kabul eder; `yollar.py`'deki MODEL ile birlikte değişir. */
+const MODEL = "claude-opus-5-6";
 const SERILER = {
   ai: { icerik: "series", belge: "seri", rota: "/seri", ad: "AI" },
   boun: { icerik: "series-boun", belge: "seri-boun", rota: "/boun", ad: "BOUN" },
   guvenlik: { icerik: "series-guvenlik", belge: "seri-guvenlik", rota: "/guvenlik", ad: "GS" },
   darbogaz: { icerik: "series-darbogaz", belge: "seri-darbogaz", rota: "/darbogaz", ad: "DB" },
 };
+
+/**
+ * Yazım akışının yürüttüğü seriler. Yeni seri önce `kalip.txt`'ye (SERI, ad) ve `denetle.cjs`'ye
+ * (gönderme kuralları) işlenir, sonra buraya girer.
+ */
+const AKIS_SERILERI = ["ai", "boun", "guvenlik"];
 
 const no = (seri, sira) => `${seri}-${String(sira).padStart(3, "0")}`;
 const ilkVar = (...yollar) => yollar.find((yol) => existsSync(yol)) ?? null;
@@ -56,4 +64,16 @@ function terimler(seri, sira, katalog, ozetOku) {
   return { acmali: defter[sira] ?? [], dayanabilir };
 }
 
-module.exports = { KOK, CALISMA, KOPYA, TABAN, SERILER, no, devam, haritaYolu, terimler };
+module.exports = {
+  KOK,
+  CALISMA,
+  KOPYA,
+  TABAN,
+  MODEL,
+  SERILER,
+  AKIS_SERILERI,
+  no,
+  devam,
+  haritaYolu,
+  terimler,
+};

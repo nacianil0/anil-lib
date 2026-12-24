@@ -1,5 +1,5 @@
 """Özet akışının yolları; `yollar.cjs` ile aynı kural. Ayar: artifacts/ozet-akisi/ayar.json."""
-import json, os
+import json, os, re
 
 KOK = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../..")).replace("\\", "/")
 _VARSAYILAN = f"{KOK}/artifacts/ozet-akisi"
@@ -10,6 +10,8 @@ except (OSError, ValueError):
 CALISMA = _ayar.get("calisma", _VARSAYILAN).replace("\\", "/")
 KOPYA = _ayar.get("kopya", os.path.join(os.path.dirname(KOK), ".anil-lib-yazim")).replace("\\", "/")
 TABAN = "3fdb138"
+# `yollar.cjs` ile aynı: akış yalnız bu modelin yanıtını, al.py yalnız onun denetimini kabul eder.
+MODEL = "claude-opus-5-6"
 SERILER = {
     "ai": {"icerik": "series", "belge": "seri", "ad": "AI"},
     "boun": {"icerik": "series-boun", "belge": "seri-boun", "ad": "BOUN"},
@@ -61,8 +63,9 @@ def raporlar(seri):
         if not os.path.isdir(klasor):
             continue
         for ad in sorted(os.listdir(klasor)):
-            if ad.startswith(f"{seri}-") and ad.endswith(".json"):
-                bulunan[int(ad[len(seri) + 1 : -5])] = oku(f"{klasor}/{ad}")
+            m = re.fullmatch(rf"{seri}-(\d+)\.json", ad)
+            if m:
+                bulunan[int(m[1])] = oku(f"{klasor}/{ad}")
     return bulunan
 
 

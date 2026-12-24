@@ -11,7 +11,7 @@
  */
 const { writeFileSync } = require("node:fs");
 const { readCatalog, readContext, walkMarkdown } = require("./ortak.cjs");
-const { checkOzet, readArticle } = require("./ozet.cjs");
+const { checkOzet, readArticle, rivalFinder } = require("./ozet.cjs");
 const path = require("node:path");
 const { readFileSync } = require("node:fs");
 const matter = require("gray-matter");
@@ -43,6 +43,7 @@ const today = [now.getFullYear(), now.getMonth() + 1, now.getDate()]
   .map((part) => String(part).padStart(2, "0"))
   .join("-");
 
+const rivalOf = rivalFinder(context, readCatalog(context)?.articles ?? []);
 let failed = false;
 for (const slug of slugs) {
   const entry = entryOf(slug);
@@ -51,7 +52,7 @@ for (const slug of slugs) {
     failed = true;
     continue;
   }
-  const { ozet, problems } = checkOzet(context, entry, { skipStale: true });
+  const { ozet, problems } = checkOzet(context, entry, { skipStale: true, rivalOf });
   if (problems.length > 0) {
     for (const problem of problems) console.log(`  - ${slug}: ${problem}`);
     failed = true;

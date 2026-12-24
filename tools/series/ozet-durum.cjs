@@ -4,14 +4,15 @@
  *
  * Kayıttaki her yazı `### <seri> <sıra> · <slug>` başlığı ve `- Durum:` satırı taşır. Bir yazı
  * ancak altı işin hepsi kayıtlıysa ve özeti bugünkü metne göre geçerliyse bitmiş sayılır; kayıt
- * "bitti" derken dosya öyle demiyorsa araç bunu söyler ve düşer.
+ * "bitti" derken dosya öyle demiyorsa ya da kayıttaki revizyon tarihi yazınınkiyle aynı değilse araç
+ * bunu söyler ve düşer.
  *
  * Kullanım: node tools/series/ozet-durum.cjs [--write]
  *   --write   sayım tablosunu ve terim listesini kayda yazar; yazı kayıtlarına dokunmaz
  */
 const { existsSync, readFileSync, writeFileSync } = require("node:fs");
 const path = require("node:path");
-const { SERIES_DIRS, contextFor, optionOf, readCatalog } = require("./ortak.cjs");
+const { SERIES_DIRS, contextFor, optionOf, readCatalog, splitFrontmatter } = require("./ortak.cjs");
 const { checkSeriesOzetleri } = require("./ozet.cjs");
 
 const WRITE = process.argv.includes("--write");
@@ -48,8 +49,17 @@ for (const block of record.split(/^(?=### )/m)) {
   entries.set(`${head[1]} ${head[2]}`, {
     slug: head[3],
     done: new Set(STEPS.filter(([, pattern]) => pattern.test(status)).map(([name]) => name)),
+    revision: status.match(/(?:^|·)\s*revizyon (yok|\d{4}-\d{2}-\d{2})/)?.[1],
     edited: /tam metin düzenlendi/.test(status),
   });
+}
+
+/** Yazının kendi revizyon tarihi; yoksa kayıttaki gibi "yok". */
+function revisionOf(context, article) {
+  const file = path.join(context.root, article.path);
+  if (!existsSync(file)) return undefined;
+  const { frontmatter } = splitFrontmatter(readFileSync(file, "utf8"));
+  return frontmatter.match(/^revised_at:\s*["']?(\d{4}-\d{2}-\d{2})/m)?.[1] ?? "yok";
 }
 
 const mismatches = [];
@@ -76,6 +86,14 @@ for (const key of Object.keys(SERIES_DIRS)) {
     const entry = entries.get(name);
     if (entry && entry.slug !== article.slug) {
       mismatches.push(`${name}: kayıtta ${entry.slug}, katalogda ${article.slug}`);
+    }
+    if (entry?.revision && entry.slug === article.slug) {
+      const revision = revisionOf(context, article);
+      if (revision && revision !== entry.revision) {
+        mismatches.push(
+          `${name}: kayıtta revizyon ${entry.revision}, ${article.slug} yazısında ${revision}`,
+        );
+      }
     }
     const recorded = entry !== undefined && STEPS.every(([step]) => entry.done.has(step));
     const valid = !invalid.has(article.slug);
