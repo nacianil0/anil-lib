@@ -3,7 +3,7 @@
 Yalnız güncel durum. Kurallar [ortak standart](../seri-ortak/STANDART.md) ile [SOZLESME.md](SOZLESME.md)'de, plan [YOL-HARITASI.md](YOL-HARITASI.md)'de, kaynak kanıtı ve
 borçlar [ARASTIRMA.md](ARASTIRMA.md)'de, üretim adımları [TRIGGER.md](TRIGGER.md)'dedir. Bu dosyaya cevap yazılmaz.
 
-Son güncelleme: 2026-12-24 · Durum: ilk dört yazı yayında, pilot sürüyor.
+Son güncelleme: 2026-12-24 · Durum: ilk dört yazı yayında, üretim sürüyor.
 
 ## Nerede kaldık
 
@@ -16,16 +16,16 @@ Son güncelleme: 2026-12-24 · Durum: ilk dört yazı yayında, pilot sürüyor.
 | Kod kaydı | Yapıldı (24 Aralık 2026). Seri `/darbogaz` altında, hesabı olan herkese açık; sıfırlama kaydı `drizzle/0007_darbogaz_series_reset.sql` ile veritabanına girdi |
 | Sınav | Problem seçilmedi |
 
-## Pilot freni
+## Pilot
+
+Freni depo sahibi 24 Aralık 2026'da kaldırdı (karar 13); üretim 6. yazıdan sırayla sürer. Okurdan beklenen üç şey gelirse buraya
+yazılır:
 
 | Alan | Değer |
 |---|---|
-| Durum | Açık: 1-5 üretilebilir |
-| 5. yazı yayımlandı mı | Hayır |
-| Beş tahmin ve yanıldığı yerler | Bekleniyor |
+| Tahminleri ve yanıldığı yerler | Bekleniyor |
 | Koptuğu ya da sıkıldığı yazı | Bekleniyor |
 | Cevabını zaten bildiği sorular | Bekleniyor |
-| Geçme ölçütü sağlandı mı | Bekleniyor |
 
 Geri bildirim, cevapları açık etmeyen sözlerle işlenir: "2. ve 4. yazıda yanıldı", yanlışın kendisi değil.
 
@@ -45,6 +45,8 @@ Geri bildirim, cevapları açık etmeyen sözlerle işlenir: "2. ve 4. yazıda y
 | 10 | 2026-12-24 | Ölçümün ortamı metinde değil, Kaynakça'nın son maddesinde (*Kendi ölçümlerimiz*) | İlk taslaklarda parantez içindeki işlemci, sürüm ve komut listeleri okumayı bölüyordu |
 | 11 | 2026-12-24 | Açılıştaki soru, cevabı değiştirebilecek bütün koşulları kendisi söyler | Bağımsız denetim, kayıttaki kısa açılışlarla birden çok cevabın savunulabildiğini gösterdi |
 | 12 | 2026-12-24 | Deneme programları depoya girmez; okur metindeki küçük programı kendi verisiyle çalıştırır | Düzenekler tek bir makineye göre kuruldu, bakımı yazılara bir şey katmaz |
+| 13 | 2026-12-24 | Pilot freni kalktı; 6-30 yol haritasının sırasıyla yazılır | Depo sahibinin kararı. Pilotta çıkan kusurlar beklemeden sözleşmenin 10. bölümüne işlendi |
+| 14 | 2026-12-24 | Hazırlık iki kişiye bölündü: biri kaynağı, hesabı ve ölçüm düzeneğini kurar, ölçümler sırayla koşulur, öteki çürütmeye çalışır | İlk beş yazıda maliyetin beşte dördü, ajanların sakin makine beklemesiydi |
 
 ## Terim defteri
 
@@ -87,4 +89,4 @@ bulgularını ana oturum elle kapattı.
 - **Köprüler:** her yazının son sorusu bir sonrakinin açılışına çıkar; 4. yazınınki 5. yazıyı bekliyor.
 - **Doğrulanamayan:** soruların zorluğu ve yarım saatlik denemeler gerçek bir okurla sınanmadı; pilotun üç sorusu bunun için.
   Kaynak ve ölçüm sınırları [ARASTIRMA.md](ARASTIRMA.md)'dedir.
-- **Sonraki tur:** 5. yazı; fazı o kapatır. Ardından pilot freni.
+- **Sonraki tur:** 5. yazı; fazı o kapatır. Ardından 6. yazıdan sırayla.

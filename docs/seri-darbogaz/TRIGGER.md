@@ -5,24 +5,14 @@ BATCH=2+1
 Turu depo sahibi başlatır; zamanlanmış çalışma yoktur. Her çağrı aynı adımları yayımlanmış durumdan sürdürür. Kurallar
 [SOZLESME.md](SOZLESME.md)'de, güncel durum [HANDOFF.md](HANDOFF.md)'dedir.
 
-## Pilot freni
+## Pilot
 
-Önce katalogdaki yazı sayısına bak:
+İlk beş yazı pilottu; üretim beşinciden sonra okurun geri bildirimini bekleyecekti. Depo sahibi 24 Aralık 2026'da bu freni
+kaldırdı: üretim 6. yazıdan yol haritasının sırasıyla sürer. İlk yazılarda çıkan kusurlar [SOZLESME.md](SOZLESME.md)'nin 10.
+bölümünde denetim sorusudur.
 
-| Yayımlanan | Bu tur |
-|---|---|
-| 4'ten az | Olağan tur, ama 4. yazıyı geçmez |
-| 4 | Yalnız 5. yazı |
-| 5, geri bildirim HANDOFF'ta yok | Yeni yazı üretilmez. Tur bunu söyler, aşağıdaki üç şeyi ister ve durur |
-| 5, geri bildirim kayıtlı | Önce ölçüt değerlendirilir ve sözleşme düzeltilir, sonra 6. yazıdan olağan tur |
-| 5'ten çok | Olağan tur |
-
-Okurdan istenen üç şey: beş tahmini ve yanıldığı yerler; koptuğu ya da sıkıldığı yazı; cevabını zaten bildiği sorular.
-
-**Geçme ölçütü:** okur en az iki tahminde yanılmış ve yanıldığı yeri kendi cümlesiyle yazabilmiş olmalı. Hiç yanılmadıysa
-kalan açılışlar sertleştirilir.
-
-`BATCH` satırını çağrıda değiştirmek freni kaldırmaz.
+Okur isterse şu üç şeyi yazar, HANDOFF'a cevabı açık etmeyen sözlerle işlenir: tahminleri ve yanıldığı yerler; koptuğu ya da
+sıkıldığı yazı; cevabını zaten bildiği sorular. Hiç yanılmıyorsa kalan açılışlar sertleştirilir.
 
 ## Adımlar
 

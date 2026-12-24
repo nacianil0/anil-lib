@@ -54,6 +54,8 @@ yazı bitmiş sayılmaz. Kurallar: [STANDART.md](STANDART.md).
   yazıldı ve denetlendi demektir; sayıma her yayımlanan yazıyla girer.
 - **Kapsam değişikliği (2026-12-23, akşam):** BOUN ve Güven Sınırı bekliyor; ikisinin kaldığı yer, verisi ve
   ilk adımı kendi kayıtlarında: [BOUN](../seri-boun/DEVAM.md), [Güven Sınırı](../seri-guvenlik/DEVAM.md).
+- **Kapsam değişikliği (2026-12-24):** Darboğaz 5. yazıda durmaz, 6. yazıdan yol haritasının sırasıyla sürer. BOUN ve
+  Güven Sınırı'na ancak Darboğaz'ın 30 yazısı bitince dönülür.
   Bu turda AI serisinin 118 yazısı ile Darboğaz 1–5 bitirilir.
 - **Akış:** yayındaki AI, BOUN ve Güven Sınırı yazılarının yazımı, sınaması ve depoya alınması
   [ozet-akisi](../../tools/series/ozet-akisi/README.md) klasöründeki betiklerle yürür. Darboğaz'ın yeni
@@ -75,9 +77,8 @@ Sıradaki yazı: AI: kalmadı · BOUN: BOUN 3 · ispat-teknikleri-dogrudan-celis
 
 ## Sıradaki somut adım
 
-AI serisi bitti. Darboğaz'ın 4. ve 5. yazısı, kaynakları ve ölçümleri hazır olunca birer birer yazılır, sınanır ve
-yayına alınır; 5. yazıdan sonra pilot freni işler ([HANDOFF](../seri-darbogaz/HANDOFF.md)). BOUN ve Güven Sınırı kendi
-devam kayıtlarını bekler.
+AI serisi bitti. Darboğaz yol haritasının sırasıyla, gruplar hâlinde sürer; nerede kaldığı
+[HANDOFF](../seri-darbogaz/HANDOFF.md) dosyasındadır. BOUN ve Güven Sınırı kendi devam kayıtlarını bekler.
 
 ## Nasıl okunur
 

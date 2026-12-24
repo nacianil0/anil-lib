@@ -150,11 +150,27 @@ yazma komutları [TRIGGER.md](TRIGGER.md)'dedir.
 ## 9. Revizyon ve pilot
 
 - `revised_at` ve `revision_note` için tek kural: [AI sözleşmesi, 12. bölüm](../seri/SOZLESME.md).
-- İlk beş yazı pilottur. Beşinciden sonra üretim, okurun geri bildirimi kaydedilene kadar durur; bu sözleşme o geri bildirime
-  göre düzeltilir. Freni uygulayan adımlar ve geçme ölçütü [TRIGGER.md](TRIGGER.md)'dedir.
+- İlk beş yazı pilottu. Beşinciden sonra bekleme kuralını depo sahibi 24 Aralık 2026'da kaldırdı; pilotta çıkan kusurlar 10.
+  bölümde. Okurun geri bildirimi geldiğinde bu sözleşme ona göre düzeltilir.
+
+## 10. İlk yazılardan çıkan denetim soruları
+
+Yazı bitmeden tek tek sorulur. İlkini ilk dört yazının dördünde de son denetim buldu.
+
+1. Verilen kural ve eşik, yazının kendi örneğinde, ölçümünde ve kararı döndüren her koşulda doğru sonucu veriyor mu?
+2. Okur her sonucu metindeki sayılarla yeniden bulabiliyor mu? Ölçülen değer hesaptakinden ayrılıyorsa söylenmiş mi?
+3. Ölçüm cümlesi düzeneğini, tekrarını, süresini ve neyin yapay olduğunu söylüyor mu? İki düzenek tek düzenek gibi anlatılmış mı?
+4. Tam metinde koşula bağlanan karar ve sayı, özette de koşuluyla mı duruyor?
+5. "Kendin dene", yazan ya da gönderen bir işi yineletiyor mu? Eşzamanlı ve `async` işte tutuyor mu? Okur kendi verisini nereye
+   koyacağını biliyor mu?
+6. Kaynağa söylemediği bir itiraz ya da genelleme yüklenmiş mi?
+7. Kısa tanıtım ve ara başlıklar cevabın yönünü de sezdirmiyor mu?
+8. Sona doğru kararı değiştirmeyen durumlar art arda sayılmış mı?
+9. Eşiğin nereden geldiği yazıyor mu? Yazarın seçimiyse öyle denmiş mi?
 
 ## Değişiklik notları
 
 - **2026-12-23:** Sözleşme kuruldu.
+- **2026-12-24:** Pilot freni kalktı, 10. bölüm eklendi.
 - **2026-12-24:** Ölçümün ortamı metnin içinden Kaynakça'nın son maddesine alındı (6. bölüm). İlk iki yazının taslağında
   parantez içindeki işlemci, sürüm ve komut listeleri okumayı bölüyordu.
