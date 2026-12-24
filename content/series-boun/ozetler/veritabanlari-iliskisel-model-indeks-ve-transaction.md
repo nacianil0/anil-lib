@@ -1,7 +1,7 @@
 ---
 article_id: "article_c7710554-6339-4421-93a4-575e15abc1bb"
 slug: "veritabanlari-iliskisel-model-indeks-ve-transaction"
-source_hash: sha256:eb8953d65d28c64ed90ae5ba9527865f77b126840492c70ee37ba1ee12872ac0
+source_hash: sha256:eed4ddb6ec6e61464b0a46e44e45960c84039b8f2010942352df3e0ae79ff02e
 approved_at: 2026-12-24
 explains: ["indeks", "transaction", "sıralanabilirlik"]
 relies_on: ["dağılım", "kilit"]

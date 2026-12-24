@@ -12,7 +12,7 @@ tags:
   - b-agaci-indeks
   - transaction
   - yalitim-duzeyi
-content_hash: sha256:eb8953d65d28c64ed90ae5ba9527865f77b126840492c70ee37ba1ee12872ac0
+content_hash: sha256:eed4ddb6ec6e61464b0a46e44e45960c84039b8f2010942352df3e0ae79ff02e
 classification_version: 1
 classification_batch: 12
 revised_at: "2026-12-24"
@@ -190,6 +190,6 @@ Veritabanının adı geçmese de buradaki üç iş başka bir kılıkla karşın
 - Comer, D. *The Ubiquitous B-Tree*, ACM Computing Surveys, cilt 11, sayı 2, Haziran 1979, s. 121–137. B+-ağacında bütün anahtarların yapraklarda olması, üst kısmın yol haritası sayılması, sıra kümesi ve "sıradaki" adımının maliyeti. [Bağlantı](https://carlosproal.com/ir/papers/p121-comer.pdf)
 - Selinger, P. G., Astrahan, M. M., Chamberlin, D. D., Lorie, R. A. & Price, T. G. *Access Path Selection in a Relational Database Management System*, ACM SIGMOD 1979, s. 23–34. System R'ın erişim yolu seçimi, seçicilik çarpanı ve satırların anahtar değerlerine eşit dağıldığı varsayımı. Buradaki blok sayıları, eşikler ve toptancı örneği bu kaynaktan değil, kendi hesabımdır. [Bağlantı](https://courses.cs.washington.edu/courses/cse444/25wi/papers/selinger79.pdf)
 - Gray, J. *The Transaction Concept: Virtues and Limitations*, Tandem Technical Report TR 81.3, 1981. Sözleşme hukuku benzetmesi, iki sonuç, geri alınanın etkilerinin görülmemesi, kesinleşenin yeni bir transaction'la düzeltilmesi. [Bağlantı](https://jimgray.azurewebsites.net/papers/thetransactionconcept.pdf)
-- Haerder, T. & Reuter, A. *Principles of Transaction-Oriented Database Recovery*, ACM Computing Surveys, cilt 15, sayı 4, Aralık 1983, s. 287–317. Dört özelliğin tanımı ve ACID kısaltması (s. 289–290); geri alma ve yeniden uygulama bilgisinin günlüğe ne zaman yazılacağı. [Bağlantı](http://www.cs.cmu.edu/afs/cs.cmu.edu/academic/class/15712-s05/www/readings/haerder83.pdf)
+- Haerder, T. & Reuter, A. *Principles of Transaction-Oriented Database Recovery*, ACM Computing Surveys, cilt 15, sayı 4, Aralık 1983, s. 287–317. Dört özelliğin tanımı ve ACID kısaltması (s. 289–290); geri alma ve yeniden uygulama bilgisinin günlüğe ne zaman yazılacağı. [Bağlantı](https://www.cs.cmu.edu/afs/cs.cmu.edu/academic/class/15712-s05/www/readings/haerder83.pdf)
 - Berenson, H., Bernstein, P., Gray, J., Melton, J., O'Neil, E. & O'Neil, P. *A Critique of ANSI SQL Isolation Levels*, ACM SIGMOD 1995, s. 1–10. Üç olgunun metni, dar ve geniş okunuşları, düzey tablosu ve "ANOMALY SERIALIZABLE" adı; REPEATABLE READ adının yanıltıcılığı; x = y = 50 örneği; yarım havaleyi okuyan transaction'ın sıralanabilirliği bozması; anlık görüntü yalıtımı; kilit süreleri ve iki fazlı kilitlemenin sıralanabilirliği sağlaması. [Bağlantı](https://arxiv.org/pdf/cs/0701157)
 - Varsayılan düzey READ COMMITTED: Microsoft, [SET TRANSACTION ISOLATION LEVEL](https://learn.microsoft.com/en-us/sql/t-sql/statements/set-transaction-isolation-level-transact-sql); Oracle Database 19c, [Data Concurrency and Consistency](https://docs.oracle.com/en/database/oracle/oracle-database/19/cncpt/data-concurrency-and-consistency.html) (erişim: 23 Aralık 2026).
