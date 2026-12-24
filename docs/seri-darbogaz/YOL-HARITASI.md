@@ -504,9 +504,55 @@ Aynı olgu iki seride geçerse her seri kendi kararını işler ve kavramı en �
 
 Komşu yayımlanmış konular: AI serisinde GPU, çatı çizgisi, istatistiksel test ve bilgi kuramı; Boğaziçi serisinde bellek hiyerarşisi, kilitler, yalıtım düzeyleri ve NP-tamlık; Güven Sınırı'nda hata yolları ve kriptografik kararlar. Yazmadan önce ilgili yazının kapsamına bak: metin ve örnek yinelenmez, gönderme de yapılmaz.
 
+## Dondurulan harita
+
+24 Aralık 2026'da, yazılar aynı anda yazılmaya başlamadan önce donduruldu. Yazan ve denetleyen buna göre çalışır; değişirse
+yalnız ana oturum değiştirir ve değişiklik kaydına yazar.
+
+- **Terim** yalnız yanında durduğu yazıda, Türkçe ve İngilizce adıyla açılır. Daha önceki yazı onu anmaz, sonraki yazı
+  açıklamadan kullanır (öğretici özette `relies_on`).
+- **Köprü** cümleleri kayıtlardaki hâliyle dondu: her yazı, bir sonraki kaydın Köprü sorusuyla biter.
+- **Açılış** art arda iki yazıda aynı türden değildir; sahne tablodaki gibidir, koşullar araştırma kaydındaki gibi.
+- **Bekler:** yalnız adı geçen yazıların metni bitince başlar, çünkü kapanışında onların sorularını yeni sayılarla sorar.
+  Öteki yazılar kimseyi beklemez; geri çağırdıkları düşünceyi kayıttan alırlar.
+- **Ortak sayılar:** 19 ve 20'de dalga saniyede 1.500, olağan yük 800, kapasite 1.000; 20'de istemciler yeniden denemez.
+- **Ortak tanım:** planın *geçiş noktasını*, yani indeksle okumanın bütün tabloyu okumakla eşitlendiği satır sayısını 23 kurar,
+  24 hazır bulur.
+- Teknoloji Föyü'nün satırları: 5. satır 5'te, 2. satır 11'de, 3. satır 16'da, 4. satır 21'de, 1. satır 25'te doldurulur.
+
+| Yazı | Açtığı terimler | Açılış türü ve sahnesi | Bekler |
+|---|---|---|---|
+| 6 | önbellek satırı (cache line), uzamsal yerellik (spatial locality), ön getirme (prefetching) | gözden geçirme: aynı toplamı alan iki sürüm | — |
+| 7 | bellek hiyerarşisi (memory hierarchy), zamansal yerellik (temporal locality), bellek duvarı (memory wall) | kapasite toplantısında olmayacak gibi duran bir istek | — |
+| 8 | ıska oranı (miss ratio), çalışma kümesi (working set), soğuk başlangıç (cold start) | pazartesi sabahı gösterge paneli | — |
+| 9 | başabaş noktası (break-even point), yer kirası ve erişim ücreti (storage rent, access cost), son GiB'ın getirisi (marginal benefit) | fiyat teklifi | — |
+| 10 | canlı küme (live set), kuşak varsayımı (generational hypothesis), duraklama (stop-the-world pause) | çalışan serviste tek bir ayar; fiyat servisi | — |
+| 11 | dallanma tahmini (branch prediction), tahmini çalıştırma (speculative execution), yanlış tahminin bedeli (misprediction penalty) | tek satırlık kod; puanlama servisi | 8, 10 |
+| 12 | önbellek tutarlılığı (cache coherence), yanlış paylaşım (false sharing), satır sahipliği (line ownership) | olay: geçiş kayıtlarının sayımı sekiz iş parçacığına bölündü; kod sonra gelir, kod incelemesi sahnesi kurulmaz | — |
+| 13 | sıralı bölüm (serial section), kilit tutma süresi (lock hold time), performans aracı olarak iş kuralı (business rule as a performance lever) | yük testi raporu; fatura servisi | — |
+| 14 | çekişme (contention), eşgüdüm bedeli (coherency), tepe noktası (peak) | büyütme planı; stok adetleri her sunucunun kendi belleğinde | — |
+| 15 | bölümleme anahtarı (partition key), yük çarpıklığı (skew), geride kalan görev (straggler) | toplantıdaki tek öneri: gece hesabını ona bölmek | — |
+| 16 | Little yasası (Little's law), eşzamanlılık ve paralellik (concurrency, parallelism), havuz (pool) | ekranda birbiriyle çelişen iki gösterge; sipariş sunucusu | 13, 15 |
+| 17 | doluluk (utilization), değişkenlik (variability), bekleme eğrisi (waiting curve) | kampanya öncesi kapasite sorusu; kupon doğrulayan servis | — |
+| 18 | iki seçeneğin gücü (the power of two choices), bayat bilgi ve sürü davranışı (stale information, herd behavior), yakınlık (affinity) | iki kod seçeneği | — |
+| 19 | faydalı iş hacmi (goodput), büyütme çarpanı (amplification factor), metastabil arıza (metastable failure) | geçmişteki olayın kaydı: beş dakikalık kampanya; sipariş servisi | — |
+| 20 | geri basınç (backpressure), sınırlı kuyruk (bounded queue), geçici dalga ile kalıcı fazlalık (transient burst, standing overload) | tasarım notu; bildirim gönderen servis | — |
+| 21 | sabit ve değişken bedel (fixed and variable cost), grup kesinleştirme (group commit), uyarlamalı yığın (adaptive batching) | aynı programın yazdığı iki depo | 17, 20 |
+| 22 | sayfa bölünmesi (page split), yazma yerelliği (write locality), LSM ağacı (LSM-tree) | izleme kaydı: tabloların biri ötekinden farklı olarak hafta hafta yavaşlıyor | — |
+| 23 | seçicilik (selectivity), satır araması (key lookup), kapsayan indeks (covering index) | işe yaramayan iyileştirme: indeks eklendi, rapor hâlâ yavaş | — |
+| 24 | satır sayısı tahmini (cardinality estimation), parametreye göre saklanan plan (parameter sniffing), sağlam seçim (robust plan choice) | aynı raporun dünkü ve bugünkü süresi | — |
+| 25 | bant genişliği ile gecikme (bandwidth, latency), yavaş başlangıç (slow start), bant ile gecikmenin çarpımı (bandwidth-delay product) | uzaktaki müşteride ölçülen tek sayfa | 23, 24 |
+| 26 | gecikme odaklı ve iş hacmi odaklı işlemci (latency-oriented, throughput-oriented processor), boşaltma başabaşı (offload break-even), dallanma ayrışması (branch divergence) | ekipten birinin denediği öneri; teklif servisi | — |
+| 27 | işlem yoğunluğu (operational intensity), çatı çizgisi (roofline), bellekle ve hesapla sınırlı iş (memory-bound, compute-bound) | belgedeki hız ile ölçülen hız; talep tahmini ekibi | — |
+| 28 | işlem başına enerji (energy per operation), güç duvarı (power wall), özelleşmenin başabaşı (specialization break-even) | barındırma faturası | — |
+| 29 | bellek içinde işlem (processing-in-memory), değişen maliyet terimi (changed cost term), yer değiştiren darboğaz (shifting bottleneck) | satın alma notu | 26, 27, 28 |
+| 30 | yeni terim yok | sınav dosyası | hepsi |
+
 ## Değişiklik kaydı
 
-- **2026-12-24:** 5-5. yazılar yayımlandı. Yayımlanan metnin kayıttan ayrıldığı yerler: 5: Kayıt gerekçeyi önbelleğe, silinen işe ve ilk turların derlemesine bağlıyor; yazı farkı denenen kaydın boyuyla açıklıyor, silinen işi ayrı bir kusur, ısınmayı ters yönde bir etki olarak anlatıyor, önbelleği hiç anmıyor.
+- **2026-12-24:** 6-30 için harita donduruldu: terimlerin sahibi, açılış sahneleri, bekleyen yazılar. 12, 14, 17, 20, 22, 26 ve 27'nin
+  sahnesi, art arda aynı tür açılış ya da aynı iş alanı gelmesin diye değişti; koşulları ve sayıları aynı.
+- **2026-12-24:** 5. yazı tamamlandı. Yayımlanan metnin kayıttan ayrıldığı yer: kayıt gerekçeyi önbelleğe, silinen işe ve ilk turların derlemesine bağlıyor; yazı farkı denenen kaydın boyuyla açıklıyor, silinen işi ayrı bir kusur, ısınmayı ters yönde bir etki olarak anlatıyor, önbelleği hiç anmıyor.
 - **2026-12-24:** 4. yazı yayımlandı. Açılışına ekibin öngörüsü, eşit yayılma, birbirini beklemeyen kayıtlar ve makinenin boyu
   eklendi; kararı değiştiren koşullar ölçümle yeniden yazıldı. Yöntemin dayanağı McSherry2015 değil, Lazowska1984 ve Bentley.
 - **2026-12-24:** 1-3. yazılar yayımlandı. Açılışlarına, cevabı tek bir sayıya bağlayan koşullar eklendi; kayıttaki kısa

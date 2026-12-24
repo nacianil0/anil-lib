@@ -1,8 +1,8 @@
 # Öğretici özet ve tam metin: yazı bazında durum
 
-Aşağıdaki iki metin, site sahibinin 23 Aralık 2026'da başlayan oturuma verdiği hedef ve izindir. O
-oturumda bağlam sıkışınca önce bunlar okunur: ikincisi daha yenidir ve birincinin teslim ve bitiş
-kısımlarının yerine geçer; ikisi de görev dosyasıyla çelişirse geçerli olan bunlardır. **Yeni bir
+Aşağıdaki üç metin, site sahibinin 23 Aralık 2026'da başlayan oturuma verdiği hedef, izin ve çalışma kuralıdır. O
+oturumda bağlam sıkışınca önce bunlar okunur: ikincisi birincinin teslim ve bitiş kısımlarının, üçüncüsü çalışma
+düzeninin yerine geçer; görev dosyasıyla çelişirse geçerli olan bunlardır. **Yeni bir
 oturuma yetki vermezler:** `main`'e gönderme, canlıya çıkış ve canlı veritabanı için yeni sohbet ilk
 göndermeden önce bir kez sorar.
 
@@ -33,6 +33,13 @@ Bitiş: Son raporda üç seride kalan yazı 0, A1-F5 ve U1-U5'in her biri günce
 <summary>Teslim kuralı (kullanıcının metni, 2026-12-23, hedeften sonra)</summary>
 
 Teslim kuralını değiştiriyorum, bunu durum kaydına da yaz: main'e birleştirme ve push artık sende, main engelini kaldır; kapılardan geçen her parçayı güncel origin/main'in üstüne alıp force kullanmadan main'e push'la, canlıya çıkışı ve ekleyici, geri alınabilir, yerelde denenmiş migration'ların canlı veritabanına uygulanmasını onaylıyorum, vurgu ve konum koruması düzenlenmiş metinlerden önce ya da onlarla birlikte çıksın, her push'tan sonra canlı siteyi kontrol et, bozulursa hemen geri al, onay ve PR bekleme; hedef, PR bağlantısı yerine bütün iş main'de ve canlıda doğrulanmış, git status da docs'a elle koyduğum dosyalar dışında temizken tamamdır.
+
+</details>
+
+<details open>
+<summary>Hızlandırma kuralı (kullanıcının metni, 2026-12-24)</summary>
+
+Kalan işi kapsamı ve kalite ölçütlerini daraltmadan hızlandır, bunu durum kaydına da yaz: çalışan işleri kesme, bitmiş yazıları yeniden açma, Darboğaz 5-30'u gruplar hâlinde değil akan bir hat olarak yürüt; her yazı kaynak, ölçüm, yazım, bağımsız sınama ve yayın adımlarından kendi hızında geçsin, biri beklerken ötekiler ilerlesin. Yazımı dağıtmadan önce 6-29'un haritasını bir kez dondur (hangi terim nerede açılıyor, köprü soruları, hangi yazı hangisinin sonucuna dayanıyor); yalnız gerçekten önceki yazının sonucuna bağlı olan yazı beklesin, 30. yazı en son yazılsın. Süre ölçümlerini tek sıraya koy ve ölçüm sürerken bu bilgisayarda build, test ya da başka ölçüm çalıştırma, yoksa sayılar bozulur; kaynak okuma ve yazım bu sırada sürebilir. Git, katalog, durum kaydı ve yayın yalnız sende kalsın. Token'ı şöyle koru: ajanlara 130 KB'lık DURUM.md'yi ya da bütün devir dosyasını okutma, yalnız o yazının kaydını, standardı ve terim listesini ver; sayma, biçim, hash ve bağlantı denetimini ajana değil betiğe yaptır; kaynak notunu yazı başına bir kez çıkar, yazar da denetçi de onu kullansın, denetçi yalnız kritik iddia ve sayılar için ham kaynağı yeniden açsın; düzeltmeyi yazan ajan sürdürsün, sonraki turda yalnız değişen yer ve ona bağlı iddialar sınansın; iki turda kapanmayan bulguyu yeni ajan açmadan sen karara bağla. Aynı işi yapan ajanları aynı model, araç, efor ve çalışma klasörüyle aç ki önbelleği paylaşsınlar; hepsi Opus 5.6 kalsın. Tam build ve E2E'yi her yazıda değil, kod değişince ve birlikte yayımlanan yazılar için bir kez koş; her yazı kendi içerik, SVG, hash ve özet kapısından yine geçsin. Ajan sayısını boş duran bağımsız iş belirlesin, aynı işi iki ajana verme. Limitte duran workflow'u baştan başlatma, kayıtlı sonuçlarından sürdür. Her yayında kısa not yaz: biten ve kalan yazı, bekleyen iş ve nedeni; yanıtımı beklemeden bitene kadar devam et.
 
 </details>
 
@@ -77,8 +84,9 @@ Sıradaki yazı: AI: kalmadı · BOUN: BOUN 3 · ispat-teknikleri-dogrudan-celis
 
 ## Sıradaki somut adım
 
-AI serisi bitti. Darboğaz yol haritasının sırasıyla, gruplar hâlinde sürer; nerede kaldığı
-[HANDOFF](../seri-darbogaz/HANDOFF.md) dosyasındadır. BOUN ve Güven Sınırı kendi devam kayıtlarını bekler.
+AI serisi bitti. Darboğaz akan bir hat olarak sürer: harita [YOL-HARITASI](../seri-darbogaz/YOL-HARITASI.md) içinde donduruldu,
+önceki yazının sonucuna bağlı olmayan her yazı beklemeden yazılır; nerede kaldığı [HANDOFF](../seri-darbogaz/HANDOFF.md)
+dosyasındadır. BOUN ve Güven Sınırı kendi devam kayıtlarını bekler.
 
 ## Nasıl okunur
 
