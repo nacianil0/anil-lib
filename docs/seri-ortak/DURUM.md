@@ -76,17 +76,17 @@ yazı bitmiş sayılmaz. Kurallar: [STANDART.md](STANDART.md).
 | AI | 118 | 118 | 118 | 118 | 118 | 0 |
 | BOUN | 41 | 2 | 2 | 2 | 2 | 39 |
 | GS | 12 | 2 | 2 | 2 | 2 | 10 |
-| DB | 29 | 29 | 29 | 29 | 29 | 0 |
-| **Hepsi** | 200 | 151 | 151 | 151 | 151 | 49 |
+| DB | 30 | 30 | 30 | 30 | 30 | 0 |
+| **Hepsi** | 201 | 152 | 152 | 152 | 152 | 49 |
 
 Sıradaki yazı: AI: kalmadı · BOUN: BOUN 3 · ispat-teknikleri-dogrudan-celiskiyle-karsi-ornekle · GS: GS 1 · owasp-top-10-2025-i-okumak · DB: kalmadı
 <!-- /sayim -->
 
 ## Sıradaki somut adım
 
-AI serisi bitti. Darboğaz akan bir hat olarak sürer: harita [YOL-HARITASI](../seri-darbogaz/YOL-HARITASI.md) içinde donduruldu,
-önceki yazının sonucuna bağlı olmayan her yazı beklemeden yazılır; nerede kaldığı [HANDOFF](../seri-darbogaz/HANDOFF.md)
-dosyasındadır. BOUN ve Güven Sınırı kendi devam kayıtlarını bekler.
+AI serisi (118) ve Darboğaz (30) bitti. Sırada ertelenen iki seri var: önce Güven Sınırı'nın kalan yazıları, sonra küçük
+gruplar hâlinde BOUN. İlk adımları kendi kayıtlarında: [Güven Sınırı](../seri-guvenlik/DEVAM.md),
+[BOUN](../seri-boun/DEVAM.md).
 
 ## Nasıl okunur
 
@@ -1276,6 +1276,13 @@ dosyasındadır. BOUN ve Güven Sınırı kendi devam kayıtlarını bekler.
 - Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon yok
 - Yazan: Opus 5.6
 - Not: Açılışa tablonun boyu, üç hız, çiplerin süzüp toplayabildiği ve üç ayrı sorgu eklendi; SQL Server'da tek çekirdekli süzme, düz bellek okuma ve yazıdaki betik sınandı, bellek içinde işlem yapan donanım denenmedi. UPMEM ölçümleri (üç ön baskı), Meta'nın CXL makalesi, Tom's Hardware haberi ve Microsoft belgesi ham metinden okundu; denetimde bir bulgu düştü.
+
+### DB 30 · sinav-hic-gormedigin-bir-sistemin-darbogazi
+
+- Fikir ve geçersiz kılan: cevabı açık edeceği için yalnız [ARASTIRMA.md](../seri-darbogaz/ARASTIRMA.md) içinde, DB-30 bölümünün başında.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon yok
+- Yazan: Opus 5.6
+- Not: Sınav problemi seçildi, şartnameye uygun. Problemi iki bağımsız okur çözdü, biri çürütmeye çalıştı; yazının son hâli ayrıca sınandı.
 
 ## Hangi terim hangi özette açıklandı
 

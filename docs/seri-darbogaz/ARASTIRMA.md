@@ -1544,6 +1544,26 @@ Bağımsız denetim 24 bulguya baktı: 12'si ayakta, 11'i düzeltildi, 1'i düş
 
 **Doğrulanamadı:** SQL Server'ın böyle bir belleği kullanabildiği ve UPMEM'in bugünkü satış durumu. Çok çekirdekli tarama ölçülmedi.
 
+## DB-30: bulgular
+
+**Fikir:** Tanımadığın bir sistemin hızı, en yoğun saatteki iş her kaynağın tavanıyla aynı birimde karşılaştırılarak çalıştırmadan tahmin edilir; tavanı ilk aşılan kaynak hızı belirler.\
+**Geçersiz kılan:** İki kaynağın tavanı birbirine çok yakınsa ya da iş başına süre yükle, kilitle, yinelenen isteklerle uzuyorsa kâğıttaki hesap karar veremez; süre yoğun saatte ölçülür.
+
+Sınav problemi seçildi, şartnameye uygun. Adı, sayıları ve çözümü bu belgede durmaz; hepsi yazının kendisinde, künyeleri de onun Kaynakça'sındadır.
+
+| Şartname | Nasıl denetlendi | Sonuç |
+|---|---|---|
+| Problem yeni bilgi istemez | Okurun 29 yazıdan bildikleri tek listede toplandı; çözüm yolu bu listeyle satır satır karşılaştırıldı | Uygun |
+| Konu ve teknoloji önceki yazılarda adıyla geçmez | Tam metinlerde ve özetlerde arama, biri bütün yazılar bittikten sonra | Geçmiyor |
+| Gerçek ya da açıkça kurgusal | Gerçek ve belgelenmiş bir sistemden kuruldu; varsayılan her sayı dosyada işaretli | Uygun |
+| Yeterli, gereksiz ve yanıltıcı veri | İki bağımsız okur problemi yalnız dosyayla çözdü, üçüncü biri çürütmeye çalıştı | 13 bulguyla yeniden kuruldu |
+| Son hâli çözülüyor | Cevap bölümünü görmeyen bir okur sonucu ve darboğazı buldu, önerileri kabul edilen ikinci sırayla dizdi | Uygun |
+| Çürütme görevi | Örnek ölçüm benzetimle sınandı | İlk tanım yanlış teşhisi yakalayamıyordu, değişti |
+
+**Ölçümler.** Ölçüm yok, sayılar hesaptır; her varsayım yarıya ve iki katına çıkarılıp darboğazın ve sıralamanın döndüğü yer arandı.
+
+**Doğrulanamadı:** Sınavın insan okurda 40-60 dakikada bitip bitmediği.
+
 ## Borçlar
 
 | Yazı | Borç |
@@ -1578,3 +1598,4 @@ Bağımsız denetim 24 bulguya baktı: 12'si ayakta, 11'i düzeltildi, 1'i düş
 | DB-27 | Gerçek bir işlemci değişimi ve 1 baytlık döngü denenmedi; zincirleme okuma ile düz toplama sakin makinede yinelenmedi |
 | DB-28 | Bugünün sunucu çekirdeğinde komut başına enerji için birincil kaynak aranacak; bellek enerjisi, sayacı çalışan bir makinede ölçülecek |
 | DB-29 | SQL Server taramasının bellek yolunu doldurup doldurmadığı çok çekirdekle, boş bir makinede ölçülecek |
+| DB-30 | Sınavın süresi ve zorluğu okurun kâğıdından öğrenilecek |

@@ -3,22 +3,22 @@
 Yalnız güncel durum. Kurallar [ortak standart](../seri-ortak/STANDART.md) ile [SOZLESME.md](SOZLESME.md)'de, plan [YOL-HARITASI.md](YOL-HARITASI.md)'de, kaynak kanıtı ve
 borçlar [ARASTIRMA.md](ARASTIRMA.md)'de, üretim adımları [TRIGGER.md](TRIGGER.md)'dedir. Bu dosyaya cevap yazılmaz.
 
-Son güncelleme: 2026-12-24 · Durum: ilk 29 yazı yayında, üretim sürüyor.
+Son güncelleme: 2026-12-24 · Durum: ilk 30 yazı yayında, seri tamam.
 
 ## Nerede kaldık
 
 | Alan | Değer |
 |---|---|
-| Yayımlanan | 29 / 30 |
-| Yayımlanan son yazı | 29. yazı, "Hesap Veriye Giderse Hangi Sonuçların Çöker?" |
-| Sıradaki güvenli başlangıç | 30. yazı, faz `faz-07`, kategori `darbogaz-sinavi` |
-| Sıradaki `classification_batch` | 10 |
+| Yayımlanan | 30 / 30 |
+| Yayımlanan son yazı | 30. yazı, "Sınav: Hiç Görmediğin Bir Sistemin Darboğazı" |
+| Sıradaki güvenli başlangıç | Yok; seri tamam |
+| Sıradaki `classification_batch` | Yok; seri tamam |
 | Kod kaydı | Yapıldı (24 Aralık 2026). Seri `/darbogaz` altında, hesabı olan herkese açık; sıfırlama kaydı `drizzle/0007_darbogaz_series_reset.sql` ile veritabanına girdi |
-| Sınav | Problem seçilmedi |
+| Sınav | Problem seçildi, şartnameye uygun; konusu yalnız yazının kendisinde durur |
 
 ## Pilot
 
-Freni depo sahibi 24 Aralık 2026'da kaldırdı (karar 13); üretim 6. yazıdan sırayla sürer. Okurdan beklenen üç şey gelirse buraya
+Freni depo sahibi 24 Aralık 2026'da kaldırdı (karar 13); kalan 25 yazı aynı gün akan bir hatla tamamlandı. Okurdan beklenen üç şey gelirse buraya
 yazılır:
 
 | Alan | Değer |
@@ -151,7 +151,7 @@ sırada bekleme anlamı ilk kez 16. yazıda kurulur. *Tavan*, bir makinenin kald
 
 ## Son çalışma raporu
 
-**24 Aralık 2026, 1-29. yazılar.** Her yazıyı bir ajan yazdı; tam metni ilk kez gören bir okur, cevabı bilmeden tahmin yapan
+**24 Aralık 2026, 1-30. yazılar.** Her yazıyı bir ajan yazdı; tam metni ilk kez gören bir okur, cevabı bilmeden tahmin yapan
 bir okur, yalnız öğretici özeti gören bir okur ve kaynaklarla hesapları yeniden yapan bir denetçi üç tur sınadı. Son tur
 bulgularını ana oturum elle kapattı.
 
@@ -186,9 +186,10 @@ bulgularını ana oturum elle kapattı.
 | 27 | 2.239 | 469 | 2 | 23 | 14 / 6 / 3 |
 | 28 | 1.989 | 423 | 2 | 28 | 14 / 13 / 1 |
 | 29 | 2.610 | 477 | 2 | 24 | 12 / 11 / 1 |
+| 30 | 2.290 | 425 | 1 | 7 | 4 / 0 / 3 |
 
 - **Açılış soruları:** dördü de yerinde kaldı. Eksik koşullar eklendi; 3. ve 4. yazıda cevabın yönünü sezdiren cümleler çıkarıldı.
-- **Köprüler:** her yazının son sorusu bir sonrakinin açılışına çıkar; 29. yazınınki 30. yazıyı bekliyor.
+- **Köprüler:** her yazının son sorusu bir sonrakinin açılışına çıkar; zincir 30. yazıda kapandı.
 - **Doğrulanamayan:** soruların zorluğu ve yarım saatlik denemeler gerçek bir okurla sınanmadı; pilotun üç sorusu bunun için.
   Kaynak ve ölçüm sınırları [ARASTIRMA.md](ARASTIRMA.md)'dedir.
-- **Sonraki tur:** 30. yazıdan sırayla.
+- **Sonraki tur:** yok; seri tamam.
