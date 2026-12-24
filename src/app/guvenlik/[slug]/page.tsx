@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import {
   GUVENLIK_BASE_PATH,
-  GUVENLIK_SUBTITLE,
   GUVENLIK_TITLE,
   getGuvenlikAdjacent,
   getGuvenlikArticleBySlug,
@@ -10,6 +9,7 @@ import {
   loadGuvenlikRoadmap,
   renderGuvenlikArticleBySlug,
 } from "@/lib/content/series-guvenlik";
+import { listNames } from "@/lib/content/series-content";
 import { outlinePhases } from "@/lib/content/series-progress";
 import { ReaderShell } from "@/components/reader/reader-shell";
 import { canRead } from "@/lib/auth/access";
@@ -70,8 +70,7 @@ export default async function GuvenlikArticlePage({
       prev={prev}
       next={next}
       basePath={GUVENLIK_BASE_PATH}
-      listTitle={GUVENLIK_TITLE}
-      listSubtitle={GUVENLIK_SUBTITLE}
+      {...listNames(GUVENLIK_TITLE)}
       homeHref={GUVENLIK_BASE_PATH}
       phases={outlinePhases(loadGuvenlikRoadmap())}
       isSeries

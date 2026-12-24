@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { resolveSeriesArticlePath, resolveSeriesAssetsDir, validateSeriesCatalog } from "./series";
+import { listNames } from "./series-content";
 
 type RawArticle = ReturnType<typeof article>;
 
@@ -72,5 +73,18 @@ describe("resolveSeriesAssetsDir", () => {
 
   it("rejects a slug with path characters", () => {
     expect(() => resolveSeriesAssetsDir("../evil")).toThrow(/Geçersiz slug/);
+  });
+});
+
+describe("the reading list's name for a series", () => {
+  it("puts the name and the subject of the title on a line each", () => {
+    expect(listNames("Güven Sınırı: Güvenli Yazılım ve Kaynak Kod Yönetimi")).toEqual({
+      listTitle: "Güven Sınırı",
+      listSubtitle: "Güvenli Yazılım ve Kaynak Kod Yönetimi",
+    });
+  });
+
+  it("leaves a title without a subject whole", () => {
+    expect(listNames("Arşiv")).toEqual({ listTitle: "Arşiv", listSubtitle: "" });
   });
 });

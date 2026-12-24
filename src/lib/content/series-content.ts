@@ -36,6 +36,15 @@ export type SeriesConfig = {
   frontmatterSchema: z.ZodType<Frontmatter, z.ZodTypeDef, unknown>;
 };
 
+/**
+ * Okuma listesinin başındaki iki satır. Liste dar: serinin bütün başlığı tek satıra sığmaz,
+ * ama iki noktadan önceki adı da sonraki konusu da birer satıra sığar.
+ */
+export function listNames(title: string): { listTitle: string; listSubtitle: string } {
+  const [listTitle, ...subject] = title.split(": ");
+  return { listTitle, listSubtitle: subject.join(": ") };
+}
+
 /** Yazının öğretici özeti: tam metin olmadan okunabilen ikinci görünüm. */
 export type RenderedOzet = {
   content: ReactNode;

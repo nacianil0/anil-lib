@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
 
 const PREFERENCES_KEY = "anil-lib:reader-preferences:v1";
 const READER_DATA_KEY = "anil-lib:reader-data:v2:owner";
@@ -140,6 +140,30 @@ test.describe("series reader", () => {
       await expect(label).toHaveText(/^Bölüm \d+$/);
       const clipped = await label.evaluate((element) => element.scrollWidth > element.clientWidth);
       expect(clipped, `${width}px`).toBe(false);
+    }
+  });
+
+  test("names the series in full at the top of the reading list", async ({ page }) => {
+    const cut = (list: Locator) =>
+      list.evaluate((root) =>
+        [...root.querySelectorAll("p")]
+          .filter((line) => line.scrollWidth > line.clientWidth)
+          .map((line) => line.textContent),
+      );
+    for (const chapter of [ILLUSTRATED[0], ILLUSTRATED[2], ILLUSTRATED[3]]) {
+      await page.setViewportSize({ width: 1280, height: 900 });
+      await page.goto(chapter);
+      expect(
+        await cut(page.getByRole("complementary", { name: "Okuma listesi" })),
+        `${chapter} 1280px`,
+      ).toEqual([]);
+
+      await page.setViewportSize({ width: 375, height: 812 });
+      await page.reload();
+      await page.getByRole("button", { name: /^Bölüm \d+/ }).click();
+      const drawer = page.getByRole("dialog", { name: "Okuma listesi" });
+      await expect(drawer).toBeVisible();
+      expect(await cut(drawer), `${chapter} 375px`).toEqual([]);
     }
   });
 

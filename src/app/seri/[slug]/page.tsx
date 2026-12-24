@@ -6,9 +6,9 @@ import {
   getSeriesDescriptors,
   renderSeriesArticleBySlug,
   SERIES_BASE_PATH,
-  SERIES_SUBTITLE,
   SERIES_TITLE,
 } from "@/lib/content/series";
+import { listNames } from "@/lib/content/series-content";
 import { loadSeriesRoadmap } from "@/lib/content/series-roadmap";
 import { outlinePhases } from "@/lib/content/series-progress";
 import { ReaderShell } from "@/components/reader/reader-shell";
@@ -106,8 +106,7 @@ export default async function SeriesArticlePage({ params }: { params: Promise<{ 
         prev={prev}
         next={next}
         basePath={SERIES_BASE_PATH}
-        listTitle={SERIES_TITLE}
-        listSubtitle={SERIES_SUBTITLE}
+        {...listNames(SERIES_TITLE)}
         homeHref={SERIES_BASE_PATH}
         phases={outlinePhases(loadSeriesRoadmap())}
         isSeries

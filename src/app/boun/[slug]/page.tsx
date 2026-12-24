@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import {
   BOUN_BASE_PATH,
-  BOUN_SUBTITLE,
   BOUN_TITLE,
   getBounAdjacent,
   getBounArticleBySlug,
@@ -10,6 +9,7 @@ import {
   loadBounRoadmap,
   renderBounArticleBySlug,
 } from "@/lib/content/series-boun";
+import { listNames } from "@/lib/content/series-content";
 import { outlinePhases } from "@/lib/content/series-progress";
 import { ReaderShell } from "@/components/reader/reader-shell";
 import { canRead } from "@/lib/auth/access";
@@ -70,8 +70,7 @@ export default async function BounArticlePage({
       prev={prev}
       next={next}
       basePath={BOUN_BASE_PATH}
-      listTitle={BOUN_TITLE}
-      listSubtitle={BOUN_SUBTITLE}
+      {...listNames(BOUN_TITLE)}
       homeHref={BOUN_BASE_PATH}
       phases={outlinePhases(loadBounRoadmap())}
       isSeries
