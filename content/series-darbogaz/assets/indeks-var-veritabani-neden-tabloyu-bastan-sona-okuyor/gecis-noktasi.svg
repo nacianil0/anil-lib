@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 408" role="img" aria-label="Yatay eksen kampanyadaki sipariş sayısı, dikey eksen maliyet. Tarama 25.000'de düz bir çizgi. İndeksle okumanın iki hesabı var: her siparişe bir sayfa ve aynı fiyat sayılırsa taramayla 25.000 siparişte kesişiyor; dağınık sayfa 4,2 kat pahalı yazılıp aynı sayfa bir kez sayılırsa 7.000 dolayında.">
+  <text x="12" y="24" font-size="20" text-anchor="start" fill="var(--text-muted)">maliyet (taramada okunan bir sayfa = 1)</text>
+  <line x1="24" y1="56" x2="24" y2="340" stroke="var(--text-muted)" stroke-width="2" />
+  <line x1="24" y1="340" x2="616" y2="340" stroke="var(--text-muted)" stroke-width="2" />
+  <line x1="24.0" y1="340.0" x2="616.0" y2="169.6" stroke="var(--text-muted)" stroke-width="2" stroke-dasharray="6 5" />
+  <line x1="158.2" y1="198.0" x2="158.2" y2="340" stroke="var(--border)" stroke-width="2" />
+  <line x1="517.3" y1="198.0" x2="517.3" y2="340" stroke="var(--border)" stroke-width="2" />
+  <line x1="24" y1="198.0" x2="616" y2="198.0" stroke="var(--cool)" stroke-width="3" />
+  <polyline points="24.0,340.0 28.9,334.1 33.9,328.2 38.8,322.4 43.7,316.6 48.7,310.9 53.6,305.3 58.5,299.7 63.5,294.1 68.4,288.7 73.3,283.2 78.3,277.9 83.2,272.6 88.1,267.3 93.1,262.1 98.0,256.9 102.9,251.8 107.9,246.8 112.8,241.8 117.7,236.8 122.7,231.9 127.6,227.0 132.5,222.2 137.5,217.5 142.4,212.7 147.3,208.1 152.3,203.5 157.2,198.9 162.1,194.3 167.1,189.9 172.0,185.4 176.9,181.0 181.9,176.7 186.8,172.4 191.7,168.1 196.7,163.9 201.6,159.7 206.5,155.6 211.5,151.5 216.4,147.4 221.3,143.4 226.3,139.4 231.2,135.5 236.1,131.6 241.1,127.7 246.0,123.9 250.9,120.1 255.9,116.3 260.8,112.6 265.7,109.0 270.7,105.3 275.6,101.7 280.5,98.2 285.5,94.6 290.4,91.1 295.3,87.7 300.3,84.3 305.2,80.9 310.1,77.5 315.1,74.2 320.0,70.9 324.9,67.7 329.9,64.4 334.8,61.2 339.7,58.1" fill="none" stroke="var(--accent)" stroke-width="3" />
+  <circle cx="158.2" cy="198.0" r="7" fill="var(--accent)" />
+  <circle cx="517.3" cy="198.0" r="6" fill="var(--bg)" stroke="var(--text-muted)" stroke-width="2" />
+  <text x="217.387" y="188" font-size="20" font-weight="bold" text-anchor="start" fill="var(--cool)">tarama: 25.000</text>
+  <text x="351.573" y="81.56" font-size="20" font-weight="bold" text-anchor="start" fill="var(--accent)">sayfa 4,2 kat pahalı,</text>
+  <text x="351.573" y="105.56" font-size="20" text-anchor="start" fill="var(--accent)">aynı sayfa bir kez</text>
+  <text x="505.493" y="301.376" font-size="20" text-anchor="end" fill="var(--text-muted)">her siparişe bir</text>
+  <text x="505.493" y="325.376" font-size="20" text-anchor="end" fill="var(--text-muted)">sayfa, aynı fiyat</text>
+  <text x="158.167" y="366" font-size="20" font-weight="bold" text-anchor="middle" fill="var(--text)">7.000 dolayı</text>
+  <text x="517.333" y="366" font-size="20" text-anchor="middle" fill="var(--text-muted)">25.000</text>
+  <text x="320" y="396" font-size="20" text-anchor="middle" fill="var(--text-muted)">kampanyadaki sipariş sayısı</text>
+</svg>

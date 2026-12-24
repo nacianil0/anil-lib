@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 636" role="img" aria-label="Zaman aşağı doğru akıyor. Müşteri ile sunucu arasında altı gidiş dönüş; hattın dolu olduğu dört kısa an renkli şerit.">
+  <defs><marker id="hat25-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1 L9 5 L0 9 z" fill="var(--text-muted)" /></marker></defs>
+  <text x="170" y="28" font-size="20" font-weight="bold" text-anchor="middle" fill="var(--text)">müşteri</text>
+  <text x="420" y="28" font-size="20" font-weight="bold" text-anchor="middle" fill="var(--text)">sunucu</text>
+  <line x1="170" y1="40" x2="170" y2="584.0" stroke="var(--text-muted)" stroke-width="3" />
+  <line x1="420" y1="40" x2="420" y2="584.0" stroke="var(--text-muted)" stroke-width="3" />
+  <line x1="173" y1="74.00" x2="416" y2="115.25" stroke="var(--text-muted)" stroke-width="1.6" marker-end="url(#hat25-ok)" />
+  <line x1="417" y1="115.25" x2="174" y2="156.50" stroke="var(--text-muted)" stroke-width="1.6" marker-end="url(#hat25-ok)" />
+  <line x1="173" y1="156.50" x2="416" y2="197.75" stroke="var(--text-muted)" stroke-width="1.6" marker-end="url(#hat25-ok)" />
+  <line x1="417" y1="197.75" x2="174" y2="239.00" stroke="var(--text-muted)" stroke-width="1.6" marker-end="url(#hat25-ok)" />
+  <line x1="173" y1="239.00" x2="416" y2="280.25" stroke="var(--text-muted)" stroke-width="1.6" marker-end="url(#hat25-ok)" />
+  <polygon points="418,282.50 172,323.75 172,324.65 418,283.40" fill="var(--accent)" stroke="var(--accent)" stroke-width="0.4" />
+  <line x1="173" y1="323.84" x2="416" y2="365.09" stroke="var(--text-muted)" stroke-width="1.6" marker-end="url(#hat25-ok)" />
+  <polygon points="418,365.09 172,406.34 172,408.14 418,366.89" fill="var(--accent)" stroke="var(--accent)" stroke-width="0.4" />
+  <line x1="173" y1="406.43" x2="416" y2="447.68" stroke="var(--text-muted)" stroke-width="1.6" marker-end="url(#hat25-ok)" />
+  <polygon points="418,447.68 172,488.93 172,492.53 418,451.28" fill="var(--accent)" stroke="var(--accent)" stroke-width="0.4" />
+  <line x1="173" y1="489.02" x2="416" y2="530.27" stroke="var(--text-muted)" stroke-width="1.6" marker-end="url(#hat25-ok)" />
+  <polygon points="418,530.27 172,571.52 172,574.49 418,533.24" fill="var(--accent)" stroke="var(--accent)" stroke-width="0.4" />
+  <text x="156" y="122" font-size="20" text-anchor="end" fill="var(--text-muted)">1. tur</text>
+  <text x="156" y="204" font-size="20" text-anchor="end" fill="var(--text-muted)">2. tur</text>
+  <text x="156" y="287" font-size="20" text-anchor="end" fill="var(--text-muted)">3. tur</text>
+  <text x="156" y="372" font-size="20" text-anchor="end" fill="var(--text-muted)">4. tur</text>
+  <text x="156" y="454" font-size="20" text-anchor="end" fill="var(--text-muted)">5. tur</text>
+  <text x="156" y="537" font-size="20" text-anchor="end" fill="var(--text-muted)">6. tur</text>
+  <text x="156" y="80" font-size="20" font-weight="bold" text-anchor="end" fill="var(--text)">0</text>
+  <text x="156" y="586" font-size="20" font-weight="bold" text-anchor="end" fill="var(--text)">667 ms</text>
+  <text x="436" y="122" font-size="20" text-anchor="start" fill="var(--text)">bağlantı</text>
+  <text x="436" y="205" font-size="20" text-anchor="start" fill="var(--text)">şifreleme</text>
+  <text x="436" y="284" font-size="20" font-weight="bold" text-anchor="start" fill="var(--text)">10 parça</text>
+  <text x="436" y="308" font-size="20" text-anchor="start" fill="var(--accent)">hat 1,2 ms dolu</text>
+  <text x="436" y="367" font-size="20" font-weight="bold" text-anchor="start" fill="var(--text)">20 parça</text>
+  <text x="436" y="391" font-size="20" text-anchor="start" fill="var(--accent)">hat 2,4 ms dolu</text>
+  <text x="436" y="450" font-size="20" font-weight="bold" text-anchor="start" fill="var(--text)">40 parça</text>
+  <text x="436" y="474" font-size="20" text-anchor="start" fill="var(--accent)">hat 4,8 ms dolu</text>
+  <text x="436" y="532" font-size="20" font-weight="bold" text-anchor="start" fill="var(--text)">33 parça</text>
+  <text x="436" y="556" font-size="20" text-anchor="start" fill="var(--accent)">hat 4,0 ms dolu</text>
+  <text x="320" y="622" font-size="20" text-anchor="middle" fill="var(--text-muted)">renkli şerit: hattın dolu olduğu an, gerçek ölçekte</text>
+</svg>

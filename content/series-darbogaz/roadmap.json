@@ -57,10 +57,10 @@
       "title": "Disk, Plan ve Mesafe",
       "description": "Depolama ve ağ kararlarının hangi iş yükünde kazandığını, hangisinde geri teptiğini hesaplarsın.",
       "articles": [
-        { "order": 22, "title": "Birincil Anahtarı GUID Yaptın: Eklemeler Neden Yavaşladı?", "status": "planlandi" },
-        { "order": 23, "title": "İndeks Var, Veritabanı Neden Tabloyu Baştan Sona Okuyor?", "status": "planlandi" },
-        { "order": 24, "title": "Dün 40 ms, Bugün 40 Saniye: Kod Aynıysa Ne Değişti?", "status": "planlandi" },
-        { "order": 25, "title": "Hat On Kat Genişledi: Sayfa Ne Kadar Hızlanır?", "status": "planlandi" }
+        { "order": 22, "title": "Birincil Anahtarı GUID Yaptın: Eklemeler Neden Yavaşladı?", "status": "yayinda", "slug": "birincil-anahtari-guid-yaptin" },
+        { "order": 23, "title": "İndeks Var, Veritabanı Neden Tabloyu Baştan Sona Okuyor?", "status": "yayinda", "slug": "indeks-var-veritabani-neden-tabloyu-bastan-sona-okuyor" },
+        { "order": 24, "title": "Dün 40 ms, Bugün 40 Saniye: Kod Aynıysa Ne Değişti?", "status": "yayinda", "slug": "dun-40-ms-bugun-40-saniye" },
+        { "order": 25, "title": "Hat On Kat Genişledi: Sayfa Ne Kadar Hızlanır?", "status": "yayinda", "slug": "hat-on-kat-genisledi" }
       ]
     },
     {

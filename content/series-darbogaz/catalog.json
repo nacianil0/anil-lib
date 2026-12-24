@@ -403,6 +403,82 @@
       "path": "content/series-darbogaz/articles/yuk-ve-kuyruk/tek-tek-mi-yuzer-yuzer-mi.md",
       "relatedArticleIds": [],
       "classificationBatch": 7
+    },
+    {
+      "articleId": "article_e91d685b-44cf-4eda-8374-cdbcf3fafce1",
+      "title": "Birincil Anahtarı GUID Yaptın: Eklemeler Neden Yavaşladı?",
+      "slug": "birincil-anahtari-guid-yaptin",
+      "category": "disk-ve-mesafe",
+      "level": "intermediate",
+      "readingOrder": 22,
+      "summary": "Bir servis iki tabloya aynı boyda satırlar ekliyor. Birinin anahtarı artan sayı, ötekininki rastgele GUID; yalnız biri hafta hafta yavaşlıyor. Nedeni, sunucuya bağlanmadan, birkaç sayıyla kâğıt üstünde bulunabiliyor.",
+      "tags": [
+        "performans",
+        "sql-server",
+        "veritabani",
+        "guid"
+      ],
+      "contentHash": "sha256:e90806dd5644871b72b7467ba3de564fea795bdef77eb6a8cb774e749308e64c",
+      "path": "content/series-darbogaz/articles/disk-ve-mesafe/birincil-anahtari-guid-yaptin.md",
+      "relatedArticleIds": [],
+      "classificationBatch": 8
+    },
+    {
+      "articleId": "article_bf8cb75d-4f94-439d-8d0e-7d700f759400",
+      "title": "İndeks Var, Veritabanı Neden Tabloyu Baştan Sona Okuyor?",
+      "slug": "indeks-var-veritabani-neden-tabloyu-bastan-sona-okuyor",
+      "category": "disk-ve-mesafe",
+      "level": "intermediate",
+      "readingOrder": 23,
+      "summary": "Kampanya raporu için indeks ekledin; küçük kampanyada kullanılıyor, büyüğünde veritabanı tabloyu baştan sona okuyor. Kararın nerede döndüğünü sorguyu çalıştırmadan bulacak, aynı hesabı kendi tablonda sınayacaksın.",
+      "tags": [
+        "performans",
+        "veritabani",
+        "indeks",
+        "sorgu-plani"
+      ],
+      "contentHash": "sha256:3897929292013ee77a869f466f76ec651e4299926e22c475e902d2a0141251e0",
+      "path": "content/series-darbogaz/articles/disk-ve-mesafe/indeks-var-veritabani-neden-tabloyu-bastan-sona-okuyor.md",
+      "relatedArticleIds": [],
+      "classificationBatch": 8
+    },
+    {
+      "articleId": "article_6fb91bf1-b15c-4294-ace0-a8572e17fb51",
+      "title": "Dün 40 ms, Bugün 40 Saniye: Kod Aynıysa Ne Değişti?",
+      "slug": "dun-40-ms-bugun-40-saniye",
+      "category": "disk-ve-mesafe",
+      "level": "intermediate",
+      "readingOrder": 24,
+      "summary": "Aynı rapor bir müşteride 40 ms, ötekinde 40 saniye sürüyor; kod, indeks ve sunucu aynı. Elindeki birkaç sayıyla büyük raporun süresini kendin tahmin edecek, sonra tahminini kendi veritabanında sınayacaksın.",
+      "tags": [
+        "performans",
+        "veritabani",
+        "sql-server",
+        "kaba-hesap"
+      ],
+      "contentHash": "sha256:d89e9f22c6e6774f3b44be7fd4e6166986b2657017a5ad97b17d5740f7be5918",
+      "path": "content/series-darbogaz/articles/disk-ve-mesafe/dun-40-ms-bugun-40-saniye.md",
+      "relatedArticleIds": [],
+      "classificationBatch": 8
+    },
+    {
+      "articleId": "article_10f6382c-cf17-41e9-9eb1-1cd160f28ac0",
+      "title": "Hat On Kat Genişledi: Sayfa Ne Kadar Hızlanır?",
+      "slug": "hat-on-kat-genisledi",
+      "category": "disk-ve-mesafe",
+      "level": "intermediate",
+      "readingOrder": 25,
+      "summary": "Sunucu işini 3 ms'de bitiriyor, uzaktaki müşteri sayfayı 670 ms'de alıyor. Ağ ekibi hattı on kat genişletmeyi öneriyor. İmzadan önce, eldeki birkaç sayıyla yeni süreyi hesaplayabilir misin?",
+      "tags": [
+        "performans",
+        "ag",
+        "http",
+        "web-sayfasi"
+      ],
+      "contentHash": "sha256:4333e706107b26d81fd5688b74eeee9929647a4ef128179049256e40502fcc2a",
+      "path": "content/series-darbogaz/articles/disk-ve-mesafe/hat-on-kat-genisledi.md",
+      "relatedArticleIds": [],
+      "classificationBatch": 8
     }
   ]
 }
