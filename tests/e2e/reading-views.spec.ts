@@ -146,9 +146,12 @@ test.describe("another device's reading", () => {
       await page.waitForTimeout(500);
 
       const index = Math.floor(words.length * share);
+      // Read there a moment later: on a busy machine this reader's own last save may still be on
+      // its way, and the newer of the two would rightly win.
+      const later = new Date(Date.now() + 5000).toISOString();
       elsewhere = [
         {
-          ...reading(first!.articleId, share, new Date().toISOString()),
+          ...reading(first!.articleId, share, later),
           anchor: {
             exactText: words[index].slice(0, 200),
             prefixText: "",
