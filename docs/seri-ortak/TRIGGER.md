@@ -57,7 +57,7 @@ Hepsi deponun kökünde, Git Bash'te çalışır. Node 24 ve `corepack` gerekir.
 | Komut | Beklenen |
 |---|---|
 | `git fetch origin && git rev-parse main origin/main` | iki satır aynı |
-| `git status --porcelain --untracked-files=all` | boş |
+| `git status --porcelain --untracked-files=all` | boş; yeni oturumda OpenWolf kancası `.wolf/memory.md`'ye başlık yazdığı için yalnız o dosya görünebilir |
 | `corepack pnpm install --frozen-lockfile` | hatasız biter |
 | `node tools/series/ozet-durum.cjs \| tail -1` | `Sıradaki — AI: kalmadı · BOUN: kalmadı · GS: kalmadı · DB: kalmadı` |
 | `node tools/series/check-series-ozet.cjs --series=boun` | `Sorun yok.` (`ai`, `guvenlik` ve `darbogaz` için de) |
