@@ -33,24 +33,27 @@
 
   <text x="380" y="32" font-size="14" fill="var(--text)">B-ağacı: düğüm başına bir blok</text>
 
-  <line x1="555" y1="92" x2="429" y2="130" stroke="var(--border)" stroke-width="1.6" />
-  <line x1="555" y1="92" x2="547" y2="130" stroke="var(--border)" stroke-width="1.6" />
-  <line x1="555" y1="92" x2="665" y2="130" stroke="var(--border)" stroke-width="1.6" />
+  <line x1="555" y1="92" x2="426" y2="130" stroke="var(--border)" stroke-width="1.6" />
+  <line x1="555" y1="92" x2="536" y2="130" stroke="var(--border)" stroke-width="1.6" />
+  <line x1="555" y1="92" x2="664" y2="130" stroke="var(--border)" stroke-width="1.6" />
 
-  <rect x="470" y="60" width="170" height="32" rx="5" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="1.6" />
-  <text x="555" y="81" font-size="13" text-anchor="middle" fill="var(--text)">anahtar 1 … anahtar 99</text>
+  <rect x="460" y="60" width="190" height="32" rx="5" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="1.6" />
+  <text x="555" y="81" font-size="13" text-anchor="middle" fill="var(--text)">99 anahtar, 100 aralık</text>
 
-  <rect x="384" y="130" width="90" height="30" rx="5" fill="var(--surface)" stroke="var(--border)" stroke-width="1.4" />
-  <rect x="502" y="130" width="90" height="30" rx="5" fill="var(--surface)" stroke="var(--border)" stroke-width="1.4" />
-  <rect x="620" y="130" width="90" height="30" rx="5" fill="var(--surface)" stroke="var(--border)" stroke-width="1.4" />
-  <text x="429" y="150" font-size="13" text-anchor="middle" fill="var(--text)">99 anahtar</text>
-  <text x="547" y="150" font-size="13" text-anchor="middle" fill="var(--text)">99 anahtar</text>
-  <text x="665" y="150" font-size="13" text-anchor="middle" fill="var(--text)">99 anahtar</text>
-  <text x="547" y="186" font-size="13" text-anchor="middle" fill="var(--text-faint)">. . .</text>
+  <rect x="384" y="130" width="84" height="30" rx="5" fill="var(--surface)" stroke="var(--border)" stroke-width="1.4" />
+  <text x="426" y="150" font-size="13" text-anchor="middle" fill="var(--text)">1. çocuk</text>
+  <text x="426" y="182" font-size="13" text-anchor="middle" fill="var(--text-muted)">k₁’den küçük</text>
+  <rect x="494" y="130" width="84" height="30" rx="5" fill="var(--surface)" stroke="var(--border)" stroke-width="1.4" />
+  <text x="536" y="150" font-size="13" text-anchor="middle" fill="var(--text)">2. çocuk</text>
+  <text x="536" y="182" font-size="13" text-anchor="middle" fill="var(--text-muted)">k₁ ile k₂ arası</text>
+  <rect x="622" y="130" width="84" height="30" rx="5" fill="var(--surface)" stroke="var(--border)" stroke-width="1.4" />
+  <text x="664" y="150" font-size="13" text-anchor="middle" fill="var(--text)">100. çocuk</text>
+  <text x="664" y="182" font-size="13" text-anchor="middle" fill="var(--text-muted)">k₉₉’dan büyük</text>
+  <text x="600" y="150" font-size="13" text-anchor="middle" fill="var(--text-faint)">. . .</text>
 
-  <text x="380" y="272" font-size="13" fill="var(--text)">her düğüm bir bloğa tam oturur</text>
-  <text x="380" y="294" font-size="13" fill="var(--text-muted)">arama alanı her adımda yüze bölünür</text>
-  <text x="380" y="322" font-size="13" fill="var(--text)">10⁹ anahtar: 5 seviye, 5 blok</text>
+  <text x="380" y="272" font-size="13" fill="var(--text)">her düğüm bir blokta durur</text>
+  <text x="380" y="294" font-size="13" fill="var(--text-muted)">okunan her blok alanı yüze böler</text>
+  <text x="380" y="322" font-size="13" fill="var(--text)">10⁹ anahtar: en çok 5 seviye, 5 blok</text>
 
-  <text x="30" y="356" font-size="13" fill="var(--text-muted)">log₁₀₀(10⁹) = 4,5 — taban değişimi otuz okumayı beşe indirir</text>
+  <text x="30" y="356" font-size="13" fill="var(--text-muted)">log₁₀₀(10⁹) = 4,5; dallanma 2’den 100’e çıkınca 30 okuma 5’e iner</text>
 </svg>

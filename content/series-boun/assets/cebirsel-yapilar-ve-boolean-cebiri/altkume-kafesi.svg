@@ -25,7 +25,7 @@
   <text x="110" y="164" font-size="13" text-anchor="middle" fill="var(--text)">{a, b}</text>
   <ellipse cx="220" cy="159" rx="38" ry="18" fill="var(--surface-muted)" stroke="var(--border)" stroke-width="1.4" />
   <text x="220" y="164" font-size="13" text-anchor="middle" fill="var(--text)">{a, c}</text>
-  <ellipse cx="330" cy="159" rx="38" ry="18" fill="var(--surface-muted)" stroke="var(--border)" stroke-width="1.4" />
+  <ellipse cx="330" cy="159" rx="38" ry="18" fill="var(--surface-muted)" stroke="var(--text)" stroke-width="1.6" stroke-dasharray="5 3" />
   <text x="330" y="164" font-size="13" text-anchor="middle" fill="var(--text)">{b, c}</text>
 
   <ellipse cx="110" cy="249" rx="34" ry="18" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.6" />
@@ -47,11 +47,11 @@
   <text x="567" y="166" font-size="13" text-anchor="middle" fill="var(--text)">üst sınır = birleşim</text>
   <text x="567" y="188" font-size="13" text-anchor="middle" fill="var(--text)">alt sınır = kesişim</text>
 
-  <text x="440" y="240" font-size="13" fill="var(--text)">Tümleyen çifti: {a} ve {b, c}</text>
+  <text x="440" y="240" font-size="13" fill="var(--text)">Kesik çizgili: {a}'nın tümleyeni</text>
   <text x="440" y="262" font-size="13" fill="var(--text-muted)">üst sınırları en üstteki eleman,</text>
   <text x="440" y="284" font-size="13" fill="var(--text-muted)">alt sınırları en alttaki eleman.</text>
   <text x="440" y="316" font-size="13" fill="var(--text-muted)">Dağılmalı ve her eleman tümleyen</text>
   <text x="440" y="338" font-size="13" fill="var(--text-muted)">bulduğu için Boolean cebiridir.</text>
 
-  <text x="360" y="378" font-size="13" text-anchor="middle" fill="var(--text-muted)">Hasse diyagramı yalnızca örtme kenarlarını çizer; yansımalı ve geçişli kenarlar tanımdan bilinir</text>
+  <text x="360" y="378" font-size="13" text-anchor="middle" fill="var(--text-muted)">Hasse diyagramı yalnız hemen üstteki elemana giden kenarları çizer; gerisi tanımdan bilinir</text>
 </svg>

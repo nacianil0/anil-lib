@@ -54,7 +54,7 @@
       "category": "discrete-math",
       "level": "intermediate",
       "readingOrder": 3,
-      "summary": "İspatın anatomisini kurar; doğrudan, karşıt tersiyle ve çelişkiyle ispatı çalışılmış örneklerle yürütür, karşı örnek disiplinini ve sık yapılan ispat hatalarını mülakatta savunulabilir bir strateji seçimine bağlar.",
+      "summary": "n² çiftse n de çift midir? Aynı iddiaya doğrudan, karşıt tersinden, durumlara bölerek ya da çelişkiyle yaklaşmanın ne zaman işe yaradığını, çözülmüş örnekler ve bozulan ispatlar üzerinden gösterir.",
       "tags": [
         "ispat",
         "dogrudan-ispat",
@@ -62,10 +62,12 @@
         "karsi-ornek",
         "kok-iki"
       ],
-      "contentHash": "sha256:a388af90fd0d5ef741bda25813dd64362261370183ca4e0b0d962ea83f6116e3",
+      "contentHash": "sha256:bf076b9c0a1eca7706b55d3830dcff1fbacd1878536c709cba5256c0b2915bc6",
       "path": "content/series-boun/articles/discrete-math/ispat-teknikleri-dogrudan-celiskiyle-karsi-ornekle.md",
       "relatedArticleIds": [],
-      "classificationBatch": 0
+      "classificationBatch": 0,
+      "revisedAt": "2026-12-24",
+      "revisionNote": "Düzeldi: durumlar örtüşebilir; kesrin sadeliği varsayım değildir; n² çiftse n çift iddiasının doğrudan ispatı da vardır; sonsuz sayıda durum için tümevarım şart değildir."
     },
     {
       "articleId": "article_83074b17-3164-47fc-9bac-0073f002be24",
@@ -74,7 +76,7 @@
       "category": "discrete-math",
       "level": "intermediate",
       "readingOrder": 4,
-      "summary": "Sonsuz aileler hakkındaki iddiaların aracını kurar: zayıf ve güçlü tümevarım, iyi sıralama ilkesi ve bunların özyinelemeli tanımlarla ilişkisi; çalışılmış ispatlar, klasik bir hatalı tümevarım ve özyinelemeli algoritmaların doğruluk savunmasıyla.",
+      "summary": "Sonsuz sayıda durumdan söz eden bir iddia sonlu bir argümanla nasıl ispatlanır? Yazı tümevarımı, güçlü biçimini ve iyi sıralama ilkesini küçük örneklerle kurar, sonra aynı düşünceyle kendini çağıran bir fonksiyonun doğruluğunu ispatlar.",
       "tags": [
         "tumevarim",
         "guclu-tumevarim",
@@ -82,10 +84,12 @@
         "ozyineleme",
         "yapisal-tumevarim"
       ],
-      "contentHash": "sha256:eebb9ab188c89aecb12d85a5d110dff29f489afecd87a5ab6f0e3d1dea2a5d6a",
+      "contentHash": "sha256:28da8b4f1d4f4da1f62ff5916ccc3f35ea3c6cc037ba96d966ac70842b7d9b17",
       "path": "content/series-boun/articles/discrete-math/tumevarim-ve-ozyineleme-ayni-fikrin-iki-yuzu.md",
       "relatedArticleIds": [],
-      "classificationBatch": 1
+      "classificationBatch": 1,
+      "revisedAt": "2026-12-24",
+      "revisionNote": "Güçlü tümevarımın ne zaman gerektiği, kopuk halkanın nerede aranacağı ve özyinelemenin ne zaman durduğu düzeltildi; bir fonksiyonun doğruluk ispatı eklendi."
     },
     {
       "articleId": "article_e191a849-82e5-42ea-9ea6-9d15a88398fe",
@@ -94,7 +98,7 @@
       "category": "discrete-math",
       "level": "intermediate",
       "readingOrder": 5,
-      "summary": "Mülakatın nesne dilini kurar: küme eşitliğinin çift kapsama ile ispatı, birebir ve örten fonksiyonların ispat kalıpları, bağıntı özellikleri, denklik bağıntısı ile parçalanış ilişkisi, kısmi sıralar ve sayılabilirliğin hesaplanabilirlikle bağı.",
+      "summary": "Aynı formül bir yerde geri çevrilir, başka bir yerde çevrilmez. Küme, fonksiyon ve bağıntı tanımlarındaki koşulları tek tek bozarak bir eşlemenin ne zaman geri döndüğünü, bir ilişkinin nesneleri ne zaman sınıflara ayırdığını, ne zaman sıraya dizdiğini araştırır.",
       "tags": [
         "kume",
         "fonksiyon",
@@ -103,12 +107,12 @@
         "denklik-baginti",
         "kismi-sira"
       ],
-      "contentHash": "sha256:314b126768dd8d0d53d9c47b6c46eb5b276888085244f8cdbe3bcdc56bed3287",
+      "contentHash": "sha256:b895fcf7fe4032e58e63269919d71e069238d3a6cba529c65f78a2333d5b40a8",
       "path": "content/series-boun/articles/discrete-math/kumeler-fonksiyonlar-ve-bagintilar.md",
       "relatedArticleIds": [],
       "classificationBatch": 1,
-      "revisedAt": "2026-10-26",
-      "revisionNote": "Sayılabilirlik tanımı sonlu kümeleri de kapsayacak biçimde düzeltildi; derleme bağımlılığının kesin kısmi sıra olduğu eklendi."
+      "revisedAt": "2026-12-24",
+      "revisionNote": "Doğrudan bağımlılık listesi tek başına kısmi sıra değildir; zincirle ulaşılanlar da sayılmalı. Boş bağıntı üç denklik koşulundan yalnız yansımalılığın gerekli olduğunu gösterir."
     },
     {
       "articleId": "article_c9cea4e9-3a25-4cc5-a6a0-4c830ee5fc7c",
@@ -117,7 +121,7 @@
       "category": "discrete-math",
       "level": "intermediate",
       "readingOrder": 6,
-      "summary": "Algoritma analizinin altındaki sayma refleksini kurar: çarpma ve toplama kuralları, eşleyerek sayma, içerme-dışarma, permütasyon ve kombinasyon, binom katsayıları ve Pascal özdeşliği, güvercin yuvası ilkesinin hash çakışması ile sıkıştırma sınırlarına uygulanması.",
+      "summary": "Tek tek yazamayacağın kadar çok şeyi nasıl sayarsın ve doğru saydığını nasıl gösterirsin? Çarpma, toplama, bölme ve eşlemenin hangi koşulda geçtiğini, güvercin yuvası ilkesinin neyi zorunlu kıldığını, neyi kılmadığını örneklerle kurar.",
       "tags": [
         "sayma",
         "permutasyon",
@@ -125,10 +129,12 @@
         "binom-katsayisi",
         "guvercin-yuvasi"
       ],
-      "contentHash": "sha256:2de8d0ed7aafb1e9b367f57953002854f8717c1731f574fb89d90e1607714421",
+      "contentHash": "sha256:eeebe8f4bc60a8d6fdabc1859c6de558b539968f9aaf0179a4b96d50a08ebc9d",
       "path": "content/series-boun/articles/discrete-math/sayma-kombinatorigin-temel-araclari.md",
       "relatedArticleIds": [],
-      "classificationBatch": 1
+      "classificationBatch": 1,
+      "revisedAt": "2026-12-24",
+      "revisionNote": "Çarpma kuralının koşulu düzeldi: adımların bağımsız olması gerekmez, seçenek sayısı sabit kalmalı. Aynı doğum günü 366 değil 367 kişide kesin; az anahtarlı hash tablosunda çakışma kesin değil."
     },
     {
       "articleId": "article_13f4a74b-8d5b-4363-a38d-2db536b3cd53",
@@ -137,7 +143,7 @@
       "category": "discrete-math",
       "level": "intermediate",
       "readingOrder": 7,
-      "summary": "Bilgisayar mühendisliğinin en çok kullandığı yapıyı kurar: düğüm, kenar ve derece tanımları, el sıkışma lemmasının sayma refleksiyle ispatı ve tek dereceli düğüm sonucu, yürüyüş/yol/döngü/bağlılık dili, ağaçların yaprak silerek tümevarımla kurulan üç denk karakterizasyonu ve kapsayan ağaç.",
+      "summary": "Dört bilgisayarı birbirine bağlamak için en az kaç kablo gerekir? Grafın temel tanımlarını kurar, ilk teoremleri uçları sayarak ve grafı küçülterek ispatlar, elindeki grafın ağaç olduğunu hangi yollarla gösterebileceğini açıklar.",
       "tags": [
         "graf",
         "agac",
@@ -145,10 +151,12 @@
         "el-sikisma-lemmasi",
         "kapsayan-agac"
       ],
-      "contentHash": "sha256:73e87f5fa09cf674f930165c66e3c6f50f7c7656f566796a41b200d3a3cbbe55",
+      "contentHash": "sha256:1ada316dc87e4a1f4a6d0265479fd788e4c2e7ae61caf5f43a223b2d99d45623",
       "path": "content/series-boun/articles/discrete-math/graflar-ve-agaclar-tanimlar-ve-ilk-ispatlar.md",
       "relatedArticleIds": [],
-      "classificationBatch": 2
+      "classificationBatch": 2,
+      "revisedAt": "2026-12-24",
+      "revisionNote": "Kenar saymanın ya da her düğüme bir yol bulmanın ağaç olduğunu göstermeye yettiği izlenimi düzeltildi; ikisinin de yanıldığı örnekler eklendi. Birbirini bekleyen iki iş de döngü sayılır."
     },
     {
       "articleId": "article_af059184-faf5-4f7e-a38f-72e361d05f4a",
@@ -157,7 +165,7 @@
       "category": "discrete-math",
       "level": "intermediate",
       "readingOrder": 8,
-      "summary": "Faz A'yı kapatan soyutlama katmanı: ikili işlem, kapalılık, birleşme, birim ve ters; yarıgrup, monoid ve grup merdiveni ile birleşmenin paralel indirgemeye bakan yüzü; kısmi sıradan kafese, kafesten Boolean cebirine geçiş ve mantık, küme cebiri ile devre tasarımının aynı kural setini paylaştığının gösterimi.",
+      "summary": "Bir işlemin hangi kurallara uyduğunu bilmek sana onunla ne yapma izni verir? Uzun bir hesabı bölmekten kayıp bir veri bloğunu geri bulmaya, bir mantık ifadesini kısaltmaya kadar her iznin hangi kuraldan geldiğini ve nerede kalktığını gösterir.",
       "tags": [
         "cebirsel-yapilar",
         "grup",
@@ -165,10 +173,12 @@
         "kafes",
         "boolean-cebiri"
       ],
-      "contentHash": "sha256:c4f606acec28bc9e32a0a78f4d5e9cd54863437a1a676a66cc11cf37df6cc4a8",
+      "contentHash": "sha256:765583b7719438c8511e70fc7c737ec3b4b3c0132cd48a43efb3faee4c56200f",
       "path": "content/series-boun/articles/discrete-math/cebirsel-yapilar-ve-boolean-cebiri.md",
       "relatedArticleIds": [],
-      "classificationBatch": 2
+      "classificationBatch": 2,
+      "revisedAt": "2026-12-24",
+      "revisionNote": "Birleşmeli olmayan işlemin paralel hesaplanamayacağı, üç Boolean sisteminin izomorf olduğu ve eşliğin yedek sayıldığı yanlışlar düzeltildi."
     },
     {
       "articleId": "article_bf7d6b36-de5b-4525-8028-4b3a1253cee7",
@@ -177,7 +187,7 @@
       "category": "data-structures",
       "level": "intermediate",
       "readingOrder": 9,
-      "summary": "Faz B'yi açan maliyet dili: RAM modeli ve neden makineden bağımsız ölçüye ihtiyaç duyulduğu, adım sayma pratiği, büyüme sınıflarının somut sayılarla karşılaştırılması, Big-O gösteriminin sezgisel anlamı ve sınırları, en kötü ile ortalama durum ayrımı ve sık yapılan karmaşıklık hataları.",
+      "summary": "Bir çözümün pahalı olup olmadığını, hangi bilgisayarda çalışacağını bilmeden ve süre tutmadan nasıl söylersin? Yazı adım saymayı, büyüme sınıflarını karşılaştırmayı ve Big-O'nun neyi söyleyip neyi dışarıda bıraktığını gösteriyor.",
       "tags": [
         "karmasiklik",
         "big-o",
@@ -185,10 +195,12 @@
         "buyume-siniflari",
         "en-kotu-durum"
       ],
-      "contentHash": "sha256:bdbb34c8a67e43d534f97c0f36c4260647cea45428f9faf67a0dd27284558a9d",
+      "contentHash": "sha256:f5b8e183f4c5cfd64a2c8bc91e723b2e479fa61cddcde1a82ae471a9021f702c",
       "path": "content/series-boun/articles/data-structures/karmasiklik-big-o-ile-dusunmeye-baslamak.md",
       "relatedArticleIds": [],
-      "classificationBatch": 2
+      "classificationBatch": 2,
+      "revisedAt": "2026-12-24",
+      "revisionNote": "Sabit çarpanları atan RAM modeli değil, Big-O gösterimidir. Diskin bellekten kaç kat yavaş olduğu da düzeltildi: dönen diskte yaklaşık yüz bin, SSD'de birkaç yüz kat."
     },
     {
       "articleId": "article_8f8aabe8-a41a-4f75-b02f-62c8ae0ebf0c",
@@ -197,7 +209,7 @@
       "category": "data-structures",
       "level": "intermediate",
       "readingOrder": 10,
-      "summary": "Faz B'nin ilk somut yapıları: arayüz ile temsil ayrımı, dizinin bitişik bellek düzeni ve indis aritmetiği, bağlı listenin işaretçi maliyeti, dinamik dizi büyütmesiyle amortize maliyetin kurulması ve ortalama durumdan ayrılması, yığın ile kuyruğun arayüz olarak tanımlanması ve dört yapının işlem başına maliyet tablosu.",
+      "summary": "Aynı işi dizi de bağlı liste de görür, ama farklı fiyata. Yazı bu fiyatın bellekteki düzenden nasıl çıktığını, dolunca büyüyen bir dizinin sona eklemeyi neden ucuz tuttuğunu ve yığın ile kuyruğun hangi düzenin üstüne kurulduğunu gösterir.",
       "tags": [
         "dizi",
         "bagli-liste",
@@ -205,12 +217,12 @@
         "kuyruk",
         "amortize-maliyet"
       ],
-      "contentHash": "sha256:6a9adc7411979edb93ed10c6fe35e9482c67a5b69a75812e1017eb47804e8f53",
+      "contentHash": "sha256:bb087f2ff9c9e1bc6a79d62411c1119f7f343df6d5771379fc1a7657e8806ff5",
       "path": "content/series-boun/articles/data-structures/diziler-bagli-listeler-yigin-ve-kuyruk.md",
       "relatedArticleIds": [],
       "classificationBatch": 3,
-      "revisedAt": "2026-10-26",
-      "revisionNote": "Omurgadaki silme iddiası düzeltildi: tek yönlü listede düğümü sabit zamanda silmek önceki düğümü ya da çift yönlü listeyi ister. Küçültme sınırı izlemeyle gösterildi."
+      "revisedAt": "2026-12-24",
+      "revisionNote": "Amortize maliyetin tanımı düzeldi: söz, boş yapıdan başlayan işlemlerin toplamı içindir. Yığın ve kuyruğu ucuzlatan dar arayüz değil, bellek düzenidir. Sabit silme için düğüm elde olmalıdır."
     },
     {
       "articleId": "article_8b402a30-5d8c-43c1-8b85-c61950e09a28",
@@ -219,7 +231,7 @@
       "category": "data-structures",
       "level": "intermediate",
       "readingOrder": 11,
-      "summary": "Köklü ikili ağacın dili (derinlik, yükseklik, sıralı dolaşma), ikili arama ağacının değişmezinin formal tanımı ve yerel denetimin neden yetmediği, arama ile eklemenin ve üç durumlu silmenin yükseklikle ilişkisi, yüksekliğin alt ve üst sınırlarının ispatı ve dengesizliğin somut bedeli.",
+      "summary": "Sıralı dizinin hızlı aramasıyla bağlı listenin ucuz eklemesi tek bir yapıda birleşebilir mi? İkili arama ağacını koşulundan başlayarak kurar, işlemlerin bedelini neyin belirlediğini ispatlarla ve aynı anahtarlardan çıkan iki farklı ağaçla gösterir.",
       "tags": [
         "ikili-agac",
         "ikili-arama-agaci",
@@ -227,10 +239,12 @@
         "yukseklik",
         "sirali-dolasma"
       ],
-      "contentHash": "sha256:f1db3cb11d479d9b1e8627acb28725070cfeda35bc32444bd6aac3f911e1bf49",
+      "contentHash": "sha256:bfa0e206ac288c2dbf7a5ad1577a69d45e79a0da68954c89aa94e30e8d31c689",
       "path": "content/series-boun/articles/data-structures/agaclar-ve-ikili-arama-agaclari.md",
       "relatedArticleIds": [],
-      "classificationBatch": 3
+      "classificationBatch": 3,
+      "revisedAt": "2026-12-24",
+      "revisionNote": "Yüksekliğin üst sınırı yok diyorduk; var: n − 1. Ardıl da her zaman sağ alt ağaçta değildir: sağ çocuğu olmayan düğümün ardılı, varsa bir atasıdır."
     },
     {
       "articleId": "article_ea3f03f4-8752-402b-8880-e9e6582737d0",
@@ -239,7 +253,7 @@
       "category": "data-structures",
       "level": "advanced",
       "readingOrder": 12,
-      "summary": "Yüksekliği garanti altına alan mekanizmalar: sıralı dolaşmayı koruyan dönüşler, AVL'nin yükseklik dengesi ve logaritmik yükseklik ispatı, kırmızı-siyah ile 2-3 ağaçlarının aynı fikri kurma biçimi ve RAM modelinin bilinçli olarak terk edildiği yer — blok tabanlı dış bellek modeli ve B-ağacı.",
+      "summary": "Anahtarlar hangi sırayla gelirse gelsin bir arama ağacı nasıl kısa kalır? Yazı, dönüş ve AVL dengesiyle bu garantiyi kurup ispatlar; sonra veri diske taşınınca neden başka bir ağaca, B-ağacına geçildiğini gösterir.",
       "tags": [
         "dengeli-agac",
         "avl",
@@ -247,12 +261,12 @@
         "kirmizi-siyah-agac",
         "b-agaci"
       ],
-      "contentHash": "sha256:8b97e65934c97d8b16bfcb21a2a7c79e65938907353fa33d6b5e8912d540c5c6",
+      "contentHash": "sha256:832369fbdb9250f1f025345041aab7b9f8489955db2fb1b6e281ace07ce0b6a6",
       "path": "content/series-boun/articles/data-structures/dengeli-arama-avlden-b-agacina.md",
       "relatedArticleIds": [],
       "classificationBatch": 3,
-      "revisedAt": "2026-09-25",
-      "revisionNote": "AVL onarımına 3, 1, 2 eklemeli çift dönüş örneği ve yeni bir şema eklendi; eklemede tek onarımın yettiği, silmede köke kadar sürebildiği açıklandı."
+      "revisedAt": "2026-12-24",
+      "revisionNote": "B-ağacında beş okumanın hangi düğüm doluluğunda garanti olduğu düzeltildi. Kırmızı-siyah ağacın kuralları yazıldı; AVL ile farkı artık silmedeki dönüş sayısı ve anahtarların geliş sırası."
     },
     {
       "articleId": "article_83b44d0c-556d-42ed-8dd4-3bafbefa52a3",

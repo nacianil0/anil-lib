@@ -1,20 +1,40 @@
-<svg viewBox="0 0 720 348" xmlns="http://www.w3.org/2000/svg">
-  <text x="90" y="44" font-size="13" fill="var(--text-muted)">adım sayısı (biçim şematiktir; eksenler ölçekli değildir)</text>
+<svg viewBox="0 0 560 336" xmlns="http://www.w3.org/2000/svg">
+  <text x="16" y="26" font-size="16" fill="var(--text)">Bir saniyede bitirilebilen en büyük n</text>
+  <circle cx="22" cy="50" r="6" fill="var(--cool)" />
+  <text x="36" y="55" font-size="15" fill="var(--text-muted)">saniyede 10⁹ adım</text>
+  <circle cx="216" cy="50" r="6" fill="var(--accent)" />
+  <text x="230" y="55" font-size="15" fill="var(--text-muted)">bin kat hızlı makine</text>
 
-  <line x1="90" y1="310" x2="640" y2="310" stroke="var(--border)" stroke-width="1.4" />
-  <line x1="90" y1="310" x2="90" y2="56" stroke="var(--border)" stroke-width="1.4" />
+  <line x1="100" y1="76" x2="100" y2="286" stroke="var(--border)" stroke-width="1" />
+  <line x1="214" y1="76" x2="214" y2="286" stroke="var(--border)" stroke-width="1" />
+  <line x1="328" y1="76" x2="328" y2="286" stroke="var(--border)" stroke-width="1" />
+  <line x1="442" y1="76" x2="442" y2="286" stroke="var(--border)" stroke-width="1" />
+  <line x1="100" y1="286" x2="540" y2="286" stroke="var(--border)" stroke-width="1.4" />
+  <text x="100" y="306" font-size="15" text-anchor="middle" fill="var(--text-muted)">1</text>
+  <text x="214" y="306" font-size="15" text-anchor="middle" fill="var(--text-muted)">bin</text>
+  <text x="328" y="306" font-size="15" text-anchor="middle" fill="var(--text-muted)">milyon</text>
+  <text x="442" y="306" font-size="15" text-anchor="middle" fill="var(--text-muted)">milyar</text>
+  <text x="540" y="328" font-size="15" text-anchor="end" fill="var(--text-muted)">n (her çizgide bin katına çıkar)</text>
 
-  <path d="M 115.5 310 L 141 304 L 192 298 L 294 292 L 498 286 L 600 284" fill="none" stroke="var(--text-faint)" stroke-width="2" />
-  <path d="M 90 310 L 600 190" fill="none" stroke="var(--text-muted)" stroke-width="2" />
-  <path d="M 115.5 310 L 141 298 L 192 262 L 243 217 L 294 166 L 345 111 L 381 70" fill="none" stroke="var(--text)" stroke-width="2" />
-  <path d="M 90 310 L 141 286 L 192 214 L 217.5 160 L 243 94 L 251 70" fill="none" stroke="var(--cool)" stroke-width="2.2" />
-  <path d="M 90 304 L 115.5 298 L 141 286 L 166.5 262 L 192 214 L 217.5 118 L 226 70" fill="none" stroke="var(--accent)" stroke-width="2.4" />
+  <text x="16" y="121" font-size="16" fill="var(--text)">n log₂n</text>
+  <line x1="388.7" y1="116" x2="497.4" y2="116" stroke="var(--text-muted)" stroke-width="2" />
+  <circle cx="388.7" cy="116" r="6" fill="var(--cool)" />
+  <circle cx="497.4" cy="116" r="6" fill="var(--accent)" />
+  <text x="443" y="100" font-size="15" text-anchor="middle" fill="var(--text)">39,6 milyon → 28,8 milyar</text>
 
-  <text x="222" y="60" font-size="14" text-anchor="middle" fill="var(--accent)">2ⁿ</text>
-  <text x="262" y="60" font-size="14" text-anchor="middle" fill="var(--cool)">n²</text>
-  <text x="390" y="60" font-size="14" fill="var(--text)">n log n</text>
-  <text x="610" y="194" font-size="14" fill="var(--text-muted)">n</text>
-  <text x="610" y="288" font-size="14" fill="var(--text-muted)">log n</text>
+  <text x="16" y="171" font-size="16" fill="var(--text)">n²</text>
+  <line x1="271" y1="166" x2="328" y2="166" stroke="var(--text-muted)" stroke-width="2" />
+  <circle cx="271" cy="166" r="6" fill="var(--cool)" />
+  <circle cx="328" cy="166" r="6" fill="var(--accent)" />
+  <text x="299.5" y="150" font-size="15" text-anchor="middle" fill="var(--text)">31.622 → 1.000.000</text>
 
-  <text x="365" y="336" font-size="13" text-anchor="middle" fill="var(--text-muted)">girdi boyutu n</text>
+  <text x="16" y="217" font-size="16" fill="var(--text)">2ⁿ</text>
+  <circle cx="155.6" cy="212" r="6" fill="var(--cool)" />
+  <circle cx="160.5" cy="212" r="6" fill="var(--accent)" />
+  <text x="222" y="217" font-size="15" fill="var(--text)">29 → 39</text>
+
+  <text x="16" y="259" font-size="16" fill="var(--text)">n!</text>
+  <circle cx="141" cy="254" r="6" fill="var(--cool)" />
+  <circle cx="143.6" cy="254" r="6" fill="var(--accent)" />
+  <text x="222" y="259" font-size="15" fill="var(--text)">12 → 14</text>
 </svg>

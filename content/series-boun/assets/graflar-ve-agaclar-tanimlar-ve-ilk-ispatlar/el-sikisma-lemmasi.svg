@@ -3,32 +3,32 @@
 
   <text x="170" y="30" font-size="15" text-anchor="middle" fill="var(--text)">6 kenarlı bir graf</text>
 
-  <line x1="150" y1="86" x2="80" y2="166" stroke="var(--border)" stroke-width="1.6" />
-  <line x1="150" y1="86" x2="240" y2="166" stroke="var(--border)" stroke-width="1.6" />
-  <line x1="150" y1="86" x2="100" y2="256" stroke="var(--border)" stroke-width="1.6" />
-  <line x1="80" y1="166" x2="240" y2="166" stroke="var(--border)" stroke-width="1.6" />
-  <line x1="240" y1="166" x2="220" y2="256" stroke="var(--border)" stroke-width="1.6" />
-  <line x1="100" y1="256" x2="220" y2="256" stroke="var(--border)" stroke-width="1.6" />
+  <line x1="170" y1="92" x2="256" y2="154" stroke="var(--text-muted)" stroke-width="1.8" />
+  <line x1="256" y1="154" x2="223" y2="255" stroke="var(--text-muted)" stroke-width="1.8" />
+  <line x1="223" y1="255" x2="117" y2="255" stroke="var(--text-muted)" stroke-width="1.8" />
+  <line x1="84" y1="154" x2="117" y2="255" stroke="var(--text-muted)" stroke-width="1.8" />
+  <line x1="170" y1="92" x2="84" y2="154" stroke="var(--text-muted)" stroke-width="1.8" />
+  <line x1="170" y1="92" x2="223" y2="255" stroke="var(--text-muted)" stroke-width="1.8" />
 
-  <circle cx="150" cy="86" r="18" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.6" />
-  <text x="150" y="91" font-size="14" text-anchor="middle" fill="var(--text)">a</text>
-  <text x="150" y="56" font-size="13" text-anchor="middle" fill="var(--text-muted)">derece 3</text>
+  <circle cx="170" cy="92" r="18" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.6" />
+  <text x="170" y="97" font-size="14" text-anchor="middle" fill="var(--text)">a</text>
+  <text x="170" y="62" font-size="13" text-anchor="middle" fill="var(--text-muted)">derece 3</text>
 
-  <circle cx="80" cy="166" r="18" fill="var(--surface-muted)" stroke="var(--border)" stroke-width="1.6" />
-  <text x="80" y="171" font-size="14" text-anchor="middle" fill="var(--text)">b</text>
-  <text x="42" y="146" font-size="13" text-anchor="middle" fill="var(--text-muted)">der. 2</text>
+  <circle cx="256" cy="154" r="18" fill="var(--surface-muted)" stroke="var(--text-muted)" stroke-width="1.6" />
+  <text x="256" y="159" font-size="14" text-anchor="middle" fill="var(--text)">b</text>
+  <text x="281" y="159" font-size="13" text-anchor="start" fill="var(--text-muted)">derece 2</text>
 
-  <circle cx="240" cy="166" r="18" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.6" />
-  <text x="240" y="171" font-size="14" text-anchor="middle" fill="var(--text)">c</text>
-  <text x="288" y="146" font-size="13" text-anchor="middle" fill="var(--text-muted)">der. 3</text>
+  <circle cx="223" cy="255" r="18" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.6" />
+  <text x="223" y="260" font-size="14" text-anchor="middle" fill="var(--text)">c</text>
+  <text x="223" y="292" font-size="13" text-anchor="middle" fill="var(--text-muted)">derece 3</text>
 
-  <circle cx="100" cy="256" r="18" fill="var(--surface-muted)" stroke="var(--border)" stroke-width="1.6" />
-  <text x="100" y="261" font-size="14" text-anchor="middle" fill="var(--text)">d</text>
-  <text x="58" y="292" font-size="13" text-anchor="middle" fill="var(--text-muted)">der. 2</text>
+  <circle cx="84" cy="154" r="18" fill="var(--surface-muted)" stroke="var(--text-muted)" stroke-width="1.6" />
+  <text x="84" y="159" font-size="14" text-anchor="middle" fill="var(--text)">d</text>
+  <text x="59" y="159" font-size="13" text-anchor="end" fill="var(--text-muted)">derece 2</text>
 
-  <circle cx="220" cy="256" r="18" fill="var(--surface-muted)" stroke="var(--border)" stroke-width="1.6" />
-  <text x="220" y="261" font-size="14" text-anchor="middle" fill="var(--text)">e</text>
-  <text x="264" y="292" font-size="13" text-anchor="middle" fill="var(--text-muted)">der. 2</text>
+  <circle cx="117" cy="255" r="18" fill="var(--surface-muted)" stroke="var(--text-muted)" stroke-width="1.6" />
+  <text x="117" y="260" font-size="14" text-anchor="middle" fill="var(--text)">e</text>
+  <text x="117" y="292" font-size="13" text-anchor="middle" fill="var(--text-muted)">derece 2</text>
 
   <text x="170" y="330" font-size="13" text-anchor="middle" fill="var(--text-muted)">Renkli düğümlerin derecesi tektir</text>
 
