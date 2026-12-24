@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 446" role="img" aria-label="Solda gelistirici-a'nın klonu, sağda uzak depo, aralarında kesikli sınır. Önce, reddedilen push'tan sonra: klonda 595fce9 e-imza ve üstünde vurgulu a69be99 şablon v3; main a69be99'da, kesikli origin/main 595fce9'da. Kesikli push main oku sınırdan önce çarpıyla bitiyor: ret, push-yok. Uzak depoda main 595fce9'da. Sonra, aynı commit kendi dalında: klonda main 595fce9'da; a69be99'u fatura/sablon-v3 ve kesikli origin/fatura/sablon-v3 gösteriyor. push dal oku uzak depoya varıyor: kabul. Orada main 595fce9'da kaldı, fatura/sablon-v3 a69be99'da.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 446" role="img" aria-label="Solda gelistirici-a'nın klonu, sağda uzak depo, aralarında kesikli sınır. Önce, reddedilen push'tan sonra: klonda 595fce9 e-imza ve üstünde vurgulu a69be99 şablon v3; main a69be99'da, kesikli origin/main 595fce9'da. Kesikli push main oku sınırı geçiyor ve uzak depodaki main'in önünde çarpıyla bitiyor: ret, push-yok. Orada main 595fce9'da. Sonra, aynı commit kendi dalında: klonda main 595fce9'da; a69be99'u fatura/sablon-v3 ve kesikli origin/fatura/sablon-v3 gösteriyor. push dal oku uzak depoya varıyor: kabul. Orada main 595fce9'da kaldı, fatura/sablon-v3 a69be99'da.">
   <defs>
     <marker id="kp1-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M0,0 L10,5 L0,10 z" fill="var(--text-muted)" />
@@ -31,11 +31,11 @@
   <rect x="494" y="68" width="56" height="26" rx="13" fill="var(--surface-muted)" stroke="var(--text-muted)" stroke-width="1.2" />
   <text x="522" y="86" font-size="13" text-anchor="middle" fill="var(--text)">main</text>
   <line x1="522.0" y1="96" x2="522.0" y2="106" stroke="var(--text-muted)" stroke-width="1.4" marker-end="url(#kp1-ok)" />
-  <line x1="286" y1="130" x2="428" y2="130" stroke="var(--cool)" stroke-width="1.8" stroke-dasharray="7 5" />
-  <line x1="429" y1="123" x2="443" y2="137" stroke="var(--text)" stroke-width="2" />
-  <line x1="429" y1="137" x2="443" y2="123" stroke="var(--text)" stroke-width="2" />
+  <line x1="286" y1="130" x2="456" y2="130" stroke="var(--cool)" stroke-width="1.8" stroke-dasharray="7 5" />
+  <line x1="457" y1="123" x2="471" y2="137" stroke="var(--text)" stroke-width="2" />
+  <line x1="457" y1="137" x2="471" y2="123" stroke="var(--text)" stroke-width="2" />
   <text x="356" y="120" font-size="13" text-anchor="middle" fill="var(--text)">push main</text>
-  <text x="356" y="150" font-size="13" text-anchor="middle" fill="var(--text-muted)">ret: push-yok</text>
+  <text x="476" y="172" font-size="13" fill="var(--text-muted)">ret: push-yok</text>
 
   <text x="16" y="226" font-size="13" fill="var(--text-muted)">Sonra: aynı commit, kendi dalında</text>
   <rect x="32" y="282" width="92" height="40" rx="10" fill="var(--surface)" stroke="var(--text-muted)" stroke-width="1.2" />

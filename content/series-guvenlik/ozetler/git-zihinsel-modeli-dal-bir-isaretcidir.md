@@ -1,8 +1,8 @@
 ---
 article_id: article_32c1b2f0-25e1-4e72-8ffe-306eb32edddf
 slug: git-zihinsel-modeli-dal-bir-isaretcidir
-source_hash: sha256:f4fc354df1ca18d170628ddcb36d0570506559a932554dcdc65ec09e6e594200
-approved_at: 2026-12-23
+source_hash: sha256:7530546641ec9d5480f0d5f1fb5f317d1e089dbfbcddeafffd30693d96e26c90
+approved_at: 2026-12-24
 explains: ["commit", "ebeveyn", "commit kimliği", "dal", "ata", "imaj", "sığ klon"]
 relies_on: []
 ---

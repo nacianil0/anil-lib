@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 452" role="img" aria-label="Önizleme özelliğinin ilk tasarımının veri akış diyagramı. Kullanıcı, internet sınırının dışında; yükleme API'si yalnızca beyanı görür. Kullanıcının seçtiği baytlar API'ye uğramadan nesne deposuna, oradan önizleme işçisine ve aynı süreçteki dönüştürücüye gider. İşçinin girişinde tasarım belgesinde olmayan ikinci bir sınır işaretli; işçiden kuyruğa noktalı bir hata kenarı sınırsız yeniden teslimi gösterir.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 452" role="img" aria-label="Önizleme özelliğinin ilk tasarımının veri akış diyagramı. Kullanıcı, internet sınırının dışında; yükleme API'si yalnızca beyanı görür. Kullanıcının seçtiği baytlar API'ye uğramadan nesne deposuna, oradan önizleme işçisine ve aynı süreçteki dönüştürücüye gider. İşçinin sol ve üst kenarını, tasarım belgesinde olmayan ikinci bir sınır sarar; kuyruktan gelen 5 ve depodan gelen 6 numaralı akışlar onu keserek girer; işçiden kuyruğa noktalı bir hata kenarı sınırsız yeniden teslimi gösterir.">
   <defs>
     <marker id="tm1-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M0,0 L10,5 L0,10 z" fill="var(--text-muted)" />
@@ -40,7 +40,7 @@
   <rect x="436" y="252" width="184" height="32" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.4" />
   <text x="448" y="273" font-size="13" fill="var(--text)">dönüştürücü: aynı süreç</text>
 
-  <line x1="410" y1="184" x2="410" y2="306" stroke="var(--accent)" stroke-width="2" stroke-dasharray="8 6" />
+  <path d="M410,306 L410,178 L600,178" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="8 6" />
   <text x="300" y="324" font-size="13" font-weight="bold" fill="var(--accent)">tasarım belgesinde olmayan sınır</text>
 
   <line x1="136" y1="72" x2="196" y2="72" stroke="var(--text-muted)" stroke-width="1.4" marker-end="url(#tm1-ok)" />
@@ -71,8 +71,8 @@
   <circle cx="388" cy="256" r="9" fill="var(--bg)" stroke="var(--text-muted)" stroke-width="1.2" />
   <text x="388" y="260.5" font-size="13" text-anchor="middle" fill="var(--text)">7</text>
 
-  <text x="16" y="356" font-size="13" fill="var(--text)">1 beyan: ad, tür, boyut · 2 imzalı yükleme adresi · 3 baytlar, API'ye uğramadan</text>
-  <text x="16" y="376" font-size="13" fill="var(--text)">4 önizleme isteği · 5 teslim · 6 ham baytlar · 7 önizleme PNG'si depoya</text>
+  <text x="16" y="356" font-size="13" fill="var(--text)">1 beyan: ad, tür, boyut; sonra "yükleme bitti" haberi · 2 imzalı yükleme adresi</text>
+  <text x="16" y="376" font-size="13" fill="var(--text)">3 baytlar, API'ye uğramadan · 4 önizleme isteği · 5 teslim · 6 ham baytlar · 7 önizleme</text>
   <text x="16" y="396" font-size="13" fill="var(--text-muted)">vurgulu yol: kullanıcının seçtiği baytlar · noktalı ok: hata kenarı</text>
   <text x="16" y="416" font-size="13" fill="var(--text-muted)">kesikli çizgi: güven sınırı · vurgulu kesikli çizgi: tasarım belgesinde olmayan sınır</text>
   <text x="16" y="436" font-size="13" fill="var(--text-muted)">dikdörtgen: dış varlık · yuvarlak köşe: süreç · açık uçlu kutu: veri deposu</text>

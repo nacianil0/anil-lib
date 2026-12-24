@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 404" role="img" aria-label="Uzak depodaki (origin) commit grafiği; oklar Git'in yönünde: her commit ebeveynini gösterir, zaman soldan sağa. fd3505d, akış, 10.05'te main. Üstte f465c47, #41 head, dal feature/kdv-gosterimi; altta 45230c0, #42 head, dal feature/e-arsiv; ikisinin de ebeveyni fd3505d. 6b97c42, PR #41, 11.00'de main, ebeveynleri fd3505d ve f465c47. Vurgulu e97fb2e, PR #42, 11.30, test 1, ebeveynleri 6b97c42 ve 45230c0; main dalı onu gösteriyor. Notlar: #42'nin kontrolü, 10.05: fd3505d + 45230c0 → test 0; main, 11.30: 6b97c42 + 45230c0 → test 1; bu birleşimi hiçbir PR kontrolü görmedi.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 426" role="img" aria-label="Uzak depodaki (origin) commit grafiği; oklar ebeveyni gösterir. fd3505d, akış, 10.05'te main. Üstte f465c47, #41 head, dal feature/kdv-gosterimi; altta 45230c0, #42 head, dal feature/e-arsiv; ikisinin de ebeveyni fd3505d. 6b97c42, PR #41, 11.00'de main, ebeveynleri fd3505d ve f465c47. Vurgulu e97fb2e, PR #42, 11.30, test 1, ebeveynleri 6b97c42 ve 45230c0; main dalı onu gösteriyor. Altında kesik çerçeveli f7fd59b, deneme #42, 10.05, test 0, ebeveynleri fd3505d ve 45230c0; hiçbir dala girmez. Notlar: #42'nin kontrolü f7fd59b'yi sınadı: fd3505d + 45230c0 → test 0; main, 11.30: 6b97c42 + 45230c0 → test 1; bu birleşimi hiçbir PR kontrolü görmedi.">
   <defs>
     <marker id="ea2-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M0,0 L10,5 L0,10 z" fill="var(--text-muted)" />
@@ -39,6 +39,13 @@
   <text x="564" y="169" font-size="13" fill="var(--text)">PR #42</text>
   <text x="552" y="196" font-size="13" fill="var(--accent)">11.30, test 1</text>
 
+  <rect x="552" y="236" width="96" height="40" rx="10" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="1.6" stroke-dasharray="5 4" />
+  <text x="564" y="253" font-size="13" font-weight="bold" fill="var(--text)">f7fd59b</text>
+  <text x="564" y="269" font-size="13" fill="var(--text)">deneme #42</text>
+  <text x="586" y="296" font-size="13" fill="var(--cool)">10.05, test 0</text>
+  <line x1="552" y1="252" x2="300" y2="243" stroke="var(--text-muted)" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#ea2-ok)" />
+  <path d="M572,276 V312 H64 V204" fill="none" stroke="var(--text-muted)" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#ea2-ok)" />
+
   <line x1="200" y1="84" x2="124" y2="138" stroke="var(--text-muted)" stroke-width="1.4" marker-end="url(#ea2-ok)" />
   <line x1="200" y1="228" x2="124" y2="174" stroke="var(--text-muted)" stroke-width="1.4" marker-end="url(#ea2-ok)" />
   <line x1="376" y1="156" x2="124" y2="156" stroke="var(--text-muted)" stroke-width="1.4" marker-end="url(#ea2-ok)" />
@@ -46,8 +53,8 @@
   <line x1="552" y1="156" x2="476" y2="156" stroke="var(--text-muted)" stroke-width="1.4" marker-end="url(#ea2-ok)" />
   <line x1="552" y1="170" x2="300" y2="232" stroke="var(--text-muted)" stroke-width="1.4" marker-end="url(#ea2-ok)" />
 
-  <rect x="16" y="314" width="688" height="56" rx="6" fill="var(--surface-muted)" stroke="none" />
-  <text x="28" y="336" font-size="13" fill="var(--cool)">#42'nin kontrolü, 10.05: fd3505d + 45230c0 → test 0</text>
-  <text x="28" y="358" font-size="13" fill="var(--accent)">main, 11.30: 6b97c42 + 45230c0 → test 1; bu birleşimi hiçbir PR kontrolü görmedi</text>
-  <text x="16" y="392" font-size="13" fill="var(--text-muted)">oklar Git'in yönünde: her commit ebeveynini gösterir · zaman soldan sağa</text>
+  <rect x="16" y="336" width="688" height="56" rx="6" fill="var(--surface-muted)" stroke="none" />
+  <text x="28" y="358" font-size="13" fill="var(--cool)">#42'nin kontrolü f7fd59b'yi sınadı: fd3505d + 45230c0 → test 0</text>
+  <text x="28" y="380" font-size="13" fill="var(--accent)">main, 11.30: 6b97c42 + 45230c0 → test 1; bu birleşimi hiçbir PR kontrolü görmedi</text>
+  <text x="16" y="414" font-size="13" fill="var(--text-muted)">oklar ebeveyni gösterir · kesik çerçeve: deneme birleştirmesi, hiçbir dala girmez</text>
 </svg>

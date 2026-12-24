@@ -12,7 +12,7 @@ tags:
   - dal
   - koken-bilgisi
   - a03-2025
-content_hash: sha256:f4fc354df1ca18d170628ddcb36d0570506559a932554dcdc65ec09e6e594200
+content_hash: sha256:7530546641ec9d5480f0d5f1fb5f317d1e089dbfbcddeafffd30693d96e26c90
 classification_version: 1
 classification_batch: 2
 revised_at: "2026-12-23"
@@ -20,7 +20,7 @@ revision_note: "Sürüm kapısı revision alanında dal adı görünce yanlışl
 ---
 ## Yama ana dalda; peki nerede?
 
-Güvenli varsayılanlar yazısındaki yapılandırma incelemesinin XXE bulgusu kapandı: `noent` seçeneği koddan çıktı ve `DOCTYPE` taşıyan içe aktarma belgesi artık ayrıştırılmadan reddediliyor. Düzeltme 20 Ekim'de kurgusal `ornek-sirket` organizasyonunun `belge-servisi` deposunda `main` dalına girdi. Ertesi sabah sürüm toplantısında üç cümle kuruluyor. Güvenlik ekibi: "Yama `main`'de." Sürüm sorumlusu: "1.4.0 sürüm adayı `main`'den yapıldı; demek ki yamayı içeriyor." Fatura ekibinden bir geliştirici: "Dalımı `main`'den açtım; yama bende de var."
+Güvenli varsayılanlar yazısındaki yapılandırma incelemesinin XXE bulgusu kapandı: `noent` seçeneği koddan çıktı ve `DOCTYPE` taşıyan içe aktarma belgesi artık içe aktarılmadan reddediliyor. Düzeltme 20 Ekim'de kurgusal `ornek-sirket` organizasyonunun `belge-servisi` deposunda `main` dalına girdi. Ertesi sabah sürüm toplantısında üç cümle kuruluyor. Güvenlik ekibi: "Yama `main`'de." Sürüm sorumlusu: "1.4.0 sürüm adayı `main`'den yapıldı; demek ki yamayı içeriyor." Fatura ekibinden bir geliştirici: "Dalımı `main`'den açtım; yama bende de var."
 
 Son iki cümle aynı sezgiye yaslanıyor: bir dal, açıldığı dalın canlı bir kopyasıdır; koddan üretilen bir **yapı (build)** da adını taşıdığı dalın son hâlini içerir. Bu yazının deney deposunda ikisi de yanlış çıkıyor. Sürüm adayı 19 Ekim'de yapıldı ve yamayı içermiyor. Fatura dalı da 19 Ekim'de açıldı ve yamayı kendiliğinden hiçbir zaman almayacak; ne bugün ne de `main` yüz commit daha ilerlediğinde. Güvenlik ekibinin cümlesi doğru, ama ne aday ne de fatura dalı hakkında bir şey söylüyor.
 
@@ -329,7 +329,7 @@ Kapının iki kesin cevabı da yalnızca o kimlikli commit hakkındadır. 0, yam
 
 Hangi durumda olduğunu dosya söyler. Commit bir anlık görüntü olduğu için `git show <revision>:import/xml.ts`, dosyanın o yapıdaki hâlini tek başına gösterir; adayda `noent: true` yazar. Kapıya bu bakışı koymadık, çünkü her yamada aranacak dosya ve satır başkadır; atalık sorusunda ise yalnızca kimlik değişir. Yanlış alarmı azaltmak için kapıya `main`'e giren commit'in kimliğini ver. Yamanın geliştirildiği daldaki kimlik bundan farklı olabilir, nedenini birleştirmeyi işlerken göreceğiz.
 
-Hata yolunu incelediğimiz yazıdaki kural burada da geçerli: kanıt, kapsadığı kadar konuşur. Grafik geçmişi kanıtlar, davranışı test kanıtlar. Güvenli varsayılanlar yazısındaki kanarya testi sunucuya bir deneme dosyası koyar, onu `DOCTYPE` ile çekmeye çalışan belgeyi gönderir ve iki şey bekler: 400 yanıtı ve dosyanın içeriğinin bu yanıtta bulunmaması. Aynı test terfi ettirilecek imajın kendisine karşı koşulduğunda iki kanıt birlikte karar vermeye yeter. Editördeki düzeltmeyi de eklersek toplantının cümleleri dört kanıt basamağı ediyor:
+Hata yolunu incelediğimiz yazıdaki kural burada da geçerli: kanıt, kapsadığı kadar konuşur. Grafik geçmişi kanıtlar, davranışı test kanıtlar. Güvenli varsayılanlar yazısındaki kanarya testi sunucuya bir deneme dosyası koyar, onu `DOCTYPE` ile çekmeye çalışan belgeyi gönderir ve üç şey bekler: 400 yanıtı, dosyanın içeriğinin bu yanıtta bulunmaması ve belgeden hiçbir kaydın oluşmaması. Aynı test terfi ettirilecek imajın kendisine karşı koşulduğunda iki kanıt birlikte karar vermeye yeter. Editördeki düzeltmeyi de eklersek toplantının cümleleri dört kanıt basamağı ediyor:
 
 | İddia | Kanıtlayan | Kanıtlamadığı |
 |---|---|---|

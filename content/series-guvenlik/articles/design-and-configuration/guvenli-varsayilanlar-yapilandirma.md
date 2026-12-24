@@ -5,43 +5,49 @@ slug: guvenli-varsayilanlar-yapilandirma
 category: design-and-configuration
 level: advanced
 reading_order: 4
-summary: "Önizleme özelliğinin üretime çıkmadan önceki yapılandırma incelemesinde çıkan dört bulguyu okur: ayar yokken açılan hata ayıklama uçları, adına rağmen dış varlık yüklemeyi açan bir XML ayrıştırıcı seçeneği, NODE_ENV eksik olduğu için yığın izi döndüren varsayılan hata işleyicisi ve konsoldan genişletilmiş bir depolama rolü. Etkin değerin hangi katmandan geldiğini, eksik bir ayarın hangi yöne düştüğünü ve ortamlar arası kaymanın nasıl yakalanacağını gösterir; yapılandırmayı açılışta fail-closed doğrulanan, saldırı yüzeyi envanteriyle sınanan ve kodla aynı incelemeden geçen bir sözleşmeye çevirir."
+summary: "Bir belge ürününün yapılandırma incelemesinden çıkan dört bulgu üzerinden, kimsenin yazmadığı ya da adı yanıltan bir ayarın üretimde nasıl güvensiz tarafa düştüğünü ve açılışta, testte, çalışırken nasıl yakalanacağını gösterir."
 tags:
   - guvenli-varsayilan
   - yapilandirma
   - a02-2025
   - xxe
   - saldiri-yuzeyi
-content_hash: sha256:a64eef0a0120be7f7ab48257a6ceaf0c7117b8085a7eca38a0052efb21e2b7e5
+content_hash: sha256:0d73957e3ec109e9873bf46d27b109e88bae6267522a7da79155cc7d03ab539f
 classification_version: 1
 classification_batch: 1
+revised_at: "2026-12-24"
+revision_note: "Düzeltildi: iki ortamın aynı olması ayarın doğru olduğunu göstermez, kaymayı canlı sistemi depoyla karşılaştırmak bulur. .NET'te XXE koruması kurulu sürüme değil hedef sürüme bağlıdır."
 ---
 ## Hazırlıkta çalışıyordu
 
-Tehdit modelini çizdiğimiz önizleme özelliği incelemeden geçti ve sürüm adayına girdi. Sürüm kontrol listesine bu kez bir madde eklenmiş: tehdit modelinin değişiklik sorusu, "bu değişiklik yeni bir yetki ekliyor mu?", ekibi ilk kez hazırlık ve üretim ortamlarının etkin yapılandırmasını yan yana koymaya götürmüş. İki ortama aynı yapı çıktısı dağıtılıyor ve ekip farkın birkaç adres ile kimlik bilgisinden ibaret olmasını bekliyor. Karşılaştırma dört bulgu çıkarıyor:
+Tehdit modelini çizdiğimiz önizleme özelliği incelemeden geçti ve sürüm adayına girdi. Aday üretime çıkmadan önce ekip, hazırlık (staging) ve üretim ortamlarının etkin yapılandırmasını, yani çalışan sürecin gerçekten kullandığı değerleri, ilk kez yan yana koyuyor. İki ortama aynı yapı çıktısı (build artifact) dağıtılıyor ve ekip farkın birkaç adres ile kimlik bilgisinden ibaret olmasını bekliyor. Beklenti doğru çıkıyor, adresler dışında fark yok. Sorun da burada: değerleri ilk kez biri okuyunca, iki ortamın aynı dört yanlış değeri taşıdığı görülüyor.
 
-| Bulgu | Üretimdeki etkin değer | Değeri kim yazdı |
+| Bulgu | Aday üretime çıktığında etkin olacak değer | Değeri kim yazdı |
 |---|---|---|
-| `/internal/debug` uçları | yönlendirme tablosunda, kimlik doğrulamasız | Kimse: kod, `DEBUG_ROUTES` tanımsızsa uçları açıyor |
+| `/internal/debug` uçları | açık, kimlik doğrulamasız | Kimse; `DEBUG_ROUTES` tanımsızken uçları açan koşulu ekip yazmış |
 | XML içe aktarma ayrıştırıcısı | dış varlıkları yüklüyor | Uygulama kodu: bir müşterinin dosyası için eklenen `noent: true` |
-| Beklenmeyen hatanın yanıtı | yığın izi | Kimse: yeni konteyner imajında `NODE_ENV` yok, çerçevenin varsayılanı devrede |
-| Önizleme işçisinin depolama rolü | bütün depolama alanında okuma, yazma, listeleme | Bir operatör: hazırlıkta hata ayıklamak için genişletilen rolü konsoldan üretime kopyalamış |
+| Beklenmeyen hatanın yanıtı | yığın izi | Kimse; yeni konteyner imajında `NODE_ENV` yok, yokluğu geliştirme kipi saymayı çerçevenin yazarları seçmiş |
+| Önizleme işçisinin depolama rolü | bütün depolama alanında okuma, yazma, listeleme (üretimde şimdiden böyle) | Bir operatör: hazırlıkta hata ayıklamak için genişletilen rolü konsoldan üretime kopyalamış |
 
-Dört satırın ikisinde değeri kimse yazmadı, öbür ikisinde yazan kişi başka bir sorunu çözüyordu; dördünde de değer hiçbir incelemeden geçmedi. Hata ayıklama uçları yüklü yapılandırmayı ve ortam değişkenlerini döküyor: kimliği doğrulanmamış bir istemci için gizli değerlere giden en kısa yol. XML ayrıştırıcısı, içe aktarma yetkisi olan her kullanıcının sunucudaki bir dosyayı içe aktarılan belgenin içine çekmesine izin veriyor. Yığın izi kaynak yollarını, kütüphane adlarını ve iç bağlantı hedeflerini anlatıyor. Genişletilmiş rol ise tehdit modelleme yazısında iki öneke daralttığımız işçi yetkisini, kimse fark etmeden geri açmış.
+Son iki değer hiçbir dosyada görünmüyor: `NODE_ENV` tanımlı değil, rol konsoldan değişmiş. İlk ikisi ise kodda duruyor, ama adlarına bakan biri ne yaptıklarını göremiyor. Bu iki durumun çaresi farklı. Görünmeyen değer için bekleneni depoya yazıp çalışan sistemi onunla karşılaştırmak, görünen değerin de davranışını sınamak gerekir.
 
-Dört satır Top 10:2025'in A02 kategorisinin, güvenlik yapılandırma hatasının (Security Misconfiguration), tarifine birebir uyuyor: gereksiz özelliklerin açık olması, hata işlemenin yığın izi ve fazla bilgi veren mesajlar göstermesi, çerçeve ve kütüphane ayarlarının güvenli değerlere getirilmemiş olması, bulut servislerinde yanlış verilmiş izinler. Kategori 2021 edisyonundaki beşinci sıradan ikinciye çıktı ve eşlediği on altı CWE arasında hem XML dış varlık başvurusu (CWE-611) hem etkin bırakılmış hata ayıklama kodu (CWE-489) var; ortalama yaygınlığı yüzde 3,00, en yüksek yaygınlığı yüzde 27,70. Sayı yine bizim ürünümüz hakkında bir şey söylemiyor, ama dört bulgunun ortak kökünü adlandırıyor: kategori sayfasına göre tekrarlanabilir bir sertleştirme süreci olmayan sistemler daha yüksek risk altındadır.
+Hata ayıklama uçları yüklü yapılandırmayı ve ortam değişkenlerini döküyor: kimliği doğrulanmamış bir istemci için gizli değerlere giden en kısa yol. XML ayrıştırıcısı, içe aktarma yetkisi olan her kullanıcının sunucudaki bir dosyayı içe aktarılan belgenin içine çekmesine izin veriyor. Yığın izi kaynak yollarını, kütüphane adlarını ve iç bağlantı hedeflerini anlatıyor. Genişletilmiş rol ise tehdit modelleme yazısında iki öneke daralttığımız işçi yetkisini, kimse fark etmeden geri açmış.
 
-Kırılan varsayım iki parçalı: varsayılanlar güvenlidir ve hazırlıkta doğru çalışan yapılandırma üretimde de aynı biçimde çalışır. Saldırganın yeteneği bulguya göre değişiyor: hata ayıklama ucu ve hata yanıtı için internetteki herhangi biri, XML için içe aktarma yetkisi olan herhangi bir kullanıcı, depolama rolü için tehdit modelinde konuştuğumuz gibi işçiyi ele geçiren biri. Güven sınırı bu kez de kodda değil: incelenmiş yapılandırma kaynağı ile çalışan sürecin etkin değeri arasında. Bir varsayılandan, bir ortam değişkeninden ya da konsoldan gelen değer bu sınırı hiçbir incelemeden geçmeden aşıyor. Bu yazının sorusu, yapılandırmayı kodla aynı inceleme ve test disiplinine nasıl sokacağımız.
+Dördü de Top 10:2025'in A02 kategorisine, güvenlik yapılandırma hatasına (Security Misconfiguration) giriyor. Kategori sayfası ortak kökü de adlandırıyor: tekrarlanabilir bir sertleştirme süreci olmayan sistemler daha yüksek risk altındadır.
+
+Kırılan varsayım iki parçalı: varsayılanlar güvenlidir ve iki ortam aynıysa ayar doğrudur. Saldırganın yeteneği bulguya göre değişiyor: hata ayıklama ucu ve hata yanıtı için internetteki herhangi biri, XML için içe aktarma yetkisi olan herhangi bir kullanıcı, depolama rolü için tehdit modelinde konuştuğumuz gibi işçiyi ele geçiren biri. Güven sınırı bu kez incelenmiş yapılandırma kaynağı ile çalışan sürecin etkin değeri arasında. Bir varsayılandan, bir ortam değişkeninden ya da konsoldan gelen değer bu sınırı incelenmeden aşıyor.
 
 ## Varsayılan kimin kararı?
 
-OWASP'ın önleyici kontroller listesi Proactive Controls 2024 bu konuya ayrı bir madde ayırır, C5. Tanımı kısa: **güvenli varsayılan (secure by default)**, ürünün kutudan çıktığı hâliyle yaygın istismar tekniklerine dayanıklı olmasıdır; yazılım kapsamlı bir kullanıcı yapılandırması gerektirmeden güvenli bir durumda başlamalı ve varsayılan ayar her zaman en güvenli seçenek olmalıdır. ASVS 5.0.0'ın yapılandırma bölümü V13 kontrol hedefini tek cümleye indirir: uygulamanın varsayılan yapılandırması internette kullanım için güvenli olmalıdır. Program tarafında SSDF v1.1'in PW.9 uygulaması aynı işi iki adımda ister: güvenliği etkileyen her ayar için varsayılan değerlerin güvenli olduğu bir temel çizgi tanımlamak (PW.9.1) ve bu varsayılanları uygulayıp her ayarı belgelemek (PW.9.2). Zayıflık sözlüğünde karşı kaydı da var: CWE-1188, kurulumu yapan ya da yöneten kişinin değiştirmesi beklenen bir kaynağın güvensiz bir varsayılanla başlatılması.
+Tabloda iki kez "Kimse" yazıyor, ama iki kararın da bir sahibi var. `NODE_ENV` yokken geliştirme kipini seçen, çerçevenin yazarları; `DEBUG_ROUTES` yokken uçları açan ise ekibin kendi koşulu. Ayarı yazmamak, kararı varsayılanı yazana bırakmaktır. **Güvenli varsayılan (secure by default)**, bu kararın korunan tarafa verilmiş olmasıdır. OWASP'ın önleyici kontroller listesi Proactive Controls 2024, C5 maddesinde bunu şöyle açıyor: yazılım kapsamlı bir kullanıcı yapılandırması gerektirmeden güvenli bir durumda başlar ve varsayılan ayar her zaman en güvenli seçenektir.
 
-Bu tanımların bir serviste neye karşılık geldiğini görmek için etkin değerin nereden geldiğine bakmak gerekiyor. Tipik bir serviste bir ayar en az beş katmandan geçer: kütüphanenin ya da çerçevenin varsayılanı, uygulama kodunun kendi değeri, **kod deposundaki (repository)** yapılandırma dosyası, ortam değişkeni ve çalışma anında elle yapılan değişiklik. Etkin değer son yazan katmanın değeridir; hiçbir katman yazmadıysa varsayılan kazanır. Şekil 1 iki bulguyu bu katmanlarda izliyor.
+Etkin değerin nereden geldiğini bulmak için katmanlara bakmak gerekir. Tipik bir serviste bir ayar en az beş katmandan geçer: kütüphanenin ya da çerçevenin varsayılanı, **kod deposundaki (repository)** yapılandırma dosyası, ortam değişkeni, uygulama kodunun kendi değeri ve çalışma anında elle yapılan değişiklik. Etkin değer, onu son yazan katmanın değeridir; hiçbir katman yazmadıysa varsayılan kazanır. Hangi katmanın "son" sayıldığını ise ayarı okuyan kod belirler ve sıra üründen ürüne değişir. Express'te kodda unutulmuş bir `app.set("env", "development")`, ortamda `NODE_ENV=production` yazsa bile kazanır; bunu 5.3.0'da denedik ve istemciye yığın izi gitti. Ortam değişkenine bakıp "üretim kipindeyiz" demek bu yüzden yetmez, etkin değeri sormak gerekir (Express'te `app.get("env")`).
 
-![İki sütun, her biri yukarıdan aşağıya beş kutu ve aralarında aşağı oklar. Sol sütun hata yanıtının ayrıntısı: vurgulu kutu çerçeve varsayılanı, NODE_ENV yoksa development: yığın izi; ardından kesikli kutular uygulama kodu, kendi hata işleyicisi yok; kod deposundaki yapılandırma, NODE_ENV burada tanımlı değil; ortam değişkeni, yeni imajda NODE_ENV yok; en altta etkin değer, istemciye yığın izi. Sağ sütun XML dış varlıkları: kütüphane varsayılanı, libxml2 2.9 ve sonrası: dış varlık yüklenmez; vurgulu kutu uygulama kodu, noent: true, bir müşteri dosyası için; kesikli kutular kod deposundaki yapılandırma ve ortam değişkeni; etkin değer, dış varlıklar yüklenir. İki etkin değer de alttaki açılış denetimi kutusuna gider: fail-closed, hazırlıkta ya da üretimde güvensiz bir değer varsa süreç başlamaz.](assets/etkin-degerin-katmanlari.svg "Şekil 1 — Etkin değeri hangi katman yazdı: iki bulgu ve açılış denetimi")
+Şekil 1 iki bulguyu ilk dört katmanda izliyor. Beşinci katman, elle değişiklik, Şekil 2'nin konusu.
 
-Hata yanıtı sütununda değeri yazan tek katman çerçevenin varsayılanı. Express 5.3.0'ın varsayılan hata işleyicisini sağlayan finalhandler 2.1.1, ortamı sırasıyla kendisine verilen seçenekten, `NODE_ENV` değişkeninden ya da ikisi de yoksa `development` diye belirler ve ortam tam olarak `production` değilse yanıt gövdesine `err.stack` koyar. Express'in kendi belgesi de yığın izinin yalnızca üretim ortamında gönderilmediğini yazar. Davranışı yerelde, her isteği bir hatayla bitiren küçük bir sunucuyla ölçtük (kendi deneyimiz: Node.js 24.14, finalhandler 2.1.1, boş bir klasöre kurulu):
+![İki sütun, her biri yukarıdan aşağıya beş kutu. Sol sütun hata yanıtının ayrıntısı: vurgulu kutu çerçeve varsayılanı, NODE_ENV yoksa development: yığın izi; kesikli kutular kod deposundaki yapılandırma, ortam değişkeni ve uygulama kodu, üçü de değer yazmıyor; etkin değer, istemciye yığın izi. Altındaki kutu açılış denetimi: dağıtılan ortamda NODE_ENV=production şart. Sağ sütun XML dış varlıkları: kütüphane varsayılanı, dış varlık yüklenmez; kesikli kutular kod deposundaki yapılandırma ve ortam değişkeni; vurgulu kutu uygulama kodu, noent: true, bir müşteri dosyası için; etkin değer, dış varlıklar yüklenir. Altındaki kutu kanarya testi: belge 400 almazsa yapı ilerlemez.](assets/etkin-degerin-katmanlari.svg "Şekil 1 — Etkin değeri hangi katman yazdı ve onu hangi denetim yakalar")
+
+Hata yanıtı sütununda değeri yazan tek katman çerçevenin varsayılanı. Express 5.3.0'ın varsayılan hata işleyicisini sağlayan finalhandler 2.1.1, ortamı sırasıyla kendisine verilen seçenekten, `NODE_ENV` değişkeninden ya da ikisi de yoksa `development` diye belirler ve ortam tam olarak `production` değilse yanıt gövdesine `err.stack` koyar. Express'in belgesi de varsayılan işleyicinin yığın izini istemciye yazdığını, istisnanın üretim ortamı olduğunu söyler. Davranışı yerelde, her isteği bir hatayla bitiren küçük bir sunucuyla ölçtük (kendi deneyimiz: Node.js 24.22, finalhandler 2.1.1, boş bir klasöre kurulu). Komutlar Bash için; PowerShell'de değişkeni önce `$env:NODE_ENV = "staging"` ile ver.
 
 ```ts
 // probe.mts: Node.js 24 tür bildirimlerini ayıklayarak doğrudan çalıştırır.
@@ -73,32 +79,72 @@ $ NODE_ENV=production node probe.mts
 NODE_ENV=production -> 500 Internal Server Error
 ```
 
-Dört çalıştırmanın üçünde istemci hatanın metnini alıyor; gövdenin sonraki satırları dosya yollarıyla birlikte yığın izini taşıyor. İç ağdaki bir veritabanının adının ve portunun yanıtta durması, hata yolunu incelediğimiz yazıdaki CWE-209 örneğinin kendisi. İki satır ayrıca dikkat istiyor. `staging` meşru bir ortam adı, ama çerçeve için `production` olmayan her değer geliştirme demek; hazırlık ortamı bu yüzden üretimden farklı davranıyor ve orada koşan bir "yanıtta iç ayrıntı yok" testi üretimi temsil etmiyor. `Production` ise büyük harfle yazıldığı için aynı kapıdan geçemiyor. Güvenli davranış tam olarak doğru yazılmış tek bir dizgeye bağlı; dizgenin yokluğu ya da küçük bir yazım farkı güvensiz tarafa düşüyor.
+Dört çalıştırmanın üçünde istemci hatanın metnini alıyor; gövdenin sonraki satırları dosya yollarıyla birlikte yığın izini taşıyor. Hata yolunu incelediğimiz yazıdaki CWE-209 zayıflığının başka bir hâli bu: orada veritabanı şeması sızıyordu, burada iç ağdaki bir sunucunun adı ve portu. `staging` meşru bir ortam adı, ama çerçeve için `production` olmayan her değer geliştirme demek. `Production` da büyük harfle yazıldığı için aynı kapıdan geçemiyor. Güvenli davranış tam olarak doğru yazılmış tek bir dizgeye bağlı; dizgenin yokluğu ya da küçük bir yazım farkı güvensiz tarafa düşüyor.
 
-Hata yolunu incelediğimiz yazıda istemciye genel bir hata dönmeyi ve ayrıntıyı korelasyon kimliğiyle kayda göndermeyi bir kod kararı olarak kurmuştuk. Buradaki ders, o kararın çerçevenin varsayılanına bırakılmaması: kendi son çare hata işleyicimiz ortamdan bağımsız olarak yığın izi göndermez. Çerçevenin varsayılanı yalnızca o işleyiciye ulaşmayan bir hata kaldığında devreye girer; orada da ortamın tanımlı ve doğru yazılmış olmasını, birazdan kuracağımız açılış denetimi şart koşar.
+Hata yolu yazısında istemciye genel bir hata dönen, ayrıntıyı korelasyon kimliğiyle kayda gönderen merkezi bir işleyici kurmuştuk. Buradaki yanıtın ondan gelmemesinin nedeni basit: önizleme uçları ayrı bir Express uygulamasında açılmış ve merkezi işleyici ona takılmamış. İşleyici her uygulamaya ayrı takılır; unutulduğu yerde kararı yine varsayılan verir. Düzeltmenin ilk yarısı bu yüzden işleyiciyi takmak. İkinci yarısı `NODE_ENV`, çünkü işleyici yerindeyken de çerçevenin varsayılanı devreye girebilir: işleyicinin kendisi hata verirse Express bu yeni hatayı varsayılan işleyiciye götürür. Denediğimizde `production` olmayan ortamda istemci yine yığın izini aldı.
 
 ## Varsayılan bir sürüm özelliğidir
 
-XML sütununun hikâyesi başka: orada kütüphanenin varsayılanı güvenli ve onu uygulamanın kendi kodu ezmiş. OWASP'ın XXE önleme rehberine göre libxml2, 2.9 sürümünden beri dış varlıkları varsayılan olarak yüklemiyor ve iki seçenek bu varsayılanı geri açıyor: `XML_PARSE_NOENT` ve `XML_PARSE_DTDLOAD`. Node.js'teki libxml2 bağlaması libxmljs2'de ilkinin adı `noent`. Bağlamanın kendi testleri seçeneği masum bir işle gösteriyor: belgede tanımlanmış bir iç varlık, `noent: true` ile metindeki değeriyle yer değiştirir. Ekip de tam bunu istemiş: eski bir sistemden gelen bir müşterinin dosyalarında kendi tanımladığı varlıklar var ve içe aktarılan başlıklarda bu varlıkların adları görünüyordu.
+XML sütununda kütüphanenin varsayılanı güvenliydi ve onu uygulamanın kendi kodu ezdi. Nasıl olduğunu görmek için XML'de **varlığın (entity)** ne olduğunu bilmek gerekiyor. Varlık, belgenin başındaki `DOCTYPE` bildiriminde tanımlanan bir kısaltmadır; metnin içinde `&ad;` diye çağrılır:
+
+```xml
+<!DOCTYPE import [
+  <!ENTITY firma "Örnek A.Ş.">
+  <!ENTITY x SYSTEM "file:///srv/app/config/production.json">
+]>
+<import><title>&firma; faturası</title></import>
+```
+
+`firma` bir iç varlıktır, karşılığı belgenin içinde yazar. `x` bir dış varlıktır, karşılığı bir adrestir. (Tehdit modelindeki dış varlıkla, yani sistemin denetlemediği aktörle, yalnızca adı ortak.) Ayrıştırıcı `&x;` yerine metin koyacaksa önce o metni elde etmek zorundadır; bu da adresteki dosyayı okumak demektir.
+
+Eski bir sistemden gelen bir müşterinin dosyaları iç varlık kullanıyordu ve içe aktarılan başlıklarda `Örnek A.Ş. faturası` yerine `&firma; faturası` görünüyordu. Ekip çözümü bir seçenekte buldu. Node.js'teki libxml2 bağlaması libxmljs2'nin kendi testleri de `noent` seçeneğini böyle masum bir işte gösterir, bir iç varlığı değerine çevirirken:
 
 ```diff
  // import/xml.ts
 -const doc = libxml.parseXml(body);
 +const doc = libxml.parseXml(body, { noent: true }); // müşterinin dosyasındaki varlıklar çözülsün
+ const title = doc.get("title").childNodes().map((n) => n.toString()).join("");
 ```
 
-Seçeneğin adı yanıltıyor. libxml2'nin kendi belgesi bunu açıkça yazar: adındaki karışıklığa rağmen bu seçenek varlıkların yerine konmasını açar ve aynı zamanda dış varlıkların, hem genel hem parametre varlıklarının yüklenmesini de açar; belge bunu tehlikeli diye niteler ve güvenilmeyen veri işleyenlere dış varlık yüklemeyi kapatan `XML_PARSE_NO_XXE` seçeneğini önerir (2.13'ten beri). Bir iç varlığı çözmek için eklenen bayrak, içe aktarma yetkisi olan her kullanıcıya şöyle bir belge göndermenin yolunu açmış: belge türü bildiriminde (`DOCTYPE`) sunucudaki bir dosyayı gösteren bir dış varlık ve başlık alanında o varlığa bir başvuru. Bu CWE-611'dir: ürün, denetim alanının dışındaki belgelere çözülen varlıklar içerebilen bir XML belgesini işler ve yanlış belgeleri çıktısına gömer. Kısaltması **XXE (XML External Entity)**.
+"No entity" gibi okunan ad yanıltıyor. libxml2'nin belgesine göre seçenek, adındaki karışıklığa rağmen, varlıkların yerine konmasını açar ve bununla birlikte dış varlıkların yüklenmesini de açar; belge bunu tehlikeli diye niteler. OWASP'ın XXE önleme rehberi libxml2'nin 2.9 sürümünden beri dış varlıkları varsayılan olarak yüklemediğini yazıyor. Bu tek satır o varsayılanı geri aldı. Artık içe aktarma yetkisi olan herkes, başlığına `&x;` yazdığı bir belgeyle sunucudaki bir dosyanın içeriğini kendi belgesinin başlığı olarak okuyabilir. Zayıflığın sözlükteki kaydı CWE-611, kısaltması **XXE (XML External Entity)**.
 
-Burada iki ders var. Birincisi, varsayılan bir kütüphane adının değil, bir sürümün ve bir seçenek kümesinin özelliğidir. Aynı rehber .NET için de aynı şeyi gösterir: `XmlDocument`, `XmlTextReader` ve `XPathNavigator` .NET Framework 4.5.2'den önceki sürümlerde dış varlık saldırılarına açık, 4.5.2 ve sonrasında korumalıdır. "Bu kütüphane güvenlidir" cümlesi bir sürüm ve bir seçenek listesi olmadan doğrulanamaz; doğrulanabilir olan, sabitlenmiş sürümde etkin davranışı sınayan bir testtir. İkincisi, güvenli olmayan bir seçeneği yapılandırma anahtarına çevirmek sorunu taşır, çözmez. ASVS bu konuda açık: `v5.0.0-1.5.1` (birinci seviye), XML ayrıştırıcılarının kısıtlayıcı bir yapılandırmayla çalışmasını ve dış varlık çözme gibi güvenli olmayan özelliklerin kapalı olmasını ister. Rehberin genel önerisi daha da ileri gider: belge türü tanımları mümkün olan her yerde kapatılır, ayrıştırıcı destekliyorsa `DOCTYPE` taşıyan belge reddedilir.
+Seçeneğe hiç gerek de yoktu. Aynı düğüm `toString()` yerine `.text()` ile okununca, seçeneksiz ayrıştırmada başlık `Örnek A.Ş. faturası` olarak geliyor, `&x;` içeren başlık ise boş dönüyor (kendi deneyimiz, libxmljs2 0.37.0). Bir gevşetmeyi açmadan önce, istediğin sonucu onsuz alıp alamadığını dene.
 
-İçe aktarma biçimimizin belge türü tanımına hiçbir ihtiyacı yok; tehdit modelleme yazısındaki dört cevaptan en ucuzu burada işe yarıyor: ortadan kaldırmak. Ayrıştırıcı seçenekleri yapılandırmadan değil koddan gelir ve değiştirilemez, `DOCTYPE` taşıyan belge ayrıştırılmadan reddedilir ve müşterinin eski dosyaları bir kerelik dönüştürülür. Bunu sabitleyen test, yalnızca test ortamında yazılmış bir kanarya dosyası kullanır:
+Bulguyu kapatmak için ilk önerilen değişiklik de bir seçenek adına güveniyordu: `{ noent: true, nonet: true }`, "ayrıştırıcının ağ erişimi kapatıldı, dış varlık artık hiçbir yere ulaşamaz" açıklamasıyla. Bunu bir **kanaryayla** sınayabilirsin. Kanarya, başka hiçbir yerde geçmeyen zararsız bir işaret metnidir; onu çıktıda görmek, dosyanın okunduğunu kanıtlar. (Kademeli dağıtımdaki kanaryayla ilgisi yok.) Dış varlık, içinde `KANARYA-7f3a` yazan yerel bir dosyayı gösterdiğinde:
+
+```text
+seçeneksiz                      -> ""
+{ noent: true }                 -> "KANARYA-7f3a"
+{ noent: true, nonet: true }    -> "KANARYA-7f3a"
+```
+
+`nonet` yalnızca ağ üzerinden yüklemeyi hedefler, `file://` ile gösterilen yerel dosya ise ağ değildir. libxml2'nin belgesi daha güvenli bir seçenek de öneriyor, `XML_PARSE_NO_XXE`; ama o 2.13 ile geldi ve libxmljs2 0.37.0'ın içinde 2.9.9 var (`libxml.libxml_version`). Okuduğun belge ile çalıştırdığın sürüm farklı olabilir. Bu paketin README'si artık bakılmadığını da söylüyor; yeni bir projede bakımı süren bir ayrıştırıcı seç.
+
+Varsayılan, bir kütüphane adının değil, bir sürümün ve onunla verilen seçeneklerin özelliğidir. .NET Framework'te buna uygulamanın bildirdiği hedef de eklenir. `XmlDocument` dış varlıkları 4.5.2'den itibaren varsayılan olarak yüklemez, ama ölçü makinede kurulu sürüm değil, uygulamanın hedef sürümüdür. 4.8.1 kurulu bir makinede aynı programı iki kez derledik: hedefi 4.8 olan dosyayı okumadı, hedefini hiç bildirmeyen okudu. OWASP rehberi ASP.NET için aynı uyarıyı yapar: `Web.config` içindeki `httpRuntime` etiketinin `targetFramework` değeri yazılmamışsa davranış güvensizdir. "Sunucularımız 4.8" cümlesi bu yüzden bir güvence vermez; eksik bir bildirim de karar vermiştir.
+
+Düzeltmede ayrıştırıcı tek bir yerden, hiçbir seçenek almadan çağrılıyor ve `DOCTYPE` taşıyan belge içe aktarılmadan reddediliyor:
 
 ```ts
-it("DOCTYPE taşıyan içe aktarma belgesi reddedilir ve hiçbir dosya okunmaz", async () => {
+// import/xml.ts: XML'in ayrıştırıldığı tek yer.
+export function parseImport(body: Buffer) {
+  const doc = libxml.parseXml(body); // seçenek yok: dış varlık yüklenmez
+  if (doc.getDtd() !== null) throw new ImportRejected("DOCTYPE kabul edilmiyor"); // uç bunu 400'e çevirir
+  return doc;
+}
+```
+
+Belgede `DOCTYPE` olup olmadığına metin araması değil, ayrıştırıcı karar veriyor. Gövdede `<!DOCTYPE` arayan bir süzgeci denediğimizde aynı saldırının UTF-16 ile kodlanmış hâlini kaçırdı, yorumunda bu sözcük geçen zararsız bir belgeyi ise reddetti. Ret, `noent`'i kaldırmaktan ayrı bir katman: ileride biri varlıkları yükleyen bir seçenek eklerse (`noent` tek değil, `dtdvalid` de aynı dosyayı okudu) belge yine içeri girmez. Her seçeneği kapsamaz: başka bir dosyayı etiketle çağırmaya izin veren `xinclude` açılınca, `DOCTYPE`'sız bir belge de aynı dosyayı okuttu. Asıl güvence, ayrıştırıcının seçeneksiz çağrılmasıdır. İçe aktarma biçimimizin `DOCTYPE`'a ihtiyacı yok; bedeli, o müşterinin eski dosyalarını göndermeden önce dönüştürmesi.
+
+Seçeneği `XML_NOENT=true` gibi bir ortam değişkenine bağlamak sorunu çözmez, yerini değiştirir. Onu artık incelemeden geçen kod değil, değişkeni yazabilen kişi açar. Değişken bütün sürece uygulandığından, tek bir müşteri için açılan seçenek içe aktarma yetkisi olan herkese açılmış olur. ASVS 5.0.0'ın `v5.0.0-1.5.1` gereksinimi de (birinci seviye) ayrıştırıcının kısıtlayıcı yapılandırmayla çalışmasını ve dış varlık çözmenin kapalı olmasını ister.
+
+Kararı sabitleyen test aynı kanaryayı kullanıyor:
+
+```ts
+it("DOCTYPE taşıyan belge reddedilir ve kanarya yanıtta görünmez", async () => {
   const canary = await testEnv.writeFile("xxe-kanarya.txt", "KANARYA-7f3a");
   const body = [
     '<?xml version="1.0"?>',
-    "<!DOCTYPE i [<!ENTITY x SYSTEM \"file://" + canary + "\">]>",
+    `<!DOCTYPE import [<!ENTITY x SYSTEM "${pathToFileURL(canary).href}">]>`,
     "<import><title>&x;</title></import>",
   ].join("\n");
 
@@ -110,13 +156,11 @@ it("DOCTYPE taşıyan içe aktarma belgesi reddedilir ve hiçbir dosya okunmaz",
 });
 ```
 
-> **Teşhis et:** XXE bulgusunu kapatmak için açılan değişiklik tek satır: `{ noent: true }` yerine `{ noent: true, nonet: true }`. Açıklamada "ayrıştırıcının ağ erişimi kapatıldı, dış varlık artık hiçbir yere ulaşamaz" yazıyor. Bu değişikliği onaylar mısın?
-
-Onaylamamak gerekir. libxml2'nin belgesine göre `nonet` seçeneğinin karşılığı olan `XML_PARSE_NONET` yalnızca kütüphanenin yerleşik HTTP ve FTP istemcilerinin ağ erişimini kapatır; son yerleşik ağ istemcisi 2.15'te kaldırıldığından seçeneğin artık özel kaynak yükleyicilere iletilmek dışında bir etkisi yoktur. `file://` ile gösterilen yerel bir dosya ağ değildir: varlık yine yüklenir, dosyanın içeriği yine belgeye gömülür. Değişiklik ayrıca asıl kararı, `noent`'i, yerinde bırakıyor. İyi bir cevap seçeneğin adına değil belgelenmiş anlamına bakar ve değişikliği tehdide karşı sınar: yukarıdaki kanarya testi bu değişiklikten sonra da kırmızı kalır. Zayıf cevap "ağ kapalıysa sunucu adına dışarıya istek de kalkar" diye düşünür; kalkan şey tehdidin yalnızca bir dalıdır ve yerel dosya okuma dalı tam olarak bu bulgudur.
+Bu testi önce kırılgan sürümde koş ve kırmızı olduğunu gör. Adresi elle `"file://" + yol` diye kurarsan Windows'ta geçersiz olur; ayrıştırıcı belgeyi başka bir nedenle reddeder ve test açık yerinde dururken yeşil kalabilir. Test yanıtı ölçer, dosyanın okunup okunmadığını ölçmez: `noent` geri gelse ama `DOCTYPE` reddi yerinde kalsa yine geçer.
 
 ## Eksik değer hangi yöne düşer?
 
-Hata ayıklama uçlarının satırı en kısa olanı ve en öğreticisi:
+Hata ayıklama uçlarını açan satır şu:
 
 ```ts
 // Kırılgan sürüm: eğitim amaçlı, kontrollü örnek.
@@ -126,24 +170,32 @@ if (process.env.DEBUG_ROUTES !== "false") {
 }
 ```
 
-Hata yolunu incelediğimiz yazıdaki kırılgan yetki kontrolünü hatırla: yalnızca açık bir ret işlemi durduruyordu, ret olmayan her şey geçiyordu. Bu satır aynı koşulun yapılandırmadaki hâli: yalnızca açıkça yazılmış `false` uçları kapatıyor; değişkenin yokluğu, boş dizge, `False` ya da `0` açıyor. Hazırlıkta değişken bilerek `true` verilmişti ve uçlar beklendiği gibi açıktı; üretimde ise değişkeni kimse tanımlamadığı için açıklar. Bu, CWE-489'un tarif ettiği durum: hata ayıklama kodu etkin hâlde sürüme çıkmış bir ürün.
+Hata yolunu incelediğimiz yazıdaki kırılgan yetki kontrolünü hatırla: yalnızca açık bir ret işlemi durduruyordu, ret olmayan her şey geçiyordu. Bu satır aynı koşulun yapılandırmadaki hâli: yalnızca açıkça yazılmış `false` uçları kapatıyor; değişkenin yokluğu, boş dizge, `False` ya da `0` açıyor. Hazırlıkta değişken bilerek `true` verilmişti ve uçlar beklendiği gibi açıktı; üretimde ise değişkeni kimse tanımlamadığı için açık olacaklar. Bu, CWE-489'un tarif ettiği durum: hata ayıklama kodu etkin hâlde sürüme çıkan bir ürün.
 
-Düzeltme iki kuraldan oluşuyor: yokluk güvenli tarafa düşer ve geçersiz değer süreci başlatmaz. Yapılandırma, süreç açılırken tek bir yerde tipli ve doğrulanmış bir nesneye çevrilir:
+Koşulu `=== "true"` diye çevirmek yokluğu kapalı tarafa düşürür. Ama her ayarın düşebileceği güvenli bir taraf yoktur. "Hangi ortamdayım?" sorusunun ya da veritabanı adresinin güvenli bir varsayılanı olamaz; `NODE_ENV`'in varsayılanını da sen değil çerçeve seçer. Ölçüt şu: kendi kodunun okuduğu ve güvenli tarafı belli olan ayarın yokluğu o tarafa düşer, ötekilerin yokluğu süreci durdurur. Tanınmayan bir değer her durumda durdurur, çünkü birinin bir şey istediğini gösterir, ama ne istediği anlaşılmaz.
+
+Kod iki değişken okuyor. `NODE_ENV` bir ortam adı değil, çerçevenin kipidir ve dağıtılan her ortamda `production` olmalıdır. Sürecin nerede çalıştığını ayrı bir değişken, `APP_ENV`, söyler. Böylece hazırlık kendi adını korur ama çerçeve orada da üretimdeki gibi davranır. Yapılandırma, süreç açılırken tek bir yerde doğrulanmış bir nesneye çevrilir:
 
 ```ts
 const ENVS = ["development", "test", "staging", "production"] as const;
+
+function flag(name: string, value: string | undefined): boolean {
+  if (value === undefined || value === "false") return false; // yokluk kapalı tarafa düşer
+  if (value === "true") return true;
+  throw new ConfigError(`${name} "true" ya da "false" olmalı, bulunan ${JSON.stringify(value)}`);
+}
 
 export function loadConfig(source: Record<string, string | undefined>): AppConfig {
   const env = ENVS.find((e) => e === source.APP_ENV);
   if (!env) throw new ConfigError(`APP_ENV tanımsız ya da bilinmiyor: ${JSON.stringify(source.APP_ENV)}`);
   const deployed = env === "staging" || env === "production";
 
-  const debugRoutes = source.DEBUG_ROUTES === "true"; // yalnızca açık "true" açar
+  const debugRoutes = flag("DEBUG_ROUTES", source.DEBUG_ROUTES);
   if (deployed && debugRoutes) throw new ConfigError(`${env}: hata ayıklama uçları açılamaz`);
   if (deployed && source.NODE_ENV !== "production") {
     throw new ConfigError(`${env}: NODE_ENV "production" olmalı, bulunan ${JSON.stringify(source.NODE_ENV)}`);
   }
-  return { env, debugRoutes, errorDetail: deployed ? "generic" : "stack" };
+  return { env, debugRoutes };
 }
 
 it.each([
@@ -151,6 +203,7 @@ it.each([
   [{ APP_ENV: "production" }, /NODE_ENV/],
   [{ APP_ENV: "production", NODE_ENV: "Production" }, /NODE_ENV/],
   [{ APP_ENV: "staging", NODE_ENV: "production", DEBUG_ROUTES: "true" }, /hata ayıklama/],
+  [{ APP_ENV: "development", DEBUG_ROUTES: "True" }, /DEBUG_ROUTES/],
   [{ APP_ENV: "prod", NODE_ENV: "production" }, /APP_ENV/],
   [{}, /APP_ENV/],
 ])("açılış denetimi: %o", (source, error) => {
@@ -159,53 +212,76 @@ it.each([
 });
 ```
 
-Bu açılış denetimi, hata yolunu incelediğimiz yazıdaki fail-closed kararının yapılandırmadaki karşılığı ve aynı bedeli taşıyor: eksik ya da yanlış bir değer dağıtımı durdurur, servis açılmaz. Bedel bilerek seçiliyor. Açılmayan bir süreç görünür ve geri alınabilir bir arızadır; güvensiz bir değerle sessizce açılan süreç ise ne görünür ne de kendiliğinden geri döner. OWASP'ın XXE rehberi aynı ilkeyi ayrıştırıcı için yazar: desteklenmeyen bir güvenlik ayarı bir yapılandırma hatası sayılmalı, güvenilmeyen XML kısmi bir sertleştirmeyle işlenmeye devam etmemelidir. Denetimin sınırı da açık: yalnızca ona yazdığın kuralları uygular. Listede olmayan bir ayar eskisi gibi varsayılanına güvenir.
+Bu açılış denetimi, hata yolu yazısındaki fail-closed kararının yapılandırmadaki karşılığı ve aynı bedeli taşıyor: eksik ya da yanlış bir değer varsa servis açılmaz. Kademeli dağıtımda bu bedel küçüktür, eski örnekler ayakta kalır ve herkes yeni sürümün açılmadığını görür. Güvensiz bir değerle sessizce açılan süreci ise kimse görmez. Aynı `loadConfig`'i dağıtım hattında her ortamın değerleriyle bir kez kuru çalıştırırsan hata süreç açılmadan önce çıkar. Değer dağıtımdan sonra değişirse durum farklıdır: çalışan süreç bunu fark etmez, denetim ancak bir sonraki açılışta konuşur ve o gün yeni örnek açılmaz. Aradaki boşluğu birazdan göreceğimiz kayma denetimi kapatır.
+
+Denetimin iki sınırı var. Yalnızca ona yazdığın kuralları uygular; listede olmayan bir ayar eskisi gibi varsayılanına güvenir. Bir de ortamın kendisi hakkında söylediğine inanır. Üretime yanlışlıkla `APP_ENV=development` ve `DEBUG_ROUTES=true` ile giden bir süreç hiçbir kurala takılmadan, uçları açık olarak başlar. Yazım hatası yakalanır, geçerli ama yanlış değer yakalanmaz.
 
 ## Kayma: aynı yapı, iki ortam
 
-Dördüncü bulgu ötekilerden farklı: depolama rolünün doğru tanımı kod deposunda duruyor, tehdit modelleme yazısında yazdığımız iki önekli politika. Çalışan ortam ondan ayrışmış. Buna **yapılandırma kayması (configuration drift)** diyoruz: çalışan bir sistemin etkin yapılandırmasının, incelenmiş kaynağındaki tanımdan zamanla uzaklaşması. A02:2025'in önleme listesi kaymaya karşı üç şey ister: geliştirme, test ve üretim ortamlarının yalnızca kimlik bilgileri farklı olacak biçimde aynı yapılandırılması ve bunun otomatik, tekrarlanabilir bir sertleştirme süreciyle kurulması; bütün ortamlarda yapılandırmanın etkinliğini doğrulayan otomatik bir süreç; ve bulut depolama izinlerinin gözden geçirilmesi. API güvenliği listesinin yapılandırma maddesi (API8:2023) aynı otomatik ve sürekli değerlendirmeyi API yığınının bütünü için ister.
-
-Proactive Controls'un C5 maddesi kaymanın kök nedenine bakar: yapılandırmanın elle değil bildirimsel olarak, altyapıyı ve politikayı kod olarak tanımlayan dosyalarla kurulmasını önerir; böylece politikalar kaynak kod gibi yönetilir, yani bir kaynak kod yönetim sistemine konur, sürümlenir, erişimi denetlenir ve değişiklik yönetimine tabi olur. Şekil 2 bu ayrımı iki yol olarak gösteriyor: biri inceleme sınırından geçer, öbürü onun etrafından dolaşır.
+Dördüncü bulgu ötekilerden farklı: depolama rolünün doğru tanımı kod deposunda duruyor, tehdit modelleme yazısında yazdığımız iki önekli politika. Çalışan ortam ondan ayrışmış. Buna **yapılandırma kayması (configuration drift)** diyoruz: çalışan bir sistemin etkin yapılandırmasının, incelenmiş kaynağındaki tanımdan zamanla uzaklaşması. Şekil 2 bunun nasıl olduğunu iki yolla gösteriyor: biri inceleme sınırından geçer, öbürü onun etrafından dolaşır.
 
 ![Yapılandırmanın iki yolu. Solda Geliştirici, inceleme ister; oku kesikli inceleme sınırını geçerek kod deposuna gider: incelenmiş kaynak, config/ ve policy/. Kod deposundan Yapı ve dağıtım kutusuna, aynı yapı iki ortam; oradan Hazırlık ve Üretim kutularına, her biri etkin değer. Kayma denetimi kutusu, beklenen ile çalışanı karşılaştırır: noktalı oklarla kod deposundan beklenen değeri, Üretim'den çalışan değeri alır. Altta Operatör, konsol; vurgulu ok inceleme sınırına hiç uğramadan Üretim'e gider: incelemesiz yol, konsoldan elle değişiklik; kod deposunda iz yok, kayma doğar.](assets/yapilandirmanin-iki-yolu.svg "Şekil 2 — Yapılandırmanın iki yolu: incelenen değişiklik ve kayma")
 
-İncelenen yolda bir değişiklik incelemeden geçerek kod deposuna girer ve aynı yapı iki ortama dağıtılır. Konsoldaki elle değişiklik kod deposuna hiç uğramaz; depo hâlâ doğruyu söyler, ama çalışan sistem artık onu dinlemiyordur. Kayma bu yüzden iki kontrolle yakalanır. Birincisi dağıtımdan önce çalışır: her ortamın etkin yapılandırması kod deposundan üretilir ve ortamlar arasında yalnızca izin verilmiş anahtarlar ayrışabilir.
+İncelenen yolda bir değişiklik kod deposuna girer ve aynı yapı iki ortama dağıtılır. Konsoldaki elle değişiklik kod deposuna hiç uğramaz; depo hâlâ doğruyu söyler, ama çalışan sistem artık onu dinlemiyordur. C5'in önerisi bu yolu kapatmaya yarar: altyapı ve politika elle değil dosyalarla tanımlanır, dosyalar da kaynak kod gibi sürümlenir ve değişiklik yönetiminden geçer.
+
+Yolu kapatsan da iki ayrı soruyu düzenli sormak gerekir ve ikisi kolayca karışır. Birincisi "ortamlar birbirine benziyor mu?" sorusu. Dağıtımdan önce, depodaki tanımlara sorulur; cevabı evet değilse hazırlıkta geçen bir test üretim için bir şey söylemez. A02:2025'in önleme listesi de ortamların, kimlik bilgileri dışında aynı yapılandırılmasını ister. İkincisi "çalışan sistem depodaki tanıma benziyor mu?" sorusu. Çalışan sisteme sorulur ve kaymayı yalnızca bu bulur. İki soruya da aynı karşılaştırma yeter:
 
 ```ts
-// Ortamlar arasında yalnızca kimlik, adres ve ölçek ayrışabilir; güvenlik ayarları aynı olmak zorunda.
-const MAY_DIFFER = new Set(["storageBucket", "publicBaseUrl", "databaseUrlRef", "replicas"]);
+import { isDeepStrictEqual } from "node:util";
 
-export function driftBetween(a: Record<string, unknown>, b: Record<string, unknown>): string[] {
+// Ortamlar arasında yalnızca kimlik, adres ve ölçek ayrışabilir; güvenlik ayarları aynı olmak zorunda.
+const MAY_DIFFER = new Set(["env", "storageBucket", "publicBaseUrl", "databaseUrlRef", "replicas"]);
+
+export function unexpectedDifferences(a: Record<string, unknown>, b: Record<string, unknown>): string[] {
   const keys = new Set([...Object.keys(a), ...Object.keys(b)]);
-  return [...keys].filter((k) => !MAY_DIFFER.has(k) && JSON.stringify(a[k]) !== JSON.stringify(b[k]));
+  return [...keys].filter((k) => !MAY_DIFFER.has(k) && !isDeepStrictEqual(a[k], b[k]));
 }
 
+// 1. Dağıtımdan önce. effectiveConfig: loadConfig çıktısı ile o ortamın depodaki rol ve sınır ayarları.
 it("hazırlık ve üretim yalnızca izin verilen anahtarlarda ayrışır", () => {
-  expect(driftBetween(effectiveConfig("staging"), effectiveConfig("production"))).toEqual([]);
+  expect(unexpectedDifferences(effectiveConfig("staging"), effectiveConfig("production"))).toEqual([]);
 });
+
+// 2. Çalışırken, düzenli bir işte: canlı rol depodaki politikayla aynı mı?
+const drift = unexpectedDifferences(
+  { workerRole: await readLivePolicy("production") },
+  { workerRole: effectiveConfig("production").workerRole },
+);
 ```
 
-> **Teşhis et:** Dağıtım öncesi karşılaştırma şu farkları raporluyor ve ekip "üretim doğru, hazırlık zaten iç ortam" diyerek kapıyı geçirmek istiyor. Hangi fark kabul edilebilir, hangileri değil?
+İlk karşılaştırma işe yaraması gereken yerde kolayca gevşetilir. Diyelim hazırlıkta hata ayıklamayı kolaylaştırmak için geniş rol ve uzun oturum depoya da yazıldı ve dağıtım kapısı şunu raporladı:
 
 ```text
 storageBucket   staging=docs-stg              production=docs-prd
-debugRoutes     staging=true                  production=false
-errorDetail     staging=stack                 production=generic
 workerRole      staging=documents/*:rwl       production=incoming/*:r, previews/*:w
+sessionMinutes  staging=480                   production=30
 ```
 
-Yalnızca ilk satır bir ortam kimliğidir ve izin listesinde durur; öteki üçü güvenlik ayarıdır ve kabul edilemez, iki nedenle. Birincisi, hazırlık üretimi temsil etmek için var: yanıtta iç ayrıntı olmadığını sınayan test hazırlıkta yığın izi gördüğü için ya hep kırmızıdır ya da birileri onu orada atlamayı öğrenir; iki durumda da üretimin davranışı sınanmamış olur. İkincisi, "iç ortam" bir güven derecesi değil bir ağ konumudur; tehdit modelleme yazısındaki işçi gibi, hazırlığa ulaşabilen her kişinin ve her bileşenin bu uçları ve bu geniş rolü kullanabileceğini varsaymak gerekir. Geniş rol üstelik bu yazının kayma bulgusunun kaynağı: konsoldan yapılan bir kopya onu üretime taşımıştı. İyi bir cevap farkları kimlik, adres ve ölçek ile güvenlik ayarı diye ikiye ayırır ve ikincisini sıfıra indirir; hazırlıkta hata ayıklama gerekiyorsa bu ihtiyaç ayrı, kayıt tutulan ve süreli bir erişimle karşılanır. Zayıf cevap üretimin doğru olmasını yeterli sayar.
+Ekip "üretim doğru, hazırlık zaten iç ortam" diyerek geçmek istiyor. İlk satır bir ortam kimliği, izin listesinde duruyor. Öteki ikisi güvenlik ayarı ve iki nedenle kabul edilemez. Hazırlık üretimi temsil etmek için var: işçi orada geniş rolle çalıştığı için, dar rolde patlayacak bir erişim hatası hazırlıkta hiç görünmez ve ilk kez üretimde çıkar. İkincisi, "iç ortam" bir güven derecesi değil bir ağ konumudur; hazırlığa ulaşabilen her kişinin ve her bileşenin bu rolü kullanabileceğini varsaymak gerekir. Üretimdeki kayma da böyle başlamıştı: geniş rol önce hazırlıkta vardı, sonra konsoldan kopyalandı.
 
-İkinci kontrol çalışırken çalışır. Süreç açılırken gizli olmayan etkin yapılandırmasının bir özetini açılış kaydına ve bir metrik etiketine yazar; izleme bunu sürümün beklenen özetiyle karşılaştırır. Depolama rolü gibi uygulamanın dışında duran ayarlar için düzenli bir iş canlı politikayı salt okunur bir sorguyla okur ve kod deposundaki politikayla karşılaştırır. Fark bir uyarıdır, otomatik bir düzeltme değil: önce farkı kimin ve neden yarattığı bilinmelidir, çünkü konsoldaki değişiklik bir olay müdahalesinin parçası da olabilir. A02:2025 bu doğrulamalar otomatik değilse en az yılda bir elle yapılmasını ister; kayma bir yıl beklemez.
+İkinci karşılaştırma için süreç, açılırken gizli olmayan ayarlarını adları ve değerleriyle kayda yazar; izleme bunları sürümün beklenen değerleriyle karşılaştırır. Bu liste açılış anını anlatır. Sonradan değişebilen ve uygulamanın dışında duran ayarları, örneğin depolama rolünü, düzenli bir iş canlı ortamdan salt okunur bir sorguyla okur. Fark bir uyarıdır, otomatik bir düzeltme değil: önce farkı kimin ve neden yarattığı bilinmelidir, çünkü konsoldaki değişiklik bir olay müdahalesinin parçası da olabilir.
+
+Baştaki dört bulguya bu iki soruyla dönünce hangi denetimin neyi gördüğü ortaya çıkıyor:
+
+| Bulgu | Hazırlık ile üretimi karşılaştırmak | Bulguyu yakalayan |
+|---|---|---|
+| Hata ayıklama uçları | fark yok, ikisinde de açık | sonraki bölümdeki envanter testi; açılış denetimi hazırlıktaki `true`'yu durdurur, üretimdeki yokluğu görmez |
+| `noent: true` | fark yok, ikisinde de aynı kod | kanarya testi |
+| Yığın izi | fark yok, ikisi de `production` değil | açılış denetimi |
+| Geniş rol | fark yok, biri öbüründen kopyalanmış | canlı rolü depodaki politikayla karşılaştırmak |
+
+İki ortamın eşitliği hiçbirini yakalamıyor, çünkü eşitlik değerin doğru olduğunu söylemez. Doğruluk için dışarıdan bir ölçü gerekir. SSDF v1.1'in PW.9.1 uygulaması buna temel çizgi (baseline) der: güvenliği etkileyen her ayar için güvenli varsayılanın ne olduğu önceden yazılır. `loadConfig`'in kuralları ve depodaki politika bu yazının temel çizgisidir. Yanlış değer oraya da yazılmışsa hiçbir karşılaştırma onu bulmaz.
 
 ## Saldırı yüzeyi envanteri
 
-Hata ayıklama uçlarının asıl sorusu "kapalı mı" değil, "neden üretim yapısının içindeler". **Saldırı yüzeyi envanteri (attack surface inventory)**, bir ortamın dışarıya açtığı her girişin listesidir: yönlendirme tablosundaki uçlar, dinlenen portlar, yönetim, belge ve izleme uçları, kabul edilen dosya ve veri biçimleri, sunucunun kendisinin bağlandığı dış adresler. ASVS 5.0.0 bu listenin üretimde nasıl görünmesi gerektiğini birkaç gereksinimle söyler: `v5.0.0-13.4.2` bütün bileşenlerde hata ayıklama kiplerinin üretimde kapalı olmasını, `v5.0.0-13.4.5` iç API belgelerinin ve izleme uçlarının bilerek istenmedikçe açılmamasını, `v5.0.0-15.2.3` üretim ortamının yalnızca uygulamanın çalışması için gereken işlevi içermesini, test kodu, örnek parçalar ve geliştirme işlevi barındırmamasını ister; üçü de ikinci seviyededir.
+Hata ayıklama uçları için geriye bir soru kalıyor: neden üretim yapısının içindeler? Bu soruyu her uç için sorabilmek bir liste ister. **Saldırı yüzeyi envanteri (attack surface inventory)**, bir ortamın dışarıdan veri aldığı ya da dışarıya bağlandığı her noktanın listesidir: yönlendirme tablosundaki uçlar, dinlenen portlar, yönetim, belge ve izleme uçları, kabul edilen dosya ve veri biçimleri, sunucunun bağlandığı dış adresler. Son madde bir giriş değil, ama XXE'de gördüğümüz gibi sunucunun nereye bağlanacağını bazen gelen veri seçer. ASVS 5.0.0 bu listenin üretimde nasıl görünmesi gerektiğini ikinci seviyedeki üç gereksinimle söyler: `v5.0.0-13.4.2` bütün bileşenlerde hata ayıklama kiplerinin kapalı olmasını, `v5.0.0-13.4.5` iç API belgelerinin ve izleme uçlarının bilerek istenmedikçe açılmamasını, `v5.0.0-15.2.3` ortamın yalnızca uygulamanın çalışması için gereken işlevi içermesini, test kodu, örnek parçalar ve geliştirme işlevi barındırmamasını ister.
 
-Buradan çıkan karar bir anahtar değil, bir yokluk: hata ayıklama yönlendiricisi üretim yapısına hiç girmez. Açılış denetimi yanlış bir değeri yakalar; yapıdan çıkarılmış kod ise yanlış bir değerle bile çalışamaz. Envanter de bir dosya olarak kod deposunda durur ve sınanır:
+Hata ayıklama yönlendiricisi bu son ölçütü geçemez. Anahtarını kapalı tutmak da yetmez, çünkü açılış denetimi `APP_ENV`'in kendisi yanlışsa onu kaçırır. Yapıdan çıkarılmış kod ise yanlış bir değerle bile çalışamaz. Karar bu yüzden yönlendiriciyi üretim yapısına hiç koymamak; geliştirme makinesinde, yapıya girmeyen ayrı bir giriş dosyasından yüklenir. Aynı yapı iki ortama gittiği için uçlar hazırlıkta da yoktur. Orada hata ayıklamak gerekiyorsa bu ihtiyaç ayrı, kayıt tutulan ve süreli bir erişimle karşılanır.
+
+Envanter bir dosya olarak kod deposunda durur ve sınanır:
 
 ```ts
-it("üretim yapısının yönlendirme tablosu envanterle birebir aynı", async () => {
+it("uygulamanın kaydettiği uçlar envanterle birebir aynı", async () => {
   const app = await buildApp(loadConfig({ APP_ENV: "production", NODE_ENV: "production" }));
   expect(listRoutes(app)).toEqual(readInventory("production").routes);
 });
@@ -219,37 +295,38 @@ it.each(["/internal/debug/config", "/internal/debug/env", "/api-docs"])(
 );
 ```
 
-Envanterin dışarıdan sağlaması OWASP'ın test rehberindedir: uygulama platformu yapılandırma testi (`WSTG-CONF-02`, v4.2) varsayılan ve bilinen dosyaların kaldırıldığını ve üretimde hata ayıklama kodu ya da eklentisi kalmadığını doğrulamayı, yönetim arayüzleri testi (`WSTG-CONF-05`) gizli yönetim arayüzlerini ve işlevlerini bulmayı hedefler. İçeriden test envanterin kodla uyuştuğunu, dışarıdan test ise envanterde olmayan bir girişin gerçekten bulunmadığını kanıtlar; hata yolunu incelediğimiz yazıdaki hata enjeksiyonu ile dış test gibi, ikisi birbirinin yerine geçmez. Envanter de kapsadığı kadar konuşur: uygulamanın kaydettiği uçları bilir, yük dengeleyicinin yönetim arayüzünü ya da yardımcı bir konteynerin açtığı portu bilmez. Onlar için altyapının kendi envanteri ve dışarıdan yapılan bir tarama gerekir.
+İki test farklı şeyler görür. İçeriden test, uygulamanın kaydettiği uçların envanterle aynı olduğunu gösterir; listeye yazılmamış yeni bir uç onu düşürür. Yük dengeleyicinin yönetim arayüzünü ya da yardımcı bir konteynerin açtığı portu ise bilmez. Dışarıdan test bunları görebilir, ama yalnızca denediği yollar için konuşur: üç yolun 404 dönmesi dördüncüsünün olmadığını kanıtlamaz. OWASP'ın test rehberindeki platform yapılandırması (`WSTG-CONF-02`) ve yönetim arayüzleri (`WSTG-CONF-05`) testleri, dışarıdan neyin aranacağına iyi bir başlangıç listesi verir; altyapının girişleri için ayrı bir envanter ve tarama gerekir.
+
+İkisi de hata ayıklama kodunun yapıda olup olmadığını göstermez. Yönlendirici yapıda dursa ama anahtarı kapalı olsa içeriden test yine geçer. Bunun kanıtını dağıtılacak dosyalarda ara: dağıtım hattına, yapı çıktısında `/internal/debug` dizgesini arayan ve bulursa duran bir adım ekle.
 
 ## Karar kartı
 
-- **Varsayım:** "Varsayılanlar güvenlidir ve hazırlıkta doğru çalışan yapılandırma üretimde de aynı biçimde çalışır."
-- **Güven sınırı:** İncelenmiş yapılandırma kaynağı ile çalışan sürecin etkin değeri arasında. Bir varsayılandan, bir ortam değişkeninden ya da konsoldan gelen değer bu sınırı incelenmeden geçer.
-- **Karar:** Yokluk güvenli tarafa düşer ve bilinmeyen değer süreci başlatmaz; güvenlik ayarları ortamlar arasında aynıdır, yalnızca kimlik, adres ve ölçek ayrışır; hata ayıklama kodu üretim yapısına girmez; ayrıştırıcı seçenekleri koddadır ve `DOCTYPE` reddedilir; canlı yapılandırma kod deposundakiyle düzenli olarak karşılaştırılır.
-- **Somut risk:** Kimliği doğrulanmamış bir istemcinin hata ayıklama ucundan gizli değerleri okuması; içe aktarma yetkisi olan bir kullanıcının XXE ile sunucudaki bir dosyayı okuması; yığın iziyle iç adreslerin ve yolların sızması; konsoldan genişletilmiş bir rolün tehdit modelindeki daraltmayı sessizce geri alması.
+- **Varsayım:** "Varsayılanlar güvenlidir ve iki ortam aynıysa ayar doğrudur."
+- **Güven sınırı:** İncelenmiş yapılandırma kaynağı ile çalışan sürecin etkin değeri arasında.
+- **Karar:** Güvenli tarafı belli olan ayarın yokluğu o tarafa düşer; ötekilerin yokluğu ve tanınmayan her değer süreci durdurur. Güvenlik ayarları ortamlar arasında aynıdır. Hata ayıklama kodu yapıya girmez. XML tek yerden, seçeneksiz ayrıştırılır ve `DOCTYPE` reddedilir. Canlı yapılandırma kod deposundakiyle düzenli karşılaştırılır.
+- **Somut risk:** Kimliği doğrulanmamış bir istemcinin hata ayıklama ucundan gizli değerleri okuması; içe aktarma yetkisi olan bir kullanıcının XXE ile sunucudaki bir dosyayı okuması; yığın iziyle iç adreslerin sızması; konsoldan genişletilmiş bir rolün tehdit modelindeki daraltmayı geri alması.
 - **Doğrulanabilir özellik:** `v5.0.0-13.4.2` (üretimde hata ayıklama kipleri kapalı), `v5.0.0-15.2.3` (üretimde yalnızca gereken işlev), `v5.0.0-1.5.1` (XML ayrıştırıcısı kısıtlayıcı yapılandırmada), `v5.0.0-13.4.5` (belge ve izleme uçları bilerek açılmadıkça kapalı).
 - **Negatif test:** `NODE_ENV`'siz, `Production` yazımlı ya da `DEBUG_ROUTES=true` taşıyan dağıtılmış ortam yapılandırmasıyla süreç açılmaz; kanaryalı XXE belgesi 400 alır ve kanarya yanıtta yoktur; hata ayıklama ve belge uçları üretim benzeri ortamda 404'tür; hazırlık ile üretim yalnızca izin verilen anahtarlarda ayrışır.
-- **Üretimde sinyal:** Açılış denetiminin durdurduğu dağıtımlar; çalışan yapılandırma özetinin sürümün beklenen özetinden ayrılması; canlı politika ile kod deposundaki politika arasındaki fark; reddedilen `DOCTYPE` taşıyan içe aktarmalar.
-- **Kalan risk:** Açılış denetimi yalnızca kurallarına yazılan ayarları bilir; bir kütüphane yükseltmesi bir varsayılanı sessizce değiştirebilir ve bunu yalnızca etkin davranışı sınayan test yakalar; envanter uygulamanın dışındaki girişleri görmez; kayma denetimi farkı bulur, farkı kimin ve neden yarattığını bulmaz.
+- **Üretimde sinyal:** Açılış denetiminin durdurduğu dağıtımlar; açılış kaydındaki değerlerin sürümün beklenen değerlerinden ayrılması; canlı politika ile kod deposundaki politika arasındaki fark; reddedilen `DOCTYPE` taşıyan içe aktarmalar.
+- **Kalan risk:** Kuralı yazılmamış ayar ve geçerli ama yanlış bir `APP_ENV` açılış denetiminden geçer; bir kütüphane yükseltmesinin değiştirdiği varsayılanı yalnızca davranışı sınayan test yakalar; envanter uygulamanın dışındaki girişleri görmez; depoya da yazılmış yanlış değeri hiçbir karşılaştırma bulmaz.
 
 ### Sırada ne var
 
-Bu yazıda yapılandırmayı bir kod deposuna, incelemeye ve teste bağladık; ama "kod deposunda" demek henüz bir yer söylemek değil. XXE düzeltmesi tam olarak nerede duruyor, üretime giden yapı onu içeriyor mu ve ana daldan önceden açılmış bir **dal (branch)**, ana dala sonradan giren bu düzeltmeyi kendiliğinden alır mı? Sıradaki yazı bu soruları Git'in bir değişikliği nasıl temsil ettiğiyle cevaplıyor: dal bir kopya değil, bir işaretçidir.
+XXE düzeltmesi artık kod deposunda, ama bu henüz bir yer söylemiyor. Üretime giden yapı onu içeriyor mu ve ana daldan önceden açılmış bir **dal (branch)**, ana dala sonradan giren bu düzeltmeyi kendiliğinden alır mı?
 
 ## Kaynakça
 
-- van der Stock, A., Glas, B., Smithline, N., Janca, T. & Gigler, T. (2025). *A02:2025 – Security Misconfiguration*. OWASP Top 10:2025. OWASP Foundation. Erişim: 21 Ekim 2026. [Bağlantı](https://top10.owasp.org/2025/A02_2025-Security_Misconfiguration/)
-- OWASP Proactive Controls Projesi (2024). *C5: Secure By Default Configurations*. OWASP Top 10 Proactive Controls 2024. OWASP Foundation. Erişim: 21 Ekim 2026. [Bağlantı](https://top10proactive.owasp.org/the-top-10/c5-secure-by-default/)
-- OWASP ASVS Projesi (2025). *OWASP Application Security Verification Standard 5.0.0* — V13 Configuration. OWASP Foundation. [Bağlantı](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x22-V13-Configuration.md)
-- OWASP ASVS Projesi (2025). *OWASP Application Security Verification Standard 5.0.0* — V1.5 Safe Deserialization; V15.2 Security Architecture and Dependencies. OWASP Foundation. [Bağlantı](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x10-V1-Encoding-and-Sanitization.md)
-- Souppaya, M., Scarfone, K. & Dodson, D. (2022). *Secure Software Development Framework (SSDF) Version 1.1: Recommendations for Mitigating the Risk of Software Vulnerabilities* (NIST SP 800-218) — PW.9.1, PW.9.2. NIST. [Bağlantı](https://doi.org/10.6028/NIST.SP.800-218)
-- MITRE. *CWE-1188: Initialization of a Resource with an Insecure Default*. Common Weakness Enumeration, CWE List Version 4.20. Erişim: 21 Ekim 2026. [Bağlantı](https://cwe.mitre.org/data/definitions/1188.html)
-- MITRE. *CWE-611: Improper Restriction of XML External Entity Reference*. Common Weakness Enumeration, CWE List Version 4.20. Erişim: 21 Ekim 2026. [Bağlantı](https://cwe.mitre.org/data/definitions/611.html)
-- MITRE. *CWE-489: Active Debug Code*. Common Weakness Enumeration, CWE List Version 4.20. Erişim: 21 Ekim 2026. [Bağlantı](https://cwe.mitre.org/data/definitions/489.html)
-- OWASP Cheat Sheet Series. *XML External Entity Prevention Cheat Sheet*. OWASP Foundation. Erişim: 21 Ekim 2026. [Bağlantı](https://cheatsheetseries.owasp.org/cheatsheets/XML_External_Entity_Prevention_Cheat_Sheet.html)
-- The libxml2 project. *parser.h File Reference* — xmlParserOption: XML_PARSE_NOENT, XML_PARSE_NO_XXE, XML_PARSE_NONET. libxml2 belgeleri. Erişim: 21 Ekim 2026. [Bağlantı](https://gnome.pages.gitlab.gnome.org/libxml2/html/parser_8h.html)
-- libxmljs2 (2025). *libxmljs2 0.37.0* — ayrıştırıcı seçenekleri (`noent`, `dtdload`, `nonet`). [Bağlantı](https://github.com/marudor/libxmljs2)
-- Express (2026). *Error Handling: The default error handler*. Express 5.x belgeleri. Erişim: 21 Ekim 2026. [Bağlantı](https://expressjs.com/en/guide/error-handling.html)
+- van der Stock, A., Glas, B., Smithline, N., Janca, T. & Gigler, T. (2025). *A02:2025 – Security Misconfiguration*. OWASP Top 10:2025. OWASP Foundation. Erişim: 23 Aralık 2026. [Bağlantı](https://top10.owasp.org/2025/A02_2025-Security_Misconfiguration/)
+- OWASP Proactive Controls Projesi (2024). *C5: Secure By Default Configurations*. OWASP Top 10 Proactive Controls 2024. OWASP Foundation. Erişim: 23 Aralık 2026. [Bağlantı](https://top10proactive.owasp.org/the-top-10/c5-secure-by-default/)
 - pillarjs. *finalhandler 2.1.1* — `index.js`. [Bağlantı](https://github.com/pillarjs/finalhandler/blob/v2.1.1/index.js)
-- OWASP API Security Projesi (2023). *API8:2023 Security Misconfiguration*. OWASP API Security Top 10. OWASP Foundation. [Bağlantı](https://owasp.org/API-Security/editions/2023/en/0xa8-security-misconfiguration/)
+- Express (2026). *Error Handling: The default error handler*. Express 5.x belgeleri. Erişim: 24 Aralık 2026. [Bağlantı](https://expressjs.com/en/guide/error-handling.html)
+- libxmljs2 (2025). *libxmljs2 0.37.0* — ayrıştırıcı seçenekleri ve paketin bakım durumu. [Bağlantı](https://github.com/marudor/libxmljs2)
+- The libxml2 project. *parser.h File Reference* — xmlParserOption: XML_PARSE_NOENT, XML_PARSE_NO_XXE, XML_PARSE_NONET, XML_PARSE_DTDVALID. libxml2 belgeleri. Erişim: 23 Aralık 2026. [Bağlantı](https://gnome.pages.gitlab.gnome.org/libxml2/html/parser_8h.html)
+- OWASP Cheat Sheet Series. *XML External Entity Prevention Cheat Sheet*. OWASP Foundation. Erişim: 24 Aralık 2026. [Bağlantı](https://cheatsheetseries.owasp.org/cheatsheets/XML_External_Entity_Prevention_Cheat_Sheet.html)
+- MITRE. *CWE-611: Improper Restriction of XML External Entity Reference*. Common Weakness Enumeration, CWE List Version 5.1. Erişim: 23 Aralık 2026. [Bağlantı](https://cwe.mitre.org/data/definitions/611.html)
+- OWASP ASVS Projesi (2025). *OWASP Application Security Verification Standard 5.0.0* — V1.5 Safe Deserialization. OWASP Foundation. [Bağlantı](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x10-V1-Encoding-and-Sanitization.md)
+- MITRE. *CWE-489: Active Debug Code*. Common Weakness Enumeration, CWE List Version 5.1. Erişim: 23 Aralık 2026. [Bağlantı](https://cwe.mitre.org/data/definitions/489.html)
+- Souppaya, M., Scarfone, K. & Dodson, D. (2022). *Secure Software Development Framework (SSDF) Version 1.1: Recommendations for Mitigating the Risk of Software Vulnerabilities* (NIST SP 800-218) — PW.9.1. NIST. [Bağlantı](https://doi.org/10.6028/NIST.SP.800-218)
+- OWASP ASVS Projesi (2025). *OWASP Application Security Verification Standard 5.0.0* — V13.4 Unintended Information Leakage. OWASP Foundation. [Bağlantı](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x22-V13-Configuration.md)
+- OWASP ASVS Projesi (2025). *OWASP Application Security Verification Standard 5.0.0* — V15.2 Security Architecture and Dependencies. OWASP Foundation. [Bağlantı](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x24-V15-Secure-Coding-and-Architecture.md)
 - OWASP WSTG Projesi (2020). *Web Security Testing Guide v4.2* — WSTG-CONF-02: Test Application Platform Configuration; WSTG-CONF-05: Enumerate Infrastructure and Application Admin Interfaces. OWASP Foundation. [Bağlantı](https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/02-Configuration_and_Deployment_Management_Testing/)

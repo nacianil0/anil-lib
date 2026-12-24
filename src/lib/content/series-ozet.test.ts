@@ -15,7 +15,7 @@ const TOOLS = path.join(process.cwd(), "tools", "series");
 vi.setConfig({ testTimeout: 90_000, hookTimeout: 90_000 });
 
 /** Bütün yazılarının özeti yazılmış seriler; bir serinin son özeti onaylanınca buraya girer. */
-const COMPLETE: readonly SeriesId[] = ["ai", "darbogaz"];
+const COMPLETE: readonly SeriesId[] = ["ai", "guvenlik", "darbogaz"];
 
 function run(tool: string, ...args: string[]) {
   const result = spawnSync(process.execPath, [path.join(TOOLS, tool), ...args], {

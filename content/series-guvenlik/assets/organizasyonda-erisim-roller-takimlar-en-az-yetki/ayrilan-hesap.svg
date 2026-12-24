@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 372" role="img" aria-label="Solda taşeronun elindekiler, sağda organizasyondaki belge-servisi. taseron-a hesabı, bu depoda Write: doğrudan erişim oku çarpılı, hesap çıkarılınca kapanır. Hesaptaki çatal, özel deponun kopyası: çatal ağı oku çarpılı, erişim kalkınca çatal silinir. Vurgulu firmanın sunucusu, anahtarın özel yarısı: kesintisiz ok, deploy anahtarı yazar, anahtar silinene kadar açık. Vurgulu dizüstü bilgisayar, deponun klonu: oku yok; bağlantı gerekmez, kopya geri alınamaz.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 442" role="img" aria-label="Solda taşeronun elindekiler, sağda organizasyondaki belge-servisi. taseron-a hesabı, bu depoda Write: doğrudan erişim oku çarpılı, hesap çıkarılınca kapanır. Hesaptaki çatal, özel deponun kopyası: kaynağa bağlı kopya oku çarpılı, erişim kalkınca çatal silinir. Vurgulu firmanın sunucusu, anahtarın özel yarısı: kesintisiz ok, deploy anahtarı yazar, anahtar silinene kadar açık. Vurgulu dizüstü bilgisayar, deponun klonu: oku yok; bağlantı gerekmez, kopya geri alınamaz. Vurgulu firmanın organizasyonu, orada açılmış çatal: oku yok; hesap çıkarılınca silinmez, owner okur ama silemez.">
   <defs>
     <marker id="oe2-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M0,0 L10,5 L0,10 z" fill="var(--text-muted)" />
@@ -24,7 +24,7 @@
   <line x1="212" y1="136" x2="372" y2="136" stroke="var(--text-muted)" stroke-width="1.4" stroke-dasharray="4 4" />
   <path d="M376,129 L390,143 M390,129 L376,143" fill="none" stroke="var(--text)" stroke-width="2" />
   <line x1="394" y1="136" x2="561" y2="136" stroke="var(--text-muted)" stroke-width="1.4" stroke-dasharray="4 4" marker-end="url(#oe2-ok)" />
-  <text x="383" y="125" font-size="13" text-anchor="middle" fill="var(--text)">çatal ağı</text>
+  <text x="383" y="125" font-size="13" text-anchor="middle" fill="var(--text)">kaynağa bağlı kopya</text>
   <text x="383" y="158" font-size="13" text-anchor="middle" fill="var(--text-muted)">erişim kalkınca çatal silinir</text>
   <rect x="16" y="180" width="196" height="52" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.6" />
   <text x="28" y="202" font-size="13" font-weight="bold" fill="var(--text)">firmanın sunucusu</text>
@@ -37,8 +37,13 @@
   <text x="28" y="291" font-size="13" fill="var(--text)">deponun klonu</text>
   <text x="232" y="273" font-size="13" fill="var(--text)">bağlantı gerekmez:</text>
   <text x="232" y="292" font-size="13" fill="var(--text)">kopya geri alınamaz</text>
+  <rect x="16" y="320" width="196" height="52" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.6" />
+  <text x="28" y="342" font-size="13" font-weight="bold" fill="var(--text)">firmanın organizasyonu</text>
+  <text x="28" y="361" font-size="13" fill="var(--text)">orada açılmış çatal</text>
+  <text x="232" y="343" font-size="13" fill="var(--text)">hesap çıkarılınca silinmez:</text>
+  <text x="232" y="362" font-size="13" fill="var(--text)">owner okur ama silemez</text>
   <rect x="564" y="40" width="140" height="192" rx="12" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="1.4" />
   <text x="634" y="140" font-size="13" font-weight="bold" text-anchor="middle" fill="var(--text)">belge-servisi</text>
-  <text x="16" y="336" font-size="13" fill="var(--text-muted)">çarpılı kesikli ok: hesap bütün depolardan çıkarılınca kapanan yol</text>
-  <text x="16" y="358" font-size="13" fill="var(--text-muted)">vurgulu: hesap çıkarıldıktan sonra da kalan yol ya da kopya</text>
+  <text x="16" y="406" font-size="13" fill="var(--text-muted)">çarpılı kesikli ok: hesap bütün depolardan çıkarılınca kapanan yol</text>
+  <text x="16" y="428" font-size="13" fill="var(--text-muted)">vurgulu: hesap çıkarıldıktan sonra da kalan yol ya da kopya</text>
 </svg>

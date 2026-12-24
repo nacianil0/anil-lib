@@ -10,7 +10,7 @@
       "category": "owasp-and-verification",
       "level": "advanced",
       "readingOrder": 1,
-      "summary": "OWASP Top 10:2025'in hangi veriden ve hangi yargıdan üretildiğini açar: yaygınlık, test kapsamı ve sıklık ayrımını, kategorinin bir zayıflık kümesi olduğunu, sıralamanın yayımlanan formülle birebir yeniden üretilemediğini ve listenin göremediklerini. Sonunda bir 'Top 10 uyumlu' sürüm iddiasının yerine sürümlü ASVS gereksinimlerine ve kanıta dayanan bir iddia kurar.",
+      "summary": "Bir tarayıcının 'OWASP Top 10: 0 bulgu' kartı ürün hakkında neyi kanıtlar? Listenin hangi veriden ve hangi yargıdan kurulduğunu, sıfırın nerede sustuğunu ve sürüm notuna 'Top 10 uyumlu' yerine ne yazılabileceğini bir faturalama ürünü üzerinden gösterir.",
       "tags": [
         "owasp-top-10",
         "risk-farkindaligi",
@@ -18,10 +18,12 @@
         "wstg",
         "dogrulama"
       ],
-      "contentHash": "sha256:0b2e5de713519b8e42984828b9669fc31e0c1e337d4a5419331bf8de26b7155e",
+      "contentHash": "sha256:a49db7db41b920e68f8fb2431d41f4c600f69934d171f5addd6cd5cd2e94740b",
       "path": "content/series-guvenlik/articles/owasp-and-verification/owasp-top-10-2025-i-okumak.md",
       "relatedArticleIds": [],
-      "classificationBatch": 0
+      "classificationBatch": 0,
+      "revisedAt": "2026-12-24",
+      "revisionNote": "OWASP'ın puanları kendi formülüyle çıkıyor; önceki metin çıkmadığını söylüyordu. Kanıt dosyası örneği de düzeldi: tek uçluk test artık gereksinimin bütününü doğrulanmış saymıyor."
     },
     {
       "articleId": "article_c3e84f7f-8430-44d0-aed2-0310c75d4a95",
@@ -52,7 +54,7 @@
       "category": "design-and-configuration",
       "level": "advanced",
       "readingOrder": 3,
-      "summary": "Bir belge ürününün dosya yükleme ve önizleme hattını veri akış diyagramıyla çizer: kullanıcının seçtiği baytların API'ye uğramadan işçiye ve dönüştürücü kütüphaneye vardığını, 'işçi iç ağda, girdisi güvenilir' varsayımının bir güven sınırı ihlali olduğunu gösterir. Her sınır geçişini STRIDE ile bir tehdide, sürümlü bir ASVS 5.0.0 gereksinimine ve negatif teste bağlar; dönüştürücüyü yalıtmanın neyi değiştirdiğini ve modelin değişiklikle bayatlamasının nasıl önleneceğini tartışır.",
+      "summary": "Yalnız kendi API'mizin yazdığı mesajları okuyan bir iç ağ işçisinin girdisine güvenilir mi? Bir belge ürününün önizleme hattında veri akışlarını çizip güven sınırının nereden geçtiğini arar, her geçişi bir gereksinime ve düşebilen bir teste bağlar.",
       "tags": [
         "tehdit-modelleme",
         "guven-siniri",
@@ -60,10 +62,12 @@
         "stride",
         "dosya-yukleme"
       ],
-      "contentHash": "sha256:a8f9049d77d554440d9f3ffc1455b943ea537b4df77ac1640416db5ab096753b",
+      "contentHash": "sha256:d8946814cf05c95f3c2bf359e5b8757ff2feb8da71095ab53fbfc17fcc2ca26f",
       "path": "content/series-guvenlik/articles/design-and-configuration/tehdit-modelleme-guven-sinirini-cizmek.md",
       "relatedArticleIds": [],
-      "classificationBatch": 1
+      "classificationBatch": 1,
+      "revisedAt": "2026-12-24",
+      "revisionNote": "Biçim imzası dosyanın gerçek türünü kanıtlamaz, onu da yükleyen yazar; bu düzeltildi. Yol geçişi örneği düzeldi, denetimden sonra değiştirilen dosya ve iç içe bomba eklendi."
     },
     {
       "articleId": "article_92b34d29-8459-4373-b248-5b8bbe14bca5",
@@ -72,7 +76,7 @@
       "category": "design-and-configuration",
       "level": "advanced",
       "readingOrder": 4,
-      "summary": "Önizleme özelliğinin üretime çıkmadan önceki yapılandırma incelemesinde çıkan dört bulguyu okur: ayar yokken açılan hata ayıklama uçları, adına rağmen dış varlık yüklemeyi açan bir XML ayrıştırıcı seçeneği, NODE_ENV eksik olduğu için yığın izi döndüren varsayılan hata işleyicisi ve konsoldan genişletilmiş bir depolama rolü. Etkin değerin hangi katmandan geldiğini, eksik bir ayarın hangi yöne düştüğünü ve ortamlar arası kaymanın nasıl yakalanacağını gösterir; yapılandırmayı açılışta fail-closed doğrulanan, saldırı yüzeyi envanteriyle sınanan ve kodla aynı incelemeden geçen bir sözleşmeye çevirir.",
+      "summary": "Bir belge ürününün yapılandırma incelemesinden çıkan dört bulgu üzerinden, kimsenin yazmadığı ya da adı yanıltan bir ayarın üretimde nasıl güvensiz tarafa düştüğünü ve açılışta, testte, çalışırken nasıl yakalanacağını gösterir.",
       "tags": [
         "guvenli-varsayilan",
         "yapilandirma",
@@ -80,10 +84,12 @@
         "xxe",
         "saldiri-yuzeyi"
       ],
-      "contentHash": "sha256:a64eef0a0120be7f7ab48257a6ceaf0c7117b8085a7eca38a0052efb21e2b7e5",
+      "contentHash": "sha256:0d73957e3ec109e9873bf46d27b109e88bae6267522a7da79155cc7d03ab539f",
       "path": "content/series-guvenlik/articles/design-and-configuration/guvenli-varsayilanlar-yapilandirma.md",
       "relatedArticleIds": [],
-      "classificationBatch": 1
+      "classificationBatch": 1,
+      "revisedAt": "2026-12-24",
+      "revisionNote": "Düzeltildi: iki ortamın aynı olması ayarın doğru olduğunu göstermez, kaymayı canlı sistemi depoyla karşılaştırmak bulur. .NET'te XXE koruması kurulu sürüme değil hedef sürüme bağlıdır."
     },
     {
       "articleId": "article_32c1b2f0-25e1-4e72-8ffe-306eb32edddf",
@@ -100,7 +106,7 @@
         "koken-bilgisi",
         "a03-2025"
       ],
-      "contentHash": "sha256:f4fc354df1ca18d170628ddcb36d0570506559a932554dcdc65ec09e6e594200",
+      "contentHash": "sha256:7530546641ec9d5480f0d5f1fb5f317d1e089dbfbcddeafffd30693d96e26c90",
       "path": "content/series-guvenlik/articles/version-control/git-zihinsel-modeli-dal-bir-isaretcidir.md",
       "relatedArticleIds": [],
       "classificationBatch": 2,
@@ -114,7 +120,7 @@
       "category": "version-control",
       "level": "advanced",
       "readingOrder": 6,
-      "summary": "XXE yaması başka bir makineden paylaşılan uzak depoya gönderildikten sonra, fatura geliştiricisinin klonunda neyin değişip neyin değişmediğini iki klon ve yerel bir bare depoyla ölçer. Yerel dalı, uzak izleme dalını ve uzak depodaki dalı ayırır; fetch'in yalnızca origin/main'i, pull'un yalnızca geçerli dalı, push'un yalnızca ileri sarılabilen uzak dalı taşıdığını gösterir. git status'un güncel cevabının son fetch'in önbelleği olduğunu, ıraksamada pull ve push'un neden reddettiğini ve güncelim kararının hangi koşulda kanıt sayılacağını kurar.",
+      "summary": "Git, dalının güncel olduğunu söylediğinde neyi neyle karşılaştırır? İki klonlu bir deneyle fetch, pull ve push'un hangi dalı ne zaman taşıdığını izler; bir sürüm adayını bu cümleye dayanarak yapıp yapamayacağını sorar.",
       "tags": [
         "git",
         "uzak-depo",
@@ -122,10 +128,12 @@
         "fetch-pull-push",
         "ileri-sarma"
       ],
-      "contentHash": "sha256:acc82161e816a9ea2695562560dfd58311a292294e2263a5487e8ea31f30385b",
+      "contentHash": "sha256:e46c1d8806345e15caa9ec0a3bff36e2511e80fd3e156c26845435c47e757ed1",
       "path": "content/series-guvenlik/articles/version-control/uzak-depoyla-esitlenmek-fetch-pull-push.md",
       "relatedArticleIds": [],
-      "classificationBatch": 2
+      "classificationBatch": 2,
+      "revisedAt": "2026-12-24",
+      "revisionNote": "Yukarı akış dalının yönü düzeldi. İleri sarma olmayan push'u uzak deponun değil senin Git'inin reddettiği, Windows kurulumunda pull'un ıraksamada birleştirdiği eklendi. Aday kodu değişti."
     },
     {
       "articleId": "article_d744e106-9960-42fc-9d48-922c4a35e94c",
@@ -134,7 +142,7 @@
       "category": "version-control",
       "level": "advanced",
       "readingOrder": 7,
-      "summary": "Iraksamış yerel main ile XXE yamasını almamış fatura dalını aynı deney deposunda bir araya getirir. Birleştirme tabanını ve üç yollu birleştirmeyi kurar; rebase'in aynı değişikliği yeni kimlikli commit'lerle yazdığını, birleştirme commit'inin ata ilişkisi kurduğunu, squash'ın kurmadığını gösterir. GitHub'ın üç birleştirme yönteminin aynı dosya ağacını üç ayrı geçmişle ürettiğini, paylaşılmış dalın neden birleştirme commit'iyle güncellendiğini, kendi tarafını seçen çatışma çözümünün yamayı nasıl düşürdüğünü ve squash'tan sonra yaşayan dalın neden çatıştığını işler.",
+      "summary": "Merge, rebase ve squash aynı dosyaları bırakabiliyorsa hangisini seçtiğin neden önemli? Üçünü aynı deney deposunda yan yana koyar; bir güvenlik yamasının izini, paylaşılan dalı ve bir sonraki birleştirmeyi nasıl etkilediklerini gösterir.",
       "tags": [
         "git",
         "birlestirme-tabani",
@@ -142,10 +150,12 @@
         "squash",
         "birlestirme-catismasi"
       ],
-      "contentHash": "sha256:698d11681c6223b4ef5bf7a69ae9bdda150057b30e065bf8d1e51ba56e754195",
+      "contentHash": "sha256:eba05e45e7d164f30ab1149d21fadb0d42f84be5c5155d37788867a9b455fb68",
       "path": "content/series-guvenlik/articles/version-control/ayrisan-gecmisi-birlestirmek-merge-rebase-squash.md",
       "relatedArticleIds": [],
-      "classificationBatch": 3
+      "classificationBatch": 3,
+      "revisedAt": "2026-12-24",
+      "revisionNote": "Üç yöntemin hep aynı dosyaları verdiği izlenimi düzeldi: rebase bir yamayı çatışma çıkarmadan düşürebilir. Gönderilmiş ama kimsenin dayanmadığı kendi dalını yeniden yazabileceğin de eklendi."
     },
     {
       "articleId": "article_af8ce546-7282-45b8-bba1-6fcc3aa02614",
@@ -154,7 +164,7 @@
       "category": "version-control",
       "level": "advanced",
       "readingOrder": 8,
-      "summary": "Aynı deney deposunda bir sabahın kazalarını geri alır: reset biçimlerinin üç alana etkisi ve geri gelmeyen taslak satır, ayrık HEAD'de kalan commit, squash'tan sonra silinen dal, ekip arkadaşının commit'ini düşüren zorla push ve main'e yanlışlıkla gönderilen birleştirme. Geri döndürme ile geri sarmayı, reflog'un neyi ne kadar tuttuğunu, --force-with-lease'in arka plandaki bir fetch'le neden boşa düştüğünü ve --force-if-includes'un bunu nasıl yakaladığını gösterir; revert edilen bir birleştirmenin yeniden birleştirmede neden geri gelmediğini ve ne zaman revert'ün revert'üne gerek olduğunu kurar.",
+      "summary": "Bir sabahta beş kaza: geri sarılan commit, dalı olmayan commit, silinen dal, arkadaşının işini düşüren zorla push ve main'e kaçan birleştirme. Hangi iş hangi komutla geri gelir, hangisi hiç gelmez ve paylaşılmış bir dalda geri almak neden başka bir iştir?",
       "tags": [
         "git",
         "geri-alma",
@@ -162,12 +172,12 @@
         "zorla-push",
         "revert"
       ],
-      "contentHash": "sha256:8b7e65b8ff2063f9fe3d922c0da0da418c0461984a0e8796e00dd098408b07b9",
+      "contentHash": "sha256:91f067d7a8830c659c6c5259fb4e729eee7433f84b0cce43478f02af4ffbdd24",
       "path": "content/series-guvenlik/articles/version-control/kod-kaybetmeden-geri-almak.md",
       "relatedArticleIds": [],
       "classificationBatch": 3,
-      "revisedAt": "2026-12-23",
-      "revisionNote": "Reflog süreleri düzeltildi: Git 2.50.0–2.56.1'de bir hata yüzünden ulaşılabilir girdiler de 90 değil 30 günde siliniyor. Süreleri sabitleyen iki ayar eklendi."
+      "revisedAt": "2026-12-24",
+      "revisionNote": "Düzeldi: bazı Git sürümlerinde reflog 90 değil 30 gün tutar; git show birleştirme commit'indeki sızan anahtarı göstermez; stash izlenmeyen dosyayı saklamaz; geri döndürme her zaman geri alınmaz."
     },
     {
       "articleId": "article_062b627c-e52d-4b82-aa77-8ceca20616ae",
@@ -176,7 +186,7 @@
       "category": "collaboration-and-delivery",
       "level": "advanced",
       "readingOrder": 9,
-      "summary": "İkisi de yeşil ve onaylı iki PR'ın birlikte main'i kırdığı bir sabahı yerel bir deney deposunda yeniden üretir. PR'ın kontrolünün head dalını değil, base'in o anki ucuyla kurulan deneme birleştirmesini sınadığını ve bu kanıtın base ilerleyince bayatladığını gösterir; sıkı gerekli kontrol ile birleştirme kuyruğunun aynı birleşimi main ilerlemeden nasıl sınadığını, CODEOWNERS'ın onayı değil inceleme isteğini getirdiğini, kontrolü tanımlayan iş akışı dosyasının PR'la birlikte değişebildiğini ve koşulla atlanan bir işin başarılı sayıldığını kurar. Push, PR, inceleme, birleştirme ve dağıtımı ayrı kanıtlar üreten ayrı kararlar olarak tasarlar.",
+      "summary": "Ayrı ayrı yeşil ve onaylı iki PR'ın birlikte main'i nasıl kırdığını yerel bir depoda gösterir; birleşimi önceden sınamanın yollarını, onayın ve kod sahipliğinin neyi güvenceye aldığını, dağıtımın ne zaman ayrı bir karar olduğunu bu olay üzerinden kurar.",
       "tags": [
         "github",
         "pull-request",
@@ -184,12 +194,12 @@
         "gerekli-kontrol",
         "birlestirme-kuyrugu"
       ],
-      "contentHash": "sha256:430957c141576d3d534361b21aeb71ec86c9fcde9d7660a10e68a690daddd107",
+      "contentHash": "sha256:4a515f845b4d36146267bb6df1706eeeabdfb36e13f822297f614ff813dc6229",
       "path": "content/series-guvenlik/articles/collaboration-and-delivery/github-ekip-akisi-push-pr-merge-dagitim.md",
       "relatedArticleIds": [],
       "classificationBatch": 4,
-      "revisedAt": "2026-12-23",
-      "revisionNote": "'Zorunlu onay bir insanın baktığını kanıtlar' cümlesi düzeltildi: ayarları açıksa bir iş akışının ve 1 Eylül 2026'dan beri Copilot'un onayı da sayılıyor. Öneri ve karar kartı buna göre değişti."
+      "revisedAt": "2026-12-24",
+      "revisionNote": "Düzeldi: main'e push'u dinleyen, önünde kapı olmayan bir dağıtım işi varsa birleştirmek dağıtmaktır; zorunlu onay bir insanın baktığını kanıtlamaz; bozuk CODEOWNERS satırının sonucu."
     },
     {
       "articleId": "article_2bb514ae-50bc-4555-b83e-0855a87cf1ed",
@@ -198,7 +208,7 @@
       "category": "collaboration-and-delivery",
       "level": "advanced",
       "readingOrder": 10,
-      "summary": "Bir sürüm gününün üç kazasını aynı deney deposunda izler: başarısız dağıtımdan sonra geri dönüş, sürüm numarası aynı kalsın diye taşınan etiket ve üretimdeki sürüme gereken acil düzeltme. Hafif ve açıklamalı etiketi, git push'un etiketleri neden göndermediğini, taşınan etiketin klonlarda neden sessizce ayrıştığını, GitHub Release ile değişmez sürümün neyi kilitlediğini ve SemVer'in bir güvence değil bir beyan olduğunu gösterir. Geri dönüşü revert'ten ayırır; taşınan etiketi kirayla geri koyar, sürüm dalında cherry-pick -x ile hotfix'i ve git cherry ile düzeltmenin main'e ulaştığının denetimini kurar.",
+      "summary": "Aynı sürüm adı iki farklı içeriği gösterebiliyorsa üretimde neyin çalıştığını ve neye dönüleceğini nasıl kanıtlarsın? Başarısız bir dağıtımı, taşınan bir etiketi ve acil bir düzeltmeyi tek bir deney deposunda izler.",
       "tags": [
         "git",
         "etiket",
@@ -206,10 +216,12 @@
         "semver",
         "geri-donus"
       ],
-      "contentHash": "sha256:1d48fdd1b8a173a89b28b21e6e466ec6ef99c25fec435fee8aaebf44a2c52fbf",
+      "contentHash": "sha256:609598541601929f6b4e07f744de8ab5f587e8a50086276980ff4a4db31cd949",
       "path": "content/series-guvenlik/articles/collaboration-and-delivery/surum-ve-dagitim-etiket-github-release.md",
       "relatedArticleIds": [],
-      "classificationBatch": 4
+      "classificationBatch": 4,
+      "revisedAt": "2026-12-24",
+      "revisionNote": "`git cherry`'deki eksi, hatanın dönmeyeceğini değil düzeltmenin `main` geçmişinde olduğunu gösterir; geri dönüş hedefinde kanarya yalnız yanıtta değil, belgenin başlığında da aranır."
     },
     {
       "articleId": "article_08956efb-a52d-4328-8849-efbde296632e",
@@ -218,7 +230,7 @@
       "category": "organization-governance",
       "level": "advanced",
       "readingOrder": 11,
-      "summary": "Bir sürüm etiketini kimin taşıyabileceği sorusundan başlar: ekip beş hesap bekliyor, depoya dokuz hesap yazabiliyor. Bir hesabın depodaki etkin rolünün beş kaynağını (owner, temel yetki, takım, doğrudan erişim, organizasyon rolü) ayırır, ilk dördünü küçük bir modelle hesaplar; temel yetkinin, kimsenin karar vermediği bir depoda hem varsayılan hem taban olduğunu gösterir. Yanlış yetki, yeni üye ve ayrılan taşeron vakalarını kanıttan karara işler; dış katkıcının, deploy anahtarının ve klonun üyelikten bağımsız yollarını ayırır; sahiplik sürekliliğini ve 2FA zorunluluğunun kimi üyelikte tutup kimi çıkardığını değişiklikten önce söyler.",
+      "summary": "Bir depoya, ekibin sandığından çok hesap yazabiliyor. Yazı bu erişimin nerelerden geldiğini, bir hesabı çıkarmanın onu neden her zaman bitirmediğini ve erişim listesinin nedenleriyle birlikte nasıl yeniden kurulacağını gösterir.",
       "tags": [
         "github",
         "erisim",
@@ -226,7 +238,7 @@
         "takim",
         "2fa"
       ],
-      "contentHash": "sha256:075b0975750a4397aeb4d16d347f52f39cac005539eb339a784d6c0c2a342be9",
+      "contentHash": "sha256:c31ee8371b08acdee6f4b3e18dddf820356301ecfe2d18f37a13bfa899827db3",
       "path": "content/series-guvenlik/articles/organization-governance/organizasyonda-erisim-roller-takimlar-en-az-yetki.md",
       "relatedArticleIds": [],
       "classificationBatch": 5
@@ -238,7 +250,7 @@
       "category": "organization-governance",
       "level": "advanced",
       "readingOrder": 12,
-      "summary": "Bir yöneticinin yanlışlıkla main'e gönderdiği, hiçbir onaydan geçmeyen commit'ten başlar. Kuralı küçük bir kancayla yeniden kurup reddin nerede verildiğini, aynı dala denk gelen ruleset'lerin nasıl toplandığını ve bypass'ın neden kurala değil ruleset'e yazıldığını gösterir. Bir hedef örüntüsünün hangi dalı gerçekten yakaladığını, tek başına yarım kalan kuralları ve bypass modlarının geride ne bıraktığını deneyle okur; acil düzeltmenin bypass'sız yolunu, kural değişikliğinin izini ve dört ruleset'lik bir politikayı kurar.",
+      "summary": "Kural yazılıyken bir yöneticinin PR'sız push'u neden geçti? Reddi kimin verdiğini, bir kuralın hangi dalı ve etiketi gerçekten gördüğünü ve kuralın dışına çıkan push'un geride ne bıraktığını küçük bir deney deposunda gösterir.",
       "tags": [
         "github",
         "ruleset",
@@ -246,12 +258,12 @@
         "bypass",
         "denetim-kaydi"
       ],
-      "contentHash": "sha256:b273ea4e0133c25468be161aefc03d41d2c0b1f5526a99c9735cee9b1c2c37a7",
+      "contentHash": "sha256:e36bf4c758b47a2d93e942d7aefac20c4c5925169f9116c0fc49376eee7c9ff3",
       "path": "content/series-guvenlik/articles/organization-governance/kurali-platforma-yazmak-ruleset-dal-korumasi-bypass.md",
       "relatedArticleIds": [],
       "classificationBatch": 5,
-      "revisedAt": "2026-12-23",
-      "revisionNote": "Onayı anlatan paragraf ve karar kartı düzeltildi: Copilot onayı kapalıyken de zorunlu onay bir insanın baktığını göstermez; Actions izin veriyorsa bir iş akışının onayı da sayılıyor."
+      "revisedAt": "2026-12-24",
+      "revisionNote": "Düzeldi: zorunlu onay bir insanın baktığını kanıtlamaz; pull_request kuralı sıfır onayla da listede görünür, ayarı okunmalı; commit'in sürüm dalında olması incelendiğini göstermez."
     }
   ]
 }

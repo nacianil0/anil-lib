@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" role="img" aria-label="b'nin klonunda commit grafiği, Pazartesi 10.10; oklar Git'in yönünde. Ana çizgide 703b5a1, rc.2, XXE, hafif etiket v1.4.0-rc.2; 5c44797, PDF, KDV; 06994f8, e-arşiv; b58fd17, 1.4.0, etiket v1.4.0, main onu gösteriyor; 3f2af4f, e-imza, 1.5; 7d8f549, düzeltme, kesikli çerçeveli origin/main onu gösteriyor. Altta release/1.4 dalı: vurgulu d4919e6, cherry-pick, ebeveyni b58fd17; 5064c40, 1.4.1, etiket v1.4.1; release/1.4 5064c40'ı gösteriyor. 7d8f549'dan d4919e6'ya noktalı çizgi: aynı değişiklik, git cherry'de eksi. En altta git cherry -v origin/main release/1.4: eksi d4919e6 düzeltme, artı 5064c40 sürüm 1.4.1. Köşeli kutu etiket, kalın çerçeve açıklamalı; yuvarlak dal; kesikli uzak izleme dalı.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" role="img" aria-label="b'nin klonu, Pazartesi 10.10; oklar commit'ten ebeveynine. Üst sırada 703b5a1 (rc.2, XXE), 5c44797 (PDF, KDV), 06994f8 (e-arşiv), b58fd17 (1.4.0), 3f2af4f (e-imza, 1.5), 7d8f549 (düzeltme). Hafif etiket v1.4.0-rc.2 703b5a1'de; v1.4.0 ve main b58fd17'de; origin/main 7d8f549'da. b58fd17'den ayrılan alt sırada vurgulu d4919e6 (cherry-pick) ve 5064c40 (1.4.1); v1.4.1, release/1.4 ve kesikli çerçeveli origin/release/1.4 5064c40'ta. 7d8f549'dan d4919e6'ya noktalı çizgi: aynı değişiklik, git cherry'de eksi. En altta git cherry çıktısı: eksi d4919e6 düzeltme, artı 5064c40 sürüm 1.4.1.">
   <defs>
     <marker id="sd2-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M0,0 L10,5 L0,10 z" fill="var(--text-muted)" />
     </marker>
   </defs>
 
-  <text x="16" y="24" font-size="13" font-weight="bold" fill="var(--text)">b'nin klonu, Pazartesi 10.10 · oklar Git'in yönünde</text>
+  <text x="16" y="24" font-size="13" font-weight="bold" fill="var(--text)">b'nin klonu, Pazartesi 10.10 · oklar: commit'ten ebeveynine</text>
   <rect x="16" y="60" width="103" height="26" rx="4" fill="var(--surface)" stroke="var(--text-muted)" stroke-width="1" />
   <text x="28" y="78" font-size="13" fill="var(--text)">v1.4.0-rc.2</text>
   <line x1="64" y1="86" x2="64" y2="97" stroke="var(--text-muted)" stroke-width="1.4" marker-end="url(#sd2-ok)" />
@@ -56,6 +56,9 @@
   <line x1="594" y1="240" x2="579" y2="240" stroke="var(--text-muted)" stroke-width="1.4" marker-end="url(#sd2-ok)" />
   <rect x="596" y="227" width="103" height="26" rx="13" fill="var(--surface-muted)" stroke="var(--text-muted)" stroke-width="1.2" />
   <text x="608" y="245" font-size="13" fill="var(--text)">release/1.4</text>
+  <line x1="548" y1="202" x2="548" y2="217" stroke="var(--text-muted)" stroke-width="1.4" marker-end="url(#sd2-ok)" />
+  <rect x="528" y="176" width="150" height="26" rx="13" fill="var(--surface)" stroke="var(--text-muted)" stroke-width="1.2" stroke-dasharray="5 3" />
+  <text x="541" y="194" font-size="13" fill="var(--text)">origin/release/1.4</text>
   <line x1="528" y1="274" x2="528" y2="263" stroke="var(--text-muted)" stroke-width="1.4" marker-end="url(#sd2-ok)" />
   <rect x="495" y="274" width="67" height="26" rx="4" fill="var(--surface)" stroke="var(--text-muted)" stroke-width="1.6" />
   <text x="507" y="292" font-size="13" fill="var(--text)">v1.4.1</text>

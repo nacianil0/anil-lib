@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 418" role="img" aria-label="İki panel. Önce: mesajda dört alan var; tenantId ve documentId sunucunun ürettiği, objectKey ile contentType istemcinin beyanı. Mesaj tek bir sürece gider: işçi kodu, dönüştürücü ve kimlik bilgisi aynı süreçte; ad yolu kurar, beyan ayrıştırıcıyı seçer. Sonra: mesajda yalnızca documentId var. Kimlik bilgisini tutan işçi kiracıyı ve anahtarı veritabanından, türü ve pikseli dosyanın kendisinden yeniden türetir. Baytlar ikinci güven sınırının içindeki dönüştürücüye gider; dönüştürücüde ağ ve kimlik yoktur, PNG işçiye döner. Beyan veritabanında kalır, yalnızca karşılaştırılır.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 418" role="img" aria-label="İki panel. Önce: mesajda dört alan var; tenantId ve documentId sunucunun ürettiği, objectKey ile contentType kullanıcının seçtiği veri. Mesaj tek bir sürece gider: işçi kodu, dönüştürücü ve kimlik bilgisi aynı süreçte; ad yolu kurar, beyan ayrıştırıcıyı seçer. Sonra: mesajda yalnızca documentId var. Kimlik bilgisini tutan işçi kiracıyı ve anahtarı veritabanından, türü ve pikseli kullanıcının seçtiği dosyanın kendisinden okur. Baytlar yeni bir güven sınırının, yalıtımın içindeki dönüştürücüye gider; dönüştürücüde ağ ve kimlik yoktur, PNG işçiye döner. Beyan veritabanında kalır, yalnızca karşılaştırılır.">
   <defs>
     <marker id="tm2-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M0,0 L10,5 L0,10 z" fill="var(--text-muted)" />
@@ -40,7 +40,7 @@
   <rect x="376" y="128" width="152" height="72" rx="18" fill="var(--surface)" stroke="var(--border)" stroke-width="1.4" />
   <text x="390" y="150" font-size="13" font-weight="bold" fill="var(--text)">işçi</text>
   <text x="390" y="170" font-size="13" fill="var(--text)">kimlik bilgisi</text>
-  <text x="390" y="190" font-size="13" fill="var(--text-muted)">yeniden türetir</text>
+  <text x="390" y="190" font-size="13" fill="var(--text-muted)">kaydı ve dosyayı okur</text>
 
   <rect x="560" y="128" width="132" height="56" fill="var(--surface-muted)" stroke="none" />
   <line x1="560" y1="128" x2="692" y2="128" stroke="var(--text-muted)" stroke-width="1.4" />
@@ -50,16 +50,16 @@
   <text x="572" y="170" font-size="13" fill="var(--text)">kiracı, anahtar</text>
   <line x1="556" y1="156" x2="532" y2="156" stroke="var(--text-muted)" stroke-width="1.4" marker-end="url(#tm2-ok)" />
 
-  <rect x="560" y="196" width="132" height="44" fill="var(--surface-muted)" stroke="none" />
-  <line x1="560" y1="196" x2="692" y2="196" stroke="var(--text-muted)" stroke-width="1.4" />
-  <line x1="560" y1="240" x2="692" y2="240" stroke="var(--text-muted)" stroke-width="1.4" />
-  <line x1="560" y1="196" x2="560" y2="240" stroke="var(--text-muted)" stroke-width="1.4" />
+  <rect x="560" y="196" width="132" height="44" fill="var(--accent-soft)" stroke="none" />
+  <line x1="560" y1="196" x2="692" y2="196" stroke="var(--accent)" stroke-width="1.4" />
+  <line x1="560" y1="240" x2="692" y2="240" stroke="var(--accent)" stroke-width="1.4" />
+  <line x1="560" y1="196" x2="560" y2="240" stroke="var(--accent)" stroke-width="1.4" />
   <text x="572" y="214" font-size="13" font-weight="bold" fill="var(--text)">dosyanın kendisi</text>
   <text x="572" y="232" font-size="13" fill="var(--text)">tür, piksel</text>
-  <path d="M556,218 L520,218 L520,204" fill="none" stroke="var(--text-muted)" stroke-width="1.4" marker-end="url(#tm2-ok)" />
+  <path d="M556,218 L520,218 L520,204" fill="none" stroke="var(--accent)" stroke-width="1.6" marker-end="url(#tm2-ok-vurgu)" />
 
   <rect x="376" y="248" width="192" height="104" rx="4" fill="none" stroke="var(--text)" stroke-width="1.6" stroke-dasharray="8 6" />
-  <text x="580" y="296" font-size="13" font-weight="bold" fill="var(--text)">güven sınırı 2:</text>
+  <text x="580" y="296" font-size="13" font-weight="bold" fill="var(--text)">yeni güven sınırı:</text>
   <text x="580" y="314" font-size="13" font-weight="bold" fill="var(--text)">yalıtım</text>
   <rect x="392" y="280" width="160" height="60" rx="18" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.4" />
   <text x="406" y="302" font-size="13" font-weight="bold" fill="var(--text)">dönüştürücü</text>
@@ -67,8 +67,8 @@
 
   <line x1="430" y1="200" x2="430" y2="276" stroke="var(--accent)" stroke-width="2" marker-end="url(#tm2-ok-vurgu)" />
   <text x="438" y="232" font-size="13" fill="var(--accent)">baytlar</text>
-  <line x1="500" y1="280" x2="500" y2="204" stroke="var(--text-muted)" stroke-width="1.4" marker-end="url(#tm2-ok)" />
-  <text x="506" y="236" font-size="13" fill="var(--text-muted)">PNG</text>
+  <line x1="494" y1="280" x2="494" y2="204" stroke="var(--accent)" stroke-width="1.6" marker-end="url(#tm2-ok-vurgu)" />
+  <text x="502" y="240" font-size="13" fill="var(--accent)">PNG</text>
 
   <text x="376" y="376" font-size="13" fill="var(--text-muted)">beyan veritabanında kalır,</text>
   <text x="376" y="396" font-size="13" fill="var(--text-muted)">yalnızca karşılaştırılır</text>
@@ -76,5 +76,5 @@
   <rect x="16" y="366" width="16" height="14" rx="2" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="1" />
   <text x="40" y="378" font-size="13" fill="var(--text)">sunucunun ürettiği alan</text>
   <rect x="16" y="390" width="16" height="14" rx="2" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1" />
-  <text x="40" y="402" font-size="13" fill="var(--text)">istemcinin beyanı</text>
+  <text x="40" y="402" font-size="13" fill="var(--text)">kullanıcının seçtiği veri</text>
 </svg>

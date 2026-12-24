@@ -1,13 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 574" role="img" aria-label="Üç satır, aynı başlangıç: main 66098e2, feature/fatura-pdf f8db4cb ve ad2634c. Oklar Git'in yönünde, her commit ebeveynini gösterir; vurgulu kutu yöntemin yazdığı yeni commit. 1, birleştirme commit'i, GitHub'da Create a merge commit, son/merge: 08bfade iki ebeveynli, 66098e2'yi ve ad2634c'yi gösteriyor; ağaç 90c95de, dal ucu ata mı: 0; f8db4cb ve ad2634c kendi kimlikleriyle geçmişte. 2, squash, Squash and merge, son/squash: 4f3df21 yalnızca 66098e2'yi gösteriyor; ağaç 90c95de, ata mı: 1; iki commit'in değişikliği tek commit'te, dala bağ yok. 3, rebase, Rebase and merge, son/rebase: 9f65d7a ve b1ba17d, 66098e2'nin üstünde; ağaç 90c95de, ata mı: 1; aynı değişiklik yeni kimlikle, dala bağ yok. Alt not: üç sonda dosyalar aynı, geçmiş farklı; fark, dal ucunun sondan ulaşılabilir olup olmadığında.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 574" role="img" aria-label="Üç panel, aynı başlangıç: taban 31ad836; ondan main 66098e2 (arada 2 commit) ve fatura dalının f8db4cb ile ad2634c commit'leri ayrılıyor. Oklar ebeveyni gösterir, vurgulu kutu yöntemin yazdığı commit. 1, birleştirme commit'i: 08bfade hem 66098e2'yi hem ad2634c'yi gösteriyor; dal ucu ata: evet (0), commit'ler kendi kimlikleriyle geçmişte. 2, squash: 4f3df21 yalnız 66098e2'yi gösteriyor; dal ucu ata: hayır (1), iki commit'in değişikliği tek commit'te. 3, rebase: 9f65d7a ve b1ba17d 66098e2'nin üstünde; dal ucu ata: hayır (1), aynı değişiklik yeni kimlikle. Üçünün de ağacı 90c95de: bu deneyde dosyalar aynı, geçmiş farklı.">
   <defs>
     <marker id="as1-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M0,0 L10,5 L0,10 z" fill="var(--text-muted)" />
     </marker>
   </defs>
 
-  <text x="16" y="24" font-size="13" font-weight="bold" fill="var(--text)">Aynı başlangıç: main 66098e2 · feature/fatura-pdf f8db4cb, ad2634c</text>
+  <text x="16" y="24" font-size="13" font-weight="bold" fill="var(--text)">Aynı başlangıç: taban 31ad836 · main 66098e2 · fatura dalı f8db4cb, ad2634c</text>
 
   <text x="16" y="60" font-size="13" fill="var(--text-muted)"><tspan font-weight="bold" fill="var(--text)">1 · Birleştirme commit'i</tspan> · GitHub: Create a merge commit · son/merge</text>
+  <rect x="16" y="72" width="96" height="40" rx="10" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="1.6" />
+  <text x="28" y="89" font-size="13" font-weight="bold" fill="var(--text)">31ad836</text>
+  <text x="28" y="105" font-size="13" fill="var(--text)">taban</text>
+  <line x1="178" y1="92" x2="116" y2="92" stroke="var(--text-muted)" stroke-width="1.4" marker-end="url(#as1-ok)" />
+  <line x1="64" y1="134" x2="64" y2="116" stroke="var(--text-muted)" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#as1-ok)" />
+  <text x="76" y="129" font-size="13" fill="var(--text-muted)">arada 2 commit</text>
   <rect x="180" y="72" width="96" height="40" rx="10" fill="var(--surface)" stroke="var(--text-muted)" stroke-width="1.2" />
   <text x="192" y="89" font-size="13" font-weight="bold" fill="var(--text)">f8db4cb</text>
   <text x="192" y="105" font-size="13" fill="var(--text-muted)">PDF şablonu</text>
@@ -26,9 +32,15 @@
   <rect x="424" y="79" width="88" height="26" rx="13" fill="var(--surface-muted)" stroke="var(--text-muted)" stroke-width="1.2" />
   <text x="436" y="97" font-size="13" fill="var(--text)">son/merge</text>
   <line x1="468" y1="107" x2="468" y2="132" stroke="var(--text-muted)" stroke-width="1.4" marker-end="url(#as1-ok)" />
-  <text x="16" y="196" font-size="13" fill="var(--text-muted)"><tspan font-weight="bold" fill="var(--text)">ağaç 90c95de · dal ucu ata mı: 0</tspan> · f8db4cb ve ad2634c kendi kimlikleriyle geçmişte</text>
+  <text x="16" y="196" font-size="13" fill="var(--text-muted)"><tspan font-weight="bold" fill="var(--text)">ağaç 90c95de · dal ucu ata: evet (0)</tspan> · commit'ler kendi kimlikleriyle geçmişte</text>
 
   <text x="16" y="218" font-size="13" fill="var(--text-muted)"><tspan font-weight="bold" fill="var(--text)">2 · Squash</tspan> · GitHub: Squash and merge · son/squash</text>
+  <rect x="16" y="230" width="96" height="40" rx="10" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="1.6" />
+  <text x="28" y="247" font-size="13" font-weight="bold" fill="var(--text)">31ad836</text>
+  <text x="28" y="263" font-size="13" fill="var(--text)">taban</text>
+  <line x1="178" y1="250" x2="116" y2="250" stroke="var(--text-muted)" stroke-width="1.4" marker-end="url(#as1-ok)" />
+  <line x1="64" y1="292" x2="64" y2="274" stroke="var(--text-muted)" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#as1-ok)" />
+  <text x="76" y="287" font-size="13" fill="var(--text-muted)">arada 2 commit</text>
   <rect x="180" y="230" width="96" height="40" rx="10" fill="var(--surface)" stroke="var(--border)" stroke-width="1.2" />
   <text x="192" y="247" font-size="13" font-weight="bold" fill="var(--text-muted)">f8db4cb</text>
   <text x="192" y="263" font-size="13" fill="var(--text-muted)">PDF şablonu</text>
@@ -46,9 +58,15 @@
   <rect x="424" y="237" width="88" height="26" rx="13" fill="var(--surface-muted)" stroke="var(--text-muted)" stroke-width="1.2" />
   <text x="436" y="255" font-size="13" fill="var(--text)">son/squash</text>
   <line x1="468" y1="265" x2="468" y2="290" stroke="var(--text-muted)" stroke-width="1.4" marker-end="url(#as1-ok)" />
-  <text x="16" y="354" font-size="13" fill="var(--text-muted)"><tspan font-weight="bold" fill="var(--text)">ağaç 90c95de · dal ucu ata mı: 1</tspan> · iki commit'in değişikliği tek commit'te, dala bağ yok</text>
+  <text x="16" y="354" font-size="13" fill="var(--text-muted)"><tspan font-weight="bold" fill="var(--text)">ağaç 90c95de · dal ucu ata: hayır (1)</tspan> · iki commit'in değişikliği tek commit'te, dala bağ yok</text>
 
   <text x="16" y="376" font-size="13" fill="var(--text-muted)"><tspan font-weight="bold" fill="var(--text)">3 · Rebase</tspan> · GitHub: Rebase and merge · son/rebase</text>
+  <rect x="16" y="388" width="96" height="40" rx="10" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="1.6" />
+  <text x="28" y="405" font-size="13" font-weight="bold" fill="var(--text)">31ad836</text>
+  <text x="28" y="421" font-size="13" fill="var(--text)">taban</text>
+  <line x1="178" y1="408" x2="116" y2="408" stroke="var(--text-muted)" stroke-width="1.4" marker-end="url(#as1-ok)" />
+  <line x1="64" y1="450" x2="64" y2="432" stroke="var(--text-muted)" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#as1-ok)" />
+  <text x="76" y="445" font-size="13" fill="var(--text-muted)">arada 2 commit</text>
   <rect x="180" y="388" width="96" height="40" rx="10" fill="var(--surface)" stroke="var(--border)" stroke-width="1.2" />
   <text x="192" y="405" font-size="13" font-weight="bold" fill="var(--text-muted)">f8db4cb</text>
   <text x="192" y="421" font-size="13" fill="var(--text-muted)">PDF şablonu</text>
@@ -70,8 +88,8 @@
   <rect x="544" y="395" width="88" height="26" rx="13" fill="var(--surface-muted)" stroke="var(--text-muted)" stroke-width="1.2" />
   <text x="556" y="413" font-size="13" fill="var(--text)">son/rebase</text>
   <line x1="588" y1="423" x2="588" y2="448" stroke="var(--text-muted)" stroke-width="1.4" marker-end="url(#as1-ok)" />
-  <text x="16" y="512" font-size="13" fill="var(--text-muted)"><tspan font-weight="bold" fill="var(--text)">ağaç 90c95de · dal ucu ata mı: 1</tspan> · aynı değişiklik yeni kimlikle, dala bağ yok</text>
+  <text x="16" y="512" font-size="13" fill="var(--text-muted)"><tspan font-weight="bold" fill="var(--text)">ağaç 90c95de · dal ucu ata: hayır (1)</tspan> · aynı değişiklik yeni kimlikle, dala bağ yok</text>
 
-  <text x="16" y="542" font-size="13" fill="var(--text)">Üç sonda dosyalar aynı, geçmiş farklı: fark, dal ucunun sondan ulaşılabilir olup olmadığında</text>
+  <text x="16" y="542" font-size="13" fill="var(--text)">Bu deneyde dosyalar aynı, geçmiş farklı: fark, dal ucunun sondan ulaşılabilir olup olmadığında</text>
   <text x="16" y="562" font-size="13" fill="var(--text-muted)">oklar Git'in yönünde, her commit ebeveynini gösterir · vurgulu: yöntemin yazdığı yeni commit</text>
 </svg>

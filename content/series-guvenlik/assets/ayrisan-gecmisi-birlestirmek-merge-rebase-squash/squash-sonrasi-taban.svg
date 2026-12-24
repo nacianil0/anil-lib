@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" role="img" aria-label="İki panel; oklar Git'in yönünde, her commit ebeveynini gösterir. Panel 1, y klonunda squash'tan sonra: üst çizgide f8db4cb, ad2634c, 3bfd1a1 ve vurgulu devam commit'i ec788df; kesikli origin/feature/fatura-pdf ec788df'i gösteriyor. Alt çizgide birleştirme tabanı 66098e2 ve vurgulu squash commit'i ac8d84d; kesikli origin/main ac8d84d'yi gösteriyor. 3bfd1a1'in ikinci ebeveyni 66098e2. Notlar: squash dalın commit'lerini kaydetmedi, ortak ata hâlâ 66098e2; fatura/pdf.ts tabanda yok, main kdv toplam, dal kdv oran-bazinda ekledi; aynı alanda iki farklı ekleme, add/add çatışması, merge-tree çıkışı 1. Panel 2, düzeltme: ac8d84d'nin üstünde vurgulu b2dff87, feature/fatura-kdv-oran onu gösteriyor; eski dal ec788df'de, kapanacak; git rebase --onto origin/main 3bfd1a1 yalnızca 3bfd1a1'den sonraki commit'i taşıdı.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 456" role="img" aria-label="İki panel; oklar ebeveyni gösterir. Panel 1, y klonunda squash'tan sonra: 31ad836'dan üstte fatura dalı f8db4cb, ad2634c, 3bfd1a1 ve devam commit'i ec788df; altta main, birleştirme tabanı 66098e2 ve squash commit'i ac8d84d. 3bfd1a1'in ikinci ebeveyni 66098e2. fatura/pdf.ts tabanda yok; main kdv toplam, dal kdv oran-bazinda ekledi: add/add çatışması, merge-tree çıkışı 1. PR birleştirme commit'iyle girseydi taban 3bfd1a1 olurdu: tek commit, çıkış 0. Panel 2, düzeltme: git rebase --onto origin/main 3bfd1a1 yalnız 3bfd1a1'den sonraki commit'i ac8d84d'nin üstüne taşıdı; yeni commit b2dff87, dalı feature/fatura-kdv-oran. Eski dal ec788df'de, kapanacak.">
   <defs>
     <marker id="as2-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M0,0 L10,5 L0,10 z" fill="var(--text-muted)" />
@@ -11,6 +11,12 @@
   <text x="460" y="54" font-size="13" fill="var(--text)">origin/feature/fatura-pdf</text>
   <line x1="548" y1="64" x2="548" y2="78" stroke="var(--text-muted)" stroke-width="1.4" marker-end="url(#as2-ok)" />
 
+  <rect x="16" y="82" width="96" height="40" rx="10" fill="var(--surface)" stroke="var(--text-muted)" stroke-width="1.2" />
+  <text x="28" y="99" font-size="13" font-weight="bold" fill="var(--text)">31ad836</text>
+  <text x="28" y="115" font-size="13" fill="var(--text-muted)">1.4.0 adayı</text>
+  <line x1="138" y1="102" x2="116" y2="102" stroke="var(--text-muted)" stroke-width="1.4" marker-end="url(#as2-ok)" />
+  <line x1="40" y1="168" x2="40" y2="126" stroke="var(--text-muted)" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#as2-ok)" />
+  <text x="50" y="145" font-size="13" fill="var(--text-muted)">arada 2 commit</text>
   <rect x="140" y="82" width="96" height="40" rx="10" fill="var(--surface)" stroke="var(--text-muted)" stroke-width="1.2" />
   <text x="152" y="99" font-size="13" font-weight="bold" fill="var(--text)">f8db4cb</text>
   <text x="152" y="115" font-size="13" fill="var(--text-muted)">PDF şablonu</text>
@@ -43,19 +49,20 @@
   <text x="16" y="256" font-size="13" fill="var(--text)">squash dalın commit'lerini kaydetmedi; ortak ata hâlâ 66098e2, 3bfd1a1'in ikinci ebeveyni</text>
   <text x="16" y="276" font-size="13" fill="var(--text-muted)">fatura/pdf.ts tabanda yok; main kdv = "toplam", dal kdv = "oran-bazinda" ekledi</text>
   <text x="16" y="296" font-size="13" font-weight="bold" fill="var(--accent)">aynı alanda iki farklı ekleme: add/add çatışması, merge-tree çıkışı 1</text>
+  <text x="16" y="316" font-size="13" fill="var(--text)">PR birleştirme commit'iyle girseydi taban 3bfd1a1 olurdu: tek commit, çıkış 0</text>
 
-  <text x="16" y="332" font-size="13" font-weight="bold" fill="var(--text)">Düzeltme, a klonunda: yalnızca yeni commit yeni dala taşındı</text>
-  <rect x="16" y="346" width="96" height="40" rx="10" fill="var(--surface)" stroke="var(--text-muted)" stroke-width="1.2" />
-  <text x="28" y="363" font-size="13" font-weight="bold" fill="var(--text)">ac8d84d</text>
-  <text x="28" y="379" font-size="13" fill="var(--text-muted)">squash</text>
-  <rect x="136" y="346" width="96" height="40" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.6" />
-  <text x="148" y="363" font-size="13" font-weight="bold" fill="var(--text)">b2dff87</text>
-  <text x="148" y="379" font-size="13" fill="var(--text)">devam</text>
-  <line x1="134" y1="366" x2="116" y2="366" stroke="var(--text-muted)" stroke-width="1.4" marker-end="url(#as2-ok)" />
-  <rect x="256" y="353" width="190" height="26" rx="13" fill="var(--surface-muted)" stroke="var(--text-muted)" stroke-width="1.2" />
-  <text x="270" y="371" font-size="13" fill="var(--text)">feature/fatura-kdv-oran</text>
-  <line x1="254" y1="366" x2="236" y2="366" stroke="var(--text-muted)" stroke-width="1.4" marker-end="url(#as2-ok)" />
-  <text x="466" y="371" font-size="13" fill="var(--text-muted)">eski dal ec788df'de, kapanacak</text>
-  <text x="16" y="408" font-size="13" fill="var(--text-muted)">git rebase --onto origin/main 3bfd1a1: yalnızca 3bfd1a1'den sonraki commit taşındı</text>
-  <text x="16" y="428" font-size="13" fill="var(--text-muted)">oklar Git'in yönünde · kesikli çerçeve: uzak izleme dalı · vurgulu: yeni commit</text>
+  <text x="16" y="348" font-size="13" font-weight="bold" fill="var(--text)">Düzeltme, a klonunda: yalnızca yeni commit yeni dala taşındı</text>
+  <rect x="16" y="362" width="96" height="40" rx="10" fill="var(--surface)" stroke="var(--text-muted)" stroke-width="1.2" />
+  <text x="28" y="379" font-size="13" font-weight="bold" fill="var(--text)">ac8d84d</text>
+  <text x="28" y="395" font-size="13" fill="var(--text-muted)">squash</text>
+  <rect x="136" y="362" width="96" height="40" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.6" />
+  <text x="148" y="379" font-size="13" font-weight="bold" fill="var(--text)">b2dff87</text>
+  <text x="148" y="395" font-size="13" fill="var(--text)">devam</text>
+  <line x1="134" y1="382" x2="116" y2="382" stroke="var(--text-muted)" stroke-width="1.4" marker-end="url(#as2-ok)" />
+  <rect x="256" y="369" width="190" height="26" rx="13" fill="var(--surface-muted)" stroke="var(--text-muted)" stroke-width="1.2" />
+  <text x="270" y="387" font-size="13" fill="var(--text)">feature/fatura-kdv-oran</text>
+  <line x1="254" y1="382" x2="236" y2="382" stroke="var(--text-muted)" stroke-width="1.4" marker-end="url(#as2-ok)" />
+  <text x="466" y="387" font-size="13" fill="var(--text-muted)">eski dal ec788df'de, kapanacak</text>
+  <text x="16" y="424" font-size="13" fill="var(--text-muted)">git rebase --onto origin/main 3bfd1a1: yalnızca 3bfd1a1'den sonraki commit taşındı</text>
+  <text x="16" y="444" font-size="13" fill="var(--text-muted)">oklar Git'in yönünde · kesikli çerçeve: uzak izleme dalı · vurgulu: yeni commit</text>
 </svg>

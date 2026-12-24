@@ -5,36 +5,36 @@ slug: kurali-platforma-yazmak-ruleset-dal-korumasi-bypass
 category: organization-governance
 level: advanced
 reading_order: 12
-summary: "Bir yöneticinin yanlışlıkla main'e gönderdiği, hiçbir onaydan geçmeyen commit'ten başlar. Kuralı küçük bir kancayla yeniden kurup reddin nerede verildiğini, aynı dala denk gelen ruleset'lerin nasıl toplandığını ve bypass'ın neden kurala değil ruleset'e yazıldığını gösterir. Bir hedef örüntüsünün hangi dalı gerçekten yakaladığını, tek başına yarım kalan kuralları ve bypass modlarının geride ne bıraktığını deneyle okur; acil düzeltmenin bypass'sız yolunu, kural değişikliğinin izini ve dört ruleset'lik bir politikayı kurar."
+summary: "Kural yazılıyken bir yöneticinin PR'sız push'u neden geçti? Reddi kimin verdiğini, bir kuralın hangi dalı ve etiketi gerçekten gördüğünü ve kuralın dışına çıkan push'un geride ne bıraktığını küçük bir deney deposunda gösterir."
 tags:
   - github
   - ruleset
   - dal-korumasi
   - bypass
   - denetim-kaydi
-content_hash: sha256:b273ea4e0133c25468be161aefc03d41d2c0b1f5526a99c9735cee9b1c2c37a7
+content_hash: sha256:e36bf4c758b47a2d93e942d7aefac20c4c5925169f9116c0fc49376eee7c9ff3
 classification_version: 1
 classification_batch: 5
-revised_at: "2026-12-23"
-revision_note: "Onayı anlatan paragraf ve karar kartı düzeltildi: Copilot onayı kapalıyken de zorunlu onay bir insanın baktığını göstermez; Actions izin veriyorsa bir iş akışının onayı da sayılıyor."
+revised_at: "2026-12-24"
+revision_note: "Düzeldi: zorunlu onay bir insanın baktığını kanıtlamaz; pull_request kuralı sıfır onayla da listede görünür, ayarı okunmalı; commit'in sürüm dalında olması incelendiğini göstermez."
 ---
 ## Kural vardı, push geçti
 
-10 Kasım Salı, 09.20. `belge-servisi`'nde sabahtan beri açılan ya da yeni commit alan her PR aynı satırda bekliyor: gerekli kontrol `test` hiç başlamıyor. Nedeni `main`'in ucundaki commit. `platform-a` bir akşam önce iş akışı dosyasıyla deneme yaparken kendi dalında olduğunu sanmış, `pull_request` ile `merge_group` tetikleyicilerini silip push etmiş. Commit'in PR'ı yok, onayı yok; push da reddedilmemiş. Oysa `main` 22 Ekim akşamından beri yalnızca PR'la ilerliyor ve bunu bir toplantı notu değil, platformdaki dal koruması söylüyor. Kural yazılıydı ama `platform-a` için geçerli değildi: klasik dal korumasının kısıtları varsayılan olarak depoda Admin olanlara uygulanmaz.
+10 Kasım Salı, 09.20. `belge-servisi`'nde sabahtan beri açılan ya da yeni commit alan her PR aynı satırda bekliyor: gerekli kontrol `test` hiç başlamıyor. Nedeni `main`'in ucundaki commit. `platform-a` bir akşam önce, 9 Kasım'da, iş akışı dosyasıyla deneme yaparken kendi dalında olduğunu sanmış, `pull_request` ile `merge_group` tetikleyicilerini silip push etmiş. Bir PR'ın kontrolü, PR'ın `main` ile deneme birleştirmesindeki iş akışı dosyasına göre başlar; tetikleyiciler `main`'den silinince o dosyaya dokunmayan her PR'ın deneme birleştirmesinden de silinmiş olur. `platform-a`'nın commit'inin ne PR'ı var ne onayı; push da reddedilmemiş. Oysa `main` 22 Ekim akşamından beri yalnızca PR'la ilerliyor ve bunu bir toplantı notu değil, platformdaki dal koruması söylüyor. Kural yazılıydı ama `platform-a` için geçerli değildi: klasik dal korumasının kısıtları varsayılan olarak depoda Admin olanlara uygulanmaz.
 
 Ekip bunun üzerine koruma ayarlarını ref ref okuyor ve iki boşluk daha buluyor. `release/1.4` için hiç kural yok, `v*` etiketleri için de. "Yayımlanmış etiket taşınmaz" ve "sürüm dalına da incelemeden girilmez" kararları alındı, ama yalnızca ekibin notlarında duruyor.
 
 Korunacak varlık bu ref'ler: `main`, `release/1.4` ve yayımlanmış etiketler. Hangi kodun sürüm olduğunu onlar söylüyor. Saldırganın yeteneği, yazabilen sekiz hesaptan birini ya da yazma izinli deploy anahtarını ele geçirmek; yanlış dalda kalmış bir terminal aynı sonucu kötü niyet olmadan üretir. Güven sınırı, push isteğinin ref'i tutan platforma vardığı yerde. Kırılan varsayım şu: kural yazıldıysa herkese, her dala ve her etikete uygulanıyordur.
 
-Bu varsayımı OWASP'ın CI/CD risk listesi ilk maddesinde hedef alır: CICD-SEC-1, belirli kullanıcıların ya da dalların korumanın dışında bırakılmasını incelenmemiş kodun yolu olarak sayar. Top 10:2025'in A03 kategorisi, hiç kimsenin tek başına, başka bir insanın gözetimi olmadan kod yazıp üretime kadar taşıyamamasını ister. SSDF v1.1'in PS.1 uygulaması da yetkisiz değişikliğin iki türünü birlikte anar: kasıtsız olanı ve kasıtlı olanı. Geriye iki iş kalıyor: beklentiyi platforma yazmak ve yazıldığı gibi çalıştığını göstermek.
+OWASP'ın CI/CD risk listesi bu boşluğu ilk maddesinde sayar: CICD-SEC-1, belirli kullanıcıların ya da dalların korumanın dışında bırakılmasını incelenmemiş kodun yolu olarak gösterir.
 
 ## Kararı ref'i tutan taraf verir
 
-Push, uzak depodan bir ref'i oynatmasını istemektir; kararı, isteği yapan değil, ref'i tutan taraf verir. Git'in kendisinde bu kararı verebilen yerlerden biri `update` **kancası (hook)**: uzak depo güncelleyeceği her ref için bu betiği bir kez çağırır, sıfırdan farklı bir çıkış o ref'i yerinde bırakır. GitHub'ın kuralları içeride nasıl çalıştırdığını göremiyoruz, ama reddin geldiği yer aynı; bu yazının kurallarını o yüzden küçük bir kancaya yazıp deneyeceğiz. Deney deposu kısa ve yeniden kurulmuş; commit kimlikleri önceki yazılardakilerle aynı değil, iş akışı dosyası tek satıra indirilmiş. Çıktılar Git 2.55.0 (Windows için Git) ile alındı, genel Git ayarların `GIT_CONFIG_GLOBAL` ile devre dışı:
+Push, uzak depodan bir ref'i oynatmasını istemektir; kararı, isteği yapan değil, ref'i tutan taraf verir. Git'in kendisinde bu kararı verebilen yerlerden biri `update` **kancası (hook)**: uzak depo güncelleyeceği her ref için bu betiği bir kez çağırır, sıfırdan farklı bir çıkış o ref'i yerinde bırakır. GitHub'ın kuralları içeride nasıl çalıştırdığını göremiyoruz, ama reddin geldiği yer aynı; bu yazının kurallarını o yüzden küçük bir kancaya yazıp deneyeceğiz. Deney deposu kısa ve yeniden kurulmuş; commit kimlikleri önceki yazılardakilerle aynı değil, iş akışı dosyası tek satıra indirilmiş. Çıktılar Git 2.55.0 (Windows için Git) ile alındı. Blokları yeni bir `bash` oturumunda sırayla çalıştır, bitince `exit` ile çık: ilk blok genel Git ayarlarını, yani imza ve kanca ayarların dahil, o oturum için devre dışı bırakıyor.
 
 ```bash
 # Nerede: boş bir geçici klasör; bash (Windows'ta Git Bash, macOS'ta önce bash yaz) · Önkoşul: Git 2.38 ya da sonrası
-# Değişen durum: yalnızca bu klasör: origin.git (bare depo) ve a klonu · Veri kaybı riski: yok
+# Değişen durum: bu klasör (origin.git bare deposu, a klonu) ve bu oturumun Git değişkenleri · Veri kaybı riski: yok
 # Doğrulama: üç commit, bir sürüm dalı, bir etiket
 cd "$(mktemp -d)"
 : > bos.gitconfig                      # kendi Git ayarların deneye karışmasın
@@ -121,9 +121,9 @@ gelistirici-a: push 0
 
 Kural dosyası yokken kanca push'u geri çevirdi, hiçbir ref oynamadı. Hata yolunu incelediğimiz yazıdaki ayrım burada tek bir satır: karar alınamadığında `exit 1` fail-closed, `exit 0` fail-open olurdu.
 
-Modelin üç sınırı var. PR yolu yok: GitHub'da birleştirme, koşullar sağlanınca ref'i platformun kendisinin oynatmasıdır; burada her doğrudan push PR'sız sayılıyor. Kimlik yalnızca bir ortam değişkeni. Uzak depo aynı diskte durduğu için kanca da push edenin makinesinde koşuyor; isteyen betiği değiştirir. Platformda ise push eden hesap kimlik doğrulamasından geçer, kuralı çalıştıran süreç de onun elinde değildir.
+Modelin dört sınırı var. PR yolu yok: GitHub'da birleştirme, koşullar sağlanınca ref'i platformun kendisinin oynatmasıdır; burada her doğrudan push PR'sız sayılıyor. Kimlik yalnızca bir ortam değişkeni. Kanca örüntüyü var olan ref'lerde arar; yeni açılan bir dal ya da etiket hiçbir satıra takılmaz, bu yüzden oluşturma kısıtı burada denenmez. Uzak depo aynı diskte durduğu için kanca da push edenin makinesinde koşuyor; isteyen betiği değiştirir. Platformda ise push eden hesap kimlik doğrulamasından geçer, kuralı çalıştıran süreç de onun elinde değildir.
 
-Şimdi 9 Kasım'daki kazanın benzeri, bu kez kuralın uygulandığı bir hesapla. 11 Kasım 09.20'de `gelistirici-a` şablon değişikliğini `main`'deyken commit edip push ediyor; ardından etiketi zorla taşımayı deniyor:
+Asıl depo 10 Kasım'da bir PR'la düzeldi; aşağıdaki 11 Kasım, deney deposunun günü. 9 Kasım'daki kaza burada kuralın uygulandığı bir hesapla yineleniyor: `gelistirici-a` 09.20'de şablon değişikliğini `main`'deyken commit edip push ediyor, ardından etiketi zorla taşımayı deniyor:
 
 ```bash
 # Nerede: a klonu, main · Önkoşul: önceki blok · Değişen durum: yerel main bir commit ilerler; uzak depo aynı kalır
@@ -145,7 +145,7 @@ gelistirici-a: push 1
 ## main...origin/main [ahead 1]
 ```
 
-*Gözlem ve kanıt.* İki reddi de uzak depo verdi ve iki ref de yerinde. Commit kaybolmadı; yerel `main`, `origin/main`'in bir ilerisinde. *Seçenekler.* Kuralı beş dakikalığına kapatmak, commit'i silip baştan yazmak ya da commit'e kendi dalını verip yerel `main`'i geri sarmak. *Güvenli karar.* Üçüncüsü ve bu sırayla: önce dal açılır, sonra `main` geri sarılır. Önce `git reset --hard origin/main` deseydin commit'e yalnızca reflog'dan ulaşılırdı; aşağıdaki `branch -f`'i ise Git, üzerinde durduğun dal için zaten reddeder:
+İki reddi de uzak depo verdi ve iki ref de yerinde. Commit kaybolmadı; yerel `main`, `origin/main`'in bir ilerisinde. Kuralı beş dakikalığına kapatmak ya da commit'i silip baştan yazmak gerekmiyor: önce commit'e kendi dalını verir, sonra yerel `main`'i geri sararsın. Sırayı ters çevirip önce `git reset --hard origin/main` deseydin commit'i hiçbir dal tutmazdı; ona ancak reflog'dan ya da bir sonraki `reset` veya `merge`'e kadar `ORIG_HEAD`'den ulaşırdın. Aşağıdaki `branch -f`'i ise Git, üzerinde durduğun dal için zaten reddeder:
 
 ```bash
 # Nerede: a klonu, main · Önkoşul: önceki blok · Değişen durum: yeni dal a69be99'u tutar, yerel main geri gelir
@@ -163,9 +163,9 @@ a69be99 (HEAD -> fatura/sablon-v3, origin/fatura/sablon-v3) fatura: şablon v3
 595fce9 (origin/main, origin/deneme, main) fatura: e-imza arayüzü (1.5)
 ```
 
-![Solda gelistirici-a'nın klonu, sağda uzak depo, aralarında kesikli sınır. Önce, reddedilen push'tan sonra: klonda 595fce9 e-imza ve üstünde vurgulu a69be99 şablon v3; main a69be99'da, kesikli origin/main 595fce9'da. Kesikli push main oku sınırdan önce çarpıyla bitiyor: ret, push-yok. Uzak depoda main 595fce9'da. Sonra, aynı commit kendi dalında: klonda main 595fce9'da; a69be99'u fatura/sablon-v3 ve kesikli origin/fatura/sablon-v3 gösteriyor. push dal oku uzak depoya varıyor: kabul. Orada main 595fce9'da kaldı, fatura/sablon-v3 a69be99'da.](assets/yanlis-push-kurtarma.svg "Şekil 1 — Reddedilen push'tan sonra commit'i kendi dalına almak")
+![Solda gelistirici-a'nın klonu, sağda uzak depo, aralarında kesikli sınır. Önce, reddedilen push'tan sonra: klonda 595fce9 e-imza ve üstünde vurgulu a69be99 şablon v3; main a69be99'da, kesikli origin/main 595fce9'da. Kesikli push main oku sınırı geçiyor ve uzak depodaki main'in önünde çarpıyla bitiyor: ret, push-yok. Orada main 595fce9'da. Sonra, aynı commit kendi dalında: klonda main 595fce9'da; a69be99'u fatura/sablon-v3 ve kesikli origin/fatura/sablon-v3 gösteriyor. push dal oku uzak depoya varıyor: kabul. Orada main 595fce9'da kaldı, fatura/sablon-v3 a69be99'da.](assets/yanlis-push-kurtarma.svg "Şekil 1 — Reddedilen push'tan sonra commit'i kendi dalına almak")
 
-Şekil 1'in alt satırında commit artık bir PR'a hazır. *Kalan risk.* Ret, kuralın uygulandığı hesaplar için geldi. Aynı kaza bypass izni olan birinin terminalinde hâlâ kabul edilir.
+Şekil 1'in alt satırında commit artık bir PR'a hazır. Ret ise kuralın uygulandığı hesaplar için geldi; aynı kaza, bypass izni olan birinin terminalinde hâlâ kabul edilir.
 
 ## Kurallar toplanır, en kısıtlayıcısı kalır
 
@@ -199,20 +199,20 @@ platform-a refs/heads/main inceleme/push-yok
 
 ![Solda üç deneme, ortada gecmis ve inceleme kutuları, sağda main. gecmis: zorla push, silme yok; bypass listesi boş. inceleme: main yalnızca PR'la; bypass listesi platform-a. gelistirici-a, doğrudan push: gecmis'te ileri, geçer; inceleme'nin kenarında çarpı, PR yok, ret. platform-a, doğrudan push, vurgulu ok: gecmis'te ileri, geçer; inceleme'de PR yok, bypass, iz kalır; ok main'e varıyor. platform-a, main'i geri sarma: gecmis'in kenarında çarpı, zorla, ret. İki ruleset de main'i hedefliyor; aralarında öncelik yok, ikisi de geçilmeli.](assets/iki-ruleset-uc-deneme.svg "Şekil 2 — Aynı dalı hedefleyen iki ruleset ve üç deneme")
 
-Klasik dal korumasında aynı ayrım ruleset ruleset değil, ayar ayar kurulur: bir dala tek bir klasik kural uygulanır, PR şartının ve zorla push'un kendi izin listeleri vardır. Listeler boş olsa da kısıtlar, "Do not allow bypassing the above settings" seçilmedikçe depoda Admin olanlara uygulanmaz. (Zorla push'ta belge tutarlı değil: genel sayfa muafiyeti ayırmadan yazar, kurulum adımları bu ayarı yöneticiler dahil herkese uygulanan kurallar arasında sayar.) Ruleset'te Admin de owner da ancak listeye yazılırsa kuralın dışına çıkar. "Admin'im, kurala ihtiyacım yok" cümlesi hedefi karıştırıyor: kural Admin'in yetkisini değil, yanlış dalda kalmış terminalini ve çalınmış oturumunu karşısına alıyor.
+Klasik dal korumasında aynı ayrım ruleset ruleset değil, ayar ayar kurulur: bir dala tek bir klasik kural uygulanır, PR şartının ve zorla push'un kendi izin listeleri vardır. Listeler boş olsa da kısıtlar, "Do not allow bypassing the above settings" seçilmedikçe depoda Admin olanlara uygulanmaz. (Zorla push'ta belge tutarlı değil: genel sayfa muafiyeti ayırmadan yazar, kurulum adımları bu ayarı yöneticiler dahil herkese uygulanan kurallar arasında sayar.) Ruleset'te Admin de owner da ancak listeye yazılırsa kuralın dışına çıkar. "Admin'im, kurala ihtiyacım yok" cümlesi hedefi karıştırıyor: kural Admin'in yetkisini değil, yanlış dalda kalmış terminalini ve çalınmış SSH anahtarını karşısına alıyor. Çalınmış bir yönetici oturumu ise kuralın kendisini de kapatabilir. GitHub ruleset düzenlerken yeniden kimlik doğrulaması ister, ama doğrulanan oturumda iki saat boyunca bir daha sormaz; bu hesaba karşı kalan önlem, kuralı onun değiştiremeyeceği bir düzeye yazmak ve değişikliğin kaydını okumaktır.
 
 ## Kural hangi ref'i görüyor?
 
 Kurallar toplanır, ama yalnızca hedef örüntüsünün yakaladığı ref için.
 
-> **Teşhis et:** Ekip sürüm dalını da korumak için `surum` ruleset'ini yazdı; durumu Active, bypass listesi boş. `gelistirici-d` denemek için `release/1.4`'e PR'sız push ediyor. Ne olur?
+Ekip sürüm dalını da korumak için `surum` ruleset'ini yazdı; durumu Active, bypass listesi boş. `gelistirici-d` denemek için `release/1.4`'e PR'sız push ediyor. Yanıtı okumadan tahmin et: push geçer mi?
 
 ```text
 ruleset   hedef örüntüsü         kurallar
 surum     refs/heads/release*    PR'sız push yok, zorla push yok, silme yok
 ```
 
-Push geçer. Örüntüdeki `*`, `/` karakterinde durur: `release*`, `release-1.4`'ü yakalar, `release/1.4`'ü yakalamaz. Kurallar doğru, bypass listesi boş, durum Active; hedefte ise hiçbir dal yok. İyi bir cevap kuralın içeriğinden önce kapsamına bakar, örüntüyü gerçek dal adıyla dener ve yarın açılacak `release/1.5`'i de düşünür; hedefe tek tek `release/1.4` yazmak bugünü kapatır, bir sonraki sürüm dalını yine açık bırakır. Zayıf cevap "Active ve bypass'ı yok, demek ki reddeder" diyerek ayar ekranını sonucun yerine koyar ya da `gelistirici-d`'nin fazla yetkisi olduğunu söyler; Write bu dala yazmaya zaten yeter, eksik olan kuraldır. Kancada da sonuç aynı:
+Geçer. Örüntüdeki `*`, `/` karakterinde durur: `release*`, `release-1.4`'ü yakalar, `release/1.4`'ü yakalamaz. Kurallar doğru, bypass listesi boş, durum Active; hedefte ise hiçbir dal yok. Bu yüzden kuralın içeriğinden önce kapsamına bakılır ve örüntü gerçek dal adıyla denenir. Hedefe tek tek `release/1.4` yazmak bugünü kapatır, bir sonraki sürüm dalını yine açık bırakır. `gelistirici-d`'nin yetkisini kısmak da çözüm değil: Write bu dala yazmaya zaten yeter, eksik olan kuraldır. Kancada da sonuç aynı:
 
 ```bash
 # Nerede: a klonu · Önkoşul: önceki blok · Değişen durum: origin/release/1.4 PR'sız bir commit ilerler
@@ -233,9 +233,9 @@ release/*: 1 dal
 release/**/*: 1 dal
 ```
 
-GitHub'ın belgesi aynı davranışı `FNM_PATHNAME` bayrağıyla açıklar: `release/*` tek düzey iner, `release/**/*` ise `release/` ile başlayan bütün dalları kapsar. Git'in `for-each-ref` komutu bu üç örüntüde aynı sonucu veriyor; yerel deneme iyi bir ön eleme ama kanıt değil, çünkü Git `release/**` ile de her düzeye iner ve belge bu biçimi hiç anmaz. Tuzak dışlama örüntülerinde ve etiketlerde de var: `v*`, `pkg/v1.4.0` etiketini kapsamaz. Kaydettikten sonra soruyu platforma sor: `rules/branches/{dal}` uç noktası, dal henüz açılmamış olsa bile ona uygulanacak etkin kuralları döndürür; boş liste, etkin hiçbir ruleset'in o dalı görmediğini söyler.
+GitHub örüntüleri `fnmatch` kurallarıyla, `FNM_PATHNAME` bayrağı açıkken okur; `*`'ın `/`'te durması bu bayraktan gelir. `release/*` tek düzey iner, `release/**/*` ise `release/` ile başlayan bütün dalları kapsar. Git'in `for-each-ref` komutu bu üç örüntüde aynı sonucu veriyor; yerel deneme iyi bir ön eleme ama kanıt değil, çünkü Git `release/**` ile de her düzeye iner ve belge bu biçimi hiç anmaz. Tuzak dışlama örüntülerinde ve etiketlerde de var: `v*`, `pkg/v1.4.0` etiketini kapsamaz. Kaydettikten sonra soruyu platforma sor: `rules/branches/{dal}` uç noktası, dal henüz açılmamış olsa bile ona uygulanacak etkin kuralları döndürür; boş liste, etkin hiçbir ruleset'in o dalı görmediğini söyler.
 
-Etiketlerde ise örüntüyü düzeltmek yetmez. Etiket ayrı bir ref ailesidir; dalı hedefleyen hiçbir kural onu görmez, hedefi etiket olan ayrı bir ruleset ister.
+Etiketlerde ise örüntüyü düzeltmek yetmez. Etiket ayrı bir ref ailesidir; dalı hedefleyen hiçbir kural onu görmez, hedefi etiket olan ayrı bir ruleset ister. Gerçek adla sorabileceğin uç nokta da yalnızca dallar için var. Etiket örüntüsünü test deposunda, gerçek biçimli bir etiketi açmayı ve taşımayı deneyerek sına.
 
 ## Tek başına yarım kalan kurallar
 
@@ -247,9 +247,9 @@ Bir kuralın adı, engellediğinden fazlasını çağrıştırır. Beşinin tek 
 | Onay zorunlu | Onaydan sonra gelen push | Yeni push'ta onayın düşmesi, son push'u başkasının onaylaması |
 | Kontrol zorunlu | Base'in eski hâline karşı alınmış yeşil | Dalın base'le güncel olma şartı ya da birleştirme kuyruğu |
 | Zorla push yok | Dalı silip aynı adla yeniden göndermek | Silme yok |
-| Etikette zorla push ve silme yok | Etiketi ileriye taşımak | Güncellemeyi de kısıtlamak |
+| Etikette zorla push ve silme yok | Etiketi ileriye taşımak (modelimizde; GitHub belgesi yazmıyor) | Güncellemeyi de kısıtlamak |
 
-Onay satırının iki koşulu ruleset'te değil, organizasyon ve depo ayarlarında: Actions'ta izin verildiyse iş akışının, Copilot incelemesinde açıldıysa 1 Eylül 2026'dan beri Copilot'un onayı da sayılıyor. Aralık 2026'da yeni organizasyonlarda ikisi de kapalı gelir, eskilerde Actions izni açık olabilir; "bir onay" tek başına A03'ün istediği insan gözetimini göstermez.
+Onay satırının iki koşulu ruleset'te değil, organizasyon ve depo ayarlarında: Actions'ta izin verildiyse iş akışının, Copilot incelemesinde açıldıysa 1 Eylül 2026'dan beri Copilot'un onayı da sayılıyor. Aralık 2026'da yeni organizasyonlarda ikisi de kapalı gelir, eskilerde Actions izni açık olabilir. Top 10:2025'in A03 kategorisi ise hiç kimsenin, başka bir insanın gözetimi olmadan tek başına kod yazıp üretime kadar taşıyamamasını ister; "bir onay" şartı bunu tek başına göstermez.
 
 Tabloda en kolay kaçanı son satır. Belgeye göre yeni ruleset'te silme kısıtı ile zorla push engeli önceden seçili gelir; güncelleme kısıtı için böyle bir not yok. `v1.4.0`'ı `main`'in ucuna taşımak ise geçmiş açısından ileri sarma. Modelde yalnızca o iki kural varken etiket yerinden oynuyor:
 
@@ -270,7 +270,7 @@ gelistirici-a: push 0
 
 İki kuralın etkisi önceki yazılara uzanıyor. Doğrusal geçmiş, depoda squash ya da rebase'in açık olmasını ister. Birleştirme yöntemi PR kuralının içinden de seçilebilir; aşağıdaki politika doğrusal geçmişi bu yoldan alıyor. Ruleset ile depo ayarı birbirini ezmez: kesişimleri boşsa hiçbir PR giremez.
 
-İmzalı commit kuralı dala yalnızca imzalanmış ve doğrulanmış commit'leri alır. Git'in zihinsel modelini kurduğumuz yazıda yazar adının serbest metin olduğunu görmüştük; imza, commit'i doğrulanabilen bir anahtara bağlar. O anahtar yazarın olmayabilir: arayüzden yapılan squash birleştirmesini GitHub kendi anahtarıyla imzalar. Kodun doğru olduğunu ise hiçbir imza söylemez. Bedeli var: bot hesapları da imzalamak zorunda, PR'daki imzasız tek bir commit squash birleştirmesini bile durdurabilir. Aşağıdaki politika bu yüzden imzayı henüz şart koşmuyor; herkesin anahtarı kurulana kadar değişikliği kimin kabul ettiğini PR ve onay kaydı söyler.
+İmzalı commit kuralı dala yalnızca imzalanmış ve doğrulanmış commit'leri alır. Git'in zihinsel modelini kurduğumuz yazıda yazar adının serbest metin olduğunu görmüştük; imza, commit'i doğrulanabilen bir anahtara bağlar. O anahtar yazarın olmayabilir: arayüzden yapılan squash birleştirmesini GitHub kendi anahtarıyla imzalar. Kodun doğru olduğunu ise hiçbir imza söylemez. Bedeli var: bot hesapları da imzalamak zorunda, PR'daki imzasız tek bir commit squash birleştirmesini bile durdurabilir. Anahtarları kurmak da yetmez: GitHub, "Rebase and merge" ile yeniden yazdığı commit'i imzalayamaz, yani imza kuralı açılınca bu birleştirme yolu kapanır. Aşağıdaki politika rebase'e yer bıraktığı için imzayı henüz şart koşmuyor; değişikliği kimin kabul ettiğini PR ve onay kaydı söylüyor.
 
 ## Bypass bir yetkidir, modu da izidir
 
@@ -284,16 +284,16 @@ gelistirici-a: push 0
 | For pull requests only (`pull_request`) | Değişiklik PR'dan gelir; hesap PR'ı kurallar sağlanmadan birleştirebilir | PR'ın kendisi ve bypass kaydı |
 | Exempt (`exempt`) | Kurallar bu hesap için çalışmaz | Bypass kaydı oluşmaz |
 
-*Güvenli karar.* İki otomasyon listeden çıkar. `platform`'un yerine iki kişilik bir `acil-durum` takımı yalnızca PR modunda yazılır; `gecmis`'in ve etiketi taşımayı, silmeyi yasaklayan kuralın listesi boş kalır. Listedeki her satırın bir sahibi ve bir gözden geçirme tarihi olur; tarihi platform değil, erişim listesindeki bitiş koşulu gibi sen tutarsın. *Kalan risk.* `acil-durum`'daki bir hesabı ele geçiren, PR'ını tek başına birleştirebilir. Mod onu durdurmaz, görünür kılar.
+*Güvenli karar.* İki otomasyon listeden çıkar. `platform`'un yerine iki kişilik, görünür bir `acil-durum` takımı yalnızca PR modunda yazılır (gizli takım bypass listesine eklenemez); `gecmis`'in ve etiketi taşımayı, silmeyi yasaklayan kuralın listesi boş kalır. Listedeki her satırın bir sahibi ve bir gözden geçirme tarihi olur; tarihi platform değil, erişim listesindeki bitiş koşulu gibi sen tutarsın. *Kalan risk.* `acil-durum`'daki bir hesabı ele geçiren, PR'ını tek başına birleştirebilir. Mod onu durdurmaz, görünür kılar.
 
-> **Teşhis et:** 11 Kasım 17.45, deney deposunda gün sonu. `platform-a` bypass kayıtlarını sayıyor: "`main`'e bugün bir kez PR'sız yazılmış." Aynı günün iki satırı aşağıda. Bu cümleyi bu kayıttan kurabilir mi?
+11 Kasım 17.45, deney deposunda gün sonu. `platform-a` bypass kayıtlarını sayıyor: "`main`'e bugün bir kez PR'sız yazılmış." Aynı günün iki satırı aşağıda. Bu cümleyi bu kayıttan kurabilir mi?
 
 ```text
 09.40  bypass kaydı         platform-a, main, inceleme: PR'sız push
 17.20  ruleset değişikliği  platform-a, inceleme: bypass modu always -> exempt
 ```
 
-Kuramaz; kayıt yalnızca 17.20'ye kadarını anlatıyor. O dakikadan sonra kural `platform-a` için çalışmıyor ve çalışmayan kural bypass kaydı da bırakmıyor. Sıfır kayıt, sıfır push demek değil. İyi bir cevap sayının hangi aralığı kapsadığını söyler, kalan aralığı kuraldan bağımsız bir kaynakla, dalın kendi geçmişiyle doldurur ve mod değişikliğini başlı başına bir olay sayar: kaydı kapatan işlem, kayıttan daha önemlidir. Zayıf cevap kayıt sayısını push sayısının yerine koyar, `exempt`'i "daha rahat bir `always`" diye okur ya da yalnızca `platform-a`'nın niyetini tartışır. Niyet iyi de olabilir; sayı yine yanlış. Aradaki yirmi beş dakikada olan:
+Kuramaz; kayıt yalnızca 17.20'ye kadarını anlatıyor. O dakikadan sonra kural `platform-a` için çalışmıyor ve çalışmayan kural bypass kaydı da bırakmıyor. Sıfır kayıt, sıfır push demek değil. Kalan aralığı kuraldan bağımsız bir kaynak, dalın kendi geçmişi doldurur. Mod değişikliği de başlı başına bir olaydır: kaydı kapatan işlem, kayıttan daha önemlidir. Aradaki yirmi beş dakikada olan:
 
 ```bash
 # Nerede: a klonu · Önkoşul: önceki bloklar · Değişen durum: inceleme'nin bypass modu; origin/main PR'sız bir commit daha ilerler
@@ -314,9 +314,13 @@ platform-a refs/heads/main inceleme/push-yok
 
 GitHub bu modu duyururken muaf hesap için kuralların sessizce atlandığını yazdı ve güvenilen, yüksek hacimli otomasyonu örnek verdi. İnsan hesabına `exempt` verilmez; otomasyona da ancak sınırı ve sahibi yazılıysa verilir.
 
-Asıl depodaki onarım bypass istemedi: `main` 10 Kasım'da `gelistirici-b`'nin açtığı bir PR'la düzeldi. Tetikleyicileri geri getiren PR, ekip akışı yazısında gördüğümüz gibi kendi deneme birleştirmesindeki iş akışıyla sınanır, yani `test` onda koşar. Onayı `.github/`'ın kod sahibi `platform-a` verdi; bekleyen PR'ların dalları `main`'le güncellenince kontrol onlarda da başladı.
+Asıl depodaki onarım bypass istemedi: `main` 10 Kasım'da `gelistirici-b`'nin açtığı bir PR'la düzeldi. Tetikleyicileri geri getiren PR'ın deneme birleştirmesinde iş akışı yeniden `pull_request`'i dinlediği için `test` onda koştu; onayı `.github/`'ın kod sahibi `platform-a` verdi. Bekleyen PR'ların dalları `main`'le güncellenince kontrol onlarda da başladı.
 
-Bypass'ın bir gerekçesi daha var: acil düzeltme. *Gözlem ve kanıt.* 1.4.1'de gece yarısı bir hata çıktı ve onaylayabilecek kimse uyanık değil. *Seçenekler.* Kuralı kapatmak, `release/1.4`'e bypass'la push etmek ya da önceki yapı çıktısına dönmek. *Güvenli karar.* Sonuncusu: sürüm yazısındaki geri dönüş yeni kod istemediği için bu yazının dal ve etiket kurallarına çarpmaz. Hedef sürüm yine güvenlik kapısından geçer; düzeltme sabah, base'i `release/1.4` olan bir PR'la gelir. Geri dönülemiyorsa, örneğin veri şeması ilerlediyse, `acil-durum` takımı PR'ı onaysız birleştirir, inceleme ertesi iş günü yapılır. Nöbet listesinde iki kişi daha olmalı: yeni `v*` etiketini açabilen bir sürüm sorumlusu ve üretim ortamı onay istiyorsa dağıtımı onaylayacak biri. PR modundaki bypass gerekli kontrolleri de aşabilir; testin acilde de koşmasını istiyorsan `test`'i bypass listesi boş ayrı bir ruleset'e yaz. *Kalan risk.* CICD-SEC-1, incelenmemiş kod push edebilen hesabın o deponun dağıtım hattını tetikleyememesini ister. İki yetki aynı kişideyse bypass tek başına üretime giden bir yoldur; bu yüzden etiketi, PR'ı birleştirenden başka biri açar.
+Bypass'ın bir gerekçesi daha var: acil düzeltme. 1.4.1'de gece yarısı bir hata çıktığını ve onaylayabilecek kimsenin uyanık olmadığını düşün. İlk yol önceki yapı çıktısına dönmek; kuralı kapatmak ya da `release/1.4`'e bypass'la push etmek gerekmez. Sürüm yazısındaki geri dönüş yeni kod istemediği için bu yazının dal ve etiket kurallarına çarpmaz. Hedef sürüm yine güvenlik kapısından geçer; düzeltme sabah, base'i `release/1.4` olan bir PR'la gelir.
+
+Geri dönülemiyorsa, örneğin veri şeması ilerlediyse, `acil-durum` takımı PR'ı onaysız birleştirir, inceleme ertesi iş günü yapılır. Nöbet listesinde iki kişi daha olmalı: yeni `v*` etiketini açabilen bir sürüm sorumlusu ve üretim ortamı onay istiyorsa dağıtımı onaylayacak biri. `test` onayla aynı ruleset'te olduğu için PR modundaki bypass onu da aşar. Aşağıdaki politika bunu bilerek kabul ediyor: test altyapısı bozuksa gece düzeltmesi beklemesin. `test` yine koşar, kırmızı kalırsa ertesi günün incelemesine girer. Acilde de geçmesi şart olsun istiyorsan `test`'i bypass listesi boş ayrı bir ruleset'e yaz.
+
+Acil durum yolu bir riski açık bırakır. CICD-SEC-1, incelenmemiş kod push edebilen hesabın o deponun dağıtım hattını tetikleyememesini ister. İki yetki aynı kişideyse bypass tek başına üretime giden bir yoldur; bu yüzden etiketi, PR'ı birleştirenden başka biri açar.
 
 ## Kural o gece de açık mıydı?
 
@@ -325,15 +329,16 @@ Kuralın bugün açık olması, olay anında açık olduğunu göstermez. Yazıl
 | Soru | Nerede | Kim okur | Sınırı |
 |---|---|---|---|
 | Bu dalda şimdi ne geçerli? | Rulesets sayfası, `rules/branches` | Depoyu okuyan | Yalnızca etkin ruleset; klasik koruma ayrı sorulur |
-| Hangi push kuralı aştı? | Rule Insights, rule suites API'si | Depoda Admin | API en çok son bir ay; `exempt` geçişi için belge sessiz |
+| Hangi push kuralı aştı? | Rule Insights, rule suites API'si | Depoda Admin; organizasyon panosunda owner | API en çok son bir ay; `exempt` geçişi için belge sessiz |
 | Dalı kim oynattı? | Activity görünümü | Depoyu okuyan | Kural aşıldı mı, söylemez; belgesinde etiket geçmiyor |
+| Kural o an ne hâldeydi? | Ruleset geçmişi (`rulesets/<id>/history`) | Depoda Admin | Yalnızca ruleset, son 180 gün; arayüzünü Enterprise Cloud belgesi anlatıyor, öteki planda önce dene |
 | Kuralı kim değiştirdi? | Denetim kaydı | Owner | Son 180 gün; açılışta yalnızca son üç ay görünür |
 
-İkinci satırdaki rule suite, bir push'un kurallara karşı değerlendirme kaydıdır; Rule Insights sayfası bu kayıtları sıralar. Son satırda aranacak olaylar `repository_ruleset.create`, `.update` ve `.destroy`. `update` kaydı ruleset'in eski durumunu (Active, Disabled) ve bypass listesinde eklenen, silinen, değişen satırları ayrı alanlarda taşır; gerçek bir depoda 17.20'deki mod değişikliğinin izi burada kalırdı.
+İkinci satırdaki rule suite, bir push'un kurallara karşı değerlendirme kaydıdır; Rule Insights sayfası bu kayıtları sıralar. Son satırda aranacak olaylar `repository_ruleset.create`, `.update` ve `.destroy`. `update` kaydı ruleset'in eski durumunu (Active, Disabled) ve hedef örüntüsünde, kurallarda, bypass listesinde eklenen, silinen, değişen satırları ayrı alanlarda taşır; gerçek bir depoda 17.20'deki mod değişikliğinin izi burada kalırdı. Yalnızca duruma bakmak yetmez: hedefi `release/*`'dan `release*`'a çevrilen ruleset de Active görünür.
 
 9 Kasım'ın izi aynı tabloda dört adım. Activity görünümü `main`'e giden push'u, hesabı ve saati verir. Rule suite kaydı hangi kuralın aşıldığını söyler; belgenin örneğinde klasik koruma da bu kayıtta bir kural kaynağıdır. Owner, denetim kaydında `protected_branch.policy_override` olayını bulur; klasik korumanın bir yönetici tarafından aşılması bu adla yazılır. Dördüncü adım kolay atlanır: o saatlerde kuralın kendisi değişmiş mi? O gün duran klasik korumaydı; ondaki değişiklikler `repository_ruleset` değil `protected_branch` kategorisindedir, örneğin `.destroy` ve `.update_admin_enforced`. Ruleset bypass'ının denetim kaydındaki adını ise okuduğumuz belgeler söylemiyor; bir ruleset'i kimin aştığını Rule Insights'tan oku.
 
-9 Kasım'ın kaydı ertesi sabah oradaydı, bakan yoktu. CICD-SEC-10 kayıtların açılmasıyla yetinmez; tek yerde toplanmasını ve olağan dışı etkinlik için uyarı üretilmesini de ister. Aralık 2026 itibarıyla denetim kaydının API'si yalnızca Enterprise Cloud'da. Öteki planlarda kural değişikliğini `repository_ruleset` ve `branch_protection_rule` webhook'ları (olay anında adresine gelen HTTP istekleri) bildirir, bypass'ları rule suites uç noktasını düzenli okuyan bir iş yakalar. Uyarı kurulana kadar haftalık bir okuma sorar: her bypass'ın ve her kural değişikliğinin bir nedeni var mı?
+9 Kasım'ın kaydı ertesi sabah oradaydı, bakan yoktu. CICD-SEC-10 kayıtların açılmasıyla yetinmez; tek yerde toplanmasını ve olağan dışı etkinlik için uyarı üretilmesini de ister. Aralık 2026 itibarıyla denetim kaydının API'si yalnızca Enterprise Cloud'da. Öteki planlarda kural değişikliğini `repository_ruleset` ve `branch_protection_rule` webhook'ları (olay anında adresine gelen HTTP istekleri) bildirir, bypass'ları rule suites uç noktasını düzenli okuyan bir iş yakalar. Burada 17.20 türü bir değişiklik gözden kaçabilir: `repository_ruleset` olayının `changes` alanında bypass listesi yok. Alıcı, olayla gelen `bypass_actors`'ı son gördüğüyle karşılaştırmalı. Uyarı kurulana kadar owner her hafta iki yeri okur: bypass'lar için organizasyondaki Rule Insights panosunu, kural değişiklikleri için denetim kaydındaki `repository_ruleset` ve `protected_branch` olaylarını. Her satırın nedeni sorulur. O günkü bypass listesine bakmak bunun yerini tutmaz; hafta içinde değiştirilip geri alınan mod orada görünmez.
 
 ## Dört ruleset, iki katman
 
@@ -346,66 +351,98 @@ Kararın iki ilkesi var. İstisnası olmayan kural organizasyon düzeyine, ekibi
 | `inceleme`: depo; `main`, `release/**/*` | PR, bir onay, kod sahibi onayı, yeni push'ta onayın düşmesi, son push'a başkasının onayı, kaynağı sabit ve base'le güncel `test`, squash ya da rebase | `acil-durum` (yalnızca PR'da) |
 | `etiket-ac`: depo; `v*` etiketleri | Oluşturma kısıtlı | Sürüm sorumluları (`always`) |
 
-Organizasyon düzeyindeki ruleset'i owner düzenler (Enterprise Cloud'da bu izin özel bir organizasyon rolüne de verilebilir) ve depodaki bir kural onu gevşetemez. Depoda Admin olan biri bu yüzden `gecmis`'i kapatamaz; `inceleme` ile `etiket-ac`'ı ise kapatabilir ve geriye yalnızca iz kalır. Hedef depolar da seçilir: `etiket-sabit` bütün depolara yazılsaydı, Actions depolarında bilerek taşınan `v1` etiketi de donardı. Aralık 2026 itibarıyla bu düzey Team ya da Enterprise planı ister (Team Haziran 2025'te eklendi, belgenin bir cümlesi hâlâ yalnızca Enterprise'ı anıyor); özel depoda ruleset'in kendisi de en az Pro ya da Team. Planın yetmiyorsa dördü de depoda durur ve her Admin onları değiştirebilir.
+Ruleset'in dışındaki iki ayar da politikanın parçası: Actions'ın PR onaylama izni ve Copilot onayı kapalı. Açık kalırlarsa tablodaki "bir onay" bir insandan gelmeyebilir. Actions izni iş akışlarının PR açmasını da birlikte yönetir; kapatmadan önce PR açan otomasyonları listele.
 
-Etiket kuralının ikiye bölünmesi, bypass'ın ruleset'e yazılmasının sonucu: oluşturma ile güncelleme aynı yerde dursaydı sürüm sorumluları etiketi açma izniyle birlikte taşıma iznini de alırdı. Listedeki mod `always`, çünkü PR modu yalnızca dal ruleset'lerinde var. Kural etiketin adına bakar, gösterdiği commit'e bakmaz; incelenmemiş bir commit de etiketlenebilir. Etiketle başlayan iş akışı da o commit'ten okunduğu için bu denetim aynı iş akışına bırakılamaz: commit'in korunan bir dalda olduğuna dağıtımı onaylayan bakar. Sürüm yazısındaki değişmez sürüm bu kuralın yerini tutmaz: oradaki kilit Release yayımlanınca başlar ve yalnızca o Release'in etiketini korur, ruleset etiketi atıldığı andan korur.
+Organizasyon düzeyindeki ruleset'i owner düzenler (Enterprise Cloud'da bu izin özel bir organizasyon rolüne de verilebilir) ve depodaki bir kural onu gevşetemez. Depoda Admin olan biri bu yüzden `gecmis`'i kapatamaz; `inceleme` ile `etiket-ac`'ı ise kapatabilir ve geriye yalnızca iz kalır. `platform-a` 28 Ekim'den beri owner da; organizasyon düzeyi onun kazasını durdurur, hesabını ele geçireni durdurmaz. Hedef depolar da seçilir: `etiket-sabit` bütün depolara yazılsaydı, Actions depolarında bilerek taşınan `v1` etiketi de donardı. Aralık 2026 itibarıyla bu düzey Team ya da Enterprise planı ister; özel depoda ruleset'in kendisi de en az Pro ya da Team. Planın yetmiyorsa dördü de depoda durur ve her Admin onları değiştirebilir.
 
-Hedefler bilerek dar: `gecmis` bütün dalları kapsasaydı, geri alma yazısında kendi dalın için önerdiğimiz kiralı zorla push'u da birleşmiş dalı silmeyi de durdururdu. Dar hedefin de yan etkisi var; çoğu insanlara değil otomasyona dokunur. `rapor-botu` ile `sema-esitleme` kendi dallarında kaldığı için etkilenmez; etiketi açan sürüm betiği ise artık `etiket-ac`'ın listesindeki bir hesapla koşmak zorunda. `release/1.5` açılırken, dayandığı commit'te `test` henüz koşmadıysa dalın oluşturulması reddedilebilir; REST'teki `do_not_enforce_on_create` alanı bu durum için var. Varsayılan dalı değiştirmek de `gecmis`'e takılır: belgeye göre zorla push engeli varken bypass izni olmayan owner bile bunu yapamaz. Yeni bir `release/…` dalını kimin açabileceğini ise tablo söylemiyor; onu da bağlamak istersen oluşturma, `etiket-ac`'taki gibi ayrı bir ruleset'le kısıtlanır.
+Etiket kuralının ikiye bölünmesi, bypass'ın ruleset'e yazılmasının sonucu: oluşturma ile güncelleme aynı yerde dursaydı sürüm sorumluları etiketi açma izniyle birlikte taşıma iznini de alırdı. Listedeki mod `always`, çünkü PR modu yalnızca dal ruleset'lerinde var. Kural etiketin adına bakar, gösterdiği commit'e bakmaz; incelenmemiş bir commit de etiketlenebilir. Etiketle başlayan iş akışı da o commit'ten okunduğu için bu denetim aynı iş akışına bırakılamaz; dağıtımı onaylayan bakar. Baktığı şey commit'in bir sürüm dalında olması değildir: tabloda dal oluşturma kısıtı yok, `release/…` dalını biri o commit'le az önce açmış olabilir. Onaylayan, commit'i getiren PR'ı ve onayını arar. Bu yolu baştan kapatmak istersen dal oluşturmayı da `etiket-ac`'taki gibi ayrı bir ruleset'le kısıtlarsın. Sürüm yazısındaki değişmez sürüm bu kuralın yerini tutmaz: oradaki kilit Release yayımlanınca başlar ve yalnızca o Release'in etiketini korur, ruleset etiketi atıldığı andan korur.
 
-İnsana dokunan yan etki kod sahibi onayında: yazar kendi PR'ını onaylayamaz, CODEOWNERS'taki her takımda en az iki kişi gerekir. `platform` bugün tek kişilik; `platform-a`'nın `.github/` PR'ını onaylayacak kimse yok ve bypass olağan yola dönüşür. O yüzden kural açılmadan takıma ikinci bir üye girer; bu `kurucu` olursa kimseye yeni yetki verilmiş olmaz, owner zaten Admin. Sürüm dalında rebase'e yer bırakmamızın nedeni ise sürüm yazısındaki `git cherry` denetimi: squash, düzeltme ile sürüm commit'ini tek commit'e katarsa düzeltme `main`'de yokmuş gibi görünür.
+Hedefler bilerek dar: `gecmis` bütün dalları kapsasaydı, geri alma yazısında kendi dalın için önerdiğimiz kiralı zorla push'u da, birleşmiş dalı silmeyi de durdururdu.
 
-Geçiş sırası da toplanmaya yaslanıyor: yeni ruleset'ler klasik kural dururken Active yapılır, sıradan bir hesapla ve Admin hesabıyla denenir, klasik kural en son silinir. Arada ikisi birden geçerlidir, kısıt hiç gevşemez. Arayüzde kurulan ruleset varsayılan olarak Disabled başlar, klasik kuraldan dönüştürülen ise Active. Dönüştürmede yöneticinin varsayılan muafiyetine ne olduğu belgede yazmıyor; bypass listesini kendin oku.
+Dar hedefin de yan etkisi var. `rapor-botu` ile `sema-esitleme` kendi dallarında kaldığı için etkilenmez; etiketi açan sürüm betiği ise artık `etiket-ac`'ın listesindeki bir hesapla koşmak zorunda. `release/1.5` açılırken, dayandığı commit'te `test` henüz koşmadıysa dalın oluşturulması reddedilebilir; REST'teki `do_not_enforce_on_create` alanı bu durum için var. Desteği biten sürüm dalı da silinemez: ya dal kalır ya da owner silmeyi nedeni yazılı bir kural değişikliğiyle yapar. Varsayılan dalı değiştirmek de `gecmis`'e takılır; depodaki Admin bunu varsayılan ayarda tek başına yapamaz. Owner'ın bypass izni olmadan yapıp yapamayacağında belgenin sayfaları çelişiyor; önce test deposunda dene.
 
-> **Kendi organizasyonunda:** *Salt okunur denetim:* `gh api --paginate repos/<organizasyon>/<depo>/rules/branches/release%2F1.4 --jq '.[] | [.type, .ruleset_source_type, .ruleset_source] | @tsv'` bir dala uygulanan etkin ruleset kurallarını listeler; dal adındaki `/` `%2F` yazılır, klasik koruma bu listede yok. `gh api -X GET --paginate repos/<organizasyon>/<depo>/rulesets -f targets=tag --jq '.[] | [.id, .name, .enforcement] | @tsv'` boş dönüyorsa etiketlerin kuralı yok. `gh api repos/<organizasyon>/<depo>/rulesets/<id> --jq 'if has("bypass_actors") then .bypass_actors else "liste bana gösterilmiyor" end'` bypass listesini verir; alan yalnızca ruleset'i düzenleyebilene döner, yokluğu "kimse aşamaz" demek değildir. `gh api -X GET --paginate repos/<organizasyon>/<depo>/rulesets/rule-suites -f rule_suite_result=bypass -f time_period=month --jq '.[] | [.pushed_at, .actor_name, .ref] | @tsv'` son bir ayın bypass'larını listeler. Owner, denetim kaydında `action:repository_ruleset.update` arar; üç aydan eskisi için aramaya `created` ile tarih aralığı ekler. Hepsi yalnızca okur; `-f` kullanılan çağrıda `-X GET` şart.
->
-> *Öneri:* Önce hedeflenecek dallara ve etiketlere son bir ayda yazan hesapları, anahtarları ve uygulamaları listele; botlar ve gece işleri orada görünür. Kuralı bir test deposunda sıradan ve yönetici hesabıyla dene, değişikliği duyur, tek bir depoda Active yap, sonra organizasyon düzeyine geç. Engellemeden denemek için "Evaluate" durumu var; Aralık 2026 itibarıyla REST belgesine göre yalnızca Enterprise'da. Depo düzeyini Admin, organizasyon düzeyini owner değiştirir. Geri dönüş yolu ruleset'i silmek değil, Disabled yapmaktır; tanım durur, değişiklik denetim kaydına yazılır.
+İnsanlara dokunan iki yan etki bypass'ı olağan yola dönüştürebilir. İlki kod sahibi onayında: yazar kendi PR'ını onaylayamaz, CODEOWNERS'taki her takımda en az iki kişi gerekir. `platform` bugün tek kişilik; `platform-a`'nın `.github/` PR'ını onaylayacak kimse yok. O yüzden kural açılmadan takıma ikinci bir üye girer; bu `kurucu` olursa kimseye yeni yetki verilmiş olmaz, owner zaten Admin. İkincisi, güncel dal şartı ile onayın düşmesinin birleşmesi: `main` ilerleyince açık PR güncellenir, güncelleme onayı düşürebilir ve onaylayan yeniden bakar. Sık birleşen depoda bunu birleştirme kuyruğu hafifletir, çünkü yazarın dalını güncellemesini istemez; Team planındaki özel depoda ise kuyruk yok.
+
+Sürüm dalında rebase'e yer bırakmamızın nedeni ise sürüm yazısındaki `git cherry` denetimi: squash, düzeltme ile sürüm commit'ini tek commit'e katarsa düzeltme `main`'de yokmuş gibi görünür. İkisini ayrı PR'larla squash etmek bu sorunu da, imza kuralının önündeki rebase engelini de kaldırır.
+
+Geçiş sırası da toplanmaya yaslanıyor: yeni ruleset'ler klasik kural dururken Active yapılır, sıradan bir hesapla ve Admin hesabıyla denenir, klasik kural en son silinir. Arada ikisi birden geçerlidir, kısıt hiç gevşemez. Kanıt sayılan deneme, bypass listesinde olmayan Admin hesabınınki: sıradan hesabın `main`'e push'unu klasik kural da reddeder, o ret yeni ruleset hakkında bir şey söylemez. Arayüzde sıfırdan kurulan ruleset varsayılan olarak Disabled başlar. Tek bir klasik kuralı dönüştürürsen ruleset Active başlar; toplu içe aktarmada durumu sen seçersin. İkisinde de yöneticinin varsayılan muafiyetine ne olduğunu belge yazmıyor: kaydetmeden önce önizlemeyi ("New behavior") ve bypass listesini oku, eski kuralı silme seçeneğini denemeler bitene kadar işaretleme.
+
+Şu an ne geçerli olduğunu değiştirmeden görmek için:
+
+```bash
+# Nerede: bash (Windows'ta Git Bash) · Önkoşul: gh ile giriş yapılmış; R ve ID'ye kendi değerlerini yaz
+# Değişen durum: yok, hepsi yalnızca okur; -f kullanılan çağrıda -X GET şart · Veri kaybı riski: yok
+R=organizasyon/depo ID=123456
+# 1. Dala uygulanan etkin ruleset kuralları, ayarları ve kaynağı; klasik koruma bu listede yok
+gh ruleset check release/1.4 --repo "$R"
+# 2. Etiketi hedefleyen ruleset'ler; boş dönerse etiketlerin kuralı yok
+gh api -X GET --paginate "repos/$R/rulesets" -f targets=tag --jq '.[] | [.id, .name, .enforcement] | @tsv'
+# 3. Bypass listesi; yalnızca ruleset'i düzenleyebilene döner, yokluğu "kimse aşamaz" demek değil
+gh api "repos/$R/rulesets/$ID" --jq 'if has("bypass_actors") then .bypass_actors else "liste bana gösterilmiyor" end'
+# 4. Son bir ayın bypass'ları
+gh api -X GET --paginate "repos/$R/rulesets/rule-suites" -f rule_suite_result=bypass -f time_period=month --jq '.[] | [.pushed_at, .actor_name, .ref] | @tsv'
+# 5. main'i kim, nasıl oynattı; kurala bağlı değil, exempt'in bıraktığı boşluk buradan dolar
+gh api -X GET --paginate "repos/$R/activity" -f ref=main -f time_period=month --jq '.[] | [.timestamp, .actor.login, .activity_type] | @tsv'
+# 6. İş akışları PR onaylayabiliyor mu? Bu politikada cevap false olmalı
+gh api "repos/$R/actions/permissions/workflow" --jq .can_approve_pull_request_reviews
+```
+
+Kural değişikliklerini owner, denetim kaydında `action:repository_ruleset.update` arayarak bulur; üç aydan eskisi için aramaya `created` ile tarih aralığı ekler. Copilot onayının ayarı deponun ve organizasyonun Copilot inceleme sayfasında.
+
+> **Kendi organizasyonunda:** Önce hedeflenecek dallara ve etiketlere son bir ayda yazan hesapları, anahtarları ve uygulamaları listele; botlar ve gece işleri orada görünür. Kuralı bir test deposunda sıradan ve yönetici hesabıyla dene, değişikliği duyur, tek bir depoda Active yap, sonra organizasyon düzeyine geç. Engellemeden denemek için "Evaluate" durumu var; Aralık 2026 itibarıyla REST belgesine göre yalnızca Enterprise'da. Depo düzeyini Admin, organizasyon düzeyini owner değiştirir. Geri dönüş yolu ruleset'i silmek değil, Disabled yapmaktır; tanım durur, değişiklik denetim kaydına yazılır.
 
 ## Karar kartı
 
-- **Varsayım:** Kural yazıldıysa herkese, her dala ve her etikete uygulanır; bypass listesi acil durumda işe yarar, geri kalan zamanda kimseye zarar vermez.
+- **Varsayım:** Kural yazıldıysa herkese, her dala ve her etikete uygulanır.
 - **Güven sınırı:** Push isteği ile ref'i tutan platform arasındaki durum sınırı. Klondaki commit ve etiket yalnızca yereldir; push bir istektir ve ref, platform kabul ettiğinde oynar. Bypass listesi bu sınırın yan kapısıdır.
-- **Karar:** `main` ve `release/**/*` yalnızca PR ve onayla ilerler, geri sarılmaz, silinmez. `v*` etiketini sürüm sorumluları açar, kimse taşımaz ve silmez. İstisnasız kurallar organizasyon düzeyinde, bypass listesi boş durur. Acil durum yolu iki kişilik bir takım ve yalnızca PR modu; `exempt` insan hesabına verilmez.
-- **Somut risk:** Yanlış dalda kalmış bir yönetici terminalinin gerekli kontrolü durdurması; örüntüsü `/`'te kesilen bir ruleset'in sürüm dalını açık bırakması; ele geçirilen bir hesabın bypass'la incelenmemiş kodu üretime taşıması; kapatılıp geri açılan bir kuralın iz bırakmamış sanılması.
-- **Doğrulanabilir özellik:** SLSA v1.2 kaynak gereksinimlerinden biri, etiketlerin taşınmasının ve silinmesinin engellenmesi: `git ls-remote origin refs/tags/v1.4.0` sürüm günündeki kimliği verir. CICD-SEC-1 için koyduğumuz ölçüt: `main`'in ve her sürüm dalının `rules/branches` cevabında `pull_request`, `required_status_checks`, `non_fast_forward` ve `deletion` türlerinin dördü de var (boş olmayan cevap yetmez, onu `gecmis` tek başına doldurur), `v*` etiketlerini hedefleyen ruleset'ler etkin ve bypass listesindeki her satırın sahibi, modu ve gözden geçirme tarihi yazılı.
-- **Negatif test:** Deney deposunda `release/1.4`'e yeni bir commit ekle. Kural dosyasının adını değiştirince push `kurallar okunamadı`, dosyayı geri koyup `release*`'ı `release/*` yapınca `surum: push-yok` diye reddedilmeli. Kendi test deponda, bypass listesinde olmayan bir Admin hesabıyla `main`'e push, `release/` altındaki bir deneme dalını silme, etiketi taşıma ve onaysız birleştirme denemelerinin dördü de reddedilmeli; varsayılan dalı silmek kural olmadan da reddedildiği için bir şey sınamaz.
-- **Üretimde sinyal:** Rule Insights'ta bypass sayısı ve bypass eden; denetim kaydında `repository_ruleset.update`, `repository_ruleset.destroy` ve `protected_branch.policy_override`; Activity görünümünde `main` ve sürüm dallarına doğrudan push ya da zorla push; etiketlerin kimliğinin sürüm kaydıyla karşılaştırılması.
+- **Karar:** `main` ve `release/**/*` yalnızca PR ve onayla ilerler, geri sarılmaz, silinmez. `v*` etiketini sürüm sorumluları açar, kimse taşımaz ve silmez. İstisnasız kurallar organizasyon düzeyinde, bypass listesi boş durur. Acil durum yolu iki kişilik bir takım ve yalnızca PR modu; `exempt` insan hesabına verilmez. Onay bir insandan gelir: Copilot'un ve Actions'ın onayı kapalı.
+- **Somut risk:** İncelenmemiş kodun kazayla ya da ele geçirilmiş bir hesapla `main`'e, sürüm dalına veya yayımlanmış bir etikete girmesi ve kuralın Active görünmesi yüzünden bunun fark edilmemesi.
+- **Doğrulanabilir özellik:** SLSA v1.2 kaynak gereksinimlerinden biri, etiketlerin taşınmasının ve silinmesinin engellenmesi: `git ls-remote origin 'refs/tags/v1.4.0^{}'` dağıtım kaydındaki commit kimliğini verir (`^{}` olmadan etiket nesnesinin kimliği döner; boş cevap da alarmdır, zorla taşınan etiket açıklamalı olmaktan çıkmış olabilir). CICD-SEC-1 için koyduğumuz ölçüt: `gh ruleset check`, `main` ve her sürüm dalı için `pull_request`, `required_status_checks`, `non_fast_forward` ve `deletion` türlerinin dördünü de gösterir. Tür adı yetmez, `pull_request` sıfır onayla da listede görünür; ayarlarda en az bir onay, kod sahibi onayı, yeni push'ta düşen onay, son push'a başkasının onayı ve base'le güncel `test` okunur. `v*` etiketlerini hedefleyen ruleset'ler etkin ve bypass listesindeki her satırın sahibi, modu ve gözden geçirme tarihi yazılı.
+- **Negatif test:** Deney deposunda `release/1.4`'e yeni bir commit ekle. Kural dosyasının adını değiştirince push `kurallar okunamadı`, dosyayı geri koyup `release*`'ı `release/*` yapınca `surum: push-yok` diye reddedilmeli. Yalnızca kendi test deponda, bypass listesinde olmayan bir Admin hesabıyla `main`'e push, `release/` altındaki bir deneme dalını silme, etiketi taşıma ve onaysız birleştirme denemelerinin dördü de reddedilmeli; varsayılan dalı silmek kural olmadan da reddedildiği için bir şey sınamaz.
+- **Üretimde sinyal:** Rule Insights'ta bypass sayısı ve bypass eden; denetim kaydında `repository_ruleset.update`, `repository_ruleset.destroy` ve `protected_branch.policy_override`; Activity görünümünde `main` ve sürüm dallarına doğrudan push ya da zorla push; etiketlerin gösterdiği commit'in dağıtım kaydıyla karşılaştırılması.
 - **Kalan risk:** Kuralı değiştirebilen hesap kuralın kendisidir; depodaki iki ruleset'i her Admin, dördünü birden owner kapatabilir ve geriye yalnızca 180 günlük iz kalır. Etiket kuralı, etiketlenen commit'in incelendiğini söylemez. Onay zorunluluğu incelemenin iyi yapıldığını da onaylayanın insan olduğunu da söylemez. Commit'leri başka bir yoldan dala giren PR, kuralları sağlamadan da birleşmiş görünebilir (dolaylı birleştirme).
 
-### Sırada ne var
-
-Bu yazının kuralları, push edenin kim olduğunu platformun bildiğini varsaydı. `rapor-botu`, `sema-esitleme` anahtarı ve iş akışlarının kendisi ise insan değil: sırlarını ele geçiren, platformun gözünde o kimliğin kendisidir. Sıradaki yazı makine kimliklerini ele alıyor. Bir token neye ve ne kadar süre yetmeli, bir iş akışı kimin koduna hangi yetkiyi veriyor ve sızan bir sırda ilk adım ne olmalı?
+Bu yazıdaki bütün kurallar, push edenin kim olduğunu platformun bildiğini varsayar. `rapor-botu`, `sema-esitleme` anahtarı ve iş akışlarının kendisi ise insan değil: sırlarını ele geçiren, platformun gözünde o kimliğin kendisidir. Ref'e yazabilen her otomasyon için bu yüzden sırrının neye ve ne kadar süre yettiği de sorulur.
 
 ## Kaynakça
 
-- GitHub Docs. *About rulesets* — katmanlanma, ruleset durumları, ruleset'i kim görür. Erişim: 23 Aralık 2026. [Bağlantı](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets)
-- GitHub Docs. *Available rules for rulesets* — PR, onay, birleştirme yöntemi, imza, zorla push, güncelleme ve silme kuralları. Erişim: 23 Aralık 2026. [Bağlantı](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets)
-- GitHub Docs. *Creating rulesets for a repository* — bypass izni, `fnmatch` örüntüleri. Erişim: 23 Aralık 2026. [Bağlantı](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/creating-rulesets-for-a-repository)
-- GitHub Docs. *Managing rulesets for a repository* — Rule Insights. Erişim: 23 Aralık 2026. [Bağlantı](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/managing-rulesets-for-a-repository)
-- GitHub Docs. *Converting branch protections to rulesets*. Erişim: 23 Aralık 2026. [Bağlantı](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/converting-branch-protections-to-rulesets)
-- GitHub Docs. *Creating rulesets for repositories in your organization* — plan koşulu, kim düzenler. Erişim: 23 Aralık 2026. [Bağlantı](https://docs.github.com/en/organizations/managing-organization-settings/creating-rulesets-for-repositories-in-your-organization)
-- GitHub Docs. *Permissions of custom organization roles* — organizasyon ruleset'lerini yönetme izni (Enterprise Cloud). Erişim: 23 Aralık 2026. [Bağlantı](https://docs.github.com/en/enterprise-cloud@latest/organizations/managing-peoples-access-to-your-organization-with-roles/permissions-of-custom-organization-roles)
-- GitHub Docs. *REST API endpoints for rules* — dala uygulanan kurallar, `bypass_mode`, `bypass_actors`. Erişim: 23 Aralık 2026. [Bağlantı](https://docs.github.com/en/rest/repos/rules)
-- GitHub Docs. *REST API endpoints for rule suites*. Erişim: 23 Aralık 2026. [Bağlantı](https://docs.github.com/en/rest/repos/rule-suites)
-- GitHub Changelog. *GitHub ruleset exemptions and repository insights updates* (10 Eylül 2025). Erişim: 23 Aralık 2026. [Bağlantı](https://blog.github.com/changelog/2025-09-10-github-ruleset-exemptions-and-repository-insights-updates/)
-- GitHub Changelog. *Organization rulesets now available for GitHub Team plans* (16 Haziran 2025). Erişim: 23 Aralık 2026. [Bağlantı](https://blog.github.com/changelog/2025-06-16-organization-rulesets-now-available-for-github-team-plans/)
+- OWASP. *CICD-SEC-1: Insufficient Flow Control Mechanisms*. OWASP Top 10 CI/CD Security Risks (lab projesi, v1.0, 2022). Erişim: 23 Aralık 2026. [Bağlantı](https://owasp.github.io/www-project-top-10-ci-cd-security-risks/CICD-SEC-01-Insufficient-Flow-Control-Mechanisms)
 - GitHub Docs. *About protected branches* — klasik korumanın varsayılanları ve yönetici. Erişim: 23 Aralık 2026. [Bağlantı](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches)
+- GitHub Docs. *Workflows* — iş akışı sürümünün olayın commit'inden alınması. Erişim: 23 Aralık 2026. [Bağlantı](https://docs.github.com/en/actions/concepts/workflows-and-actions/workflows)
+- Git projesi. *githooks Documentation* (son güncelleme: Git 2.98.0) — `update`. Git başvuru kılavuzu. Erişim: 23 Aralık 2026. [Bağlantı](https://git-scm.com/docs/githooks)
+- GitHub Docs. *About rulesets* — katmanlanma, ruleset durumları, ruleset'i kim görür. Erişim: 23 Aralık 2026. [Bağlantı](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets)
 - GitHub Docs. *Managing a branch protection rule* — ayar başına izin listeleri, yöneticiler dahil herkese uygulanan ayarlar. Erişim: 23 Aralık 2026. [Bağlantı](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/managing-a-branch-protection-rule)
-- GitHub Docs. *Pull request merges* — dolaylı birleştirme. Erişim: 23 Aralık 2026. [Bağlantı](https://docs.github.com/en/pull-requests/reference/pull-request-merges)
-- GitHub Docs. *About commit signature verification* — arayüzden birleştirmenin GitHub'ın anahtarıyla imzalanması. Erişim: 23 Aralık 2026. [Bağlantı](https://docs.github.com/en/authentication/managing-commit-signature-verification/about-commit-signature-verification)
-- GitHub Docs. *Configuring code review by GitHub Copilot* — onayın zorunlu onaya sayılması. Erişim: 23 Aralık 2026. [Bağlantı](https://docs.github.com/en/copilot/how-tos/copilot-on-github/set-up-copilot/configure-code-review)
-- GitHub Changelog. *Copilot code review can now approve pull requests* (1 Eylül 2026). Erişim: 23 Aralık 2026. [Bağlantı](https://blog.github.com/changelog/2026-09-01-copilot-code-review-can-now-approve-pull-requests/)
+- GitHub Docs. *Sudo mode* — ruleset düzenlerken yeniden doğrulama, iki saatlik süre. Erişim: 24 Aralık 2026. [Bağlantı](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/sudo-mode)
+- GitHub Docs. *Creating rulesets for a repository* — bypass izni, `fnmatch` örüntüleri. Erişim: 23 Aralık 2026. [Bağlantı](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/creating-rulesets-for-a-repository)
+- GitHub Docs. *REST API endpoints for rules* — dala uygulanan kurallar, `bypass_mode`, `bypass_actors`. Erişim: 23 Aralık 2026. [Bağlantı](https://docs.github.com/en/rest/repos/rules)
+- GitHub Docs. *Available rules for rulesets* — PR, onay, birleştirme yöntemi, imza, zorla push, güncelleme ve silme kuralları. Erişim: 23 Aralık 2026. [Bağlantı](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets)
 - GitHub Docs. *Disabling or limiting GitHub Actions for your organization* — iş akışlarının PR açma ve onaylama izni, yeni organizasyondaki varsayılanı. Erişim: 23 Aralık 2026. [Bağlantı](https://docs.github.com/en/organizations/managing-organization-settings/disabling-or-limiting-github-actions-for-your-organization)
 - GitHub Changelog. *GitHub Actions: Prevent GitHub Actions from approving pull requests* (14 Ocak 2022) — iş akışı onayının zorunlu onayı karşılaması; izin o tarihte açık geliyordu. Erişim: 23 Aralık 2026. [Bağlantı](https://blog.github.com/changelog/2022-01-14-github-actions-prevent-github-actions-from-approving-pull-requests/)
-- GitHub Docs. *Workflows* — iş akışı sürümünün olayın commit'inden alınması. Erişim: 23 Aralık 2026. [Bağlantı](https://docs.github.com/en/actions/concepts/workflows-and-actions/workflows)
+- GitHub Docs. *Configuring code review by GitHub Copilot* — onayın zorunlu onaya sayılması. Erişim: 23 Aralık 2026. [Bağlantı](https://docs.github.com/en/copilot/how-tos/copilot-on-github/set-up-copilot/configure-code-review)
+- GitHub Changelog. *Copilot code review can now approve pull requests* (1 Eylül 2026). Erişim: 23 Aralık 2026. [Bağlantı](https://blog.github.com/changelog/2026-09-01-copilot-code-review-can-now-approve-pull-requests/)
+- OWASP Top 10 ekibi. *A03:2025 Software Supply Chain Failures*. OWASP Top 10:2025. Erişim: 23 Aralık 2026. [Bağlantı](https://top10.owasp.org/2025/A03_2025-Software_Supply_Chain_Failures/)
+- GitHub Docs. *About merge methods on GitHub* — rebase ile yeniden yazılan commit'in imzalanmaması. Erişim: 24 Aralık 2026. [Bağlantı](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/about-merge-methods-on-github)
+- GitHub Docs. *About commit signature verification* — arayüzden birleştirmenin GitHub'ın anahtarıyla imzalanması. Erişim: 23 Aralık 2026. [Bağlantı](https://docs.github.com/en/authentication/managing-commit-signature-verification/about-commit-signature-verification)
+- GitHub Changelog. *GitHub ruleset exemptions and repository insights updates* (10 Eylül 2025). Erişim: 23 Aralık 2026. [Bağlantı](https://blog.github.com/changelog/2025-09-10-github-ruleset-exemptions-and-repository-insights-updates/)
+- SLSA projesi (OpenSSF). *Threats & mitigations*. SLSA v1.2 — korumanın kaldırılıp geri açılması. Erişim: 23 Aralık 2026. [Bağlantı](https://slsa.dev/spec/v1.2/threats)
+- GitHub Docs. *Managing rulesets for a repository* — Rule Insights. Erişim: 23 Aralık 2026. [Bağlantı](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/managing-rulesets-for-a-repository)
+- GitHub Docs. *REST API endpoints for rule suites*. Erişim: 23 Aralık 2026. [Bağlantı](https://docs.github.com/en/rest/repos/rule-suites)
+- GitHub Changelog. *Rule insights dashboard generally available* (25 Ağustos 2026) — organizasyon panosu. Erişim: 24 Aralık 2026. [Bağlantı](https://blog.github.com/changelog/2026-08-25-rule-insights-dashboard-generally-available/)
 - GitHub Docs. *Using the activity view to see changes to a repository*. Erişim: 23 Aralık 2026. [Bağlantı](https://docs.github.com/en/repositories/viewing-activity-and-data-for-your-repository/using-the-activity-view-to-see-changes-to-a-repository)
+- GitHub Docs. *Managing rulesets for a repository (Enterprise Cloud)* — ruleset geçmişi, 180 gün. Erişim: 24 Aralık 2026. [Bağlantı](https://docs.github.com/en/enterprise-cloud@latest/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/managing-rulesets-for-a-repository)
 - GitHub Docs. *Reviewing the audit log for your organization* — 180 gün, üç aylık görünüm, API'nin planı. Erişim: 23 Aralık 2026. [Bağlantı](https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/reviewing-the-audit-log-for-your-organization)
 - GitHub Docs. *Audit log events for your organization* — `repository_ruleset`, `protected_branch`. Erişim: 23 Aralık 2026. [Bağlantı](https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/audit-log-events-for-your-organization)
-- GitHub Docs. *Webhook events and payloads* — `repository_ruleset`, `branch_protection_rule`. Erişim: 23 Aralık 2026. [Bağlantı](https://docs.github.com/en/webhooks/webhook-events-and-payloads)
-- GitHub CLI kılavuzu. *gh api* — `-f` ile istek yöntemi. Erişim: 23 Aralık 2026. [Bağlantı](https://cli.github.com/manual/gh_api)
-- Git projesi. *githooks Documentation* (son güncelleme: Git 2.98.0) — `update`. Git başvuru kılavuzu. Erişim: 23 Aralık 2026. [Bağlantı](https://git-scm.com/docs/githooks)
-- OWASP. *CICD-SEC-1: Insufficient Flow Control Mechanisms*. OWASP Top 10 CI/CD Security Risks (lab projesi, v1.0, 2022). Erişim: 23 Aralık 2026. [Bağlantı](https://owasp.github.io/www-project-top-10-ci-cd-security-risks/CICD-SEC-01-Insufficient-Flow-Control-Mechanisms)
 - OWASP. *CICD-SEC-10: Insufficient Logging and Visibility*. OWASP Top 10 CI/CD Security Risks (lab projesi, v1.0, 2022). Erişim: 23 Aralık 2026. [Bağlantı](https://owasp.github.io/www-project-top-10-ci-cd-security-risks/CICD-SEC-10-Insufficient-Logging-And-Visibility)
-- OWASP Top 10 ekibi. *A03:2025 Software Supply Chain Failures*. OWASP Top 10:2025. Erişim: 23 Aralık 2026. [Bağlantı](https://top10.owasp.org/2025/A03_2025-Software_Supply_Chain_Failures/)
-- National Institute of Standards and Technology (2022). *SP 800-218: Secure Software Development Framework (SSDF) Version 1.1* — PS.1. [Bağlantı](https://csrc.nist.gov/pubs/sp/800/218/final)
+- GitHub Docs. *Webhook events and payloads* — `repository_ruleset`, `branch_protection_rule`. Erişim: 23 Aralık 2026. [Bağlantı](https://docs.github.com/en/webhooks/webhook-events-and-payloads)
+- GitHub Docs. *Creating rulesets for repositories in your organization* — plan koşulu, kim düzenler. Erişim: 23 Aralık 2026. [Bağlantı](https://docs.github.com/en/organizations/managing-organization-settings/creating-rulesets-for-repositories-in-your-organization)
+- GitHub Docs. *Permissions of custom organization roles* — organizasyon ruleset'lerini yönetme izni (Enterprise Cloud). Erişim: 23 Aralık 2026. [Bağlantı](https://docs.github.com/en/enterprise-cloud@latest/organizations/managing-peoples-access-to-your-organization-with-roles/permissions-of-custom-organization-roles)
+- GitHub Changelog. *Organization rulesets now available for GitHub Team plans* (16 Haziran 2025). Erişim: 23 Aralık 2026. [Bağlantı](https://blog.github.com/changelog/2025-06-16-organization-rulesets-now-available-for-github-team-plans/)
+- GitHub Docs. *Changing the default branch* — organizasyon ruleset'i altındaki varsayılan dal. Erişim: 24 Aralık 2026. [Bağlantı](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-branches-in-your-repository/changing-the-default-branch)
+- GitHub Docs. *Converting branch protections to rulesets*. Erişim: 23 Aralık 2026. [Bağlantı](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/converting-branch-protections-to-rulesets)
+- GitHub Changelog. *Bulk migrate branch protections to rulesets for a repository* (20 Ekim 2026) — önizleme, başlangıç durumunun seçilmesi. Erişim: 24 Aralık 2026. [Bağlantı](https://blog.github.com/changelog/2026-10-20-bulk-migrate-branch-protections-to-rulesets-for-a-repository/)
+- GitHub CLI kılavuzu. *gh ruleset check*. Erişim: 24 Aralık 2026. [Bağlantı](https://cli.github.com/manual/gh_ruleset_check)
+- GitHub CLI kılavuzu. *gh api* — `-f` ile istek yöntemi. Erişim: 23 Aralık 2026. [Bağlantı](https://cli.github.com/manual/gh_api)
+- GitHub Docs. *REST API endpoints for repositories* — `activity`: dalın push geçmişi. Erişim: 24 Aralık 2026. [Bağlantı](https://docs.github.com/en/rest/repos/repos)
+- GitHub Docs. *REST API endpoints for GitHub Actions permissions* — `can_approve_pull_request_reviews`. Erişim: 24 Aralık 2026. [Bağlantı](https://docs.github.com/en/rest/actions/permissions)
 - SLSA projesi (OpenSSF). *Source: Requirements for producing source*. SLSA v1.2 — etiketlerin korunması. Erişim: 23 Aralık 2026. [Bağlantı](https://slsa.dev/spec/v1.2/source-requirements)
-- SLSA projesi (OpenSSF). *Threats & mitigations*. SLSA v1.2 — korumanın kaldırılıp geri açılması. Erişim: 23 Aralık 2026. [Bağlantı](https://slsa.dev/spec/v1.2/threats)
+- GitHub Docs. *Pull request merges* — dolaylı birleştirme. Erişim: 23 Aralık 2026. [Bağlantı](https://docs.github.com/en/pull-requests/reference/pull-request-merges)
