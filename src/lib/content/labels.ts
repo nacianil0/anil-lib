@@ -271,6 +271,8 @@ export const UI = {
   backAtPlace: "Kaldığın yerdesin",
   startedOver: "Baştan başladın",
   backToPlace: "Kaldığın yere dön",
+  readFurtherElsewhere: "Başka bir cihazda daha ileri okumuştun",
+  goThere: "Oraya git",
   closePanel: "Kapat",
   noMarksYet: "Henüz işaret yok",
   howToMark:

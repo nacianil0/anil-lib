@@ -123,6 +123,20 @@ function mutationKey(mutation: SyncMutation): string {
 }
 
 /**
+ * The reader has moved here since another device finished the article, before this one heard
+ * of it. Their place here is the later one and stays; the finished mark stays with it.
+ */
+function keepFinished(data: ReaderData, articleId: string) {
+  const here = data.progress[articleId];
+  if (here) data.progress[articleId] = { ...here, completed: true };
+  data.outbox = data.outbox.map((operation) =>
+    operation.entityType === "progress" && operation.entityId === articleId
+      ? { ...operation, payload: { ...operation.payload, completed: true } }
+      : operation,
+  );
+}
+
+/**
  * `adoptReset`: the request came from a device with no progress from before (see
  * `holdsNoPriorProgress`), which the server treated as current. Its reset version is
  * taken over without clearing anything.
@@ -186,11 +200,13 @@ export function mergeSyncResponse(
 
   for (const record of response.changes.progress) {
     if (
-      response.resetVersion >= current.resetVersion &&
-      !unseenResets.some((item) => resetCovers(item, record.articleId)) &&
-      !pending.has(`progress:${record.articleId}`)
+      response.resetVersion < current.resetVersion ||
+      unseenResets.some((item) => resetCovers(item, record.articleId))
     )
-      next.progress[record.articleId] = record;
+      continue;
+    if (!pending.has(`progress:${record.articleId}`)) next.progress[record.articleId] = record;
+    else if (record.completed && record.deviceId !== current.deviceId)
+      keepFinished(next, record.articleId);
   }
   for (const record of response.changes.savedPlaces) {
     if (!pending.has(`saved-place:${record.articleId}`)) {

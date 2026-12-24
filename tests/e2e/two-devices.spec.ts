@@ -86,9 +86,8 @@ async function opensAt(page: Page, lines: Record<"tam" | "ozet", string>) {
   }
 }
 
-test("two devices keep both places of a chapter, offline changes included", async ({ browser }) => {
-  test.skip(!chapter, "no chapter has a summary yet");
-  const address = `/seri/${chapter!.slug}`;
+/** The account's first device, with nothing read of the series yet. */
+async function firstDevice(browser: Browser) {
   const desk = await device(browser, { width: 1280, height: 900 }, "/seri");
   const reset = await desk.page.evaluate(() =>
     fetch("/api/reader-reset", {
@@ -99,6 +98,65 @@ test("two devices keep both places of a chapter, offline changes included", asyn
   );
   test.skip(reset === 503, "no database behind this server");
   expect(reset).toBe(200);
+  return desk;
+}
+
+test("a chapter opens where another device left it", async ({ browser }) => {
+  test.skip(!chapter, "no chapter has a summary yet");
+  const address = `/seri/${chapter!.slug}`;
+  const desk = await firstDevice(browser);
+  await desk.page.goto(address);
+  await hydrated(desk.page);
+  await read(desk.page, "tam", 0.45);
+  const first = await readingLine(desk.page, "tam");
+  await sent(desk.page);
+
+  // A phone that has never held this account goes straight to the chapter.
+  const phone = await device(browser, { width: 375, height: 600 }, address);
+  await hydrated(phone.page);
+  await expect.poll(() => readingLine(phone.page, "tam")).toBe(first);
+  await expect(phone.page.getByText("Kaldığın yerdesin")).toBeVisible();
+  await sent(phone.page);
+
+  // The desk reads on; the phone, holding the older place, opens the chapter again.
+  await read(desk.page, "tam", 0.6);
+  const second = await readingLine(desk.page, "tam");
+  await sent(desk.page);
+  await phone.page.reload();
+  await hydrated(phone.page);
+  await expect.poll(() => readingLine(phone.page, "tam")).toBe(second);
+  await sent(phone.page);
+
+  // Moved before the account answered, the reader is asked and not moved.
+  await read(desk.page, "tam", 0.75);
+  const third = await readingLine(desk.page, "tam");
+  await sent(desk.page);
+  let answer = () => {};
+  const answered = new Promise<void>((resolve) => (answer = resolve));
+  await phone.page.route("**/api/reader-sync", async (route) => {
+    await answered;
+    await route.continue();
+  });
+  await phone.page.reload();
+  await hydrated(phone.page);
+  await expect.poll(() => readingLine(phone.page, "tam")).toBe(second);
+  await read(phone.page, "tam", 0.2);
+  const where = await readingLine(phone.page, "tam");
+  answer();
+  const go = phone.page.getByRole("button", { name: "Oraya git" });
+  await expect(go).toBeVisible();
+  expect(await readingLine(phone.page, "tam")).toBe(where);
+  await go.click();
+  await expect.poll(() => readingLine(phone.page, "tam")).toBe(third);
+
+  await phone.context.close();
+  await desk.context.close();
+});
+
+test("two devices keep both places of a chapter, offline changes included", async ({ browser }) => {
+  test.skip(!chapter, "no chapter has a summary yet");
+  const address = `/seri/${chapter!.slug}`;
+  const desk = await firstDevice(browser);
 
   // The desk reads the full text, the phone the summary of the same chapter.
   await desk.page.goto(address);

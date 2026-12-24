@@ -3,7 +3,7 @@ import { useEffect } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { readerDataStorageKey } from "@/lib/reader/version";
 import type { SyncRequest, SyncResponse } from "./sync-contract";
-import { emptyReaderData } from "./schema";
+import { emptyReaderData, type ProgressRecord } from "./schema";
 import type { SeriesReset } from "./series-reset";
 
 const hoisted = vi.hoisted(() => ({
@@ -13,13 +13,40 @@ const hoisted = vi.hoisted(() => ({
   resetFails: false,
   /** Ids an older server does not know: it settles the write with an error. */
   unknownIds: [] as string[],
+  /** What the account holds, when a test plays another device too; null leaves it unsaid. */
+  account: null as ProgressRecord[] | null,
+  /** Holds the next answer back until it is called. */
+  release: null as (() => void) | null,
+  holdNext: false,
 }));
+
+/** The server's rule: a write counts unless what the account holds is later. */
+function settle(account: ProgressRecord[], request: SyncRequest): ProgressRecord[] {
+  let version = Math.max(100, ...account.map((row) => row.changeVersion));
+  for (const { entityType, payload } of request.operations) {
+    if (entityType !== "progress") continue;
+    const at = account.findIndex((row) => row.articleId === payload.articleId);
+    if (at >= 0 && Date.parse(payload.clientUpdatedAt) < Date.parse(account[at].clientUpdatedAt))
+      continue;
+    const row = { ...(payload as ProgressRecord), changeVersion: ++version };
+    if (at < 0) account.push(row);
+    else account[at] = row;
+  }
+  return account.filter((row) => row.changeVersion > request.cursor);
+}
 
 vi.mock("./sync-client", () => ({
   requestReaderSync: vi.fn(async (request: SyncRequest): Promise<SyncResponse> => {
     hoisted.requests.push(structuredClone(request));
+    const progress = hoisted.account ? structuredClone(settle(hoisted.account, request)) : [];
+    if (hoisted.holdNext) {
+      hoisted.holdNext = false;
+      await new Promise<void>((resolve) => (hoisted.release = resolve));
+    }
     return {
-      cursor: 60 + hoisted.requests.length,
+      cursor: hoisted.account
+        ? Math.max(request.cursor, ...progress.map((row) => row.changeVersion))
+        : 60 + hoisted.requests.length,
       resetVersion: hoisted.serverResetVersion,
       seriesResets: hoisted.serverSeriesResets,
       acknowledged: request.operations
@@ -31,7 +58,7 @@ vi.mock("./sync-client", () => ({
           operationId: operation.operationId,
           code: "unknown_article" as const,
         })),
-      changes: { progress: [], savedPlaces: [], highlights: [] },
+      changes: { progress, savedPlaces: [], highlights: [] },
       serverTime: new Date().toISOString(),
     };
   }),
@@ -93,6 +120,9 @@ beforeEach(() => {
   hoisted.serverSeriesResets = [];
   hoisted.resetFails = false;
   hoisted.unknownIds = [];
+  hoisted.account = null;
+  hoisted.release = null;
+  hoisted.holdNext = false;
   latest = null;
 });
 
@@ -324,5 +354,100 @@ describe("ReaderDataProvider and the teaching summary", () => {
       scrollRatio: 0,
     });
     expect(latest!.data.currentArticleId).toBe("article-1");
+  });
+});
+
+describe("ReaderDataProvider on a device that is behind the account", () => {
+  const OTHER = "99999999-9999-4999-8999-999999999999";
+  const LATER = "2026-09-02T10:00:00.000Z";
+  const theirs = (scrollRatio: number, completed = false): ProgressRecord => ({
+    ...record("article-1", scrollRatio, completed),
+    lastReadAt: LATER,
+    clientUpdatedAt: LATER,
+    deviceId: OTHER,
+    changeVersion: 90,
+  });
+  const inAccount = () => hoisted.account!.find((row) => row.articleId === "article-1")!;
+  const settled = () =>
+    waitFor(() => {
+      expect(latest?.data.lastSyncAt).not.toBeNull();
+      expect(latest?.data.outbox).toEqual([]);
+    });
+
+  /** This device last heard from the account a day before the other one read on. */
+  function seedOlderCopy(completed = false) {
+    const data = emptyReaderData(WORKSPACE, DEVICE);
+    data.progress = { "article-1": record("article-1", 0.1, completed) };
+    data.cursor = 40;
+    data.lastSyncAt = AT;
+    data.resetVersion = 5;
+    window.localStorage.setItem(readerDataStorageKey(WORKSPACE), JSON.stringify(data));
+  }
+
+  it("leaves the account's place alone when a new device opens the article", async () => {
+    hoisted.account = [theirs(0.6, true)];
+    renderOpen("article-1");
+    await settled();
+    expect(inAccount()).toMatchObject({ scrollRatio: 0.6, completed: true });
+    expect(latest!.data.progress["article-1"]).toMatchObject({ scrollRatio: 0.6, completed: true });
+  });
+
+  it("leaves it alone when a device with an older copy opens the article", async () => {
+    seedOlderCopy();
+    hoisted.account = [theirs(0.6, true)];
+    renderOpen("article-1");
+    await settled();
+    expect(inAccount()).toMatchObject({ scrollRatio: 0.6, completed: true });
+    expect(latest!.data.progress["article-1"]).toMatchObject({ scrollRatio: 0.6, completed: true });
+  });
+
+  it("still records an opening the account has not heard of, dated when it happened", async () => {
+    hoisted.account = [];
+    const before = new Date().toISOString();
+    renderOpen("article-1");
+    await settled();
+    expect(inAccount()).toMatchObject({ scrollRatio: 0, completed: false });
+    expect(inAccount().lastReadAt >= before).toBe(true);
+  });
+
+  it("dates the article by the reading that follows, not by the other device's", async () => {
+    hoisted.account = [theirs(0.6)];
+    const before = new Date().toISOString();
+    renderOpen("article-1");
+    await settled();
+    act(() => latest!.recordPosition("article-1", null, 0.7, null));
+    await settled();
+    expect(inAccount()).toMatchObject({ scrollRatio: 0.7, deviceId: latest!.data.deviceId });
+    expect(inAccount().lastReadAt >= before).toBe(true);
+  });
+
+  it("keeps the finished mark when the reader moves before the first answer", async () => {
+    hoisted.account = [theirs(0.6, true)];
+    hoisted.holdNext = true;
+    renderOpen("article-1");
+    await waitFor(() => expect(hoisted.release).not.toBeNull());
+    act(() => latest!.recordPosition("article-1", null, 0.05, null));
+    act(() => hoisted.release!());
+    await settled();
+    expect(inAccount()).toMatchObject({ scrollRatio: 0.05, completed: true });
+    expect(latest!.data.progress["article-1"].completed).toBe(true);
+    expect(latest!.placeElsewhere).toMatchObject({ articleId: "article-1", scrollRatio: 0.6 });
+  });
+
+  it("lets a finished mark be taken back while the mark itself is still on its way", async () => {
+    seedOlderCopy();
+    hoisted.account = [{ ...record("article-1", 0.1, false), changeVersion: 40 }];
+    renderOpen("article-1");
+    await settled();
+    hoisted.release = null;
+    hoisted.holdNext = true;
+    act(() => latest!.setCompleted("article-1", true));
+    await waitFor(() => expect(hoisted.release).not.toBeNull());
+    act(() => latest!.setCompleted("article-1", false));
+    act(() => hoisted.release!());
+    await settled();
+    expect(inAccount().completed).toBe(false);
+    expect(latest!.data.progress["article-1"].completed).toBe(false);
+    expect(latest!.placeElsewhere).toBeNull();
   });
 });

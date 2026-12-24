@@ -75,8 +75,20 @@ const ARRIVED: Record<Landing, string> = {
 
 /** Share of the summary that has passed the bottom edge once its end is on screen. */
 const OZET_END_RATIO = 0.97;
+/** Closer than this to where another device stopped, there is nothing to offer. */
+const FURTHER_RATIO = 0.05;
 /** A jump is over once the page has stood still this long. */
 const JUMP_SETTLED_MS = 400;
+
+/** One opening of one body in one layout, and whether its reader has been placed yet. */
+type Visit = { unitId: string; mode: string; done: boolean };
+
+/** The opening paragraph: a reader who stopped there is already where the page opens. */
+function isStartOf({ anchor, headingId, ratio }: StoredPlace) {
+  return anchor
+    ? anchor.blockIndex === 0 && anchor.blockOffset <= 0
+    : !headingId && ratio <= STARTED_RATIO;
+}
 
 type Props = {
   articles: ArticleDescriptor[];
@@ -134,6 +146,7 @@ function ReaderShellInner({
     addHighlight,
     removeHighlight,
     resetVersionOf,
+    placeElsewhere,
   } = useReaderData();
   const resetVersion = resetVersionOf(current.articleId);
   const { preferences, updatePreference } = useReaderPreferences();
@@ -259,9 +272,11 @@ function ReaderShellInner({
    * scroll event overwrites the stored position with the top of the article before
    * the reader ever sees where they were.
    */
-  const restoreRef = useRef({ unitId: "", mode: "", done: false });
+  const restoreRef = useRef<Visit>({ unitId: "", mode: "", done: false });
   /** A scroll the record has not caught up with yet; see `recordHere`. */
   const unsavedRef = useRef(false);
+  /** Whether the reader has scrolled in this body, rather than only been placed in it. */
+  const movedRef = useRef(false);
   /** Running while a jump the reader asked for moves the text; see `noteJump`. */
   const jumpTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   /** The body the reader last saw on this visit; null until the first one is up. */
@@ -496,8 +511,9 @@ function ReaderShellInner({
       if (persist) recordHere(position);
     }
 
-    function onScroll() {
+    function onScroll(event: Event) {
       if (restoringRef.current) return;
+      if (event.type === "scroll") movedRef.current = true;
       unsavedRef.current = true;
       if (jumpTimerRef.current) noteJump();
       leaveNoticeBehind();
@@ -577,9 +593,44 @@ function ReaderShellInner({
     );
   };
 
-  // Restore the saved position once, after fonts and layout settle.
   const tellArrivalRef = useRef(tellArrival);
   tellArrivalRef.current = tellArrival;
+  /** Puts the reader at a stored place; nothing is recorded until the page rests there. */
+  const settleAt = useCallback(
+    (visit: Visit, place: StoredPlace, quietly: boolean) => {
+      restoringRef.current = true;
+      const reached = goToStoredPlace(place, "auto");
+      const placedAt = window.scrollY;
+      openedAtRef.current = {
+        unitId: visit.unitId,
+        open: () => goToStoredPlace(place, "auto"),
+      };
+      if (!quietly) tellArrivalRef.current(reached, place);
+      // Two frames on, the page has settled here; except on a slow reload, where the browser
+      // may only now have put back its own offset. Then the reader's place goes over it again.
+      const settle = (retry: boolean) =>
+        window.requestAnimationFrame(() =>
+          window.requestAnimationFrame(() => {
+            const wanted = restoreRef.current === visit;
+            if (retry && wanted && Math.abs(window.scrollY - placedAt) > 1) {
+              goToStoredPlace(place, "auto");
+              settle(false);
+              return;
+            }
+            restoringRef.current = false;
+            if (!wanted) return;
+            visit.done = true;
+            // Seed the layout's remembered paragraph so a preference change made before the
+            // first scroll still holds the reader's place.
+            captureAnchor();
+          }),
+        );
+      settle(true);
+    },
+    [captureAnchor, goToStoredPlace],
+  );
+
+  // Restore the saved position once, after fonts and layout settle.
   const restoredUnitRef = useRef<string | null>(null);
   useEffect(() => {
     if (!ready || !resolved) return;
@@ -592,6 +643,7 @@ function ReaderShellInner({
     const switched = restoredUnitRef.current !== null && restoredUnitRef.current !== unitId;
     restoredUnitRef.current = unitId;
     restoredFromStoreRef.current = false;
+    if (!relaidOut) movedRef.current = false;
     openedAtRef.current = null;
     const resetAtStart = resetVersionRef.current;
 
@@ -605,8 +657,6 @@ function ReaderShellInner({
 
     const finish = () => {
       restoring.done = true;
-      // Seed the layout's remembered paragraph so a preference change made before the
-      // first scroll still holds the reader's place.
       captureAnchor();
     };
 
@@ -614,9 +664,8 @@ function ReaderShellInner({
     // reader is already there, and scrolling the title out of view would be worse
     // than doing nothing. A highlight deep link is likewise an explicit destination
     // the automatic restore would only fight; persistence still resumes for both.
-    const atArticleStart = anchor
-      ? anchor.blockIndex === 0 && anchor.blockOffset <= 0
-      : !headingId && ratio <= STARTED_RATIO;
+    const place = { anchor, headingId, ratio };
+    const atArticleStart = isStartOf(place);
     if (params.has("highlight") || atArticleStart) {
       if (atArticleStart) openedAtRef.current = { unitId, open: () => window.scrollTo(0, 0) };
       finish();
@@ -632,30 +681,9 @@ function ReaderShellInner({
         finish();
         return;
       }
-      restoringRef.current = true;
       // A saved place is a destination the reader picked; only progress is reset-bound.
       restoredFromStoreRef.current = !explicitPlace;
-      const place = { anchor, headingId, ratio };
-      const reached = goToStoredPlace(place, "auto");
-      const placedAt = window.scrollY;
-      openedAtRef.current = { unitId, open: () => goToStoredPlace(place, "auto") };
-      if (!relaidOut) tellArrivalRef.current(reached, place);
-      // Two frames on, the page has settled here; except on a slow reload, where the browser
-      // may only now have put back its own offset. Then the reader's place goes over it again.
-      const settle = (retry: boolean) =>
-        window.requestAnimationFrame(() =>
-          window.requestAnimationFrame(() => {
-            const wanted = restoreRef.current === restoring;
-            if (retry && wanted && Math.abs(window.scrollY - placedAt) > 1) {
-              goToStoredPlace(place, "auto");
-              settle(false);
-              return;
-            }
-            restoringRef.current = false;
-            if (wanted) finish();
-          }),
-        );
-      settle(true);
+      settleAt(restoring, place, relaidOut);
     };
 
     const fonts = document.fonts;
@@ -677,7 +705,7 @@ function ReaderShellInner({
     progressOf,
     savedPlaceOf,
     captureAnchor,
-    goToStoredPlace,
+    settleAt,
   ]);
 
   /** Pressing the switch leaves the focus on it, where the arrows would switch again. */
@@ -714,6 +742,56 @@ function ReaderShellInner({
     forgetAnchor();
     navigateTo({ headingId: null, ratio: 0 }, "auto");
   }, [ready, resetVersion, closeNotice, forgetAnchor, navigateTo]);
+
+  // The account's answer came after the chapter was up, and another device had read on in it.
+  // A reader who has not moved is taken there, as if the place had been known from the start;
+  // one who has is asked, once. After the effect above: a reset that came with the
+  // answer clears the older place first.
+  const answeredUnitRef = useRef<string | null>(null);
+  useEffect(() => {
+    if (!isSeries || placeElsewhere?.articleId !== unitId) return;
+    if (answeredUnitRef.current === unitId) return;
+    const { anchor = null, headingId, scrollRatio: ratio } = placeElsewhere;
+    const place = { anchor, headingId, ratio };
+    const params = new URLSearchParams(window.location.search);
+    let frame = 0;
+    const answer = () => {
+      if (!restoreRef.current.done) {
+        frame = window.requestAnimationFrame(answer);
+        return;
+      }
+      answeredUnitRef.current = unitId;
+      if (params.has("place") || params.has("highlight") || isStartOf(place)) return;
+      if (!movedRef.current) {
+        restoreRef.current = { unitId, mode: effectiveMode, done: false };
+        restoredFromStoreRef.current = true;
+        settleAt(restoreRef.current, place, false);
+      } else if (ratio - measure().ratio > FURTHER_RATIO) {
+        say({
+          text: UI.readFurtherElsewhere,
+          action: {
+            label: UI.goThere,
+            run: () => {
+              noteJump();
+              tellArrivalRef.current(goToStoredPlace(place, "auto"), place);
+            },
+          },
+        });
+      }
+    };
+    answer();
+    return () => window.cancelAnimationFrame(frame);
+  }, [
+    placeElsewhere,
+    unitId,
+    isSeries,
+    effectiveMode,
+    goToStoredPlace,
+    measure,
+    noteJump,
+    say,
+    settleAt,
+  ]);
 
   return (
     <div

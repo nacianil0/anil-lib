@@ -93,6 +93,8 @@ export type ReaderDataContextValue = {
    * local mode resets them here, so it needs `articleIds`.
    */
   resetSeries: (seriesId: SeriesId, articleIds?: string[]) => Promise<void>;
+  /** Where another device left the open article, once the account has said so on this visit. */
+  placeElsewhere: ProgressRecord | null;
   entryOf: (articleId: string) => ArticleProgress;
   /** The stored record, including the resolvable reading anchor the shell restores. */
   progressOf: (articleId: string) => ProgressRecord | null;
@@ -155,7 +157,11 @@ function withoutPendingEntity(
   );
 }
 
-/** The record for opening an article now: its stored position kept, the visit renewed. */
+/**
+ * The record for opening an article now: its stored position kept, the visit renewed. The
+ * place in it is only what this device knew, so it is dated a moment after that knowledge
+ * and not now: a reading on another device that has not arrived here yet stays the later one.
+ */
 function openedRecord(data: ReaderData, articleId: string, now: string): ProgressRecord {
   const previous = data.progress[articleId];
   return {
@@ -165,7 +171,9 @@ function openedRecord(data: ReaderData, articleId: string, now: string): Progres
     anchor: previous?.anchor ?? null,
     completed: previous?.completed ?? false,
     lastReadAt: now,
-    clientUpdatedAt: now,
+    clientUpdatedAt: new Date(
+      previous ? Date.parse(previous.clientUpdatedAt) + 1 : 0,
+    ).toISOString(),
     deviceId: data.deviceId,
     changeVersion: previous?.changeVersion ?? 0,
   };
@@ -266,6 +274,7 @@ export function ReaderDataProvider({
   const freshRef = useRef(false);
   // The article open on this page, so a reset learned mid-visit can record it again.
   const openArticleRef = useRef<string | null>(null);
+  const [placeElsewhere, setPlaceElsewhere] = useState<ProgressRecord | null>(null);
 
   /** The one way to the durable copy, so local mode's switch holds everywhere. */
   const store = useCallback((next: ReaderData) => {
@@ -339,6 +348,10 @@ export function ReaderDataProvider({
           articleIdOf(openArticleId),
         );
       }
+      const elsewhere = response.changes.progress.find(
+        (record) => record.articleId === openArticleId && record.deviceId !== merged.deviceId,
+      );
+      if (elsewhere) setPlaceElsewhere(elsewhere);
       persist(merged);
       finishLegacyMigration(workspaceId);
       setSyncStatus(merged.outbox.length > 0 ? "pending" : "idle");
@@ -442,6 +455,7 @@ export function ReaderDataProvider({
   const setCurrentArticle = useCallback(
     (articleId: string) => {
       openArticleRef.current = articleId;
+      setPlaceElsewhere(null);
       const record = openedRecord(dataRef.current, articleId, new Date().toISOString());
       mutateProgress(record, true, articleIdOf(articleId));
     },
@@ -483,7 +497,7 @@ export function ReaderDataProvider({
         // than dropping to a coarser record; the ratio still moves with the reader.
         anchor: anchor ?? previous?.anchor ?? null,
         completed,
-        lastReadAt: previous?.lastReadAt ?? now,
+        lastReadAt: now,
         clientUpdatedAt: now,
         deviceId: current.deviceId,
         changeVersion: previous?.changeVersion ?? 0,
@@ -741,6 +755,7 @@ export function ReaderDataProvider({
       resetVersion: data.resetVersion,
       resetVersionOf: (articleId: string) => resetVersionForArticle(data, articleId),
       resetSeries,
+      placeElsewhere,
       syncStatus,
       recordState,
       entryOf,
@@ -776,6 +791,7 @@ export function ReaderDataProvider({
     mode,
     keepsLocalReading,
     data,
+    placeElsewhere,
     syncStatus,
     recordState,
     setCurrentArticle,
