@@ -45,9 +45,9 @@ Kalan işi kapsamı ve kalite ölçütlerini daraltmadan hızlandır, bunu durum
 
 ## Nasıl sürdürülür
 
-Bağlam sıkışınca ya da yeni bir oturum açılınca sıra şudur: `git status`, bu dosya,
-`node tools/series/ozet-durum.cjs` (kaydı gerçek dosyalarla uzlaştırır), sıradaki yazı. Yarım kalan
-yazı bitmiş sayılmaz. Kurallar: [STANDART.md](STANDART.md).
+Yeni bir oturum [TRIGGER.md](TRIGGER.md) ile başlar: durum, ilk adım, komutlar, kullanıcının kuralları ve açık sorunlar
+oradadır. Bu dosya yazı yazı kayıttır ve bütünüyle okunmaz; `node tools/series/ozet-durum.cjs` onu gerçek dosyalarla
+uzlaştırır. Yarım kalan yazı bitmiş sayılmaz. Kurallar: [STANDART.md](STANDART.md).
 
 - **Başlangıç commit'i:** `3fdb1384cbc0f9f22c5bd9c39173b1b9c68314f9` (`main`, 2026-11-13). Okur
   verisinin yer denemesi (eski gövdeden üretilen konum ve vurgular) bu commit'e göre yapılır.
@@ -84,9 +84,8 @@ Sıradaki yazı: AI: kalmadı · BOUN: kalmadı · GS: kalmadı · DB: kalmadı
 
 ## Sıradaki somut adım
 
-Yazı işi bitti: dört serinin 201 yazısının tam metni ve öğretici özeti tamam. Yeni bir istek gelmeden başlanacak iş yok.
-Yeni yazı üretimi serilerin kendi tetikleyicileriyle yürür; bir yazının düzeltilmesi [BOUN devam
-kaydındaki](../seri-boun/DEVAM.md) adımlarla yapılır, yol dört seri için aynıdır.
+Dört serinin 201 yazısının tam metni ve öğretici özeti tamam; yarım yazı yok. Kullanıcı 24 Aralık 2026'da işi burada
+durdurdu. Sürdürülecekse ilk adım [TRIGGER.md](TRIGGER.md)'dedir.
 
 ## Nasıl okunur
 

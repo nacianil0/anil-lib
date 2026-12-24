@@ -6,9 +6,10 @@
 > (2) bu dosya, (3) YOL-HARITASI'nın ilgili bölümleri. Üretim trigger'ı:
 > `docs/seri-boun/TRIGGER.md`. Tam metin ve öğretici özet nasıl yazılır:
 > [ortak standart](../seri-ortak/STANDART.md); yazı bazında durum: [DURUM.md](../seri-ortak/DURUM.md).
-> 41 yazının elden geçirilmesi 2026-12-23'te ertelendi; kaldığı yer ve ilk adım: [DEVAM.md](DEVAM.md).
+> 41 yazının tam metni 2026-12-24'te elden geçti, hepsinin öğretici özeti var: [DEVAM.md](DEVAM.md).
+> Sohbeti görmemiş bir oturum için başlangıç: [ortak TRIGGER](../seri-ortak/TRIGGER.md).
 
-Son güncelleme: 2026-10-26 · Durum: **SERİ TAMAMLANDI — 1–41 yayında; bakım run'ı 3 koşuldu
+Son güncelleme: 2026-12-24 (elden geçirme bitti; aşağıdaki metin ondan önceki son bakım run'ını anlatır) · Durum: **SERİ TAMAMLANDI — 1–41 yayında; bakım run'ı 3 koşuldu
 (2026-10-26): bütün korpus olgu denetiminden geçti, 41 makalenin hepsinde düzeltme yapıldı ve 16
 makale "gözden geçirildi" işareti aldı; resmî sayfalar değişmemişti, makale 1'deki Scientific Prep
 okuması düzeltildi (bkz. aşağıdaki bölüm); run 2 (2026-09-26), yenileme turu (2026-09-25) ve run 1

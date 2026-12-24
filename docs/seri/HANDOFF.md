@@ -7,7 +7,9 @@
 > bölümleri. Üretim trigger'ı: `docs/seri/TRIGGER.md`. Tam metin ve öğretici özet nasıl yazılır:
 > [ortak standart](../seri-ortak/STANDART.md); yazı bazında durum: [DURUM.md](../seri-ortak/DURUM.md).
 
-Son güncelleme: 2026-11-13 · Durum: **SERİ TAMAMLANDI — 1–118 yayında (kohort Batch 0 → Batch 28) · roadmap'te `planlandi` satırı yok · trigger bakım kipinde · bakım run'ı 8 tamamlandı (kararlar #308–#314; §4'ün üç katmanlı durum taraması yenilendi: yeni hakemli kalem, yeni düzeltme ilişkisi ve ölü bağlantı yok; 49'da bir künye düzeltildi) · kapsamın uzatılması kullanıcı kararıdır**
+Son güncelleme: 2026-12-24 · **118 yazının tam metni elden geçti, hepsinin öğretici özeti var;** ne değiştiği yazı yazı
+[DURUM.md](../seri-ortak/DURUM.md)'de, sürdürmek için [TRIGGER.md](../seri-ortak/TRIGGER.md). Aşağıdaki metin ondan önceki son bakım
+run'ını (2026-11-13) anlatır. Durum: **SERİ TAMAMLANDI — 1–118 yayında (kohort Batch 0 → Batch 28) · roadmap'te `planlandi` satırı yok · trigger bakım kipinde · bakım run'ı 8 tamamlandı (kararlar #308–#314; §4'ün üç katmanlı durum taraması yenilendi: yeni hakemli kalem, yeni düzeltme ilişkisi ve ölü bağlantı yok; 49'da bir künye düzeltildi) · kapsamın uzatılması kullanıcı kararıdır**
 
 ## Cursor ve güvenli başlangıç
 

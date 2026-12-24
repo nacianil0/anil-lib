@@ -4,10 +4,10 @@
 > defterler `YOL-HARITASI.md`'de, kaynak kanıtı `ARASTIRMA.md`'de. Yeni oturum sırasıyla okur:
 > SOZLESME → bu dosya → YOL-HARITASI'nın sıradaki yazıları. Trigger: `docs/seri-guvenlik/TRIGGER.md`.
 > Tam metin ve öğretici özet nasıl yazılır: [ortak standart](../seri-ortak/STANDART.md); yazı bazında
-> durum: [DURUM.md](../seri-ortak/DURUM.md). Yayındaki 12 yazının elden geçirilmesi ertelendi; kaldığı yer:
-> [DEVAM.md](DEVAM.md).
+> durum: [DURUM.md](../seri-ortak/DURUM.md). Yayındaki 12 yazının tam metni 2026-12-24'te elden geçti, hepsinin özeti var:
+> [DEVAM.md](DEVAM.md). Sohbeti görmemiş bir oturum için başlangıç: [ortak TRIGGER](../seri-ortak/TRIGGER.md).
 
-Son güncelleme: 2026-12-23 · Durum: **Run 6 tamamlandı (yazı 11–12 yayında, kohort 5; "Organizasyonu Yönetmek" fazı açıldı);
+Son güncelleme: 2026-12-24 · Durum: **1–12'nin elden geçirilmesi bitti. Run 6 tamamlandı (yazı 11–12 yayında, kohort 5; "Organizasyonu Yönetmek" fazı açıldı);
 aynı gün yazı 8 ve 9'da birer yanlış bilgi düzeltildi, 12 buna hizalandı (serinin ilk üç revizyon işareti).**
 Sıradaki run yazı 13–14'ü üretir: 13 bu fazı kapatır, 14 uygulama güvenliği eksenini kimlikle açar.
 
@@ -21,7 +21,7 @@ Sıradaki run yazı 13–14'ü üretir: 13 bu fazı kapatır, 14 uygulama güven
 | Sıradaki güvenli başlangıç | Yazı 13 ve 14 (`BATCH=2+1`), `reading_order` 13–14; 13 faz-05 ve kategori `organization-governance`, 14 faz-06 ve kategori `identity-and-access` (klasör `content/series-guvenlik/articles/identity-and-access/` henüz yok) |
 | Sıradaki kohort | `classification_batch: 6` |
 | Kalan | 13 yazı; `BATCH=2+1` ile 7 run, sonuncusu yalnızca yazı 25 |
-| TRIGGER kipi | Üretim (bakım kipi değil); yüksek öncelikli bakım borcu kalmadı, orta ve düşük olanlar `ARASTIRMA.md` §29'da |
+| TRIGGER kipi | Üretim (bakım kipi değil); `ARASTIRMA.md` §29'daki bakım listesi 24 Aralık 2026'da kapandı |
 | Rotalar | `/guvenlik` (dinamik, oturum ister), `/guvenlik/[slug]` (`dynamicParams = false`) |
 | İçerik | `content/series-guvenlik/{catalog.json, roadmap.json, articles/<kategori>/<slug>.md, assets/<slug>/*.svg}` |
 | Araçlar | `check-series-content.cjs --series=guvenlik`, `check-series-ozet.cjs --series=guvenlik` (yeni yazıda entegrasyondan sonra), `check-series-svg.cjs content/series-guvenlik/assets` (argümansız yalnızca AI serisini tarar), `sync-series-hashes.cjs --series=guvenlik [--write]`, `entegre-batch.cjs --series=guvenlik [--write]` |
@@ -30,18 +30,18 @@ Sıradaki run yazı 13–14'ü üretir: 13 bu fazı kapatır, 14 uygulama güven
 
 | # | Başlık | Slug | Kimlik | Hash (ilk 12) | Şekiller |
 |---|---|---|---|---|---|
-| 1 | OWASP Top 10:2025'i Okumak: Liste Neyi Ölçer, Neyi Ölçmez? | `owasp-top-10-2025-i-okumak` | `article_af54bdf5-9a87-4253-89ca-d74188933c89` | `0b2e5de71351` | `bir-siranin-girdileri.svg`, `sifir-bulgu-nereye-kadar.svg` |
-| 2 | Hata Yolunda Güvenlik: A10:2025'ten Doğrulanabilir Gereksinime | `hata-yolunda-guvenlik-a10-2025` | `article_c3e84f7f-8430-44d0-aed2-0310c75d4a95` | `bd88bc2427fc` | `uc-cevap-iki-politika.svg`, `yarim-kalan-paylasim.svg` |
-| 3 | Tehdit Modelleme: Güven Sınırını Çizmek, Varsayımı Yazmak | `tehdit-modelleme-guven-sinirini-cizmek` | `article_b4fca595-5e96-4fc9-b14f-9180cc4834d1` | `a8f9049d77d5` | `onizleme-veri-akisi.svg`, `once-sonra-isci-siniri.svg` |
-| 4 | Güvenli Varsayılanlar: Yapılandırma Bir Güvenlik Kararıdır | `guvenli-varsayilanlar-yapilandirma` | `article_92b34d29-8459-4373-b248-5b8bbe14bca5` | `a64eef0a0120` | `etkin-degerin-katmanlari.svg`, `yapilandirmanin-iki-yolu.svg` |
-| 5 | Git'in Zihinsel Modeli: Dal Bir Kopya Değil, Bir İşaretçidir | `git-zihinsel-modeli-dal-bir-isaretcidir` | `article_32c1b2f0-25e1-4e72-8ffe-306eb32edddf` | `3e69002d9f08` | `dal-yalnizca-isaretci.svg`, `degisikligin-duraklari.svg` |
-| 6 | Uzak Depoyla Eşitlenmek: fetch, pull, push ve origin/main Ne Zaman Değişir? | `uzak-depoyla-esitlenmek-fetch-pull-push` | `article_8d22c85c-1e96-488e-844e-e5a38c854583` | `acc82161e816` | `uc-an-uc-ref.svg`, `iraksama-iki-ret.svg` |
-| 7 | Ayrışan Geçmişi Birleştirmek: Merge, Rebase ve Squash Neyi Değiştirir? | `ayrisan-gecmisi-birlestirmek-merge-rebase-squash` | `article_d744e106-9960-42fc-9d48-922c4a35e94c` | `698d11681c62` | `uc-son-tek-agac.svg`, `squash-sonrasi-taban.svg` |
-| 8 | Kod Kaybetmeden Geri Almak: Hangi Komut Neyi Değiştirir? | `kod-kaybetmeden-geri-almak` | `article_af8ce546-7282-45b8-bba1-6fcc3aa02614` | `8b7e65b8ff20` | `zorla-push-kira.svg` |
-| 9 | GitHub'da Ekip Akışı: Push, PR, Merge ve Dağıtım Ayrı Kararlardır | `github-ekip-akisi-push-pr-merge-dagitim` | `article_062b627c-e52d-4b82-aa77-8ceca20616ae` | `430957c14157` | `iki-taraf-bes-karar.svg`, `yesil-kontrol-baska-birlesim.svg` |
-| 10 | Sürüm ve Dağıtım: Etiket, GitHub Release ve Geri Dönüş Yolu | `surum-ve-dagitim-etiket-github-release` | `article_2bb514ae-50bc-4555-b83e-0855a87cf1ed` | `1d48fdd1b8a1` | `tasinan-etiket-iki-surum.svg`, `surum-dali-hotfix.svg` |
-| 11 | Organizasyonda Erişim: Roller, Takımlar ve En Az Yetki | `organizasyonda-erisim-roller-takimlar-en-az-yetki` | `article_08956efb-a52d-4328-8849-efbde296632e` | `075b0975750a` | `erisim-yollari.svg`, `ayrilan-hesap.svg` |
-| 12 | Kuralı Platforma Yazmak: Ruleset, Dal Koruması ve Bypass | `kurali-platforma-yazmak-ruleset-dal-korumasi-bypass` | `article_ccb3df5e-6de7-499a-a508-804b9719a1f4` | `b273ea4e0133` | `yanlis-push-kurtarma.svg`, `iki-ruleset-uc-deneme.svg` |
+| 1 | OWASP Top 10:2025'i Okumak: Liste Neyi Ölçer, Neyi Ölçmez? | `owasp-top-10-2025-i-okumak` | `article_af54bdf5-9a87-4253-89ca-d74188933c89` | `a49db7db41b9` | `bir-siranin-girdileri.svg`, `sifir-bulgu-nereye-kadar.svg` |
+| 2 | Hata Yolunda Güvenlik: A10:2025'ten Doğrulanabilir Gereksinime | `hata-yolunda-guvenlik-a10-2025` | `article_c3e84f7f-8430-44d0-aed2-0310c75d4a95` | `dce902339ba2` | `uc-cevap-iki-politika.svg`, `yarim-kalan-paylasim.svg` |
+| 3 | Tehdit Modelleme: Güven Sınırını Çizmek, Varsayımı Yazmak | `tehdit-modelleme-guven-sinirini-cizmek` | `article_b4fca595-5e96-4fc9-b14f-9180cc4834d1` | `d8946814cf05` | `onizleme-veri-akisi.svg`, `once-sonra-isci-siniri.svg` |
+| 4 | Güvenli Varsayılanlar: Yapılandırma Bir Güvenlik Kararıdır | `guvenli-varsayilanlar-yapilandirma` | `article_92b34d29-8459-4373-b248-5b8bbe14bca5` | `0d73957e3ec1` | `etkin-degerin-katmanlari.svg`, `yapilandirmanin-iki-yolu.svg` |
+| 5 | Git'in Zihinsel Modeli: Dal Bir Kopya Değil, Bir İşaretçidir | `git-zihinsel-modeli-dal-bir-isaretcidir` | `article_32c1b2f0-25e1-4e72-8ffe-306eb32edddf` | `7530546641ec` | `dal-yalnizca-isaretci.svg`, `degisikligin-duraklari.svg` |
+| 6 | Uzak Depoyla Eşitlenmek: fetch, pull, push ve origin/main Ne Zaman Değişir? | `uzak-depoyla-esitlenmek-fetch-pull-push` | `article_8d22c85c-1e96-488e-844e-e5a38c854583` | `e46c1d880634` | `uc-an-uc-ref.svg`, `iraksama-iki-ret.svg` |
+| 7 | Ayrışan Geçmişi Birleştirmek: Merge, Rebase ve Squash Neyi Değiştirir? | `ayrisan-gecmisi-birlestirmek-merge-rebase-squash` | `article_d744e106-9960-42fc-9d48-922c4a35e94c` | `eba05e45e7d1` | `uc-son-tek-agac.svg`, `squash-sonrasi-taban.svg` |
+| 8 | Kod Kaybetmeden Geri Almak: Hangi Komut Neyi Değiştirir? | `kod-kaybetmeden-geri-almak` | `article_af8ce546-7282-45b8-bba1-6fcc3aa02614` | `91f067d7a883` | `zorla-push-kira.svg` |
+| 9 | GitHub'da Ekip Akışı: Push, PR, Merge ve Dağıtım Ayrı Kararlardır | `github-ekip-akisi-push-pr-merge-dagitim` | `article_062b627c-e52d-4b82-aa77-8ceca20616ae` | `4a515f845b4d` | `iki-taraf-bes-karar.svg`, `yesil-kontrol-baska-birlesim.svg` |
+| 10 | Sürüm ve Dağıtım: Etiket, GitHub Release ve Geri Dönüş Yolu | `surum-ve-dagitim-etiket-github-release` | `article_2bb514ae-50bc-4555-b83e-0855a87cf1ed` | `609598541601` | `tasinan-etiket-iki-surum.svg`, `surum-dali-hotfix.svg` |
+| 11 | Organizasyonda Erişim: Roller, Takımlar ve En Az Yetki | `organizasyonda-erisim-roller-takimlar-en-az-yetki` | `article_08956efb-a52d-4328-8849-efbde296632e` | `c31ee8371b08` | `erisim-yollari.svg`, `ayrilan-hesap.svg` |
+| 12 | Kuralı Platforma Yazmak: Ruleset, Dal Koruması ve Bypass | `kurali-platforma-yazmak-ruleset-dal-korumasi-bypass` | `article_ccb3df5e-6de7-499a-a508-804b9719a1f4` | `e36bf4c758b4` | `yanlis-push-kurtarma.svg`, `iki-ruleset-uc-deneme.svg` |
 
 1–2 `owasp-and-verification`, kohort 0; 3–4 `design-and-configuration`, kohort 1; 5–6 `version-control`, kohort 2; 7–8
 `version-control`, kohort 3; 9–10 `collaboration-and-delivery`, kohort 4; 11–12 `organization-governance`, kohort 5; hepsi

@@ -1,0 +1,405 @@
+{
+ "yazilar": {
+  "1": [
+   "model",
+   "eğitim",
+   "etiket"
+  ],
+  "2": [
+   "parametre",
+   "kayıp",
+   "gradyan inişi",
+   "aşırı öğrenme",
+   "test kümesi"
+  ],
+  "3": [
+   "sinir ağı",
+   "katman",
+   "aktivasyon",
+   "temsil",
+   "geriye yayılım"
+  ],
+  "4": [
+   "token",
+   "sözlük",
+   "vektör",
+   "embedding"
+  ],
+  "5": [
+   "dil modeli",
+   "bigram",
+   "perplexity"
+  ],
+  "6": [
+   "dikkat",
+   "sorgu",
+   "anahtar",
+   "değer",
+   "softmax"
+  ],
+  "7": [
+   "transformer",
+   "blok",
+   "ileri beslemeli katman",
+   "artık bağlantı",
+   "dikkat başı",
+   "pozisyon kodlaması",
+   "nedensel maske"
+  ],
+  "8": [
+   "ön eğitim",
+   "temel model",
+   "flop"
+  ],
+  "9": [
+   "ölçek yasası",
+   "hesap-optimal eğitim"
+  ],
+  "10": [
+   "örnekleme",
+   "sıcaklık"
+  ],
+  "11": [
+   "post-training",
+   "ince ayar",
+   "hizalama"
+  ],
+  "12": [
+   "denetimli ince ayar"
+  ],
+  "13": [
+   "ödül modeli",
+   "rlhf",
+   "vekil"
+  ],
+  "14": [
+   "tekilleştirme",
+   "model çöküşü"
+  ],
+  "15": [
+   "tokenizer",
+   "sözlük",
+   "hizasızlık"
+  ],
+  "16": [
+   "benchmark",
+   "standart hata"
+  ],
+  "17": [
+   "halüsinasyon"
+  ],
+  "18": [
+   "model düzenleme"
+  ],
+  "19": [
+   "lora",
+   "rank"
+  ],
+  "20": [
+   "açık ağırlıklı model"
+  ],
+  "21": [
+   "istem",
+   "bağlam penceresi",
+   "sistem istemi"
+  ],
+  "22": [
+   "biçim duyarlılığı"
+  ],
+  "23": [
+   "örnekle öğrenme"
+  ],
+  "24": [
+   "sohbet şablonu",
+   "talimat hiyerarşisi"
+  ],
+  "25": [],
+  "26": [
+   "anahtar-değer önbelleği",
+   "bellek bant genişliği"
+  ],
+  "27": [
+   "kuantizasyon"
+  ],
+  "28": [
+   "iş hacmi",
+   "sürekli yığınlama",
+   "spekülatif üretim"
+  ],
+  "29": [
+   "anlamsal arama"
+  ],
+  "30": [
+   "kısıtlı üretim"
+  ],
+  "31": [
+   "akıl yürütme"
+  ],
+  "32": [
+   "düşünce zinciri"
+  ],
+  "33": [
+   "çıkarım anında hesap",
+   "doğrulayıcı"
+  ],
+  "34": [
+   "doğrulanabilir ödül",
+   "akıl yürüten model"
+  ],
+  "35": [
+   "öz-düzeltme"
+  ],
+  "36": [
+   "öz-tutarlılık",
+   "ağaç araması"
+  ],
+  "37": [
+   "pekiştirmeli öğrenme",
+   "markov karar süreci",
+   "politika",
+   "değer işlevi"
+  ],
+  "38": [
+   "süreç denetimi",
+   "sonuç denetimi"
+  ],
+  "39": [
+   "kalıcı bellek"
+  ],
+  "40": [],
+  "41": [
+   "rag"
+  ],
+  "42": [
+   "getirme"
+  ],
+  "43": [
+   "vektör veritabanı"
+  ],
+  "44": [
+   "parçalama",
+   "yeniden sıralama"
+  ],
+  "45": [
+   "kaynak sadakati"
+  ],
+  "46": [],
+  "47": [
+   "işlev çağrısı"
+  ],
+  "48": [
+   "yorumlayıcı"
+  ],
+  "49": [
+   "mcp"
+  ],
+  "50": [
+   "bilgi kesim tarihi"
+  ],
+  "51": [
+   "ajan",
+   "kontrol döngüsü"
+  ],
+  "52": [],
+  "53": [
+   "çoklu ajan sistemi"
+  ],
+  "54": [],
+  "55": [
+   "yama"
+  ],
+  "56": [
+   "ajan belleği"
+  ],
+  "57": [],
+  "58": [
+   "istem enjeksiyonu",
+   "kum havuzu",
+   "en az ayrıcalık"
+  ],
+  "59": [],
+  "60": [],
+  "61": [
+   "hizalama sorunu",
+   "vekil ödül",
+   "ödül hırsızlığı"
+  ],
+  "62": [
+   "güvenlik eğitimi",
+   "aşırı güvenlik"
+  ],
+  "63": [
+   "jailbreak",
+   "kırmızı takım"
+  ],
+  "64": [
+   "ölçeklenebilir denetim"
+  ],
+  "65": [
+   "kalibrasyon",
+   "ayırt etme"
+  ],
+  "66": [
+   "dalkavukluk",
+   "model karakteri"
+  ],
+  "67": [
+   "hizalama taklidi",
+   "değerlendirme farkındalığı"
+  ],
+  "68": [
+   "marjinal risk",
+   "unutturma"
+  ],
+  "69": [
+   "hesap eşiği"
+  ],
+  "70": [
+   "yetenek eşiği"
+  ],
+  "71": [
+   "yapı geçerliliği"
+  ],
+  "72": [
+   "kirlilik",
+   "ezber",
+   "test görevine eğitim"
+  ],
+  "73": [
+   "hakem model"
+  ],
+  "74": [
+   "mekanistik yorumlanabilirlik",
+   "devre",
+   "artık akış"
+  ],
+  "75": [
+   "özellik",
+   "süperpozisyon",
+   "seyrek otokodlayıcı"
+  ],
+  "76": [
+   "sonda",
+   "yönlendirme"
+  ],
+  "77": [
+   "neden atfı"
+  ],
+  "78": [
+   "beliren yetenek"
+  ],
+  "79": [
+   "dağılım kayması",
+   "düşmanca örnek"
+  ],
+  "80": [
+   "model kartı",
+   "sistem kartı"
+  ],
+  "81": [
+   "görüntü yaması"
+  ],
+  "82": [
+   "akustik token",
+   "anlamsal token"
+  ],
+  "83": [
+   "difüzyon"
+  ],
+  "84": [
+   "görüntü kodu"
+  ],
+  "85": [
+   "uzmanlar karışımı"
+  ],
+  "86": [
+   "durum uzayı modeli"
+  ],
+  "87": [
+   "damıtma"
+  ],
+  "88": [],
+  "89": [
+   "işlem yoğunluğu"
+  ],
+  "90": [],
+  "91": [
+   "matris",
+   "kosinüs benzerliği"
+  ],
+  "92": [
+   "özdeğer",
+   "tekil değer ayrışımı"
+  ],
+  "93": [
+   "olasılık dağılımı",
+   "beklenti",
+   "olabilirlik"
+  ],
+  "94": [
+   "şaşkınlık",
+   "entropi",
+   "bit",
+   "nat",
+   "çapraz entropi",
+   "kl ıraksaması"
+  ],
+  "95": [
+   "gradyan",
+   "eğrilik",
+   "eniyileyici"
+  ],
+  "96": [
+   "yanlılık",
+   "oynaklık"
+  ],
+  "97": [],
+  "98": [
+   "ablasyon"
+  ],
+  "99": [
+   "taban çizgisi"
+  ],
+  "100": [],
+  "101": [
+   "p değeri",
+   "güven aralığı"
+  ],
+  "102": [
+   "yayım yanlılığı"
+  ],
+  "103": [],
+  "104": [],
+  "105": [],
+  "106": [],
+  "107": [
+   "veri paralelliği",
+   "tensör paralelliği",
+   "boru hattı paralelliği"
+  ],
+  "108": [],
+  "109": [
+   "kontrol noktası",
+   "kayıp sıçraması"
+  ],
+  "110": [
+   "dünya modeli"
+  ],
+  "111": [
+   "görme-dil-eylem modeli"
+  ],
+  "112": [
+   "felaket unutması"
+  ],
+  "113": [],
+  "114": [
+   "geri alma maliyeti"
+  ],
+  "115": [],
+  "116": [],
+  "117": [
+   "yapay genel zekâ"
+  ],
+  "118": []
+ }
+}
