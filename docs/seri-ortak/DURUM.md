@@ -76,8 +76,8 @@ yazı bitmiş sayılmaz. Kurallar: [STANDART.md](STANDART.md).
 | AI | 118 | 118 | 118 | 118 | 118 | 0 |
 | BOUN | 41 | 2 | 2 | 2 | 2 | 39 |
 | GS | 12 | 2 | 2 | 2 | 2 | 10 |
-| DB | 11 | 11 | 11 | 11 | 11 | 0 |
-| **Hepsi** | 182 | 133 | 133 | 133 | 133 | 49 |
+| DB | 16 | 16 | 16 | 16 | 16 | 0 |
+| **Hepsi** | 187 | 138 | 138 | 138 | 138 | 49 |
 
 Sıradaki yazı: AI: kalmadı · BOUN: BOUN 3 · ispat-teknikleri-dogrudan-celiskiyle-karsi-ornekle · GS: GS 1 · owasp-top-10-2025-i-okumak · DB: kalmadı
 <!-- /sayim -->
@@ -1151,6 +1151,41 @@ dosyasındadır. BOUN ve Güven Sınırı kendi devam kayıtlarını bekler.
 - Yazan: Opus 5.6
 - Not: Açılışa dil, sürüm, iş parçacığı sayısı, değerlerin dağılımı ve sıralama süresinin ölçüme girmediği eklendi; diziliş, eşiği geçenlerin payı, dizi boyu, pahalı gövde ve üretilen makine kodu sınandı. Kocher2019, YehPatt1992, Fog2026, .NET kaynak kodu ve GCC belgesi ham metinden okundu; denetimde 2 bulgu düştü.
 
+### DB 12 · sekiz-cekirdek-tek-cekirdekten-nasil-yavas-olur
+
+- Fikir ve geçersiz kılan: cevabı açık edeceği için yalnız [ARASTIRMA.md](../seri-darbogaz/ARASTIRMA.md) içinde, DB-12 bölümünün başında.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon yok
+- Yazan: Opus 5.6
+- Not: Açılışa artırım komutu, sayaçların dizilişi, dizinin başladığı adres, ayrı çekirdekler ve tek iş parçacığının süresi eklendi; süre farklı dizilişlerde, araya iş konarak ve düz artırımla sınandı. Drepper2007, BoloskyScott1993, IntelSDM2026 ve .NET kaynak kodu ham metinden okundu; denetimde üç bulgu düştü.
+
+### DB 13 · fatura-numarasi-sunucuyu-ikiye-katlamak-neyi-degistirir
+
+- Fikir ve geçersiz kılan: cevabı açık edeceği için yalnız [ARASTIRMA.md](../seri-darbogaz/ARASTIRMA.md) içinde, DB-13 bölümünün başında.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon yok
+- Yazan: Opus 5.6
+- Not: Açılışa sunucu başına fatura sayısı, hiç boşalmayan kuyruk, kilit dışında iş olmadığı ve ikinci bir soru olarak bir faturanın süresi eklendi; istemci sayısı, seri sayısı, dizi nesnesi, toplu numara ve kilit dışı iş SQL Server'da sınandı. Amdahl1967, Vergi Usul Kanunu, 509 sıra no.lu tebliğ ve beş Microsoft sayfası ham metinden okundu; denetimde 2 bulgu düştü.
+
+### DB 14 · sekiz-sunucudan-otuz-ikiye
+
+- Fikir ve geçersiz kılan: cevabı açık edeceği için yalnız [ARASTIRMA.md](../seri-darbogaz/ARASTIRMA.md) içinde, DB-14 bölümünün başında.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon yok
+- Yazan: Opus 5.6
+- Not: Açılışa bir satışın sunucuda nasıl işlendiği, adımların süreleri ve yük aracının düzeni eklendi; düzen tek makinede iş parçacıklarıyla sınandı. Gunther 2008 ile Boyd-Wickizer ve ark. 2012 ham metinden okundu, üç bulgu düştü.
+
+### DB 15 · veriyi-ona-boldun-neden-on-kat-hizlanmadin
+
+- Fikir ve geçersiz kılan: cevabı açık edeceği için yalnız [ARASTIRMA.md](../seri-darbogaz/ARASTIRMA.md) içinde, DB-15 bölümünün başında.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon yok
+- Yazan: Opus 5.6
+- Not: Açılış, süresi ve müşterilere dökümü bilinen bir gece hesabına çevrildi; kuyruk sırası dört iş parçacığıyla, örnek sorgu SQL Server'da sınandı. DeWitt ve Gray 1992, DeWitt ve ark. 1992 (teknik rapor, bir bölümü) ile Dean ve Ghemawat 2004 ham metinden okundu, bir bulgu düştü.
+
+### DB 16 · islemci-yuzde-5-istekler-sirada
+
+- Fikir ve geçersiz kılan: cevabı açık edeceği için yalnız [ARASTIRMA.md](../seri-darbogaz/ARASTIRMA.md) içinde, DB-16 bölümünün başında.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon yok
+- Yazan: Opus 5.6
+- Not: Açılışa iş parçacığı sayısının alt ve üst sınırla sabitlenmesi, kargo servisinin sınırsızlığı, istek başına işlemci işi ve çekirdek sayısı eklendi; hesap gerçek iş parçacıklarıyla, havuz boyu SQL Server'da sınandı. Little 1961 ile Welsh 2001 ham metinden okundu, 2 bulgu düştü.
+
 ## Hangi terim hangi özette açıklandı
 
 Özet dosyalarındaki `explains` alanından üretilir; `check-series-ozet.cjs` açıklanmadan kullanılan bir
@@ -1301,4 +1336,9 @@ terimin daha önceki bir özette bulunduğunu denetler.
 - 9: başabaş noktası, yer kirası, erişim ücreti, son gib'ın getirisi
 - 10: canlı küme, duraklama, kuşak varsayımı
 - 11: dallanma tahmini, tahmini çalıştırma, yanlış tahminin bedeli
+- 12: önbellek tutarlılığı, yanlış paylaşım, satır sahipliği
+- 13: sıralı bölüm, kilit tutma süresi, performans aracı olarak iş kuralı
+- 14: çekişme, eşgüdüm bedeli, tepe noktası
+- 15: bölümleme anahtarı, yük çarpıklığı, geride kalan görev
+- 16: little yasası, eşzamanlılık ve paralellik, havuz
 <!-- /terimler -->

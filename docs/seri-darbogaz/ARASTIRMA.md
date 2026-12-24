@@ -10,11 +10,11 @@ Kaynak kanıtı, ölçümler ve doğrulama borçları burada durur. Yazı başı
 ## Kaynak defteri
 
 ✓ künyesi (yazar, başlık, yıl, yayın yeri) eşleşti; ○ aday, künyesi de doğrulanmadı. İki durumda da yazıya giren iddia
-kaynağın metninden okunur. 106 kaynak: 84 ✓, 22 ○.
+kaynağın metninden okunur. 123 kaynak: 105 ✓, 18 ○.
 
 | Durum | Anahtar | Yazı | Künye |
 |---|---|---|---|
-| ✓ | Amdahl1967 | DB-01, DB-13 | Amdahl, G. (1967). Validity of the single processor approach to achieving large scale computing capabilities. AFIPS SJCC. doi:10.1145/1465482.1465560 |
+| ✓ | Amdahl1967 | DB-01, DB-13 | Amdahl, G. M. (1967). Validity of the single processor approach to achieving large scale computing capabilities. AFIPS Conference Proceedings 30, s. 483-485. doi:10.1145/1465482.1465560 |
 | ✓ | Gustafson1988 | DB-01 | Gustafson, J. (1988). Reevaluating Amdahl's Law. CACM 31. doi:10.1145/42411.42415 |
 | ○ | Gregg2013 | DB-02 | Gregg, B. (2013). Thinking Methodically about Performance. CACM / ACM Queue. |
 | ✓ | DeanBarroso2013 | DB-03 | Dean, J., Barroso, L. A. (2013). The Tail at Scale. CACM 56(2), 74-80. doi:10.1145/2408776.2408794 |
@@ -23,7 +23,7 @@ kaynağın metninden okunur. 106 kaynak: 84 ✓, 22 ○.
 | ✓ | Lazowska1984 | DB-04 | Lazowska, E. D., Zahorjan, J., Graham, G. S., Sevcik, K. C. (1984). Quantitative System Performance. Prentice-Hall. |
 | ✓ | Mytkowicz2009 | DB-05 | Mytkowicz, T., Diwan, A., Hauswirth, M., Sweeney, P. F. (2009). Producing Wrong Data Without Doing Anything Obviously Wrong! ASPLOS XIV, s. 265-276. doi:10.1145/1508244.1508275 (okundu, yazıda kullanılmadı) |
 | ✓ | Georges2007 | DB-05 | Georges, A., Buytaert, D., Eeckhout, L. (2007). Statistically Rigorous Java Performance Evaluation. OOPSLA '07, s. 57-76. doi:10.1145/1297027.1297033 |
-| ✓ | Drepper2007 | DB-06, DB-12 | Drepper, U. (2007). What Every Programmer Should Know About Memory. Sürüm 1.0, 3.3.2. https://www.akkadia.org/drepper/cpumemory.pdf |
+| ✓ | Drepper2007 | DB-06, DB-12 | Drepper, U. (2007). What Every Programmer Should Know About Memory. 21 Kasım 2007, §3.3.4 ve §6.4.1. https://people.freebsd.org/~lstewart/articles/cpumemory.pdf |
 | ○ | HennessyPattersonCA | DB-06 | Hennessy, J., Patterson, D. Computer Architecture: A Quantitative Approach. Morgan Kaufmann. (metni açılmadı, yazıda kullanılmadı) |
 | ✓ | WulfMcKee1995 | DB-07 | Wulf, W. A., McKee, S. A. (1995). Hitting the Memory Wall: Implications of the Obvious. ACM SIGARCH Computer Architecture News 23(1), s. 20-24. doi:10.1145/216585.216588 (okunan metin: Aralık 1994 raporu) |
 | ✓ | Denning2005 | DB-07 | Denning, P. J. (2005). The Locality Principle. CACM 48(7), s. 19-24. doi:10.1145/1070838.1070856 |
@@ -37,13 +37,13 @@ kaynağın metninden okunur. 106 kaynak: 84 ✓, 22 ○.
 | ○ | JonesGC | DB-10 | Jones, R., Hosking, A., Moss, E. The Garbage Collection Handbook. |
 | ✓ | Kocher2019 | DB-11 | Kocher, P. ve ark. (2019). Spectre Attacks: Exploiting Speculative Execution. IEEE S&P 2019, s. 1-19. doi:10.1109/SP.2019.00002 |
 | ○ | YehPatt1991 | DB-11 | Yeh, T.-Y., Patt, Y. (1991). Two-Level Adaptive Training Branch Prediction. MICRO. (metni açılamadı, yazıda kullanılmadı; yerine YehPatt1992) |
-| ○ | BoloskyScott1993 | DB-12 | Bolosky, W., Scott, M. (1993). False Sharing and Its Effect on Shared Memory Performance. SEDMS. |
-| ✓ | GIB | DB-13 | GİB e-Fatura kılavuzları: numara, 3 haneli birim kodu + yıl + 9 haneli sıra; birden çok seri kullanılabilir, her seri kendi içinde müteselsildir. İkincil kaynakta GİB'e atıfla görüldü (muhasebenews.com/?p=63735); birincil kılavuzdan okunacak. |
-| ○ | Gunther2008 | DB-14 | Gunther, N. (2008). A General Theory of Computational Scalability Based on Rational Functions. arXiv:0808.1431 |
-| ✓ | DeWitt1992 | DB-15 | DeWitt, D. ve ark. (1992). Practical Skew Handling in Parallel Joins. VLDB. |
-| ✓ | DeanGhemawat2004 | DB-15 | Dean, J., Ghemawat, S. (2004). MapReduce: Simplified Data Processing on Large Clusters. OSDI. |
-| ○ | Little1961 | DB-16 | Little, J. (1961). A Proof for the Queuing Formula: L = λW. Operations Research. |
-| ○ | Welsh2001 | DB-16 | Welsh, M., Culler, D., Brewer, E. (2001). SEDA: An Architecture for Well-Conditioned, Scalable Internet Services. SOSP. |
+| ✓ | BoloskyScott1993 | DB-12 | Bolosky, W. J., Scott, M. L. (1993). False Sharing and its Effect on Shared Memory Performance. USENIX SEDMS IV, San Diego. https://www.usenix.org/legacy/publications/library/proceedings/sedms4/full_papers/bolosky.txt |
+| ✓ | GIB | DB-13 | Gelir İdaresi Başkanlığı. 509 Sıra No.lu Vergi Usul Kanunu Genel Tebliği, güncel metin, V.4 Belge Numarası. https://ebelge.gib.gov.tr/dosyalar/tebligler/Dipnotlu_Guncel_Sekli_ile_509_Sira_No%27lu_VUK_Genel_Tebligi.pdf |
+| ✓ | Gunther2008 | DB-14 | Gunther, N. J. (2008). A General Theory of Computational Scalability Based on Rational Functions. arXiv:0808.1431v2. https://arxiv.org/abs/0808.1431 |
+| ✓ | DeWitt1992 | DB-15 | DeWitt, D. J., Naughton, J. F., Schneider, D. A., Seshadri, S. (1992). Practical Skew Handling in Parallel Joins. VLDB, s. 27-40. Okunan: Wisconsin Üniversitesi teknik raporu TR1098, s. 1-3, 5 ve 6. https://minds.wisc.edu/items/9e1b846e-6e92-4cc7-b30e-bc6991c31d8a |
+| ✓ | DeanGhemawat2004 | DB-15 | Dean, J., Ghemawat, S. (2004). MapReduce: Simplified Data Processing on Large Clusters. OSDI. Bölüm 3.6, 5.3 ve 5.4. https://static.googleusercontent.com/media/research.google.com/en//archive/mapreduce-osdi04.pdf |
+| ✓ | Little1961 | DB-16 | Little, J. D. C. (1961). A Proof for the Queuing Formula: L = λW. Operations Research 9(3), 383-387. doi:10.1287/opre.9.3.383 |
+| ✓ | Welsh2001 | DB-16 | Welsh, M., Culler, D., Brewer, E. (2001). SEDA: An Architecture for Well-Conditioned, Scalable Internet Services. SOSP, 230-243. doi:10.1145/502034.502057 |
 | ○ | Kingman1961 | DB-17 | Kingman, J. (1961). The single server queue in heavy traffic. |
 | ✓ | HarcholBalter2013 | DB-17 | Harchol-Balter, M. (2013). Performance Modeling and Design of Computer Systems. Cambridge. doi:10.1017/CBO9781139226424 |
 | ✓ | Mitzenmacher2001 | DB-18 | Mitzenmacher, M. (2001). The power of two choices in randomized load balancing. IEEE TPDS 12. doi:10.1109/71.963420 |
@@ -120,6 +120,23 @@ kaynağın metninden okunur. 106 kaynak: 84 ✓, 22 ○.
 | ✓ | Fog2026 | DB-11 | Fog, A. (2026). The Microarchitecture of Intel, AMD, and VIA CPUs. Bölüm 12.4. Güncelleme: 23 Mayıs 2026. https://www.agner.org/optimize/microarchitecture.pdf |
 | ✓ | DotnetIfConversion2026 | DB-11 | dotnet/runtime (2026). ifconversion.cpp, release/10.0. https://github.com/dotnet/runtime/blob/release/10.0/src/coreclr/jit/ifconversion.cpp |
 | ✓ | GCCOptimize | DB-11 | GCC. Options That Control Optimization, -fif-conversion. Erişim: 24 Aralık 2026. https://gcc.gnu.org/onlinedocs/gcc/Optimize-Options.html |
+| ✓ | IntelSDM2026 | DB-12 | Intel (2026). Intel 64 and IA-32 Architectures Software Developer's Manual, Cilt 3A. 253668-093US, Eylül 2026, §11.2.3. |
+| ✓ | DotnetPadding2025 | DB-12 | .NET (2025). dotnet/runtime v10.0.0, Padding.cs. https://github.com/dotnet/runtime/blob/v10.0.0/src/libraries/System.Private.CoreLib/src/Internal/Padding.cs |
+| ✓ | DotnetCounter2025 | DB-12 | .NET (2025). dotnet/runtime v10.0.0, CounterAggregator.cs. https://github.com/dotnet/runtime/blob/v10.0.0/src/libraries/System.Diagnostics.DiagnosticSource/src/System/Diagnostics/Metrics/CounterAggregator.cs (okundu, yazıda kullanılmadı) |
+| ✓ | LinuxFalseSharing | DB-12 | Linux çekirdeği belgeleri. False Sharing. Erişim 24 Aralık 2026. https://docs.kernel.org/kernel-hacking/false-sharing.html (okundu, yazıda kullanılmadı) |
+| ✓ | VUK231 | DB-13 | 213 sayılı Vergi Usul Kanunu, m. 231/1. https://www.mevzuat.gov.tr/MevzuatMetin/1.4.213.pdf |
+| ✓ | MicrosoftLocking2026 | DB-13 | Microsoft (2026). Transaction locking and row versioning guide. 9 Kasım 2026. https://learn.microsoft.com/en-us/sql/relational-databases/sql-server-transaction-locking-and-row-versioning-guide |
+| ✓ | MicrosoftOptimizedLocking2026 | DB-13 | Microsoft (2026). Optimized locking. 21 Ekim 2026. https://learn.microsoft.com/en-us/sql/relational-databases/performance/optimized-locking |
+| ✓ | MicrosoftDurability2022 | DB-13 | Microsoft (2022). Control transaction durability. 11 Kasım 2022. https://learn.microsoft.com/en-us/sql/relational-databases/logs/control-transaction-durability |
+| ✓ | MicrosoftSequence2025 | DB-13 | Microsoft (2025). CREATE SEQUENCE. 26 Eylül 2025. https://learn.microsoft.com/en-us/sql/t-sql/statements/create-sequence-transact-sql |
+| ✓ | MicrosoftIdentity2025 | DB-13 | Microsoft (2025). IDENTITY (Property). 30 Ekim 2025. https://learn.microsoft.com/en-us/sql/t-sql/statements/create-table-transact-sql-identity-property |
+| ✓ | BoydWickizer2012 | DB-14 | Boyd-Wickizer, S., Kaashoek, M. F., Morris, R., Zeldovich, N. (2012). Non-scalable locks are dangerous. Linux Symposium, Ottawa, s. 2-3. https://people.csail.mit.edu/nickolai/papers/boyd-wickizer-locks.pdf (yayın yeri metinde geçmiyor, atıflardan alındı) |
+| ✓ | DeWittGray1992 | DB-15 | DeWitt, D. J., Gray, J. (1992). Parallel Database Systems: The Future of High Performance Database Systems. CACM 35(6), 85-98. https://pages.cs.wisc.edu/~dewitt/includes/paralleldb/cacm.pdf |
+| ✓ | AWSWriteSharding | DB-15 | Amazon Web Services. Using write sharding to distribute workloads evenly in your DynamoDB table. DynamoDB belgesi. Erişim: 24 Aralık 2026. https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-sharding.html |
+| ✓ | MSPartition | DB-15 | Microsoft. Partitioned tables and indexes. SQL Server belgesi. Erişim: 24 Aralık 2026. https://learn.microsoft.com/en-us/sql/relational-databases/partitions/partitioned-tables-and-indexes |
+| ✓ | MSThreadPool2022 | DB-16 | Microsoft (2022). Debug ThreadPool starvation. 19 Nisan 2022. https://learn.microsoft.com/en-us/dotnet/core/diagnostics/debug-threadpool-starvation |
+| ✓ | MSAspNetBest2025 | DB-16 | Microsoft (2025). ASP.NET Core best practices. 29 Aralık 2025. https://learn.microsoft.com/en-us/aspnet/core/fundamentals/best-practices |
+| ✓ | MSSqlClientPool2026 | DB-16 | Microsoft (2026). SQL Server connection pooling with Microsoft.Data.SqlClient. 19 Ekim 2026. https://learn.microsoft.com/en-us/sql/connect/ado-net/sql-server-connection-pooling |
 
 İlk beş yazı için kaynaklar okununca tablodaki durum şöyle değişti:
 
@@ -167,6 +184,11 @@ DB-01, DB-02, DB-03, DB-04 ve DB-05 denemeleri 23 ve 24 Aralık 2026'da tek bir 
 | DB-09 | .NET SDK 10.0.402, SQL Server 2025 LocalDB (17.0.4025.3); fiyatlar AWS us-east-1, Aralık 2026 |
 | DB-10 | .NET SDK 10.0.402, çalışma zamanı 10.0.13, iş istasyonu toplayıcısı; arka plan toplama, onu sınayan deneme dışında kapalı |
 | DB-11 | .NET SDK 10.0.402, çalışma zamanı 10.0.13, x64, Release |
+| DB-12 | .NET SDK 10.0.402, çalışma zamanı 10.0.13, x64, Release |
+| DB-13 | .NET 10.0.13, Microsoft.Data.SqlClient 7.1.2, SQL Server 2025 LocalDB (17.0.4025.3, Express); numara alma sırası için EF Core 10.0.0 |
+| DB-14 | .NET SDK 10.0.402, çalışma zamanı 10.0.13, Release |
+| DB-15 | .NET 10.0.13, Release; SQL Server 2025 LocalDB (17.0.4025.3), uyumluluk düzeyi 170; dağıtım benzetimi Python |
+| DB-16 | .NET 10.0.13, Microsoft.Data.SqlClient 6.1.8, SQL Server 2025 Express LocalDB (17.0.4025.3) |
 
 Komut sütunundaki adlar deneme programlarının seçenekleridir; programlar depoda değildir. Sayılar, aksi yazmıyorsa
 ortancadır.
@@ -705,6 +727,216 @@ Bağımsız denetim 28 bulguya baktı: 19'u ayakta, 7'si düzeltildi, 2'si düş
 
 **Doğrulanamadı:** yanılmalar donanım sayacıyla sayılmadı, süreden çıkarıldı. Yarı yarıya tutan tahminin beklemekten iyi olduğu akıl yürütmedir. 4,6 GHz üst sınırı Intel'in sayfası açılarak denetlenmedi. gcc yeniden koşulmadı; ARM64 ve eski .NET sürümleri denenmedi.
 
+## DB-12: bulgular
+
+**Fikir:** Çekirdekler belleği değişken değişken değil, satır satır paylaşır; aynı satıra sık yazanlar ayrı değişkenlere dokunsa da sıraya girer ve sıraya satırın yolu eklenir.\
+**Geçersiz kılan:** İki yazmanın arası el değiştirme süresine göre uzunsa, sayaçlar ayrı satırlardaysa ya da satıra kimse yazmıyorsa kayıp yoktur; düz `++` ile yön kesin değildir.
+
+Bağımsız denetim 28 bulguya baktı: 16'sı ayakta, 9'u düzeltildi, 3'ü düştü.
+
+| Doğrulanan iddia | Kaynak ve yeri | Koşul |
+|---|---|---|
+| Yazan çekirdek satırı tek başına tutar, öteki kopyalar geçersiz olur | [Drepper 2007](https://people.freebsd.org/~lstewart/articles/cpumemory.pdf), §3.3.4, §6.4.1 | Geçersiz kılan protokol |
+| Ayrı veriler aynı satırdaysa gereksiz trafik doğar | [Bolosky ve Scott 1993](https://www.usenix.org/legacy/publications/library/proceedings/sedms4/full_papers/bolosky.txt), özet, §1 | Donanım tutarlılığı |
+| Sekiz iş parçacığı aynı işi tekin 2,7 katında bitirir | Ölçüm | Atomik artırım, arada iş yok, ayrı çekirdekler |
+| 40 / 2,3 = artırım başına 17 ns, toplam 140 ms | Hesap | İki sayı ayrı denemeden; 115 ms'yi tam tutturmaz |
+| 32 bayt kaydırınca süre yarıya yaklaşır | Hesap, ölçüm | 64 baytlık satır |
+| Dolgu aralığı x64'te 64, ARM64'te 128 bayt | [Padding.cs](https://github.com/dotnet/runtime/blob/v10.0.0/src/libraries/System.Private.CoreLib/src/Internal/Padding.cs) | .NET v10.0.0 |
+| Düz yazma çekirdekte kısa süre bekletilebilir | Intel 2026, Cilt 3A, §11.2.3 | `++` farkının nedeni olduğu çıkarım |
+| 150 ns'de bir artırımda kayıp 2,1 kat | Hesap; ölçümde 2,3 | Sekiz iş parçacığı yine tekten hızlı |
+
+**Değişen ya da düşen iddialar**
+
+| İddia | Ne oldu | Neden |
+|---|---|---|
+| 1,98 / 0,24 / 0,5 saniye | Yerini .NET ölçümü aldı | İlk deneme iki iş parçacıklıydı, başka ortamdaydı |
+| Düz artırımda etki görünmedi | Kayıp var, yönü belirsiz | Tekin 0,47-1,07 katı |
+| Düz `++` ile sekizi yine kazanır | Düştü | 1'in üstüne çıkan koşular var |
+| Satır her artırımda el değiştirir | Sahip başına ortanca 2,3 artırım | Ortak sayacın döndürdüğü değerlerden sayıldı |
+| Ortak sayacı ayırmak işe yaramaz | Boşluk yaramaz, parçalamak yarar | Okurken parçalar toplanır |
+| Yalnız okunan satır bedelsizdir | Kimse yazmıyorsa | Komşu alana sık yazılınca okuyan da bekler |
+| Az işle de sekizi tekten yavaş | Yazıya girmedi | İki koşuda 1,15 ve 1,01 |
+
+**Ölçümler.** Süreler artırım başına duvar süresinin ortancasıdır; yazıdaki milisaniyeler sekiz milyon artırıma çevrilmiştir. K denemeleri ayrı bir programdır.
+
+| Deneme | Komut, tekrar, yük | Sonuç |
+|---|---|---|
+| Tek; aynı satır; 128 bayt arayla | `kos.ps1`, 3 süreç × 50 tur, %21-83 | 5,34; 14,38; 1,02 ns |
+| Araya yapay iş, 100 adım | Aynı betik, 800 bin artırım | Aynı / ayrı satır 2,3 |
+| Kaydırma 0; 8; 32 bayt | K1, 60 tur, %54-90 | 17,99; 15,82; 10,52 ns |
+| 64 ve 128 bayt aralık | K1 | 1,16 ve 1,11 ns |
+| Tek ortak sayaç | K2, 60 tur | 18,7 ns × 2,3 artırım = 43 ns |
+| Yedi okuyan, komşuya 5,6 milyon yazma/sn | K3, 60 tur | Okuma 2,2 kat |
+| Yazıdaki program, 8 iş parçacığı | `dotnet run sayac.cs`, dolu makine | Yan yana 1,7-2,8; kaydırılmış 0,8-1,7; aralıklı 0,2-0,3 kat |
+
+**Doğrulanamadı:** makine hiçbir ölçümde boş değildi; K denemeleri yinelenmedi. 2,3 artırımın ayrı sayaçlara taşınması çıkarımdır. Düz `++` farkının nedeni ve aralıklı düzenin neden sekizde bire inmediği ölçülmedi. AMD, ARM64, çok işlemcili makine ve .NET 8/9 denenmedi.
+
+## DB-13: bulgular
+
+**Fikir:** Bütün işlerin tek tek geçtiği bir adım varsa en yüksek hızı o adımın süresi belirler; tavanı sunucu sayısı değil, kilit tutma süresi ve iş kuralı oynatır.\
+**Geçersiz kılan:** Kilit zamanın bir bölümünde boşsa ya da tutma süresini dolu sunucular uzatıyorsa sunucu eklemek hızı artırır.
+
+Bağımsız denetim 29 bulguya baktı: 12'si ayakta, 15'i düzeltildi, 2'si düştü.
+
+| Doğrulanan iddia | Kaynak ve yeri | Koşul |
+|---|---|---|
+| En çok 125 fatura/s; süre 256'dan 512 ms'ye | Hesap: 1.000 / 8; 32 × 8, 64 × 8 | Tek satır, sunucular hep dolu |
+| 56 ms kilit dışı işle 4, 8, 16 sunucu: 62,5, 125, 125 | Hesap | Sunucu başına bir fatura |
+| Değişiklik kilidi transaction sonuna dek tutulur | [Kilit rehberi](https://learn.microsoft.com/en-us/sql/relational-databases/sql-server-transaction-locking-and-row-versioning-guide) | Yalıtım düzeyinden bağımsız |
+| İyileştirilmiş kilitlemede de bekleyen, ilk transaction'ın sonunu bekler | [Optimized locking](https://learn.microsoft.com/en-us/sql/relational-databases/performance/optimized-locking) | Denenmedi |
+| Commit, günlük diske yazılınca döner | [Kalıcılık](https://learn.microsoft.com/en-us/sql/relational-databases/logs/control-transaction-durability) | Tam kalıcı commit |
+| Sırayla yürüyen veri yönetimi iş hacmine üst sınır koyar | [Amdahl 1967](https://doi.org/10.1145/1465482.1465560) | Makalede formül yok |
+| Şube ve kısımlar ayrı sıra kullanabilir | [VUK 231/1](https://www.mevzuat.gov.tr/MevzuatMetin/1.4.213.pdf) | Ad ya da özel işaretle ayrılarak |
+| Her birim kodunun sırası ayrı yürür | [509 sıra no.lu tebliğ](https://ebelge.gib.gov.tr/dosyalar/tebligler/Dipnotlu_Guncel_Sekli_ile_509_Sira_No%27lu_VUK_Genel_Tebligi.pdf), V.4 | Bazı kodlar yasaklanabilir |
+| Geri alınan numara yanar | [SEQUENCE](https://learn.microsoft.com/en-us/sql/t-sql/statements/create-sequence-transact-sql), [IDENTITY](https://learn.microsoft.com/en-us/sql/t-sql/statements/create-table-transact-sql-identity-property) | SQL Server |
+
+| İddia | Ne oldu | Neden |
+|---|---|---|
+| Sunucu sayısından bağımsız | Koşula bağlandı | Sunucular satırı dolduruyorsa |
+| Postgres sayıları | Yerini SQL Server ölçümü aldı | Başka makine |
+| Tavan seri başınadır | En yoğun serinin payına bağlandı | Yarısı bir serideyse toplam 250 |
+| Boşluk kabulse tavan kalkar | "Bu hesap sınır koymaz" | Sıradaki sınır görünür |
+| Tepe 116/s iken bekleme 50 ms | Yazıya girmedi | Formülü sonraki yazının konusu |
+| Fatura yedi günde düzenlenebilir | Yazıya girmedi | Hukuki dayanak gibi okunurdu |
+
+**Ölçümler.** `dotnet run Numara.cs tam`, düzen başına 5 × 2 s, ortanca; yük başta %54, sonda %74. Kilit altındaki 8 ms yapaydır.
+
+| Deneme | Komut, tekrar, yük | Sonuç |
+|---|---|---|
+| Kilitli sayaç, 1 ve 16 istemci | Tablo 1 | 110 ve 110/s; fatura 9,0 ve 143,3 ms |
+| Sekiz seri, 16 istemci | Tablo 1 | 802/s (668-913); hesap 820 |
+| Dizi nesnesi, 1 ve 16 istemci | Tablo 1 | 109 ve 1.602/s (1.534-1.818) |
+| Numara sonda, 16 istemci | Tablo 2 | 1.825/s; sınır istemci sayısı |
+| Yüz numara birden | Tablo 2, 1 istemci | 10.850 numara/s |
+| 56 ms kilit dışı iş; 4, 8, 16 istemci | Tablo 3 | 60, 111, 110/s |
+| 200 faturanın 20'si geri alındı | Aynı koşu | Aradaki eksik: sayaçta 0, dizide 19 |
+| EF Core'da numara alma sırası | EF Core 10.0.0, hız ölçülmedi | Geri almadan sonra boşluk yok |
+
+**Doğrulanamadı:** iyileştirilmiş kilitleme Express'te açılamadı. İstemci ile sunucu arasında ağ yoktu. Açılıştaki 256 ve 512 ms hesaptır. Kanunun her boşluğu yasaklayıp yasaklamadığı metinde açık değil; boşluksuzluk iş kuralı olarak verildi. 2026'daki tebliğ değişikliklerine bakılmadı.
+
+## DB-14: bulgular
+
+**Fikir:** Sunucular ortak bir kilidin içinde birbirinden tek tek onay bekliyorsa kilidin süresi sunucu sayısıyla uzar; tepe noktasından sonra eklenen sunucu iş hacmini azaltır.\
+**Geçersiz kılan:** Onaylar birlikte beklenir ya da kilit dışına çıkarsa, veya kilidi alan istek çok seyrekse otuz iki sunucuda da eklemek kazandırır.
+
+Bağımsız denetim 32 bulguya baktı: 18'i ayakta, 11'i düzeltildi, 3'ü düştü.
+
+| Doğrulanan iddia | Kaynak ve yeri | Koşul |
+|---|---|---|
+| 32 sunucuda tur 751 ms, 4.261 istek/s; sekizden %13 az | Hesap | Yük aracı tur tur ilerler |
+| Tepe 14 sunucuda, 5.469 istek/s; √(95 / 0,5) = 13,8 | Hesap | Aynı düzen |
+| Kilidin tavanı 32'de 4.878, 24'te 6.061 istek/s | Hesap | %1 satış, tek kilit; geliş düzeni gerekmez |
+| Rastgele gelişte sekiz sunucu 7.200 dolayı, tepe 12 dolayı, 32'de 5.000'in altı | Kuyruk hesabı, olay benzetimi | Aynı kilit |
+| Çekişme ve eşgüdüm iki katsayıyla yazılır (0,05 ve 0,005) | [Gunther 2008](https://arxiv.org/abs/0808.1431), denklem 5-6 | Pay sunucu sayısıyla düzgün büyür |
+| Aynı dört sayıya sabit pay (32'de 8.818) ve sabit tavan (4.975) da oturur | Hesap | Sapma en çok %3,5 ve %4,1 |
+| Bir program 9 çekirdekte 4,7 kata çıktı, 48'de tek çekirdeğin %35'ine indi | [Boyd-Wickizer ve ark. 2012](https://people.csail.mit.edu/nickolai/papers/boyd-wickizer-locks.pdf), 2.2 | Linux 2.6.39, bekleyenle uzayan kilit |
+| Onaylar birlikte ya da kilit dışında beklenirse 11.800 dolayı | Hesap | En yavaş onay 0,5 ms |
+
+**Değişen ya da düşen iddialar**
+
+| İddia | Ne oldu | Neden |
+|---|---|---|
+| Dört ölçüm cevabı belirler | Açılışa kilidin tarifi eklendi | Üç ayrı eğri aynı sayılara oturuyor |
+| Çift sayısı eğriyi aşağı çevirir | Yerini kilidin içindeki onaylar aldı | Konuşma sunuculara bölüşülürse eğri düzleşir, inmez |
+| Pay büyüyorsa eğri iner | Düştü | 5.000'de dolan veritabanında da büyür, eğri düz kalır |
+| Güncellemeler çoğu zaman aynı anda düşer | Yük aracı tur tur ilerler | Eski tarif tablodaki sayıları üretmiyordu |
+| Tavan bugünkünün altındaysa ekleme | Eşik %10 üstü oldu | 4.878 ile 4.908 farkı ölçüm oynamasına karışır |
+| ±%3 hata tahmini 2.700-8.400'e yayar | Yazıya girmedi | Üst uç, eksi eğimde ne yapıldığına bağlı |
+
+**Ölçümler.** Sunucu yerine iş parçacığı, haber yerine bellek yazması; ağ yok. Birim bin istek/s.
+
+| Deneme | Komut, tekrar, yük | Sonuç |
+|---|---|---|
+| Haberler kilit içinde, 8 ve 16 iş parçacığı | `deney.cs -- 600 11`, 11 × 600 ms, %23-30 | 1.551 (1.132-1.738) ve 893 (722-1.184) |
+| Haberler kilitsiz, 8 ve 16 | Aynı koşu | 1.902 ve 2.085 |
+| Kilitte haber yedide sabit, 16'nın 8'e oranı | `karsi.cs -- 300 15`, 15 × 300 ms, %90 | 1,01 (0,65-1,91) |
+| Haber sayısı büyüyor, aynı oran | Aynı koşu | 0,55 (0,22-1,27) |
+| `tepe.cs`, dört ölçüm | Tek koşu, hesap | Tepe 13,8; 32'de 4.253 |
+| `tepe.cs`, en çok %3,5 oynatılmış ölçümler | Tek koşu, hesap | 3.017; biri atılınca 1.407-4.962 |
+
+**Doğrulanamadı:** gerçek ağ ve birden çok sunucu denenmedi; ölçüm 14'ü ya da 4.261'i doğrulamaz. Karşı deneme sakin makinede yinelenmedi. Tek iş parçacıklı koşu çok oynadığı için ölçümden katsayı çıkarılmadı. Boyd-Wickizer yazısının yayın yeri kendi metninde geçmiyor.
+
+## DB-15: bulgular
+
+**Fikir:** Makinelere bölünen işin süresini en yüklü parça belirler; bölünemeyen en büyük birim küçülmedikçe makine eklemek değil, yerleşimi değiştirmek ya da o birimi bölmek kazandırır.\
+**Geçersiz kılan:** Bir kaydın işi her makinede aynı sürmüyorsa (yavaş makine, belleğe sığınca ucuzlayan parça) paydan çıkan hızlanma tutmaz; büyük müşteri yinelenen iş olmadan bölünebiliyorsa 2,5 kat tavanı kalkar.
+
+Bağımsız denetim 27 bulguya baktı: 12'si ayakta, 14'ü düzeltildi, 1'i düştü.
+
+| Doğrulanan iddia | Kaynak ve yeri | Koşul |
+|---|---|---|
+| On makine 4,6 saat (2,17 kat), yüz makine 4,06 saat (2,46 kat) | Hesap | Müşteri bölünmüyor, küçükler eşit dağılıyor |
+| Üç makine 4 saat | Hesap | Büyük müşteri yalnız |
+| İşin süresi en yavaş adımınınkidir | [DeWitt ve Gray 1992](https://pages.cs.wisc.edu/~dewitt/includes/paralleldb/cacm.pdf), "skew" | Sonuç bütün adımları bekler |
+| Karma ile bölmek de çarpıklığa açıktır | [DeWitt ve ark. 1992](https://minds.wisc.edu/items/9e1b846e-6e92-4cc7-b30e-bc6991c31d8a), TR1098 s. 3 | Aynı anahtar aynı yere gider |
+| Yedek kopyayla sıralama 891, kopyasız 1.283 s | [Dean ve Ghemawat 2004](https://static.googleusercontent.com/media/research.google.com/en//archive/mapreduce-osdi04.pdf), 5.3-5.4 | Google, 2004 |
+| Anahtara ek yükü yayar, toplam bütün eklerden okunur | [DynamoDB belgesi](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-sharding.html) | Ek hesaplanıyorsa tek kayıt tek yerden okunur |
+| Bölümlenmiş tablonun bütün bölümleri aynı veritabanındadır | [SQL Server belgesi](https://learn.microsoft.com/en-us/sql/relational-databases/partitions/partitioned-tables-and-indexes) | |
+| Hazırlık işin yarısıysa ona bölmek 2,8 saat, 7 + 3 makine 2,29 saat | Hesap | Hazırlık her parçada yinelenir |
+
+**Değişen ya da düşen iddialar**
+
+| İddia | Ne oldu | Neden |
+|---|---|---|
+| Trafiğin %40'ı | Süresi verilen gece hesabı | Sürekli trafikte bitiş anı yok |
+| Boşalan makine iş çalar | Kuyruğun sırasına bağlandı | Büyük iş sona kalırsa yine 4,6 saat |
+| En büyük pay küçükse karma yeter | Müşteri sayısı koşulu eklendi | Yüz eşit müşteride ortanca 6,67 kat |
+| Bölünen anahtarda okuma çok yere gider | Yalnız toplam ve rastgele ek için | Hesaplanan ek tek yeri gösterir |
+| Geride kalan parça | Geride kalan görev | Kaynak adı yavaş makine için kullanıyor |
+| Örnek sorgu hızlanmayı kanıtlar | Düştü | Süre ölçmez, yükün yerini sayar |
+
+**Ölçümler.** Saatler hesaptır; hızlanma aynı turun tek iş parçacıklı koşusuna göredir.
+
+| Deneme | Komut, tekrar, yük | Sonuç |
+|---|---|---|
+| Büyük parça kuyruğun başında, dört iş parçacığı | `dotnet run -c Release`, 9, %100 ve %43 | 2,43 kat (2,05-2,67); hesap 2,50 |
+| Büyük parça sonda | Aynı koşu | 1,80 kat (1,26-1,97); hesap 1,82 |
+| Eşit müşterileri ona rastgele dağıtmak | Python benzetimi, 20.000 ve 2.000 deneme | Yüz müşteride 6,67, 10.000'de 9,55 kat |
+| Uydurma tablo, on parça | `sqlcmd`, sonuç her koşuda aynı | Satıra göre 7,86, yüke göre 2,15, tavan 2,50 |
+
+**Doğrulanamadı:** on ayrı makine ve DynamoDB denenmedi. DeWitt ve ark. 1992'nin VLDB baskısı açılmadı; teknik raporun deney bölümü okunmadı. %40'lık müşteri kurgudur.
+
+## DB-16: bulgular
+
+**Fikir:** Bekleyen iş işlemciyi bırakır, yerini bırakmaz; saniyede en çok kaç iş biteceğini yer sayısının ortalama tutma süresine bölümü verir ve yoldaki en küçük tavan geçerlidir.\
+**Geçersiz kılan:** İş sürekli akmıyorsa ya da yerini bırakmadan aynı havuzdan ikinci yeri istiyorsa bu hesap kullanılamaz.
+
+Bağımsız denetim 31 bulguya baktı: 20'si ayakta, 9'u düzeltildi, 2'si düştü.
+
+| Doğrulanan iddia | Kaynak ve yeri | Koşul |
+|---|---|---|
+| Tavan 100 istek/s, işlemci %5; işlemcinin tavanı 2.000 | Hesap | 4 ms katılırsa 99,8 |
+| İçerideki iş = hız × süre | [Little 1961](https://doi.org/10.1287/opre.9.3.383), s. 383 | Uzun süreli ortalamalar, durağan süreç; dağılım ve sıra düzeni önemsiz |
+| 120 istek/s'de sıra dakikada 1.200 büyür, son gelen 12 s bekler | Hesap | Kimse vazgeçmezse |
+| .NET alt sınırın üstündeki iş parçacıklarını talep sürdükçe ekler | [Microsoft 2022](https://learn.microsoft.com/en-us/dotnet/core/diagnostics/debug-threadpool-starvation) | Ekleme hızı beklemenin türüne bağlı |
+| `.Result` ve `.Wait()` iş parçacığını tutar | [Microsoft 2025](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/best-practices) | |
+| Havuz en çok 100 bağlantı açar; dolunca istek bekler, sonra istisna alır | [Microsoft 2026](https://learn.microsoft.com/en-us/sql/connect/ado-net/sql-server-connection-pooling) | Varsayılan ayar, aynı süreç ve bağlantı dizesi |
+| İş parçacığı çoğalınca iş hacmi düşebilir | [Welsh ve ark. 2001](https://doi.org/10.1145/502034.502057), Şekil 2 | C, Linux 2.2.14 |
+| Fatura 200/s ve 150 ms; gece hesabı 4,125 ve 3,11 saat | Hesap | Yazıdaki kurgu |
+
+**Değişen ya da düşen iddialar**
+
+| İddia | Ne oldu | Neden |
+|---|---|---|
+| "200 iş parçacığın var" | Alt ve üst sınır 200'e sabitlendi | Yalnız üst sınır 200'e varıldığını göstermez |
+| Eşzamansız yazmak hızlandırmaz | Koşula bağlandı | Çağrı kısalmaz; sıra varsa hız ve toplam süre düzelir |
+| Havuzu büyütmek kuyruğu veritabanına taşır | Koşula bağlandı | Veritabanı tavandaysa |
+| Küçük havuz daha çok iş çıkarır | Genel hâli düştü | Yalnız dağılan güncellemede görüldü |
+| 50 bağlantı en az 1,4 kat önde | Düştü | Yinelemede oran 1,04-1,34 |
+
+**Ölçümler.** `kos.ps1`, üç tur, ikinci turda sıra ters; yük ortancaları %7-59. Dış servis yapay beklemedir.
+
+| Deneme | Komut, tekrar, yük | Sonuç (ortanca) |
+|---|---|---|
+| 400 istemci, 2 s bekleme | 5 s ısınma, 4 s ölçüm | 200 iş parçacığı 99,3; 400 iş parçacığı 199,1; eşzamansız 197,1 istek/s |
+| Aynısı, servis 50 yerli | Aynı, eşzamansız | 25,0 istek/s |
+| Okuyan sorgu, 500 istemci | 3 s ve 4 s | Havuz 50: 908/s, 55 ms; havuz 500: 849/s, 569 ms |
+| Dağılan güncelleme | Aynı; iki oturum, ilkinde yük %65-96 | 50 bağlantı altı turda da önde, fark %4-49 |
+| İç içe iki bağlantı, havuz 10 | Tek koşu, 3 s bekleme sınırı | 9 işçi çalıştı, 10 işçi hiç iş bitirmedi |
+| Kendin dene | `dotnet run havuz.cs`, tek koşu | Havuz 10: 92, 20: 187, 40 ve üstü: 374-375 iş/s |
+
+**Doğrulanamadı:** gerçek ağ ve ASP.NET Core denenmedi. Ana ölçümde sıra programın kapısındaydı; SqlClient'ın kendi sırası yalnız iç içe denemede çalıştı. İkinci `DbContext` örneği koşulmadı, iç içe denemeden çıkarımdır. Little 1961 taranmış kopyadan okundu.
+
 ## Borçlar
 
 | Yazı | Borç |
@@ -714,7 +946,6 @@ Bağımsız denetim 28 bulguya baktı: 19'u ayakta, 7'si düzeltildi, 2'si düş
 | DB-03 | `Microsoft.Extensions.Http.Resilience` paketi ve .NET Framework'ün bağlantı sınırı denenmedi |
 | DB-04 | Bir saatlik pencerenin tamamı ve ikinci makine denenmedi; veritabanının harcadığı işlemci `sys.dm_exec_query_stats` ile ölçülmedi |
 | DB-01, DB-05 | .NET 11 ve EF Core 11 ile deneme yok |
-| DB-12 | Düz (atomik olmayan) artırımda yanlış paylaşım görünmedi: aynı satır 0,20 s, ayrı satır 0,19 s. Atomik artırımda net |
 | DB-23 | Geçiş noktası önbelleğe bağlı: tablo tümüyle bellekteyken %5 dolayında, 20 MB önbellekle %3 ile %5 arasında |
 | DB-26 | Başabaş satır sayısı için kaynak ya da ölçüm yok |
 | DB-05 | BenchmarkDotNet örneği sakin makinede ve .NET 11'de yeniden koşulacak; bir milyon tur ve yarım saatlik okur süresi denenmedi |
@@ -724,3 +955,8 @@ Bağımsız denetim 28 bulguya baktı: 19'u ayakta, 7'si düzeltildi, 2'si düş
 | DB-09 | Fiyatlar Aralık 2026 listesinden, bakımda yeniden hesaplanacak; T-SQL beş dakikalık pencerede ve tam sürüm SQL Server'da koşulacak, S3 aktarım ücreti belgeden okunacak |
 | DB-10 | Sunucu toplayıcısı ve DATAS ile süreler ölçülmedi; eski kayıt oranları 215 bayt dolayındaki nesneyle yinelenmedi |
 | DB-11 | Yanlış tahminler donanım sayacıyla sayılmadı; ARM64 ve .NET 10 dışındaki sürümler denenmedi |
+| DB-12 | Ölçümler boş makinede, ayrıca AMD ve ARM64'te yinelenecek; düz artırımın neden az etkilendiği donanım sayacıyla ölçülecek |
+| DB-13 | İyileştirilmiş kilitleme (optimized locking) ve araya ağ giren sunucu denenmedi; EF Core ile hız ölçülmedi |
+| DB-14 | Birden çok sunucu ve gerçek ağla deneme yok; haber sayısının sabit tutulduğu karşı deneme sakin makinede yeniden koşulacak |
+| DB-15 | On ayrı makineyle ve ortak veritabanından okuyan işçilerle deneme yok; kuyruk sırası denemesi sakin makinede yinelenmedi |
+| DB-16 | ASP.NET Core ve gerçek ağla, sırayı SqlClient'ın kendi havuzunda tutan deneme yapılmadı |

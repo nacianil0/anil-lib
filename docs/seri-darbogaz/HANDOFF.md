@@ -3,16 +3,16 @@
 Yalnız güncel durum. Kurallar [ortak standart](../seri-ortak/STANDART.md) ile [SOZLESME.md](SOZLESME.md)'de, plan [YOL-HARITASI.md](YOL-HARITASI.md)'de, kaynak kanıtı ve
 borçlar [ARASTIRMA.md](ARASTIRMA.md)'de, üretim adımları [TRIGGER.md](TRIGGER.md)'dedir. Bu dosyaya cevap yazılmaz.
 
-Son güncelleme: 2026-12-24 · Durum: ilk 11 yazı yayında, üretim sürüyor.
+Son güncelleme: 2026-12-24 · Durum: ilk 16 yazı yayında, üretim sürüyor.
 
 ## Nerede kaldık
 
 | Alan | Değer |
 |---|---|
-| Yayımlanan | 11 / 30 |
-| Yayımlanan son yazı | 11. yazı, "Veriyi Sıraladın, Döngü Hızlandı: İşlemci Neyi Biliyordu?" |
-| Sıradaki güvenli başlangıç | 12. yazı, faz `faz-03`, kategori `birlikte-calisma` |
-| Sıradaki `classification_batch` | 6 |
+| Yayımlanan | 16 / 30 |
+| Yayımlanan son yazı | 16. yazı, "İşlemci %5, İstekler Sırada: Boş Sistem Nasıl Dolar?" |
+| Sıradaki güvenli başlangıç | 17. yazı, faz `faz-04`, kategori `yuk-ve-kuyruk` |
+| Sıradaki `classification_batch` | 7 |
 | Kod kaydı | Yapıldı (24 Aralık 2026). Seri `/darbogaz` altında, hesabı olan herkese açık; sıfırlama kaydı `drizzle/0007_darbogaz_series_reset.sql` ile veritabanına girdi |
 | Sınav | Problem seçilmedi |
 
@@ -88,6 +88,21 @@ Bir yazı yayımlanınca açtığı terimler buraya eklenir: ilk geçişteki Tü
 | 11 | dallanma tahmini | branch prediction |
 | 11 | tahmini çalıştırma | speculative execution |
 | 11 | yanlış tahminin bedeli | misprediction penalty |
+| 12 | önbellek tutarlılığı | cache coherence |
+| 12 | yanlış paylaşım | false sharing |
+| 12 | satır sahipliği | line ownership |
+| 13 | sıralı bölüm | serial section |
+| 13 | kilit tutma süresi | lock hold time |
+| 13 | performans aracı olarak iş kuralı | business rule as a performance lever |
+| 14 | çekişme | contention |
+| 14 | eşgüdüm bedeli | coherency |
+| 14 | tepe noktası | peak |
+| 15 | bölümleme anahtarı | partition key |
+| 15 | yük çarpıklığı | skew |
+| 15 | geride kalan görev | straggler |
+| 16 | Little yasası | Little's law |
+| 16 | eşzamanlılık ve paralellik | concurrency, parallelism |
+| 16 | havuz | pool |
 
 Yazılar arasında aynı kalan söyleyişler: hızlanma *kat* ile (eski süre / yeni süre), kısalma *ms* ile; "sıfıra indir"
 sorusu; tek sorgu ve bölünmüş sorgu; tipik süre ve yavaş çağrıların eklediği. 3. yazıda *kuyruk* dağılımın uzun ucudur,
@@ -96,7 +111,7 @@ sırada bekleme anlamı ilk kez 16. yazıda kurulur. *Tavan*, bir makinenin kald
 
 ## Son çalışma raporu
 
-**24 Aralık 2026, 1-11. yazılar.** Her yazıyı bir ajan yazdı; tam metni ilk kez gören bir okur, cevabı bilmeden tahmin yapan
+**24 Aralık 2026, 1-16. yazılar.** Her yazıyı bir ajan yazdı; tam metni ilk kez gören bir okur, cevabı bilmeden tahmin yapan
 bir okur, yalnız öğretici özeti gören bir okur ve kaynaklarla hesapları yeniden yapan bir denetçi üç tur sınadı. Son tur
 bulgularını ana oturum elle kapattı.
 
@@ -113,9 +128,14 @@ bulgularını ana oturum elle kapattı.
 | 9 | 1.986 | 529 | 2 | 22 | 11 / 10 / 1 |
 | 10 | 1.965 | 526 | 1 | 32 | 18 / 12 / 2 |
 | 11 | 2.545 | 527 | 2 | 28 | 19 / 7 / 2 |
+| 12 | 1.403 | 469 | 2 | 28 | 16 / 9 / 3 |
+| 13 | 2.005 | 527 | 2 | 29 | 12 / 15 / 2 |
+| 14 | 1.918 | 428 | 2 | 32 | 18 / 11 / 3 |
+| 15 | 1.862 | 466 | 1 | 27 | 12 / 14 / 1 |
+| 16 | 2.407 | 471 | 2 | 31 | 20 / 9 / 2 |
 
 - **Açılış soruları:** dördü de yerinde kaldı. Eksik koşullar eklendi; 3. ve 4. yazıda cevabın yönünü sezdiren cümleler çıkarıldı.
-- **Köprüler:** her yazının son sorusu bir sonrakinin açılışına çıkar; 11. yazınınki 12. yazıyı bekliyor.
+- **Köprüler:** her yazının son sorusu bir sonrakinin açılışına çıkar; 16. yazınınki 17. yazıyı bekliyor.
 - **Doğrulanamayan:** soruların zorluğu ve yarım saatlik denemeler gerçek bir okurla sınanmadı; pilotun üç sorusu bunun için.
   Kaynak ve ölçüm sınırları [ARASTIRMA.md](ARASTIRMA.md)'dedir.
-- **Sonraki tur:** 12. yazıdan sırayla.
+- **Sonraki tur:** 17. yazıdan sırayla.
