@@ -22,7 +22,7 @@ for s in ai boun guvenlik darbogaz; do
   k "$s karma" node tools/series/sync-series-hashes.cjs --series=$s
   k "$s içerik" node tools/series/check-series-content.cjs --series=$s
   k "$s özet" node tools/series/check-series-ozet.cjs --series=$s --eksik-serbest
-  k "$s okur kayıtları" node tools/series/kayit-gecisi.cjs --series=$s --taban=3fdb138
+  k "$s okur kayıtları" node tools/series/kayit-gecisi.cjs --series=$s --taban=c6948b1
 done
 for d in series series-boun series-guvenlik series-darbogaz; do k "$d şekil" node tools/series/check-series-svg.cjs content/$d/assets; done
 k "durum kaydı" node tools/series/ozet-durum.cjs

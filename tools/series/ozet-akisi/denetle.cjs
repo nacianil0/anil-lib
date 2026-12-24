@@ -1,5 +1,5 @@
 // Tek yazının kapısı: metin, şekil, özet, gönderme ve okur kayıtları. Dosyalara yazmaz.
-// Kullanım: node denetle.cjs <ai|boun|guvenlik> <sıra|slug> [--kok=<depo kopyası>] [--hizli] [--taban=3fdb138]
+// Kullanım: node denetle.cjs <ai|boun|guvenlik> <sıra|slug> [--kok=<depo kopyası>] [--hizli] [--taban=c6948b1]
 //   --hizli  okur kayıtlarının geçişini (yaklaşık 10 sn) atlar
 const { execFileSync, spawnSync } = require("child_process");
 const fs = require("fs"),

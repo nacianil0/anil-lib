@@ -17,7 +17,7 @@ const CALISMA = egik(ayar.calisma || VARSAYILAN);
 /** Yazarların düzenlediği ayrı klon; ana checkout'un git'i ve build'i onlardan etkilenmez. */
 const KOPYA = egik(ayar.kopya || path.resolve(KOK, "..", ".anil-lib-yazim"));
 /** Okur kayıtlarının geçişi, elden geçirmenin başladığı bu commit'teki gövdelere göre denenir. */
-const TABAN = "3fdb138";
+const TABAN = "c6948b1";
 /** Akış yalnız bu modelin yanıtını kabul eder; `yollar.py`'deki MODEL ile birlikte değişir. */
 const MODEL = "claude-opus-5-6";
 const SERILER = {

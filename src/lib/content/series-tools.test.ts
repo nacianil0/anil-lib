@@ -714,8 +714,9 @@ describe.skipIf(!PYTHON)("ozet-akisi: sınanmış yazı depoya girer", () => {
     git("init", "--quiet");
     git("add", ".");
     git("commit", "--quiet", "-m", "taban");
-    // Araçlar elden geçirmenin başladığı commit'i bu adla arar (yollar.cjs, TABAN).
-    git("tag", "3fdb138");
+    // Araçlar elden geçirmeden önceki son commit'i bu adla arar.
+    const yollar = readFileSync("tools/series/ozet-akisi/yollar.cjs", "utf8");
+    git("tag", /const TABAN = "(\w+)"/.exec(yollar)![1]);
     git("clone", "--quiet", "-c", "core.autocrlf=false", root, kopya);
     for (const kok of [root, kopya]) {
       mkdirSync(path.join(kok, "artifacts/ozet-akisi"), { recursive: true });

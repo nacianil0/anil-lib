@@ -9,7 +9,7 @@ except (OSError, ValueError):
     _ayar = {}
 CALISMA = _ayar.get("calisma", _VARSAYILAN).replace("\\", "/")
 KOPYA = _ayar.get("kopya", os.path.join(os.path.dirname(KOK), ".anil-lib-yazim")).replace("\\", "/")
-TABAN = "3fdb138"
+TABAN = "c6948b1"
 # `yollar.cjs` ile aynı: akış yalnız bu modelin yanıtını, al.py yalnız onun denetimini kabul eder.
 MODEL = "claude-opus-5-6"
 SERILER = {
