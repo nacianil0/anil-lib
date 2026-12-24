@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 354" role="img" aria-label="Yatay eksen günün saati, dikey eksen kuyrukta bekleyen bildirim. İki kapasite aynı eğimle dolar; 1 milyon 11.47’de, 2 milyon 14.33’te düzleşir.">
+  <text x="20" y="26" font-size="20" text-anchor="start" fill="var(--text-muted)">kuyrukta bekleyen bildirim</text>
+  <line x1="228.333" y1="195" x2="228.333" y2="310" stroke="var(--border)" stroke-width="2" stroke-dasharray="5 5" />
+  <line x1="436.667" y1="80" x2="436.667" y2="157" stroke="var(--border)" stroke-width="2" stroke-dasharray="5 5" />
+  <line x1="436.667" y1="195" x2="436.667" y2="310" stroke="var(--border)" stroke-width="2" stroke-dasharray="5 5" />
+  <path d="M 228.3 195 L 436.7 80 L 620 80" fill="none" stroke="var(--cool)" stroke-width="4" stroke-linejoin="round" />
+  <path d="M 20 310 L 228.3 195 L 620 195" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linejoin="round" />
+  <text x="620" y="66" font-size="20" font-weight="bold" text-anchor="end" fill="var(--text)">2 milyon yer: bekleme 33 dk</text>
+  <text x="620" y="108" font-size="20" text-anchor="end" fill="var(--text)">ret 100/s</text>
+  <text x="620" y="181" font-size="20" font-weight="bold" text-anchor="end" fill="var(--text)">1 milyon yer: bekleme 17 dk</text>
+  <text x="620" y="223" font-size="20" text-anchor="end" fill="var(--text)">ret 100/s</text>
+  <line x1="20" y1="310" x2="620" y2="310" stroke="var(--text-muted)" stroke-width="2" />
+  <line x1="20" y1="310" x2="20" y2="318" stroke="var(--text-muted)" stroke-width="2" />
+  <text x="20" y="340" font-size="20" text-anchor="start" fill="var(--text-muted)">09.00</text>
+  <line x1="228.333" y1="310" x2="228.333" y2="318" stroke="var(--text-muted)" stroke-width="2" />
+  <text x="228.3" y="340" font-size="20" text-anchor="middle" fill="var(--text-muted)">11.47</text>
+  <line x1="436.667" y1="310" x2="436.667" y2="318" stroke="var(--text-muted)" stroke-width="2" />
+  <text x="436.7" y="340" font-size="20" text-anchor="middle" fill="var(--text-muted)">14.33</text>
+  <line x1="620" y1="310" x2="620" y2="318" stroke="var(--text-muted)" stroke-width="2" />
+  <text x="620" y="340" font-size="20" text-anchor="end" fill="var(--text-muted)">17.00</text>
+</svg>

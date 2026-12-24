@@ -308,6 +308,101 @@
       "path": "content/series-darbogaz/articles/birlikte-calisma/islemci-yuzde-5-istekler-sirada.md",
       "relatedArticleIds": [],
       "classificationBatch": 6
+    },
+    {
+      "articleId": "article_9ac293eb-c829-43f1-8eb0-ea9599e0ad6e",
+      "title": "%80 Doluluk: Geriye %20 Pay mı Kaldı?",
+      "slug": "yuzde-80-doluluk-geriye-yuzde-20-pay-mi-kaldi",
+      "category": "yuk-ve-kuyruk",
+      "level": "intermediate",
+      "readingOrder": 17,
+      "summary": "Kupon doğrulayan serviste işlemci %80 dolu, ortalama yanıt 50 ms. Kampanya haftasında %10 fazla istek gelecek. Yeni yanıt süresini kâğıtta bulacak, bu hesabın hangi servislerde geçmediğini de göreceksin.",
+      "tags": [
+        "performans",
+        "kapasite",
+        "doluluk",
+        "yanit-suresi"
+      ],
+      "contentHash": "sha256:2153f50bff59ab788d46088cfd797571717736b949326fb8773e903f6f27703d",
+      "path": "content/series-darbogaz/articles/yuk-ve-kuyruk/yuzde-80-doluluk-geriye-yuzde-20-pay-mi-kaldi.md",
+      "relatedArticleIds": [],
+      "classificationBatch": 7
+    },
+    {
+      "articleId": "article_7e8d9083-1f91-435f-9c2e-790dcf8f1efb",
+      "title": "Yükü Dağıtmak İçin Bütün Kuyrukları Bilmek Gerekir mi?",
+      "slug": "yuku-dagitmak-icin-butun-kuyruklari-bilmek-gerekir-mi",
+      "category": "yuk-ve-kuyruk",
+      "level": "intermediate",
+      "readingOrder": 18,
+      "summary": "Bin boş sunucuya bin istek dağıtılacak ve kod incelemesinde iki seçenek bekliyor. En yüklü sunucuda kaç istek birikeceğini kodu çalıştırmadan söyleyeceksin; sonra aynı seçim, sunucuların yükünü ortak bir tablodan okuyan bir dağıtıcı için yeniden sorulacak.",
+      "tags": [
+        "performans",
+        "yuk-dengeleme",
+        "kuyruk",
+        "olasilik"
+      ],
+      "contentHash": "sha256:c5c6f36552927924b83031e0e95dd64ccf158e047eca7527c1b3628625f9d2a3",
+      "path": "content/series-darbogaz/articles/yuk-ve-kuyruk/yuku-dagitmak-icin-butun-kuyruklari-bilmek-gerekir-mi.md",
+      "relatedArticleIds": [],
+      "classificationBatch": 7
+    },
+    {
+      "articleId": "article_78c42696-e072-43e7-8490-c871970576f2",
+      "title": "Kampanya Bitti, Yük Düştü: Sistem Kendine Gelir mi?",
+      "slug": "kampanya-bitti-yuk-dustu",
+      "category": "yuk-ve-kuyruk",
+      "level": "intermediate",
+      "readingOrder": 19,
+      "summary": "Beş dakikalık bir kampanya sipariş servisinin kapasitesini aştı, sonra trafik olağan düzeyine döndü. Kapasite, istek sayısı ve istemcilerin ayarları elinde. Bir saat sonra grafikte ne görürsün?",
+      "tags": [
+        "performans",
+        "kapasite",
+        "kuyruk",
+        "asiri-yuk"
+      ],
+      "contentHash": "sha256:0a9dfec1bf7e4500ced24dab1272b8a0ace3203be730f4e1e8d2d63b754a5b1d",
+      "path": "content/series-darbogaz/articles/yuk-ve-kuyruk/kampanya-bitti-yuk-dustu.md",
+      "relatedArticleIds": [],
+      "classificationBatch": 7
+    },
+    {
+      "articleId": "article_25f56e17-b2eb-4c46-8d58-488c0f1eb3a8",
+      "title": "Araya Kuyruk Koyduk: Sorun Çözüldü mü, Ertelendi mi?",
+      "slug": "araya-kuyruk-koyduk-sorun-cozuldu-mu-ertelendi-mi",
+      "category": "yuk-ve-kuyruk",
+      "level": "intermediate",
+      "readingOrder": 20,
+      "summary": "Yoğun saatte hata veren bildirim servisinin önüne bir kuyruk kondu. Giriş hızı, çıkış hızı ve kapasite belli. Kuyruğun ne zaman dolacağını, içeri giren son bildirimin ne kadar bekleyeceğini ve kapasiteyi ikiye katlamanın neyi değiştireceğini kâğıtta bulabilir misin?",
+      "tags": [
+        "performans",
+        "kuyruk",
+        "kapasite",
+        "mesajlasma"
+      ],
+      "contentHash": "sha256:23dc4774d7f92b04639d661156f02104562dc66d3124d07ad35913b0cad61ea6",
+      "path": "content/series-darbogaz/articles/yuk-ve-kuyruk/araya-kuyruk-koyduk-sorun-cozuldu-mu-ertelendi-mi.md",
+      "relatedArticleIds": [],
+      "classificationBatch": 7
+    },
+    {
+      "articleId": "article_4f9db8cb-eb3f-4cf1-b2b3-3fedeb0de6f2",
+      "title": "Tek Tek mi, Yüzer Yüzer mi?",
+      "slug": "tek-tek-mi-yuzer-yuzer-mi",
+      "category": "yuk-ve-kuyruk",
+      "level": "intermediate",
+      "readingOrder": 21,
+      "summary": "Aynı program iki deponun kayıtlarını diske birer birer yazıyor. Öneri, yüzünü toplayıp tek seferde yazmak. Programın hızı ne olur, bir kaydın yazılması ne kadar sürer? Önce kâğıtta bulacak, sonra aynı hesabı kendi yazıcına uygulayacaksın.",
+      "tags": [
+        "performans",
+        "kuyruk",
+        "transaction",
+        "toplu-is"
+      ],
+      "contentHash": "sha256:672ccd6aa252720adb10ae988265f79d8f533729abbb0a1372637693efac4dcf",
+      "path": "content/series-darbogaz/articles/yuk-ve-kuyruk/tek-tek-mi-yuzer-yuzer-mi.md",
+      "relatedArticleIds": [],
+      "classificationBatch": 7
     }
   ]
 }

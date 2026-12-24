@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 392" role="img" aria-label="Ortak eksen 0-60 ms. Çizgiler gelen kayıtlar, kutular yazmalar; kutunun içindeki sayı yazmaya giren kayıt. Küçük depo, saniyede 20 kayıt: 1. Büyük depo, saniyede 300 kayıt: 1, 1, 1, 2, 3, 4, 1, 1, 2. Saniyede 1.000 kayıt: 4, 5, 6, 12, 5, 5, 2, 5, 5, 3, 6.">
+  <line x1="22" y1="8" x2="22" y2="28" stroke="var(--text)" stroke-width="2.5" />
+  <text x="32" y="26" font-size="20" text-anchor="start" fill="var(--text-muted)">gelen kayıt</text>
+  <rect x="170" y="8" width="40" height="22" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
+  <text x="190" y="25" font-size="19" text-anchor="middle" fill="var(--accent)">n</text>
+  <text x="220" y="26" font-size="20" text-anchor="start" fill="var(--text-muted)">n kayıtlık bir yazma</text>
+  <text x="20" y="66" font-size="20" font-weight="bold" text-anchor="start" fill="var(--text)">Küçük depo, saniyede 20 kayıt</text>
+  <line x1="68.6" y1="78" x2="68.6" y2="98" stroke="var(--text)" stroke-width="2" />
+  <line x1="20" y1="132" x2="634" y2="132" stroke="var(--text-muted)" stroke-width="1.5" />
+  <rect x="68.6" y="104" width="51.0" height="28" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
+  <text x="94.1" y="125" font-size="19" text-anchor="middle" fill="var(--accent)">1</text>
+  <text x="20" y="174" font-size="20" font-weight="bold" text-anchor="start" fill="var(--text)">Büyük depo, saniyede 300 kayıt</text>
+  <line x1="59.1" y1="186" x2="59.1" y2="206" stroke="var(--text)" stroke-width="2" />
+  <line x1="143.1" y1="186" x2="143.1" y2="206" stroke="var(--text)" stroke-width="2" />
+  <line x1="155.0" y1="186" x2="155.0" y2="206" stroke="var(--text)" stroke-width="2" />
+  <line x1="216.5" y1="186" x2="216.5" y2="206" stroke="var(--text)" stroke-width="2" />
+  <line x1="227.9" y1="186" x2="227.9" y2="206" stroke="var(--text)" stroke-width="2" />
+  <line x1="254.3" y1="186" x2="254.3" y2="206" stroke="var(--text)" stroke-width="2" />
+  <line x1="259.6" y1="186" x2="259.6" y2="206" stroke="var(--text)" stroke-width="2" />
+  <line x1="276.5" y1="186" x2="276.5" y2="206" stroke="var(--text)" stroke-width="2" />
+  <line x1="300.0" y1="186" x2="300.0" y2="206" stroke="var(--text)" stroke-width="2" />
+  <line x1="323.5" y1="186" x2="323.5" y2="206" stroke="var(--text)" stroke-width="2" />
+  <line x1="327.2" y1="186" x2="327.2" y2="206" stroke="var(--text)" stroke-width="2" />
+  <line x1="337.7" y1="186" x2="337.7" y2="206" stroke="var(--text)" stroke-width="2" />
+  <line x1="400.5" y1="186" x2="400.5" y2="206" stroke="var(--text)" stroke-width="2" />
+  <line x1="422.0" y1="186" x2="422.0" y2="206" stroke="var(--text)" stroke-width="2" />
+  <line x1="459.5" y1="186" x2="459.5" y2="206" stroke="var(--text)" stroke-width="2" />
+  <line x1="473.0" y1="186" x2="473.0" y2="206" stroke="var(--text)" stroke-width="2" />
+  <line x1="20" y1="240" x2="634" y2="240" stroke="var(--text-muted)" stroke-width="1.5" />
+  <rect x="59.1" y="212" width="51.0" height="28" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
+  <text x="84.6" y="233" font-size="19" text-anchor="middle" fill="var(--accent)">1</text>
+  <rect x="143.1" y="212" width="51.0" height="28" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
+  <text x="168.6" y="233" font-size="19" text-anchor="middle" fill="var(--accent)">1</text>
+  <rect x="194.1" y="212" width="51.0" height="28" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
+  <text x="219.6" y="233" font-size="19" text-anchor="middle" fill="var(--accent)">1</text>
+  <rect x="245.1" y="212" width="52.0" height="28" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
+  <text x="271.1" y="233" font-size="19" text-anchor="middle" fill="var(--accent)">2</text>
+  <rect x="297.1" y="212" width="53.0" height="28" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
+  <text x="323.6" y="233" font-size="19" text-anchor="middle" fill="var(--accent)">3</text>
+  <rect x="350.1" y="212" width="54.0" height="28" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
+  <text x="377.1" y="233" font-size="19" text-anchor="middle" fill="var(--accent)">4</text>
+  <rect x="404.1" y="212" width="51.0" height="28" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
+  <text x="429.6" y="233" font-size="19" text-anchor="middle" fill="var(--accent)">1</text>
+  <rect x="455.1" y="212" width="51.0" height="28" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
+  <text x="480.6" y="233" font-size="19" text-anchor="middle" fill="var(--accent)">1</text>
+  <rect x="506.1" y="212" width="52.0" height="28" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
+  <text x="532.1" y="233" font-size="19" text-anchor="middle" fill="var(--accent)">2</text>
+  <text x="20" y="282" font-size="20" font-weight="bold" text-anchor="start" fill="var(--text)">Saniyede 1.000 kayıt</text>
+  <line x1="23.5" y1="294" x2="23.5" y2="314" stroke="var(--text)" stroke-width="2" />
+  <line x1="33.8" y1="294" x2="33.8" y2="314" stroke="var(--text)" stroke-width="2" />
+  <line x1="62.0" y1="294" x2="62.0" y2="314" stroke="var(--text)" stroke-width="2" />
+  <line x1="67.0" y1="294" x2="67.0" y2="314" stroke="var(--text)" stroke-width="2" />
+  <line x1="70.6" y1="294" x2="70.6" y2="314" stroke="var(--text)" stroke-width="2" />
+  <line x1="74.6" y1="294" x2="74.6" y2="314" stroke="var(--text)" stroke-width="2" />
+  <line x1="78.4" y1="294" x2="78.4" y2="314" stroke="var(--text)" stroke-width="2" />
+  <line x1="97.2" y1="294" x2="97.2" y2="314" stroke="var(--text)" stroke-width="2" />
+  <line x1="119.6" y1="294" x2="119.6" y2="314" stroke="var(--text)" stroke-width="2" />
+  <line x1="123.2" y1="294" x2="123.2" y2="314" stroke="var(--text)" stroke-width="2" />
+  <line x1="127.3" y1="294" x2="127.3" y2="314" stroke="var(--text)" stroke-width="2" />
+  <line x1="135.1" y1="294" x2="135.1" y2="314" stroke="var(--text)" stroke-width="2" />
+  <line x1="143.8" y1="294" x2="143.8" y2="314" stroke="var(--text)" stroke-width="2" />
+  <line x1="152.8" y1="294" x2="152.8" y2="314" stroke="var(--text)" stroke-width="2" />
+  <line x1="155.7" y1="294" x2="155.7" y2="314" stroke="var(--text)" stroke-width="2" />
+  <line x1="155.9" y1="294" x2="155.9" y2="314" stroke="var(--text)" stroke-width="2" />
+  <line x1="158.7" y1="294" x2="158.7" y2="314" stroke="var(--text)" stroke-width="2" />
+  <line x1="159.4" y1="294" x2="159.4" y2="314" stroke="var(--text)" stroke-width="2" />
+  <line x1="167.4" y1="294" x2="167.4" y2="314" stroke="var(--text)" stroke-width="2" />
+  <line x1="168.1" y1="294" x2="168.1" y2="314" stroke="var(--text)" stroke-width="2" />
+  <line x1="168.9" y1="294" x2="168.9" y2="314" stroke="var(--text)" stroke-width="2" />
+  <line x1="179.0" y1="294" x2="179.0" y2="314" stroke="var(--text)" stroke-width="2" />
+  <line x1="182.5" y1="294" x2="182.5" y2="314" stroke="var(--text)" stroke-width="2" />
+  <line x1="198.2" y1="294" x2="198.2" y2="314" stroke="var(--text)" stroke-width="2" />
+  <line x1="205.0" y1="294" x2="205.0" y2="314" stroke="var(--text)" stroke-width="2" />
+  <line x1="224.8" y1="294" x2="224.8" y2="314" stroke="var(--text)" stroke-width="2" />
+  <line x1="226.5" y1="294" x2="226.5" y2="314" stroke="var(--text)" stroke-width="2" />
+  <line x1="233.5" y1="294" x2="233.5" y2="314" stroke="var(--text)" stroke-width="2" />
+  <line x1="249.3" y1="294" x2="249.3" y2="314" stroke="var(--text)" stroke-width="2" />
+  <line x1="250.1" y1="294" x2="250.1" y2="314" stroke="var(--text)" stroke-width="2" />
+  <line x1="279.9" y1="294" x2="279.9" y2="314" stroke="var(--text)" stroke-width="2" />
+  <line x1="281.8" y1="294" x2="281.8" y2="314" stroke="var(--text)" stroke-width="2" />
+  <line x1="296.8" y1="294" x2="296.8" y2="314" stroke="var(--text)" stroke-width="2" />
+  <line x1="338.7" y1="294" x2="338.7" y2="314" stroke="var(--text)" stroke-width="2" />
+  <line x1="355.9" y1="294" x2="355.9" y2="314" stroke="var(--text)" stroke-width="2" />
+  <line x1="359.8" y1="294" x2="359.8" y2="314" stroke="var(--text)" stroke-width="2" />
+  <line x1="360.9" y1="294" x2="360.9" y2="314" stroke="var(--text)" stroke-width="2" />
+  <line x1="368.1" y1="294" x2="368.1" y2="314" stroke="var(--text)" stroke-width="2" />
+  <line x1="393.3" y1="294" x2="393.3" y2="314" stroke="var(--text)" stroke-width="2" />
+  <line x1="396.8" y1="294" x2="396.8" y2="314" stroke="var(--text)" stroke-width="2" />
+  <line x1="419.2" y1="294" x2="419.2" y2="314" stroke="var(--text)" stroke-width="2" />
+  <line x1="420.7" y1="294" x2="420.7" y2="314" stroke="var(--text)" stroke-width="2" />
+  <line x1="444.9" y1="294" x2="444.9" y2="314" stroke="var(--text)" stroke-width="2" />
+  <line x1="445.2" y1="294" x2="445.2" y2="314" stroke="var(--text)" stroke-width="2" />
+  <line x1="449.0" y1="294" x2="449.0" y2="314" stroke="var(--text)" stroke-width="2" />
+  <line x1="472.3" y1="294" x2="472.3" y2="314" stroke="var(--text)" stroke-width="2" />
+  <line x1="488.6" y1="294" x2="488.6" y2="314" stroke="var(--text)" stroke-width="2" />
+  <line x1="512.4" y1="294" x2="512.4" y2="314" stroke="var(--text)" stroke-width="2" />
+  <line x1="530.8" y1="294" x2="530.8" y2="314" stroke="var(--text)" stroke-width="2" />
+  <line x1="544.5" y1="294" x2="544.5" y2="314" stroke="var(--text)" stroke-width="2" />
+  <line x1="556.2" y1="294" x2="556.2" y2="314" stroke="var(--text)" stroke-width="2" />
+  <line x1="558.1" y1="294" x2="558.1" y2="314" stroke="var(--text)" stroke-width="2" />
+  <line x1="563.8" y1="294" x2="563.8" y2="314" stroke="var(--text)" stroke-width="2" />
+  <line x1="565.5" y1="294" x2="565.5" y2="314" stroke="var(--text)" stroke-width="2" />
+  <line x1="578.1" y1="294" x2="578.1" y2="314" stroke="var(--text)" stroke-width="2" />
+  <line x1="589.1" y1="294" x2="589.1" y2="314" stroke="var(--text)" stroke-width="2" />
+  <line x1="592.0" y1="294" x2="592.0" y2="314" stroke="var(--text)" stroke-width="2" />
+  <line x1="592.7" y1="294" x2="592.7" y2="314" stroke="var(--text)" stroke-width="2" />
+  <line x1="20" y1="348" x2="634" y2="348" stroke="var(--text-muted)" stroke-width="1.5" />
+  <rect x="20.0" y="320" width="54.0" height="28" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
+  <text x="47.0" y="341" font-size="19" text-anchor="middle" fill="var(--accent)">4</text>
+  <rect x="74.0" y="320" width="55.0" height="28" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
+  <text x="101.5" y="341" font-size="19" text-anchor="middle" fill="var(--accent)">5</text>
+  <rect x="129.0" y="320" width="56.0" height="28" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
+  <text x="157.0" y="341" font-size="19" text-anchor="middle" fill="var(--accent)">6</text>
+  <rect x="185.0" y="320" width="62.0" height="28" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
+  <text x="216.0" y="341" font-size="19" text-anchor="middle" fill="var(--accent)">12</text>
+  <rect x="247.0" y="320" width="55.0" height="28" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
+  <text x="274.5" y="341" font-size="19" text-anchor="middle" fill="var(--accent)">5</text>
+  <rect x="302.0" y="320" width="55.0" height="28" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
+  <text x="329.5" y="341" font-size="19" text-anchor="middle" fill="var(--accent)">5</text>
+  <rect x="357.0" y="320" width="52.0" height="28" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
+  <text x="383.0" y="341" font-size="19" text-anchor="middle" fill="var(--accent)">2</text>
+  <rect x="409.0" y="320" width="55.0" height="28" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
+  <text x="436.5" y="341" font-size="19" text-anchor="middle" fill="var(--accent)">5</text>
+  <rect x="464.0" y="320" width="55.0" height="28" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
+  <text x="491.5" y="341" font-size="19" text-anchor="middle" fill="var(--accent)">5</text>
+  <rect x="519.0" y="320" width="53.0" height="28" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
+  <text x="545.5" y="341" font-size="19" text-anchor="middle" fill="var(--accent)">3</text>
+  <rect x="572.0" y="320" width="56.0" height="28" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
+  <text x="600.0" y="341" font-size="19" text-anchor="middle" fill="var(--accent)">6</text>
+  <line x1="20" y1="354" x2="20" y2="361" stroke="var(--text-muted)" stroke-width="1.5" />
+  <text x="20" y="380" font-size="20" text-anchor="start" fill="var(--text-muted)">0 ms</text>
+  <line x1="220" y1="354" x2="220" y2="361" stroke="var(--text-muted)" stroke-width="1.5" />
+  <text x="220" y="380" font-size="20" text-anchor="middle" fill="var(--text-muted)">20 ms</text>
+  <line x1="420" y1="354" x2="420" y2="361" stroke="var(--text-muted)" stroke-width="1.5" />
+  <text x="420" y="380" font-size="20" text-anchor="middle" fill="var(--text-muted)">40 ms</text>
+  <line x1="620" y1="354" x2="620" y2="361" stroke="var(--text-muted)" stroke-width="1.5" />
+  <text x="620" y="380" font-size="20" text-anchor="end" fill="var(--text-muted)">60 ms</text>
+</svg>

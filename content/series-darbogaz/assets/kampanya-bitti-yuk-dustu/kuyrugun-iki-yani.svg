@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 384" role="img" aria-label="Kuyrukta 1.000 denemeden az varken saniyede 800, çok varken 3.200 deneme gelir; kapasite 1.000.">
+  <rect x="70" y="252" width="270" height="60" fill="var(--cool-soft)" />
+  <rect x="340" y="72" width="270" height="240" fill="var(--accent-soft)" />
+  <line x1="70" y1="252" x2="340" y2="252" stroke="var(--cool)" stroke-width="4" />
+  <line x1="340" y1="72" x2="610" y2="72" stroke="var(--accent)" stroke-width="4" />
+  <line x1="340" y1="58" x2="340" y2="312" stroke="var(--text-muted)" stroke-width="1.5" stroke-dasharray="3 4" />
+  <line x1="70" y1="237" x2="622" y2="237" stroke="var(--text)" stroke-width="2" stroke-dasharray="7 5" />
+  <line x1="70" y1="312" x2="622" y2="312" stroke="var(--text-muted)" stroke-width="2" />
+  <line x1="70" y1="312" x2="70" y2="40" stroke="var(--text-muted)" stroke-width="2" />
+  <text x="62" y="272" font-size="20" font-weight="bold" text-anchor="end" fill="var(--text)">800</text>
+  <text x="62" y="235" font-size="20" text-anchor="end" fill="var(--text)">1.000</text>
+  <text x="62" y="79" font-size="20" font-weight="bold" text-anchor="end" fill="var(--text)">3.200</text>
+  <text x="80" y="227" font-size="20" text-anchor="start" fill="var(--text)">servisin kapasitesi</text>
+  <text x="205" y="280" font-size="20" text-anchor="middle" fill="var(--text)">saniyede 200 kısalır</text>
+  <line x1="267" y1="296" x2="151" y2="296" stroke="var(--cool)" stroke-width="3" />
+  <polygon points="143,296 156,289 156,303" fill="var(--cool)" />
+  <text x="475" y="158.25" font-size="20" text-anchor="middle" fill="var(--text)">saniyede</text>
+  <text x="475" y="183.25" font-size="20" text-anchor="middle" fill="var(--text)">2.200 uzar</text>
+  <line x1="413" y1="200.25" x2="529" y2="200.25" stroke="var(--accent)" stroke-width="3" />
+  <polygon points="537,200.25 524,193.25 524,207.25" fill="var(--accent)" />
+  <line x1="70" y1="312" x2="70" y2="320" stroke="var(--text-muted)" stroke-width="2" />
+  <text x="70" y="342" font-size="20" text-anchor="middle" fill="var(--text-muted)">0</text>
+  <line x1="205" y1="312" x2="205" y2="320" stroke="var(--text-muted)" stroke-width="2" />
+  <text x="205" y="342" font-size="20" text-anchor="middle" fill="var(--text-muted)">500</text>
+  <line x1="340" y1="312" x2="340" y2="320" stroke="var(--text-muted)" stroke-width="2" />
+  <text x="340" y="342" font-size="20" text-anchor="middle" fill="var(--text-muted)">1.000</text>
+  <line x1="475" y1="312" x2="475" y2="320" stroke="var(--text-muted)" stroke-width="2" />
+  <text x="475" y="342" font-size="20" text-anchor="middle" fill="var(--text-muted)">1.500</text>
+  <line x1="610" y1="312" x2="610" y2="320" stroke="var(--text-muted)" stroke-width="2" />
+  <text x="610" y="342" font-size="20" text-anchor="middle" fill="var(--text-muted)">2.000</text>
+  <text x="340" y="370" font-size="20" text-anchor="middle" fill="var(--text-muted)">kuyrukta bekleyen deneme (1.000 deneme = 1 saniye)</text>
+  <text x="12" y="26" font-size="20" text-anchor="start" fill="var(--text-muted)">saniyede gelen deneme</text>
+</svg>

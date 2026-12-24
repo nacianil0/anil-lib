@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 426" role="img" aria-label="Saniye başına kapıya gelen deneme ve süresi içinde cevap alan istek; kesik çizgi 1.000 kapasite.">
+  <rect x="20" y="230" width="66" height="60" fill="var(--accent)" stroke="var(--accent)" stroke-width="1" />
+  <text x="53" y="221" font-size="20" font-weight="bold" text-anchor="middle" fill="var(--text)">1.500</text>
+  <rect x="97" y="230" width="66" height="60" fill="var(--accent)" stroke="var(--accent)" stroke-width="1" />
+  <text x="130" y="221" font-size="20" font-weight="bold" text-anchor="middle" fill="var(--text)">1.500</text>
+  <rect x="174" y="230" width="66" height="60" fill="var(--accent)" stroke="var(--accent)" stroke-width="1" />
+  <text x="207" y="221" font-size="20" font-weight="bold" text-anchor="middle" fill="var(--text)">1.500</text>
+  <rect x="251" y="230" width="66" height="60" fill="var(--accent)" stroke="var(--accent)" stroke-width="1" />
+  <rect x="251" y="170" width="66" height="60" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1" />
+  <text x="284" y="161" font-size="20" font-weight="bold" text-anchor="middle" fill="var(--text)">3.000</text>
+  <rect x="328" y="230" width="66" height="60" fill="var(--accent)" stroke="var(--accent)" stroke-width="1" />
+  <rect x="328" y="110" width="66" height="120" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1" />
+  <text x="361" y="101" font-size="20" font-weight="bold" text-anchor="middle" fill="var(--text)">4.500</text>
+  <rect x="405" y="230" width="66" height="60" fill="var(--accent)" stroke="var(--accent)" stroke-width="1" />
+  <rect x="405" y="50" width="66" height="180" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1" />
+  <text x="438" y="41" font-size="20" font-weight="bold" text-anchor="middle" fill="var(--text)">6.000</text>
+  <rect x="558" y="258" width="66" height="32" fill="var(--accent)" stroke="var(--accent)" stroke-width="1" />
+  <rect x="558" y="162" width="66" height="96" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1" />
+  <text x="591" y="153" font-size="20" font-weight="bold" text-anchor="middle" fill="var(--text)">3.200</text>
+  <line x1="12" y1="250" x2="628" y2="250" stroke="var(--text)" stroke-width="2" stroke-dasharray="7 5" />
+  <line x1="12" y1="290" x2="628" y2="290" stroke="var(--text-muted)" stroke-width="2" />
+  <text x="20" y="30" font-size="20" text-anchor="start" fill="var(--text-muted)">yinelenen denemeler</text>
+  <line x1="212" y1="24" x2="350" y2="150" stroke="var(--text-muted)" stroke-width="1.5" />
+  <text x="20" y="150" font-size="20" text-anchor="start" fill="var(--text-muted)">ilk denemeler</text>
+  <line x1="84" y1="157" x2="120" y2="202" stroke="var(--text-muted)" stroke-width="1.5" />
+  <text x="514.5" y="242" font-size="20" text-anchor="middle" fill="var(--text)">1.000</text>
+  <text x="514.5" y="218" font-size="20" text-anchor="middle" fill="var(--text)">kapasite</text>
+  <text x="53" y="316" font-size="20" text-anchor="middle" fill="var(--text-muted)">1.</text>
+  <text x="130" y="316" font-size="20" text-anchor="middle" fill="var(--text-muted)">2.</text>
+  <text x="207" y="316" font-size="20" text-anchor="middle" fill="var(--text-muted)">3.</text>
+  <text x="284" y="316" font-size="20" text-anchor="middle" fill="var(--text-muted)">4.</text>
+  <text x="361" y="316" font-size="20" text-anchor="middle" fill="var(--text-muted)">5.</text>
+  <text x="438" y="316" font-size="20" text-anchor="middle" fill="var(--text-muted)">6.</text>
+  <text x="245" y="342" font-size="20" text-anchor="middle" fill="var(--text-muted)">kampanyanın saniyeleri</text>
+  <text x="591" y="316" font-size="20" text-anchor="middle" fill="var(--text-muted)">20.05</text>
+  <text x="591" y="342" font-size="20" text-anchor="middle" fill="var(--text-muted)">sonrası</text>
+  <line x1="12" y1="356" x2="628" y2="356" stroke="var(--border)" stroke-width="1" />
+  <text x="20" y="382" font-size="20" text-anchor="start" fill="var(--text)">süresi içinde cevap alan istek</text>
+  <text x="53" y="412" font-size="20" font-weight="bold" text-anchor="middle" fill="var(--text)">1.000</text>
+  <text x="130" y="412" font-size="20" font-weight="bold" text-anchor="middle" fill="var(--text)">1.000</text>
+  <text x="207" y="412" font-size="20" font-weight="bold" text-anchor="middle" fill="var(--text)">1.000</text>
+  <text x="284" y="412" font-size="20" font-weight="bold" text-anchor="middle" fill="var(--text)">0</text>
+  <text x="361" y="412" font-size="20" font-weight="bold" text-anchor="middle" fill="var(--text)">0</text>
+  <text x="438" y="412" font-size="20" font-weight="bold" text-anchor="middle" fill="var(--text)">0</text>
+  <text x="591" y="412" font-size="20" font-weight="bold" text-anchor="middle" fill="var(--text)">0</text>
+</svg>

@@ -45,11 +45,11 @@
       "title": "Yük Altında",
       "description": "Yük artınca sistemin nasıl davranacağını ve yük geçince toparlanıp toparlanmayacağını önceden söylersin.",
       "articles": [
-        { "order": 17, "title": "%80 Doluluk: Geriye %20 Pay mı Kaldı?", "status": "planlandi" },
-        { "order": 18, "title": "Yükü Dağıtmak İçin Bütün Kuyrukları Bilmek Gerekir mi?", "status": "planlandi" },
-        { "order": 19, "title": "Kampanya Bitti, Yük Düştü: Sistem Kendine Gelir mi?", "status": "planlandi" },
-        { "order": 20, "title": "Araya Kuyruk Koyduk: Sorun Çözüldü mü, Ertelendi mi?", "status": "planlandi" },
-        { "order": 21, "title": "Tek Tek mi, Yüzer Yüzer mi?", "status": "planlandi" }
+        { "order": 17, "title": "%80 Doluluk: Geriye %20 Pay mı Kaldı?", "status": "yayinda", "slug": "yuzde-80-doluluk-geriye-yuzde-20-pay-mi-kaldi" },
+        { "order": 18, "title": "Yükü Dağıtmak İçin Bütün Kuyrukları Bilmek Gerekir mi?", "status": "yayinda", "slug": "yuku-dagitmak-icin-butun-kuyruklari-bilmek-gerekir-mi" },
+        { "order": 19, "title": "Kampanya Bitti, Yük Düştü: Sistem Kendine Gelir mi?", "status": "yayinda", "slug": "kampanya-bitti-yuk-dustu" },
+        { "order": 20, "title": "Araya Kuyruk Koyduk: Sorun Çözüldü mü, Ertelendi mi?", "status": "yayinda", "slug": "araya-kuyruk-koyduk-sorun-cozuldu-mu-ertelendi-mi" },
+        { "order": 21, "title": "Tek Tek mi, Yüzer Yüzer mi?", "status": "yayinda", "slug": "tek-tek-mi-yuzer-yuzer-mi" }
       ]
     },
     {
