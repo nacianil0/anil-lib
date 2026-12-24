@@ -1,7 +1,7 @@
 ---
 article_id: "article_a9bfb081-7f02-4582-8f5f-be8b7b3961c3"
 slug: "sinav-hic-gormedigin-bir-sistemin-darbogazi"
-source_hash: sha256:2c51872db12578afd729141a4080cf1cbed70fc5f128a6a6feda67600336f7e1
+source_hash: sha256:b2ef967bba36763df6098476e1c20aa57bc7bec155c86729d0d4e1b92c134790
 approved_at: 2026-12-24
 explains: []
 relies_on: []

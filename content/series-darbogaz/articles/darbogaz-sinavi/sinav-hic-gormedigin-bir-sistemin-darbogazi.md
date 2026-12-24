@@ -11,7 +11,7 @@ tags:
   - kapasite
   - kaba-hesap
   - sinav
-content_hash: sha256:2c51872db12578afd729141a4080cf1cbed70fc5f128a6a6feda67600336f7e1
+content_hash: sha256:b2ef967bba36763df6098476e1c20aa57bc7bec155c86729d0d4e1b92c134790
 classification_version: 1
 classification_batch: 10
 ---
@@ -27,19 +27,17 @@ Bir hava tahmin merkezinin araştırmacıları, hesaplarını eski hava verileri
 
 Dosya gerçek bir merkezin arşivinden yola çıktı. Yıldızsız sayılar, yuvarlanmış olarak, merkezin farklı yıllarda yayımladığı kayıtlardan ve cihazların belgelerinden geliyor; yıldızlıları biz varsaydık. İşleyişi de sadeleştirdik: gerçek merkezde disk birkaç katmanlı, cihazlar birkaç kuşaktan ve bir kaset bir takılışta birden çok isteğe yetebiliyor. Hesap yaparken dosyadaki hâlini doğru kabul et.
 
-### İş nasıl yürüyor
-
-Bir araştırma işi arşive 30 isteği\* birden gönderir, hepsinin cevabını alınca hesaba başlar. İstek önce katalogda aranır; katalog, hangi verinin hangi dosyanın neresinde durduğunu bilir. Veri diskteyse oradan gönderilir, değilse teypten, yani raflardaki kasetlere sarılı manyetik banttan okunur.
+**İş nasıl yürüyor.** Bir araştırma işi arşive 30 isteği\* birden gönderir, hepsinin cevabını alınca hesaba başlar. İstek önce katalogda aranır; katalog, hangi verinin hangi dosyanın neresinde durduğunu bilir. Veri diskteyse oradan gönderilir, değilse teypten, yani raflardaki kasetlere sarılı manyetik banttan okunur.
 
 Teyp istekleri geliş sırasıyla işlenir, her biri için bir kaset takılır\*. Robot kol kaseti raftan sürücüye getirir. Sürücü onu okumaya hazırlar, bandı aranan yere sarar, istenen parçayı okuyup gönderir, bandı başa sarar ve kaseti çıkarır. Kol kaseti rafına götürür, sonra sürücüye sıradakini getirir.
 
-### Yük
+**Yük:**
 
 - Günde 1,2 milyon\* istek gelir, hepsini araştırma işleri gönderir\*. Her gün art arda üç saat\* boyunca, saatlik istek sayısı günün ortalamasının 1,9 katına\* çıkar; geri kalanlar öteki saatlere eşit dağılır\*.
 - İsteklerin %97,8'i diskten karşılanır; bu pay gün boyunca aynıdır\*.
 - Diskten gelen cevap ortalama 75 MB, teypten gelen 320 MB'dir.
 
-### Sistemin parçaları
+**Sistemin parçaları:**
 
 | Parça | Bilinenler |
 |---|---|
@@ -49,7 +47,7 @@ Teyp istekleri geliş sırasıyla işlenir, her biri için bir kaset takılır\*
 | Robot kollar | 24 kol\*; raftan sürücüye ya da sürücüden rafa bir taşıma, kolun boş gidişi dahil, 11 saniye\* |
 | Teyp sürücüleri | 74 sürücü\*; okumaya hazırlama 13 saniye, aranan yere sarma ortalama 50 saniye, okuma hızı saniyede 252 MB, başa sarma ortalama 50 saniye\*, kaseti çıkarma 23 saniye |
 
-### Öneriler
+**Öneriler:**
 
 **A. İstekleri kasete göre toplamak.** Her teyp isteği işlenmeden önce beş dakika bekletilir; bu sürede aynı kasetten istenenler tek takılışta okunur. Geçen ayın günlükleriyle yapılan benzetimde takılan kaset sayısı, yoğun saatlerde de, %40\* azaldı. Donanım almadan, iki kişinin üç aylık\* çalışmasıyla yapılır.
 
