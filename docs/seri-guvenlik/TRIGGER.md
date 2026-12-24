@@ -17,7 +17,7 @@ durum `HANDOFF.md`'dedir; burada yalnızca sıra var.
    tarihiyle doğrula, yaz, şekli çiz, metnin son hâlinden özetini yaz. Sonra `SOZLESME.md` §2'deki
    sırayla: içerik, şekil ve hash kapıları; özeti metinle birlikte okuyup
    `ozet-onayla.cjs --series=guvenlik <slug> --write`; entegrasyon (önce kuru); özet denetimi
-   (yayındaki eski yazıların özeti bitene kadar `--eksik-serbest` ile). İki görünümü
+   (her yazının onaylı özeti olmalı). İki görünümü
    açık/koyu/sepya × dar/geniş gerçek render'da doğrula (`SOZLESME.md` §2–§6; Git/GitHub
    yazılarında §3'ün ek kuralları ve deney deposu). Kalan yazı N'den azsa yalnız kalanı üret. Planda olmayan yazı eklenmez.
 5. **+1 (yalnızca state):** HANDOFF, YOL-HARITASI defterleri, `roadmap.json`, ARASTIRMA borçları ve

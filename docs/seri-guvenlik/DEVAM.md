@@ -30,7 +30,7 @@ Sınırı serisine devam et” derse bunu söyle; yeni yazı üretimi (13 ve son
 
 ## Yeni yazı ya da düzeltme gelirse
 
-Amaç, ölçütler, akış ve tutmayan yollar [BOUN devam kaydındadır](../seri-boun/DEVAM.md). Harita ve bulgular
+Ölçütler, akış ve tutmayan yollar [BOUN devam kaydındadır](../seri-boun/DEVAM.md). Harita ve bulgular
 `devam/harita/`, terim defteri `devam/terimler.json`, yazı 8'in Git deneyleri `devam/deney/guvenlik-008/`
 altında. Yazı kapısı karşılaştırmayı `c6948b1` commit'ine göre yapar; o günden sonra yayımlanan bir yazıda
 `--taban=HEAD` ver.

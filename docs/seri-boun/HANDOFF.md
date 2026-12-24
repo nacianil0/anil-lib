@@ -739,3 +739,21 @@ Tam metinlerin 2026-12-23'te başlayan elden geçirilmesinde (`docs/seri-ortak/D
 - **BOUN 5** · üzerine yazılan eski not (2026-10-26): Sayılabilirlik tanımı sonlu kümeleri de kapsayacak biçimde düzeltildi; derleme bağımlılığının kesin kısmi sıra olduğu eklendi.
 - **BOUN 10** · üzerine yazılan eski not (2026-10-26): Omurgadaki silme iddiası düzeltildi: tek yönlü listede düğümü sabit zamanda silmek önceki düğümü ya da çift yönlü listeyi ister. Küçültme sınırı izlemeyle gösterildi.
 - **BOUN 12** · üzerine yazılan eski not (2026-09-25): AVL onarımına 3, 1, 2 eklemeli çift dönüş örneği ve yeni bir şema eklendi; eklemede tek onarımın yettiği, silmede köke kadar sürebildiği açıklandı.
+- **BOUN 14** · üzerine yazılan eski not (2026-10-26): Zincir uzunluğu formülünün kayıtlı anahtarın zincirine ait olduğu ve yüzde doksan dolulukta elli denemenin doğrusal denemeye özgü olduğu düzeltildi.
+- **BOUN 18** · üzerine yazılan eski not (2026-10-26): Omurgadaki açılım düzeltildi: T(1) = 1 tabanıyla 2T(n/2) + n bağıntısı n log₂ n + n verir; n log₂ n − n + 1 tam karşılaştırma sayısının sonucudur.
+- **BOUN 20** · üzerine yazılan eski not (2026-10-26): Medyanların medyanında üçerli grubun eleme oranını düşürmediği, özyinelemeyi büyüttüğü düzeltildi; kazancın hep birleştirmede olduğu genellemesi kaldırıldı.
+- **BOUN 23** · üzerine yazılan eski not (2026-10-26): Dijkstra omurgasındaki yön düzeltildi: negatif olmayan ağırlıkta yolun geri kalanı maliyeti düşüremez. Bellman-Ford'un tablo okuması yerinde güncellemeden ayrıldı.
+- **BOUN 24** · üzerine yazılan eski not (2026-10-26): İş ve açıklık yasalarının neyi sınırladığı düzeltildi; paralel birleştirmeli sıralamanın açıklığının polilogaritmik olduğu omurgaya yazıldı.
+- **BOUN 25** · üzerine yazılan eski not (2026-09-25): Durma ispatı tutarlı hâle getirildi; 3SAT çevirisinin eş-sağlanabilir olduğu ve 2-SAT teoreminin iki yönü ayrı ayrı açıklandı.
+- **BOUN 28** · üzerine yazılan eski not (2026-10-26): MLFQ omurgası gövdeyle hizalandı: işi aşağı indiren dördüncü kuraldır, iyimser olan üçüncüsü. Nice 5 ile 10 hesabı gösterildi.
+- **BOUN 29** · üzerine yazılan eski not (2026-09-25): Üç koşulun kaynağı düzeltildi: sınırlı bekleme Dijkstra'nın maddesi değil, ayrı bir adalet koşulu; öncelik tersine dönmesinin üç iş parçacıklı hâli ve monitör farkı eklendi.
+- **BOUN 30** · üzerine yazılan eski not (2026-10-26): Kilitlenmesizliğin de canlılık özelliği olduğu düzeltildi; Dijkstra'nın sınırsız ve sınırlı tampon çözümleri ayrıldı; durum sayılarının modeli yazıldı.
+- **BOUN 31** · üzerine yazılan eski not (2026-10-26): Dört koşulun gerekli olduğu ve 19 durumun neyi gösterdiği düzeltildi; modelin bırakma sırası eklendi ve bankacı fikrinin ilk metni adıyla anıldı.
+- **BOUN 34** · üzerine yazılan eski not (2026-10-26): İndeksli ayırmada iki okuma sınırının koşulu, dengesiz inode ağacının kazancının küçük dosyada olduğu ve kapsayıcı koşul örneği düzeltildi.
+- **BOUN 36** · üzerine yazılan eski not (2026-10-26): Ağaçtaki çarpım kuralının bağımsızlık istemediği, Markov'un negatif olmama varsayımı ve 6.046J künyesi düzeltildi.
+- **BOUN 37** · üzerine yazılan eski not (2026-09-25): Bellek hiyerarşisi şekli tablo yerine logaritmik eksende yeniden çizildi; kesişim aralığı, sayfa boyutu ve boru hattı açıklamaları düzeltildi.
+- **BOUN 38** · üzerine yazılan eski not (2026-10-26): Kopyalarken yazma maddesi gövdeyle hizalandı; kaynağın yedi yaygın bellek hatası tamamlandı; başlık bloğu atfı doğru bölüme taşındı.
+- **BOUN 39** · üzerine yazılan eski not (2026-10-26): Veritabanındaki iki fazlı kilitlemenin senkronizasyondaki iki fazlı kilitten farklı bir kavram olduğu düzeltildi; Selinger künyesi düzeltildi.
+- **BOUN 40** · kalkan ya da adı değişen başlıklar: ## Tahta: altmış saniyede ne yazılır · ## İki refleks: erişim deseni ve katman · ## Geçmiş akademik kayıt ve araştırma yönü → yenileri: ## Kâğıtta taslak: yazmadan önce dört kutu
+- **BOUN 41** · üzerine yazılan eski not (2026-10-26): İndirgemenin ters yönü, Cepeda ve arkadaşlarının yöntemi ve bir milyon elemanlı ikili heap'in yüksekliği (19) düzeltildi.
+- **BOUN 41** · kalkan ya da adı değişen başlıklar: ## Kırk bir makalenin sonunda · ## Mülakat günü → yenileri: ## Sınav günü

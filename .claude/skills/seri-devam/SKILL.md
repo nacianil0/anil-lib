@@ -1,6 +1,6 @@
 ---
 name: seri-devam
-description: Ertelenmiş bir yazı serisinin elden geçirilmesini kaldığı yerden sürdürür. Kullanıcı "BOUN serisine devam et" ya da "Güven Sınırı serisine devam et" dediğinde kullan; başka zaman kullanma.
+description: BOUN ya da Güven Sınırı serisinde kaldığı yeri bulur; seri bittiyse söyler, yarım iş varsa sürdürür. Kullanıcı "BOUN serisine devam et" ya da "Güven Sınırı serisine devam et" dediğinde kullan; başka zaman kullanma.
 ---
 
 # Seriye kaldığı yerden devam et
@@ -10,8 +10,9 @@ description: Ertelenmiş bir yazı serisinin elden geçirilmesini kaldığı yer
    `git fetch origin`, sonra `git show origin/main:docs/seri-boun/DEVAM.md`.
 2. Kayıttaki durum tablosunu gerçek dosyalarla uzlaştır:
    `python -X utf8 tools/series/ozet-akisi/devam.py boun` (ya da `guvenlik`).
-3. Kaydın **İlk adım** bölümünden başla. Haritalar, terim defteri ve yazar notları hazır; seriyi yeniden
-   okutma.
+3. Kayıt serinin bittiğini söylüyorsa (iki seri de 24 Aralık 2026'da bitti) dur: bunu kullanıcıya tek cümleyle söyle
+   ve ne istediğini sor. Yeni yazı serinin `TRIGGER.md`'siyle, bir yazının düzeltilmesi kayıttaki adımlarla yürür.
+   Haritalar, terim defteri ve yazar notları hazır; seriyi yeniden okutma.
 4. Yazım, bağımsız okur sınaması ve denetim Workflow aracıyla yürür; bu, işin tarifinin parçasıdır.
 5. Biten her gruptan sonra kaydı güncelle (`al.py` tabloyu kendisi yeniler; karar, tutmayan yol ve yeni kusur
    elle yazılır).

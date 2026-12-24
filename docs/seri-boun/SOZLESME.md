@@ -25,7 +25,8 @@ yalnız bu seriye özgü kuralları taşır; ikisi çelişirse ortak standart ge
   tasarım, ayrık yapılar) seçilir. Sayfa sınavın dilini ve soru biçimini söylemez. Aynı sitenin
   `https://cmpe.bogazici.edu.tr/docs/ms/` sayfası hâlâ sözlü bilimsel mülakatı anlatır; tarih taşıyan
   birincisi esas alınır, ikincisi geçmiş uygulama olarak anılır.
-- **Serinin kapsamadığı sınav konuları:** lineer cebir ve sayısal tasarım. Bu, ilk yazıda okura söylenir.
+- **Serinin kapsamadığı sınav konuları:** programlamaya giriş (zorunlu üç soru oradan gelir), lineer cebir ve
+  sayısal tasarımın büyük kısmı. Bu, ilk yazıda okura söylenir.
 - Hedef: okurun (a) kavramı açık ve teknik biçimde **anlatabilmesi**, (b) küçük problem
   **çözebilmesi**, (c) gerektiğinde formal tanım veya kısa ispat **kurabilmesi**, (d) correctness,
   complexity, memory, concurrency ve sistem trade-off'larını **savunabilmesi**, (e) takip

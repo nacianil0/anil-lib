@@ -9,9 +9,8 @@ BATCH=3+1
 > **yalnızca kullanıcının açık talebiyle** olur; o durumda önce `YOL-HARITASI.md` ve
 > `SOZLESME.md` güncellenir, sonra üretim yapılır.
 
-> **Elden geçirme sürüyor, şimdilik bekliyor (2026-12-23).** 41 yazının tam metni düzeltiliyor ve her birine
-> öğretici özet yazılıyor; ikisi bitti. “BOUN serisine devam et” denince bu trigger değil
-> [DEVAM.md](DEVAM.md) izlenir.
+> **Elden geçirme bitti (2026-12-24).** 41 yazının tam metni düzeltildi ve her birinin öğretici özeti var.
+> “BOUN serisine devam et” denince bu trigger değil [DEVAM.md](DEVAM.md) izlenir.
 
 `docs/seri-boun/HANDOFF.md`'yi ve işaret ettiği state zincirini yükle. Bu trigger çalıştırıldığında
 yapılacak iş **bakımdır**: kaynak doğrulaması (özellikle resmî sınav ve Scientific Preparation

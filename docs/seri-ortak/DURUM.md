@@ -59,11 +59,11 @@ yazı bitmiş sayılmaz. Kurallar: [STANDART.md](STANDART.md).
   gün `main`'e girdi (`69833ee`).
 - **Yeni seri (2026-12-24):** Darboğaz, ilk yazılarıyla. Yazılar yeni olduğu için "tam metin düzenlendi" burada
   yazıldı ve denetlendi demektir; sayıma her yayımlanan yazıyla girer.
-- **Kapsam değişikliği (2026-12-23, akşam):** BOUN ve Güven Sınırı bekliyor; ikisinin kaldığı yer, verisi ve
-  ilk adımı kendi kayıtlarında: [BOUN](../seri-boun/DEVAM.md), [Güven Sınırı](../seri-guvenlik/DEVAM.md).
+- **Kapsam değişikliği (2026-12-23, akşam):** BOUN ve Güven Sınırı bir gün bekledi; verileri ve kararları kendi
+  kayıtlarında: [BOUN](../seri-boun/DEVAM.md), [Güven Sınırı](../seri-guvenlik/DEVAM.md).
 - **Kapsam değişikliği (2026-12-24):** Darboğaz 5. yazıda durmaz, 6. yazıdan yol haritasının sırasıyla sürer. BOUN ve
-  Güven Sınırı'na ancak Darboğaz'ın 30 yazısı bitince dönülür.
-  Bu turda AI serisinin 118 yazısı ile Darboğaz 1–5 bitirilir.
+  Güven Sınırı'na ancak Darboğaz'ın 30 yazısı bitince dönülür. Aynı gün Darboğaz 30'a tamamlandı; ardından Güven
+  Sınırı'nın kalan on, BOUN'un kalan otuz dokuz yazısı da bitti.
 - **Akış:** yayındaki AI, BOUN ve Güven Sınırı yazılarının yazımı, sınaması ve depoya alınması
   [ozet-akisi](../../tools/series/ozet-akisi/README.md) klasöründeki betiklerle yürür. Darboğaz'ın yeni
   yazıları kendi [tetikleyicisiyle](../seri-darbogaz/TRIGGER.md) üretilir. Gruplar okuma sırasıyla ilerler; örnek gruptaki özetler sıraları gelince yeniden okunur.
@@ -74,19 +74,19 @@ yazı bitmiş sayılmaz. Kurallar: [STANDART.md](STANDART.md).
 | Seri | Toplam | Okunan | Tam metni düzenlenen | Özeti doğrulanan | Biten | Kalan |
 |---|---|---|---|---|---|---|
 | AI | 118 | 118 | 118 | 118 | 118 | 0 |
-| BOUN | 41 | 12 | 12 | 12 | 12 | 29 |
+| BOUN | 41 | 41 | 41 | 41 | 41 | 0 |
 | GS | 12 | 12 | 12 | 12 | 12 | 0 |
 | DB | 30 | 30 | 30 | 30 | 30 | 0 |
-| **Hepsi** | 201 | 172 | 172 | 172 | 172 | 29 |
+| **Hepsi** | 201 | 201 | 201 | 201 | 201 | 0 |
 
-Sıradaki yazı: AI: kalmadı · BOUN: BOUN 13 · heap-ve-oncelik-kuyrugu · GS: kalmadı · DB: kalmadı
+Sıradaki yazı: AI: kalmadı · BOUN: kalmadı · GS: kalmadı · DB: kalmadı
 <!-- /sayim -->
 
 ## Sıradaki somut adım
 
-AI serisi (118) ve Darboğaz (30) bitti. Sırada ertelenen iki seri var: önce Güven Sınırı'nın kalan yazıları, sonra küçük
-gruplar hâlinde BOUN. İlk adımları kendi kayıtlarında: [Güven Sınırı](../seri-guvenlik/DEVAM.md),
-[BOUN](../seri-boun/DEVAM.md).
+Yazı işi bitti: dört serinin 201 yazısının tam metni ve öğretici özeti tamam. Yeni bir istek gelmeden başlanacak iş yok.
+Yeni yazı üretimi serilerin kendi tetikleyicileriyle yürür; bir yazının düzeltilmesi [BOUN devam
+kaydındaki](../seri-boun/DEVAM.md) adımlarla yapılır, yol dört seri için aynıdır.
 
 ## Nasıl okunur
 
@@ -1138,6 +1138,238 @@ gruplar hâlinde BOUN. İlk adımları kendi kayıtlarında: [Güven Sınırı](
 - Yazan: Opus 5.6
 - Not: B-ağacında beş okumanın koşulu (B = 100) ve alt sınırın işi düzeltildi, kırmızı-siyah kuralları ve sınır ispatı yazıldı. MIT 6.006 ve 6.046J, ODS 9 ve 14, Pfaff açıldı; AVL örnekleri kodla, seviye sınırları hesapla yeniden yapıldı. Gövde yaklaşık %21 uzadı; ekler yüksek ve orta önemdeki gerekçe boşluklarını kapatıyor.
 
+### BOUN 13 · heap-ve-oncelik-kuyrugu
+
+- Fikir: Durmadan yalnız en küçük isteniyorsa her ebeveynin çocuklarından büyük olmaması yeter; bu gevşek kural en küçüğü kökte tutar ve öğelerin bir dizide, tek yolluk onarımlarla durmasını sağlar.
+- Geçersiz kılan: En küçükten başka bir şey (belirli bir anahtar, ardıl, aralık, en büyük) istendiğinde geçmez, çünkü kural iki alt ağaçtan hiçbirini elemeye yetmez.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Arama ağacında şeklin zorlandığı iddiası ve koşulsuz on sekiz kat farkı düzeltildi; 80 yerleşim, kurma izi ve bir milyonluk kurma denemeleri yeniden çalıştırıldı. MIT 6.006 ders 8, Sedgewick–Wayne 2.4 ve Weiss'in kodu açıldı.
+
+### BOUN 14 · hashing-sabit-zamanin-bedeli
+
+- Fikir: Hash tablosu gideceği hücreyi karşılaştırarak bulmak yerine anahtardan hesapladığı için logaritmik sınırın dışına ortalamada çıkar; bedelini çakışma, boş yer ve sıra kaybıyla öder.
+- Geçersiz kılan: Anahtarlar hücrelere rastgele gibi düşmüyorsa, tablo dolmaya bırakılmışsa ya da en kötü durum güvencesi veya sıralı sorgu isteniyorsa geçmez.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Evrensel ailenin güvencesi zincirlemeyle sınırlandı (Pagh ve ark. Teorem 1 açıldı), çakışmanın kaçınılmazlığı olası anahtarlara bağlandı, ortalama karşılaştırma sınırı eklendi. Karar ağacı ortalaması, 160/1.332 çakışma sayımı ve sonlu tablo değerleri yeniden hesaplandı. Metin yaklaşık yüzde otuz uzadı; ekler yüksek önemli bulguların gerekçeleri ve 1/m ispatı.
+
+### BOUN 15 · siralama-algoritmalari-karsilastirmali-ve-otesi
+
+- Fikir: Aynı büyüme sınıfındaki iki sıralamayı en kötü durum garantisi, ek bellek ve eşitlerin sırası ayırır; n log n engeli de yalnız karşılaştıran yöntemlerin en kötü durumuna aittir.
+- Geçersiz kılan: Girdi neredeyse sıralıysa karşılaştırarak da engelin altında kalınır; anahtar tam sayıya çevrilemiyorsa ya da dizi boyuna göre çok uzunsa doğrusal yöntemler kazandırmaz.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Alt sınırın en kötü durum koşulu, eşit anahtarda rastgele eksenin yetmediği ve radix'in yön gerekçesi düzeltildi; Go ve OpenJDK kaynakları açıldı, karşılaştırma sayıları (n = 10⁶) ve bütün izler yeniden çalıştırıldı. Kararlılık şeklinin girdi başlığı ve alt notu düzeltildi. Metin %45 kadar uzadı: artış izler (ayırma, karesel ikili, ters yön), eksik gerekçeler ve çözümlü sorudan geliyor.
+
+### BOUN 16 · graf-temsilleri-bfs-ve-dfs
+
+- Fikir: Grafı gezerken yapılan iş hep aynıdır; sıradaki düğümün kuyruktan mı yoksa en son kalınan yerden mi alındığı, gezinin uzaklık mı yoksa bitiş sırası mı vereceğini belirler.
+- Geçersiz kılan: Kenar ağırlıkları eşit değilse kuyruk en ucuz yolu vermez; yönlü grafta döngü varsa ters bitiş sırası geçerli bir iş sırası olamaz.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Yığın ile özyineleme eşitliği, silme maliyeti, BFS/DFS seçim kuralı ve bileşen ispatı düzeltildi. algs4, Erickson ve CLRS çözümleri açıldı; kuyruk izi, iki topolojik sıra, ekleme sayıları ve Python sınırı yeniden hesaplandı.
+
+### BOUN 17 · asimptotik-analiz-tanimlar-ve-ispatli-karsilastirma
+
+- Fikir: Bir büyüme iddiası, sabit katı ve eşiği girdiden önce bir kez seçilince bilgi taşır; ispat bu ikiliyi göstermek, çürütme ise verilen her ikiliyi bozan bir girdi bulmaktır.
+- Geçersiz kılan: Girdi iki maliyetin kesişim noktasının altındaysa sınıf hangisinin daha az iş yaptığını söylemez; iki maliyetin kendi sabitlerini bilmek ya da ölçmek gerekir.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: n tane O(1) toplanamaz kuralı, eşiğin nedeni, O'nun yönü ve n^0,1 kesişiminin yeri düzeltildi. CLRS çözümleri, 6.046J slaytı ve Google sayfası ham metinden açıldı; tanık eşikleri, log₂(10⁶!) ve kesişim yeniden hesaplandı.
+
+### BOUN 18 · yinelemeler-ve-master-teoremi
+
+- Fikir: Kendini çağıran bir algoritmanın maliyetini, işin özyineleme ağacında kökte mi, yapraklarda mı, yoksa her seviyede eşit mi biriktiği belirler; Master Teoremi bunu iki ucu karşılaştırarak söyler.
+- Geçersiz kılan: Boy sabit miktarla küçülüyorsa, boylar farklıysa, a n'e bağlıysa ya da kökteki iş yaprak sayısından yalnız logaritma kadar küçükse teorem cevap vermez.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Sezgi bölümündeki iki yanlış kural, teoremin eksik koşulları ve son seviyeye yakınsama hesabı düzeldi. MIT 6.006 Recitation 3 ile MCS 21.4.4 ham metinden okundu; seviye toplamları, düzenlilik karşı örneği ve 8.977 yeniden hesaplandı. İki şekil yeniden çizildi.
+
+### BOUN 19 · dogruluk-dongu-degismezleriyle-ispat
+
+- Fikir: Bir döngünün her girdide doğru çalıştığını, kaç kez dönerse dönsün bozulmayan bir cümleyi çıkış koşuluyla birleştirerek ispatlarsın; durduğunu ise ayrıca, her dönüşte kesin azalan bir doğal sayıyla gösterirsin.
+- Geçersiz kılan: İspatın dayandığı varsayım tutmuyorsa (sırasız dizi, negatif üs) ya da makine modeldeki aritmetiği yapmıyorsa (lo + hi taşması) sonuç o program için geçmez.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Başlatma genellemesi, sonuçlanmanın mantık adı ve eklemeli sıralamanın eksik değişmezi düzeldi; Bloch, Cornell, CMPE160 ve Furia kaynakları açıldı. İki bozuk ikili aramanın sonuçları, değişmezin korunması ve üs alma tablosu yeniden hesaplandı.
+
+### BOUN 20 · bol-ve-yonet-kazanc-nereden-gelir
+
+- Fikir: Boyu n/b olan a parça doğrudan yöntemin işinin a/b^k'ini ister; bölmek ancak bu oran 1'in altına indiğinde ve birleştirme farkı yemediğinde kazandırır.
+- Geçersiz kılan: Aynı alt problem ağaçta tekrar tekrar çıkıyorsa, birleştirme bütünü baştan çözmek kadar pahalıysa ya da girdi sabit çağrı yükünün altında kalacak kadar küçükse bölmek kazandırmaz.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Kazancın nedeni a/b^k oranıyla kuruldu; n ≤ 15 karşılaştırma iddiası, Strassen 32 eşiği ve teğet gerekçesi düzeltildi. Karşılaştırma, çağrı ve işlem sayıları yeniden hesaplandı; libstdc++, CPython, arXiv 1409.3600 ve 1605.01078 açıldı. Şekil 2 yeniden çizildi.
+
+### BOUN 21 · acgozlu-algoritmalar-ne-zaman-ve-neden-calisir
+
+- Fikir: Açgözlü bir kural, ilk seçimi bir optimal çözüme kayıpsız sokulabildiğinde ve geriye aynı türden daha küçük bir problem kaldığında doğrudur; bu, kuralın ya da problemin tek başına değil ikisinin birbirine uymasının özelliğidir.
+- Geçersiz kılan: Kuralın seçimi optimal çözümden birden çok ya da daha değerli bir öğeyi çıkarıyorsa (farklı ağırlıklar, bölünemeyen eşyalar, 1-3-4 paraları) değiş tokuş kayıplı olur ve kural yanılır.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Huffman ispatındaki yanlış kardeşlik adımı, 'doğruluk problemin yapısındadır' dersi ve ters bölünebilirlik cümlesi düzeldi; optimal altyapı adımı tamamlandı. En az çakışan kuralı 8 isteğe kadar bütün aralık düzenlerinde yeniden tarandı; Borodin ders notu, Cornell notu, algs4 ve bölüm sayfası açıldı.
+
+### BOUN 22 · dinamik-programlama-alt-problemi-bulmak
+
+- Fikir: Dinamik programlamada asıl iş, cevabı bilinse problemi küçültecek az cevaplı bir soru ve kalanı hep aynı aileden bırakan bir sıra bulmaktır; ondan sonra her alt problemi bir kez çözüp saklamak bütün seçenekleri denemeyi tablo boyuna indirir.
+- Geçersiz kılan: Parçanın en iyisi bütünün en iyisine yaramıyorsa bağıntı yanlıştır; farklı alt problem sayısı üstelse ya da hiçbir alt problem tekrar etmiyorsa saklamak kazandırmaz.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Radix ve “geriye DP kalır” iddiaları düzeltildi, aralık bağıntısı bitiş sırasıyla gerekçelendirildi. Kleinberg–Tardos slaytı ile 6.046J 2005 Ders 15 açıldı; 27 çağrı, sırasız listede 25, LCS, sırt çantası, altküme toplamı ve karede en uzun yol yeniden hesaplandı.
+
+### BOUN 23 · graf-algoritmalari-mst-ve-en-kisa-yollar
+
+- Fikir: En ucuz adayı hemen kesinleştirmek kapsayan ağaçta kesit sayesinde her zaman, kaynaktan en kısa yollarda ise yalnız kalan kenarlar negatif olamadığında güvenlidir.
+- Geçersiz kılan: Negatif kenar Dijkstra'nın güvencesini kaldırır; kaynaktan ulaşılan negatif çevrimde (yönsüz grafta tek negatif kenar da öyledir) çevrime uğrayarak varılan düğümler için en kısa yol sorusu iyi tanımlı değildir.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Üçgen eşitsizliğinin sezgisi, Dijkstra'nın negatif kenardaki davranışı, BFS'in ağırlık koşulu ve yönsüz grafta negatif kenar düzeltildi. algs4 4.3–4.4, 6.006 ders 11–13 ve CLRS çözüm kitapçığı açıldı. Prim, Kruskal, Dijkstra izleri, üç Dijkstra sürümü ve Bellman-Ford tabloları yeniden hesaplandı; yazıdaki kod çalıştırıldı.
+
+### BOUN 24 · alt-sinirlar-olasiliksal-ve-paralel-algoritmalar
+
+- Fikir: Daha hızlısının olmadığı ancak izin verilen hamleler sabitlenince söylenebilir: karşılaştırmayla sıralama lg(n!) sorunun altına inemez, yazı tura bu tabanı indirmez ama hep kötü olan girdiyi ortadan kaldırır, işlemci eklemek de hızlanmayı iş/açıklık oranının üstüne çıkaramaz.
+- Geçersiz kılan: Anahtar küçük aralıkta bir tam sayıysa ve indis olarak kullanılabiliyorsa karşılaştırma tabanı kalkar; rastgele eksenin her girdi sözü de eşit öğeler tek yana yığılıyorsa tutmaz.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Bir milyon öğede paralel hızlı sıralama tavanı 20 yerine yaklaşık 6; rastgele eksenin her girdi sözüne eşit öğe koşulu kondu. Sekiz kart sayımları ve eşit öğe deneyi yeniden koşuldu; MIT ders sayfalarının bağlantıları açıldı, içerikleri için denetçinin alıntılarına dayanıldı.
+
+### BOUN 25 · np-tamlik-hesaplamanin-sinirlari
+
+- Fikir: Bir problemin zor olduğu, zor olduğu bilinen bir problemi cevabı bozmadan ve polinom zamanda ona çevirerek gösterilir; iddianın tamamı çevirinin yönüne dayanır.
+- Geçersiz kılan: P = NP ise sonuç düşer; P ≠ NP olsa bile girdi kısıtlanınca (iki literalli clause'lar, küçük sayılar) ya da kesin cevaptan vazgeçilince geçmez.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Aday sayısı, sözde polinom ve negatif çevrim sezgileri düzeltildi; 3SAT ≤p bağımsız küme ile 2-SAT ispatı eklendi. Cook'un Clay metni ve 6.046 L16 açıldı, bileşen örneği ile 2-SAT ve tablo hesapları çalıştırıldı. Metin yaklaşık %27 uzadı; üç kutu kalktı, uzama eksik ispat, tanım ve gerekçelerden geliyor.
+
+### BOUN 26 · isletim-sistemi-nedir-cekirdek-sistem-cagrisi-evrim
+
+- Fikir: İşletim sistemi programı doğrudan koştururken makineyi elinde tutar, çünkü donanım yetkiyi yalnız çekirdeğin önceden bildirdiği adreste yükseltir ve zamanlayıcı kesmesi programı istemese de o adrese düşürür.
+- Geçersiz kılan: Program zamanlayıcıyı durdurabiliyor, kesmeleri kapatabiliyor ya da tuzak tablosunu değiştirebiliyorsa veya çekirdek argümanı denetlemiyorsa güvence çöker; yorumlanan ya da önceden doğrulanan kodda kip gerekmeyebilir.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Yazmaçları kimin sakladığı, kipin gerekçesi, çoklu programlamanın nedeni ve ek yük genellemesi düzeldi; xv6, OSTEP 2/4/6, Brinch Hansen, CTSS, Linux kaynakları ve ders izlencesi açıldı. Ek yük, 11 ms, 386 ve 34 yeniden hesaplandı ya da sayıldı.
+
+### BOUN 27 · surecler-ve-is-parcaciklari
+
+- Fikir: Çalışan program yalnız yazmaçları saklanarak durdurulup sürdürülebilir, çünkü belleği yalnız ona aittir; iş parçacıkları belleği paylaşınca geri konan yazmaç eskimiş bir değer taşıyabilir.
+- Geçersiz kılan: Bellek akışa özel değilse geçmez: ortak ve en az biri yazan veride yazmaçları geri koymak yetmez, iki işlemcide kesme bile gerekmez.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Yazmaçları kimin kaydettiği, tek komutun bölünmezliği ve geçiş maliyeti düzeldi. xv6 kitabı ve kodu, lmbench, Li-Ding-Shen, pthreads(7), PostgreSQL ve x86 ADD sayfası açıldı; çevrim, ek yük ve son değer hesapları yeniden yapıldı.
+
+### BOUN 28 · cpu-zamanlama-olcutler-kurallar-ve-geri-besleme
+
+- Fikir: İşlemciyi kime vereceğin, neyi küçültmek istediğini söylemeden seçilemez: ortalama dönüş için kısa iş öne alınır, ilk cevap için dilimlerle dönülür, süre bilinmiyorsa kararı işin o ana kadar harcadığı işlemci zamanı verir.
+- Geçersiz kılan: Süreler bilinmiyorsa, ölçüt ortalama dönüş değilse, kesmenin bedeli kazancını yiyorsa ya da kısa iş uzunla aynı kuyruğa iniyorsa kısayı öne alan kural en iyi olmaktan çıkar.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Round-robin yargısı, sıralı liste maliyeti, MLFQ yamalarının sırası ve açgözlü teoremin gerekçesi düzeltildi; iki ispat eklendi, Şekil 2'nin sağı yeniden çizildi. OSTEP 6–9, Silberschatz slaytları, Linux 6.5 kaynağı ve EEVDF belgesi açıldı; bütün yeni ortalamalar benzetimle hesaplandı.
+
+### BOUN 29 · senkronizasyon-kilit-semafor-ve-monitor
+
+- Fikir: Bakmakla davranmak arasında boşluk varsa bakılan değer eskir; kilit, uyuyan kilit, semafor ve koşul değişkeni bu iki adımı tek bölünmez adımda birleştirerek doğru çalışır.
+- Geçersiz kılan: Veriye kilidi almadan ulaşan tek bir yol varsa ya da içeri giren kilidi bırakmıyorsa söz düşer; bölünmezlik ayrıca bekleyenin bir gün gireceğini tek başına sağlamaz.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Tek bayrağın kusuru, okuma ve yazmanın kusuru gibi anlatılıyordu; Peterson eklendi ve OSTEP 28 ile EWD 123'ten doğrulandı. Durum taraması yeniden yapıldı (57/1, 23/0, N − 1 geçilme); Peterson'ın satırları yer değiştirince bozulduğu ayrıca tarandı (48 durum, 2 ihlal).
+
+### BOUN 30 · klasik-eszamanlilik-problemleri-cozumu-savunmak
+
+- Fikir: Eşzamanlı bir çözümü savunmak iki ayrı söz vermektir: kötü duruma hiç girilmediği her adımın koruduğu bir değişmezle, bekleyenin ilerlediği adil çizelgeleme altında azalan bir ölçüyle gösterilir ve biri ötekinin yerini tutmaz.
+- Geçersiz kılan: Çizelgeleyici hazır bir iş parçacığını hiç çalıştırmıyor ya da semafor ve koşul değişkeni hep aynı bekleyeni atlıyorsa ilerleme sözü verilemez; durum taraması da yalnız taradığı boy için ispattır.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Filozoflarda ters sıranın gerekçesi, açlığın hangi çözüme ait olduğu ve 'kilit tutarak bekleme' kuralı düzeltildi; Owicki-Lamport, Alpern-Schneider, Downey ve EWD 310 ham metninden doğrulandı. Semafor, okuyucu-yazar (turnikeli dahil) ve filozof taramaları yeniden yazıldı; 14 durum 12 oldu. İki şekil yeniden çizildi.
+
+### BOUN 31 · kilitlenme-kosullar-ve-stratejiler
+
+- Fikir: Kilitlenme kapalı bir bekleme halkasıdır; kilitler hep aynı sırayla alınırsa zincirdeki numara sürekli büyüdüğü için halka kapanamaz, sıra konamıyorsa bedel bekletme ya da sonradan geri almadır.
+- Geçersiz kılan: Beklenen şey kilit değil o kilide bağlı bir işaretse ya da tek bir kod yolu sırayı bozarsa kilit sırası korumaz; kaynağın birden çok örneği varsa halka kilitlenme kanıtı değildir; üst sınırlar bilinmiyorsa bankacı kullanılamaz.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Gecikmenin yeri, kilitlenmenin kapsamı ve güvenlik/canlılık ayrımı düzeldi. OSTEP, EWD 123, Lu ve ark., Alpern-Schneider, PostgreSQL, MySQL ve Silberschatz slaytları açıldı. 19/16 durum taraması, bankacının dört durumu, iki türlü tablo ve tespit sırası yeniden hesaplandı.
+
+### BOUN 32 · bellek-yonetimi-adres-cevirisi-ve-sayfalama
+
+- Fikir: Her sürecin kendi belleği varmış sanısının yer ve zaman bedelini, belleğin hangi boyda parçalarla yerleştirildiği belirler: eşit küçük parçalar her boş yere uyar, karşılığında yerlerini yazan tablo büyür ve her erişime okuma ekler.
+- Geçersiz kılan: Kullanılan sayfalar adres uzayına serpilmişse çok düzeyli tablo, program kısa sürede TLB'nin tuttuğundan çok sayfaya dokunuyorsa TLB kazandırmaz.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Dış parçalanmanın nedeni, sınır eşitliği, bölge başına iç parçalanma ve TLB'siz üç düzeyin dört erişim ettiği düzeldi. Arm A76, RISC-V belirtimi ve xv6 5. sürüm açıldı; matris taraması 64 ve 1280 girdiyle benzetildi. Şekil 1 yeniden çizildi.
+
+### BOUN 33 · sanal-bellek-talep-sayfalama-ve-degistirme
+
+- Fikir: Fiziksel bellek sayfaların önbelleğidir; ıska çok pahalı olduğu için iş, yakında istenmeyecek sayfayı atmaya kalır ve bu, sayfaya son zamanda dokunulup dokunulmadığına bakarak ucuza kestirilir.
+- Geçersiz kılan: Aynı dönemde dokunulan sayfalar belleğe sığmıyorsa hiçbir ilke yetmez; geçmiş yanıltıcıysa (49 çerçevede 50 sayfalık döngü) LRU sıfır isabete iner.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Dayanılabilir ıska eşiği, sayfa hatasının tanımı ve saatin FIFO'ya inme nedeni düzeltildi. OSTEP 18, Corbató 1969, Denning 1968, ders kitabı slaytları ve Linux belgesi açıldı; bütün isabet oranları, 5 ve 6 süreçli çırpınma örneği ve bir milyon damganın taranması (Node.js'te düz döngü, koşudan koşuya 1–6 ms; metinde 'birkaç milisaniye') yeniden hesaplandı.
+
+### BOUN 34 · dosya-sistemleri-ve-giris-cikis
+
+- Fikir: Dosya sistemi, bir adı ve dosya içindeki konumu disk bloğuna çeviren kalıcı kayıtlardır; bu kayıtların biçimini ve yerini, yerine gitmenin okumaktan çok daha uzun sürdüğü bir aygıtta kaç gidiş gerektiği ve her gidişte ne kadar veri alındığı belirler.
+- Geçersiz kılan: Kolu ve dönen plakası olmayan SSD'de blokları yan yana koymanın değeri büyük ölçüde düşer; 25 erişim de yalnız blokların çağrılar arasında unutulduğu, dizinlerin tek bloğa sığdığı sayımda geçer.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Ayırma yöntemleri tek varsayımla yeniden sayıldı, FAT, FFS ve fsync iddiaları düzeltildi, disk hesabına SSD sınırı ve parça boyu kondu. OSTEP 37, 40, 41, 42, 44, FFS 1984, Meyer 2011, ext4 belgesi, fsync ve mount sayfaları ile 990 PRO veri sayfası açıldı; bütün disk süreleri ve dolaylı blok tavanları yeniden hesaplandı.
+
+### BOUN 35 · koruma-guvenlik-ve-linux-somutlamasi
+
+- Fikir: Kimin neye dokunabileceği tek bir tablodur; sistemleri ayıran tablonun hangi kenarını sakladıklarıdır ve Linux açılışta dosyanın yanındaki dokuz bite, sonra yalnız çekirdekteki açılış kaydına bakarak ikisini birden kullanır.
+- Geçersiz kılan: İzin değişikliği açık dosyalarda da hemen geçerli olmalıysa (NFS, SELinux başka davranır), sahip dışında ikiden çok hak kümesi gerekiyorsa ya da kimlik çalınmışsa bu düzen yetmez.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: open() kararının üçlü seçimi, açılış kaydının kipi, tuzun sınırı ve dokuz bitin yanlış örneği düzeldi. Saltzer ve Schroeder, OSTEP 36, Android ile chmod, unix ve capabilities kılavuz sayfaları açıldı; yarış, tuz, 128 bit ve matris hesapları yeniden yapıldı. Şekil 2 yeniden çizildi.
+
+### BOUN 36 · olasilik-ve-istatistik-mulakat-icin-cekirdek
+
+- Fikir: Bir olasılık ya da ortalama ancak hangi bilgiyle ve hangi dağılım altında hesaplandığıyla anlam taşır; ortalamayı parçaları bağımsızlık aramadan toplayarak bulursun, sonucun ona ne kadar yakın düşeceğini ise varyans ya da bağımsızlık gibi ek bir bilgi söyler.
+- Geçersiz kılan: Varsayılan dağılım tutmazsa beklenti yanlıştır; dağılım doğru ama katkılar birbirine bağlıysa beklenti doğru kalır, ona yakın çıkma güveni kaybolur.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Taban oranı, rastgele seçimin koşulu ve yoğunlaşma iddiaları düzeldi; doğrusallığın ispatı ve dağılım tanımı eklendi. MIT 6.042J, 18.05 ve bölümün sınav sayfası açıldı; seçim benzetimi, Bayes ve binom hesapları yeniden yapıldı.
+
+### BOUN 37 · bilgisayar-organizasyonu-osnin-altindaki-makine
+
+- Fikir: Aynı sayıda işlem yapan iki program çok farklı sürebilir, çünkü bir erişimin fiyatını verinin o anda durduğu kat belirler; bu da verinin boyundan ve gezilme sırasından hesaplanabilir.
+- Geçersiz kılan: Veri en yakın önbelleğe sığıyorsa gezme sırası fark etmez; girdi kesişim boyunu çok aşınca da sonucu büyüme hızı belirler.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: İsabet oranları iki döngüden türetildi ve iki katlı önbellek benzetimiyle denetlendi; çakışma ıskası, bağlam anahtarı ve disk/SSD iddiaları düzeltildi. Drepper, Ousterhout, Li, OSTEP 44 ve MIT 6.004 notları açıldı. İki şekil düzeltildi. Metin %22 uzadı: ek, iki döngü hesabı ve üç çözümlü problem.
+
+### BOUN 38 · c-ve-bellek-sistem-programlama-penceresi
+
+- Fikir: C'de işaretçi yalnızca bir adrestir; yazılabilirliğini sayfanın izni, izlemenin bedelini verinin dizilişi, geçerlilik süresini yeri ayıran belirler ve fork kopyayı aynı izin bitiyle erteler.
+- Geçersiz kılan: Sayfa iznini denetleyen donanım yoksa ne yanlış yazma ne ilk yazma yakalanır; donanım varken de fork'tan sonra sayfaların çoğuna yazılırsa kopya yalnız gecikmiş olur.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Yığının tek sayfa olduğu, bağlı listeyi işaretçinin yavaşlattığı ve exec'in kodun üzerine yazdığı düzeltildi; Şekil 1 yeniden çizildi. xv6 kitabı, man sayfaları, Drepper, glibc, Linux kaynağı ve Redis açıldı; C örnekleri yeniden çalıştırıldı. Metin yaklaşık %32 uzadı: ekler fork programı, yönlendirme kodu, ömür tablosu, kopyalama adımları ve iki çözümlü soru.
+
+### BOUN 39 · veritabanlari-iliskisel-model-indeks-ve-transaction
+
+- Fikir: Veritabanında sorguyu yazan ne istediğini, transaction'ı yazan hangi adımların birlikte olacağını söyler, gerisini sistem üstlenir; indeks ancak aranan pay küçükse kazandırır, eşzamanlı sonuç da ancak bir sıraya denkse doğrudur.
+- Geçersiz kılan: Tablo bellekteyse, satırlar indeks sırasında duruyorsa ya da istenen her şey indeksteyse blok eşiği kalkar ya da kayar; kuralı tek başına bozan transaction'ı sıralanabilirlik kurtarmaz.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: İndeks eşiğinin nedeni ve koşulları, toptancı örneğinin alt ve üst sınırı, günlüğün maliyet gerekçesi düzeltildi. PostgreSQL 19 belgeleri ve Berenson 1995 ham metinden açıldı; eşik, ayrı blok ve sıralama hesapları yeniden yapıldı.
+
+### BOUN 40 · sozlu-anlatim-provasi-tahta-takip-sorusu-arastirma-yonu
+
+- Fikir: Teknik bir iddia, hangi koşulda ve neden doğru olduğu ve koşul kalkınca ne olduğu yazıldığında tamdır; koşulsuz cümle yanlış olduğu durumu da kapsar.
+- Geçersiz kılan: Soru ispat, adım adım izleme ya da kod istiyorsa veya iddia koşulsuz bir teoremse dört parça cevabın biçimini vermez.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Yazı sözlü görüşmeden yazılı cevaba çevrildi; başlık 'Bir Cevap Ne Zaman Tamdır?' oldu (eskisi kalkan tahta ve araştırma yönü bölümlerini adlandırıyordu). İki program sayfası açıldı, arama ağacı ve iki konum kodu yeniden çalıştırıldı.
+
+### BOUN 41 · kapanis-zayif-nokta-haritasi-ve-son-hafta-plani
+
+- Fikir: Bir konuyu bildiğini okurken gelen tanıdıklık değil, araya gün girdikten sonra metne bakmadan yazabildiğin cevap gösterir; kalan süre de bu yoklamada takıldığın sınav başlıklarına göre bölünür.
+- Geçersiz kılan: Sınav dakikalar sonraysa yeniden okumak öndedir; hiç öğrenilmemiş konuda önce öğrenmek gerekir; deneyler kısa metin ve olgularla yapıldığı için ispat ve kod yazmaya aynı ölçüde aktarıldığı gösterilmedi.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Harita sınavın yedi başlığına göre yeniden kuruldu, iki şekil yeniden çizildi; takvimdeki 8. gün 7'ye, heap'in çıkarma sayıları 38/40/80'e düzeldi. Roediger–Karpicke 2006 ve 2008, Cepeda 2008, Dunlosky 2013 ham metinleri ile sınav sayfası açıldı.
+
 ### GS 1 · owasp-top-10-2025-i-okumak
 
 - Fikir: Sıfır bulgu yalnız o taramada aranan zayıflıklar ve aranma koşulu hakkında konuşur; ürün iddiası, sürümlü ASVS gereksinimlerinden hangilerinin hangi kapsamda kanıtlandığı ve hangilerinin açıkta kaldığı birlikte yazılınca kurulur.
@@ -1585,6 +1817,35 @@ terimin daha önceki bir özette bulunduğunu denetler.
 - 10: dizi, bağlı liste, amortize maliyet, yığın, kuyruk
 - 11: ikili arama ağacı, yükseklik
 - 12: denge, dönüş, b-ağacı
+- 13: heap, öncelik kuyruğu
+- 14: hash tablosu, çakışma
+- 15: birleştirmeli sıralama, hızlı sıralama, kararlılık, eksen, radix sıralaması
+- 16: genişlik öncelikli arama, derinlik öncelikli arama, yönlü döngüsüz graf, komşuluk listesi, komşuluk matrisi
+- 17: alt sınır, sıkı sınır
+- 18: yineleme bağıntısı, master teoremi, özyineleme ağacı
+- 19: döngü değişmezi, kısmi doğruluk, sonlanma, azalan ölçü
+- 20: böl ve yönet, karatsuba yöntemi, medyan
+- 21: açgözlü algoritma, değişim argümanı
+- 22: dinamik programlama, alt problem
+- 23: minimum kapsayan ağaç, gevşetme
+- 24: karar ağacı, karşılaştırma modeli, rastgeleleştirilmiş algoritma, beklenen süre, iş ve açıklık
+- 25: np, indirgeme, np-tam, durma problemi, sağlanabilirlik
+- 26: çekirdek, kullanıcı kipi, sistem çağrısı, zamanlayıcı kesmesi
+- 27: süreç, adres uzayı, bağlam anahtarı, iş parçacığı, yarış koşulu
+- 28: dönüş süresi, tepki süresi, ilk gelen önce, en kısa iş önce, önkesme, açlık, round-robin, zaman dilimi, geri besleme kuyruğu
+- 29: kilit, semafor, koşul değişkeni
+- 30: güvenlik özelliği, canlılık özelliği
+- 31: kilitlenme, kilit sırası, bankacı algoritması
+- 32: sayfalama, sayfa tablosu, tlb, iç parçalanma, dış parçalanma
+- 33: sanal bellek, sayfa hatası, fifo, lru, saat algoritması, çırpınma
+- 34: inode, dizin
+- 35: erişim denetim listesi, yetenek
+- 36: dağılım, koşullu olasılık, beklenen değer, varyans
+- 37: önbellek, yerellik, önbellek satırı, ortalama erişim süresi
+- 38: sarkan işaretçi, yazarken kopyalama
+- 39: indeks, transaction, sıralanabilirlik
+- 40: bozulma noktası
+- 41: kendini yoklama, aralıklı tekrar
 
 **GS**
 

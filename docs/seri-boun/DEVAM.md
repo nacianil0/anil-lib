@@ -1,18 +1,10 @@
-# BOUN serisi: kaldığı yerden devam kaydı
+# BOUN serisi: devam kaydı
 
-Bu dosya, seriyi hiç bilmeyen yeni bir sohbetin "Mülakat Aynası: Boğaziçi CmpE" serisinin elden
-geçirilmesini doğru adımdan sürdürmesi için yazıldı. İş 2026-12-23'te, ilk iki yazıdan sonra site
-sahibinin kararıyla ertelendi; yarım kalmış yazı yok. Kullanıcı “BOUN serisine devam et” dediğinde bu
-dosyayı baştan sona oku, sonra **[İlk adım](#ilk-adım)** bölümünden başla. Kayıt kendiliğinden ya da
-zamanlanmış olarak çalıştırılmaz.
-
-## Amaç
-
-Yayındaki 41 yazıyı eski modeller yazdı. Her yazı baştan sona elden geçirilir ve ona özgün bir
-**öğretici özet** yazılır. Okur iki metinden birini ya da ikisini okur: özet tek başına fikri, nedenini,
-kullanımını ve sınırını verir; tam metin ayrıntıyı. Fark okurken hissedilmeli: "akıcı görünüp
-açıklamayan" yerler kapanır, hesap yeniden yapılır, kuşkulu iddianın kaynağı ham metinden açılır, iyi
-çalışan bölüm fark olsun diye değiştirilmez. Yeni yazı, sıra, slug, adres ve erişim değişikliği yoktur.
+2026-12-23'te başlayan elden geçirme 2026-12-24'te bitti: "Mülakat Aynası: Boğaziçi CmpE" serisinin 41
+yazısının tam metni düzeltildi, hepsine öğretici özet yazıldı ve hepsi bağımsız okur ile denetçiden geçti.
+Elden geçirilecek yazı kalmadı. Kullanıcı “BOUN serisine devam et” derse bunu söyle ve ne istediğini sor:
+yeni yazı mı, bir yazının düzeltilmesi mi, yoksa değişen sınav bilgisinin işlenmesi mi? Kayıt kendiliğinden ya
+da zamanlanmış olarak çalıştırılmaz.
 
 ## Kalite ölçütleri
 
@@ -37,12 +29,9 @@ canlı site kontrol edilmiş.
 
 ## Yazı yazı durum
 
-Tabloyu `python -X utf8 tools/series/ozet-akisi/devam.py boun --write` yeniler (`al.py` kendiliğinden
-çağırır). "Bulgu", haritada bekleyen kusur sayısıdır.
-
 <!-- durum:bas -->
 
-41 yazı: 12 bitti, 0 yarım, 29 başlanmadı. Sıradaki: 13, “Heap ve Öncelik Kuyruğu”.
+41 yazı: 41 bitti, 0 yarım, 0 başlanmadı. Seri bitti.
 
 | # | Yazı | Durum | Bulgu (yüksek/orta/düşük) | Özetinde açacağı terimler |
 |---|---|---|---|---|
@@ -58,96 +47,74 @@ Tabloyu `python -X utf8 tools/series/ozet-akisi/devam.py boun --write` yeniler (
 | 10 | Diziler, Bağlı Listeler, Yığın ve Kuyruk | bitti | kapandı | yığın, kuyruk, bağlı liste, amortize maliyet |
 | 11 | Ağaçlar ve İkili Arama Ağaçları | bitti | kapandı | ikili arama ağacı, yükseklik |
 | 12 | Dengeli Arama: AVL'den B-Ağacına | bitti | kapandı | denge, b-ağacı |
-| 13 | Heap ve Öncelik Kuyruğu | başlanmadı | 4/19/18 | heap, öncelik kuyruğu |
-| 14 | Hashing: Sabit Zamanın Bedeli | başlanmadı | 4/23/11 | hash tablosu, çakışma |
-| 15 | Sıralama Algoritmaları: Karşılaştırmalı ve Ötesi | başlanmadı | 5/20/13 | birleştirmeli sıralama, hızlı sıralama |
-| 16 | Graf Temsilleri, BFS ve DFS | başlanmadı | 4/20/22 | genişlik öncelikli arama, derinlik öncelikli arama, yönlü döngüsüz graf |
-| 17 | Asimptotik Analiz: Tanımlar ve İspatlı Karşılaştırma | başlanmadı | 4/15/28 | alt sınır, sıkı sınır |
-| 18 | Yinelemeler ve Master Teoremi | başlanmadı | 4/17/18 | yineleme bağıntısı, master teoremi |
-| 19 | Doğruluk: Döngü Değişmezleriyle İspat | başlanmadı | 4/26/15 | döngü değişmezi |
-| 20 | Böl ve Yönet: Kazanç Nereden Gelir? | başlanmadı | 5/21/17 | böl ve yönet |
-| 21 | Açgözlü Algoritmalar: Ne Zaman ve Neden Çalışır? | başlanmadı | 2/17/24 | açgözlü algoritma, değişim argümanı |
-| 22 | Dinamik Programlama: Alt Problemi Bulmak | başlanmadı | 5/15/23 | dinamik programlama, alt problem |
-| 23 | Graf Algoritmaları: MST ve En Kısa Yollar | başlanmadı | 6/25/18 | minimum kapsayan ağaç, gevşetme |
-| 24 | Alt Sınırlar, Olasılıksal ve Paralel Algoritmalar | başlanmadı | 6/22/16 | rastgeleleştirilmiş algoritma, iş ve açıklık |
-| 25 | NP-Tamlık: Hesaplamanın Sınırları | başlanmadı | 6/34/17 | np, indirgeme, np-tam |
-| 26 | İşletim Sistemi Nedir? Çekirdek, Sistem Çağrısı, Evrim | başlanmadı | 6/27/17 | çekirdek, kullanıcı kipi, sistem çağrısı |
-| 27 | Süreçler ve İş Parçacıkları | başlanmadı | 5/22/25 | süreç, iş parçacığı, bağlam anahtarı, adres uzayı, yarış koşulu |
-| 28 | CPU Zamanlama: Ölçütler, Kurallar ve Geri Besleme | başlanmadı | 6/18/24 | round-robin, en kısa iş önce |
-| 29 | Senkronizasyon: Kilit, Semafor ve Monitör | başlanmadı | 5/27/22 | kilit, semafor, koşul değişkeni |
-| 30 | Klasik Eşzamanlılık Problemleri: Çözümü Savunmak | başlanmadı | 9/20/22 | güvenlik özelliği, canlılık özelliği |
-| 31 | Kilitlenme: Koşullar ve Stratejiler | başlanmadı | 6/32/22 | kilitlenme, kilit sırası |
-| 32 | Bellek Yönetimi: Adres Çevirisi ve Sayfalama | başlanmadı | 4/19/25 | sayfalama, sayfa tablosu, tlb |
-| 33 | Sanal Bellek: Talep Sayfalama ve Değiştirme | başlanmadı | 4/22/22 | sayfa hatası, lru |
-| 34 | Dosya Sistemleri ve Giriş/Çıkış | başlanmadı | 8/13/16 | inode, dizin |
-| 35 | Koruma, Güvenlik ve Linux Somutlaması | başlanmadı | 7/27/17 | erişim denetim listesi, yetenek |
-| 36 | Olasılık ve İstatistik: Mülakat İçin Çekirdek | başlanmadı | 9/24/10 | koşullu olasılık, dağılım, beklenen değer |
-| 37 | Bilgisayar Organizasyonu: OS'nin Altındaki Makine | başlanmadı | 7/21/22 | önbellek, yerellik |
-| 38 | C ve Bellek: Sistem Programlama Penceresi | başlanmadı | 9/25/21 | sarkan işaretçi, yazarken kopyalama |
-| 39 | Veritabanları: İlişkisel Model, İndeks ve Transaction | başlanmadı | 6/34/17 | indeks, transaction |
-| 40 | Sözlü Anlatım Provası: Tahta, Takip Sorusu, Araştırma Yönü | başlanmadı | 11/21/6 | — |
-| 41 | Kapanış: Zayıf Nokta Haritası ve Son Hafta Planı | başlanmadı | 9/33/15 | — |
+| 13 | Heap ve Öncelik Kuyruğu | bitti | kapandı | heap, öncelik kuyruğu |
+| 14 | Hashing: Sabit Zamanın Bedeli | bitti | kapandı | hash tablosu, çakışma |
+| 15 | Sıralama Algoritmaları: Karşılaştırmalı ve Ötesi | bitti | kapandı | birleştirmeli sıralama, hızlı sıralama |
+| 16 | Graf Temsilleri, BFS ve DFS | bitti | kapandı | genişlik öncelikli arama, derinlik öncelikli arama, yönlü döngüsüz graf |
+| 17 | Asimptotik Analiz: Tanımlar ve İspatlı Karşılaştırma | bitti | kapandı | alt sınır, sıkı sınır |
+| 18 | Yinelemeler ve Master Teoremi | bitti | kapandı | yineleme bağıntısı, master teoremi |
+| 19 | Doğruluk: Döngü Değişmezleriyle İspat | bitti | kapandı | döngü değişmezi |
+| 20 | Böl ve Yönet: Kazanç Nereden Gelir? | bitti | kapandı | böl ve yönet |
+| 21 | Açgözlü Algoritmalar: Ne Zaman ve Neden Çalışır? | bitti | kapandı | açgözlü algoritma, değişim argümanı |
+| 22 | Dinamik Programlama: Alt Problemi Bulmak | bitti | kapandı | dinamik programlama, alt problem |
+| 23 | Graf Algoritmaları: MST ve En Kısa Yollar | bitti | kapandı | minimum kapsayan ağaç, gevşetme |
+| 24 | Alt Sınırlar, Olasılıksal ve Paralel Algoritmalar | bitti | kapandı | rastgeleleştirilmiş algoritma, iş ve açıklık |
+| 25 | NP-Tamlık: Hesaplamanın Sınırları | bitti | kapandı | np, indirgeme, np-tam |
+| 26 | İşletim Sistemi Nedir? Çekirdek, Sistem Çağrısı, Evrim | bitti | kapandı | çekirdek, kullanıcı kipi, sistem çağrısı |
+| 27 | Süreçler ve İş Parçacıkları | bitti | kapandı | süreç, iş parçacığı, bağlam anahtarı, adres uzayı, yarış koşulu |
+| 28 | CPU Zamanlama: Ölçütler, Kurallar ve Geri Besleme | bitti | kapandı | round-robin, en kısa iş önce |
+| 29 | Senkronizasyon: Kilit, Semafor ve Monitör | bitti | kapandı | kilit, semafor, koşul değişkeni |
+| 30 | Klasik Eşzamanlılık Problemleri: Çözümü Savunmak | bitti | kapandı | güvenlik özelliği, canlılık özelliği |
+| 31 | Kilitlenme: Koşullar ve Stratejiler | bitti | kapandı | kilitlenme, kilit sırası |
+| 32 | Bellek Yönetimi: Adres Çevirisi ve Sayfalama | bitti | kapandı | sayfalama, sayfa tablosu, tlb |
+| 33 | Sanal Bellek: Talep Sayfalama ve Değiştirme | bitti | kapandı | sayfa hatası, lru |
+| 34 | Dosya Sistemleri ve Giriş/Çıkış | bitti | kapandı | inode, dizin |
+| 35 | Koruma, Güvenlik ve Linux Somutlaması | bitti | kapandı | erişim denetim listesi, yetenek |
+| 36 | Olasılık ve İstatistik: Sınav İçin Çekirdek | bitti | kapandı | koşullu olasılık, dağılım, beklenen değer |
+| 37 | Bilgisayar Organizasyonu: OS'nin Altındaki Makine | bitti | kapandı | önbellek, yerellik |
+| 38 | C ve Bellek: Sistem Programlama Penceresi | bitti | kapandı | sarkan işaretçi, yazarken kopyalama |
+| 39 | Veritabanları: İlişkisel Model, İndeks ve Transaction | bitti | kapandı | indeks, transaction |
+| 40 | Bir Cevap Ne Zaman Tamdır? İddia, Koşul, Mekanizma, Bozulma Noktası | bitti | kapandı | — |
+| 41 | Kapanış: Zayıf Nokta Haritası ve Son Hafta Planı | bitti | kapandı | — |
 
 <!-- durum:son -->
 
-## İlk adım
+## Bir yazı düzeltilecekse
 
 Bütün komutlar deponun kökünde, Git Bash'te çalışır. Site sahibinin çalıştığı checkout'ta dal değiştirme;
 ayrı bir klonda çalış.
 
-1. **Sınav sayfalarını yeniden aç.** Aşağıdaki [sınav bilgisi](#sınav-bilgisi) 2026-12-23'te doğrulandı.
-   İki adresi aç ve karşılaştır. Değiştiyse önce BOUN 1'i, `SOZLESME.md` §4'ü ve bu dosyayı düzelt.
+1. **Sınav sayfalarını aç**, aşağıdaki [sınav bilgisi](#sınav-bilgisi) ile karşılaştır. Değiştiyse önce BOUN 1'i,
+   `SOZLESME.md` §4'ü ve bu dosyayı düzelt.
 2. **Klonu ve yazım kopyasını kur.**
    ```bash
-   git fetch origin && git switch -c feature/boun-ozet origin/main
+   git fetch origin && git switch -c feature/boun-duzeltme origin/main
    corepack pnpm install --frozen-lockfile
    node tools/series/ozet-akisi/kopya.cjs
    ```
-3. **İlk grubu yazdır:** BOUN 3–12.
-   ```bash
-   node tools/series/ozet-akisi/uret.cjs boun-1 "BOUN 3-12" boun:3-12
-   ```
-   Basılan yolu Workflow aracına `scriptPath` olarak ver. Bu işte Workflow kullanmayı site sahibi istedi.
-   Betik her yazı için bir yazar, yalnız özeti gören bir okur, tam metinle karşılaştıran bir denetçi ve bir
-   düzeltici çalıştırır, en çok üç tur döner. Girdisi hazırdır: haritayı ya da kaynakları yeniden çıkartma.
-4. **Onaylananları al, kapılardan geçir.**
-   ```bash
-   python -X utf8 tools/series/ozet-akisi/al.py boun:3-12
-   bash tools/series/ozet-akisi/kapi.sh
-   PUBLIC_LAUNCH=1 corepack pnpm build && corepack pnpm test:e2e
-   ```
-   Denetçi ile yalnız özeti gören okur kararlarını çalışma klasöründeki `yazim/boun-NNN-denetim.json`
-   dosyasına yazar. `al.py` onayı olmayan yazıyı nedeniyle söyleyip atlar, ötekileri alır. Atlanan yazının
-   bulgularını oku, düzelt ya da yazıyı tek başına yeniden koş. Bir yazıyı aldıktan sonra depoda düzelttiysen
-   `al.py` onu ezmez: düzeltmeyi yazım kopyasına taşı, yeniden denetlet, sonra yalnız onu `--uzerine-yaz`
-   ile al.
-5. **Özetleri sırayla kendin oku** (1–12), 3, 4 ve 7. ölçütlere bak. Kusur kalıpsa önce `rehber.md`'yi
-   düzelt, sonra sonraki grubu başlat.
-6. **Yayımla.** `main`'e gönderme izni 2026-12-23'teki sohbete aitti; yeni sohbet ilk göndermeden önce bir kez
-   sorar. `main`'e giden her commit canlı siteyi günceller. Gönderdikten sonra
-   `node tools/series/ozet-akisi/canli-kontrol.mjs <canlı adres> <commit>`; bozulursa `git revert`.
-7. Sonraki gruplar: 13–22, 23–32, 33–41. Bitince `kopya.cjs --sil`.
+3. **Yazıyı yazdır ve sınat.** `node tools/series/ozet-akisi/uret.cjs <ad> "<açıklama>" boun:<sıra>`; basılan yolu
+   Workflow aracına `scriptPath` olarak ver. Yazı kapısı karşılaştırmayı `c6948b1` commit'ine göre yapar; o günden
+   sonra yayımlanan bir yazıda `--taban=HEAD` gerekir (`yollar.cjs` ve `yollar.py` içindeki `TABAN` birlikte değişir).
+4. **Al, kapılardan geçir, yayımla.** `al.py boun:<sıra>`, `kapi.sh`, yapı ve tarayıcı testleri; sonra
+   `canli-kontrol.mjs <canlı adres> <commit>`. `main`'e gönderme izni her sohbette yeniden sorulur.
+5. **Ona gönderme yapan yazılara bak.** Yazarlar başka yazılar için not bırakır (`baska_yazi`); alıntılanan
+   cümle hedefte hâlâ duruyorsa düzelt.
 
-Yazı başına ölçülen maliyet yaklaşık 1,6 milyon ağırlıklı tokendı; on yazı 14 ajanla yan yana yürür.
+Yazı başına ölçülen maliyet yaklaşık 1,3–1,6 milyon ağırlıklı tokendı; on yazı 14 ajanla yaklaşık yirmi dakikada bitti.
 
 ## Nerede ne var
 
 | Ne | Nerede |
 |---|---|
-| Harita ve denetim: her yazının fikri, cevapladığı soru, terimleri, bulguları (alıntı, kanıt, öneri), yeniden yapılmış hesapları, kaynağı açılmış iddiaları, ona gönderme yapanlar, iyi çalışan yerleri | `devam/harita/boun-NNN.json` |
-| Kaynak doğrulama sonuçları | aynı dosyada `iddialar` (kaynak adresi, durum, ham metnin söylediği) |
+| Harita ve denetim: her yazının fikri, sorusu, terimleri, eski metindeki bulgular, yeniden yapılmış hesaplar, kaynağı açılmış iddialar | `devam/harita/boun-NNN.json` |
 | Terim defteri: hangi özet hangi terimi açar | `devam/terimler.json` |
-| BOUN 1 ve 2'nin yazar raporları, öteki yazılar için bıraktıkları notlar (`baska_yazi`) | `devam/yazim/` |
 | Haritaların andığı küçük deneyler (10, 16 ve 28. yazılar) | `devam/deney/` |
-| Yazıların fikri, durumu, yazanı | [DURUM.md](../seri-ortak/DURUM.md) |
+| Yazıların fikri, geçmediği yer, düzeltilenler, yazan model | [DURUM.md](../seri-ortak/DURUM.md) |
 | Kaynak defteri, eski bakım turları | [ARASTIRMA.md](ARASTIRMA.md) |
-
-`paket.py` bunların bir yazıya gereken parçasını tek dosyada toplar; başka yazarların notları da pakete
-kendiliğinden girer.
 
 ## Sınav bilgisi
 
-2026-12-23'te resmî sayfalardan doğrulandı. Sayfa metinleri depoya alınmadı.
+2026-12-23'te resmî sayfalardan doğrulandı, 2026-12-24'te yeniden okundu; değişmemişti. Sayfa metinleri depoya alınmadı.
 
 - `https://cmpe.bogazici.edu.tr/graduate/ms-program/` (sayfanın değişiklik tarihi 2026-12-20): yüksek lisansta
   bütün adaylar **yazılı** bilimsel sınava girer. 12 sorudan 6'sı çözülür: bilgisayara ve programlamaya
@@ -164,10 +131,11 @@ kendiliğinden girer.
 
 ## Kararlar ve gerekçeleri
 
-- **BOUN 1'in başlığı değişti** ("Yazılı Bilim Sınavı: Ne Bekleniyor, Bu Seri Nasıl Çalışıyor?"), çünkü
-  eskisi kalkmış bir sınavı anlatıyordu. Slug aynı kaldı: okurun adresi ve kaydı ona bağlı. Aynı nedenle iki
-  başlık da değişti: "Kapı çalınmadan önce" → "Sınav kâğıdını açmadan önce", "On beş dakikanın aritmetiği" →
-  "Üç saatin aritmetiği".
+- **Üç yazının ve iki fazın adı değişti**, çünkü kalkmış bir sınavı anlatıyorlardı; slug'lar ve faz kimlikleri aynı
+  kaldı, okurun adresi ve kaydı onlara bağlı. 1: "Yazılı Bilim Sınavı: Ne Bekleniyor, Bu Seri Nasıl Çalışıyor?"
+  (yazıdaki iki başlık da değişti: "Sınav kâğıdını açmadan önce", "Üç saatin aritmetiği"). 36: "Olasılık ve İstatistik:
+  Sınav İçin Çekirdek". 40: "Bir Cevap Ne Zaman Tamdır? İddia, Koşul, Mekanizma, Bozulma Noktası"; tahta ve araştırma
+  yönü bölümleri de kalktı. Fazlar: "Sınavın Dili: Matematiksel Temel ve İspat", "Destekleyici Temeller ve Sınav Provası".
 - **"## Mülakatta nasıl görünür" başlığı 41 yazıda da kalır**, okurun kayıtlı yeri başlığa bağlı. Altındaki
   metin konuyu açıklama, çözme ve ispatlama becerisi olarak kurulur; sözlü sınav bugünün yüksek lisans
   kuralı gibi anlatılmaz.
@@ -193,17 +161,12 @@ kendiliğinden girer.
 - **Yazım kopyasını klasör olarak silmek:** paylaşılan `node_modules` bağlantısının içine girebilir. `kopya.cjs --sil`
   önce bağlantıyı kaldırır.
 
-## Bilinen kusurlar
+## Bilinen kusurlar ve doğrulanamayanlar
 
-- **BOUN 1'in özeti uzun** (724 kelime). İçeriği sınandı ve doğru; seriye dönünce yarısına indirilip yeniden
-  sınanmalı. BOUN 2'ninki yaklaşık 500 kelime, yerinde.
-- **3–41 arası yazılar eski hâlleriyle yayında.** 6, 10, 25, 36, 39, 40 ve 41 sözlü mülakatı yer yer bugünün
-  kuralı gibi anlatıyor; 40'ın konusu sözlü provası, doktora sözlüsüne ve yazılı cevabı sesli denemeye göre
-  yeniden kurulmalı. Başlık yalnız bugün yanlışsa değişir.
-- **BOUN 10, 13 ve 41** terimlerin İngilizcesini "sınav İngilizce" diye gerekçelendiriyor; dil yayımlanmadı.
-- **Yol haritasındaki iki faz adı** ("Mülakatın Dili: Matematiksel Temel ve İspat", "Destekleyici Temeller ve
-  Mülakat Provası") eski sınavdan kalma. Okurun adresi değişmediği için bekletildi.
-- Haritalar 2026-12-23'teki metne göre çıkarıldı. O günden sonra değişen bir iddia (sürüm, tarih, sayfa)
-  görürsen kaynağına yeniden bak.
-- `erisim-matrisi.svg` koyu temada: mavi zemindeki tek "—" 3,99:1, eşik 4,5:1. Yazıya sıra gelince `--text-muted` yap;
-  445 şeklin kalan küçük yazıları üç temada eşiğin üstünde (24 Aralık 2026 ölçümü).
+- **Serinin adı** ("Mülakat Aynası") eski sınavdan kaldı; ad değişikliği site sahibinin kararı.
+- **Sınavın biçimi yayımlanmadı:** soruların açık uçlu olup olmadığı, puanlama ve sınavın dili bilinmiyor; yazılar
+  bunu varsayım diye söylüyor.
+- **Seride olmayan sınav konuları:** programlamaya giriş (zorunlu üç soru), lineer cebir, sayısal tasarımın büyük
+  kısmı ve sanal makineler (CMPE322 izlencesinde bir hafta).
+- Bölümün izlence sayfaları (`registration.bogazici.edu.tr/ais`) betikle çizildiği için ham metinleri okunamadı;
+  onlara dayanan künyeler 23 Aralık 2026'daki okumadan geliyor.
