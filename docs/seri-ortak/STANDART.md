@@ -199,9 +199,9 @@ node tools/series/sync-series-hashes.cjs --series=<seri>     # hash ve kısa tan
 ```
 
 Özet denetimi beş durumda düşer ve yazıyı adıyla söyler: özet yok; özet başka yazıya ait; iki yazıda
-aynı özet var; özet tam metinden kopyalanmış; tam metin özet onaylandıktan sonra değişmiş. Yayındaki
-yazılarının özeti henüz tamamlanmamış seride (BOUN ve Güven Sınırı) `--eksik-serbest` eklenir: eksik
-özet sayılır ama hata olmaz, öteki dört durum yine düşer. Eşikler
+aynı özet var; özet tam metinden kopyalanmış; tam metin özet onaylandıktan sonra değişmiş. Dört
+seride de bütün özetler tamam olduğundan bu denetim yumuşatılmadan koşar; `--eksik-serbest`, ileride özetsiz
+yazılarla açılacak bir seri için araçta durur. Eşikler
 `tools/series/ozet.cjs` dosyasındadır. İçerik denetimi kutu sayısına, kutu etiketine, "Sırada ne var"
 başlığına, giriş hatırlatmasına ve kelime sayısına bakmaz.
 

@@ -85,8 +85,7 @@ yalnız bu seriye özgü kuralları taşır; ikisi çelişirse ortak standart ge
   kendisi: `node tools/series/entegre-batch.cjs --series=guvenlik` (önce kuru; onaylı özeti olmayan
   yeni yazıyı geri çevirir). Entegrasyondan sonra:
   `node tools/series/check-series-ozet.cjs --series=guvenlik`; bu denetim katalogdaki yazılara
-  baktığı için yeni yazının özetini daha önce tanımaz. Yayındaki eski yazıların özeti bitene kadar
-  ([DEVAM.md](DEVAM.md)) komuta `--eksik-serbest` eklenir. Ardından `corepack pnpm typecheck`,
+  baktığı için yeni yazının özetini daha önce tanımaz. Ardından `corepack pnpm typecheck`,
   `corepack pnpm test` (roadmap bütünlüğü dahil: `src/lib/content/series-guvenlik-roadmap.test.ts`
   tavanı, başlık sabitlerinin roadmap'le eşliğini ve yayımlanmış yazıların sıranın başında
   durduğunu denetler), `corepack pnpm build` ve gerçek render (§6, §7).
