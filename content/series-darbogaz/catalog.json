@@ -213,6 +213,101 @@
       "path": "content/series-darbogaz/articles/verinin-yeri/veriyi-siraladin-dongu-hizlandi.md",
       "relatedArticleIds": [],
       "classificationBatch": 5
+    },
+    {
+      "articleId": "article_6e8187da-ce50-4223-a832-014cbeed66ed",
+      "title": "Sekiz Çekirdek Tek Çekirdekten Nasıl Yavaş Olur?",
+      "slug": "sekiz-cekirdek-tek-cekirdekten-nasil-yavas-olur",
+      "category": "birlikte-calisma",
+      "level": "intermediate",
+      "readingOrder": 12,
+      "summary": "Sekiz iş parçacığı, sekiz ayrı sayaç; `lock` yok, toplam iş aynı. Tek iş parçacığı sekiz milyon artırımı 43 milisaniyede bitiriyor. Sekizi birlikte kaç milisaniyede bitirir, yeni sürüm yayında kalsın mı?",
+      "tags": [
+        "performans",
+        "is-parcacigi",
+        "cok-cekirdek",
+        "dotnet"
+      ],
+      "contentHash": "sha256:955ab8cd4dd41e6f80015789a34c9aab73ef4a842f7295b1bfb48fa6e0ce6c7a",
+      "path": "content/series-darbogaz/articles/birlikte-calisma/sekiz-cekirdek-tek-cekirdekten-nasil-yavas-olur.md",
+      "relatedArticleIds": [],
+      "classificationBatch": 6
+    },
+    {
+      "articleId": "article_028a7a74-55f7-40c6-b0e7-cbcbcf969c7d",
+      "title": "Fatura Numarası: Sunucuyu İkiye Katlamak Neyi Değiştirir?",
+      "slug": "fatura-numarasi-sunucuyu-ikiye-katlamak-neyi-degistirir",
+      "category": "birlikte-calisma",
+      "level": "intermediate",
+      "readingOrder": 13,
+      "summary": "Yük testinde fatura servisinin önündeki kuyruk hiç boşalmıyor, rapor dört uygulama sunucusunu sekize çıkarmayı öneriyor. Satın almayı onaylayacak kişi raporda olmayan iki sayıyı soruyor: saniyede en çok kaç fatura kesilecek, bir fatura ne kadar sürecek?",
+      "tags": [
+        "performans",
+        "kapasite",
+        "transaction",
+        "fatura-numarasi"
+      ],
+      "contentHash": "sha256:d45c313bbd06484795011b975dce984a0afc8aaf0c5054479e96d7d769cd7470",
+      "path": "content/series-darbogaz/articles/birlikte-calisma/fatura-numarasi-sunucuyu-ikiye-katlamak-neyi-degistirir.md",
+      "relatedArticleIds": [],
+      "classificationBatch": 6
+    },
+    {
+      "articleId": "article_2291c9e3-0e58-48b8-9d9b-3fc3d205d854",
+      "title": "Sekiz Sunucudan Otuz İkiye: İş Hacmi Ne Olur?",
+      "slug": "sekiz-sunucudan-otuz-ikiye",
+      "category": "birlikte-calisma",
+      "level": "intermediate",
+      "readingOrder": 14,
+      "summary": "Bir, iki, dört ve sekiz sunucuyla yapılmış bir yük testi, yanında da otuz iki sunucu isteyen bir büyütme planı var. Planı onaylamadan önce, elindeki dört sayıdan beşincisini tahmin edebilir misin?",
+      "tags": [
+        "performans",
+        "olcekleme",
+        "yuk-testi",
+        "kapasite"
+      ],
+      "contentHash": "sha256:f4a4b13e05d1171967d3d519b03427d9fc7b4ca7b31beb8dacda35a9f8c72148",
+      "path": "content/series-darbogaz/articles/birlikte-calisma/sekiz-sunucudan-otuz-ikiye.md",
+      "relatedArticleIds": [],
+      "classificationBatch": 6
+    },
+    {
+      "articleId": "article_79e70758-b62e-4114-938f-e27267d8b523",
+      "title": "Veriyi Ona Böldün, Neden On Kat Hızlanmadın?",
+      "slug": "veriyi-ona-boldun-neden-on-kat-hizlanmadin",
+      "category": "birlikte-calisma",
+      "level": "intermediate",
+      "readingOrder": 15,
+      "summary": "On saatlik gece hesabı için toplantıda tek öneri var: veriyi müşterilere göre on makineye bölmek. Elinde bugünkü sürenin müşterilere dökümü duruyor. Hesabın kaç saatte biteceğini makineler alınmadan söyleyecek, aynı dökümü kendi tablondan çıkaracaksın.",
+      "tags": [
+        "performans",
+        "bolumleme",
+        "toplu-is",
+        "kapasite"
+      ],
+      "contentHash": "sha256:340c5903cfe0794f49e82665e280d829c5bc36779301e9da7fa01e4129663e0d",
+      "path": "content/series-darbogaz/articles/birlikte-calisma/veriyi-ona-boldun-neden-on-kat-hizlanmadin.md",
+      "relatedArticleIds": [],
+      "classificationBatch": 6
+    },
+    {
+      "articleId": "article_8b2ff31e-92cf-4c36-b4b0-ff9359c6ad2f",
+      "title": "İşlemci %5, İstekler Sırada: Boş Sistem Nasıl Dolar?",
+      "slug": "islemci-yuzde-5-istekler-sirada",
+      "category": "birlikte-calisma",
+      "level": "intermediate",
+      "readingOrder": 16,
+      "summary": "Sipariş sunucusunun ekranında işlemci %5 görünüyor, sırada bekleyen istekler ise artıyor. Sunucunun saniyede en çok kaç istek bitireceğini çalıştırmadan söyleyecek, aynı hesabı kendi sistemindeki bir uç için de kuracaksın.",
+      "tags": [
+        "performans",
+        "kapasite",
+        "is-hacmi",
+        "yanit-suresi"
+      ],
+      "contentHash": "sha256:045d71615e5a40878c7bf77a13a67888f99b69422d5a7815057997856b4e7ae3",
+      "path": "content/series-darbogaz/articles/birlikte-calisma/islemci-yuzde-5-istekler-sirada.md",
+      "relatedArticleIds": [],
+      "classificationBatch": 6
     }
   ]
 }

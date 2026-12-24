@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 631" role="img" aria-label="Aynı 16 kutuluk iş üç düzende. Tek iş parçacığı 43 ms. Sekiz iş parçacığı tek satırda 115 ms: aynı anda bir çekirdek artırıyor, sonra satır yola çıkıyor. Sekiz ayrı satırda 8 ms: sekiz çekirdek birlikte artırıyor.">
+  <text x="32" y="30" font-size="20" font-weight="bold" text-anchor="start" fill="var(--text)">tek iş parçacığı: 43 ms</text>
+  <text x="120" y="62" font-size="18" text-anchor="end" fill="var(--text-muted)">çekirdek 1</text>
+  <rect x="132" y="46" width="11.4043" height="20" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
+  <rect x="143.404" y="46" width="11.4043" height="20" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
+  <rect x="154.809" y="46" width="11.4043" height="20" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
+  <rect x="166.213" y="46" width="11.4043" height="20" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
+  <rect x="177.617" y="46" width="11.4043" height="20" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
+  <rect x="189.022" y="46" width="11.4043" height="20" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
+  <rect x="200.426" y="46" width="11.4043" height="20" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
+  <rect x="211.83" y="46" width="11.4043" height="20" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
+  <rect x="223.235" y="46" width="11.4043" height="20" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
+  <rect x="234.639" y="46" width="11.4043" height="20" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
+  <rect x="246.043" y="46" width="11.4043" height="20" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
+  <rect x="257.448" y="46" width="11.4043" height="20" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
+  <rect x="268.852" y="46" width="11.4043" height="20" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
+  <rect x="280.257" y="46" width="11.4043" height="20" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
+  <rect x="291.661" y="46" width="11.4043" height="20" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
+  <rect x="303.065" y="46" width="11.4043" height="20" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
+  <text x="32" y="108" font-size="20" font-weight="bold" text-anchor="start" fill="var(--text)">sekiz iş parçacığı, tek satır: 115 ms</text>
+  <line x1="132" y1="134" x2="620" y2="134" stroke="var(--border)" stroke-width="1.5" />
+  <line x1="132" y1="158" x2="620" y2="158" stroke="var(--border)" stroke-width="1.5" />
+  <line x1="132" y1="182" x2="620" y2="182" stroke="var(--border)" stroke-width="1.5" />
+  <line x1="132" y1="206" x2="620" y2="206" stroke="var(--border)" stroke-width="1.5" />
+  <line x1="132" y1="230" x2="620" y2="230" stroke="var(--border)" stroke-width="1.5" />
+  <line x1="132" y1="254" x2="620" y2="254" stroke="var(--border)" stroke-width="1.5" />
+  <line x1="132" y1="278" x2="620" y2="278" stroke="var(--border)" stroke-width="1.5" />
+  <line x1="132" y1="302" x2="620" y2="302" stroke="var(--border)" stroke-width="1.5" />
+  <line x1="154.809" y1="134" x2="198.456" y2="158" stroke="var(--cool)" stroke-width="2.5" stroke-dasharray="5 4" />
+  <line x1="221.265" y1="158" x2="264.912" y2="182" stroke="var(--cool)" stroke-width="2.5" stroke-dasharray="5 4" />
+  <line x1="287.72" y1="182" x2="331.368" y2="206" stroke="var(--cool)" stroke-width="2.5" stroke-dasharray="5 4" />
+  <line x1="354.176" y1="206" x2="397.824" y2="230" stroke="var(--cool)" stroke-width="2.5" stroke-dasharray="5 4" />
+  <line x1="420.632" y1="230" x2="464.28" y2="254" stroke="var(--cool)" stroke-width="2.5" stroke-dasharray="5 4" />
+  <line x1="487.088" y1="254" x2="530.735" y2="278" stroke="var(--cool)" stroke-width="2.5" stroke-dasharray="5 4" />
+  <line x1="553.544" y1="278" x2="597.191" y2="302" stroke="var(--cool)" stroke-width="2.5" stroke-dasharray="5 4" />
+  <rect x="132" y="124" width="11.4043" height="20" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
+  <rect x="143.404" y="124" width="11.4043" height="20" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
+  <rect x="198.456" y="148" width="11.4043" height="20" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
+  <rect x="209.86" y="148" width="11.4043" height="20" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
+  <rect x="264.912" y="172" width="11.4043" height="20" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
+  <rect x="276.316" y="172" width="11.4043" height="20" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
+  <rect x="331.368" y="196" width="11.4043" height="20" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
+  <rect x="342.772" y="196" width="11.4043" height="20" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
+  <rect x="397.824" y="220" width="11.4043" height="20" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
+  <rect x="409.228" y="220" width="11.4043" height="20" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
+  <rect x="464.28" y="244" width="11.4043" height="20" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
+  <rect x="475.684" y="244" width="11.4043" height="20" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
+  <rect x="530.735" y="268" width="11.4043" height="20" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
+  <rect x="542.14" y="268" width="11.4043" height="20" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
+  <rect x="597.191" y="292" width="11.4043" height="20" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
+  <rect x="608.596" y="292" width="11.4043" height="20" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
+  <text x="120" y="140" font-size="18" text-anchor="end" fill="var(--text-muted)">çekirdek 1</text>
+  <text x="120" y="308" font-size="18" text-anchor="end" fill="var(--text-muted)">çekirdek 8</text>
+  <text x="341.368" y="176" font-size="20" text-anchor="start" fill="var(--cool)">satır yolda, hepsi bekler</text>
+  <text x="32" y="352" font-size="20" font-weight="bold" text-anchor="start" fill="var(--text)">sekiz iş parçacığı, sekiz ayrı satır: 8 ms</text>
+  <line x1="132" y1="378" x2="620" y2="378" stroke="var(--border)" stroke-width="1.5" />
+  <line x1="132" y1="402" x2="620" y2="402" stroke="var(--border)" stroke-width="1.5" />
+  <line x1="132" y1="426" x2="620" y2="426" stroke="var(--border)" stroke-width="1.5" />
+  <line x1="132" y1="450" x2="620" y2="450" stroke="var(--border)" stroke-width="1.5" />
+  <line x1="132" y1="474" x2="620" y2="474" stroke="var(--border)" stroke-width="1.5" />
+  <line x1="132" y1="498" x2="620" y2="498" stroke="var(--border)" stroke-width="1.5" />
+  <line x1="132" y1="522" x2="620" y2="522" stroke="var(--border)" stroke-width="1.5" />
+  <line x1="132" y1="546" x2="620" y2="546" stroke="var(--border)" stroke-width="1.5" />
+  <rect x="132" y="368" width="17.3983" height="20" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
+  <rect x="149.398" y="368" width="17.3983" height="20" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
+  <rect x="132" y="392" width="17.3983" height="20" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
+  <rect x="149.398" y="392" width="17.3983" height="20" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
+  <rect x="132" y="416" width="17.3983" height="20" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
+  <rect x="149.398" y="416" width="17.3983" height="20" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
+  <rect x="132" y="440" width="17.3983" height="20" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
+  <rect x="149.398" y="440" width="17.3983" height="20" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
+  <rect x="132" y="464" width="17.3983" height="20" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
+  <rect x="149.398" y="464" width="17.3983" height="20" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
+  <rect x="132" y="488" width="17.3983" height="20" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
+  <rect x="149.398" y="488" width="17.3983" height="20" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
+  <rect x="132" y="512" width="17.3983" height="20" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
+  <rect x="149.398" y="512" width="17.3983" height="20" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
+  <rect x="132" y="536" width="17.3983" height="20" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
+  <rect x="149.398" y="536" width="17.3983" height="20" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
+  <text x="120" y="384" font-size="18" text-anchor="end" fill="var(--text-muted)">çekirdek 1</text>
+  <text x="120" y="552" font-size="18" text-anchor="end" fill="var(--text-muted)">çekirdek 8</text>
+  <text x="32" y="590" font-size="20" text-anchor="start" fill="var(--text-muted)">Her kutu yarım milyon artırım, yatay eksen süre.</text>
+  <text x="32" y="617" font-size="20" text-anchor="start" fill="var(--text-muted)">Satır gerçekte 2-3 artırımda bir yola çıkıyor.</text>
+</svg>

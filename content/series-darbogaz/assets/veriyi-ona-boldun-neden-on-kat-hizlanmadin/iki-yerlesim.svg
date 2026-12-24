@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 486" role="img" aria-label="Aynı saat ekseninde iki yerleşim. Üstte on makine: birinde büyük müşteri 4 saat ve küçükler 0,6 saat, öteki dokuzunda küçükler 0,6 saat; hesap 4,6 saat. Altta üç makine: birinde yalnız büyük müşteri 4 saat, öteki ikisinde küçükler 3 saat; hesap 4 saat.">
+  <text x="20" y="26" font-size="20" font-weight="bold" text-anchor="start" fill="var(--text)">on makine, küçükler eşit: 4,6 saat</text>
+  <rect x="20" y="42" width="480" height="22" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2" />
+  <rect x="500" y="42" width="72" height="22" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="2" />
+  <rect x="92" y="68" width="480" height="22" fill="var(--surface-muted)" stroke="var(--text-faint)" stroke-width="1.5" stroke-dasharray="5 4" />
+  <rect x="20" y="68" width="72" height="22" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="2" />
+  <rect x="92" y="94" width="480" height="22" fill="var(--surface-muted)" stroke="var(--text-faint)" stroke-width="1.5" stroke-dasharray="5 4" />
+  <rect x="20" y="94" width="72" height="22" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="2" />
+  <rect x="92" y="120" width="480" height="22" fill="var(--surface-muted)" stroke="var(--text-faint)" stroke-width="1.5" stroke-dasharray="5 4" />
+  <rect x="20" y="120" width="72" height="22" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="2" />
+  <rect x="92" y="146" width="480" height="22" fill="var(--surface-muted)" stroke="var(--text-faint)" stroke-width="1.5" stroke-dasharray="5 4" />
+  <rect x="20" y="146" width="72" height="22" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="2" />
+  <rect x="92" y="172" width="480" height="22" fill="var(--surface-muted)" stroke="var(--text-faint)" stroke-width="1.5" stroke-dasharray="5 4" />
+  <rect x="20" y="172" width="72" height="22" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="2" />
+  <rect x="92" y="198" width="480" height="22" fill="var(--surface-muted)" stroke="var(--text-faint)" stroke-width="1.5" stroke-dasharray="5 4" />
+  <rect x="20" y="198" width="72" height="22" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="2" />
+  <rect x="92" y="224" width="480" height="22" fill="var(--surface-muted)" stroke="var(--text-faint)" stroke-width="1.5" stroke-dasharray="5 4" />
+  <rect x="20" y="224" width="72" height="22" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="2" />
+  <rect x="92" y="250" width="480" height="22" fill="var(--surface-muted)" stroke="var(--text-faint)" stroke-width="1.5" stroke-dasharray="5 4" />
+  <rect x="20" y="250" width="72" height="22" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="2" />
+  <rect x="92" y="276" width="480" height="22" fill="var(--surface-muted)" stroke="var(--text-faint)" stroke-width="1.5" stroke-dasharray="5 4" />
+  <rect x="20" y="276" width="72" height="22" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="2" />
+  <text x="30" y="59" font-size="18" text-anchor="start" fill="var(--text)">büyük müşteri, 4 saat</text>
+  <text x="536" y="59" font-size="18" text-anchor="middle" fill="var(--text)">0,6</text>
+  <text x="102" y="85" font-size="18" text-anchor="start" fill="var(--text-muted)">küçükler 0,6 saat, sonra bekleme</text>
+  <text x="20" y="342" font-size="20" font-weight="bold" text-anchor="start" fill="var(--text)">üç makine, büyük müşteri yalnız: 4 saat</text>
+  <rect x="20" y="358" width="480" height="22" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2" />
+  <rect x="380" y="384" width="120" height="22" fill="var(--surface-muted)" stroke="var(--text-faint)" stroke-width="1.5" stroke-dasharray="5 4" />
+  <rect x="20" y="384" width="360" height="22" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="2" />
+  <rect x="380" y="410" width="120" height="22" fill="var(--surface-muted)" stroke="var(--text-faint)" stroke-width="1.5" stroke-dasharray="5 4" />
+  <rect x="20" y="410" width="360" height="22" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="2" />
+  <text x="30" y="375" font-size="18" text-anchor="start" fill="var(--text)">büyük müşteri, 4 saat</text>
+  <text x="30" y="401" font-size="18" text-anchor="start" fill="var(--text)">küçükler, 3 saat</text>
+  <text x="30" y="427" font-size="18" text-anchor="start" fill="var(--text)">küçükler, 3 saat</text>
+  <line x1="20" y1="444" x2="620" y2="444" stroke="var(--text-muted)" stroke-width="2" />
+  <line x1="20" y1="444" x2="20" y2="452" stroke="var(--text-muted)" stroke-width="2" />
+  <text x="20" y="474" font-size="20" text-anchor="middle" fill="var(--text-muted)">0</text>
+  <line x1="140" y1="444" x2="140" y2="452" stroke="var(--text-muted)" stroke-width="2" />
+  <text x="140" y="474" font-size="20" text-anchor="middle" fill="var(--text-muted)">1</text>
+  <line x1="260" y1="444" x2="260" y2="452" stroke="var(--text-muted)" stroke-width="2" />
+  <text x="260" y="474" font-size="20" text-anchor="middle" fill="var(--text-muted)">2</text>
+  <line x1="380" y1="444" x2="380" y2="452" stroke="var(--text-muted)" stroke-width="2" />
+  <text x="380" y="474" font-size="20" text-anchor="middle" fill="var(--text-muted)">3</text>
+  <line x1="500" y1="444" x2="500" y2="452" stroke="var(--text-muted)" stroke-width="2" />
+  <text x="500" y="474" font-size="20" text-anchor="middle" fill="var(--text-muted)">4</text>
+  <line x1="620" y1="444" x2="620" y2="452" stroke="var(--text-muted)" stroke-width="2" />
+  <text x="620" y="474" font-size="20" text-anchor="end" fill="var(--text-muted)">5 saat</text>
+</svg>

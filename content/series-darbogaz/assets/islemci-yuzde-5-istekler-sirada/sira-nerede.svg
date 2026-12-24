@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 318" role="img" aria-label="Bir sorgunun süresi iki havuz boyunda: 50 bağlantıda 494 ms havuz sırası ve 55 ms veritabanı, 500 bağlantıda 569 ms veritabanı.">
+  <rect x="20" y="8" width="24" height="18" fill="none" stroke="var(--text-muted)" stroke-width="2" stroke-dasharray="5 4" />
+  <text x="52" y="24" font-size="20" text-anchor="start" fill="var(--text)">havuz sırasında</text>
+  <rect x="270" y="8" width="24" height="18" fill="var(--accent)" stroke="var(--accent)" stroke-width="1" />
+  <text x="302" y="24" font-size="20" text-anchor="start" fill="var(--text)">veritabanında</text>
+  <text x="20" y="68" font-size="20" font-weight="bold" text-anchor="start" fill="var(--text)">Havuz 50: saniyede 908 sorgu</text>
+  <rect x="20.0" y="82" width="449.1" height="44" fill="none" stroke="var(--text-muted)" stroke-width="2" stroke-dasharray="6 5" />
+  <text x="244.5" y="111" font-size="20" text-anchor="middle" fill="var(--text)">494 ms</text>
+  <rect x="469.1" y="82" width="50.0" height="44" fill="var(--accent)" stroke="var(--accent)" stroke-width="1" />
+  <text x="527.1" y="111" font-size="20" text-anchor="start" fill="var(--text)">55 ms</text>
+  <text x="20" y="168" font-size="20" font-weight="bold" text-anchor="start" fill="var(--text)">Havuz 500: saniyede 849 sorgu</text>
+  <rect x="20.0" y="182" width="517.3" height="44" fill="var(--accent)" stroke="var(--accent)" stroke-width="1" />
+  <text x="278.2" y="211" font-size="20" text-anchor="middle" fill="var(--bg)">569 ms</text>
+  <line x1="20.0" y1="246" x2="620.0" y2="246" stroke="var(--text-muted)" stroke-width="2" />
+  <line x1="20.0" y1="246" x2="20.0" y2="254" stroke="var(--text-muted)" stroke-width="2" />
+  <text x="20.0" y="276" font-size="20" text-anchor="start" fill="var(--text)">0</text>
+  <line x1="201.8" y1="246" x2="201.8" y2="254" stroke="var(--text-muted)" stroke-width="2" />
+  <text x="201.8" y="276" font-size="20" text-anchor="middle" fill="var(--text)">200</text>
+  <line x1="383.6" y1="246" x2="383.6" y2="254" stroke="var(--text-muted)" stroke-width="2" />
+  <text x="383.6" y="276" font-size="20" text-anchor="middle" fill="var(--text)">400</text>
+  <line x1="565.5" y1="246" x2="565.5" y2="254" stroke="var(--text-muted)" stroke-width="2" />
+  <text x="565.5" y="276" font-size="20" text-anchor="middle" fill="var(--text)">600</text>
+  <text x="20" y="304" font-size="20" text-anchor="start" fill="var(--text-muted)">bir sorgunun baştan sona süresi, ms</text>
+</svg>

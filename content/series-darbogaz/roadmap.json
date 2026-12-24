@@ -33,11 +33,11 @@
       "title": "Birlikte Çalışmak",
       "description": "Kaynak eklemenin ne zaman hızlandıracağını, ne zaman yavaşlatacağını eğriden okursun.",
       "articles": [
-        { "order": 12, "title": "Sekiz Çekirdek Tek Çekirdekten Nasıl Yavaş Olur?", "status": "planlandi" },
-        { "order": 13, "title": "Fatura Numarası: Sunucuyu İkiye Katlamak Neyi Değiştirir?", "status": "planlandi" },
-        { "order": 14, "title": "Sekiz Sunucudan Otuz İkiye: İş Hacmi Ne Olur?", "status": "planlandi" },
-        { "order": 15, "title": "Veriyi Ona Böldün, Neden On Kat Hızlanmadın?", "status": "planlandi" },
-        { "order": 16, "title": "İşlemci %5, İstekler Sırada: Boş Sistem Nasıl Dolar?", "status": "planlandi" }
+        { "order": 12, "title": "Sekiz Çekirdek Tek Çekirdekten Nasıl Yavaş Olur?", "status": "yayinda", "slug": "sekiz-cekirdek-tek-cekirdekten-nasil-yavas-olur" },
+        { "order": 13, "title": "Fatura Numarası: Sunucuyu İkiye Katlamak Neyi Değiştirir?", "status": "yayinda", "slug": "fatura-numarasi-sunucuyu-ikiye-katlamak-neyi-degistirir" },
+        { "order": 14, "title": "Sekiz Sunucudan Otuz İkiye: İş Hacmi Ne Olur?", "status": "yayinda", "slug": "sekiz-sunucudan-otuz-ikiye" },
+        { "order": 15, "title": "Veriyi Ona Böldün, Neden On Kat Hızlanmadın?", "status": "yayinda", "slug": "veriyi-ona-boldun-neden-on-kat-hizlanmadin" },
+        { "order": 16, "title": "İşlemci %5, İstekler Sırada: Boş Sistem Nasıl Dolar?", "status": "yayinda", "slug": "islemci-yuzde-5-istekler-sirada" }
       ]
     },
     {

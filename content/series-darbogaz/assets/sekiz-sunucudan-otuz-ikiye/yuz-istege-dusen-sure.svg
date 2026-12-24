@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440" role="img" aria-label="Yüz isteğe düşen sürenin üç parçası ve toplamı, 4 ile 32 sunucu arasında; toplam 14 sunucuda en küçük.">
+  <text x="52" y="375" font-size="20" text-anchor="end" fill="var(--text)">0</text>
+  <line x1="62" y1="265.5" x2="560" y2="265.5" stroke="var(--border)" stroke-width="1" />
+  <text x="52" y="272" font-size="20" text-anchor="end" fill="var(--text)">10</text>
+  <line x1="62" y1="163.0" x2="560" y2="163.0" stroke="var(--border)" stroke-width="1" />
+  <text x="52" y="170" font-size="20" text-anchor="end" fill="var(--text)">20</text>
+  <line x1="62" y1="60.5" x2="560" y2="60.5" stroke="var(--border)" stroke-width="1" />
+  <text x="52" y="68" font-size="20" text-anchor="end" fill="var(--text)">30</text>
+  <line x1="62" y1="368" x2="566" y2="368" stroke="var(--text-muted)" stroke-width="2" />
+  <line x1="239.9" y1="180.6" x2="239.9" y2="368" stroke="var(--text-muted)" stroke-width="1.5" stroke-dasharray="3 4" />
+  <path d="M62.0 316.8 L79.8 316.8 L97.6 316.8 L115.4 316.8 L133.1 316.8 L150.9 316.8 L168.7 316.8 L186.5 316.8 L204.3 316.8 L222.1 316.8 L239.9 316.8 L257.6 316.8 L275.4 316.8 L293.2 316.8 L311.0 316.8 L328.8 316.8 L346.6 316.8 L364.4 316.8 L382.1 316.8 L399.9 316.8 L417.7 316.8 L435.5 316.8 L453.3 316.8 L471.1 316.8 L488.9 316.8 L506.6 316.8 L524.4 316.8 L542.2 316.8 L560.0 316.8" fill="none" stroke="var(--text-muted)" stroke-width="2" stroke-dasharray="7 5" />
+  <path d="M62.0 124.6 L79.8 173.2 L97.6 205.7 L115.4 228.9 L133.1 246.3 L150.9 259.8 L168.7 270.6 L186.5 279.5 L204.3 286.9 L222.1 293.1 L239.9 298.4 L257.6 303.1 L275.4 307.1 L293.2 310.7 L311.0 313.9 L328.8 316.8 L346.6 319.3 L364.4 321.6 L382.1 323.7 L399.9 325.7 L417.7 327.4 L435.5 329.1 L453.3 330.5 L471.1 331.9 L488.9 333.2 L506.6 334.4 L524.4 335.5 L542.2 336.6 L560.0 337.6" fill="none" stroke="var(--cool)" stroke-width="4" />
+  <path d="M62.0 352.6 L79.8 347.5 L97.6 342.4 L115.4 337.2 L133.1 332.1 L150.9 327.0 L168.7 321.9 L186.5 316.8 L204.3 311.6 L222.1 306.5 L239.9 301.4 L257.6 296.2 L275.4 291.1 L293.2 286.0 L311.0 280.9 L328.8 275.8 L346.6 270.6 L364.4 265.5 L382.1 260.4 L399.9 255.2 L417.7 250.1 L435.5 245.0 L453.3 239.9 L471.1 234.8 L488.9 229.6 L506.6 224.5 L524.4 219.4 L542.2 214.2 L560.0 209.1" fill="none" stroke="var(--accent)" stroke-width="4" />
+  <path d="M62.0 57.9 L79.8 101.5 L97.6 128.8 L115.4 146.9 L133.1 159.2 L150.9 167.6 L168.7 173.2 L186.5 177.0 L204.3 179.2 L222.1 180.3 L239.9 180.6 L257.6 180.1 L275.4 179.0 L293.2 177.5 L311.0 175.5 L328.8 173.2 L346.6 170.7 L364.4 167.9 L382.1 164.9 L399.9 161.7 L417.7 158.3 L435.5 154.8 L453.3 151.2 L471.1 147.4 L488.9 143.6 L506.6 139.7 L524.4 135.7 L542.2 131.6 L560.0 127.4" fill="none" stroke="var(--text)" stroke-width="4" />
+  <circle cx="133.1" cy="159.2" r="6" fill="var(--text)" />
+  <circle cx="239.9" cy="180.6" r="6" fill="var(--text)" />
+  <circle cx="560.0" cy="127.4" r="6" fill="var(--text)" />
+  <text x="52" y="28" font-size="20" text-anchor="end" fill="var(--text)">ms</text>
+  <text x="141" y="147" font-size="20" font-weight="bold" text-anchor="start" fill="var(--text)">20,4</text>
+  <text x="240" y="167" font-size="20" font-weight="bold" text-anchor="middle" fill="var(--text)">18,3</text>
+  <text x="560" y="113" font-size="20" font-weight="bold" text-anchor="middle" fill="var(--text)">23,5</text>
+  <text x="400" y="148" font-size="20" text-anchor="middle" fill="var(--text)">toplam</text>
+  <text x="355" y="357" font-size="20" text-anchor="start" fill="var(--text)">kilit dışındaki iş</text>
+  <text x="462" y="271" font-size="20" text-anchor="start" fill="var(--text)">onaylar</text>
+  <text x="568" y="315" font-size="20" text-anchor="start" fill="var(--text)">kayıt</text>
+  <text x="62" y="392" font-size="20" text-anchor="middle" fill="var(--text)">4</text>
+  <text x="133" y="392" font-size="20" text-anchor="middle" fill="var(--text)">8</text>
+  <text x="240" y="392" font-size="20" font-weight="bold" text-anchor="middle" fill="var(--text)">14</text>
+  <text x="347" y="392" font-size="20" text-anchor="middle" fill="var(--text)">20</text>
+  <text x="453" y="392" font-size="20" text-anchor="middle" fill="var(--text)">26</text>
+  <text x="560" y="392" font-size="20" text-anchor="middle" fill="var(--text)">32</text>
+  <text x="311" y="426" font-size="20" text-anchor="middle" fill="var(--text)">sunucu sayısı</text>
+</svg>
