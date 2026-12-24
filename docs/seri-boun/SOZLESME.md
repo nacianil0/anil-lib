@@ -178,7 +178,8 @@ worked examples, cognitive load, scaffolding/fading, analoji disiplini — bkz.
   kuralları ve şekil ilkeleri — `docs/seri/SOZLESME.md` §6). İçerik denetleyicileri kuruludur:
   `node tools/series/check-series-content.cjs --series=boun` (H2 başlangıcı, "## Kaynakça",
   ≥1 şekil ve şekil göndermesi, ham HTML yok, kalıp yasağı, ondalık eki, okura sızan üretim dili;
-  `--warnings` uzun alt metinleri listeler), `check-series-ozet.cjs --series=boun` (öğretici özet),
+  `--warnings` uzun alt metinleri listeler), `check-series-ozet.cjs --series=boun` (öğretici özet; yayındaki
+  yazıların özeti bitene kadar `--eksik-serbest` ile, bkz. `DEVAM.md`),
   `check-series-svg.cjs content/series-boun/assets` (alt kenar payı dahil),
   `sync-series-hashes.cjs --series=boun [--write]` (gövde ya da revizyon alanı değişince zorunlu),
   `entegre-batch.cjs --series=boun [--write]`. Şekil tabanı 2026-09-25'ten beri 1'dir (AI §6

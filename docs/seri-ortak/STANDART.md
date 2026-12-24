@@ -164,7 +164,9 @@ Aracın "hepsini onayla" seçeneği yoktur.
 5. **Üç soruyu yalnız özete bakarak cevapla:** Fikir ne ve neden doğru? Benzer bir durumda nasıl
    kullanılır? Hangi koşulda geçmez? Her cevabın dayandığı cümleyi özette göster; gösteremiyorsan
    özet eksiktir.
-6. **Kapılardan geçir.** İçerik, SVG, hash ve özet denetimleri; ardından özeti onayla.
+6. **Kapılardan geçir.** İçerik, SVG ve hash denetimleri; özeti metinle birlikte okuyup onayla; yeni
+   yazıyı kataloğa al; en son özet denetimi. Özet denetimi katalogdaki yazılara bakar, bu yüzden yeni
+   yazıda entegrasyondan sonra koşulur.
 7. **Durum kaydını güncelle.** Yarım kalan yazı bitmiş sayılmaz.
 
 ## 8. Grup ve seri okuması
@@ -197,7 +199,9 @@ node tools/series/sync-series-hashes.cjs --series=<seri>     # hash ve kısa tan
 ```
 
 Özet denetimi beş durumda düşer ve yazıyı adıyla söyler: özet yok; özet başka yazıya ait; iki yazıda
-aynı özet var; özet tam metinden kopyalanmış; tam metin özet onaylandıktan sonra değişmiş. Eşikler
+aynı özet var; özet tam metinden kopyalanmış; tam metin özet onaylandıktan sonra değişmiş. Yayındaki
+yazılarının özeti henüz tamamlanmamış seride (BOUN ve Güven Sınırı) `--eksik-serbest` eklenir: eksik
+özet sayılır ama hata olmaz, öteki dört durum yine düşer. Eşikler
 `tools/series/ozet.cjs` dosyasındadır. İçerik denetimi kutu sayısına, kutu etiketine, "Sırada ne var"
 başlığına, giriş hatırlatmasına ve kelime sayısına bakmaz.
 

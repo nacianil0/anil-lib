@@ -14,10 +14,12 @@ durum `HANDOFF.md`'dedir; burada yalnızca sıra var.
    (`SOZLESME.md` §7).
 4. **N yazıyı ve N öğretici özeti üret:** Kullanıcının bu çağrıdaki mesajında tam `BATCH=N+1` satırı yoksa N = 2.
    `roadmap.json`'daki sıradaki en fazla N `planlandi` yazı için: birincil kaynakları sürüm ve erişim
-   tarihiyle doğrula, yaz, şekli çiz, metnin son hâlinden özetini yaz, kapılardan geçir, entegre et ve
-   iki görünümü açık/koyu/sepya × dar/geniş
-   gerçek render'da doğrula (`SOZLESME.md` §2–§6; Git/GitHub yazılarında §3'ün ek kuralları ve
-   deney deposu). Kalan yazı N'den azsa yalnız kalanı üret. Planda olmayan yazı eklenmez.
+   tarihiyle doğrula, yaz, şekli çiz, metnin son hâlinden özetini yaz. Sonra `SOZLESME.md` §2'deki
+   sırayla: içerik, şekil ve hash kapıları; özeti metinle birlikte okuyup
+   `ozet-onayla.cjs --series=guvenlik <slug> --write`; entegrasyon (önce kuru); özet denetimi
+   (yayındaki eski yazıların özeti bitene kadar `--eksik-serbest` ile). İki görünümü
+   açık/koyu/sepya × dar/geniş gerçek render'da doğrula (`SOZLESME.md` §2–§6; Git/GitHub
+   yazılarında §3'ün ek kuralları ve deney deposu). Kalan yazı N'den azsa yalnız kalanı üret. Planda olmayan yazı eklenmez.
 5. **+1 (yalnızca state):** HANDOFF, YOL-HARITASI defterleri, `roadmap.json`, ARASTIRMA borçları ve
    sonraki run'ın hazırlık notu. Sonraki yazının gövdesi ya da özeti yazılmaz. Ardından **dur**.
 6. **Bitiş:** Planda `planlandi` kalmadıysa (revize planın gerçek sonu; tavan ve istisnası

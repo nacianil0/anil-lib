@@ -1,7 +1,10 @@
 # Öğretici özet ve tam metin: yazı bazında durum
 
-Bağlam sıkışınca önce bu iki metni oku. İkincisi daha yenidir ve birincinin teslim ve bitiş
-kısımlarının yerine geçer; ikisi de görev dosyasıyla çelişirse geçerli olan bunlardır.
+Aşağıdaki iki metin, site sahibinin 23 Aralık 2026'da başlayan oturuma verdiği hedef ve izindir. O
+oturumda bağlam sıkışınca önce bunlar okunur: ikincisi daha yenidir ve birincinin teslim ve bitiş
+kısımlarının yerine geçer; ikisi de görev dosyasıyla çelişirse geçerli olan bunlardır. **Yeni bir
+oturuma yetki vermezler:** `main`'e gönderme, canlıya çıkış ve canlı veritabanı için yeni sohbet ilk
+göndermeden önce bir kez sorar.
 
 <details open>
 <summary>Hedef (kullanıcının metni, 2026-12-23)</summary>
@@ -43,7 +46,8 @@ yazı bitmiş sayılmaz. Kurallar: [STANDART.md](STANDART.md).
   verisinin yer denemesi (eski gövdeden üretilen konum ve vurgular) bu commit'e göre yapılır.
 - **Dal ve teslim:** iş `feature/ozet-okuma` dalında, ayrı bir klonda yürür. Kapılardan geçen her parça
   güncel `origin/main`'in üstüne alınır, zorlamadan `main`'e gönderilir ve canlı sitede kontrol edilir;
-  bozulursa hemen geri alınır.
+  bozulursa hemen geri alınır. Bu izin yukarıdaki oturuma aittir; yeni sohbet ilk göndermeden önce bir
+  kez sorar.
 - **Envanter (2026-12-23):** AI 118, BOUN 41, Güven Sınırı 12; toplam 171. Güven Sınırı 11 ve 12 aynı
   gün `main`'e girdi (`69833ee`).
 - **Yeni seri (2026-12-24):** Darboğaz, ilk üç yazısıyla. Yazılar yeni olduğu için "tam metin düzenlendi" burada
@@ -51,8 +55,9 @@ yazı bitmiş sayılmaz. Kurallar: [STANDART.md](STANDART.md).
 - **Kapsam değişikliği (2026-12-23, akşam):** BOUN ve Güven Sınırı bekliyor; ikisinin kaldığı yer, verisi ve
   ilk adımı kendi kayıtlarında: [BOUN](../seri-boun/DEVAM.md), [Güven Sınırı](../seri-guvenlik/DEVAM.md).
   Bu turda AI serisinin 118 yazısı ile Darboğaz 1–5 bitirilir.
-- **Akış:** yazım, sınama ve depoya alma [ozet-akisi](../../tools/series/ozet-akisi/README.md) klasöründeki
-  betiklerle yürür. Gruplar okuma sırasıyla ilerler; örnek gruptaki özetler sıraları gelince yeniden okunur.
+- **Akış:** yayındaki AI, BOUN ve Güven Sınırı yazılarının yazımı, sınaması ve depoya alınması
+  [ozet-akisi](../../tools/series/ozet-akisi/README.md) klasöründeki betiklerle yürür. Darboğaz'ın yeni
+  yazıları kendi [tetikleyicisiyle](../seri-darbogaz/TRIGGER.md) üretilir. Gruplar okuma sırasıyla ilerler; örnek gruptaki özetler sıraları gelince yeniden okunur.
 
 ## Sayım
 
@@ -120,7 +125,7 @@ devam kayıtlarını bekler.
 
 - Fikir: Dili modellemek, metnin her yerinde sıradaki token'a olasılık vermektir; bunu dizileri sayarak yapmak geçmiş uzadıkça birebir eşleşme kalmadığı için tıkanır, tahminle birlikte öğrenilen vektörler ise bir diziden öğrenileni hiç görülmemiş benzerine taşıdığı için tıkanmaz.
 - Geçersiz kılan: Kelimenin kendisi eğitimde geçmediyse ya da ağ derlemi ezberleyecek kadar uzun eğitildiyse taşıma çöker; düşük perplexity de ancak aynı, görülmemiş metinde ve aynı parçalamayla karşılaştırma sağlar, bir görevin yapılabildiğini göstermez.
-- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon yok
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-23
 - Yazan: Opus 5.6
 - Not: N-gram'ın neyi aradığı, sinir ağının neden genellediği, perplexity'nin neyi ölçtüğü ve GPT-3'ü bigram'dan neyin ayırdığı düzeltildi; Bengio'nun kazancı %24 yerine %19, Shannon'ın deneyi 129 harf yerine doğru deneyin 102 simgesi oldu. On bir kaynağın ham metni açıldı; iki sayılık vektörlü küçük bir ağ 30 başlangıçla eğitildi (yeni Şekil 4), seri içi dizi kapsaması ve bütün hesaplar yeniden yapıldı.
 
@@ -832,7 +837,7 @@ devam kayıtlarını bekler.
 
 - Fikir: Eğitim kaybı, metni modelin olasılıklarına göre kurulmuş bir kodla yazmanın token başına ortalama uzunluğudur; bir bölümü verinin kendi belirsizliği, kalanı modelin olasılığı yanlış paylaştırmasının bedeli olan KL'dir ve eğitim yalnız ikincisini azaltır.
 - Geçersiz kılan: Model ölçüldüğü metni eğitimde gördüyse ya da karşılaştırılan sayılar farklı tokenizer, bağlam veya KL yönüyle ölçüldüyse kayıp bu iki parçanın toplamı olarak okunamaz.
-- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon yok
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-23
 - Yazan: Opus 5.6
 - Not: 1,69'un ölçülmüş taban olmadığı, üst sınırın yalnız görülmemiş metinde geçtiği, perplexity'nin kararsızlık ölçmediği ve DPO çözümünde referansın payı düzeltildi. On beş kaynak ham metninden okundu (Shannon 1948 ve 1951, Brown, Hoffmann, Besiroglu, Delétang, Huang, Beirami, Gao, Bai ve ötekiler); bütün örnekler betikle yeniden hesaplandı, Şekil 1 ve 2 yeniden çizildi.
 

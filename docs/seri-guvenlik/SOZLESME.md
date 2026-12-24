@@ -78,12 +78,15 @@ yalnız bu seriye özgü kuralları taşır; ikisi çelişirse ortak standart ge
 - **Level:** Bütün yazılar `advanced`. Gerekçe: okur kitlesi profesyonel deneyim varsayar; level
   etiketi seri içinde ayırt edici bir sinyal taşımaz (karar #3, `YOL-HARITASI.md`).
 - **Ham HTML yazılmaz.** Görsel yalnızca `![alt](assets/dosya.svg "Şekil N — başlık")`.
-- **Zorunlu kapılar** (her run, yazılar entegre edilmeden önce ve sonra):
+- **Zorunlu kapılar** (her run). Entegrasyondan önce ve sonra:
   `node tools/series/check-series-content.cjs --series=guvenlik`,
-  `node tools/series/check-series-ozet.cjs --series=guvenlik`,
   `node tools/series/check-series-svg.cjs content/series-guvenlik/assets`, SVG'lerin XML olarak
-  ayrıştırılması, `node tools/series/entegre-batch.cjs --series=guvenlik` (önce kuru),
-  `node tools/series/sync-series-hashes.cjs --series=guvenlik`, `corepack pnpm typecheck`,
+  ayrıştırılması, `node tools/series/sync-series-hashes.cjs --series=guvenlik`. Entegrasyonun
+  kendisi: `node tools/series/entegre-batch.cjs --series=guvenlik` (önce kuru; onaylı özeti olmayan
+  yeni yazıyı geri çevirir). Entegrasyondan sonra:
+  `node tools/series/check-series-ozet.cjs --series=guvenlik`; bu denetim katalogdaki yazılara
+  baktığı için yeni yazının özetini daha önce tanımaz. Yayındaki eski yazıların özeti bitene kadar
+  ([DEVAM.md](DEVAM.md)) komuta `--eksik-serbest` eklenir. Ardından `corepack pnpm typecheck`,
   `corepack pnpm test` (roadmap bütünlüğü dahil: `src/lib/content/series-guvenlik-roadmap.test.ts`
   tavanı, başlık sabitlerinin roadmap'le eşliğini ve yayımlanmış yazıların sıranın başında
   durduğunu denetler), `corepack pnpm build` ve gerçek render (§6, §7).
