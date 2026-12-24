@@ -148,6 +148,28 @@ describe("safeNextPath", () => {
     expect(safeNextPath("//evil.com")).toBe("/");
   });
 
+  it("rejects everything a browser reads as the start of another site", () => {
+    for (const value of [
+      "/\\evil.com",
+      "/\\/evil.com",
+      "/\t/evil.com",
+      "/\n/evil.com",
+      "/\r\\evil.com",
+      "/.//evil.com",
+      "/seri/..//evil.com",
+      "/seri/../\\evil.com",
+      "//[",
+    ]) {
+      expect(safeNextPath(value), JSON.stringify(value)).toBe("/");
+    }
+  });
+
+  it("keeps the query and the place on the page", () => {
+    expect(safeNextPath("/seri/bir-yazi?gorunum=ozet&q=a%2F%2Fb#bolum")).toBe(
+      "/seri/bir-yazi?gorunum=ozet&q=a%2F%2Fb#bolum",
+    );
+  });
+
   it("rejects non-slash-prefixed paths", () => {
     expect(safeNextPath("https://evil.com")).toBe("/");
     expect(safeNextPath("javascript:alert(1)")).toBe("/");
@@ -157,6 +179,8 @@ describe("safeNextPath", () => {
     expect(safeNextPath("/login")).toBe("/");
     expect(safeNextPath("/login?next=/")).toBe("/");
     expect(safeNextPath("/login/")).toBe("/");
+    expect(safeNextPath("/login#x")).toBe("/");
+    expect(safeNextPath("/seri/../login")).toBe("/");
   });
 });
 

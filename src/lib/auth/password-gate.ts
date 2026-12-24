@@ -191,8 +191,24 @@ export async function verifySignedSession(
   }
 }
 
+const OWN_SITE = "http://site.invalid";
+
+/**
+ * The address on this site that `value` names, or "/". Read the way a browser reads it,
+ * because "/\host" and "/<tab>/host" are "//host" to one; what is returned is what was
+ * understood, not what was sent.
+ */
 export function safeNextPath(value: string | null | undefined): string {
-  if (!value || !value.startsWith("/") || value.startsWith("//")) return "/";
-  if (value === "/login" || value.startsWith("/login?") || value.startsWith("/login/")) return "/";
-  return value;
+  if (!value?.startsWith("/")) return "/";
+  let url: URL;
+  try {
+    url = new URL(value, OWN_SITE);
+  } catch {
+    return "/";
+  }
+  const { origin, pathname, search, hash } = url;
+  // Dots are gone by now, so "/.//host" has become "//host".
+  if (origin !== OWN_SITE || pathname.startsWith("//")) return "/";
+  if (pathname === "/login" || pathname.startsWith("/login/")) return "/";
+  return pathname + search + hash;
 }
