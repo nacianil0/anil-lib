@@ -63,7 +63,7 @@ export function Segmented<T extends string>({
             onChoose(options[next].value, false);
           }}
         >
-          <span>{option.label}</span>
+          <span data-label={option.label}>{option.label}</span>
         </button>
       ))}
     </div>

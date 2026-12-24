@@ -37,8 +37,9 @@ export function ToolbarPanel({
   peek?: boolean;
   /** Beside the title. What comes and goes there moves none of the panel's own controls. */
   action?: ReactNode;
-  /** The button and its panel; a press anywhere else closes the popover. */
+  /** The buttons and their panel; a press anywhere else closes the popover. */
   toolRef: RefObject<HTMLElement | null>;
+  /** The button that opened the panel; it may stand elsewhere, and closes the panel itself. */
   returnFocusRef: RefObject<HTMLElement | null>;
   onClose: () => void;
   children: ReactNode;
@@ -75,23 +76,22 @@ export function ToolbarPanel({
       event.preventDefault();
       (event.shiftKey ? stops[stops.length - 1] : stops[0])?.focus();
     }
-    function onPointerDown(event: PointerEvent) {
-      if (!toolRef.current?.contains(event.target as Node)) onCloseRef.current();
-    }
-    function onFocusIn(event: FocusEvent) {
-      if (!toolRef.current?.contains(event.target as Node)) onCloseRef.current();
+    function closeFromOutside(event: Event) {
+      const target = event.target as Node;
+      if (toolRef.current?.contains(target) || returnFocusRef.current?.contains(target)) return;
+      onCloseRef.current();
     }
     document.addEventListener("keydown", onKeyDown);
     // Under a sheet the page is covered, and the cover closes it. A popover left open
     // would hide what the Tab key goes on to.
     if (!isSheet) {
-      document.addEventListener("pointerdown", onPointerDown);
-      document.addEventListener("focusin", onFocusIn);
+      document.addEventListener("pointerdown", closeFromOutside);
+      document.addEventListener("focusin", closeFromOutside);
     }
     return () => {
       document.removeEventListener("keydown", onKeyDown);
-      document.removeEventListener("pointerdown", onPointerDown);
-      document.removeEventListener("focusin", onFocusIn);
+      document.removeEventListener("pointerdown", closeFromOutside);
+      document.removeEventListener("focusin", closeFromOutside);
     };
   }, [isSheet, returnFocusRef, toolRef]);
 

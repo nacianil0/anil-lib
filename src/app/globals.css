@@ -48,8 +48,9 @@
   /* The reading-list rail sits a step below the page, like Portal's sunk sidebar. */
   --sidebar-surface: #f5f3ef;
 
-  /* The chosen piece of a selector, a step above its frame. */
-  --raised: var(--surface);
+  /* What lies behind the chosen one of a few: the text's own ink, never the accent. The
+     share below keeps it between 1.2:1 and 1.4:1 on page and panel in every theme. */
+  --selected: var(--surface-muted);
 
   /* The soft edge a code block shows where more of it is scrolled out of view. */
   --scroll-shadow: rgba(27, 29, 31, 0.16);
@@ -81,9 +82,6 @@
 
   --sidebar-surface: #0e1013;
 
-  /* Above means lighter where the page is dark. */
-  --raised: var(--border-strong);
-
   --scroll-shadow: rgba(0, 0, 0, 0.55);
 
   color-scheme: dark;
@@ -93,6 +91,7 @@
    be chosen here rather than by declaring the token twice. */
 @supports (color: color-mix(in srgb, red 50%, blue)) {
   :root {
+    --selected: color-mix(in srgb, var(--text) 11%, transparent);
     --scrollbar-track: color-mix(
       in srgb,
       var(--accent) var(--scrollbar-track-tint),
@@ -380,100 +379,72 @@
 
   /* --------------------------------------------------------------------------
      The one control for picking one of a few (components/ui/segmented.tsx): the
-     chapter's two views, the series page's and every reading preference. A frame
-     with one raised piece in it, the piece always inside the frame and its corners
-     concentric with it. The frame is drawn 36px tall and pressed at 44px.
+     chapter's two views, the series page's and every reading preference. Plain words
+     like the toolbar's other buttons, with no frame around them; the chosen one stands
+     on a soft fill in heavier letters. The fill is drawn 28px tall and pressed at 44px.
   -------------------------------------------------------------------------- */
   .segmented,
   .stepper {
-    position: relative;
-    isolation: isolate;
-    display: inline-grid;
+    display: flex;
     flex: none;
+    max-width: 100%;
     font-family: theme("fontFamily.sans");
     font-size: 0.8125rem;
-    font-weight: 500;
+    line-height: 1.5;
     color: var(--text-muted);
-  }
-
-  .segmented::before,
-  .stepper::before {
-    content: "";
-    position: absolute;
-    inset: 4px 0;
-    z-index: -1;
-    border: 1px solid var(--border-strong);
-    border-radius: 8px;
-    background-color: var(--surface-muted);
-  }
-
-  /* Choices share the frame equally; one whose name is longer takes the room it needs. */
-  .segmented {
-    grid-auto-flow: column;
-    grid-auto-columns: 1fr;
-    padding: 0 2px;
   }
 
   .segmented > button,
   .stepper > button {
-    height: 2.75rem;
-    border-radius: 8px;
-    outline-offset: -3px;
-  }
-
-  .segmented > button > span {
     display: flex;
     align-items: center;
     justify-content: center;
-    height: 1.875rem;
-    margin: 0 1px;
-    padding: 0 0.5rem;
-    border-radius: 5px;
+    min-width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 6px;
+  }
+
+  .segmented > button > span {
+    display: grid;
+    flex: 1;
+    justify-items: center;
+    border-radius: 6px;
+    padding: 0.25rem 0.625rem;
     white-space: nowrap;
   }
 
-  .segmented > button:hover {
+  /* Holds the room of the heavier letters, so that choosing moves nothing. */
+  .segmented > button > span::after {
+    content: attr(data-label);
+    height: 0;
+    overflow: hidden;
+    visibility: hidden;
+    font-weight: 600;
+  }
+
+  /* The narrowest phones' toolbar has just this much room. */
+  @media (max-width: 359px) {
+    .segmented > button > span {
+      padding-inline: 0.5rem;
+    }
+  }
+
+  .segmented > button:hover,
+  .stepper > button:hover {
     color: var(--text);
   }
 
-  /* The line around the chosen piece tells it apart at 3:1 or more in every theme. */
   .segmented:not(.view-switch) > :is([aria-checked="true"], [aria-pressed="true"]) > span,
   html[data-reading-view="ozet"] .view-switch > [data-value="ozet"] > span,
   html[data-reading-view="tam"] .view-switch > [data-value="tam"] > span {
-    background-color: var(--raised);
-    box-shadow: inset 0 0 0 1px var(--text-muted);
+    background-color: var(--selected);
     color: var(--text);
-  }
-
-  .view-switch > button > span {
-    padding: 0 0.75rem;
-  }
-
-  /* A phone's toolbar has no room to spare for halves of equal width. */
-  @media (max-width: 767px) {
-    .view-switch {
-      grid-auto-columns: auto;
-    }
-
-    .view-switch > button > span {
-      padding: 0 0.625rem;
-    }
+    font-weight: 600;
   }
 
   /* The text size: one step down, where it stands, one step up. */
   .stepper {
-    grid-template-columns: 2.75rem 1fr 2.75rem;
     align-items: center;
-  }
-
-  .stepper > button {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .stepper > button:hover {
-    color: var(--text);
   }
 
   .stepper > button:is(:disabled, [aria-disabled="true"]) {
@@ -481,15 +452,91 @@
   }
 
   .stepper > span {
+    min-width: 3.25rem;
     text-align: center;
+    font-weight: 600;
     font-variant-numeric: tabular-nums;
     color: var(--text);
   }
 
   /* --------------------------------------------------------------------------
+     The series toolbar's word on a record that does not get through. It takes the room
+     that is left over and asks for no more than a fingertip's, so it never moves the
+     switch beside it. With less room the words break in two, then the way out goes, then
+     the words; the sign stays, opens the settings that have both, and keeps its name.
+  -------------------------------------------------------------------------- */
+  .sync-alert {
+    container-type: inline-size;
+    display: flex;
+    flex: 1 1 0;
+    align-items: center;
+    justify-content: flex-end;
+    min-width: 0;
+  }
+
+  .sync-alert:not(:empty) {
+    min-width: 2.75rem;
+  }
+
+  .sync-alert-text {
+    min-width: 0;
+    overflow: hidden;
+    text-align: left;
+    text-overflow: ellipsis;
+  }
+
+  /* As narrow as the longer of the two lines, so that the way out follows the words. */
+  @container (max-width: 19.5rem) {
+    .sync-alert-text {
+      width: min-content;
+      white-space: normal;
+    }
+  }
+
+  /* The short sentence of a session that ended needs less room for its one line. */
+  @container (min-width: 13.2rem) {
+    [data-action="sign-in"] .sync-alert-text {
+      width: auto;
+      white-space: nowrap;
+    }
+  }
+
+  @container (max-width: 14rem) {
+    .sync-alert > button + button {
+      display: none;
+    }
+  }
+
+  @container (max-width: 9.6rem) {
+    .sync-alert > a {
+      display: none;
+    }
+  }
+
+  @container (max-width: 8.25rem) {
+    .sync-alert-text {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      clip-path: inset(50%);
+    }
+  }
+
+  /* The longest sentence, that of a lost connection, needs more; it has no way out beside it. */
+  @container (max-width: 9.95rem) {
+    .sync-alert:not([data-action]) .sync-alert-text {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      clip-path: inset(50%);
+    }
+  }
+
+  /* --------------------------------------------------------------------------
      The reading preferences: one line each, the name beside its control, so that all
-     of them fit on the screen at once. Where the two do not fit side by side (a very
-     narrow phone, a reader's own text spacing) the control goes under its name.
+     of them fit on the screen at once. The controls end where the panel's rules do. Where
+     the two do not fit side by side (a very narrow phone, a reader's own text spacing)
+     the control goes under its name.
   -------------------------------------------------------------------------- */
   .settings-fields {
     font-family: theme("fontFamily.sans");
@@ -516,19 +563,29 @@
     align-items: center;
     flex: 1 1 6.5rem;
     min-height: 2.75rem;
-    line-height: 1.25;
+    line-height: 1.5;
   }
 
   .settings-control {
-    flex: 999 1 13rem;
+    flex: 999 1 auto;
+    min-width: 0;
   }
 
   .settings-control > :is(.segmented, .stepper) {
-    display: grid;
+    justify-content: flex-end;
   }
 
+  /* A reader's own letter spacing can make a row of choices wider than its panel. */
+  .settings-control > .segmented {
+    flex-wrap: wrap;
+  }
+
+  /* As wide as the choices above it, never what makes the row wider. */
   .settings-hint {
+    width: 0;
+    min-width: 100%;
     margin-bottom: 0.375rem;
+    text-align: right;
     font-size: 0.75rem;
     line-height: 1.25;
     color: var(--text-muted);
@@ -543,10 +600,11 @@
   .settings-switch {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    flex-basis: 13rem;
+    justify-content: flex-end;
     gap: 0.75rem;
     min-height: 2.75rem;
-    line-height: 1.25;
+    line-height: 1.5;
     color: var(--text-muted);
   }
 

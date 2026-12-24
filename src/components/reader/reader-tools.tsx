@@ -35,7 +35,7 @@ import { cn } from "@/lib/utils";
 import { extractHeadings } from "./article-toc";
 import { MarksList, type MarkedChapter } from "./marks-list";
 import { BackToDefaults, ReadingSettingsFields, type Measure } from "./reading-settings";
-import { SyncLine, useSyncProblem } from "./sync-status";
+import { SyncAlert, SyncLine, useSyncProblem } from "./sync-status";
 import { PHONE_QUERY, ToolbarPanel } from "./toolbar-panel";
 
 type Tool = "toc" | "marks" | "settings";
@@ -114,6 +114,7 @@ export function ReaderTools({
   const openerRef = useRef<HTMLButtonElement | null>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const contentsButtonRef = useRef<HTMLButtonElement>(null);
+  const settingsButtonRef = useRef<HTMLButtonElement>(null);
 
   // A panel belongs to the view and the screen it was opened in.
   useEffect(() => setOpen(null), [view, isPhone]);
@@ -135,133 +136,161 @@ export function ReaderTools({
     };
   }, [isPhone, openContentsRef]);
 
+  // The sign that opened the settings goes as soon as the record gets through.
+  useEffect(() => {
+    if (openerRef.current?.isConnected === false) openerRef.current = settingsButtonRef.current;
+  }, [syncProblem]);
+  // Whoever comes from the sign looks for what it said, which a low window has below its edge.
+  useEffect(() => {
+    const opener = openerRef.current;
+    if (open !== "settings" || !opener || groupRef.current?.contains(opener)) return;
+    const settings = groupRef.current?.querySelector('[role="dialog"]');
+    if (settings) settings.scrollTop = settings.scrollHeight;
+  }, [open]);
+
   return (
-    <div ref={groupRef} className="relative flex shrink-0 items-center">
-      <button
-        ref={menuButtonRef}
-        type="button"
-        aria-haspopup="dialog"
-        aria-expanded={isPhone && open !== null}
-        aria-label={syncProblem ? `${UI.readerMenu}. ${syncProblem.text}` : undefined}
-        onClick={(event) => toggle("menu", event.currentTarget)}
-        className={cn(toolbarButton, "-mr-2.5 md:hidden")}
-      >
-        {UI.readerMenu}
-        {syncProblem ? (
-          <CloudOff className="h-4 w-4 text-accent" aria-hidden="true" />
-        ) : (
-          <Ellipsis className="h-4 w-4 max-[359px]:hidden" aria-hidden="true" />
-        )}
-      </button>
-
-      {tools.map((tool) => {
-        const { title, short } = TOOLS[tool];
-        return (
-          <button
-            key={tool}
-            ref={tool === "toc" ? contentsButtonRef : undefined}
-            type="button"
-            aria-label={tool === "marks" && markCount > 0 ? UI.marksWithCount(markCount) : title}
-            aria-haspopup="dialog"
-            aria-expanded={!isPhone && open === tool}
-            data-only-view={tool === "settings" ? undefined : "tam"}
-            onClick={(event) => toggle(tool, event.currentTarget)}
-            className={cn(toolbarButton, "last:-mr-2.5 aria-expanded:text-text max-md:hidden")}
-          >
-            {short}
-            {tool === "marks" && markCount > 0 && <Count value={markCount} />}
-          </button>
-        );
-      })}
-
-      {open === "menu" && (
-        <ToolbarPanel
-          title={UI.readerMenu}
-          toolRef={groupRef}
-          returnFocusRef={openerRef}
-          onClose={close}
+    <>
+      <SyncAlert
+        className="max-md:hidden"
+        expanded={!isPhone && open === "settings"}
+        onOpen={(sign) => toggle("settings", sign)}
+      />
+      <div ref={groupRef} className="relative flex shrink-0 items-center">
+        <button
+          ref={menuButtonRef}
+          type="button"
+          aria-haspopup="dialog"
+          aria-expanded={isPhone && open !== null}
+          aria-label={syncProblem ? `${UI.readerMenu}. ${syncProblem.text}` : undefined}
+          onClick={(event) => toggle("menu", event.currentTarget)}
+          className={cn(toolbarButton, "-mr-2.5 md:hidden")}
         >
-          <ul className="py-1">
-            {tools.map((tool) => {
-              const { menu, Icon } = TOOLS[tool];
-              return (
-                <li key={tool}>
-                  <button type="button" onClick={() => setOpen(tool)} className={menuRow}>
-                    <Icon className="h-5 w-5 shrink-0 text-text-muted" aria-hidden="true" />
-                    <span>{menu}</span>
-                    {tool === "marks" && markCount > 0 && <Count value={markCount} />}
-                    <ChevronRight
-                      className="ml-auto h-4 w-4 shrink-0 text-text-faint"
-                      aria-hidden="true"
-                    />
-                  </button>
-                </li>
-              );
-            })}
-            {view === "ozet" && (
-              <li className="px-4 py-2 text-sm leading-snug text-text-muted">
-                {UI.toolsInFullText}
-              </li>
-            )}
-            <li>
-              <AccountRow />
-            </li>
-          </ul>
-          <SyncLine className="border-t border-border px-4 py-2" />
-        </ToolbarPanel>
-      )}
-
-      {open && open !== "menu" && (
-        <ToolbarPanel
-          key={open}
-          title={TOOLS[open].title}
-          peek={open === "settings"}
-          action={open === "settings" && <BackToDefaults />}
-          toolRef={groupRef}
-          returnFocusRef={openerRef}
-          onClose={close}
-        >
-          {open === "toc" && (
-            <Contents
-              textRef={textRef}
-              activeHeadingId={activeHeadingId}
-              onChoose={(headingId) => {
-                close();
-                onGoToHeading(headingId);
-              }}
-            />
+          {UI.readerMenu}
+          {syncProblem ? (
+            <CloudOff className="h-4 w-4 text-accent" aria-hidden="true" />
+          ) : (
+            <Ellipsis className="h-4 w-4 max-[359px]:hidden" aria-hidden="true" />
           )}
-          {open === "marks" && (
-            <div className="p-3">
-              <MarksList
-                articleId={articleId}
-                containerRef={textRef}
-                otherChapters={chapters.filter((chapter) => chapter.articleId !== articleId)}
-                basePath={basePath}
-                onSavePlace={() => {
+        </button>
+
+        {tools.map((tool) => {
+          const { title, short } = TOOLS[tool];
+          return (
+            <button
+              key={tool}
+              ref={{ toc: contentsButtonRef, marks: undefined, settings: settingsButtonRef }[tool]}
+              type="button"
+              aria-label={tool === "marks" && markCount > 0 ? UI.marksWithCount(markCount) : title}
+              aria-haspopup="dialog"
+              aria-expanded={!isPhone && open === tool}
+              data-only-view={tool === "settings" ? undefined : "tam"}
+              onClick={(event) => toggle(tool, event.currentTarget)}
+              className={cn(
+                toolbarButton,
+                "aria-expanded:text-text max-md:hidden",
+                // Not `last:`, which an open panel would take away, moving the whole row.
+                tool === "settings" && "-mr-2.5",
+              )}
+            >
+              {short}
+              {tool === "marks" && markCount > 0 && <Count value={markCount} />}
+            </button>
+          );
+        })}
+
+        {open === "menu" && (
+          <ToolbarPanel
+            title={UI.readerMenu}
+            toolRef={groupRef}
+            returnFocusRef={openerRef}
+            onClose={close}
+          >
+            <ul className="py-1">
+              {tools.map((tool) => {
+                const { menu, Icon } = TOOLS[tool];
+                return (
+                  <li key={tool}>
+                    <button type="button" onClick={() => setOpen(tool)} className={menuRow}>
+                      <Icon className="h-5 w-5 shrink-0 text-text-muted" aria-hidden="true" />
+                      <span>{menu}</span>
+                      {tool === "marks" && markCount > 0 && <Count value={markCount} />}
+                      <ChevronRight
+                        className="ml-auto h-4 w-4 shrink-0 text-text-faint"
+                        aria-hidden="true"
+                      />
+                    </button>
+                  </li>
+                );
+              })}
+              {view === "ozet" && (
+                <li className="px-4 py-2 text-sm leading-snug text-text-muted">
+                  {UI.toolsInFullText}
+                </li>
+              )}
+              <li>
+                <AccountRow />
+              </li>
+            </ul>
+            <SyncLine className="border-t border-border px-4 py-2" />
+          </ToolbarPanel>
+        )}
+
+        {open && open !== "menu" && (
+          <ToolbarPanel
+            key={open}
+            title={TOOLS[open].title}
+            peek={open === "settings"}
+            action={open === "settings" && <BackToDefaults />}
+            toolRef={groupRef}
+            returnFocusRef={openerRef}
+            onClose={close}
+          >
+            {open === "toc" && (
+              <Contents
+                textRef={textRef}
+                activeHeadingId={activeHeadingId}
+                onChoose={(headingId) => {
                   close();
-                  onSavePlace();
-                }}
-                onJumpToPlace={(place) => {
-                  close();
-                  onJumpToPlace(place);
-                }}
-                onJumpToTarget={(target) => {
-                  close();
-                  onJumpToTarget(target);
+                  onGoToHeading(headingId);
                 }}
               />
-            </div>
-          )}
-          {open === "settings" && (
-            <div className="px-4 py-1.5">
-              <Settings frameRef={frameRef} isPagedAvailable={isPagedAvailable} isPaged={isPaged} />
-              <SyncLine className="settings-group py-2 max-md:hidden" />
-            </div>
-          )}
-        </ToolbarPanel>
-      )}
-    </div>
+            )}
+            {open === "marks" && (
+              <div className="p-3">
+                <MarksList
+                  articleId={articleId}
+                  containerRef={textRef}
+                  otherChapters={chapters.filter((chapter) => chapter.articleId !== articleId)}
+                  basePath={basePath}
+                  onSavePlace={() => {
+                    close();
+                    onSavePlace();
+                  }}
+                  onJumpToPlace={(place) => {
+                    close();
+                    onJumpToPlace(place);
+                  }}
+                  onJumpToTarget={(target) => {
+                    close();
+                    onJumpToTarget(target);
+                  }}
+                />
+              </div>
+            )}
+            {open === "settings" && (
+              <div className="px-4 py-1.5">
+                <Settings
+                  frameRef={frameRef}
+                  isPagedAvailable={isPagedAvailable}
+                  isPaged={isPaged}
+                />
+                <SyncLine className="settings-group py-2 max-md:hidden" />
+              </div>
+            )}
+          </ToolbarPanel>
+        )}
+      </div>
+    </>
   );
 }
 

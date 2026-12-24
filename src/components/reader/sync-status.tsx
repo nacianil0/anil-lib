@@ -105,18 +105,52 @@ export function SyncLine({ className }: { className?: string }) {
   );
 }
 
-/** The toolbar's word when the reading is not reaching the account; nothing otherwise. */
-export function SyncAlert({ className }: { className?: string }) {
+/** The sentence with one place to break, near its middle: a second line, never a third. */
+function inTwoLines(text: string): string {
+  const spaces = [...text.matchAll(/ /g)].map((space) => space.index);
+  const fromMiddle = (at: number) => Math.abs(at - text.length / 2);
+  const last = spaces.sort((a, b) => fromMiddle(a) - fromMiddle(b))[0];
+  return text.replace(/ /g, (space, at) => (at === last ? space : "\u00a0"));
+}
+
+/**
+ * The toolbar's word when the reading is not reaching the account; nothing otherwise. The
+ * words and the way out beside them give way where the row is narrow (`.sync-alert` in
+ * globals.css), so the sign is itself a button: it opens the settings, which have both.
+ */
+export function SyncAlert({
+  className,
+  expanded,
+  onOpen,
+}: {
+  className?: string;
+  /** Whether the settings are open. */
+  expanded: boolean;
+  onOpen: (opener: HTMLButtonElement) => void;
+}) {
   const problem = useSyncProblem();
   return (
-    <div role="status" className={cn("flex min-w-0 items-center text-xs text-text", className)}>
+    <div role="status" data-action={problem?.action} className={cn("sync-alert", className)}>
       {problem && (
         <>
-          <CloudOff className="mr-1.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
-          <span className="truncate" title={problem.text}>
-            {problem.text}
-          </span>
-          <ProblemAction action={problem.action} className={cn(toolbarButton, "text-accent")} />
+          <button
+            type="button"
+            aria-label={problem.text}
+            title={problem.text}
+            aria-haspopup="dialog"
+            aria-expanded={expanded}
+            onClick={(event) => onOpen(event.currentTarget)}
+            className={cn(toolbarButton, "min-w-11 shrink justify-center px-1")}
+          >
+            <CloudOff className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+            <span className="sync-alert-text text-xs leading-tight text-text">
+              {inTwoLines(problem.text)}
+            </span>
+          </button>
+          <ProblemAction
+            action={problem.action}
+            className={cn(toolbarButton, "px-1 text-accent")}
+          />
         </>
       )}
     </div>

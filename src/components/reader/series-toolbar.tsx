@@ -7,7 +7,6 @@ import { UI } from "@/lib/content/labels";
 import { cn } from "@/lib/utils";
 import { MobileReadingList } from "./mobile-reading-list";
 import { ReaderTools } from "./reader-tools";
-import { SyncAlert } from "./sync-status";
 import { ViewSwitch } from "./view-switch";
 
 /**
@@ -72,7 +71,6 @@ export function SeriesToolbar({
         {viewSwitch && <ViewSwitch {...viewSwitch} />}
 
         <div className="flex min-w-fit flex-1 basis-0 items-center justify-end">
-          <SyncAlert className="max-md:hidden" />
           <ReaderTools {...tools} />
         </div>
       </div>

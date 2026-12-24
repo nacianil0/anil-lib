@@ -15,7 +15,7 @@ async function show() {
   await act(async () => {
     render(
       <ReaderDataProvider workspaceId="test-workspace" mode="account">
-        <SyncAlert />
+        <SyncAlert expanded={false} onOpen={() => {}} />
         <SyncLine />
       </ReaderDataProvider>,
     );

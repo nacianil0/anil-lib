@@ -189,8 +189,8 @@ for (const readingMode of ["flow", "paged"]) {
 test("what picks one of a few is drawn the same on every screen", async ({ page }) => {
   const look = (group: Locator) =>
     group.evaluate((element) => {
-      const describe = (node: Element, pseudo?: string) => {
-        const style = getComputedStyle(node, pseudo);
+      const describe = (node: Element) => {
+        const style = getComputedStyle(node);
         return [
           style.backgroundColor,
           style.boxShadow,
@@ -199,7 +199,8 @@ test("what picks one of a few is drawn the same on every screen", async ({ page 
           style.fontFamily,
           style.fontSize,
           style.fontWeight,
-          pseudo ? style.borderColor : `${node.getBoundingClientRect().height}`,
+          style.borderWidth,
+          `${node.getBoundingClientRect().height}`,
         ].join(" | ");
       };
       const options = [...element.children];
@@ -210,14 +211,14 @@ test("what picks one of a few is drawn the same on every screen", async ({ page 
       const frame = element.getBoundingClientRect();
       const piece = chosen.firstElementChild!.getBoundingClientRect();
       return {
-        frame: describe(element, "::before"),
+        frame: describe(element),
         chosen: describe(chosen.firstElementChild!),
         other: describe(options.find((option) => option !== chosen)!.firstElementChild!),
         press: chosen.getBoundingClientRect().height,
-        // The drawn frame is 4px in from the pressed area at the top and the bottom.
+        // The fill is lower than the pressed area, and never wider than the group.
         inside:
-          piece.left > frame.left &&
-          piece.right < frame.right &&
+          piece.left >= frame.left &&
+          piece.right <= frame.right &&
           piece.top > frame.top + 4 &&
           piece.bottom < frame.bottom - 4,
       };

@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
 import {
   chaptersOf,
   hydrated,
@@ -24,6 +24,8 @@ const wide = chapters.find((entry) => entry.slug === "arac-kullanimi-islev-cagri
 const address = `/seri/${chapter.slug}`;
 
 test.setTimeout(120_000);
+
+type SyncRequest = { operations: { operationId: string }[] };
 
 const text = (page: Page) => page.locator('.prose-reader[data-only-view="tam"]');
 const panel = (page: Page, name: string) => page.getByRole("dialog", { name, exact: true });
@@ -373,6 +375,217 @@ test.describe("the settings", () => {
   });
 });
 
+/** Where the switch between the two views stands, read in one go with what is around it. */
+async function switchPlace(page: Page, around: { alert: boolean; title?: boolean }) {
+  const read = ({ alert, title, name }: typeof around & { name: string }) => {
+    const bar = document.querySelector("header .reader-bar")!;
+    const views = bar.querySelector('[role="radiogroup"]')!.getBoundingClientRect();
+    // The alert is gone for a moment whenever the record is tried again.
+    const alerted = bar.querySelector('[role="status"]')!.textContent !== "";
+    const titled = bar.querySelector("p")!.textContent!.includes(name);
+    if (alerted !== alert || (title !== undefined && titled !== title)) return null;
+    const near = (value: number) => Math.round(value * 10) / 10;
+    return {
+      left: near(views.left),
+      right: near(views.right),
+      bar: bar.parentElement!.offsetHeight,
+    };
+  };
+  const place = await page.waitForFunction(
+    read,
+    { ...around, name: chapter.title },
+    { timeout: 15_000 },
+  );
+  return (await place.jsonValue())!;
+}
+
+/** How the choices of a group are drawn; the fill is read against what lies behind it. */
+function drawing(group: Locator) {
+  return group.evaluate((element) => {
+    const pen = document.createElement("canvas").getContext("2d", { willReadFrequently: true })!;
+    const luminance = (layers: string[]) => {
+      for (const layer of layers) {
+        pen.fillStyle = layer;
+        pen.fillRect(0, 0, 1, 1);
+      }
+      const [r, g, b] = [...pen.getImageData(0, 0, 1, 1).data].slice(0, 3).map((value) => {
+        const part = value / 255;
+        return part <= 0.04045 ? part / 12.92 : ((part + 0.055) / 1.055) ** 2.4;
+      });
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    };
+    const clear = "rgba(0, 0, 0, 0)";
+    let behind = element.parentElement!;
+    while (getComputedStyle(behind).backgroundColor === clear) behind = behind.parentElement!;
+    const ground = getComputedStyle(behind).backgroundColor;
+    const frame = getComputedStyle(element);
+    return {
+      framed:
+        frame.backgroundColor !== clear ||
+        frame.borderTopWidth !== "0px" ||
+        frame.boxShadow !== "none" ||
+        getComputedStyle(element, "::before").content !== "none",
+      options: [...element.children].map((option) => {
+        const piece = option.firstElementChild!;
+        const { backgroundColor, boxShadow, fontWeight } = getComputedStyle(piece);
+        const [light, dark] = [luminance([ground]), luminance([ground, backgroundColor])].sort(
+          (a, b) => b - a,
+        );
+        return {
+          chosen: option.ariaChecked === "true" || option.ariaPressed === "true",
+          weight: Number(fontWeight),
+          outlined: boxShadow !== "none",
+          fill: (light + 0.05) / (dark + 0.05),
+          height: piece.getBoundingClientRect().height,
+          width: option.getBoundingClientRect().width,
+          press: Math.min(option.clientWidth, option.clientHeight),
+        };
+      }),
+    };
+  });
+}
+
+test.describe("the switch between the two views", () => {
+  const VIEWS = ["Özet", "Tam metin"];
+  const views = (page: Page) => page.getByRole("radiogroup", { name: "Görünüm" });
+  const choose = (page: Page, name: string) =>
+    views(page).getByRole("radio", { name, exact: true }).click();
+
+  test("stays where it is when the view changes, whatever the toolbar has to say", async ({
+    page,
+  }) => {
+    let alert = false;
+    await page.route("**/api/reader-sync", (route) => {
+      const { operations } = route.request().postDataJSON() as SyncRequest;
+      const received = operations.map((operation) => operation.operationId);
+      return alert
+        ? route.fulfill({ status: 500, json: { error: "sync_failed" } })
+        : route.fulfill(syncAnswer({}, received));
+    });
+    await signIn(page, address);
+    for (alert of [false, true]) {
+      for (const width of [1366, 1024, 768, 375, 320]) {
+        await page.setViewportSize({ width, height: 768 });
+        await open(page);
+        for (const title of [false, true]) {
+          await page.evaluate((top) => window.scrollTo(0, top), title ? 6000 : 0);
+          const places = [await switchPlace(page, { alert, title })];
+          for (const view of VIEWS) {
+            await choose(page, view);
+            places.push(await switchPlace(page, { alert }));
+          }
+          const where = `${width}px, alert ${alert}, title ${title}`;
+          expect.soft(places[1], where).toEqual(places[0]);
+          expect.soft(places[2], where).toEqual(places[0]);
+          expect.soft(places[0].bar, where).toBe(57);
+        }
+      }
+    }
+  });
+
+  for (const theme of ["light", "sepia", "dark"]) {
+    test(`has no frame, and marks the chosen view by more than colour, in ${theme}`, async ({
+      page,
+    }) => {
+      await preferLook(page, { theme });
+      await open(page);
+      const widths: number[][] = [];
+      for (const name of VIEWS) {
+        await choose(page, name);
+        await expect(views(page).getByRole("radio", { name, exact: true })).toBeChecked();
+        widths.push((await drawing(views(page))).options.map((option) => option.width));
+      }
+      // The room of the heavier letters is there before the choice is made.
+      expect(widths[1]).toEqual(widths[0]);
+
+      await page.getByRole("button", { name: "Okuma ayarları" }).click();
+      const settings = panel(page, "Okuma ayarları").getByRole("radiogroup");
+      for (const group of [views(page), ...(await settings.all())]) {
+        const { framed, options } = await drawing(group);
+        expect(framed).toBe(false);
+        for (const { chosen, weight, outlined, fill, height, press } of options) {
+          expect(outlined).toBe(false);
+          expect(press).toBeGreaterThanOrEqual(44);
+          expect(weight).toBe(chosen ? 600 : 400);
+          if (!chosen) {
+            expect(fill).toBe(1);
+            continue;
+          }
+          expect(height).toBeLessThanOrEqual(30);
+          expect(fill).toBeGreaterThanOrEqual(1.2);
+          expect(fill).toBeLessThanOrEqual(1.4);
+        }
+      }
+    });
+  }
+
+  test("a pointer over the other view darkens its name and fills nothing", async ({ page }) => {
+    await preferLook(page, { theme: "light" });
+    await open(page);
+    const other = views(page).getByRole("radio", { name: "Özet", exact: true });
+    const seen = () =>
+      other.locator("span").evaluate((piece) => {
+        const { color, backgroundColor } = getComputedStyle(piece);
+        return { color, backgroundColor };
+      });
+    const before = await seen();
+    await other.hover();
+    await expect.poll(async () => (await seen()).color).not.toBe(before.color);
+    expect((await seen()).backgroundColor).toBe(before.backgroundColor);
+  });
+
+  test("the system's own high contrast colours still tell the chosen view", async ({ page }) => {
+    await page.emulateMedia({ forcedColors: "active" });
+    await open(page);
+    const { fills, highlight } = await views(page).evaluate((element) => {
+      // What the page can be told of this mode's selection colour.
+      const probe = element.appendChild(document.createElement("i"));
+      probe.style.cssText = "forced-color-adjust: none; background-color: Highlight";
+      const highlight = getComputedStyle(probe).backgroundColor;
+      probe.remove();
+      return {
+        highlight,
+        fills: [...element.querySelectorAll('[role="radio"]')].map((option) => ({
+          chosen: option.ariaChecked === "true",
+          fill: getComputedStyle(option.firstElementChild!).backgroundColor,
+        })),
+      };
+    });
+    expect(fills).toHaveLength(2);
+    for (const { chosen, fill } of fills) {
+      if (chosen) expect(fill).toBe(highlight);
+      else expect(fill).not.toBe(highlight);
+    }
+  });
+
+  test("its choices end where the page and the panel do", async ({ page }) => {
+    const right = (locator: Locator) =>
+      locator.evaluateAll((all) =>
+        all.map((element) => Math.round(element.getBoundingClientRect().right)),
+      );
+    for (const width of [1366, 375, 320]) {
+      await page.setViewportSize({ width, height: 768 });
+      await open(page);
+      if (width < 768) {
+        await page.getByRole("button", { name: /^Menü/ }).click();
+        await page.getByRole("button", { name: /^Yazı boyutu ve tema/ }).click();
+      } else {
+        await page.getByRole("button", { name: "Okuma ayarları" }).click();
+      }
+      const settings = panel(page, "Okuma ayarları");
+      const [edge] = await right(settings.locator("section.settings-group").first());
+      const ends = settings.locator(".segmented, .stepper, .settings-knob");
+      expect(await ends.count()).toBeGreaterThan(4);
+      expect(new Set(await right(ends)), `${width}px`).toEqual(new Set([edge]));
+
+      await page.goto("/seri");
+      await hydrated(page, '[role="radiogroup"]');
+      const [list] = await right(page.locator('section[aria-labelledby="bolumler"]'));
+      expect(await right(views(page)), `${width}px`).toEqual([list]);
+    }
+  });
+});
+
 test.describe("the contents", () => {
   test("a chosen section opens, takes the focus and is the one marked next time", async ({
     page,
@@ -409,10 +622,9 @@ test.describe("the contents", () => {
   });
 });
 
-type SyncRequest = { operations: { operationId: string }[] };
-
 test.describe("an account's record", () => {
   test("a failure is said in words, with the way out beside it", async ({ page, context }) => {
+    await page.setViewportSize({ width: 1366, height: 768 });
     let status = 500;
     await page.route("**/api/reader-sync", (route) => {
       const { operations } = route.request().postDataJSON() as SyncRequest;
@@ -444,8 +656,164 @@ test.describe("an account's record", () => {
     await context.setOffline(true);
     await takeBack.click();
     await expect(said).toContainText("Çevrimdışısın");
+    // The longest sentence is there as a whole or not at all, never with its lines cut short.
+    const words = said.getByText("Çevrimdışısın");
+    for (const [width, shown] of [
+      [1366, true],
+      [1180, false],
+    ] as const) {
+      await page.setViewportSize({ width, height: 768 });
+      const { room, needed } = await words.evaluate((element) => ({
+        room: element.clientWidth,
+        needed: element.scrollWidth,
+      }));
+      expect(room > 1, `${width}px`).toBe(shown);
+      if (shown) expect(needed, `${width}px`).toBeLessThanOrEqual(room + 1);
+    }
     await context.setOffline(false);
     await expect(said).toHaveText("");
+  });
+
+  test("a failure asks the toolbar for no room, and loses nothing by it", async ({ page }) => {
+    await page.route("**/api/reader-sync", (route) =>
+      route.fulfill({ status: 500, json: { error: "sync_failed" } }),
+    );
+    await signIn(page, address);
+    const said = page.locator("header .reader-bar").getByRole("status");
+    const sentence = "Okuman hesabına kaydedilemedi";
+    const words = said.getByText(sentence);
+    for (const width of [1366, 1280, 1024, 768]) {
+      await page.setViewportSize({ width, height: 768 });
+      await open(page);
+      // The sign has the sentence as its title, and the screen reader has it in full.
+      await expect(said.getByTitle(sentence).locator("svg")).toBeVisible();
+      await expect(said).toContainText(sentence);
+      const shown = await words.evaluate((element) => ({
+        whole:
+          element.scrollHeight <= element.clientHeight + 1 &&
+          element.scrollWidth <= element.clientWidth + 1,
+        signOnly: element.clientWidth <= 1,
+      }));
+      if (width >= 1280) expect(shown, `${width}px`).toEqual({ whole: true, signOnly: false });
+      else expect(shown.signOnly, `${width}px`).toBe(true);
+      const retry = said.getByRole("button", { name: "Yeniden dene" });
+      if (width === 1366) await expect(retry).toBeVisible();
+
+      const place = () => page.getByRole("button", { name: "İçindekiler" }).boundingBox();
+      const before = await place();
+      await page.getByRole("button", { name: "Okuma ayarları" }).click();
+      const settings = panel(page, "Okuma ayarları");
+      await expect(settings.getByRole("button", { name: "Yeniden dene" })).toBeVisible();
+      expect(await place(), `${width}px`).toEqual(before);
+    }
+  });
+
+  for (const { status, sentence, role, way } of [
+    {
+      status: 500,
+      sentence: "Okuman hesabına kaydedilemedi",
+      role: "button" as const,
+      way: "Yeniden dene",
+    },
+    { status: 401, sentence: "Oturumun kapanmış", role: "link" as const, way: "Giriş yap" },
+  ]) {
+    test(`on a touch screen the sign itself leads to the way out of a ${status}`, async ({
+      browser,
+      baseURL,
+    }) => {
+      const context = await browser.newContext({ baseURL, hasTouch: true });
+      const page = await context.newPage();
+      await page.route("**/api/reader-sync", (route) =>
+        route.fulfill({ status, json: { error: "sync_failed" } }),
+      );
+      await signIn(page, address);
+      const said = page.locator("header .reader-bar").getByRole("status");
+      // The last one is a phone on its side, where the panel is taller than the window.
+      for (const [width, height] of [
+        [1366, 768],
+        [1280, 768],
+        [1024, 768],
+        [768, 1024],
+        [844, 390],
+      ]) {
+        const where = `${width}px`;
+        await page.setViewportSize({ width, height });
+        await open(page);
+        const sign = said.getByRole("button", { name: sentence, exact: true });
+        await expect(sign, where).toBeVisible();
+        const box = (await sign.boundingBox())!;
+        expect(Math.min(box.width, box.height), where).toBeGreaterThanOrEqual(44);
+        // No other control lies over any part of it.
+        const next = (await page.getByRole("button", { name: "İçindekiler" }).boundingBox())!;
+        expect(box.x + box.width, where).toBeLessThanOrEqual(next.x + 0.5);
+
+        await sign.tap();
+        const settings = panel(page, "Okuma ayarları");
+        await expect(settings.getByText(sentence), where).toBeInViewport({ ratio: 1 });
+        await expect(settings.getByRole(role, { name: way }), where).toBeInViewport({ ratio: 1 });
+        await expect(sign).toHaveAttribute("aria-expanded", "true");
+        await sign.tap();
+        await expect(settings).toHaveCount(0);
+
+        await sign.press("Enter");
+        await expect(settings).toBeVisible();
+        await page.keyboard.press("Escape");
+        await expect(settings).toHaveCount(0);
+        await expect(sign).toBeFocused();
+      }
+      await context.close();
+    });
+  }
+
+  test("closing the settings leaves the focus in the toolbar once the sign is gone", async ({
+    page,
+  }) => {
+    let status = 500;
+    await page.route("**/api/reader-sync", (route) => {
+      const { operations } = route.request().postDataJSON() as SyncRequest;
+      const received = operations.map((operation) => operation.operationId);
+      return status === 200
+        ? route.fulfill(syncAnswer({}, received))
+        : route.fulfill({ status, json: { error: "sync_failed" } });
+    });
+    await signIn(page, address);
+    await page.setViewportSize({ width: 1024, height: 768 });
+    await open(page);
+    const said = page.locator("header .reader-bar").getByRole("status");
+    const sign = said.getByRole("button", { name: "Okuman hesabına kaydedilemedi" });
+    await expect(sign).toBeVisible();
+    await sign.click();
+    status = 200;
+    await panel(page, "Okuma ayarları").getByRole("button", { name: "Yeniden dene" }).click();
+    await expect(sign).toHaveCount(0);
+    await page.keyboard.press("Escape");
+    await expect(page.getByRole("button", { name: "Okuma ayarları" })).toBeFocused();
+  });
+
+  test("a short sentence stays on one line while there is room for it", async ({ page }) => {
+    await page.route("**/api/reader-sync", (route) =>
+      route.fulfill({ status: 401, json: { error: "unauthorized" } }),
+    );
+    await signIn(page, address);
+    const said = page.locator("header .reader-bar").getByRole("status");
+    const words = said.getByText("Oturumun kapanmış");
+    const wayOut = said.getByRole("link", { name: "Giriş yap" });
+    for (const [width, lines] of [
+      [1366, 1],
+      [1280, 2],
+    ]) {
+      await page.setViewportSize({ width, height: 768 });
+      await open(page);
+      await expect(wayOut, `${width}px`).toBeVisible();
+      const seen = (await words.boundingBox())!;
+      const line = await words.evaluate((element) =>
+        parseFloat(getComputedStyle(element).lineHeight),
+      );
+      expect(Math.round(seen.height / line), `${width}px`).toBe(lines);
+      // Broken or not, the words end right before the way out.
+      const gap = (await wayOut.boundingBox())!.x - (seen.x + seen.width);
+      expect(gap, `${width}px`).toBeLessThanOrEqual(12);
+    }
   });
 
   test("a link to a mark brings the reader there once, not after every sync", async ({ page }) => {
@@ -539,6 +907,26 @@ test.describe("other ways of reading", () => {
         expect(await sidewaysOverflow(page), view).toBe(0);
         expect(await cutOff(page), view).toEqual([]);
       }
+      // The settings break inside their own lines; no choice leaves the panel.
+      await page.getByRole("button", { name: /^Menü/ }).click();
+      await page.getByRole("button", { name: /^Yazı boyutu ve tema/ }).click();
+      const settings = panel(page, "Okuma ayarları");
+      for (const fine of [false, true]) {
+        if (fine) await settings.getByRole("button", { name: /^İnce ayarlar/ }).click();
+        const outside = await settings.evaluate((element) => {
+          const frame = element.getBoundingClientRect();
+          return [...element.querySelectorAll("button")]
+            .filter((button) => {
+              const box = button.getBoundingClientRect();
+              return box.left < frame.left + 8 || box.right > frame.right;
+            })
+            .map((button) => button.textContent);
+        });
+        expect(outside).toEqual([]);
+        expect(await cutOff(page)).toEqual([]);
+        expect(await sidewaysOverflow(page)).toBe(0);
+      }
+      await page.keyboard.press("Escape");
       // The switch and both ends of the toolbar stay inside the window.
       for (const control of await page.locator("header .reader-bar button:visible").all()) {
         const box = (await control.boundingBox())!;
@@ -547,6 +935,19 @@ test.describe("other ways of reading", () => {
       }
     });
   }
+
+  test("letters twice as large on the narrowest phone leave the switch on one line", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 320, height: 640 });
+    await open(page);
+    await page.addStyleTag({ content: "html { font-size: 200% }" });
+    const tops = await page
+      .getByRole("radiogroup", { name: "Görünüm" })
+      .getByRole("radio")
+      .evaluateAll((options) => options.map((option) => option.getBoundingClientRect().top));
+    expect(new Set(tops).size).toBe(1);
+  });
 
   test("at 200 % zoom nothing is lost", async ({ page }) => {
     // A 1280 by 900 window at 200 % leaves the page 640 by 450 CSS pixels.
