@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { FieldError } from "@/components/account/form-field";
-import { buttonSecondary } from "@/components/ui/classes";
+import { buttonDanger, buttonSecondary } from "@/components/ui/classes";
 
 /** A press this soon after the first one is the tail of the same gesture, not a decision. */
 const CONFIRM_DELAY_MS = 500;
@@ -146,7 +146,7 @@ export function ConfirmAction({
               type="button"
               disabled={pending}
               aria-describedby={descriptionId}
-              className={`${buttonSecondary} text-accent`}
+              className={buttonDanger}
               onClick={() => void confirm()}
             >
               {pending ? pendingLabel : confirmLabel}

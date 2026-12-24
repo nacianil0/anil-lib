@@ -1,28 +1,9 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono, Newsreader } from "next/font/google";
 import "./globals.css";
 import { SITE_DESCRIPTION, SITE_NAME, siteOrigin } from "@/lib/site";
 import { PRE_PAINT_SCRIPT } from "@/lib/pre-paint";
 import { PrePaintAgain } from "@/components/site/pre-paint-again";
-
-const newsreader = Newsreader({
-  subsets: ["latin", "latin-ext"],
-  display: "swap",
-  variable: "--font-newsreader",
-  style: ["normal", "italic"],
-});
-
-const inter = Inter({
-  subsets: ["latin", "latin-ext"],
-  display: "swap",
-  variable: "--font-inter",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin", "latin-ext"],
-  display: "swap",
-  variable: "--font-jetbrains",
-});
+import { fontVariables } from "./fonts";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteOrigin()),
@@ -40,11 +21,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html
-      lang="tr"
-      suppressHydrationWarning
-      className={`${newsreader.variable} ${inter.variable} ${jetbrainsMono.variable}`}
-    >
+    <html lang="tr" suppressHydrationWarning className={fontVariables}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: PRE_PAINT_SCRIPT }} />
       </head>

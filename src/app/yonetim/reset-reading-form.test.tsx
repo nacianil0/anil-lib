@@ -123,6 +123,21 @@ describe("ResetReadingForm", () => {
     expect(screen.getByRole("checkbox", { name: /Vurguları da sil/ })).toBeDisabled();
   });
 
+  it("says in the site's language that the connection failed, and keeps the choices", async () => {
+    hoisted.action.mockRejectedValue(new TypeError("Failed to fetch"));
+    renderForm();
+    fireEvent.click(start());
+    fireEvent.click(screen.getByRole("checkbox", { name: /Yer imlerini de sil/ }));
+    later();
+    fireEvent.click(confirm());
+
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "Sıfırlanamadı. Bağlantını kontrol edip yeniden dene.",
+    );
+    expect(screen.getByRole("checkbox", { name: /Yer imlerini de sil/ })).toBeChecked();
+    expect(hoisted.refresh).not.toHaveBeenCalled();
+  });
+
   it("shows the server's refusal and keeps the question open", async () => {
     hoisted.action.mockImplementation(
       async (): Promise<ResetReadingState> => ({

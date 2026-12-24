@@ -44,7 +44,7 @@ const nameOf = (entry: UserStats) => (
   <>
     {entry.user.username}
     {entry.user.role === "owner" && (
-      <span className="ml-2 font-sans text-sm font-normal text-text-muted">sahip</span>
+      <span className="ml-2 font-sans text-sm font-normal text-text-muted">site sahibi</span>
     )}
   </>
 );

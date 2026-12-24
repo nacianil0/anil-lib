@@ -13,6 +13,10 @@ const SITE_PREFIX = "anil-lib:";
 const READING_PREFIXES = ["anil-lib:reader-data:", "anil-lib:reader-progress:"];
 
 type Kept = Array<[key: string, value: string]>;
+/** What an action took away, and the storage as it was before it. */
+type Step = { took: string; before: Kept };
+/** `took`: what went, in words that still hold after a later press. `nothing`: when none did. */
+type Words = { done: string; took?: string; nothing?: string };
 
 function siteEntries(): Kept {
   const found: Kept = [];
@@ -37,9 +41,11 @@ function Controls({ signedIn }: { signedIn: boolean }) {
   const [ready, setReady] = useState(false);
   const [available, setAvailable] = useState(true);
   const [tracking, setTracking] = useState(true);
-  const [message, setMessage] = useState("");
-  /** What the last action took away. In memory only: leaving the page makes it final. */
-  const [undo, setUndo] = useState<Kept | null>(null);
+  /** What the last press did. An object of its own each time, so the same words count again. */
+  const [outcome, setOutcome] = useState({ text: "" });
+  /** The way back, latest last. In memory only: leaving the page makes it all final. */
+  const [steps, setSteps] = useState<Step[]>([]);
+  const resultRef = useRef<HTMLDivElement>(null);
   const statusRef = useRef<HTMLParagraphElement>(null);
 
   useEffect(() => {
@@ -53,6 +59,12 @@ function Controls({ signedIn }: { signedIn: boolean }) {
     setReady(true);
   }, []);
 
+  // The outcome is said under the buttons, which is often under the edge of the window. At
+  // once, not smoothly: a second press lands in a moving page and can stop it halfway.
+  useEffect(() => {
+    if (outcome.text) resultRef.current?.scrollIntoView?.({ block: "nearest" });
+  }, [outcome]);
+
   if (ready && !available) {
     return (
       <p role="status" className="font-sans text-sm text-text-muted">
@@ -62,22 +74,31 @@ function Controls({ signedIn }: { signedIn: boolean }) {
     );
   }
 
+  /** Says what was done, and what "Geri al" would bring back when that was an earlier press. */
+  function tell(text: string, left = steps.at(-1)) {
+    setOutcome({ text: left && left.took !== text ? `${text} ${left.took}` : text });
+  }
+
   /** Runs `act`, says what it did, and offers the way back if anything went. */
-  function run(act: () => void, done: string, nothing = done) {
+  function run(act: () => void, { done, took = done, nothing = done }: Words) {
     const before = siteEntries();
     act();
-    const gone = before.some(([key, value]) => window.localStorage.getItem(key) !== value);
-    setUndo(gone ? before : null);
-    setMessage(gone ? done : nothing);
+    if (before.some(([key, value]) => window.localStorage.getItem(key) !== value)) {
+      setSteps([...steps, { took, before }]);
+      setOutcome({ text: done });
+    } else {
+      // Pressed again with nothing left to take: that costs no one the way back.
+      tell(steps.at(-1)?.took === took ? took : nothing);
+    }
   }
 
   function putBack() {
     for (const [key] of siteEntries()) window.localStorage.removeItem(key);
-    for (const [key, value] of undo ?? []) window.localStorage.setItem(key, value);
+    for (const [key, value] of steps.at(-1)?.before ?? []) window.localStorage.setItem(key, value);
     announcePreferences();
     setTracking(isLocalTrackingEnabled());
-    setUndo(null);
-    setMessage("Geri alındı.");
+    setSteps(steps.slice(0, -1));
+    tell("Geri alındı.", steps.at(-2));
     statusRef.current?.focus();
   }
 
@@ -92,14 +113,17 @@ function Controls({ signedIn }: { signedIn: boolean }) {
           disabled={!ready}
           onChange={(event) => {
             const enabled = event.target.checked;
-            run(
-              () => setLocalTrackingEnabled(enabled),
-              enabled
-                ? "Hesapsız okurken kaldığın yer bu tarayıcıda yeniden saklanacak."
-                : "Kapatıldı. Hesapsız okurken bu tarayıcıda hiçbir okuma bilgisi saklanmayacak; saklanmış olan silindi.",
-              "Kapatıldı. Hesapsız okurken bu tarayıcıda hiçbir okuma bilgisi saklanmayacak.",
-            );
-            if (enabled) setUndo(null);
+            if (enabled) {
+              setLocalTrackingEnabled(true);
+              tell("Hesapsız okurken kaldığın yer bu tarayıcıda yeniden saklanacak.");
+            } else {
+              run(() => setLocalTrackingEnabled(false), {
+                done: "Kapatıldı. Hesapsız okurken bu tarayıcıda hiçbir okuma bilgisi saklanmayacak; saklanmış olan silindi.",
+                took: "Saklanmış olan okuma kaydın silindi.",
+                nothing:
+                  "Kapatıldı. Hesapsız okurken bu tarayıcıda hiçbir okuma bilgisi saklanmayacak.",
+              });
+            }
             setTracking(enabled);
           }}
         />
@@ -122,10 +146,12 @@ function Controls({ signedIn }: { signedIn: boolean }) {
                   }
                 }
               },
-              signedIn
-                ? "Bu tarayıcıdaki okuma kayıtların silindi. Hesabındakiler duruyor."
-                : "Bu tarayıcıdaki okuma kayıtların silindi.",
-              "Bu tarayıcıda silinecek okuma kaydı yoktu.",
+              {
+                done: signedIn
+                  ? "Bu tarayıcıdaki okuma kayıtların silindi. Hesabındakiler duruyor."
+                  : "Bu tarayıcıdaki okuma kayıtların silindi.",
+                nothing: "Bu tarayıcıda silinecek okuma kaydı yoktu.",
+              },
             )
           }
         >
@@ -141,8 +167,10 @@ function Controls({ signedIn }: { signedIn: boolean }) {
                 window.localStorage.removeItem(PREFERENCES_STORAGE_KEY);
                 announcePreferences();
               },
-              "Okuma ayarların varsayılana döndü.",
-              "Okuma ayarların zaten varsayılan.",
+              {
+                done: "Okuma ayarların varsayılana döndü.",
+                nothing: "Okuma ayarların zaten varsayılan.",
+              },
             )
           }
         >
@@ -150,16 +178,21 @@ function Controls({ signedIn }: { signedIn: boolean }) {
         </button>
       </div>
 
-      <div className={message ? "flex flex-wrap items-center gap-x-4 gap-y-2" : undefined}>
+      <div
+        ref={resultRef}
+        className={
+          outcome.text ? "flex scroll-mb-6 flex-wrap items-center gap-x-4 gap-y-2" : undefined
+        }
+      >
         <p
           ref={statusRef}
           role="status"
           tabIndex={-1}
           className="font-sans text-sm text-text focus:outline-none"
         >
-          {message}
+          {outcome.text}
         </p>
-        {undo && (
+        {steps.length > 0 && (
           <button type="button" className={buttonSecondary} onClick={putBack}>
             Geri al
           </button>

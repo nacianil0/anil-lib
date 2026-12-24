@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import { LOCAL_WORKSPACE_ID } from "@/lib/auth/access";
 import { readerDataStorageKey } from "@/lib/reader/version";
-import { LOCAL_NOTICE_STORAGE_KEY, takeLocalReadingCount } from "./local-notice";
+import { countLocalReading, LOCAL_NOTICE_STORAGE_KEY, takeLocalReadingCount } from "./local-notice";
 import { readReaderData, writeReaderData } from "./storage";
 
 const at = "2026-12-23T10:00:00.000Z";
@@ -33,8 +33,11 @@ describe("takeLocalReadingCount", () => {
       { articleId: "b", scrollRatio: 0.5 },
       { articleId: "c", scrollRatio: 0 },
     ]);
+    expect(countLocalReading()).toBe(2);
     expect(takeLocalReadingCount()).toBe(2);
     expect(takeLocalReadingCount()).toBe(0);
+    // Asking how many there are is not mentioning them.
+    expect(countLocalReading()).toBe(2);
     // Mentioned, not moved: the record itself is where it was.
     expect(window.localStorage.getItem(readerDataStorageKey(LOCAL_WORKSPACE_ID))).not.toBeNull();
   });

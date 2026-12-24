@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ChevronRight } from "lucide-react";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
 import { getSessionUser } from "@/lib/auth/session-user";
@@ -28,7 +29,7 @@ function H2({ id, children }: { id: string; children: React.ReactNode }) {
 
 type KeptItem = { title: string; what: string; when: string; until?: string; name: string };
 
-/** What each stored thing is and when it is written, in words; its name in the code comes last. */
+/** What each stored thing is and when it is written, in words; its name waits in `Technical`. */
 function KeptList({ label, items }: { label: string; items: KeptItem[] }) {
   return (
     <ul
@@ -47,19 +48,50 @@ function KeptList({ label, items }: { label: string; items: KeptItem[] }) {
               <span className="text-text-muted">Ne kadar durur:</span> {item.until}
             </p>
           )}
-          <p className="text-xs text-text-muted">
-            Teknik adı: <code className="font-mono [overflow-wrap:anywhere]">{item.name}</code>
-          </p>
         </li>
       ))}
     </ul>
   );
 }
 
+const Code = ({ children }: { children: string }) => (
+  <code className="font-mono text-xs [overflow-wrap:anywhere]">{children}</code>
+);
+
+/** The names and abbreviations behind a section, for whoever wants to check them. */
+function Technical({ items = [], children }: { items?: KeptItem[]; children: React.ReactNode }) {
+  return (
+    <details className="group mt-3 text-sm">
+      <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-1 underline-offset-4 hover:underline [&::-webkit-details-marker]:hidden">
+        Teknik ayrıntı
+        <ChevronRight
+          className="h-4 w-4 shrink-0 transition-transform group-open:rotate-90 motion-reduce:transition-none"
+          aria-hidden="true"
+        />
+      </summary>
+      <div className="mt-1 space-y-3 rounded-md border border-border bg-surface px-4 py-3.5">
+        {items.length > 0 && (
+          <dl className="space-y-2">
+            {items.map((item) => (
+              <div key={item.name}>
+                <dt>{item.title}</dt>
+                <dd className="text-text">
+                  <Code>{item.name}</Code>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        )}
+        {children}
+      </div>
+    </details>
+  );
+}
+
 const COOKIES: KeptItem[] = [
   {
     title: "Oturum çerezi",
-    what: "Hesabınla açtığın oturumu tanır. Sayfadaki betikler onu okuyamaz, başka sitelere gönderilmez (HttpOnly, Secure, SameSite=Lax).",
+    what: "Hesabınla açtığın oturumu tanır. Sayfadaki betikler onu okuyamaz, başka sitelere gönderilmez.",
     when: "Giriş yaptığında ya da hesap açtığında.",
     until:
       "“Beni hatırla” işaretliyse 7 gün. Değilse tarayıcıyı kapatınca silinir; sunucu da onu en çok 12 saat kabul eder.",
@@ -168,30 +200,36 @@ export default async function PrivacyPage() {
             amaçla kullanılmaz. Tarayıcıyı kapattıktan sonra da süren bir oturum yalnızca giriş
             ekranındaki “Beni hatırla” kutusunu kendin işaretlersen kurulur.
           </p>
+          <Technical items={COOKIES}>
+            <p>Çerezin özellikleri: HttpOnly, Secure, SameSite=Lax.</p>
+          </Technical>
 
           <H2 id="yerel-okuma">Tarayıcında saklananlar</H2>
           <p className="mt-4">
-            Aşağıdakiler bu tarayıcının yerel deposunda (localStorage) durur. Hesapsız okurken
-            hiçbiri sunucuya gönderilmez; tarayıcının site verilerini silerek ya da sayfanın
-            başındaki düğmelerle istediğin an kaldırabilirsin.
+            Aşağıdakiler bu tarayıcının yerel deposunda durur. Hesapsız okurken hiçbiri sunucuya
+            gönderilmez; tarayıcının site verilerini silerek ya da sayfanın başındaki düğmelerle
+            istediğin an kaldırabilirsin.
           </p>
           <KeptList label="Bu tarayıcıda saklananlar" items={BROWSER_ITEMS} />
           <p className="mt-3">
-            Sitenin eski sürümlerinden kalmış olabilecek üç kayıt (
-            <code className="font-mono text-xs">anil-lib:reader-progress:v1</code>,{" "}
-            <code className="font-mono text-xs">anil-lib:reader-data:v2</code>,{" "}
-            <code className="font-mono text-xs">anil-lib:theme</code>) yalnızca bir kez taşınmak
-            için okunur ve sonra silinir. Tarayıcının başka hiçbir deposu (sessionStorage,
-            IndexedDB) kullanılmaz.
+            Sitenin eski sürümlerinden kalmış olabilecek üç kayıt yalnızca bir kez taşınmak için
+            okunur ve sonra silinir. Tarayıcının başka hiçbir deposu kullanılmaz.
           </p>
+          <Technical items={BROWSER_ITEMS}>
+            <p>
+              Eski sürümlerden kalmış olabilecekler: <Code>anil-lib:reader-progress:v1</Code>,{" "}
+              <Code>anil-lib:reader-data:v2</Code>, <Code>anil-lib:theme</Code>.
+            </p>
+            <p>Hepsi localStorage’da durur; sessionStorage ve IndexedDB kullanılmaz.</p>
+          </Technical>
 
           <H2 id="hesap">Hesap açarsan sunucuda saklananlar</H2>
           <ul className="mt-4 list-disc space-y-2 pl-5">
             <li>
               <strong className="font-semibold text-text">Hesap bilgileri:</strong> kullanıcı adın;
               hesabın açılış, son giriş ve son parola değişikliği zamanları. Parolan ve kurtarma
-              kodun okunur hâlde saklanmaz; yalnız geri çevrilemeyen birer izleri durur (scrypt ve
-              SHA-256 özeti). E-posta adresi ya da başka bir kişisel bilgi istenmez.
+              kodun okunur hâlde saklanmaz; yalnız geri çevrilemeyen birer izleri durur. E-posta
+              adresi ya da başka bir kişisel bilgi istenmez.
             </li>
             <li>
               <strong className="font-semibold text-text">Okuma bilgileri:</strong> tam metinlerdeki
@@ -202,8 +240,7 @@ export default async function PrivacyPage() {
               <strong className="font-semibold text-text">Kötüye kullanıma karşı sayaçlar:</strong>{" "}
               giriş, hesap açma ve kurtarma denemelerini sınırlamak için tutulur. İnternet (IP)
               adresin ve kullanıcı adın bu sayaçlarda okunur hâlde durmaz; yalnız geri çevrilemeyen
-              birer izleri tutulur (HMAC). Bir günden eski sayaçlar, yeni denemeler kaydedilirken
-              silinir.
+              birer izleri tutulur. Bir günden eski sayaçlar, yeni denemeler kaydedilirken silinir.
             </li>
           </ul>
           <p className="mt-4">
@@ -224,6 +261,12 @@ export default async function PrivacyPage() {
             siteyi sunabilmek için istek kayıtları (örneğin IP adresi, zaman, istenen adres)
             tutabilir; bu kayıtlar sağlayıcının kendi politikasına tabidir.
           </p>
+          <Technical>
+            <p>
+              İzler: parola için scrypt, kurtarma kodu için SHA-256 özeti; sayaçlardaki adres ve
+              kullanıcı adı için HMAC.
+            </p>
+          </Technical>
 
           <H2 id="haklar">Hakların</H2>
           <p className="mt-4">

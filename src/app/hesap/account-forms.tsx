@@ -9,7 +9,7 @@ import { FormError, SubmitButton } from "@/components/account/form-parts";
 import { NewPasswordField, PasswordField } from "@/components/account/password-field";
 import { RecoveryCodePanel } from "@/components/account/recovery-code-panel";
 import { useAccountForm, type FormErrors } from "@/components/account/use-account-form";
-import { buttonSecondary } from "@/components/ui/classes";
+import { buttonDanger, buttonSecondary } from "@/components/ui/classes";
 import { newPasswordProblem, READER_MIN_PASSWORD_LENGTH } from "@/lib/auth/password-policy";
 import { normalizeUsername } from "@/lib/auth/user-schema";
 import { changePasswordAction, deleteAccountAction, newRecoveryCodeAction } from "./actions";
@@ -174,11 +174,7 @@ function DeleteRow({ username, workspaceId }: { username: string; workspaceId: s
           spellCheck={false}
           error={errors.confirmUsername ?? undefined}
         />
-        <SubmitButton
-          pending={pending}
-          pendingLabel="Siliniyor…"
-          className={`${buttonSecondary} border-accent text-accent`}
-        >
+        <SubmitButton pending={pending} pendingLabel="Siliniyor…" className={buttonDanger}>
           Hesabımı kalıcı olarak sil
         </SubmitButton>
       </form>

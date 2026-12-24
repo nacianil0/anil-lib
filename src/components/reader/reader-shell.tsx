@@ -127,6 +127,7 @@ function ReaderShellInner({
 }: Props) {
   const { ready, setCurrentArticle, recordPosition, setCompleted, entryOf } = useReaderProgress();
   const {
+    recordState,
     progressOf,
     savedPlaceOf,
     savePlace,
@@ -136,6 +137,12 @@ function ReaderShellInner({
     resetVersionOf,
   } = useReaderData();
   const resetVersion = resetVersionOf(current.articleId);
+  // On a device new to the account a chapter opens once the account has said where the
+  // reader was, or could not be asked. Opened sooner, it would start from the top and that
+  // would be recorded as their place. It never closes again: a later retry asks anew.
+  const known = ready && (!isSeries || recordState === "known");
+  const [opened, setOpened] = useState(false);
+  if (!opened && (known || (ready && recordState === "missing"))) setOpened(true);
   const { preferences, updatePreference } = useReaderPreferences();
 
   // Both bodies are in the page and the stylesheet shows one of them, so switching asks the
@@ -161,9 +168,9 @@ function ReaderShellInner({
   // refreshes lastReadAt and must not flip the notice or the resume pill mid-article.
   // A progress reset arriving mid-visit is the one exception: that reading is gone.
   const revisedSinceRead = useMemo(
-    () => (ready ? readBeforeRevision(entryOf(current.articleId), current.revisedAt) : false),
+    () => (opened ? readBeforeRevision(entryOf(current.articleId), current.revisedAt) : false),
     // eslint-disable-next-line react-hooks/exhaustive-deps -- frozen per article on purpose
-    [ready, current.articleId, current.revisedAt, resetVersion],
+    [opened, current.articleId, current.revisedAt, resetVersion],
   );
   const readingAreaRef = useRef<HTMLElement>(null);
   const [activeHeadingId, setActiveHeadingId] = useState<string | null>(null);
@@ -243,8 +250,6 @@ function ReaderShellInner({
     onTurn: turnPage,
   });
 
-  const readyRef = useRef(ready);
-  readyRef.current = ready;
   const restoringRef = useRef(false);
   const lastRecordRef = useRef(0);
   // Whether the view was put at a stored position on this visit, and the reset version
@@ -259,7 +264,7 @@ function ReaderShellInner({
    * scroll event overwrites the stored position with the top of the article before
    * the reader ever sees where they were.
    */
-  const restoreRef = useRef({ unitId: "", mode: "", done: false });
+  const restoreRef = useRef({ unitId: "", mode: "", known: false, done: false });
   /** A scroll the record has not caught up with yet; see `recordHere`. */
   const unsavedRef = useRef(false);
   /** Running while a jump the reader asked for moves the text; see `noteJump`. */
@@ -449,17 +454,17 @@ function ReaderShellInner({
     [addHighlight, say],
   );
 
-  // Record the visited article once progress has hydrated (avoids clobbering saved state).
+  // Record the visited article once its record is there (avoids clobbering saved state).
   useEffect(() => {
-    if (!ready || !resolved) return;
+    if (!opened || !resolved) return;
     setCurrentArticle(unitId);
-  }, [ready, resolved, unitId, setCurrentArticle]);
+  }, [opened, known, resolved, unitId, setCurrentArticle]);
 
   /** Stores where the reader is in the body on screen, unless that is not their place yet. */
   const recordHere = useCallback(
     ({ ratio, headingId } = measure()) => {
       const restore = restoreRef.current;
-      if (!readyRef.current || !restore.done || restore.unitId !== unitId) return;
+      if (!restore.done || restore.unitId !== unitId) return;
       // A preference change reflows the text under the reader before the position is
       // put back; recording in that window would save a place they never read to.
       if (isLayoutSettling()) return;
@@ -552,7 +557,7 @@ function ReaderShellInner({
     closeNotice();
     unsavedRef.current = false;
     if (returnToBody()) {
-      restoreRef.current = { unitId, mode: effectiveMode, done: true };
+      restoreRef.current = { ...restoreRef.current, unitId, mode: effectiveMode, done: true };
       setActiveHeadingId(measure().headingId);
     } else {
       window.scrollTo(0, 0);
@@ -582,12 +587,23 @@ function ReaderShellInner({
   tellArrivalRef.current = tellArrival;
   const restoredUnitRef = useRef<string | null>(null);
   useEffect(() => {
-    if (!ready || !resolved) return;
+    if (!opened || !resolved) return;
     const restore = restoreRef.current;
-    if (restore.unitId === unitId && restore.mode === effectiveMode) return;
+    // The chapter was opened without the account's record, and what has come since puts the
+    // reader further on than they are here.
+    const stored = progressOf(unitId);
+    const learned =
+      restore.unitId === unitId &&
+      known &&
+      !restore.known &&
+      (stored?.scrollRatio ?? 0) > measure().ratio + STARTED_RATIO;
+    if (restore.unitId === unitId && restore.mode === effectiveMode && !learned) {
+      restore.known = known;
+      return;
+    }
     // The same text laid out anew keeps its reader where they are; they came from nowhere.
-    const relaidOut = isSeries && restore.unitId === unitId;
-    const restoring = { unitId, mode: effectiveMode, done: false };
+    const relaidOut = isSeries && restore.unitId === unitId && !learned;
+    const restoring = { unitId, mode: effectiveMode, known, done: false };
     restoreRef.current = restoring;
     const switched = restoredUnitRef.current !== null && restoredUnitRef.current !== unitId;
     restoredUnitRef.current = unitId;
@@ -597,7 +613,7 @@ function ReaderShellInner({
 
     const params = new URLSearchParams(window.location.search);
     const explicitPlace = params.has("place") ? savedPlaceOf(current.articleId) : null;
-    const entry = explicitPlace ?? progressOf(unitId);
+    const entry = explicitPlace ?? stored;
     const headingId = entry?.headingId ?? null;
     const ratio = entry?.scrollRatio ?? 0;
     const anchor = entry?.anchor ?? null;
@@ -668,12 +684,14 @@ function ReaderShellInner({
       window.requestAnimationFrame(run);
     }
   }, [
-    ready,
+    opened,
+    known,
     resolved,
     current.articleId,
     unitId,
     effectiveMode,
     isSeries,
+    measure,
     progressOf,
     savedPlaceOf,
     captureAnchor,
@@ -690,7 +708,7 @@ function ReaderShellInner({
 
   const ozetUnitId = readingUnitId(current.articleId, "ozet");
   useOzetCompletion({
-    active: view === "ozet" && ready && resolved,
+    active: view === "ozet" && opened && resolved,
     unitId: ozetUnitId,
     wordCount: ozetBody?.wordCount ?? 0,
     completed: entryOf(ozetUnitId).completed,
@@ -1056,7 +1074,11 @@ export function ReaderShell({
 }: Props & { workspaceId: string; mode?: ReaderDataMode }) {
   return (
     <ReaderPreferencesProvider>
-      <ReaderProgressProvider workspaceId={workspaceId} mode={mode}>
+      <ReaderProgressProvider
+        workspaceId={workspaceId}
+        mode={mode}
+        asksFirst={Boolean(props.isSeries)}
+      >
         <ReaderShellInner {...props} />
       </ReaderProgressProvider>
     </ReaderPreferencesProvider>

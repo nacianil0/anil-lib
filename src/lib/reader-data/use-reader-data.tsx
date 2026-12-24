@@ -239,10 +239,16 @@ export function ReaderDataProvider({
   children,
   workspaceId,
   mode = "account",
+  asksFirst = true,
 }: {
   children: ReactNode;
   workspaceId: string;
   mode?: ReaderDataMode;
+  /**
+   * Whether progress waits for the account's first answer on a device new to it. The
+   * archive's reader does not wait: it records from the moment it opens.
+   */
+  asksFirst?: boolean;
 }) {
   const localOnly = mode === "local";
   const [data, setData] = useState<ReaderData>(() =>
@@ -312,17 +318,23 @@ export function ReaderDataProvider({
     try {
       const snapshot = dataRef.current;
       const adoptReset = freshRef.current;
+      // Until the account has answered once, this device cannot tell reading on from starting
+      // over. Its progress waits for that answer instead of being written over the account's.
+      const firstAnswer = asksFirst && snapshot.lastSyncAt === null;
+      const operations = firstAnswer
+        ? snapshot.outbox.filter((operation) => operation.entityType !== "progress")
+        : snapshot.outbox;
       const response = await requestReaderSync({
         cursor: snapshot.cursor,
         resetVersion: adoptReset ? null : snapshot.resetVersion,
         seriesResetVersions: Object.fromEntries(
           snapshot.seriesResets.map((reset) => [reset.seriesId, reset.resetVersion]),
         ),
-        operations: snapshot.outbox.slice(0, 100),
+        operations: operations.slice(0, 100),
       });
       if (!mountedRef.current) return;
       const before = dataRef.current;
-      let merged = mergeSyncResponse(before, response, { adoptReset });
+      let merged = mergeSyncResponse(before, response, { adoptReset, firstAnswer });
       freshRef.current = false;
       // The account was reset while an article is open here: the merge dropped this
       // visit along with everything else, so record it again, from nothing.
@@ -358,7 +370,7 @@ export function ReaderDataProvider({
     } finally {
       syncInFlightRef.current = false;
     }
-  }, [localOnly, persist, ready, workspaceId]);
+  }, [asksFirst, localOnly, persist, ready, workspaceId]);
 
   const scheduleSync = useCallback(() => {
     if (localOnly) return;

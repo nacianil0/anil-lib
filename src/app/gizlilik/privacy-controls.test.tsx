@@ -27,6 +27,7 @@ beforeEach(() => {
 afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();
+  Reflect.deleteProperty(Element.prototype, "scrollIntoView");
   document.documentElement.className = "";
 });
 
@@ -69,6 +70,56 @@ describe("PrivacyControls", () => {
     press("Geri al");
     expect(box).toBeChecked();
     expect(kept(LOCAL)).toBe("local");
+  });
+
+  it("a second press takes nothing away: the first can still be undone", () => {
+    render(<PrivacyControls signedIn={false} />);
+    press("Bu tarayıcıdaki okuma kayıtlarımı sil");
+    press("Bu tarayıcıdaki okuma kayıtlarımı sil");
+    expect(screen.getByRole("status")).toHaveTextContent(
+      /^Bu tarayıcıdaki okuma kayıtların silindi\.$/,
+    );
+    press("Geri al");
+    expect([kept(LOCAL), kept(ACCOUNT)]).toEqual(["local", "account"]);
+  });
+
+  it("undoes one step at a time, and says which one is left", () => {
+    render(<PrivacyControls signedIn={false} />);
+    press("Bu tarayıcıdaki okuma kayıtlarımı sil");
+    press("Okuma ayarlarını sıfırla");
+    press("Geri al");
+    expect(kept(PREFERENCES_STORAGE_KEY)).toBe(DARK);
+    expect(kept(LOCAL)).toBeNull();
+    expect(screen.getByRole("status")).toHaveTextContent(
+      "Geri alındı. Bu tarayıcıdaki okuma kayıtların silindi.",
+    );
+    press("Geri al");
+    expect(kept(LOCAL)).toBe("local");
+    expect(screen.queryByRole("button", { name: "Geri al" })).toBeNull();
+  });
+
+  it("turning the memory back on does not cost the way back to what it forgot", () => {
+    render(<PrivacyControls signedIn={false} />);
+    const box = screen.getByRole("checkbox", { name: /kaldığım yeri bu tarayıcıda sakla/ });
+    fireEvent.click(box);
+    fireEvent.click(box);
+    expect(box).toBeChecked();
+    expect(screen.getByRole("status")).toHaveTextContent("Saklanmış olan okuma kaydın silindi.");
+    press("Geri al");
+    expect(box).toBeChecked();
+    expect(kept(LOCAL)).toBe("local");
+  });
+
+  it("brings the outcome into view each time", () => {
+    const seen = vi.fn();
+    Element.prototype.scrollIntoView = seen;
+    render(<PrivacyControls signedIn={false} />);
+    expect(seen).not.toHaveBeenCalled();
+    press("Bu tarayıcıdaki okuma kayıtlarımı sil");
+    expect(seen).toHaveBeenCalledTimes(1);
+    press("Bu tarayıcıdaki okuma kayıtlarımı sil");
+    expect(seen).toHaveBeenCalledTimes(2);
+    expect(seen.mock.contexts[0]).toContainElement(screen.getByRole("button", { name: "Geri al" }));
   });
 
   it("offers a signed-in reader only what concerns them, and nothing to undo when nothing went", () => {

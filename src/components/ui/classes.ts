@@ -11,9 +11,14 @@
 export const buttonPrimary =
   "inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-accent-fill px-5 font-sans text-sm font-semibold text-white transition-opacity hover:opacity-90 disabled:cursor-wait disabled:opacity-60 aria-disabled:cursor-wait aria-disabled:opacity-60";
 
+const outlined =
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-md border px-5 font-sans text-sm font-semibold transition-colors disabled:cursor-wait disabled:opacity-60 aria-disabled:cursor-wait aria-disabled:opacity-60";
+
 /** A second, equal-weight choice next to the primary one: an outlined button. */
-export const buttonSecondary =
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-border-strong px-5 font-sans text-sm font-semibold text-text transition-colors hover:border-accent hover:text-accent disabled:cursor-wait disabled:opacity-60 aria-disabled:cursor-wait aria-disabled:opacity-60";
+export const buttonSecondary = `${outlined} border-border-strong text-text hover:border-accent hover:text-accent`;
+
+/** The press that cannot be taken back: outlined like the others, in the accent. */
+export const buttonDanger = `${outlined} border-accent text-accent hover:bg-accent-soft`;
 
 /** A quiet text control for headers and toolbars. */
 export const navLink =

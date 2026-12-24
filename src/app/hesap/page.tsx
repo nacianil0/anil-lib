@@ -38,7 +38,9 @@ export default async function AccountPage() {
         <p className="break-words text-base font-semibold text-text">{user.username}</p>
         <p>{accessSentence(user.role)}</p>
         {isReader && <p>Hesap açılışı: {formatDate(user.createdAt)}</p>}
-        {user.role === "user" && <p>Bu hesabı yönetici açtı. Parolanı değiştirmek için ona yaz.</p>}
+        {user.role === "user" && (
+          <p>Bu hesabı site sahibi açtı. Parolası buradan değiştirilemez.</p>
+        )}
       </AccountHeading>
       <form action={logout} className="mt-5">
         <button type="submit" className={buttonSecondary}>

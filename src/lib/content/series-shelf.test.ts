@@ -29,10 +29,11 @@ describe("the series an account may read, in words", () => {
     expect(joinNames(["A", "B", "C"])).toBe("A, B ve C");
   });
 
-  it("says what each role reads", () => {
-    expect(accessSentence("reader")).toBe("Yapay Zekâ ve Güven Sınırı serilerini okuyorsun.");
-    expect(accessSentence("user")).toBe("Bütün serileri okuyorsun.");
-    expect(accessSentence("owner")).toBe("Bütün serileri ve arşivi okuyorsun.");
+  it("says what each role may read, not what it has read", () => {
+    expect(accessSentence("reader")).toBe("Bu hesapla Yapay Zekâ ve Güven Sınırı serilerini okuyabilirsin.",
+    );
+    expect(accessSentence("user")).toBe("Bu hesapla bütün serileri okuyabilirsin.");
+    expect(accessSentence("owner")).toBe("Bu hesapla bütün serileri ve arşivi okuyabilirsin.");
   });
 
   it("names what an account adds and what is open without one", () => {

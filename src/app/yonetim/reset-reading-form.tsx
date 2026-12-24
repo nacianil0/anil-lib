@@ -36,7 +36,9 @@ export function ResetReadingForm({
     form.set("userId", userId);
     if (savedPlaces) form.set("savedPlaces", "on");
     if (highlights) form.set("highlights", "on");
-    const result = await resetReadingAction(initialResetReadingState, form);
+    const result = await resetReadingAction(initialResetReadingState, form).catch(() => {
+      throw new Error("Sıfırlanamadı. Bağlantını kontrol edip yeniden dene.");
+    });
     if (result.status !== "success") {
       throw new Error(result.status === "error" ? result.message : "Sıfırlanamadı.");
     }

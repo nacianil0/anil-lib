@@ -14,6 +14,8 @@ import {
 /** What went wrong, by the field it is about; `form` is about none of them. */
 export type FormErrors = Partial<Record<string, string | null>>;
 
+const CONNECTION_LOST = "Bağlantı kurulamadı. Yazdıkların duruyor; yeniden dene.";
+
 type ActionState = { status: string; message?: string; field?: string };
 
 function errorsOf(state: ActionState): FormErrors {
@@ -58,10 +60,11 @@ function usePressEnd() {
  * field is left, the first one takes the focus when the form is sent, and what was typed
  * stays. The form is handed to its server action from here instead of through `action`
  * alone, because React empties a form after an action; `action` still carries it when it is
- * sent before the page's script has run. The server repeats every check.
+ * sent before the page's script has run. The server repeats every check, and a form that
+ * never reached it stays as it was.
  */
 export function useAccountForm<S extends ActionState>(
-  action: (previous: Awaited<S>, data: FormData) => Promise<S>,
+  action: (previous: Awaited<S>, data: FormData) => Promise<Awaited<S>>,
   initial: Awaited<S>,
   {
     check,
@@ -75,7 +78,24 @@ export function useAccountForm<S extends ActionState>(
     onResult?: (state: Awaited<S>, form: HTMLFormElement | null) => void;
   } = {},
 ) {
-  const [state, dispatch, sending] = useActionState(action, initial);
+  // Two of them, because only the action itself, not a function around it, can be posted
+  // without the page's script. The second goes on from what such a post was answered with.
+  const [posted, post] = useActionState(action, initial);
+  const [state, dispatch, sending] = useActionState(
+    async (previous: Awaited<S>, data: FormData): Promise<Awaited<S>> => {
+      try {
+        return await action(previous, data);
+      } catch (error) {
+        // What `fetch` throws. Anything else is not the reader's connection: a redirect,
+        // which Next carries as an error, or an action this release no longer has.
+        if (!(error instanceof TypeError)) throw error;
+        setErrors({ form: CONNECTION_LOST });
+        // News of an earlier sending would read as the outcome of this one.
+        return previous.status === "error" ? previous : initial;
+      }
+    },
+    posted,
+  );
   const [errors, setErrors] = useState<FormErrors>(() => errorsOf(state));
   const [waiting, setWaiting] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
@@ -135,7 +155,7 @@ export function useAccountForm<S extends ActionState>(
     pending,
     formProps: {
       ref: formRef,
-      action: dispatch,
+      action: post,
       // The browser's own bubbles speak the browser's language, not the site's.
       noValidate: true,
       onSubmit(event: FormEvent<HTMLFormElement>) {

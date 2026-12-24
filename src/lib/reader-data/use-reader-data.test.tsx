@@ -3,7 +3,7 @@ import { useEffect } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { readerDataStorageKey } from "@/lib/reader/version";
 import type { SyncRequest, SyncResponse } from "./sync-contract";
-import { emptyReaderData } from "./schema";
+import { emptyReaderData, type ProgressRecord } from "./schema";
 import type { SeriesReset } from "./series-reset";
 
 const hoisted = vi.hoisted(() => ({
@@ -11,6 +11,10 @@ const hoisted = vi.hoisted(() => ({
   serverResetVersion: 5,
   serverSeriesResets: [] as SeriesReset[],
   resetFails: false,
+  /** What the account holds from its other devices, sent with the first answer. */
+  serverProgress: [] as ProgressRecord[],
+  /** How many requests go unanswered before the server is back. */
+  failures: 0,
   /** Ids an older server does not know: it settles the write with an error. */
   unknownIds: [] as string[],
 }));
@@ -18,6 +22,10 @@ const hoisted = vi.hoisted(() => ({
 vi.mock("./sync-client", () => ({
   requestReaderSync: vi.fn(async (request: SyncRequest): Promise<SyncResponse> => {
     hoisted.requests.push(structuredClone(request));
+    if (hoisted.failures > 0) {
+      hoisted.failures -= 1;
+      throw Object.assign(new Error("down"), { status: 500 });
+    }
     return {
       cursor: 60 + hoisted.requests.length,
       resetVersion: hoisted.serverResetVersion,
@@ -31,7 +39,11 @@ vi.mock("./sync-client", () => ({
           operationId: operation.operationId,
           code: "unknown_article" as const,
         })),
-      changes: { progress: [], savedPlaces: [], highlights: [] },
+      changes: {
+        progress: request.cursor === 0 ? hoisted.serverProgress : [],
+        savedPlaces: [],
+        highlights: [],
+      },
       serverTime: new Date().toISOString(),
     };
   }),
@@ -76,9 +88,9 @@ function OpenArticle({ articleId }: { articleId: string }) {
   return null;
 }
 
-function renderOpen(articleId: string) {
+function renderOpen(articleId: string, asksFirst?: boolean) {
   return render(
-    <ReaderDataProvider workspaceId={WORKSPACE}>
+    <ReaderDataProvider workspaceId={WORKSPACE} asksFirst={asksFirst}>
       <OpenArticle articleId={articleId} />
     </ReaderDataProvider>,
   );
@@ -92,6 +104,8 @@ beforeEach(() => {
   hoisted.serverResetVersion = 5;
   hoisted.serverSeriesResets = [];
   hoisted.resetFails = false;
+  hoisted.serverProgress = [];
+  hoisted.failures = 0;
   hoisted.unknownIds = [];
   latest = null;
 });
@@ -224,9 +238,13 @@ describe("ReaderDataProvider and a server-side progress reset", () => {
     await waitFor(() => expect(latest?.resetVersion).toBe(5));
 
     expect(hoisted.requests[0].resetVersion).toBeNull();
-    expect(hoisted.requests[0].operations.map((operation) => operation.entityId)).toEqual([
-      "article-3",
-    ]);
+    // It asks first; what it has read goes out once it knows what the account holds.
+    expect(hoisted.requests[0].operations).toEqual([]);
+    await waitFor(() => expect(latest?.data.outbox).toEqual([]));
+    expect(
+      hoisted.requests[1].operations.map((operation) => [operation.entityId, operation.entityType]),
+    ).toEqual([["article-3", "progress"]]);
+    expect(hoisted.requests[1].resetVersion).toBe(5);
     expect(latest!.data.progress["article-3"]).toBeDefined();
     expect(latest!.data.currentArticleId).toBe("article-3");
     // Later requests carry the adopted version.
@@ -253,6 +271,63 @@ describe("ReaderDataProvider and a server-side progress reset", () => {
     await waitFor(() => expect(latest?.data.outbox).toEqual([]));
     expect(latest!.data.progress["article-2"]).toMatchObject({ scrollRatio: 0.5 });
     expect(latest!.resetVersion).toBe(0);
+  });
+});
+
+describe("an account's first visit on a device", () => {
+  const sentRatios = () =>
+    hoisted.requests.flatMap((request) =>
+      request.operations.flatMap((operation) =>
+        operation.entityType === "progress" ? [operation.payload.scrollRatio] : [],
+      ),
+    );
+
+  beforeEach(() => {
+    hoisted.serverResetVersion = 0;
+    hoisted.serverProgress = [record("article-1", 0.4, false)];
+  });
+
+  it("does not write the top of a chapter over the place the account holds", async () => {
+    renderOpen("article-1");
+    await waitFor(() => expect(latest?.recordState).toBe("known"));
+    await waitFor(() => expect(latest?.data.outbox).toEqual([]));
+    expect(latest!.entryOf("article-1").scrollRatio).toBe(0.4);
+    expect(sentRatios()).not.toContain(0);
+  });
+
+  it("nor when the first answer failed and the reader went on meanwhile", async () => {
+    hoisted.failures = 1;
+    renderOpen("article-1");
+    await waitFor(() => expect(latest?.recordState).toBe("missing"));
+    act(() => latest!.recordPosition("article-1", null, 0.05, null));
+    await waitFor(() => expect(latest?.recordState).toBe("known"));
+    await waitFor(() => expect(latest?.data.outbox).toEqual([]));
+    expect(latest!.entryOf("article-1").scrollRatio).toBe(0.4);
+    expect(sentRatios()).toEqual([]);
+  });
+
+  it("keeps what was read further here, and what was finished on either side", async () => {
+    hoisted.failures = 1;
+    hoisted.serverProgress = [record("article-1", 0.4, true), record("article-2", 0.7, false)];
+    renderOpen("article-1");
+    await waitFor(() => expect(latest?.recordState).toBe("missing"));
+    act(() => {
+      latest!.recordPosition("article-1", null, 0.6, null);
+      latest!.setCompleted("article-2", true);
+    });
+    await waitFor(() => expect(latest?.recordState).toBe("known"));
+    await waitFor(() => expect(latest?.data.outbox).toEqual([]));
+    expect(latest!.entryOf("article-1")).toMatchObject({ scrollRatio: 0.6, completed: true });
+    expect(latest!.entryOf("article-2")).toMatchObject({ scrollRatio: 0.7, completed: true });
+    expect(sentRatios().sort()).toEqual([0.6, 0.7]);
+  });
+
+  it("leaves the archive's reader recording from the moment it opens", async () => {
+    renderOpen("article-1", false);
+    await waitFor(() => expect(hoisted.requests).not.toHaveLength(0));
+    expect(hoisted.requests[0].operations.map((operation) => operation.entityId)).toEqual([
+      "article-1",
+    ]);
   });
 });
 

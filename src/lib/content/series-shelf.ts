@@ -72,9 +72,9 @@ export function accountSeriesText(): string {
   return asObject(readableSeries("reader").filter((entry) => !canRead(null, entry.collection)));
 }
 
-/** What the signed-in reader reads, for their own account page. */
+/** What the account opens, for its own page; whether any of it was read is not known here. */
 export function accessSentence(role: AccessRole): string {
   const readable = readableSeries(role);
-  const series = readable.length === SERIES_SHELF.length ? "Bütün serileri" : asObject(readable);
-  return `${series}${canRead(role, "archive") ? " ve arşivi" : ""} okuyorsun.`;
+  const series = readable.length === SERIES_SHELF.length ? "bütün serileri" : asObject(readable);
+  return `Bu hesapla ${series}${canRead(role, "archive") ? " ve arşivi" : ""} okuyabilirsin.`;
 }

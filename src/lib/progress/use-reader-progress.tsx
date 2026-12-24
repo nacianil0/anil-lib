@@ -29,13 +29,15 @@ export function ReaderProgressProvider({
   children,
   workspaceId,
   mode,
+  asksFirst,
 }: {
   children: ReactNode;
   workspaceId: string;
   mode?: ReaderDataMode;
+  asksFirst?: boolean;
 }) {
   return (
-    <ReaderDataProvider workspaceId={workspaceId} mode={mode}>
+    <ReaderDataProvider workspaceId={workspaceId} mode={mode} asksFirst={asksFirst}>
       {children}
     </ReaderDataProvider>
   );

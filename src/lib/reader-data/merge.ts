@@ -1,4 +1,4 @@
-import type { ReaderData, SyncMutation } from "./schema";
+import type { ProgressRecord, ReaderData, SyncMutation } from "./schema";
 import type { SyncResponse } from "./sync-contract";
 import { articleIdOf } from "./reading-unit";
 import { resetCovers, type SeriesReset } from "./series-reset";
@@ -123,6 +123,37 @@ function mutationKey(mutation: SyncMutation): string {
 }
 
 /**
+ * What a device read before it knew the account's record, met by that record. Only the
+ * place further on is kept, and what either side finished stays finished: to the device
+ * the chapter looked unread, so its opening says nothing about where the reader was.
+ */
+function meetAccountRecord(next: ReaderData, known: ProgressRecord): void {
+  const index = next.outbox.findIndex(
+    (operation) => operation.entityType === "progress" && operation.entityId === known.articleId,
+  );
+  const operation = next.outbox[index];
+  if (operation?.entityType !== "progress") return;
+  const own = operation.payload;
+  const place = own.scrollRatio > known.scrollRatio ? own : known;
+  const completed = own.completed || known.completed;
+  if (compareUpdates(own, known) < 0 || (place === known && completed === known.completed)) {
+    next.progress[known.articleId] = known;
+    next.outbox = next.outbox.filter((_, at) => at !== index);
+    return;
+  }
+  const payload = {
+    ...own,
+    headingId: place.headingId,
+    scrollRatio: place.scrollRatio,
+    anchor: place.anchor,
+    completed,
+  };
+  next.progress[known.articleId] = { ...payload, changeVersion: known.changeVersion };
+  next.outbox = next.outbox.map((item, at) => (at === index ? { ...operation, payload } : item));
+}
+
+/**
+ * `firstAnswer`: this device had never heard from the account; see `meetAccountRecord`.
  * `adoptReset`: the request came from a device with no progress from before (see
  * `holdsNoPriorProgress`), which the server treated as current. Its reset version is
  * taken over without clearing anything.
@@ -130,7 +161,7 @@ function mutationKey(mutation: SyncMutation): string {
 export function mergeSyncResponse(
   current: ReaderData,
   response: SyncResponse,
-  options: { adoptReset?: boolean } = {},
+  options: { adoptReset?: boolean; firstAnswer?: boolean } = {},
 ): ReaderData {
   const settled = new Set([
     ...response.acknowledged,
@@ -187,10 +218,11 @@ export function mergeSyncResponse(
   for (const record of response.changes.progress) {
     if (
       response.resetVersion >= current.resetVersion &&
-      !unseenResets.some((item) => resetCovers(item, record.articleId)) &&
-      !pending.has(`progress:${record.articleId}`)
-    )
-      next.progress[record.articleId] = record;
+      !unseenResets.some((item) => resetCovers(item, record.articleId))
+    ) {
+      if (!pending.has(`progress:${record.articleId}`)) next.progress[record.articleId] = record;
+      else if (options.firstAnswer) meetAccountRecord(next, record);
+    }
   }
   for (const record of response.changes.savedPlaces) {
     if (!pending.has(`saved-place:${record.articleId}`)) {

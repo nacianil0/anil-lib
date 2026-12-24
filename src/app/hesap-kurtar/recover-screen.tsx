@@ -64,9 +64,9 @@ export function RecoverScreen({ available, next }: { available: boolean; next: s
           Hesap açarken verilen kurtarma koduyla yeni bir parola belirle. Kod bir kez kullanılır;
           işlem bitince yenisi verilir.
         </p>
+        <p>Kodun yoksa hesabına dönülemez; yeni bir hesap açman gerekir.</p>
         <p>
-          Kodun yoksa hesaba buradan dönülemez. Hesabını kendin açtıysan yeni bir hesap açman
-          gerekir; site sahibi açtıysa{" "}
+          Hesabını senin için site sahibi açtıysa kurtarma kodun yoktur;{" "}
           <Link
             href="/gizlilik#iletisim"
             className="text-accent underline underline-offset-4 hover:no-underline"
