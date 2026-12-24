@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 2,
+  "classificationVersion": 1,
+  "generatedAt": "2026-12-24T00:00:00.000Z",
+  "articles": [
+    {
+      "articleId": "article_d2fe8db7-5599-43d0-940c-c05b1b25b313",
+      "title": "Sorguyu İki Kat Hızlandırdın, Ekran Ne Kadar Hızlandı?",
+      "slug": "sorguyu-iki-kat-hizlandirdin-ekran-ne-kadar-hizlandi",
+      "category": "zaman-ve-olcum",
+      "level": "intermediate",
+      "readingOrder": 1,
+      "summary": "Sipariş ekranındaki bir sorguyu indeksle iki kat hızlandırdın. Ekranın kaç kat hızlandığını ölçmeden söyleyebilir misin? Aynı soruyu işler iki kola ayrıldığında, sonra da kendi ekranında yeniden soracaksın.",
+      "tags": [
+        "performans",
+        "ekran-suresi",
+        "sql-sorgusu",
+        "indeks",
+        "olcum"
+      ],
+      "contentHash": "sha256:be8632110dd2e5d346fbe1949bab28b088f5a4251f2143800c5691d007487b34",
+      "path": "content/series-darbogaz/articles/zaman-ve-olcum/sorguyu-iki-kat-hizlandirdin-ekran-ne-kadar-hizlandi.md",
+      "relatedArticleIds": [],
+      "classificationBatch": 0
+    },
+    {
+      "articleId": "article_72d864f2-e54d-4d1b-90af-2b97ef837e5b",
+      "title": "Kendi Makinende 40 ms, Üretimde 900 ms: Program Neyi Bekliyor?",
+      "slug": "kendi-makinende-40-ms-uretimde-900-ms",
+      "category": "zaman-ve-olcum",
+      "level": "intermediate",
+      "readingOrder": 2,
+      "summary": "Aynı kod, aynı veri: sayfa senin makinende 40 ms, daha güçlü üretim sunucusunda 900 ms sürüyor. Aradaki süre nereye gidiyor ve masadaki üç öneri onun ne kadarını geri getirir?",
+      "tags": [
+        "performans",
+        "sql-sorgusu",
+        "ef-core",
+        "uretim-ortami",
+        "olcum"
+      ],
+      "contentHash": "sha256:c5837a1a1e1b73d04f53b7701a3f4bc959694ef7c16a5641b109f44f5866d82a",
+      "path": "content/series-darbogaz/articles/zaman-ve-olcum/kendi-makinende-40-ms-uretimde-900-ms.md",
+      "relatedArticleIds": [],
+      "classificationBatch": 0
+    },
+    {
+      "articleId": "article_9c4ef2dd-362d-422b-a3d6-18c150fbd687",
+      "title": "Ortalaması 100 ms Olan Yirmi Çağrı: Sayfa Kaç ms'de Açılır?",
+      "slug": "ortalamasi-100-ms-olan-yirmi-cagri",
+      "category": "zaman-ve-olcum",
+      "level": "intermediate",
+      "readingOrder": 3,
+      "summary": "İzleme ekranında yirmi servisin de ortalaması 100 ms, sayfa hepsini aynı anda çağırıyor. Önce ortalama açılış süresini tahmin edecek, sonra ekibin bir haftasını iki iyileştirmeden hangisine vereceğini seçeceksin.",
+      "tags": [
+        "performans",
+        "paralel-cagri",
+        "yanit-suresi",
+        "olcum"
+      ],
+      "contentHash": "sha256:e43791f9601f020f762d7dcbf109f47cb5847ef208ada2f4a1dd61e9834fb07c",
+      "path": "content/series-darbogaz/articles/zaman-ve-olcum/ortalamasi-100-ms-olan-yirmi-cagri.md",
+      "relatedArticleIds": [],
+      "classificationBatch": 1
+    }
+  ]
+}

@@ -104,21 +104,24 @@ Ortam (23 Aralık 2026): iki sanal çekirdekli bulut makinesi (Intel Xeon, 2,3 G
 
 ## Yayına hazırlık ölçümlerinin ortamı
 
-DB-01, DB-02, DB-03 ve DB-05 denemeleri 23 Aralık 2026'da tek bir geliştirici dizüstünde yapıldı: Intel Core i7-11800H
+DB-01, DB-02, DB-03 ve DB-05 denemeleri 23 ve 24 Aralık 2026'da tek bir geliştirici dizüstünde yapıldı: Intel Core i7-11800H
 (8 çekirdek, 16 mantıksal işlemci), 31,7 GB bellek, Windows 11. Veriler kurgusaldır. Makinede aynı anda başka işler de
-çalıştı; işlemci yükü ölçümün yanında yazılıdır. Yazıya giren ölçüm cümlesi aşağıdaki sürüm satırını ve yükü taşır.
+çalıştı; işlemci yükü ölçümün yanında yazılıdır. Yazı bu bilgiyi Kaynakça'nın son maddesinde bir kez verir.
 
 | Yazı | Sürümler |
 |---|---|
 | DB-01 | .NET 10.0.13, EF Core 10.0.9, SQL Server 2025 LocalDB CU3 (17.0.4025.3), Edge 159 (başsız) |
 | DB-02 | .NET 10.0.13, EF Core 10.0.16, Microsoft.Data.SqlClient 6.1.8, Dapper 2.1.100, SQL Server 2025 LocalDB (17.0.4025.3) |
-| DB-03 | .NET 10.0.13, SQL Server 2022 Express (16.0.1000.6), Python 3.14.7 |
+| DB-03 | .NET 10.0.13. Yüzdelik denemesi: SQL Server 2022 Express (16.0.1000.6) ve 2025 LocalDB (17.0.4025.3) |
 | DB-05 | .NET SDK 10.0.402, çalışma zamanı 10.0.13, x64, Release |
 
 Komut sütunundaki adlar deneme programlarının seçenekleridir; programlar depoda değildir. Sayılar, aksi yazmıyorsa
 ortancadır.
 
 ## DB-01: bulgular
+
+**Fikir:** Bir parçayı hızlandırmanın kazancını o parçanın toplam süredeki payı sınırlar; işler üst üste biniyorsa sayılan pay kritik yoldaki paydır.\
+**Geçersiz kılan:** Parça kritik yolun üstünde değilse ya da değişiklikten sonra kalan işler (iş boyu, öteki süreler) aynı kalmıyorsa hesap geçmez.
 
 Kaydın cevabı ayakta. 53 iddia denetlendi: 33'ü ayakta, 15'i düzeltildi, 5'i düştü.
 
@@ -163,11 +166,19 @@ süreler aynı açılışların ortalamasıdır. Örnek dağılım: yetki 200, s
 
 Gece işi (15 kayıt, 7 tekrar): sorgunun payı %95,7 iken 5.393'ten 2.705 ms'ye, pay %94,3 iken 4.039'dan 2.167 ms'ye indi.
 Kuralın geçmediği koşul da ölçüldü: 16 kişi aynı anda açıp tek veritabanı bağlantısını paylaşınca ekran yaklaşık 1,96 kat
-hızlandı. Hesap, ekranı tek kişinin açtığını varsayar.
+hızlandı. Hesap, ekranı tek kişinin açtığını varsayar. Yük %100 iken (`kontrollu 9`) 150 ms'lik kısalma ortancada 87 ms
+göründü; yazıdaki "tek koşuyla karar verme" uyarısı buna dayanır.
+
+**Doğrulanamadı:** EF Core 11, .NET 11, Firefox ve Safari çalıştırılmadı. Amdahl, Gustafson ile Yang ve Miller yayıncının
+sayfasından değil, yazıda adı geçen açık kopyalardan okundu.
 
 ## DB-02: bulgular
 
-Aritmetik doğru, sonuç hesapla ve ölçümle tutuyor. 26 iddia: 15'i doğrulandı, 9'u düzeltildi, 2'si düştü.
+**Fikir:** Art arda yürüyen işlerde süre iş ile beklemenin toplamıdır; küçük sorgularda beklemeyi gidiş dönüş sayısı ile bir gidiş dönüşün ortalama süresinin çarpımı belirler, daha hızlı işlemci yalnız işi kısaltır.\
+**Geçersiz kılan:** Yanıt büyükse, bir sorgu kilit ya da disk bekliyorsa, sorgu ağırsa ya da veritabanı uygulamayla aynı süreçteyse çarpım süreyi belirlemez.
+
+Aritmetik doğru, sonuç hesapla ve ölçümle tutuyor. İlk turda 26 iddia: 15'i doğrulandı, 9'u düzeltildi, 2'si düştü. Bağımsız
+denetim, denemelerle birlikte 61 bulguya baktı: 42'si ayakta, 14'ü düzeltildi, 5'i düştü.
 
 **Açılışın taşıması gereken koşullar:** diskten okuma sıfırdır; sayfayı tek kullanıcı açar; veritabanı başka bir erişilebilirlik
 alanındadır; sorgular art arda gider, yanıtlar küçüktür. Bunlar yazılmazsa boş işlemci ağ ile diski ayırmaz.
@@ -190,33 +201,43 @@ alanındadır; sorgular art arda gider, yanıtlar küçüktür. Bunlar yazılmaz
 | İddia | Ne oldu | Neden |
 |---|---|---|
 | Çarpan "mesafe" | Gidiş dönüşün ortalama süresi | Araya giren ağ geçidi de süreyi uzatır; ortancayla çarpmak eksik söyler |
-| Yerelde 40 ms | Varsayım olarak yazılır | Yalın sürücüyle 79 ms, EF Core ile 174 ms ölçüldü (dolu makine); 40 ms'yi söyleyen kaynak yok |
-| "İşlemci %3'ü geçmiyor" | Pencere, çekirdek sayısı ve makine yazılır | Oran bunlara bağlı |
+| Yerelde 40 ms | Örnek sayı olarak yazılır | Sakin makinede yalın sürücüyle 28, EF Core ile 62 ms ölçüldü; 40 ms'yi söyleyen kaynak yok |
+| "İşlemci %3'ü geçmiyor" | Yanına sayfanın harcadığı işlemci süresi yazılır | Yüzde makinenin kalabalık olmadığını gösterir, sayfanın hesap yapmadığını göstermez |
 | Aynı makinede çok çağrı zararsızdır | Zararı küçüktür | Birkaç yüz sorgu taşınır, on bin sorgu saniyeler sürer |
 | Bölünmüş sorgu kazanır | Satır çoğalması ek gidiş dönüşlerden pahalıysa | Küçük koleksiyonda tek sorgu daha hızlı |
 | Seçenek ikidir | Üçüncü yol: tek gidişte birden çok sonuç kümesi | [SqlDataReader, NextResult](https://learn.microsoft.com/en-us/sql/connect/ado-net/retrieve-data-by-datareader); EF Core bölünmüş sorguda bunu yapmaz |
 | Google Cloud'da aynı bölge 1 ms'nin altında | Düştü | Belgenin bugünkü hâlinde sayı yok |
 | `ASYNC_NETWORK_IO` bu kaybı gösterir | Düştü | O tür, istemcinin gelen veriyi işlemesini bekler |
 
-**Ölçümler.** 2 ms'lik uzaklık gerçek ağ değil, uygulama ile veritabanı arasına konan yerel bir bekleme katmanıdır; yazıda
-"üretimde ölçtük" denmez. İşlemci yükü %96-100'dü: oranlar ve biçim kullanılabilir, yereldeki milisaniyeler yaklaşık iki
-kat şişkindir.
+| Beklemeyi iki sayı belirler | Küçük sorgular art arda giderken | Tek gidiş dönüşlük 10,7 MB'lık yanıt 857 ms, tek bir kilit 910 ms sürdü |
+| Koleksiyonlar küçükse tek sorgu kazanır | Satır çoğalması açısından doğru, plan ayrıca ölçülür | Siparişler sayfasında tek sorgu, hareket tablosunun 150.150 satırını okuyan bir plan yüzünden 40 ms sürdü, bölünmüş sorgu 14 ms |
 
-| Deneme | Komut ve tekrar | Sonuç |
+**Ölçümler.** 2 ms'lik uzaklık gerçek ağ değil, uygulama ile veritabanı arasına konan yerel bir bekleme katmanıdır; yazıda
+"üretimde ölçtük" denmez.
+
+| Deneme | Komut, tekrar, yük | Sonuç |
 |---|---|---|
-| 430 sorgu, yalın sürücü | `d3`, 11 | Aynı makine 79,0 ms; 2 ms uzakta 984,8 ms (hesap 960) |
-| 430 sorgu, EF Core | `d3`, 11 | 174,5 ms; 1.151,1 ms (hesap 1.056) |
-| Aynı makine, veri diskte | `d3`, 11 | 1.199 ms, 167 fiziksel okuma: işlemci yine boş |
-| Tek şey değişince (taban 1.135 ms) | `d4`, 11 | Tek mantıksal işlemci ve `async` belirgin fark yapmadı; gidiş dönüş 1 ms olunca 433 ms kısaldı; 3 sorguyla 28 ms |
-| Aynı sayfa, 2 ms uzakta | `d6`, 9 | Tek tek 1.183,9; tek sorgu 89,2; bölünmüş 28,9; tek gidişte dört sonuç kümesi 16,9 ms |
-| Tek sorgu ile bölünmüş sorgunun başabaş noktası | `d7`, 9 | 2 ms uzakta 22'şer kayıt, aynı makinede 6'şar |
-| Aynı süreçte SQLite, 430 sorgu | `d8`, 7 | Yalın sürücüyle 17,1 ms, EF Core ile 76,7 ms |
-| Ortalama ile ortanca | `d10`, 25 sayfa | Hesap ortalamayla ölçümün %91'ini, ortancayla %71'ini verdi |
-| Hesabın sapması | 22 karşılaştırma | Ortanca %6,2, en çok %16,7; ölçüm hesaptan uzun |
+| 430 sorgu, yalın sürücü | `Sayfa.exe d16`, 9, %5-16 | Aynı makine 28,0 ms (27,2'si işlemcide); 2 ms uzakta 884,5 ms (hesap 879) |
+| 430 sorgu, EF Core | aynı koşu | 62,3 ve 934,0 ms (hesap 913) |
+| 429 sorgu tek komutta | `bagimsiz.exe toplu`, 11, %14 | Tek tek 922,3 ms; tek komutta 10,7 ms, 2 gidiş dönüş |
+| İki öneri | `Sayfa.exe d4`, 11, %23 | 927 ms; gidiş dönüş 1 ms olunca 511, 3 sorguyla 15 ms |
+| Aynı liste, 2 ms uzakta | `Sayfa.exe d6`, 9, %63 | Tek tek 930; tek sorgu 40; bölünmüş 14; dört sonuç kümesi 8; üç sorgu sırayla 15, aynı anda 7 ms |
+| Müşteri kartı, 2 ms uzakta | `Sayfa.exe d7`, 9, %48 | 10'ar kayıtta tek sorgu 3, bölünmüş 6 ms; 100'er kayıtta 83 ve 8 ms. Başabaş 20-28 kayıt (altı koşu) |
+| Aynı süreçte SQLite, 430 sorgu | `Sayfa.exe d8`, 7, %31 | Yalın sürücüyle 10, EF Core ile 37 ms |
+| Aynı makine, 10.320 sorgu | aynı koşu | 1.002 ve 2.081 ms |
+| İndekssiz 430 sorgu | `bagimsiz.exe indekssiz`, 5, %44 | SQL Server'da 8,9 s, SQLite'ta 8,0 s |
+| Hesabın sapması | 22 karşılaştırma | Sakin makinede en çok %7, dolu makinede en çok %17; ölçüm hesaptan uzun |
+
+**Doğrulanamadı:** gerçek ağ, şifreli bağlantı, gerçek üretim sunucusu ve çekirdeği iki kat hızlı işlemci (880 ms yalnız
+hesaptır). Gregg'in 2013 makalesinin tam metnine ulaşılamadı; yazı ondan iddia taşımaz.
 
 ## DB-03: bulgular
 
-Kaydın sayıları doğru, açılışı eksik. 37 iddia: 29'u doğrulandı, 6'sı düzeltildi, 2'si düştü.
+**Fikir:** Birçok çağrıyı aynı anda gönderip hepsini bekleyen sayfa en son biten çağrı kadar sürer; süreler toplanmaz ama yavaş bir çağrıya rastlama olasılığı çağrı sayısıyla büyür, bu yüzden sayfanın süresini çağrının ortalaması belirlemez.\
+**Geçersiz kılan:** Servisler aynı kaynağı bekleyip birlikte yavaşlıyorsa yavaş çağrılar aynı açılışta toplanır ve sayfanın ortalaması tek çağrının ortalamasına iner; ayrıca yavaş çağrının eklediği süre ya da çağrı sayısı küçükse önce tipik süreyi kısaltmak kazandırır.
+
+Kaydın sayıları doğru, açılışı eksikti. İlk turda 37 iddia: 29'u doğrulandı, 6'sı düzeltildi, 2'si düştü. Bağımsız denetim,
+denemelerle birlikte 84 bulguya baktı: 60'ı ayakta, 20'si düzeltildi, 4'ü düştü.
 
 **Açılışın taşıması gereken koşullar:** servisler birbirinden bağımsız yavaşlar; sayfa yirmi cevabın hepsini bekler; sayfanın
 kendi işi ihmal edilecek kadar kısadır; soru "ortalama" sözcüğünü korur.
@@ -245,22 +266,31 @@ kendi işi ihmal edilecek kadar kısadır; soru "ortalama" sözcüğünü korur.
 | "Birkaç servisin 99. yüzdeliği sayfanın ortancası olur" | 69 çağrı gerekir | Hesap: ln 0,5 / ln 0,99 |
 | Ortalaması 1 ms olan sunucuların %1'i 1.000 ms'yi aşar | Düştü | Olanaksız: ortalama en az 10 ms olurdu |
 | Ortanca web sayfasının istek sayısından kuyruk çıkarımı | Düştü | Tarayıcı istekleri ne bağımsız ne de hep beklenir |
+| Sayfayı en yavaş çağrı bitirir | En son biten çağrı bitirir | Çağrılar aynı anda yola çıkmıyorsa ikisi ayrılır: tarayıcı HTTP/1.1 ile aynı adrese altı bağlantı açar, 80 ms'lik yirmi çağrı 338 ms sürdü |
+| Paralelde yavaş payı azaltmak öne geçer | Ek büyük ve çağrı çoksa | Yirmi çağrıda ek yaklaşık 460 ms'yi, 2.000 ms'lik ekte çağrı sayısı beşi bulmalı |
+| Süre sınırının bedeli beşte birdir | Yalnız iki değerli örnekte | Tek çağrıların q kadarı sınırı aşıyorsa sayfaların 1 − (1 − q)^20 kadarı eksik açılır |
 
 **Karar tablosu (hesap).** Tipik süre yarıya inerse sıralı düzen %40, paralel düzen %9 kazanır. Yavaş çağrı payı yarıya
-inerse sıralı %10, paralel %39 kazanır. Yavaş çağrının eki 2.000 ms'de sabit tutuldu.
+inerse sıralı %10, paralel %39 kazanır. Yavaş çağrının eki 2.000 ms'de sabit tutuldu. Yavaşlıklar hep birlikte gelirse sayfa
+100 ms'dir; o durumda tipik süreyi yarıya indirmek 60, yavaş payı yarıya indirmek 90 ms verir.
 
-**Ölçümler.** Ağ yok, süreler `Task.Delay` ile taklit edildi; dört koşunun ortancaları.
+**Ölçümler.** Yirmi ayrı süreçte yirmi küçük HTTP servisi, 127.0.0.1 üzerinde; iki süreyi ve %1'i biz koyduk, her servis yavaş
+kalıp kalmayacağına istek geldiğinde kendi karar verdi (`YirmiSurec`, yük %88).
 
-| Yirmi çağrı | Süre |
-|---|---|
-| Yirmisi de 80 ms, `Task.WhenAll` | 83-100 ms |
-| Biri 2.080 ms | 2.085-2.106 ms |
-| Biri 2.080 ms, 200 ms sınırla | 207-217 ms, bir cevap eksik |
-| Biri 2.080 ms, 150 ms sonra yedek istek | 247-270 ms |
-| Biri 2.080 ms, 2.000 ms sonra yedek istek | 2.084-2.099 ms |
+| Deneme | Sayfa | Ortalama |
+|---|---|---|
+| Açılış sorusu (yazıda bu kullanılır) | 20.000 | 452 ± 11 ms, hesap 444. 200 ile 2.000 ms arasında biten sayfa yok |
+| Aynı düzen, ikinci koşu | 6.000 | 429 ± 19 ms |
+| Tipik süre yarıya; yavaş pay yarıya | 6.000 | 409 ± 20 ve 273 ± 15 ms (hesap 404 ve 271) |
+| Ek 200 ms: bugün, tipik yarıya, pay yarıya | 6.000 | 122, 80 ve 103 ms |
+| Üç çağrı: bugün, tipik yarıya, pay yarıya | 12.000 | 140, 98 ve 110 ms |
+| Sıralı yirmi çağrı | 3.000 | 2.025 ± 32 ms |
+| 150 ms sonra yedek istek (tek süreçli düzen) | 1.750 | 438'den 112 ms'ye, istek sayısı %1 arttı |
 
 SQL Server'da 99'u 80, biri 2.080 ms olan yüz ölçümde `PERCENTILE_DISC` 80, `PERCENTILE_CONT` 100 verdi: 99. yüzdelik tanımı
 söylenmeden yazılmaz.
+
+**Doğrulanamadı:** gerçek ağ ve ayrı makineler. Google'ın ölçümleri yalnız makalenin metninden okundu.
 
 ## DB-04: bulgular
 
@@ -350,7 +380,7 @@ hesabı yazıya girmez, sıradaki yazının cevabına götürür.
 |---|---|
 | Bütün seri | ○ ile işaretli kaynaklar okunacak; ilk beş yazının dışındaki ✓ kaynakların metni de |
 | 6-30 | .NET ve SQL Server ile hiçbir ölçüm yapılmadı |
-| DB-02 | Boştaki makinede alınan süreler ve en küçük sayaç örneği yazıldığında buraya işlenecek. Gerçek ağ ve şifreli bağlantı denenmedi |
+| DB-02 | Gerçek ağ ve şifreli bağlantı denenmedi |
 | DB-03 | `Microsoft.Extensions.Http.Resilience` paketi ve .NET Framework'ün bağlantı sınırı denenmedi |
 | DB-04 | `Process.TotalProcessorTime`, `sys.dm_exec_query_stats` ve bağlantı havuzu sınırı çalıştırılmadı |
 | DB-05 | BenchmarkDotNet, EF Core `Find` ve SQL Server'da soğuk koşu denenmedi |

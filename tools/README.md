@@ -16,7 +16,7 @@ tools/
   publish/
     04-Publish-And-Zip.cmd -> production build + paket + zip
   series/
-    check-series-content.cjs -> seri makaleleri icin butunluk denetimi (--series=ai|boun|guvenlik)
+    check-series-content.cjs -> seri makaleleri icin butunluk denetimi (--series=ai|boun|guvenlik|darbogaz)
     check-series-ozet.cjs    -> ogretici ozet denetimi: var, kendine ait, ozgun, guncel
     check-series-svg.cjs     -> seri diyagramlari icin sozlesme denetimi (asset klasoru argumani)
     sync-series-hashes.cjs   -> content_hash ve kisa tanitim dogrulama; --write ile guncelleme
@@ -132,7 +132,7 @@ olmayan yazi yayina girmez (varsayilan kuru calisma, `--write` yazar).
 
 ### Uc seri, ayni araclar
 
-`check-series-svg.cjs` disindakiler `--series=<ai|boun|guvenlik>` bayragini kabul
+`check-series-svg.cjs` disindakiler `--series=<ai|boun|guvenlik|darbogaz>` bayragini kabul
 eder; varsayilan `ai`. Seri klasorleri `ortak.cjs` icindeki `SERIES_DIRS`
 listesindedir, yeni seri oraya bir satir ekler. `check-series-svg.cjs` bayrak
 degil, dogrudan klasor yolu alir. `--kok=<yol>` depo kokunu degistirir; testler
@@ -143,6 +143,7 @@ ve deneme icerigi icindir.
 | Sifirdan Yuze: Yapay Zeka (`ai`) | `content/series/` | `docs/seri/` |
 | Mulakat Aynasi: Bogazici CmpE (`boun`) | `content/series-boun/` | `docs/seri-boun/` |
 | Guven Siniri (`guvenlik`) | `content/series-guvenlik/` | `docs/seri-guvenlik/` |
+| Darbogaz (`darbogaz`) | `content/series-darbogaz/` | `docs/seri-darbogaz/` |
 
 Var olan bir yaziyi duzelttikten sonra sira:
 

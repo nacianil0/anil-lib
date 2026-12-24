@@ -39,6 +39,12 @@ function git(...args) {
 }
 
 const base = optionOf(argv, "taban") ?? git("merge-base", "HEAD", "origin/main");
+if (!git("ls-tree", "--name-only", base, `${seriesPath}/catalog.json`)) {
+  console.log(
+    `${context.seriesKey}: seri ${base.slice(0, 7)} tabanında yok, taşınacak okur kaydı da yok`,
+  );
+  process.exit(0);
+}
 const temp = mkdtempSync(path.join(os.tmpdir(), "kayit-gecisi-"));
 process.on("exit", () => rmSync(temp, { recursive: true, force: true }));
 
@@ -98,7 +104,9 @@ function runPart(part, index) {
     child.stdout.on("data", (chunk) => (out += chunk));
     child.stderr.on("data", (chunk) => (out += chunk));
     child.on("close", () =>
-      existsSync(result) ? resolve(JSON.parse(readFileSync(result, "utf8"))) : reject(new Error(out)),
+      existsSync(result)
+        ? resolve(JSON.parse(readFileSync(result, "utf8")))
+        : reject(new Error(out)),
     );
   });
 }
@@ -146,7 +154,9 @@ async function main() {
   );
   const NAMES = { wrong: "YANLIŞ YER", edited: "düzenlenmiş", missing: "bulunamadı" };
   for (const outcome of shown) {
-    console.log(`\n  ${outcome.order}. ${outcome.slug} · ${LABELS[outcome.kind]} · ${NAMES[outcome.verdict]}`);
+    console.log(
+      `\n  ${outcome.order}. ${outcome.slug} · ${LABELS[outcome.kind]} · ${NAMES[outcome.verdict]}`,
+    );
     console.log(`    eski: ${short(outcome.from)}`);
     if (outcome.to) console.log(`    yeni: ${short(outcome.to)}`);
   }

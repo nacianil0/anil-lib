@@ -143,7 +143,7 @@ yol = f"{KOK}/docs/seri-ortak/DURUM.md"
 metin, serisi = ac(yol), {s["ad"]: k for k, s in SERILER.items()}
 a, b = metin.index("## Yazılar\n") + len("## Yazılar\n"), metin.index("## Hangi terim hangi özette açıklandı")
 for blok in re.split(r"(?m)^(?=### )", metin[a:b]):
-    m = re.match(r"### (AI|BOUN|GS) (\d+) · ", blok)
+    m = re.match(rf"### ({'|'.join(serisi)}) (\d+) · ", blok)
     if m:
         kayit.setdefault((serisi[m[1]], int(m[2])), blok.strip())
 sirala = sorted(kayit, key=lambda k: (list(SERILER).index(k[0]), k[1]))

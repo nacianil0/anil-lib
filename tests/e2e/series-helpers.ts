@@ -14,7 +14,9 @@ export type Chapter = {
 export const LOCAL_KEY = "anil-lib:reader-data:v2:local";
 export const PREFERENCES_KEY = "anil-lib:reader-preferences:v1";
 
-export function chaptersOf(folder: "series" | "series-boun" | "series-guvenlik"): Chapter[] {
+type SeriesFolder = "series" | "series-boun" | "series-guvenlik" | "series-darbogaz";
+
+export function chaptersOf(folder: SeriesFolder): Chapter[] {
   const root = path.join(process.cwd(), "content", folder);
   const { articles } = JSON.parse(readFileSync(path.join(root, "catalog.json"), "utf8")) as {
     articles: Omit<Chapter, "hasOzet">[];

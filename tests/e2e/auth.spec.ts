@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { chaptersOf } from "./series-helpers";
 
 const TEST_USERNAME = "anil";
 const TEST_PASSWORD = "test-reader-pass";
@@ -24,10 +25,15 @@ test.describe("password gate", () => {
     expect(url.searchParams.get("next")).toContain("/read/");
   });
 
-  test("the Güven Sınırı series stays behind the gate, landing and chapter alike", async ({
+  test("the series for accounts stay behind the gate, landing and chapter alike", async ({
     page,
   }) => {
-    for (const path of ["/guvenlik", "/guvenlik/owasp-top-10-2025-i-okumak"]) {
+    for (const path of [
+      "/guvenlik",
+      "/guvenlik/owasp-top-10-2025-i-okumak",
+      "/darbogaz",
+      `/darbogaz/${chaptersOf("series-darbogaz")[0].slug}`,
+    ]) {
       await page.goto(path);
       const url = new URL(page.url());
       expect(url.pathname, path).toBe("/login");

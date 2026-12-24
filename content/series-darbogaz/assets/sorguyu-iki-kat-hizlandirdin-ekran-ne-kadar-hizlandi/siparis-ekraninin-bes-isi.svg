@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 290" role="img" aria-label="Sipariş ekranının beş işi basamak basamak dizili, her biri öncekinin bittiği yerde başlıyor: yetki denetimi 200, sipariş sorgusu 300, stok bilgisi 450, kargo ücreti 1.000, çizim 50 ms. Eksen 0 ile 2.000 ms arasında.">
+  <text x="12" y="37" font-size="20" text-anchor="start" fill="var(--text)">yetki denetimi</text>
+  <rect x="196" y="14" width="42" height="32" fill="var(--surface-muted)" stroke="var(--text-faint)" stroke-width="1" />
+  <text x="248" y="37" font-size="20" text-anchor="start" fill="var(--text-muted)">200 ms</text>
+  <line x1="238" y1="46" x2="238" y2="60" stroke="var(--text-faint)" stroke-width="1" stroke-dasharray="4 4" />
+  <text x="12" y="83" font-size="20" font-weight="bold" text-anchor="start" fill="var(--accent)">sipariş sorgusu</text>
+  <rect x="238" y="60" width="63" height="32" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2" />
+  <text x="311" y="83" font-size="20" font-weight="bold" text-anchor="start" fill="var(--accent)">300 ms</text>
+  <line x1="301" y1="92" x2="301" y2="106" stroke="var(--text-faint)" stroke-width="1" stroke-dasharray="4 4" />
+  <text x="12" y="129" font-size="20" text-anchor="start" fill="var(--text)">stok bilgisi</text>
+  <rect x="301" y="106" width="94.5" height="32" fill="var(--surface-muted)" stroke="var(--text-faint)" stroke-width="1" />
+  <text x="405.5" y="129" font-size="20" text-anchor="start" fill="var(--text-muted)">450 ms</text>
+  <line x1="395.5" y1="138" x2="395.5" y2="152" stroke="var(--text-faint)" stroke-width="1" stroke-dasharray="4 4" />
+  <text x="12" y="175" font-size="20" text-anchor="start" fill="var(--text)">kargo ücreti</text>
+  <rect x="395.5" y="152" width="210" height="32" fill="var(--surface-muted)" stroke="var(--text-faint)" stroke-width="1" />
+  <text x="385.5" y="175" font-size="20" text-anchor="end" fill="var(--text-muted)">1.000 ms</text>
+  <line x1="605.5" y1="184" x2="605.5" y2="198" stroke="var(--text-faint)" stroke-width="1" stroke-dasharray="4 4" />
+  <text x="12" y="221" font-size="20" text-anchor="start" fill="var(--text)">çizim</text>
+  <rect x="605.5" y="198" width="10.5" height="32" fill="var(--surface-muted)" stroke="var(--text-faint)" stroke-width="1" />
+  <text x="595.5" y="221" font-size="20" text-anchor="end" fill="var(--text-muted)">50 ms</text>
+  <line x1="196" y1="246" x2="616" y2="246" stroke="var(--text-muted)" stroke-width="2" />
+  <line x1="196" y1="240" x2="196" y2="252" stroke="var(--text-muted)" stroke-width="2" />
+  <line x1="616" y1="240" x2="616" y2="252" stroke="var(--text-muted)" stroke-width="2" />
+  <text x="196" y="276" font-size="20" text-anchor="start" fill="var(--text)">0</text>
+  <text x="616" y="276" font-size="20" font-weight="bold" text-anchor="end" fill="var(--text)">2.000 ms</text>
+</svg>

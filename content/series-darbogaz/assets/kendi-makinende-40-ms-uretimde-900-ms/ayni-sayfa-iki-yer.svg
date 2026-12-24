@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 194" role="img" aria-label="İki yatay çubuk. Üstteki senin makinendeki 40 ms. Alttaki üretimdeki 900 ms; ilk bölümü aynı tonla boyalı, kalanı boş ve soru işaretli.">
+  <text x="12" y="26" font-size="20" text-anchor="start" fill="var(--text)">senin makinende</text>
+  <rect x="12" y="38" width="24" height="44" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2" />
+  <text x="48" y="67" font-size="20" font-weight="bold" text-anchor="start" fill="var(--text)">40 ms</text>
+  <text x="12" y="124" font-size="20" text-anchor="start" fill="var(--text)">üretimde</text>
+  <rect x="36" y="136" width="516" height="44" fill="none" stroke="var(--text-muted)" stroke-width="2" stroke-dasharray="6 5" />
+  <rect x="12" y="136" width="24" height="44" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2" />
+  <text x="294" y="168" font-size="28" font-weight="bold" text-anchor="middle" fill="var(--text-muted)">?</text>
+  <text x="562" y="165" font-size="20" font-weight="bold" text-anchor="start" fill="var(--text)">900 ms</text>
+</svg>

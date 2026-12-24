@@ -25,7 +25,7 @@
  *
  * Öğretici özetin denetimi ayrıdır: check-series-ozet.cjs.
  *
- * Kullanım: node tools/series/check-series-content.cjs [--series=ai|boun|guvenlik] [klasör]
+ * Kullanım: node tools/series/check-series-content.cjs [--series=ai|boun|guvenlik|darbogaz] [klasör]
  */
 const { readFileSync } = require("node:fs");
 const path = require("node:path");

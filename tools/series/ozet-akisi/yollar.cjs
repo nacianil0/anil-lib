@@ -22,6 +22,7 @@ const SERILER = {
   ai: { icerik: "series", belge: "seri", rota: "/seri", ad: "AI" },
   boun: { icerik: "series-boun", belge: "seri-boun", rota: "/boun", ad: "BOUN" },
   guvenlik: { icerik: "series-guvenlik", belge: "seri-guvenlik", rota: "/guvenlik", ad: "GS" },
+  darbogaz: { icerik: "series-darbogaz", belge: "seri-darbogaz", rota: "/darbogaz", ad: "DB" },
 };
 
 const no = (seri, sira) => `${seri}-${String(sira).padStart(3, "0")}`;

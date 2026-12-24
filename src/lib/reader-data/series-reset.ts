@@ -6,7 +6,7 @@ import { articleIdOf } from "./reading-unit";
  * from this list, and the server maps every id to its catalog through a `Record`, so
  * adding a series here does not compile until that mapping exists.
  */
-export const SERIES_IDS = ["ai", "boun", "guvenlik"] as const;
+export const SERIES_IDS = ["ai", "boun", "guvenlik", "darbogaz"] as const;
 
 export const seriesIdSchema = z.enum(SERIES_IDS);
 export type SeriesId = z.infer<typeof seriesIdSchema>;

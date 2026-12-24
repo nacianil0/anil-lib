@@ -26,6 +26,13 @@ export const CATEGORY_LABELS: Record<Category, string> = {
   "secrets-and-integrity": "Sırlar ve Bütünlük",
   "operations-and-assurance": "İşletim ve Güvence",
   "integrated-case": "Bütünleşik Vaka",
+  "zaman-ve-olcum": "Zaman ve ölçüm",
+  "verinin-yeri": "Verinin yeri",
+  "birlikte-calisma": "Birlikte çalışma",
+  "yuk-ve-kuyruk": "Yük ve kuyruk",
+  "disk-ve-mesafe": "Disk ve mesafe",
+  "yeni-donanim": "Yeni donanım",
+  "darbogaz-sinavi": "Sınav",
 };
 
 export const LEVEL_LABELS: Record<Level, string> = {

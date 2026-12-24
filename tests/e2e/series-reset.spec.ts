@@ -12,10 +12,12 @@ function catalog(folder: string): Article[] {
 const ai = catalog("series");
 const boun = catalog("series-boun");
 const guvenlik = catalog("series-guvenlik");
+const darbogaz = catalog("series-darbogaz");
 const SERIES = {
   ai: { articles: ai, basePath: "/seri" },
   boun: { articles: boun, basePath: "/boun" },
   guvenlik: { articles: guvenlik, basePath: "/guvenlik" },
+  darbogaz: { articles: darbogaz, basePath: "/darbogaz" },
 } as const;
 const key = "anil-lib:reader-data:v2:owner";
 const device = "11111111-1111-4111-8111-111111111111";
@@ -94,6 +96,8 @@ async function prepare(page: Page) {
         boun[1].articleId,
         guvenlik[0].articleId,
         guvenlik[1].articleId,
+        darbogaz[0].articleId,
+        darbogaz[1].articleId,
       ],
     },
   );
@@ -105,7 +109,7 @@ async function prepare(page: Page) {
 }
 
 for (const mobile of [false, true]) {
-  for (const seriesId of ["ai", "boun", "guvenlik"] as const) {
+  for (const seriesId of ["ai", "boun", "guvenlik", "darbogaz"] as const) {
     test(`${seriesId} scoped reset with confirmation (${mobile ? "mobile" : "desktop"})`, async ({
       page,
     }, testInfo) => {

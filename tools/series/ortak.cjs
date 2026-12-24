@@ -9,7 +9,12 @@ const { existsSync, readFileSync, readdirSync, statSync } = require("node:fs");
 const path = require("node:path");
 
 /** Seri anahtarı → `content/` altındaki klasör. Yeni seri buraya bir satır ekler. */
-const SERIES_DIRS = { ai: "series", boun: "series-boun", guvenlik: "series-guvenlik" };
+const SERIES_DIRS = {
+  ai: "series",
+  boun: "series-boun",
+  guvenlik: "series-guvenlik",
+  darbogaz: "series-darbogaz",
+};
 
 function optionOf(argv, name) {
   const raw = argv.find((arg) => arg.startsWith(`--${name}=`));

@@ -13,13 +13,13 @@
  */
 export type AccessRole = "owner" | "user" | "reader";
 
-/** Every readable collection: the three series plus the owner's pre-series archive. */
-export type ReadableCollection = "ai" | "guvenlik" | "boun" | "archive";
+/** Every readable collection: the series plus the owner's pre-series archive. */
+export type ReadableCollection = "ai" | "guvenlik" | "darbogaz" | "boun" | "archive";
 
 const COLLECTIONS_BY_ROLE: Record<AccessRole, readonly ReadableCollection[]> = {
-  owner: ["ai", "guvenlik", "boun", "archive"],
-  user: ["ai", "guvenlik", "boun"],
-  reader: ["ai", "guvenlik"],
+  owner: ["ai", "guvenlik", "darbogaz", "boun", "archive"],
+  user: ["ai", "guvenlik", "darbogaz", "boun"],
+  reader: ["ai", "guvenlik", "darbogaz"],
 };
 
 /** Published to everyone, without an account. Only the AI series. */

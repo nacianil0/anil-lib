@@ -64,7 +64,7 @@ Aşağıdakiler yazının ne yapacağını söyler; hangi başlıkla ya da hangi
 6. **Köprü.** Yazının son sözü, yol haritasında sıradaki yazının Köprü sorusudur. Soru bu yazıda kurulan bilgiden doğar,
    cevabı ima edilmez, yazı numarası geçmez.
 7. **Yük.** En çok üç yeni kavram; ilk geçişte Türkçe ve İngilizce adıyla. Fazlası sonraki yazıya kalır.
-8. **Sayı.** Kaynaktan gelen sayı koşuluyla, kendi ölçümümüz 6. bölümdeki ortam satırıyla yazılır.
+8. **Sayı.** Kaynaktan gelen sayı koşuluyla, kendi ölçümümüz 6. bölümdeki ortam kuralıyla yazılır.
 9. **Kanıt etiketi.** Kanıtlanmış (ispatı ve varsayımları), ölçülmüş (kim, hangi koşulda, ne zaman), yaygın kanı (uzman
    görüşü güçlü, ispat yok), öngörü (tarihi ve "ne görürsek fikrimizi değiştiririz"). Geleceğe uzanan bir teknolojiyi
    işleyen yazı bunu tabloyla verir; satırları yol haritasının durum tablosundadır.
@@ -109,8 +109,10 @@ hızlandırma önerisini sıralar ve tahminini çürütecek ölçümü yazar. Ba
 
 ## 6. Ölçüm ve kaynak
 
-- **Ortam satırı.** Kendi ölçümümüz işlemci, işletim sistemi, sürümler, komut ve tekrar sayısıyla yazılır. Makine başka işle
-  doluysa yükü de yazılır.
+- **Ortam.** Kendi ölçümümüz işlemci, işletim sistemi, sürümler, komut ve tekrar sayısıyla yazılır; makine başka işle
+  doluysa yükü de. Bunlar okumayı bölmez: `## Kaynakça`'nın son maddesinde, *Kendi ölçümlerimiz* adıyla bir kez durur.
+  Metindeki ölçüm cümlesi sonucu yorumlamak için gerekeni söyler: kaç tekrar, ortanca mı ortalama mı, neyin yapay olduğu;
+  yük sonucu değiştiriyorsa onu da. Yazı başına iki üç ölçüm yeter, gerisi [ARASTIRMA.md](ARASTIRMA.md)'de kalır.
 - **.NET ve SQL Server iddiası** orada denenir ya da denenmediği yazılır. Başka dilde ya da veritabanında görülen etki .NET'e
   taşınmaz.
 - **Oran**, yuvarlanmış sayıdan türetilmez.
@@ -154,3 +156,5 @@ yazma komutları [TRIGGER.md](TRIGGER.md)'dedir.
 ## Değişiklik notları
 
 - **2026-12-23:** Sözleşme kuruldu.
+- **2026-12-24:** Ölçümün ortamı metnin içinden Kaynakça'nın son maddesine alındı (6. bölüm). İlk iki yazının taslağında
+  parantez içindeki işlemci, sürüm ve komut listeleri okumayı bölüyordu.

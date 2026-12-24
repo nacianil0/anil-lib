@@ -15,7 +15,12 @@ test.use({
 });
 test.setTimeout(240_000);
 
-const SERIES = { seri: "series", boun: "series-boun", guvenlik: "series-guvenlik" } as const;
+const SERIES = {
+  seri: "series",
+  boun: "series-boun",
+  guvenlik: "series-guvenlik",
+  darbogaz: "series-darbogaz",
+} as const;
 const PANELS = '[role="dialog"]';
 
 type Page_ = { address: string; headings: number; code: number; columns: number };

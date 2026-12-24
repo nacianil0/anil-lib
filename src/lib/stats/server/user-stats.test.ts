@@ -193,7 +193,7 @@ describe("getUserStatsDetail", () => {
     const result = await getUserStatsDetail(OWNER, READER_ID);
     if (result.status !== "ok") throw new Error("expected ok");
 
-    expect(scopes.map((scope) => scope.key)).toEqual(["seri", "boun", "guvenlik"]);
+    expect(scopes.map((scope) => scope.key)).toEqual(["seri", "boun", "guvenlik", "darbogaz"]);
     expect(result.detail.articles).toHaveLength(scopes.length);
     scopes.forEach((scope, index) => {
       expect(result.detail.articles[index].rows).toHaveLength(scope.articles.length);
@@ -206,10 +206,10 @@ describe("getUserStatsDetail", () => {
       // Its summary is a record of its own: finished there, half read here.
       ozet: { completed: true, percent: 100 },
     });
-    // The third series has no reading for this account: listed, not invented.
-    expect(result.detail.articles[2].rows.every((row) => !row.completed && row.percent === 0)).toBe(
-      true,
-    );
+    // The later series have no reading for this account: listed, not invented.
+    for (const { rows } of result.detail.articles.slice(2)) {
+      expect(rows.every((row) => !row.completed && row.percent === 0)).toBe(true);
+    }
   });
 
   it("reports a missing account instead of leaking another one", async () => {

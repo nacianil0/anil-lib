@@ -42,11 +42,12 @@ const RESET = {
   ai: { seriesId: "ai", resetVersion: 10, articleIds: ["ai-1"] },
   boun: { seriesId: "boun", resetVersion: 11, articleIds: ["boun-1"] },
   guvenlik: { seriesId: "guvenlik", resetVersion: 12, articleIds: ["sec-1"] },
+  darbogaz: { seriesId: "darbogaz", resetVersion: 13, articleIds: ["db-1"] },
 } satisfies Record<string, SeriesReset>;
 
 describe("series ids", () => {
-  it("knows the three series and nothing else", () => {
-    expect(SERIES_IDS).toEqual(["ai", "boun", "guvenlik"]);
+  it("knows the published series and nothing else", () => {
+    expect(SERIES_IDS).toEqual(["ai", "boun", "guvenlik", "darbogaz"]);
     expect(seriesIdSchema.safeParse("guvenlik").success).toBe(true);
     expect(seriesIdSchema.safeParse("archive").success).toBe(false);
     expect(seriesResetRequestSchema.safeParse({ seriesId: "guvenlik" }).success).toBe(true);
@@ -54,7 +55,7 @@ describe("series ids", () => {
   });
 
   it("keeps every series' reset version on a sync request instead of stripping one", () => {
-    const versions = { ai: 1, boun: 2, guvenlik: 3 };
+    const versions = { ai: 1, boun: 2, guvenlik: 3, darbogaz: 4 };
     expect(seriesResetVersionsSchema.parse(versions)).toEqual(versions);
     expect(syncRequestSchema.parse({ seriesResetVersions: versions }).seriesResetVersions).toEqual(
       versions,
@@ -71,9 +72,9 @@ describe("stored reader data across the third series", () => {
     expect(Object.keys(parsed.progress)).toEqual(["ai-1", "sec-1"]);
   });
 
-  it("holds a reset for each of the three series", () => {
-    const parsed = readerDataSchema.parse(blob([RESET.ai, RESET.boun, RESET.guvenlik]));
-    expect(parsed.seriesResets).toHaveLength(3);
+  it("holds a reset for every series at once", () => {
+    const parsed = readerDataSchema.parse(blob(Object.values(RESET)));
+    expect(parsed.seriesResets).toHaveLength(SERIES_IDS.length);
   });
 
   it("drops a reset for an unknown series without discarding the reading data", () => {
@@ -103,12 +104,12 @@ describe("sync responses across the third series", () => {
     serverTime: NOW,
   };
 
-  it("parses a response that reports all three series' resets", () => {
+  it("parses a response that reports every series' reset", () => {
     const parsed = syncResponseSchema.parse({
       ...base,
-      seriesResets: [RESET.ai, RESET.boun, RESET.guvenlik],
+      seriesResets: Object.values(RESET),
     });
-    expect(parsed.seriesResets).toHaveLength(3);
+    expect(parsed.seriesResets).toHaveLength(SERIES_IDS.length);
   });
 
   it("ignores a reset for a series a newer server knows and this page does not", () => {

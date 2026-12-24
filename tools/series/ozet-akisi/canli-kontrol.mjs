@@ -43,7 +43,13 @@ const katalog = (klasor) =>
   JSON.parse(oku(`content/${klasor}/catalog.json`)).articles.sort(
     (a, b) => a.readingOrder - b.readingOrder,
   );
-const [ai, boun, guvenlik, arsiv] = ["series", "series-boun", "series-guvenlik", "."].map(katalog);
+const [ai, boun, guvenlik, darbogaz, arsiv] = [
+  "series",
+  "series-boun",
+  "series-guvenlik",
+  "series-darbogaz",
+  ".",
+].map(katalog);
 const getir = async (yol) => {
   const r = await fetch(taban + yol, { redirect: "manual" });
   return { kod: r.status, yer: r.headers.get("location") ?? "", govde: await r.text() };
@@ -70,17 +76,23 @@ await Promise.all(
 const gizliYollar = [
   "/boun",
   "/guvenlik",
+  "/darbogaz",
   "/read",
   "/yonetim",
   "/hesap",
   `/boun/${boun[0].slug}`,
   `/guvenlik/${guvenlik[4].slug}`,
+  `/darbogaz/${darbogaz[0].slug}`,
   `/read/${arsiv[0].slug}`,
 ];
 await Promise.all(
   gizliYollar.map(async (yol) => {
     const r = await getir(yol);
-    bak(`kapalı ${yol.slice(0, 50)}`, kapali(r, boun[0].title, guvenlik[4].title), String(r.kod));
+    bak(
+      `kapalı ${yol.slice(0, 50)}`,
+      kapali(r, boun[0].title, guvenlik[4].title, darbogaz[0].title),
+      String(r.kod),
+    );
   }),
 );
 
@@ -109,6 +121,7 @@ const sec = (liste, n) =>
 for (const [rota, klasor] of [
   ["/boun/", "series-boun"],
   ["/guvenlik/", "series-guvenlik"],
+  ["/darbogaz/", "series-darbogaz"],
 ])
   await Promise.all(
     sec(ozetler(klasor), 3).map(async (o) => {

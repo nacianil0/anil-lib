@@ -46,6 +46,8 @@ yazı bitmiş sayılmaz. Kurallar: [STANDART.md](STANDART.md).
   bozulursa hemen geri alınır.
 - **Envanter (2026-12-23):** AI 118, BOUN 41, Güven Sınırı 12; toplam 171. Güven Sınırı 11 ve 12 aynı
   gün `main`'e girdi (`69833ee`).
+- **Yeni seri (2026-12-24):** Darboğaz, ilk üç yazısıyla. Yazılar yeni olduğu için "tam metin düzenlendi" burada
+  yazıldı ve denetlendi demektir; sayıma her yayımlanan yazıyla girer.
 - **Kapsam değişikliği (2026-12-23, akşam):** BOUN ve Güven Sınırı bekliyor; ikisinin kaldığı yer, verisi ve
   ilk adımı kendi kayıtlarında: [BOUN](../seri-boun/DEVAM.md), [Güven Sınırı](../seri-guvenlik/DEVAM.md).
   Bu turda AI serisinin 118 yazısı ile Darboğaz 1–5 bitirilir.
@@ -60,16 +62,17 @@ yazı bitmiş sayılmaz. Kurallar: [STANDART.md](STANDART.md).
 | AI | 118 | 118 | 118 | 118 | 118 | 0 |
 | BOUN | 41 | 2 | 2 | 2 | 2 | 39 |
 | GS | 12 | 2 | 2 | 2 | 2 | 10 |
-| **Hepsi** | 171 | 122 | 122 | 122 | 122 | 49 |
+| DB | 3 | 3 | 3 | 3 | 3 | 0 |
+| **Hepsi** | 174 | 125 | 125 | 125 | 125 | 49 |
 
-Sıradaki yazı: AI: kalmadı · BOUN: BOUN 3 · ispat-teknikleri-dogrudan-celiskiyle-karsi-ornekle · GS: GS 1 · owasp-top-10-2025-i-okumak
+Sıradaki yazı: AI: kalmadı · BOUN: BOUN 3 · ispat-teknikleri-dogrudan-celiskiyle-karsi-ornekle · GS: GS 1 · owasp-top-10-2025-i-okumak · DB: kalmadı
 <!-- /sayim -->
 
 ## Sıradaki somut adım
 
-AI serisi okuma sırasıyla: grup yazılır, özetleri arka arkaya okunur, `kapi.sh` ile tarayıcı testlerinden
-geçer, yayına alınır. Seri bitince özetler baştan sona bir kez daha okunur ve `"ai"`,
-`src/lib/content/series-ozet.test.ts` içindeki `COMPLETE` listesine eklenir.
+AI serisi bitti. Darboğaz'ın 4. ve 5. yazısı, kaynakları ve ölçümleri hazır olunca birer birer yazılır, sınanır ve
+yayına alınır; 5. yazıdan sonra pilot freni işler ([HANDOFF](../seri-darbogaz/HANDOFF.md)). BOUN ve Güven Sınırı kendi
+devam kayıtlarını bekler.
 
 ## Nasıl okunur
 
@@ -1057,6 +1060,27 @@ geçer, yayına alınır. Seri bitince özetler baştan sona bir kez daha okunur
 - Yazan: Opus 5.6
 - Not: Sürüm kapısı dal adını geçiriyordu; tam commit kimliği denetimi eklendi, kapının "hayır"ının anlamı ve Şekil 2'nin git switch satırı deneyle düzeltildi. Bütün bloklar Git 2.55'te yeniden çalıştırıldı (11/11 aynı), GitHub'ın 3 Aralık 2026 SHA-256 duyurusu ve Git 2.98.0 belgeleri açıldı, §29'daki iki satır (40 karakter, kural göndermesi) kapandı.
 
+### DB 1 · sorguyu-iki-kat-hizlandirdin-ekran-ne-kadar-hizlandi
+
+- Fikir ve geçersiz kılan: cevabı açık edeceği için yalnız [ARASTIRMA.md](../seri-darbogaz/ARASTIRMA.md) içinde, DB-01 bölümünün başında.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon yok
+- Yazan: Opus 5.6
+- Not: Açılışa eksik koşullar eklendi, ölçüm gerçek bir sorguyla yeniden yapıldı. Amdahl, Gustafson, Hill ile Marty, Yang ile Miller, CRISP ve EF Core kaynak kodu ham metinden okundu; 53 bulgunun 5'i düştü.
+
+### DB 2 · kendi-makinende-40-ms-uretimde-900-ms
+
+- Fikir ve geçersiz kılan: cevabı açık edeceği için yalnız [ARASTIRMA.md](../seri-darbogaz/ARASTIRMA.md) içinde, DB-02 bölümünün başında.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon yok
+- Yazan: Opus 5.6
+- Not: Açılışa altı bilgi eklendi; hesap iki ayrı düzenekle ve üç veritabanı yoluyla sınandı. EF Core, SqlClient, Azure ve SQLite belgeleri ham metinden okundu; 61 bulgunun 5'i düştü.
+
+### DB 3 · ortalamasi-100-ms-olan-yirmi-cagri
+
+- Fikir ve geçersiz kılan: cevabı açık edeceği için yalnız [ARASTIRMA.md](../seri-darbogaz/ARASTIRMA.md) içinde, DB-03 bölümünün başında.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon yok
+- Yazan: Opus 5.6
+- Not: Açılışa bağımsızlık koşulu eklendi, yönü sezdiren iki cümle çıktı; hesap yirmi ayrı süreçte 20.000 açılışla sınandı. Dean ile Barroso ham metinden okundu; 84 bulgunun 4'ü düştü.
+
 ## Hangi terim hangi özette açıklandı
 
 Özet dosyalarındaki `explains` alanından üretilir; `check-series-ozet.cjs` açıklanmadan kullanılan bir
@@ -1193,4 +1217,10 @@ terimin daha önceki bir özette bulunduğunu denetler.
 
 - 2: karar alınamadı, fail-open, fail-closed, kısmi başarısızlık, giden kutusu, hata enjeksiyonu
 - 5: commit, ebeveyn, commit kimliği, dal, ata, imaj, sığ klon
+
+**DB**
+
+- 1: pay, üst sınır, kritik yol, amdahl yasası
+- 2: iş ve bekleme, gidiş dönüş, kartezyen çoğalma
+- 3: dağılım, yüzdelik, kuyruk gecikmesi, yedek istek
 <!-- /terimler -->

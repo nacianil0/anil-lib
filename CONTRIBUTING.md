@@ -34,8 +34,8 @@ How an article and its teaching summary (öğretici özet) are written is in the
 (`docs/seri*/SOZLESME.md`) adds what is specific to that series. For any change to an article:
 
 ```bash
-node tools/series/sync-series-hashes.cjs --series=<ai|boun|guvenlik> --write
-node tools/series/check-series-content.cjs --series=<ai|boun|guvenlik>
+node tools/series/sync-series-hashes.cjs --series=<ai|boun|guvenlik|darbogaz> --write
+node tools/series/check-series-content.cjs --series=<ai|boun|guvenlik|darbogaz>
 node tools/series/check-series-svg.cjs content/<series-dir>/assets
 ```
 
@@ -43,8 +43,8 @@ A changed article makes its teaching summary out of date. Read the summary again
 text, correct it where it no longer matches, then approve it by name:
 
 ```bash
-node tools/series/ozet-onayla.cjs --series=<ai|boun|guvenlik> <slug> --write
-node tools/series/check-series-ozet.cjs --series=<ai|boun|guvenlik>
+node tools/series/ozet-onayla.cjs --series=<ai|boun|guvenlik|darbogaz> <slug> --write
+node tools/series/check-series-ozet.cjs --series=<ai|boun|guvenlik|darbogaz>
 ```
 
 A factual correction needs the source that supports it (link, and page or table where it helps).

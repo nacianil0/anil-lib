@@ -5,6 +5,11 @@ import { findUserById, listUsers } from "@/lib/auth/users";
 import type { ReaderUser } from "@/lib/auth/user-schema";
 import { BOUN_BASE_PATH, BOUN_TITLE, getBounDescriptors } from "@/lib/content/series-boun";
 import {
+  DARBOGAZ_BASE_PATH,
+  DARBOGAZ_TITLE,
+  getDarbogazDescriptors,
+} from "@/lib/content/series-darbogaz";
+import {
   GUVENLIK_BASE_PATH,
   GUVENLIK_TITLE,
   getGuvenlikDescriptors,
@@ -66,6 +71,16 @@ export function seriesScopes(): SeriesScope[] {
       title: GUVENLIK_TITLE,
       basePath: GUVENLIK_BASE_PATH,
       articles: getGuvenlikDescriptors().map((article) => ({
+        articleId: article.articleId,
+        title: article.title,
+        slug: article.slug,
+      })),
+    },
+    {
+      key: "darbogaz",
+      title: DARBOGAZ_TITLE,
+      basePath: DARBOGAZ_BASE_PATH,
+      articles: getDarbogazDescriptors().map((article) => ({
         articleId: article.articleId,
         title: article.title,
         slug: article.slug,

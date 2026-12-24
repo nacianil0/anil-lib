@@ -44,8 +44,27 @@ export const GUVENLIK_CATEGORIES = [
   "integrated-case",
 ] as const;
 
+/**
+ * Darboğaz serisinin kontrollü kategori sözlüğü (docs/seri-darbogaz/SOZLESME.md §2). Her faz bir
+ * kategoridir; anahtarlar öteki serilerin sözlükleriyle çakışmaz.
+ */
+export const DARBOGAZ_CATEGORIES = [
+  "zaman-ve-olcum",
+  "verinin-yeri",
+  "birlikte-calisma",
+  "yuk-ve-kuyruk",
+  "disk-ve-mesafe",
+  "yeni-donanim",
+  "darbogaz-sinavi",
+] as const;
+
 /** Every category a reader-facing article can carry, across all series. */
-export const ALL_CATEGORIES = [...CATEGORIES, ...BOUN_CATEGORIES, ...GUVENLIK_CATEGORIES] as const;
+export const ALL_CATEGORIES = [
+  ...CATEGORIES,
+  ...BOUN_CATEGORIES,
+  ...GUVENLIK_CATEGORIES,
+  ...DARBOGAZ_CATEGORIES,
+] as const;
 
 /** Controlled difficulty vocabulary. */
 export const LEVELS = ["beginner", "intermediate", "advanced"] as const;
@@ -53,12 +72,14 @@ export const LEVELS = ["beginner", "intermediate", "advanced"] as const;
 export type LibraryCategory = (typeof CATEGORIES)[number];
 export type BounCategory = (typeof BOUN_CATEGORIES)[number];
 export type GuvenlikCategory = (typeof GUVENLIK_CATEGORIES)[number];
+export type DarbogazCategory = (typeof DARBOGAZ_CATEGORIES)[number];
 export type Category = (typeof ALL_CATEGORIES)[number];
 export type Level = (typeof LEVELS)[number];
 
 export const categorySchema = z.enum(CATEGORIES);
 export const bounCategorySchema = z.enum(BOUN_CATEGORIES);
 export const guvenlikCategorySchema = z.enum(GUVENLIK_CATEGORIES);
+export const darbogazCategorySchema = z.enum(DARBOGAZ_CATEGORIES);
 export const allCategorySchema = z.enum(ALL_CATEGORIES);
 export const levelSchema = z.enum(LEVELS);
 
@@ -189,6 +210,10 @@ export const bounFrontmatterSchema = makeFrontmatterSchema(bounCategorySchema);
 /** Güven Sınırı series: content/series-guvenlik/catalog.json. */
 export const guvenlikCatalogSchema = makeCatalogSchema(guvenlikCategorySchema);
 export const guvenlikFrontmatterSchema = makeFrontmatterSchema(guvenlikCategorySchema);
+
+/** Darboğaz series: content/series-darbogaz/catalog.json. */
+export const darbogazCatalogSchema = makeCatalogSchema(darbogazCategorySchema);
+export const darbogazFrontmatterSchema = makeFrontmatterSchema(darbogazCategorySchema);
 
 /**
  * Series-agnostic shapes. Every per-series schema above is a narrowing of these,

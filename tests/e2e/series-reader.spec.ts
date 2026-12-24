@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { expect, test, type Locator, type Page } from "@playwright/test";
+import { chaptersOf, hydrated } from "./series-helpers";
 
 const PREFERENCES_KEY = "anil-lib:reader-preferences:v1";
 const READER_DATA_KEY = "anil-lib:reader-data:v2:owner";
@@ -28,9 +29,10 @@ const READER_PREFERENCES = {
 
 /**
  * Chapters carrying the widest figures and the widest tables. Every series renders
- * through the same pipeline and the same shell, so the other two are here to keep
+ * through the same pipeline and the same shell, so the other three are here to keep
  * the other consumers of that pipeline honest; the Güven Sınırı chapters also carry
- * code blocks and the series' widest table.
+ * code blocks and the series' widest table, the Darboğaz chapter a program and a
+ * table of results.
  */
 const ILLUSTRATED = [
   "/seri/arac-kullanimi-islev-cagrisi",
@@ -38,6 +40,7 @@ const ILLUSTRATED = [
   "/boun/yinelemeler-ve-master-teoremi",
   "/guvenlik/owasp-top-10-2025-i-okumak",
   "/guvenlik/hata-yolunda-guvenlik-a10-2025",
+  "/darbogaz/ortalamasi-100-ms-olan-yirmi-cagri",
 ];
 
 async function authenticate(page: Page) {
@@ -150,7 +153,7 @@ test.describe("series reader", () => {
           .filter((line) => line.scrollWidth > line.clientWidth)
           .map((line) => line.textContent),
       );
-    for (const chapter of [ILLUSTRATED[0], ILLUSTRATED[2], ILLUSTRATED[3]]) {
+    for (const chapter of [ILLUSTRATED[0], ILLUSTRATED[2], ILLUSTRATED[3], ILLUSTRATED[5]]) {
       await page.setViewportSize({ width: 1280, height: 900 });
       await page.goto(chapter);
       expect(
@@ -164,6 +167,21 @@ test.describe("series reader", () => {
       const drawer = page.getByRole("dialog", { name: "Okuma listesi" });
       await expect(drawer).toBeVisible();
       expect(await cut(drawer), `${chapter} 375px`).toEqual([]);
+    }
+  });
+
+  test("opens every chapter of Darboğaz in both views", async ({ page }) => {
+    await page.goto("/darbogaz");
+    for (const { slug, title } of chaptersOf("series-darbogaz")) {
+      await page.goto(`/darbogaz/${slug}`);
+      await hydrated(page);
+      await expect(page.locator("main h1")).toHaveText(title);
+      await expect(page.locator('.prose-reader[data-only-view="tam"]')).toBeVisible();
+      await page.getByRole("radio", { name: "Özet", exact: true }).click();
+      await expect(page.locator('.prose-reader[data-only-view="ozet"] p').first()).toBeVisible();
+      await expect(page.locator('.prose-reader[data-only-view="tam"]')).toBeHidden();
+      await page.getByRole("radio", { name: "Tam metin", exact: true }).click();
+      await expect(page.locator('.prose-reader[data-only-view="tam"]')).toBeVisible();
     }
   });
 

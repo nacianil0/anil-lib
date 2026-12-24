@@ -506,4 +506,6 @@ Komşu yayımlanmış konular: AI serisinde GPU, çatı çizgisi, istatistiksel 
 
 ## Değişiklik kaydı
 
-Henüz yok.
+- **2026-12-24:** 1-3. yazılar yayımlandı. Açılışlarına, cevabı tek bir sayıya bağlayan koşullar eklendi; kayıttaki kısa
+  hâlleri birden çok cevaba izin veriyordu. Yayımlanan metinle bu kayıt çelişirse metin ve
+  [ARASTIRMA.md](ARASTIRMA.md) geçerlidir.

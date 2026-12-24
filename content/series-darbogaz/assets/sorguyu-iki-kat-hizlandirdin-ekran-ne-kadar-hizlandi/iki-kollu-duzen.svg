@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 282" role="img" aria-label="Yetki denetimi (200 ms) bitince iki kol birden başlıyor. Birinci kolda sipariş sorgusu (300 ms) ve ardından stok bilgisi (450 ms), ikincisinde kargo ücreti (1.000 ms) var. Çizim (50 ms) iki kolun da bitmesini bekliyor. Kutuların boyu süreyi göstermez.">
+  <defs>
+    <marker id="db1-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--text-muted)" /></marker>
+  </defs>
+  <rect x="8" y="76" width="116" height="92" fill="var(--surface-muted)" stroke="var(--text-faint)" stroke-width="1" rx="6" />
+  <text x="66" y="103" font-size="20" text-anchor="middle" fill="var(--text)">yetki</text>
+  <text x="66" y="129" font-size="20" text-anchor="middle" fill="var(--text)">denetimi</text>
+  <text x="66" y="155" font-size="20" font-weight="bold" text-anchor="middle" fill="var(--text-muted)">200 ms</text>
+  <rect x="180" y="8" width="116" height="92" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2" rx="6" />
+  <text x="238" y="35" font-size="20" text-anchor="middle" fill="var(--accent)">sipariş</text>
+  <text x="238" y="61" font-size="20" text-anchor="middle" fill="var(--accent)">sorgusu</text>
+  <text x="238" y="87" font-size="20" font-weight="bold" text-anchor="middle" fill="var(--accent)">300 ms</text>
+  <rect x="342" y="8" width="116" height="92" fill="var(--surface-muted)" stroke="var(--text-faint)" stroke-width="1" rx="6" />
+  <text x="400" y="35" font-size="20" text-anchor="middle" fill="var(--text)">stok</text>
+  <text x="400" y="61" font-size="20" text-anchor="middle" fill="var(--text)">bilgisi</text>
+  <text x="400" y="87" font-size="20" font-weight="bold" text-anchor="middle" fill="var(--text-muted)">450 ms</text>
+  <rect x="261" y="144" width="116" height="92" fill="var(--surface-muted)" stroke="var(--text-faint)" stroke-width="1" rx="6" />
+  <text x="319" y="171" font-size="20" text-anchor="middle" fill="var(--text)">kargo</text>
+  <text x="319" y="197" font-size="20" text-anchor="middle" fill="var(--text)">ücreti</text>
+  <text x="319" y="223" font-size="20" font-weight="bold" text-anchor="middle" fill="var(--text-muted)">1.000 ms</text>
+  <rect x="516" y="76" width="116" height="92" fill="var(--surface-muted)" stroke="var(--text-faint)" stroke-width="1" rx="6" />
+  <text x="574" y="116" font-size="20" text-anchor="middle" fill="var(--text)">çizim</text>
+  <text x="574" y="142" font-size="20" font-weight="bold" text-anchor="middle" fill="var(--text-muted)">50 ms</text>
+  <line x1="126" y1="106" x2="174" y2="68" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#db1-ok)" />
+  <line x1="298" y1="54" x2="336" y2="54" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#db1-ok)" />
+  <line x1="460" y1="68" x2="510" y2="106" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#db1-ok)" />
+  <line x1="126" y1="140" x2="255" y2="186" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#db1-ok)" />
+  <line x1="379" y1="186" x2="510" y2="140" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#db1-ok)" />
+  <text x="320" y="268" font-size="18" text-anchor="middle" fill="var(--text-muted)">Kutuların boyu süreyi göstermez.</text>
+</svg>

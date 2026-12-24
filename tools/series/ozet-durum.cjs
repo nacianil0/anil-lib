@@ -25,7 +25,7 @@ if (!existsSync(recordPath)) {
   process.exit(1);
 }
 
-const LABELS = { ai: "AI", boun: "BOUN", guvenlik: "GS" };
+const LABELS = { ai: "AI", boun: "BOUN", guvenlik: "GS", darbogaz: "DB" };
 const STEPS = [
   ["okundu", /(^|·)\s*okundu\b/],
   ["tam metin", /(^|·)\s*tam metin (düzenlendi|yerinde)/],

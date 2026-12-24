@@ -8,9 +8,9 @@
       "title": "Zaman Nereye Gidiyor?",
       "description": "Bir yavaşlığı parçalarına ayırır, hangi parçayı iyileştirmenin işe yarayacağını ölçmeden önce söylersin.",
       "articles": [
-        { "order": 1, "title": "Sorguyu İki Kat Hızlandırdın, Ekran Ne Kadar Hızlandı?", "status": "planlandi" },
-        { "order": 2, "title": "Kendi Makinende 40 ms, Üretimde 900 ms: Program Neyi Bekliyor?", "status": "planlandi" },
-        { "order": 3, "title": "Ortalaması 100 ms Olan Yirmi Çağrı: Sayfa Kaç ms'de Açılır?", "status": "planlandi" },
+        { "order": 1, "title": "Sorguyu İki Kat Hızlandırdın, Ekran Ne Kadar Hızlandı?", "status": "yayinda", "slug": "sorguyu-iki-kat-hizlandirdin-ekran-ne-kadar-hizlandi" },
+        { "order": 2, "title": "Kendi Makinende 40 ms, Üretimde 900 ms: Program Neyi Bekliyor?", "status": "yayinda", "slug": "kendi-makinende-40-ms-uretimde-900-ms" },
+        { "order": 3, "title": "Ortalaması 100 ms Olan Yirmi Çağrı: Sayfa Kaç ms'de Açılır?", "status": "yayinda", "slug": "ortalamasi-100-ms-olan-yirmi-cagri" },
         { "order": 4, "title": "Günde On Milyon Kayıt Kaç Sunucu İster?", "status": "planlandi" },
         { "order": 5, "title": "Ölçüm Tahminden On Kat Hızlı Çıktı: Sevinmeli misin?", "status": "planlandi" }
       ]

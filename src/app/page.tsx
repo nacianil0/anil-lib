@@ -14,6 +14,13 @@ import {
   loadBounRoadmap,
 } from "@/lib/content/series-boun";
 import {
+  DARBOGAZ_BASE_PATH,
+  DARBOGAZ_SUBTITLE,
+  DARBOGAZ_TITLE,
+  getDarbogazDescriptors,
+  loadDarbogazRoadmap,
+} from "@/lib/content/series-darbogaz";
+import {
   GUVENLIK_BASE_PATH,
   GUVENLIK_SUBTITLE,
   GUVENLIK_TITLE,
@@ -144,6 +151,17 @@ export default async function HomePage() {
         basePath: GUVENLIK_BASE_PATH,
         articles: getGuvenlikDescriptors(),
         phases: outlinePhases(loadGuvenlikRoadmap()),
+      },
+    },
+    {
+      collection: "darbogaz",
+      entry: {
+        key: "darbogaz",
+        title: DARBOGAZ_TITLE,
+        subtitle: DARBOGAZ_SUBTITLE,
+        basePath: DARBOGAZ_BASE_PATH,
+        articles: getDarbogazDescriptors(),
+        phases: outlinePhases(loadDarbogazRoadmap()),
       },
     },
   ];

@@ -40,7 +40,7 @@ describe("series templates", () => {
     for (const file of ["SOZLESME.md", "TRIGGER.md", "HANDOFF.md"]) {
       expect(readFileSync(path.join(TEMPLATES, file), "utf8")).toContain("seri-ortak/STANDART.md");
     }
-    for (const series of ["seri", "seri-boun", "seri-guvenlik"]) {
+    for (const series of ["seri", "seri-boun", "seri-guvenlik", "seri-darbogaz"]) {
       for (const file of ["SOZLESME.md", "TRIGGER.md", "HANDOFF.md"]) {
         const text = readFileSync(path.join(process.cwd(), "docs", series, file), "utf8");
         expect(text, `docs/${series}/${file}`).toContain("seri-ortak/STANDART.md");

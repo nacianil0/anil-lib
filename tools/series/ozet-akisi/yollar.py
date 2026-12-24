@@ -14,6 +14,7 @@ SERILER = {
     "ai": {"icerik": "series", "belge": "seri", "ad": "AI"},
     "boun": {"icerik": "series-boun", "belge": "seri-boun", "ad": "BOUN"},
     "guvenlik": {"icerik": "series-guvenlik", "belge": "seri-guvenlik", "ad": "GS"},
+    "darbogaz": {"icerik": "series-darbogaz", "belge": "seri-darbogaz", "ad": "DB"},
 }
 AKIS = f"{KOK}/tools/series/ozet-akisi"
 

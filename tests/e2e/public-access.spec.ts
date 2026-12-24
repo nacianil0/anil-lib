@@ -101,6 +101,7 @@ test.describe("anonymous visitor", () => {
     for (const target of [
       "/guvenlik",
       "/guvenlik/owasp-top-10-2025-i-okumak",
+      "/darbogaz",
       "/boun",
       "/read",
       "/yonetim",
@@ -143,7 +144,7 @@ test.describe("anonymous visitor", () => {
     expect(urls).toContain("/");
     expect(urls).toContain("/gizlilik");
     for (const url of urls) {
-      expect(url).not.toMatch(/^\/(guvenlik|boun|read|yonetim|hesap|api|login|kayit)/);
+      expect(url).not.toMatch(/^\/(guvenlik|darbogaz|boun|read|yonetim|hesap|api|login|kayit)/);
     }
   });
 });

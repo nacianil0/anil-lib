@@ -213,10 +213,10 @@ export const readingSeriesResets = pgTable(
   },
   (table) => [
     primaryKey({ columns: [table.workspaceId, table.seriesId] }),
-    // Widened by drizzle/0005; must list every id in SERIES_IDS (src/lib/reader-data/series-reset.ts).
+    // Widened by drizzle/0007; must list every id in SERIES_IDS (src/lib/reader-data/series-reset.ts).
     check(
       "reading_series_resets_series_check",
-      sql`${table.seriesId} IN ('ai', 'boun', 'guvenlik')`,
+      sql`${table.seriesId} IN ('ai', 'boun', 'guvenlik', 'darbogaz')`,
     ),
   ],
 );

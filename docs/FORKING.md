@@ -44,6 +44,7 @@ node tools/series/sync-series-hashes.cjs --series=ai
 | `ai` | `content/series/` | `docs/seri/` | `/seri`, `/seri/[slug]` |
 | `guvenlik` | `content/series-guvenlik/` | `docs/seri-guvenlik/` | `/guvenlik`, `/guvenlik/[slug]` |
 | `boun` | `content/series-boun/` | `docs/seri-boun/` | `/boun`, `/boun/[slug]` |
+| `darbogaz` | `content/series-darbogaz/` | `docs/seri-darbogaz/` | `/darbogaz`, `/darbogaz/[slug]` |
 
 Read one series end to end before writing your own: its `SOZLESME.md` (the rules), `HANDOFF.md`
 (where it stands), `TRIGGER.md` (how a run starts) and a few articles with their `catalog.json`
@@ -98,15 +99,15 @@ a content directory `content/series-demo/` and a route such as `/demo`.
    without a session) rather than on `/guvenlik`; `src/app/sitemap.ts` lists only the AI series.
 9. `src/lib/reader-data/series-reset.ts` — add the key to `SERIES_IDS`; every reader-data schema
    derives from it. `src/lib/reader-data/server/series-catalogs.ts` maps each key to its catalog
-   loader, and `SERIES_CATALOGS` there and `SERIES_LABELS` (step 11) are `Record`s over the keys,
-   so the compiler points at them. `src/lib/reader-data/series-reset.test.ts` pins the list on
-   purpose; add the key there too. The sync and reset services need no edit: they derive from
-   these.
+   loader; `SERIES_CATALOGS` there is a `Record` over the keys, so the compiler points at it. A
+   catalog without articles does not parse, and the sync service loads every catalog, so the key
+   goes in together with the first article. `src/lib/reader-data/series-reset.test.ts` pins the
+   list on purpose; add the key there too. The sync and reset services need no edit: they derive
+   from these.
 10. A migration `drizzle/000N_demo_series_reset.sql` widening
     `reading_series_resets_series_check` (copy `drizzle/0005_guvenlik_series_reset.sql`), and the
     same list in `src/lib/db/schema.ts` (`src/lib/db/series-check.test.ts` compares them).
-11. `src/app/page.tsx` — a dashboard entry; `src/components/series/series-progress-reset.tsx` —
-    its short label.
+11. `src/app/page.tsx` — a dashboard entry.
 12. `tools/series/ortak.cjs` — the key in `SERIES_DIRS`; every content tool reads it from there.
 13. Optional: owner statistics (`src/lib/stats/server/user-stats.ts`, whose test pins the series
     list), the figure test's `ASSET_ROOTS` (`src/lib/content/series-assets.test.ts`), the public

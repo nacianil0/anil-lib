@@ -13,18 +13,22 @@ import {
 const MATRIX: Array<[AccessRole | null, ReadableCollection, boolean]> = [
   [null, "ai", true],
   [null, "guvenlik", false],
+  [null, "darbogaz", false],
   [null, "boun", false],
   [null, "archive", false],
   ["reader", "ai", true],
   ["reader", "guvenlik", true],
+  ["reader", "darbogaz", true],
   ["reader", "boun", false],
   ["reader", "archive", false],
   ["user", "ai", true],
   ["user", "guvenlik", true],
+  ["user", "darbogaz", true],
   ["user", "boun", true],
   ["user", "archive", false],
   ["owner", "ai", true],
   ["owner", "guvenlik", true],
+  ["owner", "darbogaz", true],
   ["owner", "boun", true],
   ["owner", "archive", true],
 ];
@@ -35,7 +39,7 @@ describe("canRead", () => {
   });
 
   it("gives a self-registered reader nothing an owner-created account lacks", () => {
-    const collections: ReadableCollection[] = ["ai", "guvenlik", "boun", "archive"];
+    const collections: ReadableCollection[] = ["ai", "guvenlik", "darbogaz", "boun", "archive"];
     for (const collection of collections) {
       if (canRead("reader", collection)) expect(canRead("user", collection)).toBe(true);
     }
@@ -60,6 +64,8 @@ describe("isPublicPath once launched", () => {
   it.each([
     "/guvenlik",
     "/guvenlik/owasp-top-10-2025-i-okumak",
+    "/darbogaz",
+    "/darbogaz/herhangi-bir-bolum",
     "/boun",
     "/boun/heap-ve-oncelik-kuyrugu",
     "/read",

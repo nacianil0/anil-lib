@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 318" role="img" aria-label="Yatay eksende milisaniye. Bir servisin yüz çağrısı birer nokta: 99 çağrı 80 ms'de üst üste, 1 çağrı 2.080 ms'de tek başına. Ortalama 100 ms'de işaretli.">
+  <line x1="16" y1="238" x2="628.8" y2="238" stroke="var(--text-muted)" stroke-width="2" />
+  <line x1="16" y1="238" x2="16" y2="245" stroke="var(--text-muted)" stroke-width="2" />
+  <text x="16" y="266" font-size="20" text-anchor="middle" fill="var(--text-muted)">0</text>
+  <line x1="158.5" y1="238" x2="158.5" y2="245" stroke="var(--text-muted)" stroke-width="2" />
+  <text x="158.5" y="266" font-size="20" text-anchor="middle" fill="var(--text-muted)">500</text>
+  <line x1="301" y1="238" x2="301" y2="245" stroke="var(--text-muted)" stroke-width="2" />
+  <text x="301" y="266" font-size="20" text-anchor="middle" fill="var(--text-muted)">1.000</text>
+  <line x1="443.5" y1="238" x2="443.5" y2="245" stroke="var(--text-muted)" stroke-width="2" />
+  <text x="443.5" y="266" font-size="20" text-anchor="middle" fill="var(--text-muted)">1.500</text>
+  <line x1="586" y1="238" x2="586" y2="245" stroke="var(--text-muted)" stroke-width="2" />
+  <text x="586" y="266" font-size="20" text-anchor="middle" fill="var(--text-muted)">2.000 ms</text>
+  <circle cx="36.5" cy="233" r="2" fill="var(--text-muted)" />
+  <circle cx="41" cy="233" r="2" fill="var(--text-muted)" />
+  <circle cx="36.5" cy="228.5" r="2" fill="var(--text-muted)" />
+  <circle cx="41" cy="228.5" r="2" fill="var(--text-muted)" />
+  <circle cx="36.5" cy="224" r="2" fill="var(--text-muted)" />
+  <circle cx="41" cy="224" r="2" fill="var(--text-muted)" />
+  <circle cx="36.5" cy="219.5" r="2" fill="var(--text-muted)" />
+  <circle cx="41" cy="219.5" r="2" fill="var(--text-muted)" />
+  <circle cx="36.5" cy="215" r="2" fill="var(--text-muted)" />
+  <circle cx="41" cy="215" r="2" fill="var(--text-muted)" />
+  <circle cx="36.5" cy="210.5" r="2" fill="var(--text-muted)" />
+  <circle cx="41" cy="210.5" r="2" fill="var(--text-muted)" />
+  <circle cx="36.5" cy="206" r="2" fill="var(--text-muted)" />
+  <circle cx="41" cy="206" r="2" fill="var(--text-muted)" />
+  <circle cx="36.5" cy="201.5" r="2" fill="var(--text-muted)" />
+  <circle cx="41" cy="201.5" r="2" fill="var(--text-muted)" />
+  <circle cx="36.5" cy="197" r="2" fill="var(--text-muted)" />
+  <circle cx="41" cy="197" r="2" fill="var(--text-muted)" />
+  <circle cx="36.5" cy="192.5" r="2" fill="var(--text-muted)" />
+  <circle cx="41" cy="192.5" r="2" fill="var(--text-muted)" />
+  <circle cx="36.5" cy="188" r="2" fill="var(--text-muted)" />
+  <circle cx="41" cy="188" r="2" fill="var(--text-muted)" />
+  <circle cx="36.5" cy="183.5" r="2" fill="var(--text-muted)" />
+  <circle cx="41" cy="183.5" r="2" fill="var(--text-muted)" />
+  <circle cx="36.5" cy="179" r="2" fill="var(--text-muted)" />
+  <circle cx="41" cy="179" r="2" fill="var(--text-muted)" />
+  <circle cx="36.5" cy="174.5" r="2" fill="var(--text-muted)" />
+  <circle cx="41" cy="174.5" r="2" fill="var(--text-muted)" />
+  <circle cx="36.5" cy="170" r="2" fill="var(--text-muted)" />
+  <circle cx="41" cy="170" r="2" fill="var(--text-muted)" />
+  <circle cx="36.5" cy="165.5" r="2" fill="var(--text-muted)" />
+  <circle cx="41" cy="165.5" r="2" fill="var(--text-muted)" />
+  <circle cx="36.5" cy="161" r="2" fill="var(--text-muted)" />
+  <circle cx="41" cy="161" r="2" fill="var(--text-muted)" />
+  <circle cx="36.5" cy="156.5" r="2" fill="var(--text-muted)" />
+  <circle cx="41" cy="156.5" r="2" fill="var(--text-muted)" />
+  <circle cx="36.5" cy="152" r="2" fill="var(--text-muted)" />
+  <circle cx="41" cy="152" r="2" fill="var(--text-muted)" />
+  <circle cx="36.5" cy="147.5" r="2" fill="var(--text-muted)" />
+  <circle cx="41" cy="147.5" r="2" fill="var(--text-muted)" />
+  <circle cx="36.5" cy="143" r="2" fill="var(--text-muted)" />
+  <circle cx="41" cy="143" r="2" fill="var(--text-muted)" />
+  <circle cx="36.5" cy="138.5" r="2" fill="var(--text-muted)" />
+  <circle cx="41" cy="138.5" r="2" fill="var(--text-muted)" />
+  <circle cx="36.5" cy="134" r="2" fill="var(--text-muted)" />
+  <circle cx="41" cy="134" r="2" fill="var(--text-muted)" />
+  <circle cx="36.5" cy="129.5" r="2" fill="var(--text-muted)" />
+  <circle cx="41" cy="129.5" r="2" fill="var(--text-muted)" />
+  <circle cx="36.5" cy="125" r="2" fill="var(--text-muted)" />
+  <circle cx="41" cy="125" r="2" fill="var(--text-muted)" />
+  <circle cx="36.5" cy="120.5" r="2" fill="var(--text-muted)" />
+  <circle cx="41" cy="120.5" r="2" fill="var(--text-muted)" />
+  <circle cx="36.5" cy="116" r="2" fill="var(--text-muted)" />
+  <circle cx="41" cy="116" r="2" fill="var(--text-muted)" />
+  <circle cx="36.5" cy="111.5" r="2" fill="var(--text-muted)" />
+  <circle cx="41" cy="111.5" r="2" fill="var(--text-muted)" />
+  <circle cx="36.5" cy="107" r="2" fill="var(--text-muted)" />
+  <circle cx="41" cy="107" r="2" fill="var(--text-muted)" />
+  <circle cx="36.5" cy="102.5" r="2" fill="var(--text-muted)" />
+  <circle cx="41" cy="102.5" r="2" fill="var(--text-muted)" />
+  <circle cx="36.5" cy="98" r="2" fill="var(--text-muted)" />
+  <circle cx="41" cy="98" r="2" fill="var(--text-muted)" />
+  <circle cx="36.5" cy="93.5" r="2" fill="var(--text-muted)" />
+  <circle cx="41" cy="93.5" r="2" fill="var(--text-muted)" />
+  <circle cx="36.5" cy="89" r="2" fill="var(--text-muted)" />
+  <circle cx="41" cy="89" r="2" fill="var(--text-muted)" />
+  <circle cx="36.5" cy="84.5" r="2" fill="var(--text-muted)" />
+  <circle cx="41" cy="84.5" r="2" fill="var(--text-muted)" />
+  <circle cx="36.5" cy="80" r="2" fill="var(--text-muted)" />
+  <circle cx="41" cy="80" r="2" fill="var(--text-muted)" />
+  <circle cx="36.5" cy="75.5" r="2" fill="var(--text-muted)" />
+  <circle cx="41" cy="75.5" r="2" fill="var(--text-muted)" />
+  <circle cx="36.5" cy="71" r="2" fill="var(--text-muted)" />
+  <circle cx="41" cy="71" r="2" fill="var(--text-muted)" />
+  <circle cx="36.5" cy="66.5" r="2" fill="var(--text-muted)" />
+  <circle cx="41" cy="66.5" r="2" fill="var(--text-muted)" />
+  <circle cx="36.5" cy="62" r="2" fill="var(--text-muted)" />
+  <circle cx="41" cy="62" r="2" fill="var(--text-muted)" />
+  <circle cx="36.5" cy="57.5" r="2" fill="var(--text-muted)" />
+  <circle cx="41" cy="57.5" r="2" fill="var(--text-muted)" />
+  <circle cx="36.5" cy="53" r="2" fill="var(--text-muted)" />
+  <circle cx="41" cy="53" r="2" fill="var(--text-muted)" />
+  <circle cx="36.5" cy="48.5" r="2" fill="var(--text-muted)" />
+  <circle cx="41" cy="48.5" r="2" fill="var(--text-muted)" />
+  <circle cx="36.5" cy="44" r="2" fill="var(--text-muted)" />
+  <circle cx="41" cy="44" r="2" fill="var(--text-muted)" />
+  <circle cx="36.5" cy="39.5" r="2" fill="var(--text-muted)" />
+  <circle cx="41" cy="39.5" r="2" fill="var(--text-muted)" />
+  <circle cx="36.5" cy="35" r="2" fill="var(--text-muted)" />
+  <circle cx="41" cy="35" r="2" fill="var(--text-muted)" />
+  <circle cx="36.5" cy="30.5" r="2" fill="var(--text-muted)" />
+  <circle cx="41" cy="30.5" r="2" fill="var(--text-muted)" />
+  <circle cx="36.5" cy="26" r="2" fill="var(--text-muted)" />
+  <circle cx="41" cy="26" r="2" fill="var(--text-muted)" />
+  <circle cx="36.5" cy="21.5" r="2" fill="var(--text-muted)" />
+  <circle cx="41" cy="21.5" r="2" fill="var(--text-muted)" />
+  <circle cx="36.5" cy="17" r="2" fill="var(--text-muted)" />
+  <circle cx="41" cy="17" r="2" fill="var(--text-muted)" />
+  <circle cx="36.5" cy="12.5" r="2" fill="var(--text-muted)" />
+  <circle cx="608.8" cy="233" r="2" fill="var(--text-muted)" />
+  <text x="58.8" y="128" font-size="20" font-weight="bold" text-anchor="start" fill="var(--text)">99 çağrı: 80 ms</text>
+  <text x="632" y="212" font-size="20" font-weight="bold" text-anchor="end" fill="var(--text)">1 çağrı: 2.080 ms</text>
+  <line x1="44.5" y1="238" x2="44.5" y2="286" stroke="var(--accent)" stroke-width="2" />
+  <text x="38.5" y="306" font-size="20" font-weight="bold" text-anchor="start" fill="var(--accent)">ortalama: 100 ms</text>
+</svg>

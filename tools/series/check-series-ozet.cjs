@@ -10,7 +10,7 @@
  * Biçim denetimi okumanın yerini tutmaz: özetin doğru, yeterli ve iyi anlatılmış olduğunu
  * yalnız onu tam metinle birlikte okuyan söyler.
  *
- * Kullanım: node tools/series/check-series-ozet.cjs [--series=ai|boun|guvenlik]
+ * Kullanım: node tools/series/check-series-ozet.cjs [--series=ai|boun|guvenlik|darbogaz]
  *   --warnings        tam metinde geçmeyen sayıları ve uzun özetleri de göster
  *   --terimler        hangi terimin ilk hangi özette açıklandığını listele
  *   --eksik-serbest   eksik özeti ve onun açıklayacağı terimi hata sayma, yalnız say

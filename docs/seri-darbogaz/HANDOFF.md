@@ -1,19 +1,19 @@
 # "Darboğaz: Bir Sistemi Ne Yavaşlatır, Ne Hızlandırır?" — Handoff
 
-Yalnız güncel durum. Kurallar [SOZLESME.md](SOZLESME.md)'de, plan [YOL-HARITASI.md](YOL-HARITASI.md)'de, kaynak kanıtı ve
+Yalnız güncel durum. Kurallar [ortak standart](../seri-ortak/STANDART.md) ile [SOZLESME.md](SOZLESME.md)'de, plan [YOL-HARITASI.md](YOL-HARITASI.md)'de, kaynak kanıtı ve
 borçlar [ARASTIRMA.md](ARASTIRMA.md)'de, üretim adımları [TRIGGER.md](TRIGGER.md)'dedir. Bu dosyaya cevap yazılmaz.
 
-Son güncelleme: 2026-12-23 · Durum: belgeler hazır, yazı yok.
+Son güncelleme: 2026-12-24 · Durum: ilk üç yazı yayında, pilot sürüyor.
 
 ## Nerede kaldık
 
 | Alan | Değer |
 |---|---|
-| Yayımlanan | 0 / 30 |
-| Yayımlanan son yazı | yok |
-| Sıradaki güvenli başlangıç | 1. ve 2. yazı, faz `faz-01`, kategori `zaman-ve-olcum` |
-| Sıradaki `classification_batch` | 0 |
-| Kod kaydı | Yapılmadı. İlk turdan önce [FORKING.md](../FORKING.md) 3. bölümdeki liste uygulanır; ondan önce `--series=darbogaz` komutları çalışmaz |
+| Yayımlanan | 3 / 30 |
+| Yayımlanan son yazı | 3. yazı, "Ortalaması 100 ms Olan Yirmi Çağrı: Sayfa Kaç ms'de Açılır?" |
+| Sıradaki güvenli başlangıç | 4. yazı, faz `faz-01`, kategori `zaman-ve-olcum` |
+| Sıradaki `classification_batch` | 2 |
+| Kod kaydı | Yapıldı (24 Aralık 2026). Seri `/darbogaz` altında, hesabı olan herkese açık; sıfırlama kaydı `drizzle/0007_darbogaz_series_reset.sql` ile veritabanına girdi |
 | Sınav | Problem seçilmedi |
 
 ## Pilot freni
@@ -42,6 +42,9 @@ Geri bildirim, cevapları açık etmeyen sözlerle işlenir: "2. ve 4. yazıda y
 | 7 | 2026-12-23 | Tur başına iki yazı; ilk beş yazı pilot | Kurallar, kalan 25 yazıdan önce gerçek bir okurla sınanır |
 | 8 | 2026-12-23 | Yazı uzunluğuna sınır yok | Konu belirler |
 | 9 | 2026-12-23 | Faz başına bir kategori; bütün yazılar `intermediate` | Okur deneyimli, konunun kuramı onun için yeni |
+| 10 | 2026-12-24 | Ölçümün ortamı metinde değil, Kaynakça'nın son maddesinde (*Kendi ölçümlerimiz*) | İlk taslaklarda parantez içindeki işlemci, sürüm ve komut listeleri okumayı bölüyordu |
+| 11 | 2026-12-24 | Açılıştaki soru, cevabı değiştirebilecek bütün koşulları kendisi söyler | Bağımsız denetim, kayıttaki kısa açılışlarla birden çok cevabın savunulabildiğini gösterdi |
+| 12 | 2026-12-24 | Deneme programları depoya girmez; okur metindeki küçük programı kendi verisiyle çalıştırır | Düzenekler tek bir makineye göre kuruldu, bakımı yazılara bir şey katmaz |
 
 ## Terim defteri
 
@@ -49,9 +52,34 @@ Bir yazı yayımlanınca açtığı terimler buraya eklenir: ilk geçişteki Tü
 
 | Yazı | Terim | İngilizcesi |
 |---|---|---|
+| 1 | pay | fraction |
+| 1 | üst sınır | upper bound |
+| 1 | kritik yol | critical path |
+| 2 | iş ve bekleme | on-CPU, off-CPU |
+| 2 | gidiş dönüş | round trip |
+| 2 | kartezyen çoğalma | cartesian explosion |
+| 3 | yüzdelik (kısaca p90) | percentile |
+| 3 | kuyruk gecikmesi | tail latency |
+| 3 | yedek istek | hedged request |
+
+Yazılar arasında aynı kalan söyleyişler: hızlanma *kat* ile (eski süre / yeni süre), kısalma *ms* ile; "sıfıra indir"
+sorusu; tek sorgu ve bölünmüş sorgu; tipik süre ve yavaş çağrıların eklediği. 3. yazıda *kuyruk* dağılımın uzun ucudur,
+sırada bekleme anlamı ilk kez 16. yazıda kurulur.
 
 ## Son çalışma raporu
 
-Henüz tur yapılmadı. Her tur bu bölümü yeniden yazar: üretilen yazılar ve kelime sayıları; doğrulanan, düzeltilen ve düşen
-iddia sayısı; kapıların sonucu; doğrulanamayanlar; hangi açılış sorusunun neden değiştiği (cevabı söylemeden); sonraki
-turun hazırlık notu.
+**24 Aralık 2026, 1-3. yazılar.** Her yazıyı bir ajan yazdı; tam metni ilk kez gören bir okur, cevabı bilmeden tahmin yapan
+bir okur, yalnız öğretici özeti gören bir okur ve kaynaklarla hesapları yeniden yapan bir denetçi üç tur sınadı. Son tur
+bulgularını ana oturum elle kapattı.
+
+| Yazı | Kelime | Öğretici özet | Şekil | Denetlenen bulgu | Ayakta / düzeltilen / düşen |
+|---|---|---|---|---|---|
+| 1 | 1.885 | 345 | 3 | 53 | 33 / 15 / 5 |
+| 2 | 2.058 | 433 | 3 | 61 | 42 / 14 / 5 |
+| 3 | 1.948 | 429 | 3 | 84 | 60 / 20 / 4 |
+
+- **Açılış soruları:** üçü de yerinde kaldı. Eksik koşullar eklendi; 3. yazıda cevabın yönünü sezdiren iki cümle çıkarıldı.
+- **Köprüler:** her yazının son sorusu bir sonrakinin açılışına çıkar; 3. yazınınki 4. yazıyı bekliyor.
+- **Doğrulanamayan:** soruların zorluğu ve yarım saatlik denemeler gerçek bir okurla sınanmadı; pilotun üç sorusu bunun için.
+  Kaynak ve ölçüm sınırları [ARASTIRMA.md](ARASTIRMA.md)'dedir.
+- **Sonraki tur:** 4. yazı. Kaynağı ve ölçümü hazırlanır, sonra yazılır; ardından yalnız 5. yazı ve pilot freni.

@@ -3,6 +3,7 @@ import "server-only";
 import type { Catalog } from "@/lib/content/schema";
 import { loadSeriesCatalog } from "@/lib/content/series";
 import { loadBounCatalog } from "@/lib/content/series-boun";
+import { loadDarbogazCatalog } from "@/lib/content/series-darbogaz";
 import { loadGuvenlikCatalog } from "@/lib/content/series-guvenlik";
 import { SERIES_IDS, type SeriesId } from "@/lib/reader-data/series-reset";
 
@@ -15,6 +16,7 @@ const SERIES_CATALOGS: Record<SeriesId, () => Catalog> = {
   ai: loadSeriesCatalog,
   boun: loadBounCatalog,
   guvenlik: loadGuvenlikCatalog,
+  darbogaz: loadDarbogazCatalog,
 };
 
 export function seriesCatalog(seriesId: SeriesId): Catalog {

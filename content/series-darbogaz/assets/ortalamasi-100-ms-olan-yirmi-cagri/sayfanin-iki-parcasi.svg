@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 252" role="img" aria-label="Aynı ölçekte iki çubuk. Sırayla: tipik süreler 1.600, yavaş çağrıların eklediği 400, toplam 2.000 ms. Aynı anda: tipik süre 80, yavaş çağrıların eklediği 364, toplam 444 ms.">
+  <text x="12" y="26" font-size="20" font-weight="bold" text-anchor="start" fill="var(--text)">sırayla: 2.000 ms</text>
+  <rect x="12" y="40" width="492.8" height="44" fill="var(--surface-muted)" stroke="var(--text-muted)" stroke-width="2" />
+  <rect x="504.8" y="40" width="123.2" height="44" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2" />
+  <text x="258.4" y="69" font-size="20" text-anchor="middle" fill="var(--text)">tipik süreler: 1.600</text>
+  <text x="566.4" y="69" font-size="20" font-weight="bold" text-anchor="middle" fill="var(--accent)">400</text>
+  <text x="628" y="108" font-size="20" text-anchor="end" fill="var(--accent)">yavaş çağrıların eklediği</text>
+  <text x="12" y="156" font-size="20" font-weight="bold" text-anchor="start" fill="var(--text)">aynı anda: 444 ms</text>
+  <rect x="12" y="170" width="24.6" height="44" fill="var(--surface-muted)" stroke="var(--text-muted)" stroke-width="2" />
+  <rect x="36.6" y="170" width="112.1" height="44" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2" />
+  <text x="92.7" y="199" font-size="20" font-weight="bold" text-anchor="middle" fill="var(--accent)">364</text>
+  <text x="24.3" y="238" font-size="20" text-anchor="middle" fill="var(--text)">80</text>
+</svg>
