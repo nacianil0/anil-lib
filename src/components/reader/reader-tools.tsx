@@ -3,6 +3,7 @@
 import {
   useEffect,
   useLayoutEffect,
+  useMemo,
   useRef,
   useState,
   type MutableRefObject,
@@ -121,7 +122,15 @@ export function ReaderTools({
 
   // The summary is short and carries no headings; marks are kept in the full text.
   const tools: Tool[] = view === "ozet" ? ["settings"] : ["toc", "marks", "settings"];
-  const markCount = highlightsFor(articleId).length + (savedPlaceOf(articleId) ? 1 : 0);
+  // As many as the list behind the button has: a mark does not vanish in the next chapter.
+  const markCount = useMemo(
+    () =>
+      [...new Set([articleId, ...chapters.map((chapter) => chapter.articleId)])].reduce(
+        (sum, id) => sum + highlightsFor(id).length + (savedPlaceOf(id) ? 1 : 0),
+        0,
+      ),
+    [articleId, chapters, highlightsFor, savedPlaceOf],
+  );
   const close = () => setOpen(null);
   const toggle = (what: Tool | "menu", opener: HTMLButtonElement) => {
     openerRef.current = opener;
@@ -283,6 +292,7 @@ export function ReaderTools({
                   frameRef={frameRef}
                   isPagedAvailable={isPagedAvailable}
                   isPaged={isPaged}
+                  resetHref={`${basePath}#ilerleme`}
                 />
                 <SyncLine className="settings-group py-2 max-md:hidden" />
               </div>
@@ -378,10 +388,12 @@ function Settings({
   frameRef,
   isPagedAvailable,
   isPaged,
+  resetHref,
 }: {
   frameRef: RefObject<HTMLElement | null>;
   isPagedAvailable: boolean;
   isPaged: boolean;
+  resetHref: string;
 }) {
   const { preferences } = useReaderPreferences();
   const [widths, setWidths] = useState<Measure[]>([]);
@@ -396,5 +408,12 @@ function Settings({
     // Focus mode gives the text the side bar's room, and more widths with it.
   }, [frameRef, isPaged, preferences.focusMode]);
 
-  return <ReadingSettingsFields isSeries isPagedAvailable={isPagedAvailable} widths={widths} />;
+  return (
+    <ReadingSettingsFields
+      isSeries
+      isPagedAvailable={isPagedAvailable}
+      widths={widths}
+      resetHref={resetHref}
+    />
+  );
 }

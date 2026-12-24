@@ -222,3 +222,39 @@ test("failed series reset leaves existing reading intact", async ({ page }) => {
   expect(data.progress[guvenlik[0].articleId].completed).toBe(true);
   await expect(page.getByRole("button", { name: "Sıfırla", exact: true })).toBeEnabled();
 });
+
+// Both first-time readers looked for the reset among the settings before finding it.
+for (const mobile of [false, true]) {
+  test(`the reader's settings lead to where its series is reset (${mobile ? "mobile" : "desktop"})`, async ({
+    page,
+  }) => {
+    if (mobile) await page.setViewportSize({ width: 390, height: 844 });
+    await page.route("**/api/reader-sync", (route) =>
+      route.fulfill({
+        json: {
+          cursor: 40,
+          resetVersion: 0,
+          acknowledged: [],
+          errors: [],
+          changes: { progress: [], savedPlaces: [], highlights: [] },
+          serverTime: at,
+        },
+      }),
+    );
+    await prepare(page);
+    await page.goto(`/darbogaz/${darbogaz[1].slug}`);
+    if (mobile) {
+      await page.getByRole("button", { name: "Menü" }).click();
+      await page.getByRole("button", { name: "Yazı boyutu ve tema" }).click();
+    } else {
+      await page.getByRole("button", { name: "Okuma ayarları" }).click();
+    }
+    const settings = page.getByRole("dialog", { name: "Okuma ayarları" });
+    await settings.getByRole("button", { name: /^İnce ayarlar/ }).click();
+    await settings.getByRole("link", { name: "Serideki ilerlemeyi sıfırla" }).click();
+    await page.waitForURL("**/darbogaz#ilerleme");
+    await expect(
+      page.getByRole("button", { name: "İlerlemeyi sıfırla", exact: true }),
+    ).toBeInViewport();
+  });
+}

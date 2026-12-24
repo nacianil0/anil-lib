@@ -158,14 +158,17 @@ function LandingContent({
             </p>
           )}
           <p>{footerNote}</p>
-          {/* Rare and destructive, so it waits at the end of the page. */}
-          <SeriesProgressReset
-            seriesId={seriesId}
-            title={roadmap.seriesTitle}
-            articleIds={articles.map((article) => article.articleId)}
-            available={ready && reading.hasRecord}
-            startHref={articles[0] && reading.hrefOf(articles[0])}
-          />
+          {/* Rare and destructive, so it waits at the end of the page; the reader's settings
+              lead here by this name. */}
+          <div id="ilerleme" className="scroll-mt-24">
+            <SeriesProgressReset
+              seriesId={seriesId}
+              title={roadmap.seriesTitle}
+              articleIds={articles.map((article) => article.articleId)}
+              available={ready && reading.hasRecord}
+              startHref={articles[0] && reading.hrefOf(articles[0])}
+            />
+          </div>
         </div>
       </main>
 

@@ -33,6 +33,13 @@ function withPlace(articleId: string) {
   };
 }
 
+const chapter = (order: number) => ({
+  articleId: `article-${order}`,
+  slug: `yazi-${order}`,
+  title: `Yazı ${order}`,
+  readingOrder: order,
+});
+
 function setup(view: ReadingView = "tam", mode: "local" | "account" = "local") {
   const textRef = createRef<HTMLDivElement>();
   const frameRef = createRef<HTMLElement>();
@@ -53,7 +60,7 @@ function setup(view: ReadingView = "tam", mode: "local" | "account" = "local") {
           onJumpToPlace={vi.fn()}
           onJumpToTarget={vi.fn()}
           onSavePlace={onSavePlace}
-          chapters={[]}
+          chapters={[chapter(1), chapter(2)]}
           basePath="/seri"
         />
         <main ref={frameRef}>
@@ -130,6 +137,33 @@ describe("ReaderTools beside a pointer", () => {
     );
     setup();
     expect(button("İşaretler, 1 kayıt")).toBeInTheDocument();
+  });
+
+  it("counts what the list behind it shows: every chapter of the series, and no other series", () => {
+    const { savedPlaces, ...data } = withPlace("article-1");
+    window.localStorage.setItem(
+      "anil-lib:reader-data:v2:test-workspace",
+      JSON.stringify({
+        ...data,
+        savedPlaces: {
+          ...savedPlaces,
+          ...withPlace("article-2").savedPlaces,
+          ...withPlace("another-series").savedPlaces,
+        },
+      }),
+    );
+    setup();
+    expect(button("İşaretler, 2 kayıt")).toBeInTheDocument();
+  });
+
+  it("shows, from the finer settings, where the reading of the series is reset", () => {
+    setup();
+    fireEvent.click(button("Okuma ayarları"));
+    const settings = within(panel("Okuma ayarları")!);
+    const reset = { name: "Serideki ilerlemeyi sıfırla" };
+    expect(settings.queryByRole("link", reset)).toBeNull();
+    fireEvent.click(settings.getByRole("button", { name: /İnce ayarlar/ }));
+    expect(settings.getByRole("link", reset)).toHaveAttribute("href", "/seri#ilerleme");
   });
 });
 

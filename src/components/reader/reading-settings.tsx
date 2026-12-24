@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useId, useRef, useState } from "react";
+import Link from "next/link";
 import { ChevronLeft, ChevronRight, Minus, Plus, SlidersHorizontal, X } from "lucide-react";
 import { Segmented, type Segment } from "@/components/ui/segmented";
 import { UI } from "@/lib/content/labels";
@@ -108,10 +109,13 @@ export function ReadingSettingsFields({
   isPagedAvailable,
   isSeries = false,
   widths = MEASURES,
+  resetHref,
 }: {
   isPagedAvailable: boolean;
   isSeries?: boolean;
   widths?: readonly Measure[];
+  /** Where the reading of this series is reset; it is looked for among the settings. */
+  resetHref?: string;
 }) {
   const { preferences, updatePreference, resetPreferences } = useReaderPreferences();
   const [hyphenates, setHyphenates] = useState(!isSeries);
@@ -234,6 +238,17 @@ export function ReadingSettingsFields({
             <p className="font-semibold">{UI.settingsFine}</p>
           </div>
           <div className={rows}>{fineRows}</div>
+          {resetHref && (
+            <div className="settings-group">
+              <Link href={resetHref} className="settings-page w-full">
+                <span className="font-medium">{UI.resetSeriesProgress}</span>
+                <ChevronRight
+                  className="ml-auto h-4 w-4 shrink-0 text-text-muted"
+                  aria-hidden="true"
+                />
+              </Link>
+            </div>
+          )}
         </section>
       ) : (
         <>
