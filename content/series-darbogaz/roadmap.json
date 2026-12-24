@@ -22,10 +22,10 @@
       "articles": [
         { "order": 6, "title": "İşlem Sayısı Aynı, Süre Aynı mı?", "status": "yayinda", "slug": "islem-sayisi-ayni-sure-ayni-mi" },
         { "order": 7, "title": "Sınırsız Bütçeyle Bir Terabaytlık En Hızlı Bellek Yapılabilir mi?", "status": "yayinda", "slug": "sinirsiz-butceyle-bir-terabaytlik-en-hizli-bellek-yapilabilir-mi" },
-        { "order": 8, "title": "İsabet Oranı %99'dan %98'e İndi: Veritabanı Ne Gördü?", "status": "planlandi" },
-        { "order": 9, "title": "Bu Veriyi Bellekte Tutmaya Değer mi?", "status": "planlandi" },
-        { "order": 10, "title": "Bütün İstekler Bir Anda Durdu: Duraklamayı Uzatan Ne?", "status": "planlandi" },
-        { "order": 11, "title": "Veriyi Sıraladın, Döngü Hızlandı: İşlemci Neyi Biliyordu?", "status": "planlandi" }
+        { "order": 8, "title": "İsabet Oranı %99'dan %98'e İndi: Veritabanı Ne Gördü?", "status": "yayinda", "slug": "isabet-orani-yuzde-99-dan-yuzde-98-e-indi" },
+        { "order": 9, "title": "Bu Veriyi Bellekte Tutmaya Değer mi?", "status": "yayinda", "slug": "bu-veriyi-bellekte-tutmaya-deger-mi" },
+        { "order": 10, "title": "Bütün İstekler Bir Anda Durdu: Duraklamayı Uzatan Ne?", "status": "yayinda", "slug": "butun-istekler-bir-anda-durdu" },
+        { "order": 11, "title": "Veriyi Sıraladın, Döngü Hızlandı: İşlemci Neyi Biliyordu?", "status": "yayinda", "slug": "veriyi-siraladin-dongu-hizlandi" }
       ]
     },
     {

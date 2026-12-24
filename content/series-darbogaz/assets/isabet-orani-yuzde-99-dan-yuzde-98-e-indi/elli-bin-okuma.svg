@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" role="img" aria-label="İki hafta, ikisinde de saniyede 50.000 okuma. Geçen hafta %99 isabet: önbellekte bulunan 49.500, veritabanına giden 500. Bu hafta %98 isabet: önbellekte bulunan 49.000, veritabanına giden 1.000. Uzun çubuklar neredeyse aynı; veritabanına giden parçalar 25 kat geniş çizilince ikincisi birincinin iki katı.">
+  <text x="20" y="32" font-size="20" font-weight="bold" text-anchor="start" fill="var(--text)">geçen hafta, %99 isabet</text>
+  <rect x="20" y="44" width="594" height="46" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="1.5" />
+  <rect x="614" y="44" width="6" height="46" fill="var(--accent)" />
+  <text x="34" y="74" font-size="20" text-anchor="start" fill="var(--text)">önbellekte bulunan: 49.500</text>
+  <path d="M614 91 L470 130 L620 130 L620 91 Z" fill="var(--accent-soft)" />
+  <rect x="470" y="130" width="150" height="46" fill="var(--accent)" />
+  <text x="458" y="160" font-size="20" text-anchor="end" fill="var(--text)">veritabanına giden: 500</text>
+  <text x="20" y="222" font-size="20" font-weight="bold" text-anchor="start" fill="var(--text)">bu hafta, %98 isabet</text>
+  <rect x="20" y="234" width="588" height="46" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="1.5" />
+  <rect x="608" y="234" width="12" height="46" fill="var(--accent)" />
+  <text x="34" y="264" font-size="20" text-anchor="start" fill="var(--text)">önbellekte bulunan: 49.000</text>
+  <path d="M608 281 L320 320 L620 320 L620 281 Z" fill="var(--accent-soft)" />
+  <rect x="320" y="320" width="300" height="46" fill="var(--accent)" />
+  <text x="308" y="350" font-size="20" text-anchor="end" fill="var(--text)">veritabanına giden: 1.000</text>
+  <text x="20" y="404" font-size="20" text-anchor="start" fill="var(--text-muted)">veritabanına giden parçalar altta 25 kat geniş çizildi</text>
+</svg>

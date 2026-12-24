@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 476" role="img" aria-label="Aynı kayıtlar için 21 dakikalık iki çizim; dikey eksen bellek. Canlı kayıtlar ikisinde de altta 1 GB yer tutuyor. Üstünde biriken eski kayıtlar sınıra varınca boşluk geliyor ve bellek yeniden 1 GB'a iniyor. Sınır 2 GB iken 6 boşluk var, sınır 4 GB iken 2 boşluk.">
+  <text x="74" y="24" font-size="20" font-weight="bold" fill="var(--text)">sınır 2 GB</text>
+  <text x="622" y="24" font-size="20" font-weight="bold" text-anchor="end" fill="var(--text)">6 boşluk</text>
+  <polygon points="74.0,92.0 74.0,92.0 163.1,40.0 163.1,92.0 252.1,40.0 252.1,92.0 341.2,40.0 341.2,92.0 430.3,40.0 430.3,92.0 519.4,40.0 519.4,92.0 608.4,40.0 608.4,92.0 622.0,84.1 622.0,92.0" fill="var(--accent-soft)" />
+  <rect x="74" y="92.0" width="548" height="52.0" fill="var(--cool-soft)" />
+  <line x1="74" y1="92.0" x2="622" y2="92.0" stroke="var(--cool)" stroke-width="2.5" />
+  <polyline points="74.0,92.0 163.1,40.0 163.1,92.0 252.1,40.0 252.1,92.0 341.2,40.0 341.2,92.0 430.3,40.0 430.3,92.0 519.4,40.0 519.4,92.0 608.4,40.0 608.4,92.0 622.0,84.1" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round" />
+  <line x1="74" y1="40.0" x2="622" y2="40.0" stroke="var(--text-muted)" stroke-width="1.5" stroke-dasharray="7 5" />
+  <circle cx="163.1" cy="40.0" r="6" fill="var(--text)" />
+  <circle cx="252.1" cy="40.0" r="6" fill="var(--text)" />
+  <circle cx="341.2" cy="40.0" r="6" fill="var(--text)" />
+  <circle cx="430.3" cy="40.0" r="6" fill="var(--text)" />
+  <circle cx="519.4" cy="40.0" r="6" fill="var(--text)" />
+  <circle cx="608.4" cy="40.0" r="6" fill="var(--text)" />
+  <line x1="74" y1="144.0" x2="622" y2="144.0" stroke="var(--text-muted)" stroke-width="1.5" />
+  <text x="64" y="150.0" font-size="18" text-anchor="end" fill="var(--text-muted)">0 GB</text>
+  <text x="64" y="98.0" font-size="18" text-anchor="end" fill="var(--text-muted)">1 GB</text>
+  <text x="64" y="46.0" font-size="18" text-anchor="end" fill="var(--text-muted)">2 GB</text>
+  <text x="348.0" y="125.0" font-size="19" text-anchor="middle" fill="var(--text)">canlı kayıtlar</text>
+  <text x="74" y="188.0" font-size="20" font-weight="bold" fill="var(--text)">sınır 4 GB</text>
+  <text x="622" y="188.0" font-size="20" font-weight="bold" text-anchor="end" fill="var(--text)">2 boşluk</text>
+  <polygon points="74.0,360.0 74.0,360.0 341.2,204.0 341.2,360.0 608.4,204.0 608.4,360.0 622.0,352.1 622.0,360.0" fill="var(--accent-soft)" />
+  <rect x="74" y="360.0" width="548" height="52.0" fill="var(--cool-soft)" />
+  <line x1="74" y1="360.0" x2="622" y2="360.0" stroke="var(--cool)" stroke-width="2.5" />
+  <polyline points="74.0,360.0 341.2,204.0 341.2,360.0 608.4,204.0 608.4,360.0 622.0,352.1" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round" />
+  <line x1="74" y1="204.0" x2="622" y2="204.0" stroke="var(--text-muted)" stroke-width="1.5" stroke-dasharray="7 5" />
+  <circle cx="341.2" cy="204.0" r="6" fill="var(--text)" />
+  <circle cx="608.4" cy="204.0" r="6" fill="var(--text)" />
+  <line x1="74" y1="412.0" x2="622" y2="412.0" stroke="var(--text-muted)" stroke-width="1.5" />
+  <text x="64" y="418.0" font-size="18" text-anchor="end" fill="var(--text-muted)">0 GB</text>
+  <text x="64" y="366.0" font-size="18" text-anchor="end" fill="var(--text-muted)">1 GB</text>
+  <text x="64" y="314.0" font-size="18" text-anchor="end" fill="var(--text-muted)">2 GB</text>
+  <text x="64" y="262.0" font-size="18" text-anchor="end" fill="var(--text-muted)">3 GB</text>
+  <text x="64" y="210.0" font-size="18" text-anchor="end" fill="var(--text-muted)">4 GB</text>
+  <text x="348.0" y="393.0" font-size="19" text-anchor="middle" fill="var(--text)">canlı kayıtlar</text>
+  <text x="228.0" y="347.0" font-size="19" text-anchor="middle" fill="var(--text)">biriken eski kayıtlar</text>
+  <line x1="74.0" y1="412.0" x2="74.0" y2="419.0" stroke="var(--text-muted)" stroke-width="1.5" />
+  <text x="74.0" y="439.0" font-size="18" text-anchor="middle" fill="var(--text-muted)">0</text>
+  <line x1="204.5" y1="412.0" x2="204.5" y2="419.0" stroke="var(--text-muted)" stroke-width="1.5" />
+  <text x="204.5" y="439.0" font-size="18" text-anchor="middle" fill="var(--text-muted)">5</text>
+  <line x1="335.0" y1="412.0" x2="335.0" y2="419.0" stroke="var(--text-muted)" stroke-width="1.5" />
+  <text x="335.0" y="439.0" font-size="18" text-anchor="middle" fill="var(--text-muted)">10</text>
+  <line x1="465.4" y1="412.0" x2="465.4" y2="419.0" stroke="var(--text-muted)" stroke-width="1.5" />
+  <text x="465.4" y="439.0" font-size="18" text-anchor="middle" fill="var(--text-muted)">15</text>
+  <line x1="595.9" y1="412.0" x2="595.9" y2="419.0" stroke="var(--text-muted)" stroke-width="1.5" />
+  <text x="595.9" y="439.0" font-size="18" text-anchor="middle" fill="var(--text-muted)">20</text>
+  <text x="348.0" y="464.0" font-size="18" text-anchor="middle" fill="var(--text-muted)">geçen süre, dakika</text>
+</svg>

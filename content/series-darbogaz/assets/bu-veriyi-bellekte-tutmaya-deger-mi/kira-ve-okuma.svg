@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 456" role="img" aria-label="Yatay eksen bir sayfanın iki okuması arasındaki süre, dikey eksen sayfa başına ayda ödenen; iki eksen de logaritmik. Yer kirası yatay bir çizgi. Okuma ücretleri süre uzadıkça iniyor: disk çizgisi kirayla 228 saniyede, nesne deposu çizgisi 13,3 saatte kesişiyor.">
+  <line x1="128" y1="56.0" x2="614" y2="56.0" stroke="var(--border)" stroke-width="1" />
+  <text x="118" y="62" font-size="18" text-anchor="end" fill="var(--text-muted)">1 $</text>
+  <line x1="128" y1="166.0" x2="614" y2="166.0" stroke="var(--border)" stroke-width="1" />
+  <text x="118" y="172" font-size="18" text-anchor="end" fill="var(--text-muted)">0,01 $</text>
+  <line x1="128" y1="276.0" x2="614" y2="276.0" stroke="var(--border)" stroke-width="1" />
+  <text x="118" y="282" font-size="18" text-anchor="end" fill="var(--text-muted)">0,0001 $</text>
+  <line x1="128" y1="386.0" x2="614" y2="386.0" stroke="var(--border)" stroke-width="1" />
+  <text x="118" y="392" font-size="18" text-anchor="end" fill="var(--text-muted)">0,000001 $</text>
+  <line x1="128.0" y1="386" x2="128.0" y2="393" stroke="var(--text-muted)" stroke-width="1.5" />
+  <text x="132" y="414" font-size="18" text-anchor="middle" fill="var(--text-muted)">1 sn</text>
+  <line x1="290.0" y1="386" x2="290.0" y2="393" stroke="var(--text-muted)" stroke-width="1.5" />
+  <text x="290" y="414" font-size="18" text-anchor="middle" fill="var(--text-muted)">1 dk</text>
+  <line x1="452.0" y1="386" x2="452.0" y2="393" stroke="var(--text-muted)" stroke-width="1.5" />
+  <text x="452" y="414" font-size="18" text-anchor="middle" fill="var(--text-muted)">1 saat</text>
+  <line x1="614.0" y1="386" x2="614.0" y2="393" stroke="var(--text-muted)" stroke-width="1.5" />
+  <text x="614" y="414" font-size="18" text-anchor="end" fill="var(--text-muted)">60 saat</text>
+  <text x="371" y="443" font-size="18" text-anchor="middle" fill="var(--text-muted)">sayfanın iki okuması arasındaki süre</text>
+  <text x="20" y="26" font-size="18" text-anchor="start" fill="var(--text-muted)">sayfa başına ayda</text>
+  <text x="614" y="26" font-size="18" text-anchor="end" fill="var(--text-muted)">iki eksen de logaritmik</text>
+  <line x1="128.0" y1="312.2" x2="614.0" y2="312.2" stroke="var(--cool)" stroke-width="3.5" />
+  <line x1="128.0" y1="182.6" x2="465.0" y2="386.0" stroke="var(--accent)" stroke-width="3" />
+  <line x1="128.0" y1="54.8" x2="614.0" y2="348.2" stroke="var(--accent)" stroke-width="3" stroke-dasharray="9 6" />
+  <circle cx="342.8" cy="312.2" r="7" fill="var(--text)" />
+  <circle cx="554.4" cy="312.2" r="7" fill="var(--text)" />
+  <text x="136" y="299" font-size="20" text-anchor="start" fill="var(--text)">yer kirası</text>
+  <text x="159" y="247" font-size="20" text-anchor="start" fill="var(--text)">disk</text>
+  <text x="263" y="125" font-size="20" text-anchor="start" fill="var(--text)">nesne deposu</text>
+  <text x="345" y="343" font-size="20" font-weight="bold" text-anchor="end" fill="var(--text)">228 saniye</text>
+  <text x="556" y="343" font-size="20" font-weight="bold" text-anchor="end" fill="var(--text)">13,3 saat</text>
+</svg>

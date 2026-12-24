@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 414" role="img" aria-label="Önbellek boş açıldıktan sonra saniyede istenen sorgu. Tavan 2.000 iken istenen, 50.000'den başlayıp düz bir çizgiyle iner ve 240. saniyede tavana varır; çizginin altındaki büyük üçgen geri çevrilen okumalar, dipteki ince şerit veritabanının bitirdiği. Tavan olmasaydı istenen sorgu ilk bir dakikada sıfıra yaklaşırdı.">
+  <text x="20" y="26" font-size="20" text-anchor="start" fill="var(--text-muted)">saniyede istenen sorgu</text>
+  <path d="M92.0 66.0 L514.4 334.8 L92.0 334.8 Z" fill="var(--accent-soft)" />
+  <path d="M92.0 334.8 L514.4 334.8 L523.2 339.2 L532.0 341.9 L540.8 343.5 L549.6 344.5 L558.4 345.1 L567.2 345.4 L576.0 345.7 L584.8 345.8 L593.6 345.9 L602.4 345.9 L611.2 346.0 L620.0 346.0 L620.0 346 L92.0 346 Z" fill="var(--cool)" />
+  <path d="M92.0 66.0 L95.5 116.8 L99.0 158.3 L102.6 192.3 L106.1 220.2 L109.6 243.0 L113.1 261.7 L116.6 277.0 L120.2 289.5 L123.7 299.7 L127.2 308.1 L130.7 315.0 L134.2 320.6 L137.8 325.2 L141.3 329.0 L144.8 332.1 L148.3 334.6 L151.8 336.7 L155.4 338.3 L158.9 339.7 L162.4 340.9 L165.9 341.8 L169.4 342.6 L173.0 343.2 L176.5 343.7 L180.0 344.1 L183.5 344.5 L187.0 344.7 L190.6 345.0 L194.1 345.2 L197.6 345.3" fill="none" stroke="var(--text-muted)" stroke-width="2.5" stroke-dasharray="7 5" />
+  <path d="M92.0 66.0 L514.4 334.8 L523.2 339.2 L532.0 341.9 L540.8 343.5 L549.6 344.5 L558.4 345.1 L567.2 345.4 L576.0 345.7 L584.8 345.8 L593.6 345.9 L602.4 345.9 L611.2 346.0 L620.0 346.0" fill="none" stroke="var(--accent)" stroke-width="3.5" />
+  <line x1="92" y1="58" x2="92" y2="346" stroke="var(--text-muted)" stroke-width="1.5" />
+  <line x1="92" y1="346" x2="620" y2="346" stroke="var(--text-muted)" stroke-width="1.5" />
+  <line x1="86" y1="66" x2="92" y2="66" stroke="var(--text-muted)" stroke-width="1.5" />
+  <text x="80" y="73" font-size="20" text-anchor="end" fill="var(--text-muted)">50.000</text>
+  <line x1="86" y1="206" x2="92" y2="206" stroke="var(--text-muted)" stroke-width="1.5" />
+  <text x="80" y="213" font-size="20" text-anchor="end" fill="var(--text-muted)">25.000</text>
+  <line x1="86" y1="346" x2="92" y2="346" stroke="var(--text-muted)" stroke-width="1.5" />
+  <text x="80" y="353" font-size="20" text-anchor="end" fill="var(--text-muted)">0</text>
+  <line x1="92" y1="346" x2="92" y2="352" stroke="var(--text-muted)" stroke-width="1.5" />
+  <text x="92" y="374" font-size="20" text-anchor="middle" fill="var(--text-muted)">0</text>
+  <line x1="197.6" y1="346" x2="197.6" y2="352" stroke="var(--text-muted)" stroke-width="1.5" />
+  <text x="197.6" y="374" font-size="20" text-anchor="middle" fill="var(--text-muted)">60</text>
+  <line x1="303.2" y1="346" x2="303.2" y2="352" stroke="var(--text-muted)" stroke-width="1.5" />
+  <text x="303.2" y="374" font-size="20" text-anchor="middle" fill="var(--text-muted)">120</text>
+  <line x1="408.8" y1="346" x2="408.8" y2="352" stroke="var(--text-muted)" stroke-width="1.5" />
+  <text x="408.8" y="374" font-size="20" text-anchor="middle" fill="var(--text-muted)">180</text>
+  <line x1="514.4" y1="346" x2="514.4" y2="352" stroke="var(--text-muted)" stroke-width="1.5" />
+  <text x="514.4" y="374" font-size="20" text-anchor="middle" fill="var(--text-muted)">240</text>
+  <line x1="620" y1="346" x2="620" y2="352" stroke="var(--text-muted)" stroke-width="1.5" />
+  <text x="620" y="374" font-size="20" text-anchor="middle" fill="var(--text-muted)">300</text>
+  <text x="356" y="402" font-size="20" text-anchor="middle" fill="var(--text-muted)">önbellek boş açıldıktan sonra geçen saniye</text>
+  <text x="208.16" y="116.4" font-size="20" font-weight="bold" text-anchor="start" fill="var(--text)">tavan 2.000 iken istenen</text>
+  <text x="118.4" y="248" font-size="20" text-anchor="start" fill="var(--text-muted)">tavan olmasaydı</text>
+  <text x="151.84" y="291.12" font-size="20" font-weight="bold" text-anchor="start" fill="var(--text)">geri çevrilen okumalar</text>
+  <text x="620" y="298.4" font-size="20" text-anchor="end" fill="var(--text)">veritabanının</text>
+  <text x="620" y="320.8" font-size="20" text-anchor="end" fill="var(--text)">bitirdiği</text>
+</svg>

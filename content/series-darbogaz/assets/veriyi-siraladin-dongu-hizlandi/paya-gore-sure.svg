@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 444" role="img" aria-label="Karışık dizide puan başına süre, eşiği geçen puanların payına göre. if'in süresi iki uçta 1 nanosaniyenin altında, pay %50 iken 3,43 ile tepede. Maske her payda 1 nanosaniyenin altında, düz bir çizgi; %50'de 0,66. İki çizgi iki uca yakın yerde kesişiyor.">
+  <text x="20" y="26" font-size="18" text-anchor="start" fill="var(--text-muted)">puan başına süre, nanosaniye</text>
+  <line x1="74" y1="372" x2="598" y2="372" stroke="var(--text-muted)" stroke-width="1.5" />
+  <text x="62" y="378" font-size="18" text-anchor="end" fill="var(--text-muted)">0</text>
+  <line x1="74" y1="284" x2="598" y2="284" stroke="var(--border)" stroke-width="1.5" />
+  <text x="62" y="290" font-size="18" text-anchor="end" fill="var(--text-muted)">1</text>
+  <line x1="74" y1="196" x2="598" y2="196" stroke="var(--border)" stroke-width="1.5" />
+  <text x="62" y="202" font-size="18" text-anchor="end" fill="var(--text-muted)">2</text>
+  <line x1="74" y1="108" x2="598" y2="108" stroke="var(--border)" stroke-width="1.5" />
+  <text x="62" y="114" font-size="18" text-anchor="end" fill="var(--text-muted)">3</text>
+  <line x1="74" y1="372" x2="74" y2="379" stroke="var(--text-muted)" stroke-width="1.5" />
+  <text x="74" y="400" font-size="18" text-anchor="middle" fill="var(--text-muted)">%0</text>
+  <line x1="205" y1="372" x2="205" y2="379" stroke="var(--text-muted)" stroke-width="1.5" />
+  <text x="205" y="400" font-size="18" text-anchor="middle" fill="var(--text-muted)">%25</text>
+  <line x1="336" y1="372" x2="336" y2="379" stroke="var(--text-muted)" stroke-width="1.5" />
+  <text x="336" y="400" font-size="18" text-anchor="middle" fill="var(--text-muted)">%50</text>
+  <line x1="467" y1="372" x2="467" y2="379" stroke="var(--text-muted)" stroke-width="1.5" />
+  <text x="467" y="400" font-size="18" text-anchor="middle" fill="var(--text-muted)">%75</text>
+  <line x1="598" y1="372" x2="598" y2="379" stroke="var(--text-muted)" stroke-width="1.5" />
+  <text x="598" y="400" font-size="18" text-anchor="middle" fill="var(--text-muted)">%100</text>
+  <text x="336" y="430" font-size="18" text-anchor="middle" fill="var(--text-muted)">eşiği geçen puanların payı</text>
+  <polyline points="74.0,309.8 79.2,313.3 84.5,316.5 100.2,311.3 126.4,310.1 205.0,312.9 336.0,314.4 467.0,317.5 571.8,317.7 598.0,317.9" fill="none" stroke="var(--cool)" stroke-width="3" stroke-linejoin="round" />
+  <circle cx="74.0" cy="309.8" r="5" fill="var(--cool)" />
+  <circle cx="79.2" cy="313.3" r="5" fill="var(--cool)" />
+  <circle cx="84.5" cy="316.5" r="5" fill="var(--cool)" />
+  <circle cx="100.2" cy="311.3" r="5" fill="var(--cool)" />
+  <circle cx="126.4" cy="310.1" r="5" fill="var(--cool)" />
+  <circle cx="205.0" cy="312.9" r="5" fill="var(--cool)" />
+  <circle cx="336.0" cy="314.4" r="5" fill="var(--cool)" />
+  <circle cx="467.0" cy="317.5" r="5" fill="var(--cool)" />
+  <circle cx="571.8" cy="317.7" r="5" fill="var(--cool)" />
+  <circle cx="598.0" cy="317.9" r="5" fill="var(--cool)" />
+  <polyline points="74.0,340.6 79.2,330.9 84.5,320.0 100.2,292.6 126.4,283.4 205.0,200.3 336.0,69.8 467.0,210.5 571.8,306.0 598.0,324.4" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linejoin="round" />
+  <circle cx="74.0" cy="340.6" r="5" fill="var(--accent)" />
+  <circle cx="79.2" cy="330.9" r="5" fill="var(--accent)" />
+  <circle cx="84.5" cy="320.0" r="5" fill="var(--accent)" />
+  <circle cx="100.2" cy="292.6" r="5" fill="var(--accent)" />
+  <circle cx="126.4" cy="283.4" r="5" fill="var(--accent)" />
+  <circle cx="205.0" cy="200.3" r="5" fill="var(--accent)" />
+  <circle cx="336.0" cy="69.8" r="5" fill="var(--accent)" />
+  <circle cx="467.0" cy="210.5" r="5" fill="var(--accent)" />
+  <circle cx="571.8" cy="306.0" r="5" fill="var(--accent)" />
+  <circle cx="598.0" cy="324.4" r="5" fill="var(--accent)" />
+  <text x="350" y="71.808" font-size="20" font-weight="bold" text-anchor="start" fill="var(--text)">3,43</text>
+  <text x="431.36" y="147.6" font-size="20" font-weight="bold" text-anchor="start" fill="var(--text)">if</text>
+  <text x="336" y="344.36" font-size="20" font-weight="bold" text-anchor="middle" fill="var(--text)">maske 0,66</text>
+</svg>

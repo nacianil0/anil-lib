@@ -137,6 +137,82 @@
       "path": "content/series-darbogaz/articles/verinin-yeri/sinirsiz-butceyle-bir-terabaytlik-en-hizli-bellek-yapilabilir-mi.md",
       "relatedArticleIds": [],
       "classificationBatch": 4
+    },
+    {
+      "articleId": "article_2f9959b9-de97-41ea-a38d-0a501e6b5dba",
+      "title": "İsabet Oranı %99'dan %98'e İndi: Veritabanı Ne Gördü?",
+      "slug": "isabet-orani-yuzde-99-dan-yuzde-98-e-indi",
+      "category": "verinin-yeri",
+      "level": "intermediate",
+      "readingOrder": 8,
+      "summary": "Önbelleğin isabet oranı bir puan oynadı, gelen okuma sayısı aynı kaldı. Arkadaki veritabanı bu haftayı nasıl geçirdi? Önce sayını söyle, sonra aynı sistemin önbelleğini en yoğun saatte boşaltıp yeniden tahmin et.",
+      "tags": [
+        "performans",
+        "onbellek",
+        "veritabani",
+        "isabet-orani"
+      ],
+      "contentHash": "sha256:2ad9b22734c167dbcccb87900e2895252dbfffbd7ce00547cca29761902059a9",
+      "path": "content/series-darbogaz/articles/verinin-yeri/isabet-orani-yuzde-99-dan-yuzde-98-e-indi.md",
+      "relatedArticleIds": [],
+      "classificationBatch": 5
+    },
+    {
+      "articleId": "article_2a577589-f315-4b03-99c4-a2016cd99753",
+      "title": "Bu Veriyi Bellekte Tutmaya Değer mi?",
+      "slug": "bu-veriyi-bellekte-tutmaya-deger-mi",
+      "category": "verinin-yeri",
+      "level": "intermediate",
+      "readingOrder": 9,
+      "summary": "Sunucuya 64 GiB bellek ekleme teklifi ve faturandaki iki birim fiyat önünde. Bir sayfa bellekteki yerini hak etmek için ne sıklıkta okunmalı, aynı sayfa başka bir depoda dursaydı ne derdin?",
+      "tags": [
+        "performans",
+        "onbellek",
+        "maliyet",
+        "bulut"
+      ],
+      "contentHash": "sha256:4796d4ec2f2eecb21182de44ea155f7872a2ecbbfa952ed8313e0725d903e4f4",
+      "path": "content/series-darbogaz/articles/verinin-yeri/bu-veriyi-bellekte-tutmaya-deger-mi.md",
+      "relatedArticleIds": [],
+      "classificationBatch": 5
+    },
+    {
+      "articleId": "article_c1788472-a396-467d-81bf-3ddcbaf52d50",
+      "title": "Bütün İstekler Bir Anda Durdu: Duraklamayı Uzatan Ne?",
+      "slug": "butun-istekler-bir-anda-durdu",
+      "category": "verinin-yeri",
+      "level": "intermediate",
+      "readingOrder": 10,
+      "summary": "Belleğinde beş milyon kayıt tutan bir servis birkaç dakikada bir bütünüyle duruyor. Masada iki öneri var: daha az geçici nesne üretmek ya da daha çok bellek vermek. Ölçmeden önce hangisinin neyi değiştireceğini hesaplıyorsun.",
+      "tags": [
+        "performans",
+        "dotnet",
+        "cop-toplama",
+        "bellek"
+      ],
+      "contentHash": "sha256:e04697ced583b1d1a3c0dfc47b6d20514ccc44f39dd35f794e3a122023684fb1",
+      "path": "content/series-darbogaz/articles/verinin-yeri/butun-istekler-bir-anda-durdu.md",
+      "relatedArticleIds": [],
+      "classificationBatch": 5
+    },
+    {
+      "articleId": "article_67f7d9a7-8875-4e16-be04-f811aff7a805",
+      "title": "Veriyi Sıraladın, Döngü Hızlandı: İşlemci Neyi Biliyordu?",
+      "slug": "veriyi-siraladin-dongu-hizlandi",
+      "category": "verinin-yeri",
+      "level": "intermediate",
+      "readingOrder": 11,
+      "summary": "Aynı 32.768 sayı, aynı döngü, aynı toplam. Dizi önceden sıralanınca süre kısaldı; yapılan toplama da okunan bayt da değişmedi. Kaç milisaniyeye indiğini önce sen söylüyor, sonra farkın nereden geldiğini arıyorsun.",
+      "tags": [
+        "performans",
+        "islemci",
+        "dotnet",
+        "dizi"
+      ],
+      "contentHash": "sha256:b92b71c8f2b2b1898d4daa38d8e6b4c4911500fb6b73bbee0a9530d4acf78fb2",
+      "path": "content/series-darbogaz/articles/verinin-yeri/veriyi-siraladin-dongu-hizlandi.md",
+      "relatedArticleIds": [],
+      "classificationBatch": 5
     }
   ]
 }
