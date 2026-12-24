@@ -10,7 +10,7 @@ Kaynak kanıtı, ölçümler ve doğrulama borçları burada durur. Yazı başı
 ## Kaynak defteri
 
 ✓ künyesi (yazar, başlık, yıl, yayın yeri) eşleşti; ○ aday, künyesi de doğrulanmadı. İki durumda da yazıya giren iddia
-kaynağın metninden okunur. 60 kaynak: 34 ✓, 26 ○.
+kaynağın metninden okunur. 61 kaynak: 36 ✓, 25 ○.
 
 | Durum | Anahtar | Yazı | Künye |
 |---|---|---|---|
@@ -19,7 +19,8 @@ kaynağın metninden okunur. 60 kaynak: 34 ✓, 26 ○.
 | ○ | Gregg2013 | DB-02 | Gregg, B. (2013). Thinking Methodically about Performance. CACM / ACM Queue. |
 | ✓ | DeanBarroso2013 | DB-03 | Dean, J., Barroso, L. A. (2013). The Tail at Scale. CACM 56(2), 74-80. doi:10.1145/2408776.2408794 |
 | ✓ | McSherry2015 | DB-04 | McSherry, F., Isard, M., Murray, D. (2015). Scalability! But at What COST? HotOS. |
-| ○ | Bentley | DB-04 | Bentley, J. Programming Pearls (zarf arkası hesap bölümü). |
+| ✓ | Bentley | DB-04 | Bentley, J. (1984). Programming Pearls: The Back of the Envelope. CACM 27(3), 180-184. doi:10.1145/357994.381168 |
+| ✓ | Lazowska1984 | DB-04 | Lazowska, E. D., Zahorjan, J., Graham, G. S., Sevcik, K. C. (1984). Quantitative System Performance. Prentice-Hall. |
 | ○ | Mytkowicz2009 | DB-05 | Mytkowicz, T. ve ark. (2009). Producing Wrong Data Without Doing Anything Obviously Wrong! ASPLOS. |
 | ○ | Georges2007 | DB-05 | Georges, A. ve ark. (2007). Statistically Rigorous Java Performance Evaluation. OOPSLA. |
 | ✓ | Drepper2007 | DB-06, DB-12 | Drepper, U. (2007). What Every Programmer Should Know About Memory. |
@@ -104,7 +105,7 @@ Ortam (23 Aralık 2026): iki sanal çekirdekli bulut makinesi (Intel Xeon, 2,3 G
 
 ## Yayına hazırlık ölçümlerinin ortamı
 
-DB-01, DB-02, DB-03 ve DB-05 denemeleri 23 ve 24 Aralık 2026'da tek bir geliştirici dizüstünde yapıldı: Intel Core i7-11800H
+DB-01, DB-02, DB-03, DB-04 ve DB-05 denemeleri 23 ve 24 Aralık 2026'da tek bir geliştirici dizüstünde yapıldı: Intel Core i7-11800H
 (8 çekirdek, 16 mantıksal işlemci), 31,7 GB bellek, Windows 11. Veriler kurgusaldır. Makinede aynı anda başka işler de
 çalıştı; işlemci yükü ölçümün yanında yazılıdır. Yazı bu bilgiyi Kaynakça'nın son maddesinde bir kez verir.
 
@@ -113,6 +114,7 @@ DB-01, DB-02, DB-03 ve DB-05 denemeleri 23 ve 24 Aralık 2026'da tek bir gelişt
 | DB-01 | .NET 10.0.13, EF Core 10.0.9, SQL Server 2025 LocalDB CU3 (17.0.4025.3), Edge 159 (başsız) |
 | DB-02 | .NET 10.0.13, EF Core 10.0.16, Microsoft.Data.SqlClient 6.1.8, Dapper 2.1.100, SQL Server 2025 LocalDB (17.0.4025.3) |
 | DB-03 | .NET 10.0.13. Yüzdelik denemesi: SQL Server 2022 Express (16.0.1000.6) ve 2025 LocalDB (17.0.4025.3) |
+| DB-04 | .NET 10.0.13. Bağlantı havuzu denemesi: Microsoft.Data.SqlClient 6.1.8, SQL Server 2025 LocalDB (17.0.4025.3) |
 | DB-05 | .NET SDK 10.0.402, çalışma zamanı 10.0.13, x64, Release |
 
 Komut sütunundaki adlar deneme programlarının seçenekleridir; programlar depoda değildir. Sayılar, aksi yazmıyorsa
@@ -294,16 +296,20 @@ söylenmeden yazılmaz.
 
 ## DB-04: bulgular
 
-Aritmetik doğru. 40 iddia: 32'si doğrulandı, 5'i düzeltildi, 3'ü düştü. Kendi ölçümü yoktur; ürün davranışı belgeden
-okundu, çalıştırılmadı.
+**Fikir:** Yazılmamış bir sistemin ihtiyacı, kayıtların geliş hızı ile bir kaydın harcadığı kaynağın çarpımından bulunur; kaba öngörüyle karar verilip verilemeyeceğini de sonucun makinenin tavanına uzaklığı söyler.\
+**Geçersiz kılan:** Birim maliyet yükle ya da kayıt sayısıyla büyüyorsa çarpım iyimser kalır: tavana yakın makinede aynı kayıt pahalanır, listesi büyüyen işte kayıt başına iş artar; kayıtlar sırayla işlenecekse makine eklemek hızı artırmaz.
 
-**Açılışın taşıması gereken koşullar:** 2 ms bir çekirdekte ölçülen ortalama işlemci süresidir, bekleme değildir; kayıtlar güne
-aşağı yukarı eşit yayılır; düğümlerin çekirdek sayısı bellidir; sorulan yalnız iş yükünü kaldırmaktır, yedeklilik değil.
+Aritmetik doğru, açılışı eksikti. İlk turda 40 iddia: 32'si doğrulandı, 5'i düzeltildi, 3'ü düştü. Bağımsız denetim, denemelerle
+birlikte 100 bulguya baktı: 68'i ayakta, 27'si düzeltildi, 5'i düştü.
+
+**Açılışın taşıması gereken koşullar:** 2 ms ekibin öngördüğü ortalama işlemci süresidir, ölçüm ve bekleme değildir; kayıtlar güne
+aşağı yukarı eşit yayılır ve birbirini beklemez; makineler sekiz çekirdeklidir; yalnız gelen kaydı işlemek sorulur, eski kaydı
+saklamak ve yedeklilik gündemde değildir.
 
 | Doğrulanan iddia | Kaynak ve yeri | Koşul |
 |---|---|---|
 | Saniyede 116 kayıt, 0,23 MB/s, bir çekirdeğin zamanının %23'ü | Hesap | 1 KB = 1.000 bayt. İki 0,23'ün aynı çıkması rastlantıdır; bir cümleyle açıkla |
-| Hız ile birim maliyetin çarpımı kullanımı verir, dağılım varsayımı istemez | [Denning ve Buzen 1978](https://www.cs.ucf.edu/courses/cop6614/fall2004/p225-denning.pdf), s. 235; [Lazowska ve ark. 1984](https://homes.cs.washington.edu/~lazowska/qsp/), s. 42 | Gözlem süresinde tamamlanan işler sayılır |
+| Hız ile birim maliyetin çarpımı kullanımı verir, dağılım varsayımı istemez | [Denning ve Buzen 1978](https://www.cs.ucf.edu/courses/cop6614/fall2004/p225-denning.pdf), s. 228; [Lazowska ve ark. 1984](https://homes.cs.washington.edu/~lazowska/qsp/), s. 42 | Gözlem süresinde tamamlanan işler sayılır |
 | Fark yüz kat ise girdinin kaba olması kararı değiştirmez | [Bentley 1984](https://homes.cs.washington.edu/~reges/ballparking/bentley.pdf), s. 181 | Girdide %20-50 yanılma için |
 | Birim maliyeti yanlış yerden almak bir dakika sanılan işi 14 saat yaptı | Aynı yazı, s. 181-182 | Yanılan çarpım değil, çarpılan sayıdır |
 | Aynı yöntem, saniyede 500.000 istekte 1.563 makine verir | [Site Reliability Workbook, 12. bölüm](https://sre.google/workbook/non-abstract-design/), "One Machine" | Örnekteki sayılar varsayım |
@@ -317,16 +323,35 @@ aşağı yukarı eşit yayılır; düğümlerin çekirdek sayısı bellidir; sor
 |---|---|---|
 | "Bir dizüstü yeter" | Yalnız işlemci ve ağ kapasitesi için | Kesintisizlik, biriken veri ve disk ayrı sorudur |
 | Bir saatlik pencere ile yirmi katlık tepe iki ayrı koşul | Tek değişken | Günü bir saate sıkıştırmak 24 katlık tepe demektir |
-| Bu pencere makine sayısını değiştirir | Çekirdek sayısını değiştirir | 5,6 çekirdek; 16 çekirdekli tek makine yeter, ama program paralel yazılır |
+| Bu pencere makine sayısını değiştirir | Sekiz çekirdekli makinede değiştirir: iki makine ya da iki saat | Kâğıtta 5,6 çekirdek, makinenin %70'i; ölçülen hız aynı makinenin tavanının onda dokuzu |
+| 2 ms her yükte 2 ms'dir | Düştü | Aynı kayıt pencerenin hızında 4 ms, tavanda 5 ms'ye yakın sürdü |
+| Dış çağrıda aynı anda bekleyecek kayda 116 sınırı konur | 116 ortalamadır, sınır üstünde olmalı | Sınır 116 iken kayıt ortalama 6 saniye bekledi (benzetim) |
 | Saniyelik dış çağrı işlemciyi doldurur | Eşzamanlılığı değiştirir | Ortalama 116 kayıt aynı anda bekler |
-| McSherry2015 bu işin dizüstüne sığdığını gösterir | Düştü | Orada kenar başına iş 10 ns dolayında, burada 2 ms |
+| McSherry2015 bu işin dizüstüne sığdığını gösterir | Düştü, yazı ondan söz etmez | Orada kenar başına iş 10 ns dolayında, burada 2 ms |
 | Meta'da tepe, ortalamanın 4,3 katı | Düştü | Oran tepe/dip |
 | Stack Overflow tek web sunucusunda çalışıyor | Düştü | 2016'da 11 web sunucusu vardı |
 
-**Kararı döndüren koşullar (hesap; 16 çekirdek ve %70 hedef kullanım bizim varsayımımız):** pencere yarım saatin altına inerse,
-kayıt başına işlemci süresi 97 ms'yi ya da günlük hacim 484 milyon kaydı aşarsa tek makine yetmez. Makine bozulunca iş
-duramıyorsa ikinci makine gerekir; gerekçesi kapasite değil arızadır. Tek çekirdek, %70 hedefle günde 30 milyon kayda ya da üç
-katlık tepeye kadar yeter.
+**Kararı döndüren koşullar:** kayıtların bir saate sıkışması ve bekleyememesi; kayıt başına çok daha ağır iş (parola özetiyle
+pencerede 181 çekirdek); arızada durmama isteği (hacim değil arıza belirler); sıra zorunluluğu (tek sıra saniyede 500 kayıt);
+kayıt sayısıyla büyüyen iş. İlk turdaki yarım saat, 97 ms ve 484 milyon eşikleri boş makinenin birim maliyetiyle bulunmuştu,
+yazıya girmedi.
+
+**Ölçümler.** Kayıt, boş makinede 2 ms işlemci isteyecek biçimde ayarlandı; sınanan bu sayı değil, çarpmadır. "İkinci düzen",
+denetimin deneyden parça almayan kendi programıdır.
+
+| Deneme | Komut, tekrar, yük | Sonuç |
+|---|---|---|
+| Günün hızı | `calistir.ps1 -Yalniz d2`, 7 × 8 s, %4 | 0,250 çekirdek (0,244-0,258); hesap 0,23 |
+| Günün hızı, yarı dolu makine | Yineleme %57; ikinci düzen %47 | İkisinde de 0,42 mantıksal işlemci, geride kayıt yok |
+| Dizüstünün tavanı | `-Yalniz d6`, 4 × 60 s | 3.070-3.197 kayıt/s; ikinci düzende 2.947 (7 × 1 s) |
+| Pencerenin hızı | `-Yalniz d4`, 7 × 2,5 s | 2.769 kayıt/s bitti, kayıt başına 4,0 ms |
+| Pencerenin hızı, başka programlar çalışırken | `Denet akis 24 16 120 ikili`, 1 × 120 s | Gelen 2.774, biten 2.325 kayıt/s; sonda 53.995 kayıt geride |
+| JSON ayrıştıran, 2 ms'ye ayarlı iş | `Denet doluluk`, 16 iş parçacığı, paylaşılan makine | 1.286 kayıt/s (428-1.663), kâğıttaki tavanın üçte biri |
+| 1 saniyelik yerel dış servis | 4 s, 463 kayıt | Tek tek işleyen 3 kayıt bitirdi; `async` hâlinde aynı anda 116 |
+| Bağlantıyı çağrı boyunca açık tutmak | Havuz üst sınırı 100 | 99,1 ve 98,9 kayıt/s |
+| ASP.NET Core Identity parola özeti | `-Yalniz d12`, 7, %18 | 65 ms, tek iş parçacığı |
+
+**Doğrulanamadı:** bir saatlik tam koşu, sunucu işlemcisi, gerçek dış servis ve kümenin kendisi. Bütün oranlar tek bir dizüstünden.
 
 ## DB-05: bulgular
 
@@ -382,7 +407,7 @@ hesabı yazıya girmez, sıradaki yazının cevabına götürür.
 | 6-30 | .NET ve SQL Server ile hiçbir ölçüm yapılmadı |
 | DB-02 | Gerçek ağ ve şifreli bağlantı denenmedi |
 | DB-03 | `Microsoft.Extensions.Http.Resilience` paketi ve .NET Framework'ün bağlantı sınırı denenmedi |
-| DB-04 | `Process.TotalProcessorTime`, `sys.dm_exec_query_stats` ve bağlantı havuzu sınırı çalıştırılmadı |
+| DB-04 | Bir saatlik pencerenin tamamı ve ikinci makine denenmedi; veritabanının harcadığı işlemci `sys.dm_exec_query_stats` ile ölçülmedi |
 | DB-05 | BenchmarkDotNet, EF Core `Find` ve SQL Server'da soğuk koşu denenmedi |
 | DB-01, DB-05 | .NET 11 ve EF Core 11 ile deneme yok |
 | DB-11 | Sıralı veri etkisi, derleyici iyileştirmesi açıkken kayboldu. Ünlü örnek güncel .NET'te denenmeden yazılmaz |

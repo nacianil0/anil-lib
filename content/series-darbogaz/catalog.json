@@ -61,6 +61,25 @@
       "path": "content/series-darbogaz/articles/zaman-ve-olcum/ortalamasi-100-ms-olan-yirmi-cagri.md",
       "relatedArticleIds": [],
       "classificationBatch": 1
+    },
+    {
+      "articleId": "article_51ebdfb2-c3bf-4234-8987-37cc20a81cd8",
+      "title": "Günde On Milyon Kayıt Kaç Sunucu İster?",
+      "slug": "gunde-on-milyon-kayit-kac-sunucu-ister",
+      "category": "zaman-ve-olcum",
+      "level": "intermediate",
+      "readingOrder": 4,
+      "summary": "Henüz yazılmamış bir sistem için on iki makine öneriliyor: günde 10 milyon kayıt, kayıt başına 2 KB veri ve 2 ms işlemci süresi. Kaç makine gerektiğini ve işlemcilerin ne kadar dolacağını program yazılmadan, kâğıtta bulacaksın; sonra tek bir koşul değişecek.",
+      "tags": [
+        "performans",
+        "kapasite",
+        "toplu-is",
+        "kaba-hesap"
+      ],
+      "contentHash": "sha256:ae7238a84e138ad8b211166ee4fe86c6bc23bb49fb479efad4cd098c690470f7",
+      "path": "content/series-darbogaz/articles/zaman-ve-olcum/gunde-on-milyon-kayit-kac-sunucu-ister.md",
+      "relatedArticleIds": [],
+      "classificationBatch": 2
     }
   ]
 }

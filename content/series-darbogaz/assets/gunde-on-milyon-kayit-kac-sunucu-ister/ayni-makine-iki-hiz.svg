@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 268" role="img" aria-label="Yatay eksen saniyede kayıt. Güne yayılınca 116, bir saatte 2.778 kayıt. Aynı makinenin ölçülen tavanı 3.100-3.200, kâğıttaki tavanı 4.000.">
+  <text x="12" y="26" font-size="20" font-weight="bold" text-anchor="start" fill="var(--text)">güne yayılınca: saniyede 116 kayıt</text>
+  <rect x="12" y="40" width="17.4" height="46" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2" />
+  <text x="12" y="134" font-size="20" font-weight="bold" text-anchor="start" fill="var(--text)">bir saatte: saniyede 2.778 kayıt</text>
+  <rect x="12" y="148" width="416.7" height="46" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2" />
+  <rect x="477" y="36" width="15" height="166" fill="var(--cool)" stroke="var(--cool)" stroke-width="2" />
+  <line x1="612" y1="36" x2="612" y2="202" stroke="var(--text-muted)" stroke-width="2" stroke-dasharray="6 5" />
+  <line x1="12" y1="202" x2="612" y2="202" stroke="var(--text-muted)" stroke-width="2" />
+  <text x="492" y="228" font-size="20" text-anchor="end" fill="var(--cool)">ölçülen tavan</text>
+  <text x="492" y="252" font-size="20" font-weight="bold" text-anchor="end" fill="var(--cool)">3.100-3.200</text>
+  <text x="628" y="228" font-size="20" text-anchor="end" fill="var(--text-muted)">kâğıttaki</text>
+  <text x="628" y="252" font-size="20" font-weight="bold" text-anchor="end" fill="var(--text-muted)">4.000</text>
+</svg>

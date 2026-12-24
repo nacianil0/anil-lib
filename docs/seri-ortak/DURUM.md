@@ -50,7 +50,7 @@ yazı bitmiş sayılmaz. Kurallar: [STANDART.md](STANDART.md).
   kez sorar.
 - **Envanter (2026-12-23):** AI 118, BOUN 41, Güven Sınırı 12; toplam 171. Güven Sınırı 11 ve 12 aynı
   gün `main`'e girdi (`69833ee`).
-- **Yeni seri (2026-12-24):** Darboğaz, ilk üç yazısıyla. Yazılar yeni olduğu için "tam metin düzenlendi" burada
+- **Yeni seri (2026-12-24):** Darboğaz, ilk yazılarıyla. Yazılar yeni olduğu için "tam metin düzenlendi" burada
   yazıldı ve denetlendi demektir; sayıma her yayımlanan yazıyla girer.
 - **Kapsam değişikliği (2026-12-23, akşam):** BOUN ve Güven Sınırı bekliyor; ikisinin kaldığı yer, verisi ve
   ilk adımı kendi kayıtlarında: [BOUN](../seri-boun/DEVAM.md), [Güven Sınırı](../seri-guvenlik/DEVAM.md).
@@ -67,8 +67,8 @@ yazı bitmiş sayılmaz. Kurallar: [STANDART.md](STANDART.md).
 | AI | 118 | 118 | 118 | 118 | 118 | 0 |
 | BOUN | 41 | 2 | 2 | 2 | 2 | 39 |
 | GS | 12 | 2 | 2 | 2 | 2 | 10 |
-| DB | 3 | 3 | 3 | 3 | 3 | 0 |
-| **Hepsi** | 174 | 125 | 125 | 125 | 125 | 49 |
+| DB | 4 | 4 | 4 | 4 | 4 | 0 |
+| **Hepsi** | 175 | 126 | 126 | 126 | 126 | 49 |
 
 Sıradaki yazı: AI: kalmadı · BOUN: BOUN 3 · ispat-teknikleri-dogrudan-celiskiyle-karsi-ornekle · GS: GS 1 · owasp-top-10-2025-i-okumak · DB: kalmadı
 <!-- /sayim -->
@@ -1086,6 +1086,13 @@ devam kayıtlarını bekler.
 - Yazan: Opus 5.6
 - Not: Açılışa bağımsızlık koşulu eklendi, yönü sezdiren iki cümle çıktı; hesap yirmi ayrı süreçte 20.000 açılışla sınandı. Dean ile Barroso ham metinden okundu; 84 bulgunun 4'ü düştü.
 
+### DB 4 · gunde-on-milyon-kayit-kac-sunucu-ister
+
+- Fikir ve geçersiz kılan: cevabı açık edeceği için yalnız [ARASTIRMA.md](../seri-darbogaz/ARASTIRMA.md) içinde, DB-04 bölümünün başında.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon yok
+- Yazan: Opus 5.6
+- Not: Açılışa beş koşul eklendi; çarpma bir dizüstünde günün hızında, bir saatlik pencerenin hızında ve tavanda sınandı. Bentley, Lazowska ve SqlClient belgesi açıldı; 100 bulgunun 5'i düştü.
+
 ## Hangi terim hangi özette açıklandı
 
 Özet dosyalarındaki `explains` alanından üretilir; `check-series-ozet.cjs` açıklanmadan kullanılan bir
@@ -1228,4 +1235,5 @@ terimin daha önceki bir özette bulunduğunu denetler.
 - 1: pay, üst sınır, kritik yol, amdahl yasası
 - 2: iş ve bekleme, gidiş dönüş, kartezyen çoğalma
 - 3: dağılım, yüzdelik, kuyruk gecikmesi, yedek istek
+- 4: birim maliyet, büyüklük mertebesi, tepe/ortalama oranı
 <!-- /terimler -->
