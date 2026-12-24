@@ -88,6 +88,6 @@
   <text x="540" y="238" font-size="13" fill="var(--text)">dolu: öbeklenme</text>
 
   <text x="40" y="322" font-size="13" fill="var(--text-muted)">ek işaretçi maliyeti; silme kolaydır</text>
-  <text x="430" y="322" font-size="13" fill="var(--text-muted)">işaretçi yok; silme işaret ister</text>
+  <text x="430" y="322" font-size="13" fill="var(--text-muted)">işaretçi yok; silme yolu koparabilir</text>
   <text x="40" y="344" font-size="13" fill="var(--text)">maliyeti belirleyen tek sayı yük faktörüdür: alfa = n / m</text>
 </svg>

@@ -62,7 +62,7 @@
         "karsi-ornek",
         "kok-iki"
       ],
-      "contentHash": "sha256:bf076b9c0a1eca7706b55d3830dcff1fbacd1878536c709cba5256c0b2915bc6",
+      "contentHash": "sha256:f2bd0327a65dc5610f9a341c883d3f3c7db1bceb20dc6b4b7e330ddb522d5544",
       "path": "content/series-boun/articles/discrete-math/ispat-teknikleri-dogrudan-celiskiyle-karsi-ornekle.md",
       "relatedArticleIds": [],
       "classificationBatch": 0,
@@ -84,7 +84,7 @@
         "ozyineleme",
         "yapisal-tumevarim"
       ],
-      "contentHash": "sha256:28da8b4f1d4f4da1f62ff5916ccc3f35ea3c6cc037ba96d966ac70842b7d9b17",
+      "contentHash": "sha256:506106e3d0fad67f15c4f0eab944ab4c8827f2811bbbaf2ebe3ffa28252488d9",
       "path": "content/series-boun/articles/discrete-math/tumevarim-ve-ozyineleme-ayni-fikrin-iki-yuzu.md",
       "relatedArticleIds": [],
       "classificationBatch": 1,
@@ -107,7 +107,7 @@
         "denklik-baginti",
         "kismi-sira"
       ],
-      "contentHash": "sha256:b895fcf7fe4032e58e63269919d71e069238d3a6cba529c65f78a2333d5b40a8",
+      "contentHash": "sha256:a69999546ccb1a7159ece35c53ba09074c42efff243f05749a7126bf29d1f97c",
       "path": "content/series-boun/articles/discrete-math/kumeler-fonksiyonlar-ve-bagintilar.md",
       "relatedArticleIds": [],
       "classificationBatch": 1,
@@ -151,7 +151,7 @@
         "el-sikisma-lemmasi",
         "kapsayan-agac"
       ],
-      "contentHash": "sha256:1ada316dc87e4a1f4a6d0265479fd788e4c2e7ae61caf5f43a223b2d99d45623",
+      "contentHash": "sha256:4baf767989f6991524b27a0934d4c0de01aedb48f6f47fd29db05d92d131d61c",
       "path": "content/series-boun/articles/discrete-math/graflar-ve-agaclar-tanimlar-ve-ilk-ispatlar.md",
       "relatedArticleIds": [],
       "classificationBatch": 2,
@@ -173,7 +173,7 @@
         "kafes",
         "boolean-cebiri"
       ],
-      "contentHash": "sha256:765583b7719438c8511e70fc7c737ec3b4b3c0132cd48a43efb3faee4c56200f",
+      "contentHash": "sha256:1d409d77ce4a42ee4badc661ed10a1606cc9531480c187c278741e27922d9503",
       "path": "content/series-boun/articles/discrete-math/cebirsel-yapilar-ve-boolean-cebiri.md",
       "relatedArticleIds": [],
       "classificationBatch": 2,
@@ -217,7 +217,7 @@
         "kuyruk",
         "amortize-maliyet"
       ],
-      "contentHash": "sha256:bb087f2ff9c9e1bc6a79d62411c1119f7f343df6d5771379fc1a7657e8806ff5",
+      "contentHash": "sha256:d900863115ebfb185e84ffa13d727463b20fe9c63e538bbb6eb761688a347321",
       "path": "content/series-boun/articles/data-structures/diziler-bagli-listeler-yigin-ve-kuyruk.md",
       "relatedArticleIds": [],
       "classificationBatch": 3,
@@ -239,7 +239,7 @@
         "yukseklik",
         "sirali-dolasma"
       ],
-      "contentHash": "sha256:bfa0e206ac288c2dbf7a5ad1577a69d45e79a0da68954c89aa94e30e8d31c689",
+      "contentHash": "sha256:8831cf50db0a7a89f7ff4e6b12546808c88a7a7d5a8964d04cd5089f4470e186",
       "path": "content/series-boun/articles/data-structures/agaclar-ve-ikili-arama-agaclari.md",
       "relatedArticleIds": [],
       "classificationBatch": 3,
@@ -261,7 +261,7 @@
         "kirmizi-siyah-agac",
         "b-agaci"
       ],
-      "contentHash": "sha256:832369fbdb9250f1f025345041aab7b9f8489955db2fb1b6e281ace07ce0b6a6",
+      "contentHash": "sha256:77088c7601caeddfd7084bbf497e1904f15bf4dc2df0436ccc936f558462d59c",
       "path": "content/series-boun/articles/data-structures/dengeli-arama-avlden-b-agacina.md",
       "relatedArticleIds": [],
       "classificationBatch": 3,
@@ -275,7 +275,7 @@
       "category": "data-structures",
       "level": "advanced",
       "readingOrder": 13,
-      "summary": "Arama ağacının değişmezini bilinçli olarak zayıflatan yapı: öncelik kuyruğu arayüzü, heap özelliği ve kökün en küçük olduğunun tümevarımla ispatı, tam ikili ağacın dizi üzerindeki indis aritmetiği, yukarı ve aşağı sızdırma, heap kurmanın neden doğrusal olduğu ve heapsort.",
+      "summary": "Durmadan en küçüğü isteyen bir iş için öğeleri ne kadar sıralı tutmak gerekir? Öncelik kuyruğu arayüzünü ve onu işaretçisiz bir dizide taşıyan heap'i kuruyor, ispatını, onarımını, kurma maliyetini ve yapamadıklarını tek bir örnek üzerinde izliyoruz.",
       "tags": [
         "heap",
         "oncelik-kuyrugu",
@@ -283,10 +283,12 @@
         "build-heap",
         "tam-ikili-agac"
       ],
-      "contentHash": "sha256:685746840177485523968ea8adf4ad2d0b1ef5c54f7620129170457ee7b4a039",
+      "contentHash": "sha256:a3c35bcb1abaae779c3b14577e082cd5df7fe452fa5f76a56a3dc895f89543d8",
       "path": "content/series-boun/articles/data-structures/heap-ve-oncelik-kuyrugu.md",
       "relatedArticleIds": [],
-      "classificationBatch": 4
+      "classificationBatch": 4,
+      "revisedAt": "2026-12-24",
+      "revisionNote": "Arama ağacında zorlanan, ağacın şekli değildir: şekil seçilince anahtarların yeridir. İki kurma yolu arasındaki on sekiz kat fark da her girdide değil, yalnız en kötü girdide çıkar."
     },
     {
       "articleId": "article_62b07642-f73f-403f-bf5e-c24609bac6e1",
@@ -295,7 +297,7 @@
       "category": "data-structures",
       "level": "advanced",
       "readingOrder": 14,
-      "summary": "Karşılaştırma modelinin logaritmik duvarı ve onu aşmanın yolu: doğrudan erişim dizisi, hash fonksiyonu, güvercin yuvasıyla çakışmanın kaçınılmazlığı, zincirleme ile açık adresleme, yük faktörünün maliyete etkisi, ortalama sabit zamanın dayandığı varsayım ve evrensel hash ailesiyle en kötü durum savunması.",
+      "summary": "Bir anahtarı ötekilerle kıyaslamadan bulmak mümkün mü, karşılığında ne ödenir? Yazı, karşılaştırarak aramanın sınırından başlayıp hash tablosunun çakışmayı nasıl yönettiğini ve “sabit zaman” sözünün hangi koşullarda tuttuğunu gösterir.",
       "tags": [
         "hashing",
         "hash-tablosu",
@@ -303,12 +305,12 @@
         "yuk-faktoru",
         "evrensel-hash"
       ],
-      "contentHash": "sha256:18074049f92c9b9096ee1750797a5bf4c59d9eba86d7d342af6c34912f13a11e",
+      "contentHash": "sha256:a72af7b510ad989d6e541f545390a2d43b49c3d72a9dec4cdd48fde56daa11de",
       "path": "content/series-boun/articles/data-structures/hashing-sabit-zamanin-bedeli.md",
       "relatedArticleIds": [],
       "classificationBatch": 4,
-      "revisedAt": "2026-10-26",
-      "revisionNote": "Zincir uzunluğu formülünün kayıtlı anahtarın zincirine ait olduğu ve yüzde doksan dolulukta elli denemenin doğrusal denemeye özgü olduğu düzeltildi."
+      "revisedAt": "2026-12-24",
+      "revisionNote": "Rastgele seçilen evrensel hash fonksiyonunun beklenen süreyi yalnız zincirlemede sabit tuttuğu, doğrusal denemede yetmediği düzeltildi. Zincirleme de doldukça yavaşlar."
     },
     {
       "articleId": "article_4b599b29-da33-4aac-9e36-113cf9039942",
@@ -317,7 +319,7 @@
       "category": "data-structures",
       "level": "advanced",
       "readingOrder": 15,
-      "summary": "Beş klasik sıralama algoritmasının tek çerçevede karşılaştırılması: eklemeli, seçmeli, birleştirmeli, hızlı ve heapsort; yerinde çalışma ile kararlılığın tanımı ve ne zaman önemli olduğu; karar ağacı argümanıyla n log n alt sınırının sezgisi; ve modeli terk eden doğrusal sıralamalar — sayma ve radix.",
+      "summary": "Aynı hızda büyüyen iki sıralama yönteminden hangisini, neye bakarak seçersin? Beş klasik yöntem, büyüme sınıfının göstermediği farklarıyla karşılaştırılıyor; karşılaştırarak ne kadar hızlanılabileceği ve anahtar tam sayı olunca neyin değiştiği gösteriliyor.",
       "tags": [
         "siralama",
         "mergesort",
@@ -325,10 +327,12 @@
         "kararlilik",
         "radix-sort"
       ],
-      "contentHash": "sha256:ae6ba36d988555b025b4a7a73b5473d21d40b98809f87171428e0fe363b1ad4b",
+      "contentHash": "sha256:49d67f4454fb086cc300fe35a076f97e7032efe8777c4e7bf4a622e4b7e1578e",
       "path": "content/series-boun/articles/data-structures/siralama-algoritmalari-karsilastirmali-ve-otesi.md",
       "relatedArticleIds": [],
-      "classificationBatch": 4
+      "classificationBatch": 4,
+      "revisedAt": "2026-12-24",
+      "revisionNote": "Alt sınırın yalnız karşılaştırmalı yöntemler ve en kötü girdi için geçerli olduğu yazıldı. Rastgele eksenin, eşit anahtar çoksa hızlı sıralamayı tek başına korumadığı eklendi."
     },
     {
       "articleId": "article_5316c1ca-05cf-4852-82ac-504f751fdbe4",
@@ -337,7 +341,7 @@
       "category": "data-structures",
       "level": "advanced",
       "readingOrder": 16,
-      "summary": "Faz B'nin kapanışı: grafın komşuluk listesi ve komşuluk matrisi olarak saklanması ve iki temsilin işlem başına maliyet tablosu; kuyrukla yürüyen genişlik öncelikli aramanın katman katman doğruluk ispatı ve en kısa yollar ağacı; yığınla ya da özyinelemeyle yürüyen derinlik öncelikli arama; bağlı bileşenlerin denklik bağıntısı teoremiyle bağı; yönlü döngüsüz grafta ters bitiş sırasının topolojik sıralama vermesi ve döngü tespiti.",
+      "summary": "Büyük bir arkadaşlık ağını bellekte nasıl tutarsın ve herkese bir kez uğrayarak nasıl gezersin? İki dolaşma sırası iki ayrı soruya yarar: birine en az kaç adımda varılır, hangi iş hangisinden önce yapılmalıdır?",
       "tags": [
         "graf",
         "bfs",
@@ -345,10 +349,12 @@
         "topolojik-siralama",
         "bagli-bilesen"
       ],
-      "contentHash": "sha256:7902f47cd25b686b26f5b6750f0ea5c1707695f6cb59a7cc64e2560067374fc4",
+      "contentHash": "sha256:17ff284e5572e6316222c218d0c38538889643700946aab324dbb62ff8df27fb",
       "path": "content/series-boun/articles/data-structures/graf-temsilleri-bfs-ve-dfs.md",
       "relatedArticleIds": [],
-      "classificationBatch": 5
+      "classificationBatch": 5,
+      "revisedAt": "2026-12-24",
+      "revisionNote": "Üç kural düzeldi: kuyruğu yığınla değiştirmek DFS vermez; yönsüz kenarı silmek iki listeyi de tarar; bileşenler ve döngü tespiti için DFS şart değildir."
     },
     {
       "articleId": "article_431a796e-732b-4c24-98e9-4c4a966ca75f",
@@ -357,7 +363,7 @@
       "category": "algorithms",
       "level": "advanced",
       "readingOrder": 17,
-      "summary": "Faz C'yi açan makale, veri yapıları fazının biriktirdiği asimptotik borcu ödüyor: Big-O'nun niceleyicili formal tanımı ve niceleyici sırasının neden hayati olduğu, tanımdan yürüyen bir olumlu ve bir olumsuz ispat, Ω ile Θ'nın tanımları ve eşik değerinin anlamı, limit testleri ile küçük o ve küçük omega, karar ağacı argümanındaki yükseklik adımının ispatı ve log₂(n!) = Θ(n log n) sonucu, sabitlerin gizlediği kesişim noktaları ve mülakatta en sık yapılan beş asimptotik hata.",
+      "summary": "3n² + 100n + 10 neden n² gibi büyür de n² neden n gibi büyümez? Büyüme iddialarını ispatlamaya ve çürütmeye yarayan tanımı kurar, aynı tanımın küçük girdilerde neden sustuğunu gösterir.",
       "tags": [
         "asimptotik-analiz",
         "big-o",
@@ -366,10 +372,12 @@
         "alt-sinir",
         "karar-agaci"
       ],
-      "contentHash": "sha256:73384e6c67ff2d7830e8c277c5e7905d8e4e88b07d9c6c3b2d643be74c8826ed",
+      "contentHash": "sha256:caa88e39ac5bd0131f2c3ad5679cdba6dcc81ca35b10f7009c06556f533c3f49",
       "path": "content/series-boun/articles/algorithms/asimptotik-analiz-tanimlar-ve-ispatli-karsilastirma.md",
       "relatedArticleIds": [],
-      "classificationBatch": 5
+      "classificationBatch": 5,
+      "revisedAt": "2026-12-24",
+      "revisionNote": "n tane O(1)'in toplanamayacağı ve O'nun hep sağda durduğu söyleniyordu; ikisi de yanlıştı. Tanımdaki eşiğin nedeni ve log₂ n ile n^0,1'in kesiştiği yer de düzeldi."
     },
     {
       "articleId": "article_b66ec8dc-ab87-4a3e-a513-10b6e7835522",
@@ -378,7 +386,7 @@
       "category": "algorithms",
       "level": "advanced",
       "readingOrder": 18,
-      "summary": "Özyinelemeli algoritmaların maliyetini veren yineleme bağıntılarını çözmenin üç yolu: tahmin edip tümevarımla doğrulama ve üst sınır tuzağı, bağıntıyı açarak deseni yakalama, özyineleme ağacıyla seviye seviye toplama. Ardından bu işlerin çoğunu tek hamlede yapan Master Teoreminin üç durumu, teoremin uygulanamadığı yineleme biçimleri ve alt problem boyutunun ek işten neden daha belirleyici olduğu.",
+      "summary": "Kendini çağıran bir algoritmanın maliyeti yine kendi cinsinden yazılır. Yazı, böyle bir bağıntının büyüme hızını çağrı ağacından nasıl okuyacağını ve Master Teoreminin hangi bağıntılarda bu işi kısalttığını, hangilerinde cevap vermediğini gösterir.",
       "tags": [
         "yineleme",
         "master-teoremi",
@@ -386,12 +394,12 @@
         "bol-ve-yonet",
         "analiz"
       ],
-      "contentHash": "sha256:5f7da3512cbb176ff5d684d5f92530d608b5974e500719c75b5c3c057a9605ce",
+      "contentHash": "sha256:3353df4914d38deee63cfe54cc144d35feff57da289840db4468e498ed0a2de8",
       "path": "content/series-boun/articles/algorithms/yinelemeler-ve-master-teoremi.md",
       "relatedArticleIds": [],
       "classificationBatch": 5,
-      "revisedAt": "2026-10-26",
-      "revisionNote": "Omurgadaki açılım düzeltildi: T(1) = 1 tabanıyla 2T(n/2) + n bağıntısı n log₂ n + n verir; n log₂ n − n + 1 tam karşılaştırma sayısının sonucudur."
+      "revisedAt": "2026-12-24",
+      "revisionNote": "“Maliyeti çağrı başına iş belirlemez” ve “n − 1'e inen bağıntı genellikle üsteldir” kuralları düzeltildi: kökteki iş sonucu belirleyebilir, üstel büyüme için her adımda en az iki çağrı gerekir."
     },
     {
       "articleId": "article_5720977d-9343-4f86-bee7-b4d9bfc0a034",
@@ -400,7 +408,7 @@
       "category": "algorithms",
       "level": "advanced",
       "readingOrder": 19,
-      "summary": "Bir algoritmanın doğru olduğunu ispatlamanın iki ayrı işe bölünmesi: kısmi doğruluk ve sonlanma. Floyd'un değişmez ilkesi, döngü değişmezinin üç adımı (başlatma, koruma, sonuçlanma) ve başlatma adımının boş doğrulukla neden çoğu zaman kendiliğinden sağlandığı; eklemeli sıralamanın ve ikili aramanın satır satır ispatı; sonlanmanın azalan bir ölçüyle ayrıca ispatlanması ve değişmezin korunduğu hâlde durmayan bir döngü; hızlı üs almanın kolay okunmayan değişmezi.",
+      "summary": "Bir döngü denemediğin milyonlarca girdide de çalışacak; hepsinde doğru sonuç vereceğini nereden bilirsin? Eklemeli sıralama, ikili arama ve hızlı üs alma üzerinde bir ispat yolu ve bu yolun tek başına göremediği bir hata.",
       "tags": [
         "dogruluk",
         "dongu-degismezi",
@@ -408,10 +416,12 @@
         "sonlanma",
         "eklemeli-siralama"
       ],
-      "contentHash": "sha256:930785e121a79cc23c6bf92f075ae2a2122f1bd11993024c66fc4a61243fcb7c",
+      "contentHash": "sha256:3268f705114597cfba0ffa7792d4d2b5ed2b42beb5fa70ad152a7ed4e8001927",
       "path": "content/series-boun/articles/algorithms/dogruluk-dongu-degismezleriyle-ispat.md",
       "relatedArticleIds": [],
-      "classificationBatch": 6
+      "classificationBatch": 6,
+      "revisedAt": "2026-12-24",
+      "revisionNote": "Başlatma adımının çoğu zaman boş doğrulukla bedava geldiği söylenmişti; üç örnekte de öyle değil. İkili aramada 'yok' sonucunu boş doğruluk değil karşıt ters verir."
     },
     {
       "articleId": "article_cfd02c46-3bbc-4e8b-a354-8015844789a5",
@@ -420,7 +430,7 @@
       "category": "algorithms",
       "level": "advanced",
       "readingOrder": 20,
-      "summary": "Böl ve yönet bir tasarım deseni olarak kuruluyor ve şaşırtıcı bir gözlemle başlıyor: bir problemi ikiye bölmek tek başına hiçbir şey kazandırmaz. Kazanç yalnızca iki yerdedir — alt problem sayısını düşürmek (Karatsuba çarpımı, Strassen) ve birleştirme adımını ucuzlatmak (konveks kabuk). Eşit olmayan alt problemlerle doğrusal medyan bulma, grup boyutunun neden beş olduğu, küçük girdilerde tabana devretme ve desenin çöktüğü yer: örtüşen alt problemler.",
+      "summary": "Bir problemi parçalara bölmek neden kimi zaman hiçbir şey kazandırmaz, kimi zaman hesabı kat kat ucuzlatır? Büyük sayıların çarpımı, noktaları saran en küçük çokgen ve medyan üzerinden kazancın kaynağını ve desenin nerede bozulduğunu gösterir.",
       "tags": [
         "bol-ve-yonet",
         "tasarim-deseni",
@@ -428,12 +438,12 @@
         "medyan-bulma",
         "ozyineleme-agaci"
       ],
-      "contentHash": "sha256:b2043402147def870685ade6ab163ff99a707b6c6f5ad5269d7c10c8d8f00559",
+      "contentHash": "sha256:43800bea5a95361b09ba1210855216e802c81323791d19552b49a7f7d7d35d03",
       "path": "content/series-boun/articles/algorithms/bol-ve-yonet-kazanc-nereden-gelir.md",
       "relatedArticleIds": [],
       "classificationBatch": 6,
-      "revisedAt": "2026-10-26",
-      "revisionNote": "Medyanların medyanında üçerli grubun eleme oranını düşürmediği, özyinelemeyi büyüttüğü düzeltildi; kazancın hep birleştirmede olduğu genellemesi kaldırıldı."
+      "revisedAt": "2026-12-24",
+      "revisionNote": "Kazancın yalnız iki yoldan geldiği, küçük dizide eklemeli sıralamanın daha az karşılaştırma yaptığı ve Strassen'in 32 boyutta öne geçtiği düzeltildi; üçüncü yol eklendi."
     },
     {
       "articleId": "article_95fcd2e4-41da-4870-958a-7e1886a9a5e3",
@@ -442,7 +452,7 @@
       "category": "algorithms",
       "level": "advanced",
       "readingOrder": 21,
-      "summary": "Her adımda o an en iyi görünen seçimi yapan algoritmalar: aralık çizelgelemede denenen dört kuralın üçünün karşı örnekle çökmesi ve dördüncüsünün değişim argümanıyla ispatlanması. Açgözlünün iki koşulu — açgözlü seçim özelliği ve optimal altyapı — ve üç ispat kalıbı; para üstü, sırt çantası ve ağırlıklı çizelgelemede kuralın yanılması; Huffman kodlarının sayısal olarak çalışılmış bir örneği ve optimalliği.",
+      "summary": "Tek bir odaya en çok toplantıyı yerleştirmek için dört makul kural, üç yanlış cevap. Her adımda o an en iyi görüneni seçip geri dönmeyen bir kuralın doğru olduğu nasıl ispatlanır, yanlış olduğu nasıl gösterilir? Aralık çizelgeleme, para üstü, sırt çantası ve Huffman kodları üzerinde.",
       "tags": [
         "acgozlu",
         "degisim-argumani",
@@ -450,10 +460,12 @@
         "aralik-cizelgeleme",
         "karsi-ornek"
       ],
-      "contentHash": "sha256:613cc0127a817c6a8bef6de11e6558d7508517026622020ab5684fc0fc8cb5f9",
+      "contentHash": "sha256:bf2ffbfccc5cdc21bf5a75532739977da1799e2d22cb7672569167401b728508",
       "path": "content/series-boun/articles/algorithms/acgozlu-algoritmalar-ne-zaman-ve-neden-calisir.md",
       "relatedArticleIds": [],
-      "classificationBatch": 6
+      "classificationBatch": 6,
+      "revisedAt": "2026-12-24",
+      "revisionNote": "Açgözlünün doğruluğu yalnız probleme bağlanıyordu; kural ile problemin uyuşmasına bağlı. Huffman ispatındaki yanlış adım (en derin iki yaprak hep kardeştir) düzeldi."
     },
     {
       "articleId": "article_63de9671-33cd-403a-92e7-746b16585236",
@@ -462,7 +474,7 @@
       "category": "algorithms",
       "level": "advanced",
       "readingOrder": 22,
-      "summary": "Böl ve yönetin çöktüğü yer ile açgözlünün çöktüğü yer aynı çözüme bakıyor: her alt problemi bir kez çöz ve sakla. Örtüşen alt problemlerin teşhisi, bellekleme ile tablolama ayrımı, altı adımlı alt problem reçetesi ve tablolama döngüsünün değişmezi; ağırlıklı aralık çizelgelemenin sayısal olarak çalışılmış DP çözümü, LCS ve 0/1 sırt çantası; dinamik programlamanın neden yalnızca optimal altyapı istediği ve sözde polinom tuzağı.",
+      "summary": "Çakışan toplantılardan en değerli programı seçerken açgözlü kural yanılıyor, bütün seçenekleri denemek de aynı küçük soruları defalarca çözüyor. Hangi alt problemleri seçersen her birini bir kez çözmek doğru cevaba yeter ve bu ne zaman işe yaramaz?",
       "tags": [
         "dinamik-programlama",
         "bellekleme",
@@ -470,10 +482,12 @@
         "sirt-cantasi",
         "optimal-altyapi"
       ],
-      "contentHash": "sha256:5d0edc784283882e7b58b1a1e49bb833775405680c93130ff009fadf793d64a8",
+      "contentHash": "sha256:b29103c5204402cb6abc88df23009ada47bba2adad4a62bc1e9eb246f297156d",
       "path": "content/series-boun/articles/algorithms/dinamik-programlama-alt-problemi-bulmak.md",
       "relatedArticleIds": [],
-      "classificationBatch": 7
+      "classificationBatch": 7,
+      "revisedAt": "2026-12-24",
+      "revisionNote": "Radix sıralamasının sözde polinom olduğu ve açgözlü tutmayınca DP'nin yeteceği iddiaları düzeltildi; aralık bağıntısının neden bitiş sırasına dayandığı gösterildi."
     },
     {
       "articleId": "article_6a50cd2b-b728-4b06-9589-c3b1b0338783",
@@ -482,7 +496,7 @@
       "category": "algorithms",
       "level": "advanced",
       "readingOrder": 23,
-      "summary": "Kenarların ağırlığı olunca iki farklı soru doğuyor ve aynı graf üzerinde iki farklı ağaç veriyor: minimum kapsayan ağaç ile en kısa yollar ağacı. Kesit teoreminin değişim argümanıyla ispatı, Prim ile Kruskal, heap makalesinden kalan azalt_anahtar borcunun kapanması; gevşetmenin güvenliği, Dijkstra'nın doğruluğu ve negatif kenarda sessizce yanlış cevap vermesi, Bellman-Ford'un bir dinamik programlama olarak okunması ve dört algoritmanın maliyet tablosu.",
+      "summary": "Beş noktayı en ucuza birbirine bağlamak ile bir noktadan ötekilere en ucuza gitmek neden aynı şey değil? Aynı graf üzerinde iki sorunun ağaçlarını kuruyor, en ucuz adayı hemen kesinleştirmenin ne zaman güvenli olduğunu ve negatif kenarın neyi bozduğunu izliyoruz.",
       "tags": [
         "minimum-kapsayan-agac",
         "en-kisa-yollar",
@@ -490,12 +504,12 @@
         "bellman-ford",
         "azalt-anahtar"
       ],
-      "contentHash": "sha256:75699bea540192e553c8fb9bdee17d62ede01e5d34bae193a17a1bd2561f895b",
+      "contentHash": "sha256:b47795f1dcb5165e1886fb80e93d50c97b95977b67d83c8f6b434bebac34f31e",
       "path": "content/series-boun/articles/algorithms/graf-algoritmalari-mst-ve-en-kisa-yollar.md",
       "relatedArticleIds": [],
       "classificationBatch": 7,
-      "revisedAt": "2026-10-26",
-      "revisionNote": "Dijkstra omurgasındaki yön düzeltildi: negatif olmayan ağırlıkta yolun geri kalanı maliyeti düşüremez. Bellman-Ford'un tablo okuması yerinde güncellemeden ayrıldı."
+      "revisedAt": "2026-12-24",
+      "revisionNote": "Negatif kenarda Dijkstra'nın sonucu sürümüne bağlıdır; BFS eşit ve pozitif ağırlık ister; üçgen eşitsizliği tek kenarı anlatmaz; yönsüz grafta negatif kenar negatif çevrimdir."
     },
     {
       "articleId": "article_247248d5-746a-42d4-9fd7-e01241810ac1",
@@ -504,7 +518,7 @@
       "category": "algorithms",
       "level": "advanced",
       "readingOrder": 24,
-      "summary": "Üç yeni soru: daha hızlısı imkânsız mı, rastgelelik hız kazandırır mı, birden çok işlemci varken maliyet nedir? Karar ağacı kuramının formal hâli ve karşılaştırmalı sıralamanın n log n alt sınırı; Monte Carlo ile Las Vegas ayrımı, Freivalds'ın çarpım denetleyicisi ve rastgeleleştirilmiş hızlı sıralamanın beklenti analizi; iş ile derinlik ayrımı, iş ve açıklık yasaları, açgözlü çizelgeleyici teoremi ve Amdahl yasasından neden daha keskin olduğu.",
+      "summary": "Bir işi daha hızlı yapmanın imkânsız olduğu, bütün yöntemler denenmeden nasıl gösterilir? Kart sıralamaktan yola çıkıp karşılaştırma sayısının tabanını kuruyor, yazı tura atmanın ve işlemci eklemenin bu tabana ne yaptığını inceliyoruz.",
       "tags": [
         "alt-sinir",
         "karar-agaci",
@@ -512,12 +526,12 @@
         "paralel-algoritmalar",
         "is-ve-derinlik"
       ],
-      "contentHash": "sha256:748beebb2f50f117ee3d882de2761b13dce4f51f29882e1fc3bb15b6c6fdd622",
+      "contentHash": "sha256:66e921c7aa797de3fec71965e8303d6a57fcd4151a5d43c6fb6ef7d36677d019",
       "path": "content/series-boun/articles/algorithms/alt-sinirlar-olasiliksal-ve-paralel-algoritmalar.md",
       "relatedArticleIds": [],
       "classificationBatch": 7,
-      "revisedAt": "2026-10-26",
-      "revisionNote": "İş ve açıklık yasalarının neyi sınırladığı düzeltildi; paralel birleştirmeli sıralamanın açıklığının polilogaritmik olduğu omurgaya yazıldı."
+      "revisedAt": "2026-12-24",
+      "revisionNote": "Rastgele hızlı sıralamanın her girdide n log n sürmesi, farklı anahtar ya da eşitleri ayıran bölme ister. Seri ayırmayla bir milyon öğede paralel hızlanma tavanı 20 değil, yaklaşık 6'dır."
     },
     {
       "articleId": "article_80eba0f5-067c-4906-b677-9bc6fc56922c",
@@ -526,7 +540,7 @@
       "category": "algorithms",
       "level": "advanced",
       "readingOrder": 25,
-      "summary": "Alt sınır bir modelin içindeyken taşınabilirdi; burada sınır problemin kendisine geçiyor. Karar problemleri ve sayılabilirlik argümanıyla hiç çözülemeyen problemler, durma probleminin iki satırlık çelişki ispatı; P ile NP'nin doğrulayıcı diliyle tanımı, indirgemenin yönü ve maliyet muhasebesi, NP-zor ile NP-tam ayrımı; sözde polinomun neden problemi kolaylaştırmadığı; 2 ile 3 arasındaki eşik ve 2-SAT'ı polinom zamanda çözen güçlü bağlı bileşen algoritması.",
+      "summary": "Hızlı bir algoritma bulamadığında sorunun sende mi problemde mi olduğunu nasıl gösterirsin? Yazı hiç çözülemeyen bir soruyu, zorluğu bir problemden ötekine taşıyan indirgemeyi ve tek bir sayı değişince neden bazı problemlerin zorlaştığını adım adım kuruyor.",
       "tags": [
         "np-tamlik",
         "indirgeme",
@@ -534,12 +548,12 @@
         "guclu-bagli-bilesenler",
         "sozde-polinom"
       ],
-      "contentHash": "sha256:0a826feae92145e039538623a5f51ee0e7940f72c64d6a8ecbbbdfee3f1d0c1f",
+      "contentHash": "sha256:d1e7f32faf1d4ed916b1a8a70971cba14140afbc3b71bb621aa8cf9e71df9ac3",
       "path": "content/series-boun/articles/algorithms/np-tamlik-hesaplamanin-sinirlari.md",
       "relatedArticleIds": [],
       "classificationBatch": 8,
-      "revisedAt": "2026-09-25",
-      "revisionNote": "Durma ispatı tutarlı hâle getirildi; 3SAT çevirisinin eş-sağlanabilir olduğu ve 2-SAT teoreminin iki yönü ayrı ayrı açıklandı."
+      "revisedAt": "2026-12-24",
+      "revisionNote": "Artık doğrusu yazıyor: adayların çokluğu bir problemi zor yapmaz; negatif çevrimli grafta basit en kısa yol iyi tanımlıdır ama NP-zordur. Sözde polinomun gerekçesi düzeldi, 2-SAT ispatı eklendi."
     },
     {
       "articleId": "article_71e9e26c-46c7-4b5d-a23c-49c74dd0323c",
@@ -548,7 +562,7 @@
       "category": "operating-systems",
       "level": "advanced",
       "readingOrder": 26,
-      "summary": "Faz D açılıyor ve soru değişiyor: bu program ne kadar hızlı değil, bu makine kime ait? İşletim sisteminin sanallaştırma tanımı ve kaynak yöneticisi rolü, ilke ile düzenek ayrımı; güçlü yalıtımın donanım desteği olan kullanıcı kipi ile çekirdek kipi, bir sistem çağrısının tuzak komutundan dönüşe kadar yaşam döngüsü ve neden sıradan bir fonksiyon çağrısı olmadığı; zamanlayıcı kesmesiyle denetimin geri alınması ve maliyeti; toplu işten çoklu programlamaya, oradan zaman paylaşımına evrim; monolitik çekirdek ile mikroçekirdek.",
+      "summary": "Bir program işlemcide doğrudan koşarken işletim sistemi o işlemcide çalışmıyordur; makineyi yine de elinde nasıl tutar? Kullanıcı ve çekirdek kipi, sistem çağrısı ve zamanlayıcı kesmesi bu sorudan yola çıkarak, hangi ihtiyaçtan doğduklarıyla birlikte anlatılıyor.",
       "tags": [
         "isletim-sistemi",
         "cekirdek",
@@ -556,10 +570,12 @@
         "kullanici-modu",
         "zaman-paylasimi"
       ],
-      "contentHash": "sha256:527a6189213b19071aa42a5f56c8acf317ebdc317910dc53d50cd6f808ef2e13",
+      "contentHash": "sha256:8497833f55ea55db7360690520a11a36c3facf7e74d68008d587b66942e1e1ea",
       "path": "content/series-boun/articles/operating-systems/isletim-sistemi-nedir-cekirdek-sistem-cagrisi-evrim.md",
       "relatedArticleIds": [],
-      "classificationBatch": 8
+      "classificationBatch": 8,
+      "revisedAt": "2026-12-24",
+      "revisionNote": "x86-64 ve RISC-V'de programın genel yazmaçlarını donanım değil çekirdek kodu saklar. Çoklu programlama da ucuzlayan makineden değil, aygıt beklerken boş duran pahalı işlemciden doğdu."
     },
     {
       "articleId": "article_732fb7f6-659a-4863-b98b-eb0dd05dcef0",
@@ -568,7 +584,7 @@
       "category": "operating-systems",
       "level": "advanced",
       "readingOrder": 27,
-      "summary": "İşletim sisteminin en temel soyutlaması: çalışan program. Sürecin makine durumu envanteri, çalışan/hazır/engellenmiş durum makinesi ve korunan değişmezi, süreç denetim bloğu ile süreç listesi; bağlam anahtarında kimin neyi kaydettiği ve ölçülmüş maliyeti; iş parçacığının aynı adres uzayını paylaşıp ayrı yığın tutması, iki kullanım gerekçesi ve iş ile açıklık ayrımının sistem karşılığı; paylaşılan sayaç örneğiyle yarış koşulu, kritik kesim, karşılıklı dışlama ve atomiklik.",
+      "summary": "Çekirdek çalışan bir programı istediği anda durdurup sonra sürdürürken neyi saklar? Yazı süreci oluşturan parçaları ve durumlarını, geçişin bedelini, aynı belleği paylaşan iş parçacıklarının neden birbirinin işini bozabildiğini gösterir.",
       "tags": [
         "surec",
         "is-parcacigi",
@@ -576,10 +592,12 @@
         "yaris-kosulu",
         "kritik-kesim"
       ],
-      "contentHash": "sha256:a622bebc462e381158e8961100e422857712deb962e1d89c399318f639c22598",
+      "contentHash": "sha256:32863bfbd2f2de0f39c7d4a427387e89428b784f63dcd3291e76cffab4c0a966",
       "path": "content/series-boun/articles/operating-systems/surecler-ve-is-parcaciklari.md",
       "relatedArticleIds": [],
-      "classificationBatch": 8
+      "classificationBatch": 8,
+      "revisedAt": "2026-12-24",
+      "revisionNote": "Program yazmaçlarının hepsini donanımın kaydettiği ve tek komuta sığan artırmanın güvenli olduğu izlenimi düzeldi; geçiş maliyeti ölçülmüş değerlerle yeniden yazıldı."
     },
     {
       "articleId": "article_fe3deee8-df80-4e54-be55-cc8ad74ac9b2",
@@ -588,7 +606,7 @@
       "category": "operating-systems",
       "level": "advanced",
       "readingOrder": 28,
-      "summary": "Hazır kümesinde birden çok süreç varken çekirdek hangisini seçer? Önce ölçüt tanımlanır — dönüş süresi ve tepki süresi —, sonra kurallar önerilip karşı örnekle kırılır: FCFS ve konvoy etkisi, en kısa iş önce ve önkesmeli hâli, round-robin'in tepki süresini iyileştirip dönüş süresini bozması. Zaman dilimi ile bağlam anahtarı ek yükü arasındaki takas sayıyla; geleceği bilmeyen bir çizelgeleyicinin geçmişten öğrenmesi (çok seviyeli geri besleme kuyruğu), Linux'un vruntime ve kırmızı-siyah ağaç ile oranlı paylaşımı, çok işlemcide önbellek yakınlığı ve bir çizelgeleyicinin 'yeterince iyi' olduğunu ispatlamanın kalıbı.",
+      "summary": "Hazırda beş süreç, tek işlemci: sıra kimde? Aynı küçük iş kümesini farklı kurallarla sıralayıp her kuralın hangi ölçütte kazandığını, hangisinde kaybettiğini ve işlerin süresini bilmeyen bir çekirdeğin kararını neye dayandırdığını gösteriyor.",
       "tags": [
         "cpu-zamanlama",
         "donus-suresi",
@@ -596,12 +614,12 @@
         "round-robin",
         "geri-besleme-kuyrugu"
       ],
-      "contentHash": "sha256:85931f315047b8ac0b0730f96c8f6868840e108723a117d903c6f31659891e5a",
+      "contentHash": "sha256:6d84792e88430bf438b090240a66ae29ee68db8b31792e93476b4fb5d9dc380e",
       "path": "content/series-boun/articles/operating-systems/cpu-zamanlama-olcutler-kurallar-ve-geri-besleme.md",
       "relatedArticleIds": [],
       "classificationBatch": 9,
-      "revisedAt": "2026-10-26",
-      "revisionNote": "MLFQ omurgası gövdeyle hizalandı: işi aşağı indiren dördüncü kuraldır, iyimser olan üçüncüsü. Nice 5 ile 10 hesabı gösterildi."
+      "revisedAt": "2026-12-24",
+      "revisionNote": "Round-robin dönüş süresini her zaman bozmaz: 100/10/10'da FCFS'ten iyidir. Etkileşimli işi üst kuyrukta tutan, öncelik yükseltmesidir. Sıralı listede pahalı olan, işi geri koymaktır."
     },
     {
       "articleId": "article_1bc01092-4bf4-45a1-b988-21c19516d4d1",
@@ -610,7 +628,7 @@
       "category": "operating-systems",
       "level": "advanced",
       "readingOrder": 29,
-      "summary": "Kritik kesim problemi kurulmuştu; burada çözülüyor. Dijkstra'nın 1965'te koyduğu üç koşul — karşılıklı dışlama, kritik kesimin dışındaki sürecin ötekileri engellememesi, kararın sonsuza ertelenememesi — ve bir kilidin korunan değişmez diliyle yazılan sözü. Kesmeleri kapatmanın çekirdek içindeki yeri ve dışarıdaki çaresizliği, yükle/sakla ile kurulan bayrağın kaba kuvvetle bulunan karşı örneği, test-and-set ile kurulan dönen kilit, sıra kilidiyle gelen sınırlı bekleme; dönmek ile uyumak arasındaki seçim, öncelik tersine dönmesi; semaforun tek sayaçla üç işi görmesi ve koşul değişkeninin neden kilidi parametre olarak alması gerektiği.",
+      "summary": "İki iş parçacığı kilidi aynı anda boş görürse ne olur? Doğru bir kilidin hangi sözleri verdiğini, sırasını bekleyenin dönmesi mi uyuması mı gerektiğini ve semafor ile koşul değişkeninin kilidin yetmediği yerde ne yaptığını gösterir.",
       "tags": [
         "kritik-kesim",
         "kilit",
@@ -618,12 +636,12 @@
         "kosul-degiskeni",
         "test-and-set"
       ],
-      "contentHash": "sha256:e19bb84dc59b7992205090a03cf966a168c4995bb4714bdedacf6bcf39059090",
+      "contentHash": "sha256:63334e9f964d30f9785ded7657fc0677407e367f904c35912a0eda0da8eb122a",
       "path": "content/series-boun/articles/operating-systems/senkronizasyon-kilit-semafor-ve-monitor.md",
       "relatedArticleIds": [],
       "classificationBatch": 9,
-      "revisedAt": "2026-09-25",
-      "revisionNote": "Üç koşulun kaynağı düzeltildi: sınırlı bekleme Dijkstra'nın maddesi değil, ayrı bir adalet koşulu; öncelik tersine dönmesinin üç iş parçacıklı hâli ve monitör farkı eklendi."
+      "revisedAt": "2026-12-24",
+      "revisionNote": "Düzeltildi: sıradan okuma ve yazmayla da kilit kurulabilir, yetmeyen tek bir bayraktır. Uyumak açlığı tek başına bitirmez. Semaforun, kilidin tersine, sahibi yoktur."
     },
     {
       "articleId": "article_52ac6ec5-db5f-4042-831a-5cbad0b4901e",
@@ -632,7 +650,7 @@
       "category": "operating-systems",
       "level": "advanced",
       "readingOrder": 30,
-      "summary": "Üç klasik problem birer bulmaca değil, birer sınavdır. Önce ispatın iki yarısı adlandırılıyor: güvenlik özelliği 'kötü bir şey olmaz', canlılık özelliği 'iyi bir şey olur' der ve bu ikisi kısmi doğruluk ile sonlanmanın eşzamanlılık karşılığıdır. Sınırlı tamponlu üretici-tüketici dört adımda kuruluyor ve her adımda bir hata kırılıyor: kilit tek başına yetmez, koşul if ile değil while ile denetlenir, tek koşul değişkeni herkesi uyutur, semaforlarda kilidin sırası kilitlenme üretir. Ardından okuyucu-yazar kilidinin adalet açığı ve yemek yiyen filozofların beklenenler döngüsü — kaba kuvvetle taranmış durum uzaylarıyla.",
+      "summary": "Paylaşılan her şeye kilit altında dokunan, hiçbir veriyi bozmayan bir program neden yine de donabilir? Yazı, eşzamanlı bir çözümü savunurken hangi iki sözü verdiğini ve her birini nasıl göstereceğini üç klasik problem üzerinde anlatıyor.",
       "tags": [
         "uretici-tuketici",
         "okuyucu-yazar",
@@ -640,12 +658,12 @@
         "guvenlik-ve-canlilik",
         "kilitlenme"
       ],
-      "contentHash": "sha256:669affe6c06a198c428e8d4d9b64e2b136b5fe16cf6e909fef5374962c35e546",
+      "contentHash": "sha256:305941865561581df55bd3fc1acf211d89ead8ef52081a3be298bb3471328e4f",
       "path": "content/series-boun/articles/operating-systems/klasik-eszamanlilik-problemleri-cozumu-savunmak.md",
       "relatedArticleIds": [],
       "classificationBatch": 9,
-      "revisedAt": "2026-10-26",
-      "revisionNote": "Kilitlenmesizliğin de canlılık özelliği olduğu düzeltildi; Dijkstra'nın sınırsız ve sınırlı tampon çözümleri ayrıldı; durum sayılarının modeli yazıldı."
+      "revisedAt": "2026-12-24",
+      "revisionNote": "Filozoflarda ters sıranın neden yettiği, açlığın hangi çözümde kaldığı ve kilit tutarak beklemenin ne zaman kilitlediği düzeltildi; kilitlenmenin yokluğu güvenlik özelliği olarak ayrıldı."
     },
     {
       "articleId": "article_80837c80-ea35-42cd-a1e0-a350f0c7aad9",
@@ -654,7 +672,7 @@
       "category": "operating-systems",
       "level": "advanced",
       "readingOrder": 31,
-      "summary": "Filozoflar makalesinde döngüyü tek bir oku çevirerek kırmıştık ama neden yeterli olduğunu söylememiştik. Bu makale kilitlenmeyi kuram düzeyine taşıyor: dört koşul aynı anda sağlanmadıkça kilitlenme olamaz, dolayısıyla her önleme tekniği bir koşulu hedefler. Ardından kaçınma geliyor — Dijkstra'nın 1965'te kendi kalemiyle yazdığı bankacı algoritması, güvenli ve güvensiz durum ayrımı ve doğruluk makalesindeki azalan ölçünün buradaki karşılığı. Sonra tespit ve kurtarma: kaynak atama grafında döngü aramak tek örnekli kaynaklarda kesin cevap verir, çok örnekli kaynaklarda vermez. Durum sayıları ve bankacı örneği kaba kuvvetle ya da kendi programımla doğrulandı; hata istatistikleri kaynaktan aktarılmıştır.",
+      "summary": "İki iş parçacığı birbirinin kilidini bekleyip sonsuza kadar durabilir. Bekleme halkasının neden kapandığını, onu baştan önlemenin, ondan uzak durmanın ve kapandıktan sonra çözmenin bedellerini küçük örneklerle kuruyoruz.",
       "tags": [
         "kilitlenme",
         "dort-kosul",
@@ -662,12 +680,12 @@
         "kilit-sirasi",
         "livelock"
       ],
-      "contentHash": "sha256:cb001e653d07068b77c6d2bf9be69ecb60a6a668a91aee412e2ed8a5ac61de00",
+      "contentHash": "sha256:c7b4718c3013c3df7fb283717af09a64e6c3e2a286bc168dd8e4d02247f466a8",
       "path": "content/series-boun/articles/operating-systems/kilitlenme-kosullar-ve-stratejiler.md",
       "relatedArticleIds": [],
       "classificationBatch": 10,
-      "revisedAt": "2026-10-26",
-      "revisionNote": "Dört koşulun gerekli olduğu ve 19 durumun neyi gösterdiği düzeltildi; modelin bırakma sırası eklendi ve bankacı fikrinin ilk metni adıyla anıldı."
+      "revisedAt": "2026-12-24",
+      "revisionNote": "Rastgele gecikme, ilk kilit bırakıldıktan sonra konur; önce değil. Kilitlenme bütün sistemi durdurmak zorunda değildir ve kilitlenmesizlik bir güvenlik özelliğidir."
     },
     {
       "articleId": "article_370107f0-5edb-4333-a0b2-9eca323aba8a",
@@ -676,7 +694,7 @@
       "category": "operating-systems",
       "level": "advanced",
       "readingOrder": 32,
-      "summary": "Her program kendi belleğinin sıfırdan başladığını sanır; gerçekte bambaşka bir yerdedir. Bu yanılsamayı kuran düzenek üç adımda büyür: taban ve sınır yazmaçları tek toplama işlemiyle çalışır ama adres uzayının kullanılmayan ortasını da bellekte tutar; bölütleme parçaları ayrı yerleştirir ve dış parçalanmayı doğurur; sayfalama her şeyi eşit boya bölerek yerleştirme problemini yok eder. Bedeli iki kalemdir — tablo büyür, erişim yavaşlar — ve iki çareyi ayrı ayrı kuruyoruz: çok düzeyli tablo ile TLB. Sayfa tablosunun aslında bir doğrudan erişim dizisi, çok düzeyli tablonun ise bir ağaç olduğunu göreceksin.",
+      "summary": "Aynı anda çalışan programların hepsi belleğin sıfırdan başladığını ve yalnız kendisine ait olduğunu sanır. Donanım bu sanıyı her erişimde nasıl ayakta tutar ve bunun için ne kadar yer, ne kadar zaman harcar?",
       "tags": [
         "adres-uzayi",
         "adres-cevirisi",
@@ -684,10 +702,12 @@
         "sayfa-tablosu",
         "tlb"
       ],
-      "contentHash": "sha256:74536463166f6ebd712fe43ef4ea740f38cf9b556415e44496b23564098159f9",
+      "contentHash": "sha256:787d9abaf7b7ed73702c2aef3d9b74ba5593b21700e1fbf05a21c02e8e79080b",
       "path": "content/series-boun/articles/operating-systems/bellek-yonetimi-adres-cevirisi-ve-sayfalama.md",
       "relatedArticleIds": [],
-      "classificationBatch": 10
+      "classificationBatch": 10,
+      "revisedAt": "2026-12-24",
+      "revisionNote": "Dış parçalanmayı bölütleme başlatmaz, farklı boylar başlatır. Üç düzeyli tablo TLB'siz iki değil dört kat yavaştır. TLB'nin ve çok düzeyli tablonun işe yaramadığı durumlar eklendi."
     },
     {
       "articleId": "article_9eddc8ae-eab4-485e-b9d9-e4b2e73635f4",
@@ -696,7 +716,7 @@
       "category": "operating-systems",
       "level": "advanced",
       "readingOrder": 33,
-      "summary": "Önceki makale adres uzayının fiziksel belleğe sığdığını varsayıyordu. Bu makale o varsayımı kaldırıyor: sayfa tablosu girdisindeki bulunma biti sıfırsa erişim bir sayfa hatasına dönüşür, işletim sistemi sayfayı diskten getirir ve komut yeniden denenir. Ardından asıl soru geliyor — bellek doluysa hangi sayfa çıkarılmalı? Önce ölçüt tanımlanıyor (ortalama bellek erişim süresi), sonra optimal, FIFO ve LRU aynı erişim dizisi üzerinde yarıştırılıyor, Belady anomalisi gösteriliyor ve kusursuz LRU'nun neden uygulanamadığı ile saat algoritmasının onu nasıl yaklaştırdığı anlatılıyor. Bütün isabet oranları kendi programımla üretildi.",
+      "summary": "Programların ayırdığı sayfalar belleğe sığmadığında bir bölümü diskte bekler. Yer açmak gerektiğinde hangisini çıkarırsın, seçiminin iyi olup olmadığını nasıl ölçersin ve bunu her erişimde kayıt tutmadan nasıl yaparsın?",
       "tags": [
         "sanal-bellek",
         "sayfa-hatasi",
@@ -704,10 +724,12 @@
         "degistirme-ilkeleri",
         "thrashing"
       ],
-      "contentHash": "sha256:68ba5373f8d35865643d4fb6b69b2cc4a0b05028c3f60296fe6709fbe792faf3",
+      "contentHash": "sha256:dbac0069ee6fc68f2a5bac36841568aaf6a61bd05cad80a077dd93cfb31ee88a",
       "path": "content/series-boun/articles/operating-systems/sanal-bellek-talep-sayfalama-ve-degistirme.md",
       "relatedArticleIds": [],
-      "classificationBatch": 10
+      "classificationBatch": 10,
+      "revisedAt": "2026-12-24",
+      "revisionNote": "Dayanılabilir ıska oranı 10 ms'lik diskte yüzde bir değil, milyonda bir dolayında; x86'da yasak adres de sayfa hatası doğurur, ayrımı işletim sistemi yapar."
     },
     {
       "articleId": "article_933ab15e-ae4b-455d-b3fb-fc44aef9a46d",
@@ -716,7 +738,7 @@
       "category": "operating-systems",
       "level": "advanced",
       "readingOrder": 34,
-      "summary": "Önceki makalede disk yalnızca sayfaların sığınacağı bir kurtarma alanıydı. Burada asıl işini yapıyor: kalıcılık. Makale iki soyutlamayla başlıyor — dosya bir bayt dizisi, dizin ise (ad, i-numarası) çiftlerinden oluşan bir liste — ve sabit bağlantının neden silmeyi 'bağlantıyı kopar' diye adlandırdığını gösteriyor. Sonra diskin fiziği geliyor: rastgele bir 4 KB okuma 6 milisaniye, sıralı okuma ise iki yüz kat hızlı; bu tek oran dosya sistemi tasarımının tamamını yönetiyor. Üç ayırma yöntemi aynı dosya üzerinde karşılaştırılıyor, inode'un dolaylı blok aritmetiği elle hesaplanıyor, dizin ve boş alan yapıları kuruluyor ve bir dosya yaratmanın gerçekten kaç disk erişimi ettiği sayılıyor. Hesaplanan bütün sayılar kendi programımla üretildi; sürücü künyeleri ve ölçüm sonuçları kaynaktandır.",
+      "summary": "Diskte yalnız numaralı bloklar var. Adı olan, büyüyen, silinen bir dosya bunlardan nasıl kurulur? Yazı bir disk erişiminin süresinden yola çıkıyor, blokların nasıl izlendiğini gösteriyor ve bir dosyayı açıp yazmanın kaç erişim istediğini sayıyor.",
       "tags": [
         "dosya-sistemi",
         "inode",
@@ -724,12 +746,12 @@
         "disk",
         "giris-cikis"
       ],
-      "contentHash": "sha256:a3468af2ea8d62b129995daf9383a39ee83cbc16f9fd8e63b9b99ed8424dd640",
+      "contentHash": "sha256:72b9d4de87092ec45badff7b2fe887013ba0891a9cf2756e3c19287db6eab1b0",
       "path": "content/series-boun/articles/operating-systems/dosya-sistemleri-ve-giris-cikis.md",
       "relatedArticleIds": [],
       "classificationBatch": 11,
-      "revisedAt": "2026-10-26",
-      "revisionNote": "İndeksli ayırmada iki okuma sınırının koşulu, dengesiz inode ağacının kazancının küçük dosyada olduğu ve kapsayıcı koşul örneği düzeltildi."
+      "revisedAt": "2026-12-24",
+      "revisionNote": "İndeksli ayırma küçük dosyada bitişikten yavaş değildir. FAT diskte durur. FFS diskteki düzeni de değiştirdi. fsync yarım kalan işi önlemez. Verilen disk süreleri SSD için geçmez."
     },
     {
       "articleId": "article_bddae659-cf24-4e95-8ee4-bb58bd68f65c",
@@ -738,7 +760,7 @@
       "category": "operating-systems",
       "level": "advanced",
       "readingOrder": 35,
-      "summary": "Bu seride 'güvenlik' şimdiye kadar safety demekti — kötü bir şey olmaz. Bu makalede ilk kez security anlamına geliyor: birileri kasten kötü bir şey yapmaya çalışıyor. İşletim sistemi makalesindeki kullanıcı kipi/çekirdek kipi ikilisi koruma alanına genelleşiyor, erişim matrisi kuruluyor ve aynı matrisin iki uygulaması karşılaştırılıyor: sütun sütun saklarsan erişim denetim listesi, satır satır saklarsan yetenek listesi elde ediyorsun. UNIX'in dokuz izin biti bu matrisin bilinçli bir sıkıştırmasıdır ve neyi kaybettiği hesaplanıyor. Linux'ta open() çağrısının ikisini birden kullandığı gösteriliyor ve Faz D üç iş — sanallaştırma, eşzamanlılık, kalıcılık — üzerinden kapatılıyor.",
+      "summary": "Bir dosyayı kimin okuyabileceği bilgisayarda nerede yazılıdır ve çekirdek buna ne zaman bakar? Yazı, üç kişilik küçük bir izin tablosunu Linux'un dokuz izin bitine ve open() çağrısına kadar izliyor; kolaylıkların bedelini de gösteriyor.",
       "tags": [
         "koruma",
         "guvenlik",
@@ -746,19 +768,21 @@
         "yetenekler",
         "linux"
       ],
-      "contentHash": "sha256:61e48382a8826365a3aa1023ca179d13f02655394ccf33d7053adaa5308e9ade",
+      "contentHash": "sha256:8b94ff9a3f0852e880a1962a4e7af1d5f540fbc4a68eac24c70c61e29c863d0a",
       "path": "content/series-boun/articles/operating-systems/koruma-guvenlik-ve-linux-somutlamasi.md",
       "relatedArticleIds": [],
-      "classificationBatch": 11
+      "classificationBatch": 11,
+      "revisedAt": "2026-12-24",
+      "revisionNote": "Dokuz bitin sınırı için verilen örnek yanlıştı, değişti. Açık dosyada kaydın hangi iş için açıldığına da bakılır; tuz tek kullanıcının zayıf parolasını korumaz."
     },
     {
       "articleId": "article_325cc537-6231-4bb1-9cc0-8bae9daabe8c",
-      "title": "Olasılık ve İstatistik: Mülakat İçin Çekirdek",
+      "title": "Olasılık ve İstatistik: Sınav İçin Çekirdek",
       "slug": "olasilik-ve-istatistik-mulakat-icin-cekirdek",
       "category": "supporting-fundamentals",
       "level": "advanced",
       "readingOrder": 36,
-      "summary": "Bu seri boyunca her maliyet iddiasını koşuluyla söylemeye çalıştık, ama bir koşulu hep erteledik: 'ortalama durum' dediğimizde hangi dağılımı varsaydığımızı hiç adlandırmadık. Bu makale o borcu ödüyor. Olasılık uzayı ve dört adımlı yöntemle başlıyor, koşullu olasılıkla devam ediyor ve nadir bir hastalık testinde pozitif çıkan birinin hasta olma olasılığının neden yüzde dokuz olduğunu hesaplıyor. Sonra beklenen değer geliyor ve asıl araç kuruluyor: beklentinin doğrusallığı bağımsızlık istemez. Üç eski borç bu araçla ödeniyor — doğum günü çakışması, hash tablosunun beklenen zincir uzunluğu ve rastgeleleştirilmiş seçimin doğrusal beklenen maliyeti. Son bölüm beklentinin neden yetmediğini gösteriyor: Markov eşitsizliği, Chebyshev eşitsizliği ve gerçek değer aynı soruya üç ayrı cevap veriyor. Kaynaktan aktarılan sınır ve yaklaşımlar dışındaki bütün sayılar kendi programımla üretildi.",
+      "summary": "Bir algoritmaya 'ortalamada hızlı', bir teste 'yüzde 99 doğru' dendiğinde bu iki sayı sana neyi söyler, neyi saklar? Yazı cevabı küçük, elle yapılabilen hesaplarla arar ve tek bir denemenin ortalamaya ne kadar yakın düşeceğini de sorar.",
       "tags": [
         "olasilik",
         "beklenen-deger",
@@ -766,12 +790,12 @@
         "chebyshev",
         "istatistik"
       ],
-      "contentHash": "sha256:5570eed8baa0092e12a86e3f77ee602d21a603f54e117bdb07583f0bf676e3bb",
+      "contentHash": "sha256:eb76e577437b1bd8ef33820760ab4de3c8dee77a9a08e83a105cd30c3a1972b2",
       "path": "content/series-boun/articles/supporting-fundamentals/olasilik-ve-istatistik-mulakat-icin-cekirdek.md",
       "relatedArticleIds": [],
       "classificationBatch": 11,
-      "revisedAt": "2026-10-26",
-      "revisionNote": "Ağaçtaki çarpım kuralının bağımsızlık istemediği, Markov'un negatif olmama varsayımı ve 6.046J künyesi düzeltildi."
+      "revisedAt": "2026-12-24",
+      "revisionNote": "Hastalık testinde sonucu yaygınlığın yanlış alarm oranına bölümü belirler. Rastgele seçimin sözü eşit öğelerde tutmayabilir, maliyeti de ortalamasının çevresinde yoğunlaşmaz."
     },
     {
       "articleId": "article_10e5a169-82f9-49ef-8b2d-296c2f49149e",
@@ -780,7 +804,7 @@
       "category": "supporting-fundamentals",
       "level": "advanced",
       "readingOrder": 37,
-      "summary": "Karmaşıklık makalesinin RAM modeli her bellek erişimini aynı fiyatta sayıyordu; bu makale o varsayımın donanımda nerede ve neden çöktüğünü gösteriyor. Önce hiyerarşinin nedeni kuruluyor — statik ile dinamik belleğin hücre düzeyindeki farkı ve yerellik. Sonra sayılar geliyor: kaynağın çevrim tablosuyla yaptığım kendi hesabımda aynı komut sayısı, yalnızca isabet oranları değiştiği için ortalamada altı kat farklı maliyet veriyor. Önbelleğin adresi nasıl böldüğü, doğrudan eşlemeli ile kümeli çağrışımlının neyi takas ettiği ve çakışma ıskasının nereden çıktığı bir sonraki bölümde. Kapanışta üç eski borç ödeniyor: TLB'nin neden bir önbellek olduğu, sayfa boyutunun iki yönlü takası ve bağlam anahtarının neden çevrim cinsinden ucuzlamadığı. Bütün çevrim hesapları kendi aritmetiğimdir.",
+      "summary": "Aynı sayıda toplama yapan iki döngüden biri, yalnız veriyi başka sırayla gezdiği için birkaç kat geç bitebilir. Bu yazı farkın donanımda nereden doğduğunu ve koda bakarak nasıl hesaplanacağını gösterir.",
       "tags": [
         "bilgisayar-organizasyonu",
         "bellek-hiyerarsisi",
@@ -788,12 +812,12 @@
         "boru-hatti",
         "ram-modeli"
       ],
-      "contentHash": "sha256:f38bb09b707e264869a236b96186d09452ca4255434ac2387de6f6a6f359bcd4",
+      "contentHash": "sha256:5da73a9c0289e9cf56e8d58ccd72547c41d5a01dd2b4bbacb8113b5a667847ee",
       "path": "content/series-boun/articles/supporting-fundamentals/bilgisayar-organizasyonu-osnin-altindaki-makine.md",
       "relatedArticleIds": [],
       "classificationBatch": 12,
-      "revisedAt": "2026-09-25",
-      "revisionNote": "Bellek hiyerarşisi şekli tablo yerine logaritmik eksende yeniden çizildi; kesişim aralığı, sayfa boyutu ve boru hattı açıklamaları düzeltildi."
+      "revisedAt": "2026-12-24",
+      "revisionNote": "Çakışma ıskası boş yerle değil eşlemeyle tanımlandı; bağlam anahtarının çevrim olarak sabit kaldığı yanlıştı, iki ölçüm arasında artmış. Gerçek dışı isabet tablosu iki döngüyle değişti."
     },
     {
       "articleId": "article_0a3ffcc2-e270-476a-bcb0-d9af6912c388",
@@ -802,7 +826,7 @@
       "category": "supporting-fundamentals",
       "level": "advanced",
       "readingOrder": 38,
-      "summary": "Önceki makale donanımı dışarıdan gösterdi; bu makale aynı kavramları programcının elinde görünür kılıyor. Bir sürecin adres uzayı düzeni izin bitleriyle birlikte açılıyor: kod neden yazılamaz, koruma sayfası ne işe yarar, heap bölgesi hangi yönde büyür. Ardından işaretçinin gerçek maliyeti hesaplanıyor — aynı bir milyon tam sayı için dizi ile bağlı liste arasında, kendi aritmetiğimle, on üç kattan fazla fark çıkıyor. free çağrısının boyutu nereden bildiği ve yedi yaygın bellek hatası bir arada veriliyor. Son üçte bir, süreçler makalesinden devreden borcu ödüyor: fork başarılıysa iki kez dönüyor, başarılı bir exec hiç dönmüyor, kabuğun ikisini neden ayırdığı gösteriliyor ve sanal bellek makalesinde hiç açılmayan kopyalarken yazma sayfa hatasıyla birlikte kuruluyor.",
+      "summary": "C'de elindeki adres, oraya yazıp yazamayacağını, onu izlemenin kaça mal olduğunu ve ne zamana kadar geçerli kaldığını söylemez. Yazı bu üç cevabın nerede durduğunu, gigabaytlık bir sürecin de neden kopyalanmadan çoğaltılabildiğini gösteriyor.",
       "tags": [
         "c-dili",
         "adres-uzayi",
@@ -810,12 +834,12 @@
         "malloc",
         "fork"
       ],
-      "contentHash": "sha256:597b2713426d8677af11e2f3a4daf59a5691f017cbed73743ab8a9fc9af293bf",
+      "contentHash": "sha256:1db07da6841d51a91852bd21f556350a52a68569b4c9c71bb3020935b10e45cf",
       "path": "content/series-boun/articles/supporting-fundamentals/c-ve-bellek-sistem-programlama-penceresi.md",
       "relatedArticleIds": [],
       "classificationBatch": 12,
-      "revisedAt": "2026-10-26",
-      "revisionNote": "Kopyalarken yazma maddesi gövdeyle hizalandı; kaynağın yedi yaygın bellek hatası tamamlandı; başlık bloğu atfı doğru bölüme taşındı."
+      "revisedAt": "2026-12-24",
+      "revisionNote": "Bağlı listeyi yavaşlatanın işaretçi değil saçılma olduğu, yığının tek sayfa olmadığı ve exec'in eski kodun üzerine yazmadığı düzeltildi; adres uzayı şekli yenilendi."
     },
     {
       "articleId": "article_c7710554-6339-4421-93a4-575e15abc1bb",
@@ -824,7 +848,7 @@
       "category": "supporting-fundamentals",
       "level": "advanced",
       "readingOrder": 39,
-      "summary": "Bu makale dengeli arama makalesinden devreden indeks borcunu ödüyor ve işletim sistemleri fazının bütün mekanizmalarını tek bir sistemde birleştiriyor. Önce ilişkisel modelin kendisi: bir tablo, kümeler makalesinde tanımladığımız bağıntının ta kendisidir ve modelin asıl vaadi veri bağımsızlığıdır; normal biçimler işlevsel bağımlılık ve güncelleme anomalisi üzerinden kuruluyor. Sonra indeks — B-ağacının yapraklarının neden birbirine bağlandığı ve bunun aralık sorgusuna ne kazandırdığı. Ardından asıl mülakat sorusu: indeks her zaman hızlandırır mı? Kendi blok hesabımda kırılma noktası yüzde 2,5 çıkıyor ve kümelenmiş indeksle yüzde 100'e taşınıyor; seçicilik kestiriminin düzgün dağılım varsayımı bozulduğunda iyileştirici tam taramadan on iki kat kötü bir plan seçiyor. Kapanışta transaction kavramı, ACID'in dört harfi ve ANSI yalıtım düzeylerinin neden sıralanabilirlik vermediği — yazma çarpıklığı örneğiyle — var.",
+      "summary": "Aynı indeks bir müşterinin siparişlerini hemen bulur, başka bir müşteride tablonun tamamını okutur. Bir indeksin ne zaman kazandırdığını blok sayarak, aynı anda çalışan transaction'ların sonucuna ne zaman güvenebileceğini iki banka hesabı üzerinden araştırır.",
       "tags": [
         "veritabani",
         "iliskisel-model",
@@ -832,32 +856,34 @@
         "transaction",
         "yalitim-duzeyi"
       ],
-      "contentHash": "sha256:3bb01ce9534c3eb2bacc379d40379faeb0fa6d0b51c7708593ae73d1bf07880f",
+      "contentHash": "sha256:eb8953d65d28c64ed90ae5ba9527865f77b126840492c70ee37ba1ee12872ac0",
       "path": "content/series-boun/articles/supporting-fundamentals/veritabanlari-iliskisel-model-indeks-ve-transaction.md",
       "relatedArticleIds": [],
       "classificationBatch": 12,
-      "revisedAt": "2026-10-26",
-      "revisionNote": "Veritabanındaki iki fazlı kilitlemenin senkronizasyondaki iki fazlı kilitten farklı bir kavram olduğu düzeltildi; Selinger künyesi düzeltildi."
+      "revisedAt": "2026-12-24",
+      "revisionNote": "Yüzde 2,5 indekslerin genel eşiği değildir; satır boyuna ve dağınık okumanın fiyatına bağlıdır. Toptancı örneğinde hata eski istatistikten değil, eşit dağılım varsayımından doğar."
     },
     {
       "articleId": "article_e8a46a1f-b783-48d8-a8e9-59137ba6084f",
-      "title": "Sözlü Anlatım Provası: Tahta, Takip Sorusu, Araştırma Yönü",
+      "title": "Bir Cevap Ne Zaman Tamdır? İddia, Koşul, Mekanizma, Bozulma Noktası",
       "slug": "sozlu-anlatim-provasi-tahta-takip-sorusu-arastirma-yonu",
       "category": "interview-method",
       "level": "advanced",
       "readingOrder": 40,
-      "summary": "Otuz dokuz makale boyunca konu anlattık; bu makale anlatmanın kendisine geçiyor. Bir cevabın omurgası dört parçadır — iddia, koşul, mekanizma ve bozulma noktası — ve seride kurduğumuz bütün omurgalar aynı kalıptan çıkar. Maliyet ile doğruluk cevaplarının sabit sırasını tek yerde topluyor, takip zincirinin üç halkasını prova ediyor ve iyi cevabın sınır durumunu sorulmadan söylediğini gösteriyorum. Ardından tahta: altmış saniyede ne yazılır, ne yazılmaz ve dört bölge neye ayrılır. Kapanışta resmî tanımın teknik olmayan yarısı var — geçmiş akademik kayıt ve araştırma yönü — ve bilmediğini söylemenin iyi biçimi.",
+      "summary": "Teknik bir sorunun cevabında neyin eksik kaldığını gösteren dört parçalı bir kalıp kurar; onu hash tablosu, arama ağacı ve kısa bir kod sorusunda dener. Kalıbın hangi sorulara uymadığını ve bilmediğin yeri nasıl yazacağını da anlatır.",
       "tags": [
-        "sozlu-anlatim",
         "cevap-omurgasi",
+        "kosul",
+        "bozulma-noktasi",
         "takip-sorusu",
-        "tahta-kullanimi",
-        "arastirma-yonu"
+        "yazili-cevap"
       ],
-      "contentHash": "sha256:066f3680c8a45821abd85adbfe8731c5ea36e999ce34e1962717cd1a2dd2e31c",
+      "contentHash": "sha256:d7cc8f2183e795a08dd3c31b8e2a713f701b4cd07073385f98cc264450dd75f9",
       "path": "content/series-boun/articles/interview-method/sozlu-anlatim-provasi-tahta-takip-sorusu-arastirma-yonu.md",
       "relatedArticleIds": [],
-      "classificationBatch": 13
+      "classificationBatch": 13,
+      "revisedAt": "2026-12-24",
+      "revisionNote": "Cevap kalıbı yazılı sınava uyarlandı: her soruya uymadığı yazıldı, “kod yazma” öğüdü kalktı. Hash örneğine tablonun büyütülmesi koşulu eklendi, birleştirmenin bellek iddiası düzeldi."
     },
     {
       "articleId": "article_3ae3074c-428c-4557-bdfa-a8a6f773e61e",
@@ -866,7 +892,7 @@
       "category": "interview-method",
       "level": "advanced",
       "readingOrder": 41,
-      "summary": "Serinin son makalesi yeni konu anlatmıyor, elindekini ölçüyor. Önce ölçmenin kendisiyle ilgili kötü haber: tekrar tekrar okuyan grup kendini daha iyi hissediyor ama bir hafta sonra daha az hatırlıyor — akıcılık, bilgiyi değil tanıdıklığı ölçüyor. Sonra beş yetenek ile beş fazı kesiştiren boş bir zayıf nokta matrisi ve hücrelerin nasıl doldurulacağı. Ardından seri boyunca açık bıraktığım borçların provası: Boole sadeleştirmesinin devre karşılığını kapı sayarak, d-yollu heap'in dallanma çarpanı takasını üç d değeriyle ve alt problemi kısıtlama tekniğini artan alt dizi üzerinden ödüyorum. Kapanışta kaynağından hesaplanmış bir aralıklı tekrar takvimi, mülakat günü protokolü ve serinin ödeyemediği borçların dürüst listesi var.",
+      "summary": "Sınava çalışırken tanıdık gelen konuyu bildiğini sanmak kolaydır. Bu yazı, neyi gerçekten yazabildiğini sınavın başlıkları üzerinden yoklamayı ve kalan günleri çıkan eksiklere göre bölmeyi gösterir.",
       "tags": [
         "oz-degerlendirme",
         "arali-tekrar",
@@ -874,12 +900,12 @@
         "dallanma-carpani",
         "seri-kapanisi"
       ],
-      "contentHash": "sha256:77aab0c3fb88fa597dcb88e70311c2a0132cabb8f10c89190dfa0d0da1dfd51a",
+      "contentHash": "sha256:9d41426e39d3500a5e011e84d29155a79c44bb2b65464210b5c78a30de32aad5",
       "path": "content/series-boun/articles/interview-method/kapanis-zayif-nokta-haritasi-ve-son-hafta-plani.md",
       "relatedArticleIds": [],
       "classificationBatch": 13,
-      "revisedAt": "2026-10-26",
-      "revisionNote": "İndirgemenin ters yönü, Cepeda ve arkadaşlarının yöntemi ve bir milyon elemanlı ikili heap'in yüksekliği (19) düzeltildi."
+      "revisedAt": "2026-12-24",
+      "revisionNote": "İlk dönüş 35 günde 8. değil 7. gün; süre ikinci çalışmadan sayılır. Dörtlü heap çıkarmayı pahalılaştırmaz (38'e 40). Bildiğin konuyu da yoklamayı bırakma. Harita artık sınav başlıklarına göre."
     }
   ]
 }

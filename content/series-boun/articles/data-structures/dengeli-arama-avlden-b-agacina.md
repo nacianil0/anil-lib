@@ -12,7 +12,7 @@ tags:
   - donus
   - kirmizi-siyah-agac
   - b-agaci
-content_hash: sha256:832369fbdb9250f1f025345041aab7b9f8489955db2fb1b6e281ace07ce0b6a6
+content_hash: sha256:77088c7601caeddfd7084bbf497e1904f15bf4dc2df0436ccc936f558462d59c
 classification_version: 1
 classification_batch: 3
 revised_at: "2026-12-24"
@@ -115,7 +115,7 @@ Buradan çıkan asıl ders yapının kendisi değil, **modelin seçimidir**. Ayn
 
 ## Mülakatta nasıl görünür
 
-Dengeli ağaç sorusunu ister yazılı kâğıdında ister doktora sözlüsünde çöz, savunman gereken cümle aynıdır: "Bu ağaç hiçbir girdide zincire dönmez." Önce kuralı yaz ve logaritmik yüksekliği en seyrek ağaçla ispatla. Sonra bir eklemeyi çiz, her düğümün yanına eğimini koy, dönüşü göster ve işi ata başına say. Veri belleğe sığmıyorsa artık blok saydığını açıkça belirt; B-ağacı ancak o cümleden sonra gerekçesini bulur.
+Dengeli ağaç sorusunda savunman gereken cümle şudur: "Bu ağaç hiçbir girdide zincire dönmez." Önce kuralı yaz ve logaritmik yüksekliği en seyrek ağaçla ispatla. Sonra bir eklemeyi çiz, her düğümün yanına eğimini koy, dönüşü göster ve işi ata başına say. Veri belleğe sığmıyorsa artık blok saydığını açıkça belirt; B-ağacı ancak o cümleden sonra gerekçesini bulur.
 
 Sık yapılan iki hataya dikkat. Birincisi, dengelemenin aramayı hızlandırdığını sanmak: dengeleme aramanın **garantisini** kurar; rastgele sırayla kurulmuş, ortalama davranışı zaten logaritmik olan bir ağacı ancak sabit bir çarpan kadar hızlandırır. İkincisi, B-ağacını "daha çok anahtar tutan ağaç" diye anlatmak: asıl mesele anahtar sayısı değil, düğüm boyutunun blok boyutuna eşitlenmesidir.
 

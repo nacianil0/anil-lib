@@ -58,10 +58,10 @@
   <text x="390" y="132" font-size="13" fill="var(--text)">Açgözlü çizelgeleyici: T_P ≤ T₁/P + T∞</text>
   <text x="390" y="154" font-size="13" fill="var(--text)">⇒ optimalin en fazla 2 katı</text>
 
-  <text x="378" y="188" font-size="13" fill="var(--text)">paralellik = T₁ / T∞ = hızlanmanın tavanı</text>
-  <text x="378" y="212" font-size="13" fill="var(--text-faint)">T₁ = 18, T∞ = 9, seri kesir 3/18 iken</text>
-  <text x="378" y="232" font-size="13" fill="var(--text-faint)">Amdahl 6 kat der; gerçek paralellik yalnızca 2</text>
-  <text x="378" y="256" font-size="13" fill="var(--text-faint)">birleştirmeli sıralama Θ(n lg n) / Θ(lg³n)</text>
+  <text x="378" y="188" font-size="13" fill="var(--text)">hızlanma = T₁ / T_P</text>
+  <text x="378" y="212" font-size="13" fill="var(--text)">iş yasasından: hızlanma ≤ P</text>
+  <text x="378" y="232" font-size="13" fill="var(--text)">açıklık yasasından: hızlanma ≤ T₁ / T∞</text>
+  <text x="378" y="256" font-size="13" fill="var(--text-faint)">8 sayıda en çok 7/3 ≈ 2,3 kat</text>
 
-  <text x="15" y="285" font-size="13" fill="var(--text-muted)">Yalnızca işe bakmak hatadır: hızlanmanın tavanını açıklık belirler.</text>
+  <text x="15" y="285" font-size="13" fill="var(--text-muted)">Süre iki tabanın da altına inemez; hızlanmanın tavanı T₁ / T∞ oranıdır.</text>
 </svg>

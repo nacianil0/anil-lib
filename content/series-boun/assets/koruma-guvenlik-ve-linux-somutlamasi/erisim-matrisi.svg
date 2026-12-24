@@ -21,7 +21,7 @@
 
   <text x="22" y="109" font-size="13" fill="var(--text)">Barış</text>
   <text x="138" y="109" font-size="13" text-anchor="middle" fill="var(--text)">oku</text>
-  <text x="234" y="109" font-size="13" text-anchor="middle" fill="var(--text-faint)">—</text>
+  <text x="234" y="109" font-size="13" text-anchor="middle" fill="var(--text-muted)">—</text>
   <text x="330" y="109" font-size="13" text-anchor="middle" fill="var(--text)">yaz</text>
 
   <text x="22" y="137" font-size="13" fill="var(--text)">yedek</text>

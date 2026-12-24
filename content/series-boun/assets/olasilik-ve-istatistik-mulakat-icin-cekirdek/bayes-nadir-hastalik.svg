@@ -1,5 +1,5 @@
 <svg viewBox="0 0 720 362" xmlns="http://www.w3.org/2000/svg">
-  <text x="15" y="22" font-size="13" fill="var(--text-muted)">Yüz bin kişilik topluluk: yaygınlık binde bir, duyarlılık %99, özgüllük %99</text>
+  <text x="15" y="15" font-size="13" fill="var(--text-muted)">Yüz bin kişilik topluluk: yaygınlık binde bir, duyarlılık %99, özgüllük %99</text>
 
   <rect x="15" y="86" width="140" height="34" rx="5" fill="var(--surface-muted)" stroke="var(--border)" stroke-width="1.3" />
   <text x="85" y="108" font-size="13" text-anchor="middle" fill="var(--text)">100.000 kişi</text>
@@ -33,6 +33,6 @@
   <text x="30" y="258" font-size="13" fill="var(--text)">P(hasta | pozitif) = 99 / 1.098 = %9,02</text>
   <text x="30" y="284" font-size="13" fill="var(--text-muted)">aynı test, yaygınlık %1 olsaydı %50; özgüllük %99,9 olsaydı %49,8 verirdi</text>
 
-  <text x="15" y="330" font-size="13" fill="var(--text-muted)">Yanlış pozitifler gerçek pozitiflerden çok olduğu sürece pozitif bir test hasta</text>
-  <text x="15" y="350" font-size="13" fill="var(--text-muted)">olmak anlamına gelmez; belirleyici olan tek başına testin iyiliği değil, taban oranıdır.</text>
+  <text x="15" y="330" font-size="13" fill="var(--text-muted)">Pozitif çıkanların çoğu sağlıklı: 999'a karşı 99.</text>
+  <text x="15" y="350" font-size="13" fill="var(--text-muted)">Sonucu belirleyen oran: yaygınlık / yanlış alarm oranı = %0,1 / %1 = 1/10</text>
 </svg>

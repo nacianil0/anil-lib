@@ -1,0 +1,18 @@
+---
+article_id: "article_247248d5-746a-42d4-9fd7-e01241810ac1"
+slug: "alt-sinirlar-olasiliksal-ve-paralel-algoritmalar"
+source_hash: sha256:66e921c7aa797de3fec71965e8303d6a57fcd4151a5d43c6fb6ef7d36677d019
+approved_at: 2026-12-24
+explains: ["karar ağacı", "karşılaştırma modeli", "rastgeleleştirilmiş algoritma", "beklenen süre", "iş ve açıklık"]
+relies_on: ["alt sınır", "birleştirmeli sıralama", "hızlı sıralama"]
+---
+
+Bir işin daha hızlı yapılamayacağını, bütün yöntemleri denemeden, en az kaç soru sormak gerektiğini sayarak gösterebilirsin. Sekiz farklı kartı yalnız ikişer ikişer karşılaştırarak sıralayacaksın. Kartlar 40.320 değişik sırada gelebilir. Aynı cevapları alan iki deste aynı işlemi görür ve en az biri yanlış dizilir; bu yüzden her deste ötekilerden farklı bir cevap dizisi üretmelidir. Evet/hayır cevaplı her soru, ayırt edebildiğin durum sayısını en çok ikiye katlar; 15 soru 32.768 durum ayırır ve yetmez. En az 16 karşılaştırma gerekir, henüz kimsenin bulmadığı yöntemler için de. Soruları ve cevapların açtığı yolları çizersen bir **karar ağacı** çıkar. n öğede ayrılması gereken n! sıra vardır. Birden başlayıp ikiye katlayarak n!'e varmak lg(n!) adım tutar (lg, 2 tabanında logaritma). n!'in çarpanlarının yarısı en az n/2 olduğu için bu sayı n log n mertebesindedir.
+
+Sayımın bulduğu tabana her zaman ulaşılamaz. Sekiz kartın en büyüğünü ararken sekiz cevap vardır ve sayım 3 der. Oysa en büyük olmayan yedi kartın her biri bir kez kaybetmelidir, her karşılaştırma da tek kaybeden çıkarır; 7 gerekir.
+
+Yazı tura atarak karar veren, yani rastgeleleştirilmiş bir algoritma bu tabanı indiremez. Paranın sonuçlarını önceden yazsan geriye yine bir karar ağacı kalır; en dengeli ağaçta bile bir yolu kısaltmak başkalarını uzatır, ortalama yol da lg(n!)'in altına inmez. Kazandırdığı, hep kötü olan bir girdinin kalmamasıdır. Hızlı sıralama bir kartı eksen seçer, ötekileri ondan küçük ve büyük diye ayırır, iki yığında aynısını yineler. Hep ilk kartı eksen seçersen sıralı bir deste her seferinde 7 + 6 + … + 1 = 28 karşılaştırma ister. Rastgele eksenin kaçıncı büyüklükte çıkacağı ise destenin dizilişine bağlı değildir; hangi deste gelirse gelsin ortalama 16,9 yaparsın. Bu ortalama desteler üzerinden değil, senin yazı turaların üzerinden alınır ve beklenen süre adını taşır. Desteyi hazırlayan kişi yazı turanı göremediği için sana hep kötü gelen bir deste hazırlayamaz.
+
+Yardımcı çağırmak da karşılaştırmaları azaltmaz, yalnız paylaştırır. Yapılacak toplam adıma iş, birbirini beklemek zorunda olan adımların en uzun zincirine açıklık denir. Süre, işin kişi sayısına bölümünden de açıklıktan da kısa olamaz; öyleyse hızlanma hiçbir zaman iş/açıklık oranını geçmez. Birleştirmeli sıralama sekiz kartta en çok 4 + 6 + 7 = 17 karşılaştırma yapar. Bu kadarını isteyen bir destede önce dört ikili aynı anda kurulur, sonra iki dörtlü, sonra tek sekizli; her düzey bir öncekini bekler ve zincir 1 + 3 + 7 = 11 tutar. Kaç arkadaşın gelirse gelsin o destede en çok 17/11 ≈ 1,55 kat hızlanırsın. Zinciri uzatan, son birleştirmeyi tek kişinin yapmasıdır. Daha çok hızlanmak için kişi eklemek yetmez, o adımı da bölmen gerekir.
+
+Karşılaştırma tabanı, öğelere yalnız “hangisi küçük?” diye sorabildiğin sürece geçerlidir. Bir milyon kişiyi yaşa göre sıralarken 121 kutu açıp herkesi yaşının kutusuna atarsan kimseyi kimseyle karşılaştırmazsın ve taban ortadan kalkar. Yaşın yerinde 64 bitlik rastgele sayılar olsaydı her değere bir kutu açamazdın. Rastgele eksenin sözü de öğeler farklıyken tutar: 2.000 eşit öğede, eşitleri tek yığına atan bir ayırma hangi ekseni çekersen çek 1.999.000 karşılaştırma yapar.

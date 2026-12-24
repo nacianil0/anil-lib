@@ -1,7 +1,7 @@
 ---
 article_id: "article_13f4a74b-8d5b-4363-a38d-2db536b3cd53"
 slug: "graflar-ve-agaclar-tanimlar-ve-ilk-ispatlar"
-source_hash: sha256:1ada316dc87e4a1f4a6d0265479fd788e4c2e7ae61caf5f43a223b2d99d45623
+source_hash: sha256:4baf767989f6991524b27a0934d4c0de01aedb48f6f47fd29db05d92d131d61c
 approved_at: 2026-12-24
 explains: ["graf", "düğüm", "kenar", "döngü", "ağaç", "yaprak", "derece"]
 relies_on: ["tümevarım"]

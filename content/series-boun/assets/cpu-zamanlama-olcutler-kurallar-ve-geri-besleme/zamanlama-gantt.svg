@@ -91,7 +91,7 @@
   <text x="570" y="234" font-size="13" text-anchor="middle" fill="var(--text-faint)">10</text>
   <text x="660" y="234" font-size="13" text-anchor="middle" fill="var(--text-faint)">15</text>
 
-  <text x="15" y="262" font-size="13" fill="var(--text)">Aynı iş kümesi, iki ölçüt, ters işaret.</text>
-  <text x="15" y="280" font-size="13" fill="var(--text-muted)">Tepki süresini 5'ten 1'e indiren kural, dönüş süresini 10'dan 14'e çıkarır.</text>
-  <text x="15" y="298" font-size="13" fill="var(--text-faint)">Önkesme yetkisi olmadan SJF, bu iş kümesinde FCFS ile aynı çizelgeyi üretir.</text>
+  <text x="15" y="262" font-size="13" fill="var(--text)">Sağda aynı işlere iki ölçütle bakılıyor: tepki 5'ten 1'e iner, dönüş 10'dan 14'e çıkar.</text>
+  <text x="15" y="280" font-size="13" fill="var(--text-muted)">Eşit işler round-robin'in en kötü hâlidir. Birlikte gelen 100/10/10'da ortalama dönüşü</text>
+  <text x="15" y="298" font-size="13" fill="var(--text-muted)">FCFS'in 110'undan yaklaşık 60'a indirir.</text>
 </svg>

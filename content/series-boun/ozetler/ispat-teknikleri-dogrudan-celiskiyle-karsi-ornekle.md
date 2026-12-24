@@ -1,7 +1,7 @@
 ---
 article_id: "article_402c5768-db61-4d1a-a76c-17cc4aeaa531"
 slug: "ispat-teknikleri-dogrudan-celiskiyle-karsi-ornekle"
-source_hash: sha256:bf076b9c0a1eca7706b55d3830dcff1fbacd1878536c709cba5256c0b2915bc6
+source_hash: sha256:f2bd0327a65dc5610f9a341c883d3f3c7db1bceb20dc6b4b7e330ddb522d5544
 approved_at: 2026-12-24
 explains: ["çelişkiyle ispat", "karşıt tersiyle ispat", "doğrudan ispat"]
 relies_on: ["karşıt ters", "karşı örnek"]

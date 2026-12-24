@@ -1,7 +1,7 @@
 ---
 article_id: "article_ea3f03f4-8752-402b-8880-e9e6582737d0"
 slug: "dengeli-arama-avlden-b-agacina"
-source_hash: sha256:832369fbdb9250f1f025345041aab7b9f8489955db2fb1b6e281ace07ce0b6a6
+source_hash: sha256:77088c7601caeddfd7084bbf497e1904f15bf4dc2df0436ccc936f558462d59c
 approved_at: 2026-12-24
 explains: ["denge", "dönüş", "b-ağacı"]
 relies_on: ["ikili arama ağacı", "düğüm", "en kötü durum"]

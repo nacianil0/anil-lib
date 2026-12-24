@@ -20,16 +20,16 @@
   <text x="295" y="112" font-size="13" text-anchor="middle" fill="var(--text)">KİPİ</text>
   <text x="295" y="146" font-size="13" text-anchor="middle" fill="var(--text-faint)">tam yetki</text>
 
-  <line x1="118" y1="85" x2="240" y2="85" stroke="var(--accent)" stroke-width="2.2" marker-end="url(#boun-a26-ok-in)" />
-  <text x="180" y="76" font-size="13" text-anchor="middle" fill="var(--text)">tuzak</text>
-  <text x="180" y="104" font-size="13" text-anchor="middle" fill="var(--text)">kesme · istisna</text>
+  <line x1="118" y1="100" x2="240" y2="100" stroke="var(--accent)" stroke-width="2.2" marker-end="url(#boun-a26-ok-in)" />
+  <text x="180" y="71" font-size="13" text-anchor="middle" fill="var(--text)">tuzak · istisna</text>
+  <text x="180" y="90" font-size="13" text-anchor="middle" fill="var(--text)">kesme</text>
 
   <line x1="242" y1="140" x2="120" y2="140" stroke="var(--cool)" stroke-width="2.2" marker-end="url(#boun-a26-ok-out)" />
-  <text x="180" y="132" font-size="13" text-anchor="middle" fill="var(--text)">tuzaktan dönüş</text>
+  <text x="180" y="160" font-size="13" text-anchor="middle" fill="var(--text)">tuzaktan dönüş</text>
 
   <text x="15" y="205" font-size="13" fill="var(--text-faint)">tuzak: uygulama gönüllü olarak çağırır</text>
   <text x="15" y="225" font-size="13" fill="var(--text-faint)">kesme: dışarıdan, istem dışı gelir</text>
-  <text x="15" y="245" font-size="13" fill="var(--text-faint)">istisna: yasak komut, sıfıra bölme</text>
+  <text x="15" y="245" font-size="13" fill="var(--text-faint)">istisna: yasak komut, izinsiz adres</text>
   <text x="15" y="265" font-size="13" fill="var(--text-faint)">her geçiş ayrıcalık düzeyini de değiştirir</text>
   <text x="15" y="287" font-size="13" fill="var(--text)">giriş noktasını çekirdek belirler</text>
 
@@ -46,12 +46,12 @@
   <rect x="378" y="134" width="327" height="128" rx="5" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.4" />
   <text x="390" y="154" font-size="13" fill="var(--text)">Yalnızca çekirdek kipinde</text>
   <text x="390" y="176" font-size="13" fill="var(--text-faint)">· giriş ve çıkış isteği başlatma</text>
-  <text x="390" y="196" font-size="13" fill="var(--text-faint)">· sayfa tablosu yazmacını değiştirme</text>
+  <text x="390" y="196" font-size="13" fill="var(--text-faint)">· bellek izinlerini değiştirme</text>
   <text x="390" y="216" font-size="13" fill="var(--text-faint)">· kesmeleri açma ve kapatma</text>
   <text x="390" y="236" font-size="13" fill="var(--text-faint)">· tuzak tablosunun yerini bildirme</text>
   <text x="390" y="256" font-size="13" fill="var(--text-faint)">· zamanlayıcıyı başlatma ve durdurma</text>
 
   <text x="378" y="284" font-size="13" fill="var(--text)">kullanıcı kipinde denenirse istisna doğar</text>
 
-  <text x="15" y="310" font-size="13" fill="var(--text-faint)">Çekirdek bir dosya değil, bir ayrıcalık düzeyidir</text>
+  <text x="15" y="310" font-size="13" fill="var(--text-faint)">Çekirdek, çekirdek kipinde çalışan yazılımdır</text>
 </svg>

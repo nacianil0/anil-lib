@@ -1,7 +1,7 @@
 ---
 article_id: "article_83074b17-3164-47fc-9bac-0073f002be24"
 slug: "tumevarim-ve-ozyineleme-ayni-fikrin-iki-yuzu"
-source_hash: sha256:28da8b4f1d4f4da1f62ff5916ccc3f35ea3c6cc037ba96d966ac70842b7d9b17
+source_hash: sha256:506106e3d0fad67f15c4f0eab944ab4c8827f2811bbbaf2ebe3ffa28252488d9
 approved_at: 2026-12-24
 explains: ["tümevarım", "özyineleme", "taban durumu", "güçlü tümevarım"]
 relies_on: []

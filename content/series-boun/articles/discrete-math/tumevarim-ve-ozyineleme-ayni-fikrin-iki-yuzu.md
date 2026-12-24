@@ -12,7 +12,7 @@ tags:
   - iyi-siralama
   - ozyineleme
   - yapisal-tumevarim
-content_hash: sha256:28da8b4f1d4f4da1f62ff5916ccc3f35ea3c6cc037ba96d966ac70842b7d9b17
+content_hash: sha256:506106e3d0fad67f15c4f0eab944ab4c8827f2811bbbaf2ebe3ffa28252488d9
 classification_version: 1
 classification_batch: 1
 revised_at: "2026-12-24"
@@ -170,7 +170,7 @@ Listeler, ikili ağaçlar ve dilbilgisi kuralları da çoğu zaman özyinelemeli
 
 ## Mülakatta nasıl görünür
 
-Tümevarım ispatını okuyan kişi, ister yazılı kâğıdını değerlendirsin ister doktora sözlüsünde karşında otursun, adımda neyi varsaydığını, tabanın neden yettiğini ve hangi biçimi neden seçtiğini görmek ister. İspatını bitirince bunlara ondan önce sen bak:
+Tümevarım ispatını okuyan kişi adımda neyi varsaydığını, tabanın neden yettiğini ve hangi biçimi neden seçtiğini görmek ister. İspatını bitirince bunlara ondan önce sen bak:
 
 1. **P(n) bir cümle mi?** "Tümevarımla ispatlarım" henüz cevap değildir. Neyin doğru olduğunu söyleyen cümleyi, n'nin hangi değerlerden başladığıyla birlikte yaz.
 2. **Adım hangi duruma yaslanıyor?** Hemen önceki duruma yaslanıyorsa zayıf tümevarım yeter; us fonksiyonundaki gibi daha geriye yaslanıyorsa bütün küçük durumları varsaydığını yaz.

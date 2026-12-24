@@ -1,59 +1,71 @@
-<svg viewBox="0 0 720 356" xmlns="http://www.w3.org/2000/svg">
-  <text x="144" y="30" font-size="13" text-anchor="middle" fill="var(--text)">Faz A</text>
-  <text x="144" y="48" font-size="13" text-anchor="middle" fill="var(--text-muted)">Matematik</text>
-  <text x="144" y="66" font-size="13" text-anchor="middle" fill="var(--text-muted)">ve ispat</text>
-
-  <text x="267" y="30" font-size="13" text-anchor="middle" fill="var(--text)">Faz B</text>
-  <text x="267" y="48" font-size="13" text-anchor="middle" fill="var(--text-muted)">Veri</text>
-  <text x="267" y="66" font-size="13" text-anchor="middle" fill="var(--text-muted)">yapıları</text>
-
-  <text x="390" y="30" font-size="13" text-anchor="middle" fill="var(--text)">Faz C</text>
-  <text x="390" y="48" font-size="13" text-anchor="middle" fill="var(--text-muted)">Algoritma</text>
-  <text x="390" y="66" font-size="13" text-anchor="middle" fill="var(--text-muted)">analizi</text>
-
-  <text x="513" y="30" font-size="13" text-anchor="middle" fill="var(--text)">Faz D</text>
-  <text x="513" y="48" font-size="13" text-anchor="middle" fill="var(--text-muted)">İşletim</text>
-  <text x="513" y="66" font-size="13" text-anchor="middle" fill="var(--text-muted)">sistemleri</text>
-
-  <text x="636" y="30" font-size="13" text-anchor="middle" fill="var(--text)">Faz E</text>
-  <text x="636" y="48" font-size="13" text-anchor="middle" fill="var(--text-muted)">Destek</text>
-  <text x="636" y="66" font-size="13" text-anchor="middle" fill="var(--text-muted)">ve prova</text>
-
-  <text x="79" y="103" font-size="13" text-anchor="end" fill="var(--text)">Anlat</text>
-  <rect x="87" y="78" width="114" height="38" rx="4" fill="var(--surface)" stroke="var(--border)" />
-  <rect x="210" y="78" width="114" height="38" rx="4" fill="var(--surface)" stroke="var(--border)" />
-  <rect x="333" y="78" width="114" height="38" rx="4" fill="var(--surface)" stroke="var(--border)" />
-  <rect x="456" y="78" width="114" height="38" rx="4" fill="var(--surface)" stroke="var(--border)" />
-  <rect x="579" y="78" width="114" height="38" rx="4" fill="var(--surface)" stroke="var(--border)" />
-
-  <text x="79" y="149" font-size="13" text-anchor="end" fill="var(--text)">Çöz</text>
-  <rect x="87" y="124" width="114" height="38" rx="4" fill="var(--surface)" stroke="var(--border)" />
-  <rect x="210" y="124" width="114" height="38" rx="4" fill="var(--surface)" stroke="var(--border)" />
-  <rect x="333" y="124" width="114" height="38" rx="4" fill="var(--surface)" stroke="var(--border)" />
-  <rect x="456" y="124" width="114" height="38" rx="4" fill="var(--surface)" stroke="var(--border)" />
-  <rect x="579" y="124" width="114" height="38" rx="4" fill="var(--surface)" stroke="var(--border)" />
-
-  <text x="79" y="195" font-size="13" text-anchor="end" fill="var(--text)">İspatla</text>
-  <rect x="87" y="170" width="114" height="38" rx="4" fill="var(--surface)" stroke="var(--border)" />
-  <rect x="210" y="170" width="114" height="38" rx="4" fill="var(--surface)" stroke="var(--border)" />
-  <rect x="333" y="170" width="114" height="38" rx="4" fill="var(--surface)" stroke="var(--border)" />
-  <rect x="456" y="170" width="114" height="38" rx="4" fill="var(--surface)" stroke="var(--border)" />
-  <rect x="579" y="170" width="114" height="38" rx="4" fill="var(--surface)" stroke="var(--border)" />
-
-  <text x="79" y="241" font-size="13" text-anchor="end" fill="var(--text)">Savun</text>
-  <rect x="87" y="216" width="114" height="38" rx="4" fill="var(--accent-soft)" stroke="var(--accent)" />
-  <rect x="210" y="216" width="114" height="38" rx="4" fill="var(--accent-soft)" stroke="var(--accent)" />
-  <rect x="333" y="216" width="114" height="38" rx="4" fill="var(--accent-soft)" stroke="var(--accent)" />
-  <rect x="456" y="216" width="114" height="38" rx="4" fill="var(--accent-soft)" stroke="var(--accent)" />
-  <rect x="579" y="216" width="114" height="38" rx="4" fill="var(--accent-soft)" stroke="var(--accent)" />
-
-  <text x="79" y="287" font-size="13" text-anchor="end" fill="var(--text)">Dayan</text>
-  <rect x="87" y="262" width="114" height="38" rx="4" fill="var(--surface)" stroke="var(--border)" />
-  <rect x="210" y="262" width="114" height="38" rx="4" fill="var(--surface)" stroke="var(--border)" />
-  <rect x="333" y="262" width="114" height="38" rx="4" fill="var(--surface)" stroke="var(--border)" />
-  <rect x="456" y="262" width="114" height="38" rx="4" fill="var(--surface)" stroke="var(--border)" />
-  <rect x="579" y="262" width="114" height="38" rx="4" fill="var(--surface)" stroke="var(--border)" />
-
-  <text x="21" y="324" font-size="13" fill="var(--text-muted)">Hücreleri sen doldurursun; üç işaret yeter: tam anlattım, takıldım, hiç deneyemedim.</text>
-  <text x="21" y="344" font-size="13" fill="var(--text-faint)">Ölçü tanıdık gelmesi değil, metne bakmadan altmış saniyede yüksek sesle söyleyebilmendir.</text>
+<svg viewBox="0 0 560 538" xmlns="http://www.w3.org/2000/svg">
+  <text x="264" y="24" font-size="13" text-anchor="middle" fill="var(--text)">Anlat</text>
+  <text x="328" y="24" font-size="13" text-anchor="middle" fill="var(--text)">Çöz</text>
+  <text x="392" y="24" font-size="13" text-anchor="middle" fill="var(--text)">İspatla</text>
+  <text x="456" y="24" font-size="13" text-anchor="middle" fill="var(--text)">Savun</text>
+  <text x="520" y="24" font-size="13" text-anchor="middle" fill="var(--text)">Dayan</text>
+  <text x="12" y="54" font-size="13" fill="var(--text)">Bilgisayar ve programlamaya giriş</text>
+  <text x="12" y="71" font-size="13" fill="var(--accent)">seride yok · zorunlu</text>
+  <rect x="234" y="36" width="60" height="42" rx="4" fill="var(--surface)" stroke="var(--border)" stroke-dasharray="4 3" />
+  <rect x="298" y="36" width="60" height="42" rx="4" fill="var(--surface)" stroke="var(--border)" stroke-dasharray="4 3" />
+  <rect x="362" y="36" width="60" height="42" rx="4" fill="var(--surface)" stroke="var(--border)" stroke-dasharray="4 3" />
+  <rect x="426" y="36" width="60" height="42" rx="4" fill="var(--surface)" stroke="var(--border)" stroke-dasharray="4 3" />
+  <rect x="490" y="36" width="60" height="42" rx="4" fill="var(--surface)" stroke="var(--border)" stroke-dasharray="4 3" />
+  <text x="12" y="102" font-size="13" fill="var(--text)">Lineer cebir</text>
+  <text x="12" y="119" font-size="13" fill="var(--text-muted)">seride yok</text>
+  <rect x="234" y="84" width="60" height="42" rx="4" fill="var(--surface)" stroke="var(--border)" stroke-dasharray="4 3" />
+  <rect x="298" y="84" width="60" height="42" rx="4" fill="var(--surface)" stroke="var(--border)" stroke-dasharray="4 3" />
+  <rect x="362" y="84" width="60" height="42" rx="4" fill="var(--surface)" stroke="var(--border)" stroke-dasharray="4 3" />
+  <rect x="426" y="84" width="60" height="42" rx="4" fill="var(--surface)" stroke="var(--border)" stroke-dasharray="4 3" />
+  <rect x="490" y="84" width="60" height="42" rx="4" fill="var(--surface)" stroke="var(--border)" stroke-dasharray="4 3" />
+  <text x="12" y="150" font-size="13" fill="var(--text)">Olasılık ve istatistik</text>
+  <text x="12" y="167" font-size="13" fill="var(--text-muted)">seride tek yazı</text>
+  <rect x="234" y="132" width="60" height="42" rx="4" fill="var(--surface)" stroke="var(--border)" />
+  <rect x="298" y="132" width="60" height="42" rx="4" fill="var(--surface)" stroke="var(--border)" />
+  <rect x="362" y="132" width="60" height="42" rx="4" fill="var(--surface)" stroke="var(--border)" />
+  <rect x="426" y="132" width="60" height="42" rx="4" fill="var(--surface)" stroke="var(--border)" />
+  <rect x="490" y="132" width="60" height="42" rx="4" fill="var(--surface)" stroke="var(--border)" />
+  <text x="12" y="198" font-size="13" fill="var(--text)">Veri yapıları ve algoritmalar</text>
+  <text x="12" y="215" font-size="13" fill="var(--text-muted)">seride var</text>
+  <rect x="234" y="180" width="60" height="42" rx="4" fill="var(--surface)" stroke="var(--border)" />
+  <rect x="298" y="180" width="60" height="42" rx="4" fill="var(--accent-soft)" stroke="var(--accent)" />
+  <text x="328" y="206" font-size="15" text-anchor="middle" font-weight="600" fill="var(--text)">4</text>
+  <rect x="362" y="180" width="60" height="42" rx="4" fill="var(--surface)" stroke="var(--border)" />
+  <rect x="426" y="180" width="60" height="42" rx="4" fill="var(--accent-soft)" stroke="var(--accent)" />
+  <text x="456" y="206" font-size="15" text-anchor="middle" font-weight="600" fill="var(--text)">3</text>
+  <rect x="490" y="180" width="60" height="42" rx="4" fill="var(--surface)" stroke="var(--border)" />
+  <text x="12" y="246" font-size="13" fill="var(--text)">İşletim sistemleri</text>
+  <text x="12" y="263" font-size="13" fill="var(--text-muted)">seride var</text>
+  <rect x="234" y="228" width="60" height="42" rx="4" fill="var(--surface)" stroke="var(--border)" />
+  <rect x="298" y="228" width="60" height="42" rx="4" fill="var(--surface)" stroke="var(--border)" />
+  <rect x="362" y="228" width="60" height="42" rx="4" fill="var(--surface)" stroke="var(--border)" />
+  <rect x="426" y="228" width="60" height="42" rx="4" fill="var(--accent-soft)" stroke="var(--accent)" />
+  <text x="456" y="254" font-size="15" text-anchor="middle" font-weight="600" fill="var(--text)">1</text>
+  <rect x="490" y="228" width="60" height="42" rx="4" fill="var(--surface)" stroke="var(--border)" />
+  <text x="12" y="294" font-size="13" fill="var(--text)">Dijital tasarım</text>
+  <text x="12" y="311" font-size="13" fill="var(--text-muted)">seride yalnız Boolean cebiri</text>
+  <rect x="234" y="276" width="60" height="42" rx="4" fill="var(--surface)" stroke="var(--border)" />
+  <rect x="298" y="276" width="60" height="42" rx="4" fill="var(--accent-soft)" stroke="var(--accent)" />
+  <text x="328" y="302" font-size="15" text-anchor="middle" font-weight="600" fill="var(--text)">2</text>
+  <rect x="362" y="276" width="60" height="42" rx="4" fill="var(--surface)" stroke="var(--border)" />
+  <rect x="426" y="276" width="60" height="42" rx="4" fill="var(--surface)" stroke="var(--border)" />
+  <rect x="490" y="276" width="60" height="42" rx="4" fill="var(--surface)" stroke="var(--border)" />
+  <text x="12" y="342" font-size="13" fill="var(--text)">Ayrık hesaplama yapıları</text>
+  <text x="12" y="359" font-size="13" fill="var(--text-muted)">seride var</text>
+  <rect x="234" y="324" width="60" height="42" rx="4" fill="var(--surface)" stroke="var(--border)" />
+  <rect x="298" y="324" width="60" height="42" rx="4" fill="var(--surface)" stroke="var(--border)" />
+  <rect x="362" y="324" width="60" height="42" rx="4" fill="var(--surface)" stroke="var(--border)" />
+  <rect x="426" y="324" width="60" height="42" rx="4" fill="var(--surface)" stroke="var(--border)" />
+  <rect x="490" y="324" width="60" height="42" rx="4" fill="var(--surface)" stroke="var(--border)" />
+  <text x="12" y="396" font-size="13" font-weight="600" fill="var(--accent)">1</text>
+  <text x="30" y="396" font-size="13" fill="var(--text)">Kritik kesim için kilit mi, semafor mu?</text>
+  <text x="12" y="416" font-size="13" font-weight="600" fill="var(--accent)">2</text>
+  <text x="30" y="416" font-size="13" fill="var(--text)">Sadeleştirince kaç kapı, kaç seviye kalır?</text>
+  <text x="12" y="436" font-size="13" font-weight="600" fill="var(--accent)">3</text>
+  <text x="30" y="436" font-size="13" fill="var(--text)">Heap’te d kaç olsun?</text>
+  <text x="12" y="456" font-size="13" font-weight="600" fill="var(--accent)">4</text>
+  <text x="30" y="456" font-size="13" fill="var(--text)">En uzun artan alt dizi kaç elemanlı?</text>
+  <text x="12" y="484" font-size="13" fill="var(--text-muted)">Üç işaret: tam yazdım, takıldım, hiç üretemedim.</text>
+  <text x="12" y="504" font-size="13" fill="var(--text-muted)">Ölçü: en az bir iki gün sonra, metne bakmadan kâğıda yazabilmek.</text>
+  <text x="12" y="524" font-size="13" fill="var(--text-muted)">Kesik çizgili satırlar bu seride yok, ayrıca çalışılır.</text>
 </svg>

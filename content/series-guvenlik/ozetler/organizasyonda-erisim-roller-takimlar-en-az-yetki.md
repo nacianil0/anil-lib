@@ -7,7 +7,7 @@ explains: ["en az yetki", "etkin rol", "temel yetki", "dış katkıcı", "deploy
 relies_on: ["sürüm etiketi"]
 ---
 
-Bir depoya kimin yazabildiğini, hesaba rol veren bütün kaynaklar birlikte belirler; bu yüzden birini takımdan çıkarmak erişimini bitirmeyebilir.
+Depoya kimin yazabildiğini, hesaba rol veren bütün kaynaklar birlikte belirler; bu yüzden birini takımdan çıkarmak erişimini bitirmeyebilir.
 
 Bir ekip, deposuna beş hesabın yazdığını sanıyor. Roller tek tek okununca dokuz çıkıyor. Fazladan gelenlerden biri destek çalışanı: kod yazmıyor, hiçbir takımda değil, depoya adıyla eklenmemiş. Yetkisi organizasyonun **temel yetkisinden** geliyor, yani bütün üyelere bütün depolarda uygulanan rolden. O ayar burada Write, yani yazma düzeyinde; depoda silinecek bir satır yok.
 

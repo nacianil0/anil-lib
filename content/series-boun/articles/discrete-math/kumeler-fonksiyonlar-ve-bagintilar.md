@@ -13,7 +13,7 @@ tags:
   - baginti
   - denklik-baginti
   - kismi-sira
-content_hash: sha256:b895fcf7fe4032e58e63269919d71e069238d3a6cba529c65f78a2333d5b40a8
+content_hash: sha256:a69999546ccb1a7159ece35c53ba09074c42efff243f05749a7126bf29d1f97c
 classification_version: 1
 classification_batch: 1
 revised_at: "2026-12-24"
@@ -168,7 +168,7 @@ Bu listeden, 0/1 değerli bir fonksiyon hesaplayan programları tut, ötekileri 
 
 ## Mülakatta nasıl görünür
 
-Bu tanımlarla kurulmuş bir soruyu kâğıtta çözerken de doktoradaki sözlüde anlatırken de ilk iş kümeyi yazmaktır. Sonra tanımı o küme için açarsın. "Evet" diyeceksen koşulların her birini herhangi bir eleman için gösterirsin; "hayır" diyeceksen bozulan koşulun adı ve onu bozan tek bir örnek yeter.
+Bu tanımlarla kurulmuş bir soruda ilk iş kümeyi yazmaktır. Sonra tanımı o küme için açarsın. "Evet" diyeceksen koşulların her birini herhangi bir eleman için gösterirsin; "hayır" diyeceksen bozulan koşulun adı ve onu bozan tek bir örnek yeter.
 
 Kendin dene: pozitif tam sayılarda "x · y bir tam karedir" bağıntısı bir denklik bağıntısı mıdır? x · x karedir ve x · y = y · x olduğundan ilk iki koşul hemen gelir. Geçişlilik için x · y = k² ve y · z = m² olsun. Çarpınca x · z · y² = (k · m)², yani x · z = (k · m / y)² çıkar. Karesi tam sayı olan bir rasyonel sayının kendisi de tam sayıdır; demek ki x · z tam karedir. 2'nin sınıfı 2, 8, 18, 32, … diye gider.
 

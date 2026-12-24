@@ -14,7 +14,7 @@ tags:
   - derece
   - el-sikisma-lemmasi
   - kapsayan-agac
-content_hash: sha256:1ada316dc87e4a1f4a6d0265479fd788e4c2e7ae61caf5f43a223b2d99d45623
+content_hash: sha256:4baf767989f6991524b27a0934d4c0de01aedb48f6f47fd29db05d92d131d61c
 classification_version: 1
 classification_batch: 2
 ---
@@ -160,7 +160,7 @@ Kenar saymak ucuz bir ön elemedir. Sayı n − 1 değilse graf ağaç değildir
 
 ## Mülakatta nasıl görünür
 
-"n düğümlü bir ağacın kaç kenarı var, neden?" sorusunun ağırlığı ikinci yarısındadır; kâğıda yazarken de doktoranın sözlüsünde anlatırken de seçtiğin yolun dayandığı adımı göstermen gerekir. Ada sayımını seçersen o adım, döngüsüz grafta her kenarın iki ayrı adayı birleştirmesidir. Yaprak silmeyi seçersen iki adım vardır: her ağacın bir yaprağı bulunduğu ve silmeden sonra kalanın hâlâ ağaç olduğu.
+"n düğümlü bir ağacın kaç kenarı var, neden?" sorusunun ağırlığı ikinci yarısındadır; seçtiğin yolun dayandığı adımı göstermen gerekir. Ada sayımını seçersen o adım, döngüsüz grafta her kenarın iki ayrı adayı birleştirmesidir. Yaprak silmeyi seçersen iki adım vardır: her ağacın bir yaprağı bulunduğu ve silmeden sonra kalanın hâlâ ağaç olduğu.
 
 **Problem.** Bir tabloda n kategori var. Birinin parent_id alanı boş, bu kök; ötekilerin her biri tam bir üst kategori gösteriyor. Bu tablo her zaman bir ağaç mıdır?
 

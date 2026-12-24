@@ -12,7 +12,7 @@ tags:
   - degismez
   - yukseklik
   - sirali-dolasma
-content_hash: sha256:bfa0e206ac288c2dbf7a5ad1577a69d45e79a0da68954c89aa94e30e8d31c689
+content_hash: sha256:8831cf50db0a7a89f7ff4e6b12546808c88a7a7d5a8964d04cd5089f4470e186
 classification_version: 1
 classification_batch: 3
 revised_at: "2026-12-24"
@@ -104,7 +104,7 @@ Ek belleğin h'ye bağlı olup olmadığı işleme göre değişir. Arama ve ekl
 
 ## Mülakatta nasıl görünür
 
-"İkili arama ağacında arama kaç adım sürer?" sorusunu kâğıtta da doktora sözlüsünde de önce h ile cevapla: en kötü durumda h + 1 düğüme bakılır, yani O(h). Sonra h'nin ne olduğunu yaz. Denge verilmemişse h, n − 1 olabilir ve en kötü durum doğrusaldır; ağaç dengeli tutuluyorsa O(log n) olur. Koşulsuz yazılmış "O(log n)" yanlıştır ve kâğıtta onu düzelttirecek ikinci bir soru gelmez.
+"İkili arama ağacında arama kaç adım sürer?" sorusunu önce h ile cevapla: en kötü durumda h + 1 düğüme bakılır, yani O(h). Sonra h'nin ne olduğunu yaz. Denge verilmemişse h, n − 1 olabilir ve en kötü durum doğrusaldır; ağaç dengeli tutuluyorsa O(log n) olur. Koşulsuz yazılmış "O(log n)" yanlıştır ve kâğıtta onu düzelttirecek ikinci bir soru gelmez.
 
 **Problem.** Kök 40, sol çocuğu 20, sağ çocuğu 60. 20'nin tek çocuğu sağdaki 30. 30'un sol çocuğu 25, sağ çocuğu 45. Bu ağaç bir ikili arama ağacı mı? Çizip her düğümün yanına aralığını yazmadan devam etme.
 

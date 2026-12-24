@@ -5,143 +5,187 @@ slug: kapanis-zayif-nokta-haritasi-ve-son-hafta-plani
 category: interview-method
 level: advanced
 reading_order: 41
-summary: "Serinin son makalesi yeni konu anlatmıyor, elindekini ölçüyor. Önce ölçmenin kendisiyle ilgili kötü haber: tekrar tekrar okuyan grup kendini daha iyi hissediyor ama bir hafta sonra daha az hatırlıyor — akıcılık, bilgiyi değil tanıdıklığı ölçüyor. Sonra beş yetenek ile beş fazı kesiştiren boş bir zayıf nokta matrisi ve hücrelerin nasıl doldurulacağı. Ardından seri boyunca açık bıraktığım borçların provası: Boole sadeleştirmesinin devre karşılığını kapı sayarak, d-yollu heap'in dallanma çarpanı takasını üç d değeriyle ve alt problemi kısıtlama tekniğini artan alt dizi üzerinden ödüyorum. Kapanışta kaynağından hesaplanmış bir aralıklı tekrar takvimi, mülakat günü protokolü ve serinin ödeyemediği borçların dürüst listesi var."
+summary: "Sınava çalışırken tanıdık gelen konuyu bildiğini sanmak kolaydır. Bu yazı, neyi gerçekten yazabildiğini sınavın başlıkları üzerinden yoklamayı ve kalan günleri çıkan eksiklere göre bölmeyi gösterir."
 tags:
   - oz-degerlendirme
   - arali-tekrar
   - mulakat-gunu
   - dallanma-carpani
   - seri-kapanisi
-content_hash: sha256:77aab0c3fb88fa597dcb88e70311c2a0132cabb8f10c89190dfa0d0da1dfd51a
+content_hash: sha256:9d41426e39d3500a5e011e84d29155a79c44bb2b65464210b5c78a30de32aad5
 classification_version: 1
 classification_batch: 13
-revised_at: "2026-10-26"
-revision_note: "İndirgemenin ters yönü, Cepeda ve arkadaşlarının yöntemi ve bir milyon elemanlı ikili heap'in yüksekliği (19) düzeltildi."
+revised_at: "2026-12-24"
+revision_note: "İlk dönüş 35 günde 8. değil 7. gün; süre ikinci çalışmadan sayılır. Dörtlü heap çıkarmayı pahalılaştırmaz (38'e 40). Bildiğin konuyu da yoklamayı bırakma. Harita artık sınav başlıklarına göre."
 ---
-## Kırk bir makalenin sonunda
-
-Mantıkla başladık, ispatla devam ettik, veri yapılarının maliyetini saydık, algoritmaların doğruluğunu savunduk, işletim sistemlerinin kaynakları nasıl paylaştırdığını gördük, altındaki makineye ve veritabanına indik ve geçen makalede bunların nasıl anlatılacağını konuştuk.
-
-Geriye tek bir iş kaldı: **elindekini ölçmek**. Bu makale yeni konu öğretmiyor. Bir harita veriyor, o haritayı nasıl dolduracağını söylüyor, seri boyunca bilinçli olarak açık bıraktığım birkaç borcu ödüyor ve kalan zamanı nasıl bölmen gerektiğini kaynağından hesaplanmış bir sayıyla öneriyor.
-
 ## Kötü haber: akıcılık bilgiyi ölçmüyor
 
-Ölçmeye geçmeden önce ölçü aletinin bozuk olduğunu söylemem gerekiyor.
+Roediger ve Karpicke 2006'da öğrencilere kısa bir metin verip onları ayrı yollarla çalıştırdı. Bir grup metni beşer dakikalık dört dönemin hepsinde okudu; bir dönemde metni birkaç kez bitirebildikleri için toplamda ortalama **14,2 kez** okumuş oldular. Başka bir grup yalnız ilk dönemde okudu (ortalama **3,4 kez**), kalan üç dönemde metne bakmadan hatırladığını yazdı. Beş dakika sonraki testte çok okuyanlar öndeydi: %83'e %71. Bir hafta sonra sıra tersine döndü: %40'a %61. Önde başlayan grup hatırladığının %52'sini yitirmişti ((83 − 40) / 83), öteki %14'ünü.
 
-Roediger ve Karpicke'nin 2006 tarihli çalışmasında öğrenciler bir metni ya tekrar tekrar okudular ya da okuyup üzerine hatırlama testi yaptılar. Beş dakika sonraki testte tekrar okuyanlar öndeydi — yüzde 81'e yüzde 75. İki gün sonra sıra tersine döndü: test edilenler yüzde 68, tekrar okuyanlar yüzde 54. Bir hafta sonra yüzde 56'ya yüzde 42.
+Bu deneyde hatırlayanlar daha uzun çalıştı, çünkü okuma dönemleri beş, hatırlama dönemleri onar dakikaydı. Farkın yalnız fazladan süreden gelmediğini aynı çalışmanın süreleri eşit tutan ilk deneyi gösteriyor. Orada bir metni iki kez çalışmak, bir kez çalışıp bir kez hatırlamakla karşılaştırıldı. Beş dakika sonra yine yeniden okumak öndeydi (%81'e %75); iki gün sonra (%54'e %68) ve bir hafta sonra (%42'ye %56) hatırlamak öne geçti.
 
-İkinci deney daha da keskin. Metni beşer dakikalık dört çalışma döneminin hepsinde okuyan grup ile yalnızca ilk dönemde okuyup kalan üç dönemde hatırlama testi yapan grup karşılaştırıldı. Metin bir dönemde birkaç kez baştan sona okunabildiği için birinci grup metni toplamda ortalama **14,2 kez**, ikinci grup **3,4 kez** okudu. Bir hafta sonraki testte dört dönem okuyanlar yüzde 40, üç kez test edilenler yüzde 61 hatırladı. Unutma oranları da aynı yönde: sadece okuyan grup bildiğinin yüzde 52'sini, üç kez test edilen grup yüzde 14'ünü kaybetti.
+Öğrenciler çalışmanın sonunda, bir hafta sonra ne kadar iyi hatırlayacaklarını yedi üzerinden puanladı. **En çok okuyan grup kendine en çok güvenen gruptu**: 4,8 verdiler, üç kez hatırlayanlar 4,0. En az hatırlayan da onlar oldu. Deney bu güvenin nereden geldiğini ölçmedi. Akla yakın açıklama şu: yeniden okurken cevap önünde durur, cümleler kolay akar ve bu kolaylık bilmek gibi gelir. Buna akıcılık yanılgısı (fluency illusion) deniyor.
 
-Asıl mesele şu: çalışma sonunda öğrencilere "bir hafta sonra ne kadar hatırlayacaksın?" diye soruldu ve **en çok okuyan grup en yüksek güveni verdi** — sonra en az hatırlayan grup oldu. Yani kendini yoklarken hissettiğin "bunu biliyorum" duygusu, metni ne kadar tanıdık bulduğunun ölçüsüdür; bir hafta sonra ne söyleyebileceğinin ölçüsü değildir.
+Okurken cevabı arayıp bulman gerekmez; sınavda gerekir. Metni kapatıp denemek bu arama işini çalıştırır. Yazarların önerdiği açıklama bu. Deney nedeni ayrıca sınamadı, ama bir olasılığı zayıflattı: hatırlayanlara doğru cevap hiç gösterilmemişti, demek ki kazançları metni yeniden görmekten gelmiyordu. Kendini yoklamak (retrieval practice) bu yüzden iki iş görür: eksiğini gösterir ve hatırlamayı güçlendirir.
 
-Bunun pratik sonucu tek cümle: aşağıdaki haritayı doldururken ölçütün **tanıdık gelmesi** olamaz. Tek geçerli ölçüt, metne bakmadan yüksek sesle söyleyebilmendir.
+Aşağıdaki haritanın ölçütü buradan çıkıyor. Bir konunun **tanıdık gelmesi** sayılmaz. Okumanın hemen ardından gelen başarı da sayılmaz, çünkü beş dakikalık test yanlış grubu önde gösterdi. Son okumandan en az bir iki gün sonra, metin kapalıyken cevabı boş kâğıda yazabiliyorsan ve yazdığın metinle tutuyorsa biliyorsun. Deneyde sıranın dönmesine iki gün yetmişti; vaktin darsa bir güne de razı olman benim önerim. Sınava yalnız saatler kaldıysa bu ölçüt sana yol göstermez: beş dakika sonra yeniden okumak öndeydi, sıranın beş dakika ile iki gün arasında nerede döndüğü ise ölçülmedi.
 
 ## Zayıf nokta haritası
 
-Serinin ilk makalesinde beş yetenek tanımlanmıştı: anlatabilmek, çözebilmek, ispatlayabilmek, savunabilmek ve dayanabilmek. Beş faz da bunların üzerinden geçti. İkisini kesiştirince yirmi beş hücrelik bir harita çıkıyor.
+Eksiğini görmek için onu bir yere yazman gerekir. Bir tablo çiz. Satırlarına, bölümün yazılı bilim sınavı (written scientific examination) için yayımladığı yedi başlığı koy. Sütunlarına serinin ilk yazısındaki beş işi yaz: anlat, çöz, ispatla, savun, dayan. Otuz beş hücre çıkar. Beş ayrı iş sormanın nedeni, bir başlığı anlatabilip savunamamanın ayrı bir eksik olması.
 
-![Beş satır ve beş sütundan oluşan boş bir tablo. Sütun başlıkları soldan sağa beş faz: Faz A matematik ve ispat, Faz B veri yapıları, Faz C algoritma analizi, Faz D işletim sistemleri, Faz E destek ve prova. Satır etiketleri yukarıdan aşağıya beş yetenek: anlat, çöz, ispatla, savun, dayan. Yirmi beş hücrenin hepsi boştur ve okurun kendi işaretini koyması için bırakılmıştır; hiçbirinde sayı ya da hazır değerlendirme yoktur. Savun satırındaki beş hücre vurgulu renkte, diğer yirmi hücre nötr renktedir. Tablonun altında iki not var: hücreleri sen doldurursun ve üç işaret yeter, tam anlattım, takıldım, hiç deneyemedim; ölçü tanıdık gelmesi değil, metne bakmadan altmış saniyede yüksek sesle söyleyebilmendir](assets/zayif-nokta-haritasi.svg "Şekil 1 — Beş yetenek ve beş fazın kesiştiği boş öz-değerlendirme haritası")
+Satırları çalıştığın kaynaktan alırsan o kaynağın atladığı konu hiçbir hücrede görünmez. Bu serinin bölümlerini satır yapsaydın tablon tertemiz çıkabilirdi; zorunlu üç sorunun geldiği programlamaya giriş ise tabloda yer bile almazdı.
 
-Şekil 1'deki hücrelerin hiçbirinde sayı yok ve olmayacak; onları sen dolduracaksın. Yöntem şu: her hücre için kendine bir soru sor, cevabı metne bakmadan yüksek sesle söyle, sonra hücreye üç işaretten birini koy — tam anlattım, takıldım, hiç deneyemedim.
+![Yedi satır, beş sütunluk tablo. Sütunlar: anlat, çöz, ispatla, savun, dayan. Satırlar ve serideki karşılıkları: bilgisayar ve programlamaya giriş (seride yok, zorunlu), lineer cebir (yok), olasılık ve istatistik (tek yazı), veri yapıları ve algoritmalar (var), işletim sistemleri (var), dijital tasarım (yalnız Boolean cebiri), ayrık hesaplama yapıları (var). Seride olmayan iki satır kesik çizgili. Dört hücre numaralı ve renkli, ötekiler boş: 1, işletim sistemleri × savun, kilit mi semafor mu; 2, dijital tasarım × çöz, kaç kapı ve kaç seviye; 3, veri yapıları × savun, heap'te d kaç olsun; 4, veri yapıları × çöz, en uzun artan alt dizi. Altta üç işaret ve ölçü yazıyor: bir iki gün sonra, metne bakmadan kâğıda yazabilmek](assets/zayif-nokta-haritasi.svg "Şekil 1 — Sınavın yedi başlığı ve beş iş: otuz beş hücrelik zayıf nokta haritası")
 
-Sorular her faz için farklı olmak zorunda değil, çünkü satırlar zaten soruyu belirliyor. **Anlat** satırında soru "bu fazın üç çekirdek kavramını birer cümleyle tanımla"dır. **Çöz** satırında "bu fazdan on dakikalık bir problem seç ve stratejiden başlayarak bitir"dir. **İspatla** satırında "bu fazın bir iddiasını kısa bir argümanla savun"dur — Faz A'da doğrudan ispat, Faz B'de bir değişmez, Faz C'de bir değişim argümanı, Faz D'de bir güvenlik özelliği. **Savun** satırında "bu fazdan iki seçenek al ve hangisini neden seçtiğini söyle"dir. **Dayan** satırında "verdiğin cevaba kendi itirazını kur ve genişlet"tir.
+Şekil 1'deki hücrelerde puan yok ve olmayacak; onları sorularla sen dolduracaksın. Sütun, sorunun türünü belirler. Beş gerçek soru:
 
-Savun satırı vurgulu, çünkü mülakatın ayırt edici yeri orası. İlk üç satır bilgiyi ölçer; dördüncü satır muhakemeyi ölçer ve iki adayı en çok orada ayrılırken görürsün.
+- **Anlat:** "Topolojik sıralama nedir, hangi grafta yoktur?"
+- **Çöz:** "Boş bir min-heap'e sırayla 5, 3, 8, 1 ekle ve dizinin son hâlini yaz." (Cevap 1, 3, 8, 5.)
+- **İspatla:** "Yönlü bir grafta karşılıklı erişilebilirlik neden bir denklik bağıntısıdır?"
+- **Savun:** "Kayıtları adına göre arayacak, ara sıra da sıralı listeleyeceksin. Hash tablosu mu, dengeli ağaç mı?"
+- **Dayan:** "Az önceki seçimin hangi girdide bozulur?" Verdiğin cevaba kendi itirazını kurarsın.
 
-Haritanın asıl işi bir puan üretmek değil, **çalışma sırasını belirlemektir**. Doldurduğunda göreceğin şey büyük ihtimalle şu olacak: bazı sütunlar baştan aşağı temiz, bazılarında alt iki satır boş. Kalan zamanını tamamen boş satırlara ayır; temiz sütunları yeniden okumak, yukarıdaki deneyde yüzde 40 alan grubun yaptığı şeydir.
+Soruyu sen seçersen bildiğin yerden sorarsın ve eksik gizlenir. Sınav sayfası her başlığı bir ders izlencesine (syllabus) bağlıyor. İzlencenin haftalarını numarala, hangisinden soracağını kurayla belirle. Haftaları yazılmamış izlencede konu başlıklarını numarala. Cevabı kâğıda yaz, metinle karşılaştır ve hücreye üç işaretten birini koy: **tam yazdım**, **takıldım**, **hiç üretemedim**. "Tam" demek için tanım ve koşul doğru, örnek sonuna kadar yürütülmüş, neden de yazılmış olmalı. Boş hücre henüz yoklanmamış demektir. Çöz ve ispatla sorularına onar, ötekilere ikişer dakika verirsen bir satır 26, yedi satır yaklaşık 180 dakika sürer; birkaç güne böl.
 
-> **Sesli anlat:** Haritayı doldurmadan önce tek bir hücreyi dene: Faz D'nin "savun" hücresi. Kilit ile semaforun arasındaki farkı ve hangisini neden seçeceğini altmış saniyede söyle.
->
-> İyi bir cevabın omurgası: "Kilit karşılıklı dışlama içindir ve sahiplik taşır — alan serbest bırakır. Semafor bir sayaçtır ve sahiplik taşımaz; sinyalleşme için, yani bir olayın olduğunu başka bir iş parçacığına bildirmek için uygundur. Kritik kesim koruyorsam kilit kullanırım, çünkü sahiplik hata ayıklamayı ve kilitlenme analizini kolaylaştırır; üretici-tüketici gibi bir sayım problemim varsa semafor kullanırım. Koşul değişkeni ise beklemeyi kilitle birleştirir ve Mesa semantiğinde uyanmak koşulun sağlandığını garanti etmez, bu yüzden bekleme her zaman döngü içinde yapılır."
+Bir hücreyi birlikte dolduralım: işletim sistemleri × savun. Kritik kesimi (critical section) korumak için kilit mi seçersin, semafor mu? Okumayı burada kes ve cevabını kâğıda yaz.
+
+Tam sayılacak bir cevap şöyle olabilir: "Kilidi (mutex) seçerim. Onu alan bırakır, yani kimin tuttuğu bellidir. Bu sayede sistem kimin kimi beklediğini çizip döngü arayabilir, bekleyenin önceliğini kilidi tutana ödünç verebilir. Semafor (semaphore) bir sayaçtır; onu azaltan ile artıran farklı iş parçacıkları olabilir, bu yüzden sahibi yoktur. Aynı özellik bir olayı başka bir iş parçacığına bildirirken ya da boş yer sayarken işe yarar; üretici-tüketicide semaforu bunun için seçerim." Kâğıtta "kilit daha güvenlidir" yazıyorsa ve gerekçe yoksa işaret "takıldım"dır.
+
+Haritanın asıl işi bir puan üretmek değil, **çalışma sırasını belirlemektir**. İlk sıra programlamaya girişin, çünkü çözeceğin altı sorunun üçü zorunlu olarak oradan geliyor. Öteki altı başlıktan toplam üç soru seçeceksin; hepsini aynı derinlikte bitirmen gerekmez. Sonra her işaret ayrı bir iş ister:
+
+- **Hiç üretemedim:** hatırlanacak bir şey yok, önce öğren. İlgili bölümü çalış, bir örnek çöz, bir iki gün sonra kapalı metinle yaz. Dunlosky ve arkadaşlarının 2013 tarihli derlemesi, denemedeki başarı düşükken yoklamanın yeniden okumaya üstünlüğünün bazı çalışmalarda görülmediğini aktarıyor. Denemenin ardından doğru cevaba bakıldığında üstünlük sağlam kalıyor.
+- **Takıldım:** önce yaz, sonra metinle karşılaştır ve takıldığın adımı yeniden kur.
+- **Tam yazdım:** yeniden okuma, ama sormayı da bırakma; birkaç gün sonra başka bir soruyla yokla. Karpicke ve Roediger'in 2008 deneyinde öğrenciler Svahili–İngilizce kelime çiftleri öğrendi. Bir kez doğru hatırlanan çiftler sorulmaya devam edilince bir hafta sonra yaklaşık %80'i hatırlandı. Çalışılmaya devam edilip artık sorulmayan çiftlerde bu oran %36'ydı.
+
+Bu deneylerin malzemesi kısa metinler ve kelime çiftleriydi. İspat kurmaya ya da kod yazmaya aynı ölçüde aktarıldıklarını göstermiyorlar. Çöz ve ispatla sütunlarında aynı sorunun cevabını hatırlamak zaten yetmez: aynı konudan yeni bir soru seç ve başlıkları karıştır. Sınavda hangi yöntemin gerektiğini sana kimse söylemeyecek. Derlemenin anlattığı bir matematik deneyinde problem türlerini karışık çalışanlar (interleaved practice) alıştırma sırasında daha çok hata yaptı, gecikmeli testte ise öne geçti.
 
 ## Kalan borçların provası
 
-Seri boyunca bazı kavramları adıyla anıp açmadım ve "ileride" dedim. Üçü kısa olduğu için burada ödüyorum, kalanları soru olarak bırakıyorum.
+Önceki yazıların yarıda bıraktığı üç hesap, haritanın üç hücresini daha doldurmaya yetiyor; Şekil 1'de 2, 3 ve 4 numaralılar. Her birinde önce soruyu kâğıtta dene. Buradaki sayılar benim hesabım.
 
-**Boole sadeleştirmesinin devre karşılığı.** Boole cebiri makalesinde sadeleştirmenin kapı sayısını düşürdüğünü küçük bir örnekte saymış, organizasyon makalesinde de birleşimsel devrelerin Boole ifadeleri olduğunu söylemiştim; ama sadeleştirmenin gecikmeye, yani devrenin derinliğine ne yaptığını hiç saymamıştım. İşte o hesap. `(A ∧ B) ∨ (A ∧ C)` ifadesini iki girişli kapılarla kurarsan iki VE kapısı ve bir VEYA kapısı gerekir; dağılma kuralıyla `A ∧ (B ∨ C)` yazarsan bir VEYA ve bir VE yeter. Üç kapı iki kapıya indi. Asıl kazanç geniş hâlde görünüyor: `(A ∧ B1) ∨ (A ∧ B2) ∨ … ∨ (A ∧ Bn)` ifadesi n tane VE kapısı artı n − 1 kapılık bir VEYA ağacı, yani **2n − 1 kapı** ister; sadeleştirilmiş hâli `A ∧ (B1 ∨ … ∨ Bn)` ise n − 1 kapılık aynı VEYA ağacı artı tek bir VE kapısı, yani **n kapı**. n = 8 için 15 kapı 8 kapıya iner ve derinlik ikisinde de dört seviyedir — kapı sayısı neredeyse yarıya inerken gecikme değişmez. Bu kapı sayıları benim kendi hesabımdır.
+**Dijital tasarım × çöz: sadeleştirince kaç kapı, kaç seviye kalır?** Çarpma VE, toplama VEYA olsun; kapılar iki girişli. `a·b1 + a·b2 + … + a·bn` ifadesi n tane VE kapısı ile n − 1 VEYA kapısı, yani **2n − 1 kapı** ister. Ortak `a` dışarı alınınca `a·(b1 + … + bn)` kalır: n − 1 VEYA ve tek bir VE, yani **n kapı**. n = 8 için 15 kapı 8'e iner.
 
-**d-yollu heap ve dallanma çarpanı takası.** Öncelik kuyruğu makalesinde "ikili olmak zorunda değil" demiş, örneğini bırakmıştım. Her düğümün d çocuğu olsun. Yükseklik `log_d n`'e iner, yani ekleme ve anahtar düşürme ucuzlar, çünkü ikisi de yukarı doğru tek bir yol izler ve seviye başına tek karşılaştırma yapar. Ama en küçüğü çıkarma pahalılaşır: aşağı süzülürken her seviyede **d çocuğun en küçüğünü bulmak** için d − 1 karşılaştırma gerekir, toplam `(d − 1) · log_d n`. (Bu sayıma, en küçük çocuğu süzülen anahtarla kıyaslayan seviye başına bir karşılaştırmayı katmıyorum; o terim `log_d n` kadardır ve takasın yönünü değiştirmez.) Bir milyon elemanla sayalım: d = 2'de yükseklik 19, aşağı süzülme 19 karşılaştırma; d = 4'te yükseklik 10, aşağı süzülme 30; d = 16'da yükseklik 5, aşağı süzülme 75. Yukarı yönlü işlem 19'dan 5'e inerken aşağı yönlü işlem 19'dan 75'e çıktı. Bu sayılar benim hesabımdır. Karar kuralı buradan okunur: hangi işlemi kaç kez yapıyorsan onu ucuzlatan d'yi seç — Dijkstra'da anahtar düşürme sayısı kenar sayısı, çıkarma sayısı düğüm sayısı kadardır, dolayısıyla yoğun graflarda büyük d kazanır. Aynı takası dengeli arama makalesinde B-ağacında görmüştük: orada d'yi blok boyutu seçer, yükseklik düşer ve bedeli düğüm içinde yapılan iş olur — ama diskte bir blok okumak, blok içinde birkaç yüz anahtarı taramaktan çok daha pahalı olduğu için büyük d kazanır.
+Gecikmeyi kapı sayısı değil derinlik (depth), yani girişten çıkışa giden en uzun yoldaki kapı sayısı belirler. Her kapının eşit geciktiğini ve VEYA'ların dengeli bir ağaç gibi dizildiğini varsay. Sekiz terimin VEYA'sı üç seviye tutar. İlk devrede bir VE artı üç VEYA, ikincide üç VEYA artı bir VE vardır; ikisi de dört seviyedir. Kapılar yarıya yakın azaldı, gecikme aynı kaldı.
 
-**Alt problemi kısıtlama tekniği.** Dinamik programlama makalesinde alt problem kalıplarını saymış — önekler, son ekler, yardımcı bir değişkenle taşınan kısmi durum — ama doğal alt problem yetmediğinde onu kısıtlama tekniğini bir örnekle göstermemiştim. En uzun artan alt dizi problemi kanonik örnektir. Doğal alt problem "ilk i elemanın en uzun artan alt dizisi"dir ve **birleşmez**: elde tuttuğun sayı, dizinin son elemanının ne olduğunu söylemez, dolayısıyla bir sonraki elemanı ekleyip ekleyemeyeceğini bilemezsin. Alt problemi kısıtla: "**i'inci elemanla biten** en uzun artan alt dizi". Şimdi bağıntı kendiliğinden çıkıyor — `L(i) = 1 + max{L(j) : j < i ve a[j] < a[i]}` — ve cevap bütün i'ler üzerinden maksimumdur. Daha zor görünen problem daha kolay çözülüyor, çünkü taşıdığı bilgi birleşmeye yetiyor. Bu, yinelemeler makalesinde gördüğün **hipotezi güçlendirme** refleksinin ta kendisidir: doğruluk makalesinde eklemeli sıralamanın değişmezine permütasyon şartını eklerken de aynı şeyi yapmıştık.
+Bunu kural sayma. Cebirsel yapılar yazısındaki `x·y + x·y′ + x′·y` örneği tek bir VEYA'ya indiğinde yedi kapı bire düşüyordu. Derinlik de dört seviyeden (bir DEĞİL, bir VE, iki VEYA) bire iner. Ters yönde de olabilir: `a·f + a·b·e + a·b·c·d` 8 kapı ve 4 seviye ister, ortak çarpanları dışarı alınmış eşdeğeri `a·(f + b·(e + c·d))` 5 kapı ama 5 seviye. Sadeleştirdikten sonra ikisini de say.
 
-Kalan borçlar soru biçiminde. Her birinin cevabı serinin ilgili makalesinde var; burada yalnızca soruyu ve omurganın ilk cümlesini veriyorum.
+**Veri yapıları ve algoritmalar × savun: heap'te d kaç olsun?** d-yollu heap'te (d-ary heap) her düğümün d çocuğu olur. Bu sayıya dallanma çarpanı (branching factor) denir; büyüdükçe yükseklik kısalır. Ekleme ve anahtar düşürme (`azalt_anahtar`, decrease-key) yukarı sızdırır ve seviye başına bir karşılaştırma yapar. En küçüğü çıkarma (extract-min) aşağı sızdırır. Orada d çocuğun en küçüğünü bulmak d − 1, onu inen anahtarla kıyaslamak 1 karşılaştırmadır; seviye başına d eder. Bir milyon elemanda, en kötü durumda:
 
-- **İndirgemenin yönü nedir ve ters çevirirsen ne kanıtlamış olursun?** Bilinen zor problemi yeni probleme indirgersin; ters yön yalnızca yeni problemin bilinen problemden zor olmadığını gösterir — yeni problemi 3SAT'a indirgersen NP'de olduğunu göstermiş olursun, zor olduğunu değil.
-- **Güçlü bağlı bileşen nedir ve yönlü graflarda bağlılık neden ikiye ayrılır?** Karşılıklı erişilebilirlik bir denklik bağıntısıdır ve grafı parçalara ayırır; yönsüz graftaki tek bağlılık kavramı burada zayıf ve güçlü diye ikiye çatallanır.
-- **Peterson'ın algoritması neden donanım desteği olmadan çalışır ve pratikte neden kullanılmaz?** İki bayrak ve bir sıra değişkeniyle karşılıklı dışlamayı yazılımda kurar; modern işlemcilerin bellek sıralaması yeniden düzenleme yaptığı için engel komutu olmadan bozulur.
-- **Bölüt tablosu ile sayfa tablosu arasındaki fark nedir?** Bölütleme değişken boyutlu ve anlamlı bölgeler verir, dış parçalanma üretir; sayfalama sabit boyutlu bloklar verir, iç parçalanma üretir.
-- **Monte Carlo ile Las Vegas algoritması arasındaki fark nedir?** Las Vegas'ta süre, Monte Carlo'da cevap rastgele değişkendir.
-- **Güven aralığındaki yüzde 95 neyin olasılığıdır?** Rastgele olan aralıktır, parametre değil; yöntemin uzun vadeli kapsama oranıdır.
-- **Üç C hangileridir ve hangisi işletim sisteminin sayfa önbelleğinde yoktur?** Zorunlu, kapasite ve çakışma ıskası; çakışma ıskası eşleme kısıtından doğar ve tam çağrışımlı bir önbellekte bulunmaz.
-- **"REPEATABLE READ" adı neden yanıltıcıdır?** Standart bu düzeyde hayalet olgusunu yasaklamaz, dolayısıyla okumalar gerçekte yinelenebilir değildir.
-- **Gerçek zamanlı bir sistemde öncelik tersine dönmesi neden sadece bir yavaşlama değildir?** Orada son teslim zamanı bir doğruluk şartıdır; kaçırılan süre yanlış cevaptır.
+| d | Yükseklik | Yukarı sızdırma | Aşağı sızdırma |
+|---|---|---|---|
+| 2 | 19 | 19 | 2 × 19 = 38 |
+| 4 | 10 | 10 | 4 × 10 = 40 |
+| 8 | 7 | 7 | 8 × 7 = 56 |
+| 16 | 5 | 5 | 16 × 5 = 80 |
 
-Bu listeden kaç tanesine tek cümlelik bir devam getirebiliyorsan, haritandaki "dayan" satırı o kadar doludur.
+2'den 4'e geçince yukarı giden işlemler yarıya yakın ucuzlar, çıkarma neredeyse aynı kalır: seviye başına iş iki katına çıkarken yükseklik yarıya iner. d daha da büyüyünce yükseklik bu kadar hızlı kısalmaz ve bedel görünür; 16'da çıkarma iki katını aşar. Demek ki d'yi, hangi işlemi kaç kez yaptığın belirler. Eklemenin payını abartma: rastgele sırada gelen anahtarlarla ikili heap'te denediğimde ekleme ortalama 2,3 karşılaştırmada bitti. Büyük d asıl anahtarların sık düşürüldüğü işte kazandırır.
+
+B-ağacında da çocuk sayısı büyüyünce yükseklik düşer, ama kazanç başka yerden gelir. Düğümün içi sıralı olduğu için ikili aramayla yapılan karşılaştırma sayısı pek değişmez; azalan, diskten okunan blok sayısıdır.
+
+**Veri yapıları ve algoritmalar × çöz: en uzun artan alt dizi (longest increasing subsequence).** 3, 1, 4, 1, 5, 9, 2, 6 dizisinden, sırayı bozmadan eleman atarak elde edebileceğin en uzun artan dizi kaç elemanlıdır? Dinamik programlamada (dynamic programming) akla ilk gelen alt problem "ilk i elemanın cevabı"dır ve yetmez. 1, 5, 2 ile 1, 5, 4 dizilerinin ikisinde de cevap 2'dir. Sona 3 gelince ilki 3'e çıkar (1, 2, 3), ikincisi 2'de kalır. Elde tuttuğun sayı, dizinin hangi elemanla bittiğini söylemediği için sonraki adımı hesaplayamazsın.
+
+Alt problemi kısıtla: `L(i)`, **i'inci elemanla biten** en uzun artan alt dizinin uzunluğu olsun. Böyle bir dizide i'den hemen önceki eleman, solda duran ve `a[i]`'den küçük bir `a[j]`'dir. O hâlde `L(i)`, bu koşulu sağlayan j'ler içindeki en büyük `L(j)`'nin bir fazlasıdır; böyle bir j yoksa 1'dir. Örnekte L değerleri 1, 1, 2, 1, 3, 4, 2, 4 çıkar. Cevap en büyükleri, yani 4'tür (3, 4, 5, 9). Her eleman için solundakilerin hepsine baktığından n(n − 1)/2 karşılaştırma, yani Θ(n²) iş yaparsın.
+
+Daha dar görünen soru daha çok bilgi taşıyor: L değerlerinin hepsini bilirsen "ilk i eleman" sorusunu en büyüğü alarak cevaplarsın, tersini yapamazsın. Yinelemeler yazısındaki **hipotezi güçlendirme** (strengthening the hypothesis) de aynı hamleydi: adım yürümüyorsa iddiaya, adımın ihtiyaç duyduğu bilgiyi eklersin.
+
+Anlat ve savun sütunları için beş soru daha. Cevaplar hemen altta, bu yüzden beşini de yazmadan aşağı inme.
+
+1. Güçlü bağlı bileşen (strongly connected component) nedir ve yönlü graflarda bağlılık neden ikiye ayrılır?
+2. Peterson'ın algoritması neden donanım desteği olmadan çalışır ve pratikte neden kullanılmaz?
+3. Bölüt tablosu (segment table) ile sayfa tablosu (page table) arasındaki fark nedir?
+4. %95 güven aralığındaki (confidence interval) %95 neyin oranıdır?
+5. İndirgemenin (reduction) yönü nedir ve ters çevirirsen ne kanıtlamış olursun?
+
+Kısa cevaplar:
+
+1. İki düğüm birbirine gidebiliyorsa aynı güçlü bağlı bileşendedir. a → b, b → a ve b → c okları varsa bileşenler {a, b} ve {c}'dir, çünkü c'den dönüş yoktur. Yönleri yok sayarsan üçü tek parçadır; bu daha gevşek koşula zayıf bağlılık (weak connectivity) denir.
+2. Herkes önce bayrağını kaldırır, sonra sırayı ötekine verir; ötekinin bayrağı kalkık ve sıra ondaysa bekler. Sıra tek bir değer tuttuğu için ikisi birden giremez. Modern işlemcide ise bayrağın öteki tarafa görünmeden onun eski bayrağını okuyabilirsin ve ikiniz de girersiniz. Bunu önlemek ayrı bir engel komutu (memory barrier) ister. Çözüm ayrıca iki iş parçacığıyla sınırlıdır.
+3. Bölüt tablosunun satırı, parçanın nerede başladığını ve ne kadar uzun olduğunu tutar, çünkü parçaların boyu farklıdır. Sayfa tablosunun satırında uzunluk yoktur, çerçeve numarası ile geçerlilik ve koruma bitleri vardır, çünkü bütün sayfalar aynı boydadır. Farklı boylar dış parçalanma (external fragmentation), sabit boy iç parçalanma (internal fragmentation) üretir.
+4. Yöntemin. Örneklemeyi defalarca yineleyip her seferinde bir aralık hesaplasan aralıkların yaklaşık %95'i gerçek değeri içerir. Rastgele olan aralıktır, gerçek değer değil.
+5. Bilinen zor problemi yeni probleme indirgersin. Yeni problemi 3SAT'a indirgersen NP'de olduğunu göstermiş olursun, zor olduğunu değil. NP-tamlık, sınav sayfasının bağladığı izlencelerde geçmiyor; vaktin azsa bu soruyu atla.
 
 ## Kalan zamanı bölmek
 
-Aralık uzunluğu için elimizde ölçülmüş bir sayı var. Cepeda ve arkadaşlarının 2008 tarihli çalışmasında binden fazla katılımcı bir bilgi kümesini öğrendi, değişken bir ara sonra tekrar gördü ve bir yıla varan gecikmelerle sınandı. Bulgu şu: ara arttıkça başarı önce yükseliyor, sonra düşüyor; yani bir **en iyi ara** var ve bu ara hedef aralığa bağlı.
+Bir konuya kaç gün sonra döneceğin için ölçülmüş bir dayanak var. Cepeda ve arkadaşlarının 2008 tarihli çalışmasında binden fazla katılımcı az bilinen olguları, her birini bir kez doğru cevaplayana kadar öğrendi. Değişen bir aranın (interstudy gap) ardından ikinci kez çalıştı, bir yıla varan bir bekleyişin (retention interval) sonunda sınandı. Ara uzadıkça hatırlama önce yükseldi, sonra düştü; yani bir **en iyi ara** var ve yeri bekleyişin uzunluğuna bağlı.
 
-| Hedef aralık | Ölçülen en iyi ara | Ara değerli tahmin | Aralığın oranı |
+| İkinci çalışmadan sınava | Ölçülen en iyi ara | Eğriden kestirilen ara | Bekleyişe oranı |
 |---|---|---|---|
 | 7 gün | 1 gün | 3 gün | %43 |
 | 35 gün | 11 gün | 8 gün | %23 |
 | 70 gün | 21 gün | 12 gün | %17 |
 | 350 gün | 21 gün | 27 gün | %8 |
 
-Tablo kaynağın sayılarını taşıyor. Yedi, 35, 70 ve 350 günlük hedef aralıklar için çalışmada sınanan aralar arasında en iyi sonucu sırasıyla 1, 11, 21 ve 21 gün verdi; verilere eğri uydurularak elde edilen daha hassas tahminler ise yaklaşık 3, 8, 12 ve 27 gün, yani hedef aralığın yüzde 43'ü, 23'ü, 17'si ve 8'i. Buradaki asıl bulgu oranın **sabit olmaması**: hedef uzadıkça en iyi ara mutlak olarak büyür ama oran olarak küçülür. Etkinin büyüklüğü de küçük değil; hiç ara vermemeye kıyasla hatırlama sırasıyla yüzde 10, 59, 111 ve 77 arttı.
+Bekleyiş uzadıkça en iyi ara gün olarak büyüyor, oran olarak küçülüyor. Fark da küçük değil: 70 günlük bekleyişte iki çalışmayı ara vermeden yapanlar yaklaşık %29, en iyi arayı verenler yaklaşık %61 hatırladı (değerleri makaledeki grafikten okudum). Kararsız kalırsan uzun tarafı seç; kaynağa göre fazla uzun aranın bedeli, fazla kısa olanınkinden çok daha küçük.
 
-Mülakatın otuz beş gün sonraysa tablodan okunacak satır ikincisidir: ilk okumadan yaklaşık **sekiz gün sonra** geri çağır. Şekil 2'deki takvim bunu uyguluyor; içi boş dairelerle gösterilen yirminci ve otuzuncu gün turları benim genişletmemdir, kaynakta iki çalışma olayı var.
+Tablonun ilk sütunu bugünden değil, ikinci çalışmadan sayar. Sınavın 35 gün sonraysa ve 35 satırına bakıp sekiz gün beklersen geriye 27 gün kalır; o satır artık senin durumunu anlatmaz. Ara ile bekleyişin toplamı 35 etmeli. Günleri, cevabı ilk kez tam yazdığın günden say; kaynakta da ara, ilk doğru cevaptan sonra başlıyordu. Satırların arasını doğruyla doldurunca yaklaşık 7 gün ara ve 28 gün bekleyiş buluyorum. Aynı hesapla ilk dönüş, sınava 14 gün varsa 4., 21 gün varsa 5., 28 gün varsa 6. güne düşüyor.
 
-![Mülakat otuz beş gün sonraysa başlıklı yatay bir zaman çizgisi. Çizgi üzerinde beş işaret duruyor: sıfırıncı günde ilk okuma, sekizinci günde ilk geri çağırma, yirminci günde ikinci tur, otuzuncu günde üçüncü tur ve otuz beşinci günde mülakat günü. Sıfır, sekiz ve otuz beşinci gün işaretleri dolu daire, yirmi ve otuzuncu gün işaretleri içi boş dairedir. Altta iki not var: sekizinci gün, otuz beş günlük hedef için kaynağın ara değerli tahminidir; içi boş dairelerle gösterilen yirminci ve otuzuncu gün turları kendi genişletmemdir](assets/aralikli-tekrar-takvimi.svg "Şekil 2 — Otuz beş günlük bir aralıklı tekrar takvimi")
+Kaynak, konuya bir kez dönüp sonra hiç bakmayanları ölçtü. Sen birkaç kez dönebilirsin. O yüzden bu günü ilk dönüş için kullan: eksiğini düzeltecek vaktin kalır. Son dönüşü sınava yakın tut. Şekil 2'deki aralıklı tekrar (spaced repetition) takvimi, sınavdan bir hafta önceye üç saatlik bir deneme, ilk dönüş ile denemenin ortasına bir tur koyuyor. 7. gün kaynağın sayılarından hesaplandı; içi boş iki durak benim seçimim. Sınava on dört gün varsa ilk dönüş 4., deneme 7. güne gelir ve araya tur girmez.
 
-Bu önerinin iki sınırı var. O çalışmadaki malzeme kısa olgulardı, bir işletim sistemi mekanizması değil; oran bir çıpadır, bir yasa değil. Ayrıca kaynaktaki tekrar oturumu zaten geri bildirimli bir geri çağırmadır — her olgu iki kez soru olarak sorulmuş, cevabın ardından doğrusu gösterilmiştir — ama kaynak bu oturumu yeniden okumayla karşılaştırmaz; o karşılaştırmayı ilk bölümdeki bulgu yapıyor ve aranın içini geri çağırmayla doldurmanın tekrar okumakla doldurmaktan iyi olduğunu söylüyor. İkisini birleştiren öneri şu: aralığı kaynaktan al, aranın içini hatırlama testiyle doldur.
+![Sınav 35 gün sonraysa başlıklı yatay zaman çizgisi. Beş durak var: 0. gün ilk kez tam yazdın, 7. gün ilk dönüş, 18. gün ikinci tur, 28. gün üç saatlik deneme, 35. gün sınav. 0, 7 ve 35 dolu daire, 18 ve 28 içi boş daire. Alttaki notlar 7. günün hesaptan geldiğini (7 gün ara, 28 gün bekleyiş), içi boş durakların yazarın seçimi olduğunu söylüyor](assets/aralikli-tekrar-takvimi.svg "Şekil 2 — Otuz beş günlük bir aralıklı tekrar takvimi")
 
-Pratikte turun ne anlama geldiğini de tanımlayalım, yoksa "tekrar ettim" dersin ve metni bir kez daha okumuş olursun. Bir tur şudur: haritayı aç, takıldım ya da hiç deneyemedim işaretli hücreleri gez, her biri için soruyu metne bakmadan yüksek sesle cevapla, sonra metindeki omurgayla karşılaştır ve işareti güncelle. Tur, cevap üretmediysen tur değildir.
+O çalışmadaki malzeme kısa olgulardı; bir işletim sistemi mekanizmasında en iyi ara başka çıkabilir.
 
-> **Sesli anlat:** Son turda ne yapacağını şimdi söyle. Hangi hücreleri gezeceksin, her birine kaç dakika ayıracaksın ve neyi bilerek dışarıda bırakacaksın?
->
-> İyi bir cevabın omurgası: "Haritamdaki boş hücreleri gezerim, her birine üç dakika veririm ve cevabı yüksek sesle üretirim. Temiz sütunlara dokunmam, çünkü onları yeniden okumak bana yalnızca tanıdıklık kazandırır. Son iki günü yeni konuya ayırmam; son iki gün yalnızca daha önce ürettiğim cevapların kısa geri çağırmasıdır."
+Ara boyunca konuya dokunma. Dönünce de okuyarak başlama: önce kâğıda yaz, sonra karşılaştır, sonra işareti güncelle. Kaynaktaki ikinci çalışma da böyleydi; her olgu önce soruluyor, ardından doğrusu gösteriliyordu. Tur, cevap üretmediysen tur değildir.
 
-## Mülakat günü
+Son hafta için planım şöyle. Bunu bir deney söylemiyor, yukarıdakilerden ben çıkardım:
 
-Teknik hazırlık burada bitiyor. Geriye pratik birkaç şey kalıyor ve hiçbiri sürpriz değil.
+- **7 gün kala:** on iki soruluk bir deneme hazırla; üçü programlamaya girişten, üçü mühendislik matematiğinden, altısı ileri konulardan. Bölüm örnek soru yayımlamıyor. İzlencelerden kurayla konu çek, soruları ders kitaplarının alıştırmalarından al. Kapalı kaynakla, üç saatte altısını çöz ve haritayı güncelle.
+- **6–3 gün kala:** her gün iki zayıf hücre ve başlıkları karıştırılmış üç soru.
+- **2 gün kala:** yarım deneme; üç soru, 75 dakika.
+- **Son gün:** yeni konu açma. Onu yoklayacak vaktin kalmaz, yazıp yazamadığını bilmeden sınava girersin. "Tam yazdım" işaretli hücrelerden beşini kâğıda bir kez daha yaz.
 
-Son gün yeni konu açma. Yeni bir kavram, hazırlanmış cevaplarının arasına yerleşmemiş bir parça olarak durur ve ilk takip sorusunda seni yavaşlatır. Onun yerine haritanın temiz hücrelerinden beş tanesini yüksek sesle söyle; amaç öğrenmek değil, sesini ve ritmini açmak.
+## Sınav günü
 
-Görüşme İngilizce yürüyecek. Serideki her makalenin sonundaki İngilizce karşılıklar listeleri tam olarak bunun içindi; son turda o listeleri tek tek geçmek, bir konuyu tekrar okumaktan daha çok işine yarar.
+Önünde on iki soru ve üç saat var; altısını çözeceksin. İlk on dakikayı okumaya ver. Zorunlu üç sorunun seçimi yok; öteki dokuzun hepsini oku ve tanımı ile ilk adımını hemen yazabildiğin üçünü işaretle. Yalnız tanıdık gelen soru burada da seni yanıltır.
 
-Soru gelince hemen başlama. İki saniye dur, soruyu kendi cümlelerinle tekrar et ve gerekiyorsa daralt: "n derken düğüm sayısını mı kastediyorsunuz?" Bu iki saniye bir tereddüt gibi görünmez; kapsamı sabitleyen bir hamle gibi görünür ve yanlış soruyu cevaplama riskini sıfırlar.
+Son yirmi dakikayı denetlemeye ayır. Geriye 180 − 10 − 20 = 150 dakika, soru başına 25 dakika kalır. Eşit bölüyorum, çünkü puan dağılımı yayımlanmadı; kâğıtta puanlar yazıyorsa süreyi ona göre böl. Yirmi beş dakika dolunca kaldığın yeri işaretle ve sıradaki soruya geç.
 
-Takıldığında sessiz kalma, düşünceni sesli yürüt. Karşındaki senin cevabını olduğu kadar muhakemeni de dinliyor; sessizlik ona hiçbir bilgi vermez. Ve bilmediğin yere geldiğinde geçen makaledeki üçlüyü kullan: sınırı adlandır, komşu bildiğini ver, nasıl bakacağını söyle.
+Soru belirsizse varsayımını yaz: "n düğüm, m kenar sayısı olsun." Okuyan, hangi soruyu cevapladığını böylece görür.
 
-Sonunda soru sorma sırası sana gelebilir. Bu bir nezaket dakikası değil; araştırma yönü konuşmasının devamıdır. Bölümün gerçekten çalıştığı bir konu hakkında somut bir soru, hazırlandığının en ucuz kanıtıdır.
+Takıldığın yerde kâğıdı boş bırakma. Vardığın son adımı, neyin eksik kaldığını ve onu bulsan nasıl bitireceğini yaz. Kısmi puan verilip verilmediği yayımlanmadı, ama okuyan neyi bildiğini ancak yazdığından anlayabilir.
 
-## Dürüst kapanış
-
-Bu serinin borçları vardı ve onları saymadan bitirmek yanlış olur.
-
-Seri yazılırken iki birincil kaynağa ulaşamamıştım: kilitlenmenin dört koşulunu ilk derleyen 1971 tarihli makale ve ACID kısaltmasının kaynağı sayılan 1983 tarihli derleme. İkisi de sonradan okundu ve ilgili makalelerin kaynakçasına birinci elden eklendi; ortaya çıkan tek anlamlı fark bir addır — özgün 1971 metni ikinci koşula *hold-and-wait* değil *wait for* der. Birkaç ders kitabına yalnızca bölüm düzeyinde atıf yaptım; alt bölüm başlıkları sonradan yayıncının kendi içindekiler belgelerinden doğrulandı, ama o kitapların gövdesi okunmadığı için atıf düzeyi bilinçli olarak olduğu gibi bırakıldı. Bazı konuları — Cook-Levin teoreminin ispatı, biçimsel diller, gerçek zamanlı çizelgeleme — bilinçli olarak kapsam dışı bıraktım; bunlar unutulmuş değil, seçilmemiş konulardır.
-
-Ve en baştaki uyarıyı son kez tekrar edeyim: bu seri bir garanti değildir ve bir soru listesi hiç değildir. Üniversite mülakat için bir müfredat ilan etmiyor; kapsam, resmî mülakat tanımından ve Scientific Preparation derslerinden çıkarılmış bir tasarım kararıdır. Resmî süreç bilgisi değişebilir — mülakatın süresi, biçimi, hazırlık dersleri — bu yüzden karar vermeden önce bölümün güncel sayfalarını kendin kontrol et.
-
-Geriye kalan şey ilk makalede söylediğimin aynısı: unuttuğun temelleri, savunabileceğin biçimde yeniden kurmak. Kırk bir makale bunun malzemesini verdi; savunmayı sen yapacaksın.
+Programın dili İngilizce, sınavın dili ise yayımlanmadı. Terimleri iki dilde de yazabilecek kadar bil: Türkçesini gör, İngilizcesini ve bir cümlelik tanımını yaz, sonra karşılaştır. Listeyi gözle geçmek de yeniden okumaktır.
 
 ## Mülakatta nasıl görünür
 
-Bu makalenin kendisi bir mülakat sorusu değil, ama içindeki üç borç fazlasıyla sorulabilir. d-yollu heap sorusunun takip zinciri şöyle ilerler: "Heap'in dallanma çarpanını artırırsan ne olur?" → "Hangi işlem ucuzlar, hangisi pahalılaşır?" → "O hâlde d'yi neye göre seçersin?" Üçüncü halkanın cevabı işlem karışımıdır ve aynı cevap B-ağacında blok boyutu olarak geri döner.
+d-yollu heap, bir takası anlatmayı ve onunla karar vermeyi tek soruda isteyebilir. Böyle bir soru kâğıtta üç şık, doktora sözlüsünde art arda üç soru olarak gelebilir.
 
-Beş tipik hata var. **Kendini tanıdıklıkla ölçmek** — bir hafta sonraki testte yüzde 40 alan grup en yüksek güveni veren gruptu. **Tekrar okumayı tekrar sanmak** — cevap üretmeyen bir tur, tur değildir. **Sadeleştirmeyi estetik bir kural sanmak** — ölçüsü kapı sayısı ve gecikmedir; buradaki örnekte kapı sayısı neredeyse yarıya inerken derinlik aynı kalır. **Dallanma çarpanını tek yönlü bir kazanç sanmak** — yükseklik düşerken seviye başına iş artar ve ikisi ters yönde hareket eder. **Son gün yeni konu açmak** — yerleşmemiş kavram, yerleşmiş cevapları da yavaşlatır.
+> Heap'in her düğümü d çocuklu olsun. (a) n elemanda yükseklik yaklaşık kaçtır? (b) Ekleme ve en küçüğü çıkarma en kötü durumda kaç karşılaştırma yapar? (c) Bir milyon elemanlı bir kuyrukta her çıkarma başına on anahtar düşürme yapıyorsan hangi d'yi seçersin?
 
-İngilizce karşılıklar hazır olmalıdır — ilk beşi çalışma yöntemiyle, kalanı burada ödenen üç borçla ilgilidir: *retrieval practice*, *spaced repetition*, *interstudy gap*, *retention interval*, *fluency illusion*, *d-ary heap*, *branching factor*, *sift-up*, *sift-down*, *decrease-key*, *extract-min*, *Boolean simplification*, *combinational circuit*, *gate count*, *longest increasing subsequence*, *optimal substructure*, *strengthening the hypothesis*.
+İlk iki şık yukarıda duruyor: yükseklik h yaklaşık log_d n, ekleme en çok h, çıkarma en çok d·h karşılaştırma. Üçüncü şıkta takası söylemek yetmez, toplamı yazman gerekir. Bir çıkarma d·h, on düşürme 10·h tutar; toplam h·(d + 10).
 
-### Sırada ne var
+| d | h | h·(d + 10) |
+|---|---|---|
+| 2 | 19 | 228 |
+| 4 | 10 | 140 |
+| 10 | 6 | 120 |
+| 16 | 5 | 130 |
+| 1.000 | 2 | 2.020 |
 
-Sıradaki makale yok; seri burada bitiyor. Sıradaki şey bir metin değil, bir tur: haritayı aç, boş hücreleri işaretle, en boş olanından başla ve cevabı yüksek sesle üret. Bu seride her makalede, toplam yetmiş sekiz kutuda, "bunu nasıl anlatırsın?" diye sordum. Bundan sonraki seferleri sen soracaksın.
+En ucuzu d = 10. d küçükken toplamı on düşürme, büyükken çıkarma belirliyor; ikisi d = 10'da eşitleniyor. Eşitlendikleri yer her oranda en ucuz çıkmaz. Çıkarma başına yüz düşürmede bu yer d = 100'dür ve toplam 3 × 200 = 600 tutar; d'yi 32'ye indirince yükseklik yalnız 3'ten 4'e çıkar, toplam 4 × 132 = 528'e düşer. Eşitlenme noktasını başlangıç say, toplamı birkaç başka d için de yaz. "d büyüdükçe heap hızlanır" cümlesi yalnız yukarı giden işlemler için doğrudur.
+
+Dijkstra'da bu oran en çok düğüm başına düşen kenar sayısıdır, çünkü her düğüm bir kez çıkar ve bir kenar en çok bir anahtar düşürür. Kenarların çoğu hiçbir anahtarı düşürmeyebilir; o zaman daha küçük bir d yeter. Graf çok yoğunsa büyük d, ikili heap'in açığını kapatır: 10.000 düğümlü tam grafta en kötü durum d = 2'de yaklaşık 6,5 × 10⁸, d = 100'de yaklaşık 1,0 × 10⁸ karşılaştırmadır. Graf algoritmaları yazısındaki sırasız dizi de orada |V|² = 10⁸ adım atar; aynı garantiyi heap kurmadan alırsın.
+
+## Dürüst kapanış
+
+Bu seri, çözeceğin altı sorunun en çok üçüne hazırlıyor. Bölüm, sınavın konu başlıklarını ve bağlı ders izlencelerini yayımlıyor; örnek soruyu, başlık başına soru sayısını, puan dağılımını ve sınavın dilini yayımlamıyor. Seri bu liste çıkmadan planlandı. İzlencelerle karşılaştırınca açıkta kalan başlıca konular şunlar; seride ne bulunduğunu ilk yazıdaki tablo gösteriyor.
+
+- **Bilgisayar ve programlamaya giriş (zorunlu):** tamamı. [CMPE150 izlencesindeki](https://registration.bogazici.edu.tr/ais/course/9487) koşul, döngü ve fonksiyon haftalarıyla başla; liste, sözlük, dosya, sınıf ve istisna onları izliyor. İzlence Python kullanıyor.
+- **Lineer cebir:** tamamı. [MATH201](https://registration.bogazici.edu.tr/ais/course/780) Gauss elemeden determinanta ve özdeğerlere gidiyor.
+- **Olasılık ve istatistik:** sürekli dağılımlarla hesap, hipotez testi, regresyon ([izlence](https://registration.bogazici.edu.tr/ais/course/9597)).
+- **Dijital tasarım:** Boolean cebirinden sonrası; Karnaugh haritası, çoklayıcı, flip-flop, durum makineleri, zamanlama ([izlence](https://registration.bogazici.edu.tr/ais/course/7554)).
+- **Ayrık hesaplama yapıları:** sayılar kuramı ve kriptoloji ([izlence](https://registration.bogazici.edu.tr/ais/course/1172)).
+- **Veri yapıları ve algoritmalar:** ağ akışları ([izlence](https://registration.bogazici.edu.tr/ais/course/1336)).
+
+Sınavın biçimi seri yazıldıktan sonra, 15 Aralık 2026'da değişti; o güne kadar yüksek lisans adayları yüz yüze görüşmeye giriyordu. Yeniden değişebilir. Konu listesini, tarihi ve hazırlık derslerini başvurmadan önce bölümün sayfasından kontrol et.
+
+Haritaya zorunlu satırdan başla: programlama izlencesinden kurayla bir hafta çek, o haftadan bir soru bul ve cevabını kâğıda yaz.
 
 ## Kaynakça
 
-- Roediger, H. L. & Karpicke, J. D. *Test-Enhanced Learning: Taking Memory Tests Improves Long-Term Retention*, Psychological Science, cilt 17, sayı 3, 2006, s. 249–255 — birinci deneyde beş dakika sonra tekrar okumanın test etmeyi geçmesi (yüzde 81'e 75), iki gün sonra sıranın tersine dönmesi (yüzde 68'e 54) ve bir hafta sonra farkın sürmesi (yüzde 56'ya 42); ikinci deneyde metni ortalama 14,2 kez okuyan grubun bir hafta sonra yüzde 40, 3,4 kez okuyup üç kez test edilen grubun yüzde 61 hatırlaması; orantılı unutma ölçüsünde sadece çalışan grubun yüzde 52, tek testli grubun yüzde 28 ve üç testli grubun yüzde 14 kaybetmesi; birinci fazın sonundaki ankette **sadece çalışan grubun bir hafta sonra daha iyi hatırlayacağına dair en yüksek güveni vermesi**. Bu makaledeki bütün yüzdeler doğrudan bu kaynaktan alınmıştır. [Bağlantı](https://doi.org/10.1111/j.1467-9280.2006.01693.x)
-- Cepeda, N. J., Vul, E., Rohrer, D., Wixted, J. T. & Pashler, H. *Spacing Effects in Learning: A Temporal Ridgeline of Optimal Retention*, Psychological Science, cilt 19, sayı 11, 2008, s. 1095–1102 — binden fazla katılımcıyla, 3,5 aya varan çalışma araları ve bir yıla varan sınama gecikmeleri; her gecikme için başarının önce artıp sonra azalması, yani bir en iyi aranın var olması; 7, 35, 70 ve 350 günlük hedef aralıklar için çalışmada sınananlar arasında en iyi araların sırasıyla 1, 11, 21 ve 21 gün çıkması ve kübik eğri uydurmayla elde edilen tahminlerin yaklaşık 3, 8, 12 ve 27 gün, yani hedef aralığın yüzde 43, 23, 17 ve 8'i olması; hiç ara vermemeye kıyasla hatırlamadaki artışın sırasıyla yüzde 10, 59, 111 ve 77 olması; en iyi aranın hedef aralık büyüdükçe mutlak olarak büyüyüp oran olarak küçülmesi. Otuz beş günlük takvimin sekizinci günü bu tablodan gelir; yirminci ve otuzuncu gün turları bu kaynakta yoktur ve benim genişletmemdir. [Bağlantı](https://doi.org/10.1111/j.1467-9280.2008.02209.x)
-- Dunlosky, J., Rawson, K. A., Marsh, E. J., Nathan, M. J. & Willingham, D. T. *Improving Students' Learning With Effective Learning Techniques: Promising Directions From Cognitive and Educational Psychology*, Psychological Science in the Public Interest, cilt 14, sayı 1, 2013, s. 4–58 — on çalışma tekniğinin değerlendirilmesi; pratik test etme ve aralıklı çalışmanın yüksek fayda, yeniden okuma ile vurgulamanın düşük fayda kategorisine konması. Serinin ilk makalesinde de bu kaynağa dayanılmıştı. [Bağlantı](https://journals.sagepub.com/doi/10.1177/1529100612453266)
-- Boğaziçi Üniversitesi Bilgisayar Mühendisliği Bölümü. *M.Sc. in Computer Engineering* — bilimsel mülakatın resmî tanımı ve Scientific Preparation üçlüsü: CmpE220 Discrete Computational Structures, CmpE250 Data Structures, CmpE322 Operating Systems; derslerin en fazla iki ardışık dönemde ve en az 2.50 ortalamayla tamamlanması. Sayfa bu makale yazılırken yeniden doğrulandı; resmî süreç bilgisi değişebilir. [Bağlantı](https://cmpe.bogazici.edu.tr/graduate/ms-program/)
+- Roediger, H. L. & Karpicke, J. D. *Test-Enhanced Learning: Taking Memory Tests Improves Long-Term Retention*, Psychological Science, cilt 17, sayı 3, 2006, s. 249–255. İkinci deney: dört dönem okuyanlar ile bir dönem okuyup üç kez hatırlayanların beş dakika (%83 ve %71) ve bir hafta (%40 ve %61) sonraki sonuçları, 14,2 ve 3,4 okuma, yedi üzerinden 4,8 ve 4,0 güven. Birinci deney: eşit süreyle beş dakika, iki gün ve bir hafta sonraki sonuçlar. "Kötü haber" bölümündeki yüzdeler bu kaynaktan. [Bağlantı](https://doi.org/10.1111/j.1467-9280.2006.01693.x)
+- Boğaziçi Üniversitesi Bilgisayar Mühendisliği Bölümü. *M.Sc. in Computer Engineering* — yazılı bilim sınavının resmî tanımı (bölümler, soru sayıları, konu başlıkları, bağlı izlenceler) ve Scientific Preparation üçlüsü: CmpE220 Discrete Computational Structures, CmpE250 Data Structures, CmpE322 Operating Systems; derslerin en fazla iki ardışık dönemde ve en az 2.50 ortalamayla tamamlanması. İzlenceler 23 Aralık 2026'da taslak durumundaydı. Doktorada yazılıyı geçenlerin sözlüye girdiği [doktora sayfasında](https://cmpe.bogazici.edu.tr/graduate/phd-program/) yazıyor. Erişim: 24 Aralık 2026. [Bağlantı](https://cmpe.bogazici.edu.tr/graduate/ms-program/)
+- Dunlosky, J., Rawson, K. A., Marsh, E. J., Nathan, M. J. & Willingham, D. T. *Improving Students' Learning With Effective Learning Techniques: Promising Directions From Cognitive and Educational Psychology*, Psychological Science in the Public Interest, cilt 14, sayı 1, 2013, s. 4–58. Denemedeki başarının ve doğru cevabı görmenin yoklamaya etkisi; problem türlerini karışık çalışma (Rohrer ve Taylor'ın 2007 deneyi). [Bağlantı](https://journals.sagepub.com/doi/10.1177/1529100612453266)
+- Karpicke, J. D. & Roediger, H. L. *The Critical Importance of Retrieval for Learning*, Science, cilt 319, sayı 5865, 2008, s. 966–968. Kelime çiftlerini sormaya devam etmenin (yaklaşık %80) ve sormayı bırakmanın (%36) bir hafta sonraki sonucu. [Bağlantı](https://doi.org/10.1126/science.1152408)
+- Cepeda, N. J., Vul, E., Rohrer, D., Wixted, J. T. & Pashler, H. *Spacing Effects in Learning: A Temporal Ridgeline of Optimal Retention*, Psychological Science, cilt 19, sayı 11, 2008, s. 1095–1102. Takvim tablosunun bütün sayıları hatırlama testinden; ara, birinci ile ikinci çalışma arasındaki, bekleyiş ikinci çalışma ile sınama arasındaki süre. 14, 21, 28 ve 35 günlük toplam süreler için verilen ilk dönüş günleri bu sayılardan yaptığım ara hesaptır. [Bağlantı](https://doi.org/10.1111/j.1467-9280.2008.02209.x)

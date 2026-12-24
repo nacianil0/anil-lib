@@ -81,7 +81,7 @@
   <text x="686" y="208" font-size="13" text-anchor="middle" fill="var(--text)">62</text>
 
   <text x="405" y="240" font-size="13" fill="var(--text-faint)">sıralamada çıktı sayısı n! ⇒ h = Ω(n log n)</text>
-  <text x="405" y="260" font-size="13" fill="var(--text-faint)">aramada çıktı n + 1 ⇒ h ≥ lg(n + 1)</text>
+  <text x="405" y="260" font-size="13" fill="var(--text-faint)">aramada n + 1 cevap ⇒ h ≥ lg(n + 1)</text>
 
-  <text x="15" y="280" font-size="13" fill="var(--text-muted)">Alt sınır modele aittir: sayma ve radix sıralamaları karşılaştırma yapmadıkları için altına iner.</text>
+  <text x="15" y="280" font-size="13" fill="var(--text-muted)">Alt sınır modele aittir: küçük aralıktaki tam sayılarda sayma sıralaması altına iner.</text>
 </svg>

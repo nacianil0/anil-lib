@@ -1,14 +1,14 @@
-<svg viewBox="0 0 720 420" xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="0 0 720 470" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <marker id="boun-a22-dep" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+    <marker id="boun-a22-dep" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto">
       <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--accent)" />
     </marker>
-    <marker id="boun-a22-skip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--cool)" />
+    <marker id="boun-a22-ince" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--text-faint)" />
     </marker>
   </defs>
 
-  <text x="20" y="16" font-size="13" fill="var(--text-muted)">Beş istek, ağırlıklı: koyu olanlar optimal çözüm (A + B + E = 22)</text>
+  <text x="20" y="16" font-size="13" fill="var(--text-muted)">Beş istek, ağırlıklı: vurgulu olanlar optimal çözüm (A + B + E = 22)</text>
 
   <line x1="60" y1="38" x2="660" y2="38" stroke="var(--border)" stroke-width="1" />
   <text x="60" y="33" font-size="13" text-anchor="middle" fill="var(--text-faint)">9</text>
@@ -46,54 +46,60 @@
   <text x="600" y="262" font-size="13" text-anchor="middle" fill="var(--text-faint)">OPT(j)</text>
   <line x1="20" y1="270" x2="700" y2="270" stroke="var(--border)" stroke-width="1" />
 
-  <text x="45" y="292" font-size="13" text-anchor="middle" fill="var(--text)">1</text>
-  <text x="100" y="292" font-size="13" text-anchor="middle" fill="var(--text)">A</text>
-  <text x="175" y="292" font-size="13" text-anchor="middle" fill="var(--text-muted)">0</text>
-  <text x="305" y="292" font-size="13" text-anchor="middle" fill="var(--text)">4 + 0 = 4</text>
-  <text x="470" y="292" font-size="13" text-anchor="middle" fill="var(--text-muted)">0</text>
-  <rect x="576" y="278" width="48" height="20" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.2" />
-  <text x="600" y="292" font-size="13" text-anchor="middle" fill="var(--text)">4</text>
+  <text x="45" y="292" font-size="13" text-anchor="middle" fill="var(--text)">0</text>
+  <text x="100" y="292" font-size="13" text-anchor="middle" fill="var(--text)">–</text>
+  <text x="175" y="292" font-size="13" text-anchor="middle" fill="var(--text-muted)">–</text>
+  <text x="305" y="292" font-size="13" text-anchor="middle" fill="var(--text)">–</text>
+  <text x="470" y="292" font-size="13" text-anchor="middle" fill="var(--text-muted)">–</text>
+  <rect x="576" y="278" width="48" height="20" fill="var(--surface-muted)" stroke="var(--border)" stroke-width="1.2" />
+  <text x="600" y="292" font-size="13" text-anchor="middle" fill="var(--text)">0</text>
 
-  <text x="45" y="316" font-size="13" text-anchor="middle" fill="var(--text)">2</text>
-  <text x="100" y="316" font-size="13" text-anchor="middle" fill="var(--text)">B</text>
-  <text x="175" y="316" font-size="13" text-anchor="middle" fill="var(--text-muted)">1</text>
-  <text x="305" y="316" font-size="13" text-anchor="middle" fill="var(--text)">8 + 4 = 12</text>
-  <text x="470" y="316" font-size="13" text-anchor="middle" fill="var(--text-muted)">4</text>
-  <rect x="576" y="302" width="48" height="20" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.2" />
-  <text x="600" y="316" font-size="13" text-anchor="middle" fill="var(--text)">12</text>
+  <text x="45" y="317" font-size="13" text-anchor="middle" fill="var(--text)">1</text>
+  <text x="100" y="317" font-size="13" text-anchor="middle" fill="var(--text)">A</text>
+  <text x="175" y="317" font-size="13" text-anchor="middle" fill="var(--text-muted)">0</text>
+  <text x="305" y="317" font-size="13" text-anchor="middle" fill="var(--text)">4 + 0 = 4</text>
+  <text x="470" y="317" font-size="13" text-anchor="middle" fill="var(--text-muted)">0</text>
+  <rect x="576" y="303" width="48" height="20" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.2" />
+  <text x="600" y="317" font-size="13" text-anchor="middle" fill="var(--text)">4</text>
 
-  <text x="45" y="340" font-size="13" text-anchor="middle" fill="var(--text)">3</text>
-  <text x="100" y="340" font-size="13" text-anchor="middle" fill="var(--text)">C</text>
-  <text x="175" y="340" font-size="13" text-anchor="middle" fill="var(--text-muted)">1</text>
-  <text x="305" y="340" font-size="13" text-anchor="middle" fill="var(--text)">11 + 4 = 15</text>
-  <text x="470" y="340" font-size="13" text-anchor="middle" fill="var(--text-muted)">12</text>
-  <rect x="576" y="326" width="48" height="20" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.2" />
-  <text x="600" y="340" font-size="13" text-anchor="middle" fill="var(--text)">15</text>
+  <text x="45" y="342" font-size="13" text-anchor="middle" fill="var(--text)">2</text>
+  <text x="100" y="342" font-size="13" text-anchor="middle" fill="var(--text)">B</text>
+  <text x="175" y="342" font-size="13" text-anchor="middle" fill="var(--text-muted)">A</text>
+  <text x="305" y="342" font-size="13" text-anchor="middle" fill="var(--text)">8 + 4 = 12</text>
+  <text x="470" y="342" font-size="13" text-anchor="middle" fill="var(--text-muted)">4</text>
+  <rect x="576" y="328" width="48" height="20" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.2" />
+  <text x="600" y="342" font-size="13" text-anchor="middle" fill="var(--text)">12</text>
 
-  <text x="45" y="364" font-size="13" text-anchor="middle" fill="var(--text)">4</text>
-  <text x="100" y="364" font-size="13" text-anchor="middle" fill="var(--text)">D</text>
-  <text x="175" y="364" font-size="13" text-anchor="middle" fill="var(--text-muted)">2</text>
-  <text x="305" y="364" font-size="13" text-anchor="middle" fill="var(--text)">5 + 12 = 17</text>
-  <text x="470" y="364" font-size="13" text-anchor="middle" fill="var(--text-muted)">15</text>
-  <rect x="576" y="350" width="48" height="20" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.2" />
-  <text x="600" y="364" font-size="13" text-anchor="middle" fill="var(--text)">17</text>
+  <text x="45" y="367" font-size="13" text-anchor="middle" fill="var(--text)">3</text>
+  <text x="100" y="367" font-size="13" text-anchor="middle" fill="var(--text)">C</text>
+  <text x="175" y="367" font-size="13" text-anchor="middle" fill="var(--text-muted)">A</text>
+  <text x="305" y="367" font-size="13" text-anchor="middle" fill="var(--text)">11 + 4 = 15</text>
+  <text x="470" y="367" font-size="13" text-anchor="middle" fill="var(--text-muted)">12</text>
+  <rect x="576" y="353" width="48" height="20" fill="var(--surface-muted)" stroke="var(--border)" stroke-width="1.2" />
+  <text x="600" y="367" font-size="13" text-anchor="middle" fill="var(--text)">15</text>
 
-  <text x="45" y="388" font-size="13" text-anchor="middle" fill="var(--text)">5</text>
-  <text x="100" y="388" font-size="13" text-anchor="middle" fill="var(--text)">E</text>
-  <text x="175" y="388" font-size="13" text-anchor="middle" fill="var(--text-muted)">2</text>
-  <text x="305" y="388" font-size="13" text-anchor="middle" fill="var(--text)">10 + 12 = 22</text>
-  <text x="470" y="388" font-size="13" text-anchor="middle" fill="var(--text-muted)">17</text>
-  <rect x="576" y="374" width="48" height="20" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.2" />
-  <text x="600" y="388" font-size="13" text-anchor="middle" fill="var(--text)">22</text>
+  <text x="45" y="392" font-size="13" text-anchor="middle" fill="var(--text)">4</text>
+  <text x="100" y="392" font-size="13" text-anchor="middle" fill="var(--text)">D</text>
+  <text x="175" y="392" font-size="13" text-anchor="middle" fill="var(--text-muted)">B</text>
+  <text x="305" y="392" font-size="13" text-anchor="middle" fill="var(--text)">5 + 12 = 17</text>
+  <text x="470" y="392" font-size="13" text-anchor="middle" fill="var(--text-muted)">15</text>
+  <rect x="576" y="378" width="48" height="20" fill="var(--surface-muted)" stroke="var(--border)" stroke-width="1.2" />
+  <text x="600" y="392" font-size="13" text-anchor="middle" fill="var(--text)">17</text>
 
-  <path d="M 626 312 Q 648 300 626 292" fill="none" stroke="var(--cool)" stroke-width="1.3" marker-end="url(#boun-a22-skip)" />
-  <path d="M 626 336 Q 648 324 626 316" fill="none" stroke="var(--cool)" stroke-width="1.3" marker-end="url(#boun-a22-skip)" />
-  <path d="M 626 360 Q 648 348 626 340" fill="none" stroke="var(--cool)" stroke-width="1.3" marker-end="url(#boun-a22-skip)" />
-  <path d="M 626 384 Q 648 372 626 364" fill="none" stroke="var(--cool)" stroke-width="1.3" marker-end="url(#boun-a22-skip)" />
+  <text x="45" y="417" font-size="13" text-anchor="middle" fill="var(--text)">5</text>
+  <text x="100" y="417" font-size="13" text-anchor="middle" fill="var(--text)">E</text>
+  <text x="175" y="417" font-size="13" text-anchor="middle" fill="var(--text-muted)">B</text>
+  <text x="305" y="417" font-size="13" text-anchor="middle" fill="var(--text)">10 + 12 = 22</text>
+  <text x="470" y="417" font-size="13" text-anchor="middle" fill="var(--text-muted)">17</text>
+  <rect x="576" y="403" width="48" height="20" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.2" />
+  <text x="600" y="417" font-size="13" text-anchor="middle" fill="var(--text)">22</text>
 
-  <path d="M 632 338 Q 682 314 632 288" fill="none" stroke="var(--accent)" stroke-width="1.3" marker-end="url(#boun-a22-dep)" />
-  <path d="M 632 362 Q 690 342 632 320" fill="none" stroke="var(--accent)" stroke-width="1.3" marker-end="url(#boun-a22-dep)" />
-  <path d="M 636 386 Q 706 348 636 308" fill="none" stroke="var(--accent)" stroke-width="1.3" marker-end="url(#boun-a22-dep)" />
+  <path d="M 626 291 Q 650 300.5 628 310" fill="none" stroke="var(--accent)" stroke-width="2.4" marker-end="url(#boun-a22-dep)" />
+  <path d="M 626 316 Q 650 325.5 628 335" fill="none" stroke="var(--accent)" stroke-width="2.4" marker-end="url(#boun-a22-dep)" />
+  <path d="M 626 316 Q 682 338 628 360" fill="none" stroke="var(--text-faint)" stroke-width="1.2" marker-end="url(#boun-a22-ince)" />
+  <path d="M 626 341 Q 672 363 628 385" fill="none" stroke="var(--text-faint)" stroke-width="1.2" marker-end="url(#boun-a22-ince)" />
+  <path d="M 626 341 Q 712 375.5 628 410" fill="none" stroke="var(--accent)" stroke-width="2.4" marker-end="url(#boun-a22-dep)" />
 
-  <text x="20" y="412" font-size="13" fill="var(--text-faint)">Her hücre yalnızca daha önce dolmuş iki hücreye bakar: artan j bir topolojik sıradır.</text>
+  <text x="20" y="442" font-size="13" fill="var(--text-muted)">Ok, p(j) satırının cevabını j satırına taşır; kalın oklar çözümün yolu: A, B, E.</text>
+  <text x="20" y="462" font-size="13" fill="var(--text-muted)">“Alma” değeri hep bir üst satırın OPT değeridir.</text>
 </svg>

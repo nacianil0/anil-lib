@@ -1,152 +1,181 @@
 ---
 article_id: article_e8a46a1f-b783-48d8-a8e9-59137ba6084f
-title: "Sözlü Anlatım Provası: Tahta, Takip Sorusu, Araştırma Yönü"
+title: "Bir Cevap Ne Zaman Tamdır? İddia, Koşul, Mekanizma, Bozulma Noktası"
 slug: sozlu-anlatim-provasi-tahta-takip-sorusu-arastirma-yonu
 category: interview-method
 level: advanced
 reading_order: 40
-summary: "Otuz dokuz makale boyunca konu anlattık; bu makale anlatmanın kendisine geçiyor. Bir cevabın omurgası dört parçadır — iddia, koşul, mekanizma ve bozulma noktası — ve seride kurduğumuz bütün omurgalar aynı kalıptan çıkar. Maliyet ile doğruluk cevaplarının sabit sırasını tek yerde topluyor, takip zincirinin üç halkasını prova ediyor ve iyi cevabın sınır durumunu sorulmadan söylediğini gösteriyorum. Ardından tahta: altmış saniyede ne yazılır, ne yazılmaz ve dört bölge neye ayrılır. Kapanışta resmî tanımın teknik olmayan yarısı var — geçmiş akademik kayıt ve araştırma yönü — ve bilmediğini söylemenin iyi biçimi."
+summary: "Teknik bir sorunun cevabında neyin eksik kaldığını gösteren dört parçalı bir kalıp kurar; onu hash tablosu, arama ağacı ve kısa bir kod sorusunda dener. Kalıbın hangi sorulara uymadığını ve bilmediğin yeri nasıl yazacağını da anlatır."
 tags:
-  - sozlu-anlatim
   - cevap-omurgasi
+  - kosul
+  - bozulma-noktasi
   - takip-sorusu
-  - tahta-kullanimi
-  - arastirma-yonu
-content_hash: sha256:066f3680c8a45821abd85adbfe8731c5ea36e999ce34e1962717cd1a2dd2e31c
+  - yazili-cevap
+content_hash: sha256:d7cc8f2183e795a08dd3c31b8e2a713f701b4cd07073385f98cc264450dd75f9
 classification_version: 1
 classification_batch: 13
+revised_at: "2026-12-24"
+revision_note: "Cevap kalıbı yazılı sınava uyarlandı: her soruya uymadığı yazıldı, “kod yazma” öğüdü kalktı. Hash örneğine tablonun büyütülmesi koşulu eklendi, birleştirmenin bellek iddiası düzeldi."
 ---
 ## Konu bitti, sıra anlatmada
 
-Otuz dokuz makale boyunca hep aynı şeyi yaptık: bir kavramı kurduk, maliyetini saydık, doğruluğunu savunduk ve nerede bozulduğunu gösterdik. Şimdi elinde epeyce malzeme var. Ama seni değerlendirecek olan şey yazılı bir sınav değil; en az iki öğretim üyesinin ofisinde, her birinde on ya da on beş dakika içinde söylediğin cümleler.
+Soru şu: "Hash tablosunda (hash table) arama ne kadar sürer?" Bir kâğıtta tek cümle var: "Arama sabit zamandır."
 
-Bu fark küçük değil. Aynı şeyi bilen iki adaydan biri "hash tablosu sabit zamanlıdır" der ve ikinci soruda geri çekilmek zorunda kalır; diğeri aynı bilgiyi öyle bir sırayla söyler ki ikinci soru zaten cevabın içindedir. İkisinin arasındaki fark bilgi değil, biçimdir.
+İkinci kâğıtta şu yazıyor: "Zincirlemeli bir hash tablosunda arama **ortalamada** sabit adım sürer. Bunun için anahtarların kovalara (bucket) düzgün ve bağımsız dağılması, tablonun da kayıt sayısıyla birlikte büyütülmesi gerekir. Anahtardan bir kova numarası hesaplanır ve yalnız o kovadaki zincire bakılır. Zincirin ortalama boyu, kayıt sayısının kova sayısına oranıdır; yük faktörü (load factor) denen bu oran, tablo büyütüldükçe bir sınırın altında kalır. Tablo büyütülmezse arama kayıt sayısıyla orantılı uzar. Dağılım bozulur da bütün anahtarlar aynı kovaya düşerse, **en kötü durumda** kayıtların hepsine bakılır; kovanın nasıl hesaplandığını bilen biri böyle anahtarları bilerek seçebilir."
 
-Bu makale yeni bir konu öğretmiyor. Serinin her makalesinde kurduğumuz omurgaları tek bir kalıba indiriyor, o kalıbı prova ediyor ve tahtanın nasıl kullanıldığını gösteriyor. Sonunda da resmî tanımın teknik olmayan yarısına geliyoruz: geçmiş akademik kayıt ve araştırma yönü.
+İlk cümleyi çürütmek kolay. Kova sayısını 1.024'te bırak ve tabloya 1.024.000 kayıt koy. Anahtarlar kusursuz dağılsa bile kova başına 1.024.000 / 1.024 = 1.000 kayıt düşer; tabloda olmayan bir anahtarı ararken ortalama 1.000 kayda bakarsın. Kayıt sayısını ikiye katlarsan 2.000 olur. "Arama sabit zamandır" bu tablo için de söylenmiştir, çünkü hangi tablodan söz ettiğini yazmıyor. Koşulsuz bir cümle "her durumda" demektir. Yanlış olduğu durumu da kapsar ve tek bir karşı örnekle düşer.
+
+İkinci cevabı yazan, tablonun büyütülmesi gerektiğini biliyor. Birincisinin bunu bilip bilmediği anlaşılmıyor ve kâğıdı okuyan soramaz. Aralık 2026 itibarıyla Boğaziçi Bilgisayar Mühendisliği'nde yüksek lisans adayları yazılı sınava giriyor; sözlü sınav yalnız doktorada var, ona da yazılıyı geçenler giriyor. Yazılıda koşul ya kâğıttadır ya da cevapta yoktur.
 
 ## Omurganın dört parçası
 
-Serideki her "Sesli anlat" kutusunun altında bir omurga var ve yetmişi aşkın omurganın hepsi aynı dört parçadan oluşuyor. Parçaları adlandıralım.
+İkinci cevap dört iş yapıyor. Doğruluğu bir koşula bağlı olan her teknik iddiada omurga bu dört işten oluşur. Şekil 1 cevabı parçalarına ayırıyor.
 
-**Bir: iddia.** Sonucu tek cümlede söyle. Cümle kısa olsun ve bir şey iddia etsin — "bu konu ilginçtir" bir iddia değildir.
+![Üstte kesik çizgili bir kutuda koşulsuz cevap duruyor: "Arama sabit zamandır", yanında "her tablo için söylenmiş olur". Altında aynı sorunun tam cevabı dört kutuya bölünmüş. Birinci kutu, iddia: arama ortalamada sabit adım sürer. İkinci kutu, koşul: anahtarlar düzgün dağılır, tablo kayıtla birlikte büyür. Üçüncü kutu, mekanizma: yalnız bir kovaya bakılır, ortalama zincir n bölü m. Dördüncü kutu, bozulma noktası: tablo büyümezse n bölü m büyür, hepsi tek kovadaysa n kayda bakılır. İkinci kutudan dördüncüye inen kesik çizgili okun yanında "koşulu kaldır" yazıyor. En altta: n kayıt, m kova sayısı](assets/cevap-omurgasi-ve-takip-zinciri.svg "Şekil 1 — Aynı soruya koşulsuz cevap ve dört parçalı cevap; bozulma noktası koşuldan çıkar")
 
-**İki: koşul.** İddianın hangi şartlarda doğru olduğunu söyle. Üç şey vardır burada: hangi **durum** (en kötü, ortalama, beklenen, amortize), hangi **model** (karşılaştırma modeli, RAM modeli, dış bellek modeli) ve hangi **varsayım** (düzgün dağılım, negatif olmayan ağırlıklar, önkesmeli çizelgeleyici). Koşulsuz iddia, mülakatçının ikinci sorusunu davet eden şeydir.
+**Bir: iddia (claim).** Sonucu tek cümlede söyler. Yanlış çıkabilecek bir cümle olmalı. "Hash tablosu kullanışlıdır" hiçbir örnekle çürütülemez, demek ki bir şey de söylemiyor. "Arama ortalamada sabit adım sürer" çürütülebilir.
 
-**Üç: mekanizma.** Maliyetin ya da doğruluğun nereden geldiğini bir cümlede söyle. "Logaritmiktir" yetmez; "her adımda arama aralığı yarıya iniyor" mekanizmadır.
+**İki: koşul (condition).** İddianın nerede doğru olduğunu söyler. Ararken üç soru sorarsın: hangi **durum**, hangi **model**, hangi **varsayım (assumption)**? Varsayım, girdi ya da ortam hakkında doğru kabul ettiğin şeydir; hash cevabında düzgün dağılım ve büyüyen tablo.
 
-**Dört: bozulma noktası.** İddianın nerede çöktüğünü söyle. Bunu sen söylersen bir sınır bilincidir; mülakatçı söylerse bir açıktır.
+Durum ile modelin işini, ikisini de düşürmüş bir cümlede görebilirsin: "Sıralama n log n'in altına inemez." Baştan sıralı 1.000 elemanı eklemeli sıralama (insertion sort) 999 karşılaştırmayla bitirir; 1.000 × log₂ 1.000 ise yaklaşık 10.000'dir. Demek ki söz tek tek her girdi için geçerli olamaz; burada en kötü durum için söyleniyor. Anahtarlar 0 ile 99 arasında tam sayılarsa sayma sıralaması (counting sort) onları birbiriyle hiç karşılaştırmadan, eleman sayısıyla orantılı adımda dizer. Demek ki söz bir de karşılaştırma modeline (comparison model), yani anahtarları yalnız birbiriyle kıyaslayarak çalışan yöntemlere ait. Tam cümle şöyle: "Karşılaştırarak sıralayan hiçbir yöntem, en kötü durumda n log n mertebesinin altında kalacağını garanti edemez." Düşen her koşulun, cümleyi çürüten kendi örneği vardı.
 
-Şekil 1'in üst şeridi bu dört parçayı, alt şeridi ise bunun üzerine gelen takip zincirini gösteriyor.
+Durumu yazarken neyin en kötüsünden ya da ortalamasından söz ettiğini de belirt. Birbirine karışan dört söz dört ayrı şeye bakar:
 
-![İki şeritten oluşan bir şema. Üst şeridin başında bir etiket var: altmış-doksan saniyelik omurga, dört parça. Altında soldan sağa dört kutu ve aralarında sağa bakan oklar duruyor. Birinci kutuda bir rakamı ve iddia yazıyor, altında tek cümlelik sonuç. İkinci kutuda iki rakamı ve koşul yazıyor, altında durum, model, varsayım. Üçüncü kutuda üç rakamı ve mekanizma yazıyor, altında maliyet nereden geliyor. Vurgulu renkte olan dördüncü kutuda dört rakamı ve bozulma yazıyor, altında iddia nerede çöker. Alt şeridin başında takip zinciri üç halka etiketi var ve altında yine soldan sağa üç kutu ile aralarında oklar duruyor: birinci halka tanım, altında bu tam olarak nedir; ikinci vurgu renginde olan ikinci halka sınır durumu, altında ya en kötü durumda; üçüncü halka takas, altında neden başkası değil. İkinci halkanın üstünden kesik çizgili bir ok çıkıyor, önce yukarı sonra sağa gidiyor ve üst şeritteki dördüncü kutunun altına dayanıyor; okun yatay parçasının üstünde bir not var: ikinci halka cevabın içine taşınır. En altta bir satır daha: omurganın dördüncü parçası, zincirin ikinci halkasını cevabın içine taşır](assets/cevap-omurgasi-ve-takip-zinciri.svg "Şekil 1 — Cevabın dört parçalı omurgası ve üzerine binen üç halkalı takip zinciri")
+| Söz | Neye bakar | Örnek |
+|---|---|---|
+| En kötü durum (worst case) | O boydaki girdilerin en pahalısına | Birleştirmeli sıralama en kötü girdide de n log n mertebesinde kalır |
+| Ortalama durum (average case) | Girdilerin ortalamasına; hangi dağılımla geldikleri yazılmalıdır | Anahtarların rastgele sırayla eklendiği arama ağacında arama |
+| Beklenen zaman (expected time) | Aynı girdide, algoritmanın kendi rastgele seçimlerinin ortalamasına | Eksenini rastgele seçen hızlı sıralama |
+| Amortize maliyet (amortized cost) | Art arda işlemlerin toplamının işlem başına düşen payına | Dolunca iki katına çıkan dizinin sonuna ekleme |
 
-Somutlaştıralım. Kötü cevap: "Hash tablosunda arama O(1)'dir." Bu cümle üç saniye sürer ve arkasından gelen soruyu garanti eder.
+**Üç: mekanizma (mechanism).** İddianın neden doğru olduğunu, maliyetin ya da doğruluğun nereden geldiğini söyler. "Logaritmiktir" yetmez; "her adımda arama aralığı yarıya iniyor" mekanizmadır. Mekanizmayı yazmak koşulu da denetler. "Yalnız o kovadaki zincire bakılır" dediğin anda zincirin ne kadar uzun olduğu sorusu gelir ve unuttuğun büyütme koşulu oradan çıkar.
 
-İyi cevap, aynı bilgiyle: "Hash tablosunda arama **ortalama durumda** sabit zamanlıdır — bu bir dağılım iddiasıdır, anahtarların kovalara düzgün ve bağımsız dağıldığını varsayar. Mekanizma şu: anahtardan bir indis hesaplanır ve o kovaya doğrudan gidilir, karşılaştırma zinciri yalnızca çakışanlar arasında yürür; beklenen zincir uzunluğu yük faktörüne eşittir. **En kötü durumda** bütün anahtarlar aynı kovaya düşer ve arama eleman sayısıyla orantılı hâle gelir; anahtarları düşman seçiyorsa bu teorik bir ihtimal değil, üretilebilir bir durumdur."
+**Dört: bozulma noktası.** Koşul kalkınca ne olduğunu söyler. Onu ayrıca aramazsın, yazdığın koşulun içinde durur. Koşullardan birini kaldır ve sor: Hangi girdi onu bozar, maliyet ya da sonuç nereye varır? Büyütmeyi kaldırınca 1.024 kovalı tablo çıktı. Düzgün dağılımı kaldırınca bütün kayıtlar tek kovaya yığıldı.
 
-Yirmi beş saniye. Dört parça da yerinde. Ve dikkat et: bu cevap, tipik ikinci soruyu ("ya en kötü durumda?") kendi içinde zaten cevaplamış durumda.
+Kalıp bilmediğini doldurmaz, gösterir. Koşul satırına yazacak bir şey bulamıyorsan ya o konuyu bir daha çalışman gerekir ya da iddia koşulsuz doğrudur.
 
-> **Sesli anlat:** Serinin herhangi bir makalesinden bir kavram seç, metne bakma ve dört parçayı sırayla yüksek sesle söyle. Sonra kendini dinle: koşul parçasında **durum**, **model** ve **varsayım** kelimelerinin üçüne de karşılık gelen bir şey söyledin mi?
->
-> İyi bir cevabın omurgası: "Önce iddiayı tek cümlede söylerim. Sonra koşulu üç eksende veririm: hangi durumdan bahsediyorum, hangi maliyet modelindeyim ve hangi varsayıma yaslanıyorum. Sonra mekanizmayı bir cümleyle veririm — maliyet ya da doğruluk tam olarak nereden geliyor. Sonunda iddianın nerede bozulduğunu ben söylerim; sınır durumunu mülakatçıya bıraktığım anda savunmadan sınava geçmiş olurum."
+İkinci ihtimal, kalıbın her soruya uymadığını hatırlatır. √2'nin irrasyonel olduğunu ispatlarken bozulma noktası aramazsın; ispat bitince cevap da biter. Cevabın biçimini sorunun fiili belirler:
+
+| Soru ne istiyor | Cevapta ne bulunur |
+|---|---|
+| Neden, ne kadar sürer, hangisini seçersin | İddia, koşul, mekanizma, bozulma noktası |
+| İspatla | Varsayımlar, gerekçesiyle her adım, varılan sonuç |
+| Çöz, adım adım izle | Ara adımlar ve sonucun denetimi |
+| Yaz | Çalışan kod; yanında neden doğru olduğu, maliyeti ve sınır girdileri |
 
 ## İki sabit sıra: maliyet ve doğruluk
 
-Maliyet ve doğruluk sorularının cevabı ezberlenmez, **sırası** ezberlenir. Sırayı bilirsen konuyu bilmediğin anda bile boş konuşmazsın.
+Maliyet ve doğruluk sorularında kalıbın içi hep benzer şeylerle dolar. Bu sırayı bilmek konuyu bilmenin yerini tutmaz, ama neyi atladığını kâğıtta gösterir.
 
-**Maliyet cevabının sırası dörttür.** Önce girdi boyutunu tanımla: "n nedir?" Grafta bu neredeyse her zaman iki sayıdır, düğüm ve kenar; sayılarda basamak sayısı mı değerin kendisi mi olduğu kritiktir. Sonra maliyeti nereden saydığını söyle: hangi döngü, kaç kez dönüyor, iç işlem kaç adım. Sonra sınıfı ve durumu ver: Θ mu O mu, en kötü mü ortalama mı. Sonunda bellek maliyetini ekle ve özyineleme derinliğini unutma.
+**Maliyet cevabında** iddia, büyüme sınıfıdır. Koşul; hangi durumdan söz ettiğin, n'nin ne olduğu, neyi bir adım saydığın ve yöntemin istediği belleğin bulunduğudur. Mekanizma, hangi işin kaç kez yapıldığıdır. Bozulma noktası yine bu koşullardan biri kalkınca çıkar. Ek diziyi ve özyinelemenin yığınını koşula yazmazsan, belleğin yetmediği durumu burada da göremezsin.
 
-Bir örnek üzerinde yürütelim. "Birleştirmeli sıralamanın maliyeti nedir?" — "n, sıralanacak eleman sayısı. Maliyeti özyineleme ağacından sayıyorum: her seviyede birleştirme işlemleri toplam n birim iş yapıyor ve ağacın yüksekliği log n, çünkü boyut her seviyede yarıya iniyor; yani toplam Θ(n log n) ve bu **her** durumda geçerli, en kötüsünde bile. Karşılaştırma modelindeyiz, dolayısıyla bu aynı zamanda genel alt sınıra dokunuyor. Bellek tarafı: birleştirme yerinde yapılamıyor, Θ(n) ek dizi gerekiyor; özyineleme yığını ayrıca Θ(log n)."
+"n nedir?" sorusu göründüğünden zordur. Grafta çoğu zaman iki sayı gerekir, düğüm ve kenar. Girdi tek bir sayıysa değerini mi basamak sayısını mı ölçtüğünü yazmalısın. Bir n sayısının asal olup olmadığına √n'ye kadar bölerek bakmak, değere göre ucuz görünür. Oysa sayıya iki basamak eklemek √n'yi, asal bir sayıda da yapılan işi on katına çıkarır; basamak sayısına göre maliyet üsteldir.
 
-Dört parça, otuz saniye, ve "bellek?" sorusu artık gelmiyor çünkü cevaplandı.
+"Birleştirmeli sıralamanın (merge sort) maliyeti nedir?" sorusuna dört parçalı bir cevap şöyle olur: "Birleştirmeli sıralama n elemanı, en kötüsü dahil her girdide Θ(n log n) adımda sıralar. n eleman sayısıdır; bir karşılaştırmayı ve bir taşımayı birer adım sayıyorum. Alışılmış yazılışın istediği Θ(n) boyunda ek diziye ve özyinelemenin Θ(log n) yığınına yer olduğunu varsayıyorum. Yöntem diziyi her katta ikiye böler, bu yüzden yaklaşık log₂ n kat vardır ve her katın birleştirmeleri toplam n elemanı bir kez taşır. Bu kadar bellek yoksa heapsort'u seçerim: zaman güvencesi aynıdır ve dizinin içinde çalışır, ama eşit elemanların ilk sırasını koruyamaz."
 
-**Doğruluk cevabının sırası üçtür.** Önce değişmezi tek cümlede ve **tam** söyle — yarım söylenmiş bir değişmez ispatı taşımaz. Sonra üç adımı yürü: başlatmada değişmezin ilk yinelemeden önce doğru olduğunu göster, korumada bir yinelemenin onu bozmadığını göster, sonuçlanmada değişmezin döngü bittiğindeki hâlinin istenen sonucu verdiğini göster. Sonunda sonlanmayı **ayrıca** ispatla: duruma doğal sayı değerli bir ölçü ata, her adımda kesin azaldığını ve altına inemeyeceği bir taban olduğunu söyle.
+Burada zaman sözü hiçbir girdide bozulmuyor; bozulan, belleğin yeteceği varsayımı. Birleştirmeyi ek dizi olmadan yapan yöntemler de var, ama kodları belirgin biçimde karmaşık. "Daha hızlısı olabilir mi?" sorusunu iki sınır birlikte cevaplar. Karşılaştırarak sıralayan hiçbir yöntem en kötü durumda n log n mertebesinin altını garanti edemez, bu yöntem de o mertebenin üstüne çıkmaz. Karşılaştırma modelinde, en kötü durum için mertebe olarak daha iyisi yoktur.
 
-Bu ayrım tek başına bir sınav sorusudur. Döngü değişmezi yalnızca **kısmi doğruluk** verir: "bittiyse doğrudur" der, "biter" demez. Bu iki cümleyi ayrı ayrı söyleyen aday, mülakatçının o bölümdeki en ayırt edici sorusunu geçmiş olur.
+**Doğruluk cevabında** önce yöntemin nasıl ilerlediğine bakarsın. Kendini daha küçük parçalarda çağırıyorsa tümevarım kurarsın: küçük parçalar doğru çözüldüyse birleştirilmiş sonuç da doğrudur. Her adımda o an en iyi görüneni seçiyorsa, bir en iyi çözüm alır ve onu kötüleştirmeden senin seçimine çevirebildiğini gösterirsin. Döngüyle ilerliyorsa bir **döngü değişmezi (loop invariant)** bulursun: her turun başında doğru olan bir cümle. n elemanlı bir listenin en büyüğünü bulan döngüde deneyelim:
+
+```python
+enb = a[0]
+i = 1
+while i < n:
+    if a[i] > enb:
+        enb = a[i]
+    i = i + 1
+```
+
+Değişmez şu: her turun başında `enb`, ilk i elemanın en büyüğüdür.
+
+1. **Başlatma.** i = 1 iken ilk elemanın en büyüğü kendisidir.
+2. **Koruma.** Tur, sıradaki elemanı `enb` ile karşılaştırıp büyüğünü tutar ve i'yi bir artırır. Cümle yeni i için de doğrudur.
+3. **Sonuçlanma.** Döngü i = n olunca biter. Değişmez ile bu çıkış koşulu birlikte, `enb`'nin bütün listenin en büyüğü olduğunu söyler.
+
+Değişmez, sonucu taşıyacak kadar güçlü olmalı. "`enb` listenin bir elemanıdır" cümlesi de her turda doğru kalır, ama ondan `enb`'nin en büyük olduğu çıkmaz.
+
+Bu üç adım **kısmi doğruluk (partial correctness)** verir: "bittiyse doğrudur" der, "biter" demez. Hiç durmayan bir program da kısmen doğrudur, çünkü yanlış bir cevap vermez. **Sonlanmayı (termination)** ayrıca gösterirsin. Burada n − i negatif olmayan bir tam sayıdır ve her turda 1 azalır; sonsuza kadar azalamayacağı için döngü durur.
+
+Bozulma noktası ilk satırda. `a[0]`, listede en az bir eleman olduğunu varsayar; boş listede okunacak eleman yoktur. İspat n ≥ 1 koşuluyla geçerlidir ve cevapta bu koşul da yazar.
 
 ## Takip zinciri ve sorulmadan verilen cevap
 
-Serinin baştan beri kullandığı desen şu: tanım → sınır durumu → takas. Üç halkanın hiçbiri yeni bir konu değildir; üçü de aynı ilk cümlenin altını kazır.
+Cevabını bitirince başkası yazmış gibi oku ve üç soru sor. Doktora sözlüsünde bunları karşındaki sorabilir; yazılıda soracak tek kişi sensin.
 
-Birinci halka tanımı yoklar: "Bunu tam olarak nasıl tanımlarsın?" İkinci halka sınıra gider: "Ya şu durumda? Girdiyi ben seçsem?" Üçüncü halka takasa geçer: "O hâlde neden her yerde bunu kullanmıyoruz?"
+1. **Bu tam olarak ne diyor?** Hangi durumdan, hangi modelden söz ettiği kâğıtta yazmıyorsa koşul eksiktir.
+2. **O varsayım bozulursa ne olur?** Yanıtını aynı cevaba ekle. Dördüncü parça bu sorunun yanıtıdır. Sözlüde böyle bir itiraz gelirse konuyu değiştirme, koşulu değiştir: hangi varsayımın kalktığını söyle ve yalnız onun sonucunu anlat.
+3. **Neden başkası değil?** Bu soru takası (trade-off) yoklar ve cevabı her zaman kâğıda girmez. Soru yalnız "ne kadar sürer?" diyorsa takas fazladır. "Hangisini seçersin?" diyorsa cevabın kendisidir: "Kayıtları tek tek anahtarlarıyla arayacaksam hash tablosunu seçerim. En küçük kayıt ya da iki değer arasındakiler de sorulacaksa dengeli arama ağacını seçerim, çünkü hash tablosu anahtarların sırasını tutmaz."
 
-Dikkat et, bu üçlü bir sınav sırası değil, bir **düşünme sırası**. Prova ederken bunu tersten kullan: bir cevabı kurduktan sonra kendine ikinci ve üçüncü halkayı sor, cevaplarını bul ve ikinci halkanın cevabını **ilk cevabın içine taşı**. Omurganın dördüncü parçası tam olarak budur. Şekil 1'deki kesik çizgili ok bu taşımayı gösteriyor.
+## Kâğıtta taslak: yazmadan önce dört kutu
 
-Üçüncü halka cevabın içine taşınmaz, çünkü taşınırsa cevap uzar ve doksan saniyeyi aşar. Onu hazır tut, sorulunca ver.
+Düz yazıya geçmeden cevabı kâğıdın kenarında dört kutuya dağıtabilirsin. Soru "İkili arama ağacında (binary search tree) arama ne kadar sürer?" olsun. Akla ilk gelen cevap log n. Şekil 2'deki kutular bu cevabı sınıyor.
 
-> **Sesli anlat:** Bir cevabını söyle, sonra kendi kendine "peki ya en kötü durumda?" diye sor ve cevabını genişlet. Genişletme sırasında yeni bir konu açmadığını, yalnızca ilk cümlenin koşulunu değiştirdiğini fark et.
->
-> İyi bir cevabın omurgası: "Genişletirken konu değiştirmem, koşul değiştiririm. İlk cevabımda hangi durumu varsaydığımı söylemiştim; şimdi o varsayımı kaldırıp ne olduğunu anlatırım — hangi girdi bunu tetikler, maliyet hangi sınıfa çıkar ve pratikte bunu ne engelliyor. Üç cümle yeter; cevabı baştan kurmam gerekmez, çünkü ilk cevabımı zaten koşuluyla söylemiştim."
+![Dört kutuya bölünmüş bir taslak kâğıdı. Sol üstte iddia ve koşulu: üstü çizilmiş "log n düğüm", altında "en çok yükseklik + 1 düğüm; ağaç dengeliyse log n mertebesi". Sağ üstte neden: solda küçükler, sağda büyükler; her kattan tek düğüme bakılır. Sol altta küçük örnek: 3, 9, 1, 7, 2, 8, 4 sırasıyla kurulan ağaç. Kök 3, solunda 1, sağında 9; 1'in sağında 2, 9'un solunda 7, 7'nin altında 4 ve 8. 3, 9, 7, 8 yolu vurgulu; altında "8 için 4 düğüm". Sağ altta bozulma noktası: 1, 2, 3, 4, 7, 8, 9 sırasıyla eklenince oluşan zincir; altında "9 için 7 düğüm, yükseklik 6"](assets/tahta-dort-bolge.svg "Şekil 2 — Taslağın dört kutusu: küçük örnek, koşulsuz log n cevabını düzeltiyor")
 
-## Tahta: altmış saniyede ne yazılır
+**Neden** kutusuna ağacın tanımı girer: her düğümün solundaki bütün anahtarlar ondan küçük, sağındakiler büyüktür. Arama bu yüzden her düğümden tek yöne iner ve her kattan en çok bir düğüme bakar. Tanım, iki tarafın eşit kalabalık olacağını söylemez. "Her adımda yarısı elenir" cümlesi buradan çıkmaz.
 
-Görüşme bir ofiste geçiyor ve büyük ihtimalle elinin altında bir tahta ya da bir kâğıt olacak. Tahta bir sunum aracı değil, bir hafıza uzantısıdır: konuşurken taşıyamayacağın şeyi oraya bırakırsın.
+**Küçük örnek** kutusu farkı gösterir. 3, 9, 1, 7, 2, 8, 4 sayılarını bu sırayla boş bir ağaca ekle. 3 kök olur, 9 onun sağına, 1 soluna gider. 7, 9'un soluna; 2, 1'in sağına yerleşir. 8 ile 4, 7'nin iki yanına asılır. Şimdi 8'i ara: 3, 9, 7, 8. Dört düğüme baktın. Yedi düğüm üç kata sığardı (1 + 2 + 4) ve o ağaçta hiçbir arama üç düğümü geçmezdi. Burada 9'dan sola inmek yalnız 9'un kendisini eledi, çünkü sağında kimse yoktu.
 
-Altmış saniyede yazabileceğin şey çok azdır. Bu yüzden ne yazacağına önceden karar vermelisin. Şekil 2 dört bölgelik bir düzen öneriyor. Üst iki bölge yukarıdaki iki sabit sıranın tahtaya yazılan kısmıdır: solda tanım ya da doğruluk sırasının ilk adımı olan değişmez, sağda maliyet sırasının ilk üç adımı. Alt bölgeler küçük örneğe ve omurganın dördüncü parçasına ayrılmıştır.
+**İddia ve koşulu** kutusu bu gözlemle düzelir. Bakılan düğüm sayısı en çok yükseklik + 1'dir; yükseklik, kökten en derindeki düğüme inen yolun kenar sayısıdır. Bu sayı ancak ağaç dengeliyse, yani hiçbir dal ötekilerden çok uzamıyorsa log n mertebesindedir.
 
-![Üstünde tahta ya da kâğıt, altmış saniyede yazılabilecek kadarı etiketi bulunan dikdörtgen bir çerçeve; çerçeve bir dikey ve bir yatay çizgiyle dört bölgeye ayrılmış. Sol üst bölgede tanım ya da değişmez başlığı, altında tek cümle tam yazılır notu ve nötr renkli bir örnek kutusu var: soldaki bütün anahtarlar düğümden küçük, sağdakiler büyük. Sağ üst bölgede maliyet muhasebesi başlığı, altında n nedir kaç kez hangi sınıf notu ve vurgulu renkte bir örnek kutusu var: n eleman, her adımda yarıya iner, log n adım. Sol alt bölgede küçük örnek başlığı, altında gerçek sayılarla en fazla yedi eleman notu ve nötr renkli bir örnek kutusu var: yedi sayılık bir dizi ve elle izlenebilir notu. Sağ alt bölgede bozulma noktası başlığı, altında burayı sen yazarsın notu ve ikinci vurgu renginde bir örnek kutusu var: sıralı eklemede yükseklik n − 1 olur, log n değil. Çerçevenin altında üç kural satırı duruyor: konuşurken yaz, yazdıktan sonra sus ve karşındakinin okumasını bekle; kod yazma, en fazla üç satırlık dil bağımsız sözde kod yaz; yanlış yazdıysan silme, üstünü çiz ve yanına doğrusunu yazıp nedenini söyle](assets/tahta-dort-bolge.svg "Şekil 2 — Tahtanın dört bölgesi ve hangi bölgeye ne yazıldığı")
+**Bozulma noktası** kutusu denge koşulunu kaldırır. Aynı yedi sayıyı küçükten büyüğe ekle: 1, 2, 3, 4, 7, 8, 9. Her sayı bir öncekinin sağına asılır, ağaç zincire döner. 9'u bulmak için yedi düğüme bakarsın; yükseklik 6, yani n − 1'dir.
 
-**Sol üst: tanım ya da değişmez.** Yanlış söylenmemesi gereken tek cümle burada durur. Ağaç sorusunda arama ağacı değişmezi, döngü sorusunda döngü değişmezi, olasılık sorusunda örneklem uzayı.
-
-**Sağ üst: maliyet muhasebesi.** n'in ne olduğu, hangi döngünün kaç kez döndüğü ve çıkan sınıf. Üç satırı geçmez.
-
-**Sol alt: küçük örnek.** Gerçek sayılarla, en fazla altı yedi eleman. Somut örnek iki iş yapar: seni yanlış genellemeden korur ve mülakatçıya ne düşündüğünü gösterir.
-
-**Sağ alt: bozulma noktası.** Omurganın dördüncü parçası. Buraya bir şey yazmış olman, sınır durumunu düşündüğünün kanıtıdır.
-
-Üç kural var. Birincisi: konuşurken yaz, yazdıktan sonra sus. Yazma sesi altında söylenen cümle duyulmaz. İkincisi: kod yazma. Tam bir fonksiyon yazmak iki dakika alır ve o iki dakikada sen konuşmuyorsundur; en fazla üç satırlık, dil bağımsız sözde kod yaz. Üçüncüsü: sildiğin şey konuşmadan kayboldu demektir; yanlış yazdıysan üstünü çizip yanına doğrusunu yaz ve neden değiştirdiğini söyle.
-
-## İki refleks: erişim deseni ve katman
-
-Serinin son fazı iki tane çok pratik refleks bıraktı. İkisi de bir soru türünün **ilk cümlesini** sabitliyor.
-
-**"Bu kod neden yavaş?" sorusunun ilk cevabı komut saymak değildir.** Bellek hiyerarşisi makalesinde gördük: aynı sayıda işlem yapan iki döngü arasında büyük farklar çıkabiliyor ve fark, kaç işlem yapıldığında değil verinin nasıl gezildiğindedir. Yani ilk cümle şu olmalı: "Önce erişim desenini tarif edeyim — veri sırayla mı geziliyor, sıçrayarak mı; bir önbellek satırına giren şey bir daha kullanılıyor mu." Ancak bundan sonra komut sayımına ve karmaşıklığa geçilir. Bu refleks, RAM modelinin "her erişim aynı fiyat" varsayımını bilerek terk ettiğini gösterir ve tek başına bir seviye işaretidir.
-
-**Bellekle ilgili her cevap katmanını söyler.** C ve bellek makalesindeki ayrım şuydu: yığında yer ayıran ve serbest bırakan derleyicidir, heap bölgesinde programcıdır, sayfa düzeyinde çekirdektir. Bu yüzden "bellek nasıl yönetiliyor?" sorusuna cevap verirken ilk iş hangi katmanda konuştuğunu söylemektir. Aynı soruya üç doğru cevap vardır ve hangisini verdiğini söylemeyen aday, üçünü birbirine karıştırmış gibi görünür.
-
-Bu iki refleksin ortak yanı şu: ikisi de cevabın **çerçevesini** cevabın kendisinden önce kuruyor. Mülakatta çerçeveyi kurmak, cevabın yarısıdır.
+Kutular dolunca cevap birkaç cümleye iner: "İkili arama ağacında arama en çok yükseklik + 1 düğüme bakar, çünkü her kattan bir düğüm görür. Ağaç dengeli tutuluyorsa bu log n mertebesindedir. Dengeleme yoksa ve anahtarlar sıralı gelirse ağaç zincire döner, arama n düğüme kadar çıkar." Küçük örnek cevaba girmek zorunda değil. İşini, yanlış genellemeyi sen yazmadan yakalayarak yaptı.
 
 ## Bilmediğini söylemenin iyi biçimi
 
-Takip zinciri zaten senin zeminin nerede bittiğini bulmak için var. Zeminin bir yerde bitecek; bu bir başarısızlık değil, sürecin amacı. Önemli olan bittiği yerde ne yaptığın.
+Kutulardan biri boş kalabilir. Onu tahminle doldurup kesin bir cümle gibi yazma. Uydurduğun cümle, yanındaki doğru cümleyle aynı kesinlikte durur ve okuyan hangisine güveneceğini bilemez. Sınırını yazarsan doğru kısım ayakta kalır.
 
-Kötü biçim uydurmaktır. Uydurulmuş bir cevap bir sonraki soruda çöker ve o andan itibaren doğru söylediğin şeyler de şüpheli hâle gelir.
+Sorunun açık adreslemeyi (open addressing), yani çakışan kaydı tablonun başka bir hücresine koyan düzeni sorduğunu düşün. Aramanın bedelini hatırlamıyorsun. Cevabı üç adımda kurarsın:
 
-İyi biçim üç parçalıdır. Birincisi sınırı adlandır: "Bunu çalışmadım" değil, "Bu noktada emin değilim — şurayı biliyorum, şuradan sonrasını bilmiyorum." İkincisi komşu bildiğini ver: sınırın hemen berisinde duran, gerçekten bildiğin şeyi söyle. Üçüncüsü yolu göster: "Olsaydım şuradan bakardım" ya da "Şu yapıyla benzer olmasını beklerdim, çünkü ikisinde de aynı takas var." Üçüncü parça bir tahmin değil, bir muhakeme önerisidir ve öyle sunulmalıdır.
+1. **Sınırı adlandır.** "Açık adreslemede bir aramanın ortalama kaç hücreye baktığını veren formülü hatırlamıyorum."
+2. **Komşu bildiğini ver.** "Zincirlemede, anahtarlar düzgün dağılıyorsa, bakılan zincirin ortalama yük faktörü kadar uzun olduğunu gösterebilirim." Ardından gerçekten göster.
+3. **Yolu göster.** "Bulmam gerekse, bakılan hücrenin boş çıkma olasılığından başlardım. Tablo doldukça bedelin artmasını beklerim, çünkü dolu hücreler yolu uzatır. Bu bir tahmin."
 
-Aynı disiplin sayılar için de geçerlidir. Bir oranı hatırlamıyorsan uydurma; mertebesini söyle ve mertebe olduğunu belirt. Seri boyunca kendi hesapladığım sayıları hep işaretledim; sen de aynısını yap.
+Arama ağacı sorusunda da yol aynıdır: ağacı dengeli tutan kuralı hatırlamıyorsan bunu yazar, dengesiz ağacın neden yavaşladığını gösterir, kuralı nasıl arayacağını söylersin.
 
-## Geçmiş akademik kayıt ve araştırma yönü
+Sayılarda da aynısını yap. Hatırlamadığın sayıyı uydurma; mertebesini yaz ve mertebe olduğunu belirt. "Bir milyon kayıtlı, katları neredeyse dolu bir ağaçta arama en çok yirmi dolayında düğüme bakar; tam sayıyı hesaplamadım" cümlesi hem doğru hem yeterince bilgi verir.
 
-Resmî tanım dört şey sayıyor: geçmiş akademik kayıt, araştırma yönü, beceri kümesi ve teknik bilgi. Serinin otuz dokuz makalesi son ikisi içindi. İlk ikisi senin hikâyen ve onları benim yerine yazamam — ama biçimleri aynı omurgadan çıkar.
-
-**Geçmiş akademik kayıt.** Transkript zaten masada. Senin işin onu tekrar okumak değil, ona bir **okuma** önermek. Hangi ders seni değiştirdi ve neden; düşük bir not varsa ne oldu ve sonra ne yaptın. Savunma tonuna girme, açıklama tonunda kal: özür dilemek bir bilgi taşımaz, "o dönem şu oldu, şunu öğrendim ve sonraki dönem şu notu aldım" taşır. Uzun aradan sonra dönüyorsan bunu da açıkça söyle; bu serinin varlık nedeni zaten o.
-
-**Araştırma yönü.** Burada beklenen şey kesinleşmiş bir tez konusu değil — bunu şimdi bilemezsin ve bilmiş gibi yapmak riskli, çünkü karşındaki büyük ihtimalle o alanın içinden biri. Beklenen şey **yönelim**: hangi problem sınıfı ilgini çekiyor, neden çekiyor ve hangi yöntemle çalışmak istersin. İki cümle yeterli. Birinci cümle problemi, ikinci cümle yaklaşımı versin.
-
-Kalıp yine aynı: iddia, koşul, mekanizma, bozulma noktası. "Şu alanla ilgileniyorum" iddiadır; "çünkü lisansta şu dersi alırken şu problem dikkatimi çekti" koşuldur; "özellikle şu kısmı merak ediyorum" mekanizmadır; "ama bu alanın hangi kısmının bana uyacağını henüz bilmiyorum, o yüzden esneğim" bozulma noktasıdır. Son cümleyi söylemek seni zayıf göstermez; dürüst gösterir ve dürüstlük bu konuşmada ölçülen şeylerden biridir.
-
-Bölümün gerçekten çalıştığı alanlara bak ve kendi ilgi alanınla gerçekten örtüşen yeri söyle. Uydurulmuş bir örtüşme, ilk takip sorusunda ortaya çıkar — tıpkı uydurulmuş bir teknik cevap gibi.
-
-> **Sesli anlat:** Araştırma yönünü iki cümlede anlat. Birinci cümlede problem sınıfı, ikinci cümlede yaklaşım olsun. Sonra üçüncü bir cümle ekle: henüz bilmediğin şey ne?
->
-> İyi bir cevabın omurgası: "Şu problem sınıfı ilgimi çekiyor ve nedeni şu — lisansta ya da sonrasında şu noktada karşılaştım. Yaklaşım olarak şu tarafta çalışmak isterim. Henüz netleştirmediğim şey şu; bunu bir danışmanla konuşarak daraltmak isterim."
+Bu biçim eksik bilgiyi tamamlamaz. Bölüm, Aralık 2026 itibarıyla puanlama ölçütü yayımlamadığı için yarım bir cevabın ne getireceğini de bilmiyoruz.
 
 ## Mülakatta nasıl görünür
 
-Bu makalenin konusu anlatmanın kendisi olduğu için takip zinciri de anlatma üzerine kurulur: "Bunu bir cümlede özetler misin?" → "Peki hangi durumdan bahsediyorsun?" → "O varsayım bozulursa ne olur?" Üç halka, omurganın ikinci ve dördüncü parçasını yokluyor.
+Kod isteyen bir soru, yazılıda da doktora sözlüsünde de kalıbın en çok biçim değiştirdiği yerdir. Yüksek lisans sınavının zorunlu üç sorusu bilgisayar ve programlamaya girişten geliyor. Kod istenip istenmeyeceği yayımlanmadı; istenirse cevabın gövdesi çalışan koddur, dört parça da onun yanındaki birkaç cümleye yerleşir.
 
-Altı tipik hata var. **Koşulsuz iddia kurmak** — "O(1)'dir", "en hızlısıdır", "daha iyidir"; hepsi ikinci soruyu davet eder. **Modelini söylememek** — "sıralama n log n'in altına inemez" eksiktir, "karşılaştırma modelinde" tamdır. **Sınır durumunu mülakatçıya bırakmak** — bozulma noktasını sen söylemezsen o soracaktır ve o zaman bu bir sınır bilinci değil, bir açık olur. **Tahtaya kod yazmak** — iki dakika gider, konuşma durur ve yazılan şey nadiren okunur. **İtiraz gelince cevabı baştan kurmak** — itiraz çoğunlukla koşulu hedefler; koşulu değiştir, konuyu değil. **Bilmediğini gizlemek** — takip zinciri zaten sınırı bulmak için var, sınırı kendin söylemek bir maliyet değil bir sinyaldir.
+Soru şu olsun: "Bir listede, değerlerinin toplamı verilen hedefe eşit olan iki ayrı konum var mı?"
 
-Bir de zaman ölçüsü: kendini kaydet ve süreni ölç. Doksan saniyeyi aşan bir omurga, omurga değil anlatımdır; birkaç saniyede biten bir cevap ise — hash örneğindeki üç saniyelik kötü cevap gibi — büyük ihtimalle koşul parçasını atlamıştır.
+Zayıf cevap: "Listeyi gezerken gördüklerimi bir kümede tutarım. Hedef − x kümedeyse var derim. O(n)." Bu cümle yanlış bir programı da kapsıyor. x'i önce kümeye ekleyip sonra bakarsan, tek elemanlı [3] listesi ve 6 hedefi için 3 kendisiyle eşleşir ve program "var" der. Cevap hangi sırayı kastettiğini yazmıyor. O(n)'nin hangi durum için söylendiği de belli değil.
 
-Bu makale yeni bir terim kurmuyor, o yüzden aşağıdaki liste bir tekrar listesidir: omurganın koşul ve bozulma parçalarını İngilizce kurarken lazım olacak, seri boyunca yerleşmiş karşılıklar ile resmî tanımın kendi ifadeleri. *Worst case*, *average case*, *expected time*, *amortized*, *comparison model*, *external memory model*, *assumption*, *invariant*, *loop invariant*, *partial correctness*, *termination*, *trade-off*, *edge case*, *access pattern*, *research direction*, *past academic record*, *skillset*.
+Tam cevap koddan başlar:
+
+```python
+def var_mi(a, hedef):
+    gorulen = set()
+    for x in a:
+        if hedef - x in gorulen:
+            return True
+        gorulen.add(x)
+    return False
+```
+
+Yanına şunlar yazılır:
+
+- **Neden doğru.** Her turun başında `gorulen`, önceki konumlardaki değerleri ve yalnız onları tutar. Eşleşme bulunursa öteki değer daha önceki, demek ki ayrı bir konumdandır. Aranan iki konum varsa, sonrakine gelindiğinde öncekinin değeri kümededir; gözden kaçmaz.
+- **Maliyet ve koşulu.** Her eleman için en çok bir arama ve bir ekleme yapılır. Python'da küme, doldukça büyüyen bir hash tablosudur. Değerler tabloya düzgün dağılıyorsa işlemleri ortalamada sabit adım sürer, toplam da ortalamada n mertebesinde kalır. Bellekte en çok n değer durur.
+- **Sınır girdileri.** Boş ve tek elemanlı listede cevap "yok"tur. [3, 3] ile 6 için "var"dır, çünkü konumlar ayrıdır.
+- **Bozulma noktası.** Dağılım bozulur da değerler tabloda aynı yere yığılırsa toplam iş n² mertebesine çıkar. En kötü duruma güvence gerekiyorsa listeyi n log n adımda sıralar, iki uçtan içeri yürürüm.
+
+Soru yalnız yöntemi anlatmanı istiyorsa kodun yerini birkaç satırlık sözde kod (pseudocode) alabilir. Sıraya bağlı adımı, yani önce bakıp sonra eklemeyi orada da yazarsın.
 
 ### Sırada ne var
 
-Elinde artık bir kalıp var, ama kalıbın hangi konuda tuttuğunu hangi konuda tutmadığını bilmiyorsun. Serinin son makalesi bunu ölçmeye ayrılmış: beş yetenek ile beş fazı kesiştiren bir öz-değerlendirme matrisi, kaynağından hesaplanmış bir aralıklı tekrar takvimi, mülakat günü için pratik bir protokol ve seri boyunca açık bıraktığım borçların provası. Kırk bir, bu serideki son makale.
+Kalıp elinde, ama hangi konuda koşul satırını boş bırakacağını henüz bilmiyorsun. Serinin son yazısı bunu sınavdan önce ortaya çıkarmaya ve kalan zamanı ona göre bölmeye ayrılmış.
 
 ## Kaynakça
 
-- Boğaziçi Üniversitesi Bilgisayar Mühendisliği Bölümü. *M.Sc. in Computer Engineering* — bilimsel mülakatı en az iki öğretim üyesinin yürütmesi, her görüşmenin görüşmecinin ofisinde 10 ya da 15 dakika sürmesi, telekonferansın adaya değil görüşmeciye bağlı olması ve görüşmenin içeriğinin birebir tanımı: "The interview involves a discussion of the candidate's past academic record, research direction, skillset, and technical knowledge." Kabul kararının mülakat performansının yanında öğretim üyesi değerlendirmeleri, transkriptler ve referans mektuplarıyla birlikte verilmesi. Sayfa bu makale yazılırken yeniden doğrulandı; resmî süreç bilgisi değişebilir, karar vermeden önce güncel hâlini kendin kontrol et. [Bağlantı](https://cmpe.bogazici.edu.tr/graduate/ms-program/)
-- Fiorella, L. & Mayer, R. E. *The relative benefits of learning by teaching and teaching expectancy*, Contemporary Educational Psychology, cilt 38, sayı 4, 2013, s. 281–288 — bir konuyu sonradan anlatma beklentisiyle çalışmanın kavrama testindeki ölçülebilir katkısı ve gerçekten anlatmanın kazanımı kalıcı kılması. Bu makaledeki "sesli prova" disiplininin dayanağıdır; buradaki hiçbir sayı bu kaynaktan alınmamıştır. [Bağlantı](https://doi.org/10.1016/j.cedpsych.2013.06.001)
+- Boğaziçi Üniversitesi Bilgisayar Mühendisliği Bölümü. *M.Sc. in Computer Engineering* — bütün yüksek lisans adaylarının yazılı bilim sınavına girmesi ve zorunlu üç sorunun bilgisayar ve programlamaya girişten gelmesi (erişim: 24 Aralık 2026). Sayfa Aralık 2026'da değişti ve yeniden değişebilir; karar vermeden önce güncel hâlini kendin kontrol et. [Bağlantı](https://cmpe.bogazici.edu.tr/graduate/ms-program/)
+- Boğaziçi Üniversitesi Bilgisayar Mühendisliği Bölümü. *Ph.D. in Computer Engineering* — doktorada yazılı sınavı geçenlerin sözlü bilim sınavına girmesi (erişim: 24 Aralık 2026). [Bağlantı](https://cmpe.bogazici.edu.tr/graduate/phd-program/)
+- Sedgewick, R. & Wayne, K. *Algorithms*, 4. baskı, bölüm 2.2 Mergesort — karşılaştırarak çalışan hiçbir sıralamanın lg(n!), yani yaklaşık n lg n karşılaştırmanın altını garanti edememesi, birleştirmeli sıralamanın bu sınıra mertebe olarak ulaşması ve ek belleksiz birleştirmenin mümkün ama karmaşık olması. [Bağlantı](https://algs4.cs.princeton.edu/22mergesort/)
+- Huang, B.-C. & Langston, M. A. *Practical In-Place Merging*, Communications of the ACM, cilt 31, sayı 3, 1988, s. 348–352 — iki sıralı listeyi sabit ek bellekle doğrusal zamanda birleştiren yöntem; yalnız özeti okundu. [Bağlantı](https://doi.org/10.1145/42392.42403)
+- Lehman, E., Leighton, F. T. & Meyer, A. R. *Mathematics for Computer Science*, MIT OpenCourseWare 6.042J, Bahar 2015, bölüm 5.4.5 — kısmi doğruluk ile sonlanmanın ayrı ayrı gösterilmesi. [Bağlantı](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf)

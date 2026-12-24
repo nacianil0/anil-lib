@@ -59,7 +59,7 @@
   <text x="485" y="255" font-size="13" text-anchor="middle" fill="var(--text)">E</text>
 
   <text x="375" y="288" font-size="13" fill="var(--text-faint)">A'ya uzaklıklar: A 0 · C 3 · B 4 · E 7 · D 8</text>
-  <text x="15" y="288" font-size="13" fill="var(--text-faint)">seçilen kenarlar: A–C, B–C, B–D, D–E</text>
+  <text x="15" y="288" font-size="13" fill="var(--text-faint)">A'ya uzaklıklar: A 0 · C 3 · B 5 · D 10 · E 11</text>
 
-  <text x="15" y="310" font-size="13" fill="var(--text-muted)">Aynı graf, iki farklı ağaç: MST toplamı, en kısa yollar ağacı her düğüme uzaklığı en küçük yapar.</text>
+  <text x="15" y="310" font-size="13" fill="var(--text-muted)">Kalın kenarlar seçilenler. Soldaki ağacın toplamı, sağdakinin A'ya uzaklıkları en küçük.</text>
 </svg>

@@ -1,13 +1,13 @@
 ---
 article_id: "article_8b402a30-5d8c-43c1-8b85-c61950e09a28"
 slug: "agaclar-ve-ikili-arama-agaclari"
-source_hash: sha256:bfa0e206ac288c2dbf7a5ad1577a69d45e79a0da68954c89aa94e30e8d31c689
+source_hash: sha256:8831cf50db0a7a89f7ff4e6b12546808c88a7a7d5a8964d04cd5089f4470e186
 approved_at: 2026-12-24
 explains: ["ikili arama ağacı", "yükseklik"]
 relies_on: ["düğüm", "ağaç", "bağlı liste", "en kötü durum"]
 ---
 
-Bir karşılaştırmayla adayların bir bölümünü bakmadan eleyebilmek için, elediğin yerde aradığının bulunamayacağından emin olman gerekir. Sıralı dizi bu güveni verir, ama araya eleman eklemek arkadakileri kaydırır. Her elemanı bir sonrakini gösteren bağlı listede ekleme ucuzdur, ama yerini bulmak için baştan yürürsün. **İkili arama ağacı** ikisini birleştirmeye çalışır. Her düğüm bir anahtar taşır ve en çok iki çocuğu olur; solundan aşağı inince karşılaşılan bütün anahtarlar ondan küçük, sağından inince karşılaşılanların hepsi büyüktür.
+Tek bir karşılaştırmayla adayların bir bölümünü bakmadan eleyebilmek için, elediğin yerde aradığının bulunamayacağından emin olman gerekir. Sıralı dizi bu güveni verir, ama araya eleman eklemek arkadakileri kaydırır. Her elemanı bir sonrakini gösteren bağlı listede ekleme ucuzdur, ama yerini bulmak için baştan yürürsün. **İkili arama ağacı** ikisini birleştirmeye çalışır. Her düğüm bir anahtar taşır ve en çok iki çocuğu olur; solundan aşağı inince karşılaşılan bütün anahtarlar ondan küçük, sağından inince karşılaşılanların hepsi büyüktür.
 
 "Bütün" sözü aramanın gereğidir. En üstteki düğümden, kökten başlarsın; aradığın küçükse sola, büyükse sağa inersin, öbür tarafa bakmazsın. Kökü 10, solu 5, sağı 15, 15'in solu 8 olan bir ağaç düşün. Her çocuk ebeveynine göre doğru tarafta. 8'i ararsan 10'dan sola, 5'e gelir, 5'in sağını boş bulursun. Arama "yok" der, oysa 8 kökün sağında duruyor. Söz yalnız çocuklar için verilince, elenen tarafın alt katlarında aradığın anahtar kalabiliyor.
 

@@ -12,7 +12,7 @@ tags:
   - monoid
   - kafes
   - boolean-cebiri
-content_hash: sha256:765583b7719438c8511e70fc7c737ec3b4b3c0132cd48a43efb3faee4c56200f
+content_hash: sha256:1d409d77ce4a42ee4badc661ed10a1606cc9531480c187c278741e27922d9503
 classification_version: 1
 classification_batch: 2
 revised_at: "2026-12-24"
@@ -148,7 +148,7 @@ Yukarıdaki ilk adım, x·y + x·y′ = x, yalnız bir harfte ayrılan iki terim
 
 ## Mülakatta nasıl görünür
 
-Bu konudan gelen bir soruda, kâğıt başında da doktoranın sözlüsünde de senden bir yapıyı adım adım sınaman beklenir. Şunu dene: tam sayılarda a ∗ b = a + b + 1 işlemi grup kurar mı? Sonuç tam sayıdır, işlem kapalıdır. (a ∗ b) ∗ c de a ∗ (b ∗ c) de a + b + c + 2 verir, birleşmelidir. Birim eleman 0 değildir: a + e + 1 = a olması için e = −1 gerekir. Tersi de bu birime göre ararsın: a + b + 1 = −1, yani b = −a − 2. Dördü de sağlandı, gruptur.
+Bu konudan gelen bir soruda senden bir yapıyı adım adım sınaman beklenir. Şunu dene: tam sayılarda a ∗ b = a + b + 1 işlemi grup kurar mı? Sonuç tam sayıdır, işlem kapalıdır. (a ∗ b) ∗ c de a ∗ (b ∗ c) de a + b + c + 2 verir, birleşmelidir. Birim eleman 0 değildir: a + e + 1 = a olması için e = −1 gerekir. Tersi de bu birime göre ararsın: a + b + 1 = −1, yani b = −a − 2. Dördü de sağlandı, gruptur.
 
 Cevap hayırsa kırılan kuralı bir sayıyla göster ve orada dur: mod 6 çarpmada {1, …, 5} için ters aramaya geçmeden 2 · 3 ≡ 0 yeter. Çarpmada birim eleman 1'dir; 0 ise her şeyi 0 yapan yutan elemandır ve tersi yoktur. İfade kısaltırken her adımın yanına kullandığın yasanın adını ekle, sonucu doğruluk tablosuyla denetle.
 

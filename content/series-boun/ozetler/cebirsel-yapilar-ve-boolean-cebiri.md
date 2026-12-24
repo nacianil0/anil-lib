@@ -1,7 +1,7 @@
 ---
 article_id: "article_af059184-faf5-4f7e-a38f-72e361d05f4a"
 slug: "cebirsel-yapilar-ve-boolean-cebiri"
-source_hash: sha256:765583b7719438c8511e70fc7c737ec3b4b3c0132cd48a43efb3faee4c56200f
+source_hash: sha256:1d409d77ce4a42ee4badc661ed10a1606cc9531480c187c278741e27922d9503
 approved_at: 2026-12-24
 explains: ["kapalılık", "birleşme", "birim eleman", "ters eleman", "grup", "boolean cebiri"]
 relies_on: ["küme", "önerme"]

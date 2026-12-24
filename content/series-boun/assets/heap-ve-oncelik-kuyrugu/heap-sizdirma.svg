@@ -7,6 +7,7 @@
 
   <text x="20" y="28" font-size="13" fill="var(--text)">yukarı sızdırma (ekleme)</text>
   <text x="380" y="28" font-size="13" fill="var(--text)">aşağı sızdırma (en küçüğü alma)</text>
+  <text x="380" y="50" font-size="13" fill="var(--text-muted)">1 çıktı, sondaki 5 köke taşındı</text>
 
   <line x1="365" y1="44" x2="365" y2="300" stroke="var(--border)" stroke-width="1.2" />
 

@@ -12,7 +12,7 @@ tags:
   - celiskiyle-ispat
   - karsi-ornek
   - kok-iki
-content_hash: sha256:bf076b9c0a1eca7706b55d3830dcff1fbacd1878536c709cba5256c0b2915bc6
+content_hash: sha256:f2bd0327a65dc5610f9a341c883d3f3c7db1bceb20dc6b4b7e330ddb522d5544
 classification_version: 1
 classification_batch: 0
 revised_at: "2026-12-24"
@@ -174,7 +174,7 @@ Dördünün de ortak paydası şu: ispatın bir yerinde, gerekçesi söylenmeyen
 
 ## Mülakatta nasıl görünür
 
-Yazılı sınavda okuyanın aklına gelecek soruyu ispatın kâğıtta cevaplaması gerekir; doktora adayına aynı soruyu sözlüde biri sorabilir. √2 ispatında şu üçüne hazır ol: neden çelişkiyle ispatladın, "kare çiftse sayının kendisi çift" adımını nereden biliyorsun, 2'nin yerine başka bir sayı koyarsan ispat yine yürür mü? İlk ikisini cevapladık: değilleme eline bir kesir veriyordu, ara adım da çiftlik lemmasıydı. Üçüncüsünü okumadan önce √3, √4 ve √8 için kendin dene; her birinde lemmayı "a² 2'nin katıysa a da 2'nin katıdır" diye oku, 2'nin yerine o sayıyı yaz ve cümlenin hâlâ doğru olup olmadığına bak.
+Okuyanın aklına gelecek soruyu ispatın kendisi cevaplamalıdır. √2 ispatında şu üçüne hazır ol: neden çelişkiyle ispatladın, "kare çiftse sayının kendisi çift" adımını nereden biliyorsun, 2'nin yerine başka bir sayı koyarsan ispat yine yürür mü? İlk ikisini cevapladık: değilleme eline bir kesir veriyordu, ara adım da çiftlik lemmasıydı. Üçüncüsünü okumadan önce √3, √4 ve √8 için kendin dene; her birinde lemmayı "a² 2'nin katıysa a da 2'nin katıdır" diye oku, 2'nin yerine o sayıyı yaz ve cümlenin hâlâ doğru olup olmadığına bak.
 
 **√3.** Lemmanın yerine "a² 3'ün katıysa a da 3'ün katıdır" gerekir. Karşıt tersini iki durumda gösterirsin, çünkü 3'ün katı olmayan a ya 3k + 1 ya 3k + 2'dir. Kareleri 3(3k² + 2k) + 1 ve 3(3k² + 4k + 1) + 1'dir; ikisi de 3'ün katı değildir. Lemma tutar. a² = 3b² eşitliğinde a = 3k yazınca b² = 3k² kalır, 3 ikisini de böler ve çelişki yine gelir. √3 irrasyoneldir.
 

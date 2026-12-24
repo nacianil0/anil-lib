@@ -12,7 +12,7 @@ tags:
   - yigin
   - kuyruk
   - amortize-maliyet
-content_hash: sha256:bb087f2ff9c9e1bc6a79d62411c1119f7f343df6d5771379fc1a7657e8806ff5
+content_hash: sha256:d900863115ebfb185e84ffa13d727463b20fe9c63e538bbb6eb761688a347321
 classification_version: 1
 classification_batch: 3
 revised_at: "2026-12-24"
@@ -135,7 +135,7 @@ Tablodan çıkan tek cümlelik kural şudur: **dizi konumu, bağlı liste yapıy
 
 ## Mülakatta nasıl görünür
 
-Bir yapı adı tek başına gerekçe taşımaz; yazılı kâğıtta da doktora sözlüsünde de seçimin nedenini cevabın içinde senin kurman gerekir. Önce ihtiyaç duyulan işlemleri say ve hangisinin sık olduğunu belirt. Sonra yapıyı seç ve seçimi tek bir maliyet hücresine dayandır. Ardından vazgeçtiğin şeyi yaz; yazılıda "neden öteki değil?" diye soran olmayacağı için bunu sen söylemelisin. En sonda ek bellek maliyetini ekle.
+Bir yapı adı tek başına gerekçe taşımaz; seçimin nedenini cevabın içinde senin kurman gerekir. Önce ihtiyaç duyulan işlemleri say ve hangisinin sık olduğunu belirt. Sonra yapıyı seç ve seçimi tek bir maliyet hücresine dayandır. Ardından vazgeçtiğin şeyi yaz; yazılıda "neden öteki değil?" diye soran olmayacağı için bunu sen söylemelisin. En sonda ek bellek maliyetini ekle.
 
 "Son yüz işlemi geri alınabilir tutmam gerekiyor" isteğinde geri alma en son işlemi ister; bu yığın davranışıdır. Ama "son yüz" sözü, 101. işlemde en eskisini düşürmeni de ister ve yığın alttan düşüremez. Yüz hücrelik dairesel tamponda yeni işlem en eskisinin üstüne yazılır, geri alma en son yazılandan geriye gider; ikisi de sabit zamanlıdır. Sınır olmasaydı dinamik dizi üstünde bir yığın yeterdi.
 

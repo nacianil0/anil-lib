@@ -1,10 +1,10 @@
-<svg viewBox="0 0 720 356" xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="0 0 720 382" xmlns="http://www.w3.org/2000/svg">
   <text x="20" y="24" font-size="13" fill="var(--text)">naif bölme: 4 alt problem</text>
   <text x="20" y="46" font-size="13" fill="var(--text-muted)">T(n) = 4T(n/2) + Θ(n)</text>
   <text x="375" y="24" font-size="13" fill="var(--text)">Karatsuba: 3 alt problem</text>
   <text x="375" y="46" font-size="13" fill="var(--text-muted)">T(n) = 3T(n/2) + Θ(n)</text>
 
-  <line x1="360" y1="16" x2="360" y2="284" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 4" />
+  <line x1="360" y1="16" x2="360" y2="306" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 4" />
 
   <line x1="182" y1="84" x2="62" y2="112" stroke="var(--border)" stroke-width="1.2" />
   <line x1="182" y1="84" x2="142" y2="112" stroke="var(--border)" stroke-width="1.2" />
@@ -57,9 +57,10 @@
   <rect x="325" y="158" width="14" height="16" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="1.1" />
   <text x="182" y="196" font-size="13" text-anchor="middle" fill="var(--text-muted)">16 düğüm, her biri n/4 · …</text>
 
-  <text x="20" y="228" font-size="13" fill="var(--text)">derinlik = log₂ n</text>
-  <text x="20" y="250" font-size="13" fill="var(--text)">yaprak = 4^(log₂ n) = n²</text>
-  <text x="20" y="272" font-size="13" fill="var(--accent)">⇒ Θ(n²) — okul yöntemiyle aynı sınıf</text>
+  <text x="20" y="228" font-size="13" fill="var(--text)">bir seviyede çarpım işi: 4 × 1/4 = 1 kat</text>
+  <text x="20" y="250" font-size="13" fill="var(--text)">derinlik = log₂ n</text>
+  <text x="20" y="272" font-size="13" fill="var(--text)">yaprak = 4^(log₂ n) = n²</text>
+  <text x="20" y="294" font-size="13" fill="var(--accent)">⇒ Θ(n²), okul yöntemiyle aynı sınıf</text>
 
   <line x1="537" y1="84" x2="435" y2="112" stroke="var(--border)" stroke-width="1.2" />
   <line x1="537" y1="84" x2="537" y2="112" stroke="var(--border)" stroke-width="1.2" />
@@ -95,11 +96,12 @@
   <rect x="660" y="158" width="26" height="16" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="1.1" />
   <text x="537" y="196" font-size="13" text-anchor="middle" fill="var(--text-muted)">9 düğüm, her biri n/4 · …</text>
 
-  <text x="375" y="228" font-size="13" fill="var(--text)">derinlik = log₂ n</text>
-  <text x="375" y="250" font-size="13" fill="var(--text)">yaprak = 3^(log₂ n) = n^(log₂ 3)</text>
-  <text x="375" y="272" font-size="13" fill="var(--accent)">⇒ Θ(n^1,585)</text>
+  <text x="375" y="228" font-size="13" fill="var(--text)">bir seviyede çarpım işi: 3 × 1/4 = 3/4 kat</text>
+  <text x="375" y="250" font-size="13" fill="var(--text)">derinlik = log₂ n</text>
+  <text x="375" y="272" font-size="13" fill="var(--text)">yaprak = 3^(log₂ n) = n^(log₂ 3)</text>
+  <text x="375" y="294" font-size="13" fill="var(--accent)">⇒ yaklaşık Θ(n^1,585)</text>
 
-  <line x1="20" y1="298" x2="700" y2="298" stroke="var(--border)" stroke-width="1" />
-  <text x="20" y="322" font-size="13" fill="var(--text)">değişen tek şey alt problem sayısıdır: küçülme çarpanı b ve birleştirme maliyeti g(n) aynı kaldı</text>
-  <text x="20" y="344" font-size="13" fill="var(--text)">n = 1024 basamakta yaprak sayısı 1.048.576'ya karşı 59.049 — yaklaşık 18 kat</text>
+  <line x1="20" y1="322" x2="700" y2="322" stroke="var(--border)" stroke-width="1" />
+  <text x="20" y="346" font-size="13" fill="var(--text)">birleştirme iki yanda da Θ(n); Karatsuba'da daha çok toplama var, sabiti daha büyük</text>
+  <text x="20" y="368" font-size="13" fill="var(--text)">n = 1.024 basamakta yaprak sayısı: 1.048.576'ya karşı 59.049, yaklaşık 18'de bir</text>
 </svg>

@@ -35,12 +35,12 @@
   <text x="378" y="60" font-size="13" fill="var(--text)">1 · Karşılıklı dışlama</text>
   <text x="392" y="78" font-size="13" fill="var(--text-muted)">kaldır: kilitsiz veri yapısı (CAS)</text>
   <text x="378" y="104" font-size="13" fill="var(--text)">2 · Elde tutup bekleme</text>
-  <text x="392" y="122" font-size="13" fill="var(--text-muted)">kaldır: bütün kilitleri tek seferde al</text>
+  <text x="392" y="122" font-size="13" fill="var(--text-muted)">kaldır: hepsini baştan al ya da önce bırak</text>
   <text x="378" y="148" font-size="13" fill="var(--text)">3 · Önkesmesizlik</text>
   <text x="392" y="166" font-size="13" fill="var(--text-muted)">kaldır: deneme kilidiyle geri çekil</text>
   <text x="378" y="192" font-size="13" fill="var(--accent)">4 · Döngüsel bekleme</text>
   <text x="392" y="210" font-size="13" fill="var(--accent)">kaldır: küresel kilit sırası koy</text>
-  <text x="378" y="230" font-size="13" fill="var(--text-muted)">Pratikte en çok kullanılan dördüncüsüdür.</text>
+  <text x="378" y="230" font-size="13" fill="var(--text-muted)">Yeni kodda en yaygın yol dördüncüsüdür.</text>
 
   <text x="15" y="262" font-size="13" fill="var(--text)">Dördünden biri sağlanmazsa kilitlenme olamaz; dördüne izin veren kodda bile zorunlu değildir.</text>
   <text x="15" y="280" font-size="13" fill="var(--text-muted)">Kaba kuvvetle taradım: ters sırada 19 erişilebilir durumun yalnızca 1'i kilitlenme;</text>

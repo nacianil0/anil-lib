@@ -1,7 +1,7 @@
 ---
 article_id: "article_8f8aabe8-a41a-4f75-b02f-62c8ae0ebf0c"
 slug: "diziler-bagli-listeler-yigin-ve-kuyruk"
-source_hash: sha256:bb087f2ff9c9e1bc6a79d62411c1119f7f343df6d5771379fc1a7657e8806ff5
+source_hash: sha256:d900863115ebfb185e84ffa13d727463b20fe9c63e538bbb6eb761688a347321
 approved_at: 2026-12-24
 explains: ["dizi", "bağlı liste", "amortize maliyet", "yığın", "kuyruk"]
 relies_on: []

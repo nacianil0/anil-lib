@@ -7,7 +7,7 @@ explains: ["big-o", "en kötü durum", "sabit çarpan"]
 relies_on: []
 ---
 
-Bir çözümün pahalı olup olmadığını kaç saniye sürdüğünden değil, girdi büyürken attığı adım sayısının nasıl arttığından anlarsın. Daha hızlı bir makine ya da başka bir dil her adımın fiyatını değiştirir, yani süreyi kabaca, girdinin boyutuna bağlı olmayan bir sayıyla çarpar. Saniyeler değişir ama girdi ikiye katlanınca işin kaç katına çıktığı aynı kalır. Bu yüzden iki çözümü hangi bilgisayarda çalışacaklarını bilmeden karşılaştırabilirsin.
+Pahalı bir çözümü kaç saniye sürdüğünden değil, girdi büyürken attığı adım sayısının nasıl arttığından tanırsın. Daha hızlı bir makine ya da başka bir dil her adımın fiyatını değiştirir, yani süreyi kabaca, girdinin boyutuna bağlı olmayan bir sayıyla çarpar. Saniyeler değişir ama girdi ikiye katlanınca işin kaç katına çıktığı aynı kalır. Bu yüzden iki çözümü hangi bilgisayarda çalışacaklarını bilmeden karşılaştırabilirsin.
 
 Bir milyon kayıtta aynı değerin iki kez geçip geçmediğini aradığını düşün. Önce n'nin ne olduğunu söyle: burada kayıt sayısı. Sonra tekrar eden işi, yani karşılaştırmaları say. Birinci çözüm bütün ikililere bakar: ilk kaydı kalan n − 1 kayıtla, ikinciyi kalan n − 2 kayıtla karşılaştırır ve toplam n(n − 1)/2 adım atar. n ikiye katlanınca iş yaklaşık dört katına çıkar. İkinci çözüm önce kayıtları sıralar; eş değerler yan yana geldiği için komşulara bakmak yeter. İyi bir sıralama n log₂n dolayında adım atar. log₂n, n'yi 1'e inene kadar kaç kez ikiye böleceğini söyler ve bir milyon için yaklaşık 20'dir.
 

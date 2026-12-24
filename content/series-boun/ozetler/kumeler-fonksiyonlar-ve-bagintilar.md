@@ -1,7 +1,7 @@
 ---
 article_id: "article_e191a849-82e5-42ea-9ea6-9d15a88398fe"
 slug: "kumeler-fonksiyonlar-ve-bagintilar"
-source_hash: sha256:b895fcf7fe4032e58e63269919d71e069238d3a6cba529c65f78a2333d5b40a8
+source_hash: sha256:a69999546ccb1a7159ece35c53ba09074c42efff243f05749a7126bf29d1f97c
 approved_at: 2026-12-24
 explains: ["küme", "fonksiyon", "birebir", "örten", "denklik bağıntısı", "parçalanış", "kısmi sıra"]
 relies_on: []

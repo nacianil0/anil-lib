@@ -5,132 +5,189 @@ slug: sanal-bellek-talep-sayfalama-ve-degistirme
 category: operating-systems
 level: advanced
 reading_order: 33
-summary: "Önceki makale adres uzayının fiziksel belleğe sığdığını varsayıyordu. Bu makale o varsayımı kaldırıyor: sayfa tablosu girdisindeki bulunma biti sıfırsa erişim bir sayfa hatasına dönüşür, işletim sistemi sayfayı diskten getirir ve komut yeniden denenir. Ardından asıl soru geliyor — bellek doluysa hangi sayfa çıkarılmalı? Önce ölçüt tanımlanıyor (ortalama bellek erişim süresi), sonra optimal, FIFO ve LRU aynı erişim dizisi üzerinde yarıştırılıyor, Belady anomalisi gösteriliyor ve kusursuz LRU'nun neden uygulanamadığı ile saat algoritmasının onu nasıl yaklaştırdığı anlatılıyor. Bütün isabet oranları kendi programımla üretildi."
+summary: "Programların ayırdığı sayfalar belleğe sığmadığında bir bölümü diskte bekler. Yer açmak gerektiğinde hangisini çıkarırsın, seçiminin iyi olup olmadığını nasıl ölçersin ve bunu her erişimde kayıt tutmadan nasıl yaparsın?"
 tags:
   - sanal-bellek
   - sayfa-hatasi
   - talep-sayfalama
   - degistirme-ilkeleri
   - thrashing
-content_hash: sha256:68ba5373f8d35865643d4fb6b69b2cc4a0b05028c3f60296fe6709fbe792faf3
+content_hash: sha256:dbac0069ee6fc68f2a5bac36841568aaf6a61bd05cad80a077dd93cfb31ee88a
 classification_version: 1
 classification_batch: 10
+revised_at: "2026-12-24"
+revision_note: "Dayanılabilir ıska oranı 10 ms'lik diskte yüzde bir değil, milyonda bir dolayında; x86'da yasak adres de sayfa hatası doğurur, ayrımı işletim sistemi yapar."
 ---
 ## Adres uzayı belleğe sığmazsa
 
-Önceki makale boyunca sessizce doğru kabul ettiğimiz bir varsayım vardı: her sürecin adres uzayı fiziksel belleğe sığıyor. Sayfalama bu varsayımı çok daha yaşanabilir kıldı, çünkü artık adres uzayının kullanılmayan orta kısmına hiç çerçeve ayrılmıyor. Ama varsayım hâlâ yerinde duruyordu.
+Bilgisayarında 8 GB bellek takılı, açık programların ayırdığı sayfaların toplamı 12 GB. Yine de hepsi çalışıyor. Bu nasıl olabilir?
 
-Şimdi kaldıralım. Sistemde aynı anda çok sayıda süreç var ve hepsinin **etkin olarak kullandığı** sayfaların toplamı fiziksel bellekten büyük olabilir. Üstelik programcıya "istediğin kadar büyük bir adres uzayın var" yanılsamasını vermek istiyoruz; bu yanılsama, süreçler makalesindeki heap'in sınırsızca büyüyebiliyormuş gibi görünmesinin de temeli.
+İki toplamı ayırınca olur. Süreçlerin **ayırdığı** sayfalar belleğe sığmıyor, ama kısa bir sürede **dokundukları** sayfalar çok daha az: hata kolları nadiren çalışır, açılışta okunan ayarlara bir daha bakılmaz. Dokunulmayan sayfalar diskte bekleyebilir. Programın adres uzayını fiziksel belleğin boyundan ayıran bu düzene **sanal bellek (virtual memory)** denir. Sayfa sürecindir; o an bellekte olması gerekmez.
 
-Çözüm, bellek hiyerarşisine bir kat daha eklemektir: diskte, sayfaların geçici olarak barınabileceği bir alan ayrılır. Buna **takas alanı (swap space)** denir ve işletim sistemi oraya sayfa boyutunda birimlerle yazar, oradan sayfa boyutunda birimlerle okur. Bir sayfa uzun süre kullanılmıyorsa diske gönderilir, çerçevesi bir başkasına verilir.
+Diskte sayfalar için ayrılan yerin adı **takas alanıdır (swap space)**; işletim sistemi oraya sayfa sayfa yazar, oradan sayfa sayfa okur. Yer gerektiğinde bir süredir dokunulmamış bir sayfa çıkarılır ve içeriği değişmişse önce takas alanına yazılır. Diskte aynısı zaten duran sayfa yazılmadan bırakılır; programın kodu örneğin kendi dosyasındadır. Böylece sınır belleğin kendisi olmaktan çıkar, kabaca bellek ile takas alanının toplamı olur.
 
 ## Bulunma biti ve sayfa hatası
 
-Bir sayfanın bellekte olup olmadığını donanım nereden bilir? Cevap, önceki makalede adını anıp geçtiğimiz bir bitte: sayfa tablosu girdisindeki **bulunma biti (present bit)**. Bit 1 ise sayfa fiziksel bellektedir ve çeviri her zamanki gibi yürür. Bit 0 ise sayfa bellekte değildir, diskte bir yerdedir.
+Bir sayfanın bellekte olup olmadığını donanım, sayfa tablosu girdisindeki **bulunma bitinden (present bit)** anlar. Bit 1 ise çeviri her zamanki gibi yürür. Bit 0 ise sayfa o an bellekte değildir. Kopyası takas alanında ya da programın dosyasında olabilir. Yeni ayrılan bir sayfanın ise henüz hiçbir yerde kopyası yoktur: ilk dokunuşta işletim sistemi sıfırlanmış bir çerçeve verir ve disk çalışmaz.
 
-Bellekte olmayan bir sayfaya erişmeye **sayfa hatası (page fault)** denir. Adlandırma aslında biraz talihsizdir ve kaynağın kendisi de bunu söyler: erişim tümüyle meşrudur — sayfa sürecin adres uzayına eşlenmiştir, yalnızca o an bellekte değildir — dolayısıyla adı "hata" değil "ıska" olmalıydı. Ad, donanımın davranışından geliyor: donanım çözemediği bir durumla karşılaşınca yapabileceği tek şeyi yapar, denetimi işletim sistemine devreder. Bu, işletim sistemi makalesinde tanımladığımız **tuzağın** ta kendisidir; yasadışı bir erişimde olan da aynı şey olduğu için ikisi aynı adı taşır.
+Bit 0 iken yapılan erişim **sayfa hatası (page fault)** doğurur. Donanım çeviriyi tamamlayamaz ve denetimi işletim sistemine bırakır. Program bunu istemediği için olay bir istisnadır; tuzak sözcüğünü geniş anlamda kullanan kaynaklar buna da tuzak der. Sistem çağrısından farkı dönüşte görünür. Orada sıradaki komuta geçilir, burada **aynı komut baştan çalışır**. Sayfa artık bellekte olduğu için komut bu kez tamamlanır ve program hiçbir şey fark etmez.
 
-Denetimi alan koda **sayfa hatası işleyicisi (page-fault handler)** denir ve işi şudur: sayfanın diskte nerede olduğunu bul, oku, sayfa tablosu girdisini güncelle, komutu yeniden dene. Diskteki adres genellikle sayfa tablosu girdisinin kendisinde saklanır — sayfa bellekte olmadığına göre çerçeve numarası alanı zaten boştur, orası disk adresi için kullanılır.
+Denetimi alan koda **sayfa hatası işleyicisi (page-fault handler)** denir. İşi, Şekil 1'de kesik çizgiyle ayrılan bölümdür ve sırası şudur:
 
-İki ayrıntı mülakatta ayırt edicidir. Birincisi: **sayfa hatasını donanım değil işletim sistemi işler**, hatta donanım yönetimli TLB'si olan makinelerde bile. Bunun iki gerekçesi var — disk erişimi zaten o kadar yavaştır ki yazılımın ek yükü yanında görünmez kalır, ve donanımın takas alanını, disk sürücüsünü, dosya sistemini anlaması gerekirdi. İkincisi: **disk okuması sürerken süreç engellenmiş durumdadır**, yani süreç durum makinesindeki üçüncü durumda; işlemci bu sırada başka bir sürece verilir. Giriş/çıkış ile hesaplamayı örtüştürme fikri, süreçler makalesinde iş parçacığı gerekçesi olarak gördüğümüz fikrin aynısıdır.
+1. **Adres sürecin mi?** Değilse süreç sonlandırılır.
+2. **Boş çerçeve var mı?** Yoksa bir kurban (victim) seçilir. Kurbanın girdisinde bulunma biti 0 yapılır, TLB'deki çevirisi silinir ve içeriği değişmişse diske yazılır. Eski çeviri kalsaydı, eski sahibi artık başkasının olan çerçeveyi kendi sayfası sanıp kullanmayı sürdürürdü.
+3. **Sayfa getirilir.** Diskteki yeri çoğu zaman girdinin kendisinde yazılıdır: sayfa bellekte olmadığına göre çerçeve numarasının alanı boştur. Okuma sürerken süreç engellenmiş durumdadır, işlemci hazır bir sürece verilir.
+4. **Girdi güncellenir.** Yeni çerçevenin numarası yazılır, bulunma biti 1 yapılır.
+5. **Aynı komut baştan çalıştırılır.**
 
-Şekil 1 bir bellek erişiminin bütün yollarını tek şemada topluyor.
+İlk sorunun nedeni, donanımın iki durumu ayırt edememesidir. x86'da girdide tek bit vardır; 0 olması sayfanın diskte beklediğini de, adresin sürece hiç verilmediğini de gösterebilir. Ders kitabının geçerli–geçersiz biti (valid–invalid bit) de böyledir. Geçerlilik ile bulunmayı iki ayrı bitte tutan modeller de vardır. Tek bitte ayrımı işletim sistemi yapar, çünkü sürece hangi adres aralıklarını verdiğini kendi kayıtlarında tutar. Bu yüzden sayfa hatası tek başına yasak erişim anlamına gelmez. Adı "hata" olsa da çoğu kez izinli bir erişimin ıskasıdır.
 
-![Soldan sağa ve yukarıdan aşağıya akan bir akış şeması. En üst satırda üç çerçeveli kutu var: sanal adres kutusundan TLB kutusuna bir ok gider, TLB kutusundan sağa giden okun üstünde isabet yazar ve ok fiziksel erişim kutusuna varır. TLB kutusundan aşağı inen ikinci bir ok vardır, sağında ıska yazar ve sayfa tablosu kutusuna varır. Sayfa tablosu kutusundan sağa giden okun üstünde bulunma biti bir yazar ve ok TLB'ye yaz komutu yenile kutusuna varır. Sayfa tablosu kutusundan aşağı inen okun sağında bulunma biti sıfır yazar ve ok vurgulanmış SAYFA HATASI kutusuna varır. SAYFA HATASI kutusundan sağa giden ok işletim sistemi diskten okur kutusuna, oradan aşağı inen ok PTE'yi güncelle yeniden dene kutusuna varır. Şemanın altında iki satır var: disk erişimi sürerken süreç engellenmiş durumdadır ve işlemci başka bir sürece verilir; sayfa hatası bir tuzaktır, donanım çözemediği durumda denetimi işletim sistemine verir](assets/sayfa-hatasi-akisi.svg "Şekil 1 — Aynı erişimin üç sonu var: TLB isabeti, tablo isabeti ya da diske gitmek")
+Bu işi neden donanım yapmıyor? TLB ıskasını x86 gibi işlemcilerde donanım kendisi çözer, çünkü orada iş birkaç bellek okumasıdır. Sayfa hatasında ise donanımın takas alanını ve disk sürücüsünü tanıması gerekirdi. Üstelik hızlanmanın bir faydası olmazdı: disk o kadar yavaştır ki yazılımın ek yükü onun yanında görünmez.
 
-> **Sesli anlat:** "Bir sayfa hatası olduğunda adım adım ne olur? Doksan saniye."
->
-> İyi bir cevabın omurgası: "Donanım sanal adresi çevirmek için önce TLB'ye bakar; ıska olursa sayfa tablosuna gider. Girdideki bulunma biti sıfırsa sayfa fiziksel bellekte değildir ve donanım bir tuzak doğurur; buna sayfa hatası denir, ama aslında meşru bir erişimin ıskasıdır. Denetimi işletim sistemindeki sayfa hatası işleyicisi alır. İşleyici, sayfanın disk üzerindeki yerini bulur — bu bilgi genellikle girdinin kullanılmayan çerçeve alanında saklanır — ve diske bir okuma isteği verir. Okuma sürerken süreç engellenmiş durumdadır, işlemci başka bir sürece verilir. Bellek doluysa işleyici önce bir çerçeve boşaltmak zorundadır; hangi sayfanın çıkacağına değiştirme ilkesi karar verir, ve çıkan sayfa değiştirilmişse önce diske yazılmalıdır. Okuma bitince işleyici sayfa tablosu girdisini günceller: bulunma bitini 1 yapar ve çerçeve numarasını yazar. Sonra komut yeniden denenir; bu sefer büyük ihtimalle TLB ıskası olur, o da tablodan karşılanır ve üçüncü denemede erişim isabet eder. Sayfa hatasını donanım değil işletim sistemi işler, çünkü disk zaten çok yavaştır ve donanımın takas alanını bilmesi gerekirdi."
+![Yukarıdan aşağıya akış şeması. Komut bir adrese erişir. TLB'de çeviri var mı: evetse belleğe eriş. Hayırsa bulunma biti 1 mi: evetse TLB'ye yaz, eriş. Hayırsa sayfa hatası olur ve kesik çizgili işletim sistemi alanına girilir. Adres sürecin mi: hayırsa süreci sonlandır. Evetse boş çerçeve var mı: evetse sayfayı getir, tablo girdisini yaz; hayırsa önce kurban seç, değişmişse yaz, sonra aynı kutuya geç. Bu kutudan çıkan ok en baştaki kutuya döner, yanında aynı komut baştan çalışır yazar](assets/sayfa-hatasi-akisi.svg "Şekil 1 — Bir erişimin dört yolu: TLB isabeti, tablo isabeti, sayfayı getirip baştan deneme ya da sonlandırma")
 
 ## Bellek doluysa: değiştirme ve ölçüt
 
-Bir sayfayı getirmek için çoğu zaman bir sayfayı çıkarmak gerekir. Hangisini? Buna karar veren kurala **değiştirme ilkesi (replacement policy)** denir ve doğru soruyu sormanın yolu, çizelgeleme makalesinde koyduğumuz disiplinden geçiyor: **ölçütü söylemeden "daha iyi" denemez.**
+Kurbanı seçen kurala **değiştirme ilkesi (replacement policy)** denir. İlkeleri karşılaştırmadan önce, çizelgelemede yaptığımız gibi, ölçütü koymak gerekir: neye göre daha iyi?
 
-Ölçüt, fiziksel belleği bir **önbellek** olarak görmekten çıkar. Bellek, adres uzaylarındaki bütün sayfaların bir alt kümesini tutar; iyi bir ilke ıska sayısını azaltır. Bunu tek bir sayıya çeviren büyüklük **ortalama bellek erişim süresidir (average memory access time, AMAT)**:
+Fiziksel bellek, adres uzaylarındaki bütün sayfaların bir bölümünü tutan bir **önbellektir**. Aranan sayfa bellekteyse isabet, değilse ıska olur. Iskaların bedelini tek sayıda toplayan ölçüt **ortalama bellek erişim süresidir (average memory access time, AMAT)**:
 
 ```
 AMAT = T_bellek + P_ıska × T_disk
 ```
 
-Sayı koyalım. Bellek erişimi 100 nanosaniye, disk erişimi 10 milisaniye olsun. İsabet oranı yüzde 90 ise AMAT = 100 ns + 0,1 × 10 ms = 1,0001 ms ≈ **1 milisaniye**. İsabet oranı yüzde 99,9'a çıkarsa AMAT = 100 ns + 0,001 × 10 ms = **10,1 mikrosaniyeye** iner — yaklaşık **yüz kat** hızlanma. İki hesabı da kendim yaptım; tam değerler kaynağın verdiği 1,0001 ms ve 10,1 mikrosaniyeyle aynıdır.
+Bellek süresi her durumda ödenir, çünkü ıskada da sayfa geldikten sonra belleğe erişirsin. Ders kitabı aynı ölçüte etkin erişim süresi (effective access time) der ve bellek süresini 1 − P_ıska ile çarpar; ıska seyrekken fark önemsizdir.
 
-Bu iki sayı, konunun tamamını özetliyor. Disk, bellekten yüz bin kat yavaş olduğu için **küçücük bir ıska oranı bile toplam maliyeti ele geçirir.** Sanal belleğin başarısı ilkelerin zekâsından çok, ıska oranını yüzde birin altına indirebilmesinden gelir.
+Bellek erişimi 100 nanosaniye, dönen bir diskten rastgele okuma 10 milisaniye olsun ve her ıska diske gitsin. İsabet yüzde 90 ise AMAT = 100 ns + 0,1 × 10 ms = 1,0001 ms ≈ **1 milisaniye**. İsabet yüzde 99,9'a çıkarsa AMAT = 100 ns + 0,001 × 10 ms = **10,1 mikrosaniye**. Yüz kat hızlandık, ama belleğin kendisi 0,1 mikrosaniyedir: binde bir ıskayla bile ortalama erişim belleğin **101 katı** sürüyor.
+
+Soruyu tersinden çöz. En çok yüzde 10 yavaşlamaya razıysan ıskalara ayırabileceğin süre 10 ns'dir. P_ıska × 10 ms ≤ 10 ns olmalı; ıska oranı **milyonda biri** geçemez. Önceki yazıda TLB'nin yüzde 99 isabeti erişimi yalnız yüzde 3 yavaşlatıyordu. Burada aynı yüzde 99, erişimi bin kat yavaşlatır, çünkü ıskanın bedeli birkaç bellek okuması yerine bir disk okumasıdır.
+
+Milyonda bir, dönen diskin sayısıdır. Sayfayı 100 mikrosaniyede okuyan bir flaş aygıtta binde bir ıska ortalamayı 200 ns'ye, belleğin iki katına çıkarır; yüzde 10'luk sınır da on binde bire gevşer. Aygıt ne olursa olsun hesap aynıdır: razı olduğun ek süreyi, bir ıskanın süresine böl.
 
 ## Optimal, FIFO, LRU
 
-Bir ilkeyi değerlendirmek için onu en iyisiyle karşılaştırırız. **Optimal ilke**, geleceğe bakıp **en uzak zamanda kullanılacak** sayfayı çıkarır ve ıska sayısını en aza indirir. Uygulanamaz — geleceği bilmiyoruz — ama bir referans noktası olarak paha biçilmezdir: "ilkem yüzde 80 isabet veriyor" tek başına anlamsızdır, "optimal yüzde 82 veriyor" cümlesiyle birlikte anlamlı olur.
+Bir ilkeyi değerlendirmek için yanına en iyisini koyarız. **Optimal ilke**, en geç istenecek sayfayı atar. Geleceği bilmediğimiz için uygulanamaz, ama ölçü çubuğudur: "ilkem yüzde 80 isabet veriyor" tek başına bir şey söylemez, "optimal yüzde 82 veriyor" ile birlikte söyler.
 
-Üç ilkeyi aynı erişim dizisi üzerinde koşturalım: 0, 1, 2, 0, 1, 3, 0, 3, 1, 2, 1 ve üç çerçeve. İlk üç erişim kaçınılmaz olarak ıskadır, çünkü önbellek boş başlar; bunlara **zorunlu ıska (compulsory miss)** denir.
+Üç çerçeve ve şu diziyi al: 0, 1, 2, 0, 1, 3, 0, 3, 1, 2, 1. Bir sayfaya ilk erişim hangi ilkeyi kullanırsan kullan ıskadır, çünkü sayfa daha önce hiç gelmemiştir. Buna **zorunlu ıska (compulsory miss)** denir. Dizide dört farklı sayfa olduğu için hiçbir değiştirme ilkesi dörtten az ıska yapamaz.
 
-**FIFO** en basit ilkedir: sayfalar geliş sırasına dizilir, çıkarma gerektiğinde en eski gelen atılır. Uygulaması çok kolaydır ve tek bir şeyi bilmez — sayfanın **önemini**. Bu dizide 0 numaralı sayfa defalarca kullanılmasına rağmen ilk giren olduğu için atılır ve hemen ardından geri istenir.
+İlk karar altıncı erişimde, 3 istenince gerekir. Bellekte 0, 1 ve 2 var; sırayla yedinci, dokuzuncu ve onuncu erişimde istenecekler. 0'ı atan, bedelini hemen sonraki erişimde öder. 2'yi atan onuncu erişime kadar bir şey ödemez.
 
-**LRU (least recently used)**, çizelgeleme makalesindeki kalıbı tekrarlar: geçmişe bakıp geleceği kestir. En uzun süredir kullanılmayan sayfayı çıkarır ve dayanağı **yerellik ilkesidir** — yakın geçmişte kullanılan sayfa yakın gelecekte de kullanılacaktır.
+En geç isteneni atmanın hiçbir zaman zarar etmediği aynı düşünceyle ispatlanır. Bir plan, en geç istenecek x yerine y'yi atıyor olsun. Sen x'i at, kalan kararlarda planı izle; iki bellek yalnız bir sayfada ayrılır, onda x, sende y vardır. Plan sonradan x'i atarsa sen de y'yi atarsın ve bellekler eşitlenir. Önce y istenirse plan ıska öder, sen ödemezsin; onun attığı sayfayı atıp x'i getirsen bile en çok aynı bedelle aynı duruma gelirsin. Tersi, yani önce x'in istenmesi olamaz, çünkü x en geç istenendir. Takası ilk ayrılıktan başlayıp her kararda yinelersen en iyi plan bile, ıskası artmadan optimal ilkeye dönüşür; demek ki hiçbir plan ondan az ıska yapamaz. Açgözlü algoritmalardaki değişim argümanı budur.
 
-Sonuçlar şöyle: optimal 6 isabet (yüzde 54,5), FIFO 4 isabet (yüzde 36,4), LRU 6 isabet. Bu dizide LRU optimalle **aynı** sonucu veriyor. Sayıları kendi programımla ürettim ve kaynağın verdiği oranlarla birebir uyuştuğunu gördüm. Şekil 2 üç ilkenin erişim erişim davranışını yan yana koyuyor.
+**FIFO (first in, first out)** en eski geleni atar. Altıncı erişimde bu 0'dır, çünkü ilk o gelmişti. Oysa 0'a iki erişim önce yeniden dokunulmuştu ve bir sonraki istek yine 0'dır. FIFO sayfanın yaşını bilir, önemini bilmez.
 
-![Izgara şeması: 0 1 2 0 1 3 0 3 1 2 1 erişim dizisi ve üç çerçeve; optimal, FIFO ve LRU satırlarında her erişime bir kare, dolu kare isabet, boş kare ıska. Üç satırda da ilk üç kare boş. Optimal ile LRU aynı desende: dördüncü, beşinci, yedinci, sekizinci, dokuzuncu ve on birinci kare dolu, 6 isabet, yüzde 54,5. FIFO'da yalnızca dördüncü, beşinci, sekizinci ve on birinci dolu, 4 isabet, yüzde 36,4. Alt satırlar: Belady anomalisinde FIFO 1 2 3 4 1 2 5 1 2 3 4 5 dizisinde 3 çerçevede 9, 4 çerçevede 10 ıska yapar, LRU ise 10 ve 8; kapsama özelliği anomaliyi engeller](assets/degistirme-karsilastirmasi.svg "Şekil 2 — Aynı dizi, üç ilke: FIFO sayfanın önemini değil yaşını bilir")
+**LRU (least recently used)** en uzun süredir dokunulmayanı atar: 2'yi. 2 ancak dört erişim sonra istenir. LRU'nun dayanağı **yerellik ilkesidir (principle of locality)**: az önce kullanılan sayfa büyük olasılıkla yakında yine kullanılır. Bu, programlarda gözlenen bir eğilimdir, güvence vermez.
 
-FIFO'nun bir tuhaflığı daha var. Önbelleği büyütmek isabet oranını artırmalı, değil mi? FIFO'da **artırmayabilir.** 1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5 dizisini kendi programımla koşturdum: FIFO üç çerçeveyle 9 ıska yapıyor, **dört çerçeveyle 10**. Buna **Belady anomalisi (Belady's anomaly)** denir. LRU'da bu imkânsızdır, çünkü LRU'nun **kapsama özelliği (stack property)** vardır: N + 1 boyutlu bir önbelleğin içeriği her zaman N boyutlunun içeriğini kapsar, dolayısıyla büyütmek isabet oranını ya korur ya artırır. Aynı diziyi LRU ile koşturduğumda üç çerçevede 10, dört çerçevede 8 ıska çıktı — beklendiği gibi. Bu özelliğin İngilizce adı *stack property*'dir, ama buradaki "stack" sayfaları son kullanım sırasına göre dizen bir listedir; veri yapıları makalesindeki yalnızca tepeden ekleyip çıkaran yığın gibi çalışmaz — ortadaki bir sayfa kullanılınca en üste taşınır.
+Dizinin sonunda optimal ve LRU 6 isabet (yüzde 54,5), FIFO 4 isabet (yüzde 36,4) yapar. Optimalin beş ıskasının dördü zorunluydu. LRU'nun optimale yetişmesi bu diziye özgüdür; dizi farkı göstermek için seçilmiştir. Şekil 2'de altıncı sütunda, üç ilkenin ilk kez ayrıldığı yere bak.
+
+![Üç çerçeveyle 0, 1, 2, 0, 1, 3, 0, 3, 1, 2, 1 dizisinin çizelgesi. Her erişim bir sütun; sütunda o erişimden sonra bellekte olan sayfalar, en altta sıradaki kurban, boyalı sütun isabet. Vurgulu altıncı sütunda 3 istenir: optimal ve LRU 2'yi, FIFO 0'ı atar. Optimal 6 isabet, atılanlar 2 ve 0. FIFO 4 isabet, atılanlar 0, 1, 2 ve 3. LRU 6 isabet, atılanlar 2 ve 0](assets/degistirme-karsilastirmasi.svg "Şekil 2 — Aynı dizi, üç ilke: FIFO sayfanın önemini değil yaşını bilir")
+
+Kâğıtta doldurduğun bir çizelgeyi şu Python işleviyle denetleyebilirsin. `bellek` listesinin başındaki sayfa sıradaki kurbandır:
+
+```
+def iska(dizi, cerceve, ilke):
+    bellek, say = [], 0
+    for s in dizi:
+        if s in bellek:
+            if ilke == "LRU":
+                bellek.remove(s)
+                bellek.append(s)
+            continue
+        say += 1
+        if len(bellek) == cerceve:
+            bellek.pop(0)
+        bellek.append(s)
+    return say
+```
+
+İki ilkeyi ayıran, isabetteki `if` bloğudur: LRU, dokunulan sayfanın yaşını sıfırlayan bir FIFO'dur.
+
+Belleği büyütmek ıskayı azaltmalı, değil mi? FIFO'da **artırabilir**. 1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5 dizisinde FIFO üç çerçeveyle 9, **dört çerçeveyle 10** ıska yapar. 5'in yüklendiği ana bak. Üç çerçevede 1, 2 ve 5; dört çerçevede 2, 3, 4 ve 5 durur. Sıradaki istek 1'dir ve büyük bellekte yoktur. Büyük bellekte 1'e az önce dokunulmuş, bu bir isabet olmuştu. FIFO'da isabet yaşı yenilemediği için 1 en eski kaldı ve atıldı. Küçük bellekte ise 1 daha önce atılıp yeniden yüklendiği için gençti. Buna **Belady anomalisi (Belady's anomaly)** denir.
+
+LRU'da anomali olamaz ve ispatı kısadır. Sayfaları son dokunulma sırasına diz. Bu liste yalnız erişim dizisine bağlıdır, belleğin kaç çerçeve olduğunu bilmez. Üç çerçeveli LRU listenin ilk üçünü, dört çerçeveli ilk dördünü tutar. Küçük bellekteki her sayfa büyükte de vardır; küçükte isabet olan her erişim büyükte de isabettir. Buna **kapsama özelliği (stack property)** denir. "Stack" bu listenin adıdır, ama yalnız tepesinden işlem gören yığından farklıdır: ortadaki bir sayfaya dokununca o sayfa en üste taşınır.
+
+Aynı dizide LRU üç çerçevede 10, dört çerçevede 8 ıska yapar. Üç çerçevedeki 10, FIFO'nun 9'undan kötüdür. LRU'nun güvencesi, bellek büyüyünce bozulmamaktır; her dizide kazanmak değil.
 
 ## İş yükü ilkeyi seçtirir
 
-Küçük bir dizide iyi görünmek yetmez. Üç ayrı iş yükü üç ayrı ders verir.
+Küçük bir dizide iyi görünmek yetmez. Aşağıdaki ilk iki iş yükünün oranları kendi benzetimimden: 100 sayfa, 40 çerçeve, 10.000 erişim, 20 tekrarın ortalaması.
 
-**Yerelliği olmayan iş yükünde** — her erişim rastgele bir sayfaya — LRU, FIFO ve rastgele ilke **aynı** sonucu verir; isabet oranını yalnızca önbellek boyutu belirler. Buradan çıkan ders şudur: iş yükünde kullanılabilecek bir düzen yoksa geçmişe bakmanın hiçbir faydası yoktur.
+**Yerelliği olmayan iş yükünde** her sayfa her an eşit olasılıkla istenir. Bellekte hangi 40 sayfanın durduğu fark etmez, isabet yüzde 40'tır. LRU, FIFO ve kurbanı rastgele seçen ilke **aynı** sonucu verir: geçmiş gelecek hakkında bir şey söylemiyorsa ona bakmak kazandırmaz. Geleceği bilen optimal ise burada da yüzde 72 yapar.
 
-**Seksen-yirmi iş yükünde** — erişimlerin yüzde 80'i sayfaların yüzde 20'sine — LRU, FIFO'dan ve rastgele ilkeden daha iyi sonuç verir, çünkü sıcak sayfaları elinde tutar. Farkın ne kadar önemli olduğu ise ıskanın bedeline bağlıdır: kaynağın kendi deyişiyle cevap "duruma göre"dir; ıska pahalıysa küçük bir isabet artışı bile toplam süreyi belirgin biçimde düşürür.
+**Seksen-yirmi iş yükünde** erişimlerin yüzde 80'i sayfaların yüzde 20'sine gider. Bu 20 sayfanın her biri ortalama 25 erişimde bir, ötekiler 400 erişimde bir istenir. LRU'da her dokunuş sayfayı listenin başına alır; sık istenen sayfa, 40 sayfalık listenin sonuna düşmeden çoğu zaman yeniden istenir. FIFO'da dokunuş bir şey değiştirmez, sık istenen sayfa da sırası gelince atılır. İsabet FIFO'da yüzde 75, LRU'da 84, optimalde 91 çıkar. 10 ms'lik diskle ortalama erişim FIFO'da 2,5, LRU'da 1,6 milisaniyedir. LRU açıkça öndedir, ama ikisi de belleğin on bin katından yavaştır. İlke, belleğe sığmayan bir iş yükünü iyileştirir, kurtarmaz.
 
-**Döngüsel iş yükü** ise LRU'nun en kötü durumudur: 50 sayfa sırayla, sonra baştan. Bu iş yükünü 49 çerçeveyle kendi programımla koşturdum ve hem LRU hem FIFO **tam olarak sıfır isabet** verdi — 10.000 erişimin 10.000'i ıska. Sebep şudur: iki ilke de her seferinde, birazdan istenecek olan sayfayı atar. İlginç olan, aynı iş yükünde **rastgele** ilkenin daha iyi sonuç vermesidir; rastgeleliğin sessiz bir erdemi, tuhaf uç durumlarının olmamasıdır.
+**Döngüsel iş yükünde** 50 sayfa sırayla, sonra yine baştan istenir. 49 çerçeveyle LRU da FIFO da 10.000 erişimde **sıfır isabet** yapar. Yeni gelen her sayfa, en uzun süredir dokunulmayanı attırır; döngüde bir sonraki istek de odur. Rastgele seçimde kurban çoğu zaman daha geç istenecek bir sayfadır ve isabet yüzde 95,5'e çıkar. Elli çerçevede üçü de yüzde 99,5 yapar. Tek çerçeve eksikken geçmiş, her seferinde yanlış sayfayı gösteriyor.
 
-Karmaşıklık makalesinde ortalama durumun her zaman bir dağılım varsayımı taşıdığını söylemiştik. Burası o cümlenin en somut örneklerinden biri: LRU'nun üstünlüğü bir teorem değil, iş yükü hakkında bir bahistir.
+Karmaşıklık yazısında ortalama durumun her zaman bir dağılım varsayımı taşıdığını görmüştük. LRU'nun üstünlüğü de bir teorem değil, iş yükü hakkında bir bahistir.
 
 ## LRU'yu gerçekten uygulamak: saat algoritması
 
-Kusursuz LRU'nun bir sorunu var: **her bellek erişiminde** muhasebe yapmak gerekir. Erişilen sayfayı listenin başına taşımak, ya da her sayfa için bir zaman damgası güncellemek — hem de komut getirmeleri dahil her erişimde. Donanım zaman damgasını tutsa bile çıkarma anında bütün sayfaları taramak gerekir; 4 GB belleği 4 KB'lik sayfalara böldüğünde bir milyon sayfa eder ve bu taramayı her sayfa hatasında yapmak düşünülemez.
+Kusursuz LRU'nun sorunu, listeyi sayfa hatasında değil **her bellek erişiminde** güncellemek zorunda olmasıdır. Tek bir okumanın yanına birkaç işaretçi yazması eklenir. İşletim sistemi isabetleri görmez bile, çünkü isabette çeviriyi donanım tek başına yapar. Listeyi bırakıp donanıma her sayfanın son erişim zamanını yazdırsan, bu kez kurbanı bulmak için bütün sayfalara bakman gerekir. 4 GB bellekte 4 KB'lik sayfalardan bir milyon tane vardır; JavaScript'te düz bir döngüyle denediğimde bir milyon sayının en küçüğünü bulmak birkaç milisaniye sürdü. Bu, dönen diskin 10 ms'sine eklenen ağır bir yüktür; 100 mikrosaniyelik flaş aygıtta ise okumanın kendisinin on katını aşar.
 
-Burada dinamik programlama makalesindeki takasın bir akrabası çalışıyor: **sakla ya da yeniden hesapla.** Kusursuz LRU tam sırayı saklar ve pahalıya saklar; yaklaşık çözüm ise neredeyse hiçbir şey saklamaz ve sıralamayı çıkarma anında kabaca yeniden üretir.
+Çare, daha az şey bilmeye razı olmaktır. Tam sıra yerine her sayfa için tek bir soru sorulur: son baktığımdan beri dokunuldu mu? Cevabı **kullanım biti (use bit; ders kitabında reference bit)** tutar. Sayfaya erişilince donanım biti 1 yapar, silmek işletim sisteminin işidir.
 
-Bunun için donanımdan tek bir bit istenir: **kullanım biti (use bit)**. Bir sayfaya erişildiğinde donanım biti 1 yapar; biti sıfırlamak işletim sisteminin işidir. **Saat algoritması (clock algorithm)** bu biti şöyle kullanır: bütün sayfalar dairesel bir listeye dizilir ve bir "akrep" bir sayfayı gösterir. Çıkarma gerektiğinde akrebin gösterdiği sayfanın kullanım bitine bakılır. Bit 1 ise sayfa yakın zamanda kullanılmıştır; bit **sıfırlanır** ve akrep bir ilerler. Bit 0 ise o sayfa kurban seçilir. Böylece her çıkarmada bütün belleği baştan taramak gerekmez; akrep kaldığı yerden devam eder ve son turunda kullanılmamış bir sayfa bulur. En kötü durumda — bütün bitler 1 ise — akrep tam bir tur atıp hepsini sıfırlar ve başladığı sayfaya döner.
+**Saat algoritması (clock algorithm; ders kitabında second-chance)** sayfaları bir daireye dizer ve bir akrep birini gösterir. Kurban gerektiğinde akrebin gösterdiği sayfaya bakılır. Bit 1 ise silinir ve akrep ilerler. Bit 0 ise o sayfa atılır: akrep son uğradığından beri ona kimse dokunmamıştır.
 
-Bir iyileştirme daha yapılır. Çıkarılacak sayfa değiştirilmişse önce diske yazılmalıdır; değiştirilmemişse çerçeve doğrudan yeniden kullanılabilir. Bunu ayırt etmek için ikinci bir bit tutulur: **kirli bit (dirty bit)**. Saat algoritması önce hem kullanılmamış hem temiz bir sayfa arar, bulamazsa kullanılmamış ama kirli sayfalara döner.
+0, 1, 2, 3, 1, 0, 1 dizisini üç çerçeveyle izle. Yeni yüklenen sayfanın biti 1'dir, çünkü komut baştan çalışınca ona dokunur.
 
-Saat algoritmasını yukarıdaki on bir erişimlik oyuncak dizide de koşturdum ve 4 isabet verdi, yani FIFO ile aynı. Bu, saatin kötü olduğunu göstermez; on bir erişimlik bir dizide bir yaklaştırmanın kendini gösteremeyeceğini gösterir. Yaklaşık LRU'nun kazancı, kaynağın seksen-yirmi gibi gerçekçi iş yüklerinde ölçtüğü yerdedir: kusursuz LRU kadar iyi değildir, ama geçmişe hiç bakmayan ilkelerden belirgin biçimde iyidir.
+1. 3 istendiğinde 0, 1 ve 2'nin bitleri 1'dir. Akrep üçünü de siler, başladığı yere döner ve 0'ı atar.
+2. 1 istenir, isabettir ve biti yeniden 1 olur.
+3. 0 istenir. Akrep 1'dedir; bitini silip geçer, biti 0 olan 2'yi atar.
+4. 1 istenir ve bellektedir.
 
-> **Sesli anlat:** "FIFO, LRU ve optimal ilkeleri karşılaştır; LRU gerçek sistemlerde nasıl uygulanır? Doksan saniye."
->
-> İyi bir cevabın omurgası: "Önce ölçüt: amaç ıska sayısını azaltmak, çünkü ortalama bellek erişim süresi bellek maliyeti artı ıska olasılığı çarpı disk maliyetidir ve disk bellekten yüz bin kat yavaş olduğu için küçük bir ıska oranı bile toplamı ele geçirir. Optimal ilke en uzak gelecekte kullanılacak sayfayı çıkarır; uygulanamaz ama karşılaştırma noktasıdır. FIFO sayfanın yaşını bilir, önemini bilmez — sık kullanılan bir sayfayı yalnızca ilk giren olduğu için atabilir; üstelik Belady anomalisine açıktır, yani önbelleği büyütmek isabet oranını düşürebilir. LRU geçmişe bakıp geleceği kestirir ve yerellik varsayımına dayanır; kapsama özelliği olduğu için anomali yaşayamaz. Denediğim on bir erişimlik dizide optimal ve LRU altı isabet, FIFO dört isabet verdi. Ama LRU'nun üstünlüğü bir teorem değil, iş yükü hakkında bir bahis: yerelliği olmayan bir iş yükünde bütün gerçekçi ilkeler eşitlenir, döngüsel bir iş yükünde ise LRU en kötü durumdadır — elli sayfalık bir döngüyü kırk dokuz çerçeveyle koşturduğumda isabet oranı tam sıfır çıktı. Uygulama tarafında kusursuz LRU yapılmaz, çünkü her bellek erişiminde muhasebe ve çıkarmada bütün sayfaları — 4 GB bellekte 4 KB'lik sayfalarla bir milyon sayfayı — tarama gerektirir. Onun yerine donanımdan bir kullanım biti alınır ve saat algoritmasıyla yaklaştırılır: akrep dairesel listede ilerler, kullanım biti bir olan sayfanın bitini sıfırlayıp geçer, sıfır bulduğunu kurban seçer. Kirli biti de hesaba katıp önce temiz sayfaları çıkarmak yazma maliyetinden kurtarır."
+FIFO üçüncü adımda 1'i atar ve hemen ardından geri ister. Bu dizide saat ve LRU 2, FIFO 1 isabet yapar.
+
+Birinci adım saatin zayıf yanını da gösteriyor. Bütün bitler 1 ise bit kimseyi ayırt edemez ve saat FIFO gibi davranır. Yukarıdaki on bir erişimlik dizide dört kurbanın dördü de FIFO'nunkiyle aynıdır, isabet de 4'te kalır. Tam sıra tutulmayınca kapsama özelliği de gider: Belady dizisinde saat üç çerçevede 9, dört çerçevede 10 ıska yapar.
+
+Yine de tek bit çoğu işi görür. Seksen-yirmi benzetiminde saat yüzde 82 isabetle LRU'nun 84'üne yakın, FIFO'nun 75'inden uzaktır. Multics üzerinde 1960'ların sonunda yapılan bir ölçüm, sayfa başına tutulan geçmişi bit bit artırmış. Aynı komut kümesi geçmişsiz sürümde 3.628, tek bitle 1.659, dört bitle 1.598 sayfa hatası vermiş. Kazancın neredeyse tamamı ilk bitten gelmiş.
+
+Kurbanın değişmiş olması ıskanın bedelini ikiye katlar: önce bir yazma, sonra bir okuma. Kurbanların yarısı değişmişse bir ıska ortalama 10 yerine 15 ms sürer. Donanım bunu ikinci bir bitle, **kirli bitle (dirty bit; ders kitabında modify bit)** bildirir. Saat bu biti de kullanacak biçimde genişletilebilir: önce hem dokunulmamış hem temiz bir sayfa arar, bulamazsa dokunulmamış ama kirli olana döner.
 
 ## Talep sayfalama ve çırpınma
 
-Sayfa ne zaman getirilir? Varsayılan cevap **talep sayfalamadır (demand paging)**: sayfa ancak erişildiğinde getirilir. Alternatif, işletim sisteminin tahmin yürütüp önceden getirmesidir — **ön getirme (prefetching)** — ve yalnızca başarı şansı makul olduğunda yapılır; örneğin bir kod sayfası getirilirken bir sonrakinin de isteneceği tahmin edilebilir.
+Bir program açılırken hangi sayfalarına dokunacağını bilemezsin. **Talep sayfalama (demand paging)** bu yüzden işi gerçekten gerekene kadar erteler: sayfa ancak erişildiğinde getirilir, dokunulmayan sayfa ne disk ne çerçeve harcar. Bedeli, her ilk dokunuşun ıska olmasıdır. Bu zorunlu ıskaları değiştirme ilkesi azaltamaz; sayfayı istenmeden getiren **ön getirme (prefetching)** azaltabilir. Tahmin tutmazsa boşuna okur, belki işe yarar bir sayfayı da atarsın. Sırayla ilerleyen kodda bir sonraki sayfayı tahmin etmek makuldür.
 
-Yazma tarafında ayrı bir kalıp vardır: bekleyen yazmalar biriktirilip diske tek bir büyük yazma olarak gönderilir. Disk, çok sayıda küçük yazma yerine tek bir büyük yazmayı çok daha verimli yapar.
+Yer açmak da çoğu zaman son ana bırakılmaz. Boş çerçeve sayısı bir alt eşiğin altına düşünce arka planda bir iş parçacığı uyanır, üst eşiğe kadar yer açar ve yeniden uyur. Tek eşik olsaydı neredeyse her sayfada uyanması gerekirdi. Böylece sayfa hatası çoğu zaman hazır bir çerçeve bulur ve kirli sayfalar diske toplu yazılabilir.
 
-Değiştirme de her zaman son anda yapılmaz. Çoğu sistem bir alt ve bir üst eşik tutar; boş çerçeve sayısı alt eşiğin altına düşünce arka planda çalışan bir iş parçacığı devreye girip yeterince sayfa boşaltır. Böylece sayfa hatası anında boşaltma beklenmez ve birden çok sayfa tek seferde yazılabilir.
+Bütün bu düzen, ayrılanlar sığmasa da **dokunulanlar sığdığı** için işler. Dokunulanları saymanın yolu, bir sürecin son Δ erişimde dokunduğu farklı sayfalara bakmaktır; bu kümeye **çalışma kümesi (working set)** denir. On bir erişimlik dizide Δ = 4 iken küme dokuzuncu erişimde {0, 1, 3}, onuncuda {0, 1, 2, 3} olur: üç çerçeveye bir an sığar, bir an sığmaz. Δ'yı kısa tutarsan gereken sayfaları kaçırırsın, uzun tutarsan artık kullanılmayanları da sayarsın.
 
-Peki bellek gerçekten yetmiyorsa? Çalışan süreçlerin etkin olarak kullandığı sayfaların — yani **çalışma kümelerinin (working set)** — toplamı fiziksel bellekten büyükse sistem sürekli sayfalama yapmaya başlar. Buna **çırpınma (thrashing)** denir ve belirtisi tanıdıktır: işlemci neredeyse boştur, disk sürekli çalışır, hiçbir iş ilerlemez.
+Süreçlerin çalışma kümelerinin toplamı belleği aşarsa **çırpınma (thrashing)** başlar: bir süreç için getirilen sayfa, ötekinin az sonra isteyeceği sayfayı attırır, o da geri isterken bir başkasınınkini. Çöküş birden gelir. 100 çerçeve olsun, her süreç kendi 20 sayfasında dönsün, işlemciyi sırayla 200'er erişimlik dilimlerle alsınlar ve kurbanı LRU seçsin. Beş süreç 5 × 20 = 100 sayfayla tam sığar; ilk yüklemeden sonra ıska olmaz. Altıncı eklenince her sürecin sayfaları, sıra öteki beşindeyken atılır. Dönen süreç 200 erişimin 20'sinde ıska yapar, yani yüzde 10. Ortalama erişim 0,1 mikrosaniyeden 1 milisaniyeye, on bin katına çıkar. Altıncı süreç yalnız kendini değil, herkesi yavaşlatır.
 
-İki tür cevap vardır. Klasik cevap **kabul denetimidir (admission control)**: süreçlerin bir alt kümesini hiç çalıştırmayıp kalanların çalışma kümelerinin belleğe sığmasını sağlamak. Arkasındaki ilke günlük hayatta da geçerlidir — az işi iyi yapmak, çok işi kötü yapmaktan iyidir. Modern ve daha sert cevap Linux'un bazı sürümlerindeki bellek yetersizliği katilidir: bellek aşırı yüklendiğinde bellek yiyen bir süreç seçilip öldürülür. Etkilidir, ama yanlış süreci seçerse kullanıcının oturumunu da beraberinde götürebilir.
+Belirtisi ilk bakışta terstir: bellek yetmezken işlemci boş durur, disk sürekli çalışır. Sayfa hatasında işlemciyi hazır bir sürece veriyorduk. Çırpınmada hazır süreç kalmaz, hepsi diski bekler. Boş işlemciyi görüp yeni süreç başlatan bir sistem durumu ağırlaştırır.
+
+Çare, toplamı küçültmek ya da bellek eklemektir. **Kabul denetimi (admission control)** süreçlerin bir bölümünü bir süre bekletir ki kalanların çalışma kümeleri sığsın; örnekteki altı süreçten birini bekletmek öteki beşi tam hıza döndürür. Linux'un bellek yetersizliği katili (OOM killer) başka bir durum içindir: çekirdek, çalışmayı sürdürecek kadar yer açamayınca bir süreci sonlandırır. Çırpınan sistem ise yer açabilir, yalnız açtığı yeri hemen geri ister. Bu yüzden katil hiç devreye girmeden uzun süre çırpınabilir.
 
 ## Mülakatta nasıl görünür
 
-Bu konunun zinciri neredeyse standarttır: **sayfa hatası nedir → adım adım ne olur → bellek doluysa hangi sayfa çıkar → LRU'yu nasıl uygularsın → çırpınma nedir.** Dördüncü halka, ezberleyenle anlayanı ayıran yerdir.
+Çizelge doldururken düzeneği üç soru toplar: çeviriyi kim yapar (donanım, TLB ve tablo), sayfa yoksa ne olur (istisna ve işleyici), yer yoksa kim çıkar (değiştirme ilkesi). Dört alıştırmayı bu yazı için seçtim; cevaba bakmadan çöz.
 
-Altı tipik hata var. **Sayfa hatasını yasadışı erişim sanmak** — ikisi de tuzak doğurur ama sayfa hatası meşru bir erişimin ıskasıdır; yasadışı erişim geçerlilik bitiyle, sayfa hatası bulunma bitiyle ilgilidir. **Sayfa hatasını donanımın çözdüğünü söylemek** — işleyici işletim sistemindedir. **Değiştirme ilkesini ölçütsüz karşılaştırmak** — önce AMAT, sonra ilke. **Belady anomalisini LRU'ya da yakıştırmak** — kapsama özelliği yüzünden LRU'da imkânsızdır. **Kusursuz LRU uygulandığını sanmak** — gerçek sistemler kullanım bitiyle yaklaştırır; saat algoritması bunun en bilinen hâlidir. **Çırpınmayı yavaşlık sanmak** — çırpınma, işlemcinin boş kalıp diskin dolu olduğu özel bir çöküş biçimidir.
+**Çizelge.** Üç çerçeveyle 0, 1, 0, 2, 3, 1 dizisinde FIFO ve LRU kaç isabet yapar?
 
-Bir de büyük resim refleksi: sanal belleğin bütün düzeneği aynı üç soruya indirgenebilir — çeviriyi kim yapar (donanım, TLB ve tablo), sayfa yoksa ne olur (tuzak ve işleyici), yer yoksa kim çıkar (değiştirme ilkesi). Bu üçlüyü söyleyebiliyorsan ayrıntıları oradan türetebilirsin.
+3 istendiğinde bellekte 0, 1 ve 2 vardır. FIFO en eski 0'ı atar, son istek olan 1 bellektedir: 2 isabet. LRU, 0'a daha geç dokunulduğu için 1'i atar ve onu hemen geri ister: 1 isabet. Yakın geçmiş burada yanlış sayfayı göstermiştir.
 
-İngilizce karşılıklar hazır olmalıdır: *swap space*, *present bit*, *page fault*, *page-fault handler*, *demand paging*, *prefetching*, *replacement policy*, *average memory access time (AMAT)*, *compulsory (cold-start) miss*, *optimal replacement*, *FIFO*, *least recently used (LRU)*, *Belady's anomaly*, *stack property*, *use (reference) bit*, *clock algorithm*, *dirty bit*, *working set*, *thrashing*, *admission control*.
+**Hesap.** Bellek 200 ns, sayfa hatası 8 ms sürüyor. En çok yüzde 10 yavaşlama için ıska oranı ne olabilir?
+
+Ek süre payı 20 ns'dir. 20 ns / 8 ms = 1/400.000: dört yüz bin erişimde en çok bir sayfa hatası.
+
+**Teşhis.** İşlemci yüzde 15, disk yüzde 95 dolu. Daha hızlı işlemci mi, daha çok süreç mi, daha az süreç mi?
+
+Bu tablo çırpınmaya uyar; önce sayfa hatası sayısına bakıp diskteki işin sayfalama olduğunu doğrula. Öyleyse daha az süreç ya da daha çok bellek gerekir. İşlemci zaten boş bekliyor, hızlısı bir şey değiştirmez; yeni süreç ise çalışma kümelerinin toplamını büyütür.
+
+**İspat.** LRU'da bellek büyüyünce ıska neden artamaz ve aynı ispat saat için neden yürümez?
+
+LRU kısmı kapsama özelliğidir. İspat, sayfaların sırasının yalnız erişim dizisine bağlı olmasına dayanır. Saatte bitleri akrep siler, akrep de yer gerektiğinde ilerler. Bitlerin ne zaman silindiği çerçeve sayısına bağlı olduğu için iki bellek aynı listenin parçalarını tutmaz.
 
 ### Sırada ne var
 
-Diski bu makalede yalnızca bir kurtarma alanı olarak kullandık: sayfalar oraya gitti, oradan geri geldi. Ama disk asıl işini henüz yapmadı.
-
-Sıradaki makale kalıcılığa geçiyor: dosya ve dizin soyutlamaları, bir dosyanın bloklarının diskte nasıl izlendiği ve tamponlamanın neden bu kadar belirleyici olduğu. Veri yapıları makalesinde bıraktığımız iki borç orada ödenecek — disk tabanlı arama yapıları ve ayırma yöntemleri — ve buradaki "sakla ya da yeniden hesapla" takası, dosya sistemi önbelleği olarak yeniden karşımıza çıkacak.
+Disk burada yalnız sayfaların beklediği yerdi; makine kapanınca takas alanında ne kaldığı önemli değildi. Bir dosyayı kaydettiğinde ise yarın onu adıyla geri istersin. Diskte yalnız numaralı bloklar varken dosya nasıl bulunur?
 
 ## Kaynakça
 
-- Arpaci-Dusseau, R. H. & Arpaci-Dusseau, A. C. *Operating Systems: Three Easy Pieces*, Chapter 21: Beyond Physical Memory: Mechanisms — diskte **takas alanı** ayrılması ve sayfa boyutunda okuma/yazma yapılması; **bulunma bitinin** tanımı ("If the present bit is set to one, it means the page is present in physical memory… if it is set to zero, the page is not in memory but rather on disk somewhere"); **sayfa hatası** terimi ve adlandırma eleştirisi ("really, it should be called a page miss"), hatanın donanımın istisna doğurup denetimi işletim sistemine vermesinden geldiği; **sayfa hatası işleyicisinin** disk adresini sayfa tablosu girdisinde bulması, okuma bitince girdiyi güncelleyip komutu yeniden denemesi ve TLB'nin bu sırada güncellenmesi; disk giriş/çıkışı sürerken sürecin **engellenmiş** durumda olması ve işlemcinin başka bir sürece verilmesi; sayfa hatalarının neden donanımda değil yazılımda işlendiği (diskin zaten yavaş olması ve donanımın takas alanını bilmek zorunda kalması); **alt ve üst eşik** ile arka plandaki takas iş parçacığının birden çok sayfayı birlikte boşaltması. Arpaci-Dusseau Books, Sürüm 1.10. [Bağlantı](https://pages.cs.wisc.edu/~remzi/OSTEP/)
-- Arpaci-Dusseau, R. H. & Arpaci-Dusseau, A. C. *Operating Systems: Three Easy Pieces*, Chapter 22: Beyond Physical Memory: Policies — fiziksel belleğin sanal bellek sayfaları için bir **önbellek** olarak görülmesi; **AMAT** formülü ve sayısal örnek (bellek 100 ns, disk 10 ms; yüzde 90 isabette yaklaşık 1 ms, yüzde 99,9 isabette 10,1 mikrosaniye — "roughly 100 times faster"); **optimal ilkenin** Belady'ye ait olması ve en uzak gelecekte kullanılacak sayfayı çıkarması, ayrıca yalnızca karşılaştırma noktası olarak kullanılabilmesi; 0, 1, 2, 0, 1, 3, 0, 3, 1, 2, 1 erişim dizisi ve üç çerçeveyle **optimal 6 isabet / yüzde 54,5**, **FIFO 4 isabet / yüzde 36,4**, **LRU'nun optimalle aynı sonucu vermesi**; **zorunlu ıska** tanımı; **Belady anomalisi** ve 1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5 dizisi, LRU'nun **stack property** sayesinde anomaliye bağışık olması; üç iş yükü — yerelliği olmayan iş yükünde bütün gerçekçi ilkelerin eşitlenmesi, seksen-yirmi iş yükünde LRU'nun öne geçmesi, döngüsel iş yükünde 50 sayfa ve 49 çerçeveyle LRU ve FIFO'nun **yüzde 0 isabet** vermesi ve rastgele ilkenin daha iyi durması; kusursuz LRU'nun her erişimde muhasebe gerektirmesi ve 4 GB bellek / 4 KB sayfa ile bir milyon sayfayı taramanın maliyeti; **kullanım biti** ve **saat algoritması**; **kirli bit** ile temiz sayfaların önce çıkarılması; **talep sayfalama**, **ön getirme** ve yazmaların gruplanması; **çırpınma**, çalışma kümesi kavramı, **kabul denetimi** ve Linux'un bellek yetersizliği katili. Arpaci-Dusseau Books, Sürüm 1.10. [Bağlantı](https://pages.cs.wisc.edu/~remzi/OSTEP/)
-- Silberschatz, A., Galvin, P. B. & Gagne, G. *Operating System Concepts*, onuncu baskı — bu makalenin kapsamının ders kitabı karşılığı **Chapter 10 Virtual Memory**'dir; ilgili alt bölümler resmî içindekiler tablosundan doğrulanmıştır: 10.1 Background, 10.2 Demand Paging, 10.3 Copy-on-Write, 10.4 Page Replacement, 10.5 Allocation of Frames, 10.6 Thrashing, 10.7 Memory Compression. Takas alanı yönetimi ayrıca 11.6 Swap-Space Management bölümündedir. John Wiley & Sons. [Bağlantı](https://www.os-book.com/OS10/index.html)
-- Boğaziçi Üniversitesi Bilgisayar Mühendisliği Bölümü. *CMPE322 — Operating Systems* — bu makalenin resmî dayanağı katalog tanımındaki "virtual memory, page replacement algorithms" ifadesidir; sayfa 2026-09-10'da doğrulanmıştır. Boğaziçi Üniversitesi. [Bağlantı](https://cmpe.bogazici.edu.tr/courses/cmpe322/)
+- Arpaci-Dusseau, R. H. & Arpaci-Dusseau, A. C. *Operating Systems: Three Easy Pieces*, Chapter 21: Beyond Physical Memory: Mechanisms — takas alanı; bulunma biti ve sayfa hatası; disk adresinin girdide saklanması; işleyicinin adımları ve komutun yeniden denenmesi; okuma sürerken sürecin engellenmesi; sayfa hatasını neden yazılımın işlediği; alt ve üst eşik. Arpaci-Dusseau Books, Sürüm 1.10. [Bağlantı](https://pages.cs.wisc.edu/~remzi/OSTEP/vm-beyondphys.pdf)
+- Arpaci-Dusseau, R. H. & Arpaci-Dusseau, A. C. *Operating Systems: Three Easy Pieces*, Chapter 23: Complete Virtual Memory Systems — yeni ayrılan sayfanın ilk dokunuşta sıfırlanarak verilmesi (demand zeroing). Arpaci-Dusseau Books, Sürüm 1.10. [Bağlantı](https://pages.cs.wisc.edu/~remzi/OSTEP/vm-complete.pdf)
+- Arpaci-Dusseau, R. H. & Arpaci-Dusseau, A. C. *Operating Systems: Three Easy Pieces*, Chapter 18: Paging: Introduction — x86'da ayrı bir geçerlilik biti olmaması; P = 0 iken iki durumu işletim sisteminin ayırması. Arpaci-Dusseau Books, Sürüm 1.10. [Bağlantı](https://pages.cs.wisc.edu/~remzi/OSTEP/vm-paging.pdf)
+- Silberschatz, A., Galvin, P. B. & Gagne, G. *Operating System Concepts*, onuncu baskı, Virtual Memory bölümünün yazarlarca yayımlanan slaytları — geçerli–geçersiz bit; etkin erişim süresi ve 200 ns ile 8 ms'lik örnek; second-chance, reference bit ve modify bit adları; çalışma kümesi penceresi; çırpınmada boş işlemci. Bölüm onuncu baskıda 10., dokuzuncu baskıda 9. sıradadır. John Wiley & Sons. [Bağlantı](https://www.os-book.com/OS10/slide-dir/PPTX-dir/ch10.pptx)
+- Arpaci-Dusseau, R. H. & Arpaci-Dusseau, A. C. *Operating Systems: Three Easy Pieces*, Chapter 22: Beyond Physical Memory: Policies — AMAT formülü ve 100 ns ile 10 ms'lik örnek; optimal ilke; on bir erişimlik dizi ve isabet oranları; zorunlu ıska; Belady anomalisi ve kapsama özelliği; üç iş yükü; her erişimde kayıt ve bir milyon sayfayı tarama sorunu; saat algoritması, kirli bit, ön getirme, kabul denetimi. Arpaci-Dusseau Books, Sürüm 1.10. [Bağlantı](https://pages.cs.wisc.edu/~remzi/OSTEP/vm-beyondphys-policy.pdf)
+- Corbató, F. J. *A Paging Experiment with the Multics System* — sayfa başına k bitlik geçmiş; Tablo 2'de k = 0, 1 ve 4 için 3.628, 1.659 ve 1.598 sayfa hatası. MIT Press, 1969. [Bağlantı](https://multicians.org/paging-experiment.pdf)
+- Denning, P. J. *Thrashing: Its Causes and Prevention* — çalışma kümesinin zaman penceresiyle tanımı; çırpınmanın bellek kıtlığını işlemci fazlasına çevirmesi ve hizmeti birden çökertebilmesi. AFIPS Fall Joint Computer Conference, 1968. [Bağlantı](https://denninginstitute.com/pjd/PUBS/thrashing-1968.pdf)
+- Linux çekirdek belgeleri. *Memory Management: Concepts overview* — bellek yetersizliği katilinin, çekirdek yeterince bellek geri kazanamadığında çağrılması; 24 Aralık 2026'da bakıldı. The Linux Kernel Organization. [Bağlantı](https://raw.githubusercontent.com/torvalds/linux/master/Documentation/admin-guide/mm/concepts.rst)

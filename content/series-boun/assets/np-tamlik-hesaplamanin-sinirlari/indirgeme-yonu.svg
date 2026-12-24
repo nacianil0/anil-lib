@@ -1,4 +1,4 @@
-<svg viewBox="0 0 720 330" xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="0 0 720 384" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <marker id="boun-a25-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
       <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--accent)" />
@@ -24,12 +24,7 @@
   <rect x="15" y="158" width="330" height="32" rx="4" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.4" />
   <text x="27" y="179" font-size="13" fill="var(--text)">Bu yön X'in NP-zor olduğunu gösterir</text>
 
-  <text x="15" y="216" font-size="13" fill="var(--text)">Somut: 3SAT ≤p bağımsız küme</text>
-  <text x="15" y="238" font-size="13" fill="var(--text-faint)">4 clause · 3 değişken → 12 düğüm · 24 kenar</text>
-  <text x="15" y="258" font-size="13" fill="var(--text-faint)">her clause bir üçgen, çelişkili literaller bağlı</text>
-  <text x="15" y="278" font-size="13" fill="var(--text-faint)">sağlanabilir ⟺ boyutu 4 olan bağımsız küme var</text>
-
-  <line x1="362" y1="36" x2="362" y2="300" stroke="var(--border)" stroke-width="1" />
+  <line x1="362" y1="36" x2="362" y2="190" stroke="var(--border)" stroke-width="1" />
 
   <text x="378" y="22" font-size="13" fill="var(--text-muted)">Yanlış yön: yaygın hata</text>
 
@@ -45,23 +40,29 @@
   <text x="378" y="124" font-size="13" fill="var(--text-faint)">Yalnızca X'in NP'de olduğunu gösterir,</text>
   <text x="378" y="144" font-size="13" fill="var(--text-faint)">zorluğunu göstermez.</text>
 
-  <text x="378" y="176" font-size="13" fill="var(--text)">Bağımsız küme ≤p düğüm örtüsü</text>
+  <line x1="15" y1="208" x2="705" y2="208" stroke="var(--border)" stroke-width="1" />
+  <text x="15" y="232" font-size="13" fill="var(--text-muted)">Doğru yönde iki örnek: 3SAT ≤p bağımsız küme ≤p düğüm örtüsü</text>
 
-  <line x1="440" y1="196" x2="480" y2="225" stroke="var(--border)" stroke-width="1.2" />
-  <line x1="480" y1="225" x2="465" y2="272" stroke="var(--border)" stroke-width="1.2" />
-  <line x1="465" y1="272" x2="415" y2="272" stroke="var(--border)" stroke-width="1.2" />
-  <line x1="415" y1="272" x2="400" y2="225" stroke="var(--border)" stroke-width="1.2" />
-  <line x1="400" y1="225" x2="440" y2="196" stroke="var(--border)" stroke-width="1.2" />
-  <circle cx="440" cy="196" r="10" fill="var(--accent)" stroke="var(--accent)" stroke-width="1.4" />
-  <circle cx="480" cy="225" r="10" fill="var(--surface)" stroke="var(--border)" stroke-width="1.4" />
-  <circle cx="465" cy="272" r="10" fill="var(--accent)" stroke="var(--accent)" stroke-width="1.4" />
-  <circle cx="415" cy="272" r="10" fill="var(--surface)" stroke="var(--border)" stroke-width="1.4" />
-  <circle cx="400" cy="225" r="10" fill="var(--surface)" stroke="var(--border)" stroke-width="1.4" />
+  <text x="15" y="264" font-size="13" fill="var(--text)">3SAT ≤p bağımsız küme</text>
+  <text x="15" y="288" font-size="13" fill="var(--text-faint)">4 clause · 3 değişken → 12 düğüm · 24 kenar</text>
+  <text x="15" y="310" font-size="13" fill="var(--text-faint)">her clause bir üçgen, x ile ¬x arası kenar</text>
+  <text x="15" y="332" font-size="13" fill="var(--text)">sağlanabilir ⟺ boyutu 4 olan bağımsız küme var</text>
 
-  <text x="502" y="204" font-size="13" fill="var(--text-faint)">koyu = bağımsız küme (2)</text>
-  <text x="502" y="228" font-size="13" fill="var(--text-faint)">açık = düğüm örtüsü (3)</text>
-  <text x="502" y="252" font-size="13" fill="var(--text-faint)">2 + 3 = 5 = düğüm sayısı</text>
-  <text x="502" y="276" font-size="13" fill="var(--text)">S bağımsız ⟺ V∖S örtü</text>
+  <line x1="440" y1="258" x2="480" y2="287" stroke="var(--text-muted)" stroke-width="1.6" />
+  <line x1="480" y1="287" x2="465" y2="334" stroke="var(--text-muted)" stroke-width="1.6" />
+  <line x1="465" y1="334" x2="415" y2="334" stroke="var(--text-muted)" stroke-width="1.6" />
+  <line x1="415" y1="334" x2="400" y2="287" stroke="var(--text-muted)" stroke-width="1.6" />
+  <line x1="400" y1="287" x2="440" y2="258" stroke="var(--text-muted)" stroke-width="1.6" />
+  <circle cx="440" cy="258" r="10" fill="var(--accent)" stroke="var(--accent)" stroke-width="1.6" />
+  <circle cx="480" cy="287" r="10" fill="var(--surface)" stroke="var(--text-muted)" stroke-width="1.6" />
+  <circle cx="465" cy="334" r="10" fill="var(--accent)" stroke="var(--accent)" stroke-width="1.6" />
+  <circle cx="415" cy="334" r="10" fill="var(--surface)" stroke="var(--text-muted)" stroke-width="1.6" />
+  <circle cx="400" cy="287" r="10" fill="var(--surface)" stroke="var(--text-muted)" stroke-width="1.6" />
 
-  <text x="15" y="318" font-size="13" fill="var(--text-faint)">İndirgeme kurarken hangi problemin girdisini hangisine çevirdiğini yüksek sesle söyle</text>
+  <text x="502" y="264" font-size="13" fill="var(--text)">Bağımsız küme ≤p düğüm örtüsü</text>
+  <text x="502" y="288" font-size="13" fill="var(--text-faint)">dolu = bağımsız küme (2)</text>
+  <text x="502" y="310" font-size="13" fill="var(--text-faint)">boş = düğüm örtüsü (3)</text>
+  <text x="502" y="332" font-size="13" fill="var(--text)">S bağımsız ⟺ V∖S örtü</text>
+
+  <text x="15" y="372" font-size="13" fill="var(--text-faint)">Önce sor: hangi problemin girdisini hangisine çeviriyorsun?</text>
 </svg>

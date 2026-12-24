@@ -41,8 +41,8 @@
 
   <text x="15" y="204" font-size="13" fill="var(--text)">Güvenlik denetimi: kasa, en az bir sürecin kalan isteğini karşılıyor mu? Karşılıyorsa o süreç</text>
   <text x="15" y="222" font-size="13" fill="var(--text)">bitirilir ve borcunu geri verir; kasa büyür ve sonraki süreç denenir.</text>
-  <text x="15" y="240" font-size="13" fill="var(--text)">Hepsi bitebiliyorsa durum güvenlidir. Burada kasa 38, iki kalan istek de 39: hiçbiri bitemez.</text>
-  <text x="15" y="262" font-size="13" fill="var(--text-muted)">Yalnızca birine verilseydi kasa 39 olurdu, o süreç bitip borcunu geri verirdi — güvenli.</text>
-  <text x="15" y="280" font-size="13" fill="var(--accent)">Güvensiz durum kilitlenmiş durum değildir; kilitlenmenin artık mümkün olduğu durumdur.</text>
+  <text x="15" y="240" font-size="13" fill="var(--text)">Hepsi bitebiliyorsa durum güvenlidir. Kasa 38, kalan istekler 39: hiçbiri bitmiş sayılamaz.</text>
+  <text x="15" y="262" font-size="13" fill="var(--text-muted)">Yalnız birine verilseydi kasa 39 olur, o süreç biter, kasa en az 60'a çıkar, öteki de biterdi.</text>
+  <text x="15" y="280" font-size="13" fill="var(--accent)">Güvensiz durumda herkesi bitirecek sıranın güvencesi yoktur; kilitlenme olabilir, olmayabilir.</text>
   <text x="15" y="298" font-size="13" fill="var(--text-muted)">Sayılar Dijkstra'nın kendi örneğindendir; güvenlik denetimini kendi programımla doğruladım.</text>
 </svg>

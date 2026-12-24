@@ -1,69 +1,64 @@
-<svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg">
-  <text x="15" y="22" font-size="13" fill="var(--text-muted)">Sanal adres 21 → fiziksel adres 117</text>
-
-  <text x="15" y="53" font-size="13" fill="var(--text)">sanal</text>
-  <rect x="80" y="35" width="26" height="26" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.2" />
-  <text x="93" y="53" font-size="13" text-anchor="middle" fill="var(--text)">0</text>
-  <rect x="106" y="35" width="26" height="26" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.2" />
-  <text x="119" y="53" font-size="13" text-anchor="middle" fill="var(--text)">1</text>
-  <rect x="132" y="35" width="26" height="26" fill="var(--surface)" stroke="var(--border)" stroke-width="1.2" />
-  <text x="145" y="53" font-size="13" text-anchor="middle" fill="var(--text)">0</text>
-  <rect x="158" y="35" width="26" height="26" fill="var(--surface)" stroke="var(--border)" stroke-width="1.2" />
-  <text x="171" y="53" font-size="13" text-anchor="middle" fill="var(--text)">1</text>
-  <rect x="184" y="35" width="26" height="26" fill="var(--surface)" stroke="var(--border)" stroke-width="1.2" />
-  <text x="197" y="53" font-size="13" text-anchor="middle" fill="var(--text)">0</text>
-  <rect x="210" y="35" width="26" height="26" fill="var(--surface)" stroke="var(--border)" stroke-width="1.2" />
-  <text x="223" y="53" font-size="13" text-anchor="middle" fill="var(--text)">1</text>
-  <line x1="80" y1="66" x2="132" y2="66" stroke="var(--accent)" stroke-width="2" />
-  <line x1="132" y1="66" x2="236" y2="66" stroke="var(--text-faint)" stroke-width="2" />
-  <text x="106" y="81" font-size="13" text-anchor="middle" fill="var(--accent)">VPN</text>
-  <text x="184" y="81" font-size="13" text-anchor="middle" fill="var(--text-muted)">ofset</text>
-
-  <text x="80" y="107" font-size="13" fill="var(--text-muted)">sanal sayfa → çerçeve</text>
-  <text x="15" y="129" font-size="13" fill="var(--text)">tablo</text>
-  <text x="80" y="129" font-size="13" fill="var(--text-muted)">0 → 3</text>
-  <text x="145" y="129" font-size="13" fill="var(--accent)">1 → 7</text>
-  <text x="210" y="129" font-size="13" fill="var(--text-muted)">2 → 5</text>
-  <text x="275" y="129" font-size="13" fill="var(--text-muted)">3 → 2</text>
-
-  <text x="15" y="171" font-size="13" fill="var(--text)">fiziksel</text>
-  <rect x="80" y="153" width="26" height="26" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.2" />
-  <text x="93" y="171" font-size="13" text-anchor="middle" fill="var(--text)">1</text>
-  <rect x="106" y="153" width="26" height="26" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.2" />
-  <text x="119" y="171" font-size="13" text-anchor="middle" fill="var(--text)">1</text>
-  <rect x="132" y="153" width="26" height="26" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.2" />
-  <text x="145" y="171" font-size="13" text-anchor="middle" fill="var(--text)">1</text>
-  <rect x="158" y="153" width="26" height="26" fill="var(--surface)" stroke="var(--border)" stroke-width="1.2" />
-  <text x="171" y="171" font-size="13" text-anchor="middle" fill="var(--text)">0</text>
-  <rect x="184" y="153" width="26" height="26" fill="var(--surface)" stroke="var(--border)" stroke-width="1.2" />
-  <text x="197" y="171" font-size="13" text-anchor="middle" fill="var(--text)">1</text>
-  <rect x="210" y="153" width="26" height="26" fill="var(--surface)" stroke="var(--border)" stroke-width="1.2" />
-  <text x="223" y="171" font-size="13" text-anchor="middle" fill="var(--text)">0</text>
-  <rect x="236" y="153" width="26" height="26" fill="var(--surface)" stroke="var(--border)" stroke-width="1.2" />
-  <text x="249" y="171" font-size="13" text-anchor="middle" fill="var(--text)">1</text>
-  <line x1="80" y1="184" x2="158" y2="184" stroke="var(--accent)" stroke-width="2" />
-  <line x1="158" y1="184" x2="262" y2="184" stroke="var(--text-faint)" stroke-width="2" />
-  <text x="119" y="199" font-size="13" text-anchor="middle" fill="var(--accent)">çerçeve no</text>
-  <text x="210" y="199" font-size="13" text-anchor="middle" fill="var(--text-muted)">ofset</text>
-
-  <text x="80" y="227" font-size="13" fill="var(--text)">7 × 16 + 5 = 117</text>
-  <text x="80" y="247" font-size="13" fill="var(--text-muted)">64 baytlık uzay, 16 baytlık sayfa</text>
-
-  <line x1="340" y1="32" x2="340" y2="256" stroke="var(--border)" stroke-width="1" />
-
-  <text x="356" y="22" font-size="13" fill="var(--text-muted)">Sayfalamanın iki bedeli</text>
-
-  <text x="356" y="53" font-size="13" fill="var(--text)">1 · Tablo büyük</text>
-  <text x="356" y="77" font-size="13" fill="var(--text-muted)">32 bit adres, 4KB sayfa, 4 baytlık girdi:</text>
-  <text x="356" y="95" font-size="13" fill="var(--text-muted)">1.048.576 girdi = 4 MB; 100 süreçte 400 MB.</text>
-
-  <text x="356" y="129" font-size="13" fill="var(--text)">2 · Erişim yavaş</text>
-  <text x="356" y="153" font-size="13" fill="var(--text-muted)">Her sanal erişim iki fiziksel erişime döner:</text>
-  <text x="356" y="171" font-size="13" fill="var(--text-muted)">önce tablo girdisi, sonra verinin kendisi.</text>
-
-  <text x="356" y="205" font-size="13" fill="var(--accent)">Çareleri sırayla: çok düzeyli tablo ve TLB.</text>
-  <text x="356" y="229" font-size="13" fill="var(--text-muted)">Sayfa tablosu bir dizi; indisi sanal sayfa no.</text>
-
-  <text x="15" y="272" font-size="13" fill="var(--text)">Ofset hiçbir zaman çevrilmez: sayfa içindeki kaçıncı bayt olduğunu söyler, sayfanın yerini değil.</text>
-  <text x="15" y="290" font-size="13" fill="var(--text-muted)">Sayfalama dış parçalanma üretmez; bedeli son sayfanın kullanılmayan kısmıdır — iç parçalanma.</text>
+<svg viewBox="0 0 540 336" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="boun-a32a-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--accent)" />
+    </marker>
+    <marker id="boun-a32a-ok2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--text-faint)" />
+    </marker>
+  </defs>
+  <text x="12" y="54" font-size="15" fill="var(--text)">Sanal</text>
+  <text x="12" y="72" font-size="15" fill="var(--text)">adres 21</text>
+  <rect x="136" y="44" width="36" height="32" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.2" />
+  <text x="154" y="66" font-size="16" text-anchor="middle" fill="var(--text)">0</text>
+  <rect x="172" y="44" width="36" height="32" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.2" />
+  <text x="190" y="66" font-size="16" text-anchor="middle" fill="var(--text)">1</text>
+  <rect x="208" y="44" width="36" height="32" fill="var(--surface)" stroke="var(--border)" stroke-width="1.2" />
+  <text x="226" y="66" font-size="16" text-anchor="middle" fill="var(--text)">0</text>
+  <rect x="244" y="44" width="36" height="32" fill="var(--surface)" stroke="var(--border)" stroke-width="1.2" />
+  <text x="262" y="66" font-size="16" text-anchor="middle" fill="var(--text)">1</text>
+  <rect x="280" y="44" width="36" height="32" fill="var(--surface)" stroke="var(--border)" stroke-width="1.2" />
+  <text x="298" y="66" font-size="16" text-anchor="middle" fill="var(--text)">0</text>
+  <rect x="316" y="44" width="36" height="32" fill="var(--surface)" stroke="var(--border)" stroke-width="1.2" />
+  <text x="334" y="66" font-size="16" text-anchor="middle" fill="var(--text)">1</text>
+  <text x="172" y="34" font-size="15" text-anchor="middle" fill="var(--accent)">sayfa no (VPN)</text>
+  <text x="280" y="34" font-size="15" text-anchor="middle" fill="var(--text-muted)">ofset</text>
+  <text x="368" y="56" font-size="15" fill="var(--text-muted)">6 bit: 64 bayt,</text>
+  <text x="368" y="75" font-size="15" fill="var(--text-muted)">4 sayfa</text>
+  <line x1="172" y1="80" x2="172" y2="104" stroke="var(--accent)" stroke-width="2" marker-end="url(#boun-a32a-ok)" />
+  <text x="12" y="146" font-size="15" fill="var(--text)">Sayfa</text>
+  <text x="12" y="164" font-size="15" fill="var(--text)">tablosu</text>
+  <rect x="100" y="108" width="126" height="24" fill="var(--surface)" stroke="var(--border)" stroke-width="1.2" />
+  <text x="163" y="125" font-size="15" text-anchor="middle" fill="var(--text-muted)">0 → 3</text>
+  <rect x="100" y="132" width="126" height="24" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.2" />
+  <text x="163" y="149" font-size="15" text-anchor="middle" fill="var(--text)">1 → 7</text>
+  <rect x="100" y="156" width="126" height="24" fill="var(--surface)" stroke="var(--border)" stroke-width="1.2" />
+  <text x="163" y="173" font-size="15" text-anchor="middle" fill="var(--text-muted)">2 → 5</text>
+  <rect x="100" y="180" width="126" height="24" fill="var(--surface)" stroke="var(--border)" stroke-width="1.2" />
+  <text x="163" y="197" font-size="15" text-anchor="middle" fill="var(--text-muted)">3 → 2</text>
+  <line x1="154" y1="206" x2="154" y2="232" stroke="var(--accent)" stroke-width="2" marker-end="url(#boun-a32a-ok)" />
+  <line x1="280" y1="80" x2="280" y2="232" stroke="var(--text-faint)" stroke-width="2" marker-end="url(#boun-a32a-ok2)" />
+  <text x="292" y="152" font-size="15" fill="var(--text-muted)">ofset çevrilmez,</text>
+  <text x="292" y="171" font-size="15" fill="var(--text-muted)">aynen kopyalanır</text>
+  <text x="12" y="248" font-size="15" fill="var(--text)">Fiziksel</text>
+  <text x="12" y="266" font-size="15" fill="var(--text)">adres 117</text>
+  <rect x="100" y="238" width="36" height="32" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.2" />
+  <text x="118" y="260" font-size="16" text-anchor="middle" fill="var(--text)">1</text>
+  <rect x="136" y="238" width="36" height="32" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.2" />
+  <text x="154" y="260" font-size="16" text-anchor="middle" fill="var(--text)">1</text>
+  <rect x="172" y="238" width="36" height="32" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.2" />
+  <text x="190" y="260" font-size="16" text-anchor="middle" fill="var(--text)">1</text>
+  <rect x="208" y="238" width="36" height="32" fill="var(--surface)" stroke="var(--border)" stroke-width="1.2" />
+  <text x="226" y="260" font-size="16" text-anchor="middle" fill="var(--text)">0</text>
+  <rect x="244" y="238" width="36" height="32" fill="var(--surface)" stroke="var(--border)" stroke-width="1.2" />
+  <text x="262" y="260" font-size="16" text-anchor="middle" fill="var(--text)">1</text>
+  <rect x="280" y="238" width="36" height="32" fill="var(--surface)" stroke="var(--border)" stroke-width="1.2" />
+  <text x="298" y="260" font-size="16" text-anchor="middle" fill="var(--text)">0</text>
+  <rect x="316" y="238" width="36" height="32" fill="var(--surface)" stroke="var(--border)" stroke-width="1.2" />
+  <text x="334" y="260" font-size="16" text-anchor="middle" fill="var(--text)">1</text>
+  <text x="154" y="290" font-size="15" text-anchor="middle" fill="var(--accent)">çerçeve no</text>
+  <text x="280" y="290" font-size="15" text-anchor="middle" fill="var(--text-muted)">ofset</text>
+  <text x="368" y="250" font-size="15" fill="var(--text-muted)">7 bit: 128 bayt,</text>
+  <text x="368" y="269" font-size="15" fill="var(--text-muted)">8 çerçeve</text>
+  <text x="12" y="322" font-size="15" fill="var(--text)">7 × 16 + 5 = 117. Sayfa da çerçeve de 16 bayttır.</text>
 </svg>

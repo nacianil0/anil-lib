@@ -5,7 +5,7 @@
   "phases": [
     {
       "id": "faz-01",
-      "title": "Mülakatın Dili: Matematiksel Temel ve İspat",
+      "title": "Sınavın Dili: Matematiksel Temel ve İspat",
       "description": "Mantık, ispat, tümevarım, küme ve graf temelleri: her savunmanın üzerine kurulduğu zemin.",
       "articles": [
         { "order": 1, "title": "Yazılı Bilim Sınavı: Ne Bekleniyor, Bu Seri Nasıl Çalışıyor?", "status": "yayinda", "slug": "bilimsel-mulakat-ne-bekleniyor-bu-seri-nasil-calisiyor" },
@@ -68,14 +68,14 @@
     },
     {
       "id": "faz-05",
-      "title": "Destekleyici Temeller ve Mülakat Provası",
-      "description": "Olasılık, donanım, C, veritabanı ve sözlü anlatım provasıyla mülakat gününe hazırlık.",
+      "title": "Destekleyici Temeller ve Sınav Provası",
+      "description": "Olasılık, donanım, C ve veritabanı; ardından cevabı kurma provasıyla sınav gününe hazırlık.",
       "articles": [
-        { "order": 36, "title": "Olasılık ve İstatistik: Mülakat İçin Çekirdek", "status": "yayinda", "slug": "olasilik-ve-istatistik-mulakat-icin-cekirdek" },
+        { "order": 36, "title": "Olasılık ve İstatistik: Sınav İçin Çekirdek", "status": "yayinda", "slug": "olasilik-ve-istatistik-mulakat-icin-cekirdek" },
         { "order": 37, "title": "Bilgisayar Organizasyonu: OS'nin Altındaki Makine", "status": "yayinda", "slug": "bilgisayar-organizasyonu-osnin-altindaki-makine" },
         { "order": 38, "title": "C ve Bellek: Sistem Programlama Penceresi", "status": "yayinda", "slug": "c-ve-bellek-sistem-programlama-penceresi" },
         { "order": 39, "title": "Veritabanları: İlişkisel Model, İndeks ve Transaction", "status": "yayinda", "slug": "veritabanlari-iliskisel-model-indeks-ve-transaction" },
-        { "order": 40, "title": "Sözlü Anlatım Provası: Tahta, Takip Sorusu, Araştırma Yönü", "status": "yayinda", "slug": "sozlu-anlatim-provasi-tahta-takip-sorusu-arastirma-yonu" },
+        { "order": 40, "title": "Bir Cevap Ne Zaman Tamdır? İddia, Koşul, Mekanizma, Bozulma Noktası", "status": "yayinda", "slug": "sozlu-anlatim-provasi-tahta-takip-sorusu-arastirma-yonu" },
         { "order": 41, "title": "Kapanış: Zayıf Nokta Haritası ve Son Hafta Planı", "status": "yayinda", "slug": "kapanis-zayif-nokta-haritasi-ve-son-hafta-plani" }
       ]
     }

@@ -1,21 +1,25 @@
-<svg viewBox="0 0 720 164" xmlns="http://www.w3.org/2000/svg">
-  <text x="21" y="26" font-size="13" fill="var(--text-muted)">Mülakat 35 gün sonraysa</text>
-
-  <line x1="60" y1="50" x2="640" y2="50" stroke="var(--border)" stroke-width="1.5" />
-
-  <circle cx="60" cy="50" r="5" fill="var(--accent)" />
-  <circle cx="193" cy="50" r="5" fill="var(--accent)" />
-  <circle cx="391" cy="50" r="5" fill="var(--surface)" stroke="var(--cool)" stroke-width="1.5" />
-  <circle cx="557" cy="50" r="5" fill="var(--surface)" stroke="var(--cool)" stroke-width="1.5" />
-  <circle cx="640" cy="50" r="5" fill="var(--accent)" />
-
-  <text x="60" y="76" font-size="13" text-anchor="middle" fill="var(--text)">0 · ilk okuma</text>
-  <text x="391" y="76" font-size="13" text-anchor="middle" fill="var(--text-muted)">20 · ikinci tur</text>
-  <text x="640" y="76" font-size="13" text-anchor="middle" fill="var(--text)">35 · mülakat günü</text>
-
-  <text x="193" y="98" font-size="13" text-anchor="middle" fill="var(--text)">8 · ilk geri çağırma</text>
-  <text x="557" y="98" font-size="13" text-anchor="middle" fill="var(--text-muted)">30 · üçüncü tur</text>
-
-  <text x="21" y="132" font-size="13" fill="var(--text-faint)">Sekizinci gün, 35 günlük hedef için kaynağın ara değerli tahminidir.</text>
-  <text x="21" y="152" font-size="13" fill="var(--text-faint)">İçi boş dairelerle gösterilen yirminci ve otuzuncu gün turları kendi genişletmemdir.</text>
+<svg viewBox="0 0 560 176" xmlns="http://www.w3.org/2000/svg">
+  <text x="12" y="24" font-size="13" fill="var(--text-muted)">Sınav 35 gün sonraysa</text>
+  <line x1="56" y1="56" x2="500" y2="56" stroke="var(--border)" stroke-width="1.5" />
+  <circle cx="56" cy="56" r="6" fill="var(--accent)" />
+  <text x="56" y="82" font-size="14" text-anchor="middle" font-weight="600" fill="var(--text)">0</text>
+  <text x="56" y="100" font-size="13" text-anchor="middle" fill="var(--text-muted)">ilk kez</text>
+  <text x="56" y="116" font-size="13" text-anchor="middle" fill="var(--text-muted)">tam yazdın</text>
+  <circle cx="145" cy="56" r="6" fill="var(--accent)" />
+  <text x="145" y="82" font-size="14" text-anchor="middle" font-weight="600" fill="var(--text)">7</text>
+  <text x="145" y="100" font-size="13" text-anchor="middle" fill="var(--text-muted)">ilk</text>
+  <text x="145" y="116" font-size="13" text-anchor="middle" fill="var(--text-muted)">dönüş</text>
+  <circle cx="284" cy="56" r="6" fill="var(--surface)" stroke="var(--cool)" stroke-width="1.5" />
+  <text x="284" y="82" font-size="14" text-anchor="middle" font-weight="600" fill="var(--text)">18</text>
+  <text x="284" y="100" font-size="13" text-anchor="middle" fill="var(--text-muted)">ikinci</text>
+  <text x="284" y="116" font-size="13" text-anchor="middle" fill="var(--text-muted)">tur</text>
+  <circle cx="411" cy="56" r="6" fill="var(--surface)" stroke="var(--cool)" stroke-width="1.5" />
+  <text x="411" y="82" font-size="14" text-anchor="middle" font-weight="600" fill="var(--text)">28</text>
+  <text x="411" y="100" font-size="13" text-anchor="middle" fill="var(--text-muted)">üç saatlik</text>
+  <text x="411" y="116" font-size="13" text-anchor="middle" fill="var(--text-muted)">deneme</text>
+  <circle cx="500" cy="56" r="6" fill="var(--accent)" />
+  <text x="500" y="82" font-size="14" text-anchor="middle" font-weight="600" fill="var(--text)">35</text>
+  <text x="500" y="100" font-size="13" text-anchor="middle" fill="var(--text-muted)">sınav</text>
+  <text x="12" y="146" font-size="13" fill="var(--text-muted)">7. gün hesaptan geliyor: 7 gün ara, 28 gün bekleyiş.</text>
+  <text x="12" y="166" font-size="13" fill="var(--text-muted)">İçi boş duraklar (18 ve 28) yazarın seçimi.</text>
 </svg>
