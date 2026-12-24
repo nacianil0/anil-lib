@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" role="img" aria-label="Yatay eksen faturadaki kalem sayısı, dikey eksen fatura başına süre. Kalem başına 0,1 ms çizgisinin üzerinde iki nokta: 2 kalemlik örnek fatura 0,2 ms, 20 kalemlik ortalama fatura 2 ms.">
+  <text x="40" y="24" font-size="20" text-anchor="start" fill="var(--text-muted)">fatura başına süre</text>
+  <line x1="40" y1="38" x2="40" y2="258" stroke="var(--text-muted)" stroke-width="2" />
+  <line x1="40" y1="258" x2="628" y2="258" stroke="var(--text-muted)" stroke-width="2" />
+  <line x1="40" y1="258" x2="573.6" y2="46.4" stroke="var(--text-muted)" stroke-width="3" />
+  <line x1="86.4" y1="239.6" x2="86.4" y2="258" stroke="var(--text-faint)" stroke-width="2" stroke-dasharray="6 5" />
+  <line x1="504" y1="74" x2="504" y2="258" stroke="var(--text-faint)" stroke-width="2" stroke-dasharray="6 5" />
+  <circle cx="86.4" cy="239.6" r="9" fill="var(--accent)" stroke="var(--accent)" stroke-width="3" />
+  <circle cx="504" cy="74" r="9" fill="var(--surface)" stroke="var(--cool)" stroke-width="4" />
+  <text x="142" y="248" font-size="20" font-weight="bold" text-anchor="start" fill="var(--accent)">0,2 ms: örnek fatura</text>
+  <text x="482" y="70" font-size="20" font-weight="bold" text-anchor="end" fill="var(--cool)">2 ms: ortalama fatura</text>
+  <text x="285" y="204" font-size="20" text-anchor="start" fill="var(--text-muted)">kalem başına 0,1 ms</text>
+  <text x="86.4" y="282" font-size="20" text-anchor="middle" fill="var(--text)">2</text>
+  <text x="504" y="282" font-size="20" text-anchor="middle" fill="var(--text)">20</text>
+  <text x="334" y="306" font-size="20" text-anchor="middle" fill="var(--text-muted)">faturadaki kalem sayısı</text>
+</svg>

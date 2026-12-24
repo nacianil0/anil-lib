@@ -80,6 +80,25 @@
       "path": "content/series-darbogaz/articles/zaman-ve-olcum/gunde-on-milyon-kayit-kac-sunucu-ister.md",
       "relatedArticleIds": [],
       "classificationBatch": 2
+    },
+    {
+      "articleId": "article_d9d8fff8-1d53-4ebf-bbdc-8a26ec734662",
+      "title": "Ölçüm Tahminden On Kat Hızlı Çıktı: Sevinmeli misin?",
+      "slug": "olcum-tahminden-on-kat-hizli-cikti",
+      "category": "zaman-ve-olcum",
+      "level": "intermediate",
+      "readingOrder": 5,
+      "summary": "Kâğıttaki hesap fatura başına 2 ms diyor, yazdığın deneme programı 0,2 ms gösteriyor. Bir milyon faturalık gece işi yarım saat mi sürecek, birkaç dakika mı?",
+      "tags": [
+        "performans",
+        "olcum",
+        "toplu-is",
+        "benchmark"
+      ],
+      "contentHash": "sha256:3e6a3b5240429b347cdf86d9f470a46ceed8214028a6b0ac4590a47f95d85698",
+      "path": "content/series-darbogaz/articles/zaman-ve-olcum/olcum-tahminden-on-kat-hizli-cikti.md",
+      "relatedArticleIds": [],
+      "classificationBatch": 3
     }
   ]
 }
