@@ -1614,4 +1614,68 @@
 
 ## content/series-darbogaz/ozetler/
 
+- `isabet-orani-yuzde-99-dan-yuzde-98-e-indi.md` — Darboğaz 8, öğretici özet: İsabet Oranı %99'dan %98'e İndi: Veritabanı Ne Gördü? (~1300 tok)
+- `bu-veriyi-bellekte-tutmaya-deger-mi.md` — Darboğaz 9, öğretici özet: Bu Veriyi Bellekte Tutmaya Değer mi? (~1200 tok)
+- `butun-istekler-bir-anda-durdu.md` — Darboğaz 10, öğretici özet: Bütün İstekler Bir Anda Durdu: Duraklamayı Uzatan Ne? (~1300 tok)
+- `veriyi-siraladin-dongu-hizlandi.md` — Darboğaz 11, öğretici özet: Veriyi Sıraladın, Döngü Hızlandı: İşlemci Neyi Biliyordu? (~1300 tok)
+- `sekiz-cekirdek-tek-cekirdekten-nasil-yavas-olur.md` — Darboğaz 12, öğretici özet: Sekiz Çekirdek Tek Çekirdekten Nasıl Yavaş Olur? (~1200 tok)
+- `fatura-numarasi-sunucuyu-ikiye-katlamak-neyi-degistirir.md` — Darboğaz 13, öğretici özet: Fatura Numarası: Sunucuyu İkiye Katlamak Neyi Değiştirir? (~1200 tok)
+- `sekiz-sunucudan-otuz-ikiye.md` — Darboğaz 14, öğretici özet: Sekiz Sunucudan Otuz İkiye: İş Hacmi Ne Olur? (~1000 tok)
+- `veriyi-ona-boldun-neden-on-kat-hizlanmadin.md` — Darboğaz 15, öğretici özet: Veriyi Ona Böldün, Neden On Kat Hızlanmadın? (~1100 tok)
+- `islemci-yuzde-5-istekler-sirada.md` — Darboğaz 16, öğretici özet: İşlemci %5, İstekler Sırada: Boş Sistem Nasıl Dolar? (~1100 tok)
+- `yuzde-80-doluluk-geriye-yuzde-20-pay-mi-kaldi.md` — Darboğaz 17, öğretici özet: %80 Doluluk: Geriye %20 Pay mı Kaldı? (~1100 tok)
+- `yuku-dagitmak-icin-butun-kuyruklari-bilmek-gerekir-mi.md` — Darboğaz 18, öğretici özet: Yükü Dağıtmak İçin Bütün Kuyrukları Bilmek Gerekir mi? (~1100 tok)
+- `kampanya-bitti-yuk-dustu.md` — Darboğaz 19, öğretici özet: Kampanya Bitti, Yük Düştü: Sistem Kendine Gelir mi? (~1200 tok)
+- `araya-kuyruk-koyduk-sorun-cozuldu-mu-ertelendi-mi.md` — Darboğaz 20, öğretici özet: Araya Kuyruk Koyduk: Sorun Çözüldü mü, Ertelendi mi? (~1000 tok)
+- `tek-tek-mi-yuzer-yuzer-mi.md` — Darboğaz 21, öğretici özet: Tek Tek mi, Yüzer Yüzer mi? (~1100 tok)
+- `birincil-anahtari-guid-yaptin.md` — Darboğaz 22, öğretici özet: Birincil Anahtarı GUID Yaptın: Eklemeler Neden Yavaşladı? (~1300 tok)
+- `indeks-var-veritabani-neden-tabloyu-bastan-sona-okuyor.md` — Darboğaz 23, öğretici özet: İndeks Var, Veritabanı Neden Tabloyu Baştan Sona Okuyor? (~1200 tok)
+- `dun-40-ms-bugun-40-saniye.md` — Darboğaz 24, öğretici özet: Dün 40 ms, Bugün 40 Saniye: Kod Aynıysa Ne Değişti? (~1200 tok)
+- `hat-on-kat-genisledi.md` — Darboğaz 25, öğretici özet: Hat On Kat Genişledi: Sayfa Ne Kadar Hızlanır? (~1100 tok)
+- `binlerce-cekirdek-tek-islemciye-nasil-yenilir.md` — Darboğaz 26, öğretici özet: Binlerce Çekirdek Tek İşlemciye Nasıl Yenilir? (~1100 tok)
+- `tepe-hizin-onda-birinde-kaldin.md` — Darboğaz 27, öğretici özet: Tepe Hızın Onda Birinde Kaldın: Daha Hızlı Çip İşe Yarar mı? (~1100 tok)
+- `sayiyi-toplamak-mi-getirmek-mi-daha-cok-enerji-harcar.md` — Darboğaz 28, öğretici özet: Sayıyı Toplamak mı, Getirmek mi Daha Çok Enerji Harcar? (~1000 tok)
+- `hesap-veriye-giderse-hangi-sonuclarin-coker.md` — Darboğaz 29, öğretici özet: Hesap Veriye Giderse Hangi Sonuçların Çöker? (~1100 tok)
+- `sinav-hic-gormedigin-bir-sistemin-darbogazi.md` — Darboğaz 30, öğretici özet: Sınav: Hiç Görmediğin Bir Sistemin Darboğazı (~1000 tok)
 - `olcum-tahminden-on-kat-hizli-cikti.md` — Darboğaz 5'in öğretici özeti (~1500 tok)
+
+## content/series-darbogaz/articles/verinin-yeri/
+
+- `isabet-orani-yuzde-99-dan-yuzde-98-e-indi.md` — Darboğaz 8, tam metin: İsabet Oranı %99'dan %98'e İndi: Veritabanı Ne Gördü? (~6200 tok)
+- `bu-veriyi-bellekte-tutmaya-deger-mi.md` — Darboğaz 9, tam metin: Bu Veriyi Bellekte Tutmaya Değer mi? (~6000 tok)
+- `butun-istekler-bir-anda-durdu.md` — Darboğaz 10, tam metin: Bütün İstekler Bir Anda Durdu: Duraklamayı Uzatan Ne? (~6000 tok)
+- `veriyi-siraladin-dongu-hizlandi.md` — Darboğaz 11, tam metin: Veriyi Sıraladın, Döngü Hızlandı: İşlemci Neyi Biliyordu? (~7300 tok)
+
+## content/series-darbogaz/articles/birlikte-calisma/
+
+- `sekiz-cekirdek-tek-cekirdekten-nasil-yavas-olur.md` — Darboğaz 12, tam metin: Sekiz Çekirdek Tek Çekirdekten Nasıl Yavaş Olur? (~4600 tok)
+- `fatura-numarasi-sunucuyu-ikiye-katlamak-neyi-degistirir.md` — Darboğaz 13, tam metin: Fatura Numarası: Sunucuyu İkiye Katlamak Neyi Değiştirir? (~6200 tok)
+- `sekiz-sunucudan-otuz-ikiye.md` — Darboğaz 14, tam metin: Sekiz Sunucudan Otuz İkiye: İş Hacmi Ne Olur? (~5000 tok)
+- `veriyi-ona-boldun-neden-on-kat-hizlanmadin.md` — Darboğaz 15, tam metin: Veriyi Ona Böldün, Neden On Kat Hızlanmadın? (~5300 tok)
+- `islemci-yuzde-5-istekler-sirada.md` — Darboğaz 16, tam metin: İşlemci %5, İstekler Sırada: Boş Sistem Nasıl Dolar? (~6700 tok)
+
+## content/series-darbogaz/articles/yuk-ve-kuyruk/
+
+- `yuzde-80-doluluk-geriye-yuzde-20-pay-mi-kaldi.md` — Darboğaz 17, tam metin: %80 Doluluk: Geriye %20 Pay mı Kaldı? (~5700 tok)
+- `yuku-dagitmak-icin-butun-kuyruklari-bilmek-gerekir-mi.md` — Darboğaz 18, tam metin: Yükü Dağıtmak İçin Bütün Kuyrukları Bilmek Gerekir mi? (~6600 tok)
+- `kampanya-bitti-yuk-dustu.md` — Darboğaz 19, tam metin: Kampanya Bitti, Yük Düştü: Sistem Kendine Gelir mi? (~6300 tok)
+- `araya-kuyruk-koyduk-sorun-cozuldu-mu-ertelendi-mi.md` — Darboğaz 20, tam metin: Araya Kuyruk Koyduk: Sorun Çözüldü mü, Ertelendi mi? (~6000 tok)
+- `tek-tek-mi-yuzer-yuzer-mi.md` — Darboğaz 21, tam metin: Tek Tek mi, Yüzer Yüzer mi? (~7000 tok)
+
+## content/series-darbogaz/articles/disk-ve-mesafe/
+
+- `birincil-anahtari-guid-yaptin.md` — Darboğaz 22, tam metin: Birincil Anahtarı GUID Yaptın: Eklemeler Neden Yavaşladı? (~7000 tok)
+- `indeks-var-veritabani-neden-tabloyu-bastan-sona-okuyor.md` — Darboğaz 23, tam metin: İndeks Var, Veritabanı Neden Tabloyu Baştan Sona Okuyor? (~5400 tok)
+- `dun-40-ms-bugun-40-saniye.md` — Darboğaz 24, tam metin: Dün 40 ms, Bugün 40 Saniye: Kod Aynıysa Ne Değişti? (~6000 tok)
+- `hat-on-kat-genisledi.md` — Darboğaz 25, tam metin: Hat On Kat Genişledi: Sayfa Ne Kadar Hızlanır? (~6600 tok)
+
+## content/series-darbogaz/articles/yeni-donanim/
+
+- `binlerce-cekirdek-tek-islemciye-nasil-yenilir.md` — Darboğaz 26, tam metin: Binlerce Çekirdek Tek İşlemciye Nasıl Yenilir? (~6400 tok)
+- `tepe-hizin-onda-birinde-kaldin.md` — Darboğaz 27, tam metin: Tepe Hızın Onda Birinde Kaldın: Daha Hızlı Çip İşe Yarar mı? (~6500 tok)
+- `sayiyi-toplamak-mi-getirmek-mi-daha-cok-enerji-harcar.md` — Darboğaz 28, tam metin: Sayıyı Toplamak mı, Getirmek mi Daha Çok Enerji Harcar? (~5600 tok)
+- `hesap-veriye-giderse-hangi-sonuclarin-coker.md` — Darboğaz 29, tam metin: Hesap Veriye Giderse Hangi Sonuçların Çöker? (~7400 tok)
+
+## content/series-darbogaz/articles/darbogaz-sinavi/
+
+- `sinav-hic-gormedigin-bir-sistemin-darbogazi.md` — Darboğaz 30, tam metin: Sınav: Hiç Görmediğin Bir Sistemin Darboğazı (~7800 tok)

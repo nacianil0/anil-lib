@@ -50,6 +50,10 @@
 
 ## Key Learnings
 
+- **[2026-12-24]** Darboğaz yazıları birbirini beklemeden yazılabilir, çünkü terim, sahne ve köprü sorusu YOL-HARITASI.md'deki dondurulan haritadan gelir; kapı yazıyı katalogdaki son yazının ardındaymış gibi geçici bir kökte sınar.
+- **[2026-12-24]** Crossref art arda isteklerde 429 döner: DOI künyesi tek sırada, 1,2 saniye arayla denetlenir. ACM ve IEEE sayfaları betiğe 403/202 verir; bağlantının varlığı DOI kaydından görülür.
+- **[2026-12-24]** Microsoft Learn sayfasında okurun gördüğü tarih `<local-time … data-article-date-source="calculated">` içindedir; üst verideki `ms.date` ve `updated_at` başka günleri gösterebilir. Künyeye görünen tarih yazılır, yıl atıftaki yıldan ayrılıyorsa dokunulmaz.
+- **[2026-12-24]** Seri okuyucusunda İşaretler düğmesindeki sayı, arkasındaki listenin uzunluğudur: bu bölümün ve serinin öteki bölümlerinin işaretleri. Seri sayfasındaki sıfırlamanın adresi `#ilerleme`; okuyucunun ince ayarları oraya gider.
 - **[2026-12-24]** Bir panel, çubuğun kendi grubunun dışındaki bir düğmeden de açılabilir: `ToolbarPanel` dışarı basmayı değerlendirirken `returnFocusRef`'i de içeride sayar.
 - **[2026-12-24]** Üst çubuktaki eşitleme uyarısı yalnız artan yeri kullanır (`.sync-alert`, container query): yer azaldıkça önce söz iki satıra bölünür, sonra düğme, sonra söz gider; im kalır, en az 44x44 px'tir ve Ayarlar'ı açar. Uyarı seçiciyi yerinden oynatmaz.
 - **[2026-12-24]** Seçici tek bileşendir (`Segmented`, `.segmented`): seçili olanı `--selected` dolgusu (metin renginden %11) ile 600 ağırlık ayırır; kalın yazının eni `data-label` ile önceden ayrıldığı için seçim hiçbir şeyi kaydırmaz. Dolgu her temada 1,20-1,40:1, testi reader-controls'ta.
@@ -809,6 +813,8 @@ ode_modules`, sonra kopyayi sil.
 
 ## Do-Not-Repeat
 
+- **[2026-12-24]** [2026-12-24] Makine doluyken alınan süre ölçümünün oranını yazıya kesin sayı diye koyma: aynı düzenek sakin makinede 1,4 kat yerine 1,04-1,34 kat verdi. Koşudan koşuya yönü ya da büyüklüğü değişen sonuç aralığıyla yazılır.
+- **[2026-12-24]** [2026-12-24] Darboğaz açılışında tahmin sorusundan sonra 'şu doğruysa… bu doğruysa…' dizisini ya da yanlış cevabı bir ekip arkadaşına söyletmeyi her yazıda kurma: okur birkaç yazı sonra cevabı hesapsız sezer. Açılışları yan yana okuyup kalıbı kır.
 - **[2026-12-24]** [2026-12-24] Bir öğeyi yerinde tutmak için yanındaki bilgiyi kısaltırken, kısalan sözün ve düğmenin her genişlikte tek dokunuşla ulaşılabilir kaldığını dokunmatik bağlamda sına; testin genişliğini büyütüp geçirmek kaybı saklar.
 - **[2026-12-24]** Ayar değiştikçe beliren bir satırı ekranın altına yaslı panelin içine koyma; parmağın altındaki düğmenin yeri değişir.
 - **[2026-12-24]** 2026-12-24: Fonksiyona `undefined` geçerek "yok" deme; varsayılan parametre devreye girer (`tell(text, steps.at(-2))` geri alınanı yeniden silinmiş gösterdi). Yokluğu `null` ile söyle ve testte metnin tamamını ara, parçasını değil.
@@ -1261,6 +1267,7 @@ ode_modules`, sonra kopyayi sil.
 
 ## Decision Log
 
+- **[2026-12-24]** Okuyucunun İşaretler sayacı yalnız açık bölümü değil bütün seriyi sayar: siteyi ilk kez gören iki okur da başka bölüme geçince işaretinin silindiğini sandı.
 - **[2026-12-24]** Özet / Tam metin seçicisinde üç seçenek gerçek sayfada denendi: alt çizgi, yumuşak dolgu, onay imi. Yumuşak dolgu seçildi: kutu ve çerçeve yok, seçili olan ilk bakışta ve yalnız renge dayanmadan belli, çubuk 57 px kalıyor. Ayarlar ve seri sayfası aynı bileşeni kullanıyor.
 - **[2026-12-24]** Geri ve İleri yalnız o kaydın görünümünü gösterir; Özet tercihi ancak okur o görünümde okumayı sürdürünce ya da oradan başka bölüme geçince değişir.
 - **[2026-12-24]** Bazı yazılarının özeti olan seride sayım iki metin üzerinden birlikte yapılır; okur seriyi bitirmişken başka seride Özet'i seçti diye bitmemiş görünmez.

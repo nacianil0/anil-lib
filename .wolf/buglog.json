@@ -18286,6 +18286,37 @@
       "related_bugs": [],
       "occurrences": 1,
       "last_seen": "2026-12-24T10:04:47.000Z"
+    },
+    {
+      "id": "bug-1107",
+      "timestamp": "2026-12-24T11:21:38.000Z",
+      "error_message": "Başka bölüme geçince 'İşaretler 1' sayısı kayboluyor, okur işaretinin silindiğini sanıyor",
+      "file": "src/components/reader/reader-tools.tsx",
+      "root_cause": "Sayı yalnız açık bölümün işaretlerini sayıyordu, liste ise serinin bütün işaretlerini gösteriyor",
+      "fix": "Sayı listenin uzunluğuna eşitlendi",
+      "tags": [
+        "okuyucu",
+        "işaretler"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-12-24T11:21:38.000Z"
+    },
+    {
+      "id": "bug-1108",
+      "timestamp": "2026-12-24T11:21:38.000Z",
+      "error_message": "Serideki ilerlemeyi sıfırlama düğmesi bulunamıyor: Ayarlar'da ve ince ayarlarda aranıyor",
+      "file": "src/components/reader/reading-settings.tsx",
+      "root_cause": "Düğme yalnız seri sayfasının en altındaydı, okuyucudan oraya giden bir söz yoktu",
+      "fix": "İnce ayarların sonunda 'Serideki ilerlemeyi sıfırla' satırı seri sayfasındaki düğmeye götürüyor",
+      "tags": [
+        "okuyucu",
+        "ayarlar",
+        "keşfedilebilirlik"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-12-24T11:21:38.000Z"
     }
   ]
 }
