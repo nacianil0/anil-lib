@@ -55,10 +55,10 @@ Sıradaki run yazı 13–14'ü üretir: 13 bu fazı kapatır, 14 uygulama güven
 - **8 (2.856 kelime):** kılavuzdaki 90 ve 30 gün kaynağıyla kaldı; Git 2.50.0–2.56.1'de her girdinin 30 günde silindiği, bunun
   kurtarmaya etkisi, iki süreyi elle yazan komut bloğu ve bu ayarın neyi değiştirmediği eklendi; karar kartının
   "Kalan risk" satırı ve künyeler hizalandı.
-- **9 (3.600 kelime; tavanda, eklenecek yer yok):** "zorunlu onay bir insanın baktığını kanıtlar" kalktı; iş akışının ve
+- **9 (3.600 kelime; o günkü tavan, 24 Aralık 2026'da kalktı):** "zorunlu onay bir insanın baktığını kanıtlar" kalktı; iş akışının ve
   Copilot'un onayının hangi ayarla sayıldığı, iki ayarı kapatma önerisi ve dört künye eklendi; karar kartı insan onayını
   ister, negatif test yalnızca iş akışının onaylamaya çalıştığı PR'ı sınar.
-- **12 (3.600 kelime; tavanda):** onay paragrafına iş akışı eklendi, "Kalan risk" cümlesi koşulsuz oldu, iki Actions
+- **12 (3.600 kelime; o günkü tavan, 24 Aralık 2026'da kalktı):** onay paragrafına iş akışı eklendi, "Kalan risk" cümlesi koşulsuz oldu, iki Actions
   künyesi eklendi.
 - **İnceleme:** beş bağımsız bakış 56 bulgu getirdi (4 yüksek, 29 orta, 23 düşük); iki yargıç 54'ünü geçerli, ikisini
   kısmen geçerli saydı, dört de ek bulgu çıkardı. Son metni iki ayrı denetçi (yeni iddialar, taze okur) okudu: 13 bulgu.
@@ -187,3 +187,12 @@ Ham çıktılar `artifacts/guvenlik-run6/` altında (gitignore; yalnızca bu mak
   önce junction `rmdir` ile ayrı sökülür. Güvenlik serisi her durumda oturum ister; anonim ziyaretçi `/login`'e yönlenir.
   Üretim sunucusu açıkken uçtan uca testler ona karşı koşar (`PLAYWRIGHT_PORT=3217`, dosya başına ayrı süreç ve `--output`). Run başında,
   build ve commit öncesinde `git status` yeniden okunur: aynı kopyada başka oturumlar da çalışabiliyor.
+
+## Özet geçişinde üzerine yazılan notlar ve değişen başlıklar
+
+Tam metinlerin 2026-12-23'te başlayan elden geçirilmesinde (`docs/seri-ortak/DURUM.md`) kaybolan bilgi burada durur.
+
+- **GS 6** · kalkan ya da adı değişen başlıklar: ## push: uzak dal yalnızca ileri sarılarak değişir → yenileri: ## push: Git kendiliğinden yalnızca ileri sarmayı gönderir
+- **GS 8** · üzerine yazılan eski not (2026-12-23): Reflog süreleri düzeltildi: Git 2.50.0–2.56.1'de bir hata yüzünden ulaşılabilir girdiler de 90 değil 30 günde siliniyor. Süreleri sabitleyen iki ayar eklendi.
+- **GS 9** · üzerine yazılan eski not (2026-12-23): 'Zorunlu onay bir insanın baktığını kanıtlar' cümlesi düzeltildi: ayarları açıksa bir iş akışının ve 1 Eylül 2026'dan beri Copilot'un onayı da sayılıyor. Öneri ve karar kartı buna göre değişti.
+- **GS 12** · üzerine yazılan eski not (2026-12-23): Onayı anlatan paragraf ve karar kartı düzeltildi: Copilot onayı kapalıyken de zorunlu onay bir insanın baktığını göstermez; Actions izin veriyorsa bir iş akışının onayı da sayılıyor.

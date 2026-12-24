@@ -736,3 +736,6 @@ Tam metinlerin 2026-12-23'te başlayan elden geçirilmesinde (`docs/seri-ortak/D
 
 - **BOUN 1** · üzerine yazılan eski not (2026-10-26): "Mülakatın biçimi ve Scientific Prep derslerinin ana programdan önce alındığı resmî sayfaya göre düzeltildi; dengeli ağacın aralık ve sıralı gezinme maliyeti doğru yazıldı."
 - **BOUN 1** · kalkan ya da adı değişen başlıklar: ## Kapı çalınmadan önce · ## On beş dakikanın aritmetiği → yenileri: ## Sınav kâğıdını açmadan önce · ## Üç saatin aritmetiği
+- **BOUN 5** · üzerine yazılan eski not (2026-10-26): Sayılabilirlik tanımı sonlu kümeleri de kapsayacak biçimde düzeltildi; derleme bağımlılığının kesin kısmi sıra olduğu eklendi.
+- **BOUN 10** · üzerine yazılan eski not (2026-10-26): Omurgadaki silme iddiası düzeltildi: tek yönlü listede düğümü sabit zamanda silmek önceki düğümü ya da çift yönlü listeyi ister. Küçültme sınırı izlemeyle gösterildi.
+- **BOUN 12** · üzerine yazılan eski not (2026-09-25): AVL onarımına 3, 1, 2 eklemeli çift dönüş örneği ve yeni bir şema eklendi; eklemede tek onarımın yettiği, silmede köke kadar sürebildiği açıklandı.

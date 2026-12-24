@@ -74,12 +74,12 @@ yazı bitmiş sayılmaz. Kurallar: [STANDART.md](STANDART.md).
 | Seri | Toplam | Okunan | Tam metni düzenlenen | Özeti doğrulanan | Biten | Kalan |
 |---|---|---|---|---|---|---|
 | AI | 118 | 118 | 118 | 118 | 118 | 0 |
-| BOUN | 41 | 2 | 2 | 2 | 2 | 39 |
-| GS | 12 | 2 | 2 | 2 | 2 | 10 |
+| BOUN | 41 | 12 | 12 | 12 | 12 | 29 |
+| GS | 12 | 12 | 12 | 12 | 12 | 0 |
 | DB | 30 | 30 | 30 | 30 | 30 | 0 |
-| **Hepsi** | 201 | 152 | 152 | 152 | 152 | 49 |
+| **Hepsi** | 201 | 172 | 172 | 172 | 172 | 29 |
 
-Sıradaki yazı: AI: kalmadı · BOUN: BOUN 3 · ispat-teknikleri-dogrudan-celiskiyle-karsi-ornekle · GS: GS 1 · owasp-top-10-2025-i-okumak · DB: kalmadı
+Sıradaki yazı: AI: kalmadı · BOUN: BOUN 13 · heap-ve-oncelik-kuyrugu · GS: kalmadı · DB: kalmadı
 <!-- /sayim -->
 
 ## Sıradaki somut adım
@@ -1058,6 +1058,94 @@ gruplar hâlinde BOUN. İlk adımları kendi kayıtlarında: [Güven Sınırı](
 - Yazan: Opus 5.6
 - Not: Koşullu tablosunun nedeni, ok ile niceleyici köprüsü ve iç içe değilleme eklendi; Türkçe kapsam iddiası, anne örneği ve “her ispat bir denklik” düzeldi. MCS, Baykuş özeti, Pagh–Rodler ve Python belgesi açıldı. Rosen kaynakçadan çıktı: metni açılamadı ve yazı ona dayanmıyor.
 
+### BOUN 3 · ispat-teknikleri-dogrudan-celiskiyle-karsi-ornekle
+
+- Fikir: Aynı iddiaya doğrudan, karşıt tersinden, durumlara bölerek ya da değillemesinden yürüyebilirsin; başlangıcı, hangi cümlenin tanımının eline hedefe götüren bir eşitlik ya da nesne verdiği belirler.
+- Geçersiz kılan: Zincirde ispatsız bir adım kalırsa ya da başlanan cümle iddiaya denk değilse sonuç iddia hakkında bir şey söylemez; çöken ispat da iddiayı çürütmez (√8).
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Kesrin sadeliği, durum ayrımının koşulu, lemmanın doğrudan ispatı ve √8 sınırı düzeltildi; iki şekil yeniden çizildi. Yüksek lisans ve doktora sayfaları açıldı, √3 açılımları yeniden hesaplandı. Metin yaklaşık dörtte bir uzadı; ekler eksik gerekçeler ve seçim ölçütü.
+
+### BOUN 4 · tumevarim-ve-ozyineleme-ayni-fikrin-iki-yuzu
+
+- Fikir: Her durumun doğruluğu kendinden küçük durumlardan çıkıyorsa tabanı ve geçişi göstermek bütün aileyi ispatlar; özyinelemeli fonksiyonun cevapları da tabandan yukarı kurulduğu için doğruluğu aynı yoldan taşınır.
+- Geçersiz kılan: Taban eksikse, geçiş tek bir n'de kopuksa ya da iniş tabanı atlıyor veya hiç durmuyorsa sonuç çıkmaz.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Güçlü tümevarım ölçütü, 'kopuk halka hep en küçük değerdedir' öğüdü ve 'küçülme sonlanmayı verir' cümlesi düzeltildi; üs alan fonksiyonun doğruluk ispatı eklendi ve betikle denendi. Şekil 1 topla(4) iziyle yeniden çizildi, kaynaklar paketteki ham metin bulgularından alındı.
+
+### BOUN 5 · kumeler-fonksiyonlar-ve-bagintilar
+
+- Fikir: Bir eşlemenin geri çevrilip çevrilemeyeceği, bir ilişkinin nesneleri sınıflara mı böleceği yoksa sıraya mı dizeceği formülden değil, kümelerden ve sağlanan koşullardan çıkar.
+- Geçersiz kılan: Küme söylenmemişse ya da koşullardan biri eksikse sonuç düşer: x² bütün gerçel sayılarda geri çevrilemez, “farkı en çok 1” sınıf kurmaz, doğrudan bağımlılık listesi tek başına sıra değildir.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Bağımlılık listesini kısmi sıra sayan cümle ve boş bağıntıdan üç koşulun gereğini çıkaran akıl yürütme düzeldi; parçalanış ispatı ile 0/1 köşegeni eklendi. MIT notları, ECMAScript ve Python json belgesi açıldı; karşılaştırıcı ve tam kare örnekleri çalıştırıldı. Metin eklenen ispatlar yüzünden yaklaşık üçte bir uzadı.
+
+### BOUN 6 · sayma-kombinatorigin-temel-araclari
+
+- Fikir: Bir koleksiyonu saymak, onu her adımında sabit sayıda seçenek kalan seçimlere, örtüşmeyen durumlara ya da saymayı bildiğin bir kümeye çevirmektir; nesneler kutulardan çoksa aynı sayım bir kutunun paylaşıldığını da kanıtlar.
+- Geçersiz kılan: Kalan seçenek sayısı önceki seçime göre değişiyorsa çarpma, durumlar örtüşüyorsa toplama, nesneler listede eşit sayıda geçmiyorsa bölme yanlış sonuç verir; nesne sayısı kutu sayısını aşmıyorsa güvercin yuvası ilkesi hiçbir şeyi zorunlu kılmaz.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Çarpma kuralının koşulu, güvercin yuvasının “en az” sözü ve 366/367 düzeldi. MIT ders notu ile Rosen'in iki baskısının içindekileri açıldı; metne giren bütün sayılar yeniden hesaplandı.
+
+### BOUN 7 · graflar-ve-agaclar-tanimlar-ve-ilk-ispatlar
+
+- Fikir: Bir kenar en çok iki parçayı birleştirdiği için n düğümü tek parça tutmak en az n − 1 kenar ister; bunu tam n − 1 kenarla yapan graf ağaçtır ve ağaçlar hakkındaki iddialar yaprak silip küçülterek ispatlanır.
+- Geçersiz kılan: Kenarlar yönlüyse ya da aynı ikili arasında birden çok kenara izin varsa tanımlar ve denklikler aynen geçmez; n − 1 kenar tek başına ağaç olmayı, çift derece toplamı da grafın varlığını göstermez.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Kenar sayısının ve arama çıktısının tek başına ağaç gösterdiği iddiası düzeltildi; n − 1 alt sınırına ada sayımı eklendi. MIT kitabının s. 424 uyarısı ve bölümün program sayfaları ham metinden açıldı; iki şekil düzeltildi.
+
+### BOUN 8 · cebirsel-yapilar-ve-boolean-cebiri
+
+- Fikir: Bir işlemin sağladığı her kural, hesabı sonucu bozmadan değiştirmenin ayrı bir yolunu verir: birleşme bölmeyi, birim eleman boş parçayı, ters geri almayı, dağılma ile tümleyen kısaltmayı.
+- Geçersiz kılan: Kural kümeyle işleme birlikte aittir; kayan noktalı toplamada birleşme, mod 6 çarpmada {1, …, 5} için kapalılık, 12'nin bölenlerinde tümleyen yoktur ve o izin kalkar.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Birleşmenin paralel hesap için gerekli koşul sayılması, izomorfluk ve eşlik/yedek yanlışları düzeltildi; De Morgan ve mod 5 tersleri ispatlandı. OSTEP, Java, Cambridge ve sınav sayfası açıldı; blok, 72/108, kafes ve a+b+1 hesapları yeniden yapıldı. Metin yaklaşık %40 uzadı: artışın önemli bölümü formül, yeni tablo satırları ve iki kısa ispat.
+
+### BOUN 9 · karmasiklik-big-o-ile-dusunmeye-baslamak
+
+- Fikir: Bir çözümün maliyetini kaç saniye sürdüğü değil, girdi büyürken adım sayısının nasıl arttığı anlatır, çünkü makine ya da dil değişince süre girdinin boyutuna bağlı olmayan bir sayıyla çarpılır.
+- Geçersiz kılan: Girdi küçükse ya da iki çözüm aynı biçimde büyüyorsa büyüme biçimi hangisinin hızlı olduğunu söylemez; ölçmek gerekir. Veri diske taşınınca adımları eşit sayan model de değişir.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: RAM modeli ile Big-O'nun attığı sabit ayrıldı, disk katsayısı OSTEP 22 ve 44'ten düzeltildi, iki şekil yeniden çizildi. Tekrar arama örneğinin süreleri, 29.720 kayıttaki eşitlik ve bir saniyelik n değerleri yeniden hesaplandı. Metin yaklaşık %25 uzadı: ek yer kod parçasına, ortalama durum hesabına ve modelin gerekçesine gitti.
+
+### BOUN 10 · diziler-bagli-listeler-yigin-ve-kuyruk
+
+- Fikir: Aynı arayüzü gerçekleştiren iki yapının işlem fiyatlarını bellek düzeni belirler: dizi adresi hesapladığı için konumu, bağlı liste işaretçi çevirdiği için yapısal değişikliği ucuzlatır; boyuyla orantılı büyüyen dizi de kopyanın bedelini ucuz eklemelere yayar.
+- Geçersiz kılan: Tek tek her işlemin kısa sürmesi gerekiyorsa amortize söz yetmez; bağlı listenin sabit silmesi de düğüm (tek yönlüde önceki düğüm) elde değilse geçmez.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Amortize tanımına boş başlangıç koşulu kondu (algs4 1.4), dar arayüzün ucuzlattığı yanlış sezgisi ve eldeki düğüm koşulu düzeldi; büyütme, küçültme ve dairesel tampon hesapları yeniden yapıldı, iki şekil yenilendi.
+
+### BOUN 11 · agaclar-ve-ikili-arama-agaclari
+
+- Fikir: Arama her düğümde bir tarafı bakmadan elediği için koşul bütün alt ağaç hakkında olmak zorundadır; işlemlerin bedeli bu yüzden yüksekliktir ve yüksekliği koşul değil anahtarların geliş sırası belirler.
+- Geçersiz kılan: Koşul yalnız çocuklar için tutulursa arama ağaçtaki anahtarı kaçırır; tam tutulsa bile sıralı girdide yükseklik n − 1 olur ve arama doğrusala döner.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Üst sınır n − 1 olarak ispatlandı, ardıl iki durumuyla yazıldı, en küçük yüksekliğe tavanlı sınır ve kurulum ispatı kondu. algs4 3.2 ve MIT 6.006 Lecture 6 ham metni açıldı; silme, denetim, ortadan bölme ve 8–11 ekleme örnekleri kodla yürütüldü. Metin yaklaşık %21 uzadı: eklenenler eksik gerekçeler ve bir çözümlü problem.
+
+### BOUN 12 · dengeli-arama-avlden-b-agacina
+
+- Fikir: Her düğümde yalnız iki yanın yüksekliğini en çok bir farklı tutan yerel kural, her değişiklikte onarılırsa arama ağacını her girdide logaritmik yükseklikte tutar; maliyet blok okumaya dönünce aynı garanti düğümü blok kadar büyütmeyi ister.
+- Geçersiz kılan: Onarım her değişiklikte yapılmazsa ya da düğümler yüksekliklerini saklamazsa garanti ya da ucuzluğu düşer; B-ağacının üstünlüğü yalnız maliyeti blok okumanın belirlediği yerdedir.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: B-ağacında beş okumanın koşulu (B = 100) ve alt sınırın işi düzeltildi, kırmızı-siyah kuralları ve sınır ispatı yazıldı. MIT 6.006 ve 6.046J, ODS 9 ve 14, Pfaff açıldı; AVL örnekleri kodla, seviye sınırları hesapla yeniden yapıldı. Gövde yaklaşık %21 uzadı; ekler yüksek ve orta önemdeki gerekçe boşluklarını kapatıyor.
+
+### GS 1 · owasp-top-10-2025-i-okumak
+
+- Fikir: Sıfır bulgu yalnız o taramada aranan zayıflıklar ve aranma koşulu hakkında konuşur; ürün iddiası, sürümlü ASVS gereksinimlerinden hangilerinin hangi kapsamda kanıtlandığı ve hangilerinin açıkta kaldığı birlikte yazılınca kurulur.
+- Geçersiz kılan: Amaç iddia kurmak değil eğitim ya da öncelik seçmekse listenin kendisi doğru araçtır; hiçbir gereksinimde yazmayan bir riskte kanıt dosyası da susar.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Puanın formülle çıkmadığı iddiası düzeldi: on iki puan yeniden hesaplandı, OWASP sunumundaki tablo okundu. Kanıt kapısı ve IDOR testi yeniden yazılıp çalıştırıldı; iki şekil güncellendi. Tam metin yüzde 21 uzadı: artışın çoğu sıra tablosu, dört küme ve test ile kapının açıklaması.
+
 ### GS 2 · hata-yolunda-guvenlik-a10-2025
 
 - Fikir: Yetki kararı alınamadığında belgeyi koruyan, hatanın yakalanması değil, yalnızca geçerli biçimde gelmiş açık bir iznin paylaşımı ilerletebilmesidir; 'ret değilse geç' koşulu kesintiyi de adı değişmiş bir alanı da izne çevirir.
@@ -1066,6 +1154,22 @@ gruplar hâlinde BOUN. İlk adımları kendi kayıtlarında: [Güven Sınırı](
 - Yazan: Opus 5.6
 - Not: Hata matrisi ağ sınırından yeniden kuruldu ve yazıdaki kodla çalıştırıldı (17/17; bozuk istemcilerde beklenen satırlar düştü). İlk koddaki ret koşulu, giden kutusu sözü ve CWE sınıflaması düzeltildi. ASVS, RFC 9110, NIST, Kubernetes, nginx, Envoy ham metinleri okundu.
 
+### GS 3 · tehdit-modelleme-guven-sinirini-cizmek
+
+- Fikir: Bir verinin güvenilirliğini geldiği kanal değil onu kimin seçtiği belirler; güven sınırı da kullanıcının seçtiği verinin daha yetkili bir sürece vardığı yerdedir, bu yüzden iç kuyruktan gelen mesaj da sınırı geçer.
+- Geçersiz kılan: Veriyi seçen ile işleyen süreç aynı yetkiyi taşıyorsa korunacak sınır yoktur; çizilmemiş bir akış için ise model hiçbir şey söylemez.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: İmzanın türü kanıtladığı iddiası ve koşulsuz yol geçişi cümlesi düzeldi; yeniden yükleme yarışı ve iç içe bomba eklendi. S3, OWASP ve ASVS ham metinleri açıldı. Kod blokları yerel bir düzenekle çalıştırıldı: 9 testin 9'u geçti, sürüm sabitlenmeyince yarış testi düştü. Metin yaklaşık %24 uzadı; ekler üç yanlış iddiayı ve iki eksik tehdidi kapatıyor. 'Kanıt, kapsadığı kadar konuşur' atfı grep ile arandı; öteki yazılarda yanlış atıf kalmamış.
+
+### GS 4 · guvenli-varsayilanlar-yapilandirma
+
+- Fikir: Yazılmayan ayarın kararını varsayılanı yazan kişi verir; bu yüzden yokluk güvenli tarafa düşecek ya da süreci durduracak biçimde kodlanır ve etkin değer adına değil davranışına bakılarak sınanır.
+- Geçersiz kılan: Güvenli tarafı olmayan ayarda varsayılan işe yaramaz, süreç durmalıdır; geçerli ama yanlış APP_ENV ve depoya da yazılmış yanlış değer bu düzenden geçer.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: İki ortamın eşitliği ile kayma ayrıldı, .NET eşiği hedef sürüme bağlandı, XXE anlatımı ve düzeltilmiş kod eklendi, Şekil 1 düzeldi. Kod blokları yardımcı işlevler yazılarak çalıştırıldı (15 test yeşil, kırılgan sürümde kanarya testi kırmızı); .NET, Express ve libxmljs2 deneyleri yeniden yapıldı. ARASTIRMA 29. bölümde bu yazıya düşen satır yok.
+
 ### GS 5 · git-zihinsel-modeli-dal-bir-isaretcidir
 
 - Fikir: Dal içerik taşımaz, her an başka bir commit'i gösterebilen bir addır; bu yüzden bir yamanın bir dalda ya da imajda olduğu adla değil, o dalın gösterdiği ya da imajın kaydettiği commit'ten ebeveyn bağlarıyla yama commit'ine varılabildiği gösterilerek kanıtlanır.
@@ -1073,6 +1177,62 @@ gruplar hâlinde BOUN. İlk adımları kendi kayıtlarında: [Güven Sınırı](
 - Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-23
 - Yazan: Opus 5.6
 - Not: Sürüm kapısı dal adını geçiriyordu; tam commit kimliği denetimi eklendi, kapının "hayır"ının anlamı ve Şekil 2'nin git switch satırı deneyle düzeltildi. Bütün bloklar Git 2.55'te yeniden çalıştırıldı (11/11 aynı), GitHub'ın 3 Aralık 2026 SHA-256 duyurusu ve Git 2.98.0 belgeleri açıldı, §29'daki iki satır (40 karakter, kural göndermesi) kapandı.
+
+### GS 6 · uzak-depoyla-esitlenmek-fetch-pull-push
+
+- Fikir: git status'un 'güncel' cevabı yerel dalı uzak depoyla değil, son iletişimde yazılmış origin/main kaydıyla karşılaştırır; bir sürüm kararını ancak adıyla ve başarıyla getirilmiş dalın yamayı içerdiği denetlenmiş tam commit kimliği taşır.
+- Geçersiz kılan: origin asıl depo değil de çatalsa ya da uzak main zorla geri alınmışsa, taze ve başarılı bir getirme bile doğru commit'i göstermez.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Bütün bloklar Git 2.55.0 (Windows) ile yeniden çalıştırıldı, çıktılar tuttu. Yukarı akış yönü, push reddinin sahibi, pull varsayılanı ve aday işlevi düzeldi; bakım listesinde bu yazıya düşen üç satır (kimliksiz HTTPS, PIPESTATUS, Top 10 göndermesi) kapandı.
+
+### GS 7 · ayrisan-gecmisi-birlestirmek-merge-rebase-squash
+
+- Fikir: Merge, rebase ve squash aynı dosyaları bıraksa bile commit kimliklerini ve ata bağını farklı kaydeder; bir sonraki birleştirmenin tabanı, bir yamanın izi ve başkasının işi bu kayda bağlı olduğu için yöntem bir görünüm tercihi değildir.
+- Geçersiz kılan: Commit'e senden başka kimse ve hiçbir kayıt dayanmıyorsa ya da dal birleşince kapanıyorsa yeniden yazmanın ve kurulmayan ata bağının bedeli yoktur.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Yöntemlerin hep aynı dosyaları verdiği izlenimi, patch-id tanımı, sürüm kapısı cümlesi ve anlamsal çatışma örneği düzeldi. On bir bloğun çıktısı temiz klasörde yazıdakiyle aynı çıktı; dört sessiz deney ve node testi yeniden koşuldu.
+
+### GS 8 · kod-kaybetmeden-geri-almak
+
+- Fikir: Geri almanın güvenli olup olmadığını komutun neyi değiştirdiği belirler: commit edilmiş iş yerel günlükten döner, edilmemiş iş dönmez, paylaşılmış geçmiş ise geri sarılmaz, ters yönde yeni bir commit'le düzeltilir.
+- Geçersiz kılan: İçerik hiç commit edilmediyse, tek kopyası silinmiş bir klondaysa ya da günlük süresi dolduysa kurtarma işlemez; içerik bir sırsa geri döndürme onu geçmişten çıkarmaz.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Anahtarı göstermeyen `git show`, izlenmeyen dosyayı kaçıran `git stash` tarifi ve koşulsuz 'geri döndürmeyi geri döndür' kuralı düzeldi. Ayar bloğu dışındaki on iki blok, yeni kurtarma tarifi dâhil, Git 2.55.0 ile çalıştırıldı ve çıktılar yazıdakiyle aynı; main ağacı f59542e. İçerme denetimindeki 2.98.0 borcu sürüm notundan kapatıldı. Yeni metin öncekinden yaklaşık %17 uzun; fark kurtarma tarifi, ret sonrası yol ve iki hâlli yeniden birleştirme kuralında.
+
+### GS 9 · github-ekip-akisi-push-pr-merge-dagitim
+
+- Fikir: Yeşil kontrol ve onay, verildikleri andaki birleşimin ve farkın kanıtıdır; main'i koruyan, oluşacak birleşimin main ilerlemeden sınanması ve kontrolü tanımlayan dosyaların da sahibince onaylanmasıdır.
+- Geçersiz kılan: Testi yazılmamış davranışta ve yönetici muafiyeti ya da dolaylı birleştirme gibi korumanın dışından geçen yollarda birleşimi önceden sınamak main'i korumaz.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Birleştirmenin hiçbir şeyi dağıtmadığı iddiası, bozuk CODEOWNERS satırının sonucu ve deneme birleştirmesinin hangi uçla kurulduğu düzeldi. Bütün komut blokları Git 2.55.0 ve Node 24.22.1 ile yeniden koştu, çıktılar metinle aynı. GitHub davranışları test deposunda denenmedi, belgeden ve herkese açık bir deponun API'sinden okundu.
+
+### GS 10 · surum-ve-dagitim-etiket-github-release
+
+- Fikir: Etiket, sürüm numarası ve imaj adı sonradan başka içeriğe verilebildiği için üretimde neyin çalıştığını, neye dönüleceğini ve düzeltmenin nereye girdiğini ad değil, dağıtım anında kaydedilen commit kimliği ve imaj özeti kanıtlar.
+- Geçersiz kılan: Dağıtım anında kimlik ve özet kaydedilmediyse ya da eski çıktı silindiyse ayrışma çözülemez ve geri dönülemez; platform adı içeriğe kilitlediyse (değişmez Release etiketi) ad kanıt yerine geçer.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: git cherry işaretinin ve kanarya sınamasının sınırı düzeltildi; geri dönüş ile revert farkı iki denemeyle kuruldu; dağıtım betiği kayıtla karşılaştırıyor. Dokuz bash bloğu Git 2.55.0'da çalıştırıldı, çıktılar metinle aynı. §29'un bu yazıya düşen satırları (kilit dosyası, blog adresi, bash başlığı) kapandı.
+
+### GS 11 · organizasyonda-erisim-roller-takimlar-en-az-yetki
+
+- Fikir: Bir hesabın depodaki rolü yalnızca izin ekleyen kaynakların en yükseğidir; erişimi bitirmek için rolü üreten bütün kaynakları ve hesaba bağlı olmayan yolları bulup kapatmak gerekir.
+- Geçersiz kılan: Roller birbirini kapsamıyorsa (Enterprise Cloud'un özel depo rolleri) en yüksek rol yetmez, yetkilerin birleşimi geçerlidir.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon yok
+- Yazan: Opus 5.6
+- Not: Erişim tablosu ve Şekil 1 üst takım kaynağını, ayrılık bölümü başka organizasyondaki çatalı içeriyor; sırların nasıl okunduğu ve deploy anahtarının main'e etkisi açıldı. GitHub belgeleri ve GraphQL şeması yeniden açıldı, erisim.ts üç girdiyle çalıştırıldı. ARASTIRMA 29'da bu yazıya düşen borç satırı bulunmadı.
+
+### GS 12 · kurali-platforma-yazmak-ruleset-dal-korumasi-bypass
+
+- Fikir: Bir dal ya da etiket kuralı ancak ref'i tutan platform onu ref'in gerçek adına uyguladığında ve dışına kimin, hangi izi bırakarak çıkabildiği bilindiğinde kural sayılır; 'Active' yazısı bunu kanıtlamaz.
+- Geçersiz kılan: Kuralı değiştirebilen hesap ele geçirildiğinde kural onu durdurmaz, yalnızca iz bırakır; kural ayrıca commit'in dala hangi yoldan girdiğini denetler, incelemenin niteliğini denetlemez.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon 2026-12-24
+- Yazan: Opus 5.6
+- Not: Karar kartının iki ölçütü (sıfır onaylı pull_request, korunan daldaki commit) ve etiket kimliği komutu düzeltildi. REST kuralları, webhook şeması, denetim olayları, sudo mode ve birleştirme yöntemleri ham metinden okundu; sekiz blok ve kartın negatif testi yeniden çalıştırıldı, çıktılar aynı. ARASTIRMA 29'da bu yazıya düşen açık satır yok.
 
 ### DB 1 · sorguyu-iki-kat-hizlandirdin-ekran-ne-kadar-hizlandi
 
@@ -1415,11 +1575,31 @@ terimin daha önceki bir özette bulunduğunu denetler.
 
 - 1: ikili arama, yazılı bilim sınavı
 - 2: önerme, boş doğruluk, karşıt ters, karşı örnek, tanık
+- 3: çelişkiyle ispat, karşıt tersiyle ispat, doğrudan ispat
+- 4: tümevarım, özyineleme, taban durumu, güçlü tümevarım
+- 5: küme, fonksiyon, birebir, örten, denklik bağıntısı, parçalanış, kısmi sıra
+- 6: çarpma kuralı, iki yoldan sayma, güvercin yuvası ilkesi
+- 7: graf, düğüm, kenar, döngü, ağaç, yaprak, derece
+- 8: kapalılık, birleşme, birim eleman, ters eleman, grup, boolean cebiri
+- 9: big-o, en kötü durum, sabit çarpan
+- 10: dizi, bağlı liste, amortize maliyet, yığın, kuyruk
+- 11: ikili arama ağacı, yükseklik
+- 12: denge, dönüş, b-ağacı
 
 **GS**
 
+- 1: owasp top 10, asvs, kanıt dosyası, negatif test
 - 2: karar alınamadı, fail-open, fail-closed, kısmi başarısızlık, giden kutusu, hata enjeksiyonu
+- 3: tehdit modelleme, güven sınırı
+- 4: güvenli varsayılan, yapılandırma kayması
 - 5: commit, ebeveyn, commit kimliği, dal, ata, imaj, sığ klon
+- 6: uzak depo, uzak izleme dalı, yukarı akış dalı, ileri sarma
+- 7: birleştirme tabanı, birleştirme çatışması, birleştirme commit'i, rebase, squash
+- 8: geri döndürme, reflog
+- 9: deneme birleştirmesi, gerekli kontrol, birleştirme kuyruğu, codeowners, pr
+- 10: sürüm etiketi, imaj özeti, geri dönüş
+- 11: en az yetki, etkin rol, temel yetki, dış katkıcı, deploy anahtarı
+- 12: ruleset, bypass
 
 **DB**
 

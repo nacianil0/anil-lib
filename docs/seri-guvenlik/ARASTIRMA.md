@@ -1013,6 +1013,9 @@ Yayımlanmış 1–10'un ürün ve sürüm iddiaları güncel kaynaklarla karş�
 | Düşük | 6, 7, 8, 9, 10 | Blok başlıkları "macOS … kabuğu" der | zsh'de `PIPESTATUS` yok (`pipestatus` var); `PIPESTATUS` kullanan bloklar macOS'ta önce `bash` ister |
 | Metin içi | 3, 5, 6, 9 | "Kanıt, kapsadığı kadar konuşur" cümlesi Top 10 yazısına atfediliyor | Cümle ilk kez hata yolu yazısında (2) geçiyor; 1'de yakın bir ifade var. §3 göndermenin grep'le doğrulanmasını ister |
 
+**Kapanış (2026-12-24):** Tablodaki açık satırların hepsi elden geçirmede kapandı. 5'in iki satırı 23 Aralık'ta, ötekiler 24 Aralık'ta kaynağı
+yeniden açılarak metne girdi; yapılan düzeltmeler `docs/seri-ortak/DURUM.md`'de yazı yazı duruyor. Satır numaraları eski dosyalara göredir.
+
 Değişmeden doğru kalanlar: 10: 213 (değişmez sürümün plan koşulu yazmıyor), 8: 271 ve 9: 303 (korunan dal ve ortam plan
 koşulları), 5: 281 (`actions/checkout` v7.0.1 hâlâ son sürüm). "Ekim 2026 itibarıyla" tarihli satırlar: 1: 110; 2: 181; 5: 116,
 138; 7: 330; 8: 271; 9: 232, 303, 307; 10: 213.

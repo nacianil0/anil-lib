@@ -42,22 +42,22 @@ Tabloyu `python -X utf8 tools/series/ozet-akisi/devam.py boun --write` yeniler (
 
 <!-- durum:bas -->
 
-41 yazı: 2 bitti, 0 yarım, 39 başlanmadı. Sıradaki: 3, “İspat Teknikleri: Doğrudan, Çelişkiyle, Karşı Örnekle”.
+41 yazı: 12 bitti, 0 yarım, 29 başlanmadı. Sıradaki: 13, “Heap ve Öncelik Kuyruğu”.
 
 | # | Yazı | Durum | Bulgu (yüksek/orta/düşük) | Özetinde açacağı terimler |
 |---|---|---|---|---|
 | 1 | Yazılı Bilim Sınavı: Ne Bekleniyor, Bu Seri Nasıl Çalışıyor? | bitti | kapandı | yazılı bilim sınavı, ikili arama |
 | 2 | Önermeler ve Niceleyiciler: Mantığın Dili | bitti | kapandı | önerme, boş doğruluk, karşıt ters, karşı örnek, tanık |
-| 3 | İspat Teknikleri: Doğrudan, Çelişkiyle, Karşı Örnekle | başlanmadı | 5/18/20 | çelişkiyle ispat, karşıt tersiyle ispat |
-| 4 | Tümevarım ve Özyineleme: Aynı Fikrin İki Yüzü | başlanmadı | 6/11/20 | tümevarım, özyineleme, taban durumu |
-| 5 | Kümeler, Fonksiyonlar ve Bağıntılar | başlanmadı | 6/30/14 | küme, fonksiyon, birebir, denklik bağıntısı, parçalanış |
-| 6 | Sayma: Kombinatoriğin Temel Araçları | başlanmadı | 4/19/9 | çarpma kuralı, güvercin yuvası ilkesi |
-| 7 | Graflar ve Ağaçlar: Tanımlar ve İlk İspatlar | başlanmadı | 2/16/18 | düğüm, kenar, derece, ağaç |
-| 8 | Cebirsel Yapılar ve Boolean Cebiri | başlanmadı | 7/19/19 | birleşme, birim eleman, grup |
-| 9 | Karmaşıklık: Big-O ile Düşünmeye Başlamak | başlanmadı | 4/20/22 | big-o, en kötü durum, sabit çarpan |
-| 10 | Diziler, Bağlı Listeler, Yığın ve Kuyruk | başlanmadı | 3/24/15 | yığın, kuyruk, bağlı liste, amortize maliyet |
-| 11 | Ağaçlar ve İkili Arama Ağaçları | başlanmadı | 4/17/16 | ikili arama ağacı, yükseklik |
-| 12 | Dengeli Arama: AVL'den B-Ağacına | başlanmadı | 3/17/14 | denge, b-ağacı |
+| 3 | İspat Teknikleri: Doğrudan, Çelişkiyle, Karşı Örnekle | bitti | kapandı | çelişkiyle ispat, karşıt tersiyle ispat |
+| 4 | Tümevarım ve Özyineleme: Aynı Fikrin İki Yüzü | bitti | kapandı | tümevarım, özyineleme, taban durumu |
+| 5 | Kümeler, Fonksiyonlar ve Bağıntılar | bitti | kapandı | küme, fonksiyon, birebir, denklik bağıntısı, parçalanış |
+| 6 | Sayma: Kombinatoriğin Temel Araçları | bitti | kapandı | çarpma kuralı, güvercin yuvası ilkesi |
+| 7 | Graflar ve Ağaçlar: Tanımlar ve İlk İspatlar | bitti | kapandı | düğüm, kenar, derece, ağaç |
+| 8 | Cebirsel Yapılar ve Boolean Cebiri | bitti | kapandı | birleşme, birim eleman, grup |
+| 9 | Karmaşıklık: Big-O ile Düşünmeye Başlamak | bitti | kapandı | big-o, en kötü durum, sabit çarpan |
+| 10 | Diziler, Bağlı Listeler, Yığın ve Kuyruk | bitti | kapandı | yığın, kuyruk, bağlı liste, amortize maliyet |
+| 11 | Ağaçlar ve İkili Arama Ağaçları | bitti | kapandı | ikili arama ağacı, yükseklik |
+| 12 | Dengeli Arama: AVL'den B-Ağacına | bitti | kapandı | denge, b-ağacı |
 | 13 | Heap ve Öncelik Kuyruğu | başlanmadı | 4/19/18 | heap, öncelik kuyruğu |
 | 14 | Hashing: Sabit Zamanın Bedeli | başlanmadı | 4/23/11 | hash tablosu, çakışma |
 | 15 | Sıralama Algoritmaları: Karşılaştırmalı ve Ötesi | başlanmadı | 5/20/13 | birleştirmeli sıralama, hızlı sıralama |

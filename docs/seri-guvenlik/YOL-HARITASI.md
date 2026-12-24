@@ -1234,7 +1234,8 @@ yalnızca karşılayacak yazının numarası güncellendi.
 - **#4 (2026-10-21) Kategori sözlüğü fazlarla örtüşür** (7 anahtar; `SOZLESME.md` §2). (#18 ile 10.)
 - **#5 (2026-10-21) Araçlar:** checkpoint kutusu "Teşhis et"; kapanış "## Karar kartı" (mekanik
   kapıda başlık varlığı ve sırası).
-- **#6 (2026-10-21) Uzunluk:** 2.000–3.600 düzyazı kelimesi; kod blokları sayılmaz (araç profili).
+- **#6 (2026-10-21, 2026-12-24'te kalktı) Uzunluk:** 2.000–3.600 düzyazı kelimesiydi. Artık alt ya da üst sınır yok;
+  uzunluğu konu belirler (`docs/seri-ortak/STANDART.md`).
 - **#7 (2026-10-21) Gönderme:** konu adıyla; gövdede numara ve numaralı ileri vaat yok.
 - **#8 (2026-10-21) Kod dili:** TypeScript, SQL, HTTP; çerçeveden bağımsız; testler
   `describe/it/expect` biçiminde.
