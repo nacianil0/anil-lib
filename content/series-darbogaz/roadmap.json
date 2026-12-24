@@ -20,8 +20,8 @@
       "title": "Veri Nerede Duruyor?",
       "description": "Aynı işi yapan iki programdan hangisinin, neden daha hızlı olacağını verinin yerine ve ömrüne bakarak söylersin.",
       "articles": [
-        { "order": 6, "title": "İşlem Sayısı Aynı, Süre Aynı mı?", "status": "planlandi" },
-        { "order": 7, "title": "Sınırsız Bütçeyle Bir Terabaytlık En Hızlı Bellek Yapılabilir mi?", "status": "planlandi" },
+        { "order": 6, "title": "İşlem Sayısı Aynı, Süre Aynı mı?", "status": "yayinda", "slug": "islem-sayisi-ayni-sure-ayni-mi" },
+        { "order": 7, "title": "Sınırsız Bütçeyle Bir Terabaytlık En Hızlı Bellek Yapılabilir mi?", "status": "yayinda", "slug": "sinirsiz-butceyle-bir-terabaytlik-en-hizli-bellek-yapilabilir-mi" },
         { "order": 8, "title": "İsabet Oranı %99'dan %98'e İndi: Veritabanı Ne Gördü?", "status": "planlandi" },
         { "order": 9, "title": "Bu Veriyi Bellekte Tutmaya Değer mi?", "status": "planlandi" },
         { "order": 10, "title": "Bütün İstekler Bir Anda Durdu: Duraklamayı Uzatan Ne?", "status": "planlandi" },

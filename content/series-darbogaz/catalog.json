@@ -99,6 +99,44 @@
       "path": "content/series-darbogaz/articles/zaman-ve-olcum/olcum-tahminden-on-kat-hizli-cikti.md",
       "relatedArticleIds": [],
       "classificationBatch": 3
+    },
+    {
+      "articleId": "article_94eba351-9920-4578-86f0-c44467c56b11",
+      "title": "İşlem Sayısı Aynı, Süre Aynı mı?",
+      "slug": "islem-sayisi-ayni-sure-ayni-mi",
+      "category": "verinin-yeri",
+      "level": "intermediate",
+      "readingOrder": 6,
+      "summary": "İki döngü aynı on milyon sayıyı topluyor, biri diziden, öteki bağlı listeden. Gözden geçirmedeki yorum kısa: ikisi de O(n), fark etmez. Profil çıktısını açmadan iki sürenin oranını söyleyebilir misin?",
+      "tags": [
+        "performans",
+        "veri-yapilari",
+        "dizi",
+        "bagli-liste"
+      ],
+      "contentHash": "sha256:9233201b6ea7497cd88adaafe2f47a26cb4551eec9d048e09e8469dacf2c0e0a",
+      "path": "content/series-darbogaz/articles/verinin-yeri/islem-sayisi-ayni-sure-ayni-mi.md",
+      "relatedArticleIds": [],
+      "classificationBatch": 4
+    },
+    {
+      "articleId": "article_a8b818b9-700f-46d5-be6e-75c8b781cd3a",
+      "title": "Sınırsız Bütçeyle Bir Terabaytlık En Hızlı Bellek Yapılabilir mi?",
+      "slug": "sinirsiz-butceyle-bir-terabaytlik-en-hizli-bellek-yapilabilir-mi",
+      "category": "verinin-yeri",
+      "level": "intermediate",
+      "readingOrder": 7,
+      "summary": "Bütçe sınırsız, fabrika emrinde. Bir terabaytlık belleği, çekirdeğin içindeki 48 KB'lık önbellek kadar hızlı yapabilir misin? Önce cevabını ver, sonra hesabı birlikte kuralım.",
+      "tags": [
+        "performans",
+        "bellek",
+        "onbellek",
+        "donanim"
+      ],
+      "contentHash": "sha256:b062c098d10a701bd13abdc3d0627b6f44ea8edb06563fef2ed2badb95959586",
+      "path": "content/series-darbogaz/articles/verinin-yeri/sinirsiz-butceyle-bir-terabaytlik-en-hizli-bellek-yapilabilir-mi.md",
+      "relatedArticleIds": [],
+      "classificationBatch": 4
     }
   ]
 }

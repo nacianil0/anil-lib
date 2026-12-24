@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 350" role="img" aria-label="Bellekten gelen 64 baytlık parçalar. Dizide parçanın içinde yan yana 16 sayı var. Dağınık listede 48 baytlık düğümün içinde 1 sayı ve sonraki düğümün adresi var; adresten çıkan ok, belleğin başka bir yerindeki ikinci düğüme gidiyor.">
+  <text x="32" y="28" font-size="20" font-weight="bold" text-anchor="start" fill="var(--text)">dizi: 64 baytta 16 sayı</text>
+  <rect x="32" y="42" width="36" height="46" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
+  <text x="50" y="72" font-size="20" text-anchor="middle" fill="var(--text)">1</text>
+  <rect x="68" y="42" width="36" height="46" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
+  <text x="86" y="72" font-size="20" text-anchor="middle" fill="var(--text)">2</text>
+  <rect x="104" y="42" width="36" height="46" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
+  <text x="122" y="72" font-size="20" text-anchor="middle" fill="var(--text)">3</text>
+  <rect x="140" y="42" width="36" height="46" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
+  <text x="158" y="72" font-size="20" text-anchor="middle" fill="var(--text)">4</text>
+  <rect x="176" y="42" width="36" height="46" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
+  <text x="194" y="72" font-size="20" text-anchor="middle" fill="var(--text)">5</text>
+  <rect x="212" y="42" width="36" height="46" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
+  <text x="230" y="72" font-size="20" text-anchor="middle" fill="var(--text)">6</text>
+  <rect x="248" y="42" width="36" height="46" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
+  <text x="266" y="72" font-size="20" text-anchor="middle" fill="var(--text)">7</text>
+  <rect x="284" y="42" width="36" height="46" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
+  <text x="302" y="72" font-size="20" text-anchor="middle" fill="var(--text)">8</text>
+  <rect x="320" y="42" width="36" height="46" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
+  <text x="338" y="72" font-size="20" text-anchor="middle" fill="var(--text)">9</text>
+  <rect x="356" y="42" width="36" height="46" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
+  <text x="374" y="72" font-size="20" text-anchor="middle" fill="var(--text)">10</text>
+  <rect x="392" y="42" width="36" height="46" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
+  <text x="410" y="72" font-size="20" text-anchor="middle" fill="var(--text)">11</text>
+  <rect x="428" y="42" width="36" height="46" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
+  <text x="446" y="72" font-size="20" text-anchor="middle" fill="var(--text)">12</text>
+  <rect x="464" y="42" width="36" height="46" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
+  <text x="482" y="72" font-size="20" text-anchor="middle" fill="var(--text)">13</text>
+  <rect x="500" y="42" width="36" height="46" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
+  <text x="518" y="72" font-size="20" text-anchor="middle" fill="var(--text)">14</text>
+  <rect x="536" y="42" width="36" height="46" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
+  <text x="554" y="72" font-size="20" text-anchor="middle" fill="var(--text)">15</text>
+  <rect x="572" y="42" width="36" height="46" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
+  <text x="590" y="72" font-size="20" text-anchor="middle" fill="var(--text)">16</text>
+  <text x="32" y="134" font-size="20" font-weight="bold" text-anchor="start" fill="var(--text)">dağınık liste: 48 baytlık düğümde 1 sayı</text>
+  <rect x="32" y="148" width="576" height="46" fill="var(--surface-muted)" stroke="var(--border)" stroke-width="1.5" />
+  <rect x="32" y="148" width="432" height="46" fill="none" stroke="var(--text-muted)" stroke-width="2" />
+  <rect x="248" y="148" width="72" height="46" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="1.5" />
+  <text x="284" y="178" font-size="20" text-anchor="middle" fill="var(--text)">adres</text>
+  <rect x="392" y="148" width="36" height="46" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
+  <text x="410" y="178" font-size="20" text-anchor="middle" fill="var(--text)">1</text>
+  <text x="536" y="178" font-size="20" text-anchor="middle" fill="var(--text-muted)">başka düğüm</text>
+  <path d="M284 194 C284 232 70 206 70 250" fill="none" stroke="var(--cool)" stroke-width="2.5" />
+  <path d="M63 241 L70 252 L77 241" fill="none" stroke="var(--cool)" stroke-width="2.5" />
+  <text x="608" y="240" font-size="20" text-anchor="end" fill="var(--text-muted)">belleğin başka bir yerinde</text>
+  <rect x="32" y="256" width="576" height="46" fill="var(--surface-muted)" stroke="var(--border)" stroke-width="1.5" />
+  <rect x="32" y="256" width="432" height="46" fill="none" stroke="var(--text-muted)" stroke-width="2" />
+  <rect x="248" y="256" width="72" height="46" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="1.5" />
+  <text x="284" y="286" font-size="20" text-anchor="middle" fill="var(--text)">adres</text>
+  <rect x="392" y="256" width="36" height="46" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
+  <text x="410" y="286" font-size="20" text-anchor="middle" fill="var(--text)">2</text>
+  <text x="536" y="286" font-size="20" text-anchor="middle" fill="var(--text-muted)">başka düğüm</text>
+  <path d="M284 302 L284 334" fill="none" stroke="var(--cool)" stroke-width="2.5" />
+  <path d="M277 325 L284 336 L291 325" fill="none" stroke="var(--cool)" stroke-width="2.5" />
+  <text x="300" y="330" font-size="20" text-anchor="start" fill="var(--text-muted)">3. düğüme</text>
+</svg>

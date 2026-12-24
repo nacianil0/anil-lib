@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 452" role="img" aria-label="Aynı 400 nanosaniyede iki döngü. Dizide seferler üst üste biniyor, toplama hiç durmuyor ve 800 sayı toplanıyor; her beşinci sefer çizili. Dağınık listede dört sefer uç uca diziliyor ve 4 sayı toplanıyor.">
+  <text x="12" y="26" font-size="20" font-weight="bold" text-anchor="start" fill="var(--text)">dizi: 800 sayı toplandı</text>
+  <rect x="12" y="42" width="58" height="8" fill="var(--accent)" />
+  <rect x="12" y="55" width="110" height="8" fill="var(--accent)" />
+  <rect x="44" y="68" width="130" height="8" fill="var(--accent)" />
+  <rect x="96" y="81" width="130" height="8" fill="var(--accent)" />
+  <rect x="148" y="94" width="130" height="8" fill="var(--accent)" />
+  <rect x="200" y="107" width="130" height="8" fill="var(--accent)" />
+  <rect x="252" y="120" width="130" height="8" fill="var(--accent)" />
+  <rect x="304" y="133" width="130" height="8" fill="var(--accent)" />
+  <rect x="356" y="146" width="130" height="8" fill="var(--accent)" />
+  <rect x="408" y="159" width="130" height="8" fill="var(--accent)" />
+  <rect x="460" y="172" width="130" height="8" fill="var(--accent)" />
+  <text x="628" y="62" font-size="20" text-anchor="end" fill="var(--text-muted)">her beşinci sefer çizili</text>
+  <rect x="70" y="190" width="520" height="12" fill="var(--cool)" />
+  <text x="70" y="226" font-size="20" text-anchor="start" fill="var(--text-muted)">toplama hiç durmuyor</text>
+  <text x="12" y="276" font-size="20" font-weight="bold" text-anchor="start" fill="var(--text)">dağınık liste: 4 sayı toplandı</text>
+  <rect x="71" y="292" width="128" height="30" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2" />
+  <text x="135" y="313" font-size="20" text-anchor="middle" fill="var(--text)">1. sefer</text>
+  <rect x="201" y="292" width="128" height="30" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2" />
+  <text x="265" y="313" font-size="20" text-anchor="middle" fill="var(--text)">2. sefer</text>
+  <rect x="331" y="292" width="128" height="30" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2" />
+  <text x="395" y="313" font-size="20" text-anchor="middle" fill="var(--text)">3. sefer</text>
+  <rect x="461" y="292" width="128" height="30" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2" />
+  <text x="525" y="313" font-size="20" text-anchor="middle" fill="var(--text)">4. sefer</text>
+  <rect x="197" y="328" width="6" height="12" fill="var(--cool)" />
+  <rect x="327" y="328" width="6" height="12" fill="var(--cool)" />
+  <rect x="457" y="328" width="6" height="12" fill="var(--cool)" />
+  <rect x="587" y="328" width="6" height="12" fill="var(--cool)" />
+  <text x="70" y="364" font-size="20" text-anchor="start" fill="var(--text-muted)">her sefer sonunda tek toplama</text>
+  <line x1="70" y1="384" x2="590" y2="384" stroke="var(--text-muted)" stroke-width="2" />
+  <line x1="70" y1="377" x2="70" y2="391" stroke="var(--text-muted)" stroke-width="2" />
+  <line x1="590" y1="377" x2="590" y2="391" stroke="var(--text-muted)" stroke-width="2" />
+  <text x="330" y="410" font-size="20" text-anchor="middle" fill="var(--text-muted)">400 nanosaniye</text>
+  <text x="330" y="438" font-size="20" text-anchor="middle" fill="var(--text-muted)">(sefer 100, toplama 0,5 ns sayılarak çizildi)</text>
+</svg>
