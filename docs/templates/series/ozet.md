@@ -16,4 +16,5 @@ Plain prose: no headings, figures or raw HTML. Say in words what a figure teache
 without it. `explains` lists the terms this summary explains, `relies_on` the ones it uses because an
 earlier summary of the series explained them. Leave `source_hash` as it is: once you have read the
 summary against the text, `node tools/series/ozet-onayla.cjs --series=<key> first-article --write`
-records the hash of the text you approved.
+records the hash of the text you approved. What makes a summary good is written once, in the
+shared standard (`docs/seri-ortak/STANDART.md`).
