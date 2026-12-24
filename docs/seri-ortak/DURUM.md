@@ -76,8 +76,8 @@ yazı bitmiş sayılmaz. Kurallar: [STANDART.md](STANDART.md).
 | AI | 118 | 118 | 118 | 118 | 118 | 0 |
 | BOUN | 41 | 2 | 2 | 2 | 2 | 39 |
 | GS | 12 | 2 | 2 | 2 | 2 | 10 |
-| DB | 21 | 21 | 21 | 21 | 21 | 0 |
-| **Hepsi** | 192 | 143 | 143 | 143 | 143 | 49 |
+| DB | 25 | 25 | 25 | 25 | 25 | 0 |
+| **Hepsi** | 196 | 147 | 147 | 147 | 147 | 49 |
 
 Sıradaki yazı: AI: kalmadı · BOUN: BOUN 3 · ispat-teknikleri-dogrudan-celiskiyle-karsi-ornekle · GS: GS 1 · owasp-top-10-2025-i-okumak · DB: kalmadı
 <!-- /sayim -->
@@ -1221,6 +1221,34 @@ dosyasındadır. BOUN ve Güven Sınırı kendi devam kayıtlarını bekler.
 - Yazan: Opus 5.6
 - Not: Açılışa iki ayrı depo, geliş hızları, boş başlayan kuyruk, tek yazıcı ve yığın dolmadan yazmama koşulu eklendi; hesap benzetimle, diske zorlanan dosyada, gerçek bir kuyrukta ve SQL Server'da sınandı. DeWitt 1984'ün rapor sürümü ham metinden okundu, 1 bulgu düştü.
 
+### DB 22 · birincil-anahtari-guid-yaptin
+
+- Fikir ve geçersiz kılan: cevabı açık edeceği için yalnız [ARASTIRMA.md](../seri-darbogaz/ARASTIRMA.md) içinde, DB-22 bölümünün başında.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon yok
+- Yazan: Opus 5.6
+- Not: Açılışa bellek payı, satır sayısı, GUID'i üreten çağrı, tek bağlantı ve başka indeks olmadığı eklendi; üç anahtar türü, geniş bellek, ayrı indeks ve tek büyük yığın SQL Server'da sınandı. O'Neil1996, RFC 9562 ve Microsoft sayfaları ham metinden okundu; denetimde 2 bulgu düştü.
+
+### DB 23 · indeks-var-veritabani-neden-tabloyu-bastan-sona-okuyor
+
+- Fikir ve geçersiz kılan: cevabı açık edeceği için yalnız [ARASTIRMA.md](../seri-darbogaz/ARASTIRMA.md) içinde, DB-23 bölümünün başında.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon yok
+- Yazan: Opus 5.6
+- Not: Açılışa sayfa başına satır, siparişlerin dağınıklığı, tutarın indekste olmadığı, güncel istatistik ve sabit yazılan kampanya kodu eklendi; satır genişliği, bellekteki ve boş önbellekteki süre, tarih sırası, kapsayan indeks ve EF Core sorgusu denendi. Selinger1979, Tripp2009 ve Microsoft sayfaları ham metinden okundu; denetimde iki bulgu düştü.
+
+### DB 24 · dun-40-ms-bugun-40-saniye
+
+- Fikir ve geçersiz kılan: cevabı açık edeceği için yalnız [ARASTIRMA.md](../seri-darbogaz/ARASTIRMA.md) içinde, DB-24 bölümünün başında.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon yok
+- Yazan: Opus 5.6
+- Not: Açılışa tablonun boyu, satırların dağınıklığı, verinin diskten geldiği, taramanın süresi ve kilit ile sıra beklemesinin olmadığı eklendi; çağrı sırası, yeniden planlama, eskimiş istatistik ve kapsayan indeks denendi. Leis2015 ve beş Microsoft sayfası ham metinden okundu; denetimde bir bulgu düştü.
+
+### DB 25 · hat-on-kat-genisledi
+
+- Fikir ve geçersiz kılan: cevabı açık edeceği için yalnız [ARASTIRMA.md](../seri-darbogaz/ARASTIRMA.md) içinde, DB-25 bölümünün başında.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon yok
+- Yazan: Opus 5.6
+- Not: Açılışa sayfanın boyu, ping, yeni TLS 1.3 bağlantısı, hattın doluluğu ve kayıp olmadığı eklendi; hesap iki ayrı programda yeniden kuruldu, .NET istemcisinin gidiş dönüşleri ve gerçek bir site denendi. Patterson'ın sunumu, Singla2015, Meenan2016, yedi RFC ve Microsoft'un HttpClient sayfası ham metinden okundu; denetimde 1 bulgu düştü.
+
 ## Hangi terim hangi özette açıklandı
 
 Özet dosyalarındaki `explains` alanından üretilir; `check-series-ozet.cjs` açıklanmadan kullanılan bir
@@ -1381,4 +1409,8 @@ terimin daha önceki bir özette bulunduğunu denetler.
 - 19: faydalı iş hacmi, büyütme çarpanı, metastabil arıza
 - 20: geri basınç, sınırlı kuyruk, geçici dalga ile kalıcı fazlalık
 - 21: sabit ve değişken bedel, grup kesinleştirme, uyarlamalı yığın
+- 22: sayfa bölünmesi, yazma yerelliği, lsm ağacı
+- 23: seçicilik, satır araması, kapsayan indeks, geçiş noktası
+- 24: satır sayısı tahmini, parametreye göre saklanan plan, sağlam seçim
+- 25: bant genişliği ile gecikme, yavaş başlangıç, bant ile gecikmenin çarpımı
 <!-- /terimler -->

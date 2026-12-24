@@ -3,16 +3,16 @@
 Yalnız güncel durum. Kurallar [ortak standart](../seri-ortak/STANDART.md) ile [SOZLESME.md](SOZLESME.md)'de, plan [YOL-HARITASI.md](YOL-HARITASI.md)'de, kaynak kanıtı ve
 borçlar [ARASTIRMA.md](ARASTIRMA.md)'de, üretim adımları [TRIGGER.md](TRIGGER.md)'dedir. Bu dosyaya cevap yazılmaz.
 
-Son güncelleme: 2026-12-24 · Durum: ilk 21 yazı yayında, üretim sürüyor.
+Son güncelleme: 2026-12-24 · Durum: ilk 25 yazı yayında, üretim sürüyor.
 
 ## Nerede kaldık
 
 | Alan | Değer |
 |---|---|
-| Yayımlanan | 21 / 30 |
-| Yayımlanan son yazı | 21. yazı, "Tek Tek mi, Yüzer Yüzer mi?" |
-| Sıradaki güvenli başlangıç | 22. yazı, faz `faz-05`, kategori `disk-ve-mesafe` |
-| Sıradaki `classification_batch` | 8 |
+| Yayımlanan | 25 / 30 |
+| Yayımlanan son yazı | 25. yazı, "Hat On Kat Genişledi: Sayfa Ne Kadar Hızlanır?" |
+| Sıradaki güvenli başlangıç | 26. yazı, faz `faz-06`, kategori `yeni-donanim` |
+| Sıradaki `classification_batch` | 9 |
 | Kod kaydı | Yapıldı (24 Aralık 2026). Seri `/darbogaz` altında, hesabı olan herkese açık; sıfırlama kaydı `drizzle/0007_darbogaz_series_reset.sql` ile veritabanına girdi |
 | Sınav | Problem seçilmedi |
 
@@ -118,6 +118,19 @@ Bir yazı yayımlanınca açtığı terimler buraya eklenir: ilk geçişteki Tü
 | 21 | sabit ve değişken bedel | fixed and variable cost |
 | 21 | grup kesinleştirme | group commit |
 | 21 | uyarlamalı yığın | adaptive batching |
+| 22 | sayfa bölünmesi | page split |
+| 22 | yazma yerelliği | write locality |
+| 22 | LSM ağacı | LSM-tree |
+| 23 | seçicilik | selectivity |
+| 23 | satır araması | key lookup |
+| 23 | kapsayan indeks | covering index |
+| 23 | geçiş noktası | tipping point |
+| 24 | satır sayısı tahmini | cardinality estimation |
+| 24 | parametreye göre saklanan plan | parameter sniffing |
+| 24 | sağlam seçim | robust plan choice |
+| 25 | bant genişliği ile gecikme | bandwidth, latency |
+| 25 | yavaş başlangıç | slow start |
+| 25 | bant ile gecikmenin çarpımı | bandwidth-delay product |
 
 Yazılar arasında aynı kalan söyleyişler: hızlanma *kat* ile (eski süre / yeni süre), kısalma *ms* ile; "sıfıra indir"
 sorusu; tek sorgu ve bölünmüş sorgu; tipik süre ve yavaş çağrıların eklediği. 3. yazıda *kuyruk* dağılımın uzun ucudur,
@@ -126,7 +139,7 @@ sırada bekleme anlamı ilk kez 16. yazıda kurulur. *Tavan*, bir makinenin kald
 
 ## Son çalışma raporu
 
-**24 Aralık 2026, 1-21. yazılar.** Her yazıyı bir ajan yazdı; tam metni ilk kez gören bir okur, cevabı bilmeden tahmin yapan
+**24 Aralık 2026, 1-25. yazılar.** Her yazıyı bir ajan yazdı; tam metni ilk kez gören bir okur, cevabı bilmeden tahmin yapan
 bir okur, yalnız öğretici özeti gören bir okur ve kaynaklarla hesapları yeniden yapan bir denetçi üç tur sınadı. Son tur
 bulgularını ana oturum elle kapattı.
 
@@ -153,9 +166,13 @@ bulgularını ana oturum elle kapattı.
 | 19 | 2.092 | 488 | 2 | 28 | 16 / 9 / 3 |
 | 20 | 1.967 | 434 | 2 | 34 | 21 / 12 / 1 |
 | 21 | 2.446 | 450 | 2 | 26 | 15 / 10 / 1 |
+| 22 | 1.945 | 521 | 2 | 34 | 18 / 14 / 2 |
+| 23 | 1.880 | 457 | 2 | 29 | 14 / 13 / 2 |
+| 24 | 2.057 | 510 | 1 | 30 | 18 / 11 / 1 |
+| 25 | 2.429 | 475 | 2 | 43 | 28 / 14 / 1 |
 
 - **Açılış soruları:** dördü de yerinde kaldı. Eksik koşullar eklendi; 3. ve 4. yazıda cevabın yönünü sezdiren cümleler çıkarıldı.
-- **Köprüler:** her yazının son sorusu bir sonrakinin açılışına çıkar; 21. yazınınki 22. yazıyı bekliyor.
+- **Köprüler:** her yazının son sorusu bir sonrakinin açılışına çıkar; 25. yazınınki 26. yazıyı bekliyor.
 - **Doğrulanamayan:** soruların zorluğu ve yarım saatlik denemeler gerçek bir okurla sınanmadı; pilotun üç sorusu bunun için.
   Kaynak ve ölçüm sınırları [ARASTIRMA.md](ARASTIRMA.md)'dedir.
-- **Sonraki tur:** 22. yazıdan sırayla.
+- **Sonraki tur:** 26. yazıdan sırayla.

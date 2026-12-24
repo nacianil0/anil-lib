@@ -10,7 +10,7 @@ Kaynak kanıtı, ölçümler ve doğrulama borçları burada durur. Yazı başı
 ## Kaynak defteri
 
 ✓ künyesi (yazar, başlık, yıl, yayın yeri) eşleşti; ○ aday, künyesi de doğrulanmadı. İki durumda da yazıya giren iddia
-kaynağın metninden okunur. 141 kaynak: 129 ✓, 12 ○.
+kaynağın metninden okunur. 162 kaynak: 152 ✓, 10 ○.
 
 | Durum | Anahtar | Yazı | Künye |
 |---|---|---|---|
@@ -55,14 +55,14 @@ kaynağın metninden okunur. 141 kaynak: 129 ✓, 12 ○.
 | ✓ | NicholsJacobson2012 | DB-20 | Nichols, K., Jacobson, V. (2012). Controlling Queue Delay. ACM Queue 10(5), s. 20-34. doi:10.1145/2208917.2209336 |
 | ✓ | DeWitt1984 | DB-21 | DeWitt, D. J., Katz, R. H., Olken, F., Shapiro, L. D., Stonebraker, M. R., Wood, D. (1984). Implementation Techniques for Main Memory Database Systems. SIGMOD, 1-8. doi:10.1145/602259.602261. Okunan: rapor sürümü UCB/ERL M84/5, https://www2.eecs.berkeley.edu/Pubs/TechRpts/1984/ERL-m-84-5.pdf |
 | ✓ | Lampson1983 | DB-21 | Lampson, B. (1983). Hints for Computer System Design. SOSP. doi:10.1145/800217.806614 |
-| ✓ | ONeil1996 | DB-22 | O'Neil, P. ve ark. (1996). The Log-Structured Merge-Tree (LSM-Tree). Acta Informatica 33(4). doi:10.1007/s002360050048 |
+| ✓ | ONeil1996 | DB-22 | O'Neil, P., Cheng, E., Gawlick, D., O'Neil, E. (1996). The Log-Structured Merge-Tree (LSM-Tree). Acta Informatica 33(4), 351-385. doi:10.1007/s002360050048 |
 | ✓ | Athanassoulis2016 | DB-22 | Athanassoulis, M. ve ark. (2016). Designing Access Methods: The RUM Conjecture. EDBT. doi:10.5441/002/edbt.2016.42 |
 | ✓ | BayerMcCreight1970 | DB-22 | Bayer, R., McCreight, E. (1970). Organization and Maintenance of Large Ordered Indices. Boeing raporu 20. |
-| ✓ | MSLastPage | DB-22 | Microsoft Learn. Resolve last-page insert PAGELATCH_EX contention in SQL Server (16 ve üstü işlemcili sunucular; OPTIMIZE_FOR_SEQUENTIAL_KEY, SQL Server 2019+). learn.microsoft.com/en-us/troubleshoot/sql/database-engine/performance/resolve-pagelatch-ex-contention |
-| ✓ | Selinger1979 | DB-23, DB-24 | Selinger, P. ve ark. (1979). Access Path Selection in a Relational Database Management System. SIGMOD, 23-34. |
-| ✓ | Leis2015 | DB-24 | Leis, V. ve ark. (2015). How Good Are Query Optimizers, Really? PVLDB 9. |
-| ○ | Patterson2004 | DB-25 | Patterson, D. (2004). Latency Lags Bandwidth. CACM. |
-| ○ | RFCAg | DB-25 | RFC 8446 (TLS 1.3), RFC 9000 (QUIC), RFC 6928 (başlangıç penceresi), RFC 5681 (yavaş başlangıç). |
+| ✓ | MSLastPage | DB-22 | Microsoft Learn (2026). Resolve last-page insert PAGELATCH_EX contention in SQL Server. https://learn.microsoft.com/en-us/troubleshoot/sql/database-engine/performance/resolve-pagelatch-ex-contention |
+| ✓ | Selinger1979 | DB-23, DB-24 | Selinger, P. G., Astrahan, M. M., Chamberlin, D. D., Lorie, R. A., Price, T. G. (1979). Access Path Selection in a Relational Database Management System. SIGMOD '79, s. 23-34. doi:10.1145/582095.582099 (okundu, DB-24'te kullanılmadı) |
+| ✓ | Leis2015 | DB-24 | Leis, V. ve ark. (2015). How Good Are Query Optimizers, Really? PVLDB 9(3), s. 204-215. doi:10.14778/2850583.2850594 |
+| ✓ | Patterson2004 | DB-25 | Patterson, D. (2004). Why Latency Lags Bandwidth, and What It Means to Computing. HPEC çağrılı konuşması, MIT Lincoln Laboratory. https://archive.ll.mit.edu/HPEC/agendas/proc04/invited/patterson_keynote.pdf (CACM makalesi açılamadı, sunum okundu) |
+| ✓ | RFCAg | DB-25 | RFC 9293 (2022, TCP), RFC 8446 (2018, TLS 1.3), RFC 5681 (2009, yavaş başlangıç), RFC 6928 (2013, ilk pencere), RFC 7323 (2014, pencere ölçekleme), RFC 3819 (2004, kayıp tavanı), RFC 9111 (2022, HTTP önbelleği). https://www.rfc-editor.org |
 | ○ | GarlandKirk2010 | DB-26 | Garland, M., Kirk, D. (2010). Understanding Throughput-Oriented Architectures. CACM. |
 | ○ | Lee2010 | DB-26 | Lee, V. ve ark. (2010). Debunking the 100X GPU vs. CPU Myth. ISCA. |
 | ✓ | Williams2009 | DB-27 | Williams, S., Waterman, A., Patterson, D. (2009). Roofline: an insightful visual performance model for multicore architectures. CACM 52. doi:10.1145/1498765.1498785 |
@@ -155,6 +155,27 @@ kaynağın metninden okunur. 141 kaynak: 129 ✓, 12 ○.
 | ✓ | MSImplicitTransactions2025 | DB-21 | Microsoft (2025). SET IMPLICIT_TRANSACTIONS. 26 Kasım 2025. https://learn.microsoft.com/en-us/sql/t-sql/statements/set-implicit-transactions-transact-sql |
 | ✓ | MSEFTransactions2026 | DB-21 | Microsoft (2026). EF Core: Using Transactions. 19 Ağustos 2026. https://learn.microsoft.com/en-us/ef/core/saving/transactions |
 | ✓ | MSEFUpdating2020 | DB-21 | Microsoft (2020). EF Core: Efficient Updating. 1 Aralık 2020. https://learn.microsoft.com/en-us/ef/core/performance/efficient-updating |
+| ✓ | RFC9562 | DB-22 | Davis, K., Peabody, B., Leach, P. (2024). Universally Unique IDentifiers (UUIDs). RFC 9562. https://www.rfc-editor.org/rfc/rfc9562 |
+| ✓ | MSNewSequentialId | DB-22 | Microsoft Learn (2026). NEWSEQUENTIALID (Transact-SQL). https://learn.microsoft.com/en-us/sql/t-sql/functions/newsequentialid-transact-sql |
+| ✓ | MSFillFactor2026 | DB-22 | Microsoft Learn (2026). Specify Fill Factor for an Index. https://learn.microsoft.com/en-us/sql/relational-databases/indexes/specify-fill-factor-for-an-index |
+| ✓ | MicrosoftIndexGuide2026 | DB-22, DB-23 | Microsoft (2026). Index architecture and design guide. 3 Aralık 2026. https://learn.microsoft.com/en-us/sql/relational-databases/sql-server-index-design-guide |
+| ✓ | MSGuidCompare2026 | DB-22 | Microsoft Learn (2026). Comparing GUID and uniqueidentifier values. https://learn.microsoft.com/en-us/sql/connect/ado-net/sql/compare-guid-uniqueidentifier-values |
+| ✓ | MSEFGeneratedValues2025 | DB-22 | Microsoft Learn (2025). Generated Values, EF Core. https://learn.microsoft.com/en-us/ef/core/modeling/generated-properties |
+| ✓ | RocksDBOverview2023 | DB-22 | RocksDB (2023). RocksDB Overview, proje wikisi. https://github.com/facebook/rocksdb/wiki/RocksDB-Overview |
+| ✓ | Tripp2009 | DB-23 | Tripp, K. L. (2009). The Tipping Point Query Answers. SQLskills, 7 Haziran 2009. Uzman yazısı. https://www.sqlskills.com/blogs/kimberly/the-tipping-point-query-answers/ |
+| ✓ | MicrosoftShowplan2026 | DB-23 | Microsoft (2026). Logical and physical showplan operator reference. 19 Ekim 2026. https://learn.microsoft.com/en-us/sql/relational-databases/showplan-logical-and-physical-operators-reference |
+| ✓ | MicrosoftQueryProcessing2026 | DB-23, DB-24 | Microsoft (2026). Query processing architecture guide. https://learn.microsoft.com/en-us/sql/relational-databases/query-processing-architecture-guide |
+| ✓ | MicrosoftReadingPages2026 | DB-23 | Microsoft (2026). Read data pages in the Database Engine. 19 Ekim 2026. https://learn.microsoft.com/en-us/sql/relational-databases/reading-pages |
+| ✓ | MicrosoftEfCoreQuerying2026 | DB-23 | Microsoft (2026). Efficient querying. EF Core belgeleri, 2 Aralık 2026. https://learn.microsoft.com/en-us/ef/core/performance/efficient-querying |
+| ✓ | MicrosoftRecompile2026 | DB-24 | Microsoft (2026). Recompile a stored procedure. 30 Eylül 2026. https://learn.microsoft.com/en-us/sql/relational-databases/stored-procedures/recompile-a-stored-procedure |
+| ✓ | MicrosoftPSP2026 | DB-24 | Microsoft (2026). Parameter Sensitive Plan optimization. 26 Ekim 2026. https://learn.microsoft.com/en-us/sql/relational-databases/performance/parameter-sensitive-plan-optimization |
+| ✓ | MicrosoftQueryHints2025 | DB-24 | Microsoft (2025). Query hints (Transact-SQL). 3 Ekim 2025. https://learn.microsoft.com/en-us/sql/t-sql/queries/hints-transact-sql-query |
+| ✓ | MicrosoftStatistics2026 | DB-24 | Microsoft (2026). Statistics. 7 Aralık 2026. https://learn.microsoft.com/en-us/sql/relational-databases/statistics/statistics |
+| ✓ | Singla2015 | DB-25 | Singla, A., Chandrasekaran, B., Godfrey, P. B., Maggs, B. (2015). Towards a Speed of Light Internet. arXiv:1505.03449 |
+| ✓ | Meenan2016 | DB-25 | Meenan, P. (2016). Testing with Realistic Networking Conditions. Performance Calendar. https://calendar.perfplanet.com/2016/testing-with-realistic-networking-conditions/ |
+| ✓ | MicrosoftHttpClient2026 | DB-25 | Microsoft (2026). Guidelines for using HttpClient. Erişim: 24 Aralık 2026. https://learn.microsoft.com/en-us/dotnet/fundamentals/networking/http/httpclient-guidelines |
+| ✓ | RFC5246 | DB-25 | RFC 5246 (2008). The Transport Layer Security (TLS) Protocol Version 1.2. https://www.rfc-editor.org/rfc/rfc5246.html (TLS 1.2'nin tur sayısı ayrıca .NET 10 denemesinde görüldü) |
+| ✓ | LinuxIpSysctl | DB-25 | Linux çekirdeği. IP Sysctl, tcp_slow_start_after_idle. Erişim: 24 Aralık 2026. https://docs.kernel.org/networking/ip-sysctl.html |
 
 İlk beş yazı için kaynaklar okununca tablodaki durum şöyle değişti:
 
@@ -212,6 +233,10 @@ DB-01, DB-02, DB-03, DB-04 ve DB-05 denemeleri 23 ve 24 Aralık 2026'da tek bir 
 | DB-19 | .NET SDK 10.0.402, çalışma zamanı 10.0.13 |
 | DB-20 | .NET SDK 10.0.402, çalışma zamanı 10.0.13 |
 | DB-21 | .NET 10.0.13, Microsoft.Data.SqlClient 7.1.2, SQL Server 2025 LocalDB CU3 (17.0.4025.3), SIMPLE kurtarma |
+| DB-22 | .NET 10.0.13 (SDK 10.0.402), Microsoft.Data.SqlClient 6.1.8, Microsoft.EntityFrameworkCore 10.0.16, SQL Server 2025 LocalDB (17.0.4025.3), FULL kurtarma |
+| DB-23 | SQL Server 2025 Express LocalDB (17.0.4025.3), `MAXDOP 1`; EF Core 10.0.16 (yalnız sayfa sayısı ve plan) |
+| DB-24 | SQL Server 2025 Express LocalDB (17.0.4025.3), uyumluluk düzeyi 170 |
+| DB-25 | .NET SDK 10.0.402, curl 8.21.0 (Schannel) |
 
 Komut sütunundaki adlar deneme programlarının seçenekleridir; programlar depoda değildir. Sayılar, aksi yazmıyorsa
 ortancadır.
@@ -1168,6 +1193,176 @@ Bağımsız denetim 26 bulguya baktı: 15'i ayakta, 10'u düzeltildi, 1'i düşt
 
 **Doğrulanamadı:** 5 ve 0,1 ms kurgudur. EF Core ve kilidin yığın boyunca tutulması denenmedi. DeWitt'in SIGMOD baskısı açılmadı, rapor sürümü okundu. SQL Server'ın commit'leri grupladığı resmî belgede bu adla bulunmadı. "Uyarlamalı yığın" betimleyici addır, birincil kaynağı aranmadı.
 
+## DB-22: bulgular
+
+**Fikir:** Sıralı duran bir tabloya eklemenin okuma bedeli, yığının dokunduğu ayrı sayfa sayısı ile o sayfaların bellekte bulunmama payının çarpımıdır; rastgele anahtar iki çarpanı da büyütür.\
+**Geçersiz kılan:** Çok işlemcili sunucuda çok sayıda bağlantı aynı anda ekliyorsa az sayfaya dokunmak çekişme yaratır; orada eklemeler bilerek birkaç sayfaya dağıtılır.
+
+Denetim 34 bulguya baktı: 18'i ayakta, 14'ü düzeltildi, 2'si düştü.
+
+| Doğrulanan iddia | Kaynak ve yeri | Koşul |
+|---|---|---|
+| Birincil anahtar kümelenmiş kurulur | [Index design guide](https://learn.microsoft.com/en-us/sql/relational-databases/sql-server-index-design-guide) | Aksi yazılmadıkça |
+| Dolu sayfaya satır gelince satırların yarısı kadarı taşınır | [Fill factor](https://learn.microsoft.com/en-us/sql/relational-databases/indexes/specify-fill-factor-for-an-index) | SQL Server |
+| Okuma = ayrı sayfa × ıska oranı; onuncu haftada 87.600 | Hesap | Tekdüze rastgele anahtar; ölçüm %10 üstünde |
+| EF Core boş GUID anahtara sıralı değer üretir | [Generated Values](https://learn.microsoft.com/en-us/ef/core/modeling/generated-properties) | Uygulama değer verirse onu kullanır |
+| Sürüm 7 GUID, SQL Server'da dağınık yerleşir | [RFC 9562](https://www.rfc-editor.org/rfc/rfc9562), 5.7; [GUID karşılaştırması](https://learn.microsoft.com/en-us/sql/connect/ado-net/sql/compare-guid-uniqueidentifier-values) | `uniqueidentifier` sırası; denendi |
+| `NEWSEQUENTIALID()` gizlilik gerekiyorsa kullanılmaz | [Belgesi](https://learn.microsoft.com/en-us/sql/t-sql/functions/newsequentialid-transact-sql) | Değer tahmin edilebilir |
+| Son sayfa çekişmesinde önce `OPTIMIZE_FOR_SEQUENTIAL_KEY`, sonra hash öneki | [PAGELATCH_EX](https://learn.microsoft.com/en-us/troubleshoot/sql/database-engine/performance/resolve-pagelatch-ex-contention) | Genellikle 16+ işlemci; seçenek 2019+ |
+| LSM ağacı değişikliği erteleyip toplu birleştirir | [O'Neil ve ark. 1996](https://doi.org/10.1007/s002360050048), özet ve 2.2 | Arama birden çok parçaya bakabilir |
+
+| İddia | Ne oldu | Neden |
+|---|---|---|
+| Taşınca her ekleme bir okuma getirir | Düzeltildi | Satır başına okuma ıska oranı kadardır, bire yaklaşır |
+| Çekişmede dağınık anahtar kazanır | Düştü | Microsoft GUID'i önermiyor: geniş anahtar, sık bölünme, düşük doluluk |
+| SQLite hızları | Çıktı | Yerine SQL Server ölçümü girdi |
+| Zamana göre sıralı GUID tek seçenek | İkiye ayrıldı | Sürüm 7 okumayı azaltmadı, EF Core'un değeri azalttı |
+| Okuma, yazma ve yer büyütmesi (RUM sanısı) | Çıktı | Okurun kararını değiştirmiyordu |
+| Ayrı indeks 4,4 milyon satırda taşar | 3,9 milyon | Kayıt 27 değil 28 bayt |
+
+**Ölçümler.** On haftalık denemede okuma, son 150.000 satır içindir.
+
+| Deneme | Komut, tekrar, yük | Sonuç |
+|---|---|---|
+| Üç anahtar, 512 MB sunucu sınırı | `ekle.cs`, 3 tekrar, %11-16 | Okunan sayfa: `bigint` 1, rastgele GUID 96.600 (95.599-99.197), sıralı GUID 18 |
+| Aynı koşuda yer ve günlük | Aynı | 37.512 ve 54.485 sayfa; günlük 1,56 kat |
+| Aynı koşuda yığın süresi | Aynı | Rastgele GUID 13'ten 60 ms'ye; `bigint` 4-8 ms |
+| 1.200 MB sınırı | `karsi.cs`, 1 koşu, dolu makine | 0 okuma |
+| GUID ayrı indekste | Aynı | 8.132 sayfa, 59 okuma, 103 MB günlük |
+| 150.000 satır tek sıralı yığında | Aynı | 37.348 okuma; hesap 29.000 |
+| Okurun programı, 1 milyon satır, 320 MB | `dotnet run anahtar.cs`, 1 koşu | Son 100.000 satırda `Guid.NewGuid` 32.989, `CreateVersion7` 34.227, öteki ikisi 0 |
+
+**Doğrulanamadı:** Son sayfa çekişmesi, çareleri ve LSM ağacı denenmedi. Hesapla ölçüm arasındaki farkın (%10, tek yığında %29) nedeni bilinmiyor. 60 ms'nin okuma ve yazma payı ayrılmadı. `bigint` tablosunun ilk tekrarında bellek sınırı geç devreye girdi. Sürüm 7 başka veritabanında denenmedi.
+
+## DB-23: bulgular
+
+**Fikir:** İndeksin kullanılıp kullanılmayacağını, eşleşen satırlar için tabloda okunacak dağınık sayfaların maliyeti ile bütün tabloyu okumanın maliyeti belirler; karar satır yüzdesiyle değil, satır sayısının sayfa sayısına oranıyla tahmin edilir.\
+**Geçersiz kılan:** İstenen bütün kolonlar indeksteyse, koşul kümeleme anahtarındaysa ya da sayfaya yüzlerce dar satır sığıyorsa sayfa sayısının dörtte biri kuralı geçmez.
+
+Bağımsız denetim 29 bulguya baktı: 14'ü ayakta, 13'ü düzeltildi, 2'si düştü.
+
+| Doğrulanan iddia | Kaynak ve yeri | Koşul |
+|---|---|---|
+| İndeks kaydı satırın yerini tutar; kapsayan indeks tabloya gitmez | [Index guide](https://learn.microsoft.com/en-us/sql/relational-databases/sql-server-index-design-guide) | Satır deposu |
+| İndekste olmayan kolon için her satırda tabloya gidilir | [Showplan reference](https://learn.microsoft.com/en-us/sql/relational-databases/showplan-logical-and-physical-operators-reference), Key Lookup | Kapsamayan indeks |
+| Plan maliyetle ve istatistikten kestirilen satır sayısıyla seçilir | [Query processing guide](https://learn.microsoft.com/en-us/sql/relational-databases/query-processing-architecture-guide) | |
+| Tarama 64 komşu sayfayı tek okumada alabilir; aramanın sayfaları da önden istenir | [Reading pages](https://learn.microsoft.com/en-us/sql/relational-databases/reading-pages) | |
+| Dağınık her satıra bir sayfa okuması yazılır | [Selinger ve ark. 1979](https://doi.org/10.1145/582095.582099), Tablo 2 öncesi | Belleğe sığmayan tablo |
+| Eşit fiyatla eşitlik 25.000 satır, %2,5 | Hesap | Sayfada 40 satır |
+| Geçiş, sayfa sayısının dörtte biri ile üçte biri arasında | [Tripp 2009](https://www.sqlskills.com/blogs/kimberly/the-tipping-point-query-answers/); plan | Sayfada 1-101 satır; uzman yazısı |
+| Dağınık sayfa taramadakinin 4,2 katı yazılır | Plandaki değer | Belgelenmemiş |
+
+**Değişen ya da düşen iddialar**
+
+| İddia | Ne oldu | Neden |
+|---|---|---|
+| Geçiş "yüzde birkaç" | Bu tabloda %0,7 | %2,5 iki okumayı aynı fiyata sayar |
+| SQLite'ta geçiş %3-5 | Çıktı | Yerine SQL Server ölçümü |
+| Veri indeksle aynı sıradaysa hesap değişir | Süre değişir, seçim değişmez | SQL Server yine %0,7 dolayında geçti |
+| Sütun deposu | Çıktı | Denenmedi |
+| Adres peşindeki okuma tek tek yapılır | Düzeltildi | Önden istenir, ama toplanamaz |
+| Farklı sayfa sayılırsa indeks taramayı hiç geçmez | Düştü | %20'de diskten 25.385 sayfa, taramada 25.042 |
+
+**Ölçümler.** Bir milyon satır, 25.000 sayfa; geçişler tahmini plandan, süreler ortanca.
+
+| Deneme | Komut, tekrar, yük | Sonuç |
+|---|---|---|
+| Seçim, dağınık kolon | Plan | %0,69 indeks, %0,70 tarama |
+| Seçim, 4 / 337 satırlık sayfa | Plan | %6,3 / %0,14 |
+| Seçim, bellek 1.400'den 700 MB'a | Plan | %0,69'dan %0,89'a |
+| Süre, tablo bellekte | `sqlcmd -i deneme.sql`, 21, %9-29 | İndeks/tarama: %2,5'te 63/79, %5'te 111/84 ms |
+| Süre, önbellek boş | Aynı, 7 | %0,5'te 151/181, %0,7'de 206/182 ms |
+| Tarih sırası, %2,5, önbellek boş | 11, %67 | 130/235 ms |
+| Kapsayan indeks, %5, bellekte | 21, %9-29 | 8 ms, tarama 89; 115 sayfa |
+| EF Core, %5, kapsayan indeksle | Tek koşu | Bütün kolonlar 25.094, `SumAsync` 115 sayfa |
+
+**Doğrulanamadı:** paralel plan, SQL Server'ın öteki sürümleri, bulut diski ve 700 MB altındaki bellek ayarı denenmedi. 4,2 katın resmî kaynağı bulunamadı. Önbelleği boşaltmak diskin kendi önbelleğine dokunmaz. %2,5'te bellekteki sürelerin aralıkları örtüşüyor, süredeki geçiş tek sayıya bağlanmadı.
+
+## DB-24: bulgular
+
+**Fikir:** Raporun süresini satır sayısı kadar seçilen yol belirler; yol tek bir satır sayısı tahminiyle seçilip saklandığı için, seçenekleri tahminin tutmadığı durumda da hesaplayıp süre sözünü bozanı elemek gerekir.\
+**Geçersiz kılan:** Kapsayan indeksteki gibi iki uçta da aynı yol en iyiyse planın kime göre saklandığı fark etmez; en iyi yol da sözü bozuyorsa yeni bir erişim yolu gerekir.
+
+Bağımsız denetim 30 bulguya baktı: 18'i ayakta, 11'i düzeltildi, 1'i düştü.
+
+| Doğrulanan iddia | Kaynak ve yeri | Koşul |
+|---|---|---|
+| Satır başına 40 µs; 1 milyonda 40 s, tarama 2 s, geçiş 50.000 satır | Hesap | Kurgu; satırlar dağınık, veri diskten |
+| Eniyileyici yollara sayfa okuması ve işlemci işinden maliyet biçer; plan saklanır | [Query processing guide](https://learn.microsoft.com/en-us/sql/relational-databases/query-processing-architecture-guide) | |
+| Plan, derlendiği andaki değere göre kurulur | [Recompile](https://learn.microsoft.com/en-us/sql/relational-databases/stored-procedures/recompile-a-stored-procedure) | Varsayılan ayar |
+| Bir deyime birden çok plan saklanabilir | [PSP optimization](https://learn.microsoft.com/en-us/sql/relational-databases/performance/parameter-sensitive-plan-optimization) | SQL Server 2022+, uyumluluk 160+, belirgin çarpıklık |
+| `OPTIMIZE FOR` planı verilen değere göre kurdurur | [Query hints](https://learn.microsoft.com/en-us/sql/t-sql/queries/hints-transact-sql-query) | |
+| Güncelleme eşiği 50 milyon satırda yaklaşık 224.000 değişiklik | [Statistics](https://learn.microsoft.com/en-us/sql/relational-databases/statistics/statistics); hesap | Büyük tablo |
+| İndekssiz iç içe döngü kapatılınca zaman aşımı kalmadı, yavaşlayan olmadı | [Leis ve ark. 2015](https://doi.org/10.14778/2850583.2850594) | PostgreSQL, 113 sorgu |
+| 1.001 rapor: 80 / 44 / 2.002 s | Hesap | 1.000 küçük, 1 büyük; planlama 1,9 ms |
+
+**Değişen ya da düşen iddialar**
+
+| İddia | Ne oldu | Neden |
+|---|---|---|
+| Büyük girdide kazanan plan hiç denenmedi | O değerle hiç hesaplanmadı | Eniyileyici planları ilk seçimde çalıştırıp yarıştırmaz |
+| Söz katıysa en kötüsü sınırlı plan | Yalnız sınır sözün altında ve yük azsa | Saniyede 3 raporda tarama birikir |
+| Seyrek sorguda yeniden planla | Planlama süresi çağrı sayısıyla çarpılır, istatistik güncel olmalı | Yeni plan da eski istatistiğe bakar |
+| Yeni yüklenen 200.000 satır 8 s | Numarası değişen eski satırlar | Yeni satırlar yan yana durur |
+| Kapsayan indeks 1 milyon satırı 3 ms'de toplar | Düştü | En hızlı koşu 199 ms |
+| Selinger1979 | Çıktı | Kararı değiştirmiyordu |
+
+**Ölçümler.** 2 milyon satır, 26.361 sayfa. Sayfa sayıları yazıdaki betikten, süreler aynı boyda ikinci bir tablodan, veri bellekteyken.
+
+| Deneme | Komut, tekrar, yük | Sonuç |
+|---|---|---|
+| Önce küçük, sonra büyük müşteri | `sqlcmd` | Büyük rapor 3.064.237 sayfa |
+| Ters sıra | Aynı | İkisi de 26.361 |
+| 40.000 satırın numarası değişti | Aynı, yeni planla | 1 satır beklendi, 120.073 sayfa; istatistikten sonra 26.361 |
+| Kapsayan indeks | Aynı | 7 ve 2.849 sayfa |
+| Tek satırlık 2.000 müşteri eklendi | Aynı | Çoklu plan devreye girdi |
+| 1 milyon satır | `kos.ps1`, 20, %6-46 | İndeks yolu 1.612, tarama 371 ms |
+| 1.000 satır | Aynı | 2,7 ve 143 ms |
+| 10.000 satır | Aynı | 27,5 ve 143,9 ms; eniyileyici taramayı seçti |
+| Yeniden planlama | 20 × 50 çağrı | 4,5 ve 2,6 ms |
+
+**Doğrulanamadı:** EF Core denenmedi; parametreli metin (`sp_executesql`) aynı davrandı. Çoklu planın çarpıklık eşiği belgede yok. 40 µs kurgudur: önbellek boşken 1.000 satırda 26,8, 1 milyonda 2,8 µs ölçüldü. İstatistik yenilenince 200.000 satırda taramaya geçilmesi önceki yazının sayfa kuralına dayanır, o boyda denenmedi.
+
+## DB-25: bulgular
+
+**Fikir:** Uzaktaki birine giden küçük bir sayfanın süresini hattın genişliğinden çok gidiş dönüş sayısı ile bir gidiş dönüşün süresi belirler; öneri, üç terimin (turlar, sunucunun işi, bayt/bant) en büyüğüne dokunuyorsa kazandırır.\
+**Geçersiz kılan:** İletim en büyük terimse (penceresi yeterli 1 GB'lık dosya, 1 megabitlik hat) ya da dolu hattaki sıra turu uzatıyorsa hattı genişletmek öne geçer.
+
+Bağımsız denetim 43 bulguya baktı: 28'i ayakta, 14'ü düzeltildi, 1'i düştü.
+
+| Doğrulanan iddia | Kaynak ve yeri | Koşul |
+|---|---|---|
+| 667'den 663 ms'ye; kazanç en çok 11 ms | Hesap, iki ayrı program | 150 KB, 110 ms, altı tur, boş hat |
+| TCP bir, TLS 1.3 bir, TLS 1.2 iki tur ister | [RFC 9293](https://www.rfc-editor.org/rfc/rfc9293.html) §3.5; [RFC 8446](https://www.rfc-editor.org/rfc/rfc8446.html); [RFC 5246](https://www.rfc-editor.org/rfc/rfc5246.html) | Tam el sıkışma |
+| İlk pencere için en çok 10 parça önerilir | [RFC 6928](https://www.rfc-editor.org/rfc/rfc6928.html) §2 | Aşan sunucular var |
+| Pencere turda ikiye katlanır; boşta kalınca başa döner | [RFC 5681](https://www.rfc-editor.org/rfc/rfc5681.html) §3.1, §4.1 | Kayıp yok; ikincisi öneridir |
+| Fiberde gidiş dönüş 84 ms | Hesap; [Singla ve ark. 2015](https://arxiv.org/abs/1505.03449) | 8.417 km, kuş uçuşu |
+| Bant iki katına çıkarken gecikme en çok 1,2-1,4 kat iyileşti | [Patterson 2004](https://archive.ll.mit.edu/HPEC/agendas/proc04/invited/patterson_keynote.pdf) | 2004 değerlendirmesi |
+| 64 KB pencereyle 1 GB iki hatta da 28,5 dakika | [RFC 7323](https://www.rfc-editor.org/rfc/rfc7323.html); hesap | Pencere ölçekleme kapalı |
+| On binde bir kayıpta tek aktarım 10 megabiti aşamaz | [RFC 3819](https://www.rfc-editor.org/rfc/rfc3819.html) §8.5.1 | Klasik TCP |
+| Boşta kalmış bağlantı 447, dörtte bir boy 445, penceresi büyümüş bağlantı 125, yakın kopya 73, yakın aktarıcı 183 ms | Hesap | Aynı sayfa ve yol |
+
+| İddia | Ne oldu | Neden |
+|---|---|---|
+| 900 ms, 100 KB | 670 ms, 150 KB | Altı tur 900 etmez; 100 KB tur eşiğinde |
+| On kadar gidiş dönüş | Altı | TLS 1.2 ile yedi |
+| Gigabaytlık yedekte bant belirler | Koşula bağlandı | Dar pencerede hat dolmaz |
+| Yakın aktarıcı 158 ms | 183 ms; uzak bağlantı boştaysa 480 | Müşteri yanındaki yavaş başlangıç unutulmuştu |
+| 100 ms yapay gecikmeyle denemek | Yerini hesap programı ve `curl` aldı | Tarayıcının yavaşlatması turları taklit etmez |
+| HTTP/3 ve 0-RTT | Yazıya girmedi | Kararı değiştirmiyor |
+| 45 sitenin %18'i bantla sınırlı | Yazıya girmedi | Aynı işi 1 megabitlik hat görüyor |
+
+**Ölçümler.** Süreler hesaptır; aşağıdakiler yalnız varsayımları sınar.
+
+| Deneme | Komut, tekrar, yük | Sonuç |
+|---|---|---|
+| Gerçek `HttpClient` ve TLS, taklit yol | `dotnet run hat.cs`, sanal saat, üç koşu aynı | TLS 1.3 6,07, TLS 1.2 7,07 tur; açık bağlantı boşta 4,07, hemen ardından 1,14 |
+| 60 KB'lık gerçek sayfa | `curl.exe --tlsv1.3 --compressed`, 10 koşu, %68 | Tur 41, gövdenin kalanı 9 ms |
+| Aynı sayfa, yazıdaki satır | `curl.exe --compressed`, 1 koşu | 297 ms; program 352, `pencere = 50` ile 279 |
+| Sekiz pencere varsayımı | Hesap | Kazanç 1,6-6,7 ms |
+
+**Doğrulanamadı:** gerçek uzak bağlantıda pencerenin büyümesi ve boşta kalınca başa dönmesi ölçülmedi; `hat.cs` ikisini de varsayar. Sitedeki geniş pencerenin sunucudan mı vekilden mi geldiği ayrılamadı. Patterson'ın dergi makalesi açılamadı, sunumu okundu. RFC 5246 ile Linux belgesinin indirilmiş metni yok.
+
 ## Borçlar
 
 | Yazı | Borç |
@@ -1177,7 +1372,6 @@ Bağımsız denetim 26 bulguya baktı: 15'i ayakta, 10'u düzeltildi, 1'i düşt
 | DB-03 | `Microsoft.Extensions.Http.Resilience` paketi ve .NET Framework'ün bağlantı sınırı denenmedi |
 | DB-04 | Bir saatlik pencerenin tamamı ve ikinci makine denenmedi; veritabanının harcadığı işlemci `sys.dm_exec_query_stats` ile ölçülmedi |
 | DB-01, DB-05 | .NET 11 ve EF Core 11 ile deneme yok |
-| DB-23 | Geçiş noktası önbelleğe bağlı: tablo tümüyle bellekteyken %5 dolayında, 20 MB önbellekle %3 ile %5 arasında |
 | DB-26 | Başabaş satır sayısı için kaynak ya da ölçüm yok |
 | DB-05 | BenchmarkDotNet örneği sakin makinede ve .NET 11'de yeniden koşulacak; bir milyon tur ve yarım saatlik okur süresi denenmedi |
 | DB-06 | 20.000 öğelik toplam ve bin öğelik ekleme sakin makinede yeniden koşulacak; yürüyerek ekleme dağınık listede denenmedi |
@@ -1196,3 +1390,7 @@ Bağımsız denetim 26 bulguya baktı: 15'i ayakta, 10'u düzeltildi, 1'i düşt
 | DB-19 | Gerçek HTTP sunucusu, kopan bağlantı ve standart dayanıklılık işleyicisinin devre kesicisi aynı dalgayla denenecek |
 | DB-20 | Uzayan kalıcı bir mesaj kuyruğunun tüketiciyi yavaşlatıp yavaşlatmadığı ölçülecek |
 | DB-21 | EF Core'un SaveChanges davranışı ile kilidin yığın boyunca tutulması çalıştırılarak sınanmadı |
+| DB-22 | Son sayfa çekişmesi ile `OPTIMIZE_FOR_SEQUENTIAL_KEY` ve hash öneki çok bağlantılı eklemeyle denenmedi; hesapla ölçüm arasındaki %10 farkın nedeni aranacak |
+| DB-23 | Geçiş noktası paralel planda ve SQL Server'ın öteki sürümlerinde denenmedi; 4,2 katsayısı için resmî kaynak aranacak |
+| DB-24 | Saklanan planın davranışı EF Core sorgusuyla ve belleğe sığmayan bir tabloda denenmedi |
+| DB-25 | Gerçek uzak bağlantıda pencerenin büyümesi ve boşta kalınca başa dönmesi ölçülmedi |
