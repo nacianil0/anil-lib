@@ -3,16 +3,16 @@
 Yalnız güncel durum. Kurallar [ortak standart](../seri-ortak/STANDART.md) ile [SOZLESME.md](SOZLESME.md)'de, plan [YOL-HARITASI.md](YOL-HARITASI.md)'de, kaynak kanıtı ve
 borçlar [ARASTIRMA.md](ARASTIRMA.md)'de, üretim adımları [TRIGGER.md](TRIGGER.md)'dedir. Bu dosyaya cevap yazılmaz.
 
-Son güncelleme: 2026-12-24 · Durum: ilk dört yazı yayında, üretim sürüyor.
+Son güncelleme: 2026-12-24 · Durum: ilk 5 yazı yayında, üretim sürüyor.
 
 ## Nerede kaldık
 
 | Alan | Değer |
 |---|---|
-| Yayımlanan | 4 / 30 |
-| Yayımlanan son yazı | 4. yazı, "Günde On Milyon Kayıt Kaç Sunucu İster?" |
-| Sıradaki güvenli başlangıç | 5. yazı, faz `faz-01`, kategori `zaman-ve-olcum` |
-| Sıradaki `classification_batch` | 3 |
+| Yayımlanan | 5 / 30 |
+| Yayımlanan son yazı | 5. yazı, "Ölçüm Tahminden On Kat Hızlı Çıktı: Sevinmeli misin?" |
+| Sıradaki güvenli başlangıç | 6. yazı, faz `faz-02`, kategori `verinin-yeri` |
+| Sıradaki `classification_batch` | 4 |
 | Kod kaydı | Yapıldı (24 Aralık 2026). Seri `/darbogaz` altında, hesabı olan herkese açık; sıfırlama kaydı `drizzle/0007_darbogaz_series_reset.sql` ile veritabanına girdi |
 | Sınav | Problem seçilmedi |
 
@@ -66,6 +66,9 @@ Bir yazı yayımlanınca açtığı terimler buraya eklenir: ilk geçişteki Tü
 | 4 | birim maliyet | unit cost |
 | 4 | büyüklük mertebesi | order of magnitude |
 | 4 | tepe/ortalama oranı | peak-to-average ratio |
+| 5 | silinen iş | dead code elimination |
+| 5 | ısınma | warmup |
+| 5 | eşgüdümlü atlama | coordinated omission |
 
 Yazılar arasında aynı kalan söyleyişler: hızlanma *kat* ile (eski süre / yeni süre), kısalma *ms* ile; "sıfıra indir"
 sorusu; tek sorgu ve bölünmüş sorgu; tipik süre ve yavaş çağrıların eklediği. 3. yazıda *kuyruk* dağılımın uzun ucudur,
@@ -74,7 +77,7 @@ sırada bekleme anlamı ilk kez 16. yazıda kurulur. *Tavan*, bir makinenin kald
 
 ## Son çalışma raporu
 
-**24 Aralık 2026, 1-4. yazılar.** Her yazıyı bir ajan yazdı; tam metni ilk kez gören bir okur, cevabı bilmeden tahmin yapan
+**24 Aralık 2026, 1-5. yazılar.** Her yazıyı bir ajan yazdı; tam metni ilk kez gören bir okur, cevabı bilmeden tahmin yapan
 bir okur, yalnız öğretici özeti gören bir okur ve kaynaklarla hesapları yeniden yapan bir denetçi üç tur sınadı. Son tur
 bulgularını ana oturum elle kapattı.
 
@@ -84,9 +87,10 @@ bulgularını ana oturum elle kapattı.
 | 2 | 2.058 | 433 | 3 | 61 | 42 / 14 / 5 |
 | 3 | 1.948 | 429 | 3 | 84 | 60 / 20 / 4 |
 | 4 | 2.124 | 494 | 2 | 100 | 68 / 27 / 5 |
+| 5 | 2.497 | 571 | 2 | 38 | 31 / 6 / 1 |
 
 - **Açılış soruları:** dördü de yerinde kaldı. Eksik koşullar eklendi; 3. ve 4. yazıda cevabın yönünü sezdiren cümleler çıkarıldı.
-- **Köprüler:** her yazının son sorusu bir sonrakinin açılışına çıkar; 4. yazınınki 5. yazıyı bekliyor.
+- **Köprüler:** her yazının son sorusu bir sonrakinin açılışına çıkar; 5. yazınınki 6. yazıyı bekliyor.
 - **Doğrulanamayan:** soruların zorluğu ve yarım saatlik denemeler gerçek bir okurla sınanmadı; pilotun üç sorusu bunun için.
   Kaynak ve ölçüm sınırları [ARASTIRMA.md](ARASTIRMA.md)'dedir.
-- **Sonraki tur:** 5. yazı; fazı o kapatır. Ardından 6. yazıdan sırayla.
+- **Sonraki tur:** 6. yazıdan sırayla.

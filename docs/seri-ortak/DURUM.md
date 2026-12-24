@@ -69,8 +69,8 @@ yazı bitmiş sayılmaz. Kurallar: [STANDART.md](STANDART.md).
 | AI | 118 | 118 | 118 | 118 | 118 | 0 |
 | BOUN | 41 | 2 | 2 | 2 | 2 | 39 |
 | GS | 12 | 2 | 2 | 2 | 2 | 10 |
-| DB | 4 | 4 | 4 | 4 | 4 | 0 |
-| **Hepsi** | 175 | 126 | 126 | 126 | 126 | 49 |
+| DB | 5 | 5 | 5 | 5 | 5 | 0 |
+| **Hepsi** | 176 | 127 | 127 | 127 | 127 | 49 |
 
 Sıradaki yazı: AI: kalmadı · BOUN: BOUN 3 · ispat-teknikleri-dogrudan-celiskiyle-karsi-ornekle · GS: GS 1 · owasp-top-10-2025-i-okumak · DB: kalmadı
 <!-- /sayim -->
@@ -1094,6 +1094,13 @@ AI serisi bitti. Darboğaz yol haritasının sırasıyla, gruplar hâlinde süre
 - Yazan: Opus 5.6
 - Not: Açılışa beş koşul eklendi; çarpma bir dizüstünde günün hızında, bir saatlik pencerenin hızında ve tavanda sınandı. Bentley, Lazowska ve SqlClient belgesi açıldı; 100 bulgunun 5'i düştü.
 
+### DB 5 · olcum-tahminden-on-kat-hizli-cikti
+
+- Fikir ve geçersiz kılan: cevabı açık edeceği için yalnız [ARASTIRMA.md](../seri-darbogaz/ARASTIRMA.md) içinde, DB-05 bölümünün başında.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon yok
+- Yazan: Opus 5.6
+- Not: Açılışa işin ne olduğu, kalem başına süre, ortalama kalem sayısı, beklemenin olmadığı ve deneme programının kodu eklendi; kayıt seçimi, sonucun kullanılması, ısınma ve yük aracının davranışı ölçülerek sınandı. Georges2007, Schroeder2006 ve wrk2 README'si ham metinden okundu; denetimde bir bulgu düştü.
+
 ## Hangi terim hangi özette açıklandı
 
 Özet dosyalarındaki `explains` alanından üretilir; `check-series-ozet.cjs` açıklanmadan kullanılan bir
@@ -1237,4 +1244,5 @@ terimin daha önceki bir özette bulunduğunu denetler.
 - 2: iş ve bekleme, gidiş dönüş, kartezyen çoğalma
 - 3: dağılım, yüzdelik, kuyruk gecikmesi, yedek istek
 - 4: birim maliyet, büyüklük mertebesi, tepe/ortalama oranı
+- 5: silinen iş, ısınma, eşgüdümlü atlama
 <!-- /terimler -->

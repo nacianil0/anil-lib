@@ -10,7 +10,7 @@ Kaynak kanıtı, ölçümler ve doğrulama borçları burada durur. Yazı başı
 ## Kaynak defteri
 
 ✓ künyesi (yazar, başlık, yıl, yayın yeri) eşleşti; ○ aday, künyesi de doğrulanmadı. İki durumda da yazıya giren iddia
-kaynağın metninden okunur. 61 kaynak: 36 ✓, 25 ○.
+kaynağın metninden okunur. 66 kaynak: 43 ✓, 23 ○.
 
 | Durum | Anahtar | Yazı | Künye |
 |---|---|---|---|
@@ -21,8 +21,8 @@ kaynağın metninden okunur. 61 kaynak: 36 ✓, 25 ○.
 | ✓ | McSherry2015 | DB-04 | McSherry, F., Isard, M., Murray, D. (2015). Scalability! But at What COST? HotOS. |
 | ✓ | Bentley | DB-04 | Bentley, J. (1984). Programming Pearls: The Back of the Envelope. CACM 27(3), 180-184. doi:10.1145/357994.381168 |
 | ✓ | Lazowska1984 | DB-04 | Lazowska, E. D., Zahorjan, J., Graham, G. S., Sevcik, K. C. (1984). Quantitative System Performance. Prentice-Hall. |
-| ○ | Mytkowicz2009 | DB-05 | Mytkowicz, T. ve ark. (2009). Producing Wrong Data Without Doing Anything Obviously Wrong! ASPLOS. |
-| ○ | Georges2007 | DB-05 | Georges, A. ve ark. (2007). Statistically Rigorous Java Performance Evaluation. OOPSLA. |
+| ✓ | Mytkowicz2009 | DB-05 | Mytkowicz, T., Diwan, A., Hauswirth, M., Sweeney, P. F. (2009). Producing Wrong Data Without Doing Anything Obviously Wrong! ASPLOS XIV, s. 265-276. doi:10.1145/1508244.1508275 (okundu, yazıda kullanılmadı) |
+| ✓ | Georges2007 | DB-05 | Georges, A., Buytaert, D., Eeckhout, L. (2007). Statistically Rigorous Java Performance Evaluation. OOPSLA '07, s. 57-76. doi:10.1145/1297027.1297033 |
 | ✓ | Drepper2007 | DB-06, DB-12 | Drepper, U. (2007). What Every Programmer Should Know About Memory. |
 | ✓ | HennessyPattersonCA | DB-06 | Hennessy, J., Patterson, D. Computer Architecture: A Quantitative Approach. Morgan Kaufmann. |
 | ✓ | WulfMcKee1995 | DB-07 | Wulf, W., McKee, S. (1995). Hitting the memory wall. ACM SIGARCH CAN 23. doi:10.1145/216585.216588 |
@@ -75,6 +75,11 @@ kaynağın metninden okunur. 61 kaynak: 36 ✓, 25 ○.
 | ✓ | PIM2511 | DB-29 | PIM or CXL-PIM? Understanding Architectural Trade-offs Through Large-Scale Benchmarking. arXiv:2511.14400 (ön baskı). |
 | ✓ | TomsCXL2026 | DB-29 | Tom's Hardware (Aralık 2026). The CXL state of play in 2026. Haber; sayılar Meta'nın kendi beyanına dayanıyor. |
 | ○ | MutluPIM | DB-29 | Mutlu, O. ve ark. A Modern Primer on Processing in Memory. |
+| ✓ | Schroeder2006 | DB-05 | Schroeder, B., Wierman, A., Harchol-Balter, M. (2006). Open Versus Closed: A Cautionary Tale. NSDI '06, s. 239-252. https://www.usenix.org/legacy/event/nsdi06/tech/full_papers/schroeder/schroeder.pdf |
+| ✓ | TeneWrk2 | DB-05 | Tene, G. wrk2, README. https://github.com/giltene/wrk2 |
+| ✓ | Toub2022 | DB-05 | Toub, S. (2022). Performance Improvements in .NET 7, "On-Stack Replacement" bölümü. .NET Blog. https://devblogs.microsoft.com/dotnet/performance_improvements_in_net_7/ |
+| ✓ | BenchmarkDotNet2025 | DB-05 | BenchmarkDotNet (2025). Good Practices. Sürüm 0.15.8. https://benchmarkdotnet.org/articles/guides/good-practices.html |
+| ✓ | MicrosoftNewid2026 | DB-05 | Microsoft (2026). NEWID (Transact-SQL), "Query random data with the NEWID() function" örneği. https://learn.microsoft.com/en-us/sql/t-sql/functions/newid-transact-sql |
 
 İlk beş yazı için kaynaklar okununca tablodaki durum şöyle değişti:
 
@@ -355,49 +360,48 @@ denetimin deneyden parça almayan kendi programıdır.
 
 ## DB-05: bulgular
 
-Cevap ayakta ve daha keskin yazılabilir: ölçülen süre doğru, ama hesaptaki işi ölçtüğü belli değil. 23 iddia: 16'sı
-doğrulandı, 5'i düzeltildi, 2'si düştü.
+**Fikir:** Bir ölçüm, hesabı ancak hesabın anlattığı işi yaptıysa sınar; on kat hızlı çıkan sayı başka bir işin doğru süresi olabilir.\
+**Geçersiz kılan:** Bütün kayıtlar aynı boydaysa tek kayıt yeter; toplamı birkaç seyrek ve çok ağır kayıt taşıyorsa rastgele 200 gerçek kayıt da yanıltır.
 
-**Açılışın taşıması gereken koşullar:** 0,2 ms, 200 saniyelik toplamın bir milyona bölünmesidir; program tek iş parçacığında ve
-Release yapısında çalışır; kaydın nasıl seçildiği bellidir; 2 ms'nin içinde bekleme varsa payı yazılır.
+İlk turda 23 iddia: 16'sı doğrulandı, 5'i düzeltildi, 2'si düştü. Bağımsız denetim 38 bulguya baktı: 31'i ayakta, 6'sı düzeltildi, 1'i düştü.
 
 | Doğrulanan iddia | Kaynak ve yeri | Koşul |
 |---|---|---|
-| Düzenekten gelen hatayı istatistik gidermez | [Georges ve ark. 2007](https://dri.es/files/oopsla07-georges.pdf), s. 61, §3.1 | |
-| Kullanılmayan sonucu derleyici silebilir | [BenchmarkDotNet, Good Practices](https://benchmarkdotnet.org/articles/guides/good-practices.html), "Avoid dead code elimination" | "Siler" değil "silebilir"; aşağıdaki denemeye bak |
-| İlk turlar yükleme ve derleme süresini taşır | Georges ve ark. 2007, s. 60 ve 65 | Java. .NET'te eşik 30 çağrı: [clrconfigvalues.h](https://github.com/dotnet/runtime/blob/release/10.0/src/coreclr/inc/clrconfigvalues.h), .NET 10 ve 11 |
-| Ölçüm düzeneği sonucun parçasıdır | [Mytkowicz ve ark. 2009](https://users.cs.northwestern.edu/~robby/courses/322-2013-spring/mytkowicz-wrong-data.pdf), s. 265-266 | %33 ve %300 uç örnektir; SPEC programlarında etki birkaç yüzde |
-| Kısa ömürlü programda ısınma ürünün kendisidir | [Toub 2022](https://devblogs.microsoft.com/dotnet/performance_improvements_in_net_7/), "On-Stack Replacement" | .NET |
-| Her program kararlı hâle varmaz | [Barrett ve ark. 2017](https://arxiv.org/abs/1602.00602), s. 1-2 | Yedi sanal makine; .NET aralarında yok |
-| Yanıtı bekleyen yük üreteci en kötü anları ölçmeden geçer (coordinated omission) | [wrk2](https://github.com/giltene/wrk2), README; [Schroeder ve ark. 2006](https://www.usenix.org/legacy/event/nsdi06/tech/full_papers/schroeder/schroeder.pdf), s. 239 | Gerçek istekler birbirini beklemeden geliyorsa |
-| `Find`, izlenen kayıt için veritabanına gitmez | [DbSet.Find](https://learn.microsoft.com/en-us/dotnet/api/microsoft.entityframeworkcore.dbset-1.find?view=efcore-10.0) | Aynı `DbContext`; denenmedi |
+| Sistematik hatayı istatistik gidermez, deneyi yapan denetler | [Georges ve ark. 2007](https://doi.org/10.1145/1297027.1297033), s. 61 | Yanlış her turda aynıysa |
+| Kullanılmayan sonucu derleyici silebilir | [BenchmarkDotNet, Good Practices](https://benchmarkdotnet.org/articles/guides/good-practices.html) | "Siler" değil "silebilir" |
+| .NET yöntemi ilk çağrıda derler, sık çağrılanı arka planda hızlandırır; kısa ömürlü araçta açılış da ölçülür | [Toub 2022](https://devblogs.microsoft.com/dotnet/performance_improvements_in_net_7/), "On-Stack Replacement" | Uzun işte ısınma dışarıda kalır |
+| Yanıtı bekleyen yük aracı duruşu kaydına almaz | [wrk2](https://github.com/giltene/wrk2), README; [Schroeder ve ark. 2006](https://www.usenix.org/legacy/event/nsdi06/tech/full_papers/schroeder/schroeder.pdf), s. 239 | İstekler birbirini beklemeden geliyorsa |
+| Bir saniyelik duruşta 99. yüzdelik 920 ms ya da 2 ms | Hesap | 8 s, 10 ms'de bir istek |
+| 200 kaydın ortalaması %17 sapabilir | Hesap: 2 × 1,22 / √200 | 1,22 uydurma faturalardan |
+| 200 kayıt, binde birlik ağır kaydı %82 olasılıkla kaçırır | Hesap: 0,999^200 | Rastgele seçim |
+| On paralel servis 136 ms; yarım saatlik pencere 8,3 çekirdek, sınır 4,8 ms | Hesap | Servisler bağımsız; kayıt 5 ms |
+| `ORDER BY NEWID()` rastgele satır seçer | [NEWID](https://learn.microsoft.com/en-us/sql/t-sql/functions/newid-transact-sql) | Bütün tabloyu okur |
 
 **Değişen ya da düşen iddialar**
 
 | İddia | Ne oldu | Neden |
 |---|---|---|
-| Kayıtta olmayan gerekçe | Eklendi: denenen tek kayıt kolay bir kayıt olabilir | Beklemesiz bir işte de on katı tek başına açıklar |
-| "Hep önbellektedir" | Kayda bağlı getirmeler ilk turdan sonra hazırdır | 2 KB'ın işlemci önbelleğinde durması 2 ms'nin en çok %0,16'sını kazandırır |
-| İlk turların derlemesi sonucu hızlı gösterir | Düştü | Derleme süreyi uzatır; bir milyon turda payı kaybolur |
-| En hızlı koşu yanıltır | Soruya bağlı | Makinenin sınırını soruyorsan doğrudur, kullanıcının gördüğünü soruyorsan değil |
-| On kat fark varsa kaba ölçüm yeter | Yalnız iki seçenek de işi gerçekten yapıyorsa | Açılıştaki on kat düzeneğin ürünü olabilir |
-| Coordinated omission: "yük yavaşlayınca" | Yavaşlayan, ölçülen sistemdir | Tanım ters yazılmıştı |
-| Sunucusuz işlev her çağrıda baştan başlar | Yalnız soğuk başlayan çağrı | [AWS Lambda belgesi](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtime-environment.html): genellikle %1'in altında |
-| .NET döngülü yöntemi hızlı derlemez | Düştü | Belge cümlesi, çalışma zamanının kaynak koduyla çelişiyor |
+| "Hesap mı yanlış, ölçüm mü?" | Soru değişti | Üçüncü olasılığı, ikisinin de doğru olmasını dışlıyordu |
+| Aynı kayıt hep önbellektedir | Yazıya girmedi | Bu işte ölçülemedi; sıradaki yazının cevabını açar |
+| İlk turlar hızlı sonucu açıklar | Düştü | Isınma süreyi uzatır |
+| On kat farkta kaba ölçüm yeter | Yerini kararın döndüğü sınır aldı | Ölçümün özenini fark değil, sınıra uzaklık belirler |
+| Kısa ömürlü araçta derlenen `Regex` seçimi döner | Düştü | Bütün süreçte fark 1,02 kat |
+| Ölçüm yanlılığı %10'luk iyileşmeyi gizler (Mytkowicz2009) | Yazıya girmedi | İki sürümü karşılaştırmak bu yazının sorusu değil |
 
-**Deneme: sonucu atılan hesap siliniyor mu?** Süreye değil, üretilen makine koduna bakıldı (`DOTNET_JitDisasm`).
+**Ölçümler.** Faturalar uydurmadır; süreler ortancadır, BenchmarkDotNet satırı ortalamadır.
 
-| Kod ve ayar | Üretilen kod |
-|---|---|
-| Bayt dizisi üzerinde tek döngü, varsayılan ayar (üç koşu) | Hesap silinmiş, döngü boş dönüyor |
-| Aynı kod, `DOTNET_TieredPGO=0` ya da `DOTNET_TieredCompilation=0` (birer koşu) | İş yapılıyor |
-| `Math.Exp(1)`, katmanlı derleme kapalı (bir koşu) | Tümüyle silinmiş |
-| İç içe iki döngü, varsayılan ayar (bir koşu) | İş yapılıyor |
+| Deneme | Komut, tekrar, yük | Sonuç |
+|---|---|---|
+| Aynı üç kalemlik fatura, 500 farklı fatura | `Olcum.exe d1`, 11, %18 | 0,255 ve 2,40 ms; kâğıtta 0,24 ve 1,87 |
+| Mesafe, sonuç kullanılan ve atılan | `d3c`, 11, %12 | 19,1 ve 0,25 ns |
+| Yeni süreçte ilk on fatura, oturmuş hâl | `d5`, 11 süreç, %36 | 4,7 ve 0,28 ms |
+| 2.000 faturanın süre dağılımı | `d2`, 3, %20 | Standart sapma / ortalama 1,22 |
+| LINQ dizisi okunmadan, okunarak | `d6`, 9, %28 | 0,014 ve 3,05 ms |
+| 16 iş parçacığı, geçen süre / kayıt | `d6`, 9, %28 | 0,58 ms; tek iş parçacığında 3,06 |
+| Bir saniyelik duruş, iki istemci | `d10`, 7 × 8 s, %38 | 99. yüzdelik 926 ve 2,2 ms |
+| Dört biçim: toplam; faizli tutar | `dotnet run -c Release`, 1 koşu, dolu makine | 140 / 105 / 374 / 320 ns; 0,06 / 34 / 0,38 / 36 ns |
 
-**Faz kapanışı için hesaplanmış iki soru.** On paralel çağrı, her biri %99 olasılıkla 40, %1 olasılıkla 1.040 ms: sayfanın
-ortalaması 135,6 ms, en az birinin yavaş olma olasılığı %9,6. Günde 3 milyon kayıt, kayıt başına 4 KB ve 5 ms işlemci: 34,7
-kayıt/s, 0,14 MB/s, 0,17 çekirdek; yarım saatlik pencerede 8,3 çekirdek. Föyün beşinci satırı bu yazıya uyar. Önbellek satırı
-hesabı yazıya girmez, sıradaki yazının cevabına götürür.
+**Doğrulanamadı:** bir milyon tur koşulmadı, en uzunu 100.000 turdu. BenchmarkDotNet sakin makinede, denemeler .NET 11, Linux ve Arm'da çalıştırılmadı. Yarım saatlik süre ve açılış okurla sınanmadı.
 
 ## Borçlar
 
@@ -408,9 +412,9 @@ hesabı yazıya girmez, sıradaki yazının cevabına götürür.
 | DB-02 | Gerçek ağ ve şifreli bağlantı denenmedi |
 | DB-03 | `Microsoft.Extensions.Http.Resilience` paketi ve .NET Framework'ün bağlantı sınırı denenmedi |
 | DB-04 | Bir saatlik pencerenin tamamı ve ikinci makine denenmedi; veritabanının harcadığı işlemci `sys.dm_exec_query_stats` ile ölçülmedi |
-| DB-05 | BenchmarkDotNet, EF Core `Find` ve SQL Server'da soğuk koşu denenmedi |
 | DB-01, DB-05 | .NET 11 ve EF Core 11 ile deneme yok |
 | DB-11 | Sıralı veri etkisi, derleyici iyileştirmesi açıkken kayboldu. Ünlü örnek güncel .NET'te denenmeden yazılmaz |
 | DB-12 | Düz (atomik olmayan) artırımda yanlış paylaşım görünmedi: aynı satır 0,20 s, ayrı satır 0,19 s. Atomik artırımda net |
 | DB-23 | Geçiş noktası önbelleğe bağlı: tablo tümüyle bellekteyken %5 dolayında, 20 MB önbellekle %3 ile %5 arasında |
 | DB-26 | Başabaş satır sayısı için kaynak ya da ölçüm yok |
+| DB-05 | BenchmarkDotNet örneği sakin makinede ve .NET 11'de yeniden koşulacak; bir milyon tur ve yarım saatlik okur süresi denenmedi |

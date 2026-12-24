@@ -506,6 +506,7 @@ Komşu yayımlanmış konular: AI serisinde GPU, çatı çizgisi, istatistiksel 
 
 ## Değişiklik kaydı
 
+- **2026-12-24:** 5-5. yazılar yayımlandı. Yayımlanan metnin kayıttan ayrıldığı yerler: 5: Kayıt gerekçeyi önbelleğe, silinen işe ve ilk turların derlemesine bağlıyor; yazı farkı denenen kaydın boyuyla açıklıyor, silinen işi ayrı bir kusur, ısınmayı ters yönde bir etki olarak anlatıyor, önbelleği hiç anmıyor.
 - **2026-12-24:** 4. yazı yayımlandı. Açılışına ekibin öngörüsü, eşit yayılma, birbirini beklemeyen kayıtlar ve makinenin boyu
   eklendi; kararı değiştiren koşullar ölçümle yeniden yazıldı. Yöntemin dayanağı McSherry2015 değil, Lazowska1984 ve Bentley.
 - **2026-12-24:** 1-3. yazılar yayımlandı. Açılışlarına, cevabı tek bir sayıya bağlayan koşullar eklendi; kayıttaki kısa
