@@ -1,7 +1,7 @@
 ---
 article_id: "article_9c4ef2dd-362d-422b-a3d6-18c150fbd687"
 slug: "ortalamasi-100-ms-olan-yirmi-cagri"
-source_hash: sha256:e43791f9601f020f762d7dcbf109f47cb5847ef208ada2f4a1dd61e9834fb07c
+source_hash: sha256:ebfb14ad1acb8d172ffd6b3dc3f9971bf5fe4ba06788b86b3146da917ebff87b
 approved_at: 2026-12-24
 explains: ["dağılım", "yüzdelik", "kuyruk gecikmesi", "yedek istek"]
 relies_on: []

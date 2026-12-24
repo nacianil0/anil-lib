@@ -11,7 +11,7 @@ tags:
   - paralel-cagri
   - yanit-suresi
   - olcum
-content_hash: sha256:e43791f9601f020f762d7dcbf109f47cb5847ef208ada2f4a1dd61e9834fb07c
+content_hash: sha256:ebfb14ad1acb8d172ffd6b3dc3f9971bf5fe4ba06788b86b3146da917ebff87b
 classification_version: 1
 classification_batch: 1
 ---
@@ -129,4 +129,4 @@ Programa verdiğin süreler, izleme ekranındaki yirmi satır gibi, çalışan s
 ## Kaynakça
 
 - Dean, J. & Barroso, L. A. (2013). *The Tail at Scale*. Communications of the ACM 56(2), s. 74-80. [doi:10.1145/2408776.2408794](https://doi.org/10.1145/2408776.2408794). Okunan kopya: [PDF](https://www.barroso.org/publications/TheTailAtScale.pdf).
-- *Kendi ölçümlerimiz.* 24 Aralık 2026. Intel Core i7-11800H (16 mantıksal işlemci), Windows 11, .NET 10.0.13. Servisler de sayfa da aynı makinede çalıştı, arada gerçek bir ağ yoktu. Makinede başka işler de çalışıyordu, yük %88'di. Aynı denemenin 6.000 açılışlık ikinci bir koşusunda ortalama 429 ms çıktı.
+- *Kendi ölçümlerimiz.* 24 Aralık 2026. Intel Core i7-11800H (16 mantıksal işlemci), Windows 11, .NET 10.0.13. Komut `YirmiSurec.exe sayfa acilis`, 20.000 açılış; servisler de sayfa da aynı makinede çalıştı, arada gerçek bir ağ yoktu. Makinede başka işler de çalışıyordu, yük %88'di. Aynı denemenin 6.000 açılışlık ikinci bir koşusunda ortalama 429 ms çıktı.
