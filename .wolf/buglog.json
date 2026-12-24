@@ -17751,6 +17751,68 @@
       "related_bugs": [],
       "occurrences": 1,
       "last_seen": "2026-12-23T23:29:18.000Z"
+    },
+    {
+      "id": "bug-1072",
+      "timestamp": "2026-12-24T00:55:49.000Z",
+      "error_message": "/login?next=%2F%5Cexample.com girişten sonra başka siteye götürüyordu (canlıda da)",
+      "file": "src/lib/auth/password-gate.ts",
+      "root_cause": "safeNextPath yalnız // başlangıcını eliyordu; tarayıcı ters bölüyü ve sekmeyi // gibi okur",
+      "fix": "Adres URL ile çözülür, kaynağı ve yolu denetlenir, çözülmüş hâli döner",
+      "tags": [
+        "guvenlik",
+        "giris",
+        "yonlendirme"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-12-24T00:55:49.000Z"
+    },
+    {
+      "id": "bug-1073",
+      "timestamp": "2026-12-24T00:55:49.000Z",
+      "error_message": "İki tarayıcı testi atlanıyordu (özetsiz ve hiç yenilenmemiş yapay zekâ yazısı kalmadı)",
+      "file": "tests/e2e/reading-views.spec.ts, tests/e2e/series-revision.spec.ts",
+      "root_cause": "Testler örnek yazıyı yalnız AI kataloğunda arıyordu",
+      "fix": "Örnek üç serinin kataloğunda aranır, hesap isteyen seride önce giriş yapılır",
+      "tags": [
+        "e2e",
+        "atlanan"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-12-24T00:55:49.000Z"
+    },
+    {
+      "id": "bug-1074",
+      "timestamp": "2026-12-24T00:55:49.000Z",
+      "error_message": "Geride kalmış ya da yeni bir cihazda bölümü açmak, hesaptaki ileri yeri ve tamamlandı işaretini siliyordu",
+      "file": "src/lib/reader-data/use-reader-data.tsx",
+      "root_cause": "Açılış kaydı o anın saatiyle yazılıyor, son yazan kazanır kuralı da boş yeri yeni sayıyordu",
+      "fix": "Açılış, bilinen kaydın 1 ms sonrasıyla ya da epoch 0 ile tarihlenir; öteki cihazın yeri sonradan gelirse uygulanır ya da satırla sunulur",
+      "tags": [
+        "okuma-kaydi",
+        "esitleme",
+        "veri-kaybi"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-12-24T00:55:49.000Z"
+    },
+    {
+      "id": "bug-1075",
+      "timestamp": "2026-12-24T00:55:49.000Z",
+      "error_message": "al.py yeni serinin durum kayıtlarını bir sonraki koşuda silecekti",
+      "file": "tools/series/ozet-akisi/al.py",
+      "root_cause": "Kayıt satırının kalıbında seri adları elle yazılıydı",
+      "fix": "Kalıp bütün seri adlarından kurulur",
+      "tags": [
+        "seri-araclari",
+        "durum-kaydi"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-12-24T00:55:49.000Z"
     }
   ]
 }

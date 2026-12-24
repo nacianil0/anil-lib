@@ -1335,6 +1335,7 @@
 
 ## drizzle/
 
+- `0007_darbogaz_series_reset.sql` — Seri sıfırlama denetimine 'darbogaz' ekler; tek ifade, ekleyici, yeniden koşulabilir. (~120 tok)
 
 ## inbox/
 
@@ -1484,6 +1485,7 @@
 
 ## tests/e2e/
 
+- `two-devices.spec.ts` — İki cihazda okuma: geç gelen yer, tamamlandı işareti, çakışma. Veritabanlı yapı ister. (~3500 tok)
 - `one-screen.spec.ts` — 1366×768/633 ve telefonda Ayarlar, İnce ayarlar, İçindekiler, kod ve sorularda kaydırma çubuğu çıkmadığını ölçer (~2600 tok)
 - `edited-text.spec.ts` — Düzenlenmiş yazıya dönen okur: bölüm başı, yazı başı, kayıp vurgu (~1600 tok)
 ## tools/
@@ -1549,6 +1551,8 @@
 
 ## docs/seri-darbogaz/
 
+- `ARASTIRMA.md` — Yazı yazı ana fikir, kaynak kararları ve kendi ölçümlerimizin son tabloları. CEVAPLARI İÇERİR. (~9000 tok)
+- `HANDOFF.md` — Darboğaz'ın üretim durumu: 3/30, sıradaki yazı 4, kararlar, terim tablosu. (~7000 tok)
 - `SOZLESME.md` — Darboğaz: seriye özgü kurallar, tahmin anı, ölçüm ve pilot freni (~2500 tok)
 - `HANDOFF.md` — Darboğaz: güncel durum, karar ve terim defteri (~800 tok)
 - `ARASTIRMA.md` — Darboğaz: doğrulanan kaynaklar, deneyler ve borçlar (cevap içerir) (~9000 tok)
@@ -1565,6 +1569,8 @@
 
 ## content/series-darbogaz/
 
+- `catalog.json` — Darboğaz'ın yayındaki yazıları (articleId, slug, sıra, contentHash). Elle değil entegre-batch.cjs ile büyür. (~900 tok)
+- `roadmap.json` — Darboğaz'ın 7 fazı ve 30 yazısı; ilk üçü yayında. (~5200 tok)
 - `roadmap.json` — 30 yazılık plan, 7 faz (~1400 tok)
 
 ## content/series-degismez/
@@ -1574,3 +1580,8 @@
 ## content/series-kanit/
 
 - `roadmap.json` — 30 yazılık plan, 6 faz (~1300 tok)
+
+## src/app/darbogaz/
+
+- `page.tsx` — /darbogaz seri sayfası; hesapla açılır (owner, user, reader). (~500 tok)
+- `[slug]/page.tsx` — Darboğaz bölüm sayfası; ortak okuyucu ve iki görünüm. (~700 tok)

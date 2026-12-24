@@ -48,6 +48,13 @@
 
 ## Key Learnings
 
+- **[2026-12-24]** Sıfırlama denetimi (`reading_series_resets_series_check`) göç uygulanmadan yeni seriyi reddeder; uygulama o sırada açılır, eşitler, yalnız yeni serinin sıfırlaması 503 döner. Eski serilerin sıfırlaması etkilenmez.
+- **[2026-12-24]** Yeni seri açmanın sırası `docs/FORKING.md`'de. Kod dışında üç yer daha seri adlarını bilir: `tools/series/ozet-akisi/al.py` (durum kaydının satır kalıbı), `tools/series/ozet-durum.cjs` (etiket), `tests/e2e/public-access.spec.ts` (site haritasında geçmemesi gereken yollar).
+- **[2026-12-24]** Okuyucuda 'başka cihazda sıfırlandı' etkisi, geç gelen yeri uygulayan etkiden ÖNCE durmalı; tersi sıfırlanmış yeri geri getirir.
+- **[2026-12-24]** Bölümü açmak okuma sayılmaz: açılış kaydı cihazın bildiği son kaydın 1 ms sonrasıyla (hiç bilmiyorsa epoch 0) tarihlenir. Şimdiki saatle tarihlemek, geride kalmış bir cihazın hesaptaki ileri yeri ve tamamlandı işaretini silmesine yol açar.
+- **[2026-12-24]** Yeni seri anahtarı (`SERIES_IDS`) ilk yazıyla birlikte eklenir: boş katalog ayrıştırılmaz, eşitleme ve sıfırlama hizmeti bütün katalogları yükler.
+- **[2026-12-24]** Okuma listesinin başı iki satırdır: `listNames(title)` serinin başlığını iki noktadan böler (ad, konu). Seri açıklaması orada gösterilmez, kesiliyordu.
+- **[2026-12-24]** Şekiller küçük yazıyı `--text-muted`, `--text-faint`, `--accent`, `--cool` ile dört zeminde (`--bg`, `--surface`, `--surface-muted`, `--accent-soft`) yazar; 4,5:1'i `src/app/accent-contrast.test.ts` tutar. Renk değiştirince o test ve şekil taraması yeter.
 - **[2026-12-24]** Çubuk taraması bütün yazılarda ve iki düzende ayrı ayrı yapılmalı: akış düzeninde taşan tablo sayfalı düzende taşmayabilir, çünkü 768 px'ten dar kutuda başlıklar zaten kırılır.
 - **[2026-12-24]** Tablo başlıkları tek satır tutulur; başlıkların toplam harfi (sütun başına 4 ekle) 100'ü geçerse tablo `.long-heads` alır ve başlıklar iki satıra iner. Yazar ayrıca `&shy;` koymak zorunda değildir; `&shy;` yalnız dar sütundaki tek uzun sözcük içindir.
 - **[2026-12-24]** Kod kutusu satırları `rehype-code-lines.ts` içinde üç parçaya ayrılır: numara dahil baştaki boşluk, iki boşlukla ayrılmış hücreler (`.code-cell`) ve bölünmemesi gereken çizimler (`.code-drawing`). Kutunun metni harfi harfine aynı kalır; vurgu kayıtları buna dayanır.
@@ -777,6 +784,8 @@ ode_modules`, sonra kopyayi sil.
 
 ## Do-Not-Repeat
 
+- **[2026-12-24]** Seri adlarını düzenli ifadeye elle yazma (`AI|BOUN|GS`): yeni serinin durum kaydı sonraki yazmada sessizce silinir. Adlar `yollar.py`/`yollar.cjs` listesinden kurulur.
+- **[2026-12-24]** Dönüş adresini (`next`) dize başlangıcına bakarak denetleme: tarayıcı `/\host` ve `/<sekme>/host` adresini `//host` okur. `safeNextPath` adresi URL olarak çözer, anladığını döndürür.
 - **[2026-12-24]** `Bir …` ile açılan özetler art arda gelince seri kalıplaşır; özetleri sırayla okurken ilk sözcükleri de betikle say (üçten çok aynı başlangıç olmasın).
 - **[2026-12-23]** Okuyucuda konum kaydeden yeni bir çıkış yolu eklerken önce sayfanın yerine oturup oturmadığına bak (`restoreRef.current.done` ve `restoringRef`). Yazı tipleri yüklenirken ekrandaki konum okurun değil, tarayıcının tahminidir.
 - **[2026-12-23]** `html`e `scroll-padding-top` verme: odak yapışkan çubuğa her geldiğinde sayfa kayar. Payı metnin kendi denetimlerine `scroll-margin-top` olarak ver.
@@ -1223,6 +1232,8 @@ ode_modules`, sonra kopyayi sil.
 
 ## Decision Log
 
+- **[2026-12-24]** Darboğaz yazılarının iki cümlelik ana fikri `docs/seri-darbogaz/ARASTIRMA.md`'de durur, durum kaydında (`docs/seri-ortak/DURUM.md`) yalnız oraya gönderme vardır: yazılar tahmin istediği için durum kaydı cevabı ele vermemeli.
+- **[2026-12-24]** Darboğaz'da ölçümün ortamı (işlemci, sürüm, komut) metnin içinde değil, Kaynakça'nın son maddesinde bir kez yazılır. Metin yalnız sonucu yorumlatan bilgiyi verir: kaç tekrar, ortanca mı ortalama mı, neyin yapay olduğu. Gerekçe: üç yazının ilk taslağında ortam ayraçları okumayı bölüyordu.
 - **[2026-12-24]** Yeni serinin planı (`roadmap.json` ve YOL-HARITASI) kod kaydından önce depoya girer; `series-plans.test.ts` yazı sayısını (30) ve başlıkları belgeyle eşit tutar.
 - **[2026-12-24]** Ayarlar panelinde ince ayarlar seride ikinci sayfadır (‹ Geri), arşivde aynı panelde açılır: arşivin davranışı korunur, yalnız yerleşimi sığacak biçimde değişir.
 - **[2026-12-23]** Ertelenen seri depoda `docs/<seri>/DEVAM.md` ile durur ve yalnız kullanıcı "… serisine devam et" deyince `.claude/skills/seri-devam` ile açılır; zamanlanmış çalışma yok (kullanıcı kararı).
