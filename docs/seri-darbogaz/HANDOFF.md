@@ -3,16 +3,16 @@
 Yalnız güncel durum. Kurallar [ortak standart](../seri-ortak/STANDART.md) ile [SOZLESME.md](SOZLESME.md)'de, plan [YOL-HARITASI.md](YOL-HARITASI.md)'de, kaynak kanıtı ve
 borçlar [ARASTIRMA.md](ARASTIRMA.md)'de, üretim adımları [TRIGGER.md](TRIGGER.md)'dedir. Bu dosyaya cevap yazılmaz.
 
-Son güncelleme: 2026-12-24 · Durum: ilk 16 yazı yayında, üretim sürüyor.
+Son güncelleme: 2026-12-24 · Durum: ilk 21 yazı yayında, üretim sürüyor.
 
 ## Nerede kaldık
 
 | Alan | Değer |
 |---|---|
-| Yayımlanan | 16 / 30 |
-| Yayımlanan son yazı | 16. yazı, "İşlemci %5, İstekler Sırada: Boş Sistem Nasıl Dolar?" |
-| Sıradaki güvenli başlangıç | 17. yazı, faz `faz-04`, kategori `yuk-ve-kuyruk` |
-| Sıradaki `classification_batch` | 7 |
+| Yayımlanan | 21 / 30 |
+| Yayımlanan son yazı | 21. yazı, "Tek Tek mi, Yüzer Yüzer mi?" |
+| Sıradaki güvenli başlangıç | 22. yazı, faz `faz-05`, kategori `disk-ve-mesafe` |
+| Sıradaki `classification_batch` | 8 |
 | Kod kaydı | Yapıldı (24 Aralık 2026). Seri `/darbogaz` altında, hesabı olan herkese açık; sıfırlama kaydı `drizzle/0007_darbogaz_series_reset.sql` ile veritabanına girdi |
 | Sınav | Problem seçilmedi |
 
@@ -103,6 +103,21 @@ Bir yazı yayımlanınca açtığı terimler buraya eklenir: ilk geçişteki Tü
 | 16 | Little yasası | Little's law |
 | 16 | eşzamanlılık ve paralellik | concurrency, parallelism |
 | 16 | havuz | pool |
+| 17 | doluluk | utilization |
+| 17 | değişkenlik | variability |
+| 17 | bekleme eğrisi | waiting curve |
+| 18 | iki seçeneğin gücü | the power of two choices |
+| 18 | bayat bilgi ve sürü davranışı | stale information, herd behavior |
+| 18 | yakınlık | affinity |
+| 19 | faydalı iş hacmi | goodput |
+| 19 | büyütme çarpanı | amplification factor |
+| 19 | metastabil arıza | metastable failure |
+| 20 | geri basınç | backpressure |
+| 20 | sınırlı kuyruk | bounded queue |
+| 20 | geçici dalga ile kalıcı fazlalık | transient burst, standing overload |
+| 21 | sabit ve değişken bedel | fixed and variable cost |
+| 21 | grup kesinleştirme | group commit |
+| 21 | uyarlamalı yığın | adaptive batching |
 
 Yazılar arasında aynı kalan söyleyişler: hızlanma *kat* ile (eski süre / yeni süre), kısalma *ms* ile; "sıfıra indir"
 sorusu; tek sorgu ve bölünmüş sorgu; tipik süre ve yavaş çağrıların eklediği. 3. yazıda *kuyruk* dağılımın uzun ucudur,
@@ -111,7 +126,7 @@ sırada bekleme anlamı ilk kez 16. yazıda kurulur. *Tavan*, bir makinenin kald
 
 ## Son çalışma raporu
 
-**24 Aralık 2026, 1-16. yazılar.** Her yazıyı bir ajan yazdı; tam metni ilk kez gören bir okur, cevabı bilmeden tahmin yapan
+**24 Aralık 2026, 1-21. yazılar.** Her yazıyı bir ajan yazdı; tam metni ilk kez gören bir okur, cevabı bilmeden tahmin yapan
 bir okur, yalnız öğretici özeti gören bir okur ve kaynaklarla hesapları yeniden yapan bir denetçi üç tur sınadı. Son tur
 bulgularını ana oturum elle kapattı.
 
@@ -133,9 +148,14 @@ bulgularını ana oturum elle kapattı.
 | 14 | 1.918 | 428 | 2 | 32 | 18 / 11 / 3 |
 | 15 | 1.862 | 466 | 1 | 27 | 12 / 14 / 1 |
 | 16 | 2.407 | 471 | 2 | 31 | 20 / 9 / 2 |
+| 17 | 1.895 | 494 | 2 | 25 | 19 / 5 / 1 |
+| 18 | 2.188 | 463 | 2 | 43 | 29 / 13 / 1 |
+| 19 | 2.092 | 488 | 2 | 28 | 16 / 9 / 3 |
+| 20 | 1.967 | 434 | 2 | 34 | 21 / 12 / 1 |
+| 21 | 2.446 | 450 | 2 | 26 | 15 / 10 / 1 |
 
 - **Açılış soruları:** dördü de yerinde kaldı. Eksik koşullar eklendi; 3. ve 4. yazıda cevabın yönünü sezdiren cümleler çıkarıldı.
-- **Köprüler:** her yazının son sorusu bir sonrakinin açılışına çıkar; 16. yazınınki 17. yazıyı bekliyor.
+- **Köprüler:** her yazının son sorusu bir sonrakinin açılışına çıkar; 21. yazınınki 22. yazıyı bekliyor.
 - **Doğrulanamayan:** soruların zorluğu ve yarım saatlik denemeler gerçek bir okurla sınanmadı; pilotun üç sorusu bunun için.
   Kaynak ve ölçüm sınırları [ARASTIRMA.md](ARASTIRMA.md)'dedir.
-- **Sonraki tur:** 17. yazıdan sırayla.
+- **Sonraki tur:** 22. yazıdan sırayla.

@@ -76,8 +76,8 @@ yazı bitmiş sayılmaz. Kurallar: [STANDART.md](STANDART.md).
 | AI | 118 | 118 | 118 | 118 | 118 | 0 |
 | BOUN | 41 | 2 | 2 | 2 | 2 | 39 |
 | GS | 12 | 2 | 2 | 2 | 2 | 10 |
-| DB | 16 | 16 | 16 | 16 | 16 | 0 |
-| **Hepsi** | 187 | 138 | 138 | 138 | 138 | 49 |
+| DB | 21 | 21 | 21 | 21 | 21 | 0 |
+| **Hepsi** | 192 | 143 | 143 | 143 | 143 | 49 |
 
 Sıradaki yazı: AI: kalmadı · BOUN: BOUN 3 · ispat-teknikleri-dogrudan-celiskiyle-karsi-ornekle · GS: GS 1 · owasp-top-10-2025-i-okumak · DB: kalmadı
 <!-- /sayim -->
@@ -1186,6 +1186,41 @@ dosyasındadır. BOUN ve Güven Sınırı kendi devam kayıtlarını bekler.
 - Yazan: Opus 5.6
 - Not: Açılışa iş parçacığı sayısının alt ve üst sınırla sabitlenmesi, kargo servisinin sınırsızlığı, istek başına işlemci işi ve çekirdek sayısı eklendi; hesap gerçek iş parçacıklarıyla, havuz boyu SQL Server'da sınandı. Little 1961 ile Welsh 2001 ham metinden okundu, 2 bulgu düştü.
 
+### DB 17 · yuzde-80-doluluk-geriye-yuzde-20-pay-mi-kaldi
+
+- Fikir ve geçersiz kılan: cevabı açık edeceği için yalnız [ARASTIRMA.md](../seri-darbogaz/ARASTIRMA.md) içinde, DB-17 bölümünün başında.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon yok
+- Yazan: Opus 5.6
+- Not: Açılışa işin ortalama olduğu, isteklerin geliş biçimi ve yükün gün boyu düz olduğu eklendi; hesap benzetimle ve gerçek bir iş parçacığıyla sınandı. Harchol-Balter 2024, Whitt ve You 2019, Scully ve ark. 2020, Schroeder ve ark. 2006 ve Technion notunun ilgili sayfaları ham metinden okundu, bir bulgu düştü.
+
+### DB 18 · yuku-dagitmak-icin-butun-kuyruklari-bilmek-gerekir-mi
+
+- Fikir ve geçersiz kılan: cevabı açık edeceği için yalnız [ARASTIRMA.md](../seri-darbogaz/ARASTIRMA.md) içinde, DB-18 bölümünün başında.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon yok
+- Yazan: Opus 5.6
+- Not: Açılışa özdeş ve boş sunucular, sırayla yerleşme, ortak sıra olmaması ve iki seçeneğin kodu eklendi; sayaçların yenilenme aralığı, kopya sayısı, iş sürelerinin farkı ve sunucunun aynı anda yaptığı iş sayısı benzetimle sınandı. Azar1994, Mitzenmacher2001, Mitzenmacher2000 ve YARP kodu ham metinden okundu, bir bulgu düştü.
+
+### DB 19 · kampanya-bitti-yuk-dustu
+
+- Fikir ve geçersiz kılan: cevabı açık edeceği için yalnız [ARASTIRMA.md](../seri-darbogaz/ARASTIRMA.md) içinde, DB-19 bölümünün başında.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon yok
+- Yazan: Opus 5.6
+- Not: Açılışa kuyruğun sırası ve sınırı, istemcinin bekleme ve yineleme kuralı, servisin bırakılan denemeden habersiz oluşu ve başka koruma bulunmadığı eklendi; aynı düzen bağımsız benzetimlerle ve port açmayan gerçek zamanlı bir .NET programıyla sınandı. Bronson2021, Huang2022 ve SRE bölümü ham metinden okundu, üç bulgu düştü.
+
+### DB 20 · araya-kuyruk-koyduk-sorun-cozuldu-mu-ertelendi-mi
+
+- Fikir ve geçersiz kılan: cevabı açık edeceği için yalnız [ARASTIRMA.md](../seri-darbogaz/ARASTIRMA.md) içinde, DB-20 bölümünün başında.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon yok
+- Yazan: Opus 5.6
+- Not: Açılışa kuyruğun boş başlaması, hızların sabit kalması, geliş sırası, yer yoksa ret ve yeniden gönderme olmaması eklendi, kapasiteyi büyütme önerisi ayrı bir soru oldu; hesap .NET'in bellek içi kuyruğunda küçültülmüş ölçekte sınandı. Gettys ve Nichols ile Nichols ve Jacobson makaleleri ham metinden (ders kopyaları) okundu, bir bulgu düştü.
+
+### DB 21 · tek-tek-mi-yuzer-yuzer-mi
+
+- Fikir ve geçersiz kılan: cevabı açık edeceği için yalnız [ARASTIRMA.md](../seri-darbogaz/ARASTIRMA.md) içinde, DB-21 bölümünün başında.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon yok
+- Yazan: Opus 5.6
+- Not: Açılışa iki ayrı depo, geliş hızları, boş başlayan kuyruk, tek yazıcı ve yığın dolmadan yazmama koşulu eklendi; hesap benzetimle, diske zorlanan dosyada, gerçek bir kuyrukta ve SQL Server'da sınandı. DeWitt 1984'ün rapor sürümü ham metinden okundu, 1 bulgu düştü.
+
 ## Hangi terim hangi özette açıklandı
 
 Özet dosyalarındaki `explains` alanından üretilir; `check-series-ozet.cjs` açıklanmadan kullanılan bir
@@ -1341,4 +1376,9 @@ terimin daha önceki bir özette bulunduğunu denetler.
 - 14: çekişme, eşgüdüm bedeli, tepe noktası
 - 15: bölümleme anahtarı, yük çarpıklığı, geride kalan görev
 - 16: little yasası, eşzamanlılık ve paralellik, havuz
+- 17: doluluk, değişkenlik, bekleme eğrisi
+- 18: iki seçeneğin gücü, bayat bilgi ve sürü davranışı, yakınlık
+- 19: faydalı iş hacmi, büyütme çarpanı, metastabil arıza
+- 20: geri basınç, sınırlı kuyruk, geçici dalga ile kalıcı fazlalık
+- 21: sabit ve değişken bedel, grup kesinleştirme, uyarlamalı yığın
 <!-- /terimler -->

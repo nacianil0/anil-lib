@@ -10,7 +10,7 @@ Kaynak kanıtı, ölçümler ve doğrulama borçları burada durur. Yazı başı
 ## Kaynak defteri
 
 ✓ künyesi (yazar, başlık, yıl, yayın yeri) eşleşti; ○ aday, künyesi de doğrulanmadı. İki durumda da yazıya giren iddia
-kaynağın metninden okunur. 123 kaynak: 105 ✓, 18 ○.
+kaynağın metninden okunur. 141 kaynak: 129 ✓, 12 ○.
 
 | Durum | Anahtar | Yazı | Künye |
 |---|---|---|---|
@@ -44,16 +44,16 @@ kaynağın metninden okunur. 123 kaynak: 105 ✓, 18 ○.
 | ✓ | DeanGhemawat2004 | DB-15 | Dean, J., Ghemawat, S. (2004). MapReduce: Simplified Data Processing on Large Clusters. OSDI. Bölüm 3.6, 5.3 ve 5.4. https://static.googleusercontent.com/media/research.google.com/en//archive/mapreduce-osdi04.pdf |
 | ✓ | Little1961 | DB-16 | Little, J. D. C. (1961). A Proof for the Queuing Formula: L = λW. Operations Research 9(3), 383-387. doi:10.1287/opre.9.3.383 |
 | ✓ | Welsh2001 | DB-16 | Welsh, M., Culler, D., Brewer, E. (2001). SEDA: An Architecture for Well-Conditioned, Scalable Internet Services. SOSP, 230-243. doi:10.1145/502034.502057 |
-| ○ | Kingman1961 | DB-17 | Kingman, J. (1961). The single server queue in heavy traffic. |
+| ○ | Kingman1961 | DB-17 | Kingman, J. F. C. (1961). The single server queue in heavy traffic. Mathematical Proceedings of the Cambridge Philosophical Society 57(4), 902-904. doi:10.1017/S0305004100036094 (künyesi eşleşti, metni açılmadı, yazıda kullanılmadı) |
 | ✓ | HarcholBalter2013 | DB-17 | Harchol-Balter, M. (2013). Performance Modeling and Design of Computer Systems. Cambridge. doi:10.1017/CBO9781139226424 |
-| ✓ | Mitzenmacher2001 | DB-18 | Mitzenmacher, M. (2001). The power of two choices in randomized load balancing. IEEE TPDS 12. doi:10.1109/71.963420 |
-| ○ | Azar1994 | DB-18 | Azar, Y. ve ark. (1994). Balanced Allocations. STOC. |
-| ○ | Mitzenmacher2000 | DB-18 | Mitzenmacher, M. (2000). How Useful Is Old Information? IEEE TPDS. |
-| ✓ | Bronson2021 | DB-19 | Bronson, N. ve ark. (2021). Metastable Failures in Distributed Systems. HotOS. doi:10.1145/3458336.3465286 |
-| ○ | Huang2022 | DB-19 | Huang, L. ve ark. (2022). Metastable Failures in the Wild. OSDI. |
-| ○ | GettysNichols2012 | DB-20 | Gettys, J., Nichols, K. (2012). Bufferbloat: Dark Buffers in the Internet. CACM / ACM Queue. |
-| ○ | NicholsJacobson2012 | DB-20 | Nichols, K., Jacobson, V. (2012). Controlling Queue Delay. ACM Queue. |
-| ○ | DeWitt1984 | DB-21 | DeWitt, D. ve ark. (1984). Implementation Techniques for Main Memory Database Systems. SIGMOD. |
+| ✓ | Mitzenmacher2001 | DB-18 | Mitzenmacher, M. (2001). The power of two choices in randomized load balancing. IEEE TPDS 12(10), s. 1094-1104. doi:10.1109/71.963420 |
+| ✓ | Azar1994 | DB-18 | Azar, Y., Broder, A. Z., Karlin, A. R., Upfal, E. (1994). Balanced allocations (extended abstract). STOC '94, s. 593-602. doi:10.1145/195058.195412 (yazarın sitesindeki tam sürüm okundu) |
+| ✓ | Mitzenmacher2000 | DB-18 | Mitzenmacher, M. (2000). How useful is old information? IEEE TPDS 11(1), s. 6-20. doi:10.1109/71.824633 |
+| ✓ | Bronson2021 | DB-19 | Bronson, N., Aghayev, A., Charapko, A., Zhu, T. (2021). Metastable Failures in Distributed Systems. HotOS '21, s. 221-227. doi:10.1145/3458336.3465286 |
+| ✓ | Huang2022 | DB-19 | Huang, L., Magnusson, M., Muralikrishna, A. B., Estyak, S., Isaacs, R., Aghayev, A., Zhu, T., Charapko, A. (2022). Metastable Failures in the Wild. OSDI '22, s. 73-90. https://www.usenix.org/conference/osdi22/presentation/huang-lexiang |
+| ✓ | GettysNichols2012 | DB-20 | Gettys, J., Nichols, K. (2011). Bufferbloat: Dark Buffers in the Internet. ACM Queue 9(11), s. 40-54. doi:10.1145/2063166.2071893. Yeniden yayımı: CACM 55(1), s. 57-65 (2012) |
+| ✓ | NicholsJacobson2012 | DB-20 | Nichols, K., Jacobson, V. (2012). Controlling Queue Delay. ACM Queue 10(5), s. 20-34. doi:10.1145/2208917.2209336 |
+| ✓ | DeWitt1984 | DB-21 | DeWitt, D. J., Katz, R. H., Olken, F., Shapiro, L. D., Stonebraker, M. R., Wood, D. (1984). Implementation Techniques for Main Memory Database Systems. SIGMOD, 1-8. doi:10.1145/602259.602261. Okunan: rapor sürümü UCB/ERL M84/5, https://www2.eecs.berkeley.edu/Pubs/TechRpts/1984/ERL-m-84-5.pdf |
 | ✓ | Lampson1983 | DB-21 | Lampson, B. (1983). Hints for Computer System Design. SOSP. doi:10.1145/800217.806614 |
 | ✓ | ONeil1996 | DB-22 | O'Neil, P. ve ark. (1996). The Log-Structured Merge-Tree (LSM-Tree). Acta Informatica 33(4). doi:10.1007/s002360050048 |
 | ✓ | Athanassoulis2016 | DB-22 | Athanassoulis, M. ve ark. (2016). Designing Access Methods: The RUM Conjecture. EDBT. doi:10.5441/002/edbt.2016.42 |
@@ -75,7 +75,7 @@ kaynağın metninden okunur. 123 kaynak: 105 ✓, 18 ○.
 | ✓ | PIM2511 | DB-29 | PIM or CXL-PIM? Understanding Architectural Trade-offs Through Large-Scale Benchmarking. arXiv:2511.14400 (ön baskı). |
 | ✓ | TomsCXL2026 | DB-29 | Tom's Hardware (Aralık 2026). The CXL state of play in 2026. Haber; sayılar Meta'nın kendi beyanına dayanıyor. |
 | ○ | MutluPIM | DB-29 | Mutlu, O. ve ark. A Modern Primer on Processing in Memory. |
-| ✓ | Schroeder2006 | DB-05 | Schroeder, B., Wierman, A., Harchol-Balter, M. (2006). Open Versus Closed: A Cautionary Tale. NSDI '06, s. 239-252. https://www.usenix.org/legacy/event/nsdi06/tech/full_papers/schroeder/schroeder.pdf |
+| ✓ | Schroeder2006 | DB-05, DB-17 | Schroeder, B., Wierman, A., Harchol-Balter, M. (2006). Open Versus Closed: A Cautionary Tale. NSDI '06, s. 239-252. https://www.usenix.org/conference/nsdi-06/open-versus-closed-cautionary-tale |
 | ✓ | TeneWrk2 | DB-05 | Tene, G. wrk2, README. https://github.com/giltene/wrk2 |
 | ✓ | Toub2022 | DB-05 | Toub, S. (2022). Performance Improvements in .NET 7, "On-Stack Replacement" bölümü. .NET Blog. https://devblogs.microsoft.com/dotnet/performance_improvements_in_net_7/ |
 | ✓ | BenchmarkDotNet2025 | DB-05 | BenchmarkDotNet (2025). Good Practices. Sürüm 0.15.8. https://benchmarkdotnet.org/articles/guides/good-practices.html |
@@ -137,6 +137,24 @@ kaynağın metninden okunur. 123 kaynak: 105 ✓, 18 ○.
 | ✓ | MSThreadPool2022 | DB-16 | Microsoft (2022). Debug ThreadPool starvation. 19 Nisan 2022. https://learn.microsoft.com/en-us/dotnet/core/diagnostics/debug-threadpool-starvation |
 | ✓ | MSAspNetBest2025 | DB-16 | Microsoft (2025). ASP.NET Core best practices. 29 Aralık 2025. https://learn.microsoft.com/en-us/aspnet/core/fundamentals/best-practices |
 | ✓ | MSSqlClientPool2026 | DB-16 | Microsoft (2026). SQL Server connection pooling with Microsoft.Data.SqlClient. 19 Ekim 2026. https://learn.microsoft.com/en-us/sql/connect/ado-net/sql-server-connection-pooling |
+| ✓ | HarcholBalter2024 | DB-17 | Harchol-Balter, M. (2024). Introduction to Probability for Computing. Cambridge University Press, s. 241, 516. https://www.cs.cmu.edu/~harchol/Probability/book.html |
+| ✓ | WhittYou2019 | DB-17 | Whitt, W., You, W. (2019). The advantage of indices of dispersion in queueing approximations. Operations Research Letters 47, 99-104. doi:10.1016/j.orl.2019.01.001 |
+| ✓ | Scully2020 | DB-17 | Scully, Z., Harchol-Balter, M., Scheller-Wolf, A. (2020). Simple Near-Optimal Scheduling for the M/G/1. arXiv:1907.10792v3, s. 25. https://arxiv.org/abs/1907.10792 |
+| ✓ | Technion2005 | DB-17 | Technion (2005). Multi-Server Queues. Service Engineering ders notu, s. 21, 24. https://serveng.technion.ac.il/files/Lectures/MultiServer.pdf |
+| ✓ | YARP2025 | DB-18 | Microsoft (2025). YARP Load Balancing. 6 Şubat 2025. https://learn.microsoft.com/aspnet/core/fundamentals/servers/yarp/load-balancing; kod: YARP 2.3.0, https://github.com/dotnet/yarp/tree/v2.3.0 |
+| ✓ | NginxUpstream | DB-18 | nginx. Module ngx_http_upstream_module. Erişim 24 Aralık 2026. https://nginx.org/en/docs/http/ngx_http_upstream_module.html |
+| ✓ | ForeroCuervo2016 | DB-19 | Forero Cuervo, A. (2016). Handling Overload. Site Reliability Engineering, 21. bölüm. O'Reilly. https://sre.google/sre-book/handling-overload/ (yıl sayfadan doğrulanmadı) |
+| ✓ | MSHttpResilience2026 | DB-19 | Microsoft (2026). Build resilient HTTP apps: Key development patterns. 24 Şubat 2026. https://learn.microsoft.com/en-us/dotnet/core/resilience/http-resilience |
+| ✓ | MSRateLimit2026 | DB-19 | Microsoft (2026). Rate limiting middleware in ASP.NET Core. 27 Ekim 2026. https://learn.microsoft.com/en-us/aspnet/core/performance/rate-limit |
+| ✓ | MSHttpContext2025 | DB-19 | Microsoft (2025). Use HttpContext in ASP.NET Core. 9 Temmuz 2025. https://learn.microsoft.com/en-us/aspnet/core/fundamentals/use-http-context |
+| ✓ | Yanacek | DB-20 | Yanacek, D. Avoiding insurmountable queue backlogs. Amazon Builders' Library. https://builder.aws.com/content/3EuRcgkTP1MI0c7zM8W6HL3WIqA/avoiding-insurmountable-queue-backlogs |
+| ✓ | RabbitMQMaxLength | DB-20 | RabbitMQ. Queue Length Limit, sürüm 4.4. Erişim 24 Aralık 2026. https://www.rabbitmq.com/docs/maxlength |
+| ✓ | MSServiceBus2026 | DB-20 | Microsoft (2026). Azure Service Bus quotas and limits. Erişim 24 Aralık 2026. https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-quotas |
+| ✓ | MSChannels2026 | DB-20 | Microsoft (2026). Channels, .NET belgeleri. Erişim 24 Aralık 2026. https://learn.microsoft.com/en-us/dotnet/core/extensions/channels |
+| ✓ | MSTransactionLog2025 | DB-21 | Microsoft (2025). SQL Server Transaction Log Architecture and Management Guide. 28 Ağustos 2025. https://learn.microsoft.com/en-us/sql/relational-databases/sql-server-transaction-log-architecture-and-management-guide |
+| ✓ | MSImplicitTransactions2025 | DB-21 | Microsoft (2025). SET IMPLICIT_TRANSACTIONS. 26 Kasım 2025. https://learn.microsoft.com/en-us/sql/t-sql/statements/set-implicit-transactions-transact-sql |
+| ✓ | MSEFTransactions2026 | DB-21 | Microsoft (2026). EF Core: Using Transactions. 19 Ağustos 2026. https://learn.microsoft.com/en-us/ef/core/saving/transactions |
+| ✓ | MSEFUpdating2020 | DB-21 | Microsoft (2020). EF Core: Efficient Updating. 1 Aralık 2020. https://learn.microsoft.com/en-us/ef/core/performance/efficient-updating |
 
 İlk beş yazı için kaynaklar okununca tablodaki durum şöyle değişti:
 
@@ -189,6 +207,11 @@ DB-01, DB-02, DB-03, DB-04 ve DB-05 denemeleri 23 ve 24 Aralık 2026'da tek bir 
 | DB-14 | .NET SDK 10.0.402, çalışma zamanı 10.0.13, Release |
 | DB-15 | .NET 10.0.13, Release; SQL Server 2025 LocalDB (17.0.4025.3), uyumluluk düzeyi 170; dağıtım benzetimi Python |
 | DB-16 | .NET 10.0.13, Microsoft.Data.SqlClient 6.1.8, SQL Server 2025 Express LocalDB (17.0.4025.3) |
+| DB-17 | .NET SDK 10.0.402, çalışma zamanı 10.0.13 |
+| DB-18 | .NET SDK 10.0.402, çalışma zamanı 10.0.13; Python 3.14.7. Yalnız tohumu sabit benzetim, süre ölçümü yok |
+| DB-19 | .NET SDK 10.0.402, çalışma zamanı 10.0.13 |
+| DB-20 | .NET SDK 10.0.402, çalışma zamanı 10.0.13 |
+| DB-21 | .NET 10.0.13, Microsoft.Data.SqlClient 7.1.2, SQL Server 2025 LocalDB CU3 (17.0.4025.3), SIMPLE kurtarma |
 
 Komut sütunundaki adlar deneme programlarının seçenekleridir; programlar depoda değildir. Sayılar, aksi yazmıyorsa
 ortancadır.
@@ -937,6 +960,214 @@ Bağımsız denetim 31 bulguya baktı: 20'si ayakta, 9'u düzeltildi, 2'si düş
 
 **Doğrulanamadı:** gerçek ağ ve ASP.NET Core denenmedi. Ana ölçümde sıra programın kapısındaydı; SqlClient'ın kendi sırası yalnız iç içe denemede çalıştı. İkinci `DbContext` örneği koşulmadı, iç içe denemeden çıkarımdır. Little 1961 taranmış kopyadan okundu.
 
+## DB-17: bulgular
+
+**Fikir:** Düzensiz gelen istekler sunucunun boş anlarına denk gelmez ve birikeni ancak boş pay eritir; bekleme bu yüzden yükle orantılı değil, doluluğun boş paya oranıyla büyür.\
+**Geçersiz kılan:** Yük dalgalıysa, gelişler ve işler birlikte düzenliyse ya da aynı sıradan birden çok sunucu besleniyorsa bugünkü üç sayıdan çıkan hesap tutmaz.
+
+Bağımsız denetim 25 bulguya baktı: 19'u ayakta, 5'i düzeltildi, 1'i düştü.
+
+| Doğrulanan iddia | Kaynak ve yeri | Koşul |
+|---|---|---|
+| %80'den %88'e yanıt 50'den 83 ms'ye | Hesap, benzetim | Tek sunucu, tek sıra, rastgele geliş, düz yük |
+| %50'den %90'a yanıt 5, bekleme 9 kat | Hesap, benzetim | Aynı |
+| Doluluk, meşgul geçen sürenin payıdır; geliş ve iş sabitse bekleme sıfırdır | [Harchol-Balter 2024](https://www.cs.cmu.edu/~harchol/Probability/book.html), s. 241 ve 516 | Doluluk %100'ün altında |
+| Formül rastgele gelişte kesin, başka gelişte yaklaşık | [Whitt ve You 2019](https://doi.org/10.1016/j.orl.2019.01.001), s. 101, denklem 7 | Tek sunucu |
+| 100 ms ortalama sınırına kadar yük %12,5 artabilir | Hesap | k = 10 ms |
+| İşlemci eşit bölüşülürse ortalama yanıt iş dağılımına bağlı değildir | [Scully ve ark. 2020](https://arxiv.org/abs/1907.10792), v3 s. 25 | Rastgele geliş |
+| Tek sıradan dört işlemci: %80'de 17,5, %95'te 55 ms | [Technion 2005](https://serveng.technion.ac.il/files/Lectures/MultiServer.pdf), s. 21 ve 24; hesap | Yük de dört kat |
+| Cevabı bekleyen sabit kullanıcılar daha az bekletir | [Schroeder ve ark. 2006](https://www.usenix.org/conference/nsdi-06/open-versus-closed-cautionary-tale), s. 246 | Aynı doluluk |
+| 99. yüzdelik ortalamanın 4,6 katı | Hesap, benzetim | İşlerin çoğu kısa, azı uzun |
+
+**Değişen ya da düşen iddialar**
+
+| İddia | Ne oldu | Neden |
+|---|---|---|
+| Her istek 10 ms | Ortalama 10 ms | İşler eşitse %80'de yanıt 30 ms çıkar |
+| Bekleme 1/(1 − doluluk) ile büyür | Öyle büyüyen yanıttır | Bekleme, doluluk/(1 − doluluk) ile büyür |
+| Geliş ya da iş düzenliyse %95 rahattır | İkisi birden gerekir | Tek başına biri 103-104 ms verir |
+| Dalgada sıra durmadan uzar | Düştü | Sakin yarıda erir |
+| En yoğun dakikaya bakmak yeter | Kuşkuda istek kaydı kullanılır | On saniyelik dalga dakikalıkta görünmez |
+| Dağılımı bilmek gerekmez | "Yük düzse" koşulu eklendi | Saklı dalgada hesap 83, benzetim 978 ms |
+
+**Ölçümler.** İlk dört satır benzetimdir; makinenin yükü sonuçlarını değiştirmez.
+
+| Deneme | Komut, tekrar, yük | Sonuç |
+|---|---|---|
+| Rastgele geliş ve iş, %80 / %88 / %95 | `dotnet run bekleme.cs`, 4 milyon istek | 50,0 / 83,3 / 198 ms |
+| %95: yalnız iş, yalnız geliş, ikisi düzenli | Aynı koşu | 104 / 103 / 10 ms |
+| %67,5 ile %92,5 arasında dalga, yük %10 fazla | 40 × 3 saat | 978 ms |
+| Aynı dalga, kayıttan | `bekleme.cs -- istek.csv`, 3 × 12 saat | 870-920 ms |
+| Gerçek iş parçacığı, 1 ms'lik iş, %80 ve %90 | 1 × 12 s, %68-99 | 5,35 ve 8,81 ms; hesap 5,33 ve 8,78 |
+
+**Doğrulanamadı:** HTTP, EF Core ve SQL Server yükü denenmedi. 4,6 katı ve %54 sınırı kaynaktan değil, hesap ve benzetimden. Kingman 1961'in yalnız künyesi görüldü; hiçbir iddia ona dayanmıyor.
+
+## DB-18: bulgular
+
+**Fikir:** Yükü dağıtmak için bütün kuyrukları bilmek gerekmez: güncel sayaçla rastgele iki adayın boşunu seçmek yığılmanın çoğunu önler; bilgi bayatladıkça tablonun tamamına bakan kural en kötüye döner.\
+**Geçersiz kılan:** Sunucu aynı anda çok iş yapıyorsa kazanç küçülür; tablo çok seyrek yenilenirse rastgele, tek dağıtıcı gönderdiğini sayıyorsa en boşa gitmek, kayıt sunucunun belleğindeyse yakınlık öne geçer.
+
+Bağımsız denetim 43 bulguya baktı: 29'u ayakta, 13'ü düzeltildi, 1'i düştü.
+
+| Doğrulanan iddia | Kaynak ve yeri | Koşul |
+|---|---|---|
+| Rastgelede en yüklü sunucu 5,5, iki adayda 3; bir milyonda 8,8 ve 4 | Hesap ve benzetim | İstekler sırayla yerleşir, hiçbiri bitmez |
+| İki adayda en yüksek yük çok daha yavaş büyür | [Azar ve ark. 1994](https://doi.org/10.1145/195058.195412), Teorem 1 | Güncel sayaç, yüksek olasılık |
+| %90 dolulukta 100 yerine 26 ms; üçüncü aday 20 ms | [Mitzenmacher 2001](https://doi.org/10.1109/71.963420), formül; hesap | Çok sunucu, birer iş, ortalama 10 ms |
+| Tablo eskidikçe önde giden kural iki kez değişir | [Mitzenmacher 2000](https://doi.org/10.1109/71.824633), s. 11, Şekil 2; benzetim | 100 sunucu, %90; gönderilen tabloya eklenmiyor |
+| YARP varsayılanı `PowerOfTwoChoices`; her kopya kendi gönderdiğini sayar | [Belge](https://learn.microsoft.com/aspnet/core/fundamentals/servers/yarp/load-balancing), [2.3.0 kodu](https://github.com/dotnet/yarp/tree/v2.3.0) | `LeastRequests` eşitlikte ilk sunucuda kalır |
+| `hash … consistent` az anahtar taşır | [nginx](https://nginx.org/en/docs/http/ngx_http_upstream_module.html) | Sunucu eklenince |
+| İsabet %99'dan %95'e inerse doluluk %84'ten %100'e çıkar | Hesap | 10 ve 60 ms, saniyede 80 istek |
+
+**Değişen ya da düşen iddialar**
+
+| İddia | Ne oldu | Neden |
+|---|---|---|
+| "Tam bilgi gerekmez" | Koşula bağlandı | Güncel tam bilgi 26 ms'yi 11'e indirir |
+| Olasılık katlanarak düşer | Düzeltildi | Her basamağın payı en çok öncekinin karesidir |
+| Bilgi bayatsa rastgele daha iyi | Yalnız çok bayatta | Önce en boşa giden bozulur, iki aday uzun süre önde kalır |
+| Çok kopyada en boşa gitme | Düzeltildi | Eşitliği rastgele bozan sürüm iki adayı geçiyor |
+| Eşik, rastgelenin yanıtının 3,5-4,2 katıdır | Yazıya girmedi | On altı işli sunucuda 1,9 |
+
+**Ölçümler.** Süre ölçümü yok; tohumu sabit benzetim. Aksi yazmıyorsa 100 sunucu, %90 doluluk, 10 ms iş.
+
+| Deneme | Komut, tekrar, yük | Sonuç (rastgele, iki aday, en boşu; ms) |
+|---|---|---|
+| Güncel sayaç | `hesap.py`, 5 × 600.000 istek | 99, 26, 11 |
+| 50 ms'de bir yenileme | Aynı | 99, 40, 119 |
+| İki adayın rastgeleye yenildiği aralık | Aynı | 359 ms; %80 dolulukta 184 |
+| Gönderdiğini ekleyen tek vekil, 1 s yenileme | `karsi.cs`, 3 × en az 400.000 | 99, 49, 44 |
+| On kopya | `hesap.py`, 5 koşu | İki aday 42; `LeastRequests` 87, eşitlik rastgele bozulunca 36 |
+| Tek dağıtıcı, eşit iş | `hesap.py`, 5 koşu | Sırayla 10,1; iki aday 17,8 |
+| On altı işli sunucu, 5 ms yenileme | `yuk.cs`, 1 milyon istek, tek koşu | 13,7; 10,6; 132 |
+
+**Doğrulanamadı:** YARP ve nginx çalıştırılmadı, kurallar koddan ve belgeden benzetildi. Kendi gönderdiğini ekleme yalnız tek dağıtıcıyla denendi. 2000 makalesinin şekli sayfa görüntüsünden okundu.
+
+## DB-19: bulgular
+
+**Fikir:** Zaman aşımına uğrayan istemciler yeniden deniyorsa kısa bir dalganın bıraktığı kuyruk kendini besler; yük kapasitenin altına indiğinde bile servis faydalı iş çıkaramaz.\
+**Geçersiz kılan:** Yeni istek × en çok deneme kapasitenin altındaysa, kuyruk kapasite × zaman aşımının altında ucuz retle kesiliyorsa ya da birer istek bekleten çağıranların sayısı bu çarpımın altındaysa döngü kurulmaz.
+
+Bağımsız denetim 28 bulguya baktı: 16'sı ayakta, 9'u düzeltildi, 3'ü düştü.
+
+| Doğrulanan iddia | Kaynak ve yeri | Koşul |
+|---|---|---|
+| Bir saat sonra faydalı iş 0, kuyruk 9,4 milyon, bekleme 157 dakika | Hesap ve benzetim | Sınırsız kuyruk, 1 s, üç yeniden deneme |
+| Tetik geçer, döngü sürer; asıl neden döngüdür | [Bronson ve ark. 2021](https://doi.org/10.1145/3458336.3465286), §1 ve "Trigger vs. Root Cause" | Tanım |
+| Boş önbellek de döngü kurar | Aynı yazı, §2.2 | Uygulama cevap gelmeden vazgeçiyor |
+| İşlemci 10 s kısılınca faydalı iş 600'e indi, dönmedi; 9 s'de döndü | [Huang ve ark. 2022](https://www.usenix.org/conference/osdi22/presentation/huang-lexiang), §5.2 | MongoDB, 6.200 istek/s; 500 s izlendi |
+| 22 olayın yarısından fazlasını yeniden deneme sürdürdü | Aynı yazı, §2 | Seçilmiş raporlar, genel oran değil |
+| %10 bütçe çarpanı 1,1'de tutar | [SRE, 21. bölüm](https://sre.google/sre-book/handling-overload/), "Deciding to Retry" | İstemci başına |
+| Standart işleyici üç kez yeniden dener, deneme başına 10 s | [Microsoft 2026](https://learn.microsoft.com/en-us/dotnet/core/resilience/http-resilience) | Denenmedi |
+| Sınırlayıcı her kopyada ayrı sayar | [Microsoft 2026](https://learn.microsoft.com/en-us/aspnet/core/performance/rate-limit) | ASP.NET Core |
+
+**Değişen ya da düşen iddialar**
+
+| İddia | Ne oldu | Neden |
+|---|---|---|
+| Toparlanma için talep 250'nin altına inmeli | Gerekli, pratikte yetersiz | 240'ta birikim on saatten uzun sürede erir |
+| Kuyruğu sınırlamak yeter | Sınır, kapasite × zaman aşımının altında olmalı | 2.000 sınırında faydalı iş 0 |
+| 500 sınırı güvenlidir | En kötü kapasiteye bağlandı | Kapasite 400'e inince faydalı iş 3'ün altında |
+| Bütçe döngüyü keser | Koşullu | Birikimi silmez, 27 dakika sürer; 950 istekte yetmez |
+| Bırakılan işi atlamak sınırsız kuyruğu kurtarır | Düştü | Süresi dolmak üzere olan işe başlanıp geç bitiriliyor |
+| Yalnız benzetim yeter | Düştü | Port açmadan gerçek zamanlı deneme yapıldı |
+
+**Ölçümler.** Kapasite 1.000, dalga 1.500, olağan 800 istek/s. Benzetim makinenin yükünden etkilenmez.
+
+| Deneme | Komut, tekrar, yük | Sonuç |
+|---|---|---|
+| Gerçek zaman, sınırsız kuyruk | `gercek.cs`, 1 × 20 s, 5 s dalga; işlemci %60-100 | Faydalı iş 4. saniyede 0, 15 saniyede dönmedi; saniyede 1.000 iş bitti |
+| Aynısı, sınır 500 | Aynı | Dalgada yaklaşık 1.000/s, sonra 800 |
+| Dalgasız denetim | Aynı | 20 saniye 800/s |
+| Yeniden deneme yok; %10 bütçe | `toparlan.cs`, benzetim | 746 s ve 1.616 s'de toparlandı |
+| Sınır 500; 2.000 | Aynı | Dalgada 1.000/s, hemen döndü; dönmedi |
+| Ret bedeli işin %10'u; %40'ı | Benzetim | Döndü; dönmedi |
+| Birer istek bekleten 900; 1.100 çağıran | `kapali.py`, benzetim | Döndü; 0/s |
+
+**Doğrulanamadı:** gerçek HTTP sunucusu, kopan bağlantı, standart işleyici ve devre kesici denenmedi. SRE kitabının 2016 yılı sayfadan doğrulanmadı; sayfadaki telif 2017.
+
+## DB-20: bulgular
+
+**Fikir:** Kuyruk kapasite yaratmaz; işi tüketicinin sonraki boş zamanına taşır, bu yüzden geçici dalgayı yutar, kalıcı fazlalığı beklemeye ve sonunda redde çevirir.\
+**Geçersiz kılan:** Fazlalık bitiyor, en yüksek birikim kuyruğa ve süre sınırına sığıyor ve sonunda eriyorsa kuyruk, gerekirse çok büyüğü, doğru araçtır ve kuyruksuz sistemden çok iş bitirtir.
+
+Bağımsız denetim 34 bulguya baktı: 21'i ayakta, 12'si düzeltildi, 1'i düştü.
+
+| Doğrulanan iddia | Kaynak ve yeri | Koşul |
+|---|---|---|
+| 10.000 saniyede dolar, son giren 1.000 saniye bekler, sonra saniyede 100 ret | Hesap | Boş başlangıç, sabit hızlar, yeniden gönderme yok |
+| İki kat yer dolmayı ve beklemeyi ikiye katlar, ret aynı kalır | Hesap, deneme | Aynı |
+| Beş dakikalık dalga 150.000 biriktirir, 12,5 dakikada erir | Hesap | 1.500, sonra 800; çıkış 1.000 |
+| Eriyen kuyruk ile erimeyen ayrıdır; ikincisi yalnız gecikme ekler | [Nichols ve Jacobson 2012](https://doi.org/10.1145/2208917.2209336), s. 2 ve 4 | Ağ; fazlalığın nedeni orada başka |
+| Sürekli dolu tamponda dalgaya yer kalmaz | [Gettys ve Nichols 2011](https://doi.org/10.1145/2063166.2071893), s. 3 | Ağ |
+| Sipariş işlemede sıra birikse de kabul yeğlenir | [Yanacek](https://builder.aws.com/content/3EuRcgkTP1MI0c7zM8W6HL3WIqA/avoiding-insurmountable-queue-backlogs) | Amazon'un kendi anlatımı |
+| Sınırda varsayılan en eskiyi atmaktır | [RabbitMQ 4.4](https://www.rabbitmq.com/docs/maxlength) | Sınır ayarlıysa; ret yalnız yayıncı onayıyla bildirilir |
+| Sınırda yeni gelen hata alır | [Service Bus](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-quotas) | 24 Aralık 2026'daki belge |
+| Varsayılan `Wait`; `DropOldest`'ta `TryWrite` `false` dönmez | [.NET Channels](https://learn.microsoft.com/en-us/dotnet/core/extensions/channels), deneme | `itemDropped` verilirse atılan görülür |
+
+**Değişen ya da düşen iddialar**
+
+| İddia | Ne oldu | Neden |
+|---|---|---|
+| O anda gelen mesajın beklemesi | "İçeri girebilen son bildirim" oldu | Dolu kuyruğa gelen reddedilir |
+| Fazlalık gecikmeye ve belleğe çevrilir | Ret eklendi | Dolunca fazlalık kapıda kalır |
+| Ortalama giriş çıkışın altındaysa kuyruk doğrudur | Üç soruya çevrildi | Gündüz-gece akışında yer, 30 saniyelik kodda süre yetmiyor |
+| Önce en yeniyi işlemek | Ürün başına son değeri tutmak oldu | Eski fiyatı göndermenin anlamı yok |
+| Kuyruk iş hacmi eklemez | Koşula bağlandı | Dalgada 1.020.000 yerine 1.170.000 iş biter |
+| Duruşta birikim / çıkış yeter | Düzeltildi | Duruşun başında gelen 600 saniye bekler |
+
+**Ölçümler.** `dotnet run kuyruk.cs -- 1100 1000 1000000 60`; bellek içi `Channel`, binde bir ölçek, 24 saniyelik iki koşu, işlemci yükü %100'den %68'e. Hızları saat ayarladı; sonuç çıkış hızına kanıt değildir.
+
+| Deneme | Komut, tekrar, yük | Sonuç |
+|---|---|---|
+| 1.000 yer, yeniyi reddet | Yukarıdaki | 10,0 s'de doldu, ortanca bekleme 1,00 s |
+| 2.000 yer, yeniyi reddet | Aynı | 20,0 s ve 2,00 s |
+| 1.000 yer, en eskiyi at | Aynı | 0,91 s; yaklaşık 1.400 mesaj atıldı, `false` hiç dönmedi |
+| 2 s 1.500, sonra 800 | Aynı; 2.000 yer | Taşmadı, en uzun bekleme yaklaşık 1 s |
+
+**Doğrulanamadı:** RabbitMQ ve Service Bus çalıştırılmadı. Uzayan kalıcı bir kuyruğun tüketiciyi yavaşlatıp yavaşlatmadığı ölçülmedi. İki ağ makalesi ders kopyalarından okundu, sayfa numaraları kopyanındır.
+
+## DB-21: bulgular
+
+**Fikir:** Yazma başına sabit bedel büyükse birlikte yazmak iş hacmini artırır; kaydın süresini, dolma beklemesi ile silinen kuyruğun farkı belirler, bu yüzden yazıcı boşalınca birikeni hemen almak iki yükte de çalışır.\
+**Geçersiz kılan:** Kayıt başına bedel sabit bedelden büyükse, bozuk kayıt bütün yığını düşürüyorsa ya da iş geri alınamıyorsa kural olduğu gibi uygulanmaz.
+
+Bağımsız denetim 26 bulguya baktı: 15'i ayakta, 10'u düzeltildi, 1'i düştü.
+
+| Doğrulanan iddia | Kaynak ve yeri | Koşul |
+|---|---|---|
+| 196'dan 6.667 kayıt/s'ye, 34 kat | Hesap | Tek yazıcı, 5 + 0,1n ms |
+| Bir saat sonra büyük depoda 32 dk yerine 180 ms, küçükte 5,4 ms yerine 2,5 s | Hesap | Boş başlangıç, rastgele geliş |
+| Yüzü beklemek ancak 194/s'de, %99 dolulukta eşitlenir | Hesap | Aynı |
+| Birikeni almak 5,4, 7,5 ve 15 ms | Benzetim | 20, 300, 5.000/s; sınır 100 |
+| %1 bozukta tavan yüzlük yığında 296, onlukta 920/s dolayı | Hesap | Düşen yığın tek tek yinelenir |
+| Günlük, commit'te diske yazılır | [Microsoft 2025a](https://learn.microsoft.com/en-us/sql/relational-databases/sql-server-transaction-log-architecture-and-management-guide) | Gecikmeli dayanıklılık kapalı |
+| Transaction yoksa her deyim ayrı commit eder | [Microsoft 2025b](https://learn.microsoft.com/en-us/sql/t-sql/statements/set-implicit-transactions-transact-sql) | |
+| Tek `SaveChanges` tek transaction'dır, deyimler toplanır | [Using Transactions](https://learn.microsoft.com/en-us/ef/core/saving/transactions), [Efficient Updating](https://learn.microsoft.com/en-us/ef/core/performance/efficient-updating) | Belgeden, çalıştırılmadı |
+| Birden çok commit tek günlük yazmasını paylaşabilir | [DeWitt ve ark. 1984](https://www2.eecs.berkeley.edu/Pubs/TechRpts/1984/ERL-m-84-5.pdf), bölüm 5.2 | Yazarların kaba hesabı, ölçüm değil |
+
+**Değişen ya da düşen iddialar**
+
+| İddia | Ne oldu | Neden |
+|---|---|---|
+| Tek kuyrukta gündüz ve gece | İki ayrı depo oldu | Gündüzün birikimi geceye taşardı |
+| Yük yüksekken bekleme kısalır | Koşula bağlandı | %97 dolulukta bile yüzü beklemek uzatıyor |
+| 9.857 ve 468.217 kayıt/s | Çıktı | Yerine bu makinenin ölçümü geldi |
+| Birikeni almak hep çalışır | Koşula bağlandı | Değişken bedel baskınsa süreyi uzatabilir |
+| Sınırı 50 dolayında tut | Düştü | 5.000/s'de pay kalmaz; sınır yükten hesaplanır |
+| Lampson 1983'ün yığın öğüdü | Yazıya girmedi | Hiçbir kararı taşımıyordu |
+
+**Ölçümler.** Dosya ve SQL Server denemeleri diske aynı yolla zorlamaz, süreleri karşılaştırılmaz.
+
+| Deneme | Komut, tekrar, yük | Sonuç |
+|---|---|---|
+| 200 baytlık kayıt, yığın başına diske zorlama | `kos.ps1`, 7 × 1,5 s, %23-27 | 1.140 ve 111.110 kayıt/s, 97 kat; ilk koşuda 92 |
+| Yüz `INSERT`, tek bağlantı | `kos.ps1`, 7 × 1,5 s, %21-32 | Tek komut 1,5; tek transaction 2,2; ikisi 11 kat (ilk koşuda 13). Günlük yazması 100, 1, 1 |
+| Gerçek kuyruk, 3.000/s | `karsi.cs`, 3 × 3 s, %71 | Birikeni almak 1,4-1,5, yüzü beklemek 18-21 ms; tek tek yetişemedi |
+| Gerçek kuyruk, 100/s | Aynı | Tek tek 1,0-1,7, yüzü beklemek 454-559 ms; birikeni almak 1,2, 1,6 ve 7,7 ms |
+
+**Doğrulanamadı:** 5 ve 0,1 ms kurgudur. EF Core ve kilidin yığın boyunca tutulması denenmedi. DeWitt'in SIGMOD baskısı açılmadı, rapor sürümü okundu. SQL Server'ın commit'leri grupladığı resmî belgede bu adla bulunmadı. "Uyarlamalı yığın" betimleyici addır, birincil kaynağı aranmadı.
+
 ## Borçlar
 
 | Yazı | Borç |
@@ -960,3 +1191,8 @@ Bağımsız denetim 31 bulguya baktı: 20'si ayakta, 9'u düzeltildi, 2'si düş
 | DB-14 | Birden çok sunucu ve gerçek ağla deneme yok; haber sayısının sabit tutulduğu karşı deneme sakin makinede yeniden koşulacak |
 | DB-15 | On ayrı makineyle ve ortak veritabanından okuyan işçilerle deneme yok; kuyruk sırası denemesi sakin makinede yinelenmedi |
 | DB-16 | ASP.NET Core ve gerçek ağla, sırayı SqlClient'ın kendi havuzunda tutan deneme yapılmadı |
+| DB-17 | Doluluk ile yanıt süresi ilişkisi HTTP, EF Core ve SQL Server yükünde denenmedi |
+| DB-18 | YARP çalıştırılmadı; LeastRequests'in birkaç kopyada listenin başına yığılması gerçek vekille denenecek |
+| DB-19 | Gerçek HTTP sunucusu, kopan bağlantı ve standart dayanıklılık işleyicisinin devre kesicisi aynı dalgayla denenecek |
+| DB-20 | Uzayan kalıcı bir mesaj kuyruğunun tüketiciyi yavaşlatıp yavaşlatmadığı ölçülecek |
+| DB-21 | EF Core'un SaveChanges davranışı ile kilidin yığın boyunca tutulması çalıştırılarak sınanmadı |
