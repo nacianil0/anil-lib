@@ -1348,6 +1348,7 @@
 
 ## src/
 
+- `middleware.test.ts` — Oturumsuz /api/ isteği 401 JSON, sayfa isteği girişe yönlenir (~500 tok)
 
 ## src/app/
 
@@ -1477,6 +1478,7 @@
 - `stored-place.test.ts` — Yer bulma kuralının testleri (~900 tok)
 ## src/lib/reader/
 
+- `use-chapter-href.ts` — Serinin öteki bölümlerinin adresi: okur bulunduğu görünümde kalır, tercihi ne olursa olsun (~200 tok)
 - `reading-view.ts` — Özet / Tam metin görünümünün kuralı: adres > kayıt > tercih sırası, `withView`, boyanmadan önce koşan betik (~900 tok)
 - `use-reading-view.ts` — Okuyucudaki görünüm durumu; geçiş, tarayıcı geçmişi ve Geri/İleri (~1400 tok)
 - `use-ozet-completion.ts` — Özet ne zaman tamamlanır: sonu görülmüş ve okuma süresinin %40'ı kadar açık kalmış olmalı (~700 tok)
@@ -1557,6 +1559,7 @@
 
 ## tools/series/ozet-akisi/
 
+- `denetim.py` — Bağımsız denetimin kararını (denetçi, yalnız özeti gören okur) model, açık bulgu sayısı ve metnin karmasıyla kaydeder; al.py bunsuz almaz (~1500 tok)
 - `README.md` — Özet akışı: yazım, sınama ve depoya alma betikleri; bir grubun komut sırası (~600 tok)
 
 ## .claude/skills/seri-devam/
@@ -1599,3 +1602,11 @@
 
 - `page.tsx` — /darbogaz seri sayfası; hesapla açılır (owner, user, reader). (~500 tok)
 - `[slug]/page.tsx` — Darboğaz bölüm sayfası; ortak okuyucu ve iki görünüm. (~700 tok)
+
+## src/app/api/
+
+- `other-account.test.ts` — Başka hesabın sekmesinden gelen eşitleme ve sıfırlama isteği 401 alır, veritabanına gidilmez (~700 tok)
+
+## content/series-darbogaz/articles/zaman-ve-olcum/
+
+- `gunde-on-milyon-kayit-kac-sunucu-ister.md` — Darboğaz 4: kâğıtta kapasite hesabı (cevabı ARASTIRMA.md'de) (~6500 tok)

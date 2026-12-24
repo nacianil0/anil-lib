@@ -48,6 +48,18 @@
 
 ## Key Learnings
 
+- **[2026-12-24]** kapi.sh denetimleri yan yana koşar ve sonuçları sırayla yazar; tarayıcı testleriyle aynı anda koşulmaz.
+- **[2026-12-24]** Bölüm sonundaki düğmeye Playwright ile basmak sayfayı sona kaydırır, bölüm kendiliğinden tamamlanır ve tıklama 'Geri al'a denk gelir. Tamamlama sınamasında sona kadar oku, düğmeye basma.
+- **[2026-12-24]** Playwright: page.unroute(işlev) yalnız aynı işlev nesnesini kaldırır; işleyicinin içinde unroute edip abort etmek 'Route is already handled' verir. Bir kez kesilecek yanıt için bayrak kullan.
+- **[2026-12-24]** Sayfanın öğe görüntüsünü (locator screenshot) incelerken eksik olan da kusurdur: liste numaralarının görünmediği, ancak metin 'adım 6' dediğinde fark edildi. Sıfırlama stilinden gelen kayıplar (list-style, başlık boyu) hesaplanan stille sınanır.
+- **[2026-12-24]** al.py yazıyı ancak `yazim/<seri>-<NNN>-denetim.json` içindeki geçerli onayla alır (denetim.py yazar: karar, açık bulgu sayısı, model, metnin karması) ve son alımdan sonra depoda düzeltilmiş yazıyı ezmez.
+- **[2026-12-24]** Next yönlendiricisi kendi işaretini (`__NA`) taşıyan replaceState çağrısını kendi çağrısı sayar, yeni adresi not etmez ve sonra eskisini geri koyar; adresi değiştirirken state'ten `__NA` çıkarılır (`leaveSpotBehind`).
+- **[2026-12-24]** Sütun düzeninde scrollWidth ve clientWidth tam sayıya yuvarlanır, columnGap kesirlidir (54,64): sayfa sayısı yuvarlama payıyla hesaplanır. Pay sütun boşluğundan küçük olmalı; 0,1 sayfa, sağ sütunun sonundaki kelimeyi yanlış sayfaya atıyordu.
+- **[2026-12-24]** Eşitleme ve sıfırlama isteği sekmenin hesabını `x-reader-workspace` başlığıyla söyler; sunucu çerezdeki hesapla uyuşmayanı 401 ile geri çevirir. Gövdeye konmadı: sıfırlama şeması .strict() olduğu için eski sunucu fazla alanı reddederdi.
+- **[2026-12-24]** /api/ altındaki istek oturumsuzken 401 JSON alır, giriş sayfasına yönlenmez (middleware `refuse`); yönlendirme istemcide bağlantı hatası gibi görünüyordu.
+- **[2026-12-24]** Oturum isteyen sayfa girişe `sameOpening(yol, searchParams)` ile döner: gorunum, place ve highlight korunur, başka parametre taşınmaz.
+- **[2026-12-24]** Serinin öteki bölümlerine giden bağlantı `useChapterHref` ile kurulur: okurun tercihi Özet iken bir bağlantı onu tam metne getirdiyse oradan devam edince tam metinde kalır (?gorunum=tam). Arşiv düz adres kullanır.
+- **[2026-12-24]** Bölüm durumunu sayan her yer (seri sayfası, ana sayfa, okuyucunun listesi ve ölçeri) src/lib/reader/series-view.ts `chapterStatusIn` ile sorar: bazı yazılarının özeti olan seride iki metinden birinde biten bölüm bitmiştir, her yazısının özeti olan seride iki ilerleme ayrıdır.
 - **[2026-12-24]** Bildirim çubuğunun düğmesi bir panel açıyorsa çubuk kapanırken odağı metne geri almamalı; ReaderNoticeBar odağı yalnız gerçekten boşta kaldıysa (document.body) taşır.
 - **[2026-12-24]** Telefonda ayar paneli alt kenardan açılır: altına satır eklenirse bütün denetimler yukarı kayar ve ikinci dokunuş başka denetime gider. Sonradan beliren denetim panelin başlığına konur (ToolbarPanel `action`).
 - **[2026-12-24]** Özet paragrafını tam metindeki bölümüyle sözcük ve sayı örtüşmesinden eşlemek ölçüldü (123 yazı, 793 paragraf; anahtar: yalnız tek bölümde geçen sayılar): belirgin eşleşmelerde %93 doğru, ama okur ekrandaki komşu paragrafı merak ettiyse aynı bölüm yalnız %30. Bu yüzden okuyucu bölüm tahmin etmez; başta olduğunu söyler ve İçindekiler'i açar. Kesin bağ istenirse yazım sırasında paragraf başına bölüm kimliği yazılmalı.
@@ -1243,6 +1255,8 @@ ode_modules`, sonra kopyayi sil.
 
 ## Decision Log
 
+- **[2026-12-24]** Geri ve İleri yalnız o kaydın görünümünü gösterir; Özet tercihi ancak okur o görünümde okumayı sürdürünce ya da oradan başka bölüme geçince değişir.
+- **[2026-12-24]** Bazı yazılarının özeti olan seride sayım iki metin üzerinden birlikte yapılır; okur seriyi bitirmişken başka seride Özet'i seçti diye bitmemiş görünmez.
 - **[2026-12-24]** Özeti yarıda bırakıp tam metne ilk kez geçen okur: otomatik taşıma ya da bölüm tahmini yok; 'Tam metnin başındasın; aradığın bölümü seçebilirsin.' ve İçindekiler düğmesi. Özeti bitiren ya da hiç kaydırmayan okura bir şey söylenmez.
 - **[2026-12-24]** Hesapsız okunanlar hesaba geçmez; bunu hesap açma ekranı önceden, pano bir kez sonradan söyler. Taşıma kullanıcı kararı bekliyor (öneri).
 - **[2026-12-24]** Çıkış yalnız Hesabım'da ve adıyla durur ('Çıkış yap'), ana sayfaya döner ve bir kez söyler. Başlıktaki adsız çıkış ikonu kalktı.

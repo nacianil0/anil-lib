@@ -17877,6 +17877,367 @@
       "related_bugs": [],
       "occurrences": 1,
       "last_seen": "2026-12-24T02:37:22.000Z"
+    },
+    {
+      "id": "bug-1080",
+      "timestamp": "2026-12-24T07:05:04.000Z",
+      "error_message": "İki sütunlu düzende sayfa sayısı bir fazla; son sayfadan geri dönülemiyor (1366×768)",
+      "file": "src/lib/reader-layout/pagination.ts",
+      "root_cause": "Tarayıcı scrollWidth ve clientWidth'i tam sayıya yuvarlıyor, sütun boşluğu kesirli; oran 2,0003 çıkınca Math.ceil hayalet sayfa sayıyordu",
+      "fix": "Sayfa hesabına 0,02 sayfalık yuvarlama payı",
+      "tags": [
+        "okuyucu",
+        "sayfa",
+        "yuvarlama"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-12-24T07:05:04.000Z"
+    },
+    {
+      "id": "bug-1081",
+      "timestamp": "2026-12-24T07:05:04.000Z",
+      "error_message": "Telefonda açık panelden Tab ile çıkılıyor, arkadaki metin kayıyor",
+      "file": "src/components/reader/toolbar-panel.tsx",
+      "root_cause": "Odak tuzağı tabindex=-1 radyoları ve gizli bağlantıları da sayıyordu",
+      "fix": "Yalnız Tab ile ulaşılan ve görünen ögeler sayılıyor",
+      "tags": [
+        "erişilebilirlik",
+        "odak"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-12-24T07:05:04.000Z"
+    },
+    {
+      "id": "bug-1082",
+      "timestamp": "2026-12-24T07:05:04.000Z",
+      "error_message": "?place= ile açılan bölüm, hesabın kaydı sonradan gelince yer imine gitmiyor; ilk kaydırma hesabın yerini eziyor",
+      "file": "src/components/reader/reader-shell.tsx",
+      "root_cause": "Yer imi yalnız ilk açılışta, hesap yanıtı gelmeden aranıyordu",
+      "fix": "Okur kaydırmadıysa yanıt gelince yer imine, yoksa hesabın yerine gidiliyor",
+      "tags": [
+        "okuyucu",
+        "yer imi",
+        "eşitleme"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-12-24T07:05:04.000Z"
+    },
+    {
+      "id": "bug-1083",
+      "timestamp": "2026-12-24T07:05:04.000Z",
+      "error_message": "Yenileme okuru okuduğu yerden bağlantının ilk hedefine geri atıyor (?place=, ?highlight=)",
+      "file": "src/components/reader/reader-shell.tsx",
+      "root_cause": "Hedef parametresi adreste kalıyordu",
+      "fix": "Serilerde hedefe varınca parametre adresten sessizce kalkıyor",
+      "tags": [
+        "okuyucu",
+        "adres"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-12-24T07:05:04.000Z"
+    },
+    {
+      "id": "bug-1084",
+      "timestamp": "2026-12-24T07:05:04.000Z",
+      "error_message": "Geri düğmesiyle geçilen görünüm okurun Özet tercihini siliyor",
+      "file": "src/lib/reader/use-reading-view.ts",
+      "root_cause": "popstate görünümü tercih olarak da yazılıyordu",
+      "fix": "Tercih ancak okur o görünümde okumayı sürdürünce ya da oradan başka bölüme geçince yazılıyor",
+      "tags": [
+        "okuyucu",
+        "tercih",
+        "geçmiş"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-12-24T07:05:04.000Z"
+    },
+    {
+      "id": "bug-1085",
+      "timestamp": "2026-12-24T07:05:04.000Z",
+      "error_message": "Telefonda tam metinde seçim yapıp Özet'e geçince 'İşaretle' düğmesi kalıyor",
+      "file": "src/components/reader/reader-shell.tsx",
+      "root_cause": "Düğme görünüme bakmıyordu",
+      "fix": "Yalnız tam metinde çiziliyor, görünüm değişince seçim bırakılıyor",
+      "tags": [
+        "okuyucu",
+        "işaret"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-12-24T07:05:04.000Z"
+    },
+    {
+      "id": "bug-1086",
+      "timestamp": "2026-12-24T07:05:04.000Z",
+      "error_message": "Açık kalan sekme, aynı tarayıcıda girilen öteki hesapla eşitleniyor; iki hesabın kaydı karışıyor",
+      "file": "src/lib/reader-data/sync-client.ts",
+      "root_cause": "İstek hangi hesabın kaydını taşıdığını söylemiyordu, sunucu yalnız çereze bakıyordu (başlangıçtan beri)",
+      "fix": "x-reader-workspace başlığı; uyuşmayan istek 401, hiçbir kayıt okunmaz ve yazılmaz",
+      "tags": [
+        "eşitleme",
+        "hesap",
+        "gizlilik"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-12-24T07:05:04.000Z"
+    },
+    {
+      "id": "bug-1087",
+      "timestamp": "2026-12-24T07:05:04.000Z",
+      "error_message": "Oturumu düşen okur 'Oturumun kapanmış' yerine 'kaydedilemedi, yeniden dene' görüyor",
+      "file": "src/middleware.ts",
+      "root_cause": "Middleware API isteğini 401 yerine giriş sayfasına yönlendiriyordu",
+      "fix": "/api/ yollarında 401 JSON (no-store)",
+      "tags": [
+        "oturum",
+        "api"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-12-24T07:05:04.000Z"
+    },
+    {
+      "id": "bug-1088",
+      "timestamp": "2026-12-24T07:05:04.000Z",
+      "error_message": "Yanıtı yolda kaybolan form 'yeniden dene' diyor, yeniden deneme yanlış hata veriyor",
+      "file": "src/components/account/use-account-form.ts",
+      "root_cause": "Her bağlantı hatası 'ulaşmadı' sayılıyordu",
+      "fix": "İşlemin tamamlanmış olabileceği ve o forma özgü ilk adım söyleniyor",
+      "tags": [
+        "hesap",
+        "form"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-12-24T07:05:04.000Z"
+    },
+    {
+      "id": "bug-1089",
+      "timestamp": "2026-12-24T07:05:04.000Z",
+      "error_message": "Başka sekmede silinen okuma kaydı açık sekmeden geri yazılıyor; saklama kapalıyken de yazılıyor",
+      "file": "src/lib/reader-data/use-reader-data.tsx",
+      "root_cause": "storage olayında silme (newValue null) ve tercih değişikliği atlanıyordu",
+      "fix": "Bellekteki kayıt bırakılıyor, bekleyen yazma iptal ediliyor, tercih canlı izleniyor",
+      "tags": [
+        "gizlilik",
+        "storage"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-12-24T07:05:04.000Z"
+    },
+    {
+      "id": "bug-1090",
+      "timestamp": "2026-12-24T07:05:04.000Z",
+      "error_message": "'Geri al' ile kaldırılan tamamlandı işareti ilk eşitlemede geri geliyor",
+      "file": "src/lib/reader-data/merge.ts",
+      "root_cause": "keepFinished, okurun bilerek kaldırdığı işareti konum kaydından ayırmıyordu (9eb4d1b ile geldi)",
+      "fix": "Bekleyen yazma kaldırmanın zamanını taşıyor; yalnız daha yeni bir bitirme onu geçiyor",
+      "tags": [
+        "eşitleme",
+        "gerileme"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-12-24T07:05:04.000Z"
+    },
+    {
+      "id": "bug-1091",
+      "timestamp": "2026-12-24T07:05:04.000Z",
+      "error_message": "Sürüm geri alınıp ileri sarılınca eşitlenmiş özetin yeni değişikliği hesaba gitmiyor",
+      "file": "src/lib/reader-data/merge.ts",
+      "root_cause": "unknown_article ile kapanan yazma yalnız changeVersion 0 olan kayıtta yeniden kuyruğa giriyordu",
+      "fix": "O kaydın changeVersion'ı 0'a çekiliyor",
+      "tags": [
+        "eşitleme",
+        "özet"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-12-24T07:05:04.000Z"
+    },
+    {
+      "id": "bug-1092",
+      "timestamp": "2026-12-24T07:05:04.000Z",
+      "error_message": "Gizlilik sayfasındaki 'Geri al' arada başka sekmede okunanı siliyor",
+      "file": "src/app/gizlilik/privacy-controls.tsx",
+      "root_cause": "Bütün yerel anahtarlar silinip eski hâl yazılıyordu",
+      "fix": "Yalnız o adımda değişen anahtar geri konuyor, arada okunanla birleşiyor",
+      "tags": [
+        "gizlilik"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-12-24T07:05:04.000Z"
+    },
+    {
+      "id": "bug-1093",
+      "timestamp": "2026-12-24T07:05:04.000Z",
+      "error_message": "'Son okunanlar' tam metin kaydını Özet seçiliyken özette açıyor",
+      "file": "src/components/dashboard/reader-dashboard.tsx",
+      "root_cause": "Tam metin bağlantısı görünümsüz düz adresti",
+      "fix": "Belli bir kaydı gösteren bağlantı görünümü adlandırıyor (inView)",
+      "tags": [
+        "ana sayfa",
+        "görünüm"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-12-24T07:05:04.000Z"
+    },
+    {
+      "id": "bug-1094",
+      "timestamp": "2026-12-24T07:05:04.000Z",
+      "error_message": "Tam metinle bitirilen Güven Sınırı, başka seride Özet seçilince bitmemiş görünüyor",
+      "file": "src/lib/reader/series-view.ts",
+      "root_cause": "Özeti olan yazılarda özet, ötekilerde tam metin sayılıyordu",
+      "fix": "chapterStatusIn: her yazısının özeti olmayan seride iki metinden biri yeter; okuyucunun listesi ve ölçeri de aynı işlevi kullanıyor",
+      "tags": [
+        "seri",
+        "ilerleme"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-12-24T07:05:04.000Z"
+    },
+    {
+      "id": "bug-1095",
+      "timestamp": "2026-12-24T07:05:04.000Z",
+      "error_message": "İki oturumda okunan özet tamamlanmıyor, %100 okundu ama yarım kalıyor",
+      "file": "src/lib/reader/use-ozet-completion.ts",
+      "root_cause": "Gereken süre her açılışta sıfırdan sayılıyordu",
+      "fix": "Süre, açılıştaki kayıtlı orana göre azalıyor (alt sınır 12 sn); başka cihazdan gelen oran da sayılıyor",
+      "tags": [
+        "özet",
+        "ilerleme"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-12-24T07:05:04.000Z"
+    },
+    {
+      "id": "bug-1096",
+      "timestamp": "2026-12-24T07:05:04.000Z",
+      "error_message": "Bozuk özet dosyası olan yazı seri sayfasında özetli sayılıyor, okur aynı yazıya geri gönderiliyor",
+      "file": "src/lib/content/series-content.ts",
+      "root_cause": "hasOzet dosya adına bakıyordu",
+      "fix": "Özet gerçekten okunabiliyorsa doğru; denetim ortak işlevde ve bir kez",
+      "tags": [
+        "özet",
+        "içerik"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-12-24T07:05:04.000Z"
+    },
+    {
+      "id": "bug-1097",
+      "timestamp": "2026-12-24T07:05:04.000Z",
+      "error_message": "/seri#% adresi sayfayı hata ekranına düşürüyor",
+      "file": "src/components/series/phase-list.tsx",
+      "root_cause": "decodeURIComponent korumasızdı",
+      "fix": "Faz kimlikleri düz ASCII; çözümleme kaldırıldı",
+      "tags": [
+        "adres"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-12-24T07:05:04.000Z"
+    },
+    {
+      "id": "bug-1098",
+      "timestamp": "2026-12-24T07:05:04.000Z",
+      "error_message": "al.py yinelenince depodaki düzeltmeyi eziyor, denetlenmemiş yazıyı 'anlam denetlendi' diye alıyor",
+      "file": "tools/series/ozet-akisi/al.py",
+      "root_cause": "Depodaki dosyaya ve bağımsız denetimin kararına bakmıyordu; karar diske yazılmıyordu",
+      "fix": "Alım karması ve denetim.py kaydı zorunlu; --uzerine-yaz yalnız bilerek",
+      "tags": [
+        "araç",
+        "özet"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-12-24T07:05:04.000Z"
+    },
+    {
+      "id": "bug-1099",
+      "timestamp": "2026-12-24T07:05:04.000Z",
+      "error_message": "Gövdesi başka yazıyı anlatan özet denetimden geçiyor",
+      "file": "tools/series/ozet.cjs",
+      "root_cause": "Kimlik yalnız ön bilgiden denetleniyordu",
+      "fix": "Seyrek sözcük benzerliği: özet en çok kendi yazısına benzemeli",
+      "tags": [
+        "araç",
+        "özet"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-12-24T07:05:04.000Z"
+    },
+    {
+      "id": "bug-1100",
+      "timestamp": "2026-12-24T07:05:04.000Z",
+      "error_message": "entegre-batch iki yazma arasında kesilince aynı komut işi tamamlamıyor",
+      "file": "tools/series/entegre-batch.cjs",
+      "root_cause": "Katalog yol haritasından önce yazılıyordu",
+      "fix": "Önce yol haritası, sonra katalog",
+      "tags": [
+        "araç"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-12-24T07:05:04.000Z"
+    },
+    {
+      "id": "bug-1101",
+      "timestamp": "2026-12-24T07:05:04.000Z",
+      "error_message": "Güven Sınırı sözleşmesindeki kapı sırası yeni yazıda hiç sağlanamıyor; durum kaydı yeni oturuma yetki veriyormuş gibi okunuyor",
+      "file": "docs/seri-guvenlik/SOZLESME.md",
+      "root_cause": "Özet denetimi entegrasyondan önce isteniyordu; DURUM.md'nin girişi iznin hangi oturuma ait olduğunu söylemiyordu",
+      "fix": "Sıra ve --eksik-serbest notu yazıldı; izin 23 Aralık oturumuyla sınırlandı",
+      "tags": [
+        "belge"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-12-24T07:05:04.000Z"
+    },
+    {
+      "id": "bug-1102",
+      "timestamp": "2026-12-24T07:05:04.000Z",
+      "error_message": "Süresi sunucuda biten oturumla açılan ?gorunum=tam, ?place= ve ?highlight= bağlantısı girişten sonra düz adrese dönüyor",
+      "file": "src/app/darbogaz/[slug]/page.tsx",
+      "root_cause": "Dönüş adresi yalnız özet görünümünü taşıyordu",
+      "fix": "sameOpening bölümün okuduğu üç parametreyi korur (üç seride)",
+      "tags": [
+        "oturum",
+        "adres"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-12-24T07:05:04.000Z"
+    },
+    {
+      "id": "bug-1103",
+      "timestamp": "2026-12-24T07:05:04.000Z",
+      "error_message": "Yazılardaki listelerin numaraları ve imleri hiç görünmüyor; metin 'Oranı 6. adımda bulduğun ms ile' diyor, sayfada adım numarası yok",
+      "file": "src/app/globals.css",
+      "root_cause": "Tailwind sıfırlaması list-style'ı kaldırıyor; ::marker renkleri tanımlıydı ama tür hiç geri konmamıştı (başlangıçtan beri)",
+      "fix": "Serilerde ol decimal, ul disc; im rengi solgun metin. Arşiv görünümünü korur",
+      "tags": [
+        "okuyucu",
+        "css",
+        "liste"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-12-24T07:05:04.000Z"
     }
   ]
 }
