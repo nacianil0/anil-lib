@@ -201,3 +201,5 @@ kendiliğinden girer.
   Mülakat Provası") eski sınavdan kalma. Okurun adresi değişmediği için bekletildi.
 - Haritalar 2026-12-23'teki metne göre çıkarıldı. O günden sonra değişen bir iddia (sürüm, tarih, sayfa)
   görürsen kaynağına yeniden bak.
+- `erisim-matrisi.svg` koyu temada: mavi zemindeki tek "—" 3,99:1, eşik 4,5:1. Yazıya sıra gelince `--text-muted` yap;
+  445 şeklin kalan küçük yazıları üç temada eşiğin üstünde (24 Aralık 2026 ölçümü).
