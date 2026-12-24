@@ -24,6 +24,8 @@ const hoisted = vi.hoisted(() => ({
   failNext: false,
   /** Answers every request with this status instead: 401 is a session that has ended. */
   refuseWith: null as number | null,
+  /** Answers well, but says of no write whether it was taken. */
+  settlesNothing: false,
 }));
 
 /** The server's rule: a write counts unless what the account holds is later. */
@@ -62,7 +64,7 @@ vi.mock("./sync-client", () => ({
         : 60 + hoisted.requests.length,
       resetVersion: hoisted.serverResetVersion,
       seriesResets: hoisted.serverSeriesResets,
-      acknowledged: request.operations
+      acknowledged: (hoisted.settlesNothing ? [] : request.operations)
         .filter((operation) => !hoisted.unknownIds.includes(operation.entityId))
         .map((operation) => operation.operationId),
       errors: request.operations
@@ -141,7 +143,26 @@ beforeEach(() => {
   hoisted.release = null;
   hoisted.holdNext = false;
   hoisted.failNext = false;
+  hoisted.settlesNothing = false;
   latest = null;
+});
+
+describe("ReaderDataProvider and an answer that settles nothing", () => {
+  const waiting = () => latest!.data.outbox.length;
+
+  it("keeps the write, and asks again when there is a reason to instead of at once", async () => {
+    hoisted.settlesNothing = true;
+    renderOpen("article-1");
+    await waitFor(() => expect(hoisted.requests.some((r) => r.operations.length > 0)).toBe(true));
+    const asked = hoisted.requests.length;
+    await act(() => new Promise((resolve) => setTimeout(resolve, 200)));
+    expect(hoisted.requests.length).toBeLessThanOrEqual(asked + 1);
+    expect(waiting()).toBeGreaterThan(0);
+
+    hoisted.settlesNothing = false;
+    act(() => void document.dispatchEvent(new Event("visibilitychange")));
+    await waitFor(() => expect(waiting()).toBe(0));
+  });
 });
 
 describe("ReaderDataProvider per-series reset", () => {

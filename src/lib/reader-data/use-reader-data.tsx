@@ -365,14 +365,16 @@ function WorkspaceDataProvider({ children, workspaceId, mode = "account" }: Prov
       // another device may have read on in it, and this later write would replace that place
       // before anyone here had heard of it. The opening itself is dated by what this device
       // knew (`openedRecord`), so it can go.
-      const operations = answeredRef.current
-        ? snapshot.outbox
-        : snapshot.outbox.filter(
-            (operation) =>
-              operation.entityType !== "progress" ||
-              operation.entityId !== openArticleRef.current ||
-              operation.clientUpdatedAt < openedAtRef.current,
-          );
+      const operations = (
+        answeredRef.current
+          ? snapshot.outbox
+          : snapshot.outbox.filter(
+              (operation) =>
+                operation.entityType !== "progress" ||
+                operation.entityId !== openArticleRef.current ||
+                operation.clientUpdatedAt < openedAtRef.current,
+            )
+      ).slice(0, 100);
       const response = await requestReaderSync(
         {
           cursor: snapshot.cursor,
@@ -380,7 +382,7 @@ function WorkspaceDataProvider({ children, workspaceId, mode = "account" }: Prov
           seriesResetVersions: Object.fromEntries(
             snapshot.seriesResets.map((reset) => [reset.seriesId, reset.resetVersion]),
           ),
-          operations: operations.slice(0, 100),
+          operations,
         },
         workspaceId,
       );
@@ -420,7 +422,13 @@ function WorkspaceDataProvider({ children, workspaceId, mode = "account" }: Prov
       persist(merged);
       finishLegacyMigration(workspaceId);
       setSyncStatus(merged.outbox.length > 0 ? "pending" : "idle");
-      if (merged.outbox.length > 0) setTimeout(() => void syncNow(), 0);
+      // What is left goes at once: more than one request's worth, or written meanwhile. An
+      // answer that says nothing of what it was sent would only be asked again, without end;
+      // those writes wait for the next one, or for the reader to come back to the tab.
+      const left = new Set(merged.outbox.map((operation) => operation.operationId));
+      const unheard =
+        operations.length > 0 && operations.every((operation) => left.has(operation.operationId));
+      if (left.size > 0 && !unheard) setTimeout(() => void syncNow(), 0);
     } catch (error) {
       if (!mountedRef.current) return;
       const status = (error as { status?: number }).status;
