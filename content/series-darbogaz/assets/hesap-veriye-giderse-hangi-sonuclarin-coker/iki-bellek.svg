@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 398" role="img" aria-label="Yatay eksen yoldan geçen veri, dikey eksen süre. Bugünkü bellek hep 1 saniye. Yeni bellek 0,1 saniyeden başlayıp düz bir çizgiyle yükseliyor, 18 GB'ta bugünküyle kesişiyor. Binde biri ve 81 toplam 0,1 saniyede, satırların %90'ı 4,6 saniyede.">
+  <text x="12" y="26" font-size="20" text-anchor="start" fill="var(--text-muted)">süre, saniye</text>
+  <polyline points="56.0,276.0 600.0,276.0" fill="none" stroke="var(--border)" stroke-width="1" />
+  <text x="46" y="283" font-size="20" text-anchor="end" fill="var(--text-muted)">1</text>
+  <polyline points="56.0,222.0 600.0,222.0" fill="none" stroke="var(--border)" stroke-width="1" />
+  <text x="46" y="229" font-size="20" text-anchor="end" fill="var(--text-muted)">2</text>
+  <polyline points="56.0,168.0 600.0,168.0" fill="none" stroke="var(--border)" stroke-width="1" />
+  <text x="46" y="175" font-size="20" text-anchor="end" fill="var(--text-muted)">3</text>
+  <polyline points="56.0,114.0 600.0,114.0" fill="none" stroke="var(--border)" stroke-width="1" />
+  <text x="46" y="121" font-size="20" text-anchor="end" fill="var(--text-muted)">4</text>
+  <polyline points="56.0,60.0 600.0,60.0" fill="none" stroke="var(--border)" stroke-width="1" />
+  <text x="46" y="67" font-size="20" text-anchor="end" fill="var(--text-muted)">5</text>
+  <text x="46" y="337" font-size="20" text-anchor="end" fill="var(--text-muted)">0</text>
+  <polyline points="56.0,44.0 56.0,330.0 606.0,330.0" fill="none" stroke="var(--text-muted)" stroke-width="2" />
+  <polyline points="153.9,276.0 153.9,330.0" fill="none" stroke="var(--text-faint)" stroke-width="1.5" stroke-dasharray="5 5" />
+  <polyline points="56.0,276.0 600.0,276.0" fill="none" stroke="var(--cool)" stroke-width="4" />
+  <polyline points="56.0,324.6 600.0,54.6" fill="none" stroke="var(--accent)" stroke-width="4" />
+  <text x="600" y="264" font-size="20" font-weight="bold" text-anchor="end" fill="var(--cool)">bugünkü bellek: 1 s</text>
+  <text x="387.84" y="145.9" font-size="20" font-weight="bold" text-anchor="end" fill="var(--accent)">yeni bellek</text>
+  <circle cx="56.5" cy="324.3" r="9" fill="var(--text)" stroke="var(--bg)" stroke-width="3" />
+  <circle cx="545.6" cy="81.6" r="9" fill="var(--text)" stroke="var(--bg)" stroke-width="3" />
+  <text x="527.6" y="77.6" font-size="20" text-anchor="end" fill="var(--text)">satırların %90'ı: 4,6 s</text>
+  <polyline points="66.0,314.3 84.0,226.0" fill="none" stroke="var(--text-muted)" stroke-width="1.5" />
+  <text x="66" y="188" font-size="20" text-anchor="start" fill="var(--text)">binde biri ve</text>
+  <text x="66" y="214" font-size="20" text-anchor="start" fill="var(--text)">81 toplam: 0,1 s</text>
+  <text x="56" y="357" font-size="20" text-anchor="middle" fill="var(--text-muted)">0</text>
+  <text x="153.92" y="357" font-size="20" text-anchor="middle" fill="var(--text-muted)">18</text>
+  <text x="328" y="357" font-size="20" text-anchor="middle" fill="var(--text-muted)">50</text>
+  <text x="545.6" y="357" font-size="20" text-anchor="middle" fill="var(--text-muted)">90</text>
+  <text x="606" y="386" font-size="20" text-anchor="end" fill="var(--text-muted)">yoldan geçen veri, GB</text>
+</svg>

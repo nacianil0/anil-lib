@@ -479,6 +479,83 @@
       "path": "content/series-darbogaz/articles/disk-ve-mesafe/hat-on-kat-genisledi.md",
       "relatedArticleIds": [],
       "classificationBatch": 8
+    },
+    {
+      "articleId": "article_73ae407e-ea05-4c1d-972c-eafe35d2493e",
+      "title": "Binlerce Çekirdek Tek İşlemciye Nasıl Yenilir?",
+      "slug": "binlerce-cekirdek-tek-islemciye-nasil-yenilir",
+      "category": "yeni-donanim",
+      "level": "intermediate",
+      "readingOrder": 26,
+      "summary": "Binlerce çekirdekli ekran kartı, küçük bir fiyat hesabında tek işlemci çekirdeğinin gerisinde kaldı. Ekipten gelen yeni öneri, istekleri birleştirip karta tek seferde göndermek. Öneri, kaç satırdan sonra işe yarar?",
+      "tags": [
+        "performans",
+        "ekran-karti",
+        "paralellik",
+        "toplu-is"
+      ],
+      "contentHash": "sha256:a06e352fe47cf00c3e60802b7631223cc68b2f4289268d01916e159ff0324f94",
+      "path": "content/series-darbogaz/articles/yeni-donanim/binlerce-cekirdek-tek-islemciye-nasil-yenilir.md",
+      "relatedArticleIds": [],
+      "classificationBatch": 9
+    },
+    {
+      "articleId": "article_32adf69f-a765-4f32-894f-a7a4ff8ea4c3",
+      "title": "Tepe Hızın Onda Birinde Kaldın: Daha Hızlı Çip İşe Yarar mı?",
+      "slug": "tepe-hizin-onda-birinde-kaldin",
+      "category": "yeni-donanim",
+      "level": "intermediate",
+      "readingOrder": 27,
+      "summary": "Program, sunucunun belgesinde yazan hızın onda birinde çalışıyor. Satıcı iki kat hızlı bir işlemci öneriyor. Yeni süreyi, makineyi görmeden kâğıt üzerinde bulabilir misin?",
+      "tags": [
+        "performans",
+        "islemci",
+        "kapasite",
+        "kaba-hesap"
+      ],
+      "contentHash": "sha256:9ecf68ca1d38a59c5de3131d1a9b0f387872d3536b0c9549709af36c443f8abe",
+      "path": "content/series-darbogaz/articles/yeni-donanim/tepe-hizin-onda-birinde-kaldin.md",
+      "relatedArticleIds": [],
+      "classificationBatch": 9
+    },
+    {
+      "articleId": "article_c5173616-53b4-4fb2-a936-dec91f3efc2f",
+      "title": "Sayıyı Toplamak mı, Getirmek mi Daha Çok Enerji Harcar?",
+      "slug": "sayiyi-toplamak-mi-getirmek-mi-daha-cok-enerji-harcar",
+      "category": "yeni-donanim",
+      "level": "intermediate",
+      "readingOrder": 28,
+      "summary": "Barındırma faturasında elektrik ayrı bir satır olmuş. Bellekteki uzun bir diziyi toplarken enerji nereye gidiyor? İki tahmin yap, dökümü gör, sonra bir özel çip teklifinin bedelini çıkarıp çıkarmadığını kendi sayılarınla hesapla.",
+      "tags": [
+        "performans",
+        "enerji",
+        "donanim",
+        "maliyet"
+      ],
+      "contentHash": "sha256:21cad5db75d34ceae9a7b541ee42060e44a65a7a693dece3e7248e27c7bd485e",
+      "path": "content/series-darbogaz/articles/yeni-donanim/sayiyi-toplamak-mi-getirmek-mi-daha-cok-enerji-harcar.md",
+      "relatedArticleIds": [],
+      "classificationBatch": 9
+    },
+    {
+      "articleId": "article_7a3177b1-fb80-448c-90db-cd30b8c337a2",
+      "title": "Hesap Veriye Giderse Hangi Sonuçların Çöker?",
+      "slug": "hesap-veriye-giderse-hangi-sonuclarin-coker",
+      "category": "yeni-donanim",
+      "level": "intermediate",
+      "readingOrder": 29,
+      "summary": "Bir satın alma notu, veritabanı taramasını on kat hızlandıran bir bellek istiyor. Elinde bir tablo, üç hız ve üç sorgu var. İmzadan önce her sorgunun yeni süresini kâğıt üzerinde bulabilir misin?",
+      "tags": [
+        "performans",
+        "bellek",
+        "veritabani",
+        "donanim",
+        "kaba-hesap"
+      ],
+      "contentHash": "sha256:1dd6fc034ce490c79acb3ab24c970d67fc0b10daa8761e1e91a7ce173dc2f830",
+      "path": "content/series-darbogaz/articles/yeni-donanim/hesap-veriye-giderse-hangi-sonuclarin-coker.md",
+      "relatedArticleIds": [],
+      "classificationBatch": 9
     }
   ]
 }

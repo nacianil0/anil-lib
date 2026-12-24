@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 292" role="img" aria-label="Aynı ölçekte dört çubuk. 4 komutluk işte işlemci 650 + 280 = 930, özel devre 650 pJ harcıyor: 1,43 kat. 40 komutluk işte işlemci 650 + 2.800 = 3.450, özel devre 659 pJ harcıyor: 5,24 kat. Getirmek dördünde de aynı.">
+  <text x="20" y="26" font-size="20" font-weight="bold" text-anchor="start" fill="var(--text)">sayı başına 4 komut: 1,43 kat</text>
+  <rect x="20" y="40" width="113" height="32" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2" />
+  <text x="76" y="63" font-size="20" text-anchor="middle" fill="var(--text)">getirmek</text>
+  <rect x="133" y="40" width="48.7" height="32" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="2" />
+  <text x="157" y="63" font-size="20" text-anchor="middle" fill="var(--text)">280</text>
+  <text x="196" y="63" font-size="20" text-anchor="start" fill="var(--text)">işlemci: toplam 930 pJ</text>
+  <rect x="20" y="82" width="113" height="32" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2" />
+  <text x="76" y="105" font-size="20" text-anchor="middle" fill="var(--text)">getirmek</text>
+  <text x="196" y="105" font-size="20" text-anchor="start" fill="var(--text)">özel devre: toplam 650 pJ</text>
+  <text x="20" y="162" font-size="20" font-weight="bold" text-anchor="start" fill="var(--text)">sayı başına 40 komut: 5,24 kat</text>
+  <text x="196" y="192" font-size="20" text-anchor="start" fill="var(--text)">işlemci: toplam 3.450 pJ</text>
+  <rect x="20" y="202" width="113" height="32" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2" />
+  <text x="76" y="225" font-size="20" text-anchor="middle" fill="var(--text)">getirmek</text>
+  <rect x="133" y="202" width="487" height="32" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="2" />
+  <text x="376" y="225" font-size="20" text-anchor="middle" fill="var(--text)">komutlar 2.800</text>
+  <rect x="20" y="244" width="113" height="32" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2" />
+  <text x="76" y="267" font-size="20" text-anchor="middle" fill="var(--text)">getirmek</text>
+  <rect x="133" y="243" width="1.57" height="34" fill="var(--cool)" />
+  <text x="196" y="267" font-size="20" text-anchor="start" fill="var(--text)">özel devre: toplam 659 pJ</text>
+</svg>

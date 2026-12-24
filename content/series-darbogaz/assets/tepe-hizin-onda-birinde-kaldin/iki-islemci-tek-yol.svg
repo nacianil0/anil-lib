@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 414" role="img" aria-label="Yatay eksen bayt başına işlem, dikey eksen saniyede milyar işlem. Eğik kısım iki işlemcide ortak. Düz kısım bugünkü işlemcide 100, yenisinde 200; dirsek 5 ve 10. Program 0,5 işlemde, 10 milyarda, eğik kısmın üstünde.">
+  <text x="12" y="26" font-size="20" text-anchor="start" fill="var(--text-muted)">saniyede milyar işlem</text>
+  <polyline points="66.0,300.0 620.0,300.0" fill="none" stroke="var(--border)" stroke-width="1" />
+  <text x="58" y="307" font-size="20" text-anchor="end" fill="var(--text-muted)">10</text>
+  <polyline points="66.0,133.9 620.0,133.9" fill="none" stroke="var(--border)" stroke-width="1" />
+  <text x="58" y="140.904" font-size="20" text-anchor="end" fill="var(--text-muted)">100</text>
+  <polyline points="66.0,50.0 66.0,350.0 620.0,350.0" fill="none" stroke="var(--text-muted)" stroke-width="2" />
+  <polyline points="370.7,133.9 370.7,350.0" fill="none" stroke="var(--text-faint)" stroke-width="1.5" stroke-dasharray="5 5" />
+  <polyline points="445.7,83.9 445.7,350.0" fill="none" stroke="var(--text-faint)" stroke-width="1.5" stroke-dasharray="5 5" />
+  <polyline points="370.7,133.9 445.7,83.9" fill="none" stroke="var(--cool)" stroke-width="4" />
+  <polyline points="66.0,336.8 370.7,133.9" fill="none" stroke="var(--cool)" stroke-width="4" />
+  <polyline points="370.7,133.9 620.0,133.9" fill="none" stroke="var(--text)" stroke-width="4" />
+  <polyline points="445.7,83.9 620.0,83.9" fill="none" stroke="var(--accent)" stroke-width="4" />
+  <text x="620" y="71.9036" font-size="20" font-weight="bold" text-anchor="end" fill="var(--accent)">yeni işlemci: 200</text>
+  <text x="620" y="161.904" font-size="20" font-weight="bold" text-anchor="end" fill="var(--text)">bugünkü: 100</text>
+  <text x="84" y="167.904" font-size="20" font-weight="bold" text-anchor="start" fill="var(--cool)">yolun izin verdiği</text>
+  <circle cx="121.3" cy="300.0" r="11" fill="var(--cool)" stroke="var(--bg)" stroke-width="3" />
+  <text x="143.316" y="308" font-size="20" font-weight="bold" text-anchor="start" fill="var(--text)">program: 10</text>
+  <text x="121.316" y="376" font-size="20" text-anchor="middle" fill="var(--text-muted)">0,5</text>
+  <text x="370.658" y="376" font-size="20" text-anchor="middle" fill="var(--text-muted)">5</text>
+  <text x="445.717" y="376" font-size="20" text-anchor="middle" fill="var(--text-muted)">10</text>
+  <text x="620" y="376" font-size="20" text-anchor="end" fill="var(--text-muted)">50</text>
+  <text x="620" y="404" font-size="20" text-anchor="end" fill="var(--text-muted)">bayt başına işlem; iki eksen de logaritmik</text>
+</svg>

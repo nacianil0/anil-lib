@@ -68,10 +68,10 @@
       "title": "Makinenin Yarını",
       "description": "Yeni bir donanımın maliyet hesabının hangi terimini değiştirdiğini bulur, hangi işinin bundan yararlanacağını söylersin.",
       "articles": [
-        { "order": 26, "title": "Binlerce Çekirdek Tek İşlemciye Nasıl Yenilir?", "status": "planlandi" },
-        { "order": 27, "title": "Tepe Hızın Onda Birinde Kaldın: Daha Hızlı Çip İşe Yarar mı?", "status": "planlandi" },
-        { "order": 28, "title": "Sayıyı Toplamak mı, Getirmek mi Daha Çok Enerji Harcar?", "status": "planlandi" },
-        { "order": 29, "title": "Hesap Veriye Giderse Hangi Sonuçların Çöker?", "status": "planlandi" }
+        { "order": 26, "title": "Binlerce Çekirdek Tek İşlemciye Nasıl Yenilir?", "status": "yayinda", "slug": "binlerce-cekirdek-tek-islemciye-nasil-yenilir" },
+        { "order": 27, "title": "Tepe Hızın Onda Birinde Kaldın: Daha Hızlı Çip İşe Yarar mı?", "status": "yayinda", "slug": "tepe-hizin-onda-birinde-kaldin" },
+        { "order": 28, "title": "Sayıyı Toplamak mı, Getirmek mi Daha Çok Enerji Harcar?", "status": "yayinda", "slug": "sayiyi-toplamak-mi-getirmek-mi-daha-cok-enerji-harcar" },
+        { "order": 29, "title": "Hesap Veriye Giderse Hangi Sonuçların Çöker?", "status": "yayinda", "slug": "hesap-veriye-giderse-hangi-sonuclarin-coker" }
       ]
     },
     {

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" role="img" aria-label="Üstte aynı ölçekte iki çubuk: sayıyı getirmek 650-1.300 pJ, toplama komutu 70 pJ. Altta komutun büyütülmüş hâli: komutu okumak 25, yazmaçlar 6, kalanı denetim; toplama devresinin 0,1 pJ'si sağ uçta ince bir çizgi.">
+  <text x="20" y="26" font-size="20" font-weight="bold" text-anchor="start" fill="var(--text)">sayıyı getirmek: 650-1.300 pJ</text>
+  <rect x="20" y="38" width="300" height="34" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2" />
+  <rect x="320" y="38" width="300" height="34" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="6 5" />
+  <text x="20" y="108" font-size="20" font-weight="bold" text-anchor="start" fill="var(--text)">toplama komutu: 70 pJ, aynı ölçekte</text>
+  <rect x="20" y="120" width="32.3" height="34" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="2" />
+  <line x1="20" y1="158" x2="20" y2="214" stroke="var(--text-faint)" stroke-width="1.5" stroke-dasharray="4 4" />
+  <line x1="52.3" y1="158" x2="620" y2="214" stroke="var(--text-faint)" stroke-width="1.5" stroke-dasharray="4 4" />
+  <text x="32" y="205" font-size="20" text-anchor="start" fill="var(--text-muted)">aynı komut, büyütülmüş</text>
+  <rect x="20" y="218" width="214.3" height="44" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="2" />
+  <text x="127" y="247" font-size="20" text-anchor="middle" fill="var(--text)">komutu okumak 25</text>
+  <rect x="234.3" y="218" width="51.4" height="44" fill="var(--surface-muted)" stroke="var(--cool)" stroke-width="2" />
+  <rect x="285.7" y="218" width="333.4" height="44" fill="var(--cool-soft)" stroke="var(--cool)" stroke-width="2" />
+  <text x="452" y="247" font-size="20" text-anchor="middle" fill="var(--text)">denetim</text>
+  <line x1="260" y1="264" x2="260" y2="280" stroke="var(--text-muted)" stroke-width="1.5" />
+  <text x="260" y="300" font-size="20" text-anchor="middle" fill="var(--text)">yazmaçlar 6</text>
+  <rect x="619.1" y="208" width="0.86" height="64" fill="var(--text)" />
+  <text x="620" y="300" font-size="20" text-anchor="end" fill="var(--text)">toplama devresi 0,1</text>
+  <text x="620" y="326" font-size="20" text-anchor="end" fill="var(--text-muted)">(sağ uçtaki ince çizgi)</text>
+</svg>

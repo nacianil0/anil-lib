@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 476" role="img" aria-label="Yatay eksen satır sayısı, dikey eksen süre. Kart çizgisi 50 mikrosaniyeden başlayıp 25.000 satırda 125'e çıkıyor. Kolay hesapta işlemci sıfırdan 50'ye, 12 aylık hesapta 300'e çıkıyor ve kart çizgisini 5.556 satırda kesiyor.">
+  <line x1="60" y1="284" x2="500" y2="284" stroke="var(--border)" stroke-width="1" />
+  <line x1="60" y1="164" x2="500" y2="164" stroke="var(--border)" stroke-width="1" />
+  <line x1="60" y1="44" x2="500" y2="44" stroke="var(--border)" stroke-width="1" />
+  <text x="50" y="411" font-size="20" text-anchor="end" fill="var(--text-muted)">0</text>
+  <text x="50" y="291" font-size="20" text-anchor="end" fill="var(--text-muted)">100</text>
+  <text x="50" y="171" font-size="20" text-anchor="end" fill="var(--text-muted)">200</text>
+  <text x="50" y="51" font-size="20" text-anchor="end" fill="var(--text-muted)">300</text>
+  <text x="12" y="24" font-size="20" text-anchor="start" fill="var(--text-muted)">süre, µs</text>
+  <line x1="60" y1="404" x2="500" y2="404" stroke="var(--text-muted)" stroke-width="2" />
+  <line x1="60" y1="404" x2="60" y2="412" stroke="var(--text-muted)" stroke-width="2" />
+  <text x="60" y="434" font-size="20" text-anchor="middle" fill="var(--text-muted)">0</text>
+  <line x1="148" y1="404" x2="148" y2="412" stroke="var(--text-muted)" stroke-width="2" />
+  <text x="148" y="434" font-size="20" text-anchor="middle" fill="var(--text-muted)">5.000</text>
+  <line x1="236" y1="404" x2="236" y2="412" stroke="var(--text-muted)" stroke-width="2" />
+  <text x="236" y="434" font-size="20" text-anchor="middle" fill="var(--text-muted)">10.000</text>
+  <line x1="324" y1="404" x2="324" y2="412" stroke="var(--text-muted)" stroke-width="2" />
+  <text x="324" y="434" font-size="20" text-anchor="middle" fill="var(--text-muted)">15.000</text>
+  <line x1="412" y1="404" x2="412" y2="412" stroke="var(--text-muted)" stroke-width="2" />
+  <text x="412" y="434" font-size="20" text-anchor="middle" fill="var(--text-muted)">20.000</text>
+  <line x1="500" y1="404" x2="500" y2="412" stroke="var(--text-muted)" stroke-width="2" />
+  <text x="500" y="434" font-size="20" text-anchor="middle" fill="var(--text-muted)">25.000</text>
+  <text x="280" y="464" font-size="20" text-anchor="middle" fill="var(--text-muted)">satır sayısı</text>
+  <line x1="157.78" y1="324" x2="157.78" y2="404" stroke="var(--accent)" stroke-width="2" stroke-dasharray="4 5" />
+  <line x1="60" y1="404" x2="500" y2="344" stroke="var(--text-muted)" stroke-width="3" />
+  <line x1="60" y1="404" x2="500" y2="44" stroke="var(--text-muted)" stroke-width="3" />
+  <line x1="60" y1="344" x2="500" y2="254" stroke="var(--accent)" stroke-width="4" />
+  <circle cx="157.78" cy="324" r="7" fill="var(--accent)" />
+  <text x="171.78" y="352" font-size="20" font-weight="bold" text-anchor="start" fill="var(--accent)">5.556 satır</text>
+  <text x="290" y="126" font-size="20" text-anchor="end" fill="var(--text)">12 aylık hesap,</text>
+  <text x="290" y="150" font-size="20" text-anchor="end" fill="var(--text)">işlemci</text>
+  <text x="496" y="236" font-size="20" font-weight="bold" text-anchor="end" fill="var(--accent)">kart, iki hesapta da</text>
+  <text x="496" y="391" font-size="20" text-anchor="end" fill="var(--text)">kolay hesap, işlemci</text>
+  <text x="510" y="51" font-size="20" text-anchor="start" fill="var(--text)">300 µs</text>
+  <text x="510" y="261" font-size="20" font-weight="bold" text-anchor="start" fill="var(--accent)">125 µs</text>
+  <text x="510" y="351" font-size="20" text-anchor="start" fill="var(--text)">50 µs</text>
+</svg>
