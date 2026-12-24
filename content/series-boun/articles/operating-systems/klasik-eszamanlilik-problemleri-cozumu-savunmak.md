@@ -12,7 +12,7 @@ tags:
   - yemek-yiyen-filozoflar
   - guvenlik-ve-canlilik
   - kilitlenme
-content_hash: sha256:305941865561581df55bd3fc1acf211d89ead8ef52081a3be298bb3471328e4f
+content_hash: sha256:d7fd1251148eb721957b35176bc8fc025006473746ebc01bf4e4a393b079ade3
 classification_version: 1
 classification_batch: 9
 revised_at: "2026-12-24"
@@ -55,13 +55,13 @@ Girişteki program buydu. Hiçbir veri bozulmadı, ama bundan sonra hiçbir şey
 Çözüm, bildirimi yönlendirmektir. İki koşul değişkeni tutulur: üreticiler `yer_var` üzerinde uyur ve `öğe_var`ı bildirir, tüketiciler `öğe_var` üzerinde uyur ve `yer_var`ı bildirir. Böylece tüketicinin bildirimi yalnız üreticilerin uyuduğu kuyruğa gider:
 
 ```
-üretici:                       tüketici:
-  kilitle(mutex);                kilitle(mutex);
-  while (sayaç == MAX)           while (sayaç == 0)
-      bekle(yer_var, mutex);         bekle(öğe_var, mutex);
-  koy(i);                        x = al();
-  bildir(öğe_var);               bildir(yer_var);
-  bırak(mutex);                  bırak(mutex);
+üretici:                     tüketici:
+  kilitle(mutex);              kilitle(mutex);
+  while (sayaç == MAX)         while (sayaç == 0)
+    bekle(yer_var, mutex);       bekle(öğe_var, mutex);
+  koy(i);                      x = al();
+  bildir(öğe_var);             bildir(yer_var);
+  bırak(mutex);                bırak(mutex);
 ```
 
 Bu kodu iki soruyla savunalım. **Kötü şey neden olamaz?** Değişmez, 0 ≤ `sayaç` ≤ MAX'tır. `while`dan çıkan iş parçacığı kilidi tutar ve koşulu o anda doğru bulmuştur; kilit onda olduğu için araya kimse giremez. Bu yüzden `koy` yalnız yer varken, `al` yalnız öğe varken çalışır.

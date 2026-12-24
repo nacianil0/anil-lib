@@ -1,7 +1,7 @@
 ---
 article_id: "article_52ac6ec5-db5f-4042-831a-5cbad0b4901e"
 slug: "klasik-eszamanlilik-problemleri-cozumu-savunmak"
-source_hash: sha256:305941865561581df55bd3fc1acf211d89ead8ef52081a3be298bb3471328e4f
+source_hash: sha256:d7fd1251148eb721957b35176bc8fc025006473746ebc01bf4e4a393b079ade3
 approved_at: 2026-12-24
 explains: ["güvenlik özelliği", "canlılık özelliği"]
 relies_on: ["iş parçacığı", "kilit"]
