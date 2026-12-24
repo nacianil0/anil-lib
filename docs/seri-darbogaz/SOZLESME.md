@@ -155,9 +155,10 @@ yazma komutları [TRIGGER.md](TRIGGER.md)'dedir.
 
 ## 10. İlk yazılardan çıkan denetim soruları
 
-Yazı bitmeden tek tek sorulur. İlkini ilk dört yazının dördünde de son denetim buldu.
+Yazı bitmeden tek tek sorulur. İlkini ilk beş yazının beşinde de denetim buldu.
 
-1. Verilen kural ve eşik, yazının kendi örneğinde, ölçümünde ve kararı döndüren her koşulda doğru sonucu veriyor mu?
+1. Verilen kural ve eşik, yazının kendi örneğinde, ölçümünde ve kararı döndüren her koşulda doğru sonucu veriyor mu? Okurun
+   kendi işine örnek alacağı satır ve tablo da buna girer.
 2. Okur her sonucu metindeki sayılarla yeniden bulabiliyor mu? Ölçülen değer hesaptakinden ayrılıyorsa söylenmiş mi?
 3. Ölçüm cümlesi düzeneğini, tekrarını, süresini ve neyin yapay olduğunu söylüyor mu? İki düzenek tek düzenek gibi anlatılmış mı?
 4. Tam metinde koşula bağlanan karar ve sayı, özette de koşuluyla mı duruyor?
@@ -167,10 +168,15 @@ Yazı bitmeden tek tek sorulur. İlkini ilk dört yazının dördünde de son de
 7. Kısa tanıtım ve ara başlıklar cevabın yönünü de sezdirmiyor mu?
 8. Sona doğru kararı değiştirmeyen durumlar art arda sayılmış mı?
 9. Eşiğin nereden geldiği yazıyor mu? Yazarın seçimiyse öyle denmiş mi?
+10. Ölçümün sonucunu gerçekten söylenen neden mi belirliyor, yoksa sıra, ısınma ya da hazırlık mı? Ölçülmemiş neden "çünkü" ile
+    verilmiş mi, koşudan koşuya değişen oran tek sayı gibi yazılmış mı?
+11. Kural sözcüğü sözcüğüne okununca da doğru mu? Pay ve oranda neyin neye oranlandığı cümlede duruyor mu?
+12. Tahmin daveti iki yolu da açık bırakıyor mu, kanıtın yerini göstererek cevabı daraltıyor mu?
+13. Son düzeltmede eklenen her cümle, ilk metin gibi yeniden denetlendi mi?
 
 ## Değişiklik notları
 
 - **2026-12-23:** Sözleşme kuruldu.
-- **2026-12-24:** Pilot freni kalktı, 10. bölüm eklendi.
+- **2026-12-24:** Pilot freni kalktı, 10. bölüm eklendi; 5. yazının bulgularıyla dört soru daha geldi.
 - **2026-12-24:** Ölçümün ortamı metnin içinden Kaynakça'nın son maddesine alındı (6. bölüm). İlk iki yazının taslağında
   parantez içindeki işlemci, sürüm ve komut listeleri okumayı bölüyordu.
