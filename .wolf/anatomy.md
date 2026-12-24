@@ -1609,4 +1609,9 @@
 
 ## content/series-darbogaz/articles/zaman-ve-olcum/
 
+- `olcum-tahminden-on-kat-hizli-cikti.md` — Darboğaz 5: ölçümün hesabı sınaması için neyi ölçmesi gerektiği; fazın kapanışı (~6200 tok)
 - `gunde-on-milyon-kayit-kac-sunucu-ister.md` — Darboğaz 4: kâğıtta kapasite hesabı (cevabı ARASTIRMA.md'de) (~6500 tok)
+
+## content/series-darbogaz/ozetler/
+
+- `olcum-tahminden-on-kat-hizli-cikti.md` — Darboğaz 5'in öğretici özeti (~1500 tok)

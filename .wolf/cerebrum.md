@@ -6,6 +6,8 @@
 
 ## User Preferences
 
+- **[2026-12-24]** Kalan iş akan bir hat olarak yürür: her yazı kendi hızında ilerler, yalnız öncekinin sonucuna bağlı olan bekler; süre ölçümü makinede tek başına koşar; düzeltmeyi yazan ajan sürdürür, iki turda kapanmayan bulguyu ana oturum karara bağlar; tam build ve E2E kod değişince ve birlikte yayımlanan yazılar için bir kez koşar.
+- **[2026-12-24]** Seçicide iç içe kutu ve kalın çerçeve istemiyor: kompakt, minimal, çubuktaki öteki sözlerle aynı ağırlıkta; dokunma alanı küçülmeden görünen boyut küçülebilir.
 - **[2026-12-24]** Ayarlar, İçindekiler ve yazı içindeki soru/kod kutularında kaydırma çubuğu istenmiyor: önce yerleşimle sığdır (tek satırda etiket + denetim, yan yana, ikinci sayfa, iki sütun); hiçbir ayar ya da bilgi silinmez, yazı okunmaz küçülmez. Çubuk yalnız gerçekten sığmayan durumda, ince ve sönük kalır. Eşik: 1366×768 ve üstü, %100 metin boyutu.
 - **[2026-12-24]** Aynı işi yapan seçici her ekranda aynı görünür ve davranır (`Segmented`); seçili parça çerçeveden taşmaz, kırmızı alt çizgi kullanılmaz.
 - [2026-12-23] Seri bakımında hız istediğinde kullanıcı subagent'ı kendisi istedi: önce mevcut workflow'lar ve bağımlılıklar incelenir; sonraki adımı belirleyen iş ana oturumda,
@@ -48,6 +50,9 @@
 
 ## Key Learnings
 
+- **[2026-12-24]** Bir panel, çubuğun kendi grubunun dışındaki bir düğmeden de açılabilir: `ToolbarPanel` dışarı basmayı değerlendirirken `returnFocusRef`'i de içeride sayar.
+- **[2026-12-24]** Üst çubuktaki eşitleme uyarısı yalnız artan yeri kullanır (`.sync-alert`, container query): yer azaldıkça önce söz iki satıra bölünür, sonra düğme, sonra söz gider; im kalır, en az 44x44 px'tir ve Ayarlar'ı açar. Uyarı seçiciyi yerinden oynatmaz.
+- **[2026-12-24]** Seçici tek bileşendir (`Segmented`, `.segmented`): seçili olanı `--selected` dolgusu (metin renginden %11) ile 600 ağırlık ayırır; kalın yazının eni `data-label` ile önceden ayrıldığı için seçim hiçbir şeyi kaydırmaz. Dolgu her temada 1,20-1,40:1, testi reader-controls'ta.
 - **[2026-12-24]** kapi.sh denetimleri yan yana koşar ve sonuçları sırayla yazar; tarayıcı testleriyle aynı anda koşulmaz.
 - **[2026-12-24]** Bölüm sonundaki düğmeye Playwright ile basmak sayfayı sona kaydırır, bölüm kendiliğinden tamamlanır ve tıklama 'Geri al'a denk gelir. Tamamlama sınamasında sona kadar oku, düğmeye basma.
 - **[2026-12-24]** Playwright: page.unroute(işlev) yalnız aynı işlev nesnesini kaldırır; işleyicinin içinde unroute edip abort etmek 'Route is already handled' verir. Bir kez kesilecek yanıt için bayrak kullan.
@@ -804,6 +809,7 @@ ode_modules`, sonra kopyayi sil.
 
 ## Do-Not-Repeat
 
+- **[2026-12-24]** [2026-12-24] Bir öğeyi yerinde tutmak için yanındaki bilgiyi kısaltırken, kısalan sözün ve düğmenin her genişlikte tek dokunuşla ulaşılabilir kaldığını dokunmatik bağlamda sına; testin genişliğini büyütüp geçirmek kaybı saklar.
 - **[2026-12-24]** Ayar değiştikçe beliren bir satırı ekranın altına yaslı panelin içine koyma; parmağın altındaki düğmenin yeri değişir.
 - **[2026-12-24]** 2026-12-24: Fonksiyona `undefined` geçerek "yok" deme; varsayılan parametre devreye girer (`tell(text, steps.at(-2))` geri alınanı yeniden silinmiş gösterdi). Yokluğu `null` ile söyle ve testte metnin tamamını ara, parçasını değil.
 - **[2026-12-24]** 2026-12-24: Aynı kusuru iki dalda iki ayrı yolla çözdürme. Okuma kaydı eşitlemesi ana dalda düzelmişken hesap ekranı dalı aynı yeri başka yolla değiştirdi; birleştirirken bir taraf bütünüyle atıldı. Ortak veri katmanına dokunan iş tek dalda yürür.
@@ -1255,6 +1261,7 @@ ode_modules`, sonra kopyayi sil.
 
 ## Decision Log
 
+- **[2026-12-24]** Özet / Tam metin seçicisinde üç seçenek gerçek sayfada denendi: alt çizgi, yumuşak dolgu, onay imi. Yumuşak dolgu seçildi: kutu ve çerçeve yok, seçili olan ilk bakışta ve yalnız renge dayanmadan belli, çubuk 57 px kalıyor. Ayarlar ve seri sayfası aynı bileşeni kullanıyor.
 - **[2026-12-24]** Geri ve İleri yalnız o kaydın görünümünü gösterir; Özet tercihi ancak okur o görünümde okumayı sürdürünce ya da oradan başka bölüme geçince değişir.
 - **[2026-12-24]** Bazı yazılarının özeti olan seride sayım iki metin üzerinden birlikte yapılır; okur seriyi bitirmişken başka seride Özet'i seçti diye bitmemiş görünmez.
 - **[2026-12-24]** Özeti yarıda bırakıp tam metne ilk kez geçen okur: otomatik taşıma ya da bölüm tahmini yok; 'Tam metnin başındasın; aradığın bölümü seçebilirsin.' ve İçindekiler düğmesi. Özeti bitiren ya da hiç kaydırmayan okura bir şey söylenmez.

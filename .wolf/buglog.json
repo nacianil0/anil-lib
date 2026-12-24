@@ -18238,6 +18238,54 @@
       "related_bugs": [],
       "occurrences": 1,
       "last_seen": "2026-12-24T07:05:04.000Z"
+    },
+    {
+      "id": "bug-1104",
+      "timestamp": "2026-12-24T10:04:47.000Z",
+      "error_message": "\"Özet / Tam metin\" seçicisi ağır: bej kutu içinde koyu çerçeveli ikinci kutu okuma ekranında gereksiz dikkat çekiyor",
+      "file": "src/app/globals.css",
+      "root_cause": "Seçici, kabuğu ve yükseltilmiş parçası olan iki katlı bir kutu olarak çizilmişti; seçili dolgunun kontrastı 1,09:1 olduğu için ayrımı koyu çerçeve taşıyordu",
+      "fix": "Kutu ve çerçeve kalktı; seçili olan metin renginden türetilen dolgu (1,20-1,40:1) ve 600 ağırlıkla belli",
+      "tags": [
+        "okuyucu",
+        "seçici",
+        "tasarım"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-12-24T10:04:47.000Z"
+    },
+    {
+      "id": "bug-1105",
+      "timestamp": "2026-12-24T10:04:47.000Z",
+      "error_message": "\"Okuman hesabına kaydedilemedi\" uyarısı görününce seçici 109 px kayıyor (1366 px)",
+      "file": "src/components/reader/sync-status.tsx",
+      "root_cause": "Uyarı çubuğun sağ grubuna eklenip onu genişletiyor, ortadaki seçiciyi itiyordu",
+      "fix": "Uyarı yalnız artan yeri alır; yer yoksa ime iner ve im Ayarlar'ı açan 44 px'lik düğmedir",
+      "tags": [
+        "okuyucu",
+        "eşitleme",
+        "yerleşim"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-12-24T10:04:47.000Z"
+    },
+    {
+      "id": "bug-1106",
+      "timestamp": "2026-12-24T10:04:47.000Z",
+      "error_message": "Darboğaz kapısı 6. yazıda: classification_batch 4, beklenen 3; özet sahipsiz",
+      "file": "tools/series (yazım kopyası)",
+      "root_cause": "Önceki yazı katalogda değilken sıradaki yazı da aynı yeni küme sayılıyordu",
+      "fix": "Yazım kapısı yazıyı, katalogdaki son yazının ardından gelecekmiş gibi geçici bir kökte sınıyor; küme numarasını yayında ana oturum yazıyor",
+      "tags": [
+        "seri",
+        "kapı",
+        "katalog"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-12-24T10:04:47.000Z"
     }
   ]
 }
