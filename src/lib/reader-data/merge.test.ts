@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { applySeriesReset, mergeStoredReaderData, mergeSyncResponse } from "./merge";
+import {
+  applySeriesReset,
+  mergeStoredReaderData,
+  mergeSyncResponse,
+  restoreReaderData,
+} from "./merge";
 import { emptyReaderData, type ProgressRecord } from "./schema";
 import type { SyncResponse } from "./sync-contract";
 
@@ -456,5 +461,27 @@ describe("the teaching summary's own progress", () => {
     current.progress["article-2"] = progress({ articleId: "article-2" });
     current.progress["article-1~ozet"] = ozet({ lastReadAt: "2026-06-29T18:00:00.000Z" });
     expect(mergeSyncResponse(current, quiet()).currentArticleId).toBe("article-1");
+  });
+});
+
+describe("restoreReaderData", () => {
+  const LATER = "2026-06-30T10:00:00.000Z";
+  const holding = (record: ProgressRecord) => ({
+    ...emptyReaderData(WORKSPACE, DEVICE),
+    progress: { [record.articleId]: record },
+  });
+  const before = holding(progress({ scrollRatio: 1, completed: true, changeVersion: 40 }));
+
+  it("takes the account's word on a finished mark, not the deleted copy's", () => {
+    const now = holding(progress({ clientUpdatedAt: LATER, changeVersion: 50 }));
+    expect(restoreReaderData(now, before).progress["article-1"].completed).toBe(false);
+  });
+
+  it("keeps the mark where the account has not answered since", () => {
+    const now = holding(progress({ clientUpdatedAt: LATER }));
+    expect(restoreReaderData(now, before).progress["article-1"]).toMatchObject({
+      scrollRatio: 0.2,
+      completed: true,
+    });
   });
 });

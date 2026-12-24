@@ -813,8 +813,18 @@
     padding-left: 0.3rem;
   }
 
+  /* The reset takes the numbers and the bullets of lists away, and a chapter speaks of its
+     steps by number. The archive keeps the look it has. */
+  [data-series] .prose-reader ol {
+    list-style-type: decimal;
+  }
+
+  [data-series] .prose-reader ul {
+    list-style-type: disc;
+  }
+
   .prose-reader ul > li::marker {
-    color: var(--accent);
+    color: var(--text-faint);
   }
 
   .prose-reader ol > li::marker {

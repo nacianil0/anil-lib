@@ -44,6 +44,8 @@ function PasswordRow({ username }: { username: string }) {
         current: currentProblem(data),
         password: newPasswordProblem(String(data.get("password")), username),
       }),
+      unanswered:
+        "Yanıt gelmedi; parolan değişmiş olabilir. Önce çıkış yapıp yeni parolanla giriş yapmayı dene; olmazsa eski parolan geçerlidir.",
       onResult: (result, form) => {
         if (result.status === "done") form?.reset();
       },
@@ -90,7 +92,11 @@ function RecoveryCodeRow({ username }: { username: string }) {
   const { state, errors, pending, formProps } = useAccountForm(
     newRecoveryCodeAction,
     initialAccountActionState,
-    { check: (data): FormErrors => ({ current: currentProblem(data) }) },
+    {
+      check: (data): FormErrors => ({ current: currentProblem(data) }),
+      unanswered:
+        "Yanıt gelmedi; eski kodun geçersiz olmuş olabilir. Yeniden dene: yeni bir kod verilir.",
+    },
   );
   return (
     <Row title="Yeni kurtarma kodu al">
@@ -145,6 +151,8 @@ function DeleteRow({ username, workspaceId }: { username: string; workspaceId: s
         rememberDeletion(workspaceId);
         return undefined;
       },
+      unanswered:
+        "Yanıt gelmedi; hesabın silinmiş olabilir. Önce sayfayı yenile: giriş ekranı açılırsa hesabın silinmiştir.",
     },
   );
   return (

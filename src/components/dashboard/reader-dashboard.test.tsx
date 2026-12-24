@@ -85,6 +85,89 @@ describe("a signed-in reader's home", () => {
     ).toHaveAttribute("href", "/seri/bolum-1?gorunum=ozet");
   });
 
+  describe("a link to something read earlier", () => {
+    const recent = (name: RegExp) =>
+      within(screen.getByRole("region", { name: "Son okunanlar" })).getByRole("link", { name });
+
+    it("opens the text it was read in, also for a reader who has chosen the summaries since", () => {
+      storeView("ozet");
+      storeReading(
+        WORKSPACE,
+        {
+          "seri-1": { ratio: 0.64 },
+          "guvenlik-1~ozet": { ratio: 1, completed: true, at: "2026-12-02T10:00:00.000Z" },
+        },
+        { currentArticleId: "guvenlik-1", lastSyncAt: AT },
+      );
+      show();
+      expect(recent(/Birinci 1.*%64 okundu/)).toHaveAttribute("href", "/seri/bolum-1?gorunum=tam");
+      expect(recent(/İkinci 1/)).toHaveAttribute("href", "/guvenlik/bolum-1?gorunum=ozet");
+    });
+
+    it.each([undefined, "tam"] as const)(
+      "keeps the plain address for a reader who has not chosen the summaries (%s)",
+      (chosen) => {
+        if (chosen) storeView(chosen);
+        storeReading(
+          WORKSPACE,
+          { "seri-1": { ratio: 1, completed: true } },
+          { currentArticleId: "seri-1", lastSyncAt: AT },
+        );
+        show();
+        expect(recent(/Birinci 1/)).toHaveAttribute("href", "/seri/bolum-1");
+      },
+    );
+
+    it("keeps the plain address in the archive, whose articles have one text", () => {
+      storeView("ozet");
+      const [old] = series("read", "Eski").articles;
+      storeReading(
+        WORKSPACE,
+        { "read-1": { ratio: 0.5 }, "seri-1~ozet": { ratio: 0.5, at: "2026-12-02T10:00:00.000Z" } },
+        { currentArticleId: "seri-1", lastSyncAt: AT },
+      );
+      render(
+        <ReaderDashboard
+          workspaceId={WORKSPACE}
+          isOwner
+          archive={[{ ...old, hasOzet: undefined }]}
+          series={SERIES}
+        />,
+      );
+      expect(recent(/Eski 1/)).toHaveAttribute("href", "/read/bolum-1");
+    });
+
+    it("reopens the last chapter in the text it was finished in once nothing is left to read", () => {
+      storeView("ozet");
+      const [first, second] = SERIES.map((entry) => ({
+        ...entry,
+        articles: entry.articles.map((article) => ({
+          ...article,
+          hasOzet: article.readingOrder === 1,
+        })),
+      }));
+      const done = Object.fromEntries(
+        [...first.articles, ...second.articles].map((article) => [
+          article.articleId,
+          { ratio: 1, completed: true },
+        ]),
+      );
+      storeReading(WORKSPACE, done, { currentArticleId: "seri-1", lastSyncAt: AT });
+      render(
+        <ReaderDashboard
+          workspaceId={WORKSPACE}
+          isOwner={false}
+          archive={[]}
+          series={[first, second]}
+        />,
+      );
+      expect(screen.getByRole("link", { name: "Yeniden aç" })).toHaveAttribute(
+        "href",
+        "/seri/bolum-1?gorunum=tam",
+      );
+    });
+  });
+
   it("tells a new reader once how marks and bookmarks come here", () => {
     storeReading(WORKSPACE, {}, { lastSyncAt: AT });
     show();

@@ -116,7 +116,11 @@ ayrı bir klonda çalış.
    bash tools/series/ozet-akisi/kapi.sh
    PUBLIC_LAUNCH=1 corepack pnpm build && corepack pnpm test:e2e
    ```
-   "Açık bulgu kaldı" diyen yazıyı alma: bulgularını oku, düzelt ya da yazıyı tek başına yeniden koş.
+   Denetçi ile yalnız özeti gören okur kararlarını çalışma klasöründeki `yazim/boun-NNN-denetim.json`
+   dosyasına yazar. `al.py` onayı olmayan yazıyı nedeniyle söyleyip atlar, ötekileri alır. Atlanan yazının
+   bulgularını oku, düzelt ya da yazıyı tek başına yeniden koş. Bir yazıyı aldıktan sonra depoda düzelttiysen
+   `al.py` onu ezmez: düzeltmeyi yazım kopyasına taşı, yeniden denetlet, sonra yalnız onu `--uzerine-yaz`
+   ile al.
 5. **Özetleri sırayla kendin oku** (1–12), 3, 4 ve 7. ölçütlere bak. Kusur kalıpsa önce `rehber.md`'yi
    düzelt, sonra sonraki grubu başlat.
 6. **Yayımla.** `main`'e gönderme izni 2026-12-23'teki sohbete aitti; yeni sohbet ilk göndermeden önce bir kez

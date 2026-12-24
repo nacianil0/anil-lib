@@ -228,12 +228,12 @@ describe("buildUserStats", () => {
 
     expect(stats.lastArticle).toMatchObject({
       articleId: "ai-2",
-      href: "/seri/ai-iki",
+      href: "/seri/ai-iki?gorunum=tam",
       completed: true,
     });
     expect(stats.currentArticle).toMatchObject({
       articleId: "bn-1",
-      href: "/boun/boun-bir",
+      href: "/boun/boun-bir?gorunum=tam",
       percent: 40,
       seriesTitle: "Mülakat Aynası: Boğaziçi CmpE",
     });

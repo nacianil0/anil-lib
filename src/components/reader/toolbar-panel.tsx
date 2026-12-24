@@ -9,6 +9,13 @@ import { cn } from "@/lib/utils";
 
 const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
+/** What the Tab key stops at: neither the unchosen of a radio group nor what is not shown. */
+function tabStops(panel: HTMLElement): HTMLElement[] {
+  return [...panel.querySelectorAll<HTMLElement>(FOCUSABLE)].filter(
+    (item) => item.tabIndex >= 0 && item.getClientRects().length > 0,
+  );
+}
+
 /** Where the toolbar folds into a menu and its panels become sheets (Tailwind's `md`). */
 export const PHONE_QUERY = "(max-width: 767px)";
 
@@ -53,14 +60,20 @@ export function ToolbarPanel({
         returnFocusRef.current?.focus();
         return;
       }
-      if (!isSheet || event.key !== "Tab" || !panelRef.current) return;
-      const items = [...panelRef.current.querySelectorAll<HTMLElement>(FOCUSABLE)];
-      const edge = event.shiftKey ? items[0] : items[items.length - 1];
+      const panel = panelRef.current;
+      if (!isSheet || event.key !== "Tab" || !panel) return;
+      const stops = tabStops(panel);
       const active = document.activeElement;
-      if (active === edge || (event.shiftKey && active === panelRef.current)) {
-        event.preventDefault();
-        (event.shiftKey ? items[items.length - 1] : items[0])?.focus();
-      }
+      const onwards = event.shiftKey
+        ? Node.DOCUMENT_POSITION_PRECEDING
+        : Node.DOCUMENT_POSITION_FOLLOWING;
+      const staysInside =
+        active !== null &&
+        panel.contains(active) &&
+        stops.some((stop) => active.compareDocumentPosition(stop) & onwards);
+      if (staysInside) return;
+      event.preventDefault();
+      (event.shiftKey ? stops[stops.length - 1] : stops[0])?.focus();
     }
     function onPointerDown(event: PointerEvent) {
       if (!toolRef.current?.contains(event.target as Node)) onCloseRef.current();

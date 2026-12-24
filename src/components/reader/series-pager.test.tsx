@@ -1,30 +1,36 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { DEFAULT_PREFERENCES } from "@/lib/preferences/schema";
+import { writePreferences } from "@/lib/preferences/storage";
+import { ReaderPreferencesProvider } from "@/lib/preferences/use-reader-preferences";
+import type { ReadingView } from "@/lib/reader-data/reading-unit";
 import { ReaderDataProvider } from "@/lib/reader-data/use-reader-data";
 import { SeriesPager } from "./series-pager";
 
 const turn = { onPrevious: vi.fn(), onNext: vi.fn() };
 
-function setup(pageIndex: number, pageCount = 4) {
+function setup(pageIndex: number, pageCount = 4, linkView: ReadingView = "ozet") {
   render(
-    <ReaderDataProvider workspaceId="test-workspace" mode="local">
-      <button type="button">Başka denetim</button>
-      <div role="dialog">
-        <button type="button">Panel düğmesi</button>
-      </div>
-      <SeriesPager
-        pageIndex={pageIndex}
-        pageCount={pageCount}
-        {...turn}
-        unitId="article-5"
-        view="tam"
-        linkView="ozet"
-        prev={{ slug: "yazi-4", title: "Dördüncü yazı", readingOrder: 4 }}
-        next={{ slug: "yazi-6", title: "Altıncı yazı", readingOrder: 6 }}
-        basePath="/seri"
-        meta="Başlangıç · 9 dk okuma"
-      />
-    </ReaderDataProvider>,
+    <ReaderPreferencesProvider>
+      <ReaderDataProvider workspaceId="test-workspace" mode="local">
+        <button type="button">Başka denetim</button>
+        <div role="dialog">
+          <button type="button">Panel düğmesi</button>
+        </div>
+        <SeriesPager
+          pageIndex={pageIndex}
+          pageCount={pageCount}
+          {...turn}
+          unitId="article-5"
+          view="tam"
+          linkView={linkView}
+          prev={{ slug: "yazi-4", title: "Dördüncü yazı", readingOrder: 4 }}
+          next={{ slug: "yazi-6", title: "Altıncı yazı", readingOrder: 6 }}
+          basePath="/seri"
+          meta="Başlangıç · 9 dk okuma"
+        />
+      </ReaderDataProvider>
+    </ReaderPreferencesProvider>,
   );
 }
 
@@ -55,6 +61,15 @@ describe("SeriesPager", () => {
     );
     expect(screen.getByRole("button", { name: "Tamamlandı olarak işaretle" })).toBeInTheDocument();
     expect(screen.queryByRole("link", { name: /Önceki bölüm/ })).toBeNull();
+  });
+
+  it("goes on in full for a reader of the summaries whom a link brought to a full text", () => {
+    writePreferences({ ...DEFAULT_PREFERENCES, readingView: "ozet" });
+    setup(3, 4, "tam");
+    expect(screen.getByRole("link", { name: "Sıradaki bölüm: Altıncı yazı" })).toHaveAttribute(
+      "href",
+      "/seri/yazi-6?gorunum=tam",
+    );
   });
 
   it("has all of it on a text of one page", () => {

@@ -69,12 +69,15 @@ export function useAccountForm<S extends ActionState>(
   {
     check,
     beforeSend,
+    unanswered = CONNECTION_LOST,
     onResult,
   }: {
     /** The mistakes that can be seen without the server. */
     check?: (data: FormData) => FormErrors;
     /** Something to wait for before the form is sent. */
     beforeSend?: () => Promise<void> | undefined;
+    /** Said when the form left but no answer came: what may have happened, what to try first. */
+    unanswered?: string;
     onResult?: (state: Awaited<S>, form: HTMLFormElement | null) => void;
   } = {},
 ) {
@@ -83,13 +86,15 @@ export function useAccountForm<S extends ActionState>(
   const [posted, post] = useActionState(action, initial);
   const [state, dispatch, sending] = useActionState(
     async (previous: Awaited<S>, data: FormData): Promise<Awaited<S>> => {
+      // Asked before sending: a connection that is gone only afterwards may have delivered it.
+      const online = navigator.onLine;
       try {
         return await action(previous, data);
       } catch (error) {
         // What `fetch` throws. Anything else is not the reader's connection: a redirect,
         // which Next carries as an error, or an action this release no longer has.
         if (!(error instanceof TypeError)) throw error;
-        setErrors({ form: CONNECTION_LOST });
+        setErrors({ form: online ? unanswered : CONNECTION_LOST });
         // News of an earlier sending would read as the outcome of this one.
         return previous.status === "error" ? previous : initial;
       }

@@ -51,10 +51,37 @@ export function resolveView(opened: {
   );
 }
 
-/** A link that stays in the reader's view. Full-text links keep the plain address. */
-export function withView(href: string, view: ReadingView): string {
-  if (view === "tam") return href;
+/**
+ * A link to what was read in one view. It names the full text as well: a plain address
+ * would open the summary for a reader who has chosen those.
+ */
+export function inView(href: string, view: ReadingView): string {
   return `${href}${href.includes("?") ? "&" : "?"}${VIEW_PARAM}=${view}`;
+}
+
+/**
+ * A link that stays in the reader's view. Full-text links keep the plain address, unless the
+ * reader's own choice is known and would open the summary there.
+ */
+export function withView(href: string, view: ReadingView, preference?: ReadingView): string {
+  return view === "tam" && preference !== "ozet" ? href : inView(href, view);
+}
+
+/** What a chapter reads from its address: the view, and a saved place or a mark in the text. */
+const OPENING_PARAMS = [VIEW_PARAM, "place", "highlight"];
+
+/** The chapter's address for after signing in: it opens where the link pointed. */
+export function sameOpening(
+  path: string,
+  params: Record<string, string | string[] | undefined>,
+): string {
+  const kept = new URLSearchParams();
+  for (const name of OPENING_PARAMS) {
+    const value = params[name];
+    if (typeof value === "string") kept.set(name, value);
+  }
+  const query = kept.toString();
+  return query ? `${path}?${query}` : path;
 }
 
 export function applyViewAttribute(view: ReadingView): void {

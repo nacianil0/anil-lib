@@ -88,6 +88,12 @@ async function loadOzet() {
   return ozet;
 }
 
+const BROKEN = [
+  ["başka bir yazıya aitse", ozetFile("Metin.", "article_id: article_baska\nslug: baska")],
+  ["üst verisi bozuksa", '---\narticle_id: "kapanmayan\n---\n\nMetin.\n'],
+  ["boşsa", ozetFile("")],
+] as const;
+
 describe("öğretici özetin yüklenmesi", () => {
   it("özeti yazının yanında, kendi okuma süresiyle verir", async () => {
     write("content/deneme/ozetler/deneme-yazisi.md", ozetFile("Özetin **tek** paragrafı."));
@@ -110,11 +116,7 @@ describe("öğretici özetin yüklenmesi", () => {
     expect(String(warnings.mock.calls[0]![0])).toContain("deneme-yazisi");
   });
 
-  it.each([
-    ["başka bir yazıya aitse", ozetFile("Metin.", "article_id: article_baska\nslug: baska")],
-    ["üst verisi bozuksa", '---\narticle_id: "kapanmayan\n---\n\nMetin.\n'],
-    ["boşsa", ozetFile("")],
-  ])("özetin %s tam metni yine açar ve hatayı kayda düşürür", async (_durum, file) => {
+  it.each(BROKEN)("özetin %s tam metni yine açar ve hatayı kayda düşürür", async (_durum, file) => {
     write("content/deneme/ozetler/deneme-yazisi.md", file);
     const rendered = await load();
     expect(rendered!.ozet).toBe("failed");
@@ -129,5 +131,28 @@ describe("okuma listesi", () => {
     expect(series().getDescriptors()[0]).not.toHaveProperty("hasOzet");
     write("content/deneme/ozetler/deneme-yazisi.md", ozetFile("Kısa anlatım."));
     expect(series().getDescriptors()[0]).toMatchObject({ slug: "deneme-yazisi", hasOzet: true });
+  });
+
+  it.each(BROKEN)(
+    "özetin %s yazıyı özetli saymaz, hatayı bir kez kayda düşürür",
+    async (_durum, file) => {
+      write("content/deneme/ozetler/deneme-yazisi.md", file);
+      const deneme = series();
+      expect(deneme.getDescriptors()[0]).not.toHaveProperty("hasOzet");
+      expect(deneme.getDescriptors()[0]).not.toHaveProperty("hasOzet");
+      expect(errors).toHaveBeenCalledTimes(1);
+      expect(String(errors.mock.calls[0]![0])).toContain("deneme-yazisi");
+      // Okuyucu aynı dosyada aynı nedenle tam metni açar.
+      expect((await deneme.renderArticleBySlug("deneme-yazisi"))!.ozet).toBe("failed");
+      expect(String(errors.mock.calls[1]![1])).toBe(String(errors.mock.calls[0]![1]));
+    },
+  );
+
+  it("özetleri her istekte yeniden okumaz", () => {
+    write("content/deneme/ozetler/deneme-yazisi.md", ozetFile("Kısa anlatım."));
+    const deneme = series();
+    deneme.getDescriptors();
+    rmSync(path.join(root, "content/deneme/ozetler"), { recursive: true });
+    expect(deneme.getDescriptors()[0]).toMatchObject({ hasOzet: true });
   });
 });

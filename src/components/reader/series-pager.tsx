@@ -6,7 +6,7 @@ import { toolbarButton } from "@/components/ui/classes";
 import { UI } from "@/lib/content/labels";
 import type { AdjacentArticle } from "@/lib/content/types";
 import type { ReadingView } from "@/lib/reader-data/reading-unit";
-import { withView } from "@/lib/reader/reading-view";
+import { useChapterHref } from "@/lib/reader/use-chapter-href";
 import { usePageKeys } from "@/lib/reader-layout/use-page-keys";
 import { cn } from "@/lib/utils";
 import { ChapterCompletion } from "./chapter-completion";
@@ -50,12 +50,13 @@ export function SeriesPager({
   const isLast = pageIndex >= pageCount - 1;
   usePageKeys({ atStart: isFirst, atEnd: isLast, onPrevious, onNext, fromControls: true });
   const completion = <ChapterCompletion unitId={unitId} view={view} />;
+  const hrefOf = useChapterHref(basePath, linkView);
 
   return (
     <div className="reader-pager mt-1 grid min-h-11 grid-cols-[1fr_auto_1fr] items-center gap-4 font-sans text-sm">
       <div className="flex min-w-0">
         {isFirst && prev && (
-          <ChapterLink direction="prev" to={prev} basePath={basePath} view={linkView} />
+          <ChapterLink direction="prev" title={prev.title} href={hrefOf(prev.slug)} />
         )}
         {isLast && !isFirst && completion}
       </div>
@@ -93,7 +94,7 @@ export function SeriesPager({
         {isFirst && isLast && completion}
         {isFirst && !isLast && <p className="truncate text-[13px] text-text-muted">{meta}</p>}
         {isLast && next && (
-          <ChapterLink direction="next" to={next} basePath={basePath} view={linkView} />
+          <ChapterLink direction="next" title={next.title} href={hrefOf(next.slug)} />
         )}
       </div>
     </div>
@@ -102,23 +103,21 @@ export function SeriesPager({
 
 function ChapterLink({
   direction,
-  to,
-  basePath,
-  view,
+  title,
+  href,
 }: {
   direction: "prev" | "next";
-  to: NonNullable<AdjacentArticle>;
-  basePath: string;
-  view: ReadingView;
+  title: string;
+  href: string;
 }) {
   const isNext = direction === "next";
   const name = isNext ? UI.nextChapterLabel : UI.previousChapter;
   return (
     <Link
-      href={withView(`${basePath}/${to.slug}`, view)}
+      href={href}
       rel={direction}
-      aria-label={`${name}: ${to.title}`}
-      title={`${name}: ${to.title}`}
+      aria-label={`${name}: ${title}`}
+      title={`${name}: ${title}`}
       className={cn(
         toolbarButton,
         isNext ? "-mr-2.5 font-semibold text-accent hover:text-accent" : "-ml-2.5",

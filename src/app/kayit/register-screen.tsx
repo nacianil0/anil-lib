@@ -62,6 +62,8 @@ export function RegisterScreen({
         const left = MIN_OPEN_MS - (performance.now() - openedAt.current);
         return left > 0 ? new Promise((resolve) => window.setTimeout(resolve, left)) : undefined;
       },
+      unanswered:
+        "Yanıt gelmedi; hesabın açılmış olabilir. Önce aynı bilgilerle giriş yapmayı dene; girersen kurtarma kodunu Hesabım'dan alırsın.",
     },
   );
 

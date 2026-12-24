@@ -1,7 +1,8 @@
 // @vitest-environment node
-import { spawnSync } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import {
   cpSync,
+  existsSync,
   mkdirSync,
   mkdtempSync,
   readdirSync,
@@ -182,9 +183,17 @@ beforeEach(() => {
   root = mkdtempSync(path.join(os.tmpdir(), "seri-araclari-"));
 });
 
-afterEach(() => {
+afterEach(async () => {
   rmSync(root, { recursive: true, force: true });
+  // Eşzamanlı komutlar olay döngüsünü tutar; ara verilmezse vitest'in kendi iletisi zaman aşımına düşer.
+  await new Promise((devam) => setTimeout(devam, 1));
 });
+
+/** Kimlikleri doğru kalan iki özetin gövdeleri yer değiştirir. */
+function govdeleriKaristir(a: Yazi, b: Yazi, metinler = OZET_METNI) {
+  ozetYaz(a, { body: metinler[b.slug] });
+  ozetYaz(b, { body: metinler[a.slug] });
+}
 
 describe("check-series-ozet: her yazının tek, geçerli ve güncel özeti", () => {
   beforeEach(() => yayindakiSeri());
@@ -235,6 +244,24 @@ describe("check-series-ozet: her yazının tek, geçerli ve güncel özeti", () 
       body: OZET_METNI["ikinci-yazi"].replace("Kuyruk", "Önbellek").replace("e-postasını", "iletisini"),
     });
     expect(run("check-series-ozet.cjs").out).toMatch(/ucuncu-yazi: özet ikinci-yazi yazısınınkiyle aynı/);
+  });
+
+  it("kimliği doğru ama gövdesi başka yazıyı anlatan özeti, iki yazının adıyla geri çevirir", () => {
+    govdeleriKaristir(YAZILAR[0], YAZILAR[1]);
+    const result = run("check-series-ozet.cjs");
+    expect(result.code, result.out).toBe(1);
+    expect(result.out).toMatch(/birinci-yazi: özet .*ikinci-yazi yazısını anlatıyor/);
+    expect(result.out).toMatch(/ikinci-yazi: özet .*birinci-yazi yazısını anlatıyor/);
+    expect(result.out).not.toMatch(/ucuncu-yazi:/);
+
+    // Eskimiş olsalar da onaylanmazlar.
+    ozetYaz(YAZILAR[0], {
+      body: OZET_METNI["ikinci-yazi"],
+      sourceHash: `sha256:${"1".repeat(64)}`,
+    });
+    const onay = run("ozet-onayla.cjs", "birinci-yazi", "--write");
+    expect(onay.code).toBe(1);
+    expect(onay.out).toMatch(/birinci-yazi: özet .*ikinci-yazi yazısını anlatıyor/);
   });
 
   it("tam metinden kopyalanmış özeti geri çevirir", () => {
@@ -427,6 +454,56 @@ describe("entegre-batch: N yazı ve N özet, bir kez", () => {
     expect(readdirSync(path.join(root, "content", DIR, "ozetler"))).toHaveLength(5);
     expect(run("check-series-ozet.cjs").code).toBe(0);
   });
+
+  it("yol haritası ile katalogun yazılması arasında kesilen çalışmayı aynı komutla tamamlar", () => {
+    for (const yazi of YENI) yeniYaz(yazi);
+    run("sync-series-hashes.cjs", "--write");
+    for (const yazi of YENI) ozetYaz(yazi, { body: yeniOzet[yazi.slug] });
+
+    // Süreç, ilk dosyayı yazdığı anda ölür.
+    const kes = path.join(root, "kes.cjs");
+    writeFileSync(
+      kes,
+      `const fs = require("node:fs");
+const yaz = fs.writeFileSync;
+fs.writeFileSync = (...arg) => {
+  yaz(...arg);
+  process.exit(9);
+};
+`,
+    );
+    const kesik = spawnSync(
+      process.execPath,
+      [
+        "--require",
+        kes,
+        path.join(TOOLS, "entegre-batch.cjs"),
+        `--series=${SERIES}`,
+        `--kok=${root}`,
+        "--write",
+      ],
+      { encoding: "utf8" },
+    );
+    expect(kesik.status).toBe(9);
+
+    const tekrar = run("entegre-batch.cjs", "--write");
+    expect(tekrar.code, tekrar.out).toBe(0);
+    expect(readCatalog().articles).toHaveLength(5);
+    const yolHaritasi = readFileSync(path.join(root, "content", DIR, "roadmap.json"), "utf8");
+    expect(yolHaritasi.match(/"yayinda"/g)).toHaveLength(5);
+    expect(run("entegre-batch.cjs").out).toMatch(/0 yeni makale/);
+    expect(run("check-series-ozet.cjs").code).toBe(0);
+  });
+
+  it("aynı turda yazılırken gövdeleri karışan iki özeti yayına almaz", () => {
+    for (const yazi of YENI) yeniYaz(yazi);
+    run("sync-series-hashes.cjs", "--write");
+    govdeleriKaristir(YENI[0], YENI[1], yeniOzet);
+    const result = run("entegre-batch.cjs", "--write");
+    expect(result.code, result.out).toBe(1);
+    expect(result.out).toMatch(/dorduncu-yazi: özet .*besinci-yazi yazısını anlatıyor/);
+    expect(readCatalog().articles).toHaveLength(3);
+  });
 });
 
 describe("ozet-durum: kayıt dosyalarla uzlaşır", () => {
@@ -484,6 +561,497 @@ describe("ozet-durum: kayıt dosyalarla uzlaşır", () => {
     expect(result.out).toMatch(/GS 1 bitti yazıyor ama birinci-yazi: tam metin özet onaylandıktan sonra/);
     expect(result.out).toMatch(/GS 3: kayıtta ikinci-yazi, katalogda ucuncu-yazi/);
     expect(result.out).toContain("| GS | 3 | 2 | 2 | 1 | 1 | 2 |");
+  });
+
+  it("kayıttaki revizyon yazının revised_at tarihinden ayrışınca söyler ve düşer", () => {
+    const revizyonla = (yazi: Yazi) =>
+      writeFileSync(
+        articlePath(yazi),
+        readFileSync(articlePath(yazi), "utf8").replace(
+          "classification_version: 1",
+          'classification_version: 1\nrevised_at: "2026-12-23"\nrevision_note: "Deneme düzeltmesi."',
+        ),
+      );
+    for (const yazi of [YAZILAR[0], YAZILAR[1]]) revizyonla(yazi);
+    kayitYaz(
+      kayit(1, "birinci-yazi", BITTI),
+      kayit(2, "ikinci-yazi", BITTI.replace("revizyon yok", "revizyon 2026-12-23")),
+      kayit(3, "ucuncu-yazi", BITTI.replace("revizyon yok", "revizyon 2026-12-20")),
+    );
+    const result = run("ozet-durum.cjs");
+    expect(result.code, result.out).toBe(1);
+    expect(result.out).toMatch(/GS 1: kayıtta revizyon yok, birinci-yazi yazısında 2026-12-23/);
+    expect(result.out).toMatch(/GS 3: kayıtta revizyon 2026-12-20, ucuncu-yazi yazısında yok/);
+    expect(result.out).toContain("2 uyuşmazlık");
+  });
+});
+
+const PYTHON = ["python", "python3"].find(
+  (ad) => spawnSync(ad, ["--version"], { encoding: "utf8" }).status === 0,
+);
+
+/**
+ * Yazım akışı kendi yolunu dosyanın yerinden bulur: betikler geçici bir depoya kopyalanır, yazım
+ * kopyası o depodan açılan bir klondur. `gray-matter` bu deponun node_modules'undan gelir.
+ */
+describe.skipIf(!PYTHON)("ozet-akisi: sınanmış yazı depoya girer", () => {
+  const [ILK, IKINCI, UCUNCU] = YAZILAR;
+  const REVIZYON = 'revised_at: "2026-12-01"\nrevision_note: "Deneme düzeltmesi."';
+  let disari = "";
+  let kopya = "";
+  let calisma = "";
+
+  const ortam = { ...process.env, NODE_PATH: path.join(process.cwd(), "node_modules") };
+  const komut = (ad: string, args: string[], cwd = root) => {
+    const result = spawnSync(ad, args, { cwd, encoding: "utf8", env: ortam });
+    return { code: result.status, out: `${result.stdout}${result.stderr}` };
+  };
+  const git = (...args: string[]) => {
+    const kimlik = ["-c", "user.name=deneme", "-c", "user.email=deneme@example.org"];
+    const result = komut("git", [...kimlik, "-c", "core.autocrlf=false", ...args]);
+    expect(result.code, result.out).toBe(0);
+  };
+  const akis = (kok: string, dosya: string) => path.join(kok, "tools/series/ozet-akisi", dosya);
+  const al = (...args: string[]) =>
+    komut(PYTHON as string, ["-X", "utf8", akis(root, "al.py"), ...args]);
+  const uret = (...args: string[]) => komut(process.execPath, [akis(root, "uret.cjs"), ...args]);
+  const denetimYolu = (yazi: Yazi) =>
+    path.join(calisma, "yazim", `${SERIES}-00${yazi.order}-denetim.json`);
+  /** denetim.py'nin rol, karar, (denetçide) açık bulgu sayısı ve model alanları. */
+  const kararArgs = (rol: string, sonuc: string) => [
+    ...[rol, sonuc, ...(rol === "denetci" ? [sonuc === "onay" ? "0" : "1"] : [])],
+    "claude-opus-5-6",
+  ];
+  const karar = (yazi: Yazi, rol: "denetci" | "okur", sonuc: string) => {
+    const args = [SERIES, String(yazi.order), ...kararArgs(rol, sonuc)];
+    const result = komut(PYTHON as string, [
+      ...["-X", "utf8", akis(kopya, "denetim.py")],
+      ...args,
+    ]);
+    expect(result.code, result.out).toBe(0);
+  };
+  const onayla = (yazi: Yazi) => {
+    karar(yazi, "denetci", "onay");
+    karar(yazi, "okur", "yeter");
+  };
+  const durum = () => readFileSync(path.join(root, "docs/seri-ortak/DURUM.md"), "utf8");
+  const degistir = (file: string, eski: string, yeni: string) => {
+    const once = readFileSync(file, "utf8");
+    expect(once).toContain(eski);
+    writeFileSync(file, once.replace(eski, yeni));
+  };
+  /** Depodaki bir dosyanın yazım kopyasındaki karşılığı. */
+  const kopyada = (file: string) => path.join(kopya, path.relative(root, file));
+  const sekilPath = (yazi: Yazi) =>
+    path.join(
+      ...[root, "content", DIR, "assets", yazi.slug],
+      `sekil-${yazi.konu === "önbellek" ? "onbellek" : yazi.konu}.svg`,
+    );
+
+  /** Yazarın kopyada bıraktığı iş: düzeltilmiş metin, yeni özet, rapor. */
+  const yazar = (yazi: Yazi) => {
+    const metin = kopyada(articlePath(yazi));
+    degistir(metin, "Beklemenin bir bedeli var.", "Beklemek bedava değildir.");
+    degistir(metin, "classification_version: 1", `classification_version: 1\n${REVIZYON}`);
+    degistir(kopyada(ozetPath(yazi.slug)), OZET_METNI[yazi.slug], `${OZET_METNI[yazi.slug]} Son.`);
+    writeFileSync(
+      path.join(calisma, "yazim", `${SERIES}-00${yazi.order}.json`),
+      JSON.stringify({ model: "claude-opus-5-6", fikir: "f", gecersiz_kilan: "g", not: "n" }),
+    );
+  };
+
+  /** İlk yazının şekil görüntüsü hazır sayılır; yoksa uret.cjs onu tarayıcıyla çizer. */
+  const sekilHazir = (seri: string) => {
+    const png = path.join(calisma, "sekil", seri, ILK.slug, "sekil-kilit.png");
+    mkdirSync(path.dirname(png), { recursive: true });
+    writeFileSync(png, "");
+  };
+
+  type Ajan = (istem: string, rol: string) => unknown;
+  /** Üretilen betiği sahte ajanlarla koşturur ve ilk yazının sonucunu döndürür. */
+  const akisiKos = async (ajan: Ajan) => {
+    sekilHazir(SERIES);
+    const uretim = uret("deneme", "Deneme", `${SERIES}:1`);
+    expect(uretim.code, uretim.out).toBe(0);
+    const betik = readFileSync(path.join(calisma, "betik", "deneme.js"), "utf8");
+    const kos = new Function(
+      ...["agent", "parallel", "pipeline", "log"],
+      `return (async () => {${betik.replace("export const meta", "const meta")}\n})()`,
+    );
+    const [sonuc] = await kos(
+      async (istem: string, { label }: { label: string }) =>
+        ajan(istem, label.replace(/^.* · /, "").replace(/ \d$/, "")),
+      (isler: (() => unknown)[]) => Promise.all(isler.map((is) => is())),
+      (isler: unknown[], isle: (is: unknown) => unknown) => Promise.all(isler.map(isle)),
+      () => {},
+    );
+    return sonuc as { sonuc: string };
+  };
+
+  beforeEach(() => {
+    disari = root;
+    root = path.join(disari, "depo");
+    kopya = path.join(disari, "kopya");
+    calisma = path.join(disari, "calisma");
+    mkdirSync(path.join(calisma, "yazim"), { recursive: true });
+    yayindakiSeri();
+    for (const yazi of YAZILAR) {
+      mkdirSync(path.dirname(sekilPath(yazi)), { recursive: true });
+      writeFileSync(
+        sekilPath(yazi),
+        '<svg viewBox="0 0 200 60"><text x="10" y="30" font-size="14">Bekleyen</text></svg>\n',
+      );
+    }
+    cpSync(TOOLS, path.join(root, "tools/series"), { recursive: true });
+    mkdirSync(path.join(root, "docs/seri-ortak"), { recursive: true });
+    mkdirSync(path.join(root, "docs/seri-guvenlik"), { recursive: true });
+    writeFileSync(path.join(root, "docs/seri-guvenlik/HANDOFF.md"), "# Devir\n");
+    writeFileSync(
+      path.join(root, "docs/seri-ortak/DURUM.md"),
+      "<!-- sayim -->\n\n<!-- /sayim -->\n\n## Yazılar\n\n## Hangi terim hangi özette açıklandı\n\n<!-- terimler -->\n\n<!-- /terimler -->\n",
+    );
+    writeFileSync(path.join(root, ".gitignore"), "artifacts\n");
+    git("init", "--quiet");
+    git("add", ".");
+    git("commit", "--quiet", "-m", "taban");
+    // Araçlar elden geçirmenin başladığı commit'i bu adla arar (yollar.cjs, TABAN).
+    git("tag", "3fdb138");
+    git("clone", "--quiet", "-c", "core.autocrlf=false", root, kopya);
+    for (const kok of [root, kopya]) {
+      mkdirSync(path.join(kok, "artifacts/ozet-akisi"), { recursive: true });
+      writeFileSync(
+        path.join(kok, "artifacts/ozet-akisi/ayar.json"),
+        JSON.stringify({ calisma, kopya }),
+      );
+    }
+  });
+
+  afterEach(() => {
+    root = disari;
+  });
+
+  it("onaylanan yazıyı alır; depoda sonradan düzeltilen yazıyı ezmez, adıyla söyler", () => {
+    for (const yazi of [ILK, IKINCI]) {
+      yazar(yazi);
+      onayla(yazi);
+    }
+    const ilkAlim = al("guvenlik:1-2");
+    expect(ilkAlim.code, ilkAlim.out).toBe(0);
+    expect(readFileSync(articlePath(ILK), "utf8")).toContain("Beklemek bedava değildir.");
+    expect(run("check-series-ozet.cjs").code).toBe(0);
+
+    degistir(articlePath(ILK), "Beklemek bedava değildir.", "Beklemek pahalıya gelir.");
+    // Ötekinin alınması sürer: kopyadaki son hâli depoya girmeli.
+    degistir(kopyada(ozetPath(IKINCI.slug)), " Son.", " Bitti.");
+    onayla(IKINCI);
+    const yinelenen = al("guvenlik:1-2");
+    expect(readFileSync(articlePath(ILK), "utf8")).toContain("Beklemek pahalıya gelir.");
+    expect(yinelenen.code, yinelenen.out).toBe(1);
+    expect(yinelenen.out).toMatch(/guvenlik-001 .*birinci-yazi.*tam metin/);
+    expect(yinelenen.out).not.toMatch(/ATLANDI guvenlik-002/);
+    expect(readFileSync(ozetPath(IKINCI.slug), "utf8")).toContain(" Bitti.");
+
+    const bilerek = al("guvenlik:1-2", "--uzerine-yaz");
+    expect(bilerek.code, bilerek.out).toBe(0);
+    expect(readFileSync(articlePath(ILK), "utf8")).toContain("Beklemek bedava değildir.");
+  });
+
+  it("depodaki özet, kısa tanıtım ya da şekil düzeltmesini de ezmez", () => {
+    for (const yazi of YAZILAR) {
+      yazar(yazi);
+      onayla(yazi);
+    }
+    expect(al("guvenlik:1-3").code).toBe(0);
+    degistir(ozetPath(ILK.slug), " Son.", " Depoda düzeltildi.");
+    degistir(articlePath(IKINCI), "Yazı 2 için kısa tanıtım.", "Depodaki tanıtım.");
+    degistir(sekilPath(UCUNCU), "Bekleyen", "Duran");
+
+    const result = al("guvenlik:1-3");
+    expect(result.code, result.out).toBe(1);
+    expect(result.out).toMatch(/birinci-yazi.*özet/);
+    expect(result.out).toMatch(/ikinci-yazi.*tam metin/);
+    expect(result.out).toMatch(/ucuncu-yazi.*şekil/);
+    expect(readFileSync(ozetPath(ILK.slug), "utf8")).toContain("Depoda düzeltildi.");
+    expect(readFileSync(articlePath(IKINCI), "utf8")).toContain("Depodaki tanıtım.");
+    expect(readFileSync(sekilPath(UCUNCU), "utf8")).toContain("Duran");
+  });
+
+  it("ilk alımda da, kopya açıldıktan sonra depoda değişen yazıyı ezmez", () => {
+    yazar(ILK);
+    onayla(ILK);
+    degistir(articlePath(ILK), "Beklemenin bir bedeli var.", "Beklemenin iki bedeli var.");
+    const result = al("guvenlik:1");
+    expect(readFileSync(articlePath(ILK), "utf8")).toContain("Beklemenin iki bedeli var.");
+    expect(result.code, result.out).toBe(1);
+    expect(result.out).toMatch(/birinci-yazi/);
+  });
+
+  it("commit'ten sonra yinelenince durum kaydını ve revizyon tarihini değiştirmez", () => {
+    yazar(ILK);
+    onayla(ILK);
+    const ilkAlim = al("guvenlik:1");
+    expect(ilkAlim.code, ilkAlim.out).toBe(0);
+    const once = durum();
+    expect(once).toMatch(/- Durum: .*tam metin düzenlendi.*revizyon \d{4}-/);
+    // Alım başka bir gün yinelenir: not aynı kaldıkça tarih de kalır.
+    const bugun = readFileSync(articlePath(ILK), "utf8").match(/revised_at: "(.*)"/)?.[1] as string;
+    degistir(articlePath(ILK), `revised_at: "${bugun}"`, 'revised_at: "2026-12-02"');
+    git("add", ".");
+    git("commit", "--quiet", "-m", "alındı");
+
+    const yinelenen = al("guvenlik:1");
+    expect(yinelenen.code, yinelenen.out).toBe(0);
+    expect(readFileSync(articlePath(ILK), "utf8")).toContain('revised_at: "2026-12-02"');
+    expect(durum()).toBe(once.replace(`revizyon ${bugun}`, "revizyon 2026-12-02"));
+  });
+
+  it("üzerine yazılan yayındaki revizyon notunu devir notlarında saklar", () => {
+    const handoff = () => readFileSync(path.join(root, "docs/seri-guvenlik/HANDOFF.md"), "utf8");
+    degistir(
+      articlePath(ILK),
+      "classification_version: 1",
+      'classification_version: 1\nrevised_at: "2026-11-05"\nrevision_note: "Tabandan sonraki not."',
+    );
+    run("sync-series-hashes.cjs", "--write");
+    git("add", ".");
+    git("commit", "--quiet", "-m", "bakım");
+    rmSync(kopya, { recursive: true, force: true });
+    git("clone", "--quiet", "-c", "core.autocrlf=false", root, kopya);
+    mkdirSync(path.join(kopya, "artifacts/ozet-akisi"), { recursive: true });
+    cpSync(
+      path.join(root, "artifacts/ozet-akisi/ayar.json"),
+      path.join(kopya, "artifacts/ozet-akisi/ayar.json"),
+    );
+    degistir(
+      kopyada(articlePath(ILK)),
+      'revised_at: "2026-11-05"\nrevision_note: "Tabandan sonraki not."\n',
+      "",
+    );
+    yazar(ILK);
+    onayla(ILK);
+    for (let kez = 0; kez < 2; kez += 1) {
+      const result = al("guvenlik:1");
+      expect(result.code, result.out).toBe(0);
+      expect(handoff().match(/2026-11-05.*Tabandan sonraki not\./g)).toHaveLength(1);
+    }
+  });
+
+  it("denetçi ile okurun onayı olmayan yazıyı almaz ve nedenini söyler", () => {
+    yazar(ILK);
+    const once = readFileSync(articlePath(ILK), "utf8");
+    const reddeder = (neden: RegExp) => {
+      const result = al("guvenlik:1");
+      expect(result.code, result.out).toBe(1);
+      expect(result.out).toMatch(neden);
+      expect(readFileSync(articlePath(ILK), "utf8")).toBe(once);
+      expect(durum()).not.toContain("anlam denetlendi");
+    };
+    reddeder(/birinci-yazi.*denetim kaydı yok/);
+
+    karar(ILK, "okur", "yeter");
+    reddeder(/birinci-yazi.*denetçinin kararı yok/);
+    karar(ILK, "denetci", "duzelt");
+    reddeder(/birinci-yazi.*denetçinin kararı "duzelt"/);
+    karar(ILK, "denetci", "onay");
+    karar(ILK, "okur", "eksik");
+    reddeder(/birinci-yazi.*okurun kararı "eksik"/);
+    karar(ILK, "okur", "yeter");
+    // Onaydan sonra değişen metin, onaylanan metin değildir.
+    degistir(kopyada(articlePath(ILK)), "Beklemek bedava değildir.", "Beklemek pahalıdır.");
+    reddeder(/birinci-yazi.*denetçi.*sonra.*tam metin/);
+
+    // Okur yalnız özeti görür: özet aynıyken onun kararı durur, denetçi yeniden bakar.
+    karar(ILK, "denetci", "onay");
+    const alinan = al("guvenlik:1");
+    expect(alinan.code, alinan.out).toBe(0);
+    expect(durum()).toContain("anlam denetlendi");
+    const kayitli = JSON.parse(readFileSync(denetimYolu(ILK), "utf8"));
+    expect(kayitli.denetci).toMatchObject({
+      karar: "onay",
+      govde: expect.stringMatching(/^sha256:/),
+      ozet: expect.stringMatching(/^sha256:/),
+    });
+
+    degistir(kopyada(ozetPath(ILK.slug)), " Son.", " Başka bir son.");
+    karar(ILK, "denetci", "onay");
+    const eskiOkur = al("guvenlik:1");
+    expect(eskiOkur.code).toBe(1);
+    expect(eskiOkur.out).toMatch(/birinci-yazi.*okur.*sonra.*özet/);
+  });
+
+  it("onaylanmayan yazının yanındaki onaylı yazıyı alır", () => {
+    yazar(ILK);
+    yazar(IKINCI);
+    onayla(IKINCI);
+    const result = al("guvenlik:1-2");
+    expect(result.code, result.out).toBe(1);
+    expect(readFileSync(articlePath(ILK), "utf8")).toContain("Beklemenin bir bedeli var.");
+    expect(readFileSync(articlePath(IKINCI), "utf8")).toContain("Beklemek bedava değildir.");
+    expect(durum()).toMatch(/### GS 2 · ikinci-yazi/);
+    expect(durum()).not.toMatch(/### GS 1 · /);
+  });
+
+  it("aynı anda bitiren denetçi ile okur birbirinin kararını silmez", async () => {
+    const yazici = (rol: string, sonuc: string) =>
+      new Promise((bitti) => {
+        const args = ["-X", "utf8", akis(kopya, "denetim.py"), SERIES, "1"].concat(
+          kararArgs(rol, sonuc),
+        );
+        spawn(PYTHON as string, args, { env: ortam }).on("close", bitti);
+      });
+    for (let kez = 0; kez < 4; kez += 1) {
+      rmSync(denetimYolu(ILK), { force: true });
+      await Promise.all([yazici("denetci", "onay"), yazici("okur", "yeter")]);
+      const kayitli = JSON.parse(readFileSync(denetimYolu(ILK), "utf8"));
+      expect(Object.keys(kayitli).sort()).toEqual(["denetci", "okur"]);
+    }
+  });
+
+  it("akışın tanımadığı seride betik basmadan durur ve ne yapılacağını söyler", () => {
+    // Yayında olması yetmez: Darboğaz'ın istemi ve kapı kuralları akışta yok.
+    cpSync(path.join(kopya, "content", DIR), path.join(kopya, "content/series-darbogaz"), {
+      recursive: true,
+    });
+    sekilHazir("darbogaz");
+    sekilHazir(SERIES);
+    for (const seri of ["darbogaz", "yok-boyle-seri"]) {
+      const result = uret("deneme", "Deneme", `${SERIES}:1`, `${seri}:1`);
+      expect(result.code, result.out).toBe(1);
+      expect(result.out).toContain(seri);
+      expect(result.out).toMatch(/kalip\.txt.*denetle\.cjs/);
+      expect(result.out).not.toMatch(/ at /);
+      expect(existsSync(path.join(calisma, "betik", "deneme.js"))).toBe(false);
+    }
+  });
+
+  it("üretilen akış, düzelticinin elinden geçen metni yeniden denetletmeden onaylamaz", async () => {
+    const cagrilar: { rol: string; istem: string }[] = [];
+    const bulgu = { onem: "dusuk", nerede: "ozet", alinti: "a", sorun: "s", kanit: "k", oneri: "o" };
+    const sonuc = await akisiKos((istem, rol) => {
+      cagrilar.push({ rol, istem });
+      const ortak = { model: "claude-opus-5-6", kapi: "gecti", kayit: "yazildi", engel: "" };
+      const denetim = cagrilar.filter((c) => c.rol === "denetçi").length;
+      return {
+        yazar: { ...ortak, ozet: "x".repeat(500), tam_metin: "duzenlendi", sinama: [] },
+        "yalnız özet": { ...ortak, karar: "yeter", takildigim: [], acilmamis_terim: [] },
+        denetçi: { ...ortak, karar: "onay", bulgular: denetim === 1 ? [bulgu] : [] },
+        düzeltici: { ...ortak, ozet: "y", ozet_degisti: false, uygulanan: [], reddedilen: [] },
+      }[rol];
+    });
+    expect(sonuc.sonuc).toBe("onaylandı");
+    expect(cagrilar.map((c) => c.rol).slice(-2)).toEqual(["düzeltici", "denetçi"]);
+    for (const [rol, ad] of [
+      ["denetçi", "denetci"],
+      ["yalnız özet", "okur"],
+    ]) {
+      const istem = cagrilar.find((c) => c.rol === rol)?.istem;
+      expect(istem).toMatch(new RegExp(`denetim\\.py"? ${SERIES} 1 ${ad} `));
+      expect(istem).not.toContain("undefined");
+    }
+  });
+
+  const BASKA = "claude-baska-1";
+  it.each([
+    { durum: "sağlam", akis: /^onaylandı$/, neden: null },
+    {
+      durum: "yüksek bulgusu açıkken verilen",
+      ciddi: 1,
+      akis: /bulgularla çelişiyor/,
+      neden: /ATLANDI guvenlik-001.*denetçi.*1 yüksek ya da orta bulgu/,
+    },
+    {
+      durum: "başka modelden gelen",
+      denetciModeli: BASKA,
+      akis: /denetçi yanıt vermedi/,
+      neden: /ATLANDI guvenlik-001.*denetçi.*claude-baska-1/,
+    },
+    {
+      durum: "okuru başka modelden gelen",
+      okurModeli: BASKA,
+      akis: /okur yanıt vermedi/,
+      neden: /ATLANDI guvenlik-001.*okur.*claude-baska-1/,
+    },
+  ])("$durum denetimde akış ile al.py aynı şeyi söyler", async (hal) => {
+    const once = readFileSync(articlePath(ILK), "utf8");
+    yazar(ILK);
+    // Son karar geçerlidir: aynı metnin eski onayı, geri çevrilen denetimi örtmez.
+    onayla(ILK);
+    const model = "claude-opus-5-6";
+    /** Ajanın yapacağını yapar: istemdeki komutu, alanlarını doldurup çalıştırır. */
+    const kaydeder = (istem: string, alanlar: Record<string, string>) => {
+      const satir = istem.match(/^python -X utf8 "([^"]+)" (.+)$/m) as RegExpMatchArray;
+      const args = satir[2].replace(/<([^>]+)>/g, (_, ad: string) => alanlar[ad] ?? `?${ad}`);
+      const sonuc = komut(PYTHON as string, ["-X", "utf8", satir[1], ...args.split(" ")]);
+      expect(sonuc.out).not.toMatch(/Kullanım|Traceback/);
+      return sonuc.out.startsWith("kaydedildi") ? "yazildi" : "yazilamadi";
+    };
+    const bulgu = { nerede: "tam_metin", alinti: "a", sorun: "s", kanit: "k", oneri: "o" };
+    const sonuc = await akisiKos((istem, rol) => {
+      if (rol === "yazar") {
+        const ozet = "x".repeat(500);
+        return { model, kapi: "gecti", ozet, tam_metin: "duzenlendi", sinama: [], engel: "" };
+      }
+      if (rol === "yalnız özet") {
+        const kimlik = hal.okurModeli ?? model;
+        const kayit = kaydeder(istem, { karar: "yeter", model: kimlik });
+        return { model: kimlik, kayit, karar: "yeter", takildigim: [], acilmamis_terim: [] };
+      }
+      const [kimlik, ciddi] = [hal.denetciModeli ?? model, hal.ciddi ?? 0];
+      const kayit = kaydeder(istem, { karar: "onay", sayı: String(ciddi), model: kimlik });
+      const bulgular = Array.from({ length: ciddi }, () => ({ ...bulgu, onem: "yuksek" }));
+      return { model: kimlik, kayit, karar: "onay", bulgular };
+    });
+    expect(sonuc.sonuc).toMatch(hal.akis);
+
+    const result = al("guvenlik:1");
+    if (!hal.neden) {
+      expect(result.code, result.out).toBe(0);
+      expect(durum()).toContain("anlam denetlendi");
+      return;
+    }
+    expect(result.code, result.out).toBe(1);
+    expect(result.out).toMatch(hal.neden);
+    expect(readFileSync(articlePath(ILK), "utf8")).toBe(once);
+    expect(durum()).not.toContain("anlam denetlendi");
+  });
+
+  it("özetin yalnız terim listesi düzelince okurun kararı durur, denetçininki düşer", () => {
+    yazar(ILK);
+    onayla(ILK);
+    const ozet = kopyada(ozetPath(ILK.slug));
+    const onceki = readFileSync(ozet, "utf8");
+    writeFileSync(ozet, onceki.replace(/^explains:.*$/m, 'explains: ["kilit"]'));
+    expect(readFileSync(ozet, "utf8")).not.toBe(onceki);
+
+    const eskiDenetim = al("guvenlik:1");
+    expect(eskiDenetim.code).toBe(1);
+    expect(eskiDenetim.out).toMatch(/birinci-yazi.*denetçi.*sonra.*özet/);
+    karar(ILK, "denetci", "onay");
+    const result = al("guvenlik:1");
+    expect(result.code, result.out).toBe(0);
+  });
+
+  it("durum kaydı ayrışsa da alımı bitirir: DEVAM tablosu yenilenir, alınmayan yazı söylenir", () => {
+    const devam = path.join(root, "docs/seri-guvenlik/DEVAM.md");
+    writeFileSync(devam, "# Devam\n\n<!-- durum:bas -->\n<!-- durum:son -->\n");
+    yazar(ILK);
+    onayla(ILK);
+    expect(al("guvenlik:1").code).toBe(0);
+    // Depoda elle düzeltilen yazının revizyonu ilerler, durum kaydı eskisinde kalır.
+    const metin = readFileSync(articlePath(ILK), "utf8");
+    writeFileSync(
+      articlePath(ILK),
+      metin.replace(/revised_at: ".*"/, 'revised_at: "2099-01-01"').replace("bedava", "ucuz"),
+    );
+    yazar(IKINCI);
+    onayla(IKINCI);
+
+    const result = al("guvenlik:1-2");
+    expect(result.code, result.out).toBe(1);
+    expect(result.out).toMatch(/GS 1: kayıtta revizyon .* 2099-01-01/);
+    expect(result.out).toMatch(/1 yazı alınmadı: guvenlik-001/);
+    expect(durum()).toMatch(/### GS 2 · ikinci-yazi/);
+    expect(readFileSync(devam, "utf8")).toMatch(/^\| 2 \| .* \| bitti \|/m);
   });
 });
 

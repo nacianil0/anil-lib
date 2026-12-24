@@ -2,8 +2,10 @@ import { afterEach, describe, expect, it } from "vitest";
 import { PREFERENCES_STORAGE_KEY } from "@/lib/reader/version";
 import {
   applyViewAttribute,
+  inView,
   READING_VIEW_SCRIPT,
   resolveView,
+  sameOpening,
   VIEW_ATTRIBUTE,
   viewFromAddress,
   viewOfEntry,
@@ -99,6 +101,36 @@ describe("withView", () => {
   it("carries the summary view in the address", () => {
     expect(withView("/seri/a", "ozet")).toBe("/seri/a?gorunum=ozet");
     expect(withView("/seri/a?x=1", "ozet")).toBe("/seri/a?x=1&gorunum=ozet");
+  });
+
+  it("names the full text for a reader whose choice would open the summary", () => {
+    expect(withView("/seri/a", "tam", "ozet")).toBe("/seri/a?gorunum=tam");
+    expect(withView("/seri/a", "tam", "tam")).toBe("/seri/a");
+    expect(withView("/seri/a", "ozet", "tam")).toBe("/seri/a?gorunum=ozet");
+  });
+});
+
+describe("inView", () => {
+  it("names the full text too, so the reader's choice of the summaries does not decide", () => {
+    expect(inView("/seri/a", "tam")).toBe("/seri/a?gorunum=tam");
+    expect(inView("/seri/a?x=1", "ozet")).toBe("/seri/a?x=1&gorunum=ozet");
+    expect(resolveView({ ...OPENED_PLAIN, search: "?gorunum=tam", preference: "ozet" })).toBe(
+      "tam",
+    );
+  });
+});
+
+describe("sameOpening", () => {
+  it("keeps what the chapter reads from its address, and nothing else", () => {
+    expect(sameOpening("/boun/a", {})).toBe("/boun/a");
+    expect(sameOpening("/boun/a", { gorunum: "tam" })).toBe("/boun/a?gorunum=tam");
+    expect(sameOpening("/boun/a", { gorunum: "ozet", utm_source: "x" })).toBe(
+      "/boun/a?gorunum=ozet",
+    );
+    expect(sameOpening("/boun/a", { place: "1" })).toBe("/boun/a?place=1");
+    const marked = sameOpening("/boun/a", { highlight: "a&b=c d" });
+    expect(new URL(marked, "http://x").searchParams.get("highlight")).toBe("a&b=c d");
+    expect(sameOpening("/boun/a", { gorunum: ["ozet", "tam"] })).toBe("/boun/a");
   });
 });
 

@@ -99,7 +99,8 @@ const COOKIES: KeptItem[] = [
   },
 ];
 
-const browserItems = (signedIn: boolean): KeptItem[] => [
+/** `added`: the account is one the site owner added, which only the owner can have deleted. */
+const browserItems = (signedIn: boolean, added: boolean): KeptItem[] => [
   {
     title: "Hesapsız okuma kaydın",
     what: "Son okuduğun yazı, tam metinlerdeki ve özetlerdeki konumun, bitirdiklerin, yer imlerin ve işaretlediğin metin parçaları. Ayrıca bu tarayıcıya özgü rastgele bir cihaz numarası; hesapsız okurken hiçbir yere gönderilmez.",
@@ -110,7 +111,11 @@ const browserItems = (signedIn: boolean): KeptItem[] => [
   },
   {
     title: "Hesabındaki okuma kaydının kopyası",
-    what: "Hesapla okurken aynı bilgilerin bu tarayıcıdaki kopyası ve henüz sunucuya ulaşmamış değişiklikler. Her hesabın kaydı ayrıdır; bir hesap ötekinin ya da hesapsız okumanın verisini görmez. Çıkış yapınca kopya tarayıcıda kalır; ortak bir bilgisayardaysan yukarıdan silebilirsin. Hesabını silersen sildiğin tarayıcıdaki kopya da silinir.",
+    what: `Hesapla okurken aynı bilgilerin bu tarayıcıdaki kopyası ve henüz sunucuya ulaşmamış değişiklikler. Her hesabın kaydı ayrıdır; bir hesap ötekinin ya da hesapsız okumanın verisini görmez. Çıkış yapınca kopya tarayıcıda kalır; ortak bir bilgisayardaysan yukarıdan silebilirsin. ${
+      added
+        ? "Hesabın silinince de buradaki kopya kalır; onu da yukarıdan silersin."
+        : "Hesabını silersen sildiğin tarayıcıdaki kopya da silinir."
+    }`,
     when: "Hesapla okurken.",
     name: "anil-lib:reader-data:v2:<hesap>",
   },
@@ -141,8 +146,10 @@ const browserItems = (signedIn: boolean): KeptItem[] => [
  * what the site stores must change this page in the same commit.
  */
 export default async function PrivacyPage() {
-  const signedIn = Boolean(await getSessionUser());
-  const items = browserItems(signedIn);
+  const viewer = await getSessionUser();
+  const signedIn = viewer !== null;
+  const added = viewer?.role === "user";
+  const items = browserItems(signedIn, added);
   const updated = new Intl.DateTimeFormat("tr-TR", { dateStyle: "long" }).format(
     new Date(`${PRIVACY_UPDATED_AT}T12:00:00Z`),
   );
@@ -173,7 +180,10 @@ export default async function PrivacyPage() {
             </li>
             <li>
               Hesapla okursan tek çerez oturum çerezidir. Okuma bilgilerin, cihazların arasında
-              eşitlenebilmesi için sunucuda saklanır; hesabını istediğin an silebilirsin.
+              eşitlenebilmesi için sunucuda saklanır;{" "}
+              {added
+                ? "hesabını site sahibi açtı, okuma ilerlemeni görür."
+                : "hesabını istediğin an silebilirsin."}
             </li>
           </ul>
 
@@ -229,11 +239,29 @@ export default async function PrivacyPage() {
           <H2 id="hesap">Hesap açarsan sunucuda saklananlar</H2>
           <ul className="mt-4 list-disc space-y-2 pl-5">
             <li>
-              <strong className="font-semibold text-text">Hesap bilgileri:</strong> kullanıcı adın;
-              hesabın açılış, son giriş ve son parola değişikliği zamanları. Parolan ve kurtarma
-              kodun okunur hâlde saklanmaz; yalnız geri çevrilemeyen birer izleri durur. E-posta
-              adresi ya da başka bir kişisel bilgi istenmez.
+              <strong className="font-semibold text-text">Hesap bilgileri:</strong> kullanıcı adın;{" "}
+              {added ? (
+                <>
+                  hesabı kimin açtığı, açılış ve son giriş zamanları. Parolan okunur hâlde
+                  saklanmaz; yalnız geri çevrilemeyen bir izi durur.
+                </>
+              ) : (
+                <>
+                  hesabın açılış, son giriş ve son parola değişikliği zamanları. Parolan ve kurtarma
+                  kodun okunur hâlde saklanmaz; yalnız geri çevrilemeyen birer izleri durur.
+                </>
+              )}{" "}
+              E-posta adresi ya da başka bir kişisel bilgi istenmez.
             </li>
+            {added && (
+              <li>
+                <strong className="font-semibold text-text">Site sahibinin gördükleri:</strong>{" "}
+                Hesabını site sahibi açtı. Kullanıcı adını, hesabının açılışını ve son girişini;
+                hangi yazıyı açtığını, ne zaman ve ne kadarını okuduğunu, bitirdiklerini, şu an
+                okuduğunu; yer imi ve işaret sayını görür, okuma kaydını sıfırlayabilir.
+                İşaretlediğin metinler ona gösterilmez.
+              </li>
+            )}
             <li>
               <strong className="font-semibold text-text">Okuma bilgileri:</strong> tam metinlerdeki
               ve özetlerdeki ilerlemen ile konumun, yer imlerin, işaretlediğin metin parçaları ve
@@ -249,13 +277,30 @@ export default async function PrivacyPage() {
           <p className="mt-4">
             <strong className="font-semibold text-text">Amaç:</strong> hesabını ve okuma
             bilgilerinin eşitlenmesini sağlamak, hesapları ve siteyi kötüye kullanıma karşı korumak.
-            Bu bilgiler reklam ya da profil çıkarma için kullanılmaz, satılmaz, kimseyle
-            paylaşılmaz.
+            Bu bilgiler reklam ya da profil çıkarma için kullanılmaz, satılmaz,{" "}
+            {added ? "site sahibinden başkasıyla" : "kimseyle"} paylaşılmaz.
           </p>
           <p className="mt-3">
-            <strong className="font-semibold text-text">Süre:</strong> hesap bilgileri ve okuma
-            bilgilerin hesabını silene kadar durur. “Hesabım” sayfasındaki silme işlemi hesabı ve
-            ona bağlı bütün okuma bilgilerini tek seferde, kalıcı olarak siler.
+            <strong className="font-semibold text-text">Süre:</strong>{" "}
+            {added ? (
+              <>
+                hesap bilgileri ve okuma bilgilerin hesabın silinene kadar durur. Bu hesap buradan
+                silinemez; silinmesini{" "}
+                <a
+                  href="#iletisim"
+                  className="text-accent underline underline-offset-4 hover:no-underline"
+                >
+                  site sahibinden iste
+                </a>
+                .
+              </>
+            ) : (
+              <>
+                hesap bilgileri ve okuma bilgilerin hesabını silene kadar durur. “Hesabım”
+                sayfasındaki silme işlemi hesabı ve ona bağlı bütün okuma bilgilerini tek seferde,
+                kalıcı olarak siler.
+              </>
+            )}
           </p>
           <p className="mt-3">
             <strong className="font-semibold text-text">Altyapı:</strong> site Vercel’de
@@ -275,8 +320,11 @@ export default async function PrivacyPage() {
           <p className="mt-4">
             6698 sayılı Kişisel Verilerin Korunması Kanunu’nun 11. maddesi uyarınca kişisel
             verilerinin işlenip işlenmediğini öğrenme, işlenmişse bilgi isteme, düzeltilmesini ya da
-            silinmesini isteme ve itiraz etme hakların var. Hesabını ve okuma bilgilerini kendin
-            silebilirsin; tarayıcındaki bilgiler zaten yalnızca senin elinde.
+            silinmesini isteme ve itiraz etme hakların var.{" "}
+            {added
+              ? "Hesabının ve okuma bilgilerinin silinmesini site sahibinden istersin;"
+              : "Hesabını ve okuma bilgilerini kendin silebilirsin;"}{" "}
+            tarayıcındaki bilgiler zaten yalnızca senin elinde.
           </p>
           <p id="iletisim" className="mt-3 scroll-mt-6 break-words">
             <strong className="font-semibold text-text">Veri sorumlusu ve iletişim:</strong>{" "}

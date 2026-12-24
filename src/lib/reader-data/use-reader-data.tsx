@@ -34,7 +34,7 @@ import {
   writeReaderData,
 } from "./storage";
 import { requestReaderSync, requestSeriesReset } from "./sync-client";
-import { isLocalTrackingEnabled } from "./local-tracking";
+import { isLocalTrackingEnabled, LOCAL_TRACKING_STORAGE_KEY } from "./local-tracking";
 
 const SAVE_THROTTLE_MS = 250;
 const PLACEHOLDER_DEVICE_ID = "00000000-0000-4000-8000-000000000000";
@@ -179,12 +179,25 @@ function openedRecord(data: ReaderData, articleId: string, now: string): Progres
   };
 }
 
-/** Stores a progress record and queues it for sync, replacing any pending write for it. */
+/**
+ * Stores a progress record and queues it for sync, replacing any pending write for it. A write
+ * that takes a finished mark back says when for as long as it, or one that replaced it, waits.
+ */
 function withProgressWrite(
   data: ReaderData,
   record: ProgressRecord,
   currentArticleId?: string,
 ): ReaderData {
+  const waiting = data.outbox.find(
+    (operation) => operation.entityType === "progress" && operation.entityId === record.articleId,
+  );
+  const tookBack = record.completed
+    ? undefined
+    : data.progress[record.articleId]?.completed
+      ? record.clientUpdatedAt
+      : waiting?.entityType === "progress"
+        ? waiting.tookBack
+        : undefined;
   return {
     ...data,
     currentArticleId: currentArticleId ?? data.currentArticleId,
@@ -199,6 +212,7 @@ function withProgressWrite(
         deviceId: data.deviceId,
         clientUpdatedAt: record.clientUpdatedAt,
         payload: progressPayload(record),
+        ...(tookBack ? { tookBack } : {}),
       },
     ],
   };
@@ -238,20 +252,19 @@ const SYNC_FAILURES: ReadonlySet<SyncStatus> = new Set([
   "signed-out",
 ]);
 
+type ProviderProps = { children: ReactNode; workspaceId: string; mode?: ReaderDataMode };
+
 /**
  * `workspaceId` comes from the server-resolved session. It scopes the storage key,
  * the in-memory blob and the outbox, so signing in as a different account in the
- * same browser starts from an empty, isolated state.
+ * same browser starts from an empty, isolated state. The key makes it so in an open page
+ * too: an answer still on its way for one account cannot land in the next one's record.
  */
-export function ReaderDataProvider({
-  children,
-  workspaceId,
-  mode = "account",
-}: {
-  children: ReactNode;
-  workspaceId: string;
-  mode?: ReaderDataMode;
-}) {
+export function ReaderDataProvider(props: ProviderProps) {
+  return <WorkspaceDataProvider key={props.workspaceId} {...props} />;
+}
+
+function WorkspaceDataProvider({ children, workspaceId, mode = "account" }: ProviderProps) {
   const localOnly = mode === "local";
   const [data, setData] = useState<ReaderData>(() =>
     emptyReaderData(workspaceId, PLACEHOLDER_DEVICE_ID),
@@ -261,7 +274,6 @@ export function ReaderDataProvider({
   const [syncStatus, setSyncStatus] = useState<SyncStatus>(localOnly ? "local" : "idle");
   // Local mode with the visitor's "keep my reading" switch off: everything stays in memory.
   const [keepsLocalReading, setKeepsLocalReading] = useState(true);
-  const storeRef = useRef(true);
   const dataRef = useRef(data);
   dataRef.current = data;
   const syncInFlightRef = useRef(false);
@@ -277,17 +289,33 @@ export function ReaderDataProvider({
   // When it was opened, and whether the account has answered since; see `syncNow`.
   const openedAtRef = useRef("");
   const answeredRef = useRef(false);
+  // Set when another tab deletes the stored copy. Nothing is stored again until there is new
+  // reading, and an account has to take that first: it may have been deleted as a whole.
+  const heldRef = useRef(false);
+  // Whether the account's last answer was that this session is over.
+  const refusedRef = useRef(false);
+  // Rises with each such deletion: an answer asked for before it speaks of what is gone.
+  const deletionsRef = useRef(0);
+  // The device numbers that went with it; what they left in the account was read here.
+  const formerDevicesRef = useRef(new Set<string>());
   const [placeElsewhere, setPlaceElsewhere] = useState<ProgressRecord | null>(null);
 
-  /** The one way to the durable copy, so local mode's switch holds everywhere. */
-  const store = useCallback((next: ReaderData) => {
-    if (storeRef.current) writeReaderData(next);
-  }, []);
+  /** Local mode's switch, asked each time: it can be turned in another tab. */
+  const keepsHere = useCallback(() => !localOnly || isLocalTrackingEnabled(), [localOnly]);
+
+  /** The one way to the durable copy, so the switch and a deletion hold everywhere. */
+  const store = useCallback(
+    (next: ReaderData) => {
+      if (!heldRef.current && keepsHere()) writeReaderData(next);
+    },
+    [keepsHere],
+  );
 
   const persist = useCallback(
     (incoming: ReaderData, immediate = true) => {
       // Local mode never syncs, so a queued mutation would only ever grow.
       const next = localOnly && incoming.outbox.length > 0 ? { ...incoming, outbox: [] } : incoming;
+      if (localOnly) heldRef.current = false;
       dataRef.current = next;
       setData(next);
       if (immediate) {
@@ -312,15 +340,24 @@ export function ReaderDataProvider({
     [localOnly, store],
   );
 
+  /** The account cannot be asked for now: what was read since a deletion is not left to chance. */
+  const keepUnsent = useCallback(() => {
+    if (!heldRef.current || refusedRef.current || dataRef.current.outbox.length === 0) return;
+    heldRef.current = false;
+    store(dataRef.current);
+  }, [store]);
+
   const syncNow = useCallback(async () => {
     if (localOnly) return;
     if (!ready || syncInFlightRef.current || !mountedRef.current) return;
     if (typeof navigator !== "undefined" && !navigator.onLine) {
       setSyncStatus("offline");
+      keepUnsent();
       return;
     }
     syncInFlightRef.current = true;
     setSyncStatus("syncing");
+    const deletions = deletionsRef.current;
     try {
       const snapshot = dataRef.current;
       const adoptReset = freshRef.current;
@@ -336,15 +373,24 @@ export function ReaderDataProvider({
               operation.entityId !== openArticleRef.current ||
               operation.clientUpdatedAt < openedAtRef.current,
           );
-      const response = await requestReaderSync({
-        cursor: snapshot.cursor,
-        resetVersion: adoptReset ? null : snapshot.resetVersion,
-        seriesResetVersions: Object.fromEntries(
-          snapshot.seriesResets.map((reset) => [reset.seriesId, reset.resetVersion]),
-        ),
-        operations: operations.slice(0, 100),
-      });
+      const response = await requestReaderSync(
+        {
+          cursor: snapshot.cursor,
+          resetVersion: adoptReset ? null : snapshot.resetVersion,
+          seriesResetVersions: Object.fromEntries(
+            snapshot.seriesResets.map((reset) => [reset.seriesId, reset.resetVersion]),
+          ),
+          operations: operations.slice(0, 100),
+        },
+        workspaceId,
+      );
       if (!mountedRef.current) return;
+      if (deletions !== deletionsRef.current) {
+        setTimeout(() => void syncNow(), 0);
+        return;
+      }
+      refusedRef.current = false;
+      if (dataRef.current.outbox.length > 0) heldRef.current = false;
       const before = dataRef.current;
       let merged = mergeSyncResponse(before, response, { adoptReset });
       freshRef.current = false;
@@ -365,7 +411,10 @@ export function ReaderDataProvider({
         );
       }
       const elsewhere = response.changes.progress.find(
-        (record) => record.articleId === openArticleId && record.deviceId !== merged.deviceId,
+        (record) =>
+          record.articleId === openArticleId &&
+          record.deviceId !== merged.deviceId &&
+          !formerDevicesRef.current.has(record.deviceId),
       );
       if (elsewhere) setPlaceElsewhere(elsewhere);
       persist(merged);
@@ -375,6 +424,8 @@ export function ReaderDataProvider({
     } catch (error) {
       if (!mountedRef.current) return;
       const status = (error as { status?: number }).status;
+      if (status === 401) refusedRef.current = true;
+      else keepUnsent();
       setSyncStatus(
         status === 503
           ? "unavailable"
@@ -387,7 +438,7 @@ export function ReaderDataProvider({
     } finally {
       syncInFlightRef.current = false;
     }
-  }, [localOnly, persist, ready, workspaceId]);
+  }, [keepUnsent, localOnly, persist, ready, workspaceId]);
 
   const scheduleSync = useCallback(() => {
     if (localOnly) return;
@@ -397,8 +448,7 @@ export function ReaderDataProvider({
 
   useEffect(() => {
     setReady(false);
-    const keep = !localOnly || isLocalTrackingEnabled();
-    storeRef.current = keep;
+    const keep = keepsHere();
     setKeepsLocalReading(keep);
     const kept = keep ? readReaderData(workspaceId) : emptyReaderData(workspaceId);
     freshRef.current = holdsNoPriorProgress(kept);
@@ -407,17 +457,49 @@ export function ReaderDataProvider({
     setData(stored);
     setStorageAvailable(keep && isReaderDataStorageAvailable());
     setReady(true);
-  }, [localOnly, workspaceId]);
+  }, [keepsHere, localOnly, workspaceId]);
 
   useEffect(() => {
     if (ready) void syncNow();
   }, [ready, syncNow]);
 
   useEffect(() => {
+    /**
+     * The stored copy was deleted: what this tab holds of it goes too, and the write that
+     * waited. The resets stay, being no reading; forgotten, they would be met again as new.
+     */
+    function dropDeleted() {
+      if (saveTimerRef.current) clearTimeout(saveTimerRef.current);
+      saveTimerRef.current = null;
+      const { deviceId, resetVersion, seriesResets } = dataRef.current;
+      formerDevicesRef.current.add(deviceId);
+      deletionsRef.current += 1;
+      heldRef.current = true;
+      freshRef.current = true;
+      answeredRef.current = false;
+      const next = { ...emptyReaderData(workspaceId), resetVersion, seriesResets };
+      dataRef.current = next;
+      setData(next);
+      setPlaceElsewhere(null);
+      // An account still holds the reading, or answers that it is gone.
+      void syncNow();
+    }
     function onStorage(event: StorageEvent) {
-      if (event.key !== readerDataStorageKey(workspaceId)) return;
+      // Clearing the whole storage names no key.
+      const cleared = event.key === null;
+      if (localOnly && (cleared || event.key === LOCAL_TRACKING_STORAGE_KEY)) {
+        const keep = keepsHere();
+        setKeepsLocalReading(keep);
+        setStorageAvailable(keep && isReaderDataStorageAvailable());
+      }
+      if (!cleared && event.key !== readerDataStorageKey(workspaceId)) return;
+      if (event.newValue === null) {
+        dropDeleted();
+        return;
+      }
       const incoming = parseReaderData(event.newValue, workspaceId);
-      if (incoming && storeRef.current) {
+      if (incoming && keepsHere()) {
+        heldRef.current = false;
         const next = mergeStoredReaderData(dataRef.current, incoming);
         freshRef.current = false;
         dataRef.current = next;
@@ -449,7 +531,7 @@ export function ReaderDataProvider({
       window.removeEventListener("online", onOnline);
       document.removeEventListener("visibilitychange", onVisibility);
     };
-  }, [store, syncNow, workspaceId]);
+  }, [keepsHere, localOnly, store, syncNow, workspaceId]);
 
   useEffect(() => {
     mountedRef.current = true;
@@ -462,7 +544,16 @@ export function ReaderDataProvider({
 
   const mutateProgress = useCallback(
     (record: ProgressRecord, immediate = false, currentArticleId?: string) => {
-      persist(withProgressWrite(dataRef.current, record, currentArticleId), immediate);
+      const current = dataRef.current;
+      persist(
+        withProgressWrite(
+          current,
+          record,
+          // Unnamed only after a deletion: the article read on in is the one to go on with.
+          currentArticleId ?? current.currentArticleId ?? articleIdOf(record.articleId),
+        ),
+        immediate,
+      );
       scheduleSync();
     },
     [persist, scheduleSync],
@@ -726,7 +817,13 @@ export function ReaderDataProvider({
         persist(applySeriesReset(current, { seriesId, resetVersion: applied + 1, articleIds }));
         return;
       }
-      const response = await requestSeriesReset(seriesId);
+      const response = await requestSeriesReset(seriesId, workspaceId).catch((error: unknown) => {
+        if (mountedRef.current && (error as { status?: number }).status === 401) {
+          refusedRef.current = true;
+          setSyncStatus("signed-out");
+        }
+        throw error;
+      });
       if (!mountedRef.current) return;
       freshRef.current = false;
       persist(applySeriesReset(dataRef.current, response.reset));

@@ -30,6 +30,26 @@ export function seriesView(
   return view;
 }
 
+/**
+ * How far each chapter of a series is for a reader of this view. Where only some chapters
+ * have a summary, one reading goes through both kinds of text, so a chapter finished in
+ * either is finished. Once every chapter has a summary the two are followed apart.
+ */
+export function chapterStatusIn(
+  chapters: Chapter[],
+  view: ReadingView,
+  statusOf: (unitId: string) => ReadingStatus,
+): (articleId: string) => ReadingStatus {
+  const units = new Map(chapters.map((chapter) => [chapter.articleId, unitOf(chapter, view)]));
+  const apart = chapters.every((chapter) => chapter.hasOzet);
+  return (articleId) => {
+    const finishedInEither =
+      !apart &&
+      [articleId, readingUnitId(articleId, "ozet")].some((unit) => statusOf(unit) === "completed");
+    return finishedInEither ? "completed" : statusOf(units.get(articleId) ?? articleId);
+  };
+}
+
 /** How far the reader is in one series, in the view its links open. */
 export type SeriesReading = {
   view: ReadingView;
@@ -41,7 +61,7 @@ export type SeriesReading = {
   hasRecord: boolean;
   completed: number;
   inProgress: number;
-  /** Chapters finished in the view the reader is not in. */
+  /** Chapters finished in the view the reader is not in, where the two are counted apart. */
   completedElsewhere: number;
   /** Where the reader goes on; null once every chapter is finished in this view. */
   step: NextStep | null;
@@ -63,14 +83,15 @@ export function readSeries(
   const other: ReadingView = view === "ozet" ? "tam" : "ozet";
   const units = new Map(articles.map((article) => [article.articleId, unitOf(article, view)]));
   const unit = (articleId: string) => units.get(articleId) ?? articleId;
-  const statusOf = (articleId: string) => record.statusOf(unit(articleId));
+  const everyOzet = articles.every((article) => article.hasOzet);
+  const statusOf = chapterStatusIn(articles, view, record.statusOf);
   const count = (status: ReadingStatus) =>
     articles.filter((article) => statusOf(article.articleId) === status).length;
 
   return {
     view,
     hasChoice: articles.some((article) => article.hasOzet),
-    countsOzet: view === "ozet" && articles.every((article) => article.hasOzet),
+    countsOzet: view === "ozet" && everyOzet,
     hasRecord: articles.some(
       (article) =>
         record.entryOf(article.articleId).lastReadAt !== "" ||
@@ -79,7 +100,7 @@ export function readSeries(
     completed: count("completed"),
     inProgress: count("in-progress"),
     completedElsewhere: articles.filter(
-      (article) => article.hasOzet && record.statusOf(unitOf(article, other)) === "completed",
+      (article) => everyOzet && record.statusOf(unitOf(article, other)) === "completed",
     ).length,
     step: nextStep(articles, {
       statusOf,

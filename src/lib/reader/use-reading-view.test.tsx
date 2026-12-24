@@ -5,7 +5,7 @@ import { ReaderPreferencesProvider } from "@/lib/preferences/use-reader-preferen
 import { readPreferences, writePreferences } from "@/lib/preferences/storage";
 import { DEFAULT_PREFERENCES } from "@/lib/preferences/schema";
 import { VIEW_ATTRIBUTE } from "./reading-view";
-import { useReadingView } from "./use-reading-view";
+import { leaveSpotBehind, useReadingView } from "./use-reading-view";
 
 const wrapper = ({ children }: { children: ReactNode }) => (
   <ReaderPreferencesProvider>{children}</ReaderPreferencesProvider>
@@ -114,20 +114,63 @@ describe("choosing a view", () => {
 });
 
 describe("back and forward", () => {
-  it("reopen each entry in its own view and move the preference with the reader", async () => {
+  it("reopen each entry in its own view", async () => {
     const { result, onLeave } = open();
     act(() => result.current.choose("ozet"));
 
     act(() => window.history.back());
     await waitFor(() => expect(result.current.view).toBe("tam"));
     expect(document.documentElement.getAttribute(VIEW_ATTRIBUTE)).toBe("tam");
-    expect(readPreferences().readingView).toBe("tam");
     expect(result.current.announcement).toBe("tam");
     expect(onLeave).toHaveBeenCalledTimes(2);
 
     act(() => window.history.forward());
     await waitFor(() => expect(result.current.view).toBe("ozet"));
+  });
+
+  it("move the preference only once the reader reads on in the view they opened", async () => {
+    const { result } = open();
+    act(() => result.current.choose("ozet"));
+    act(() => window.history.back());
+    await waitFor(() => expect(result.current.view).toBe("tam"));
     expect(readPreferences().readingView).toBe("ozet");
+    act(() => result.current.readOn());
+    expect(readPreferences().readingView).toBe("tam");
+
+    act(() => window.history.forward());
+    await waitFor(() => expect(result.current.view).toBe("ozet"));
+    expect(readPreferences().readingView).toBe("tam");
+    act(() => result.current.readOn());
+    expect(readPreferences().readingView).toBe("ozet");
+  });
+
+  it("count as a choice when the reader presses the view they opened", async () => {
+    const { result } = open();
+    act(() => result.current.choose("ozet"));
+    act(() => window.history.back());
+    await waitFor(() => expect(result.current.view).toBe("tam"));
+    act(() => result.current.choose("tam"));
+    expect(readPreferences().readingView).toBe("tam");
+  });
+
+  it("change nothing for a reader of a chapter without a summary", async () => {
+    writePreferences({ ...DEFAULT_PREFERENCES, readingView: "ozet" });
+    const { result } = open(false);
+    // An entry added by the contents, whose sections are in the full text.
+    window.history.pushState({ gorunum: "tam" }, "", "#bolum");
+    act(() => window.history.back());
+    await waitFor(() => expect(address()).toBe("/seri/bir-yazi"));
+    act(() => window.history.forward());
+    await waitFor(() => expect(result.current.requested).toBe("tam"));
+    act(() => result.current.readOn());
+    expect(readPreferences().readingView).toBe("ozet");
+  });
+
+  it("reading on writes nothing for a reader who only followed a link to a view", () => {
+    window.history.replaceState(null, "", "/seri/bir-yazi?gorunum=ozet");
+    const { result } = open();
+    act(() => result.current.readOn());
+    expect(readPreferences().readingView).toBeUndefined();
   });
 
   it("leave another page's entries alone", async () => {
@@ -139,6 +182,89 @@ describe("back and forward", () => {
     expect(result.current.view).toBe("ozet");
     expect(onLeave).not.toHaveBeenCalled();
     expect(readPreferences().readingView).toBeUndefined();
+  });
+});
+
+describe("coming to a chapter by Back from another one", () => {
+  const preference = () => readPreferences().readingView;
+
+  /** The summary was chosen in the second chapter; the first was left in the full text. */
+  async function backToFirst(hasOzet = true) {
+    writePreferences({ ...DEFAULT_PREFERENCES, readingView: "ozet" });
+    window.history.replaceState({ gorunum: "tam" }, "", "/seri/bir-yazi");
+    window.history.pushState(null, "", "/seri/iki-yazi");
+    const hook = renderHook(
+      ({ articleId }) =>
+        useReadingView({ articleId, hasOzet, onLeave: vi.fn(), onHistoryStep: vi.fn() }),
+      { wrapper, initialProps: { articleId: "article_2" } },
+    );
+    expect(hook.result.current.view).toBe(hasOzet ? "ozet" : "tam");
+    act(() => window.history.back());
+    await waitFor(() => expect(address()).toBe("/seri/bir-yazi"));
+    hook.rerender({ articleId: "article_1" });
+    expect(hook.result.current.view).toBe("tam");
+    return hook;
+  }
+
+  it("moves the preference to its view once the reader reads on in it", async () => {
+    const { result } = await backToFirst();
+    expect(preference()).toBe("ozet");
+    act(() => result.current.readOn());
+    expect(preference()).toBe("tam");
+  });
+
+  it("does not, where the chapter has no summary", async () => {
+    const { result } = await backToFirst(false);
+    act(() => result.current.readOn());
+    expect(preference()).toBe("ozet");
+  });
+
+  it("changes nothing for a reader on their way out, whatever the browser scrolls", async () => {
+    window.history.replaceState(null, "", "/seri");
+    window.history.pushState(null, "", "/seri/bir-yazi");
+    const { result } = open();
+    act(() => result.current.choose("ozet"));
+    act(() => window.history.back());
+    await waitFor(() => expect(result.current.view).toBe("tam"));
+    act(() => window.history.back());
+    await waitFor(() => expect(address()).toBe("/seri"));
+    act(() => result.current.readOn());
+    expect(preference()).toBe("ozet");
+  });
+
+  /** The first chapter to open in a document that was loaded this way. */
+  async function openLoaded(type: "back_forward" | "reload") {
+    vi.stubGlobal("performance", { now: () => 0, getEntriesByType: () => [{ type }] });
+    window.history.replaceState({ gorunum: "ozet" }, "", "/seri/bir-yazi?gorunum=ozet");
+    vi.resetModules();
+    const { useReadingView } = await import("./use-reading-view");
+    const { ReaderPreferencesProvider } = await import("@/lib/preferences/use-reader-preferences");
+    const { result } = renderHook(
+      () =>
+        useReadingView({
+          articleId: "article_1",
+          hasOzet: true,
+          onLeave: vi.fn(),
+          onHistoryStep: vi.fn(),
+        }),
+      {
+        wrapper: ({ children }) => (
+          <ReaderPreferencesProvider>{children}</ReaderPreferencesProvider>
+        ),
+      },
+    );
+    act(() => result.current.readOn());
+  }
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("counts too when Back loads the page anew", async () => {
+    await openLoaded("back_forward");
+    expect(preference()).toBe("ozet");
+  });
+
+  it("a reload of a page opened by a link is no such step", async () => {
+    await openLoaded("reload");
+    expect(preference()).toBeUndefined();
   });
 });
 
@@ -169,5 +295,42 @@ describe("in the archive", () => {
     expect(result.current).toMatchObject({ view: "tam", requested: "tam", resolved: true });
     expect(document.documentElement.hasAttribute(VIEW_ATTRIBUTE)).toBe(false);
     expect(window.history.state).toBeNull();
+  });
+});
+
+describe("arriving at the spot an address names", () => {
+  /** As the App Router does it: a call that carries the router's own mark is not looked at. */
+  function followedByRouter() {
+    const original = window.history.replaceState.bind(window.history);
+    const followed: string[] = [];
+    vi.spyOn(window.history, "replaceState").mockImplementation((data, unused, url) => {
+      if (data?.__NA) return original(data, unused, url);
+      const { __NA, tree } = window.history.state ?? {};
+      if (url) followed.push(String(url));
+      original({ ...data, __NA, tree }, unused, url);
+    });
+    return followed;
+  }
+  afterEach(() => vi.restoreAllMocks());
+
+  it.each(["place=1", "highlight=abc"])("takes %s out and keeps everything else", (spot) => {
+    const state = { __NA: true, tree: [1], gorunum: "tam", sekil: true };
+    window.history.replaceState(state, "", `/seri/bir-yazi?x=2&${spot}&y=3#bolum`);
+    const followed = followedByRouter();
+    const entries = window.history.length;
+    leaveSpotBehind();
+    expect(address()).toBe("/seri/bir-yazi?x=2&y=3#bolum");
+    expect(window.history.state).toEqual(state);
+    expect(window.history.length).toBe(entries);
+    // Unaware of it, the router would put the old address back at its next update.
+    expect(followed).toEqual(["/seri/bir-yazi?x=2&y=3#bolum"]);
+  });
+
+  it("leaves an address without one alone", () => {
+    window.history.replaceState(null, "", "/seri/bir-yazi?q=a%20b");
+    const followed = followedByRouter();
+    leaveSpotBehind();
+    expect(address()).toBe("/seri/bir-yazi?q=a%20b");
+    expect(followed).toEqual([]);
   });
 });

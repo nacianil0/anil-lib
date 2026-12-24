@@ -165,7 +165,8 @@ export function PhaseList({
 
   useBrowserLayoutEffect(() => {
     const openNamed = () => {
-      const named = decodeURIComponent(window.location.hash.slice(1));
+      // Phase ids are plain slugs. Decoding would throw on a damaged address.
+      const named = window.location.hash.slice(1);
       const phase = document.getElementById(named);
       if (!named || !(phase instanceof HTMLDetailsElement)) return;
       setChosen([named]);

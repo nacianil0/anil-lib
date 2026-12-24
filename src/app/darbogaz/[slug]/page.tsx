@@ -14,7 +14,7 @@ import { outlinePhases } from "@/lib/content/series-progress";
 import { ReaderShell } from "@/components/reader/reader-shell";
 import { canRead } from "@/lib/auth/access";
 import { getSessionUser, requireCollectionAccess } from "@/lib/auth/session-user";
-import { VIEW_PARAM, withView } from "@/lib/reader/reading-view";
+import { sameOpening } from "@/lib/reader/reading-view";
 
 /**
  * Renders per request: the page resolves the signed-in account and scopes reader
@@ -54,9 +54,9 @@ export default async function DarbogazArticlePage({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const { slug } = await params;
-  // Signing in again returns to the view the link was for.
-  const view = (await searchParams)[VIEW_PARAM] === "ozet" ? "ozet" : "tam";
-  const user = await requireCollectionAccess("darbogaz", withView(`/darbogaz/${slug}`, view));
+  // Signing in again returns to the view, or the spot, the link was for.
+  const returnTo = sameOpening(`/darbogaz/${slug}`, await searchParams);
+  const user = await requireCollectionAccess("darbogaz", returnTo);
   const rendered = await renderDarbogazArticleBySlug(slug);
   if (!rendered) notFound();
 

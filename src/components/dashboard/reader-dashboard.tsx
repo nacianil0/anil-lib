@@ -8,7 +8,7 @@ import { pad, UI } from "@/lib/content/labels";
 import { nextStep, type NextStep, type PhaseOutline } from "@/lib/content/series-progress";
 import { takeLocalReadingCount } from "@/lib/reader-data/local-notice";
 import { ReaderDataProvider, useReaderData } from "@/lib/reader-data/use-reader-data";
-import { articleIdOf, isOzetUnit } from "@/lib/reader-data/reading-unit";
+import { articleIdOf, isOzetUnit, unitOf, withOzetUnits } from "@/lib/reader-data/reading-unit";
 import {
   ReaderPreferencesProvider,
   useReaderPreferences,
@@ -162,6 +162,12 @@ function DashboardContent({ series, archive, isOwner }: DashboardProps) {
   );
   const addressOf = (article: ArticleDescriptor) =>
     `${shelfOf.get(article.articleId)?.basePath ?? "/read"}/${article.slug}`;
+  /** A record opens in the text it is about, which the plain address leaves to the choice. */
+  const recordHref = (unitId: string, article: ArticleDescriptor) => {
+    // The archive's articles have one text, so there is no choice to name there.
+    const choice = shelfOf.has(article.articleId) ? preferences.readingView : undefined;
+    return withView(addressOf(article), isOzetUnit(unitId) ? "ozet" : "tam", choice);
+  };
   const seriesTitleOf = (article: ArticleDescriptor) =>
     shelfOf.get(article.articleId)?.title ?? UI.archive;
 
@@ -222,9 +228,15 @@ function DashboardContent({ series, archive, isOwner }: DashboardProps) {
       if (shelf.reading.step) return leadFromSeries(shelf, shelf.reading.step);
     }
     if (!last) return null;
+    // Nothing is left to read, so this chapter is finished: in the reader's view, or else in
+    // the other one.
+    const finished = [
+      unitOf(last, lastShelf?.reading.view ?? "tam"),
+      ...withOzetUnits([last.articleId]),
+    ].find((unitId) => statusOf(unitId) === "completed");
     return {
       article: last,
-      href: lastShelf?.reading.hrefOf(last) ?? addressOf(last),
+      href: recordHref(finished ?? last.articleId, last),
       label: UI.lastRead,
       action: UI.openAgain,
       detail: `${seriesTitleOf(last)} · ${UI.markedComplete}`,
@@ -450,7 +462,7 @@ function DashboardContent({ series, archive, isOwner }: DashboardProps) {
                     const percent = Math.round(entry.scrollRatio * 100);
                     return (
                       <li key={article.articleId} className="border-t border-border">
-                        <Link href={withView(addressOf(article), view)} className={listRow}>
+                        <Link href={recordHref(entry.articleId, article)} className={listRow}>
                           <span className="font-sans text-xs tabular-nums text-text-muted">
                             {pad(article.readingOrder)}
                           </span>

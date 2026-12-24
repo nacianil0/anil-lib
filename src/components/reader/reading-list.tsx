@@ -10,7 +10,8 @@ import { groupByPhase, type PhaseOutline } from "@/lib/content/series-progress";
 import { useReaderProgress } from "@/lib/progress/use-reader-progress";
 import { readBeforeRevision } from "@/lib/content/revision";
 import { unitOf, type ReadingView } from "@/lib/reader-data/reading-unit";
-import { withView } from "@/lib/reader/reading-view";
+import { chapterStatusIn } from "@/lib/reader/series-view";
+import { useChapterHref } from "@/lib/reader/use-chapter-href";
 import { groupByBatchAndCategory } from "./reading-list-groups";
 
 function StatusMark({ status }: { status: ReadingStatus }) {
@@ -41,19 +42,20 @@ type Props = {
 function ArticleItem({
   article,
   isActive,
-  basePath,
+  href,
+  status,
   onNavigate,
   view,
 }: {
   article: ArticleDescriptor;
   isActive: boolean;
-  basePath: string;
+  href: string;
+  status: ReadingStatus;
   onNavigate?: () => void;
   view: ReadingView;
 }) {
-  const { statusOf, entryOf } = useReaderProgress();
+  const { entryOf } = useReaderProgress();
   const unitId = unitOf(article, view);
-  const status = statusOf(unitId);
   // A revision is made to the full text; a summary is approved against it before it goes out.
   const revisedSinceRead =
     unitId === article.articleId && readBeforeRevision(entryOf(unitId), article.revisedAt);
@@ -62,7 +64,7 @@ function ArticleItem({
       {/* No prefetch: every visible row used to ask the server to render its chapter
           (eighteen dynamic renders per page view) for a route it cannot cache. */}
       <Link
-        href={withView(`${basePath}/${article.slug}`, view)}
+        href={href}
         prefetch={false}
         aria-current={isActive ? "page" : undefined}
         onClick={onNavigate}
@@ -112,6 +114,8 @@ export function ReadingList({
   view = "tam",
 }: Props) {
   const { statusOf } = useReaderProgress();
+  const statusIn = chapterStatusIn(articles, view, statusOf);
+  const chapterHref = useChapterHref(basePath, view);
   const phaseGroups = useMemo(
     () => (phases && phases.length > 0 ? groupByPhase(articles, phases) : null),
     [articles, phases],
@@ -127,7 +131,7 @@ export function ReadingList({
         <div className="flex flex-col gap-3.5">
           {phaseGroups.map((group) => {
             const done = group.articles.filter(
-              (article) => statusOf(unitOf(article, view)) === "completed",
+              (article) => statusIn(article.articleId) === "completed",
             ).length;
             return (
               // Not a region and not a heading: on a wide screen the list comes before the
@@ -156,7 +160,8 @@ export function ReadingList({
                       key={article.articleId}
                       article={article}
                       isActive={article.articleId === currentArticleId}
-                      basePath={basePath}
+                      href={chapterHref(article.slug)}
+                      status={statusIn(article.articleId)}
                       onNavigate={onNavigate}
                       view={view}
                     />
@@ -206,7 +211,8 @@ export function ReadingList({
                       key={article.articleId}
                       article={article}
                       isActive={article.articleId === currentArticleId}
-                      basePath={basePath}
+                      href={`${basePath}/${article.slug}`}
+                      status={statusIn(article.articleId)}
                       onNavigate={onNavigate}
                       view={view}
                     />

@@ -153,6 +153,52 @@ test("a chapter opens where another device left it", async ({ browser }) => {
   await desk.context.close();
 });
 
+test("a finished mark taken back before the first answer stays off", async ({ browser }) => {
+  test.skip(!chapter, "no chapter has a summary yet");
+  const address = `/seri/${chapter!.slug}?gorunum=tam`;
+  const mark = (page: Page) =>
+    page.getByRole("button", { name: "Tamamlandı olarak işaretle", exact: true }).first();
+  const takeBack = (page: Page) =>
+    page.getByRole("button", { name: "Geri al", exact: true }).first();
+  const desk = await firstDevice(browser);
+  await desk.page.goto(address);
+  await hydrated(desk.page);
+  // Read to its end, which finishes it: pressing the button would scroll there too.
+  await read(desk.page, "tam", 1);
+  await expect(takeBack(desk.page)).toBeVisible();
+  await sent(desk.page);
+  await desk.page.goto("about:blank");
+
+  // Another device reads on in it, so the account has news for the first one.
+  const phone = await device(browser, { width: 1280, height: 900 }, address);
+  await hydrated(phone.page);
+  await expect.poll(async () => (await held(phone.page)).progress[FULL]?.completed).toBe(true);
+  await read(phone.page, "tam", 0.3);
+  await sent(phone.page);
+
+  let answer = () => {};
+  const asked = new Promise<void>((resolve) => (answer = resolve));
+  let waiting = true;
+  await desk.page.route("**/api/reader-sync", async (route) => {
+    if (waiting) await asked;
+    await route.continue();
+  });
+  await desk.page.goto(address);
+  await hydrated(desk.page);
+  await takeBack(desk.page).click();
+  await expect(mark(desk.page)).toBeVisible();
+  waiting = false;
+  answer();
+  await sent(desk.page);
+  await expect(mark(desk.page)).toBeVisible();
+  expect((await held(desk.page)).progress[FULL].completed).toBe(false);
+  await phone.page.reload();
+  await expect.poll(async () => (await held(phone.page)).progress[FULL].completed).toBe(false);
+
+  await phone.context.close();
+  await desk.context.close();
+});
+
 test("two devices keep both places of a chapter, offline changes included", async ({ browser }) => {
   test.skip(!chapter, "no chapter has a summary yet");
   const address = `/seri/${chapter!.slug}`;

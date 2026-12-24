@@ -49,6 +49,14 @@ export function isReaderWorkspace(workspaceId: string): boolean {
  */
 export const LOCAL_WORKSPACE_ID = "local";
 
+/**
+ * Names the account whose reading a request to the reader APIs carries. An open tab keeps
+ * the reading of the account it was opened with, while the cookie changes for every tab at
+ * once. A header rather than a field of the body: a server from before it ignores it, where
+ * the strict body of a reset would be refused.
+ */
+export const READER_WORKSPACE_HEADER = "x-reader-workspace";
+
 const SLUG_SEGMENT = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 /**

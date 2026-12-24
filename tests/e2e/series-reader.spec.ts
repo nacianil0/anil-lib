@@ -8,7 +8,15 @@ const READER_DATA_KEY = "anil-lib:reader-data:v2:owner";
 const SERIES = (
   JSON.parse(
     readFileSync(path.join(process.cwd(), "content", "series", "catalog.json"), "utf8"),
-  ) as { articles: Array<{ articleId: string; slug: string; title: string; readingOrder: number }> }
+  ) as {
+    articles: Array<{
+      articleId: string;
+      slug: string;
+      title: string;
+      readingOrder: number;
+      path: string;
+    }>;
+  }
 ).articles.sort((a, b) => a.readingOrder - b.readingOrder);
 const READER_PREFERENCES = {
   version: 1,
@@ -269,6 +277,21 @@ test.describe("series reader", () => {
     await expect(page.locator("html")).toHaveClass(/sepia/);
     // Tailwind's `sepia` utility shares the theme's class name; it must not ship.
     await expect(page.locator("html")).toHaveCSS("filter", "none");
+  });
+
+  test("numbers the steps of a list and marks its items", async ({ page }) => {
+    // The text speaks of "step 3"; the reset that comes with the styles takes both away.
+    const { slug } = SERIES.find((entry) =>
+      /^1\. /m.test(readFileSync(path.join(process.cwd(), entry.path), "utf8")),
+    )!;
+    await page.goto(`/seri/${slug}`);
+    const marker = (list: "ol" | "ul") =>
+      page
+        .locator(`.prose-reader[data-only-view="tam"] ${list}`)
+        .first()
+        .evaluate((node) => getComputedStyle(node).listStyleType);
+    expect(await marker("ol")).toBe("decimal");
+    expect(await marker("ul")).toBe("disc");
   });
 
   test("fits diagrams and tables into the column they are given", async ({ page }) => {

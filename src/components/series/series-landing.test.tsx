@@ -141,6 +141,19 @@ describe("a series page", () => {
     expect(row(1)).not.toHaveTextContent("özeti yok");
   });
 
+  it("stays finished for a reader who finished it in full and then chose the summaries", () => {
+    storeReading(
+      LOCAL_WORKSPACE_ID,
+      Object.fromEntries(CHAPTERS.map((a) => [a.articleId, { ratio: 1, completed: true }])),
+    );
+    show({ articles: CHAPTERS.map((a) => ({ ...a, hasOzet: a.readingOrder === 2 })) });
+    fireEvent.click(screen.getByRole("radio", { name: "Özet" }));
+    expect(screen.getByText("4 / 4 bölüm tamamlandı")).toBeVisible();
+    expect(screen.getByText("Serinin yayımlanan bütün bölümlerini bitirdin.")).toBeVisible();
+    expect(phase("faz-01").querySelector("summary")).toHaveTextContent("2 / 2 tamamlandı");
+    expect(screen.queryByText(/Tam metinde tamamladığın/)).toBeNull();
+  });
+
   it("offers no choice of text in a series without summaries", () => {
     storeView("ozet");
     show({ articles: CHAPTERS.map(({ hasOzet: _none, ...article }) => article) });
@@ -184,6 +197,15 @@ describe("a series page", () => {
     show();
     expect(phase("faz-02").open).toBe(true);
     expect(phase("faz-01").open).toBe(false);
+  });
+});
+
+describe("an address whose part after # is damaged", () => {
+  it.each(["#%", "#%E0%A4%A", "#yok"])("opens the page as if it were not there: %s", (hash) => {
+    window.history.replaceState(null, "", `/seri${hash}`);
+    show();
+    expect(screen.getByRole("link", { name: "Seriye başla" })).toBeVisible();
+    expect(phase("faz-01").open).toBe(true);
   });
 });
 

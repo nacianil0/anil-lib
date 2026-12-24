@@ -1,5 +1,5 @@
 import { STARTED_RATIO } from "@/lib/reader/version";
-import { withView } from "@/lib/reader/reading-view";
+import { inView } from "@/lib/reader/reading-view";
 import { articleIdOf, isOzetUnit, type ReadingView } from "@/lib/reader-data/reading-unit";
 import type { ReaderUser } from "@/lib/auth/user-schema";
 
@@ -136,7 +136,8 @@ function positionOf(row: ProgressRow, index: ScopeIndex[]): ArticlePosition | nu
       articleId: article.articleId,
       title: article.title,
       view,
-      href: withView(`${scope.basePath}/${article.slug}`, view),
+      // The server does not know whether the owner's own browser prefers the summaries.
+      href: inView(`${scope.basePath}/${article.slug}`, view),
       seriesTitle: scope.title,
       percent: Math.round(row.scrollRatio * 100),
       completed: row.completed,

@@ -1,4 +1,5 @@
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import type { ReactNode } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { ArticleDescriptor, CurrentArticle } from "@/lib/content/types";
 import type { SeriesOzet } from "@/lib/content/series-content";
@@ -31,17 +32,21 @@ function chapter(order: number, hasOzet = true): ArticleDescriptor {
 }
 
 const CHAPTERS = [chapter(1), chapter(2), chapter(3, false)];
+const ALL_WITH_SUMMARY = [chapter(1), chapter(2), chapter(3)];
 const PHASES = [{ id: "faz-1", title: "İlk faz", orders: [1, 2, 3] }];
 
 function shell(
   props: {
+    articles?: ArticleDescriptor[];
     ozet?: SeriesOzet;
     isSeries?: boolean;
     basePath?: string;
     mode?: "local" | "account";
+    opening?: ReactNode;
   } = {},
 ) {
-  const { ozet, isSeries = true, basePath = "/seri", mode = "local" } = props;
+  const { articles = CHAPTERS, ozet, isSeries = true, basePath = "/seri", opening } = props;
+  const { mode = "local" } = props;
   const current: CurrentArticle = {
     ...CHAPTERS[1],
     summary: "Tanıtım",
@@ -53,7 +58,7 @@ function shell(
     <ReaderShell
       workspaceId={WORKSPACE}
       mode={mode}
-      articles={CHAPTERS}
+      articles={articles}
       current={current}
       prev={{ slug: "yazi-1", title: "Yazı 1", readingOrder: 1 }}
       next={{ slug: "yazi-3", title: "Yazı 3", readingOrder: 3 }}
@@ -63,6 +68,7 @@ function shell(
       isSeries={isSeries}
       ozet={ozet}
     >
+      {opening}
       <h2 id="bir">Birinci bölüm</h2>
       <p>Tam metnin ilk paragrafı.</p>
     </ReaderShell>
@@ -143,9 +149,9 @@ describe("a series chapter with a summary", () => {
     expect(screen.getByRole("button", { name: "Tamamlandı olarak işaretle" })).toBeInTheDocument();
   });
 
-  it("counts what was read in the open view, a chapter without a summary by its text", async () => {
+  it("counts what was read in the open view once every chapter has a summary", async () => {
     chooseOzetForGood();
-    render(shell({ ozet: READY }));
+    render(shell({ ozet: READY, articles: ALL_WITH_SUMMARY }));
     await waitFor(() => expect(screen.getByRole("radio", { name: "Özet" })).toBeChecked());
     expect(screen.getAllByText("0/3 özet tamamlandı")[0]).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Özeti tamamlandı olarak işaretle" }));
@@ -154,8 +160,19 @@ describe("a series chapter with a summary", () => {
     expect(screen.getAllByText("0/3 bölüm tamamlandı")[0]).toBeInTheDocument();
   });
 
-  it("says in the list what was finished in the other view", async () => {
+  it("counts a chapter once, whichever text it was read in, while some have no summary", async () => {
+    chooseOzetForGood();
     render(shell({ ozet: READY }));
+    await waitFor(() => expect(screen.getByRole("radio", { name: "Özet" })).toBeChecked());
+    fireEvent.click(screen.getByRole("button", { name: "Özeti tamamlandı olarak işaretle" }));
+    expect((await screen.findAllByText("1/3 bölüm tamamlandı"))[0]).toBeInTheDocument();
+    choose("Tam metin");
+    expect(screen.getAllByText("1/3 bölüm tamamlandı")[0]).toBeInTheDocument();
+    expect(screen.queryByText(/tamamladığın: /)).toBeNull();
+  });
+
+  it("says in the list what was finished in the other view", async () => {
+    render(shell({ ozet: READY, articles: ALL_WITH_SUMMARY }));
     expect(screen.queryByText(/tamamladığın: /)).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: "Tamamlandı olarak işaretle" }));
     choose("Özet");
@@ -448,6 +465,382 @@ describe("coming back to a series chapter", () => {
     press("Geri al");
     expect(screen.getByRole("button", { name: "İşaretler" })).toBeInTheDocument();
     expect(status()).toBeEmptyDOMElement();
+  });
+});
+
+describe("stepping back to the chapter's other view", () => {
+  const preference = () =>
+    JSON.parse(window.localStorage.getItem(PREFERENCES_STORAGE_KEY)!).readingView;
+  const settled = () => act(() => new Promise((resolve) => setTimeout(resolve, 100)));
+
+  /** From the summary they chose back to the full text, by the browser's own button. */
+  async function stepBack() {
+    render(shell({ ozet: READY }));
+    choose("Özet");
+    act(() => window.history.back());
+    await waitFor(() => expect(screen.getByRole("radio", { name: "Tam metin" })).toBeChecked());
+    await settled();
+  }
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("keeps the reader's choice while they are only put back at their place", async () => {
+    await stepBack();
+    fireEvent.scroll(window);
+    await settled();
+    expect(preference()).toBe("ozet");
+  });
+
+  it("follows the reader once they scroll on in it", async () => {
+    await stepBack();
+    vi.stubGlobal("scrollY", 600);
+    fireEvent.scroll(window);
+    await settled();
+    expect(preference()).toBe("tam");
+  });
+
+  it("goes along to another chapter, but not to the series' own page", async () => {
+    // Next's link leaves a click alone that something has already dealt with.
+    const stay = (event: Event) => event.preventDefault();
+    window.addEventListener("click", stay, true);
+    await stepBack();
+    fireEvent.click(document.querySelector('a[href="/seri"]')!);
+    expect(preference()).toBe("ozet");
+    fireEvent.click(document.querySelector('a[href^="/seri/yazi-3"]')!);
+    expect(preference()).toBe("tam");
+    window.removeEventListener("click", stay, true);
+  });
+});
+
+describe("stepping back to a chapter left in the full text", () => {
+  const preference = () =>
+    JSON.parse(window.localStorage.getItem(PREFERENCES_STORAGE_KEY)!).readingView;
+  const settled = () => act(() => new Promise((resolve) => setTimeout(resolve, 100)));
+  const scrolledTo = (y: number) => {
+    vi.stubGlobal("scrollY", y);
+    fireEvent.scroll(window);
+  };
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("takes the browser's own scroll for no reading, and the reader's for one", async () => {
+    window.history.replaceState({ gorunum: "tam" }, "", "/seri/yazi-2");
+    window.history.pushState(null, "", "/seri/yazi-3");
+    act(() => window.history.back());
+    await waitFor(() => expect(window.location.pathname).toBe("/seri/yazi-2"));
+    leaveBehind("bir", PLACE);
+    chooseOzetForGood();
+    render(shell({ ozet: READY }));
+    // The offset kept for this entry, before the reader's place has been put back.
+    scrolledTo(300);
+    await settled();
+    expect(status()).toHaveTextContent("Kaldığın yerdesin");
+    expect(preference()).toBe("ozet");
+    scrolledTo(900);
+    expect(preference()).toBe("tam");
+  });
+});
+
+describe("a selection made in the full text", () => {
+  beforeEach(() => {
+    Range.prototype.getBoundingClientRect = () => new DOMRect(40, 300, 200, 24);
+  });
+
+  it("is let go with the view, so nothing out of sight can be marked", async () => {
+    render(shell({ ozet: READY }));
+    const button = () => screen.queryByRole("button", { name: "İşaretle" });
+    window.getSelection()!.selectAllChildren(screen.getByText(PLACE));
+    fireEvent(document, new Event("selectionchange"));
+    await waitFor(() => expect(button()).toBeInTheDocument());
+    choose("Özet");
+    expect(button()).toBeNull();
+    expect(window.getSelection()!.toString()).toBe("");
+    choose("Tam metin");
+    await act(() => new Promise((resolve) => setTimeout(resolve, 300)));
+    expect(button()).toBeNull();
+  });
+});
+
+describe("a link to a bookmark or a mark", () => {
+  const MARK = "22222222-2222-4222-8222-222222222222";
+  const GONE = "Artık metinde olmayan, eskiden burada duran uzunca bir cümle.";
+  const CAME_BACK = "Kaldığın yerdesin";
+  const PARAGRAPH_GONE = "Kaldığın paragraf değişti; bölümün başındasın";
+  const at = "2026-12-01T10:00:00.000Z";
+  const stamp = { clientUpdatedAt: at, deviceId: DEVICE, changeVersion: 1 };
+  const spot = (exactText: string) => ({
+    articleId: "article-2",
+    headingId: "bir",
+    scrollRatio: 0.4,
+    anchor: { exactText, prefixText: "", suffixText: "", blockIndex: 1, blockOffset: 0.2 },
+    ...stamp,
+  });
+  const bookmark = (words: string) => ({ ...spot(words), previewText: words, deletedAt: null });
+  const reading = (words: string) => ({ ...spot(words), completed: false, lastReadAt: at });
+  const mark = (words: string) => ({
+    id: MARK,
+    articleId: "article-2",
+    exactText: words,
+    headingId: "bir",
+    createdAt: at,
+    deletedAt: null,
+    ...stamp,
+  });
+  const settled = (ms = 100) => act(() => new Promise((resolve) => setTimeout(resolve, ms)));
+  const query = () => window.location.search;
+
+  function store(records: Record<string, unknown>) {
+    window.localStorage.setItem(
+      readerDataStorageKey(WORKSPACE),
+      JSON.stringify({ ...emptyReaderData(WORKSPACE, MARK), ...records }),
+    );
+  }
+
+  /** The account's record, which comes when the returned function is called. */
+  function accountHolds(changes: Record<string, unknown[]>) {
+    let answer = () => {};
+    const asked = new Promise<void>((resolve) => (answer = resolve));
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (_: string, init: RequestInit) => {
+        await asked;
+        const { operations } = JSON.parse(init.body as string);
+        return new Response(
+          JSON.stringify({
+            cursor: 5,
+            resetVersion: 0,
+            seriesResets: [],
+            acknowledged: operations.map((entry: { operationId: string }) => entry.operationId),
+            errors: [],
+            changes: { progress: [], savedPlaces: [], highlights: [], ...changes },
+            serverTime: at,
+          }),
+        );
+      }),
+    );
+    return async () => {
+      answer();
+      await settled(400);
+    };
+  }
+
+  beforeEach(() => {
+    Range.prototype.getBoundingClientRect = () => new DOMRect(40, 300, 200, 24);
+    vi.stubGlobal("CSS", {});
+  });
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("goes to a bookmark that only comes with the account's record", async () => {
+    window.history.replaceState({ kendi: 1 }, "", "/seri/yazi-2?place=1&x=2");
+    const answer = accountHolds({ savedPlaces: [bookmark(PLACE)], progress: [reading(GONE)] });
+    render(shell({ ozet: READY, mode: "account" }));
+    await settled();
+    expect(status()).toBeEmptyDOMElement();
+    expect(query()).toBe("?place=1&x=2");
+    await answer();
+    await waitFor(() => expect(status()).toHaveTextContent(CAME_BACK));
+    await waitFor(() => expect(query()).toBe("?x=2"));
+    expect(window.history.state).toMatchObject({ kendi: 1, gorunum: "tam" });
+  });
+
+  it("goes to the account's place when there is no bookmark", async () => {
+    window.history.replaceState(null, "", "/seri/yazi-2?place=1");
+    const answer = accountHolds({ progress: [reading(GONE)] });
+    render(shell({ ozet: READY, mode: "account" }));
+    await settled();
+    await answer();
+    await waitFor(() => expect(status()).toHaveTextContent(PARAGRAPH_GONE));
+  });
+
+  it("leaves a reader who has scrolled already where they are", async () => {
+    window.history.replaceState(null, "", "/seri/yazi-2?place=1");
+    const answer = accountHolds({ savedPlaces: [bookmark(PLACE)] });
+    render(shell({ ozet: READY, mode: "account" }));
+    await settled();
+    vi.stubGlobal("scrollY", 600);
+    fireEvent.scroll(window);
+    await settled(300);
+    // A reload must not bring them back to it either.
+    expect(query()).toBe("");
+    await answer();
+    expect(status()).toBeEmptyDOMElement();
+    choose("Özet");
+    await settled();
+    choose("Tam metin");
+    await settled(300);
+    expect(status()).toBeEmptyDOMElement();
+  });
+
+  it("still asks a reader who has scrolled about a reading further on", async () => {
+    window.history.replaceState(null, "", "/seri/yazi-2?place=1");
+    const further = { ...reading(PLACE), scrollRatio: 0.9 };
+    const answer = accountHolds({ savedPlaces: [bookmark(PLACE)], progress: [further] });
+    vi.spyOn(HTMLElement.prototype, "offsetHeight", "get").mockReturnValue(10_000);
+    render(shell({ ozet: READY, mode: "account" }));
+    await settled();
+    vi.stubGlobal("scrollY", 600);
+    fireEvent.scroll(window);
+    await settled(300);
+    await answer();
+    expect(status()).toHaveTextContent("Başka bir cihazda daha ileri okumuştun");
+    vi.restoreAllMocks();
+  });
+
+  it.each([
+    ["behind, leaves them where they read", 0.1, null],
+    ["further on, asks them", 0.9, "Başka bir cihazda daha ileri okumuştun"],
+  ])(
+    "to a reader back from a look at the summary, a place %s",
+    async (_, scrollRatio, question) => {
+      const answer = accountHolds({ progress: [{ ...reading(PLACE), scrollRatio }] });
+      vi.spyOn(HTMLElement.prototype, "offsetHeight", "get").mockReturnValue(10_000);
+      render(shell({ ozet: READY, mode: "account" }));
+      await settled();
+      vi.stubGlobal("scrollY", 5000);
+      fireEvent.scroll(window);
+      await settled(300);
+      choose("Özet");
+      await settled();
+      choose("Tam metin");
+      await settled();
+      await answer();
+      if (question) expect(status()).toHaveTextContent(question);
+      else expect(status()).toBeEmptyDOMElement();
+      vi.restoreAllMocks();
+    },
+  );
+
+  it("does not take the bookmark the reader puts here themselves for the one in the link", async () => {
+    window.history.replaceState(null, "", "/seri/yazi-2?place=1");
+    render(shell({ ozet: READY }));
+    await settled();
+    fireEvent.click(screen.getByRole("button", { name: "İşaretler" }));
+    fireEvent.click(screen.getByRole("button", { name: "Buraya yer imi koy" }));
+    await settled();
+    expect(status()).toHaveTextContent("Yer imi kondu");
+    expect(query()).toBe("");
+  });
+
+  it("is used up on arrival, so a reload opens where the reader read last", async () => {
+    window.history.replaceState(null, "", "/seri/yazi-2?place=1");
+    store({
+      savedPlaces: { "article-2": bookmark(PLACE) },
+      progress: { "article-2": reading(GONE) },
+    });
+    render(shell({ ozet: READY }));
+    await waitFor(() => expect(status()).toHaveTextContent(CAME_BACK));
+    await waitFor(() => expect(query()).toBe(""));
+    cleanup();
+    render(shell({ ozet: READY }));
+    await waitFor(() => expect(status()).toHaveTextContent(PARAGRAPH_GONE));
+  });
+
+  it("keeps the reader at the bookmark when the account's place comes after it", async () => {
+    window.history.replaceState(null, "", "/seri/yazi-2?place=1");
+    store({ savedPlaces: { "article-2": bookmark(PLACE) } });
+    const answer = accountHolds({ progress: [reading(GONE)] });
+    render(shell({ ozet: READY, mode: "account" }));
+    await waitFor(() => expect(query()).toBe(""));
+    await answer();
+    expect(status()).toHaveTextContent(CAME_BACK);
+  });
+
+  it("is used up by a mark too, and its place is not left for the account's", async () => {
+    window.history.replaceState(null, "", `/seri/yazi-2?highlight=${MARK}`);
+    store({ highlights: { [MARK]: mark(PLACE) } });
+    const answer = accountHolds({ progress: [reading(GONE)] });
+    render(shell({ ozet: READY, mode: "account" }));
+    await waitFor(() => expect(query()).toBe(""));
+    await answer();
+    expect(status()).toBeEmptyDOMElement();
+  });
+
+  it.each([
+    {
+      stay: "at the mark",
+      spot: `highlight=${MARK}`,
+      holds: { highlights: { [MARK]: mark(PLACE) } },
+    },
+    {
+      stay: "where they have read to, if there is no such mark",
+      spot: `highlight=${MARK}`,
+      holds: {},
+      readTo: 1950,
+    },
+    {
+      stay: "where they have read to from a bookmark, after a look at the summary",
+      spot: "place=1",
+      holds: { savedPlaces: { "article-2": bookmark(PLACE) } },
+      readTo: 0,
+      glance: true,
+      left: 0,
+    },
+  ])("when the text goes into two columns, keeps the reader $stay", async (reader) => {
+    const { spot, holds, readTo, glance = false, left = 1000 } = reader;
+    const PAGE = 1000;
+    let scrolled = 0;
+    vi.stubGlobal("scrollTo", (to: number | ScrollToOptions, top = 0) => {
+      scrolled = typeof to === "number" ? top : (to.top ?? 0);
+      vi.stubGlobal("scrollY", scrolled);
+      fireEvent.scroll(window);
+    });
+    vi.spyOn(HTMLElement.prototype, "clientWidth", "get").mockReturnValue(PAGE);
+    vi.spyOn(HTMLElement.prototype, "scrollWidth", "get").mockReturnValue(3 * PAGE);
+    const paged = () => document.querySelector("[data-reading-mode=paged]") !== null;
+    // The marked paragraph is far down the text, on the second page.
+    const placeOfText = (marked: boolean) =>
+      paged()
+        ? new DOMRect((marked ? PAGE : 0) - bodies()[0].scrollLeft, 100, 400, 200)
+        : new DOMRect(40, (marked ? 2000 : 100) - scrolled, 400, 200);
+    Range.prototype.getBoundingClientRect = () => placeOfText(true);
+    vi.spyOn(Element.prototype, "getBoundingClientRect").mockImplementation(function (
+      this: Element,
+    ) {
+      if (this.textContent === PLACE) return placeOfText(true);
+      return this.localName === "p" ? placeOfText(false) : new DOMRect();
+    });
+
+    window.history.replaceState(null, "", `/seri/yazi-2?${spot}`);
+    store(holds);
+    render(shell({ ozet: READY, opening: <p>Metnin açıldığı, işaretsiz paragraf.</p> }));
+    await settled(500);
+    if (readTo !== 1950) expect(scrolled).toBeGreaterThan(1000);
+    if (readTo !== undefined) act(() => window.scrollTo(0, readTo));
+    await settled(500);
+    if (glance) {
+      choose("Özet");
+      await settled(300);
+      choose("Tam metin");
+      await settled(300);
+    }
+    if (readTo !== undefined) expect(scrolled).toBe(readTo);
+
+    const look = JSON.stringify({ ...DEFAULT_PREFERENCES, readingMode: "paged" });
+    window.localStorage.setItem(PREFERENCES_STORAGE_KEY, look);
+    fireEvent(
+      window,
+      new StorageEvent("storage", { key: PREFERENCES_STORAGE_KEY, newValue: look }),
+    );
+    await waitFor(() => expect(paged()).toBe(true));
+    await settled(300);
+    expect(bodies()[0].scrollLeft).toBe(left);
+    vi.restoreAllMocks();
+  });
+
+  it("still says so when the marked sentence is gone", async () => {
+    window.history.replaceState(null, "", `/seri/yazi-2?highlight=${MARK}`);
+    store({ highlights: { [MARK]: mark(GONE) } });
+    render(shell({ ozet: READY }));
+    await waitFor(() => expect(status()).toHaveTextContent("İşaretlediğin cümle değişti"));
+    await settled(200);
+    expect(status()).toHaveTextContent("İşaretlediğin cümle değişti");
+  });
+
+  it("stays in the archive's address", async () => {
+    window.history.replaceState(null, "", "/read/yazi-2?place=1");
+    store({ savedPlaces: { "article-2": bookmark(PLACE) } });
+    render(shell({ isSeries: false, basePath: "/read" }));
+    await waitFor(() => expect(screen.getByText(/Kaldığın/)).toBeInTheDocument());
+    await settled(200);
+    expect(query()).toBe("?place=1");
   });
 });
 

@@ -87,6 +87,8 @@ export const progressMutationSchema = z.object({
   deviceId: z.string().uuid(),
   clientUpdatedAt: isoDate,
   payload: progressRecordSchema.omit({ changeVersion: true }),
+  /** When the reader took a finished mark back, which this write carries (`keepFinished`). */
+  tookBack: isoDate.optional(),
 });
 
 export const savedPlaceMutationSchema = z.object({

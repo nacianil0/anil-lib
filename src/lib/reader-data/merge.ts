@@ -1,7 +1,7 @@
-import type { ReaderData, SyncMutation } from "./schema";
+import type { ProgressRecord, ReaderData, SyncMutation } from "./schema";
 import type { SyncResponse } from "./sync-contract";
-import { articleIdOf } from "./reading-unit";
-import { resetCovers, type SeriesReset } from "./series-reset";
+import { articleIdOf, isOzetUnit } from "./reading-unit";
+import { resetCovers, resetVersionForArticle, type SeriesReset } from "./series-reset";
 
 function compareUpdates(
   a: { clientUpdatedAt: string; deviceId: string },
@@ -105,6 +105,37 @@ export function mergeStoredReaderData(current: ReaderData, incoming: ReaderData)
   return next;
 }
 
+/**
+ * Puts a deleted copy back beside what was read after the deletion. That reading is newer than
+ * every reset the copy had heard of, even where it was begun without knowing them. A chapter
+ * opened again meanwhile keeps its finished mark, unless the account has spoken of it since.
+ * Without an account nothing tells a mark finished and taken back again in that short while
+ * from one never set, so there it comes back too.
+ */
+export function restoreReaderData(now: ReaderData, before: ReaderData): ReaderData {
+  const known = new Map(now.seriesResets.map((reset) => [reset.seriesId, reset]));
+  for (const reset of before.seriesResets) {
+    if (reset.resetVersion > (known.get(reset.seriesId)?.resetVersion ?? 0))
+      known.set(reset.seriesId, reset);
+  }
+  const current: ReaderData = {
+    ...now,
+    resetVersion: Math.max(now.resetVersion, before.resetVersion),
+    seriesResets: [...known.values()],
+  };
+  const next = mergeStoredReaderData(current, before);
+  for (const record of Object.values(before.progress)) {
+    const { articleId, completed } = record;
+    if (
+      completed &&
+      !now.progress[articleId]?.changeVersion &&
+      resetVersionForArticle(current, articleId) === resetVersionForArticle(before, articleId)
+    )
+      keepFinished(next, record);
+  }
+  return next;
+}
+
 /** Apply server-confirmed reset immediately, even while an older sync is in flight. */
 export function applySeriesReset(current: ReaderData, reset: SeriesReset): ReaderData {
   return mergeSyncResponse(current, {
@@ -124,9 +155,19 @@ function mutationKey(mutation: SyncMutation): string {
 
 /**
  * The reader has moved here since another device finished the article, before this one heard
- * of it. Their place here is the later one and stays; the finished mark stays with it.
+ * of it. Their place here is the later one and stays; the finished mark stays with it, unless
+ * they took it back here themselves after `finished` was written.
  */
-function keepFinished(data: ReaderData, articleId: string) {
+function keepFinished(data: ReaderData, finished: ProgressRecord) {
+  const { articleId } = finished;
+  const tookBack = data.outbox.some(
+    (operation) =>
+      operation.entityType === "progress" &&
+      operation.entityId === articleId &&
+      operation.tookBack &&
+      compareUpdates({ ...operation, clientUpdatedAt: operation.tookBack }, finished) > 0,
+  );
+  if (tookBack) return;
   const here = data.progress[articleId];
   if (here) data.progress[articleId] = { ...here, completed: true };
   data.outbox = data.outbox.map((operation) =>
@@ -198,6 +239,19 @@ export function mergeSyncResponse(
     highlights: { ...current.highlights },
   };
 
+  // A server from before the summaries settles their writes without taking them. Counted as
+  // never delivered, the record is offered again (`withUndeliveredOzetWrites`).
+  const refused = new Set(
+    response.errors
+      .filter((error) => error.code === "unknown_article")
+      .map((error) => error.operationId),
+  );
+  for (const { entityId, entityType, operationId } of current.outbox) {
+    const record = next.progress[entityId];
+    if (record && entityType === "progress" && refused.has(operationId) && isOzetUnit(entityId))
+      next.progress[entityId] = { ...record, changeVersion: 0 };
+  }
+
   for (const record of response.changes.progress) {
     if (
       response.resetVersion < current.resetVersion ||
@@ -205,8 +259,7 @@ export function mergeSyncResponse(
     )
       continue;
     if (!pending.has(`progress:${record.articleId}`)) next.progress[record.articleId] = record;
-    else if (record.completed && record.deviceId !== current.deviceId)
-      keepFinished(next, record.articleId);
+    else if (record.completed && record.deviceId !== current.deviceId) keepFinished(next, record);
   }
   for (const record of response.changes.savedPlaces) {
     if (!pending.has(`saved-place:${record.articleId}`)) {

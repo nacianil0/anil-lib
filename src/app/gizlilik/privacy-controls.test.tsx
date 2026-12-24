@@ -2,7 +2,8 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { LOCAL_WORKSPACE_ID } from "@/lib/auth/access";
 import { DEFAULT_PREFERENCES } from "@/lib/preferences/schema";
-import { emptyReaderData } from "@/lib/reader-data/schema";
+import { LOCAL_TRACKING_STORAGE_KEY } from "@/lib/reader-data/local-tracking";
+import { emptyReaderData, type ReaderData } from "@/lib/reader-data/schema";
 import { PREFERENCES_STORAGE_KEY, readerDataStorageKey } from "@/lib/reader/version";
 import { PrivacyControls } from "./privacy-controls";
 
@@ -75,6 +76,89 @@ describe("PrivacyControls", () => {
     expect(kept(LOCAL)).toBe("local");
   });
 
+  describe("puts back only what its step took", () => {
+    const DEVICE = "11111111-1111-4111-8111-111111111111";
+    const read = (articleId: string, scrollRatio: number, at: string, completed = false) => ({
+      articleId,
+      headingId: null,
+      scrollRatio,
+      anchor: null,
+      completed,
+      lastReadAt: at,
+      clientUpdatedAt: at,
+      deviceId: DEVICE,
+      changeVersion: 0,
+    });
+    const blob = (workspaceId: string, progress: ReaderData["progress"], more = {}) =>
+      JSON.stringify({ ...emptyReaderData(workspaceId, DEVICE), progress, ...more });
+    const progress = (key: string) => (JSON.parse(kept(key)!) as ReaderData).progress;
+    const reset = { seriesId: "ai", resetVersion: 3, articleIds: ["x", "y"] };
+
+    it("keeps what another tab read in between, with the place read last", () => {
+      window.localStorage.setItem(
+        LOCAL,
+        blob(
+          LOCAL_WORKSPACE_ID,
+          {
+            x: read("x", 0.4, "2026-12-01T10:00:00.000Z"),
+            z: read("z", 1, "2026-12-01T10:00:00.000Z", true),
+          },
+          // The series had been started over once; what is read now is no older than that.
+          { seriesResets: [reset] },
+        ),
+      );
+      render(<PrivacyControls signedIn={false} />);
+      press("Bu tarayıcıdaki okuma kayıtlarımı sil");
+      window.localStorage.setItem(
+        LOCAL,
+        blob(LOCAL_WORKSPACE_ID, {
+          y: read("y", 0.3, "2026-12-02T10:00:00.000Z"),
+          z: read("z", 0.1, "2026-12-02T10:00:00.000Z"),
+        }),
+      );
+      press("Geri al");
+      expect(progress(LOCAL)).toMatchObject({
+        x: { scrollRatio: 0.4 },
+        y: { scrollRatio: 0.3 },
+        z: { scrollRatio: 0.1, completed: true },
+      });
+      expect(kept(ACCOUNT)).toBe("account");
+      expect(screen.getByRole("status")).toHaveTextContent(/^Geri alındı\.$/);
+    });
+
+    it("leaves alone what the step did not touch", () => {
+      window.localStorage.setItem(LOCAL, blob(LOCAL_WORKSPACE_ID, {}));
+      render(<PrivacyControls signedIn={false} />);
+      press("Okuma ayarlarını sıfırla");
+      const later = blob(LOCAL_WORKSPACE_ID, { y: read("y", 0.3, "2026-12-02T10:00:00.000Z") });
+      window.localStorage.setItem(LOCAL, later);
+      window.localStorage.setItem("anil-lib:reader-data:v2:r:2", "yeni hesap");
+      press("Geri al");
+      expect(kept(PREFERENCES_STORAGE_KEY)).toBe(DARK);
+      expect(kept(LOCAL)).toBe(later);
+      expect(kept("anil-lib:reader-data:v2:r:2")).toBe("yeni hesap");
+    });
+
+    it("does not bring back an account's reading from before its last reset", () => {
+      window.localStorage.setItem(
+        ACCOUNT,
+        blob("r:1", { x: read("x", 0.4, "2026-12-01T10:00:00.000Z") }),
+      );
+      render(<PrivacyControls signedIn />);
+      press("Bu tarayıcıdaki okuma kayıtlarımı sil");
+      window.localStorage.setItem(
+        ACCOUNT,
+        blob(
+          "r:1",
+          { y: read("y", 0.3, "2026-12-02T10:00:00.000Z") },
+          { seriesResets: [reset], lastSyncAt: "2026-12-02T10:00:00.000Z" },
+        ),
+      );
+      press("Geri al");
+      expect(Object.keys(progress(ACCOUNT))).toEqual(["y"]);
+    });
+  });
+
   it("a second press takes nothing away: the first can still be undone", () => {
     render(<PrivacyControls signedIn={false} />);
     press("Bu tarayıcıdaki okuma kayıtlarımı sil");
@@ -112,6 +196,60 @@ describe("PrivacyControls", () => {
     press("Geri al");
     expect(box).toBeChecked();
     expect(kept(LOCAL)).toBe("local");
+  });
+
+  it("undoes turning the memory off before what was deleted first", () => {
+    render(<PrivacyControls signedIn={false} />);
+    const box = screen.getByRole("checkbox", { name: /kaldığım yeri bu tarayıcıda sakla/ });
+    press("Bu tarayıcıdaki okuma kayıtlarımı sil");
+    fireEvent.click(box);
+    expect(screen.getByRole("status")).toHaveTextContent(
+      /^Kapatıldı\. Hesapsız okurken bu tarayıcıda hiçbir okuma bilgisi saklanmayacak\.$/,
+    );
+    press("Geri al");
+    expect(box).toBeChecked();
+    expect([kept(LOCAL_TRACKING_STORAGE_KEY), kept(LOCAL)]).toEqual([null, null]);
+    expect(screen.getByRole("status")).toHaveTextContent(
+      /^Geri alındı\. Bu tarayıcıdaki okuma kayıtların silindi\.$/,
+    );
+    press("Geri al");
+    expect(kept(LOCAL)).toBe("local");
+    expect(screen.queryByRole("button", { name: "Geri al" })).toBeNull();
+  });
+
+  it("offers no way back from a choice the reader has already turned round", () => {
+    window.localStorage.removeItem(LOCAL);
+    render(<PrivacyControls signedIn={false} />);
+    const box = screen.getByRole("checkbox", { name: /kaldığım yeri bu tarayıcıda sakla/ });
+    fireEvent.click(box);
+    expect(screen.getByRole("button", { name: "Geri al" })).toBeVisible();
+    fireEvent.click(box);
+    expect(box).toBeChecked();
+    expect(screen.getByRole("status")).toHaveTextContent(/yeniden saklanacak\.$/);
+    expect(screen.queryByRole("button", { name: "Geri al" })).toBeNull();
+  });
+
+  it("puts reading back only with the memory on, and says it turned it on", () => {
+    render(<PrivacyControls signedIn={false} />);
+    press("Bu tarayıcıdaki okuma kayıtlarımı sil");
+    // Turned off in another tab since.
+    window.localStorage.setItem(LOCAL_TRACKING_STORAGE_KEY, "off");
+    press("Geri al");
+    expect([kept(LOCAL_TRACKING_STORAGE_KEY), kept(LOCAL)]).toEqual([null, "local"]);
+    expect(screen.getByRole("checkbox")).toBeChecked();
+    expect(screen.getByRole("status")).toHaveTextContent(
+      "Geri alındı. Hesapsız okurken kaldığın yer bu tarayıcıda yeniden saklanacak.",
+    );
+  });
+
+  it("leaves the memory off where the step took no reading kept without an account", () => {
+    window.localStorage.setItem(LOCAL_TRACKING_STORAGE_KEY, "off");
+    window.localStorage.removeItem(LOCAL);
+    render(<PrivacyControls signedIn={false} />);
+    press("Bu tarayıcıdaki okuma kayıtlarımı sil");
+    press("Geri al");
+    expect([kept(LOCAL_TRACKING_STORAGE_KEY), kept(ACCOUNT)]).toEqual(["off", "account"]);
+    expect(screen.getByRole("status")).toHaveTextContent(/^Geri alındı\.$/);
   });
 
   it("brings the outcome into view each time", () => {

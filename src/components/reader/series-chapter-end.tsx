@@ -7,7 +7,7 @@ import { pad, UI } from "@/lib/content/labels";
 import type { AdjacentArticle } from "@/lib/content/types";
 import type { ReadingView } from "@/lib/reader-data/reading-unit";
 import { useReaderData } from "@/lib/reader-data/use-reader-data";
-import { withView } from "@/lib/reader/reading-view";
+import { useChapterHref } from "@/lib/reader/use-chapter-href";
 import { cn } from "@/lib/utils";
 import { ChapterCompletion } from "./chapter-completion";
 import { SyncLine } from "./sync-status";
@@ -41,6 +41,7 @@ export function SeriesChapterEnd({
   homeHref?: string;
 }) {
   const { mode } = useReaderData();
+  const hrefOf = useChapterHref(basePath, linkView);
 
   return (
     <section aria-labelledby="chapter-end-title" className="chapter-end">
@@ -51,11 +52,7 @@ export function SeriesChapterEnd({
       </h2>
       <nav aria-label={UI.chapterNavigation} className="mt-2 flex flex-col items-start text-sm">
         {next ? (
-          <Link
-            href={withView(`${basePath}/${next.slug}`, linkView)}
-            rel="next"
-            className={MAIN_LINK}
-          >
+          <Link href={hrefOf(next.slug)} rel="next" className={MAIN_LINK}>
             <span>
               <span className="tabular-nums">{pad(next.readingOrder)}</span> · {next.title}
             </span>
@@ -72,11 +69,7 @@ export function SeriesChapterEnd({
           </>
         )}
         {prev && (
-          <Link
-            href={withView(`${basePath}/${prev.slug}`, linkView)}
-            rel="prev"
-            className={cn(QUIET_LINK, "mt-3 max-w-full")}
-          >
+          <Link href={hrefOf(prev.slug)} rel="prev" className={cn(QUIET_LINK, "mt-3 max-w-full")}>
             <ArrowLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span className="py-1.5">{`${UI.previousChapter}: ${prev.title}`}</span>
           </Link>

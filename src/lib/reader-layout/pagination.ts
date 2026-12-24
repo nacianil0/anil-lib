@@ -7,6 +7,13 @@ export type PageMetrics = {
   maxScrollLeft: number;
 };
 
+/**
+ * In pages. The browser rounds the widths it reports to whole pixels, so an offset that is a
+ * page boundary measures a hair to either side of it. It must stay well below the gap between
+ * the columns, about a twentieth of a page: a marked word can start right before that gap.
+ */
+const ROUNDING_SLACK = 0.02;
+
 export function clampPage(pageIndex: number, pageCount: number): number {
   return Math.round(clamp(pageIndex, 0, Math.max(0, pageCount - 1)));
 }
@@ -23,7 +30,10 @@ export function pageMetrics(
   const pageCount =
     safeWidth <= 0 || pageStep <= 0
       ? 1
-      : Math.max(1, Math.ceil((Math.max(safeWidth, scrollWidth) + safeGap) / pageStep));
+      : Math.max(
+          1,
+          Math.ceil((Math.max(safeWidth, scrollWidth) + safeGap) / pageStep - ROUNDING_SLACK),
+        );
   /*
    * The last page is usually a short one: the columns end where the text ends and
    * the container cannot be scrolled past that. Deriving the end from the page
@@ -62,7 +72,8 @@ export function scrollLeftForPage(pageIndex: number, metrics: PageMetrics): numb
 
 export function pageForLogicalOffset(offset: number, metrics: PageMetrics): number {
   if (metrics.pageStep <= 0) return 0;
-  return clampPage(Math.floor(Math.max(0, offset) / metrics.pageStep), metrics.pageCount);
+  const page = Math.floor(Math.max(0, offset) / metrics.pageStep + ROUNDING_SLACK);
+  return clampPage(page, metrics.pageCount);
 }
 
 /** A page command always holds this long: the smooth scroll may not have started moving yet. */

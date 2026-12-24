@@ -24,6 +24,23 @@ function passesWithoutSession(pathname: string): boolean {
   );
 }
 
+/**
+ * A page leads to the sign-in screen and back. A request from the page's own code gets an
+ * answer it can read instead: it would take the sign-in page for a broken connection.
+ */
+function refuse(request: NextRequest, next: string) {
+  if (request.nextUrl.pathname.startsWith("/api/")) {
+    return NextResponse.json(
+      { error: "unauthorized" },
+      { status: 401, headers: { "Cache-Control": "no-store" } },
+    );
+  }
+  const url = request.nextUrl.clone();
+  url.pathname = "/login";
+  url.searchParams.set("next", safeNextPath(next));
+  return NextResponse.redirect(url);
+}
+
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
@@ -33,10 +50,7 @@ export async function middleware(request: NextRequest) {
 
   if (!config) {
     if (isGateIntended() || process.env.NODE_ENV === "production") {
-      const url = request.nextUrl.clone();
-      url.pathname = "/login";
-      url.searchParams.set("next", safeNextPath(pathname));
-      return NextResponse.redirect(url);
+      return refuse(request, pathname);
     }
     return NextResponse.next();
   }
@@ -46,10 +60,7 @@ export async function middleware(request: NextRequest) {
     return NextResponse.next();
   }
 
-  const url = request.nextUrl.clone();
-  url.pathname = "/login";
-  url.searchParams.set("next", safeNextPath(`${pathname}${request.nextUrl.search}`));
-  return NextResponse.redirect(url);
+  return refuse(request, `${pathname}${request.nextUrl.search}`);
 }
 
 export const config = {

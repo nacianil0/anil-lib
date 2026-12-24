@@ -2,7 +2,11 @@ import { act, cleanup, render, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { LOCAL_WORKSPACE_ID } from "@/lib/auth/access";
 import { readerDataStorageKey } from "@/lib/reader/version";
-import { LOCAL_TRACKING_STORAGE_KEY, setLocalTrackingEnabled } from "./local-tracking";
+import {
+  clearLocalReadingData,
+  LOCAL_TRACKING_STORAGE_KEY,
+  setLocalTrackingEnabled,
+} from "./local-tracking";
 
 const hoisted = vi.hoisted(() => ({ syncCalls: 0, resetCalls: 0 }));
 
@@ -157,6 +161,74 @@ describe("reading without an account", () => {
     expect(latest?.entryOf("article-1").scrollRatio).toBe(0.5);
     // …but nothing reaches storage.
     expect(window.localStorage.getItem(KEY)).toBeNull();
+  });
+
+  describe("while another tab changes what this browser keeps", () => {
+    /** Does it as another tab would, and lets this one hear of each key. */
+    function elsewhere(change: () => void) {
+      const keys = [LOCAL_TRACKING_STORAGE_KEY, KEY];
+      const before = keys.map((key) => window.localStorage.getItem(key));
+      change();
+      act(() => {
+        keys.forEach((key, index) => {
+          const newValue = window.localStorage.getItem(key);
+          if (newValue !== before[index])
+            window.dispatchEvent(new StorageEvent("storage", { key, newValue }));
+        });
+      });
+    }
+    const pause = () => act(() => new Promise<void>((resolve) => setTimeout(resolve, 300)));
+
+    async function readTwo() {
+      const page = renderLocal();
+      await waitFor(() => expect(latest?.ready).toBe(true));
+      act(() => {
+        latest!.setCompleted("article-1", true);
+        latest!.setCurrentArticle("article-2");
+        latest!.recordPosition("article-2", null, 0.4, null);
+      });
+      return page;
+    }
+
+    it("a deleted record does not come back with the next scroll", async () => {
+      await readTwo();
+      elsewhere(clearLocalReadingData);
+      await pause();
+      expect(stored()).toBeNull();
+      expect(latest?.data.progress).toEqual({});
+      act(() => latest!.recordPosition("article-2", null, 0.45, null));
+      await waitFor(() => expect(stored()).not.toBeNull());
+      expect(Object.keys(stored()!.progress as object)).toEqual(["article-2"]);
+      expect(stored()!.currentArticleId).toBe("article-2");
+    });
+
+    it("clearing the whole storage counts as deleting it", async () => {
+      await readTwo();
+      window.localStorage.clear();
+      act(() => {
+        window.dispatchEvent(new StorageEvent("storage", { key: null, newValue: null }));
+      });
+      expect(latest?.data.progress).toEqual({});
+    });
+
+    it("writes nothing once keeping is turned off, and keeps again when turned on", async () => {
+      const page = await readTwo();
+      elsewhere(() => setLocalTrackingEnabled(false));
+      expect(latest?.keepsLocalReading).toBe(false);
+      act(() => latest!.recordPosition("article-2", null, 0.5, null));
+      await pause();
+      expect(stored()).toBeNull();
+      // Reading itself goes on.
+      expect(latest?.entryOf("article-2").scrollRatio).toBe(0.5);
+
+      elsewhere(() => setLocalTrackingEnabled(true));
+      expect(latest?.keepsLocalReading).toBe(true);
+      act(() => latest!.recordPosition("article-2", null, 0.6, null));
+      await waitFor(() => expect(stored()).not.toBeNull());
+      elsewhere(() => setLocalTrackingEnabled(false));
+      page.unmount();
+      expect(stored()).toBeNull();
+    });
   });
 
   it("keeps reading when storage throws on every call", async () => {

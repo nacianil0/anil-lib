@@ -231,6 +231,55 @@ test.describe("opening an account", () => {
     await expect(heading(page)).toHaveText("Kurtarma kodunu kaydet");
   });
 
+  test("an answer that never arrives does not send the reader the wrong way", async ({
+    browser,
+  }) => {
+    /** The server does the work of the next post to this page; its answer is lost on the way. */
+    const loseAnswer = (page: Page, address: string) => {
+      let lost = false;
+      return page.route(
+        (url) => url.pathname === address,
+        async (route) => {
+          if (lost || route.request().method() !== "POST") return route.fallback();
+          lost = true;
+          expect((await route.fetch()).status()).toBe(200);
+          await route.abort("connectionreset");
+        },
+      );
+    };
+    const said = (page: Page) => main(page).getByRole("alert");
+
+    const first = await person(browser);
+    const name = newName();
+    await openForm(first);
+    await loseAnswer(first, "/kayit");
+    await fillIn(first, name, PASSWORD);
+    await button(first, "Hesap aç").click();
+    await expect(said(first)).toContainText("hesabın açılmış olabilir. Önce aynı bilgilerle giriş");
+    await enter(await person(browser), name, PASSWORD);
+
+    const { name: other, code } = await openAccount(await person(browser));
+    const page = await person(browser);
+    await openForm(page, "/hesap-kurtar");
+    await loseAnswer(page, "/hesap-kurtar");
+    await username(page).fill(other);
+    await page.getByLabel("Kurtarma kodu", { exact: true }).fill(code);
+    await password(page, "Yeni parola").fill(NEW_PASSWORD);
+    await button(page, "Parolamı yenile").click();
+    await expect(said(page)).toContainText("Önce yeni parolanla giriş yapmayı dene.");
+    await expect(said(page)).toContainText("Hesabım'dan bir tane daha al.");
+    await enter(page, other, NEW_PASSWORD);
+
+    const row = await openRow(page, "Parolayı değiştir");
+    await loseAnswer(page, "/hesap");
+    await row.getByLabel("Şu anki parola", { exact: true }).fill(NEW_PASSWORD);
+    await row.getByLabel("Yeni parola", { exact: true }).fill(PASSWORD);
+    await button(page, "Parolayı değiştir").click();
+    await expect(said(page)).toContainText("Önce çıkış yapıp yeni parolanla giriş yapmayı dene");
+    await signOut(page);
+    await enter(page, other, PASSWORD);
+  });
+
   test("a taken name is said at the name, with the focus on it", async ({ browser }) => {
     const { name } = await openAccount(await person(browser));
     const page = await person(browser);
@@ -552,6 +601,29 @@ test.describe("signing in and out", () => {
       "href",
       `/seri/${FIRST.slug}`,
     );
+  });
+
+  test("signing in again opens the chapter the way the link did", async ({ browser }) => {
+    const page = await person(browser);
+    const { name } = await openAccount(page);
+    const elsewhere = await person(browser);
+    await enter(elsewhere, name, PASSWORD);
+    const row = await openRow(elsewhere, "Parolayı değiştir");
+    await row.getByLabel("Şu anki parola", { exact: true }).fill(PASSWORD);
+    await row.getByLabel("Yeni parola", { exact: true }).fill(NEW_PASSWORD);
+    await row.getByRole("button", { name: "Parolayı değiştir" }).click();
+    await expect(row.getByRole("status").filter({ hasText: "Parolan değişti" })).toBeVisible();
+
+    // Here the cookie still looks good; only the chapter's page learns that it is not.
+    const address = `/darbogaz/${chaptersOf("series-darbogaz")[0].slug}?gorunum=tam`;
+    await page.goto(address);
+    await page.waitForURL("**/login?**");
+    await hydrated(page, "main form");
+    await fillIn(page, name, NEW_PASSWORD);
+    await button(page, "Giriş yap").click();
+    await page.waitForURL((url) => url.pathname.startsWith("/darbogaz/"));
+    const { pathname, search } = new URL(page.url());
+    expect(`${pathname}${search}`).toBe(address);
   });
 
   test("what was read without an account is mentioned once, not counted", async ({ browser }) => {
@@ -1005,7 +1077,191 @@ test.describe("the account's place in a chapter", () => {
   });
 });
 
+/** A chapter left open in a tab while something changes in another tab of the same browser. */
+test.describe("a chapter left open", () => {
+  const address = `/seri/${FIRST.slug}?gorunum=tam`;
+
+  const store = (page: Page, prefix: string) =>
+    page.evaluate((prefix) => {
+      const key = Object.keys(localStorage).find((name) => name.startsWith(prefix));
+      return key
+        ? (JSON.parse(localStorage.getItem(key)!) as {
+            progress: Record<string, { scrollRatio: number; completed: boolean }>;
+            outbox: unknown[];
+          })
+        : null;
+    }, prefix);
+
+  async function openChapter(page: Page) {
+    await page.goto(address);
+    await hydrated(page);
+  }
+
+  /** Reads on a little; long enough for a throttled write and an answer. */
+  async function readOn(page: Page) {
+    await page.bringToFront();
+    await page.mouse.move(700, 500);
+    await page.mouse.wheel(0, 900);
+    await page.waitForTimeout(1_500);
+  }
+
+  test("never carries one account's reading into another", async ({ browser }) => {
+    const tab = await person(browser);
+    const { name } = await openAccount(tab);
+    await openChapter(tab);
+    await readOn(tab);
+    const mine = Object.keys((await store(tab, ACCOUNT_KEY))!.progress);
+    expect(mine).toContain(FIRST.articleId);
+
+    const other = await tab.context().newPage();
+    await signOut(other);
+    await openAccount(other);
+    await readOn(tab);
+    const held = await other.evaluate(async () => {
+      const response = await fetch("/api/reader-sync", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ cursor: 0, resetVersion: null, operations: [] }),
+      });
+      return (await response.json()) as { changes: { progress: unknown[] } };
+    });
+    expect(held.changes.progress).toEqual([]);
+    await expect(tab.getByText("Oturumun kapanmış").first()).toBeVisible();
+    // What was read meanwhile waits for its own account.
+    expect((await store(tab, ACCOUNT_KEY))!.outbox.length).toBeGreaterThan(0);
+    await signOut(other);
+    await enter(other, name, PASSWORD);
+    await readOn(tab);
+    await expect.poll(async () => (await store(tab, ACCOUNT_KEY))!.outbox.length).toBe(0);
+  });
+
+  test("says that the session has ended, and leads back in with nothing lost", async ({
+    browser,
+  }) => {
+    const tab = await person(browser);
+    const { name } = await openAccount(tab);
+    await openChapter(tab);
+    await readOn(tab);
+    await signOut(await tab.context().newPage());
+    await readOn(tab);
+    await expect(tab.getByText("Oturumun kapanmış").first()).toBeVisible();
+    const place = (await store(tab, ACCOUNT_KEY))!.progress[FIRST.articleId].scrollRatio;
+    expect((await store(tab, ACCOUNT_KEY))!.outbox.length).toBeGreaterThan(0);
+
+    await tab.getByRole("link", { name: "Giriş yap", exact: true }).first().click();
+    await tab.waitForURL("**/login?**");
+    await hydrated(tab, "main form");
+    await fillIn(tab, name, PASSWORD);
+    await button(tab, "Giriş yap").click();
+    await tab.waitForURL((url) => url.pathname === `/seri/${FIRST.slug}`);
+    await hydrated(tab);
+    await expect.poll(async () => (await store(tab, ACCOUNT_KEY))!.outbox.length).toBe(0);
+    expect((await store(tab, ACCOUNT_KEY))!.progress[FIRST.articleId].scrollRatio).toBeCloseTo(
+      place,
+      1,
+    );
+  });
+
+  test("does not bring back a reading deleted, or no longer kept, elsewhere", async ({
+    browser,
+  }) => {
+    const tab = await person(browser);
+    await leaveReading(tab, [reading(SECOND.articleId, 1)]);
+    await openChapter(tab);
+    await readOn(tab);
+    const settings = await tab.context().newPage();
+    await settings.goto("/gizlilik");
+    const remove = button(settings, "Bu tarayıcıdaki okuma kayıtlarımı sil");
+    await expect(remove).toBeEnabled();
+    await remove.click();
+    await readOn(tab);
+    expect(Object.keys((await store(tab, LOCAL_KEY))!.progress)).toEqual([FIRST.articleId]);
+
+    await settings.bringToFront();
+    await settings.getByRole("checkbox", { name: /kaldığım yeri bu tarayıcıda sakla/ }).uncheck();
+    await readOn(tab);
+    expect(await store(tab, LOCAL_KEY)).toBeNull();
+    await tab.goto("/");
+    expect(await store(settings, LOCAL_KEY)).toBeNull();
+  });
+
+  test("does not make the record of a deleted account again", async ({ browser }) => {
+    const tab = await person(browser);
+    const { name } = await openAccount(tab);
+    await openChapter(tab);
+    await readOn(tab);
+    const account = await tab.context().newPage();
+    const row = await openRow(account, "Hesabı sil");
+    await row.getByLabel("Şu anki parola", { exact: true }).fill(PASSWORD);
+    await row.getByLabel(`Onaylamak için kullanıcı adını yaz: ${name}`).fill(name);
+    await row.getByRole("button", { name: "Hesabımı kalıcı olarak sil" }).click();
+    await account.waitForURL((url) => url.pathname === "/");
+    await expect.poll(() => store(account, ACCOUNT_KEY)).toBeNull();
+    await readOn(tab);
+    expect(await store(tab, ACCOUNT_KEY)).toBeNull();
+    await expect(tab.getByText("Oturumun kapanmış").first()).toBeVisible();
+    await tab.goto("/");
+    expect(await store(account, ACCOUNT_KEY)).toBeNull();
+  });
+});
+
 test.describe("what this browser keeps", () => {
+  test("putting it back keeps what another tab read in between", async ({ browser }) => {
+    const page = await person(browser);
+    await leaveReading(page, [reading(SECOND.articleId, 0.4)]);
+    await page.goto("/gizlilik");
+    const remove = button(page, "Bu tarayıcıdaki okuma kayıtlarımı sil");
+    await expect(remove).toBeEnabled();
+    await remove.click();
+
+    const chapter = await page.context().newPage();
+    await chapter.goto(`/seri/${FIRST.slug}?gorunum=tam`);
+    await hydrated(chapter);
+    await chapter.mouse.move(700, 500);
+    await chapter.mouse.wheel(0, 900);
+    await chapter.waitForTimeout(1_000);
+    const progress = () =>
+      page.evaluate(
+        (key) =>
+          (
+            JSON.parse(localStorage.getItem(key) ?? "null") as {
+              progress: Record<string, { scrollRatio: number }>;
+            } | null
+          )?.progress ?? {},
+        LOCAL_KEY,
+      );
+    const between = (await progress())[FIRST.articleId].scrollRatio;
+    expect(between).toBeGreaterThan(0);
+
+    await page.bringToFront();
+    await button(page, "Geri al").click();
+    await expect(main(page).getByRole("status")).toHaveText("Geri alındı.");
+    expect(await progress()).toMatchObject({
+      [FIRST.articleId]: { scrollRatio: between },
+      [SECOND.articleId]: { scrollRatio: 0.4 },
+    });
+  });
+
+  test("the policy page tells an account the owner added what the owner sees", async ({
+    browser,
+  }) => {
+    const owner = await person(browser);
+    await signIn(owner, "/yonetim");
+    await hydrated(owner, "main button");
+    await button(owner, "Kullanıcı ekle").click();
+    const name = newName("kisi");
+    await fillIn(owner, name, "abcd1234");
+    await button(owner, "Kullanıcı oluştur").click();
+    await expect(main(owner).getByRole("status").filter({ hasText: name })).toBeVisible();
+
+    const user = await person(browser);
+    await enter(user, name, "abcd1234", "/gizlilik");
+    await expect(main(user)).toContainText("Site sahibinin gördükleri:");
+    await expect(main(user)).not.toContainText("kendin silebilirsin");
+    await main(user).getByRole("link", { name: "site sahibinden iste" }).click();
+    await expect(user.locator("#iletisim")).toBeInViewport();
+  });
+
   test("deleting it says so on screen, and pressing again does not cost the way back", async ({
     browser,
   }) => {

@@ -3,7 +3,10 @@ import {
   chaptersOf,
   hydrated,
   LOCAL_KEY,
+  preferLook,
   preferOzet,
+  PREFERENCES_KEY,
+  reading,
   signIn,
   storedReading,
   syncAnswer,
@@ -108,6 +111,100 @@ test.describe("switching views", () => {
     expect(box.height).toBeGreaterThanOrEqual(44);
     expect(box.width).toBeGreaterThanOrEqual(44);
     await context.close();
+  });
+});
+
+test.describe("another device's reading", () => {
+  test.skip(!first, "no chapter has a summary yet");
+
+  for (const [where, share] of [
+    ["behind", 0.1],
+    ["further on", 0.9],
+  ] as const) {
+    test(`${where} never moves a reader who has only looked at the summary since`, async ({
+      page,
+    }) => {
+      await open(page, address(first!));
+      const words = await full(page)
+        .locator("> p")
+        .evaluateAll((blocks) => blocks.map((block) => block.textContent!));
+      let elsewhere: unknown[] = [];
+      await page.route("**/api/reader-sync", async (route) => {
+        await route.fulfill(syncAnswer({ progress: elsewhere }));
+        elsewhere = [];
+      });
+      await signIn(page, address(first!));
+      await hydrated(page);
+      await page.waitForTimeout(500);
+      await scrollToShare(page, 0.5);
+      const line = await readingLine(page);
+      await choice(page, "Özet").click();
+      await expect(ozet(page)).toBeVisible();
+      await page.waitForTimeout(500);
+      await choice(page, "Tam metin").click();
+      await expect.poll(() => readingLine(page)).toBe(line);
+      await page.waitForTimeout(500);
+
+      const index = Math.floor(words.length * share);
+      elsewhere = [
+        {
+          ...reading(first!.articleId, share, new Date().toISOString()),
+          anchor: {
+            exactText: words[index].slice(0, 200),
+            prefixText: "",
+            suffixText: "",
+            blockIndex: index,
+            blockOffset: 0,
+          },
+        },
+      ];
+      // As it does when the reader comes back to the tab.
+      await page.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
+      await expect.poll(() => elsewhere.length).toBe(0);
+      await page.waitForTimeout(1500);
+      expect(await readingLine(page)).toBe(line);
+      await expect(page.getByText("Başka bir cihazda daha ileri okumuştun")).toHaveCount(
+        share > 0.5 ? 1 : 0,
+      );
+    });
+  }
+});
+
+test.describe("two columns", () => {
+  test.skip(!first, "no chapter has a summary yet");
+
+  /** Pages of the text itself, by where its last words stand: a page is two columns wide. */
+  const pagesOfText = (page: Page) =>
+    ozet(page).evaluate((body) => {
+      const gap = parseFloat(getComputedStyle(body).columnGap);
+      const words = document.createRange();
+      words.selectNodeContents(body);
+      const end = Math.max(...[...words.getClientRects()].map((line) => line.right));
+      const width = end - body.getBoundingClientRect().left + body.scrollLeft;
+      return Math.ceil(Math.round(((width + gap) / (body.clientWidth + gap)) * 2) / 2);
+    });
+
+  test("a summary of two full pages has two, and turns on and back", async ({ page }) => {
+    await page.setViewportSize({ width: 1366, height: 768 });
+    await preferLook(page, { readingMode: "paged" });
+    let found = false;
+    for (const chapter of chapters.filter((entry) => entry.hasOzet).slice(0, 8)) {
+      await open(page, address(chapter, "?gorunum=ozet"));
+      await page.evaluate(() => document.fonts.ready.then(() => undefined));
+      await expect(page.getByText(/^Sayfa 1 \/ \d+$/)).toBeVisible();
+      found = (await pagesOfText(page)) === 2;
+      if (found) break;
+    }
+    test.skip(!found, "no summary of two pages among the first chapters");
+
+    const left = () => ozet(page).evaluate((body) => Math.round(body.scrollLeft));
+    await expect(page.getByText("Sayfa 1 / 2", { exact: true })).toBeVisible();
+    await page.getByRole("button", { name: "Sonraki sayfa" }).click();
+    await expect(page.getByText("Sayfa 2 / 2", { exact: true })).toBeVisible();
+    await expect.poll(left).toBeGreaterThan(600);
+    await page.getByRole("button", { name: "Önceki sayfa" }).click();
+    await expect(page.getByText("Sayfa 1 / 2", { exact: true })).toBeVisible();
+    await expect.poll(left).toBe(0);
   });
 });
 
@@ -337,6 +434,84 @@ test.describe("from chapter to chapter", () => {
   });
 });
 
+test.describe("stepping back out of a chapter", () => {
+  test.skip(!pair, "no two neighbouring chapters have a summary yet");
+
+  /** Into a chapter from the series' page, some way into its full text, and to the summary. */
+  async function chooseOzetOnTheWay(page: Page) {
+    await page.goto("/seri");
+    await page.locator(`a[href="/seri/${pair!.slug}"]`).first().click();
+    await page.waitForURL(`**${address(pair!)}`);
+    await hydrated(page);
+    await scrollToShare(page, 0.3);
+    await choice(page, "Özet").click();
+    await expect(ozet(page)).toBeVisible();
+    await page.goBack();
+    await expect(full(page)).toBeVisible();
+    // Long enough for the browser and the reader both to have put the text at its place.
+    await page.waitForTimeout(800);
+    expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(300);
+  }
+  const next = () => chapters[chapters.indexOf(pair!) + 1];
+
+  test("keeps the summary for the chapters to come", async ({ page }) => {
+    await chooseOzetOnTheWay(page);
+    await page.goBack();
+    await page.waitForURL(/\/seri$/);
+    await open(page, address(next()));
+    await expect(ozet(page)).toBeVisible();
+  });
+
+  test("gives it up once the reader reads on in the full text", async ({ page }) => {
+    await chooseOzetOnTheWay(page);
+    await page.mouse.move(700, 450);
+    await page.mouse.wheel(0, 400);
+    await page.waitForTimeout(400);
+    await page.goBack();
+    await page.waitForURL(/\/seri$/);
+    await open(page, address(next()));
+    await expect(full(page)).toBeVisible();
+  });
+
+  test("into one left in the full text counts only once the reader reads on there", async ({
+    page,
+  }) => {
+    const chosen = () =>
+      page.evaluate((key) => JSON.parse(localStorage.getItem(key)!).readingView, PREFERENCES_KEY);
+    await open(page, address(pair!));
+    await scrollToShare(page, 0.3);
+    await page.locator(`aside a[href="${address(next())}"]`).click();
+    await page.waitForURL(`**${address(next())}`);
+    await expect(page.locator("main h1")).toContainText(next().title);
+    await choice(page, "Özet").click();
+    await expect(ozet(page)).toBeVisible();
+    await page.goBack();
+    await expect(full(page)).toBeVisible();
+    await page.goBack();
+    await page.waitForURL(`**${address(pair!)}`);
+    await expect(page.locator("main h1")).toContainText(pair!.title);
+    await expect(full(page)).toBeVisible();
+    // Long enough for the browser and the reader both to have put the text at its place.
+    await page.waitForTimeout(1000);
+    expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(300);
+    expect(await chosen()).toBe("ozet");
+    await page.mouse.move(700, 450);
+    await page.mouse.wheel(0, 400);
+    await expect.poll(chosen).toBe("tam");
+  });
+
+  test("goes on to the next chapter in the view on screen", async ({ page }) => {
+    await chooseOzetOnTheWay(page);
+    // By the side bar, which needs no scrolling in the text. The link names the view for as
+    // long as the reader's own choice is the summary; following it makes the full text that.
+    await page.locator(`aside a[href="${address(next(), "?gorunum=tam")}"]`).click();
+    await page.waitForURL((url) => url.pathname === address(next()));
+    await expect(page.locator("main h1")).toContainText(next().title);
+    await expect(full(page)).toBeVisible();
+    await expect(ozet(page)).toBeHidden();
+  });
+});
+
 test.describe("a chapter without a summary", () => {
   test.skip(!without || !first, "every chapter has a summary");
 
@@ -432,6 +607,272 @@ test.describe("addresses", () => {
   });
 });
 
+test.describe("a link to a bookmark or a mark", () => {
+  test.skip(!first, "no chapter has a summary yet");
+
+  const spot = (page: Page) =>
+    page.evaluate(() => ({
+      search: window.location.search,
+      byRouter: Boolean(window.history.state?.__NA),
+      view: window.history.state?.gorunum,
+    }));
+
+  /** Reads far beyond the spot the address led to, reloads, and expects to be there again. */
+  async function readOnAndReload(page: Page) {
+    await expect.poll(() => spot(page)).toEqual({ search: "?x=1", byRouter: true, view: "tam" });
+    await scrollToShare(page, 0.6);
+    const line = await readingLine(page);
+    await page.reload();
+    await hydrated(page);
+    await expect.poll(() => readingLine(page)).toBe(line);
+    await page.waitForTimeout(800);
+    expect(await readingLine(page)).toBe(line);
+  }
+
+  test("leads to the bookmark once; a reload opens where the reader read last", async ({
+    page,
+  }) => {
+    await open(page, address(first!));
+    await scrollToShare(page, 0.2);
+    const line = await readingLine(page);
+    await page.getByRole("button", { name: /^İşaretler/ }).click();
+    await page.getByRole("button", { name: "Buraya yer imi koy" }).click();
+    await scrollToShare(page, 0.5);
+
+    await open(page, address(first!, "?place=1&x=1"));
+    await expect.poll(() => readingLine(page)).toBe(line);
+    await readOnAndReload(page);
+  });
+
+  test("leads to the mark once; a reload opens where the reader read last", async ({ page }) => {
+    await open(page, address(first!));
+    await full(page)
+      .locator("> p")
+      .nth(3)
+      .evaluate((block) => {
+        const text = document.createTreeWalker(block, NodeFilter.SHOW_TEXT).nextNode()!;
+        window.getSelection()!.setBaseAndExtent(text, 0, text, 20);
+        block.scrollIntoView({ block: "center" });
+      });
+    await page.getByRole("button", { name: "İşaretle", exact: true }).click();
+    const id = Object.keys((await storedReading(page)).highlights)[0];
+
+    await open(page, address(first!, `?highlight=${id}&x=1`));
+    await expect(full(page).locator("> p").nth(3)).toBeInViewport();
+    await page.waitForTimeout(800);
+    await readOnAndReload(page);
+  });
+
+  /** Marks the words the test has selected and opens the chapter by the link to them. */
+  async function openAtMark(page: Page) {
+    await page.getByRole("button", { name: "İşaretle", exact: true }).click();
+    const id = Object.keys((await storedReading(page)).highlights)[0];
+    await open(page, address(first!, `?highlight=${id}`));
+    // The way to the mark is a smooth scroll; the place is written once it rests.
+    await page.waitForTimeout(2000);
+  }
+
+  test("leads to the page of a word at the right edge of the right column", async ({ page }) => {
+    await page.setViewportSize({ width: 1366, height: 768 });
+    await preferLook(page, { readingMode: "paged" });
+    await open(page, address(first!));
+    await page.evaluate(() => document.fonts.ready.then(() => undefined));
+    await page.waitForTimeout(500);
+    await page.getByRole("button", { name: "Sonraki sayfa" }).click();
+    await expect(page.getByText(/^Sayfa 2 \/ \d+$/)).toBeVisible();
+    await page.waitForTimeout(1000);
+    /** Selects a word that starts in the last tenth of this page, just before the gap. */
+    const found = await full(page).evaluate((body) => {
+      const { left } = body.getBoundingClientRect();
+      const page = body.clientWidth + parseFloat(getComputedStyle(body).columnGap);
+      const texts = document.createTreeWalker(body, NodeFilter.SHOW_TEXT);
+      for (let node = texts.nextNode(); node; node = texts.nextNode()) {
+        if (!node.parentElement!.closest("p")) continue;
+        for (const word of node.textContent!.matchAll(/\p{L}{2,}/gu)) {
+          const range = document.createRange();
+          range.setStart(node, word.index);
+          range.setEnd(node, word.index + word[0].length);
+          const at = (range.getBoundingClientRect().left - left) / page;
+          if (range.getClientRects().length !== 1 || at < 0.9 || at >= 1) continue;
+          window.getSelection()!.removeAllRanges();
+          window.getSelection()!.addRange(range);
+          return true;
+        }
+      }
+      return false;
+    });
+    test.skip(!found, "no such word on the second page");
+    await openAtMark(page);
+    await expect(page.getByText(/^Sayfa 2 \/ \d+$/)).toBeVisible();
+  });
+
+  for (const readOn of [false, true]) {
+    const who = readOn ? "a reader who has read on from the mark" : "a reader at the mark";
+    test(`two columns and back keep ${who} at their paragraph`, async ({ page }) => {
+      await page.setViewportSize({ width: 1366, height: 768 });
+      await preferLook(page, { readingMode: "flow" });
+      await open(page, address(first!));
+      const count = await full(page).locator("> p").count();
+      await full(page)
+        .locator("> p")
+        .nth(Math.floor(count / 4))
+        .evaluate((block) => {
+          const text = document.createTreeWalker(block, NodeFilter.SHOW_TEXT).nextNode()!;
+          window.getSelection()!.setBaseAndExtent(text, 0, text, 20);
+          block.scrollIntoView({ block: "center" });
+        });
+      await openAtMark(page);
+      if (readOn) await scrollToShare(page, 0.6);
+
+      const line = await readingLine(page);
+      const layout = async (mode: "Akış" | "Sayfalı") => {
+        await page.getByRole("button", { name: "Okuma ayarları" }).click();
+        const settings = page.getByRole("dialog", { name: "Okuma ayarları" });
+        await settings.getByText(mode, { exact: true }).click();
+        await page.keyboard.press("Escape");
+        await page.waitForTimeout(800);
+      };
+      await layout("Sayfalı");
+      const onPage = () =>
+        full(page).evaluate((body, line) => {
+          const block = [...body.querySelectorAll("p")].find((p) =>
+            p.textContent!.startsWith(line),
+          )!;
+          const frame = body.getBoundingClientRect();
+          return [...block.getClientRects()].some(
+            (box) => box.left >= frame.left - 1 && box.left < frame.right,
+          );
+        }, line);
+      await expect(page.getByText(/^Sayfa 1 \//)).toHaveCount(0);
+      expect(await onPage()).toBe(true);
+      await layout("Akış");
+      await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(600);
+    });
+  }
+
+  test("a look at the summary and two columns keep a reader who has read on from the bookmark", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1366, height: 768 });
+    await preferLook(page, { readingMode: "flow" });
+    await open(page, address(first!));
+    await scrollToShare(page, 0.2);
+    await page.getByRole("button", { name: /^İşaretler/ }).click();
+    await page.getByRole("button", { name: "Buraya yer imi koy" }).click();
+    await open(page, address(first!, "?place=1"));
+    await expect(page.getByText("Kaldığın yerdesin")).toBeVisible();
+    await page.waitForTimeout(500);
+    await scrollToShare(page, 0.6);
+    const line = await readingLine(page);
+
+    await choice(page, "Özet").click();
+    await expect(ozet(page)).toBeVisible();
+    await page.waitForTimeout(500);
+    await choice(page, "Tam metin").click();
+    await expect.poll(() => readingLine(page)).toBe(line);
+    for (const mode of ["Sayfalı", "Akış"]) {
+      await page.getByRole("button", { name: "Okuma ayarları" }).click();
+      const settings = page.getByRole("dialog", { name: "Okuma ayarları" });
+      await settings.getByText(mode, { exact: true }).click();
+      await page.keyboard.press("Escape");
+      await page.waitForTimeout(800);
+    }
+    await expect.poll(() => readingLine(page)).toBe(line);
+  });
+
+  test("is let go by a reader who scrolls before the account has answered", async ({ page }) => {
+    await open(page, address(first!));
+    const words = await full(page)
+      .locator("> p")
+      .evaluateAll((blocks) => blocks.map((block) => block.textContent!));
+    const at = "2026-12-01T10:00:00.000Z";
+    const index = Math.floor(words.length * 0.2);
+    const answer = syncAnswer();
+    Object.assign(answer.json.changes, {
+      savedPlaces: [
+        {
+          articleId: first!.articleId,
+          headingId: null,
+          scrollRatio: 0.2,
+          anchor: {
+            exactText: words[index].slice(0, 200),
+            prefixText: "",
+            suffixText: "",
+            blockIndex: index,
+            blockOffset: 0,
+          },
+          previewText: "yer imi",
+          deletedAt: null,
+          clientUpdatedAt: at,
+          deviceId: "11111111-1111-4111-8111-111111111111",
+          changeVersion: 3,
+        },
+      ],
+    });
+    await page.route("**/api/reader-sync", async (route) => {
+      await new Promise((resolve) => setTimeout(resolve, 2500));
+      await route.fulfill(answer);
+    });
+    await signIn(page, address(first!, "?place=1"));
+    await hydrated(page);
+    await scrollToShare(page, 0.05);
+    await page.waitForTimeout(3000);
+    await scrollToShare(page, 0.6);
+    const line = await readingLine(page);
+    expect(new URL(page.url()).search).toBe("");
+    await page.reload();
+    await hydrated(page);
+    await expect.poll(() => readingLine(page)).toBe(line);
+    await page.waitForTimeout(3000);
+    expect(await readingLine(page)).toBe(line);
+  });
+
+  for (const marked of [true, false]) {
+    const goal = marked ? "the bookmark that comes with it" : "the account's place without one";
+    test(`opened before the account has answered, leads to ${goal}`, async ({ page }) => {
+      await open(page, address(first!));
+      const words = await full(page)
+        .locator("> p")
+        .evaluateAll((blocks) => blocks.map((block) => block.textContent!));
+      const at = "2026-12-01T10:00:00.000Z";
+      const record = (index: number) => ({
+        articleId: first!.articleId,
+        headingId: null,
+        scrollRatio: 0.5,
+        anchor: {
+          exactText: words[index].slice(0, 200),
+          prefixText: "",
+          suffixText: "",
+          blockIndex: index,
+          blockOffset: 0,
+        },
+        clientUpdatedAt: at,
+        deviceId: "11111111-1111-4111-8111-111111111111",
+        changeVersion: 3,
+      });
+      const [bookmarked, readTo] = [0.2, 0.6].map((share) => Math.floor(words.length * share));
+      const answer = syncAnswer({
+        progress: [{ ...record(readTo), completed: false, lastReadAt: at }],
+      });
+      const saved = { ...record(bookmarked), previewText: "yer imi", deletedAt: null };
+      Object.assign(answer.json.changes, { savedPlaces: marked ? [saved] : [] });
+      await page.route("**/api/reader-sync", async (route) => {
+        await new Promise((resolve) => setTimeout(resolve, 1200));
+        await route.fulfill(answer);
+      });
+
+      await signIn(page, address(first!, "?place=1"));
+      await hydrated(page);
+      const goalLine = words[marked ? bookmarked : readTo].slice(0, 60);
+      await expect.poll(() => readingLine(page)).toBe(goalLine);
+      await expect(page.getByText("Kaldığın yerdesin")).toBeVisible();
+      await page.waitForTimeout(1500);
+      expect(await readingLine(page)).toBe(goalLine);
+      if (marked) expect(new URL(page.url()).search).toBe("");
+    });
+  }
+});
+
 test.describe("marks", () => {
   test.skip(!first, "no chapter has a summary yet");
 
@@ -467,5 +908,32 @@ test.describe("marks", () => {
     });
     await page.waitForTimeout(500);
     await expect(page.getByRole("button", { name: "İşaretle", exact: true })).toHaveCount(0);
+  });
+
+  test("words chosen in the full text are let go when a finger opens the summary", async ({
+    browser,
+  }) => {
+    const context = await browser.newContext({
+      viewport: { width: 375, height: 812 },
+      hasTouch: true,
+      isMobile: true,
+    });
+    const page = await context.newPage();
+    await open(page, address(first!));
+    await full(page)
+      .locator("> p")
+      .nth(1)
+      .evaluate((block) => window.getSelection()!.selectAllChildren(block));
+    const button = page.getByRole("button", { name: "İşaretle", exact: true });
+    await expect(button).toBeVisible();
+    await choice(page, "Özet").tap();
+    await expect(ozet(page)).toBeVisible();
+    await expect(button).toHaveCount(0);
+    expect(await page.evaluate(() => window.getSelection()!.toString())).toBe("");
+    await choice(page, "Tam metin").tap();
+    await expect(full(page)).toBeVisible();
+    await page.waitForTimeout(500);
+    await expect(button).toHaveCount(0);
+    await context.close();
   });
 });

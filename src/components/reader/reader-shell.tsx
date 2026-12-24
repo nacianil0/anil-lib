@@ -7,6 +7,7 @@ import {
   useMemo,
   useRef,
   useState,
+  type MouseEvent,
   type ReactNode,
 } from "react";
 import { buttonSecondary } from "@/components/ui/classes";
@@ -51,11 +52,12 @@ import { useWheelPaging } from "@/lib/reader-layout/use-wheel-paging";
 import { sectionStillThere } from "@/lib/reader-layout/reading-anchor";
 import { findStoredPlace, type StoredPlace } from "@/lib/reader-layout/stored-place";
 import { useOzetCompletion } from "@/lib/reader/use-ozet-completion";
-import { useReadingView } from "@/lib/reader/use-reading-view";
+import { leaveSpotBehind, useReadingView } from "@/lib/reader/use-reading-view";
 import { STARTED_RATIO, TOOLBAR_OFFSET_PX } from "@/lib/reader/version";
 import {
   textAnchorSchema,
   type HighlightRecord,
+  type ProgressRecord,
   type SavedPlaceRecord,
 } from "@/lib/reader-data/schema";
 import { takeLocalReadingCount } from "@/lib/reader-data/local-notice";
@@ -81,8 +83,22 @@ const FURTHER_RATIO = 0.05;
 /** A jump is over once the page has stood still this long. */
 const JUMP_SETTLED_MS = 400;
 
+const START: StoredPlace = { anchor: null, headingId: null, ratio: 0 };
+
 /** One opening of one body in one layout, and whether its reader has been placed yet. */
 type Visit = { unitId: string; mode: string; done: boolean };
+
+/**
+ * What the address led to on this visit, remembered after it is taken out of the address: the
+ * account's own word on where the reader was must not pull them away from it.
+ */
+type LinkedSpot = {
+  unitId: string;
+  /** The bookmark's place, once this browser knows it; a mark is found by its own layer. */
+  bookmark: StoredPlace | null;
+  /** False for a bookmark that may still come with the account's record. */
+  found: boolean;
+};
 
 /** The opening paragraph: a reader who stopped there is already where the page opens. */
 function isStartOf({ anchor, headingId, ratio }: StoredPlace) {
@@ -118,6 +134,10 @@ type Props = {
    */
   ozet?: SeriesOzet;
 };
+
+function placeOf(record: SavedPlaceRecord | ProgressRecord): StoredPlace {
+  return { anchor: record.anchor, headingId: record.headingId, ratio: record.scrollRatio };
+}
 
 function squash(text: string | null | undefined): string | null {
   return text?.replace(/\s+/g, " ").trim() || null;
@@ -160,7 +180,7 @@ function ReaderShellInner({
   const ozetBody = typeof ozet === "object" ? ozet : null;
   const leaveViewRef = useRef(() => {});
   const holdPlaceRef = useRef(() => {});
-  const { view, requested, resolved, choose, announcement } = useReadingView({
+  const { view, requested, resolved, choose, readOn, announcement } = useReadingView({
     enabled: isSeries,
     articleId: current.articleId,
     hasOzet: ozetBody !== null,
@@ -279,8 +299,23 @@ function ReaderShellInner({
   const restoreRef = useRef<Visit>({ unitId: "", mode: "", done: false });
   /** A scroll the record has not caught up with yet; see `recordHere`. */
   const unsavedRef = useRef(false);
-  /** Whether the reader has scrolled in this body, rather than only been placed in it. */
-  const movedRef = useRef(false);
+  /**
+   * The bodies the reader has scrolled in on this visit, rather than only been placed in. Kept
+   * for each: a look at the other view does not undo the reading in this one.
+   */
+  const movedInRef = useRef(new Set<string>());
+  /** The offset the reader was last put at; a scroll event that finds them there is not theirs. */
+  const putAtRef = useRef(0);
+  const offsetRef = useRef<() => number>(() => 0);
+  offsetRef.current = () =>
+    effectiveMode === "paged" ? (bodyRef.current?.scrollLeft ?? 0) : window.scrollY;
+  const linkRef = useRef<LinkedSpot | null>(null);
+  /** The reader has a place of their own here now; a bookmark still to come is not awaited. */
+  const stopAwaitingBookmark = useCallback(() => {
+    if (!isSeries || !linkRef.current || linkRef.current.found) return;
+    linkRef.current = null;
+    leaveSpotBehind();
+  }, [isSeries]);
   /** Running while a jump the reader asked for moves the text; see `noteJump`. */
   const jumpTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   /** The body the reader last saw on this visit; null until the first one is up. */
@@ -415,14 +450,25 @@ function ReaderShellInner({
     [goToStoredPlace, isSeries, noteJump, tellArrival],
   );
 
+  /** The mark in the address, reached. It stays there in the archive, as it always has. */
+  const arriveAtMark = useCallback(
+    (target: Range, behavior?: ScrollBehavior) => {
+      goToMark(target, behavior);
+      if (isSeries) leaveSpotBehind();
+    },
+    [goToMark, isSeries],
+  );
+
   const showMarkMissing = useCallback(
     (mark: HighlightRecord) => {
       const root = fullRef.current;
       const headingId = root && sectionStillThere(root, mark.headingId) ? mark.headingId : null;
       navigateTo({ headingId, ratio: 0 }, "auto");
       tellArrival({ landing: headingId ? "mark-section" : "mark-start", preview: null });
+      // Said once; a reload brings them to where they have read since, not to this again.
+      if (isSeries) leaveSpotBehind();
     },
-    [navigateTo, tellArrival],
+    [isSeries, navigateTo, tellArrival],
   );
 
   const saveThisPlace = useCallback(() => {
@@ -432,6 +478,8 @@ function ReaderShellInner({
     const before = savedPlaceOf(articleId);
     const { headingId, ratio, preview, anchor } = placeAt(root, measure, captureAnchor);
     savePlace(articleId, headingId, ratio, preview, anchor);
+    // The bookmark the address asked for is this one now, and the reader is at it.
+    stopAwaitingBookmark();
     say({
       text: before ? UI.bookmarkMoved : UI.bookmarkPlaced,
       brief: true,
@@ -446,7 +494,16 @@ function ReaderShellInner({
         },
       },
     });
-  }, [captureAnchor, current, measure, removeSavedPlace, savePlace, savedPlaceOf, say]);
+  }, [
+    captureAnchor,
+    current,
+    measure,
+    removeSavedPlace,
+    savePlace,
+    savedPlaceOf,
+    say,
+    stopAwaitingBookmark,
+  ]);
 
   const confirmMark = useCallback(
     (highlightId: string) =>
@@ -519,7 +576,14 @@ function ReaderShellInner({
 
     function onScroll(event: Event) {
       if (restoringRef.current) return;
-      if (event.type === "scroll") movedRef.current = true;
+      if (event.type === "scroll" && Math.abs(offsetRef.current() - putAtRef.current) > 1) {
+        movedInRef.current.add(unitId);
+        // Before the text is at its place, a scroll is the browser's: it puts back the offset
+        // it kept for an entry the reader stepped back to.
+        const { unitId: settled, done } = restoreRef.current;
+        if (done && settled === unitId) readOn();
+        stopAwaitingBookmark();
+      }
       unsavedRef.current = true;
       if (jumpTimerRef.current) noteJump();
       leaveNoticeBehind();
@@ -554,7 +618,17 @@ function ReaderShellInner({
       if (frame) window.cancelAnimationFrame(frame);
       if (recordTimer) clearTimeout(recordTimer);
     };
-  }, [bodyRef, effectiveMode, leaveNoticeBehind, measure, noteJump, recordHere]);
+  }, [
+    bodyRef,
+    effectiveMode,
+    leaveNoticeBehind,
+    measure,
+    noteJump,
+    readOn,
+    recordHere,
+    stopAwaitingBookmark,
+    unitId,
+  ]);
 
   // The reader switched views. The place they leave is noted while it is still on screen;
   // the other body then opens where they left it, or from its stored place or its top when
@@ -567,7 +641,10 @@ function ReaderShellInner({
     if (done && settled === unitId && !restoringRef.current) leaveBody();
     const readInto = effectiveMode === "paged" ? pageIndex > 0 : window.scrollY > TOOLBAR_OFFSET_PX;
     leftHalfwayRef.current =
-      view === "ozet" && movedRef.current && readInto && measure().ratio < OZET_END_RATIO;
+      view === "ozet" &&
+      movedInRef.current.has(unitId) &&
+      readInto &&
+      measure().ratio < OZET_END_RATIO;
   };
   useLayoutEffect(() => {
     if (!resolved) return;
@@ -575,6 +652,8 @@ function ReaderShellInner({
     shownUnitRef.current = unitId;
     if (before === null || before === unitId) return;
     closeNotice();
+    // Selected words belong to the text that just left the screen.
+    window.getSelection()?.removeAllRanges();
     unsavedRef.current = false;
     if (returnToBody()) {
       restoreRef.current = { unitId, mode: effectiveMode, done: true };
@@ -582,6 +661,7 @@ function ReaderShellInner({
     } else {
       window.scrollTo(0, 0);
     }
+    putAtRef.current = offsetRef.current();
   }, [resolved, unitId, closeNotice, effectiveMode, measure, returnToBody]);
 
   // After Back or Forward the browser scrolls to the offset it kept for that entry; the
@@ -597,6 +677,7 @@ function ReaderShellInner({
       window.requestAnimationFrame(() => {
         const opened = openedAtRef.current;
         if (!returnToBodyRef.current() && opened?.unitId === shownUnitRef.current) opened.open();
+        putAtRef.current = offsetRef.current();
         restoringRef.current = false;
       }),
     );
@@ -626,9 +707,11 @@ function ReaderShellInner({
               settle(false);
               return;
             }
+            putAtRef.current = offsetRef.current();
             restoringRef.current = false;
             if (!wanted) return;
             visit.done = true;
+            if (isSeries && linkRef.current?.bookmark === place) leaveSpotBehind();
             // Seed the layout's remembered paragraph so a preference change made before the
             // first scroll still holds the reader's place.
             captureAnchor();
@@ -636,7 +719,7 @@ function ReaderShellInner({
         );
       settle(true);
     },
-    [captureAnchor, goToStoredPlace],
+    [captureAnchor, goToStoredPlace, isSeries],
   );
 
   // Restore the saved position once, after fonts and layout settle.
@@ -652,17 +735,29 @@ function ReaderShellInner({
     const switched = restoredUnitRef.current !== null && restoredUnitRef.current !== unitId;
     restoredUnitRef.current = unitId;
     restoredFromStoreRef.current = false;
-    if (!relaidOut) movedRef.current = false;
+    if (!relaidOut) {
+      movedInRef.current.delete(unitId);
+      putAtRef.current = offsetRef.current();
+    }
     openedAtRef.current = null;
     const resetAtStart = resetVersionRef.current;
 
     const params = new URLSearchParams(window.location.search);
-    const explicitPlace = params.has("place") ? savedPlaceOf(current.articleId) : null;
-    const entry = explicitPlace ?? progressOf(unitId);
-    const headingId = entry?.headingId ?? null;
-    const ratio = entry?.scrollRatio ?? 0;
-    const anchor = entry?.anchor ?? null;
-    setActiveHeadingId(headingId);
+    const saved = params.has("place") ? savedPlaceOf(current.articleId) : null;
+    if (params.has("highlight")) linkRef.current = { unitId, bookmark: null, found: true };
+    else if (params.has("place")) {
+      linkRef.current = { unitId, bookmark: saved && placeOf(saved), found: saved !== null };
+    }
+    // Laid out anew before they have read on, the text keeps the reader at what they came for,
+    // though the address no longer names it.
+    const link = relaidOut && linkRef.current?.unitId === unitId ? linkRef.current : null;
+    // A mark the text does not have never takes its reader anywhere; they stay where they read.
+    const moved = movedInRef.current.has(unitId);
+    const toMark = params.has("highlight") && !(relaidOut && moved);
+    const explicitPlace = saved ? linkRef.current!.bookmark : link && !moved ? link.bookmark : null;
+    const record = progressOf(unitId);
+    const place = explicitPlace ?? (record ? placeOf(record) : START);
+    setActiveHeadingId(place.headingId);
 
     const finish = () => {
       restoring.done = true;
@@ -673,9 +768,9 @@ function ReaderShellInner({
     // reader is already there, and scrolling the title out of view would be worse
     // than doing nothing. A highlight deep link is likewise an explicit destination
     // the automatic restore would only fight; persistence still resumes for both.
-    const place = { anchor, headingId, ratio };
     const atArticleStart = isStartOf(place);
-    if (params.has("highlight") || atArticleStart) {
+    if (toMark || atArticleStart) {
+      if (isSeries && saved && !toMark) leaveSpotBehind();
       if (atArticleStart) openedAtRef.current = { unitId, open: () => window.scrollTo(0, 0) };
       finish();
       // Reading on in the summary, they came for more on something: it is further down here,
@@ -726,6 +821,15 @@ function ReaderShellInner({
     settleAt,
   ]);
 
+  /** Whoever goes on to another chapter takes along the view they are in. */
+  const noteChapterLink = ({ target }: MouseEvent) => {
+    const link = target instanceof Element ? target.closest("a[href]") : null;
+    if (!(link instanceof HTMLAnchorElement)) return;
+    const { origin, pathname } = window.location;
+    if (link.origin !== origin || link.pathname === pathname) return;
+    if (link.pathname.startsWith(`${basePath}/`)) readOn();
+  };
+
   /** Pressing the switch leaves the focus on it, where the arrows would switch again. */
   const chooseView = (chosen: ReadingView, byPointer: boolean) => {
     choose(chosen);
@@ -761,30 +865,56 @@ function ReaderShellInner({
     navigateTo({ headingId: null, ratio: 0 }, "auto");
   }, [ready, resetVersion, closeNotice, forgetAnchor, navigateTo]);
 
-  // The account's answer came after the chapter was up, and another device had read on in it.
-  // A reader who has not moved is taken there, as if the place had been known from the start;
-  // one who has is asked, once. After the effect above: a reset that came with the
-  // answer clears the older place first.
+  // The account's answer came after the chapter was up: with the bookmark the address asks for,
+  // or with word that another device had read on in it. A reader who has not moved is taken
+  // there, as if the place had been known from the start; one who has is asked, once, about the
+  // reading. After the effect above: a reset that came with the answer clears the older place
+  // first.
   const answeredUnitRef = useRef<string | null>(null);
   useEffect(() => {
-    if (!isSeries || placeElsewhere?.articleId !== unitId) return;
-    if (answeredUnitRef.current === unitId) return;
-    const { anchor = null, headingId, scrollRatio: ratio } = placeElsewhere;
-    const place = { anchor, headingId, ratio };
-    const params = new URLSearchParams(window.location.search);
+    if (!isSeries) return;
+    const link = linkRef.current?.unitId === unitId ? linkRef.current : null;
+    const saved = link && !link.found ? savedPlaceOf(current.articleId) : null;
+    const elsewhere =
+      placeElsewhere?.articleId === unitId && answeredUnitRef.current !== unitId
+        ? placeElsewhere
+        : null;
+    if (!saved && !elsewhere) return;
     let frame = 0;
     const answer = () => {
       if (!restoreRef.current.done) {
         frame = window.requestAnimationFrame(answer);
         return;
       }
-      answeredUnitRef.current = unitId;
-      if (params.has("place") || params.has("highlight") || isStartOf(place)) return;
-      if (!movedRef.current) {
+      if (elsewhere) answeredUnitRef.current = unitId;
+      if (link?.found) return;
+      const goTo = (place: StoredPlace) => {
         restoreRef.current = { unitId, mode: effectiveMode, done: false };
-        restoredFromStoreRef.current = true;
         settleAt(restoreRef.current, place, false);
-      } else if (ratio - measure().ratio > FURTHER_RATIO) {
+      };
+      const moved = movedInRef.current.has(unitId);
+      if (link && saved && !moved) {
+        link.found = true;
+        link.bookmark = placeOf(saved);
+        restoredFromStoreRef.current = false;
+        if (!isStartOf(link.bookmark)) {
+          goTo(link.bookmark);
+          return;
+        }
+        // At the opening paragraph the page opens with its title, and nothing needs saying.
+        closeNotice();
+        navigateTo(START, "auto");
+        putAtRef.current = offsetRef.current();
+        leaveSpotBehind();
+        return;
+      }
+      if (!elsewhere) return;
+      const place = placeOf(elsewhere);
+      if (isStartOf(place)) return;
+      if (!moved) {
+        restoredFromStoreRef.current = true;
+        goTo(place);
+      } else if (place.ratio - measure().ratio > FURTHER_RATIO) {
         say({
           text: UI.readFurtherElsewhere,
           action: {
@@ -801,11 +931,15 @@ function ReaderShellInner({
     return () => window.cancelAnimationFrame(frame);
   }, [
     placeElsewhere,
+    savedPlaceOf,
+    current.articleId,
     unitId,
     isSeries,
     effectiveMode,
+    closeNotice,
     goToStoredPlace,
     measure,
+    navigateTo,
     noteJump,
     say,
     settleAt,
@@ -838,6 +972,7 @@ function ReaderShellInner({
       data-line-guide={preferences.lineGuide}
       data-series={isSeries || undefined}
       data-ozet={ozetBody ? "ready" : undefined}
+      onClickCapture={noteChapterLink}
     >
       <a
         href="#main"
@@ -1088,7 +1223,7 @@ function ReaderShellInner({
               articleId={current.articleId}
               containerRef={fullRef}
               layoutVersion={layoutVersion}
-              onNavigateToTarget={goToMark}
+              onNavigateToTarget={arriveAtMark}
               onTargetMissing={showMarkMissing}
             />
             <LineGuideLayer
@@ -1153,12 +1288,14 @@ function ReaderShellInner({
               onClose={closeNotice}
               onFocusLost={() => focusInPlace(readingBlock())}
             />
-            <MarkAction
-              articleId={current.articleId}
-              containerRef={fullRef}
-              onMarked={confirmMark}
-              onUnmarked={confirmUnmark}
-            />
+            {view === "tam" && (
+              <MarkAction
+                articleId={current.articleId}
+                containerRef={fullRef}
+                onMarked={confirmMark}
+                onUnmarked={confirmUnmark}
+              />
+            )}
           </div>
         )}
       </div>

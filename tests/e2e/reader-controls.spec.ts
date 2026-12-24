@@ -194,6 +194,43 @@ test.describe("on a phone", () => {
     await expect(page.getByRole("heading", { level: 1 })).toBeInViewport();
   });
 
+  test("the Tab key goes around inside an open panel, and the text behind it stays", async ({
+    page,
+  }) => {
+    await open(page);
+    await page.evaluate(() => window.scrollTo(0, 5000));
+    await settled(page);
+    await openTool(page, /^Yazı boyutu ve tema/);
+    const settings = panel(page, "Okuma ayarları");
+    const focus = () =>
+      settings.evaluate((dialog) => {
+        const element = document.activeElement as HTMLElement;
+        const on = dialog !== element && dialog.contains(element);
+        return on ? element.getAttribute("aria-label") || element.innerText.trim() : "";
+      });
+    const around = async (key: "Tab" | "Shift+Tab") => {
+      const names: string[] = [];
+      for (let step = 0; step < 24; step += 1) {
+        await page.keyboard.press(key);
+        names.push(await focus());
+      }
+      return names;
+    };
+    const check = async (where: string) => {
+      const back = await around("Shift+Tab");
+      const on = await around("Tab");
+      for (const names of [back, on]) {
+        expect(names, where).not.toContain("");
+        // Around, not stuck: the way out comes by again.
+        expect(names.filter((name) => name === "Kapat").length, where).toBeGreaterThan(1);
+      }
+      expect(await page.evaluate(() => window.scrollY), where).toBe(5000);
+    };
+    await check("ayarlar");
+    await settings.getByRole("button", { name: /^İnce ayarlar/ }).tap();
+    await check("ince ayarlar");
+  });
+
   test("Back closes the enlarged figure and stays in the chapter", async ({ page }) => {
     await page.goto("/seri");
     await open(page);

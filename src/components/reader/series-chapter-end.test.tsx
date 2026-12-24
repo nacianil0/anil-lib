@@ -1,5 +1,8 @@
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { ReaderPreferencesProvider } from "@/lib/preferences/use-reader-preferences";
+import { DEFAULT_PREFERENCES } from "@/lib/preferences/schema";
+import { writePreferences } from "@/lib/preferences/storage";
 import { ReaderDataProvider, useReaderData } from "@/lib/reader-data/use-reader-data";
 import type { AdjacentArticle } from "@/lib/content/types";
 import type { ReadingView } from "@/lib/reader-data/reading-unit";
@@ -21,18 +24,20 @@ function setup({
   mode = "local" as "local" | "account",
 } = {}) {
   return render(
-    <ReaderDataProvider workspaceId="test-workspace" mode={mode}>
-      <SeriesChapterEnd
-        unitId={view === "ozet" ? "article-5~ozet" : "article-5"}
-        view={view}
-        linkView={view}
-        prev={prev}
-        next={next}
-        basePath="/seri"
-        homeHref="/seri"
-      />
-      <Data />
-    </ReaderDataProvider>,
+    <ReaderPreferencesProvider>
+      <ReaderDataProvider workspaceId="test-workspace" mode={mode}>
+        <SeriesChapterEnd
+          unitId={view === "ozet" ? "article-5~ozet" : "article-5"}
+          view={view}
+          linkView={view}
+          prev={prev}
+          next={next}
+          basePath="/seri"
+          homeHref="/seri"
+        />
+        <Data />
+      </ReaderDataProvider>
+    </ReaderPreferencesProvider>,
   );
 }
 
@@ -61,6 +66,19 @@ describe("SeriesChapterEnd", () => {
     expect(screen.getByRole("link", { name: /Dördüncü yazı/ })).toHaveAttribute(
       "href",
       "/seri/yazi-4?gorunum=ozet",
+    );
+  });
+
+  it("goes on in full for a reader of the summaries whom a link brought to a full text", () => {
+    writePreferences({ ...DEFAULT_PREFERENCES, readingView: "ozet" });
+    setup();
+    expect(screen.getByRole("link", { name: /Altıncı yazı/ })).toHaveAttribute(
+      "href",
+      "/seri/yazi-6?gorunum=tam",
+    );
+    expect(screen.getByRole("link", { name: /Dördüncü yazı/ })).toHaveAttribute(
+      "href",
+      "/seri/yazi-4?gorunum=tam",
     );
   });
 

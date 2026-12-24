@@ -3,11 +3,13 @@ import { useEffect } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { readerDataStorageKey } from "@/lib/reader/version";
 import type { SyncRequest, SyncResponse } from "./sync-contract";
-import { emptyReaderData, type ProgressRecord } from "./schema";
+import { emptyReaderData, type ProgressRecord, type ReaderData } from "./schema";
 import type { SeriesReset } from "./series-reset";
 
 const hoisted = vi.hoisted(() => ({
   requests: [] as SyncRequest[],
+  /** Whose reading each request said it carries. */
+  owners: [] as string[],
   serverResetVersion: 5,
   serverSeriesResets: [] as SeriesReset[],
   resetFails: false,
@@ -20,6 +22,8 @@ const hoisted = vi.hoisted(() => ({
   holdNext: false,
   /** The next request ends in an error; the account never sees it. */
   failNext: false,
+  /** Answers every request with this status instead: 401 is a session that has ended. */
+  refuseWith: null as number | null,
 }));
 
 /** The server's rule: a write counts unless what the account holds is later. */
@@ -38,8 +42,11 @@ function settle(account: ProgressRecord[], request: SyncRequest): ProgressRecord
 }
 
 vi.mock("./sync-client", () => ({
-  requestReaderSync: vi.fn(async (request: SyncRequest): Promise<SyncResponse> => {
+  requestReaderSync: vi.fn(async (request: SyncRequest, owner: string): Promise<SyncResponse> => {
     hoisted.requests.push(structuredClone(request));
+    hoisted.owners.push(owner);
+    if (hoisted.refuseWith !== null)
+      throw Object.assign(new Error("refused"), { status: hoisted.refuseWith });
     if (hoisted.failNext) {
       hoisted.failNext = false;
       throw Object.assign(new Error("sync failed"), { status: 500 });
@@ -68,7 +75,10 @@ vi.mock("./sync-client", () => ({
       serverTime: new Date().toISOString(),
     };
   }),
-  requestSeriesReset: vi.fn(async () => {
+  requestSeriesReset: vi.fn(async (_seriesId: string, owner: string) => {
+    hoisted.owners.push(owner);
+    if (hoisted.refuseWith !== null)
+      throw Object.assign(new Error("refused"), { status: hoisted.refuseWith });
     if (hoisted.resetFails) throw new Error("offline");
     const reset: SeriesReset = { seriesId: "ai", resetVersion: 70, articleIds: ["article-1"] };
     hoisted.serverSeriesResets = [reset];
@@ -109,19 +119,20 @@ function OpenArticle({ articleId }: { articleId: string }) {
   return null;
 }
 
-function renderOpen(articleId: string) {
-  return render(
-    <ReaderDataProvider workspaceId={WORKSPACE}>
-      <OpenArticle articleId={articleId} />
-    </ReaderDataProvider>,
-  );
-}
+const openIn = (workspaceId: string, articleId: string) => (
+  <ReaderDataProvider workspaceId={workspaceId}>
+    <OpenArticle articleId={articleId} />
+  </ReaderDataProvider>
+);
+const renderOpen = (articleId: string) => render(openIn(WORKSPACE, articleId));
 
 afterEach(cleanup);
 
 beforeEach(() => {
   window.localStorage.clear();
   hoisted.requests.length = 0;
+  hoisted.owners.length = 0;
+  hoisted.refuseWith = null;
   hoisted.serverResetVersion = 5;
   hoisted.serverSeriesResets = [];
   hoisted.resetFails = false;
@@ -347,6 +358,30 @@ describe("ReaderDataProvider and the teaching summary", () => {
     expect(sent?.payload).toMatchObject({ completed: true });
   });
 
+  it("offers a summary the account already knew again too, once an older server has gone", async () => {
+    const data = emptyReaderData(WORKSPACE, DEVICE);
+    data.progress["article-1~ozet"] = record("article-1~ozet", 0.4, false);
+    data.cursor = 20;
+    data.lastSyncAt = AT;
+    window.localStorage.setItem(readerDataStorageKey(WORKSPACE), JSON.stringify(data));
+    hoisted.unknownIds = ["article-1~ozet"];
+    const first = renderOpen("article-1~ozet");
+    await waitFor(() => expect(latest?.data.lastSyncAt).not.toBe(AT));
+    act(() => latest!.setCompleted("article-1~ozet", true));
+    await waitFor(() => expect(latest?.data.outbox).toEqual([]));
+    first.unmount();
+
+    hoisted.unknownIds = [];
+    hoisted.requests.length = 0;
+    renderOpen("article-2");
+    await waitFor(() => expect(latest?.data.outbox).toEqual([]));
+    const sent = hoisted.requests
+      .flatMap((request) => request.operations)
+      .filter((operation) => operation.entityId === "article-1~ozet");
+    expect(sent).toHaveLength(1);
+    expect(sent[0].payload).toMatchObject({ completed: true });
+  });
+
   it("records an open summary afresh when its series was reset elsewhere", async () => {
     const data = emptyReaderData(WORKSPACE, DEVICE);
     data.progress["article-1~ozet"] = record("article-1~ozet", 1, true);
@@ -453,6 +488,78 @@ describe("ReaderDataProvider on a device that is behind the account", () => {
     expect(inAccount()).toMatchObject({ scrollRatio: 0.05, completed: true });
   });
 
+  it.each([
+    { name: "before the first answer", reload: false },
+    { name: "in a visit that ended before any answer", reload: true },
+  ])("leaves a mark the reader took back off: $name", async ({ reload }) => {
+    seedOlderCopy(true);
+    hoisted.account = [theirs(0.6, true)];
+    hoisted.holdNext = true;
+    const first = renderOpen("article-1");
+    await waitFor(() => expect(hoisted.release).not.toBeNull());
+    act(() => latest!.setCompleted("article-1", false));
+    // Reading on after that replaces the waiting write; it is still the reader's word.
+    act(() => latest!.recordPosition("article-1", null, 0.12, null));
+    if (reload) {
+      first.unmount();
+      act(() => hoisted.release!());
+      renderOpen("article-1");
+    } else {
+      act(() => hoisted.release!());
+    }
+    await settled();
+    expect(inAccount()).toMatchObject({ scrollRatio: 0.12, completed: false });
+    expect(latest!.data.progress["article-1"].completed).toBe(false);
+
+    // Settled, it does not outlive its write: a later finish elsewhere counts again.
+    hoisted.release = null;
+    hoisted.holdNext = true;
+    const later = new Date().toISOString();
+    hoisted.account = [
+      { ...theirs(0.9, true), clientUpdatedAt: later, lastReadAt: later, changeVersion: 500 },
+    ];
+    act(() => window.dispatchEvent(new Event("online")));
+    await waitFor(() => expect(hoisted.release).not.toBeNull());
+    act(() => latest!.recordPosition("article-1", null, 0.2, null));
+    act(() => hoisted.release!());
+    await settled();
+    expect(inAccount()).toMatchObject({ scrollRatio: 0.2, completed: true });
+  });
+
+  it.each([
+    { name: "nothing read here since", readsOn: false },
+    { name: "read on here after it", readsOn: true },
+  ])(
+    "keeps a finish from another device later than the taking back: $name",
+    async ({ readsOn }) => {
+      seedOlderCopy(true);
+      const clock = vi.spyOn(Date.prototype, "toISOString");
+      const at = (time: string) => clock.mockReturnValue(time);
+      const online = vi.spyOn(navigator, "onLine", "get").mockReturnValue(false);
+      try {
+        at("2026-09-03T10:00:00.000Z");
+        renderOpen("article-1");
+        await waitFor(() => expect(latest?.syncStatus).toBe("offline"));
+        act(() => latest!.setCompleted("article-1", false));
+        at("2026-09-05T10:00:00.000Z");
+        if (readsOn) act(() => latest!.recordPosition("article-1", null, 0.12, null));
+        const finished = "2026-09-04T10:00:00.000Z";
+        hoisted.account = [{ ...theirs(1, true), clientUpdatedAt: finished, lastReadAt: finished }];
+        online.mockReturnValue(true);
+        act(() => window.dispatchEvent(new Event("online")));
+        await settled();
+        expect(latest!.data.progress["article-1"].completed).toBe(true);
+        at("2026-09-06T10:00:00.000Z");
+        act(() => latest!.recordPosition("article-1", null, 0.14, null));
+        await settled();
+        expect(inAccount()).toMatchObject({ scrollRatio: 0.14, completed: true });
+      } finally {
+        clock.mockRestore();
+        online.mockRestore();
+      }
+    },
+  );
+
   it("lets a finished mark be taken back while the mark itself is still on its way", async () => {
     seedOlderCopy();
     hoisted.account = [{ ...record("article-1", 0.1, false), changeVersion: 40 }];
@@ -468,5 +575,188 @@ describe("ReaderDataProvider on a device that is behind the account", () => {
     expect(inAccount().completed).toBe(false);
     expect(latest!.data.progress["article-1"].completed).toBe(false);
     expect(latest!.placeElsewhere).toBeNull();
+  });
+});
+
+const kept = (workspaceId = WORKSPACE) =>
+  JSON.parse(
+    window.localStorage.getItem(readerDataStorageKey(workspaceId)) ?? "null",
+  ) as ReaderData | null;
+
+/** What this tab hears when another one changes the stored copy. */
+function elsewhere(value: string | null) {
+  const key = readerDataStorageKey(WORKSPACE);
+  act(() => {
+    if (value === null) window.localStorage.removeItem(key);
+    else window.localStorage.setItem(key, value);
+    window.dispatchEvent(new StorageEvent("storage", { key, newValue: value }));
+  });
+}
+
+const pause = (ms = 300) => act(() => new Promise<void>((resolve) => setTimeout(resolve, ms)));
+
+function seedFinished() {
+  const data = emptyReaderData(WORKSPACE, DEVICE);
+  data.progress = {
+    "article-1": record("article-1", 1, true),
+    "article-2": record("article-2", 0.5, false),
+  };
+  data.cursor = 40;
+  data.lastSyncAt = AT;
+  data.resetVersion = 5;
+  window.localStorage.setItem(readerDataStorageKey(WORKSPACE), JSON.stringify(data));
+}
+
+describe("ReaderDataProvider in a tab whose session is over", () => {
+  it("says whose reading it sends, and keeps it with that account when refused", async () => {
+    seedFinished();
+    renderOpen("article-2");
+    await waitFor(() => expect(latest?.data.outbox).toEqual([]));
+    hoisted.refuseWith = 401;
+    act(() => latest!.recordPosition("article-2", null, 0.7, null));
+    await waitFor(() => expect(latest?.syncStatus).toBe("signed-out"));
+    await pause();
+    expect(new Set(hoisted.owners)).toEqual(new Set([WORKSPACE]));
+    expect(kept()!.progress["article-2"].scrollRatio).toBe(0.7);
+    expect(kept()!.outbox.map((operation) => operation.entityId)).toEqual(["article-2"]);
+
+    // Signed in again in another tab: the change goes where it belongs.
+    hoisted.refuseWith = null;
+    act(() => window.dispatchEvent(new Event("online")));
+    await waitFor(() => expect(latest?.data.outbox).toEqual([]));
+    expect(latest?.syncStatus).toBe("idle");
+  });
+
+  it("says so as well when starting a series over is refused", async () => {
+    seedFinished();
+    renderOpen("article-2");
+    await waitFor(() => expect(latest?.data.outbox).toEqual([]));
+    hoisted.refuseWith = 401;
+    await act(async () => {
+      await expect(latest!.resetSeries("ai")).rejects.toThrow("refused");
+    });
+    expect(hoisted.owners.at(-1)).toBe(WORKSPACE);
+    expect(latest?.syncStatus).toBe("signed-out");
+  });
+
+  it("gives the next account nothing of an answer meant for the last one", async () => {
+    hoisted.account = [record("article-1", 0.6, true)];
+    hoisted.holdNext = true;
+    const page = renderOpen("article-2");
+    await waitFor(() => expect(hoisted.release).not.toBeNull());
+    hoisted.account = null;
+    page.rerender(openIn("r:other", "article-2"));
+    act(() => hoisted.release!());
+    await waitFor(() => expect(latest?.data.workspaceId).toBe("r:other"));
+    await waitFor(() => expect(latest?.data.outbox).toEqual([]));
+    expect(Object.keys(latest!.data.progress)).toEqual(["article-2"]);
+    expect(Object.keys(kept("r:other")!.progress)).toEqual(["article-2"]);
+    expect(hoisted.owners.at(-1)).toBe("r:other");
+  });
+});
+
+describe("ReaderDataProvider when another tab deletes the stored copy", () => {
+  const settled = () => waitFor(() => expect(latest?.data.outbox).toEqual([]));
+
+  it("lets go of it here too, and waits with nothing to write back", async () => {
+    seedFinished();
+    const page = renderOpen("article-2");
+    await settled();
+    act(() => latest!.recordPosition("article-2", null, 0.55, null));
+    const inAccount = { ...record("article-3", 0.2, false), changeVersion: 90 };
+    hoisted.account = [inAccount];
+    elsewhere(null);
+    expect(latest!.data.progress).toEqual({});
+    await pause();
+    // What the account holds is shown again; the copy waits for the next reading.
+    expect(latest!.data.progress).toEqual({ "article-3": inAccount });
+    expect(latest!.recordState).toBe("known");
+    expect(kept()).toBeNull();
+    page.unmount();
+    expect(kept()).toBeNull();
+  });
+
+  it("brings the account's record back with the next reading, its finished mark included", async () => {
+    seedFinished();
+    renderOpen("article-1");
+    await settled();
+    hoisted.account = [
+      { ...record("article-1", 1, true), changeVersion: 40 },
+      { ...record("article-2", 0.5, false), changeVersion: 41 },
+    ];
+    elsewhere(null);
+    act(() => latest!.recordPosition("article-1", null, 0.3, null));
+    await waitFor(() => expect(kept()?.progress["article-2"]).toBeDefined());
+    await settled();
+    expect(kept()!.progress["article-1"]).toMatchObject({ scrollRatio: 0.3, completed: true });
+    expect(kept()!.currentArticleId).toBe("article-1");
+    expect(hoisted.account.find((row) => row.articleId === "article-1")).toMatchObject({
+      completed: true,
+    });
+    // The place it finds in the account is its own, not another device's.
+    expect(latest!.placeElsewhere).toBeNull();
+  });
+
+  it("does not take an answer to a question from before the deletion", async () => {
+    seedFinished();
+    renderOpen("article-1");
+    await settled();
+    hoisted.account = [
+      { ...record("article-1", 1, true), changeVersion: 40 },
+      { ...record("article-2", 0.5, false), changeVersion: 41 },
+    ];
+    hoisted.release = null;
+    hoisted.holdNext = true;
+    act(() => window.dispatchEvent(new Event("online")));
+    await waitFor(() => expect(hoisted.release).not.toBeNull());
+    elsewhere(null);
+    act(() => hoisted.release!());
+    await pause();
+    expect(kept()).toBeNull();
+    act(() => latest!.recordPosition("article-1", null, 0.3, null));
+    await waitFor(() => expect(kept()?.progress["article-2"]).toBeDefined());
+  });
+
+  it("does not make the record of a deleted account again", async () => {
+    seedFinished();
+    const page = renderOpen("article-2");
+    await settled();
+    hoisted.refuseWith = 401;
+    elsewhere(null);
+    await waitFor(() => expect(latest?.syncStatus).toBe("signed-out"));
+    act(() => latest!.recordPosition("article-2", null, 0.7, null));
+    act(() => latest!.setCompleted("article-2", true));
+    await pause();
+    expect(kept()).toBeNull();
+    // Nor when the connection drops after that answer.
+    hoisted.refuseWith = 500;
+    act(() => latest!.recordPosition("article-2", null, 0.8, null));
+    await pause();
+    page.unmount();
+    expect(kept()).toBeNull();
+  });
+
+  it("keeps what is read next when the account cannot be asked", async () => {
+    seedFinished();
+    renderOpen("article-2");
+    await settled();
+    hoisted.refuseWith = 503;
+    elsewhere(null);
+    act(() => latest!.recordPosition("article-2", null, 0.7, null));
+    await waitFor(() => expect(kept()?.progress["article-2"].scrollRatio).toBe(0.7));
+    expect(Object.keys(kept()!.progress)).toEqual(["article-2"]);
+  });
+
+  it("takes the copy back when it is put back", async () => {
+    seedFinished();
+    renderOpen("article-2");
+    await settled();
+    const before = JSON.stringify(kept());
+    elsewhere(null);
+    elsewhere(before);
+    expect(latest!.entryOf("article-1").completed).toBe(true);
+    act(() => latest!.recordPosition("article-2", null, 0.7, null));
+    await waitFor(() => expect(kept()!.progress["article-2"].scrollRatio).toBe(0.7));
+    expect(kept()!.progress["article-1"].completed).toBe(true);
   });
 });

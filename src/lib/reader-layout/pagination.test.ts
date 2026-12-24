@@ -55,6 +55,42 @@ describe("reader pagination", () => {
     expect(midway.pageIndex).toBe(2);
   });
 
+  // The browser rounds the container's widths to whole pixels and leaves the gap between the
+  // columns as it is, so pages that are exactly full measure a hair more than their number.
+  it.each([
+    ["1366 by 768, a summary of two pages", 2099, 1022, 54.64, 2],
+    ["1440 by 900, a chapter of eleven", 12632, 1096, 57.6, 11],
+    ["1440 by 900, a chapter of fourteen", 16093, 1096, 57.6, 14],
+  ])("counts no page beyond the last full one (%s)", (_, scrollWidth, width, gap, pages) => {
+    const first = pageMetrics(scrollWidth, width, 0, gap);
+    expect(first).toMatchObject({ pageCount: pages, pageIndex: 0 });
+    const last = pageMetrics(scrollWidth, width, first.maxScrollLeft, gap);
+    expect(last.pageIndex).toBe(pages - 1);
+    // Back from the last page is another place in the text, not the same one again.
+    expect(scrollLeftForPage(pages - 2, last)).toBeLessThan(last.maxScrollLeft - width / 2);
+  });
+
+  it("still counts a last page that fills only one of its two columns", () => {
+    const column = (1022 - 54.64) / 2;
+    const { pageCount } = pageMetrics(Math.round(2 * 1076.64 + column), 1022, 0, 54.64);
+    expect(pageCount).toBe(3);
+  });
+
+  it("puts a block at the top of a page on that page, though it measures a hair before it", () => {
+    const metrics = pageMetrics(12632, 1096, 0, 57.6);
+    expect(pageForLogicalOffset(1153.59375, metrics)).toBe(1);
+    expect(pageForLogicalOffset(1153.6 + 576.8, metrics)).toBe(1);
+  });
+
+  // A mark can be one short word at the end of a line in the right column.
+  it.each([
+    ["1366 by 768", 18248, 1022, 54.64, 1.931],
+    ["1440 by 900", 14939, 1096, 57.6, 1.912],
+  ])("keeps a word at the right edge of a page on that page (%s)", (_, all, width, gap, at) => {
+    const metrics = pageMetrics(all, width, 0, gap);
+    expect(pageForLogicalOffset(at * metrics.pageStep, metrics)).toBe(1);
+  });
+
   it("maps pages and logical offsets to scroll positions", () => {
     const metrics = pageMetrics(3248, 800, 0, 16);
     expect(scrollLeftForPage(2, metrics)).toBe(1632);

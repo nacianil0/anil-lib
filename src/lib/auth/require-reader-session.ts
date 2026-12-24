@@ -1,7 +1,7 @@
 import "server-only";
 
 import type { NextRequest } from "next/server";
-import { isReaderWorkspace } from "@/lib/auth/access";
+import { isReaderWorkspace, READER_WORKSPACE_HEADER } from "@/lib/auth/access";
 import { AUTH_COOKIE_NAME, getGateConfig, verifySignedSession } from "@/lib/auth/password-gate";
 import { findReaderById } from "@/lib/auth/reader-accounts";
 import type { SqlClient } from "@/lib/auth/users";
@@ -30,6 +30,10 @@ export type ReaderAuthorization =
  * article ids are accepted (the owner may still write to the archive); every
  * privileged surface resolves the role from the database instead — see
  * `session-user.ts`.
+ *
+ * A tab says whose reading it holds; when that is another account than the cookie's, its
+ * session is over, whoever is signed in by now. The claim is only ever compared: it can
+ * refuse a request, never widen one. A page from before the header says nothing.
  */
 export async function authorizeReaderRequest(
   request: NextRequest,
@@ -59,6 +63,11 @@ export async function authorizeReaderRequest(
         return { ok: false, status: 403, code: "origin_mismatch" };
       }
     }
+  }
+
+  const claimed = request.headers.get(READER_WORKSPACE_HEADER);
+  if (claimed !== null && claimed !== claims.workspaceId) {
+    return { ok: false, status: 401, code: "other_account" };
   }
 
   return {

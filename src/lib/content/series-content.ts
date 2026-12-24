@@ -1,4 +1,4 @@
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import type { ReactNode } from "react";
 import matter from "gray-matter";
@@ -89,6 +89,7 @@ export function createSeriesContent(config: SeriesConfig): SeriesContent {
   const tag = `[${config.label}]`;
 
   let cached: Catalog | null = null;
+  let withOzet: Set<string> | null = null;
   const notedMissing = new Set<string>();
 
   /** Resolve a catalog `path` to a safe absolute path inside the series articles dir. */
@@ -188,11 +189,49 @@ export function createSeriesContent(config: SeriesConfig): SeriesContent {
     return [...loadCatalog().articles].sort((a, b) => a.readingOrder - b.readingOrder);
   }
 
+  /**
+   * The body of a chapter's summary, or null when it has none yet. Throws for a file that
+   * cannot be shown as this chapter's summary.
+   */
+  function readOzet(article: CatalogArticle): string | null {
+    const file = path.join(ozetDir, `${article.slug}.md`);
+    if (!existsSync(file)) return null;
+    // Passing options keeps gray-matter from caching: its cache returns a file it could not
+    // parse as one without front matter, which would hide the real error the second time.
+    const { content: body, data } = matter(readFileSync(file, "utf8"), {});
+    if (data.article_id !== article.articleId || data.slug !== article.slug) {
+      throw new Error(`özet başka bir yazıya ait: ${String(data.slug)}`);
+    }
+    if (!body.trim()) throw new Error("özet boş");
+    return body;
+  }
+
+  function logBrokenOzet(article: CatalogArticle, error: unknown) {
+    console.error(`${tag} Özet açılamadı (${article.slug}):`, error);
+  }
+
+  /** The chapters whose summary can be opened; read once, like the catalog. */
+  function slugsWithOzet(): Set<string> {
+    withOzet ??= new Set(
+      getOrderedArticles()
+        .filter((article) => {
+          try {
+            return readOzet(article) !== null;
+          } catch (error) {
+            logBrokenOzet(article, error);
+            return false;
+          }
+        })
+        .map((article) => article.slug),
+    );
+    return withOzet;
+  }
+
   function getDescriptors(): ArticleDescriptor[] {
-    const ozetler = new Set(existsSync(ozetDir) ? readdirSync(ozetDir) : []);
+    const ozetler = slugsWithOzet();
     return getOrderedArticles().map((article) => ({
       ...toDescriptor(article),
-      ...(ozetler.has(`${article.slug}.md`) ? { hasOzet: true } : {}),
+      ...(ozetler.has(article.slug) ? { hasOzet: true } : {}),
     }));
   }
 
@@ -223,27 +262,22 @@ export function createSeriesContent(config: SeriesConfig): SeriesContent {
    * against is a publishing check (tools/series/check-series-ozet.cjs), not one per request.
    */
   async function renderOzet(article: CatalogArticle): Promise<SeriesOzet> {
-    const file = path.join(ozetDir, `${article.slug}.md`);
-    if (!existsSync(file)) {
-      if (!notedMissing.has(article.slug)) {
-        notedMissing.add(article.slug);
-        console.warn(`${tag} Özet dosyası yok, tam metin açıldı: ${article.slug}`);
-      }
-      return "none";
-    }
     try {
-      const { content: body, data } = matter(readFileSync(file, "utf8"));
-      if (data.article_id !== article.articleId || data.slug !== article.slug) {
-        throw new Error(`özet başka bir yazıya ait: ${String(data.slug)}`);
+      const body = readOzet(article);
+      if (body === null) {
+        if (!notedMissing.has(article.slug)) {
+          notedMissing.add(article.slug);
+          console.warn(`${tag} Özet dosyası yok, tam metin açıldı: ${article.slug}`);
+        }
+        return "none";
       }
-      if (!body.trim()) throw new Error("özet boş");
       return {
         content: await renderMarkdown(body),
         wordCount: countWords(body),
         readingMinutes: estimateReadingMinutes(body),
       };
     } catch (error) {
-      console.error(`${tag} Özet açılamadı (${article.slug}):`, error);
+      logBrokenOzet(article, error);
       return "failed";
     }
   }

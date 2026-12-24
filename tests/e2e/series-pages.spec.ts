@@ -113,6 +113,16 @@ test.describe("the chapters of a series", () => {
   });
 });
 
+test("an address whose part after # is damaged still opens the series", async ({ page }) => {
+  for (const hash of ["#%", "#%E0%A4%A"]) {
+    await page.goto("about:blank");
+    await page.goto(`/seri${hash}`);
+    // The page's own code opens the phase, and it is that code that gave up on the address.
+    await expect.poll(() => opened(page), hash).toEqual(["faz-01"]);
+    await expect(begin(page), hash).toBeVisible();
+  }
+});
+
 test.describe("without a script", () => {
   test.use({ javaScriptEnabled: false });
 
@@ -158,6 +168,68 @@ test.describe("a reader of the summaries", () => {
     await page.goto("/");
     await expect(onward(page)).toHaveAttribute("href", `/seri/${third.slug}?gorunum=ozet`);
   });
+});
+
+test.describe("a reader who finished in full and has chosen the summaries since", () => {
+  const guvenlik = chaptersOf("series-guvenlik");
+  const some = guvenlik.filter((chapter) => chapter.hasOzet).length;
+
+  test("is not sent back into a series that has only some summaries", async ({ page }) => {
+    test.skip(some === 0 || some === guvenlik.length, "the series has all of them, or none");
+    await preferOzet(page);
+    const progress = guvenlik.map((chapter) => reading(chapter.articleId, 1));
+    await page.route("**/api/reader-sync", (route) => route.fulfill(syncAnswer({ progress })));
+    await signIn(page, "/guvenlik");
+    await expect(
+      page.getByText(`${guvenlik.length} / ${guvenlik.length} bölüm tamamlandı`),
+    ).toBeVisible();
+    await expect(page.getByText("Serinin yayımlanan bütün bölümlerini bitirdin.")).toBeVisible();
+    await expect(page.getByText(/Tam metinde tamamladığın/)).toHaveCount(0);
+    await expect(onward(page)).toHaveCount(0);
+
+    // The list beside an open chapter counts the same way.
+    const withSummary = guvenlik.find((chapter) => chapter.hasOzet)!;
+    await page.goto(`/guvenlik/${withSummary.slug}`);
+    const all = `${guvenlik.length}/${guvenlik.length} bölüm tamamlandı`;
+    await expect(page.getByRole("progressbar", { name: all })).toBeVisible();
+    await expect(page.getByText(/Tam metinde tamamladığın/)).toHaveCount(0);
+  });
+
+  test("goes back from their home to the text a chapter was read in", async ({ page }) => {
+    test.skip(!second.hasOzet, "the chapter has no other text to open");
+    await preferOzet(page);
+    const progress = [
+      reading(second.articleId, 0.64),
+      reading(`${first.articleId}~ozet`, 0.5, "2026-12-02T10:00:00.000Z"),
+    ];
+    await page.route("**/api/reader-sync", (route) => route.fulfill(syncAnswer({ progress })));
+    await signIn(page, "/");
+    const recent = page.getByRole("region", { name: "Son okunanlar" });
+    await recent.getByRole("link", { name: new RegExp("%64 okundu") }).click();
+    await page.waitForURL(new RegExp(`/seri/${second.slug}`));
+    await hydrated(page);
+    await expect(page.locator("html")).toHaveAttribute("data-reading-view", "tam");
+    await expect(page.locator('.prose-reader[data-only-view="ozet"]')).toBeHidden();
+
+    // Whoever goes on from there stays in the full texts.
+    await page.locator('.chapter-end a[rel="next"]').click();
+    await page.waitForURL(new RegExp(`/seri/${third.slug}`));
+    await hydrated(page);
+    await expect(page.locator("html")).toHaveAttribute("data-reading-view", "tam");
+  });
+});
+
+test("a summary read over two visits is finished once its end is reached", async ({ page }) => {
+  test.skip(!first.hasOzet, "the chapter has no summary yet");
+  await page.setViewportSize({ width: 390, height: 844 });
+  await leaveReading(page, [reading(`${first.articleId}~ozet`, 0.75)]);
+  await page.goto(`/seri/${first.slug}?gorunum=ozet`);
+  await hydrated(page);
+  await page.locator(".chapter-end").scrollIntoViewIfNeeded();
+  const done = page.getByText("Sonuna geldin; bu özet tamamlandı");
+  await expect(done).toHaveCount(0);
+  // The whole of it takes 49 seconds; the quarter left over takes 12.
+  await expect(done).toBeVisible({ timeout: 30_000 });
 });
 
 test.describe("an account on a new device", () => {

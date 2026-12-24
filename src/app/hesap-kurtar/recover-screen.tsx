@@ -28,6 +28,8 @@ function check(data: FormData): FormErrors {
 export function RecoverScreen({ available, next }: { available: boolean; next: string }) {
   const { state, errors, pending, formProps } = useAccountForm(recoverAction, initialRecoverState, {
     check,
+    unanswered:
+      "Yanıt gelmedi; parolan değişmiş olabilir. Önce yeni parolanla giriş yapmayı dene. Girersen kurtarma kodun da değişmiştir; yenisini göremediğin için Hesabım'dan bir tane daha al.",
   });
 
   if (state.status === "recovered") {
