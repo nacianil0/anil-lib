@@ -76,8 +76,8 @@ yazı bitmiş sayılmaz. Kurallar: [STANDART.md](STANDART.md).
 | AI | 118 | 118 | 118 | 118 | 118 | 0 |
 | BOUN | 41 | 2 | 2 | 2 | 2 | 39 |
 | GS | 12 | 2 | 2 | 2 | 2 | 10 |
-| DB | 25 | 25 | 25 | 25 | 25 | 0 |
-| **Hepsi** | 196 | 147 | 147 | 147 | 147 | 49 |
+| DB | 29 | 29 | 29 | 29 | 29 | 0 |
+| **Hepsi** | 200 | 151 | 151 | 151 | 151 | 49 |
 
 Sıradaki yazı: AI: kalmadı · BOUN: BOUN 3 · ispat-teknikleri-dogrudan-celiskiyle-karsi-ornekle · GS: GS 1 · owasp-top-10-2025-i-okumak · DB: kalmadı
 <!-- /sayim -->
@@ -1249,6 +1249,34 @@ dosyasındadır. BOUN ve Güven Sınırı kendi devam kayıtlarını bekler.
 - Yazan: Opus 5.6
 - Not: Açılışa sayfanın boyu, ping, yeni TLS 1.3 bağlantısı, hattın doluluğu ve kayıp olmadığı eklendi; hesap iki ayrı programda yeniden kuruldu, .NET istemcisinin gidiş dönüşleri ve gerçek bir site denendi. Patterson'ın sunumu, Singla2015, Meenan2016, yedi RFC ve Microsoft'un HttpClient sayfası ham metinden okundu; denetimde 1 bulgu düştü.
 
+### DB 26 · binlerce-cekirdek-tek-islemciye-nasil-yenilir
+
+- Fikir ve geçersiz kılan: cevabı açık edeceği için yalnız [ARASTIRMA.md](../seri-darbogaz/ARASTIRMA.md) içinde, DB-26 bölümünün başında.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon yok
+- Yazan: Opus 5.6
+- Not: Açılışa iki tarafın ölçülmüş süresi, sabit bedel, verinin gidip döndüğü ve gönderimlerin üst üste binmediği eklendi; satır sayısı, hesabın ağırlığı, boş bırakılan kart, vektör komutları ve satırların dizilişi ölçülerek sınandı. Lee2010 ve iki NVIDIA kılavuzu ham metinden okundu; denetimde bir bulgu düştü.
+
+### DB 27 · tepe-hizin-onda-birinde-kaldin
+
+- Fikir ve geçersiz kılan: cevabı açık edeceği için yalnız [ARASTIRMA.md](../seri-darbogaz/ARASTIRMA.md) içinde, DB-27 bölümünün başında.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon yok
+- Yazan: Opus 5.6
+- Not: Açılışa programın işi, verinin boyu, süre, yolun nasıl ölçüldüğü ve yeni işlemcide nelerin aynı kaldığı eklendi; çekirdek ekleme, okuma sırası ve yolun boş kaldığı iki döngü ölçülerek sınandı. Williams2009 yazar kopyasından, Gregg2017 kendi sayfasından okundu; denetimde üç bulgu düştü.
+
+### DB 28 · sayiyi-toplamak-mi-getirmek-mi-daha-cok-enerji-harcar
+
+- Fikir ve geçersiz kılan: cevabı açık edeceği için yalnız [ARASTIRMA.md](../seri-darbogaz/ARASTIRMA.md) içinde, DB-28 bölümünün başında.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon yok
+- Yazan: Opus 5.6
+- Not: Açılışa sayının türü, verinin nereden ve nasıl okunduğu, işlemcinin türü ve boşta çekilen gücün dışarıda kaldığı eklendi, soru ikiye ayrıldı; döngülerin komutları makine kodundan sayıldı, enerji ölçülmedi. Yazının altı kaynağı da ham metinden okundu, denetimde bir bulgu düştü.
+
+### DB 29 · hesap-veriye-giderse-hangi-sonuclarin-coker
+
+- Fikir ve geçersiz kılan: cevabı açık edeceği için yalnız [ARASTIRMA.md](../seri-darbogaz/ARASTIRMA.md) içinde, DB-29 bölümünün başında.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon yok
+- Yazan: Opus 5.6
+- Not: Açılışa tablonun boyu, üç hız, çiplerin süzüp toplayabildiği ve üç ayrı sorgu eklendi; SQL Server'da tek çekirdekli süzme, düz bellek okuma ve yazıdaki betik sınandı, bellek içinde işlem yapan donanım denenmedi. UPMEM ölçümleri (üç ön baskı), Meta'nın CXL makalesi, Tom's Hardware haberi ve Microsoft belgesi ham metinden okundu; denetimde bir bulgu düştü.
+
 ## Hangi terim hangi özette açıklandı
 
 Özet dosyalarındaki `explains` alanından üretilir; `check-series-ozet.cjs` açıklanmadan kullanılan bir
@@ -1413,4 +1441,8 @@ terimin daha önceki bir özette bulunduğunu denetler.
 - 23: seçicilik, satır araması, kapsayan indeks, geçiş noktası
 - 24: satır sayısı tahmini, parametreye göre saklanan plan, sağlam seçim
 - 25: bant genişliği ile gecikme, yavaş başlangıç, bant ile gecikmenin çarpımı
+- 26: gecikme odaklı ve iş hacmi odaklı işlemci, boşaltma başabaşı, dallanma ayrışması
+- 27: işlem yoğunluğu, çatı çizgisi, bellekle ve hesapla sınırlı iş
+- 28: işlem başına enerji, güç duvarı, özelleşmenin başabaşı
+- 29: bellek içinde işlem, değişen maliyet terimi, yer değiştiren darboğaz
 <!-- /terimler -->

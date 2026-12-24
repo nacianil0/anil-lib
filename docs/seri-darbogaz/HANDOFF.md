@@ -3,16 +3,16 @@
 Yalnız güncel durum. Kurallar [ortak standart](../seri-ortak/STANDART.md) ile [SOZLESME.md](SOZLESME.md)'de, plan [YOL-HARITASI.md](YOL-HARITASI.md)'de, kaynak kanıtı ve
 borçlar [ARASTIRMA.md](ARASTIRMA.md)'de, üretim adımları [TRIGGER.md](TRIGGER.md)'dedir. Bu dosyaya cevap yazılmaz.
 
-Son güncelleme: 2026-12-24 · Durum: ilk 25 yazı yayında, üretim sürüyor.
+Son güncelleme: 2026-12-24 · Durum: ilk 29 yazı yayında, üretim sürüyor.
 
 ## Nerede kaldık
 
 | Alan | Değer |
 |---|---|
-| Yayımlanan | 25 / 30 |
-| Yayımlanan son yazı | 25. yazı, "Hat On Kat Genişledi: Sayfa Ne Kadar Hızlanır?" |
-| Sıradaki güvenli başlangıç | 26. yazı, faz `faz-06`, kategori `yeni-donanim` |
-| Sıradaki `classification_batch` | 9 |
+| Yayımlanan | 29 / 30 |
+| Yayımlanan son yazı | 29. yazı, "Hesap Veriye Giderse Hangi Sonuçların Çöker?" |
+| Sıradaki güvenli başlangıç | 30. yazı, faz `faz-07`, kategori `darbogaz-sinavi` |
+| Sıradaki `classification_batch` | 10 |
 | Kod kaydı | Yapıldı (24 Aralık 2026). Seri `/darbogaz` altında, hesabı olan herkese açık; sıfırlama kaydı `drizzle/0007_darbogaz_series_reset.sql` ile veritabanına girdi |
 | Sınav | Problem seçilmedi |
 
@@ -131,6 +131,18 @@ Bir yazı yayımlanınca açtığı terimler buraya eklenir: ilk geçişteki Tü
 | 25 | bant genişliği ile gecikme | bandwidth, latency |
 | 25 | yavaş başlangıç | slow start |
 | 25 | bant ile gecikmenin çarpımı | bandwidth-delay product |
+| 26 | gecikme odaklı ve iş hacmi odaklı işlemci | latency-oriented and throughput-oriented processor |
+| 26 | boşaltma başabaşı | offload break-even |
+| 26 | dallanma ayrışması | branch divergence |
+| 27 | işlem yoğunluğu | operational intensity |
+| 27 | çatı çizgisi | roofline |
+| 27 | bellekle ve hesapla sınırlı iş | memory-bound, compute-bound |
+| 28 | işlem başına enerji | energy per operation |
+| 28 | güç duvarı | power wall |
+| 28 | özelleşmenin başabaşı | specialization break-even |
+| 29 | bellek içinde işlem | processing-in-memory |
+| 29 | değişen maliyet terimi | changed cost term |
+| 29 | yer değiştiren darboğaz | shifting bottleneck |
 
 Yazılar arasında aynı kalan söyleyişler: hızlanma *kat* ile (eski süre / yeni süre), kısalma *ms* ile; "sıfıra indir"
 sorusu; tek sorgu ve bölünmüş sorgu; tipik süre ve yavaş çağrıların eklediği. 3. yazıda *kuyruk* dağılımın uzun ucudur,
@@ -139,7 +151,7 @@ sırada bekleme anlamı ilk kez 16. yazıda kurulur. *Tavan*, bir makinenin kald
 
 ## Son çalışma raporu
 
-**24 Aralık 2026, 1-25. yazılar.** Her yazıyı bir ajan yazdı; tam metni ilk kez gören bir okur, cevabı bilmeden tahmin yapan
+**24 Aralık 2026, 1-29. yazılar.** Her yazıyı bir ajan yazdı; tam metni ilk kez gören bir okur, cevabı bilmeden tahmin yapan
 bir okur, yalnız öğretici özeti gören bir okur ve kaynaklarla hesapları yeniden yapan bir denetçi üç tur sınadı. Son tur
 bulgularını ana oturum elle kapattı.
 
@@ -170,9 +182,13 @@ bulgularını ana oturum elle kapattı.
 | 23 | 1.880 | 457 | 2 | 29 | 14 / 13 / 2 |
 | 24 | 2.057 | 510 | 1 | 30 | 18 / 11 / 1 |
 | 25 | 2.429 | 475 | 2 | 43 | 28 / 14 / 1 |
+| 26 | 2.113 | 434 | 2 | 29 | 18 / 10 / 1 |
+| 27 | 2.239 | 469 | 2 | 23 | 14 / 6 / 3 |
+| 28 | 1.989 | 423 | 2 | 28 | 14 / 13 / 1 |
+| 29 | 2.610 | 477 | 2 | 24 | 12 / 11 / 1 |
 
 - **Açılış soruları:** dördü de yerinde kaldı. Eksik koşullar eklendi; 3. ve 4. yazıda cevabın yönünü sezdiren cümleler çıkarıldı.
-- **Köprüler:** her yazının son sorusu bir sonrakinin açılışına çıkar; 25. yazınınki 26. yazıyı bekliyor.
+- **Köprüler:** her yazının son sorusu bir sonrakinin açılışına çıkar; 29. yazınınki 30. yazıyı bekliyor.
 - **Doğrulanamayan:** soruların zorluğu ve yarım saatlik denemeler gerçek bir okurla sınanmadı; pilotun üç sorusu bunun için.
   Kaynak ve ölçüm sınırları [ARASTIRMA.md](ARASTIRMA.md)'dedir.
-- **Sonraki tur:** 26. yazıdan sırayla.
+- **Sonraki tur:** 30. yazıdan sırayla.

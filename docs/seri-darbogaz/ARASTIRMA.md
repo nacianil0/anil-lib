@@ -10,7 +10,7 @@ Kaynak kanıtı, ölçümler ve doğrulama borçları burada durur. Yazı başı
 ## Kaynak defteri
 
 ✓ künyesi (yazar, başlık, yıl, yayın yeri) eşleşti; ○ aday, künyesi de doğrulanmadı. İki durumda da yazıya giren iddia
-kaynağın metninden okunur. 162 kaynak: 152 ✓, 10 ○.
+kaynağın metninden okunur. 172 kaynak: 164 ✓, 8 ○.
 
 | Durum | Anahtar | Yazı | Künye |
 |---|---|---|---|
@@ -63,17 +63,17 @@ kaynağın metninden okunur. 162 kaynak: 152 ✓, 10 ○.
 | ✓ | Leis2015 | DB-24 | Leis, V. ve ark. (2015). How Good Are Query Optimizers, Really? PVLDB 9(3), s. 204-215. doi:10.14778/2850583.2850594 |
 | ✓ | Patterson2004 | DB-25 | Patterson, D. (2004). Why Latency Lags Bandwidth, and What It Means to Computing. HPEC çağrılı konuşması, MIT Lincoln Laboratory. https://archive.ll.mit.edu/HPEC/agendas/proc04/invited/patterson_keynote.pdf (CACM makalesi açılamadı, sunum okundu) |
 | ✓ | RFCAg | DB-25 | RFC 9293 (2022, TCP), RFC 8446 (2018, TLS 1.3), RFC 5681 (2009, yavaş başlangıç), RFC 6928 (2013, ilk pencere), RFC 7323 (2014, pencere ölçekleme), RFC 3819 (2004, kayıp tavanı), RFC 9111 (2022, HTTP önbelleği). https://www.rfc-editor.org |
-| ○ | GarlandKirk2010 | DB-26 | Garland, M., Kirk, D. (2010). Understanding Throughput-Oriented Architectures. CACM. |
-| ○ | Lee2010 | DB-26 | Lee, V. ve ark. (2010). Debunking the 100X GPU vs. CPU Myth. ISCA. |
-| ✓ | Williams2009 | DB-27 | Williams, S., Waterman, A., Patterson, D. (2009). Roofline: an insightful visual performance model for multicore architectures. CACM 52. doi:10.1145/1498765.1498785 |
-| ✓ | Horowitz2014 | DB-28 | Horowitz, M. (2014). Computing's Energy Problem (and what we can do about it). ISSCC. doi:10.1109/ISSCC.2014.6757323. Metinden okunan: DRAM erişimi 1-2 nJ, işlem birkaç pJ, komut başına genel yük yaklaşık 70 pJ. Şekil 1.1.9'daki tek tek değerler okunamadı. |
-| ✓ | Dennard1974 | DB-28 | Dennard, R. ve ark. (1974). Design of ion-implanted MOSFET's with very small physical dimensions. IEEE JSSC 9. doi:10.1109/JSSC.1974.1050511 |
+| ○ | GarlandKirk2010 | DB-26 | Garland, M., Kirk, D. (2010). Understanding Throughput-Oriented Architectures. CACM. (metni açılamadı, yazıda kullanılmadı) |
+| ✓ | Lee2010 | DB-26 | Lee, V. W., Kim, C., Chhugani, J. ve ark. (2010). Debunking the 100X GPU vs. CPU Myth: An Evaluation of Throughput Computing on CPU and GPU. ISCA '10. doi:10.1145/1815961.1816021 |
+| ✓ | Williams2009 | DB-27 | Williams, S., Waterman, A., Patterson, D. (2009). Roofline: An Insightful Visual Performance Model for Multicore Architectures. CACM 52(4), 65-76. doi:10.1145/1498765.1498785. Okunan yazar kopyası: https://www.osti.gov/servlets/purl/1407078 |
+| ✓ | Horowitz2014 | DB-28 | Horowitz, M. (2014). Computing's Energy Problem (and What We Can Do About It). ISSCC 2014, 10-14. doi:10.1109/ISSCC.2014.6757323. Şekil 1.1.9'daki değerler okundu. |
+| ✓ | Dennard1974 | DB-28 | Dennard, R. H., Gaensslen, F. H., Yu, H.-N., Rideout, V. L., Bassous, E., LeBlanc, A. R. (1974). Design of Ion-Implanted MOSFET's with Very Small Physical Dimensions. IEEE Journal of Solid-State Circuits 9(5), 256-268. doi:10.1109/JSSC.1974.1050511 |
 | ✓ | Esmaeilzadeh2011 | DB-28 | Esmaeilzadeh, H. ve ark. (2011). Dark silicon and the end of multicore scaling. ISCA. doi:10.1145/2000064.2000108 |
-| ✓ | Jouppi2017 | DB-28 | Jouppi, N. ve ark. (2017). In-Datacenter Performance Analysis of a Tensor Processing Unit. ISCA. doi:10.1145/3079856.3080246 |
+| ✓ | Jouppi2017 | DB-28, DB-29 | Jouppi, N. P. ve ark. (2017). In-Datacenter Performance Analysis of a Tensor Processing Unit. ISCA '17, 1-12. doi:10.1145/3079856.3080246 |
 | ✓ | HennessyPatterson2019 | DB-28 | Hennessy, J., Patterson, D. (2019). A New Golden Age for Computer Architecture. CACM 62. doi:10.1145/3282307 |
-| ○ | Hameed2010 | DB-28 | Hameed, R. ve ark. (2010). Understanding Sources of Inefficiency in General-Purpose Chips. ISCA. |
-| ✓ | PIM2511 | DB-29 | PIM or CXL-PIM? Understanding Architectural Trade-offs Through Large-Scale Benchmarking. arXiv:2511.14400 (ön baskı). |
-| ✓ | TomsCXL2026 | DB-29 | Tom's Hardware (Aralık 2026). The CXL state of play in 2026. Haber; sayılar Meta'nın kendi beyanına dayanıyor. |
+| ✓ | Hameed2010 | DB-28 | Hameed, R. ve ark. (2010). Understanding Sources of Inefficiency in General-Purpose Chips. ISCA '10, 37-47. doi:10.1145/1815961.1815968 |
+| ✓ | PIM2511 | DB-29 | Lee, I-T. ve ark. (2025). PIM or CXL-PIM? Understanding Architectural Trade-offs Through Large-Scale Benchmarking. arXiv:2511.14400 (ön baskı). |
+| ✓ | TomsCXL2026 | DB-29 | Tom's Hardware (15 Aralık 2026). The CXL state of play in 2026. Haber. https://www.tomshardware.com/pc-components/dram/the-cxl-state-of-play-in-2026-ddr4-returns-to-servers-no-certified-switches-yet-and-memory-pooling-limited-to-one-confirmed-deployment |
 | ○ | MutluPIM | DB-29 | Mutlu, O. ve ark. A Modern Primer on Processing in Memory. |
 | ✓ | Schroeder2006 | DB-05, DB-17 | Schroeder, B., Wierman, A., Harchol-Balter, M. (2006). Open Versus Closed: A Cautionary Tale. NSDI '06, s. 239-252. https://www.usenix.org/conference/nsdi-06/open-versus-closed-cautionary-tale |
 | ✓ | TeneWrk2 | DB-05 | Tene, G. wrk2, README. https://github.com/giltene/wrk2 |
@@ -176,6 +176,16 @@ kaynağın metninden okunur. 162 kaynak: 152 ✓, 10 ○.
 | ✓ | MicrosoftHttpClient2026 | DB-25 | Microsoft (2026). Guidelines for using HttpClient. Erişim: 24 Aralık 2026. https://learn.microsoft.com/en-us/dotnet/fundamentals/networking/http/httpclient-guidelines |
 | ✓ | RFC5246 | DB-25 | RFC 5246 (2008). The Transport Layer Security (TLS) Protocol Version 1.2. https://www.rfc-editor.org/rfc/rfc5246.html (TLS 1.2'nin tur sayısı ayrıca .NET 10 denemesinde görüldü) |
 | ✓ | LinuxIpSysctl | DB-25 | Linux çekirdeği. IP Sysctl, tcp_slow_start_after_idle. Erişim: 24 Aralık 2026. https://docs.kernel.org/networking/ip-sysctl.html |
+| ✓ | NVIDIABestPractices2026 | DB-26 | NVIDIA (2026). CUDA C++ Best Practices Guide, sürüm 13.5. 3 Aralık 2026. https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/ |
+| ✓ | NVIDIAProgrammingGuide2026 | DB-26 | NVIDIA (2026). CUDA Programming Guide, "Advanced Kernel Programming". 31 Ekim 2026. https://docs.nvidia.com/cuda/cuda-programming-guide/03-advanced/advanced-kernel-programming.html |
+| ✓ | GreggHazelwood2011 | DB-26 | Gregg, C., Hazelwood, K. (2011). Where is the Data? Why You Cannot Debate CPU vs. GPU Performance Without the Answer. ISPASS. doi:10.1109/ISPASS.2011.5762730 (okundu, yazıda kullanılmadı) |
+| ✓ | Gregg2017 | DB-27 | Gregg, B. (2017). CPU Utilization is Wrong. 9 Mayıs 2017. https://www.brendangregg.com/blog/2017-05-09/cpu-utilization-is-wrong.html |
+| ✓ | Hameed2011 | DB-28 | Hameed, R. ve ark. (2011). Understanding Sources of Inefficiency in General-Purpose Chips. CACM 54(10), 85-93. doi:10.1145/2001269.2001291 |
+| ✓ | Jouppi2021 | DB-28 | Jouppi, N. P. ve ark. (2021). Ten Lessons From Three Generations Shaped Google's TPUv4i. ISCA 2021, 1-14. doi:10.1109/ISCA52012.2021.00010 |
+| ✓ | PIMDAL2025 | DB-29 | Frouzakis, M., Gómez-Luna, J., Oliveira, G. F., Sadrosadati, M., Mutlu, O. (2025). PIMDAL: Mitigating the Memory Bottleneck in Data Analytics using a Real Processing-in-Memory System. arXiv:2504.01948 (ön baskı). |
+| ✓ | Vistara2026 | DB-29 | Gholkar, N. ve ark. (2026). Vistara: Making CXL Real. Full Path from ASIC Design and OS Support to Hyperscale Deployment. ISCA 2026, 703-717. doi:10.1109/isca66397.2026.00061. Üreticinin kendi ölçümü. |
+| ✓ | PrIM2021 | DB-29 | Gómez-Luna, J., El Hajj, I., Fernandez, I., Giannoula, C., Oliveira, G. F., Mutlu, O. (2021). Benchmarking a New Paradigm: An Experimental Analysis of a Real Processing-in-Memory Architecture. arXiv:2105.03814 (ön baskı). |
+| ✓ | MSQueryStats2026 | DB-29 | Microsoft (2026). sys.dm_exec_query_stats (Transact-SQL). Microsoft Learn, 9 Kasım 2026. https://learn.microsoft.com/en-us/sql/relational-databases/system-dynamic-management-views/sys-dm-exec-query-stats-transact-sql |
 
 İlk beş yazı için kaynaklar okununca tablodaki durum şöyle değişti:
 
@@ -237,6 +247,10 @@ DB-01, DB-02, DB-03, DB-04 ve DB-05 denemeleri 23 ve 24 Aralık 2026'da tek bir 
 | DB-23 | SQL Server 2025 Express LocalDB (17.0.4025.3), `MAXDOP 1`; EF Core 10.0.16 (yalnız sayfa sayısı ve plan) |
 | DB-24 | SQL Server 2025 Express LocalDB (17.0.4025.3), uyumluluk düzeyi 170 |
 | DB-25 | .NET SDK 10.0.402, curl 8.21.0 (Schannel) |
+| DB-26 | .NET SDK 10.0.402, çalışma zamanı 10.0.13, ILGPU 1.5.3; NVIDIA RTX 3050 Laptop (sürücü 512.89) |
+| DB-27 | .NET SDK 10.0.402, x64, Release |
+| DB-28 | .NET SDK 10.0.402, çalışma zamanı 10.0.13, x64, Release (yalnız makine kodu dökümü) |
+| DB-29 | SQL Server 2025 LocalDB (17.0.4025.3), Python 3.14.7, Windows 11 (26200), Intel Core i7-11800H; .NET kullanılmadı |
 
 Komut sütunundaki adlar deneme programlarının seçenekleridir; programlar depoda değildir. Sayılar, aksi yazmıyorsa
 ortancadır.
@@ -1363,6 +1377,173 @@ Bağımsız denetim 43 bulguya baktı: 28'i ayakta, 14'ü düzeltildi, 1'i düş
 
 **Doğrulanamadı:** gerçek uzak bağlantıda pencerenin büyümesi ve boşta kalınca başa dönmesi ölçülmedi; `hat.cs` ikisini de varsayar. Sitedeki geniş pencerenin sunucudan mı vekilden mi geldiği ayrılamadı. Patterson'ın dergi makalesi açılamadı, sunumu okundu. RFC 5246 ile Linux belgesinin indirilmiş metni yok.
 
+## DB-26: bulgular
+
+**Fikir:** Bir hesabı karta vermek ancak kart her satıra işlemciden az süre harcıyorsa kazandırır; o zaman başabaş, sabit bedelin iki satır süresinin farkına bölümüdür ve taşınan baytlar satır arttıkça erimez.\
+**Geçersiz kılan:** Satırlar kartın belleğinde duruyor ya da orada çok tur işleniyorsa taşıma payı düşer; satırlar beklenerek toplanıyor ya da kart boş kalıyorsa başabaşı geçmek yetmez.
+
+Bağımsız denetim 29 bulguya baktı: 18'i ayakta, 10'u düzeltildi, 1'i düştü.
+
+| Doğrulanan iddia | Kaynak ve yeri | Koşul |
+|---|---|---|
+| Kolay hesapta kart hiç öne geçmez; fark 51'den 75 µs'ye çıkar | Hesap | Açılıştaki 2 ve 3 ns her boyda aynı |
+| 12 ns'lik satırda başabaş 5.556; üstünlük 4 katı geçmez | Hesap | Sade kod, tek çekirdek, beklemeden çalışan kart |
+| İşlemci az sayıda iş parçacığını çabuk bitirmek, kart çok sayıda hafif parçacığı birlikte yürütmek için tasarlanır | [NVIDIA 2026a](https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/), "Differences between Host and Device" | Üretici anlatımı |
+| Kart 32'lik gruplarla yürütür; ayrılan yollar ayrı ayrı işlenir | [NVIDIA 2026b](https://docs.nvidia.com/cuda/cuda-programming-guide/03-advanced/advanced-kernel-programming.html); 2026a, "Branching and Divergence" | NVIDIA |
+| 14 hesapta kart ortalama 2,5 kat önde, ikisinde işlemci | [Lee ve ark. 2010](https://doi.org/10.1145/1815961.1816021), Şekil 1 | GTX280 ile Core i7-960; taşıma dışarıda; yazarlar Intel'den |
+| Altı istek 4 µs kazandırır, ilki 25 ms bekler | Hesap | Saniyede 200 istek |
+| On kolay turda başabaş 8.696 | Hesap | Her tur ayrı başlatılır, 10 µs seçildi |
+| Rastgele dizilişte grupların %64'ünde ağır satır bulunur | Hesap | 32 satırdan biri 2.048 tur |
+
+**Değişen ya da düşen iddialar**
+
+| İddia | Ne oldu | Neden |
+|---|---|---|
+| Başabaş = sabit bedel / işlemcinin satır süresi | Bölen, iki satır süresinin farkı | Eskisi kartın satır bedelini sıfır sayar |
+| Satır ağırsa kart kazanır | Rakip sade döngüyse | Vektör komutları satırı 12'den 0,8 ns'ye indirdi |
+| Veri karttaysa kart kazanır | Yalnız karttaysa ilk satırdan | Kopya iki yerdeyse sabit bedel kalır |
+| Dallanma kazancı eritir | Kararı kendiliğinden çevirmez | Kart yine 70 kat öndeydi |
+| Sekiz çekirdek 1 milyon satırda kartla başa baş | Düştü | Çekirdekler 1,6 kat öndeydi |
+| GarlandKirk2010 | Çıktı | Metni açılamadı |
+
+**Ölçümler.** Satır 12 bayt gider, 4 döner; süreler ortanca, işlemci / kart.
+
+| Deneme | Komut, tekrar, yük | Sonuç |
+|---|---|---|
+| 12 ay, 1.000 / 5.000 satır | `kos.ps1`, 301, %6-20 | 8,9 / 31 µs; 44 / 42 µs |
+| 12 ay, 1 milyon | Aynı, 21 | 9,4 / 2,0 ms |
+| Kolay hesap, 1 milyon | Aynı, 21 | 1,2 / 2,0 ms; 4 milyonda kart %15 uzun |
+| Ağır satırlar dağınık, veri kartta | Aynı, 201 | Tur 20, süre 12,6 katı |
+| 1.000 satır, kart 0 / 20 / 100 ms boş | `dotnet run karsi2.cs`, 41, %21-100 | 46 / 266 / 841 µs |
+| Vektör komutları, 1 milyon | Aynı, 101 | 12,1'den 0,8 ms'ye; kart 2,5 ms |
+| Yazıdaki program, 12 ay | `kart.cs`, 18 koşu, çoğu dolu makine | Başabaş 3.346-10.811 |
+
+**Doğrulanamadı:** boş kalan kartın neden yavaşladığı ve sunucu kartındaki davranış bilinmiyor. Belleğini işlemciyle paylaşan kartlar, AMD ve Intel kartları denenmedi. Vektör komutlarındaki kazancın hangi değişiklikten geldiği ayrılmadı. Lee ve arkadaşlarının sayfa aralığı eşleştirilmedi.
+
+## DB-27: bulgular
+
+**Fikir:** Bir programın ulaşabileceği hız, işlemcinin tepesi ile bellek yolunun hızının bayt başına işlemle çarpımından küçük olanıdır; yolu bekleyen programı hızlı işlemci hızlandırmaz.\
+**Geçersiz kılan:** Yoğunluk dirseğin sağındaysa, yeni işlemci daha hızlı bellekle geliyorsa ya da yol boşken sınırı kodun kendisi koyuyorsa hızlı işlemci işe yarar; zincirleme okumada yol boş olsa da yaramaz.
+
+Bağımsız denetim 23 bulguya baktı: 14'ü ayakta, 6'sı düzeltildi, 3'ü düştü.
+
+| Doğrulanan iddia | Kaynak ve yeri | Koşul |
+|---|---|---|
+| Süre 60 saniyede kalır | Hesap | Yol, önbellek ve program aynı |
+| İşlem yoğunluğunda yalnız ana bellekten gelen bayt sayılır; hız, tepe ile yol × yoğunluğun küçüğünü aşamaz | [Williams ve ark. 2009](https://www.osti.gov/servlets/purl/1407078), yazar kopyası | Üst sınır |
+| Dirsek 5'ten 10'a kayar; yoğunluk 8'de kazanç 1,6 kat | Hesap | Açılış sayıları |
+| Opteron X2'den X4'e dirsek 1,0'dan 4,4'e kayar | Aynı makale | Kâğıt üstünde, bellek kanalları aynı |
+| X4'te seyrek matris çarpımı saniyede 4,2 milyar işlem; tepe 74 | Aynı makale | Elden geçirilmiş kod, yoğunluk 0,25 |
+| Bellek bekleyen iş parçacığı çalışıyor sayılır | [Gregg 2017](https://www.brendangregg.com/blog/2017-05-09/cpu-utilization-is-wrong.html) | İşletim sisteminin işlemci göstergesi |
+| Kazanç, işlemcinin katını da yol / akış oranını da aşamaz | Hesap | Aynı program, aynı bayt |
+| 1 baytlık sayılar 15 s; 30 senaryo birlikte 6 s, yeni işlemciyle 3 s | Hesap | En iyi durum |
+
+**Değişen ya da düşen iddialar**
+
+| İddia | Ne oldu | Neden |
+|---|---|---|
+| Hızlı işlemci hiçbir şey kazandırmaz | Koşula bağlandı | Yol ve önbellek aynı kalmalı |
+| Yoğunluk 5'in üstündeyse hızlı işlemci işe yarar | Düzeltildi | 5 ile 10 arasında kazanç kısmi |
+| 8 bit, hızlı işlemciyi yararlı kılar | Düzeltildi | Yoğunluk 2'de kalır; süre yine de dörtte bire iner |
+| Yol doluya yakınsa alma, uzaksa al | Düştü | Eşiği yok; yol %64 doluyken çekirdek eklemek 1,42 kat kazandırdı |
+| Küçük veride hızlanıyorsa suç erişim düzenindedir | Düştü | Sırayla okuyan tek iş parçacığı da yolu dolduramadı |
+| Rastgele erişimin makaledeki dayanağı | Düştü | O satır önden getirmeyi anlatıyor; yerine ölçüm kondu |
+
+**Ölçümler.**
+
+| Deneme | Komut, tekrar, yük | Sonuç |
+|---|---|---|
+| 4'ten 8 çekirdeğe | `cati.exe`, 21 tur, 200 ms; yük %14-23 | 0,5 işlemde 1,02, 32 işlemde 1,48 kat; ölçülen/çatı 0,86-1,01 |
+| Aynısı, dolu makine | Kısa tekrar; yük %57-88 | 1,18 ve 1,74 kat |
+| Sekiz hesap ayrı ve birlikte | `cati.exe`, 21 tur; yük %2-20 | 287 ms ve 38 ms, sonuçlar aynı |
+| Zincirleme okuma | `dotnet run karsi.cs`, 9 tur; yük %55-94 | Yolun %1'i; küçük veride 31 kat hızlı |
+| Düz `float` toplaması | `dotnet run cati.cs`, 5 koşu; makine dolu | Yolun %8'i; küçük veride hızlanmadı |
+
+**Doğrulanamadı:** Gerçek bir işlemci değişimi ve 1 baytlık döngü denenmedi. Makalenin basılı metni açılamadı, yazar kopyası okundu. Yük yalnız koşuların başında ve sonunda okundu. Çekirdek başına hızın neden düştüğü ölçülmedi.
+
+## DB-28: bulgular
+
+**Fikir:** Ana bellekteki bir sayıyı işlerken enerjiyi hesap değil getirme ve komut yönetimi harcar; bir öneri bu iki kalemden sildiği kadar, özel çip ayrıca bedelini karşıladığı kadar değerlidir.\
+**Geçersiz kılan:** Sayı başına komut çoksa ya da veri önbellekten geliyorsa büyük kalem komutlardır; hızlanan pay küçük, ömür kısa ya da iş azsa çip bedelini çıkarmaz.
+
+Bağımsız denetim 28 bulguya baktı: 14'ü ayakta, 13'ü düzeltildi, 1'i düştü.
+
+| Doğrulanan iddia | Kaynak ve yeri | Koşul |
+|---|---|---|
+| Toplama devresi 0,1 pJ, komutun tamamı 70 pJ, ana bellekten 64 bit 1.300-2.600 pJ | [Horowitz 2014](https://doi.org/10.1109/ISSCC.2014.6757323), Şekil 1.1.9 | 45 nm, basit işlemci, kaba değer |
+| Getirmek devrenin 6.500-13.000, komutun 9-19 katı | Hesap | 32 bit, satırın hepsi kullanılıyor |
+| 1.300 pJ yalnız giriş çıkış; 7 nm'de toplama 3,3 kat ucuz, DDR aynı | [Jouppi ve ark. 2021](https://doi.org/10.1109/ISCA52012.2021.00010), Tablo 2 | 64 bit başına |
+| Boyutla gerilim birlikte küçülürse alan başına güç değişmez | [Dennard ve ark. 1974](https://doi.org/10.1109/JSSC.1974.1050511) | Gerilim durunca, saat da hızlanıyorsa iki katına çıkar |
+| Saat artışını 100 W dolayındaki soğutma sınırı ile yavaşlayan gerilim düşüşü durdurdu | Horowitz 2014 | Ucuz soğutucu, ofis gürültüsü |
+| Genel amaçlı iyileştirme 7, özel devre 500 kat az enerji | [Hameed ve ark. 2010](https://doi.org/10.1145/1815961.1815968) | Video kodlama, dört işlemcili yongaya göre |
+| İşlem birimi dışını silmek 20 kat | [Hameed ve ark. 2011](https://doi.org/10.1145/2001269.2001291) | Aynı çalışma |
+| TPU watt başına 41 kat, ana sunucuyla 17 kat | [Jouppi ve ark. 2017](https://doi.org/10.1145/3079856.3080246) | Altı uygulamanın geometrik ortalaması |
+| Teklifin neti +7,28; üç değişiklikte −5,68, −1,36, −4,24 milyon | Hesap | Kurgusal teklif |
+
+**Değişen ya da düşen iddialar**
+
+| İddia | Ne oldu | Neden |
+|---|---|---|
+| Bellek erişimi işlemin yüzlerce katı | Düzeltildi | Devre ile komutun tamamı ayrı sorulmalı |
+| 70 pJ genel yüktür | Düzeltildi | Toplama dahil komutun tamamı |
+| Özel çip yalnız genel yükü attığı için kazanır | Düzeltildi | Yükü silmek 20, özel devre 500 kat |
+| Sayı başına tek komut | Düzeltildi | Düz döngü dört komut; kazanç 1,11 değil 1,43 kat |
+| Sayıyı yarıya daraltmak hep çipten çok siler | Yazımda düzeltildi | Döngüye bir komut giriyor; eşitlik 700 pJ'de |
+| Önbellekten 32 bit, 64 bitin yarısına gelir | Düştü | Kaynağı yok |
+
+**Ölçümler.** Süre ve enerji ölçülmedi; yalnız komut sayıldı, enerji sayıları hesaptır.
+
+| Deneme | Komut, tekrar, yük | Sonuç |
+|---|---|---|
+| `int[]`, düz döngü | `DOTNET_JitDisasm`, `DOTNET_TieredCompilation=0`; bir döküm; yük %83 | Sayı başına 4 komut |
+| `short[]`, düz döngü | Aynı | Sayı başına 5 komut |
+| `int[]`, `Sum()` | Aynı | 32 sayıda 25 komut |
+
+**Doğrulanamadı:** Bugünün büyük çekirdeğinde ve 7 nm'de komutun tamamının enerjisi, geniş komutun enerjisi, 2.600 pJ'lik üst ucun neyi kapsadığı bulunamadı. Bu makinede bellek enerjisi sayacı sıfır gösterdi.
+
+## DB-29: bulgular
+
+**Fikir:** Yeni bir donanımın kazancını, süre hesabının hangi terimini değiştirdiği ve o terim küçülünce sınırın nereye geçtiği belirler; bellek içinde işlem taramayı hızlandırır, kazancı yoldan geçen baytın azlığı kadardır.\
+**Geçersiz kılan:** Süreyi yol değil satır başına iş dolduruyorsa ya da bugünkü yol tabloyu zaten baştan sona okumuyorsa iki terimli hesap ve %18 sınırı geçmez.
+
+Bağımsız denetim 24 bulguya baktı: 12'si ayakta, 11'i düzeltildi, 1'i düştü.
+
+| Doğrulanan iddia | Kaynak ve yeri | Koşul |
+|---|---|---|
+| Üç sorgu 0,105, 4,6 ve 0,1 s; eşitlik taranan verinin %18'inde | Hesap | Kurgusal 100, 1.000 ve 20 GB/s; sonuç taramadan sonra yola çıkar |
+| Eşleştirme 5,61, 0,55 ya da 0,11 s | Hesap | Bütün satır, satırın 16 baytı, eşler aynı çipte; eşleştirme işi sıfır sayıldı |
+| Birimler arasında doğrudan yol yok; birim çalışırken işlemci o bellek bölümüne giremez | [Gómez-Luna ve ark. 2021](https://arxiv.org/abs/2105.03814), 2.1 | UPMEM |
+| %20'lik seçme taşımasız 4,5 kat hızlı, taşımayla işlemciden yavaş | [Frouzakis ve ark. 2025](https://arxiv.org/abs/2504.01948), Şekil 24 | 2.048 birim, 16 çekirdek, 8 GB; ön baskı |
+| Beş TPC-H sorgusunun dördü hızlı, ortalama 3,9 kat | Aynı yazı, Şekil 26 | 40 GB; rakip PyArrow |
+| Seçme süresinin %80'inden fazlası taşıma | [Lee ve ark. 2025](https://arxiv.org/abs/2511.14400), Şekil 2b | 128 GB, 512 birim, iki yön; ön baskı |
+| CXL belleği %59 geç yanıt verir, bandı 10,7 kat dar | [Gholkar ve ark. 2026](https://doi.org/10.1109/isca66397.2026.00061), Tablo IV | Gecikme %60 yükte; Meta'nın kendi ölçümü |
+| CXL havuzunda adı verilen tek sağlayıcı Alibaba Cloud | [Tom's Hardware 2026](https://www.tomshardware.com/pc-components/dram/the-cxl-state-of-play-in-2026-ddr4-returns-to-servers-no-certified-switches-yet-and-memory-pooling-limited-to-one-confirmed-deployment) | Haber |
+| İndeksle 0,001 s; yükleme altıncı çalıştırmada çıkar | Hesap | Birinci sorgu; indeks sorguyu tek başına karşılar, tablo yeni bellekte kalır |
+
+**Değişen ya da düşen iddialar**
+
+| İddia | Ne oldu | Neden |
+|---|---|---|
+| Az satır döndüren tarama hızlanır | Koşula bağlandı | Tablo orada durmalı, uygun indeks olmamalı |
+| Çok satır isteyen sorgu kazanmaz | Düzeltildi | Ölçüt satır değil, yoldan geçen bayt |
+| Eşleştirme isteyen sorgu kazanmaz | Düzeltildi | Yerleşim ve taşınan bayt belirler |
+| Eşleşecek satırlar çiplere geri yollanır | Düzeltildi | İşlemcide de eşleşirler; tek yön yeter |
+| Çok satır isteyen sorgu eski yolda kalır | Düzeltildi | Taşınan tablonun eski hızı yok; ikinci kopya gerekir |
+| CXL'de gecikme farkı %60 | Koşulu yazıldı | %60 yükteki değer; boşta %92 |
+| Ölçüm gerekmiyor | Düştü | Tek çekirdekte süreyi yol doldurmuyordu |
+| Yol belirlemiyorsa hesap kazancın üst sınırıdır | Yazımda düştü | Oran iki yönde de sapabilir |
+
+**Ölçümler.** Bellek içinde işlem yapan donanım denenmedi; ona ait süreler hesap ya da yayımlanmış ölçümdür.
+
+| Deneme | Komut, tekrar, yük | Sonuç |
+|---|---|---|
+| SQL Server'da süzme | `hiz.sql`, 500.000 satır, `MAXDOP 1`, 15 tekrar, %67 | Ortanca 40,1 ms (35,3-45,2), 2,5 GB/s |
+| Düz bellek okuma | `bytes.find`, 800 MB, 15 tekrar, %67 | Ortanca 11,2 GB/s (4,6-12,6) |
+| Yazıdaki betik | `kur.sql`, `yolda-kac-bayt.sql`; birer koşu | 9,54, 0,22 ve 10,00 kat; eşleştirmede sayı yok |
+| Döngüyle eşleştirme | `INNER LOOP JOIN`, tek sorgu | 100 MB'lık tabloda 8.804 MB okunmuş göründü |
+
+**Doğrulanamadı:** SQL Server'ın böyle bir belleği kullanabildiği ve UPMEM'in bugünkü satış durumu. Çok çekirdekli tarama ölçülmedi.
+
 ## Borçlar
 
 | Yazı | Borç |
@@ -1372,7 +1553,6 @@ Bağımsız denetim 43 bulguya baktı: 28'i ayakta, 14'ü düzeltildi, 1'i düş
 | DB-03 | `Microsoft.Extensions.Http.Resilience` paketi ve .NET Framework'ün bağlantı sınırı denenmedi |
 | DB-04 | Bir saatlik pencerenin tamamı ve ikinci makine denenmedi; veritabanının harcadığı işlemci `sys.dm_exec_query_stats` ile ölçülmedi |
 | DB-01, DB-05 | .NET 11 ve EF Core 11 ile deneme yok |
-| DB-26 | Başabaş satır sayısı için kaynak ya da ölçüm yok |
 | DB-05 | BenchmarkDotNet örneği sakin makinede ve .NET 11'de yeniden koşulacak; bir milyon tur ve yarım saatlik okur süresi denenmedi |
 | DB-06 | 20.000 öğelik toplam ve bin öğelik ekleme sakin makinede yeniden koşulacak; yürüyerek ekleme dağınık listede denenmedi |
 | DB-07 | Tel gecikmesi 2001 öngörüsüne dayanıyor, güncel bir birincil kaynak aranacak; dağınık, sıralı ve sekiz gezili okuma sakin makinede yinelenmedi |
@@ -1394,3 +1574,7 @@ Bağımsız denetim 43 bulguya baktı: 28'i ayakta, 14'ü düzeltildi, 1'i düş
 | DB-23 | Geçiş noktası paralel planda ve SQL Server'ın öteki sürümlerinde denenmedi; 4,2 katsayısı için resmî kaynak aranacak |
 | DB-24 | Saklanan planın davranışı EF Core sorgusuyla ve belleğe sığmayan bir tabloda denenmedi |
 | DB-25 | Gerçek uzak bağlantıda pencerenin büyümesi ve boşta kalınca başa dönmesi ölçülmedi |
+| DB-26 | Boş kalan kartın yavaşlaması sunucu kartında ve sakin makinede yinelenmedi; tümleşik, AMD ve Intel kartları denenmedi |
+| DB-27 | Gerçek bir işlemci değişimi ve 1 baytlık döngü denenmedi; zincirleme okuma ile düz toplama sakin makinede yinelenmedi |
+| DB-28 | Bugünün sunucu çekirdeğinde komut başına enerji için birincil kaynak aranacak; bellek enerjisi, sayacı çalışan bir makinede ölçülecek |
+| DB-29 | SQL Server taramasının bellek yolunu doldurup doldurmadığı çok çekirdekle, boş bir makinede ölçülecek |
