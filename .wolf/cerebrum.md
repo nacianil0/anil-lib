@@ -50,6 +50,10 @@
 
 ## Key Learnings
 
+- **[2026-12-24]** BOUN'da her yazının '## Mülakatta nasıl görünür' başlığı okurun kayıtlı yeri için durur; altındaki ilk cümle 'yazılı kâğıtta da doktora sözlüsünde de' diye başlamaz, bunu seride bir kez BOUN 1 açıklar.
+- **[2026-12-24]** Tarayıcı testleri, yanında on beş kadar ajan çalışırken altı şeritte zaman aşımına uğruyor; dört şeritte aynı makinede 279'u da geçti.
+- **[2026-12-24]** Bir yazı yeniden yazılınca ona gönderme yapan yazılar eskiyebilir. Yazarların `baska_yazi` notlarını elle tek tek okumak yerine alıntılanan cümle hedefte hâlâ duruyor mu diye ara; duranı düzelt.
+- **[2026-12-24]** Yazı kapısı (`tools/series/ozet-akisi/denetle.cjs`) frontmatter'ı `yollar.cjs`/`yollar.py`'deki TABAN commit'iyle karşılaştırır. Yazı o commit'ten sonra değişerek yayımlandıysa kapı yanlış yere kalır: `--taban=HEAD` ver ya da TABAN'ı son yayımlanan hâle al.
 - **[2026-12-24]** Darboğaz yazıları birbirini beklemeden yazılabilir, çünkü terim, sahne ve köprü sorusu YOL-HARITASI.md'deki dondurulan haritadan gelir; kapı yazıyı katalogdaki son yazının ardındaymış gibi geçici bir kökte sınar.
 - **[2026-12-24]** Crossref art arda isteklerde 429 döner: DOI künyesi tek sırada, 1,2 saniye arayla denetlenir. ACM ve IEEE sayfaları betiğe 403/202 verir; bağlantının varlığı DOI kaydından görülür.
 - **[2026-12-24]** Microsoft Learn sayfasında okurun gördüğü tarih `<local-time … data-article-date-source="calculated">` içindedir; üst verideki `ms.date` ve `updated_at` başka günleri gösterebilir. Künyeye görünen tarih yazılır, yıl atıftaki yıldan ayrılıyorsa dokunulmaz.
@@ -813,6 +817,8 @@ ode_modules`, sonra kopyayi sil.
 
 ## Do-Not-Repeat
 
+- **[2026-12-24]** [2026-12-24] Yazarlara tek tek 'kalıp cümle kullanma' demek yetmez: kırk yazar aynı ayrıntıyı aynı sözle söyler. Grup bitince aynı bölümün ilk cümlelerini yan yana dizip yinelenen sözü ara.
+- **[2026-12-24]** [2026-12-24] Bu depoda `git diff` ve `git add` her dosya için LF/CRLF uyarısı basar; çıktıyı okuyacaksan `2>/dev/null` ekle.
 - **[2026-12-24]** [2026-12-24] Makine doluyken alınan süre ölçümünün oranını yazıya kesin sayı diye koyma: aynı düzenek sakin makinede 1,4 kat yerine 1,04-1,34 kat verdi. Koşudan koşuya yönü ya da büyüklüğü değişen sonuç aralığıyla yazılır.
 - **[2026-12-24]** [2026-12-24] Darboğaz açılışında tahmin sorusundan sonra 'şu doğruysa… bu doğruysa…' dizisini ya da yanlış cevabı bir ekip arkadaşına söyletmeyi her yazıda kurma: okur birkaç yazı sonra cevabı hesapsız sezer. Açılışları yan yana okuyup kalıbı kır.
 - **[2026-12-24]** [2026-12-24] Bir öğeyi yerinde tutmak için yanındaki bilgiyi kısaltırken, kısalan sözün ve düğmenin her genişlikte tek dokunuşla ulaşılabilir kaldığını dokunmatik bağlamda sına; testin genişliğini büyütüp geçirmek kaybı saklar.

@@ -1679,3 +1679,15 @@
 ## content/series-darbogaz/articles/darbogaz-sinavi/
 
 - `sinav-hic-gormedigin-bir-sistemin-darbogazi.md` — Darboğaz 30, tam metin: Sınav: Hiç Görmediğin Bir Sistemin Darboğazı (~7800 tok)
+
+## content/series/ozetler/
+
+- `<slug>.md` — AI serisinin 118 öğretici özeti; dosya adı yazının slug'ı, gövde 300-550 kelime (~1100 tok)
+
+## content/series-boun/ozetler/
+
+- `<slug>.md` — BOUN serisinin 41 öğretici özeti; dosya adı yazının slug'ı (~1000 tok)
+
+## content/series-guvenlik/ozetler/
+
+- `<slug>.md` — Güven Sınırı serisinin 12 öğretici özeti; dosya adı yazının slug'ı (~1000 tok)

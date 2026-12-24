@@ -18317,6 +18317,38 @@
       "related_bugs": [],
       "occurrences": 1,
       "last_seen": "2026-12-24T11:21:38.000Z"
+    },
+    {
+      "id": "bug-1109",
+      "timestamp": "2026-12-24T12:26:25.000Z",
+      "error_message": "Eşitleme cevabı gönderilen kayıtları anmayınca okuyucu aynı isteği saniyede onlarca kez yineliyor; başka cihaz testi arada bir düşüyor",
+      "file": "src/lib/reader-data/use-reader-data.tsx",
+      "root_cause": "Cevaptan sonra kuyrukta kayıt kaldıysa istek hemen yineleniyordu; cevabın hiçbir kaydı onaylamadığı durum ayrılmıyordu",
+      "fix": "Gönderilenlerin hiçbiri kuyruktan düşmediyse hemen yinelenmiyor, sıradaki yazmayı ya da sekmeye dönüşü bekliyor; önce düşen birim testi eklendi",
+      "tags": [
+        "eşitleme",
+        "döngü",
+        "okuyucu"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-12-24T12:26:25.000Z"
+    },
+    {
+      "id": "bug-1110",
+      "timestamp": "2026-12-24T12:26:25.000Z",
+      "error_message": "one-screen.spec.ts: Darboğaz 30'un İçindekiler'i 1366×633'te 118 piksel taşıyor",
+      "file": "content/series-darbogaz/articles/darbogaz-sinavi/sinav-hic-gormedigin-bir-sistemin-darbogazi.md",
+      "root_cause": "Yazıda 19 başlık vardı; iki sütunlu liste alçak pencereye sığmıyordu",
+      "fix": "Dört alt başlık paragraf başı kalın söze çevrildi (15 başlık)",
+      "tags": [
+        "içindekiler",
+        "taşma",
+        "darboğaz"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-12-24T12:26:25.000Z"
     }
   ]
 }
