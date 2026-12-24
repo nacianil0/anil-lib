@@ -179,8 +179,11 @@ test.describe("series reader", () => {
   });
 
   test("opens every chapter of Darboğaz in both views", async ({ page }) => {
+    const chapters = chaptersOf("series-darbogaz");
+    // The series has grown from three chapters to thirty; the time it may take grows with it.
+    test.setTimeout(30_000 + chapters.length * 3_000);
     await page.goto("/darbogaz");
-    for (const { slug, title } of chaptersOf("series-darbogaz")) {
+    for (const { slug, title } of chapters) {
       await page.goto(`/darbogaz/${slug}`);
       await hydrated(page);
       await expect(page.locator("main h1")).toHaveText(title);
