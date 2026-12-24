@@ -19,6 +19,7 @@ export const PHONE_QUERY = "(max-width: 767px)";
 export function ToolbarPanel({
   title,
   peek = false,
+  action,
   toolRef,
   returnFocusRef,
   onClose,
@@ -27,6 +28,8 @@ export function ToolbarPanel({
   title: string;
   /** Leaves the text above it undimmed on a phone, for a panel whose choices change it. */
   peek?: boolean;
+  /** Beside the title. What comes and goes there moves none of the panel's own controls. */
+  action?: ReactNode;
   /** The button and its panel; a press anywhere else closes the popover. */
   toolRef: RefObject<HTMLElement | null>;
   returnFocusRef: RefObject<HTMLElement | null>;
@@ -110,7 +113,8 @@ export function ToolbarPanel({
         )}
       >
         <div className="sticky top-0 z-10 flex items-center justify-between border-b border-border bg-surface pl-4 pr-1">
-          <p className="text-sm font-semibold">{title}</p>
+          <p className="mr-auto text-sm font-semibold">{title}</p>
+          {action}
           <button
             type="button"
             onClick={close}

@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { CheckboxField } from "@/components/account/form-field";
 import { buttonSecondary } from "@/components/ui/classes";
 import { ReaderPreferencesProvider } from "@/lib/preferences/use-reader-preferences";
-import { LOCAL_NOTICE_STORAGE_KEY } from "@/lib/reader-data/local-notice";
+import { countLocalReading, LOCAL_NOTICE_STORAGE_KEY } from "@/lib/reader-data/local-notice";
 import { isLocalTrackingEnabled, setLocalTrackingEnabled } from "@/lib/reader-data/local-tracking";
 import { PREFERENCES_STORAGE_KEY } from "@/lib/reader/version";
 
@@ -17,6 +17,15 @@ type Kept = Array<[key: string, value: string]>;
 type Step = { took: string; before: Kept };
 /** `took`: what went, in words that still hold after a later press. `nothing`: when none did. */
 type Words = { done: string; took?: string; nothing?: string };
+
+const READING_GONE = "Bu tarayıcıdaki okuma kayıtların silindi";
+
+/** What the button took. The account keeps its own reading; one made without it is nowhere else. */
+function readingGone(signedIn: boolean): string {
+  if (!signedIn) return `${READING_GONE}.`;
+  const apart = countLocalReading();
+  return `${READING_GONE}${apart > 0 ? `; hesapsız okuduğun ${apart} yazının kaydı da gitti` : ""}. Hesabındakiler duruyor.`;
+}
 
 function siteEntries(): Kept {
   const found: Kept = [];
@@ -147,9 +156,8 @@ function Controls({ signedIn }: { signedIn: boolean }) {
                 }
               },
               {
-                done: signedIn
-                  ? "Bu tarayıcıdaki okuma kayıtların silindi. Hesabındakiler duruyor."
-                  : "Bu tarayıcıdaki okuma kayıtların silindi.",
+                done: readingGone(signedIn),
+                took: `${READING_GONE}.`,
                 nothing: "Bu tarayıcıda silinecek okuma kaydı yoktu.",
               },
             )

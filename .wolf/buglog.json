@@ -17844,6 +17844,39 @@
       "related_bugs": [],
       "occurrences": 1,
       "last_seen": "2026-12-24T01:45:45.000Z"
+    },
+    {
+      "id": "bug-1078",
+      "timestamp": "2026-12-24T02:37:22.000Z",
+      "error_message": "Telefonda 'Metni büyüt' düğmesine art arda iki kez dokununca ikinci dokunuş temayı 'Sistem' yapıyordu",
+      "file": "src/components/reader/reading-settings.tsx",
+      "root_cause": "İlk değişiklikle beliren 'Varsayılana dön' satırı, alt kenara yaslı paneli 53 piksel yukarı uzatıyordu",
+      "fix": "Düğme panelin başlığına taşındı; yüksekliği sabit",
+      "tags": [
+        "okuyucu",
+        "ayarlar",
+        "telefon",
+        "dokunma"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-12-24T02:37:22.000Z"
+    },
+    {
+      "id": "bug-1079",
+      "timestamp": "2026-12-24T02:37:22.000Z",
+      "error_message": "Gizlilik sayfası girişli okura silmenin yalnız hesaptaki kaydın kopyasını sileceğini söylüyor, hesapsız okuma kaydını da siliyordu",
+      "file": "src/app/gizlilik/page.tsx",
+      "root_cause": "Düğme bütün okuma anahtarlarını siler; metin yalnız hesabın kopyasından söz ediyordu",
+      "fix": "Metin geri gelmeyecek olanı önceden söylüyor, sonuç satırı hesapsız okunan yazı sayısını veriyor; davranış ve 'Geri al' aynı",
+      "tags": [
+        "gizlilik",
+        "hesap",
+        "metin"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-12-24T02:37:22.000Z"
     }
   ]
 }

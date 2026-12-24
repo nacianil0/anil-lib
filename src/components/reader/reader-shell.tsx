@@ -58,6 +58,7 @@ import {
   type HighlightRecord,
   type SavedPlaceRecord,
 } from "@/lib/reader-data/schema";
+import { takeLocalReadingCount } from "@/lib/reader-data/local-notice";
 import { focusInPlace } from "@/lib/focus";
 import { cn } from "@/lib/utils";
 
@@ -147,6 +148,8 @@ function ReaderShellInner({
     removeHighlight,
     resetVersionOf,
     placeElsewhere,
+    mode,
+    recordState,
   } = useReaderData();
   const resetVersion = resetVersionOf(current.articleId);
   const { preferences, updatePreference } = useReaderPreferences();
@@ -182,6 +185,7 @@ function ReaderShellInner({
   const [activeHeadingId, setActiveHeadingId] = useState<string | null>(null);
   const [arrival, setArrival] = useState<Arrival | null>(null);
   const { notice, say, close: closeNotice } = useReaderNotice();
+  const openContentsRef = useRef(() => {});
   const reflowKey = [
     preferences.fontScale,
     preferences.lineSpacing,
@@ -281,6 +285,8 @@ function ReaderShellInner({
   const jumpTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   /** The body the reader last saw on this visit; null until the first one is up. */
   const shownUnitRef = useRef<string | null>(null);
+  /** Whether the reader went to the other view from the middle of the summary. */
+  const leftHalfwayRef = useRef(false);
 
   /** Puts the reader at a stored place, or at the nearest one an edited text still has. */
   const goToStoredPlace = useCallback(
@@ -559,6 +565,9 @@ function ReaderShellInner({
     // the reader's: noted here, it would open again instead of the one that is stored.
     const { unitId: settled, done } = restoreRef.current;
     if (done && settled === unitId && !restoringRef.current) leaveBody();
+    const readInto = effectiveMode === "paged" ? pageIndex > 0 : window.scrollY > TOOLBAR_OFFSET_PX;
+    leftHalfwayRef.current =
+      view === "ozet" && movedRef.current && readInto && measure().ratio < OZET_END_RATIO;
   };
   useLayoutEffect(() => {
     if (!resolved) return;
@@ -669,6 +678,14 @@ function ReaderShellInner({
     if (params.has("highlight") || atArticleStart) {
       if (atArticleStart) openedAtRef.current = { unitId, open: () => window.scrollTo(0, 0) };
       finish();
+      // Reading on in the summary, they came for more on something: it is further down here,
+      // under a heading they have not seen.
+      if (atArticleStart && switched && leftHalfwayRef.current) {
+        say({
+          text: UI.fullTextAtStart,
+          action: { label: UI.tableOfContents, run: () => openContentsRef.current() },
+        });
+      }
       return;
     }
 
@@ -705,6 +722,7 @@ function ReaderShellInner({
     progressOf,
     savedPlaceOf,
     captureAnchor,
+    say,
     settleAt,
   ]);
 
@@ -793,6 +811,26 @@ function ReaderShellInner({
     settleAt,
   ]);
 
+  // Someone who opened an account from a chapter comes back to it with an empty record. Told
+  // once, here or on the front page, and after the account's own word on where they were.
+  const noticeRef = useRef(notice);
+  noticeRef.current = notice;
+  useEffect(() => {
+    if (!isSeries || mode !== "account" || !ready || !resolved || recordState === "pending") return;
+    let frame = 0;
+    const tell = () => {
+      if (!restoreRef.current.done) {
+        frame = window.requestAnimationFrame(tell);
+        return;
+      }
+      if (noticeRef.current) return;
+      const apart = takeLocalReadingCount();
+      if (apart > 0) say({ text: UI.localReadingApart(apart) });
+    };
+    frame = window.requestAnimationFrame(tell);
+    return () => window.cancelAnimationFrame(frame);
+  }, [isSeries, mode, ready, resolved, recordState, say]);
+
   return (
     <div
       className="reader-shell flex min-h-screen bg-bg"
@@ -861,6 +899,7 @@ function ReaderShellInner({
               onSavePlace: saveThisPlace,
               chapters: articles,
               basePath,
+              openContentsRef,
             }}
           />
         ) : (

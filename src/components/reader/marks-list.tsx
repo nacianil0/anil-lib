@@ -219,7 +219,7 @@ export function MarksList({
 
       {highlights.length === 0 && removed?.kind !== "highlight" && (
         <div className="px-1 py-2 text-sm leading-relaxed">
-          <p className="font-medium text-text">{UI.noMarksYet}</p>
+          <p className="font-medium text-text">{UI.noMarksHere}</p>
           <p className="mt-0.5 text-text-muted">{UI.howToMark}</p>
         </div>
       )}

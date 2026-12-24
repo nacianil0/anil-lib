@@ -133,6 +133,45 @@ describe("ReaderTools beside a pointer", () => {
   });
 });
 
+describe("going back to the defaults", () => {
+  const settings = () => within(panel("Okuma ayarları")!);
+  const press = (name: string) => fireEvent.click(settings().getByRole("button", { name }));
+  const size = () => document.documentElement.style.getPropertyValue("--reader-font-size");
+
+  it("takes one press, and undoing it one more", () => {
+    setup();
+    fireEvent.click(button("Okuma ayarları"));
+    expect(settings().queryByRole("button", { name: "Varsayılana dön" })).toBeNull();
+    const standard = size();
+    press("Metni büyüt");
+    const larger = size();
+    expect(larger).not.toBe(standard);
+    press("Varsayılana dön");
+    expect(size()).toBe(standard);
+    expect(settings().getByText("Varsayılana dönüldü")).toBeInTheDocument();
+    expect(settings().getByRole("button", { name: "Geri al" })).toHaveFocus();
+    press("Geri al");
+    expect(size()).toBe(larger);
+    expect(settings().getByRole("button", { name: "Varsayılana dön" })).toHaveFocus();
+  });
+
+  it("stands in the panel's head, so that no setting moves when it appears", () => {
+    setup();
+    fireEvent.click(button("Okuma ayarları"));
+    press("Metni büyüt");
+    const head = settings().getByRole("button", { name: "Kapat" }).parentElement!;
+    expect(within(head).getByRole("button", { name: "Varsayılana dön" })).toBeInTheDocument();
+  });
+
+  it("belongs to the settings alone", () => {
+    setup();
+    fireEvent.click(button("Okuma ayarları"));
+    press("Metni büyüt");
+    fireEvent.click(button("İçindekiler"));
+    expect(screen.queryByRole("button", { name: "Varsayılana dön" })).toBeNull();
+  });
+});
+
 describe("ReaderTools on a phone", () => {
   beforeEach(() => {
     phone = true;
@@ -184,5 +223,16 @@ describe("ReaderTools on a phone", () => {
     expect(menu.queryByRole("button", { name: "İçindekiler" })).toBeNull();
     expect(menu.queryByRole("button", { name: "İşaretler" })).toBeNull();
     expect(menu.getByRole("button", { name: "Yazı boyutu ve tema" })).toBeInTheDocument();
+  });
+
+  it("says in a summary where the tools it leaves out are", () => {
+    const where = "İçindekiler, yer imi ve işaretler tam metinde kullanılır.";
+    setup("ozet");
+    fireEvent.click(button("Menü"));
+    expect(within(panel("Menü")!).getByText(where)).toBeInTheDocument();
+    cleanup();
+    setup("tam");
+    fireEvent.click(button("Menü"));
+    expect(within(panel("Menü")!).queryByText(where)).toBeNull();
   });
 });

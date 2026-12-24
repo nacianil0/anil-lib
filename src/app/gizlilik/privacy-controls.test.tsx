@@ -2,6 +2,7 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { LOCAL_WORKSPACE_ID } from "@/lib/auth/access";
 import { DEFAULT_PREFERENCES } from "@/lib/preferences/schema";
+import { emptyReaderData } from "@/lib/reader-data/schema";
 import { PREFERENCES_STORAGE_KEY, readerDataStorageKey } from "@/lib/reader/version";
 import { PrivacyControls } from "./privacy-controls";
 
@@ -123,6 +124,43 @@ describe("PrivacyControls", () => {
     press("Bu tarayıcıdaki okuma kayıtlarımı sil");
     expect(seen).toHaveBeenCalledTimes(2);
     expect(seen.mock.contexts[0]).toContainElement(screen.getByRole("button", { name: "Geri al" }));
+  });
+
+  it("tells a signed-in reader that what they read without an account went as well", () => {
+    const device = "11111111-1111-4111-8111-111111111111";
+    const at = "2026-12-01T10:00:00.000Z";
+    const read = (articleId: string) => ({
+      articleId,
+      headingId: null,
+      scrollRatio: 0.4,
+      anchor: null,
+      completed: false,
+      lastReadAt: at,
+      clientUpdatedAt: at,
+      deviceId: device,
+      changeVersion: 0,
+    });
+    const local = JSON.stringify({
+      ...emptyReaderData(LOCAL_WORKSPACE_ID, device),
+      progress: { a: read("a"), "a~ozet": read("a~ozet"), b: read("b") },
+    });
+    window.localStorage.setItem(LOCAL, local);
+    render(<PrivacyControls signedIn />);
+    press("Bu tarayıcıdaki okuma kayıtlarımı sil");
+    expect(screen.getByRole("status")).toHaveTextContent(
+      /^Bu tarayıcıdaki okuma kayıtların silindi; hesapsız okuduğun 2 yazının kaydı da gitti\. Hesabındakiler duruyor\.$/,
+    );
+    press("Geri al");
+    expect(kept(LOCAL)).toBe(local);
+  });
+
+  it("does not speak of reading without an account when there was none", () => {
+    window.localStorage.removeItem(LOCAL);
+    render(<PrivacyControls signedIn />);
+    press("Bu tarayıcıdaki okuma kayıtlarımı sil");
+    expect(screen.getByRole("status")).toHaveTextContent(
+      /^Bu tarayıcıdaki okuma kayıtların silindi\. Hesabındakiler duruyor\.$/,
+    );
   });
 
   it("offers a signed-in reader only what concerns them, and nothing to undo when nothing went", () => {

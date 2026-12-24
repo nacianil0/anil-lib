@@ -44,7 +44,7 @@ export function ReaderNoticeBar({
 }: {
   notice: ReaderNotice | null;
   onClose: () => void;
-  /** The notice left with the focus on one of its buttons; the reader needs it elsewhere. */
+  /** The notice left with the focus on one of its buttons, and nothing else has taken it. */
   onFocusLost?: () => void;
 }) {
   const [hovered, setHovered] = useState(false);
@@ -65,7 +65,9 @@ export function ReaderNoticeBar({
   onFocusLostRef.current = onFocusLost;
   useEffect(() => {
     if (shown) return;
-    if (heldFocusRef.current) onFocusLostRef.current?.();
+    // What the button opened may have taken the focus already.
+    const lost = !document.activeElement || document.activeElement === document.body;
+    if (heldFocusRef.current && lost) onFocusLostRef.current?.();
     setHovered(false);
     setFocused(false);
   }, [shown]);

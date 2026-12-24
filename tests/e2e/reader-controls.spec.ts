@@ -153,8 +153,36 @@ test.describe("on a phone", () => {
     await open(page);
     await openTool(page, /^İşaretler/);
     const marks = panel(page, "İşaretler");
-    await expect(marks.getByText("Henüz işaret yok")).toBeVisible();
+    await expect(marks.getByText("Bu bölümde işaretlediğin cümle yok")).toBeVisible();
     await expect(marks.getByText(/seç/)).toBeVisible();
+  });
+
+  test("a second tap on the same spot makes the text larger once more", async ({ page }) => {
+    await open(page);
+    await openTool(page, /^Yazı boyutu ve tema$/);
+    const settings = panel(page, "Okuma ayarları");
+    const bigger = settings.getByRole("button", { name: "Metni büyüt" });
+    const { x, y, width, height } = (await bigger.boundingBox())!;
+    const tap = () => page.touchscreen.tap(x + width / 2, y + height / 2);
+    await tap();
+    await expect(settings.getByText("110%")).toBeVisible();
+    await expect(settings.getByRole("button", { name: "Varsayılana dön" })).toBeVisible();
+    await tap();
+    await expect(settings.getByText("120%")).toBeVisible();
+    await expect(settings.getByRole("radio", { name: "Sistem", exact: true })).toBeChecked();
+  });
+
+  test("a finished chapter says so, with its undo on one line", async ({ page }) => {
+    await open(page);
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    const undo = page.locator(".chapter-end").getByRole("button", { name: "Geri al" });
+    await expect(undo).toBeVisible();
+    const lines = await undo.evaluate((element) => {
+      const words = document.createRange();
+      words.selectNodeContents(element);
+      return new Set([...words.getClientRects()].map((line) => Math.round(line.top))).size;
+    });
+    expect(lines).toBe(1);
   });
 
   test("the title is on screen when a chapter opens, however large the text", async ({ page }) => {

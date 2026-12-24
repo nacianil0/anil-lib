@@ -99,11 +99,13 @@ const COOKIES: KeptItem[] = [
   },
 ];
 
-const BROWSER_ITEMS: KeptItem[] = [
+const browserItems = (signedIn: boolean): KeptItem[] => [
   {
     title: "Hesapsız okuma kaydın",
     what: "Son okuduğun yazı, tam metinlerdeki ve özetlerdeki konumun, bitirdiklerin, yer imlerin ve işaretlediğin metin parçaları. Ayrıca bu tarayıcıya özgü rastgele bir cihaz numarası; hesapsız okurken hiçbir yere gönderilmez.",
-    when: "Bir yazıyı okurken. Kaydetmeyi yukarıdan kapatabilirsin.",
+    when: signedIn
+      ? "Hesapsız okurken. Kaydetmeyi, çıkış yaptıktan sonra bu sayfadan kapatabilirsin."
+      : "Bir yazıyı okurken. Kaydetmeyi yukarıdan kapatabilirsin.",
     name: "anil-lib:reader-data:v2:local",
   },
   {
@@ -127,7 +129,7 @@ const BROWSER_ITEMS: KeptItem[] = [
   {
     title: "Bir kerelik bilginin görüldüğü",
     what: "Hesapsız okuduklarının hesabına eklenmediğinin sana bir kez söylendiği.",
-    when: "Bu tarayıcıda hesapsız okuduktan sonra hesabınla ilk kez ana sayfayı açtığında.",
+    when: "Bu tarayıcıda hesapsız okuduktan sonra hesabınla ilk kez ana sayfayı ya da bir bölümü açtığında.",
     name: "anil-lib:local-notice:v1",
   },
 ];
@@ -140,6 +142,7 @@ const BROWSER_ITEMS: KeptItem[] = [
  */
 export default async function PrivacyPage() {
   const signedIn = Boolean(await getSessionUser());
+  const items = browserItems(signedIn);
   const updated = new Intl.DateTimeFormat("tr-TR", { dateStyle: "long" }).format(
     new Date(`${PRIVACY_UPDATED_AT}T12:00:00Z`),
   );
@@ -180,9 +183,9 @@ export default async function PrivacyPage() {
           </div>
           {signedIn && (
             <p className="mt-3 text-sm">
-              Okuma kayıtlarını silmek yalnız bu tarayıcıdaki kopyayı siler. Henüz eşitlenmemiş son
-              değişiklikler dışında her şey hesabında durur, sen okudukça buraya geri gelir. Hesabın
-              kendisi için{" "}
+              Okuma kayıtlarını silmek hesabındakilere dokunmaz; buradaki kopya gider, sen okudukça
+              geri gelir. Yalnız bu tarayıcıda duranlar geri gelmez: hesapsız okuduklarının kaydı ve
+              henüz eşitlenmemiş son değişiklikler. Hesabın kendisi için{" "}
               <Link
                 href="/hesap"
                 className="text-accent underline underline-offset-4 hover:no-underline"
@@ -210,12 +213,12 @@ export default async function PrivacyPage() {
             gönderilmez; tarayıcının site verilerini silerek ya da sayfanın başındaki düğmelerle
             istediğin an kaldırabilirsin.
           </p>
-          <KeptList label="Bu tarayıcıda saklananlar" items={BROWSER_ITEMS} />
+          <KeptList label="Bu tarayıcıda saklananlar" items={items} />
           <p className="mt-3">
             Sitenin eski sürümlerinden kalmış olabilecek üç kayıt yalnızca bir kez taşınmak için
             okunur ve sonra silinir. Tarayıcının başka hiçbir deposu kullanılmaz.
           </p>
-          <Technical items={BROWSER_ITEMS}>
+          <Technical items={items}>
             <p>
               Eski sürümlerden kalmış olabilecekler: <Code>anil-lib:reader-progress:v1</Code>,{" "}
               <Code>anil-lib:reader-data:v2</Code>, <Code>anil-lib:theme</Code>.

@@ -570,6 +570,27 @@ test.describe("signing in and out", () => {
     await expect(main(page).getByText(note)).toHaveCount(0);
     expect(await page.evaluate((key) => localStorage.getItem(key), LOCAL_KEY)).not.toBeNull();
   });
+
+  test("a chapter returned to says where the reading without an account is", async ({
+    browser,
+  }) => {
+    const page = await person(browser);
+    await leaveReading(page, [reading(FIRST.articleId, 0.4)]);
+    await openAccount(page, newName(), `/seri/${FIRST.slug}`);
+    await main(page).getByRole("link", { name: "Devam et", exact: true }).click();
+    await page.waitForURL((url) => url.pathname === `/seri/${FIRST.slug}`);
+    await expect(
+      page.locator(".reader-float").getByText(/^Hesapsız okuduğun 1 yazının kaydı bu tarayıcıda/),
+    ).toBeVisible();
+
+    // The account cannot bring that reading back, so the button that deletes it says so first.
+    await page.goto("/gizlilik");
+    await expect(main(page).getByText(/hesapsız okuduklarının kaydı/)).toBeVisible();
+    await button(page, "Bu tarayıcıdaki okuma kayıtlarımı sil").click();
+    await expect(main(page).getByRole("status")).toContainText(
+      "hesapsız okuduğun 1 yazının kaydı da gitti. Hesabındakiler duruyor.",
+    );
+  });
 });
 
 test.describe("the account page", () => {

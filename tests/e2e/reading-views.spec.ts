@@ -141,6 +141,41 @@ test.describe("the reader's place", () => {
     );
   });
 
+  test("someone who leaves a summary halfway is shown the way to what they looked for", async ({
+    browser,
+  }) => {
+    for (const screen of [
+      { viewport: { width: 1366, height: 768 } },
+      { viewport: { width: 375, height: 812 }, hasTouch: true, isMobile: true },
+    ]) {
+      const page = await (await browser.newContext(screen)).newPage();
+      await preferOzet(page);
+      await open(page, address(first!));
+      await expect(ozet(page)).toBeVisible();
+      await page.evaluate(() => window.scrollBy(0, 300));
+      await page.waitForTimeout(300);
+
+      await choice(page, "Tam metin").click();
+      await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+      const bar = page.locator(".reader-float");
+      const said = bar.getByText("Tam metnin başındasın; aradığın bölümü seçebilirsin.");
+      await expect(said).toBeVisible();
+      await bar.getByRole("button", { name: "İçindekiler" }).click();
+      await expect(said).toHaveCount(0);
+
+      const contents = page.getByRole("dialog", { name: "İçindekiler", exact: true });
+      await expect(contents).toBeFocused();
+      const link = contents.getByRole("link").nth(2);
+      const name = (await link.innerText()).trim();
+      await link.click();
+      await expect(contents).toHaveCount(0);
+      const heading = full(page).getByRole("heading", { name, exact: true });
+      await expect(heading).toBeFocused();
+      await expect(heading).toBeInViewport();
+      await page.context().close();
+    }
+  });
+
   test("Back and Forward open the view and the place of that step", async ({ page }) => {
     await open(page, address(first!));
     await scrollToShare(page, 0.3);

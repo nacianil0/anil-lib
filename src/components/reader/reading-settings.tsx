@@ -113,8 +113,7 @@ export function ReadingSettingsFields({
   isSeries?: boolean;
   widths?: readonly Measure[];
 }) {
-  const { preferences, updatePreference, resetPreferences, restorePreferences } =
-    useReaderPreferences();
+  const { preferences, updatePreference, resetPreferences } = useReaderPreferences();
   const [hyphenates, setHyphenates] = useState(!isSeries);
   useEffect(() => {
     if (isSeries) setHyphenates(hyphenatesTurkish());
@@ -347,13 +346,8 @@ export function ReadingSettingsFields({
         </>
       )}
 
-      {isSeries ? (
-        <BackToDefaults
-          preferences={preferences}
-          onReset={resetPreferences}
-          onRestore={restorePreferences}
-        />
-      ) : (
+      {/* In a series reader the way back to the defaults stands in the panel's head. */}
+      {!isSeries && (
         <div className="settings-group flex items-center justify-between gap-3">
           <span className={`min-w-0 text-xs ${resetConfirm ? "text-accent" : "text-text-faint"}`}>
             {resetConfirm ? UI.resetPreferencesArmed : UI.resetPreferencesHint}
@@ -375,16 +369,13 @@ export function ReadingSettingsFields({
   );
 }
 
-/** Offered only while something differs from the defaults, and undone as easily as done. */
-function BackToDefaults({
-  preferences,
-  onReset,
-  onRestore,
-}: {
-  preferences: ReaderPreferences;
-  onReset: () => void;
-  onRestore: (preferences: ReaderPreferences) => void;
-}) {
+/**
+ * Offered only while something differs from the defaults, and undone as easily as done. It
+ * stands in the head of the panel: among the settings, coming with the first change, it
+ * would move the button that a finger is about to press again.
+ */
+export function BackToDefaults() {
+  const { preferences, resetPreferences, restorePreferences } = useReaderPreferences();
   const [before, setBefore] = useState<ReaderPreferences | null>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const pressedRef = useRef(false);
@@ -401,29 +392,26 @@ function BackToDefaults({
   const press = () => {
     pressedRef.current = true;
     if (undoable) {
-      onRestore({ ...before, readingView: preferences.readingView });
+      restorePreferences({ ...before, readingView: preferences.readingView });
       setBefore(null);
     } else {
       setBefore(preferences);
-      onReset();
+      resetPreferences();
     }
   };
 
   return (
-    <div
-      className={cn(
-        "flex items-center justify-between gap-3 text-text-muted",
-        (changed || undoable) && "settings-group",
-      )}
-    >
-      <p role="status">{undoable && UI.backAtDefaults}</p>
+    <div className="flex items-center gap-1 text-[13px]">
+      <p role="status" className="text-text-muted max-[359px]:sr-only">
+        {undoable && UI.backAtDefaults}
+      </p>
       {(changed || undoable) && (
         <button
           key={undoable ? "undo" : "reset"}
           ref={buttonRef}
           type="button"
           onClick={press}
-          className="settings-page -mr-2 shrink-0 font-medium text-accent hover:underline"
+          className="min-h-11 shrink-0 rounded-md px-2 font-medium text-accent hover:underline"
         >
           {undoable ? UI.undo : UI.backToDefaults}
         </button>

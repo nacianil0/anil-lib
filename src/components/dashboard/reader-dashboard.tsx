@@ -130,8 +130,7 @@ function LocalReadingNotice() {
   if (count === 0) return null;
   return (
     <p className="mb-6 rounded-md border border-border-strong bg-surface px-4 py-3 font-sans text-sm text-text">
-      Hesapsız okuduğun {count} yazının kaydı bu tarayıcıda, hesabından ayrı duruyor. Bir şey yapman
-      gerekmez; çıkış yapınca onu yine bulursun.
+      {UI.localReadingApart(count)}
     </p>
   );
 }

@@ -64,10 +64,10 @@ afterEach(cleanup);
 describe("MarksList", () => {
   it("says how to make a mark while there is none", () => {
     setup();
-    expect(screen.getByText("Henüz işaret yok")).toBeVisible();
+    expect(screen.getByText("Bu bölümde işaretlediğin cümle yok")).toBeVisible();
     expect(screen.getByText(/bir cümle seç/)).toBeVisible();
     act(() => data.addHighlight(ARTICLE, anchor));
-    expect(screen.queryByText("Henüz işaret yok")).toBeNull();
+    expect(screen.queryByText("Bu bölümde işaretlediğin cümle yok")).toBeNull();
     expect(mark()).toBeVisible();
   });
 
@@ -102,7 +102,7 @@ describe("MarksList", () => {
     expect(screen.getByRole("button", { name: "Geri al" })).toHaveFocus();
     expect(data.highlightsFor(ARTICLE)).toHaveLength(0);
     // The way back is said where the mark was, not a hint for someone who has none.
-    expect(screen.queryByText("Henüz işaret yok")).toBeNull();
+    expect(screen.queryByText("Bu bölümde işaretlediğin cümle yok")).toBeNull();
 
     fireEvent.click(screen.getByRole("button", { name: "Geri al" }));
     expect(mark()).toBeVisible();

@@ -48,6 +48,9 @@
 
 ## Key Learnings
 
+- **[2026-12-24]** Bildirim çubuğunun düğmesi bir panel açıyorsa çubuk kapanırken odağı metne geri almamalı; ReaderNoticeBar odağı yalnız gerçekten boşta kaldıysa (document.body) taşır.
+- **[2026-12-24]** Telefonda ayar paneli alt kenardan açılır: altına satır eklenirse bütün denetimler yukarı kayar ve ikinci dokunuş başka denetime gider. Sonradan beliren denetim panelin başlığına konur (ToolbarPanel `action`).
+- **[2026-12-24]** Özet paragrafını tam metindeki bölümüyle sözcük ve sayı örtüşmesinden eşlemek ölçüldü (123 yazı, 793 paragraf; anahtar: yalnız tek bölümde geçen sayılar): belirgin eşleşmelerde %93 doğru, ama okur ekrandaki komşu paragrafı merak ettiyse aynı bölüm yalnız %30. Bu yüzden okuyucu bölüm tahmin etmez; başta olduğunu söyler ve İçindekiler'i açar. Kesin bağ istenirse yazım sırasında paragraf başına bölüm kimliği yazılmalı.
 - **[2026-12-24]** Veritabanı isteyen tarayıcı testleri (`account`, `reader-data`, `two-devices`) sunucuda veritabanı yoksa kendini atlar; yerelde `.env` ile açılan sunucuda koşulur.
 - **[2026-12-24]** Kayıt sayacı yalnız adın dolu olup olmadığını öğrenecek denemede artar; biçim ve parola hatası sayılmaz. Sınırlar değişmedi (adres başına saatte 5, toplam 60).
 - **[2026-12-24]** Sunucu eylemi giriş hatasını adreste değil dönen durumda söyler; `/login?error=…` artık yok, yalnız `?notice=` ve `?next=` okunur.
@@ -789,6 +792,7 @@ ode_modules`, sonra kopyayi sil.
 
 ## Do-Not-Repeat
 
+- **[2026-12-24]** Ayar değiştikçe beliren bir satırı ekranın altına yaslı panelin içine koyma; parmağın altındaki düğmenin yeri değişir.
 - **[2026-12-24]** 2026-12-24: Fonksiyona `undefined` geçerek "yok" deme; varsayılan parametre devreye girer (`tell(text, steps.at(-2))` geri alınanı yeniden silinmiş gösterdi). Yokluğu `null` ile söyle ve testte metnin tamamını ara, parçasını değil.
 - **[2026-12-24]** 2026-12-24: Aynı kusuru iki dalda iki ayrı yolla çözdürme. Okuma kaydı eşitlemesi ana dalda düzelmişken hesap ekranı dalı aynı yeri başka yolla değiştirdi; birleştirirken bir taraf bütünüyle atıldı. Ortak veri katmanına dokunan iş tek dalda yürür.
 - **[2026-12-24]** Seri adlarını düzenli ifadeye elle yazma (`AI|BOUN|GS`): yeni serinin durum kaydı sonraki yazmada sessizce silinir. Adlar `yollar.py`/`yollar.cjs` listesinden kurulur.
@@ -1239,6 +1243,7 @@ ode_modules`, sonra kopyayi sil.
 
 ## Decision Log
 
+- **[2026-12-24]** Özeti yarıda bırakıp tam metne ilk kez geçen okur: otomatik taşıma ya da bölüm tahmini yok; 'Tam metnin başındasın; aradığın bölümü seçebilirsin.' ve İçindekiler düğmesi. Özeti bitiren ya da hiç kaydırmayan okura bir şey söylenmez.
 - **[2026-12-24]** Hesapsız okunanlar hesaba geçmez; bunu hesap açma ekranı önceden, pano bir kez sonradan söyler. Taşıma kullanıcı kararı bekliyor (öneri).
 - **[2026-12-24]** Çıkış yalnız Hesabım'da ve adıyla durur ('Çıkış yap'), ana sayfaya döner ve bir kez söyler. Başlıktaki adsız çıkış ikonu kalktı.
 - **[2026-12-24]** Hesap ekranlarında parola bir kez sorulur, 'Göster/Gizle' ile kontrol edilir; sunucu eski sekmeden gelen ikinci alanı hâlâ denetler. Gerekçe: telefonda iki kez 15 karakter yazmak hatayı azaltmıyor, kurtarma kodu zaten var.

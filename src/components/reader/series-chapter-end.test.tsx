@@ -1,12 +1,18 @@
-import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { ReaderDataProvider } from "@/lib/reader-data/use-reader-data";
+import { ReaderDataProvider, useReaderData } from "@/lib/reader-data/use-reader-data";
 import type { AdjacentArticle } from "@/lib/content/types";
 import type { ReadingView } from "@/lib/reader-data/reading-unit";
 import { SeriesChapterEnd } from "./series-chapter-end";
 
 const PREV: AdjacentArticle = { slug: "yazi-4", title: "Dördüncü yazı", readingOrder: 4 };
 const NEXT: AdjacentArticle = { slug: "yazi-6", title: "Altıncı yazı", readingOrder: 6 };
+
+let data: ReturnType<typeof useReaderData>;
+function Data() {
+  data = useReaderData();
+  return null;
+}
 
 function setup({
   next = NEXT,
@@ -25,6 +31,7 @@ function setup({
         basePath="/seri"
         homeHref="/seri"
       />
+      <Data />
     </ReaderDataProvider>,
   );
 }
@@ -75,6 +82,24 @@ describe("SeriesChapterEnd", () => {
     fireEvent.click(undo);
     expect(screen.getByRole("status")).toHaveTextContent("");
     expect(screen.getByRole("button", { name: "Tamamlandı olarak işaretle" })).toHaveFocus();
+  });
+
+  it("says why, when reading to the end did it", () => {
+    for (const [view, unitId, said] of [
+      ["tam", "article-5", "Sonuna geldin; bu bölüm tamamlandı"],
+      ["ozet", "article-5~ozet", "Sonuna geldin; bu özet tamamlandı"],
+    ] as const) {
+      setup({ view });
+      act(() => data.setCompleted(unitId, true));
+      expect(screen.getByRole("status")).toHaveTextContent(new RegExp(`^${said}$`));
+      cleanup();
+      // Later it is a plain fact about the chapter, not something that has just happened.
+      setup({ view });
+      expect(screen.getByRole("status")).toHaveTextContent(
+        view === "ozet" ? /^Bu özet tamamlandı$/ : /^Bu bölüm tamamlandı$/,
+      );
+      cleanup();
+    }
   });
 
   it("names the summary as the summary", () => {

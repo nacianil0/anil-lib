@@ -323,28 +323,6 @@ describe("ReadingSettingsFields in a series reader", () => {
     expect(said()).toHaveTextContent("135%");
   });
 
-  it("goes back to the defaults in one press, and undoes that in one more", () => {
-    render(
-      <ReaderPreferencesProvider>
-        <ReadingSettingsFields isSeries isPagedAvailable />
-      </ReaderPreferencesProvider>,
-    );
-    const press = (name: string) => fireEvent.click(screen.getByRole("button", { name }));
-    const size = () => document.documentElement.style.getPropertyValue("--reader-font-size");
-    expect(screen.queryByRole("button", { name: "Varsayılana dön" })).toBeNull();
-    const standard = size();
-    press("Metni büyüt");
-    const larger = size();
-    expect(larger).not.toBe(standard);
-    press("Varsayılana dön");
-    expect(size()).toBe(standard);
-    expect(screen.getByText("Varsayılana dönüldü")).toBeVisible();
-    expect(screen.getByRole("button", { name: "Geri al" })).toHaveFocus();
-    press("Geri al");
-    expect(size()).toBe(larger);
-    expect(screen.getByRole("button", { name: "Varsayılana dön" })).toHaveFocus();
-  });
-
   it("offers hyphenation only in a browser that hyphenates Turkish", () => {
     const rows = vi.spyOn(HTMLElement.prototype, "offsetHeight", "get");
     const panel = () => {

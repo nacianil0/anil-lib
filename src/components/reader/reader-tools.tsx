@@ -1,6 +1,13 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from "react";
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type MutableRefObject,
+  type RefObject,
+} from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -27,7 +34,7 @@ import { useMediaQuery } from "@/lib/use-media-query";
 import { cn } from "@/lib/utils";
 import { extractHeadings } from "./article-toc";
 import { MarksList, type MarkedChapter } from "./marks-list";
-import { ReadingSettingsFields, type Measure } from "./reading-settings";
+import { BackToDefaults, ReadingSettingsFields, type Measure } from "./reading-settings";
 import { SyncLine, useSyncProblem } from "./sync-status";
 import { PHONE_QUERY, ToolbarPanel } from "./toolbar-panel";
 
@@ -74,6 +81,8 @@ type Props = {
   /** Every chapter of the series, whose marks the panel lists after this one's. */
   chapters: readonly MarkedChapter[];
   basePath: string;
+  /** Filled in with a way to open the contents from elsewhere in the reader. */
+  openContentsRef?: MutableRefObject<() => void>;
 };
 
 /**
@@ -95,6 +104,7 @@ export function ReaderTools({
   onSavePlace,
   chapters,
   basePath,
+  openContentsRef,
 }: Props) {
   const { highlightsFor, savedPlaceOf } = useReaderData();
   const isPhone = useMediaQuery(PHONE_QUERY);
@@ -102,6 +112,8 @@ export function ReaderTools({
   const [open, setOpen] = useState<Tool | "menu" | null>(null);
   const groupRef = useRef<HTMLDivElement>(null);
   const openerRef = useRef<HTMLButtonElement | null>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const contentsButtonRef = useRef<HTMLButtonElement>(null);
 
   // A panel belongs to the view and the screen it was opened in.
   useEffect(() => setOpen(null), [view, isPhone]);
@@ -114,10 +126,19 @@ export function ReaderTools({
     openerRef.current = opener;
     setOpen((current) => (current === what ? null : what));
   };
+  useEffect(() => {
+    if (!openContentsRef) return;
+    openContentsRef.current = () => {
+      // Closed again, the panel gives the focus to the button that opens it here.
+      openerRef.current = (isPhone ? menuButtonRef : contentsButtonRef).current;
+      setOpen("toc");
+    };
+  }, [isPhone, openContentsRef]);
 
   return (
     <div ref={groupRef} className="relative flex shrink-0 items-center">
       <button
+        ref={menuButtonRef}
         type="button"
         aria-haspopup="dialog"
         aria-expanded={isPhone && open !== null}
@@ -138,6 +159,7 @@ export function ReaderTools({
         return (
           <button
             key={tool}
+            ref={tool === "toc" ? contentsButtonRef : undefined}
             type="button"
             aria-label={tool === "marks" && markCount > 0 ? UI.marksWithCount(markCount) : title}
             aria-haspopup="dialog"
@@ -176,6 +198,11 @@ export function ReaderTools({
                 </li>
               );
             })}
+            {view === "ozet" && (
+              <li className="px-4 py-2 text-sm leading-snug text-text-muted">
+                {UI.toolsInFullText}
+              </li>
+            )}
             <li>
               <AccountRow />
             </li>
@@ -189,6 +216,7 @@ export function ReaderTools({
           key={open}
           title={TOOLS[open].title}
           peek={open === "settings"}
+          action={open === "settings" && <BackToDefaults />}
           toolRef={groupRef}
           returnFocusRef={openerRef}
           onClose={close}

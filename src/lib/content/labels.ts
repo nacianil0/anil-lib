@@ -234,10 +234,15 @@ export const UI = {
   markOzetComplete: "Özeti tamamlandı olarak işaretle",
   chapterDone: "Bu bölüm tamamlandı",
   ozetDone: "Bu özet tamamlandı",
+  // The same, when reading to the end has just done it.
+  chapterDoneAtEnd: "Sonuna geldin; bu bölüm tamamlandı",
+  ozetDoneAtEnd: "Sonuna geldin; bu özet tamamlandı",
   backToRoadmap: "Yol haritasına dön",
   backToArchive: "Arşive dön",
   localReadingNote: "Hesapsız okuyorsun; ilerlemen yalnızca bu tarayıcıda saklanır.",
   localReadingMore: "Nasıl çalışır?",
+  localReadingApart: (count: number) =>
+    `Hesapsız okuduğun ${count} yazının kaydı bu tarayıcıda, hesabından ayrı duruyor. Bir şey yapman gerekmez; çıkış yapınca onu yine bulursun.`,
 
   // Diagrams
   enlargeFigure: "Şekli büyüt",
@@ -256,6 +261,7 @@ export const UI = {
   ozetMissing: "Bu bölümün özeti henüz yok; tam metni açtık.",
   ozetFailed: "Özet açılamadı; tam metni açtık.",
   readFullText: "Tam metni oku",
+  fullTextAtStart: "Tam metnin başındasın; aradığın bölümü seçebilirsin.",
 
   // The series reader's toolbar
   chapterNumber: (order: number) => `Bölüm ${pad(order)}`,
@@ -265,6 +271,7 @@ export const UI = {
   readerMenu: "Menü",
   readingSettingsShort: "Ayarlar",
   readingSettingsMenu: "Yazı boyutu ve tema",
+  toolsInFullText: "İçindekiler, yer imi ve işaretler tam metinde kullanılır.",
   markSaved: "İşaretlendi. İşaretler listesinde bulursun.",
   marksWithCount: (count: number) => `İşaretler, ${count} kayıt`,
   marksElsewhere: "Öteki bölümlerde",
@@ -281,7 +288,7 @@ export const UI = {
   readFurtherElsewhere: "Başka bir cihazda daha ileri okumuştun",
   goThere: "Oraya git",
   closePanel: "Kapat",
-  noMarksYet: "Henüz işaret yok",
+  noMarksHere: "Bu bölümde işaretlediğin cümle yok",
   howToMark:
     "Metinde bir cümle seç, çıkan “İşaretle” düğmesine bas. İşaretin burada listelenir; dokununca yerine gidersin. Tablolar ve kod blokları işaretlenemez.",
   highlightRemoved: "İşaret kaldırıldı",
