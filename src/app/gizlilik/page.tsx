@@ -193,8 +193,8 @@ export default async function PrivacyPage() {
           </div>
           {signedIn && (
             <p className="mt-3 text-sm">
-              Okuma kayıtlarını silmek hesabındakilere dokunmaz; buradaki kopya gider, sen okudukça
-              geri gelir. Yalnız bu tarayıcıda duranlar geri gelmez: hesapsız okuduklarının kaydı ve
+              Hesabındaki okuma kayıtları silinmez; okudukça bu tarayıcıya yeniden iner. Kalıcı
+              olarak silinen, yalnız bu tarayıcıda duranlardır: hesapsız okuduklarının kaydı ve
               henüz eşitlenmemiş son değişiklikler. Hesabın kendisi için{" "}
               <Link
                 href="/hesap"
