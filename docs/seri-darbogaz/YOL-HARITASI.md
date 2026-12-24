@@ -550,6 +550,7 @@ yalnız ana oturum değiştirir ve değişiklik kaydına yazar.
 
 ## Değişiklik kaydı
 
+- **2026-12-24:** 6-7. yazılar tamamlandı. Yayımlanan metnin kayıttan ayrıldığı yerler: 6: Kayıt oranı 266 kat veriyor ve listeyi büyük öğelerde öne çıkarıyor; yazı .NET ölçümüyle yüzlerce kat diyor, listeyi ancak düğüm eldeyken, sıra korunacakken ve iki gezme arasında binlerce ekleme varken seçiyor. 7: Kayıt engeli ışığın yoluyla açıklıyor ve yığmanın bedelini kapasite sayıyor; yazı ışığın tek başına yetmediğini gösterip hesabı telin hızı, seçme ve okumayla kuruyor, yığmayı birkaç katlık büyütmede doğru seçim sayıyor.
 - **2026-12-24:** 6-30 için harita donduruldu: terimlerin sahibi, açılış sahneleri, bekleyen yazılar. 12, 14, 17, 20, 22, 26 ve 27'nin
   sahnesi, art arda aynı tür açılış ya da aynı iş alanı gelmesin diye değişti; koşulları ve sayıları aynı.
 - **2026-12-24:** 5. yazı tamamlandı. Yayımlanan metnin kayıttan ayrıldığı yer: kayıt gerekçeyi önbelleğe, silinen işe ve ilk turların derlemesine bağlıyor; yazı farkı denenen kaydın boyuyla açıklıyor, silinen işi ayrı bir kusur, ısınmayı ters yönde bir etki olarak anlatıyor, önbelleği hiç anmıyor.

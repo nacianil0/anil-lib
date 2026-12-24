@@ -10,7 +10,7 @@ Kaynak kanıtı, ölçümler ve doğrulama borçları burada durur. Yazı başı
 ## Kaynak defteri
 
 ✓ künyesi (yazar, başlık, yıl, yayın yeri) eşleşti; ○ aday, künyesi de doğrulanmadı. İki durumda da yazıya giren iddia
-kaynağın metninden okunur. 66 kaynak: 43 ✓, 23 ○.
+kaynağın metninden okunur. 80 kaynak: 58 ✓, 22 ○.
 
 | Durum | Anahtar | Yazı | Künye |
 |---|---|---|---|
@@ -23,11 +23,11 @@ kaynağın metninden okunur. 66 kaynak: 43 ✓, 23 ○.
 | ✓ | Lazowska1984 | DB-04 | Lazowska, E. D., Zahorjan, J., Graham, G. S., Sevcik, K. C. (1984). Quantitative System Performance. Prentice-Hall. |
 | ✓ | Mytkowicz2009 | DB-05 | Mytkowicz, T., Diwan, A., Hauswirth, M., Sweeney, P. F. (2009). Producing Wrong Data Without Doing Anything Obviously Wrong! ASPLOS XIV, s. 265-276. doi:10.1145/1508244.1508275 (okundu, yazıda kullanılmadı) |
 | ✓ | Georges2007 | DB-05 | Georges, A., Buytaert, D., Eeckhout, L. (2007). Statistically Rigorous Java Performance Evaluation. OOPSLA '07, s. 57-76. doi:10.1145/1297027.1297033 |
-| ✓ | Drepper2007 | DB-06, DB-12 | Drepper, U. (2007). What Every Programmer Should Know About Memory. |
-| ✓ | HennessyPattersonCA | DB-06 | Hennessy, J., Patterson, D. Computer Architecture: A Quantitative Approach. Morgan Kaufmann. |
-| ✓ | WulfMcKee1995 | DB-07 | Wulf, W., McKee, S. (1995). Hitting the memory wall. ACM SIGARCH CAN 23. doi:10.1145/216585.216588 |
-| ○ | Denning2005 | DB-07 | Denning, P. (2005). The Locality Principle. CACM. |
-| ○ | Burks1946 | DB-07 | Burks, A., Goldstine, H., von Neumann, J. (1946). Preliminary Discussion of the Logical Design of an Electronic Computing Instrument. |
+| ✓ | Drepper2007 | DB-06, DB-12 | Drepper, U. (2007). What Every Programmer Should Know About Memory. Sürüm 1.0, 3.3.2. https://www.akkadia.org/drepper/cpumemory.pdf |
+| ○ | HennessyPattersonCA | DB-06 | Hennessy, J., Patterson, D. Computer Architecture: A Quantitative Approach. Morgan Kaufmann. (metni açılmadı, yazıda kullanılmadı) |
+| ✓ | WulfMcKee1995 | DB-07 | Wulf, W. A., McKee, S. A. (1995). Hitting the Memory Wall: Implications of the Obvious. ACM SIGARCH Computer Architecture News 23(1), s. 20-24. doi:10.1145/216585.216588 (okunan metin: Aralık 1994 raporu) |
+| ✓ | Denning2005 | DB-07 | Denning, P. J. (2005). The Locality Principle. CACM 48(7), s. 19-24. doi:10.1145/1070838.1070856 |
+| ✓ | Burks1946 | DB-07 | Burks, A., Goldstine, H., von Neumann, J. (1946). Preliminary Discussion of the Logical Design of an Electronic Computing Instrument. (okundu, yazıda kullanılmadı) |
 | ✓ | Nishtala2013 | DB-08 | Nishtala, R. ve ark. (2013). Scaling Memcache at Facebook. NSDI. |
 | ✓ | GrayGraefe1997 | DB-09 | Gray, J., Graefe, G. (1997). The Five-Minute Rule Ten Years Later, and Other Computer Storage Rules of Thumb. |
 | ✓ | Appuswamy2019 | DB-09 | Appuswamy, R. ve ark. (2019). The Five-Minute Rule 30 Years Later and Its Impact on the Storage Hierarchy. CACM 62(11), 114-120. doi:10.1145/3318163 |
@@ -80,6 +80,20 @@ kaynağın metninden okunur. 66 kaynak: 43 ✓, 23 ○.
 | ✓ | Toub2022 | DB-05 | Toub, S. (2022). Performance Improvements in .NET 7, "On-Stack Replacement" bölümü. .NET Blog. https://devblogs.microsoft.com/dotnet/performance_improvements_in_net_7/ |
 | ✓ | BenchmarkDotNet2025 | DB-05 | BenchmarkDotNet (2025). Good Practices. Sürüm 0.15.8. https://benchmarkdotnet.org/articles/guides/good-practices.html |
 | ✓ | MicrosoftNewid2026 | DB-05 | Microsoft (2026). NEWID (Transact-SQL), "Query random data with the NEWID() function" örneği. https://learn.microsoft.com/en-us/sql/t-sql/functions/newid-transact-sql |
+| ✓ | Intel2026 | DB-06, DB-07 | Intel (2026). Intel 64 and IA-32 Architectures Optimization Reference Manual. 248966-051US, Tablo 2-9 ve 4.1. https://cdrdv2.intel.com/v1/dl/getContent/671488 |
+| ✓ | LukMowry1996 | DB-06 | Luk, C.-K., Mowry, T. C. (1996). Compiler-Based Prefetching for Recursive Data Structures. ASPLOS VII, s. 222-233. doi:10.1145/248209.237190 |
+| ✓ | MicrosoftGC2025 | DB-06 | Microsoft (2025). Fundamentals of garbage collection. https://learn.microsoft.com/dotnet/standard/garbage-collection/fundamentals |
+| ✓ | MicrosoftLinkedList2025 | DB-06 | Microsoft (2025). LinkedList<T> Class. https://learn.microsoft.com/dotnet/api/system.collections.generic.linkedlist-1 |
+| ✓ | Advantech2023 | DB-07 | Advantech (2023). SQRAM SODIMM DDR5 5600 24GB (SQR-SD5N24G5K6M). Veri sayfası, sürüm 1.0. |
+| ✓ | BeckmannWood2003 | DB-07 | Beckmann, B. M., Wood, D. A. (2003). TLC: Transmission Line Caches. MICRO-36, s. 43-54. https://research.cs.wisc.edu/multifacet/papers/micro03_tlc.pdf |
+| ✓ | Bilardi2007 | DB-07 | Bilardi, G., Ekanadham, K., Pattnaik, P. (2007). On Approximating the Ideal Random Access Machine by Physical Machines. IBM Araştırma Raporu RC24379. |
+| ✓ | Cerebras2024 | DB-07 | Cerebras (2024). Cerebras Systems Unveils World's Fastest AI Chip with Whopping 4 Trillion Transistors. 11 Mart 2024. https://www.cerebras.ai/press-release/cerebras-announces-third-generation-wafer-scale-engine |
+| ✓ | Ho2001 | DB-07 | Ho, R., Mai, K. W., Horowitz, M. A. (2001). The Future of Wires. Proceedings of the IEEE 89(4), s. 490-504. doi:10.1109/5.920580 |
+| ✓ | Kennedy2026 | DB-07 | Kennedy, P. (2026). SK hynix HBM Packaging at Hot Chips 2026. ServeTheHome, 23 Ağustos 2026. https://www.servethehome.com/sk-hynix-hbm-packaging-at-hot-chips-2026/ |
+| ✓ | Lie2023 | DB-07 | Lie, S. (2023). Cerebras Architecture Deep Dive. 22 Mayıs 2023. https://www.cerebras.ai/blog/cerebras-architecture-deep-dive-first-look-inside-the-hw-sw-co-design-for-deep-learning |
+| ✓ | Moore2022 | DB-07 | Moore, S. K. (2022). 3 Ways 3D Chip Tech Is Upending Computing. IEEE Spectrum. https://spectrum.ieee.org/amd-3d-stacking-intel-graphcore |
+| ✓ | Moore2024 | DB-07 | Moore, S. K. (2024). TSMC Lifts the Curtain on Nanosheet Transistors. IEEE Spectrum. https://spectrum.ieee.org/tsmc-n2 |
+| ✓ | TechInsightsDDR5 | DB-07 | TechInsights. Industry-leading DDR5 Technology. https://www.techinsights.com/blog/industry-leading-ddr5-technology |
 
 İlk beş yazı için kaynaklar okununca tablodaki durum şöyle değişti:
 
@@ -121,6 +135,8 @@ DB-01, DB-02, DB-03, DB-04 ve DB-05 denemeleri 23 ve 24 Aralık 2026'da tek bir 
 | DB-03 | .NET 10.0.13. Yüzdelik denemesi: SQL Server 2022 Express (16.0.1000.6) ve 2025 LocalDB (17.0.4025.3) |
 | DB-04 | .NET 10.0.13. Bağlantı havuzu denemesi: Microsoft.Data.SqlClient 6.1.8, SQL Server 2025 LocalDB (17.0.4025.3) |
 | DB-05 | .NET SDK 10.0.402, çalışma zamanı 10.0.13, x64, Release |
+| DB-06 | .NET SDK 10.0.402, çalışma zamanı 10.0.13, x64, Release |
+| DB-07 | .NET SDK 10.0.402, çalışma zamanı 10.0.13, x64, Release |
 
 Komut sütunundaki adlar deneme programlarının seçenekleridir; programlar depoda değildir. Sayılar, aksi yazmıyorsa
 ortancadır.
@@ -403,12 +419,98 @@ denetimin deneyden parça almayan kendi programıdır.
 
 **Doğrulanamadı:** bir milyon tur koşulmadı, en uzunu 100.000 turdu. BenchmarkDotNet sakin makinede, denemeler .NET 11, Linux ve Arm'da çalıştırılmadı. Yarım saatlik süre ve açılış okurla sınanmadı.
 
+## DB-06: bulgular
+
+**Fikir:** Büyük veriyi hafif bir işle gezen döngünün süresini işlem sayısından çok, ana belleğe yapılan seferlerin kaçının art arda beklendiği belirler.\
+**Geçersiz kılan:** Veri çekirdeğin en yakın önbelleğine sığıyorsa sefer yapılmaz; öğe başına iş 10 mikrosaniye ve üstündeyse bekleme %1'de kalır.
+
+Bağımsız denetim 24 bulguya baktı: 11'i ayakta, 13'ü düzeltildi, düşen yok.
+
+| Doğrulanan iddia | Kaynak ve yeri | Koşul |
+|---|---|---|
+| Bellek 64 baytlık satırlarla taşınır; bir satır 16 `int` | [Intel 2026](https://cdrdv2.intel.com/v1/dl/getContent/671488), 3.6.5 | x86 |
+| Sıralı erişimde sonraki satırlar önceden istenir | Intel, 3.6.5; [Drepper 2007](https://www.akkadia.org/drepper/cpumemory.pdf), 3.3.2 | Düzenli adres |
+| Dağınık listede güvenilir ön getirme olmaz | Drepper, 3.3.2 | Rastgele dağılım |
+| Sonraki adres, şimdiki düğüm okunmadan bilinmez | [Luk ve Mowry 1996](https://doi.org/10.1145/248209.237190), 2. bölüm; Intel, 12.1.3 | Adresler başka yerde tutulmuyor |
+| Adresler hazırsa seferler üst üste biner | Intel, 11.5.4; ölçüm | Büyük veri |
+| Art arda oluşturulan nesneler yan yana durur | [Microsoft, GC](https://learn.microsoft.com/dotnet/standard/garbage-collection/fundamentals) | Yeni kurulmuş liste |
+| Düğüm eldeyken ekleme birkaç adres değiştirir | [Microsoft, LinkedList](https://learn.microsoft.com/dotnet/api/system.collections.generic.linkedlist-1) | Düğümü arama hariç |
+| 6,75 ve 100,5 ns: 15 kat; ön getirmeyle 0,5 ns: 201 kat | Hesap | Sefer 100 ns, toplama 0,5 ns varsayım |
+| Raporun kazancını 1.500 dolayında ortaya ekleme siler; yan yana düğümlerde 45 | Hesap, ölçülen sürelerle | 10 milyon öğe, düğüm elde |
+
+**Değişen ya da düşen iddialar**
+
+| İddia | Ne oldu | Neden |
+|---|---|---|
+| 266 kat | 299 (238-372), yazıda "yüzlerce kat" | Eski sayı gcc'nin ve başka makinenin |
+| 1.000 öğede 5 kat | 4 kat | .NET ile yeniden ölçüldü |
+| Önbelleğe sığınca fark küçülür | Koşul, en yakın önbellek | 24 MB'a sığan 20.000 düğümde 22 kat |
+| Öğeler büyükse liste kazanabilir | Düğümün elde olması, sıranın korunması ve ekleme sayısı belirler | Sınıf öğeler dizide 8 baytlık adrestir |
+| HennessyPattersonCA | Çıktı | Metni açılmadı |
+
+**Ölçümler.** Süreler ortancadır. İlk üç satır üçer süreçte koştu.
+
+| Deneme | Komut, tekrar, yük | Sonuç |
+|---|---|---|
+| 10 milyon öğe: dizi, yan yana liste, dağınık liste, adresi dizide | `olcum.exe buyuk 10000000 7`, 21 tur, %3-18 | 0,48 / 4,6 / 140 / 12 ns |
+| 1.000 öğe: dizi, dağınık liste | `kucuk 1000 15`, 45 tur, %4-38 | 0,31 / 1,26 ns |
+| Ortaya ekleme: `List<int>`, eldeki düğüm, yürüyerek | `ekle 10000000 7`, 21 tur, %3-26 | 0,9 ms / 38 ns / 23 ms |
+| Rastgele seçilen eldeki düğüme ekleme | Karşı deneme, dolu makine | 399 ns |
+| 20.000 düğüm, dağınık | `kucuk 20000 9`, 9 tur, %85 | 14 ns; dizinin 22 katı (16-34) |
+| 100.000 düğüm, karışık | `kendin-dene.cs 100000`, dolu makine | 14-23 ns |
+
+**Doğrulanamadı:** yalın bellek gecikmesi ve adres çevirisinin payı ayrılmadı; 100 ns varsayımdır. Haftalarca değişmiş gerçek bir listenin ne kadar dağıldığı bilinmiyor, tam karıştırma üst uçtur. Yürüyerek ekleme yalnız yan yana duran listede ölçüldü. 20.000 öğe sakin makinede, hiçbir deneme ARM'da koşulmadı.
+
+## DB-07: bulgular
+
+**Fikir:** Aynı hücreden yapılan bellek büyüdükçe yanıtı gecikir, çünkü seçilecek göz ve en uzak göze olan yol artar; para bu yolu kısaltmadığı için sık dokunulan küçük ve yakın bir belleğe konur.\
+**Geçersiz kılan:** Okumalar verinin her yerine eşit dağılıyorsa öndeki küçük bellek bir şey kazandırmaz; veri bir kez sırayla taranıyorsa ya da iş çekirdeklere bölünebiliyorsa kurala gerek kalmaz.
+
+Bağımsız denetim 30 bulguya baktı: 15'i ayakta, 13'ü düzeltildi, 2'si düştü.
+
+| Doğrulanan iddia | Kaynak ve yeri | Koşul |
+|---|---|---|
+| 48 KB 5, 512 KB 13 çevrim | [Intel 2026](https://cdrdv2.intel.com/v1/dl/getContent/671488), Tablo 2-9 | Ice Lake Client |
+| 32 KB'tan 3 çevrimde yanıt | Intel, 4.1 | Crestmont, adres önceki okumadan |
+| 38 Mbit/mm²; 1 TB 46 cm kenarlı kare | [Moore 2024](https://spectrum.ieee.org/tsmc-n2); hesap | Konuşmacı beyanı |
+| Telde 55-80 ps/mm | [Ho ve ark. 2001](https://doi.org/10.1109/5.920580) | 2001 öngörüsü |
+| 5 çevrimin alanına 0,6-1,2 GB sığar | Hesap | Tek levha; seçme, okuma bedava |
+| Işığa yaklaşan hatlar geniş ve kalın | [Beckmann ve Wood 2003](https://research.cs.wisc.edu/multifacet/papers/micro03_tlc.pdf) | Benzetim |
+| DRAM altı kat sık; 16 + 16 ns | [TechInsights](https://www.techinsights.com/blog/industry-leading-ddr5-technology); Advantech veri sayfası | DDR5-5600 |
+| Sabit sürede erişilen, sınırsız büyüyen bellek kurulamaz | Bilardi ve ark. 2007, özet | En küçük boy, en yüksek hız |
+| Yığma önbelleği üçe katladı, 4 çevrim ekledi | [Moore 2022](https://spectrum.ieee.org/amd-3d-stacking-intel-graphcore) | Üretici beyanı |
+| Programlar verinin küçük bölümünde kalır | [Denning 2005](https://doi.org/10.1145/1070838.1070856) | Gözlem |
+| Bellek duvarı | [Wulf ve McKee 1995](https://doi.org/10.1145/216585.216588) | Kusursuz önbellek varsayımı |
+| 44 GB, 900.000 çekirdek | [Cerebras 2024](https://www.cerebras.ai/press-release/cerebras-announces-third-generation-wafer-scale-engine) | Çekirdek başına 49 KB hesap |
+
+**Değişen ya da düşen iddialar**
+
+| İddia | Ne oldu | Neden |
+|---|---|---|
+| Engel ışığın 7,5 cm'si | Tel, seçme ve okuma birlikte | İki katlı dairede ışık yetişir |
+| Yerellik yoksa hiyerarşi gizleyemez | Yalnız bağımlı, dağınık okumada | Sıralı ve bağımsız okumada bekleme örtülür |
+| Yığma bunu kapasiteyle öder | Düştü | Kapasite artar |
+| 16 KB ölçümü 5 çevrimle uyumlu | Düştü | Frekans ölçülünce 6,0 çevrim |
+| Basamaklar geometriyi gösterir | Düştü | Hücre türü, adres çevirisi ve yük karışık |
+| Burks1946 | Çıktı | Kararı taşımıyordu |
+
+**Ölçümler.** Süreler okuma başına ortancadır.
+
+| Deneme | Komut, tekrar, yük | Sonuç |
+|---|---|---|
+| 16 KB; 1 GB, bağımlı | `basamak.exe 15`, 2 süreç × 15 tur, %7-66 | 1,4; 144-148 ns |
+| Uzağa %1; %10 | Aynı koşu | 2,9-3,0; 17-18 ns |
+| 1 GB, dolu makine | Aynı program, 4 süreç, çoğu %70 üstü | 205-310 ns |
+| Dağınık; sıralı; sekiz gezi | `dotnet run karsi.cs`, 9 tur, %99 ve %57 | 359; 14; 41 ns |
+| 2 MB; 300 MB | `dotnet run erisim.cs 2 300`, 7 tur, dolu makine | 18; 150 ns |
+
+**Doğrulanamadı:** bugünkü tellerin hızı; üç kat hızlı tel hesapla sınandı. Hücre yoğunluğu ve 4 çevrim haberden alındı, bildiriler açılmadı. Seçme ile okumanın payı ölçülmedi. Sınanan işlemci Tablo 2-9'daki çip değil. Arama başına 10 okuma varsayımdır.
+
 ## Borçlar
 
 | Yazı | Borç |
 |---|---|
 | Bütün seri | ○ ile işaretli kaynaklar okunacak; ilk beş yazının dışındaki ✓ kaynakların metni de |
-| 6-30 | .NET ve SQL Server ile hiçbir ölçüm yapılmadı |
 | DB-02 | Gerçek ağ ve şifreli bağlantı denenmedi |
 | DB-03 | `Microsoft.Extensions.Http.Resilience` paketi ve .NET Framework'ün bağlantı sınırı denenmedi |
 | DB-04 | Bir saatlik pencerenin tamamı ve ikinci makine denenmedi; veritabanının harcadığı işlemci `sys.dm_exec_query_stats` ile ölçülmedi |
@@ -418,3 +520,5 @@ denetimin deneyden parça almayan kendi programıdır.
 | DB-23 | Geçiş noktası önbelleğe bağlı: tablo tümüyle bellekteyken %5 dolayında, 20 MB önbellekle %3 ile %5 arasında |
 | DB-26 | Başabaş satır sayısı için kaynak ya da ölçüm yok |
 | DB-05 | BenchmarkDotNet örneği sakin makinede ve .NET 11'de yeniden koşulacak; bir milyon tur ve yarım saatlik okur süresi denenmedi |
+| DB-06 | 20.000 öğelik toplam ve bin öğelik ekleme sakin makinede yeniden koşulacak; yürüyerek ekleme dağınık listede denenmedi |
+| DB-07 | Tel gecikmesi 2001 öngörüsüne dayanıyor, güncel bir birincil kaynak aranacak; dağınık, sıralı ve sekiz gezili okuma sakin makinede yinelenmedi |

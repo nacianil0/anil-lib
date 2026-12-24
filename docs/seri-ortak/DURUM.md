@@ -76,8 +76,8 @@ yazı bitmiş sayılmaz. Kurallar: [STANDART.md](STANDART.md).
 | AI | 118 | 118 | 118 | 118 | 118 | 0 |
 | BOUN | 41 | 2 | 2 | 2 | 2 | 39 |
 | GS | 12 | 2 | 2 | 2 | 2 | 10 |
-| DB | 5 | 5 | 5 | 5 | 5 | 0 |
-| **Hepsi** | 176 | 127 | 127 | 127 | 127 | 49 |
+| DB | 7 | 7 | 7 | 7 | 7 | 0 |
+| **Hepsi** | 178 | 129 | 129 | 129 | 129 | 49 |
 
 Sıradaki yazı: AI: kalmadı · BOUN: BOUN 3 · ispat-teknikleri-dogrudan-celiskiyle-karsi-ornekle · GS: GS 1 · owasp-top-10-2025-i-okumak · DB: kalmadı
 <!-- /sayim -->
@@ -1109,6 +1109,20 @@ dosyasındadır. BOUN ve Güven Sınırı kendi devam kayıtlarını bekler.
 - Yazan: Opus 5.6
 - Not: Açılışa işin ne olduğu, kalem başına süre, ortalama kalem sayısı, beklemenin olmadığı ve deneme programının kodu eklendi; kayıt seçimi, sonucun kullanılması, ısınma ve yük aracının davranışı ölçülerek sınandı. Georges2007, Schroeder2006 ve wrk2 README'si ham metinden okundu; denetimde bir bulgu düştü.
 
+### DB 6 · islem-sayisi-ayni-sure-ayni-mi
+
+- Fikir ve geçersiz kılan: cevabı açık edeceği için yalnız [ARASTIRMA.md](../seri-darbogaz/ARASTIRMA.md) içinde, DB-06 bölümünün başında.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon yok
+- Yazan: Opus 5.6
+- Not: Açılışa iki verinin boyu, önbelleğin boyu, bellekten okuma süresi, tek iş parçacığı ve "yok denecek kadar az" seçeneği eklendi; yerleşim, adreslerin önceden bilinmesi, küçük veri ve ortaya ekleme ölçülerek sınandı. Drepper2007, Intel2026, LukMowry1996 ve iki Microsoft sayfası ham metinden okundu; denetimde düşen bulgu yok.
+
+### DB 7 · sinirsiz-butceyle-bir-terabaytlik-en-hizli-bellek-yapilabilir-mi
+
+- Fikir ve geçersiz kılan: cevabı açık edeceği için yalnız [ARASTIRMA.md](../seri-darbogaz/ARASTIRMA.md) içinde, DB-07 bölümünün başında.
+- Durum: okundu · tam metin düzenlendi · özet yazıldı · anlam denetlendi · kapı geçti · revizyon yok
+- Yazan: Opus 5.6
+- Not: Açılışa çekirdeğin hızı, karşılaştırılan önbellek, tek çekirdek, herhangi bir adres, birbirine bağlı okumalar ve üst üste dizme serbestliği eklendi; okuma süresi farklı boylarda ve okuma düzenlerinde ölçülerek sınandı. Intel2026, Ho2001, Bilardi2007, Denning2005 ve WulfMcKee1995 ham metinden okundu; denetimde iki bulgu düştü.
+
 ## Hangi terim hangi özette açıklandı
 
 Özet dosyalarındaki `explains` alanından üretilir; `check-series-ozet.cjs` açıklanmadan kullanılan bir
@@ -1253,4 +1267,6 @@ terimin daha önceki bir özette bulunduğunu denetler.
 - 3: dağılım, yüzdelik, kuyruk gecikmesi, yedek istek
 - 4: birim maliyet, büyüklük mertebesi, tepe/ortalama oranı
 - 5: silinen iş, ısınma, eşgüdümlü atlama
+- 6: önbellek satırı, uzamsal yerellik, ön getirme
+- 7: bellek hiyerarşisi, zamansal yerellik, bellek duvarı
 <!-- /terimler -->
