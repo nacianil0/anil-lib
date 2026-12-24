@@ -79,7 +79,7 @@
       "title": "Sınav",
       "description": "İlk kez gördüğün bir problemde, ipucu olmadan bütün araçları bir arada kullanırsın.",
       "articles": [
-        { "order": 30, "title": "Sınav: Hiç Görmediğin Bir Sistemin Darboğazı", "status": "planlandi" }
+        { "order": 30, "title": "Sınav: Hiç Görmediğin Bir Sistemin Darboğazı", "status": "yayinda", "slug": "sinav-hic-gormedigin-bir-sistemin-darbogazi" }
       ]
     }
   ]

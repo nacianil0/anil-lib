@@ -556,6 +556,25 @@
       "path": "content/series-darbogaz/articles/yeni-donanim/hesap-veriye-giderse-hangi-sonuclarin-coker.md",
       "relatedArticleIds": [],
       "classificationBatch": 9
+    },
+    {
+      "articleId": "article_a9bfb081-7f02-4582-8f5f-be8b7b3961c3",
+      "title": "Sınav: Hiç Görmediğin Bir Sistemin Darboğazı",
+      "slug": "sinav-hic-gormedigin-bir-sistemin-darbogazi",
+      "category": "darbogaz-sinavi",
+      "level": "intermediate",
+      "readingOrder": 30,
+      "summary": "İlk kez göreceğin bir sistemin dosyası, üç öneri ve dört görev. Yanında yalnız beş soruluk föy, kâğıt ve hesap makinesi var. Cevaplarını yazdıktan sonra kâğıdını bir cetvelle kendin puanlayacaksın.",
+      "tags": [
+        "performans",
+        "kapasite",
+        "kaba-hesap",
+        "sinav"
+      ],
+      "contentHash": "sha256:2c51872db12578afd729141a4080cf1cbed70fc5f128a6a6feda67600336f7e1",
+      "path": "content/series-darbogaz/articles/darbogaz-sinavi/sinav-hic-gormedigin-bir-sistemin-darbogazi.md",
+      "relatedArticleIds": [],
+      "classificationBatch": 10
     }
   ]
 }
